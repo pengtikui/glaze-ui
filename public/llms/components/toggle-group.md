@@ -21,7 +21,7 @@ npx shadcn@latest add @glaze/toggle-group
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [SegmentedControl](/llms/components/segmented-control.md) | Single-select view switcher with a sliding pill indicator |
+| [SegmentedControl](/llms/components/segmented-control.md) | Single-select view switcher with a sliding thumb |
 | [CheckboxGroup](/llms/components/checkbox-group.md) | Multi-select text list inside a form |
 
 ## Keyboard & Reduced Motion

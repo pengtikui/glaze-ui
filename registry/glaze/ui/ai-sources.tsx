@@ -115,7 +115,7 @@ export function AiSourceItem({
   domain,
   snippet,
   score,
-  hue = 'sky',
+  hue = 'accent',
   className,
   ...props
 }: AiSourceItemProps) {
@@ -128,7 +128,7 @@ export function AiSourceItem({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'group flex flex-col justify-between gap-1.5 rounded-control bg-glaze-n0 p-3 no-underline transition-colors hover:bg-glaze-n25',
+        'group flex flex-col justify-between gap-1.5 rounded-control p-3 no-underline ring-1 ring-glaze-n150 transition-colors ring-inset hover:bg-glaze-n50',
         className,
       )}
       {...props}
@@ -136,7 +136,7 @@ export function AiSourceItem({
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
           <span
-            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px]"
+            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-thumb"
             style={{ backgroundColor: palette[100], color: palette[700] }}
           >
             <Globe size={14} weight="bold" />
@@ -157,7 +157,7 @@ export function AiSourceItem({
           <ArrowUpRight
             size={14}
             weight="bold"
-            className="text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-glaze-sky-900"
+            className="text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-glaze-accent-700"
           />
         </div>
       </div>

@@ -33,7 +33,7 @@ Extends: `Omit<React.ComponentProps<'span'>, 'color' | 'title'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `icon` | `GlazeIconComponent \| React.ReactElement \| string` | — | Icon component exported from `@/components/icons/<name>`, e.g. `WalletIcon`. When no suitable icon exists, pass a Phosphor icon element (`weight="duotone"` recommended) or one or two characters; backplate, color and size work the same. |
-| `hue?` | `Hue` | `'sky'` | One of the 9 hues |
+| `hue?` | `Hue` | `'accent'` | One of the 9 hues |
 | `surface?` | `FeatureIconSurface` | `'soft'` | Backplate style: `solid` is a solid fill with a white icon, for alerts that need emphasis |
 | `size?` | `FeatureIconSize \| number` | `'md'` | Size: md 48px, lg 64px, xl 80px (backplate side); a number sets the icon size itself |
 | `count?` | `number` | — | Number in the top-right corner, e.g. unread count; hidden when 0 or omitted |
@@ -160,7 +160,7 @@ function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): R
  */
 export function FeatureIcon({
   icon,
-  hue = 'sky',
+  hue = 'accent',
   surface = 'soft',
   size = 'md',
   count,

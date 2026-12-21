@@ -4,10 +4,8 @@ import { EmptyState, EmptyStateDescription } from '@/components/ui/empty-state'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import {
-  SEMANTIC_TOKENS,
   TILE_THEMES,
   TREND_HUES,
-  TREND_STATUS,
   alpha,
   type TileTone,
 } from '@/lib/tokens'
@@ -123,8 +121,6 @@ export function CandlestickChartCard({
   const changePct = prevClose !== 0 ? (change / prevClose) * 100 : 0
   const activeMa = plot?.ma5[activeIndex] ?? null
 
-  const status = TREND_STATUS[change > 0 ? 'up' : change < 0 ? 'down' : 'flat']
-  const token = SEMANTIC_TOKENS[status]
   const upInk = theme.dark ? TREND_HUES.up[300] : TREND_HUES.up[700]
   const downInk = theme.dark ? TREND_HUES.down[300] : TREND_HUES.down[700]
   const changeInk = change > 0 ? upInk : change < 0 ? downInk : theme.ink
@@ -228,11 +224,8 @@ export function CandlestickChartCard({
                   {fmt(active.c)}
                 </span>
                 <span
-                  className="shrink-0 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap tabular-nums"
-                  style={{
-                    backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
-                    color: theme.dark ? changeInk : token.ink,
-                  }}
+                  className="shrink-0 text-sm font-medium whitespace-nowrap tabular-nums"
+                  style={{ color: change === 0 ? theme.soft : changeInk }}
                 >
                   {sign}
                   {changePct.toFixed(2)}%

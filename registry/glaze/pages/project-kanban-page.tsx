@@ -43,7 +43,7 @@ import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
 const COLUMNS: KanbanColumn[] = [
   { id: 'backlog', title: '待规划', hue: 'sky' },
-  { id: 'doing', title: '开发中', hue: 'periwinkle', limit: 4 },
+  { id: 'doing', title: '开发中', hue: 'accent', limit: 4 },
   { id: 'review', title: '评审中', hue: 'peach', limit: 3 },
   { id: 'done', title: '已完成', hue: 'mint' },
 ]
@@ -63,36 +63,36 @@ const task = (
 
 const INITIAL_TASKS: KanbanBoardState = {
   backlog: [
-    task('YF-231', '订单列表支持批量导出', '前端', 'periwinkle', 'medium', '陈', 'coral', '12-18', 2, 5),
-    task('YF-233', 'K 线图十字光标与区间缩放', '金融', 'mint', 'high', '陆', 'aqua', '12-19', 4, 8),
-    task('YF-236', '帮助中心搜索支持拼音首字母', '文档', 'aqua', 'low', '许', 'mint', '12-22', 0, 3),
-    task('YF-238', '暗色模式对比度检查', '设计', 'lilac', 'medium', '林', 'periwinkle', '12-23', 1, 3),
+    task('YF-231', '订单列表支持批量导出', '前端', 'accent', 'medium', '陈', 'accent', '12-18', 2, 5),
+    task('YF-233', 'K 线图十字光标与区间缩放', '金融', 'aqua', 'high', '陆', 'accent', '12-19', 4, 8),
+    task('YF-236', '帮助中心搜索支持拼音首字母', '文档', 'sky', 'low', '许', 'accent', '12-22', 0, 3),
+    task('YF-238', '暗色模式对比度检查', '设计', 'rose', 'medium', '林', 'accent', '12-23', 1, 3),
   ],
   doing: [
-    task('YF-224', '排班页拖拽交互优化', '前端', 'periwinkle', 'high', '陈', 'coral', '12-09', 9, 8),
-    task('YF-226', '行情列表性能优化', '金融', 'mint', 'medium', '陆', 'aqua', '12-10', 3, 5),
-    task('YF-228', '帮助文档表格横向滚动', '文档', 'aqua', 'medium', '许', 'mint', '12-11', 2, 3),
+    task('YF-224', '排班页拖拽交互优化', '前端', 'accent', 'high', '陈', 'accent', '12-09', 9, 8),
+    task('YF-226', '行情列表性能优化', '金融', 'aqua', 'medium', '陆', 'accent', '12-10', 3, 5),
+    task('YF-228', '帮助文档表格横向滚动', '文档', 'sky', 'medium', '许', 'accent', '12-11', 2, 3),
   ],
   review: [
-    task('YF-217', '看板布局保存到账号', '前端', 'periwinkle', 'high', '周', 'sky', '12-07', 6, 5),
-    task('YF-220', '下单校验规则', '金融', 'mint', 'high', '林', 'periwinkle', '12-08', 7, 5),
+    task('YF-217', '看板布局保存到账号', '前端', 'accent', 'high', '周', 'accent', '12-07', 6, 5),
+    task('YF-220', '下单校验规则', '金融', 'aqua', 'high', '林', 'accent', '12-08', 7, 5),
   ],
   done: [
-    task('YF-209', '拖拽库升级与构建验证', '工程', 'sky', 'medium', '周', 'sky', '12-03', 3, 3),
-    task('YF-211', '看板列任务数上限提示', '前端', 'periwinkle', 'low', '陈', 'coral', '12-04', 1, 2),
-    task('YF-213', '帮助文档标题校对', '文档', 'aqua', 'low', '许', 'mint', '12-05', 5, 3),
+    task('YF-209', '拖拽库升级与构建验证', '工程', 'sky', 'medium', '周', 'accent', '12-03', 3, 3),
+    task('YF-211', '看板列任务数上限提示', '前端', 'accent', 'low', '陈', 'accent', '12-04', 1, 2),
+    task('YF-213', '帮助文档标题校对', '文档', 'sky', 'low', '许', 'accent', '12-05', 5, 3),
   ],
 }
 
 const TEAM: { initials: string; hue: Hue }[] = [
-  { initials: '陈', hue: 'coral' },
-  { initials: '林', hue: 'periwinkle' },
-  { initials: '周', hue: 'sky' },
-  { initials: '许', hue: 'mint' },
-  { initials: '陆', hue: 'aqua' },
+  { initials: '陈', hue: 'accent' },
+  { initials: '林', hue: 'accent' },
+  { initials: '周', hue: 'accent' },
+  { initials: '许', hue: 'accent' },
+  { initials: '陆', hue: 'accent' },
 ]
 
-const FOCUS_THEME = TILE_THEMES['sky-dark']
+const FOCUS_THEME = TILE_THEMES['lilac-dark']
 
 const PRIORITY_LABEL: Record<KanbanTask['priority'], string> = { high: '高', medium: '中', low: '低' }
 
@@ -112,16 +112,16 @@ export function ProjectKanbanPage() {
   const openedColumn = COLUMNS.find((c) => c.id === opened?.columnId)
 
   const stats = [
-    { label: '开发中', value: board.doing?.length ?? 0, sub: `上限 ${COLUMNS[1].limit} 个`, hue: 'periwinkle' as Hue },
-    { label: '待评审', value: board.review?.length ?? 0, sub: '平均等待 0.8 天', hue: 'peach' as Hue },
-    { label: '已完成', value: board.done?.length ?? 0, sub: `${donePoints} 故事点`, hue: 'mint' as Hue },
+    { label: '开发中', value: board.doing?.length ?? 0, sub: `上限 ${COLUMNS[1].limit} 个` },
+    { label: '待评审', value: board.review?.length ?? 0, sub: '平均等待 0.8 天' },
+    { label: '已完成', value: board.done?.length ?? 0, sub: `${donePoints} 故事点` },
   ]
 
   return (
-    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
+    <div className="glaze-accent-lilac min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+          <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
             v2.2 迭代
           </h1>
 
@@ -151,7 +151,7 @@ export function ProjectKanbanPage() {
         </header>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Tile tone="sky-dark" className="min-h-[140px] justify-between gap-3">
+          <Tile tone="lilac-dark" className="min-h-35 justify-between gap-3">
             <span className="text-sm font-medium" style={{ color: FOCUS_THEME.soft }}>
               迭代完成度
             </span>
@@ -164,10 +164,10 @@ export function ProjectKanbanPage() {
             <Progress value={progress} size="md" className="**:data-[slot=progress-indicator]:bg-(--tile-ink)" />
           </Tile>
           {stats.map((stat) => (
-            <Tile key={stat.label} tone="white" className="min-h-[140px] justify-between gap-3">
-              <HueTag hue={stat.hue} size="sm" className="self-start">
+            <Tile key={stat.label} tone="white" className="min-h-35 justify-between gap-3">
+              <span className="text-sm font-medium text-glaze-n700">
                 {stat.label}
-              </HueTag>
+              </span>
               <span className="font-glaze-display text-3xl font-bold tracking-tight tabular-nums">{stat.value}</span>
               <span className="text-xs text-glaze-n600">{stat.sub}</span>
             </Tile>
@@ -194,7 +194,7 @@ export function ProjectKanbanPage() {
         open={Boolean(opened)}
         onOpenChange={(open) => !open && setOpened(null)}
       >
-        <DrawerContent>
+        <DrawerContent className="glaze-accent-lilac">
           <DrawerHeader>
             <DrawerTitle>{opened?.task.title ?? ''}</DrawerTitle>
             {opened && (
@@ -220,28 +220,28 @@ export function ProjectKanbanPage() {
                 <dl className="m-0 grid grid-cols-2 gap-3 text-sm">
                   <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-4">
                     <dt className="text-xs text-glaze-n600">负责人</dt>
-                    <dd className="m-0 flex items-center gap-2 font-bold">
+                    <dd className="m-0 flex items-center gap-2 font-medium">
                       <Avatar hue={opened.task.assigneeHue} size="xs"><AvatarFallback>{opened.task.assignee}</AvatarFallback></Avatar>
                       {opened.task.assignee}
                     </dd>
                   </div>
                   <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-4">
                     <dt className="text-xs text-glaze-n600">优先级</dt>
-                    <dd className="m-0 flex items-center gap-1.5 font-bold">
+                    <dd className="m-0 flex items-center gap-1.5 font-medium">
                       <Flag size={14} weight="fill" className="text-glaze-coral-500" />
                       {PRIORITY_LABEL[opened.task.priority]}
                     </dd>
                   </div>
                   <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-4">
                     <dt className="text-xs text-glaze-n600">截止日期</dt>
-                    <dd className="m-0 flex items-center gap-1.5 font-bold">
+                    <dd className="m-0 flex items-center gap-1.5 font-medium">
                       <CalendarBlank size={14} />
                       {opened.task.due}
                     </dd>
                   </div>
                   <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-4">
                     <dt className="text-xs text-glaze-n600">故事点 / 评论</dt>
-                    <dd className="m-0 flex items-center gap-1.5 font-bold">
+                    <dd className="m-0 flex items-center gap-1.5 font-medium">
                       {opened.task.points} pt
                       <ChatCircle size={14} className="ml-2" />
                       {opened.task.comments}

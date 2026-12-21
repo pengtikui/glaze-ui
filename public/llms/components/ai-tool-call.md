@@ -153,7 +153,7 @@ export function AiToolCallHeader({
       {...props}
     >
       <div className="flex min-w-0 items-center gap-2">
-        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] bg-glaze-n0 text-glaze-sky-900">
+        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-icon bg-glaze-accent-100 text-glaze-accent-700">
           {icon ?? <Wrench size={14} weight="duotone" />}
         </span>
         <span className="truncate font-glaze-mono text-xs font-medium text-glaze-n900">
@@ -210,11 +210,11 @@ export function AiToolCallInput({
         {label}
       </span>
       {typeof input === 'string' ? (
-        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
+        <pre className="m-0 overflow-x-auto rounded-item p-3 font-glaze-mono ring-1 ring-glaze-n150 ring-inset text-xs leading-relaxed text-glaze-n900">
           <code>{input}</code>
         </pre>
       ) : (
-        <JsonViewer data={input} surface="white" />
+        <JsonViewer data={input} className="bg-transparent ring-1 ring-glaze-n150 ring-inset" />
       )}
     </div>
   )
@@ -246,7 +246,7 @@ export function AiToolCallOutput({
       <span
         className={cn(
           'text-xs font-medium tracking-wide uppercase',
-          isError ? 'text-glaze-coral-700' : 'text-glaze-n500',
+          isError ? 'text-glaze-coral-700' : 'text-glaze-n600',
         )}
       >
         {isError ? '错误信息' : label}
@@ -256,11 +256,11 @@ export function AiToolCallOutput({
           <code>{errorText}</code>
         </pre>
       ) : typeof output === 'string' ? (
-        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
+        <pre className="m-0 overflow-x-auto rounded-item p-3 font-glaze-mono ring-1 ring-glaze-n150 ring-inset text-xs leading-relaxed text-glaze-n900">
           <code>{output}</code>
         </pre>
       ) : (
-        <JsonViewer data={output} surface="white" />
+        <JsonViewer data={output} className="bg-transparent ring-1 ring-glaze-n150 ring-inset" />
       )}
     </div>
   )

@@ -220,7 +220,7 @@ export interface DatePickerTriggerProps
   extends Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'> {
   /** Background: soft on white cards, white on the page background */
   surface?: DatePickerSurface
-  /** Height: sm 36px, md 44px */
+  /** Height: sm 32px, md 40px */
   size?: DatePickerSize
   className?: string
 }

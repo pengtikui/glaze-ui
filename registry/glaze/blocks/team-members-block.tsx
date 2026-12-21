@@ -21,7 +21,6 @@ import {
   FormSubmit,
   useForm,
 } from '@/components/ui/form'
-import { HueTag } from '@/components/ui/hue-tag'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -83,11 +82,11 @@ const ROLE_OPTIONS: { value: Exclude<TeamMember['role'], 'owner'>; label: string
 ]
 
 const DEFAULT_MEMBERS: TeamMember[] = [
-  { id: 'm1', name: '林知夏', email: 'lin@yunfan.io', initials: '林', hue: 'periwinkle', role: 'owner', status: 'normal', statusLabel: '在线', lastActive: '刚刚' },
-  { id: 'm2', name: '陈思远', email: 'chen@yunfan.io', initials: '陈', hue: 'sky', role: 'admin', status: 'normal', statusLabel: '在线', lastActive: '5 分钟前' },
-  { id: 'm3', name: '周明哲', email: 'zhou@yunfan.io', initials: '周', hue: 'mint', role: 'editor', status: 'info', statusLabel: '会议中', lastActive: '28 分钟前' },
-  { id: 'm4', name: '许清禾', email: 'xu@yunfan.io', initials: '许', hue: 'rose', role: 'editor', status: 'normal', statusLabel: '在线', lastActive: '1 小时前' },
-  { id: 'm5', name: '陆远', email: 'lu@yunfan.io', initials: '陆', hue: 'peach', role: 'viewer', status: 'disabled', statusLabel: '离线', lastActive: '昨天' },
+  { id: 'm1', name: '林知夏', email: 'lin@yunfan.io', initials: '林', hue: 'accent', role: 'owner', status: 'normal', statusLabel: '在线', lastActive: '刚刚' },
+  { id: 'm2', name: '陈思远', email: 'chen@yunfan.io', initials: '陈', hue: 'aqua', role: 'admin', status: 'normal', statusLabel: '在线', lastActive: '5 分钟前' },
+  { id: 'm3', name: '周明哲', email: 'zhou@yunfan.io', initials: '周', hue: 'lilac', role: 'editor', status: 'info', statusLabel: '会议中', lastActive: '28 分钟前' },
+  { id: 'm4', name: '许清禾', email: 'xu@yunfan.io', initials: '许', hue: 'accent', role: 'editor', status: 'normal', statusLabel: '在线', lastActive: '1 小时前' },
+  { id: 'm5', name: '陆远', email: 'lu@yunfan.io', initials: '陆', hue: 'aqua', role: 'viewer', status: 'disabled', statusLabel: '离线', lastActive: '昨天' },
 ]
 
 export function TeamMembersBlock({
@@ -154,7 +153,7 @@ export function TeamMembersBlock({
           members={members.slice(0, 5).map((m) => ({ label: m.initials, hue: m.hue }))}
         />
         <ProgressCard
-          tone="periwinkle"
+          tone="accent"
           label="席位"
           used={members.length}
           total={seatLimit}
@@ -166,7 +165,7 @@ export function TeamMembersBlock({
       <Tile tone="white" className="gap-4 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+            <h3 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               {title}
             </h3>
             {subtitle && (
@@ -210,14 +209,14 @@ export function TeamMembersBlock({
                     <div className="flex items-center gap-3">
                       <Avatar hue={m.hue} size="sm"><AvatarFallback>{m.initials}</AvatarFallback></Avatar>
                       <div className="flex flex-col">
-                        <span className="font-semibold text-glaze-n900">{m.name}</span>
+                        <span className="font-medium text-glaze-n900">{m.name}</span>
                         <span className="text-xs text-glaze-n600">{m.email}</span>
                       </div>
                     </div>
                   </TableCell>
                   <TableCell>
                     {m.role === 'owner' ? (
-                      <HueTag hue="periwinkle">所有者</HueTag>
+                      <span className="text-sm font-medium text-glaze-n900">所有者</span>
                     ) : (
                       <div className="w-36">
                         <Select

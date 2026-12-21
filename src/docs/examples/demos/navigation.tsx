@@ -189,12 +189,12 @@ const TABLE_DEMO_COLUMNS = TABLE_DEMO_HELPER.columns([
   TABLE_DEMO_HELPER.accessor('service', {
     header: '服务名称',
     meta: { label: '服务名称' },
-    cell: (info) => <span className="font-bold text-glaze-n900">{info.getValue()}</span>,
+    cell: (info) => <span className="font-medium text-glaze-n900">{info.getValue()}</span>,
   }),
   TABLE_DEMO_HELPER.accessor('region', {
     header: '区域',
     meta: { label: '区域' },
-    cell: (info) => <HueTag hue="sky" size="sm">{info.getValue()}</HueTag>,
+    cell: (info) => <span className="text-glaze-n700">{info.getValue()}</span>,
   }),
   TABLE_DEMO_HELPER.accessor('latency', {
     header: 'P99 延迟',
@@ -240,19 +240,19 @@ function TableDensityDemo() {
         </TableHeader>
         <TableBody>
           <TableRow>
-            <TableCell className="font-bold">k8s-sh-01</TableCell>
-            <TableCell><HueTag hue="periwinkle" size="sm">Ingress</HueTag></TableCell>
+            <TableCell className="font-medium">k8s-sh-01</TableCell>
+            <TableCell><HueTag size="sm">Ingress</HueTag></TableCell>
             <TableCell className="text-right font-glaze-mono">38%</TableCell>
             <TableCell className="text-right font-glaze-mono">12.4 GB</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-bold">k8s-sh-02</TableCell>
+            <TableCell className="font-medium">k8s-sh-02</TableCell>
             <TableCell><HueTag hue="mint" size="sm">Postgres</HueTag></TableCell>
             <TableCell className="text-right font-glaze-mono">64%</TableCell>
             <TableCell className="text-right font-glaze-mono">48.2 GB</TableCell>
           </TableRow>
           <TableRow data-state="selected">
-            <TableCell className="font-bold">k8s-sg-01</TableCell>
+            <TableCell className="font-medium">k8s-sg-01</TableCell>
             <TableCell><HueTag hue="aqua" size="sm">Worker</HueTag></TableCell>
             <TableCell className="text-right font-glaze-mono">72%</TableCell>
             <TableCell className="text-right font-glaze-mono">29.8 GB</TableCell>
@@ -359,8 +359,8 @@ function SidebarHeroDemo() {
       <SidebarProvider contained className="[--sidebar-width-icon:68px] [--sidebar-width:236px]">
         <Sidebar>
           <SidebarHeader>
-            <div className="flex items-center gap-2.5 rounded-[16px] bg-glaze-n25 px-2.5 py-2">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-glaze-periwinkle-100 font-glaze-display text-xs font-medium text-glaze-periwinkle-700">
+            <div className="flex items-center gap-2.5 rounded-inner bg-glaze-n25 px-2.5 py-2">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon bg-glaze-accent-100 font-glaze-display text-xs font-medium text-glaze-accent-700">
                 云帆
               </span>
               <div className="min-w-0 flex-1 overflow-hidden group-data-[state=collapsed]/sidebar:hidden">
@@ -435,7 +435,7 @@ function SidebarHeroDemo() {
 
           <SidebarFooter>
             <div className="flex items-center gap-2.5 px-1.5 py-1">
-              <Avatar hue="sky" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+              <Avatar size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
               <div className="min-w-0 flex-1 overflow-hidden group-data-[state=collapsed]/sidebar:hidden">
                 <div className="truncate text-sm font-semibold text-glaze-n900">林一</div>
                 <div className="truncate text-2xs text-glaze-n600">管理员</div>
@@ -446,9 +446,9 @@ function SidebarHeroDemo() {
         </Sidebar>
 
         <SidebarInset>
-          <header className="flex items-center gap-2 rounded-[18px] bg-glaze-n0 px-3.5 py-2">
+          <header className="flex items-center gap-2 rounded-tile bg-glaze-n0 px-3.5 py-2 shadow-glaze-tile">
             <SidebarTrigger />
-            <span className="font-glaze-display text-sm font-semibold text-glaze-sky-900">
+            <span className="font-glaze-display text-sm font-semibold text-glaze-n900">
               {page.title}
             </span>
           </header>
@@ -544,7 +544,7 @@ function SidebarVariantsDemo() {
             <div className="flex h-full flex-col gap-3 p-4">
               <div className="flex items-center gap-2">
                 <SidebarTrigger />
-                <span className="font-glaze-display text-sm font-semibold text-glaze-sky-900">
+                <span className="font-glaze-display text-sm font-semibold text-glaze-n900">
                   variant=&quot;{variant}&quot; · collapsible=&quot;{collapsible}&quot;
                 </span>
               </div>
@@ -565,7 +565,7 @@ function TabsControlledDemo() {
         <Button size="sm" variant="secondary" onClick={() => setTab('overview')}>
           回到概览
         </Button>
-        <Button size="sm" variant="soft" hue="periwinkle" onClick={() => setTab('logs')}>
+        <Button size="sm" variant="soft" onClick={() => setTab('logs')}>
           查看日志
         </Button>
       </div>
@@ -575,13 +575,13 @@ function TabsControlledDemo() {
           <TabsTrigger value="metrics">指标</TabsTrigger>
           <TabsTrigger value="logs">日志</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
+        <TabsContent value="overview" className="rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
           所有核心服务运行健康，可用率 99.98%。
         </TabsContent>
-        <TabsContent value="metrics" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
+        <TabsContent value="metrics" className="rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
           过去 1 小时平均 CPU 利用率 38%，P99 响应 24ms。
         </TabsContent>
-        <TabsContent value="logs" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
+        <TabsContent value="logs" className="rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
           [00:12:41] edge-gateway 热重载路由表完成（耗时 14ms）。
         </TabsContent>
       </Tabs>
@@ -712,7 +712,7 @@ function DirectionHeroDemo() {
         <span>从右到左</span>
       </label>
       <DirectionProvider direction={rtl ? 'rtl' : 'ltr'}>
-        <div dir={rtl ? 'rtl' : 'ltr'} className="rounded-[18px] bg-glaze-n25 p-4">
+        <div dir={rtl ? 'rtl' : 'ltr'} className="rounded-inner bg-glaze-n25 p-4">
           <Slider defaultValue={62}>
             <div className="flex items-center justify-between">
               <SliderLabel>音量</SliderLabel>
@@ -735,7 +735,7 @@ function DirectionMultiComponentsDemo() {
         <span>从右到左</span>
       </label>
       <DirectionProvider direction={rtl ? 'rtl' : 'ltr'}>
-        <div dir={rtl ? 'rtl' : 'ltr'} className="flex flex-col gap-4 rounded-[20px] bg-glaze-n25 p-5">
+        <div dir={rtl ? 'rtl' : 'ltr'} className="flex flex-col gap-4 rounded-inner bg-glaze-n25 p-5">
           <Tabs defaultValue="a">
             <TabsList>
               <TabsTrigger value="a">لوحة التحكم</TabsTrigger>
@@ -744,7 +744,7 @@ function DirectionMultiComponentsDemo() {
             </TabsList>
           </Tabs>
           <Input surface="white" placeholder="ابحث عن المكونات..." />
-          <Progress value={74} hue="aqua">
+          <Progress value={74}>
             <ProgressLabel>نسبة الإنجاز</ProgressLabel>
             <ProgressValue />
           </Progress>
@@ -847,7 +847,7 @@ function CollapsibleControlledDemo() {
         <Button size="sm" variant="secondary" onClick={() => setOpen((o) => !o)}>
           {open ? '外部收起' : '外部展开'}
         </Button>
-        <HueTag hue="sky" size="xs">{open ? '已展开' : '已收起'}</HueTag>
+        <HueTag size="xs">{open ? '已展开' : '已收起'}</HueTag>
       </div>
       <Collapsible open={open} onOpenChange={setOpen}>
         <CollapsibleTrigger>高级网络参数</CollapsibleTrigger>
@@ -955,7 +955,7 @@ function SidebarStatusReadout() {
   const { open, toggleSidebar } = useSidebar()
   return (
     <div className="flex items-center gap-2">
-      <HueTag hue="sky" size="xs">{open ? '侧栏已展开' : '侧栏已收起'}</HueTag>
+      <HueTag size="xs">{open ? '侧栏已展开' : '侧栏已收起'}</HueTag>
       <Button size="sm" variant="secondary" onClick={toggleSidebar}>切换侧栏</Button>
     </div>
   )
@@ -1103,12 +1103,12 @@ function TreeViewControlledDemo() {
         onExpandedChange={setExpandedIds}
       >
         <TreeViewItem id="svc" branch>
-          <TreeViewItemTrigger icon={<FolderSimple size={15} weight="duotone" className="text-glaze-sky-700" />}>
+          <TreeViewItemTrigger icon={<FolderSimple size={15} weight="duotone" className="text-glaze-n600" />}>
             集群服务
           </TreeViewItemTrigger>
           <TreeViewItemContent>
             <TreeViewItem id="svc/edge" branch>
-              <TreeViewItemTrigger icon={<Pulse size={15} weight="duotone" className="text-glaze-periwinkle-700" />}>
+              <TreeViewItemTrigger icon={<Pulse size={15} weight="duotone" className="text-glaze-accent-700" />}>
                 边缘接入层
               </TreeViewItemTrigger>
               <TreeViewItemContent>
@@ -1138,13 +1138,13 @@ export const NAVIGATION_DEMOS: Record<string, ComponentDemoGroup> = {
             <TabsTrigger value="metrics">指标</TabsTrigger>
             <TabsTrigger value="logs">日志</TabsTrigger>
           </TabsList>
-          <TabsContent value="overview" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
+          <TabsContent value="overview" className="rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
             14 个服务运行正常，可用率 99.98%。
           </TabsContent>
-          <TabsContent value="metrics" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
+          <TabsContent value="metrics" className="rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
             当前 P95 延迟 18ms，吞吐量 42.6k req/s。
           </TabsContent>
-          <TabsContent value="logs" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
+          <TabsContent value="logs" className="rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
             最近 1 小时无异常错误日志。
           </TabsContent>
         </Tabs>
@@ -1187,13 +1187,13 @@ export function Example() {
                 <span>终端</span>
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="activity" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
+            <TabsContent value="activity" className="rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
               14 个边缘节点在线，平均心跳延迟 11ms。
             </TabsContent>
-            <TabsContent value="alerts" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
+            <TabsContent value="alerts" className="rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
               3 条未确认告警待处理（NAS 卷水位与证书续期提醒）。
             </TabsContent>
-            <TabsContent value="terminal" className="rounded-[18px] bg-glaze-n25 p-4 font-glaze-mono text-xs text-glaze-n900">
+            <TabsContent value="terminal" className="rounded-inner bg-glaze-n25 p-4 font-glaze-mono text-xs text-glaze-n900">
               $ kubectl get nodes --context prod-shanghai
             </TabsContent>
           </Tabs>
@@ -1266,10 +1266,10 @@ export function Example() {
                 账单（无权限）
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="code" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
+            <TabsContent value="code" className="rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
               main 分支，最近一次提交在 2 小时前。
             </TabsContent>
-            <TabsContent value="docs" className="rounded-[18px] bg-glaze-n25 p-4 text-sm text-glaze-n700">
+            <TabsContent value="docs" className="rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
               12 篇文档，昨天更新过 3 篇。
             </TabsContent>
           </Tabs>
@@ -1446,7 +1446,7 @@ export function Example() {
                 <AccordionContent>
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <StatusPill status="normal" size="sm">健康检查通过</StatusPill>
-                    <HueTag hue="sky" size="xs">Kubernetes 1.31</HueTag>
+                    <HueTag tone="neutral" size="xs">Kubernetes 1.31</HueTag>
                   </div>
                 </AccordionContent>
               </AccordionItem>
@@ -1460,7 +1460,7 @@ export function Example() {
                 <AccordionContent>
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <StatusPill status="warning" size="sm">建议扩容存储卷</StatusPill>
-                    <HueTag hue="peach" size="xs">自动伸缩开启</HueTag>
+                    <HueTag tone="neutral" size="xs">自动伸缩开启</HueTag>
                   </div>
                 </AccordionContent>
               </AccordionItem>
@@ -1533,7 +1533,7 @@ export function Example() {
             <CollapsibleTrigger>
               <span className="flex items-center gap-2">
                 路由规则
-                <HueTag hue="periwinkle" size="xs">3 条生效</HueTag>
+                <HueTag size="xs">3 条生效</HueTag>
               </span>
             </CollapsibleTrigger>
             <CollapsibleContent>
@@ -1553,7 +1553,7 @@ export function Example() {
       <CollapsibleTrigger>
         <span className="flex items-center gap-2">
           路由规则
-          <HueTag hue="periwinkle" size="xs">3 条生效</HueTag>
+          <HueTag size="xs">3 条生效</HueTag>
         </span>
       </CollapsibleTrigger>
       <CollapsibleContent>
@@ -1573,7 +1573,7 @@ export function Example() {
               <CollapsibleTrigger>
                 <span className="flex items-center gap-2">
                   环境变量清单
-                  <CountBadge count={4} hue="sky" />
+                  <CountBadge count={4} hue="accent" />
                 </span>
               </CollapsibleTrigger>
               <CollapsibleContent>
@@ -1607,7 +1607,7 @@ export function Example() {
         <CollapsibleTrigger>
           <span className="flex items-center gap-2">
             环境变量清单
-            <CountBadge count={4} hue="sky" />
+            <CountBadge count={4} hue="accent" />
           </span>
         </CollapsibleTrigger>
         <CollapsibleContent>
@@ -1633,11 +1633,11 @@ export function Example() {
               <CollapsibleTrigger>
                 <span className="flex items-center gap-2">
                   tsconfig.json
-                  <HueTag hue="sky" size="xs">JSON</HueTag>
+                  <HueTag tone="neutral" size="xs">JSON</HueTag>
                 </span>
               </CollapsibleTrigger>
               <CollapsibleContent>
-                <pre className="m-0 overflow-x-auto rounded-[12px] glaze-on-dark bg-glaze-ink p-3 font-glaze-mono text-2xs text-glaze-n100">
+                <pre className="m-0 overflow-x-auto rounded-inner glaze-on-dark bg-glaze-ink p-3 font-glaze-mono text-2xs text-glaze-n100">
 {`{
   "compilerOptions": {
     "target": "ES2022",
@@ -1658,11 +1658,11 @@ export function Example() {
       <CollapsibleTrigger>
         <span className="flex items-center gap-2">
           tsconfig.json
-          <HueTag hue="sky" size="xs">JSON</HueTag>
+          <HueTag tone="neutral" size="xs">JSON</HueTag>
         </span>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <pre className="rounded-[12px] glaze-on-dark bg-glaze-ink p-3 text-2xs text-glaze-n0">{'{ "compilerOptions": { "strict": true } }'}</pre>
+        <pre className="rounded-inner glaze-on-dark bg-glaze-ink p-3 text-2xs text-glaze-n0">{'{ "compilerOptions": { "strict": true } }'}</pre>
       </CollapsibleContent>
     </Collapsible>
   )
@@ -1847,12 +1847,12 @@ export function Example() {
   'scroll-area': {
     hero: {
       render: () => (
-        <ScrollArea className="h-44 w-full max-w-md rounded-[18px] bg-glaze-n25 p-4">
+        <ScrollArea className="h-44 w-full max-w-md rounded-inner bg-glaze-n25 p-4">
           <div className="flex flex-col gap-2.5">
             {Array.from({ length: 10 }, (_, i) => (
-              <div key={i} className="flex items-center justify-between rounded-[12px] bg-glaze-n0 px-3.5 py-2.5 text-sm">
+              <div key={i} className="flex items-center justify-between rounded-control bg-glaze-n0 px-3.5 py-2.5 text-sm">
                 <span className="font-semibold">集群事件记录 #{i + 1}</span>
-                <span className="text-glaze-n500">12:0{i}</span>
+                <span className="text-glaze-n600">12:0{i}</span>
               </div>
             ))}
           </div>
@@ -1862,10 +1862,10 @@ export function Example() {
 
 export function Example() {
   return (
-    <ScrollArea className="h-44 rounded-[18px] bg-glaze-n25 p-4">
+    <ScrollArea className="h-44 rounded-inner bg-glaze-n25 p-4">
       <div className="flex flex-col gap-2.5">
         {Array.from({ length: 10 }, (_, i) => (
-          <div key={i} className="rounded-[12px] bg-glaze-n0 px-3.5 py-2.5 text-sm">
+          <div key={i} className="rounded-control bg-glaze-n0 px-3.5 py-2.5 text-sm">
             集群事件记录 #{i + 1}
           </div>
         ))}
@@ -1880,12 +1880,12 @@ export function Example() {
         title: '横向滚动',
         description: '内层设 w-max，children 里加横向 ScrollBar。',
         render: () => (
-          <ScrollArea className="w-full max-w-lg rounded-[18px] bg-glaze-n25 p-4">
+          <ScrollArea className="w-full max-w-lg rounded-inner bg-glaze-n25 p-4">
             <div className="flex w-max gap-3 pb-1">
-              {(['sky', 'mint', 'peach', 'lilac', 'rose', 'aqua', 'periwinkle'] as const).map((hue, idx) => (
+              {(['accent', 'sky', 'mint', 'peach', 'lilac', 'rose', 'aqua'] as const).map((hue, idx) => (
                 <div
                   key={hue}
-                  className="flex h-24 w-32 shrink-0 flex-col justify-between rounded-[16px] bg-glaze-n0 p-3"
+                  className="flex h-24 w-32 shrink-0 flex-col justify-between rounded-inner bg-glaze-n0 p-3"
                 >
                   <HueTag hue={hue} size="xs">{hue}</HueTag>
                   <span className="font-glaze-display text-lg font-semibold">0{idx + 1}</span>
@@ -1900,10 +1900,10 @@ import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
 
 export function Example() {
   return (
-    <ScrollArea className="w-full max-w-lg rounded-[18px] bg-glaze-n25 p-4">
+    <ScrollArea className="w-full max-w-lg rounded-inner bg-glaze-n25 p-4">
       <div className="flex w-max gap-3">
         {(['sky', 'mint', 'peach', 'lilac', 'rose'] as const).map((hue) => (
-          <div key={hue} className="h-24 w-32 shrink-0 rounded-[16px] bg-glaze-n0 p-3">
+          <div key={hue} className="h-24 w-32 shrink-0 rounded-inner bg-glaze-n0 p-3">
             <HueTag hue={hue} size="xs">{hue}</HueTag>
           </div>
         ))}
@@ -1917,9 +1917,9 @@ export function Example() {
         id: 'both-axes',
         title: '双向滚动',
         render: () => (
-          <ScrollArea className="h-44 w-full max-w-lg rounded-[18px] bg-glaze-n25 p-3">
-            <div className="w-[640px] rounded-[12px] bg-glaze-n0 p-3 text-xs">
-              <div className="grid grid-cols-5 border-b border-glaze-n150 pb-2 font-bold text-glaze-n600">
+          <ScrollArea className="h-44 w-full max-w-lg rounded-inner bg-glaze-n25 p-3">
+            <div className="w-[640px] rounded-inner bg-glaze-n0 p-3 text-xs">
+              <div className="grid grid-cols-5 border-b border-glaze-n150 pb-2 font-medium text-glaze-n600">
                 <span>节点</span>
                 <span>区域</span>
                 <span>CPU</span>
@@ -1928,7 +1928,7 @@ export function Example() {
               </div>
               {Array.from({ length: 8 }, (_, i) => (
                 <div key={i} className="grid grid-cols-5 border-b border-glaze-n50 py-2 last:border-0">
-                  <span className="font-semibold">edge-0{i + 1}</span>
+                  <span className="font-medium">edge-0{i + 1}</span>
                   <span>cn-shanghai</span>
                   <span>{24 + i * 5}%</span>
                   <span>{41 + i * 3}%</span>
@@ -1943,8 +1943,8 @@ export function Example() {
 
 export function Example() {
   return (
-    <ScrollArea className="h-44 w-full max-w-lg rounded-[18px] bg-glaze-n25 p-3">
-      <div className="w-[640px] rounded-[12px] bg-glaze-n0 p-4">
+    <ScrollArea className="h-44 w-full max-w-lg rounded-inner bg-glaze-n25 p-3">
+      <div className="w-[640px] rounded-inner bg-glaze-n0 p-4">
         {/* 宽表格内容 */}
       </div>
       <ScrollBar orientation="horizontal" />
@@ -1994,7 +1994,7 @@ export function Example() {
         render: () => (
           <Tile tone="white" className="w-full max-w-sm">
             <div className="flex items-center justify-between">
-              <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">华东主集群</span>
+              <span className="font-glaze-display text-base font-semibold text-glaze-n900">华东主集群</span>
               <HueTag hue="mint" size="xs">运行中</HueTag>
             </div>
             <p className="m-0 mt-1 text-sm text-glaze-n700">cn-sh-01 · Kubernetes 1.31</p>
@@ -2014,7 +2014,7 @@ import { Tile } from '@/components/ui/tile'
 export function Example() {
   return (
     <Tile tone="white">
-      <div className="font-bold">华东主集群</div>
+      <div className="font-semibold">华东主集群</div>
       <Separator className="my-4" />
       <div className="flex h-5 items-center gap-3 text-xs">
         <span>14 节点</span>
@@ -2030,12 +2030,12 @@ export function Example() {
         title: '操作栏分隔',
         minHeight: 140,
         render: () => (
-          <div className="flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4">
-            <span className="text-sm font-semibold text-glaze-sky-900">在线 14</span>
+          <div className="flex h-10 items-center gap-3 rounded-control bg-glaze-n25 px-4">
+            <span className="text-sm font-semibold text-glaze-n900">在线 14</span>
             <Separator orientation="vertical" className="h-4" />
             <span className="text-sm font-medium text-glaze-n700">P95 18ms</span>
             <Separator orientation="vertical" className="h-4" />
-            <Button size="sm" variant="soft" hue="periwinkle">刷新</Button>
+            <Button size="sm" variant="soft">刷新</Button>
           </div>
         ),
         code: `import { Button } from '@/components/ui/button'
@@ -2043,7 +2043,7 @@ import { Separator } from '@/components/ui/separator'
 
 export function Example() {
   return (
-    <div className="flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4">
+    <div className="flex h-10 items-center gap-3 rounded-control bg-glaze-n25 px-4">
       <span>在线 14</span>
       <Separator orientation="vertical" className="h-4" />
       <span>P95 18ms</span>
@@ -2109,7 +2109,7 @@ export function Example() {
           </TabsList>
         </Tabs>
         <Input placeholder="ابحث..." />
-        <Progress value={74} hue="aqua">
+        <Progress value={74}>
           <ProgressValue />
         </Progress>
       </div>
@@ -2124,9 +2124,9 @@ export function Example() {
         render: () => (
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
             <DirectionProvider direction="ltr">
-              <div dir="ltr" className="flex flex-col gap-3 rounded-[18px] bg-glaze-n25 p-4">
+              <div dir="ltr" className="flex flex-col gap-3 rounded-inner bg-glaze-n25 p-4">
                 <span className="text-xs font-medium text-glaze-n600">从左到右</span>
-                <Slider defaultValue={70} hue="sky">
+                <Slider defaultValue={70}>
                   <div className="flex items-center justify-between">
                     <SliderLabel>进度</SliderLabel>
                     <SliderValue>{([value]) => `${value}%`}</SliderValue>
@@ -2136,9 +2136,9 @@ export function Example() {
               </div>
             </DirectionProvider>
             <DirectionProvider direction="rtl">
-              <div dir="rtl" className="flex flex-col gap-3 rounded-[18px] bg-glaze-n25 p-4">
+              <div dir="rtl" className="flex flex-col gap-3 rounded-inner bg-glaze-n25 p-4">
                 <span className="text-xs font-medium text-glaze-n600">从右到左</span>
-                <Slider defaultValue={70} hue="periwinkle">
+                <Slider defaultValue={70}>
                   <div className="flex items-center justify-between">
                     <SliderLabel>التقدم</SliderLabel>
                     <SliderValue>{([value]) => `${value}%`}</SliderValue>
@@ -2156,7 +2156,7 @@ export function Example() {
   return (
     <div className="grid grid-cols-2 gap-4">
       <DirectionProvider direction="ltr">
-        <Slider dir="ltr" defaultValue={70} hue="sky">
+        <Slider dir="ltr" defaultValue={70}>
           <div className="flex items-center justify-between">
             <SliderLabel>进度</SliderLabel>
             <SliderValue />
@@ -2199,21 +2199,21 @@ export function Example() {
             </TableHeader>
             <TableBody>
               <TableRow>
-                <TableCell className="font-bold">k8s-sh-01</TableCell>
-                <TableCell><HueTag hue="periwinkle" size="sm">Ingress</HueTag></TableCell>
+                <TableCell className="font-medium">k8s-sh-01</TableCell>
+                <TableCell><HueTag size="sm">Ingress</HueTag></TableCell>
                 <TableCell><StatusPill status="normal">在线</StatusPill></TableCell>
                 <TableCell className="text-right font-glaze-mono">38%</TableCell>
                 <TableCell className="text-right font-glaze-mono">12.4 GB</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="font-bold">k8s-sh-02</TableCell>
+                <TableCell className="font-medium">k8s-sh-02</TableCell>
                 <TableCell><HueTag hue="mint" size="sm">Postgres</HueTag></TableCell>
                 <TableCell><StatusPill status="normal">在线</StatusPill></TableCell>
                 <TableCell className="text-right font-glaze-mono">64%</TableCell>
                 <TableCell className="text-right font-glaze-mono">48.2 GB</TableCell>
               </TableRow>
               <TableRow data-state="selected">
-                <TableCell className="font-bold">k8s-sg-01</TableCell>
+                <TableCell className="font-medium">k8s-sg-01</TableCell>
                 <TableCell><HueTag hue="aqua" size="sm">Worker</HueTag></TableCell>
                 <TableCell><StatusPill status="warning">高负载</StatusPill></TableCell>
                 <TableCell className="text-right font-glaze-mono">72%</TableCell>
@@ -2258,14 +2258,14 @@ export function Example() {
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell className="font-bold">k8s-sh-01</TableCell>
-          <TableCell><HueTag hue="periwinkle" size="sm">Ingress</HueTag></TableCell>
+          <TableCell className="font-medium">k8s-sh-01</TableCell>
+          <TableCell><HueTag size="sm">Ingress</HueTag></TableCell>
           <TableCell><StatusPill status="normal">在线</StatusPill></TableCell>
           <TableCell className="text-right font-glaze-mono">38%</TableCell>
           <TableCell className="text-right font-glaze-mono">12.4 GB</TableCell>
         </TableRow>
         <TableRow data-state="selected">
-          <TableCell className="font-bold">k8s-sg-01</TableCell>
+          <TableCell className="font-medium">k8s-sg-01</TableCell>
           <TableCell><HueTag hue="aqua" size="sm">Worker</HueTag></TableCell>
           <TableCell><StatusPill status="warning">高负载</StatusPill></TableCell>
           <TableCell className="text-right font-glaze-mono">72%</TableCell>
@@ -2303,7 +2303,7 @@ export function Example() {
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell className="font-bold">k8s-sh-01</TableCell>
+          <TableCell className="font-medium">k8s-sh-01</TableCell>
           <TableCell className="text-right font-glaze-mono">38%</TableCell>
         </TableRow>
       </TableBody>
@@ -2330,7 +2330,7 @@ export function Example() {
               <TableBody>
                 {Array.from({ length: 10 }, (_, i) => (
                   <TableRow key={i}>
-                    <TableCell className="font-bold">edge-node-{String(i + 1).padStart(2, '0')}</TableCell>
+                    <TableCell className="font-medium">edge-node-{String(i + 1).padStart(2, '0')}</TableCell>
                     <TableCell>{i % 2 === 0 ? '华东 · 上海' : '亚太 · 新加坡'}</TableCell>
                     <TableCell>
                       <StatusPill size="sm" status={i === 6 ? 'warning' : 'normal'}>
@@ -2359,7 +2359,7 @@ export function Example() {
       <TableBody>
         {Array.from({ length: 10 }, (_, i) => (
           <TableRow key={i}>
-            <TableCell className="font-bold">edge-node-0{i + 1}</TableCell>
+            <TableCell className="font-medium">edge-node-0{i + 1}</TableCell>
             <TableCell>华东 · 上海</TableCell>
             <TableCell className="text-right font-glaze-mono">{22 + i * 6}%</TableCell>
           </TableRow>
@@ -2411,7 +2411,7 @@ const columns = [
     helper.accessor('service', { header: '服务名称' }),
     helper.accessor('region', {
       header: '区域',
-      cell: (info) => <HueTag hue="sky" size="sm">{info.getValue()}</HueTag>,
+      cell: (info) => <span className="text-glaze-n700">{info.getValue()}</span>,
     }),
     helper.accessor('latency', {
       header: 'P99 延迟',
@@ -3119,7 +3119,7 @@ export function Example() {
             </TimelineItem>
             <TimelineItem status="info">
               <TimelineConnector />
-              <TimelineDot color="var(--glaze-lilac-500)"><Pulse size={12} weight="bold" /></TimelineDot>
+              <TimelineDot color="var(--glaze-accent-500)"><Pulse size={12} weight="bold" /></TimelineDot>
               <TimelineContent>
                 <TimelineTitle>切换流量镜像（自定义颜色）</TimelineTitle>
                 <TimelineTime>10:15</TimelineTime>
@@ -3169,7 +3169,7 @@ export function Example() {
       </TimelineItem>
       <TimelineItem status="info">
         <TimelineConnector />
-        <TimelineDot color="var(--glaze-lilac-500)"><Pulse size={12} weight="bold" /></TimelineDot>
+        <TimelineDot color="var(--glaze-accent-500)"><Pulse size={12} weight="bold" /></TimelineDot>
         <TimelineContent>
           <TimelineTitle>切换流量镜像</TimelineTitle>
           <TimelineTime>10:15</TimelineTime>
@@ -3388,7 +3388,7 @@ export function Example() {
                 </StepperItem>
               </Stepper>
             </Tile>
-            <Tile tone="sky" className="min-h-0 p-5">
+            <Tile tone="accent" className="min-h-0 p-5">
               <Stepper activeStep={2} orientation="horizontal">
                 <StepperItem step={0}>
                   <StepperIndicator />

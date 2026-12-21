@@ -25,7 +25,6 @@ import {
 } from '@/components/ui/ai-confirmation'
 import type { AiContextUsage } from '@/components/ui/ai-context-meter'
 import type { BulletItem } from '@/components/ui/bullet-chart'
-import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
@@ -145,8 +144,8 @@ const DEFAULT_TRACE_SPANS: AiTraceSpanItem[] = [
 ]
 
 const DEFAULT_QUALITY_METRICS: BulletItem[] = [
-  { label: '提示词缓存命中率', value: 74, target: 70, max: 100, unit: '%', hue: 'mint' },
-  { label: 'P95 首字延迟', value: 640, target: 800, max: 1200, unit: 'ms', hue: 'sky' },
+  { label: '提示词缓存命中率', value: 74, target: 70, max: 100, unit: '%' },
+  { label: 'P95 首字延迟', value: 640, target: 800, max: 1200, unit: 'ms' },
 ]
 
 export function AiAgentOpsBlock({
@@ -194,7 +193,7 @@ export function AiAgentOpsBlock({
       {(title || subtitle) && (
         <div>
           {title && (
-            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               {title}
             </h2>
           )}
@@ -210,7 +209,7 @@ export function AiAgentOpsBlock({
           value={activeAgentCount}
           unit="个"
           icon={<Robot size={18} weight="duotone" />}
-          tone="periwinkle"
+          tone="accent"
           className="min-h-40"
         />
         <MetricCard
@@ -218,15 +217,14 @@ export function AiAgentOpsBlock({
           value={pendingCount}
           unit="项"
           icon={<ShieldWarning size={18} weight="duotone" />}
-          tone="peach"
+          tone="white"
           className="min-h-40"
         />
         <AiTokenBudgetCard
           label="今日 Token 预算"
           usage={tokenUsage}
           cacheHitRate={cacheHitRate}
-          hue="mint"
-          tone="mint"
+          tone="white"
           className="min-h-40"
         />
       </div>
@@ -235,7 +233,7 @@ export function AiAgentOpsBlock({
         <Tile size="f" tone="white" className="justify-start gap-4 lg:col-span-5">
           <div className="flex items-center justify-between">
             <span className="font-glaze-display text-base font-semibold">待审批队列</span>
-            <HueTag hue="peach" size="xs">{pendingCount} 待处理</HueTag>
+            <span className="text-xs text-glaze-n600">{pendingCount} 待处理</span>
           </div>
           <div className="flex flex-col gap-3">
             {approvals.map((item) => (
@@ -274,13 +272,13 @@ export function AiAgentOpsBlock({
               {agents.map((agent) => (
                 <div
                   key={agent.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 py-2.5"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-inner bg-glaze-n25 px-3.5 py-2.5"
                 >
                   <div className="min-w-0">
                     <div className="text-sm font-medium text-glaze-n900">{agent.name}</div>
-                    <div className="truncate text-xs text-glaze-n600">{agent.task}</div>
+                    <div className="truncate text-sm text-glaze-n600">{agent.task}</div>
                   </div>
-                  <div className="flex items-center gap-3 font-glaze-mono text-xs text-glaze-n600 tabular-nums">
+                  <div className="flex items-center gap-3 text-xs text-glaze-n600 tabular-nums">
                     <span>{agent.tokens} tok</span>
                     <span>{agent.latency}</span>
                     <StatusPill status={agent.status} size="sm">{agent.statusLabel}</StatusPill>

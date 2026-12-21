@@ -218,11 +218,8 @@ export function SocialHubBannerCard({
             </span>
             {audienceDelta && (
               <span
-                className="rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium"
-                style={{
-                  backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
-                  color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
-                }}
+                className="text-xs font-medium tabular-nums"
+                style={{ color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink }}
               >
                 {audienceDelta}
               </span>

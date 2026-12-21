@@ -102,7 +102,7 @@ const DEFAULT_ITEMS: ApprovalCenterItem[] = [
     code: 'OA-2026-0401',
     title: 'Q1 云服务 GPU 算力扩容采购',
     category: '采购合同',
-    requester: { name: '许明哲', role: '基础架构组', initials: '许', hue: 'periwinkle' },
+    requester: { name: '许明哲', role: '基础架构组', initials: '许', hue: 'accent' },
     summary: '华东推理集群新增 4 台 8 卡节点包年资源，含专线带宽与灾备快照额度。',
     amountOrMeta: '¥148,000',
     submittedAt: '12 分钟前',
@@ -121,7 +121,7 @@ const DEFAULT_ITEMS: ApprovalCenterItem[] = [
     code: 'REL-2026-0192',
     title: '支付网关 v4.12 生产窗口发布',
     category: '发布审批',
-    requester: { name: '周明远', role: '核心链路 SRE', initials: '周', hue: 'sky' },
+    requester: { name: '周明远', role: '核心链路 SRE', initials: '周', hue: 'aqua' },
     summary: '包含幂等锁优化与渠道超时降级策略，预发压测 30 分钟零报错，计划 20:00 灰度。',
     amountOrMeta: 'P1 变更',
     submittedAt: '36 分钟前',
@@ -139,7 +139,7 @@ const DEFAULT_ITEMS: ApprovalCenterItem[] = [
     code: 'EXP-2026-0885',
     title: '深圳客户现场实施差旅报销',
     category: '费用报销',
-    requester: { name: '苏砚清', role: '解决方案架构师', initials: '苏', hue: 'peach' },
+    requester: { name: '苏砚清', role: '解决方案架构师', initials: '苏', hue: 'lilac' },
     summary: '12 月 15–17 日赴华南大客户现场部署及培训，含往返机票、住宿与市内交通。',
     amountOrMeta: '¥4,620',
     submittedAt: '2 小时前',
@@ -157,7 +157,7 @@ const DEFAULT_ITEMS: ApprovalCenterItem[] = [
     code: 'IAM-2026-0317',
     title: '生产只读审计数据库临时权限',
     category: '权限申请',
-    requester: { name: '林思瑶', role: '数据安全工程师', initials: '林', hue: 'mint' },
+    requester: { name: '林思瑶', role: '数据安全工程师', initials: '林', hue: 'accent' },
     summary: '申请 prod-audit-ro 角色 24 小时只读权限，用于年度等保日志抽样核验。',
     amountOrMeta: '24 小时',
     submittedAt: '昨天 17:30',
@@ -384,12 +384,12 @@ export function WorkspaceApprovalCenterBlock({
       {selectedPendingIds.length > 0 && (
         <Tile
           size="f"
-          tone="periwinkle"
+          tone="accent"
           className="flex-row flex-wrap items-center justify-between gap-3 py-4"
         >
           <div className="flex items-center gap-2.5">
-            <CheckCircle size={18} weight="fill" className="text-glaze-periwinkle-700" />
-            <span className="text-sm font-semibold">
+            <CheckCircle size={18} weight="fill" className="text-glaze-accent-700" />
+            <span className="text-sm font-medium">
               已选择 {selectedPendingIds.length} 项待审批单据
             </span>
           </div>
@@ -424,7 +424,7 @@ export function WorkspaceApprovalCenterBlock({
       {visibleItems.length === 0 ? (
         <Tile size="f" tone="white">
           <EmptyState size="md">
-            <EmptyStateIcon icon={CheckIcon} hue="mint" />
+            <EmptyStateIcon icon={CheckIcon} hue="accent" />
             <EmptyStateTitle>当前列表为空</EmptyStateTitle>
             <EmptyStateDescription>所有待办已处理完成，或可切换上方筛选查看历史单据</EmptyStateDescription>
           </EmptyState>
@@ -447,7 +447,7 @@ export function WorkspaceApprovalCenterBlock({
                     <span className="font-glaze-mono text-xs font-medium text-glaze-n600">
                       {item.code}
                     </span>
-                    <span className="text-xs text-glaze-n500">· {item.project}</span>
+                    <span className="text-xs text-glaze-n600">· {item.project}</span>
                   </div>
                   <Button size="sm" variant="ghost" onClick={() => openInspector(item)}>
                     <Eye size={14} weight="bold" />
@@ -484,7 +484,7 @@ export function WorkspaceApprovalCenterBlock({
             <>
               <DrawerHeader>
                 <div className="flex flex-wrap items-center gap-2">
-                  <HueTag hue={inspectedItem.requester.hue} size="xs">
+                  <HueTag size="xs">
                     {inspectedItem.category}
                   </HueTag>
                   <span className="font-glaze-mono text-xs text-glaze-n600">
@@ -504,7 +504,7 @@ export function WorkspaceApprovalCenterBlock({
                       <AvatarFallback>{inspectedItem.requester.initials}</AvatarFallback>
                     </Avatar>
                     <div>
-                      <div className="text-sm font-semibold text-glaze-n900">
+                      <div className="text-sm font-medium text-glaze-n900">
                         {inspectedItem.requester.name}
                       </div>
                       {inspectedItem.requester.role && (
@@ -514,7 +514,7 @@ export function WorkspaceApprovalCenterBlock({
                       )}
                     </div>
                   </div>
-                  <span className="font-glaze-display text-xl font-bold tabular-nums text-glaze-n900">
+                  <span className="font-glaze-display text-xl font-semibold tabular-nums text-glaze-n900">
                     {inspectedItem.amountOrMeta}
                   </span>
                 </div>
@@ -549,7 +549,7 @@ export function WorkspaceApprovalCenterBlock({
 
                 <div className="flex flex-col gap-2.5">
                   <div className="flex items-center gap-1.5 text-sm font-medium text-glaze-n900">
-                    <ClockCounterClockwise size={15} weight="bold" className="text-glaze-periwinkle-700" />
+                    <ClockCounterClockwise size={15} weight="bold" className="text-glaze-accent-700" />
                     <span>审批进度</span>
                   </div>
                   <div className="flex flex-col gap-2">
@@ -574,7 +574,7 @@ export function WorkspaceApprovalCenterBlock({
                           <span className="text-glaze-n700">{step.role}</span>
                         </div>
                         {step.time && (
-                          <span className="font-glaze-mono text-xs tabular-nums text-glaze-n500">
+                          <span className="text-xs tabular-nums text-glaze-n600">
                             {step.time}
                           </span>
                         )}

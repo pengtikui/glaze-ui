@@ -57,7 +57,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
 import { useToast } from '@/components/ui/toast'
-import type { Hue } from '@/lib/tokens'
+import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 const HUE_OPTIONS: { value: Hue; label: string }[] = [
   { value: 'sky', label: '天蓝' },
@@ -69,11 +69,11 @@ const HUE_OPTIONS: { value: Hue; label: string }[] = [
 ]
 
 const NAS_STORAGE_NODES = [
-  { name: '4K 影音库', size: 4.8, hue: 'lilac' as const },
-  { name: 'Immich 原图', size: 2.6, hue: 'rose' as const },
-  { name: 'Time Machine', size: 1.9, hue: 'sky' as const },
-  { name: '容器与虚拟机', size: 1.2, hue: 'periwinkle' as const },
-  { name: '监控录像', size: 0.9, hue: 'peach' as const },
+  { name: '4K 影音库', size: 4.8, hue: 'accent' as const },
+  { name: 'Immich 原图', size: 2.6, hue: 'accent' as const },
+  { name: 'Time Machine', size: 1.9, hue: 'accent' as const },
+  { name: '容器与虚拟机', size: 1.2, hue: 'accent' as const },
+  { name: '监控录像', size: 0.9, hue: 'accent' as const },
 ]
 
 const INITIAL_DOCKER_LOGS: LiveLogEntry[] = [
@@ -134,19 +134,19 @@ export function HomelabDemoPage() {
   const [addOpen, setAddOpen] = React.useState(false)
   const [newName, setNewName] = React.useState('')
   const [newUrl, setNewUrl] = React.useState('http://10.10.10.')
-  const [newHue, setNewHue] = React.useState<Hue>('sky')
+  const [newHue, setNewHue] = React.useState<Hue>('aqua')
 
   const [services, setServices] = React.useState<
     { id: string; name: string; icon: FeatureIconProps['icon']; hue: Hue; count?: number; url: string }[]
   >([
-    { id: 'dsm', name: '群晖 NAS', icon: HardDriveIcon, hue: 'sky', url: '10.10.10.20:5000' },
-    { id: 'owrt', name: 'OpenWrt', icon: RouterIcon, hue: 'aqua', url: '10.10.10.1' },
-    { id: 'graf', name: 'Grafana', icon: ActivityIcon, hue: 'peach', count: 1, url: '10.10.10.32:3000' },
-    { id: 'ha', name: '智能家居', icon: HomeIcon, hue: 'mint', url: '10.10.10.35:8123' },
-    { id: 'immich', name: '家庭相册', icon: ImagesIcon, hue: 'rose', url: '10.10.10.20:2283' },
-    { id: 'jelly', name: '影音库', icon: FilmIcon, hue: 'lilac', url: '10.10.10.20:8096' },
-    { id: 'pve', name: 'Proxmox', icon: ServerIcon, hue: 'periwinkle', url: '10.10.10.10:8006' },
-    { id: 'adg', name: 'AdGuard', icon: ShieldIcon, hue: 'lemon', url: '10.10.10.1:3001' },
+    { id: 'dsm', name: '群晖 NAS', icon: HardDriveIcon, hue: 'accent', url: '10.10.10.20:5000' },
+    { id: 'owrt', name: 'OpenWrt', icon: RouterIcon, hue: 'accent', url: '10.10.10.1' },
+    { id: 'graf', name: 'Grafana', icon: ActivityIcon, hue: 'accent', count: 1, url: '10.10.10.32:3000' },
+    { id: 'ha', name: '智能家居', icon: HomeIcon, hue: 'accent', url: '10.10.10.35:8123' },
+    { id: 'immich', name: '家庭相册', icon: ImagesIcon, hue: 'accent', url: '10.10.10.20:2283' },
+    { id: 'jelly', name: '影音库', icon: FilmIcon, hue: 'accent', url: '10.10.10.20:8096' },
+    { id: 'pve', name: 'Proxmox', icon: ServerIcon, hue: 'accent', url: '10.10.10.10:8006' },
+    { id: 'adg', name: 'AdGuard', icon: ShieldIcon, hue: 'accent', url: '10.10.10.1:3001' },
   ])
 
   const handleAddService = (e: React.FormEvent) => {
@@ -170,10 +170,10 @@ export function HomelabDemoPage() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="glaze-accent-aqua flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+          <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
             晚上好，内网一切正常
           </h1>
           <p className="m-0 text-base text-glaze-n700">
@@ -263,7 +263,7 @@ export function HomelabDemoPage() {
 
       <Grid>
         <StatusCard
-          tone="mint"
+          tone="white"
           label="网络状态"
           statusText="全部在线"
           status="normal"
@@ -271,20 +271,20 @@ export function HomelabDemoPage() {
           animated
         />
         <MetricCard
-          tone="sky"
+          tone="accent"
           label="当前下行带宽"
           value="312"
           unit="Mbps"
           icon={<WifiHigh size={18} weight="bold" />}
         />
         <GaugeCard
-          tone="white"
+          tone="accent"
           label="PVE 宿主 CPU"
           percent={28}
           description="Intel N100 · 44°C"
         />
         <ProgressCard
-          tone="peach"
+          tone="white"
           label="群晖 RAID 空间"
           percent={71}
           description="已用 11.4 TB / 共 16 TB"
@@ -309,7 +309,7 @@ export function HomelabDemoPage() {
         />
 
         <ServerRackCard
-          tone="ink"
+          tone="aqua-dark"
           rackName="核心机柜"
           blades={[
             { id: 'NODE-01', role: 'Proxmox 主机', load: 32, status: 'normal', temp: '44°C' },
@@ -341,7 +341,7 @@ export function HomelabDemoPage() {
           checked={autoBackup}
           onCheckedChange={setAutoBackup}
           icon={DatabaseIcon}
-          iconHue="aqua"
+          iconHue="accent"
         />
         <SwitchCard
           tone="white"
@@ -350,7 +350,7 @@ export function HomelabDemoPage() {
           checked={dnsGuard}
           onCheckedChange={setDnsGuard}
           icon={ShieldIcon}
-          iconHue="mint"
+          iconHue="accent"
         />
 
         <SignalStrengthCard
@@ -361,7 +361,7 @@ export function HomelabDemoPage() {
           band="Wi-Fi 6E · 160MHz"
         />
         <DiskTempCard
-          tone="coral"
+          tone="white"
           label="NVMe 缓存温度"
           tempC={46}
           maxC={75}
@@ -376,7 +376,7 @@ export function HomelabDemoPage() {
           active={23}
         />
         <QuickEntryCard
-          tone="lilac"
+          tone="accent"
           title="查看 VLAN 拓扑"
           subtitle="4 个子网"
           icon={NetworkIcon}
@@ -433,6 +433,21 @@ export function HomelabDemoPage() {
           }}
         />
 
+        <DistributionBarCard
+          tone="white"
+          title="今日流量分布"
+          total="184.2"
+          unit="GB"
+          summary="近 24 小时"
+          segments={[
+            { name: '群晖 NAS', percent: 41, amount: '76 GB', color: HUE_PALETTES.accent[700] },
+            { name: 'Jellyfin', percent: 26, amount: '48 GB', color: HUE_PALETTES.accent[500] },
+            { name: 'Immich', percent: 17, amount: '32 GB', color: HUE_PALETTES.accent[300] },
+            { name: 'AI 节点', percent: 10, amount: '18 GB', color: 'var(--glaze-n400)' },
+            { name: '其他设备', percent: 6, amount: '10 GB', color: 'var(--glaze-n300)' },
+          ]}
+        />
+
         <JsonInspectorCard
           size="f"
           tone="white"
@@ -444,22 +459,6 @@ export function HomelabDemoPage() {
           defaultExpandDepth={2}
         />
 
-        <DistributionBarCard
-          size="f"
-          tone="white"
-          title="今日流量分布"
-          total="184.2"
-          unit="GB"
-          summary="近 24 小时"
-          segments={[
-            { name: '群晖 NAS', percent: 41, amount: '76 GB', hue: 'periwinkle' },
-            { name: 'Jellyfin', percent: 26, amount: '48 GB', hue: 'sky' },
-            { name: 'Immich', percent: 17, amount: '32 GB', hue: 'mint' },
-            { name: 'AI 节点', percent: 10, amount: '18 GB', hue: 'peach' },
-            { name: '其他设备', percent: 6, amount: '10 GB', hue: 'lilac' },
-          ]}
-        />
-
         <HierarchyCard
           tone="white"
           rootTitle="HomeLab Core"
@@ -468,14 +467,14 @@ export function HomelabDemoPage() {
           groups={[
             {
               mark: <Broadcast size={16} />,
-              hue: 'aqua',
+              hue: 'accent',
               name: '基础设施',
               meta: 'VLAN 10',
               status: 'normal',
               statusLabel: '在线',
               children: [
-                { name: 'OpenWrt 主路由', tag: 'GW', tagHue: 'aqua', meta: '10.10.10.1', status: 'normal' },
-                { name: 'AdGuard DNS', tag: 'DNS', tagHue: 'mint', meta: '拦截 1.2w/日', status: 'normal' },
+                { name: 'OpenWrt 主路由', tag: 'GW', tagHue: 'accent', meta: '10.10.10.1', status: 'normal' },
+                { name: 'AdGuard DNS', tag: 'DNS', tagHue: 'accent', meta: '拦截 1.2w/日', status: 'normal' },
               ],
             },
             {
@@ -486,7 +485,7 @@ export function HomelabDemoPage() {
               status: 'normal',
               statusLabel: '运行中',
               children: [
-                { name: '群晖 DS920+', tag: 'NAS', tagHue: 'sky', meta: '71% 已用', status: 'normal' },
+                { name: '群晖 DS920+', tag: 'NAS', tagHue: 'lilac', meta: '71% 已用', status: 'normal' },
                 { name: 'Jellyfin 4K', tag: 'Media', tagHue: 'lilac', meta: '2 路硬解中', status: 'normal' },
               ],
             },
@@ -498,7 +497,7 @@ export function HomelabDemoPage() {
               status: 'normal',
               statusLabel: '62 台',
               children: [
-                { name: 'Home Assistant', tag: 'IoT', tagHue: 'mint', meta: '延迟 8ms', status: 'normal' },
+                { name: 'Home Assistant', tag: 'IoT', tagHue: 'peach', meta: '延迟 8ms', status: 'normal' },
                 { name: 'Zigbee2MQTT', tag: 'Mesh', tagHue: 'peach', meta: '网关在线', status: 'normal' },
               ],
             },

@@ -139,6 +139,7 @@ import type { ComponentDemoGroup } from '@/docs/examples/types'
 import { useTheme } from '@/lib/theme'
 
 const ALL_HUES = [
+  'accent',
   'sky',
   'mint',
   'peach',
@@ -167,7 +168,6 @@ function ButtonLoadingDemo() {
       </Button>
       <Button
         variant="soft"
-        hue="sky"
         render={<a href="#examples" className="no-underline" />}
         nativeButton={false}
       >
@@ -229,7 +229,6 @@ function SliderMarksDemo() {
         min={0}
         max={3}
         step={1}
-        hue="periwinkle"
       >
         <div className="flex items-center justify-between">
           <SliderLabel>推理强度</SliderLabel>
@@ -454,7 +453,7 @@ function CheckboxGroupParentDemo() {
     audit: '安全审计日志',
   }
   return (
-    <div className="w-full max-w-xs rounded-[18px] bg-glaze-n25 p-4">
+    <div className="w-full max-w-xs rounded-inner bg-glaze-n25 p-4">
       <CheckboxGroup
         value={selected}
         onValueChange={setSelected}
@@ -513,7 +512,7 @@ function RadioCardDemo() {
         ].map((item) => (
           <label
             key={item.value}
-            className="flex w-full cursor-pointer items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 select-none transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500 has-data-checked:ring-inset"
+            className="flex w-full cursor-pointer items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 select-none transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-glaze-n150 has-data-checked:bg-glaze-accent-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-accent-500 has-data-checked:ring-inset"
           >
             <Radio value={item.value} />
             <span className="flex flex-col gap-0.5">
@@ -554,7 +553,7 @@ function SwitchHeroDemo() {
         <span>广告拦截</span>
       </label>
       <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
-        <Switch checked={b} onCheckedChange={setB} hue="periwinkle" />
+        <Switch checked={b} onCheckedChange={setB} hue="accent" />
         <span>专注模式</span>
       </label>
       <label className="flex items-center gap-2.5 text-sm text-glaze-n500">
@@ -574,13 +573,13 @@ function SwitchSettingsListDemo() {
   return (
     <div className="flex w-full max-w-md flex-col gap-2.5">
       {[
-        { key: 'autoBackup' as const, title: '每日快照备份', desc: '凌晨 03:00 自动上传对象存储', hue: 'mint' as const },
-        { key: 'edgeCache' as const, title: '边缘智能缓存', desc: '静态资源自动分发至全球 CDN', hue: 'sky' as const },
+        { key: 'autoBackup' as const, title: '每日快照备份', desc: '凌晨 03:00 自动上传对象存储', hue: 'accent' as const },
+        { key: 'edgeCache' as const, title: '边缘智能缓存', desc: '静态资源自动分发至全球 CDN', hue: 'accent' as const },
         { key: 'maintenance' as const, title: '维护模式', desc: '开启后仅允许白名单 IP 访问', hue: 'coral' as const },
       ].map((item) => (
         <label
           key={item.key}
-          className="flex cursor-pointer items-center justify-between gap-4 rounded-[18px] bg-glaze-n25 px-4 py-3"
+          className="flex cursor-pointer items-center justify-between gap-4 rounded-inner bg-glaze-n25 px-4 py-3"
         >
           <div className="flex flex-col">
             <span className="text-sm font-semibold text-glaze-n900">{item.title}</span>
@@ -602,7 +601,7 @@ function SliderHeroDemo() {
   const [range, setRange] = React.useState<[number, number]>([25, 78])
   return (
     <div className="flex w-full max-w-sm flex-col gap-5">
-      <Slider value={val} onValueChange={(v) => setVal(Number(v))} hue="periwinkle">
+      <Slider value={val} onValueChange={(v) => setVal(Number(v))}>
         <div className="flex items-center justify-between">
           <SliderLabel>亮度</SliderLabel>
           <SliderValue>{([value]) => `${value}%`}</SliderValue>
@@ -612,7 +611,6 @@ function SliderHeroDemo() {
       <Slider
         value={range}
         onValueChange={(v) => Array.isArray(v) && setRange([v[0], v[1]])}
-        hue="aqua"
       >
         <div className="flex items-center justify-between">
           <SliderLabel>告警阈值</SliderLabel>
@@ -629,7 +627,7 @@ function SliderInteractiveRadiusDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col items-center gap-5">
       <div
-        className="flex h-20 w-full items-center justify-center bg-glaze-sky-50 font-glaze-display text-base font-semibold text-glaze-sky-900 transition-[border-radius] duration-150"
+        className="flex h-20 w-full items-center justify-center bg-glaze-accent-100 font-glaze-display text-base font-semibold text-glaze-accent-900 transition-[border-radius] duration-150"
         style={{ borderRadius: radius }}
       >
         {radius}px
@@ -640,7 +638,6 @@ function SliderInteractiveRadiusDemo() {
         min={4}
         max={36}
         step={2}
-        hue="sky"
       >
         <div className="flex items-center justify-between">
           <SliderLabel>圆角</SliderLabel>
@@ -972,7 +969,7 @@ function FormCompleteDemo() {
       </div>
 
       {submitted && (
-        <code className="rounded-[12px] bg-glaze-n25 px-3 py-2 font-glaze-mono text-2xs text-glaze-sky-900">
+        <code className="rounded-control bg-glaze-n25 px-3 py-2 font-glaze-mono text-2xs text-glaze-n900">
           {submitted}
         </code>
       )}
@@ -1184,7 +1181,7 @@ function FormDynamicArrayDemo() {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-medium text-glaze-n900">环境变量</span>
-                <HueTag hue="periwinkle" size="xs">
+                <HueTag size="xs">
                   {arrayField.state.value.length} 项
                 </HueTag>
               </div>
@@ -1318,7 +1315,7 @@ function FormDynamicArrayDemo() {
       </div>
 
       {output && (
-        <code className="rounded-[12px] bg-glaze-n25 px-3 py-2 font-glaze-mono text-2xs text-glaze-sky-900 break-all">
+        <code className="rounded-control bg-glaze-n25 px-3 py-2 font-glaze-mono text-2xs text-glaze-n900 break-all">
           {output}
         </code>
       )}
@@ -1411,7 +1408,7 @@ function FormNestedListenersDemo() {
 
           <form.Field name="compute.autoScale">
             {(field) => (
-              <label className="flex h-11 cursor-pointer items-center gap-3 text-sm font-medium text-glaze-n900">
+              <label className="flex h-10 cursor-pointer items-center gap-3 text-sm font-medium text-glaze-n900">
                 <span>弹性伸缩</span>
                 <Switch
                   hue="mint"
@@ -1483,7 +1480,7 @@ function FormNestedListenersDemo() {
       </div>
 
       {result && (
-        <code className="rounded-[12px] bg-glaze-n25 px-3 py-2 font-glaze-mono text-2xs text-glaze-sky-900 break-all">
+        <code className="rounded-control bg-glaze-n25 px-3 py-2 font-glaze-mono text-2xs text-glaze-n900 break-all">
           {result}
         </code>
       )}
@@ -1549,7 +1546,7 @@ function FormRevalidateLogicDemo() {
               ].map((item) => (
                 <label
                   key={item.value}
-                  className="flex cursor-pointer items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 select-none transition-colors hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500 has-data-checked:ring-inset"
+                  className="flex cursor-pointer items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 select-none transition-colors hover:bg-glaze-n150 has-data-checked:bg-glaze-accent-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-accent-500 has-data-checked:ring-inset"
                 >
                   <Radio value={item.value} />
                   <span className="flex flex-col gap-0.5">
@@ -1797,7 +1794,7 @@ function DateRangePickerDemo() {
   })
   const anchor = new Date(2026, 10, 29)
   return (
-    <DateRangePicker value={range} onValueChange={setRange} accent="sky">
+    <DateRangePicker value={range} onValueChange={setRange}>
       <DatePickerTrigger className="w-72">
         <DatePickerValue placeholder="选择统计区间" />
       </DatePickerTrigger>
@@ -1882,7 +1879,6 @@ function CopyButtonFeedbackDemo() {
         <Button
           size="sm"
           variant="soft"
-          hue="sky"
           onClick={() => void copy('cn-sh-cluster-01')}
         >
           {copied ? '已复制集群 ID' : '用 Hook 复制集群 ID'}
@@ -2007,7 +2003,6 @@ function DatePickerConstraintsDemo() {
       onValueChange={setDate}
       formatStr="yyyy年MM月dd日"
       closeOnSelect={false}
-      accent="mint"
     >
       <DatePickerTrigger className="w-60">
         <DatePickerValue placeholder="选择排期日期" />
@@ -2165,7 +2160,7 @@ export const INPUTS_DEMOS: Record<string, ComponentDemoGroup> = {
         <div className="flex flex-wrap items-center gap-2.5">
           <Button variant="primary">保存</Button>
           <Button variant="secondary">取消</Button>
-          <Button variant="soft" hue="periwinkle">预览</Button>
+          <Button variant="soft">预览</Button>
           <Button variant="soft" hue="mint">通过</Button>
           <Button variant="danger">删除</Button>
           <Button variant="ghost">跳过</Button>
@@ -2180,7 +2175,7 @@ export function Example() {
     <div className="flex flex-wrap items-center gap-2.5">
       <Button variant="primary">保存</Button>
       <Button variant="secondary">取消</Button>
-      <Button variant="soft" hue="periwinkle">预览</Button>
+      <Button variant="soft">预览</Button>
       <Button variant="danger">删除</Button>
       <Button variant="ghost">跳过</Button>
       <Button variant="primary" size="icon" aria-label="新增"><Plus size={18} weight="bold" /></Button>
@@ -2233,10 +2228,10 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-wrap gap-2">
+      <Button variant="soft" hue="accent">accent</Button>
       <Button variant="soft" hue="sky">sky</Button>
       <Button variant="soft" hue="mint">mint</Button>
       <Button variant="soft" hue="peach">peach</Button>
-      <Button variant="soft" hue="periwinkle">periwinkle</Button>
     </div>
   )
 }`,
@@ -2285,7 +2280,7 @@ export function Example() {
         {loading && <CircleNotch size={16} className="animate-spin" />}
         <span>{loading ? '部署中' : '部署'}</span>
       </Button>
-      <Button variant="soft" hue="sky" render={<a href="#examples" />} nativeButton={false}>
+      <Button variant="soft" render={<a href="#examples" />} nativeButton={false}>
         <span>查看文档</span>
         <ArrowRight size={15} />
       </Button>
@@ -2343,7 +2338,7 @@ export function Example() {
               <Button variant="secondary" size="sm">重置</Button>
               <Button variant="secondary" size="sm">缩小</Button>
             </ButtonGroup>
-            <Button variant="soft" hue="periwinkle" pressScale={false}>
+            <Button variant="soft" pressScale={false}>
               无按压缩放
             </Button>
           </div>
@@ -2358,7 +2353,7 @@ export function Example() {
         <Button variant="secondary" size="sm">重置</Button>
         <Button variant="secondary" size="sm">缩小</Button>
       </ButtonGroup>
-      <Button variant="soft" hue="periwinkle" pressScale={false}>
+      <Button variant="soft" pressScale={false}>
         无按压缩放
       </Button>
     </div>
@@ -2939,7 +2934,7 @@ export function Example() {
         render: () => (
           <div className="flex flex-wrap items-center gap-6">
             <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-n900">
-              <Checkbox defaultChecked className="data-checked:bg-glaze-mint-500">
+              <Checkbox defaultChecked className="data-checked:bg-glaze-accent-500">
                 <CheckboxIndicator>
                   <Lock size={12} weight="bold" />
                 </CheckboxIndicator>
@@ -2959,7 +2954,7 @@ export function Example() {
   return (
     <div className="flex items-center gap-6">
       <label className="flex items-center gap-2.5 text-sm font-medium">
-        <Checkbox defaultChecked className="data-checked:bg-glaze-mint-500">
+        <Checkbox defaultChecked className="data-checked:bg-glaze-accent-500">
           <CheckboxIndicator>
             <Lock size={12} weight="bold" />
           </CheckboxIndicator>
@@ -3128,14 +3123,14 @@ export function Example() {
   const [plan, setPlan] = React.useState('pro')
   return (
     <RadioGroup value={plan} onValueChange={(v) => setPlan(String(v))}>
-      <label className="flex items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500 has-data-checked:ring-inset">
+      <label className="flex items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 hover:bg-glaze-n150 has-data-checked:bg-glaze-accent-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-accent-500 has-data-checked:ring-inset">
         <Radio value="starter" />
         <span className="flex flex-col gap-0.5">
           <span className="text-sm font-medium">入门版 · 免费</span>
           <span className="text-xs text-glaze-n600">3 个边缘节点</span>
         </span>
       </label>
-      <label className="flex items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500 has-data-checked:ring-inset">
+      <label className="flex items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 hover:bg-glaze-n150 has-data-checked:bg-glaze-accent-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-accent-500 has-data-checked:ring-inset">
         <Radio value="pro" />
         <span className="flex flex-col gap-0.5">
           <span className="text-sm font-medium">专业版 · ¥99 / 月</span>
@@ -3201,7 +3196,7 @@ export function Example() {
               { value: 'safe', label: '稳健模式' },
             ].map((item) => (
               <label key={item.value} className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
-                <Radio value={item.value} className="data-checked:bg-glaze-periwinkle-500">
+                <Radio value={item.value} className="data-checked:bg-glaze-accent-500">
                   <RadioIndicator className="h-2 w-2 rounded-full bg-glaze-on-accent" />
                 </Radio>
                 {item.label}
@@ -3216,13 +3211,13 @@ export function Example() {
   return (
     <RadioGroup defaultValue="fast" className="flex-row gap-5">
       <label className="flex items-center gap-2.5 text-sm font-medium">
-        <Radio value="fast" className="data-checked:bg-glaze-periwinkle-500">
+        <Radio value="fast" className="data-checked:bg-glaze-accent-500">
           <RadioIndicator className="h-2 w-2 rounded-full bg-glaze-on-accent" />
         </Radio>
         极速模式
       </label>
       <label className="flex items-center gap-2.5 text-sm font-medium">
-        <Radio value="safe" className="data-checked:bg-glaze-periwinkle-500">
+        <Radio value="safe" className="data-checked:bg-glaze-accent-500">
           <RadioIndicator className="h-2 w-2 rounded-full bg-glaze-on-accent" />
         </Radio>
         稳健模式
@@ -3280,7 +3275,7 @@ export function Example() {
       ].map((item) => (
         <label
           key={item.value}
-          className="flex items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500"
+          className="flex items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 has-data-checked:ring-2 has-data-checked:ring-glaze-accent-500"
         >
           <Radio value={item.value} />
           <span className="flex flex-col gap-0.5">
@@ -3461,7 +3456,7 @@ export function Example() {
                   <span className="text-sm font-semibold">本月账单</span>
                   <div className="flex items-center gap-2">
                     <Button size="sm">支付</Button>
-                    <Button size="sm" variant="soft" hue="periwinkle">
+                    <Button size="sm" variant="soft">
                       查看
                     </Button>
                   </div>
@@ -3479,7 +3474,7 @@ export function Example() {
         <div key={mode} className={\`\${mode} rounded-tile bg-glaze-canvas p-4 text-glaze-n900\`}>
           <div className="rounded-inner bg-glaze-n0 p-3.5">
             <Button size="sm">支付</Button>
-            <Button size="sm" variant="soft" hue="periwinkle">查看</Button>
+            <Button size="sm" variant="soft">查看</Button>
           </div>
         </div>
       ))}
@@ -3541,11 +3536,11 @@ export function Example() {
             </div>
             <div className="flex items-center gap-5 text-xs text-glaze-n600">
               <label className="flex cursor-pointer items-center gap-2">
-                <Switch defaultChecked size="sm" hue="periwinkle" />
+                <Switch defaultChecked size="sm" hue="accent" />
                 <span>sm</span>
               </label>
               <label className="flex cursor-pointer items-center gap-2">
-                <Switch defaultChecked size="md" hue="periwinkle" />
+                <Switch defaultChecked size="md" hue="accent" />
                 <span>md</span>
               </label>
             </div>
@@ -3556,7 +3551,7 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex items-center gap-4">
-      <Switch defaultChecked size="sm" hue="sky" />
+      <Switch defaultChecked size="sm" hue="accent" />
       <Switch defaultChecked size="md" hue="mint" />
       <Switch defaultChecked size="md" hue="ink" />
     </div>
@@ -3570,8 +3565,8 @@ export function Example() {
         minHeight: 140,
         render: () => (
           <div className="flex flex-wrap items-center gap-5">
-            <Switch defaultChecked hue="periwinkle" aria-label="静音切换">
-              <SwitchThumb className="flex items-center justify-center text-glaze-periwinkle-700">
+            <Switch defaultChecked hue="accent" aria-label="静音切换">
+              <SwitchThumb className="flex items-center justify-center text-glaze-accent-700">
                 <Lock size={11} weight="bold" />
               </SwitchThumb>
             </Switch>
@@ -3585,8 +3580,8 @@ import { Switch, SwitchThumb } from '@/components/ui/switch'
 export function Example() {
   return (
     <div className="flex items-center gap-5">
-      <Switch defaultChecked hue="periwinkle" aria-label="锁定">
-        <SwitchThumb className="flex items-center justify-center text-glaze-periwinkle-700">
+      <Switch defaultChecked hue="accent" aria-label="锁定">
+        <SwitchThumb className="flex items-center justify-center text-glaze-accent-700">
           <Lock size={11} weight="bold" />
         </SwitchThumb>
       </Switch>
@@ -3607,7 +3602,7 @@ import { Switch } from '@/components/ui/switch'
 export function Example() {
   const [backup, setBackup] = React.useState(true)
   return (
-    <label className="flex cursor-pointer items-center justify-between rounded-[18px] bg-glaze-n25 px-4 py-3">
+    <label className="flex cursor-pointer items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3">
       <div>
         <div className="text-sm font-semibold">每日快照备份</div>
         <div className="text-xs text-glaze-n600">凌晨 03:00 自动归档</div>
@@ -3631,14 +3626,14 @@ export function Example() {
   const [range, setRange] = React.useState<[number, number]>([25, 78])
   return (
     <div className="flex flex-col gap-5">
-      <Slider value={val} onValueChange={(v) => setVal(Number(v))} hue="periwinkle">
+      <Slider value={val} onValueChange={(v) => setVal(Number(v))}>
         <div className="flex items-center justify-between">
           <SliderLabel>亮度</SliderLabel>
           <SliderValue>{([value]) => \`\${value}%\`}</SliderValue>
         </div>
         <SliderControl />
       </Slider>
-      <Slider value={range} onValueChange={(v) => Array.isArray(v) && setRange([v[0], v[1]])} hue="aqua">
+      <Slider value={range} onValueChange={(v) => Array.isArray(v) && setRange([v[0], v[1]])}>
         <div className="flex items-center justify-between">
           <SliderLabel>告警阈值</SliderLabel>
           <SliderValue>{(values) => values.map((v) => \`\${v}%\`).join(' – ')}</SliderValue>
@@ -3666,7 +3661,6 @@ export function Example() {
       min={4}
       max={36}
       step={2}
-      hue="sky"
     >
       <div className="flex items-center justify-between">
         <SliderLabel>圆角</SliderLabel>
@@ -3732,7 +3726,7 @@ export function Example() {
         description: '给 SliderControl 传 children，各部件用 className 改样式。',
         minHeight: 150,
         render: () => (
-          <Slider defaultValue={[20, 65]} hue="mint" className="max-w-sm">
+          <Slider defaultValue={[20, 65]} className="max-w-sm">
             <div className="flex items-center justify-between">
               <SliderLabel>价格区间</SliderLabel>
               <SliderValue>{(values) => values.map((v) => `¥${v}`).join(' – ')}</SliderValue>
@@ -3740,8 +3734,8 @@ export function Example() {
             <SliderControl className="h-8">
               <SliderTrack className="h-3">
                 <SliderIndicator />
-                <SliderThumb index={0} className="h-6 w-6 bg-glaze-n0 border-glaze-mint-500" />
-                <SliderThumb index={1} className="h-6 w-6 bg-glaze-n0 border-glaze-mint-500" />
+                <SliderThumb index={0} className="h-6 w-6 bg-glaze-n0 border-glaze-accent-500" />
+                <SliderThumb index={1} className="h-6 w-6 bg-glaze-n0 border-glaze-accent-500" />
               </SliderTrack>
             </SliderControl>
           </Slider>
@@ -3758,7 +3752,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <Slider defaultValue={[20, 65]} hue="mint">
+    <Slider defaultValue={[20, 65]}>
       <div className="flex items-center justify-between">
         <SliderLabel>价格区间</SliderLabel>
         <SliderValue>{(values) => values.map((v) => \`¥\${v}\`).join(' – ')}</SliderValue>
@@ -3766,8 +3760,8 @@ export function Example() {
       <SliderControl className="h-8">
         <SliderTrack className="h-3">
           <SliderIndicator />
-          <SliderThumb index={0} className="h-6 w-6 bg-glaze-n0 border-glaze-mint-500" />
-          <SliderThumb index={1} className="h-6 w-6 bg-glaze-n0 border-glaze-mint-500" />
+          <SliderThumb index={0} className="h-6 w-6 bg-glaze-n0 border-glaze-accent-500" />
+          <SliderThumb index={1} className="h-6 w-6 bg-glaze-n0 border-glaze-accent-500" />
         </SliderTrack>
       </SliderControl>
     </Slider>
@@ -3797,7 +3791,7 @@ const MARKS = ['快速', '均衡', '深度', '极限']
 export function Example() {
   const [level, setLevel] = React.useState(1)
   return (
-    <Slider value={level} onValueChange={(v) => setLevel(Number(v))} min={0} max={3} step={1} hue="periwinkle">
+    <Slider value={level} onValueChange={(v) => setLevel(Number(v))} min={0} max={3} step={1}>
       <SliderLabel>推理强度</SliderLabel>
       <SliderControl>
         <SliderTrack>
@@ -4120,7 +4114,7 @@ export function Example() {
                 <FieldLabel>异常自动告警</FieldLabel>
                 <FieldDescription>错误率超过 1% 时发送通知</FieldDescription>
               </FieldContent>
-              <Switch defaultChecked hue="periwinkle" />
+              <Switch defaultChecked hue="accent" />
             </Field>
             <FieldSeparator />
             <Field name="webhook-port">
@@ -4128,7 +4122,7 @@ export function Example() {
               <FieldControl
                 type="number"
                 defaultValue={8080}
-                className="h-11 rounded-full bg-glaze-n25 px-4 text-sm text-glaze-n900 outline-none focus:ring-2 focus:ring-glaze-accent-500"
+                className="h-10 rounded-control bg-glaze-n25 px-4 text-sm text-glaze-n900 outline-none focus:ring-2 focus:ring-glaze-accent-500"
               />
               <FieldDescription>无样式原生 input 接入 Field 上下文</FieldDescription>
             </Field>
@@ -4153,7 +4147,7 @@ export function Example() {
           <FieldLabel>异常自动告警</FieldLabel>
           <FieldDescription>错误率超过 1% 时发送通知</FieldDescription>
         </FieldContent>
-        <Switch defaultChecked hue="periwinkle" />
+        <Switch defaultChecked hue="accent" />
       </Field>
       <FieldSeparator />
       <Field name="webhook-port">
@@ -4161,7 +4155,7 @@ export function Example() {
         <FieldControl
           type="number"
           defaultValue={8080}
-          className="h-11 rounded-full bg-glaze-n25 px-4 text-sm outline-none"
+          className="h-10 rounded-control bg-glaze-n25 px-4 text-sm outline-none"
         />
       </Field>
     </FieldGroup>
@@ -4178,11 +4172,11 @@ export function Example() {
           <FieldLegend>通知设置</FieldLegend>
           <label className="flex cursor-pointer items-center justify-between text-sm">
             <span>Webhook 告警</span>
-            <Switch defaultChecked hue="sky" />
+            <Switch defaultChecked hue="accent" />
           </label>
           <label className="flex cursor-pointer items-center justify-between text-sm">
             <span>邮件日报</span>
-            <Switch hue="periwinkle" />
+            <Switch hue="accent" />
           </label>
         </FieldSet>
       ),
@@ -4195,11 +4189,11 @@ export function Example() {
       <FieldLegend>通知设置</FieldLegend>
       <label className="flex items-center justify-between">
         <span>Webhook 告警</span>
-        <Switch defaultChecked hue="sky" />
+        <Switch defaultChecked hue="accent" />
       </label>
       <label className="flex items-center justify-between">
         <span>邮件日报</span>
-        <Switch hue="periwinkle" />
+        <Switch hue="accent" />
       </label>
     </FieldSet>
   )
@@ -4254,7 +4248,7 @@ export function Example() {
             </Field>
             <label className="flex items-center justify-between text-sm">
               <span>独享网关</span>
-              <Switch defaultChecked hue="periwinkle" />
+              <Switch defaultChecked hue="accent" />
             </label>
           </FieldSet>
         ),
@@ -4698,11 +4692,11 @@ export function Example() {
             value={field.state.value}
             onValueChange={(v) => field.handleChange(v as 'webhook' | 'email')}
           >
-            <label className="flex items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-sm font-medium has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500">
+            <label className="flex items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-sm font-medium has-data-checked:ring-2 has-data-checked:ring-glaze-accent-500">
               <Radio value="webhook" />
               Webhook
             </label>
-            <label className="flex items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-sm font-medium has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500">
+            <label className="flex items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-sm font-medium has-data-checked:ring-2 has-data-checked:ring-glaze-accent-500">
               <Radio value="email" />
               电子邮件
             </label>
@@ -5090,7 +5084,7 @@ export function Example() {
         <div className="flex flex-wrap items-center gap-3">
           <CopyButton value="pnpm dlx shadcn@latest add @glaze/copy-button" />
           <CopyButton value="glaze_live_9f2a8c" variant="primary" label="复制密钥" />
-          <CopyButton value="https://glaze.dev" size="icon" variant="soft" hue="periwinkle" />
+          <CopyButton value="https://glaze.dev" size="icon" variant="soft" />
         </div>
       ),
       code: `import { CopyButton } from '@/components/ui/copy-button'
@@ -5100,7 +5094,7 @@ export function Example() {
     <div className="flex items-center gap-3">
       <CopyButton value="pnpm dlx shadcn@latest add @glaze/copy-button" />
       <CopyButton value="glaze_live_9f2a8c" variant="primary" label="复制密钥" />
-      <CopyButton value="https://glaze.dev" size="icon" variant="soft" hue="periwinkle" />
+      <CopyButton value="https://glaze.dev" size="icon" variant="soft" />
     </div>
   )
 }`,
@@ -5153,7 +5147,7 @@ export function Example() {
         timeout={2400}
         onCopied={setLastCopied}
       />
-      <Button size="sm" variant="soft" hue="sky" onClick={() => void copy('cn-sh-cluster-01')}>
+      <Button size="sm" variant="soft" onClick={() => void copy('cn-sh-cluster-01')}>
         {copied ? '已复制集群 ID' : '用 Hook 复制集群 ID'}
       </Button>
       {lastCopied && <span className="text-xs text-glaze-n600">{lastCopied}</span>}
@@ -5315,7 +5309,7 @@ export function Example({ files }: { files: File[] }) {
           <div className="flex w-full max-w-md flex-col gap-4">
             <FileUpload multiple={false} accept=".csv,.xlsx">
               <div className="flex items-center gap-3">
-                <FileUploadTrigger render={<Button variant="soft" hue="periwinkle" size="sm" />}>
+                <FileUploadTrigger render={<Button variant="soft" size="sm" />}>
                   导入表格（单文件）
                 </FileUploadTrigger>
                 <span className="text-xs text-glaze-n600">支持 CSV / XLSX</span>
@@ -5333,7 +5327,7 @@ export function Example() {
   return (
     <div className="flex flex-col gap-4">
       <FileUpload multiple={false} accept=".csv,.xlsx">
-        <FileUploadTrigger render={<Button variant="soft" hue="periwinkle" size="sm" />}>
+        <FileUploadTrigger render={<Button variant="soft" size="sm" />}>
           导入表格（单文件）
         </FileUploadTrigger>
       </FileUpload>
@@ -5403,7 +5397,7 @@ export function Example() {
   const [range, setRange] = React.useState<DateRange | undefined>()
   const today = new Date()
   return (
-    <DateRangePicker value={range} onValueChange={setRange} accent="sky">
+    <DateRangePicker value={range} onValueChange={setRange}>
       <DatePickerTrigger className="w-72">
         <DatePickerValue placeholder="选择统计区间" />
       </DatePickerTrigger>
@@ -5445,7 +5439,6 @@ export function Example() {
       onValueChange={setDate}
       formatStr="yyyy年MM月dd日"
       closeOnSelect={false}
-      accent="mint"
     >
       <DatePickerTrigger className="w-60">
         <DatePickerValue placeholder="选择排期日期" />
@@ -5736,7 +5729,7 @@ export function Example() {
           <div className="flex flex-wrap items-center gap-6">
             <Rating value={5} readOnly size="sm" hue="peach" />
             <Rating value={3.5} allowHalf readOnly size="md" hue="rose" />
-            <Rating value={4} readOnly size="lg" hue="periwinkle" />
+            <Rating value={4} readOnly size="lg" hue="accent" />
           </div>
         ),
         code: `import { Rating } from '@/components/ui/rating'
@@ -5746,7 +5739,7 @@ export function Example() {
     <div className="flex flex-wrap items-center gap-6">
       <Rating value={5} readOnly size="sm" hue="peach" />
       <Rating value={3.5} allowHalf readOnly size="md" hue="rose" />
-      <Rating value={4} readOnly size="lg" hue="periwinkle" />
+      <Rating value={4} readOnly size="lg" hue="accent" />
     </div>
   )
 }`,
@@ -5759,7 +5752,7 @@ export function Example() {
         render: () => (
           <div className="flex flex-col items-center gap-4">
             <div className="flex flex-wrap items-center gap-6">
-              <Rating defaultValue={7} max={10} hue="sky" />
+              <Rating defaultValue={7} max={10} hue="accent" />
               <Rating defaultValue={3} disabled />
             </div>
             <Tile tone="ink" className="min-h-0 flex-row items-center gap-3 px-5 py-3">
@@ -5774,7 +5767,7 @@ import { Tile } from '@/components/ui/tile'
 export function Example() {
   return (
     <div className="flex flex-col items-center gap-4">
-      <Rating defaultValue={7} max={10} hue="sky" />
+      <Rating defaultValue={7} max={10} hue="accent" />
       <Rating defaultValue={3} disabled />
       <Tile tone="ink" className="flex-row items-center gap-3 px-5 py-3">
         <span>用户满意度</span>

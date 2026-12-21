@@ -71,12 +71,12 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
   }
 
   const iconFor = (group: SearchGroupKey, id: string) => {
-    if (id === 'doc-ai') return <Robot size={15} className="text-glaze-periwinkle-500" />
-    if (group === 'docs') return <BookOpen size={15} className="text-glaze-sky-500" />
-    if (group === 'components') return <Cube size={15} className="text-glaze-periwinkle-500" />
-    if (group === 'cards') return <Stack size={15} className="text-glaze-aqua-500" />
-    if (group === 'blocks') return <Layout size={15} className="text-glaze-rose-500" />
-    return <House size={15} className="text-glaze-peach-500" />
+    if (id === 'doc-ai') return <Robot size={15} className="text-glaze-n600" />
+    if (group === 'docs') return <BookOpen size={15} className="text-glaze-n600" />
+    if (group === 'components') return <Cube size={15} className="text-glaze-n600" />
+    if (group === 'cards') return <Stack size={15} className="text-glaze-n600" />
+    if (group === 'blocks') return <Layout size={15} className="text-glaze-n600" />
+    return <House size={15} className="text-glaze-n600" />
   }
 
   const hasQuery = query.trim().length > 0
@@ -94,11 +94,11 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
       className="justify-between gap-3"
     >
       <div className="flex min-w-0 items-center gap-3">
-        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-glaze-n0 shadow-[0_1px_2px_rgba(16,24,40,0.06)]">
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-item bg-glaze-n0 shadow-glaze-subtle">
           {iconFor(item.group, item.id)}
         </span>
         <div className="flex min-w-0 flex-col">
-          <span className="truncate text-sm font-semibold">{item.title}</span>
+          <span className="truncate text-sm font-medium">{item.title}</span>
           <span className="truncate text-xs text-glaze-n600">{item.subtitle}</span>
         </div>
       </div>

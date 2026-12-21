@@ -4,9 +4,8 @@ import { AreaChart } from '@/components/ui/area-chart'
 import { BarChart } from '@/components/ui/bar-chart'
 import { LineChart } from '@/components/ui/line-chart'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import { alpha, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
+import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface AnalyticsSummaryItem {
   label: string
@@ -24,6 +23,13 @@ export interface InteractiveAnalyticsCardProps extends CardTileProps {
   series: { dataKey: string; label: string; hue?: Hue; color?: string; unit?: string }[]
   referenceLine?: { y: number; label?: string }
   tone?: TileTone
+}
+
+const DELTA_HUES: Partial<Record<Status, Hue>> = {
+  normal: 'mint',
+  warning: 'peach',
+  error: 'coral',
+  info: 'sky',
 }
 
 export function InteractiveAnalyticsCard({
@@ -86,7 +92,16 @@ export function InteractiveAnalyticsCard({
                 {s.value}
               </div>
             </div>
-            <StatusPill status={s.status ?? 'normal'} showDot={false} size="sm">{s.delta}</StatusPill>
+            <span
+              className="shrink-0 text-sm font-medium whitespace-nowrap tabular-nums"
+              style={{
+                color: DELTA_HUES[s.status ?? 'normal']
+                  ? HUE_PALETTES[DELTA_HUES[s.status ?? 'normal']!][theme.dark ? 300 : 700]
+                  : theme.soft,
+              }}
+            >
+              {s.delta}
+            </span>
           </div>
         ))}
       </div>

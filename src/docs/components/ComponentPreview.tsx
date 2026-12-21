@@ -34,14 +34,14 @@ export function ComponentPreview({
   return (
     <div className={cn('flex flex-col gap-3', className)}>
       <div className="flex items-center justify-between gap-2">
-        <div className="inline-flex rounded-full bg-glaze-n100 p-1">
+        <div className="inline-flex rounded-control bg-glaze-n100 p-1">
           <button
             type="button"
             onClick={() => setTab('preview')}
             className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
+              'inline-flex cursor-pointer items-center gap-1.5 rounded-thumb px-3 py-1.5 text-xs font-medium transition-colors',
               tab === 'preview'
-                ? 'bg-glaze-n0 text-glaze-n900 shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
+                ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
                 : 'text-glaze-n700 hover:text-glaze-n900',
             )}
           >
@@ -52,9 +52,9 @@ export function ComponentPreview({
             type="button"
             onClick={() => setTab('code')}
             className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
+              'inline-flex cursor-pointer items-center gap-1.5 rounded-thumb px-3 py-1.5 text-xs font-medium transition-colors',
               tab === 'code'
-                ? 'bg-glaze-n0 text-glaze-n900 shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
+                ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
                 : 'text-glaze-n700 hover:text-glaze-n900',
             )}
           >
@@ -81,10 +81,10 @@ export function ComponentPreview({
         key={mountKey}
         hidden={tab !== 'preview'}
         className={cn(
-          'flex w-full rounded-[24px] p-6 sm:p-8',
-          surface === 'white' && 'bg-glaze-n0 text-glaze-n900',
+          'flex w-full rounded-tile p-6 sm:p-8',
+          surface === 'white' && 'bg-glaze-n0 text-glaze-n900 shadow-glaze-tile',
           surface === 'canvas' && 'bg-glaze-n100 text-glaze-n900',
-          surface === 'dark' && 'glaze-on-dark bg-glaze-sky-dark text-white',
+          surface === 'dark' && 'glaze-on-dark bg-glaze-ink text-glaze-n0',
           align === 'center'
             ? 'items-center justify-center'
             : 'flex-col items-stretch justify-start',

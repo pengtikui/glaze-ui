@@ -131,13 +131,13 @@ export function SmartHomeDemoPage() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="glaze-accent-peach flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+          <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
             客厅 {(acTemp + 0.4).toFixed(1)}°C
           </h1>
-          <p className="m-0 text-base text-glaze-n700">
+          <p className="m-0 text-sm text-glaze-n600">
             62 台设备在线 · 当前功率 {sceneData.watts}W · PM2.5 11（优）
           </p>
         </div>
@@ -162,14 +162,14 @@ export function SmartHomeDemoPage() {
 
       <Grid>
         <WeatherCard
-          tone="sky"
+          tone="accent"
           city="上海 · 浦东"
           temp={21}
           condition="多云转晴"
           feelsLike="体感 20° · 湿度 54%"
         />
         <TemperatureCard
-          tone="aqua"
+          tone="white"
           room="客厅空调"
           value={acTemp}
           onValueChange={(next) => {
@@ -184,10 +184,9 @@ export function SmartHomeDemoPage() {
           value={lightLevel}
           onValueChange={setLightLevel}
           unit="%"
-          hue="peach"
         />
         <BatteryCard
-          tone="mint"
+          tone="white"
           device="扫拖机器人"
           percent={92}
           charging
@@ -206,7 +205,7 @@ export function SmartHomeDemoPage() {
         />
 
         <MediaPlayerCard
-          tone="lilac-dark"
+          tone="ink"
           title={currentTrack.title}
           artist={currentTrack.artist}
           duration={currentTrack.duration}
@@ -235,20 +234,21 @@ export function SmartHomeDemoPage() {
           tone="white"
           title="房间环境"
           rooms={[
-            { name: '客厅', temp: `${(acTemp + 0.4).toFixed(1)}°`, humidity: '52%', lightOn: lightLevel > 0, hue: 'peach' },
-            { name: '主卧', temp: '22.1°', humidity: '55%', lightOn: false, hue: 'lilac' },
-            { name: '书房', temp: '24.0°', humidity: '49%', lightOn: scene !== 'away', hue: 'sky' },
-            { name: '儿童房', temp: '23.0°', humidity: '54%', lightOn: false, hue: 'mint' },
+            { name: '客厅', temp: `${(acTemp + 0.4).toFixed(1)}°`, humidity: '52%', lightOn: lightLevel > 0, hue: 'accent' },
+            { name: '主卧', temp: '22.1°', humidity: '55%', lightOn: false, hue: 'accent' },
+            { name: '书房', temp: '24.0°', humidity: '49%', lightOn: scene !== 'away', hue: 'accent' },
+            { name: '儿童房', temp: '23.0°', humidity: '54%', lightOn: false, hue: 'accent' },
           ]}
         />
 
         <DeviceControlStripCard
           tone="white"
+          className="gap-4 [&>:last-child]:flex-1"
           title="客厅设备"
           devices={[
-            { id: 'd1', label: '氛围灯带', description: '暖光 2700K', hue: 'peach', defaultChecked: true },
-            { id: 'd2', label: '空气净化', description: '自动低风', hue: 'mint', defaultChecked: true },
-            { id: 'd3', label: '加湿器', description: '目标 55%', hue: 'sky', defaultChecked: false },
+            { id: 'd1', label: '氛围灯带', description: '暖光 2700K', hue: 'accent', defaultChecked: true },
+            { id: 'd2', label: '空气净化', description: '自动低风', hue: 'accent', defaultChecked: true },
+            { id: 'd3', label: '加湿器', description: '目标 55%', hue: 'accent', defaultChecked: false },
           ]}
         />
 
@@ -256,10 +256,10 @@ export function SmartHomeDemoPage() {
           tone="white"
           dateLabel="今日自动化"
           events={[
-            { time: '07:30', title: '主卧窗帘开启', room: '日出唤醒 · 已执行', hue: 'peach' },
-            { time: '10:00', title: '扫拖机器人清扫', room: '离家自动 · 已完成', hue: 'mint' },
-            { time: '18:30', title: '玄关与客厅灯带点亮', room: '日落触发 · 已执行', hue: 'lilac' },
-            { time: '23:00', title: '门锁自检并切换静音', room: '晚安模式 · 待执行', hue: 'periwinkle' },
+            { time: '07:30', title: '主卧窗帘开启', room: '日出唤醒 · 已执行', hue: 'accent' },
+            { time: '10:00', title: '扫拖机器人清扫', room: '离家自动 · 已完成', hue: 'accent' },
+            { time: '18:30', title: '玄关与客厅灯带点亮', room: '日落触发 · 已执行', hue: 'accent' },
+            { time: '23:00', title: '门锁自检并切换静音', room: '晚安模式 · 待执行', hue: 'accent' },
           ]}
         />
 
@@ -267,10 +267,10 @@ export function SmartHomeDemoPage() {
           tone="white"
           title="安防与节能"
           settings={[
-            { id: 's1', label: '有人时自动开灯', desc: '走廊、卫生间', hue: 'peach', defaultChecked: true },
-            { id: 's2', label: '开窗自动暂停空调', desc: '全屋门窗', hue: 'mint', defaultChecked: true },
-            { id: 's3', label: '门铃推送截图', desc: '手机、电视', hue: 'sky', defaultChecked: true },
-            { id: 's4', label: '夜间儿童锁', desc: '22:00 后锁定插座', hue: 'coral', defaultChecked: false },
+            { id: 's1', label: '有人时自动开灯', desc: '走廊、卫生间', hue: 'accent', defaultChecked: true },
+            { id: 's2', label: '开窗自动暂停空调', desc: '全屋门窗', hue: 'accent', defaultChecked: true },
+            { id: 's3', label: '门铃推送截图', desc: '手机、电视', hue: 'accent', defaultChecked: true },
+            { id: 's4', label: '夜间儿童锁', desc: '22:00 后锁定插座', hue: 'accent', defaultChecked: false },
           ]}
         />
 
@@ -278,25 +278,25 @@ export function SmartHomeDemoPage() {
           tone="white"
           label="快捷操作"
           actions={[
-            { id: 'a1', label: '全屋关灯', icon: <Lamp size={16} />, hue: 'peach', onClick: () => { setLightLevel(0); toast({ title: '已关闭全屋灯光', status: 'info' }) } },
-            { id: 'a2', label: '新风强排', icon: <Fan size={16} />, hue: 'aqua', onClick: () => toast({ title: '新风强排已开启，15 分钟后关闭', status: 'normal' }) },
-            { id: 'a3', label: '影院模式', icon: <Television size={16} />, hue: 'lilac', onClick: () => handleScene('movie') },
-            { id: 'a4', label: '锁门', icon: <LockKey size={16} />, hue: 'mint', onClick: () => toast({ title: '入户门已反锁', status: 'normal' }) },
+            { id: 'a1', label: '全屋关灯', icon: <Lamp size={16} />, hue: 'accent', onClick: () => { setLightLevel(0); toast({ title: '已关闭全屋灯光', status: 'info' }) } },
+            { id: 'a2', label: '新风强排', icon: <Fan size={16} />, hue: 'accent', onClick: () => toast({ title: '新风强排已开启，15 分钟后关闭', status: 'normal' }) },
+            { id: 'a3', label: '影院模式', icon: <Television size={16} />, hue: 'accent', onClick: () => handleScene('movie') },
+            { id: 'a4', label: '锁门', icon: <LockKey size={16} />, hue: 'accent', onClick: () => toast({ title: '入户门已反锁', status: 'normal' }) },
           ]}
         />
 
         <SwitchCard
-          tone="peach"
+          tone="accent"
           title="离家布防"
           description={securityArmed ? '已布防' : '已暂停'}
           checked={securityArmed}
           onCheckedChange={setSecurityArmed}
           icon={ShieldIcon}
-          iconHue="peach"
+          iconHue="accent"
         />
 
         <MetricCard
-          tone="lemon"
+          tone="white"
           label="今日用电"
           value="8.6"
           unit="kWh"
@@ -309,7 +309,7 @@ export function SmartHomeDemoPage() {
           checked={nightWarmth}
           onCheckedChange={setNightWarmth}
           icon={scene === 'sleep' ? MoonIcon : SunIcon}
-          iconHue="lemon"
+          iconHue="accent"
         />
 
         <HoldActionCard
@@ -337,7 +337,7 @@ export function SmartHomeDemoPage() {
         />
 
         <WeatherForecastCard
-          tone="white"
+          tone="accent"
           location="未来五天"
           days={[
             { day: '今天', high: 22, low: 14, rain: '10%' },
@@ -354,7 +354,6 @@ export function SmartHomeDemoPage() {
           summary="峰值 680W"
           points={[260, 290, 340, 520, 680, 590, 440, 420]}
           axisLabels={['00:00', '06:00', '12:00', '18:00', '23:59']}
-          hue="aqua"
         />
 
         <CommandPaletteBarCard

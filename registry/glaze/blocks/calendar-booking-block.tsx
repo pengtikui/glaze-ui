@@ -15,7 +15,6 @@ import {
   FormSubmit,
   useForm,
 } from '@/components/ui/form'
-import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -150,15 +149,15 @@ export function CalendarBookingBlock({
       className={cn('grid grid-cols-1 gap-4 lg:grid-cols-12', className)}
       {...props}
     >
-      <Tile tone="white" className="min-w-0 justify-between gap-5 p-6 lg:col-span-5">
+      <Tile tone="white" className="min-w-0 justify-start gap-5 p-6 lg:col-span-5">
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
-            <HueTag hue="periwinkle" size="sm">
+            <span className="text-xs font-medium text-glaze-accent-700">
               在线预约
-            </HueTag>
+            </span>
             <StatusPill status="normal" size="sm">本周可约</StatusPill>
           </div>
-          <h3 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+          <h3 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
             {heading}
           </h3>
           {subtitle && (
@@ -173,12 +172,12 @@ export function CalendarBookingBlock({
           </div>
         </div>
 
-        <div className="flex justify-center rounded-inner bg-glaze-n25 p-3">
+        <div className="flex flex-1 items-center justify-center rounded-inner bg-glaze-n25 p-3">
           <Calendar
             mode="single"
             surface="embedded"
             size="sm"
-            accent="periwinkle"
+            accent="accent"
             selected={selectedDate}
             onSelect={(d) => {
               setSelectedDate(d)
@@ -212,14 +211,16 @@ export function CalendarBookingBlock({
                     setSelectedSlot(slot)
                     setConfirmed(false)
                   }}
-                  className={`flex h-10 w-full cursor-pointer items-center justify-between rounded-full border-0 px-4 text-sm font-semibold tabular-nums transition-colors ${PRESS_CLASS}`}
-                  style={{
-                    backgroundColor: active ? 'var(--glaze-sky-900)' : 'var(--glaze-n25)',
-                    color: active ? 'var(--glaze-on-inverse)' : 'var(--glaze-n900)',
-                  }}
+                  className={cn(
+                    'flex h-10 w-full cursor-pointer items-center justify-between rounded-control border-0 px-4 text-sm font-medium tabular-nums transition-colors',
+                    PRESS_CLASS,
+                    active
+                      ? 'bg-glaze-accent-700 text-glaze-on-inverse'
+                      : 'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n50',
+                  )}
                 >
                   <span>{slot}</span>
-                  <span className="text-xs font-medium opacity-75">
+                  <span className="text-xs opacity-75">
                     {active ? '已选' : '可约'}
                   </span>
                 </button>
@@ -229,12 +230,12 @@ export function CalendarBookingBlock({
         </ScrollArea>
       </Tile>
 
-      <Tile tone="sky" className="min-w-0 justify-between gap-4 p-6 lg:col-span-4">
+      <Tile tone="accent" className="min-w-0 justify-start gap-4 p-6 lg:col-span-4">
         <div>
-          <span className="font-glaze-display text-xl font-semibold text-glaze-sky-900">
+          <span className="font-glaze-display text-xl font-semibold tracking-tight">
             参会信息
           </span>
-          <p className="m-0 mt-1 text-sm text-glaze-sky-700">
+          <p className="m-0 mt-1 text-sm text-glaze-accent-700">
             已选：{selectedDate ? format(selectedDate, 'yyyy 年 MM 月 dd 日') : '请选择日期'} ·{' '}
             {selectedSlot}
           </p>
@@ -243,10 +244,10 @@ export function CalendarBookingBlock({
         {confirmed ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-inner glaze-glass-60 p-6 text-center">
             <FeatureIcon icon={CalendarCheckIcon} hue="mint" surface="none" size={40} />
-            <div className="font-glaze-display text-xl font-semibold text-glaze-sky-900">
+            <div className="font-glaze-display text-xl font-semibold tracking-tight">
               预约成功
             </div>
-            <p className="m-0 text-sm text-glaze-n700">
+            <p className="m-0 text-sm text-glaze-accent-700">
               会议链接已发到你的邮箱
             </p>
             <Button variant="secondary" size="sm" onClick={() => setConfirmed(false)}>

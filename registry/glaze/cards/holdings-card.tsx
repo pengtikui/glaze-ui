@@ -101,13 +101,13 @@ export function HoldingsCard({
 
         <div className="flex shrink-0 items-center gap-1.5">
           <span
-            className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
-            style={{ backgroundColor: totalColors.pillBg, color: totalColors.ink }}
+            className="text-sm font-medium whitespace-nowrap tabular-nums"
+            style={{ color: totalColors.ink }}
           >
             {totalPnl}
           </span>
           <span
-            className="font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
+            className="text-sm font-medium whitespace-nowrap tabular-nums"
             style={{ color: totalColors.ink }}
           >
             {formatSignedPct(totalPnlPct)}

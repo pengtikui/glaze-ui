@@ -11,7 +11,7 @@ import {
 } from '@/lib/motion'
 
 export interface SelectTriggerProps extends React.ComponentProps<typeof BaseSelect.Trigger> {
-  /** Height: sm 36px, md 44px */
+  /** Height: sm 32px, md 40px */
   size?: 'sm' | 'md'
   /** Background: soft on white cards, white on the page background */
   surface?: 'soft' | 'white'

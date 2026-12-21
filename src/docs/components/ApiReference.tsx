@@ -25,7 +25,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
             href={baseUiUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-glaze-periwinkle-100 px-3 py-1 text-xs font-medium text-glaze-periwinkle-900 no-underline hover:opacity-85"
+            className="inline-flex items-center gap-1.5 rounded-full bg-glaze-accent-50 px-3 py-1 text-xs font-medium text-glaze-accent-700 no-underline transition-colors hover:bg-glaze-accent-100"
           >
             <span>{baseUiPackage}</span>
             <ArrowSquareOut size={13} weight="bold" />
@@ -38,9 +38,9 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
           {api.exportedComponents.map((part) => (
             <span
               key={part}
-              className="inline-flex items-center gap-1.5 rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-xs font-medium text-glaze-sky-900"
+              className="inline-flex items-center gap-1.5 rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-xs font-medium text-glaze-n800 shadow-glaze-subtle"
             >
-              <Cube size={13} className="text-glaze-periwinkle-500" />
+              <Cube size={13} className="text-glaze-n500" />
               {part}
             </span>
           ))}
@@ -52,7 +52,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3
               id={`api-${sec.name.toLowerCase()}`}
-              className="m-0 font-glaze-mono text-base font-semibold text-glaze-sky-900"
+              className="m-0 font-glaze-mono text-base font-semibold text-glaze-n900"
             >
               {`<${sec.name} />`}
             </h3>
@@ -64,7 +64,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
           </div>
 
           {sec.props.length > 0 ? (
-            <div className="overflow-x-auto rounded-[18px] bg-glaze-n0">
+            <div className="overflow-x-auto rounded-tile bg-glaze-n0 shadow-glaze-tile">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-glaze-n150 text-xs font-medium text-glaze-n600">
@@ -78,7 +78,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
                   {sec.props.map((prop) => (
                     <tr key={prop.name} className="align-top hover:bg-glaze-n25">
                       <td className="px-4 py-2.5 whitespace-nowrap">
-                        <code className="rounded bg-glaze-periwinkle-50 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-periwinkle-700">
+                        <code className="rounded-thumb bg-glaze-accent-50 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-accent-700">
                           {prop.name}
                         </code>
                         {prop.required && (
@@ -86,13 +86,13 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
                         )}
                       </td>
                       <td className="px-4 py-2.5">
-                        <code className="font-glaze-mono text-xs text-glaze-sky-700 break-words">
+                        <code className="font-glaze-mono text-xs text-glaze-n700 break-words">
                           {prop.type}
                         </code>
                       </td>
                       <td className="px-4 py-2.5 whitespace-nowrap">
                         {prop.defaultValue ? (
-                          <code className="rounded bg-glaze-n50 px-1.5 py-0.5 font-glaze-mono text-xs text-glaze-n900">
+                          <code className="rounded-thumb bg-glaze-n50 px-1.5 py-0.5 font-glaze-mono text-xs text-glaze-n900">
                             {prop.defaultValue}
                           </code>
                         ) : (
@@ -108,7 +108,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
               </table>
             </div>
           ) : (
-            <div className="rounded-[16px] bg-glaze-n0 px-4 py-3 text-sm text-glaze-n600">
+            <div className="rounded-tile bg-glaze-n0 px-5 py-4 text-sm text-glaze-n600 shadow-glaze-tile">
               {ui.componentPage.apiExtendsFallback}
               {baseUiUrl && (
                 <>
@@ -117,7 +117,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
                     href={baseUiUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-glaze-periwinkle-700 no-underline hover:underline"
+                    className="font-medium text-glaze-accent-700 no-underline hover:underline"
                   >
                     Base UI API →
                   </a>
@@ -134,19 +134,19 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
             Types
           </h3>
           {api.helperInterfaces.map((iface) => (
-            <div key={iface.name} className="overflow-x-auto rounded-[18px] bg-glaze-n0">
-              <div className="border-b border-glaze-n150 px-4 py-2 font-glaze-mono text-xs font-medium text-glaze-sky-900">
+            <div key={iface.name} className="overflow-x-auto rounded-tile bg-glaze-n0 shadow-glaze-tile">
+              <div className="border-b border-glaze-n150 px-4 py-2 font-glaze-mono text-xs font-medium text-glaze-n900">
                 {iface.name}
               </div>
               <table className="w-full border-collapse text-left text-sm">
                 <tbody className="divide-y divide-glaze-n50">
                   {iface.props.map((p) => (
                     <tr key={p.name}>
-                      <td className="w-44 px-4 py-2 font-glaze-mono text-xs font-medium text-glaze-periwinkle-700">
+                      <td className="w-44 px-4 py-2 font-glaze-mono text-xs font-medium text-glaze-accent-700">
                         {p.name}
                         {p.required ? '*' : '?'}
                       </td>
-                      <td className="px-4 py-2 font-glaze-mono text-xs text-glaze-sky-700">
+                      <td className="px-4 py-2 font-glaze-mono text-xs text-glaze-n700">
                         {p.type}
                       </td>
                     </tr>
@@ -159,12 +159,12 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
       )}
 
       {api.typeAliases.length > 0 && (
-        <div className="flex flex-col gap-1.5 rounded-[18px] bg-glaze-n0 p-4">
+        <div className="flex flex-col gap-1.5 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
           {api.typeAliases.map((t) => (
             <div key={t.name} className="flex flex-wrap items-baseline gap-2 text-xs">
-              <code className="font-glaze-mono font-bold text-glaze-periwinkle-700">{t.name}</code>
+              <code className="font-glaze-mono font-medium text-glaze-accent-700">{t.name}</code>
               <span className="text-glaze-n500">=</span>
-              <code className="font-glaze-mono text-glaze-sky-700">{t.definition}</code>
+              <code className="font-glaze-mono text-glaze-n700">{t.definition}</code>
             </div>
           ))}
         </div>
@@ -173,13 +173,13 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
       {dataAttributes.length > 0 && (
         <div id="data-attributes" className="flex flex-col gap-2.5">
           <h3 className="m-0 text-sm font-semibold text-glaze-n900">Data Attributes</h3>
-          <div className="overflow-x-auto rounded-[18px] bg-glaze-n0">
+          <div className="overflow-x-auto rounded-tile bg-glaze-n0 shadow-glaze-tile">
             <table className="w-full border-collapse text-left text-sm">
               <tbody className="divide-y divide-glaze-n50">
                 {dataAttributes.map((da) => (
                   <tr key={da.attr}>
                     <td className="w-56 px-4 py-2.5">
-                      <code className="rounded bg-glaze-sky-50 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-sky-700">
+                      <code className="rounded-thumb bg-glaze-n50 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n800">
                         {da.attr}
                       </code>
                     </td>
@@ -201,7 +201,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
             {cssVars.map((cv) => (
               <code
                 key={cv}
-                className="rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-xs font-medium text-glaze-aqua-700"
+                className="rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-xs font-medium text-glaze-n800 shadow-glaze-subtle"
               >
                 {cv}
               </code>
@@ -211,14 +211,14 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
       )}
 
       <div id="registry-dependencies" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="flex flex-col gap-2 rounded-[18px] bg-glaze-n0 p-4">
+        <div className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-glaze-n600">
             <Package size={14} /> NPM
           </span>
           <div className="flex flex-wrap gap-1.5">
             {dependencies.length > 0 ? (
               dependencies.map((d) => (
-                <HueTag key={d} hue="sky" size="xs">
+                <HueTag key={d} tone="neutral" size="xs">
                   {d}
                 </HueTag>
               ))
@@ -228,7 +228,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 rounded-[18px] bg-glaze-n0 p-4">
+        <div className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-glaze-n600">
             <LinkIcon size={14} /> Registry
           </span>
@@ -239,12 +239,12 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
                 const isUi = !['style', 'tokens', 'motion', 'theme', 'topology', 'social', 'social-icons', 'finance', 'glaze-icon'].includes(slug) && !slug.startsWith('icon-')
                 return isUi ? (
                   <a key={d} href={localizePath(`/docs/components/${slug}`, locale)} className="no-underline">
-                    <HueTag hue="periwinkle" size="xs">
+                    <HueTag hue="accent" size="xs">
                       {d}
                     </HueTag>
                   </a>
                 ) : (
-                  <HueTag key={d} hue="aqua" size="xs">
+                  <HueTag key={d} tone="neutral" size="xs">
                     {d}
                   </HueTag>
                 )

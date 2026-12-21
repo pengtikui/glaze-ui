@@ -15,6 +15,40 @@ function lazyPage(slug: string) {
   return Page
 }
 
+/**
+ * Pages pick their accent with a `glaze-accent-<hue>` class on their root. Popups render in a portal
+ * outside that root, so the preview mirrors the class onto <html>, as a real app would set it.
+ */
+function useHoistAccent(ref: React.RefObject<HTMLDivElement | null>) {
+  React.useEffect(() => {
+    const host = ref.current
+    if (!host) return
+    const html = document.documentElement
+    let applied: string | null = null
+    const find = () => {
+      const el = host.querySelector('[class^="glaze-accent-"], [class*=" glaze-accent-"]')
+      const cls = el ? Array.from(el.classList).find((c) => /^glaze-accent-[a-z]+$/.test(c)) : undefined
+      if (!cls) return false
+      html.classList.add(cls)
+      applied = cls
+      return true
+    }
+    if (find()) {
+      return () => {
+        if (applied) html.classList.remove(applied)
+      }
+    }
+    const observer = new MutationObserver(() => {
+      if (find()) observer.disconnect()
+    })
+    observer.observe(host, { childList: true, subtree: true })
+    return () => {
+      observer.disconnect()
+      if (applied) html.classList.remove(applied)
+    }
+  }, [ref])
+}
+
 export interface StandalonePageIslandProps {
   slug: string
   /** Pages that bring their own app shell render edge to edge. */
@@ -24,6 +58,8 @@ export interface StandalonePageIslandProps {
 /** Pure standalone full Page canvas — completely outside the docs site frame. */
 export function StandalonePageIsland({ slug, fullBleed = false }: StandalonePageIslandProps) {
   const Page = lazyPage(slug)
+  const hostRef = React.useRef<HTMLDivElement>(null)
+  useHoistAccent(hostRef)
 
   if (!Page) {
     return (
@@ -36,9 +72,11 @@ export function StandalonePageIsland({ slug, fullBleed = false }: StandalonePage
   }
 
   const page = (
-    <React.Suspense fallback={null}>
-      <Page />
-    </React.Suspense>
+    <div ref={hostRef} className="contents">
+      <React.Suspense fallback={null}>
+        <Page />
+      </React.Suspense>
+    </div>
   )
 
   return (

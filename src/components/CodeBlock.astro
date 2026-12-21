@@ -23,17 +23,17 @@ const ui = getUi(locale)
 
 <div
   data-code-block
-  class:list={['overflow-hidden rounded-[20px] bg-(--docs-code-surface) text-[#E6EAF2]', className]}
+  class:list={['glaze-on-dark overflow-hidden rounded-inner bg-(--docs-code-surface) text-glaze-n100', className]}
 >
-  <div class="flex items-center justify-between border-b border-white/8 px-4 py-2.5">
-    <span class="font-glaze-mono text-xs font-medium text-[#9CA3B5]">{filename || language}</span>
+  <div class="flex items-center justify-between border-b border-glaze-n0/10 px-4 py-2.5">
+    <span class="font-glaze-mono text-xs font-medium text-glaze-n400">{filename || language}</span>
     <button
       type="button"
       data-copy-code
-      class="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/8 px-3 py-1 text-xs font-medium text-[#D5DAE5] transition-colors hover:bg-white/14 hover:text-white"
+      class="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0/10 px-3 py-1 text-xs font-medium text-glaze-n150 transition-colors hover:bg-glaze-n0/15 hover:text-glaze-n0"
     >
       <Copy size={13} className="group-data-[copied=true]:hidden" />
-      <Check size={13} weight="bold" className="hidden text-glaze-aqua-300 group-data-[copied=true]:block" />
+      <Check size={13} weight="bold" className="hidden text-glaze-mint-300 group-data-[copied=true]:block" />
       <span data-copy-label data-label-done={ui.common.copied}>{ui.common.copy}</span>
     </button>
   </div>

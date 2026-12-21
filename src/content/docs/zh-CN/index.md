@@ -17,8 +17,9 @@ order: 1
 
 ## 约定
 
-- 卡片不加描边和阴影，靠和页面背景的颜色差区分；浮层才有阴影。
-- 单行控件都是胶囊形，高 `44px`。
+- 卡片自带表面：白卡一条极淡的描边加轻阴影，彩色卡和深色卡是顶部高光，不再另加描边。
+- 单行控件高 `40px`，输入框和标签栏用 `10px` 圆角；只有按钮、标签、开关、头像是胶囊形。
+- 只有一个强调色，默认长春花蓝；在 `<html>` 上加 `glaze-accent-<色>` 换成你的品牌色。
 - 颜色用 Token 类（`bg-glaze-*` / `text-glaze-*`），不写死色值，[暗色模式](/zh-CN/docs/foundations#暗色模式)自动生效。
 - 底层是 Base UI：自定义触发元素用 `render`，没有 Radix 的 `asChild`。
 - 写法和 shadcn 一样是组合式：`<Drawer>` 里放 `DrawerTrigger`、`DrawerContent`、`DrawerHeader`……；改样式写在对应部件的 `className` 上。

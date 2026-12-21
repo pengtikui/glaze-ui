@@ -89,7 +89,7 @@ const DEFAULT_MODELS: PlaygroundModelOption[] = [
     provider: 'Anthropic',
     contextWindow: '200K',
     tag: '均衡',
-    hue: 'periwinkle',
+    hue: 'accent',
     description: '推理与中文表达稳健，适合长文档和代码评审',
     ttftMs: 420,
     tokensPerSec: 78,
@@ -102,7 +102,7 @@ const DEFAULT_MODELS: PlaygroundModelOption[] = [
     provider: 'Google',
     contextWindow: '1M',
     tag: '极速',
-    hue: 'mint',
+    hue: 'aqua',
     description: '首字快、吞吐高，适合高频交互和实时流式输出',
     ttftMs: 210,
     tokensPerSec: 164,
@@ -115,7 +115,7 @@ const DEFAULT_MODELS: PlaygroundModelOption[] = [
     provider: 'OpenAI',
     contextWindow: '256K',
     tag: '性价比',
-    hue: 'sky',
+    hue: 'lilac',
     description: '指令遵循清晰，适合结构化提取与日常客服',
     ttftMs: 290,
     tokensPerSec: 122,
@@ -128,7 +128,7 @@ const DEFAULT_MODELS: PlaygroundModelOption[] = [
     provider: 'DeepSeek',
     contextWindow: '128K',
     tag: '推理',
-    hue: 'lilac',
+    hue: 'accent',
     description: '复杂逻辑与数学链路详尽，成本可控',
     ttftMs: 680,
     tokensPerSec: 64,
@@ -381,7 +381,7 @@ export function AiPromptPlaygroundBlock({
         tone="white"
         className={cn(
           'min-h-0 justify-between gap-4 p-5 transition-colors',
-          isAdopted && 'ring-2 ring-inset ring-glaze-mint-500',
+          isAdopted && 'ring-2 ring-inset ring-glaze-accent-500',
         )}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -421,7 +421,6 @@ export function AiPromptPlaygroundBlock({
             <Button
               size="sm"
               variant={isAdopted ? 'soft' : 'secondary'}
-              hue="mint"
               disabled={state.status !== 'done'}
               onClick={() => {
                 setAdoptedSide(side)
@@ -434,19 +433,29 @@ export function AiPromptPlaygroundBlock({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <HueTag hue={isFaster ? 'mint' : 'sky'} tone={isFaster ? 'soft' : 'neutral'} size="sm">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-glaze-n600 tabular-nums">
+          <span
+            className={cn(
+              'inline-flex items-center gap-1',
+              isFaster && 'font-medium text-glaze-accent-700',
+            )}
+          >
             <Clock size={12} weight="bold" />
-            <span className="font-glaze-mono tabular-nums">TTFT {state.ttftMs}ms</span>
-          </HueTag>
-          <HueTag hue="periwinkle" tone="neutral" size="sm">
+            <span>TTFT {state.ttftMs}ms</span>
+          </span>
+          <span className="inline-flex items-center gap-1">
             <Gauge size={12} weight="bold" />
-            <span className="font-glaze-mono tabular-nums">{state.tokensPerSec} tok/s</span>
-          </HueTag>
-          <HueTag hue={isCheaper ? 'mint' : 'peach'} tone={isCheaper ? 'soft' : 'neutral'} size="sm">
+            <span>{state.tokensPerSec} tok/s</span>
+          </span>
+          <span
+            className={cn(
+              'inline-flex items-center gap-1',
+              isCheaper && 'font-medium text-glaze-accent-700',
+            )}
+          >
             <Coins size={12} weight="bold" />
-            <span className="font-glaze-mono tabular-nums">${state.costUsd.toFixed(4)}</span>
-          </HueTag>
+            <span>${state.costUsd.toFixed(4)}</span>
+          </span>
         </div>
 
         <div className="min-h-56 flex-1 rounded-inner bg-glaze-n25 p-4 text-sm leading-relaxed whitespace-pre-wrap text-glaze-n900">
@@ -456,14 +465,14 @@ export function AiPromptPlaygroundBlock({
           {state.status === 'streaming' && (
             <span
               aria-hidden="true"
-              className="ml-0.5 inline-block h-4 w-1.5 animate-pulse rounded-full bg-glaze-periwinkle-500 align-middle"
+              className="ml-0.5 inline-block h-4 w-1.5 animate-pulse rounded-xs bg-glaze-accent-500 align-middle"
             />
           )}
         </div>
 
         <div className="flex items-center justify-between text-xs text-glaze-n600 tabular-nums">
           <span>{model.provider} · 上下文 {model.contextWindow ?? '128K'}</span>
-          <span className="font-glaze-mono">{state.tokens} tokens</span>
+          <span>{state.tokens} tokens</span>
         </div>
       </Tile>
     )
@@ -477,7 +486,7 @@ export function AiPromptPlaygroundBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-xl font-bold tracking-tight text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
             {title}
           </h2>
           <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
@@ -531,7 +540,7 @@ export function AiPromptPlaygroundBlock({
                   onClick={() => setPrompt(preset.prompt)}
                   className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                 >
-                  <HueTag hue="periwinkle" tone="soft" size="xs">
+                  <HueTag tone="soft" size="xs">
                     <Sparkle size={11} weight="fill" />
                     <span>{preset.label}</span>
                   </HueTag>
@@ -561,7 +570,6 @@ export function AiPromptPlaygroundBlock({
               min={0}
               max={1.5}
               step={0.1}
-              hue="periwinkle"
               onValueChange={(next) => {
                 const val = Array.isArray(next) ? next[0] : next
                 setTemperature(val)
@@ -571,7 +579,7 @@ export function AiPromptPlaygroundBlock({
                 <SliderLabel className="text-sm font-medium text-glaze-n700">
                   采样温度
                 </SliderLabel>
-                <SliderValue className="font-glaze-mono text-sm">
+                <SliderValue className="text-sm tabular-nums">
                   {() => temperature.toFixed(1)}
                 </SliderValue>
               </div>

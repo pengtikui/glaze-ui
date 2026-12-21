@@ -257,7 +257,6 @@ export function LineChart({
           <CartesianGrid
             vertical={false}
             stroke={theme.gridColor}
-            strokeDasharray="3 4"
           />
         )}
 
@@ -359,7 +358,7 @@ export function LineChart({
               dataKey={s.dataKey}
               name={String(s.resolvedLabel)}
               stroke={s.resolvedColor}
-              strokeWidth={s.strokeWidth ?? 2.5}
+              strokeWidth={s.strokeWidth ?? 2}
               strokeDasharray={s.dashed ? '5 4' : undefined}
               strokeLinecap="round"
               strokeLinejoin="round"

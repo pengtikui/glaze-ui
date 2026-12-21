@@ -82,14 +82,14 @@ const DEFAULT_PROFILE: AccountProfile = {
   email: 'lin@yunfan.io',
   timezone: 'Asia/Shanghai',
   bio: '前端工程师，负责订单与结算。',
-  avatarHue: 'periwinkle',
+  avatarHue: 'accent',
 }
 
 const DEFAULT_NOTIFICATIONS: QuickSettingItem[] = [
-  { id: 'n1', label: '告警短信', desc: 'P0 / P1 告警', defaultChecked: true, hue: 'coral' },
-  { id: 'n2', label: '经营周报邮件', desc: '每周一 09:00', defaultChecked: true, hue: 'periwinkle' },
+  { id: 'n1', label: '告警短信', desc: 'P0 / P1 告警', defaultChecked: true, hue: 'mint' },
+  { id: 'n2', label: '经营周报邮件', desc: '每周一 09:00', defaultChecked: true, hue: 'mint' },
   { id: 'n3', label: '新设备登录提醒', desc: '邮件', defaultChecked: true, hue: 'mint' },
-  { id: 'n4', label: '产品更新', desc: '新版本发布时', defaultChecked: false, hue: 'sky' },
+  { id: 'n4', label: '产品更新', desc: '新版本发布时', defaultChecked: false, hue: 'mint' },
 ]
 
 export function SettingsAccountBlock({
@@ -146,14 +146,14 @@ export function SettingsAccountBlock({
       className={cn('w-full', className)}
       {...props}
     >
-      <Tile tone="white" className="gap-6 p-7">
+      <Tile tone="white" className="justify-start gap-6 p-7">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <Avatar hue={defaultProfile.avatarHue ?? 'periwinkle'} size="lg">
+            <Avatar hue={defaultProfile.avatarHue ?? 'accent'} size="lg">
               <AvatarFallback>{displayInitial}</AvatarFallback>
             </Avatar>
             <div>
-              <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+              <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
                 {title}
               </h2>
               {subtitle && (
@@ -251,9 +251,9 @@ export function SettingsAccountBlock({
                 <span className="text-base font-semibold text-glaze-n900">
                   两步验证
                 </span>
-                <StatusPill status={mfaEnabled ? 'normal' : 'info'} size="sm">
+                <span className="text-xs font-medium text-glaze-n600">
                   {mfaEnabled ? '已开启' : '未开启'}
-                </StatusPill>
+                </span>
               </div>
               <p className="m-0 text-sm text-glaze-n700">
                 验证器 App 中的 6 位验证码
@@ -285,12 +285,12 @@ export function SettingsAccountBlock({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-coral-50 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-n25 p-5">
               <div>
-                <div className="font-glaze-display text-base font-semibold text-glaze-coral-700">
+                <div className="font-glaze-display text-base font-semibold text-glaze-n900">
                   其他设备
                 </div>
-                <div className="mt-0.5 text-sm text-glaze-coral-700/80">
+                <div className="mt-0.5 text-sm text-glaze-n600">
                   {activeDevicesCount} 台设备已登录
                 </div>
               </div>
@@ -302,7 +302,7 @@ export function SettingsAccountBlock({
 
           <TabsContent value="notifications" className="pt-4">
             <QuickSettingsCard
-              tone="sky"
+              tone="accent"
               title="通知方式"
               className="min-h-0"
               settings={notifications}

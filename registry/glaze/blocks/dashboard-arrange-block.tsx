@@ -59,18 +59,27 @@ export interface DashboardArrangeBlockProps
 
 const DEFAULT_WIDGETS: DashboardWidget[] = [
   { id: 'mrr', title: '月度经常性收入', kind: 'metric', size: 's', value: '¥153.4万', caption: '环比 +18.4%' },
-  { id: 'active', title: '活跃团队趋势', kind: 'spark', size: 'w', tone: 'sky', value: '3,412', caption: '近 12 周', points: [22, 26, 24, 31, 35, 33, 40, 44, 42, 51, 56, 62] },
+  { id: 'active', title: '活跃团队趋势', kind: 'spark', size: 'w', tone: 'accent', value: '3,412', caption: '近 12 周', points: [22, 26, 24, 31, 35, 33, 40, 44, 42, 51, 56, 62] },
   { id: 'quota', title: 'API 配额消耗', kind: 'progress', size: 's', value: '68%', caption: '6.8M / 10M 次调用', percent: 68 },
   { id: 'channels', title: '新签渠道占比', kind: 'bars', size: 'w', value: '684 单', bars: [
-    { label: '自然流量', percent: 46, hue: 'periwinkle' },
-    { label: '合作伙伴', percent: 31, hue: 'aqua' },
-    { label: '付费投放', percent: 23, hue: 'peach' },
+    { label: '自然流量', percent: 46, hue: 'accent' },
+    { label: '合作伙伴', percent: 31, hue: 'accent' },
+    { label: '付费投放', percent: 23, hue: 'accent' },
   ] },
   { id: 'latency', title: 'P95 接口延迟', kind: 'spark', size: 's', tone: 'ink', value: '182 ms', caption: '目标 ≤ 200 ms', points: [210, 198, 204, 190, 186, 192, 182] },
-  { id: 'tickets', title: '待处理工单', kind: 'metric', size: 's', tone: 'mint', value: '24', caption: '较昨日 -6' },
-  { id: 'nps', title: 'NPS', kind: 'metric', size: 's', tone: 'lemon', value: '62', caption: '样本 1,420 份' },
+  { id: 'tickets', title: '待处理工单', kind: 'metric', size: 's', value: '24', caption: '较昨日 -6' },
+  { id: 'nps', title: 'NPS', kind: 'metric', size: 's', value: '62', caption: '样本 1,420 份' },
   { id: 'churn', title: '月度流失率', kind: 'progress', size: 's', value: '0.84%', caption: '警戒线 1.5%', percent: 56 },
 ]
+
+/** Part-to-whole shades when every bar uses the accent: deep → light. */
+const ACCENT_PART_STEPS = [700, 500, 300] as const
+
+function barColor(hue: Hue, index: number) {
+  if (hue !== 'accent') return `var(--glaze-${hue}-500)`
+  const step = ACCENT_PART_STEPS[index]
+  return step ? `var(--glaze-accent-${step})` : 'var(--glaze-n300)'
+}
 
 function WidgetBody({ widget }: { widget: DashboardWidget }) {
   const tone = widget.tone ?? 'white'
@@ -106,7 +115,7 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
       )}
       {widget.kind === 'bars' && (
         <div className="flex flex-col gap-2">
-          {widget.bars?.map((bar) => (
+          {widget.bars?.map((bar, index) => (
             <div key={bar.label} className="flex items-center gap-2.5 text-xs">
               <span className="w-16 shrink-0 truncate" style={{ color: theme.soft }}>
                 {bar.label}
@@ -114,10 +123,10 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
               <span className="h-2 flex-1 overflow-hidden rounded-full" style={{ backgroundColor: theme.track }}>
                 <span
                   className="block h-full rounded-full"
-                  style={{ width: `${bar.percent}%`, backgroundColor: `var(--glaze-${bar.hue}-500)` }}
+                  style={{ width: `${bar.percent}%`, backgroundColor: barColor(bar.hue, index) }}
                 />
               </span>
-              <span className="w-9 shrink-0 text-right font-glaze-mono font-bold tabular-nums">{bar.percent}%</span>
+              <span className="w-9 shrink-0 text-right font-medium tabular-nums">{bar.percent}%</span>
             </div>
           ))}
         </div>
@@ -158,7 +167,7 @@ function SortableWidget({
       className={cn(
         'min-h-[168px] p-5 transition-shadow duration-150',
         'data-dragging:z-10 data-dragging:shadow-glaze-overlay',
-        editing && 'outline-2 outline-offset-[-2px] outline-glaze-periwinkle-300 outline-dashed',
+        editing && 'outline-2 outline-offset-[-2px] outline-glaze-accent-300 outline-dashed',
       )}
     >
       {editing && (
@@ -230,7 +239,7 @@ export function DashboardArrangeBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-xl font-semibold text-glaze-sky-900">{title}</span>
+          <span className="font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">{title}</span>
           {subtitle && <span className="text-sm text-glaze-n600">{subtitle}</span>}
         </div>
         <Button size="sm" variant={editing ? 'primary' : 'secondary'} onClick={toggleEditing}>
@@ -269,7 +278,7 @@ export function DashboardArrangeBlock({
       </DragDropProvider>
 
       {editing && (
-        <div className="flex flex-wrap items-center gap-2 rounded-inner bg-glaze-n0 p-3">
+        <div className="flex flex-wrap items-center gap-2 rounded-tile bg-glaze-n0 p-3 shadow-glaze-tile">
           <span className="px-1.5 text-xs font-medium text-glaze-n600">已隐藏</span>
           {tray.length === 0 && <span className="text-xs text-glaze-n600">无</span>}
           {tray.map((widget) => (
@@ -277,7 +286,7 @@ export function DashboardArrangeBlock({
               key={widget.id}
               type="button"
               onClick={() => setHidden((prev) => prev.filter((id) => id !== widget.id))}
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n25 px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n25 px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors hover:bg-glaze-accent-100 hover:text-glaze-accent-900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
             >
               <Plus size={14} weight="bold" />
               <span>{widget.title}</span>

@@ -40,12 +40,12 @@ export function CliCommand({ command, className, compact = false }: CliCommandPr
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-[20px] bg-(--docs-code-surface) text-[#E6EAF2]',
+        'glaze-on-dark overflow-hidden rounded-inner bg-(--docs-code-surface) text-glaze-n100',
         className,
       )}
     >
       {!compact && (
-        <div className="flex items-center justify-between border-b border-white/8 px-3.5 py-2">
+        <div className="flex items-center justify-between border-b border-glaze-n0/10 px-3.5 py-2">
           <div className="flex items-center gap-1">
             <TerminalWindow size={14} className="mr-1.5 text-glaze-n500" />
             {(['pnpm', 'npm', 'yarn', 'bun'] as Pm[]).map((item) => (
@@ -56,8 +56,8 @@ export function CliCommand({ command, className, compact = false }: CliCommandPr
                 className={cn(
                   'cursor-pointer rounded-full px-2.5 py-1 font-glaze-mono text-2xs font-medium transition-colors',
                   pm === item
-                    ? 'bg-white/14 text-white'
-                    : 'text-glaze-n500 hover:text-[#D5DAE5]',
+                    ? 'bg-glaze-n0/15 text-glaze-n0'
+                    : 'text-glaze-n400 hover:text-glaze-n150',
                 )}
               >
                 {item}
@@ -67,27 +67,27 @@ export function CliCommand({ command, className, compact = false }: CliCommandPr
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/8 px-3 py-1 text-xs font-medium text-[#D5DAE5] transition-colors hover:bg-white/14 hover:text-white"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0/10 px-3 py-1 text-xs font-medium text-glaze-n150 transition-colors hover:bg-glaze-n0/15 hover:text-glaze-n0"
           >
-            {copied ? <Check size={13} weight="bold" className="text-glaze-aqua-300" /> : <Copy size={13} />}
+            {copied ? <Check size={13} weight="bold" className="text-glaze-mint-300" /> : <Copy size={13} />}
             <span>{copied ? ui.common.copied : ui.common.copy}</span>
           </button>
         </div>
       )}
 
       <div className="flex items-center justify-between gap-3 px-4 py-3">
-        <code className="docs-code-scroll overflow-x-auto font-glaze-mono text-sm whitespace-nowrap text-[#E6EAF2]">
-          <span className="text-glaze-aqua-300">{PM_PREFIX[pm]}</span>{' '}
-          <span className="text-[#E6EAF2]">{command}</span>
+        <code className="docs-code-scroll overflow-x-auto font-glaze-mono text-sm whitespace-nowrap text-glaze-n100">
+          <span className="text-glaze-accent-300">{PM_PREFIX[pm]}</span>{' '}
+          <span className="text-glaze-n100">{command}</span>
         </code>
         {compact && (
           <button
             type="button"
             onClick={handleCopy}
             aria-label={ui.common.copyCommandAria}
-            className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 text-[#D5DAE5] hover:bg-white/20 hover:text-white"
+            className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n0/10 text-glaze-n150 hover:bg-glaze-n0/20 hover:text-glaze-n0"
           >
-            {copied ? <Check size={13} weight="bold" className="text-glaze-aqua-300" /> : <Copy size={13} />}
+            {copied ? <Check size={13} weight="bold" className="text-glaze-mint-300" /> : <Copy size={13} />}
           </button>
         )}
       </div>

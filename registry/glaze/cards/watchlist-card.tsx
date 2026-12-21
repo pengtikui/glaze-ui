@@ -8,10 +8,8 @@ import { rebaseSeries } from '@/lib/finance'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { Toggle } from '@/components/ui/toggle'
 import {
-  SEMANTIC_TOKENS,
   TILE_THEMES,
   TREND_HUES,
-  TREND_STATUS,
   alpha,
   glass,
   type TileTone,
@@ -139,8 +137,6 @@ export function WatchlistCard({
           style={{ '--watch-hover': hoverBg } as React.CSSProperties}
         >
           {items.map((item) => {
-            const status = TREND_STATUS[item.changePct > 0 ? 'up' : item.changePct < 0 ? 'down' : 'flat']
-            const token = SEMANTIC_TOKENS[status]
             const lineColor =
               item.changePct > 0
                 ? TREND_HUES.up[500]
@@ -148,7 +144,7 @@ export function WatchlistCard({
                   ? TREND_HUES.down[500]
                   : 'var(--glaze-n300)'
             const pctInk =
-              item.changePct > 0 ? upInk : item.changePct < 0 ? downInk : theme.ink
+              item.changePct > 0 ? upInk : item.changePct < 0 ? downInk : theme.soft
             const isSelected = current === item.symbol
             const favorite = !unstarred.has(item.symbol)
 
@@ -192,11 +188,8 @@ export function WatchlistCard({
                     {typeof item.price === 'number' ? item.price.toFixed(2) : item.price}
                   </span>
                   <span
-                    className="w-17 shrink-0 rounded-full py-0.5 text-center text-xs font-medium whitespace-nowrap tabular-nums"
-                    style={{
-                      backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
-                      color: theme.dark ? pctInk : token.ink,
-                    }}
+                    className="w-17 shrink-0 text-right text-sm font-medium whitespace-nowrap tabular-nums"
+                    style={{ color: pctInk }}
                   >
                     {item.changePct > 0 ? '+' : ''}
                     {item.changePct.toFixed(2)}%

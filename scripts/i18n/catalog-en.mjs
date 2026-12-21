@@ -9,7 +9,7 @@ export const COMPONENTS_EN = {
     description: '4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.',
   },
   tile: {
-    description: 'Container for all cards with 14 tones and 5 grid sizes, without borders or shadows.',
+    description: 'Container for all cards with 15 tones and 5 grid sizes.',
     dataAttributes: {
       'data-tone': 'Current card tone (white | sky | mint | ... | ink)',
       'data-size': 'Current card grid size (s | w | t | l | f)',
@@ -55,7 +55,7 @@ export const COMPONENTS_EN = {
     description: 'Multi-line text input field.',
   },
   'segmented-control': {
-    description: 'Pill-shaped switcher for selecting one option from a small set.',
+    description: 'Switcher for picking one option from a small set.',
     dataAttributes: {
       'data-active': 'Present on the active segment item',
       'data-disabled': 'Present when the segment item is disabled',
@@ -224,7 +224,7 @@ export const COMPONENTS_EN = {
   calendar: {
     description: 'Date calendar supporting single, multiple, and range selection.',
     dataAttributes: {
-      'data-accent': 'Accent color theme (ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral)',
+      'data-accent': 'Accent color theme (accent | ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral)',
       'data-surface': 'Outer surface style (card | soft | embedded)',
       'data-size': 'Day cell size density (sm | md | lg)',
       'data-selected-single': 'Present on selected day buttons in single or multiple mode',

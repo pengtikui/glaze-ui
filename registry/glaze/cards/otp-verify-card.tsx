@@ -21,7 +21,7 @@ export function OtpVerifyCard({
   title = '两步验证',
   subtitle = '输入验证器中的 6 位验证码',
   expectedCode = '248910',
-  iconHue = 'periwinkle',
+  iconHue = 'accent',
   tone = 'white',
   onVerify,
   size = 'w',

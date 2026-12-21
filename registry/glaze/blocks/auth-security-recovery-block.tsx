@@ -257,7 +257,7 @@ export function AuthSecurityRecoveryBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
             {title}
           </h2>
           {subtitle && (
@@ -281,44 +281,44 @@ export function AuthSecurityRecoveryBlock({
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Tile size="s" tone="mint" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-sm font-medium">
+        <Tile size="s" tone="accent" className="min-h-34 justify-between">
+          <div className="flex items-center justify-between text-sm font-medium text-(--tile-soft)">
             <span>安全评分</span>
             <ShieldCheck size={18} weight="duotone" />
           </div>
           <div>
             <div className="flex items-baseline gap-1">
-              <RollingNumber value={securityScore} className="font-glaze-display text-3xl font-bold" />
-              <span className="text-sm font-semibold opacity-75">/ 100</span>
+              <RollingNumber value={securityScore} className="font-glaze-display text-3xl font-bold tracking-tight" />
+              <span className="text-sm font-medium text-(--tile-soft)">/ 100</span>
             </div>
-            <div className="mt-1 text-xs opacity-75">
+            <div className="mt-1 text-sm text-(--tile-soft)">
               {otpVerified ? '二次核验已通过' : '建议完成验证码核验'}
             </div>
           </div>
         </Tile>
 
-        <Tile size="s" tone="periwinkle" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-sm font-medium">
+        <Tile size="s" tone="white" className="min-h-34 justify-between">
+          <div className="flex items-center justify-between text-sm font-medium text-(--tile-soft)">
             <span>通行密钥</span>
             <Fingerprint size={18} weight="duotone" />
           </div>
           <div>
-            <RollingNumber value={passkeys.length} className="font-glaze-display text-3xl font-bold" />
-            <div className="mt-1 text-xs opacity-75">已绑定硬件与生物凭证</div>
+            <RollingNumber value={passkeys.length} className="font-glaze-display text-3xl font-bold tracking-tight" />
+            <div className="mt-1 text-sm text-glaze-n600">已绑定硬件与生物凭证</div>
           </div>
         </Tile>
 
-        <Tile size="s" tone="sky-dark" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-sm font-medium text-glaze-n0">
+        <Tile size="s" tone="ink" className="min-h-34 justify-between">
+          <div className="flex items-center justify-between text-sm font-medium text-glaze-n0/75">
             <span>活跃设备</span>
             <Desktop size={18} weight="duotone" />
           </div>
           <div>
             <RollingNumber
               value={sessions.length}
-              className="font-glaze-display text-3xl font-bold text-glaze-n0"
+              className="font-glaze-display text-3xl font-bold tracking-tight text-glaze-n0"
             />
-            <div className="mt-1 text-xs text-glaze-n0/75">
+            <div className="mt-1 text-sm text-glaze-n0/75">
               {otherSessionsCount > 0 ? `${otherSessionsCount} 台其他终端在线` : '仅当前设备在线'}
             </div>
           </div>
@@ -411,28 +411,28 @@ export function AuthSecurityRecoveryBlock({
                 </Button>
               </div>
 
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col">
                 {passkeys.map((pk) => (
                   <div
                     key={pk.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 py-2.5"
+                    className="flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n100 py-2.5 first:border-t-0"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon bg-glaze-periwinkle-100 text-glaze-periwinkle-700">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon bg-glaze-accent-100 text-glaze-accent-700">
                         <Key size={15} weight="duotone" />
                       </span>
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-semibold text-glaze-n900">
+                        <div className="truncate text-sm font-medium text-glaze-n900">
                           {pk.name}
                         </div>
-                        <div className="text-xs text-glaze-n600">
+                        <div className="text-sm text-glaze-n600">
                           {pk.platform} · 最近使用 {pk.lastUsed}
                         </div>
                       </div>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2">
-                      <span className="font-glaze-mono text-xs text-glaze-n500 tabular-nums">
+                      <span className="text-xs text-glaze-n600 tabular-nums">
                         {pk.createdAt}
                       </span>
                       <Button
@@ -460,7 +460,7 @@ export function AuthSecurityRecoveryBlock({
         <div className="flex flex-col gap-4 lg:col-span-5">
           <OtpVerifyCard
             size="f"
-            tone="sky"
+            tone="white"
             title="动态口令核验"
             subtitle="验证器 App 6 位一次性验证码"
             expectedCode={expectedOtp}
@@ -499,15 +499,15 @@ export function AuthSecurityRecoveryBlock({
         </div>
       </div>
 
-      <Tile size="f" tone="white" className="min-h-0 gap-3 p-6">
+      <Tile size="f" tone="white" className="min-h-0 justify-start gap-3 p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="font-glaze-display text-base font-semibold text-glaze-n900">
               活跃设备会话
             </span>
-            <HueTag hue="sky" size="xs">
+            <span className="text-xs text-glaze-n600">
               {sessions.length} 台设备
-            </HueTag>
+            </span>
           </div>
           <span className="text-xs text-glaze-n600">
             异常终端可一键强制下线
@@ -533,9 +533,9 @@ export function AuthSecurityRecoveryBlock({
                       {renderDeviceIcon(session.deviceType)}
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-glaze-n900">{session.device}</span>
+                      <span className="font-medium text-glaze-n900">{session.device}</span>
                       {session.current && (
-                        <HueTag hue="mint" size="xs">
+                        <HueTag size="xs">
                           当前设备
                         </HueTag>
                       )}
@@ -546,14 +546,12 @@ export function AuthSecurityRecoveryBlock({
                 <TableCell className="font-glaze-mono text-xs text-glaze-n600">
                   {session.location}
                 </TableCell>
-                <TableCell>
-                  <StatusPill status={session.current ? 'normal' : 'info'} size="sm">
-                    {session.lastActive}
-                  </StatusPill>
+                <TableCell className="text-glaze-n700">
+                  {session.lastActive}
                 </TableCell>
                 <TableCell className="text-right">
                   {session.current ? (
-                    <span className="text-xs text-glaze-n500">本机</span>
+                    <span className="text-xs text-glaze-n600">本机</span>
                   ) : (
                     <Button
                       variant="ghost"

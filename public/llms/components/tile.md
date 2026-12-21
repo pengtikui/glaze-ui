@@ -1,6 +1,6 @@
 # Tile
 
-> Container for all cards with 14 tones and 5 grid sizes, without borders or shadows.
+> Container for all cards with 15 tones and 5 grid sizes.
 
 ## Installation (shadcn CLI)
 

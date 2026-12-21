@@ -83,11 +83,8 @@ export function SocialAudienceTrendCard({
             {current.totalFollowers}
           </span>
           <span
-            className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium"
-            style={{
-              backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
-              color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
-            }}
+            className="text-sm font-medium tabular-nums"
+            style={{ color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink }}
           >
             {current.delta}
           </span>

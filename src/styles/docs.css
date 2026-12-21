@@ -144,18 +144,18 @@
 }
 
 .docs-prose h3 {
-  color: var(--glaze-sky-900);
+  color: var(--glaze-n900);
 }
 
-/* Inline code reads as a white chip on the canvas, and as a periwinkle chip inside tables. */
+/* Inline code reads as a white chip on the canvas, and as an accent chip inside tables. */
 .docs-prose :not(pre) > code {
   background-color: var(--glaze-n0);
-  color: var(--glaze-sky-900);
+  color: var(--glaze-n900);
 }
 
 .docs-prose td :not(pre) > code {
-  background-color: var(--glaze-periwinkle-50);
-  color: var(--glaze-periwinkle-700);
+  background-color: var(--glaze-accent-50);
+  color: var(--glaze-accent-700);
 }
 
 /* Markdown fenced code blocks enhanced with Glaze dark header frame */

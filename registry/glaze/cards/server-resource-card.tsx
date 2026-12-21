@@ -12,6 +12,13 @@ export interface ServerResourceCardProps extends CardTileProps {
   tone?: TileTone
 }
 
+/** Accent while usage is fine, warning from 80%, error from 95%. */
+function usageHue(value: number): Hue {
+  if (value >= 95) return 'coral'
+  if (value >= 80) return 'peach'
+  return 'accent'
+}
+
 export function ServerResourceCard({
   nodeName,
   cpu,
@@ -23,10 +30,10 @@ export function ServerResourceCard({
   ...props
 }: ServerResourceCardProps) {
   const theme = TILE_THEMES[tone]
-  const items: { label: string; val: number; hue: Hue }[] = [
-    { label: 'CPU', val: cpu, hue: 'accent' },
-    { label: '内存', val: ram, hue: 'aqua' },
-    { label: '磁盘', val: disk, hue: 'peach' },
+  const items: { label: string; val: number }[] = [
+    { label: 'CPU', val: cpu },
+    { label: '内存', val: ram },
+    { label: '磁盘', val: disk },
   ]
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="server-resource-card" {...props}>
@@ -44,7 +51,7 @@ export function ServerResourceCard({
               value={it.val}
               size={88}
               strokeWidth={8}
-              hue={it.hue}
+              hue={usageHue(it.val)}
               showValue
               className="shrink-0"
             />

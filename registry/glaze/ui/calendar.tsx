@@ -239,7 +239,7 @@ export function Calendar({
       'inline-flex items-center gap-1 select-none',
       isDropdownCaption
         ? 'h-8 rounded-item bg-glaze-n25 px-3 text-sm font-semibold text-glaze-n900 transition-colors group-hover/dropdown:bg-glaze-n150'
-        : 'font-glaze-display text-base font-semibold text-glaze-sky-900',
+        : 'font-glaze-display text-base font-semibold text-glaze-n900',
     ),
     dropdowns: 'inline-flex items-center gap-1.5',
     dropdown_root:

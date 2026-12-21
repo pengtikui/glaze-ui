@@ -275,7 +275,7 @@ function SelectControlledDemo() {
           <Button size="sm" variant="secondary" onClick={() => setEnv('dev')}>
             切到开发
           </Button>
-          <Button size="sm" variant="soft" hue="mint" onClick={() => setEnv('prod')}>
+          <Button size="sm" variant="soft" onClick={() => setEnv('prod')}>
             切到生产
           </Button>
         </div>
@@ -339,7 +339,6 @@ function ComboboxMultipleDemo() {
         <Button
           size="sm"
           variant="soft"
-          hue="periwinkle"
           onClick={() => setTeams([TEAM_ITEMS[0], TEAM_ITEMS[1], TEAM_ITEMS[3]])}
         >
           常用组合
@@ -457,7 +456,7 @@ function ContextMenuHeroDemo() {
   const toast = useToast()
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-32 w-full max-w-sm cursor-context-menu items-center justify-center rounded-[20px] border border-dashed border-glaze-n300 bg-glaze-n25 text-sm font-medium text-glaze-n700">
+      <ContextMenuTrigger className="flex h-32 w-full max-w-sm cursor-context-menu items-center justify-center rounded-inner border border-dashed border-glaze-n300 bg-glaze-n25 text-sm font-medium text-glaze-n700">
         右键点击这里
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -486,13 +485,13 @@ function ContextMenuCheckedDemo() {
   const [showLabels, setShowLabels] = React.useState(false)
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-[20px] border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center">
+      <ContextMenuTrigger className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-inner border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center">
         <span className="text-sm font-medium text-glaze-n900">右键点击这里</span>
         <div className="flex gap-2">
-          <HueTag hue={showGrid ? 'mint' : 'periwinkle'} tone={showGrid ? 'soft' : 'neutral'} size="xs">
+          <HueTag tone={showGrid ? 'soft' : 'neutral'} size="xs">
             参考网格：{showGrid ? '开' : '关'}
           </HueTag>
-          <HueTag hue={showLabels ? 'sky' : 'periwinkle'} tone={showLabels ? 'soft' : 'neutral'} size="xs">
+          <HueTag tone={showLabels ? 'soft' : 'neutral'} size="xs">
             延迟标签：{showLabels ? '开' : '关'}
           </HueTag>
         </div>
@@ -606,7 +605,7 @@ function NavigationMenuSubLink({
       <div className="flex items-center gap-2">
         <span className="text-sm font-semibold text-glaze-n900">{title}</span>
         {badge && (
-          <span className="rounded-full bg-glaze-periwinkle-100 px-2 py-0.5 text-2xs font-medium text-glaze-periwinkle-700">
+          <span className="rounded-full bg-glaze-accent-100 px-2 py-0.5 text-2xs font-medium text-glaze-accent-700">
             {badge}
           </span>
         )}
@@ -674,7 +673,7 @@ function CommandInlineDemo() {
             onSelect={() => toast({ title: '已新建项目', status: 'normal' })}
             keywords={['new', 'project', '创建']}
           >
-            <FolderPlus size={16} weight="duotone" className="text-glaze-periwinkle-700" />
+            <FolderPlus size={16} weight="duotone" className="text-glaze-n700" />
             <span>新建项目</span>
             <CommandShortcut>⌘N</CommandShortcut>
           </CommandItem>
@@ -682,7 +681,7 @@ function CommandInlineDemo() {
             onSelect={() => toast({ title: '已打开 AI 助手', status: 'info' })}
             keywords={['ai', 'agent', '智能体']}
           >
-            <Sparkle size={16} weight="duotone" className="text-glaze-periwinkle-500" />
+            <Sparkle size={16} weight="duotone" className="text-glaze-n700" />
             <span>打开 AI 助手</span>
             <CommandShortcut>⌘J</CommandShortcut>
           </CommandItem>
@@ -690,7 +689,7 @@ function CommandInlineDemo() {
             onSelect={() => toast({ title: '报表已导出', status: 'normal' })}
             keywords={['export', 'download', '导出']}
           >
-            <DownloadSimple size={16} weight="duotone" className="text-glaze-aqua-500" />
+            <DownloadSimple size={16} weight="duotone" className="text-glaze-n700" />
             <span>导出报表</span>
             <CommandShortcut>⌘E</CommandShortcut>
           </CommandItem>
@@ -741,7 +740,7 @@ function CommandDialogDemo() {
                   toast({ title: '已打开项目列表', status: 'info' })
                 }}
               >
-                <GridFour size={16} weight="duotone" className="text-glaze-sky-500" />
+                <GridFour size={16} weight="duotone" className="text-glaze-n700" />
                 <span>打开项目列表</span>
                 <CommandShortcut>G C</CommandShortcut>
               </CommandItem>
@@ -751,7 +750,7 @@ function CommandDialogDemo() {
                   toast({ title: '已复制邀请链接', status: 'normal' })
                 }}
               >
-                <Copy size={16} weight="duotone" className="text-glaze-mint-500" />
+                <Copy size={16} weight="duotone" className="text-glaze-n700" />
                 <span>复制邀请链接</span>
                 <CommandShortcut>⌘⇧C</CommandShortcut>
               </CommandItem>
@@ -764,7 +763,7 @@ function CommandDialogDemo() {
                   toast({ title: '已生成分享链接', status: 'normal' })
                 }}
               >
-                <ShareNetwork size={16} weight="duotone" className="text-glaze-lilac-500" />
+                <ShareNetwork size={16} weight="duotone" className="text-glaze-n700" />
                 <span>分享工作区</span>
                 <CommandShortcut>⌘⇧S</CommandShortcut>
               </CommandItem>
@@ -958,7 +957,7 @@ function MenuCheckboxRadioDemo() {
           </MenuGroup>
         </MenuContent>
       </Menu>
-      <HueTag hue="sky" size="sm">频率：{interval}</HueTag>
+      <HueTag size="sm">频率：{interval}</HueTag>
     </div>
   )
 }
@@ -999,9 +998,9 @@ function ContextMenuRichDemo() {
   const toast = useToast()
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-[20px] border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center">
+      <ContextMenuTrigger className="flex h-36 w-full max-w-md cursor-context-menu flex-col items-center justify-center gap-2 rounded-inner border border-dashed border-glaze-n300 bg-glaze-n25 p-4 text-center">
         <span className="text-sm font-medium text-glaze-n900">右键体验单选与多级子菜单</span>
-        <HueTag hue="periwinkle" size="xs">排序：{sortBy}</HueTag>
+        <HueTag size="xs">排序：{sortBy}</HueTag>
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuGroup>
@@ -1125,7 +1124,7 @@ function CommandAsyncSoftDemo() {
           <CommandGroup heading="在线节点">
             {results.map((node) => (
               <CommandItem key={node} value={node}>
-                <GridFour size={15} weight="duotone" className="text-glaze-periwinkle-700" />
+                <GridFour size={15} weight="duotone" className="text-glaze-accent-700" />
                 <span className="font-glaze-mono">{node}</span>
               </CommandItem>
             ))}
@@ -2132,7 +2131,7 @@ import {
 export function Example() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="rounded-[20px] bg-glaze-n25 p-8 text-center">
+      <ContextMenuTrigger className="rounded-inner bg-glaze-n25 p-8 text-center">
         右键点击这里
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -2173,7 +2172,7 @@ export function Example() {
   const [showGrid, setShowGrid] = React.useState(true)
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="rounded-[20px] bg-glaze-n25 p-8 text-center">
+      <ContextMenuTrigger className="rounded-inner bg-glaze-n25 p-8 text-center">
         右键点击这里
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -2196,8 +2195,8 @@ export function Example() {
               { id: 'ap-sg-02', name: '新加坡节点 #2', latency: '38ms' },
             ].map((node) => (
               <ContextMenu key={node.id}>
-                <ContextMenuTrigger className="flex cursor-context-menu flex-col gap-1 rounded-[20px] bg-glaze-n0 p-4">
-                  <span className="text-sm font-semibold text-glaze-sky-900">{node.name}</span>
+                <ContextMenuTrigger className="flex cursor-context-menu flex-col gap-1 rounded-tile bg-glaze-n0 shadow-glaze-tile p-4">
+                  <span className="text-sm font-semibold text-glaze-n900">{node.name}</span>
                   <span className="text-xs text-glaze-n600">延迟 {node.latency}</span>
                 </ContextMenuTrigger>
                 <ContextMenuContent>
@@ -2233,7 +2232,7 @@ import {
 export function Example() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="rounded-[20px] bg-glaze-n0 p-4">华东边缘 #1</ContextMenuTrigger>
+      <ContextMenuTrigger className="rounded-tile bg-glaze-n0 shadow-glaze-tile p-4">华东边缘 #1</ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem>
           <Eye size={15} />
@@ -2279,7 +2278,7 @@ export function Example() {
   const [sortBy, setSortBy] = React.useState('updated')
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="rounded-[20px] bg-glaze-n25 p-8 text-center">
+      <ContextMenuTrigger className="rounded-inner bg-glaze-n25 p-8 text-center">
         右键体验单选与多级子菜单
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -2393,7 +2392,7 @@ export function Example() {
         surface: 'canvas',
         minHeight: 150,
         render: () => (
-          <div className="flex w-full max-w-lg flex-wrap items-center justify-between gap-3 rounded-[20px] bg-glaze-n0 px-4 py-2.5">
+          <div className="flex w-full max-w-lg flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 shadow-glaze-tile px-4 py-2.5">
             <Menubar className="bg-transparent p-0">
               <MenubarMenu>
                 <MenubarTrigger>项目</MenubarTrigger>
@@ -2428,7 +2427,7 @@ import {
 
 export function Example() {
   return (
-    <div className="flex items-center justify-between rounded-[20px] bg-glaze-n0 px-4 py-2.5">
+    <div className="flex items-center justify-between rounded-tile bg-glaze-n0 shadow-glaze-tile px-4 py-2.5">
       <Menubar className="bg-transparent p-0">
         <MenubarMenu>
           <MenubarTrigger>项目</MenubarTrigger>
@@ -2625,8 +2624,8 @@ export function Example() {
         surface: 'canvas',
         minHeight: 160,
         render: () => (
-          <div className="flex w-full max-w-xl flex-wrap items-center justify-between gap-3 rounded-[22px] bg-glaze-n0 px-5 py-3">
-            <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">Acme</span>
+          <div className="flex w-full max-w-xl flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 shadow-glaze-tile px-5 py-3">
+            <span className="font-glaze-display text-base font-semibold text-glaze-n900">Acme</span>
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem value="guides">
@@ -2663,8 +2662,8 @@ import {
 
 export function Example() {
   return (
-    <header className="flex items-center justify-between rounded-[22px] bg-glaze-n0 px-5 py-3">
-      <span className="font-bold">Acme</span>
+    <header className="flex items-center justify-between rounded-tile bg-glaze-n0 shadow-glaze-tile px-5 py-3">
+      <span className="font-semibold">Acme</span>
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem value="guides">
@@ -2710,7 +2709,7 @@ export function Example() {
                   href="#pricing"
                   active
                   onClick={(e) => e.preventDefault()}
-                  className={`${navigationMenuTriggerStyle()} data-active:bg-glaze-periwinkle-100 data-active:text-glaze-periwinkle-900`}
+                  className={`${navigationMenuTriggerStyle()} data-active:bg-glaze-accent-100 data-active:text-glaze-accent-900`}
                 >
                   定价方案
                 </NavigationMenuLink>
@@ -2745,7 +2744,7 @@ export function Example() {
           <NavigationMenuLink
             href="/pricing"
             active
-            className={\`\${navigationMenuTriggerStyle()} data-active:bg-glaze-periwinkle-100 data-active:text-glaze-periwinkle-900\`}
+            className={\`\${navigationMenuTriggerStyle()} data-active:bg-glaze-accent-100 data-active:text-glaze-accent-900\`}
           >
             定价方案
           </NavigationMenuLink>

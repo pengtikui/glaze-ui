@@ -1,4 +1,3 @@
-import { HueTag } from '@/components/ui/hue-tag'
 import { cn } from 'cn'
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -31,7 +30,7 @@ export function FloorPlanSensorCard({
         {rooms.slice(0, 4).map((r) => (
           <div
             key={r.name}
-            className="flex min-w-0 flex-col justify-between rounded-overlay p-4"
+            className="flex min-w-0 flex-col justify-between rounded-inner p-4"
             style={{
               backgroundColor: theme.dark
                 ? alpha(theme.ink, 10)
@@ -42,7 +41,7 @@ export function FloorPlanSensorCard({
             }}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="truncate font-bold">{r.name}</span>
+              <span className="truncate text-base font-semibold">{r.name}</span>
               <StatusDot status={r.lightOn ? 'normal' : 'disabled'} />
             </div>
             <div className="font-glaze-display text-3xl leading-none font-bold whitespace-nowrap">
@@ -50,9 +49,9 @@ export function FloorPlanSensorCard({
             </div>
             <div className="flex items-center justify-between gap-2 text-xs" style={{ color: theme.soft }}>
               <span className="whitespace-nowrap">湿度 {r.humidity}</span>
-              <HueTag hue={r.hue} size="sm" className="shrink-0">
+              <span className="shrink-0 font-medium" style={{ color: theme.ink }}>
                 {r.lightOn ? '灯开' : '灯关'}
-              </HueTag>
+              </span>
             </div>
           </div>
         ))}

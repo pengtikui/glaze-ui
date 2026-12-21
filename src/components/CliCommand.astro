@@ -29,9 +29,9 @@ const managers = Object.keys(PM_PREFIX) as (keyof typeof PM_PREFIX)[]
 <div
   data-cli
   data-command={command}
-  class:list={['overflow-hidden rounded-[20px] bg-(--docs-code-surface) text-[#E6EAF2]', className]}
+  class:list={['glaze-on-dark overflow-hidden rounded-inner bg-(--docs-code-surface) text-glaze-n100', className]}
 >
-  <div class="flex items-center justify-between border-b border-white/8 px-3.5 py-2">
+  <div class="flex items-center justify-between border-b border-glaze-n0/10 px-3.5 py-2">
     <div class="flex items-center gap-1">
       <TerminalWindow size={14} className="mr-1.5 text-glaze-n500" />
       {
@@ -41,7 +41,7 @@ const managers = Object.keys(PM_PREFIX) as (keyof typeof PM_PREFIX)[]
             data-cli-pm={pm}
             data-prefix={PM_PREFIX[pm]}
             aria-pressed={idx === 0 ? 'true' : 'false'}
-            class="cursor-pointer rounded-full px-2.5 py-1 font-glaze-mono text-2xs font-medium text-glaze-n600 transition-colors hover:text-[#D5DAE5] aria-pressed:bg-white/14 aria-pressed:text-white"
+            class="cursor-pointer rounded-full px-2.5 py-1 font-glaze-mono text-2xs font-medium text-glaze-n400 transition-colors hover:text-glaze-n150 aria-pressed:bg-glaze-n0/15 aria-pressed:text-glaze-n0"
           >
             {pm}
           </button>
@@ -51,17 +51,17 @@ const managers = Object.keys(PM_PREFIX) as (keyof typeof PM_PREFIX)[]
     <button
       type="button"
       data-cli-copy
-      class="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/8 px-3 py-1 text-xs font-medium text-[#D5DAE5] transition-colors hover:bg-white/14 hover:text-white"
+      class="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0/10 px-3 py-1 text-xs font-medium text-glaze-n150 transition-colors hover:bg-glaze-n0/15 hover:text-glaze-n0"
     >
       <Copy size={13} className="group-data-[copied=true]:hidden" />
-      <Check size={13} weight="bold" className="hidden text-glaze-aqua-300 group-data-[copied=true]:block" />
+      <Check size={13} weight="bold" className="hidden text-glaze-mint-300 group-data-[copied=true]:block" />
       <span data-copy-label data-label-done={ui.common.copied}>{ui.common.copy}</span>
     </button>
   </div>
 
   <div class="flex items-center justify-between gap-3 px-4 py-3">
-    <code class="docs-code-scroll overflow-x-auto font-glaze-mono text-sm whitespace-nowrap text-[#E6EAF2]">
-      <span data-cli-prefix class="text-glaze-aqua-300">{PM_PREFIX.pnpm}</span>{' '}
+    <code class="docs-code-scroll overflow-x-auto font-glaze-mono text-sm whitespace-nowrap text-glaze-n100">
+      <span data-cli-prefix class="text-glaze-accent-300">{PM_PREFIX.pnpm}</span>{' '}
       <span>{command}</span>
     </code>
   </div>

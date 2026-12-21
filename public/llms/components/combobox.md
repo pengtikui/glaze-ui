@@ -51,7 +51,7 @@ Extends: `Omit<React.ComponentProps<typeof BaseCombobox.Input>, 'className' | 's
 | --- | --- | --- | --- |
 | `className?` | `string` | — | Goes on the input shell |
 | `surface?` | `InputSurface` | `'soft'` | Background: soft on white cards, white on the page background |
-| `size?` | `InputSize` | `'md'` | Height: sm 36px, md 44px |
+| `size?` | `InputSize` | `'md'` | Height: sm 32px, md 40px |
 | `showIcon?` | `boolean` | `true` | Search icon on the left |
 | `showTrigger?` | `boolean` | `true` | Expand button on the right |
 | `showClear?` | `boolean` | `true` | Clear button on the right when there is a value |
@@ -203,7 +203,7 @@ export interface ComboboxInputProps
   className?: string
   /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
-  /** Height: sm 36px, md 44px */
+  /** Height: sm 32px, md 40px */
   size?: InputSize
   /** Search icon on the left */
   showIcon?: boolean

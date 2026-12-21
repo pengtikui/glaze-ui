@@ -1,6 +1,5 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import {
   HUE_PALETTES,
@@ -37,22 +36,18 @@ export interface GeoRegionItem {
   percent: number
   /** Optional change text (e.g. `+12.4%`) */
   delta?: string
-  /** Semantic status of the change pill */
+  /** Semantic status of the change, drives its text colour */
   deltaStatus?: Status
   /** Hue of the region bar and code badge */
   hue?: Hue
 }
 
-const DEFAULT_HUES: Hue[] = [
-  'periwinkle',
-  'sky',
-  'aqua',
-  'mint',
-  'peach',
-  'lilac',
-  'rose',
-  'coral',
-]
+const DELTA_HUES: Partial<Record<Status, Hue>> = {
+  normal: 'mint',
+  warning: 'peach',
+  error: 'coral',
+  info: 'sky',
+}
 
 export function GeoRegionCard({
   title,
@@ -122,8 +117,9 @@ export function GeoRegionCard({
         className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto pr-0.5"
         style={{ '--region-hover': hoverBg } as React.CSSProperties}
       >
-        {regions.map((region, idx) => {
-          const hue = region.hue ?? DEFAULT_HUES[idx % DEFAULT_HUES.length]
+        {regions.map((region) => {
+          const hue = region.hue ?? 'accent'
+          const deltaHue = DELTA_HUES[region.deltaStatus ?? 'normal']
           const palette = HUE_PALETTES[hue]
           const clampedPct = Math.min(100, Math.max(0, region.percent))
           const isSelected = selectedCode === region.code
@@ -153,7 +149,7 @@ export function GeoRegionCard({
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
-                    className="w-10 shrink-0 rounded-icon py-0.5 text-center font-glaze-mono text-2xs font-semibold tracking-wide uppercase"
+                    className="w-10 shrink-0 rounded-icon py-0.5 text-center font-glaze-mono text-2xs font-medium tracking-wide uppercase"
                     style={{ backgroundColor: badgeBg, color: badgeInk }}
                   >
                     {region.code}
@@ -163,13 +159,16 @@ export function GeoRegionCard({
 
                 <div className="flex shrink-0 items-center gap-2 whitespace-nowrap tabular-nums">
                   {region.delta && (
-                    <StatusPill
-                      status={region.deltaStatus ?? 'normal'}
-                      showDot={false}
-                      size="sm"
+                    <span
+                      className="text-xs font-medium"
+                      style={{
+                        color: deltaHue
+                          ? HUE_PALETTES[deltaHue][theme.dark ? 300 : 700]
+                          : theme.soft,
+                      }}
                     >
                       {region.delta}
-                    </StatusPill>
+                    </span>
                   )}
                   <span className="font-glaze-display text-sm font-semibold">
                     {region.value}

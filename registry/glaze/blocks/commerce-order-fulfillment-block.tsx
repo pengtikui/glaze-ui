@@ -31,7 +31,6 @@ import {
   EmptyStateTitle,
 } from '@/components/ui/empty-state'
 import { Field, FieldLabel } from '@/components/ui/field'
-import { HueTag } from '@/components/ui/hue-tag'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Separator } from '@/components/ui/separator'
@@ -325,13 +324,13 @@ export function CommerceOrderFulfillmentBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
+          <div className="flex flex-wrap items-baseline gap-2.5">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
               {title}
             </h2>
-            <HueTag hue="sky" size="sm">
+            <span className="text-sm text-glaze-n600 tabular-nums">
               共 {orders.length} 笔
-            </HueTag>
+            </span>
           </div>
           {subtitle && (
             <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
@@ -373,7 +372,7 @@ export function CommerceOrderFulfillmentBlock({
         <Tile size="f" tone="white" className="justify-start gap-3 lg:col-span-7">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Package size={18} weight="duotone" className="text-glaze-periwinkle-700" />
+              <Package size={18} weight="duotone" className="text-glaze-accent-700" />
               <span className="font-glaze-display text-base font-semibold">订单列表</span>
             </div>
             <span className="text-xs tabular-nums text-glaze-n600">
@@ -383,7 +382,7 @@ export function CommerceOrderFulfillmentBlock({
 
           {filteredOrders.length === 0 ? (
             <EmptyState size="sm" surface="soft">
-              <EmptyStateIcon icon={PackageCheckIcon} hue="sky" />
+              <EmptyStateIcon icon={PackageCheckIcon} hue="accent" />
               <EmptyStateTitle>暂无匹配订单</EmptyStateTitle>
               <EmptyStateDescription>切换上方状态标签或清空搜索关键词</EmptyStateDescription>
             </EmptyState>
@@ -409,13 +408,13 @@ export function CommerceOrderFulfillmentBlock({
                     className={cn(
                       'flex cursor-pointer flex-wrap items-center justify-between gap-3 rounded-inner px-4 py-3.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                       isSelected
-                        ? 'bg-glaze-sky-100 text-glaze-sky-900'
+                        ? 'bg-glaze-accent-100 text-glaze-accent-900'
                         : 'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n50',
                     )}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-glaze-mono text-sm font-semibold">
+                        <span className="font-glaze-mono text-sm font-medium">
                           {order.orderNo}
                         </span>
                         <StatusPill status={meta.status} size="sm">
@@ -423,7 +422,7 @@ export function CommerceOrderFulfillmentBlock({
                         </StatusPill>
                         <span className="text-xs opacity-70">{order.createdAt}</span>
                       </div>
-                      <div className="mt-1 truncate text-sm font-semibold">
+                      <div className="mt-1 truncate text-sm">
                         {firstItem?.name}
                         {order.items.length > 1 ? ` 等 ${order.items.length} 件` : ''}
                       </div>
@@ -435,7 +434,7 @@ export function CommerceOrderFulfillmentBlock({
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2.5">
-                      <span className="font-glaze-mono text-base font-semibold tabular-nums">
+                      <span className="text-base font-semibold tabular-nums">
                         ¥{order.amount.toLocaleString()}
                       </span>
                       <Button
@@ -461,7 +460,7 @@ export function CommerceOrderFulfillmentBlock({
             <>
               <OrderTrackingCard
                 size="f"
-                tone="sky"
+                tone="accent"
                 orderNo={selectedOrder.orderNo}
                 carrier={selectedOrder.carrier}
                 status={STATUS_META[selectedOrder.fulfillmentStatus].status}
@@ -471,11 +470,11 @@ export function CommerceOrderFulfillmentBlock({
                 steps={selectedOrder.steps}
               />
 
-              <Tile size="f" tone="white" className="justify-between gap-4">
+              <Tile size="f" tone="white" className="justify-start gap-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 text-xs font-medium text-glaze-n600">
-                      <MapPin size={14} weight="bold" className="text-glaze-periwinkle-700" />
+                      <MapPin size={14} weight="bold" />
                       <span>收件信息</span>
                     </div>
                     <div className="mt-1 text-base font-semibold text-glaze-n900">
@@ -488,7 +487,7 @@ export function CommerceOrderFulfillmentBlock({
                 </div>
 
                 {selectedOrder.refundReason && (
-                  <div className="rounded-inner bg-glaze-coral-100 px-3.5 py-2.5 text-xs text-glaze-coral-700">
+                  <div className="rounded-inner bg-glaze-coral-100 px-3.5 py-2.5 text-sm text-glaze-coral-700">
                     售后说明：{selectedOrder.refundReason}
                   </div>
                 )}
@@ -529,7 +528,7 @@ export function CommerceOrderFulfillmentBlock({
                   <StatusPill status={STATUS_META[selectedOrder.fulfillmentStatus].status} size="sm">
                     {STATUS_META[selectedOrder.fulfillmentStatus].label}
                   </StatusPill>
-                  <span className="font-glaze-mono text-xs text-glaze-n600">
+                  <span className="text-xs text-glaze-n600">
                     {selectedOrder.carrier}
                   </span>
                 </div>
@@ -550,14 +549,14 @@ export function CommerceOrderFulfillmentBlock({
                         className="flex items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-3.5 py-2.5"
                       >
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-semibold text-glaze-n900">
+                          <div className="truncate text-sm font-medium text-glaze-n900">
                             {item.name}
                           </div>
-                          <div className="text-xs text-glaze-n600">
+                          <div className="text-sm text-glaze-n600">
                             {item.spec} × {item.qty}
                           </div>
                         </div>
-                        <span className="shrink-0 font-glaze-mono text-sm font-semibold tabular-nums text-glaze-n900">
+                        <span className="shrink-0 text-sm font-medium tabular-nums text-glaze-n900">
                           ¥{(item.price * item.qty).toLocaleString()}
                         </span>
                       </div>
@@ -569,7 +568,7 @@ export function CommerceOrderFulfillmentBlock({
 
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center gap-1.5 text-sm font-medium text-glaze-n900">
-                    <Truck size={15} weight="bold" className="text-glaze-sky-700" />
+                    <Truck size={15} weight="bold" className="text-glaze-n600" />
                     <span>变更收货地址</span>
                   </div>
                   <Field>

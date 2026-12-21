@@ -89,13 +89,13 @@ export function LineTrendCard({
         ) : legends && legends.length > 0 ? (
           <div className="flex flex-wrap items-center gap-3.5 text-xs">
             {legends.map((lg) => (
-              <span key={lg.name} className="inline-flex items-center gap-1.5 font-semibold">
+              <span key={lg.name} className="inline-flex items-center gap-1.5 font-medium">
                 <span
                   className="h-2 w-2 rounded-full"
                   style={{ backgroundColor: HUE_PALETTES[lg.hue][500] }}
                 />
                 <span style={{ color: theme.soft }}>{lg.name}</span>
-                <strong className="font-glaze-display tabular-nums">{lg.current}</strong>
+                <strong className="font-glaze-display font-medium tabular-nums">{lg.current}</strong>
               </span>
             ))}
           </div>

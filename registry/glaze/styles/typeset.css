@@ -52,8 +52,8 @@
     --typeset-body: color-mix(in srgb, var(--typeset-ink) 84%, transparent);
     --typeset-muted: color-mix(in srgb, var(--typeset-ink) 60%, transparent);
     --typeset-rule: color-mix(in srgb, var(--typeset-ink) 12%, transparent);
-    --typeset-link: var(--glaze-periwinkle-700);
-    --typeset-marker: var(--glaze-periwinkle-500);
+    --typeset-link: var(--glaze-accent-700);
+    --typeset-marker: var(--glaze-accent-500);
     --typeset-code-bg: color-mix(in srgb, var(--typeset-ink) 7%, transparent);
     --typeset-quote-bg: var(--glaze-sky-50);
     --typeset-quote-ink: var(--glaze-sky-700);

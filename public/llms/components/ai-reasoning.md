@@ -43,7 +43,7 @@ Extends: `Omit<React.ComponentProps<typeof BaseCollapsible.Root>, 'onOpenChange'
 | `duration?` | `number` | — | Thinking time (seconds); counted live during streaming when omitted |
 | `onOpenChange?` | `(open: boolean) => void` | — | — |
 | `autoCollapse?` | `boolean` | `false` | Opens when output starts, closes when it ends |
-| `hue?` | `Hue` | `'lilac'` | — |
+| `hue?` | `Hue` | `'accent'` | — |
 
 ### AiReasoningTrigger
 
@@ -156,7 +156,7 @@ export function AiReasoning({
   defaultOpen = false,
   onOpenChange,
   autoCollapse = false,
-  hue = 'lilac',
+  hue = 'accent',
   className,
   ...props
 }: AiReasoningProps) {

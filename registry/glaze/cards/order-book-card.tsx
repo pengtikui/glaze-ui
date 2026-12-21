@@ -1,10 +1,8 @@
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { cn } from 'cn'
 import {
-  SEMANTIC_TOKENS,
   TILE_THEMES,
   TREND_HUES,
-  TREND_STATUS,
   alpha,
   type TileTone,
 } from '@/lib/tokens'
@@ -71,8 +69,6 @@ export function OrderBookCard({
       ? (spread / ((bestAsk + bestBid) / 2)) * 100
       : undefined
 
-  const status = TREND_STATUS[changePct > 0 ? 'up' : changePct < 0 ? 'down' : 'flat']
-  const token = SEMANTIC_TOKENS[status]
   const upInk = theme.dark ? TREND_HUES.up[300] : TREND_HUES.up[700]
   const downInk = theme.dark ? TREND_HUES.down[300] : TREND_HUES.down[700]
   const lastInk = changePct > 0 ? upInk : changePct < 0 ? downInk : theme.ink
@@ -155,11 +151,8 @@ export function OrderBookCard({
             {lastPrice.toFixed(precision)}
           </span>
           <span
-            className="shrink-0 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap tabular-nums"
-            style={{
-              backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
-              color: theme.dark ? lastInk : token.ink,
-            }}
+            className="shrink-0 text-sm font-medium whitespace-nowrap tabular-nums"
+            style={{ color: changePct === 0 ? theme.soft : lastInk }}
           >
             {changePct > 0 ? '+' : ''}
             {changePct.toFixed(2)}%

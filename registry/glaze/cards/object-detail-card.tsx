@@ -29,7 +29,7 @@ export function ObjectDetailCard({
   status,
   statusLabel,
   icon,
-  iconHue = 'aqua',
+  iconHue = 'accent',
   fields,
   tone = 'white',
   size = 'w',

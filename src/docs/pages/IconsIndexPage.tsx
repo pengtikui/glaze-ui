@@ -269,9 +269,9 @@ const IconGridCell = React.memo(function IconGridCell({
       onBlur={() => setHot(false)}
       title={isEn ? item.exportName : `${item.zh} · ${item.exportName}`}
       className={cn(
-        'group relative flex cursor-pointer flex-col items-center gap-2 rounded-[20px] px-2 py-3 text-center transition-colors',
+        'group relative flex cursor-pointer flex-col items-center gap-2 rounded-inner px-2 py-3 text-center transition-colors',
         selected
-          ? 'bg-glaze-periwinkle-50 ring-2 ring-glaze-periwinkle-500/60'
+          ? 'bg-glaze-accent-50 ring-2 ring-glaze-accent-500/60'
           : 'hover:bg-glaze-n25',
       )}
     >
@@ -286,7 +286,7 @@ const IconGridCell = React.memo(function IconGridCell({
       <span
         className={cn(
           'w-full truncate font-glaze-mono text-2xs leading-tight',
-          selected ? 'font-bold text-glaze-periwinkle-900' : 'text-glaze-n700',
+          selected ? 'font-medium text-glaze-accent-900' : 'text-glaze-n700',
         )}
       >
         {item.name}
@@ -348,7 +348,7 @@ function InspectorDrawerContent({
         <div className="flex flex-col justify-between gap-3 rounded-inner bg-glaze-n25 p-3.5">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-glaze-n700">{copy.color(isEn ? p.en : p.cn)}</span>
+              <span className="font-medium text-glaze-n700">{copy.color(isEn ? p.en : p.cn)}</span>
               <span className="font-glaze-mono text-2xs text-glaze-n600">{hue}</span>
             </div>
             <div className="flex items-center justify-between gap-1">
@@ -396,7 +396,7 @@ function InspectorDrawerContent({
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex rounded-full bg-glaze-n50 p-0.5">
+          <div className="inline-flex rounded-control bg-glaze-n50 p-1">
             {(
               [
                 ['jsx', 'JSX'],
@@ -409,9 +409,9 @@ function InspectorDrawerContent({
                 type="button"
                 onClick={() => onChangeCodeTab(t)}
                 className={cn(
-                  'h-7 cursor-pointer rounded-full px-3 text-2xs font-medium transition-colors',
+                  'h-6 cursor-pointer rounded-thumb px-3 text-2xs font-medium transition-colors',
                   codeTab === t
-                    ? 'bg-glaze-n0 text-glaze-sky-900'
+                    ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
                     : 'text-glaze-n600 hover:text-glaze-n900',
                 )}
               >
@@ -626,12 +626,12 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
             <div className="flex flex-wrap items-baseline gap-3">
-              <h1 className="m-0 font-glaze-display text-3xl leading-10 font-semibold tracking-tight text-glaze-sky-900">
+              <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
                 {copy.title}
               </h1>
               <a
                 href={localizePath('/docs/icons', locale)}
-                className="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-xs font-medium text-glaze-periwinkle-700 no-underline transition-colors hover:bg-glaze-periwinkle-100"
+                className="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-xs font-medium text-glaze-accent-700 no-underline transition-colors hover:bg-glaze-accent-50"
               >
                 {copy.usage}
                 <ArrowRight size={12} weight="bold" />
@@ -655,7 +655,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
 
         {/* Sticky Control Toolbar */}
         <div className="sticky top-15 z-30 -mx-4 bg-glaze-canvas/95 px-4 py-2.5 sm:-mx-6 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-[22px] bg-glaze-n0 px-3.5 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-tile bg-glaze-n0 px-3.5 py-2.5 shadow-glaze-tile">
             {/* Search */}
             <div className="w-full sm:w-64">
               <InputGroup size="sm">
@@ -679,7 +679,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       <X size={13} />
                     </button>
                   ) : (
-                    <kbd className="hidden rounded bg-glaze-n100 px-1.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-n700 sm:inline">
+                    <kbd className="hidden rounded-thumb bg-glaze-n100 px-1.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-n700 sm:inline">
                       /
                     </kbd>
                   )}
@@ -718,7 +718,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   aria-label={isEn ? h.en : h.cn}
                   className={cn(
                     'h-5 w-5 cursor-pointer rounded-full transition-transform hover:scale-115',
-                    hueMode === h.id && 'ring-2 ring-glaze-n900 ring-offset-2 ring-offset-white',
+                    hueMode === h.id && 'ring-2 ring-glaze-n900 ring-offset-2 ring-offset-glaze-n0',
                   )}
                   style={{
                     background: `linear-gradient(135deg, ${h[300]} 0%, ${h[500]} 100%)`,
@@ -729,7 +729,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
 
             {/* Surface, Size, Dark, Motion */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <div className="inline-flex rounded-full bg-glaze-n25 p-0.5">
+              <div className="inline-flex rounded-control bg-glaze-n50 p-1">
                 {(
                   [
                     ['soft', copy.surfaces.soft],
@@ -744,9 +744,9 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                     type="button"
                     onClick={() => setSurface(v)}
                     className={cn(
-                      'h-7 cursor-pointer rounded-full px-2.5 text-xs font-medium transition-colors',
+                      'h-6 cursor-pointer rounded-thumb px-2.5 text-xs font-medium transition-colors',
                       surface === v
-                        ? 'bg-glaze-sky-900 text-glaze-on-inverse'
+                        ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
                         : 'text-glaze-n700 hover:text-glaze-n900',
                     )}
                   >
@@ -755,16 +755,16 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                 ))}
               </div>
 
-              <div className="hidden rounded-full bg-glaze-n25 p-0.5 sm:inline-flex">
+              <div className="hidden rounded-control bg-glaze-n50 p-1 sm:inline-flex">
                 {([24, 32, 40] as const).map((px) => (
                   <button
                     key={px}
                     type="button"
                     onClick={() => setIconPx(px)}
                     className={cn(
-                      'h-7 cursor-pointer rounded-full px-2 font-glaze-mono text-2xs font-medium transition-colors',
+                      'h-6 cursor-pointer rounded-thumb px-2 text-2xs font-medium transition-colors',
                       iconPx === px
-                        ? 'bg-glaze-n0 text-glaze-sky-900'
+                        ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
                         : 'text-glaze-n600 hover:text-glaze-n900',
                     )}
                   >
@@ -800,7 +800,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               onClick={() => setCategory('all')}
               className={cn(
                 'shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium',
-                category === 'all' ? 'bg-glaze-sky-900 text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n700',
+                category === 'all' ? 'bg-glaze-inverse text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n700',
               )}
             >
               {copy.all(items.length)}
@@ -816,7 +816,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   className={cn(
                     'shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium',
                     category === cat.id
-                      ? 'bg-glaze-sky-900 font-semibold text-glaze-on-inverse'
+                      ? 'bg-glaze-inverse text-glaze-on-inverse'
                       : 'bg-glaze-n0 text-glaze-n700',
                   )}
                 >
@@ -837,14 +837,14 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                   type="button"
                   onClick={() => setCategory('all')}
                   className={cn(
-                    'flex cursor-pointer items-center justify-between rounded-[14px] px-3 py-2 text-sm transition-colors',
+                    'flex cursor-pointer items-center justify-between rounded-item px-3 py-2 text-sm transition-colors',
                     category === 'all'
-                      ? 'bg-glaze-periwinkle-50 font-bold text-glaze-periwinkle-900'
+                      ? 'bg-glaze-accent-50 font-medium text-glaze-accent-900'
                       : 'font-medium text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
                   )}
                 >
                   <span>{copy.allCategories}</span>
-                  <span className="font-glaze-mono text-2xs opacity-65 tabular-nums">
+                  <span className="text-2xs opacity-65 tabular-nums">
                     {items.length}
                   </span>
                 </button>
@@ -858,14 +858,14 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
                       type="button"
                       onClick={() => setCategory(cat.id)}
                       className={cn(
-                        'flex cursor-pointer items-center justify-between rounded-[14px] px-3 py-1.5 text-sm transition-colors',
+                        'flex cursor-pointer items-center justify-between rounded-item px-3 py-1.5 text-sm transition-colors',
                         active
-                          ? 'bg-glaze-periwinkle-50 font-bold text-glaze-periwinkle-900'
+                          ? 'bg-glaze-accent-50 font-medium text-glaze-accent-900'
                           : 'font-medium text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
                       )}
                     >
                       <span className="truncate">{isEn ? cat.en : cat.cn}</span>
-                      <span className="font-glaze-mono text-2xs opacity-60 tabular-nums">
+                      <span className="text-2xs opacity-60 tabular-nums">
                         {count}
                       </span>
                     </button>
@@ -896,7 +896,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
               </div>
             ) : filtered.length === 0 ? (
               <EmptyState className="py-20">
-                <EmptyStateIcon hue="periwinkle" />
+                <EmptyStateIcon hue="accent" />
                 <EmptyStateTitle>{copy.empty}</EmptyStateTitle>
                 <EmptyStateActions>
                   <Button
@@ -963,7 +963,7 @@ export function IconsIndexPage({ hideHeader = false }: { hideHeader?: boolean } 
             href="https://github.com/kubai087/kubai-icons"
             target="_blank"
             rel="noreferrer"
-            className="font-semibold text-glaze-n700 underline decoration-glaze-n300 underline-offset-2 hover:text-glaze-n900"
+            className="font-medium text-glaze-n700 underline decoration-glaze-n300 underline-offset-2 hover:text-glaze-n900"
           >
             Kubai Icons
           </a>

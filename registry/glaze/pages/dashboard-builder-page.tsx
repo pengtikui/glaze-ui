@@ -47,7 +47,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
 import { useToast } from '@/components/ui/toast'
-import type { TileSize } from '@/lib/tokens'
+import { HUE_PALETTES, type TileSize } from '@/lib/tokens'
 
 type BuilderMode = 'builder' | 'arrange' | 'search'
 
@@ -97,7 +97,7 @@ const WIDGETS: BuilderWidget[] = [
     id: 'requests',
     title: '今日请求',
     size: 's',
-    render: () => <MetricCard tone="sky-dark" label="今日请求" value="48.2" unit="k" />,
+    render: () => <MetricCard tone="ink" label="今日请求" value="48.2" unit="k" />,
   },
   {
     id: 'spark-arr',
@@ -105,7 +105,7 @@ const WIDGETS: BuilderWidget[] = [
     size: 's',
     render: () => (
       <SparkMetricCard
-        tone="aqua"
+        tone="accent"
         label="企业版续费率"
         value="96.4"
         unit="%"
@@ -124,9 +124,9 @@ const WIDGETS: BuilderWidget[] = [
         title="季度目标达成"
         subtitle="2026 Q4"
         items={[
-          { label: '新签 ARR', value: 428, target: 390, max: 480, ranges: [260, 360, 480], unit: '万', hue: 'periwinkle' },
-          { label: '企业毛利率', value: 74, target: 72, max: 100, ranges: [55, 70, 100], unit: '%', hue: 'mint' },
-          { label: '大客户增购', value: 38, target: 35, max: 50, ranges: [20, 34, 50], unit: '%', hue: 'aqua' },
+          { label: '新签 ARR', value: 428, target: 390, max: 480, ranges: [260, 360, 480], unit: '万' },
+          { label: '企业毛利率', value: 74, target: 72, max: 100, ranges: [55, 70, 100], unit: '%' },
+          { label: '大客户增购', value: 38, target: 35, max: 50, ranges: [20, 34, 50], unit: '%' },
         ]}
       />
     ),
@@ -156,15 +156,16 @@ const WIDGETS: BuilderWidget[] = [
         title="季度利润桥"
         subtitle="单位：万元"
         delta="净利 +18.6%"
+        totalHue="accent"
         yTickFormatter={(v) => `¥${v}`}
         valueFormatter={(v) => `¥${v}万`}
         data={[
-          { label: '营业收入', value: 463, isTotal: true, hue: 'periwinkle' },
+          { label: '营业收入', value: 463, isTotal: true },
           { label: '云资源成本', value: -118 },
           { label: '研发投入', value: -96 },
           { label: '市场销售', value: -74 },
           { label: '行政管理', value: -38 },
-          { label: '营业利润', isTotal: true, hue: 'mint' },
+          { label: '营业利润', isTotal: true },
         ]}
       />
     ),
@@ -180,11 +181,11 @@ const WIDGETS: BuilderWidget[] = [
         totalValue="18,420"
         unit="家"
         regions={[
-          { code: 'CN-E', name: '华东区', value: '6,820', percent: 37, delta: '+16.2%', hue: 'periwinkle' },
-          { code: 'CN-N', name: '华北区', value: '4,240', percent: 23, delta: '+11.4%', hue: 'sky' },
-          { code: 'CN-S', name: '华南区', value: '3,680', percent: 20, delta: '+14.8%', hue: 'mint' },
-          { code: 'APAC', name: '亚太出海', value: '2,210', percent: 12, delta: '+24.5%', hue: 'aqua' },
-          { code: 'EU', name: '欧洲区', value: '1,470', percent: 8, delta: '+9.1%', hue: 'peach' },
+          { code: 'CN-E', name: '华东区', value: '6,820', percent: 37, delta: '+16.2%', hue: 'accent' },
+          { code: 'CN-N', name: '华北区', value: '4,240', percent: 23, delta: '+11.4%', hue: 'accent' },
+          { code: 'CN-S', name: '华南区', value: '3,680', percent: 20, delta: '+14.8%', hue: 'accent' },
+          { code: 'APAC', name: '亚太出海', value: '2,210', percent: 12, delta: '+24.5%', hue: 'accent' },
+          { code: 'EU', name: '欧洲区', value: '1,470', percent: 8, delta: '+9.1%', hue: 'accent' },
         ]}
       />
     ),
@@ -199,10 +200,10 @@ const WIDGETS: BuilderWidget[] = [
         totalValue="100%"
         totalLabel="总访问"
         segments={[
-          { name: '自然搜索', value: 44, display: '44%', color: 'var(--glaze-periwinkle-500)' },
-          { name: '直接访问', value: 28, display: '28%', color: 'var(--glaze-aqua-500)' },
-          { name: '社区推荐', value: 18, display: '18%', color: 'var(--glaze-peach-500)' },
-          { name: '其他', value: 10, display: '10%', color: 'var(--glaze-rose-500)' },
+          { name: '自然搜索', value: 44, display: '44%', color: HUE_PALETTES.accent[700] },
+          { name: '直接访问', value: 28, display: '28%', color: HUE_PALETTES.accent[500] },
+          { name: '社区推荐', value: 18, display: '18%', color: HUE_PALETTES.accent[300] },
+          { name: '其他', value: 10, display: '10%', color: 'var(--glaze-n300)' },
         ]}
       />
     ),
@@ -213,7 +214,7 @@ const WIDGETS: BuilderWidget[] = [
     size: 't',
     render: () => (
       <FunnelCard
-        tone="periwinkle"
+        tone="accent"
         title="线索转化漏斗"
         steps={[
           { label: '官网自然访问', count: '48,200', pct: 100 },
@@ -232,10 +233,10 @@ const WIDGETS: BuilderWidget[] = [
       <LeaderboardCard
         title="大客户成单排行"
         entries={[
-          { name: '星尘科技', initials: '星', hue: 'periwinkle', score: '¥42.0万', sub: '企业版 · 300 席' },
-          { name: '蔚蓝能源', initials: '蔚', hue: 'sky', score: '¥36.5万', sub: '私有化集群' },
-          { name: '清风医疗', initials: '清', hue: 'mint', score: '¥28.0万', sub: '企业版 · 180 席' },
-          { name: '极光物流', initials: '极', hue: 'peach', score: '¥21.8万', sub: '专业版升级' },
+          { name: '星尘科技', initials: '星', hue: 'accent', score: '¥42.0万', sub: '企业版 · 300 席' },
+          { name: '蔚蓝能源', initials: '蔚', hue: 'accent', score: '¥36.5万', sub: '私有化集群' },
+          { name: '清风医疗', initials: '清', hue: 'accent', score: '¥28.0万', sub: '企业版 · 180 席' },
+          { name: '极光物流', initials: '极', hue: 'accent', score: '¥21.8万', sub: '专业版升级' },
         ]}
       />
     ),
@@ -250,9 +251,9 @@ const WIDGETS: BuilderWidget[] = [
         spent={384000}
         budget={500000}
         categories={[
-          { name: '内容营销', amount: '¥16.2万', hue: 'sky' },
-          { name: '开发者活动', amount: '¥12.8万', hue: 'lilac' },
-          { name: '搜索投放', amount: '¥9.4万', hue: 'peach' },
+          { name: '内容营销', amount: '¥16.2万', hue: 'accent' },
+          { name: '开发者活动', amount: '¥12.8万', hue: 'accent' },
+          { name: '搜索投放', amount: '¥9.4万', hue: 'accent' },
         ]}
       />
     ),
@@ -261,7 +262,7 @@ const WIDGETS: BuilderWidget[] = [
     id: 'storage',
     title: '存储占用',
     size: 's',
-    render: () => <ProgressCard tone="peach" label="存储已用" percent={71} description="11.4 TB / 共 16 TB" />,
+    render: () => <ProgressCard tone="white" label="存储已用" percent={71} description="11.4 TB / 共 16 TB" />,
   },
   {
     id: 'poll',
@@ -269,13 +270,13 @@ const WIDGETS: BuilderWidget[] = [
     size: 's',
     render: () => (
       <PollCard
-        tone="lilac"
+        tone="accent"
         question="下季优先优化方向"
         defaultValue="perf"
         options={[
-          { id: 'perf', label: '报表加载速度', votes: 42, hue: 'periwinkle' },
-          { id: 'export', label: '定时邮件订阅', votes: 29, hue: 'aqua' },
-          { id: 'mobile', label: '移动端看板', votes: 18, hue: 'mint' },
+          { id: 'perf', label: '报表加载速度', votes: 42 },
+          { id: 'export', label: '定时邮件订阅', votes: 29 },
+          { id: 'mobile', label: '移动端看板', votes: 18 },
         ]}
       />
     ),
@@ -291,14 +292,14 @@ const WIDGETS: BuilderWidget[] = [
         totalLabel="¥463 万"
         valueFormatter={(v) => `¥${v}万`}
         nodes={[
-          { name: '企业订阅', hue: 'periwinkle' },
-          { name: '用量计费', hue: 'sky' },
-          { name: '专业服务', hue: 'aqua' },
-          { name: '总营收', hue: 'periwinkle' },
-          { name: '营业成本', hue: 'peach' },
-          { name: '毛利', hue: 'mint' },
-          { name: '研发费用', hue: 'lilac' },
-          { name: '营业利润', hue: 'mint' },
+          { name: '企业订阅', color: HUE_PALETTES.accent[500] },
+          { name: '用量计费', color: HUE_PALETTES.accent[300] },
+          { name: '专业服务', color: HUE_PALETTES.accent[300] },
+          { name: '总营收', color: HUE_PALETTES.accent[700] },
+          { name: '营业成本', color: 'var(--glaze-n400)' },
+          { name: '毛利', color: HUE_PALETTES.accent[500] },
+          { name: '研发费用', color: 'var(--glaze-n400)' },
+          { name: '营业利润', color: HUE_PALETTES.accent[700] },
         ]}
         links={[
           { source: 0, target: 3, value: 292 },
@@ -323,12 +324,12 @@ const WIDGETS: BuilderWidget[] = [
         total="¥326 万"
         valueFormatter={(v) => `¥${v}万`}
         data={[
-          { name: '云基础设施', size: 84, hue: 'periwinkle' },
-          { name: '研发团队', size: 96, hue: 'sky' },
-          { name: '市场投放', size: 54, hue: 'peach' },
-          { name: '渠道返佣', size: 34, hue: 'aqua' },
-          { name: '运维值守', size: 34, hue: 'mint' },
-          { name: '法务合规', size: 24, hue: 'lilac' },
+          { name: '云基础设施', size: 84, hue: 'accent' },
+          { name: '研发团队', size: 96, hue: 'accent' },
+          { name: '市场投放', size: 54, hue: 'accent' },
+          { name: '渠道返佣', size: 34, hue: 'accent' },
+          { name: '运维值守', size: 34, hue: 'accent' },
+          { name: '法务合规', size: 24, hue: 'accent' },
         ]}
       />
     ),
@@ -385,12 +386,12 @@ const WIDGETS: BuilderWidget[] = [
           { m: '6月', inflow: 153, cost: 84 },
         ]}
         legends={[
-          { name: '现金流入', current: '¥153万', hue: 'mint' },
-          { name: '运营成本', current: '¥84万', hue: 'peach' },
+          { name: '现金流入', current: '¥153万', hue: 'accent' },
+          { name: '运营成本', current: '¥84万', hue: 'accent' },
         ]}
         series={[
-          { dataKey: 'inflow', label: '现金流入', hue: 'mint', strokeWidth: 2.5 },
-          { dataKey: 'cost', label: '运营成本', hue: 'peach', strokeWidth: 2.5, dashed: true },
+          { dataKey: 'inflow', label: '现金流入', hue: 'accent', strokeWidth: 2.5 },
+          { dataKey: 'cost', label: '运营成本', hue: 'accent', strokeWidth: 2.5, dashed: true },
         ]}
       />
     ),
@@ -399,7 +400,7 @@ const WIDGETS: BuilderWidget[] = [
     id: 'nps',
     title: '客户满意度',
     size: 's',
-    render: () => <RatingCard tone="lemon" label="客户满意度" score="4.92" reviews="1,420 份问卷" />,
+    render: () => <RatingCard tone="white" label="客户满意度" score="4.92" reviews="1,420 份问卷" />,
   },
   {
     id: 'activity',
@@ -409,10 +410,10 @@ const WIDGETS: BuilderWidget[] = [
       <ActivityFeedCard
         title="团队动态"
         feed={[
-          { user: '林一', initials: '林', hue: 'rose', action: '合并了', target: 'PR #142 订单导出', time: '5 分钟前' },
-          { user: '周舟', initials: '周', hue: 'aqua', action: '更新了', target: '报价单模板', time: '22 分钟前' },
-          { user: '吴越', initials: '吴', hue: 'peach', action: '发布了', target: '11 月周报', time: '1 小时前' },
-          { user: '陈晨', initials: '陈', hue: 'lemon', action: '通过了', target: '支付回归测试', time: '2 小时前' },
+          { user: '林一', initials: '林', hue: 'accent', action: '合并了', target: 'PR #142 订单导出', time: '5 分钟前' },
+          { user: '周舟', initials: '周', hue: 'accent', action: '更新了', target: '报价单模板', time: '22 分钟前' },
+          { user: '吴越', initials: '吴', hue: 'accent', action: '发布了', target: '11 月周报', time: '1 小时前' },
+          { user: '陈晨', initials: '陈', hue: 'accent', action: '通过了', target: '支付回归测试', time: '2 小时前' },
         ]}
       />
     ),
@@ -486,7 +487,7 @@ function SortableSlot({
             ref={handleRef}
             type="button"
             aria-label={`拖拽移动「${widget.title}」`}
-            className="absolute inset-0 z-10 cursor-grab touch-none rounded-tile bg-transparent outline-2 outline-offset-[-2px] outline-glaze-periwinkle-300 outline-dashed focus-visible:outline-glaze-accent-500 focus-visible:outline-solid active:cursor-grabbing"
+            className="absolute inset-0 z-10 cursor-grab touch-none rounded-tile bg-transparent outline-2 outline-offset-[-2px] outline-glaze-accent-300 outline-dashed focus-visible:outline-glaze-accent-500 focus-visible:outline-solid active:cursor-grabbing"
           />
           <div className="pointer-events-none absolute top-3 right-3 z-20 flex items-center gap-2">
             <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-inverse px-3 text-xs font-medium text-glaze-on-inverse">
@@ -537,7 +538,7 @@ export function DashboardBuilderPage() {
       <header className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
-            <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+            <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
               经营看板
             </h1>
           </div>
@@ -618,7 +619,7 @@ export function DashboardBuilderPage() {
 
           {visible.length === 0 && (
             <div className="flex flex-col items-center gap-3 rounded-tile shadow-glaze-tile bg-glaze-n0 py-16 text-center">
-              <span className="text-base font-semibold text-glaze-sky-900">还没有卡片</span>
+              <span className="text-base font-semibold text-glaze-n900">还没有卡片</span>
               <Button variant="secondary" size="sm" onClick={() => setLibraryOpen(true)}>
                 选择卡片
               </Button>
@@ -650,7 +651,7 @@ export function DashboardBuilderPage() {
                       <span className="truncate text-sm font-semibold text-glaze-n900">
                         {widget.title}
                       </span>
-                      <span className="shrink-0 rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-2xs font-medium uppercase text-glaze-n600">
+                      <span className="shrink-0 font-glaze-mono text-2xs font-medium uppercase text-glaze-n600">
                         {widget.size}
                       </span>
                     </span>

@@ -5,8 +5,9 @@ import { TILE_THEMES, type TileTone } from '@/lib/tokens'
    ============================================================================ */
 
 export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
-  const theme = TILE_THEMES[tone] ?? TILE_THEMES.sky
-  const bg = theme.bg
+  const theme = TILE_THEMES[tone] ?? TILE_THEMES.accent
+  // White cards inside a white thumbnail would vanish: sit them on the page background instead.
+  const bg = theme.id === 'white' ? 'var(--glaze-canvas)' : theme.bg
   const accent = theme.accent
   const soft = theme.mutedBar
 
@@ -18,7 +19,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full gap-2.5 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex flex-1 flex-col justify-between rounded-[12px] bg-glaze-n0 p-2.5">
+          <div className="flex flex-1 flex-col justify-between rounded-item bg-glaze-n0 p-2.5">
             <div className="flex flex-col gap-1.5">
               <div className="ml-auto h-3 w-3/5 rounded-full" style={{ backgroundColor: bg }} />
               <div className="h-3 w-4/5 rounded-full bg-glaze-n50" />
@@ -29,15 +30,15 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               <span className="h-4 w-4 rounded-full" style={{ backgroundColor: accent }} />
             </div>
           </div>
-          <div className="flex w-2/5 flex-col gap-1.5 rounded-[12px] glaze-on-dark bg-glaze-ink p-2.5">
+          <div className="flex w-2/5 flex-col gap-1.5 rounded-item glaze-on-dark bg-glaze-ink p-2.5">
             <div className="flex gap-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
-              <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
+              <span className="h-1.5 w-1.5 rounded-full bg-glaze-n0/35" />
+              <span className="h-1.5 w-1.5 rounded-full bg-glaze-n0/35" />
             </div>
-            <div className="mt-1 h-2 w-4/5 rounded-full bg-white/25" />
+            <div className="mt-1 h-2 w-4/5 rounded-full bg-glaze-n0/25" />
             <div className="h-2 w-3/5 rounded-full" style={{ backgroundColor: soft }} />
-            <div className="h-2 w-5/6 rounded-full bg-white/20" />
-            <div className="mt-auto h-5 w-full rounded-[8px] bg-white/10" />
+            <div className="h-2 w-5/6 rounded-full bg-glaze-n0/20" />
+            <div className="mt-auto h-5 w-full rounded-thumb bg-glaze-n0/10" />
           </div>
         </div>
       )
@@ -50,24 +51,24 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           style={{ backgroundColor: bg }}
         >
           <div className="grid grid-cols-3 gap-2">
-            <div className="h-11 rounded-[10px] bg-glaze-n0 p-2">
+            <div className="h-11 rounded-[7px] bg-glaze-n0 p-2">
               <div className="h-1.5 w-6 rounded-full bg-glaze-n300" />
               <div className="mt-1.5 h-3 w-10 rounded-full bg-glaze-inverse" />
             </div>
-            <div className="h-11 rounded-[10px] glaze-on-dark bg-glaze-sky-dark p-2">
-              <div className="h-1.5 w-6 rounded-full bg-white/40" />
+            <div className="h-11 rounded-[7px] glaze-on-dark bg-glaze-ink p-2">
+              <div className="h-1.5 w-6 rounded-full bg-glaze-n0/40" />
               <div className="mt-1.5 h-3 w-10 rounded-full bg-glaze-n0" />
             </div>
-            <div className="h-11 rounded-[10px] bg-glaze-n0 p-2">
+            <div className="h-11 rounded-[7px] bg-glaze-n0 p-2">
               <div className="h-1.5 w-6 rounded-full bg-glaze-n300" />
               <div className="mt-1.5 h-3 w-9 rounded-full" style={{ backgroundColor: accent }} />
             </div>
           </div>
-          <div className="flex flex-1 items-end gap-1.5 rounded-[12px] bg-glaze-n0 px-3 pt-3 pb-2">
+          <div className="flex flex-1 items-end gap-1.5 rounded-item bg-glaze-n0 px-3 pt-3 pb-2">
             {[36, 52, 44, 68, 58, 84, 74, 96].map((h, idx) => (
               <span
                 key={idx}
-                className="flex-1 rounded-t-[4px]"
+                className="flex-1 rounded-t-[3px]"
                 style={{
                   height: `${h}%`,
                   backgroundColor: idx === 7 ? accent : soft,
@@ -84,14 +85,14 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex w-10 flex-col items-center gap-2 rounded-[10px] bg-glaze-n0 py-2.5">
+          <div className="flex w-10 flex-col items-center gap-2 rounded-[7px] bg-glaze-n0 py-2.5">
             <span className="h-4 w-4 rounded-full" style={{ backgroundColor: accent }} />
             <span className="h-2.5 w-4 rounded-full bg-glaze-n100" />
             <span className="h-2.5 w-4 rounded-full bg-glaze-n100" />
             <span className="mt-auto h-4 w-4 rounded-full bg-glaze-n50" />
           </div>
-          <div className="flex w-2/5 flex-col gap-1.5 rounded-[10px] bg-glaze-n0 p-2">
-            <div className="rounded-[7px] p-1.5" style={{ backgroundColor: bg }}>
+          <div className="flex w-2/5 flex-col gap-1.5 rounded-[7px] bg-glaze-n0 p-2">
+            <div className="rounded-[5px] p-1.5" style={{ backgroundColor: bg }}>
               <div className="h-2 w-3/4 rounded-full bg-glaze-inverse" />
               <div className="mt-1 h-1.5 w-1/2 rounded-full bg-glaze-n700/40" />
             </div>
@@ -102,7 +103,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               <div className="h-2 w-2/3 rounded-full bg-glaze-n100" />
             </div>
           </div>
-          <div className="flex flex-1 flex-col gap-2 rounded-[10px] bg-glaze-n0 p-2.5">
+          <div className="flex flex-1 flex-col gap-2 rounded-[7px] bg-glaze-n0 p-2.5">
             <div className="h-2.5 w-3/5 rounded-full bg-glaze-inverse" />
             <div className="h-2 w-full rounded-full bg-glaze-n150" />
             <div className="h-2 w-5/6 rounded-full bg-glaze-n150" />
@@ -132,8 +133,8 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
             <rect x="124" y="21" width="24" height="6" rx="3" fill={soft} />
             <rect x="114" y="62" width="44" height="28" rx="9" fill="var(--glaze-n0)" />
             <rect x="124" y="73" width="24" height="6" rx="3" fill="var(--glaze-mint-500)" opacity="0.65" />
-            <rect x="188" y="34" width="38" height="32" rx="10" fill="var(--glaze-sky-900)" />
-            <circle cx="207" cy="50" r="5" fill="var(--glaze-n0)" />
+            <rect x="188" y="34" width="38" height="32" rx="10" fill="var(--glaze-inverse)" />
+            <circle cx="207" cy="50" r="5" fill="var(--glaze-on-inverse)" />
           </svg>
         </div>
       )
@@ -145,7 +146,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full gap-2.5 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="grid flex-1 grid-cols-7 gap-1 rounded-[12px] bg-glaze-n0 p-2.5">
+          <div className="grid flex-1 grid-cols-7 gap-1 rounded-item bg-glaze-n0 p-2.5">
             {Array.from({ length: 21 }).map((_, idx) => (
               <span
                 key={idx}
@@ -157,7 +158,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               />
             ))}
           </div>
-          <div className="flex w-20 flex-col justify-center gap-1.5 rounded-[12px] bg-glaze-n0 p-2">
+          <div className="flex w-20 flex-col justify-center gap-1.5 rounded-item bg-glaze-n0 p-2">
             <span className="h-5 w-full rounded-full bg-glaze-n50" />
             <span className="h-5 w-full rounded-full" style={{ backgroundColor: accent }} />
             <span className="h-5 w-full rounded-full bg-glaze-n50" />
@@ -171,7 +172,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="grid h-36 w-full grid-cols-3 grid-rows-2 gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="col-span-2 flex items-center justify-between rounded-[12px] bg-glaze-n0 px-3">
+          <div className="col-span-2 flex items-center justify-between rounded-item bg-glaze-n0 px-3">
             <div className="flex flex-col gap-1">
               <span className="h-2 w-10 rounded-full bg-glaze-n300" />
               <span className="h-3.5 w-14 rounded-full bg-glaze-inverse" />
@@ -180,16 +181,16 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               <span className="h-4 w-4 rounded-full bg-glaze-n0" />
             </span>
           </div>
-          <div className="row-span-2 flex flex-col justify-between rounded-[12px] glaze-on-dark bg-glaze-aqua-dark p-2.5">
-            <span className="h-2 w-7 rounded-full bg-white/40" />
-            <span className="h-7 w-7 self-center rounded-full border-4 border-white/25 border-t-white" />
-            <span className="h-2 w-8 self-center rounded-full bg-white/50" />
+          <div className="row-span-2 flex flex-col justify-between rounded-item glaze-on-dark bg-glaze-ink p-2.5">
+            <span className="h-2 w-7 rounded-full bg-glaze-n0/40" />
+            <span className="h-7 w-7 self-center rounded-full border-4 border-glaze-n0/25 border-t-glaze-n0" />
+            <span className="h-2 w-8 self-center rounded-full bg-glaze-n0/50" />
           </div>
-          <div className="flex items-center gap-1.5 rounded-[12px] bg-glaze-n0 px-2.5">
+          <div className="flex items-center gap-1.5 rounded-item bg-glaze-n0 px-2.5">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: accent }} />
             <span className="h-2 flex-1 rounded-full bg-glaze-n100" />
           </div>
-          <div className="flex items-center gap-1.5 rounded-[12px] bg-glaze-n0 px-2.5">
+          <div className="flex items-center gap-1.5 rounded-item bg-glaze-n0 px-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-glaze-peach-500" />
             <span className="h-2 flex-1 rounded-full bg-glaze-n100" />
           </div>
@@ -202,8 +203,8 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full items-center justify-center rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex w-44 flex-col gap-2 rounded-[14px] bg-glaze-n0 p-3">
-            <div className="mx-auto h-5 w-5 rounded-[6px] bg-glaze-sky-900" />
+          <div className="flex w-44 flex-col gap-2 rounded-control bg-glaze-n0 p-3">
+            <div className="mx-auto h-5 w-5 rounded-thumb bg-glaze-inverse" />
             <div className="h-4.5 w-full rounded-full bg-glaze-n25" />
             <div className="h-4.5 w-full rounded-full bg-glaze-n25" />
             <div className="h-5 w-full rounded-full bg-glaze-inverse" />
@@ -221,7 +222,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
             <span className="h-5 w-28 rounded-full bg-glaze-n0" />
             <span className="h-5 w-14 rounded-full bg-glaze-inverse" />
           </div>
-          <div className="flex flex-1 flex-col justify-between rounded-[12px] bg-glaze-n0 p-2.5">
+          <div className="flex flex-1 flex-col justify-between rounded-item bg-glaze-n0 p-2.5">
             {[0, 1, 2].map((r) => (
               <div key={r} className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-[3px] bg-glaze-n100" />
@@ -243,7 +244,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           style={{ backgroundColor: bg }}
         >
           {[2, 3, 2, 1].map((count, col) => (
-            <div key={col} className="flex flex-1 flex-col gap-1.5 rounded-[10px] bg-glaze-n0 p-1.5">
+            <div key={col} className="flex flex-1 flex-col gap-1.5 rounded-[7px] bg-glaze-n0 p-1.5">
               <span
                 className="h-1.5 w-3/5 rounded-full"
                 style={{ backgroundColor: col === 3 ? accent : 'var(--glaze-n300)' }}
@@ -251,7 +252,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               {Array.from({ length: count }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="flex flex-col gap-1 rounded-[7px] p-1"
+                  className="flex flex-col gap-1 rounded-[5px] p-1"
                   style={{ backgroundColor: col === 1 && idx === 0 ? bg : 'var(--glaze-n25)' }}
                 >
                   <span className="h-1.5 w-4/5 rounded-full bg-glaze-n300" />
@@ -269,13 +270,13 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex w-1/4 flex-col gap-2 rounded-[10px] bg-glaze-n0 p-2">
+          <div className="flex w-1/4 flex-col gap-2 rounded-[7px] bg-glaze-n0 p-2">
             <span className="h-3 w-full rounded-full" style={{ backgroundColor: bg }} />
             <span className="h-2 w-4/5 rounded-full bg-glaze-n100" />
             <span className="h-2 w-3/5 rounded-full bg-glaze-n100" />
             <span className="h-2 w-4/5 rounded-full bg-glaze-n100" />
           </div>
-          <div className="flex flex-1 flex-col justify-between rounded-[10px] bg-glaze-n0 p-2.5">
+          <div className="flex flex-1 flex-col justify-between rounded-[7px] bg-glaze-n0 p-2.5">
             {[true, false, true].map((on, row) => (
               <div key={row} className="flex items-center justify-between gap-2">
                 <div className="flex flex-col gap-1">
@@ -300,14 +301,14 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full gap-2.5 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex w-2/5 flex-col justify-between rounded-[12px] glaze-on-dark bg-glaze-ink p-2.5">
-            <span className="h-4 w-4 rounded-[5px]" style={{ backgroundColor: accent }} />
+          <div className="flex w-2/5 flex-col justify-between rounded-item glaze-on-dark bg-glaze-ink p-2.5">
+            <span className="h-4 w-4 rounded-[4px]" style={{ backgroundColor: accent }} />
             <div className="flex flex-col gap-1.5">
-              <span className="h-2 w-4/5 rounded-full bg-white/35" />
-              <span className="h-2 w-3/5 rounded-full bg-white/20" />
+              <span className="h-2 w-4/5 rounded-full bg-glaze-n0/35" />
+              <span className="h-2 w-3/5 rounded-full bg-glaze-n0/20" />
             </div>
           </div>
-          <div className="flex flex-1 flex-col justify-center gap-1.5 rounded-[12px] bg-glaze-n0 p-2.5">
+          <div className="flex flex-1 flex-col justify-center gap-1.5 rounded-item bg-glaze-n0 p-2.5">
             <div className="mb-0.5 flex items-center gap-1">
               <span className="h-1.5 w-5 rounded-full" style={{ backgroundColor: accent }} />
               <span className="h-1.5 w-5 rounded-full bg-glaze-n150" />
@@ -326,8 +327,8 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex w-1/4 flex-col gap-2 rounded-[10px] bg-glaze-n0 p-2">
-            <span className="h-3.5 w-3.5 rounded-[5px] bg-glaze-inverse" />
+          <div className="flex w-1/4 flex-col gap-2 rounded-[7px] bg-glaze-n0 p-2">
+            <span className="h-3.5 w-3.5 rounded-[4px] bg-glaze-inverse" />
             <span className="h-3 w-full rounded-full" style={{ backgroundColor: bg }} />
             <span className="h-2 w-4/5 rounded-full bg-glaze-n100" />
             <span className="h-2 w-3/5 rounded-full bg-glaze-n100" />
@@ -339,11 +340,11 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               <span className="h-3 w-3 rounded-full" style={{ backgroundColor: accent }} />
             </div>
             <div className="grid flex-1 grid-cols-2 gap-2">
-              <div className="flex flex-col justify-between rounded-[10px] bg-glaze-n0 p-2">
+              <div className="flex flex-col justify-between rounded-[7px] bg-glaze-n0 p-2">
                 <span className="h-1.5 w-8 rounded-full bg-glaze-n300" />
                 <span className="h-3 w-12 rounded-full bg-glaze-inverse" />
               </div>
-              <div className="flex flex-col justify-between rounded-[10px] bg-glaze-n0 p-2">
+              <div className="flex flex-col justify-between rounded-[7px] bg-glaze-n0 p-2">
                 <span className="h-1.5 w-8 rounded-full bg-glaze-n300" />
                 <span className="h-3 w-full rounded-full" style={{ backgroundColor: soft }} />
               </div>
@@ -367,8 +368,8 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               strokeLinecap="round"
               opacity="0.7"
             />
-            <rect x="96" y="6" width="48" height="28" rx="9" fill="var(--glaze-sky-900)" />
-            <circle cx="120" cy="20" r="5" fill="var(--glaze-n0)" />
+            <rect x="96" y="6" width="48" height="28" rx="9" fill="var(--glaze-inverse)" />
+            <circle cx="120" cy="20" r="5" fill="var(--glaze-on-inverse)" />
             <rect x="20" y="64" width="48" height="28" rx="9" fill="var(--glaze-n0)" />
             <rect x="32" y="75" width="24" height="6" rx="3" fill={soft} />
             <rect x="96" y="64" width="48" height="28" rx="9" fill="var(--glaze-n0)" />
@@ -385,7 +386,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full gap-2.5 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex flex-1 flex-col justify-between rounded-[12px] bg-glaze-n0 p-2.5">
+          <div className="flex flex-1 flex-col justify-between rounded-item bg-glaze-n0 p-2.5">
             {[0, 1, 2].map((row) => (
               <div key={row} className="flex items-center gap-2 rounded-full bg-glaze-n25 px-2 py-1.5">
                 <span
@@ -401,14 +402,14 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               idx === 3 ? (
                 <div
                   key={idx}
-                  className="flex items-center justify-center rounded-[9px] glaze-on-dark bg-glaze-sky-dark"
+                  className="flex items-center justify-center rounded-thumb glaze-on-dark bg-glaze-ink"
                 >
                   <span className="h-2.5 w-2.5 rounded-full bg-glaze-n0" />
                 </div>
               ) : (
-                <div key={idx} className="flex items-center justify-center rounded-[9px] bg-glaze-n0">
+                <div key={idx} className="flex items-center justify-center rounded-thumb bg-glaze-n0">
                   <span
-                    className="h-2.5 w-2.5 rounded-[4px]"
+                    className="h-2.5 w-2.5 rounded-[3px]"
                     style={{ backgroundColor: idx === 0 ? accent : soft }}
                   />
                 </div>
@@ -424,7 +425,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full flex-col gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex flex-1 flex-col justify-between rounded-[12px] bg-glaze-n0 p-2.5">
+          <div className="flex flex-1 flex-col justify-between rounded-item bg-glaze-n0 p-2.5">
             {[
               [0, 42],
               [18, 50],
@@ -459,12 +460,12 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full gap-2.5 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex w-1/3 flex-col items-center justify-center gap-2.5 rounded-[12px] glaze-on-dark bg-glaze-lilac-dark p-2.5">
-            <span className="h-11 w-11 rounded-full border-[5px] border-white/25 border-t-white border-r-white" />
-            <span className="h-2 w-10 rounded-full bg-white/50" />
+          <div className="flex w-1/3 flex-col items-center justify-center gap-2.5 rounded-item glaze-on-dark bg-glaze-ink p-2.5">
+            <span className="h-11 w-11 rounded-full border-[5px] border-glaze-n0/25 border-t-glaze-n0 border-r-glaze-n0" />
+            <span className="h-2 w-10 rounded-full bg-glaze-n0/50" />
           </div>
           <div className="flex flex-1 flex-col gap-2">
-            <div className="flex flex-1 flex-col justify-between rounded-[12px] bg-glaze-n0 p-2.5">
+            <div className="flex flex-1 flex-col justify-between rounded-item bg-glaze-n0 p-2.5">
               {['w-3/4', 'w-1/2', 'w-2/3'].map((width, row) => (
                 <div key={row} className="flex items-center gap-1.5">
                   <span
@@ -475,7 +476,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
                 </div>
               ))}
             </div>
-            <div className="grid grid-cols-7 gap-1 rounded-[10px] bg-glaze-n0 p-2">
+            <div className="grid grid-cols-7 gap-1 rounded-[7px] bg-glaze-n0 p-2">
               {[1, 1, 0, 1, 2, 1, 0].map((level, idx) => (
                 <span
                   key={idx}
@@ -496,7 +497,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="flex h-36 w-full flex-col gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex items-center gap-[3px] rounded-[10px] bg-glaze-n0 px-2.5 py-2">
+          <div className="flex items-center gap-[3px] rounded-[7px] bg-glaze-n0 px-2.5 py-2">
             {Array.from({ length: 24 }).map((_, idx) => (
               <span
                 key={idx}
@@ -509,16 +510,16 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
             ))}
           </div>
           <div className="grid flex-1 grid-cols-3 gap-2">
-            <div className="flex items-center justify-center rounded-[12px] bg-glaze-n0">
+            <div className="flex items-center justify-center rounded-item bg-glaze-n0">
               <span
                 className="h-9 w-9 rounded-full border-4"
                 style={{ borderColor: soft, borderTopColor: accent, borderRightColor: accent }}
               />
             </div>
-            <div className="flex items-center justify-center rounded-[12px] glaze-on-dark bg-glaze-aqua-dark">
-              <span className="h-9 w-9 rounded-full border-4 border-white/25 border-t-white" />
+            <div className="flex items-center justify-center rounded-item glaze-on-dark bg-glaze-ink">
+              <span className="h-9 w-9 rounded-full border-4 border-glaze-n0/25 border-t-glaze-n0" />
             </div>
-            <div className="flex flex-col justify-center gap-1.5 rounded-[12px] bg-glaze-n0 px-2.5">
+            <div className="flex flex-col justify-center gap-1.5 rounded-item bg-glaze-n0 px-2.5">
               <span className="h-1.5 w-full rounded-full bg-glaze-n300" />
               <span className="h-1.5 w-4/5 rounded-full bg-glaze-n150" />
               <span className="h-1.5 w-3/5 rounded-full bg-glaze-n150" />
@@ -534,7 +535,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           style={{ backgroundColor: bg }}
         >
           {[3, 2, 2, 1].map((count, col) => (
-            <div key={col} className="flex flex-1 flex-col gap-1.5 rounded-[10px] bg-glaze-n0/70 p-1.5">
+            <div key={col} className="flex flex-1 flex-col gap-1.5 rounded-[7px] bg-glaze-n0/70 p-1.5">
               <span
                 className="h-2 w-8 rounded-full"
                 style={{ backgroundColor: col === 1 ? accent : soft }}
@@ -542,7 +543,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               {Array.from({ length: count }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="flex flex-col gap-1 rounded-[7px] bg-glaze-n0 p-1.5"
+                  className="flex flex-col gap-1 rounded-[5px] bg-glaze-n0 p-1.5"
                   style={
                     col === 1 && idx === 0
                       ? { rotate: '-4deg', translate: '6px 4px', boxShadow: 'var(--glaze-shadow-overlay)' }
@@ -564,7 +565,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="grid h-36 w-full grid-cols-4 grid-rows-2 gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="col-span-2 flex items-end gap-1 rounded-[10px] bg-glaze-n0 p-2">
+          <div className="col-span-2 flex items-end gap-1 rounded-[7px] bg-glaze-n0 p-2">
             {[40, 62, 50, 78, 66, 92].map((h, idx) => (
               <span
                 key={idx}
@@ -573,23 +574,23 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               />
             ))}
           </div>
-          <div className="rounded-[10px] glaze-on-dark bg-glaze-aqua-dark p-2">
-            <span className="block h-1.5 w-6 rounded-full bg-white/40" />
+          <div className="rounded-[7px] glaze-on-dark bg-glaze-ink p-2">
+            <span className="block h-1.5 w-6 rounded-full bg-glaze-n0/40" />
             <span className="mt-1.5 block h-3 w-9 rounded-full bg-glaze-n0" />
           </div>
           <div
-            className="rounded-[10px] bg-glaze-n0 p-2 outline-2 outline-offset-[-2px] outline-dashed"
+            className="rounded-[7px] bg-glaze-n0 p-2 outline-2 outline-offset-[-2px] outline-dashed"
             style={{ outlineColor: accent, rotate: '5deg', boxShadow: 'var(--glaze-shadow-overlay)' }}
           >
             <span className="block h-1.5 w-6 rounded-full bg-glaze-n300" />
             <span className="mt-1.5 block h-3 w-8 rounded-full" style={{ backgroundColor: accent }} />
           </div>
-          <div className="rounded-[10px] bg-glaze-n0 p-2">
+          <div className="rounded-[7px] bg-glaze-n0 p-2">
             <span className="block h-1.5 w-6 rounded-full bg-glaze-n300" />
             <span className="mt-1.5 block h-3 w-9 rounded-full bg-glaze-inverse" />
           </div>
-          <div className="rounded-[10px] border-2 border-dashed" style={{ borderColor: soft }} />
-          <div className="col-span-2 flex flex-col justify-center gap-1.5 rounded-[10px] bg-glaze-n0 px-2.5">
+          <div className="rounded-[7px] border-2 border-dashed" style={{ borderColor: soft }} />
+          <div className="col-span-2 flex flex-col justify-center gap-1.5 rounded-[7px] bg-glaze-n0 px-2.5">
             <span className="h-1.5 w-full rounded-full bg-glaze-n150" />
             <span className="h-1.5 w-4/5 rounded-full" style={{ backgroundColor: soft }} />
             <span className="h-1.5 w-3/5 rounded-full bg-glaze-n150" />
@@ -603,7 +604,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="grid h-36 w-full grid-cols-[1.1fr_1.6fr_1fr] gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex flex-col justify-between rounded-[10px] bg-glaze-n0 p-2">
+          <div className="flex flex-col justify-between rounded-[7px] bg-glaze-n0 p-2">
             {[0, 1, 2, 3].map((row) => (
               <div key={row} className="flex items-center justify-between gap-1.5">
                 <span className="h-1.5 w-6 rounded-full bg-glaze-n300" />
@@ -614,7 +615,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               </div>
             ))}
           </div>
-          <div className="flex items-end justify-between gap-[3px] rounded-[10px] bg-glaze-n0 p-2">
+          <div className="flex items-end justify-between gap-[3px] rounded-[7px] bg-glaze-n0 p-2">
             {[
               [18, 34, true],
               [30, 30, true],
@@ -637,7 +638,7 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               </span>
             ))}
           </div>
-          <div className="flex flex-col gap-1.5 rounded-[10px] bg-glaze-n0 p-2">
+          <div className="flex flex-col gap-1.5 rounded-[7px] bg-glaze-n0 p-2">
             <span className="h-1.5 w-8 rounded-full bg-glaze-n300" />
             <span className="h-3 w-full rounded-full bg-glaze-n50" />
             <span className="h-3 w-full rounded-full bg-glaze-n50" />
@@ -652,15 +653,15 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="grid h-36 w-full grid-cols-4 grid-rows-2 gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="col-span-2 flex flex-col justify-between rounded-[10px] p-2" style={{ backgroundColor: soft }}>
+          <div className="col-span-2 flex flex-col justify-between rounded-[7px] p-2" style={{ backgroundColor: soft }}>
             <span className="h-1.5 w-8 rounded-full bg-glaze-n0" />
             <span className="h-3.5 w-16 rounded-full" style={{ backgroundColor: accent }} />
           </div>
-          <div className="col-span-2 row-span-2 flex items-center justify-center gap-2.5 rounded-[10px] bg-glaze-n0 p-2">
+          <div className="col-span-2 row-span-2 flex items-center justify-center gap-2.5 rounded-[7px] bg-glaze-n0 p-2">
             <span
               className="h-14 w-14 shrink-0 rounded-full"
               style={{
-                background: `conic-gradient(${accent} 0 42%, var(--glaze-aqua-500) 42% 68%, var(--glaze-peach-500) 68% 86%, var(--glaze-lemon-500) 86% 100%)`,
+                background: `conic-gradient(${accent} 0 42%, ${soft} 42% 68%, var(--glaze-n300) 68% 86%, var(--glaze-n150) 86% 100%)`,
                 mask: 'radial-gradient(circle, transparent 46%, #000 48%)',
                 WebkitMask: 'radial-gradient(circle, transparent 46%, #000 48%)',
               }}
@@ -671,9 +672,9 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
               <span className="h-1.5 w-8 rounded-full bg-glaze-n150" />
             </span>
           </div>
-          <div className="col-span-2 flex flex-col justify-between rounded-[10px] glaze-on-dark bg-glaze-inverse p-2">
-            <span className="block h-2.5 w-4 rounded-[3px] bg-glaze-lemon-300" />
-            <span className="block h-1.5 w-16 rounded-full bg-white/40" />
+          <div className="col-span-2 flex flex-col justify-between rounded-[7px] glaze-on-dark bg-glaze-ink p-2">
+            <span className="block h-2.5 w-4 rounded-[3px] bg-glaze-accent-300" />
+            <span className="block h-1.5 w-16 rounded-full bg-glaze-n0/40" />
           </div>
         </div>
       )
@@ -684,15 +685,15 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           className="grid h-36 w-full grid-cols-3 gap-2 rounded-inner p-3.5"
           style={{ backgroundColor: bg }}
         >
-          <div className="flex flex-col justify-between rounded-[12px] bg-glaze-n0 p-2.5">
+          <div className="flex flex-col justify-between rounded-item bg-glaze-n0 p-2.5">
             <span className="h-2 w-8 rounded-full bg-glaze-n300" />
             <span className="h-4 w-full rounded-full bg-glaze-n50" />
           </div>
-          <div className="flex flex-col justify-between rounded-[12px] glaze-on-dark bg-glaze-sky-dark p-2.5">
-            <span className="h-2 w-8 rounded-full bg-white/40" />
+          <div className="flex flex-col justify-between rounded-item glaze-on-dark bg-glaze-ink p-2.5">
+            <span className="h-2 w-8 rounded-full bg-glaze-n0/40" />
             <span className="h-4 w-full rounded-full bg-glaze-n0" />
           </div>
-          <div className="flex flex-col justify-between rounded-[12px] bg-glaze-n0 p-2.5">
+          <div className="flex flex-col justify-between rounded-item bg-glaze-n0 p-2.5">
             <span className="h-2 w-8 rounded-full bg-glaze-n300" />
             <span className="h-4 w-full rounded-full bg-glaze-n50" />
           </div>

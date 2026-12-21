@@ -2,9 +2,7 @@ import { cn } from 'cn'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import {
-  alpha,
   HUE_PALETTES,
-  SEMANTIC_TOKENS,
   TILE_THEMES,
   type Hue,
   type Status,
@@ -21,12 +19,19 @@ export interface SparkMetricCardProps extends CardTileProps {
   points: number[]
   /** Sparkline style: area / bar (mini bars) / line */
   variant?: 'area' | 'bar' | 'line'
-  /** Period-over-period or change tag, e.g. +12.4% */
+  /** Period-over-period change, e.g. +12.4% */
   delta?: string
-  /** Semantic status of the change tag */
+  /** Semantic status of the change, drives its text colour */
   deltaStatus?: Status
   /** Sparkline accent hue (defaults to the card accent) */
   hue?: Hue
+}
+
+const DELTA_HUES: Partial<Record<Status, Hue>> = {
+  normal: 'mint',
+  warning: 'peach',
+  error: 'coral',
+  info: 'sky',
 }
 
 export function SparkMetricCard({
@@ -44,7 +49,7 @@ export function SparkMetricCard({
   ...props
 }: SparkMetricCardProps) {
   const theme = TILE_THEMES[tone]
-  const pill = SEMANTIC_TOKENS[deltaStatus]
+  const deltaHue = DELTA_HUES[deltaStatus]
   const accent = hue
     ? theme.dark
       ? HUE_PALETTES[hue][300]
@@ -65,10 +70,9 @@ export function SparkMetricCard({
         </span>
         {delta && (
           <span
-            className="shrink-0 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap"
+            className="shrink-0 text-xs font-medium whitespace-nowrap tabular-nums"
             style={{
-              backgroundColor: theme.dark ? alpha(theme.ink, 14) : pill.pillBg,
-              color: theme.dark ? theme.ink : pill.ink,
+              color: deltaHue ? HUE_PALETTES[deltaHue][theme.dark ? 300 : 700] : theme.soft,
             }}
           >
             {delta}

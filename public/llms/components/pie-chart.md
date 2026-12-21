@@ -149,7 +149,7 @@ export function PieChart({
         fill:
           item.color ??
           (item.hue ? HUE_PALETTES[item.hue][500] : undefined) ??
-          DATAVIZ_PALETTES.categorical[idx % DATAVIZ_PALETTES.categorical.length],
+          DATAVIZ_PALETTES.series[idx % DATAVIZ_PALETTES.series.length],
       })),
     [data],
   )

@@ -70,7 +70,7 @@ Extends: `React.ComponentProps<'a'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue` | `'sky'` | — |
+| `hue?` | `Hue` | `'accent'` | — |
 
 ### Data Attributes (Base UI State)
 
@@ -281,7 +281,7 @@ export interface AiChainOfThoughtSearchResultProps extends React.ComponentProps<
 }
 
 export function AiChainOfThoughtSearchResult({
-  hue = 'sky',
+  hue = 'accent',
   className,
   children,
   ...props

@@ -78,7 +78,7 @@ const DEFAULT_PLANS: PricingPlan[] = [
     id: 'pro',
     name: '团队版',
     badge: '推荐',
-    tone: 'sky-dark',
+    tone: 'ink',
     monthlyPrice: 129,
     desc: '适合研发与设计团队',
     features: ['项目数量不限', 'AI 助手与多人实时协作', '99.95% SLA，工单 4 小时内响应', '180 天审计日志与角色权限'],
@@ -87,7 +87,7 @@ const DEFAULT_PLANS: PricingPlan[] = [
   {
     id: 'enterprise',
     name: '企业版',
-    tone: 'periwinkle',
+    tone: 'accent',
     monthlyPrice: 369,
     desc: '适合需要私有化部署的组织',
     features: ['SAML SSO 与 SCIM 同步', '独立集群与 VPC 对等连接', '自定义数据保留期与合规报告', '7×24 技术支持'],
@@ -133,7 +133,7 @@ export function PricingComparisonBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
             {title}
           </h2>
           {subtitle && (
@@ -185,7 +185,7 @@ export function PricingComparisonBlock({
                     {plan.name}
                   </span>
                   {plan.badge && (
-                    <HueTag hue="lemon" size="xs">
+                    <HueTag hue="accent" size="xs">
                       {plan.badge}
                     </HueTag>
                   )}
@@ -223,7 +223,7 @@ export function PricingComparisonBlock({
                       <CheckCircle
                         size={16}
                         weight="fill"
-                        style={{ color: isDark ? 'var(--glaze-sky-300)' : theme.accent }}
+                        style={{ color: theme.accent }}
                         className="shrink-0"
                       />
                       <span>{f}</span>
@@ -255,8 +255,8 @@ export function PricingComparisonBlock({
       </div>
 
       {faqs.length > 0 && (
-        <Tile tone="white" size="s" className="gap-3 p-6">
-          <span className="text-base font-semibold text-glaze-sky-900">
+        <Tile tone="white" size="s" className="justify-start gap-3 p-6">
+          <span className="text-base font-semibold text-glaze-n900">
             常见问题
           </span>
           <Accordion defaultValue={faqs[0] ? [faqs[0].id] : []}>

@@ -10,7 +10,6 @@ import {
 import { cn } from 'cn'
 import { Avatar, AvatarFallback, AvatarGroup } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { SegmentedControl } from '@/components/ui/segmented-control'
@@ -18,7 +17,7 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
-import type { Hue } from '@/lib/tokens'
+import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface WorkspaceReviewCommentsBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -102,17 +101,17 @@ const DEFAULT_CURRENT_USER: ReviewCommentAuthor = {
   name: '林知夏',
   initials: '林',
   role: '前端负责人',
-  hue: 'periwinkle',
+  hue: 'accent',
 }
 
 const DEFAULT_THREADS: ReviewCommentThread[] = [
   {
     id: 'th-1',
     section: '3.2 跨境结算时序',
-    sectionHue: 'sky',
-    author: { name: '陈思远', initials: '陈', role: '架构师', hue: 'sky' },
+    sectionHue: 'accent',
+    author: { name: '陈思远', initials: '陈', role: '架构师', hue: 'aqua' },
     createdAt: '24 分钟前',
-    mentions: [{ name: '周明哲', hue: 'mint' }],
+    mentions: [{ name: '周明哲', hue: 'accent' }],
     content: '锁汇窗口超过 15 分钟后如果回调仍未到达，建议直接进入补偿队列而不是让前端继续轮询，避免高峰期网关超时。',
     likes: 4,
     liked: true,
@@ -120,16 +119,16 @@ const DEFAULT_THREADS: ReviewCommentThread[] = [
     replies: [
       {
         id: 'rep-101',
-        author: { name: '周明哲', initials: '周', role: '结算后端', hue: 'mint' },
+        author: { name: '周明哲', initials: '周', role: '结算后端', hue: 'lilac' },
         createdAt: '12 分钟前',
-        mentions: [{ name: '陈思远', hue: 'sky' }],
+        mentions: [{ name: '陈思远', hue: 'accent' }],
         content: '同意，我把超时阈值改成 10 分钟并在第 4 节补上补偿重试状态机。',
         likes: 2,
         liked: false,
       },
       {
         id: 'rep-102',
-        author: { name: '许清禾', initials: '许', role: '产品经理', hue: 'rose' },
+        author: { name: '许清禾', initials: '许', role: '产品经理', hue: 'accent' },
         createdAt: '6 分钟前',
         content: '前端订单详情页同时补一个「银行清算确认中」的状态文案，避免用户重复提交。',
         likes: 3,
@@ -140,10 +139,10 @@ const DEFAULT_THREADS: ReviewCommentThread[] = [
   {
     id: 'th-2',
     section: '5.1 权限审批边界',
-    sectionHue: 'peach',
-    author: { name: '许清禾', initials: '许', role: '产品经理', hue: 'rose' },
+    sectionHue: 'accent',
+    author: { name: '许清禾', initials: '许', role: '产品经理', hue: 'accent' },
     createdAt: '2 小时前',
-    mentions: [{ name: '林知夏', hue: 'periwinkle' }],
+    mentions: [{ name: '林知夏', hue: 'accent' }],
     content: '只读成员导出脱敏报表时是否需要二次审批？法务侧希望把导出上限设在单次 5,000 行。',
     likes: 2,
     liked: false,
@@ -151,7 +150,7 @@ const DEFAULT_THREADS: ReviewCommentThread[] = [
     replies: [
       {
         id: 'rep-201',
-        author: { name: '林知夏', initials: '林', role: '前端负责人', hue: 'periwinkle' },
+        author: { name: '林知夏', initials: '林', role: '前端负责人', hue: 'accent' },
         createdAt: '1 小时前',
         content: '可以在导出弹窗里展示当前筛选行数，超过 5,000 行自动转异步审批工单。',
         likes: 1,
@@ -162,8 +161,8 @@ const DEFAULT_THREADS: ReviewCommentThread[] = [
   {
     id: 'th-3',
     section: '2.4 指标口径定义',
-    sectionHue: 'mint',
-    author: { name: '周明哲', initials: '周', role: '结算后端', hue: 'mint' },
+    sectionHue: 'accent',
+    author: { name: '周明哲', initials: '周', role: '结算后端', hue: 'lilac' },
     createdAt: '昨天 17:40',
     content: '日活团队统计口径已与数仓对齐，剔除内部压测账号后的差异控制在 0.2% 以内。',
     likes: 5,
@@ -172,7 +171,7 @@ const DEFAULT_THREADS: ReviewCommentThread[] = [
     replies: [
       {
         id: 'rep-301',
-        author: { name: '陈思远', initials: '陈', role: '架构师', hue: 'sky' },
+        author: { name: '陈思远', initials: '陈', role: '架构师', hue: 'aqua' },
         createdAt: '昨天 18:10',
         content: '确认无误，已同步更新到文档附录 A。',
         likes: 2,
@@ -183,9 +182,9 @@ const DEFAULT_THREADS: ReviewCommentThread[] = [
 ]
 
 const QUICK_MENTIONS: ReviewMention[] = [
-  { name: '陈思远', hue: 'sky' },
-  { name: '周明哲', hue: 'mint' },
-  { name: '许清禾', hue: 'rose' },
+  { name: '陈思远', hue: 'accent' },
+  { name: '周明哲', hue: 'accent' },
+  { name: '许清禾', hue: 'accent' },
 ]
 
 export function WorkspaceReviewCommentsBlock({
@@ -303,7 +302,7 @@ export function WorkspaceReviewCommentsBlock({
     const created: ReviewCommentThread = {
       id: `th-${Date.now()}`,
       section,
-      sectionHue: 'periwinkle',
+      sectionHue: 'accent',
       author: currentUser,
       createdAt: '刚刚',
       content,
@@ -356,7 +355,7 @@ export function WorkspaceReviewCommentsBlock({
         <div className="flex flex-col gap-4 lg:col-span-8">
           {visibleThreads.length === 0 ? (
             <Tile size="f" tone="white" className="items-center justify-center gap-3 py-12 text-center">
-              <CheckCircle size={32} weight="duotone" className="text-glaze-mint-500" />
+              <CheckCircle size={32} weight="duotone" className="text-glaze-accent-500" />
               <div className="text-base font-semibold text-glaze-n900">
                 {filter === 'open' ? '当前没有待处理的评审意见' : '暂无已解决的讨论记录'}
               </div>
@@ -386,7 +385,7 @@ export function WorkspaceReviewCommentsBlock({
                       </Avatar>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-semibold text-glaze-n900">
+                          <span className="text-sm font-medium text-glaze-n900">
                             {thread.author.name}
                           </span>
                           {thread.author.role && (
@@ -394,14 +393,19 @@ export function WorkspaceReviewCommentsBlock({
                               {thread.author.role}
                             </span>
                           )}
-                          <span className="text-xs text-glaze-n500">
+                          <span className="text-xs text-glaze-n600">
                             {thread.createdAt}
                           </span>
                         </div>
                         <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                          <HueTag hue={thread.sectionHue ?? 'sky'} size="xs">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-glaze-n700">
+                            <span
+                              aria-hidden
+                              className="size-1.5 shrink-0 rounded-full"
+                              style={{ backgroundColor: HUE_PALETTES[thread.sectionHue ?? 'accent'][500] }}
+                            />
                             {thread.section}
-                          </HueTag>
+                          </span>
                           {thread.resolved && (
                             <StatusPill status="normal" size="sm">
                               已解决
@@ -414,7 +418,6 @@ export function WorkspaceReviewCommentsBlock({
                     <Button
                       size="sm"
                       variant={thread.resolved ? 'secondary' : 'soft'}
-                      hue="mint"
                       onClick={() => handleResolveToggle(thread)}
                     >
                       {thread.resolved ? (
@@ -433,9 +436,9 @@ export function WorkspaceReviewCommentsBlock({
 
                   <div className="flex flex-wrap items-center gap-1.5 text-sm leading-6 text-glaze-n900">
                     {thread.mentions?.map((m) => (
-                      <HueTag key={m.name} hue={m.hue} size="xs">
+                      <span key={m.name} className="font-medium" style={{ color: HUE_PALETTES[m.hue][700] }}>
                         @{m.name}
-                      </HueTag>
+                      </span>
                     ))}
                     <span>{thread.content}</span>
                   </div>
@@ -444,7 +447,6 @@ export function WorkspaceReviewCommentsBlock({
                     <Button
                       size="sm"
                       variant={thread.liked ? 'soft' : 'ghost'}
-                      hue="periwinkle"
                       onClick={() => handleToggleThreadLike(thread.id)}
                     >
                       <ThumbsUp size={14} weight={thread.liked ? 'fill' : 'bold'} />
@@ -474,18 +476,17 @@ export function WorkspaceReviewCommentsBlock({
                               <Avatar hue={reply.author.hue} size="sm">
                                 <AvatarFallback>{reply.author.initials}</AvatarFallback>
                               </Avatar>
-                              <span className="truncate text-sm font-semibold text-glaze-n900">
+                              <span className="truncate text-sm font-medium text-glaze-n900">
                                 {reply.author.name}
                               </span>
-                              <span className="shrink-0 text-xs text-glaze-n500">
+                              <span className="shrink-0 text-xs text-glaze-n600">
                                 {reply.createdAt}
                               </span>
                             </div>
                             <Button
                               size="sm"
                               variant={reply.liked ? 'soft' : 'ghost'}
-                              hue="periwinkle"
-                              className="h-7 px-2.5"
+                              className="px-2.5"
                               onClick={() => handleToggleReplyLike(thread.id, reply.id)}
                             >
                               <ThumbsUp size={13} weight={reply.liked ? 'fill' : 'bold'} />
@@ -494,9 +495,9 @@ export function WorkspaceReviewCommentsBlock({
                           </div>
                           <div className="flex flex-wrap items-center gap-1.5 text-sm text-glaze-n700">
                             {reply.mentions?.map((m) => (
-                              <HueTag key={m.name} hue={m.hue} size="xs">
+                              <span key={m.name} className="font-medium" style={{ color: HUE_PALETTES[m.hue][700] }}>
                                 @{m.name}
-                              </HueTag>
+                              </span>
                             ))}
                             <span>{reply.content}</span>
                           </div>
@@ -506,7 +507,7 @@ export function WorkspaceReviewCommentsBlock({
                   )}
 
                   {isComposerOpen && (
-                    <div className="flex flex-col gap-2.5 border-t border-glaze-n150 pt-3">
+                    <div className="flex flex-col gap-2.5 border-t border-glaze-n100 pt-3">
                       <Textarea
                         rows={2}
                         surface="soft"
@@ -528,7 +529,7 @@ export function WorkspaceReviewCommentsBlock({
                               type="button"
                               size="sm"
                               variant="ghost"
-                              className="h-7 px-2.5 text-xs"
+                              className="px-2.5"
                               onClick={() =>
                                 setReplyDrafts((prev) => ({
                                   ...prev,
@@ -560,7 +561,7 @@ export function WorkspaceReviewCommentsBlock({
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-4">
-          <Tile size="f" tone="periwinkle" className="min-h-0 justify-between gap-4">
+          <Tile size="f" tone="accent" className="min-h-0 justify-between gap-4">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="text-sm font-medium text-(--tile-soft)">评审收敛率</div>

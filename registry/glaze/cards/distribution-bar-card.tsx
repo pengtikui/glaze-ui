@@ -1,8 +1,8 @@
 import { cn } from 'cn'
 import { SegmentedProgress } from '@/components/ui/progress'
-import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import {
+  DATAVIZ_PALETTES,
   HUE_PALETTES,
   TILE_THEMES,
   type Hue,
@@ -33,9 +33,9 @@ export interface DistributionBarCardProps extends CardTileProps {
   total?: string | number
   /** Summary unit */
   unit?: string
-  /** Period-over-period or change pill */
+  /** Period-over-period change */
   delta?: string
-  /** Semantic status of the change pill */
+  /** Semantic status of the change, drives its text colour */
   deltaStatus?: Status
   /** Share segments */
   segments: DistributionSegment[]
@@ -45,7 +45,12 @@ export interface DistributionBarCardProps extends CardTileProps {
   footnote?: string
 }
 
-const DEFAULT_HUES: Hue[] = ['sky', 'mint', 'periwinkle', 'peach', 'lilac', 'lemon', 'aqua', 'rose']
+const DELTA_HUES: Partial<Record<Status, Hue>> = {
+  normal: 'mint',
+  warning: 'peach',
+  error: 'coral',
+  info: 'sky',
+}
 
 export function DistributionBarCard({
   title,
@@ -66,7 +71,10 @@ export function DistributionBarCard({
   const resolvedLayout = layout ?? (size === 'l' ? 'list' : 'grid')
 
   const getColor = (seg: DistributionSegment, idx: number) =>
-    seg.color ?? HUE_PALETTES[seg.hue ?? DEFAULT_HUES[idx % DEFAULT_HUES.length]][500]
+    seg.color ??
+    (seg.hue
+      ? HUE_PALETTES[seg.hue][500]
+      : DATAVIZ_PALETTES.series[idx % DATAVIZ_PALETTES.series.length])
 
   return (
     <Tile
@@ -103,9 +111,16 @@ export function DistributionBarCard({
 
         <div className="flex shrink-0 items-center gap-2">
           {delta && (
-            <StatusPill status={deltaStatus} showDot={false} size="sm">
+            <span
+              className="text-sm font-medium whitespace-nowrap tabular-nums"
+              style={{
+                color: DELTA_HUES[deltaStatus]
+                  ? HUE_PALETTES[DELTA_HUES[deltaStatus]][theme.dark ? 300 : 700]
+                  : theme.soft,
+              }}
+            >
               {delta}
-            </StatusPill>
+            </span>
           )}
           {summary && (
             <span className="text-sm whitespace-nowrap" style={{ color: theme.soft }}>

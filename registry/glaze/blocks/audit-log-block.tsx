@@ -22,7 +22,6 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from '@/components/ui/drawer'
-import { HueTag } from '@/components/ui/hue-tag'
 import { JsonViewer } from '@/components/ui/json-viewer'
 import {
   KeyValueItem,
@@ -32,7 +31,7 @@ import {
 } from '@/components/ui/key-value-list'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
-import type { Hue, Status } from '@/lib/tokens'
+import type { Status } from '@/lib/tokens'
 
 export interface AuditEvent {
   /** Unique event ID */
@@ -71,12 +70,6 @@ export interface AuditLogBlockProps
   pageSize?: number
   /** Called when an event's details are viewed or selected */
   onSelectEvent?: (event: AuditEvent) => void
-}
-
-const CATEGORY_HUES: Record<string, Hue> = {
-  auth: 'lilac',
-  deploy: 'sky',
-  billing: 'mint',
 }
 
 const DEFAULT_EVENTS: AuditEvent[] = [
@@ -189,11 +182,11 @@ export function AuditLogBlock({
       helper.columns([
         helper.accessor('time', {
           header: '时间',
-          cell: (info) => <span className="font-glaze-mono text-glaze-n600">{info.getValue()}</span>,
+          cell: (info) => <span className="text-glaze-n600 tabular-nums">{info.getValue()}</span>,
         }),
         helper.accessor('actor', {
           header: '操作人',
-          cell: (info) => <span className="font-semibold text-glaze-n900">{info.getValue()}</span>,
+          cell: (info) => <span className="font-medium text-glaze-n900">{info.getValue()}</span>,
         }),
         helper.accessor('action', {
           header: '动作',
@@ -203,9 +196,9 @@ export function AuditLogBlock({
           header: '分类',
           filterFn: 'equalsString',
           cell: ({ row }) => (
-            <HueTag hue={CATEGORY_HUES[row.original.category] ?? 'periwinkle'} size="xs">
+            <span className="text-glaze-n700">
               {row.original.categoryLabel}
-            </HueTag>
+            </span>
           ),
         }),
         helper.accessor('status', {
@@ -297,7 +290,7 @@ export function AuditLogBlock({
                   </KeyValueItem>
                   <KeyValueItem>
                     <KeyValueLabel>记录时间</KeyValueLabel>
-                    <KeyValueValue mono>{inspect.time}</KeyValueValue>
+                    <KeyValueValue>{inspect.time}</KeyValueValue>
                   </KeyValueItem>
                 </KeyValueList>
                 <div className="flex flex-col gap-1.5">

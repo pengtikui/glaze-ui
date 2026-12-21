@@ -100,7 +100,7 @@ export interface SankeyChartProps extends Omit<React.ComponentProps<'div'>, 'chi
 function getNodeColor(node: SankeyNodeData | undefined, index: number): string {
   if (node?.color) return node.color
   if (node?.hue) return HUE_PALETTES[node.hue][500]
-  return DATAVIZ_PALETTES.categorical[index % DATAVIZ_PALETTES.categorical.length]!
+  return DATAVIZ_PALETTES.series[index % DATAVIZ_PALETTES.series.length]!
 }
 
 interface CustomSankeyNodeProps {

@@ -3,7 +3,7 @@
   "name": "segmented-control",
   "type": "registry:ui",
   "title": "SegmentedControl",
-  "description": "Pill-shaped switcher for selecting one option from a small set.",
+  "description": "Switcher for picking one option from a small set.",
   "dependencies": [
     "@base-ui/react",
     "cn"

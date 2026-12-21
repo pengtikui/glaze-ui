@@ -48,7 +48,7 @@ export const COMPONENTS_CATALOG = [
     cnTitle: '卡片',
     category: 'primitives',
     kind: 'primitive',
-    description: '所有卡片的容器：14 种底色、5 种尺寸，无描边无阴影。',
+    description: '所有卡片的容器：15 种底色、5 种尺寸。',
     parts: ['Tile', 'useTileTheme'],
     dataAttributes: [
       { attr: 'data-tone', desc: '当前卡片色调（white | sky | mint | ... | ink）' },
@@ -148,7 +148,7 @@ export const COMPONENTS_CATALOG = [
     kind: 'base-ui',
     baseUiSlug: 'tabs',
     baseUiPackage: '@base-ui/react/tabs',
-    description: '在几个选项里选一个的胶囊形切换器。',
+    description: '在几个选项里选一个的切换器。',
     parts: ['SegmentedControl', 'SegmentedControlItem', 'SegmentedControlBadge'],
     dataAttributes: [
       { attr: 'data-active', desc: '当前选中的分段项' },
@@ -560,7 +560,7 @@ export const COMPONENTS_CATALOG = [
     description: '日期选择日历，支持单选、多选和区间。',
     parts: ['Calendar', 'CalendarDayButton'],
     dataAttributes: [
-      { attr: 'data-accent', desc: '当前强调色主题（ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral）' },
+      { attr: 'data-accent', desc: '当前强调色主题（accent | ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral）' },
       { attr: 'data-surface', desc: '外层表面形态（card | soft | embedded）' },
       { attr: 'data-size', desc: '日期格子尺寸密度（sm | md | lg）' },
       { attr: 'data-selected-single', desc: '单选/多选模式下处于选中态的日期按钮' },

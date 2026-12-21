@@ -388,7 +388,7 @@ export function FinancePnlJournalBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-xl font-bold tracking-tight text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
             {title}
           </h2>
           <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
@@ -402,7 +402,7 @@ export function FinancePnlJournalBlock({
               aria-label="上一个月"
               disabled={activeMonthIndex >= safeMonths.length - 1}
               onClick={() => switchMonthByOffset(1)}
-              className="h-9 w-9"
+              className="h-8 w-8"
             >
               <CaretLeft size={15} weight="bold" />
             </Button>
@@ -412,7 +412,7 @@ export function FinancePnlJournalBlock({
               aria-label="下一个月"
               disabled={activeMonthIndex <= 0}
               onClick={() => switchMonthByOffset(-1)}
-              className="h-9 w-9"
+              className="h-8 w-8"
             >
               <CaretRight size={15} weight="bold" />
             </Button>
@@ -459,7 +459,7 @@ export function FinancePnlJournalBlock({
           </span>
         </Tile>
 
-        <Tile tone="periwinkle" size="s" className="justify-between gap-3">
+        <Tile tone="accent" size="s" className="justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
             <span className="text-sm font-medium text-(--tile-soft)">夏普比率</span>
             <Scales size={18} weight="duotone" className="text-(--tile-accent)" />
@@ -479,8 +479,7 @@ export function FinancePnlJournalBlock({
           target={activeMonth.goal.target}
           monthlyPlan={activeMonth.goal.monthlyPlan}
           eta={activeMonth.goal.eta}
-          hue="sky"
-          tone="sky"
+          tone="white"
           size="s"
         />
 
@@ -512,7 +511,7 @@ export function FinancePnlJournalBlock({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-2 font-glaze-display text-base font-semibold text-glaze-n900">
-                <Notebook size={18} weight="duotone" className="text-glaze-periwinkle-500" />
+                <Notebook size={18} weight="duotone" className="text-glaze-accent-700" />
                 <span>
                   {selectedDay
                     ? `${activeMonth.shortLabel} ${selectedDay.day} 日复盘笔记`
@@ -521,11 +520,8 @@ export function FinancePnlJournalBlock({
               </span>
               {selectedDay && (
                 <span
-                  className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium tabular-nums"
-                  style={{
-                    backgroundColor: selectedDayColors.pillBg,
-                    color: selectedDayColors.ink,
-                  }}
+                  className="text-sm font-medium tabular-nums"
+                  style={{ color: selectedDayColors.ink }}
                 >
                   {formatSignedCurrency(selectedDay.pnl)}
                 </span>
@@ -537,7 +533,7 @@ export function FinancePnlJournalBlock({
 
             <div className="flex flex-wrap items-center gap-1.5">
               {selectedDayTags.map((tag) => (
-                <HueTag key={tag.label} hue={tag.hue} size="sm">
+                <HueTag key={tag.label} tone="neutral" size="sm">
                   {tag.label}
                 </HueTag>
               ))}

@@ -73,8 +73,8 @@ Override on any container:
 | `--typeset-font-mono` | `var(--font-mono)` | Code font family |
 | `--typeset-h1` – `--typeset-h4` | `2.25em` / `1.5em` / `1.2em` / `1.05em` | Heading sizes |
 | `--typeset-ink` | `var(--glaze-n900)` | Primary text color; muted text and dividers derive from it |
-| `--typeset-link` | `var(--glaze-periwinkle-700)` | Link color |
-| `--typeset-marker` | `var(--glaze-periwinkle-500)` | List markers and checkboxes |
+| `--typeset-link` | `var(--glaze-accent-700)` | Link color |
+| `--typeset-marker` | `var(--glaze-accent-500)` | List markers and checkboxes |
 | `--typeset-surface` | `var(--glaze-n0)` | Table and `<details>` surface |
 | `--typeset-radius` | `var(--radius-inner)` | Radius for quotes, code blocks, tables, and media |
 

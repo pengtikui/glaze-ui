@@ -97,7 +97,7 @@ const DEFAULT_ITEMS: SearchResultItem[] = [
     summary: '汇总收入趋势、活跃留存、转化漏斗与区域健康状态，每 5 分钟自动刷新。',
     owner: '林知夏',
     ownerInitials: '林',
-    hue: 'sky',
+    hue: 'accent',
     status: { label: '实时同步', kind: 'normal' },
     updatedAt: '5 分钟前',
     path: '/dashboard/overview',
@@ -117,7 +117,7 @@ const DEFAULT_ITEMS: SearchResultItem[] = [
     summary: '查看本月调用配额、超额预警阈值与历史发票 PDF 下载记录。',
     owner: '陈思远',
     ownerInitials: '陈',
-    hue: 'periwinkle',
+    hue: 'accent',
     status: { label: '本月已用 72%', kind: 'info' },
     updatedAt: '今天 10:15',
     path: '/settings/billing',
@@ -137,7 +137,7 @@ const DEFAULT_ITEMS: SearchResultItem[] = [
     summary: '上海边缘节点在高峰时段触发 3 次 504 响应，已临时扩容并开启自动重试队列。',
     owner: '周明哲',
     ownerInitials: '周',
-    hue: 'coral',
+    hue: 'accent',
     status: { label: '处理中', kind: 'warning' },
     updatedAt: '18 分钟前',
     path: 'INC-4092',
@@ -157,7 +157,7 @@ const DEFAULT_ITEMS: SearchResultItem[] = [
     summary: '客户侧财务系统需要纳税人识别号字段，已在导出模板 v3 中补齐并等待复测。',
     owner: '许清禾',
     ownerInitials: '许',
-    hue: 'peach',
+    hue: 'accent',
     status: { label: '待验证', kind: 'info' },
     updatedAt: '2 小时前',
     path: 'INC-4088',
@@ -177,7 +177,7 @@ const DEFAULT_ITEMS: SearchResultItem[] = [
     summary: '负责核心组件规范、深色模式配色体系以及跨端视觉评审。',
     owner: '林知夏',
     ownerInitials: '林',
-    hue: 'lilac',
+    hue: 'accent',
     status: { label: '在线', kind: 'normal' },
     updatedAt: '活跃于 3 分钟前',
     path: 'zhixia@glaze.team',
@@ -197,7 +197,7 @@ const DEFAULT_ITEMS: SearchResultItem[] = [
     summary: '本周主值班，负责网关流量调度、数据库慢查询排查与应急回滚。',
     owner: '周明哲',
     ownerInitials: '周',
-    hue: 'aqua',
+    hue: 'accent',
     status: { label: '值班中', kind: 'info' },
     updatedAt: '活跃于 11 分钟前',
     path: 'mingzhe@glaze.team',
@@ -217,7 +217,7 @@ const DEFAULT_ITEMS: SearchResultItem[] = [
     summary: '包含飞书、Okta 与 Azure AD 的断言字段映射、证书轮换步骤和常见 403 排查表。',
     owner: '陆远',
     ownerInitials: '陆',
-    hue: 'mint',
+    hue: 'accent',
     status: { label: '已校对', kind: 'normal' },
     updatedAt: '昨天',
     path: '/docs/security/saml-sso',
@@ -237,7 +237,7 @@ const DEFAULT_ITEMS: SearchResultItem[] = [
     summary: '说明 X-Idempotency-Key 有效期、429 退避策略与批量写入接口的分片上限。',
     owner: '周明哲',
     ownerInitials: '周',
-    hue: 'sky',
+    hue: 'accent',
     status: { label: '本周更新', kind: 'info' },
     updatedAt: '3 天前',
     path: '/docs/api/rate-limits',
@@ -362,7 +362,7 @@ export function DashboardCommandSearchBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-xl font-bold tracking-tight text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
             {title}
           </h2>
           <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
@@ -413,7 +413,7 @@ export function DashboardCommandSearchBlock({
                     type="button"
                     aria-label="清空搜索"
                     onClick={() => setQuery('')}
-                    className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n50 hover:text-glaze-n900"
+                    className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n600 hover:bg-glaze-n50 hover:text-glaze-n900"
                   >
                     <X size={13} weight="bold" />
                   </button>
@@ -431,7 +431,7 @@ export function DashboardCommandSearchBlock({
 
           {groupedResults.length === 0 ? (
             <EmptyState size="md">
-              <EmptyStateIcon icon={SearchSparkleIcon} hue="sky" />
+              <EmptyStateIcon icon={SearchSparkleIcon} hue="accent" />
               <EmptyStateTitle>没有找到匹配结果</EmptyStateTitle>
               <EmptyStateDescription>换个关键词或切换到「全部」分类试试。</EmptyStateDescription>
               <EmptyStateActions>
@@ -453,7 +453,7 @@ export function DashboardCommandSearchBlock({
                 <div key={group.type} className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between px-2 text-xs font-medium text-glaze-n600">
                     <span>{group.label}</span>
-                    <span className="font-glaze-mono tabular-nums">{group.entries.length}</span>
+                    <span className="tabular-nums">{group.entries.length}</span>
                   </div>
 
                   <div className="flex flex-col gap-1">
@@ -467,8 +467,8 @@ export function DashboardCommandSearchBlock({
                           onMouseEnter={() => setActiveId(item.id)}
                           onClick={() => handleOpenResult(item)}
                           className={cn(
-                            'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-                            selected ? 'bg-glaze-periwinkle-50' : 'hover:bg-glaze-n25',
+                            'flex w-full cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                            selected ? 'bg-glaze-accent-50' : 'hover:bg-glaze-n25',
                           )}
                         >
                           <div className="flex min-w-0 items-center gap-3">
@@ -482,17 +482,18 @@ export function DashboardCommandSearchBlock({
                               </ItemIcon>
                             )}
                             <div className="min-w-0">
-                              <div className="truncate text-sm font-semibold text-glaze-n900">
+                              <div className="truncate text-sm font-medium text-glaze-n900">
                                 {item.title}
                               </div>
-                              <div className="truncate text-xs text-glaze-n600">
+                              <div className="truncate text-sm text-glaze-n600">
                                 {item.subtitle} · {item.updatedAt}
                               </div>
                             </div>
                           </div>
 
                           <div className="flex shrink-0 items-center gap-2">
-                            {item.status && (
+                            {item.status &&
+                              (item.status.kind === 'warning' || item.status.kind === 'error') && (
                               <StatusPill status={item.status.kind} size="sm" className="hidden sm:inline-flex">
                                 {item.status.label}
                               </StatusPill>
@@ -509,7 +510,7 @@ export function DashboardCommandSearchBlock({
           )}
         </Tile>
 
-        <Tile tone="white" className="min-h-0 justify-between gap-5 p-5 lg:col-span-5">
+        <Tile tone="white" className="min-h-0 justify-start gap-5 p-5 lg:col-span-5">
           {activeItem ? (
             <>
               <div className="flex flex-col gap-4">
@@ -529,9 +530,9 @@ export function DashboardCommandSearchBlock({
                     )}
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <HueTag hue={activeItem.hue} size="xs">
+                        <span className="text-xs font-medium text-glaze-n600">
                           {RESOURCE_META[activeItem.type].label}
-                        </HueTag>
+                        </span>
                         {activeItem.status && (
                           <StatusPill status={activeItem.status.kind} size="sm">
                             {activeItem.status.label}
@@ -551,14 +552,14 @@ export function DashboardCommandSearchBlock({
                   {activeItem.summary}
                 </div>
 
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
+                <div className="flex flex-col">
                   {activeItem.meta.map((entry) => (
                     <div
                       key={entry.label}
-                      className="flex items-center justify-between gap-2 rounded-item bg-glaze-n25/70 px-3.5 py-2 text-sm"
+                      className="flex items-center justify-between gap-2 border-t border-glaze-n100 py-2.5 text-sm first:border-t-0 first:pt-0"
                     >
                       <span className="text-glaze-n600">{entry.label}</span>
-                      <span className="font-semibold text-glaze-n900">{entry.value}</span>
+                      <span className="font-medium text-glaze-n900">{entry.value}</span>
                     </div>
                   ))}
                 </div>
@@ -595,7 +596,7 @@ export function DashboardCommandSearchBlock({
             </>
           ) : (
             <EmptyState size="sm" className="my-auto">
-              <EmptyStateIcon icon={SearchSparkleIcon} hue="periwinkle" />
+              <EmptyStateIcon icon={SearchSparkleIcon} hue="accent" />
               <EmptyStateTitle>暂无可预览条目</EmptyStateTitle>
               <EmptyStateDescription>在左侧选择任意搜索结果即可查看详情。</EmptyStateDescription>
             </EmptyState>

@@ -39,7 +39,7 @@ function renderLinkedCopy(
       <a
         key={idx}
         href={localizePath(`/docs/components/${slug}`, locale)}
-        className="font-glaze-mono text-xs font-medium text-glaze-periwinkle-700 underline decoration-glaze-periwinkle-300 underline-offset-2 hover:text-glaze-sky-900"
+        className="font-glaze-mono text-xs font-medium text-glaze-accent-700 underline decoration-glaze-accent-300 underline-offset-2 hover:text-glaze-accent-900"
       >
         {part}
       </a>
@@ -102,7 +102,7 @@ export function SelectionGuideIsland({
         <header className="flex flex-col gap-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
-              <h1 className="m-0 font-glaze-display text-3xl leading-10 font-semibold tracking-tight text-glaze-sky-900">
+              <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
                 {ui.selectionGuide.title}
               </h1>
               <span className="text-sm text-glaze-n600">
@@ -194,7 +194,7 @@ export function SelectionGuideIsland({
                   </span>
                 </div>
 
-                <div className="overflow-hidden rounded-[22px] bg-glaze-n0">
+                <div className="overflow-hidden rounded-tile bg-glaze-n0 shadow-glaze-tile">
                   <div className="hidden grid-cols-[190px_minmax(0,1fr)_minmax(0,1fr)] gap-4 border-b border-glaze-n100 px-5 py-2.5 text-2xs font-medium text-glaze-n600 md:grid">
                     <span>{ui.selectionGuide.colComponent}</span>
                     <span>{ui.selectionGuide.colBestFor}</span>
@@ -214,7 +214,7 @@ export function SelectionGuideIsland({
                             href={localizePath(`/docs/components/${item.slug}`, locale)}
                             className="group inline-flex items-baseline gap-1.5 no-underline"
                           >
-                            <span className="font-glaze-display text-sm font-semibold text-glaze-sky-900 group-hover:text-glaze-periwinkle-700">
+                            <span className="font-glaze-display text-sm font-semibold text-glaze-n900 group-hover:text-glaze-accent-700">
                               {item.title}
                             </span>
                             {locale === 'zh-CN' && (
@@ -222,7 +222,7 @@ export function SelectionGuideIsland({
                             )}
                             <ArrowRight
                               size={12}
-                              className="shrink-0 self-center text-glaze-n500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-glaze-periwinkle-700 group-hover:opacity-100"
+                              className="shrink-0 self-center text-glaze-n500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-glaze-accent-700 group-hover:opacity-100"
                             />
                           </a>
 
@@ -260,10 +260,10 @@ export function SelectionGuideIsland({
             {guide.contracts.map((contract) => (
               <div
                 key={contract.id}
-                className="flex flex-col gap-3.5 rounded-[22px] bg-glaze-n0 p-5"
+                className="flex flex-col gap-3.5 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile"
               >
                 <div className="flex flex-col gap-2">
-                  <h3 className="m-0 font-glaze-display text-base font-semibold text-glaze-sky-900">
+                  <h3 className="m-0 font-glaze-display text-base font-semibold text-glaze-n900">
                     {pickLocale(locale, contract.surface, contract.surfaceEn)}
                   </h3>
                   {(contract.components.length > 0 || contract.blockSlugs.length > 0) && (
@@ -272,7 +272,7 @@ export function SelectionGuideIsland({
                         <a
                           key={c.slug}
                           href={localizePath(`/docs/components/${c.slug}`, locale)}
-                          className="inline-flex items-center rounded-full bg-glaze-periwinkle-100 px-2 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-periwinkle-900 no-underline hover:opacity-80"
+                          className="inline-flex items-center rounded-full bg-glaze-accent-50 px-2 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-accent-700 no-underline transition-colors hover:bg-glaze-accent-100"
                         >
                           {c.title}
                         </a>
@@ -281,7 +281,7 @@ export function SelectionGuideIsland({
                         <a
                           key={slug}
                           href={localizePath(`/blocks#${slug}`, locale)}
-                          className="inline-flex items-center rounded-full bg-glaze-sky-100 px-2 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-sky-900 no-underline hover:opacity-80"
+                          className="inline-flex items-center rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-n800 no-underline transition-colors hover:bg-glaze-n100"
                         >
                           {slug}
                         </a>

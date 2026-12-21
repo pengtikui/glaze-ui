@@ -73,8 +73,8 @@ Typeset 不限制宽度，需要的话在容器上加：
 | `--typeset-font-mono` | `var(--font-mono)` | 代码字体 |
 | `--typeset-h1` ~ `--typeset-h4` | `2.25em` / `1.5em` / `1.2em` / `1.05em` | 各级标题字号 |
 | `--typeset-ink` | `var(--glaze-n900)` | 文字主色，正文、次要文字和分隔线的颜色都由它算出 |
-| `--typeset-link` | `var(--glaze-periwinkle-700)` | 链接色 |
-| `--typeset-marker` | `var(--glaze-periwinkle-500)` | 列表符号和复选框 |
+| `--typeset-link` | `var(--glaze-accent-700)` | 链接色 |
+| `--typeset-marker` | `var(--glaze-accent-500)` | 列表符号和复选框 |
 | `--typeset-surface` | `var(--glaze-n0)` | 表格、折叠块的底色 |
 | `--typeset-radius` | `var(--radius-inner)` | 引用、代码块、表格、图片的圆角 |
 

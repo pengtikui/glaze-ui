@@ -104,11 +104,11 @@ function CalendarRangeDemo() {
         selected={range}
         onSelect={setRange}
         defaultMonth={today}
-        accent="periwinkle"
+        accent="accent"
         footer={
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <HueTag hue="periwinkle" size="sm">
+              <HueTag size="sm">
                 {range?.from
                   ? range.to
                     ? `${format(range.from, 'yyyy/MM/dd')} → ${format(range.to, 'yyyy/MM/dd')}`
@@ -116,7 +116,7 @@ function CalendarRangeDemo() {
                   : '选择起止日期'}
               </HueTag>
               {nights > 0 && (
-                <span className="font-glaze-mono text-xs font-medium text-glaze-periwinkle-700">
+                <span className="font-glaze-mono text-xs font-medium text-glaze-accent-700">
                   共 {nights + 1} 天（{nights} 晚）
                 </span>
               )}
@@ -192,7 +192,7 @@ function CalendarPresetsDemo() {
                   key={p.id}
                   type="button"
                   onClick={() => handleSelectPreset(p)}
-                  className={`cursor-pointer rounded-full border-0 px-3.5 py-2 text-left text-sm font-medium transition-colors ${
+                  className={`cursor-pointer rounded-control border-0 px-3.5 py-2 text-left text-sm font-medium transition-colors ${
                     active
                       ? 'bg-glaze-inverse text-glaze-on-inverse'
                       : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n150 hover:text-glaze-n900'
@@ -204,8 +204,8 @@ function CalendarPresetsDemo() {
             })}
           </div>
         </div>
-        <div className="rounded-[14px] bg-glaze-n0 p-3 text-xs leading-relaxed text-glaze-n700">
-          <div className="font-bold text-glaze-sky-900">已选范围</div>
+        <div className="rounded-inner bg-glaze-n0 p-3 text-xs leading-relaxed text-glaze-n700">
+          <div className="font-medium text-glaze-n900">已选范围</div>
           <div className="mt-1 font-glaze-mono text-2xs">
             {range?.from ? format(range.from, 'yyyy-MM-dd') : '—'}
             <br />→ {range?.to ? format(range.to, 'yyyy-MM-dd') : '—'}
@@ -216,7 +216,7 @@ function CalendarPresetsDemo() {
       <div className="p-4">
         <Calendar
           surface="embedded"
-          accent="sky"
+          accent="accent"
           mode="range"
           numberOfMonths={2}
           month={month}
@@ -253,7 +253,7 @@ function CalendarMultipleDemo() {
       <Calendar
         mode="multiple"
         max={5}
-        accent="mint"
+        accent="accent"
         selected={dates}
         onSelect={setDates}
         footer={
@@ -262,7 +262,7 @@ function CalendarMultipleDemo() {
               <span className="font-semibold text-glaze-n900">
                 已选日期
               </span>
-              <span className="font-glaze-mono font-bold text-glaze-mint-700">
+              <span className="font-glaze-mono font-medium text-glaze-accent-700">
                 {sorted.length} / 5
               </span>
             </div>
@@ -277,7 +277,7 @@ function CalendarMultipleDemo() {
                     onClick={() =>
                       setDates((prev) => prev?.filter((item) => !isSameDay(item, d)))
                     }
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border-0 bg-glaze-mint-100 px-2.5 py-1 font-glaze-mono text-xs font-medium text-glaze-mint-900 transition-opacity hover:opacity-80"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border-0 bg-glaze-accent-100 px-2.5 py-1 font-glaze-mono text-xs font-medium text-glaze-accent-900 transition-opacity hover:opacity-80"
                   >
                     <span>{format(d, 'MM/dd')}</span>
                     <X size={11} weight="bold" />
@@ -318,7 +318,7 @@ function CalendarDropdownDemo() {
       <Calendar
         mode="single"
         captionLayout={layout}
-        accent="lilac"
+        accent="accent"
         selected={date}
         onSelect={setDate}
         defaultMonth={date}
@@ -327,7 +327,7 @@ function CalendarDropdownDemo() {
         footer={
           <div className="flex items-center justify-between text-xs">
             <span>出生日期</span>
-            <span className="font-glaze-mono font-bold text-glaze-lilac-700">
+            <span className="font-glaze-mono font-medium text-glaze-accent-700">
               {date ? format(date, 'yyyy-MM-dd') : '未选择'}
             </span>
           </div>
@@ -357,7 +357,7 @@ function CalendarPopoverPickerDemo() {
             render={
               <Button variant="secondary" className="min-w-56 justify-between bg-glaze-n0 hover:bg-glaze-n25">
                 <span className="flex items-center gap-2">
-                  <CalendarBlank size={16} weight="duotone" className="text-glaze-periwinkle-700" />
+                  <CalendarBlank size={16} weight="duotone" className="text-glaze-accent-700" />
                   <span className={singleDate ? 'text-glaze-n900' : 'text-glaze-n500'}>
                     {singleDate
                       ? format(singleDate, 'yyyy 年 M 月 d 日', { locale: zhCN })
@@ -365,7 +365,7 @@ function CalendarPopoverPickerDemo() {
                   </span>
                 </span>
                 {singleDate && (
-                  <HueTag hue="periwinkle" size="xs">
+                  <HueTag size="xs">
                     {format(singleDate, 'EEE', { locale: zhCN })}
                   </HueTag>
                 )}
@@ -391,7 +391,7 @@ function CalendarPopoverPickerDemo() {
             render={
               <Button variant="secondary" className="min-w-72 justify-between bg-glaze-n0 hover:bg-glaze-n25">
                 <span className="flex items-center gap-2">
-                  <CalendarDots size={16} weight="duotone" className="text-glaze-aqua-500" />
+                  <CalendarDots size={16} weight="duotone" className="text-glaze-accent-700" />
                   <span className="font-glaze-mono text-sm text-glaze-n900">
                     {range?.from
                       ? range.to
@@ -401,7 +401,7 @@ function CalendarPopoverPickerDemo() {
                   </span>
                 </span>
                 {range?.from && range?.to && (
-                  <HueTag hue="aqua" size="xs">
+                  <HueTag size="xs">
                     {differenceInCalendarDays(range.to, range.from) + 1} 天
                   </HueTag>
                 )}
@@ -412,7 +412,7 @@ function CalendarPopoverPickerDemo() {
             <Calendar
               surface="embedded"
               size="sm"
-              accent="aqua"
+              accent="accent"
               mode="range"
               numberOfMonths={2}
               selected={range}
@@ -444,14 +444,14 @@ function CalendarDisabledDemo() {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex items-center gap-2 rounded-full bg-glaze-n0 px-5 py-2.5 text-sm font-medium text-glaze-n700">
+      <div className="flex items-center gap-2 rounded-control bg-glaze-n0 px-5 py-2.5 text-sm font-medium text-glaze-n700">
         <span>禁用周末</span>
-        <Switch checked={blockWeekends} onCheckedChange={setBlockWeekends} hue="coral" />
+        <Switch checked={blockWeekends} onCheckedChange={setBlockWeekends} hue="accent" />
       </div>
 
       <Calendar
         mode="range"
-        accent="coral"
+        accent="accent"
         min={2}
         max={7}
         excludeDisabled
@@ -484,7 +484,7 @@ function CalendarDisabledDemo() {
  * ========================================================================== */
 function CalendarThemesDemo() {
   const today = React.useMemo(() => startOfToday(), [])
-  const [accent, setAccent] = React.useState<CalendarAccent>('sky')
+  const [accent, setAccent] = React.useState<CalendarAccent>('accent')
   const [size, setSize] = React.useState<CalendarSize>('md')
   const [surface, setSurface] = React.useState<CalendarSurface>('card')
   const [range, setRange] = React.useState<DateRange | undefined>({
@@ -494,13 +494,14 @@ function CalendarThemesDemo() {
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-[18px] bg-glaze-n0 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-overlay bg-glaze-n0 px-4 py-3">
         <SegmentedControl
           size="sm"
           value={accent}
           onValueChange={(v) => setAccent(v as CalendarAccent)}
           options={[
             { value: 'ink', label: '黑色' },
+            { value: 'accent', label: '强调色' },
             { value: 'periwinkle', label: '长春花' },
             { value: 'sky', label: '天蓝' },
             { value: 'mint', label: '薄荷' },
@@ -567,7 +568,7 @@ function CalendarLocaleWeekDemo() {
 
       <Calendar
         mode="single"
-        accent="aqua"
+        accent="accent"
         locale={currentLocale}
         showWeekNumber
         ISOWeek
@@ -576,7 +577,7 @@ function CalendarLocaleWeekDemo() {
         footer={
           <div className="flex items-center justify-between text-xs">
             <span>第 {date ? format(date, 'I') : '--'} 周</span>
-            <span className="font-bold text-glaze-aqua-900">
+            <span className="font-medium text-glaze-n900">
               {date ? format(date, 'PPP', { locale: currentLocale }) : '—'}
             </span>
           </div>
@@ -651,7 +652,7 @@ function CalendarCustomCellsDemo() {
       {/* A. 日程圆点日历 */}
       <div className="flex flex-col items-center justify-between gap-3 rounded-tile shadow-glaze-tile bg-glaze-n0 p-5">
         <div className="flex w-full items-center justify-between">
-          <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">
+          <span className="font-glaze-display text-base font-semibold text-glaze-n900">
             日程
           </span>
         </div>
@@ -688,7 +689,7 @@ function CalendarCustomCellsDemo() {
           }}
         />
 
-        <div className="w-full rounded-[16px] bg-glaze-n25 p-3">
+        <div className="w-full rounded-inner bg-glaze-n25 p-3">
           {activeDayEvents.length > 0 ? (
             activeDayEvents.map((ev) => (
               <div key={ev.title} className="flex items-center justify-between gap-2">
@@ -710,8 +711,8 @@ function CalendarCustomCellsDemo() {
       {/* B. 价格预订日历 */}
       <div className="flex flex-col items-center justify-between gap-3 rounded-tile shadow-glaze-tile bg-glaze-n0 p-5">
         <div className="flex w-full items-center justify-between">
-          <span className="flex items-center gap-1.5 font-glaze-display text-base font-semibold text-glaze-sky-900">
-            <Sparkle size={16} weight="duotone" className="text-glaze-mint-500" />
+          <span className="flex items-center gap-1.5 font-glaze-display text-base font-semibold text-glaze-n900">
+            <Sparkle size={16} weight="duotone" className="text-glaze-accent-700" />
             <span>酒店价格</span>
           </span>
         </div>
@@ -719,7 +720,7 @@ function CalendarCustomCellsDemo() {
         <Calendar
           surface="embedded"
           size="lg"
-          accent="mint"
+          accent="accent"
           mode="range"
           selected={stayRange}
           onSelect={setStayRange}
@@ -735,7 +736,7 @@ function CalendarCustomCellsDemo() {
                   day={day}
                   modifiers={modifiers}
                   showTodayDot={false}
-                  className="gap-0.5 rounded-[14px]"
+                  className="gap-0.5 rounded-inner"
                   {...btnProps}
                 >
                   <span className="text-sm leading-none">{children}</span>
@@ -745,8 +746,8 @@ function CalendarCustomCellsDemo() {
                         isEndpoint
                           ? 'text-(--cal-accent-ink)/85'
                           : isCheap
-                            ? 'text-glaze-mint-700'
-                            : 'text-glaze-n500'
+                            ? 'text-glaze-accent-700'
+                            : 'text-glaze-n600'
                       }`}
                     >
                       ¥{price}
@@ -758,7 +759,7 @@ function CalendarCustomCellsDemo() {
           }}
         />
 
-        <div className="flex w-full items-center justify-between rounded-[16px] bg-glaze-mint-50 px-4 py-3 text-glaze-mint-900">
+        <div className="flex w-full items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3 text-glaze-n900">
           <div className="text-xs">
             {stayRange?.from && stayRange?.to
               ? `${format(stayRange.from, 'M/d')} 入住 · ${differenceInCalendarDays(
@@ -857,7 +858,7 @@ function CalendarFormDemo() {
                         className="w-full justify-between"
                       >
                         <span className="flex items-center gap-2">
-                          <AirplaneTilt size={16} weight="duotone" className="text-glaze-sky-500" />
+                          <AirplaneTilt size={16} weight="duotone" className="text-glaze-accent-700" />
                           <span className={val?.from ? 'text-glaze-n900' : 'text-glaze-n500'}>
                             {val?.from
                               ? val.to
@@ -874,7 +875,7 @@ function CalendarFormDemo() {
                     <Calendar
                       surface="embedded"
                       size="sm"
-                      accent="sky"
+                      accent="accent"
                       mode="range"
                       disabled={{ before: today }}
                       selected={val}
@@ -899,9 +900,9 @@ function CalendarFormDemo() {
       </Form>
 
       {submitted && (
-        <div className="mt-4 rounded-[16px] bg-glaze-sky-50 p-3.5 text-sm text-glaze-sky-900">
-          <div className="font-bold">已提交：{submitted.destination}</div>
-          <div className="mt-0.5 font-glaze-mono text-xs text-glaze-sky-700">
+        <div className="mt-4 rounded-inner bg-glaze-accent-50 p-3.5 text-sm text-glaze-accent-900">
+          <div className="font-semibold">已提交：{submitted.destination}</div>
+          <div className="mt-0.5 font-glaze-mono text-xs text-glaze-accent-700">
             {submitted.period} · 共 {submitted.days} 天
           </div>
         </div>
@@ -974,7 +975,7 @@ export function DateRangeExample() {
     <Calendar
       mode="range"
       numberOfMonths={2}
-      accent="periwinkle"
+      accent="accent"
       selected={range}
       onSelect={setRange}
       footer={
@@ -1019,7 +1020,7 @@ export function PresetsCalendarExample() {
       </div>
       <Calendar
         surface="embedded"
-        accent="sky"
+        accent="accent"
         mode="range"
         numberOfMonths={2}
         month={month}
@@ -1053,7 +1054,7 @@ export function MultipleDatesExample() {
     <Calendar
       mode="multiple"
       max={5}
-      accent="mint"
+      accent="accent"
       selected={dates}
       onSelect={setDates}
       footer={\`已选 \${dates?.length ?? 0} / 5 天：\${(dates ?? []).map((d) => format(d, 'MM/dd')).join('、')}\`}
@@ -1078,7 +1079,7 @@ export function DropdownCaptionExample() {
     <Calendar
       mode="single"
       captionLayout="dropdown"
-      accent="lilac"
+      accent="accent"
       selected={date}
       onSelect={setDate}
       defaultMonth={date}
@@ -1147,7 +1148,7 @@ export function DisabledDatesExample() {
   return (
     <Calendar
       mode="range"
-      accent="coral"
+      accent="accent"
       min={2}
       max={7}
       excludeDisabled
@@ -1197,7 +1198,7 @@ export function LocaleWeekExample() {
   return (
     <Calendar
       mode="single"
-      accent="aqua"
+      accent="accent"
       locale={enUS}
       showWeekNumber
       ISOWeek
@@ -1220,7 +1221,7 @@ export function PriceCalendarExample() {
     <Calendar
       mode="range"
       size="lg"
-      accent="mint"
+      accent="accent"
       showTodayDot={false}
       components={{
         DayButton: ({ day, modifiers, children, ...props }) => (
@@ -1228,7 +1229,7 @@ export function PriceCalendarExample() {
             day={day}
             modifiers={modifiers}
             showTodayDot={false}
-            className="gap-0.5 rounded-[14px]"
+            className="gap-0.5 rounded-inner"
             {...props}
           >
             <span>{children}</span>
@@ -1318,7 +1319,7 @@ export function TripFormExample() {
       render: () => (
         <Calendar
           mode="single"
-          accent="peach"
+          accent="accent"
           navLayout="around"
           showOutsideDays={false}
           weekStartsOn={0}
@@ -1331,7 +1332,7 @@ export function NavOptionsExample() {
   return (
     <Calendar
       mode="single"
-      accent="peach"
+      accent="accent"
       navLayout="around"
       showOutsideDays={false}
       weekStartsOn={0}

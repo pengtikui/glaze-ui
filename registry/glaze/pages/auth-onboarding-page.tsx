@@ -20,11 +20,11 @@ export function AuthOnboardingPage() {
       <div className="flex w-full max-w-312 flex-col gap-8">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <ItemIcon hue="sky" size="md" className="font-glaze-display font-bold">
+            <ItemIcon hue="accent" size="md" className="font-glaze-display font-semibold">
               云
             </ItemIcon>
             <div className="flex items-center gap-2.5">
-              <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+              <h1 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
                 云帆科技
               </h1>
               <StatusPill status="normal" size="sm">

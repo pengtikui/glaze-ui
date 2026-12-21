@@ -66,11 +66,8 @@ export function SocialPlatformRowCard({
 
         {totalDelta && (
           <span
-            className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap"
-            style={{
-              backgroundColor: theme.dark ? alpha(theme.ink, 16) : sem.pillBg,
-              color: theme.dark ? theme.ink : sem.ink,
-            }}
+            className="shrink-0 text-sm font-medium whitespace-nowrap tabular-nums"
+            style={{ color: theme.dark ? theme.ink : sem.ink }}
           >
             {totalDelta}
           </span>

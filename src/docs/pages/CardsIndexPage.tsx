@@ -110,7 +110,7 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
-                <h1 className="m-0 font-glaze-display text-3xl leading-10 font-semibold tracking-tight text-glaze-sky-900">
+                <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
                   {ui.cardsIndex.title}
                 </h1>
               </div>
@@ -139,7 +139,7 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
                   className={cn(
                     'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
                     domain === cat.id
-                      ? 'bg-glaze-sky-900 text-glaze-on-inverse'
+                      ? 'bg-glaze-inverse text-glaze-on-inverse'
                       : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                   )}
                 >
@@ -176,7 +176,7 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
               >
                 <div className="flex items-center justify-between gap-2 px-1">
                   <div className="flex min-w-0 items-center gap-1.5">
-                    <span className="rounded-md bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-sky-900">
+                    <span className="rounded-thumb bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-n700">
                       {card.code}
                     </span>
                     <span className="truncate text-sm font-semibold text-glaze-n900">
@@ -198,7 +198,7 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
                       type="button"
                       onClick={() => setInspectCard(card)}
                       title={ui.cardsIndex.sourceTitle}
-                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n700 transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
+                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n700 transition-colors hover:bg-glaze-accent-100 hover:text-glaze-accent-900"
                     >
                       <Code size={13} weight="bold" />
                     </button>
@@ -244,7 +244,7 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
                 <CliCommand command={`shadcn@latest add @glaze/${inspectCard.slug}`} />
 
                 {inspectSource && inspectSource.props.length > 0 && (
-                  <div className="overflow-x-auto rounded-[16px] border border-glaze-n150">
+                  <div className="overflow-x-auto rounded-inner border border-glaze-n150">
                     <table className="w-full border-collapse text-left text-xs">
                       <thead>
                         <tr className="border-b border-glaze-n150 bg-glaze-n25 text-glaze-n600">
@@ -256,7 +256,7 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
                       <tbody className="divide-y divide-glaze-n50">
                         {inspectSource.props.map((p) => (
                           <tr key={p.name}>
-                            <td className="px-3 py-2 font-glaze-mono font-semibold text-glaze-periwinkle-700">
+                            <td className="px-3 py-2 font-glaze-mono font-medium text-glaze-accent-700">
                               {p.name}
                               {p.required ? '*' : '?'}
                             </td>
@@ -283,7 +283,7 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
                     href={`/r/${inspectCard.slug}.json`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-glaze-periwinkle-700 no-underline hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-glaze-accent-700 no-underline hover:underline"
                   >
                     <Copy size={12} />
                     <span>Registry JSON</span>

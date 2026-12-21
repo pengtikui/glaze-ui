@@ -14,7 +14,7 @@
 ## Core Documentation
 
 - [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.
-- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, capsule radii, 9 pastel hues, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.
+- [Design Foundations & Strict Rules](/llms/foundations.md): Surfaces and nesting, radius tiers, type scale, one accent color and how to set it, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.
 - [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Decision tables for choosing between similar components (Select vs Combobox vs Menu, Dialog vs AlertDialog vs Drawer, charts, AI elements) plus keyboard & reduced-motion guarantees.
 - [171 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
 - [49 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
@@ -24,7 +24,7 @@
 ## Components — Primitives & Layout
 
 - [Grid](/llms/components/grid.md): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
-- [Tile](/llms/components/tile.md): Container for all cards with 14 tones and 5 grid sizes, without borders or shadows.
+- [Tile](/llms/components/tile.md): Container for all cards with 15 tones and 5 grid sizes.
 - [StatusPill](/llms/components/status-pill.md): Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
 - [HueTag](/llms/components/hue-tag.md): Compact tag in 9 pastel hues.
 - [StatusDot](/llms/components/status-dot.md): Indicator dot for online or alert states, with optional pulse animation.
@@ -32,7 +32,7 @@
 - [ItemIcon](/llms/components/item-icon.md): Tinted icon badge for list rows and inline headings.
 - [FeatureIcon](/llms/components/feature-icon.md): Glaze icon container for primary card visuals and feature entries.
 - [Textarea](/llms/components/textarea.md): Multi-line text input field.
-- [SegmentedControl](/llms/components/segmented-control.md): Pill-shaped switcher for selecting one option from a small set.
+- [SegmentedControl](/llms/components/segmented-control.md): Switcher for picking one option from a small set.
 - [Skeleton](/llms/components/skeleton.md): Loading placeholder block that adapts to the surrounding card tone.
 - [EmptyState](/llms/components/empty-state.md): Placeholder view with prompt and actions for empty lists, tables, or chats.
 - [Kbd](/llms/components/kbd.md): Keycap label for displaying keyboard keys and shortcut combinations.

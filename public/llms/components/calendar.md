@@ -54,7 +54,7 @@ Extends: `DayPickerProps`
 
 | Attribute | Description |
 | --- | --- |
-| `data-accent` | Accent color theme (ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral) |
+| `data-accent` | Accent color theme (accent | ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral) |
 | `data-surface` | Outer surface style (card | soft | embedded) |
 | `data-size` | Day cell size density (sm | md | lg) |
 | `data-selected-single` | Present on selected day buttons in single or multiple mode |
@@ -320,7 +320,7 @@ export function Calendar({
       'inline-flex items-center gap-1 select-none',
       isDropdownCaption
         ? 'h-8 rounded-item bg-glaze-n25 px-3 text-sm font-semibold text-glaze-n900 transition-colors group-hover/dropdown:bg-glaze-n150'
-        : 'font-glaze-display text-base font-semibold text-glaze-sky-900',
+        : 'font-glaze-display text-base font-semibold text-glaze-n900',
     ),
     dropdowns: 'inline-flex items-center gap-1.5',
     dropdown_root:
@@ -374,7 +374,7 @@ export function Calendar({
       style={cssVars}
       className={cn(
         'w-fit text-glaze-n900 select-none',
-        surface === 'card' && 'rounded-tile bg-glaze-n0 p-5',
+        surface === 'card' && 'rounded-tile shadow-glaze-tile bg-glaze-n0 p-5',
         surface === 'soft' && 'rounded-inner bg-glaze-n25 p-4',
         surface === 'embedded' && 'bg-transparent p-1',
         className,

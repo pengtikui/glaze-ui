@@ -544,7 +544,6 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                     checked={demoSwitch}
                     onCheckedChange={setDemoSwitch}
                     icon={DatabaseIcon}
-                    iconHue="mint"
                   />
   ),
   'members-card': () => (
@@ -968,10 +967,10 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                     totalValue="100%"
                     totalLabel="总访问"
                     segments={[
-                      { name: '自然搜索', value: 44, display: '44%', color: 'var(--glaze-periwinkle-500)' },
-                      { name: '直接访问', value: 28, display: '28%', color: 'var(--glaze-aqua-500)' },
-                      { name: '社区推荐', value: 18, display: '18%', color: 'var(--glaze-peach-500)' },
-                      { name: '其他', value: 10, display: '10%', color: 'var(--glaze-rose-500)' },
+                      { name: '自然搜索', value: 44, display: '44%', color: 'var(--glaze-accent-700)' },
+                      { name: '直接访问', value: 28, display: '28%', color: 'var(--glaze-accent-500)' },
+                      { name: '社区推荐', value: 18, display: '18%', color: 'var(--glaze-accent-300)' },
+                      { name: '其他', value: 10, display: '10%', color: 'var(--glaze-n300)' },
                     ]}
                   />
   ),
@@ -2340,12 +2339,12 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       total="¥48,600"
       valueFormatter={(v) => `¥${Number(v).toLocaleString('zh-CN')}`}
       data={[
-        { name: 'GPU 推理', size: 18400, hue: 'periwinkle' },
-        { name: '容器集群', size: 11200, hue: 'sky' },
-        { name: '托管数据库', size: 7800, hue: 'aqua' },
-        { name: '对象存储', size: 5100, hue: 'mint' },
-        { name: 'CDN 流量', size: 3600, hue: 'peach' },
-        { name: '日志检索', size: 2500, hue: 'lilac' },
+        { name: 'GPU 推理', size: 18400 },
+        { name: '容器集群', size: 11200 },
+        { name: '托管数据库', size: 7800 },
+        { name: '对象存储', size: 5100 },
+        { name: 'CDN 流量', size: 3600 },
+        { name: '日志检索', size: 2500 },
       ]}
     />
   ),

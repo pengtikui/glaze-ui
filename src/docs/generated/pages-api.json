@@ -85,12 +85,10 @@
       "@glaze/checkbox",
       "@glaze/drawer",
       "@glaze/form",
-      "@glaze/hue-tag",
       "@glaze/input",
       "@glaze/schedule-assign-block",
       "@glaze/segmented-control",
       "@glaze/select",
-      "@glaze/status-pill",
       "@glaze/style",
       "@glaze/tile",
       "@glaze/toast",
@@ -380,7 +378,6 @@
       "@glaze/status-dot",
       "@glaze/status-pill",
       "@glaze/style",
-      "@glaze/tile",
       "@glaze/toast",
       "@glaze/tree-view"
     ]
@@ -1000,7 +997,6 @@
       "@glaze/input",
       "@glaze/market-overview-block",
       "@glaze/segmented-control",
-      "@glaze/status-pill",
       "@glaze/stock-screener-card",
       "@glaze/stock-trading-block",
       "@glaze/style",

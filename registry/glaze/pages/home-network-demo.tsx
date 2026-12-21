@@ -62,7 +62,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       subtitle: '192.168.10.0/24 · 10GbE Fiber',
       kind: 'vlan',
       badge: 'VLAN 10',
-      hue: 'periwinkle',
+      hue: 'accent',
       summary: '3 台万兆主机在线',
     },
   },
@@ -75,7 +75,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       subtitle: '192.168.20.0/24 · 有线',
       kind: 'vlan',
       badge: 'VLAN 20',
-      hue: 'peach',
+      hue: 'lilac',
       summary: '2 台设备在线',
     },
   },
@@ -101,7 +101,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       subtitle: '192.168.40.0/24 · 单向 ACL 隔离',
       kind: 'vlan',
       badge: 'IoT 隔离',
-      hue: 'mint',
+      hue: 'lemon',
       summary: '42 传感器在线',
     },
   },
@@ -115,7 +115,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       label: '电信 2000M 光猫（桥接）',
       subtitle: 'FTTR 2.5G 口 · 公网 IPv4 + IPv6',
       kind: 'internet',
-      hue: 'sky',
+      hue: 'accent',
       status: 'normal',
       badge: 'WAN1 主线',
       address: '218.82.xx.42 / /56',
@@ -143,7 +143,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       label: '联通 1000M 备线光猫',
       subtitle: '桥接 · 备线与访客分流',
       kind: 'internet',
-      hue: 'aqua',
+      hue: 'accent',
       status: 'normal',
       badge: 'WAN2 热备',
       address: '112.64.xx.18',
@@ -169,8 +169,8 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       label: '主软路由 · iKuai + OpenWrt',
       subtitle: '192.168.1.1 · N100 4×2.5G + 2×10G',
       kind: 'firewall',
-      tone: 'sky-dark',
-      hue: 'sky',
+      tone: 'ink',
+      hue: 'accent',
       status: 'normal',
       badge: 'Tailscale + DNS',
       address: '192.168.1.1',
@@ -201,7 +201,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       label: '核心交换机',
       subtitle: '192.168.10.2 · 4×10G SFP+ · 8×2.5G PoE',
       kind: 'switch',
-      hue: 'aqua',
+      hue: 'accent',
       status: 'normal',
       badge: 'L2+ VLAN',
       address: '192.168.10.2',
@@ -228,7 +228,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       label: 'Proxmox VE 虚拟化主机',
       subtitle: '192.168.10.10 · 14 容器 / 4 VMs',
       kind: 'server',
-      hue: 'periwinkle',
+      hue: 'accent',
       status: 'normal',
       badge: '10GbE 光纤',
       address: '192.168.10.10',
@@ -253,7 +253,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       label: '主存储 NAS · 64TB RAID6',
       subtitle: '192.168.10.20 · 双万兆聚合',
       kind: 'nas',
-      hue: 'peach',
+      hue: 'accent',
       status: 'warning',
       statusLabel: '3号盘偏热',
       badge: '2×10G LACP',
@@ -282,7 +282,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       label: 'Mac Studio 书房工作站',
       subtitle: '192.168.10.35 · 10GbE 有线',
       kind: 'client',
-      hue: 'sky',
+      hue: 'accent',
       status: 'normal',
       badge: 'SMB 1.1GB/s',
       address: '192.168.10.35',
@@ -306,7 +306,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       label: 'Apple TV 4K · 家庭影院',
       subtitle: '192.168.20.12 · Infuse 直连',
       kind: 'client',
-      hue: 'peach',
+      hue: 'lilac',
       status: 'normal',
       badge: '4K HDR',
       address: '192.168.20.12',
@@ -328,7 +328,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       label: 'PS5 Pro · 游戏主机',
       subtitle: '192.168.20.18 · NAT Type 1',
       kind: 'client',
-      hue: 'rose',
+      hue: 'lilac',
       status: 'normal',
       badge: '2.5GbE',
       address: '192.168.20.18',
@@ -377,7 +377,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       label: '主卧 / 次卧子 AP · Wi-Fi 7',
       subtitle: '192.168.30.3 · 有线 Mesh 回程',
       kind: 'ap',
-      hue: 'aqua',
+      hue: 'sky',
       status: 'normal',
       badge: 'PoE++ 2.5G',
       address: '192.168.30.3',
@@ -401,7 +401,7 @@ const HOME_PHYSICAL_NODES: TopologyFlowNode[] = [
       label: 'Matter / Zigbee 网关',
       subtitle: '192.168.40.5 · PoE 有线',
       kind: 'iot',
-      hue: 'mint',
+      hue: 'lemon',
       status: 'normal',
       badge: '42 子设备',
       address: '192.168.40.5',
@@ -539,7 +539,7 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
       subtitle: 'PVE Docker · 依赖 NAS 存储池',
       kind: 'cluster',
       badge: 'MEDIA',
-      hue: 'peach',
+      hue: 'lilac',
       summary: '2 服务在线',
     },
   },
@@ -552,7 +552,7 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
       subtitle: 'PVE 本地 SSD',
       kind: 'cluster',
       badge: 'SELF-HOSTED',
-      hue: 'mint',
+      hue: 'sky',
       summary: '2 服务在线',
     },
   },
@@ -565,7 +565,7 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
       label: '外出设备 · 手机 / 笔记本',
       subtitle: '5G / 公共 Wi-Fi',
       kind: 'client',
-      hue: 'sky',
+      hue: 'accent',
       status: 'normal',
       badge: 'iOS / macOS',
       address: 'Remote Roaming',
@@ -585,8 +585,8 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
       label: 'Tailscale + Lucky 反代网关',
       subtitle: 'HTTPS 自动证书 · 不开放端口',
       kind: 'gateway',
-      tone: 'sky-dark',
-      hue: 'periwinkle',
+      tone: 'ink',
+      hue: 'accent',
       status: 'normal',
       badge: 'TLS 1.3 + ACL',
       address: 'home.example.me',
@@ -609,7 +609,7 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
       label: 'NAS 存储池',
       subtitle: 'NFSv4 / SMB3 · 64TB RAID6',
       kind: 'nas',
-      hue: 'peach',
+      hue: 'accent',
       status: 'normal',
       badge: '共享存储',
       address: '192.168.10.20:/volume1',
@@ -632,7 +632,7 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
       label: 'Emby / Jellyfin 影库',
       subtitle: 'Intel QSV 4K 硬件转码',
       kind: 'service',
-      hue: 'peach',
+      hue: 'lilac',
       status: 'normal',
       badge: '2,480 部影片',
       address: 'media.home.me',
@@ -653,7 +653,7 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
       label: 'Immich 相册',
       subtitle: '以文搜图 · 自动同步',
       kind: 'service',
-      hue: 'rose',
+      hue: 'lilac',
       status: 'normal',
       badge: '84,200 张',
       address: 'photos.home.me',
@@ -676,7 +676,7 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
       label: 'Home Assistant',
       subtitle: '42 设备 · 18 条本地自动化',
       kind: 'service',
-      hue: 'mint',
+      hue: 'sky',
       status: 'normal',
       badge: 'HomeKit Bridge',
       address: 'ha.home.me',
@@ -697,7 +697,7 @@ const HOME_SERVICES_NODES: TopologyFlowNode[] = [
       label: 'Vaultwarden + 个人知识库',
       subtitle: '端到端加密 · 每日快照',
       kind: 'database',
-      hue: 'periwinkle',
+      hue: 'sky',
       status: 'normal',
       badge: 'E2EE',
       address: 'vault.home.me',
@@ -853,16 +853,16 @@ export function HomeNetworkDemoPage() {
   const hasQuickFault = faultNodeIds.includes(currentView.quickFaultNodeId)
 
   return (
-    <div className="flex h-dvh w-screen flex-col overflow-hidden bg-glaze-canvas text-glaze-n900">
+    <div className="glaze-accent-mint flex h-dvh w-screen flex-col overflow-hidden bg-glaze-canvas text-glaze-n900">
       {/* Workbench Header */}
       <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-2">
         <div className="flex min-w-0 items-center gap-3">
-          <FeatureIcon icon={HomeIcon} hue="aqua" surface="solid" size={24} className="size-11 rounded-control" />
+          <FeatureIcon icon={HomeIcon} hue="accent" surface="solid" size={24} className="size-10 rounded-control" />
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+            <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               家庭网络
             </h1>
-            <HueTag hue={view === 'physical' ? 'aqua' : 'peach'} size="xs">
+            <HueTag hue="accent" size="xs">
               {currentView.badge}
             </HueTag>
           </div>
@@ -1025,7 +1025,7 @@ export function HomeNetworkDemoPage() {
           <div className="mx-auto flex max-w-312 flex-col gap-6 px-5 pt-4 pb-10">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+                <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
                   能源与基础设施
                 </h2>
                 <p className="m-0 mt-1 text-sm text-glaze-n600">
@@ -1060,7 +1060,7 @@ export function HomeNetworkDemoPage() {
 
               <DiskTempCard
                 size="s"
-                tone="coral"
+                tone="accent"
                 label="NAS 3 号盘温度"
                 tempC={48}
                 maxC={75}
@@ -1072,9 +1072,9 @@ export function HomeNetworkDemoPage() {
                 tone="white"
                 title="机柜与网络控制"
                 devices={[
-                  { id: 'poe-fan', label: '交换机强冷', description: 'PoE++ 46W', hue: 'aqua', defaultChecked: true },
-                  { id: 'nas-sleep', label: 'NAS 夜间休眠', description: '01:00–07:00', hue: 'periwinkle', defaultChecked: true },
-                  { id: 'guest-wifi', label: '访客无线', description: 'VLAN 50 限速', hue: 'mint', defaultChecked: false },
+                  { id: 'poe-fan', label: '交换机强冷', description: 'PoE++ 46W', hue: 'accent', defaultChecked: true },
+                  { id: 'nas-sleep', label: 'NAS 夜间休眠', description: '01:00–07:00', hue: 'accent', defaultChecked: true },
+                  { id: 'guest-wifi', label: '访客无线', description: 'VLAN 50 限速', hue: 'accent', defaultChecked: false },
                 ]}
                 onCheckedChange={(id, checked) => {
                   const labels: Record<string, string> = {

@@ -48,9 +48,9 @@ export function PersonalOsDemoPage() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="glaze-accent-coral flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+        <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
           早安，今天有 3 件事
         </h1>
 
@@ -71,23 +71,23 @@ export function PersonalOsDemoPage() {
       {view === 'today' && (
         <Grid>
           <MiniCalendarDayCard
-            tone="rose"
+            tone="accent"
             month="十一月"
             day={27}
             weekday="星期五"
             eventsCount={3}
           />
           <ClockCard tone="white" weekday="上海 · 周五" live />
-          <WaterIntakeCard tone="sky" defaultValue={5} goal={8} />
+          <WaterIntakeCard tone="white" defaultValue={5} goal={8} />
           <HealthPulseCard tone="white" bpm={64} zone="恢复良好" />
 
           <PomodoroCard
-            tone="coral"
+            tone="accent"
             task="写季度总结"
             minutes={25}
           />
           <FlightRouteCard
-            tone="sky-dark"
+            tone="ink"
             flightNo="MU 5109"
             fromCode="SHA"
             fromCity="上海虹桥"
@@ -102,22 +102,22 @@ export function PersonalOsDemoPage() {
             tone="white"
             title="今日待办"
             items={[
-              { id: 'c1', label: '提交 Q4 预算表', checked: true, tag: '工作', hue: 'periwinkle' },
+              { id: 'c1', label: '提交 Q4 预算表', checked: true, tag: '工作', hue: 'accent' },
               { id: 'c2', label: '预订下周北京差旅酒店', checked: true, tag: '出行', hue: 'sky' },
-              { id: 'c3', label: '整理 11 月读书笔记', checked: false, tag: '学习', hue: 'mint' },
-              { id: 'c4', label: '晚间 5 公里轻松跑', checked: false, tag: '运动', hue: 'peach' },
-              { id: 'c5', label: '给爸妈寄体检报告', checked: false, tag: '生活', hue: 'rose' },
+              { id: 'c3', label: '整理 11 月读书笔记', checked: false, tag: '学习', hue: 'lilac' },
+              { id: 'c4', label: '晚间 5 公里轻松跑', checked: false, tag: '运动', hue: 'sky' },
+              { id: 'c5', label: '给爸妈寄体检报告', checked: false, tag: '生活', hue: 'accent' },
             ]}
           />
 
           <HabitTrackerCard
-            tone="mint"
+            tone="white"
             title="本周打卡"
             habits={[
-              { name: '晨间阅读 30 分钟', hue: 'mint', days: [true, true, true, true, true, false, false] },
-              { name: '午后冥想呼吸', hue: 'aqua', days: [true, false, true, true, true, false, false] },
-              { name: '晚间无手机阅读', hue: 'periwinkle', days: [true, true, false, true, true, false, false] },
-              { name: '核心力量训练', hue: 'peach', days: [true, false, true, false, true, false, false] },
+              { name: '晨间阅读 30 分钟', hue: 'accent', days: [true, true, true, true, true, false, false] },
+              { name: '午后冥想呼吸', hue: 'accent', days: [true, false, true, true, true, false, false] },
+              { name: '晚间无手机阅读', hue: 'accent', days: [true, true, false, true, true, false, false] },
+              { name: '核心力量训练', hue: 'accent', days: [true, false, true, false, true, false, false] },
             ]}
           />
 
@@ -126,10 +126,10 @@ export function PersonalOsDemoPage() {
             title="相册"
             subtitle="1,248 张"
             items={[
-              { id: 'kyoto', title: '京都秋日', subtitle: '86 张 · 胶片', hue: 'coral' },
+              { id: 'kyoto', title: '京都秋日', subtitle: '86 张 · 胶片', hue: 'accent' },
               { id: 'arch', title: '建筑光影', subtitle: '142 张 · 极简', hue: 'sky' },
-              { id: 'ui', title: '界面灵感', subtitle: '214 张 · 截图', hue: 'periwinkle' },
-              { id: 'coffee', title: '咖啡地图', subtitle: '39 家 · 上海', hue: 'peach' },
+              { id: 'ui', title: '界面灵感', subtitle: '214 张 · 截图', hue: 'lilac' },
+              { id: 'coffee', title: '咖啡地图', subtitle: '39 家 · 上海', hue: 'accent' },
             ]}
           />
 
@@ -138,7 +138,7 @@ export function PersonalOsDemoPage() {
             name="林一"
             role="设计工程师 · 上海"
             initials="林"
-            avatarHue="periwinkle"
+            avatarHue="accent"
             status="normal"
             statusLabel="专注中"
             stats={[
@@ -149,7 +149,7 @@ export function PersonalOsDemoPage() {
           />
 
           <QuickNoteCard
-            tone="lemon"
+            tone="accent"
             title="便签"
             defaultValue="周末去宜家看书架和台灯，顺路取干洗的大衣。"
           />
@@ -161,7 +161,7 @@ export function PersonalOsDemoPage() {
             week={[true, true, true, true, true, true, false]}
           />
           <MediaPlayerCard
-            tone="lilac-dark"
+            tone="ink"
             title={currentTrack.title}
             artist={currentTrack.artist}
             duration={currentTrack.duration}
@@ -190,7 +190,7 @@ export function PersonalOsDemoPage() {
             target={20000}
             monthlyPlan="每月存入 ¥2,500"
             eta="预计 2 个月"
-            hue="mint"
+            hue="accent"
           />
 
           <ChatPreviewCard
@@ -204,7 +204,7 @@ export function PersonalOsDemoPage() {
           />
 
           <CountdownCard
-            tone="white"
+            tone="accent"
             label="年假滑雪之旅"
             remaining={18}
             unit="天"
@@ -220,13 +220,13 @@ export function PersonalOsDemoPage() {
           />
           <PollCard
             size="w"
-            tone="peach"
+            tone="white"
             question="周六下午去哪儿放松？"
             defaultValue="exhibition"
             options={[
-              { id: 'exhibition', label: '西岸看展 + 喝咖啡', votes: 4, hue: 'periwinkle' },
-              { id: 'cycling', label: '徐汇滨江骑行 15km', votes: 3, hue: 'mint' },
-              { id: 'home', label: '在家煮茶看电影', votes: 2, hue: 'sky' },
+              { id: 'exhibition', label: '西岸看展 + 喝咖啡', votes: 4 },
+              { id: 'cycling', label: '徐汇滨江骑行 15km', votes: 3 },
+              { id: 'home', label: '在家煮茶看电影', votes: 2 },
             ]}
             onValueChange={() => toast({ title: '已记录周末安排投票', status: 'normal' })}
           />

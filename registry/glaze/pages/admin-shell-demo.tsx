@@ -248,16 +248,16 @@ interface RouteMeta {
 }
 
 const WORKSPACES: WorkspaceOption[] = [
-  { id: 'yunfan', name: '云帆科技', plan: '企业版', hue: 'periwinkle', code: 'YF', members: 48 },
+  { id: 'yunfan', name: '云帆科技', plan: '企业版', hue: 'accent', code: 'YF', members: 48 },
   { id: 'staging-lab', name: '研发沙箱', plan: '预发环境', hue: 'aqua', code: 'ST', members: 16 },
-  { id: 'personal-hq', name: '个人实验室', plan: '免费版', hue: 'peach', code: 'PL', members: 3 },
+  { id: 'personal-hq', name: '个人实验室', plan: '免费版', hue: 'lilac', code: 'PL', members: 3 },
 ]
 
 const INITIAL_PROJECTS: ProjectSpace[] = [
-  { id: 'proj-console', name: '控制台改版', hue: 'periwinkle', pinned: true, branch: 'main', updatedAt: '12 分钟前', openIssues: 5 },
+  { id: 'proj-console', name: '控制台改版', hue: 'accent', pinned: true, branch: 'main', updatedAt: '12 分钟前', openIssues: 5 },
   { id: 'proj-pay', name: '支付网关 v3', hue: 'mint', pinned: true, branch: 'release/3.4', updatedAt: '1 小时前', openIssues: 2 },
-  { id: 'proj-growth', name: '增长实验平台', hue: 'peach', pinned: false, branch: 'feat/ab-v2', updatedAt: '昨天', openIssues: 8 },
-  { id: 'proj-mobile', name: '移动端 App', hue: 'rose', pinned: false, branch: 'ios/2.8', updatedAt: '2 天前', openIssues: 4 },
+  { id: 'proj-growth', name: '增长实验平台', hue: 'lilac', pinned: false, branch: 'feat/ab-v2', updatedAt: '昨天', openIssues: 8 },
+  { id: 'proj-mobile', name: '移动端 App', hue: 'aqua', pinned: false, branch: 'ios/2.8', updatedAt: '2 天前', openIssues: 4 },
 ]
 
 const TAG_VIEWS: { id: string; label: string; hue: Hue; count: number }[] = [
@@ -272,10 +272,10 @@ const INITIAL_INBOX: InboxItem[] = [
     title: 'Production 网关 P99 延迟恢复至 18ms',
     sender: '运维机器人',
     senderInitial: '运',
-    senderHue: 'mint',
+    senderHue: 'accent',
     time: '5 分钟前',
     tag: '监控',
-    tagHue: 'mint',
+    tagHue: 'aqua',
     unread: true,
     preview: '华东可用区 A 已自动扩容，142 个 Pod 全部健康。',
   },
@@ -284,7 +284,7 @@ const INITIAL_INBOX: InboxItem[] = [
     title: '周舟 请求评审「结算页改版方案 v2.1」',
     sender: '周舟',
     senderInitial: '周',
-    senderHue: 'lilac',
+    senderHue: 'accent',
     time: '24 分钟前',
     tag: '设计评审',
     tagHue: 'lilac',
@@ -296,10 +296,10 @@ const INITIAL_INBOX: InboxItem[] = [
     title: '星尘科技 完成年度企业版续约 ¥42.0万',
     sender: '财务助手',
     senderInitial: '财',
-    senderHue: 'peach',
+    senderHue: 'accent',
     time: '1 小时前',
     tag: '营收',
-    tagHue: 'peach',
+    tagHue: 'mint',
     unread: true,
     preview: '300 个席位已开通，发票已开具。',
   },
@@ -308,7 +308,7 @@ const INITIAL_INBOX: InboxItem[] = [
     title: 'API 密钥「prod-edge-02」将于 14 天后到期',
     sender: '安全中心',
     senderInitial: '安',
-    senderHue: 'coral',
+    senderHue: 'accent',
     time: '3 小时前',
     tag: '安全',
     tagHue: 'coral',
@@ -320,10 +320,10 @@ const INITIAL_INBOX: InboxItem[] = [
     title: '流水线 #1842 部署成功',
     sender: '林一',
     senderInitial: '林',
-    senderHue: 'sky',
+    senderHue: 'accent',
     time: '昨天',
     tag: '工程',
-    tagHue: 'sky',
+    tagHue: 'accent',
     unread: false,
     preview: '1,284 项测试全部通过，已发布到生产环境。',
   },
@@ -467,7 +467,7 @@ const INITIAL_DELIVERIES: DeliveryRecord[] = [
     groupHue: 'periwinkle',
     owner: '林一',
     ownerAvatar: '林',
-    ownerHue: 'sky',
+    ownerHue: 'accent',
     progress: 94,
     stateKey: 'doing',
     stateLabel: '灰度中',
@@ -485,7 +485,7 @@ const INITIAL_DELIVERIES: DeliveryRecord[] = [
     groupHue: 'aqua',
     owner: '陆远',
     ownerAvatar: '陆',
-    ownerHue: 'mint',
+    ownerHue: 'accent',
     progress: 100,
     stateKey: 'done',
     stateLabel: '已完成',
@@ -503,7 +503,7 @@ const INITIAL_DELIVERIES: DeliveryRecord[] = [
     groupHue: 'coral',
     owner: '陈晨',
     ownerAvatar: '陈',
-    ownerHue: 'peach',
+    ownerHue: 'accent',
     progress: 48,
     stateKey: 'risk',
     stateLabel: '需关注',
@@ -521,7 +521,7 @@ const INITIAL_DELIVERIES: DeliveryRecord[] = [
     groupHue: 'lilac',
     owner: '周舟',
     ownerAvatar: '周',
-    ownerHue: 'rose',
+    ownerHue: 'accent',
     progress: 76,
     stateKey: 'doing',
     stateLabel: '进行中',
@@ -539,7 +539,7 @@ const INITIAL_DELIVERIES: DeliveryRecord[] = [
     groupHue: 'sky',
     owner: '林一',
     ownerAvatar: '林',
-    ownerHue: 'sky',
+    ownerHue: 'accent',
     progress: 100,
     stateKey: 'done',
     stateLabel: '已完成',
@@ -557,7 +557,7 @@ const INITIAL_DELIVERIES: DeliveryRecord[] = [
     groupHue: 'lemon',
     owner: '沈清',
     ownerAvatar: '沈',
-    ownerHue: 'aqua',
+    ownerHue: 'accent',
     progress: 82,
     stateKey: 'doing',
     stateLabel: '进行中',
@@ -575,7 +575,7 @@ const INITIAL_DELIVERIES: DeliveryRecord[] = [
     groupHue: 'rose',
     owner: '吴越',
     ownerAvatar: '吴',
-    ownerHue: 'peach',
+    ownerHue: 'accent',
     progress: 60,
     stateKey: 'risk',
     stateLabel: '需关注',
@@ -593,7 +593,7 @@ const INITIAL_DELIVERIES: DeliveryRecord[] = [
     groupHue: 'aqua',
     owner: '陆远',
     ownerAvatar: '陆',
-    ownerHue: 'mint',
+    ownerHue: 'accent',
     progress: 100,
     stateKey: 'done',
     stateLabel: '已完成',
@@ -769,6 +769,7 @@ export function AdminShellDemoPage({
 
   return (
     <SidebarProvider
+      className="glaze-accent-sky"
       variant={sidebarVariant}
       open={sidebarOpen}
       onOpenChange={setSidebarOpen}
@@ -1018,7 +1019,7 @@ function AdminShellWorkspace({
           meta: { label: '交付事项' },
           cell: ({ row }) => (
             <div className="flex flex-col gap-0.5">
-              <span className="font-bold text-glaze-n900">{row.original.name}</span>
+              <span className="font-medium text-glaze-n900">{row.original.name}</span>
               <span className="font-glaze-mono text-xs text-glaze-n600">
                 {row.original.id} · {row.original.pr}
               </span>
@@ -1029,9 +1030,9 @@ function AdminShellWorkspace({
           header: '分组',
           meta: { label: '分组' },
           cell: ({ row }) => (
-            <HueTag hue={row.original.groupHue} size="sm">
+            <span className="whitespace-nowrap text-sm text-glaze-n700">
               {row.original.group}
-            </HueTag>
+            </span>
           ),
         }),
         deliveryColHelper.accessor('owner', {
@@ -1053,11 +1054,11 @@ function AdminShellWorkspace({
               <div className="flex items-center gap-2.5">
                 <Progress
                   value={val}
-                  hue={val === 100 ? 'mint' : val < 65 ? 'coral' : 'periwinkle'}
+                  hue={val === 100 ? 'mint' : val < 65 ? 'coral' : 'accent'}
                   size="sm"
                   className="flex-1"
                 />
-                <span className="w-9 text-right font-glaze-mono text-xs font-medium text-glaze-n700">
+                <span className="w-9 text-right text-xs font-medium text-glaze-n700">
                   {val}%
                 </span>
               </div>
@@ -1146,7 +1147,7 @@ function AdminShellWorkspace({
               <span
                 className={cn(
                   'text-sm',
-                  row.original.unread ? 'font-bold text-glaze-n900' : 'font-medium text-glaze-n700',
+                  row.original.unread ? 'font-semibold text-glaze-n900' : 'font-medium text-glaze-n700',
                 )}
               >
                 {row.original.title}
@@ -1178,9 +1179,14 @@ function AdminShellWorkspace({
           header: '状态',
           meta: { label: '状态' },
           cell: ({ row }) => (
-            <StatusPill status={row.original.unread ? 'info' : 'normal'}>
+            <span
+              className={cn(
+                'whitespace-nowrap text-xs font-medium',
+                row.original.unread ? 'text-glaze-accent-700' : 'text-glaze-n600',
+              )}
+            >
               {row.original.unread ? '未读' : '已读'}
-            </StatusPill>
+            </span>
           ),
         }),
         inboxColHelper.accessor('time', {
@@ -1201,7 +1207,6 @@ function AdminShellWorkspace({
               <Button
                 size="sm"
                 variant="soft"
-                hue="periwinkle"
                 onClick={(e) => {
                   e.stopPropagation()
                   handleMarkRead(row.original.id)
@@ -1225,7 +1230,7 @@ function AdminShellWorkspace({
           meta: { label: '密钥名称' },
           cell: ({ row }) => (
             <div className="flex flex-col gap-0.5">
-              <span className="font-bold text-glaze-n900">{row.original.name}</span>
+              <span className="font-medium text-glaze-n900">{row.original.name}</span>
               <code className="font-glaze-mono text-xs text-glaze-n600">{row.original.prefix}</code>
             </div>
           ),
@@ -1234,16 +1239,16 @@ function AdminShellWorkspace({
           header: '环境',
           meta: { label: '环境' },
           cell: ({ row }) => (
-            <HueTag hue={row.original.envHue} size="sm">
+            <span className="whitespace-nowrap text-sm text-glaze-n700">
               {row.original.env}
-            </HueTag>
+            </span>
           ),
         }),
         apiKeyColHelper.accessor('scope', {
           header: '权限范围',
           meta: { label: '权限范围' },
           cell: (info) => (
-            <code className="rounded-full bg-glaze-n25 px-2.5 py-0.5 font-glaze-mono text-xs text-glaze-n700">
+            <code className="rounded-thumb bg-glaze-n25 px-2 py-0.5 font-glaze-mono text-xs text-glaze-n700">
               {info.getValue()}
             </code>
           ),
@@ -1252,7 +1257,7 @@ function AdminShellWorkspace({
           header: '近 30 日调用',
           meta: { label: '近 30 日调用', numeric: true },
           cell: (info) => (
-            <span className="font-bold text-glaze-n900">{info.getValue().toLocaleString()}</span>
+            <span className="font-medium text-glaze-n900">{info.getValue().toLocaleString()}</span>
           ),
         }),
         apiKeyColHelper.accessor('statusKey', {
@@ -1266,7 +1271,7 @@ function AdminShellWorkspace({
           header: '到期日期',
           meta: { label: '到期日期', align: 'right' },
           cell: (info) => (
-            <span className="font-glaze-mono text-xs text-glaze-n600">{info.getValue()}</span>
+            <span className="whitespace-nowrap text-xs text-glaze-n600">{info.getValue()}</span>
           ),
         }),
         apiKeyColHelper.display({
@@ -1442,7 +1447,7 @@ function AdminShellWorkspace({
           }}
         >
           {ws.id === workspaceId ? (
-            <Check size={14} weight="bold" className="text-glaze-periwinkle-700" />
+            <Check size={14} weight="bold" className="text-glaze-accent-700" />
           ) : (
             <Buildings size={14} weight="duotone" />
           )}
@@ -1518,10 +1523,10 @@ function AdminShellWorkspace({
   const showWorkspaceGroup = showOverview || showLive || showInbox || showAi || showGlobalSearch
 
   const analyticsChildren = [
-    { id: 'analytics/traffic', label: '实时流量', trailing: <span className="font-glaze-mono text-xs font-medium text-glaze-mint-700">1.4k/s</span> },
+    { id: 'analytics/traffic', label: '实时流量', trailing: <span className="text-xs font-medium text-glaze-n600">1.4k/s</span> },
     { id: 'analytics/funnel', label: '转化漏斗' },
     { id: 'analytics/retention', label: '留存分析' },
-    { id: 'analytics/custom', label: '自定义报表', trailing: <HueTag hue="sky" size="xs">BETA</HueTag> },
+    { id: 'analytics/custom', label: '自定义报表', trailing: <HueTag hue="accent" size="xs">BETA</HueTag> },
   ].filter((c) => matchesFilter('数据中心', c.label, c.id))
 
   const accessChildren = [
@@ -1577,10 +1582,10 @@ function AdminShellWorkspace({
                 type="button"
                 aria-label="切换工作区"
                 className={cn(
-                  'flex w-full cursor-pointer items-center rounded-inner transition-colors duration-150 outline-none',
+                  'flex w-full cursor-pointer items-center rounded-control transition-colors duration-150 outline-none',
                   'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                   isCollapsed
-                    ? 'mx-auto h-11 w-11 justify-center p-0 hover:bg-glaze-n25'
+                    ? 'mx-auto h-10 w-10 justify-center p-0 hover:bg-glaze-n25'
                     : 'gap-2.5 bg-glaze-n25 px-2.5 py-2 hover:bg-glaze-n150 data-popup-open:bg-glaze-n150',
                 )}
               >
@@ -1631,7 +1636,7 @@ function AdminShellWorkspace({
                   <X size={14} weight="bold" />
                 </InputGroupButton>
               ) : (
-                <span className="rounded-full bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n600">
+                <span className="rounded-thumb bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n600">
                   /
                 </span>
               )}
@@ -1648,7 +1653,7 @@ function AdminShellWorkspace({
             <button
               type="button"
               onClick={() => setSidebarFilter('')}
-              className="mt-2 cursor-pointer text-xs font-medium text-glaze-periwinkle-700 hover:underline"
+              className="mt-2 cursor-pointer text-xs font-medium text-glaze-accent-700 hover:underline"
             >
               清空筛选
             </button>
@@ -1719,7 +1724,7 @@ function AdminShellWorkspace({
                     >
                       <Sparkle size={17} weight={activeRoute === 'ai-assistant' ? 'fill' : 'duotone'} />
                       <span>AI 助手</span>
-                      <span className="ml-auto flex shrink-0 items-center gap-1.5"><HueTag hue="lilac" size="xs">NEW</HueTag></span>
+                      <span className="ml-auto flex shrink-0 items-center gap-1.5"><HueTag hue="accent" size="xs">NEW</HueTag></span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -1972,9 +1977,9 @@ function AdminShellWorkspace({
                           <ContextMenuTrigger>
                             <div
                               className={cn(
-                                'relative flex h-9 w-full items-center gap-2 rounded-full pr-1.5 pl-3 text-sm font-medium transition-colors duration-150',
+                                'relative flex h-9 w-full items-center gap-2 rounded-control pr-1.5 pl-3 text-sm font-medium transition-colors duration-150',
                                 isActive
-                                  ? 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900'
+                                  ? 'bg-glaze-accent-50 text-glaze-accent-900'
                                   : 'text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
                               )}
                             >
@@ -1994,7 +1999,7 @@ function AdminShellWorkspace({
                                 <PushPin
                                   size={14}
                                   weight="fill"
-                                  className="shrink-0 text-glaze-periwinkle-500 transition-opacity group-hover/menu-item:hidden"
+                                  className="shrink-0 text-glaze-accent-500 transition-opacity group-hover/menu-item:hidden"
                                 />
                               )}
 
@@ -2099,18 +2104,18 @@ function AdminShellWorkspace({
               <SidebarMenu>
                 {showDnd && !isCollapsed && (
                   <SidebarMenuItem>
-                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-full px-3 text-sm font-medium text-glaze-n700 hover:bg-glaze-n25">
+                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-control px-3 text-sm font-medium text-glaze-n700 hover:bg-glaze-n25">
                       <span className="flex min-w-0 items-center gap-2.5">
                         <BellSlash
                           size={17}
                           weight={dndMode ? 'fill' : 'duotone'}
-                          className={dndMode ? 'text-glaze-periwinkle-700' : 'text-glaze-n600'}
+                          className={dndMode ? 'text-glaze-accent-700' : 'text-glaze-n600'}
                         />
                         <span className="truncate">免打扰</span>
                       </span>
                       <Switch
                         size="sm"
-                        hue="periwinkle"
+                        hue="accent"
                         checked={dndMode}
                         onCheckedChange={(checked) => {
                           setDndMode(checked)
@@ -2138,18 +2143,18 @@ function AdminShellWorkspace({
 
                 {showCompact && !isCollapsed && (
                   <SidebarMenuItem>
-                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-full px-3 text-sm font-medium text-glaze-n700 hover:bg-glaze-n25">
+                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-control px-3 text-sm font-medium text-glaze-n700 hover:bg-glaze-n25">
                       <span className="flex min-w-0 items-center gap-2.5">
                         <SlidersHorizontal
                           size={17}
                           weight={compactDensity ? 'fill' : 'duotone'}
-                          className={compactDensity ? 'text-glaze-aqua-700' : 'text-glaze-n600'}
+                          className={compactDensity ? 'text-glaze-accent-700' : 'text-glaze-n600'}
                         />
                         <span className="truncate">紧凑密度</span>
                       </span>
                       <Switch
                         size="sm"
-                        hue="aqua"
+                        hue="accent"
                         checked={compactDensity}
                         onCheckedChange={(checked) => {
                           setCompactDensity(checked)
@@ -2165,18 +2170,18 @@ function AdminShellWorkspace({
 
                 {showFullWidth && !isCollapsed && (
                   <SidebarMenuItem>
-                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-full px-3 text-sm font-medium text-glaze-n700 hover:bg-glaze-n25">
+                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-control px-3 text-sm font-medium text-glaze-n700 hover:bg-glaze-n25">
                       <span className="flex min-w-0 items-center gap-2.5">
                         <ArrowsOutLineHorizontal
                           size={17}
                           weight={isFullWidth ? 'fill' : 'duotone'}
-                          className={isFullWidth ? 'text-glaze-periwinkle-700' : 'text-glaze-n600'}
+                          className={isFullWidth ? 'text-glaze-accent-700' : 'text-glaze-n600'}
                         />
                         <span className="truncate">全宽布局</span>
                       </span>
                       <Switch
                         size="sm"
-                        hue="periwinkle"
+                        hue="accent"
                         checked={isFullWidth}
                         onCheckedChange={handleSetFullWidth}
                       />
@@ -2202,18 +2207,18 @@ function AdminShellWorkspace({
 
                 {showEdgeSidebar && !isCollapsed && (
                   <SidebarMenuItem>
-                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-full px-3 text-sm font-medium text-glaze-n700 hover:bg-glaze-n25">
+                    <div className="flex h-9.5 items-center justify-between gap-2 rounded-control px-3 text-sm font-medium text-glaze-n700 hover:bg-glaze-n25">
                       <span className="flex min-w-0 items-center gap-2.5">
                         <Layout
                           size={17}
                           weight={isEdgeSidebar ? 'fill' : 'duotone'}
-                          className={isEdgeSidebar ? 'text-glaze-sky-700' : 'text-glaze-n600'}
+                          className={isEdgeSidebar ? 'text-glaze-accent-700' : 'text-glaze-n600'}
                         />
                         <span className="truncate">贴边侧栏</span>
                       </span>
                       <Switch
                         size="sm"
-                        hue="sky"
+                        hue="accent"
                         checked={isEdgeSidebar}
                         onCheckedChange={handleSetEdgeSidebar}
                       />
@@ -2242,7 +2247,7 @@ function AdminShellWorkspace({
                       <Command size={17} weight="duotone" />
                       <span>命令面板</span>
                       <span className="ml-auto flex shrink-0 items-center gap-1.5">
-                        <span className="rounded-full bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n600">
+                        <span className="rounded-thumb bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n600">
                           ⌘K
                         </span>
                       </span>
@@ -2272,7 +2277,7 @@ function AdminShellWorkspace({
                       <LockSimple size={17} weight="duotone" />
                       <span>合规存档</span>
                       <span className="ml-auto flex shrink-0 items-center gap-1.5">
-                        <HueTag hue="lemon" size="sm">
+                        <HueTag hue="accent" size="sm">
                           <Crown size={14} weight="fill" />
                           PRO
                         </HueTag>
@@ -2289,33 +2294,33 @@ function AdminShellWorkspace({
       {/* Bottom Area: Embedded Quota Progress Widget + User Account Menu */}
       <SidebarFooter>
         {!isCollapsed && showQuotaCard && (
-          <div className="mb-1 rounded-inner bg-glaze-periwinkle-50 p-3.5">
+          <div className="mb-1 rounded-inner bg-glaze-accent-50 p-3.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex flex-col">
-                <span className="text-xs font-medium text-glaze-periwinkle-900">API 调用配额</span>
-                <span className="text-xs text-glaze-periwinkle-700">本月已用 760k / 1M</span>
+                <span className="text-xs font-medium text-glaze-accent-900">API 调用配额</span>
+                <span className="text-xs text-glaze-accent-700">本月已用 760k / 1M</span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowQuotaCard(false)}
                 aria-label="关闭配额提示"
-                className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-glaze-periwinkle-700 hover:bg-glaze-periwinkle-100"
+                className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-glaze-accent-700 hover:bg-glaze-accent-100"
               >
                 <X size={14} weight="bold" />
               </button>
             </div>
             <Progress
               value={76}
-              hue="periwinkle"
+              hue="accent"
               size="sm"
-              className="mt-2.5 *:data-[slot=progress-track]:bg-glaze-periwinkle-900/12"
+              className="mt-2.5 *:data-[slot=progress-track]:bg-glaze-accent-900/12"
             />
             <div className="mt-2.5 flex items-center justify-between">
-              <span className="font-glaze-mono text-xs font-medium text-glaze-periwinkle-900">76%</span>
+              <span className="text-xs font-medium text-glaze-accent-900">76%</span>
               <button
                 type="button"
                 onClick={() => navigate('platform/billing/usage')}
-                className="cursor-pointer rounded-full bg-glaze-n0 px-2.5 py-1 text-xs font-medium text-glaze-periwinkle-900 transition-colors hover:bg-glaze-periwinkle-100"
+                className="cursor-pointer rounded-full bg-glaze-n0 px-2.5 py-1 text-xs font-medium text-glaze-accent-900 transition-colors hover:bg-glaze-accent-100"
               >
                 升级配额
               </button>
@@ -2330,15 +2335,15 @@ function AdminShellWorkspace({
                 type="button"
                 aria-label="账号与状态菜单"
                 className={cn(
-                  'flex w-full cursor-pointer items-center rounded-full transition-colors duration-150 outline-none',
+                  'flex w-full cursor-pointer items-center rounded-control transition-colors duration-150 outline-none',
                   'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                   isCollapsed
-                    ? 'mx-auto h-11 w-11 justify-center p-0 hover:bg-glaze-n25'
+                    ? 'mx-auto h-10 w-10 justify-center p-0 hover:bg-glaze-n25'
                     : 'gap-2.5 px-2 py-1.5 hover:bg-glaze-n25 data-popup-open:bg-glaze-n50',
                 )}
               >
                 <span className="relative shrink-0">
-                  <Avatar hue="sky" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+                  <Avatar hue="accent" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
                   <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-glaze-n0 p-0.5">
                     <StatusDot status={PRESENCE_META[presence].status} size="sm" />
                   </span>
@@ -2382,7 +2387,7 @@ function AdminShellWorkspace({
           />
           <Grid>
             <AlertBannerCard
-              tone={unreadCount > 0 ? 'peach' : 'mint'}
+              tone={unreadCount > 0 ? 'accent' : 'mint'}
               title={
                 unreadCount > 0 ? `${unreadCount} 条未读消息` : '消息已全部处理'
               }
@@ -2398,13 +2403,13 @@ function AdminShellWorkspace({
               }}
             />
             <StatusCard
-              tone="mint"
+              tone="white"
               label="告警推送"
               statusText="正常"
               description={dndMode ? '免打扰中' : '飞书 / Webhook'}
             />
             <MetricCard
-              tone="periwinkle"
+              tone="white"
               label="平均响应"
               value="4.2"
               unit="分钟"
@@ -2439,14 +2444,13 @@ function AdminShellWorkspace({
                   renderSubComponent={(row) => (
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <p className="m-0 text-sm text-glaze-n700">
-                        <strong className="text-glaze-n900">消息详情：</strong>
+                        <strong className="font-medium text-glaze-n900">消息详情：</strong>
                         {row.original.preview}
                       </p>
                       {row.original.unread && (
                         <Button
                           size="sm"
                           variant="soft"
-                          hue="periwinkle"
                           onClick={() => handleMarkRead(row.original.id)}
                         >
                           标为已读
@@ -2544,12 +2548,12 @@ function AdminShellWorkspace({
               { period: '周日', primary: 162, secondary: 81 },
             ]}
             series={[
-              { dataKey: 'primary', label: '核心指标', hue: 'periwinkle', unit: 'k' },
-              { dataKey: 'secondary', label: '增购贡献', hue: 'aqua', unit: 'k' },
+              { dataKey: 'primary', label: '核心指标', unit: 'k' },
+              { dataKey: 'secondary', label: '增购贡献', unit: 'k' },
             ]}
           />
           <FunnelCard
-            tone="periwinkle"
+            tone="accent"
             title="转化漏斗"
             steps={[
               { label: '官网自然访问', count: '48,200', pct: 100 },
@@ -2562,13 +2566,14 @@ function AdminShellWorkspace({
             tone="white"
             title="活跃客户排行"
             entries={[
-              { name: '星尘科技', initials: '星', hue: 'periwinkle', score: '98.4', sub: '企业版 · 300 席' },
-              { name: '蔚蓝能源', initials: '蔚', hue: 'sky', score: '94.1', sub: '私有化部署' },
-              { name: '清风医疗', initials: '清', hue: 'mint', score: '91.6', sub: '企业版 · 180 席' },
-              { name: '极光物流', initials: '极', hue: 'peach', score: '87.9', sub: '专业版' },
+              { name: '星尘科技', initials: '星', hue: 'accent', score: '98.4', sub: '企业版 · 300 席' },
+              { name: '蔚蓝能源', initials: '蔚', hue: 'accent', score: '94.1', sub: '私有化部署' },
+              { name: '清风医疗', initials: '清', hue: 'accent', score: '91.6', sub: '企业版 · 180 席' },
+              { name: '极光物流', initials: '极', hue: 'accent', score: '87.9', sub: '专业版' },
             ]}
           />
           <LineTrendCard
+            size="l"
             tone="white"
             title="新增用户 vs 活跃回访"
             xKey="m"
@@ -2581,12 +2586,12 @@ function AdminShellWorkspace({
               { m: '6月', signup: 76, active: 88 },
             ]}
             legends={[
-              { name: '新增注册', current: '760', hue: 'periwinkle' },
-              { name: '活跃回访', current: '88%', hue: 'aqua' },
+              { name: '新增注册', current: '760', hue: 'accent' },
+              { name: '活跃回访', current: '88%', hue: 'accent' },
             ]}
             series={[
-              { dataKey: 'signup', label: '新增注册', hue: 'periwinkle', strokeWidth: 2.5 },
-              { dataKey: 'active', label: '活跃回访', hue: 'aqua', strokeWidth: 2.5, dashed: true },
+              { dataKey: 'signup', label: '新增注册', strokeWidth: 2.5 },
+              { dataKey: 'active', label: '活跃回访', strokeWidth: 2.5, dashed: true },
             ]}
           />
         </Grid>
@@ -2599,13 +2604,8 @@ function AdminShellWorkspace({
       const proj = projects.find((p) => p.id === pid) ?? projects[0]
       return (
         <Grid>
-          <StatusCard
-            tone={proj.hue}
-            label="项目状态"
-            statusText={proj.pinned ? '已置顶' : '正常推进'}
-            description={`默认分支 ${proj.branch} · ${proj.openIssues} 项待办`}
-          />
           <CodeDeployCard
+            size="f"
             tone="white"
             repo={proj.id}
             branch={proj.branch}
@@ -2614,25 +2614,13 @@ function AdminShellWorkspace({
             status="normal"
             statusLabel="预览就绪"
           />
-          <MembersCard
-            tone="white"
-            label="项目成员"
-            countLabel="6 人"
-            members={[
-              { label: '林', hue: 'sky' },
-              { label: '周', hue: 'lilac' },
-              { label: '陈', hue: 'peach' },
-              { label: '陆', hue: 'mint' },
-            ]}
-            description="2 人在线"
-          />
           <KanbanMiniCard
             tone="white"
             title={`${proj.name} · 看板`}
             columns={[
               {
                 name: '进行中',
-                hue: proj.hue,
+                hue: 'accent',
                 cards: [
                   { title: '订单导出按渠道筛选', tag: '需求', owner: '林一' },
                   { title: '结算页优惠券叠加规则', tag: '设计', owner: '周舟' },
@@ -2653,9 +2641,27 @@ function AdminShellWorkspace({
             title="发版检查"
             items={[
               { id: 'pc1', label: '回归测试全部通过', checked: true, tag: 'CI', hue: 'mint' },
-              { id: 'pc2', label: '更新日志已同步客服', checked: true, tag: '文档', hue: 'sky' },
-              { id: 'pc3', label: '灰度 10% 观察 24 小时', checked: false, tag: '发布', hue: 'periwinkle' },
+              { id: 'pc2', label: '更新日志已同步客服', checked: true, tag: '文档', hue: 'accent' },
+              { id: 'pc3', label: '灰度 10% 观察 24 小时', checked: false, tag: '发布', hue: 'accent' },
             ]}
+          />
+          <StatusCard
+            tone="accent"
+            label="项目状态"
+            statusText={proj.pinned ? '已置顶' : '正常推进'}
+            description={`默认分支 ${proj.branch} · ${proj.openIssues} 项待办`}
+          />
+          <MembersCard
+            tone="white"
+            label="项目成员"
+            countLabel="6 人"
+            members={[
+              { label: '林', hue: 'accent' },
+              { label: '周', hue: 'accent' },
+              { label: '陈', hue: 'accent' },
+              { label: '陆', hue: 'accent' },
+            ]}
+            description="2 人在线"
           />
         </Grid>
       )
@@ -2693,10 +2699,10 @@ function AdminShellWorkspace({
                 renderSubComponent={(row) => (
                   <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
                     <p className="m-0 text-glaze-n700">
-                      <strong className="text-glaze-n900">交付说明：</strong>
+                      <strong className="font-medium text-glaze-n900">交付说明：</strong>
                       {row.original.summary}
                     </p>
-                    <span className="font-glaze-mono text-xs text-glaze-n600">
+                    <span className="text-xs text-glaze-n600">
                       目标日：{row.original.targetDate}
                     </span>
                   </div>
@@ -2735,20 +2741,22 @@ function AdminShellWorkspace({
             <RolesPermissionsBlock />
             <Grid>
               <StatusCard
-                tone="mint"
+                size="w"
+                tone="white"
                 label="安全策略"
                 statusText="合规"
                 description="已启用 MFA 和审计归档"
               />
               <MembersCard
+                size="w"
                 tone="white"
                 label="成员"
                 countLabel={`${activeWorkspace.members} 人`}
                 members={[
-                  { label: '林', hue: 'sky' },
-                  { label: '陆', hue: 'mint' },
-                  { label: '周', hue: 'lilac' },
-                  { label: '沈', hue: 'aqua' },
+                  { label: '林', hue: 'accent' },
+                  { label: '陆', hue: 'accent' },
+                  { label: '周', hue: 'accent' },
+                  { label: '沈', hue: 'accent' },
                 ]}
                 description="4 位管理员"
               />
@@ -2756,10 +2764,10 @@ function AdminShellWorkspace({
                 tone="white"
                 title="席位分配"
                 teams={[
-                  { name: '研发工程', share: 42, hue: 'periwinkle', members: ['林', '陈'], quota: '20 席位' },
+                  { name: '研发工程', share: 42, hue: 'accent', members: ['林', '陈'], quota: '20 席位' },
                   { name: '产品设计', share: 24, hue: 'lilac', members: ['周'], quota: '12 席位' },
                   { name: '云运维 SRE', share: 20, hue: 'aqua', members: ['陆', '沈'], quota: '10 席位' },
-                  { name: '增长运营', share: 14, hue: 'peach', members: ['吴'], quota: '6 席位' },
+                  { name: '增长运营', share: 14, hue: 'mint', members: ['吴'], quota: '6 席位' },
                 ]}
               />
             </Grid>
@@ -2852,16 +2860,16 @@ function AdminShellWorkspace({
                     renderSubComponent={(row) => (
                       <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
                         <div>
-                          <span className="text-glaze-n500">创建人：</span>
-                          <strong className="text-glaze-n900">{row.original.owner}</strong>
+                          <span className="text-glaze-n600">创建人：</span>
+                          <strong className="font-medium text-glaze-n900">{row.original.owner}</strong>
                         </div>
                         <div>
-                          <span className="text-glaze-n500">最近调用：</span>
-                          <strong className="text-glaze-n900">{row.original.lastUsed}</strong>
+                          <span className="text-glaze-n600">最近调用：</span>
+                          <strong className="font-medium text-glaze-n900">{row.original.lastUsed}</strong>
                         </div>
                         <div>
-                          <span className="text-glaze-n500">IP 白名单：</span>
-                          <code className="font-glaze-mono text-glaze-sky-900">{row.original.ipAllowlist}</code>
+                          <span className="text-glaze-n600">IP 白名单：</span>
+                          <code className="font-glaze-mono text-glaze-n900">{row.original.ipAllowlist}</code>
                         </div>
                       </div>
                     )}
@@ -2927,7 +2935,7 @@ function AdminShellWorkspace({
         />
 
         <StatusCard
-          tone="mint"
+          tone="white"
           label="服务集群"
           statusText="运行正常"
           description="142 / 142 Pods 在线 · P99 18ms"
@@ -2935,20 +2943,19 @@ function AdminShellWorkspace({
         />
 
         <MetricCard
-          tone="peach"
+          tone="accent"
           label="边缘网关请求"
           value={rangeData.requests}
           unit="M"
           onClick={() => navigate('analytics/traffic')}
         />
 
-        <AreaTrendCard
-          tone="white"
-          title="请求量趋势"
-          summary={rangeData.trendSummary}
-          points={rangeData.trendPoints}
-          axisLabels={rangeData.axisLabels}
-          hue="periwinkle"
+        <AlertBannerCard
+          tone="accent"
+          title="10 月账单已出"
+          description="应付 ¥86,400 · 11 月 30 日前付款"
+          actionLabel="查看账单"
+          onAction={() => navigate('platform/billing/invoices')}
         />
 
         <InteractiveAnalyticsCard
@@ -2970,8 +2977,8 @@ function AdminShellWorkspace({
             { month: '12月', newArr: 168, expansion: 84 },
           ]}
           series={[
-            { dataKey: 'newArr', label: '新签营收', hue: 'periwinkle', unit: '万' },
-            { dataKey: 'expansion', label: '客户增购', hue: 'aqua', unit: '万' },
+            { dataKey: 'newArr', label: '新签营收', unit: '万' },
+            { dataKey: 'expansion', label: '客户增购', unit: '万' },
           ]}
         />
 
@@ -2979,11 +2986,11 @@ function AdminShellWorkspace({
           tone="white"
           title="今日待办"
           items={[
-            { id: 'g1', label: '确认星尘科技续约合同', checked: true, tag: '客户', hue: 'periwinkle' },
-            { id: 'g2', label: '评审结算页改版方案', checked: true, tag: '评审', hue: 'sky' },
-            { id: 'g3', label: '轮换 prod-edge-02 密钥', checked: false, tag: '安全', hue: 'rose' },
+            { id: 'g1', label: '确认星尘科技续约合同', checked: true, tag: '客户', hue: 'accent' },
+            { id: 'g2', label: '评审结算页改版方案', checked: true, tag: '评审', hue: 'lilac' },
+            { id: 'g3', label: '轮换 prod-edge-02 密钥', checked: false, tag: '安全', hue: 'coral' },
             { id: 'g4', label: '排查账单对账队列拥塞', checked: false, tag: '计费', hue: 'aqua' },
-            { id: 'g5', label: '更新 Q4 发版说明', checked: false, tag: '文档', hue: 'peach' },
+            { id: 'g5', label: '更新 Q4 发版说明', checked: false, tag: '文档', hue: 'accent' },
           ]}
         />
 
@@ -2998,12 +3005,13 @@ function AdminShellWorkspace({
           ]}
         />
 
-        <AlertBannerCard
-          tone="lilac"
-          title="10 月账单已出"
-          description="应付 ¥86,400 · 11 月 30 日前付款"
-          actionLabel="查看账单"
-          onAction={() => navigate('platform/billing/invoices')}
+        <AreaTrendCard
+          size="l"
+          tone="white"
+          title="请求量趋势"
+          summary={rangeData.trendSummary}
+          points={rangeData.trendPoints}
+          axisLabels={rangeData.axisLabels}
         />
 
         <Tile size="f" className="justify-start gap-4 sm:px-7">
@@ -3053,20 +3061,19 @@ function AdminShellWorkspace({
               renderSubComponent={(row) => (
                 <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="font-bold text-glaze-n900">
+                    <span className="font-medium text-glaze-n900">
                       备注 · {row.original.pr}
                     </span>
-                    <p className="m-0 leading-relaxed text-glaze-n700">{row.original.summary}</p>
+                    <p className="m-0 text-glaze-n700">{row.original.summary}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <HueTag hue={row.original.groupHue} size="sm">
+                    <span className="whitespace-nowrap text-xs text-glaze-n600">
                       目标日 {row.original.targetDate}
-                    </HueTag>
+                    </span>
                     {row.original.stateKey !== 'done' && (
                       <Button
                         size="sm"
                         variant="soft"
-                        hue="mint"
                         onClick={() => handleMarkDeliveriesDone([row.original.id])}
                       >
                         标为完成
@@ -3169,13 +3176,13 @@ function AdminShellWorkspace({
                   )}
                   <BreadcrumbSeparator className="hidden md:inline-flex" />
                   <BreadcrumbItem>
-                    <BreadcrumbPage className="text-glaze-sky-900">{currentMeta.title}</BreadcrumbPage>
+                    <BreadcrumbPage className="text-glaze-n900">{currentMeta.title}</BreadcrumbPage>
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
 
               {dndMode && (
-                <HueTag hue="periwinkle" size="sm" className="hidden sm:inline-flex">
+                <HueTag hue="accent" size="sm" className="hidden sm:inline-flex">
                   <BellSlash size={14} weight="fill" />
                   免打扰
                 </HueTag>
@@ -3188,7 +3195,7 @@ function AdminShellWorkspace({
               <button
                 type="button"
                 onClick={() => setCmdOpen(true)}
-                className="inline-flex h-9.5 cursor-pointer items-center gap-2 rounded-full bg-glaze-n25 px-3.5 text-sm text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-control bg-glaze-n25 px-3.5 text-sm text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
               >
                 <MagnifyingGlass size={16} weight="bold" className="text-glaze-n500" />
                 <span className="hidden md:inline">搜索页面或命令…</span>
@@ -3255,7 +3262,7 @@ function AdminShellWorkspace({
                     <button
                       type="button"
                       aria-label="通知"
-                      className="relative inline-flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 data-popup-open:bg-glaze-n150"
+                      className="relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 data-popup-open:bg-glaze-n150"
                     >
                       {dndMode ? <BellSlash size={17} weight="duotone" /> : <Bell size={17} weight="duotone" />}
                       {unreadCount > 0 && !dndMode && (
@@ -3286,7 +3293,7 @@ function AdminShellWorkspace({
                         }}
                         className={cn(
                           'flex cursor-pointer flex-col gap-0.5 rounded-control p-2.5 text-left transition-colors hover:bg-glaze-n25',
-                          item.unread && 'bg-glaze-periwinkle-50/60',
+                          item.unread && 'bg-glaze-accent-50/60',
                         )}
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -3304,7 +3311,7 @@ function AdminShellWorkspace({
                       <button
                         type="button"
                         onClick={() => navigate('inbox')}
-                        className="cursor-pointer text-xs font-medium text-glaze-periwinkle-700 hover:underline"
+                        className="cursor-pointer text-xs font-medium text-glaze-accent-700 hover:underline"
                       >
                         查看全部
                       </button>
@@ -3331,7 +3338,7 @@ function AdminShellWorkspace({
                       aria-label="用户菜单"
                       className="relative inline-flex cursor-pointer items-center rounded-full p-0.5 transition-opacity hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                     >
-                      <Avatar hue="sky" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+                      <Avatar hue="accent" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
                       <span className="absolute right-0 bottom-0 rounded-full bg-glaze-n0 p-0.5">
                         <StatusDot status={PRESENCE_META[presence].status} className="size-1.5" />
                       </span>
@@ -3360,11 +3367,11 @@ function AdminShellWorkspace({
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusPill status={dndMode ? 'warning' : 'normal'}>{dndMode ? '免打扰中' : '系统正常'}</StatusPill>
                 </div>
-                <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+                <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-n900 sm:text-4xl">
                   {currentMeta.title}
                 </h1>
                 {currentMeta.description && (
-                  <p className="m-0 text-base text-glaze-n700">{currentMeta.description}</p>
+                  <p className="m-0 text-sm text-glaze-n600">{currentMeta.description}</p>
                 )}
               </div>
 
@@ -3384,7 +3391,7 @@ function AdminShellWorkspace({
                 </div>
                 <Button
                   variant={isFullWidth ? 'soft' : 'secondary'}
-                  hue={isFullWidth ? 'periwinkle' : undefined}
+                  hue={isFullWidth ? 'accent' : undefined}
                   size="sm"
                   aria-pressed={isFullWidth}
                   onClick={() => handleSetFullWidth(!isFullWidth)}

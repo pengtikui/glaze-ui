@@ -47,10 +47,10 @@ const INITIAL_TASKS: DataTableRow[] = [
     id: 't1',
     name: '订单详情页设计定稿',
     group: '设计',
-    groupHue: 'lilac',
+    groupHue: 'accent',
     owner: '周舟',
     ownerAvatar: '周',
-    ownerHue: 'aqua',
+    ownerHue: 'accent',
     progress: 100,
     stateKey: 'done',
     stateLabel: '已完成',
@@ -64,7 +64,7 @@ const INITIAL_TASKS: DataTableRow[] = [
     groupHue: 'sky',
     owner: '林一',
     ownerAvatar: '林',
-    ownerHue: 'rose',
+    ownerHue: 'accent',
     progress: 92,
     stateKey: 'doing',
     stateLabel: '进行中',
@@ -78,7 +78,7 @@ const INITIAL_TASKS: DataTableRow[] = [
     groupHue: 'sky',
     owner: '陈晨',
     ownerAvatar: '陈',
-    ownerHue: 'lemon',
+    ownerHue: 'accent',
     progress: 45,
     stateKey: 'risk',
     stateLabel: '有风险',
@@ -89,10 +89,10 @@ const INITIAL_TASKS: DataTableRow[] = [
     id: 't4',
     name: '商家帮助文档更新',
     group: '文档',
-    groupHue: 'mint',
+    groupHue: 'aqua',
     owner: '吴越',
     ownerAvatar: '吴',
-    ownerHue: 'peach',
+    ownerHue: 'accent',
     progress: 80,
     stateKey: 'doing',
     stateLabel: '进行中',
@@ -103,10 +103,10 @@ const INITIAL_TASKS: DataTableRow[] = [
     id: 't5',
     name: '订单中心 2.0 发布',
     group: '发布',
-    groupHue: 'coral',
+    groupHue: 'peach',
     owner: '周舟',
     ownerAvatar: '周',
-    ownerHue: 'aqua',
+    ownerHue: 'accent',
     progress: 20,
     stateKey: 'todo',
     stateLabel: '筹备中',
@@ -145,10 +145,10 @@ export function WorkspaceDemoPage() {
     e.preventDefault()
     if (!taskName.trim()) return
     const groupHueMap: Record<typeof taskGroup, Hue> = {
-      设计: 'lilac',
+      设计: 'accent',
       工程: 'sky',
-      文档: 'mint',
-      发布: 'coral',
+      文档: 'aqua',
+      发布: 'peach',
     }
     const statusMap: Record<typeof taskState, { label: string; status: Status }> = {
       doing: { label: '进行中', status: 'info' },
@@ -162,7 +162,7 @@ export function WorkspaceDemoPage() {
       groupHue: groupHueMap[taskGroup],
       owner: '林一',
       ownerAvatar: '林',
-      ownerHue: 'rose',
+      ownerHue: 'accent',
       progress: taskState === 'done' ? 100 : taskProgress,
       stateKey: taskState,
       stateLabel: statusMap[taskState].label,
@@ -176,10 +176,10 @@ export function WorkspaceDemoPage() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="glaze-accent-lilac flex flex-col gap-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+          <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
             订单中心 2.0 迭代
           </h1>
           <p className="m-0 text-base text-glaze-n700">
@@ -275,7 +275,7 @@ export function WorkspaceDemoPage() {
                     ].map((option) => (
                       <label
                         key={option.value}
-                        className="inline-flex w-full cursor-pointer items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-sm font-medium text-glaze-n900 select-none transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-glaze-n150 has-data-checked:bg-glaze-periwinkle-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-periwinkle-500 has-data-checked:ring-inset"
+                        className="inline-flex w-full cursor-pointer items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-sm font-medium text-glaze-n900 select-none transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-glaze-n150 has-data-checked:bg-glaze-accent-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-accent-500 has-data-checked:ring-inset"
                       >
                         <Radio value={option.value} />
                         {option.label}
@@ -285,7 +285,7 @@ export function WorkspaceDemoPage() {
                   <Slider
                     value={taskProgress}
                     onValueChange={(v) => setTaskProgress(typeof v === 'number' ? v : v[0])}
-                    hue="periwinkle"
+                    hue="accent"
                   >
                     <div className="flex items-center justify-between">
                       <SliderLabel>完成度</SliderLabel>
@@ -309,7 +309,7 @@ export function WorkspaceDemoPage() {
       {view === 'overview' && (
         <Grid>
           <HeroMetricCard
-            tone="sky-dark"
+            tone="lilac-dark"
             label="迭代完成率"
             value="78.4%"
             delta="今日 +6.2%"
@@ -320,21 +320,21 @@ export function WorkspaceDemoPage() {
             ]}
           />
           <RingCard
-            tone="mint"
+            tone="accent"
             label="测试用例"
             numerator={48}
             denominator={48}
             description="全部通过"
           />
           <MembersCard
-            tone="periwinkle"
+            tone="accent"
             label="成员"
             countLabel="8 人"
             members={[
-              { label: '周', hue: 'aqua' },
-              { label: '林', hue: 'rose' },
-              { label: '陈', hue: 'lemon' },
-              { label: '吴', hue: 'peach' },
+              { label: '周', hue: 'accent' },
+              { label: '林', hue: 'accent' },
+              { label: '陈', hue: 'accent' },
+              { label: '吴', hue: 'accent' },
             ]}
             description="今日 6 人提交"
           />
@@ -404,7 +404,7 @@ export function WorkspaceDemoPage() {
             tone="white"
             title="订单中心 2.0 华东灰度发布"
             category="发布审批"
-            requester={{ name: '林一', role: '前端负责', initials: '林', hue: 'periwinkle' }}
+            requester={{ name: '林一', role: '前端负责', initials: '林', hue: 'accent' }}
             summary="先放量 10% 商家流量，核心指标平稳 2 小时后推进全量。"
             amountOrMeta="灰度 10%"
             submittedAt="15 分钟前"
@@ -417,19 +417,19 @@ export function WorkspaceDemoPage() {
           />
           <PollCard
             size="w"
-            tone="peach"
+            tone="white"
             question="2.0 发版复盘会定在什么时间？"
             defaultValue="thu-pm"
             options={[
-              { id: 'thu-pm', label: '周四 16:00', votes: 5, hue: 'periwinkle' },
-              { id: 'fri-am', label: '周五 10:30', votes: 2, hue: 'mint' },
-              { id: 'fri-pm', label: '周五 15:00', votes: 1, hue: 'sky' },
+              { id: 'thu-pm', label: '周四 16:00', votes: 5 },
+              { id: 'fri-am', label: '周五 10:30', votes: 2 },
+              { id: 'fri-pm', label: '周五 15:00', votes: 1 },
             ]}
             onValueChange={() => toast({ title: '已记录投票', status: 'normal' })}
           />
 
           <CalendarCard
-            tone="lilac"
+            tone="white"
             defaultYear={2026}
             defaultMonth={11}
             todayDay={27}
@@ -451,11 +451,11 @@ export function WorkspaceDemoPage() {
             tone="white"
             title="发版检查"
             items={[
-              { id: 'c1', label: '类型检查与单元测试', checked: true, tag: 'CI', hue: 'mint' },
-              { id: 'c2', label: '键盘操作回归', checked: true, tag: '无障碍', hue: 'sky' },
-              { id: 'c3', label: '暗色模式对比度复核', checked: true, tag: '视觉', hue: 'lilac' },
-              { id: 'c4', label: '订单列表滚动压测', checked: false, tag: '性能', hue: 'coral' },
-              { id: 'c5', label: '更新变更日志', checked: false, tag: '文档', hue: 'peach' },
+              { id: 'c1', label: '类型检查与单元测试', checked: true, tag: 'CI' },
+              { id: 'c2', label: '键盘操作回归', checked: true, tag: '无障碍' },
+              { id: 'c3', label: '暗色模式对比度复核', checked: true, tag: '视觉' },
+              { id: 'c4', label: '订单列表滚动压测', checked: false, tag: '性能' },
+              { id: 'c5', label: '更新变更日志', checked: false, tag: '文档' },
             ]}
           />
 
@@ -476,9 +476,9 @@ export function WorkspaceDemoPage() {
             title="排期"
             weeks={['W1', 'W2', 'W3', 'W4', 'W5']}
             lanes={[
-              { name: '订单详情页设计', owner: '周舟', startPct: 0, widthPct: 35, hue: 'lilac' },
+              { name: '订单详情页设计', owner: '周舟', startPct: 0, widthPct: 35, hue: 'accent' },
               { name: '退款流程重构', owner: '林一', startPct: 20, widthPct: 45, hue: 'sky' },
-              { name: '帮助文档与回归测试', owner: '林一 · 吴越', startPct: 50, widthPct: 38, hue: 'mint' },
+              { name: '帮助文档与回归测试', owner: '林一 · 吴越', startPct: 50, widthPct: 38, hue: 'aqua' },
               { name: '验收与发版', owner: '全员', startPct: 80, widthPct: 20, hue: 'peach' },
             ]}
           />

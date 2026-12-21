@@ -99,7 +99,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     description: '连接代码仓库后自动构建与灰度切流，每次提交都有独立预览链接。',
     metric: '平均 42 秒',
     icon: RocketIcon,
-    hue: 'sky',
+    hue: 'accent',
     tone: 'white',
   },
   {
@@ -108,7 +108,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     description: '统一色彩变量与排版层级，业务页面从原型到交付保持一致观感。',
     metric: '120+ 模块',
     icon: LayersIcon,
-    hue: 'lilac',
+    hue: 'accent',
     tone: 'white',
   },
   {
@@ -117,8 +117,8 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     description: '角色策略、操作日志与敏感操作二次确认默认齐备，合规省心。',
     metric: 'SOC2 就绪',
     icon: ShieldCheckIcon,
-    hue: 'mint',
-    tone: 'mint',
+    hue: 'accent',
+    tone: 'white',
   },
   {
     id: 'global',
@@ -126,7 +126,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     description: '静态资源与边缘函数自动分发至最近节点，跨区访问同样流畅。',
     metric: '< 35ms TTFB',
     icon: GlobeIcon,
-    hue: 'aqua',
+    hue: 'accent',
     tone: 'white',
   },
 ]
@@ -144,7 +144,7 @@ const DEFAULT_TESTIMONIALS: ShowcaseTestimonial[] = [
     author: '沈嘉宁',
     role: '产品设计负责人 · 澄明数据',
     initials: '沈',
-    hue: 'periwinkle',
+    hue: 'accent',
   },
   {
     id: 't-2',
@@ -152,7 +152,7 @@ const DEFAULT_TESTIMONIALS: ShowcaseTestimonial[] = [
     author: '顾行舟',
     role: '前端架构师 · 轻帆科技',
     initials: '顾',
-    hue: 'sky',
+    hue: 'accent',
   },
   {
     id: 't-3',
@@ -160,7 +160,7 @@ const DEFAULT_TESTIMONIALS: ShowcaseTestimonial[] = [
     author: '梁知遥',
     role: '研发总监 · 禾木零售',
     initials: '梁',
-    hue: 'peach',
+    hue: 'accent',
   },
 ]
 
@@ -219,7 +219,7 @@ export function SocialLandingShowcaseBlock({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             {title && (
-              <h2 className="m-0 font-glaze-display text-xl font-bold tracking-tight text-glaze-n900">
+              <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
                 {title}
               </h2>
             )}
@@ -253,7 +253,7 @@ export function SocialLandingShowcaseBlock({
                 </span>
               </div>
 
-              <h3 className="m-0 font-glaze-display text-3xl leading-[1.15] font-bold tracking-tight sm:text-4xl">
+              <h3 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight sm:text-4xl">
                 {heroHeadline}
               </h3>
 
@@ -294,7 +294,7 @@ export function SocialLandingShowcaseBlock({
                     backgroundColor: alpha(heroTheme.ink, heroTheme.dark ? 10 : 6),
                   }}
                 >
-                  <div className="font-glaze-display text-2xl leading-7 font-bold tracking-tight tabular-nums">
+                  <div className="font-glaze-display text-2xl leading-7 font-semibold tracking-tight tabular-nums">
                     {m.value}
                   </div>
                   <div className="mt-1 text-xs" style={{ color: heroTheme.soft }}>
@@ -324,18 +324,18 @@ export function SocialLandingShowcaseBlock({
               }}
               className={cn(
                 'justify-between gap-4',
-                active && 'ring-2 ring-inset ring-glaze-periwinkle-500',
+                active && 'ring-2 ring-inset ring-glaze-accent-500',
               )}
             >
               <div className="flex items-start justify-between gap-2">
                 <FeatureIcon icon={feature.icon} hue={feature.hue} size="md" surface="tinted" />
-                <HueTag hue={feature.hue} size="xs">
+                <HueTag hue={feature.hue} tone="neutral" size="xs">
                   {feature.metric}
                 </HueTag>
               </div>
 
               <div className="flex flex-col gap-1">
-                <div className="font-glaze-display text-base leading-snug font-semibold">
+                <div className="font-glaze-display text-base font-semibold">
                   {feature.title}
                 </div>
                 <p className="m-0 text-sm leading-relaxed text-(--tile-soft)">
@@ -350,14 +350,14 @@ export function SocialLandingShowcaseBlock({
           label={rating.label}
           score={rating.score}
           reviews={rating.reviews}
-          tone="lemon"
+          tone="accent"
           size="s"
         />
 
         {testimonials.slice(0, 3).map((item) => (
           <Tile key={item.id} tone="white" size="s" className="justify-between gap-4">
             <div className="flex flex-col gap-2.5">
-              <Quotes size={18} weight="fill" className="text-glaze-periwinkle-300" />
+              <Quotes size={18} weight="fill" className="text-glaze-accent-300" />
               <p className="m-0 text-sm leading-relaxed text-glaze-n900">{item.quote}</p>
             </div>
             <div className="flex items-center gap-2.5">
@@ -365,19 +365,19 @@ export function SocialLandingShowcaseBlock({
                 <AvatarFallback>{item.initials}</AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <div className="truncate text-sm font-semibold text-glaze-n900">{item.author}</div>
+                <div className="truncate text-sm font-medium text-glaze-n900">{item.author}</div>
                 <div className="truncate text-xs text-glaze-n600">{item.role}</div>
               </div>
             </div>
           </Tile>
         ))}
 
-        <Tile tone="periwinkle" size="f" className="p-6 sm:p-7">
+        <Tile tone="accent" size="f" className="p-6 sm:p-7">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
-                <CheckCircle size={18} weight="fill" className="text-glaze-periwinkle-700" />
-                <span className="font-glaze-display text-xl font-bold tracking-tight">
+                <CheckCircle size={18} weight="fill" className="text-glaze-accent-700" />
+                <span className="font-glaze-display text-xl font-semibold tracking-tight">
                   {ctaHeadline}
                 </span>
               </div>

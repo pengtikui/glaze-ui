@@ -99,16 +99,6 @@ export interface TreemapChartProps extends Omit<React.ComponentProps<'div'>, 'ch
   animate?: boolean
 }
 
-const TREEMAP_HUES: readonly Hue[] = [
-  'periwinkle',
-  'sky',
-  'aqua',
-  'mint',
-  'peach',
-  'lilac',
-  'rose',
-  'lemon',
-]
 
 interface ResolvedNodeStyle {
   fill: string
@@ -116,6 +106,43 @@ interface ResolvedNodeStyle {
   valueColor: string
   dotColor: string
 }
+
+/**
+ * Default cell colours: shades of the accent from deep to light, then a neutral,
+ * so a treemap without explicit `hue` / `color` reads as one family.
+ */
+const DEFAULT_CELL_STYLES: readonly ResolvedNodeStyle[] = [
+  {
+    fill: HUE_PALETTES.accent[700],
+    titleColor: 'var(--glaze-on-inverse)',
+    valueColor: 'var(--glaze-on-inverse)',
+    dotColor: HUE_PALETTES.accent[700],
+  },
+  {
+    fill: HUE_PALETTES.accent[500],
+    titleColor: 'var(--glaze-on-accent)',
+    valueColor: 'var(--glaze-on-accent)',
+    dotColor: HUE_PALETTES.accent[500],
+  },
+  {
+    fill: HUE_PALETTES.accent[300],
+    titleColor: HUE_PALETTES.accent[900],
+    valueColor: HUE_PALETTES.accent[900],
+    dotColor: HUE_PALETTES.accent[300],
+  },
+  {
+    fill: HUE_PALETTES.accent[100],
+    titleColor: HUE_PALETTES.accent[900],
+    valueColor: HUE_PALETTES.accent[700],
+    dotColor: HUE_PALETTES.accent[100],
+  },
+  {
+    fill: 'var(--glaze-n100)',
+    titleColor: 'var(--glaze-n900)',
+    valueColor: 'var(--glaze-n700)',
+    dotColor: 'var(--glaze-n300)',
+  },
+]
 
 function resolveNodeStyle(node: TreemapNode | undefined, index: number): ResolvedNodeStyle {
   if (node?.color) {
@@ -126,8 +153,8 @@ function resolveNodeStyle(node: TreemapNode | undefined, index: number): Resolve
       dotColor: node.color,
     }
   }
-  const hue = node?.hue ?? TREEMAP_HUES[index % TREEMAP_HUES.length]!
-  const palette = HUE_PALETTES[hue]
+  if (!node?.hue) return DEFAULT_CELL_STYLES[index % DEFAULT_CELL_STYLES.length]!
+  const palette = HUE_PALETTES[node.hue]
   return {
     fill: palette[100],
     titleColor: palette[900],
@@ -195,8 +222,8 @@ function GlazeTreemapCell({
           y={y + pad + 21}
           fill={style.titleColor}
           stroke="none"
-          fontSize={13}
-          fontWeight={700}
+          fontSize={14}
+          fontWeight={600}
           style={{ pointerEvents: 'none' }}
         >
           {clippedLabel}
@@ -209,7 +236,7 @@ function GlazeTreemapCell({
           fill={style.valueColor}
           stroke="none"
           fontSize={12}
-          fontWeight={600}
+          fontWeight={500}
           style={{ pointerEvents: 'none', fontVariantNumeric: 'tabular-nums' }}
         >
           {String(valueFormatter ? valueFormatter(value, name) : value.toLocaleString())}

@@ -101,13 +101,13 @@ const DEFAULT_ON_CALL: IncidentOnCallConfig = {
     name: '周明远',
     role: '主值班 · 支付网关与边缘节点',
     initials: '周',
-    hue: 'periwinkle',
+    hue: 'accent',
     status: 'warning',
   },
   secondary: {
     name: '林思瑶',
     initials: '林',
-    hue: 'mint',
+    hue: 'accent',
   },
   handoffIn: '4 小时后交班',
 }
@@ -347,7 +347,7 @@ export function OpsIncidentCommandBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
               {title}
             </h2>
             <StatusPill status={openCount > 0 ? 'warning' : 'normal'} size="sm">
@@ -395,7 +395,7 @@ export function OpsIncidentCommandBlock({
       </div>
 
       {activeIncident && (
-        <Tile size="f" tone="white" className="gap-3.5">
+        <Tile size="f" tone="white" className="justify-start gap-3.5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
               <Siren size={18} weight="duotone" className="shrink-0 text-glaze-coral-500" />

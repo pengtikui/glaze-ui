@@ -27,11 +27,9 @@ import {
   FormSubmit,
   useForm,
 } from '@/components/ui/form'
-import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
@@ -51,12 +49,12 @@ interface ScheduleEvent {
 }
 
 const INITIAL_EVENTS: ScheduleEvent[] = [
-  { id: 'e1', day: 0, time: '10:00', duration: '45m', title: '10 月版本复盘', calendar: 'design', hue: 'periwinkle', location: '会议室 A · 飞书视频', attendees: ['林', '陈', '许'] },
+  { id: 'e1', day: 0, time: '10:00', duration: '45m', title: '10 月版本复盘', calendar: 'design', hue: 'accent', location: '会议室 A · 飞书视频', attendees: ['林', '陈', '许'] },
   { id: 'e2', day: 0, time: '15:00', duration: '60m', title: '华东客户方案演示', calendar: 'customer', hue: 'mint', location: '线上会议室', attendees: ['周', '林'] },
   { id: 'e3', day: 1, time: '11:00', duration: '30m', title: '列表性能优化同步', calendar: 'eng', hue: 'sky', location: '技术讨论区', attendees: ['陈', '陆'] },
-  { id: 'e4', day: 2, time: '14:00', duration: '90m', title: '新手引导交互评审', calendar: 'design', hue: 'lilac', location: 'Design Lab', attendees: ['林', '许', '陈'] },
-  { id: 'e5', day: 3, time: '10:30', duration: '45m', title: 'Q4 营收分析会', calendar: 'customer', hue: 'peach', location: '大会议室 B', attendees: ['周', '许'] },
-  { id: 'e6', day: 4, time: '16:00', duration: '60m', title: '周五技术分享', calendar: 'eng', hue: 'aqua', location: '大厅剧场', attendees: ['林', '陈', '周', '陆'] },
+  { id: 'e4', day: 2, time: '14:00', duration: '90m', title: '新手引导交互评审', calendar: 'design', hue: 'accent', location: 'Design Lab', attendees: ['林', '许', '陈'] },
+  { id: 'e5', day: 3, time: '10:30', duration: '45m', title: 'Q4 营收分析会', calendar: 'customer', hue: 'mint', location: '大会议室 B', attendees: ['周', '许'] },
+  { id: 'e6', day: 4, time: '16:00', duration: '60m', title: '周五技术分享', calendar: 'eng', hue: 'sky', location: '大厅剧场', attendees: ['林', '陈', '周', '陆'] },
 ]
 
 const WEEK_DAYS = [
@@ -102,7 +100,7 @@ export function CalendarPlannerPage() {
     },
     onSubmit: async ({ value }) => {
       const cal = value.calendar as ScheduleEvent['calendar']
-      const hue: Hue = cal === 'design' ? 'periwinkle' : cal === 'eng' ? 'sky' : 'mint'
+      const hue: Hue = cal === 'design' ? 'accent' : cal === 'eng' ? 'sky' : 'mint'
       const next: ScheduleEvent = {
         id: `e-${Date.now()}`,
         day: Number(value.day),
@@ -144,10 +142,10 @@ export function CalendarPlannerPage() {
   const visibleEvents = events.filter((e) => enabledCals[e.calendar])
 
   return (
-    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
+    <div className="glaze-accent-rose min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+          <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
             团队日程
           </h1>
 
@@ -191,7 +189,7 @@ export function CalendarPlannerPage() {
                   mode="single"
                   surface="embedded"
                   size="sm"
-                  accent="periwinkle"
+                  accent="accent"
                   selected={selectedDate}
                   onSelect={setSelectedDate}
                   defaultMonth={selectedDate}
@@ -199,12 +197,12 @@ export function CalendarPlannerPage() {
               </Tile>
 
               <Tile tone="white" className="min-h-0 justify-start gap-4">
-                <span className="text-base font-semibold text-glaze-sky-900">
+                <span className="text-base font-semibold text-glaze-n900">
                   我的日历
                 </span>
                 <div className="flex flex-col gap-3">
                   {[
-                    { key: 'design', label: '产品与设计评审', hue: 'periwinkle' as Hue },
+                    { key: 'design', label: '产品与设计评审', hue: 'accent' as Hue },
                     { key: 'eng', label: '研发与架构同步', hue: 'sky' as Hue },
                     { key: 'customer', label: '客户演示与商务', hue: 'mint' as Hue },
                   ].map((item) => (
@@ -219,7 +217,7 @@ export function CalendarPlannerPage() {
                         {item.label}
                       </label>
                       <span
-                        className="h-2.5 w-2.5 rounded-full"
+                        className="size-2.5 rounded-full"
                         style={{ backgroundColor: HUE_PALETTES[item.hue][500] }}
                       />
                     </div>
@@ -227,9 +225,9 @@ export function CalendarPlannerPage() {
                 </div>
               </Tile>
 
-              <Tile tone="sky-dark" className="min-h-0 justify-start gap-2">
+              <Tile tone="ink" className="min-h-0 justify-start gap-2">
                 <span className="text-xs text-(--tile-soft)">选中日期</span>
-                <span className="font-glaze-display text-xl font-semibold text-(--tile-ink)">
+                <span className="font-glaze-display text-xl font-semibold tracking-tight text-(--tile-ink)">
                   {selectedDate ? format(selectedDate, 'MM 月 dd 日') : '本周'}
                 </span>
                 <span className="text-sm text-(--tile-soft)">
@@ -241,10 +239,10 @@ export function CalendarPlannerPage() {
             <main className="flex flex-col lg:col-span-8 xl:col-span-9">
               <Tile tone="white" className="h-full flex-1 justify-start gap-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+                  <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
                     2026 年 11 月第 4 周
                   </h2>
-                  <StatusPill status="normal" size="sm">{`${visibleEvents.length} 项日程`}</StatusPill>
+                  <span className="text-xs text-glaze-n600 tabular-nums">{`${visibleEvents.length} 项日程`}</span>
                 </div>
 
                 <div className="grid flex-1 grid-cols-1 gap-3 md:grid-cols-5">
@@ -253,19 +251,19 @@ export function CalendarPlannerPage() {
                     return (
                       <div
                         key={wd.idx}
-                        className="flex min-h-[460px] flex-col gap-3 rounded-inner bg-glaze-n25 p-3"
+                        className="flex min-h-115 flex-col gap-3"
                       >
                         <div className="flex items-baseline justify-between border-b border-glaze-n100 pb-2">
-                          <span className="font-glaze-display text-sm font-semibold text-glaze-sky-900">
+                          <span className="text-sm font-semibold text-glaze-n900">
                             {wd.label}
                           </span>
-                          <span className="font-glaze-mono text-xs font-medium text-glaze-n600">
+                          <span className="text-xs text-glaze-n600 tabular-nums">
                             {wd.date}
                           </span>
                         </div>
 
                         {dayEvents.length === 0 ? (
-                          <div className="flex flex-1 items-center justify-center text-xs text-glaze-n600">
+                          <div className="flex flex-1 items-center justify-center text-sm text-glaze-n600">
                             无日程
                           </div>
                         ) : (
@@ -301,13 +299,13 @@ export function CalendarPlannerPage() {
                                 <div className="flex items-center justify-between pt-1">
                                   <div className="flex -space-x-1.5">
                                     {ev.attendees.map((a) => (
-                                      <Avatar key={a} hue={ev.hue} size="xs"><AvatarFallback>{a}</AvatarFallback></Avatar>
+                                      <Avatar key={a} hue={ev.hue} size="xs" className="bg-glaze-n0"><AvatarFallback>{a}</AvatarFallback></Avatar>
                                     ))}
                                   </div>
-                                  <HueTag hue={ev.hue} size="sm">
+                                  <span className="inline-flex items-center gap-1 text-xs font-medium tabular-nums">
                                     <Users size={14} />
                                     {ev.attendees.length}
-                                  </HueTag>
+                                  </span>
                                 </div>
                               </div>
                             )
@@ -327,7 +325,7 @@ export function CalendarPlannerPage() {
         open={drawerOpen}
         onOpenChange={setDrawerOpen}
       >
-        <DrawerContent>
+        <DrawerContent className="glaze-accent-rose">
           <DrawerHeader>
             <DrawerTitle>新建日程</DrawerTitle>
           </DrawerHeader>

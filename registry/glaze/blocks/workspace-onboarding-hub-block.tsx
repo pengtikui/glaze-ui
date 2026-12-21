@@ -130,9 +130,9 @@ const DEFAULT_STEPS: OnboardingStep[] = [
 const DEFAULT_POLL_QUESTION = '下期新人技术分享会，你最想听哪个主题？'
 
 const DEFAULT_POLL_OPTIONS: PollOption[] = [
-  { id: 'opt-arch', label: '核心交易链路架构拆解', votes: 38, hue: 'periwinkle' },
-  { id: 'opt-observability', label: '线上排障与可观测性实战', votes: 29, hue: 'sky' },
-  { id: 'opt-design', label: '组件规范与研发协作提效', votes: 21, hue: 'mint' },
+  { id: 'opt-arch', label: '核心交易链路架构拆解', votes: 38 },
+  { id: 'opt-observability', label: '线上排障与可观测性实战', votes: 29 },
+  { id: 'opt-design', label: '组件规范与研发协作提效', votes: 21 },
 ]
 
 const DEFAULT_NPS: OnboardingNpsSummary = {
@@ -168,7 +168,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     title: '导师配对',
     subtitle: '产研跨组结对计划',
     badge: '18 位导师',
-    tone: 'sky',
+    tone: 'accent',
     icon: CompassIcon,
   },
   {
@@ -176,7 +176,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     title: '权限申请',
     subtitle: '仓库、看板与云资源',
     badge: '平均 12 分钟审批',
-    tone: 'sky-dark',
+    tone: 'ink',
     icon: ShieldCheckIcon,
   },
 ]
@@ -186,12 +186,12 @@ const DEFAULT_MEMBERS: OnboardingMemberSummary = {
   countLabel: '12 人',
   description: '4 个部门 · 全部已配导师',
   list: [
-    { label: '沈', hue: 'periwinkle' },
-    { label: '顾', hue: 'sky' },
-    { label: '程', hue: 'mint' },
-    { label: '苏', hue: 'peach' },
-    { label: '江', hue: 'rose' },
-    { label: '唐', hue: 'aqua' },
+    { label: '沈', hue: 'accent' },
+    { label: '顾', hue: 'aqua' },
+    { label: '程', hue: 'lilac' },
+    { label: '苏', hue: 'accent' },
+    { label: '江', hue: 'aqua' },
+    { label: '唐', hue: 'lilac' },
   ],
 }
 
@@ -322,7 +322,7 @@ export function WorkspaceOnboardingHubBlock({
 
         <NpsScoreCard
           size="w"
-          tone="mint"
+          tone="accent"
           title={nps.title}
           score={nps.score}
           delta={nps.delta}
@@ -344,7 +344,7 @@ export function WorkspaceOnboardingHubBlock({
 
         <MembersCard
           size="s"
-          tone="lemon"
+          tone="white"
           label={members.label}
           countLabel={members.countLabel}
           description={members.description}

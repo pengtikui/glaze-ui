@@ -90,8 +90,8 @@ const DEFAULT_GROWTH_DATA: Record<GrowthRangeKey, GrowthRangeDataset> = {
     experimentConfidence: '98.2%',
     experimentUplift: '+14.6%',
     experimentVariants: [
-      { id: 'v-a', name: '对照组 · 空白画布', rate: '28.4%', percent: 58, samples: '9.2k 样本', hue: 'sky' },
-      { id: 'v-b', name: '实验组 · 行业模板直达', rate: '32.5%', percent: 84, samples: '9.3k 样本', winner: true, hue: 'mint' },
+      { id: 'v-a', name: '对照组 · 空白画布', rate: '28.4%', percent: 58, samples: '9.2k 样本' },
+      { id: 'v-b', name: '实验组 · 行业模板直达', rate: '32.5%', percent: 84, samples: '9.3k 样本', winner: true },
     ],
     funnelSteps: [
       { label: '官网访问', count: '142.0k', pct: 100 },
@@ -102,11 +102,11 @@ const DEFAULT_GROWTH_DATA: Record<GrowthRangeKey, GrowthRangeDataset> = {
     ],
     geoTotal: '18,420',
     geoRegions: [
-      { code: 'CN-E', name: '华东区', value: '6,820', percent: 37, delta: '+16.2%', hue: 'periwinkle' },
-      { code: 'CN-N', name: '华北区', value: '4,240', percent: 23, delta: '+11.4%', hue: 'sky' },
-      { code: 'CN-S', name: '华南区', value: '3,680', percent: 20, delta: '+14.8%', hue: 'mint' },
-      { code: 'APAC', name: '亚太出海', value: '2,210', percent: 12, delta: '+24.5%', hue: 'aqua' },
-      { code: 'EU', name: '欧洲区', value: '1,470', percent: 8, delta: '+9.1%', hue: 'peach' },
+      { code: 'CN-E', name: '华东区', value: '6,820', percent: 37, delta: '+16.2%', hue: 'accent' },
+      { code: 'CN-N', name: '华北区', value: '4,240', percent: 23, delta: '+11.4%', hue: 'accent' },
+      { code: 'CN-S', name: '华南区', value: '3,680', percent: 20, delta: '+14.8%', hue: 'accent' },
+      { code: 'APAC', name: '亚太出海', value: '2,210', percent: 12, delta: '+24.5%', hue: 'accent' },
+      { code: 'EU', name: '欧洲区', value: '1,470', percent: 8, delta: '+9.1%', hue: 'accent' },
     ],
     cohortHeaders: ['第 0 周', '第 1 周', '第 2 周', '第 3 周', '第 4 周'],
     cohortRows: [
@@ -133,8 +133,8 @@ const DEFAULT_GROWTH_DATA: Record<GrowthRangeKey, GrowthRangeDataset> = {
     experimentConfidence: '99.1%',
     experimentUplift: '+18.4%',
     experimentVariants: [
-      { id: 'v-a', name: '对照组 · 统一 85 折', rate: '5.84%', percent: 62, samples: '24.6k 样本', hue: 'sky' },
-      { id: 'v-b', name: '实验组 · 席位阶梯返现', rate: '6.92%', percent: 88, samples: '24.8k 样本', winner: true, hue: 'mint' },
+      { id: 'v-a', name: '对照组 · 统一 85 折', rate: '5.84%', percent: 62, samples: '24.6k 样本' },
+      { id: 'v-b', name: '实验组 · 席位阶梯返现', rate: '6.92%', percent: 88, samples: '24.8k 样本', winner: true },
     ],
     funnelSteps: [
       { label: '官网访问', count: '418.0k', pct: 100 },
@@ -145,11 +145,11 @@ const DEFAULT_GROWTH_DATA: Record<GrowthRangeKey, GrowthRangeDataset> = {
     ],
     geoTotal: '52,640',
     geoRegions: [
-      { code: 'CN-E', name: '华东区', value: '18,950', percent: 36, delta: '+22.4%', hue: 'periwinkle' },
-      { code: 'CN-N', name: '华北区', value: '12,110', percent: 23, delta: '+17.8%', hue: 'sky' },
-      { code: 'CN-S', name: '华南区', value: '10,530', percent: 20, delta: '+19.5%', hue: 'mint' },
-      { code: 'APAC', name: '亚太出海', value: '6,840', percent: 13, delta: '+34.2%', hue: 'aqua' },
-      { code: 'EU', name: '欧洲区', value: '4,210', percent: 8, delta: '+15.0%', hue: 'peach' },
+      { code: 'CN-E', name: '华东区', value: '18,950', percent: 36, delta: '+22.4%', hue: 'accent' },
+      { code: 'CN-N', name: '华北区', value: '12,110', percent: 23, delta: '+17.8%', hue: 'accent' },
+      { code: 'CN-S', name: '华南区', value: '10,530', percent: 20, delta: '+19.5%', hue: 'accent' },
+      { code: 'APAC', name: '亚太出海', value: '6,840', percent: 13, delta: '+34.2%', hue: 'accent' },
+      { code: 'EU', name: '欧洲区', value: '4,210', percent: 8, delta: '+15.0%', hue: 'accent' },
     ],
     cohortHeaders: ['第 0 月', '第 1 月', '第 2 月', '第 3 月', '第 4 月', '第 5 月'],
     cohortRows: [
@@ -177,8 +177,8 @@ const DEFAULT_GROWTH_DATA: Record<GrowthRangeKey, GrowthRangeDataset> = {
     experimentConfidence: '99.6%',
     experimentUplift: '+22.1%',
     experimentVariants: [
-      { id: 'v-a', name: '对照组 · 邮件通知', rate: '9.10%', percent: 54, samples: '48.2k 样本', hue: 'sky' },
-      { id: 'v-b', name: '实验组 · 应用内一键升级', rate: '11.12%', percent: 91, samples: '48.5k 样本', winner: true, hue: 'mint' },
+      { id: 'v-a', name: '对照组 · 邮件通知', rate: '9.10%', percent: 54, samples: '48.2k 样本' },
+      { id: 'v-b', name: '实验组 · 应用内一键升级', rate: '11.12%', percent: 91, samples: '48.5k 样本', winner: true },
     ],
     funnelSteps: [
       { label: '官网访问', count: '864.0k', pct: 100 },
@@ -189,11 +189,11 @@ const DEFAULT_GROWTH_DATA: Record<GrowthRangeKey, GrowthRangeDataset> = {
     ],
     geoTotal: '108,920',
     geoRegions: [
-      { code: 'CN-E', name: '华东区', value: '38,120', percent: 35, delta: '+34.8%', hue: 'periwinkle' },
-      { code: 'CN-N', name: '华北区', value: '23,960', percent: 22, delta: '+28.2%', hue: 'sky' },
-      { code: 'CN-S', name: '华南区', value: '21,780', percent: 20, delta: '+31.6%', hue: 'mint' },
-      { code: 'APAC', name: '亚太出海', value: '15,250', percent: 14, delta: '+52.0%', hue: 'aqua' },
-      { code: 'EU', name: '欧洲区', value: '9,810', percent: 9, delta: '+26.4%', hue: 'peach' },
+      { code: 'CN-E', name: '华东区', value: '38,120', percent: 35, delta: '+34.8%', hue: 'accent' },
+      { code: 'CN-N', name: '华北区', value: '23,960', percent: 22, delta: '+28.2%', hue: 'accent' },
+      { code: 'CN-S', name: '华南区', value: '21,780', percent: 20, delta: '+31.6%', hue: 'accent' },
+      { code: 'APAC', name: '亚太出海', value: '15,250', percent: 14, delta: '+52.0%', hue: 'accent' },
+      { code: 'EU', name: '欧洲区', value: '9,810', percent: 9, delta: '+26.4%', hue: 'accent' },
     ],
     cohortHeaders: ['M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6'],
     cohortRows: [
@@ -252,7 +252,7 @@ export function AnalyticsGrowthBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
             {title}
           </h2>
           {subtitle && (
@@ -275,7 +275,7 @@ export function AnalyticsGrowthBlock({
       <Grid>
         <SparkMetricCard
           size="s"
-          tone="sky"
+          tone="white"
           label="新增激活"
           value={dataset.activatedValue}
           unit="k"
@@ -285,7 +285,7 @@ export function AnalyticsGrowthBlock({
 
         <SparkMetricCard
           size="s"
-          tone="mint"
+          tone="white"
           label="次月留存"
           value={dataset.retentionValue}
           unit="%"
@@ -308,7 +308,7 @@ export function AnalyticsGrowthBlock({
 
         <FunnelCard
           size="t"
-          tone="periwinkle"
+          tone="accent"
           title={`转化漏斗 · ${RANGE_LABELS[range]}`}
           steps={dataset.funnelSteps}
         />
@@ -346,7 +346,7 @@ export function AnalyticsGrowthBlock({
 
         <SparkMetricCard
           size="s"
-          tone="sky-dark"
+          tone="ink"
           variant="line"
           label="净收入留存"
           value={dataset.nrrValue}
@@ -362,7 +362,6 @@ export function AnalyticsGrowthBlock({
           subtitle={`${RANGE_LABELS[range]} · 按激活批次统计`}
           headers={dataset.cohortHeaders}
           rows={dataset.cohortRows}
-          hue="periwinkle"
         />
       </Grid>
     </section>

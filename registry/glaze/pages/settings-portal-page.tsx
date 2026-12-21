@@ -49,7 +49,7 @@ export function SettingsPortalPage() {
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+          <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
             设置
           </h1>
           <StatusPill status="normal">专业版 · 计费正常</StatusPill>
@@ -67,14 +67,14 @@ export function SettingsPortalPage() {
                     type="button"
                     onClick={() => setSection(item.id)}
                     className={cn(
-                      'flex w-full cursor-pointer items-center gap-3 rounded-inner border-0 px-4 py-3 text-left transition-colors',
+                      'flex h-10 w-full cursor-pointer items-center gap-3 rounded-control border-0 px-3 text-left transition-colors',
                       active
-                        ? 'bg-glaze-sky-900 text-glaze-on-inverse'
+                        ? 'bg-glaze-accent-100 text-glaze-accent-900'
                         : 'bg-transparent text-glaze-n900 hover:bg-glaze-n25',
                     )}
                   >
                     <Icon size={18} weight={active ? 'fill' : 'regular'} />
-                    <span className="min-w-0 truncate text-sm font-semibold">
+                    <span className="min-w-0 truncate text-sm font-medium">
                       {item.label}
                     </span>
                   </button>

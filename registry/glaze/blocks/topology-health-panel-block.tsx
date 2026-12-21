@@ -46,19 +46,19 @@ const DEFAULT_NODES: TopologyFlowNode[] = [
     id: 'edge',
     type: 'topologyNode',
     position: { x: 0, y: 0 },
-    data: { label: 'Edge Gateway', subtitle: '48.2k req/s', kind: 'gateway', hue: 'sky', status: 'normal' },
+    data: { label: 'Edge Gateway', subtitle: '48.2k req/s', kind: 'gateway', hue: 'accent', status: 'normal' },
   },
   {
     id: 'auth',
     type: 'topologyNode',
     position: { x: 0, y: 0 },
-    data: { label: 'Auth Service', subtitle: 'P99 8ms', kind: 'service', hue: 'periwinkle', status: 'normal' },
+    data: { label: 'Auth Service', subtitle: 'P99 8ms', kind: 'service', hue: 'accent', status: 'normal' },
   },
   {
     id: 'api',
     type: 'topologyNode',
     position: { x: 0, y: 0 },
-    data: { label: 'Core API', subtitle: 'P99 18ms', kind: 'service', hue: 'mint', status: 'normal' },
+    data: { label: 'Core API', subtitle: 'P99 18ms', kind: 'service', hue: 'accent', status: 'normal' },
   },
   {
     id: 'pg',
@@ -70,7 +70,7 @@ const DEFAULT_NODES: TopologyFlowNode[] = [
     id: 'redis',
     type: 'topologyNode',
     position: { x: 0, y: 0 },
-    data: { label: 'Redis Cache', subtitle: '命中 99.1%', kind: 'cache', hue: 'peach', status: 'normal' },
+    data: { label: 'Redis Cache', subtitle: '命中 99.1%', kind: 'cache', hue: 'lilac', status: 'normal' },
   },
 ]
 
@@ -112,19 +112,19 @@ export function TopologyHealthPanelBlock({
       {(title || subtitle) && (
         <div>
           {title && (
-            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="m-0 mt-1 text-sm text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
           )}
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
         <StatusCard
-          tone={faultInjected ? 'coral' : 'mint'}
+          tone="white"
           label="生产环境"
           statusText={faultInjected ? '缓存降级' : '运行正常'}
           description={faultInjected ? '已切换为只读回源' : `${nodes.length} 个服务 · 0 丢包`}
@@ -136,19 +136,19 @@ export function TopologyHealthPanelBlock({
           summaryStatus={faultInjected ? 'warning' : 'normal'}
           summaryLabel={faultInjected ? '回源 32ms' : '端到端 14ms'}
           nodes={[
-            { id: 'n1', label: 'Edge', kind: 'gateway', hue: 'sky', status: 'normal', latency: '4ms' },
-            { id: 'n2', label: 'Core API', kind: 'service', hue: 'mint', status: 'normal', latency: '9ms' },
+            { id: 'n1', label: 'Edge', kind: 'gateway', hue: 'accent', status: 'normal', latency: '4ms' },
+            { id: 'n2', label: 'Core API', kind: 'service', hue: 'accent', status: 'normal', latency: '9ms' },
             {
               id: 'n3',
               label: faultTargetLabel,
               kind: 'cache',
-              hue: 'peach',
+              hue: 'lilac',
               status: faultInjected ? 'warning' : 'normal',
               latency: faultInjected ? '18ms' : '1ms',
             },
           ]}
         />
-        <Tile tone="sky-dark" className="justify-between gap-3">
+        <Tile tone="ink" className="justify-between gap-3">
           <span className="text-sm font-medium text-(--tile-soft)">故障演练</span>
           <div className="font-glaze-display text-xl font-semibold text-(--tile-ink)">
             {faultInjected ? `${faultTargetLabel} 延迟中` : '未开始'}

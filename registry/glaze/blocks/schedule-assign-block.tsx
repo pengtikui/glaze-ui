@@ -63,11 +63,11 @@ interface DragData {
 const POOL_ID = 'pool'
 
 const DEFAULT_MEMBERS: ScheduleMember[] = [
-  { id: 'm1', name: '周明哲', initials: '周', role: 'SRE', hue: 'sky' },
-  { id: 'm2', name: '林知夏', initials: '林', role: '后端', hue: 'periwinkle' },
-  { id: 'm3', name: '许清禾', initials: '许', role: '客服', hue: 'mint' },
-  { id: 'm4', name: '陈一帆', initials: '陈', role: 'SRE', hue: 'peach' },
-  { id: 'm5', name: '陆思远', initials: '陆', role: '后端', hue: 'lilac' },
+  { id: 'm1', name: '周明哲', initials: '周', role: 'SRE', hue: 'accent' },
+  { id: 'm2', name: '林知夏', initials: '林', role: '后端', hue: 'aqua' },
+  { id: 'm3', name: '许清禾', initials: '许', role: '客服', hue: 'lilac' },
+  { id: 'm4', name: '陈一帆', initials: '陈', role: 'SRE', hue: 'accent' },
+  { id: 'm5', name: '陆思远', initials: '陆', role: '后端', hue: 'aqua' },
 ]
 
 const DEFAULT_DAYS = ['周一', '周二', '周三', '周四', '周五']
@@ -99,13 +99,13 @@ function MemberChip({
   return (
     <div
       className={cn(
-        'flex items-center gap-2 rounded-full bg-glaze-n0 select-none',
+        'flex items-center gap-2 rounded-full bg-glaze-n25 select-none',
         compact ? 'py-1 pr-2 pl-1' : 'py-1.5 pr-3 pl-1.5',
-        floating && 'shadow-glaze-overlay ring-2 ring-glaze-periwinkle-300',
+        floating && 'bg-glaze-n0 shadow-glaze-overlay ring-2 ring-glaze-accent-300',
       )}
     >
       <Avatar hue={member.hue} size="xs"><AvatarFallback>{member.initials}</AvatarFallback></Avatar>
-      <span className="min-w-0 flex-1 truncate text-sm font-semibold text-glaze-n900">{member.name}</span>
+      <span className="min-w-0 flex-1 truncate text-sm font-medium text-glaze-n900">{member.name}</span>
       {trailing}
     </div>
   )
@@ -128,7 +128,7 @@ function PoolMember({ member, count }: { member: ScheduleMember; count: number }
       <MemberChip
         member={member}
         trailing={
-          <span className="shrink-0 font-glaze-mono text-xs font-medium text-glaze-n600">
+          <span className="shrink-0 text-xs text-glaze-n600">
             {member.role} · {count} 班
           </span>
         }
@@ -167,7 +167,7 @@ function AssignedMember({
             type="button"
             aria-label={`移除 ${member.name}`}
             onClick={onRemove}
-            className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+            className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           >
             <X size={14} weight="bold" />
           </button>
@@ -196,8 +196,8 @@ function SlotCell({
       role="group"
       aria-label={label}
       className={cn(
-        'flex min-h-[92px] flex-col gap-1.5 rounded-control bg-glaze-n25 p-2 transition-colors duration-150',
-        isDropTarget && !full && 'bg-glaze-periwinkle-100 ring-2 ring-glaze-periwinkle-300',
+        'flex min-h-23 flex-col gap-1.5 rounded-control border border-glaze-n100 p-2 transition-colors duration-150',
+        isDropTarget && !full && 'bg-glaze-accent-50 ring-2 ring-glaze-accent-300',
         isDropTarget && full && 'bg-glaze-peach-100 ring-2 ring-glaze-peach-300',
       )}
     >
@@ -213,7 +213,7 @@ function MemberPool({ children }: { children: React.ReactNode }) {
     <div
       ref={ref}
       className={cn(
-        'flex flex-col gap-2 rounded-inner bg-glaze-n25 p-3 transition-colors duration-150',
+        'flex flex-col gap-2 rounded-inner border border-glaze-n100 p-3 transition-colors duration-150',
         isDropTarget && 'bg-glaze-coral-50 ring-2 ring-glaze-coral-300',
       )}
     >
@@ -269,7 +269,7 @@ export function ScheduleAssignBlock({
       <Tile tone="white" size="f" className="justify-start gap-4 p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-xl font-semibold text-glaze-sky-900">{title}</span>
+          <span className="font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">{title}</span>
           {subtitle && <span className="text-sm text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -338,7 +338,7 @@ export function ScheduleAssignBlock({
                 <React.Fragment key={shift.id}>
                   <div className="flex flex-col justify-center gap-0.5 px-1">
                     <span className="text-sm font-semibold text-glaze-n900">{shift.label}</span>
-                    <span className="font-glaze-mono text-xs text-glaze-n600">{shift.time}</span>
+                    <span className="text-xs text-glaze-n600">{shift.time}</span>
                   </div>
                   {days.map((day, dayIndex) => {
                     const slotId = `${dayIndex}-${shift.id}`

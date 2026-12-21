@@ -239,7 +239,7 @@ export function AiCheckpoint({
             type="button"
             onClick={onRestore}
             className={cn(
-              'ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-xs font-medium text-glaze-sky-900 hover:bg-glaze-accent-100 hover:text-glaze-accent-900',
+              'ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-xs font-medium text-glaze-n900 hover:bg-glaze-accent-100 hover:text-glaze-accent-900',
               PRESS_CLASS,
             )}
           >

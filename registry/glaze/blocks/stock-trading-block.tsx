@@ -316,7 +316,7 @@ export function StockTradingBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-xl font-semibold text-glaze-sky-900">{title}</span>
+          <span className="font-glaze-display text-xl font-semibold text-glaze-n900">{title}</span>
           {subtitle && <span className="text-sm text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -324,7 +324,7 @@ export function StockTradingBlock({
           <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-sm text-glaze-n700">
             <Wallet size={14} weight="bold" />
             可用资金
-            <span className="font-glaze-mono font-bold text-glaze-n900 tabular-nums">¥{money(cash)}</span>
+            <span className="font-semibold text-glaze-n900 tabular-nums">¥{money(cash)}</span>
           </span>
         </div>
       </div>

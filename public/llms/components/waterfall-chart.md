@@ -336,7 +336,7 @@ export function WaterfallChart({
           margin={{ top: showLabels ? 24 : 10, right: 12, bottom: 0, left: showYAxis ? 4 : 12 }}
         >
           {showGrid && (
-            <CartesianGrid vertical={false} stroke={theme.gridColor} strokeDasharray="3 4" />
+            <CartesianGrid vertical={false} stroke={theme.gridColor} />
           )}
           {showXAxis && (
             <XAxis

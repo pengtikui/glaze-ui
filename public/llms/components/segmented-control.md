@@ -1,6 +1,6 @@
 # SegmentedControl
 
-> Pill-shaped switcher for selecting one option from a small set.
+> Switcher for picking one option from a small set.
 
 ## Installation (shadcn CLI)
 
@@ -24,7 +24,7 @@ npx shadcn@latest add @glaze/segmented-control
 | --- | --- |
 | [Tabs](/llms/components/tabs.md) | When each option owns a dedicated content panel (TabPanel) |
 | [RadioGroup](/llms/components/radio-group.md) | Form submission choices with multi-line descriptions |
-| [Select](/llms/components/select.md) | More than 5 options or long labels that do not fit in a horizontal pill bar |
+| [Select](/llms/components/select.md) | More than 5 options or long labels that do not fit in a horizontal row |
 
 ## Keyboard & Reduced Motion
 

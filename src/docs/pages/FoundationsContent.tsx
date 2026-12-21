@@ -8,6 +8,7 @@ import {
   Copy,
   Folder,
   Heart,
+  House,
   List,
   Star,
   Sun,
@@ -15,7 +16,6 @@ import {
 import {
   Button,
   Grid,
-  HueTag,
   Popover,
   PopoverContent,
   PopoverDescription,
@@ -37,6 +37,7 @@ import {
   DATAVIZ_PALETTES,
   HUE_HEX,
   HUE_LIST,
+  HUE_PALETTES,
   NEUTRALS,
   RADII_TOKENS,
   SEMANTIC_TOKENS,
@@ -47,11 +48,18 @@ import {
   type Status,
   type TileTone,
 } from '@/lib/tokens'
+import { cn } from 'cn'
 import { useTheme } from '@/lib/theme'
 import type { Locale } from '@/docs/i18n'
 import { useLocale } from '@/docs/router'
 
 const TILE_PREVIEW_ORDER: TileTone[] = [
+  'white',
+  'accent',
+  'ink',
+  'sky-dark',
+  'lilac-dark',
+  'aqua-dark',
   'sky',
   'mint',
   'peach',
@@ -61,15 +69,11 @@ const TILE_PREVIEW_ORDER: TileTone[] = [
   'aqua',
   'periwinkle',
   'coral',
-  'sky-dark',
-  'lilac-dark',
-  'aqua-dark',
-  'ink',
 ]
 
 const SHADE_KEYS = [50, 100, 300, 500, 700, 900] as const
 
-const GRID_SPEC_VALUES = ['1200', '4', '288', '200', '16', '28']
+const GRID_SPEC_VALUES = ['1200', '4', '288', '200', '16', '24']
 
 const FOUNDATIONS_COPY_ZH = {
   title: '设计规范',
@@ -78,12 +82,14 @@ const FOUNDATIONS_COPY_ZH = {
   palette: '色板',
   shadeUses: ['50 · 浅底', '100 · 卡片底', '300 · 描边', '500 · 图表', '700 · 标签', '900 · 标题'],
   tilePairings: '卡片配色',
-  white: '白色 60%',
-  pastel: '柔彩 30%',
+  white: '白色 70%',
+  accent: '强调色 20%',
   dark: '深色 10%',
   neutrals: '中性色',
   semantic: '语义色',
   dataviz: '图表配色',
+  series: '默认',
+  seriesColor: (i: number) => `系列色 ${i}`,
   categorical: '分类',
   categoricalColor: (i: number) => `分类色 ${i}`,
   sequential: '连续',
@@ -146,12 +152,14 @@ const FOUNDATIONS_COPY: Record<Locale, FoundationsCopy> = {
     palette: 'Palette',
     shadeUses: ['50 · Tint', '100 · Card', '300 · Border', '500 · Chart', '700 · Label', '900 · Heading'],
     tilePairings: 'Card tones',
-    white: 'White 60%',
-    pastel: 'Pastel 30%',
+    white: 'White 70%',
+    accent: 'Accent 20%',
     dark: 'Dark 10%',
     neutrals: 'Neutrals',
     semantic: 'Status colors',
     dataviz: 'Chart colors',
+    series: 'Default',
+    seriesColor: (i) => `Series ${i}`,
     categorical: 'Categorical',
     categoricalColor: (i) => `Categorical ${i}`,
     sequential: 'Sequential',
@@ -214,9 +222,11 @@ const TOKENS_EN = {
     n100: 'Dividers, overlay borders',
     n150: 'List dividers',
     n300: 'Connectors, disabled state',
-    n500: 'Placeholders, decorative icons',
+    n400: 'Control borders, decorative icons',
+    n500: 'Placeholders',
     n600: 'Captions',
     n700: 'Labels',
+    n800: 'Secondary body text',
     n900: 'Body text, numbers, primary buttons',
   } as Record<string, string>,
   semanticName: {
@@ -234,12 +244,12 @@ const TOKENS_EN = {
     disabled: 'Disabled',
   } as Record<Status, string>,
   radii: {
-    28: 'Cards / Dialog / Drawer',
-    20: 'Overlays (Menu / Select / Popover)',
-    18: 'Inner blocks (Textarea / Fieldset / Accordion)',
-    14: 'App icons, menu items',
-    10: 'Icon backgrounds',
-    999: 'Single-line controls (Button / Input / Select / Tabs)',
+    24: 'Cards / Dialog / Drawer',
+    16: 'Overlays (Menu / Select / Popover)',
+    14: 'Inner blocks (Textarea / Fieldset / Accordion)',
+    10: 'Input controls (Input / Select / Tabs)',
+    8: 'Menu items, icon backgrounds',
+    999: 'Buttons, tags, switches',
   } as Record<number, string>,
   spacing: {
     4: 'Icon to text',
@@ -253,22 +263,24 @@ const TOKENS_EN = {
   } as Record<number, string>,
   fontRoles: {
     '--font-display': { role: 'Headings & numbers', weights: '600 (headings) · 700 (large numbers)' },
-    '--font-sans': { role: 'Body & controls', weights: '400 (body) · 500 (labels) · 600 (emphasis)' },
+    '--font-sans': { role: 'Body & controls', weights: '400 (body) · 500 (labels & controls) · 600 (headings)' },
     '--font-mono': { role: 'Code & monospace', weights: '400 / 500 / 600 · italic comments' },
   } as Record<string, { role: string; weights: string }>,
   typeScale: {
-    '数字 XL': { name: 'Number XL', spec: '700 · 68 / 68 · tracking -3%' },
-    '数字 L': { name: 'Number L', spec: '700 · 48 / 52 · tracking -2.5%' },
-    '数字 M': { name: 'Number M', spec: '700 · 32 / 36 · tracking -2%' },
+    '数字 XL': { name: 'Number XL' },
+    '数字 L': { name: 'Number L' },
+    '数字 M': { name: 'Number M' },
     页面标题: { name: 'Page title', sample: 'Page title Overview' },
     卡片标题: { name: 'Card title', sample: 'Card title API status' },
     小标题: { name: 'Subtitle', sample: 'Subtitle SLA overview' },
-    正文: { name: 'Body', sample: 'Handled 128 requests this week, 42 ms average response.' },
+    正文与控件: { name: 'Body & controls', sample: 'Handled 128 requests this week, 42 ms average response.' },
     标签: { name: 'Label', sample: 'Requests today · P95' },
-    说明: { name: 'Caption', sample: 'Updated 12:30 · 3 nodes online', spec: '400 · 12 / 18 · smallest body' },
+    说明: { name: 'Caption', sample: 'Updated 12:30 · 3 nodes online' },
+    角标: { name: 'Badge' },
   } as Record<string, { name: string; sample?: string; spec?: string }>,
   tileName: {
     white: 'White',
+    accent: 'Accent',
     sky: 'Sky',
     mint: 'Mint',
     peach: 'Peach',
@@ -309,7 +321,10 @@ function useFoundationsLocale() {
   return { locale, isEn, copy: FOUNDATIONS_COPY[locale] }
 }
 
-const ICON_SAMPLES = [Star, Bell, ChartBar, Folder, Heart, Clock, List, Sun, Check]
+const ICON_SAMPLES = [House, Star, Bell, ChartBar, Folder, Heart, Clock, List, Sun, Check]
+
+/** The accent first, then the nine families. The docs site keeps the default accent (periwinkle). */
+const PALETTE_ROWS = [HUE_PALETTES.accent, ...HUE_LIST]
 
 function SectionHeader({
   title,
@@ -339,7 +354,7 @@ const FoundationsTypographySection = React.memo(function FoundationsTypographySe
 
       <Tile tone="white" className="gap-4">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <span className="font-glaze-display text-3xl leading-snug font-semibold tracking-tight text-glaze-sky-900">
+          <span className="font-glaze-display text-3xl leading-snug font-semibold tracking-tight text-glaze-n900">
             {copy.specimen}
           </span>
           <span className="font-glaze-mono text-sm font-medium text-glaze-n600">
@@ -419,7 +434,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
       {/* Header */}
       {!hideHeader && (
         <header className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-3xl leading-10 font-semibold tracking-tight text-glaze-sky-900">
+          <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
             {copy.title}
           </h1>
           <span className="text-sm text-glaze-n600">{copy.subtitle}</span>
@@ -437,7 +452,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 <span key={label}>{label}</span>
               ))}
             </div>
-            {HUE_LIST.map((h) => (
+            {PALETTE_ROWS.map((h) => (
               <div
                 key={h.id}
                 className="grid grid-cols-[136px_repeat(6,minmax(0,1fr))] gap-2.5 items-start"
@@ -448,16 +463,16 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 </span>
                 {SHADE_KEYS.map((step) => {
                   const fill = h[step]
-                  const hex = HUE_HEX[resolvedTheme][h.id][step]
+                  const hex = HUE_HEX[resolvedTheme][h.id === 'accent' ? 'periwinkle' : h.id][step]
                   return (
                     <button
                       key={step}
                       type="button"
                       onClick={() => copyHex(hex, `${isEn ? h.en : h.cn} ${step}`)}
-                      className="group flex flex-col gap-1.5 border-0 bg-transparent p-0 text-left cursor-pointer glaze-focus rounded-[12px]"
+                      className="group flex flex-col gap-1.5 border-0 bg-transparent p-0 text-left cursor-pointer glaze-focus rounded-control"
                     >
                       <span
-                        className="h-13 w-full rounded-[12px] transition-transform duration-150 group-hover:scale-[1.03] group-active:scale-[0.98]"
+                        className="h-13 w-full rounded-control transition-transform duration-150 group-hover:scale-[1.03] group-active:scale-[0.98]"
                         style={{
                           backgroundColor: fill,
                           boxShadow:
@@ -488,7 +503,8 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             return (
               <div
                 key={toneKey}
-                className="h-42 rounded-tile p-5.5 flex flex-col justify-between"
+                data-tone={toneKey}
+                className={cn('glaze-tile h-42 rounded-tile p-5.5 flex flex-col justify-between', t.dark && 'glaze-on-dark')}
                 style={{ backgroundColor: t.bg, color: t.ink }}
               >
                 <span
@@ -504,11 +520,11 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                   </span>
                   <span
                     aria-hidden="true"
-                    className="h-1.5 rounded-[3px] overflow-hidden"
+                    className="h-1.5 rounded-full overflow-hidden"
                     style={{ backgroundColor: t.track }}
                   >
                     <span
-                      className="block w-[64%] h-full rounded-[3px]"
+                      className="block w-[64%] h-full rounded-full"
                       style={{ backgroundColor: t.accent }}
                     />
                   </span>
@@ -518,16 +534,16 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           })}
         </div>
 
-{/* Recommended 60 / 30 / 10 mix of white, pastel and dark cards */}
+        {/* Recommended 70 / 20 / 10 mix of white, accent and dark cards */}
         <div className="flex flex-col gap-2">
           <div className="flex h-3 w-full gap-1">
-            <span className="w-[60%] rounded-full bg-glaze-n0" />
-            <span className="w-[30%] rounded-full bg-glaze-sky-100" />
-            <span className="w-[10%] rounded-full bg-glaze-sky-900" />
+            <span className="w-[70%] rounded-full bg-glaze-n0 shadow-glaze-subtle" />
+            <span className="w-[20%] rounded-full bg-glaze-accent-100" />
+            <span className="w-[10%] rounded-full bg-glaze-ink" />
           </div>
           <div className="flex text-xs font-medium text-glaze-n600">
-            <span className="w-[60%]">{copy.white}</span>
-            <span className="w-[30%]">{copy.pastel}</span>
+            <span className="w-[70%]">{copy.white}</span>
+            <span className="w-[20%]">{copy.accent}</span>
             <span className="w-[10%] whitespace-nowrap">{copy.dark}</span>
           </div>
         </div>
@@ -546,7 +562,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 className="flex items-center gap-3 border-0 bg-transparent p-1.5 -m-1.5 rounded-control text-left hover:bg-glaze-n25 cursor-pointer transition-colors"
               >
                 <span
-                  className="w-10 h-10 shrink-0 rounded-[12px]"
+                  className="w-10 h-10 shrink-0 rounded-control"
                   style={{
                     backgroundColor: n.color,
                     boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--glaze-n900) 10%, transparent)',
@@ -604,6 +620,25 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
         <SectionHeader title={copy.dataviz} />
         <div className="flex flex-wrap gap-10 items-end">
           <div className="flex flex-col gap-2.5">
+            <span className="text-sm font-semibold">{copy.series}</span>
+            <div className="flex flex-wrap gap-1.5">
+              {DATAVIZ_PALETTES.series.map((hex, i) => (
+                <button
+                  key={hex}
+                  type="button"
+                  onClick={() => copyHex(hex, copy.seriesColor(i + 1))}
+                  className="flex flex-col items-center gap-1.5 border-0 bg-transparent p-0 cursor-pointer"
+                >
+                  <span
+                    className="w-12.5 h-12.5 rounded-control hover:scale-105 transition-transform"
+                    style={{ backgroundColor: hex }}
+                  />
+                  <span className="text-2xs text-glaze-n600">{i + 1}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-col gap-2.5">
             <span className="text-sm font-semibold">{copy.categorical}</span>
             <div className="flex flex-wrap gap-1.5">
               {DATAVIZ_PALETTES.categorical.map((hex, i) => (
@@ -614,7 +649,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                   className="flex flex-col items-center gap-1.5 border-0 bg-transparent p-0 cursor-pointer"
                 >
                   <span
-                    className="w-12.5 h-12.5 rounded-[12px] hover:scale-105 transition-transform"
+                    className="w-12.5 h-12.5 rounded-control hover:scale-105 transition-transform"
                     style={{ backgroundColor: hex }}
                   />
                   <span className="text-2xs text-glaze-n600">{i + 1}</span>
@@ -628,16 +663,12 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               {DATAVIZ_PALETTES.sequential.map((hex, i, arr) => (
                 <span
                   key={hex}
-                  className="w-12.5 h-12.5"
-                  style={{
-                    backgroundColor: hex,
-                    borderRadius:
-                      i === 0
-                        ? '12px 0 0 12px'
-                        : i === arr.length - 1
-                          ? '0 12px 12px 0'
-                          : '0',
-                  }}
+                  className={cn(
+                    'w-12.5 h-12.5',
+                    i === 0 && 'rounded-l-control',
+                    i === arr.length - 1 && 'rounded-r-control',
+                  )}
+                  style={{ backgroundColor: hex }}
                 />
               ))}
             </div>
@@ -648,16 +679,12 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
               {DATAVIZ_PALETTES.diverging.map((hex, i, arr) => (
                 <span
                   key={hex}
-                  className="w-10.5 h-12.5"
-                  style={{
-                    backgroundColor: hex,
-                    borderRadius:
-                      i === 0
-                        ? '12px 0 0 12px'
-                        : i === arr.length - 1
-                          ? '0 12px 12px 0'
-                          : '0',
-                  }}
+                  className={cn(
+                    'w-10.5 h-12.5',
+                    i === 0 && 'rounded-l-control',
+                    i === arr.length - 1 && 'rounded-r-control',
+                  )}
+                  style={{ backgroundColor: hex }}
                 />
               ))}
             </div>
@@ -684,9 +711,9 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                   }}
                 />
                 <span className="text-xs text-glaze-n700">
-                  <b className="text-glaze-n900">
+                  <span className="font-medium text-glaze-n900">
                     {'displayLabel' in r ? (isEn ? 'Pill' : r.displayLabel) : r.px}
-                  </b>{' '}
+                  </span>{' '}
                   {isEn ? TOKENS_EN.radii[r.px] ?? r.label : r.label}
                 </span>
               </div>
@@ -696,7 +723,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           <div className="mt-4 flex flex-col gap-3">
             <span className="text-sm font-semibold">{copy.iconColors}</span>
             <div className="flex flex-wrap gap-2.5">
-              {HUE_LIST.map((h, i) => {
+              {PALETTE_ROWS.map((h, i) => {
                 const Icon = ICON_SAMPLES[i]
                 return (
                   <span
@@ -720,9 +747,9 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 key={p.v}
                 className="flex items-center gap-3.5 text-sm"
               >
-                <span className="w-7 font-bold text-right">{p.v}</span>
+                <span className="w-7 font-medium text-right text-glaze-n900">{p.v}</span>
                 <span
-                  className="h-3 rounded-[3px] bg-glaze-periwinkle-500"
+                  className="h-3 rounded-full bg-glaze-accent-500"
                   style={{ width: `${p.v * 4.5}px` }}
                 />
                 <span className="text-glaze-n600">{isEn ? TOKENS_EN.spacing[p.v] ?? p.use : p.use}</span>
@@ -775,35 +802,35 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           }}
         >
           <Grid className={gridCols === '2' ? 'glaze-grid-cols-2' : gridCols === '1' ? 'glaze-grid-cols-1' : undefined}>
-            <Tile size="l" tone="sky">
+            <Tile size="l" tone="accent">
               <span className="font-glaze-display text-6xl leading-14 font-bold">
                 L
               </span>
               <span className="flex flex-col gap-1">
                 <span className="text-lg font-semibold">{copy.sizeLarge}</span>
-                <span className="text-sm text-glaze-sky-700">
+                <span className="text-sm text-glaze-accent-700">
                   {copy.sizeLargeUse}
                 </span>
               </span>
             </Tile>
-            <Tile size="t" tone="lilac">
+            <Tile size="t" tone="white">
               <span className="font-glaze-display text-5xl leading-12 font-bold">
                 T
               </span>
               <span className="flex flex-col gap-1">
                 <span className="text-base font-semibold">{copy.sizeTall}</span>
-                <span className="text-sm text-glaze-lilac-700">
+                <span className="text-sm text-glaze-n600">
                   {copy.sizeTallUse}
                 </span>
               </span>
             </Tile>
-            <Tile size="s" tone="mint">
+            <Tile size="s" tone="ink">
               <span className="font-glaze-display text-4xl font-bold">
                 S
               </span>
               <span className="flex flex-col gap-1">
                 <span className="text-base font-semibold">{copy.sizeSmall}</span>
-                <span className="text-sm text-glaze-mint-700">
+                <span className="text-sm" style={{ color: TILE_THEMES.ink.soft }}>
                   {copy.sizeSmallUse}
                 </span>
               </span>
@@ -817,13 +844,13 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
                 <span className="text-sm text-glaze-n600">288 × 200</span>
               </span>
             </Tile>
-            <Tile size="w" tone="peach">
+            <Tile size="w" tone="white">
               <span className="font-glaze-display text-5xl leading-12 font-bold">
                 W
               </span>
               <span className="flex flex-col gap-1">
                 <span className="text-base font-semibold">{copy.sizeWide}</span>
-                <span className="text-sm text-glaze-peach-700">
+                <span className="text-sm text-glaze-n600">
                   {copy.sizeWideUse}
                 </span>
               </span>
@@ -840,7 +867,7 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             <Tile
               size="f"
               tone="white"
-              className="flex-row flex-wrap items-center justify-between gap-4 min-h-30 border-2 border-dashed border-glaze-n300"
+              className="flex-row flex-wrap items-center justify-between gap-4 min-h-30"
             >
               <span className="flex items-baseline gap-5">
                 <span className="font-glaze-display text-5xl leading-12 font-bold">
@@ -866,17 +893,17 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           {MOTION_TOKENS.map((m) => (
             <div
               key={m.token}
-              className="flex flex-col gap-2 rounded-3xl bg-glaze-n0 p-6"
+              className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-6 shadow-glaze-tile"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                   {isEn ? TOKENS_EN.motion[m.token]?.name ?? m.name : m.name}
                 </span>
-                <HueTag hue="periwinkle" size="sm">
+                <span className="font-glaze-mono text-xs font-medium text-glaze-accent-700">
                   {m.token}
-                </HueTag>
+                </span>
               </div>
-              <span className="font-glaze-mono text-xs font-medium text-glaze-periwinkle-700">
+              <span className="font-glaze-mono text-xs text-glaze-n600">
                 {m.spec}
               </span>
               <p className="m-0 text-sm leading-relaxed text-glaze-n700">
@@ -888,25 +915,25 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
 
         {/* Interactive Motion Playground */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
+          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
             <span className="text-xs font-medium text-glaze-n600">{copy.press}</span>
             <div className="flex flex-wrap gap-2">
               <Button variant="primary">{copy.pressHold}</Button>
-              <Button variant="soft" hue="mint">
+              <Button variant="soft">
                 {copy.pressAgain}
               </Button>
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
+          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
             <span className="text-xs font-medium text-glaze-n600">{copy.switchLabel}</span>
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium">{motionSwitch ? copy.switchOn : copy.switchOff}</span>
-              <Switch hue="periwinkle" checked={motionSwitch} onCheckedChange={setMotionSwitch} />
+              <Switch hue="accent" checked={motionSwitch} onCheckedChange={setMotionSwitch} />
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
+          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
             <span className="text-xs font-medium text-glaze-n600">{copy.overlayLabel}</span>
             <Popover>
               <PopoverTrigger render={<Button variant="secondary">{copy.openOverlay}</Button>} />
@@ -919,11 +946,10 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
             </Popover>
           </div>
 
-          <div className="flex flex-col justify-between gap-3 rounded-overlay bg-glaze-n0 p-4">
+          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5 shadow-glaze-tile">
             <span className="text-xs font-medium text-glaze-n600">{copy.toastLabel}</span>
             <Button
               variant="soft"
-              hue="sky"
               onClick={() => toast({ title: copy.toastTitle, description: copy.toastDescription, status: 'info' })}
             >
               {copy.showToast}

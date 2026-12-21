@@ -29,7 +29,7 @@ import { Grid } from '@/components/ui/grid'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useToast } from '@/components/ui/toast'
-import type { Hue, Status } from '@/lib/tokens'
+import { HUE_PALETTES, type Hue, type Status } from '@/lib/tokens'
 
 type AnalyticsView = 'overview' | 'growth' | 'financial' | 'commerce'
 type QuarterKey = '2026-q4' | '2026-q3' | '2026-q2'
@@ -42,7 +42,7 @@ interface QuarterSnapshot {
   arrData: { month: string; newArr: number; expansion: number }[]
   distributionTotal: string
   distributionDelta: string
-  distributionSegments: { name: string; amount: string; percent: number; hue: Hue }[]
+  distributionSegments: { name: string; amount: string; percent: number; color: string }[]
   budgetLabel: string
   budgetSpent: number
   budgetTotal: number
@@ -74,6 +74,14 @@ const VIEW_OPTIONS: { value: AnalyticsView; label: string }[] = [
   { value: 'commerce', label: '商品与计费' },
 ]
 
+/** Part-to-whole shades: deep accent, accent, light accent, neutral. */
+const MIX_COLORS = [
+  HUE_PALETTES.accent[700],
+  HUE_PALETTES.accent[500],
+  HUE_PALETTES.accent[300],
+  'var(--glaze-n300)',
+]
+
 const QUARTER_DATA: Record<QuarterKey, QuarterSnapshot> = {
   '2026-q4': {
     financialQuarter: 'Q4',
@@ -100,24 +108,24 @@ const QUARTER_DATA: Record<QuarterKey, QuarterSnapshot> = {
     distributionTotal: '¥462.8万',
     distributionDelta: '环比 +21.6%',
     distributionSegments: [
-      { name: '企业年度订阅', amount: '¥248.0万', percent: 54, hue: 'periwinkle' },
-      { name: '专业版自助订阅', amount: '¥116.4万', percent: 25, hue: 'aqua' },
-      { name: '私有化部署授权', amount: '¥64.2万', percent: 14, hue: 'peach' },
-      { name: '增值 API 用量包', amount: '¥34.2万', percent: 7, hue: 'rose' },
+      { name: '企业年度订阅', amount: '¥248.0万', percent: 54, color: MIX_COLORS[0] },
+      { name: '专业版自助订阅', amount: '¥116.4万', percent: 25, color: MIX_COLORS[1] },
+      { name: '私有化部署授权', amount: '¥64.2万', percent: 14, color: MIX_COLORS[2] },
+      { name: '增值 API 用量包', amount: '¥34.2万', percent: 7, color: MIX_COLORS[3] },
     ],
     budgetLabel: 'Q4 投放预算',
     budgetSpent: 384000,
     budgetTotal: 500000,
     budgetCategories: [
-      { name: '内容营销', amount: '¥16.2万', hue: 'sky' },
-      { name: '开发者活动', amount: '¥12.8万', hue: 'lilac' },
-      { name: '搜索投放', amount: '¥9.4万', hue: 'peach' },
+      { name: '内容营销', amount: '¥16.2万', hue: 'accent' },
+      { name: '开发者活动', amount: '¥12.8万', hue: 'accent' },
+      { name: '搜索投放', amount: '¥9.4万', hue: 'accent' },
     ],
     bulletSubtitle: '2026 Q4 实时进度',
     bulletItems: [
-      { label: '季度新签 ARR', value: 428, target: 390, max: 480, ranges: [260, 360, 480], unit: '万', hue: 'periwinkle' },
-      { label: '企业版毛利率', value: 74, target: 72, max: 100, ranges: [55, 70, 100], unit: '%', hue: 'mint' },
-      { label: '大客户增购占比', value: 38, target: 35, max: 50, ranges: [20, 34, 50], unit: '%', hue: 'aqua' },
+      { label: '季度新签 ARR', value: 428, target: 390, max: 480, ranges: [260, 360, 480], unit: '万' },
+      { label: '企业版毛利率', value: 74, target: 72, max: 100, ranges: [55, 70, 100], unit: '%' },
+      { label: '大客户增购占比', value: 38, target: 35, max: 50, ranges: [20, 34, 50], unit: '%' },
     ],
     nps: {
       score: 64,
@@ -163,24 +171,24 @@ const QUARTER_DATA: Record<QuarterKey, QuarterSnapshot> = {
     distributionTotal: '¥412.0万',
     distributionDelta: '环比 +12.9%',
     distributionSegments: [
-      { name: '企业年度订阅', amount: '¥218.4万', percent: 53, hue: 'periwinkle' },
-      { name: '专业版自助订阅', amount: '¥107.1万', percent: 26, hue: 'aqua' },
-      { name: '私有化部署授权', amount: '¥57.7万', percent: 14, hue: 'peach' },
-      { name: '增值 API 用量包', amount: '¥28.8万', percent: 7, hue: 'rose' },
+      { name: '企业年度订阅', amount: '¥218.4万', percent: 53, color: MIX_COLORS[0] },
+      { name: '专业版自助订阅', amount: '¥107.1万', percent: 26, color: MIX_COLORS[1] },
+      { name: '私有化部署授权', amount: '¥57.7万', percent: 14, color: MIX_COLORS[2] },
+      { name: '增值 API 用量包', amount: '¥28.8万', percent: 7, color: MIX_COLORS[3] },
     ],
     budgetLabel: 'Q3 投放预算',
     budgetSpent: 432000,
     budgetTotal: 460000,
     budgetCategories: [
-      { name: '内容营销', amount: '¥18.4万', hue: 'sky' },
-      { name: '开发者活动', amount: '¥14.6万', hue: 'lilac' },
-      { name: '搜索投放', amount: '¥10.2万', hue: 'peach' },
+      { name: '内容营销', amount: '¥18.4万', hue: 'accent' },
+      { name: '开发者活动', amount: '¥14.6万', hue: 'accent' },
+      { name: '搜索投放', amount: '¥10.2万', hue: 'accent' },
     ],
     bulletSubtitle: '2026 Q3 结账口径',
     bulletItems: [
-      { label: '季度新签 ARR', value: 364, target: 350, max: 440, ranges: [230, 330, 440], unit: '万', hue: 'periwinkle' },
-      { label: '企业版毛利率', value: 71, target: 70, max: 100, ranges: [55, 68, 100], unit: '%', hue: 'mint' },
-      { label: '大客户增购占比', value: 34, target: 32, max: 50, ranges: [20, 32, 50], unit: '%', hue: 'aqua' },
+      { label: '季度新签 ARR', value: 364, target: 350, max: 440, ranges: [230, 330, 440], unit: '万' },
+      { label: '企业版毛利率', value: 71, target: 70, max: 100, ranges: [55, 68, 100], unit: '%' },
+      { label: '大客户增购占比', value: 34, target: 32, max: 50, ranges: [20, 32, 50], unit: '%' },
     ],
     nps: {
       score: 58,
@@ -226,24 +234,24 @@ const QUARTER_DATA: Record<QuarterKey, QuarterSnapshot> = {
     distributionTotal: '¥365.0万',
     distributionDelta: '环比 +17.7%',
     distributionSegments: [
-      { name: '企业年度订阅', amount: '¥189.8万', percent: 52, hue: 'periwinkle' },
-      { name: '专业版自助订阅', amount: '¥98.6万', percent: 27, hue: 'aqua' },
-      { name: '私有化部署授权', amount: '¥51.1万', percent: 14, hue: 'peach' },
-      { name: '增值 API 用量包', amount: '¥25.5万', percent: 7, hue: 'rose' },
+      { name: '企业年度订阅', amount: '¥189.8万', percent: 52, color: MIX_COLORS[0] },
+      { name: '专业版自助订阅', amount: '¥98.6万', percent: 27, color: MIX_COLORS[1] },
+      { name: '私有化部署授权', amount: '¥51.1万', percent: 14, color: MIX_COLORS[2] },
+      { name: '增值 API 用量包', amount: '¥25.5万', percent: 7, color: MIX_COLORS[3] },
     ],
     budgetLabel: 'Q2 投放预算',
     budgetSpent: 396000,
     budgetTotal: 420000,
     budgetCategories: [
-      { name: '内容营销', amount: '¥16.8万', hue: 'sky' },
-      { name: '开发者活动', amount: '¥13.2万', hue: 'lilac' },
-      { name: '搜索投放', amount: '¥9.6万', hue: 'peach' },
+      { name: '内容营销', amount: '¥16.8万', hue: 'accent' },
+      { name: '开发者活动', amount: '¥13.2万', hue: 'accent' },
+      { name: '搜索投放', amount: '¥9.6万', hue: 'accent' },
     ],
     bulletSubtitle: '2026 Q2 结账口径',
     bulletItems: [
-      { label: '季度新签 ARR', value: 312, target: 310, max: 400, ranges: [210, 300, 400], unit: '万', hue: 'periwinkle' },
-      { label: '企业版毛利率', value: 69, target: 68, max: 100, ranges: [52, 66, 100], unit: '%', hue: 'mint' },
-      { label: '大客户增购占比', value: 32, target: 30, max: 50, ranges: [18, 30, 50], unit: '%', hue: 'aqua' },
+      { label: '季度新签 ARR', value: 312, target: 310, max: 400, ranges: [210, 300, 400], unit: '万' },
+      { label: '企业版毛利率', value: 69, target: 68, max: 100, ranges: [52, 66, 100], unit: '%' },
+      { label: '大客户增购占比', value: 32, target: 30, max: 50, ranges: [18, 30, 50], unit: '%' },
     ],
     nps: {
       score: 54,
@@ -277,7 +285,7 @@ export function AnalyticsDemoPage() {
       <header className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
-            <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+            <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
               经营总览
             </h1>
             <p className="m-0 text-base text-glaze-n700">
@@ -341,8 +349,8 @@ export function AnalyticsDemoPage() {
             referenceLine={{ y: 140, label: '月度目标' }}
             data={current.arrData}
             series={[
-              { dataKey: 'newArr', label: '新签 ARR', hue: 'periwinkle', unit: '万' },
-              { dataKey: 'expansion', label: '客户增购', hue: 'aqua', unit: '万' },
+              { dataKey: 'newArr', label: '新签 ARR', unit: '万' },
+              { dataKey: 'expansion', label: '客户增购', unit: '万' },
             ]}
           />
 
@@ -360,9 +368,9 @@ export function AnalyticsDemoPage() {
               { q: 'Q4', enterprise: 318, selfServe: 145, margin: 74 },
             ]}
             series={[
-              { type: 'bar', dataKey: 'enterprise', label: '企业订阅', hue: 'periwinkle', yAxisId: 'left', stackId: 's', unit: '万' },
-              { type: 'bar', dataKey: 'selfServe', label: '自助订阅', hue: 'sky', yAxisId: 'left', stackId: 's', unit: '万' },
-              { type: 'line', dataKey: 'margin', label: '毛利率', hue: 'coral', yAxisId: 'right', unit: '%' },
+              { type: 'bar', dataKey: 'enterprise', label: '企业订阅', yAxisId: 'left', stackId: 's', unit: '万' },
+              { type: 'bar', dataKey: 'selfServe', label: '自助订阅', yAxisId: 'left', stackId: 's', unit: '万' },
+              { type: 'line', dataKey: 'margin', label: '毛利率', yAxisId: 'right', unit: '%' },
             ]}
           />
 
@@ -384,15 +392,6 @@ export function AnalyticsDemoPage() {
             detractors={current.nps.detractors}
           />
 
-          <DistributionBarCard
-            size="l"
-            tone="white"
-            title="收入构成"
-            total={current.distributionTotal}
-            delta={current.distributionDelta}
-            segments={current.distributionSegments}
-          />
-
           <GroupedBarChartCard
             tone="white"
             title="季度营收对比（万元）"
@@ -406,8 +405,38 @@ export function AnalyticsDemoPage() {
             ]}
           />
 
+          <DistributionBarCard
+            tone="white"
+            title="收入构成"
+            total={current.distributionTotal}
+            delta={current.distributionDelta}
+            segments={current.distributionSegments}
+          />
+
+          <LineTrendCard
+            tone="white"
+            title="月度现金流入 vs 运营成本"
+            xKey="m"
+            data={[
+              { m: '1月', inflow: 82, cost: 64 },
+              { m: '2月', inflow: 95, cost: 68 },
+              { m: '3月', inflow: 112, cost: 72 },
+              { m: '4月', inflow: 108, cost: 75 },
+              { m: '5月', inflow: 134, cost: 79 },
+              { m: '6月', inflow: 153, cost: 84 },
+            ]}
+            legends={[
+              { name: '现金流入', current: '¥153万', hue: 'accent' },
+              { name: '运营成本', current: '¥84万', hue: 'accent' },
+            ]}
+            series={[
+              { dataKey: 'inflow', label: '现金流入', hue: 'accent', strokeWidth: 2.5 },
+              { dataKey: 'cost', label: '运营成本', hue: 'accent', strokeWidth: 2.5, dashed: true },
+            ]}
+          />
+
           <FunnelCard
-            tone="periwinkle"
+            tone="accent"
             title="线索转化漏斗"
             steps={[
               { label: '官网自然访问', count: '48,200', pct: 100 },
@@ -421,38 +450,16 @@ export function AnalyticsDemoPage() {
             tone="white"
             title="大客户成单排行"
             entries={[
-              { name: '星尘科技', initials: '星', hue: 'periwinkle', score: '¥42.0万', sub: '企业版 · 300 席' },
-              { name: '蔚蓝能源', initials: '蔚', hue: 'sky', score: '¥36.5万', sub: '私有化集群' },
-              { name: '清风医疗', initials: '清', hue: 'mint', score: '¥28.0万', sub: '企业版 · 180 席' },
-              { name: '极光物流', initials: '极', hue: 'peach', score: '¥21.8万', sub: '专业版升级' },
-              { name: '云帆零售', initials: '云', hue: 'rose', score: '¥18.4万', sub: 'API 年度包' },
-            ]}
-          />
-
-          <LineTrendCard
-            tone="mint"
-            title="月度现金流入 vs 运营成本"
-            xKey="m"
-            data={[
-              { m: '1月', inflow: 82, cost: 64 },
-              { m: '2月', inflow: 95, cost: 68 },
-              { m: '3月', inflow: 112, cost: 72 },
-              { m: '4月', inflow: 108, cost: 75 },
-              { m: '5月', inflow: 134, cost: 79 },
-              { m: '6月', inflow: 153, cost: 84 },
-            ]}
-            legends={[
-              { name: '现金流入', current: '¥153万', hue: 'mint' },
-              { name: '运营成本', current: '¥84万', hue: 'peach' },
-            ]}
-            series={[
-              { dataKey: 'inflow', label: '现金流入', hue: 'mint', strokeWidth: 2.5 },
-              { dataKey: 'cost', label: '运营成本', hue: 'peach', strokeWidth: 2.5, dashed: true },
+              { name: '星尘科技', initials: '星', hue: 'accent', score: '¥42.0万', sub: '企业版 · 300 席' },
+              { name: '蔚蓝能源', initials: '蔚', hue: 'accent', score: '¥36.5万', sub: '私有化集群' },
+              { name: '清风医疗', initials: '清', hue: 'accent', score: '¥28.0万', sub: '企业版 · 180 席' },
+              { name: '极光物流', initials: '极', hue: 'accent', score: '¥21.8万', sub: '专业版升级' },
+              { name: '云帆零售', initials: '云', hue: 'accent', score: '¥18.4万', sub: 'API 年度包' },
             ]}
           />
 
           <BudgetMeterCard
-            tone="sky"
+            tone="white"
             label={current.budgetLabel}
             spent={current.budgetSpent}
             budget={current.budgetTotal}
@@ -460,7 +467,7 @@ export function AnalyticsDemoPage() {
           />
 
           <SparkMetricCard
-            tone="aqua"
+            tone="accent"
             label="企业版续费率"
             value={current.renewalSpark.value}
             unit="%"
@@ -477,18 +484,17 @@ export function AnalyticsDemoPage() {
             delta={current.seatsSpark.delta}
             points={current.seatsSpark.points}
             variant="bar"
-            hue="periwinkle"
           />
 
           <RatingCard
-            tone="lemon"
+            tone="accent"
             label="客户满意度"
             score="4.92"
             reviews={`${current.nps.responses.toLocaleString()} 份问卷`}
           />
 
           <QuoteCard
-            tone="sky-dark"
+            tone="ink"
             symbol="USD / CNY"
             price="7.214"
             changePct="-0.18%"
@@ -499,9 +505,9 @@ export function AnalyticsDemoPage() {
           <MultiMetricCard
             tone="white"
             items={[
-              { label: '日活跃团队', value: '3,412', delta: '+12%', bars: [34, 42, 38, 48, 55, 62], hue: 'sky' },
-              { label: '试用转付费', value: '12.6%', delta: '+1.8%', bars: [8, 9, 10, 11, 11, 13], hue: 'mint' },
-              { label: '工单首响', value: '6.2m', delta: '-24%', bars: [12, 11, 9, 8, 7, 6], hue: 'aqua' },
+              { label: '日活跃团队', value: '3,412', delta: '+12%', bars: [34, 42, 38, 48, 55, 62] },
+              { label: '试用转付费', value: '12.6%', delta: '+1.8%', bars: [8, 9, 10, 11, 11, 13] },
+              { label: '工单首响', value: '6.2m', delta: '-24%', bars: [12, 11, 9, 8, 7, 6] },
             ]}
           />
 
@@ -514,7 +520,7 @@ export function AnalyticsDemoPage() {
                 name: '团队版',
                 price: '¥299',
                 period: '/ 月起',
-                hue: 'sky',
+                hue: 'accent',
                 features: ['最多 20 名协作成员', '10 个工作区', '基础 API 与 Webhook'],
               },
               {
@@ -523,7 +529,7 @@ export function AnalyticsDemoPage() {
                 price: '¥899',
                 period: '/ 月起',
                 badge: '最受欢迎',
-                hue: 'periwinkle',
+                hue: 'accent',
                 highlighted: true,
                 features: ['无限协作成员与工作区', '高级分析与权限审计', '7×12 小时技术支持'],
               },
@@ -532,7 +538,7 @@ export function AnalyticsDemoPage() {
                 name: '企业版',
                 price: '定制',
                 period: '年度授权',
-                hue: 'aqua',
+                hue: 'accent',
                 features: ['私有云 / 离线部署包', 'SSO / SAML 与定制 SLA', '驻场技术支持'],
               },
             ]}

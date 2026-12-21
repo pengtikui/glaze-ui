@@ -130,8 +130,8 @@ export function PnlCalendarCard({
           </div>
         </div>
         <span
-          className="shrink-0 rounded-full px-3 py-1 font-glaze-mono text-sm font-semibold whitespace-nowrap tabular-nums"
-          style={{ backgroundColor: totalColors.pillBg, color: totalColors.ink }}
+          className="shrink-0 text-base font-semibold whitespace-nowrap tabular-nums"
+          style={{ color: totalColors.ink }}
         >
           {totalPnl}
         </span>
@@ -207,8 +207,8 @@ export function PnlCalendarCard({
               {selectedDay.day} 日
             </span>
             <span
-              className="shrink-0 rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium tabular-nums"
-              style={{ backgroundColor: selectedColors.pillBg, color: selectedColors.ink }}
+              className="shrink-0 text-xs font-medium tabular-nums"
+              style={{ color: selectedColors.ink }}
             >
               {selectedDay.label ?? formatFullPnl(selectedDay.pnl)}
             </span>

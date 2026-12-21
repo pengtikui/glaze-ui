@@ -106,7 +106,7 @@ export function AuthLoginBlock({
       {...props}
     >
       <Tile
-        tone="sky-dark"
+        tone="ink"
         className="min-w-0 justify-between gap-8 p-8 lg:col-span-5"
       >
         <div className="flex items-center justify-between gap-2">
@@ -120,7 +120,7 @@ export function AuthLoginBlock({
         </div>
 
         <div className="flex flex-col gap-3">
-          <h2 className="m-0 font-glaze-display text-3xl font-bold text-glaze-n0">
+          <h2 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-n0">
             {headline}
           </h2>
           {subtitle && (
@@ -147,7 +147,7 @@ export function AuthLoginBlock({
         className="min-w-0 justify-between gap-6 p-8 lg:col-span-7"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+          <h3 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
             {title}
           </h3>
           <SegmentedControl
@@ -237,7 +237,7 @@ export function AuthLoginBlock({
                       toast({ title: '验证码已发送', status: 'info' })
                     }
                   }}
-                  className="cursor-pointer border-0 bg-transparent p-0 text-xs font-medium text-glaze-periwinkle-700 hover:underline"
+                  className="cursor-pointer border-0 bg-transparent p-0 text-sm font-medium text-glaze-accent-700 hover:underline"
                 >
                   获取验证码
                 </button>
@@ -266,7 +266,7 @@ export function AuthLoginBlock({
                 if (onForgotPassword) onForgotPassword(email)
                 else toast({ title: '重置链接已发到邮箱', status: 'info' })
               }}
-              className="cursor-pointer border-0 bg-transparent p-0 text-sm font-medium text-glaze-periwinkle-700 hover:underline"
+              className="cursor-pointer border-0 bg-transparent p-0 text-sm font-medium text-glaze-accent-700 hover:underline"
             >
               忘记密码？
             </button>

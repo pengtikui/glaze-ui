@@ -82,8 +82,8 @@ export function QuoteCard({
           )}
         </div>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
-          style={{ backgroundColor: colors.pillBg, color: colors.ink }}
+          className="shrink-0 text-sm font-medium whitespace-nowrap tabular-nums"
+          style={{ color: colors.ink }}
         >
           {changePct}
         </span>

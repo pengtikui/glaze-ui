@@ -40,7 +40,7 @@ Extends: `React.ComponentProps<typeof BaseSwitch.Root>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue \| 'ink'` | `'mint'` | Background when on |
+| `hue?` | `Hue \| 'ink'` | `'accent'` | Background when on |
 | `size?` | `'sm' \| 'md'` | `'md'` | — |
 
 ### SwitchThumb
@@ -80,7 +80,7 @@ const SwitchSizeContext = React.createContext<'sm' | 'md'>('md')
 
 /** The switch itself; compose the text label with an outer `<label>` or Field. Renders the default SwitchThumb when children is omitted. */
 export function Switch({
-  hue = 'mint',
+  hue = 'accent',
   size = 'md',
   className,
   style,

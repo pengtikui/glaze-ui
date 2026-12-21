@@ -90,7 +90,7 @@ function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): R
  */
 export function FeatureIcon({
   icon,
-  hue = 'sky',
+  hue = 'accent',
   surface = 'soft',
   size = 'md',
   count,

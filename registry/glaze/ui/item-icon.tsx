@@ -18,7 +18,7 @@ export interface ItemIconProps extends React.ComponentProps<'span'> {
  * Use FeatureIcon for large icons such as card header icons and feature entries.
  */
 export function ItemIcon({
-  hue = 'sky',
+  hue = 'accent',
   size = 'md',
   onTone,
   className,

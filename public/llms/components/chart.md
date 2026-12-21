@@ -264,7 +264,7 @@ export function getChartTheme(tile: TileTheme): ChartTheme {
     gridColor: isDark
       ? alpha(tile.ink, 12)
       : tile.id === 'white'
-        ? 'var(--glaze-n150)'
+        ? 'var(--glaze-n100)'
         : tile.divider,
     axisColor: isDark ? alpha(tile.ink, 68) : tile.soft,
     cursorFill: isDark ? alpha(tile.ink, 8) : alpha('var(--glaze-n900)', 4.5),
@@ -290,7 +290,7 @@ export function resolveSeriesColor(
   const entry = config?.[key]
   if (entry?.color) return entry.color
   if (entry?.hue) return HUE_PALETTES[entry.hue][500]
-  return DATAVIZ_PALETTES.categorical[index % DATAVIZ_PALETTES.categorical.length]
+  return DATAVIZ_PALETTES.series[index % DATAVIZ_PALETTES.series.length]
 }
 
 /** Legend follows the given key order (Recharts sorts by name by default); keys not in the list go last */
@@ -415,7 +415,7 @@ export function ChartContainer({
           // Recharts 3 renders tick labels in a sibling `.recharts-cartesian-axis-tick-labels` layer,
           // so target the `*-tick-value` text class directly instead of `.recharts-cartesian-axis-tick text`.
           '[&_.recharts-cartesian-axis-tick-value]:fill-(--chart-axis) [&_.recharts-cartesian-axis-tick-value]:text-xs [&_.recharts-cartesian-axis-tick-value]:font-medium',
-          '[&_.recharts-polar-angle-axis-tick-value]:fill-(--chart-axis) [&_.recharts-polar-angle-axis-tick-value]:text-xs [&_.recharts-polar-angle-axis-tick-value]:font-semibold',
+          '[&_.recharts-polar-angle-axis-tick-value]:fill-(--chart-axis) [&_.recharts-polar-angle-axis-tick-value]:text-xs [&_.recharts-polar-angle-axis-tick-value]:font-medium',
           // Recharts defaults (#ccc) for grid and cursor follow the tile theme.
           "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-(--chart-grid) [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-(--chart-grid)",
           "[&_.recharts-tooltip-cursor[stroke='#ccc']]:stroke-(--chart-cursor) [&_.recharts-rectangle.recharts-tooltip-cursor[fill='#ccc']]:fill-(--chart-cursor-fill)",
@@ -561,7 +561,7 @@ export function ChartTooltipContent({
             (typeof entryPayload?.fill === 'string' ? entryPayload.fill : undefined) ??
             cfg?.color ??
             (cfg?.hue ? HUE_PALETTES[cfg.hue][500] : undefined) ??
-            DATAVIZ_PALETTES.categorical[idx % DATAVIZ_PALETTES.categorical.length]
+            DATAVIZ_PALETTES.series[idx % DATAVIZ_PALETTES.series.length]
 
           const displayName = cfg?.label ?? entry.name ?? dataKey
           const rawVal = entry.value

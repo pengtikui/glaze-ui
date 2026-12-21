@@ -65,7 +65,7 @@ export function AiReasoning({
   defaultOpen = false,
   onOpenChange,
   autoCollapse = false,
-  hue = 'lilac',
+  hue = 'accent',
   className,
   ...props
 }: AiReasoningProps) {

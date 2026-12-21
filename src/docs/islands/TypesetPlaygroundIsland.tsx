@@ -207,7 +207,7 @@ function PlaygroundBody() {
           </Slider>
         </div>
 
-        <pre className="m-0 overflow-x-auto rounded-control bg-glaze-n25 p-3 font-glaze-mono text-xs leading-[1.6] text-glaze-n900">
+        <pre className="m-0 overflow-x-auto rounded-control bg-glaze-n25 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
           {snippet}
         </pre>
       </Tile>

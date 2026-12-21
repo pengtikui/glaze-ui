@@ -284,7 +284,7 @@ export function OpsCicdConsoleBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
               {title}
             </h2>
             <StatusPill status={overallStatus.status} size="sm">
@@ -358,7 +358,7 @@ export function OpsCicdConsoleBlock({
 
         <CodeDeployCard
           size="w"
-          tone="sky"
+          tone="white"
           repo={initialDeployment.repo}
           branch={activeBranch}
           commit={initialDeployment.commit}
@@ -369,7 +369,7 @@ export function OpsCicdConsoleBlock({
 
         <MetricCard
           size="s"
-          tone="mint"
+          tone="accent"
           label="7 日构建成功率"
           value={metrics.successRate}
           unit="%"
@@ -378,7 +378,7 @@ export function OpsCicdConsoleBlock({
 
         <ProgressCard
           size="s"
-          tone="peach"
+          tone="white"
           label="单测覆盖率"
           percent={metrics.coveragePercent}
           description={metrics.coverageNote}
@@ -390,7 +390,7 @@ export function OpsCicdConsoleBlock({
           <GitCommit size={14} weight="bold" />
           <span>{commit}</span>
         </span>
-        <span className="font-glaze-mono tabular-nums">
+        <span className="tabular-nums">
           {runNumber} · {activeStage?.name ?? activeBranch}
         </span>
       </div>

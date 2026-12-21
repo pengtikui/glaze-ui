@@ -24,10 +24,9 @@ import {
 } from '@/components/ui/empty-state'
 import { HueTag } from '@/components/ui/hue-tag'
 import { SparkChart } from '@/components/ui/spark-chart'
-import { StatusPill } from '@/components/ui/status-pill'
 import { rebaseSeries } from '@/lib/finance'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import { TREND_HUES, TREND_STATUS, type Hue, type TileTone } from '@/lib/tokens'
+import { TREND_HUES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface ScreenerStock {
   symbol: string
@@ -134,7 +133,17 @@ export function StockScreenerCard({
           cell: (ctx) => {
             const pct = ctx.getValue()
             return (
-              <StatusPill status={TREND_STATUS[pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat']} showDot={false} size="sm">{`${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`}</StatusPill>
+              <span
+                className="font-medium tabular-nums"
+                style={{
+                  color:
+                    pct > 0
+                      ? TREND_HUES.up[700]
+                      : pct < 0
+                        ? TREND_HUES.down[700]
+                        : 'var(--glaze-n600)',
+                }}
+              >{`${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`}</span>
             )
           },
         }),

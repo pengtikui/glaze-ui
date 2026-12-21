@@ -60,7 +60,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       subtitle: '10.20.1.0/24',
       kind: 'az',
       badge: 'AZ-A',
-      hue: 'periwinkle',
+      hue: 'accent',
       summary: '4 节点在线',
     },
   },
@@ -89,7 +89,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       subtitle: 'anycast · 42 PoPs',
       kind: 'cdn',
       tone: 'sky-dark',
-      hue: 'sky',
+      hue: 'accent',
       status: 'normal',
       badge: 'HTTP/3',
       address: 'edge.yunfan.cloud',
@@ -118,7 +118,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       label: 'API Gateway / ALB',
       subtitle: '10.20.0.10 · TLS 1.3',
       kind: 'load-balancer',
-      hue: 'sky',
+      hue: 'accent',
       status: 'normal',
       badge: 'HA ×2',
       address: '10.20.0.10:443',
@@ -150,7 +150,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       label: 'Auth & Identity',
       subtitle: 'k8s · 6 pods',
       kind: 'service',
-      hue: 'periwinkle',
+      hue: 'accent',
       status: 'normal',
       badge: 'v3.2',
       address: 'svc-auth.prod.svc',
@@ -176,7 +176,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       label: 'Order & Billing',
       subtitle: 'k8s · 12 pods',
       kind: 'service',
-      hue: 'periwinkle',
+      hue: 'accent',
       status: 'warning',
       statusLabel: '延迟偏高',
       badge: 'v5.8',
@@ -206,7 +206,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       label: 'Redis Cluster',
       subtitle: '6 shards · 64GB',
       kind: 'cache',
-      hue: 'rose',
+      hue: 'lilac',
       status: 'normal',
       badge: '0.4ms',
       address: 'redis-prod:6379',
@@ -232,7 +232,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       label: 'PostgreSQL Primary',
       subtitle: '16vCPU · NVMe',
       kind: 'database',
-      hue: 'peach',
+      hue: 'lilac',
       status: 'normal',
       badge: 'RW Primary',
       address: 'pg-primary.db.internal',
@@ -289,7 +289,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
       label: 'PostgreSQL Replica',
       subtitle: 'Read Standby · 4ms lag',
       kind: 'database',
-      hue: 'aqua',
+      hue: 'lilac',
       status: 'normal',
       badge: 'RO Standby',
       address: 'pg-replica.db.internal',
@@ -451,7 +451,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       subtitle: '192.168.20.0/24',
       kind: 'vlan',
       badge: 'VLAN 20',
-      hue: 'peach',
+      hue: 'lilac',
       summary: '2 台 10GbE 在线',
     },
   },
@@ -465,7 +465,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       subtitle: '192.168.30.0/24',
       kind: 'vlan',
       badge: 'VLAN 30',
-      hue: 'mint',
+      hue: 'aqua',
       summary: '46 终端在线',
     },
   },
@@ -479,7 +479,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       label: '电信千兆专线 (WAN1)',
       subtitle: '2000M / 200M · 主线',
       kind: 'internet',
-      hue: 'sky',
+      hue: 'accent',
       status: 'normal',
       badge: 'Primary WAN',
       address: '218.82.xx.14',
@@ -504,7 +504,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       label: '联通宽带备线 (WAN2)',
       subtitle: '1000M / 100M · 备线',
       kind: 'internet',
-      hue: 'aqua',
+      hue: 'accent',
       status: 'normal',
       badge: 'Failover',
       address: '112.64.xx.91',
@@ -531,7 +531,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       subtitle: '192.168.1.1 · 2×10G SFP+',
       kind: 'firewall',
       tone: 'ink',
-      hue: 'coral',
+      hue: 'accent',
       status: 'normal',
       badge: 'WireGuard',
       address: '192.168.1.1',
@@ -561,7 +561,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       label: '核心万兆交换机 L3',
       subtitle: '192.168.10.2 · 8×SFP+ 10G',
       kind: 'switch',
-      hue: 'sky',
+      hue: 'accent',
       status: 'normal',
       badge: 'LACP 20G',
       address: '192.168.10.2',
@@ -590,7 +590,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       label: 'Proxmox VE 虚拟化节点',
       subtitle: '192.168.20.10 · 18 VMs',
       kind: 'server',
-      hue: 'periwinkle',
+      hue: 'lilac',
       status: 'normal',
       badge: '10GbE Fiber',
       address: '192.168.20.10',
@@ -616,7 +616,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       label: '主存储群晖 NAS',
       subtitle: '192.168.20.20 · RAID 6',
       kind: 'nas',
-      hue: 'peach',
+      hue: 'lilac',
       status: 'warning',
       statusLabel: '磁盘偏热',
       badge: '2×10G Bond',
@@ -648,7 +648,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       label: 'Wi-Fi 7 吸顶 AP 集群',
       subtitle: '192.168.30.5 · 6GHz MLO',
       kind: 'ap',
-      hue: 'mint',
+      hue: 'aqua',
       status: 'normal',
       badge: 'PoE++ 2.5G',
       address: '192.168.30.5',
@@ -892,16 +892,16 @@ export function NetworkTopologyDemoPage() {
   const hasQuickFault = faultNodeIds.includes(currentPreset.quickFaultNodeId)
 
   return (
-    <div className="flex h-dvh w-screen flex-col overflow-hidden bg-glaze-canvas text-glaze-n900">
+    <div className="glaze-accent-sky flex h-dvh w-screen flex-col overflow-hidden bg-glaze-canvas text-glaze-n900">
       {/* Top Floating Workbench Header */}
       <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-2">
         <div className="flex min-w-0 items-center gap-3">
-          <FeatureIcon icon={NetworkIcon} hue="sky" surface="solid" size={24} className="size-11 rounded-control" />
+          <FeatureIcon icon={NetworkIcon} hue="accent" surface="solid" size={24} className="size-10 rounded-control" />
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+            <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               网络拓扑
             </h1>
-            <HueTag hue={preset === 'cloud' ? 'periwinkle' : 'sky'} size="xs">
+            <HueTag hue="accent" size="xs">
               {currentPreset.badge}
             </HueTag>
           </div>

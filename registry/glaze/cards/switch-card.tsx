@@ -23,7 +23,7 @@ export function SwitchCard({
   defaultChecked = true,
   onCheckedChange,
   icon,
-  iconHue = 'mint',
+  iconHue = 'accent',
   tone = 'white',
   size = 's',
   className,

@@ -90,13 +90,13 @@ const INITIAL_MAILS: MailItem[] = [
     sender: '陈思远',
     email: 'chen@yunfan.io',
     initials: '陈',
-    hue: 'sky',
+    hue: 'accent',
     subject: '12 月版本评审纪要',
     preview: '订单导出、批量退款已通过测试，建议明天上午发布…',
     body: '团队好：\n\n12 月版本已完成：\n1. 订单导出，可选 CSV 和 Excel；\n2. 批量退款，单次最多 200 笔；\n3. 对账单按门店拆分。\n\n如无其他意见，明天上午 10:00 发布。',
     time: '10:42',
     label: '产品发布',
-    labelHue: 'periwinkle',
+    labelHue: 'accent',
     unread: true,
     starred: true,
   },
@@ -106,13 +106,13 @@ const INITIAL_MAILS: MailItem[] = [
     sender: '林知夏',
     email: 'lin@yunfan.io',
     initials: '林',
-    hue: 'mint',
+    hue: 'accent',
     subject: '华东银行私有化部署答疑',
     preview: '客户询问内网能否离线安装，以及升级包怎么分发…',
     body: 'Hi 大家，\n\n华东某银行的研发平台团队在评估私有化部署，希望在内网离线安装。我已把部署文档和离线升级方案发给对方，本周五安排一次 30 分钟的演示。',
     time: '09:18',
     label: '客户支持',
-    labelHue: 'mint',
+    labelHue: 'lilac',
     unread: true,
     starred: false,
   },
@@ -122,13 +122,13 @@ const INITIAL_MAILS: MailItem[] = [
     sender: '周明哲',
     email: 'zhou@yunfan.io',
     initials: '周',
-    hue: 'peach',
+    hue: 'accent',
     subject: '亚太边缘集群 P99 延迟优化周报',
     preview: '切换 HTTP/3 QUIC 与连接池复用后，上海/新加坡链路 P99 由 26ms 降至 18ms…',
     body: '本周完成了三地多活边缘网关的协议栈升级：\n- P99 响应耗时：26ms → 18ms（下降 30.7%）\n- 峰值吞吐容量：提升至 62k req/s\n- 证书自动续签覆盖率：100%',
     time: '昨天',
     label: '基础设施',
-    labelHue: 'peach',
+    labelHue: 'lemon',
     unread: false,
     starred: true,
   },
@@ -138,7 +138,7 @@ const INITIAL_MAILS: MailItem[] = [
     sender: '我 → 许清禾',
     email: 'xu@yunfan.io',
     initials: '我',
-    hue: 'lilac',
+    hue: 'accent',
     subject: 'Re: Q4 订阅账单与席位扩容确认',
     preview: '已核对 12 家年度企业客户的 8 折账单，可以开票。',
     body: '清禾，\n\n账单核对无误，合同记录已更新，可以开票。',
@@ -154,13 +154,13 @@ const INITIAL_MAILS: MailItem[] = [
     sender: 'GitHub Actions',
     email: 'bot@github.com',
     initials: 'CI',
-    hue: 'aqua',
+    hue: 'accent',
     subject: '[web-console] Production Build #418 Passed',
     preview: 'Build succeeded in 18.4s · 0 errors · 212 tests passed.',
     body: 'Build succeeded in 18.4s. Deployment preview is live.',
     time: '11 月 24 日',
     label: '自动化',
-    labelHue: 'aqua',
+    labelHue: 'lemon',
     unread: false,
     starred: false,
   },
@@ -193,13 +193,13 @@ export function MailDeskPage() {
         sender: `我 → ${value.to}`,
         email: value.to,
         initials: '我',
-        hue: 'periwinkle',
+        hue: 'accent',
         subject: value.subject,
         preview: value.body.slice(0, 60),
         body: value.body,
         time: '刚刚',
         label: '已发送',
-        labelHue: 'sky',
+        labelHue: 'accent',
         unread: false,
         starred: false,
       }
@@ -229,16 +229,16 @@ export function MailDeskPage() {
   const starredCount = mails.filter((m) => m.starred).length
 
   return (
-    <div className="h-screen overflow-hidden bg-glaze-canvas text-glaze-n900">
+    <div className="glaze-accent-aqua h-screen overflow-hidden bg-glaze-canvas text-glaze-n900">
       <SidebarProvider defaultOpen variant="sidebar" className="h-full min-h-0">
         <Sidebar variant="sidebar" collapsible="icon">
           <SidebarHeader className="gap-3 p-3.5">
             <div className="flex items-center gap-2.5 px-1 group-data-[collapsible=icon]/sidebar:justify-center group-data-[collapsible=icon]/sidebar:px-0">
-              <ItemIcon hue="sky" size="sm" className="rounded-icon">
+              <ItemIcon hue="accent" size="sm" className="rounded-icon">
                 <EnvelopeSimple size={18} weight="duotone" />
               </ItemIcon>
               <div className="min-w-0 group-data-[collapsible=icon]/sidebar:hidden">
-                <div className="truncate font-glaze-display text-base font-semibold text-glaze-sky-900">
+                <div className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
                   团队邮箱
                 </div>
                 <div className="truncate text-xs text-glaze-n600">desk@yunfan.io</div>
@@ -330,9 +330,9 @@ export function MailDeskPage() {
               <SidebarGroupContent>
                 <SidebarMenu>
                   {[
-                    { name: '产品发布', color: 'var(--glaze-periwinkle-500)' },
-                    { name: '客户支持', color: 'var(--glaze-aqua-500)' },
-                    { name: '基础设施', color: 'var(--glaze-peach-500)' },
+                    { name: '产品发布', color: 'var(--glaze-accent-500)' },
+                    { name: '客户支持', color: 'var(--glaze-lilac-500)' },
+                    { name: '基础设施', color: 'var(--glaze-lemon-500)' },
                   ].map((tag) => (
                     <SidebarMenuItem key={tag.name}>
                       <SidebarMenuButton
@@ -354,7 +354,7 @@ export function MailDeskPage() {
 
           <SidebarFooter className="p-3">
             <div className="flex items-center gap-2.5 rounded-inner bg-glaze-n25 p-2.5 group-data-[collapsible=icon]/sidebar:justify-center group-data-[collapsible=icon]/sidebar:bg-transparent group-data-[collapsible=icon]/sidebar:p-0">
-              <Avatar hue="periwinkle" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+              <Avatar size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
               <div className="min-w-0 group-data-[collapsible=icon]/sidebar:hidden">
                 <div className="truncate text-sm font-semibold text-glaze-n900">林知夏</div>
                 <div className="truncate text-xs text-glaze-n600">在线 · 值班中</div>
@@ -367,7 +367,7 @@ export function MailDeskPage() {
           <header className="flex h-15 shrink-0 items-center justify-between gap-3 border-b border-glaze-n100 bg-glaze-canvas px-4">
             <div className="flex items-center gap-2.5">
               <SidebarTrigger />
-              <span className="text-base font-semibold text-glaze-sky-900">
+              <span className="text-base font-semibold text-glaze-n900">
                 {VIEW_TITLE[deskView]}
               </span>
               <StatusPill status="normal" size="sm">已同步</StatusPill>
@@ -402,7 +402,7 @@ export function MailDeskPage() {
                         <button
                           type="button"
                           onClick={() => setQuery('')}
-                          className="cursor-pointer border-0 bg-transparent p-0 text-xs font-medium text-glaze-periwinkle-700"
+                          className="cursor-pointer border-0 bg-transparent p-0 text-xs font-medium text-glaze-accent-700"
                         >
                           清除筛选
                         </button>
@@ -425,8 +425,8 @@ export function MailDeskPage() {
                                 )
                               }}
                               className={cn(
-                                'flex w-full cursor-pointer flex-col gap-1.5 rounded-inner border-0 p-3.5 text-left transition-colors',
-                                isSelected ? 'bg-glaze-periwinkle-50' : 'bg-transparent hover:bg-glaze-n25',
+                                'flex w-full cursor-pointer flex-col gap-1.5 rounded-control border-0 p-3.5 text-left transition-colors',
+                                isSelected ? 'bg-glaze-accent-50' : 'bg-transparent hover:bg-glaze-n25',
                               )}
                             >
                               <div className="flex items-center justify-between gap-2">
@@ -436,15 +436,15 @@ export function MailDeskPage() {
                                     {m.sender}
                                   </span>
                                   {m.unread && (
-                                    <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />
+                                    <span className="h-2 w-2 rounded-full bg-glaze-accent-500" />
                                   )}
                                 </div>
                                 <span className="text-xs text-glaze-n600">{m.time}</span>
                               </div>
-                              <div className="truncate text-sm font-semibold text-glaze-sky-900">
+                              <div className="truncate text-sm font-medium text-glaze-n900">
                                 {m.subject}
                               </div>
-                              <div className="line-clamp-2 text-xs text-glaze-n600">
+                              <div className="line-clamp-2 text-sm text-glaze-n600">
                                 {m.preview}
                               </div>
                               <div className="pt-0.5">
@@ -460,7 +460,7 @@ export function MailDeskPage() {
                   </div>
                 </ResizablePanel>
 
-                <ResizableHandle withHandle variant="gap" hue="periwinkle" />
+                <ResizableHandle withHandle variant="gap" />
 
                 <ResizablePanel defaultSize="62%" minSize="38%">
                   {activeMail ? (
@@ -470,11 +470,11 @@ export function MailDeskPage() {
                           <div className="flex items-center gap-3">
                             <Avatar hue={activeMail.hue} size="md"><AvatarFallback>{activeMail.initials}</AvatarFallback></Avatar>
                             <div>
-                              <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+                              <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
                                 {activeMail.subject}
                               </h1>
                               <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-glaze-n600">
-                                <span className="font-semibold text-glaze-n900">
+                                <span className="font-medium text-glaze-n900">
                                   {activeMail.sender}
                                 </span>
                                 <span>&lt;{activeMail.email}&gt;</span>
@@ -505,7 +505,7 @@ export function MailDeskPage() {
                               <Star
                                 size={16}
                                 weight={activeMail.starred ? 'fill' : 'regular'}
-                                className={activeMail.starred ? 'text-glaze-peach-500' : ''}
+                                className={activeMail.starred ? 'text-glaze-accent-500' : ''}
                               />
                             </Button>
                             <Button
@@ -538,7 +538,7 @@ export function MailDeskPage() {
                         </div>
 
                         <ScrollArea className="min-h-0 flex-1 pr-2">
-                          <div className="rounded-inner bg-glaze-n25 p-5 text-base whitespace-pre-line text-glaze-n900">
+                          <div className="rounded-inner bg-glaze-n25 p-5 text-sm whitespace-pre-line text-glaze-n900">
                             {activeMail.body}
                           </div>
                         </ScrollArea>
@@ -572,7 +572,7 @@ export function MailDeskPage() {
                       </div>
                     </div>
                   ) : (
-                    <div className="flex h-full items-center justify-center rounded-tile shadow-glaze-tile bg-glaze-n0 text-sm text-glaze-n500">
+                    <div className="flex h-full items-center justify-center rounded-tile shadow-glaze-tile bg-glaze-n0 text-sm text-glaze-n600">
                       没有邮件
                     </div>
                   )}

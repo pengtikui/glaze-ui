@@ -1,8 +1,7 @@
 import { cn } from 'cn'
 import { SegmentedProgress } from '@/components/ui/progress'
-import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import { HUE_PALETTES, TILE_THEMES, type Status } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type Status } from '@/lib/tokens'
 
 export interface NpsScoreCardProps extends CardTileProps {
   /** Card title */
@@ -11,7 +10,7 @@ export interface NpsScoreCardProps extends CardTileProps {
   score: number
   /** Change vs. last period (e.g. `+6`) */
   delta?: string
-  /** Semantic status of the change pill */
+  /** Semantic status of the change, drives its text colour */
   deltaStatus?: Status
   /** Valid responses */
   responses: number
@@ -21,6 +20,13 @@ export interface NpsScoreCardProps extends CardTileProps {
   passives: number
   /** Detractor percentage (0–100) */
   detractors: number
+}
+
+const DELTA_HUES: Partial<Record<Status, Hue>> = {
+  normal: 'mint',
+  warning: 'peach',
+  error: 'coral',
+  info: 'sky',
 }
 
 export function NpsScoreCard({
@@ -85,9 +91,16 @@ export function NpsScoreCard({
 
         <div className="flex shrink-0 items-center gap-2">
           {delta && (
-            <StatusPill status={deltaStatus} showDot={false} size="sm">
+            <span
+              className="text-xs font-medium whitespace-nowrap tabular-nums"
+              style={{
+                color: DELTA_HUES[deltaStatus]
+                  ? HUE_PALETTES[DELTA_HUES[deltaStatus]][theme.dark ? 300 : 700]
+                  : theme.soft,
+              }}
+            >
               {delta}
-            </StatusPill>
+            </span>
           )}
           <span
             className="text-xs whitespace-nowrap tabular-nums"

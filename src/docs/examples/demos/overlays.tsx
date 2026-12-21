@@ -109,12 +109,12 @@ import type { ComponentDemoGroup } from '@/docs/examples/types'
 import type { Hue } from '@/lib/tokens'
 
 const TEAM_AVATARS: { label: string; hue: Hue }[] = [
-  { label: '林', hue: 'rose' },
-  { label: '周', hue: 'aqua' },
-  { label: '陈', hue: 'sky' },
-  { label: '顾', hue: 'peach' },
-  { label: '许', hue: 'mint' },
-  { label: '沈', hue: 'lilac' },
+  { label: '林', hue: 'accent' },
+  { label: '周', hue: 'sky' },
+  { label: '陈', hue: 'mint' },
+  { label: '顾', hue: 'accent' },
+  { label: '许', hue: 'sky' },
+  { label: '沈', hue: 'mint' },
 ]
 
 const SIDE_LABEL = { top: '上方', right: '右侧', bottom: '下方', left: '左侧' } as const
@@ -183,7 +183,7 @@ function DialogNestedDemo() {
         </DialogHeader>
         <DialogBody>
           <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between rounded-[16px] bg-glaze-n25 p-3.5">
+            <div className="flex items-center justify-between rounded-inner bg-glaze-n25 p-3.5">
               <div className="flex flex-col">
                 <span className="text-sm font-semibold">清理全部边缘缓存</span>
                 <span className="text-xs text-glaze-n600">将触发全球节点回源刷新</span>
@@ -229,7 +229,7 @@ function AlertDialogProgrammaticDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
       {items.map((id) => (
-        <div key={id} className="flex items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-2.5">
+        <div key={id} className="flex items-center justify-between rounded-inner bg-glaze-n25 px-4 py-2.5">
           <span className="font-glaze-mono text-sm font-medium">{id}</span>
           <Button size="sm" variant="danger" onClick={() => setTarget(id)}>
             卸载
@@ -277,7 +277,7 @@ function DrawerListDetailDemo() {
           key={node.id}
           type="button"
           onClick={() => setActive(node)}
-          className="flex cursor-pointer items-center justify-between rounded-[16px] bg-glaze-n25 px-4 py-3 text-left transition-colors hover:bg-glaze-n150"
+          className="flex cursor-pointer items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3 text-left transition-colors hover:bg-glaze-n150"
         >
           <div className="flex flex-col">
             <span className="text-sm font-semibold text-glaze-n900">{node.name}</span>
@@ -322,7 +322,7 @@ function AlertDialogControlledDemo() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogTrigger render={<Button variant="soft" hue="periwinkle">发布</Button>} />
+        <AlertDialogTrigger render={<Button variant="soft">发布</Button>} />
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>发布 v2.4.0 到生产环境？</AlertDialogTitle>
@@ -411,7 +411,7 @@ function DrawerFormFooterDemo() {
       open={open}
       onOpenChange={setOpen}
     >
-      <DrawerTrigger render={<Button variant="soft" hue="sky">新建规则</Button>} />
+      <DrawerTrigger render={<Button variant="soft">新建规则</Button>} />
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>新建告警规则</DrawerTitle>
@@ -422,16 +422,16 @@ function DrawerFormFooterDemo() {
               <FieldLabel>规则名称</FieldLabel>
               <Input defaultValue="CPU 持续超载告警" />
             </Field>
-            <Slider defaultValue={85} hue="coral">
+            <Slider defaultValue={85}>
               <div className="flex items-center justify-between">
                 <SliderLabel>触发阈值</SliderLabel>
                 <SliderValue>{([value]) => `${value}%`}</SliderValue>
               </div>
               <SliderControl />
             </Slider>
-            <label className="flex cursor-pointer items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-3 text-sm font-medium">
+            <label className="flex cursor-pointer items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3 text-sm font-medium">
               <span>同时通知飞书群</span>
-              <Switch defaultChecked hue="mint" />
+              <Switch defaultChecked />
             </label>
           </div>
         </DrawerBody>
@@ -460,7 +460,7 @@ function PopoverQuickTuneDemo() {
     <Popover>
       <PopoverTrigger
         render={
-          <Button variant="soft" hue="periwinkle">
+          <Button variant="soft">
             <SlidersHorizontal size={16} weight="bold" />
             <span>采样率 {rate}%</span>
           </Button>
@@ -472,7 +472,7 @@ function PopoverQuickTuneDemo() {
           <PopoverDescription>修改立即生效</PopoverDescription>
         </PopoverHeader>
         <div className="flex w-64 flex-col gap-4 pt-2">
-          <Slider value={rate} onValueChange={(v) => setRate(Number(v))} hue="periwinkle">
+          <Slider value={rate} onValueChange={(v) => setRate(Number(v))}>
             <div className="flex items-center justify-between">
               <SliderLabel>采样比例</SliderLabel>
               <SliderValue>{([value]) => `${value}%`}</SliderValue>
@@ -481,7 +481,7 @@ function PopoverQuickTuneDemo() {
           </Slider>
           <label className="flex cursor-pointer items-center justify-between text-sm font-medium">
             <span>异常请求全量采样</span>
-            <Switch size="sm" checked={auto} onCheckedChange={setAuto} hue="mint" />
+            <Switch size="sm" checked={auto} onCheckedChange={setAuto} />
           </label>
         </div>
       </PopoverContent>
@@ -950,11 +950,11 @@ function ProgressInteractiveDemo() {
   const [val, setVal] = React.useState(64)
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <Progress value={val} hue="sky" size="lg">
+      <Progress value={val} size="lg">
         <ProgressLabel>上传进度</ProgressLabel>
         <ProgressValue />
       </Progress>
-      <Progress value={null} hue="periwinkle" size="sm">
+      <Progress value={null} size="sm">
         <ProgressLabel>正在连接远程节点…</ProgressLabel>
       </Progress>
       <div className="flex items-center gap-2">
@@ -964,7 +964,7 @@ function ProgressInteractiveDemo() {
         <Button size="sm" variant="secondary" onClick={() => setVal((v) => Math.min(100, v + 15))}>
           +15%
         </Button>
-        <Button size="sm" variant="soft" hue="mint" onClick={() => setVal(100)}>
+        <Button size="sm" variant="soft" onClick={() => setVal(100)}>
           完成
         </Button>
       </div>
@@ -985,7 +985,6 @@ function MeterInteractiveDemo() {
         onValueChange={(v) => setLoad(Number(v))}
         min={0}
         max={100}
-        hue="sky"
       >
         <div className="flex items-center justify-between">
           <SliderLabel>模拟负载</SliderLabel>
@@ -1067,7 +1066,7 @@ function ActionBarDemo() {
             className="flex items-center justify-between rounded-control bg-glaze-n0 px-3.5 py-2 text-sm text-glaze-n800"
           >
             <span className="font-medium">{item}</span>
-            <span className="font-glaze-mono text-xs text-glaze-n500">
+            <span className="text-xs text-glaze-n600">
               {idx < selected ? '已选中' : '未选中'}
             </span>
           </div>
@@ -1286,7 +1285,7 @@ export function Example() {
         minHeight: 150,
         render: () => (
           <Dialog>
-            <DialogTrigger render={<Button variant="soft" hue="sky">发布说明</Button>} />
+            <DialogTrigger render={<Button variant="soft">发布说明</Button>} />
             <DialogContent className="max-w-[620px]">
               <DialogHeader>
                 <DialogTitle>v2.0 发布说明</DialogTitle>
@@ -1295,7 +1294,7 @@ export function Example() {
               <DialogBody>
                 <div className="flex flex-col gap-3 text-sm leading-relaxed text-glaze-n700">
                   {RELEASE_NOTES.map((note) => (
-                    <div key={note.title} className="rounded-[16px] bg-glaze-n25 p-3.5">
+                    <div key={note.title} className="rounded-inner bg-glaze-n25 p-3.5">
                       <strong className="text-glaze-n900">{note.title}</strong>
                       <p className="m-0 mt-1">{note.body}</p>
                     </div>
@@ -1330,7 +1329,7 @@ const notes = [
 export function Example() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="soft" hue="sky">发布说明</Button>} />
+      <DialogTrigger render={<Button variant="soft">发布说明</Button>} />
       <DialogContent className="max-w-[620px]">
         <DialogHeader>
           <DialogTitle>v2.0 发布说明</DialogTitle>
@@ -1339,7 +1338,7 @@ export function Example() {
         <DialogBody>
           <div className="flex flex-col gap-3">
             {notes.map((note) => (
-              <div key={note.title} className="rounded-[16px] bg-glaze-n25 p-3.5">
+              <div key={note.title} className="rounded-inner bg-glaze-n25 p-3.5">
                 <strong>{note.title}</strong>
                 <p className="m-0 mt-1">{note.body}</p>
               </div>
@@ -1477,7 +1476,7 @@ import { Button } from '@/components/ui/button'
 export function Example() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="soft" hue="periwinkle">发布</Button>} />
+      <AlertDialogTrigger render={<Button variant="soft">发布</Button>} />
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>发布 v2.4.0 到生产环境？</AlertDialogTitle>
@@ -1650,7 +1649,7 @@ export function Example() {
       open={open}
       onOpenChange={setOpen}
     >
-      <DrawerTrigger render={<Button variant="soft" hue="sky">新建规则</Button>} />
+      <DrawerTrigger render={<Button variant="soft">新建规则</Button>} />
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>新建告警规则</DrawerTitle>
@@ -1881,7 +1880,7 @@ export function Example() {
   const [rate, setRate] = React.useState(60)
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="soft" hue="periwinkle">采样率 {rate}%</Button>} />
+      <PopoverTrigger render={<Button variant="soft">采样率 {rate}%</Button>} />
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>链路采样</PopoverTitle>
@@ -2029,14 +2028,14 @@ export function Example() {
         <PreviewCard>
           <PreviewCardTrigger
             render={
-              <a href="#preview" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-periwinkle-700 underline">
+              <a href="#preview" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-accent-700 underline">
                 order-service
               </a>
             }
           />
           <PreviewCardContent>
             <div className="flex flex-col gap-1.5">
-              <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">订单服务</span>
+              <span className="font-glaze-display text-base font-semibold text-glaze-n900">订单服务</span>
               <p className="m-0 text-sm text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
             </div>
           </PreviewCardContent>
@@ -2054,7 +2053,7 @@ export function Example() {
       <PreviewCardTrigger render={<a href="#">order-service</a>} />
       <PreviewCardContent>
         <div className="flex flex-col gap-1.5">
-          <span className="font-bold">订单服务</span>
+          <span className="font-semibold">订单服务</span>
           <p className="text-sm text-glaze-n700">处理下单、支付回调与退款，由交易组维护。</p>
         </div>
       </PreviewCardContent>
@@ -2072,7 +2071,7 @@ export function Example() {
             <PreviewCard>
               <PreviewCardTrigger
                 render={
-                  <a href="#example-member-and-metric" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-sky-900 underline decoration-glaze-periwinkle-500/50 underline-offset-4">
+                  <a href="#example-member-and-metric" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-n900 underline decoration-glaze-accent-500/50 underline-offset-4">
                     @林知行
                   </a>
                 }
@@ -2080,7 +2079,7 @@ export function Example() {
               <PreviewCardContent side="bottom">
                 <div className="flex w-60 flex-col gap-2.5">
                   <div className="flex items-center gap-2.5">
-                    <Avatar hue="periwinkle" size="md"><AvatarFallback>林</AvatarFallback></Avatar>
+                    <Avatar size="md"><AvatarFallback>林</AvatarFallback></Avatar>
                     <div className="flex flex-col">
                       <span className="text-sm font-semibold text-glaze-n900">林知行</span>
                       <span className="text-xs text-glaze-n600">前端工程师</span>
@@ -2088,7 +2087,7 @@ export function Example() {
                   </div>
                   <div className="flex items-center justify-between">
                     <StatusPill status="normal" size="sm">在线</StatusPill>
-                    <HueTag hue="sky" size="xs">交易组</HueTag>
+                    <HueTag size="xs">交易组</HueTag>
                   </div>
                 </div>
               </PreviewCardContent>
@@ -2097,7 +2096,7 @@ export function Example() {
             <PreviewCard>
               <PreviewCardTrigger
                 render={
-                  <a href="#example-member-and-metric" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-mint-700 underline decoration-glaze-mint-700/40 underline-offset-4">
+                  <a href="#example-member-and-metric" onClick={(e) => e.preventDefault()} className="font-semibold text-glaze-accent-700 underline decoration-glaze-accent-700/40 underline-offset-4">
                     cn-sh-edge-01 (48.2k/s)
                   </a>
                 }
@@ -2106,9 +2105,9 @@ export function Example() {
                 <div className="flex w-56 flex-col gap-2">
                   <div className="flex items-baseline justify-between">
                     <span className="text-xs font-medium text-glaze-n900">近 6 小时吞吐</span>
-                    <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">48.2k/s</span>
+                    <span className="font-glaze-display text-base font-semibold text-glaze-n900">48.2k/s</span>
                   </div>
-                  <SparkChart data={[31, 36, 33, 42, 45, 48]} variant="area" hue="mint" className="h-10.5" showTooltip={false} />
+                  <SparkChart data={[31, 36, 33, 42, 45, 48]} variant="area" className="h-10.5" showTooltip={false} />
                 </div>
               </PreviewCardContent>
             </PreviewCard>
@@ -2129,9 +2128,9 @@ export function Example() {
       <PreviewCardContent side="bottom">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2.5">
-            <Avatar hue="periwinkle"><AvatarFallback>林</AvatarFallback></Avatar>
+            <Avatar><AvatarFallback>林</AvatarFallback></Avatar>
             <div>
-              <div className="font-bold">林知行</div>
+              <div className="font-semibold">林知行</div>
               <div className="text-xs text-glaze-n600">前端工程师</div>
             </div>
           </div>
@@ -2155,7 +2154,7 @@ export function Example() {
                     <a
                       href="#example-placements"
                       onClick={(e) => e.preventDefault()}
-                      className="rounded-full bg-glaze-n25 px-3.5 py-1.5 font-semibold text-glaze-sky-900 no-underline hover:bg-glaze-periwinkle-100"
+                      className="rounded-full bg-glaze-n25 px-3.5 py-1.5 font-semibold text-glaze-n900 no-underline hover:bg-glaze-accent-100"
                     >
                       {SIDE_LABEL[side]}
                     </a>
@@ -2212,7 +2211,7 @@ export function Example() {
               render={
                 <a
                   href="#example-delay-and-align"
-                  className="font-semibold text-glaze-periwinkle-700 underline underline-offset-4"
+                  className="font-semibold text-glaze-accent-700 underline underline-offset-4"
                 >
                   order-api-v2
                 </a>
@@ -2301,7 +2300,7 @@ export function Example() {
             <Tooltip>
               <TooltipTrigger
                 render={
-                  <Button size="sm" variant="soft" hue="sky">
+                  <Button size="sm" variant="soft">
                     <Info size={14} weight="bold" />
                     <span>无延迟</span>
                   </Button>
@@ -2765,15 +2764,15 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex w-full max-w-md flex-col gap-5">
-          <Progress value={72} hue="periwinkle">
+          <Progress value={72}>
             <ProgressLabel>镜像同步进度</ProgressLabel>
             <ProgressValue />
           </Progress>
           <SegmentedProgress
             segments={[
-              { value: 42, color: 'var(--glaze-periwinkle-500)', label: '计算' },
-              { value: 26, color: 'var(--glaze-aqua-500)', label: '存储' },
-              { value: 18, color: 'var(--glaze-peach-500)', label: '缓存' },
+              { value: 42, color: 'var(--glaze-accent-700)', label: '计算' },
+              { value: 26, color: 'var(--glaze-accent-500)', label: '存储' },
+              { value: 18, color: 'var(--glaze-accent-300)', label: '缓存' },
             ]}
           />
         </div>
@@ -2783,15 +2782,15 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-col gap-5">
-      <Progress value={72} hue="periwinkle">
+      <Progress value={72}>
         <ProgressLabel>镜像同步进度</ProgressLabel>
         <ProgressValue />
       </Progress>
       <SegmentedProgress
         segments={[
-          { value: 42, color: 'var(--glaze-periwinkle-500)', label: '计算' },
-          { value: 26, color: 'var(--glaze-aqua-500)', label: '存储' },
-          { value: 18, color: 'var(--glaze-peach-500)', label: '缓存' },
+          { value: 42, color: 'var(--glaze-accent-700)', label: '计算' },
+          { value: 26, color: 'var(--glaze-accent-500)', label: '存储' },
+          { value: 18, color: 'var(--glaze-accent-300)', label: '缓存' },
         ]}
       />
     </div>
@@ -2805,9 +2804,9 @@ export function Example() {
         minHeight: 170,
         render: () => (
           <div className="flex flex-wrap items-center gap-6">
-            <ProgressRing value={88} size={72} strokeWidth={7} hue="mint" showValue />
-            <ProgressRing value={64} size={72} strokeWidth={7} hue="sky" showValue />
-            <ProgressRing value={42} size={72} strokeWidth={7} hue="periwinkle" showValue />
+            <ProgressRing value={88} size={72} strokeWidth={7} showValue />
+            <ProgressRing value={64} size={72} strokeWidth={7} hue="mint" showValue />
+            <ProgressRing value={42} size={72} strokeWidth={7} hue="ink" showValue />
             <ProgressRing value={95} size={72} strokeWidth={7} hue="coral" showValue />
           </div>
         ),
@@ -2816,8 +2815,8 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex items-center gap-6">
-      <ProgressRing value={88} size={72} strokeWidth={7} hue="mint" showValue />
-      <ProgressRing value={64} size={72} strokeWidth={7} hue="sky" showValue />
+      <ProgressRing value={88} size={72} strokeWidth={7} showValue />
+      <ProgressRing value={64} size={72} strokeWidth={7} hue="mint" showValue />
       <ProgressRing value={95} size={72} strokeWidth={7} hue="coral" showValue />
     </div>
   )
@@ -2836,11 +2835,11 @@ export function Example() {
   const [val, setVal] = React.useState(64)
   return (
     <div className="flex flex-col gap-4">
-      <Progress value={val} hue="sky" size="lg">
+      <Progress value={val} size="lg">
         <ProgressLabel>上传进度</ProgressLabel>
         <ProgressValue />
       </Progress>
-      <Progress value={null} hue="periwinkle" size="sm">
+      <Progress value={null} size="sm">
         <ProgressLabel>正在连接远程节点…</ProgressLabel>
       </Progress>
       <Button size="sm" onClick={() => setVal((v) => Math.min(100, v + 15))}>+15%</Button>
@@ -2869,7 +2868,7 @@ export function Example() {
                 </Progress>
               </div>
             </Tile>
-            <Tile tone="sky-dark" className="min-h-0 justify-center gap-3 p-5">
+            <Tile tone="ink" className="min-h-0 justify-center gap-3 p-5">
               <Progress value={84} size="md">
                 <ProgressLabel>夜间备份</ProgressLabel>
                 <ProgressValue />
@@ -2895,7 +2894,7 @@ export function Example() {
           </div>
         </ProgressRing>
       </Tile>
-      <Tile tone="sky-dark" className="gap-3 p-5">
+      <Tile tone="ink" className="gap-3 p-5">
         <Progress value={84}>
           <ProgressLabel>夜间备份</ProgressLabel>
           <ProgressValue />
@@ -2985,7 +2984,7 @@ export function Example() {
         title: '范围与颜色',
         render: () => (
           <div className="flex w-full max-w-md flex-col gap-4">
-            <Meter value={680} min={0} max={1024} hue="periwinkle">
+            <Meter value={680} min={0} max={1024} hue="accent">
               <MeterLabel>对象存储配额</MeterLabel>
               <MeterValue>680 / 1,024 GB</MeterValue>
             </Meter>
@@ -3000,7 +2999,7 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-col gap-4">
-      <Meter value={680} min={0} max={1024} hue="periwinkle">
+      <Meter value={680} min={0} max={1024} hue="accent">
         <MeterLabel>对象存储配额</MeterLabel>
         <MeterValue>680 / 1,024 GB</MeterValue>
       </Meter>
@@ -3053,13 +3052,13 @@ export function Example() {
       render: () => (
         <div className="flex flex-wrap items-center gap-6">
           <div className="flex items-center gap-2.5">
-            <Avatar hue="rose" size="sm">
+            <Avatar size="sm">
               <AvatarFallback>林</AvatarFallback>
             </Avatar>
-            <Avatar hue="aqua" size="md">
+            <Avatar hue="sky" size="md">
               <AvatarFallback>周</AvatarFallback>
             </Avatar>
-            <Avatar hue="periwinkle" size="lg">
+            <Avatar size="lg">
               <AvatarFallback>陈</AvatarFallback>
             </Avatar>
           </div>
@@ -3084,15 +3083,15 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex items-center gap-6">
-      <Avatar hue="aqua">
+      <Avatar hue="sky">
         <AvatarImage src="/avatars/zhou.png" alt="周然" />
         <AvatarFallback>周</AvatarFallback>
       </Avatar>
       <AvatarGroup>
-        <Avatar hue="rose" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
-        <Avatar hue="aqua" size="sm"><AvatarFallback>周</AvatarFallback></Avatar>
-        <Avatar hue="sky" size="sm"><AvatarFallback>陈</AvatarFallback></Avatar>
-        <Avatar hue="peach" size="sm"><AvatarFallback>顾</AvatarFallback></Avatar>
+        <Avatar size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+        <Avatar hue="sky" size="sm"><AvatarFallback>周</AvatarFallback></Avatar>
+        <Avatar hue="mint" size="sm"><AvatarFallback>陈</AvatarFallback></Avatar>
+        <Avatar size="sm"><AvatarFallback>顾</AvatarFallback></Avatar>
         <AvatarGroupCount size="sm">+1</AvatarGroupCount>
       </AvatarGroup>
     </div>
@@ -3114,7 +3113,7 @@ export function Example() {
               <AvatarFallback>B</AvatarFallback>
             </Avatar>
             <div className="relative inline-flex">
-              <Avatar hue="periwinkle" size="md" className="ring-2 ring-glaze-n0">
+              <Avatar size="md" className="ring-2 ring-glaze-n0">
                 <AvatarFallback>陈</AvatarFallback>
               </Avatar>
               <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-glaze-n0 p-0.5">
@@ -3122,7 +3121,7 @@ export function Example() {
               </span>
             </div>
             <div className="relative inline-flex">
-              <Avatar hue="peach" size="lg" className="ring-2 ring-glaze-n0">
+              <Avatar hue="mint" size="lg" className="ring-2 ring-glaze-n0">
                 <AvatarFallback>陆</AvatarFallback>
               </Avatar>
               <span className="absolute right-0 bottom-0 rounded-full bg-glaze-n0 p-0.5">
@@ -3137,7 +3136,7 @@ import { StatusDot } from '@/components/ui/status-dot'
 export function Example() {
   return (
     <div className="relative inline-flex">
-      <Avatar hue="periwinkle" size="md" className="ring-2 ring-glaze-n0">
+      <Avatar size="md" className="ring-2 ring-glaze-n0">
         <AvatarFallback>陈</AvatarFallback>
       </Avatar>
       <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-glaze-n0 p-0.5">
@@ -3178,12 +3177,12 @@ export function Example() {
 import type { Hue } from '@/lib/tokens'
 
 const viewers: { name: string; hue: Hue }[] = [
-  { name: '林', hue: 'rose' },
-  { name: '周', hue: 'aqua' },
-  { name: '陈', hue: 'sky' },
-  { name: '顾', hue: 'peach' },
-  { name: '许', hue: 'mint' },
-  { name: '沈', hue: 'lilac' },
+  { name: '林', hue: 'accent' },
+  { name: '周', hue: 'sky' },
+  { name: '陈', hue: 'mint' },
+  { name: '顾', hue: 'accent' },
+  { name: '许', hue: 'sky' },
+  { name: '沈', hue: 'mint' },
 ]
 
 export function Example() {
@@ -3211,16 +3210,16 @@ export function Example() {
                 <AvatarImage src={AVATAR_SAMPLE_DATA_URI} alt="林致远" />
                 <AvatarFallback>林</AvatarFallback>
               </Avatar>
-              <Avatar hue="coral" size="lg">
+              <Avatar size="lg">
                 <AvatarImage src="/invalid-avatar-path.png" alt="加载失败兜底" />
                 <AvatarFallback>陈</AvatarFallback>
               </Avatar>
             </div>
-            <Tile tone="sky" className="min-h-0 flex-row items-center gap-3 px-4 py-3">
+            <Tile tone="accent" className="min-h-0 flex-row items-center gap-3 px-4 py-3">
               <AvatarGroup>
-                <Avatar hue="rose" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
-                <Avatar hue="mint" size="sm"><AvatarFallback>周</AvatarFallback></Avatar>
-                <Avatar hue="peach" size="sm"><AvatarFallback>顾</AvatarFallback></Avatar>
+                <Avatar size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+                <Avatar hue="sky" size="sm"><AvatarFallback>周</AvatarFallback></Avatar>
+                <Avatar hue="mint" size="sm"><AvatarFallback>顾</AvatarFallback></Avatar>
                 <AvatarGroupCount size="sm">+5</AvatarGroupCount>
               </AvatarGroup>
               <span className="text-xs font-medium">协作中</span>
@@ -3243,10 +3242,10 @@ export function Example() {
         <AvatarImage src="/avatars/lin.png" alt="林致远" />
         <AvatarFallback>林</AvatarFallback>
       </Avatar>
-      <Tile tone="sky" className="flex-row items-center gap-3 px-4 py-3">
+      <Tile tone="accent" className="flex-row items-center gap-3 px-4 py-3">
         <AvatarGroup>
-          <Avatar hue="rose" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
-          <Avatar hue="mint" size="sm"><AvatarFallback>周</AvatarFallback></Avatar>
+          <Avatar size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+          <Avatar hue="sky" size="sm"><AvatarFallback>周</AvatarFallback></Avatar>
           <AvatarGroupCount size="sm">+5</AvatarGroupCount>
         </AvatarGroup>
       </Tile>
@@ -3347,7 +3346,7 @@ export function Example() {
                 <AlertTitle>定时归档任务已暂停</AlertTitle>
               </AlertContent>
             </Alert>
-            <Alert hue="lilac" variant="tinted">
+            <Alert hue="accent" variant="tinted">
               <AlertIcon>
                 <Lightning size={16} weight="duotone" />
               </AlertIcon>
@@ -3383,7 +3382,7 @@ export function Example() {
           <AlertTitle>定时归档任务已暂停</AlertTitle>
         </AlertContent>
       </Alert>
-      <Alert hue="lilac" variant="tinted">
+      <Alert hue="accent" variant="tinted">
         <AlertIcon><Lightning size={16} weight="duotone" /></AlertIcon>
         <AlertContent>
           <AlertTitle>已启用边缘加速引擎</AlertTitle>

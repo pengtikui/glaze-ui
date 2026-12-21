@@ -34,7 +34,7 @@ type CrmView = 'table' | 'board' | 'fulfillment' | 'forecast'
 
 const CRM_COLUMNS: KanbanColumn[] = [
   { id: 'lead', title: '线索跟进', hue: 'sky' },
-  { id: 'demo', title: '方案演示', hue: 'periwinkle', limit: 4 },
+  { id: 'demo', title: '方案演示', hue: 'accent', limit: 4 },
   { id: 'approval', title: '商务审批', hue: 'peach', limit: 3 },
   { id: 'won', title: '已签约', hue: 'mint' },
 ]
@@ -45,10 +45,10 @@ const CRM_DEALS: KanbanBoardState = {
       id: 'D-101',
       title: '星海智算科技 · 私有云算力采购',
       tag: '¥12万',
-      tagHue: 'sky',
+      tagHue: 'accent',
       priority: 'medium',
       assignee: '陈',
-      assigneeHue: 'sky',
+      assigneeHue: 'accent',
       due: '12-14',
       comments: 3,
       points: 12,
@@ -57,10 +57,10 @@ const CRM_DEALS: KanbanBoardState = {
       id: 'D-102',
       title: '青云物流集团 · 多仓调度中台',
       tag: '¥12.5万',
-      tagHue: 'sky',
+      tagHue: 'accent',
       priority: 'low',
       assignee: '许',
-      assigneeHue: 'mint',
+      assigneeHue: 'accent',
       due: '12-18',
       comments: 2,
       points: 13,
@@ -71,10 +71,10 @@ const CRM_DEALS: KanbanBoardState = {
       id: 'D-103',
       title: '华东商业银行 · 企业版年度席位',
       tag: '¥34万',
-      tagHue: 'periwinkle',
+      tagHue: 'accent',
       priority: 'high',
       assignee: '周',
-      assigneeHue: 'periwinkle',
+      assigneeHue: 'accent',
       due: '12-09',
       comments: 7,
       points: 34,
@@ -83,10 +83,10 @@ const CRM_DEALS: KanbanBoardState = {
       id: 'D-104',
       title: '极光零售云 · 门店数据同步套件',
       tag: '¥17万',
-      tagHue: 'periwinkle',
+      tagHue: 'accent',
       priority: 'medium',
       assignee: '林',
-      assigneeHue: 'lilac',
+      assigneeHue: 'accent',
       due: '12-12',
       comments: 4,
       points: 17,
@@ -97,10 +97,10 @@ const CRM_DEALS: KanbanBoardState = {
       id: 'D-105',
       title: '明远医药研发 · 合规审计模块',
       tag: '¥22.6万',
-      tagHue: 'peach',
+      tagHue: 'accent',
       priority: 'high',
       assignee: '周',
-      assigneeHue: 'peach',
+      assigneeHue: 'accent',
       due: '12-06',
       comments: 6,
       points: 23,
@@ -109,10 +109,10 @@ const CRM_DEALS: KanbanBoardState = {
       id: 'D-106',
       title: '智联汽车工厂 · 边缘节点集群',
       tag: '¥16万',
-      tagHue: 'peach',
+      tagHue: 'accent',
       priority: 'medium',
       assignee: '陆',
-      assigneeHue: 'aqua',
+      assigneeHue: 'accent',
       due: '12-10',
       comments: 2,
       points: 16,
@@ -123,10 +123,10 @@ const CRM_DEALS: KanbanBoardState = {
       id: 'D-107',
       title: '云帆跨境支付 · 全球风控引擎',
       tag: '¥41.2万',
-      tagHue: 'mint',
+      tagHue: 'accent',
       priority: 'high',
       assignee: '陈',
-      assigneeHue: 'mint',
+      assigneeHue: 'accent',
       due: '12-01',
       comments: 9,
       points: 41,
@@ -135,10 +135,10 @@ const CRM_DEALS: KanbanBoardState = {
       id: 'D-108',
       title: '天枢能源监控 · 全网遥测平台',
       tag: '¥28万',
-      tagHue: 'mint',
+      tagHue: 'accent',
       priority: 'medium',
       assignee: '林',
-      assigneeHue: 'sky',
+      assigneeHue: 'accent',
       due: '12-03',
       comments: 5,
       points: 28,
@@ -174,7 +174,7 @@ export function CrmPipelinePage() {
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+          <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
             订单与商机
           </h1>
 
@@ -246,8 +246,8 @@ export function CrmPipelinePage() {
                     { month: '11月', revenue: 79, arp: 12.6 },
                   ]}
                   series={[
-                    { type: 'bar', dataKey: 'revenue', label: '回款额', hue: 'periwinkle', unit: '万' },
-                    { type: 'line', dataKey: 'arp', label: '平均客单', hue: 'mint', yAxisId: 'right', unit: '万' },
+                    { type: 'bar', dataKey: 'revenue', label: '回款额', unit: '万' },
+                    { type: 'line', dataKey: 'arp', label: '平均客单', yAxisId: 'right', unit: '万' },
                   ]}
                 />
               </div>
@@ -262,10 +262,10 @@ export function CrmPipelinePage() {
                   totalValue="¥294.0"
                   unit="万"
                   regions={[
-                    { code: 'EC', name: '华东大区', value: '¥118.4万', percent: 40, delta: '+16.2%', deltaStatus: 'normal', hue: 'periwinkle' },
-                    { code: 'NC', name: '华北大区', value: '¥76.5万', percent: 26, delta: '+9.8%', deltaStatus: 'normal', hue: 'sky' },
-                    { code: 'SC', name: '华南大区', value: '¥61.2万', percent: 21, delta: '+11.4%', deltaStatus: 'normal', hue: 'mint' },
-                    { code: 'SW', name: '西南大区', value: '¥37.9万', percent: 13, delta: '+4.1%', deltaStatus: 'info', hue: 'peach' },
+                    { code: 'EC', name: '华东大区', value: '¥118.4万', percent: 40, delta: '+16.2%', deltaStatus: 'normal', hue: 'accent' },
+                    { code: 'NC', name: '华北大区', value: '¥76.5万', percent: 26, delta: '+9.8%', deltaStatus: 'normal', hue: 'accent' },
+                    { code: 'SC', name: '华南大区', value: '¥61.2万', percent: 21, delta: '+11.4%', deltaStatus: 'normal', hue: 'accent' },
+                    { code: 'SW', name: '西南大区', value: '¥37.9万', percent: 13, delta: '+4.1%', deltaStatus: 'info', hue: 'accent' },
                   ]}
                   onSelect={(code) =>
                     toast({ title: `已筛选区域 ${code}`, status: 'info' })
@@ -280,8 +280,8 @@ export function CrmPipelinePage() {
                   confidence="98.6%"
                   uplift="+14.8%"
                   variants={[
-                    { id: 'a', name: '对照组 · 传统表单', rate: '4.12%', percent: 62, samples: '3,840 访客', hue: 'sky' },
-                    { id: 'b', name: '实验组 · 席位试算器', rate: '4.73%', percent: 84, samples: '3,910 访客', winner: true, hue: 'mint' },
+                    { id: 'a', name: '对照组 · 传统表单', rate: '4.12%', percent: 62, samples: '3,840 访客' },
+                    { id: 'b', name: '实验组 · 席位试算器', rate: '4.73%', percent: 84, samples: '3,910 访客', winner: true },
                   ]}
                   onShip={(variantId) =>
                     toast({
@@ -293,7 +293,7 @@ export function CrmPipelinePage() {
                 />
 
                 <NpsScoreCard
-                  tone="sky"
+                  tone="accent"
                   title="企业客户净推荐值"
                   score={64}
                   delta="+6"

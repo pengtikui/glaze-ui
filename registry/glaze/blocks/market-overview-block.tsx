@@ -317,7 +317,7 @@ function BreadthTile({ buckets }: { buckets: MarketBreadthBucket[] }) {
   ]
 
   return (
-    <Tile tone="white" size="w" className="justify-between gap-3">
+    <Tile tone="white" size="w" className="justify-start gap-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <span className="text-base font-semibold">涨跌分布</span>
         <div className="flex items-center gap-3 text-xs text-glaze-n700">
@@ -325,7 +325,7 @@ function BreadthTile({ buckets }: { buckets: MarketBreadthBucket[] }) {
             <span key={item.label} className="inline-flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
               {item.label}
-              <span className="font-glaze-mono font-bold text-glaze-n900 tabular-nums">
+              <span className="font-medium text-glaze-n900 tabular-nums">
                 {item.value.toLocaleString('zh-CN')}
               </span>
             </span>
@@ -336,17 +336,18 @@ function BreadthTile({ buckets }: { buckets: MarketBreadthBucket[] }) {
       <div
         role="img"
         aria-label={`涨跌家数分布：${legend.map((item) => `${item.label} ${item.value} 家`).join('，')}`}
-        className="flex h-[104px] items-end gap-1.5"
+        className="flex min-h-26 flex-1 items-stretch gap-1.5"
       >
         {buckets.map((bucket) => (
-          <div key={bucket.label} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
-            <span className="font-glaze-mono text-xs font-medium text-glaze-n700 tabular-nums">
+          <div key={bucket.label} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+            <span aria-hidden className="min-h-0" style={{ flex: `${peak - bucket.count} 1 0%` }} />
+            <span className="text-xs font-medium text-glaze-n700 tabular-nums">
               {bucket.count}
             </span>
             <span
-              className="w-full rounded-t-[6px] rounded-b-[2px]"
+              className="min-h-1 w-full rounded-t-thumb rounded-b-xs"
               style={{
-                height: `${Math.max((bucket.count / peak) * 68, 3)}px`,
+                flex: `${bucket.count} 1 0%`,
                 backgroundColor: TREND_COLOR[bucket.trend],
               }}
             />
@@ -370,16 +371,16 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
         <span className="shrink-0 text-xs text-glaze-n600">{unit}</span>
       </div>
 
-      <ul className="m-0 flex flex-1 list-none flex-col gap-3 p-0">
+      <ul className="m-0 flex flex-1 list-none flex-col justify-between gap-3 p-0">
         {flows.map((flow) => {
           const inflow = flow.net >= 0
           const width = `${(Math.abs(flow.net) / peak) * 50}%`
           return (
             <li key={flow.name} className="flex flex-col gap-1">
               <div className="flex items-baseline justify-between gap-2 text-sm">
-                <span className="truncate font-semibold">{flow.name}</span>
+                <span className="truncate font-medium">{flow.name}</span>
                 <span
-                  className="shrink-0 font-glaze-mono font-bold tabular-nums"
+                  className="shrink-0 font-medium tabular-nums"
                   style={{ color: inflow ? TREND_HUES.up[700] : TREND_HUES.down[700] }}
                 >
                   {signed(flow.net)}
@@ -401,7 +402,7 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
         })}
       </ul>
 
-      <div className="flex items-baseline justify-between gap-2 rounded-control bg-glaze-n25 px-3 py-2.5">
+      <div className="flex items-baseline justify-between gap-2 border-t border-glaze-n100 pt-3.5">
         <span className="text-xs text-glaze-n700">主力净流入</span>
         <span
           className="font-glaze-display text-base font-semibold tabular-nums"
@@ -443,7 +444,7 @@ export function MarketOverviewBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-xl font-semibold text-glaze-sky-900">{title}</span>
+          <span className="font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">{title}</span>
           {subtitle && <span className="text-sm text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">

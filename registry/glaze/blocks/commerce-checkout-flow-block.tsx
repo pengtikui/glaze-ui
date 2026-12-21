@@ -16,7 +16,6 @@ import { CheckIcon } from '@/components/icons/check'
 import { Button } from '@/components/ui/button'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Field, FieldLabel } from '@/components/ui/field'
-import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { RollingNumber } from '@/components/ui/rolling-number'
@@ -108,7 +107,7 @@ const DEFAULT_ITEMS: CheckoutCartItem[] = [
     spec: '含无限项目 · 审计日志 · 优先响应',
     price: 1680,
     quantity: 2,
-    hue: 'periwinkle',
+    hue: 'accent',
   },
   {
     id: 'addon-ai-pack',
@@ -116,7 +115,7 @@ const DEFAULT_ITEMS: CheckoutCartItem[] = [
     spec: '500 万 Token / 月 · 跨工作区共享',
     price: 490,
     quantity: 1,
-    hue: 'sky',
+    hue: 'accent',
   },
   {
     id: 'kit-hardware-key',
@@ -124,7 +123,7 @@ const DEFAULT_ITEMS: CheckoutCartItem[] = [
     spec: 'USB-C + NFC · 顺丰次日达',
     price: 360,
     quantity: 1,
-    hue: 'mint',
+    hue: 'accent',
   },
 ]
 
@@ -274,26 +273,26 @@ export function CommerceCheckoutFlowBlock({
           <FeatureIcon icon={CheckIcon} hue="mint" surface="tinted" size="lg" />
           <div className="flex flex-col items-center gap-1.5">
             <StatusPill status="normal" size="sm">支付成功</StatusPill>
-            <h2 className="m-0 font-glaze-display text-2xl font-bold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-2xl font-semibold tracking-tight text-glaze-n900">
               订单已确认
             </h2>
-            <p className="m-0 font-glaze-mono text-sm text-glaze-n600">
-              {submittedOrder.orderNo} · 实付 ¥{submittedOrder.total.toLocaleString()}
+            <p className="m-0 text-sm text-glaze-n600">
+              <span className="font-glaze-mono">{submittedOrder.orderNo}</span> · 实付 ¥{submittedOrder.total.toLocaleString()}
             </p>
           </div>
 
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 rounded-inner bg-glaze-n25 p-4 text-left sm:grid-cols-2">
             <div>
               <div className="text-xs text-glaze-n600">收件人与邮箱</div>
-              <div className="mt-1 text-sm font-semibold text-glaze-n900">
+              <div className="mt-1 text-sm font-medium text-glaze-n900">
                 {submittedOrder.address.recipient} · {submittedOrder.address.phone}
               </div>
-              <div className="mt-0.5 text-xs text-glaze-n600">{submittedOrder.address.email}</div>
+              <div className="mt-0.5 text-sm text-glaze-n600">{submittedOrder.address.email}</div>
             </div>
             <div>
               <div className="text-xs text-glaze-n600">支付方式与地址</div>
-              <div className="mt-1 text-sm font-semibold text-glaze-n900">{methodLabel}</div>
-              <div className="mt-0.5 line-clamp-1 text-xs text-glaze-n600">
+              <div className="mt-1 text-sm font-medium text-glaze-n900">{methodLabel}</div>
+              <div className="mt-0.5 line-clamp-1 text-sm text-glaze-n600">
                 {submittedOrder.address.street}
               </div>
             </div>
@@ -317,13 +316,13 @@ export function CommerceCheckoutFlowBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
+          <div className="flex flex-wrap items-baseline gap-2.5">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
               {title}
             </h2>
-            <HueTag hue="periwinkle" size="sm">
+            <span className="text-sm text-glaze-n600 tabular-nums">
               共 {totalCount} 件
-            </HueTag>
+            </span>
           </div>
           {subtitle && (
             <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
@@ -331,7 +330,7 @@ export function CommerceCheckoutFlowBlock({
         </div>
 
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-glaze-n600">
-          <LockSimple size={14} weight="bold" className="text-glaze-mint-700" />
+          <LockSimple size={14} weight="bold" />
           <span>TLS 加密结算</span>
         </span>
       </div>
@@ -341,7 +340,7 @@ export function CommerceCheckoutFlowBlock({
           <Tile size="f" tone="white" className="justify-start gap-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <ShoppingBag size={18} weight="duotone" className="text-glaze-periwinkle-700" />
+                <ShoppingBag size={18} weight="duotone" className="text-glaze-accent-700" />
                 <span className="font-glaze-display text-base font-semibold">商品清单</span>
               </div>
               {items.length === 0 && (
@@ -356,40 +355,40 @@ export function CommerceCheckoutFlowBlock({
                 清单暂无商品
               </div>
             ) : (
-              <div className="flex flex-col gap-2.5">
+              <div className="flex flex-col">
                 {items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
+                    className="flex flex-wrap items-center justify-between gap-3 border-t border-glaze-n100 py-3 first:border-t-0 first:pt-0 last:pb-0"
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-3">
                       <ItemIcon hue={item.hue} size="md">
                         <ShoppingBag size={18} weight="duotone" />
                       </ItemIcon>
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-semibold text-glaze-n900">
+                        <div className="truncate text-sm font-medium text-glaze-n900">
                           {item.name}
                         </div>
-                        <div className="mt-0.5 truncate text-xs text-glaze-n600">
+                        <div className="mt-0.5 truncate text-sm text-glaze-n600">
                           {item.spec}
                         </div>
                       </div>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-3">
-                      <div className="inline-flex items-center gap-1 rounded-full bg-glaze-n0 p-1">
+                      <div className="inline-flex items-center gap-1 rounded-control bg-glaze-n25 p-1">
                         <button
                           type="button"
                           aria-label={`减少 ${item.name} 数量`}
                           onClick={() => updateQty(item.id, -1)}
                           className={cn(
-                            'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n900 hover:bg-glaze-n100',
+                            'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-thumb text-glaze-n900 hover:bg-glaze-n100',
                             PRESS_CLASS,
                           )}
                         >
                           <Minus size={12} weight="bold" />
                         </button>
-                        <span className="min-w-7 text-center font-glaze-mono text-sm font-semibold tabular-nums text-glaze-n900">
+                        <span className="min-w-7 text-center text-sm font-medium tabular-nums text-glaze-n900">
                           {item.quantity}
                         </span>
                         <button
@@ -397,7 +396,7 @@ export function CommerceCheckoutFlowBlock({
                           aria-label={`增加 ${item.name} 数量`}
                           onClick={() => updateQty(item.id, 1)}
                           className={cn(
-                            'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n900 hover:bg-glaze-n100',
+                            'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-thumb text-glaze-n900 hover:bg-glaze-n100',
                             PRESS_CLASS,
                           )}
                         >
@@ -405,14 +404,14 @@ export function CommerceCheckoutFlowBlock({
                         </button>
                       </div>
 
-                      <span className="min-w-20 text-right font-glaze-mono text-sm font-semibold tabular-nums text-glaze-n900">
+                      <span className="min-w-20 text-right text-sm font-medium tabular-nums text-glaze-n900">
                         ¥{(item.price * item.quantity).toLocaleString()}
                       </span>
 
                       <Button
                         size="icon"
                         variant="ghost"
-                        className="h-8 w-8 text-glaze-n500"
+                        className="h-8 w-8 text-glaze-n600"
                         aria-label={`移除 ${item.name}`}
                         onClick={() => removeItem(item.id)}
                       >
@@ -489,13 +488,13 @@ export function CommerceCheckoutFlowBlock({
                     className={cn(
                       'flex cursor-pointer flex-col items-start gap-2 rounded-inner p-3.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                       active
-                        ? 'bg-glaze-periwinkle-100 text-glaze-periwinkle-900'
+                        ? 'bg-glaze-accent-100 text-glaze-accent-900'
                         : 'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n50',
                     )}
                   >
                     <Icon size={20} weight="duotone" />
                     <div>
-                      <div className="text-sm font-semibold">{option.label}</div>
+                      <div className="text-sm font-medium">{option.label}</div>
                       <div className="mt-0.5 text-xs opacity-75">{option.hint}</div>
                     </div>
                   </button>
@@ -516,7 +515,7 @@ export function CommerceCheckoutFlowBlock({
                 </Field>
                 <Field>
                   <FieldLabel>有效期</FieldLabel>
-                  <Input surface="white" defaultValue="08/29" className="font-glaze-mono" />
+                  <Input surface="white" defaultValue="08/29" />
                 </Field>
               </div>
             )}
@@ -529,18 +528,18 @@ export function CommerceCheckoutFlowBlock({
 
             {paymentMethod === 'wire' && (
               <div className="rounded-inner bg-glaze-n25 px-4 py-3 text-sm text-glaze-n700">
-                对公账户将在订单确认后发至 <span className="font-glaze-mono font-semibold text-glaze-n900">{address.email}</span>，款项到账自动激活席位。
+                对公账户将在订单确认后发至 <span className="font-medium text-glaze-n900">{address.email}</span>，款项到账自动激活席位。
               </div>
             )}
           </Tile>
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-5">
-          <Tile size="f" tone="periwinkle" className="justify-between gap-5 lg:sticky lg:top-6">
+          <Tile size="f" tone="accent" className="justify-start gap-5 lg:sticky lg:top-6">
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-glaze-display text-lg font-semibold">费用明细</span>
-                <span className="text-xs font-medium opacity-75">{totalCount} 件商品</span>
+                <span className="text-xs opacity-75 tabular-nums">{totalCount} 件商品</span>
               </div>
 
               <form onSubmit={handleApplyPromo} className="flex flex-col gap-2">
@@ -557,7 +556,7 @@ export function CommerceCheckoutFlowBlock({
                     aria-label="优惠码"
                     className="font-glaze-mono uppercase"
                   />
-                  <Button type="submit" size="sm" variant="primary" className="h-9 px-4">
+                  <Button type="submit" size="sm" variant="primary" className="px-4">
                     <Tag size={14} weight="bold" />
                     <span>应用</span>
                   </Button>
@@ -565,14 +564,14 @@ export function CommerceCheckoutFlowBlock({
 
                 {appliedPromo && (
                   <div className="flex items-center justify-between rounded-control glaze-glass-60 px-3 py-1.5 text-xs">
-                    <span className="font-glaze-mono font-semibold text-glaze-mint-700">
+                    <span className="font-medium text-glaze-mint-700">
                       {appliedPromo} · 已减 {Math.round(promoDiscountRate * 100)}%
                     </span>
                     <button
                       type="button"
                       aria-label="移除优惠码"
                       onClick={() => setAppliedPromo(null)}
-                      className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-glaze-n700 hover:bg-glaze-n50"
+                      className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-glaze-n700 hover:text-glaze-n900"
                     >
                       <X size={12} weight="bold" />
                     </button>
@@ -587,29 +586,29 @@ export function CommerceCheckoutFlowBlock({
               <div className="flex flex-col gap-2.5 rounded-inner glaze-glass-60 p-4 text-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-glaze-n700">商品小计</span>
-                  <span className="font-glaze-mono font-semibold tabular-nums text-glaze-n900">
+                  <span className="font-medium tabular-nums text-glaze-n900">
                     ¥{subtotal.toLocaleString()}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-glaze-n700">优惠抵扣</span>
-                  <span className="font-glaze-mono font-semibold tabular-nums text-glaze-mint-700">
+                  <span className="font-medium tabular-nums text-glaze-mint-700">
                     -¥{discount.toLocaleString()}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-glaze-n700">税费（{Math.round(taxRate * 100)}%）</span>
-                  <span className="font-glaze-mono font-semibold tabular-nums text-glaze-n900">
+                  <span className="font-medium tabular-nums text-glaze-n900">
                     ¥{tax.toLocaleString()}
                   </span>
                 </div>
                 <Separator className="my-1" />
                 <div className="flex items-baseline justify-between">
-                  <span className="font-semibold text-glaze-n900">应付总额</span>
+                  <span className="font-medium text-glaze-n900">应付总额</span>
                   <RollingNumber
                     value={total}
                     prefix="¥"
-                    className="font-glaze-display text-3xl leading-none font-bold text-glaze-n900"
+                    className="font-glaze-display text-3xl leading-none font-bold tracking-tight text-glaze-n900"
                   />
                 </div>
               </div>

@@ -31,7 +31,7 @@ Extends: `React.ComponentProps<'span'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue \| 'neutral'` | `'sky'` | Color; switches to a translucent white background on dark cards |
+| `hue?` | `Hue \| 'neutral'` | `'accent'` | Color; switches to a translucent white background on dark cards |
 | `size?` | `'sm' \| 'md'` | `'md'` | Size: sm 32px, md 40px (backplate side) |
 | `onTone?` | `TileTone` | — | Background of the enclosing card; reads the tone of the outer <Tile> by default |
 
@@ -70,7 +70,7 @@ export interface ItemIconProps extends React.ComponentProps<'span'> {
  * Use FeatureIcon for large icons such as card header icons and feature entries.
  */
 export function ItemIcon({
-  hue = 'sky',
+  hue = 'accent',
   size = 'md',
   onTone,
   className,

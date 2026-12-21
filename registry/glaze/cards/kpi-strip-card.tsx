@@ -1,11 +1,17 @@
-import { StatusPill } from '@/components/ui/status-pill'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import type { Status, TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
 export interface KpiStripCardProps extends CardTileProps {
   metrics: { label: string; value: string; delta: string; status: Status; sub?: string }[]
   tone?: TileTone
+}
+
+const DELTA_HUES: Partial<Record<Status, Hue>> = {
+  normal: 'mint',
+  warning: 'peach',
+  error: 'coral',
+  info: 'sky',
 }
 
 export function KpiStripCard({
@@ -15,6 +21,8 @@ export function KpiStripCard({
   className,
   ...props
 }: KpiStripCardProps) {
+  const theme = TILE_THEMES[tone]
+
   return (
     <Tile size={size} tone={tone} data-slot="kpi-strip-card" className={className} {...props}>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -25,7 +33,16 @@ export function KpiStripCard({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-medium text-(--tile-soft)">{m.label}</span>
-              <StatusPill status={m.status} showDot={false} size="sm">{m.delta}</StatusPill>
+              <span
+                className="shrink-0 text-sm font-medium whitespace-nowrap tabular-nums"
+                style={{
+                  color: DELTA_HUES[m.status]
+                    ? HUE_PALETTES[DELTA_HUES[m.status]!][theme.dark ? 300 : 700]
+                    : theme.soft,
+                }}
+              >
+                {m.delta}
+              </span>
             </div>
             <div className="mt-2 font-glaze-display text-3xl leading-none font-bold tracking-tight text-(--tile-ink)">
               {m.value}

@@ -136,9 +136,9 @@ export function FileBrowserBlock({
   }
 
   const renderIcon = (kind: BrowserFile['kind']) => {
-    if (kind === 'pdf') return <FilePdf size={18} weight="duotone" className="text-glaze-coral-700" />
-    if (kind === 'image') return <Image size={18} weight="duotone" className="text-glaze-sky-700" />
-    return <FileText size={18} weight="duotone" className="text-glaze-periwinkle-700" />
+    if (kind === 'pdf') return <FilePdf size={18} weight="duotone" className="text-glaze-accent-700" />
+    if (kind === 'image') return <Image size={18} weight="duotone" className="text-glaze-accent-700" />
+    return <FileText size={18} weight="duotone" className="text-glaze-accent-700" />
   }
 
   return (
@@ -250,7 +250,7 @@ export function FileBrowserBlock({
           <div className="pb-12 lg:col-span-9">
             {filtered.length === 0 ? (
               <EmptyState size="sm" surface="soft">
-                <EmptyStateIcon icon={FolderIcon} hue="sky" />
+                <EmptyStateIcon icon={FolderIcon} hue="accent" />
                 <EmptyStateTitle>没有匹配的文件</EmptyStateTitle>
                 <EmptyStateDescription>换个关键词或切换目录查看</EmptyStateDescription>
               </EmptyState>
@@ -265,7 +265,7 @@ export function FileBrowserBlock({
                       className="flex cursor-pointer flex-col gap-3 rounded-inner bg-glaze-n25 p-3.5 transition-colors hover:bg-glaze-n50"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-icon bg-glaze-n0">
+                        <span className="inline-flex items-center">
                           {renderIcon(file.kind)}
                         </span>
                         <Checkbox
@@ -309,7 +309,7 @@ export function FileBrowserBlock({
                           {file.name}
                         </span>
                       </div>
-                      <div className="flex shrink-0 items-center gap-3 font-glaze-mono text-xs text-glaze-n600">
+                      <div className="flex shrink-0 items-center gap-3 text-xs tabular-nums text-glaze-n600">
                         <span>{file.size}</span>
                         <span>{file.updatedAt}</span>
                       </div>

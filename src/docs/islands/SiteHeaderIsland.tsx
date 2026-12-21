@@ -69,10 +69,10 @@ function SiteHeaderShell({
                           href={item.to}
                           onClick={() => setMobileOpen(false)}
                           className={cn(
-                            'rounded-[12px] px-3 py-1.5 text-sm no-underline transition-colors',
+                            'rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
                             active
-                              ? 'bg-glaze-n0 font-bold text-glaze-sky-900'
-                              : 'font-medium text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
+                              ? 'bg-glaze-n0 text-glaze-accent-700 shadow-glaze-subtle'
+                              : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
                           )}
                         >
                           {item.label}
@@ -98,10 +98,10 @@ function SiteHeaderShell({
                             href={to}
                             onClick={() => setMobileOpen(false)}
                             className={cn(
-                              'flex items-center justify-between gap-2 rounded-[12px] px-3 py-1.5 text-sm no-underline transition-colors',
+                              'flex items-center justify-between gap-2 rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
                               active
-                                ? 'bg-glaze-n0 font-bold text-glaze-sky-900'
-                                : 'font-medium text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
+                                ? 'bg-glaze-n0 text-glaze-accent-700 shadow-glaze-subtle'
+                                : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
                             )}
                           >
                             <span className="truncate">{c.title}</span>

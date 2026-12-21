@@ -79,14 +79,14 @@ export function CloudOpsDemoPage() {
   const [clusterLogs, setClusterLogs] = React.useState<LiveLogEntry[]>(INITIAL_CLUSTER_LOGS)
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="glaze-accent-mint flex flex-col gap-8">
       <header className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
-            <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+            <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
               生产集群监控
             </h1>
-            <p className="m-0 text-base text-glaze-n700">
+            <p className="m-0 text-sm text-glaze-n600">
               华东 / 华北 / 新加坡 · 142 个 Pod 运行正常 · P99 延迟 18ms
             </p>
           </div>
@@ -135,14 +135,14 @@ export function CloudOpsDemoPage() {
           />
 
           <GaugeCard
-            tone="aqua"
+            tone="accent"
             label="边缘网关吞吐"
             subLabel="4.8 / 10 Gbps"
             percent={48}
             description="峰值上限 10 Gbps"
           />
           <ProgressCard
-            tone="periwinkle"
+            tone="white"
             label="对象存储流量包"
             used={6420}
             total={10000}
@@ -150,7 +150,8 @@ export function CloudOpsDemoPage() {
             description="距下月重置还有 3 天"
           />
           <CodeDeployCard
-            tone="mint"
+            tone="white"
+            className="justify-start gap-4"
             repo="core-gateway-rs"
             branch="main"
             commit="9c41f0b"
@@ -159,20 +160,20 @@ export function CloudOpsDemoPage() {
             statusLabel="灰度 100%"
           />
           <OnCallCard
-            tone="white"
+            tone="accent"
             team="核心 SRE 值班"
             scheduleName="华东主备轮值"
             primary={{
               name: '陆远',
               role: '主值班 · 网关与存储链路',
               initials: '陆',
-              hue: 'sky',
+              hue: 'accent',
               status: 'normal',
             }}
             secondary={{
               name: '沈清',
               initials: '沈',
-              hue: 'mint',
+              hue: 'accent',
             }}
             handoffIn="5 小时后交班"
             onPage={() =>
@@ -221,10 +222,10 @@ export function CloudOpsDemoPage() {
             tone="white"
             title="今日值班"
             contacts={[
-              { name: '陆远', role: '主值班 · SRE', initials: '陆', hue: 'sky', status: 'normal' },
-              { name: '沈清', role: '备值班 · DBA', initials: '沈', hue: 'mint', status: 'normal' },
-              { name: '高翔', role: '网络与安全', initials: '高', hue: 'peach', status: 'info' },
-              { name: '许诺', role: '发布协调人', initials: '许', hue: 'lilac', status: 'disabled' },
+              { name: '陆远', role: '主值班 · SRE', initials: '陆', hue: 'accent', status: 'normal' },
+              { name: '沈清', role: '备值班 · DBA', initials: '沈', hue: 'accent', status: 'normal' },
+              { name: '高翔', role: '网络与安全', initials: '高', hue: 'accent', status: 'info' },
+              { name: '许诺', role: '发布协调人', initials: '许', hue: 'accent', status: 'disabled' },
             ]}
           />
 
@@ -252,8 +253,8 @@ export function CloudOpsDemoPage() {
               { label: '可观测性', current: 95, baseline: 84 },
             ]}
             series={[
-              { dataKey: 'current', label: '生产集群', hue: 'aqua' },
-              { dataKey: 'baseline', label: '行业基准', hue: 'periwinkle' },
+              { dataKey: 'current', label: '生产集群' },
+              { dataKey: 'baseline', label: '行业基准' },
             ]}
           />
 
@@ -262,7 +263,7 @@ export function CloudOpsDemoPage() {
             title="节点延迟与吞吐"
             subtitle="气泡大小：并发连接数"
             badge="实时"
-            badgeHue="aqua"
+            badgeHue="accent"
             xKey="latency"
             yKey="qps"
             zKey="conns"
@@ -273,7 +274,6 @@ export function CloudOpsDemoPage() {
             series={[
               {
                 name: '生产节点',
-                hue: 'periwinkle',
                 data: [
                   { latency: 12, qps: 1850, conns: 210 },
                   { latency: 16, qps: 2620, conns: 290 },
@@ -283,7 +283,6 @@ export function CloudOpsDemoPage() {
               },
               {
                 name: '金丝雀节点',
-                hue: 'aqua',
                 data: [
                   { latency: 10, qps: 2100, conns: 240 },
                   { latency: 14, qps: 3050, conns: 320 },
@@ -294,7 +293,7 @@ export function CloudOpsDemoPage() {
           />
 
           <LineTrendCard
-            tone="sky"
+            tone="accent"
             title="网关 P99 延迟"
             currentValue="18 ms"
             targetValue={25}
@@ -310,7 +309,7 @@ export function CloudOpsDemoPage() {
               { t: '16:00', p99: 17 },
               { t: '18:00', p99: 18 },
             ]}
-            series={[{ dataKey: 'p99', label: 'P99 延迟', hue: 'sky', unit: 'ms' }]}
+            series={[{ dataKey: 'p99', label: 'P99 延迟', unit: 'ms' }]}
           />
 
           <ServiceStatusMatrixCard
@@ -328,9 +327,9 @@ export function CloudOpsDemoPage() {
             tone="white"
             title="算力成本分摊"
             teams={[
-              { name: '核心交易', share: 38, hue: 'periwinkle', members: ['陆', '陈'], quota: '128 vCPU' },
-              { name: 'AI 推理', share: 28, hue: 'lilac', members: ['周', '林'], quota: '8 × H100' },
-              { name: '数据平台', share: 22, hue: 'aqua', members: ['吴', '沈'], quota: '96 vCPU' },
+              { name: '核心交易', share: 38, hue: 'accent', members: ['陆', '陈'], quota: '128 vCPU' },
+              { name: 'AI 推理', share: 28, hue: 'sky', members: ['周', '林'], quota: '8 × H100' },
+              { name: '数据平台', share: 22, hue: 'lilac', members: ['吴', '沈'], quota: '96 vCPU' },
               { name: '基础运维', share: 12, hue: 'peach', members: ['高'], quota: '48 vCPU' },
             ]}
           />
@@ -353,21 +352,21 @@ export function CloudOpsDemoPage() {
               {
                 version: 'v4.12.0',
                 date: '2026-11-26',
-                hue: 'mint',
+                hue: 'accent',
                 title: '边缘网关零停机热重载',
                 highlights: ['HTTP/3 QUIC 握手延迟降低 22%', '金丝雀发布自动回滚'],
               },
               {
                 version: 'v4.11.4',
                 date: '2026-11-18',
-                hue: 'sky',
+                hue: 'accent',
                 title: '日志压缩与冷热分层',
                 highlights: ['ClickHouse 存储占用下降 31%', 'Trace 关联检索降到秒级'],
               },
               {
                 version: 'v4.11.0',
                 date: '2026-11-09',
-                hue: 'periwinkle',
+                hue: 'accent',
                 title: '多区域故障演练自动化',
                 highlights: ['新增延迟与丢包注入实验', '自动生成 SLO 影响报告'],
               },
@@ -375,7 +374,7 @@ export function CloudOpsDemoPage() {
           />
 
           <CommandPaletteBarCard
-            tone="ink"
+            tone="accent"
             placeholder="搜索节点、告警 ID 或命令…"
             quickActions={[
               { label: '查看 Pod 日志', shortcut: '⌘L' },

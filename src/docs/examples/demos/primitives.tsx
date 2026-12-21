@@ -60,6 +60,7 @@ import { Tile, useTileTheme } from '@/components/ui/tile'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 const ALL_HUES = [
+  'accent',
   'sky',
   'mint',
   'peach',
@@ -88,7 +89,7 @@ function CountBadgeInteractiveDemo() {
   const display = count > 99 ? '99+' : count
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <div className="flex items-center gap-2 rounded-full bg-glaze-n25 px-4 py-2">
+      <div className="flex items-center gap-2 rounded-control bg-glaze-n25 px-4 py-2">
         <Bell size={16} weight="bold" className="text-glaze-n900" />
         <span className="text-sm font-medium">未读消息</span>
         <CountBadge count={display} hue="coral" />
@@ -100,7 +101,7 @@ function CountBadgeInteractiveDemo() {
         <Button size="sm" variant="secondary" onClick={() => setCount((c) => c + 1)}>
           +1
         </Button>
-        <Button size="sm" variant="soft" hue="periwinkle" onClick={() => setCount(120)}>
+        <Button size="sm" variant="soft" onClick={() => setCount(120)}>
           设为 120
         </Button>
       </div>
@@ -122,7 +123,7 @@ function TextareaControlledDemo() {
         placeholder="更新说明"
       />
       <div className="flex items-center justify-end text-xs">
-        <span className={remaining < 20 ? 'font-bold text-glaze-coral-700' : 'font-medium text-glaze-n600'}>
+        <span className={remaining < 20 ? 'font-medium text-glaze-coral-700' : 'font-medium text-glaze-n600'}>
           {text.length} / {max}
         </span>
       </div>
@@ -231,7 +232,7 @@ function RollingNumberInteractiveDemo() {
         <Button size="sm" variant="secondary" onClick={() => setAmount((v) => v + 2400)}>
           +2,400
         </Button>
-        <Button size="sm" variant="soft" hue="periwinkle" onClick={() => setAmount(89600)}>
+        <Button size="sm" variant="soft" onClick={() => setAmount(89600)}>
           设为 89,600
         </Button>
       </div>
@@ -294,21 +295,21 @@ function FeatureIconMotionDemo() {
         onMouseLeave={() => setHovered(false)}
         className="flex cursor-pointer items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
       >
-        <FeatureIcon icon={RocketIcon} hue="coral" surface="tinted" size="md" hover={hovered} />
+        <FeatureIcon icon={RocketIcon} hue="accent" surface="tinted" size="md" hover={hovered} />
         <div>
           <div className="text-sm font-semibold">受控联动</div>
           <div className="text-xs text-glaze-n600">悬停整张卡片触发</div>
         </div>
       </div>
       <div className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
-        <FeatureIcon icon={BellIcon} hue="sky" surface="tinted" size="md" trigger="hover" />
+        <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="md" trigger="hover" />
         <div>
           <div className="text-sm font-semibold">trigger=&quot;hover&quot;</div>
           <div className="text-xs text-glaze-n600">仅悬停图标本身</div>
         </div>
       </div>
       <div className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
-        <FeatureIcon icon={WalletIcon} hue="peach" surface="tinted" size="md" trigger="none" />
+        <FeatureIcon icon={WalletIcon} hue="accent" surface="tinted" size="md" trigger="none" />
         <div>
           <div className="text-sm font-semibold">trigger=&quot;none&quot;</div>
           <div className="text-xs text-glaze-n600">关闭悬停动效</div>
@@ -325,11 +326,11 @@ export const PRIMITIVES_DEMOS: Record<string, ComponentDemoGroup> = {
       surface: 'canvas',
       render: () => (
         <Grid>
-          <Tile size="s" tone="sky">
+          <Tile size="s" tone="accent">
             <span className="text-sm font-semibold">在线设备</span>
             <span className="font-glaze-display text-3xl font-bold">24</span>
           </Tile>
-          <Tile size="s" tone="mint">
+          <Tile size="s" tone="white">
             <span className="text-sm font-semibold">可用率</span>
             <span className="font-glaze-display text-3xl font-bold">99.9%</span>
           </Tile>
@@ -345,8 +346,8 @@ import { Tile } from '@/components/ui/tile'
 export function Example() {
   return (
     <Grid>
-      <Tile size="s" tone="sky">在线设备</Tile>
-      <Tile size="s" tone="mint">可用率</Tile>
+      <Tile size="s" tone="accent">在线设备</Tile>
+      <Tile size="s" tone="white">可用率</Tile>
       <Tile size="w" tone="white">本周订单</Tile>
     </Grid>
   )
@@ -361,7 +362,7 @@ export function Example() {
         surface: 'canvas',
         render: () => (
           <Grid>
-            <Tile size="l" tone="sky-dark">
+            <Tile size="l" tone="ink">
               <span className="text-xs font-medium opacity-75">size=&quot;l&quot; · 2×2</span>
               <span className="mt-auto font-glaze-display text-4xl font-bold">42.8k</span>
               <span className="text-sm opacity-80">当前在线连接</span>
@@ -370,18 +371,18 @@ export function Example() {
               <span className="text-xs font-medium text-glaze-n600">size=&quot;t&quot; · 1×2</span>
               <span className="mt-auto text-sm text-glaze-n700">待办 6 项</span>
             </Tile>
-            <Tile size="s" tone="mint">
+            <Tile size="s" tone="accent">
               <span className="text-xs font-medium">size=&quot;s&quot; · 1×1</span>
               <span className="mt-auto font-glaze-display text-3xl font-bold">14/14</span>
             </Tile>
-            <Tile size="s" tone="peach">
+            <Tile size="s" tone="white">
               <span className="text-xs font-medium">size=&quot;s&quot; · 1×1</span>
               <span className="mt-auto font-glaze-display text-3xl font-bold">18ms</span>
             </Tile>
             <Tile size="f" tone="white" className="p-5">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold">size=&quot;f&quot; · 整行</span>
-                <HueTag hue="periwinkle" size="sm">128 条记录</HueTag>
+                <HueTag size="sm">128 条记录</HueTag>
               </div>
             </Tile>
           </Grid>
@@ -392,10 +393,10 @@ import { Tile } from '@/components/ui/tile'
 export function Example() {
   return (
     <Grid>
-      <Tile size="l" tone="sky-dark">2×2</Tile>
+      <Tile size="l" tone="ink">2×2</Tile>
       <Tile size="t" tone="white">1×2</Tile>
-      <Tile size="s" tone="mint">1×1</Tile>
-      <Tile size="s" tone="peach">1×1</Tile>
+      <Tile size="s" tone="accent">1×1</Tile>
+      <Tile size="s" tone="white">1×1</Tile>
       <Tile size="f" tone="white">整行</Tile>
     </Grid>
   )
@@ -412,7 +413,7 @@ export function Example() {
               <span className="text-xs text-glaze-n600">已用</span>
               <span className="font-glaze-display text-xl font-semibold">68%</span>
             </Tile>
-            <Tile tone="lilac" className="p-5 min-h-24">
+            <Tile tone="accent" className="p-5 min-h-24">
               <span className="text-xs opacity-75">剩余</span>
               <span className="font-glaze-display text-xl font-semibold">32%</span>
             </Tile>
@@ -425,7 +426,7 @@ export function Example() {
   return (
     <Grid className="glaze-grid-cols-2">
       <Tile tone="white" className="p-5">已用 68%</Tile>
-      <Tile tone="lilac" className="p-5">剩余 32%</Tile>
+      <Tile tone="accent" className="p-5">剩余 32%</Tile>
     </Grid>
   )
 }`,
@@ -439,7 +440,7 @@ export function Example() {
       surface: 'canvas',
       render: () => (
         <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
-          {(['white', 'sky', 'mint', 'sky-dark'] as const).map((tone) => (
+          {(['white', 'accent', 'sky', 'ink'] as const).map((tone) => (
             <Tile key={tone} tone={tone} interactive className="min-h-32">
               <span className="text-xs font-medium opacity-75">tone=&quot;{tone}&quot;</span>
               <span className="mt-auto font-glaze-display text-xl font-semibold">卡片</span>
@@ -451,7 +452,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <Tile tone="sky" size="s" interactive>
+    <Tile tone="accent" size="s" interactive>
       <span>活跃节点</span>
       <strong className="font-glaze-display text-5xl font-bold">14</strong>
     </Tile>
@@ -465,7 +466,7 @@ export function Example() {
         align: 'start',
         surface: 'canvas',
         render: () => (
-          <div className="grid w-full grid-cols-3 gap-3">
+          <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-5">
             {ALL_HUES.map((hue) => (
               <Tile key={hue} tone={hue} className="p-5 min-h-24">
                 <span className="font-glaze-mono text-2xs font-medium opacity-75">{hue}</span>
@@ -475,11 +476,11 @@ export function Example() {
         ),
         code: `import { Tile } from '@/components/ui/tile'
 
-const HUES = ['sky', 'mint', 'peach', 'lilac', 'rose', 'lemon', 'aqua', 'periwinkle', 'coral'] as const
+const HUES = ['accent', 'sky', 'mint', 'peach', 'lilac', 'rose', 'lemon', 'aqua', 'periwinkle', 'coral'] as const
 
 export function Example() {
   return (
-    <div className="grid grid-cols-3 gap-3">
+    <div className="grid grid-cols-5 gap-3">
       {HUES.map((hue) => (
         <Tile key={hue} tone={hue} className="p-5">
           <span>{hue}</span>
@@ -537,11 +538,11 @@ export function Example() {
               </div>
               <TileThemeReader />
             </Tile>
-            <Tile tone="periwinkle" className="p-5 min-h-32">
+            <Tile tone="accent" className="p-5 min-h-32">
               <span className="text-sm font-semibold">className=&quot;p-5&quot;</span>
               <TileThemeReader />
             </Tile>
-            <Tile tone="aqua-dark" className="p-5 min-h-32">
+            <Tile tone="ink" className="p-5 min-h-32">
               <span className="text-sm font-semibold">深色卡片</span>
               <TileThemeReader />
             </Tile>
@@ -556,8 +557,8 @@ function ThemeBadge() {
 
 export function Example() {
   return (
-    <Tile tone="aqua-dark" interactive href="#details">
-      <span className="font-bold">深色卡片</span>
+    <Tile tone="ink" interactive href="#details">
+      <span className="font-semibold">深色卡片</span>
       <ThemeBadge />
     </Tile>
   )
@@ -668,7 +669,7 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-wrap gap-2">
-      <HueTag hue="periwinkle">新功能</HueTag>
+      <HueTag hue="accent">新功能</HueTag>
       <HueTag hue="mint">生产环境</HueTag>
       <HueTag hue="coral">高优先级</HueTag>
     </div>
@@ -688,8 +689,8 @@ export function Example() {
               <HueTag hue="coral" tone="soft">已逾期</HueTag>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <HueTag hue="sky" tone="solid">新功能</HueTag>
-              <HueTag hue="periwinkle" tone="solid">推荐</HueTag>
+              <HueTag hue="accent" tone="solid">新功能</HueTag>
+              <HueTag hue="lilac" tone="solid">推荐</HueTag>
               <HueTag hue="coral" tone="solid">紧急</HueTag>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -705,7 +706,7 @@ export function Example() {
   return (
     <div className="flex flex-wrap gap-2">
       <HueTag hue="sky" tone="soft">进行中</HueTag>
-      <HueTag hue="periwinkle" tone="solid">推荐</HueTag>
+      <HueTag hue="lilac" tone="solid">推荐</HueTag>
       <HueTag tone="neutral">草稿</HueTag>
     </div>
   )
@@ -717,9 +718,9 @@ export function Example() {
         minHeight: 140,
         render: () => (
           <div className="flex flex-wrap items-center gap-3">
-            <HueTag hue="lilac" size="xs">XS</HueTag>
-            <HueTag hue="lilac" size="sm">SM</HueTag>
-            <HueTag hue="lilac" size="md">MD</HueTag>
+            <HueTag size="xs">XS</HueTag>
+            <HueTag size="sm">SM</HueTag>
+            <HueTag size="md">MD</HueTag>
           </div>
         ),
         code: `import { HueTag } from '@/components/ui/hue-tag'
@@ -727,9 +728,9 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex items-center gap-2">
-      <HueTag hue="lilac" size="xs">XS</HueTag>
-      <HueTag hue="lilac" size="sm">SM</HueTag>
-      <HueTag hue="lilac" size="md">MD</HueTag>
+      <HueTag size="xs">XS</HueTag>
+      <HueTag size="sm">SM</HueTag>
+      <HueTag size="md">MD</HueTag>
     </div>
   )
 }`,
@@ -808,7 +809,7 @@ export function Example() {
               <span className="text-xs text-glaze-n600">lg</span>
             </div>
             <div className="flex items-center gap-2">
-              <StatusDot mode="ripple" className="text-glaze-periwinkle-500 size-3.5" />
+              <StatusDot mode="ripple" className="text-glaze-accent-500 size-3.5" />
               <span className="text-xs text-glaze-n600">14px 自定义色</span>
             </div>
           </div>
@@ -821,7 +822,7 @@ export function Example() {
       <StatusDot status="info" size="sm" />
       <StatusDot status="info" size="md" />
       <StatusDot status="info" size="lg" />
-      <StatusDot mode="ripple" className="text-glaze-periwinkle-500 size-3.5" />
+      <StatusDot mode="ripple" className="text-glaze-accent-500 size-3.5" />
     </div>
   )
 }`,
@@ -834,7 +835,7 @@ export function Example() {
       render: () => (
         <div className="flex flex-wrap items-center gap-3">
           <CountBadge count={3} hue="coral" />
-          <CountBadge count={18} hue="periwinkle" />
+          <CountBadge count={18} hue="accent" />
           <CountBadge count={99} hue="mint" />
           <CountBadge count="99+" hue="sky" />
           <CountBadge count={12} hue="ink" />
@@ -882,12 +883,12 @@ export function Example() {
           <div className="flex w-full max-w-xs flex-col gap-1.5">
             {[
               { label: '告警事件', count: 4, hue: 'coral' as const },
-              { label: '待审批工单', count: 16, hue: 'periwinkle' as const },
+              { label: '待审批工单', count: 16, hue: 'accent' as const },
               { label: '已归档快照', count: '99+', hue: 'neutral' as const },
             ].map((row) => (
               <div
                 key={row.label}
-                className="flex items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-2.5 text-sm font-medium"
+                className="flex items-center justify-between rounded-control bg-glaze-n25 px-4 py-2.5 text-sm font-medium"
               >
                 <span>{row.label}</span>
                 <CountBadge count={row.count} hue={row.hue} />
@@ -899,9 +900,9 @@ export function Example() {
 
 export function Example() {
   return (
-    <div className="flex items-center justify-between rounded-[14px] bg-glaze-n25 px-4 py-2.5">
+    <div className="flex items-center justify-between rounded-control bg-glaze-n25 px-4 py-2.5">
       <span className="text-sm font-medium">待审批工单</span>
-      <CountBadge count={16} hue="periwinkle" />
+      <CountBadge count={16} hue="accent" />
     </div>
   )
 }`,
@@ -913,10 +914,10 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex flex-wrap items-center gap-3">
-          <ItemIcon hue="sky"><House size={18} weight="duotone" /></ItemIcon>
+          <ItemIcon hue="accent"><House size={18} weight="duotone" /></ItemIcon>
           <ItemIcon hue="mint"><Sparkle size={18} weight="duotone" /></ItemIcon>
           <ItemIcon hue="peach"><Bell size={18} weight="duotone" /></ItemIcon>
-          <ItemIcon hue="periwinkle"><Gear size={18} weight="duotone" /></ItemIcon>
+          <ItemIcon hue="sky"><Gear size={18} weight="duotone" /></ItemIcon>
           <ItemIcon hue="rose" className="text-base font-semibold">林</ItemIcon>
         </div>
       ),
@@ -925,7 +926,7 @@ import { ItemIcon } from '@/components/ui/item-icon'
 
 export function Example() {
   return (
-    <ItemIcon hue="sky">
+    <ItemIcon hue="accent">
       <House size={18} weight="duotone" />
     </ItemIcon>
   )
@@ -939,13 +940,13 @@ export function Example() {
         render: () => (
           <div className="flex flex-col items-center gap-5">
             <div className="flex items-end gap-3">
-              <ItemIcon hue="sky" size="sm"><Cpu size={15} weight="duotone" /></ItemIcon>
-              <ItemIcon hue="sky" size="md"><Cpu size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent" size="sm"><Cpu size={15} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent" size="md"><Cpu size={18} weight="duotone" /></ItemIcon>
             </div>
             <div className="flex items-center gap-3">
-              <ItemIcon hue="periwinkle" className="rounded-icon"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
-              <ItemIcon hue="periwinkle"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
-              <ItemIcon hue="periwinkle" className="rounded-full"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent" className="rounded-icon"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent" className="rounded-full"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
             </div>
           </div>
         ),
@@ -955,9 +956,9 @@ import { ItemIcon } from '@/components/ui/item-icon'
 export function Example() {
   return (
     <div className="flex items-center gap-3">
-      <ItemIcon hue="sky" size="sm" className="rounded-icon"><Cpu size={15} /></ItemIcon>
-      <ItemIcon hue="sky" size="md"><Cpu size={18} /></ItemIcon>
-      <ItemIcon hue="sky" size="md" className="rounded-full"><Cpu size={18} /></ItemIcon>
+      <ItemIcon hue="accent" size="sm" className="rounded-icon"><Cpu size={15} /></ItemIcon>
+      <ItemIcon hue="accent" size="md"><Cpu size={18} /></ItemIcon>
+      <ItemIcon hue="accent" size="md" className="rounded-full"><Cpu size={18} /></ItemIcon>
     </div>
   )
 }`,
@@ -969,9 +970,9 @@ export function Example() {
         render: () => (
           <Tile tone="white" className="p-5 min-h-0 w-full max-w-sm gap-3">
             {[
-              { icon: <ShieldCheck size={16} weight="duotone" />, hue: 'mint' as const, title: '防火墙规则', meta: '12 条 · 2 分钟前同步' },
-              { icon: <CloudCheck size={16} weight="duotone" />, hue: 'sky' as const, title: '异地备份', meta: '今天 03:00 完成' },
-              { icon: <CalendarBlank size={16} weight="duotone" />, hue: 'peach' as const, title: '证书续签', meta: '7 天后到期' },
+              { icon: <ShieldCheck size={16} weight="duotone" />, hue: 'accent' as const, title: '防火墙规则', meta: '12 条 · 2 分钟前同步' },
+              { icon: <CloudCheck size={16} weight="duotone" />, hue: 'accent' as const, title: '异地备份', meta: '今天 03:00 完成' },
+              { icon: <CalendarBlank size={16} weight="duotone" />, hue: 'accent' as const, title: '证书续签', meta: '7 天后到期' },
             ].map((row) => (
               <div key={row.title} className="flex items-center gap-3">
                 <ItemIcon hue={row.hue} size="sm" className="rounded-icon">{row.icon}</ItemIcon>
@@ -989,7 +990,7 @@ import { ItemIcon } from '@/components/ui/item-icon'
 export function Example() {
   return (
     <div className="flex items-center gap-3">
-      <ItemIcon hue="mint" size="sm" className="rounded-icon">
+      <ItemIcon hue="accent" size="sm" className="rounded-icon">
         <ShieldCheck size={16} weight="duotone" />
       </ItemIcon>
       <div>
@@ -1012,12 +1013,12 @@ export function Example() {
               <ItemIcon hue="neutral"><Gear size={18} weight="duotone" /></ItemIcon>
               <span className="text-sm font-medium">中性底托</span>
             </Tile>
-            <Tile tone="sky" className="p-4 min-h-0 flex-row items-center gap-3">
-              <ItemIcon hue="sky"><CloudCheck size={18} weight="duotone" /></ItemIcon>
+            <Tile tone="accent" className="p-4 min-h-0 flex-row items-center gap-3">
+              <ItemIcon hue="accent"><CloudCheck size={18} weight="duotone" /></ItemIcon>
               <span className="text-sm font-medium">同色柔彩卡</span>
             </Tile>
             <Tile tone="ink" className="p-4 min-h-0 flex-row items-center gap-3">
-              <ItemIcon hue="sky" onTone="ink"><Sparkle size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent" onTone="ink"><Sparkle size={18} weight="duotone" /></ItemIcon>
               <span className="text-sm font-medium">深色卡</span>
             </Tile>
           </div>
@@ -1033,12 +1034,12 @@ export function Example() {
         <ItemIcon hue="neutral"><Gear size={18} weight="duotone" /></ItemIcon>
         <span>中性底托</span>
       </Tile>
-      <Tile tone="sky" className="p-4 flex-row items-center gap-3">
-        <ItemIcon hue="sky"><CloudCheck size={18} weight="duotone" /></ItemIcon>
+      <Tile tone="accent" className="p-4 flex-row items-center gap-3">
+        <ItemIcon hue="accent"><CloudCheck size={18} weight="duotone" /></ItemIcon>
         <span>同色柔彩卡</span>
       </Tile>
       <Tile tone="ink" className="p-4 flex-row items-center gap-3">
-        <ItemIcon hue="sky" onTone="ink"><Sparkle size={18} weight="duotone" /></ItemIcon>
+        <ItemIcon hue="accent" onTone="ink"><Sparkle size={18} weight="duotone" /></ItemIcon>
         <span>深色卡</span>
       </Tile>
     </div>
@@ -1283,7 +1284,7 @@ export function Example() {
           <FeatureIcon icon={ChartPieIcon} hue="aqua" size="lg" />
           <FeatureIcon icon={CalendarIcon} hue="rose" size="lg" />
           <FeatureIcon icon={DatabaseIcon} hue="coral" size="lg" />
-          <FeatureIcon icon={GamepadIcon} hue="periwinkle" size="lg" />
+          <FeatureIcon icon={GamepadIcon} hue="accent" size="lg" />
           <FeatureIcon icon={BellIcon} hue="lemon" size="lg" />
           <FeatureIcon icon={FolderIcon} hue="mint" size="lg" />
           <FeatureIcon icon={SparklesIcon} hue="lilac" size="lg" />
@@ -1305,7 +1306,7 @@ export function Example() {
       <FeatureIcon icon={ChartPieIcon} hue="aqua" size="lg" />
       <FeatureIcon icon={CalendarIcon} hue="rose" size="lg" />
       <FeatureIcon icon={DatabaseIcon} hue="coral" size="lg" />
-      <FeatureIcon icon={GamepadIcon} hue="periwinkle" size="lg" />
+      <FeatureIcon icon={GamepadIcon} hue="accent" size="lg" />
     </div>
   )
 }`,
@@ -1319,7 +1320,7 @@ export function Example() {
           <div className="flex flex-wrap items-center justify-center gap-5">
             {(['soft', 'tinted', 'solid', 'circle', 'none'] as const).map((surface) => (
               <div key={surface} className="flex flex-col items-center gap-1.5">
-                <FeatureIcon icon={RocketIcon} hue="coral" surface={surface} size="lg" />
+                <FeatureIcon icon={RocketIcon} hue="accent" surface={surface} size="lg" />
                 <span className="text-2xs text-glaze-n600">{surface}</span>
               </div>
             ))}
@@ -1331,11 +1332,11 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 export function Example() {
   return (
     <div className="flex items-center gap-4">
-      <FeatureIcon icon={RocketIcon} hue="coral" surface="soft" size="lg" />
-      <FeatureIcon icon={RocketIcon} hue="coral" surface="tinted" size="lg" />
-      <FeatureIcon icon={RocketIcon} hue="coral" surface="solid" size="lg" />
-      <FeatureIcon icon={RocketIcon} hue="coral" surface="circle" size="lg" />
-      <FeatureIcon icon={RocketIcon} hue="coral" surface="none" size="lg" />
+      <FeatureIcon icon={RocketIcon} hue="accent" surface="soft" size="lg" />
+      <FeatureIcon icon={RocketIcon} hue="accent" surface="tinted" size="lg" />
+      <FeatureIcon icon={RocketIcon} hue="accent" surface="solid" size="lg" />
+      <FeatureIcon icon={RocketIcon} hue="accent" surface="circle" size="lg" />
+      <FeatureIcon icon={RocketIcon} hue="accent" surface="none" size="lg" />
     </div>
   )
 }`,
@@ -1346,9 +1347,9 @@ export function Example() {
         minHeight: 170,
         render: () => (
           <div className="flex flex-wrap items-end justify-center gap-5">
-            <FeatureIcon icon={BellIcon} hue="sky" surface="tinted" size="md" count={3} />
-            <FeatureIcon icon={BellIcon} hue="sky" surface="tinted" size="lg" count={12} />
-            <FeatureIcon icon={BellIcon} hue="sky" surface="tinted" size="xl" count={128} />
+            <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="md" count={3} />
+            <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="lg" count={12} />
+            <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="xl" count={128} />
           </div>
         ),
         code: `import { BellIcon } from '@/components/icons/bell'
@@ -1357,9 +1358,9 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 export function Example() {
   return (
     <div className="flex items-end gap-4">
-      <FeatureIcon icon={BellIcon} hue="sky" surface="tinted" size="md" count={3} />
-      <FeatureIcon icon={BellIcon} hue="sky" surface="tinted" size="lg" count={12} />
-      <FeatureIcon icon={BellIcon} hue="sky" surface="tinted" size="xl" count={128} />
+      <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="md" count={3} />
+      <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="lg" count={12} />
+      <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="xl" count={128} />
     </div>
   )
 }`,
@@ -1371,14 +1372,14 @@ export function Example() {
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
             <Tile tone="ink" className="p-5 min-h-0 flex-row items-center gap-3">
-              <FeatureIcon icon={SparklesIcon} hue="periwinkle" surface="soft" />
+              <FeatureIcon icon={SparklesIcon} hue="accent" surface="soft" />
               <div>
                 <div className="text-sm font-semibold">智能摘要</div>
                 <div className="text-xs opacity-70">3 条新建议</div>
               </div>
             </Tile>
-            <Tile tone="sky-dark" className="p-5 min-h-0 flex-row items-center gap-3">
-              <FeatureIcon icon={ClockIcon} hue="sky" surface="none" size={34} />
+            <Tile tone="ink" className="p-5 min-h-0 flex-row items-center gap-3">
+              <FeatureIcon icon={ClockIcon} hue="accent" surface="none" size={34} />
               <div>
                 <div className="text-sm font-semibold">专注时长</div>
                 <div className="text-xs opacity-70">今天 2 小时 40 分</div>
@@ -1395,10 +1396,10 @@ export function Example() {
   return (
     <div className="grid grid-cols-2 gap-3">
       <Tile tone="ink" className="p-5">
-        <FeatureIcon icon={SparklesIcon} hue="periwinkle" surface="soft" />
+        <FeatureIcon icon={SparklesIcon} hue="accent" surface="soft" />
       </Tile>
-      <Tile tone="sky-dark" className="p-5">
-        <FeatureIcon icon={ClockIcon} hue="sky" surface="none" size={34} />
+      <Tile tone="ink" className="p-5">
+        <FeatureIcon icon={ClockIcon} hue="accent" surface="none" size={34} />
       </Tile>
     </div>
   )
@@ -1411,8 +1412,8 @@ export function Example() {
         minHeight: 170,
         render: () => (
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <FeatureIcon icon={<CloudCheck weight="duotone" />} hue="aqua" surface="tinted" size="lg" />
-            <FeatureIcon icon="林" hue="rose" surface="tinted" size="lg" />
+            <FeatureIcon icon={<CloudCheck weight="duotone" />} hue="accent" surface="tinted" size="lg" />
+            <FeatureIcon icon="林" hue="accent" surface="tinted" size="lg" />
           </div>
         ),
         code: `import { CloudCheck } from '@phosphor-icons/react'
@@ -1421,8 +1422,8 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 export function Example() {
   return (
     <div className="flex items-center gap-4">
-      <FeatureIcon icon={<CloudCheck weight="duotone" />} hue="aqua" surface="tinted" size="lg" />
-      <FeatureIcon icon="林" hue="rose" surface="tinted" size="lg" />
+      <FeatureIcon icon={<CloudCheck weight="duotone" />} hue="accent" surface="tinted" size="lg" />
+      <FeatureIcon icon="林" hue="accent" surface="tinted" size="lg" />
     </div>
   )
 }`,
@@ -1448,11 +1449,11 @@ export function Example() {
         onMouseLeave={() => setHovered(false)}
         className="flex cursor-pointer items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
       >
-        <FeatureIcon icon={RocketIcon} hue="coral" surface="tinted" hover={hovered} />
+        <FeatureIcon icon={RocketIcon} hue="accent" surface="tinted" hover={hovered} />
         <span>受控联动</span>
       </div>
-      <FeatureIcon icon={BellIcon} hue="sky" surface="tinted" trigger="hover" />
-      <FeatureIcon icon={WalletIcon} hue="peach" surface="tinted" trigger="none" />
+      <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" trigger="hover" />
+      <FeatureIcon icon={WalletIcon} hue="accent" surface="tinted" trigger="none" />
     </div>
   )
 }`,
@@ -1464,7 +1465,7 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex w-full max-w-sm items-center gap-3.5">
-          <Skeleton shape="circle" className="h-11 w-11 shrink-0" />
+          <Skeleton shape="circle" className="h-10 w-10 shrink-0" />
           <div className="flex flex-1 flex-col gap-2">
             <Skeleton className="h-4 w-2/3" />
             <Skeleton className="h-3.5 w-full" />
@@ -1476,7 +1477,7 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex items-center gap-3.5">
-      <Skeleton shape="circle" className="h-11 w-11 shrink-0" />
+      <Skeleton shape="circle" className="h-10 w-10 shrink-0" />
       <div className="flex flex-1 flex-col gap-2">
         <Skeleton className="h-4 w-2/3" />
         <Skeleton className="h-3.5 w-full" />
@@ -1536,7 +1537,7 @@ export function Example() {
         surface: 'canvas',
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
-            <Tile size="s" tone="sky" className="justify-between gap-3">
+            <Tile size="s" tone="accent" className="justify-between gap-3">
               <Skeleton variant="shimmer" className="h-4 w-20" />
               <SkeletonText variant="shimmer" lines={2} />
             </Tile>
@@ -1551,7 +1552,7 @@ import { Tile } from '@/components/ui/tile'
 
 export function Example() {
   return (
-    <Tile size="s" tone="sky" className="gap-3">
+    <Tile size="s" tone="accent" className="gap-3">
       <Skeleton variant="shimmer" className="h-4 w-20" />
       <SkeletonText variant="shimmer" lines={2} />
     </Tile>
@@ -1565,7 +1566,7 @@ export function Example() {
     hero: {
       render: () => (
         <EmptyState>
-          <EmptyStateIcon icon={FolderIcon} hue="sky" />
+          <EmptyStateIcon icon={FolderIcon} />
           <EmptyStateTitle>还没有文件</EmptyStateTitle>
           <EmptyStateDescription>上传设计稿或新建文件夹开始整理</EmptyStateDescription>
           <EmptyStateActions>
@@ -1587,7 +1588,7 @@ import {
 export function Example() {
   return (
     <EmptyState>
-      <EmptyStateIcon icon={FolderIcon} hue="sky" />
+      <EmptyStateIcon icon={FolderIcon} />
       <EmptyStateTitle>还没有文件</EmptyStateTitle>
       <EmptyStateDescription>上传设计稿或新建文件夹开始整理</EmptyStateDescription>
       <EmptyStateActions>
@@ -1605,7 +1606,7 @@ export function Example() {
         description: 'size="sm" 适合卡片或表格内；surface="soft" 带柔灰底面。',
         render: () => (
           <EmptyState size="sm" surface="soft" className="max-w-sm">
-            <EmptyStateIcon icon={SparklesIcon} hue="periwinkle" />
+            <EmptyStateIcon icon={SparklesIcon} />
             <EmptyStateTitle>没有匹配的结果</EmptyStateTitle>
             <EmptyStateDescription>换个关键词试试</EmptyStateDescription>
           </EmptyState>
@@ -1621,7 +1622,7 @@ import {
 export function Example() {
   return (
     <EmptyState size="sm" surface="soft">
-      <EmptyStateIcon icon={SparklesIcon} hue="periwinkle" />
+      <EmptyStateIcon icon={SparklesIcon} />
       <EmptyStateTitle>没有匹配的结果</EmptyStateTitle>
       <EmptyStateDescription>换个关键词试试</EmptyStateDescription>
     </EmptyState>
@@ -1640,7 +1641,7 @@ export function Example() {
               <EmptyStateDescription>所有待审批工单均已处理完成</EmptyStateDescription>
             </EmptyState>
             <EmptyState size="md" surface="soft">
-              <EmptyStateIcon hue="peach">
+              <EmptyStateIcon>
                 <Bell size={22} weight="duotone" />
               </EmptyStateIcon>
               <EmptyStateTitle>暂无告警记录</EmptyStateTitle>
@@ -1665,7 +1666,7 @@ export function Example() {
         <EmptyStateDescription>所有待审批工单均已处理完成</EmptyStateDescription>
       </EmptyState>
       <EmptyState size="md" surface="soft">
-        <EmptyStateIcon hue="peach">
+        <EmptyStateIcon>
           <Bell size={22} weight="duotone" />
         </EmptyStateIcon>
         <EmptyStateTitle>暂无告警记录</EmptyStateTitle>
@@ -1682,7 +1683,7 @@ export function Example() {
         render: () => (
           <Tile tone="ink" className="w-full max-w-sm">
             <EmptyState size="sm">
-              <EmptyStateIcon icon={DatabaseIcon} hue="sky" surface="soft" />
+              <EmptyStateIcon icon={DatabaseIcon} surface="soft" />
               <EmptyStateTitle>尚未接入数据源</EmptyStateTitle>
               <EmptyStateDescription>连接集群后将在此展示实时指标</EmptyStateDescription>
             </EmptyState>
@@ -1701,7 +1702,7 @@ export function Example() {
   return (
     <Tile tone="ink" className="max-w-sm">
       <EmptyState size="sm">
-        <EmptyStateIcon icon={DatabaseIcon} hue="sky" surface="soft" />
+        <EmptyStateIcon icon={DatabaseIcon} surface="soft" />
         <EmptyStateTitle>尚未接入数据源</EmptyStateTitle>
         <EmptyStateDescription>连接集群后将在此展示实时指标</EmptyStateDescription>
       </EmptyState>
@@ -1804,7 +1805,7 @@ export function Example() {
         surface: 'canvas',
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
-            <Tile tone="sky" className="min-h-0 flex-row items-center justify-between py-4">
+            <Tile tone="accent" className="min-h-0 flex-row items-center justify-between py-4">
               <span className="text-sm font-semibold">切换视图</span>
               <KbdGroup>
                 <Kbd size="md">G</Kbd>
@@ -2093,7 +2094,7 @@ export function Example() {
         surface: 'canvas',
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
-            <Tile tone="sky" className="min-h-0 p-5">
+            <Tile tone="accent" className="min-h-0 p-5">
               <KeyValueList>
                 <KeyValueItem>
                   <KeyValueLabel>可用区</KeyValueLabel>

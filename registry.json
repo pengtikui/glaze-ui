@@ -29202,7 +29202,7 @@
       "name": "tile",
       "type": "registry:ui",
       "title": "Tile",
-      "description": "Container for all cards with 14 tones and 5 grid sizes, without borders or shadows.",
+      "description": "Container for all cards with 15 tones and 5 grid sizes.",
       "dependencies": [
         "cn"
       ],
@@ -29381,7 +29381,7 @@
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "SegmentedControl",
-      "description": "Pill-shaped switcher for selecting one option from a small set.",
+      "description": "Switcher for picking one option from a small set.",
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -33219,7 +33219,6 @@
       ],
       "registryDependencies": [
         "@glaze/progress",
-        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -34540,7 +34539,6 @@
       ],
       "registryDependencies": [
         "@glaze/progress",
-        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -35391,7 +35389,6 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/hue-tag",
         "@glaze/status-dot",
         "@glaze/style",
         "@glaze/tile",
@@ -35509,7 +35506,6 @@
       ],
       "registryDependencies": [
         "@glaze/composed-chart",
-        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -35859,7 +35855,6 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens",
@@ -36110,7 +36105,6 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -36225,7 +36219,6 @@
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -36449,7 +36442,6 @@
         "@glaze/bar-chart",
         "@glaze/line-chart",
         "@glaze/segmented-control",
-        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -36640,7 +36632,6 @@
         "@glaze/finance",
         "@glaze/hue-tag",
         "@glaze/spark-chart",
-        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -36825,7 +36816,6 @@
         "@glaze/dialog",
         "@glaze/drawer",
         "@glaze/form",
-        "@glaze/hue-tag",
         "@glaze/input",
         "@glaze/kpi-strip-card",
         "@glaze/select",
@@ -36933,7 +36923,6 @@
         "@glaze/calendar",
         "@glaze/feature-icon",
         "@glaze/form",
-        "@glaze/hue-tag",
         "@glaze/icon-calendar-check",
         "@glaze/input",
         "@glaze/motion",
@@ -37004,7 +36993,6 @@
         "@glaze/button",
         "@glaze/dialog",
         "@glaze/form",
-        "@glaze/hue-tag",
         "@glaze/input",
         "@glaze/members-card",
         "@glaze/progress-card",
@@ -37045,7 +37033,6 @@
         "@glaze/resizable",
         "@glaze/scroll-area",
         "@glaze/segmented-control",
-        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/textarea",
         "@glaze/tile",
@@ -37144,7 +37131,6 @@
       ],
       "registryDependencies": [
         "@glaze/button",
-        "@glaze/hue-tag",
         "@glaze/progress",
         "@glaze/status-pill",
         "@glaze/style",
@@ -37345,7 +37331,6 @@
         "@glaze/ai-trace-waterfall-card",
         "@glaze/bullet-chart",
         "@glaze/bullet-target-card",
-        "@glaze/hue-tag",
         "@glaze/metric-card",
         "@glaze/status-pill",
         "@glaze/style",
@@ -37409,7 +37394,6 @@
         "@glaze/button",
         "@glaze/data-table",
         "@glaze/drawer",
-        "@glaze/hue-tag",
         "@glaze/json-viewer",
         "@glaze/key-value-list",
         "@glaze/status-pill",
@@ -37749,7 +37733,6 @@
         "@glaze/ai-trace-waterfall-card",
         "@glaze/button",
         "@glaze/file-dropzone-card",
-        "@glaze/hue-tag",
         "@glaze/input",
         "@glaze/status-pill",
         "@glaze/style",
@@ -37787,7 +37770,6 @@
         "@glaze/ai-model-eval-card",
         "@glaze/ai-voice",
         "@glaze/ai-voice-card",
-        "@glaze/hue-tag",
         "@glaze/rolling-number",
         "@glaze/status-pill",
         "@glaze/style",
@@ -37891,7 +37873,6 @@
         "@glaze/button",
         "@glaze/feature-icon",
         "@glaze/field",
-        "@glaze/hue-tag",
         "@glaze/icon-check",
         "@glaze/input",
         "@glaze/item-icon",
@@ -37931,7 +37912,6 @@
         "@glaze/drawer",
         "@glaze/empty-state",
         "@glaze/field",
-        "@glaze/hue-tag",
         "@glaze/icon-package-check",
         "@glaze/input",
         "@glaze/order-tracking-card",
@@ -38116,7 +38096,6 @@
       "registryDependencies": [
         "@glaze/avatar",
         "@glaze/button",
-        "@glaze/hue-tag",
         "@glaze/input",
         "@glaze/progress",
         "@glaze/segmented-control",
@@ -38153,7 +38132,6 @@
         "@glaze/checkbox",
         "@glaze/dialog",
         "@glaze/feature-icon",
-        "@glaze/hue-tag",
         "@glaze/icon-chart-bar",
         "@glaze/icon-cloud-server",
         "@glaze/icon-credit-card",
@@ -38302,7 +38280,6 @@
         "@glaze/button",
         "@glaze/checkbox",
         "@glaze/empty-state",
-        "@glaze/hue-tag",
         "@glaze/icon-package",
         "@glaze/inline-edit",
         "@glaze/input",
@@ -38532,12 +38509,10 @@
         "@glaze/checkbox",
         "@glaze/drawer",
         "@glaze/form",
-        "@glaze/hue-tag",
         "@glaze/input",
         "@glaze/schedule-assign-block",
         "@glaze/segmented-control",
         "@glaze/select",
-        "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/toast",
@@ -38781,7 +38756,6 @@
         "@glaze/status-dot",
         "@glaze/status-pill",
         "@glaze/style",
-        "@glaze/tile",
         "@glaze/toast",
         "@glaze/tree-view"
       ],
@@ -39301,7 +39275,6 @@
         "@glaze/input",
         "@glaze/market-overview-block",
         "@glaze/segmented-control",
-        "@glaze/status-pill",
         "@glaze/stock-screener-card",
         "@glaze/stock-trading-block",
         "@glaze/style",

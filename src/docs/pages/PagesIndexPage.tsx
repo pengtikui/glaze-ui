@@ -83,7 +83,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
-                <h1 className="m-0 font-glaze-display text-3xl leading-10 font-semibold tracking-tight text-glaze-sky-900">
+                <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
                   {ui.pagesIndex.title}
                 </h1>
               </div>
@@ -112,7 +112,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                 className={cn(
                   'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
                   category === cat.id
-                    ? 'bg-glaze-sky-900 text-glaze-on-inverse'
+                    ? 'bg-glaze-inverse text-glaze-on-inverse'
                     : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                 )}
               >
@@ -124,14 +124,14 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
 
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-2 rounded-tile shadow-glaze-tile bg-glaze-n0 py-16 text-center">
-            <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">
+            <span className="font-glaze-display text-base font-semibold text-glaze-n900">
               {ui.pagesIndex.empty}
             </span>
           </div>
         ) : (
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((page) => {
-              const tone = (page.tone as TileTone) || 'sky'
+              const tone = (page.tone as TileTone) || 'accent'
               const standaloneUrl = `/view/pages/${page.slug}`
               const cliText = `npx shadcn@latest add @glaze/${page.registryName}`
               const copied = copiedSlug === page.slug
@@ -160,7 +160,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                       rel="noopener noreferrer"
                       className="flex min-w-0 flex-col gap-0.5 no-underline"
                     >
-                      <h2 className="m-0 truncate font-glaze-display text-base leading-snug font-semibold text-glaze-sky-900 transition-colors group-hover:text-glaze-periwinkle-700">
+                      <h2 className="m-0 truncate font-glaze-display text-base leading-snug font-semibold text-glaze-n900 transition-colors group-hover:text-glaze-accent-700">
                         {displayTitle}
                       </h2>
                       <span className="truncate font-glaze-mono text-xs font-medium text-glaze-n600">
@@ -173,7 +173,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                       onClick={() => setInspectPage(page)}
                       title={ui.common.details}
                       aria-label={ui.pagesIndex.detailsAria(displayTitle)}
-                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900"
+                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-accent-50 hover:text-glaze-accent-700"
                     >
                       <Info size={15} weight="bold" />
                     </button>
@@ -183,7 +183,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                     <button
                       type="button"
                       onClick={() => copyCli(page)}
-                      className="flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-full bg-glaze-n25 px-3.5 text-left transition-colors hover:bg-glaze-n150"
+                      className="flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 text-left transition-colors hover:bg-glaze-n50"
                     >
                       <span className="flex min-w-0 items-center gap-2">
                         <TerminalWindow size={14} className="shrink-0 text-glaze-n500" />
@@ -208,7 +208,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                       href={standaloneUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-glaze-sky-900 px-4 text-sm font-medium text-glaze-on-inverse no-underline transition-colors hover:brightness-110"
+                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-glaze-inverse px-4 text-sm font-medium text-glaze-on-inverse no-underline shadow-glaze-button transition-colors hover:bg-glaze-inverse-hover"
                     >
                       <span>{ui.common.preview}</span>
                       <ArrowSquareOut size={14} weight="bold" />
@@ -256,7 +256,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                       {inspectPage.registryDependencies.map((dep) => (
                         <code
                           key={dep}
-                          className="rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-sky-900"
+                          className="rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-n800"
                         >
                           {dep}
                         </code>
@@ -270,7 +270,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                     href={`/r/${inspectPage.registryName}.json`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-medium text-glaze-periwinkle-700 no-underline hover:underline"
+                    className="text-sm font-medium text-glaze-accent-700 no-underline hover:underline"
                   >
                     Registry JSON ↗
                   </a>

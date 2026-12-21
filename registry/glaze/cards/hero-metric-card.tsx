@@ -46,8 +46,8 @@ export function HeroMetricCard({
         </span>
         {delta && (
           <span
-            className="rounded-full px-2.5 py-1 text-sm font-semibold"
-            style={{ backgroundColor: theme.track, color: theme.ink }}
+            className="text-base font-medium tabular-nums"
+            style={{ color: theme.soft }}
           >
             {delta}
           </span>

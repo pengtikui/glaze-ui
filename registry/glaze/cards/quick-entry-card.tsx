@@ -33,7 +33,7 @@ export function QuickEntryCard({
   ...props
 }: QuickEntryCardProps) {
   const theme = TILE_THEMES[tone]
-  const iconHue: Hue = tone in HUE_PALETTES ? (tone as Hue) : 'sky'
+  const iconHue: Hue = tone in HUE_PALETTES ? (tone as Hue) : 'accent'
   const preset = platform ? getSocialPlatform(platform) : null
   const WatermarkIcon = preset?.Icon
 

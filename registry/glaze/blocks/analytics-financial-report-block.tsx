@@ -12,7 +12,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { useToast } from '@/components/ui/toast'
 import type { TreemapNode } from '@/components/ui/treemap-chart'
 import type { WaterfallItem } from '@/components/ui/waterfall-chart'
-import { TREND_STATUS, type Status } from '@/lib/tokens'
+import { HUE_PALETTES, TREND_STATUS, type Status } from '@/lib/tokens'
 
 export interface AnalyticsFinancialReportBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -55,17 +55,19 @@ export interface FinancialQuarterDataset {
   sankeyLinks: SankeyLinkData[]
 }
 
+const COST_NODE_COLOR = 'var(--glaze-n300)'
+
 const SANKEY_NODES: SankeyNodeData[] = [
-  { name: '企业订阅', hue: 'periwinkle' },
-  { name: '用量计费', hue: 'sky' },
-  { name: '专业服务', hue: 'aqua' },
-  { name: '总营收', hue: 'periwinkle' },
-  { name: '营业成本', hue: 'peach' },
-  { name: '毛利', hue: 'mint' },
-  { name: '研发费用', hue: 'lilac' },
-  { name: '销售市场', hue: 'rose' },
-  { name: '管理费用', hue: 'lemon' },
-  { name: '营业利润', hue: 'mint' },
+  { name: '企业订阅', color: HUE_PALETTES.accent[700] },
+  { name: '用量计费', color: HUE_PALETTES.accent[500] },
+  { name: '专业服务', color: HUE_PALETTES.accent[300] },
+  { name: '总营收', color: HUE_PALETTES.accent[500] },
+  { name: '营业成本', color: COST_NODE_COLOR },
+  { name: '毛利', color: HUE_PALETTES.accent[700] },
+  { name: '研发费用', color: COST_NODE_COLOR },
+  { name: '销售市场', color: COST_NODE_COLOR },
+  { name: '管理费用', color: COST_NODE_COLOR },
+  { name: '营业利润', color: HUE_PALETTES.accent[500] },
 ]
 
 function buildQuarterDataset(params: {
@@ -137,16 +139,16 @@ function buildQuarterDataset(params: {
       { label: '研发费用', value: -params.rd },
       { label: '销售市场', value: -params.sm },
       { label: '管理费用', value: -params.ga },
-      { label: '营业利润', isTotal: true, hue: 'periwinkle' },
+      { label: '营业利润', isTotal: true },
     ],
     costTotal: `¥${totalCost.toLocaleString()}万`,
     costs: [
-      { name: '研发人力', size: params.rd, hue: 'periwinkle' },
-      { name: '销售市场', size: params.sm, hue: 'peach' },
-      { name: '云基础设施', size: cloudCost, hue: 'sky' },
-      { name: '交付与运维', size: opsCost, hue: 'aqua' },
-      { name: '行政与法务', size: adminCost, hue: 'lilac' },
-      { name: '办公与合规', size: legalCost, hue: 'lemon' },
+      { name: '研发人力', size: params.rd, color: HUE_PALETTES.accent[700] },
+      { name: '销售市场', size: params.sm, color: HUE_PALETTES.accent[500] },
+      { name: '云基础设施', size: cloudCost, hue: 'accent' },
+      { name: '交付与运维', size: opsCost, hue: 'accent' },
+      { name: '行政与法务', size: adminCost, hue: 'accent' },
+      { name: '办公与合规', size: legalCost, hue: 'accent' },
     ],
     sankeyTotalLabel: `总营收 ¥${totalRev.toLocaleString()}万`,
     sankeyNodes: SANKEY_NODES,
@@ -277,7 +279,7 @@ export function AnalyticsFinancialReportBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
             {title}
           </h2>
           {subtitle && (
@@ -323,7 +325,7 @@ export function AnalyticsFinancialReportBlock({
 
         <TreemapCard
           size="l"
-          tone="sky"
+          tone="white"
           title="成本与费用构成"
           subtitle={`${fiscalYear} ${quarter} · 总支出拆解`}
           total={dataset.costTotal}

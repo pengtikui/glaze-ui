@@ -14,7 +14,6 @@ import {
 import { FileDropzoneCard } from '@/components/cards/file-dropzone-card'
 import type { AiSourceEntry } from '@/components/ui/ai-sources'
 import { Button } from '@/components/ui/button'
-import { HueTag } from '@/components/ui/hue-tag'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
@@ -83,7 +82,7 @@ const DEFAULT_DOCUMENTS: RagDocumentItem[] = [
     id: 'doc-sso',
     name: '企业单点登录与 OIDC 接入指南.pdf',
     format: 'PDF',
-    hue: 'periwinkle',
+    hue: 'accent',
     chunks: 148,
     status: 'normal',
     statusLabel: '已索引',
@@ -94,7 +93,7 @@ const DEFAULT_DOCUMENTS: RagDocumentItem[] = [
     id: 'doc-billing',
     name: '计费梯度与超额熔断说明.md',
     format: 'MD',
-    hue: 'mint',
+    hue: 'accent',
     chunks: 64,
     status: 'normal',
     statusLabel: '已索引',
@@ -105,7 +104,7 @@ const DEFAULT_DOCUMENTS: RagDocumentItem[] = [
     id: 'doc-deploy',
     name: '私有化集群端口与网关配置.docx',
     format: 'DOCX',
-    hue: 'sky',
+    hue: 'accent',
     chunks: 96,
     status: 'normal',
     statusLabel: '已索引',
@@ -116,7 +115,7 @@ const DEFAULT_DOCUMENTS: RagDocumentItem[] = [
     id: 'doc-audit',
     name: '合规审计日志字段字典.txt',
     format: 'TXT',
-    hue: 'peach',
+    hue: 'accent',
     chunks: 52,
     status: 'warning',
     statusLabel: '待增量更新',
@@ -134,7 +133,7 @@ const DEFAULT_SOURCES: RagSourceChunk[] = [
     domain: '企业单点登录与 OIDC 接入指南.pdf',
     snippet: '若 IdP 回调超过 5 秒未返回，请核查出口代理是否放行 /.well-known/jwks.json 并检查时钟偏移小于 30 秒。',
     score: 0.94,
-    hue: 'periwinkle',
+    hue: 'accent',
     keywords: ['SSO', 'OIDC', '回调', '超时', '排查'],
   },
   {
@@ -145,7 +144,7 @@ const DEFAULT_SOURCES: RagSourceChunk[] = [
     domain: '企业单点登录与 OIDC 接入指南.pdf',
     snippet: '回调接口默认重试 2 次（间隔 800ms），连续失败将降级至本地兜底登录并写入审计事件 sso.callback.timeout。',
     score: 0.89,
-    hue: 'sky',
+    hue: 'accent',
     keywords: ['SSO', '回调', '超时', '重试', '令牌'],
   },
   {
@@ -156,7 +155,7 @@ const DEFAULT_SOURCES: RagSourceChunk[] = [
     domain: '私有化集群端口与网关配置.docx',
     snippet: '私有化部署需开放 TCP 443（HTTPS 入口）及 8443（内部认证回调），默认拒绝明文 80 端口回流。',
     score: 0.85,
-    hue: 'aqua',
+    hue: 'accent',
     keywords: ['私有化', '部署', '端口', '网关', '443', '回调'],
   },
   {
@@ -167,7 +166,7 @@ const DEFAULT_SOURCES: RagSourceChunk[] = [
     domain: '计费梯度与超额熔断说明.md',
     snippet: '当月度 Token 用量达到配额 85% 触发提醒，100% 后按阶梯单价计费或按工作区策略自动限流。',
     score: 0.82,
-    hue: 'mint',
+    hue: 'accent',
     keywords: ['计费', '梯度', '规则', '熔断', 'Token'],
   },
   {
@@ -178,7 +177,7 @@ const DEFAULT_SOURCES: RagSourceChunk[] = [
     domain: '合规审计日志字段字典.txt',
     snippet: '记录 trace_id、idp_issuer、latency_ms 与 error_code，默认留存 180 天并支持导出 Parquet。',
     score: 0.78,
-    hue: 'peach',
+    hue: 'accent',
     keywords: ['审计', '日志', '超时', 'SSO'],
   },
 ]
@@ -254,10 +253,10 @@ const SAMPLE_QUERIES = [
 
 function detectFormat(name: string): { format: RagDocumentItem['format']; hue: Hue } {
   const lower = name.toLowerCase()
-  if (lower.endsWith('.pdf')) return { format: 'PDF', hue: 'periwinkle' }
-  if (lower.endsWith('.md')) return { format: 'MD', hue: 'mint' }
-  if (lower.endsWith('.docx') || lower.endsWith('.doc')) return { format: 'DOCX', hue: 'sky' }
-  return { format: 'TXT', hue: 'peach' }
+  if (lower.endsWith('.pdf')) return { format: 'PDF', hue: 'accent' }
+  if (lower.endsWith('.md')) return { format: 'MD', hue: 'accent' }
+  if (lower.endsWith('.docx') || lower.endsWith('.doc')) return { format: 'DOCX', hue: 'accent' }
+  return { format: 'TXT', hue: 'accent' }
 }
 
 export function AiKnowledgeRagBlock({
@@ -399,7 +398,7 @@ export function AiKnowledgeRagBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
             {title}
           </h2>
           {subtitle && (
@@ -427,7 +426,7 @@ export function AiKnowledgeRagBlock({
         </div>
       </div>
 
-      <Tile size="f" tone="periwinkle" className="min-h-0 gap-3 p-5">
+      <Tile size="f" tone="accent" className="min-h-0 justify-start gap-3 p-5">
         <form
           onSubmit={(e) => {
             e.preventDefault()
@@ -458,7 +457,7 @@ export function AiKnowledgeRagBlock({
               key={sample}
               type="button"
               onClick={() => runQuery(sample)}
-              className="cursor-pointer rounded-full border-0 bg-glaze-n0/70 px-3 py-1 text-xs font-medium text-glaze-periwinkle-900 transition-colors hover:bg-glaze-n0"
+              className="cursor-pointer rounded-full border-0 bg-glaze-n0/70 px-3 py-1 text-xs font-medium text-glaze-accent-900 transition-colors hover:bg-glaze-n0"
             >
               {sample}
             </button>
@@ -483,7 +482,7 @@ export function AiKnowledgeRagBlock({
 
           <AiSourcesCard
             size="f"
-            tone="sky"
+            tone="white"
             title="命中切片"
             queryLabel={
               matchedSources.length > 0
@@ -499,14 +498,14 @@ export function AiKnowledgeRagBlock({
           <Tile size="f" tone="white" className="min-h-0 justify-start gap-3 p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Database size={17} weight="duotone" className="text-glaze-periwinkle-700" />
+                <Database size={17} weight="duotone" className="text-glaze-accent-700" />
                 <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                   文档切片与索引源
                 </span>
               </div>
-              <HueTag hue="mint" size="xs">
+              <span className="text-xs text-glaze-n600">
                 {`${totalChunks} 有效切片`}
-              </HueTag>
+              </span>
             </div>
 
             <Table density="compact">
@@ -525,7 +524,7 @@ export function AiKnowledgeRagBlock({
                     <TableCell>
                       <Switch
                         size="sm"
-                        hue="periwinkle"
+                        hue="accent"
                         checked={doc.enabled}
                         onCheckedChange={(checked) => handleToggleDoc(doc.id, checked)}
                         aria-label={`启用 ${doc.name}`}
@@ -533,20 +532,20 @@ export function AiKnowledgeRagBlock({
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
-                        <HueTag hue={doc.hue} size="xs">
+                        <span className="shrink-0 text-xs font-medium text-glaze-n600">
                           {doc.format}
-                        </HueTag>
+                        </span>
                         <span
                           className={cn(
                             'max-w-52 truncate font-medium',
-                            doc.enabled ? 'text-glaze-n900' : 'text-glaze-n500',
+                            doc.enabled ? 'text-glaze-n900' : 'text-glaze-n600',
                           )}
                         >
                           {doc.name}
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-right font-glaze-mono text-xs text-glaze-n700">
+                    <TableCell className="text-right tabular-nums text-glaze-n700">
                       {doc.chunks}
                     </TableCell>
                     <TableCell>

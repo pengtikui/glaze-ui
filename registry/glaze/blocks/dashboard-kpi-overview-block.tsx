@@ -143,11 +143,11 @@ export function DashboardKpiOverviewBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-sm text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -173,7 +173,7 @@ export function DashboardKpiOverviewBlock({
               onDateRangeChange?.(next)
             }}
             formatStr="MM/dd"
-            accent="periwinkle"
+            accent="accent"
           >
             <DatePickerTrigger surface="white" size="sm">
               <DatePickerValue placeholder="选择区间" />
@@ -203,7 +203,7 @@ export function DashboardKpiOverviewBlock({
           statusText={d.statusText}
           description={d.statusDesc}
           status="normal"
-          tone="mint"
+          tone="white"
         />
         <SparkMetricCard
           label="经常性营收"
@@ -211,7 +211,7 @@ export function DashboardKpiOverviewBlock({
           unit="万"
           delta={d.mrrDelta}
           points={d.mrrPoints}
-          tone="sky"
+          tone="accent"
         />
         <AreaTrendCard
           title="实时请求吞吐"
@@ -220,10 +220,10 @@ export function DashboardKpiOverviewBlock({
           axisLabels={d.axisLabels}
           tone="white"
         />
-        <MetricCard label="活跃团队" value={d.activeUsers} unit="k" tone="periwinkle" />
+        <MetricCard label="活跃团队" value={d.activeUsers} unit="k" tone="white" />
         <MetricCard label="转化率" value={d.conversionRate ?? '6.84'} unit="%" tone="white" />
         <MetricCard label="P99 延迟" value={d.p99Latency ?? '18.4'} unit="ms" tone="white" />
-        <MetricCard label="NPS 评分" value={d.npsScore ?? '74'} unit="分" tone="sky-dark" />
+        <MetricCard label="NPS 评分" value={d.npsScore ?? '74'} unit="分" tone="ink" />
       </Grid>
     </section>
   )

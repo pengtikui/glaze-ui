@@ -62,10 +62,10 @@ const RANKING_DATA = [
 ]
 
 const PIE_DATA = [
-  { name: '企业订阅', value: 540, hue: 'periwinkle' as const },
-  { name: '自助专业版', value: 280, hue: 'aqua' as const },
-  { name: '私有化授权', value: 190, hue: 'peach' as const },
-  { name: 'API 用量', value: 110, hue: 'rose' as const },
+  { name: '企业订阅', value: 540, color: 'var(--glaze-accent-700)' },
+  { name: '自助专业版', value: 280, color: 'var(--glaze-accent-500)' },
+  { name: '私有化授权', value: 190, color: 'var(--glaze-accent-300)' },
+  { name: 'API 用量', value: 110, color: 'var(--glaze-n300)' },
 ]
 
 const RADAR_DATA = [
@@ -78,9 +78,9 @@ const RADAR_DATA = [
 ]
 
 const TRAFFIC_CONFIG = {
-  inbound: { label: '入站流量', hue: 'periwinkle', unit: 'MB/s' },
-  outbound: { label: '出站流量', hue: 'aqua', unit: 'MB/s' },
-  cache: { label: '边缘缓存', hue: 'peach', unit: 'MB/s' },
+  inbound: { label: '入站流量', unit: 'MB/s' },
+  outbound: { label: '出站流量', unit: 'MB/s' },
+  cache: { label: '边缘缓存', unit: 'MB/s' },
 } satisfies ChartConfig
 
 function ChartLegendToggleDemo() {
@@ -161,8 +161,8 @@ const data = [
 ]
 
 const config = {
-  inbound: { label: '入站流量', hue: 'periwinkle', unit: 'MB/s' },
-  outbound: { label: '出站流量', hue: 'aqua', unit: 'MB/s' },
+  inbound: { label: '入站流量', unit: 'MB/s' },
+  outbound: { label: '出站流量', unit: 'MB/s' },
 } satisfies ChartConfig
 
 export function Example() {
@@ -198,9 +198,9 @@ import {
 } from '@/components/ui/chart'
 
 const config = {
-  inbound: { label: '入站流量', hue: 'periwinkle' },
-  outbound: { label: '出站流量', hue: 'aqua' },
-  cache: { label: '边缘缓存', hue: 'peach' },
+  inbound: { label: '入站流量' },
+  outbound: { label: '出站流量' },
+  cache: { label: '边缘缓存' },
 } satisfies ChartConfig
 
 export function Example() {
@@ -239,7 +239,7 @@ export function Example() {
         align: 'start',
         surface: 'canvas',
         render: () => (
-          <Tile tone="sky-dark" className="w-full">
+          <Tile tone="ink" className="w-full">
             <div className="mb-3 flex items-baseline justify-between">
               <span className="font-glaze-display text-base font-semibold">流量趋势</span>
               <span className="text-xs opacity-75">近 6 个月</span>
@@ -250,8 +250,8 @@ export function Example() {
               className="h-53"
               showLegend
               series={[
-                { dataKey: 'inbound', label: '入站流量', hue: 'sky', unit: 'MB/s' },
-                { dataKey: 'outbound', label: '出站流量', hue: 'mint', unit: 'MB/s' },
+                { dataKey: 'inbound', label: '入站流量', unit: 'MB/s' },
+                { dataKey: 'outbound', label: '出站流量', unit: 'MB/s' },
               ]}
             />
           </Tile>
@@ -261,13 +261,13 @@ import { Tile } from '@/components/ui/tile'
 
 export function Example() {
   return (
-    <Tile tone="sky-dark">
+    <Tile tone="ink">
       <AreaChart
         data={data}
         xKey="month"
         className="h-53"
         showLegend
-        series={[{ dataKey: 'inbound', label: '入站流量', hue: 'sky' }]}
+        series={[{ dataKey: 'inbound', label: '入站流量' }]}
       />
     </Tile>
   )
@@ -340,10 +340,10 @@ export function Example() {
         render: () => (
           <ChartContainer
             config={{
-              企业订阅: { label: '企业订阅', hue: 'periwinkle' },
-              自助专业版: { label: '自助专业版', hue: 'aqua' },
-              私有化授权: { label: '私有化授权', hue: 'peach' },
-              'API 用量': { label: 'API 用量', hue: 'rose' },
+              企业订阅: { label: '企业订阅', color: 'var(--glaze-accent-700)' },
+              自助专业版: { label: '自助专业版', color: 'var(--glaze-accent-500)' },
+              私有化授权: { label: '私有化授权', color: 'var(--glaze-accent-300)' },
+              'API 用量': { label: 'API 用量', color: 'var(--glaze-n300)' },
             }}
             className="h-56"
           >
@@ -366,11 +366,11 @@ export function Example() {
                 stroke="none"
               >
                 {PIE_DATA.map((entry) => (
-                  <Cell key={entry.name} fill={`var(--glaze-${entry.hue}-500)`} />
+                  <Cell key={entry.name} fill={entry.color} />
                 ))}
               </Pie>
               <ChartCenter>
-                <span className="font-glaze-display text-xl font-bold text-glaze-n900">1,120万</span>
+                <span className="font-glaze-display text-xl font-semibold text-glaze-n900">1,120万</span>
                 <span className="text-2xs text-glaze-n600">年度营收</span>
               </ChartCenter>
             </RechartsPieChart>
@@ -386,10 +386,10 @@ export function Example() {
         <ChartTooltip content={<ChartTooltipContent hideLabel />} />
         <ChartLegend verticalAlign="middle" align="right" layout="vertical" content={<ChartLegendContent layout="vertical" align="right" />} />
         <Pie data={data} dataKey="value" nameKey="name" innerRadius="64%" outerRadius="88%" stroke="none">
-          {data.map((entry) => <Cell key={entry.name} fill={\`var(--glaze-\${entry.hue}-500)\`} />)}
+          {data.map((entry) => <Cell key={entry.name} fill={entry.color} />)}
         </Pie>
         <ChartCenter>
-          <span className="font-glaze-display text-xl font-bold">1,120万</span>
+          <span className="font-glaze-display text-xl font-semibold">1,120万</span>
           <span className="text-2xs text-glaze-n600">年度营收</span>
         </ChartCenter>
       </PieChart>
@@ -409,8 +409,8 @@ export function Example() {
           xKey="month"
           showLegend
           series={[
-            { dataKey: 'inbound', label: '入站流量', hue: 'periwinkle', unit: 'MB/s' },
-            { dataKey: 'outbound', label: '出站流量', hue: 'aqua', unit: 'MB/s' },
+            { dataKey: 'inbound', label: '入站流量', unit: 'MB/s' },
+            { dataKey: 'outbound', label: '出站流量', unit: 'MB/s' },
           ]}
         />
       ),
@@ -427,8 +427,8 @@ export function Example() {
       xKey="month"
       showLegend
       series={[
-        { dataKey: 'inbound', label: '入站流量', hue: 'periwinkle', unit: 'MB/s' },
-        { dataKey: 'outbound', label: '出站流量', hue: 'aqua', unit: 'MB/s' },
+        { dataKey: 'inbound', label: '入站流量', unit: 'MB/s' },
+        { dataKey: 'outbound', label: '出站流量', unit: 'MB/s' },
       ]}
     />
   )
@@ -447,9 +447,9 @@ export function Example() {
             showYAxis
             showLegend
             series={[
-              { dataKey: 'inbound', label: '公网入站', hue: 'periwinkle', unit: 'MB/s' },
-              { dataKey: 'outbound', label: '专线回源', hue: 'aqua', unit: 'MB/s' },
-              { dataKey: 'cache', label: '边缘缓存', hue: 'mint', unit: 'MB/s' },
+              { dataKey: 'inbound', label: '公网入站', unit: 'MB/s' },
+              { dataKey: 'outbound', label: '专线回源', unit: 'MB/s' },
+              { dataKey: 'cache', label: '边缘缓存', unit: 'MB/s' },
             ]}
           />
         ),
@@ -464,9 +464,9 @@ export function Example() {
       showYAxis
       showLegend
       series={[
-        { dataKey: 'inbound', label: '公网入站', hue: 'periwinkle' },
-        { dataKey: 'outbound', label: '专线回源', hue: 'aqua' },
-        { dataKey: 'cache', label: '边缘缓存', hue: 'mint' },
+        { dataKey: 'inbound', label: '公网入站' },
+        { dataKey: 'outbound', label: '专线回源' },
+        { dataKey: 'cache', label: '边缘缓存' },
       ]}
     />
   )
@@ -485,7 +485,7 @@ export function Example() {
             showDots
             showYAxis
             referenceLine={{ y: 700, label: '扩容基线 700', color: 'var(--glaze-coral-500)' }}
-            series={[{ dataKey: 'inbound', label: '峰值带宽', hue: 'sky', unit: 'MB/s' }]}
+            series={[{ dataKey: 'inbound', label: '峰值带宽', unit: 'MB/s' }]}
           />
         ),
         code: `import { AreaChart } from '@/components/ui/area-chart'
@@ -499,7 +499,7 @@ export function Example() {
       showDots
       showYAxis
       referenceLine={{ y: 700, label: '扩容基线 700', color: 'var(--glaze-coral-500)' }}
-      series={[{ dataKey: 'inbound', label: '峰值带宽', hue: 'sky', unit: 'MB/s' }]}
+      series={[{ dataKey: 'inbound', label: '峰值带宽', unit: 'MB/s' }]}
     />
   )
 }`,
@@ -513,8 +513,8 @@ export function Example() {
           <AreaChart
             data={TRAFFIC_DATA}
             xKey="month"
-            series={[{ dataKey: 'inbound', label: '入站流量', hue: 'periwinkle', unit: 'MB/s' }]}
-            annotations={[{ x: '4月', label: 'v4.0 上线', hue: 'peach' }]}
+            series={[{ dataKey: 'inbound', label: '入站流量', unit: 'MB/s' }]}
+            annotations={[{ x: '4月', label: 'v4.0 上线' }]}
           />
         ),
         code: `import { AreaChart } from '@/components/ui/area-chart'
@@ -524,8 +524,8 @@ export function Example() {
     <AreaChart
       data={data}
       xKey="month"
-      series={[{ dataKey: 'inbound', label: '入站流量', hue: 'periwinkle' }]}
-      annotations={[{ x: '4月', label: 'v4.0 上线', hue: 'peach' }]}
+      series={[{ dataKey: 'inbound', label: '入站流量' }]}
+      annotations={[{ x: '4月', label: 'v4.0 上线' }]}
     />
   )
 }`,
@@ -547,8 +547,8 @@ export function Example() {
             valueFormatter={(v) => `${v} MB/s`}
             labelFormatter={(label) => `2026 年 ${label}`}
             series={[
-              { dataKey: 'inbound', label: '入站峰值', hue: 'sky', fillOpacity: 0.14 },
-              { dataKey: 'outbound', label: '历史均值', hue: 'lilac', dashed: true, fillOpacity: 0.06 },
+              { dataKey: 'inbound', label: '入站峰值', fillOpacity: 0.14 },
+              { dataKey: 'outbound', label: '历史均值', dashed: true, fillOpacity: 0.06 },
             ]}
           />
         ),
@@ -567,8 +567,8 @@ export function Example() {
       valueFormatter={(v) => \`\${v} MB/s\`}
       labelFormatter={(label) => \`2026 年 \${label}\`}
       series={[
-        { dataKey: 'inbound', label: '入站峰值', hue: 'sky', fillOpacity: 0.14 },
-        { dataKey: 'outbound', label: '历史均值', hue: 'lilac', dashed: true, fillOpacity: 0.06 },
+        { dataKey: 'inbound', label: '入站峰值', fillOpacity: 0.14 },
+        { dataKey: 'outbound', label: '历史均值', dashed: true, fillOpacity: 0.06 },
       ]}
     />
   )
@@ -577,18 +577,18 @@ export function Example() {
       {
         id: 'dark-and-reference-area',
         title: '深色背景与高亮区间插槽',
-        description: 'tone="sky-dark" 适配深色表面；通过 children 插入 Recharts ReferenceArea 高亮峰值区间。',
+        description: 'tone="ink" 适配深色表面；通过 children 插入 Recharts ReferenceArea 高亮峰值区间。',
         align: 'start',
         surface: 'dark',
         render: () => (
           <AreaChart
             data={TRAFFIC_DATA}
             xKey="month"
-            tone="sky-dark"
+            tone="ink"
             showYAxis
-            series={[{ dataKey: 'inbound', label: '入站流量', hue: 'mint', unit: 'MB/s' }]}
+            series={[{ dataKey: 'inbound', label: '入站流量', unit: 'MB/s' }]}
           >
-            <ReferenceArea x1="4月" x2="6月" fill="var(--glaze-mint-500)" fillOpacity={0.14} />
+            <ReferenceArea x1="4月" x2="6月" fill="var(--glaze-accent-500)" fillOpacity={0.14} />
           </AreaChart>
         ),
         code: `import { ReferenceArea } from 'recharts'
@@ -599,11 +599,11 @@ export function Example() {
     <AreaChart
       data={data}
       xKey="month"
-      tone="sky-dark"
+      tone="ink"
       showYAxis
-      series={[{ dataKey: 'inbound', label: '入站流量', hue: 'mint', unit: 'MB/s' }]}
+      series={[{ dataKey: 'inbound', label: '入站流量', unit: 'MB/s' }]}
     >
-      <ReferenceArea x1="4月" x2="6月" fill="var(--glaze-mint-500)" fillOpacity={0.14} />
+      <ReferenceArea x1="4月" x2="6月" fill="var(--glaze-accent-500)" fillOpacity={0.14} />
     </AreaChart>
   )
 }`,
@@ -620,7 +620,7 @@ export function Example() {
           xKey="month"
           showLegend
           referenceLine={{ y: 30, label: 'SLA 基线', color: 'var(--glaze-coral-500)' }}
-          series={[{ dataKey: 'p95', label: 'P95 延迟', hue: 'sky', unit: 'ms' }]}
+          series={[{ dataKey: 'p95', label: 'P95 延迟', unit: 'ms' }]}
         />
       ),
       code: `import { LineChart } from '@/components/ui/line-chart'
@@ -631,7 +631,7 @@ export function Example() {
       data={[{ month: '1月', p95: 32 }, { month: '2月', p95: 29 }, { month: '3月', p95: 21 }]}
       xKey="month"
       referenceLine={{ y: 30, label: 'SLA 基线', color: 'var(--glaze-coral-500)' }}
-      series={[{ dataKey: 'p95', label: 'P95 延迟', hue: 'sky', unit: 'ms' }]}
+      series={[{ dataKey: 'p95', label: 'P95 延迟', unit: 'ms' }]}
     />
   )
 }`,
@@ -648,7 +648,7 @@ export function Example() {
             showYAxis
             showLegend
             series={[
-              { dataKey: 'p95', label: 'P95 延迟', hue: 'periwinkle', unit: 'ms', showDots: true },
+              { dataKey: 'p95', label: 'P95 延迟', unit: 'ms', showDots: true },
               { dataKey: 'target', label: 'SLA 目标', hue: 'coral', unit: 'ms', dashed: true },
             ]}
           />
@@ -663,7 +663,7 @@ export function Example() {
       showYAxis
       showLegend
       series={[
-        { dataKey: 'p95', label: 'P95 延迟', hue: 'periwinkle', unit: 'ms', showDots: true },
+        { dataKey: 'p95', label: 'P95 延迟', unit: 'ms', showDots: true },
         { dataKey: 'target', label: 'SLA 目标', hue: 'coral', unit: 'ms', dashed: true },
       ]}
     />
@@ -688,10 +688,10 @@ export function Example() {
             showYAxis
             showLegend
             referenceLine={{ y: 100, label: '配额上限 100', color: 'var(--glaze-coral-500)' }}
-            annotations={[{ x: '20日', label: '今日', hue: 'periwinkle' }]}
+            annotations={[{ x: '20日', label: '今日' }]}
             series={[
-              { dataKey: 'actual', label: '实际用量', hue: 'periwinkle', unit: '万次' },
-              { dataKey: 'forecast', label: '预测趋势', hue: 'peach', unit: '万次', dashed: true },
+              { dataKey: 'actual', label: '实际用量', unit: '万次' },
+              { dataKey: 'forecast', label: '预测趋势', unit: '万次', dashed: true },
             ]}
           />
         ),
@@ -709,10 +709,10 @@ export function Example() {
       ]}
       xKey="day"
       referenceLine={{ y: 100, label: '配额上限 100', color: 'var(--glaze-coral-500)' }}
-      annotations={[{ x: '20日', label: '今日', hue: 'periwinkle' }]}
+      annotations={[{ x: '20日', label: '今日' }]}
       series={[
-        { dataKey: 'actual', label: '实际用量', hue: 'periwinkle' },
-        { dataKey: 'forecast', label: '预测趋势', hue: 'peach', dashed: true },
+        { dataKey: 'actual', label: '实际用量' },
+        { dataKey: 'forecast', label: '预测趋势', dashed: true },
       ]}
     />
   )
@@ -728,10 +728,10 @@ export function Example() {
             data={TRAFFIC_DATA}
             xKey="month"
             className="h-50"
-            tone="sky-dark"
+            tone="ink"
             curve="stepAfter"
             showYAxis
-            series={[{ dataKey: 'inbound', label: '网关吞吐', hue: 'mint', unit: 'MB/s', strokeWidth: 2.5 }]}
+            series={[{ dataKey: 'inbound', label: '网关吞吐', unit: 'MB/s', strokeWidth: 2.5 }]}
           />
         ),
         code: `import { LineChart } from '@/components/ui/line-chart'
@@ -741,10 +741,10 @@ export function Example() {
     <LineChart
       data={data}
       xKey="month"
-      tone="sky-dark"
+      tone="ink"
       curve="stepAfter"
       showYAxis
-      series={[{ dataKey: 'inbound', label: '网关吞吐', hue: 'mint' }]}
+      series={[{ dataKey: 'inbound', label: '网关吞吐' }]}
     />
   )
 }`,
@@ -771,7 +771,7 @@ export function Example() {
             yDomain={[0, 50]}
             yTickFormatter={(v) => `${v}ms`}
             valueFormatter={(v) => `${v} ms`}
-            series={[{ dataKey: 'p95', label: '网关延迟', hue: 'periwinkle' }]}
+            series={[{ dataKey: 'p95', label: '网关延迟' }]}
           />
         ),
         code: `import { LineChart } from '@/components/ui/line-chart'
@@ -792,7 +792,7 @@ export function Example() {
       showYAxis
       yDomain={[0, 50]}
       yTickFormatter={(v) => \`\${v}ms\`}
-      series={[{ dataKey: 'p95', label: '网关延迟', hue: 'periwinkle' }]}
+      series={[{ dataKey: 'p95', label: '网关延迟' }]}
     />
   )
 }`,
@@ -809,8 +809,8 @@ export function Example() {
           xKey="quarter"
           showLegend
           series={[
-            { dataKey: 'enterprise', label: '企业订阅', hue: 'periwinkle', unit: '万' },
-            { dataKey: 'selfServe', label: '自助专业版', hue: 'mint', unit: '万' },
+            { dataKey: 'enterprise', label: '企业订阅', unit: '万' },
+            { dataKey: 'selfServe', label: '自助专业版', unit: '万' },
           ]}
         />
       ),
@@ -823,8 +823,8 @@ export function Example() {
       xKey="quarter"
       showLegend
       series={[
-        { dataKey: 'enterprise', label: '企业订阅', hue: 'periwinkle', unit: '万' },
-        { dataKey: 'selfServe', label: '自助版', hue: 'mint', unit: '万' },
+        { dataKey: 'enterprise', label: '企业订阅', unit: '万' },
+        { dataKey: 'selfServe', label: '自助版', unit: '万' },
       ]}
     />
   )
@@ -843,9 +843,9 @@ export function Example() {
             showYAxis
             showLegend
             series={[
-              { dataKey: 'enterprise', label: '企业订阅', hue: 'periwinkle', unit: '万' },
-              { dataKey: 'selfServe', label: '自助版', hue: 'aqua', unit: '万' },
-              { dataKey: 'addon', label: '增值包', hue: 'peach', unit: '万' },
+              { dataKey: 'enterprise', label: '企业订阅', unit: '万' },
+              { dataKey: 'selfServe', label: '自助版', unit: '万' },
+              { dataKey: 'addon', label: '增值包', unit: '万' },
             ]}
           />
         ),
@@ -860,9 +860,9 @@ export function Example() {
       showYAxis
       showLegend
       series={[
-        { dataKey: 'enterprise', label: '企业订阅', hue: 'periwinkle' },
-        { dataKey: 'selfServe', label: '自助版', hue: 'aqua' },
-        { dataKey: 'addon', label: '增值包', hue: 'peach' },
+        { dataKey: 'enterprise', label: '企业订阅' },
+        { dataKey: 'selfServe', label: '自助版' },
+        { dataKey: 'addon', label: '增值包' },
       ]}
     />
   )
@@ -879,7 +879,7 @@ export function Example() {
             orientation="horizontal"
             highlightIndex={0}
             showYAxis
-            series={[{ dataKey: 'qps', label: '实时 QPS', hue: 'sky', unit: 'req/s' }]}
+            series={[{ dataKey: 'qps', label: '实时 QPS', unit: 'req/s' }]}
           />
         ),
         code: `import { BarChart } from '@/components/ui/bar-chart'
@@ -896,7 +896,7 @@ export function Example() {
       orientation="horizontal"
       highlightIndex={0}
       showYAxis
-      series={[{ dataKey: 'qps', label: '实时 QPS', hue: 'sky', unit: 'req/s' }]}
+      series={[{ dataKey: 'qps', label: '实时 QPS', unit: 'req/s' }]}
     />
   )
 }`,
@@ -920,7 +920,7 @@ export function Example() {
             yTickFormatter={(v) => `¥${v}万`}
             valueFormatter={(v) => `¥${v} 万`}
             referenceLine={{ value: 300, label: '目标 300万', color: 'var(--glaze-coral-500)' }}
-            series={[{ dataKey: 'enterprise', label: '企业营收', hue: 'periwinkle' }]}
+            series={[{ dataKey: 'enterprise', label: '企业营收' }]}
           />
         ),
         code: `import { BarChart } from '@/components/ui/bar-chart'
@@ -939,7 +939,7 @@ export function Example() {
       showYAxis
       yTickFormatter={(v) => \`¥\${v}万\`}
       referenceLine={{ value: 300, label: '目标 300万', color: 'var(--glaze-coral-500)' }}
-      series={[{ dataKey: 'enterprise', label: '企业营收', hue: 'periwinkle' }]}
+      series={[{ dataKey: 'enterprise', label: '企业营收' }]}
     />
   )
 }`,
@@ -957,13 +957,13 @@ export function Example() {
             orientation="horizontal"
             stacked
             barSize={18}
-            tone="sky-dark"
+            tone="ink"
             showYAxis
             showLegend
             series={[
-              { dataKey: 'enterprise', label: '企业订阅', hue: 'sky', unit: '万' },
-              { dataKey: 'selfServe', label: '自助版', hue: 'mint', unit: '万' },
-              { dataKey: 'addon', label: '增值包', hue: 'peach', unit: '万' },
+              { dataKey: 'enterprise', label: '企业订阅', unit: '万' },
+              { dataKey: 'selfServe', label: '自助版', unit: '万' },
+              { dataKey: 'addon', label: '增值包', unit: '万' },
             ]}
           />
         ),
@@ -977,13 +977,13 @@ export function Example() {
       orientation="horizontal"
       stacked
       barSize={18}
-      tone="sky-dark"
+      tone="ink"
       showYAxis
       showLegend
       series={[
-        { dataKey: 'enterprise', label: '企业订阅', hue: 'sky' },
-        { dataKey: 'selfServe', label: '自助版', hue: 'mint' },
-        { dataKey: 'addon', label: '增值包', hue: 'peach' },
+        { dataKey: 'enterprise', label: '企业订阅' },
+        { dataKey: 'selfServe', label: '自助版' },
+        { dataKey: 'addon', label: '增值包' },
       ]}
     />
   )
@@ -1009,8 +1009,8 @@ export function Example() {
       centerValue="1,120万"
       centerLabel="总营收"
       data={[
-        { name: '企业订阅', value: 540, hue: 'periwinkle' },
-        { name: '自助版', value: 280, hue: 'aqua' },
+        { name: '企业订阅', value: 540, color: 'var(--glaze-accent-700)' },
+        { name: '自助版', value: 280, color: 'var(--glaze-accent-500)' },
       ]}
     />
   )
@@ -1057,7 +1057,7 @@ export function Example() {
         render: () => (
           <PieChart
             className="h-60"
-            tone="sky-dark"
+            tone="ink"
             centerValue="1,120万"
             centerLabel="年度 ARR"
             showLegend
@@ -1067,7 +1067,7 @@ export function Example() {
         code: `import { PieChart } from '@/components/ui/pie-chart'
 
 export function Example() {
-  return <PieChart tone="sky-dark" centerValue="1,120万" centerLabel="年度 ARR" showLegend data={data} />
+  return <PieChart tone="ink" centerValue="1,120万" centerLabel="年度 ARR" showLegend data={data} />
 }`,
       },
       {
@@ -1125,8 +1125,8 @@ export function Example() {
           showLegend
           data={RADAR_DATA}
           series={[
-            { dataKey: 'current', label: '本季度', hue: 'periwinkle' },
-            { dataKey: 'benchmark', label: '上季度', hue: 'aqua' },
+            { dataKey: 'current', label: '本季度' },
+            { dataKey: 'benchmark', label: '上季度' },
           ]}
         />
       ),
@@ -1139,8 +1139,8 @@ export function Example() {
       showLegend
       data={[{ skill: '响应速度', current: 92, benchmark: 76 }]}
       series={[
-        { dataKey: 'current', label: '本季度', hue: 'periwinkle' },
-        { dataKey: 'benchmark', label: '上季度', hue: 'aqua' },
+        { dataKey: 'current', label: '本季度' },
+        { dataKey: 'benchmark', label: '上季度' },
       ]}
     />
   )
@@ -1157,7 +1157,7 @@ export function Example() {
             gridType="circle"
             showRadiusAxis
             data={RADAR_DATA}
-            series={[{ dataKey: 'current', label: '综合评分', hue: 'sky', fillOpacity: 0.28 }]}
+            series={[{ dataKey: 'current', label: '综合评分', fillOpacity: 0.28 }]}
           />
         ),
         code: `import { RadarChart } from '@/components/ui/radar-chart'
@@ -1169,7 +1169,7 @@ export function Example() {
       gridType="circle"
       showRadiusAxis
       data={data}
-      series={[{ dataKey: 'current', label: '综合评分', hue: 'sky', fillOpacity: 0.28 }]}
+      series={[{ dataKey: 'current', label: '综合评分', fillOpacity: 0.28 }]}
     />
   )
 }`,
@@ -1182,13 +1182,13 @@ export function Example() {
         render: () => (
           <RadarChart
             className="h-65.5"
-            tone="sky-dark"
+            tone="ink"
             angleKey="skill"
             showLegend
             data={RADAR_DATA}
             series={[
-              { dataKey: 'current', label: '本季度', hue: 'mint' },
-              { dataKey: 'benchmark', label: '上季度', hue: 'sky' },
+              { dataKey: 'current', label: '本季度' },
+              { dataKey: 'benchmark', label: '上季度' },
             ]}
           />
         ),
@@ -1197,11 +1197,11 @@ export function Example() {
 export function Example() {
   return (
     <RadarChart
-      tone="sky-dark"
+      tone="ink"
       angleKey="skill"
       showLegend
       data={data}
-      series={[{ dataKey: 'current', label: '本季度', hue: 'mint' }]}
+      series={[{ dataKey: 'current', label: '本季度' }]}
     />
   )
 }`,
@@ -1224,7 +1224,7 @@ export function Example() {
               { metric: '易用性', score: 4.6 },
               { metric: '扩展性', score: 4.3 },
             ]}
-            series={[{ dataKey: 'score', label: '产品评分', hue: 'periwinkle', strokeWidth: 2.5 }]}
+            series={[{ dataKey: 'score', label: '产品评分', strokeWidth: 2.5 }]}
           />
         ),
         code: `import { RadarChart } from '@/components/ui/radar-chart'
@@ -1243,7 +1243,7 @@ export function Example() {
         { metric: '易用性', score: 4.6 },
         { metric: '扩展性', score: 4.3 },
       ]}
-      series={[{ dataKey: 'score', label: '产品评分', hue: 'periwinkle', strokeWidth: 2.5 }]}
+      series={[{ dataKey: 'score', label: '产品评分', strokeWidth: 2.5 }]}
     />
   )
 }`,
@@ -1261,18 +1261,18 @@ export function Example() {
             centerValue="86%"
             centerLabel="总达成率"
             data={[
-              { name: '可用性', value: 94, hue: 'mint' },
-              { name: '吞吐达成', value: 82, hue: 'periwinkle' },
-              { name: '缓存命中', value: 76, hue: 'sky' },
+              { name: '可用性', value: 94 },
+              { name: '吞吐达成', value: 82 },
+              { name: '缓存命中', value: 76 },
             ]}
           />
-          <GaugeChart value={78} className="h-52.5 w-37" hue="sky" label="带宽利用率" />
+          <GaugeChart value={78} className="h-52.5 w-37" label="带宽利用率" />
         </div>
       ),
       code: `import { GaugeChart, RadialChart } from '@/components/ui/radial-chart'
 
 export function Example() {
-  return <GaugeChart value={78} hue="sky" label="带宽利用率" />
+  return <GaugeChart value={78} label="带宽利用率" />
 }`,
     },
     examples: [
@@ -1284,7 +1284,7 @@ export function Example() {
         render: () => (
           <div className="grid w-full grid-cols-1 place-items-center gap-4 sm:grid-cols-3">
             <GaugeChart value={92} variant="ring" hue="mint" label="健康度" unit="%" subLabel="极佳" className="h-42.5 w-24" />
-            <GaugeChart value={68} variant="ring" hue="periwinkle" label="CPU 负载" unit="%" subLabel="平稳" className="h-42.5 w-24" />
+            <GaugeChart value={68} variant="ring" label="CPU 负载" unit="%" subLabel="平稳" className="h-42.5 w-24" />
             <GaugeChart value={88} variant="semicircle" hue="coral" label="存储水位" unit="%" subLabel="建议扩容" className="h-42.5 w-37" />
           </div>
         ),
@@ -1294,7 +1294,7 @@ export function Example() {
   return (
     <div className="grid grid-cols-3 gap-4">
       <GaugeChart value={92} variant="ring" hue="mint" label="健康度" unit="%" subLabel="极佳" />
-      <GaugeChart value={68} variant="ring" hue="periwinkle" label="CPU 负载" unit="%" />
+      <GaugeChart value={68} variant="ring" label="CPU 负载" unit="%" />
       <GaugeChart value={88} variant="semicircle" hue="coral" label="存储水位" unit="%" />
     </div>
   )
@@ -1307,14 +1307,14 @@ export function Example() {
         surface: 'dark',
         render: () => (
           <RadialChart
-            tone="sky-dark"
+            tone="ink"
             centerValue="91%"
             centerLabel="季度 OKR"
             showLegend
             data={[
-              { name: '营收', value: 96, hue: 'mint' },
-              { name: '新客户', value: 92, hue: 'sky' },
-              { name: '续约率', value: 85, hue: 'peach' },
+              { name: '营收', value: 96 },
+              { name: '新客户', value: 92 },
+              { name: '续约率', value: 85 },
             ]}
           />
         ),
@@ -1323,13 +1323,13 @@ export function Example() {
 export function Example() {
   return (
     <RadialChart
-      tone="sky-dark"
+      tone="ink"
       centerValue="91%"
       centerLabel="季度 OKR"
       showLegend
       data={[
-        { name: '营收', value: 96, hue: 'mint' },
-        { name: '新客户', value: 92, hue: 'sky' },
+        { name: '营收', value: 96 },
+        { name: '新客户', value: 92 },
       ]}
     />
   )
@@ -1352,9 +1352,9 @@ export function Example() {
               centerLabel="对象存储"
               valueFormatter={(v) => `${v} / 500 GB`}
               data={[
-                { name: '华东', value: 410, hue: 'periwinkle' },
-                { name: '华北', value: 360, hue: 'aqua' },
-                { name: '海外', value: 240, hue: 'peach' },
+                { name: '华东', value: 410 },
+                { name: '华北', value: 360 },
+                { name: '海外', value: 240 },
               ]}
             />
             <GaugeChart
@@ -1363,7 +1363,6 @@ export function Example() {
               valueText="742"
               subLabel="安全评分优秀"
               label="安全合规分"
-              hue="mint"
               barSize={14}
               showTooltip
               className="h-52.5 w-44"
@@ -1384,8 +1383,8 @@ export function Example() {
         centerLabel="对象存储"
         valueFormatter={(v) => \`\${v} / 500 GB\`}
         data={[
-          { name: '华东', value: 410, hue: 'periwinkle' },
-          { name: '华北', value: 360, hue: 'aqua' },
+          { name: '华东', value: 410 },
+          { name: '华北', value: 360 },
         ]}
       />
       <GaugeChart
@@ -1394,7 +1393,6 @@ export function Example() {
         valueText="742"
         subLabel="安全评分优秀"
         label="安全合规分"
-        hue="mint"
         barSize={14}
         showTooltip
       />
@@ -1419,7 +1417,6 @@ export function Example() {
           series={[
             {
               name: '主集群',
-              hue: 'periwinkle',
               data: [
                 { latency: 14, qps: 1200, size: 180 },
                 { latency: 22, qps: 2900, size: 310 },
@@ -1428,7 +1425,6 @@ export function Example() {
             },
             {
               name: '灰度节点',
-              hue: 'aqua',
               data: [
                 { latency: 11, qps: 1650, size: 190 },
                 { latency: 19, qps: 3420, size: 320 },
@@ -1447,7 +1443,7 @@ export function Example() {
       zKey="size"
       xUnit="ms"
       yUnit="QPS"
-      series={[{ name: '主集群', hue: 'periwinkle', data: [{ latency: 14, qps: 1200, size: 180 }] }]}
+      series={[{ name: '主集群', data: [{ latency: 14, qps: 1200, size: 180 }] }]}
     />
   )
 }`,
@@ -1469,7 +1465,6 @@ export function Example() {
             series={[
               {
                 name: '液冷机柜',
-                hue: 'sky',
                 data: [
                   { cpu: 25, temp: 34 },
                   { cpu: 45, temp: 41 },
@@ -1479,7 +1474,6 @@ export function Example() {
               },
               {
                 name: '风冷机柜',
-                hue: 'coral',
                 data: [
                   { cpu: 25, temp: 42 },
                   { cpu: 45, temp: 53 },
@@ -1500,8 +1494,8 @@ export function Example() {
       xUnit="%"
       yUnit="°C"
       series={[
-        { name: '液冷机柜', hue: 'sky', data: [{ cpu: 25, temp: 34 }, { cpu: 85, temp: 54 }] },
-        { name: '风冷机柜', hue: 'coral', data: [{ cpu: 25, temp: 42 }, { cpu: 85, temp: 78 }] },
+        { name: '液冷机柜', data: [{ cpu: 25, temp: 34 }, { cpu: 85, temp: 54 }] },
+        { name: '风冷机柜', data: [{ cpu: 25, temp: 42 }, { cpu: 85, temp: 78 }] },
       ]}
     />
   )
@@ -1515,7 +1509,7 @@ export function Example() {
         render: () => (
           <ScatterChart
             className="h-60.5"
-            tone="sky-dark"
+            tone="ink"
             xKey="latency"
             yKey="qps"
             xUnit="ms"
@@ -1524,7 +1518,6 @@ export function Example() {
             series={[
               {
                 name: '华东边缘',
-                hue: 'mint',
                 data: [
                   { latency: 10, qps: 2400 },
                   { latency: 15, qps: 3600 },
@@ -1533,7 +1526,6 @@ export function Example() {
               },
               {
                 name: '海外节点',
-                hue: 'peach',
                 data: [
                   { latency: 28, qps: 1800 },
                   { latency: 36, qps: 2600 },
@@ -1547,12 +1539,12 @@ export function Example() {
 export function Example() {
   return (
     <ScatterChart
-      tone="sky-dark"
+      tone="ink"
       xKey="latency"
       yKey="qps"
       xUnit="ms"
       yUnit="QPS"
-      series={[{ name: '华东边缘', hue: 'mint', data: [{ latency: 10, qps: 2400 }] }]}
+      series={[{ name: '华东边缘', data: [{ latency: 10, qps: 2400 }] }]}
     />
   )
 }`,
@@ -1577,7 +1569,6 @@ export function Example() {
             series={[
               {
                 name: '核心集群',
-                hue: 'periwinkle',
                 data: [
                   { latency: 12, qps: 3800, size: 320 },
                   { latency: 18, qps: 3100, size: 240 },
@@ -1586,7 +1577,6 @@ export function Example() {
               },
               {
                 name: '边缘节点',
-                hue: 'mint',
                 data: [
                   { latency: 15, qps: 2200, size: 160 },
                   { latency: 24, qps: 3500, size: 280 },
@@ -1633,9 +1623,9 @@ export function Example() {
           className="h-65.5"
           showLegend
           series={[
-            { dataKey: 'enterprise', type: 'bar', label: '企业订阅', hue: 'periwinkle', unit: '万' },
-            { dataKey: 'selfServe', type: 'bar', label: '自助版', hue: 'aqua', unit: '万' },
-            { dataKey: 'margin', type: 'line', label: '毛利率', hue: 'coral', yAxisId: 'right', unit: '%' },
+            { dataKey: 'enterprise', type: 'bar', label: '企业订阅', unit: '万' },
+            { dataKey: 'selfServe', type: 'bar', label: '自助版', unit: '万' },
+            { dataKey: 'margin', type: 'line', label: '毛利率', yAxisId: 'right', unit: '%' },
           ]}
         />
       ),
@@ -1647,9 +1637,9 @@ export function Example() {
       data={[{ quarter: 'Q1', enterprise: 240, selfServe: 120, margin: 64 }]}
       xKey="quarter"
       series={[
-        { dataKey: 'enterprise', type: 'bar', label: '企业订阅', hue: 'periwinkle', unit: '万' },
-        { dataKey: 'selfServe', type: 'bar', label: '自助版', hue: 'aqua', unit: '万' },
-        { dataKey: 'margin', type: 'line', label: '毛利率', hue: 'coral', yAxisId: 'right', unit: '%' },
+        { dataKey: 'enterprise', type: 'bar', label: '企业订阅', unit: '万' },
+        { dataKey: 'selfServe', type: 'bar', label: '自助版', unit: '万' },
+        { dataKey: 'margin', type: 'line', label: '毛利率', yAxisId: 'right', unit: '%' },
       ]}
     />
   )
@@ -1668,10 +1658,10 @@ export function Example() {
             className="h-65.5"
             showLegend
             series={[
-              { dataKey: 'enterprise', type: 'bar', stackId: 'rev', label: '企业订阅', hue: 'periwinkle', unit: '万' },
-              { dataKey: 'selfServe', type: 'bar', stackId: 'rev', label: '自助版', hue: 'mint', unit: '万' },
-              { dataKey: 'forecast', type: 'line', label: '营收目标', hue: 'peach', dashed: true, unit: '万' },
-              { dataKey: 'margin', type: 'area', label: '毛利率', hue: 'sky', yAxisId: 'right', unit: '%', fillOpacity: 0.14 },
+              { dataKey: 'enterprise', type: 'bar', stackId: 'rev', label: '企业订阅', unit: '万' },
+              { dataKey: 'selfServe', type: 'bar', stackId: 'rev', label: '自助版', unit: '万' },
+              { dataKey: 'forecast', type: 'line', label: '营收目标', dashed: true, unit: '万' },
+              { dataKey: 'margin', type: 'area', label: '毛利率', yAxisId: 'right', unit: '%', fillOpacity: 0.14 },
             ]}
           />
         ),
@@ -1683,10 +1673,10 @@ export function Example() {
       data={data}
       xKey="quarter"
       series={[
-        { dataKey: 'enterprise', type: 'bar', stackId: 'rev', label: '企业订阅', hue: 'periwinkle' },
-        { dataKey: 'selfServe', type: 'bar', stackId: 'rev', label: '自助版', hue: 'mint' },
-        { dataKey: 'forecast', type: 'line', label: '营收目标', hue: 'peach', dashed: true },
-        { dataKey: 'margin', type: 'area', label: '毛利率', hue: 'sky', yAxisId: 'right' },
+        { dataKey: 'enterprise', type: 'bar', stackId: 'rev', label: '企业订阅' },
+        { dataKey: 'selfServe', type: 'bar', stackId: 'rev', label: '自助版' },
+        { dataKey: 'forecast', type: 'line', label: '营收目标', dashed: true },
+        { dataKey: 'margin', type: 'area', label: '毛利率', yAxisId: 'right' },
       ]}
     />
   )
@@ -1702,11 +1692,11 @@ export function Example() {
             data={REVENUE_DATA}
             xKey="quarter"
             className="h-63"
-            tone="sky-dark"
+            tone="ink"
             showLegend
             series={[
-              { dataKey: 'enterprise', type: 'bar', label: '企业营收', hue: 'sky', unit: '万' },
-              { dataKey: 'margin', type: 'line', label: '毛利率', hue: 'mint', yAxisId: 'right', unit: '%' },
+              { dataKey: 'enterprise', type: 'bar', label: '企业营收', unit: '万' },
+              { dataKey: 'margin', type: 'line', label: '毛利率', yAxisId: 'right', unit: '%' },
             ]}
           />
         ),
@@ -1717,10 +1707,10 @@ export function Example() {
     <ComposedChart
       data={data}
       xKey="quarter"
-      tone="sky-dark"
+      tone="ink"
       series={[
-        { dataKey: 'enterprise', type: 'bar', label: '企业营收', hue: 'sky' },
-        { dataKey: 'margin', type: 'line', label: '毛利率', hue: 'mint', yAxisId: 'right' },
+        { dataKey: 'enterprise', type: 'bar', label: '企业营收' },
+        { dataKey: 'margin', type: 'line', label: '毛利率', yAxisId: 'right' },
       ]}
     />
   )
@@ -1742,8 +1732,8 @@ export function Example() {
             rightYTickFormatter={(v) => `${v}%`}
             valueFormatter={(v, name) => (name === '毛利率' ? `${v}%` : `¥${v} 万`)}
             series={[
-              { dataKey: 'enterprise', type: 'bar', label: '企业营收', hue: 'periwinkle', barSize: 28 },
-              { dataKey: 'margin', type: 'line', label: '毛利率', hue: 'coral', yAxisId: 'right', strokeWidth: 2.5 },
+              { dataKey: 'enterprise', type: 'bar', label: '企业营收', barSize: 28 },
+              { dataKey: 'margin', type: 'line', label: '毛利率', yAxisId: 'right', strokeWidth: 2.5 },
             ]}
           >
             <ReferenceLine yAxisId="right" y={70} stroke="var(--glaze-mint-500)" strokeDasharray="4 4" />
@@ -1761,8 +1751,8 @@ export function Example() {
       leftYTickFormatter={(v) => \`¥\${v}万\`}
       rightYTickFormatter={(v) => \`\${v}%\`}
       series={[
-        { dataKey: 'enterprise', type: 'bar', label: '企业营收', hue: 'periwinkle', barSize: 28 },
-        { dataKey: 'margin', type: 'line', label: '毛利率', hue: 'coral', yAxisId: 'right' },
+        { dataKey: 'enterprise', type: 'bar', label: '企业营收', barSize: 28 },
+        { dataKey: 'margin', type: 'line', label: '毛利率', yAxisId: 'right' },
       ]}
     >
       <ReferenceLine yAxisId="right" y={70} stroke="var(--glaze-mint-500)" strokeDasharray="4 4" />
@@ -1777,17 +1767,17 @@ export function Example() {
     hero: {
       render: () => (
         <div className="grid w-full max-w-lg grid-cols-3 gap-4">
-          <div className="rounded-[16px] bg-glaze-sky-50 p-3">
-            <span className="text-2xs font-medium text-glaze-sky-700">面积</span>
-            <SparkChart data={[24, 32, 29, 44, 52, 66]} variant="area" hue="sky" className="h-12" />
+          <div className="rounded-inner bg-glaze-n25 p-3">
+            <span className="text-2xs font-medium text-glaze-n700">面积</span>
+            <SparkChart data={[24, 32, 29, 44, 52, 66]} variant="area" className="h-12" />
           </div>
-          <div className="rounded-[16px] bg-glaze-mint-50 p-3">
-            <span className="text-2xs font-medium text-glaze-mint-700">折线</span>
-            <SparkChart data={[18, 22, 19, 30, 28, 42]} variant="line" hue="mint" className="h-12" />
+          <div className="rounded-inner bg-glaze-n25 p-3">
+            <span className="text-2xs font-medium text-glaze-n700">折线</span>
+            <SparkChart data={[18, 22, 19, 30, 28, 42]} variant="line" className="h-12" />
           </div>
-          <div className="rounded-[16px] bg-glaze-periwinkle-50 p-3">
-            <span className="text-2xs font-medium text-glaze-periwinkle-700">柱状</span>
-            <SparkChart data={[12, 28, 19, 36, 24, 44]} variant="bar" hue="periwinkle" className="h-12" />
+          <div className="rounded-inner bg-glaze-n25 p-3">
+            <span className="text-2xs font-medium text-glaze-n700">柱状</span>
+            <SparkChart data={[12, 28, 19, 36, 24, 44]} variant="bar" className="h-12" />
           </div>
         </div>
       ),
@@ -1796,9 +1786,9 @@ export function Example() {
 export function Example() {
   return (
     <div className="grid grid-cols-3 gap-4">
-      <SparkChart data={[24, 32, 29, 44, 52, 66]} variant="area" hue="sky" className="h-12" />
-      <SparkChart data={[18, 22, 19, 30, 28, 42]} variant="line" hue="mint" className="h-12" />
-      <SparkChart data={[12, 28, 19, 36, 24, 44]} variant="bar" hue="periwinkle" className="h-12" />
+      <SparkChart data={[24, 32, 29, 44, 52, 66]} variant="area" className="h-12" />
+      <SparkChart data={[18, 22, 19, 30, 28, 42]} variant="line" className="h-12" />
+      <SparkChart data={[12, 28, 19, 36, 24, 44]} variant="bar" className="h-12" />
     </div>
   )
 }`,
@@ -1814,17 +1804,17 @@ export function Example() {
             <Tile tone="white" className="p-5 min-h-32">
               <span className="text-xs font-medium text-glaze-n600">活跃用户</span>
               <span className="font-glaze-display text-2xl font-semibold">12,480</span>
-              <SparkChart data={[82, 91, 88, 102, 114, 124]} variant="area" hue="periwinkle" className="h-9.5" unit="k" />
+              <SparkChart data={[82, 91, 88, 102, 114, 124]} variant="area" className="h-9.5" unit="k" />
             </Tile>
-            <Tile tone="mint" className="p-5 min-h-32">
+            <Tile tone="accent" className="p-5 min-h-32">
               <span className="text-xs font-medium opacity-75">缓存命中率</span>
               <span className="font-glaze-display text-2xl font-semibold">96.4%</span>
-              <SparkChart data={[91, 93, 92, 95, 94, 96.4]} variant="line" curve="linear" hue="mint" className="h-9.5" unit="%" />
+              <SparkChart data={[91, 93, 92, 95, 94, 96.4]} variant="line" curve="linear" className="h-9.5" unit="%" />
             </Tile>
-            <Tile tone="sky-dark" className="p-5 min-h-32">
+            <Tile tone="ink" className="p-5 min-h-32">
               <span className="text-xs font-medium opacity-75">每秒请求</span>
               <span className="font-glaze-display text-2xl font-semibold">48.2k</span>
-              <SparkChart data={[22, 31, 28, 39, 35, 48]} variant="bar" hue="sky" className="h-9.5" unit="k/s" />
+              <SparkChart data={[22, 31, 28, 39, 35, 48]} variant="bar" className="h-9.5" unit="k/s" />
             </Tile>
           </div>
         ),
@@ -1833,10 +1823,10 @@ import { Tile } from '@/components/ui/tile'
 
 export function Example() {
   return (
-    <Tile tone="sky-dark" className="p-5">
+    <Tile tone="ink" className="p-5">
       <span className="text-xs opacity-75">每秒请求</span>
       <span className="font-glaze-display text-2xl font-semibold">48.2k</span>
-      <SparkChart data={[22, 31, 28, 39, 35, 48]} variant="bar" hue="sky" className="h-9.5" unit="k/s" />
+      <SparkChart data={[22, 31, 28, 39, 35, 48]} variant="bar" className="h-9.5" unit="k/s" />
     </Tile>
   )
 }`,
@@ -1847,13 +1837,13 @@ export function Example() {
         description: 'highlightLast 默认开启，传 false 关闭。',
         render: () => (
           <div className="grid w-full max-w-lg grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="flex flex-col gap-1 rounded-[16px] bg-glaze-n25 p-3.5">
+            <div className="flex flex-col gap-1 rounded-inner bg-glaze-n25 p-3.5">
               <span className="text-xs font-medium text-glaze-n700">高亮末项</span>
-              <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="coral" highlightLast className="h-12" />
+              <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" highlightLast className="h-12" />
             </div>
-            <div className="flex flex-col gap-1 rounded-[16px] bg-glaze-n25 p-3.5">
+            <div className="flex flex-col gap-1 rounded-inner bg-glaze-n25 p-3.5">
               <span className="text-xs font-medium text-glaze-n700">不高亮</span>
-              <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="aqua" highlightLast={false} className="h-12" />
+              <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" highlightLast={false} className="h-12" />
             </div>
           </div>
         ),
@@ -1862,8 +1852,8 @@ export function Example() {
 export function Example() {
   return (
     <div className="grid grid-cols-2 gap-4">
-      <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="coral" highlightLast className="h-12" />
-      <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" hue="aqua" highlightLast={false} className="h-12" />
+      <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" highlightLast className="h-12" />
+      <SparkChart data={[14, 22, 18, 29, 25, 42]} variant="bar" highlightLast={false} className="h-12" />
     </div>
   )
 }`,
@@ -1874,7 +1864,7 @@ export function Example() {
         description: 'data 传 { label, value } 对象数组时悬停提示显示对应日期标签；showTooltip={false} 用于表格行内嵌静态趋势。',
         render: () => (
           <div className="flex w-full max-w-lg flex-col gap-4">
-            <div className="rounded-[16px] bg-glaze-n25 p-3.5">
+            <div className="rounded-inner bg-glaze-n25 p-3.5">
               <div className="mb-1 text-xs font-medium text-glaze-n700">带标签悬停提示</div>
               <SparkChart
                 data={[
@@ -1885,19 +1875,19 @@ export function Example() {
                   { label: '周五', value: 248 },
                 ]}
                 variant="area"
-                hue="periwinkle"
+               
                 label="订单量"
                 strokeWidth={2.8}
                 valueFormatter={(v) => `${v} 单`}
                 className="h-14"
               />
             </div>
-            <div className="flex items-center justify-between rounded-[16px] bg-glaze-n25 px-4 py-2.5">
+            <div className="flex items-center justify-between rounded-inner bg-glaze-n25 px-4 py-2.5">
               <span className="text-sm font-medium">静默内嵌（showTooltip=false）</span>
               <SparkChart
                 data={[18, 24, 21, 29, 34, 38]}
                 variant="line"
-                hue="mint"
+               
                 showTooltip={false}
                 className="h-8 w-28"
               />
@@ -1916,12 +1906,12 @@ export function Example() {
           { label: '周三', value: 248 },
         ]}
         variant="area"
-        hue="periwinkle"
+       
         label="订单量"
         valueFormatter={(v) => \`\${v} 单\`}
         className="h-14"
       />
-      <SparkChart data={[18, 24, 21, 29, 34]} variant="line" hue="mint" showTooltip={false} className="h-8 w-28" />
+      <SparkChart data={[18, 24, 21, 29, 34]} variant="line" showTooltip={false} className="h-8 w-28" />
     </div>
   )
 }`,
@@ -1939,7 +1929,6 @@ export function Example() {
           rowLabels={['周一', '周二', '周三', '周四', '周五']}
           axisLabels={['08 时', '12 时', '16 时', '20 时']}
           showLegend
-          hue="mint"
           values={[
             1, 2, 3, 4, 3, 2, 1, 2, 3, 4, 3, 2, 1, 0,
             0, 1, 2, 3, 4, 4, 2, 1, 2, 3, 4, 2, 1, 1,
@@ -1959,7 +1948,6 @@ export function Example() {
       rowLabels={['周一', '周二', '周三', '周四', '周五']}
       axisLabels={['08 时', '12 时', '16 时', '20 时']}
       showLegend
-      hue="mint"
       values={[1, 2, 3, 4, 3, 2, 1, 2, 3, 4, 3, 2, 1, 0]}
     />
   )
@@ -2013,8 +2001,7 @@ export function Example() {
           <HeatmapChart
             rows={4}
             columns={12}
-            tone="sky-dark"
-            hue="sky"
+            tone="ink"
             rowLabels={['周一', '周二', '周三', '周四']}
             axisLabels={['上午', '午间', '下午', '晚间']}
             showLegend
@@ -2033,8 +2020,7 @@ export function Example() {
     <HeatmapChart
       rows={4}
       columns={12}
-      tone="sky-dark"
-      hue="sky"
+      tone="ink"
       rowLabels={['周一', '周二', '周三', '周四']}
       showLegend
       values={[0, 1, 2, 3, 4, 3, 2, 1, 2, 3, 2, 0]}
@@ -2051,7 +2037,7 @@ export function Example() {
         <div className="mx-auto w-full max-w-lg">
           <FunnelChart
             showConversion
-            hue="periwinkle"
+            hue="accent"
             steps={[
               { label: '访问落地页', value: 12480 },
               { label: '注册试用', value: 4860 },
@@ -2067,7 +2053,7 @@ export function Example() {
   return (
     <FunnelChart
       showConversion
-      hue="periwinkle"
+      hue="accent"
       steps={[
         { label: '访问落地页', value: 12480 },
         { label: '注册试用', value: 4860 },
@@ -2087,10 +2073,10 @@ export function Example() {
             <FunnelChart
               variant="centered"
               steps={[
-                { label: '线索进入', value: 820, hue: 'sky' },
-                { label: '方案演示', value: 490, hue: 'periwinkle' },
-                { label: '商务报价', value: 240, hue: 'lilac' },
-                { label: '正式签约', value: 128, hue: 'mint' },
+                { label: '线索进入', value: 820 },
+                { label: '方案演示', value: 490 },
+                { label: '商务报价', value: 240 },
+                { label: '正式签约', value: 128 },
               ]}
             />
           </div>
@@ -2102,10 +2088,10 @@ export function Example() {
     <FunnelChart
       variant="centered"
       steps={[
-        { label: '线索进入', value: 820, hue: 'sky' },
-        { label: '方案演示', value: 490, hue: 'periwinkle' },
-        { label: '商务报价', value: 240, hue: 'lilac' },
-        { label: '正式签约', value: 128, hue: 'mint' },
+        { label: '线索进入', value: 820 },
+        { label: '方案演示', value: 490 },
+        { label: '商务报价', value: 240 },
+        { label: '正式签约', value: 128 },
       ]}
     />
   )
@@ -2114,15 +2100,15 @@ export function Example() {
       {
         id: 'display-value-and-dark',
         title: '自定义显示文本与深色背景',
-        description: '步骤支持 displayValue 与显式 pct；tone="sky-dark" 适配深色卡片。',
+        description: '步骤支持 displayValue 与显式 pct；tone="ink" 适配深色卡片。',
         surface: 'dark',
         render: () => (
           <div className="mx-auto w-full max-w-lg">
             <FunnelChart
-              tone="sky-dark"
+              tone="ink"
               variant="centered"
               showConversion
-              hue="mint"
+              hue="accent"
               steps={[
                 { label: '商机总额', displayValue: '¥480万', pct: 100 },
                 { label: '进入 POC', displayValue: '¥290万', pct: 60 },
@@ -2137,10 +2123,10 @@ export function Example() {
 export function Example() {
   return (
     <FunnelChart
-      tone="sky-dark"
+      tone="ink"
       variant="centered"
       showConversion
-      hue="mint"
+      hue="accent"
       steps={[
         { label: '商机总额', displayValue: '¥480万', pct: 100 },
         { label: '进入 POC', displayValue: '¥290万', pct: 60 },
@@ -2160,12 +2146,12 @@ export function Example() {
       render: () => (
         <TreemapChart
           data={[
-            { name: 'GPU 推理集群', size: 420, hue: 'periwinkle' },
-            { name: '对象存储', size: 260, hue: 'sky' },
-            { name: '边缘带宽', size: 190, hue: 'aqua' },
-            { name: '托管数据库', size: 150, hue: 'mint' },
-            { name: '日志检索', size: 95, hue: 'peach' },
-            { name: '监控告警', size: 65, hue: 'lilac' },
+            { name: 'GPU 推理集群', size: 420 },
+            { name: '对象存储', size: 260 },
+            { name: '边缘带宽', size: 190 },
+            { name: '托管数据库', size: 150 },
+            { name: '日志检索', size: 95 },
+            { name: '监控告警', size: 65 },
           ]}
           valueFormatter={(v) => `¥${Number(v).toLocaleString()}`}
         />
@@ -2176,9 +2162,9 @@ export function Example() {
   return (
     <TreemapChart
       data={[
-        { name: 'GPU 推理集群', size: 420, hue: 'periwinkle' },
-        { name: '对象存储', size: 260, hue: 'sky' },
-        { name: '边缘带宽', size: 190, hue: 'aqua' },
+        { name: 'GPU 推理集群', size: 420 },
+        { name: '对象存储', size: 260 },
+        { name: '边缘带宽', size: 190 },
       ]}
       valueFormatter={(v) => \`¥\${v}\`}
     />
@@ -2244,17 +2230,17 @@ export function Example() {
       {
         id: 'dark-treemap',
         title: '深色背景与高亮色块',
-        description: 'tone="sky-dark" 适配深色容器；单项传 color 可用实色突出重点。',
+        description: 'tone="ink" 适配深色容器；单项传 color 可用实色突出重点。',
         align: 'start',
         surface: 'dark',
         render: () => (
           <TreemapChart
-            tone="sky-dark"
+            tone="ink"
             data={[
-              { name: '推理算力', size: 480, color: 'var(--glaze-periwinkle-500)' },
-              { name: '向量检索', size: 220, hue: 'aqua' },
-              { name: '带宽分发', size: 170, hue: 'sky' },
-              { name: '对象存储', size: 130, hue: 'mint' },
+              { name: '推理算力', size: 480, color: 'var(--glaze-accent-500)' },
+              { name: '向量检索', size: 220 },
+              { name: '带宽分发', size: 170 },
+              { name: '对象存储', size: 130 },
             ]}
             valueFormatter={(v) => `¥${v} 万`}
           />
@@ -2264,11 +2250,11 @@ export function Example() {
 export function Example() {
   return (
     <TreemapChart
-      tone="sky-dark"
+      tone="ink"
       data={[
-        { name: '推理算力', size: 480, color: 'var(--glaze-periwinkle-500)' },
-        { name: '向量检索', size: 220, hue: 'aqua' },
-        { name: '带宽分发', size: 170, hue: 'sky' },
+        { name: '推理算力', size: 480, color: 'var(--glaze-accent-500)' },
+        { name: '向量检索', size: 220 },
+        { name: '带宽分发', size: 170 },
       ]}
       valueFormatter={(v) => \`¥\${v} 万\`}
     />
@@ -2284,14 +2270,14 @@ export function Example() {
       render: () => (
         <SankeyChart
           nodes={[
-            { name: '自然搜索', hue: 'sky' },
-            { name: '社区推荐', hue: 'periwinkle' },
-            { name: '付费推广', hue: 'peach' },
-            { name: '注册试用', hue: 'aqua' },
-            { name: '未注册离开', hue: 'rose' },
-            { name: '继续免费', hue: 'lilac' },
-            { name: '专业版', hue: 'mint' },
-            { name: '企业版', hue: 'periwinkle' },
+            { name: '自然搜索' },
+            { name: '社区推荐' },
+            { name: '付费推广' },
+            { name: '注册试用' },
+            { name: '未注册离开' },
+            { name: '继续免费' },
+            { name: '专业版' },
+            { name: '企业版' },
           ]}
           links={[
             { source: 0, target: 3, value: 360 },
@@ -2313,14 +2299,14 @@ export function Example() {
   return (
     <SankeyChart
       nodes={[
-        { name: '自然搜索', hue: 'sky' },
-        { name: '社区推荐', hue: 'periwinkle' },
-        { name: '付费推广', hue: 'peach' },
-        { name: '注册试用', hue: 'aqua' },
-        { name: '未注册离开', hue: 'rose' },
-        { name: '继续免费', hue: 'lilac' },
-        { name: '专业版', hue: 'mint' },
-        { name: '企业版', hue: 'periwinkle' },
+        { name: '自然搜索' },
+        { name: '社区推荐' },
+        { name: '付费推广' },
+        { name: '注册试用' },
+        { name: '未注册离开' },
+        { name: '继续免费' },
+        { name: '专业版' },
+        { name: '企业版' },
       ]}
       links={[
         { source: 0, target: 3, value: 360 },
@@ -2402,14 +2388,14 @@ export function Example() {
         surface: 'dark',
         render: () => (
           <SankeyChart
-            tone="sky-dark"
+            tone="ink"
             valueFormatter={(v) => `${v} GB/s`}
             nodes={[
-              { name: '公网入口', hue: 'sky' },
-              { name: 'CDN 命中', hue: 'mint' },
-              { name: '源站网关', hue: 'periwinkle' },
-              { name: '静态桶', hue: 'aqua' },
-              { name: 'API 集群', hue: 'peach' },
+              { name: '公网入口' },
+              { name: 'CDN 命中' },
+              { name: '源站网关' },
+              { name: '静态桶' },
+              { name: 'API 集群' },
             ]}
             links={[
               { source: 0, target: 1, value: 680 },
@@ -2424,12 +2410,12 @@ export function Example() {
 export function Example() {
   return (
     <SankeyChart
-      tone="sky-dark"
+      tone="ink"
       valueFormatter={(v) => \`\${v} GB/s\`}
       nodes={[
-        { name: '公网入口', hue: 'sky' },
-        { name: 'CDN 命中', hue: 'mint' },
-        { name: '源站网关', hue: 'periwinkle' },
+        { name: '公网入口' },
+        { name: 'CDN 命中' },
+        { name: '源站网关' },
       ]}
       links={[
         { source: 0, target: 1, value: 680 },
@@ -2498,7 +2484,7 @@ export function Example() {
             data={[
               { label: '营业收入', value: 860, isTotal: true },
               { label: '云资源成本', value: -240 },
-              { label: '毛利', isTotal: true, hue: 'periwinkle' },
+              { label: '毛利', isTotal: true, hue: 'accent' },
               { label: '研发费用', value: -210 },
               { label: '销售与管理', value: -140 },
               { label: '净利润', isTotal: true },
@@ -2519,7 +2505,7 @@ export function Example() {
       data={[
         { label: '营业收入', value: 860, isTotal: true },
         { label: '云资源成本', value: -240 },
-        { label: '毛利', isTotal: true, hue: 'periwinkle' },
+        { label: '毛利', isTotal: true, hue: 'accent' },
         { label: '研发费用', value: -210 },
         { label: '销售与管理', value: -140 },
         { label: '净利润', isTotal: true },
@@ -2531,12 +2517,12 @@ export function Example() {
       {
         id: 'dark-minimal',
         title: '深色精简模式',
-        description: 'tone="sky-dark" 适配深色容器，关闭 showLegend 与 showLabels 保持紧凑。',
+        description: 'tone="ink" 适配深色容器，关闭 showLegend 与 showLabels 保持紧凑。',
         align: 'start',
         surface: 'dark',
         render: () => (
           <WaterfallChart
-            tone="sky-dark"
+            tone="ink"
             showLegend={false}
             showLabels={false}
             showYAxis
@@ -2554,7 +2540,7 @@ export function Example() {
 export function Example() {
   return (
     <WaterfallChart
-      tone="sky-dark"
+      tone="ink"
       showLegend={false}
       showLabels={false}
       showYAxis
@@ -2577,9 +2563,9 @@ export function Example() {
         <div className="mx-auto w-full max-w-xl">
           <BulletChart
             items={[
-              { label: '季度营收完成', subtitle: 'Q4 累计', value: 86, target: 90, max: 100, ranges: [55, 80, 100], unit: '%', hue: 'mint' },
-              { label: '缓存命中率', subtitle: '华东边缘', value: 76, target: 80, max: 100, ranges: [50, 75, 100], unit: '%', hue: 'periwinkle' },
-              { label: 'P99 响应耗时', subtitle: '网关层', value: 42, target: 50, max: 100, ranges: [40, 70, 100], unit: 'ms', hue: 'sky' },
+              { label: '季度营收完成', subtitle: 'Q4 累计', value: 86, target: 90, max: 100, ranges: [55, 80, 100], unit: '%' },
+              { label: '缓存命中率', subtitle: '华东边缘', value: 76, target: 80, max: 100, ranges: [50, 75, 100], unit: '%' },
+              { label: 'P99 响应耗时', subtitle: '网关层', value: 42, target: 50, max: 100, ranges: [40, 70, 100], unit: 'ms' },
             ]}
           />
         </div>
@@ -2590,8 +2576,8 @@ export function Example() {
   return (
     <BulletChart
       items={[
-        { label: 'API 可用率', value: 99.94, target: 99.9, max: 100, unit: '%', hue: 'mint' },
-        { label: '缓存命中率', value: 76, target: 80, max: 100, unit: '%', hue: 'periwinkle' },
+        { label: 'API 可用率', value: 99.94, target: 99.9, max: 100, unit: '%' },
+        { label: '缓存命中率', value: 76, target: 80, max: 100, unit: '%' },
       ]}
     />
   )
@@ -2636,11 +2622,10 @@ export function Example() {
         render: () => (
           <div className="mx-auto w-full max-w-xl">
             <BulletChart
-              tone="sky-dark"
-              hue="mint"
+              tone="ink"
               items={[
                 { label: '边缘节点可用率', subtitle: 'SLA 99.9%', value: 99.95, target: 99.9, max: 100, ranges: [95, 99, 100], unit: '%' },
-                { label: '缓存命中率', subtitle: '静态资源', value: 91, target: 95, max: 100, ranges: [60, 85, 100], unit: '%', hue: 'sky' },
+                { label: '缓存命中率', subtitle: '静态资源', value: 91, target: 95, max: 100, ranges: [60, 85, 100], unit: '%' },
               ]}
             />
           </div>
@@ -2650,11 +2635,10 @@ export function Example() {
 export function Example() {
   return (
     <BulletChart
-      tone="sky-dark"
-      hue="mint"
+      tone="ink"
       items={[
         { label: '边缘节点可用率', subtitle: 'SLA 99.9%', value: 99.95, target: 99.9, max: 100, unit: '%' },
-        { label: '缓存命中率', subtitle: '静态资源', value: 91, target: 95, max: 100, unit: '%', hue: 'sky' },
+        { label: '缓存命中率', subtitle: '静态资源', value: 91, target: 95, max: 100, unit: '%' },
       ]}
     />
   )

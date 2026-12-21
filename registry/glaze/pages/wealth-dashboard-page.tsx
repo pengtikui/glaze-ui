@@ -44,8 +44,8 @@ const GOALS: {
   {
     id: 'house',
     title: '购房首付',
-    hue: 'periwinkle',
-    tone: 'periwinkle',
+    hue: 'accent',
+    tone: 'accent',
     saved: 864000,
     target: 1500000,
     monthlyPlan: '月定投 ¥12,000',
@@ -54,7 +54,7 @@ const GOALS: {
   {
     id: 'edu',
     title: '子女教育金',
-    hue: 'mint',
+    hue: 'accent',
     tone: 'white',
     saved: 325000,
     target: 600000,
@@ -64,7 +64,7 @@ const GOALS: {
   {
     id: 'travel',
     title: '旅行基金',
-    hue: 'peach',
+    hue: 'accent',
     tone: 'white',
     saved: 78000,
     target: 100000,
@@ -99,7 +99,7 @@ const PLANS: AutoInvestPlan[] = [
 
 const QUICK_AMOUNTS = [10000, 50000, 100000]
 
-const RISK_THEME = TILE_THEMES.lilac
+const RISK_THEME = TILE_THEMES.accent
 
 type TransferDirection = 'in' | 'out'
 
@@ -128,11 +128,11 @@ export function WealthDashboardPage() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="glaze-accent-sky flex flex-col gap-8">
       <header className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
-            <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+            <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
               我的财富
             </h1>
           </div>
@@ -222,7 +222,7 @@ export function WealthDashboardPage() {
           <PortfolioOverviewBlock title="账户与持仓" />
 
           <section className="flex flex-col gap-4">
-            <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+            <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
               目标与配置
             </h2>
 
@@ -264,9 +264,9 @@ export function WealthDashboardPage() {
               <Tile tone="white" size="w" className="justify-start gap-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-base font-semibold">定投计划</span>
-                  <HueTag hue="mint" size="sm">
+                  <span className="text-xs text-glaze-n600 tabular-nums">
                     {activePlans} 个进行中
-                  </HueTag>
+                  </span>
                 </div>
                 <ul className="m-0 flex list-none flex-col gap-2 p-0">
                   {plans.map((plan) => (
@@ -275,16 +275,15 @@ export function WealthDashboardPage() {
                       className="flex items-center justify-between gap-3 rounded-control bg-glaze-n25 px-4 py-2.5"
                     >
                       <div className="flex min-w-0 flex-col">
-                        <span className="truncate text-sm font-semibold">{plan.name}</span>
+                        <span className="truncate text-sm font-medium">{plan.name}</span>
                         <span className="truncate font-glaze-mono text-xs text-glaze-n600">
                           {plan.code} · {plan.cycle} · 下次 {plan.next}
                         </span>
                       </div>
                       <div className="flex shrink-0 items-center gap-3">
-                        <span className="font-glaze-mono text-sm font-semibold tabular-nums">{plan.amount}</span>
+                        <span className="text-sm font-semibold tabular-nums">{plan.amount}</span>
                         <Switch
                           size="sm"
-                          hue="mint"
                           aria-label={`${plan.name} 定投开关`}
                           checked={plan.enabled}
                           onCheckedChange={(checked) => {
@@ -301,12 +300,12 @@ export function WealthDashboardPage() {
                 </ul>
               </Tile>
 
-              <Tile tone="lilac" size="w" className="justify-between gap-3">
+              <Tile tone="accent" size="w" className="justify-between gap-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-medium" style={{ color: RISK_THEME.soft }}>
                     风险匹配
                   </span>
-                  <HueTag hue="lilac" tone="solid" size="xs">
+                  <HueTag hue="accent" tone="solid" size="xs">
                     C3 稳健型
                   </HueTag>
                 </div>
@@ -315,14 +314,13 @@ export function WealthDashboardPage() {
                     value={62}
                     size={76}
                     strokeWidth={8}
-                    hue="lilac"
                     showValue
                     aria-label="权益仓位"
                     className="shrink-0"
                   />
                   <div className="flex min-w-0 flex-col gap-1">
-                    <span className="text-base leading-5.5 font-semibold">权益仓位 62%</span>
-                    <span className="text-sm leading-4.5" style={{ color: RISK_THEME.soft }}>
+                    <span className="text-base font-semibold">权益仓位 62%</span>
+                    <span className="text-sm" style={{ color: RISK_THEME.soft }}>
                       上限 70% · 债券与现金占比 38% · 与当前风险等级匹配
                     </span>
                   </div>

@@ -136,7 +136,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                 onClick={onOpenMobileMenu}
                 aria-label={ui.nav.openMenuAriaLabel}
                 className={cn(
-                  'inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 transition-colors hover:bg-glaze-n100 lg:hidden',
+                  'inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 transition-colors hover:bg-glaze-n100 lg:hidden',
                   PRESS_CLASS,
                 )}
               >
@@ -151,7 +151,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                 size={30}
                 className="shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
               />
-              <span className="font-glaze-display text-base font-semibold tracking-tight text-glaze-sky-900">
+              <span className="font-glaze-display text-base font-semibold tracking-tight text-glaze-n900">
                 Glaze UI
               </span>
             </Link>
@@ -160,7 +160,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
           {/* Center: Borderless Floating White Capsule Navigation */}
           <nav
             aria-label={ui.nav.mainAriaLabel}
-            className="hidden items-center gap-0.5 rounded-full bg-glaze-n0 p-1 lg:flex"
+            className="hidden items-center gap-0.5 rounded-control bg-glaze-n0 p-1 shadow-glaze-subtle lg:flex"
           >
             {topNav.map((item) => {
               const active = item.match(strippedPath)
@@ -169,9 +169,9 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                   key={item.to}
                   to={item.to}
                   className={cn(
-                    'rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap no-underline transition-colors duration-150',
+                    'rounded-thumb px-3.5 py-1.5 text-sm font-medium whitespace-nowrap no-underline transition-colors duration-150',
                     active
-                      ? 'bg-glaze-sky-900 text-glaze-on-inverse'
+                      ? 'bg-glaze-inverse text-glaze-on-inverse'
                       : 'text-glaze-n700 hover:bg-glaze-canvas hover:text-glaze-n900',
                   )}
                 >
@@ -188,7 +188,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               onClick={() => setSearch(true)}
               onPointerEnter={() => preloadSearch(locale)}
               onFocus={() => preloadSearch(locale)}
-              className="inline-flex h-9.5 cursor-pointer items-center gap-2 rounded-full bg-glaze-n0 px-3.5 text-sm font-medium text-glaze-n600 transition-colors hover:bg-glaze-n100/80 hover:text-glaze-n900"
+              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-glaze-n0 px-3.5 text-sm font-medium text-glaze-n600 transition-colors hover:bg-glaze-n100/80 hover:text-glaze-n900"
             >
               <MagnifyingGlass size={15} weight="bold" />
               <span>{ui.nav.search}</span>
@@ -199,7 +199,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               <MenuTrigger
                 aria-label={ui.nav.languageAriaLabel}
                 title={ui.nav.languageAriaLabel}
-                className="inline-flex h-9.5 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-xs font-medium text-glaze-n800 transition-colors outline-none glaze-focus hover:bg-glaze-n100/80 hover:text-glaze-sky-900 data-popup-open:bg-glaze-n100/80"
+                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-xs font-medium text-glaze-n800 transition-colors outline-none glaze-focus hover:bg-glaze-n100/80 hover:text-glaze-n900 data-popup-open:bg-glaze-n100/80"
               >
                 <Translate size={15} weight="bold" className="text-glaze-n600" />
                 <span>{LOCALE_LABELS[locale].short}</span>
@@ -221,7 +221,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               </MenuContent>
             </Menu>
 
-            <ThemeToggle className="h-9.5 w-9.5 bg-glaze-n0 hover:bg-glaze-n100/80" />
+            <ThemeToggle className="h-10 w-10 bg-glaze-n0 hover:bg-glaze-n100/80" />
 
             <a
               href={SITE_CONFIG.githubUrl}
@@ -230,7 +230,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               aria-label={ui.nav.githubAriaLabel}
               title="GitHub: pengtikui/glaze-ui"
               className={cn(
-                'inline-flex h-9.5 w-9.5 items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 no-underline transition-colors hover:bg-glaze-n100/80 hover:text-glaze-sky-900',
+                'inline-flex h-10 w-10 items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 no-underline transition-colors hover:bg-glaze-n100/80',
                 PRESS_CLASS,
               )}
             >
@@ -243,7 +243,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               rel="noopener noreferrer"
               title={ui.nav.llmsTitle}
               className={cn(
-                'hidden h-9.5 items-center gap-1.5 rounded-full bg-glaze-periwinkle-100 px-3.5 text-xs font-medium text-glaze-periwinkle-900 no-underline transition-colors hover:brightness-95 sm:inline-flex',
+                'hidden h-10 items-center gap-1.5 rounded-full bg-glaze-accent-100 px-3.5 text-xs font-medium text-glaze-accent-700 no-underline transition-colors hover:brightness-95 sm:inline-flex',
                 PRESS_CLASS,
               )}
             >
@@ -264,7 +264,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               to={item.to}
               className={cn(
                 'shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium no-underline transition-colors',
-                active ? 'bg-glaze-sky-900 text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n700',
+                active ? 'bg-glaze-inverse text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n700',
               )}
             >
               {item.label}

@@ -187,9 +187,9 @@ import {
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 const DEMO_MODELS: AiModelOption[] = [
-  { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: '推理', hue: 'periwinkle' },
-  { id: 'claude-4-sonnet', name: 'Claude 4 Sonnet', provider: 'Anthropic', contextWindow: '200k', tag: '编程', hue: 'peach' },
-  { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: '极速', hue: 'mint' },
+  { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: '推理' },
+  { id: 'claude-4-sonnet', name: 'Claude 4 Sonnet', provider: 'Anthropic', contextWindow: '200k', tag: '编程' },
+  { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: '极速' },
 ]
 
 function ConversationBranchDemo() {
@@ -223,8 +223,8 @@ function PromptInputInteractiveDemo() {
   const [deepThink, setDeepThink] = React.useState(true)
   const [webSearch, setWebSearch] = React.useState(false)
   const [attachments, setAttachments] = React.useState<AiPromptAttachmentItem[]>([
-    { id: 'a1', name: 'orders.ts', size: '14 KB', kind: 'code', hue: 'periwinkle' },
-    { id: 'a2', name: '延迟曲线.png', size: '420 KB', kind: 'image', hue: 'lilac' },
+    { id: 'a1', name: 'orders.ts', size: '14 KB', kind: 'code' },
+    { id: 'a2', name: '延迟曲线.png', size: '420 KB', kind: 'image' },
   ])
 
   const handleSubmit = () => {
@@ -261,7 +261,7 @@ function PromptInputInteractiveDemo() {
               onClick={() =>
                 setAttachments((prev) => [
                   ...prev,
-                  { id: `f-${Date.now()}`, name: `report-${prev.length + 1}.md`, size: '6 KB', hue: 'sky' },
+                  { id: `f-${Date.now()}`, name: `report-${prev.length + 1}.md`, size: '6 KB' },
                 ])
               }
             >
@@ -269,7 +269,6 @@ function PromptInputInteractiveDemo() {
             </AiPromptInputAction>
             <AiPromptInputAction
               active={deepThink}
-              hue="lilac"
               icon={<Brain size={14} weight="duotone" />}
               onClick={() => setDeepThink((v) => !v)}
             >
@@ -277,7 +276,6 @@ function PromptInputInteractiveDemo() {
             </AiPromptInputAction>
             <AiPromptInputAction
               active={webSearch}
-              hue="sky"
               icon={<Globe size={14} weight="bold" />}
               onClick={() => setWebSearch((v) => !v)}
             >
@@ -528,7 +526,7 @@ function FileTreeDemo() {
           <TreeViewItemContent>
             <TreeViewItem id="src/services/auth/session.ts">
               <TreeViewItemTrigger
-                icon={<FileCode size={14} weight="duotone" className="shrink-0 text-glaze-periwinkle-500" />}
+                icon={<FileCode size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />}
                 className="text-xs"
               >
                 <span className="truncate font-glaze-mono">session.ts</span>
@@ -537,7 +535,7 @@ function FileTreeDemo() {
             </TreeViewItem>
             <TreeViewItem id="src/services/auth/token.ts">
               <TreeViewItemTrigger
-                icon={<FileCode size={14} weight="duotone" className="shrink-0 text-glaze-periwinkle-500" />}
+                icon={<FileCode size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />}
                 className="text-xs"
               >
                 <span className="truncate font-glaze-mono">token.ts</span>
@@ -546,7 +544,7 @@ function FileTreeDemo() {
             </TreeViewItem>
             <TreeViewItem id="src/services/auth/index.ts">
               <TreeViewItemTrigger
-                icon={<FileCode size={14} weight="duotone" className="shrink-0 text-glaze-periwinkle-500" />}
+                icon={<FileCode size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />}
                 className="text-xs"
               >
                 <span className="truncate font-glaze-mono">index.ts</span>
@@ -698,7 +696,7 @@ function AiTraceWaterfallDemo() {
         title="订单延迟排查链路"
         meta={`${liveTokens.toLocaleString()} tokens · $${((liveTokens / 4820) * 0.012).toFixed(3)}`}
         actions={
-          <Button size="sm" variant="secondary" onClick={handleTogglePlay} className="h-7 px-2.5 text-xs">
+          <Button size="sm" variant="secondary" onClick={handleTogglePlay}>
             {isDone ? (
               <>
                 <ArrowCounterClockwise size={13} weight="bold" />
@@ -738,11 +736,11 @@ function AiTraceWaterfallDemo() {
         )
       })}
       <AiTraceInspector>
-        <span className="truncate font-semibold text-glaze-n900">
+        <span className="truncate font-medium text-glaze-n900">
           {activeSpan.label}
           <span className="ml-2 font-normal text-glaze-n600">{activeSpan.detail}</span>
         </span>
-        <span className="shrink-0 font-glaze-mono text-glaze-n600 tabular-nums">
+        <span className="shrink-0 text-glaze-n600 tabular-nums">
           +{activeSpan.startMs}ms → {activeSpan.startMs + activeSpan.durationMs}ms
         </span>
       </AiTraceInspector>
@@ -778,8 +776,8 @@ function ConversationRolesActionsDemo() {
         <AiMessageContent>会话已切换为只读审计模式，所有工具调用需人工确认。</AiMessageContent>
       </AiMessage>
       <AiMessage from="assistant">
-        <AiMessageAvatar hue="sky" icon={<Database size={16} weight="duotone" />} />
-        <AiMessageContent variant="tinted" hue="sky">
+        <AiMessageAvatar icon={<Database size={16} weight="duotone" />} />
+        <AiMessageContent variant="tinted">
           <AiMessageQuote>SELECT * FROM orders WHERE tenant_id = $1 ORDER BY created_at DESC</AiMessageQuote>
           <p className="m-0">建议建立 (tenant_id, created_at DESC) 联合索引，预计扫描行数从 120 万降至 20。</p>
           <div className="flex items-center gap-2">
@@ -820,7 +818,7 @@ function ReasoningAutoCollapseDemo() {
           {streaming ? '思考中…' : '模拟思考并自动收起'}
         </Button>
       </div>
-      <AiReasoning isStreaming={streaming} autoCollapse hue="periwinkle">
+      <AiReasoning isStreaming={streaming} autoCollapse>
         <AiReasoningTrigger />
         <AiReasoningContent>
           <p className="m-0">
@@ -837,7 +835,7 @@ function PlanInteractiveDemo() {
   const [completed, setCompleted] = React.useState(2)
   return (
     <div className="w-full max-w-xl">
-      <AiPlan completed={completed} total={4} hue={completed === 4 ? 'mint' : 'periwinkle'}>
+      <AiPlan completed={completed} total={4} hue={completed === 4 ? 'mint' : 'accent'}>
         <AiPlanHeader>
           <AiPlanTitle>数据库索引迁移计划</AiPlanTitle>
           <AiPlanDescription>支持推进或重置步骤进度</AiPlanDescription>
@@ -870,16 +868,15 @@ function SuggestionsInteractiveDemo() {
     <div className="flex w-full max-w-xl flex-col gap-4">
       <AiSuggestions layout="scroll">
         {[
-          { text: '排查订单超时', icon: <TerminalWindow size={14} weight="duotone" />, hue: 'sky' as const },
-          { text: '生成索引迁移脚本', icon: <Database size={14} weight="duotone" />, hue: 'mint' as const },
-          { text: '对比本周错误率变化', icon: <Sparkle size={14} weight="duotone" />, hue: 'periwinkle' as const },
-          { text: '检查高风险依赖漏洞', icon: <ShieldWarning size={14} weight="duotone" />, hue: 'peach' as const },
+          { text: '排查订单超时', icon: <TerminalWindow size={14} weight="duotone" /> },
+          { text: '生成索引迁移脚本', icon: <Database size={14} weight="duotone" /> },
+          { text: '对比本周错误率变化', icon: <Sparkle size={14} weight="duotone" /> },
+          { text: '检查高风险依赖漏洞', icon: <ShieldWarning size={14} weight="duotone" /> },
         ].map((item) => (
           <AiSuggestion
             key={item.text}
             suggestion={item.text}
             variant="tinted"
-            hue={item.hue}
             icon={item.icon}
             onSelect={setPicked}
           />
@@ -913,7 +910,7 @@ function ArtifactControlledDemo() {
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-3">
-      <AiArtifact hue="mint" view={view} onViewChange={setView}>
+      <AiArtifact view={view} onViewChange={setView}>
         <AiArtifactHeader>
           <AiArtifactHeading icon={<FileCode size={16} weight="duotone" />}>
             <AiArtifactTitle badge={version.toUpperCase()}>订单超时监控卡片</AiArtifactTitle>
@@ -924,7 +921,7 @@ function ArtifactControlledDemo() {
           </AiArtifactActions>
         </AiArtifactHeader>
         <AiArtifactContent view="preview">
-          <div className="rounded-inner bg-glaze-mint-50 p-4 text-sm font-medium text-glaze-mint-900">
+          <div className="rounded-inner bg-glaze-n25 p-4 text-sm font-medium text-glaze-n900">
             {version === 'v2' ? 'v2：已接入 P99 同比趋势与告警阈值' : 'v1：基础延迟指标卡片'}
           </div>
         </AiArtifactContent>
@@ -999,7 +996,7 @@ function DiffReviewActionsDemo() {
   return (
     <AiDiffReview filePath="src/api/rate-limit.ts" additions={5} deletions={2} className="max-w-xl">
       <AiDiffReviewHeader>
-        <HueTag hue="sky" size="xs">2 处改动</HueTag>
+        <HueTag size="xs">2 处改动</HueTag>
       </AiDiffReviewHeader>
       <AiDiffReviewHunk
         header="@@ -12,4 +12,5 @@ 放宽突发窗口"
@@ -1125,12 +1122,12 @@ export function Example() {
         title: '空状态',
         render: () => (
           <EmptyState size="lg">
-            <EmptyStateIcon icon={SparklesIcon} hue="periwinkle" />
+            <EmptyStateIcon icon={SparklesIcon} />
             <EmptyStateTitle>今天想聊点什么？</EmptyStateTitle>
             <EmptyStateActions>
               <AiSuggestions>
-                <AiSuggestion suggestion="总结今天的告警" variant="tinted" hue="sky" />
-                <AiSuggestion suggestion="排查订单接口变慢" variant="tinted" hue="mint" />
+                <AiSuggestion suggestion="总结今天的告警" variant="tinted" />
+                <AiSuggestion suggestion="排查订单接口变慢" variant="tinted" />
               </AiSuggestions>
             </EmptyStateActions>
           </EmptyState>
@@ -1147,12 +1144,12 @@ import {
 export function Example() {
   return (
     <EmptyState size="lg">
-      <EmptyStateIcon icon={SparklesIcon} hue="periwinkle" />
+      <EmptyStateIcon icon={SparklesIcon} />
       <EmptyStateTitle>今天想聊点什么？</EmptyStateTitle>
       <EmptyStateActions>
         <AiSuggestions>
-          <AiSuggestion suggestion="总结今天的告警" variant="tinted" hue="sky" />
-          <AiSuggestion suggestion="排查订单接口变慢" variant="tinted" hue="mint" />
+          <AiSuggestion suggestion="总结今天的告警" variant="tinted" />
+          <AiSuggestion suggestion="排查订单接口变慢" variant="tinted" />
         </AiSuggestions>
       </EmptyStateActions>
     </EmptyState>
@@ -1216,8 +1213,8 @@ export function Example() {
         <AiMessageContent>会话已切换为只读审计模式，所有工具调用需人工确认。</AiMessageContent>
       </AiMessage>
       <AiMessage from="assistant">
-        <AiMessageAvatar hue="sky" icon={<Database size={16} weight="duotone" />} />
-        <AiMessageContent variant="tinted" hue="sky">
+        <AiMessageAvatar icon={<Database size={16} weight="duotone" />} />
+        <AiMessageContent variant="tinted">
           <AiMessageQuote>SELECT * FROM orders WHERE tenant_id = $1</AiMessageQuote>
           <p className="m-0">建议建立 (tenant_id, created_at DESC) 联合索引。</p>
           <AiMessageQuickToolbar textToCopy="CREATE INDEX ..." onFeedback={(v) => console.log(v)}>
@@ -1254,7 +1251,7 @@ export function Example() {
       <AiPromptInputTextarea placeholder="给助手发消息…" />
       <AiPromptInputToolbar>
         <AiPromptInputTools>
-          <AiPromptInputAction active hue="lilac">深度思考</AiPromptInputAction>
+          <AiPromptInputAction active>深度思考</AiPromptInputAction>
         </AiPromptInputTools>
         <AiPromptInputSubmit status="ready" />
       </AiPromptInputToolbar>
@@ -1301,7 +1298,7 @@ export function Example() {
               <AiPromptInputTextarea placeholder="输入要排查的服务或慢查询 SQL…" />
               <AiPromptInputToolbar>
                 <AiPromptInputTools>
-                  <AiPromptInputAction active hue="periwinkle">
+                  <AiPromptInputAction active>
                     <Brain size={14} weight="duotone" />
                     <span>深度思考</span>
                   </AiPromptInputAction>
@@ -1314,16 +1311,16 @@ export function Example() {
                     <PlugsConnected size={13} weight="bold" />
                     <span>已连接</span>
                   </span>
-                  <HueTag hue="mint" size="xs">
+                  <HueTag size="xs">
                     <Database size={11} weight="bold" />
                     <span>Postgres 只读</span>
                   </HueTag>
-                  <HueTag hue="sky" size="xs">
+                  <HueTag size="xs">
                     <Globe size={11} weight="bold" />
                     <span>运维知识库</span>
                   </HueTag>
                 </div>
-                <span className="font-glaze-mono text-2xs text-glaze-n500">Enter 发送</span>
+                <span className="font-glaze-mono text-2xs text-glaze-n600">Enter 发送</span>
               </AiPromptInputFooter>
             </AiPromptInput>
           </div>
@@ -1349,8 +1346,8 @@ export function Example() {
       <AiPromptInputFooter>
         <div className="flex items-center gap-1.5">
           <span>已连接</span>
-          <HueTag hue="mint" size="xs">Postgres 只读</HueTag>
-          <HueTag hue="sky" size="xs">运维知识库</HueTag>
+          <HueTag size="xs">Postgres 只读</HueTag>
+          <HueTag size="xs">运维知识库</HueTag>
         </div>
         <span>Enter 发送</span>
       </AiPromptInputFooter>
@@ -1366,8 +1363,8 @@ export function Example() {
           <div className="w-full max-w-2xl">
             <AiPromptInput surface="soft" onSubmit={() => {}}>
               <AiPromptInputAttachments>
-                <AiPromptInputAttachment name="schema.sql" size="8 KB" kind="code" hue="periwinkle" />
-                <AiPromptInputAttachment name="架构草图.png" size="310 KB" kind="image" hue="lilac" />
+                <AiPromptInputAttachment name="schema.sql" size="8 KB" kind="code" />
+                <AiPromptInputAttachment name="架构草图.png" size="310 KB" kind="image" />
               </AiPromptInputAttachments>
               <AiPromptInputTextarea
                 submitOnEnter={false}
@@ -1398,7 +1395,7 @@ export function Example() {
   return (
     <AiPromptInput surface="soft" onSubmit={() => {}}>
       <AiPromptInputAttachments>
-        <AiPromptInputAttachment name="schema.sql" size="8 KB" kind="code" hue="periwinkle" />
+        <AiPromptInputAttachment name="schema.sql" size="8 KB" kind="code" />
       </AiPromptInputAttachments>
       <AiPromptInputTextarea submitOnEnter={false} maxRows={4} placeholder="按 Enter 换行，点按钮提交…" />
       <AiPromptInputToolbar>
@@ -1445,7 +1442,7 @@ export function Example() {
         description: 'hue 换底色，可以用来区分不同模型。',
         render: () => (
           <div className="flex w-full max-w-xl flex-col gap-2.5">
-            <AiReasoning hue="periwinkle" duration={1.9} defaultOpen={false}>
+            <AiReasoning hue="accent" duration={1.9} defaultOpen={false}>
               <AiReasoningTrigger>架构规划 · 1.9 秒</AiReasoningTrigger>
               <AiReasoningContent>已拆解为 4 个独立模块并检查循环依赖。</AiReasoningContent>
             </AiReasoning>
@@ -1460,7 +1457,7 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-col gap-2.5">
-      <AiReasoning hue="periwinkle" duration={1.9} defaultOpen={false}>
+      <AiReasoning hue="accent" duration={1.9} defaultOpen={false}>
         <AiReasoningTrigger>架构规划 · 1.9 秒</AiReasoningTrigger>
         <AiReasoningContent>已拆解为 4 个独立模块并检查循环依赖。</AiReasoningContent>
       </AiReasoning>
@@ -1493,7 +1490,7 @@ export function Example() {
       <Button size="sm" variant="secondary" onClick={() => setStreaming((s) => !s)}>
         {streaming ? '结束思考' : '开始思考'}
       </Button>
-      <AiReasoning isStreaming={streaming} autoCollapse hue="periwinkle">
+      <AiReasoning isStreaming={streaming} autoCollapse>
         <AiReasoningTrigger />
         <AiReasoningContent>
           正在检查近 24 小时错误日志与网关超时分布。
@@ -1512,7 +1509,7 @@ export function Example() {
       render: () => (
         <div className="w-full max-w-xl">
           <AiChainOfThought defaultOpen>
-            <AiChainOfThoughtHeader badge={<HueTag hue="mint" size="xs">3 步</HueTag>}>
+            <AiChainOfThoughtHeader badge={<HueTag size="xs">3 步</HueTag>}>
               排查订单接口变慢
             </AiChainOfThoughtHeader>
             <AiChainOfThoughtContent>
@@ -1528,10 +1525,10 @@ export function Example() {
                 status="complete"
               >
                 <AiChainOfThoughtSearchResults>
-                  <AiChainOfThoughtSearchResult href="https://www.postgresql.org/docs/current/indexes-multicolumn.html" hue="periwinkle">
+                  <AiChainOfThoughtSearchResult href="https://www.postgresql.org/docs/current/indexes-multicolumn.html">
                     postgresql.org/docs/indexes-multicolumn
                   </AiChainOfThoughtSearchResult>
-                  <AiChainOfThoughtSearchResult href="https://www.postgresql.org/docs/current/using-explain.html" hue="sky">
+                  <AiChainOfThoughtSearchResult href="https://www.postgresql.org/docs/current/using-explain.html">
                     postgresql.org/docs/using-explain
                   </AiChainOfThoughtSearchResult>
                 </AiChainOfThoughtSearchResults>
@@ -1557,14 +1554,14 @@ import { HueTag } from '@/components/ui/hue-tag'
 export function Example() {
   return (
     <AiChainOfThought defaultOpen>
-      <AiChainOfThoughtHeader badge={<HueTag hue="mint" size="xs">3 步</HueTag>}>
+      <AiChainOfThoughtHeader badge={<HueTag size="xs">3 步</HueTag>}>
         排查订单接口变慢
       </AiChainOfThoughtHeader>
       <AiChainOfThoughtContent>
         <AiChainOfThoughtStep label="查询近 7 天延迟指标" duration="120ms" status="complete" />
         <AiChainOfThoughtStep label="查阅联合索引文档" duration="340ms" status="complete">
           <AiChainOfThoughtSearchResults>
-            <AiChainOfThoughtSearchResult href="https://www.postgresql.org/docs/current/indexes-multicolumn.html" hue="periwinkle">
+            <AiChainOfThoughtSearchResult href="https://www.postgresql.org/docs/current/indexes-multicolumn.html">
               postgresql.org/docs/indexes-multicolumn
             </AiChainOfThoughtSearchResult>
           </AiChainOfThoughtSearchResults>
@@ -1841,7 +1838,7 @@ import {
 export function Example() {
   const [completed, setCompleted] = React.useState(2)
   return (
-    <AiPlan completed={completed} total={4} hue={completed === 4 ? 'mint' : 'periwinkle'}>
+    <AiPlan completed={completed} total={4} hue={completed === 4 ? 'mint' : 'accent'}>
       <AiPlanHeader>
         <AiPlanTitle>数据库索引迁移计划</AiPlanTitle>
       </AiPlanHeader>
@@ -1981,7 +1978,7 @@ export function Example() {
       render: () => (
         <div className="flex w-full max-w-xl flex-col gap-4">
           <p className="m-0 text-sm leading-relaxed text-glaze-n900">
-            用 <code className="rounded bg-glaze-n50 px-1 py-0.5 text-xs">CONCURRENTLY</code> 创建索引不会阻塞表的写入
+            用 <code className="rounded-thumb bg-glaze-n50 px-1 py-0.5 text-xs">CONCURRENTLY</code> 创建索引不会阻塞表的写入
             <AiInlineCitation
               index={1}
               title="PostgreSQL 文档：CREATE INDEX"
@@ -1996,7 +1993,6 @@ export function Example() {
               href="https://www.postgresql.org/docs/current/sql-reindex.html"
               domain="postgresql.org"
               snippet="并发创建失败留下的无效索引可以删除后重建。"
-              hue="sky"
             />
             。
           </p>
@@ -2009,7 +2005,6 @@ export function Example() {
                 domain="postgresql.org"
                 snippet="并发创建索引时不会阻塞对表的插入、更新和删除。"
                 score={0.97}
-                hue="sky"
               />
               <AiSourceItem
                 title="PostgreSQL 文档：REINDEX"
@@ -2017,7 +2012,6 @@ export function Example() {
                 domain="postgresql.org"
                 snippet="并发创建失败留下的无效索引可以删除后重建。"
                 score={0.93}
-                hue="periwinkle"
               />
             </AiSourcesContent>
           </AiSources>
@@ -2052,7 +2046,6 @@ export function Example() {
             href="https://www.postgresql.org/docs/current/sql-createindex.html"
             domain="postgresql.org"
             score={0.97}
-            hue="sky"
           />
         </AiSourcesContent>
       </AiSources>
@@ -2073,7 +2066,6 @@ export function Example() {
                 index="RFC"
                 title="RFC 9114: HTTP/3"
                 href="https://datatracker.ietf.org/doc/html/rfc9114"
-                hue="mint"
               />
               ，减少弱网环境下的队头阻塞。
             </p>
@@ -2083,12 +2075,10 @@ export function Example() {
                 <AiSourceItem
                   title="RFC 9114: HTTP/3"
                   href="https://datatracker.ietf.org/doc/html/rfc9114"
-                  hue="mint"
                 />
                 <AiSourceItem
                   title="RFC 9000: QUIC Transport"
                   href="https://datatracker.ietf.org/doc/html/rfc9000"
-                  hue="periwinkle"
                 />
               </AiSourcesContent>
             </AiSources>
@@ -2107,12 +2097,12 @@ export function Example() {
     <div className="flex flex-col gap-3">
       <p>
         HTTP/3 基于 QUIC 实现零往返握手
-        <AiInlineCitation index="RFC" title="RFC 9114: HTTP/3" href="https://datatracker.ietf.org/doc/html/rfc9114" hue="mint" />。
+        <AiInlineCitation index="RFC" title="RFC 9114: HTTP/3" href="https://datatracker.ietf.org/doc/html/rfc9114" />。
       </p>
       <AiSources defaultOpen={false}>
         <AiSourcesTrigger>展开参考规范（2 篇）</AiSourcesTrigger>
         <AiSourcesContent>
-          <AiSourceItem title="RFC 9114: HTTP/3" href="https://datatracker.ietf.org/doc/html/rfc9114" hue="mint" />
+          <AiSourceItem title="RFC 9114: HTTP/3" href="https://datatracker.ietf.org/doc/html/rfc9114" />
         </AiSourcesContent>
       </AiSources>
     </div>
@@ -2320,8 +2310,8 @@ export function Example() {
       render: () => (
         <div className="flex w-full max-w-xl flex-col gap-4">
           <AiSuggestions>
-            <AiSuggestion suggestion="总结今天集群告警" variant="tinted" hue="sky" />
-            <AiSuggestion suggestion="生成 SQL 性能诊断" variant="tinted" hue="periwinkle" />
+            <AiSuggestion suggestion="总结今天集群告警" variant="tinted" />
+            <AiSuggestion suggestion="生成 SQL 性能诊断" variant="tinted" />
             <AiSuggestion suggestion="编写组件单元测试" variant="neutral" />
           </AiSuggestions>
           <AiQueue
@@ -2339,8 +2329,8 @@ export function Example() {
   return (
     <div className="flex flex-col gap-4">
       <AiSuggestions>
-        <AiSuggestion suggestion="总结今天集群告警" variant="tinted" hue="sky" />
-        <AiSuggestion suggestion="生成 SQL 性能诊断" variant="tinted" hue="periwinkle" />
+        <AiSuggestion suggestion="总结今天集群告警" variant="tinted" />
+        <AiSuggestion suggestion="生成 SQL 性能诊断" variant="tinted" />
         <AiSuggestion suggestion="编写组件单元测试" variant="neutral" />
       </AiSuggestions>
       <AiQueue
@@ -2369,8 +2359,8 @@ export function Example() {
   return (
     <div className="flex flex-col gap-4">
       <AiSuggestions layout="scroll">
-        <AiSuggestion suggestion="排查订单超时" variant="tinted" hue="sky" icon={<TerminalWindow size={14} />} onSelect={setPicked} />
-        <AiSuggestion suggestion="生成索引迁移脚本" variant="tinted" hue="mint" icon={<Database size={14} />} onSelect={setPicked} />
+        <AiSuggestion suggestion="排查订单超时" variant="tinted" icon={<TerminalWindow size={14} />} onSelect={setPicked} />
+        <AiSuggestion suggestion="生成索引迁移脚本" variant="tinted" icon={<Database size={14} />} onSelect={setPicked} />
       </AiSuggestions>
       <AiQueue
         title="发布流水线"
@@ -2406,8 +2396,8 @@ export function Example() {
 } from '@/components/ui/ai-context-meter'
 
 const MODELS: AiModelOption[] = [
-  { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: '推理', hue: 'periwinkle' },
-  { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: '极速', hue: 'mint' },
+  { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: '推理' },
+  { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: '极速' },
 ]
 
 export function Example() {
@@ -2524,11 +2514,11 @@ export function Example() {
               </AiArtifactHeading>
               <AiArtifactActions>
                 <AiArtifactViewToggle />
-                <CopyButton value={`<Tile tone="periwinkle">48.2k tokens</Tile>`} />
+                <CopyButton value={`<Tile tone="accent">48.2k tokens</Tile>`} />
               </AiArtifactActions>
             </AiArtifactHeader>
             <AiArtifactContent view="preview">
-              <Tile tone="periwinkle" className="p-5 min-h-28">
+              <Tile tone="accent" className="p-5 min-h-28">
                 <div className="flex items-center gap-1.5 text-xs font-medium">
                   <Sparkle size={14} weight="duotone" />
                   <span>实时推理吞吐</span>
@@ -2539,7 +2529,7 @@ export function Example() {
             <AiArtifactContent view="code">
               <AiCodeBlock
                 language="tsx"
-                code={`<Tile tone="periwinkle" className="p-5">\n  <span>实时推理吞吐</span>\n  <strong>118 tok/s</strong>\n</Tile>`}
+                code={`<Tile tone="accent" className="p-5">\n  <span>实时推理吞吐</span>\n  <strong>118 tok/s</strong>\n</Tile>`}
               >
                 <AiCodeBlockHeader>
                   <AiCodeBlockTitle />
@@ -2650,7 +2640,7 @@ export function Example() {
 
   return (
     <div className="flex flex-col gap-3">
-      <AiArtifact hue="mint" view={view} onViewChange={setView}>
+      <AiArtifact view={view} onViewChange={setView}>
         <AiArtifactHeader>
           <AiArtifactHeading icon={<FileCode size={16} />}>
             <AiArtifactTitle badge={version.toUpperCase()}>订单超时监控卡片</AiArtifactTitle>
@@ -2718,7 +2708,7 @@ export function Example() {
             <AiTraceSpan id="sum" label="summarize_root_cause" kind="llm" depth={1} startMs={1280} durationMs={460} meta="940 tok" />
             <AiTraceInspector>
               <span>query_replica_01 · ETIMEDOUT: connect timeout 500ms</span>
-              <span className="font-glaze-mono">+140ms → 660ms</span>
+              <span className="tabular-nums">+140ms → 660ms</span>
             </AiTraceInspector>
             <AiTraceLegend />
           </AiTraceWaterfall>
@@ -2890,7 +2880,7 @@ export function Example() {
   return (
     <AiDiffReview filePath="src/api/rate-limit.ts" additions={5} deletions={2}>
       <AiDiffReviewHeader>
-        <HueTag hue="sky" size="xs">2 处改动</HueTag>
+        <HueTag size="xs">2 处改动</HueTag>
       </AiDiffReviewHeader>
       <AiDiffReviewHunk header="@@ -12,4 +12,5 @@" decision={d1} onDecisionChange={setD1} diff={hunk1} />
       <AiDiffReviewHunk header="@@ -38,3 +39,5 @@" decision={d2} onDecisionChange={setD2} diff={hunk2} />
@@ -2932,7 +2922,7 @@ export function Example() {
                 [
                   ['idle', 'sky', '待机'],
                   ['connecting', 'lilac', '连接中'],
-                  ['listening', 'periwinkle', '聆听中'],
+                  ['listening', 'accent', '聆听中'],
                   ['thinking', 'peach', '思考中'],
                   ['speaking', 'mint', '播报中'],
                 ] as const
@@ -2958,7 +2948,7 @@ export function Example() {
       <div className="flex items-center gap-6">
         <AiVoiceOrb state="idle" hue="sky" size={64} />
         <AiVoiceOrb state="connecting" hue="lilac" size={64} />
-        <AiVoiceOrb state="listening" hue="periwinkle" size={64} level={0.7} />
+        <AiVoiceOrb state="listening" hue="accent" size={64} level={0.7} />
         <AiVoiceOrb state="thinking" hue="peach" size={64} />
         <AiVoiceOrb state="speaking" hue="mint" size={64} level={0.7} />
       </div>

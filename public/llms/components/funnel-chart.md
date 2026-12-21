@@ -125,7 +125,7 @@ export function FunnelChart({
         : hue
           ? HUE_PALETTES[hue][500]
           : variant === 'centered'
-            ? DATAVIZ_PALETTES.categorical[idx % DATAVIZ_PALETTES.categorical.length]
+            ? DATAVIZ_PALETTES.series[idx % DATAVIZ_PALETTES.series.length]
             : theme.tile.accent)
     const display =
       step.displayValue ??

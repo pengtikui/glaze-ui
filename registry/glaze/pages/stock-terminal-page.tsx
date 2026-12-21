@@ -9,7 +9,6 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { HueTag } from '@/components/ui/hue-tag'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import { TILE_THEMES, TREND_HUES } from '@/lib/tokens'
@@ -91,7 +90,7 @@ const TICKER: TickerTapeItem[] = [
   })),
 ]
 
-const ACCOUNT_THEME = TILE_THEMES.ink
+const ACCOUNT_THEME = TILE_THEMES['sky-dark']
 
 const ACCOUNT_STATS = [
   { label: '总资产', value: '¥1,286,430.52' },
@@ -133,16 +132,16 @@ export function StockTerminalPage() {
   }
 
   return (
-    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
+    <div className="glaze-accent-sky min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <h1 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight text-glaze-sky-900 sm:text-4xl sm:leading-11.5">
+          <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
             云帆证券
           </h1>
 
           <div className="flex flex-wrap items-center gap-3">
             <form
-              className="w-full sm:w-[240px]"
+              className="w-full sm:w-60"
               onSubmit={(event) => {
                 event.preventDefault()
                 search()
@@ -178,9 +177,9 @@ export function StockTerminalPage() {
           <div className="flex min-w-0 flex-col xl:flex-1 xl:*:flex-1">
             <TickerTapeCard items={TICKER} label="实时行情" onSelect={openSymbol} />
           </div>
-          <Tile tone="ink" className="min-h-0 shrink-0 flex-row flex-wrap items-center justify-start gap-x-5 gap-y-3 px-6 py-4">
+          <Tile tone="sky-dark" className="min-h-0 shrink-0 flex-row flex-wrap items-center justify-start gap-x-5 gap-y-3 px-6 py-4">
             <div className="flex items-center gap-3">
-              <Avatar hue="periwinkle" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
+              <Avatar hue="accent" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
               <div className="flex flex-col">
                 <span className="text-sm font-semibold">林清野</span>
                 <span className="text-xs" style={{ color: ACCOUNT_THEME.soft }}>
@@ -193,7 +192,7 @@ export function StockTerminalPage() {
                 <span className="text-xs" style={{ color: ACCOUNT_THEME.soft }}>
                   {stat.label}
                 </span>
-                <span className="font-glaze-mono text-sm font-semibold tabular-nums">{stat.value}</span>
+                <span className="text-sm font-semibold tabular-nums">{stat.value}</span>
               </div>
             ))}
             <div className="flex flex-col">
@@ -201,7 +200,7 @@ export function StockTerminalPage() {
                 今日盈亏
               </span>
               <span
-                className="font-glaze-mono text-sm font-semibold tabular-nums"
+                className="text-sm font-semibold tabular-nums"
                 style={{ color: TREND_HUES.up[500] }}
               >
                 +¥12,480.36
@@ -218,12 +217,12 @@ export function StockTerminalPage() {
         {view === 'screener' && (
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">选股</h2>
+              <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">选股</h2>
               <div className="flex flex-wrap items-center gap-2">
-                <HueTag hue="periwinkle" size="sm">
+                <HueTag hue="accent" size="sm">
                   沪深 A 股
                 </HueTag>
-                <StatusPill status="info">{`共 ${SCREENER_STOCKS.length} 只`}</StatusPill>
+                <span className="text-xs text-glaze-n600 tabular-nums">{`共 ${SCREENER_STOCKS.length} 只`}</span>
               </div>
             </div>
             <StockScreenerCard

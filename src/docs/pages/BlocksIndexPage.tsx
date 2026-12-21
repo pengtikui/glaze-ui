@@ -47,10 +47,10 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
             {displayTitle}
           </h2>
-          <HueTag hue={(block.tone as Hue) || 'periwinkle'} size="xs">
+          <HueTag hue={(block.tone as Hue) || 'accent'} size="xs">
             {block.exportName}
           </HueTag>
         </div>
@@ -68,7 +68,7 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
           />
 
           {tab === 'preview' && (
-            <div className="hidden items-center rounded-full bg-glaze-n100 p-1 sm:inline-flex">
+            <div className="hidden items-center rounded-control bg-glaze-n50 p-1 sm:inline-flex">
               {(
                 [
                   { id: 'desktop', icon: Desktop, label: ui.blocksIndex.viewportDesktop },
@@ -84,9 +84,9 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
                     title={item.label}
                     onClick={() => setViewport(item.id)}
                     className={cn(
-                      'inline-flex h-7 w-8 cursor-pointer items-center justify-center rounded-full transition-colors',
+                      'inline-flex h-7 w-8 cursor-pointer items-center justify-center rounded-thumb transition-colors',
                       viewport === item.id
-                        ? 'bg-glaze-n0 text-glaze-sky-900 shadow-[0_1px_2px_rgba(16,24,40,0.08)]'
+                        ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
                         : 'text-glaze-n600 hover:text-glaze-n900',
                     )}
                   >
@@ -101,7 +101,7 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
             href={standaloneUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-glaze-inverse px-3.5 text-xs font-medium text-glaze-on-inverse no-underline transition-colors hover:bg-glaze-inverse-hover"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-inverse px-3.5 text-xs font-medium text-glaze-on-inverse no-underline transition-colors hover:bg-glaze-inverse-hover"
           >
             <span>{ui.common.openInNewTab}</span>
             <ArrowSquareOut size={13} weight="bold" />
@@ -113,17 +113,17 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
 
       {tab === 'preview' ? (
         viewport === 'desktop' ? (
-          <div className="rounded-[32px] bg-glaze-n100/75 p-4 sm:p-6">
+          <div className="rounded-tile bg-glaze-n100/75 p-4 sm:p-6">
             {renderBlock ? renderBlock() : null}
           </div>
         ) : (
-          <div className="flex justify-center overflow-x-auto rounded-[32px] bg-glaze-n100/75 p-4 sm:p-6">
+          <div className="flex justify-center overflow-x-auto rounded-tile bg-glaze-n100/75 p-4 sm:p-6">
             <iframe
               key={`${standaloneUrl}-${viewport}`}
               src={standaloneUrl}
               title={displayTitle}
               style={{ width: VIEWPORT_WIDTH[viewport], height: 640 }}
-              className="max-w-full rounded-[24px] border border-glaze-n100 bg-glaze-canvas transition-[width] duration-200"
+              className="max-w-full rounded-tile border border-glaze-n100 bg-glaze-canvas transition-[width] duration-200"
             />
           </div>
         )
@@ -182,7 +182,7 @@ export function BlocksIndexPage({ blocks, hideHeader = false, renderers }: Block
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-3">
-                <h1 className="m-0 font-glaze-display text-3xl leading-10 font-semibold tracking-tight text-glaze-sky-900">
+                <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
                   {ui.blocksIndex.title}
                 </h1>
               </div>
@@ -211,7 +211,7 @@ export function BlocksIndexPage({ blocks, hideHeader = false, renderers }: Block
                 className={cn(
                   'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
                   category === cat.id
-                    ? 'bg-glaze-sky-900 text-glaze-on-inverse'
+                    ? 'bg-glaze-inverse text-glaze-on-inverse'
                     : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                 )}
               >

@@ -96,7 +96,7 @@ const SAMPLE_NODES: TopologyFlowNode[] = [
       subtitle: '10.20.1.0/24',
       kind: 'vpc',
       badge: 'VPC',
-      hue: 'periwinkle',
+      hue: 'accent',
       summary: '3 节点在线',
     },
   },
@@ -108,7 +108,7 @@ const SAMPLE_NODES: TopologyFlowNode[] = [
       label: 'API Gateway',
       subtitle: '10.20.0.10 · TLS 1.3',
       kind: 'gateway',
-      tone: 'sky-dark',
+      tone: 'ink',
       hue: 'sky',
       status: 'normal',
       badge: 'HA ×2',
@@ -131,7 +131,7 @@ const SAMPLE_NODES: TopologyFlowNode[] = [
       label: 'Order Service',
       subtitle: 'k8s · 8 pods',
       kind: 'service',
-      hue: 'periwinkle',
+      hue: 'accent',
       status: 'warning',
       statusLabel: '延迟偏高',
       badge: 'v4.2',
@@ -278,7 +278,7 @@ const ORDER_NODES: TopologyFlowNode[] = [
     id: 'o-app',
     type: 'topologyGroup',
     position: { x: 0, y: 0 },
-    data: { label: '应用层', subtitle: '10.20.1.0/24', kind: 'subnet', hue: 'periwinkle' },
+    data: { label: '应用层', subtitle: '10.20.1.0/24', kind: 'subnet', hue: 'accent' },
   },
   {
     id: 'o-data',
@@ -667,7 +667,7 @@ function EdgeStatesDemo() {
       id: 's2',
       type: 'topologyNode',
       position: { x: 20, y: 120 },
-      data: { label: '订单服务', subtitle: 'AZ-A', kind: 'service', hue: 'periwinkle', density: 'compact' },
+      data: { label: '订单服务', subtitle: 'AZ-A', kind: 'service', hue: 'accent', density: 'compact' },
     },
     {
       id: 't2',
@@ -719,7 +719,7 @@ function InspectorInteractiveDemo() {
 function NodeCardsDemo() {
   return (
     <div className="flex flex-wrap items-start justify-center gap-4">
-      <TopologyNodeCard kind="gateway" tone="sky-dark" hue="sky">
+      <TopologyNodeCard kind="gateway" tone="ink" hue="sky">
         <TopologyNodeHeader>
           <TopologyNodeIcon />
           <div className="min-w-0 flex-1">
@@ -739,7 +739,7 @@ function NodeCardsDemo() {
         </TopologyNodeFooter>
       </TopologyNodeCard>
 
-      <TopologyNodeCard kind="service" hue="periwinkle" status="warning" selected>
+      <TopologyNodeCard kind="service" hue="accent" status="warning" selected>
         <TopologyNodeHeader>
           <TopologyNodeIcon />
           <div className="min-w-0 flex-1">
@@ -785,7 +785,7 @@ function NodeCardsDemo() {
   )
 }
 
-const NODE_CARDS_CODE = `<TopologyNodeCard kind="gateway" tone="sky-dark" hue="sky">
+const NODE_CARDS_CODE = `<TopologyNodeCard kind="gateway" tone="ink" hue="sky">
   <TopologyNodeHeader>
     <TopologyNodeIcon />
     <div className="min-w-0 flex-1">
@@ -805,7 +805,7 @@ const NODE_CARDS_CODE = `<TopologyNodeCard kind="gateway" tone="sky-dark" hue="s
   </TopologyNodeFooter>
 </TopologyNodeCard>
 
-<TopologyNodeCard kind="service" hue="periwinkle" status="warning" selected>
+<TopologyNodeCard kind="service" hue="accent" status="warning" selected>
   <TopologyNodeHeader>
     <TopologyNodeIcon />
     <div className="min-w-0 flex-1">
@@ -839,7 +839,7 @@ const CUSTOM_NODES: TopologyFlowNode[] = [
     position: { x: 0, y: 0 },
     width: 176,
     height: 88,
-    data: { label: '订单服务', subtitle: 'k8s · 8 pods', kind: 'service', hue: 'periwinkle', status: 'warning', metrics: [{ label: 'CPU', value: '74%', status: 'warning' }] },
+    data: { label: '订单服务', subtitle: 'k8s · 8 pods', kind: 'service', hue: 'accent', status: 'warning', metrics: [{ label: 'CPU', value: '74%', status: 'warning' }] },
   },
   {
     id: 'c-pay',
@@ -953,7 +953,7 @@ const nodes: TopologyFlowNode[] = [
 function GroupDemo() {
   return (
     <div className="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
-      <TopologyGroupSurface kind="az" hue="periwinkle" className="min-h-[168px]">
+      <TopologyGroupSurface kind="az" hue="accent" className="min-h-[168px]">
         <TopologyGroupHeader>
           <TopologyGroupBadge>AZ-A</TopologyGroupBadge>
           <TopologyGroupTitle>可用区 AZ-A · 核心区</TopologyGroupTitle>
@@ -961,7 +961,7 @@ function GroupDemo() {
           <TopologyGroupSummary>4 节点在线</TopologyGroupSummary>
         </TopologyGroupHeader>
         <TopologyGroupContent>
-          <TopologyNodeCard kind="service" hue="periwinkle" density="compact" className="w-full">
+          <TopologyNodeCard kind="service" hue="accent" density="compact" className="w-full">
             <TopologyNodeHeader>
               <TopologyNodeIcon />
               <div className="min-w-0 flex-1">
@@ -1112,7 +1112,7 @@ const CUSTOM_EDGE_TYPES = { customBandwidth: CustomBandwidthEdge }
 function CustomEdgeDemo() {
   const nodes: TopologyFlowNode[] = [
     { id: 'ce-a', type: 'topologyNode', position: { x: 20, y: 40 }, data: { label: '入口负载均衡', kind: 'load-balancer', hue: 'sky', density: 'compact' } },
-    { id: 'ce-b', type: 'topologyNode', position: { x: 340, y: 20 }, data: { label: '主集群服务', kind: 'service', hue: 'periwinkle', density: 'compact' } },
+    { id: 'ce-b', type: 'topologyNode', position: { x: 340, y: 20 }, data: { label: '主集群服务', kind: 'service', hue: 'accent', density: 'compact' } },
     { id: 'ce-c', type: 'topologyNode', position: { x: 340, y: 150 }, data: { label: '已停用备库', kind: 'database', status: 'disabled', density: 'compact' } },
   ]
   const edges: TopologyFlowEdge[] = [
@@ -1142,7 +1142,7 @@ function CustomLegendControlsDemo() {
         <TopologyLegend position="top-left">
           <TopologyLegendItem status="normal">主链路</TopologyLegendItem>
           <TopologyLegendItem status="warning">延迟告警</TopologyLegendItem>
-          <TopologyLegendItem color="var(--glaze-periwinkle-500)" dashed>异步复制</TopologyLegendItem>
+          <TopologyLegendItem color="var(--glaze-accent-500)" dashed>异步复制</TopologyLegendItem>
         </TopologyLegend>
         <TopologyToolbar position="bottom-center">
           <TopologyToolbarGroup>
@@ -1222,7 +1222,7 @@ function InspectorViewsFaultDemo() {
   )
 }
 
-const GROUP_CODE = `<TopologyGroupSurface kind="az" hue="periwinkle" className="min-h-[168px]">
+const GROUP_CODE = `<TopologyGroupSurface kind="az" hue="accent" className="min-h-[168px]">
   <TopologyGroupHeader>
     <TopologyGroupBadge>AZ-A</TopologyGroupBadge>
     <TopologyGroupTitle>可用区 AZ-A · 核心区</TopologyGroupTitle>
@@ -1230,7 +1230,7 @@ const GROUP_CODE = `<TopologyGroupSurface kind="az" hue="periwinkle" className="
     <TopologyGroupSummary>4 节点在线</TopologyGroupSummary>
   </TopologyGroupHeader>
   <TopologyGroupContent>
-    <TopologyNodeCard kind="service" hue="periwinkle" density="compact" className="w-full">
+    <TopologyNodeCard kind="service" hue="accent" density="compact" className="w-full">
       <TopologyNodeHeader>
         <TopologyNodeIcon />
         <div className="min-w-0 flex-1">
@@ -1412,7 +1412,7 @@ export function Example({ nodes, edges }: { nodes: any[]; edges: any[] }) {
               </TopologyNodeHeader>
             </TopologyNodeCard>
 
-            <TopologyNodeCard kind="service" tone="periwinkle" hue="periwinkle" density="compact">
+            <TopologyNodeCard kind="service" tone="accent" hue="accent" density="compact">
               <TopologyNodeHeader>
                 <TopologyNodeIcon />
                 <div className="min-w-0 flex-1">
@@ -1420,7 +1420,7 @@ export function Example({ nodes, edges }: { nodes: any[]; edges: any[] }) {
                     <TopologyNodeTitle>柔彩强调节点</TopologyNodeTitle>
                     <TopologyNodeStatusDot />
                   </div>
-                  <TopologyNodeDescription>tone=&quot;periwinkle&quot;</TopologyNodeDescription>
+                  <TopologyNodeDescription>tone=&quot;accent&quot;</TopologyNodeDescription>
                 </div>
               </TopologyNodeHeader>
             </TopologyNodeCard>
@@ -1669,7 +1669,7 @@ export function Example({ nodes, edges }: { nodes: any[]; edges: any[] }) {
       <TopologyLegend position="top-left">
         <TopologyLegendItem status="normal">主链路</TopologyLegendItem>
         <TopologyLegendItem status="warning">延迟告警</TopologyLegendItem>
-        <TopologyLegendItem color="var(--glaze-periwinkle-500)" dashed>异步复制</TopologyLegendItem>
+        <TopologyLegendItem color="var(--glaze-accent-500)" dashed>异步复制</TopologyLegendItem>
       </TopologyLegend>
       <TopologyToolbar position="bottom-center">
         <TopologyToolbarGroup>

@@ -107,10 +107,10 @@ const DEFAULT_QUARTERS: RoadmapQuarterData[] = [
     ],
     weeks: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'],
     lanes: [
-      { name: '多租户隔离改造', owner: '陈思远', startPct: 4, widthPct: 48, hue: 'sky' },
-      { name: '权限矩阵与审计日志', owner: '林知夏', startPct: 18, widthPct: 44, hue: 'periwinkle' },
-      { name: '计费引擎实时对账', owner: '周明哲', startPct: 36, widthPct: 46, hue: 'mint' },
-      { name: '移动端离线同步', owner: '许清禾', startPct: 54, widthPct: 40, hue: 'peach' },
+      { name: '多租户隔离改造', owner: '陈思远', startPct: 4, widthPct: 48, hue: 'accent' },
+      { name: '权限矩阵与审计日志', owner: '林知夏', startPct: 18, widthPct: 44, hue: 'aqua' },
+      { name: '计费引擎实时对账', owner: '周明哲', startPct: 36, widthPct: 46, hue: 'lilac' },
+      { name: '移动端离线同步', owner: '许清禾', startPct: 54, widthPct: 40, hue: 'accent' },
     ],
     milestones: [
       {
@@ -120,10 +120,10 @@ const DEFAULT_QUARTERS: RoadmapQuarterData[] = [
         progress: 78,
         dueDate: '5 月 28 日',
         owners: [
-          { name: '陈思远', initials: '陈', hue: 'sky' },
-          { name: '林知夏', initials: '林', hue: 'periwinkle' },
+          { name: '陈思远', initials: '陈', hue: 'accent' },
+          { name: '林知夏', initials: '林', hue: 'aqua' },
         ],
-        tone: 'mint',
+        tone: 'accent',
       },
       {
         id: 'ms-v43',
@@ -132,17 +132,17 @@ const DEFAULT_QUARTERS: RoadmapQuarterData[] = [
         progress: 54,
         dueDate: '6 月 12 日',
         owners: [
-          { name: '周明哲', initials: '周', hue: 'mint' },
-          { name: '许清禾', initials: '许', hue: 'peach' },
+          { name: '周明哲', initials: '周', hue: 'lilac' },
+          { name: '许清禾', initials: '许', hue: 'accent' },
         ],
         tone: 'white',
       },
     ],
     feed: [
-      { user: '陈思远', initials: '陈', hue: 'sky', action: '合并了关键变更', target: '租户路由隔离 #482', time: '18 分钟前' },
-      { user: '林知夏', initials: '林', hue: 'periwinkle', action: '完成了阶段验收', target: '审计日志导出接口', time: '1 小时前' },
-      { user: '周明哲', initials: '周', hue: 'mint', action: '更新了交付进度', target: 'v4.3 计费对账 54%', time: '3 小时前' },
-      { user: '许清禾', initials: '许', hue: 'peach', action: '提交了压测报告', target: '离线队列峰值 12k/s', time: '昨天 19:20' },
+      { user: '陈思远', initials: '陈', hue: 'accent', action: '合并了关键变更', target: '租户路由隔离 #482', time: '18 分钟前' },
+      { user: '林知夏', initials: '林', hue: 'aqua', action: '完成了阶段验收', target: '审计日志导出接口', time: '1 小时前' },
+      { user: '周明哲', initials: '周', hue: 'lilac', action: '更新了交付进度', target: 'v4.3 计费对账 54%', time: '3 小时前' },
+      { user: '许清禾', initials: '许', hue: 'accent', action: '提交了压测报告', target: '离线队列峰值 12k/s', time: '昨天 19:20' },
     ],
   },
   {
@@ -157,10 +157,10 @@ const DEFAULT_QUARTERS: RoadmapQuarterData[] = [
     ],
     weeks: ['W7', 'W8', 'W9', 'W10', 'W11', 'W12'],
     lanes: [
-      { name: '新加坡节点多活容灾', owner: '陈思远', startPct: 6, widthPct: 52, hue: 'aqua' },
-      { name: '工作流编排器 2.0', owner: '林知夏', startPct: 22, widthPct: 50, hue: 'lilac' },
-      { name: '多币种自动结算', owner: '周明哲', startPct: 40, widthPct: 42, hue: 'lemon' },
-      { name: '通知模板国际化', owner: '许清禾', startPct: 58, widthPct: 36, hue: 'rose' },
+      { name: '新加坡节点多活容灾', owner: '陈思远', startPct: 6, widthPct: 52, hue: 'accent' },
+      { name: '工作流编排器 2.0', owner: '林知夏', startPct: 22, widthPct: 50, hue: 'aqua' },
+      { name: '多币种自动结算', owner: '周明哲', startPct: 40, widthPct: 42, hue: 'lilac' },
+      { name: '通知模板国际化', owner: '许清禾', startPct: 58, widthPct: 36, hue: 'accent' },
     ],
     milestones: [
       {
@@ -170,10 +170,10 @@ const DEFAULT_QUARTERS: RoadmapQuarterData[] = [
         progress: 32,
         dueDate: '8 月 26 日',
         owners: [
-          { name: '陈思远', initials: '陈', hue: 'aqua' },
-          { name: '周明哲', initials: '周', hue: 'mint' },
+          { name: '陈思远', initials: '陈', hue: 'accent' },
+          { name: '周明哲', initials: '周', hue: 'lilac' },
         ],
-        tone: 'periwinkle',
+        tone: 'accent',
       },
       {
         id: 'ms-v45',
@@ -182,16 +182,16 @@ const DEFAULT_QUARTERS: RoadmapQuarterData[] = [
         progress: 18,
         dueDate: '9 月 18 日',
         owners: [
-          { name: '林知夏', initials: '林', hue: 'lilac' },
-          { name: '许清禾', initials: '许', hue: 'rose' },
+          { name: '林知夏', initials: '林', hue: 'aqua' },
+          { name: '许清禾', initials: '许', hue: 'accent' },
         ],
         tone: 'white',
       },
     ],
     feed: [
-      { user: '陈思远', initials: '陈', hue: 'aqua', action: '发布了架构草案', target: '新加坡主备同步 RFC', time: '2 小时前' },
-      { user: '林知夏', initials: '林', hue: 'lilac', action: '创建了里程碑', target: '工作流编排器 2.0', time: '昨天 16:40' },
-      { user: '周明哲', initials: '周', hue: 'mint', action: '补充了汇率源评估', target: '多币种结算方案', time: '2 天前' },
+      { user: '陈思远', initials: '陈', hue: 'accent', action: '发布了架构草案', target: '新加坡主备同步 RFC', time: '2 小时前' },
+      { user: '林知夏', initials: '林', hue: 'aqua', action: '创建了里程碑', target: '工作流编排器 2.0', time: '昨天 16:40' },
+      { user: '周明哲', initials: '周', hue: 'lilac', action: '补充了汇率源评估', target: '多币种结算方案', time: '2 天前' },
     ],
   },
   {
@@ -206,9 +206,9 @@ const DEFAULT_QUARTERS: RoadmapQuarterData[] = [
     ],
     weeks: ['W13', 'W14', 'W15', 'W16', 'W17', 'W18'],
     lanes: [
-      { name: '开放平台 OAuth 网关', owner: '陈思远', startPct: 8, widthPct: 46, hue: 'sky' },
-      { name: '插件市场与沙箱运行时', owner: '林知夏', startPct: 26, widthPct: 48, hue: 'periwinkle' },
-      { name: '年度账单与成本归因', owner: '周明哲', startPct: 48, widthPct: 40, hue: 'mint' },
+      { name: '开放平台 OAuth 网关', owner: '陈思远', startPct: 8, widthPct: 46, hue: 'accent' },
+      { name: '插件市场与沙箱运行时', owner: '林知夏', startPct: 26, widthPct: 48, hue: 'aqua' },
+      { name: '年度账单与成本归因', owner: '周明哲', startPct: 48, widthPct: 40, hue: 'lilac' },
     ],
     milestones: [
       {
@@ -218,10 +218,10 @@ const DEFAULT_QUARTERS: RoadmapQuarterData[] = [
         progress: 12,
         dueDate: '12 月 4 日',
         owners: [
-          { name: '陈思远', initials: '陈', hue: 'sky' },
-          { name: '林知夏', initials: '林', hue: 'periwinkle' },
+          { name: '陈思远', initials: '陈', hue: 'accent' },
+          { name: '林知夏', initials: '林', hue: 'aqua' },
         ],
-        tone: 'sky',
+        tone: 'accent',
       },
       {
         id: 'ms-v51',
@@ -229,13 +229,13 @@ const DEFAULT_QUARTERS: RoadmapQuarterData[] = [
         title: '企业成本归因与年度报表',
         progress: 8,
         dueDate: '12 月 22 日',
-        owners: [{ name: '周明哲', initials: '周', hue: 'mint' }],
+        owners: [{ name: '周明哲', initials: '周', hue: 'lilac' }],
         tone: 'white',
       },
     ],
     feed: [
-      { user: '林知夏', initials: '林', hue: 'periwinkle', action: '开启了生态调研', target: '首批 12 家合作伙伴需求', time: '1 天前' },
-      { user: '陈思远', initials: '陈', hue: 'sky', action: '提交了接口规范', target: 'OAuth 2.1 令牌签发草案', time: '3 天前' },
+      { user: '林知夏', initials: '林', hue: 'aqua', action: '开启了生态调研', target: '首批 12 家合作伙伴需求', time: '1 天前' },
+      { user: '陈思远', initials: '陈', hue: 'accent', action: '提交了接口规范', target: 'OAuth 2.1 令牌签发草案', time: '3 天前' },
     ],
   },
 ]
@@ -375,7 +375,7 @@ export function WorkspaceRoadmapBlock({
       <Grid>
         <PhaseTimelineCard
           size="f"
-          tone="sky"
+          tone="white"
           title={`${currentQuarter.label} 关键阶段`}
           subtitle={currentQuarter.phaseSubtitle}
           phases={currentQuarter.phases}
@@ -411,7 +411,7 @@ export function WorkspaceRoadmapBlock({
           <MilestoneBannerCard
             key={ms.id}
             size="w"
-            tone={ms.tone ?? (idx === 0 ? 'mint' : 'white')}
+            tone={ms.tone ?? (idx === 0 ? 'accent' : 'white')}
             version={ms.version}
             title={ms.title}
             progress={ms.progress}

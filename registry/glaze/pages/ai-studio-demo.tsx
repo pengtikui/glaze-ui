@@ -153,7 +153,6 @@ import { AiReasoning, AiReasoningContent, AiReasoningTrigger } from '@/component
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
-import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import {
   AiToolCall,
@@ -171,7 +170,7 @@ const STUDIO_MODELS: AiModelOption[] = [
     provider: 'Google DeepMind',
     contextWindow: '1M',
     tag: '推理',
-    hue: 'periwinkle',
+    hue: 'accent',
     description: '复杂规划、长上下文',
   },
   {
@@ -180,7 +179,7 @@ const STUDIO_MODELS: AiModelOption[] = [
     provider: 'Anthropic',
     contextWindow: '200k',
     tag: '编程',
-    hue: 'peach',
+    hue: 'accent',
     description: '代码重构、界面生成',
   },
   {
@@ -189,7 +188,7 @@ const STUDIO_MODELS: AiModelOption[] = [
     provider: 'OpenAI',
     contextWindow: '128k',
     tag: '快速',
-    hue: 'mint',
+    hue: 'accent',
     description: '响应快，适合简单问答',
   },
 ]
@@ -202,7 +201,7 @@ const STUDIO_SOURCES: AiSourceEntry[] = [
     domain: 'grafana.example.com',
     snippet: 'SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC，平均 620ms，全表扫描。',
     score: 0.98,
-    hue: 'periwinkle',
+    hue: 'accent',
   },
   {
     id: 's2',
@@ -211,7 +210,7 @@ const STUDIO_SOURCES: AiSourceEntry[] = [
     domain: 'dev.mysql.com',
     snippet: '筛选字段和排序字段按顺序建成复合索引后，查询不再需要额外排序。',
     score: 0.94,
-    hue: 'sky',
+    hue: 'accent',
   },
   {
     id: 's3',
@@ -220,7 +219,7 @@ const STUDIO_SOURCES: AiSourceEntry[] = [
     domain: 'deploy.example.com',
     snippet: '周二 14:20 发布：订单列表改为按下单时间倒序。',
     score: 0.92,
-    hue: 'lilac',
+    hue: 'accent',
   },
   {
     id: 's4',
@@ -229,7 +228,7 @@ const STUDIO_SOURCES: AiSourceEntry[] = [
     domain: 'redis.io',
     snippet: '读多写少的列表适合加缓存，数据变更时主动失效。',
     score: 0.89,
-    hue: 'mint',
+    hue: 'accent',
   },
 ]
 
@@ -347,7 +346,7 @@ const EVAL_ROWS: AiModelEvalRow[] = [
     provider: 'Google',
     contextWindow: '1M',
     tag: '推理',
-    hue: 'periwinkle',
+    hue: 'accent',
     ttft: '0.42s',
     throughput: '118 tok/s',
     costPer1M: '$1.25',
@@ -361,7 +360,7 @@ const EVAL_ROWS: AiModelEvalRow[] = [
     provider: 'Anthropic',
     contextWindow: '200k',
     tag: '编程',
-    hue: 'peach',
+    hue: 'accent',
     ttft: '0.58s',
     throughput: '92 tok/s',
     costPer1M: '$3.00',
@@ -375,7 +374,7 @@ const EVAL_ROWS: AiModelEvalRow[] = [
     provider: 'OpenAI',
     contextWindow: '128k',
     tag: '快速',
-    hue: 'mint',
+    hue: 'accent',
     ttft: '0.21s',
     throughput: '185 tok/s',
     costPer1M: '$0.30',
@@ -389,7 +388,7 @@ const EVAL_ROWS: AiModelEvalRow[] = [
     provider: 'DeepSeek',
     contextWindow: '128k',
     tag: '低成本',
-    hue: 'sky',
+    hue: 'accent',
     ttft: '0.66s',
     throughput: '78 tok/s',
     costPer1M: '$0.55',
@@ -441,7 +440,7 @@ export function AiStudioDemoPage() {
   const [draft, setDraft] = React.useState('')
   const [promptStatus, setPromptStatus] = React.useState<AiPromptInputStatus>('ready')
   const [attachments, setAttachments] = React.useState<AiPromptAttachmentItem[]>([
-    { id: 'att-1', name: 'slow-query.log', size: '14 KB', kind: 'file', hue: 'periwinkle' },
+    { id: 'att-1', name: 'slow-query.log', size: '14 KB', kind: 'file', hue: 'accent' },
   ])
 
   const [branchIdx, setBranchIdx] = React.useState(1)
@@ -556,7 +555,7 @@ export function AiStudioDemoPage() {
         name: `schema-${prev.length + 1}.json`,
         size: '8.4 KB',
         kind: 'file',
-        hue: 'mint',
+        hue: 'accent',
       },
     ])
   }
@@ -572,8 +571,8 @@ export function AiStudioDemoPage() {
       <header className="sticky top-0 z-30 border-b border-glaze-n100/90 bg-glaze-canvas/95 px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <FeatureIcon icon={SparklesIcon} hue="periwinkle" surface="tinted" size={22} className="size-10 rounded-control" />
-            <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
+            <FeatureIcon icon={SparklesIcon} hue="accent" surface="tinted" size={22} className="size-10 rounded-control" />
+            <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               AI 工作台
             </h1>
           </div>
@@ -637,7 +636,7 @@ export function AiStudioDemoPage() {
               <Button
                 size="sm"
                 variant={inspectorOpen ? 'soft' : 'secondary'}
-                hue="periwinkle"
+                hue="accent"
                 onClick={() => setInspectorOpen((v) => !v)}
               >
                 <SidebarSimple size={14} weight="bold" />
@@ -681,14 +680,14 @@ export function AiStudioDemoPage() {
                       onClick={() => setActiveSession(s.id)}
                       className={
                         selected
-                          ? 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control bg-glaze-periwinkle-50 px-3 py-2.5 text-left outline-none'
+                          ? 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control bg-glaze-accent-50 px-3 py-2.5 text-left outline-none'
                           : 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control px-3 py-2.5 text-left transition-colors hover:bg-glaze-n25 outline-none'
                       }
                     >
                       <span
                         className={
                           selected
-                            ? 'truncate text-sm font-semibold text-glaze-periwinkle-900'
+                            ? 'truncate text-sm font-semibold text-glaze-accent-900'
                             : 'truncate text-sm font-medium text-glaze-n900'
                         }
                       >
@@ -704,15 +703,15 @@ export function AiStudioDemoPage() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 rounded-inner bg-glaze-mint-50 p-3.5 text-glaze-mint-900">
+            <div className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-3.5 text-glaze-n900">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-glaze-n700">
                   <Robot size={14} weight="duotone" />
                   <span>智能体</span>
                 </span>
                 <StatusDot status="normal" mode="ripple" size="sm" />
               </div>
-              <span className="text-xs text-glaze-mint-700">
+              <span className="text-xs text-glaze-n600">
                 3 个子智能体在线 · 平均首字延迟 0.42s
               </span>
             </div>
@@ -728,12 +727,12 @@ export function AiStudioDemoPage() {
           >
             <div className="flex items-center justify-between gap-2 border-b border-glaze-n150 px-5 py-3">
               <div className="flex items-center gap-2">
-                <span className="text-base font-semibold text-glaze-sky-900">
+                <span className="text-base font-semibold text-glaze-n900">
                   {SESSIONS.find((s) => s.id === activeSession)?.title}
                 </span>
                 <StatusPill status={promptStatus === 'streaming' ? 'info' : 'normal'} size="sm">{promptStatus === 'streaming' ? '正在生成' : '就绪'}</StatusPill>
               </div>
-              <span className="font-glaze-mono text-xs text-glaze-n600">
+              <span className="text-xs text-glaze-n600">
                 {STUDIO_MODELS.find((m) => m.id === model)?.name}
               </span>
             </div>
@@ -742,7 +741,7 @@ export function AiStudioDemoPage() {
               <AiConversationContent>
                 {activeSession !== 's-1' && dynamicTurns.length === 0 ? (
                   <EmptyState size="lg" className="flex-1">
-                    <EmptyStateIcon icon={SparklesIcon} hue="periwinkle" />
+                    <EmptyStateIcon icon={SparklesIcon} />
                     <EmptyStateTitle>
                       {SESSIONS.find((s) => s.id === activeSession)?.title ?? '开始新对话'}
                     </EmptyStateTitle>
@@ -751,13 +750,11 @@ export function AiStudioDemoPage() {
                         <AiSuggestion
                           suggestion="生成延迟诊断报告"
                           variant="tinted"
-                          hue="sky"
                           onSelect={(s) => handleSend(s)}
                         />
                         <AiSuggestion
                           suggestion="写一条查本周订单量的 SQL"
                           variant="tinted"
-                          hue="periwinkle"
                           onSelect={(s) => handleSend(s)}
                         />
                       </AiSuggestions>
@@ -810,10 +807,10 @@ export function AiStudioDemoPage() {
                               status="complete"
                             >
                               <AiChainOfThoughtSearchResults>
-                                <AiChainOfThoughtSearchResult href="https://dev.mysql.com/doc/refman/8.0/en/multiple-column-indexes.html" hue="periwinkle">
+                                <AiChainOfThoughtSearchResult href="https://dev.mysql.com/doc/refman/8.0/en/multiple-column-indexes.html" hue="accent">
                                   dev.mysql.com/doc/refman
                                 </AiChainOfThoughtSearchResult>
-                                <AiChainOfThoughtSearchResult href="https://redis.io/docs/latest/develop/use/client-side-caching/" hue="sky">
+                                <AiChainOfThoughtSearchResult href="https://redis.io/docs/latest/develop/use/client-side-caching/" hue="accent">
                                   redis.io/docs
                                 </AiChainOfThoughtSearchResult>
                               </AiChainOfThoughtSearchResults>
@@ -833,7 +830,7 @@ export function AiStudioDemoPage() {
                             state="output-available"
                             duration="240ms"
                           />
-                          <AiToolCallContent>
+                          <AiToolCallContent className="[&_[data-slot=ai-tool-call-output]]:border-t [&_[data-slot=ai-tool-call-output]]:border-glaze-n100 [&_[data-slot=ai-tool-call-output]]:pt-2.5 [&_[data-slot=json-viewer]]:bg-transparent [&_[data-slot=json-viewer]]:px-0">
                             <AiToolCallInput input={{ service: 'order-api', window: '4h' }} />
                             <AiToolCallOutput
                               output={{
@@ -854,7 +851,7 @@ export function AiStudioDemoPage() {
                           <AiPlanHeader>
                             <AiPlanTitle>修复计划</AiPlanTitle>
                           </AiPlanHeader>
-                          <AiPlanContent>
+                          <AiPlanContent className="[&_[data-slot=ai-plan-step]]:bg-transparent">
                             {planSteps.map((step) => (
                               <AiPlanStep
                                 key={step.id}
@@ -867,7 +864,7 @@ export function AiStudioDemoPage() {
                           </AiPlanContent>
                         </AiPlan>
 
-                        <p className="m-0 text-base text-glaze-n900">
+                        <p className="m-0 text-sm text-glaze-n900">
                           {branchReplies[branchIdx - 1]}
                           <AiInlineCitation
                             index={1}
@@ -882,13 +879,12 @@ export function AiStudioDemoPage() {
                             href={STUDIO_SOURCES[2].url}
                             domain={STUDIO_SOURCES[2].domain}
                             snippet={STUDIO_SOURCES[2].snippet}
-                            hue="sky"
                           />
                         </p>
 
-                        <AiSources defaultOpen={false}>
+                        <AiSources defaultOpen={false} className="bg-transparent px-0 py-0">
                           <AiSourcesTrigger count={STUDIO_SOURCES.length} />
-                          <AiSourcesContent>
+                          <AiSourcesContent className="[&_[data-slot=ai-source-item]]:bg-glaze-n25 [&_[data-slot=ai-source-item]:hover]:bg-glaze-n50">
                             {STUDIO_SOURCES.map((src) => (
                               <AiSourceItem
                                 key={src.id}
@@ -972,7 +968,7 @@ export function AiStudioDemoPage() {
                               <AiReasoningContent>{turn.reasoning}</AiReasoningContent>
                             </AiReasoning>
                           )}
-                          {turn.text && <p className="m-0 text-base">{turn.text}</p>}
+                          {turn.text && <p className="m-0">{turn.text}</p>}
                           {turn.role === 'assistant' && !turn.streaming && (
                             <AiMessageQuickToolbar textToCopy={turn.text} />
                           )}
@@ -1025,7 +1021,6 @@ export function AiStudioDemoPage() {
                     </AiPromptInputAction>
                     <AiPromptInputAction
                       active={deepThink}
-                      hue="lilac"
                       icon={<Brain size={14} weight="duotone" />}
                       onClick={() => setDeepThink((v) => !v)}
                     >
@@ -1033,7 +1028,6 @@ export function AiStudioDemoPage() {
                     </AiPromptInputAction>
                     <AiPromptInputAction
                       active={webSearch}
-                      hue="sky"
                       icon={<Globe size={14} weight="bold" />}
                       onClick={() => setWebSearch((v) => !v)}
                     >
@@ -1068,7 +1062,7 @@ export function AiStudioDemoPage() {
           {inspectorOpen && (
             <aside className="flex flex-col gap-3 rounded-tile shadow-glaze-tile bg-glaze-n0 p-4 lg:col-span-12 xl:col-span-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-base font-semibold text-glaze-sky-900">
+                <span className="text-base font-semibold text-glaze-n900">
                   工作区
                 </span>
                 <SegmentedControl
@@ -1084,8 +1078,8 @@ export function AiStudioDemoPage() {
               </div>
 
               {inspectorTab === 'artifact' && (
-                <AiArtifact className="flex-1 bg-glaze-n25/60">
-                  <AiArtifactHeader>
+                <AiArtifact className="flex-1 rounded-none bg-transparent shadow-none">
+                  <AiArtifactHeader className="px-0 pt-0">
                     <AiArtifactHeading>
                       <AiArtifactTitle badge="SQL">修复效果预估</AiArtifactTitle>
                     </AiArtifactHeading>
@@ -1096,39 +1090,39 @@ export function AiStudioDemoPage() {
                       />
                     </AiArtifactActions>
                   </AiArtifactHeader>
-                  <AiArtifactContent view="preview">
+                  <AiArtifactContent view="preview" className="px-0 pb-0">
                     <div className="flex flex-col gap-3">
-                      <Tile tone="periwinkle" className="min-h-28 p-5">
+                      <div className="flex flex-col rounded-inner bg-glaze-accent-50 p-5">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-medium">订单列表 P99</span>
-                          <HueTag hue="periwinkle" size="xs" tone="solid">
+                          <span className="text-xs font-medium text-glaze-n700">订单列表 P99</span>
+                          <span className="text-xs font-medium text-glaze-mint-700">
                             -86%
-                          </HueTag>
+                          </span>
                         </div>
-                        <span className="mt-2 font-glaze-display text-3xl font-bold tracking-tight tabular-nums">
+                        <span className="mt-2 font-glaze-display text-3xl font-bold tracking-tight text-glaze-accent-900 tabular-nums">
                           118 ms
                         </span>
-                        <span className="mt-1 text-xs opacity-80">
+                        <span className="mt-1 text-xs text-glaze-n600">
                           修复前 842 ms
                         </span>
-                      </Tile>
+                      </div>
                       <div className="grid grid-cols-2 gap-3">
-                        <Tile tone="mint" className="min-h-24 p-5">
-                          <span className="text-xs font-medium opacity-80">缓存命中率</span>
-                          <span className="mt-auto font-glaze-display text-xl font-semibold tabular-nums">
+                        <div className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-5">
+                          <span className="text-xs font-medium text-glaze-n700">缓存命中率</span>
+                          <span className="font-glaze-display text-xl font-semibold text-glaze-n900 tabular-nums">
                             92%
                           </span>
-                        </Tile>
-                        <Tile tone="sky" className="min-h-24 p-5">
-                          <span className="text-xs font-medium opacity-80">单次扫描行数</span>
-                          <span className="mt-auto font-glaze-display text-xl font-semibold tabular-nums">
+                        </div>
+                        <div className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-5">
+                          <span className="text-xs font-medium text-glaze-n700">单次扫描行数</span>
+                          <span className="font-glaze-display text-xl font-semibold text-glaze-n900 tabular-nums">
                             20
                           </span>
-                        </Tile>
+                        </div>
                       </div>
                     </div>
                   </AiArtifactContent>
-                  <AiArtifactContent view="code">
+                  <AiArtifactContent view="code" className="px-0 pb-0">
                     <AiCodeBlock
                       code={STUDIO_FILES['order-api/migrations/add_orders_index.sql'].code}
                       language="sql"
@@ -1169,7 +1163,11 @@ export function AiStudioDemoPage() {
                     }
                     className="max-h-[261px]"
                   />
-                  <AiQueue items={queueTasks} title="后台任务" />
+                  <AiQueue
+                    items={queueTasks}
+                    title="后台任务"
+                    className="[&_[data-slot=ai-queue-item]]:bg-transparent"
+                  />
                 </div>
               )}
 
@@ -1261,13 +1259,13 @@ export function AiStudioDemoPage() {
               statusText="运行中"
               activeSubagents={3}
               ttft="0.42s"
-              tone="mint"
+              hue="accent"
+              tone="accent"
             />
             <AiTokenBudgetCard
               label="上下文用量"
               usage={usage}
               cacheHitRate="64%"
-              hue="periwinkle"
               tone="white"
             />
             <AiPromptBarCard
@@ -1288,8 +1286,6 @@ export function AiStudioDemoPage() {
               onStateChange={setVoiceState}
               caption={VOICE_CAPTIONS[voiceState]}
               duration="00:42"
-              hue="periwinkle"
-              tone="periwinkle"
             />
             <AiClarifyCard
               title="索引迁移执行窗口"

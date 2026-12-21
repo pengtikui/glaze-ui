@@ -62,7 +62,7 @@ export function SavingsGoalCard({
           {title}
         </span>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-semibold tabular-nums"
+          className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums"
           style={{ backgroundColor: pillBg, color: pillColor }}
         >
           {pct}%
