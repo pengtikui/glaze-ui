@@ -28,17 +28,23 @@ const docEntries = (await getCollection('docs'))
   .filter((entry) => entry.id.startsWith(`${locale}/`))
   .sort((a, b) => a.data.order - b.data.order)
 
+const toDocNavItem = (entry: (typeof docEntries)[number]) => {
+  const slug = entry.id.slice(locale.length + 1)
+  return {
+    label: entry.data.navLabel || entry.data.title,
+    to: slug === 'index' ? localizePath('/docs', locale) : localizePath(`/docs/${slug}`, locale),
+  }
+}
+
 const docsNav = [
-  ...docEntries.map((entry) => {
-    const slug = entry.id.slice(locale.length + 1)
-    return {
-      label: entry.data.navLabel || entry.data.title,
-      to: slug === 'index' ? localizePath('/docs', locale) : localizePath(`/docs/${slug}`, locale),
-    }
-  }),
+  ...docEntries.filter((entry) => entry.data.section !== 'foundations').map(toDocNavItem),
   { label: ui.nav.selectionGuide, to: localizePath('/docs/selection-guide', locale) },
   { label: ui.nav.allComponents(COMPONENTS_LIST.length), to: localizePath('/docs/components', locale) },
 ]
+
+const foundationsNav = docEntries
+  .filter((entry) => entry.data.section === 'foundations')
+  .map(toDocNavItem)
 
 // Sidebar groups, computed once here and reused by the desktop sidebar and the mobile drawer
 // (the drawer island gets them as props instead of bundling the catalog).
@@ -59,6 +65,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
       pathname={rawPath}
       locale={locale}
       docsNav={docsNav}
+      foundationsNav={foundationsNav}
       componentNav={componentNav}
       showMobileMenuButton={true}
       transition:persist={`docs-header-${locale}`}
@@ -98,6 +105,32 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
               )
             })}
           </div>
+
+          {foundationsNav.length > 0 && (
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
+                {ui.nav.foundationsSection}
+              </span>
+              {foundationsNav.map((item) => {
+                const active = rawPath === item.to
+                return (
+                  <a
+                    href={item.to}
+                    data-sidebar-link
+                    data-href={item.to}
+                    class:list={[
+                      'rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
+                      active
+                        ? 'bg-glaze-n0 text-glaze-n900'
+                        : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                )
+              })}
+            </div>
+          )}
 
           {componentNav.map((cat) => {
             const items = cat.items

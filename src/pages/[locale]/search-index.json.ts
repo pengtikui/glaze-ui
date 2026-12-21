@@ -34,12 +34,74 @@ function buildSearchIndex(locale: Locale): SearchIndex {
       keywords: ['install', 'installation', 'shadcn', 'cli', 'registry', 'components.json', '安装'],
     },
     {
-      id: 'doc-foundations',
+      id: 'doc-foundations-colors',
       group: 'docs',
-      title: isEn ? 'Foundations' : '设计规范',
-      subtitle: isEn ? 'Color, typography, radii, spacing, grid, and motion' : '颜色、字体、圆角、间距、栅格与动效',
-      to: localizePath('/docs/foundations', locale),
-      keywords: ['tokens', 'colors', 'typography', 'motion', 'grid', 'foundations', '色彩', '动效', '设计规范'],
+      title: isEn ? 'Colors' : '颜色',
+      subtitle: isEn
+        ? 'Accent color, 9 pastel families, neutrals, status colors, and chart palettes'
+        : '强调色、9 组柔彩色、中性色、语义色与图表配色',
+      to: localizePath('/docs/foundations/colors', locale),
+      keywords: ['foundations', 'tokens', 'colors', 'palette', 'accent', 'semantic', 'dataviz', '设计规范', '颜色', '色板', '强调色', '中性色', '语义色', '图表配色'],
+    },
+    {
+      id: 'doc-foundations-dark-mode',
+      group: 'docs',
+      title: isEn ? 'Dark Mode' : '暗色模式',
+      subtitle: isEn
+        ? 'Class-driven theme switching, shade inversion, and always-dark regions'
+        : '类名驱动的明暗切换、深浅对调与始终深色的区域',
+      to: localizePath('/docs/foundations/dark-mode', locale),
+      keywords: ['foundations', 'dark', 'theme', 'glaze-on-dark', 'glass', 'scrim', '暗色模式', '深色模式', '主题', '设计规范'],
+    },
+    {
+      id: 'doc-foundations-typography',
+      group: 'docs',
+      title: isEn ? 'Typography' : '字体',
+      subtitle: isEn
+        ? 'Font stacks, type scale, weight and color boundaries, and font overrides'
+        : '字体栈、字号刻度、字重与颜色边界及替换方式',
+      to: localizePath('/docs/foundations/typography', locale),
+      keywords: ['foundations', 'typography', 'font', 'scale', 'weight', 'ibm plex', '字体', '字号', '字重', '排版', '设计规范'],
+    },
+    {
+      id: 'doc-foundations-radii',
+      group: 'docs',
+      title: isEn ? 'Radii & Shadows' : '圆角与阴影',
+      subtitle: isEn
+        ? 'Corner radius tiers, pill controls, card hairline borders, and overlay shadows'
+        : '圆角分层、单行胶囊控件、卡片细边框与浮层阴影',
+      to: localizePath('/docs/foundations/radii', locale),
+      keywords: ['foundations', 'radii', 'radius', 'shadow', 'pill', 'squircle', '圆角', '阴影', '胶囊', '控件', '设计规范'],
+    },
+    {
+      id: 'doc-foundations-spacing',
+      group: 'docs',
+      title: isEn ? 'Spacing' : '间距',
+      subtitle: isEn
+        ? '4px base scale, control and form spacing, card padding, and page layout gaps'
+        : '4px 基准刻度、控件与表单间距、卡片内边距和页面分区',
+      to: localizePath('/docs/foundations/spacing', locale),
+      keywords: ['foundations', 'spacing', 'padding', 'gap', 'margin', '间距', '内边距', '留白', '设计规范'],
+    },
+    {
+      id: 'doc-foundations-grid',
+      group: 'docs',
+      title: isEn ? 'Grid' : '栅格',
+      subtitle: isEn
+        ? '4-column dense grid, responsive breakpoints, and 5 card sizes'
+        : '4 列紧凑栅格、响应式断点与 5 档卡片尺寸',
+      to: localizePath('/docs/foundations/grid', locale),
+      keywords: ['foundations', 'grid', 'bento', 'tile', 'sizes', 'breakpoint', '栅格', '卡片尺寸', '响应式', '设计规范'],
+    },
+    {
+      id: 'doc-foundations-motion',
+      group: 'docs',
+      title: isEn ? 'Motion' : '动效',
+      subtitle: isEn
+        ? 'Three duration tiers, two easing curves, press-scale boundaries, and reduced motion'
+        : '三档时长、两条曲线、按压缩放边界与减动效约定',
+      to: localizePath('/docs/foundations/motion', locale),
+      keywords: ['foundations', 'motion', 'animation', 'duration', 'easing', 'press', 'reduced-motion', '动效', '动画', '时长', '按压', '设计规范'],
     },
     {
       id: 'doc-typeset',

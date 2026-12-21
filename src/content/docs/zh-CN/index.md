@@ -20,7 +20,7 @@ order: 1
 - 卡片只有一圈比底色稍深的细边框，没有阴影；浮层才有阴影。
 - 单行控件都是胶囊形，高 `40px`。
 - 只有一个强调色，默认长春花蓝；在 `<html>` 上加 `glaze-accent-<色>` 换成你的品牌色。
-- 颜色用 Token 类（`bg-glaze-*` / `text-glaze-*`），不写死色值，[暗色模式](/zh-CN/docs/foundations#暗色模式)自动生效。
+- 颜色用 Token 类（`bg-glaze-*` / `text-glaze-*`），不写死色值，[暗色模式](/zh-CN/docs/foundations/dark-mode)自动生效。
 - 底层是 Base UI：自定义触发元素用 `render`，没有 Radix 的 `asChild`。
 - 写法和 shadcn 一样是组合式：`<Drawer>` 里放 `DrawerTrigger`、`DrawerContent`、`DrawerHeader`……；改样式写在对应部件的 `className` 上。
 - 小图标用 `@phosphor-icons/react`，卡片主图标和功能入口用 [`<FeatureIcon />`](/zh-CN/docs/icons)。
@@ -28,4 +28,4 @@ order: 1
 
 ## 下一步
 
-[安装](/zh-CN/docs/installation) · [设计规范](/zh-CN/docs/foundations) · [让 AI 使用 Glaze](/zh-CN/docs/ai-agent)
+[安装](/zh-CN/docs/installation) · [设计规范](/zh-CN/docs/foundations/colors) · [让 AI 使用 Glaze](/zh-CN/docs/ai-agent)

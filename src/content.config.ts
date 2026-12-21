@@ -14,8 +14,21 @@ const docs = defineCollection({
     title: z.string(),
     navLabel: z.string().optional(),
     description: z.string(),
+    section: z.enum(['guide', 'foundations']).default('guide'),
     order: z.number().default(99),
-    interactiveWidget: z.enum(['foundations', 'ai-endpoints', 'typeset']).optional(),
+    interactiveWidget: z
+      .enum([
+        'foundations-colors',
+        'foundations-dark-mode',
+        'foundations-typography',
+        'foundations-radii',
+        'foundations-spacing',
+        'foundations-grid',
+        'foundations-motion',
+        'ai-endpoints',
+        'typeset',
+      ])
+      .optional(),
   }),
 })
 

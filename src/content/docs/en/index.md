@@ -20,7 +20,7 @@ order: 1
 - Cards have a hairline border slightly deeper than their background and no shadow. Only floating overlays carry shadows.
 - Single-line controls are pill-shaped (`rounded-full`) at `40px` height.
 - There is one accent color, periwinkle by default. Add `glaze-accent-<hue>` to `<html>` to switch it to your brand.
-- Colors use token classes (`bg-glaze-*` / `text-glaze-*`) instead of hard-coded values, so [dark mode](/en/docs/foundations#dark-mode) works automatically.
+- Colors use token classes (`bg-glaze-*` / `text-glaze-*`) instead of hard-coded values, so [dark mode](/en/docs/foundations/dark-mode) works automatically.
 - Built on Base UI: customize triggers with `render`, never Radix's `asChild`.
 - Composition API matches shadcn: place `DrawerTrigger`, `DrawerContent`, and `DrawerHeader` inside `<Drawer>`, and customize styles via `className` on each part.
 - Small UI icons use `@phosphor-icons/react`; card hero icons and feature entries use [`<FeatureIcon />`](/en/docs/icons).
@@ -28,4 +28,4 @@ order: 1
 
 ## Next Steps
 
-[Installation](/en/docs/installation) · [Foundations](/en/docs/foundations) · [Using Glaze with AI](/en/docs/ai-agent)
+[Installation](/en/docs/installation) · [Foundations](/en/docs/foundations/colors) · [Using Glaze with AI](/en/docs/ai-agent)

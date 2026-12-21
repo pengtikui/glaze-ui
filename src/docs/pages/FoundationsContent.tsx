@@ -16,6 +16,7 @@ import {
 import {
   Button,
   Grid,
+  Input,
   Popover,
   PopoverContent,
   PopoverDescription,
@@ -25,6 +26,7 @@ import {
   SegmentedControl,
   StatusPill,
   Switch,
+  ThemeToggle,
   Tile,
   useToast,
 } from '@/components/ui'
@@ -53,6 +55,15 @@ import { useTheme } from '@/lib/theme'
 import type { Locale } from '@/docs/i18n'
 import { useLocale } from '@/docs/router'
 
+export type FoundationsSection =
+  | 'colors'
+  | 'dark-mode'
+  | 'typography'
+  | 'radii'
+  | 'spacing'
+  | 'grid'
+  | 'motion'
+
 const TILE_PREVIEW_ORDER: TileTone[] = [
   'white',
   'accent',
@@ -76,8 +87,6 @@ const SHADE_KEYS = [50, 100, 300, 500, 700, 900] as const
 const GRID_SPEC_VALUES = ['1200', '4', '288', '200', '16', '24']
 
 const FOUNDATIONS_COPY_ZH = {
-  title: '设计规范',
-  subtitle: '颜色 · 字体 · 圆角 · 间距 · 栅格 · 动效',
   copied: (hex: string) => `已复制 ${hex}`,
   palette: '色板',
   shadeUses: ['50 · 浅底', '100 · 卡片底', '300 · 描边', '500 · 图表', '700 · 标签', '900 · 标题'],
@@ -94,13 +103,50 @@ const FOUNDATIONS_COPY_ZH = {
   categoricalColor: (i: number) => `分类色 ${i}`,
   sequential: '连续',
   diverging: '发散',
+  darkCurrentMode: '当前主题',
+  darkLightPanel: '浅色 · .light',
+  darkDarkPanel: '暗色 · .dark',
+  darkCardTitle: '接口响应',
+  darkCardMeta: 'P95 · 42 ms',
+  darkPrimaryAction: '保存',
+  darkAccentAction: '已启用',
+  darkAccentTitle: '强调色卡',
+  darkGlassNote: '半透明白层 · glaze-glass-60',
+  darkDeepTitle: '深色卡 · glaze-on-dark',
+  darkDeepMeta: '浅色与暗色下保持白字',
   typography: '字体',
   specimen: '中英混排 Specimen · 1,284.90',
   specimenCode: 'const latency = 42 // 平均响应 ms',
   radii: '圆角',
+  controlShapes: '控件形状',
+  controlPill: '单行控件 · rounded-full',
+  controlSearchPlaceholder: '搜索项目',
+  controlSave: '保存',
+  controlTabs: ['日', '周', '月'],
+  elevation: '卡片边框与浮层阴影',
+  cardNoShadow: '卡片 · 细边框无阴影',
+  cardNoShadowCode: '<Tile> · rounded-tile',
+  shadowSubtle: 'shadow-glaze-subtle',
+  shadowSubtleUse: '小控件、浮起胶囊',
+  shadowKnob: 'shadow-glaze-knob',
+  shadowKnobUse: '开关与滑块圆点',
+  shadowOverlay: 'shadow-glaze-overlay',
+  shadowOverlayUse: '菜单、下拉、气泡',
+  shadowModal: 'shadow-glaze-modal',
+  shadowModalUse: '对话框、抽屉',
   iconColors: '图标配色 · 100 底 + 700 图标',
   spacing: '间距',
   spacingSubtitle: '4 的倍数',
+  spacingAnatomy: '常见间距组合',
+  spacingCardPad: '卡片内边距 p-6 (24)',
+  spacingHeaderGap: '标题与内容 gap-4 (16)',
+  spacingRowGap: '列表行距 gap-3 (12)',
+  spacingActionGap: '按钮之间 gap-2 (8)',
+  spacingSampleTitle: '本月账单',
+  spacingSampleRow1: '计算资源',
+  spacingSampleRow2: '对象存储',
+  spacingCancel: '导出',
+  spacingConfirm: '支付',
   cardSizes: '卡片尺寸',
   previewColumnsAria: '预览列数',
   desktop: '桌面',
@@ -146,8 +192,6 @@ type FoundationsCopy = typeof FOUNDATIONS_COPY_ZH
 const FOUNDATIONS_COPY: Record<Locale, FoundationsCopy> = {
   'zh-CN': FOUNDATIONS_COPY_ZH,
   en: {
-    title: 'Foundations',
-    subtitle: 'Color · Typography · Radii · Spacing · Grid · Motion',
     copied: (hex) => `Copied ${hex}`,
     palette: 'Palette',
     shadeUses: ['50 · Tint', '100 · Card', '300 · Border', '500 · Chart', '700 · Label', '900 · Heading'],
@@ -164,13 +208,50 @@ const FOUNDATIONS_COPY: Record<Locale, FoundationsCopy> = {
     categoricalColor: (i) => `Categorical ${i}`,
     sequential: 'Sequential',
     diverging: 'Diverging',
+    darkCurrentMode: 'Active theme',
+    darkLightPanel: 'Light · .light',
+    darkDarkPanel: 'Dark · .dark',
+    darkCardTitle: 'API latency',
+    darkCardMeta: 'P95 · 42 ms',
+    darkPrimaryAction: 'Save',
+    darkAccentAction: 'Active',
+    darkAccentTitle: 'Accent card',
+    darkGlassNote: 'Translucent layer · glaze-glass-60',
+    darkDeepTitle: 'Dark card · glaze-on-dark',
+    darkDeepMeta: 'White text in both light and dark',
     typography: 'Typography',
     specimen: 'Mixed script 中英 · 1,284.90',
     specimenCode: 'const latency = 42 // avg response ms',
     radii: 'Radii',
+    controlShapes: 'Control shapes',
+    controlPill: 'Single-line controls · rounded-full',
+    controlSearchPlaceholder: 'Search projects',
+    controlSave: 'Save',
+    controlTabs: ['Day', 'Week', 'Month'],
+    elevation: 'Card borders & overlay shadows',
+    cardNoShadow: 'Card · hairline border, no shadow',
+    cardNoShadowCode: '<Tile> · rounded-tile',
+    shadowSubtle: 'shadow-glaze-subtle',
+    shadowSubtleUse: 'Small controls, raised pills',
+    shadowKnob: 'shadow-glaze-knob',
+    shadowKnobUse: 'Switch & slider thumbs',
+    shadowOverlay: 'shadow-glaze-overlay',
+    shadowOverlayUse: 'Menus, selects, popovers',
+    shadowModal: 'shadow-glaze-modal',
+    shadowModalUse: 'Dialogs, drawers',
     iconColors: 'Icon colors · 100 fill + 700 icon',
     spacing: 'Spacing',
     spacingSubtitle: 'Multiples of 4',
+    spacingAnatomy: 'Common spacing pairs',
+    spacingCardPad: 'Card padding p-6 (24)',
+    spacingHeaderGap: 'Header to body gap-4 (16)',
+    spacingRowGap: 'List rows gap-3 (12)',
+    spacingActionGap: 'Buttons gap-2 (8)',
+    spacingSampleTitle: 'Monthly bill',
+    spacingSampleRow1: 'Compute',
+    spacingSampleRow2: 'Storage',
+    spacingCancel: 'Export',
+    spacingConfirm: 'Pay',
     cardSizes: 'Card sizes',
     previewColumnsAria: 'Preview columns',
     desktop: 'Desktop',
@@ -343,104 +424,31 @@ function SectionHeader({
   )
 }
 
-const FoundationsTypographySection = React.memo(function FoundationsTypographySection() {
-  const { isEn, copy } = useFoundationsLocale()
-  return (
-    <section className="flex flex-col gap-5">
-      <SectionHeader
-        title={copy.typography}
-        subtitle="IBM Plex Sans · Noto Sans SC · IBM Plex Mono"
-      />
-
-      <Tile tone="white" className="gap-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <span className="font-glaze-display text-3xl leading-snug font-semibold tracking-tight text-glaze-n900">
-            {copy.specimen}
-          </span>
-          <span className="font-glaze-mono text-sm font-medium text-glaze-n600">
-            {copy.specimenCode}
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-2.5 border-t border-glaze-n50 pt-4 sm:grid-cols-3">
-          {FONT_STACK_ROLES.map((item) => (
-            <div key={item.token} className="flex flex-col gap-1 rounded-item bg-glaze-n25 px-3.5 py-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-glaze-n900">{isEn ? TOKENS_EN.fontRoles[item.token]?.role ?? item.role : item.role}</span>
-                <span className="font-glaze-mono text-2xs text-glaze-n500">{item.token}</span>
-              </div>
-              <span className="text-xs leading-relaxed text-glaze-n700">{item.family}</span>
-              <span className="text-2xs text-glaze-n600">{isEn ? TOKENS_EN.fontRoles[item.token]?.weights ?? item.weights : item.weights}</span>
-            </div>
-          ))}
-        </div>
-      </Tile>
-
-      <div className="flex flex-col">
-        {TYPOGRAPHY_SCALE.map((t) => {
-          const isDisplay = t.family === 'var(--font-display)'
-          const en = isEn ? TOKENS_EN.typeScale[t.name] : undefined
-          return (
-            <div
-              key={t.name}
-              className="grid grid-cols-1 md:grid-cols-[120px_1fr_240px] gap-3 md:gap-6 items-center py-3.5 border-b border-glaze-n50"
-            >
-              <span className="text-sm font-medium text-glaze-n700">
-                {en?.name ?? t.name}
-              </span>
-              <span
-                className={isDisplay ? 'font-glaze-display' : undefined}
-                style={{
-                  fontFamily: t.family,
-                  fontSize: t.size,
-                  lineHeight: t.lh,
-                  fontWeight: t.weight,
-                  letterSpacing: t.ls,
-                  color: t.color,
-                }}
-              >
-                {en?.sample ?? t.sample}
-              </span>
-              <span className="text-xs text-glaze-n600">{en?.spec ?? t.spec}</span>
-            </div>
-          )
-        })}
-      </div>
-    </section>
-  )
-})
-
-export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean } = {}) {
+function useCopyHex() {
   const toast = useToast()
-  const { isEn, copy } = useFoundationsLocale()
-  const [gridCols, setGridCols] = React.useState<'4' | '2' | '1'>('4')
-  const [motionSwitch, setMotionSwitch] = React.useState(true)
+  const { copy } = useFoundationsLocale()
 
+  return React.useCallback(
+    (value: string, name: string) => {
+      const token = /^var\((--[\w-]+)\)$/.exec(value)?.[1]
+      const hex = token
+        ? getComputedStyle(document.documentElement).getPropertyValue(token).trim() || value
+        : value
+      navigator.clipboard?.writeText(hex).catch(() => {})
+      toast({ title: copy.copied(hex), description: name, status: 'normal' })
+    },
+    [copy, toast],
+  )
+}
+
+export function FoundationsColorsSection() {
+  const { isEn, copy } = useFoundationsLocale()
   const { resolvedTheme } = useTheme()
   const isDarkTheme = resolvedTheme === 'dark'
-
-  const copyHex = (value: string, name: string) => {
-    // Tokens are CSS variables: resolve to the literal hex of the active theme.
-    const token = /^var\((--[\w-]+)\)$/.exec(value)?.[1]
-    const hex = token
-      ? getComputedStyle(document.documentElement).getPropertyValue(token).trim() || value
-      : value
-    navigator.clipboard?.writeText(hex).catch(() => {})
-    toast({ title: copy.copied(hex), description: name, status: 'normal' })
-  }
+  const copyHex = useCopyHex()
 
   return (
-    <div className="flex flex-col gap-16">
-      {/* Header */}
-      {!hideHeader && (
-        <header className="flex flex-col gap-1.5">
-          <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
-            {copy.title}
-          </h1>
-          <span className="text-sm text-glaze-n600">{copy.subtitle}</span>
-        </header>
-      )}
-
+    <div className="flex flex-col gap-12">
       {/* Color Palette 9 × 6 */}
       <section className="flex flex-col gap-6">
         <SectionHeader title={copy.palette} />
@@ -691,272 +699,531 @@ export function FoundationsPage({ hideHeader = false }: { hideHeader?: boolean }
           </div>
         </div>
       </section>
+    </div>
+  )
+}
 
-      {/* Typography Scale */}
-      <FoundationsTypographySection />
+function DarkModePreviewCard({
+  mode,
+  label,
+}: {
+  mode: 'light' | 'dark'
+  label: string
+}) {
+  const { copy } = useFoundationsLocale()
 
-      {/* Radii & Spacing */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        <div className="flex flex-col gap-5">
-          <SectionHeader title={copy.radii} />
-          <div className="flex flex-wrap gap-4 items-end">
-            {RADII_TOKENS.map((r) => (
-              <div key={r.label} className="flex flex-col gap-2">
-                <span
-                  style={{
-                    width: r.size,
-                    height: 'height' in r ? r.height : r.size,
-                    borderRadius: r.px,
-                    backgroundColor: r.bg,
-                  }}
-                />
-                <span className="text-xs text-glaze-n700">
-                  <span className="font-medium text-glaze-n900">
-                    {'displayLabel' in r ? (isEn ? 'Pill' : r.displayLabel) : r.px}
-                  </span>{' '}
-                  {isEn ? TOKENS_EN.radii[r.px] ?? r.label : r.label}
-                </span>
-              </div>
-            ))}
-          </div>
+  return (
+    <div
+      className={cn(
+        mode,
+        'flex flex-col gap-3 rounded-tile border border-glaze-n100 bg-glaze-canvas p-5 text-glaze-n900',
+      )}
+    >
+      <span className="font-glaze-mono text-xs font-medium text-glaze-n600">{label}</span>
 
-          <div className="mt-4 flex flex-col gap-3">
-            <span className="text-sm font-semibold">{copy.iconColors}</span>
-            <div className="flex flex-wrap gap-2.5">
-              {PALETTE_ROWS.map((h, i) => {
-                const Icon = ICON_SAMPLES[i]
-                return (
-                  <span
-                    key={h.id}
-                    className="w-9 h-9 rounded-icon flex items-center justify-center"
-                    style={{ backgroundColor: h[100], color: h[700] }}
-                  >
-                    <Icon size={18} />
-                  </span>
-                )
-              })}
-            </div>
-          </div>
+      {/* White card surface */}
+      <div className="flex flex-col gap-3 rounded-tile border border-glaze-n50 bg-glaze-n0 p-4">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-sm font-semibold text-glaze-n900">{copy.darkCardTitle}</span>
+          <span className="text-xs text-glaze-n600">{copy.darkCardMeta}</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex h-8 items-center rounded-full bg-glaze-inverse px-3.5 text-xs font-medium text-glaze-on-inverse">
+            {copy.darkPrimaryAction}
+          </span>
+          <span className="inline-flex h-8 items-center rounded-full bg-glaze-accent-500 px-3.5 text-xs font-medium text-glaze-on-accent">
+            {copy.darkAccentAction}
+          </span>
+          <span className="inline-flex h-8 items-center rounded-full bg-glaze-n50 px-3 text-xs font-medium text-glaze-n700">
+            bg-glaze-n50
+          </span>
+        </div>
+      </div>
+
+      {/* Accent card + glass layer */}
+      <div className="flex flex-col gap-2.5 rounded-tile bg-glaze-accent-100 p-4 text-glaze-accent-900">
+        <span className="text-sm font-semibold">{copy.darkAccentTitle}</span>
+        <div className="rounded-inner px-3 py-2 text-xs text-glaze-accent-700 glaze-glass-60">
+          {copy.darkGlassNote}
+        </div>
+      </div>
+
+      {/* Always-dark surface */}
+      <div className="glaze-on-dark flex items-center justify-between gap-2 rounded-tile bg-glaze-ink px-4 py-3 text-glaze-n0">
+        <span className="text-xs font-medium">{copy.darkDeepTitle}</span>
+        <span className="text-xs text-glaze-n0/70">{copy.darkDeepMeta}</span>
+      </div>
+    </div>
+  )
+}
+
+export function FoundationsDarkModeSection() {
+  const { copy } = useFoundationsLocale()
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 px-5 py-4 border border-glaze-n50">
+        <span className="text-sm font-medium text-glaze-n700">{copy.darkCurrentMode}</span>
+        <ThemeToggle variant="segmented" showLabels />
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <DarkModePreviewCard mode="light" label={copy.darkLightPanel} />
+        <DarkModePreviewCard mode="dark" label={copy.darkDarkPanel} />
+      </div>
+    </div>
+  )
+}
+
+export const FoundationsTypographySection = React.memo(function FoundationsTypographySection() {
+  const { isEn, copy } = useFoundationsLocale()
+  return (
+    <section className="flex flex-col gap-5">
+      <Tile tone="white" className="gap-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <span className="font-glaze-display text-3xl leading-snug font-semibold tracking-tight text-glaze-n900">
+            {copy.specimen}
+          </span>
+          <span className="font-glaze-mono text-sm font-medium text-glaze-n600">
+            {copy.specimenCode}
+          </span>
         </div>
 
-        <div className="flex flex-col gap-5">
-          <SectionHeader title={copy.spacing} subtitle={copy.spacingSubtitle} />
-          <div className="flex flex-col gap-2.5">
-            {SPACING_TOKENS.map((p) => (
-              <div
-                key={p.v}
-                className="flex items-center gap-3.5 text-sm"
-              >
-                <span className="w-7 font-medium text-right text-glaze-n900">{p.v}</span>
-                <span
-                  className="h-3 rounded-full bg-glaze-accent-500"
-                  style={{ width: `${p.v * 4.5}px` }}
-                />
-                <span className="text-glaze-n600">{isEn ? TOKENS_EN.spacing[p.v] ?? p.use : p.use}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Grid System Interactive Section */}
-      <section className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-glaze-n150">
-          <h2 className="m-0 font-glaze-display text-2xl font-semibold text-glaze-n900">
-            {copy.cardSizes}
-          </h2>
-          <SegmentedControl
-            value={gridCols}
-            onValueChange={setGridCols}
-            aria-label={copy.previewColumnsAria}
-            className="bg-glaze-n100"
-            options={[
-              { value: '4', label: copy.desktop },
-              { value: '2', label: copy.tablet },
-              { value: '1', label: copy.mobile },
-            ]}
-          />
-        </div>
-
-        {/* Spec Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-y border-glaze-n150">
-          {copy.gridSpecs.map((s, i) => (
-            <div key={s.k} className="py-5 pr-5 flex flex-col gap-1">
-              <span className="text-sm text-glaze-n600">{s.k}</span>
-              <span className="font-glaze-display text-3xl leading-8.5 font-bold">
-                {GRID_SPEC_VALUES[i]}
-              </span>
-              <span className="text-xs text-glaze-n600">{s.n}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Live Responsive Preview */}
-        <motion.div
-          layout
-          transition={{ duration: DURATION.base, ease: EASE_STANDARD }}
-          className="mx-auto w-full"
-          style={{
-            maxWidth:
-              gridCols === '1' ? '390px' : gridCols === '2' ? '680px' : '100%',
-          }}
-        >
-          <Grid className={gridCols === '2' ? 'glaze-grid-cols-2' : gridCols === '1' ? 'glaze-grid-cols-1' : undefined}>
-            <Tile size="l" tone="accent">
-              <span className="font-glaze-display text-6xl leading-14 font-bold">
-                L
-              </span>
-              <span className="flex flex-col gap-1">
-                <span className="text-lg font-semibold">{copy.sizeLarge}</span>
-                <span className="text-sm text-glaze-accent-700">
-                  {copy.sizeLargeUse}
-                </span>
-              </span>
-            </Tile>
-            <Tile size="t" tone="white">
-              <span className="font-glaze-display text-5xl leading-12 font-bold">
-                T
-              </span>
-              <span className="flex flex-col gap-1">
-                <span className="text-base font-semibold">{copy.sizeTall}</span>
-                <span className="text-sm text-glaze-n600">
-                  {copy.sizeTallUse}
-                </span>
-              </span>
-            </Tile>
-            <Tile size="s" tone="ink">
-              <span className="font-glaze-display text-4xl font-bold">
-                S
-              </span>
-              <span className="flex flex-col gap-1">
-                <span className="text-base font-semibold">{copy.sizeSmall}</span>
-                <span className="text-sm" style={{ color: TILE_THEMES.ink.soft }}>
-                  {copy.sizeSmallUse}
-                </span>
-              </span>
-            </Tile>
-            <Tile size="s" tone="white">
-              <span className="font-glaze-display text-4xl font-bold">
-                S
-              </span>
-              <span className="flex flex-col gap-1">
-                <span className="text-base font-semibold">{copy.sizeSmall}</span>
-                <span className="text-sm text-glaze-n600">288 × 200</span>
-              </span>
-            </Tile>
-            <Tile size="w" tone="white">
-              <span className="font-glaze-display text-5xl leading-12 font-bold">
-                W
-              </span>
-              <span className="flex flex-col gap-1">
-                <span className="text-base font-semibold">{copy.sizeWide}</span>
-                <span className="text-sm text-glaze-n600">
-                  {copy.sizeWideUse}
-                </span>
-              </span>
-            </Tile>
-            <Tile size="w" tone="white">
-              <span className="font-glaze-display text-5xl leading-12 font-bold">
-                W
-              </span>
-              <span className="flex flex-col gap-1">
-                <span className="text-base font-semibold">{copy.sizeWide}</span>
-                <span className="text-sm text-glaze-n600">592 × 200</span>
-              </span>
-            </Tile>
-            <Tile
-              size="f"
-              tone="white"
-              className="flex-row flex-wrap items-center justify-between gap-4 min-h-30"
-            >
-              <span className="flex items-baseline gap-5">
-                <span className="font-glaze-display text-5xl leading-12 font-bold">
-                  F
-                </span>
-                <span className="flex flex-col gap-1">
-                  <span className="text-base font-semibold">{copy.sizeFull}</span>
-                  <span className="text-sm text-glaze-n600">
-                    {copy.sizeFullUse}
-                  </span>
-                </span>
-              </span>
-            </Tile>
-          </Grid>
-        </motion.div>
-      </section>
-
-      {/* Motion System Section */}
-      <section className="flex flex-col gap-6">
-        <SectionHeader title={copy.motion} />
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {MOTION_TOKENS.map((m) => (
-            <div
-              key={m.token}
-              className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-6"
-            >
+        <div className="grid grid-cols-1 gap-2.5 border-t border-glaze-n50 pt-4 sm:grid-cols-3">
+          {FONT_STACK_ROLES.map((item) => (
+            <div key={item.token} className="flex flex-col gap-1 rounded-item bg-glaze-n25 px-3.5 py-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-glaze-display text-base font-semibold text-glaze-n900">
-                  {isEn ? TOKENS_EN.motion[m.token]?.name ?? m.name : m.name}
-                </span>
-                <span className="font-glaze-mono text-xs font-medium text-glaze-accent-700">
-                  {m.token}
-                </span>
+                <span className="text-xs font-medium text-glaze-n900">{isEn ? TOKENS_EN.fontRoles[item.token]?.role ?? item.role : item.role}</span>
+                <span className="font-glaze-mono text-2xs text-glaze-n500">{item.token}</span>
               </div>
-              <span className="font-glaze-mono text-xs text-glaze-n600">
-                {m.spec}
-              </span>
-              <p className="m-0 text-sm leading-relaxed text-glaze-n700">
-                {isEn ? TOKENS_EN.motion[m.token]?.use ?? m.use : m.use}
-              </p>
+              <span className="text-xs leading-relaxed text-glaze-n700">{item.family}</span>
+              <span className="text-2xs text-glaze-n600">{isEn ? TOKENS_EN.fontRoles[item.token]?.weights ?? item.weights : item.weights}</span>
             </div>
           ))}
         </div>
+      </Tile>
 
-        {/* Interactive Motion Playground */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
-            <span className="text-xs font-medium text-glaze-n600">{copy.press}</span>
-            <div className="flex flex-wrap gap-2">
-              <Button variant="primary">{copy.pressHold}</Button>
-              <Button variant="soft">
-                {copy.pressAgain}
-              </Button>
-            </div>
-          </div>
-
-          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
-            <span className="text-xs font-medium text-glaze-n600">{copy.switchLabel}</span>
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-medium">{motionSwitch ? copy.switchOn : copy.switchOff}</span>
-              <Switch hue="accent" checked={motionSwitch} onCheckedChange={setMotionSwitch} />
-            </div>
-          </div>
-
-          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
-            <span className="text-xs font-medium text-glaze-n600">{copy.overlayLabel}</span>
-            <Popover>
-              <PopoverTrigger render={<Button variant="secondary">{copy.openOverlay}</Button>} />
-              <PopoverContent>
-                <PopoverHeader>
-                  <PopoverTitle>{copy.overlayTitle}</PopoverTitle>
-                  <PopoverDescription>{copy.overlayDescription}</PopoverDescription>
-                </PopoverHeader>
-              </PopoverContent>
-            </Popover>
-          </div>
-
-          <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
-            <span className="text-xs font-medium text-glaze-n600">{copy.toastLabel}</span>
-            <Button
-              variant="soft"
-              onClick={() => toast({ title: copy.toastTitle, description: copy.toastDescription, status: 'info' })}
+      <div className="flex flex-col">
+        {TYPOGRAPHY_SCALE.map((t) => {
+          const isDisplay = t.family === 'var(--font-display)'
+          const en = isEn ? TOKENS_EN.typeScale[t.name] : undefined
+          return (
+            <div
+              key={t.name}
+              className="grid grid-cols-1 md:grid-cols-[120px_1fr_240px] gap-3 md:gap-6 items-center py-3.5 border-b border-glaze-n50"
             >
-              {copy.showToast}
-            </Button>
+              <span className="text-sm font-medium text-glaze-n700">
+                {en?.name ?? t.name}
+              </span>
+              <span
+                className={isDisplay ? 'font-glaze-display' : undefined}
+                style={{
+                  fontFamily: t.family,
+                  fontSize: t.size,
+                  lineHeight: t.lh,
+                  fontWeight: t.weight,
+                  letterSpacing: t.ls,
+                  color: t.color,
+                }}
+              >
+                {en?.sample ?? t.sample}
+              </span>
+              <span className="text-xs text-glaze-n600">{en?.spec ?? t.spec}</span>
+            </div>
+          )
+        })}
+      </div>
+    </section>
+  )
+})
+
+export function FoundationsRadiiSection() {
+  const { isEn, copy } = useFoundationsLocale()
+  const [period, setPeriod] = React.useState<'0' | '1' | '2'>('1')
+
+  const shadows = [
+    { token: copy.shadowSubtle, use: copy.shadowSubtleUse, cls: 'shadow-glaze-subtle rounded-full' },
+    { token: copy.shadowKnob, use: copy.shadowKnobUse, cls: 'shadow-glaze-knob rounded-full' },
+    { token: copy.shadowOverlay, use: copy.shadowOverlayUse, cls: 'shadow-glaze-overlay rounded-overlay border border-glaze-n100' },
+    { token: copy.shadowModal, use: copy.shadowModalUse, cls: 'shadow-glaze-modal rounded-tile border border-glaze-n100' },
+  ]
+
+  return (
+    <div className="flex flex-col gap-10">
+      <section className="flex flex-col gap-5">
+        <SectionHeader title={copy.radii} />
+        <div className="flex flex-wrap gap-5 items-end">
+          {RADII_TOKENS.map((r) => (
+            <div key={r.label} className="flex flex-col gap-2">
+              <span
+                style={{
+                  width: r.size,
+                  height: 'height' in r ? r.height : r.size,
+                  borderRadius: r.px,
+                  backgroundColor: r.bg,
+                }}
+              />
+              <span className="text-xs text-glaze-n700">
+                <span className="font-medium text-glaze-n900">
+                  {'displayLabel' in r ? (isEn ? 'Pill' : r.displayLabel) : r.px}
+                </span>{' '}
+                {isEn ? TOKENS_EN.radii[r.px] ?? r.label : r.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <SectionHeader title={copy.controlShapes} subtitle={copy.controlPill} />
+        <div className="flex flex-wrap items-center gap-3 rounded-tile border border-glaze-n50 bg-glaze-n0 p-5">
+          <Input placeholder={copy.controlSearchPlaceholder} className="w-52" />
+          <SegmentedControl
+            value={period}
+            onValueChange={setPeriod}
+            options={copy.controlTabs.map((label, idx) => ({ value: String(idx) as '0' | '1' | '2', label }))}
+          />
+          <Button variant="primary">{copy.controlSave}</Button>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <SectionHeader title={copy.elevation} />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="flex flex-col justify-between gap-3 rounded-tile border border-glaze-n50 bg-glaze-n0 p-5">
+            <span className="text-sm font-medium text-glaze-n900">{copy.cardNoShadow}</span>
+            <span className="font-glaze-mono text-xs text-glaze-n600">{copy.cardNoShadowCode}</span>
+          </div>
+          {shadows.map((item) => (
+            <div
+              key={item.token}
+              className={cn('flex flex-col justify-between gap-3 bg-glaze-n0 p-5', item.cls)}
+            >
+              <span className="font-glaze-mono text-xs font-medium text-glaze-n900">{item.token}</span>
+              <span className="text-xs text-glaze-n600">{item.use}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <SectionHeader title={copy.iconColors} />
+        <div className="flex flex-wrap gap-2.5">
+          {PALETTE_ROWS.map((h, i) => {
+            const Icon = ICON_SAMPLES[i]
+            return (
+              <span
+                key={h.id}
+                className="w-9 h-9 rounded-icon flex items-center justify-center"
+                style={{ backgroundColor: h[100], color: h[700] }}
+              >
+                <Icon size={18} />
+              </span>
+            )
+          })}
+        </div>
+      </section>
+    </div>
+  )
+}
+
+export function FoundationsSpacingSection() {
+  const { isEn, copy } = useFoundationsLocale()
+
+  return (
+    <div className="flex flex-col gap-10">
+      <section className="flex flex-col gap-5">
+        <SectionHeader title={copy.spacing} subtitle={copy.spacingSubtitle} />
+        <div className="flex flex-col gap-2.5">
+          {SPACING_TOKENS.map((p) => (
+            <div
+              key={p.v}
+              className="flex items-center gap-3.5 text-sm"
+            >
+              <span className="w-7 font-medium text-right text-glaze-n900">{p.v}</span>
+              <span
+                className="h-3 rounded-full bg-glaze-accent-500"
+                style={{ width: `${p.v * 4.5}px` }}
+              />
+              <span className="text-glaze-n600">{isEn ? TOKENS_EN.spacing[p.v] ?? p.use : p.use}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <SectionHeader title={copy.spacingAnatomy} />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Tile tone="white" className="gap-4 justify-start">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-glaze-display text-xl font-semibold text-glaze-n900">
+                {copy.spacingSampleTitle}
+              </span>
+              <span className="text-xs text-glaze-n600">{isEn ? '$4,820' : '¥ 4,820'}</span>
+            </div>
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between rounded-control bg-glaze-n25 px-3.5 py-2.5 text-sm">
+                <span className="text-glaze-n700">{copy.spacingSampleRow1}</span>
+                <span className="font-medium text-glaze-n900">{isEn ? '$3,640' : '¥ 3,640'}</span>
+              </div>
+              <div className="flex items-center justify-between rounded-control bg-glaze-n25 px-3.5 py-2.5 text-sm">
+                <span className="text-glaze-n700">{copy.spacingSampleRow2}</span>
+                <span className="font-medium text-glaze-n900">{isEn ? '$1,180' : '¥ 1,180'}</span>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2">
+              <Button variant="secondary" size="sm">{copy.spacingCancel}</Button>
+              <Button variant="primary" size="sm">{copy.spacingConfirm}</Button>
+            </div>
+          </Tile>
+
+          <div className="flex flex-col justify-center gap-3 rounded-tile border border-glaze-n50 bg-glaze-n0 p-6 text-sm text-glaze-n700">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-glaze-accent-500" />
+              <span>{copy.spacingCardPad}</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-glaze-accent-300" />
+              <span>{copy.spacingHeaderGap}</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-glaze-n400" />
+              <span>{copy.spacingRowGap}</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-glaze-n300" />
+              <span>{copy.spacingActionGap}</span>
+            </div>
           </div>
         </div>
       </section>
     </div>
   )
+}
+
+export function FoundationsGridSection() {
+  const { copy } = useFoundationsLocale()
+  const [gridCols, setGridCols] = React.useState<'4' | '2' | '1'>('4')
+
+  return (
+    <section className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-glaze-n150">
+        <h2 className="m-0 font-glaze-display text-2xl font-semibold text-glaze-n900">
+          {copy.cardSizes}
+        </h2>
+        <SegmentedControl
+          value={gridCols}
+          onValueChange={setGridCols}
+          aria-label={copy.previewColumnsAria}
+          className="bg-glaze-n100"
+          options={[
+            { value: '4', label: copy.desktop },
+            { value: '2', label: copy.tablet },
+            { value: '1', label: copy.mobile },
+          ]}
+        />
+      </div>
+
+      {/* Spec Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-y border-glaze-n150">
+        {copy.gridSpecs.map((s, i) => (
+          <div key={s.k} className="py-5 pr-5 flex flex-col gap-1">
+            <span className="text-sm text-glaze-n600">{s.k}</span>
+            <span className="font-glaze-display text-3xl leading-8.5 font-bold">
+              {GRID_SPEC_VALUES[i]}
+            </span>
+            <span className="text-xs text-glaze-n600">{s.n}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Live Responsive Preview */}
+      <motion.div
+        layout
+        transition={{ duration: DURATION.base, ease: EASE_STANDARD }}
+        className="mx-auto w-full"
+        style={{
+          maxWidth:
+            gridCols === '1' ? '390px' : gridCols === '2' ? '680px' : '100%',
+        }}
+      >
+        <Grid className={gridCols === '2' ? 'glaze-grid-cols-2' : gridCols === '1' ? 'glaze-grid-cols-1' : undefined}>
+          <Tile size="l" tone="accent">
+            <span className="font-glaze-display text-6xl leading-14 font-bold">
+              L
+            </span>
+            <span className="flex flex-col gap-1">
+              <span className="text-lg font-semibold">{copy.sizeLarge}</span>
+              <span className="text-sm text-glaze-accent-700">
+                {copy.sizeLargeUse}
+              </span>
+            </span>
+          </Tile>
+          <Tile size="t" tone="white">
+            <span className="font-glaze-display text-5xl leading-12 font-bold">
+              T
+            </span>
+            <span className="flex flex-col gap-1">
+              <span className="text-base font-semibold">{copy.sizeTall}</span>
+              <span className="text-sm text-glaze-n600">
+                {copy.sizeTallUse}
+              </span>
+            </span>
+          </Tile>
+          <Tile size="s" tone="ink">
+            <span className="font-glaze-display text-4xl font-bold">
+              S
+            </span>
+            <span className="flex flex-col gap-1">
+              <span className="text-base font-semibold">{copy.sizeSmall}</span>
+              <span className="text-sm" style={{ color: TILE_THEMES.ink.soft }}>
+                {copy.sizeSmallUse}
+              </span>
+            </span>
+          </Tile>
+          <Tile size="s" tone="white">
+            <span className="font-glaze-display text-4xl font-bold">
+              S
+            </span>
+            <span className="flex flex-col gap-1">
+              <span className="text-base font-semibold">{copy.sizeSmall}</span>
+              <span className="text-sm text-glaze-n600">288 × 200</span>
+            </span>
+          </Tile>
+          <Tile size="w" tone="white">
+            <span className="font-glaze-display text-5xl leading-12 font-bold">
+              W
+            </span>
+            <span className="flex flex-col gap-1">
+              <span className="text-base font-semibold">{copy.sizeWide}</span>
+              <span className="text-sm text-glaze-n600">
+                {copy.sizeWideUse}
+              </span>
+            </span>
+          </Tile>
+          <Tile size="w" tone="white">
+            <span className="font-glaze-display text-5xl leading-12 font-bold">
+              W
+            </span>
+            <span className="flex flex-col gap-1">
+              <span className="text-base font-semibold">{copy.sizeWide}</span>
+              <span className="text-sm text-glaze-n600">592 × 200</span>
+            </span>
+          </Tile>
+          <Tile
+            size="f"
+            tone="white"
+            className="flex-row flex-wrap items-center justify-between gap-4 min-h-30"
+          >
+            <span className="flex items-baseline gap-5">
+              <span className="font-glaze-display text-5xl leading-12 font-bold">
+                F
+              </span>
+              <span className="flex flex-col gap-1">
+                <span className="text-base font-semibold">{copy.sizeFull}</span>
+                <span className="text-sm text-glaze-n600">
+                  {copy.sizeFullUse}
+                </span>
+              </span>
+            </span>
+          </Tile>
+        </Grid>
+      </motion.div>
+    </section>
+  )
+}
+
+export function FoundationsMotionSection() {
+  const toast = useToast()
+  const { isEn, copy } = useFoundationsLocale()
+  const [motionSwitch, setMotionSwitch] = React.useState(true)
+
+  return (
+    <section className="flex flex-col gap-6">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {MOTION_TOKENS.map((m) => (
+          <div
+            key={m.token}
+            className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-6"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-glaze-display text-base font-semibold text-glaze-n900">
+                {isEn ? TOKENS_EN.motion[m.token]?.name ?? m.name : m.name}
+              </span>
+              <span className="font-glaze-mono text-xs font-medium text-glaze-accent-700">
+                {m.token}
+              </span>
+            </div>
+            <span className="font-glaze-mono text-xs text-glaze-n600">
+              {m.spec}
+            </span>
+            <p className="m-0 text-sm leading-relaxed text-glaze-n700">
+              {isEn ? TOKENS_EN.motion[m.token]?.use ?? m.use : m.use}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* Interactive Motion Playground */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
+          <span className="text-xs font-medium text-glaze-n600">{copy.press}</span>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="primary">{copy.pressHold}</Button>
+            <Button variant="soft">{copy.pressAgain}</Button>
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
+          <span className="text-xs font-medium text-glaze-n600">{copy.switchLabel}</span>
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-medium">{motionSwitch ? copy.switchOn : copy.switchOff}</span>
+            <Switch hue="accent" checked={motionSwitch} onCheckedChange={setMotionSwitch} />
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
+          <span className="text-xs font-medium text-glaze-n600">{copy.overlayLabel}</span>
+          <Popover>
+            <PopoverTrigger render={<Button variant="secondary">{copy.openOverlay}</Button>} />
+            <PopoverContent>
+              <PopoverHeader>
+                <PopoverTitle>{copy.overlayTitle}</PopoverTitle>
+                <PopoverDescription>{copy.overlayDescription}</PopoverDescription>
+              </PopoverHeader>
+            </PopoverContent>
+          </Popover>
+        </div>
+
+        <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
+          <span className="text-xs font-medium text-glaze-n600">{copy.toastLabel}</span>
+          <Button
+            variant="soft"
+            onClick={() => toast({ title: copy.toastTitle, description: copy.toastDescription, status: 'info' })}
+          >
+            {copy.showToast}
+          </Button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function FoundationsSectionView({ section }: { section: FoundationsSection }) {
+  switch (section) {
+    case 'colors':
+      return <FoundationsColorsSection />
+    case 'dark-mode':
+      return <FoundationsDarkModeSection />
+    case 'typography':
+      return <FoundationsTypographySection />
+    case 'radii':
+      return <FoundationsRadiiSection />
+    case 'spacing':
+      return <FoundationsSpacingSection />
+    case 'grid':
+      return <FoundationsGridSection />
+    case 'motion':
+      return <FoundationsMotionSection />
+  }
 }

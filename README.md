@@ -75,7 +75,7 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 ### 常用路由
 
 - `/` — 首页
-- `/docs`、`/docs/installation`、`/docs/foundations`、`/docs/ai-agent` — 文档
+- `/docs`、`/docs/installation`、`/docs/foundations/colors`、`/docs/ai-agent` — 文档
 - `/docs/components`、`/docs/components/:slug` — 115 个组件
 - `/cards` — 171 张卡片（单独预览 `/view/cards/:slug`）
 - `/blocks` — 49 个区块（单独预览 `/view/blocks/:slug`）

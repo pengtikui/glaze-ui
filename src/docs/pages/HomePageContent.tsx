@@ -1411,7 +1411,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             {copy.foundations.heading}
           </h2>
           <a
-            href={L('/docs/foundations')}
+            href={L('/docs/foundations/colors')}
             className="inline-flex items-center gap-1 text-sm font-medium text-glaze-accent-700 no-underline hover:underline"
           >
             <span>{copy.foundations.all}</span>

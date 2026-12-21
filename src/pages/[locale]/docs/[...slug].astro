@@ -2,9 +2,19 @@
 import { getCollection, render } from 'astro:content'
 import DocsLayout from '@/layouts/DocsLayout.astro'
 import AiEndpoints from '@/components/AiEndpoints.astro'
-import { FoundationsIsland } from '@/docs/islands/FoundationsIsland'
+import { FoundationsIsland, type FoundationsSection } from '@/docs/islands/FoundationsIsland'
 import { TypesetPlaygroundIsland } from '@/docs/islands/TypesetPlaygroundIsland'
 import { isLocale, type Locale } from '@/docs/i18n'
+
+const FOUNDATIONS_WIDGET_SECTION: Record<string, FoundationsSection> = {
+  'foundations-colors': 'colors',
+  'foundations-dark-mode': 'dark-mode',
+  'foundations-typography': 'typography',
+  'foundations-radii': 'radii',
+  'foundations-spacing': 'spacing',
+  'foundations-grid': 'grid',
+  'foundations-motion': 'motion',
+}
 
 export async function getStaticPaths() {
   const entries = await getCollection('docs')
@@ -26,6 +36,9 @@ const { Content, headings } = await render(entry)
 const toc = headings
   .filter((h) => h.depth >= 2 && h.depth <= 3)
   .map((h) => ({ id: h.slug, label: h.text, depth: h.depth }))
+const foundationsSection = entry.data.interactiveWidget
+  ? FOUNDATIONS_WIDGET_SECTION[entry.data.interactiveWidget]
+  : undefined
 ---
 
 <DocsLayout locale={locale} title={`${entry.data.title} · Glaze UI`} description={entry.data.description} toc={toc}>
@@ -41,8 +54,8 @@ const toc = headings
       <AiEndpoints locale={locale} />
     )}
 
-    {entry.data.interactiveWidget === 'foundations' && (
-      <FoundationsIsland locale={locale} client:load />
+    {foundationsSection && (
+      <FoundationsIsland section={foundationsSection} locale={locale} client:load />
     )}
 
     {entry.data.interactiveWidget === 'typeset' && (

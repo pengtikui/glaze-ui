@@ -32,6 +32,7 @@ export interface DocsUiMessages {
     pages: string
     aiAgent: string
     guideSection: string
+    foundationsSection: string
     selectionGuide: string
     allComponents: (count: number) => string
     tocHeading: string
@@ -190,6 +191,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       pages: '页面',
       aiAgent: 'AI Agent',
       guideSection: '指南',
+      foundationsSection: '设计规范',
       selectionGuide: '选型对照',
       allComponents: (count) => `全部组件 (${count})`,
       tocHeading: '本页目录',
@@ -350,6 +352,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       pages: 'Pages',
       aiAgent: 'AI Agent',
       guideSection: 'Guide',
+      foundationsSection: 'Foundations',
       selectionGuide: 'Selection Guide',
       allComponents: (count) => `All Components (${count})`,
       tocHeading: 'On this page',

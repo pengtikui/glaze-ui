@@ -29,6 +29,7 @@ export interface SiteHeaderIslandProps {
   locale?: Locale
   showMobileMenuButton?: boolean
   docsNav?: DocsNavItem[]
+  foundationsNav?: DocsNavItem[]
   /** Sidebar groups for the mobile drawer — built by the layout from the build-time catalog. */
   componentNav?: ComponentNavGroup[]
 }
@@ -36,6 +37,7 @@ export interface SiteHeaderIslandProps {
 function SiteHeaderShell({
   showMobileMenuButton = false,
   docsNav = [],
+  foundationsNav = [],
   componentNav = [],
 }: Omit<SiteHeaderIslandProps, 'pathname' | 'locale'>) {
   const { pathname, locale } = useRouter()
@@ -62,6 +64,32 @@ function SiteHeaderShell({
                       {ui.nav.guideSection}
                     </span>
                     {docsNav.map((item) => {
+                      const active = pathname === item.to
+                      return (
+                        <a
+                          key={item.to}
+                          href={item.to}
+                          onClick={() => setMobileOpen(false)}
+                          className={cn(
+                            'rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
+                            active
+                              ? 'bg-glaze-n0 text-glaze-n900'
+                              : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
+                          )}
+                        >
+                          {item.label}
+                        </a>
+                      )
+                    })}
+                  </div>
+                )}
+
+                {foundationsNav.length > 0 && (
+                  <div className="flex flex-col gap-1">
+                    <span className="px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
+                      {ui.nav.foundationsSection}
+                    </span>
+                    {foundationsNav.map((item) => {
                       const active = pathname === item.to
                       return (
                         <a
