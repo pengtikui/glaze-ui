@@ -42,7 +42,7 @@ export function DateRangeCard({
     { label: '近 30 天', days: 29 },
   ],
   tone = 'white',
-  accent = 'periwinkle',
+  accent = 'accent',
   onChange,
   size = 'w',
   className,

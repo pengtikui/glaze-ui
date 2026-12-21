@@ -45,7 +45,7 @@ export function SocialCommunityInviteCard({
   members = DEFAULT_MEMBERS,
   inviteUrl,
   onJoinChange,
-  tone = 'periwinkle',
+  tone = 'accent',
   size = 's',
   className,
   ...props

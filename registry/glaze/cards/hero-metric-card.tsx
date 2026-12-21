@@ -24,7 +24,7 @@ export function HeroMetricCard({
   delta,
   points = [18, 22, 16, 28, 46, 38, 24, 48, 82, 74, 96, 102],
   subMetrics,
-  tone = 'sky',
+  tone = 'accent',
   size = 'l',
   className,
   ...props

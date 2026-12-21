@@ -19,7 +19,7 @@ export function ClockCard({
   time,
   dateText,
   live = false,
-  tone = 'periwinkle',
+  tone = 'accent',
   size = 's',
   className,
   ...props

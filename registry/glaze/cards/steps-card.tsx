@@ -22,7 +22,7 @@ export function StepsCard({
   title,
   steps,
   currentStep,
-  tone = 'aqua',
+  tone = 'accent',
   size = 'w',
   className,
   ...props

@@ -12,7 +12,7 @@ export interface GroupedBarChartCardProps extends CardTileProps {
   legendB: string
   /** Hue of series A */
   hueA?: Hue
-  /** Hue of series B */
+  /** Hue of series B; defaults to the deep shade of series A */
   hueB?: Hue
   /** Grouped data */
   groups: { label: string; a: number; b: number }[]
@@ -22,8 +22,8 @@ export function GroupedBarChartCard({
   title,
   legendA,
   legendB,
-  hueA = 'periwinkle',
-  hueB = 'aqua',
+  hueA = 'accent',
+  hueB,
   groups,
   tone = 'white',
   size = 'l',
@@ -32,7 +32,7 @@ export function GroupedBarChartCard({
 }: GroupedBarChartCardProps) {
   const theme = TILE_THEMES[tone]
   const colorA = HUE_PALETTES[hueA][500]
-  const colorB = HUE_PALETTES[hueB][500]
+  const colorB = hueB ? HUE_PALETTES[hueB][500] : HUE_PALETTES[hueA][700]
 
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="grouped-bar-chart-card" {...props}>

@@ -25,7 +25,7 @@ export function AiTokenBudgetCard({
   label = '上下文窗口',
   usage,
   cacheHitRate = '64%',
-  hue = 'periwinkle',
+  hue = 'accent',
   tone = 'white',
   size = 's',
   className,

@@ -15,7 +15,7 @@ export function MiniCalendarDayCard({
   day,
   weekday,
   eventsCount,
-  tone = 'rose',
+  tone = 'accent',
   size = 's',
   className,
   ...props

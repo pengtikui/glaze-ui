@@ -54,7 +54,7 @@ export function AiVoiceCard({
   defaultState = 'idle',
   onStateChange,
   duration,
-  hue = 'periwinkle',
+  hue = 'accent',
   size = 'w',
   tone = 'white',
   className,

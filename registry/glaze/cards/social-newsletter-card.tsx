@@ -33,7 +33,7 @@ export interface SocialNewsletterCardProps extends CardTileProps {
 }
 
 const DEFAULT_READERS: { label: string; hue: Hue; src?: string }[] = [
-  { label: '林', hue: 'periwinkle' },
+  { label: '林', hue: 'accent' },
   { label: '周', hue: 'rose' },
   { label: '陈', hue: 'mint' },
 ]
@@ -49,7 +49,7 @@ export function SocialNewsletterCard({
   placeholder = '邮箱地址',
   submitLabel = '订阅',
   onSubscribe,
-  tone = 'sky',
+  tone = 'accent',
   size = 'w',
   className,
   ...props

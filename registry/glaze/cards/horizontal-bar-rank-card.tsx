@@ -30,7 +30,7 @@ export function HorizontalBarRankCard({
   valueKey,
   valueLabel = '数值',
   unit,
-  hue = 'periwinkle',
+  hue = 'accent',
   tone = 'white',
   size = 'w',
   className,

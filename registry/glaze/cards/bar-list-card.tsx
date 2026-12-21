@@ -24,7 +24,7 @@ export function BarListCard({
   bigUnit,
   subtitle,
   items,
-  tone = 'lilac',
+  tone = 'accent',
   size = 't',
   className,
   ...props

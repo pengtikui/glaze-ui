@@ -37,7 +37,7 @@ export function AreaTrendCard({
   showLegend,
   points,
   axisLabels,
-  hue = 'periwinkle',
+  hue = 'accent',
   size = 'w',
   tone = 'white',
   className,

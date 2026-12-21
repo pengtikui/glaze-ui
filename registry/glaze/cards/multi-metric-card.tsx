@@ -37,7 +37,7 @@ export function MultiMetricCard({
   title,
   items,
   size = 'w',
-  tone = 'sky',
+  tone = 'accent',
   className,
   ...props
 }: MultiMetricCardProps) {

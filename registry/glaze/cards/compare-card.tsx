@@ -15,7 +15,7 @@ export function CompareCard({
   delta,
   primary,
   secondary,
-  tone = 'mint',
+  tone = 'accent',
   size = 's',
   className,
   ...props

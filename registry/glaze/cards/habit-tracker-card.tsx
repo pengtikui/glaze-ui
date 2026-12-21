@@ -11,7 +11,7 @@ export interface HabitTrackerCardProps extends CardTileProps {
 export function HabitTrackerCard({
   title,
   habits,
-  tone = 'mint',
+  tone = 'accent',
   size = 't',
   className,
   ...props

@@ -31,7 +31,7 @@ export function ActivityFeedCard({
               <div className="text-sm leading-snug text-(--tile-ink)">
                 <strong className="font-bold">{f.user}</strong>{' '}
                 <span className="text-(--tile-soft)">{f.action}</span>{' '}
-                <span className="font-semibold text-glaze-periwinkle-700">{f.target}</span>
+                <span className="font-semibold text-glaze-accent-700">{f.target}</span>
               </div>
               <div className="mt-0.5 text-xs text-(--tile-soft)">{f.time}</div>
             </div>

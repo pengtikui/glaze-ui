@@ -17,7 +17,7 @@ export function HealthPulseCard({
   label = '静息心率',
   bpm,
   zone,
-  tone = 'rose',
+  tone = 'accent',
   size = 's',
   className,
   ...props

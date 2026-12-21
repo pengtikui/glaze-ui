@@ -112,14 +112,14 @@ export function AiModelEvalCard({
                   onClick={() => handleSelect(row.id)}
                   className={
                     isDefault
-                      ? 'cursor-pointer bg-glaze-periwinkle-50/75 transition-colors'
+                      ? 'cursor-pointer bg-glaze-accent-50/75 transition-colors'
                       : 'cursor-pointer transition-colors hover:bg-glaze-n25'
                   }
                 >
                   <td className="py-3 pr-3">
                     <div className="flex items-center gap-2">
                       {isDefault ? (
-                        <CheckCircle size={15} weight="fill" className="shrink-0 text-glaze-periwinkle-700" />
+                        <CheckCircle size={15} weight="fill" className="shrink-0 text-glaze-accent-700" />
                       ) : (
                         <Lightning size={14} weight="duotone" className="shrink-0 text-(--tile-soft)" />
                       )}

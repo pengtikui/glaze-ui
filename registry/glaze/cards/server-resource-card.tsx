@@ -24,7 +24,7 @@ export function ServerResourceCard({
 }: ServerResourceCardProps) {
   const theme = TILE_THEMES[tone]
   const items: { label: string; val: number; hue: Hue }[] = [
-    { label: 'CPU', val: cpu, hue: 'periwinkle' },
+    { label: 'CPU', val: cpu, hue: 'accent' },
     { label: '内存', val: ram, hue: 'aqua' },
     { label: '磁盘', val: disk, hue: 'peach' },
   ]

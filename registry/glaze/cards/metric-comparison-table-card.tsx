@@ -40,7 +40,7 @@ export function MetricComparisonTableCard({
                 {r.values.map((v, idx) => (
                   <td key={idx} className="px-3 py-3 font-glaze-mono whitespace-nowrap">
                     {r.bestIndex === idx ? (
-                      <span className="inline-flex rounded-full bg-glaze-mint-100 px-2.5 py-0.5 font-bold text-glaze-mint-700">
+                      <span className="inline-flex rounded-full bg-glaze-mint-100 px-2.5 py-0.5 font-medium text-glaze-mint-700">
                         {v}
                       </span>
                     ) : (

@@ -21,7 +21,7 @@ export function WaterIntakeCard({
   defaultValue = 5,
   goal = 8,
   onValueChange,
-  tone = 'sky',
+  tone = 'accent',
   size = 's',
   className,
   ...props

@@ -24,7 +24,7 @@ export function SinceLastVisitCard({
   data,
   lastVisitPoint,
   highlights = [],
-  hue = 'periwinkle',
+  hue = 'accent',
   tone = 'white',
   size = 'w',
   className,

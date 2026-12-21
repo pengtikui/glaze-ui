@@ -12,7 +12,7 @@ export interface ScheduleAgendaCardProps extends CardTileProps {
 export function ScheduleAgendaCard({
   dateLabel,
   events,
-  tone = 'sky',
+  tone = 'accent',
   size = 't',
   className,
   ...props

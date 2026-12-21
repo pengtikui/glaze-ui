@@ -17,7 +17,7 @@ export function WeatherCard({
   temp,
   condition,
   feelsLike,
-  tone = 'sky',
+  tone = 'accent',
   size = 's',
   className,
   ...props

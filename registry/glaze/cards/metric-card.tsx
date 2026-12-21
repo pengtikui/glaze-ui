@@ -18,7 +18,7 @@ export function MetricCard({
   value,
   unit,
   icon,
-  tone = 'sky',
+  tone = 'accent',
   onClick,
   size = 's',
   className,

@@ -42,7 +42,7 @@ export function BarTrendCard({
   stacked = false,
   bars,
   size = 't',
-  tone = 'peach',
+  tone = 'accent',
   className,
   ...props
 }: BarTrendCardProps) {

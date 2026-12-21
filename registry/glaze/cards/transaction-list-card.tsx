@@ -38,7 +38,7 @@ export interface TransactionListCardProps extends CardTileProps {
 }
 
 const TYPE_META: Record<TransactionType, { label: string; hue: Hue; icon: Icon; inflow: boolean }> = {
-  buy: { label: '买入', hue: 'periwinkle', icon: ShoppingCartSimple, inflow: false },
+  buy: { label: '买入', hue: 'accent', icon: ShoppingCartSimple, inflow: false },
   sell: { label: '卖出', hue: 'peach', icon: Tag, inflow: true },
   dividend: { label: '分红', hue: 'lemon', icon: Coins, inflow: true },
   deposit: { label: '转入', hue: 'aqua', icon: ArrowLineDown, inflow: true },

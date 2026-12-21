@@ -14,7 +14,7 @@ export function StreakCard({
   label,
   days,
   week,
-  tone = 'peach',
+  tone = 'accent',
   size = 's',
   className,
   ...props

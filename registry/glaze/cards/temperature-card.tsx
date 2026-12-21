@@ -30,7 +30,7 @@ export function TemperatureCard({
   max = 30,
   onValueChange,
   mode = '制冷',
-  tone = 'aqua',
+  tone = 'accent',
   size = 's',
   className,
   ...props

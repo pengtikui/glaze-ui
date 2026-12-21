@@ -136,7 +136,7 @@ export function PipelineRunCard({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <HueTag hue="periwinkle" size="xs" className="font-glaze-mono">
+          <HueTag hue="accent" size="xs" className="font-glaze-mono">
             {branch}
           </HueTag>
           <span className="font-glaze-mono text-xs text-(--tile-soft)">{commit}</span>

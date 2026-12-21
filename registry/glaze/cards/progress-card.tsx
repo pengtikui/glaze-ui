@@ -26,7 +26,7 @@ export function ProgressCard({
   unit,
   description,
   size = 's',
-  tone = 'peach',
+  tone = 'accent',
   className,
   ...props
 }: ProgressCardProps) {

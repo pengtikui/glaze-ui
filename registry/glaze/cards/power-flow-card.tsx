@@ -115,7 +115,7 @@ export function PowerFlowCard({
       id: 'home',
       label: '家庭负载',
       value: `${homeKw.toFixed(1)} kW`,
-      hue: 'periwinkle' as const,
+      hue: 'accent' as const,
       icon: <House size={16} weight="duotone" />,
     },
     {

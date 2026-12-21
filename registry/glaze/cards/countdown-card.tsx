@@ -19,7 +19,7 @@ export function CountdownCard({
   deadlineText,
   totalSteps = 7,
   elapsedSteps = 4,
-  tone = 'coral',
+  tone = 'accent',
   size = 's',
   className,
   ...props

@@ -74,7 +74,7 @@ export function ChecklistCard({
                 </label>
               </div>
               {it.tag && (
-                <HueTag hue={it.hue ?? 'periwinkle'} size="sm" className="shrink-0">
+                <HueTag hue={it.hue ?? 'accent'} size="sm" className="shrink-0">
                   {it.tag}
                 </HueTag>
               )}

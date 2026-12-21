@@ -18,7 +18,7 @@ export function BulletTargetCard({
   title,
   subtitle,
   items,
-  hue = 'periwinkle',
+  hue = 'accent',
   size = 'w',
   tone = 'white',
   className,

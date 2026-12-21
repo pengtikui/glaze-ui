@@ -48,7 +48,7 @@ export function CodeDeployCard({
         }}
       >
         <div className="flex min-w-0 items-center gap-2 font-glaze-mono">
-          <HueTag hue="periwinkle" size="sm" className="shrink-0">{branch}</HueTag>
+          <HueTag hue="accent" size="sm" className="shrink-0">{branch}</HueTag>
           <span className="truncate font-semibold" style={{ color: theme.ink }}>
             {commit}
           </span>

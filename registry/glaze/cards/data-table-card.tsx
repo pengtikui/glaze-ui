@@ -97,7 +97,7 @@ export function DataTableCard({
             <span className="flex min-w-36 items-center gap-2.5">
               <Progress
                 value={ctx.getValue()}
-                hue="periwinkle"
+                hue="accent"
                 size="sm"
                 className="flex-1"
               />

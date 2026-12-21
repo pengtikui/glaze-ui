@@ -13,7 +13,7 @@ export interface FloorPlanSensorCardProps extends CardTileProps {
 export function FloorPlanSensorCard({
   title,
   rooms,
-  tone = 'aqua',
+  tone = 'accent',
   size = 'l',
   className,
   ...props

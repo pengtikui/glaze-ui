@@ -22,7 +22,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 const DEFAULT_MODELS: AiModelOption[] = [
-  { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: '推理', hue: 'periwinkle' },
+  { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: '推理', hue: 'accent' },
   { id: 'claude-4-sonnet', name: 'Claude 4 Sonnet', provider: 'Anthropic', contextWindow: '200k', tag: '编程', hue: 'peach' },
   { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: '快速', hue: 'mint' },
 ]
@@ -68,7 +68,7 @@ export function AiPromptBarCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-glaze-display text-base font-semibold">{title}</span>
         {lastSent && (
-          <span className="max-w-[240px] truncate rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 text-xs font-medium text-glaze-periwinkle-900">
+          <span className="max-w-[240px] truncate rounded-full bg-glaze-accent-100 px-2.5 py-0.5 text-xs font-medium text-glaze-accent-900">
             已发送：{lastSent}
           </span>
         )}

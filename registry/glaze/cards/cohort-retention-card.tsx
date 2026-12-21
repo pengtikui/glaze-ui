@@ -34,7 +34,7 @@ export function CohortRetentionCard({
   subtitle,
   headers,
   rows,
-  hue = 'periwinkle',
+  hue = 'accent',
   tone = 'white',
   size = 'f',
   className,

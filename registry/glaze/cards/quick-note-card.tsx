@@ -22,7 +22,7 @@ export function QuickNoteCard({
   defaultValue = '',
   onValueChange,
   tag = '工作台',
-  tone = 'lemon',
+  tone = 'accent',
   size = 'w',
   className,
   ...props

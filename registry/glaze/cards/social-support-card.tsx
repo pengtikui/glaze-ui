@@ -44,7 +44,7 @@ export function SocialSupportCard({
   goalPercent = 76,
   recentSupporters = DEFAULT_SUPPORTERS,
   onSupport,
-  tone = 'peach',
+  tone = 'accent',
   size = 's',
   className,
   ...props

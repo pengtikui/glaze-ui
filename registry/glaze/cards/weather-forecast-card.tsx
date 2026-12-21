@@ -12,7 +12,7 @@ export interface WeatherForecastCardProps extends CardTileProps {
 export function WeatherForecastCard({
   location,
   days,
-  tone = 'sky',
+  tone = 'accent',
   size = 'w',
   className,
   ...props

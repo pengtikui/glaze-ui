@@ -60,7 +60,7 @@ export function SocialQrCard({
   hint,
   qrImageSrc,
   onCopy,
-  tone = 'mint',
+  tone = 'accent',
   size = 's',
   className,
   ...props

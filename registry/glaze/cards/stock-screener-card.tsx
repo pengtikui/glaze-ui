@@ -232,7 +232,7 @@ export function StockScreenerCard({
         onRowClick={onSelect ? (row) => onSelect(row.symbol) : undefined}
         empty={
           <EmptyState size="sm">
-            <EmptyStateIcon hue="periwinkle" />
+            <EmptyStateIcon hue="accent" />
             <EmptyStateTitle>没有匹配的股票</EmptyStateTitle>
             <EmptyStateDescription>换个代码、名称或板块再试试。</EmptyStateDescription>
             <EmptyStateActions>

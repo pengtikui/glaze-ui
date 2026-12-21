@@ -64,11 +64,11 @@ export function ForecastAlertCard({
         xKey="label"
         tone={tone}
         series={[
-          { dataKey: 'actual', label: '实际用量', hue: 'periwinkle' },
+          { dataKey: 'actual', label: '实际用量', hue: 'accent' },
           { dataKey: 'forecast', label: '预测趋势', hue, dashed: true },
         ]}
         referenceLine={{ y: limit, label: `配额 ${limit}`, color: HUE_PALETTES.coral[500] }}
-        annotations={todayPoint ? [{ x: todayPoint, label: '今日', hue: 'periwinkle' }] : undefined}
+        annotations={todayPoint ? [{ x: todayPoint, label: '今日', hue: 'accent' }] : undefined}
         showGrid={false}
         className="h-30"
       />

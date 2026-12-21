@@ -21,7 +21,7 @@ export function PomodoroCard({
   minutes = 25,
   onRunningChange,
   onComplete,
-  tone = 'coral',
+  tone = 'accent',
   size = 'w',
   className,
   ...props

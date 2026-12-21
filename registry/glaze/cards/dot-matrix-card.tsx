@@ -15,7 +15,7 @@ export function DotMatrixCard({
   subLabel,
   active,
   total,
-  tone = 'lilac',
+  tone = 'accent',
   size = 's',
   className,
   ...props

@@ -16,7 +16,7 @@ export function MembersCard({
   members,
   countLabel,
   description,
-  tone = 'lemon',
+  tone = 'accent',
   size = 's',
   className,
   ...props

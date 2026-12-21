@@ -102,7 +102,7 @@ export function TopologyMapCard({
 
         <div className="flex items-center gap-2">
           {selectedLabel && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-periwinkle-50 px-3 py-1 text-xs font-medium text-glaze-periwinkle-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-accent-50 px-3 py-1 text-xs font-medium text-glaze-accent-700">
               <Pulse size={14} weight="bold" />
               <span>已追踪：{selectedLabel}</span>
             </span>

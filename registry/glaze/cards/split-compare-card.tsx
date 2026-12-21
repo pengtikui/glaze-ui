@@ -92,7 +92,7 @@ export function SplitCompareCard({
           <ResizablePanel defaultSize="50%" minSize="28%">
             <PaneContent pane={left} />
           </ResizablePanel>
-          <ResizableHandle withHandle variant="gap" hue="periwinkle" />
+          <ResizableHandle withHandle variant="gap" hue="accent" />
           <ResizablePanel defaultSize="50%" minSize="28%">
             <PaneContent pane={right} />
           </ResizablePanel>

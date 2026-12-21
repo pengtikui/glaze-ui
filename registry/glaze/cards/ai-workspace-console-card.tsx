@@ -90,7 +90,7 @@ export function AiWorkspaceConsoleCard({
         <TreeViewItemTrigger
           icon={
             isFolder ? undefined : (
-              <FileCode size={14} weight="duotone" className="shrink-0 text-glaze-periwinkle-500" />
+              <FileCode size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />
             )
           }
           className="text-xs"

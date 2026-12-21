@@ -14,7 +14,7 @@ export function RatingCard({
   label,
   score,
   reviews,
-  tone = 'lemon',
+  tone = 'accent',
   size = 's',
   className,
   ...props

@@ -9,7 +9,7 @@ export interface FunnelCardProps extends CardTileProps {
   tone?: TileTone
 }
 
-export function FunnelCard({ title, steps, tone = 'periwinkle',
+export function FunnelCard({ title, steps, tone = 'accent',
   size = 't',
   className,
   ...props }: FunnelCardProps) {

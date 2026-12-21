@@ -35,7 +35,7 @@ export function RingCard({
   scoreLabel = '综合',
   badge,
   size = 's',
-  tone = 'rose',
+  tone = 'accent',
   className,
   ...props
 }: RingCardProps) {

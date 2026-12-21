@@ -19,7 +19,7 @@ export function PhaseTimelineCard({
   title,
   subtitle,
   phases,
-  tone = 'mint',
+  tone = 'accent',
   size = 'f',
   className,
   ...props

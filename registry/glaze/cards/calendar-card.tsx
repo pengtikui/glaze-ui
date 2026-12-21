@@ -20,7 +20,7 @@ export interface CalendarCardProps extends CardTileProps {
 }
 
 const TONE_TO_ACCENT: Partial<Record<TileTone, Hue | 'ink'>> = {
-  white: 'periwinkle',
+  white: 'accent',
   sky: 'sky',
   mint: 'mint',
   peach: 'peach',
@@ -43,7 +43,7 @@ export function CalendarCard({
   defaultMonth = 11,
   todayDay = 24,
   eventDays = [5, 12, 18, 27],
-  tone = 'lilac',
+  tone = 'accent',
   onSelectDate,
   size = 'l',
   className,
@@ -56,7 +56,7 @@ export function CalendarCard({
   )
 
   const eventDaySet = React.useMemo(() => new Set(eventDays), [eventDays])
-  const accent = TONE_TO_ACCENT[tone] ?? 'periwinkle'
+  const accent = TONE_TO_ACCENT[tone] ?? 'accent'
 
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-2 py-5 px-6', className)} data-slot="calendar-card" {...tileProps}>

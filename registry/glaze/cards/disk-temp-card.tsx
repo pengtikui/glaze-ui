@@ -16,7 +16,7 @@ export function DiskTempCard({
   tempC,
   maxC = 75,
   device,
-  tone = 'coral',
+  tone = 'accent',
   size = 's',
   className,
   ...props

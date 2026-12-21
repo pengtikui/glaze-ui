@@ -34,7 +34,7 @@ export function SliderControlCard({
   step = 1,
   onValueChange,
   unit = '%',
-  hue = 'periwinkle',
+  hue = 'accent',
   tone = 'white',
   size = 's',
   className,

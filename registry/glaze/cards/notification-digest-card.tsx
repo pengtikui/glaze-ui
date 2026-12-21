@@ -27,7 +27,7 @@ export function NotificationDigestCard({
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="notification-digest-card" {...props}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Bell size={18} weight="duotone" className="text-glaze-periwinkle-500" />
+          <Bell size={18} weight="duotone" className="text-glaze-accent-500" />
           <span className="font-glaze-display text-base font-semibold">{title}</span>
         </div>
         <CountBadge count={unreadCount} hue="coral" />
