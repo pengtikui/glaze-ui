@@ -1,10 +1,12 @@
 import * as React from 'react'
-import { GithubLogo, List, MagnifyingGlass, Robot, Translate } from '@phosphor-icons/react'
+import { CaretDown, GithubLogo, List, MagnifyingGlass, Robot, Translate } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { SITE_CONFIG, type SearchIndex } from '@/docs/data/site'
 import {
-  getOtherLocale,
+  isLocale,
+  LOCALE_HTML_LANG,
   LOCALE_LABELS,
+  LOCALES,
   persistLocale,
   stripLocalePrefix,
   switchLocalePath,
@@ -13,6 +15,7 @@ import {
 import { getUi } from '@/docs/i18n/ui'
 import { Link, useRouter } from '@/docs/router'
 import { Kbd } from '@/components/ui/kbd'
+import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from '@/components/ui/menu'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { PRESS_CLASS } from '@/lib/motion'
 import { GlazeLogo } from './GlazeLogo'
@@ -49,7 +52,6 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
   const { pathname, locale, navigate } = useRouter()
   const ui = getUi(locale)
   const strippedPath = stripLocalePrefix(pathname)
-  const otherLocale = getOtherLocale(locale)
 
   const topNav = React.useMemo(
     () => [
@@ -112,12 +114,13 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [setSearch])
 
-  const handleSwitchLocale = () => {
-    persistLocale(otherLocale)
+  const handleSwitchLocale = (next: Locale) => {
+    if (next === locale) return
+    persistLocale(next)
     const search = typeof window !== 'undefined' ? window.location.search : ''
     const hash = typeof window !== 'undefined' ? window.location.hash : ''
     const base = strippedPath === '/404' ? '/' : pathname
-    const nextUrl = `${switchLocalePath(base, otherLocale)}${search}${hash}`
+    const nextUrl = `${switchLocalePath(base, next)}${search}${hash}`
     navigate(nextUrl)
   }
 
@@ -192,19 +195,31 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               <Kbd className="hidden bg-glaze-canvas px-2 sm:inline-flex">⌘K</Kbd>
             </button>
 
-            <button
-              type="button"
-              onClick={handleSwitchLocale}
-              aria-label={ui.nav.switchLangAriaLabel}
-              title={ui.nav.switchLangAriaLabel}
-              className={cn(
-                'inline-flex h-9.5 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-[12px] font-semibold text-glaze-n800 transition-colors hover:bg-glaze-n100/80 hover:text-glaze-sky-900',
-                PRESS_CLASS,
-              )}
-            >
-              <Translate size={15} weight="bold" className="text-glaze-n600" />
-              <span>{LOCALE_LABELS[otherLocale].short}</span>
-            </button>
+            <Menu>
+              <MenuTrigger
+                aria-label={ui.nav.languageAriaLabel}
+                title={ui.nav.languageAriaLabel}
+                className="inline-flex h-9.5 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-[12px] font-semibold text-glaze-n800 transition-colors outline-none glaze-focus hover:bg-glaze-n100/80 hover:text-glaze-sky-900 data-popup-open:bg-glaze-n100/80"
+              >
+                <Translate size={15} weight="bold" className="text-glaze-n600" />
+                <span>{LOCALE_LABELS[locale].short}</span>
+                <CaretDown size={12} weight="bold" className="text-glaze-n600" />
+              </MenuTrigger>
+              <MenuContent align="end" className="min-w-36">
+                <MenuRadioGroup
+                  value={locale}
+                  onValueChange={(value) => {
+                    if (isLocale(value)) handleSwitchLocale(value)
+                  }}
+                >
+                  {LOCALES.map((item) => (
+                    <MenuRadioItem key={item} value={item} lang={LOCALE_HTML_LANG[item]}>
+                      {LOCALE_LABELS[item].native}
+                    </MenuRadioItem>
+                  ))}
+                </MenuRadioGroup>
+              </MenuContent>
+            </Menu>
 
             <ThemeToggle className="h-9.5 w-9.5 bg-glaze-n0 hover:bg-glaze-n100/80" />
 

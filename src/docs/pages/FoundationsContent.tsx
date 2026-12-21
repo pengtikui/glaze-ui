@@ -138,7 +138,7 @@ const FOUNDATIONS_COPY_ZH = {
 type FoundationsCopy = typeof FOUNDATIONS_COPY_ZH
 
 const FOUNDATIONS_COPY: Record<Locale, FoundationsCopy> = {
-  zh: FOUNDATIONS_COPY_ZH,
+  'zh-CN': FOUNDATIONS_COPY_ZH,
   en: {
     title: 'Foundations',
     subtitle: 'Color · Typography · Radii · Spacing · Grid · Motion',

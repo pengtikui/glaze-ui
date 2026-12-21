@@ -138,6 +138,6 @@ function buildSearchIndex(locale: Locale): SearchIndex {
 }
 
 export const GET: APIRoute = ({ params }) => {
-  const locale = (params.locale === 'en' ? 'en' : 'zh') as Locale
+  const locale = (params.locale === 'en' ? 'en' : 'zh-CN') as Locale
   return Response.json(buildSearchIndex(locale))
 }

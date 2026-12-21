@@ -105,7 +105,7 @@ function SiteHeaderShell({
                             )}
                           >
                             <span className="truncate">{c.title}</span>
-                            {locale === 'zh' && (
+                            {locale === 'zh-CN' && (
                               <span className="shrink-0 text-[11px] text-glaze-n600">{c.cnTitle}</span>
                             )}
                           </a>

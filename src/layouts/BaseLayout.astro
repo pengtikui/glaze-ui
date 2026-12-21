@@ -3,7 +3,7 @@ import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
 import notoSansScCss from '@fontsource-variable/noto-sans-sc/index.css?url'
 import { THEME_INIT_SCRIPT, THEME_STORAGE_KEY } from '@/lib/theme'
-import { DEFAULT_LOCALE, LOCALE_HTML_LANG, switchLocalePath, type Locale } from '@/docs/i18n'
+import { DEFAULT_LOCALE, LOCALE_HTML_LANG, matchLocalePrefix, switchLocalePath, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
 import '../styles/docs.css'
 
@@ -29,8 +29,8 @@ const {
 
 const htmlLang = LOCALE_HTML_LANG[locale]
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/'
-const isLocalizedRoute = pathname === '/zh' || pathname.startsWith('/zh/') || pathname === '/en' || pathname.startsWith('/en/')
-const zhAltPath = isLocalizedRoute ? switchLocalePath(pathname, 'zh') : null
+const isLocalizedRoute = matchLocalePrefix(pathname) !== null
+const zhAltPath = isLocalizedRoute ? switchLocalePath(pathname, 'zh-CN') : null
 const enAltPath = isLocalizedRoute ? switchLocalePath(pathname, 'en') : null
 ---
 

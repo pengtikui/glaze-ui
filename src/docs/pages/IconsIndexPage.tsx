@@ -89,7 +89,7 @@ const ICONS_COPY_ZH = {
 }
 
 const ICONS_COPY: Record<Locale, typeof ICONS_COPY_ZH> = {
-  zh: ICONS_COPY_ZH,
+  'zh-CN': ICONS_COPY_ZH,
   en: {
     title: 'Icons',
     usage: 'Usage',

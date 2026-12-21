@@ -8,7 +8,7 @@ export function getStaticPaths() {
 }
 
 const locale = Astro.params.locale as Locale
-// The glob loader drops a trailing `/index`, so `zh/index.md` gets the id `zh`.
+// The glob loader drops a trailing `/index`, so `zh-CN/index.md` gets the id `zh-CN`.
 const entry = await getEntry('docs', locale)
 if (!entry) {
   throw new Error(`Missing src/content/docs/${locale}/index.md`)

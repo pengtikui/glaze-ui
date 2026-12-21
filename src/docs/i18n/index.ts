@@ -1,21 +1,21 @@
-export const LOCALES = ['zh', 'en'] as const
+export const LOCALES = ['zh-CN', 'en'] as const
 export type Locale = (typeof LOCALES)[number]
 
-export const DEFAULT_LOCALE: Locale = 'zh'
+export const DEFAULT_LOCALE: Locale = 'zh-CN'
 export const LOCALE_STORAGE_KEY = 'glaze-docs-locale'
 
 export const LOCALE_HTML_LANG: Record<Locale, string> = {
-  zh: 'zh-CN',
+  'zh-CN': 'zh-CN',
   en: 'en',
 }
 
 export const LOCALE_LABELS: Record<Locale, { short: string; native: string }> = {
-  zh: { short: '中文', native: '简体中文' },
+  'zh-CN': { short: '中文', native: '简体中文' },
   en: { short: 'EN', native: 'English' },
 }
 
 export function isLocale(value: string | undefined | null): value is Locale {
-  return value === 'zh' || value === 'en'
+  return (LOCALES as readonly string[]).includes(value ?? '')
 }
 
 export function normalizePath(pathname: string): string {
@@ -23,18 +23,21 @@ export function normalizePath(pathname: string): string {
   return clean || '/'
 }
 
-export function getLocaleFromPath(pathname: string): Locale {
+/** The locale whose `/<locale>` prefix starts `pathname`, or `null` for unprefixed paths. */
+export function matchLocalePrefix(pathname: string): Locale | null {
   const norm = normalizePath(pathname)
-  if (norm === '/en' || norm.startsWith('/en/')) return 'en'
-  return 'zh'
+  return LOCALES.find((locale) => norm === `/${locale}` || norm.startsWith(`/${locale}/`)) ?? null
+}
+
+export function getLocaleFromPath(pathname: string): Locale {
+  return matchLocalePrefix(pathname) ?? DEFAULT_LOCALE
 }
 
 export function stripLocalePrefix(pathname: string): string {
   const norm = normalizePath(pathname)
-  if (norm === '/zh' || norm === '/en') return '/'
-  if (norm.startsWith('/zh/')) return norm.slice(3) || '/'
-  if (norm.startsWith('/en/')) return norm.slice(3) || '/'
-  return norm
+  const locale = matchLocalePrefix(norm)
+  if (!locale) return norm
+  return norm.slice(locale.length + 1) || '/'
 }
 
 const UNLOCALIZED_PREFIXES = ['/view/', '/r/', '/llms', '/source/', '/favicon', '/_astro/']
@@ -68,10 +71,6 @@ export function switchLocalePath(pathname: string, targetLocale: Locale): string
   return localizePath(pathname, targetLocale)
 }
 
-export function getOtherLocale(locale: Locale): Locale {
-  return locale === 'zh' ? 'en' : 'zh'
-}
-
 export function pickLocale<T>(locale: Locale, zh: T, en?: T): T {
   return locale === 'en' && en !== undefined && en !== '' ? en : zh
 }
@@ -87,6 +86,7 @@ export function persistLocale(locale: Locale): void {
 
 /**
  * Inline browser snippet used on `/` and `/404` to detect the user's preferred locale
- * (stored preference first, then `navigator.languages`, falling back to `zh`).
+ * (stored preference first, then `navigator.languages`, falling back to `zh-CN`).
+ * A stored legacy `zh` value maps to `zh-CN`.
  */
-export const LOCALE_DETECT_EXPR = `(function(){try{var s=localStorage.getItem('${LOCALE_STORAGE_KEY}');if(s==='zh'||s==='en')return s}catch(e){}var langs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<langs.length;i++){var l=String(langs[i]||'').toLowerCase();if(l.indexOf('zh')===0)return 'zh';if(l.indexOf('en')===0)return 'en'}return '${DEFAULT_LOCALE}'})()`
+export const LOCALE_DETECT_EXPR = `(function(){try{var s=localStorage.getItem('${LOCALE_STORAGE_KEY}');if(s==='zh'||s==='zh-CN')return 'zh-CN';if(s==='en')return s}catch(e){}var langs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<langs.length;i++){var l=String(langs[i]||'').toLowerCase();if(l.indexOf('zh')===0)return 'zh-CN';if(l.indexOf('en')===0)return 'en'}return '${DEFAULT_LOCALE}'})()`

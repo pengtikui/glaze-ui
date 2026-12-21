@@ -16,7 +16,7 @@ if (import.meta.env.SSR) {
     import('@/docs/examples/component-demos'),
     import('@/docs/examples/component-demos.en'),
   ])
-  serverDemos = { zh: zh.COMPONENT_DEMOS, en: en.COMPONENT_DEMOS }
+  serverDemos = { 'zh-CN': zh.COMPONENT_DEMOS, en: en.COMPONENT_DEMOS }
 }
 
 const pending = new Map<string, Promise<DemoMap>>()

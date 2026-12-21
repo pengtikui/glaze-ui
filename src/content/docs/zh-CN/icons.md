@@ -14,9 +14,9 @@ order: 4
 | 用在哪 | 按钮、输入框、菜单、表格操作、列表行、跟在文字旁的状态 | 卡片主图标、功能入口、应用图标、空状态、结果页 |
 | 图标尺寸 | `14–20px` | `24px` 以上 |
 | 图标库 | **Phosphor Icons**（MIT）`@phosphor-icons/react` | **Glaze Icons** 釉面图标 `@/components/icons/<名字>` |
-| 组件 | 直接用；需要底色时套 [`<ItemIcon />`](/zh/docs/components/item-icon) | [`<FeatureIcon />`](/zh/docs/components/feature-icon) |
+| 组件 | 直接用；需要底色时套 [`<ItemIcon />`](/zh-CN/docs/components/item-icon) | [`<FeatureIcon />`](/zh-CN/docs/components/feature-icon) |
 
-全部 1430 个釉面图标可以在[图标页](/zh/icons)搜索、预览和复制代码。
+全部 1430 个釉面图标可以在[图标页](/zh-CN/icons)搜索、预览和复制代码。
 
 ## 安装
 
@@ -114,7 +114,7 @@ const [hover, setHover] = React.useState(false)
 
 - 两个组件的颜色都跟随 `hue`，放进柔彩或深色 `<Tile>` 里会自动调整对比度。
 - 釉面图标逐个从 `@/components/icons/<名字>` 导入，组件名是 `XxxIcon`。
-- 完整属性见 [FeatureIcon](/zh/docs/components/feature-icon) 和 [ItemIcon](/zh/docs/components/item-icon)。
+- 完整属性见 [FeatureIcon](/zh-CN/docs/components/feature-icon) 和 [ItemIcon](/zh-CN/docs/components/item-icon)。
 
 ## 致谢
 

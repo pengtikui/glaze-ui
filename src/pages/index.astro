@@ -13,13 +13,13 @@ const REDIRECT_SCRIPT = `(function(){var l=${LOCALE_DETECT_EXPR};location.replac
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Glaze UI</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" hreflang="zh-CN" href="/zh/" />
+    <link rel="alternate" hreflang="zh-CN" href="/zh-CN/" />
     <link rel="alternate" hreflang="en" href="/en/" />
-    <link rel="alternate" hreflang="x-default" href="/zh/" />
+    <link rel="alternate" hreflang="x-default" href="/zh-CN/" />
     <script is:inline set:html={THEME_INIT_SCRIPT} />
     <script is:inline set:html={REDIRECT_SCRIPT} />
     <noscript>
-      <meta http-equiv="refresh" content="0;url=/zh/" />
+      <meta http-equiv="refresh" content="0;url=/zh-CN/" />
     </noscript>
   </head>
   <body class="flex min-h-screen items-center justify-center bg-glaze-canvas p-6 text-glaze-n900">
@@ -28,7 +28,7 @@ const REDIRECT_SCRIPT = `(function(){var l=${LOCALE_DETECT_EXPR};location.replac
         <p class="m-0 text-[15px] font-semibold text-glaze-sky-900">Glaze UI</p>
         <div class="flex gap-3">
           <a
-            href="/zh/"
+            href="/zh-CN/"
             class="inline-flex h-10 items-center rounded-full bg-glaze-sky-900 px-5 text-[13px] font-semibold text-glaze-on-inverse no-underline"
           >
             简体中文

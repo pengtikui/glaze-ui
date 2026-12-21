@@ -38,7 +38,7 @@ export interface DocsUiMessages {
     search: string
     githubAriaLabel: string
     llmsTitle: string
-    switchLangAriaLabel: string
+    languageAriaLabel: string
   }
   search: {
     title: string
@@ -156,7 +156,7 @@ export interface DocsUiMessages {
 }
 
 export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
-  zh: {
+  'zh-CN': {
     meta: {
       defaultTitle: 'Glaze UI · 柔和、干净的 React 组件库',
       defaultDescription: '基于 Base UI、Tailwind CSS v4 与 Recharts 的 React 组件库，用 shadcn CLI 安装',
@@ -196,7 +196,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       search: '搜索',
       githubAriaLabel: '打开 GitHub 仓库',
       llmsTitle: '给 AI 读的文档目录',
-      switchLangAriaLabel: '切换到 English',
+      languageAriaLabel: '语言',
     },
     search: {
       title: '搜索',
@@ -356,7 +356,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       search: 'Search',
       githubAriaLabel: 'Open GitHub repository',
       llmsTitle: 'Documentation index for AI agents',
-      switchLangAriaLabel: 'Switch to Chinese (简体中文)',
+      languageAriaLabel: 'Language',
     },
     search: {
       title: 'Search',

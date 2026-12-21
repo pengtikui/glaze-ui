@@ -3,6 +3,7 @@ import {
   DEFAULT_LOCALE,
   getLocaleFromPath,
   localizePath,
+  matchLocalePrefix,
   normalizePath,
   type Locale,
 } from '@/docs/i18n'
@@ -79,9 +80,7 @@ export function RouterProvider({
   }, [])
 
   const locale = React.useMemo<Locale>(() => {
-    if (pathname === '/en' || pathname.startsWith('/en/')) return 'en'
-    if (pathname === '/zh' || pathname.startsWith('/zh/')) return 'zh'
-    return initialLocale ?? getLocaleFromPath(pathname)
+    return matchLocalePrefix(pathname) ?? initialLocale ?? getLocaleFromPath(pathname)
   }, [pathname, initialLocale])
 
   const navigate = React.useCallback((to: string, opts?: { replace?: boolean }) => {

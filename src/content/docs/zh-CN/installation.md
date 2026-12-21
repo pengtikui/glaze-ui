@@ -55,7 +55,7 @@ import './styles/glaze.css'
 />
 ```
 
-要渲染 Markdown、富文本或 AI 回答，再装 [Typeset](/zh/docs/typeset)：
+要渲染 Markdown、富文本或 AI 回答，再装 [Typeset](/zh-CN/docs/typeset)：
 
 ```bash
 npx shadcn@latest add @glaze/typeset

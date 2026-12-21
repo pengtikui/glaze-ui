@@ -3,7 +3,13 @@ import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 
 const docs = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/docs' }),
+  // Like the default id generator (drop the extension and a trailing `/index`), but without
+  // slugifying, so `zh-CN/foundations.md` keeps the locale code's case instead of becoming `zh-cn/…`.
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/docs',
+    generateId: ({ entry }) => entry.replace(/\.md$/, '').replace(/\/index$/, ''),
+  }),
   schema: z.object({
     title: z.string(),
     navLabel: z.string().optional(),

@@ -1,14 +1,14 @@
 # AGENTS.md — Glaze UI 仓库开发指南
 
 > 本文件写给在**本仓库**里改代码的 AI Agent（Claude Code、Codex、Cursor 等）。
-> 给 Glaze 使用者看的 Agent 规则不在这里，见 `src/content/docs/{zh,en}/ai-agent.md`（文档站 `/zh/docs/ai-agent`、`/en/docs/ai-agent`）和构建生成的 `public/llms*.txt`。
+> 给 Glaze 使用者看的 Agent 规则不在这里，见 `src/content/docs/{zh-CN,en}/ai-agent.md`（文档站 `/zh-CN/docs/ai-agent`、`/en/docs/ai-agent`）和构建生成的 `public/llms*.txt`。
 
 ## 1. 这是什么
 
 Glaze（釉）是一个以 shadcn Registry 形式分发的 React 界面库，同时带一个 Astro 文档站。仓库里有两部分：
 
 - **Registry 源码** `registry/glaze/`：组件、卡片、区块、页面、Token、样式。用户通过 `npx shadcn add @glaze/<name>` 把这些文件拷进自己的项目，所以这里的每个文件都必须能**单独**拷出去用。
-- **文档站** `src/`：Astro 7 + React 19 Islands，全部预渲染，部署在 Cloudflare Workers。简体中文与英文两套，路由都带语言前缀（`/zh/...`、`/en/...`），见 §7。
+- **文档站** `src/`：Astro 7 + React 19 Islands，全部预渲染，部署在 Cloudflare Workers。简体中文与英文两套，路由都带语言前缀（`/zh-CN/...`、`/en/...`），见 §7。
 
 技术栈：`@base-ui/react` 1.9、Tailwind CSS v4、Recharts 3、`@tanstack/react-form` / `react-table`、`@xyflow/react` + `elkjs`、`@dnd-kit/react`、`motion`、`@phosphor-icons/react`，以及仓库自带的 Glaze Icons（`glaze-icons/`）。包管理器是 pnpm。
 
@@ -54,15 +54,15 @@ scripts/
   sync-simple-icons.mjs   同步 Simple Icons（联网）
   i18n/catalog-en.mjs     catalog-meta 的英文版：组件简介与 data 属性、卡片名与槽位、区块与页面的简介和要点
   i18n/guidance-en.mjs    component-guidance 的英文版：何时选用、替代方案、键盘与减动效说明
-  i18n/api-zh.json        组件 Props 说明的中文（英文 JSDoc 原文 → 中文），只给 /zh 页面的 API 表用
+  i18n/api-zh.json        组件 Props 说明的中文（英文 JSDoc 原文 → 中文），只给 /zh-CN 页面的 API 表用
   i18n/examples-en.mjs    英文页示例数据：Vite 插件（`<模块>.en`）+ 覆盖检查 CLI
   i18n/examples-en/       示例、卡片预览、卡片、区块的中→英词典，每个源文件一份 JSON
 
 src/
-  content/docs/{zh,en}/*.md  文档页 Markdown（Astro Content Collections），中英文同名成对
+  content/docs/{zh-CN,en}/*.md  文档页 Markdown（Astro Content Collections），中英文同名成对
   pages/[locale]/         带语言前缀的路由：/<locale>、/<locale>/docs、/<locale>/docs/components/[slug]、
                           /<locale>/{cards,blocks,pages,icons}、/<locale>/search-index.json
-  pages/index.astro       按存储的偏好或浏览器语言跳到 /zh 或 /en
+  pages/index.astro       按存储的偏好或浏览器语言跳到 /zh-CN 或 /en
   pages/404.astro         把旧的无前缀路径（/docs、/cards……）跳到带语言前缀的地址
   pages/view/、source/    不分语言：/view/{cards,blocks,pages}/[slug]（不带文档站外框的预览）、/source/[kind]/[slug].json
   docs/i18n/              index.ts（语言列表、localizePath 等）、ui.ts（文档站界面文案）
@@ -101,7 +101,7 @@ src/
 
 - **依赖是从 import 语句自动分析的**（`analyzeFileDependencies`）。npm 依赖取包名；`@/components/{ui,cards,blocks}/<slug>` 与 `@/lib/<name>` 转成 `registryDependencies`，`@/components/icons/<名字>` 转成 `icon-<名字>`；用到 `glaze-*` 类名、`var(--glaze-*)` 或 `rounded-tile` 等圆角类会自动依赖 `@glaze/style`。所以 registry 代码里**只能**用这些别名导入彼此，不要用相对路径、不要从 `index.ts` barrel 导入、不要导入 `src/` 下的任何东西。新增 npm 依赖要同时加到 `package.json`。
 - 新增 `lib/*.ts` 时，要在 `build-registry.mjs` 里手动加条目，并在 `analyzeFileDependencies` 里加别名映射。
-- **Props 表来自文件中第一个导出的 interface**，属性上的 JSDoc 会成为说明列。把 `XxxProps` 放在文件靠前位置。JSDoc 用英文写；`/zh` 页面显示的中文在 `scripts/i18n/api-zh.json` 里按英文原文对照，新增或改动组件 Props 说明后在那里补中文，`pnpm run i18n:check` 会列出缺的。
+- **Props 表来自文件中第一个导出的 interface**，属性上的 JSDoc 会成为说明列。把 `XxxProps` 放在文件靠前位置。JSDoc 用英文写；`/zh-CN` 页面显示的中文在 `scripts/i18n/api-zh.json` 里按英文原文对照，新增或改动组件 Props 说明后在那里补中文，`pnpm run i18n:check` 会列出缺的。
 - **给 AI 读的内容全部是英文**：`registry.json`、`public/r/*.json` 的 `title` / `description`，以及 `public/llms*`。这些文字取自 `scripts/i18n/*.mjs` 的英文字段和源码里的英文 JSDoc，缺英文或混进中文时 `build:registry` 直接报错（代码块里引用的中文界面文案不算）。
 - `glaze.css` 中 `:root` 里的颜色变量必须在 `.dark` 里有对应值，缺了构建直接报错。
 
@@ -157,7 +157,7 @@ src/
 
 ### 数量变化
 
-增删条目后，下列位置写死了数量，需要一起更新：`README.md`、`package.json` 的 `description`、`docs/*.md`、`src/content/docs/{zh,en}/*.md`、`src/docs/i18n/ui.ts`，以及 `catalog-meta.mjs` / `build-registry.mjs` 里的注释。提交前用 `grep -rn --include='*.md' --exclude-dir=node_modules --exclude-dir=public '156 \|84 \|17 个\|19 个' .` 之类的命令查一遍。
+增删条目后，下列位置写死了数量，需要一起更新：`README.md`、`package.json` 的 `description`、`docs/*.md`、`src/content/docs/{zh-CN,en}/*.md`、`src/docs/i18n/ui.ts`，以及 `catalog-meta.mjs` / `build-registry.mjs` 里的注释。提交前用 `grep -rn --include='*.md' --exclude-dir=node_modules --exclude-dir=public '156 \|84 \|17 个\|19 个' .` 之类的命令查一遍。
 
 ## 6. Registry 代码规则
 
@@ -221,13 +221,13 @@ src/
 
 ### 多语言
 
-- 语言是 `zh`（默认）与 `en`，定义在 `src/docs/i18n/index.ts`。所有文档页都在 `src/pages/[locale]/` 下用 `getStaticPaths` 生成两份；`/view/*`、`/source/*`、`/r/*`、`/llms*` 不分语言。
+- 语言是 `zh-CN`（默认）与 `en`，定义在 `src/docs/i18n/index.ts`。所有文档页都在 `src/pages/[locale]/` 下用 `getStaticPaths` 生成两份；`/view/*`、`/source/*`、`/r/*`、`/llms*` 不分语言。
 - 站内链接一律加语言前缀：`.astro` 里用 `localizePath(path, locale)`，React 里用 router 的 `<Link to="/docs/...">`（自动加前缀）或 `useLocale()` + `localizePath`。不要写裸的 `href="/docs/..."`，旧路径只靠 404 页跳转兜底。
 - 文案不要写死在组件里。跨页面复用的界面文案放 `src/docs/i18n/ui.ts`（`getUi(locale)`）；只在一个页面用的大段文案，在该文件里放一份 `XXX_COPY: Record<Locale, …>`，英文版的类型取自中文版，缺字段 typecheck 会报错。
 - Island 通过 `GlazeProviders` 的 `locale` 拿到语言，内部组件用 `useLocale()`；`.astro` 页面把 `locale` 作为 prop 传给 Layout 和 Island。
 - 目录数据的英文字段（`descriptionEn`、`slotsEn`、`highlightsEn`……）由 `build:registry` 从 `scripts/i18n/*.mjs` 合并进生成的 JSON，展示时用 `pickLocale(locale, zh, en)`。这些英文字段同时是 Registry 与 llms 的唯一来源，新增条目必须写全。
 - `registry/glaze/lib` 里的中文说明（`NEUTRALS.use`、`MOTION_TOKENS` 等）属于发布给用户的源码，不加英文字段；文档站需要英文时在页面里按 key 映射（见 `FoundationsContent.tsx` 的 `TOKENS_EN`）。
-- 新增文档页时，`src/content/docs/zh/` 与 `en/` 同名各写一份，Markdown 里的站内链接带上对应的 `/zh` 或 `/en` 前缀。
+- 新增文档页时，`src/content/docs/zh-CN/` 与 `en/` 同名各写一份，Markdown 里的站内链接带上对应的 `/zh-CN` 或 `/en` 前缀。
 - 示例数据（组件示例、卡片预览、卡片与区块源码里的默认数据和文案，以及 `ui/` 组件和 `lib/{social,tokens,topology}.ts` 自带的中文文案）不复制源码：英文页导入 `<模块>.en`（如 `@/docs/examples/card-previews.en`），`scripts/i18n/examples-en.mjs` 里的 Vite 插件读原文件，按 `scripts/i18n/examples-en/<分组>/<文件名>.json` 把中文片段换成英文，并把它导入的卡片、区块、示例、`ui/` 组件和上述 `lib` 文件也换成 `.en` 版本。中文源码照常写，不用为英文改结构。
   - 词典的键是源码里的原样子串，最长优先、全文件替换，所以示例的渲染和 `code` 字符串一起被翻译。语序不同时用包含插值的长键（`"已选 ${count} 项": "${count} selected"`）；`'zh-CN'` 之类的非中文片段也可以作键。
   - 改了示例、卡片或区块里的中文后，跑 `node scripts/i18n/examples-en.mjs report <文件>` 看缺哪些、替换后有没有语法错误，`todo <文件>` 输出带空值的词典骨架；`pnpm run i18n:check` 全部归零再提交。缺译不会让构建失败，英文页会显示中文原文。
@@ -236,7 +236,7 @@ src/
 
 ## 8. 文案规范
 
-一句话：**能用界面表达的不写字；必须写的，写用户平时会说的话。** 适用于 `registry/glaze/` 的默认文案与示例数据、`src/` 的文档站界面、`src/content/docs/{zh,en}/*.md`、`scripts/catalog-meta.mjs` 与 `scripts/i18n/*.mjs` 里的名称与简介。
+一句话：**能用界面表达的不写字；必须写的，写用户平时会说的话。** 适用于 `registry/glaze/` 的默认文案与示例数据、`src/` 的文档站界面、`src/content/docs/{zh-CN,en}/*.md`、`scripts/catalog-meta.mjs` 与 `scripts/i18n/*.mjs` 里的名称与简介。
 
 ### 少写
 

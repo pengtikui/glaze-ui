@@ -70,7 +70,7 @@ import { DURATION, EASE_STANDARD, PRESS_CLASS } from '@/lib/motion'
 }
 ```
 
-若只替换长文排版区字体，在容器上覆盖 `--typeset-font-heading`、`--typeset-font-body`、`--typeset-font-mono` 即可（见 [排版](/zh/docs/typeset)）。
+若只替换长文排版区字体，在容器上覆盖 `--typeset-font-heading`、`--typeset-font-body`、`--typeset-font-mono` 即可（见 [排版](/zh-CN/docs/typeset)）。
 
 ## 暗色模式
 

@@ -183,7 +183,7 @@ export function SelectionGuideIsland({
                     <h2 className="m-0 font-glaze-display text-[20px] font-semibold text-glaze-n900">
                       {locale === 'en' ? group.enTitle : group.title}
                     </h2>
-                    {locale === 'zh' && (
+                    {locale === 'zh-CN' && (
                       <span className="hidden text-[12px] text-glaze-n600 sm:inline">
                         {group.enTitle}
                       </span>
@@ -217,7 +217,7 @@ export function SelectionGuideIsland({
                             <span className="font-glaze-display text-[14px] font-semibold text-glaze-sky-900 group-hover:text-glaze-periwinkle-700">
                               {item.title}
                             </span>
-                            {locale === 'zh' && (
+                            {locale === 'zh-CN' && (
                               <span className="text-[12px] text-glaze-n600">{item.cnTitle}</span>
                             )}
                             <ArrowRight

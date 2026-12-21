@@ -336,7 +336,7 @@ const HOME_COPY_ZH = {
 type HomeCopy = typeof HOME_COPY_ZH
 
 const HOME_COPY: Record<Locale, HomeCopy> = {
-  zh: HOME_COPY_ZH,
+  'zh-CN': HOME_COPY_ZH,
   en: {
     periodSummary: { day: 'Active today · peak 94', week: 'Last 7 days · growing', month: 'This month · new high' },
     weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],

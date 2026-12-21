@@ -67,7 +67,7 @@ const TYPESET_COPY_ZH = {
 }
 
 const TYPESET_COPY: Record<Locale, typeof TYPESET_COPY_ZH> = {
-  zh: TYPESET_COPY_ZH,
+  'zh-CN': TYPESET_COPY_ZH,
   en: {
     presetLabels: { default: 'default', docs: 'docs', chat: 'chat', reading: 'reading', compact: 'compact' },
     presetNotes: {

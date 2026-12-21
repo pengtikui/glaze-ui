@@ -100,7 +100,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
                         )}
                       </td>
                       <td className="px-4 py-2.5 text-glaze-n700">
-                        {(locale === 'zh' && prop.descriptionZh) || prop.description || '—'}
+                        {(locale === 'zh-CN' && prop.descriptionZh) || prop.description || '—'}
                       </td>
                     </tr>
                   ))}

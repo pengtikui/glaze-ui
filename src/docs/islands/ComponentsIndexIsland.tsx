@@ -69,7 +69,7 @@ export function ComponentsIndexIsland({
                       <span className="font-glaze-display text-[15px] font-semibold text-glaze-sky-900 group-hover:text-glaze-periwinkle-700">
                         {c.title}
                       </span>
-                      {locale === 'zh' && (
+                      {locale === 'zh-CN' && (
                         <span className="truncate text-[12px] text-glaze-n600">{c.cnTitle}</span>
                       )}
                     </div>

@@ -26,8 +26,8 @@ const latinFont = (name, cssVariable, weights, styles = ['normal']) => ({
 export default defineConfig({
   site: 'https://github.com/pengtikui/glaze-ui',
   i18n: {
-    locales: ['zh', 'en'],
-    defaultLocale: 'zh',
+    locales: ['zh-CN', 'en'],
+    defaultLocale: 'zh-CN',
     routing: {
       prefixDefaultLocale: true,
       redirectToDefaultLocale: false,
