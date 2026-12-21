@@ -71,7 +71,7 @@ function SiteHeaderShell({
                           className={cn(
                             'rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
                             active
-                              ? 'bg-glaze-n0 text-glaze-accent-700'
+                              ? 'bg-glaze-n0 text-glaze-n900'
                               : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
                           )}
                         >
@@ -100,7 +100,7 @@ function SiteHeaderShell({
                             className={cn(
                               'flex items-center justify-between gap-2 rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
                               active
-                                ? 'bg-glaze-n0 text-glaze-accent-700'
+                                ? 'bg-glaze-n0 text-glaze-n900'
                                 : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
                             )}
                           >
