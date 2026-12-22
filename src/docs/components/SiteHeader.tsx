@@ -150,7 +150,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                 size={30}
                 className="shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
               />
-              <span className="font-glaze-display text-base font-semibold tracking-tight text-glaze-n900">
+              <span className="font-glaze-display text-base font-semibold tracking-tight whitespace-nowrap text-glaze-n900 max-[359px]:sr-only">
                 Glaze UI
               </span>
             </Link>
@@ -168,7 +168,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                   key={item.to}
                   to={item.to}
                   className={cn(
-                    'rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap no-underline transition-colors duration-150',
+                    'rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap no-underline transition-colors duration-150 xl:px-3.5',
                     active
                       ? 'bg-glaze-inverse text-glaze-on-inverse'
                       : 'text-glaze-n700 hover:bg-glaze-canvas hover:text-glaze-n900',
@@ -187,11 +187,11 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               onClick={() => setSearch(true)}
               onPointerEnter={() => preloadSearch(locale)}
               onFocus={() => preloadSearch(locale)}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-glaze-n0 px-3.5 text-sm font-medium text-glaze-n600 transition-colors hover:bg-glaze-n100/80 hover:text-glaze-n900"
+              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-glaze-n0 px-3 text-sm font-medium text-glaze-n600 transition-colors hover:bg-glaze-n100/80 hover:text-glaze-n900 sm:px-3.5"
             >
               <MagnifyingGlass size={15} weight="bold" />
-              <span>{ui.nav.search}</span>
-              <Kbd className="hidden bg-glaze-canvas px-2 sm:inline-flex">⌘K</Kbd>
+              <span className="max-sm:sr-only">{ui.nav.search}</span>
+              <Kbd className="hidden bg-glaze-canvas px-2 sm:inline-flex lg:max-xl:hidden">⌘K</Kbd>
             </button>
 
             <Menu>
@@ -201,8 +201,8 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                 className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-xs font-medium text-glaze-n800 transition-colors outline-none glaze-focus hover:bg-glaze-n100/80 hover:text-glaze-n900 data-popup-open:bg-glaze-n100/80"
               >
                 <Translate size={15} weight="bold" className="text-glaze-n600" />
-                <span>{LOCALE_LABELS[locale].short}</span>
-                <CaretDown size={12} weight="bold" className="text-glaze-n600" />
+                <span className="max-sm:hidden">{LOCALE_LABELS[locale].short}</span>
+                <CaretDown size={12} weight="bold" className="text-glaze-n600 max-sm:hidden" />
               </MenuTrigger>
               <MenuContent align="end" className="min-w-36">
                 <MenuRadioGroup value={locale} onValueChange={handleSwitchLocale}>
@@ -224,7 +224,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               aria-label={ui.nav.githubAriaLabel}
               title="GitHub: pengtikui/glaze-ui"
               className={cn(
-                'inline-flex h-10 w-10 items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 no-underline transition-colors hover:bg-glaze-n100/80',
+                'hidden h-10 w-10 items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 no-underline sm:inline-flex transition-colors hover:bg-glaze-n100/80',
                 PRESS_CLASS,
               )}
             >
@@ -242,14 +242,14 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               )}
             >
               <Robot size={15} weight="duotone" />
-              <span>llms.txt</span>
+              <span className="lg:max-xl:sr-only">llms.txt</span>
             </a>
           </div>
         </div>
       </header>
 
       {/* Mobile Secondary Pill Nav */}
-      <div className="flex items-center gap-1.5 overflow-x-auto bg-glaze-canvas px-4 pb-2.5 md:hidden">
+      <div className="flex items-center gap-1.5 overflow-x-auto bg-glaze-canvas px-4 pb-2.5 sm:px-6 lg:hidden">
         {topNav.map((item) => {
           const active = item.match(strippedPath)
           return (
