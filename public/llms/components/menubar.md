@@ -18,6 +18,7 @@ npx shadcn@latest add @glaze/menubar
 ## When to Use & Alternatives
 
 - Horizontal top command bar with multiple menus (File / Edit / View) in desktop editors, IDEs, or workbenches
+- Long menus: wrap MenubarMenu or MenubarSub in MenuFilterProvider to add a search box
 - MenubarShortcut displays the key combination. Bind the shortcut in your app
 
 | Alternative | When to Choose It Instead |
@@ -69,7 +70,7 @@ Inherits standard Base UI / HTML element props.
 
 ### MenubarRadioGroup
 
-Extends: `React.ComponentProps<typeof MenuRadioGroup>`
+Extends: `BaseMenu.RadioGroup.Props<Value>`
 
 Inherits standard Base UI / HTML element props.
 
@@ -203,7 +204,7 @@ export function MenubarCheckboxItem(props: React.ComponentProps<typeof MenuCheck
   return <MenuCheckboxItem data-slot="menubar-checkbox-item" {...props} />
 }
 
-export function MenubarRadioGroup(props: React.ComponentProps<typeof MenuRadioGroup>) {
+export function MenubarRadioGroup<Value = any>(props: BaseMenu.RadioGroup.Props<Value>) {
   return <MenuRadioGroup data-slot="menubar-radio-group" {...props} />
 }
 

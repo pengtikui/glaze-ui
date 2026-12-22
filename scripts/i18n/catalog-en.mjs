@@ -104,7 +104,7 @@ export const COMPONENTS_EN = {
     },
   },
 
-  // 2. Forms & Inputs (24)
+  // 2. Forms & Inputs (25)
   button: {
     description: 'Pill-shaped button in 7 variants with ButtonGroup composition.',
     dataAttributes: {
@@ -135,6 +135,14 @@ export const COMPONENTS_EN = {
     dataAttributes: {
       'data-filled': 'Present when the slot contains a character',
       'data-focused': 'Present when the slot is focused',
+    },
+  },
+  'password-field': {
+    description: 'Password input with a show / hide button.',
+    dataAttributes: {
+      'data-revealed': 'Present while the password is shown as plain text',
+      'data-disabled': 'Present when the input and button are disabled',
+      'data-invalid': 'Present when validation fails inside a Field',
     },
   },
   checkbox: {
@@ -287,15 +295,24 @@ export const COMPONENTS_EN = {
     },
   },
 
-  // 3. Selection & Menus (8)
+  // 3. Selection & Menus (9)
   select: {
-    description: 'Dropdown select control with option groups.',
+    description: 'Dropdown select control with option groups and search.',
     dataAttributes: {
       'data-popup-open': 'Present when the dropdown list is open',
       'data-highlighted': 'Present on the keyboard- or pointer-highlighted item',
       'data-selected': 'Present on the currently selected item',
       'data-starting-style': 'Present on the initial enter animation frame',
       'data-ending-style': 'Present on the final exit animation frame',
+    },
+  },
+  listbox: {
+    description: 'Always-visible option list for single or multiple selection.',
+    dataAttributes: {
+      'data-selected': 'Present on a selected option',
+      'data-highlighted': 'Present on the focused option',
+      'data-disabled': 'Present when the option or the whole list is disabled',
+      'data-orientation': 'List orientation (vertical | horizontal)',
     },
   },
   combobox: {
@@ -322,7 +339,7 @@ export const COMPONENTS_EN = {
     },
   },
   menu: {
-    description: 'Dropdown menu triggered by a button.',
+    description: 'Dropdown menu triggered by a button, with optional search.',
     dataAttributes: {
       'data-popup-open': 'Present when the menu is open',
       'data-highlighted': 'Present on the focused menu item',

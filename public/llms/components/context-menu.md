@@ -19,6 +19,7 @@ npx shadcn@latest add @glaze/context-menu
 
 - Right-click shortcuts on table rows, file tree nodes, canvas elements, or chat messages
 - Tucks frequent secondary actions into right-click to avoid cluttering every row with icon buttons
+- Long submenus: wrap ContextMenuSub in MenuFilterProvider to add a search box. The context menu itself is not searchable
 - ContextMenuShortcut displays the key combination. Bind the shortcut in your app
 
 | Alternative | When to Choose It Instead |
@@ -71,7 +72,7 @@ Inherits standard Base UI / HTML element props.
 
 ### ContextMenuRadioGroup
 
-Extends: `React.ComponentProps<typeof MenuRadioGroup>`
+Extends: `BaseMenu.RadioGroup.Props<Value>`
 
 Inherits standard Base UI / HTML element props.
 
@@ -137,6 +138,7 @@ Inherits standard Base UI / HTML element props.
 ```tsx
 import * as React from 'react'
 import { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'
+import type { Menu as BaseMenu } from '@base-ui/react/menu'
 import { cn } from 'cn'
 import { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
 import {
@@ -221,7 +223,7 @@ export function ContextMenuCheckboxItem(props: React.ComponentProps<typeof MenuC
   return <MenuCheckboxItem data-slot="context-menu-checkbox-item" {...props} />
 }
 
-export function ContextMenuRadioGroup(props: React.ComponentProps<typeof MenuRadioGroup>) {
+export function ContextMenuRadioGroup<Value = any>(props: BaseMenu.RadioGroup.Props<Value>) {
   return <MenuRadioGroup data-slot="context-menu-radio-group" {...props} />
 }
 

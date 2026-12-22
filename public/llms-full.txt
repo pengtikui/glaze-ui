@@ -2,7 +2,7 @@
 
 # Glaze UI — Getting Started & Registry Setup
 
-Glaze is an accessible React 19 design system built on **Base UI 1.9** (`@base-ui/react`), **Tailwind CSS v4**, **Recharts v3**, **Phosphor Icons** (`@phosphor-icons/react`), and **shadcn/ui Registry**.
+Glaze is an accessible React 19 design system built on **Base UI 1.10** (`@base-ui/react`), **Tailwind CSS v4**, **Recharts v3**, **Phosphor Icons** (`@phosphor-icons/react`), and **shadcn/ui Registry**.
 
 ## 1. Configure `components.json`
 
@@ -66,7 +66,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ## 3. Install Components, Cards, Blocks, or Full Pages
 
 ```bash
-# Install UI primitives & charts (115 available)
+# Install UI primitives & charts (117 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
 # Install Bento business cards (171 available)
@@ -102,7 +102,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 1. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
 2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 49 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
 3. **Cards** (`@/components/cards/*`, URL `/cards`): 171 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
-4. **UI Components** (`@/components/ui/*`): 115 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
+4. **UI Components** (`@/components/ui/*`): 117 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
 - Default font stacks (all SIL OFL): `--font-display` and `--font-sans` pair `IBM Plex Sans` with `Noto Sans SC` (falling back to native OS fonts when webfonts are not loaded); `--font-mono` pairs `IBM Plex Mono` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
@@ -141,7 +141,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **Glass on pastel tiles**: use `glass(0.6)` from `@/lib/tokens` or the `glaze-glass-60` utility instead of `bg-white/60`. Per-tile foregrounds come from `theme.ink` / `theme.onInk`; detect the white tile with `theme.id === 'white'`; build translucent colors with `alpha(color, 25)`.
 - **Overlays** (`.glaze-popup`, Dialog, Drawer, Toast, `.glaze-elevated`) automatically use a one-step-lifted neutral scale in dark. Add `.light` / `.dark` to any container to pin a sub-tree to one theme.
 
-## Base UI v1.9 Conventions (DO NOT USE RADIX PATTERNS)
+## Base UI v1.10 Conventions (DO NOT USE RADIX PATTERNS)
 - **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<DialogTrigger render={<Button>Open</Button>} />`).
 - Import directly from single component files: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`, `@/lib/motion`.
 - Utility class merger is `import { cn } from 'cn'` (`shadcn-ui/cn`).
@@ -272,18 +272,18 @@ export function DailyDashboard() {
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **115 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **117 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
 
 1. **Full Page?** Check the 19 Pages first for reference layouts, navigation shells, and palette recipes.
 2. **Business Section / Workflow?** Check the 49 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
 3. **Bento Card / Widget?** Check the 171 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
-4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 115 UI primitives.
+4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 117 UI primitives.
 
 ## Intent-to-Asset Routing (Start Here)
 
 | User Requirement / Intent | Check Block First | Check Card Next | Atomic UI Fallback |
 | --- | --- | --- | --- |
-| Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `otp-field`, `stepper` |
+| Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `password-field`, `otp-field`, `stepper` |
 | Dashboard KPIs & metrics | `dashboard-kpi-overview-block`, `analytics-growth-block` | `metric-card`, `spark-metric-card`, `multi-metric-card`, `hero-metric-card`, `compare-card` | `tile`, `rolling-number`, `spark-chart` |
 | CRUD admin table + drawer | `data-management-block`, `audit-log-block`, `csv-import-block` | `data-table-card` | `data-table`, `drawer`, `dialog`, `action-bar` |
 | Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-summary-card` | `meter`, `progress`, `tabs`, `table` |
@@ -311,6 +311,9 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **115 UI Components*
 | Custom floating bulk-selection bottom bar | `ActionBar` (`@glaze/action-bar`) |
 | Custom empty state / loading skeleton | `EmptyState` (`@glaze/empty-state`) / `Skeleton` (`@glaze/skeleton`) |
 | Custom click-to-edit inline title/cell | `InlineEdit` (`@glaze/inline-edit`) |
+| Custom password input with an eye button | `PasswordField` (`@glaze/password-field`) |
+| Custom search box inside a dropdown or menu | `SelectFilterProvider` (`@glaze/select`) / `MenuFilterProvider` (`@glaze/menu`) |
+| Custom always-visible selectable list | `Listbox` (`@glaze/listbox`) |
 | Custom 6-digit verification code inputs | `OTPField` (`@glaze/otp-field`) or `OtpVerifyCard` |
 | Custom drag-and-drop file uploader | `FileUpload` (`@glaze/file-upload`) or `FileDropzoneCard` |
 | Custom star rating widget | `Rating` (`@glaze/rating`) or `RatingCard` |
@@ -325,10 +328,11 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **115 UI Components*
 
 | Component | Best For | Avoid / Pick Instead |
 | --- | --- | --- |
-| [Select](/llms/components/select.md) | 5–15 fixed single-select form options without search | More than 15 options needing filtering, or multi-select tags (use Combobox) |
+| [Select](/llms/components/select.md) | Fixed form options, with optional search inside the dropdown (SelectFilterProvider) | Typing is the main way to find an option, or multi-select tags (use Combobox) |
+| [Listbox](/llms/components/listbox.md) | Single- or multi-select lists that stay visible on the page, with range selection | The value is submitted with a form (use Select, RadioGroup, or CheckboxGroup) |
 | [Combobox](/llms/components/combobox.md) | Searchable single-select on large lists, or chip multi-select (ComboboxTagInput) | Users can keep arbitrary text outside the list (use Autocomplete) |
 | [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions | Value must be constrained to predefined options (use Combobox / Select) |
-| [Menu](/llms/components/menu.md) | Button-triggered action commands and nested submenus | Selecting a form value displayed on the trigger (use Select) |
+| [Menu](/llms/components/menu.md) | Button-triggered action commands and nested submenus, searchable when long (MenuFilterProvider) | Selecting a form value displayed on the trigger (use Select) |
 | [ContextMenu](/llms/components/context-menu.md) | Right-click actions on table rows, nodes, or canvas items | Needs an always-visible button for touch devices (use Menu) |
 | [Command](/llms/components/command.md) | Global search, navigation, and command execution palette | Dropdown filter for a single form field (use Combobox) |
 | [Menubar](/llms/components/menubar.md) | Horizontal desktop command bar with multiple menus | Multi-column marketing or docs site navigation (use NavigationMenu) |
@@ -379,7 +383,8 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **115 UI Components*
 | [Input](/llms/components/input.md) | Single-line text, search inputs, and prefix/suffix groups (InputGroup) | Multi-line text (use Textarea) or bounded stepped numbers (use NumberField) |
 | [Textarea](/llms/components/textarea.md) | Multi-line notes and long-text form fields | Composite AI chat composer (use AiPromptInput) |
 | [NumberField](/llms/components/number-field.md) | Exact numbers with step, min/max bounds, and stepper buttons | Visual range dragging (use Slider) or digit strings like phone numbers (use Input) |
-| [OTPField](/llms/components/otp-field.md) | Fixed-length segmented entry for verification or TOTP codes | Variable-length text or passwords (use Input) |
+| [OTPField](/llms/components/otp-field.md) | Fixed-length segmented entry for verification or TOTP codes | Variable-length text (use Input) or passwords (use PasswordField) |
+| [PasswordField](/llms/components/password-field.md) | Password and token entry with a show / hide button | Fixed-length verification codes (use OTPField) |
 | [InlineEdit](/llms/components/inline-edit.md) | Read-first titles or notes edited in place on click | Always-editable standard form fields (use Input) |
 | [Slider](/llms/components/slider.md) | Single or range dragging along a continuous or marked scale (SliderMarks) | Exact digit entry over a wide span (use NumberField) |
 | [DatePicker](/llms/components/date-picker.md) | Form field opening a popover for single date or date-range picking | Calendar must stay visible inline on the page (use Calendar) |
@@ -725,7 +730,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 ---
 
-# UI Components API Reference (115 Components)
+# UI Components API Reference (117 Components)
 
 ## Grid — `@glaze/grid`
 
@@ -1034,7 +1039,7 @@ Single-line text input with optional leading and trailing addons.
 - Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: Single-line text, email, search queries, or prefix/suffix compositions (InputGroup)
-- Alternatives: Textarea (Multi-line notes, long descriptions, or text requiring line breaks); NumberField (Numeric values with min/max bounds, steps, or increment/decrement buttons); InlineEdit (Read-first text that switches to inline editing on click); Autocomplete (Free-text input with live dropdown suggestions)
+- Alternatives: Textarea (Multi-line notes, long descriptions, or text requiring line breaks); NumberField (Numeric values with min/max bounds, steps, or increment/decrement buttons); InlineEdit (Read-first text that switches to inline editing on click); Autocomplete (Free-text input with live dropdown suggestions); PasswordField (Passwords or tokens that need a show / hide button)
 
 **Input Props:**
 - `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
@@ -1083,13 +1088,30 @@ Segmented verification code input with paste support.
 - Base UI: `@base-ui/react/otp-field` (https://base-ui.com/react/components/otp-field)
 - Registry Deps: @glaze/style
 - When to use: Fixed-length segmented entry for SMS codes, TOTP passcodes, or invite codes
-- Alternatives: Input (Variable-length text or standard passwords)
+- Alternatives: PasswordField (Sign-in passwords and other variable-length secrets); Input (Plain variable-length text)
 - Keys: `← / →` Move the cursor between slots · `Backspace` Delete the current digit and move back. In an empty slot, delete the previous digit. The remaining digits shift left · `⌘V / Ctrl+V` Paste a code across the slots
 
 **OTPField Props:**
 - `surface: 'soft' | 'white'` = `'soft'` — Slot background: soft on white cards, white on the page background
 
 **Data Attributes:** `data-filled` (Present when the slot contains a character), `data-focused` (Present when the slot is focused)
+
+## PasswordField — `@glaze/password-field`
+
+Password input with a show / hide button.
+- Install: `npx shadcn@latest add @glaze/password-field`
+- Import: `import { PasswordField, PasswordFieldGroup, PasswordFieldInput, PasswordFieldToggle, PasswordFieldToggleIndicator } from '@/components/ui/password-field'`
+- Base UI: `@base-ui/react/password-field` (https://base-ui.com/react/components/password-field)
+- Registry Deps: @glaze/motion, @glaze/style
+- When to use: Sign-in, sign-up, and change-password fields, or API tokens that should be masked; Set autoComplete="new-password" for sign-up and password changes, and autoComplete="off" for tokens
+- Alternatives: OTPField (Fixed-length SMS codes or one-time passcodes); Input (Single-line text that does not need masking); KeyValueList (Displaying an existing secret without editing it)
+- Keys: `Tab` Move from the input to the show password button · `Space / Enter` Show or hide the password while the button is focused
+
+**PasswordFieldGroup Props:**
+- `surface: 'soft' | 'white'` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: 'sm' | 'md'` = `'md'` — Height: sm 32px, md 40px
+
+**Data Attributes:** `data-revealed` (Present while the password is shown as plain text), `data-disabled` (Present when the input and button are disabled), `data-invalid` (Present when validation fails inside a Field)
 
 ## Checkbox — `@glaze/checkbox`
 
@@ -1522,23 +1544,45 @@ Compact circular color picker preconfigured with 9 pastel hues.
 
 ## Select — `@glaze/select`
 
-Dropdown select control with option groups.
+Dropdown select control with option groups and search.
 - Install: `npx shadcn@latest add @glaze/select`
-- Import: `import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, SelectGroup, SelectLabel, SelectSeparator } from '@/components/ui/select'`
+- Import: `import { Select, SelectFilterProvider, useSelectFilter, SelectTrigger, SelectValue, SelectContent, SelectList, SelectInput, SelectClear, SelectEmpty, SelectItem, SelectGroup, SelectLabel, SelectSeparator } from '@/components/ui/select'`
 - Base UI: `@base-ui/react/select` (https://base-ui.com/react/components/select)
-- Registry Deps: @glaze/motion, @glaze/style
-- When to use: Single selection from 5–15 fixed options without keyword filtering; Form fields such as status, country, role, or sort order
-- Alternatives: Combobox (More than 15 options needing type-to-filter, or multi-select tags (ComboboxTagInput)); Autocomplete (Allowing arbitrary user text outside the suggestion list); SegmentedControl (2–4 short options that are faster to click inline); Menu (Items execute actions or commands instead of selecting a form value)
-- Keys: `Space / Enter / ↓` Open the option list · `↑ / ↓` Highlight the previous or next option · `Enter` Select the highlighted option and close the list. In multiple mode, toggle the option and keep the list open · `Esc` Close the list and keep the current selection
+- Registry Deps: @glaze/input, @glaze/motion, @glaze/style
+- When to use: Single or multiple selection from fixed options, collapsed afterward with the result shown on the trigger; Form fields such as status, country, role, or sort order; Longer lists: wrap it in SelectFilterProvider to add a search box at the top of the dropdown
+- Alternatives: Combobox (Typing directly into the field to find an option, or multi-select tags (ComboboxTagInput)); Listbox (Options that stay visible on the page and are not submitted with a form); Autocomplete (Allowing arbitrary user text outside the suggestion list); SegmentedControl (2–4 short options that are faster to click inline); Menu (Items execute actions or commands instead of selecting a form value)
+- Keys: `Space / Enter / ↓` Open the option list · `↑ / ↓` Highlight the previous or next option · `Enter` Select the highlighted option and close the list. In multiple mode, toggle the option and keep the list open · `Esc` Close the list and keep the current selection · `A–Z` Filter the open list inside SelectFilterProvider
 
 **SelectTrigger Props:**
 - `size: 'sm' | 'md'` = `'md'` — Height: sm 32px, md 40px
 - `surface: 'soft' | 'white'` = `'soft'` — Background: soft on white cards, white on the page background
 
+**SelectInput Props:**
+- `className: string` — Goes on the input shell
+
 **SelectItem Props:**
 - `description: React.ReactNode` — Extra line of info below the option label
 
 **Data Attributes:** `data-popup-open` (Present when the dropdown list is open), `data-highlighted` (Present on the keyboard- or pointer-highlighted item), `data-selected` (Present on the currently selected item), `data-starting-style` (Present on the initial enter animation frame), `data-ending-style` (Present on the final exit animation frame)
+
+## Listbox — `@glaze/listbox`
+
+Always-visible option list for single or multiple selection.
+- Install: `npx shadcn@latest add @glaze/listbox`
+- Import: `import { Listbox, ListboxLabel, ListboxList, ListboxItem, ListboxGroup, ListboxGroupLabel } from '@/components/ui/listbox'`
+- Base UI: `@base-ui/react/listbox` (https://base-ui.com/react/components/listbox)
+- Registry Deps: @glaze/style
+- When to use: Options that stay visible in a card, sidebar, or settings page and are picked with one click; Range selection, modifier-key multi-select, or arrow-key switching like a file list
+- Alternatives: Select (Values submitted with a form, or lists that should collapse to save space); RadioGroup (2–6 mutually exclusive options in a form); CheckboxGroup (Options in a form that can be checked together); Menu (Items that run an action instead of selecting a value)
+- Keys: `↑ / ↓` Move focus. Use ← / → in a horizontal list · `Home / End` Jump to the first or last option · `Space / Enter` Select the focused option, or toggle it in multiple mode · `Shift + ↑ / Shift + ↓` Grow or shrink the selected range in multiple mode · `A–Z` Jump to the option starting with the typed text
+
+**ListboxList Props:**
+- `className: string`
+
+**ListboxItem Props:**
+- `description: React.ReactNode` — Extra line of info below the option label
+
+**Data Attributes:** `data-selected` (Present on a selected option), `data-highlighted` (Present on the focused option), `data-disabled` (Present when the option or the whole list is disabled), `data-orientation` (List orientation (vertical | horizontal))
 
 ## Combobox — `@glaze/combobox`
 
@@ -1547,8 +1591,8 @@ Searchable dropdown select supporting single and multiple values.
 - Import: `import { Combobox, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxContent, ComboboxList, ComboboxEmpty, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxSeparator, ComboboxCollection, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxTagInput, useComboboxAnchor } from '@/components/ui/combobox'`
 - Base UI: `@base-ui/react/combobox` (https://base-ui.com/react/components/combobox)
 - Registry Deps: @glaze/input, @glaze/motion, @glaze/style
-- When to use: Large option sets (> 15) needing live type-to-filter while constraining values to valid candidates; Multi-select chip input (ComboboxTagInput)
-- Alternatives: Select (Small option sets (≤ 10) without search filtering); Autocomplete (Free-text entry where suggestions are optional hints); Command (Global search, page navigation, or command execution)
+- When to use: Finding an option mainly by typing, where the input itself is the entry point and values stay constrained to the list; Multi-select chip input (ComboboxTagInput)
+- Alternatives: Select (Opening a list first, with search only as an aid (SelectFilterProvider)); Autocomplete (Free-text entry where suggestions are optional hints); Command (Global search, page navigation, or command execution)
 - Keys: `↑ / ↓` Move the highlight through filtered results · `Enter` Select the highlighted item or toggle it in multiple mode. ComboboxTagInput adds the typed text as a tag · `Backspace` When the input is empty, remove the last chip. In ComboboxTagInput, press once to mark the last tag and again to remove it · `Esc` Close the dropdown list
 
 **ComboboxInput Props:**
@@ -1606,7 +1650,7 @@ A palette for finding pages and running commands.
 - Import: `import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandLoading, CommandGroup, CommandSeparator, CommandItem, CommandShortcut, CommandFooter } from '@/components/ui/command'`
 - Registry Deps: @glaze/kbd, @glaze/motion, @glaze/style
 - When to use: Search pages, navigate, and run commands from one palette; CommandShortcut displays the key combination. Bind the shortcut in your app
-- Alternatives: Combobox (Dropdown search for a single form field); Menu (Small fixed list of actions without keyword search)
+- Alternatives: Combobox (Dropdown search for a single form field); Menu (One group of actions behind a single button, not a search across pages)
 - Keys: `⌘K / Ctrl+K` Bind this shortcut in your app to open CommandDialog · `↑ / ↓` Move between matching commands · `Enter` Run the highlighted command · `Esc` Dismiss CommandDialog
 
 **Command Props:**
@@ -1623,14 +1667,17 @@ A palette for finding pages and running commands.
 
 ## Menu — `@glaze/menu`
 
-Dropdown menu triggered by a button.
+Dropdown menu triggered by a button, with optional search.
 - Install: `npx shadcn@latest add @glaze/menu`
-- Import: `import { Menu, MenuTrigger, MenuPortal, MenuContent, MenuItem, MenuLinkItem, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuGroup, MenuLabel, MenuSeparator, MenuShortcut, MenuSub, MenuSubTrigger, MenuSubContent } from '@/components/ui/menu'`
+- Import: `import { Menu, MenuFilterProvider, useMenuFilter, MenuTrigger, MenuPortal, MenuContent, MenuList, MenuInput, MenuClear, MenuEmpty, MenuItem, MenuLinkItem, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuGroup, MenuLabel, MenuSeparator, MenuShortcut, MenuSub, MenuSubTrigger, MenuSubContent } from '@/components/ui/menu'`
 - Base UI: `@base-ui/react/menu` (https://base-ui.com/react/components/menu)
-- Registry Deps: @glaze/kbd, @glaze/motion, @glaze/style
-- When to use: Button-triggered dropdown of actions (edit, duplicate, export, delete) and submenus; Items run commands or toggle settings rather than acting as a form value picker; MenuShortcut displays the key combination. Bind the shortcut in your app
-- Alternatives: Select (Picking a value and displaying it on the trigger button); ContextMenu (Right-click menu on canvas items, rows, or cards); Popover (Floating panel containing forms, sliders, or custom rich content)
-- Keys: `Enter / Space / ↓` Open the menu · `↑ / ↓` Move between menu items · `→ / ←` Open or close a submenu · `Esc` Close menu and restore focus
+- Registry Deps: @glaze/input, @glaze/kbd, @glaze/motion, @glaze/style
+- When to use: Button-triggered dropdown of actions (edit, duplicate, export, delete) and submenus; Items run commands or toggle settings rather than acting as a form value picker; Longer menus: wrap it in MenuFilterProvider to add a search box at the top; MenuShortcut displays the key combination. Bind the shortcut in your app
+- Alternatives: Select (Picking a value and displaying it on the trigger button); ContextMenu (Right-click menu on canvas items, rows, or cards); Command (Searching pages and commands across the whole app); Popover (Floating panel containing forms, sliders, or custom rich content)
+- Keys: `Enter / Space / ↓` Open the menu · `↑ / ↓` Move between menu items · `→ / ←` Open or close a submenu · `Esc` Close menu and restore focus · `A–Z` Filter the open menu inside MenuFilterProvider
+
+**MenuInput Props:**
+- `className: string` — Goes on the input shell
 
 **MenuItem Props:**
 - `variant: 'default' | 'danger'` = `'default'` — `danger` for destructive actions such as delete
@@ -1644,7 +1691,7 @@ Menu opened by right-clicking a target area.
 - Import: `import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuGroup, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent } from '@/components/ui/context-menu'`
 - Base UI: `@base-ui/react/context-menu` (https://base-ui.com/react/components/context-menu)
 - Registry Deps: @glaze/menu, @glaze/motion
-- When to use: Right-click shortcuts on table rows, file tree nodes, canvas elements, or chat messages; Tucks frequent secondary actions into right-click to avoid cluttering every row with icon buttons; ContextMenuShortcut displays the key combination. Bind the shortcut in your app
+- When to use: Right-click shortcuts on table rows, file tree nodes, canvas elements, or chat messages; Tucks frequent secondary actions into right-click to avoid cluttering every row with icon buttons; Long submenus: wrap ContextMenuSub in MenuFilterProvider to add a search box. The context menu itself is not searchable; ContextMenuShortcut displays the key combination. Bind the shortcut in your app
 - Alternatives: Menu (Visible "More" trigger button on the page (better for touch devices)); ActionBar (Bulk actions across multiple selected records)
 - Keys: `Tab` Focus the trigger. Set tabIndex={0} on the default div · `Menu / Shift + F10` Open the context menu for the focused trigger. Key support varies by system and browser · `↑ / ↓` Move between menu items · `Enter` Activate the focused item · `Esc` Close the context menu
 
@@ -1657,7 +1704,7 @@ Desktop-style top menu bar.
 - Import: `import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarGroup, MenubarLabel, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubTrigger, MenubarSubContent } from '@/components/ui/menubar'`
 - Base UI: `@base-ui/react/menubar` (https://base-ui.com/react/components/menubar)
 - Registry Deps: @glaze/menu, @glaze/style
-- When to use: Horizontal top command bar with multiple menus (File / Edit / View) in desktop editors, IDEs, or workbenches; MenubarShortcut displays the key combination. Bind the shortcut in your app
+- When to use: Horizontal top command bar with multiple menus (File / Edit / View) in desktop editors, IDEs, or workbenches; Long menus: wrap MenubarMenu or MenubarSub in MenuFilterProvider to add a search box; MenubarShortcut displays the key combination. Bind the shortcut in your app
 - Alternatives: NavigationMenu (Top-level site navigation with rich multi-column dropdowns); Toolbar (Direct icon buttons and toggles for quick actions)
 - Keys: `← / →` Switch between top-level menus · `↑ / ↓` Move between items in the open menu · `Esc` Close the active menu
 

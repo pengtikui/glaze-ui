@@ -21,7 +21,8 @@ npx shadcn@latest add @glaze/otp-field
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Input](/llms/components/input.md) | Variable-length text or standard passwords |
+| [PasswordField](/llms/components/password-field.md) | Sign-in passwords and other variable-length secrets |
+| [Input](/llms/components/input.md) | Plain variable-length text |
 
 ## Keyboard & Reduced Motion
 

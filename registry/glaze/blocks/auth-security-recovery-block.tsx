@@ -16,7 +16,13 @@ import { OtpVerifyCard } from '@/components/cards/otp-verify-card'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
+import { Input, InputGroupAddon } from '@/components/ui/input'
+import {
+  PasswordField,
+  PasswordFieldGroup,
+  PasswordFieldInput,
+  PasswordFieldToggle,
+} from '@/components/ui/password-field'
 import { RollingNumber } from '@/components/ui/rolling-number'
 import { StatusPill } from '@/components/ui/status-pill'
 import {
@@ -159,6 +165,7 @@ export function AuthSecurityRecoveryBlock({
   ...props
 }: AuthSecurityRecoveryBlockProps) {
   const toast = useToast()
+  const fieldId = React.useId()
   const [otpVerified, setOtpVerified] = React.useState(false)
   const [newPassword, setNewPassword] = React.useState('')
   const [confirmPassword, setConfirmPassword] = React.useState('')
@@ -341,35 +348,51 @@ export function AuthSecurityRecoveryBlock({
                 </label>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <label className="flex flex-col gap-1.5">
-                    <span className="text-[13px] font-semibold text-glaze-n900">新密码</span>
-                    <InputGroup>
-                      <InputGroupAddon>
-                        <LockKey size={16} />
-                      </InputGroupAddon>
-                      <InputGroupInput
-                        type="password"
-                        value={newPassword}
-                        onChange={(e) => setNewPassword(e.target.value)}
-                        placeholder="至少 8 位字符"
-                      />
-                    </InputGroup>
-                  </label>
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor={`${fieldId}-new-password`}
+                      className="text-[13px] font-semibold text-glaze-n900"
+                    >
+                      新密码
+                    </label>
+                    <PasswordField id={`${fieldId}-new-password`}>
+                      <PasswordFieldGroup>
+                        <InputGroupAddon>
+                          <LockKey size={16} />
+                        </InputGroupAddon>
+                        <PasswordFieldInput
+                          autoComplete="new-password"
+                          value={newPassword}
+                          onValueChange={setNewPassword}
+                          placeholder="至少 8 位字符"
+                        />
+                        <PasswordFieldToggle />
+                      </PasswordFieldGroup>
+                    </PasswordField>
+                  </div>
 
-                  <label className="flex flex-col gap-1.5">
-                    <span className="text-[13px] font-semibold text-glaze-n900">确认新密码</span>
-                    <InputGroup>
-                      <InputGroupAddon>
-                        <LockKey size={16} />
-                      </InputGroupAddon>
-                      <InputGroupInput
-                        type="password"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        placeholder="再次输入新密码"
-                      />
-                    </InputGroup>
-                  </label>
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor={`${fieldId}-confirm-password`}
+                      className="text-[13px] font-semibold text-glaze-n900"
+                    >
+                      确认新密码
+                    </label>
+                    <PasswordField id={`${fieldId}-confirm-password`}>
+                      <PasswordFieldGroup>
+                        <InputGroupAddon>
+                          <LockKey size={16} />
+                        </InputGroupAddon>
+                        <PasswordFieldInput
+                          autoComplete="new-password"
+                          value={confirmPassword}
+                          onValueChange={setConfirmPassword}
+                          placeholder="再次输入新密码"
+                        />
+                        <PasswordFieldToggle />
+                      </PasswordFieldGroup>
+                    </PasswordField>
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-end gap-2 pt-1">

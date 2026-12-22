@@ -20,6 +20,12 @@ import {
 import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
+import {
+  PasswordField,
+  PasswordFieldGroup,
+  PasswordFieldInput,
+  PasswordFieldToggle,
+} from '@/components/ui/password-field'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
@@ -482,16 +488,17 @@ export function SettingsIntegrationsBlock({
                 <label className="text-[13px] font-semibold text-glaze-n700" htmlFor="integration-token">
                   访问凭证
                 </label>
-                <Input
-                  id="integration-token"
-                  type="password"
-                  surface="soft"
-                  placeholder="输入 API Token 或 Webhook Secret"
-                  value={draftConfig.token}
-                  onChange={(e) =>
-                    setDraftConfig((prev) => ({ ...prev, token: e.target.value }))
-                  }
-                />
+                <PasswordField id="integration-token">
+                  <PasswordFieldGroup>
+                    <PasswordFieldInput
+                      autoComplete="off"
+                      placeholder="输入 API Token 或 Webhook Secret"
+                      value={draftConfig.token}
+                      onValueChange={(token) => setDraftConfig((prev) => ({ ...prev, token }))}
+                    />
+                    <PasswordFieldToggle aria-label="显示凭证" />
+                  </PasswordFieldGroup>
+                </PasswordField>
               </div>
 
               <div className="flex flex-col gap-1.5">

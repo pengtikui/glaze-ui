@@ -227,6 +227,7 @@ export const COMPONENT_GUIDANCE_EN = {
       'number-field': 'Numeric values with min/max bounds, steps, or increment/decrement buttons',
       'inline-edit': 'Read-first text that switches to inline editing on click',
       autocomplete: 'Free-text input with live dropdown suggestions',
+      'password-field': 'Passwords or tokens that need a show / hide button',
     },
   },
   textarea: {
@@ -260,13 +261,31 @@ export const COMPONENT_GUIDANCE_EN = {
       'Fixed-length segmented entry for SMS codes, TOTP passcodes, or invite codes',
     ],
     alternatives: {
-      input: 'Variable-length text or standard passwords',
+      'password-field': 'Sign-in passwords and other variable-length secrets',
+      input: 'Plain variable-length text',
     },
     accessibility: {
       keys: {
         '← / →': 'Move the cursor between slots',
         Backspace: 'Delete the current digit and move back. In an empty slot, delete the previous digit. The remaining digits shift left',
         '⌘V / Ctrl+V': 'Paste a code across the slots',
+      },
+    },
+  },
+  'password-field': {
+    whenToUse: [
+      'Sign-in, sign-up, and change-password fields, or API tokens that should be masked',
+      'Set autoComplete="new-password" for sign-up and password changes, and autoComplete="off" for tokens',
+    ],
+    alternatives: {
+      'otp-field': 'Fixed-length SMS codes or one-time passcodes',
+      input: 'Single-line text that does not need masking',
+      'key-value-list': 'Displaying an existing secret without editing it',
+    },
+    accessibility: {
+      keys: {
+        Tab: 'Move from the input to the show password button',
+        'Space / Enter': 'Show or hide the password while the button is focused',
       },
     },
   },
@@ -474,11 +493,13 @@ export const COMPONENT_GUIDANCE_EN = {
   // ── Selection & Menus ──────────────────────────────────────────────────────
   select: {
     whenToUse: [
-      'Single selection from 5–15 fixed options without keyword filtering',
+      'Single or multiple selection from fixed options, collapsed afterward with the result shown on the trigger',
       'Form fields such as status, country, role, or sort order',
+      'Longer lists: wrap it in SelectFilterProvider to add a search box at the top of the dropdown',
     ],
     alternatives: {
-      combobox: 'More than 15 options needing type-to-filter, or multi-select tags (ComboboxTagInput)',
+      combobox: 'Typing directly into the field to find an option, or multi-select tags (ComboboxTagInput)',
+      listbox: 'Options that stay visible on the page and are not submitted with a form',
       autocomplete: 'Allowing arbitrary user text outside the suggestion list',
       'segmented-control': '2–4 short options that are faster to click inline',
       menu: 'Items execute actions or commands instead of selecting a form value',
@@ -489,17 +510,39 @@ export const COMPONENT_GUIDANCE_EN = {
         '↑ / ↓': 'Highlight the previous or next option',
         Enter: 'Select the highlighted option and close the list. In multiple mode, toggle the option and keep the list open',
         Esc: 'Close the list and keep the current selection',
+        'A–Z': 'Filter the open list inside SelectFilterProvider',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
   },
+  listbox: {
+    whenToUse: [
+      'Options that stay visible in a card, sidebar, or settings page and are picked with one click',
+      'Range selection, modifier-key multi-select, or arrow-key switching like a file list',
+    ],
+    alternatives: {
+      select: 'Values submitted with a form, or lists that should collapse to save space',
+      'radio-group': '2–6 mutually exclusive options in a form',
+      'checkbox-group': 'Options in a form that can be checked together',
+      menu: 'Items that run an action instead of selecting a value',
+    },
+    accessibility: {
+      keys: {
+        '↑ / ↓': 'Move focus. Use ← / → in a horizontal list',
+        'Home / End': 'Jump to the first or last option',
+        'Space / Enter': 'Select the focused option, or toggle it in multiple mode',
+        'Shift + ↑ / Shift + ↓': 'Grow or shrink the selected range in multiple mode',
+        'A–Z': 'Jump to the option starting with the typed text',
+      },
+    },
+  },
   combobox: {
     whenToUse: [
-      'Large option sets (> 15) needing live type-to-filter while constraining values to valid candidates',
+      'Finding an option mainly by typing, where the input itself is the entry point and values stay constrained to the list',
       'Multi-select chip input (ComboboxTagInput)',
     ],
     alternatives: {
-      select: 'Small option sets (≤ 10) without search filtering',
+      select: 'Opening a list first, with search only as an aid (SelectFilterProvider)',
       autocomplete: 'Free-text entry where suggestions are optional hints',
       command: 'Global search, page navigation, or command execution',
     },
@@ -534,11 +577,13 @@ export const COMPONENT_GUIDANCE_EN = {
     whenToUse: [
       'Button-triggered dropdown of actions (edit, duplicate, export, delete) and submenus',
       'Items run commands or toggle settings rather than acting as a form value picker',
+      'Longer menus: wrap it in MenuFilterProvider to add a search box at the top',
       'MenuShortcut displays the key combination. Bind the shortcut in your app',
     ],
     alternatives: {
       select: 'Picking a value and displaying it on the trigger button',
       'context-menu': 'Right-click menu on canvas items, rows, or cards',
+      command: 'Searching pages and commands across the whole app',
       popover: 'Floating panel containing forms, sliders, or custom rich content',
     },
     accessibility: {
@@ -547,6 +592,7 @@ export const COMPONENT_GUIDANCE_EN = {
         '↑ / ↓': 'Move between menu items',
         '→ / ←': 'Open or close a submenu',
         Esc: 'Close menu and restore focus',
+        'A–Z': 'Filter the open menu inside MenuFilterProvider',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
@@ -555,6 +601,7 @@ export const COMPONENT_GUIDANCE_EN = {
     whenToUse: [
       'Right-click shortcuts on table rows, file tree nodes, canvas elements, or chat messages',
       'Tucks frequent secondary actions into right-click to avoid cluttering every row with icon buttons',
+      'Long submenus: wrap ContextMenuSub in MenuFilterProvider to add a search box. The context menu itself is not searchable',
       'ContextMenuShortcut displays the key combination. Bind the shortcut in your app',
     ],
     alternatives: {
@@ -574,6 +621,7 @@ export const COMPONENT_GUIDANCE_EN = {
   menubar: {
     whenToUse: [
       'Horizontal top command bar with multiple menus (File / Edit / View) in desktop editors, IDEs, or workbenches',
+      'Long menus: wrap MenubarMenu or MenubarSub in MenuFilterProvider to add a search box',
       'MenubarShortcut displays the key combination. Bind the shortcut in your app',
     ],
     alternatives: {
@@ -613,7 +661,7 @@ export const COMPONENT_GUIDANCE_EN = {
     ],
     alternatives: {
       combobox: 'Dropdown search for a single form field',
-      menu: 'Small fixed list of actions without keyword search',
+      menu: 'One group of actions behind a single button, not a search across pages',
     },
     accessibility: {
       keys: {
@@ -1355,8 +1403,12 @@ export const SELECTION_GROUPS_EN = {
   'selection-menus': {
     items: {
       select: {
-        bestFor: '5–15 fixed single-select form options without search',
-        avoidWhen: 'More than 15 options needing filtering, or multi-select tags (use Combobox)',
+        bestFor: 'Fixed form options, with optional search inside the dropdown (SelectFilterProvider)',
+        avoidWhen: 'Typing is the main way to find an option, or multi-select tags (use Combobox)',
+      },
+      listbox: {
+        bestFor: 'Single- or multi-select lists that stay visible on the page, with range selection',
+        avoidWhen: 'The value is submitted with a form (use Select, RadioGroup, or CheckboxGroup)',
       },
       combobox: {
         bestFor: 'Searchable single-select on large lists, or chip multi-select (ComboboxTagInput)',
@@ -1367,7 +1419,7 @@ export const SELECTION_GROUPS_EN = {
         avoidWhen: 'Value must be constrained to predefined options (use Combobox / Select)',
       },
       menu: {
-        bestFor: 'Button-triggered action commands and nested submenus',
+        bestFor: 'Button-triggered action commands and nested submenus, searchable when long (MenuFilterProvider)',
         avoidWhen: 'Selecting a form value displayed on the trigger (use Select)',
       },
       'context-menu': {
@@ -1508,7 +1560,11 @@ export const SELECTION_GROUPS_EN = {
       },
       'otp-field': {
         bestFor: 'Fixed-length segmented entry for verification or TOTP codes',
-        avoidWhen: 'Variable-length text or passwords (use Input)',
+        avoidWhen: 'Variable-length text (use Input) or passwords (use PasswordField)',
+      },
+      'password-field': {
+        bestFor: 'Password and token entry with a show / hide button',
+        avoidWhen: 'Fixed-length verification codes (use OTPField)',
       },
       'inline-edit': {
         bestFor: 'Read-first titles or notes edited in place on click',

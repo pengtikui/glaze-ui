@@ -168,7 +168,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       homeDescription: ({ components, cards, blocks, pages, icons }) =>
         `基于 Base UI、Tailwind CSS v4 与 Recharts 的 React 组件库，用 shadcn CLI 安装：${components} 个组件、${cards} 张卡片、${blocks} 个区块、${pages} 个页面和 ${icons.toLocaleString('en-US')} 个图标。`,
       componentsTitle: '全部组件 · Glaze UI',
-      componentsDescription: (count) => `${count} 个基础组件，基于 Base UI 1.9、Tailwind CSS v4 与 Recharts`,
+      componentsDescription: (count) => `${count} 个基础组件，基于 Base UI 1.10、Tailwind CSS v4 与 Recharts`,
       iconsTitle: '图标 · Glaze UI',
       iconsDescription: (count) => `${count.toLocaleString('en-US')} 个 Glaze 釉面图标`,
       cardsTitle: '卡片 · Glaze UI',
@@ -331,7 +331,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
         `React UI library built on Base UI, Tailwind CSS v4, and Recharts, installed with shadcn CLI: ${components} components, ${cards} cards, ${blocks} blocks, ${pages} pages, and ${icons.toLocaleString('en-US')} icons.`,
       componentsTitle: 'All Components · Glaze UI',
       componentsDescription: (count) =>
-        `${count} UI components built on Base UI 1.9, Tailwind CSS v4, and Recharts`,
+        `${count} UI components built on Base UI 1.10, Tailwind CSS v4, and Recharts`,
       iconsTitle: 'Icons · Glaze UI',
       iconsDescription: (count) => `${count.toLocaleString('en-US')} Glaze tinted icons`,
       cardsTitle: 'Cards · Glaze UI',

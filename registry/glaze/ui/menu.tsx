@@ -1,7 +1,8 @@
 import * as React from 'react'
 import { Menu as BaseMenu } from '@base-ui/react/menu'
-import { CaretRight, Check } from '@phosphor-icons/react'
+import { CaretRight, Check, MagnifyingGlass, X } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { InputGroup, InputGroupAddon } from '@/components/ui/input'
 import { Kbd, type KbdProps } from '@/components/ui/kbd'
 import { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
 
@@ -38,6 +39,18 @@ const INDICATOR_BOX =
 export function Menu(props: React.ComponentProps<typeof BaseMenu.Root>) {
   return <BaseMenu.Root {...props} />
 }
+
+/**
+ * Makes the wrapped Menu, MenuSub, MenubarMenu or ContextMenuSub searchable. Inside it, the content
+ * holds a MenuInput, a MenuEmpty and a MenuList with the items. Submenus stay plain unless they get
+ * their own provider. Base UI marks filtering as preview, so its API may still change.
+ */
+export function MenuFilterProvider(props: React.ComponentProps<typeof BaseMenu.FilterProvider>) {
+  return <BaseMenu.FilterProvider {...props} />
+}
+
+/** Locale-aware `contains`, `startsWith` and `endsWith` for a custom `filter`. */
+export const useMenuFilter = BaseMenu.useFilter
 
 export function MenuTrigger(props: React.ComponentProps<typeof BaseMenu.Trigger>) {
   return (
@@ -89,6 +102,79 @@ export function MenuContent({
   )
 }
 
+/** Holds the items of a searchable menu and scrolls when they do not fit. */
+export function MenuList({ className, ...props }: React.ComponentProps<typeof BaseMenu.List>) {
+  return (
+    <BaseMenu.List
+      data-slot="menu-list"
+      className={cn(
+        'max-h-70 overflow-y-auto outline-none',
+        // Separators would dangle once the items or groups around them have no matches
+        '[&:has(>[role=group][hidden])>[role=separator]]:hidden',
+        '[&>[role=separator]:first-child]:hidden [&>[role=separator]:last-child]:hidden [&>[role=separator]+[role=separator]]:hidden',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export interface MenuInputProps
+  extends Omit<React.ComponentProps<typeof BaseMenu.Input>, 'className'> {
+  /** Goes on the input shell */
+  className?: string
+}
+
+/** Search box at the top of the menu, with a clear button. Give it an `aria-label`. */
+export function MenuInput({ className, ...props }: MenuInputProps) {
+  return (
+    <InputGroup data-slot="menu-input" size="sm" className={cn('mb-1.5 px-3', className)}>
+      <InputGroupAddon>
+        <MagnifyingGlass size={15} />
+      </InputGroupAddon>
+      <BaseMenu.Input
+        data-slot="menu-input-control"
+        className="h-full w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500"
+        {...props}
+      />
+      <InputGroupAddon align="inline-end">
+        <MenuClear />
+      </InputGroupAddon>
+    </InputGroup>
+  )
+}
+
+/** Clears the search text; shown only while there is text. */
+export function MenuClear({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof BaseMenu.Clear>) {
+  return (
+    <BaseMenu.Clear
+      data-slot="menu-clear"
+      className={cn(
+        'inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900',
+        className,
+      )}
+      {...props}
+    >
+      {children ?? <X size={14} weight="bold" />}
+    </BaseMenu.Clear>
+  )
+}
+
+/** Message shown when no item matches the search text. */
+export function MenuEmpty({ className, ...props }: React.ComponentProps<typeof BaseMenu.Empty>) {
+  return (
+    <BaseMenu.Empty
+      data-slot="menu-empty"
+      className={cn('px-3 py-5 text-center text-sm text-glaze-n600', className)}
+      {...props}
+    />
+  )
+}
+
 export function MenuItem({ className, variant = 'default', ...props }: MenuItemProps) {
   return (
     <BaseMenu.Item
@@ -130,7 +216,8 @@ export function MenuCheckboxItem({
   )
 }
 
-export function MenuRadioGroup(props: React.ComponentProps<typeof BaseMenu.RadioGroup>) {
+/** Single-choice group; `onValueChange` receives the same type as `value`. */
+export function MenuRadioGroup<Value = any>(props: BaseMenu.RadioGroup.Props<Value>) {
   return <BaseMenu.RadioGroup data-slot="menu-radio-group" {...props} />
 }
 

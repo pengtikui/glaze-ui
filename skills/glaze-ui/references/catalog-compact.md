@@ -1,4 +1,4 @@
-# Glaze Compact Catalog (19 Pages · 49 Blocks · 171 Cards · 115 UI)
+# Glaze Compact Catalog (19 Pages · 49 Blocks · 171 Cards · 117 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
@@ -287,7 +287,7 @@
 - `invoice-history-card` (T22 T, `InvoiceHistoryCard`): Invoice History — Billing period · amount · payment status pill · invoice download
 - `pricing-plans-card` (F5 F, `PricingPlansCard`): Pricing Plans — 3-column plan comparison · highlighted recommended tier
 
-## 4. UI Components (115)
+## 4. UI Components (117)
 
 ### UI — Primitives & Layout
 - `grid` (`Grid`): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
@@ -312,6 +312,7 @@
 - `input` (`Input`): Single-line text input with optional leading and trailing addons.
 - `number-field` (`NumberField`): Numeric input with increment/decrement controls, bounds, and unit labels.
 - `otp-field` (`OTPField`): Segmented verification code input with paste support.
+- `password-field` (`PasswordField`): Password input with a show / hide button.
 - `checkbox` (`Checkbox`): Checkbox control with indeterminate state support.
 - `checkbox-group` (`CheckboxGroup`): Group of checkboxes with select-all support.
 - `radio` (`Radio`): Radio option used inside a RadioGroup.
@@ -334,11 +335,12 @@
 - `color-swatch` (`ColorSwatch`): Compact circular color picker preconfigured with 9 pastel hues.
 
 ### UI — Selection & Menus
-- `select` (`Select`): Dropdown select control with option groups.
+- `select` (`Select`): Dropdown select control with option groups and search.
+- `listbox` (`Listbox`): Always-visible option list for single or multiple selection.
 - `combobox` (`Combobox`): Searchable dropdown select supporting single and multiple values.
 - `autocomplete` (`Autocomplete`): Text input that shows matching suggestions as you type.
 - `command` (`Command`): A palette for finding pages and running commands.
-- `menu` (`Menu`): Dropdown menu triggered by a button.
+- `menu` (`Menu`): Dropdown menu triggered by a button, with optional search.
 - `context-menu` (`ContextMenu`): Menu opened by right-clicking a target area.
 - `menubar` (`Menubar`): Desktop-style top menu bar.
 - `navigation-menu` (`NavigationMenu`): Site navigation bar with expandable dropdown panels.

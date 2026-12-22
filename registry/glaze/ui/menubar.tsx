@@ -68,7 +68,7 @@ export function MenubarCheckboxItem(props: React.ComponentProps<typeof MenuCheck
   return <MenuCheckboxItem data-slot="menubar-checkbox-item" {...props} />
 }
 
-export function MenubarRadioGroup(props: React.ComponentProps<typeof MenuRadioGroup>) {
+export function MenubarRadioGroup<Value = any>(props: BaseMenu.RadioGroup.Props<Value>) {
   return <MenuRadioGroup data-slot="menubar-radio-group" {...props} />
 }
 

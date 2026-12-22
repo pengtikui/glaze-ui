@@ -1,6 +1,6 @@
 # Select
 
-> Dropdown select control with option groups.
+> Dropdown select control with option groups and search.
 
 ## Installation (shadcn CLI)
 
@@ -10,19 +10,21 @@ npx shadcn@latest add @glaze/select
 
 - **Registry JSON**: `/r/select.json`
 - **Import Path**: `@/components/ui/select`
-- **Exports**: `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`, `SelectGroup`, `SelectLabel`, `SelectSeparator`
+- **Exports**: `Select`, `SelectFilterProvider`, `useSelectFilter`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectList`, `SelectInput`, `SelectClear`, `SelectEmpty`, `SelectItem`, `SelectGroup`, `SelectLabel`, `SelectSeparator`
 - **Base UI Primitive**: `@base-ui/react/select` ([Base UI Docs](https://base-ui.com/react/components/select))
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
+- **Registry Dependencies**: `@glaze/input`, `@glaze/motion`, `@glaze/style`
 
 ## When to Use & Alternatives
 
-- Single selection from 5–15 fixed options without keyword filtering
+- Single or multiple selection from fixed options, collapsed afterward with the result shown on the trigger
 - Form fields such as status, country, role, or sort order
+- Longer lists: wrap it in SelectFilterProvider to add a search box at the top of the dropdown
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Combobox](/llms/components/combobox.md) | More than 15 options needing type-to-filter, or multi-select tags (ComboboxTagInput) |
+| [Combobox](/llms/components/combobox.md) | Typing directly into the field to find an option, or multi-select tags (ComboboxTagInput) |
+| [Listbox](/llms/components/listbox.md) | Options that stay visible on the page and are not submitted with a form |
 | [Autocomplete](/llms/components/autocomplete.md) | Allowing arbitrary user text outside the suggestion list |
 | [SegmentedControl](/llms/components/segmented-control.md) | 2–4 short options that are faster to click inline |
 | [Menu](/llms/components/menu.md) | Items execute actions or commands instead of selecting a form value |
@@ -35,12 +37,23 @@ npx shadcn@latest add @glaze/select
 | `↑ / ↓` | Highlight the previous or next option |
 | `Enter` | Select the highlighted option and close the list. In multiple mode, toggle the option and keep the list open |
 | `Esc` | Close the list and keep the current selection |
+| `A–Z` | Filter the open list inside SelectFilterProvider |
 
 - **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 
 ## API Reference
 
 ### Select
+
+Inherits standard Base UI / HTML element props.
+
+### SelectFilterProvider
+
+Extends: `React.ComponentProps<typeof BaseSelect.FilterProvider>`
+
+Inherits standard Base UI / HTML element props.
+
+### useSelectFilter
 
 Inherits standard Base UI / HTML element props.
 
@@ -65,6 +78,32 @@ Extends: `React.ComponentProps<typeof BaseSelect.Popup>, Pick<
       React.ComponentProps<typeof BaseSelect.Positioner>,
       'side' | 'sideOffset' | 'align' | 'alignOffset' | 'alignItemWithTrigger'
     >`
+
+Inherits standard Base UI / HTML element props.
+
+### SelectList
+
+Extends: `React.ComponentProps<typeof BaseSelect.List>`
+
+Inherits standard Base UI / HTML element props.
+
+### SelectInput
+
+Extends: `Omit<React.ComponentProps<typeof BaseSelect.Input>, 'className'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className?` | `string` | — | Goes on the input shell |
+
+### SelectClear
+
+Extends: `React.ComponentProps<typeof BaseSelect.Clear>`
+
+Inherits standard Base UI / HTML element props.
+
+### SelectEmpty
+
+Extends: `React.ComponentProps<typeof BaseSelect.Empty>`
 
 Inherits standard Base UI / HTML element props.
 
@@ -114,8 +153,9 @@ Inherits standard Base UI / HTML element props.
 ```tsx
 import * as React from 'react'
 import { Select as BaseSelect } from '@base-ui/react/select'
-import { CaretUpDown, Check } from '@phosphor-icons/react'
+import { CaretUpDown, Check, MagnifyingGlass, X } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { InputGroup, InputGroupAddon } from '@/components/ui/input'
 import {
   CONTROL_SOFT,
   CONTROL_WHITE,
@@ -133,6 +173,25 @@ export interface SelectTriggerProps extends React.ComponentProps<typeof BaseSele
 
 /** Select root; renders no DOM. When `items` is passed, SelectValue shows the selected item's label automatically. */
 export const Select = BaseSelect.Root
+
+const SelectFilterContext = React.createContext(false)
+
+/**
+ * Makes the wrapped Select searchable. Inside it, SelectContent holds a SelectInput, a SelectEmpty
+ * and a SelectList with the options. Base UI marks filtering as preview, so its API may still change.
+ */
+export function SelectFilterProvider(
+  props: React.ComponentProps<typeof BaseSelect.FilterProvider>,
+) {
+  return (
+    <SelectFilterContext.Provider value={true}>
+      <BaseSelect.FilterProvider {...props} />
+    </SelectFilterContext.Provider>
+  )
+}
+
+/** Locale-aware `contains`, `startsWith` and `endsWith` for SelectFilterProvider's `filter`. */
+export const useSelectFilter = BaseSelect.useFilter
 
 export function SelectTrigger({
   size = 'md',
@@ -184,7 +243,10 @@ export interface SelectContentProps
       'side' | 'sideOffset' | 'align' | 'alignOffset' | 'alignItemWithTrigger'
     > {}
 
-/** Dropdown panel. `className` goes on the panel; override the list height with something like `[&_[data-slot=select-list]]:max-h-96`. */
+/**
+ * Dropdown panel. `className` goes on the panel; override the list height with something like
+ * `[&_[data-slot=select-list]]:max-h-96`. Inside SelectFilterProvider, wrap the options in SelectList yourself.
+ */
 export function SelectContent({
   side,
   sideOffset = 8,
@@ -195,6 +257,7 @@ export function SelectContent({
   children,
   ...props
 }: SelectContentProps) {
+  const filterable = React.useContext(SelectFilterContext)
   return (
     <BaseSelect.Portal>
       <BaseSelect.Positioner
@@ -215,12 +278,85 @@ export function SelectContent({
           )}
           {...props}
         >
-          <BaseSelect.List data-slot="select-list" className="max-h-70 overflow-y-auto">
-            {children}
-          </BaseSelect.List>
+          {filterable ? children : <SelectList>{children}</SelectList>}
         </BaseSelect.Popup>
       </BaseSelect.Positioner>
     </BaseSelect.Portal>
+  )
+}
+
+/** Scrollable options list. SelectContent adds it for you, except inside SelectFilterProvider. */
+export function SelectList({ className, ...props }: React.ComponentProps<typeof BaseSelect.List>) {
+  return (
+    <BaseSelect.List
+      data-slot="select-list"
+      className={cn(
+        'max-h-70 overflow-y-auto outline-none',
+        // Separators would dangle once a group has no matches
+        '[&:has(>[data-slot=select-group][hidden])>[data-slot=select-separator]]:hidden',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export interface SelectInputProps
+  extends Omit<React.ComponentProps<typeof BaseSelect.Input>, 'className'> {
+  /** Goes on the input shell */
+  className?: string
+}
+
+/** Search box at the top of the panel, with a clear button. Give it an `aria-label`. */
+export function SelectInput({ className, ...props }: SelectInputProps) {
+  return (
+    <InputGroup data-slot="select-input" size="sm" className={cn('mb-1.5 px-3', className)}>
+      <InputGroupAddon>
+        <MagnifyingGlass size={15} />
+      </InputGroupAddon>
+      <BaseSelect.Input
+        data-slot="select-input-control"
+        className="h-full w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500"
+        {...props}
+      />
+      <InputGroupAddon align="inline-end">
+        <SelectClear />
+      </InputGroupAddon>
+    </InputGroup>
+  )
+}
+
+/** Clears the search text, not the selected value; shown only while there is text. */
+export function SelectClear({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof BaseSelect.Clear>) {
+  return (
+    <BaseSelect.Clear
+      data-slot="select-clear"
+      className={cn(
+        'inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900',
+        className,
+      )}
+      {...props}
+    >
+      {children ?? <X size={14} weight="bold" />}
+    </BaseSelect.Clear>
+  )
+}
+
+/** Message shown when no option matches the search text. */
+export function SelectEmpty({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseSelect.Empty>) {
+  return (
+    <BaseSelect.Empty
+      data-slot="select-empty"
+      className={cn('px-3 py-5 text-center text-sm text-glaze-n600', className)}
+      {...props}
+    />
   )
 }
 

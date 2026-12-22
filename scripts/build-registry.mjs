@@ -1141,7 +1141,7 @@ for (const meta of COMPONENTS_CATALOG) {
 // Write getting-started.md
 const gettingStartedMd = `# Glaze UI — Getting Started & Registry Setup
 
-Glaze is an accessible React 19 design system built on **Base UI 1.9** (\`@base-ui/react\`), **Tailwind CSS v4**, **Recharts v3**, **Phosphor Icons** (\`@phosphor-icons/react\`), and **shadcn/ui Registry**.
+Glaze is an accessible React 19 design system built on **Base UI 1.10** (\`@base-ui/react\`), **Tailwind CSS v4**, **Recharts v3**, **Phosphor Icons** (\`@phosphor-icons/react\`), and **shadcn/ui Registry**.
 
 ## 1. Configure \`components.json\`
 
@@ -1281,7 +1281,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **Glass on pastel tiles**: use \`glass(0.6)\` from \`@/lib/tokens\` or the \`glaze-glass-60\` utility instead of \`bg-white/60\`. Per-tile foregrounds come from \`theme.ink\` / \`theme.onInk\`; detect the white tile with \`theme.id === 'white'\`; build translucent colors with \`alpha(color, 25)\`.
 - **Overlays** (\`.glaze-popup\`, Dialog, Drawer, Toast, \`.glaze-elevated\`) automatically use a one-step-lifted neutral scale in dark. Add \`.light\` / \`.dark\` to any container to pin a sub-tree to one theme.
 
-## Base UI v1.9 Conventions (DO NOT USE RADIX PATTERNS)
+## Base UI v1.10 Conventions (DO NOT USE RADIX PATTERNS)
 - **NEVER** pass \`asChild\` (that is Radix UI). Base UI uses the \`render\` prop (e.g., \`<DialogTrigger render={<Button>Open</Button>} />\`).
 - Import directly from single component files: \`@/components/ui/button\`, \`@/components/cards/status-card\`, \`@/components/blocks/auth-login-block\`, \`@/lib/tokens\`, \`@/lib/motion\`.
 - Utility class merger is \`import { cn } from 'cn'\` (\`shadcn-ui/cn\`).
@@ -1398,7 +1398,7 @@ const selectionGuideLines = [
   '',
   '| User Requirement / Intent | Check Block First | Check Card Next | Atomic UI Fallback |',
   '| --- | --- | --- | --- |',
-  '| Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `otp-field`, `stepper` |',
+  '| Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `password-field`, `otp-field`, `stepper` |',
   '| Dashboard KPIs & metrics | `dashboard-kpi-overview-block`, `analytics-growth-block` | `metric-card`, `spark-metric-card`, `multi-metric-card`, `hero-metric-card`, `compare-card` | `tile`, `rolling-number`, `spark-chart` |',
   '| CRUD admin table + drawer | `data-management-block`, `audit-log-block`, `csv-import-block` | `data-table-card` | `data-table`, `drawer`, `dialog`, `action-bar` |',
   '| Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-summary-card` | `meter`, `progress`, `tabs`, `table` |',
@@ -1426,6 +1426,9 @@ const selectionGuideLines = [
   '| Custom floating bulk-selection bottom bar | `ActionBar` (`@glaze/action-bar`) |',
   '| Custom empty state / loading skeleton | `EmptyState` (`@glaze/empty-state`) / `Skeleton` (`@glaze/skeleton`) |',
   '| Custom click-to-edit inline title/cell | `InlineEdit` (`@glaze/inline-edit`) |',
+  '| Custom password input with an eye button | `PasswordField` (`@glaze/password-field`) |',
+  '| Custom search box inside a dropdown or menu | `SelectFilterProvider` (`@glaze/select`) / `MenuFilterProvider` (`@glaze/menu`) |',
+  '| Custom always-visible selectable list | `Listbox` (`@glaze/listbox`) |',
   '| Custom 6-digit verification code inputs | `OTPField` (`@glaze/otp-field`) or `OtpVerifyCard` |',
   '| Custom drag-and-drop file uploader | `FileUpload` (`@glaze/file-upload`) or `FileDropzoneCard` |',
   '| Custom star rating widget | `Rating` (`@glaze/rating`) or `RatingCard` |',
@@ -1679,8 +1682,8 @@ const DOMAIN_SYNONYMS = {
   life: ['smart-home', 'weather', 'energy', 'solar', 'habit', 'pomodoro', 'flight', 'media', 'health', 'clock', 'countdown'],
   app: ['shell', 'admin', 'crm', 'mail', 'settings', 'auth'],
   primitives: ['layout', 'grid', 'tile', 'badge', 'tag', 'icon', 'skeleton', 'empty', 'json', 'key-value'],
-  forms: ['input', 'field', 'form', 'button', 'date', 'upload', 'rating', 'color', 'otp', 'inline-edit'],
-  selection: ['select', 'combobox', 'autocomplete', 'menu', 'command', 'navigation'],
+  forms: ['input', 'field', 'form', 'button', 'date', 'upload', 'rating', 'color', 'otp', 'password', 'inline-edit'],
+  selection: ['select', 'listbox', 'combobox', 'autocomplete', 'menu', 'command', 'navigation'],
   overlays: ['modal', 'dialog', 'drawer', 'popover', 'tooltip', 'toast', 'alert', 'action-bar'],
   navigation: ['tabs', 'accordion', 'sidebar', 'table', 'datatable', 'breadcrumb', 'pagination', 'timeline', 'stepper', 'tree'],
   topology: ['graph', 'architecture', 'network', 'node', 'edge', 'diagram'],
@@ -1800,7 +1803,7 @@ const llmsTxtLines = [
   '- [Structured Catalog Index (JSON)](/llms/catalog-index.json): Lightweight machine-readable index with layers, sizes, domains, keywords, and Bento palettes.',
   '- [Multi-Tone Bento Color Recipes](/llms/color-recipes.md): 3 Color Modes (`restrained` / `harmonious` / `expressive`), 6 curated `BENTO_PALETTES`, semantic role mapping, and spatial composition rules.',
   '- [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.',
-  '- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, radius tiers and pill controls, type scale, accent & Bento color modes, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.',
+  '- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, radius tiers and pill controls, type scale, accent & Bento color modes, class-driven dark mode, 4-col dense grid, Base UI v1.10 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.',
   '- [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Top-down lookup protocol, intent-to-asset routing, anti-reinvention table, similar component comparisons, plus keyboard & reduced-motion guarantees.',
   `- [${cardsApiList.length} Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (\`/cards\`).`,
   `- [${blocksApiList.length} Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (\`/blocks\`).`,

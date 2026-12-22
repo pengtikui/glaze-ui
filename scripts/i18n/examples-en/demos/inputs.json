@@ -462,5 +462,15 @@
   "令牌签发失败": "Token request failed",
   "没能复制令牌": "Couldn’t copy the token",
   "异步取值与复制失败": "Async value and copy failure",
-  "value 传函数时点击才取值，等待期间显示加载；取值或写入剪贴板失败时显示 failedLabel 并调用 onCopyError。": "Pass a function as value to fetch the text on click, with a spinner while it waits. If fetching or writing to the clipboard fails, failedLabel shows and onCopyError is called."
+  "value 传函数时点击才取值，等待期间显示加载；取值或写入剪贴板失败时显示 failedLabel 并调用 onCopyError。": "Pass a function as value to fetch the text on click, with a spinner while it waits. If fetching or writing to the clipboard fails, failedLabel shows and onCopyError is called.",
+  "<FieldLabel>密码</FieldLabel>": "<FieldLabel>Password</FieldLabel>",
+  "aria-label=\"密码\"": "aria-label=\"Password\"",
+  "输入密码": "Enter your password",
+  "同时显示两个密码": "Show both passwords at once",
+  "两个 PasswordField 共用一个 revealed；设置新密码时加 autoComplete=\"new-password\"。": "Share one revealed state between two PasswordFields; set autoComplete=\"new-password\" when choosing a new password.",
+  "尺寸、图标与背景": "Sizes, icon, and surface",
+  "size 和 surface 加在 PasswordFieldGroup 上，图标用 InputGroupAddon。": "Set size and surface on PasswordFieldGroup; use InputGroupAddon for the icon.",
+  "报错与禁用": "Invalid and disabled",
+  "密码不正确": "Incorrect password",
+  "当前密码": "Current password"
 }

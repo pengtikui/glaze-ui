@@ -4,18 +4,18 @@
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **115 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **117 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
 
 1. **Full Page?** Check the 19 Pages first for reference layouts, navigation shells, and palette recipes.
 2. **Business Section / Workflow?** Check the 49 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
 3. **Bento Card / Widget?** Check the 171 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
-4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 115 UI primitives.
+4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 117 UI primitives.
 
 ## Intent-to-Asset Routing (Start Here)
 
 | User Requirement / Intent | Check Block First | Check Card Next | Atomic UI Fallback |
 | --- | --- | --- | --- |
-| Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `otp-field`, `stepper` |
+| Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `password-field`, `otp-field`, `stepper` |
 | Dashboard KPIs & metrics | `dashboard-kpi-overview-block`, `analytics-growth-block` | `metric-card`, `spark-metric-card`, `multi-metric-card`, `hero-metric-card`, `compare-card` | `tile`, `rolling-number`, `spark-chart` |
 | CRUD admin table + drawer | `data-management-block`, `audit-log-block`, `csv-import-block` | `data-table-card` | `data-table`, `drawer`, `dialog`, `action-bar` |
 | Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-summary-card` | `meter`, `progress`, `tabs`, `table` |
@@ -43,6 +43,9 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **115 UI Components*
 | Custom floating bulk-selection bottom bar | `ActionBar` (`@glaze/action-bar`) |
 | Custom empty state / loading skeleton | `EmptyState` (`@glaze/empty-state`) / `Skeleton` (`@glaze/skeleton`) |
 | Custom click-to-edit inline title/cell | `InlineEdit` (`@glaze/inline-edit`) |
+| Custom password input with an eye button | `PasswordField` (`@glaze/password-field`) |
+| Custom search box inside a dropdown or menu | `SelectFilterProvider` (`@glaze/select`) / `MenuFilterProvider` (`@glaze/menu`) |
+| Custom always-visible selectable list | `Listbox` (`@glaze/listbox`) |
 | Custom 6-digit verification code inputs | `OTPField` (`@glaze/otp-field`) or `OtpVerifyCard` |
 | Custom drag-and-drop file uploader | `FileUpload` (`@glaze/file-upload`) or `FileDropzoneCard` |
 | Custom star rating widget | `Rating` (`@glaze/rating`) or `RatingCard` |
@@ -57,10 +60,11 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **115 UI Components*
 
 | Component | Best For | Avoid / Pick Instead |
 | --- | --- | --- |
-| [Select](/llms/components/select.md) | 5–15 fixed single-select form options without search | More than 15 options needing filtering, or multi-select tags (use Combobox) |
+| [Select](/llms/components/select.md) | Fixed form options, with optional search inside the dropdown (SelectFilterProvider) | Typing is the main way to find an option, or multi-select tags (use Combobox) |
+| [Listbox](/llms/components/listbox.md) | Single- or multi-select lists that stay visible on the page, with range selection | The value is submitted with a form (use Select, RadioGroup, or CheckboxGroup) |
 | [Combobox](/llms/components/combobox.md) | Searchable single-select on large lists, or chip multi-select (ComboboxTagInput) | Users can keep arbitrary text outside the list (use Autocomplete) |
 | [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions | Value must be constrained to predefined options (use Combobox / Select) |
-| [Menu](/llms/components/menu.md) | Button-triggered action commands and nested submenus | Selecting a form value displayed on the trigger (use Select) |
+| [Menu](/llms/components/menu.md) | Button-triggered action commands and nested submenus, searchable when long (MenuFilterProvider) | Selecting a form value displayed on the trigger (use Select) |
 | [ContextMenu](/llms/components/context-menu.md) | Right-click actions on table rows, nodes, or canvas items | Needs an always-visible button for touch devices (use Menu) |
 | [Command](/llms/components/command.md) | Global search, navigation, and command execution palette | Dropdown filter for a single form field (use Combobox) |
 | [Menubar](/llms/components/menubar.md) | Horizontal desktop command bar with multiple menus | Multi-column marketing or docs site navigation (use NavigationMenu) |
@@ -111,7 +115,8 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **115 UI Components*
 | [Input](/llms/components/input.md) | Single-line text, search inputs, and prefix/suffix groups (InputGroup) | Multi-line text (use Textarea) or bounded stepped numbers (use NumberField) |
 | [Textarea](/llms/components/textarea.md) | Multi-line notes and long-text form fields | Composite AI chat composer (use AiPromptInput) |
 | [NumberField](/llms/components/number-field.md) | Exact numbers with step, min/max bounds, and stepper buttons | Visual range dragging (use Slider) or digit strings like phone numbers (use Input) |
-| [OTPField](/llms/components/otp-field.md) | Fixed-length segmented entry for verification or TOTP codes | Variable-length text or passwords (use Input) |
+| [OTPField](/llms/components/otp-field.md) | Fixed-length segmented entry for verification or TOTP codes | Variable-length text (use Input) or passwords (use PasswordField) |
+| [PasswordField](/llms/components/password-field.md) | Password and token entry with a show / hide button | Fixed-length verification codes (use OTPField) |
 | [InlineEdit](/llms/components/inline-edit.md) | Read-first titles or notes edited in place on click | Always-editable standard form fields (use Input) |
 | [Slider](/llms/components/slider.md) | Single or range dragging along a continuous or marked scale (SliderMarks) | Exact digit entry over a wide span (use NumberField) |
 | [DatePicker](/llms/components/date-picker.md) | Form field opening a popover for single date or date-range picking | Calendar must stay visible inline on the page (use Calendar) |

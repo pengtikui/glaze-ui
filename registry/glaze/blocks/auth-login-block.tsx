@@ -14,6 +14,12 @@ import {
 } from '@/components/ui/form'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
+import {
+  PasswordField,
+  PasswordFieldGroup,
+  PasswordFieldInput,
+  PasswordFieldToggle,
+} from '@/components/ui/password-field'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
@@ -202,20 +208,22 @@ export function AuthLoginBlock({
               {(field) => (
                 <FormItem field={field}>
                   <FormLabel required>密码</FormLabel>
-                  <InputGroup>
-                    <InputGroupAddon>
-                      <LockKey size={16} />
-                    </InputGroupAddon>
-                    <FormControl>
-                      <InputGroupInput
-                        type="password"
-                        value={field.state.value}
-                        onBlur={field.handleBlur}
-                        onChange={(e) => field.handleChange(e.target.value)}
-                        placeholder="至少 6 位"
-                      />
-                    </FormControl>
-                  </InputGroup>
+                  <PasswordField>
+                    <PasswordFieldGroup>
+                      <InputGroupAddon>
+                        <LockKey size={16} />
+                      </InputGroupAddon>
+                      <FormControl>
+                        <PasswordFieldInput
+                          value={field.state.value}
+                          onBlur={field.handleBlur}
+                          onValueChange={(value) => field.handleChange(value)}
+                          placeholder="至少 6 位"
+                        />
+                      </FormControl>
+                      <PasswordFieldToggle />
+                    </PasswordFieldGroup>
+                  </PasswordField>
                   <FormMessage />
                 </FormItem>
               )}

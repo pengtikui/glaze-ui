@@ -29624,6 +29624,30 @@
       ]
     },
     {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "PasswordField",
+      "description": "Password input with a show / hide button.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/password-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -30090,13 +30114,14 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "Dropdown select control with option groups.",
+      "description": "Dropdown select control with option groups and search.",
       "dependencies": [
         "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/input",
         "@glaze/motion",
         "@glaze/style"
       ],
@@ -30106,6 +30131,29 @@
       "files": [
         {
           "path": "registry/glaze/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "Always-visible option list for single or multiple selection.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/listbox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -30190,13 +30238,14 @@
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",
-      "description": "Dropdown menu triggered by a button.",
+      "description": "Dropdown menu triggered by a button, with optional search.",
       "dependencies": [
         "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/input",
         "@glaze/kbd",
         "@glaze/motion",
         "@glaze/style"
@@ -36745,6 +36794,7 @@
         "@glaze/form",
         "@glaze/input",
         "@glaze/otp-field",
+        "@glaze/password-field",
         "@glaze/segmented-control",
         "@glaze/status-pill",
         "@glaze/style",
@@ -37603,6 +37653,7 @@
         "@glaze/copy-button",
         "@glaze/hue-tag",
         "@glaze/input",
+        "@glaze/password-field",
         "@glaze/segmented-control",
         "@glaze/status-pill",
         "@glaze/stepper",
@@ -37638,6 +37689,7 @@
         "@glaze/hue-tag",
         "@glaze/input",
         "@glaze/otp-verify-card",
+        "@glaze/password-field",
         "@glaze/rolling-number",
         "@glaze/status-pill",
         "@glaze/style",
@@ -38150,6 +38202,7 @@
         "@glaze/icon-credit-card",
         "@glaze/icon-plug",
         "@glaze/input",
+        "@glaze/password-field",
         "@glaze/select",
         "@glaze/social",
         "@glaze/status-pill",

@@ -229,6 +229,7 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'number-field', when: '带上下限、步长或加减步进的数值输入' },
       { slug: 'inline-edit', when: '阅读态展示文本，点击后原地进入编辑' },
       { slug: 'autocomplete', when: '允许自由输入同时给出联想建议' },
+      { slug: 'password-field', when: '密码或令牌需要带显示、隐藏按钮' },
     ],
   },
   textarea: {
@@ -262,13 +263,31 @@ export const COMPONENT_GUIDANCE = {
       '短信验证码、TOTP 动态口令、邀请码等固定位数的分格输入',
     ],
     alternatives: [
-      { slug: 'input', when: '长度不固定或普通密码输入' },
+      { slug: 'password-field', when: '登录密码等长度不固定的保密内容' },
+      { slug: 'input', when: '长度不固定的普通文本' },
     ],
     accessibility: {
       keys: [
         { key: '← / →', desc: '在输入格间移动光标' },
         { key: 'Backspace', desc: '删除当前位并退一格，当前格为空时删除前一位。后续数字前移' },
         { key: '⌘V / Ctrl+V', desc: '粘贴整段验证码，自动分填到各格' },
+      ],
+    },
+  },
+  'password-field': {
+    whenToUse: [
+      '登录、注册、修改密码，或填写 API 令牌等需要遮住内容的字段',
+      '注册和修改密码时设 autoComplete="new-password"，令牌设 autoComplete="off"',
+    ],
+    alternatives: [
+      { slug: 'otp-field', when: '固定位数的短信验证码或动态口令' },
+      { slug: 'input', when: '内容不需要遮住的单行文本' },
+      { slug: 'key-value-list', when: '只展示已有密钥，不需要输入' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Tab', desc: '从输入框移到显示密码按钮' },
+        { key: 'Space / Enter', desc: '焦点在按钮上时显示或隐藏密码' },
       ],
     },
   },
@@ -468,11 +487,13 @@ export const COMPONENT_GUIDANCE = {
   // ── Selection & Menus ──────────────────────────────────────────────────────
   select: {
     whenToUse: [
-      '从 5–15 个固定预定义选项中单选，不需要输入关键字过滤',
+      '从固定选项中单选或多选，选完收起，触发按钮上显示结果',
       '表单提交字段（状态、国家、角色、排序方式）',
+      '选项较多时套一层 SelectFilterProvider，在下拉列表顶部加搜索框',
     ],
     alternatives: [
-      { slug: 'combobox', when: '选项超过 15 个需要输入筛选，或需要多选标签（ComboboxTagInput）' },
+      { slug: 'combobox', when: '希望直接在输入框里打字查找，或需要多选标签（ComboboxTagInput）' },
+      { slug: 'listbox', when: '选项要一直展开在页面里，且不随表单提交' },
       { slug: 'autocomplete', when: '允许用户输入列表里不存在的自由值，仅提供联想' },
       { slug: 'segmented-control', when: '只有 2–4 个短选项，直接平铺点击更高效' },
       { slug: 'menu', when: '点击列表项执行的是动作/命令，而不是选中并保留一个表单值' },
@@ -483,17 +504,39 @@ export const COMPONENT_GUIDANCE = {
         { key: '↑ / ↓', desc: '高亮上一项或下一项' },
         { key: 'Enter', desc: '单选时选中高亮项并关闭列表。多选时切换该项的选中状态，列表保持打开' },
         { key: 'Esc', desc: '关闭列表，保留已做的选择' },
+        { key: 'A–Z', desc: '在 SelectFilterProvider 内打开列表后筛选选项' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
     },
   },
+  listbox: {
+    whenToUse: [
+      '选项始终展开在卡片、侧栏或设置页里，点一下就选中',
+      '需要连选、按住修饰键多选，或像文件列表那样用方向键切换',
+    ],
+    alternatives: [
+      { slug: 'select', when: '值要随表单提交，或需要收起列表节省空间' },
+      { slug: 'radio-group', when: '表单里 2–6 个互斥选项' },
+      { slug: 'checkbox-group', when: '表单里可同时勾选的选项' },
+      { slug: 'menu', when: '点击后执行操作，而不是选中一个值' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '↑ / ↓', desc: '移动焦点。横排时用 ← / →' },
+        { key: 'Home / End', desc: '跳到第一项或最后一项' },
+        { key: 'Space / Enter', desc: '选中当前项，多选时切换选中状态' },
+        { key: 'Shift + ↑ / Shift + ↓', desc: '多选时扩大或缩小连选范围' },
+        { key: 'A–Z', desc: '跳到以输入文字开头的选项' },
+      ],
+    },
+  },
   combobox: {
     whenToUse: [
-      '选项数量多（> 15）需要边输入边筛选，但结果仍受限于候选项',
+      '主要靠打字查找，输入框本身就是入口，结果仍受限于候选项',
       '需要芯片式多选标签输入（ComboboxTagInput）',
     ],
     alternatives: [
-      { slug: 'select', when: '选项很少（≤ 10）且无需搜索过滤' },
+      { slug: 'select', when: '先点开再选，搜索只是辅助（SelectFilterProvider）' },
       { slug: 'autocomplete', when: '允许自由文本输入，候选仅作补全提示' },
       { slug: 'command', when: '全局搜索、跳转页面或执行命令' },
     ],
@@ -528,11 +571,13 @@ export const COMPONENT_GUIDANCE = {
     whenToUse: [
       '点击按钮展开一组操作命令（编辑、复制、导出、删除）或子菜单',
       '菜单项触发动作或勾选设置，不充当表单取值控件',
+      '菜单项较多时套一层 MenuFilterProvider，在菜单顶部加搜索框',
       'MenuShortcut 只显示按键，快捷键由应用绑定',
     ],
     alternatives: [
       { slug: 'select', when: '需要选定一个值并回显在触发按钮上' },
       { slug: 'context-menu', when: '在画布、行或卡片上右键唤起操作菜单' },
+      { slug: 'command', when: '在整个应用里搜索页面和命令' },
       { slug: 'popover', when: '弹层内放表单、滑块或自定义图文内容而非纯命令列表' },
     ],
     accessibility: {
@@ -541,6 +586,7 @@ export const COMPONENT_GUIDANCE = {
         { key: '↑ / ↓', desc: '在菜单项间移动' },
         { key: '→ / ←', desc: '展开或收起子菜单' },
         { key: 'Esc', desc: '关闭菜单并归还焦点' },
+        { key: 'A–Z', desc: '在 MenuFilterProvider 内打开菜单后筛选菜单项' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
     },
@@ -549,6 +595,7 @@ export const COMPONENT_GUIDANCE = {
     whenToUse: [
       '表格行、文件树节点、画布元素或聊天消息的右键快捷操作',
       '把高频次级操作藏进右键，避免每个节点堆满图标按钮',
+      '子菜单选项较多时，在 ContextMenuSub 外套一层 MenuFilterProvider 加搜索框。右键菜单本身不支持搜索',
       'ContextMenuShortcut 只显示按键，快捷键由应用绑定',
     ],
     alternatives: [
@@ -568,6 +615,7 @@ export const COMPONENT_GUIDANCE = {
   menubar: {
     whenToUse: [
       '桌面端编辑器、IDE 或工作台顶部的多组水平菜单栏（文件 / 编辑 / 视图）',
+      '某个菜单选项较多时，在 MenubarMenu 或 MenubarSub 外套一层 MenuFilterProvider 加搜索框',
       'MenubarShortcut 只显示按键，快捷键由应用绑定',
     ],
     alternatives: [
@@ -607,7 +655,7 @@ export const COMPONENT_GUIDANCE = {
     ],
     alternatives: [
       { slug: 'combobox', when: '表单内针对单一字段的下拉搜索选择' },
-      { slug: 'menu', when: '固定少量操作项，无需关键字检索' },
+      { slug: 'menu', when: '一个按钮下的一组操作，不跨页面搜索' },
     ],
     accessibility: {
       keys: [
@@ -1343,10 +1391,11 @@ export const SELECTION_GROUPS = [
     title: '选择与菜单',
     enTitle: 'Selection & Menus',
     items: [
-      { slug: 'select', bestFor: '5–15 个固定表单单选项，无需搜索', avoidWhen: '选项超 15 个需要过滤，或需要多选标签（用 Combobox）' },
+      { slug: 'select', bestFor: '表单里的固定选项，选项多时可在下拉里搜索（SelectFilterProvider）', avoidWhen: '以打字查找为主，或需要多选标签（用 Combobox）' },
+      { slug: 'listbox', bestFor: '一直展开在页面里的单选、多选列表，支持连选', avoidWhen: '值要随表单提交（用 Select、RadioGroup 或 CheckboxGroup）' },
       { slug: 'combobox', bestFor: '大列表搜索单选，或芯片多选标签（ComboboxTagInput）', avoidWhen: '允许用户输入列表外的任意自由文本（用 Autocomplete）' },
       { slug: 'autocomplete', bestFor: '自由文本输入 + 联想建议', avoidWhen: '必须限定在固定候选项内（用 Combobox / Select）' },
-      { slug: 'menu', bestFor: '点击按钮展开操作命令与子菜单', avoidWhen: '作为表单取值字段回显当前选中值（用 Select）' },
+      { slug: 'menu', bestFor: '点击按钮展开操作命令与子菜单，菜单项多时可搜索（MenuFilterProvider）', avoidWhen: '作为表单取值字段回显当前选中值（用 Select）' },
       { slug: 'context-menu', bestFor: '表格行、节点、画布的右键操作', avoidWhen: '需要页面可见按钮方便触屏点击（用 Menu）' },
       { slug: 'command', bestFor: '全局搜索、跳转与命令执行面板', avoidWhen: '表单里单个字段的下拉筛选（用 Combobox）' },
       { slug: 'menubar', bestFor: '桌面工作台顶部的多组水平命令菜单栏', avoidWhen: '营销/文档站的多列站点导航（用 NavigationMenu）' },
@@ -1405,7 +1454,8 @@ export const SELECTION_GROUPS = [
       { slug: 'input', bestFor: '单行文本、搜索框与前后缀组合（InputGroup）', avoidWhen: '多行文本（用 Textarea）或有步长边界的数值（用 NumberField）' },
       { slug: 'textarea', bestFor: '多行备注与长文本表单字段', avoidWhen: 'AI 聊天底部复合输入区（用 AiPromptInput）' },
       { slug: 'number-field', bestFor: '带步长、范围限制和微调按钮的精确数值', avoidWhen: '区间直觉拖动（用 Slider）或纯数字字符串如手机号（用 Input）' },
-      { slug: 'otp-field', bestFor: '固定位数的验证码 / 动态口令分格输入', avoidWhen: '非定长文本或密码（用 Input）' },
+      { slug: 'otp-field', bestFor: '固定位数的验证码 / 动态口令分格输入', avoidWhen: '非定长文本（用 Input）或密码（用 PasswordField）' },
+      { slug: 'password-field', bestFor: '密码与令牌输入，可切换显示', avoidWhen: '固定位数的验证码（用 OTPField）' },
       { slug: 'inline-edit', bestFor: '阅读为主、点击原地修改的标题或备注', avoidWhen: '常规始终可编辑的表单页（用 Input）' },
       { slug: 'slider', bestFor: '连续范围或刻度（SliderMarks）的单点/区间拖动', avoidWhen: '需精确逐位输入大跨度数字（用 NumberField）' },
       { slug: 'date-picker', bestFor: '表单里点击弹出的单日或日期区间选择', avoidWhen: '日历需常驻平铺在页面内（用 Calendar）' },

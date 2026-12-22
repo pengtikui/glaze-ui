@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "listbox",
+  "type": "registry:ui",
+  "title": "Listbox",
+  "description": "Always-visible option list for single or multiple selection.",
+  "dependencies": [
+    "@base-ui/react",
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/style"
+  ],
+  "categories": [
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/ui/listbox.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react'\nimport { ListboxPreview as BaseListbox } from '@base-ui/react/listbox'\nimport { Check } from '@phosphor-icons/react'\nimport { cn } from 'cn'\n\nexport interface ListboxItemProps extends React.ComponentProps<typeof BaseListbox.Item> {\n  /** Extra line of info below the option label */\n  description?: React.ReactNode\n}\n\n/**\n * Always-visible list root; renders no DOM. `multiple` toggles each option, `multiple=\"opt-in\"`\n * replaces the selection unless a modifier key is held. The value isn't submitted with forms.\n * Built on a Base UI preview component, whose API may still change.\n */\nexport const Listbox = BaseListbox.Root\n\n/** Visible name of the list; clicking it focuses the list. Without one, set `aria-label` on ListboxList. */\nexport function ListboxLabel({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseListbox.Label>) {\n  return (\n    <BaseListbox.Label\n      data-slot=\"listbox-label\"\n      className={cn('cursor-default text-sm font-medium text-glaze-n900', className)}\n      {...props}\n    />\n  )\n}\n\n/** Options container. Set a height such as `max-h-72` in `className` to make it scroll. */\nexport function ListboxList({\n  className,\n  ...props\n}: Omit<React.ComponentProps<typeof BaseListbox.List>, 'className'> & { className?: string }) {\n  return (\n    <BaseListbox.List\n      data-slot=\"listbox-list\"\n      className={(state) =>\n        cn(\n          'relative flex w-full gap-0.5 overflow-auto outline-none',\n          state.orientation === 'horizontal' ? 'flex-row' : 'flex-col',\n          className,\n        )\n      }\n      {...props}\n    />\n  )\n}\n\nexport function ListboxItem({ className, children, description, ...props }: ListboxItemProps) {\n  return (\n    <BaseListbox.Item\n      data-slot=\"listbox-item\"\n      className={cn(\n        'flex shrink-0 cursor-pointer items-center justify-between gap-3 rounded-control px-3 py-2 text-sm text-glaze-n900 select-none outline-none',\n        'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',\n        'hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500',\n        'data-selected:bg-glaze-accent-100/70 data-selected:font-semibold data-selected:text-glaze-accent-900',\n        'data-disabled:pointer-events-none data-disabled:opacity-40',\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex min-w-0 flex-1 flex-col\">\n        <div data-slot=\"listbox-item-text\" className=\"flex min-w-0 items-center gap-2 truncate\">\n          {children}\n        </div>\n        {description != null && (\n          <span\n            data-slot=\"listbox-item-description\"\n            className=\"truncate text-xs font-normal text-glaze-n600\"\n          >\n            {description}\n          </span>\n        )}\n      </div>\n      <BaseListbox.ItemIndicator\n        data-slot=\"listbox-item-indicator\"\n        className=\"shrink-0 text-glaze-accent-700\"\n      >\n        <Check size={15} weight=\"bold\" />\n      </BaseListbox.ItemIndicator>\n    </BaseListbox.Item>\n  )\n}\n\nexport function ListboxGroup({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseListbox.Group>) {\n  return (\n    <BaseListbox.Group\n      data-slot=\"listbox-group\"\n      className={cn('flex flex-col gap-0.5', className)}\n      {...props}\n    />\n  )\n}\n\nexport function ListboxGroupLabel({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseListbox.GroupLabel>) {\n  return (\n    <BaseListbox.GroupLabel\n      data-slot=\"listbox-group-label\"\n      className={cn(\n        'px-3 py-1.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

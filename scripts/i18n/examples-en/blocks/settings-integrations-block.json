@@ -48,5 +48,6 @@
   "选择环境": "Select environment",
   "开启实时事件同步与失败自动告警": "Real-time event sync and failure alerts",
   "取消": "Cancel",
-  "保存配置": "Save"
+  "保存配置": "Save",
+  "显示凭证": "Show credential"
 }

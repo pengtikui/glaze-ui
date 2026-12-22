@@ -1,10 +1,10 @@
 # Glaze（釉）
 
-**Glaze** 是一套柔和、干净的 React 界面库，基于 `@base-ui/react`（v1.9）、`tailwindcss`（v4）和 `recharts`（v3），用 shadcn CLI 安装，源码直接进你的项目。
+**Glaze** 是一套柔和、干净的 React 界面库，基于 `@base-ui/react`（v1.10）、`tailwindcss`（v4）和 `recharts`（v3），用 shadcn CLI 安装，源码直接进你的项目。
 
 | | 数量 | 说明 |
 | --- | --- | --- |
-| 组件 | 115 | 按钮、表单、浮层、表格、图表、AI 对话、拓扑图 |
+| 组件 | 117 | 按钮、表单、浮层、表格、图表、AI 对话、拓扑图 |
 | 卡片 | 171 | 放进 4 列栅格的指标、图表、协作、控制、AI、运维、金融、社交、生活与商业卡片 |
 | 区块 | 49 | 登录引导、数据分析、协作项目、AI、运维、商业、金融与社交界面区块 |
 | 页面 | 19 | 能直接运行的整页：后台、邮件、日程、交易终端等 |
@@ -76,7 +76,7 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 
 - `/` — 首页
 - `/docs`、`/docs/installation`、`/docs/foundations/colors`、`/docs/ai-agent` — 文档
-- `/docs/components`、`/docs/components/:slug` — 115 个组件
+- `/docs/components`、`/docs/components/:slug` — 117 个组件
 - `/cards` — 171 张卡片（单独预览 `/view/cards/:slug`）
 - `/blocks` — 49 个区块（单独预览 `/view/blocks/:slug`）
 - `/pages` — 19 个页面（单独预览 `/view/pages/:slug`）

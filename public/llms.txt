@@ -1,6 +1,6 @@
 # Glaze Design System
 
-> React components built on Base UI 1.9, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 115 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
+> React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 117 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -16,11 +16,11 @@
 
 ## Core Documentation
 
-- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 115 UI Components in top-down lookup order.
+- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 117 UI Components in top-down lookup order.
 - [Structured Catalog Index (JSON)](/llms/catalog-index.json): Lightweight machine-readable index with layers, sizes, domains, keywords, and Bento palettes.
 - [Multi-Tone Bento Color Recipes](/llms/color-recipes.md): 3 Color Modes (`restrained` / `harmonious` / `expressive`), 6 curated `BENTO_PALETTES`, semantic role mapping, and spatial composition rules.
 - [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.
-- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, radius tiers and pill controls, type scale, accent & Bento color modes, class-driven dark mode, 4-col dense grid, Base UI v1.9 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.
+- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, radius tiers and pill controls, type scale, accent & Bento color modes, class-driven dark mode, 4-col dense grid, Base UI v1.10 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.
 - [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Top-down lookup protocol, intent-to-asset routing, anti-reinvention table, similar component comparisons, plus keyboard & reduced-motion guarantees.
 - [171 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
 - [49 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
@@ -52,6 +52,7 @@
 - [Input](/llms/components/input.md): Single-line text input with optional leading and trailing addons.
 - [NumberField](/llms/components/number-field.md): Numeric input with increment/decrement controls, bounds, and unit labels.
 - [OTPField](/llms/components/otp-field.md): Segmented verification code input with paste support.
+- [PasswordField](/llms/components/password-field.md): Password input with a show / hide button.
 - [Checkbox](/llms/components/checkbox.md): Checkbox control with indeterminate state support.
 - [CheckboxGroup](/llms/components/checkbox-group.md): Group of checkboxes with select-all support.
 - [Radio](/llms/components/radio.md): Radio option used inside a RadioGroup.
@@ -75,11 +76,12 @@
 
 ## Components — Selection & Menus
 
-- [Select](/llms/components/select.md): Dropdown select control with option groups.
+- [Select](/llms/components/select.md): Dropdown select control with option groups and search.
+- [Listbox](/llms/components/listbox.md): Always-visible option list for single or multiple selection.
 - [Combobox](/llms/components/combobox.md): Searchable dropdown select supporting single and multiple values.
 - [Autocomplete](/llms/components/autocomplete.md): Text input that shows matching suggestions as you type.
 - [Command](/llms/components/command.md): A palette for finding pages and running commands.
-- [Menu](/llms/components/menu.md): Dropdown menu triggered by a button.
+- [Menu](/llms/components/menu.md): Dropdown menu triggered by a button, with optional search.
 - [ContextMenu](/llms/components/context-menu.md): Menu opened by right-clicking a target area.
 - [Menubar](/llms/components/menubar.md): Desktop-style top menu bar.
 - [NavigationMenu](/llms/components/navigation-menu.md): Site navigation bar with expandable dropdown panels.

@@ -20,7 +20,7 @@ npx skills add pengtikui/glaze-ui
 
 | 文件 | URL（GitHub Raw） | 内容 |
 | --- | --- | --- |
-| `catalog-compact.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md` | **首选**：单文件涵盖全部 19 页面 / 49 区块 / 171 卡片 / 115 组件（自顶向下） |
+| `catalog-compact.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md` | **首选**：单文件涵盖全部 19 页面 / 49 区块 / 171 卡片 / 117 组件（自顶向下） |
 | `color-recipes.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/color-recipes.md` | 三档色彩模式、6 套 `BENTO_PALETTES` 多色配方、角色映射与空间排布约束 |
 | `selection-guide.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/selection-guide.md` | 自顶向下查库协议、意图反查表、防手写清单、相近组件对照与键盘/减动效约定 |
 | `foundations.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/foundations.md` | 视觉、暗色模式、动效与无障碍规范 |
@@ -37,13 +37,13 @@ npx skills add pengtikui/glaze-ui
 把下面这段加进你项目的 `AGENTS.md`、`CLAUDE.md` 或 `.cursor/rules/glaze.mdc`：
 
 ```markdown
-# Glaze Design System (Base UI 1.9 + Tailwind v4 + Recharts v3)
+# Glaze Design System (Base UI 1.10 + Tailwind v4 + Recharts v3)
 - Registry: "@glaze": "https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/{name}.json"
 - Init: npx shadcn@latest add @glaze/style
 - Add: npx shadcn@latest add @glaze/<slug>
 - Docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/{catalog-compact.md,color-recipes.md,selection-guide.md,foundations.md,components/<slug>.md}
 - Lookup Protocol (BEFORE coding any UI):
-  1. Check `/llms/catalog-compact.md` (or local `glaze-ui` skill) top-down: **Pages (19) → Blocks (49) → Cards (171) → UI (115)**.
+  1. Check `/llms/catalog-compact.md` (or local `glaze-ui` skill) top-down: **Pages (19) → Blocks (49) → Cards (171) → UI (117)**.
   2. Never hand-roll an existing Block or Card (KPI metrics, rings, gauges, weather, power flow, API keys, order tracking, approvals, polls, AI chat/reasoning/tool calls/diffs, hold-to-confirm, JSON viewer, etc.) — install with `npx shadcn@latest add @glaze/<slug>`.
 - Visual:
   1. Canvas `bg-glaze-canvas`. <Tile> cards: built-in hairline border, NO shadow; do not add border or shadow classes.
@@ -57,7 +57,7 @@ npx skills add pengtikui/glaze-ui
   6. Tokens from @/lib/tokens. NEVER hard-code hex / `bg-white`: use `bg-glaze-*` / `text-glaze-*` utilities or `var(--glaze-*)`.
   7. Dark mode: `.dark` on <html> (`@/lib/theme`, `<ThemeToggle />`). Filled-dark = `bg-glaze-inverse text-glaze-on-inverse`; on `500` fills = `text-glaze-on-accent`; always-dark surfaces add `glaze-on-dark` and use `text-glaze-n0` inside; glass on pastel tiles = `glass()` / `glaze-glass-NN`.
 - Code:
-  1. Base UI 1.9: use `render={<Button />}`. NEVER `asChild`.
+  1. Base UI 1.10: use `render={<Button />}`. NEVER `asChild`.
   2. Direct imports: `@/components/ui/<slug>`, `@/components/cards/<slug>`, `@/components/blocks/<slug>`.
   3. Icons: controls, list rows and inline status use `@phosphor-icons/react` (14–20px; boxed: `<ItemIcon>`). Card hero icons, app entries, empty and result states use Glaze Icons in `<FeatureIcon>` (24px+): `npx shadcn@latest add @glaze/icon-<name>`, `import { WalletIcon } from '@/components/icons/wallet'`, `icon={WalletIcon}`; names in `/llms/icons.md`. Class merge: `import { cn } from 'cn'`.
   4. No `backdrop-blur` on backdrops. Root providers: `<TooltipProvider>` + `<ToastProvider>`.

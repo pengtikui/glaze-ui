@@ -20,7 +20,7 @@ This bundles `SKILL.md` together with auto-synced `references/{catalog-compact,s
 
 | File | URL (GitHub Raw) | Contents |
 | --- | --- | --- |
-| `catalog-compact.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md` | **Start here**: single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 115 UI Components |
+| `catalog-compact.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md` | **Start here**: single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 117 UI Components |
 | `color-recipes.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/color-recipes.md` | 3 Color Modes, 6 curated `BENTO_PALETTES`, role mapping, and spatial rules |
 | `selection-guide.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/selection-guide.md` | Top-down lookup protocol, intent routing, anti-reinvention list, component comparisons, and keyboard contracts |
 | `foundations.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/foundations.md` | Visual tokens, dark mode, motion, and accessibility |
@@ -37,13 +37,13 @@ This bundles `SKILL.md` together with auto-synced `references/{catalog-compact,s
 Add this block to your project's `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/glaze.mdc`:
 
 ```markdown
-# Glaze Design System (Base UI 1.9 + Tailwind v4 + Recharts v3)
+# Glaze Design System (Base UI 1.10 + Tailwind v4 + Recharts v3)
 - Registry: "@glaze": "https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/{name}.json"
 - Init: npx shadcn@latest add @glaze/style
 - Add: npx shadcn@latest add @glaze/<slug>
 - Docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/{catalog-compact.md,color-recipes.md,selection-guide.md,foundations.md,components/<slug>.md}
 - Lookup Protocol (BEFORE coding any UI):
-  1. Check `/llms/catalog-compact.md` (or local `glaze-ui` skill) top-down: **Pages (19) → Blocks (49) → Cards (171) → UI (115)**.
+  1. Check `/llms/catalog-compact.md` (or local `glaze-ui` skill) top-down: **Pages (19) → Blocks (49) → Cards (171) → UI (117)**.
   2. Never hand-roll an existing Block or Card (KPI metrics, rings, gauges, weather, power flow, API keys, order tracking, approvals, polls, AI chat/reasoning/tool calls/diffs, hold-to-confirm, JSON viewer, etc.) — install with `npx shadcn@latest add @glaze/<slug>`.
 - Visual:
   1. Canvas `bg-glaze-canvas`. <Tile> cards: built-in hairline border, NO shadow; do not add border or shadow classes.
@@ -57,7 +57,7 @@ Add this block to your project's `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/gla
   6. Tokens from @/lib/tokens. NEVER hard-code hex / `bg-white`: use `bg-glaze-*` / `text-glaze-*` utilities or `var(--glaze-*)`.
   7. Dark mode: `.dark` on <html> (`@/lib/theme`, `<ThemeToggle />`). Filled-dark = `bg-glaze-inverse text-glaze-on-inverse`; on `500` fills = `text-glaze-on-accent`; always-dark surfaces add `glaze-on-dark` and use `text-glaze-n0` inside; glass on pastel tiles = `glass()` / `glaze-glass-NN`.
 - Code:
-  1. Base UI 1.9: use `render={<Button />}`. NEVER `asChild`.
+  1. Base UI 1.10: use `render={<Button />}`. NEVER `asChild`.
   2. Direct imports: `@/components/ui/<slug>`, `@/components/cards/<slug>`, `@/components/blocks/<slug>`.
   3. Icons: controls, list rows and inline status use `@phosphor-icons/react` (14–20px; boxed: `<ItemIcon>`). Card hero icons, app entries, empty and result states use Glaze Icons in `<FeatureIcon>` (24px+): `npx shadcn@latest add @glaze/icon-<name>`, `import { WalletIcon } from '@/components/icons/wallet'`, `icon={WalletIcon}`; names in `/llms/icons.md`. Class merge: `import { cn } from 'cn'`.
   4. No `backdrop-blur` on backdrops. Root providers: `<TooltipProvider>` + `<ToastProvider>`.

@@ -22,7 +22,7 @@ npx shadcn@latest add @glaze/command
 | Alternative | When to Choose It Instead |
 | --- | --- |
 | [Combobox](/llms/components/combobox.md) | Dropdown search for a single form field |
-| [Menu](/llms/components/menu.md) | Small fixed list of actions without keyword search |
+| [Menu](/llms/components/menu.md) | One group of actions behind a single button, not a search across pages |
 
 ## Keyboard & Reduced Motion
 

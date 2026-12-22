@@ -19,7 +19,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 1. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
 2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 49 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
 3. **Cards** (`@/components/cards/*`, URL `/cards`): 171 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
-4. **UI Components** (`@/components/ui/*`): 115 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
+4. **UI Components** (`@/components/ui/*`): 117 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
 - Default font stacks (all SIL OFL): `--font-display` and `--font-sans` pair `IBM Plex Sans` with `Noto Sans SC` (falling back to native OS fonts when webfonts are not loaded); `--font-mono` pairs `IBM Plex Mono` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
@@ -58,7 +58,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **Glass on pastel tiles**: use `glass(0.6)` from `@/lib/tokens` or the `glaze-glass-60` utility instead of `bg-white/60`. Per-tile foregrounds come from `theme.ink` / `theme.onInk`; detect the white tile with `theme.id === 'white'`; build translucent colors with `alpha(color, 25)`.
 - **Overlays** (`.glaze-popup`, Dialog, Drawer, Toast, `.glaze-elevated`) automatically use a one-step-lifted neutral scale in dark. Add `.light` / `.dark` to any container to pin a sub-tree to one theme.
 
-## Base UI v1.9 Conventions (DO NOT USE RADIX PATTERNS)
+## Base UI v1.10 Conventions (DO NOT USE RADIX PATTERNS)
 - **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<DialogTrigger render={<Button>Open</Button>} />`).
 - Import directly from single component files: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`, `@/lib/motion`.
 - Utility class merger is `import { cn } from 'cn'` (`shadcn-ui/cn`).

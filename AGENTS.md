@@ -10,7 +10,7 @@ Glaze（釉）是一个以 shadcn Registry 形式分发的 React 界面库，同
 - **Registry 源码** `registry/glaze/`：组件、卡片、区块、页面、Token、样式。用户通过 `npx shadcn add @glaze/<name>` 把这些文件拷进自己的项目，所以这里的每个文件都必须能**单独**拷出去用。
 - **文档站** `src/`：Astro 7 + React 19 Islands，全部预渲染，部署在 Cloudflare Workers。简体中文与英文两套，路由都带语言前缀（`/zh-CN/...`、`/en/...`），见 §7。
 
-技术栈：`@base-ui/react` 1.9、Tailwind CSS v4、Recharts 3、`@tanstack/react-form` / `react-table`、`@xyflow/react` + `elkjs`、`@dnd-kit/react`、`motion`、`@phosphor-icons/react`，以及仓库自带的 Glaze Icons（`glaze-icons/`）。包管理器是 pnpm。
+技术栈：`@base-ui/react` 1.10、Tailwind CSS v4、Recharts 3、`@tanstack/react-form` / `react-table`、`@xyflow/react` + `elkjs`、`@dnd-kit/react`、`motion`、`@phosphor-icons/react`，以及仓库自带的 Glaze Icons（`glaze-icons/`）。包管理器是 pnpm。
 
 ## 2. 命令
 
@@ -38,7 +38,7 @@ registry/glaze/
   lib/*.ts                tokens / motion / theme / topology / social / social-icons
   lib/glaze-icon.tsx      釉面图标的运行时（GlazeIcon、createGlazeIcon）
   icons/*.tsx             1430 个釉面图标组件（glaze-icons/export.mjs 生成，每个文件一个 icon-<名字> 条目）
-  ui/*.tsx                115 个基础组件（每个文件一个 registry:ui 条目）
+  ui/*.tsx                117 个基础组件（每个文件一个 registry:ui 条目）
   cards/*.tsx             171 张卡片
   blocks/*.tsx            49 个区块
   pages/*.tsx             19 个页面
@@ -167,7 +167,7 @@ src/
 
 - 单文件、可独立拷贝；只依赖 §4 列出的别名和 npm 包。
 - 注释和 JSDoc 用英文（源码会原样装进用户项目，也会进 llms 文档）。界面默认文案和示例数据照常写中文，英文页由 §7 的英文版本处理。
-- 底层是 Base UI 1.9，**不要用 Radix API**：没有 `asChild`，组合触发器用 `render={<Button />}`。
+- 底层是 Base UI 1.10，**不要用 Radix API**：没有 `asChild`，组合触发器用 `render={<Button />}`。
 - `cn` 从 `'cn'` 导入。
 - 图标按作用分两档：控件、列表行、跟在文字旁的状态用 `@phosphor-icons/react`（14–20px，需要底色时套 `<ItemIcon>`）；卡片主图标、功能入口、应用图标、空状态和结果页用 Glaze 釉面图标配 `<FeatureIcon>`（24px 以上）：`import { WalletIcon } from '@/components/icons/wallet'`，传组件 `icon={WalletIcon}`。缺图时给 `FeatureIcon` 传 Phosphor 元素兜底，或按 `glaze-icons/SKILL.md` 新画一个。不要引入 `lucide-react`。
 - 涨跌、盈亏、买卖、资金流向一律读 `TREND_HUES` / `TREND_STATUS`（红涨绿跌），不要直接写 `coral` / `mint` 或 `'error'` / `'normal'`。

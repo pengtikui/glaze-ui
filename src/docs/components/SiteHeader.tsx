@@ -3,7 +3,6 @@ import { CaretDown, GithubLogo, List, MagnifyingGlass, Robot, Translate } from '
 import { cn } from 'cn'
 import { SITE_CONFIG, type SearchIndex } from '@/docs/data/site'
 import {
-  isLocale,
   LOCALE_HTML_LANG,
   LOCALE_LABELS,
   LOCALES,
@@ -206,12 +205,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                 <CaretDown size={12} weight="bold" className="text-glaze-n600" />
               </MenuTrigger>
               <MenuContent align="end" className="min-w-36">
-                <MenuRadioGroup
-                  value={locale}
-                  onValueChange={(value) => {
-                    if (isLocale(value)) handleSwitchLocale(value)
-                  }}
-                >
+                <MenuRadioGroup value={locale} onValueChange={handleSwitchLocale}>
                   {LOCALES.map((item) => (
                     <MenuRadioItem key={item} value={item} lang={LOCALE_HTML_LANG[item]}>
                       {LOCALE_LABELS[item].native}

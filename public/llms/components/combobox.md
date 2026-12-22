@@ -17,12 +17,12 @@ npx shadcn@latest add @glaze/combobox
 
 ## When to Use & Alternatives
 
-- Large option sets (> 15) needing live type-to-filter while constraining values to valid candidates
+- Finding an option mainly by typing, where the input itself is the entry point and values stay constrained to the list
 - Multi-select chip input (ComboboxTagInput)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Select](/llms/components/select.md) | Small option sets (≤ 10) without search filtering |
+| [Select](/llms/components/select.md) | Opening a list first, with search only as an aid (SelectFilterProvider) |
 | [Autocomplete](/llms/components/autocomplete.md) | Free-text entry where suggestions are optional hints |
 | [Command](/llms/components/command.md) | Global search, page navigation, or command execution |
 

@@ -550,7 +550,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             className="inline-flex items-center gap-2 rounded-full bg-glaze-n0 px-3.5 py-1.5 text-xs font-medium whitespace-nowrap text-glaze-n700 no-underline transition-colors hover:text-glaze-n900 sm:px-4 sm:text-sm"
           >
             <StatusDot status="normal" mode="ripple" size="sm" />
-            <span>Glaze v2 · Base UI 1.9 · Tailwind v4</span>
+            <span>Glaze v2 · Base UI 1.10 · Tailwind v4</span>
           </a>
 
           <div className="flex flex-col gap-3">

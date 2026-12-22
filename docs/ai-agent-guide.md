@@ -30,18 +30,18 @@ Glaze 遵循 [llmstxt.org](https://llmstxt.org/) 规范自动生成实时同步�
 将以下规则片段粘贴到你的 Agent 规则文件中（本仓库根目录的 `AGENTS.md` 是给开发 Glaze 本身的 Agent 用的，不要复制到你的项目）：
 
 ```markdown
-You are building UI with the Glaze Design System (Base UI 1.9 + Tailwind v4 + Recharts v3 + Phosphor Icons).
+You are building UI with the Glaze Design System (Base UI 1.10 + Tailwind v4 + Recharts v3 + Phosphor Icons).
 - Install components via shadcn CLI: `npx shadcn@latest add @glaze/<name>` (first run `npx shadcn@latest add @glaze/style`).
 - Canvas background is `bg-glaze-canvas` (`#F7F8FB` light / `#0D0F13` dark). Cards (`<Tile>`) draw their own hairline border and have NO box-shadow; do not add `border-*` or `shadow-*` to them.
 - Single-line controls (Button, Input, Select, Combobox, Switch, Tabs, SegmentedControl) are `rounded-full` with `h-10` (40px) and soft `bg-glaze-n25` surface.
-- Check `public/llms/catalog-compact.md` (or the local `glaze-ui` skill) top-down BEFORE coding: **Pages (19) → Blocks (49) → Cards (171) → UI (115)**. Never hand-roll an existing Block or Card.
+- Check `public/llms/catalog-compact.md` (or the local `glaze-ui` skill) top-down BEFORE coding: **Pages (19) → Blocks (49) → Cards (171) → UI (117)**. Never hand-roll an existing Block or Card.
 - Accent & Multi-Tone Bento Cards (`BENTO_PALETTES` + `pickBentoTone` in `@/lib/tokens`, see `public/llms/color-recipes.md`):
   - Interactive UI controls/focus/links/first chart series always read one `accent` (`glaze-accent-<hue>` on `<html>` or page root).
   - Pick 1 of 3 modes + curated palette: `restrained` (`monochrome-pro`: ~70% white, `accent`, ≤2 deep), `harmonious` (`mineral-cool` / `glaze-studio`: ~55% white, 2–3 analogous pastels + matching `*-dark`), or `expressive` (`botanical` / `warm-editorial` / `pastel-bento`: ~35–45% white, 4–5 coordinated pastels + 1–2 deep).
   - Keep dense/large cards (`L`/`T`/`F` tables, forms, long lists, complex charts) on `tone="white"`; put pastels on `S`/`W` highlights; avoid adjacent identical pastel tones or adjacent deep cards.
 - Type scale `text-2xs`…`text-6xl` only; sentences `text-sm`; `font-medium` labels, `font-semibold` titles, `font-bold` only on figures ≥ `text-3xl`.
 - Dark mode is class-driven (`.dark` on `<html>`; `@/lib/theme` + `<ThemeToggle />`). NEVER hard-code hex or `bg-white`: use `bg-glaze-*` / `text-glaze-*` token utilities. Filled-dark controls use `bg-glaze-inverse text-glaze-on-inverse`; text and knobs on saturated `500` fills use `text-glaze-on-accent`; always-dark surfaces add `glaze-on-dark` and use `text-glaze-n0` inside; shadows use `shadow-glaze-subtle` / `shadow-glaze-knob` / `shadow-glaze-overlay`; glass on pastel tiles uses `glass()` / `glaze-glass-NN`.
-- Base UI v1.9 uses `render={<Button />}` (NEVER Radix `asChild`).
+- Base UI v1.10 uses `render={<Button />}` (NEVER Radix `asChild`).
 - Import directly per file: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`.
 - Wrap app root with `<TooltipProvider>` and `<ToastProvider>`.
 - Never add `backdrop-blur` to Dialog/Drawer backdrops; never apply press scaling to popup triggers or Tiles.
@@ -59,7 +59,7 @@ You are building UI with the Glaze Design System (Base UI 1.9 + Tailwind v4 + Re
 }
 ```
 
-配置了官方 `shadcn` MCP Server 的 AI Agent 即可自动调用 `search_items_in_registries`、`view_items_in_registries` 与 `get_add_command_for_items`，直接搜索 `@glaze` 中的 115 个组件、171 张卡片、49 个区块与 19 个页面并一键安装。
+配置了官方 `shadcn` MCP Server 的 AI Agent 即可自动调用 `search_items_in_registries`、`view_items_in_registries` 与 `get_add_command_for_items`，直接搜索 `@glaze` 中的 117 个组件、171 张卡片、49 个区块与 19 个页面并一键安装。
 
 ### 方式 E：文档页一键「复制为 Markdown」
 

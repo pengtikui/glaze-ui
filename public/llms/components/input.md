@@ -25,6 +25,7 @@ npx shadcn@latest add @glaze/input
 | [NumberField](/llms/components/number-field.md) | Numeric values with min/max bounds, steps, or increment/decrement buttons |
 | [InlineEdit](/llms/components/inline-edit.md) | Read-first text that switches to inline editing on click |
 | [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions |
+| [PasswordField](/llms/components/password-field.md) | Passwords or tokens that need a show / hide button |
 
 ## API Reference
 

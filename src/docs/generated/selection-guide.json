@@ -9,10 +9,19 @@
           "slug": "select",
           "title": "Select",
           "cnTitle": "下拉选择",
-          "bestFor": "5–15 个固定表单单选项，无需搜索",
-          "bestForEn": "5–15 fixed single-select form options without search",
-          "avoidWhen": "选项超 15 个需要过滤，或需要多选标签（用 Combobox）",
-          "avoidWhenEn": "More than 15 options needing filtering, or multi-select tags (use Combobox)"
+          "bestFor": "表单里的固定选项，选项多时可在下拉里搜索（SelectFilterProvider）",
+          "bestForEn": "Fixed form options, with optional search inside the dropdown (SelectFilterProvider)",
+          "avoidWhen": "以打字查找为主，或需要多选标签（用 Combobox）",
+          "avoidWhenEn": "Typing is the main way to find an option, or multi-select tags (use Combobox)"
+        },
+        {
+          "slug": "listbox",
+          "title": "Listbox",
+          "cnTitle": "列表选择",
+          "bestFor": "一直展开在页面里的单选、多选列表，支持连选",
+          "bestForEn": "Single- or multi-select lists that stay visible on the page, with range selection",
+          "avoidWhen": "值要随表单提交（用 Select、RadioGroup 或 CheckboxGroup）",
+          "avoidWhenEn": "The value is submitted with a form (use Select, RadioGroup, or CheckboxGroup)"
         },
         {
           "slug": "combobox",
@@ -36,8 +45,8 @@
           "slug": "menu",
           "title": "Menu",
           "cnTitle": "下拉菜单",
-          "bestFor": "点击按钮展开操作命令与子菜单",
-          "bestForEn": "Button-triggered action commands and nested submenus",
+          "bestFor": "点击按钮展开操作命令与子菜单，菜单项多时可搜索（MenuFilterProvider）",
+          "bestForEn": "Button-triggered action commands and nested submenus, searchable when long (MenuFilterProvider)",
           "avoidWhen": "作为表单取值字段回显当前选中值（用 Select）",
           "avoidWhenEn": "Selecting a form value displayed on the trigger (use Select)"
         },
@@ -345,8 +354,17 @@
           "cnTitle": "验证码输入框",
           "bestFor": "固定位数的验证码 / 动态口令分格输入",
           "bestForEn": "Fixed-length segmented entry for verification or TOTP codes",
-          "avoidWhen": "非定长文本或密码（用 Input）",
-          "avoidWhenEn": "Variable-length text or passwords (use Input)"
+          "avoidWhen": "非定长文本（用 Input）或密码（用 PasswordField）",
+          "avoidWhenEn": "Variable-length text (use Input) or passwords (use PasswordField)"
+        },
+        {
+          "slug": "password-field",
+          "title": "PasswordField",
+          "cnTitle": "密码输入框",
+          "bestFor": "密码与令牌输入，可切换显示",
+          "bestForEn": "Password and token entry with a show / hide button",
+          "avoidWhen": "固定位数的验证码（用 OTPField）",
+          "avoidWhenEn": "Fixed-length verification codes (use OTPField)"
         },
         {
           "slug": "inline-edit",

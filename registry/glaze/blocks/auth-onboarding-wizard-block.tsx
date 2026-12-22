@@ -21,6 +21,12 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { CopyButton } from '@/components/ui/copy-button'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
+import {
+  PasswordField,
+  PasswordFieldGroup,
+  PasswordFieldInput,
+  PasswordFieldToggle,
+} from '@/components/ui/password-field'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import {
@@ -132,6 +138,7 @@ export function AuthOnboardingWizardBlock({
   ...props
 }: AuthOnboardingWizardBlockProps) {
   const toast = useToast()
+  const fieldId = React.useId()
   const [step, setStep] = React.useState(() => Math.min(3, Math.max(0, defaultStep)))
   const [completed, setCompleted] = React.useState(false)
 
@@ -391,20 +398,28 @@ export function AuthOnboardingWizardBlock({
                 </label>
               </div>
 
-              <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-semibold text-glaze-n900">登录密码</span>
-                <InputGroup>
-                  <InputGroupAddon>
-                    <LockKey size={16} />
-                  </InputGroupAddon>
-                  <InputGroupInput
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="至少 8 位字母与数字组合"
-                  />
-                </InputGroup>
-              </label>
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor={`${fieldId}-password`}
+                  className="text-[13px] font-semibold text-glaze-n900"
+                >
+                  登录密码
+                </label>
+                <PasswordField id={`${fieldId}-password`}>
+                  <PasswordFieldGroup>
+                    <InputGroupAddon>
+                      <LockKey size={16} />
+                    </InputGroupAddon>
+                    <PasswordFieldInput
+                      autoComplete="new-password"
+                      value={password}
+                      onValueChange={setPassword}
+                      placeholder="至少 8 位字母与数字组合"
+                    />
+                    <PasswordFieldToggle />
+                  </PasswordFieldGroup>
+                </PasswordField>
+              </div>
 
               <label className="inline-flex cursor-pointer items-center gap-2.5 pt-1 text-[13px] text-glaze-n700 select-none">
                 <Checkbox checked={agreeTerms} onCheckedChange={setAgreeTerms} />

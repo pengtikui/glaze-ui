@@ -73,13 +73,25 @@ import {
 } from '@/components/ui/context-menu'
 import { HueTag } from '@/components/ui/hue-tag'
 import {
+  Listbox,
+  ListboxGroup,
+  ListboxGroupLabel,
+  ListboxItem,
+  ListboxLabel,
+  ListboxList,
+} from '@/components/ui/listbox'
+import {
   Menu,
   MenuCheckboxItem,
   MenuContent,
+  MenuEmpty,
+  MenuFilterProvider,
   MenuGroup,
+  MenuInput,
   MenuItem,
   MenuLabel,
   MenuLinkItem,
+  MenuList,
   MenuRadioGroup,
   MenuRadioItem,
   MenuSeparator,
@@ -118,9 +130,13 @@ import {
 import {
   Select,
   SelectContent,
+  SelectEmpty,
+  SelectFilterProvider,
   SelectGroup,
+  SelectInput,
   SelectItem,
   SelectLabel,
+  SelectList,
   SelectSeparator,
   SelectTrigger,
   SelectValue,
@@ -932,10 +948,12 @@ function AutocompleteGroupedDemo() {
   )
 }
 
+type RefreshInterval = '10s' | '30s' | '5m'
+
 function MenuCheckboxRadioDemo() {
   const [showMetric, setShowMetric] = React.useState(true)
   const [autoRefresh, setAutoRefresh] = React.useState(false)
-  const [interval, setInterval] = React.useState('30s')
+  const [interval, setInterval] = React.useState<RefreshInterval>('30s')
 
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -998,6 +1016,77 @@ function MenuSubmenuLinkDemo() {
   )
 }
 
+function MenuSearchDemo() {
+  const toast = useToast()
+  const run = (title: string) => toast({ title, status: 'normal' })
+  return (
+    <MenuFilterProvider autoHighlight>
+      <Menu>
+        <MenuTrigger render={<Button variant="secondary">实例操作</Button>} />
+        <MenuContent align="start" className="min-w-60">
+          <MenuInput aria-label="搜索操作" placeholder="搜索操作" />
+          <MenuEmpty>没有这个操作</MenuEmpty>
+          <MenuList>
+            <MenuGroup>
+              <MenuLabel>运行</MenuLabel>
+              <MenuItem onClick={() => run('重启实例')}>重启实例</MenuItem>
+              <MenuItem onClick={() => run('查看监控')}>查看监控</MenuItem>
+              <MenuItem onClick={() => run('打开终端')}>打开终端</MenuItem>
+            </MenuGroup>
+            <MenuSeparator />
+            <MenuGroup>
+              <MenuLabel>配置</MenuLabel>
+              <MenuItem label="调整规格 扩容 升级" onClick={() => run('调整规格')}>调整规格</MenuItem>
+              <MenuItem onClick={() => run('更换系统盘')}>更换系统盘</MenuItem>
+              <MenuItem onClick={() => run('创建备份')}>创建备份</MenuItem>
+              <MenuItem onClick={() => run('绑定域名')}>绑定域名</MenuItem>
+            </MenuGroup>
+            <MenuSeparator />
+            <MenuGroup>
+              <MenuLabel>计费</MenuLabel>
+              <MenuItem onClick={() => run('续费')}>续费</MenuItem>
+              <MenuItem variant="danger" onClick={() => run('释放实例')}>释放实例</MenuItem>
+            </MenuGroup>
+          </MenuList>
+        </MenuContent>
+      </Menu>
+    </MenuFilterProvider>
+  )
+}
+
+const FOLDERS = ['产品文档', '合同', '财务报表', '招聘', '市场素材', '设计稿', '客户资料', '归档']
+
+function MenuSearchSubmenuDemo() {
+  const toast = useToast()
+  return (
+    <Menu>
+      <MenuTrigger render={<Button variant="secondary">文件操作</Button>} />
+      <MenuContent align="start">
+        <MenuItem>重命名</MenuItem>
+        <MenuItem>创建副本</MenuItem>
+        <MenuFilterProvider autoHighlight>
+          <MenuSub>
+            <MenuSubTrigger>移动到文件夹</MenuSubTrigger>
+            <MenuSubContent>
+              <MenuInput aria-label="搜索文件夹" placeholder="搜索文件夹" />
+              <MenuEmpty>没有这个文件夹</MenuEmpty>
+              <MenuList>
+                {FOLDERS.map((folder) => (
+                  <MenuItem key={folder} onClick={() => toast({ title: `已移至「${folder}」`, status: 'normal' })}>
+                    {folder}
+                  </MenuItem>
+                ))}
+              </MenuList>
+            </MenuSubContent>
+          </MenuSub>
+        </MenuFilterProvider>
+        <MenuSeparator />
+        <MenuItem variant="danger">移到回收站</MenuItem>
+      </MenuContent>
+    </Menu>
+  )
+}
+
 function ContextMenuRichDemo() {
   const [sortBy, setSortBy] = React.useState('updated')
   const toast = useToast()
@@ -1020,17 +1109,22 @@ function ContextMenuRichDemo() {
           </ContextMenuRadioGroup>
         </ContextMenuGroup>
         <ContextMenuSeparator />
-        <ContextMenuSub>
-          <ContextMenuSubTrigger>移动到文件夹</ContextMenuSubTrigger>
-          <ContextMenuSubContent>
-            <ContextMenuItem onClick={() => toast({ title: '已移至「产品文档」', status: 'normal' })}>
-              产品文档
-            </ContextMenuItem>
-            <ContextMenuItem onClick={() => toast({ title: '已移至「归档」', status: 'normal' })}>
-              归档目录
-            </ContextMenuItem>
-          </ContextMenuSubContent>
-        </ContextMenuSub>
+        <MenuFilterProvider autoHighlight>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger>移动到文件夹</ContextMenuSubTrigger>
+            <ContextMenuSubContent>
+              <MenuInput aria-label="搜索文件夹" placeholder="搜索文件夹" />
+              <MenuEmpty>没有这个文件夹</MenuEmpty>
+              <MenuList>
+                {FOLDERS.map((folder) => (
+                  <ContextMenuItem key={folder} onClick={() => toast({ title: `已移至「${folder}」`, status: 'normal' })}>
+                    {folder}
+                  </ContextMenuItem>
+                ))}
+              </MenuList>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
+        </MenuFilterProvider>
         <ContextMenuItem disabled>恢复历史版本</ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>
@@ -1140,6 +1234,234 @@ function CommandAsyncSoftDemo() {
         )}
       </CommandList>
     </Command>
+  )
+}
+
+const CITY_GROUPS = [
+  {
+    label: '国内',
+    items: [
+      { value: 'sha', label: '上海', pinyin: 'shanghai' },
+      { value: 'bjs', label: '北京', pinyin: 'beijing' },
+      { value: 'can', label: '广州', pinyin: 'guangzhou' },
+      { value: 'szx', label: '深圳', pinyin: 'shenzhen' },
+      { value: 'ctu', label: '成都', pinyin: 'chengdu' },
+    ],
+  },
+  {
+    label: '海外',
+    items: [
+      { value: 'tyo', label: '东京', pinyin: 'dongjing' },
+      { value: 'sin', label: '新加坡', pinyin: 'xinjiapo' },
+      { value: 'lon', label: '伦敦', pinyin: 'lundun' },
+    ],
+  },
+]
+
+const CITIES = CITY_GROUPS.flatMap((group) => group.items)
+
+function SelectFilterDemo() {
+  return (
+    <div className="w-full max-w-xs">
+      <SelectFilterProvider autoHighlight>
+        <Select items={CITIES} defaultValue="sha">
+          <SelectTrigger aria-label="出发城市">
+            <SelectValue placeholder="选择城市" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectInput aria-label="搜索城市" placeholder="城市名或拼音" />
+            <SelectEmpty>没有这个城市</SelectEmpty>
+            <SelectList>
+              {CITY_GROUPS.map((group, index) => (
+                <React.Fragment key={group.label}>
+                  {index > 0 && <SelectSeparator />}
+                  <SelectGroup>
+                    <SelectLabel>{group.label}</SelectLabel>
+                    {group.items.map((city) => (
+                      <SelectItem
+                        key={city.value}
+                        value={city.value}
+                        label={`${city.label} ${city.pinyin}`}
+                      >
+                        {city.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </React.Fragment>
+              ))}
+            </SelectList>
+          </SelectContent>
+        </Select>
+      </SelectFilterProvider>
+    </div>
+  )
+}
+
+const LANGUAGES = [
+  { value: 'zh', label: '中文' },
+  { value: 'en', label: '英语' },
+  { value: 'ja', label: '日语' },
+  { value: 'ko', label: '韩语' },
+  { value: 'fr', label: '法语' },
+  { value: 'de', label: '德语' },
+  { value: 'es', label: '西班牙语' },
+]
+
+function SelectFilterMultipleDemo() {
+  return (
+    <div className="w-full max-w-xs">
+      <SelectFilterProvider
+        onValueChange={(_query, details) => {
+          if (details.isItemPress) details.cancel()
+        }}
+      >
+        <Select multiple items={LANGUAGES} defaultValue={['zh', 'en']}>
+          <SelectTrigger aria-label="字幕语言">
+            <SelectValue placeholder="选择语言" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectInput aria-label="搜索语言" placeholder="搜索语言" />
+            <SelectEmpty>没有这种语言</SelectEmpty>
+            <SelectList>
+              {LANGUAGES.map((language) => (
+                <SelectItem key={language.value} value={language.value}>
+                  {language.label}
+                </SelectItem>
+              ))}
+            </SelectList>
+          </SelectContent>
+        </Select>
+      </SelectFilterProvider>
+    </div>
+  )
+}
+
+const ROOMS = [
+  { value: '301', label: '301 会议室', description: '8 人 · 投屏' },
+  { value: '302', label: '302 会议室', description: '4 人 · 白板' },
+  { value: '501', label: '501 会议室', description: '20 人 · 视频会议' },
+  { value: '502', label: '502 会议室', description: '维修中', disabled: true },
+]
+
+function ListboxHeroDemo() {
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <Listbox defaultValue="301">
+        <ListboxLabel>会议室</ListboxLabel>
+        <ListboxList>
+          {ROOMS.map((room) => (
+            <ListboxItem
+              key={room.value}
+              value={room.value}
+              description={room.description}
+              disabled={room.disabled}
+            >
+              {room.label}
+            </ListboxItem>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}
+
+const ISSUE_LABELS = ['缺陷', '设计', '文档', '新功能', '性能', '安全', '测试']
+
+function ListboxMultipleDemo() {
+  const [labels, setLabels] = React.useState(['缺陷', '性能'])
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <Listbox multiple value={labels} onValueChange={setLabels}>
+        <div className="flex items-center justify-between">
+          <ListboxLabel>标签</ListboxLabel>
+          <span className="text-xs text-glaze-n600">已选 {labels.length} 项</span>
+        </div>
+        <ListboxList className="max-h-56">
+          {ISSUE_LABELS.map((label) => (
+            <ListboxItem key={label} value={label}>
+              {label}
+            </ListboxItem>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}
+
+const FILES = ['合同终稿.pdf', '报价单.xlsx', '产品照片.zip', '会议纪要.docx', '发票.pdf']
+
+function ListboxOptInDemo() {
+  const [files, setFiles] = React.useState(['合同终稿.pdf'])
+  return (
+    <div className="w-full max-w-xs">
+      <Listbox multiple="opt-in" activateOnFocus value={files} onValueChange={setFiles}>
+        <ListboxList aria-label="文件">
+          {FILES.map((file) => (
+            <ListboxItem key={file} value={file}>
+              {file}
+            </ListboxItem>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}
+
+const ASSIGNEES = [
+  {
+    team: '工程',
+    members: [
+      { id: 'chen', name: '陈屿' },
+      { id: 'zhou', name: '周宁' },
+    ],
+  },
+  {
+    team: '设计',
+    members: [
+      { id: 'lin', name: '林夏' },
+      { id: 'xu', name: '许安' },
+    ],
+  },
+]
+
+function ListboxGroupedDemo() {
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <Listbox defaultValue="zhou">
+        <ListboxLabel>负责人</ListboxLabel>
+        <ListboxList>
+          {ASSIGNEES.map((group) => (
+            <ListboxGroup key={group.team}>
+              <ListboxGroupLabel>{group.team}</ListboxGroupLabel>
+              {group.members.map((member) => (
+                <ListboxItem key={member.id} value={member.id}>
+                  {member.name}
+                </ListboxItem>
+              ))}
+            </ListboxGroup>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}
+
+const TIME_SLOTS = ['09:00', '10:30', '14:00', '15:30']
+
+function ListboxHorizontalDemo() {
+  return (
+    <div className="flex flex-col gap-2">
+      <Listbox orientation="horizontal" defaultValue="10:30">
+        <ListboxLabel>预约时间</ListboxLabel>
+        <ListboxList>
+          {TIME_SLOTS.map((time) => (
+            <ListboxItem key={time} value={time} disabled={time === '14:00'}>
+              {time}
+            </ListboxItem>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
   )
 }
 
@@ -1411,6 +1733,331 @@ export function Example() {
         ))}
       </SelectContent>
     </Select>
+  )
+}`,
+      },
+      {
+        id: 'filterable',
+        title: '下拉内搜索',
+        description: '外面套 SelectFilterProvider，选项放进 SelectList；SelectItem 的 label 用来补充可搜索的文字，比如拼音。',
+        render: () => <SelectFilterDemo />,
+        code: `import * as React from 'react'
+import {
+  Select,
+  SelectContent,
+  SelectEmpty,
+  SelectFilterProvider,
+  SelectGroup,
+  SelectInput,
+  SelectItem,
+  SelectLabel,
+  SelectList,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
+const CITY_GROUPS = [
+  {
+    label: '国内',
+    items: [
+      { value: 'sha', label: '上海', pinyin: 'shanghai' },
+      { value: 'bjs', label: '北京', pinyin: 'beijing' },
+      { value: 'can', label: '广州', pinyin: 'guangzhou' },
+      { value: 'szx', label: '深圳', pinyin: 'shenzhen' },
+      { value: 'ctu', label: '成都', pinyin: 'chengdu' },
+    ],
+  },
+  {
+    label: '海外',
+    items: [
+      { value: 'tyo', label: '东京', pinyin: 'dongjing' },
+      { value: 'sin', label: '新加坡', pinyin: 'xinjiapo' },
+      { value: 'lon', label: '伦敦', pinyin: 'lundun' },
+    ],
+  },
+]
+
+const CITIES = CITY_GROUPS.flatMap((group) => group.items)
+
+export function Example() {
+  return (
+    <div className="w-full max-w-xs">
+      <SelectFilterProvider autoHighlight>
+        <Select items={CITIES} defaultValue="sha">
+          <SelectTrigger aria-label="出发城市">
+            <SelectValue placeholder="选择城市" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectInput aria-label="搜索城市" placeholder="城市名或拼音" />
+            <SelectEmpty>没有这个城市</SelectEmpty>
+            <SelectList>
+              {CITY_GROUPS.map((group, index) => (
+                <React.Fragment key={group.label}>
+                  {index > 0 && <SelectSeparator />}
+                  <SelectGroup>
+                    <SelectLabel>{group.label}</SelectLabel>
+                    {group.items.map((city) => (
+                      <SelectItem
+                        key={city.value}
+                        value={city.value}
+                        label={\`\${city.label} \${city.pinyin}\`}
+                      >
+                        {city.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </React.Fragment>
+              ))}
+            </SelectList>
+          </SelectContent>
+        </Select>
+      </SelectFilterProvider>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'filterable-multiple',
+        title: '多选时保留搜索词',
+        description: '多选默认在选中后清空搜索词，在 onValueChange 里取消即可保留。',
+        render: () => <SelectFilterMultipleDemo />,
+        code: `import {
+  Select,
+  SelectContent,
+  SelectEmpty,
+  SelectFilterProvider,
+  SelectInput,
+  SelectItem,
+  SelectList,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
+const LANGUAGES = [
+  { value: 'zh', label: '中文' },
+  { value: 'en', label: '英语' },
+  { value: 'ja', label: '日语' },
+  { value: 'ko', label: '韩语' },
+  { value: 'fr', label: '法语' },
+  { value: 'de', label: '德语' },
+  { value: 'es', label: '西班牙语' },
+]
+
+export function Example() {
+  return (
+    <div className="w-full max-w-xs">
+      <SelectFilterProvider
+        onValueChange={(_query, details) => {
+          if (details.isItemPress) details.cancel()
+        }}
+      >
+        <Select multiple items={LANGUAGES} defaultValue={['zh', 'en']}>
+          <SelectTrigger aria-label="字幕语言">
+            <SelectValue placeholder="选择语言" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectInput aria-label="搜索语言" placeholder="搜索语言" />
+            <SelectEmpty>没有这种语言</SelectEmpty>
+            <SelectList>
+              {LANGUAGES.map((language) => (
+                <SelectItem key={language.value} value={language.value}>
+                  {language.label}
+                </SelectItem>
+              ))}
+            </SelectList>
+          </SelectContent>
+        </Select>
+      </SelectFilterProvider>
+    </div>
+  )
+}`,
+      },
+    ],
+  },
+
+  listbox: {
+    hero: {
+      render: () => <ListboxHeroDemo />,
+      code: `import {
+  Listbox,
+  ListboxItem,
+  ListboxLabel,
+  ListboxList,
+} from '@/components/ui/listbox'
+
+const ROOMS = [
+  { value: '301', label: '301 会议室', description: '8 人 · 投屏' },
+  { value: '302', label: '302 会议室', description: '4 人 · 白板' },
+  { value: '501', label: '501 会议室', description: '20 人 · 视频会议' },
+  { value: '502', label: '502 会议室', description: '维修中', disabled: true },
+]
+
+export function Example() {
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <Listbox defaultValue="301">
+        <ListboxLabel>会议室</ListboxLabel>
+        <ListboxList>
+          {ROOMS.map((room) => (
+            <ListboxItem
+              key={room.value}
+              value={room.value}
+              description={room.description}
+              disabled={room.disabled}
+            >
+              {room.label}
+            </ListboxItem>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'multiple',
+        title: '多选',
+        description: '按住 Shift 点击可以连选一段。',
+        render: () => <ListboxMultipleDemo />,
+        code: `import * as React from 'react'
+import {
+  Listbox,
+  ListboxItem,
+  ListboxLabel,
+  ListboxList,
+} from '@/components/ui/listbox'
+
+const ISSUE_LABELS = ['缺陷', '设计', '文档', '新功能', '性能', '安全', '测试']
+
+export function Example() {
+  const [labels, setLabels] = React.useState(['缺陷', '性能'])
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <Listbox multiple value={labels} onValueChange={setLabels}>
+        <div className="flex items-center justify-between">
+          <ListboxLabel>标签</ListboxLabel>
+          <span className="text-xs text-glaze-n600">已选 {labels.length} 项</span>
+        </div>
+        <ListboxList className="max-h-56">
+          {ISSUE_LABELS.map((label) => (
+            <ListboxItem key={label} value={label}>
+              {label}
+            </ListboxItem>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'opt-in',
+        title: '像文件列表那样选择',
+        description: 'multiple="opt-in" 时点击只选一项，按住 ⌘ 或 Ctrl 再点可以多选。',
+        render: () => <ListboxOptInDemo />,
+        code: `import * as React from 'react'
+import { Listbox, ListboxItem, ListboxList } from '@/components/ui/listbox'
+
+const FILES = ['合同终稿.pdf', '报价单.xlsx', '产品照片.zip', '会议纪要.docx', '发票.pdf']
+
+export function Example() {
+  const [files, setFiles] = React.useState(['合同终稿.pdf'])
+  return (
+    <div className="w-full max-w-xs">
+      <Listbox multiple="opt-in" activateOnFocus value={files} onValueChange={setFiles}>
+        <ListboxList aria-label="文件">
+          {FILES.map((file) => (
+            <ListboxItem key={file} value={file}>
+              {file}
+            </ListboxItem>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'grouped',
+        title: '分组',
+        render: () => <ListboxGroupedDemo />,
+        code: `import {
+  Listbox,
+  ListboxGroup,
+  ListboxGroupLabel,
+  ListboxItem,
+  ListboxLabel,
+  ListboxList,
+} from '@/components/ui/listbox'
+
+const ASSIGNEES = [
+  {
+    team: '工程',
+    members: [
+      { id: 'chen', name: '陈屿' },
+      { id: 'zhou', name: '周宁' },
+    ],
+  },
+  {
+    team: '设计',
+    members: [
+      { id: 'lin', name: '林夏' },
+      { id: 'xu', name: '许安' },
+    ],
+  },
+]
+
+export function Example() {
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <Listbox defaultValue="zhou">
+        <ListboxLabel>负责人</ListboxLabel>
+        <ListboxList>
+          {ASSIGNEES.map((group) => (
+            <ListboxGroup key={group.team}>
+              <ListboxGroupLabel>{group.team}</ListboxGroupLabel>
+              {group.members.map((member) => (
+                <ListboxItem key={member.id} value={member.id}>
+                  {member.name}
+                </ListboxItem>
+              ))}
+            </ListboxGroup>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'horizontal',
+        title: '横排与禁用',
+        render: () => <ListboxHorizontalDemo />,
+        code: `import {
+  Listbox,
+  ListboxItem,
+  ListboxLabel,
+  ListboxList,
+} from '@/components/ui/listbox'
+
+const TIME_SLOTS = ['09:00', '10:30', '14:00', '15:30']
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-2">
+      <Listbox orientation="horizontal" defaultValue="10:30">
+        <ListboxLabel>预约时间</ListboxLabel>
+        <ListboxList>
+          {TIME_SLOTS.map((time) => (
+            <ListboxItem key={time} value={time} disabled={time === '14:00'}>
+              {time}
+            </ListboxItem>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
   )
 }`,
       },
@@ -2034,7 +2681,7 @@ export function Example() {
       {
         id: 'checkbox-and-radio',
         title: '分组、勾选与单选',
-        description: '使用 MenuGroup、MenuLabel、MenuCheckboxItem、MenuRadioGroup 与 MenuRadioItem 组织选项。',
+        description: '使用 MenuGroup、MenuLabel、MenuCheckboxItem、MenuRadioGroup 与 MenuRadioItem 组织选项；onValueChange 收到的值与 value 同类型。',
         minHeight: 160,
         render: () => <MenuCheckboxRadioDemo />,
         code: `import * as React from 'react'
@@ -2051,9 +2698,11 @@ import {
   MenuTrigger,
 } from '@/components/ui/menu'
 
+type RefreshInterval = '10s' | '30s' | '5m'
+
 export function Example() {
   const [showMetric, setShowMetric] = React.useState(true)
-  const [interval, setInterval] = React.useState('30s')
+  const [interval, setInterval] = React.useState<RefreshInterval>('30s')
 
   return (
     <Menu>
@@ -2115,6 +2764,115 @@ export function Example() {
         </MenuSub>
         <MenuSeparator />
         <MenuLinkItem href="#examples"><Eye size={15} />查看完整示例</MenuLinkItem>
+      </MenuContent>
+    </Menu>
+  )
+}`,
+      },
+      {
+        id: 'searchable',
+        title: '搜索菜单项',
+        description: '外面套 MenuFilterProvider，菜单项放进 MenuList；MenuItem 的 label 用来补充可搜索的文字，比如同义词。',
+        minHeight: 160,
+        render: () => <MenuSearchDemo />,
+        code: `import { Button } from '@/components/ui/button'
+import {
+  Menu,
+  MenuContent,
+  MenuEmpty,
+  MenuFilterProvider,
+  MenuGroup,
+  MenuInput,
+  MenuItem,
+  MenuLabel,
+  MenuList,
+  MenuSeparator,
+  MenuTrigger,
+} from '@/components/ui/menu'
+
+export function Example() {
+  return (
+    <MenuFilterProvider autoHighlight>
+      <Menu>
+        <MenuTrigger render={<Button variant="secondary">实例操作</Button>} />
+        <MenuContent align="start" className="min-w-60">
+          <MenuInput aria-label="搜索操作" placeholder="搜索操作" />
+          <MenuEmpty>没有这个操作</MenuEmpty>
+          <MenuList>
+            <MenuGroup>
+              <MenuLabel>运行</MenuLabel>
+              <MenuItem>重启实例</MenuItem>
+              <MenuItem>查看监控</MenuItem>
+              <MenuItem>打开终端</MenuItem>
+            </MenuGroup>
+            <MenuSeparator />
+            <MenuGroup>
+              <MenuLabel>配置</MenuLabel>
+              <MenuItem label="调整规格 扩容 升级">调整规格</MenuItem>
+              <MenuItem>更换系统盘</MenuItem>
+              <MenuItem>创建备份</MenuItem>
+              <MenuItem>绑定域名</MenuItem>
+            </MenuGroup>
+            <MenuSeparator />
+            <MenuGroup>
+              <MenuLabel>计费</MenuLabel>
+              <MenuItem>续费</MenuItem>
+              <MenuItem variant="danger">释放实例</MenuItem>
+            </MenuGroup>
+          </MenuList>
+        </MenuContent>
+      </Menu>
+    </MenuFilterProvider>
+  )
+}`,
+      },
+      {
+        id: 'searchable-submenu',
+        title: '只搜索子菜单',
+        description: '把 MenuFilterProvider 套在 MenuSub 外面，外层菜单不受影响。',
+        minHeight: 160,
+        render: () => <MenuSearchSubmenuDemo />,
+        code: `import { Button } from '@/components/ui/button'
+import {
+  Menu,
+  MenuContent,
+  MenuEmpty,
+  MenuFilterProvider,
+  MenuInput,
+  MenuItem,
+  MenuList,
+  MenuSeparator,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+} from '@/components/ui/menu'
+
+const FOLDERS = ['产品文档', '合同', '财务报表', '招聘', '市场素材', '设计稿', '客户资料', '归档']
+
+export function Example() {
+  return (
+    <Menu>
+      <MenuTrigger render={<Button variant="secondary">文件操作</Button>} />
+      <MenuContent align="start">
+        <MenuItem>重命名</MenuItem>
+        <MenuItem>创建副本</MenuItem>
+        <MenuFilterProvider autoHighlight>
+          <MenuSub>
+            <MenuSubTrigger>移动到文件夹</MenuSubTrigger>
+            <MenuSubContent>
+              <MenuInput aria-label="搜索文件夹" placeholder="搜索文件夹" />
+              <MenuEmpty>没有这个文件夹</MenuEmpty>
+              <MenuList>
+                {FOLDERS.map((folder) => (
+                  <MenuItem key={folder}>{folder}</MenuItem>
+                ))}
+              </MenuList>
+            </MenuSubContent>
+          </MenuSub>
+        </MenuFilterProvider>
+        <MenuSeparator />
+        <MenuItem variant="danger">移到回收站</MenuItem>
       </MenuContent>
     </Menu>
   )
@@ -2278,7 +3036,7 @@ export function Example() {
       {
         id: 'radio-and-submenu',
         title: '分组、单选与子菜单',
-        description: 'ContextMenuGroup / ContextMenuLabel / ContextMenuRadioGroup 组合单选，ContextMenuSub 构建嵌套菜单。',
+        description: 'ContextMenuGroup / ContextMenuLabel / ContextMenuRadioGroup 组合单选，ContextMenuSub 构建嵌套菜单，外面套 MenuFilterProvider 后可搜索。',
         render: () => <ContextMenuRichDemo />,
         code: `import * as React from 'react'
 import {
@@ -2295,6 +3053,14 @@ import {
   ContextMenuSubTrigger,
   ContextMenuTrigger,
 } from '@/components/ui/context-menu'
+import {
+  MenuEmpty,
+  MenuFilterProvider,
+  MenuInput,
+  MenuList,
+} from '@/components/ui/menu'
+
+const FOLDERS = ['产品文档', '合同', '财务报表', '招聘', '市场素材', '设计稿', '客户资料', '归档']
 
 export function Example() {
   const [sortBy, setSortBy] = React.useState('updated')
@@ -2316,13 +3082,20 @@ export function Example() {
           </ContextMenuRadioGroup>
         </ContextMenuGroup>
         <ContextMenuSeparator />
-        <ContextMenuSub>
-          <ContextMenuSubTrigger>移动到文件夹</ContextMenuSubTrigger>
-          <ContextMenuSubContent>
-            <ContextMenuItem>产品文档</ContextMenuItem>
-            <ContextMenuItem>归档目录</ContextMenuItem>
-          </ContextMenuSubContent>
-        </ContextMenuSub>
+        <MenuFilterProvider autoHighlight>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger>移动到文件夹</ContextMenuSubTrigger>
+            <ContextMenuSubContent>
+              <MenuInput aria-label="搜索文件夹" placeholder="搜索文件夹" />
+              <MenuEmpty>没有这个文件夹</MenuEmpty>
+              <MenuList>
+                {FOLDERS.map((folder) => (
+                  <ContextMenuItem key={folder}>{folder}</ContextMenuItem>
+                ))}
+              </MenuList>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
+        </MenuFilterProvider>
         <ContextMenuItem disabled>恢复历史版本</ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>

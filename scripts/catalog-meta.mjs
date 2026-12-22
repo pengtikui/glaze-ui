@@ -5,8 +5,8 @@
 export const SITE_META = {
   name: 'Glaze',
   cnName: 'Glaze（釉）',
-  tagline: '基于 Base UI 1.9、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装',
-  taglineEn: 'React components built on Base UI 1.9, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI',
+  tagline: '基于 Base UI 1.10、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装',
+  taglineEn: 'React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI',
   homepage: 'https://github.com/pengtikui/glaze-ui',
   repository: 'https://github.com/pengtikui/glaze-ui',
   registryNamespace: '@glaze',
@@ -27,7 +27,7 @@ export const COMPONENT_CATEGORIES = [
 ]
 
 /**
- * All 115 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
+ * All 117 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
  */
 export const COMPONENTS_CATALOG = [
   // 1. Primitives & Layout (16)
@@ -249,7 +249,7 @@ export const COMPONENTS_CATALOG = [
     cssVars: [],
   },
 
-  // 2. Forms & Inputs (24)
+  // 2. Forms & Inputs (25)
   {
     slug: 'button',
     title: 'Button',
@@ -332,6 +332,29 @@ export const COMPONENTS_CATALOG = [
     dataAttributes: [
       { attr: 'data-filled', desc: '该槽位已输入字符' },
       { attr: 'data-focused', desc: '该槽位处于聚焦激活态' },
+    ],
+    cssVars: [],
+  },
+  {
+    slug: 'password-field',
+    title: 'PasswordField',
+    cnTitle: '密码输入框',
+    category: 'inputs',
+    kind: 'base-ui',
+    baseUiSlug: 'password-field',
+    baseUiPackage: '@base-ui/react/password-field',
+    description: '带显示、隐藏按钮的密码输入框。',
+    parts: [
+      'PasswordField',
+      'PasswordFieldGroup',
+      'PasswordFieldInput',
+      'PasswordFieldToggle',
+      'PasswordFieldToggleIndicator',
+    ],
+    dataAttributes: [
+      { attr: 'data-revealed', desc: '密码正以明文显示' },
+      { attr: 'data-disabled', desc: '输入框和按钮已禁用' },
+      { attr: 'data-invalid', desc: '在 Field 校验失败时添加' },
     ],
     cssVars: [],
   },
@@ -700,7 +723,7 @@ export const COMPONENTS_CATALOG = [
     cssVars: [],
   },
 
-  // 3. Selection & Menus (8)
+  // 3. Selection & Menus (9)
   {
     slug: 'select',
     title: 'Select',
@@ -709,7 +732,7 @@ export const COMPONENTS_CATALOG = [
     kind: 'base-ui',
     baseUiSlug: 'select',
     baseUiPackage: '@base-ui/react/select',
-    description: '下拉选择框，支持分组。',
+    description: '下拉选择框，支持分组和搜索。',
     parts: [
       'Select',
       'SelectTrigger',
@@ -719,6 +742,12 @@ export const COMPONENTS_CATALOG = [
       'SelectGroup',
       'SelectLabel',
       'SelectSeparator',
+      'SelectFilterProvider',
+      'SelectInput',
+      'SelectClear',
+      'SelectEmpty',
+      'SelectList',
+      'useSelectFilter',
     ],
     dataAttributes: [
       { attr: 'data-popup-open', desc: '下拉列表处于展开状态' },
@@ -728,6 +757,31 @@ export const COMPONENTS_CATALOG = [
       { attr: 'data-ending-style', desc: '浮层退场结束帧' },
     ],
     cssVars: ['--transform-origin', '--anchor-width'],
+  },
+  {
+    slug: 'listbox',
+    title: 'Listbox',
+    cnTitle: '列表选择',
+    category: 'selection',
+    kind: 'base-ui',
+    baseUiSlug: 'listbox',
+    baseUiPackage: '@base-ui/react/listbox',
+    description: '直接展开在页面里的选项列表，可单选或多选。',
+    parts: [
+      'Listbox',
+      'ListboxLabel',
+      'ListboxList',
+      'ListboxItem',
+      'ListboxGroup',
+      'ListboxGroupLabel',
+    ],
+    dataAttributes: [
+      { attr: 'data-selected', desc: '当前已选中选项' },
+      { attr: 'data-highlighted', desc: '当前获得焦点的选项' },
+      { attr: 'data-disabled', desc: '选项或整个列表已禁用' },
+      { attr: 'data-orientation', desc: '列表方向（vertical | horizontal）' },
+    ],
+    cssVars: [],
   },
   {
     slug: 'combobox',
@@ -828,7 +882,7 @@ export const COMPONENTS_CATALOG = [
     kind: 'base-ui',
     baseUiSlug: 'menu',
     baseUiPackage: '@base-ui/react/menu',
-    description: '点击按钮弹出的菜单。',
+    description: '点击按钮弹出的菜单，可带搜索框。',
     parts: [
       'Menu',
       'MenuTrigger',
@@ -846,6 +900,12 @@ export const COMPONENTS_CATALOG = [
       'MenuSubTrigger',
       'MenuSubContent',
       'MenuPortal',
+      'MenuFilterProvider',
+      'MenuInput',
+      'MenuClear',
+      'MenuEmpty',
+      'MenuList',
+      'useMenuFilter',
     ],
     dataAttributes: [
       { attr: 'data-popup-open', desc: '菜单展开态' },

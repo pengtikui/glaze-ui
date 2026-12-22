@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'
+import type { Menu as BaseMenu } from '@base-ui/react/menu'
 import { cn } from 'cn'
 import { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
 import {
@@ -84,7 +85,7 @@ export function ContextMenuCheckboxItem(props: React.ComponentProps<typeof MenuC
   return <MenuCheckboxItem data-slot="context-menu-checkbox-item" {...props} />
 }
 
-export function ContextMenuRadioGroup(props: React.ComponentProps<typeof MenuRadioGroup>) {
+export function ContextMenuRadioGroup<Value = any>(props: BaseMenu.RadioGroup.Props<Value>) {
   return <MenuRadioGroup data-slot="context-menu-radio-group" {...props} />
 }
 

@@ -5,7 +5,7 @@
     "pages": 19,
     "blocks": 49,
     "cards": 171,
-    "ui": 115,
+    "ui": 117,
     "icons": 1430
   },
   "lookupOrder": [
@@ -7636,6 +7636,24 @@
     },
     {
       "layer": "ui",
+      "slug": "password-field",
+      "registryName": "password-field",
+      "exportName": "PasswordField",
+      "category": "inputs",
+      "summary": "Password input with a show / hide button.",
+      "keywords": [
+        "password",
+        "field",
+        "inputs",
+        "passwordfield",
+        "input",
+        "show",
+        "hide",
+        "button"
+      ]
+    },
+    {
+      "layer": "ui",
       "slug": "checkbox",
       "registryName": "checkbox",
       "exportName": "Checkbox",
@@ -8009,10 +8027,11 @@
       "registryName": "select",
       "exportName": "Select",
       "category": "selection",
-      "summary": "Dropdown select control with option groups.",
+      "summary": "Dropdown select control with option groups and search.",
       "keywords": [
         "select",
         "selection",
+        "listbox",
         "combobox",
         "autocomplete",
         "menu",
@@ -8021,7 +8040,31 @@
         "dropdown",
         "control",
         "option",
-        "groups"
+        "groups",
+        "search"
+      ]
+    },
+    {
+      "layer": "ui",
+      "slug": "listbox",
+      "registryName": "listbox",
+      "exportName": "Listbox",
+      "category": "selection",
+      "summary": "Always-visible option list for single or multiple selection.",
+      "keywords": [
+        "listbox",
+        "selection",
+        "select",
+        "combobox",
+        "autocomplete",
+        "menu",
+        "command",
+        "navigation",
+        "always-visible",
+        "option",
+        "list",
+        "single",
+        "multiple"
       ]
     },
     {
@@ -8035,6 +8078,7 @@
         "combobox",
         "selection",
         "select",
+        "listbox",
         "autocomplete",
         "menu",
         "command",
@@ -8058,6 +8102,7 @@
         "autocomplete",
         "selection",
         "select",
+        "listbox",
         "combobox",
         "menu",
         "command",
@@ -8082,6 +8127,7 @@
         "command",
         "selection",
         "select",
+        "listbox",
         "combobox",
         "autocomplete",
         "menu",
@@ -8099,18 +8145,21 @@
       "registryName": "menu",
       "exportName": "Menu",
       "category": "selection",
-      "summary": "Dropdown menu triggered by a button.",
+      "summary": "Dropdown menu triggered by a button, with optional search.",
       "keywords": [
         "menu",
         "selection",
         "select",
+        "listbox",
         "combobox",
         "autocomplete",
         "command",
         "navigation",
         "dropdown",
         "triggered",
-        "button"
+        "button",
+        "optional",
+        "search"
       ]
     },
     {
@@ -8125,6 +8174,7 @@
         "menu",
         "selection",
         "select",
+        "listbox",
         "combobox",
         "autocomplete",
         "command",
@@ -8147,6 +8197,7 @@
         "menubar",
         "selection",
         "select",
+        "listbox",
         "combobox",
         "autocomplete",
         "menu",
@@ -8169,6 +8220,7 @@
         "menu",
         "selection",
         "select",
+        "listbox",
         "combobox",
         "autocomplete",
         "command",

@@ -2224,6 +2224,13 @@
           "cnTitle": "自动补全",
           "when": "允许自由输入同时给出联想建议",
           "whenEn": "Free-text input with live dropdown suggestions"
+        },
+        {
+          "slug": "password-field",
+          "title": "PasswordField",
+          "cnTitle": "密码输入框",
+          "when": "密码或令牌需要带显示、隐藏按钮",
+          "whenEn": "Passwords or tokens that need a show / hide button"
         }
       ]
     },
@@ -2582,11 +2589,18 @@
       ],
       "alternatives": [
         {
+          "slug": "password-field",
+          "title": "PasswordField",
+          "cnTitle": "密码输入框",
+          "when": "登录密码等长度不固定的保密内容",
+          "whenEn": "Sign-in passwords and other variable-length secrets"
+        },
+        {
           "slug": "input",
           "title": "Input",
           "cnTitle": "输入框",
-          "when": "长度不固定或普通密码输入",
-          "whenEn": "Variable-length text or standard passwords"
+          "when": "长度不固定的普通文本",
+          "whenEn": "Plain variable-length text"
         }
       ],
       "accessibility": {
@@ -2645,6 +2659,155 @@
       "typeAliases": []
     },
     "sourceCode": "import * as React from 'react'\nimport { OTPField as BaseOTPField } from '@base-ui/react/otp-field'\nimport { cn } from 'cn'\n\nexport interface OTPFieldProps extends React.ComponentProps<typeof BaseOTPField.Root> {\n  /** Slot background: soft on white cards, white on the page background */\n  surface?: 'soft' | 'white'\n}\n\nconst OTPFieldSurfaceContext = React.createContext<'soft' | 'white'>('soft')\n\n/** One-time code input root; put one OTPFieldInput per digit inside, and OTPFieldSeparator where a separator is needed. */\nexport function OTPField({ surface = 'soft', className, ...props }: OTPFieldProps) {\n  return (\n    <OTPFieldSurfaceContext.Provider value={surface}>\n      <BaseOTPField.Root\n        data-slot=\"otp-field\"\n        className={cn('inline-flex items-center gap-2', className)}\n        {...props}\n      />\n    </OTPFieldSurfaceContext.Provider>\n  )\n}\n\nexport function OTPFieldInput({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseOTPField.Input>) {\n  const surface = React.useContext(OTPFieldSurfaceContext)\n  return (\n    <BaseOTPField.Input\n      data-slot=\"otp-field-input\"\n      className={cn(\n        'h-12 w-11 rounded-inner border-0 text-center font-glaze-display text-base font-semibold text-glaze-n900 tabular-nums outline-none',\n        surface === 'white'\n          ? 'bg-glaze-n0 shadow-glaze-subtle hover:bg-glaze-n25'\n          : 'bg-glaze-n25 hover:bg-glaze-n150',\n        'transition-[background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',\n        'focus:bg-glaze-n0 focus:ring-2 focus:ring-inset focus:ring-glaze-accent-500',\n        'data-filled:bg-glaze-accent-100/60 data-filled:text-glaze-accent-900',\n        'data-disabled:opacity-45',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function OTPFieldSeparator({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseOTPField.Separator>) {\n  return (\n    <BaseOTPField.Separator\n      data-slot=\"otp-field-separator\"\n      className={cn('px-0.5 text-base font-semibold text-glaze-n300', className)}\n      {...props}\n    >\n      {children ?? '·'}\n    </BaseOTPField.Separator>\n  )\n}\n"
+  },
+  "password-field": {
+    "slug": "password-field",
+    "title": "PasswordField",
+    "cnTitle": "密码输入框",
+    "category": "inputs",
+    "kind": "base-ui",
+    "baseUiSlug": "password-field",
+    "baseUiPackage": "@base-ui/react/password-field",
+    "description": "带显示、隐藏按钮的密码输入框。",
+    "parts": [
+      "PasswordField",
+      "PasswordFieldGroup",
+      "PasswordFieldInput",
+      "PasswordFieldToggle",
+      "PasswordFieldToggleIndicator"
+    ],
+    "dataAttributes": [
+      {
+        "attr": "data-revealed",
+        "desc": "密码正以明文显示",
+        "descEn": "Present while the password is shown as plain text"
+      },
+      {
+        "attr": "data-disabled",
+        "desc": "输入框和按钮已禁用",
+        "descEn": "Present when the input and button are disabled"
+      },
+      {
+        "attr": "data-invalid",
+        "desc": "在 Field 校验失败时添加",
+        "descEn": "Present when validation fails inside a Field"
+      }
+    ],
+    "cssVars": [],
+    "descriptionEn": "Password input with a show / hide button.",
+    "baseUiUrl": "https://base-ui.com/react/components/password-field",
+    "dependencies": [
+      "@base-ui/react",
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/motion",
+      "@glaze/style"
+    ],
+    "guidance": {
+      "whenToUse": [
+        "登录、注册、修改密码，或填写 API 令牌等需要遮住内容的字段",
+        "注册和修改密码时设 autoComplete=\"new-password\"，令牌设 autoComplete=\"off\""
+      ],
+      "whenToUseEn": [
+        "Sign-in, sign-up, and change-password fields, or API tokens that should be masked",
+        "Set autoComplete=\"new-password\" for sign-up and password changes, and autoComplete=\"off\" for tokens"
+      ],
+      "alternatives": [
+        {
+          "slug": "otp-field",
+          "title": "OTPField",
+          "cnTitle": "验证码输入框",
+          "when": "固定位数的短信验证码或动态口令",
+          "whenEn": "Fixed-length SMS codes or one-time passcodes"
+        },
+        {
+          "slug": "input",
+          "title": "Input",
+          "cnTitle": "输入框",
+          "when": "内容不需要遮住的单行文本",
+          "whenEn": "Single-line text that does not need masking"
+        },
+        {
+          "slug": "key-value-list",
+          "title": "KeyValueList",
+          "cnTitle": "属性列表",
+          "when": "只展示已有密钥，不需要输入",
+          "whenEn": "Displaying an existing secret without editing it"
+        }
+      ],
+      "accessibility": {
+        "keys": [
+          {
+            "key": "Tab",
+            "desc": "从输入框移到显示密码按钮",
+            "descEn": "Move from the input to the show password button"
+          },
+          {
+            "key": "Space / Enter",
+            "desc": "焦点在按钮上时显示或隐藏密码",
+            "descEn": "Show or hide the password while the button is focused"
+          }
+        ]
+      }
+    },
+    "api": {
+      "exportedComponents": [
+        "PasswordField",
+        "PasswordFieldGroup",
+        "PasswordFieldInput",
+        "PasswordFieldToggle",
+        "PasswordFieldToggleIndicator"
+      ],
+      "sections": [
+        {
+          "name": "PasswordField",
+          "extends": "React.ComponentProps<typeof BasePasswordField.Root>",
+          "props": []
+        },
+        {
+          "name": "PasswordFieldGroup",
+          "extends": "React.ComponentProps<typeof BasePasswordField.Group>",
+          "props": [
+            {
+              "name": "surface",
+              "type": "'soft' | 'white'",
+              "required": false,
+              "defaultValue": "'soft'",
+              "description": "Background: soft on white cards, white on the page background",
+              "descriptionZh": "底色：soft 放在白卡上，white 放在页面背景上"
+            },
+            {
+              "name": "size",
+              "type": "'sm' | 'md'",
+              "required": false,
+              "defaultValue": "'md'",
+              "description": "Height: sm 32px, md 40px",
+              "descriptionZh": "高度：sm 32px，md 40px"
+            }
+          ]
+        },
+        {
+          "name": "PasswordFieldInput",
+          "extends": "React.ComponentProps<typeof BasePasswordField.Input>",
+          "props": []
+        },
+        {
+          "name": "PasswordFieldToggle",
+          "extends": "React.ComponentProps<typeof BasePasswordField.Toggle>",
+          "props": []
+        },
+        {
+          "name": "PasswordFieldToggleIndicator",
+          "extends": "React.ComponentProps<typeof BasePasswordField.ToggleIndicator>",
+          "props": []
+        }
+      ],
+      "helperInterfaces": [],
+      "typeAliases": []
+    },
+    "sourceCode": "import * as React from 'react'\nimport { PasswordFieldPreview as BasePasswordField } from '@base-ui/react/password-field'\nimport { Eye, EyeSlash } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL } from '@/lib/motion'\n\nexport interface PasswordFieldGroupProps\n  extends React.ComponentProps<typeof BasePasswordField.Group> {\n  /** Background: soft on white cards, white on the page background */\n  surface?: 'soft' | 'white'\n  /** Height: sm 32px, md 40px */\n  size?: 'sm' | 'md'\n}\n\n/**\n * Password input root; renders no DOM. Submitting the form hides the password again.\n * Built on a Base UI preview component, whose API may still change.\n */\nexport function PasswordField(props: React.ComponentProps<typeof BasePasswordField.Root>) {\n  return <BasePasswordField.Root {...props} />\n}\n\n/** Input shell; put PasswordFieldInput and PasswordFieldToggle inside, plus an InputGroupAddon for a leading icon. */\nexport function PasswordFieldGroup({\n  surface = 'soft',\n  size = 'md',\n  className,\n  ...props\n}: PasswordFieldGroupProps) {\n  return (\n    <BasePasswordField.Group\n      data-slot=\"password-field-group\"\n      data-size={size}\n      className={cn(\n        'relative flex w-full items-center gap-2 pr-2 pl-4 text-sm',\n        size === 'sm' ? 'h-8' : 'h-10',\n        PILL_CONTROL,\n        surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,\n        'has-[[data-slot=password-field-input][data-invalid]]:ring-2 has-[[data-slot=password-field-input][data-invalid]]:ring-inset has-[[data-slot=password-field-input][data-invalid]]:ring-glaze-coral-500',\n        'data-disabled:opacity-50',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\n/** Password input. Set `autoComplete=\"new-password\"` on sign-up and change-password forms. */\nexport function PasswordFieldInput({\n  className,\n  ...props\n}: React.ComponentProps<typeof BasePasswordField.Input>) {\n  return (\n    <BasePasswordField.Input\n      data-slot=\"password-field-input\"\n      className={cn(\n        'h-full w-full min-w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\n/** Show / hide button. Its pressed state is announced, so keep `aria-label` the same in both states. */\nexport function PasswordFieldToggle({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BasePasswordField.Toggle>) {\n  return (\n    <BasePasswordField.Toggle\n      data-slot=\"password-field-toggle\"\n      aria-label=\"显示密码\"\n      className={cn(\n        'grid h-6 w-6 shrink-0 cursor-pointer place-items-center rounded-full text-glaze-n500 outline-none *:[grid-area:1/1]',\n        'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',\n        'data-disabled:pointer-events-none',\n        className,\n      )}\n      {...props}\n    >\n      {children ?? (\n        <>\n          <PasswordFieldToggleIndicator match=\"off\">\n            <Eye size={15} />\n          </PasswordFieldToggleIndicator>\n          <PasswordFieldToggleIndicator match=\"on\">\n            <EyeSlash size={15} />\n          </PasswordFieldToggleIndicator>\n        </>\n      )}\n    </BasePasswordField.Toggle>\n  )\n}\n\n/** Icon for one state: `match=\"off\"` while the password is hidden, `match=\"on\"` while it is shown. */\nexport function PasswordFieldToggleIndicator({\n  className,\n  ...props\n}: React.ComponentProps<typeof BasePasswordField.ToggleIndicator>) {\n  return (\n    <BasePasswordField.ToggleIndicator\n      data-slot=\"password-field-toggle-indicator\"\n      className={cn(\n        'inline-flex transition-[opacity,scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-starting-style:scale-75 data-starting-style:opacity-0 data-ending-style:scale-75 data-ending-style:opacity-0 motion-reduce:transition-none',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
   },
   "checkbox": {
     "slug": "checkbox",
@@ -6292,7 +6455,7 @@
     "kind": "base-ui",
     "baseUiSlug": "select",
     "baseUiPackage": "@base-ui/react/select",
-    "description": "下拉选择框，支持分组。",
+    "description": "下拉选择框，支持分组和搜索。",
     "parts": [
       "Select",
       "SelectTrigger",
@@ -6301,7 +6464,13 @@
       "SelectItem",
       "SelectGroup",
       "SelectLabel",
-      "SelectSeparator"
+      "SelectSeparator",
+      "SelectFilterProvider",
+      "SelectInput",
+      "SelectClear",
+      "SelectEmpty",
+      "SelectList",
+      "useSelectFilter"
     ],
     "dataAttributes": [
       {
@@ -6334,7 +6503,7 @@
       "--transform-origin",
       "--anchor-width"
     ],
-    "descriptionEn": "Dropdown select control with option groups.",
+    "descriptionEn": "Dropdown select control with option groups and search.",
     "baseUiUrl": "https://base-ui.com/react/components/select",
     "dependencies": [
       "@base-ui/react",
@@ -6342,25 +6511,35 @@
       "cn"
     ],
     "registryDependencies": [
+      "@glaze/input",
       "@glaze/motion",
       "@glaze/style"
     ],
     "guidance": {
       "whenToUse": [
-        "从 5–15 个固定预定义选项中单选，不需要输入关键字过滤",
-        "表单提交字段（状态、国家、角色、排序方式）"
+        "从固定选项中单选或多选，选完收起，触发按钮上显示结果",
+        "表单提交字段（状态、国家、角色、排序方式）",
+        "选项较多时套一层 SelectFilterProvider，在下拉列表顶部加搜索框"
       ],
       "whenToUseEn": [
-        "Single selection from 5–15 fixed options without keyword filtering",
-        "Form fields such as status, country, role, or sort order"
+        "Single or multiple selection from fixed options, collapsed afterward with the result shown on the trigger",
+        "Form fields such as status, country, role, or sort order",
+        "Longer lists: wrap it in SelectFilterProvider to add a search box at the top of the dropdown"
       ],
       "alternatives": [
         {
           "slug": "combobox",
           "title": "Combobox",
           "cnTitle": "可搜索下拉",
-          "when": "选项超过 15 个需要输入筛选，或需要多选标签（ComboboxTagInput）",
-          "whenEn": "More than 15 options needing type-to-filter, or multi-select tags (ComboboxTagInput)"
+          "when": "希望直接在输入框里打字查找，或需要多选标签（ComboboxTagInput）",
+          "whenEn": "Typing directly into the field to find an option, or multi-select tags (ComboboxTagInput)"
+        },
+        {
+          "slug": "listbox",
+          "title": "Listbox",
+          "cnTitle": "列表选择",
+          "when": "选项要一直展开在页面里，且不随表单提交",
+          "whenEn": "Options that stay visible on the page and are not submitted with a form"
         },
         {
           "slug": "autocomplete",
@@ -6405,6 +6584,11 @@
             "key": "Esc",
             "desc": "关闭列表，保留已做的选择",
             "descEn": "Close the list and keep the current selection"
+          },
+          {
+            "key": "A–Z",
+            "desc": "在 SelectFilterProvider 内打开列表后筛选选项",
+            "descEn": "Filter the open list inside SelectFilterProvider"
           }
         ],
         "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
@@ -6414,9 +6598,15 @@
     "api": {
       "exportedComponents": [
         "Select",
+        "SelectFilterProvider",
+        "useSelectFilter",
         "SelectTrigger",
         "SelectValue",
         "SelectContent",
+        "SelectList",
+        "SelectInput",
+        "SelectClear",
+        "SelectEmpty",
         "SelectItem",
         "SelectGroup",
         "SelectLabel",
@@ -6425,6 +6615,16 @@
       "sections": [
         {
           "name": "Select",
+          "extends": "",
+          "props": []
+        },
+        {
+          "name": "SelectFilterProvider",
+          "extends": "React.ComponentProps<typeof BaseSelect.FilterProvider>",
+          "props": []
+        },
+        {
+          "name": "useSelectFilter",
           "extends": "",
           "props": []
         },
@@ -6461,6 +6661,35 @@
           "props": []
         },
         {
+          "name": "SelectList",
+          "extends": "React.ComponentProps<typeof BaseSelect.List>",
+          "props": []
+        },
+        {
+          "name": "SelectInput",
+          "extends": "Omit<React.ComponentProps<typeof BaseSelect.Input>, 'className'>",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Goes on the input shell",
+              "descriptionZh": "加在输入框外壳上"
+            }
+          ]
+        },
+        {
+          "name": "SelectClear",
+          "extends": "React.ComponentProps<typeof BaseSelect.Clear>",
+          "props": []
+        },
+        {
+          "name": "SelectEmpty",
+          "extends": "React.ComponentProps<typeof BaseSelect.Empty>",
+          "props": []
+        },
+        {
           "name": "SelectItem",
           "extends": "React.ComponentProps<typeof BaseSelect.Item>",
           "props": [
@@ -6493,7 +6722,189 @@
       "helperInterfaces": [],
       "typeAliases": []
     },
-    "sourceCode": "import * as React from 'react'\nimport { Select as BaseSelect } from '@base-ui/react/select'\nimport { CaretUpDown, Check } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport {\n  CONTROL_SOFT,\n  CONTROL_WHITE,\n  PILL_CONTROL,\n  POPUP_SURFACE,\n  POPUP_TRANSITION_CLASS,\n} from '@/lib/motion'\n\nexport interface SelectTriggerProps extends React.ComponentProps<typeof BaseSelect.Trigger> {\n  /** Height: sm 32px, md 40px */\n  size?: 'sm' | 'md'\n  /** Background: soft on white cards, white on the page background */\n  surface?: 'soft' | 'white'\n}\n\n/** Select root; renders no DOM. When `items` is passed, SelectValue shows the selected item's label automatically. */\nexport const Select = BaseSelect.Root\n\nexport function SelectTrigger({\n  size = 'md',\n  surface = 'soft',\n  className,\n  children,\n  ...props\n}: SelectTriggerProps) {\n  return (\n    <BaseSelect.Trigger\n      data-slot=\"select-trigger\"\n      data-size={size}\n      className={cn(\n        'inline-flex w-full cursor-pointer items-center justify-between gap-2 px-4 text-glaze-n900',\n        PILL_CONTROL,\n        surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,\n        size === 'sm' ? 'h-8 text-sm' : 'h-10 text-sm',\n        'data-disabled:cursor-not-allowed data-disabled:opacity-45',\n        'data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-glaze-coral-500',\n        className,\n      )}\n      {...props}\n    >\n      {children}\n      <BaseSelect.Icon data-slot=\"select-icon\" className=\"shrink-0 text-glaze-n500\">\n        <CaretUpDown size={15} weight=\"bold\" />\n      </BaseSelect.Icon>\n    </BaseSelect.Trigger>\n  )\n}\n\nexport function SelectValue({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseSelect.Value>) {\n  return (\n    <BaseSelect.Value\n      data-slot=\"select-value\"\n      className={cn('truncate font-medium data-placeholder:text-glaze-n500', className)}\n      {...props}\n    />\n  )\n}\n\nexport interface SelectContentProps\n  extends React.ComponentProps<typeof BaseSelect.Popup>,\n    Pick<\n      React.ComponentProps<typeof BaseSelect.Positioner>,\n      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'alignItemWithTrigger'\n    > {}\n\n/** Dropdown panel. `className` goes on the panel; override the list height with something like `[&_[data-slot=select-list]]:max-h-96`. */\nexport function SelectContent({\n  side,\n  sideOffset = 8,\n  align,\n  alignOffset,\n  alignItemWithTrigger = false,\n  className,\n  children,\n  ...props\n}: SelectContentProps) {\n  return (\n    <BaseSelect.Portal>\n      <BaseSelect.Positioner\n        side={side}\n        sideOffset={sideOffset}\n        align={align}\n        alignOffset={alignOffset}\n        alignItemWithTrigger={alignItemWithTrigger}\n        className=\"z-50\"\n      >\n        <BaseSelect.Popup\n          data-slot=\"select-content\"\n          className={cn(\n            POPUP_SURFACE,\n            POPUP_TRANSITION_CLASS,\n            'min-w-(--anchor-width) overflow-hidden p-1.5',\n            className,\n          )}\n          {...props}\n        >\n          <BaseSelect.List data-slot=\"select-list\" className=\"max-h-70 overflow-y-auto\">\n            {children}\n          </BaseSelect.List>\n        </BaseSelect.Popup>\n      </BaseSelect.Positioner>\n    </BaseSelect.Portal>\n  )\n}\n\nexport interface SelectItemProps extends React.ComponentProps<typeof BaseSelect.Item> {\n  /** Extra line of info below the option label */\n  description?: React.ReactNode\n}\n\nexport function SelectItem({ className, children, description, ...props }: SelectItemProps) {\n  return (\n    <BaseSelect.Item\n      data-slot=\"select-item\"\n      className={cn(\n        'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-sm text-glaze-n900 select-none outline-none',\n        'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',\n        'data-highlighted:bg-glaze-n50',\n        'data-selected:bg-glaze-accent-100/70 data-selected:font-semibold data-selected:text-glaze-accent-900',\n        'data-disabled:pointer-events-none data-disabled:opacity-40',\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex min-w-0 flex-col\">\n        <BaseSelect.ItemText data-slot=\"select-item-text\" className=\"truncate\">\n          {children}\n        </BaseSelect.ItemText>\n        {description != null && (\n          <span\n            data-slot=\"select-item-description\"\n            className=\"truncate text-xs font-normal text-glaze-n600\"\n          >\n            {description}\n          </span>\n        )}\n      </div>\n      <BaseSelect.ItemIndicator\n        data-slot=\"select-item-indicator\"\n        className=\"shrink-0 text-glaze-accent-700\"\n      >\n        <Check size={15} weight=\"bold\" />\n      </BaseSelect.ItemIndicator>\n    </BaseSelect.Item>\n  )\n}\n\nexport function SelectGroup({ className, ...props }: React.ComponentProps<typeof BaseSelect.Group>) {\n  return <BaseSelect.Group data-slot=\"select-group\" className={className} {...props} />\n}\n\nexport function SelectLabel({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseSelect.GroupLabel>) {\n  return (\n    <BaseSelect.GroupLabel\n      data-slot=\"select-label\"\n      className={cn(\n        'px-3 py-1.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function SelectSeparator({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseSelect.Separator>) {\n  return (\n    <BaseSelect.Separator\n      data-slot=\"select-separator\"\n      className={cn('my-1 h-px bg-glaze-n150', className)}\n      {...props}\n    />\n  )\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport { Select as BaseSelect } from '@base-ui/react/select'\nimport { CaretUpDown, Check, MagnifyingGlass, X } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { InputGroup, InputGroupAddon } from '@/components/ui/input'\nimport {\n  CONTROL_SOFT,\n  CONTROL_WHITE,\n  PILL_CONTROL,\n  POPUP_SURFACE,\n  POPUP_TRANSITION_CLASS,\n} from '@/lib/motion'\n\nexport interface SelectTriggerProps extends React.ComponentProps<typeof BaseSelect.Trigger> {\n  /** Height: sm 32px, md 40px */\n  size?: 'sm' | 'md'\n  /** Background: soft on white cards, white on the page background */\n  surface?: 'soft' | 'white'\n}\n\n/** Select root; renders no DOM. When `items` is passed, SelectValue shows the selected item's label automatically. */\nexport const Select = BaseSelect.Root\n\nconst SelectFilterContext = React.createContext(false)\n\n/**\n * Makes the wrapped Select searchable. Inside it, SelectContent holds a SelectInput, a SelectEmpty\n * and a SelectList with the options. Base UI marks filtering as preview, so its API may still change.\n */\nexport function SelectFilterProvider(\n  props: React.ComponentProps<typeof BaseSelect.FilterProvider>,\n) {\n  return (\n    <SelectFilterContext.Provider value={true}>\n      <BaseSelect.FilterProvider {...props} />\n    </SelectFilterContext.Provider>\n  )\n}\n\n/** Locale-aware `contains`, `startsWith` and `endsWith` for SelectFilterProvider's `filter`. */\nexport const useSelectFilter = BaseSelect.useFilter\n\nexport function SelectTrigger({\n  size = 'md',\n  surface = 'soft',\n  className,\n  children,\n  ...props\n}: SelectTriggerProps) {\n  return (\n    <BaseSelect.Trigger\n      data-slot=\"select-trigger\"\n      data-size={size}\n      className={cn(\n        'inline-flex w-full cursor-pointer items-center justify-between gap-2 px-4 text-glaze-n900',\n        PILL_CONTROL,\n        surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,\n        size === 'sm' ? 'h-8 text-sm' : 'h-10 text-sm',\n        'data-disabled:cursor-not-allowed data-disabled:opacity-45',\n        'data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-glaze-coral-500',\n        className,\n      )}\n      {...props}\n    >\n      {children}\n      <BaseSelect.Icon data-slot=\"select-icon\" className=\"shrink-0 text-glaze-n500\">\n        <CaretUpDown size={15} weight=\"bold\" />\n      </BaseSelect.Icon>\n    </BaseSelect.Trigger>\n  )\n}\n\nexport function SelectValue({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseSelect.Value>) {\n  return (\n    <BaseSelect.Value\n      data-slot=\"select-value\"\n      className={cn('truncate font-medium data-placeholder:text-glaze-n500', className)}\n      {...props}\n    />\n  )\n}\n\nexport interface SelectContentProps\n  extends React.ComponentProps<typeof BaseSelect.Popup>,\n    Pick<\n      React.ComponentProps<typeof BaseSelect.Positioner>,\n      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'alignItemWithTrigger'\n    > {}\n\n/**\n * Dropdown panel. `className` goes on the panel; override the list height with something like\n * `[&_[data-slot=select-list]]:max-h-96`. Inside SelectFilterProvider, wrap the options in SelectList yourself.\n */\nexport function SelectContent({\n  side,\n  sideOffset = 8,\n  align,\n  alignOffset,\n  alignItemWithTrigger = false,\n  className,\n  children,\n  ...props\n}: SelectContentProps) {\n  const filterable = React.useContext(SelectFilterContext)\n  return (\n    <BaseSelect.Portal>\n      <BaseSelect.Positioner\n        side={side}\n        sideOffset={sideOffset}\n        align={align}\n        alignOffset={alignOffset}\n        alignItemWithTrigger={alignItemWithTrigger}\n        className=\"z-50\"\n      >\n        <BaseSelect.Popup\n          data-slot=\"select-content\"\n          className={cn(\n            POPUP_SURFACE,\n            POPUP_TRANSITION_CLASS,\n            'min-w-(--anchor-width) overflow-hidden p-1.5',\n            className,\n          )}\n          {...props}\n        >\n          {filterable ? children : <SelectList>{children}</SelectList>}\n        </BaseSelect.Popup>\n      </BaseSelect.Positioner>\n    </BaseSelect.Portal>\n  )\n}\n\n/** Scrollable options list. SelectContent adds it for you, except inside SelectFilterProvider. */\nexport function SelectList({ className, ...props }: React.ComponentProps<typeof BaseSelect.List>) {\n  return (\n    <BaseSelect.List\n      data-slot=\"select-list\"\n      className={cn(\n        'max-h-70 overflow-y-auto outline-none',\n        // Separators would dangle once a group has no matches\n        '[&:has(>[data-slot=select-group][hidden])>[data-slot=select-separator]]:hidden',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport interface SelectInputProps\n  extends Omit<React.ComponentProps<typeof BaseSelect.Input>, 'className'> {\n  /** Goes on the input shell */\n  className?: string\n}\n\n/** Search box at the top of the panel, with a clear button. Give it an `aria-label`. */\nexport function SelectInput({ className, ...props }: SelectInputProps) {\n  return (\n    <InputGroup data-slot=\"select-input\" size=\"sm\" className={cn('mb-1.5 px-3', className)}>\n      <InputGroupAddon>\n        <MagnifyingGlass size={15} />\n      </InputGroupAddon>\n      <BaseSelect.Input\n        data-slot=\"select-input-control\"\n        className=\"h-full w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500\"\n        {...props}\n      />\n      <InputGroupAddon align=\"inline-end\">\n        <SelectClear />\n      </InputGroupAddon>\n    </InputGroup>\n  )\n}\n\n/** Clears the search text, not the selected value; shown only while there is text. */\nexport function SelectClear({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseSelect.Clear>) {\n  return (\n    <BaseSelect.Clear\n      data-slot=\"select-clear\"\n      className={cn(\n        'inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900',\n        className,\n      )}\n      {...props}\n    >\n      {children ?? <X size={14} weight=\"bold\" />}\n    </BaseSelect.Clear>\n  )\n}\n\n/** Message shown when no option matches the search text. */\nexport function SelectEmpty({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseSelect.Empty>) {\n  return (\n    <BaseSelect.Empty\n      data-slot=\"select-empty\"\n      className={cn('px-3 py-5 text-center text-sm text-glaze-n600', className)}\n      {...props}\n    />\n  )\n}\n\nexport interface SelectItemProps extends React.ComponentProps<typeof BaseSelect.Item> {\n  /** Extra line of info below the option label */\n  description?: React.ReactNode\n}\n\nexport function SelectItem({ className, children, description, ...props }: SelectItemProps) {\n  return (\n    <BaseSelect.Item\n      data-slot=\"select-item\"\n      className={cn(\n        'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-sm text-glaze-n900 select-none outline-none',\n        'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',\n        'data-highlighted:bg-glaze-n50',\n        'data-selected:bg-glaze-accent-100/70 data-selected:font-semibold data-selected:text-glaze-accent-900',\n        'data-disabled:pointer-events-none data-disabled:opacity-40',\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex min-w-0 flex-col\">\n        <BaseSelect.ItemText data-slot=\"select-item-text\" className=\"truncate\">\n          {children}\n        </BaseSelect.ItemText>\n        {description != null && (\n          <span\n            data-slot=\"select-item-description\"\n            className=\"truncate text-xs font-normal text-glaze-n600\"\n          >\n            {description}\n          </span>\n        )}\n      </div>\n      <BaseSelect.ItemIndicator\n        data-slot=\"select-item-indicator\"\n        className=\"shrink-0 text-glaze-accent-700\"\n      >\n        <Check size={15} weight=\"bold\" />\n      </BaseSelect.ItemIndicator>\n    </BaseSelect.Item>\n  )\n}\n\nexport function SelectGroup({ className, ...props }: React.ComponentProps<typeof BaseSelect.Group>) {\n  return <BaseSelect.Group data-slot=\"select-group\" className={className} {...props} />\n}\n\nexport function SelectLabel({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseSelect.GroupLabel>) {\n  return (\n    <BaseSelect.GroupLabel\n      data-slot=\"select-label\"\n      className={cn(\n        'px-3 py-1.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function SelectSeparator({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseSelect.Separator>) {\n  return (\n    <BaseSelect.Separator\n      data-slot=\"select-separator\"\n      className={cn('my-1 h-px bg-glaze-n150', className)}\n      {...props}\n    />\n  )\n}\n"
+  },
+  "listbox": {
+    "slug": "listbox",
+    "title": "Listbox",
+    "cnTitle": "列表选择",
+    "category": "selection",
+    "kind": "base-ui",
+    "baseUiSlug": "listbox",
+    "baseUiPackage": "@base-ui/react/listbox",
+    "description": "直接展开在页面里的选项列表，可单选或多选。",
+    "parts": [
+      "Listbox",
+      "ListboxLabel",
+      "ListboxList",
+      "ListboxItem",
+      "ListboxGroup",
+      "ListboxGroupLabel"
+    ],
+    "dataAttributes": [
+      {
+        "attr": "data-selected",
+        "desc": "当前已选中选项",
+        "descEn": "Present on a selected option"
+      },
+      {
+        "attr": "data-highlighted",
+        "desc": "当前获得焦点的选项",
+        "descEn": "Present on the focused option"
+      },
+      {
+        "attr": "data-disabled",
+        "desc": "选项或整个列表已禁用",
+        "descEn": "Present when the option or the whole list is disabled"
+      },
+      {
+        "attr": "data-orientation",
+        "desc": "列表方向（vertical | horizontal）",
+        "descEn": "List orientation (vertical | horizontal)"
+      }
+    ],
+    "cssVars": [],
+    "descriptionEn": "Always-visible option list for single or multiple selection.",
+    "baseUiUrl": "https://base-ui.com/react/components/listbox",
+    "dependencies": [
+      "@base-ui/react",
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style"
+    ],
+    "guidance": {
+      "whenToUse": [
+        "选项始终展开在卡片、侧栏或设置页里，点一下就选中",
+        "需要连选、按住修饰键多选，或像文件列表那样用方向键切换"
+      ],
+      "whenToUseEn": [
+        "Options that stay visible in a card, sidebar, or settings page and are picked with one click",
+        "Range selection, modifier-key multi-select, or arrow-key switching like a file list"
+      ],
+      "alternatives": [
+        {
+          "slug": "select",
+          "title": "Select",
+          "cnTitle": "下拉选择",
+          "when": "值要随表单提交，或需要收起列表节省空间",
+          "whenEn": "Values submitted with a form, or lists that should collapse to save space"
+        },
+        {
+          "slug": "radio-group",
+          "title": "RadioGroup",
+          "cnTitle": "单选框组",
+          "when": "表单里 2–6 个互斥选项",
+          "whenEn": "2–6 mutually exclusive options in a form"
+        },
+        {
+          "slug": "checkbox-group",
+          "title": "CheckboxGroup",
+          "cnTitle": "复选框组",
+          "when": "表单里可同时勾选的选项",
+          "whenEn": "Options in a form that can be checked together"
+        },
+        {
+          "slug": "menu",
+          "title": "Menu",
+          "cnTitle": "下拉菜单",
+          "when": "点击后执行操作，而不是选中一个值",
+          "whenEn": "Items that run an action instead of selecting a value"
+        }
+      ],
+      "accessibility": {
+        "keys": [
+          {
+            "key": "↑ / ↓",
+            "desc": "移动焦点。横排时用 ← / →",
+            "descEn": "Move focus. Use ← / → in a horizontal list"
+          },
+          {
+            "key": "Home / End",
+            "desc": "跳到第一项或最后一项",
+            "descEn": "Jump to the first or last option"
+          },
+          {
+            "key": "Space / Enter",
+            "desc": "选中当前项，多选时切换选中状态",
+            "descEn": "Select the focused option, or toggle it in multiple mode"
+          },
+          {
+            "key": "Shift + ↑ / Shift + ↓",
+            "desc": "多选时扩大或缩小连选范围",
+            "descEn": "Grow or shrink the selected range in multiple mode"
+          },
+          {
+            "key": "A–Z",
+            "desc": "跳到以输入文字开头的选项",
+            "descEn": "Jump to the option starting with the typed text"
+          }
+        ]
+      }
+    },
+    "api": {
+      "exportedComponents": [
+        "Listbox",
+        "ListboxLabel",
+        "ListboxList",
+        "ListboxItem",
+        "ListboxGroup",
+        "ListboxGroupLabel"
+      ],
+      "sections": [
+        {
+          "name": "Listbox",
+          "extends": "",
+          "props": []
+        },
+        {
+          "name": "ListboxLabel",
+          "extends": "React.ComponentProps<typeof BaseListbox.Label>",
+          "props": []
+        },
+        {
+          "name": "ListboxList",
+          "extends": "Omit<React.ComponentProps<typeof BaseListbox.List>, 'className'>",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "name": "ListboxItem",
+          "extends": "React.ComponentProps<typeof BaseListbox.Item>",
+          "props": [
+            {
+              "name": "description",
+              "type": "React.ReactNode",
+              "required": false,
+              "defaultValue": null,
+              "description": "Extra line of info below the option label",
+              "descriptionZh": "选项文字下方的一行补充信息"
+            }
+          ]
+        },
+        {
+          "name": "ListboxGroup",
+          "extends": "React.ComponentProps<typeof BaseListbox.Group>",
+          "props": []
+        },
+        {
+          "name": "ListboxGroupLabel",
+          "extends": "React.ComponentProps<typeof BaseListbox.GroupLabel>",
+          "props": []
+        }
+      ],
+      "helperInterfaces": [],
+      "typeAliases": []
+    },
+    "sourceCode": "import * as React from 'react'\nimport { ListboxPreview as BaseListbox } from '@base-ui/react/listbox'\nimport { Check } from '@phosphor-icons/react'\nimport { cn } from 'cn'\n\nexport interface ListboxItemProps extends React.ComponentProps<typeof BaseListbox.Item> {\n  /** Extra line of info below the option label */\n  description?: React.ReactNode\n}\n\n/**\n * Always-visible list root; renders no DOM. `multiple` toggles each option, `multiple=\"opt-in\"`\n * replaces the selection unless a modifier key is held. The value isn't submitted with forms.\n * Built on a Base UI preview component, whose API may still change.\n */\nexport const Listbox = BaseListbox.Root\n\n/** Visible name of the list; clicking it focuses the list. Without one, set `aria-label` on ListboxList. */\nexport function ListboxLabel({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseListbox.Label>) {\n  return (\n    <BaseListbox.Label\n      data-slot=\"listbox-label\"\n      className={cn('cursor-default text-sm font-medium text-glaze-n900', className)}\n      {...props}\n    />\n  )\n}\n\n/** Options container. Set a height such as `max-h-72` in `className` to make it scroll. */\nexport function ListboxList({\n  className,\n  ...props\n}: Omit<React.ComponentProps<typeof BaseListbox.List>, 'className'> & { className?: string }) {\n  return (\n    <BaseListbox.List\n      data-slot=\"listbox-list\"\n      className={(state) =>\n        cn(\n          'relative flex w-full gap-0.5 overflow-auto outline-none',\n          state.orientation === 'horizontal' ? 'flex-row' : 'flex-col',\n          className,\n        )\n      }\n      {...props}\n    />\n  )\n}\n\nexport function ListboxItem({ className, children, description, ...props }: ListboxItemProps) {\n  return (\n    <BaseListbox.Item\n      data-slot=\"listbox-item\"\n      className={cn(\n        'flex shrink-0 cursor-pointer items-center justify-between gap-3 rounded-control px-3 py-2 text-sm text-glaze-n900 select-none outline-none',\n        'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',\n        'hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500',\n        'data-selected:bg-glaze-accent-100/70 data-selected:font-semibold data-selected:text-glaze-accent-900',\n        'data-disabled:pointer-events-none data-disabled:opacity-40',\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex min-w-0 flex-1 flex-col\">\n        <div data-slot=\"listbox-item-text\" className=\"flex min-w-0 items-center gap-2 truncate\">\n          {children}\n        </div>\n        {description != null && (\n          <span\n            data-slot=\"listbox-item-description\"\n            className=\"truncate text-xs font-normal text-glaze-n600\"\n          >\n            {description}\n          </span>\n        )}\n      </div>\n      <BaseListbox.ItemIndicator\n        data-slot=\"listbox-item-indicator\"\n        className=\"shrink-0 text-glaze-accent-700\"\n      >\n        <Check size={15} weight=\"bold\" />\n      </BaseListbox.ItemIndicator>\n    </BaseListbox.Item>\n  )\n}\n\nexport function ListboxGroup({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseListbox.Group>) {\n  return (\n    <BaseListbox.Group\n      data-slot=\"listbox-group\"\n      className={cn('flex flex-col gap-0.5', className)}\n      {...props}\n    />\n  )\n}\n\nexport function ListboxGroupLabel({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseListbox.GroupLabel>) {\n  return (\n    <BaseListbox.GroupLabel\n      data-slot=\"listbox-group-label\"\n      className={cn(\n        'px-3 py-1.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
   },
   "combobox": {
     "slug": "combobox",
@@ -6559,11 +6970,11 @@
     ],
     "guidance": {
       "whenToUse": [
-        "选项数量多（> 15）需要边输入边筛选，但结果仍受限于候选项",
+        "主要靠打字查找，输入框本身就是入口，结果仍受限于候选项",
         "需要芯片式多选标签输入（ComboboxTagInput）"
       ],
       "whenToUseEn": [
-        "Large option sets (> 15) needing live type-to-filter while constraining values to valid candidates",
+        "Finding an option mainly by typing, where the input itself is the entry point and values stay constrained to the list",
         "Multi-select chip input (ComboboxTagInput)"
       ],
       "alternatives": [
@@ -6571,8 +6982,8 @@
           "slug": "select",
           "title": "Select",
           "cnTitle": "下拉选择",
-          "when": "选项很少（≤ 10）且无需搜索过滤",
-          "whenEn": "Small option sets (≤ 10) without search filtering"
+          "when": "先点开再选，搜索只是辅助（SelectFilterProvider）",
+          "whenEn": "Opening a list first, with search only as an aid (SelectFilterProvider)"
         },
         {
           "slug": "autocomplete",
@@ -7169,8 +7580,8 @@
           "slug": "menu",
           "title": "Menu",
           "cnTitle": "下拉菜单",
-          "when": "固定少量操作项，无需关键字检索",
-          "whenEn": "Small fixed list of actions without keyword search"
+          "when": "一个按钮下的一组操作，不跨页面搜索",
+          "whenEn": "One group of actions behind a single button, not a search across pages"
         }
       ],
       "accessibility": {
@@ -7331,7 +7742,7 @@
     "kind": "base-ui",
     "baseUiSlug": "menu",
     "baseUiPackage": "@base-ui/react/menu",
-    "description": "点击按钮弹出的菜单。",
+    "description": "点击按钮弹出的菜单，可带搜索框。",
     "parts": [
       "Menu",
       "MenuTrigger",
@@ -7348,7 +7759,13 @@
       "MenuSub",
       "MenuSubTrigger",
       "MenuSubContent",
-      "MenuPortal"
+      "MenuPortal",
+      "MenuFilterProvider",
+      "MenuInput",
+      "MenuClear",
+      "MenuEmpty",
+      "MenuList",
+      "useMenuFilter"
     ],
     "dataAttributes": [
       {
@@ -7380,7 +7797,7 @@
     "cssVars": [
       "--transform-origin"
     ],
-    "descriptionEn": "Dropdown menu triggered by a button.",
+    "descriptionEn": "Dropdown menu triggered by a button, with optional search.",
     "baseUiUrl": "https://base-ui.com/react/components/menu",
     "dependencies": [
       "@base-ui/react",
@@ -7388,6 +7805,7 @@
       "cn"
     ],
     "registryDependencies": [
+      "@glaze/input",
       "@glaze/kbd",
       "@glaze/motion",
       "@glaze/style"
@@ -7396,11 +7814,13 @@
       "whenToUse": [
         "点击按钮展开一组操作命令（编辑、复制、导出、删除）或子菜单",
         "菜单项触发动作或勾选设置，不充当表单取值控件",
+        "菜单项较多时套一层 MenuFilterProvider，在菜单顶部加搜索框",
         "MenuShortcut 只显示按键，快捷键由应用绑定"
       ],
       "whenToUseEn": [
         "Button-triggered dropdown of actions (edit, duplicate, export, delete) and submenus",
         "Items run commands or toggle settings rather than acting as a form value picker",
+        "Longer menus: wrap it in MenuFilterProvider to add a search box at the top",
         "MenuShortcut displays the key combination. Bind the shortcut in your app"
       ],
       "alternatives": [
@@ -7417,6 +7837,13 @@
           "cnTitle": "右键菜单",
           "when": "在画布、行或卡片上右键唤起操作菜单",
           "whenEn": "Right-click menu on canvas items, rows, or cards"
+        },
+        {
+          "slug": "command",
+          "title": "Command",
+          "cnTitle": "命令面板",
+          "when": "在整个应用里搜索页面和命令",
+          "whenEn": "Searching pages and commands across the whole app"
         },
         {
           "slug": "popover",
@@ -7447,6 +7874,11 @@
             "key": "Esc",
             "desc": "关闭菜单并归还焦点",
             "descEn": "Close menu and restore focus"
+          },
+          {
+            "key": "A–Z",
+            "desc": "在 MenuFilterProvider 内打开菜单后筛选菜单项",
+            "descEn": "Filter the open menu inside MenuFilterProvider"
           }
         ],
         "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
@@ -7456,9 +7888,15 @@
     "api": {
       "exportedComponents": [
         "Menu",
+        "MenuFilterProvider",
+        "useMenuFilter",
         "MenuTrigger",
         "MenuPortal",
         "MenuContent",
+        "MenuList",
+        "MenuInput",
+        "MenuClear",
+        "MenuEmpty",
         "MenuItem",
         "MenuLinkItem",
         "MenuCheckboxItem",
@@ -7479,6 +7917,16 @@
           "props": []
         },
         {
+          "name": "MenuFilterProvider",
+          "extends": "React.ComponentProps<typeof BaseMenu.FilterProvider>",
+          "props": []
+        },
+        {
+          "name": "useMenuFilter",
+          "extends": "",
+          "props": []
+        },
+        {
           "name": "MenuTrigger",
           "extends": "React.ComponentProps<typeof BaseMenu.Trigger>",
           "props": []
@@ -7491,6 +7939,35 @@
         {
           "name": "MenuContent",
           "extends": "React.ComponentProps<typeof BaseMenu.Popup>, Pick<\n      MenuPositionerProps,\n      | 'side'\n      | 'sideOffset'\n      | 'align'\n      | 'alignOffset'\n      | 'anchor'\n      | 'collisionPadding'\n      | 'collisionAvoidance'\n      | 'sticky'\n      | 'positionMethod'\n    >",
+          "props": []
+        },
+        {
+          "name": "MenuList",
+          "extends": "React.ComponentProps<typeof BaseMenu.List>",
+          "props": []
+        },
+        {
+          "name": "MenuInput",
+          "extends": "Omit<React.ComponentProps<typeof BaseMenu.Input>, 'className'>",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Goes on the input shell",
+              "descriptionZh": "加在输入框外壳上"
+            }
+          ]
+        },
+        {
+          "name": "MenuClear",
+          "extends": "React.ComponentProps<typeof BaseMenu.Clear>",
+          "props": []
+        },
+        {
+          "name": "MenuEmpty",
+          "extends": "React.ComponentProps<typeof BaseMenu.Empty>",
           "props": []
         },
         {
@@ -7519,7 +7996,7 @@
         },
         {
           "name": "MenuRadioGroup",
-          "extends": "React.ComponentProps<typeof BaseMenu.RadioGroup>",
+          "extends": "BaseMenu.RadioGroup.Props<Value>",
           "props": []
         },
         {
@@ -7566,7 +8043,7 @@
       "helperInterfaces": [],
       "typeAliases": []
     },
-    "sourceCode": "import * as React from 'react'\nimport { Menu as BaseMenu } from '@base-ui/react/menu'\nimport { CaretRight, Check } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Kbd, type KbdProps } from '@/components/ui/kbd'\nimport { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'\n\ntype MenuPositionerProps = React.ComponentProps<typeof BaseMenu.Positioner>\n\nexport interface MenuContentProps\n  extends React.ComponentProps<typeof BaseMenu.Popup>,\n    Pick<\n      MenuPositionerProps,\n      | 'side'\n      | 'sideOffset'\n      | 'align'\n      | 'alignOffset'\n      | 'anchor'\n      | 'collisionPadding'\n      | 'collisionAvoidance'\n      | 'sticky'\n      | 'positionMethod'\n    > {}\n\nexport interface MenuItemProps extends React.ComponentProps<typeof BaseMenu.Item> {\n  /** `danger` for destructive actions such as delete */\n  variant?: 'default' | 'danger'\n}\n\nconst ITEM_BASE =\n  'flex cursor-pointer items-center gap-2 rounded-item px-3 py-2 text-sm font-medium text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50 data-disabled:pointer-events-none data-disabled:opacity-40 [&>svg]:shrink-0 [&>svg]:opacity-75'\n\nconst ITEM_DANGER = 'text-glaze-coral-700 data-highlighted:bg-glaze-coral-100'\n\nconst INDICATOR_BOX =\n  'inline-flex h-4 w-4 shrink-0 items-center justify-center text-glaze-accent-700'\n\nexport function Menu(props: React.ComponentProps<typeof BaseMenu.Root>) {\n  return <BaseMenu.Root {...props} />\n}\n\nexport function MenuTrigger(props: React.ComponentProps<typeof BaseMenu.Trigger>) {\n  return (\n    <PopupTriggerScope>\n      <BaseMenu.Trigger data-slot=\"menu-trigger\" {...props} />\n    </PopupTriggerScope>\n  )\n}\n\nexport function MenuPortal(props: React.ComponentProps<typeof BaseMenu.Portal>) {\n  return <BaseMenu.Portal data-slot=\"menu-portal\" {...props} />\n}\n\n/** Menu panel; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */\nexport function MenuContent({\n  className,\n  side = 'bottom',\n  sideOffset = 8,\n  align = 'start',\n  alignOffset,\n  anchor,\n  collisionPadding,\n  collisionAvoidance,\n  sticky,\n  positionMethod,\n  ...props\n}: MenuContentProps) {\n  return (\n    <BaseMenu.Portal>\n      <BaseMenu.Positioner\n        side={side}\n        sideOffset={sideOffset}\n        align={align}\n        alignOffset={alignOffset}\n        anchor={anchor}\n        collisionPadding={collisionPadding}\n        collisionAvoidance={collisionAvoidance}\n        sticky={sticky}\n        positionMethod={positionMethod}\n        className=\"z-50\"\n      >\n        <BaseMenu.Popup\n          data-slot=\"menu-content\"\n          className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'min-w-50 p-1.5', className)}\n          {...props}\n        />\n      </BaseMenu.Positioner>\n    </BaseMenu.Portal>\n  )\n}\n\nexport function MenuItem({ className, variant = 'default', ...props }: MenuItemProps) {\n  return (\n    <BaseMenu.Item\n      data-slot=\"menu-item\"\n      data-variant={variant}\n      className={cn(ITEM_BASE, variant === 'danger' && ITEM_DANGER, className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenuLinkItem({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.LinkItem>) {\n  return (\n    <BaseMenu.LinkItem data-slot=\"menu-link-item\" className={cn(ITEM_BASE, className)} {...props} />\n  )\n}\n\nexport function MenuCheckboxItem({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.CheckboxItem>) {\n  return (\n    <BaseMenu.CheckboxItem\n      data-slot=\"menu-checkbox-item\"\n      className={cn(ITEM_BASE, className)}\n      {...props}\n    >\n      <span className={INDICATOR_BOX}>\n        <BaseMenu.CheckboxItemIndicator>\n          <Check size={14} weight=\"bold\" />\n        </BaseMenu.CheckboxItemIndicator>\n      </span>\n      {children}\n    </BaseMenu.CheckboxItem>\n  )\n}\n\nexport function MenuRadioGroup(props: React.ComponentProps<typeof BaseMenu.RadioGroup>) {\n  return <BaseMenu.RadioGroup data-slot=\"menu-radio-group\" {...props} />\n}\n\nexport function MenuRadioItem({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.RadioItem>) {\n  return (\n    <BaseMenu.RadioItem data-slot=\"menu-radio-item\" className={cn(ITEM_BASE, className)} {...props}>\n      <span className={INDICATOR_BOX}>\n        <BaseMenu.RadioItemIndicator>\n          <span className=\"block h-2 w-2 rounded-full bg-current\" />\n        </BaseMenu.RadioItemIndicator>\n      </span>\n      {children}\n    </BaseMenu.RadioItem>\n  )\n}\n\nexport function MenuGroup(props: React.ComponentProps<typeof BaseMenu.Group>) {\n  return <BaseMenu.Group data-slot=\"menu-group\" {...props} />\n}\n\nexport function MenuLabel({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.GroupLabel>) {\n  return (\n    <BaseMenu.GroupLabel\n      data-slot=\"menu-label\"\n      className={cn('px-3 pt-2 pb-1 text-xs font-medium text-glaze-n600', className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenuSeparator({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.Separator>) {\n  return (\n    <BaseMenu.Separator\n      data-slot=\"menu-separator\"\n      className={cn('my-1 h-px bg-glaze-n150', className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenuShortcut({ className, ...props }: KbdProps) {\n  return (\n    <Kbd\n      data-slot=\"menu-shortcut\"\n      variant=\"ghost\"\n      className={cn('ml-auto pl-1 font-medium', className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenuSub(props: React.ComponentProps<typeof BaseMenu.SubmenuRoot>) {\n  return <BaseMenu.SubmenuRoot {...props} />\n}\n\nexport function MenuSubTrigger({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.SubmenuTrigger>) {\n  return (\n    <BaseMenu.SubmenuTrigger\n      data-slot=\"menu-sub-trigger\"\n      className={cn(ITEM_BASE, 'data-popup-open:bg-glaze-n50', className)}\n      {...props}\n    >\n      {children}\n      <CaretRight size={14} weight=\"bold\" className=\"ml-auto text-glaze-n500\" />\n    </BaseMenu.SubmenuTrigger>\n  )\n}\n\nexport function MenuSubContent({\n  side = 'right',\n  align = 'start',\n  sideOffset = 4,\n  alignOffset = -6,\n  ...props\n}: MenuContentProps) {\n  return (\n    <MenuContent\n      data-slot=\"menu-sub-content\"\n      side={side}\n      align={align}\n      sideOffset={sideOffset}\n      alignOffset={alignOffset}\n      {...props}\n    />\n  )\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport { Menu as BaseMenu } from '@base-ui/react/menu'\nimport { CaretRight, Check, MagnifyingGlass, X } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { InputGroup, InputGroupAddon } from '@/components/ui/input'\nimport { Kbd, type KbdProps } from '@/components/ui/kbd'\nimport { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'\n\ntype MenuPositionerProps = React.ComponentProps<typeof BaseMenu.Positioner>\n\nexport interface MenuContentProps\n  extends React.ComponentProps<typeof BaseMenu.Popup>,\n    Pick<\n      MenuPositionerProps,\n      | 'side'\n      | 'sideOffset'\n      | 'align'\n      | 'alignOffset'\n      | 'anchor'\n      | 'collisionPadding'\n      | 'collisionAvoidance'\n      | 'sticky'\n      | 'positionMethod'\n    > {}\n\nexport interface MenuItemProps extends React.ComponentProps<typeof BaseMenu.Item> {\n  /** `danger` for destructive actions such as delete */\n  variant?: 'default' | 'danger'\n}\n\nconst ITEM_BASE =\n  'flex cursor-pointer items-center gap-2 rounded-item px-3 py-2 text-sm font-medium text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50 data-disabled:pointer-events-none data-disabled:opacity-40 [&>svg]:shrink-0 [&>svg]:opacity-75'\n\nconst ITEM_DANGER = 'text-glaze-coral-700 data-highlighted:bg-glaze-coral-100'\n\nconst INDICATOR_BOX =\n  'inline-flex h-4 w-4 shrink-0 items-center justify-center text-glaze-accent-700'\n\nexport function Menu(props: React.ComponentProps<typeof BaseMenu.Root>) {\n  return <BaseMenu.Root {...props} />\n}\n\n/**\n * Makes the wrapped Menu, MenuSub, MenubarMenu or ContextMenuSub searchable. Inside it, the content\n * holds a MenuInput, a MenuEmpty and a MenuList with the items. Submenus stay plain unless they get\n * their own provider. Base UI marks filtering as preview, so its API may still change.\n */\nexport function MenuFilterProvider(props: React.ComponentProps<typeof BaseMenu.FilterProvider>) {\n  return <BaseMenu.FilterProvider {...props} />\n}\n\n/** Locale-aware `contains`, `startsWith` and `endsWith` for a custom `filter`. */\nexport const useMenuFilter = BaseMenu.useFilter\n\nexport function MenuTrigger(props: React.ComponentProps<typeof BaseMenu.Trigger>) {\n  return (\n    <PopupTriggerScope>\n      <BaseMenu.Trigger data-slot=\"menu-trigger\" {...props} />\n    </PopupTriggerScope>\n  )\n}\n\nexport function MenuPortal(props: React.ComponentProps<typeof BaseMenu.Portal>) {\n  return <BaseMenu.Portal data-slot=\"menu-portal\" {...props} />\n}\n\n/** Menu panel; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */\nexport function MenuContent({\n  className,\n  side = 'bottom',\n  sideOffset = 8,\n  align = 'start',\n  alignOffset,\n  anchor,\n  collisionPadding,\n  collisionAvoidance,\n  sticky,\n  positionMethod,\n  ...props\n}: MenuContentProps) {\n  return (\n    <BaseMenu.Portal>\n      <BaseMenu.Positioner\n        side={side}\n        sideOffset={sideOffset}\n        align={align}\n        alignOffset={alignOffset}\n        anchor={anchor}\n        collisionPadding={collisionPadding}\n        collisionAvoidance={collisionAvoidance}\n        sticky={sticky}\n        positionMethod={positionMethod}\n        className=\"z-50\"\n      >\n        <BaseMenu.Popup\n          data-slot=\"menu-content\"\n          className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'min-w-50 p-1.5', className)}\n          {...props}\n        />\n      </BaseMenu.Positioner>\n    </BaseMenu.Portal>\n  )\n}\n\n/** Holds the items of a searchable menu and scrolls when they do not fit. */\nexport function MenuList({ className, ...props }: React.ComponentProps<typeof BaseMenu.List>) {\n  return (\n    <BaseMenu.List\n      data-slot=\"menu-list\"\n      className={cn(\n        'max-h-70 overflow-y-auto outline-none',\n        // Separators would dangle once the items or groups around them have no matches\n        '[&:has(>[role=group][hidden])>[role=separator]]:hidden',\n        '[&>[role=separator]:first-child]:hidden [&>[role=separator]:last-child]:hidden [&>[role=separator]+[role=separator]]:hidden',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport interface MenuInputProps\n  extends Omit<React.ComponentProps<typeof BaseMenu.Input>, 'className'> {\n  /** Goes on the input shell */\n  className?: string\n}\n\n/** Search box at the top of the menu, with a clear button. Give it an `aria-label`. */\nexport function MenuInput({ className, ...props }: MenuInputProps) {\n  return (\n    <InputGroup data-slot=\"menu-input\" size=\"sm\" className={cn('mb-1.5 px-3', className)}>\n      <InputGroupAddon>\n        <MagnifyingGlass size={15} />\n      </InputGroupAddon>\n      <BaseMenu.Input\n        data-slot=\"menu-input-control\"\n        className=\"h-full w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500\"\n        {...props}\n      />\n      <InputGroupAddon align=\"inline-end\">\n        <MenuClear />\n      </InputGroupAddon>\n    </InputGroup>\n  )\n}\n\n/** Clears the search text; shown only while there is text. */\nexport function MenuClear({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.Clear>) {\n  return (\n    <BaseMenu.Clear\n      data-slot=\"menu-clear\"\n      className={cn(\n        'inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900',\n        className,\n      )}\n      {...props}\n    >\n      {children ?? <X size={14} weight=\"bold\" />}\n    </BaseMenu.Clear>\n  )\n}\n\n/** Message shown when no item matches the search text. */\nexport function MenuEmpty({ className, ...props }: React.ComponentProps<typeof BaseMenu.Empty>) {\n  return (\n    <BaseMenu.Empty\n      data-slot=\"menu-empty\"\n      className={cn('px-3 py-5 text-center text-sm text-glaze-n600', className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenuItem({ className, variant = 'default', ...props }: MenuItemProps) {\n  return (\n    <BaseMenu.Item\n      data-slot=\"menu-item\"\n      data-variant={variant}\n      className={cn(ITEM_BASE, variant === 'danger' && ITEM_DANGER, className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenuLinkItem({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.LinkItem>) {\n  return (\n    <BaseMenu.LinkItem data-slot=\"menu-link-item\" className={cn(ITEM_BASE, className)} {...props} />\n  )\n}\n\nexport function MenuCheckboxItem({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.CheckboxItem>) {\n  return (\n    <BaseMenu.CheckboxItem\n      data-slot=\"menu-checkbox-item\"\n      className={cn(ITEM_BASE, className)}\n      {...props}\n    >\n      <span className={INDICATOR_BOX}>\n        <BaseMenu.CheckboxItemIndicator>\n          <Check size={14} weight=\"bold\" />\n        </BaseMenu.CheckboxItemIndicator>\n      </span>\n      {children}\n    </BaseMenu.CheckboxItem>\n  )\n}\n\n/** Single-choice group; `onValueChange` receives the same type as `value`. */\nexport function MenuRadioGroup<Value = any>(props: BaseMenu.RadioGroup.Props<Value>) {\n  return <BaseMenu.RadioGroup data-slot=\"menu-radio-group\" {...props} />\n}\n\nexport function MenuRadioItem({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.RadioItem>) {\n  return (\n    <BaseMenu.RadioItem data-slot=\"menu-radio-item\" className={cn(ITEM_BASE, className)} {...props}>\n      <span className={INDICATOR_BOX}>\n        <BaseMenu.RadioItemIndicator>\n          <span className=\"block h-2 w-2 rounded-full bg-current\" />\n        </BaseMenu.RadioItemIndicator>\n      </span>\n      {children}\n    </BaseMenu.RadioItem>\n  )\n}\n\nexport function MenuGroup(props: React.ComponentProps<typeof BaseMenu.Group>) {\n  return <BaseMenu.Group data-slot=\"menu-group\" {...props} />\n}\n\nexport function MenuLabel({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.GroupLabel>) {\n  return (\n    <BaseMenu.GroupLabel\n      data-slot=\"menu-label\"\n      className={cn('px-3 pt-2 pb-1 text-xs font-medium text-glaze-n600', className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenuSeparator({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.Separator>) {\n  return (\n    <BaseMenu.Separator\n      data-slot=\"menu-separator\"\n      className={cn('my-1 h-px bg-glaze-n150', className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenuShortcut({ className, ...props }: KbdProps) {\n  return (\n    <Kbd\n      data-slot=\"menu-shortcut\"\n      variant=\"ghost\"\n      className={cn('ml-auto pl-1 font-medium', className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenuSub(props: React.ComponentProps<typeof BaseMenu.SubmenuRoot>) {\n  return <BaseMenu.SubmenuRoot {...props} />\n}\n\nexport function MenuSubTrigger({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.SubmenuTrigger>) {\n  return (\n    <BaseMenu.SubmenuTrigger\n      data-slot=\"menu-sub-trigger\"\n      className={cn(ITEM_BASE, 'data-popup-open:bg-glaze-n50', className)}\n      {...props}\n    >\n      {children}\n      <CaretRight size={14} weight=\"bold\" className=\"ml-auto text-glaze-n500\" />\n    </BaseMenu.SubmenuTrigger>\n  )\n}\n\nexport function MenuSubContent({\n  side = 'right',\n  align = 'start',\n  sideOffset = 4,\n  alignOffset = -6,\n  ...props\n}: MenuContentProps) {\n  return (\n    <MenuContent\n      data-slot=\"menu-sub-content\"\n      side={side}\n      align={align}\n      sideOffset={sideOffset}\n      alignOffset={alignOffset}\n      {...props}\n    />\n  )\n}\n"
   },
   "context-menu": {
     "slug": "context-menu",
@@ -7622,11 +8099,13 @@
       "whenToUse": [
         "表格行、文件树节点、画布元素或聊天消息的右键快捷操作",
         "把高频次级操作藏进右键，避免每个节点堆满图标按钮",
+        "子菜单选项较多时，在 ContextMenuSub 外套一层 MenuFilterProvider 加搜索框。右键菜单本身不支持搜索",
         "ContextMenuShortcut 只显示按键，快捷键由应用绑定"
       ],
       "whenToUseEn": [
         "Right-click shortcuts on table rows, file tree nodes, canvas elements, or chat messages",
         "Tucks frequent secondary actions into right-click to avoid cluttering every row with icon buttons",
+        "Long submenus: wrap ContextMenuSub in MenuFilterProvider to add a search box. The context menu itself is not searchable",
         "ContextMenuShortcut displays the key combination. Bind the shortcut in your app"
       ],
       "alternatives": [
@@ -7720,7 +8199,7 @@
         },
         {
           "name": "ContextMenuRadioGroup",
-          "extends": "React.ComponentProps<typeof MenuRadioGroup>",
+          "extends": "BaseMenu.RadioGroup.Props<Value>",
           "props": []
         },
         {
@@ -7767,7 +8246,7 @@
       "helperInterfaces": [],
       "typeAliases": []
     },
-    "sourceCode": "import * as React from 'react'\nimport { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'\nimport { cn } from 'cn'\nimport { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'\nimport {\n  MenuCheckboxItem,\n  MenuGroup,\n  MenuItem,\n  MenuLabel,\n  MenuRadioGroup,\n  MenuRadioItem,\n  MenuSeparator,\n  MenuShortcut,\n  MenuSub,\n  MenuSubContent,\n  MenuSubTrigger,\n  type MenuContentProps,\n  type MenuItemProps,\n} from '@/components/ui/menu'\n\ntype ContextMenuPositionerProps = React.ComponentProps<typeof BaseContextMenu.Positioner>\n\nexport interface ContextMenuContentProps\n  extends React.ComponentProps<typeof BaseContextMenu.Popup>,\n    Pick<\n      ContextMenuPositionerProps,\n      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'collisionPadding' | 'sticky'\n    > {}\n\nexport function ContextMenu(props: React.ComponentProps<typeof BaseContextMenu.Root>) {\n  return <BaseContextMenu.Root {...props} />\n}\n\n/** Area that responds to right-click; renders a `div` by default. */\nexport function ContextMenuTrigger({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseContextMenu.Trigger>) {\n  return (\n    <BaseContextMenu.Trigger\n      data-slot=\"context-menu-trigger\"\n      className={cn('outline-none', className)}\n      {...props}\n    />\n  )\n}\n\nexport function ContextMenuContent({\n  className,\n  side,\n  sideOffset,\n  align,\n  alignOffset,\n  collisionPadding,\n  sticky,\n  ...props\n}: ContextMenuContentProps) {\n  return (\n    <BaseContextMenu.Portal>\n      <BaseContextMenu.Positioner\n        side={side}\n        sideOffset={sideOffset}\n        align={align}\n        alignOffset={alignOffset}\n        collisionPadding={collisionPadding}\n        sticky={sticky}\n        className=\"z-50\"\n      >\n        <BaseContextMenu.Popup\n          data-slot=\"context-menu-content\"\n          className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'min-w-52 p-1.5', className)}\n          {...props}\n        />\n      </BaseContextMenu.Positioner>\n    </BaseContextMenu.Portal>\n  )\n}\n\nexport function ContextMenuItem(props: MenuItemProps) {\n  return <MenuItem data-slot=\"context-menu-item\" {...props} />\n}\n\nexport function ContextMenuCheckboxItem(props: React.ComponentProps<typeof MenuCheckboxItem>) {\n  return <MenuCheckboxItem data-slot=\"context-menu-checkbox-item\" {...props} />\n}\n\nexport function ContextMenuRadioGroup(props: React.ComponentProps<typeof MenuRadioGroup>) {\n  return <MenuRadioGroup data-slot=\"context-menu-radio-group\" {...props} />\n}\n\nexport function ContextMenuRadioItem(props: React.ComponentProps<typeof MenuRadioItem>) {\n  return <MenuRadioItem data-slot=\"context-menu-radio-item\" {...props} />\n}\n\nexport function ContextMenuGroup(props: React.ComponentProps<typeof MenuGroup>) {\n  return <MenuGroup data-slot=\"context-menu-group\" {...props} />\n}\n\nexport function ContextMenuLabel(props: React.ComponentProps<typeof MenuLabel>) {\n  return <MenuLabel data-slot=\"context-menu-label\" {...props} />\n}\n\nexport function ContextMenuSeparator(props: React.ComponentProps<typeof MenuSeparator>) {\n  return <MenuSeparator data-slot=\"context-menu-separator\" {...props} />\n}\n\nexport function ContextMenuShortcut(props: React.ComponentProps<typeof MenuShortcut>) {\n  return <MenuShortcut data-slot=\"context-menu-shortcut\" {...props} />\n}\n\nexport function ContextMenuSub(props: React.ComponentProps<typeof MenuSub>) {\n  return <MenuSub {...props} />\n}\n\nexport function ContextMenuSubTrigger(props: React.ComponentProps<typeof MenuSubTrigger>) {\n  return <MenuSubTrigger data-slot=\"context-menu-sub-trigger\" {...props} />\n}\n\nexport function ContextMenuSubContent(props: MenuContentProps) {\n  return <MenuSubContent data-slot=\"context-menu-sub-content\" {...props} />\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'\nimport type { Menu as BaseMenu } from '@base-ui/react/menu'\nimport { cn } from 'cn'\nimport { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'\nimport {\n  MenuCheckboxItem,\n  MenuGroup,\n  MenuItem,\n  MenuLabel,\n  MenuRadioGroup,\n  MenuRadioItem,\n  MenuSeparator,\n  MenuShortcut,\n  MenuSub,\n  MenuSubContent,\n  MenuSubTrigger,\n  type MenuContentProps,\n  type MenuItemProps,\n} from '@/components/ui/menu'\n\ntype ContextMenuPositionerProps = React.ComponentProps<typeof BaseContextMenu.Positioner>\n\nexport interface ContextMenuContentProps\n  extends React.ComponentProps<typeof BaseContextMenu.Popup>,\n    Pick<\n      ContextMenuPositionerProps,\n      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'collisionPadding' | 'sticky'\n    > {}\n\nexport function ContextMenu(props: React.ComponentProps<typeof BaseContextMenu.Root>) {\n  return <BaseContextMenu.Root {...props} />\n}\n\n/** Area that responds to right-click; renders a `div` by default. */\nexport function ContextMenuTrigger({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseContextMenu.Trigger>) {\n  return (\n    <BaseContextMenu.Trigger\n      data-slot=\"context-menu-trigger\"\n      className={cn('outline-none', className)}\n      {...props}\n    />\n  )\n}\n\nexport function ContextMenuContent({\n  className,\n  side,\n  sideOffset,\n  align,\n  alignOffset,\n  collisionPadding,\n  sticky,\n  ...props\n}: ContextMenuContentProps) {\n  return (\n    <BaseContextMenu.Portal>\n      <BaseContextMenu.Positioner\n        side={side}\n        sideOffset={sideOffset}\n        align={align}\n        alignOffset={alignOffset}\n        collisionPadding={collisionPadding}\n        sticky={sticky}\n        className=\"z-50\"\n      >\n        <BaseContextMenu.Popup\n          data-slot=\"context-menu-content\"\n          className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'min-w-52 p-1.5', className)}\n          {...props}\n        />\n      </BaseContextMenu.Positioner>\n    </BaseContextMenu.Portal>\n  )\n}\n\nexport function ContextMenuItem(props: MenuItemProps) {\n  return <MenuItem data-slot=\"context-menu-item\" {...props} />\n}\n\nexport function ContextMenuCheckboxItem(props: React.ComponentProps<typeof MenuCheckboxItem>) {\n  return <MenuCheckboxItem data-slot=\"context-menu-checkbox-item\" {...props} />\n}\n\nexport function ContextMenuRadioGroup<Value = any>(props: BaseMenu.RadioGroup.Props<Value>) {\n  return <MenuRadioGroup data-slot=\"context-menu-radio-group\" {...props} />\n}\n\nexport function ContextMenuRadioItem(props: React.ComponentProps<typeof MenuRadioItem>) {\n  return <MenuRadioItem data-slot=\"context-menu-radio-item\" {...props} />\n}\n\nexport function ContextMenuGroup(props: React.ComponentProps<typeof MenuGroup>) {\n  return <MenuGroup data-slot=\"context-menu-group\" {...props} />\n}\n\nexport function ContextMenuLabel(props: React.ComponentProps<typeof MenuLabel>) {\n  return <MenuLabel data-slot=\"context-menu-label\" {...props} />\n}\n\nexport function ContextMenuSeparator(props: React.ComponentProps<typeof MenuSeparator>) {\n  return <MenuSeparator data-slot=\"context-menu-separator\" {...props} />\n}\n\nexport function ContextMenuShortcut(props: React.ComponentProps<typeof MenuShortcut>) {\n  return <MenuShortcut data-slot=\"context-menu-shortcut\" {...props} />\n}\n\nexport function ContextMenuSub(props: React.ComponentProps<typeof MenuSub>) {\n  return <MenuSub {...props} />\n}\n\nexport function ContextMenuSubTrigger(props: React.ComponentProps<typeof MenuSubTrigger>) {\n  return <MenuSubTrigger data-slot=\"context-menu-sub-trigger\" {...props} />\n}\n\nexport function ContextMenuSubContent(props: MenuContentProps) {\n  return <MenuSubContent data-slot=\"context-menu-sub-content\" {...props} />\n}\n"
   },
   "menubar": {
     "slug": "menubar",
@@ -7823,10 +8302,12 @@
     "guidance": {
       "whenToUse": [
         "桌面端编辑器、IDE 或工作台顶部的多组水平菜单栏（文件 / 编辑 / 视图）",
+        "某个菜单选项较多时，在 MenubarMenu 或 MenubarSub 外套一层 MenuFilterProvider 加搜索框",
         "MenubarShortcut 只显示按键，快捷键由应用绑定"
       ],
       "whenToUseEn": [
         "Horizontal top command bar with multiple menus (File / Edit / View) in desktop editors, IDEs, or workbenches",
+        "Long menus: wrap MenubarMenu or MenubarSub in MenuFilterProvider to add a search box",
         "MenubarShortcut displays the key combination. Bind the shortcut in your app"
       ],
       "alternatives": [
@@ -7916,7 +8397,7 @@
         },
         {
           "name": "MenubarRadioGroup",
-          "extends": "React.ComponentProps<typeof MenuRadioGroup>",
+          "extends": "BaseMenu.RadioGroup.Props<Value>",
           "props": []
         },
         {
@@ -7963,7 +8444,7 @@
       "helperInterfaces": [],
       "typeAliases": []
     },
-    "sourceCode": "import * as React from 'react'\nimport { Menubar as BaseMenubar } from '@base-ui/react/menubar'\nimport { Menu as BaseMenu } from '@base-ui/react/menu'\nimport { cn } from 'cn'\nimport {\n  MenuCheckboxItem,\n  MenuContent,\n  MenuGroup,\n  MenuItem,\n  MenuLabel,\n  MenuRadioGroup,\n  MenuRadioItem,\n  MenuSeparator,\n  MenuShortcut,\n  MenuSub,\n  MenuSubContent,\n  MenuSubTrigger,\n  type MenuContentProps,\n  type MenuItemProps,\n} from '@/components/ui/menu'\n\nexport function Menubar({ className, ...props }: React.ComponentProps<typeof BaseMenubar>) {\n  return (\n    <BaseMenubar\n      data-slot=\"menubar\"\n      className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenubarMenu(props: React.ComponentProps<typeof BaseMenu.Root>) {\n  return <BaseMenu.Root {...props} />\n}\n\nexport function MenubarTrigger({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.Trigger>) {\n  return (\n    <BaseMenu.Trigger\n      data-slot=\"menubar-trigger\"\n      className={cn(\n        'inline-flex h-8 cursor-pointer items-center rounded-full px-3.5 text-sm font-medium text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function MenubarContent({ align = 'start', className, ...props }: MenuContentProps) {\n  return (\n    <MenuContent\n      data-slot=\"menubar-content\"\n      align={align}\n      className={cn('min-w-45', className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenubarItem(props: MenuItemProps) {\n  return <MenuItem data-slot=\"menubar-item\" {...props} />\n}\n\nexport function MenubarCheckboxItem(props: React.ComponentProps<typeof MenuCheckboxItem>) {\n  return <MenuCheckboxItem data-slot=\"menubar-checkbox-item\" {...props} />\n}\n\nexport function MenubarRadioGroup(props: React.ComponentProps<typeof MenuRadioGroup>) {\n  return <MenuRadioGroup data-slot=\"menubar-radio-group\" {...props} />\n}\n\nexport function MenubarRadioItem(props: React.ComponentProps<typeof MenuRadioItem>) {\n  return <MenuRadioItem data-slot=\"menubar-radio-item\" {...props} />\n}\n\nexport function MenubarGroup(props: React.ComponentProps<typeof MenuGroup>) {\n  return <MenuGroup data-slot=\"menubar-group\" {...props} />\n}\n\nexport function MenubarLabel(props: React.ComponentProps<typeof MenuLabel>) {\n  return <MenuLabel data-slot=\"menubar-label\" {...props} />\n}\n\nexport function MenubarSeparator(props: React.ComponentProps<typeof MenuSeparator>) {\n  return <MenuSeparator data-slot=\"menubar-separator\" {...props} />\n}\n\nexport function MenubarShortcut(props: React.ComponentProps<typeof MenuShortcut>) {\n  return <MenuShortcut data-slot=\"menubar-shortcut\" {...props} />\n}\n\nexport function MenubarSub(props: React.ComponentProps<typeof MenuSub>) {\n  return <MenuSub {...props} />\n}\n\nexport function MenubarSubTrigger(props: React.ComponentProps<typeof MenuSubTrigger>) {\n  return <MenuSubTrigger data-slot=\"menubar-sub-trigger\" {...props} />\n}\n\nexport function MenubarSubContent(props: MenuContentProps) {\n  return <MenuSubContent data-slot=\"menubar-sub-content\" {...props} />\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport { Menubar as BaseMenubar } from '@base-ui/react/menubar'\nimport { Menu as BaseMenu } from '@base-ui/react/menu'\nimport { cn } from 'cn'\nimport {\n  MenuCheckboxItem,\n  MenuContent,\n  MenuGroup,\n  MenuItem,\n  MenuLabel,\n  MenuRadioGroup,\n  MenuRadioItem,\n  MenuSeparator,\n  MenuShortcut,\n  MenuSub,\n  MenuSubContent,\n  MenuSubTrigger,\n  type MenuContentProps,\n  type MenuItemProps,\n} from '@/components/ui/menu'\n\nexport function Menubar({ className, ...props }: React.ComponentProps<typeof BaseMenubar>) {\n  return (\n    <BaseMenubar\n      data-slot=\"menubar\"\n      className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenubarMenu(props: React.ComponentProps<typeof BaseMenu.Root>) {\n  return <BaseMenu.Root {...props} />\n}\n\nexport function MenubarTrigger({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.Trigger>) {\n  return (\n    <BaseMenu.Trigger\n      data-slot=\"menubar-trigger\"\n      className={cn(\n        'inline-flex h-8 cursor-pointer items-center rounded-full px-3.5 text-sm font-medium text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function MenubarContent({ align = 'start', className, ...props }: MenuContentProps) {\n  return (\n    <MenuContent\n      data-slot=\"menubar-content\"\n      align={align}\n      className={cn('min-w-45', className)}\n      {...props}\n    />\n  )\n}\n\nexport function MenubarItem(props: MenuItemProps) {\n  return <MenuItem data-slot=\"menubar-item\" {...props} />\n}\n\nexport function MenubarCheckboxItem(props: React.ComponentProps<typeof MenuCheckboxItem>) {\n  return <MenuCheckboxItem data-slot=\"menubar-checkbox-item\" {...props} />\n}\n\nexport function MenubarRadioGroup<Value = any>(props: BaseMenu.RadioGroup.Props<Value>) {\n  return <MenuRadioGroup data-slot=\"menubar-radio-group\" {...props} />\n}\n\nexport function MenubarRadioItem(props: React.ComponentProps<typeof MenuRadioItem>) {\n  return <MenuRadioItem data-slot=\"menubar-radio-item\" {...props} />\n}\n\nexport function MenubarGroup(props: React.ComponentProps<typeof MenuGroup>) {\n  return <MenuGroup data-slot=\"menubar-group\" {...props} />\n}\n\nexport function MenubarLabel(props: React.ComponentProps<typeof MenuLabel>) {\n  return <MenuLabel data-slot=\"menubar-label\" {...props} />\n}\n\nexport function MenubarSeparator(props: React.ComponentProps<typeof MenuSeparator>) {\n  return <MenuSeparator data-slot=\"menubar-separator\" {...props} />\n}\n\nexport function MenubarShortcut(props: React.ComponentProps<typeof MenuShortcut>) {\n  return <MenuShortcut data-slot=\"menubar-shortcut\" {...props} />\n}\n\nexport function MenubarSub(props: React.ComponentProps<typeof MenuSub>) {\n  return <MenuSub {...props} />\n}\n\nexport function MenubarSubTrigger(props: React.ComponentProps<typeof MenuSubTrigger>) {\n  return <MenuSubTrigger data-slot=\"menubar-sub-trigger\" {...props} />\n}\n\nexport function MenubarSubContent(props: MenuContentProps) {\n  return <MenuSubContent data-slot=\"menubar-sub-content\" {...props} />\n}\n"
   },
   "navigation-menu": {
     "slug": "navigation-menu",
