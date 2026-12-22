@@ -63,7 +63,8 @@ export const CATALOG_COUNTS: CatalogCounts = {
   pages: PAGES_LIST.length,
 }
 
-export const COMPONENT_SUMMARIES: ComponentSummary[] = COMPONENTS_LIST.map(
+/** 与侧边栏同序：分组内按首字母（A–Z）排列 */
+export const COMPONENT_SUMMARIES: ComponentSummary[] = COMPONENTS_SIDEBAR_ORDER.map(
   ({ slug, title, cnTitle, category }) => ({ slug, title, cnTitle, category }),
 )
 
