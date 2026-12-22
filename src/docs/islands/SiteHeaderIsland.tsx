@@ -51,7 +51,7 @@ function SiteHeaderShell({
         onOpenMobileMenu={() => setMobileOpen(true)}
       />
       {showMobileMenuButton && (
-        <Drawer open={mobileOpen} onOpenChange={setMobileOpen}>
+        <Drawer open={mobileOpen} onOpenChange={setMobileOpen} swipeDirection="left">
           <DrawerContent>
             <DrawerHeader>
               <DrawerTitle>{ui.nav.drawerTitle}</DrawerTitle>
