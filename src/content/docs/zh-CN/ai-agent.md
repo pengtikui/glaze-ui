@@ -20,7 +20,7 @@ npx skills add pengtikui/glaze-ui
 
 | 文件 | URL（GitHub Raw） | 内容 |
 | --- | --- | --- |
-| `catalog-compact.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md` | **首选**：单文件涵盖全部 19 页面 / 50 区块 / 210 卡片 / 144 组件（自顶向下） |
+| `catalog-compact.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md` | **首选**：单文件涵盖全部 19 页面 / 70 区块 / 210 卡片 / 144 组件（自顶向下） |
 | `color-recipes.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/color-recipes.md` | 三档色彩模式、6 套 `BENTO_PALETTES` 多色配方、角色映射与空间排布约束 |
 | `selection-guide.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/selection-guide.md` | 自顶向下查库协议、意图反查表、防手写清单、相近组件对照与键盘/减动效约定 |
 | `foundations.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/foundations.md` | 视觉、暗色模式、动效与无障碍规范 |
@@ -29,7 +29,7 @@ npx skills add pengtikui/glaze-ui
 | `llms-full.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | 规范、配色配方、选型和全部组件 API |
 | `registry.json` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | 全部可安装条目 |
 | `cards.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards.md` | 210 张卡片 |
-| `blocks.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks.md` | 50 个区块 |
+| `blocks.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks.md` | 70 个区块 |
 | `pages.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages.md` | 19 个页面（含色彩模式与配色配方标注） |
 
 ## 规则
@@ -43,7 +43,7 @@ npx skills add pengtikui/glaze-ui
 - Add: npx shadcn@latest add @glaze/<slug>
 - Docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/{catalog-compact.md,color-recipes.md,selection-guide.md,foundations.md,components/<slug>.md}
 - Lookup Protocol (BEFORE coding any UI):
-  1. Check `/llms/catalog-compact.md` (or local `glaze-ui` skill) top-down: **Pages (19) → Blocks (50) → Cards (210) → UI (144)**.
+  1. Check `/llms/catalog-compact.md` (or local `glaze-ui` skill) top-down: **Pages (19) → Blocks (70) → Cards (210) → UI (144)**.
   2. Never hand-roll an existing Block or Card (KPI metrics, rings, gauges, weather, power flow, API keys, order tracking, approvals, polls, Gantt charts, AI chat/reasoning/tool calls/diffs, hold-to-confirm, JSON viewer, etc.) — install with `npx shadcn@latest add @glaze/<slug>`.
   3. Same for specialized UI: week/month/quarter/year pickers, color and emoji pickers, phone/card/IBAN inputs, QR codes and barcodes, sortable lists, floating panels, swipe-to-confirm.
 - Visual:

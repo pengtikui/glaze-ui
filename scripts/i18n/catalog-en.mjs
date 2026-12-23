@@ -2245,6 +2245,166 @@ export const BLOCKS_EN = {
       'Integrates CommandPaletteBarCard modal trigger',
     ],
   },
+  'commerce-product-detail-block': {
+    description: 'Gallery, color and size pickers, and add to cart.',
+    highlights: [
+      'Switching color swaps the gallery',
+      'Stock and sold-out states per size',
+      'Collapsible specs, shipping, and returns',
+    ],
+  },
+  'commerce-product-reviews-block': {
+    description: 'Rating distribution and a list of reviews.',
+    highlights: [
+      'Click a rating bar to filter by stars',
+      'Sort by helpfulness or score',
+      'Rate and post a review in a dialog',
+    ],
+  },
+  'commerce-food-menu-block': {
+    description: 'Dishes by category with a running order.',
+    highlights: [
+      'Item counts on each category',
+      'Steppers shared by the menu and the order',
+      'Sold-out dishes cannot be added',
+    ],
+  },
+  'finance-transaction-list-block': {
+    description: 'Income and spending by day with a category breakdown.',
+    highlights: [
+      'Combine direction, keyword, and category filters',
+      'Totals follow the filters',
+      'Click a category to see only its spending',
+    ],
+  },
+  'finance-invoice-block': {
+    description: 'An invoice with its payment actions.',
+    highlights: [
+      'Tax and total computed from the lines',
+      'Copy the payment account in one click',
+      'Record payment, send a reminder, or print',
+    ],
+  },
+  'finance-expense-claim-block': {
+    description: 'Enter expenses line by line and submit them for approval.',
+    highlights: [
+      'Add and remove lines with a live total',
+      'Flags amounts over the limit',
+      'Upload receipts and withdraw after submitting',
+    ],
+  },
+  'workspace-customer-profile-block': {
+    description: 'Contact details, open deals, and follow-ups.',
+    highlights: [
+      'Copy contact details in one click',
+      'Deal progress by stage',
+      'New notes go straight to the timeline',
+    ],
+  },
+  'workspace-leave-request-block': {
+    description: 'Pick a type and dates to request leave.',
+    highlights: [
+      'Counts working days only',
+      'Blocks requests over the balance',
+      'Lists teammates away at the same time',
+    ],
+  },
+  'ops-status-page-block': {
+    description: 'Public uptime and incident updates.',
+    highlights: [
+      'Overall status derived from the services',
+      'Uptime history with one bar per day',
+      'Incident timelines and email subscription',
+    ],
+  },
+  'ops-log-search-block': {
+    description: 'Log search with a volume histogram.',
+    highlights: [
+      'Combine keyword, service, and level filters',
+      'Stacked bars reveal the bad minutes',
+      'Expand a row to see its fields',
+    ],
+  },
+  'ops-feature-flags-block': {
+    description: 'Flags and rollout by environment.',
+    highlights: [
+      'Separate settings for production, staging, and development',
+      'Adjust the rollout with a slider',
+      'Search by name or key',
+    ],
+  },
+  'ai-meeting-notes-block': {
+    description: 'Key points, action items, and a transcript.',
+    highlights: [
+      'Key points jump to their moment in the recording',
+      'Timeline colored by speaker',
+      'Searchable transcript that follows playback',
+    ],
+  },
+  'settings-notification-preferences-block': {
+    description: 'Choose which notifications arrive through which channel.',
+    highlights: [
+      'Matrix of topics and channels',
+      'Required notifications stay on',
+      'Quiet hours',
+    ],
+  },
+  'settings-appearance-block': {
+    description: 'Theme, accent color, density, and font size.',
+    highlights: [
+      'Theme thumbnails follow the accent and density',
+      'Nine accent colors',
+      'Fires on every change so settings apply at once',
+    ],
+  },
+  'social-help-center-block': {
+    description: 'Searchable frequently asked questions.',
+    highlights: [
+      'Filter by topic and keyword',
+      'Rate each answer',
+      'Contact support when nothing matches',
+    ],
+  },
+  'social-changelog-block': {
+    description: 'Product updates by version.',
+    highlights: [
+      'Filter by added, improved, or fixed',
+      'Version numbers stay in view while scrolling',
+      'Older releases expand on demand',
+    ],
+  },
+  'life-course-outline-block': {
+    description: 'Chapters beside the current lesson.',
+    highlights: [
+      'Finishing a lesson opens the next one',
+      'Progress by chapter',
+      'Locked lessons cannot be opened',
+    ],
+  },
+  'life-workout-session-block': {
+    description: 'Log weight and reps set by set.',
+    highlights: [
+      'Finishing a set starts the rest timer',
+      'Live count of sets and total weight',
+      'Add sets or change weights at any time',
+    ],
+  },
+  'life-flight-search-block': {
+    description: 'Route search with a list of flights.',
+    highlights: [
+      'Swap origin and destination in one click',
+      'Sort by price, duration, or departure',
+      'Direct flights only',
+    ],
+  },
+  'life-event-registration-block': {
+    description: 'Event details, agenda, and tickets.',
+    highlights: [
+      'Choose quantities by ticket type with a total',
+      'Low-stock and sold-out states',
+      'Add to calendar after registering',
+    ],
+  },
 }
 
 export const PAGES_EN = {

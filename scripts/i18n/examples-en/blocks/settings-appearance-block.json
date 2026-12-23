@@ -1,0 +1,19 @@
+{
+  "浅色": "Light",
+  "深色": "Dark",
+  "跟随系统": "System",
+  "紧凑": "Compact",
+  "'默认'": "'Default'",
+  "宽松": "Relaxed",
+  "简体中文": "Simplified Chinese",
+  "日本語": "Japanese",
+  "外观": "Appearance",
+  "主题": "Theme",
+  "主色": "Accent color",
+  "密度": "Density",
+  "字号": "Font size",
+  "                文\n": "                A\n",
+  "语言": "Language",
+  "减少动效": "Reduce motion",
+  "language: 'zh-CN'": "language: 'en'"
+}

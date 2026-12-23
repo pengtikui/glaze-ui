@@ -1,0 +1,23 @@
+{
+  "通勤双肩包": "Commuter backpack",
+  "雾蓝": "Mist blue",
+  "陶土": "Clay",
+  "苔绿": "Moss",
+  "规格": "Details",
+  "再生尼龙面料，自重 780g，可放 16 英寸电脑和 A4 文件。": "Recycled nylon, 780 g. Fits a 16-inch laptop and letter-size folders.",
+  "配送": "Shipping",
+  "满 ¥99 包邮，杭州发货，江浙沪次日达。": "Free shipping over $50. Ships from Portland and arrives in 2 to 4 days.",
+  "退换": "Returns",
+  "签收后 7 天内可退换，两年内免费维修拉链和背带。": "Return or exchange within 30 days. Free zipper and strap repairs for two years.",
+  "已加入购物车": "Added to cart",
+  "`第 ${index + 1} 张图`": "`Picture ${index + 1}`",
+  "收藏": "Save",
+  "条评价": "reviews",
+  "颜色": "Color",
+  "尺寸": "Size",
+  "仅剩 {size.stock} 件": "Only {size.stock} left",
+  "数量": "Quantity",
+  "加入购物车": "Add to cart",
+  "¥459": "$89",
+  "¥599": "$119"
+}

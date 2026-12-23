@@ -1,0 +1,21 @@
+{
+  "杠铃深蹲": "Barbell squat",
+  "'腿部'": "'Legs'",
+  "罗马尼亚硬拉": "Romanian deadlift",
+  "腿后侧": "Hamstrings",
+  "哑铃弓步": "Dumbbell lunge",
+  "臀腿": "Glutes",
+  "腿部训练": "Leg day",
+  "`减少${label}`": "`Decrease ${label}`",
+  "`增加${label}`": "`Increase ${label}`",
+  "{sets.length} 组": "{sets.length} sets",
+  "{item.sets.length} 组": "{item.sets.length} sets",
+  "结束": "Finish",
+  "休息": "Rest",
+  "跳过": "Skip",
+  "'重量'": "'weight'",
+  "'次数'": "'reps'",
+  "'次'": "'reps'",
+  "`第 ${index + 1} 组完成`": "`Set ${index + 1} done`",
+  "加一组": "Add set"
+}

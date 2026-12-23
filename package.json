@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.21.0",
-  "description": "Glaze Design System — shadcn Registry, Base UI 1.10 components, 210 cards, 50 blocks, 19 pages & AI Agent reference",
+  "description": "Glaze Design System — shadcn Registry, Base UI 1.10 components, 210 cards, 70 blocks, 19 pages & AI Agent reference",
   "homepage": "https://github.com/pengtikui/glaze-ui",
   "repository": {
     "type": "git",

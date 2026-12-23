@@ -49,6 +49,26 @@ import { WorkspaceApprovalCenterBlock } from '@/components/blocks/workspace-appr
 import { WorkspaceOnboardingHubBlock } from '@/components/blocks/workspace-onboarding-hub-block'
 import { WorkspaceReviewCommentsBlock } from '@/components/blocks/workspace-review-comments-block'
 import { WorkspaceRoadmapBlock } from '@/components/blocks/workspace-roadmap-block'
+import { CommerceProductDetailBlock } from '@/components/blocks/commerce-product-detail-block'
+import { CommerceProductReviewsBlock } from '@/components/blocks/commerce-product-reviews-block'
+import { CommerceFoodMenuBlock } from '@/components/blocks/commerce-food-menu-block'
+import { FinanceTransactionListBlock } from '@/components/blocks/finance-transaction-list-block'
+import { FinanceInvoiceBlock } from '@/components/blocks/finance-invoice-block'
+import { FinanceExpenseClaimBlock } from '@/components/blocks/finance-expense-claim-block'
+import { WorkspaceCustomerProfileBlock } from '@/components/blocks/workspace-customer-profile-block'
+import { WorkspaceLeaveRequestBlock } from '@/components/blocks/workspace-leave-request-block'
+import { OpsStatusPageBlock } from '@/components/blocks/ops-status-page-block'
+import { OpsLogSearchBlock } from '@/components/blocks/ops-log-search-block'
+import { OpsFeatureFlagsBlock } from '@/components/blocks/ops-feature-flags-block'
+import { AiMeetingNotesBlock } from '@/components/blocks/ai-meeting-notes-block'
+import { SettingsNotificationPreferencesBlock } from '@/components/blocks/settings-notification-preferences-block'
+import { SettingsAppearanceBlock } from '@/components/blocks/settings-appearance-block'
+import { SocialHelpCenterBlock } from '@/components/blocks/social-help-center-block'
+import { SocialChangelogBlock } from '@/components/blocks/social-changelog-block'
+import { LifeCourseOutlineBlock } from '@/components/blocks/life-course-outline-block'
+import { LifeWorkoutSessionBlock } from '@/components/blocks/life-workout-session-block'
+import { LifeFlightSearchBlock } from '@/components/blocks/life-flight-search-block'
+import { LifeEventRegistrationBlock } from '@/components/blocks/life-event-registration-block'
 
 export type BlockPreviewRenderers = Record<string, () => React.ReactNode>
 
@@ -103,4 +123,24 @@ export const BLOCK_PREVIEW_RENDERERS: BlockPreviewRenderers = {
   'social-creator-hub-block': () => <SocialCreatorHubBlock />,
   'social-feed-composer-block': () => <SocialFeedComposerBlock />,
   'social-landing-showcase-block': () => <SocialLandingShowcaseBlock />,
+  'commerce-product-detail-block': () => <CommerceProductDetailBlock />,
+  'commerce-product-reviews-block': () => <CommerceProductReviewsBlock />,
+  'commerce-food-menu-block': () => <CommerceFoodMenuBlock />,
+  'finance-transaction-list-block': () => <FinanceTransactionListBlock />,
+  'finance-invoice-block': () => <FinanceInvoiceBlock />,
+  'finance-expense-claim-block': () => <FinanceExpenseClaimBlock />,
+  'workspace-customer-profile-block': () => <WorkspaceCustomerProfileBlock />,
+  'workspace-leave-request-block': () => <WorkspaceLeaveRequestBlock />,
+  'ops-status-page-block': () => <OpsStatusPageBlock />,
+  'ops-log-search-block': () => <OpsLogSearchBlock />,
+  'ops-feature-flags-block': () => <OpsFeatureFlagsBlock />,
+  'ai-meeting-notes-block': () => <AiMeetingNotesBlock />,
+  'settings-notification-preferences-block': () => <SettingsNotificationPreferencesBlock />,
+  'settings-appearance-block': () => <SettingsAppearanceBlock />,
+  'social-help-center-block': () => <SocialHelpCenterBlock />,
+  'social-changelog-block': () => <SocialChangelogBlock />,
+  'life-course-outline-block': () => <LifeCourseOutlineBlock />,
+  'life-workout-session-block': () => <LifeWorkoutSessionBlock />,
+  'life-flight-search-block': () => <LifeFlightSearchBlock />,
+  'life-event-registration-block': () => <LifeEventRegistrationBlock />,
 }

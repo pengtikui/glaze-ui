@@ -1,0 +1,21 @@
+{
+  "应用": "App",
+  "邮件": "Email",
+  "短信": "SMS",
+  "协作": "Collaboration",
+  "有人提到我": "Mentions",
+  "回复与评论": "Replies and comments",
+  "任务指派": "Task assignments",
+  "'账户'": "'Account'",
+  "登录与安全": "Sign-in and security",
+  "账单与付款": "Billing and payments",
+  "每周摘要": "Weekly summary",
+  "通知": "Notifications",
+  "免打扰": "Do not disturb",
+  "开始时间": "Start time",
+  "}至{": "} to {",
+  "结束时间": "End time",
+  "撤销": "Undo",
+  "已保存": "Saved",
+  "保存": "Save"
+}

@@ -1,4 +1,4 @@
-# Glaze Compact Catalog (19 Pages · 50 Blocks · 210 Cards · 144 UI)
+# Glaze Compact Catalog (19 Pages · 70 Blocks · 210 Cards · 144 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
@@ -25,7 +25,7 @@
 - `page-stock-terminal` (`StockTerminalPage`, finance, restrained/monochrome-pro): Linked trading desk, market overview, stock screener, and PnL journal.
 - `page-wealth-dashboard` (`WealthDashboardPage`, finance, restrained/monochrome-pro): Multi-account net worth, savings goals, PnL calendar, and cross-border FX transfers.
 
-## 2. Blocks (50)
+## 2. Blocks (70)
 
 ### Blocks — Auth & Onboarding
 - `auth-login-block` (`AuthLoginBlock`): Split-screen sign-in form supporting password, verification code, and Passkey.
@@ -54,6 +54,8 @@
 - `workspace-onboarding-hub-block` (`WorkspaceOnboardingHubBlock`): Activation checklist, quick team poll, NPS sentiment score, and key workspace links.
 - `workspace-roadmap-block` (`WorkspaceRoadmapBlock`): Quarter-filtered phase timeline, Gantt schedule, milestone banner, and activity feed.
 - `workspace-review-comments-block` (`WorkspaceReviewCommentsBlock`): Threaded document review comments with open/resolved filter, likes, and inline replies.
+- `workspace-customer-profile-block` (`WorkspaceCustomerProfileBlock`): Contact details, open deals, and follow-ups.
+- `workspace-leave-request-block` (`WorkspaceLeaveRequestBlock`): Pick a type and dates to request leave.
 
 ### Blocks — AI & Agents
 - `ai-chat-workbench-block` (`AiChatWorkbenchBlock`): Split AI chat and artifact preview workbench with a draggable divider.
@@ -61,12 +63,16 @@
 - `ai-knowledge-rag-block` (`AiKnowledgeRagBlock`): Drag-and-drop document ingestion, index toggles, semantic recall, and retrieval latency trace.
 - `ai-eval-guardrail-block` (`AiEvalGuardrailBlock`): Primary route benchmarks, PII/injection guardrails, clarifying prompts, and voice interaction.
 - `ai-prompt-playground-block` (`AiPromptPlaygroundBlock`): Side-by-side dual-model prompt runner with system prompt, temperature, latency, and cost comparison.
+- `ai-meeting-notes-block` (`AiMeetingNotesBlock`): Key points, action items, and a transcript.
 
 ### Blocks — Ops & Engineering
 - `topology-health-panel-block` (`TopologyHealthPanelBlock`): Service topology map paired with health metrics and fault simulation.
 - `devops-release-gate-block` (`DevOpsReleaseGateBlock`): DORA metrics, SLO error budget, canary rollout, hold-to-rollback, and webhook retries.
 - `ops-incident-command-block` (`OpsIncidentCommandBlock`): On-call paging, incident log, live filtered log stream, and SSL expiry monitoring.
 - `ops-cicd-console-block` (`OpsCicdConsoleBlock`): Multi-stage build and deploy pipeline synced with a JSON payload inspector and rerun trigger.
+- `ops-status-page-block` (`OpsStatusPageBlock`): Public uptime and incident updates.
+- `ops-log-search-block` (`OpsLogSearchBlock`): Log search with a volume histogram.
+- `ops-feature-flags-block` (`OpsFeatureFlagsBlock`): Flags and rollout by environment.
 
 ### Blocks — Settings & Admin
 - `settings-account-block` (`SettingsAccountBlock`): Account profile, two-factor authentication, and notification preferences.
@@ -75,6 +81,8 @@
 - `audit-log-block` (`AuditLogBlock`): Searchable security audit table with row-click payload inspection drawer.
 - `settings-integrations-block` (`SettingsIntegrationsBlock`): Searchable third-party integrations directory with enable toggles and config modal.
 - `settings-api-webhooks-block` (`SettingsApiWebhooksBlock`): API key reveal and rotation, key creation modal, backoff retry track, and delivery payloads.
+- `settings-notification-preferences-block` (`SettingsNotificationPreferencesBlock`): Choose which notifications arrive through which channel.
+- `settings-appearance-block` (`SettingsAppearanceBlock`): Theme, accent color, density, and font size.
 
 ### Blocks — Commerce & Billing
 - `pricing-comparison-block` (`PricingComparisonBlock`): Three-tier pricing comparison with billing cycle toggle, seat calculator, and FAQ.
@@ -82,6 +90,9 @@
 - `commerce-checkout-flow-block` (`CommerceCheckoutFlowBlock`): Cart quantity steppers, promo code redemption, invoicing, and multi-method payment.
 - `commerce-order-fulfillment-block` (`CommerceOrderFulfillmentBlock`): Multi-status order list synced with horizontal shipment tracking and a refund detail drawer.
 - `commerce-product-catalog-block` (`CommerceProductCatalogBlock`): Dual grid/table product catalog with inline price editing, publish toggles, and bulk actions.
+- `commerce-product-detail-block` (`CommerceProductDetailBlock`): Gallery, color and size pickers, and add to cart.
+- `commerce-product-reviews-block` (`CommerceProductReviewsBlock`): Rating distribution and a list of reviews.
+- `commerce-food-menu-block` (`CommerceFoodMenuBlock`): Dishes by category with a running order.
 
 ### Blocks — Finance & Markets
 - `stock-trading-block` (`StockTradingBlock`): Linked trading workspace combining watchlist, candlestick chart, order book, and order ticket.
@@ -89,11 +100,22 @@
 - `portfolio-overview-block` (`PortfolioOverviewBlock`): Multi-account equity trend, allocation breakdown, holdings, and transaction history.
 - `finance-transfer-fx-block` (`FinanceTransferFxBlock`): Source bank card, live FX converter, recipient selector, fee breakdown, and receipt.
 - `finance-pnl-journal-block` (`FinancePnlJournalBlock`): Monthly profit/loss calendar, holdings breakdown, savings goal, and win-rate summary.
+- `finance-transaction-list-block` (`FinanceTransactionListBlock`): Income and spending by day with a category breakdown.
+- `finance-invoice-block` (`FinanceInvoiceBlock`): An invoice with its payment actions.
+- `finance-expense-claim-block` (`FinanceExpenseClaimBlock`): Enter expenses line by line and submit them for approval.
 
 ### Blocks — Social & Marketing
 - `social-creator-hub-block` (`SocialCreatorHubBlock`): Creator bio card, multi-platform follower grid, portfolio gallery, audience trend, and tipping.
 - `social-feed-composer-block` (`SocialFeedComposerBlock`): Post composer with topic tags and visibility selector synced to a live community feed.
 - `social-landing-showcase-block` (`SocialLandingShowcaseBlock`): Bento hero header, four feature tiles, customer review wall, and bottom CTA banner.
+- `social-help-center-block` (`SocialHelpCenterBlock`): Searchable frequently asked questions.
+- `social-changelog-block` (`SocialChangelogBlock`): Product updates by version.
+
+### Blocks — Life & Travel
+- `life-course-outline-block` (`LifeCourseOutlineBlock`): Chapters beside the current lesson.
+- `life-workout-session-block` (`LifeWorkoutSessionBlock`): Log weight and reps set by set.
+- `life-flight-search-block` (`LifeFlightSearchBlock`): Route search with a list of flights.
+- `life-event-registration-block` (`LifeEventRegistrationBlock`): Event details, agenda, and tickets.
 
 ## 3. Cards (210)
 

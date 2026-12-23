@@ -1,4 +1,4 @@
-# Glaze 50 Reusable Business Blocks
+# Glaze 70 Reusable Business Blocks
 
 Blocks are multi-component composite business sections built on top of Glaze UI primitives and Cards (inspired by shadcn Blocks). View standalone at `/view/blocks/<slug>` or install via `npx shadcn@latest add @glaze/<slug>`.
 
@@ -54,3 +54,23 @@ Blocks are multi-component composite business sections built on top of Glaze UI 
 | Product Bento Showcase & Reviews | `SocialLandingShowcaseBlock` | social | `npx shadcn@latest add @glaze/social-landing-showcase-block` | Bento hero header, four feature tiles, customer review wall, and bottom CTA banner. |
 | Dual-Model Prompt Playground | `AiPromptPlaygroundBlock` | ai | `npx shadcn@latest add @glaze/ai-prompt-playground-block` | Side-by-side dual-model prompt runner with system prompt, temperature, latency, and cost comparison. |
 | Global Search & Faceted Filter | `DashboardCommandSearchBlock` | dashboard | `npx shadcn@latest add @glaze/dashboard-command-search-block` | Dark command bar, resource type filters, grouped results, and live right-side preview. |
+| Product Detail | `CommerceProductDetailBlock` | commerce | `npx shadcn@latest add @glaze/commerce-product-detail-block` | Gallery, color and size pickers, and add to cart. |
+| Product Reviews | `CommerceProductReviewsBlock` | commerce | `npx shadcn@latest add @glaze/commerce-product-reviews-block` | Rating distribution and a list of reviews. |
+| Food Menu | `CommerceFoodMenuBlock` | commerce | `npx shadcn@latest add @glaze/commerce-food-menu-block` | Dishes by category with a running order. |
+| Transaction List | `FinanceTransactionListBlock` | finance | `npx shadcn@latest add @glaze/finance-transaction-list-block` | Income and spending by day with a category breakdown. |
+| Invoice | `FinanceInvoiceBlock` | finance | `npx shadcn@latest add @glaze/finance-invoice-block` | An invoice with its payment actions. |
+| Expense Claim | `FinanceExpenseClaimBlock` | finance | `npx shadcn@latest add @glaze/finance-expense-claim-block` | Enter expenses line by line and submit them for approval. |
+| Customer Profile | `WorkspaceCustomerProfileBlock` | workspace | `npx shadcn@latest add @glaze/workspace-customer-profile-block` | Contact details, open deals, and follow-ups. |
+| Leave Request | `WorkspaceLeaveRequestBlock` | workspace | `npx shadcn@latest add @glaze/workspace-leave-request-block` | Pick a type and dates to request leave. |
+| Status Page | `OpsStatusPageBlock` | ops | `npx shadcn@latest add @glaze/ops-status-page-block` | Public uptime and incident updates. |
+| Log Search | `OpsLogSearchBlock` | ops | `npx shadcn@latest add @glaze/ops-log-search-block` | Log search with a volume histogram. |
+| Feature Flags | `OpsFeatureFlagsBlock` | ops | `npx shadcn@latest add @glaze/ops-feature-flags-block` | Flags and rollout by environment. |
+| AI Meeting Notes | `AiMeetingNotesBlock` | ai | `npx shadcn@latest add @glaze/ai-meeting-notes-block` | Key points, action items, and a transcript. |
+| Notification Preferences | `SettingsNotificationPreferencesBlock` | settings | `npx shadcn@latest add @glaze/settings-notification-preferences-block` | Choose which notifications arrive through which channel. |
+| Appearance Settings | `SettingsAppearanceBlock` | settings | `npx shadcn@latest add @glaze/settings-appearance-block` | Theme, accent color, density, and font size. |
+| Help Center | `SocialHelpCenterBlock` | social | `npx shadcn@latest add @glaze/social-help-center-block` | Searchable frequently asked questions. |
+| Changelog | `SocialChangelogBlock` | social | `npx shadcn@latest add @glaze/social-changelog-block` | Product updates by version. |
+| Course Outline | `LifeCourseOutlineBlock` | life | `npx shadcn@latest add @glaze/life-course-outline-block` | Chapters beside the current lesson. |
+| Workout Session | `LifeWorkoutSessionBlock` | life | `npx shadcn@latest add @glaze/life-workout-session-block` | Log weight and reps set by set. |
+| Flight Search | `LifeFlightSearchBlock` | life | `npx shadcn@latest add @glaze/life-flight-search-block` | Route search with a list of flights. |
+| Event Registration | `LifeEventRegistrationBlock` | life | `npx shadcn@latest add @glaze/life-event-registration-block` | Event details, agenda, and tickets. |

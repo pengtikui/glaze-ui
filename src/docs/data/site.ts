@@ -228,6 +228,7 @@ export const BLOCK_CATEGORIES = [
   { id: 'commerce', title: '商业与交易', en: 'Commerce & Billing' },
   { id: 'finance', title: '金融与资产', en: 'Finance & Markets' },
   { id: 'social', title: '社交与内容', en: 'Social & Marketing' },
+  { id: 'life', title: '生活与出行', en: 'Life & Travel' },
 ] as const
 
 export const PAGE_CATEGORIES = [

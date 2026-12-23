@@ -11761,6 +11761,629 @@
       ]
     },
     {
+      "name": "commerce-product-detail-block",
+      "type": "registry:block",
+      "title": "Product Detail (CommerceProductDetailBlock)",
+      "description": "Gallery, color and size pickers, and add to cart.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/accordion",
+        "@glaze/button",
+        "@glaze/feature-icon",
+        "@glaze/number-field",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/toggle-group",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/commerce-product-detail-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/commerce-product-detail-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "commerce-product-reviews-block",
+      "type": "registry:block",
+      "title": "Product Reviews (CommerceProductReviewsBlock)",
+      "description": "Rating distribution and a list of reviews.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/dialog",
+        "@glaze/rating",
+        "@glaze/select",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/commerce-product-reviews-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/commerce-product-reviews-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "commerce-food-menu-block",
+      "type": "registry:block",
+      "title": "Food Menu (CommerceFoodMenuBlock)",
+      "description": "Dishes by category with a running order.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/count-badge",
+        "@glaze/feature-icon",
+        "@glaze/hue-tag",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/commerce-food-menu-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/commerce-food-menu-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "finance-transaction-list-block",
+      "type": "registry:block",
+      "title": "Transaction List (FinanceTransactionListBlock)",
+      "description": "Income and spending by day with a category breakdown.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/input",
+        "@glaze/item-icon",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "finance"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/finance-transaction-list-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/finance-transaction-list-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "finance-invoice-block",
+      "type": "registry:block",
+      "title": "Invoice (FinanceInvoiceBlock)",
+      "description": "An invoice with its payment actions.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/copy-button",
+        "@glaze/key-value-list",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "finance"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/finance-invoice-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/finance-invoice-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "finance-expense-claim-block",
+      "type": "registry:block",
+      "title": "Expense Claim (FinanceExpenseClaimBlock)",
+      "description": "Enter expenses line by line and submit them for approval.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/date-picker",
+        "@glaze/field",
+        "@glaze/file-upload",
+        "@glaze/input",
+        "@glaze/select",
+        "@glaze/stepper",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast"
+      ],
+      "categories": [
+        "blocks",
+        "finance"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/finance-expense-claim-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/finance-expense-claim-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workspace-customer-profile-block",
+      "type": "registry:block",
+      "title": "Customer Profile (WorkspaceCustomerProfileBlock)",
+      "description": "Contact details, open deals, and follow-ups.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/key-value-list",
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/timeline",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/workspace-customer-profile-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/workspace-customer-profile-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workspace-leave-request-block",
+      "type": "registry:block",
+      "title": "Leave Request (WorkspaceLeaveRequestBlock)",
+      "description": "Pick a type and dates to request leave.",
+      "dependencies": [
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/calendar",
+        "@glaze/field",
+        "@glaze/progress",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/workspace-leave-request-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/workspace-leave-request-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ops-status-page-block",
+      "type": "registry:block",
+      "title": "Status Page (OpsStatusPageBlock)",
+      "description": "Public uptime and incident updates.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/input",
+        "@glaze/status-dot",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/timeline",
+        "@glaze/tokens",
+        "@glaze/tooltip"
+      ],
+      "categories": [
+        "blocks",
+        "ops"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/ops-status-page-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ops-status-page-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ops-log-search-block",
+      "type": "registry:block",
+      "title": "Log Search (OpsLogSearchBlock)",
+      "description": "Log search with a volume histogram.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/bar-chart",
+        "@glaze/button",
+        "@glaze/input",
+        "@glaze/select",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toggle-group"
+      ],
+      "categories": [
+        "blocks",
+        "ops"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/ops-log-search-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ops-log-search-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ops-feature-flags-block",
+      "type": "registry:block",
+      "title": "Feature Flags (OpsFeatureFlagsBlock)",
+      "description": "Flags and rollout by environment.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/empty-state",
+        "@glaze/hue-tag",
+        "@glaze/input",
+        "@glaze/segmented-control",
+        "@glaze/slider",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "ops"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/ops-feature-flags-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ops-feature-flags-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-meeting-notes-block",
+      "type": "registry:block",
+      "title": "AI Meeting Notes (AiMeetingNotesBlock)",
+      "description": "Key points, action items, and a transcript.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/copy-button",
+        "@glaze/input",
+        "@glaze/scroll-area",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/ai-meeting-notes-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-meeting-notes-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-notification-preferences-block",
+      "type": "registry:block",
+      "title": "Notification Preferences (SettingsNotificationPreferencesBlock)",
+      "description": "Choose which notifications arrive through which channel.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/select",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/tile",
+        "@glaze/toast"
+      ],
+      "categories": [
+        "blocks",
+        "settings"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/settings-notification-preferences-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/settings-notification-preferences-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-appearance-block",
+      "type": "registry:block",
+      "title": "Appearance Settings (SettingsAppearanceBlock)",
+      "description": "Theme, accent color, density, and font size.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/color-swatch",
+        "@glaze/segmented-control",
+        "@glaze/select",
+        "@glaze/slider",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "settings"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/settings-appearance-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/settings-appearance-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-help-center-block",
+      "type": "registry:block",
+      "title": "Help Center (SocialHelpCenterBlock)",
+      "description": "Searchable frequently asked questions.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/accordion",
+        "@glaze/button",
+        "@glaze/empty-state",
+        "@glaze/feature-icon",
+        "@glaze/input",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "social"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/social-help-center-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-help-center-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-changelog-block",
+      "type": "registry:block",
+      "title": "Changelog (SocialChangelogBlock)",
+      "description": "Product updates by version.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "social"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/social-changelog-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-changelog-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "life-course-outline-block",
+      "type": "registry:block",
+      "title": "Course Outline (LifeCourseOutlineBlock)",
+      "description": "Chapters beside the current lesson.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/accordion",
+        "@glaze/button",
+        "@glaze/feature-icon",
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "blocks",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/life-course-outline-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/life-course-outline-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "life-workout-session-block",
+      "type": "registry:block",
+      "title": "Workout Session (LifeWorkoutSessionBlock)",
+      "description": "Log weight and reps set by set.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "blocks",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/life-workout-session-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/life-workout-session-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "life-flight-search-block",
+      "type": "registry:block",
+      "title": "Flight Search (LifeFlightSearchBlock)",
+      "description": "Route search with a list of flights.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/date-picker",
+        "@glaze/segmented-control",
+        "@glaze/select",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "blocks",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/life-flight-search-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/life-flight-search-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "life-event-registration-block",
+      "type": "registry:block",
+      "title": "Event Registration (LifeEventRegistrationBlock)",
+      "description": "Event details, agenda, and tickets.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/feature-icon",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/life-event-registration-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/life-event-registration-block.tsx"
+        }
+      ]
+    },
+    {
       "name": "page-mail-desk",
       "type": "registry:block",
       "title": "Page 01 · Mail & Support Desk",

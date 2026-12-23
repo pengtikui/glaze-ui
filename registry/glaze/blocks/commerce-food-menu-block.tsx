@@ -1,0 +1,212 @@
+import * as React from 'react'
+import { Minus, Plus } from '@phosphor-icons/react'
+import { cn } from 'cn'
+import CoffeeIcon from 'kubai-icons-react/icons/coffee'
+import CupSodaIcon from 'kubai-icons-react/icons/cup-soda'
+import NoodlesIcon from 'kubai-icons-react/icons/noodles'
+import PancakeIcon from 'kubai-icons-react/icons/pancake'
+import RiceBowlIcon from 'kubai-icons-react/icons/rice-bowl'
+import TeapotIcon from 'kubai-icons-react/icons/teapot'
+import { Button } from '@/components/ui/button'
+import { CountBadge } from '@/components/ui/count-badge'
+import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { HueTag } from '@/components/ui/hue-tag'
+import { Tile } from '@/components/ui/tile'
+import { useToast } from '@/components/ui/toast'
+import type { Hue } from '@/lib/tokens'
+
+export interface CommerceFoodMenuBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Restaurant name */
+  title?: string
+  /** Table number or pickup method */
+  subtitle?: string
+  categories?: FoodCategory[]
+  /** Quantity by dish ID */
+  defaultCart?: Record<string, number>
+  /** Currency symbol before every price */
+  currency?: string
+  /** Called with the quantities when the order is placed */
+  onOrder?: (cart: Record<string, number>, total: number) => void
+}
+
+export interface FoodCategory {
+  id: string
+  label: string
+  dishes: FoodDish[]
+}
+
+export interface FoodDish {
+  id: string
+  name: string
+  /** Main ingredients */
+  note?: string
+  price: number
+  /** Short label such as a bestseller mark */
+  tag?: string
+  icon: FeatureIconProps['icon']
+  hue: Hue
+  soldOut?: boolean
+}
+
+const DEFAULT_CATEGORIES: FoodCategory[] = [
+  {
+    id: 'staple',
+    label: '主食',
+    dishes: [
+      { id: 'beef-noodles', name: '清汤牛肉面', note: '牛腱、白萝卜、香菜', price: 32, tag: '招牌', icon: NoodlesIcon, hue: 'peach' },
+      { id: 'rice', name: '菌菇拌饭', note: '杏鲍菇、溏心蛋', price: 28, icon: RiceBowlIcon, hue: 'lemon' },
+      { id: 'pancake', name: '葱油饼', note: '两张', price: 12, icon: PancakeIcon, hue: 'coral' },
+    ],
+  },
+  {
+    id: 'drink',
+    label: '饮品',
+    dishes: [
+      { id: 'tea', name: '桂花乌龙', note: '热，一壶', price: 26, icon: TeapotIcon, hue: 'mint' },
+      { id: 'soda', name: '青柠气泡水', note: '少冰', price: 16, icon: CupSodaIcon, hue: 'aqua' },
+      { id: 'coffee', name: '燕麦拿铁', note: '热', price: 24, icon: CoffeeIcon, hue: 'peach', soldOut: true },
+    ],
+  },
+]
+
+export function CommerceFoodMenuBlock({
+  title = '江南小馆',
+  subtitle = '堂食 · 12 号桌',
+  categories = DEFAULT_CATEGORIES,
+  defaultCart = { 'beef-noodles': 1, soda: 2 },
+  currency = '¥',
+  onOrder,
+  className,
+  ...props
+}: CommerceFoodMenuBlockProps) {
+  const toast = useToast()
+  const [cart, setCart] = React.useState(defaultCart)
+  const [active, setActive] = React.useState(categories[0]?.id)
+
+  const dishes = categories.flatMap((category) => category.dishes)
+  const ordered = dishes.filter((dish) => cart[dish.id])
+  const total = ordered.reduce((sum, dish) => sum + dish.price * cart[dish.id]!, 0)
+  const category = categories.find((item) => item.id === active) ?? categories[0]!
+
+  const change = (id: string, step: number) =>
+    setCart((current) => ({ ...current, [id]: Math.max(0, (current[id] ?? 0) + step) }))
+
+  const stepper = (dish: FoodDish) => {
+    const count = cart[dish.id] ?? 0
+    return (
+      <div className="flex shrink-0 items-center gap-1">
+        {count > 0 && (
+          <>
+            <Button size="icon" variant="secondary" className="size-8" aria-label={`减少 ${dish.name}`} onClick={() => change(dish.id, -1)}>
+              <Minus size={14} />
+            </Button>
+            <span className="w-6 text-center text-sm font-semibold tabular-nums">{count}</span>
+          </>
+        )}
+        <Button size="icon" className="size-8" aria-label={`增加 ${dish.name}`} onClick={() => change(dish.id, 1)}>
+          <Plus size={14} />
+        </Button>
+      </div>
+    )
+  }
+
+  return (
+    <section
+      data-slot="commerce-food-menu-block"
+      className={cn('grid grid-cols-1 items-start gap-4 lg:grid-cols-3', className)}
+      {...props}
+    >
+      <Tile className="min-w-0 gap-5 p-6 lg:col-span-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="m-0 text-lg font-semibold">{title}</h3>
+          <span className="text-sm text-glaze-n600">{subtitle}</span>
+        </div>
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <div className="flex shrink-0 gap-1 sm:w-28 sm:flex-col" role="tablist" aria-label="分类">
+            {categories.map((item) => {
+              const count = item.dishes.reduce((sum, dish) => sum + (cart[dish.id] ?? 0), 0)
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={item.id === category.id}
+                  onClick={() => setActive(item.id)}
+                  className={cn(
+                    'flex h-10 cursor-pointer items-center justify-between gap-2 rounded-control px-3.5 text-sm font-medium text-glaze-n600 outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                    item.id === category.id && 'bg-glaze-n25 text-glaze-n900',
+                  )}
+                >
+                  {item.label}
+                  {count > 0 && <CountBadge count={count} />}
+                </button>
+              )
+            })}
+          </div>
+          <ul className="m-0 flex min-w-0 flex-1 list-none flex-col gap-4 p-0" role="tabpanel">
+            {category.dishes.map((dish) => (
+              <li key={dish.id} className={cn('flex items-center gap-3 sm:gap-4', dish.soldOut && 'opacity-55')}>
+                <FeatureIcon icon={dish.icon} hue={dish.hue} size={36} className="size-14 sm:size-18" />
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <span className="flex flex-wrap items-center gap-x-2">
+                    <span className="text-base font-semibold">{dish.name}</span>
+                    {dish.tag && (
+                      <HueTag hue="coral" size="xs">
+                        {dish.tag}
+                      </HueTag>
+                    )}
+                  </span>
+                  {dish.note && <span className="truncate text-sm text-glaze-n600">{dish.note}</span>}
+                  <span className="text-sm font-semibold tabular-nums">
+                    {currency}
+                    {dish.price}
+                  </span>
+                </div>
+                {dish.soldOut ? <span className="text-sm text-glaze-n600">售罄</span> : stepper(dish)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Tile>
+
+      <Tile className="min-w-0 gap-4 p-6">
+        <h3 className="m-0 text-lg font-semibold">已点</h3>
+        {ordered.length === 0 ? (
+          <div className="grid h-32 place-items-center text-sm text-glaze-n600">还没有点菜</div>
+        ) : (
+          <ul className="m-0 flex list-none flex-col gap-3 p-0">
+            {ordered.map((dish) => (
+              <li key={dish.id} className="flex items-center justify-between gap-3">
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate text-sm font-medium">{dish.name}</span>
+                  <span className="text-sm text-glaze-n600 tabular-nums">
+                    {currency}
+                    {dish.price * cart[dish.id]!}
+                  </span>
+                </span>
+                {stepper(dish)}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="mt-2 flex items-center justify-between gap-3">
+          <span className="font-glaze-display text-2xl font-semibold tracking-tight tabular-nums">
+            {currency}
+            {total}
+          </span>
+          <Button
+            disabled={total === 0}
+            onClick={() => {
+              onOrder?.(cart, total)
+              if (!onOrder) toast({ title: '已下单', description: `${currency}${total}`, status: 'normal' })
+              setCart({})
+            }}
+          >
+            下单
+          </Button>
+        </div>
+      </Tile>
+    </section>
+  )
+}
