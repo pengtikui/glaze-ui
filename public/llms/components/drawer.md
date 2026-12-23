@@ -194,7 +194,7 @@ export function DrawerContent({
             <DrawerClose
               aria-label="关闭"
               className={cn(
-                'absolute top-5 right-6 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 in-data-[swipe-direction=down]:top-9.5',
+                'glaze-hit-area absolute top-5 right-6 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 in-data-[swipe-direction=down]:top-9.5',
                 PRESS_CLASS,
               )}
             >

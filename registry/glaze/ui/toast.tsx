@@ -354,7 +354,7 @@ function ToastViewport({
                   data-slot="toast-close"
                   aria-label="关闭通知"
                   className={cn(
-                    'inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n50 hover:text-glaze-n900',
+                    'glaze-hit-area inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n50 hover:text-glaze-n900',
                     PRESS_CLASS,
                   )}
                 >

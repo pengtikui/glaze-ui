@@ -49,12 +49,15 @@ export interface TextareaProps extends React.ComponentProps<'textarea'> {
   surface?: 'soft' | 'white'
 }
 
-export function Textarea({ surface = 'soft', className, ...props }: TextareaProps) {
+/** Grows with its text up to 320px, then scrolls. `rows` sets the starting height; override the limits with `min-h-*` / `max-h-*`. */
+export function Textarea({ surface = 'soft', rows, className, style, ...props }: TextareaProps) {
   return (
     <textarea
       data-slot="textarea"
+      rows={rows}
+      style={{ '--textarea-rows': rows, ...style } as React.CSSProperties}
       className={cn(
-        'min-h-24 w-full resize-y px-4 py-3 text-sm text-glaze-n900 placeholder:text-glaze-n500',
+        'max-h-80 min-h-[max(6rem,calc(var(--textarea-rows,3)*1lh+1.5rem))] field-sizing-content w-full resize-y px-4 py-3 text-sm text-glaze-n900 placeholder:text-glaze-n500',
         BOX_CONTROL,
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
         'aria-invalid:ring-2 aria-invalid:ring-inset aria-invalid:ring-glaze-coral-500',

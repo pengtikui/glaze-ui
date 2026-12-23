@@ -264,6 +264,7 @@ export const COMPONENTS_CATALOG = [
       { attr: 'data-variant', desc: '当前样式' },
       { attr: 'data-size', desc: '当前尺寸（sm | md | lg | icon）' },
       { attr: 'data-disabled', desc: '按钮处于禁用态时添加' },
+      { attr: 'data-loading', desc: '按钮加载中' },
       { attr: 'data-popup-open', desc: '当按钮作为浮层触发器且浮层打开时添加' },
     ],
     cssVars: ['--glaze-dur-fast'],
@@ -350,6 +351,7 @@ export const COMPONENTS_CATALOG = [
       'PasswordFieldInput',
       'PasswordFieldToggle',
       'PasswordFieldToggleIndicator',
+      'PasswordFieldCapsLock',
     ],
     dataAttributes: [
       { attr: 'data-revealed', desc: '密码正以明文显示' },
@@ -816,6 +818,7 @@ export const COMPONENTS_CATALOG = [
       { attr: 'data-popup-open', desc: '选项面板展开态' },
       { attr: 'data-highlighted', desc: '高亮选项' },
       { attr: 'data-selected', desc: '已选选项' },
+      { attr: 'data-invalid', desc: 'ComboboxTagInput 里有没通过校验的内容' },
     ],
     cssVars: ['--transform-origin', '--anchor-width'],
   },

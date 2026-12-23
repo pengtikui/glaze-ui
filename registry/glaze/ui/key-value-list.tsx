@@ -96,7 +96,7 @@ export function KeyValueValue({
           value={copyValue}
           size="icon"
           variant="ghost"
-          className="h-7 w-7 shrink-0 text-glaze-n500 hover:text-glaze-n900"
+          className="h-7 w-7 shrink-0 [--glaze-hit-size:32px] text-glaze-n500 hover:text-glaze-n900"
         />
       )}
     </dd>
@@ -129,7 +129,7 @@ export interface KeyValueSecretProps extends Omit<React.ComponentProps<'dd'>, 'c
 type SecretLoad = { status: 'idle' | 'loading' | 'error' } | { status: 'done'; value: string }
 
 const SECRET_ICON_BUTTON =
-  'inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-default disabled:opacity-60'
+  'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-default disabled:opacity-60'
 
 /** Masked secret value with a show/hide toggle and copy button; can load the plaintext on demand. */
 export function KeyValueSecret({
@@ -261,7 +261,7 @@ export function KeyValueSecret({
           value={plaintext ?? resolveValue}
           size="icon"
           variant="ghost"
-          className="h-7 w-7 shrink-0 text-glaze-n500 hover:text-glaze-n900"
+          className="h-7 w-7 shrink-0 [--glaze-hit-size:32px] text-glaze-n500 hover:text-glaze-n900"
         />
       )}
     </dd>

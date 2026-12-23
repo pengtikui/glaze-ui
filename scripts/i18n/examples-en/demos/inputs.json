@@ -4,7 +4,6 @@
   "深色背景": "Dark backgrounds",
   "深色卡片上用 variant=\"dark-surface\"，珊瑚色卡片上用 \"dark-on-coral\"。": "Use variant=\"dark-surface\" on dark tiles and variant=\"dark-on-coral\" on coral tiles.",
   "加载与链接": "Loading and links",
-  "focusableWhenDisabled 让加载中的按钮保留焦点；render={<a />} 把按钮渲染成链接。": "focusableWhenDisabled keeps loading buttons focusable; render={<a />} renders the button as a link.",
   "按钮组与下拉组合": "Button group and split menu",
   "ButtonGroup 拼接相邻按钮，搭配 MenuTrigger 构成主按钮加下拉菜单。": "Combine adjacent buttons with ButtonGroup and pair with MenuTrigger for a split dropdown button.",
   "纵向按钮组与禁用按压缩放": "Vertical group and disabled press scale",
@@ -472,5 +471,6 @@
   "size 和 surface 加在 PasswordFieldGroup 上，图标用 InputGroupAddon。": "Set size and surface on PasswordFieldGroup; use InputGroupAddon for the icon.",
   "报错与禁用": "Invalid and disabled",
   "密码不正确": "Incorrect password",
-  "当前密码": "Current password"
+  "当前密码": "Current password",
+  "loading 期间宽度不变、焦点保留，重复点击无效；render={<a />} 把按钮渲染成链接。": "While loading, the button keeps its width and focus and ignores presses; render={<a />} renders the button as a link."
 }

@@ -35,7 +35,7 @@ interactiveWidget: foundations-radii
 ## 控件形状与高度
 
 - **单行控件一律胶囊形（`rounded-full`）**：包括 `Button`、`Toggle`、`Input`、`Select`、`Combobox`、`Autocomplete`、`DatePicker`、`NumberField`，以及 `Tabs`、`SegmentedControl`、`ToggleGroup`、`Toolbar`、`Menubar` 的轨道与子项。
-- **高度**：常规单行控件高 `40px`（`h-10`），紧凑型高 `32px`（`h-8`）。
+- **高度**：常规单行控件高 `40px`（`h-10`），紧凑型高 `32px`（`h-8`）。触屏上小于 `44px` 的控件加 `glaze-hit-area`，点击区扩到 `44px`，外观不变；相邻控件挨得近时加 `[--glaze-hit-size:32px]`。
 - **无描边输入**：输入类控件使用 `@/lib/motion` 的 `PILL_CONTROL` 搭配 `CONTROL_SOFT`（白卡上用 `bg-glaze-n25`）或 `CONTROL_WHITE`（灰底上用 `bg-glaze-n0`）。默认无描边，聚焦时显示 2px 强调色内环（`ring-glaze-accent-500`）。
 - **多行与内嵌容器**：`Textarea` 等多行输入不用胶囊形，改用 `BOX_CONTROL`（`rounded-inner`）。
 

@@ -70,7 +70,7 @@ export function CommandDialog({
                 data-slot="command-dialog-close"
                 aria-label="关闭"
                 className={cn(
-                  'absolute top-3 right-3.5 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
+                  'glaze-hit-area absolute top-3 right-3.5 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                   PRESS_CLASS,
                 )}
               >

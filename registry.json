@@ -29537,6 +29537,7 @@
       "description": "Pill-shaped button in 7 variants with ButtonGroup composition.",
       "dependencies": [
         "@base-ui/react",
+        "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
@@ -29736,6 +29737,7 @@
       "title": "ThemeToggle",
       "description": "Control for switching between light, dark, and system themes.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
@@ -30092,6 +30094,7 @@
       "title": "ColorSwatch",
       "description": "Compact circular color picker preconfigured with 9 pastel hues.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
@@ -33008,6 +33011,7 @@
       "title": "S39 Quick Poll (PollCard)",
       "description": "Quick Poll (S39 · size S) — Question · votable option bars · live percentages and vote counts",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
@@ -37927,6 +37931,7 @@
       "title": "Checkout & Payment Flow (CommerceCheckoutFlowBlock)",
       "description": "Cart quantity steppers, promo code redemption, invoicing, and multi-method payment.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
@@ -38267,6 +38272,7 @@
       "title": "Cross-Border Transfer & FX Desk (FinanceTransferFxBlock)",
       "description": "Source bank card, live FX converter, recipient selector, fee breakdown, and receipt.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],

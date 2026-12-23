@@ -6,7 +6,6 @@ import {
   At,
   BookmarkSimple,
   CaretDown,
-  CircleNotch,
   Lock,
   LockOpen,
   MagnifyingGlass,
@@ -114,6 +113,7 @@ import {
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
 import {
   PasswordField,
+  PasswordFieldCapsLock,
   PasswordFieldGroup,
   PasswordFieldInput,
   PasswordFieldToggle,
@@ -164,9 +164,8 @@ function ButtonLoadingDemo() {
   }
   return (
     <div className="flex flex-wrap items-center gap-2.5">
-      <Button disabled={loading} focusableWhenDisabled onClick={trigger}>
-        {loading && <CircleNotch size={16} className="animate-spin" />}
-        <span>{loading ? '部署中' : '部署'}</span>
+      <Button loading={loading} onClick={trigger}>
+        部署
       </Button>
       <Button variant="secondary" disabled>
         回滚
@@ -867,7 +866,7 @@ function FormServerErrorsDemo() {
         )}
       </form.Field>
       <div className="flex items-center gap-3">
-        <FormSubmit pendingText="提交中...">提交</FormSubmit>
+        <FormSubmit>提交</FormSubmit>
         {ok && <HueTag hue="mint" size="sm">提交成功</HueTag>}
       </div>
     </Form>
@@ -2320,20 +2319,19 @@ export function Example() {
       {
         id: 'states-and-render',
         title: '加载与链接',
-        description: 'focusableWhenDisabled 让加载中的按钮保留焦点；render={<a />} 把按钮渲染成链接。',
+        description: 'loading 期间宽度不变、焦点保留，重复点击无效；render={<a />} 把按钮渲染成链接。',
         minHeight: 150,
         render: () => <ButtonLoadingDemo />,
         code: `import * as React from 'react'
-import { ArrowRight, CircleNotch } from '@phosphor-icons/react'
+import { ArrowRight } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 
 export function Example() {
   const [loading, setLoading] = React.useState(false)
   return (
     <div className="flex flex-wrap items-center gap-2.5">
-      <Button disabled={loading} focusableWhenDisabled onClick={() => setLoading(true)}>
-        {loading && <CircleNotch size={16} className="animate-spin" />}
-        <span>{loading ? '部署中' : '部署'}</span>
+      <Button loading={loading} onClick={() => setLoading(true)}>
+        部署
       </Button>
       <Button variant="soft" render={<a href="#examples" />} nativeButton={false}>
         <span>查看文档</span>
@@ -2891,12 +2889,14 @@ export function Example() {
               <PasswordFieldInput placeholder="输入密码" />
               <PasswordFieldToggle />
             </PasswordFieldGroup>
+            <PasswordFieldCapsLock />
           </PasswordField>
         </Field>
       ),
       code: `import { Field, FieldLabel } from '@/components/ui/field'
 import {
   PasswordField,
+  PasswordFieldCapsLock,
   PasswordFieldGroup,
   PasswordFieldInput,
   PasswordFieldToggle,
@@ -2911,6 +2911,7 @@ export function Example() {
           <PasswordFieldInput placeholder="输入密码" />
           <PasswordFieldToggle />
         </PasswordFieldGroup>
+        <PasswordFieldCapsLock />
       </PasswordField>
     </Field>
   )
@@ -5049,7 +5050,7 @@ export function Example() {
           </FormItem>
         )}
       </form.Field>
-      <FormSubmit pendingText="提交中...">提交</FormSubmit>
+      <FormSubmit>提交</FormSubmit>
     </Form>
   )
 }`,

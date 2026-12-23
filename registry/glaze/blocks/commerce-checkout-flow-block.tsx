@@ -1,4 +1,6 @@
 import * as React from 'react'
+import { Radio as BaseRadio } from '@base-ui/react/radio'
+import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import {
   Buildings,
   CreditCard,
@@ -475,17 +477,21 @@ export function CommerceCheckoutFlowBlock({
 
           <Tile size="f" tone="white" className="justify-start gap-4">
             <span className="font-glaze-display text-[17px] font-semibold">支付方式</span>
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3" role="radiogroup" aria-label="支付方式">
+            <BaseRadioGroup
+              aria-label="支付方式"
+              value={paymentMethod}
+              onValueChange={setPaymentMethod}
+              className="grid grid-cols-1 gap-2.5 sm:grid-cols-3"
+            >
               {PAYMENT_OPTIONS.map((option) => {
                 const Icon = option.icon
                 const active = paymentMethod === option.id
                 return (
-                  <button
+                  <BaseRadio.Root
                     key={option.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => setPaymentMethod(option.id)}
+                    value={option.id}
+                    nativeButton
+                    render={<button type="button" />}
                     className={cn(
                       'flex cursor-pointer flex-col items-start gap-2 rounded-inner p-3.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
                       active
@@ -498,10 +504,10 @@ export function CommerceCheckoutFlowBlock({
                       <div className="text-[14px] font-semibold">{option.label}</div>
                       <div className="mt-0.5 text-[12px] opacity-75">{option.hint}</div>
                     </div>
-                  </button>
+                  </BaseRadio.Root>
                 )
               })}
-            </div>
+            </BaseRadioGroup>
 
             {paymentMethod === 'card' && (
               <div className="grid grid-cols-1 gap-3 rounded-inner bg-glaze-n25 p-4 sm:grid-cols-3">

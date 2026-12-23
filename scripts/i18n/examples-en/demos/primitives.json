@@ -180,5 +180,9 @@
   "只传 maskedValue 与 loadValue：首次显示或复制时才请求明文，失败后可重试。": "Pass only maskedValue and loadValue: the plaintext is requested on the first reveal or copy, and can be retried after a failure.",
   "API 密钥": "API key",
   "数据库密码": "Database password",
-  "没有查看权限": "Access denied"
+  "没有查看权限": "Access denied",
+  "自动增高": "Auto-grow",
+  "高度随内容增加，到 320px 后滚动；用 max-h-* 改上限，rows 改起始高度。": "Grows with its content up to 320px, then scrolls; set the limit with max-h-* and the starting height with rows.",
+  "周三例会\\n1. 华东仓补货\\n2. 退货流程\\n3. 新人培训\\n4. 十二月排班": "Wednesday sync\\n1. Restock the east warehouse\\n2. Returns process\\n3. New hire training\\n4. December shifts",
+  "输入会议记录": "Add meeting notes"
 }

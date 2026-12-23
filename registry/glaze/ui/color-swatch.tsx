@@ -1,4 +1,6 @@
 import * as React from 'react'
+import { Radio as BaseRadio } from '@base-ui/react/radio'
+import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { Check } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
@@ -7,7 +9,10 @@ import { HUE_LIST, HUE_PALETTES, type Hue } from '@/lib/tokens'
 export type ColorSwatchSize = 'sm' | 'md' | 'lg'
 
 export interface ColorSwatchGroupProps
-  extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
+  extends Omit<
+    React.ComponentProps<typeof BaseRadioGroup>,
+    'value' | 'defaultValue' | 'onValueChange' | 'onChange'
+  > {
   /** Selected color value or hue name (controlled) */
   value?: string
   /** Default selected value (uncontrolled) */
@@ -22,12 +27,10 @@ export interface ColorSwatchGroupProps
 
 interface ColorSwatchContextValue {
   value?: string
-  select: (next: string) => void
   size: ColorSwatchSize
 }
 
 const ColorSwatchContext = React.createContext<ColorSwatchContextValue>({
-  select: () => {},
   size: 'md',
 })
 
@@ -54,13 +57,16 @@ export function ColorSwatchGroup({
     [controlledValue, onValueChange],
   )
 
-  const ctx = React.useMemo(() => ({ value, select, size }), [value, select, size])
+  const ctx = React.useMemo(() => ({ value, size }), [value, size])
 
   return (
     <ColorSwatchContext.Provider value={ctx}>
-      <div
+      <BaseRadioGroup
         data-slot="color-swatch-group"
-        role="radiogroup"
+        value={value ?? null}
+        onValueChange={(next) => {
+          if (next != null) select(next)
+        }}
         className={cn('inline-flex flex-wrap items-center gap-2', className)}
         {...props}
       >
@@ -73,12 +79,15 @@ export function ColorSwatchGroup({
               aria-label={HUE_PALETTES[hue].cn}
             />
           ))}
-      </div>
+      </BaseRadioGroup>
     </ColorSwatchContext.Provider>
   )
 }
 
-export interface ColorSwatchProps extends Omit<React.ComponentProps<'button'>, 'value'> {
+/** One swatch; use it inside ColorSwatchGroup, which handles selection and arrow keys. */
+export interface ColorSwatchProps
+  extends Omit<React.ComponentProps<typeof BaseRadio.Root>, 'value' | 'style'> {
+  style?: React.CSSProperties
   /** Option value (e.g. a Hue name or CSS color) */
   value: string
   /** Swatch background; defaults to the Glaze 500 accent for value */
@@ -96,7 +105,6 @@ export function ColorSwatch({
   color,
   className,
   style,
-  onClick,
   ...props
 }: ColorSwatchProps) {
   const ctx = React.useContext(ColorSwatchContext)
@@ -105,16 +113,11 @@ export function ColorSwatch({
     color ?? (value in HUE_PALETTES ? HUE_PALETTES[value as Hue][500] : value)
 
   return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={checked}
+    <BaseRadio.Root
       data-slot="color-swatch"
-      data-checked={checked ? '' : undefined}
-      onClick={(e) => {
-        ctx.select(value)
-        onClick?.(e)
-      }}
+      value={value}
+      nativeButton
+      render={<button type="button" />}
       className={cn(
         'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-on-accent outline-none',
         PRESS_CLASS,
@@ -127,6 +130,6 @@ export function ColorSwatch({
       {...props}
     >
       {checked && <Check size={ctx.size === 'sm' ? 12 : 15} weight="bold" />}
-    </button>
+    </BaseRadio.Root>
   )
 }

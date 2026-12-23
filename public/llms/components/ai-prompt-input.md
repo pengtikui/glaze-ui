@@ -269,7 +269,7 @@ export function AiPromptInputAttachment({
           type="button"
           aria-label={`移除附件 ${name}`}
           onClick={onRemove}
-          className="ml-0.5 inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10"
+          className="glaze-hit-area [--glaze-hit-size:32px] ml-0.5 inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10"
         >
           <X size={14} weight="bold" />
         </button>

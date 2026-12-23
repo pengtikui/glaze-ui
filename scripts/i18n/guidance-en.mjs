@@ -432,8 +432,9 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        'Tab / Shift + Tab': 'Move focus between swatches',
-        'Space / Enter': 'Select the focused color',
+        Tab: 'Move focus to the selected color',
+        '← / → / ↑ / ↓': 'Select the previous or next color',
+        Space: 'Select the focused color',
       },
     },
   },

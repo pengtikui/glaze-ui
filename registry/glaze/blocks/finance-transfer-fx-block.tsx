@@ -1,4 +1,6 @@
 import * as React from 'react'
+import { Radio as BaseRadio } from '@base-ui/react/radio'
+import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import {
   ArrowRight,
   CheckCircle,
@@ -472,16 +474,22 @@ export function FinanceTransferFxBlock({
                   </span>
                 </div>
 
-                <div className="flex flex-col gap-2" role="radiogroup" aria-label="选择收款人">
+                <BaseRadioGroup
+                  aria-label="选择收款人"
+                  value={activeBeneficiary?.id ?? null}
+                  onValueChange={(next) => {
+                    if (next != null) setBeneficiaryId(next)
+                  }}
+                  className="flex flex-col gap-2"
+                >
                   {beneficiaries.map((ben) => {
                     const selected = activeBeneficiary?.id === ben.id
                     return (
-                      <button
+                      <BaseRadio.Root
                         key={ben.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={selected}
-                        onClick={() => setBeneficiaryId(ben.id)}
+                        value={ben.id}
+                        nativeButton
+                        render={<button type="button" />}
                         className={cn(
                           'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner border-0 px-3.5 py-2.5 text-left transition-colors duration-150 outline-none',
                           'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
@@ -506,10 +514,10 @@ export function FinanceTransferFxBlock({
                         <HueTag hue={ben.hue} size="xs" className="font-glaze-mono">
                           {ben.currency}
                         </HueTag>
-                      </button>
+                      </BaseRadio.Root>
                     )
                   })}
-                </div>
+                </BaseRadioGroup>
 
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[12px] font-semibold text-glaze-n600" htmlFor="transfer-note">

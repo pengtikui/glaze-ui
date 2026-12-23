@@ -195,7 +195,7 @@ export function SliderControl({
   return (
     <BaseSlider.Control
       data-slot="slider-control"
-      className={cn('relative flex h-6 w-full touch-none items-center select-none', className)}
+      className={cn('glaze-hit-area relative flex h-6 w-full touch-none items-center select-none', className)}
       {...props}
     >
       {children ?? (

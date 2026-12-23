@@ -233,7 +233,7 @@ export function InlineEditControls({ className, ...props }: React.ComponentProps
         onMouseDown={(e) => e.preventDefault()}
         onClick={commit}
         className={cn(
-          'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-inverse text-glaze-on-inverse outline-none hover:bg-glaze-inverse-hover',
+          'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-inverse text-glaze-on-inverse outline-none hover:bg-glaze-inverse-hover',
           PRESS_CLASS,
         )}
       >
@@ -245,7 +245,7 @@ export function InlineEditControls({ className, ...props }: React.ComponentProps
         onMouseDown={(e) => e.preventDefault()}
         onClick={cancel}
         className={cn(
-          'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 outline-none hover:bg-glaze-n100',
+          'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 outline-none hover:bg-glaze-n100',
           PRESS_CLASS,
         )}
       >

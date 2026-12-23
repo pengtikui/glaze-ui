@@ -159,7 +159,8 @@ Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'>`
 | `surface?` | `InputSurface` | `'soft'` | Background: soft on white cards, white on the page background |
 | `placeholder?` | `string` | `'输入后按回车添加…'` | Input placeholder |
 | `delimiters?` | `RegExp` | `/[,，;\n]+/` | Separators that split input on paste or typing; defaults to comma, semicolon and newline |
-| `validate?` | `(tag: string) => boolean` | — | Custom validator; items returning false are ignored |
+| `validate?` | `(tag: string) => boolean` | — | Custom validator; items returning false stay in the input, marked invalid |
+| `onReject?` | `(rejections: TagRejection[]) => void` | — | Called with the items that were not added, and why |
 | `maxTags?` | `number` | — | Max number of chips |
 | `allowDuplicates?` | `boolean` | `false` | Allows duplicate values |
 | `disabled?` | `boolean` | `false` | — |
@@ -168,6 +169,15 @@ Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'>`
 
 Inherits standard Base UI / HTML element props.
 
+### Supporting Types
+
+#### `TagRejection`
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `value` | `string` | Yes |
+| `reason` | `TagRejectReason` | Yes |
+
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
@@ -175,6 +185,7 @@ Inherits standard Base UI / HTML element props.
 | `data-popup-open` | Present when the options popup is open |
 | `data-highlighted` | Present on the highlighted option |
 | `data-selected` | Present on a selected option |
+| `data-invalid` | Present when ComboboxTagInput holds text that failed validation |
 
 ### CSS Variables
 
@@ -257,7 +268,7 @@ export function ComboboxInput({
 }
 
 const ICON_BUTTON =
-  'inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-50'
+  'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-50'
 
 export function ComboboxTrigger({
   className,
@@ -479,7 +490,7 @@ export function ComboboxChip({
         <BaseCombobox.ChipRemove
           data-slot="combobox-chip-remove"
           aria-label="移除"
-          className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-accent-300/60"
+          className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-accent-300/60"
         >
           <X size={14} weight="bold" />
         </BaseCombobox.ChipRemove>
@@ -504,6 +515,13 @@ export function ComboboxChipsInput({
   )
 }
 
+export type TagRejectReason = 'invalid' | 'duplicate' | 'max-tags'
+
+export interface TagRejection {
+  value: string
+  reason: TagRejectReason
+}
+
 export interface ComboboxTagInputProps
   extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
   /** Entered chips (controlled) */
@@ -518,8 +536,10 @@ export interface ComboboxTagInputProps
   placeholder?: string
   /** Separators that split input on paste or typing; defaults to comma, semicolon and newline */
   delimiters?: RegExp
-  /** Custom validator; items returning false are ignored */
+  /** Custom validator; items returning false stay in the input, marked invalid */
   validate?: (tag: string) => boolean
+  /** Called with the items that were not added, and why */
+  onReject?: (rejections: TagRejection[]) => void
   /** Max number of chips */
   maxTags?: number
   /** Allows duplicate values */
@@ -527,7 +547,7 @@ export interface ComboboxTagInputProps
   disabled?: boolean
 }
 
-/** Free-form tag / email chip input with the ComboboxChips look; Enter creates a chip, pasted lists are split, Backspace twice removes one. */
+/** Free-form tag / email chip input with the ComboboxChips look; Enter creates a chip, pasted lists are split, Backspace twice removes one. Text that can't be added stays in the input. */
 export function ComboboxTagInput({
   value: controlledValue,
   defaultValue = [],
@@ -536,6 +556,7 @@ export function ComboboxTagInput({
   placeholder = '输入后按回车添加…',
   delimiters = /[,，;\n]+/,
   validate,
+  onReject,
   maxTags,
   allowDuplicates = false,
   disabled = false,
@@ -544,6 +565,7 @@ export function ComboboxTagInput({
 }: ComboboxTagInputProps) {
   const [uncontrolled, setUncontrolled] = React.useState<string[]>(defaultValue)
   const [draft, setDraft] = React.useState('')
+  const [invalid, setInvalid] = React.useState(false)
   const [pendingDelete, setPendingDelete] = React.useState(false)
   const inputRef = React.useRef<HTMLInputElement>(null)
 
@@ -566,19 +588,30 @@ export function ComboboxTagInput({
       if (parts.length === 0) return
 
       const next = [...tags]
+      const rejections: TagRejection[] = []
       for (const item of parts) {
-        if (maxTags !== undefined && next.length >= maxTags) break
-        if (!allowDuplicates && next.includes(item)) continue
-        if (validate && !validate(item)) continue
-        next.push(item)
+        if (!allowDuplicates && next.includes(item)) {
+          rejections.push({ value: item, reason: 'duplicate' })
+        } else if (validate && !validate(item)) {
+          rejections.push({ value: item, reason: 'invalid' })
+        } else if (maxTags !== undefined && next.length >= maxTags) {
+          rejections.push({ value: item, reason: 'max-tags' })
+        } else {
+          next.push(item)
+        }
       }
       if (next.length !== tags.length) {
         commitTags(next)
       }
-      setDraft('')
+      // Keep what failed validation so it can be corrected instead of retyped.
+      const failed = rejections.filter((r) => r.reason === 'invalid').map((r) => r.value)
+      const separator = [',', ';', ' '].find((s) => delimiters.test(s)) ?? ','
+      setDraft(failed.join(separator === ' ' ? ' ' : `${separator} `))
+      setInvalid(failed.length > 0)
       setPendingDelete(false)
+      if (rejections.length > 0) onReject?.(rejections)
     },
-    [delimiters, tags, maxTags, allowDuplicates, validate, commitTags],
+    [delimiters, tags, maxTags, allowDuplicates, validate, onReject, commitTags],
   )
 
   const removeAt = (index: number) => {
@@ -591,10 +624,13 @@ export function ComboboxTagInput({
     <div
       data-slot="combobox-tag-input"
       data-disabled={disabled ? '' : undefined}
+      data-invalid={invalid ? '' : undefined}
       onClick={() => inputRef.current?.focus()}
       className={cn(
         'flex min-h-10 w-full cursor-text flex-wrap items-center gap-1.5 rounded-[20px] border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
+        invalid &&
+          'ring-2 ring-glaze-coral-500 ring-inset focus-within:ring-glaze-coral-500',
         disabled && 'pointer-events-none opacity-50',
         className,
       )}
@@ -623,7 +659,7 @@ export function ComboboxTagInput({
                 e.stopPropagation()
                 removeAt(index)
               }}
-              className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10"
+              className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10"
             >
               <X size={13} weight="bold" />
             </button>
@@ -634,12 +670,16 @@ export function ComboboxTagInput({
         ref={inputRef}
         type="text"
         value={draft}
+        aria-invalid={invalid || undefined}
         disabled={disabled || (maxTags !== undefined && tags.length >= maxTags)}
         placeholder={tags.length === 0 ? placeholder : undefined}
         onChange={(e) => {
           const val = e.target.value
+          // Split only when a separator is typed: text kept after a failed paste may already contain some.
+          const typed = (e.nativeEvent as InputEvent).data
           setPendingDelete(false)
-          if (delimiters.test(val)) {
+          setInvalid(false)
+          if (typed && delimiters.test(typed)) {
             addRaw(val)
           } else {
             setDraft(val)
@@ -666,7 +706,12 @@ export function ComboboxTagInput({
           const pasted = e.clipboardData.getData('text')
           if (delimiters.test(pasted)) {
             e.preventDefault()
-            addRaw(pasted)
+            const { selectionStart, selectionEnd } = e.currentTarget
+            addRaw(
+              draft.slice(0, selectionStart ?? draft.length) +
+                pasted +
+                draft.slice(selectionEnd ?? draft.length),
+            )
           }
         }}
         onBlur={() => {

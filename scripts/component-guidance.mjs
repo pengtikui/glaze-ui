@@ -428,8 +428,9 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [
-        { key: 'Tab / Shift + Tab', desc: '在色块间移动焦点' },
-        { key: 'Space / Enter', desc: '选中聚焦的颜色' },
+        { key: 'Tab', desc: '移到当前选中的颜色' },
+        { key: '← / → / ↑ / ↓', desc: '选中上一个或下一个颜色' },
+        { key: 'Space', desc: '选中聚焦的颜色' },
       ],
     },
   },

@@ -16,6 +16,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
 import {
   PasswordField,
+  PasswordFieldCapsLock,
   PasswordFieldGroup,
   PasswordFieldInput,
   PasswordFieldToggle,
@@ -223,6 +224,7 @@ export function AuthLoginBlock({
                       </FormControl>
                       <PasswordFieldToggle />
                     </PasswordFieldGroup>
+                    <PasswordFieldCapsLock />
                   </PasswordField>
                   <FormMessage />
                 </FormItem>

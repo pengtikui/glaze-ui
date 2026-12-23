@@ -601,6 +601,26 @@ body {
   min-height: 100vh;
 }
 
+/* Touch target: on touch screens, grows the tappable area of a small control to 44px
+   without changing its size. Set `[--glaze-hit-size:32px]` where neighbors sit close.
+   Uses ::before so the control's own positioned children (thumbs, icons) stay on top. */
+@layer components {
+  @media (pointer: coarse) {
+    .glaze-hit-area {
+      position: relative;
+    }
+    .glaze-hit-area::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, var(--glaze-hit-size, 44px));
+      height: max(100%, var(--glaze-hit-size, 44px));
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
 /* Glaze Grid System — Artboard 02 Spec */
 @layer components {
   .glaze-grid {

@@ -389,7 +389,7 @@ export function AiMessageQuickToolbar({
           value={textToCopy}
           variant="ghost"
           size="sm"
-          className="h-7 gap-1 px-2 text-xs font-medium text-glaze-n600 data-copied:bg-glaze-accent-100 data-copied:text-glaze-accent-900"
+          className="h-7 gap-1 px-2 [--glaze-hit-size:32px] text-xs font-medium text-glaze-n600 data-copied:bg-glaze-accent-100 data-copied:text-glaze-accent-900"
         />
       )}
       {onRegenerate && (
@@ -446,7 +446,7 @@ export function AiMessageBranch({
         disabled={current <= 1}
         onClick={() => onChange(Math.max(1, current - 1))}
         aria-label="上一版本"
-        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-raised disabled:pointer-events-none disabled:opacity-40"
+        className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-raised disabled:pointer-events-none disabled:opacity-40"
       >
         <CaretLeft size={14} weight="bold" />
       </button>
@@ -458,7 +458,7 @@ export function AiMessageBranch({
         disabled={current >= total}
         onClick={() => onChange(Math.min(total, current + 1))}
         aria-label="下一版本"
-        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-raised disabled:pointer-events-none disabled:opacity-40"
+        className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-raised disabled:pointer-events-none disabled:opacity-40"
       >
         <CaretRight size={14} weight="bold" />
       </button>
@@ -502,7 +502,7 @@ export function AiQueuedMessage({
           type="button"
           aria-label="移除排队消息"
           onClick={onRemove}
-          className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-accent-700 hover:bg-glaze-accent-100"
+          className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-accent-700 hover:bg-glaze-accent-100"
         >
           <X size={12} weight="bold" />
         </button>

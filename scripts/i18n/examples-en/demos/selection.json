@@ -9,7 +9,6 @@
   "传 multiple，输入框换成 ComboboxChips；useComboboxAnchor 让下拉面板对齐整个标签框。": "Pass multiple and swap the input for ComboboxChips; useComboboxAnchor aligns the popup with the full chips container.",
   "无结果提示": "Empty state",
   "自由标签输入": "Free-form tag input",
-  "ComboboxTagInput 无需预设选项，回车或粘贴逗号自动拆成标签，可配 validate 校验。": "ComboboxTagInput needs no preset options, splitting on Enter or pasted commas with optional validate checks.",
   "分组选项": "Grouped items",
   "使用 ComboboxGroup、ComboboxLabel、ComboboxSeparator 和 ComboboxCollection 渲染分组列表。": "Render grouped options with ComboboxGroup, ComboboxLabel, ComboboxSeparator, and ComboboxCollection.",
   "尺寸、图标开关与上限控制": "Sizes, icon toggles, and tag limits",
@@ -355,5 +354,8 @@
   "搜索文件夹": "Search folders",
   "没有这个文件夹": "No matching folder",
   "已移至「${folder}」": "Moved to ${folder}",
-  "'产品文档', '合同', '财务报表', '招聘', '市场素材', '设计稿', '客户资料', '归档'": "'Product docs', 'Contracts', 'Finance reports', 'Hiring', 'Marketing assets', 'Design files', 'Customer files', 'Archive'"
+  "'产品文档', '合同', '财务报表', '招聘', '市场素材', '设计稿', '客户资料', '归档'": "'Product docs', 'Contracts', 'Finance reports', 'Hiring', 'Marketing assets', 'Design files', 'Customer files', 'Archive'",
+  "ComboboxTagInput 不需要预设选项；没通过 validate 的内容留在输入框里，用 onReject 显示原因。": "ComboboxTagInput needs no preset options. Text that fails validate stays in the input; use onReject to show why.",
+  "${invalid.length} 个邮箱格式不正确": "Invalid email addresses: ${invalid.length}",
+  "\\${invalid.length} 个邮箱格式不正确": "Invalid email addresses: \\${invalid.length}"
 }

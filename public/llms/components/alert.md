@@ -277,7 +277,7 @@ export function AlertClose({
       data-slot="alert-close"
       aria-label="关闭提示"
       className={cn(
-        'ml-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full opacity-70 outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        'glaze-hit-area ml-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full opacity-70 outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}

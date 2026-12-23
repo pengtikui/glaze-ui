@@ -1,11 +1,13 @@
 import * as React from 'react'
+import { Radio as BaseRadio } from '@base-ui/react/radio'
+import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { Monitor, Moon, Sun } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
 import { useTheme, type ThemePreference } from '@/lib/theme'
 
 export interface ThemeToggleProps
-  extends Omit<React.HTMLAttributes<HTMLElement>, 'onChange'> {
+  extends Omit<React.HTMLAttributes<HTMLElement>, 'onChange' | 'defaultValue'> {
   /** icon is a single button switching between light and dark; segmented picks light, dark or system */
   variant?: 'icon' | 'segmented'
   size?: 'sm' | 'md'
@@ -46,10 +48,13 @@ export function ThemeToggle({
 
   if (variant === 'segmented') {
     return (
-      <div
+      <BaseRadioGroup
         data-slot="theme-toggle"
-        role="radiogroup"
         aria-label="主题"
+        value={mounted ? theme : null}
+        onValueChange={(next) => {
+          if (next) change(next)
+        }}
         className={cn(
           'inline-flex shrink-0 items-center gap-0.5 rounded-full bg-glaze-n50 p-1',
           className,
@@ -59,14 +64,13 @@ export function ThemeToggle({
         {OPTIONS.map(({ value, label, Icon }) => {
           const active = mounted && theme === value
           return (
-            <button
+            <BaseRadio.Root
               key={value}
-              type="button"
-              role="radio"
-              aria-checked={active}
+              value={value}
+              nativeButton
+              render={<button type="button" />}
               aria-label={label}
               title={label}
-              onClick={() => change(value)}
               className={cn(
                 'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full font-medium whitespace-nowrap outline-none select-none',
                 'transition-[background-color,color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
@@ -86,10 +90,10 @@ export function ThemeToggle({
             >
               <Icon size={size === 'sm' ? 14 : 16} weight={active ? 'fill' : 'bold'} />
               {showLabels && <span>{label}</span>}
-            </button>
+            </BaseRadio.Root>
           )
         })}
-      </div>
+      </BaseRadioGroup>
     )
   }
 
@@ -108,7 +112,7 @@ export function ThemeToggle({
       title={label}
       onClick={() => change(nextTheme)}
       className={cn(
-        'relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n900 outline-none select-none hover:bg-glaze-n100',
+        'glaze-hit-area relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n900 outline-none select-none hover:bg-glaze-n100',
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
         PRESS_CLASS,
         size === 'sm' ? 'h-8 w-8' : 'h-10 w-10',

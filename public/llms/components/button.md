@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/button
 - **Import Path**: `@/components/ui/button`
 - **Exports**: `Button`, `ButtonGroup`
 - **Base UI Primitive**: `@base-ui/react/button` ([Base UI Docs](https://base-ui.com/react/components/button))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
+- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
 ## When to Use & Alternatives
@@ -46,6 +46,7 @@ Extends: `Omit<React.ComponentProps<typeof BaseButton>, 'className'>`
 | `size?` | `ButtonSize` | `'md'` | — |
 | `hue?` | `Hue` | `'accent'` | Color of the `soft` variant |
 | `pressScale?` | `boolean` | `true` | Scales to 0.97 when pressed; turned off automatically when used as a popup trigger |
+| `loading?` | `boolean` | `false` | Shows a spinner in place of the content; keeps the width and focus, and ignores presses |
 | `className?` | `string` | — | — |
 
 ### ButtonGroup
@@ -63,6 +64,7 @@ Extends: `React.ComponentProps<'div'>`
 | `data-variant` | Current button variant |
 | `data-size` | Current button size (sm | md | lg | icon) |
 | `data-disabled` | Present when the button is disabled |
+| `data-loading` | Present while the button is loading |
 | `data-popup-open` | Present when the button triggers an open popup |
 
 ### CSS Variables
@@ -74,6 +76,7 @@ Extends: `React.ComponentProps<'div'>`
 ```tsx
 import * as React from 'react'
 import { Button as BaseButton } from '@base-ui/react/button'
+import { CircleNotch } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import type { Hue } from '@/lib/tokens'
 import { PRESS_CLASS, useIsPopupTrigger } from '@/lib/motion'
@@ -96,6 +99,8 @@ export interface ButtonProps
   hue?: Hue
   /** Scales to 0.97 when pressed; turned off automatically when used as a popup trigger */
   pressScale?: boolean
+  /** Shows a spinner in place of the content; keeps the width and focus, and ignores presses */
+  loading?: boolean
   className?: string
 }
 
@@ -105,6 +110,8 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
   lg: 'h-11 px-5 text-base',
   icon: 'h-10 w-10 p-0',
 }
+
+const SPINNER_SIZE: Record<ButtonSize, number> = { sm: 14, md: 16, lg: 18, icon: 16 }
 
 const SOFT_CLASSES: Record<Hue, string> = {
   sky: 'bg-glaze-sky-100 text-glaze-sky-700',
@@ -139,6 +146,12 @@ const GROUP_ICON_CLASSES: Record<ButtonGroupOrientation, string> = {
   vertical: 'h-10 min-w-10 p-0',
 }
 
+/** Grouped buttons touch each other, so the touch target only grows across the group, never into a neighbor */
+const GROUP_HIT_CLASSES: Record<ButtonGroupOrientation, string> = {
+  horizontal: 'pointer-coarse:before:w-full',
+  vertical: 'pointer-coarse:before:h-full',
+}
+
 const ButtonGroupContext = React.createContext<ButtonGroupOrientation | null>(null)
 
 export function Button({
@@ -146,37 +159,67 @@ export function Button({
   size = 'md',
   hue = 'accent',
   pressScale = true,
+  loading = false,
   className,
   disabled,
+  focusableWhenDisabled,
+  children,
   ...props
 }: ButtonProps) {
   const isPopupTrigger = useIsPopupTrigger()
   const groupOrientation = React.useContext(ButtonGroupContext)
-  const enablePressScale = !disabled && pressScale && !isPopupTrigger
+  const enablePressScale = !disabled && !loading && pressScale && !isPopupTrigger
 
   return (
     <BaseButton
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      disabled={disabled}
+      data-loading={loading ? '' : undefined}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
+      // Stay focusable while loading, so keyboard focus isn't lost when the work ends
+      focusableWhenDisabled={loading || focusableWhenDisabled}
       className={cn(
-        'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none outline-none',
+        'glaze-hit-area inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none outline-none',
         enablePressScale
           ? PRESS_CLASS
           : 'transition-[background-color,color,filter,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
-        'data-disabled:pointer-events-none data-disabled:opacity-45',
+        'data-disabled:pointer-events-none',
+        loading ? 'relative' : 'data-disabled:opacity-45',
         size === 'icon' && groupOrientation
           ? GROUP_ICON_CLASSES[groupOrientation]
           : SIZE_CLASSES[size],
+        groupOrientation && GROUP_HIT_CLASSES[groupOrientation],
         variant === 'soft'
           ? cn(SOFT_CLASSES[hue], 'hover:brightness-[0.96] data-popup-open:brightness-[0.96]')
           : VARIANT_CLASSES[variant],
         className,
       )}
       {...props}
-    />
+    >
+      {loading ? (
+        <>
+          {/* Transparent, not removed: the label still sets the width and the accessible name */}
+          <span
+            data-slot="button-content"
+            className="inline-flex [flex-direction:inherit] items-center justify-center gap-[inherit] opacity-0"
+          >
+            {children}
+          </span>
+          <span
+            data-slot="button-spinner"
+            aria-hidden="true"
+            className="absolute inset-0 flex items-center justify-center"
+          >
+            <CircleNotch size={SPINNER_SIZE[size]} weight="bold" className="animate-spin" />
+          </span>
+        </>
+      ) : (
+        children
+      )}
+    </BaseButton>
   )
 }
 

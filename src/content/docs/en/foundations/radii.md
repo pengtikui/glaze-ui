@@ -35,7 +35,7 @@ In browsers supporting CSS `corner-shape` (Chromium 139+), `rounded-tile`, `roun
 ## Control Shapes & Heights
 
 - **All single-line controls are pills (`rounded-full`)**: `Button`, `Toggle`, `Input`, `Select`, `Combobox`, `Autocomplete`, `DatePicker`, `NumberField`, plus the rails and items of `Tabs`, `SegmentedControl`, `ToggleGroup`, `Toolbar`, and `Menubar`.
-- **Heights**: Standard single-line controls are `40px` (`h-10`); compact controls are `32px` (`h-8`).
+- **Heights**: Standard single-line controls are `40px` (`h-10`); compact controls are `32px` (`h-8`). On touch screens, `glaze-hit-area` grows the tappable area of smaller controls to `44px` without changing their size; add `[--glaze-hit-size:32px]` where neighbors sit close.
 - **Borderless inputs**: Inputs use `PILL_CONTROL` with `CONTROL_SOFT` (`bg-glaze-n25` on white cards) or `CONTROL_WHITE` (`bg-glaze-n0` on tinted/canvas backgrounds). They have no border by default and show a 2px accent focus ring (`ring-glaze-accent-500`) on focus.
 - **Multiline inputs**: `Textarea` and similar boxes use `BOX_CONTROL` (`rounded-inner`) instead of `rounded-full`.
 

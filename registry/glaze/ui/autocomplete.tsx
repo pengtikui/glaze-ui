@@ -76,7 +76,7 @@ export function AutocompleteClear({
       data-slot="autocomplete-clear"
       aria-label="清空"
       className={cn(
-        'inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-50',
+        'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-50',
         className,
       )}
       {...props}

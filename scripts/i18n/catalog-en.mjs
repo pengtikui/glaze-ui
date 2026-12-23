@@ -111,6 +111,7 @@ export const COMPONENTS_EN = {
       'data-variant': 'Current button variant',
       'data-size': 'Current button size (sm | md | lg | icon)',
       'data-disabled': 'Present when the button is disabled',
+      'data-loading': 'Present while the button is loading',
       'data-popup-open': 'Present when the button triggers an open popup',
     },
   },
@@ -321,6 +322,7 @@ export const COMPONENTS_EN = {
       'data-popup-open': 'Present when the options popup is open',
       'data-highlighted': 'Present on the highlighted option',
       'data-selected': 'Present on a selected option',
+      'data-invalid': 'Present when ComboboxTagInput holds text that failed validation',
     },
   },
   autocomplete: {

@@ -23,6 +23,7 @@ import { HueTag } from '@/components/ui/hue-tag'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import {
   PasswordField,
+  PasswordFieldCapsLock,
   PasswordFieldGroup,
   PasswordFieldInput,
   PasswordFieldToggle,
@@ -418,6 +419,7 @@ export function AuthOnboardingWizardBlock({
                     />
                     <PasswordFieldToggle />
                   </PasswordFieldGroup>
+                  <PasswordFieldCapsLock />
                 </PasswordField>
               </div>
 

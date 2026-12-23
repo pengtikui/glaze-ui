@@ -1024,12 +1024,13 @@ Pill-shaped button in 7 variants with ButtonGroup composition.
 - `size: ButtonSize` = `'md'`
 - `hue: Hue` = `'accent'` — Color of the `soft` variant
 - `pressScale: boolean` = `true` — Scales to 0.97 when pressed; turned off automatically when used as a popup trigger
+- `loading: boolean` = `false` — Shows a spinner in place of the content; keeps the width and focus, and ignores presses
 - `className: string`
 
 **ButtonGroup Props:**
 - `orientation: ButtonGroupOrientation` = `'horizontal'` — Orientation: horizontal joins buttons side by side (e.g. split dropdown buttons), vertical stacks them
 
-**Data Attributes:** `data-variant` (Current button variant), `data-size` (Current button size (sm | md | lg | icon)), `data-disabled` (Present when the button is disabled), `data-popup-open` (Present when the button triggers an open popup)
+**Data Attributes:** `data-variant` (Current button variant), `data-size` (Current button size (sm | md | lg | icon)), `data-disabled` (Present when the button is disabled), `data-loading` (Present while the button is loading), `data-popup-open` (Present when the button triggers an open popup)
 
 ## Input — `@glaze/input`
 
@@ -1100,7 +1101,7 @@ Segmented verification code input with paste support.
 
 Password input with a show / hide button.
 - Install: `npx shadcn@latest add @glaze/password-field`
-- Import: `import { PasswordField, PasswordFieldGroup, PasswordFieldInput, PasswordFieldToggle, PasswordFieldToggleIndicator } from '@/components/ui/password-field'`
+- Import: `import { PasswordField, PasswordFieldGroup, PasswordFieldInput, PasswordFieldCapsLock, PasswordFieldToggle, PasswordFieldToggleIndicator } from '@/components/ui/password-field'`
 - Base UI: `@base-ui/react/password-field` (https://base-ui.com/react/components/password-field)
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: Sign-in, sign-up, and change-password fields, or API tokens that should be masked; Set autoComplete="new-password" for sign-up and password changes, and autoComplete="off" for tokens
@@ -1306,7 +1307,7 @@ Form wrapper built on TanStack Form with validation and error feedback.
 
 **FormSubmit Props:**
 - `form: AnyFormApi` — Optional TanStack Form instance (defaults to nearest `<Form form={form}>`)
-- `pendingText: React.ReactNode` — Label rendered while `form.state.isSubmitting` is true
+- `pendingText: React.ReactNode` — Text shown while submitting; omit it to show a spinner that keeps the button width
 - `disableWhenInvalid: boolean` = `false` — Also disable the submit button whenever `form.state.canSubmit` is false
 
 **FormReset Props:**
@@ -1527,7 +1528,7 @@ Compact circular color picker preconfigured with 9 pastel hues.
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Pick a theme or tag color from a preset palette (default 9 Glaze hues or custom colors)
 - Alternatives: RadioGroup (When options are text descriptions rather than visual color swatches)
-- Keys: `Tab / Shift + Tab` Move focus between swatches · `Space / Enter` Select the focused color
+- Keys: `Tab` Move focus to the selected color · `← / → / ↑ / ↓` Select the previous or next color · `Space` Select the focused color
 
 **ColorSwatchGroup Props:**
 - `value: string` — Selected color value or hue name (controlled)
@@ -1537,6 +1538,7 @@ Compact circular color picker preconfigured with 9 pastel hues.
 - `hues: readonly Hue[]` = `DEFAULT_HUES` — Renders the 9 Glaze preset pastel hues when children is omitted
 
 **ColorSwatch Props:**
+- `style: React.CSSProperties`
 - `value: string` (required) — Option value (e.g. a Hue name or CSS color)
 - `color: string` — Swatch background; defaults to the Glaze 500 accent for value
 
@@ -1616,12 +1618,13 @@ Searchable dropdown select supporting single and multiple values.
 - `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
 - `placeholder: string` = `'输入后按回车添加…'` — Input placeholder
 - `delimiters: RegExp` = `/[,，;\n]+/` — Separators that split input on paste or typing; defaults to comma, semicolon and newline
-- `validate: (tag: string) => boolean` — Custom validator; items returning false are ignored
+- `validate: (tag: string) => boolean` — Custom validator; items returning false stay in the input, marked invalid
+- `onReject: (rejections: TagRejection[]) => void` — Called with the items that were not added, and why
 - `maxTags: number` — Max number of chips
 - `allowDuplicates: boolean` = `false` — Allows duplicate values
 - `disabled: boolean` = `false`
 
-**Data Attributes:** `data-popup-open` (Present when the options popup is open), `data-highlighted` (Present on the highlighted option), `data-selected` (Present on a selected option)
+**Data Attributes:** `data-popup-open` (Present when the options popup is open), `data-highlighted` (Present on the highlighted option), `data-selected` (Present on a selected option), `data-invalid` (Present when ComboboxTagInput holds text that failed validation)
 
 ## Autocomplete — `@glaze/autocomplete`
 

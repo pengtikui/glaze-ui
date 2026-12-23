@@ -149,7 +149,7 @@ Extends: `Omit<ButtonProps, 'form'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `form?` | `AnyFormApi` | — | Optional TanStack Form instance (defaults to nearest `<Form form={form}>`) |
-| `pendingText?` | `React.ReactNode` | — | Label rendered while `form.state.isSubmitting` is true |
+| `pendingText?` | `React.ReactNode` | — | Text shown while submitting; omit it to show a spinner that keeps the button width |
 | `disableWhenInvalid?` | `boolean` | `false` | Also disable the submit button whenever `form.state.canSubmit` is false |
 
 ### FormReset
@@ -737,7 +737,7 @@ export function FormSubscribe<TSelected = unknown>({
 export interface FormSubmitProps extends Omit<ButtonProps, 'form'> {
   /** Optional TanStack Form instance (defaults to nearest `<Form form={form}>`) */
   form?: AnyFormApi
-  /** Label rendered while `form.state.isSubmitting` is true */
+  /** Text shown while submitting; omit it to show a spinner that keeps the button width */
   pendingText?: React.ReactNode
   /** Also disable the submit button whenever `form.state.canSubmit` is false */
   disableWhenInvalid?: boolean
@@ -748,6 +748,7 @@ function FormSubmitBound({
   pendingText,
   disableWhenInvalid = false,
   disabled,
+  loading = false,
   focusableWhenDisabled = true,
   children,
   ...props
@@ -755,20 +756,22 @@ function FormSubmitBound({
   const canSubmit = useStore(form.store, (state) => state.canSubmit)
   const isSubmitting = useStore(form.store, (state) => state.isSubmitting)
 
+  const showsPendingText = isSubmitting && pendingText != null
   const isDisabled = Boolean(
-    disabled || isSubmitting || (disableWhenInvalid && !canSubmit),
+    disabled || showsPendingText || (disableWhenInvalid && !canSubmit),
   )
 
   return (
     <Button
       data-slot="form-submit"
       type="submit"
+      loading={loading || (isSubmitting && !showsPendingText)}
       disabled={isDisabled}
       focusableWhenDisabled={focusableWhenDisabled}
       data-submitting={isSubmitting ? '' : undefined}
       {...props}
     >
-      {isSubmitting && pendingText != null ? pendingText : children}
+      {showsPendingText ? pendingText : children}
     </Button>
   )
 }

@@ -1,4 +1,6 @@
 import * as React from 'react'
+import { Radio as BaseRadio } from '@base-ui/react/radio'
+import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { CheckCircle } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -84,7 +86,14 @@ export function PollCard({
     >
       <div className="line-clamp-2 text-[15px] leading-5 font-semibold">{question}</div>
 
-      <div className="flex flex-col gap-1.5" role="radiogroup" aria-label={question}>
+      <BaseRadioGroup
+        aria-label={question}
+        value={selectedId ?? null}
+        onValueChange={(next) => {
+          if (next != null) handleVote(next)
+        }}
+        className="flex flex-col gap-1.5"
+      >
         {adjustedOptions.map((opt) => {
           const isSelected = selectedId === opt.id
           const pct = totalVotes > 0 ? Math.round((opt.count / totalVotes) * 100) : 0
@@ -94,12 +103,11 @@ export function PollCard({
             : alpha(opt.hue ? accentColor : theme.ink, theme.dark ? 16 : 11)
 
           return (
-            <button
+            <BaseRadio.Root
               key={opt.id}
-              type="button"
-              role="radio"
-              aria-checked={isSelected}
-              onClick={() => handleVote(opt.id)}
+              value={opt.id}
+              nativeButton
+              render={<button type="button" />}
               className="relative flex w-full cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-item border-0 px-3 py-2 text-left text-inherit transition-[box-shadow,filter] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:brightness-[0.98] focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 outline-none"
               style={{
                 backgroundColor: trackBg,
@@ -135,10 +143,10 @@ export function PollCard({
                   {pct}%
                 </span>
               )}
-            </button>
+            </BaseRadio.Root>
           )
         })}
-      </div>
+      </BaseRadioGroup>
 
       <div className="flex items-center justify-between gap-2 text-[12px]" style={{ color: theme.soft }}>
         <span className="truncate tabular-nums">

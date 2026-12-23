@@ -219,6 +219,7 @@ src/
 - 圆角分层：`rounded-tile`（24px）用于 Tile、Dialog、Drawer；`rounded-overlay`（16px）用于浮层与 Toast；`rounded-inner`（14px）用于内嵌块、Textarea、FieldSet、Accordion；`rounded-control`（10px）用于列表行和滑块轨道；`rounded-item` / `rounded-icon`（8px）用于菜单项、图标底色；`rounded-thumb`（6px）用于键帽。
 - **单行控件是胶囊形**：Button、Toggle、Input、Select、Combobox、DatePicker、NumberField（`PILL_CONTROL`）和 Tabs、SegmentedControl、ToggleGroup、Toolbar、Menubar 的轨道与里面的项都用 `rounded-full`；标签、Switch、头像、进度条同样是 `rounded-full`。
 - 单行控件高度 40px（`h-10`），小号 32px（`h-8`）；输入类控件用 `CONTROL_SOFT` / `CONTROL_WHITE`，默认无描边，聚焦时显示强调色焦点环。
+- 小于 44px 的可点控件加 `glaze-hit-area`，触屏上点击区扩到 44px、外观不变；标签删除按钮、复选框这类挨得近的加 `[--glaze-hit-size:32px]`，避免盖住旁边的控件。
 - **卡片按内容定高**：同一行里卡片高度差得多时，给矮的那张补内容或者换栅格，不要让 `justify-between` 把内容撑到上下两端、中间空一截。
 
 ### 动效

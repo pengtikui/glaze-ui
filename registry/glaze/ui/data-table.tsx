@@ -247,7 +247,7 @@ export function createDataTableExpandColumn<TData extends RowData>(): DataTableC
           aria-expanded={isOpen}
           onClick={() => row.toggleExpanded()}
           className={cn(
-            'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900',
+            'glaze-hit-area inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900',
             isOpen && 'bg-glaze-accent-50 text-glaze-accent-700',
           )}
         >
@@ -608,7 +608,7 @@ export function DataTableSearch<TData extends RowData>({
           type="button"
           onClick={() => table.setGlobalFilter('')}
           aria-label="清空搜索"
-          className="absolute top-1/2 right-2.5 inline-flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
+          className="glaze-hit-area absolute top-1/2 right-2.5 inline-flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
         >
           <X size={14} weight="bold" />
         </button>

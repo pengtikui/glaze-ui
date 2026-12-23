@@ -1081,6 +1081,25 @@ export function Example() {
 }`,
       },
       {
+        id: 'auto-grow',
+        title: '自动增高',
+        description: '高度随内容增加，到 320px 后滚动；用 max-h-* 改上限，rows 改起始高度。',
+        minHeight: 210,
+        render: () => (
+          <div className="w-full max-w-md">
+            <Textarea
+              className="max-h-40"
+              defaultValue={'周三例会\n1. 华东仓补货\n2. 退货流程\n3. 新人培训\n4. 十二月排班'}
+            />
+          </div>
+        ),
+        code: `import { Textarea } from '@/components/ui/textarea'
+
+export function Example() {
+  return <Textarea className="max-h-40" placeholder="输入会议记录" />
+}`,
+      },
+      {
         id: 'controlled-counter',
         title: '字数统计',
         render: () => <TextareaControlledDemo />,

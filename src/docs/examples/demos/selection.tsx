@@ -195,14 +195,23 @@ const CLI_COMMANDS = [
 
 function ComboboxTagInputDemo() {
   const [emails, setEmails] = React.useState(['lin@acme.dev', 'ops@acme.dev'])
+  const [error, setError] = React.useState('')
   return (
     <div className="flex w-full max-w-md flex-col gap-2">
       <ComboboxTagInput
         value={emails}
         onValueChange={setEmails}
         validate={(tag) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(tag)}
+        onInput={() => setError('')}
+        onReject={(rejections) => {
+          const invalid = rejections.filter((r) => r.reason === 'invalid')
+          setError(invalid.length > 0 ? `${invalid.length} 个邮箱格式不正确` : '')
+        }}
         placeholder="输入邮箱回车，或粘贴逗号分隔列表…"
       />
+      <p role="alert" className="m-0 text-sm text-glaze-coral-700 empty:hidden">
+        {error}
+      </p>
       <p className="m-0 text-xs text-glaze-n600">
         当前 {emails.length} 个收件人；空输入时连按两次 Backspace 可删掉最后一个。
       </p>
@@ -2215,7 +2224,7 @@ export function Example() {
       {
         id: 'tag-input',
         title: '自由标签输入',
-        description: 'ComboboxTagInput 无需预设选项，回车或粘贴逗号自动拆成标签，可配 validate 校验。',
+        description: 'ComboboxTagInput 不需要预设选项；没通过 validate 的内容留在输入框里，用 onReject 显示原因。',
         minHeight: 160,
         render: () => <ComboboxTagInputDemo />,
         code: `import * as React from 'react'
@@ -2223,13 +2232,24 @@ import { ComboboxTagInput } from '@/components/ui/combobox'
 
 export function Example() {
   const [emails, setEmails] = React.useState(['lin@acme.dev', 'ops@acme.dev'])
+  const [error, setError] = React.useState('')
   return (
-    <ComboboxTagInput
-      value={emails}
-      onValueChange={setEmails}
-      validate={(tag) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(tag)}
-      placeholder="输入邮箱回车，或粘贴逗号分隔列表…"
-    />
+    <div className="flex flex-col gap-2">
+      <ComboboxTagInput
+        value={emails}
+        onValueChange={setEmails}
+        validate={(tag) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(tag)}
+        onInput={() => setError('')}
+        onReject={(rejections) => {
+          const invalid = rejections.filter((r) => r.reason === 'invalid')
+          setError(invalid.length > 0 ? \`\${invalid.length} 个邮箱格式不正确\` : '')
+        }}
+        placeholder="输入邮箱回车，或粘贴逗号分隔列表…"
+      />
+      <p role="alert" className="m-0 text-sm text-glaze-coral-700 empty:hidden">
+        {error}
+      </p>
+    </div>
   )
 }`,
       },

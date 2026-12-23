@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { PasswordFieldPreview as BasePasswordField } from '@base-ui/react/password-field'
-import { Eye, EyeSlash } from '@phosphor-icons/react'
+import { ArrowFatLineUp, Eye, EyeSlash } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL } from '@/lib/motion'
 
@@ -12,12 +12,28 @@ export interface PasswordFieldGroupProps
   size?: 'sm' | 'md'
 }
 
+interface CapsLockContextValue {
+  capsLock: boolean
+  setCapsLock: (on: boolean) => void
+}
+
+const CapsLockContext = React.createContext<CapsLockContextValue>({
+  capsLock: false,
+  setCapsLock: () => {},
+})
+
 /**
  * Password input root; renders no DOM. Submitting the form hides the password again.
  * Built on a Base UI preview component, whose API may still change.
  */
 export function PasswordField(props: React.ComponentProps<typeof BasePasswordField.Root>) {
-  return <BasePasswordField.Root {...props} />
+  const [capsLock, setCapsLock] = React.useState(false)
+  const context = React.useMemo(() => ({ capsLock, setCapsLock }), [capsLock])
+  return (
+    <CapsLockContext.Provider value={context}>
+      <BasePasswordField.Root {...props} />
+    </CapsLockContext.Provider>
+  )
 }
 
 /** Input shell; put PasswordFieldInput and PasswordFieldToggle inside, plus an InputGroupAddon for a leading icon. */
@@ -48,17 +64,69 @@ export function PasswordFieldGroup({
 /** Password input. Set `autoComplete="new-password"` on sign-up and change-password forms. */
 export function PasswordFieldInput({
   className,
+  onKeyDown,
+  onKeyUp,
+  onMouseDown,
+  onBlur,
   ...props
 }: React.ComponentProps<typeof BasePasswordField.Input>) {
+  const { setCapsLock } = React.useContext(CapsLockContext)
+  // The browser only reports Caps Lock on key and mouse events, so read it from each of them.
   return (
     <BasePasswordField.Input
       data-slot="password-field-input"
+      onKeyDown={(event) => {
+        setCapsLock(event.getModifierState('CapsLock'))
+        onKeyDown?.(event)
+      }}
+      onKeyUp={(event) => {
+        setCapsLock(event.getModifierState('CapsLock'))
+        onKeyUp?.(event)
+      }}
+      onMouseDown={(event) => {
+        setCapsLock(event.getModifierState('CapsLock'))
+        onMouseDown?.(event)
+      }}
+      onBlur={(event) => {
+        setCapsLock(false)
+        onBlur?.(event)
+      }}
       className={cn(
         'h-full w-full min-w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed',
         className,
       )}
       {...props}
     />
+  )
+}
+
+/** Caps Lock hint; put it below PasswordFieldGroup. Shown only while the input is focused and Caps Lock is on. */
+export function PasswordFieldCapsLock({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'p'>) {
+  const { capsLock } = React.useContext(CapsLockContext)
+  return (
+    // The live region stays mounted (sr-only leaves no gap in the layout), so the hint is announced.
+    <p
+      data-slot="password-field-caps-lock"
+      role="status"
+      className={
+        capsLock
+          ? cn('m-0 flex items-center gap-1.5 text-sm text-glaze-n700', className)
+          : 'sr-only'
+      }
+      {...props}
+    >
+      {capsLock &&
+        (children ?? (
+          <>
+            <ArrowFatLineUp size={14} weight="bold" className="shrink-0" />
+            大写锁定已开启
+          </>
+        ))}
+    </p>
   )
 }
 
@@ -73,7 +141,7 @@ export function PasswordFieldToggle({
       data-slot="password-field-toggle"
       aria-label="显示密码"
       className={cn(
-        'grid h-6 w-6 shrink-0 cursor-pointer place-items-center rounded-full text-glaze-n500 outline-none *:[grid-area:1/1]',
+        'glaze-hit-area grid h-6 w-6 shrink-0 cursor-pointer place-items-center rounded-full text-glaze-n500 outline-none *:[grid-area:1/1]',
         'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         'data-disabled:pointer-events-none',
         className,

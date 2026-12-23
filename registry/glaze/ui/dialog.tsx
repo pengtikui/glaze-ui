@@ -65,7 +65,7 @@ export function DialogContent({
             <DialogClose
               aria-label="关闭"
               className={cn(
-                'absolute top-6 right-6 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
+                'glaze-hit-area absolute top-6 right-6 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                 PRESS_CLASS,
               )}
             >
