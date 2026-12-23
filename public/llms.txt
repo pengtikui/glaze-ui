@@ -1,6 +1,6 @@
 # Glaze Design System
 
-> React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 119 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
+> React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 122 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -16,7 +16,7 @@
 
 ## Core Documentation
 
-- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 119 UI Components in top-down lookup order.
+- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 122 UI Components in top-down lookup order.
 - [Structured Catalog Index (JSON)](/llms/catalog-index.json): Lightweight machine-readable index with layers, sizes, domains, keywords, and Bento palettes.
 - [Multi-Tone Bento Color Recipes](/llms/color-recipes.md): 3 Color Modes (`restrained` / `harmonious` / `expressive`), 6 curated `BENTO_PALETTES`, semantic role mapping, and spatial composition rules.
 - [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.
@@ -34,6 +34,7 @@
 - [AspectRatio](/llms/components/aspect-ratio.md): Container with a fixed width-to-height ratio for images, video, or maps.
 - [StatusPill](/llms/components/status-pill.md): Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
 - [HueTag](/llms/components/hue-tag.md): Compact tag in 9 pastel hues.
+- [OverflowList](/llms/components/overflow-list.md): Single row that folds the items that do not fit into a +N button.
 - [StatusDot](/llms/components/status-dot.md): Indicator dot for online or alert states, with optional pulse animation.
 - [CountBadge](/llms/components/count-badge.md): Compact badge for displaying numeric counts.
 - [ItemIcon](/llms/components/item-icon.md): Tinted icon badge for list rows and inline headings.
@@ -53,6 +54,7 @@
 - [Input](/llms/components/input.md): Single-line text input with optional leading and trailing addons.
 - [NumberField](/llms/components/number-field.md): Numeric input with increment/decrement controls, bounds, and unit labels.
 - [OTPField](/llms/components/otp-field.md): Segmented verification code input with paste support.
+- [TimeField](/llms/components/time-field.md): Time of day typed one part at a time: hour, minute, and optional seconds.
 - [PasswordField](/llms/components/password-field.md): Password input with a show / hide button.
 - [Checkbox](/llms/components/checkbox.md): Checkbox control with indeterminate state support.
 - [CheckboxGroup](/llms/components/checkbox-group.md): Group of checkboxes with select-all support.
@@ -80,6 +82,7 @@
 - [Select](/llms/components/select.md): Dropdown select control with option groups and search.
 - [Listbox](/llms/components/listbox.md): Always-visible option list for single or multiple selection.
 - [Combobox](/llms/components/combobox.md): Searchable dropdown select supporting single and multiple values.
+- [TriggerMenu](/llms/components/trigger-menu.md): Suggestions at the caret, opened by typing a character such as @ or /.
 - [Autocomplete](/llms/components/autocomplete.md): Text input that shows matching suggestions as you type.
 - [Command](/llms/components/command.md): A palette for finding pages and running commands.
 - [Menu](/llms/components/menu.md): Dropdown menu triggered by a button, with optional search.

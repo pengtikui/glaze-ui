@@ -19,7 +19,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 1. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
 2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 49 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
 3. **Cards** (`@/components/cards/*`, URL `/cards`): 171 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
-4. **UI Components** (`@/components/ui/*`): 119 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
+4. **UI Components** (`@/components/ui/*`): 122 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
 - Default font stacks (all SIL OFL): `--font-display` and `--font-sans` pair `IBM Plex Sans` with `Noto Sans SC` (falling back to native OS fonts when webfonts are not loaded); `--font-mono` pairs `IBM Plex Mono` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.

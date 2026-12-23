@@ -1,4 +1,4 @@
-# Glaze Compact Catalog (19 Pages · 49 Blocks · 171 Cards · 119 UI)
+# Glaze Compact Catalog (19 Pages · 49 Blocks · 171 Cards · 122 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
@@ -287,7 +287,7 @@
 - `invoice-history-card` (T22 T, `InvoiceHistoryCard`): Invoice History — Billing period · amount · payment status pill · invoice download
 - `pricing-plans-card` (F5 F, `PricingPlansCard`): Pricing Plans — 3-column plan comparison · highlighted recommended tier
 
-## 4. UI Components (119)
+## 4. UI Components (122)
 
 ### UI — Primitives & Layout
 - `grid` (`Grid`): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
@@ -295,6 +295,7 @@
 - `aspect-ratio` (`AspectRatio`): Container with a fixed width-to-height ratio for images, video, or maps.
 - `status-pill` (`StatusPill`): Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
 - `hue-tag` (`HueTag`): Compact tag in 9 pastel hues.
+- `overflow-list` (`OverflowList`): Single row that folds the items that do not fit into a +N button.
 - `status-dot` (`StatusDot`): Indicator dot for online or alert states, with optional pulse animation.
 - `count-badge` (`CountBadge`): Compact badge for displaying numeric counts.
 - `item-icon` (`ItemIcon`): Tinted icon badge for list rows and inline headings.
@@ -313,6 +314,7 @@
 - `input` (`Input`): Single-line text input with optional leading and trailing addons.
 - `number-field` (`NumberField`): Numeric input with increment/decrement controls, bounds, and unit labels.
 - `otp-field` (`OTPField`): Segmented verification code input with paste support.
+- `time-field` (`TimeField`): Time of day typed one part at a time: hour, minute, and optional seconds.
 - `password-field` (`PasswordField`): Password input with a show / hide button.
 - `checkbox` (`Checkbox`): Checkbox control with indeterminate state support.
 - `checkbox-group` (`CheckboxGroup`): Group of checkboxes with select-all support.
@@ -339,6 +341,7 @@
 - `select` (`Select`): Dropdown select control with option groups and search.
 - `listbox` (`Listbox`): Always-visible option list for single or multiple selection.
 - `combobox` (`Combobox`): Searchable dropdown select supporting single and multiple values.
+- `trigger-menu` (`TriggerMenu`): Suggestions at the caret, opened by typing a character such as @ or /.
 - `autocomplete` (`Autocomplete`): Text input that shows matching suggestions as you type.
 - `command` (`Command`): A palette for finding pages and running commands.
 - `menu` (`Menu`): Dropdown menu triggered by a button, with optional search.

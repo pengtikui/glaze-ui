@@ -284,6 +284,28 @@ export const COMPONENT_GUIDANCE = {
       ],
     },
   },
+  'time-field': {
+    whenToUse: [
+      '营业时间、提醒、排班等用键盘直接输入的具体时刻',
+      '值是 24 小时制的 HH:mm 字符串，没填完整时为 null',
+    ],
+    alternatives: [
+      { slug: 'date-picker', when: '选择日期或日期区间' },
+      { slug: 'select', when: '只能从固定时段里选一个' },
+      { slug: 'number-field', when: '填写时长，而不是几点几分' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '0–9', desc: '填写当前段，填满后跳到下一段' },
+        { key: '← / →', desc: '移到上一段或下一段' },
+        { key: '↑ / ↓', desc: '当前段加一或减一' },
+        { key: 'PageUp / PageDown', desc: '小时加减 2，分钟和秒加减 15' },
+        { key: 'Home / End', desc: '设为当前段的最小值或最大值' },
+        { key: 'A / P', desc: '焦点在上午、下午段时直接切换' },
+        { key: 'Backspace', desc: '清空当前段，已为空时退回上一段' },
+      ],
+    },
+  },
   'password-field': {
     whenToUse: [
       '登录、注册、修改密码，或填写 API 令牌等需要遮住内容的字段',
@@ -557,6 +579,25 @@ export const COMPONENT_GUIDANCE = {
         { key: 'Enter', desc: '选中高亮项，多选时切换选中状态。ComboboxTagInput 将输入内容添加为标签' },
         { key: 'Backspace', desc: '输入为空时删除最后一个标签。ComboboxTagInput 第一次按下标记标签，第二次删除' },
         { key: 'Esc', desc: '关闭下拉列表' },
+      ],
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  'trigger-menu': {
+    whenToUse: [
+      '评论、聊天等多行文本里用 @ 提到人、用 # 引用条目、用 / 选择命令',
+      '一个输入框里有多种触发字符，各自对应不同的建议',
+    ],
+    alternatives: [
+      { slug: 'autocomplete', when: '建议针对整个输入框的内容，而不是其中一段' },
+      { slug: 'command', when: '全局搜索、跳转页面或执行命令' },
+      { slug: 'menu', when: '点按钮打开操作列表' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '↑ / ↓', desc: '在建议间移动高亮，焦点留在输入框' },
+        { key: 'Enter / Tab', desc: '用高亮的建议替换触发字符和后面的文字' },
+        { key: 'Esc', desc: '关闭建议，保留已输入的文字' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
     },
@@ -1425,6 +1466,7 @@ export const SELECTION_GROUPS = [
       { slug: 'listbox', bestFor: '一直展开在页面里的单选、多选列表，支持连选', avoidWhen: '值要随表单提交（用 Select、RadioGroup 或 CheckboxGroup）' },
       { slug: 'combobox', bestFor: '大列表搜索单选，或芯片多选标签（ComboboxTagInput）', avoidWhen: '允许用户输入列表外的任意自由文本（用 Autocomplete）' },
       { slug: 'autocomplete', bestFor: '自由文本输入 + 联想建议', avoidWhen: '必须限定在固定候选项内（用 Combobox / Select）' },
+      { slug: 'trigger-menu', bestFor: '在多行文本里用 @、#、/ 就地提到人、引用条目或选择命令', avoidWhen: '建议针对整个输入框的内容（用 Autocomplete）' },
       { slug: 'menu', bestFor: '点击按钮展开操作命令与子菜单，菜单项多时可搜索（MenuFilterProvider）', avoidWhen: '作为表单取值字段回显当前选中值（用 Select）' },
       { slug: 'context-menu', bestFor: '表格行、节点、画布的右键操作', avoidWhen: '需要页面可见按钮方便触屏点击（用 Menu）' },
       { slug: 'command', bestFor: '全局搜索、跳转与命令执行面板', avoidWhen: '表单里单个字段的下拉筛选（用 Combobox）' },
@@ -1488,6 +1530,7 @@ export const SELECTION_GROUPS = [
       { slug: 'password-field', bestFor: '密码与令牌输入，可切换显示', avoidWhen: '固定位数的验证码（用 OTPField）' },
       { slug: 'inline-edit', bestFor: '阅读为主、点击原地修改的标题或备注', avoidWhen: '常规始终可编辑的表单页（用 Input）' },
       { slug: 'slider', bestFor: '连续范围或刻度（SliderMarks）的单点/区间拖动', avoidWhen: '需精确逐位输入大跨度数字（用 NumberField）' },
+      { slug: 'time-field', bestFor: '用键盘分段输入几点几分，可限制范围', avoidWhen: '只能从固定时段里选（用 Select）' },
       { slug: 'date-picker', bestFor: '表单里点击弹出的单日或日期区间选择', avoidWhen: '日历需常驻平铺在页面内（用 Calendar）' },
       { slug: 'calendar', bestFor: '预约页或日程侧栏直接展示月历网格', avoidWhen: '普通表单字段输入日期（用 DatePicker）' },
       { slug: 'file-upload', bestFor: '拖拽上传、类型大小校验与文件队列管理', avoidWhen: 'AI 聊天框内随消息附加文件（用 AiPromptInput）' },

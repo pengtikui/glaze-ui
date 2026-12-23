@@ -42,6 +42,15 @@
           "avoidWhenEn": "Value must be constrained to predefined options (use Combobox / Select)"
         },
         {
+          "slug": "trigger-menu",
+          "title": "TriggerMenu",
+          "cnTitle": "触发菜单",
+          "bestFor": "在多行文本里用 @、#、/ 就地提到人、引用条目或选择命令",
+          "bestForEn": "Mentions, item links, and commands typed inside longer text with @, #, or /",
+          "avoidWhen": "建议针对整个输入框的内容（用 Autocomplete）",
+          "avoidWhenEn": "Suggestions are for the whole input (use Autocomplete)"
+        },
+        {
           "slug": "menu",
           "title": "Menu",
           "cnTitle": "下拉菜单",
@@ -383,6 +392,15 @@
           "bestForEn": "Single or range dragging along a continuous or marked scale (SliderMarks)",
           "avoidWhen": "需精确逐位输入大跨度数字（用 NumberField）",
           "avoidWhenEn": "Exact digit entry over a wide span (use NumberField)"
+        },
+        {
+          "slug": "time-field",
+          "title": "TimeField",
+          "cnTitle": "时间输入框",
+          "bestFor": "用键盘分段输入几点几分，可限制范围",
+          "bestForEn": "Typing a time of day part by part, with optional limits",
+          "avoidWhen": "只能从固定时段里选（用 Select）",
+          "avoidWhenEn": "Only fixed time slots are allowed (use Select)"
         },
         {
           "slug": "date-picker",

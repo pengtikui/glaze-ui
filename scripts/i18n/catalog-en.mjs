@@ -4,7 +4,7 @@
  */
 
 export const COMPONENTS_EN = {
-  // 1. Primitives & Layout (17)
+  // 1. Primitives & Layout (18)
   grid: {
     description: '4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.',
   },
@@ -29,6 +29,13 @@ export const COMPONENTS_EN = {
     dataAttributes: {
       'data-hue': 'Current hue',
       'data-tone': 'Current surface style (soft | solid | neutral)',
+    },
+  },
+  'overflow-list': {
+    description: 'Single row that folds the items that do not fit into a +N button.',
+    dataAttributes: {
+      'data-hidden': 'Present on folded items',
+      'data-shrink': 'Present on the item that shrinks when there is no room',
     },
   },
   'status-dot': {
@@ -107,7 +114,7 @@ export const COMPONENTS_EN = {
     },
   },
 
-  // 2. Forms & Inputs (25)
+  // 2. Forms & Inputs (26)
   button: {
     description: 'Pill-shaped button in 7 variants with ButtonGroup composition.',
     dataAttributes: {
@@ -139,6 +146,17 @@ export const COMPONENTS_EN = {
     dataAttributes: {
       'data-filled': 'Present when the slot contains a character',
       'data-focused': 'Present when the slot is focused',
+    },
+  },
+  'time-field': {
+    description: 'Time of day typed one part at a time: hour, minute, and optional seconds.',
+    dataAttributes: {
+      'data-focused': 'Present while any part has focus',
+      'data-filled': 'Present when the time is complete',
+      'data-invalid': 'Present when out of range, incomplete, or invalid in a Field',
+      'data-disabled': 'Present when disabled',
+      'data-readonly': 'Present when read-only',
+      'data-placeholder': 'Present on parts that are still empty',
     },
   },
   'password-field': {
@@ -299,7 +317,7 @@ export const COMPONENTS_EN = {
     },
   },
 
-  // 3. Selection & Menus (9)
+  // 3. Selection & Menus (10)
   select: {
     description: 'Dropdown select control with option groups and search.',
     dataAttributes: {
@@ -326,6 +344,14 @@ export const COMPONENTS_EN = {
       'data-highlighted': 'Present on the highlighted option',
       'data-selected': 'Present on a selected option',
       'data-invalid': 'Present when ComboboxTagInput holds text that failed validation',
+    },
+  },
+  'trigger-menu': {
+    description: 'Suggestions at the caret, opened by typing a character such as @ or /.',
+    dataAttributes: {
+      'data-popup-open': 'Present while the suggestions are open',
+      'data-highlighted': 'Present on the highlighted suggestion',
+      'data-disabled': 'Present on disabled suggestions or a disabled input',
     },
   },
   autocomplete: {

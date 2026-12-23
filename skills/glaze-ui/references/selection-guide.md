@@ -4,12 +4,12 @@
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **119 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **122 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
 
 1. **Full Page?** Check the 19 Pages first for reference layouts, navigation shells, and palette recipes.
 2. **Business Section / Workflow?** Check the 49 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
 3. **Bento Card / Widget?** Check the 171 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
-4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 119 UI primitives.
+4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 122 UI primitives.
 
 ## Intent-to-Asset Routing (Start Here)
 
@@ -64,6 +64,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **119 UI Components*
 | [Listbox](/llms/components/listbox.md) | Single- or multi-select lists that stay visible on the page, with range selection | The value is submitted with a form (use Select, RadioGroup, or CheckboxGroup) |
 | [Combobox](/llms/components/combobox.md) | Searchable single-select on large lists, or chip multi-select (ComboboxTagInput) | Users can keep arbitrary text outside the list (use Autocomplete) |
 | [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions | Value must be constrained to predefined options (use Combobox / Select) |
+| [TriggerMenu](/llms/components/trigger-menu.md) | Mentions, item links, and commands typed inside longer text with @, #, or / | Suggestions are for the whole input (use Autocomplete) |
 | [Menu](/llms/components/menu.md) | Button-triggered action commands and nested submenus, searchable when long (MenuFilterProvider) | Selecting a form value displayed on the trigger (use Select) |
 | [ContextMenu](/llms/components/context-menu.md) | Right-click actions on table rows, nodes, or canvas items | Needs an always-visible button for touch devices (use Menu) |
 | [Command](/llms/components/command.md) | Global search, navigation, and command execution palette | Dropdown filter for a single form field (use Combobox) |
@@ -119,6 +120,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **119 UI Components*
 | [PasswordField](/llms/components/password-field.md) | Password and token entry with a show / hide button | Fixed-length verification codes (use OTPField) |
 | [InlineEdit](/llms/components/inline-edit.md) | Read-first titles or notes edited in place on click | Always-editable standard form fields (use Input) |
 | [Slider](/llms/components/slider.md) | Single or range dragging along a continuous or marked scale (SliderMarks) | Exact digit entry over a wide span (use NumberField) |
+| [TimeField](/llms/components/time-field.md) | Typing a time of day part by part, with optional limits | Only fixed time slots are allowed (use Select) |
 | [DatePicker](/llms/components/date-picker.md) | Form field opening a popover for single date or date-range picking | Calendar must stay visible inline on the page (use Calendar) |
 | [Calendar](/llms/components/calendar.md) | Inline month grid for booking pages or schedule sidebars | Standard form date input (use DatePicker) |
 | [FileUpload](/llms/components/file-upload.md) | Drag-and-drop uploads with type/size validation and file queue | Attaching files inside an AI chat composer (use AiPromptInput) |

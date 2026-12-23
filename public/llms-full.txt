@@ -66,7 +66,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ## 3. Install Components, Cards, Blocks, or Full Pages
 
 ```bash
-# Install UI primitives & charts (119 available)
+# Install UI primitives & charts (122 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
 # Install Bento business cards (171 available)
@@ -102,7 +102,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 1. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
 2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 49 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
 3. **Cards** (`@/components/cards/*`, URL `/cards`): 171 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
-4. **UI Components** (`@/components/ui/*`): 119 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
+4. **UI Components** (`@/components/ui/*`): 122 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
 - Default font stacks (all SIL OFL): `--font-display` and `--font-sans` pair `IBM Plex Sans` with `Noto Sans SC` (falling back to native OS fonts when webfonts are not loaded); `--font-mono` pairs `IBM Plex Mono` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
@@ -272,12 +272,12 @@ export function DailyDashboard() {
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **119 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **122 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
 
 1. **Full Page?** Check the 19 Pages first for reference layouts, navigation shells, and palette recipes.
 2. **Business Section / Workflow?** Check the 49 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
 3. **Bento Card / Widget?** Check the 171 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
-4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 119 UI primitives.
+4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 122 UI primitives.
 
 ## Intent-to-Asset Routing (Start Here)
 
@@ -332,6 +332,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **119 UI Components*
 | [Listbox](/llms/components/listbox.md) | Single- or multi-select lists that stay visible on the page, with range selection | The value is submitted with a form (use Select, RadioGroup, or CheckboxGroup) |
 | [Combobox](/llms/components/combobox.md) | Searchable single-select on large lists, or chip multi-select (ComboboxTagInput) | Users can keep arbitrary text outside the list (use Autocomplete) |
 | [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions | Value must be constrained to predefined options (use Combobox / Select) |
+| [TriggerMenu](/llms/components/trigger-menu.md) | Mentions, item links, and commands typed inside longer text with @, #, or / | Suggestions are for the whole input (use Autocomplete) |
 | [Menu](/llms/components/menu.md) | Button-triggered action commands and nested submenus, searchable when long (MenuFilterProvider) | Selecting a form value displayed on the trigger (use Select) |
 | [ContextMenu](/llms/components/context-menu.md) | Right-click actions on table rows, nodes, or canvas items | Needs an always-visible button for touch devices (use Menu) |
 | [Command](/llms/components/command.md) | Global search, navigation, and command execution palette | Dropdown filter for a single form field (use Combobox) |
@@ -387,6 +388,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **119 UI Components*
 | [PasswordField](/llms/components/password-field.md) | Password and token entry with a show / hide button | Fixed-length verification codes (use OTPField) |
 | [InlineEdit](/llms/components/inline-edit.md) | Read-first titles or notes edited in place on click | Always-editable standard form fields (use Input) |
 | [Slider](/llms/components/slider.md) | Single or range dragging along a continuous or marked scale (SliderMarks) | Exact digit entry over a wide span (use NumberField) |
+| [TimeField](/llms/components/time-field.md) | Typing a time of day part by part, with optional limits | Only fixed time slots are allowed (use Select) |
 | [DatePicker](/llms/components/date-picker.md) | Form field opening a popover for single date or date-range picking | Calendar must stay visible inline on the page (use Calendar) |
 | [Calendar](/llms/components/calendar.md) | Inline month grid for booking pages or schedule sidebars | Standard form date input (use DatePicker) |
 | [FileUpload](/llms/components/file-upload.md) | Drag-and-drop uploads with type/size validation and file queue | Attaching files inside an AI chat composer (use AiPromptInput) |
@@ -731,7 +733,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 ---
 
-# UI Components API Reference (119 Components)
+# UI Components API Reference (122 Components)
 
 ## Grid — `@glaze/grid`
 
@@ -799,6 +801,26 @@ Compact tag in 9 pastel hues.
 - `size: 'xs' | 'sm' | 'md'` = `'md'`
 
 **Data Attributes:** `data-hue` (Current hue), `data-tone` (Current surface style (soft | solid | neutral))
+
+## OverflowList — `@glaze/overflow-list`
+
+Single row that folds the items that do not fit into a +N button.
+- Install: `npx shadcn@latest add @glaze/overflow-list`
+- Import: `import { OverflowList, OverflowListCount } from '@/components/ui/overflow-list'`
+- Registry Deps: @glaze/popover, @glaze/style
+
+**OverflowList Props:**
+- `items: readonly Item[]` (required) — Items in display order
+- `children: (item: Item, index: number) => React.ReactNode` (required) — Renders one item, both in the row and in the default popup
+- `collapseFrom: 'start' | 'middle' | 'end'` = `'end'` — Which side folds first; `middle` keeps the first item and folds the ones after it
+- `minVisible: number` = `1` — Items that always stay in the row; the last one shrinks when there is no room
+- `itemToKey: (item: Item, index: number) => React.Key` — Unique key of an item; the index by default
+- `renderOverflow: (hiddenItems: Item[]) => React.ReactNode` — Replaces the +N button and its popup, such as with a Menu that lists the folded items
+
+**OverflowListCount Props:**
+- `count: number` (required) — Number of folded items
+
+**Data Attributes:** `data-hidden` (Present on folded items), `data-shrink` (Present on the item that shrinks when there is no room)
 
 ## StatusDot — `@glaze/status-dot`
 
@@ -1108,6 +1130,38 @@ Segmented verification code input with paste support.
 - `surface: 'soft' | 'white'` = `'soft'` — Slot background: soft on white cards, white on the page background
 
 **Data Attributes:** `data-filled` (Present when the slot contains a character), `data-focused` (Present when the slot is focused)
+
+## TimeField — `@glaze/time-field`
+
+Time of day typed one part at a time: hour, minute, and optional seconds.
+- Install: `npx shadcn@latest add @glaze/time-field`
+- Import: `import { TimeField, TimeFieldSegments, TimeFieldSeparator, TimeFieldSegment, TimeFieldClear } from '@/components/ui/time-field'`
+- Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
+- Registry Deps: @glaze/input, @glaze/style
+- When to use: Opening hours, reminders, shifts, and other times of day typed on the keyboard; The value is a 24-hour HH:mm string, and null until every part is filled
+- Alternatives: DatePicker (Picking a date or a date range); Select (Choosing from fixed time slots); NumberField (Entering a duration instead of a time of day)
+- Keys: `0–9` Fill the current part, then move to the next one · `← / →` Move to the previous or next part · `↑ / ↓` Raise or lower the current part by one · `PageUp / PageDown` Change the hour by 2, or minutes and seconds by 15 · `Home / End` Set the lowest or highest value of the part · `A / P` Set AM or PM while that part has focus · `Backspace` Clear the current part, or move back when it is already empty
+
+**TimeField Props:**
+- `value: string | null` — Time as `HH:mm`, or `HH:mm:ss` with seconds; `null` while empty or incomplete
+- `defaultValue: string | null` = `null` — Initial time when uncontrolled
+- `onValueChange: (value: string | null, eventDetails: TimeFieldChangeEventDetails) => void` — Called with the new time, or `null` once a part is missing
+- `min: string` — Earliest time. With `min` later than `max`, the range runs past midnight
+- `max: string` — Latest time
+- `granularity: 'minute' | 'second'` = `'minute'` — Smallest part to enter
+- `hourCycle: 12 | 24` = `24` — 12-hour clock with AM / PM, or 24-hour clock; the value is always 24-hour
+- `locale: string` = `'zh-CN'` — Decides the order of the parts and the AM / PM text
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean` = `false`
+- `readOnly: boolean` = `false`
+- `required: boolean` = `false`
+- `surface: InputSurface` — Background: soft on white cards, white on the page background
+- `size: InputSize` — Height: sm 32px, md 40px
+
+**TimeFieldSegment Props:**
+- `part: TimeFieldPart` (required) — Which part of the time to edit
+
+**Data Attributes:** `data-focused` (Present while any part has focus), `data-filled` (Present when the time is complete), `data-invalid` (Present when out of range, incomplete, or invalid in a Field), `data-disabled` (Present when disabled), `data-readonly` (Present when read-only), `data-placeholder` (Present on parts that are still empty)
 
 ## PasswordField — `@glaze/password-field`
 
@@ -1637,6 +1691,36 @@ Searchable dropdown select supporting single and multiple values.
 - `disabled: boolean` = `false`
 
 **Data Attributes:** `data-popup-open` (Present when the options popup is open), `data-highlighted` (Present on the highlighted option), `data-selected` (Present on a selected option), `data-invalid` (Present when ComboboxTagInput holds text that failed validation)
+
+## TriggerMenu — `@glaze/trigger-menu`
+
+Suggestions at the caret, opened by typing a character such as @ or /.
+- Install: `npx shadcn@latest add @glaze/trigger-menu`
+- Import: `import { TriggerMenu, TriggerMenuInput, TriggerMenuContent, TriggerMenuList, TriggerMenuItem, TriggerMenuEmpty, TriggerMenuStatus, TriggerMenuGroup, TriggerMenuLabel, TriggerMenuSeparator, TriggerMenuCollection } from '@/components/ui/trigger-menu'`
+- Base UI: `@base-ui/react/autocomplete` (https://base-ui.com/react/components/autocomplete)
+- Registry Deps: @glaze/autocomplete, @glaze/style, @glaze/textarea
+- When to use: Comments and chat where @ mentions people, # links an item, or / picks a command; One input with several trigger characters, each with its own suggestions
+- Alternatives: Autocomplete (Suggestions for the whole input instead of a part of its text); Command (Global search, page navigation, or running commands); Menu (A list of actions opened from a button)
+- Keys: `↑ / ↓` Move the highlight while focus stays in the input · `Enter / Tab` Replace the trigger and the text after it with the highlighted suggestion · `Esc` Close the suggestions and keep the typed text
+
+**TriggerMenu Props:**
+- `triggers: readonly TriggerMenuTrigger<Item>[]` (required) — Characters to watch for, each with its own suggestions
+- `value: string` — Text of the input
+- `defaultValue: string` = `''` — Initial text when uncontrolled
+- `onValueChange: (value: string, eventDetails: TriggerMenuChangeEventDetails) => void` — Called when the text changes, by typing or by a pick
+- `onOpenChange: (open: boolean) => void` — Called when the menu opens or closes
+- `onQueryChange: (query: TriggerMenuQuery | null) => void` — Called with the text after the trigger, and `null` when the menu closes; use it to load suggestions
+- `onItemSelect: (item: Item, trigger: string) => void` — Called after a suggestion is picked, such as to run a command
+- `itemToStringValue: (item: Item) => string` — Text used to match and insert an item; not needed for strings or `{ value, label }` items
+- `itemToInsertText: (item: Item, trigger: string) => string` — Text that replaces the trigger and the query; the trigger, the item text and a space by default
+- `filter: ((item: Item, query: string) => boolean) | null` — Custom match; `null` shows every item, for suggestions filtered on the server
+- `name: string` — Identifies the input when a form is submitted
+- `disabled: boolean`
+- `readOnly: boolean`
+- `required: boolean`
+- `children: React.ReactNode`
+
+**Data Attributes:** `data-popup-open` (Present while the suggestions are open), `data-highlighted` (Present on the highlighted suggestion), `data-disabled` (Present on disabled suggestions or a disabled input)
 
 ## Autocomplete — `@glaze/autocomplete`
 

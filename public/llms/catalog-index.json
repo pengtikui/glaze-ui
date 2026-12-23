@@ -5,7 +5,7 @@
     "pages": 19,
     "blocks": 49,
     "cards": 171,
-    "ui": 119,
+    "ui": 122,
     "icons": 1430
   },
   "lookupOrder": [
@@ -7255,6 +7255,34 @@
     },
     {
       "layer": "ui",
+      "slug": "overflow-list",
+      "registryName": "overflow-list",
+      "exportName": "OverflowList",
+      "category": "primitives",
+      "summary": "Single row that folds the items that do not fit into a +N button.",
+      "keywords": [
+        "overflow",
+        "list",
+        "primitives",
+        "layout",
+        "grid",
+        "tile",
+        "badge",
+        "tag",
+        "icon",
+        "skeleton",
+        "empty",
+        "json",
+        "key-value",
+        "overflowlist",
+        "single",
+        "row",
+        "folds",
+        "items"
+      ]
+    },
+    {
+      "layer": "ui",
       "slug": "status-dot",
       "registryName": "status-dot",
       "exportName": "StatusDot",
@@ -7660,6 +7688,28 @@
         "input",
         "paste",
         "support"
+      ]
+    },
+    {
+      "layer": "ui",
+      "slug": "time-field",
+      "registryName": "time-field",
+      "exportName": "TimeField",
+      "category": "inputs",
+      "summary": "Time of day typed one part at a time: hour, minute, and optional seconds.",
+      "keywords": [
+        "time",
+        "field",
+        "inputs",
+        "timefield",
+        "day",
+        "typed",
+        "one",
+        "part",
+        "hour",
+        "minute",
+        "optional",
+        "seconds"
       ]
     },
     {
@@ -8117,6 +8167,32 @@
         "single",
         "multiple",
         "values"
+      ]
+    },
+    {
+      "layer": "ui",
+      "slug": "trigger-menu",
+      "registryName": "trigger-menu",
+      "exportName": "TriggerMenu",
+      "category": "selection",
+      "summary": "Suggestions at the caret, opened by typing a character such as @ or /.",
+      "keywords": [
+        "trigger",
+        "menu",
+        "selection",
+        "select",
+        "listbox",
+        "combobox",
+        "autocomplete",
+        "command",
+        "navigation",
+        "triggermenu",
+        "suggestions",
+        "caret",
+        "opened",
+        "typing",
+        "character",
+        "such"
       ]
     },
     {

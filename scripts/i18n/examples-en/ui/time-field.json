@@ -1,0 +1,10 @@
+{
+  "请填写完整时间": "Enter a complete time",
+  "'小时'": "'Hour'",
+  "'分钟'": "'Minute'",
+  "'秒'": "'Second'",
+  "上午或下午": "AM or PM",
+  "未填写": "Empty",
+  "\"清空\"": "\"Clear\"",
+  "locale = 'zh-CN'": "locale = 'en-US'"
+}

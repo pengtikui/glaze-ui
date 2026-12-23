@@ -282,6 +282,28 @@ export const COMPONENT_GUIDANCE_EN = {
       },
     },
   },
+  'time-field': {
+    whenToUse: [
+      'Opening hours, reminders, shifts, and other times of day typed on the keyboard',
+      'The value is a 24-hour HH:mm string, and null until every part is filled',
+    ],
+    alternatives: {
+      'date-picker': 'Picking a date or a date range',
+      select: 'Choosing from fixed time slots',
+      'number-field': 'Entering a duration instead of a time of day',
+    },
+    accessibility: {
+      keys: {
+        '0–9': 'Fill the current part, then move to the next one',
+        '← / →': 'Move to the previous or next part',
+        '↑ / ↓': 'Raise or lower the current part by one',
+        'PageUp / PageDown': 'Change the hour by 2, or minutes and seconds by 15',
+        'Home / End': 'Set the lowest or highest value of the part',
+        'A / P': 'Set AM or PM while that part has focus',
+        Backspace: 'Clear the current part, or move back when it is already empty',
+      },
+    },
+  },
   'password-field': {
     whenToUse: [
       'Sign-in, sign-up, and change-password fields, or API tokens that should be masked',
@@ -563,6 +585,25 @@ export const COMPONENT_GUIDANCE_EN = {
         Enter: 'Select the highlighted item or toggle it in multiple mode. ComboboxTagInput adds the typed text as a tag',
         Backspace: 'When the input is empty, remove the last chip. In ComboboxTagInput, press once to mark the last tag and again to remove it',
         Esc: 'Close the dropdown list',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  'trigger-menu': {
+    whenToUse: [
+      'Comments and chat where @ mentions people, # links an item, or / picks a command',
+      'One input with several trigger characters, each with its own suggestions',
+    ],
+    alternatives: {
+      autocomplete: 'Suggestions for the whole input instead of a part of its text',
+      command: 'Global search, page navigation, or running commands',
+      menu: 'A list of actions opened from a button',
+    },
+    accessibility: {
+      keys: {
+        '↑ / ↓': 'Move the highlight while focus stays in the input',
+        'Enter / Tab': 'Replace the trigger and the text after it with the highlighted suggestion',
+        Esc: 'Close the suggestions and keep the typed text',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
@@ -1444,6 +1485,10 @@ export const SELECTION_GROUPS_EN = {
         bestFor: 'Searchable single-select on large lists, or chip multi-select (ComboboxTagInput)',
         avoidWhen: 'Users can keep arbitrary text outside the list (use Autocomplete)',
       },
+      'trigger-menu': {
+        bestFor: 'Mentions, item links, and commands typed inside longer text with @, #, or /',
+        avoidWhen: 'Suggestions are for the whole input (use Autocomplete)',
+      },
       autocomplete: {
         bestFor: 'Free-text input with live dropdown suggestions',
         avoidWhen: 'Value must be constrained to predefined options (use Combobox / Select)',
@@ -1591,6 +1636,10 @@ export const SELECTION_GROUPS_EN = {
       'otp-field': {
         bestFor: 'Fixed-length segmented entry for verification or TOTP codes',
         avoidWhen: 'Variable-length text (use Input) or passwords (use PasswordField)',
+      },
+      'time-field': {
+        bestFor: 'Typing a time of day part by part, with optional limits',
+        avoidWhen: 'Only fixed time slots are allowed (use Select)',
       },
       'password-field': {
         bestFor: 'Password and token entry with a show / hide button',

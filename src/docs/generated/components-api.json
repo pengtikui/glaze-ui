@@ -446,6 +446,148 @@
     },
     "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport type { Hue } from '@/lib/tokens'\n\nexport interface HueTagProps extends React.ComponentProps<'span'> {\n  hue?: Hue\n  /** soft light background with dark text, solid solid fill with white text, neutral gray background */\n  tone?: 'soft' | 'solid' | 'neutral'\n  size?: 'xs' | 'sm' | 'md'\n}\n\nconst SOFT_CLASSES: Record<Hue, string> = {\n  sky: 'bg-glaze-sky-100 text-glaze-sky-700',\n  mint: 'bg-glaze-mint-100 text-glaze-mint-700',\n  peach: 'bg-glaze-peach-100 text-glaze-peach-700',\n  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',\n  rose: 'bg-glaze-rose-100 text-glaze-rose-700',\n  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',\n  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',\n  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',\n  accent: 'bg-glaze-accent-100 text-glaze-accent-700',\n  coral: 'bg-glaze-coral-100 text-glaze-coral-700',\n}\n\nconst SOLID_CLASSES: Record<Hue, string> = {\n  sky: 'bg-glaze-sky-500',\n  mint: 'bg-glaze-mint-500',\n  peach: 'bg-glaze-peach-500',\n  lilac: 'bg-glaze-lilac-500',\n  rose: 'bg-glaze-rose-500',\n  lemon: 'bg-glaze-lemon-500',\n  aqua: 'bg-glaze-aqua-500',\n  periwinkle: 'bg-glaze-periwinkle-500',\n  accent: 'bg-glaze-accent-500',\n  coral: 'bg-glaze-coral-500',\n}\n\nconst SIZE_CLASSES = {\n  xs: 'px-2 py-0.5 text-xs',\n  sm: 'px-2.5 py-0.5 text-xs',\n  md: 'px-3 py-1 text-sm',\n}\n\nexport function HueTag({\n  hue = 'accent',\n  tone = 'soft',\n  size = 'md',\n  className,\n  ...props\n}: HueTagProps) {\n  return (\n    <span\n      data-slot=\"hue-tag\"\n      data-hue={hue}\n      data-tone={tone}\n      className={cn(\n        'inline-flex items-center gap-1 rounded-full font-medium whitespace-nowrap select-none',\n        SIZE_CLASSES[size],\n        tone === 'neutral' && 'bg-glaze-n50 text-glaze-n700',\n        // Text on solid fills is white in both color modes\n        tone === 'solid' && cn('glaze-on-dark text-glaze-n0', SOLID_CLASSES[hue]),\n        tone === 'soft' && SOFT_CLASSES[hue],\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
   },
+  "overflow-list": {
+    "slug": "overflow-list",
+    "title": "OverflowList",
+    "cnTitle": "溢出折叠",
+    "category": "primitives",
+    "kind": "primitive",
+    "description": "一行放不下的内容收进 +N 按钮。",
+    "parts": [
+      "OverflowList",
+      "OverflowListCount"
+    ],
+    "dataAttributes": [
+      {
+        "attr": "data-hidden",
+        "desc": "已被折叠的项",
+        "descEn": "Present on folded items"
+      },
+      {
+        "attr": "data-shrink",
+        "desc": "空间不够时缩短的项",
+        "descEn": "Present on the item that shrinks when there is no room"
+      }
+    ],
+    "cssVars": [],
+    "descriptionEn": "Single row that folds the items that do not fit into a +N button.",
+    "baseUiUrl": null,
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/popover",
+      "@glaze/style"
+    ],
+    "guidance": null,
+    "api": {
+      "exportedComponents": [
+        "OverflowList",
+        "OverflowListCount"
+      ],
+      "sections": [
+        {
+          "name": "OverflowList",
+          "extends": "Omit<React.ComponentProps<'div'>, 'children'>",
+          "props": [
+            {
+              "name": "items",
+              "type": "readonly Item[]",
+              "required": true,
+              "defaultValue": null,
+              "description": "Items in display order",
+              "descriptionZh": "按显示顺序排列的数据"
+            },
+            {
+              "name": "children",
+              "type": "(item: Item, index: number) => React.ReactNode",
+              "required": true,
+              "defaultValue": null,
+              "description": "Renders one item, both in the row and in the default popup",
+              "descriptionZh": "渲染单项，行内和默认弹层都用它"
+            },
+            {
+              "name": "collapseFrom",
+              "type": "'start' | 'middle' | 'end'",
+              "required": false,
+              "defaultValue": "'end'",
+              "description": "Which side folds first; `middle` keeps the first item and folds the ones after it",
+              "descriptionZh": "从哪一侧开始折叠；`middle` 保留第一项，从它后面开始折叠"
+            },
+            {
+              "name": "minVisible",
+              "type": "number",
+              "required": false,
+              "defaultValue": "1",
+              "description": "Items that always stay in the row; the last one shrinks when there is no room",
+              "descriptionZh": "始终留在行内的项数；空间不够时最后一项缩短"
+            },
+            {
+              "name": "itemToKey",
+              "type": "(item: Item, index: number) => React.Key",
+              "required": false,
+              "defaultValue": null,
+              "description": "Unique key of an item; the index by default",
+              "descriptionZh": "每项的唯一 key，默认用序号"
+            },
+            {
+              "name": "renderOverflow",
+              "type": "(hiddenItems: Item[]) => React.ReactNode",
+              "required": false,
+              "defaultValue": null,
+              "description": "Replaces the +N button and its popup, such as with a Menu that lists the folded items",
+              "descriptionZh": "替换 +N 按钮和弹层，例如用 Menu 列出被折叠的项"
+            }
+          ]
+        },
+        {
+          "name": "OverflowListCount",
+          "extends": "React.ComponentProps<'button'>",
+          "props": [
+            {
+              "name": "count",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": "Number of folded items",
+              "descriptionZh": "被折叠的项数"
+            }
+          ]
+        }
+      ],
+      "helperInterfaces": [
+        {
+          "name": "Layout",
+          "extends": "",
+          "props": [
+            {
+              "name": "visible",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": "Number of items left in the row"
+            },
+            {
+              "name": "measured",
+              "type": "boolean",
+              "required": true,
+              "defaultValue": null,
+              "description": "False until the first measurement"
+            },
+            {
+              "name": "tight",
+              "type": "boolean",
+              "required": true,
+              "defaultValue": null,
+              "description": "Even `minVisible` items don't fit, so the last one has to shrink"
+            }
+          ]
+        }
+      ],
+      "typeAliases": []
+    },
+    "sourceCode": "import * as React from 'react'\nimport { flushSync } from 'react-dom'\nimport { cn } from 'cn'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\n\nexport interface OverflowListProps<Item> extends Omit<React.ComponentProps<'div'>, 'children'> {\n  /** Items in display order */\n  items: readonly Item[]\n  /** Renders one item, both in the row and in the default popup */\n  children: (item: Item, index: number) => React.ReactNode\n  /** Which side folds first; `middle` keeps the first item and folds the ones after it */\n  collapseFrom?: 'start' | 'middle' | 'end'\n  /** Items that always stay in the row; the last one shrinks when there is no room */\n  minVisible?: number\n  /** Unique key of an item; the index by default */\n  itemToKey?: (item: Item, index: number) => React.Key\n  /** Replaces the +N button and its popup, such as with a Menu that lists the folded items */\n  renderOverflow?: (hiddenItems: Item[]) => React.ReactNode\n}\n\ninterface Layout {\n  /** Number of items left in the row */\n  visible: number\n  /** False until the first measurement */\n  measured: boolean\n  /** Even `minVisible` items don't fit, so the last one has to shrink */\n  tight: boolean\n}\n\n/** One row that never wraps: items that don't fit fold into a +N button. */\nexport function OverflowList<Item>({\n  items,\n  children,\n  collapseFrom = 'end',\n  minVisible = 1,\n  itemToKey,\n  renderOverflow,\n  ref,\n  className,\n  ...props\n}: OverflowListProps<Item>) {\n  const rootRef = React.useRef<HTMLDivElement | null>(null)\n  const count = items.length\n  const [layout, setLayout] = React.useState<Layout>({\n    visible: count,\n    measured: false,\n    tight: false,\n  })\n\n  // `middle` counts the first item as part of the row, so it needs one item before the fold.\n  const visible = Math.min(layout.visible, count)\n  const head = collapseFrom === 'end' ? visible : collapseFrom === 'middle' ? Math.min(1, visible) : 0\n  const tailStart = count - (visible - head)\n  const isHidden = (index: number) => index >= head && index < tailStart\n  const shrinkIndex = layout.tight ? (tailStart < count ? count - 1 : head - 1) : -1\n\n  React.useLayoutEffect(() => {\n    const root = rootRef.current\n    if (!root) return\n    const measure = () => {\n      const style = getComputedStyle(root)\n      const gap = parseFloat(style.columnGap) || 0\n      const available =\n        root.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)\n      if (available <= 0) return\n\n      const elements = Array.from(root.children) as HTMLElement[]\n      const more = elements.find((element) => element.dataset.slot === 'overflow-list-more')\n      const itemWidths = elements\n        .filter((element) => element !== more)\n        .map((element) => {\n          // Layout sizes, unlike getBoundingClientRect, ignore a popup's scale animation\n          if (!element.hasAttribute('data-shrink')) return element.offsetWidth\n          // A shrunk item has to stop shrinking to tell its natural width\n          element.style.flexShrink = '0'\n          const width = element.offsetWidth\n          element.style.flexShrink = ''\n          return width\n        })\n\n      const total = itemWidths.reduce((sum, width) => sum + width + gap, -gap)\n      const least = Math.min(Math.max(minVisible, 0), itemWidths.length)\n      let nextVisible = itemWidths.length\n      let tight = false\n      if (total > available + 0.5) {\n        // Items in the order they are kept\n        const kept = itemWidths.map((_, index) => index)\n        if (collapseFrom === 'start') kept.reverse()\n        else if (collapseFrom === 'middle') kept.push(...kept.splice(1).reverse())\n        let used = more?.offsetWidth ?? 0\n        nextVisible = 0\n        for (const index of kept) {\n          used += itemWidths[index] + gap\n          if (used > available + 0.5) break\n          nextVisible += 1\n        }\n        tight = nextVisible < least\n        nextVisible = Math.max(nextVisible, least)\n      }\n      setLayout((previous) =>\n        previous.measured && previous.visible === nextVisible && previous.tight === tight\n          ? previous\n          : { visible: nextVisible, measured: true, tight },\n      )\n    }\n\n    measure()\n    // Resize callbacks run before paint; flush so a narrower row never shows one overflowing frame.\n    const observer = new ResizeObserver(() => flushSync(measure))\n    observer.observe(root)\n    for (const element of root.children) observer.observe(element)\n    return () => observer.disconnect()\n    // Re-measure when an item or the +N button mounts or unmounts\n  }, [items, collapseFrom, minVisible, visible < count])\n\n  // An item that folds while focused hands focus to the +N button\n  React.useLayoutEffect(() => {\n    const root = rootRef.current\n    const folded = document.activeElement?.closest('[data-slot=overflow-list-item][data-hidden]')\n    if (!folded || folded.parentElement !== root) return\n    root\n      ?.querySelector<HTMLElement>('[data-slot=overflow-list-more] :is(button, a[href], [tabindex])')\n      ?.focus()\n  }, [visible])\n\n  const hiddenItems = items.filter((_, index) => isHidden(index))\n  const more = hiddenItems.length > 0 && (\n    <div key=\"overflow-list-more\" data-slot=\"overflow-list-more\" className=\"flex shrink-0\">\n      {renderOverflow ? (\n        renderOverflow(hiddenItems)\n      ) : (\n        <Popover>\n          <PopoverTrigger render={<OverflowListCount count={hiddenItems.length} />} />\n          <PopoverContent align=\"end\" aria-label=\"其余项\" className=\"flex w-auto max-w-72 flex-row flex-wrap gap-1.5 p-3\">\n            {items.map((item, index) =>\n              isHidden(index) ? (\n                <React.Fragment key={itemToKey?.(item, index) ?? index}>\n                  {children(item, index)}\n                </React.Fragment>\n              ) : null,\n            )}\n          </PopoverContent>\n        </Popover>\n      )}\n    </div>\n  )\n\n  const row: React.ReactNode[] = items.map((item, index) => {\n    const hidden = isHidden(index)\n    return (\n      <div\n        key={`item-${itemToKey?.(item, index) ?? index}`}\n        data-slot=\"overflow-list-item\"\n        data-hidden={hidden ? '' : undefined}\n        data-shrink={index === shrinkIndex ? '' : undefined}\n        inert={hidden}\n        className={cn(\n          'flex',\n          index === shrinkIndex ? 'min-w-0 *:min-w-0 *:truncate' : 'shrink-0',\n          // Folded items stay measurable. Fixed, so they never add to a scroll area.\n          hidden && 'invisible fixed top-0 left-0',\n        )}\n      >\n        {children(item, index)}\n      </div>\n    )\n  })\n  // In reading order, so Tab reaches the +N button where it is drawn\n  row.splice(head, 0, more)\n\n  return (\n    <div\n      data-slot=\"overflow-list\"\n      ref={(node) => {\n        rootRef.current = node\n        if (typeof ref === 'function') return ref(node)\n        if (ref) ref.current = node\n      }}\n      className={cn(\n        'flex w-full min-w-0 items-center gap-1.5',\n        // Until the row is measured, such as in server HTML, cut it off instead of overflowing\n        !layout.measured && 'overflow-hidden',\n        className,\n      )}\n      {...props}\n    >\n      {row}\n    </div>\n  )\n}\n\nexport interface OverflowListCountProps extends React.ComponentProps<'button'> {\n  /** Number of folded items */\n  count: number\n}\n\n/** The +N button. In `renderOverflow`, pass it to a trigger: `<MenuTrigger render={<OverflowListCount count={n} />} />`. */\nexport function OverflowListCount({ count, className, children, ...props }: OverflowListCountProps) {\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"overflow-list-count\"\n      aria-label={`还有 ${count} 项`}\n      className={cn(\n        'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 px-2 text-xs font-medium text-glaze-n700 tabular-nums outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 data-popup-open:bg-glaze-n100 data-popup-open:text-glaze-n900',\n        className,\n      )}\n      {...props}\n    >\n      {children ?? `+${count}`}\n    </button>\n  )\n}\n"
+  },
   "status-dot": {
     "slug": "status-dot",
     "title": "StatusDot",
@@ -2744,6 +2886,433 @@
       "typeAliases": []
     },
     "sourceCode": "import * as React from 'react'\nimport { OTPField as BaseOTPField } from '@base-ui/react/otp-field'\nimport { cn } from 'cn'\n\nexport interface OTPFieldProps extends React.ComponentProps<typeof BaseOTPField.Root> {\n  /** Slot background: soft on white cards, white on the page background */\n  surface?: 'soft' | 'white'\n}\n\nconst OTPFieldSurfaceContext = React.createContext<'soft' | 'white'>('soft')\n\n/** One-time code input root; put one OTPFieldInput per digit inside, and OTPFieldSeparator where a separator is needed. */\nexport function OTPField({ surface = 'soft', className, ...props }: OTPFieldProps) {\n  return (\n    <OTPFieldSurfaceContext.Provider value={surface}>\n      <BaseOTPField.Root\n        data-slot=\"otp-field\"\n        className={cn('inline-flex items-center gap-2', className)}\n        {...props}\n      />\n    </OTPFieldSurfaceContext.Provider>\n  )\n}\n\nexport function OTPFieldInput({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseOTPField.Input>) {\n  const surface = React.useContext(OTPFieldSurfaceContext)\n  return (\n    <BaseOTPField.Input\n      data-slot=\"otp-field-input\"\n      className={cn(\n        'h-12 w-11 rounded-inner border-0 text-center font-glaze-display text-base font-semibold text-glaze-n900 tabular-nums outline-none',\n        surface === 'white'\n          ? 'bg-glaze-n0 shadow-glaze-subtle hover:bg-glaze-n25'\n          : 'bg-glaze-n25 hover:bg-glaze-n150',\n        'transition-[background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',\n        'focus:bg-glaze-n0 focus:ring-2 focus:ring-inset focus:ring-glaze-accent-500',\n        'data-filled:bg-glaze-accent-100/60 data-filled:text-glaze-accent-900',\n        'data-disabled:opacity-45',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function OTPFieldSeparator({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseOTPField.Separator>) {\n  return (\n    <BaseOTPField.Separator\n      data-slot=\"otp-field-separator\"\n      className={cn('px-0.5 text-base font-semibold text-glaze-n300', className)}\n      {...props}\n    >\n      {children ?? '·'}\n    </BaseOTPField.Separator>\n  )\n}\n"
+  },
+  "time-field": {
+    "slug": "time-field",
+    "title": "TimeField",
+    "cnTitle": "时间输入框",
+    "category": "inputs",
+    "kind": "base-ui",
+    "baseUiSlug": "input",
+    "baseUiPackage": "@base-ui/react/input",
+    "description": "按时、分、秒分段输入的时间框。",
+    "parts": [
+      "TimeField",
+      "TimeFieldSegments",
+      "TimeFieldSegment",
+      "TimeFieldSeparator",
+      "TimeFieldClear"
+    ],
+    "dataAttributes": [
+      {
+        "attr": "data-focused",
+        "desc": "焦点在任一段内",
+        "descEn": "Present while any part has focus"
+      },
+      {
+        "attr": "data-filled",
+        "desc": "时间已填写完整",
+        "descEn": "Present when the time is complete"
+      },
+      {
+        "attr": "data-invalid",
+        "desc": "超出范围、未填完整或 Field 校验失败",
+        "descEn": "Present when out of range, incomplete, or invalid in a Field"
+      },
+      {
+        "attr": "data-disabled",
+        "desc": "禁用态",
+        "descEn": "Present when disabled"
+      },
+      {
+        "attr": "data-readonly",
+        "desc": "只读态",
+        "descEn": "Present when read-only"
+      },
+      {
+        "attr": "data-placeholder",
+        "desc": "还没有填写的段",
+        "descEn": "Present on parts that are still empty"
+      }
+    ],
+    "cssVars": [],
+    "descriptionEn": "Time of day typed one part at a time: hour, minute, and optional seconds.",
+    "baseUiUrl": "https://base-ui.com/react/components/input",
+    "dependencies": [
+      "@base-ui/react",
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/input",
+      "@glaze/style"
+    ],
+    "guidance": {
+      "whenToUse": [
+        "营业时间、提醒、排班等用键盘直接输入的具体时刻",
+        "值是 24 小时制的 HH:mm 字符串，没填完整时为 null"
+      ],
+      "whenToUseEn": [
+        "Opening hours, reminders, shifts, and other times of day typed on the keyboard",
+        "The value is a 24-hour HH:mm string, and null until every part is filled"
+      ],
+      "alternatives": [
+        {
+          "slug": "date-picker",
+          "title": "DatePicker",
+          "cnTitle": "日期选择",
+          "when": "选择日期或日期区间",
+          "whenEn": "Picking a date or a date range"
+        },
+        {
+          "slug": "select",
+          "title": "Select",
+          "cnTitle": "下拉选择",
+          "when": "只能从固定时段里选一个",
+          "whenEn": "Choosing from fixed time slots"
+        },
+        {
+          "slug": "number-field",
+          "title": "NumberField",
+          "cnTitle": "数字输入框",
+          "when": "填写时长，而不是几点几分",
+          "whenEn": "Entering a duration instead of a time of day"
+        }
+      ],
+      "accessibility": {
+        "keys": [
+          {
+            "key": "0–9",
+            "desc": "填写当前段，填满后跳到下一段",
+            "descEn": "Fill the current part, then move to the next one"
+          },
+          {
+            "key": "← / →",
+            "desc": "移到上一段或下一段",
+            "descEn": "Move to the previous or next part"
+          },
+          {
+            "key": "↑ / ↓",
+            "desc": "当前段加一或减一",
+            "descEn": "Raise or lower the current part by one"
+          },
+          {
+            "key": "PageUp / PageDown",
+            "desc": "小时加减 2，分钟和秒加减 15",
+            "descEn": "Change the hour by 2, or minutes and seconds by 15"
+          },
+          {
+            "key": "Home / End",
+            "desc": "设为当前段的最小值或最大值",
+            "descEn": "Set the lowest or highest value of the part"
+          },
+          {
+            "key": "A / P",
+            "desc": "焦点在上午、下午段时直接切换",
+            "descEn": "Set AM or PM while that part has focus"
+          },
+          {
+            "key": "Backspace",
+            "desc": "清空当前段，已为空时退回上一段",
+            "descEn": "Clear the current part, or move back when it is already empty"
+          }
+        ]
+      }
+    },
+    "api": {
+      "exportedComponents": [
+        "TimeField",
+        "TimeFieldSegments",
+        "TimeFieldSeparator",
+        "TimeFieldSegment",
+        "TimeFieldClear"
+      ],
+      "sections": [
+        {
+          "name": "TimeField",
+          "extends": "Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'>",
+          "props": [
+            {
+              "name": "value",
+              "type": "string | null",
+              "required": false,
+              "defaultValue": null,
+              "description": "Time as `HH:mm`, or `HH:mm:ss` with seconds; `null` while empty or incomplete",
+              "descriptionZh": "时间，格式为 `HH:mm`，精确到秒时为 `HH:mm:ss`；为空或没填完整时是 `null`"
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | null",
+              "required": false,
+              "defaultValue": "null",
+              "description": "Initial time when uncontrolled",
+              "descriptionZh": "非受控时的初始时间"
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: string | null, eventDetails: TimeFieldChangeEventDetails) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called with the new time, or `null` once a part is missing",
+              "descriptionZh": "时间变化时调用，缺少任一部分时传入 `null`"
+            },
+            {
+              "name": "min",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Earliest time. With `min` later than `max`, the range runs past midnight",
+              "descriptionZh": "最早时间。`min` 晚于 `max` 时，范围跨过零点"
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Latest time",
+              "descriptionZh": "最晚时间"
+            },
+            {
+              "name": "granularity",
+              "type": "'minute' | 'second'",
+              "required": false,
+              "defaultValue": "'minute'",
+              "description": "Smallest part to enter",
+              "descriptionZh": "精确到哪一段"
+            },
+            {
+              "name": "hourCycle",
+              "type": "12 | 24",
+              "required": false,
+              "defaultValue": "24",
+              "description": "12-hour clock with AM / PM, or 24-hour clock; the value is always 24-hour",
+              "descriptionZh": "12 小时制（带上午、下午）或 24 小时制；值始终是 24 小时制"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false,
+              "defaultValue": "'zh-CN'",
+              "description": "Decides the order of the parts and the AM / PM text",
+              "descriptionZh": "决定各段的顺序，以及上午、下午的写法"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Identifies the field when a form is submitted",
+              "descriptionZh": "表单提交时的字段名"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "false",
+              "description": ""
+            },
+            {
+              "name": "readOnly",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "false",
+              "description": ""
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "false",
+              "description": ""
+            },
+            {
+              "name": "surface",
+              "type": "InputSurface",
+              "required": false,
+              "defaultValue": null,
+              "description": "Background: soft on white cards, white on the page background",
+              "descriptionZh": "底色：soft 放在白卡上，white 放在页面背景上"
+            },
+            {
+              "name": "size",
+              "type": "InputSize",
+              "required": false,
+              "defaultValue": null,
+              "description": "Height: sm 32px, md 40px",
+              "descriptionZh": "高度：sm 32px，md 40px"
+            }
+          ]
+        },
+        {
+          "name": "TimeFieldSegments",
+          "extends": "React.ComponentProps<'div'>",
+          "props": []
+        },
+        {
+          "name": "TimeFieldSeparator",
+          "extends": "React.ComponentProps<'span'>",
+          "props": []
+        },
+        {
+          "name": "TimeFieldSegment",
+          "extends": "React.ComponentProps<'span'>",
+          "props": [
+            {
+              "name": "part",
+              "type": "TimeFieldPart",
+              "required": true,
+              "defaultValue": null,
+              "description": "Which part of the time to edit",
+              "descriptionZh": "编辑时间的哪一段"
+            }
+          ]
+        },
+        {
+          "name": "TimeFieldClear",
+          "extends": "React.ComponentProps<typeof InputGroupButton>",
+          "props": []
+        }
+      ],
+      "helperInterfaces": [
+        {
+          "name": "TimeParts",
+          "extends": "",
+          "props": [
+            {
+              "name": "hour",
+              "type": "number | null",
+              "required": true,
+              "defaultValue": null,
+              "description": "0–23. Stays below 12 until `period` is known"
+            },
+            {
+              "name": "minute",
+              "type": "number | null",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "second",
+              "type": "number | null",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "period",
+              "type": "Period | null",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "name": "TimeFieldContextValue",
+          "extends": "",
+          "props": [
+            {
+              "name": "parts",
+              "type": "TimeParts",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "granularity",
+              "type": "'minute' | 'second'",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "hourCycle",
+              "type": "12 | 24",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "readOnly",
+              "type": "boolean",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "invalid",
+              "type": "boolean",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "isEmpty",
+              "type": "boolean",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "setParts",
+              "type": "(next: TimeParts) => void",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "moveFocus",
+              "type": "(from: HTMLElement, step: 1 | -1) => void",
+              "required": true,
+              "defaultValue": null,
+              "description": "Moves focus to the segment before (-1) or after (1)"
+            },
+            {
+              "name": "focusFirst",
+              "type": "() => void",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "typeAliases": [
+        {
+          "name": "TimeFieldPart",
+          "definition": "'hour' | 'minute' | 'second' | 'period'",
+          "description": ""
+        },
+        {
+          "name": "TimeFieldChangeEventDetails",
+          "definition": "BaseInput.ChangeEventDetails",
+          "description": ""
+        }
+      ]
+    },
+    "sourceCode": "import * as React from 'react'\nimport { Input as BaseInput } from '@base-ui/react/input'\nimport { X } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { InputGroup, InputGroupButton, type InputSize, type InputSurface } from '@/components/ui/input'\n\nexport type TimeFieldPart = 'hour' | 'minute' | 'second' | 'period'\nexport type TimeFieldChangeEventDetails = BaseInput.ChangeEventDetails\n\nexport interface TimeFieldProps\n  extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {\n  /** Time as `HH:mm`, or `HH:mm:ss` with seconds; `null` while empty or incomplete */\n  value?: string | null\n  /** Initial time when uncontrolled */\n  defaultValue?: string | null\n  /** Called with the new time, or `null` once a part is missing */\n  onValueChange?: (value: string | null, eventDetails: TimeFieldChangeEventDetails) => void\n  /** Earliest time. With `min` later than `max`, the range runs past midnight */\n  min?: string\n  /** Latest time */\n  max?: string\n  /** Smallest part to enter */\n  granularity?: 'minute' | 'second'\n  /** 12-hour clock with AM / PM, or 24-hour clock; the value is always 24-hour */\n  hourCycle?: 12 | 24\n  /** Decides the order of the parts and the AM / PM text */\n  locale?: string\n  /** Identifies the field when a form is submitted */\n  name?: string\n  disabled?: boolean\n  readOnly?: boolean\n  required?: boolean\n  /** Background: soft on white cards, white on the page background */\n  surface?: InputSurface\n  /** Height: sm 32px, md 40px */\n  size?: InputSize\n}\n\ntype Period = 'am' | 'pm'\n\ninterface TimeParts {\n  /** 0–23. Stays below 12 until `period` is known */\n  hour: number | null\n  minute: number | null\n  second: number | null\n  period: Period | null\n}\n\ninterface TimeFieldContextValue {\n  parts: TimeParts\n  granularity: 'minute' | 'second'\n  hourCycle: 12 | 24\n  locale: string\n  disabled: boolean\n  readOnly: boolean\n  required: boolean\n  invalid: boolean\n  isEmpty: boolean\n  setParts: (next: TimeParts) => void\n  /** Moves focus to the segment before (-1) or after (1) */\n  moveFocus: (from: HTMLElement, step: 1 | -1) => void\n  focusFirst: () => void\n}\n\nconst TimeFieldContext = React.createContext<TimeFieldContextValue | null>(null)\n\nfunction useTimeFieldContext() {\n  const context = React.useContext(TimeFieldContext)\n  if (!context) throw new Error('TimeField parts must be used inside <TimeField>.')\n  return context\n}\n\nconst EMPTY_PARTS: TimeParts = { hour: null, minute: null, second: null, period: null }\nconst TIME_PATTERN = /^([01]?\\d|2[0-3]):([0-5]\\d)(?::([0-5]\\d))?/\n\nconst pad = (value: number) => String(value).padStart(2, '0')\n\nfunction parseTime(value: string | null | undefined): TimeParts {\n  const match = value ? TIME_PATTERN.exec(value) : null\n  if (!match) return EMPTY_PARTS\n  const hour = Number(match[1])\n  return {\n    hour,\n    minute: Number(match[2]),\n    second: Number(match[3] ?? 0),\n    period: hour < 12 ? 'am' : 'pm',\n  }\n}\n\n/** Reads pasted or dictated text such as `9:30`, `0930`, `09:30:15`, `3:30 PM` or `下午3:30`. */\nfunction parsePastedTime(text: string): TimeParts | null {\n  const normalized = text.normalize('NFKC').trim()\n  const match =\n    /(\\d{1,2}):(\\d{2})(?::(\\d{2}))?/.exec(normalized) ?? /^(\\d{1,2})(\\d{2})$/.exec(normalized)\n  if (!match) return null\n  let hour = Number(match[1])\n  if (/pm|p\\.m\\.|下午|晚上/i.test(normalized) && hour < 12) hour += 12\n  else if (/am|a\\.m\\.|上午|凌晨/i.test(normalized) && hour === 12) hour = 0\n  const parts = parseTime(`${hour}:${match[2]}:${match[3] ?? '00'}`)\n  return parts.hour === null ? null : parts\n}\n\n/** Null while a part is missing. */\nfunction formatTime(parts: TimeParts, granularity: 'minute' | 'second', hourCycle: 12 | 24) {\n  const { hour, minute, second, period } = parts\n  if (hour === null || minute === null) return null\n  if (hourCycle === 12 && period === null) return null\n  if (granularity === 'minute') return `${pad(hour)}:${pad(minute)}`\n  return second === null ? null : `${pad(hour)}:${pad(minute)}:${pad(second)}`\n}\n\nfunction isOutOfRange(value: string | null, min?: string, max?: string) {\n  if (!value) return false\n  const seconds = (time: string) => {\n    const { hour, minute, second } = parseTime(time)\n    return (hour ?? 0) * 3600 + (minute ?? 0) * 60 + (second ?? 0)\n  }\n  const time = seconds(value)\n  const early = min != null && time < seconds(min)\n  const late = max != null && time > seconds(max)\n  const pastMidnight = min != null && max != null && seconds(min) > seconds(max)\n  return pastMidnight ? early && late : early || late\n}\n\n/** Order, separators and AM / PM text for a locale. */\nfunction getLayout(locale: string, granularity: 'minute' | 'second', hourCycle: 12 | 24) {\n  const formatter = new Intl.DateTimeFormat(locale, {\n    hour: '2-digit',\n    minute: '2-digit',\n    second: granularity === 'second' ? '2-digit' : undefined,\n    hourCycle: hourCycle === 12 ? 'h12' : 'h23',\n  })\n  return formatter.formatToParts(new Date(2000, 0, 1, 9, 30)).map(({ type, value }) => ({\n    part: type === 'dayPeriod' ? ('period' as const) : (type as TimeFieldPart | 'literal'),\n    // Engines disagree on the kind of space here, which would break hydration\n    text: value.replace(/\\s/g, ' '),\n  }))\n}\n\nfunction getPeriodText(locale: string, period: Period) {\n  const formatter = new Intl.DateTimeFormat(locale, { hour: 'numeric', hourCycle: 'h12' })\n  return (\n    formatter\n      .formatToParts(new Date(2000, 0, 1, period === 'am' ? 9 : 15))\n      .find(({ type }) => type === 'dayPeriod')?.value ?? period.toUpperCase()\n  )\n}\n\n/** Sets the value the way typing does, so React and Field see a change event. */\nfunction changeInputValue(input: HTMLInputElement, value: string) {\n  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, value)\n  input.dispatchEvent(new Event('input', { bubbles: true }))\n}\n\n/**\n * Time of day, typed one part at a time. Inside a Field it is labelled and validated like any input.\n * Add an icon or TimeFieldClear by passing children next to TimeFieldSegments.\n */\nexport function TimeField({\n  value: valueProp,\n  defaultValue = null,\n  onValueChange,\n  min,\n  max,\n  granularity = 'minute',\n  hourCycle = 24,\n  locale = 'zh-CN',\n  id,\n  name,\n  disabled = false,\n  readOnly = false,\n  required = false,\n  autoFocus,\n  'aria-describedby': ariaDescribedBy,\n  'aria-invalid': ariaInvalid,\n  ...props\n}: TimeFieldProps) {\n  const inputRef = React.useRef<HTMLInputElement>(null)\n  const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)\n  const value = valueProp !== undefined ? valueProp : uncontrolledValue\n  const time = formatTime(parseTime(value), granularity, hourCycle)\n\n  const [parts, setParts] = React.useState(() => parseTime(value))\n  const [lastTime, setLastTime] = React.useState(time)\n  const partsTime = formatTime(parts, granularity, hourCycle)\n\n  // The parts can hold a half-entered time, which `value` can't. Follow `value` when it changes\n  // from outside, or when the parent did not accept a complete time.\n  if (time !== lastTime || (partsTime !== null && partsTime !== time)) {\n    setLastTime(time)\n    if (partsTime !== time) setParts(parseTime(value))\n  }\n\n  function changeParts(next: TimeParts) {\n    setParts(next)\n    const nextTime = formatTime(next, granularity, hourCycle) ?? ''\n    if (inputRef.current && nextTime !== inputRef.current.value) {\n      changeInputValue(inputRef.current, nextTime)\n    }\n  }\n\n  return (\n    // The native time input carries the value for forms and Field; the segments are what people use.\n    <BaseInput\n      ref={inputRef}\n      id={id}\n      name={name}\n      type=\"time\"\n      step={granularity === 'second' ? 1 : 60}\n      min={min}\n      max={max}\n      value={time ?? ''}\n      onValueChange={(next, eventDetails) => {\n        const nextValue = next || null\n        onValueChange?.(nextValue, eventDetails)\n        if (!eventDetails.isCanceled) setUncontrolledValue(nextValue)\n      }}\n      disabled={disabled}\n      readOnly={readOnly}\n      required={required}\n      autoFocus={autoFocus}\n      aria-describedby={ariaDescribedBy}\n      aria-invalid={ariaInvalid}\n      render={(inputProps, state) => (\n        <TimeFieldShell\n          {...props}\n          inputProps={inputProps}\n          inputRef={inputRef}\n          fieldInvalid={state.valid === false}\n          outOfRange={isOutOfRange(time, min, max)}\n          parts={parts}\n          setParts={changeParts}\n          granularity={granularity}\n          hourCycle={hourCycle}\n          locale={locale}\n          disabled={state.disabled}\n          readOnly={readOnly}\n          required={required}\n        />\n      )}\n    />\n  )\n}\n\ninterface TimeFieldShellProps\n  extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'>,\n    Omit<TimeFieldContextValue, 'invalid' | 'isEmpty' | 'moveFocus' | 'focusFirst'> {\n  inputProps: React.ComponentProps<'input'>\n  inputRef: React.RefObject<HTMLInputElement | null>\n  fieldInvalid: boolean\n  outOfRange: boolean\n  surface?: InputSurface\n  size?: InputSize\n}\n\nconst SEGMENT_SELECTOR = '[data-slot=time-field-segment]'\n\nfunction TimeFieldShell({\n  inputProps,\n  inputRef,\n  fieldInvalid,\n  outOfRange,\n  parts,\n  setParts,\n  granularity,\n  hourCycle,\n  locale,\n  disabled,\n  readOnly,\n  required,\n  ref,\n  className,\n  children,\n  onFocus,\n  onBlur,\n  onKeyDown,\n  onMouseDown,\n  onPaste,\n  ...props\n}: TimeFieldShellProps) {\n  const rootRef = React.useRef<HTMLDivElement | null>(null)\n  const generatedLabelId = React.useId()\n  const [focused, setFocused] = React.useState(false)\n  const [nativeLabelId, setNativeLabelId] = React.useState<string>()\n\n  const isFilled = formatTime(parts, granularity, hourCycle) !== null\n  // Only the parts on screen count: `second` and `period` are also kept while not shown\n  const isEmpty =\n    parts.hour === null &&\n    parts.minute === null &&\n    (granularity === 'minute' || parts.second === null) &&\n    (hourCycle === 24 || parts.period === null)\n  const isIncomplete = !isFilled && !isEmpty\n  const invalid =\n    fieldInvalid ||\n    outOfRange ||\n    (isIncomplete && !focused) ||\n    inputProps['aria-invalid'] === true ||\n    inputProps['aria-invalid'] === 'true'\n\n  // Without a value the browser has nothing to check, so a half-entered time would submit as empty.\n  React.useEffect(() => {\n    inputRef.current?.setCustomValidity(isIncomplete ? '请填写完整时间' : '')\n  }, [inputRef, isIncomplete])\n\n  // A plain <label htmlFor> names only the hidden input; point the group at the same label.\n  React.useEffect(() => {\n    const label = inputRef.current?.labels?.[0]\n    if (label && !label.id) label.id = generatedLabelId\n    setNativeLabelId(label?.id)\n  }, [inputRef, inputProps.id, generatedLabelId])\n\n  const getSegments = () =>\n    Array.from(rootRef.current?.querySelectorAll<HTMLElement>(SEGMENT_SELECTOR) ?? [])\n\n  const context: TimeFieldContextValue = {\n    parts,\n    setParts,\n    granularity,\n    hourCycle,\n    locale,\n    disabled,\n    readOnly,\n    required,\n    invalid,\n    isEmpty,\n    moveFocus(from, step) {\n      const segments = getSegments()\n      segments[segments.indexOf(from) + step]?.focus()\n    },\n    focusFirst() {\n      getSegments()[0]?.focus()\n    },\n  }\n\n  /** The hidden input passes focus on, so coming from it counts as coming from outside */\n  const staysInside = (event: React.FocusEvent<HTMLDivElement>) =>\n    event.relatedTarget !== inputRef.current && event.currentTarget.contains(event.relatedTarget)\n\n  /** Field reads focus, blur and Enter from its input, so report the group's events as the input's. */\n  function asInputEvent<Event extends React.SyntheticEvent>(event: Event) {\n    return Object.create(event, {\n      currentTarget: { value: inputRef.current },\n    }) as Event & { currentTarget: HTMLInputElement; target: HTMLInputElement }\n  }\n\n  const labelledBy =\n    props['aria-labelledby'] ??\n    (props['aria-label'] ? undefined : (inputProps['aria-labelledby'] ?? nativeLabelId))\n\n  return (\n    <TimeFieldContext.Provider value={context}>\n      <InputGroup\n        data-slot=\"time-field\"\n        aria-describedby={inputProps['aria-describedby']}\n        {...props}\n        data-disabled={disabled ? '' : undefined}\n        data-readonly={readOnly ? '' : undefined}\n        data-invalid={invalid ? '' : undefined}\n        data-filled={isFilled ? '' : undefined}\n        data-focused={focused ? '' : undefined}\n        aria-labelledby={labelledBy}\n        ref={(node) => {\n          rootRef.current = node\n          if (typeof ref === 'function') return ref(node)\n          if (ref) ref.current = node\n        }}\n        onFocus={(event) => {\n          onFocus?.(event)\n          if (event.target === inputRef.current || staysInside(event)) return\n          setFocused(true)\n          inputProps.onFocus?.(asInputEvent(event))\n        }}\n        onBlur={(event) => {\n          onBlur?.(event)\n          if (event.target === inputRef.current || staysInside(event)) return\n          setFocused(false)\n          inputProps.onBlur?.(asInputEvent(event))\n        }}\n        onKeyDown={(event) => {\n          onKeyDown?.(event)\n          if (event.key === 'Enter') inputProps.onKeyDown?.(asInputEvent(event) as never)\n        }}\n        onMouseDown={(event) => {\n          onMouseDown?.(event)\n          if (disabled || (event.target as Element).closest(`${SEGMENT_SELECTOR}, button`)) return\n          // Pressing the empty part of the pill goes to the first part still missing\n          event.preventDefault()\n          const segments = getSegments()\n          const next = segments.find((segment) => segment.hasAttribute('data-placeholder'))\n          ;(next ?? segments[0])?.focus()\n        }}\n        onPaste={(event) => {\n          onPaste?.(event)\n          if (disabled || readOnly || event.defaultPrevented) return\n          const pasted = parsePastedTime(event.clipboardData.getData('text'))\n          event.preventDefault()\n          if (pasted) setParts(pasted)\n        }}\n        className={cn(\n          'data-disabled:opacity-50 data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-glaze-coral-500',\n          className,\n        )}\n      >\n        {children ?? <TimeFieldSegments />}\n        <input\n          {...inputProps}\n          tabIndex={-1}\n          aria-hidden\n          // Reached through the label, `autoFocus` or a failed submit\n          onFocus={() => context.focusFirst()}\n          onBlur={undefined}\n          onKeyDown={undefined}\n          className=\"pointer-events-none absolute inset-x-0 bottom-0 h-px w-full opacity-0\"\n        />\n      </InputGroup>\n    </TimeFieldContext.Provider>\n  )\n}\n\n/** All parts in the order of the locale. */\nexport function TimeFieldSegments({ className, ...props }: React.ComponentProps<'div'>) {\n  const { locale, granularity, hourCycle } = useTimeFieldContext()\n  const layout = React.useMemo(\n    () => getLayout(locale, granularity, hourCycle),\n    [locale, granularity, hourCycle],\n  )\n  return (\n    <div\n      data-slot=\"time-field-segments\"\n      // Times read left to right in every script\n      dir=\"ltr\"\n      className={cn('flex min-w-0 flex-1 items-center tabular-nums', className)}\n      {...props}\n    >\n      {layout.map(({ part, text }, index) =>\n        part === 'literal' ? (\n          <TimeFieldSeparator key={index}>{text}</TimeFieldSeparator>\n        ) : (\n          <TimeFieldSegment key={part} part={part} />\n        ),\n      )}\n    </div>\n  )\n}\n\nexport function TimeFieldSeparator({ className, ...props }: React.ComponentProps<'span'>) {\n  return (\n    <span\n      data-slot=\"time-field-separator\"\n      aria-hidden\n      className={cn('px-px whitespace-pre text-glaze-n500 select-none', className)}\n      {...props}\n    />\n  )\n}\n\nconst PART_LABELS: Record<TimeFieldPart, string> = {\n  hour: '小时',\n  minute: '分钟',\n  second: '秒',\n  period: '上午或下午',\n}\n\nconst PAGE_STEP = { hour: 2, minute: 15, second: 15 }\n\nconst SEGMENT_CLASS =\n  'h-6 rounded-thumb px-1 text-center text-glaze-n900 caret-transparent outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] selection:bg-transparent focus:bg-glaze-accent-100 focus:text-glaze-accent-900 disabled:cursor-not-allowed'\n\nexport interface TimeFieldSegmentProps extends React.ComponentProps<'span'> {\n  /** Which part of the time to edit */\n  part: TimeFieldPart\n}\n\n/** One editable part. Digits fill it and move on; the arrow keys step it. */\nexport function TimeFieldSegment({ part, ...props }: TimeFieldSegmentProps) {\n  return part === 'period' ? (\n    <PeriodSegment {...props} />\n  ) : (\n    <NumberSegment {...(props as React.ComponentProps<'input'>)} part={part} />\n  )\n}\n\nfunction NumberSegment({\n  part,\n  className,\n  onKeyDown,\n  onFocus,\n  onBlur,\n  onClick,\n  ...props\n}: React.ComponentProps<'input'> & { part: 'hour' | 'minute' | 'second' }) {\n  const { parts, setParts, hourCycle, disabled, readOnly, required, invalid, moveFocus } =\n    useTimeFieldContext()\n  const inputRef = React.useRef<HTMLInputElement>(null)\n  // First digit while a second one may still follow\n  const [draft, setDraft] = React.useState<string | null>(null)\n\n  const isHour12 = part === 'hour' && hourCycle === 12\n  const min = isHour12 ? 1 : 0\n  const max = isHour12 ? 12 : part === 'hour' ? 23 : 59\n  const raw = parts[part]\n  const current = raw !== null && isHour12 ? raw % 12 || 12 : raw\n  const text = draft ?? (current === null ? '' : pad(current))\n\n  // Keep the whole part selected, so the next digit replaces it\n  React.useLayoutEffect(() => {\n    const input = inputRef.current\n    if (draft === null && input && input === document.activeElement) input.select()\n  }, [text, draft])\n\n  function setCurrent(next: number | null) {\n    if (part !== 'hour' || next === null) {\n      setParts({ ...parts, [part]: next })\n    } else if (isHour12) {\n      setParts({ ...parts, hour: (next % 12) + (parts.period === 'pm' ? 12 : 0) })\n    } else {\n      setParts({ ...parts, hour: next, period: next < 12 ? 'am' : 'pm' })\n    }\n  }\n\n  function step(amount: number) {\n    setDraft(null)\n    if (current === null) return setCurrent(amount > 0 ? min : max)\n    const count = max - min + 1\n    setCurrent(((((current - min + amount) % count) + count) % count) + min)\n  }\n\n  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {\n    const typed = event.currentTarget.value.normalize('NFKC')\n    const inserted = (event.nativeEvent as InputEvent).data?.normalize('NFKC')\n    // Dictation and keyboard suggestions insert a whole time at once\n    if (inserted && inserted.length > 2) {\n      const time = parsePastedTime(inserted)\n      if (time) {\n        setDraft(null)\n        setParts(time)\n      }\n      return\n    }\n    // Without a draft the new digits replace the part, wherever the caret was\n    let digits = (draft === null && inserted ? inserted : typed).replace(/\\D/g, '').slice(-2)\n    if (digits === '') {\n      if (typed === '') {\n        setDraft(null)\n        setCurrent(null)\n      }\n      return\n    }\n    if (Number(digits) > max) digits = digits.slice(-1)\n    const number = Number(digits)\n    if (digits.length === 2 || number * 10 > max) {\n      setDraft(null)\n      setCurrent(number < min ? max : number)\n      moveFocus(event.currentTarget, 1)\n    } else {\n      setDraft(digits)\n      setCurrent(number < min ? null : number)\n    }\n  }\n\n  return (\n    <input\n      ref={inputRef}\n      data-slot=\"time-field-segment\"\n      data-part={part}\n      data-placeholder={text === '' ? '' : undefined}\n      type=\"text\"\n      role=\"spinbutton\"\n      inputMode=\"numeric\"\n      autoComplete=\"off\"\n      placeholder=\"--\"\n      aria-label={PART_LABELS[part]}\n      aria-valuemin={min}\n      aria-valuemax={max}\n      aria-valuenow={current ?? undefined}\n      aria-valuetext={current === null ? '未填写' : pad(current)}\n      aria-invalid={invalid || undefined}\n      aria-required={required || undefined}\n      disabled={disabled}\n      readOnly={readOnly}\n      value={text}\n      onChange={handleChange}\n      onFocus={(event) => {\n        event.currentTarget.select()\n        onFocus?.(event)\n      }}\n      onBlur={(event) => {\n        setDraft(null)\n        onBlur?.(event)\n      }}\n      onClick={(event) => {\n        event.currentTarget.select()\n        onClick?.(event)\n      }}\n      onKeyDown={(event) => {\n        onKeyDown?.(event)\n        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return\n        const { key, currentTarget } = event\n        if (key === 'ArrowLeft') moveFocus(currentTarget, -1)\n        else if (key === 'ArrowRight') moveFocus(currentTarget, 1)\n        else if (readOnly) return\n        else if (key === 'ArrowUp') step(1)\n        else if (key === 'ArrowDown') step(-1)\n        else if (key === 'PageUp') step(PAGE_STEP[part])\n        else if (key === 'PageDown') step(-PAGE_STEP[part])\n        else if (key === 'Home' || key === 'End') {\n          setDraft(null)\n          setCurrent(key === 'Home' ? min : max)\n        } else if (key === 'Backspace' && text === '') moveFocus(currentTarget, -1)\n        else return\n        event.preventDefault()\n      }}\n      className={cn(SEGMENT_CLASS, 'w-[calc(2ch+0.5rem)] bg-transparent placeholder:text-glaze-n500', className)}\n      {...props}\n    />\n  )\n}\n\nfunction PeriodSegment({\n  className,\n  onKeyDown,\n  onClick,\n  ...props\n}: React.ComponentProps<'span'>) {\n  const { parts, setParts, locale, disabled, readOnly, required, invalid, moveFocus } =\n    useTimeFieldContext()\n  const { period } = parts\n  const text = period ? getPeriodText(locale, period) : null\n\n  function setPeriod(next: Period | null) {\n    const hour = parts.hour === null ? null : (parts.hour % 12) + (next === 'pm' ? 12 : 0)\n    setParts({ ...parts, hour, period: next })\n  }\n  const toggle = () => setPeriod(period === 'am' ? 'pm' : 'am')\n\n  return (\n    <span\n      data-slot=\"time-field-segment\"\n      data-part=\"period\"\n      data-placeholder={period ? undefined : ''}\n      role=\"spinbutton\"\n      tabIndex={disabled ? undefined : 0}\n      aria-label={PART_LABELS.period}\n      aria-valuemin={0}\n      aria-valuemax={1}\n      aria-valuenow={period ? (period === 'am' ? 0 : 1) : undefined}\n      aria-valuetext={text ?? '未填写'}\n      aria-invalid={invalid || undefined}\n      aria-required={required || undefined}\n      aria-disabled={disabled || undefined}\n      aria-readonly={readOnly || undefined}\n      onClick={(event) => {\n        onClick?.(event)\n        if (!disabled && !readOnly) toggle()\n      }}\n      onKeyDown={(event) => {\n        onKeyDown?.(event)\n        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return\n        const { key, currentTarget } = event\n        if (key === 'ArrowLeft') moveFocus(currentTarget, -1)\n        else if (key === 'ArrowRight') moveFocus(currentTarget, 1)\n        else if (readOnly) return\n        else if (key === 'ArrowUp' || key === 'ArrowDown' || key === ' ') toggle()\n        else if (key === 'Home' || key.toLowerCase() === 'a') setPeriod('am')\n        else if (key === 'End' || key.toLowerCase() === 'p') setPeriod('pm')\n        else if (key === 'Backspace' || key === 'Delete') {\n          if (period) setPeriod(null)\n          else moveFocus(currentTarget, -1)\n        } else return\n        event.preventDefault()\n      }}\n      className={cn(\n        SEGMENT_CLASS,\n        'inline-flex min-w-[calc(2ch+0.5rem)] items-center justify-center whitespace-nowrap select-none',\n        !period && 'text-glaze-n500',\n        className,\n      )}\n      {...props}\n    >\n      {text ?? '--'}\n    </span>\n  )\n}\n\n/** Clears every part; shown only while something is entered. */\nexport function TimeFieldClear({\n  onClick,\n  children,\n  ...props\n}: React.ComponentProps<typeof InputGroupButton>) {\n  const { isEmpty, setParts, disabled, readOnly, focusFirst } = useTimeFieldContext()\n  if (isEmpty || disabled || readOnly) return null\n  return (\n    <InputGroupButton\n      data-slot=\"time-field-clear\"\n      aria-label=\"清空\"\n      onClick={(event) => {\n        onClick?.(event)\n        setParts(EMPTY_PARTS)\n        focusFirst()\n      }}\n      {...props}\n    >\n      {children ?? <X size={14} weight=\"bold\" />}\n    </InputGroupButton>\n  )\n}\n"
   },
   "password-field": {
     "slug": "password-field",
@@ -7451,6 +8020,414 @@
       ]
     },
     "sourceCode": "import * as React from 'react'\nimport { Combobox as BaseCombobox } from '@base-ui/react/combobox'\nimport { CaretDown, Check, MagnifyingGlass, X } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupInput,\n  type InputSize,\n  type InputSurface,\n} from '@/components/ui/input'\nimport { CONTROL_SOFT, CONTROL_WHITE, POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'\n\nexport interface ComboboxInputProps\n  extends Omit<React.ComponentProps<typeof BaseCombobox.Input>, 'className' | 'size'> {\n  /** Goes on the input shell */\n  className?: string\n  /** Background: soft on white cards, white on the page background */\n  surface?: InputSurface\n  /** Height: sm 32px, md 40px */\n  size?: InputSize\n  /** Search icon on the left */\n  showIcon?: boolean\n  /** Expand button on the right */\n  showTrigger?: boolean\n  /** Clear button on the right when there is a value */\n  showClear?: boolean\n}\n\n/** Searchable select root; renders no DOM. */\nexport const Combobox = BaseCombobox.Root\n\n/** Input with search icon, clear and expand buttons. `className` goes on the shell, other props go on the input. */\nexport function ComboboxInput({\n  className,\n  surface = 'soft',\n  size = 'md',\n  showIcon = true,\n  showTrigger = true,\n  showClear = true,\n  children,\n  disabled,\n  ...props\n}: ComboboxInputProps) {\n  return (\n    <BaseCombobox.InputGroup\n      render={\n        <InputGroup\n          data-slot=\"combobox-input\"\n          surface={surface}\n          size={size}\n          className={className}\n        />\n      }\n    >\n      {showIcon && (\n        <InputGroupAddon>\n          <MagnifyingGlass size={15} />\n        </InputGroupAddon>\n      )}\n      <BaseCombobox.Input render={<InputGroupInput />} disabled={disabled} {...props} />\n      {(showClear || showTrigger) && (\n        <InputGroupAddon align=\"inline-end\">\n          {showClear && <ComboboxClear disabled={disabled} />}\n          {showTrigger && <ComboboxTrigger disabled={disabled} />}\n        </InputGroupAddon>\n      )}\n      {children}\n    </BaseCombobox.InputGroup>\n  )\n}\n\nconst ICON_BUTTON =\n  'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-50'\n\nexport function ComboboxTrigger({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseCombobox.Trigger>) {\n  return (\n    <BaseCombobox.Trigger\n      data-slot=\"combobox-trigger\"\n      aria-label=\"展开列表\"\n      className={cn(ICON_BUTTON, className)}\n      {...props}\n    >\n      {children ?? <CaretDown size={14} weight=\"bold\" />}\n    </BaseCombobox.Trigger>\n  )\n}\n\nexport function ComboboxClear({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseCombobox.Clear>) {\n  return (\n    <BaseCombobox.Clear\n      data-slot=\"combobox-clear\"\n      aria-label=\"清空\"\n      className={cn(ICON_BUTTON, 'hover:bg-glaze-n100', className)}\n      {...props}\n    >\n      {children ?? <X size={14} weight=\"bold\" />}\n    </BaseCombobox.Clear>\n  )\n}\n\nexport interface ComboboxContentProps\n  extends React.ComponentProps<typeof BaseCombobox.Popup>,\n    Pick<\n      React.ComponentProps<typeof BaseCombobox.Positioner>,\n      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor'\n    > {}\n\n/** Dropdown panel. `className` goes on the panel. */\nexport function ComboboxContent({\n  side,\n  sideOffset = 8,\n  align,\n  alignOffset,\n  anchor,\n  className,\n  ...props\n}: ComboboxContentProps) {\n  return (\n    <BaseCombobox.Portal>\n      <BaseCombobox.Positioner\n        side={side}\n        sideOffset={sideOffset}\n        align={align}\n        alignOffset={alignOffset}\n        anchor={anchor}\n        className=\"z-50\"\n      >\n        <BaseCombobox.Popup\n          data-slot=\"combobox-content\"\n          className={cn(\n            POPUP_SURFACE,\n            POPUP_TRANSITION_CLASS,\n            'w-(--anchor-width) overflow-hidden p-1.5',\n            className,\n          )}\n          {...props}\n        />\n      </BaseCombobox.Positioner>\n    </BaseCombobox.Portal>\n  )\n}\n\nexport function ComboboxList({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseCombobox.List>) {\n  return (\n    <BaseCombobox.List\n      data-slot=\"combobox-list\"\n      className={cn('max-h-60 overflow-y-auto', className)}\n      {...props}\n    />\n  )\n}\n\nexport function ComboboxEmpty({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseCombobox.Empty>) {\n  return (\n    <BaseCombobox.Empty\n      data-slot=\"combobox-empty\"\n      className={cn('px-3 py-5 text-center text-sm text-glaze-n500 empty:hidden', className)}\n      {...props}\n    />\n  )\n}\n\nexport function ComboboxItem({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof BaseCombobox.Item>) {\n  return (\n    <BaseCombobox.Item\n      data-slot=\"combobox-item\"\n      className={cn(\n        'flex cursor-pointer items-center justify-between gap-2 rounded-item px-3 py-2 text-sm text-glaze-n900 select-none outline-none',\n        'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',\n        'data-highlighted:bg-glaze-n50',\n        'data-selected:bg-glaze-accent-100/70 data-selected:font-semibold data-selected:text-glaze-accent-900',\n        'data-disabled:pointer-events-none data-disabled:opacity-40',\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex min-w-0 items-center gap-2\">{children}</div>\n      <BaseCombobox.ItemIndicator\n        data-slot=\"combobox-item-indicator\"\n        className=\"shrink-0 text-glaze-accent-700\"\n      >\n        <Check size={15} weight=\"bold\" />\n      </BaseCombobox.ItemIndicator>\n    </BaseCombobox.Item>\n  )\n}\n\nexport function ComboboxGroup({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseCombobox.Group>) {\n  return <BaseCombobox.Group data-slot=\"combobox-group\" className={className} {...props} />\n}\n\nexport function ComboboxLabel({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseCombobox.GroupLabel>) {\n  return (\n    <BaseCombobox.GroupLabel\n      data-slot=\"combobox-label\"\n      className={cn(\n        'px-3 py-1.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function ComboboxSeparator({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseCombobox.Separator>) {\n  return (\n    <BaseCombobox.Separator\n      data-slot=\"combobox-separator\"\n      className={cn('my-1 h-px bg-glaze-n150', className)}\n      {...props}\n    />\n  )\n}\n\nexport function ComboboxCollection(props: React.ComponentProps<typeof BaseCombobox.Collection>) {\n  return <BaseCombobox.Collection {...props} />\n}\n\nexport function ComboboxValue(props: React.ComponentProps<typeof BaseCombobox.Value>) {\n  return <BaseCombobox.Value {...props} />\n}\n\nexport interface ComboboxChipsProps extends React.ComponentProps<typeof BaseCombobox.Chips> {\n  /** Background: soft on white cards, white on the page background */\n  surface?: InputSurface\n}\n\n/** Shell holding selected chips and the input in multi-select; pass it the ref from useComboboxAnchor(), and pass the same ref to ComboboxContent's anchor. */\nexport function ComboboxChips({ surface = 'soft', className, ...props }: ComboboxChipsProps) {\n  return (\n    <BaseCombobox.Chips\n      data-slot=\"combobox-chips\"\n      className={cn(\n        'flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-[20px] border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',\n        surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport interface ComboboxChipProps extends React.ComponentProps<typeof BaseCombobox.Chip> {\n  /** Remove button on the right of a chip */\n  showRemove?: boolean\n}\n\nexport function ComboboxChip({\n  showRemove = true,\n  className,\n  children,\n  ...props\n}: ComboboxChipProps) {\n  return (\n    <BaseCombobox.Chip\n      data-slot=\"combobox-chip\"\n      className={cn(\n        'inline-flex items-center gap-1 rounded-full bg-glaze-accent-100 py-1 pr-1.5 pl-2.5 text-xs font-medium text-glaze-accent-900',\n        className,\n      )}\n      {...props}\n    >\n      {children}\n      {showRemove && (\n        <BaseCombobox.ChipRemove\n          data-slot=\"combobox-chip-remove\"\n          aria-label=\"移除\"\n          className=\"glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-accent-300/60\"\n        >\n          <X size={14} weight=\"bold\" />\n        </BaseCombobox.ChipRemove>\n      )}\n    </BaseCombobox.Chip>\n  )\n}\n\nexport function ComboboxChipsInput({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseCombobox.Input>) {\n  return (\n    <BaseCombobox.Input\n      data-slot=\"combobox-chips-input\"\n      className={cn(\n        'min-w-20 flex-1 bg-transparent px-1 text-sm text-glaze-n900 outline-none placeholder:text-glaze-n500',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport type TagRejectReason = 'invalid' | 'duplicate' | 'max-tags'\n\nexport interface TagRejection {\n  value: string\n  reason: TagRejectReason\n}\n\nexport interface ComboboxTagInputProps\n  extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {\n  /** Entered chips (controlled) */\n  value?: string[]\n  /** Default chips (uncontrolled) */\n  defaultValue?: string[]\n  /** Chips change callback */\n  onValueChange?: (tags: string[]) => void\n  /** Background: soft on white cards, white on the page background */\n  surface?: InputSurface\n  /** Input placeholder */\n  placeholder?: string\n  /** Separators that split input on paste or typing; defaults to comma, semicolon and newline */\n  delimiters?: RegExp\n  /** Custom validator; items returning false stay in the input, marked invalid */\n  validate?: (tag: string) => boolean\n  /** Called with the items that were not added, and why */\n  onReject?: (rejections: TagRejection[]) => void\n  /** Max number of chips */\n  maxTags?: number\n  /** Allows duplicate values */\n  allowDuplicates?: boolean\n  disabled?: boolean\n}\n\n/** Free-form tag / email chip input with the ComboboxChips look; Enter creates a chip, pasted lists are split, Backspace twice removes one. Text that can't be added stays in the input. */\nexport function ComboboxTagInput({\n  value: controlledValue,\n  defaultValue = [],\n  onValueChange,\n  surface = 'soft',\n  placeholder = '输入后按回车添加…',\n  delimiters = /[,，;\\n]+/,\n  validate,\n  onReject,\n  maxTags,\n  allowDuplicates = false,\n  disabled = false,\n  className,\n  ...props\n}: ComboboxTagInputProps) {\n  const [uncontrolled, setUncontrolled] = React.useState<string[]>(defaultValue)\n  const [draft, setDraft] = React.useState('')\n  const [invalid, setInvalid] = React.useState(false)\n  const [pendingDelete, setPendingDelete] = React.useState(false)\n  const inputRef = React.useRef<HTMLInputElement>(null)\n\n  const tags = controlledValue ?? uncontrolled\n\n  const commitTags = React.useCallback(\n    (next: string[]) => {\n      if (controlledValue === undefined) setUncontrolled(next)\n      onValueChange?.(next)\n    },\n    [controlledValue, onValueChange],\n  )\n\n  const addRaw = React.useCallback(\n    (raw: string) => {\n      const parts = raw\n        .split(delimiters)\n        .map((s) => s.trim())\n        .filter(Boolean)\n      if (parts.length === 0) return\n\n      const next = [...tags]\n      const rejections: TagRejection[] = []\n      for (const item of parts) {\n        if (!allowDuplicates && next.includes(item)) {\n          rejections.push({ value: item, reason: 'duplicate' })\n        } else if (validate && !validate(item)) {\n          rejections.push({ value: item, reason: 'invalid' })\n        } else if (maxTags !== undefined && next.length >= maxTags) {\n          rejections.push({ value: item, reason: 'max-tags' })\n        } else {\n          next.push(item)\n        }\n      }\n      if (next.length !== tags.length) {\n        commitTags(next)\n      }\n      // Keep what failed validation so it can be corrected instead of retyped.\n      const failed = rejections.filter((r) => r.reason === 'invalid').map((r) => r.value)\n      const separator = [',', ';', ' '].find((s) => delimiters.test(s)) ?? ','\n      setDraft(failed.join(separator === ' ' ? ' ' : `${separator} `))\n      setInvalid(failed.length > 0)\n      setPendingDelete(false)\n      if (rejections.length > 0) onReject?.(rejections)\n    },\n    [delimiters, tags, maxTags, allowDuplicates, validate, onReject, commitTags],\n  )\n\n  const removeAt = (index: number) => {\n    if (disabled) return\n    commitTags(tags.filter((_, i) => i !== index))\n    setPendingDelete(false)\n  }\n\n  return (\n    <div\n      data-slot=\"combobox-tag-input\"\n      data-disabled={disabled ? '' : undefined}\n      data-invalid={invalid ? '' : undefined}\n      onClick={() => inputRef.current?.focus()}\n      className={cn(\n        'flex min-h-10 w-full cursor-text flex-wrap items-center gap-1.5 rounded-[20px] border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',\n        surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,\n        invalid &&\n          'ring-2 ring-glaze-coral-500 ring-inset focus-within:ring-glaze-coral-500',\n        disabled && 'pointer-events-none opacity-50',\n        className,\n      )}\n      {...props}\n    >\n      {tags.map((tag, index) => {\n        const isArmed = pendingDelete && index === tags.length - 1\n        return (\n          <span\n            key={`${tag}-${index}`}\n            data-slot=\"combobox-chip\"\n            data-armed={isArmed ? '' : undefined}\n            className={cn(\n              'inline-flex items-center gap-1 rounded-full py-1 pr-1.5 pl-2.5 text-xs font-medium transition-colors',\n              isArmed\n                ? 'bg-glaze-coral-100 text-glaze-coral-900'\n                : 'bg-glaze-accent-100 text-glaze-accent-900',\n            )}\n          >\n            <span>{tag}</span>\n            <button\n              type=\"button\"\n              aria-label={`移除 ${tag}`}\n              disabled={disabled}\n              onClick={(e) => {\n                e.stopPropagation()\n                removeAt(index)\n              }}\n              className=\"glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10\"\n            >\n              <X size={13} weight=\"bold\" />\n            </button>\n          </span>\n        )\n      })}\n      <input\n        ref={inputRef}\n        type=\"text\"\n        value={draft}\n        aria-invalid={invalid || undefined}\n        disabled={disabled || (maxTags !== undefined && tags.length >= maxTags)}\n        placeholder={tags.length === 0 ? placeholder : undefined}\n        onChange={(e) => {\n          const val = e.target.value\n          // Split only when a separator is typed: text kept after a failed paste may already contain some.\n          const typed = (e.nativeEvent as InputEvent).data\n          setPendingDelete(false)\n          setInvalid(false)\n          if (typed && delimiters.test(typed)) {\n            addRaw(val)\n          } else {\n            setDraft(val)\n          }\n        }}\n        onKeyDown={(e) => {\n          if (e.key === 'Enter' && !e.nativeEvent.isComposing) {\n            if (draft.trim()) {\n              e.preventDefault()\n              addRaw(draft)\n            }\n          } else if (e.key === 'Backspace' && draft === '' && tags.length > 0) {\n            e.preventDefault()\n            if (pendingDelete) {\n              removeAt(tags.length - 1)\n            } else {\n              setPendingDelete(true)\n            }\n          } else {\n            setPendingDelete(false)\n          }\n        }}\n        onPaste={(e) => {\n          const pasted = e.clipboardData.getData('text')\n          if (delimiters.test(pasted)) {\n            e.preventDefault()\n            const { selectionStart, selectionEnd } = e.currentTarget\n            addRaw(\n              draft.slice(0, selectionStart ?? draft.length) +\n                pasted +\n                draft.slice(selectionEnd ?? draft.length),\n            )\n          }\n        }}\n        onBlur={() => {\n          setPendingDelete(false)\n          if (draft.trim()) addRaw(draft)\n        }}\n        className=\"min-w-20 flex-1 bg-transparent px-1 text-sm text-glaze-n900 outline-none placeholder:text-glaze-n500\"\n      />\n    </div>\n  )\n}\n\n/** Ref for the multi-select chip shell; pass it to ComboboxChips and to ComboboxContent's anchor. */\nexport function useComboboxAnchor() {\n  return React.useRef<HTMLDivElement | null>(null)\n}\n"
+  },
+  "trigger-menu": {
+    "slug": "trigger-menu",
+    "title": "TriggerMenu",
+    "cnTitle": "触发菜单",
+    "category": "selection",
+    "kind": "base-ui",
+    "baseUiSlug": "autocomplete",
+    "baseUiPackage": "@base-ui/react/autocomplete",
+    "description": "输入 @、/ 等字符时，在光标处弹出建议。",
+    "parts": [
+      "TriggerMenu",
+      "TriggerMenuInput",
+      "TriggerMenuContent",
+      "TriggerMenuStatus",
+      "TriggerMenuEmpty",
+      "TriggerMenuList",
+      "TriggerMenuItem",
+      "TriggerMenuGroup",
+      "TriggerMenuLabel",
+      "TriggerMenuCollection",
+      "TriggerMenuSeparator"
+    ],
+    "dataAttributes": [
+      {
+        "attr": "data-popup-open",
+        "desc": "建议列表已打开",
+        "descEn": "Present while the suggestions are open"
+      },
+      {
+        "attr": "data-highlighted",
+        "desc": "当前高亮的建议",
+        "descEn": "Present on the highlighted suggestion"
+      },
+      {
+        "attr": "data-disabled",
+        "desc": "禁用的建议或输入框",
+        "descEn": "Present on disabled suggestions or a disabled input"
+      }
+    ],
+    "cssVars": [
+      "--glaze-shadow-overlay"
+    ],
+    "descriptionEn": "Suggestions at the caret, opened by typing a character such as @ or /.",
+    "baseUiUrl": "https://base-ui.com/react/components/autocomplete",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/autocomplete",
+      "@glaze/style",
+      "@glaze/textarea"
+    ],
+    "guidance": {
+      "whenToUse": [
+        "评论、聊天等多行文本里用 @ 提到人、用 # 引用条目、用 / 选择命令",
+        "一个输入框里有多种触发字符，各自对应不同的建议"
+      ],
+      "whenToUseEn": [
+        "Comments and chat where @ mentions people, # links an item, or / picks a command",
+        "One input with several trigger characters, each with its own suggestions"
+      ],
+      "alternatives": [
+        {
+          "slug": "autocomplete",
+          "title": "Autocomplete",
+          "cnTitle": "自动补全",
+          "when": "建议针对整个输入框的内容，而不是其中一段",
+          "whenEn": "Suggestions for the whole input instead of a part of its text"
+        },
+        {
+          "slug": "command",
+          "title": "Command",
+          "cnTitle": "命令面板",
+          "when": "全局搜索、跳转页面或执行命令",
+          "whenEn": "Global search, page navigation, or running commands"
+        },
+        {
+          "slug": "menu",
+          "title": "Menu",
+          "cnTitle": "下拉菜单",
+          "when": "点按钮打开操作列表",
+          "whenEn": "A list of actions opened from a button"
+        }
+      ],
+      "accessibility": {
+        "keys": [
+          {
+            "key": "↑ / ↓",
+            "desc": "在建议间移动高亮，焦点留在输入框",
+            "descEn": "Move the highlight while focus stays in the input"
+          },
+          {
+            "key": "Enter / Tab",
+            "desc": "用高亮的建议替换触发字符和后面的文字",
+            "descEn": "Replace the trigger and the text after it with the highlighted suggestion"
+          },
+          {
+            "key": "Esc",
+            "desc": "关闭建议，保留已输入的文字",
+            "descEn": "Close the suggestions and keep the typed text"
+          }
+        ],
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+      }
+    },
+    "api": {
+      "exportedComponents": [
+        "TriggerMenu",
+        "TriggerMenuInput",
+        "TriggerMenuContent",
+        "TriggerMenuList",
+        "TriggerMenuItem",
+        "TriggerMenuEmpty",
+        "TriggerMenuStatus",
+        "TriggerMenuGroup",
+        "TriggerMenuLabel",
+        "TriggerMenuSeparator",
+        "TriggerMenuCollection"
+      ],
+      "sections": [
+        {
+          "name": "TriggerMenu",
+          "extends": "TriggerMenuProps<Item>",
+          "props": [
+            {
+              "name": "triggers",
+              "type": "readonly TriggerMenuTrigger<Item>[]",
+              "required": true,
+              "defaultValue": null,
+              "description": "Characters to watch for, each with its own suggestions",
+              "descriptionZh": "触发字符，以及各自的建议"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Text of the input",
+              "descriptionZh": "输入框的文字"
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "required": false,
+              "defaultValue": "''",
+              "description": "Initial text when uncontrolled",
+              "descriptionZh": "非受控时的初始文字"
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: string, eventDetails: TriggerMenuChangeEventDetails) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called when the text changes, by typing or by a pick",
+              "descriptionZh": "输入或选中建议使文字变化时调用"
+            },
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called when the menu opens or closes",
+              "descriptionZh": "菜单打开或关闭时调用"
+            },
+            {
+              "name": "onQueryChange",
+              "type": "(query: TriggerMenuQuery | null) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called with the text after the trigger, and `null` when the menu closes; use it to load suggestions",
+              "descriptionZh": "触发字符后面的文字变化时调用，菜单关闭时传入 `null`；可用来加载建议"
+            },
+            {
+              "name": "onItemSelect",
+              "type": "(item: Item, trigger: string) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called after a suggestion is picked, such as to run a command",
+              "descriptionZh": "选中建议后调用，例如执行命令"
+            },
+            {
+              "name": "itemToStringValue",
+              "type": "(item: Item) => string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Text used to match and insert an item; not needed for strings or `{ value, label }` items",
+              "descriptionZh": "用来匹配和插入的文字；字符串或 `{ value, label }` 形式的数据不用传"
+            },
+            {
+              "name": "itemToInsertText",
+              "type": "(item: Item, trigger: string) => string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Text that replaces the trigger and the query; the trigger, the item text and a space by default",
+              "descriptionZh": "替换触发字符和后面文字的内容，默认是触发字符、建议文字加一个空格"
+            },
+            {
+              "name": "filter",
+              "type": "((item: Item, query: string) => boolean) | null",
+              "required": false,
+              "defaultValue": null,
+              "description": "Custom match; `null` shows every item, for suggestions filtered on the server",
+              "descriptionZh": "自定义匹配；传 `null` 显示全部，用于服务器已筛选的数据"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Identifies the input when a form is submitted",
+              "descriptionZh": "表单提交时的字段名"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "readOnly",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "name": "TriggerMenuInput",
+          "extends": "React.ComponentProps<typeof BaseAutocomplete.Input>",
+          "props": []
+        },
+        {
+          "name": "TriggerMenuContent",
+          "extends": "",
+          "props": []
+        },
+        {
+          "name": "TriggerMenuList",
+          "extends": "React.ComponentProps<typeof AutocompleteList>",
+          "props": []
+        },
+        {
+          "name": "TriggerMenuItem",
+          "extends": "React.ComponentProps<typeof AutocompleteItem>",
+          "props": []
+        },
+        {
+          "name": "TriggerMenuEmpty",
+          "extends": "React.ComponentProps<typeof AutocompleteEmpty>",
+          "props": []
+        },
+        {
+          "name": "TriggerMenuStatus",
+          "extends": "React.ComponentProps<typeof BaseAutocomplete.Status>",
+          "props": []
+        },
+        {
+          "name": "TriggerMenuGroup",
+          "extends": "React.ComponentProps<typeof AutocompleteGroup>",
+          "props": []
+        },
+        {
+          "name": "TriggerMenuLabel",
+          "extends": "React.ComponentProps<typeof AutocompleteLabel>",
+          "props": []
+        },
+        {
+          "name": "TriggerMenuSeparator",
+          "extends": "React.ComponentProps<typeof AutocompleteSeparator>",
+          "props": []
+        },
+        {
+          "name": "TriggerMenuCollection",
+          "extends": "React.ComponentProps<typeof AutocompleteCollection>",
+          "props": []
+        }
+      ],
+      "helperInterfaces": [
+        {
+          "name": "TriggerMenuTrigger",
+          "extends": "",
+          "props": [
+            {
+              "name": "char",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "Character that opens the menu, such as `@`"
+            },
+            {
+              "name": "items",
+              "type": "readonly Item[] | readonly { items: readonly Item[] }[]",
+              "required": true,
+              "defaultValue": null,
+              "description": "Suggestions, or groups shaped `{ value, items }`. With `{ value, label }` items, `label` is matched and inserted"
+            },
+            {
+              "name": "position",
+              "type": "'word' | 'line'",
+              "required": false,
+              "defaultValue": null,
+              "description": "Where the character counts: at the start of a `word`, or only at the start of a `line`"
+            }
+          ]
+        },
+        {
+          "name": "TriggerMenuQuery",
+          "extends": "",
+          "props": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "Character that opened the menu"
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "Text typed after it"
+            }
+          ]
+        },
+        {
+          "name": "TriggerMatch",
+          "extends": "TriggerMenuQuery",
+          "props": [
+            {
+              "name": "start",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": "Index of the trigger character in the text"
+            }
+          ]
+        },
+        {
+          "name": "TriggerMenuContextValue",
+          "extends": "",
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "inputRef",
+              "type": "React.RefObject<HTMLTextAreaElement | null>",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "pressedItemRef",
+              "type": "React.RefObject<unknown>",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "anchor",
+              "type": "AutocompleteContentProps['anchor']",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "onCaretMove",
+              "type": "() => void",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "typeAliases": [
+        {
+          "name": "TriggerMenuChangeEventDetails",
+          "definition": "BaseAutocomplete.Root.ChangeEventDetails",
+          "description": ""
+        }
+      ]
+    },
+    "sourceCode": "import * as React from 'react'\nimport { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'\nimport { cn } from 'cn'\nimport {\n  AutocompleteCollection,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteGroup,\n  AutocompleteItem,\n  AutocompleteLabel,\n  AutocompleteList,\n  AutocompleteSeparator,\n  type AutocompleteContentProps,\n} from '@/components/ui/autocomplete'\nimport { Textarea } from '@/components/ui/textarea'\n\nexport type TriggerMenuChangeEventDetails = BaseAutocomplete.Root.ChangeEventDetails\n\nexport interface TriggerMenuTrigger<Item> {\n  /** Character that opens the menu, such as `@` */\n  char: string\n  /** Suggestions, or groups shaped `{ value, items }`. With `{ value, label }` items, `label` is matched and inserted */\n  items: readonly Item[] | readonly { items: readonly Item[] }[]\n  /** Where the character counts: at the start of a `word`, or only at the start of a `line` */\n  position?: 'word' | 'line'\n}\n\nexport interface TriggerMenuQuery {\n  /** Character that opened the menu */\n  trigger: string\n  /** Text typed after it */\n  query: string\n}\n\nexport interface TriggerMenuProps<Item> {\n  /** Characters to watch for, each with its own suggestions */\n  triggers: readonly TriggerMenuTrigger<Item>[]\n  /** Text of the input */\n  value?: string\n  /** Initial text when uncontrolled */\n  defaultValue?: string\n  /** Called when the text changes, by typing or by a pick */\n  onValueChange?: (value: string, eventDetails: TriggerMenuChangeEventDetails) => void\n  /** Called when the menu opens or closes */\n  onOpenChange?: (open: boolean) => void\n  /** Called with the text after the trigger, and `null` when the menu closes; use it to load suggestions */\n  onQueryChange?: (query: TriggerMenuQuery | null) => void\n  /** Called after a suggestion is picked, such as to run a command */\n  onItemSelect?: (item: Item, trigger: string) => void\n  /** Text used to match and insert an item; not needed for strings or `{ value, label }` items */\n  itemToStringValue?: (item: Item) => string\n  /** Text that replaces the trigger and the query; the trigger, the item text and a space by default */\n  itemToInsertText?: (item: Item, trigger: string) => string\n  /** Custom match; `null` shows every item, for suggestions filtered on the server */\n  filter?: ((item: Item, query: string) => boolean) | null\n  /** Identifies the input when a form is submitted */\n  name?: string\n  disabled?: boolean\n  readOnly?: boolean\n  required?: boolean\n  children?: React.ReactNode\n}\n\ninterface TriggerMatch extends TriggerMenuQuery {\n  /** Index of the trigger character in the text */\n  start: number\n}\n\ninterface TriggerMenuContextValue {\n  open: boolean\n  inputRef: React.RefObject<HTMLTextAreaElement | null>\n  pressedItemRef: React.RefObject<unknown>\n  anchor: AutocompleteContentProps['anchor']\n  onCaretMove: () => void\n}\n\nconst TriggerMenuContext = React.createContext<TriggerMenuContextValue | null>(null)\n\nfunction useTriggerMenuContext() {\n  const context = React.useContext(TriggerMenuContext)\n  if (!context) throw new Error('TriggerMenu parts must be used inside <TriggerMenu>.')\n  return context\n}\n\n// Not after a Latin letter, digit or symbol, so `a@b.com` and `https://` stay plain text.\n// Chinese and Japanese put no space before a mention, so any other script counts as a word start.\nconst WORD_START = /^$|[\\s([{\"'<]$|[^\\x00-\\x7f]$/\n\n/** The trigger the caret is in, if any. */\nfunction findMatch(\n  text: string,\n  caret: number,\n  triggers: readonly TriggerMenuTrigger<unknown>[],\n): TriggerMatch | null {\n  const before = text.slice(0, caret)\n  let match: TriggerMatch | null = null\n  for (const { char, position = 'word' } of triggers) {\n    const start = before.lastIndexOf(char)\n    if (start < 0 || (match && start < match.start)) continue\n    const query = before.slice(start + char.length)\n    if (/\\s/.test(query)) continue\n    const lead = before.slice(0, start)\n    const line = lead.slice(lead.lastIndexOf('\\n') + 1)\n    if (position === 'line' ? line.trim() !== '' : !WORD_START.test(line)) continue\n    match = { trigger: char, query, start }\n  }\n  return match\n}\n\nconst MIRRORED_STYLES = [\n  'direction',\n  'boxSizing',\n  'borderTopWidth',\n  'borderRightWidth',\n  'borderBottomWidth',\n  'borderLeftWidth',\n  'borderStyle',\n  'paddingTop',\n  'paddingRight',\n  'paddingBottom',\n  'paddingLeft',\n  'fontStyle',\n  'fontVariant',\n  'fontWeight',\n  'fontStretch',\n  'fontSize',\n  'fontFamily',\n  'lineHeight',\n  'letterSpacing',\n  'wordSpacing',\n  'tabSize',\n  'textAlign',\n  'textIndent',\n  'textTransform',\n] as const\n\n/** A textarea does not expose character positions, so lay the same text out in a hidden copy. */\nfunction getCharacterRect(input: HTMLTextAreaElement | HTMLInputElement, index: number) {\n  const computed = getComputedStyle(input)\n  const isSingleLine = input.tagName === 'INPUT'\n  const mirror = document.createElement('div')\n  for (const property of MIRRORED_STYLES) mirror.style[property] = computed[property]\n  Object.assign(mirror.style, {\n    position: 'fixed',\n    top: '0',\n    left: '0',\n    visibility: 'hidden',\n    // Leaves out the scrollbar, which also narrows the lines of the textarea\n    width: `${input.clientWidth + parseFloat(computed.borderLeftWidth) + parseFloat(computed.borderRightWidth)}px`,\n    boxSizing: 'border-box',\n    whiteSpace: isSingleLine ? 'pre' : 'pre-wrap',\n    overflowWrap: isSingleLine ? 'normal' : 'break-word',\n  })\n  mirror.textContent = input.value.slice(0, index)\n  const marker = document.createElement('span')\n  // The rest of the word decides where the line wraps\n  marker.textContent = input.value.slice(index) || '.'\n  mirror.append(marker)\n  document.body.append(mirror)\n  const left = marker.offsetLeft - input.scrollLeft\n  const top = marker.offsetTop - input.scrollTop\n  const height = parseFloat(computed.lineHeight) || parseFloat(computed.fontSize) * 1.4\n  mirror.remove()\n\n  const rect = input.getBoundingClientRect()\n  return isSingleLine\n    ? new DOMRect(rect.left + left, rect.top, 0, rect.height)\n    : new DOMRect(rect.left + left, rect.top + top, 0, height)\n}\n\n/** Replaces a range the way typing does, which keeps undo working and fires a normal input event. */\nfunction replaceText(input: HTMLTextAreaElement, start: number, end: number, text: string) {\n  input.focus()\n  input.setSelectionRange(start, end)\n  const isReplaced = text\n    ? document.execCommand('insertText', false, text)\n    : document.execCommand('delete')\n  if (isReplaced) return\n  input.setRangeText(text, start, end, 'end')\n  input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: text }))\n}\n\n/**\n * Suggestions that open while typing after a character such as `@` or `/`, next to the text.\n * Renders no DOM. Built on Base UI Autocomplete, so focus stays in the input.\n */\nexport function TriggerMenu<Item>({\n  triggers,\n  value: valueProp,\n  defaultValue = '',\n  onValueChange,\n  onOpenChange,\n  onQueryChange,\n  onItemSelect,\n  itemToStringValue,\n  itemToInsertText,\n  filter,\n  children,\n  ...props\n}: TriggerMenuProps<Item>) {\n  const inputRef = React.useRef<HTMLTextAreaElement | null>(null)\n  const pressedItemRef = React.useRef<unknown>(undefined)\n  const highlightedItemRef = React.useRef<Item | undefined>(undefined)\n  const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)\n  const value = valueProp ?? uncontrolledValue\n\n  // Kept after closing, so the list doesn't change while it fades out\n  const [match, setMatch] = React.useState<TriggerMatch | null>(null)\n  const [isOpen, setIsOpen] = React.useState(false)\n  // Start of a trigger the user closed; it stays closed until they leave it\n  const dismissedStartRef = React.useRef<number | null>(null)\n  const queryRef = React.useRef<TriggerMatch | null>(null)\n\n  // The text can change from outside, such as when a form is sent\n  const isMatchInText =\n    match !== null &&\n    value.startsWith(match.trigger + match.query, match.start)\n  const open = isOpen && isMatchInText && !props.disabled && !props.readOnly\n\n  const { contains } = BaseAutocomplete.useFilter()\n  const activeTrigger = triggers.find((trigger) => trigger.char === match?.trigger)\n  const query = match?.query ?? ''\n\n  function getItemText(item: Item): string {\n    if (itemToStringValue) return itemToStringValue(item)\n    if (item !== null && typeof item === 'object') {\n      const { label, value: itemValue } = item as { label?: unknown; value?: unknown }\n      return String(label ?? itemValue ?? '')\n    }\n    return String(item)\n  }\n\n  function updateMatch(next: TriggerMatch | null) {\n    if (next?.start !== dismissedStartRef.current) dismissedStartRef.current = null\n    const active = dismissedStartRef.current === null ? next : null\n    const previous = queryRef.current\n    queryRef.current = active\n    if (active) setMatch(active)\n    setIsOpen(active !== null)\n    if (previous?.trigger !== active?.trigger || previous?.query !== active?.query) {\n      onQueryChange?.(active && { trigger: active.trigger, query: active.query })\n    }\n    if ((previous === null) !== (active === null)) onOpenChange?.(active !== null)\n  }\n\n  function close() {\n    dismissedStartRef.current = queryRef.current?.start ?? null\n    updateMatch(queryRef.current)\n  }\n\n  function pickItem(item: Item) {\n    const input = inputRef.current\n    const active = queryRef.current\n    if (!input || !active) return\n    const end = active.start + active.trigger.length + active.query.length\n    const text =\n      itemToInsertText?.(item, active.trigger) ?? `${active.trigger}${getItemText(item)} `\n    close()\n    replaceText(input, active.start, end, text)\n    onItemSelect?.(item, active.trigger)\n  }\n\n  const start = match?.start ?? 0\n  const anchor = React.useCallback(() => {\n    const input = inputRef.current\n    if (!input) return null\n    return {\n      contextElement: input,\n      getBoundingClientRect: () => getCharacterRect(input, start),\n    }\n  }, [start])\n\n  const context: TriggerMenuContextValue = {\n    open,\n    inputRef,\n    pressedItemRef,\n    anchor,\n    onCaretMove() {\n      const input = inputRef.current\n      // Moving the caret can leave a trigger but never opens one; only typing does\n      if (!input || !queryRef.current) return\n      const next =\n        input.selectionStart === input.selectionEnd\n          ? findMatch(input.value, input.selectionStart, triggers)\n          : null\n      updateMatch(next?.start === queryRef.current.start ? next : null)\n    },\n  }\n\n  return (\n    <TriggerMenuContext.Provider value={context}>\n      <BaseAutocomplete.Root<Item>\n        {...props}\n        items={(activeTrigger?.items ?? []) as readonly Item[]}\n        itemToStringValue={getItemText}\n        filter={\n          filter === null\n            ? null\n            : (item) => (filter ? filter(item, query) : contains(item, query, getItemText))\n        }\n        autoHighlight=\"always\"\n        value={value}\n        onValueChange={(next, eventDetails) => {\n          // Base UI would fill the whole input with the item; only the trigger is replaced here\n          if (eventDetails.reason === 'item-press') {\n            const item = (pressedItemRef.current ?? highlightedItemRef.current) as Item | undefined\n            pressedItemRef.current = undefined\n            if (item !== undefined) pickItem(item)\n            return\n          }\n          onValueChange?.(next, eventDetails)\n          if (eventDetails.isCanceled) return\n          setUncontrolledValue(next)\n          updateMatch(findMatch(next, inputRef.current?.selectionStart ?? next.length, triggers))\n        }}\n        open={open}\n        onOpenChange={(nextOpen, eventDetails) => {\n          // Base UI asks to open on any typing; the text before the caret decides instead\n          if (nextOpen) {\n            if (!queryRef.current) eventDetails.cancel()\n          } else {\n            close()\n          }\n        }}\n        onItemHighlighted={(item) => {\n          highlightedItemRef.current = item\n        }}\n      >\n        {children}\n      </BaseAutocomplete.Root>\n    </TriggerMenuContext.Provider>\n  )\n}\n\n/** The text field, a Textarea by default. Use another one with `render={<AiPromptInputTextarea />}`. */\nexport function TriggerMenuInput({\n  render = <Textarea />,\n  ref,\n  onKeyDown,\n  onSelect,\n  ...props\n}: React.ComponentProps<typeof BaseAutocomplete.Input>) {\n  const { open, inputRef, onCaretMove } = useTriggerMenuContext()\n  return (\n    <BaseAutocomplete.Input\n      data-slot=\"trigger-menu-input\"\n      render={render}\n      ref={(node) => {\n        inputRef.current = node as HTMLTextAreaElement | null\n        if (typeof ref === 'function') return ref(node)\n        if (ref) ref.current = node\n      }}\n      onSelect={(event) => {\n        onSelect?.(event)\n        onCaretMove()\n      }}\n      onKeyDown={(event) => {\n        onKeyDown?.(event)\n        const { key, nativeEvent, currentTarget } = event\n        // Without a menu this is a plain text field, where Escape must not clear the text and\n        // Home and End go to the ends of the line. An IME also uses these keys itself.\n        if (!open || nativeEvent.isComposing || key === 'Home' || key === 'End') {\n          event.preventBaseUIHandler()\n          return\n        }\n        if (key === 'Tab' && !event.shiftKey) {\n          const highlighted = currentTarget.getAttribute('aria-activedescendant')\n          const item = highlighted && document.getElementById(highlighted)\n          if (item) {\n            event.preventDefault()\n            event.preventBaseUIHandler()\n            item.click()\n          }\n        }\n      }}\n      {...props}\n    />\n  )\n}\n\n/** Suggestion panel at the trigger character; positioning props (`side`, `align`, ...) go here directly. */\nexport function TriggerMenuContent({ className, ...props }: AutocompleteContentProps) {\n  const { anchor } = useTriggerMenuContext()\n  return (\n    <AutocompleteContent\n      data-slot=\"trigger-menu-content\"\n      align=\"start\"\n      anchor={anchor}\n      className={cn('w-64', className)}\n      {...props}\n    />\n  )\n}\n\nexport function TriggerMenuList(props: React.ComponentProps<typeof AutocompleteList>) {\n  return <AutocompleteList data-slot=\"trigger-menu-list\" {...props} />\n}\n\nexport function TriggerMenuItem({\n  value,\n  onClick,\n  className,\n  ...props\n}: React.ComponentProps<typeof AutocompleteItem>) {\n  const { pressedItemRef } = useTriggerMenuContext()\n  return (\n    <AutocompleteItem\n      data-slot=\"trigger-menu-item\"\n      value={value}\n      onClick={(event) => {\n        onClick?.(event)\n        pressedItemRef.current = value\n      }}\n      className={cn('flex items-center gap-2 [&>svg]:shrink-0 [&>svg]:opacity-75', className)}\n      {...props}\n    />\n  )\n}\n\n/** Message shown when nothing matches. */\nexport function TriggerMenuEmpty(props: React.ComponentProps<typeof AutocompleteEmpty>) {\n  return <AutocompleteEmpty data-slot=\"trigger-menu-empty\" {...props} />\n}\n\n/** Message announced to screen readers, such as while suggestions load. */\nexport function TriggerMenuStatus({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseAutocomplete.Status>) {\n  return (\n    <BaseAutocomplete.Status\n      data-slot=\"trigger-menu-status\"\n      className={cn('px-3 py-2 text-sm text-glaze-n600 empty:hidden', className)}\n      {...props}\n    />\n  )\n}\n\nexport function TriggerMenuGroup(props: React.ComponentProps<typeof AutocompleteGroup>) {\n  return <AutocompleteGroup data-slot=\"trigger-menu-group\" {...props} />\n}\n\nexport function TriggerMenuLabel(props: React.ComponentProps<typeof AutocompleteLabel>) {\n  return <AutocompleteLabel data-slot=\"trigger-menu-label\" {...props} />\n}\n\nexport function TriggerMenuSeparator(props: React.ComponentProps<typeof AutocompleteSeparator>) {\n  return <AutocompleteSeparator data-slot=\"trigger-menu-separator\" {...props} />\n}\n\n/** Renders the items of a group. */\nexport function TriggerMenuCollection(props: React.ComponentProps<typeof AutocompleteCollection>) {\n  return <AutocompleteCollection {...props} />\n}\n"
   },
   "autocomplete": {
     "slug": "autocomplete",
@@ -19117,7 +20094,7 @@
         }
       ]
     },
-    "sourceCode": "import * as React from 'react'\nimport {\n  ArrowUp,\n  FileText,\n  Image as ImageIcon,\n  Paperclip,\n  Stop,\n  WarningCircle,\n  X,\n} from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\nimport { PRESS_CLASS } from '@/lib/motion'\n\nexport type AiPromptInputStatus = 'ready' | 'submitted' | 'streaming' | 'error'\n\nexport interface AiPromptInputProps extends Omit<React.ComponentProps<'form'>, 'onSubmit'> {\n  /** Default submission is already prevented, so the page won't reload */\n  onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void\n  /** white for the page background, soft inside a white card */\n  surface?: 'white' | 'soft'\n}\n\nexport interface AiPromptAttachmentItem {\n  id: string\n  name: string\n  size?: string\n  kind?: 'file' | 'image' | 'code'\n  hue?: Hue\n}\n\nconst ACTIVE_HUE: Record<Hue, string> = {\n  sky: 'bg-glaze-sky-100 text-glaze-sky-700',\n  mint: 'bg-glaze-mint-100 text-glaze-mint-700',\n  peach: 'bg-glaze-peach-100 text-glaze-peach-700',\n  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',\n  rose: 'bg-glaze-rose-100 text-glaze-rose-700',\n  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',\n  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',\n  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',\n  accent: 'bg-glaze-accent-100 text-glaze-accent-700',\n  coral: 'bg-glaze-coral-100 text-glaze-coral-700',\n}\n\nconst ATTACHMENT_HUE: Record<Hue, string> = {\n  sky: 'bg-glaze-sky-50 text-glaze-sky-900',\n  mint: 'bg-glaze-mint-50 text-glaze-mint-900',\n  peach: 'bg-glaze-peach-50 text-glaze-peach-900',\n  lilac: 'bg-glaze-lilac-50 text-glaze-lilac-900',\n  rose: 'bg-glaze-rose-50 text-glaze-rose-900',\n  lemon: 'bg-glaze-lemon-50 text-glaze-lemon-900',\n  aqua: 'bg-glaze-aqua-50 text-glaze-aqua-900',\n  periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900',\n  accent: 'bg-glaze-accent-50 text-glaze-accent-900',\n  coral: 'bg-glaze-coral-50 text-glaze-coral-900',\n}\n\nexport function AiPromptInput({\n  onSubmit,\n  surface = 'white',\n  className,\n  ...props\n}: AiPromptInputProps) {\n  return (\n    <form\n      data-slot=\"ai-prompt-input\"\n      data-surface={surface}\n      onSubmit={(e) => {\n        e.preventDefault()\n        onSubmit?.(e)\n      }}\n      className={cn(\n        'flex w-full flex-col gap-2 rounded-tile p-3 transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:ring-2 focus-within:ring-glaze-accent-500',\n        surface === 'white' ? 'bg-glaze-n0' : 'bg-glaze-n25 focus-within:bg-glaze-n0',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function AiPromptInputAttachments({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"ai-prompt-input-attachments\"\n      className={cn('flex flex-wrap items-center gap-1.5 px-1.5 pt-0.5 empty:hidden', className)}\n      {...props}\n    />\n  )\n}\n\nexport interface AiPromptInputAttachmentProps\n  extends Omit<React.ComponentProps<'div'>, 'children'> {\n  name: string\n  /** File size text, e.g. `14 KB` */\n  size?: string\n  kind?: AiPromptAttachmentItem['kind']\n  hue?: Hue\n  /** Remove button is shown only when passed */\n  onRemove?: () => void\n}\n\nexport function AiPromptInputAttachment({\n  name,\n  size,\n  kind = 'file',\n  hue,\n  onRemove,\n  className,\n  ...props\n}: AiPromptInputAttachmentProps) {\n  const resolvedHue = hue ?? (kind === 'image' ? 'lilac' : 'sky')\n  const palette = HUE_PALETTES[resolvedHue]\n  return (\n    <div\n      data-slot=\"ai-prompt-input-attachment\"\n      data-kind={kind}\n      className={cn(\n        'inline-flex max-w-[220px] items-center gap-1.5 rounded-full py-1 pr-2 pl-2.5 text-xs font-medium',\n        ATTACHMENT_HUE[resolvedHue],\n        className,\n      )}\n      {...props}\n    >\n      <span style={{ color: palette[700] }} className=\"shrink-0\">\n        {kind === 'image' ? (\n          <ImageIcon size={14} weight=\"duotone\" />\n        ) : (\n          <FileText size={14} weight=\"duotone\" />\n        )}\n      </span>\n      <span className=\"truncate\">{name}</span>\n      {size && <span className=\"shrink-0 text-xs opacity-65\">{size}</span>}\n      {onRemove && (\n        <button\n          type=\"button\"\n          aria-label={`移除附件 ${name}`}\n          onClick={onRemove}\n          className=\"glaze-hit-area [--glaze-hit-size:32px] ml-0.5 inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10\"\n        >\n          <X size={14} weight=\"bold\" />\n        </button>\n      )}\n    </div>\n  )\n}\n\nexport interface AiPromptInputTextareaProps extends React.ComponentProps<'textarea'> {\n  /** Enter submits the enclosing form unless composing text. Set to false to insert a line break instead. Shift+Enter always inserts a line break */\n  submitOnEnter?: boolean\n  /** Max rows for auto-grow */\n  maxRows?: number\n}\n\nexport function AiPromptInputTextarea({\n  ref,\n  submitOnEnter = true,\n  maxRows = 6,\n  rows = 1,\n  className,\n  onKeyDown,\n  onChange,\n  value,\n  placeholder = '输入消息…',\n  ...props\n}: AiPromptInputTextareaProps) {\n  const innerRef = React.useRef<HTMLTextAreaElement | null>(null)\n  const setRefs = React.useCallback(\n    (node: HTMLTextAreaElement | null) => {\n      innerRef.current = node\n      if (typeof ref === 'function') ref(node)\n      else if (ref) ref.current = node\n    },\n    [ref],\n  )\n\n  const resize = React.useCallback(() => {\n    const el = innerRef.current\n    if (!el) return\n    el.style.height = 'auto'\n    const lineHeight = 22\n    const maxHeight = maxRows * lineHeight + 16\n    el.style.height = `${Math.min(el.scrollHeight, maxHeight)}px`\n  }, [maxRows])\n\n  React.useEffect(() => {\n    resize()\n  }, [value, resize])\n\n  return (\n    <textarea\n      data-slot=\"ai-prompt-input-textarea\"\n      ref={setRefs}\n      rows={rows}\n      value={value}\n      placeholder={placeholder}\n      onChange={(e) => {\n        resize()\n        onChange?.(e)\n      }}\n      onKeyDown={(e) => {\n        if (submitOnEnter && e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {\n          e.preventDefault()\n          e.currentTarget.form?.requestSubmit()\n        }\n        onKeyDown?.(e)\n      }}\n      className={cn(\n        'w-full resize-none border-0 bg-transparent px-2.5 py-1.5 text-sm leading-5.5 text-glaze-n900 outline-none placeholder:text-glaze-n500',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function AiPromptInputToolbar({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"ai-prompt-input-toolbar\"\n      className={cn('flex flex-wrap items-center justify-between gap-2 px-1', className)}\n      {...props}\n    />\n  )\n}\n\nexport function AiPromptInputTools({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"ai-prompt-input-tools\"\n      className={cn('flex flex-wrap items-center gap-1.5', className)}\n      {...props}\n    />\n  )\n}\n\nexport interface AiPromptInputActionProps extends React.ComponentProps<'button'> {\n  active?: boolean\n  hue?: Hue\n  icon?: React.ReactNode\n}\n\nexport function AiPromptInputAction({\n  active = false,\n  hue = 'accent',\n  icon,\n  className,\n  children,\n  ...props\n}: AiPromptInputActionProps) {\n  return (\n    <button\n      data-slot=\"ai-prompt-input-action\"\n      type=\"button\"\n      data-active={active ? '' : undefined}\n      className={cn(\n        'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium outline-none',\n        PRESS_CLASS,\n        active\n          ? ACTIVE_HUE[hue]\n          : 'bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',\n        className,\n      )}\n      {...props}\n    >\n      {icon ?? (children ? null : <Paperclip size={14} weight=\"bold\" />)}\n      {children}\n    </button>\n  )\n}\n\nexport interface AiPromptInputSubmitProps extends React.ComponentProps<'button'> {\n  status?: AiPromptInputStatus\n  /** Called when the button is clicked while generating */\n  onStop?: () => void\n}\n\nexport function AiPromptInputSubmit({\n  status = 'ready',\n  onStop,\n  disabled,\n  className,\n  onClick,\n  children,\n  ...props\n}: AiPromptInputSubmitProps) {\n  const isRunning = status === 'streaming' || status === 'submitted'\n  const isError = status === 'error'\n\n  return (\n    <button\n      data-slot=\"ai-prompt-input-submit\"\n      data-status={status}\n      type={isRunning ? 'button' : 'submit'}\n      disabled={!isRunning && disabled}\n      aria-label={isRunning ? '停止生成' : '发送消息'}\n      onClick={(e) => {\n        if (isRunning && onStop) {\n          e.preventDefault()\n          onStop()\n          return\n        }\n        onClick?.(e)\n      }}\n      className={cn(\n        'inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none disabled:pointer-events-none disabled:opacity-40',\n        PRESS_CLASS,\n        isRunning && 'bg-glaze-sky-900 text-glaze-on-inverse hover:brightness-110',\n        isError && 'bg-glaze-coral-100 text-glaze-coral-700 hover:bg-glaze-coral-300/70',\n        !isRunning &&\n          !isError &&\n          'bg-glaze-inverse text-glaze-on-inverse hover:bg-glaze-inverse-hover',\n        className,\n      )}\n      {...props}\n    >\n      {children ??\n        (isRunning ? (\n          <Stop size={15} weight=\"fill\" />\n        ) : isError ? (\n          <WarningCircle size={16} weight=\"bold\" />\n        ) : (\n          <ArrowUp size={16} weight=\"bold\" />\n        ))}\n    </button>\n  )\n}\n\n/** Lightweight info bar at the bottom of the input, for connected tools / MCP status. */\nexport function AiPromptInputFooter({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"ai-prompt-input-footer\"\n      className={cn(\n        'flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n100 px-2 pt-2 text-xs text-glaze-n600',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport {\n  ArrowUp,\n  FileText,\n  Image as ImageIcon,\n  Paperclip,\n  Stop,\n  WarningCircle,\n  X,\n} from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\nimport { PRESS_CLASS } from '@/lib/motion'\n\nexport type AiPromptInputStatus = 'ready' | 'submitted' | 'streaming' | 'error'\n\nexport interface AiPromptInputProps extends Omit<React.ComponentProps<'form'>, 'onSubmit'> {\n  /** Default submission is already prevented, so the page won't reload */\n  onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void\n  /** white for the page background, soft inside a white card */\n  surface?: 'white' | 'soft'\n}\n\nexport interface AiPromptAttachmentItem {\n  id: string\n  name: string\n  size?: string\n  kind?: 'file' | 'image' | 'code'\n  hue?: Hue\n}\n\nconst ACTIVE_HUE: Record<Hue, string> = {\n  sky: 'bg-glaze-sky-100 text-glaze-sky-700',\n  mint: 'bg-glaze-mint-100 text-glaze-mint-700',\n  peach: 'bg-glaze-peach-100 text-glaze-peach-700',\n  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',\n  rose: 'bg-glaze-rose-100 text-glaze-rose-700',\n  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',\n  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',\n  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',\n  accent: 'bg-glaze-accent-100 text-glaze-accent-700',\n  coral: 'bg-glaze-coral-100 text-glaze-coral-700',\n}\n\nconst ATTACHMENT_HUE: Record<Hue, string> = {\n  sky: 'bg-glaze-sky-50 text-glaze-sky-900',\n  mint: 'bg-glaze-mint-50 text-glaze-mint-900',\n  peach: 'bg-glaze-peach-50 text-glaze-peach-900',\n  lilac: 'bg-glaze-lilac-50 text-glaze-lilac-900',\n  rose: 'bg-glaze-rose-50 text-glaze-rose-900',\n  lemon: 'bg-glaze-lemon-50 text-glaze-lemon-900',\n  aqua: 'bg-glaze-aqua-50 text-glaze-aqua-900',\n  periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900',\n  accent: 'bg-glaze-accent-50 text-glaze-accent-900',\n  coral: 'bg-glaze-coral-50 text-glaze-coral-900',\n}\n\nexport function AiPromptInput({\n  onSubmit,\n  surface = 'white',\n  className,\n  ...props\n}: AiPromptInputProps) {\n  return (\n    <form\n      data-slot=\"ai-prompt-input\"\n      data-surface={surface}\n      onSubmit={(e) => {\n        e.preventDefault()\n        onSubmit?.(e)\n      }}\n      className={cn(\n        'flex w-full flex-col gap-2 rounded-tile p-3 transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:ring-2 focus-within:ring-glaze-accent-500',\n        surface === 'white' ? 'bg-glaze-n0' : 'bg-glaze-n25 focus-within:bg-glaze-n0',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function AiPromptInputAttachments({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"ai-prompt-input-attachments\"\n      className={cn('flex flex-wrap items-center gap-1.5 px-1.5 pt-0.5 empty:hidden', className)}\n      {...props}\n    />\n  )\n}\n\nexport interface AiPromptInputAttachmentProps\n  extends Omit<React.ComponentProps<'div'>, 'children'> {\n  name: string\n  /** File size text, e.g. `14 KB` */\n  size?: string\n  kind?: AiPromptAttachmentItem['kind']\n  hue?: Hue\n  /** Remove button is shown only when passed */\n  onRemove?: () => void\n}\n\nexport function AiPromptInputAttachment({\n  name,\n  size,\n  kind = 'file',\n  hue,\n  onRemove,\n  className,\n  ...props\n}: AiPromptInputAttachmentProps) {\n  const resolvedHue = hue ?? (kind === 'image' ? 'lilac' : 'sky')\n  const palette = HUE_PALETTES[resolvedHue]\n  return (\n    <div\n      data-slot=\"ai-prompt-input-attachment\"\n      data-kind={kind}\n      className={cn(\n        'inline-flex max-w-[220px] items-center gap-1.5 rounded-full py-1 pr-2 pl-2.5 text-xs font-medium',\n        ATTACHMENT_HUE[resolvedHue],\n        className,\n      )}\n      {...props}\n    >\n      <span style={{ color: palette[700] }} className=\"shrink-0\">\n        {kind === 'image' ? (\n          <ImageIcon size={14} weight=\"duotone\" />\n        ) : (\n          <FileText size={14} weight=\"duotone\" />\n        )}\n      </span>\n      <span className=\"truncate\">{name}</span>\n      {size && <span className=\"shrink-0 text-xs opacity-65\">{size}</span>}\n      {onRemove && (\n        <button\n          type=\"button\"\n          aria-label={`移除附件 ${name}`}\n          onClick={onRemove}\n          className=\"glaze-hit-area [--glaze-hit-size:32px] ml-0.5 inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10\"\n        >\n          <X size={14} weight=\"bold\" />\n        </button>\n      )}\n    </div>\n  )\n}\n\nexport interface AiPromptInputTextareaProps extends React.ComponentProps<'textarea'> {\n  /** Enter submits the enclosing form unless composing text. Set to false to insert a line break instead. Shift+Enter always inserts a line break */\n  submitOnEnter?: boolean\n  /** Max rows for auto-grow */\n  maxRows?: number\n}\n\nexport function AiPromptInputTextarea({\n  ref,\n  submitOnEnter = true,\n  maxRows = 6,\n  rows = 1,\n  className,\n  onKeyDown,\n  onChange,\n  value,\n  placeholder = '输入消息…',\n  ...props\n}: AiPromptInputTextareaProps) {\n  const innerRef = React.useRef<HTMLTextAreaElement | null>(null)\n  const setRefs = React.useCallback(\n    (node: HTMLTextAreaElement | null) => {\n      innerRef.current = node\n      if (typeof ref === 'function') ref(node)\n      else if (ref) ref.current = node\n    },\n    [ref],\n  )\n\n  const resize = React.useCallback(() => {\n    const el = innerRef.current\n    if (!el) return\n    el.style.height = 'auto'\n    const lineHeight = 22\n    const maxHeight = maxRows * lineHeight + 16\n    el.style.height = `${Math.min(el.scrollHeight, maxHeight)}px`\n  }, [maxRows])\n\n  React.useEffect(() => {\n    resize()\n  }, [value, resize])\n\n  return (\n    <textarea\n      data-slot=\"ai-prompt-input-textarea\"\n      ref={setRefs}\n      rows={rows}\n      value={value}\n      placeholder={placeholder}\n      onChange={(e) => {\n        resize()\n        onChange?.(e)\n      }}\n      onKeyDown={(e) => {\n        // First, so a menu can take Enter for its highlighted item\n        onKeyDown?.(e)\n        if (e.defaultPrevented) return\n        if (submitOnEnter && e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {\n          e.preventDefault()\n          e.currentTarget.form?.requestSubmit()\n        }\n      }}\n      className={cn(\n        'w-full resize-none border-0 bg-transparent px-2.5 py-1.5 text-sm leading-5.5 text-glaze-n900 outline-none placeholder:text-glaze-n500',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function AiPromptInputToolbar({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"ai-prompt-input-toolbar\"\n      className={cn('flex flex-wrap items-center justify-between gap-2 px-1', className)}\n      {...props}\n    />\n  )\n}\n\nexport function AiPromptInputTools({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"ai-prompt-input-tools\"\n      className={cn('flex flex-wrap items-center gap-1.5', className)}\n      {...props}\n    />\n  )\n}\n\nexport interface AiPromptInputActionProps extends React.ComponentProps<'button'> {\n  active?: boolean\n  hue?: Hue\n  icon?: React.ReactNode\n}\n\nexport function AiPromptInputAction({\n  active = false,\n  hue = 'accent',\n  icon,\n  className,\n  children,\n  ...props\n}: AiPromptInputActionProps) {\n  return (\n    <button\n      data-slot=\"ai-prompt-input-action\"\n      type=\"button\"\n      data-active={active ? '' : undefined}\n      className={cn(\n        'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium outline-none',\n        PRESS_CLASS,\n        active\n          ? ACTIVE_HUE[hue]\n          : 'bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',\n        className,\n      )}\n      {...props}\n    >\n      {icon ?? (children ? null : <Paperclip size={14} weight=\"bold\" />)}\n      {children}\n    </button>\n  )\n}\n\nexport interface AiPromptInputSubmitProps extends React.ComponentProps<'button'> {\n  status?: AiPromptInputStatus\n  /** Called when the button is clicked while generating */\n  onStop?: () => void\n}\n\nexport function AiPromptInputSubmit({\n  status = 'ready',\n  onStop,\n  disabled,\n  className,\n  onClick,\n  children,\n  ...props\n}: AiPromptInputSubmitProps) {\n  const isRunning = status === 'streaming' || status === 'submitted'\n  const isError = status === 'error'\n\n  return (\n    <button\n      data-slot=\"ai-prompt-input-submit\"\n      data-status={status}\n      type={isRunning ? 'button' : 'submit'}\n      disabled={!isRunning && disabled}\n      aria-label={isRunning ? '停止生成' : '发送消息'}\n      onClick={(e) => {\n        if (isRunning && onStop) {\n          e.preventDefault()\n          onStop()\n          return\n        }\n        onClick?.(e)\n      }}\n      className={cn(\n        'inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none disabled:pointer-events-none disabled:opacity-40',\n        PRESS_CLASS,\n        isRunning && 'bg-glaze-sky-900 text-glaze-on-inverse hover:brightness-110',\n        isError && 'bg-glaze-coral-100 text-glaze-coral-700 hover:bg-glaze-coral-300/70',\n        !isRunning &&\n          !isError &&\n          'bg-glaze-inverse text-glaze-on-inverse hover:bg-glaze-inverse-hover',\n        className,\n      )}\n      {...props}\n    >\n      {children ??\n        (isRunning ? (\n          <Stop size={15} weight=\"fill\" />\n        ) : isError ? (\n          <WarningCircle size={16} weight=\"bold\" />\n        ) : (\n          <ArrowUp size={16} weight=\"bold\" />\n        ))}\n    </button>\n  )\n}\n\n/** Lightweight info bar at the bottom of the input, for connected tools / MCP status. */\nexport function AiPromptInputFooter({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"ai-prompt-input-footer\"\n      className={cn(\n        'flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n100 px-2 pt-2 text-xs text-glaze-n600',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n"
   },
   "ai-reasoning": {
     "slug": "ai-reasoning",

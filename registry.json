@@ -29273,6 +29273,28 @@
       ]
     },
     {
+      "name": "overflow-list",
+      "type": "registry:ui",
+      "title": "OverflowList",
+      "description": "Single row that folds the items that do not fit into a +N button.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/popover",
+        "@glaze/style"
+      ],
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/overflow-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "status-dot",
       "type": "registry:ui",
       "title": "StatusDot",
@@ -29638,6 +29660,30 @@
       "files": [
         {
           "path": "registry/glaze/ui/otp-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-field",
+      "type": "registry:ui",
+      "title": "TimeField",
+      "description": "Time of day typed one part at a time: hour, minute, and optional seconds.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/input",
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/time-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -30200,6 +30246,30 @@
       "files": [
         {
           "path": "registry/glaze/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trigger-menu",
+      "type": "registry:ui",
+      "title": "TriggerMenu",
+      "description": "Suggestions at the caret, opened by typing a character such as @ or /.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/autocomplete",
+        "@glaze/style",
+        "@glaze/textarea"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/trigger-menu.tsx",
           "type": "registry:ui"
         }
       ]

@@ -27,10 +27,10 @@ export const COMPONENT_CATEGORIES = [
 ]
 
 /**
- * All 119 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
+ * All 122 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
  */
 export const COMPONENTS_CATALOG = [
-  // 1. Primitives & Layout (17)
+  // 1. Primitives & Layout (18)
   {
     slug: 'grid',
     title: 'Grid',
@@ -89,6 +89,20 @@ export const COMPONENTS_CATALOG = [
     dataAttributes: [
       { attr: 'data-hue', desc: '当前颜色' },
       { attr: 'data-tone', desc: '当前样式（soft | solid | neutral）' },
+    ],
+    cssVars: [],
+  },
+  {
+    slug: 'overflow-list',
+    title: 'OverflowList',
+    cnTitle: '溢出折叠',
+    category: 'primitives',
+    kind: 'primitive',
+    description: '一行放不下的内容收进 +N 按钮。',
+    parts: ['OverflowList', 'OverflowListCount'],
+    dataAttributes: [
+      { attr: 'data-hidden', desc: '已被折叠的项' },
+      { attr: 'data-shrink', desc: '空间不够时缩短的项' },
     ],
     cssVars: [],
   },
@@ -260,7 +274,7 @@ export const COMPONENTS_CATALOG = [
     cssVars: [],
   },
 
-  // 2. Forms & Inputs (25)
+  // 2. Forms & Inputs (26)
   {
     slug: 'button',
     title: 'Button',
@@ -344,6 +358,32 @@ export const COMPONENTS_CATALOG = [
     dataAttributes: [
       { attr: 'data-filled', desc: '该槽位已输入字符' },
       { attr: 'data-focused', desc: '该槽位处于聚焦激活态' },
+    ],
+    cssVars: [],
+  },
+  {
+    slug: 'time-field',
+    title: 'TimeField',
+    cnTitle: '时间输入框',
+    category: 'inputs',
+    kind: 'base-ui',
+    baseUiSlug: 'input',
+    baseUiPackage: '@base-ui/react/input',
+    description: '按时、分、秒分段输入的时间框。',
+    parts: [
+      'TimeField',
+      'TimeFieldSegments',
+      'TimeFieldSegment',
+      'TimeFieldSeparator',
+      'TimeFieldClear',
+    ],
+    dataAttributes: [
+      { attr: 'data-focused', desc: '焦点在任一段内' },
+      { attr: 'data-filled', desc: '时间已填写完整' },
+      { attr: 'data-invalid', desc: '超出范围、未填完整或 Field 校验失败' },
+      { attr: 'data-disabled', desc: '禁用态' },
+      { attr: 'data-readonly', desc: '只读态' },
+      { attr: 'data-placeholder', desc: '还没有填写的段' },
     ],
     cssVars: [],
   },
@@ -736,7 +776,7 @@ export const COMPONENTS_CATALOG = [
     cssVars: [],
   },
 
-  // 3. Selection & Menus (9)
+  // 3. Selection & Menus (10)
   {
     slug: 'select',
     title: 'Select',
@@ -832,6 +872,35 @@ export const COMPONENTS_CATALOG = [
       { attr: 'data-invalid', desc: 'ComboboxTagInput 里有没通过校验的内容' },
     ],
     cssVars: ['--transform-origin', '--anchor-width'],
+  },
+  {
+    slug: 'trigger-menu',
+    title: 'TriggerMenu',
+    cnTitle: '触发菜单',
+    category: 'selection',
+    kind: 'base-ui',
+    baseUiSlug: 'autocomplete',
+    baseUiPackage: '@base-ui/react/autocomplete',
+    description: '输入 @、/ 等字符时，在光标处弹出建议。',
+    parts: [
+      'TriggerMenu',
+      'TriggerMenuInput',
+      'TriggerMenuContent',
+      'TriggerMenuStatus',
+      'TriggerMenuEmpty',
+      'TriggerMenuList',
+      'TriggerMenuItem',
+      'TriggerMenuGroup',
+      'TriggerMenuLabel',
+      'TriggerMenuCollection',
+      'TriggerMenuSeparator',
+    ],
+    dataAttributes: [
+      { attr: 'data-popup-open', desc: '建议列表已打开' },
+      { attr: 'data-highlighted', desc: '当前高亮的建议' },
+      { attr: 'data-disabled', desc: '禁用的建议或输入框' },
+    ],
+    cssVars: ['--glaze-shadow-overlay'],
   },
   {
     slug: 'autocomplete',
@@ -1018,7 +1087,7 @@ export const COMPONENTS_CATALOG = [
     cssVars: ['--transform-origin'],
   },
 
-  // 4. Overlays & Feedback (10)
+  // 4. Overlays & Feedback (12)
   {
     slug: 'dialog',
     title: 'Dialog',

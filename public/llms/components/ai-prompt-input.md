@@ -332,11 +332,13 @@ export function AiPromptInputTextarea({
         onChange?.(e)
       }}
       onKeyDown={(e) => {
+        // First, so a menu can take Enter for its highlighted item
+        onKeyDown?.(e)
+        if (e.defaultPrevented) return
         if (submitOnEnter && e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
           e.preventDefault()
           e.currentTarget.form?.requestSubmit()
         }
-        onKeyDown?.(e)
       }}
       className={cn(
         'w-full resize-none border-0 bg-transparent px-2.5 py-1.5 text-sm leading-5.5 text-glaze-n900 outline-none placeholder:text-glaze-n500',
