@@ -1,0 +1,8 @@
+{
+  "aria-roledescription=\"轮播\"": "aria-roledescription=\"carousel\"",
+  "aria-roledescription=\"幻灯片\"": "aria-roledescription=\"slide\"",
+  "'上一张'": "'Previous slide'",
+  "'下一张'": "'Next slide'",
+  "选择位置": "Choose slide",
+  "`第 ${value + 1} 张`": "`Slide ${value + 1}`"
+}

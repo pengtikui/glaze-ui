@@ -30892,6 +30892,32 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Horizontal or vertical set of slides to swipe through, built on Embla.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn",
+        "embla-carousel-react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",

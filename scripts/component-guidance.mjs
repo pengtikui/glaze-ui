@@ -970,6 +970,25 @@ export const COMPONENT_GUIDANCE = {
       ],
     },
   },
+  carousel: {
+    whenToUse: [
+      '空间有限，要横向或纵向滑动浏览一组同类内容：推荐商品、活动、评价、新手引导',
+    ],
+    alternatives: [
+      { slug: 'grid', when: '空间足够，所有卡片应该一眼看全' },
+      { slug: 'tabs', when: '面板各有名称，用户要直接跳到其中一个' },
+      { slug: 'scroll-area', when: '内容自由滚动，不需要逐张对齐和翻页按钮' },
+      { slug: 'stepper', when: '有先后顺序的流程，需要显示每一步的完成状态' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Tab / Shift + Tab', desc: '在按钮、指示点和内容间移动焦点，焦点进入屏外的内容时自动滚到那一张' },
+        { key: '← / →', desc: '焦点在轮播内时切换到上一张、下一张；从右到左排版时方向相反' },
+        { key: '↑ / ↓', desc: '纵向轮播中切换到上一张、下一张' },
+      ],
+      reducedMotion: '系统开启减动效时，翻页直接跳到目标位置，不再滑动',
+    },
+  },
   resizable: {
     whenToUse: [
       '工作台、IDE、邮件双栏或日志查看器，需要用户拖动分隔手柄调节面板比例',
@@ -1482,6 +1501,7 @@ export const SELECTION_GROUPS = [
       { slug: 'tabs', bestFor: '同页面内切换互斥的独立内容面板', avoidWhen: '父子路径导航（用 Breadcrumb）或可同时展开多项（用 Accordion）' },
       { slug: 'accordion', bestFor: '多组平级可展开/收起的分段内容', avoidWhen: '单个独立折叠区（用 Collapsible）' },
       { slug: 'collapsible', bestFor: '单个「高级选项 / 展开更多」控制', avoidWhen: '多组手风琴联动（用 Accordion）' },
+      { slug: 'carousel', bestFor: '有限空间内滑动浏览推荐、活动、评价等同类内容', avoidWhen: '所有卡片需要同时看到（用 Grid）或面板有各自名称（用 Tabs）' },
       { slug: 'stepper', bestFor: '有先后顺序的向导、导入或审批进度步骤', avoidWhen: '记录已发生的动态日志（用 Timeline）' },
       { slug: 'timeline', bestFor: '按时间排列的发布记录、物流轨迹或审计流', avoidWhen: '引导用户逐步完成的线性流程（用 Stepper）' },
       { slug: 'table', bestFor: '轻量静态二维表格展示', avoidWhen: '需排序、筛选、分页与多选批量操作（用 DataTable）' },

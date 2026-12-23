@@ -1,4 +1,4 @@
-# Glaze Compact Catalog (19 Pages · 49 Blocks · 171 Cards · 118 UI)
+# Glaze Compact Catalog (19 Pages · 49 Blocks · 171 Cards · 119 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
@@ -287,7 +287,7 @@
 - `invoice-history-card` (T22 T, `InvoiceHistoryCard`): Invoice History — Billing period · amount · payment status pill · invoice download
 - `pricing-plans-card` (F5 F, `PricingPlansCard`): Pricing Plans — 3-column plan comparison · highlighted recommended tier
 
-## 4. UI Components (118)
+## 4. UI Components (119)
 
 ### UI — Primitives & Layout
 - `grid` (`Grid`): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
@@ -372,6 +372,7 @@
 - `data-table` (`DataTable`): Data table built on TanStack Table with sorting, search, filters, selection, and pagination.
 - `sidebar` (`Sidebar`): Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.
 - `resizable` (`Resizable`): Split-pane layout with draggable resize handles.
+- `carousel` (`Carousel`): Horizontal or vertical set of slides to swipe through, built on Embla.
 - `breadcrumb` (`Breadcrumb`): Navigation trail showing the current page hierarchy.
 - `pagination` (`Pagination`): Standalone pill pagination with first, last, and ellipsis truncation.
 - `timeline` (`Timeline`): Vertical chronological event list.

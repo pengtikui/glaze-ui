@@ -27,7 +27,7 @@ export const COMPONENT_CATEGORIES = [
 ]
 
 /**
- * All 118 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
+ * All 119 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
  */
 export const COMPONENTS_CATALOG = [
   // 1. Primitives & Layout (17)
@@ -1282,7 +1282,7 @@ export const COMPONENTS_CATALOG = [
     cssVars: ['--glaze-shadow-overlay'],
   },
 
-  // 5. Navigation & Structure (16)
+  // 5. Navigation & Structure (17)
   {
     slug: 'tabs',
     title: 'Tabs',
@@ -1524,6 +1524,30 @@ export const COMPONENTS_CATALOG = [
       '--glaze-resize-active',
       '--glaze-resize-ink',
     ],
+  },
+  {
+    slug: 'carousel',
+    title: 'Carousel',
+    cnTitle: '轮播',
+    category: 'navigation',
+    kind: 'primitive',
+    description: '横向或纵向滑动切换的一组内容，基于 Embla。',
+    parts: [
+      'Carousel',
+      'CarouselContent',
+      'CarouselItem',
+      'CarouselControls',
+      'CarouselPrevious',
+      'CarouselNext',
+      'CarouselIndicators',
+      'CarouselIndicator',
+      'useCarousel',
+    ],
+    dataAttributes: [
+      { attr: 'data-orientation', desc: '滚动方向（horizontal | vertical）' },
+      { attr: 'data-active', desc: '当前位置的指示点' },
+    ],
+    cssVars: ['--tile-accent', '--tile-track'],
   },
   {
     slug: 'breadcrumb',

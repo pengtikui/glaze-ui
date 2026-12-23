@@ -446,6 +446,15 @@
           "avoidWhenEn": "Multiple coordinated collapsible sections (use Accordion)"
         },
         {
+          "slug": "carousel",
+          "title": "Carousel",
+          "cnTitle": "轮播",
+          "bestFor": "有限空间内滑动浏览推荐、活动、评价等同类内容",
+          "bestForEn": "Swiping through similar items such as recommendations, promotions, or reviews in limited space",
+          "avoidWhen": "所有卡片需要同时看到（用 Grid）或面板有各自名称（用 Tabs）",
+          "avoidWhenEn": "Every card should be visible at once (use Grid) or panels have their own names (use Tabs)"
+        },
+        {
           "slug": "stepper",
           "title": "Stepper",
           "cnTitle": "步骤条",

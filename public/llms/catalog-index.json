@@ -5,7 +5,7 @@
     "pages": 19,
     "blocks": 49,
     "cards": 171,
-    "ui": 118,
+    "ui": 119,
     "icons": 1430
   },
   "lookupOrder": [
@@ -8857,6 +8857,34 @@
         "draggable",
         "resize",
         "handles"
+      ]
+    },
+    {
+      "layer": "ui",
+      "slug": "carousel",
+      "registryName": "carousel",
+      "exportName": "Carousel",
+      "category": "navigation",
+      "summary": "Horizontal or vertical set of slides to swipe through, built on Embla.",
+      "keywords": [
+        "carousel",
+        "navigation",
+        "tabs",
+        "accordion",
+        "sidebar",
+        "table",
+        "datatable",
+        "breadcrumb",
+        "pagination",
+        "timeline",
+        "stepper",
+        "tree",
+        "horizontal",
+        "vertical",
+        "set",
+        "slides",
+        "swipe",
+        "through"
       ]
     },
     {

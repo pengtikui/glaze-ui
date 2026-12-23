@@ -34,6 +34,7 @@ export * from './table'
 export * from './data-table'
 export * from './sidebar'
 export * from './resizable'
+export * from './carousel'
 export * from './calendar'
 
 // Data Visualization & Chart Components (powered by Recharts)

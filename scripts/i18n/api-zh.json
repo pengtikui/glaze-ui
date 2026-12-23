@@ -456,5 +456,13 @@
   "Custom validator; items returning false stay in the input, marked invalid": "自定义校验函数，返回 false 的内容留在输入框里并标为错误",
   "Text shown while submitting; omit it to show a spinner that keeps the button width": "提交时显示的文字；不传则显示转圈，按钮宽度不变",
   "Shows a spinner in place of the content; keeps the width and focus, and ignores presses": "用转圈代替内容；宽度不变、焦点保留，点击无效",
-  "Called with the items that were not added, and why": "有内容没被添加时调用，带上原因"
+  "Called with the items that were not added, and why": "有内容没被添加时调用，带上原因",
+  "Current position, starting at 0 (controlled)": "当前位置，从 0 开始（受控）",
+  "Initial position, starting at 0 (uncontrolled)": "初始位置，从 0 开始（非受控）",
+  "Called when the position changes by dragging, buttons or keyboard": "拖动、点按钮或用键盘切换位置时调用",
+  "Scroll direction; vertical needs a fixed height on CarouselContent": "滚动方向；纵向时给 CarouselContent 设固定高度",
+  "Embla options, e.g. `loop`, `align`, `slidesToScroll`, `dragFree`": "Embla 选项，如 `loop`、`align`、`slidesToScroll`、`dragFree`",
+  "Embla plugins, e.g. autoplay": "Embla 插件，如自动播放",
+  "Receives the Embla API once it is ready": "Embla 就绪后收到它的 API",
+  "Position to go to, starting at 0": "要跳到的位置，从 0 开始"
 }

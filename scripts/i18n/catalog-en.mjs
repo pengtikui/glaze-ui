@@ -469,7 +469,7 @@ export const COMPONENTS_EN = {
     },
   },
 
-  // 5. Navigation & Structure (16)
+  // 5. Navigation & Structure (17)
   tabs: {
     description: 'Tabbed interface for switching between content views.',
     dataAttributes: {
@@ -545,6 +545,13 @@ export const COMPONENTS_EN = {
       'data-variant': 'Resize handle visual variant (line | pill | gap)',
       'data-separator': 'Handle interaction state (inactive | hover | focus | active | disabled)',
       'data-separator-overlay': 'Deferred preview line state (active | inactive)',
+    },
+  },
+  carousel: {
+    description: 'Horizontal or vertical set of slides to swipe through, built on Embla.',
+    dataAttributes: {
+      'data-orientation': 'Scroll direction (horizontal | vertical)',
+      'data-active': 'Present on the indicator of the current position',
     },
   },
   breadcrumb: {

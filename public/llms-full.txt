@@ -66,7 +66,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ## 3. Install Components, Cards, Blocks, or Full Pages
 
 ```bash
-# Install UI primitives & charts (118 available)
+# Install UI primitives & charts (119 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
 # Install Bento business cards (171 available)
@@ -102,7 +102,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 1. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
 2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 49 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
 3. **Cards** (`@/components/cards/*`, URL `/cards`): 171 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
-4. **UI Components** (`@/components/ui/*`): 118 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
+4. **UI Components** (`@/components/ui/*`): 119 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
 - Default font stacks (all SIL OFL): `--font-display` and `--font-sans` pair `IBM Plex Sans` with `Noto Sans SC` (falling back to native OS fonts when webfonts are not loaded); `--font-mono` pairs `IBM Plex Mono` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
@@ -272,12 +272,12 @@ export function DailyDashboard() {
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **118 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **119 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
 
 1. **Full Page?** Check the 19 Pages first for reference layouts, navigation shells, and palette recipes.
 2. **Business Section / Workflow?** Check the 49 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
 3. **Bento Card / Widget?** Check the 171 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
-4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 118 UI primitives.
+4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 119 UI primitives.
 
 ## Intent-to-Asset Routing (Start Here)
 
@@ -398,6 +398,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **118 UI Components*
 | [Tabs](/llms/components/tabs.md) | Switch mutually exclusive content panels within one page | Parent-child path trail (use Breadcrumb) or multi-expand sections (use Accordion) |
 | [Accordion](/llms/components/accordion.md) | Multiple peer expandable/collapsible sections | Single standalone disclosure area (use Collapsible) |
 | [Collapsible](/llms/components/collapsible.md) | Single "Advanced options / Show more" disclosure | Multiple coordinated collapsible sections (use Accordion) |
+| [Carousel](/llms/components/carousel.md) | Swiping through similar items such as recommendations, promotions, or reviews in limited space | Every card should be visible at once (use Grid) or panels have their own names (use Tabs) |
 | [Stepper](/llms/components/stepper.md) | Ordered steps in wizards, imports, or approval workflows | Chronological log of past events (use Timeline) |
 | [Timeline](/llms/components/timeline.md) | Chronological release history, shipment tracking, or audit feeds | Guided sequential workflow steps (use Stepper) |
 | [Table](/llms/components/table.md) | Lightweight static 2D tabular data | Needs sorting, filtering, pagination, and bulk actions (use DataTable) |
@@ -730,7 +731,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 ---
 
-# UI Components API Reference (118 Components)
+# UI Components API Reference (119 Components)
 
 ## Grid — `@glaze/grid`
 
@@ -2167,6 +2168,30 @@ Split-pane layout with draggable resize handles.
 - `className: string` — Custom class name for the preview line
 
 **Data Attributes:** `data-orientation` (Panel group orientation (horizontal | vertical)), `data-variant` (Resize handle visual variant (line | pill | gap)), `data-separator` (Handle interaction state (inactive | hover | focus | active | disabled)), `data-separator-overlay` (Deferred preview line state (active | inactive))
+
+## Carousel — `@glaze/carousel`
+
+Horizontal or vertical set of slides to swipe through, built on Embla.
+- Install: `npx shadcn@latest add @glaze/carousel`
+- Import: `import { useCarousel, Carousel, CarouselContent, CarouselItem, CarouselControls, CarouselPrevious, CarouselNext, CarouselIndicators, CarouselIndicator } from '@/components/ui/carousel'`
+- Registry Deps: @glaze/button, @glaze/motion, @glaze/style
+- When to use: Browsing a set of similar items in limited space: recommended products, promotions, reviews, or onboarding screens
+- Alternatives: Grid (There is room to show every card at once); Tabs (Panels have names and users jump straight to one of them); ScrollArea (Content scrolls freely, without snapping or paging buttons); Stepper (Ordered steps that need to show completion status)
+- Keys: `Tab / Shift + Tab` Move focus between buttons, indicators, and slide content; focusing an off-screen slide scrolls to it · `← / →` Go to the previous or next slide while focus is inside the carousel; swapped in right-to-left layouts · `↑ / ↓` Go to the previous or next slide in a vertical carousel
+
+**Carousel Props:**
+- `value: number` — Current position, starting at 0 (controlled)
+- `defaultValue: number` = `0` — Initial position, starting at 0 (uncontrolled)
+- `onValueChange: (value: number) => void` — Called when the position changes by dragging, buttons or keyboard
+- `orientation: CarouselOrientation` = `'horizontal'` — Scroll direction; vertical needs a fixed height on CarouselContent
+- `opts: CarouselOptions` — Embla options, e.g. `loop`, `align`, `slidesToScroll`, `dragFree`
+- `plugins: CarouselPlugins` — Embla plugins, e.g. autoplay
+- `setApi: (api: CarouselApi) => void` — Receives the Embla API once it is ready
+
+**CarouselIndicator Props:**
+- `value: number` (required) — Position to go to, starting at 0
+
+**Data Attributes:** `data-orientation` (Scroll direction (horizontal | vertical)), `data-active` (Present on the indicator of the current position)
 
 ## Breadcrumb — `@glaze/breadcrumb`
 

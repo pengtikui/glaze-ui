@@ -984,6 +984,25 @@ export const COMPONENT_GUIDANCE_EN = {
       },
     },
   },
+  carousel: {
+    whenToUse: [
+      'Browsing a set of similar items in limited space: recommended products, promotions, reviews, or onboarding screens',
+    ],
+    alternatives: {
+      grid: 'There is room to show every card at once',
+      tabs: 'Panels have names and users jump straight to one of them',
+      'scroll-area': 'Content scrolls freely, without snapping or paging buttons',
+      stepper: 'Ordered steps that need to show completion status',
+    },
+    accessibility: {
+      keys: {
+        'Tab / Shift + Tab': 'Move focus between buttons, indicators, and slide content; focusing an off-screen slide scrolls to it',
+        '← / →': 'Go to the previous or next slide while focus is inside the carousel; swapped in right-to-left layouts',
+        '↑ / ↓': 'Go to the previous or next slide in a vertical carousel',
+      },
+      reducedMotion: 'Paging jumps straight to the target slide when the system prefers reduced motion',
+    },
+  },
   resizable: {
     whenToUse: [
       'Workbenches, IDEs, split mail views, or log viewers where users drag handles to resize panes',
@@ -1612,6 +1631,10 @@ export const SELECTION_GROUPS_EN = {
       collapsible: {
         bestFor: 'Single "Advanced options / Show more" disclosure',
         avoidWhen: 'Multiple coordinated collapsible sections (use Accordion)',
+      },
+      carousel: {
+        bestFor: 'Swiping through similar items such as recommendations, promotions, or reviews in limited space',
+        avoidWhen: 'Every card should be visible at once (use Grid) or panels have their own names (use Tabs)',
       },
       stepper: {
         bestFor: 'Ordered steps in wizards, imports, or approval workflows',
