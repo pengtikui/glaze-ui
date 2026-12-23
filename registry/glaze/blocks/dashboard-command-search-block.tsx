@@ -4,13 +4,13 @@ import {
   Browsers,
   FileText,
   MagnifyingGlass,
+  MagnifyingGlassIcon,
   Ticket,
   User,
   X,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CommandPaletteBarCard } from '@/components/cards/command-palette-bar-card'
-import { SearchSparkleIcon } from '@/components/icons/search-sparkle'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
@@ -431,7 +431,7 @@ export function DashboardCommandSearchBlock({
 
           {groupedResults.length === 0 ? (
             <EmptyState size="md">
-              <EmptyStateIcon icon={SearchSparkleIcon} hue="sky" />
+              <EmptyStateIcon icon={<MagnifyingGlassIcon weight="duotone" />} hue="sky" />
               <EmptyStateTitle>没有找到匹配结果</EmptyStateTitle>
               <EmptyStateDescription>换个关键词或切换到「全部」分类试试。</EmptyStateDescription>
               <EmptyStateActions>
@@ -595,7 +595,7 @@ export function DashboardCommandSearchBlock({
             </>
           ) : (
             <EmptyState size="sm" className="my-auto">
-              <EmptyStateIcon icon={SearchSparkleIcon} hue="periwinkle" />
+              <EmptyStateIcon icon={<MagnifyingGlassIcon weight="duotone" />} hue="periwinkle" />
               <EmptyStateTitle>暂无可预览条目</EmptyStateTitle>
               <EmptyStateDescription>在左侧选择任意搜索结果即可查看详情。</EmptyStateDescription>
             </EmptyState>

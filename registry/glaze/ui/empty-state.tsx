@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { InboxIcon } from '@/components/icons/inbox'
+import { TrayIcon } from '@phosphor-icons/react'
 import { FeatureIcon, type FeatureIconProps, type FeatureIconSize } from '@/components/ui/feature-icon'
 import { useTileTheme } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
@@ -48,7 +48,7 @@ export function EmptyState({
 }
 
 export interface EmptyStateIconProps extends React.ComponentProps<'div'> {
-  /** Icon component from `@/components/icons/*`, or a Phosphor icon element; uses the default icon when omitted and there are no children */
+  /** Phosphor icon element (`weight="duotone"` recommended); uses the default icon when omitted and there are no children */
   icon?: FeatureIconProps['icon']
   /** Icon color */
   hue?: Hue
@@ -103,7 +103,7 @@ export function EmptyStateIcon({
       {...props}
     >
       <FeatureIcon
-        icon={icon ?? InboxIcon}
+        icon={icon ?? <TrayIcon weight="duotone" />}
         hue={hue}
         surface={surface}
         size={FEATURE_ICON_SIZE[size]}

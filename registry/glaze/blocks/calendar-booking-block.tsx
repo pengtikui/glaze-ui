@@ -1,8 +1,7 @@
 import * as React from 'react'
 import { format } from 'date-fns'
-import { Clock, VideoCamera } from '@phosphor-icons/react'
+import { CalendarCheckIcon, Clock, VideoCamera } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { CalendarCheckIcon } from '@/components/icons/calendar-check'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
 import { FeatureIcon } from '@/components/ui/feature-icon'
@@ -242,7 +241,7 @@ export function CalendarBookingBlock({
 
         {confirmed ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-inner glaze-glass-60 p-6 text-center">
-            <FeatureIcon icon={CalendarCheckIcon} hue="mint" surface="none" size={40} />
+            <FeatureIcon icon={<CalendarCheckIcon weight="duotone" />} hue="mint" surface="none" size={40} />
             <div className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
               预约成功
             </div>

@@ -24,9 +24,8 @@ When choosing between similar controls or checking anti-reinvention mappings, re
 # Base theme & CSS variables (once per project)
 npx shadcn@latest add @glaze/style
 
-# Install any Page, Block, Card, UI component, or Glaze Icon
+# Install any Page, Block, Card, or UI component
 npx shadcn@latest add @glaze/<slug>
-npx shadcn@latest add @glaze/icon-<name>
 ```
 
 Direct single-file imports only (no barrel imports):
@@ -34,7 +33,6 @@ Direct single-file imports only (no barrel imports):
 - `@/components/cards/<slug>`
 - `@/components/blocks/<slug>`
 - `@/components/pages/<file>`
-- `@/components/icons/<name>` (for `<FeatureIcon icon={WalletIcon} />`)
 - `@/lib/tokens`, `@/lib/motion`, `@/lib/theme`
 
 ---
@@ -74,7 +72,7 @@ Read `references/foundations.md` for complete typography, motion, dark-mode, and
 - **Composition API**: Use shadcn-style parts (`<Drawer>`, `<DrawerTrigger>`, `<DrawerContent>`, `<DrawerHeader>`…). Do not invent shortcut props (`title`, `footer`, `items`, `width`, `maxWidth`, `xxxClassName`). Customize via `className` (merged last with `import { cn } from 'cn'`).
 - **No hand-rolled card borders/shadows**: Page canvas is `bg-glaze-canvas`. `<Tile>` already draws its own hairline border and has **no box-shadow** — never add `border-*` or `shadow-*` to `<Tile>`.
 - **No hard-coded colors**: Never write `#Hex`, `bg-white`, `text-white`, or `bg-white/60`. Use `bg-glaze-*` / `text-glaze-*`, `bg-glaze-inverse text-glaze-on-inverse`, `text-glaze-on-accent` (on `500` fills), `glaze-on-dark` + `text-glaze-n0` (always-dark surfaces), and `glaze-glass-60` / `glass(0.6)` (glass on pastel tiles).
-- **Icons**: Use `@phosphor-icons/react` (14–20px; boxed with `<ItemIcon>`) for controls and list rows, and Glaze Icons inside `<FeatureIcon>` (24px+) for card hero visuals and empty states. Never import `lucide-react`.
+- **Icons**: Use `@phosphor-icons/react` everywhere: 14–20px directly in controls and list rows (boxed with `<ItemIcon>`), and `weight="duotone"` elements inside `<FeatureIcon>` (24px+) for card hero visuals and empty states. Never import `lucide-react`.
 - **Motion & Overlays**: Never add `backdrop-blur` to modal/drawer backdrops. Wrap the app root in `<TooltipProvider>` + `<ToastProvider>`.
 - **Rendered Markdown / AI prose**: Wrap in `<div className="typeset typeset-docs">` (`@glaze/typeset`) instead of styling `h2`/`p`/`ul`/`table` manually.
 

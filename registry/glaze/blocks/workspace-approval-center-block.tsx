@@ -2,6 +2,7 @@ import * as React from 'react'
 import {
   Check,
   CheckCircle,
+  CheckCircleIcon,
   ClockCounterClockwise,
   Eye,
   Paperclip,
@@ -13,7 +14,6 @@ import {
   type ApprovalRequester,
   type ApprovalState,
 } from '@/components/cards/approval-request-card'
-import { CheckIcon } from '@/components/icons/check'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -424,7 +424,7 @@ export function WorkspaceApprovalCenterBlock({
       {visibleItems.length === 0 ? (
         <Tile size="f" tone="white">
           <EmptyState size="md">
-            <EmptyStateIcon icon={CheckIcon} hue="mint" />
+            <EmptyStateIcon icon={<CheckCircleIcon weight="duotone" />} hue="mint" />
             <EmptyStateTitle>当前列表为空</EmptyStateTitle>
             <EmptyStateDescription>所有待办已处理完成，或可切换上方筛选查看历史单据</EmptyStateDescription>
           </EmptyState>

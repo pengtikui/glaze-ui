@@ -1,7 +1,13 @@
 import * as React from 'react'
-import { FilePdf, FileText, Image, MagnifyingGlass, UploadSimple } from '@phosphor-icons/react'
+import {
+  FilePdf,
+  FileText,
+  FolderIcon,
+  Image,
+  MagnifyingGlass,
+  UploadSimple,
+} from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { FolderIcon } from '@/components/icons/folder'
 import {
   ActionBar,
   ActionBarActions,
@@ -250,7 +256,7 @@ export function FileBrowserBlock({
           <div className="pb-12 lg:col-span-9">
             {filtered.length === 0 ? (
               <EmptyState size="sm" surface="soft">
-                <EmptyStateIcon icon={FolderIcon} hue="sky" />
+                <EmptyStateIcon icon={<FolderIcon weight="duotone" />} hue="sky" />
                 <EmptyStateTitle>没有匹配的文件</EmptyStateTitle>
                 <EmptyStateDescription>换个关键词或切换目录查看</EmptyStateDescription>
               </EmptyState>

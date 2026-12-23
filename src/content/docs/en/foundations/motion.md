@@ -56,7 +56,6 @@ When `prefers-reduced-motion: reduce` is enabled, motion scales back across all 
 - **CSS transitions & keyframes**: `glaze.css` disables skeleton sweeps, status ripples, and popup travel under the media query.
 - **React motion**: Read the system setting with `useReducedMotionPreference()` from `@/lib/motion`. It returns `null` during SSR and hydration so automatic animations wait until hydration completes.
 - **Charts**: Recharts charts pass through `useChartAnimate(animate)` from `@/components/ui/chart` to turn off SVG draw animations automatically.
-- **Glaze icons**: Hover motion jumps straight to the resting frame without intermediate playback (see [Icons](/en/docs/icons)).
 
 ```tsx
 import { useReducedMotionPreference } from '@/lib/motion'

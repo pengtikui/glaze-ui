@@ -1,7 +1,6 @@
 import * as React from 'react'
-import { BellSlash, Check } from '@phosphor-icons/react'
+import { BellIcon, BellSlash, Check } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { BellIcon } from '@/components/icons/bell'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -182,7 +181,7 @@ export function NotificationsInboxBlock({
 
         {visible.length === 0 ? (
           <EmptyState size="sm" surface="soft">
-            <EmptyStateIcon icon={BellIcon} hue="lilac" />
+            <EmptyStateIcon icon={<BellIcon weight="duotone" />} hue="lilac" />
             <EmptyStateTitle>暂无未读通知</EmptyStateTitle>
             <EmptyStateDescription>所有消息均已处理完毕</EmptyStateDescription>
           </EmptyState>

@@ -13,7 +13,6 @@ order: 1
 | [Cards](/en/cards) | 177 | `components/cards/` | Metrics, charts, workspace, finance, and smart-home cards for a 4-column grid |
 | [Blocks](/en/blocks) | 50 | `components/blocks/` | Auth, analytics, collaboration, AI, ops, commerce, finance, and social sections |
 | [Pages](/en/pages) | 19 | `components/pages/` | Ready-to-run full pages |
-| [Icons](/en/icons) | 1430 | — | Glaze tinted icons designed for `<FeatureIcon />` |
 
 ## Conventions
 

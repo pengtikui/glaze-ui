@@ -5,11 +5,11 @@
   "title": "S14 Weather (WeatherCard)",
   "description": "Weather (S14 · size S) — City · temperature · feels-like and humidity",
   "dependencies": [
+    "@phosphor-icons/react",
     "cn"
   ],
   "registryDependencies": [
     "@glaze/feature-icon",
-    "@glaze/icon-cloud-sun",
     "@glaze/style",
     "@glaze/tile",
     "@glaze/tokens"
@@ -24,7 +24,7 @@
       "path": "registry/glaze/cards/weather-card.tsx",
       "type": "registry:component",
       "target": "components/cards/weather-card.tsx",
-      "content": "import { CloudSunIcon } from '@/components/icons/cloud-sun'\nimport { cn } from 'cn'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface WeatherCardProps extends CardTileProps {\n  city: string\n  temp: number\n  condition: string\n  feelsLike: string\n  tone?: TileTone\n}\n\nexport function WeatherCard({\n  city,\n  temp,\n  condition,\n  feelsLike,\n  tone = 'sky',\n  size = 's',\n  className,\n  ...props\n}: WeatherCardProps) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot=\"weather-card\" {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"truncate text-[14px] font-medium\" style={{ color: theme.soft }}>\n          {city}\n        </span>\n        <FeatureIcon\n          icon={CloudSunIcon}\n          hue={tone in HUE_PALETTES ? (tone as Hue) : 'sky'}\n          surface=\"none\"\n          size={28}\n        />\n      </div>\n      <div className=\"min-w-0\">\n        <div className=\"font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]\">\n          {temp}°\n        </div>\n        <div className=\"mt-2 flex items-center justify-between gap-2 text-[12px]\" style={{ color: theme.soft }}>\n          <span className=\"shrink-0 font-semibold whitespace-nowrap\" style={{ color: theme.ink }}>\n            {condition}\n          </span>\n          <span className=\"truncate\">{feelsLike}</span>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+      "content": "import { CloudSunIcon } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface WeatherCardProps extends CardTileProps {\n  city: string\n  temp: number\n  condition: string\n  feelsLike: string\n  tone?: TileTone\n}\n\nexport function WeatherCard({\n  city,\n  temp,\n  condition,\n  feelsLike,\n  tone = 'sky',\n  size = 's',\n  className,\n  ...props\n}: WeatherCardProps) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot=\"weather-card\" {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"truncate text-[14px] font-medium\" style={{ color: theme.soft }}>\n          {city}\n        </span>\n        <FeatureIcon\n          icon={<CloudSunIcon weight=\"duotone\" />}\n          hue={tone in HUE_PALETTES ? (tone as Hue) : 'sky'}\n          surface=\"none\"\n          size={28}\n        />\n      </div>\n      <div className=\"min-w-0\">\n        <div className=\"font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]\">\n          {temp}°\n        </div>\n        <div className=\"mt-2 flex items-center justify-between gap-2 text-[12px]\" style={{ color: theme.soft }}>\n          <span className=\"shrink-0 font-semibold whitespace-nowrap\" style={{ color: theme.ink }}>\n            {condition}\n          </span>\n          <span className=\"truncate\">{feelsLike}</span>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
     }
   ]
 }

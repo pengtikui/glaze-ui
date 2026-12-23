@@ -10,13 +10,13 @@ import {
   ShieldCheck,
   SidebarSimple,
   SlidersHorizontal,
+  SparkleIcon,
   SquaresFour,
 } from '@phosphor-icons/react'
 import { AiAgentOpsBlock } from '@/components/blocks/ai-agent-ops-block'
 import { AiEvalGuardrailBlock } from '@/components/blocks/ai-eval-guardrail-block'
 import { AiKnowledgeRagBlock } from '@/components/blocks/ai-knowledge-rag-block'
 import { AiPromptPlaygroundBlock } from '@/components/blocks/ai-prompt-playground-block'
-import { SparklesIcon } from '@/components/icons/sparkles'
 import { AiAgentStatusCard } from '@/components/cards/ai-agent-status-card'
 import { AiApprovalCard } from '@/components/cards/ai-approval-card'
 import { AiAssistantCard } from '@/components/cards/ai-assistant-card'
@@ -572,7 +572,7 @@ export function AiStudioDemoPage() {
       <header className="sticky top-0 z-30 border-b border-glaze-n100/90 bg-glaze-canvas/95 px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <FeatureIcon icon={SparklesIcon} hue="accent" surface="tinted" size={22} className="size-10 rounded-control" />
+            <FeatureIcon icon={<SparkleIcon weight="duotone" />} hue="accent" surface="tinted" size={22} className="size-10 rounded-control" />
             <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               AI 工作台
             </h1>
@@ -742,7 +742,7 @@ export function AiStudioDemoPage() {
               <AiConversationContent>
                 {activeSession !== 's-1' && dynamicTurns.length === 0 ? (
                   <EmptyState size="lg" className="flex-1">
-                    <EmptyStateIcon icon={SparklesIcon} />
+                    <EmptyStateIcon icon={<SparkleIcon weight="duotone" />} />
                     <EmptyStateTitle>
                       {SESSIONS.find((s) => s.id === activeSession)?.title ?? '开始新对话'}
                     </EmptyStateTitle>

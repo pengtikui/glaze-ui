@@ -121,14 +121,14 @@ export const COMPONENT_GUIDANCE = {
       '列表行、设置项或卡片次级标题旁的 14–20px 小图标容器（配 Phosphor 图标）',
     ],
     alternatives: [
-      { slug: 'feature-icon', when: '24px 以上卡片主图标、功能入口或空状态（配 Glaze 釉面图标）' },
+      { slug: 'feature-icon', when: '24px 以上卡片主图标、功能入口或空状态（配 Phosphor 双色图标）' },
       { slug: 'avatar', when: '展示人物头像或团队徽标' },
     ],
   },
   'feature-icon': {
     whenToUse: [
       '卡片主视觉、功能入口、应用图标或空状态 / 结果页（24px 以上）',
-      '配合 @glaze/icon-<name> 釉面图标并跟随 9 种柔彩色',
+      '配 Phosphor 双色图标，颜色跟随 9 种柔彩色',
     ],
     alternatives: [
       { slug: 'item-icon', when: '控件内或列表行的 14–20px 小图标' },

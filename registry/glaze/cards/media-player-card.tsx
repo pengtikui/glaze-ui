@@ -1,7 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { Heart, Pause, Play, SkipBack, SkipForward } from '@phosphor-icons/react'
-import { MusicIcon } from '@/components/icons/music'
+import { Heart, MusicNotesIcon, Pause, Play, SkipBack, SkipForward } from '@phosphor-icons/react'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Progress } from '@/components/ui/progress'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -205,7 +204,7 @@ export function MediaPlayerCard({
               className="h-12 w-12 shrink-0 rounded-control object-cover"
             />
           ) : (
-            <FeatureIcon icon={MusicIcon} hue={hue} surface="tinted" />
+            <FeatureIcon icon={<MusicNotesIcon weight="duotone" />} hue={hue} surface="tinted" />
           )}
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">

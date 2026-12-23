@@ -74,7 +74,6 @@ export default defineConfig({
         { find: /^@\/components\/cards\/(.*)$/, replacement: r('./registry/glaze/cards/$1') },
         { find: /^@\/components\/blocks$/, replacement: r('./registry/glaze/blocks/index.ts') },
         { find: /^@\/components\/blocks\/(.*)$/, replacement: r('./registry/glaze/blocks/$1') },
-        { find: /^@\/components\/icons\/(.*)$/, replacement: r('./registry/glaze/icons/$1') },
         { find: /^@\/lib\/(.*)$/, replacement: r('./registry/glaze/lib/$1') },
         { find: /^@\/styles\/(.*)$/, replacement: r('./registry/glaze/styles/$1') },
         { find: /^@\/registry\/(.*)$/, replacement: r('./registry/$1') },

@@ -1,6 +1,5 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import type { GlazeIconComponent, GlazeIconTrigger } from '@/lib/glaze-icon'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 import { useTileTheme } from '@/components/ui/tile'
 
@@ -9,12 +8,8 @@ export type FeatureIconSize = 'md' | 'lg' | 'xl'
 
 export interface FeatureIconProps
   extends Omit<React.ComponentProps<'span'>, 'color' | 'title'> {
-  /**
-   * Icon component exported from `@/components/icons/<name>`, e.g. `WalletIcon`.
-   * When no suitable icon exists, pass a Phosphor icon element (`weight="duotone"` recommended)
-   * or one or two characters; backplate, color and size work the same.
-   */
-  icon: GlazeIconComponent | React.ReactElement | string
+  /** Phosphor icon element (`weight="duotone"` recommended), or one or two characters */
+  icon: React.ReactElement | string
   /** One of the 9 hues */
   hue?: Hue
   /** Backplate style: `solid` is a solid fill with a white icon, for alerts that need emphasis */
@@ -27,10 +22,6 @@ export interface FeatureIconProps
   title?: string
   /** Background of the enclosing card; reads the tone of the outer <Tile> by default */
   onTone?: TileTone
-  /** Hover animation trigger: defaults to `parent` with a backplate (hovering the whole backplate), `hover` without one; `none` turns it off */
-  trigger?: GlazeIconTrigger
-  /** Controlled animation state, e.g. pass true while the whole card is hovered */
-  hover?: boolean
 }
 
 const SIZE_MAP: Record<FeatureIconSize, { icon: number; box: number; radius: string }> = {
@@ -40,7 +31,7 @@ const SIZE_MAP: Record<FeatureIconSize, { icon: number; box: number; radius: str
 }
 
 interface ResolvedColors {
-  /** Color of Phosphor icons and text */
+  /** Color of the icon and text */
   accent: string
   surfaceBg: string
   /** Icon sits on a dark background: the root gets `glaze-on-dark`, icon and text use the light-on-dark coloring */
@@ -84,9 +75,9 @@ function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): R
 }
 
 /**
- * Large icons (Glaze glazed icons) for card headers, feature entries, app icons, empty states and result pages.
+ * Large icons for card headers, feature entries, app icons, empty states and result pages.
  * Set backplate size and color with `--feature-icon-box` and `--feature-icon-bg`; `size-*` and `bg-*` in `className` override them directly.
- * Use Phosphor for small icons under 20px, and ItemIcon when they need a backplate.
+ * Render small icons under 20px directly, and wrap them in ItemIcon when they need a backplate.
  */
 export function FeatureIcon({
   icon,
@@ -96,8 +87,6 @@ export function FeatureIcon({
   count,
   title,
   onTone,
-  trigger,
-  hover,
   className,
   style,
   ...props
@@ -115,43 +104,6 @@ export function FeatureIcon({
           radius: size >= 32 ? 'rounded-inner' : 'rounded-control',
         }
       : SIZE_MAP[size]
-
-  let glyph: React.ReactNode
-  if (typeof icon === 'string' || React.isValidElement(icon)) {
-    // Phosphor icons and text follow this font size and color; svgs stretch to the icon size
-    glyph = (
-      <span
-        role={title ? 'img' : undefined}
-        aria-label={title}
-        aria-hidden={title ? undefined : true}
-        className="inline-flex items-center justify-center font-bold leading-none [&>svg]:h-[1em] [&>svg]:w-[1em]"
-        style={{
-          fontSize: typeof icon === 'string' ? Math.round(metrics.icon * 0.78) : metrics.icon,
-          color: colors.accent,
-        }}
-      >
-        {icon}
-      </span>
-    )
-  } else {
-    const Icon = icon
-    const motionTrigger: GlazeIconTrigger = trigger ?? (surface === 'none' ? 'hover' : 'parent')
-    const motionProps = { trigger: motionTrigger, hover }
-    glyph =
-      surface === 'solid' ? (
-        <Icon
-          hue={hue}
-          size={metrics.icon}
-          title={title}
-          variant="mono"
-          className="text-glaze-on-accent"
-          style={{ '--gi-mono-ink': HUE_PALETTES[hue][500] } as React.CSSProperties}
-          {...motionProps}
-        />
-      ) : (
-        <Icon hue={hue} size={metrics.icon} title={title} {...motionProps} />
-      )
-  }
 
   return (
     <span
@@ -174,7 +126,19 @@ export function FeatureIcon({
       }
       {...props}
     >
-      {glyph}
+      {/* The svg follows this font size and color */}
+      <span
+        role={title ? 'img' : undefined}
+        aria-label={title}
+        aria-hidden={title ? undefined : true}
+        className="inline-flex items-center justify-center font-bold leading-none [&>svg]:h-[1em] [&>svg]:w-[1em]"
+        style={{
+          fontSize: typeof icon === 'string' ? Math.round(metrics.icon * 0.78) : metrics.icon,
+          color: colors.accent,
+        }}
+      >
+        {icon}
+      </span>
       {count !== undefined && count > 0 && (
         <span
           data-slot="feature-icon-count"

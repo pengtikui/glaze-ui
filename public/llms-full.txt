@@ -145,7 +145,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<DialogTrigger render={<Button>Open</Button>} />`).
 - Import directly from single component files: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`, `@/lib/motion`.
 - Utility class merger is `import { cn } from 'cn'` (`shadcn-ui/cn`).
-- Icons: controls, list rows and inline status use `@phosphor-icons/react` (14–20px; put them in `<ItemIcon>` when they need a tinted box). Card hero icons, app entries, empty and result states use Glaze Icons inside `<FeatureIcon>` (24px and up): install `@glaze/icon-<name>`, import `{ XxxIcon } from '@/components/icons/<name>'`, pass the component (`icon={WalletIcon}`). See [/llms/icons.md](/llms/icons.md) for every name.
+- Icons: use `@phosphor-icons/react` everywhere. Controls, list rows and inline status render the icon directly (14–20px; put it in `<ItemIcon>` when it needs a tinted box). Card hero icons, app entries, empty and result states pass a duotone element to `<FeatureIcon>` (24px and up): `icon={<Wallet weight="duotone" />}`.
 
 ## Customizing Components (shadcn-style)
 - Every rendered part accepts `className` (merged last with `cn`, so it wins) and forwards the rest of its HTML / Base UI props. Do not look for style props like `maxWidth`, `width` or `xxxClassName`; they do not exist.
@@ -905,7 +905,7 @@ Tinted icon badge for list rows and inline headings.
 - Import: `import { ItemIcon } from '@/components/ui/item-icon'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
 - When to use: 14–20px icon container for list rows, settings items, or secondary card titles (with Phosphor icons)
-- Alternatives: FeatureIcon (24px+ primary card icons, feature entries, or empty states (with Glaze icons)); Avatar (User portraits or team logos)
+- Alternatives: FeatureIcon (24px+ primary card icons, feature entries, or empty states (with Phosphor duotone icons)); Avatar (User portraits or team logos)
 
 **ItemIcon Props:**
 - `hue: Hue | 'neutral'` = `'accent'` — Color; switches to a translucent white background on dark cards
@@ -919,20 +919,18 @@ Tinted icon badge for list rows and inline headings.
 Glaze icon container for primary card visuals and feature entries.
 - Install: `npx shadcn@latest add @glaze/feature-icon`
 - Import: `import { FeatureIcon } from '@/components/ui/feature-icon'`
-- Registry Deps: @glaze/glaze-icon, @glaze/style, @glaze/tile, @glaze/tokens
-- When to use: Primary card visuals, feature entries, app icons, empty states, and result pages (24px+); Pairs with @glaze/icon-<name> Glaze icons and adapts to the 9 pastel hues
+- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: Primary card visuals, feature entries, app icons, empty states, and result pages (24px+); Takes Phosphor duotone icons and adapts to the 9 pastel hues
 - Alternatives: ItemIcon (14–20px inline icons inside controls or list rows); Avatar (Real user or organization avatars)
 
 **FeatureIcon Props:**
-- `icon: GlazeIconComponent | React.ReactElement | string` (required) — Icon component exported from `@/components/icons/<name>`, e.g. `WalletIcon`. When no suitable icon exists, pass a Phosphor icon element (`weight="duotone"` recommended) or one or two characters; backplate, color and size work the same.
+- `icon: React.ReactElement | string` (required) — Phosphor icon element (`weight="duotone"` recommended), or one or two characters
 - `hue: Hue` = `'accent'` — One of the 9 hues
 - `surface: FeatureIconSurface` = `'soft'` — Backplate style: `solid` is a solid fill with a white icon, for alerts that need emphasis
 - `size: FeatureIconSize | number` = `'md'` — Size: md 48px, lg 64px, xl 80px (backplate side); a number sets the icon size itself
 - `count: number` — Number in the top-right corner, e.g. unread count; hidden when 0 or omitted
 - `title: string` — Accessible title; the icon is aria-hidden when omitted
 - `onTone: TileTone` — Background of the enclosing card; reads the tone of the outer <Tile> by default
-- `trigger: GlazeIconTrigger` — Hover animation trigger: defaults to `parent` with a backplate (hovering the whole backplate), `hover` without one; `none` turns it off
-- `hover: boolean` — Controlled animation state, e.g. pass true while the whole card is hovered
 
 **Data Attributes:** `data-feature-icon` (Marks the FeatureIcon root container), `data-hue` (Current hue (sky | mint | peach | ... | coral)), `data-surface` (Current surface backdrop (none | soft | tinted | solid | circle))
 
@@ -994,7 +992,7 @@ Loading placeholder block that adapts to the surrounding card tone.
 Placeholder view with prompt and actions for empty lists, tables, or chats.
 - Install: `npx shadcn@latest add @glaze/empty-state`
 - Import: `import { EmptyState, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from '@/components/ui/empty-state'`
-- Registry Deps: @glaze/feature-icon, @glaze/icon-inbox, @glaze/style, @glaze/tile, @glaze/tokens
+- Registry Deps: @glaze/feature-icon, @glaze/style, @glaze/tile, @glaze/tokens
 - When to use: Placeholder message and next-step actions when lists, tables, searches, or chats are empty; Consistent replacement for ad-hoc centered empty blocks
 - Alternatives: Alert (Top-level warning or error notice when primary page content is still present); Skeleton (Data is still loading and not yet confirmed empty)
 
@@ -1003,7 +1001,7 @@ Placeholder view with prompt and actions for empty lists, tables, or chats.
 - `surface: EmptyStateSurface` = `'transparent'` — Surface: transparent blends into the container, soft has a light gray background
 
 **EmptyStateIcon Props:**
-- `icon: FeatureIconProps['icon']` — Icon component from `@/components/icons/*`, or a Phosphor icon element; uses the default icon when omitted and there are no children
+- `icon: FeatureIconProps['icon']` — Phosphor icon element (`weight="duotone"` recommended); uses the default icon when omitted and there are no children
 - `hue: Hue` = `'accent'` — Icon color
 - `surface: FeatureIconProps['surface']` = `'tinted'` — Backplate style
 

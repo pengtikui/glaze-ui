@@ -1,15 +1,27 @@
 import * as React from 'react'
 import {
+  BellRingingIcon,
+  BicycleIcon,
+  CalendarCheckIcon,
+  CameraIcon,
   ChartLineUp,
   Code,
+  CoffeeIcon,
   DotsThree,
   FileText,
   FolderSimple,
   GearSix,
+  HeadphonesIcon,
   House,
+  KeyboardIcon,
+  LampIcon,
+  LeafIcon,
+  MountainsIcon,
   Plus,
   Pulse,
+  SailboatIcon,
   ShieldCheck,
+  TentIcon,
   Terminal,
   TextAlignCenter,
   TextAlignLeft,
@@ -18,21 +30,9 @@ import {
   TextItalic,
   TextUnderline,
   Tray,
+  UsersIcon,
   WarningCircle,
 } from '@phosphor-icons/react'
-import { BellRingIcon } from '@/components/icons/bell-ring'
-import { BicycleIcon } from '@/components/icons/bicycle'
-import { CalendarCheckIcon } from '@/components/icons/calendar-check'
-import { CameraIcon } from '@/components/icons/camera'
-import { CoffeeMachineIcon } from '@/components/icons/coffee-machine'
-import { HeadphonesIcon } from '@/components/icons/headphones'
-import { KeyboardIcon } from '@/components/icons/keyboard'
-import { LampIcon } from '@/components/icons/lamp'
-import { LeafIcon } from '@/components/icons/leaf'
-import { MountainIcon } from '@/components/icons/mountain'
-import { SailboatIcon } from '@/components/icons/sailboat'
-import { TentIcon } from '@/components/icons/tent'
-import { UsersIcon } from '@/components/icons/users'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import {
   ActionBar,
@@ -1153,11 +1153,11 @@ function TreeViewControlledDemo() {
 }
 
 const TRIPS = [
-  { name: '莫干山竹海徒步', days: '2 天 1 晚', price: '¥680', tone: 'mint', icon: MountainIcon },
-  { name: '舟山海岛露营', days: '3 天 2 晚', price: '¥1,280', tone: 'sky', icon: TentIcon },
-  { name: '千岛湖环湖骑行', days: '2 天 1 晚', price: '¥760', tone: 'peach', icon: BicycleIcon },
-  { name: '安吉茶园采茶', days: '1 天', price: '¥320', tone: 'lemon', icon: LeafIcon },
-  { name: '太湖帆船体验', days: '1 天', price: '¥450', tone: 'aqua', icon: SailboatIcon },
+  { name: '莫干山竹海徒步', days: '2 天 1 晚', price: '¥680', tone: 'mint', icon: <MountainsIcon weight="duotone" /> },
+  { name: '舟山海岛露营', days: '3 天 2 晚', price: '¥1,280', tone: 'sky', icon: <TentIcon weight="duotone" /> },
+  { name: '千岛湖环湖骑行', days: '2 天 1 晚', price: '¥760', tone: 'peach', icon: <BicycleIcon weight="duotone" /> },
+  { name: '安吉茶园采茶', days: '1 天', price: '¥320', tone: 'lemon', icon: <LeafIcon weight="duotone" /> },
+  { name: '太湖帆船体验', days: '1 天', price: '¥450', tone: 'aqua', icon: <SailboatIcon weight="duotone" /> },
 ] as const
 
 function CarouselHeroDemo() {
@@ -1189,12 +1189,12 @@ function CarouselHeroDemo() {
 }
 
 const PRODUCTS = [
-  { name: '降噪耳机', price: '¥1,299', icon: HeadphonesIcon },
-  { name: '机械键盘', price: '¥599', icon: KeyboardIcon },
-  { name: '护眼台灯', price: '¥239', icon: LampIcon },
-  { name: '拍立得相机', price: '¥749', icon: CameraIcon },
-  { name: '胶囊咖啡机', price: '¥899', icon: CoffeeMachineIcon },
-  { name: '双人帐篷', price: '¥469', icon: TentIcon },
+  { name: '降噪耳机', price: '¥1,299', icon: <HeadphonesIcon weight="duotone" /> },
+  { name: '机械键盘', price: '¥599', icon: <KeyboardIcon weight="duotone" /> },
+  { name: '护眼台灯', price: '¥239', icon: <LampIcon weight="duotone" /> },
+  { name: '拍立得相机', price: '¥749', icon: <CameraIcon weight="duotone" /> },
+  { name: '胶囊咖啡机', price: '¥899', icon: <CoffeeIcon weight="duotone" /> },
+  { name: '双人帐篷', price: '¥469', icon: <TentIcon weight="duotone" /> },
 ]
 
 function CarouselMultipleDemo() {
@@ -1263,9 +1263,9 @@ function CarouselHeaderDemo() {
 }
 
 const TOUR = [
-  { title: '创建日程', text: '在日历上按住拖动，选好起止时间。', icon: CalendarCheckIcon },
-  { title: '邀请同事', text: '输入姓名，空闲时间会自动对齐。', icon: UsersIcon },
-  { title: '打开提醒', text: '会议开始前 10 分钟收到通知。', icon: BellRingIcon },
+  { title: '创建日程', text: '在日历上按住拖动，选好起止时间。', icon: <CalendarCheckIcon weight="duotone" /> },
+  { title: '邀请同事', text: '输入姓名，空闲时间会自动对齐。', icon: <UsersIcon weight="duotone" /> },
+  { title: '打开提醒', text: '会议开始前 10 分钟收到通知。', icon: <BellRingingIcon weight="duotone" /> },
 ]
 
 function CarouselControlledDemo() {
@@ -3280,11 +3280,7 @@ export function Example() {
     hero: {
       surface: 'canvas',
       render: () => <CarouselHeroDemo />,
-      code: `import { BicycleIcon } from '@/components/icons/bicycle'
-import { LeafIcon } from '@/components/icons/leaf'
-import { MountainIcon } from '@/components/icons/mountain'
-import { SailboatIcon } from '@/components/icons/sailboat'
-import { TentIcon } from '@/components/icons/tent'
+      code: `import { BicycleIcon, LeafIcon, MountainsIcon, SailboatIcon, TentIcon } from '@phosphor-icons/react'
 import {
   Carousel,
   CarouselContent,
@@ -3298,11 +3294,11 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 
 const TRIPS = [
-  { name: '莫干山竹海徒步', days: '2 天 1 晚', price: '¥680', tone: 'mint', icon: MountainIcon },
-  { name: '舟山海岛露营', days: '3 天 2 晚', price: '¥1,280', tone: 'sky', icon: TentIcon },
-  { name: '千岛湖环湖骑行', days: '2 天 1 晚', price: '¥760', tone: 'peach', icon: BicycleIcon },
-  { name: '安吉茶园采茶', days: '1 天', price: '¥320', tone: 'lemon', icon: LeafIcon },
-  { name: '太湖帆船体验', days: '1 天', price: '¥450', tone: 'aqua', icon: SailboatIcon },
+  { name: '莫干山竹海徒步', days: '2 天 1 晚', price: '¥680', tone: 'mint', icon: <MountainsIcon weight="duotone" /> },
+  { name: '舟山海岛露营', days: '3 天 2 晚', price: '¥1,280', tone: 'sky', icon: <TentIcon weight="duotone" /> },
+  { name: '千岛湖环湖骑行', days: '2 天 1 晚', price: '¥760', tone: 'peach', icon: <BicycleIcon weight="duotone" /> },
+  { name: '安吉茶园采茶', days: '1 天', price: '¥320', tone: 'lemon', icon: <LeafIcon weight="duotone" /> },
+  { name: '太湖帆船体验', days: '1 天', price: '¥450', tone: 'aqua', icon: <SailboatIcon weight="duotone" /> },
 ] as const
 
 export function Example() {
@@ -3340,12 +3336,14 @@ export function Example() {
         description: 'basis-* 决定一屏几张；slidesToScroll 设为 auto 时整屏翻动。',
         surface: 'canvas',
         render: () => <CarouselMultipleDemo />,
-        code: `import { CameraIcon } from '@/components/icons/camera'
-import { CoffeeMachineIcon } from '@/components/icons/coffee-machine'
-import { HeadphonesIcon } from '@/components/icons/headphones'
-import { KeyboardIcon } from '@/components/icons/keyboard'
-import { LampIcon } from '@/components/icons/lamp'
-import { TentIcon } from '@/components/icons/tent'
+        code: `import {
+  CameraIcon,
+  CoffeeIcon,
+  HeadphonesIcon,
+  KeyboardIcon,
+  LampIcon,
+  TentIcon,
+} from '@phosphor-icons/react'
 import {
   Carousel,
   CarouselContent,
@@ -3359,12 +3357,12 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 
 const PRODUCTS = [
-  { name: '降噪耳机', price: '¥1,299', icon: HeadphonesIcon },
-  { name: '机械键盘', price: '¥599', icon: KeyboardIcon },
-  { name: '护眼台灯', price: '¥239', icon: LampIcon },
-  { name: '拍立得相机', price: '¥749', icon: CameraIcon },
-  { name: '胶囊咖啡机', price: '¥899', icon: CoffeeMachineIcon },
-  { name: '双人帐篷', price: '¥469', icon: TentIcon },
+  { name: '降噪耳机', price: '¥1,299', icon: <HeadphonesIcon weight="duotone" /> },
+  { name: '机械键盘', price: '¥599', icon: <KeyboardIcon weight="duotone" /> },
+  { name: '护眼台灯', price: '¥239', icon: <LampIcon weight="duotone" /> },
+  { name: '拍立得相机', price: '¥749', icon: <CameraIcon weight="duotone" /> },
+  { name: '胶囊咖啡机', price: '¥899', icon: <CoffeeIcon weight="duotone" /> },
+  { name: '双人帐篷', price: '¥469', icon: <TentIcon weight="duotone" /> },
 ]
 
 export function Example() {
@@ -3454,9 +3452,7 @@ export function Example() {
         surface: 'canvas',
         render: () => <CarouselControlledDemo />,
         code: `import * as React from 'react'
-import { BellRingIcon } from '@/components/icons/bell-ring'
-import { CalendarCheckIcon } from '@/components/icons/calendar-check'
-import { UsersIcon } from '@/components/icons/users'
+import { BellRingingIcon, CalendarCheckIcon, UsersIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Carousel,
@@ -3469,9 +3465,9 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 
 const TOUR = [
-  { title: '创建日程', text: '在日历上按住拖动，选好起止时间。', icon: CalendarCheckIcon },
-  { title: '邀请同事', text: '输入姓名，空闲时间会自动对齐。', icon: UsersIcon },
-  { title: '打开提醒', text: '会议开始前 10 分钟收到通知。', icon: BellRingIcon },
+  { title: '创建日程', text: '在日历上按住拖动，选好起止时间。', icon: <CalendarCheckIcon weight="duotone" /> },
+  { title: '邀请同事', text: '输入姓名，空闲时间会自动对齐。', icon: <UsersIcon weight="duotone" /> },
+  { title: '打开提醒', text: '会议开始前 10 分钟收到通知。', icon: <BellRingingIcon weight="duotone" /> },
 ]
 
 export function Example() {

@@ -2,22 +2,22 @@ import * as React from 'react'
 import {
   ArrowsClockwise,
   Broadcast,
+  DatabaseIcon,
+  FilmSlateIcon,
+  HardDriveIcon,
   HardDrives,
+  HardDrivesIcon,
   House,
+  HouseIcon,
+  ImagesIcon,
+  NetworkIcon,
   Plus,
+  PulseIcon,
+  ShieldIcon,
   TerminalWindow,
   WifiHigh,
+  WifiHighIcon,
 } from '@phosphor-icons/react'
-import { ActivityIcon } from '@/components/icons/activity'
-import { DatabaseIcon } from '@/components/icons/database'
-import { FilmIcon } from '@/components/icons/film'
-import { HardDriveIcon } from '@/components/icons/hard-drive'
-import { HomeIcon } from '@/components/icons/home'
-import { ImagesIcon } from '@/components/icons/images'
-import { NetworkIcon } from '@/components/icons/network'
-import { RouterIcon } from '@/components/icons/router'
-import { ServerIcon } from '@/components/icons/server'
-import { ShieldIcon } from '@/components/icons/shield'
 import { AppLauncherCard } from '@/components/cards/app-launcher-card'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { BarListCard } from '@/components/cards/bar-list-card'
@@ -139,14 +139,14 @@ export function HomelabDemoPage() {
   const [services, setServices] = React.useState<
     { id: string; name: string; icon: FeatureIconProps['icon']; hue: Hue; count?: number; url: string }[]
   >([
-    { id: 'dsm', name: '群晖 NAS', icon: HardDriveIcon, hue: 'accent', url: '10.10.10.20:5000' },
-    { id: 'owrt', name: 'OpenWrt', icon: RouterIcon, hue: 'accent', url: '10.10.10.1' },
-    { id: 'graf', name: 'Grafana', icon: ActivityIcon, hue: 'accent', count: 1, url: '10.10.10.32:3000' },
-    { id: 'ha', name: '智能家居', icon: HomeIcon, hue: 'accent', url: '10.10.10.35:8123' },
-    { id: 'immich', name: '家庭相册', icon: ImagesIcon, hue: 'accent', url: '10.10.10.20:2283' },
-    { id: 'jelly', name: '影音库', icon: FilmIcon, hue: 'accent', url: '10.10.10.20:8096' },
-    { id: 'pve', name: 'Proxmox', icon: ServerIcon, hue: 'accent', url: '10.10.10.10:8006' },
-    { id: 'adg', name: 'AdGuard', icon: ShieldIcon, hue: 'accent', url: '10.10.10.1:3001' },
+    { id: 'dsm', name: '群晖 NAS', icon: <HardDriveIcon weight="duotone" />, hue: 'accent', url: '10.10.10.20:5000' },
+    { id: 'owrt', name: 'OpenWrt', icon: <WifiHighIcon weight="duotone" />, hue: 'accent', url: '10.10.10.1' },
+    { id: 'graf', name: 'Grafana', icon: <PulseIcon weight="duotone" />, hue: 'accent', count: 1, url: '10.10.10.32:3000' },
+    { id: 'ha', name: '智能家居', icon: <HouseIcon weight="duotone" />, hue: 'accent', url: '10.10.10.35:8123' },
+    { id: 'immich', name: '家庭相册', icon: <ImagesIcon weight="duotone" />, hue: 'accent', url: '10.10.10.20:2283' },
+    { id: 'jelly', name: '影音库', icon: <FilmSlateIcon weight="duotone" />, hue: 'accent', url: '10.10.10.20:8096' },
+    { id: 'pve', name: 'Proxmox', icon: <HardDrivesIcon weight="duotone" />, hue: 'accent', url: '10.10.10.10:8006' },
+    { id: 'adg', name: 'AdGuard', icon: <ShieldIcon weight="duotone" />, hue: 'accent', url: '10.10.10.1:3001' },
   ])
 
   const handleAddService = (e: React.FormEvent) => {
@@ -340,7 +340,7 @@ export function HomelabDemoPage() {
           description={autoBackup ? '每日 03:00 自动执行' : '已暂停'}
           checked={autoBackup}
           onCheckedChange={setAutoBackup}
-          icon={DatabaseIcon}
+          icon={<DatabaseIcon weight="duotone" />}
           iconHue="accent"
         />
         <SwitchCard
@@ -349,7 +349,7 @@ export function HomelabDemoPage() {
           description={dnsGuard ? '拦截率 24.6%' : '已关闭'}
           checked={dnsGuard}
           onCheckedChange={setDnsGuard}
-          icon={ShieldIcon}
+          icon={<ShieldIcon weight="duotone" />}
           iconHue="accent"
         />
 
@@ -379,7 +379,7 @@ export function HomelabDemoPage() {
           tone="accent"
           title="查看 VLAN 拓扑"
           subtitle="4 个子网"
-          icon={NetworkIcon}
+          icon={<NetworkIcon weight="duotone" />}
           onClick={() => toast({ title: 'VLAN 拓扑正常', description: '4 个子网路由表无冲突', status: 'normal' })}
         />
         <SslCertExpiryCard

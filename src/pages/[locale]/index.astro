@@ -7,7 +7,6 @@ import { HomeBentoIslandEn } from '@/docs/islands/HomeBentoIslandEn'
 import { FEATURED_BLOCK_SLUGS, FEATURED_PAGE_SLUGS } from '@/docs/pages/HomePageContent'
 import { LOCALES, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
-import glazeIconsData from '@/docs/generated/glaze-icons.json'
 
 export function getStaticPaths() {
   return LOCALES.map((locale) => ({ params: { locale } }))
@@ -25,7 +24,7 @@ const featuredBlocks = FEATURED_BLOCK_SLUGS.flatMap(
 <BaseLayout
   locale={locale}
   title={ui.meta.homeTitle}
-  description={ui.meta.homeDescription({ ...CATALOG_COUNTS, icons: glazeIconsData.icons.length })}
+  description={ui.meta.homeDescription(CATALOG_COUNTS)}
 >
   <div class="min-h-screen bg-glaze-canvas text-glaze-n900">
     <SiteHeaderIsland pathname={`/${locale}`} locale={locale} client:load />

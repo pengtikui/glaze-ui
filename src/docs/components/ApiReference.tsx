@@ -236,7 +236,7 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
             {registryDependencies.length > 0 ? (
               registryDependencies.map((d) => {
                 const slug = d.replace(/^@glaze\//, '')
-                const isUi = !['style', 'tokens', 'motion', 'theme', 'topology', 'social', 'social-icons', 'finance', 'glaze-icon'].includes(slug) && !slug.startsWith('icon-')
+                const isUi = !['style', 'tokens', 'motion', 'theme', 'topology', 'social', 'social-icons', 'finance'].includes(slug)
                 return isUi ? (
                   <a key={d} href={localizePath(`/docs/components/${slug}`, locale)} className="no-underline">
                     <HueTag hue="accent" size="xs">

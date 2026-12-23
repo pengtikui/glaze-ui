@@ -145,7 +145,7 @@ export const COMPONENTS_CATALOG = [
     cnTitle: '大图标',
     category: 'primitives',
     kind: 'primitive',
-    description: '卡片主图标和功能入口用的釉面图标。',
+    description: '卡片主图标和功能入口用的大图标。',
     parts: ['FeatureIcon'],
     dataAttributes: [
       { attr: 'data-feature-icon', desc: '标识 FeatureIcon 根容器' },
@@ -3596,7 +3596,7 @@ export const BLOCKS_CATALOG = [
     category: 'social',
     tone: 'ink',
     description: 'Bento 风格 Hero、四项特性卡、评分证言墙与底部转化横幅。',
-    highlights: ['深色主卡配柔和特性格的视觉节奏', 'Glaze 釉面图标与客户评价墙组合', '主副操作按钮与转化回调完整'],
+    highlights: ['深色主卡配柔和特性格的视觉节奏', '双色图标与客户评价墙组合', '主副操作按钮与转化回调完整'],
   },
   {
     slug: 'ai-prompt-playground-block',

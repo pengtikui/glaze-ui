@@ -56,7 +56,6 @@ import {
 - **CSS 过渡与关键帧**：`glaze.css` 在媒体查询下自动关闭骨架屏扫光、状态点波纹和浮层位移。
 - **React 动效**：组件通过 `useReducedMotionPreference()`（`@/lib/motion`）读取系统偏好，SSR 与水合期返回 `null`，水合后再决定是否播放自动动画。
 - **图表动画**：Recharts 图表通过 `useChartAnimate(animate)`（`@/components/ui/chart`）在开启减动效时自动关闭 SVG 绘制动画。
-- **釉面图标**：悬停动效直接切到停留姿态，不再播放过程帧（见 [图标](/zh-CN/docs/icons)）。
 
 ```tsx
 import { useReducedMotionPreference } from '@/lib/motion'

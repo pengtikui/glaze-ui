@@ -1,5 +1,12 @@
 import * as React from 'react'
-import { ArrowCounterClockwise, BellRinging } from '@phosphor-icons/react'
+import {
+  ArrowCounterClockwise,
+  BellRinging,
+  BookOpenIcon,
+  CompassIcon,
+  RocketIcon,
+  ShieldCheckIcon,
+} from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { MembersCard } from '@/components/cards/members-card'
 import { NpsScoreCard } from '@/components/cards/nps-score-card'
@@ -9,10 +16,6 @@ import {
 } from '@/components/cards/onboarding-checklist-card'
 import { PollCard, type PollOption } from '@/components/cards/poll-card'
 import { QuickEntryCard } from '@/components/cards/quick-entry-card'
-import { BookOpenIcon } from '@/components/icons/book-open'
-import { CompassIcon } from '@/components/icons/compass'
-import { RocketIcon } from '@/components/icons/rocket'
-import { ShieldCheckIcon } from '@/components/icons/shield-check'
 import { Button } from '@/components/ui/button'
 import { useConfetti } from '@/components/ui/confetti'
 import type { FeatureIconProps } from '@/components/ui/feature-icon'
@@ -154,7 +157,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     subtitle: '制度、休假与报销',
     badge: '48 篇文档',
     tone: 'white',
-    icon: BookOpenIcon,
+    icon: <BookOpenIcon weight="duotone" />,
   },
   {
     id: 'sc-devbox',
@@ -162,7 +165,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     subtitle: '一键脚本与镜像源',
     badge: '平均 6 分钟',
     tone: 'white',
-    icon: RocketIcon,
+    icon: <RocketIcon weight="duotone" />,
   },
   {
     id: 'sc-mentor',
@@ -170,7 +173,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     subtitle: '产研跨组结对计划',
     badge: '18 位导师',
     tone: 'sky',
-    icon: CompassIcon,
+    icon: <CompassIcon weight="duotone" />,
   },
   {
     id: 'sc-access',
@@ -178,7 +181,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     subtitle: '仓库、看板与云资源',
     badge: '平均 12 分钟审批',
     tone: 'sky-dark',
-    icon: ShieldCheckIcon,
+    icon: <ShieldCheckIcon weight="duotone" />,
   },
 ]
 

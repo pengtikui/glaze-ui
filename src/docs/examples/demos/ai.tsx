@@ -12,10 +12,10 @@ import {
   PlugsConnected,
   ShieldWarning,
   Sparkle,
+  SparkleIcon,
   TerminalWindow,
   Wrench,
 } from '@phosphor-icons/react'
-import { SparklesIcon } from '@/components/icons/sparkles'
 import { useReducedMotionPreference } from '@/lib/motion'
 import {
   AiArtifact,
@@ -1121,7 +1121,7 @@ export function Example() {
         title: '空状态',
         render: () => (
           <EmptyState size="lg">
-            <EmptyStateIcon icon={SparklesIcon} />
+            <EmptyStateIcon icon={<SparkleIcon weight="duotone" />} />
             <EmptyStateTitle>今天想聊点什么？</EmptyStateTitle>
             <EmptyStateActions>
               <AiSuggestions>
@@ -1131,7 +1131,7 @@ export function Example() {
             </EmptyStateActions>
           </EmptyState>
         ),
-        code: `import { SparklesIcon } from '@/components/icons/sparkles'
+        code: `import { SparkleIcon } from '@phosphor-icons/react'
 import { AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'
 import {
   EmptyState,
@@ -1143,7 +1143,7 @@ import {
 export function Example() {
   return (
     <EmptyState size="lg">
-      <EmptyStateIcon icon={SparklesIcon} />
+      <EmptyStateIcon icon={<SparkleIcon weight="duotone" />} />
       <EmptyStateTitle>今天想聊点什么？</EmptyStateTitle>
       <EmptyStateActions>
         <AiSuggestions>

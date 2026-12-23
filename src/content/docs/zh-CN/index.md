@@ -13,7 +13,6 @@ order: 1
 | [卡片](/zh-CN/cards) | 177 | `components/cards/` | 放进 4 列栅格的指标、图表、协作、金融与生活卡片 |
 | [区块](/zh-CN/blocks) | 50 | `components/blocks/` | 登录引导、数据分析、协作、AI、运维、商业、金融与社交界面区块 |
 | [页面](/zh-CN/pages) | 19 | `components/pages/` | 能直接运行的整页 |
-| [图标](/zh-CN/icons) | 1430 | — | 釉面图标，配合 `<FeatureIcon />` 使用 |
 
 ## 约定
 

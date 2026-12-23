@@ -4,6 +4,7 @@ import {
   MagnifyingGlass,
   MapPin,
   Package,
+  PackageIcon,
   SlidersHorizontal,
   Truck,
 } from '@phosphor-icons/react'
@@ -12,7 +13,6 @@ import {
   OrderTrackingCard,
   type OrderTrackingStep,
 } from '@/components/cards/order-tracking-card'
-import { PackageCheckIcon } from '@/components/icons/package-check'
 import { Barcode } from '@/components/ui/barcode'
 import { Button } from '@/components/ui/button'
 import {
@@ -384,7 +384,7 @@ export function CommerceOrderFulfillmentBlock({
 
           {filteredOrders.length === 0 ? (
             <EmptyState size="sm" surface="soft">
-              <EmptyStateIcon icon={PackageCheckIcon} hue="sky" />
+              <EmptyStateIcon icon={<PackageIcon weight="duotone" />} hue="sky" />
               <EmptyStateTitle>暂无匹配订单</EmptyStateTitle>
               <EmptyStateDescription>切换上方状态标签或清空搜索关键词</EmptyStateDescription>
             </EmptyState>

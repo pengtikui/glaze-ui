@@ -14,7 +14,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "pnpm run build:registry && astro build",
-    "build:registry": "node glaze-icons/export.mjs && node scripts/build-registry.mjs",
+    "build:registry": "node scripts/build-registry.mjs",
     "preview": "astro preview",
     "deploy": "pnpm run build && wrangler deploy",
     "typecheck": "astro sync && astro check && tsc --noEmit",

@@ -115,14 +115,14 @@ export const COMPONENT_GUIDANCE_EN = {
       '14–20px icon container for list rows, settings items, or secondary card titles (with Phosphor icons)',
     ],
     alternatives: {
-      'feature-icon': '24px+ primary card icons, feature entries, or empty states (with Glaze icons)',
+      'feature-icon': '24px+ primary card icons, feature entries, or empty states (with Phosphor duotone icons)',
       avatar: 'User portraits or team logos',
     },
   },
   'feature-icon': {
     whenToUse: [
       'Primary card visuals, feature entries, app icons, empty states, and result pages (24px+)',
-      'Pairs with @glaze/icon-<name> Glaze icons and adapts to the 9 pastel hues',
+      'Takes Phosphor duotone icons and adapts to the 9 pastel hues',
     ],
     alternatives: {
       'item-icon': '14–20px inline icons inside controls or list rows',
