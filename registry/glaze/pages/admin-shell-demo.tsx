@@ -2344,7 +2344,7 @@ function AdminShellWorkspace({
               >
                 <span className="relative shrink-0">
                   <Avatar hue="accent" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
-                  <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-glaze-n0 p-0.5">
+                  <span className="absolute -right-0.5 -bottom-0.5 flex rounded-full bg-glaze-n0 p-0.5">
                     <StatusDot status={PRESENCE_META[presence].status} size="sm" />
                   </span>
                 </span>
@@ -3339,7 +3339,7 @@ function AdminShellWorkspace({
                       className="relative inline-flex cursor-pointer items-center rounded-full p-0.5 transition-opacity hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                     >
                       <Avatar hue="accent" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
-                      <span className="absolute right-0 bottom-0 rounded-full bg-glaze-n0 p-0.5">
+                      <span className="absolute right-0 bottom-0 flex rounded-full bg-glaze-n0 p-0.5">
                         <StatusDot status={PRESENCE_META[presence].status} className="size-1.5" />
                       </span>
                     </button>

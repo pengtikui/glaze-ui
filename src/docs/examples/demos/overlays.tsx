@@ -3117,7 +3117,7 @@ export function Example() {
               <Avatar size="md" className="ring-2 ring-glaze-n0">
                 <AvatarFallback>陈</AvatarFallback>
               </Avatar>
-              <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-glaze-n0 p-0.5">
+              <span className="absolute -right-0.5 -bottom-0.5 flex rounded-full bg-glaze-n0 p-0.5">
                 <StatusDot status="normal" mode="ripple" size="sm" />
               </span>
             </div>
@@ -3125,7 +3125,7 @@ export function Example() {
               <Avatar hue="mint" size="lg" className="ring-2 ring-glaze-n0">
                 <AvatarFallback>陆</AvatarFallback>
               </Avatar>
-              <span className="absolute right-0 bottom-0 rounded-full bg-glaze-n0 p-0.5">
+              <span className="absolute right-0 bottom-0 flex rounded-full bg-glaze-n0 p-0.5">
                 <StatusDot status="warning" size="md" />
               </span>
             </div>
@@ -3140,7 +3140,7 @@ export function Example() {
       <Avatar size="md" className="ring-2 ring-glaze-n0">
         <AvatarFallback>陈</AvatarFallback>
       </Avatar>
-      <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-glaze-n0 p-0.5">
+      <span className="absolute -right-0.5 -bottom-0.5 flex rounded-full bg-glaze-n0 p-0.5">
         <StatusDot status="normal" mode="ripple" size="sm" />
       </span>
     </div>
