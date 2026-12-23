@@ -2,6 +2,7 @@ import { AI_DEMOS } from '@/docs/examples/demos/ai'
 import { CALENDAR_DEMO } from '@/docs/examples/demos/calendar'
 import { CHARTS_DEMOS } from '@/docs/examples/demos/charts'
 import { INPUTS_DEMOS } from '@/docs/examples/demos/inputs'
+import { LIGHTBOX_DEMO } from '@/docs/examples/demos/lightbox'
 import { NAVIGATION_DEMOS } from '@/docs/examples/demos/navigation'
 import { OVERLAYS_DEMOS } from '@/docs/examples/demos/overlays'
 import { PRIMITIVES_DEMOS } from '@/docs/examples/demos/primitives'
@@ -24,6 +25,7 @@ const DEMOS_BY_SOURCE: Record<DemoSource, DemoMap> = {
   calendar: { calendar: CALENDAR_DEMO },
   selection: SELECTION_DEMOS,
   overlays: OVERLAYS_DEMOS,
+  lightbox: { lightbox: LIGHTBOX_DEMO },
   navigation: NAVIGATION_DEMOS,
   resizable: { resizable: RESIZABLE_DEMO },
   charts: CHARTS_DEMOS,

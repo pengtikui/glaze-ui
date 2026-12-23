@@ -27,7 +27,7 @@ export const COMPONENT_CATEGORIES = [
 ]
 
 /**
- * All 122 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
+ * All 123 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
  */
 export const COMPONENTS_CATALOG = [
   // 1. Primitives & Layout (18)
@@ -1087,7 +1087,7 @@ export const COMPONENTS_CATALOG = [
     cssVars: ['--transform-origin'],
   },
 
-  // 4. Overlays & Feedback (12)
+  // 4. Overlays & Feedback (13)
   {
     slug: 'dialog',
     title: 'Dialog',
@@ -1218,6 +1218,20 @@ export const COMPONENTS_CATALOG = [
       { attr: 'data-ending-style', desc: '退场终点' },
     ],
     cssVars: ['--transform-origin'],
+  },
+  {
+    slug: 'lightbox',
+    title: 'Lightbox',
+    cnTitle: '图片预览',
+    category: 'overlays',
+    kind: 'primitive',
+    description: '点缩略图全屏看大图，可以缩放和左右切换。',
+    parts: ['Lightbox', 'LightboxTrigger', 'LightboxActions'],
+    dataAttributes: [
+      { attr: 'data-width', desc: '写在 LightboxTrigger 上：大图的原始宽度' },
+      { attr: 'data-height', desc: '写在 LightboxTrigger 上：大图的原始高度' },
+    ],
+    cssVars: ['--lb-backdrop-color', '--lb-image-padding', '--lb-image-border-radius', '--lb-z-index'],
   },
   {
     slug: 'tooltip',

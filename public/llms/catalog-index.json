@@ -5,7 +5,7 @@
     "pages": 19,
     "blocks": 49,
     "cards": 171,
-    "ui": 122,
+    "ui": 123,
     "icons": 1430
   },
   "lookupOrder": [
@@ -8455,6 +8455,34 @@
         "previewcard",
         "hover-triggered",
         "links"
+      ]
+    },
+    {
+      "layer": "ui",
+      "slug": "lightbox",
+      "registryName": "lightbox",
+      "exportName": "Lightbox",
+      "category": "overlays",
+      "summary": "Full-screen image viewer opened from thumbnails, with zoom and gallery navigation.",
+      "keywords": [
+        "lightbox",
+        "overlays",
+        "modal",
+        "dialog",
+        "drawer",
+        "popover",
+        "tooltip",
+        "toast",
+        "alert",
+        "action-bar",
+        "full-screen",
+        "image",
+        "viewer",
+        "opened",
+        "thumbnails",
+        "zoom",
+        "gallery",
+        "navigation"
       ]
     },
     {

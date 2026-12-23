@@ -444,6 +444,13 @@ export const COMPONENTS_EN = {
       'data-ending-style': 'Final state of the exit animation',
     },
   },
+  lightbox: {
+    description: 'Full-screen image viewer opened from thumbnails, with zoom and gallery navigation.',
+    dataAttributes: {
+      'data-width': "Set on LightboxTrigger: the full image's natural width",
+      'data-height': "Set on LightboxTrigger: the full image's natural height",
+    },
+  },
   tooltip: {
     description: 'Brief label displayed on hover or focus.',
     dataAttributes: {

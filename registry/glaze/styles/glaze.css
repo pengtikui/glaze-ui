@@ -830,7 +830,8 @@ body {
   .rounded-thumb,
   .glaze-toast-root,
   .glaze-toast-anchored-root,
-  .glaze-topology .react-flow__minimap {
+  .glaze-topology .react-flow__minimap,
+  .lightbox3-image {
     corner-shape: superellipse(1.6);
   }
 }
@@ -1244,6 +1245,81 @@ body {
 
 .glaze-toast-anchored-root[data-ending-style] {
   transition-duration: var(--glaze-dur-exit);
+}
+
+/* ================================================================
+   Lightbox Overrides (lightbox3)
+   lightbox3 builds its own elements on <body>, so they are styled by its class
+   names. Dark in both themes; `glaze-on-dark` is on the overlay.
+   ================================================================ */
+body > .lightbox3-overlay {
+  --lb-z-index: 50;
+  --lb-backdrop-color: color-mix(in srgb, var(--glaze-ink) 35%, rgb(0 0 0 / 0.97));
+  --lb-chrome-bg: var(--glaze-ink);
+  --lb-chrome-text: var(--glaze-n0);
+  --lb-chrome-font-size: 0.875rem;
+  --lb-chrome-border-radius: 26px;
+  --lb-image-border-radius: var(--radius-overlay, 16px);
+  /* Keeps the image clear of the caption bar and the arrows */
+  --lb-image-padding: 76px;
+}
+
+.lightbox3-overlay .lightbox3-chrome {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  letter-spacing: normal;
+}
+
+.lightbox3-overlay .lightbox3-counter {
+  color: var(--glaze-ink-soft);
+  font-size: 0.75rem;
+  letter-spacing: normal;
+}
+
+.lightbox3-overlay .lightbox3-caption {
+  color: inherit;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.lightbox3-overlay .lightbox3-close,
+.lightbox3-overlay .lightbox3-arrow {
+  width: 40px;
+  height: 40px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--glaze-n0) 15%, var(--glaze-ink));
+  box-shadow: none;
+  color: var(--glaze-n0);
+}
+
+.lightbox3-overlay .lightbox3-close:hover,
+.lightbox3-overlay .lightbox3-arrow:hover {
+  background: color-mix(in srgb, var(--glaze-n0) 25%, var(--glaze-ink));
+}
+
+.lightbox3-overlay .lightbox3-close:focus-visible,
+.lightbox3-overlay .lightbox3-arrow:focus-visible {
+  outline: 2px solid var(--glaze-accent-500);
+}
+
+.lightbox3-overlay .lightbox3-close svg,
+.lightbox3-overlay .lightbox3-arrow svg {
+  width: 20px;
+  height: 20px;
+  opacity: 1;
+}
+
+.lightbox3-overlay .lightbox3-spinner {
+  border-color: color-mix(in srgb, var(--glaze-n0) 20%, transparent);
+  border-top-color: var(--glaze-n0);
+}
+
+@media (max-width: 600px), (max-height: 500px) {
+  body > .lightbox3-overlay {
+    --lb-image-padding: 12px;
+  }
 }
 
 /* ================================================================

@@ -803,6 +803,24 @@ export const COMPONENT_GUIDANCE = {
       reducedMotion: CSS_REDUCED_MOTION,
     },
   },
+  lightbox: {
+    whenToUse: [
+      '相册、商品图、聊天图片、签收照片等，点开看大图',
+    ],
+    alternatives: [
+      { slug: 'dialog', when: '大图旁边还有表单或较长的说明' },
+      { slug: 'preview-card', when: '悬停时看一眼小图即可' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Enter', desc: '聚焦缩略图时打开大图' },
+        { key: '← / →', desc: '上一张、下一张' },
+        { key: 'Esc', desc: '关闭图片并把焦点还给触发器' },
+        { key: 'Tab / Shift + Tab', desc: '在关闭、切换和附加按钮之间循环' },
+      ],
+      reducedMotion: '系统开启减动效时直接显示和关闭，不播放展开动画',
+    },
+  },
   tooltip: {
     whenToUse: [
       '为纯图标按钮、截断文本或快捷键补充一行简短说明',
@@ -1484,6 +1502,7 @@ export const SELECTION_GROUPS = [
       { slug: 'drawer', bestFor: '详情侧栏、长筛选器或移动端底部面板', avoidWhen: '常驻左侧不遮挡主画布的导航（用 Sidebar）' },
       { slug: 'popover', bestFor: '就近弹出含表单、滑块或按钮的交互卡片', avoidWhen: '只有一行只读文字说明（用 Tooltip）' },
       { slug: 'preview-card', bestFor: '悬停链接/用户名预览只读摘要卡片', avoidWhen: '弹层内有按钮或输入框（用 Popover）' },
+      { slug: 'lightbox', bestFor: '点缩略图全屏看大图，可缩放、左右切换', avoidWhen: '图片旁边还有表单或操作流程（用 Dialog）' },
       { slug: 'tooltip', bestFor: '图标按钮或截断文本的一行纯文字解释', avoidWhen: '包含链接、按钮或多段内容（用 Popover / PreviewCard）' },
     ],
   },

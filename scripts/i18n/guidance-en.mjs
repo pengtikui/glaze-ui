@@ -811,6 +811,24 @@ export const COMPONENT_GUIDANCE_EN = {
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
   },
+  lightbox: {
+    whenToUse: [
+      'Enlarging photos from albums, product galleries, chat messages, or delivery records',
+    ],
+    alternatives: {
+      dialog: 'The image sits next to a form or longer text',
+      'preview-card': 'A small preview on hover is enough',
+    },
+    accessibility: {
+      keys: {
+        Enter: 'Open the image from a focused thumbnail',
+        '← / →': 'Previous or next image',
+        Esc: 'Close the image and return focus to the trigger',
+        'Tab / Shift + Tab': 'Cycle through the close, navigation, and extra buttons',
+      },
+      reducedMotion: 'Opens and closes without the expanding animation when reduced motion is on',
+    },
+  },
   tooltip: {
     whenToUse: [
       'One-line label or shortcut hint for icon-only buttons or truncated text',
@@ -1536,6 +1554,10 @@ export const SELECTION_GROUPS_EN = {
       'preview-card': {
         bestFor: 'Read-only summary card on hovering links or usernames',
         avoidWhen: 'Overlay contains interactive buttons or inputs (use Popover)',
+      },
+      lightbox: {
+        bestFor: 'Full-screen viewing of an image from its thumbnail, with zoom and gallery navigation',
+        avoidWhen: 'The image comes with a form or a task flow (use Dialog)',
       },
       tooltip: {
         bestFor: 'One-line plain text hint for icon buttons or truncated text',

@@ -10550,6 +10550,234 @@
     },
     "sourceCode": "import * as React from 'react'\nimport { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card'\nimport { cn } from 'cn'\nimport { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'\n\ntype PreviewCardPositionerProps = React.ComponentProps<typeof BasePreviewCard.Positioner>\n\nexport interface PreviewCardContentProps\n  extends React.ComponentProps<typeof BasePreviewCard.Popup>,\n    Pick<\n      PreviewCardPositionerProps,\n      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor' | 'collisionPadding' | 'sticky'\n    > {}\n\nexport function PreviewCard(props: React.ComponentProps<typeof BasePreviewCard.Root>) {\n  return <BasePreviewCard.Root {...props} />\n}\n\nexport function PreviewCardTrigger({\n  delay = 240,\n  closeDelay = 120,\n  ...props\n}: React.ComponentProps<typeof BasePreviewCard.Trigger>) {\n  return (\n    <PopupTriggerScope>\n      <BasePreviewCard.Trigger\n        data-slot=\"preview-card-trigger\"\n        delay={delay}\n        closeDelay={closeDelay}\n        {...props}\n      />\n    </PopupTriggerScope>\n  )\n}\n\n/** Preview panel; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */\nexport function PreviewCardContent({\n  className,\n  side = 'top',\n  sideOffset = 8,\n  align,\n  alignOffset,\n  anchor,\n  collisionPadding,\n  sticky,\n  ...props\n}: PreviewCardContentProps) {\n  return (\n    <BasePreviewCard.Portal>\n      <BasePreviewCard.Positioner\n        side={side}\n        sideOffset={sideOffset}\n        align={align}\n        alignOffset={alignOffset}\n        anchor={anchor}\n        collisionPadding={collisionPadding}\n        sticky={sticky}\n        className=\"z-50\"\n      >\n        <BasePreviewCard.Popup\n          data-slot=\"preview-card-content\"\n          className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'w-75 p-5', className)}\n          {...props}\n        />\n      </BasePreviewCard.Positioner>\n    </BasePreviewCard.Portal>\n  )\n}\n"
   },
+  "lightbox": {
+    "slug": "lightbox",
+    "title": "Lightbox",
+    "cnTitle": "图片预览",
+    "category": "overlays",
+    "kind": "primitive",
+    "description": "点缩略图全屏看大图，可以缩放和左右切换。",
+    "parts": [
+      "Lightbox",
+      "LightboxTrigger",
+      "LightboxActions"
+    ],
+    "dataAttributes": [
+      {
+        "attr": "data-width",
+        "desc": "写在 LightboxTrigger 上：大图的原始宽度",
+        "descEn": "Set on LightboxTrigger: the full image's natural width"
+      },
+      {
+        "attr": "data-height",
+        "desc": "写在 LightboxTrigger 上：大图的原始高度",
+        "descEn": "Set on LightboxTrigger: the full image's natural height"
+      }
+    ],
+    "cssVars": [
+      "--lb-backdrop-color",
+      "--lb-image-padding",
+      "--lb-image-border-radius",
+      "--lb-z-index"
+    ],
+    "descriptionEn": "Full-screen image viewer opened from thumbnails, with zoom and gallery navigation.",
+    "baseUiUrl": null,
+    "dependencies": [
+      "@base-ui/react",
+      "cn",
+      "lightbox3"
+    ],
+    "registryDependencies": [
+      "@glaze/style"
+    ],
+    "guidance": {
+      "whenToUse": [
+        "相册、商品图、聊天图片、签收照片等，点开看大图"
+      ],
+      "whenToUseEn": [
+        "Enlarging photos from albums, product galleries, chat messages, or delivery records"
+      ],
+      "alternatives": [
+        {
+          "slug": "dialog",
+          "title": "Dialog",
+          "cnTitle": "对话框",
+          "when": "大图旁边还有表单或较长的说明",
+          "whenEn": "The image sits next to a form or longer text"
+        },
+        {
+          "slug": "preview-card",
+          "title": "PreviewCard",
+          "cnTitle": "悬停预览",
+          "when": "悬停时看一眼小图即可",
+          "whenEn": "A small preview on hover is enough"
+        }
+      ],
+      "accessibility": {
+        "keys": [
+          {
+            "key": "Enter",
+            "desc": "聚焦缩略图时打开大图",
+            "descEn": "Open the image from a focused thumbnail"
+          },
+          {
+            "key": "← / →",
+            "desc": "上一张、下一张",
+            "descEn": "Previous or next image"
+          },
+          {
+            "key": "Esc",
+            "desc": "关闭图片并把焦点还给触发器",
+            "descEn": "Close the image and return focus to the trigger"
+          },
+          {
+            "key": "Tab / Shift + Tab",
+            "desc": "在关闭、切换和附加按钮之间循环",
+            "descEn": "Cycle through the close, navigation, and extra buttons"
+          }
+        ],
+        "reducedMotion": "系统开启减动效时直接显示和关闭，不播放展开动画",
+        "reducedMotionEn": "Opens and closes without the expanding animation when reduced motion is on"
+      }
+    },
+    "api": {
+      "exportedComponents": [
+        "Lightbox",
+        "LightboxTrigger",
+        "LightboxActions"
+      ],
+      "sections": [
+        {
+          "name": "Lightbox",
+          "extends": "",
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": "Whether the lightbox is open (controlled)",
+              "descriptionZh": "是否打开（受控）"
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "false",
+              "description": "Whether it starts open (uncontrolled)",
+              "descriptionZh": "初始是否打开（非受控）"
+            },
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called when it opens or starts closing",
+              "descriptionZh": "打开或开始关闭时触发"
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "required": false,
+              "defaultValue": null,
+              "description": "Current image in trigger order, starting at 0 (controlled)",
+              "descriptionZh": "当前第几张，按触发器顺序从 0 开始（受控）"
+            },
+            {
+              "name": "defaultValue",
+              "type": "number",
+              "required": false,
+              "defaultValue": "0",
+              "description": "Image shown when opened without a trigger, starting at 0 (uncontrolled)",
+              "descriptionZh": "不点触发器直接打开时显示第几张，从 0 开始（非受控）"
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: number) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called when another image is shown",
+              "descriptionZh": "切换到另一张时触发"
+            },
+            {
+              "name": "loop",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "false",
+              "description": "Wraps around at the first and last image",
+              "descriptionZh": "首尾相接循环切换"
+            },
+            {
+              "name": "upscale",
+              "type": "boolean | number",
+              "required": false,
+              "defaultValue": "false",
+              "description": "Enlarges images smaller than the screen; a number caps the scale",
+              "descriptionZh": "把比屏幕小的图放大；传数字限制最大倍数"
+            },
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "required": false,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "name": "LightboxTrigger",
+          "extends": "useRender.ComponentProps<'a'>",
+          "props": [
+            {
+              "name": "href",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "Full-size image",
+              "descriptionZh": "大图地址"
+            },
+            {
+              "name": "caption",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Text shown below the image",
+              "descriptionZh": "图片下方的说明文字"
+            }
+          ]
+        },
+        {
+          "name": "LightboxActions",
+          "extends": "React.ComponentProps<'div'>",
+          "props": []
+        }
+      ],
+      "helperInterfaces": [
+        {
+          "name": "LightboxContextValue",
+          "extends": "",
+          "props": [
+            {
+              "name": "gallery",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "Gallery name shared by the triggers of one `<Lightbox>`"
+            },
+            {
+              "name": "actionsSlot",
+              "type": "HTMLElement | null",
+              "required": true,
+              "defaultValue": null,
+              "description": "Where LightboxActions renders; null while closed"
+            }
+          ]
+        }
+      ],
+      "typeAliases": []
+    },
+    "sourceCode": "import * as React from 'react'\nimport { createPortal } from 'react-dom'\nimport { useRender } from '@base-ui/react/use-render'\nimport { cn } from 'cn'\nimport { Lightbox as Viewer, type LightboxEventDetail } from 'lightbox3'\nimport 'lightbox3/style.css'\n\nexport interface LightboxProps {\n  /** Whether the lightbox is open (controlled) */\n  open?: boolean\n  /** Whether it starts open (uncontrolled) */\n  defaultOpen?: boolean\n  /** Called when it opens or starts closing */\n  onOpenChange?: (open: boolean) => void\n  /** Current image in trigger order, starting at 0 (controlled) */\n  value?: number\n  /** Image shown when opened without a trigger, starting at 0 (uncontrolled) */\n  defaultValue?: number\n  /** Called when another image is shown */\n  onValueChange?: (value: number) => void\n  /** Wraps around at the first and last image */\n  loop?: boolean\n  /** Enlarges images smaller than the screen; a number caps the scale */\n  upscale?: boolean | number\n  children?: React.ReactNode\n}\n\ninterface LightboxContextValue {\n  /** Gallery name shared by the triggers of one `<Lightbox>` */\n  gallery: string\n  /** Where LightboxActions renders; null while closed */\n  actionsSlot: HTMLElement | null\n}\n\nconst LightboxContext = React.createContext<LightboxContextValue | null>(null)\n\nfunction useLightboxContext() {\n  const ctx = React.useContext(LightboxContext)\n  if (!ctx) throw new Error('Lightbox parts must be used inside <Lightbox>.')\n  return ctx\n}\n\n/**\n * lightbox3 starts itself on import when the page already has `[data-lightbox]` elements, so every\n * gallery shares that one instance; a second one would answer the same clicks.\n */\nfunction getViewer() {\n  // Off explicitly: the self-started instance shows a debug panel when the URL contains `?debug`\n  return Viewer.init({ debug: false })\n}\n\n/** Labels the overlay lightbox3 just created and returns the place for LightboxActions. */\nfunction setUpOverlay() {\n  const overlay = document.querySelector<HTMLElement>('.lightbox3-overlay')\n  const close = overlay?.querySelector('.lightbox3-close')\n  if (!overlay || !close) return null\n\n  overlay.classList.add('glaze-on-dark')\n  overlay.dataset.slot = 'lightbox-content'\n  overlay.setAttribute('aria-label', '图片预览')\n\n  const controls: [Element | null, string][] = [\n    [close, '关闭'],\n    [overlay.querySelector('.lightbox3-arrow-prev'), '上一张'],\n    [overlay.querySelector('.lightbox3-arrow-next'), '下一张'],\n  ]\n  for (const [control, label] of controls) {\n    control?.setAttribute('aria-label', label)\n    control?.classList.add('glaze-hit-area')\n  }\n\n  const handleKeyDown = (event: KeyboardEvent) => {\n    if (event.key === 'Escape') {\n      // Kept from `document`, where a Dialog or Drawer underneath would close as well\n      event.stopPropagation()\n      getViewer().close()\n    } else if (event.key === 'Tab') {\n      // Replaces lightbox3's focus trap, which skips links and counts arrows hidden on phones\n      event.stopPropagation()\n      const stops = [...overlay.querySelectorAll<HTMLElement>('a[href], button:enabled')].filter(\n        (el) => el.getClientRects().length > 0,\n      )\n      const [from, to] = event.shiftKey ? [stops[0], stops.at(-1)] : [stops.at(-1), stops[0]]\n      const active = document.activeElement\n      if (active === from || (event.shiftKey && active === overlay)) {\n        event.preventDefault()\n        to?.focus()\n      }\n    }\n  }\n  overlay.addEventListener('keydown', handleKeyDown, true)\n\n  const slot = document.createElement('div')\n  slot.className = 'contents'\n  close.before(slot)\n  return slot\n}\n\n/** Groups the triggers inside it into one gallery; renders no element of its own. */\nexport function Lightbox({\n  open: controlledOpen,\n  defaultOpen = false,\n  onOpenChange,\n  value: controlledValue,\n  defaultValue = 0,\n  onValueChange,\n  loop = false,\n  upscale = false,\n  children,\n}: LightboxProps) {\n  const gallery = React.useId()\n  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)\n  const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)\n  const [actionsSlot, setActionsSlot] = React.useState<HTMLElement | null>(null)\n  const open = controlledOpen ?? uncontrolledOpen\n  const value = controlledValue ?? uncontrolledValue\n\n  // The image lightbox3 is showing; null while closed or closing\n  const shown = React.useRef<number | null>(null)\n  // Bumped after every lightbox3 event, so the viewer returns when the owner keeps the old props\n  const [eventCount, countEvent] = React.useReducer((count: number) => count + 1, 0)\n\n  const latest = React.useRef({ open, value, loop, upscale, onOpenChange, onValueChange })\n  React.useEffect(() => {\n    latest.current = { open, value, loop, upscale, onOpenChange, onValueChange }\n  })\n\n  React.useEffect(() => {\n    const viewer = getViewer()\n\n    const report = (next: number | null) => {\n      shown.current = next\n      const props = latest.current\n      if (next !== null && next !== props.value) {\n        setUncontrolledValue(next)\n        props.onValueChange?.(next)\n      }\n      if ((next !== null) !== props.open) {\n        setUncontrolledOpen(next !== null)\n        props.onOpenChange?.(next !== null)\n      }\n      countEvent()\n    }\n    const own = (handler: (detail: LightboxEventDetail) => void) => (detail: LightboxEventDetail) => {\n      if (detail.triggerEl?.getAttribute('data-lightbox') === gallery) handler(detail)\n    }\n\n    const handleOpen = own(({ index }) => {\n      // Read by lightbox3 right after this event\n      viewer.configure({ loop: latest.current.loop, upscale: latest.current.upscale })\n      report(index)\n      // The overlay is created right after this event too, and is ready before the next paint\n      queueMicrotask(() => setActionsSlot(setUpOverlay()))\n    })\n    const handleNavigate = own(({ index }) => report(index))\n    const handleClose = own(() => report(null))\n    const handleClosed = own(() => {\n      setActionsSlot(null)\n      // Closed without a `close` event: another gallery took over\n      if (shown.current !== null) report(null)\n    })\n\n    viewer\n      .on('open', handleOpen)\n      .on('navigate', handleNavigate)\n      .on('close', handleClose)\n      .on('closed', handleClosed)\n    return () => {\n      viewer\n        .off('open', handleOpen)\n        .off('navigate', handleNavigate)\n        .off('close', handleClose)\n        .off('closed', handleClosed)\n      if (shown.current !== null) {\n        shown.current = null\n        viewer.close()\n      }\n    }\n  }, [gallery])\n\n  React.useEffect(() => {\n    if (!open) {\n      if (shown.current !== null) getViewer().close()\n      return\n    }\n    const triggers = document.querySelectorAll<HTMLElement>(\n      `[data-lightbox=\"${CSS.escape(gallery)}\"]`,\n    )\n    const target = Math.min(Math.max(value, 0), triggers.length - 1)\n    if (shown.current === target || !triggers[target]) return\n    // Opening again swaps the image in place; the old overlay's `closed` event is not a close\n    shown.current = null\n    getViewer().open(triggers[target])\n  }, [gallery, open, value, eventCount])\n\n  const ctx = React.useMemo(() => ({ gallery, actionsSlot }), [gallery, actionsSlot])\n  return <LightboxContext.Provider value={ctx}>{children}</LightboxContext.Provider>\n}\n\n/** lightbox3 writes the caption as HTML, so text has to be escaped first. */\nfunction escapeHtml(text: string) {\n  return text.replace(/[&<>\"']/g, (char) => `&#${char.charCodeAt(0)};`)\n}\n\nexport interface LightboxTriggerProps extends useRender.ComponentProps<'a'> {\n  /** Full-size image */\n  href: string\n  /** Text shown below the image */\n  caption?: string\n}\n\n/**\n * Link around a thumbnail; the image grows out of it. Without an `<img>` inside, it works as a text link.\n * When the thumbnail is cropped, pass the full image's size as `data-width` and `data-height` to keep the opening steady.\n */\nexport function LightboxTrigger({\n  caption,\n  render,\n  className,\n  onClick,\n  ...props\n}: LightboxTriggerProps) {\n  const { gallery } = useLightboxContext()\n\n  return useRender({\n    defaultTagName: 'a',\n    render,\n    props: {\n      'data-slot': 'lightbox-trigger',\n      'data-lightbox': gallery,\n      'data-caption': caption ? escapeHtml(caption) : undefined,\n      'aria-haspopup': 'dialog',\n      className: render\n        ? className\n        : cn(\n            'block cursor-zoom-in overflow-hidden rounded-inner outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',\n            className,\n          ),\n      onClick: (event: React.MouseEvent<HTMLAnchorElement>) => {\n        onClick?.(event)\n        // lightbox3 opens from a listener on `document`. Client-side routers listen there too and\n        // would follow the link first; ⌘-click and the like still open the image in a new tab.\n        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return\n        event.preventDefault()\n      },\n      ...props,\n    },\n  })\n}\n\n/** Extra buttons beside the close button. Place it anywhere inside `<Lightbox>`; it shows while open. */\nexport function LightboxActions({ className, ...props }: React.ComponentProps<'div'>) {\n  const { actionsSlot } = useLightboxContext()\n  if (!actionsSlot) return null\n\n  return createPortal(\n    <div\n      data-slot=\"lightbox-actions\"\n      className={cn('pointer-events-auto -mr-2 flex shrink-0 items-center gap-1', className)}\n      {...props}\n    />,\n    actionsSlot,\n  )\n}\n"
+  },
   "tooltip": {
     "slug": "tooltip",
     "title": "Tooltip",

@@ -14,6 +14,7 @@ export const DEMO_SOURCES = {
   calendar: () => import('./demos/calendar').then((m): DemoMap => ({ calendar: m.CALENDAR_DEMO })),
   selection: () => import('./demos/selection').then((m): DemoMap => m.SELECTION_DEMOS),
   overlays: () => import('./demos/overlays').then((m): DemoMap => m.OVERLAYS_DEMOS),
+  lightbox: () => import('./demos/lightbox').then((m): DemoMap => ({ lightbox: m.LIGHTBOX_DEMO })),
   navigation: () => import('./demos/navigation').then((m): DemoMap => m.NAVIGATION_DEMOS),
   resizable: () => import('./demos/resizable').then((m): DemoMap => ({ resizable: m.RESIZABLE_DEMO })),
   charts: () => import('./demos/charts').then((m): DemoMap => m.CHARTS_DEMOS),

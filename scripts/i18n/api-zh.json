@@ -492,5 +492,15 @@
   "Text used to match and insert an item; not needed for strings or `{ value, label }` items": "用来匹配和插入的文字；字符串或 `{ value, label }` 形式的数据不用传",
   "Text that replaces the trigger and the query; the trigger, the item text and a space by default": "替换触发字符和后面文字的内容，默认是触发字符、建议文字加一个空格",
   "Custom match; `null` shows every item, for suggestions filtered on the server": "自定义匹配；传 `null` 显示全部，用于服务器已筛选的数据",
-  "Identifies the input when a form is submitted": "表单提交时的字段名"
+  "Identifies the input when a form is submitted": "表单提交时的字段名",
+  "Whether the lightbox is open (controlled)": "是否打开（受控）",
+  "Whether it starts open (uncontrolled)": "初始是否打开（非受控）",
+  "Called when it opens or starts closing": "打开或开始关闭时触发",
+  "Current image in trigger order, starting at 0 (controlled)": "当前第几张，按触发器顺序从 0 开始（受控）",
+  "Image shown when opened without a trigger, starting at 0 (uncontrolled)": "不点触发器直接打开时显示第几张，从 0 开始（非受控）",
+  "Called when another image is shown": "切换到另一张时触发",
+  "Wraps around at the first and last image": "首尾相接循环切换",
+  "Enlarges images smaller than the screen; a number caps the scale": "把比屏幕小的图放大；传数字限制最大倍数",
+  "Full-size image": "大图地址",
+  "Text shown below the image": "图片下方的说明文字"
 }

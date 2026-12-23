@@ -148,6 +148,15 @@
           "avoidWhenEn": "Overlay contains interactive buttons or inputs (use Popover)"
         },
         {
+          "slug": "lightbox",
+          "title": "Lightbox",
+          "cnTitle": "图片预览",
+          "bestFor": "点缩略图全屏看大图，可缩放、左右切换",
+          "bestForEn": "Full-screen viewing of an image from its thumbnail, with zoom and gallery navigation",
+          "avoidWhen": "图片旁边还有表单或操作流程（用 Dialog）",
+          "avoidWhenEn": "The image comes with a form or a task flow (use Dialog)"
+        },
+        {
           "slug": "tooltip",
           "title": "Tooltip",
           "cnTitle": "文字提示",

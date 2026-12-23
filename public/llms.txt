@@ -1,6 +1,6 @@
 # Glaze Design System
 
-> React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 122 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
+> React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 123 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -16,7 +16,7 @@
 
 ## Core Documentation
 
-- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 122 UI Components in top-down lookup order.
+- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 123 UI Components in top-down lookup order.
 - [Structured Catalog Index (JSON)](/llms/catalog-index.json): Lightweight machine-readable index with layers, sizes, domains, keywords, and Bento palettes.
 - [Multi-Tone Bento Color Recipes](/llms/color-recipes.md): 3 Color Modes (`restrained` / `harmonious` / `expressive`), 6 curated `BENTO_PALETTES`, semantic role mapping, and spatial composition rules.
 - [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.
@@ -97,6 +97,7 @@
 - [Drawer](/llms/components/drawer.md): Slide-out panel anchored to a viewport edge.
 - [Popover](/llms/components/popover.md): Floating panel triggered on click for forms and quick actions.
 - [PreviewCard](/llms/components/preview-card.md): Hover-triggered preview card for links.
+- [Lightbox](/llms/components/lightbox.md): Full-screen image viewer opened from thumbnails, with zoom and gallery navigation.
 - [Tooltip](/llms/components/tooltip.md): Brief label displayed on hover or focus.
 - [Toast](/llms/components/toast.md): Corner notification overlay with automatic stacking.
 - [Progress](/llms/components/progress.md): Linear, circular, and segmented progress indicators.

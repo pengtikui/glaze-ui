@@ -1,4 +1,4 @@
-# Glaze Compact Catalog (19 Pages · 49 Blocks · 171 Cards · 122 UI)
+# Glaze Compact Catalog (19 Pages · 49 Blocks · 171 Cards · 123 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
@@ -287,7 +287,7 @@
 - `invoice-history-card` (T22 T, `InvoiceHistoryCard`): Invoice History — Billing period · amount · payment status pill · invoice download
 - `pricing-plans-card` (F5 F, `PricingPlansCard`): Pricing Plans — 3-column plan comparison · highlighted recommended tier
 
-## 4. UI Components (122)
+## 4. UI Components (123)
 
 ### UI — Primitives & Layout
 - `grid` (`Grid`): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
@@ -355,6 +355,7 @@
 - `drawer` (`Drawer`): Slide-out panel anchored to a viewport edge.
 - `popover` (`Popover`): Floating panel triggered on click for forms and quick actions.
 - `preview-card` (`PreviewCard`): Hover-triggered preview card for links.
+- `lightbox` (`Lightbox`): Full-screen image viewer opened from thumbnails, with zoom and gallery navigation.
 - `tooltip` (`Tooltip`): Brief label displayed on hover or focus.
 - `toast` (`Toast`): Corner notification overlay with automatic stacking.
 - `progress` (`Progress`): Linear, circular, and segmented progress indicators.
