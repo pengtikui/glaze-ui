@@ -23,6 +23,7 @@ npx shadcn@latest add @glaze/skeleton
 | --- | --- |
 | [Progress](/llms/components/progress.md) | Tasks with measurable completion percentage (upload, import, export) |
 | [EmptyState](/llms/components/empty-state.md) | Loading has finished and returned no results |
+| [AspectRatio](/llms/components/aspect-ratio.md) | Images or video only need space reserved at a fixed ratio |
 
 ## Keyboard & Reduced Motion
 

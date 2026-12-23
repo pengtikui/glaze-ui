@@ -22,6 +22,7 @@ npx shadcn@latest add @glaze/date-picker
 | --- | --- |
 | [Calendar](/llms/components/calendar.md) | Always-visible inline month grid on a page or card |
 | [Select](/llms/components/select.md) | Picking from fixed presets (Last 7 days / Last 30 days) |
+| [TimeField](/llms/components/time-field.md) | Entering a time of day |
 
 ## Keyboard & Reduced Motion
 

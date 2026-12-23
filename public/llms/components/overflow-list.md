@@ -14,6 +14,27 @@ npx shadcn@latest add @glaze/overflow-list
 - **NPM Dependencies**: `cn`
 - **Registry Dependencies**: `@glaze/popover`, `@glaze/style`
 
+## When to Use & Alternatives
+
+- Tags, filters, or collaborators of varying number that have to stay on one row
+- Paths or action buttons in a narrowing container, with the rest available under +N
+
+| Alternative | When to Choose It Instead |
+| --- | --- |
+| [ScrollArea](/llms/components/scroll-area.md) | Nothing folds and users scroll to see everything |
+| [Carousel](/llms/components/carousel.md) | Swiping through cards or images one by one |
+| [Tooltip](/llms/components/tooltip.md) | A single piece of text is cut off and shows in full on hover |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `Tab / Shift + Tab` | Move focus between visible items and the +N button, skipping folded items |
+| `Enter / Space` | Open the folded items from the +N button |
+| `Esc` | Close the popup and return focus to the +N button |
+
+- **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
+
 ## API Reference
 
 ### OverflowList

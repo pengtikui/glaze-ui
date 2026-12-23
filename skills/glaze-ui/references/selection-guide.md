@@ -15,20 +15,20 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 
 | User Requirement / Intent | Check Block First | Check Card Next | Atomic UI Fallback |
 | --- | --- | --- | --- |
-| Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `password-field`, `otp-field`, `stepper` |
+| Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `password-field`, `otp-field`, `questionnaire`, `stepper` |
 | Dashboard KPIs & metrics | `dashboard-kpi-overview-block`, `analytics-growth-block` | `metric-card`, `spark-metric-card`, `multi-metric-card`, `hero-metric-card`, `compare-card` | `tile`, `rolling-number`, `spark-chart` |
 | CRUD admin table + drawer | `data-management-block`, `audit-log-block`, `csv-import-block` | `data-table-card` | `data-table`, `drawer`, `dialog`, `action-bar` |
 | Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-summary-card` | `meter`, `progress`, `tabs`, `table` |
-| Order fulfillment & catalog | `commerce-order-fulfillment-block`, `commerce-product-catalog-block` | `order-tracking-card` | `stepper`, `data-table`, `inline-edit`, `drawer` |
-| Approvals, polls, onboarding, reviews | `workspace-approval-center-block`, `workspace-onboarding-hub-block`, `workspace-review-comments-block` | `approval-request-card`, `poll-card`, `nps-score-card`, `checklist-card` | `drawer`, `checkbox`, `action-bar`, `status-pill` |
-| Project Kanban, backlog, roadmap, schedule | `kanban-board-block`, `sortable-list-block`, `workspace-roadmap-block`, `schedule-assign-block`, `calendar-booking-block` | `kanban-mini-card`, `gantt-schedule-card`, `phase-timeline-card`, `schedule-agenda-card`, `calendar-card` | `calendar`, `date-picker`, `timeline`, `stepper` |
+| Order fulfillment & catalog | `commerce-order-fulfillment-block`, `commerce-product-catalog-block` | `order-tracking-card` | `stepper`, `data-table`, `inline-edit`, `drawer`, `carousel`, `lightbox` |
+| Approvals, polls, onboarding, reviews | `workspace-approval-center-block`, `workspace-onboarding-hub-block`, `workspace-review-comments-block` | `approval-request-card`, `poll-card`, `nps-score-card`, `checklist-card` | `drawer`, `checkbox`, `questionnaire`, `trigger-menu`, `action-bar`, `status-pill` |
+| Project Kanban, backlog, roadmap, schedule | `kanban-board-block`, `sortable-list-block`, `workspace-roadmap-block`, `schedule-assign-block`, `calendar-booking-block` | `kanban-mini-card`, `gantt-schedule-card`, `phase-timeline-card`, `schedule-agenda-card`, `calendar-card` | `calendar`, `date-picker`, `time-field`, `timeline`, `stepper` |
 | Settings, team RBAC, API keys, integrations | `settings-account-block`, `team-members-block`, `roles-permissions-block`, `settings-api-webhooks-block`, `settings-integrations-block` | `api-key-card`, `webhook-retry-card`, `members-card`, `quick-settings-card` | `switch`, `key-value-list`, `copy-button`, `action-bar` |
 | AI chat, agent ops, RAG, eval, playground | `ai-chat-workbench-block`, `ai-agent-ops-block`, `ai-knowledge-rag-block`, `ai-eval-guardrail-block`, `ai-prompt-playground-block` | `ai-prompt-bar-card`, `ai-approval-card`, `ai-token-budget-card`, `ai-agent-status-card`, `ai-voice-card`, `ai-guardrail-card`, `ai-clarify-card`, `ai-plan-queue-card`, `ai-sources-card` | `ai-conversation`, `ai-prompt-input`, `ai-reasoning`, `ai-chain-of-thought`, `ai-tool-call`, `ai-trace-waterfall`, `ai-diff-review`, `ai-artifact` |
 | DevOps, CI/CD, on-call, logs, topology | `devops-release-gate-block`, `ops-incident-command-block`, `ops-cicd-console-block`, `topology-health-panel-block` | `status-card`, `uptime-strip-card`, `code-deploy-card`, `pipeline-run-card`, `live-log-stream-card`, `on-call-card`, `ssl-cert-expiry-card`, `server-resource-card` | `topology-canvas`, `topology-node`, `topology-edge`, `topology-inspector`, `json-viewer`, `hold-button` |
 | Finance, trading, portfolio, FX | `stock-trading-block`, `market-overview-block`, `portfolio-overview-block`, `finance-transfer-fx-block`, `finance-pnl-journal-block` | `quote-card`, `portfolio-summary-card`, `sector-heatmap-card`, `order-book-card`, `market-movers-card`, `currency-converter-card`, `bank-card-card`, `savings-goal-card` | `waterfall-chart`, `sankey-chart`, `treemap-chart`, `composed-chart`, `heatmap-chart` |
-| Social, creator profile, landing showcase | `social-creator-hub-block`, `social-feed-composer-block`, `social-landing-showcase-block` | `profile-card`, `social-follower-card`, `social-platform-row-card`, `social-qr-card`, `social-github-contrib-card`, `rating-card` | `avatar`, `hue-tag`, `rating`, `feature-icon` |
+| Social, creator profile, landing showcase | `social-creator-hub-block`, `social-feed-composer-block`, `social-landing-showcase-block` | `profile-card`, `social-follower-card`, `social-platform-row-card`, `social-qr-card`, `social-github-contrib-card`, `rating-card` | `avatar`, `hue-tag`, `rating`, `feature-icon`, `carousel`, `lightbox`, `aspect-ratio` |
 | Smart home, personal OS, life tracking | `dashboard-arrange-block`, `dashboard-command-search-block` | `weather-card`, `weather-forecast-card`, `temperature-card`, `power-flow-card`, `floor-plan-sensor-card`, `media-player-card`, `pomodoro-card`, `habit-tracker-card`, `streak-card`, `countdown-card`, `flight-route-card` | `slider`, `switch`, `segmented-control`, `command` |
-| Inbox, notifications, file browser | `split-inbox-block`, `notifications-inbox-block`, `file-browser-block` | `notification-digest-card`, `file-list-card`, `file-dropzone-card`, `chat-preview-card` | `resizable`, `tree-view`, `breadcrumb`, `file-upload`, `scroll-area` |
+| Inbox, notifications, file browser | `split-inbox-block`, `notifications-inbox-block`, `file-browser-block` | `notification-digest-card`, `file-list-card`, `file-dropzone-card`, `chat-preview-card` | `resizable`, `tree-view`, `breadcrumb`, `overflow-list`, `file-upload`, `scroll-area` |
 
 ## Do Not Reinvent (Common Hand-Rolled UI vs. Existing Glaze Assets)
 
@@ -46,8 +46,15 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | Custom password input with an eye button | `PasswordField` (`@glaze/password-field`) |
 | Custom search box inside a dropdown or menu | `SelectFilterProvider` (`@glaze/select`) / `MenuFilterProvider` (`@glaze/menu`) |
 | Custom always-visible selectable list | `Listbox` (`@glaze/listbox`) |
+| Custom hour / minute inputs or `<input type="time">` | `TimeField` (`@glaze/time-field`) |
 | Custom 6-digit verification code inputs | `OTPField` (`@glaze/otp-field`) or `OtpVerifyCard` |
+| Custom @ mention, # reference, or / command popup in a textarea | `TriggerMenu` (`@glaze/trigger-menu`) |
+| Custom one-question-at-a-time survey or onboarding form | `Questionnaire` (`@glaze/questionnaire`) |
 | Custom drag-and-drop file uploader | `FileUpload` (`@glaze/file-upload`) or `FileDropzoneCard` |
+| Custom full-screen image viewer or photo gallery overlay | `Lightbox` (`@glaze/lightbox`) |
+| Custom slider with arrows and dots, or scroll-snap row | `Carousel` (`@glaze/carousel`) |
+| Custom fixed-ratio media box (`padding-top: 56.25%`) | `AspectRatio` (`@glaze/aspect-ratio`) |
+| Custom +N overflow for tags, filters, or paths | `OverflowList` (`@glaze/overflow-list`) |
 | Custom star rating widget | `Rating` (`@glaze/rating`) or `RatingCard` |
 | Custom status badge or category chip | `StatusPill` (5 statuses) / `HueTag` (9 pastel hues) |
 | Custom animated counter / rolling digits | `RollingNumber` (`@glaze/rolling-number`) |
@@ -135,6 +142,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | [Accordion](/llms/components/accordion.md) | Multiple peer expandable/collapsible sections | Single standalone disclosure area (use Collapsible) |
 | [Collapsible](/llms/components/collapsible.md) | Single "Advanced options / Show more" disclosure | Multiple coordinated collapsible sections (use Accordion) |
 | [Carousel](/llms/components/carousel.md) | Swiping through similar items such as recommendations, promotions, or reviews in limited space | Every card should be visible at once (use Grid) or panels have their own names (use Tabs) |
+| [OverflowList](/llms/components/overflow-list.md) | Keeping tags, paths, or actions on one row, with the rest folded under +N | Users should scroll through everything (use ScrollArea) |
 | [Stepper](/llms/components/stepper.md) | Ordered steps in wizards, imports, or approval workflows | Chronological log of past events (use Timeline) |
 | [Timeline](/llms/components/timeline.md) | Chronological release history, shipment tracking, or audit feeds | Guided sequential workflow steps (use Stepper) |
 | [Table](/llms/components/table.md) | Lightweight static 2D tabular data | Needs sorting, filtering, pagination, and bulk actions (use DataTable) |

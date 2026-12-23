@@ -18,7 +18,7 @@ npx skills add pengtikui/glaze-ui
 
 Glaze 遵循 [llmstxt.org](https://llmstxt.org/) 规范自动生成实时同步的纯文本 / Markdown / JSON 索引，可直接通过 GitHub Raw 访问：
 
-- **首选全量紧凑目录**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md`（单文件按 Pages → Blocks → Cards → UI 收齐全部 354 个条目）
+- **首选全量紧凑目录**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md`（单文件按 Pages → Blocks → Cards → UI 收齐全部 363 个条目）
 - **多色卡片配方规范**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/color-recipes.md`（三档色彩模式、6 套 `BENTO_PALETTES`、角色映射与空间排布约束）
 - **结构化 JSON 索引**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-index.json`（含层级、尺寸、关键词与 6 套配色方案）
 - **轻量目录索引**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt`

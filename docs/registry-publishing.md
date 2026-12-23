@@ -10,14 +10,15 @@ Glaze 完全遵循 [shadcn/ui Custom Registry](https://ui.shadcn.com/docs/regist
 
 - `registry.json`（仓库根目录，符合 `https://ui.shadcn.com/schema/registry.json`）
 - `public/r/registry.json`（对外静态托管的索引清单）
-- `public/r/<name>.json`（共 366 个独立 item JSON，符合 `https://ui.shadcn.com/schema/registry-item.json`）：
+- `public/r/<name>.json`（共 1803 个独立 item JSON：373 个样式、工具库、组件、卡片、区块与页面，加 1430 个图标，符合 `https://ui.shadcn.com/schema/registry-item.json`）：
   - `style.json` (`registry:style`)：包含 `glaze.css`、明暗两套 `cssVars`（`light` / `dark`）与核心 `.glaze-grid` CSS 规则
   - `typeset.json` (`registry:item`)：`typeset.css` 富文本排版样式表（安装至 `src/styles/typeset.css`）
-  - `tokens.json`、`motion.json`、`theme.json`、`topology.json`、`social.json`、`social-icons.json`、`finance.json` (`registry:lib`)：`lib/*.ts`
+  - `tokens.json`、`motion.json`、`theme.json`、`topology.json`、`social.json`、`social-icons.json`、`finance.json`、`glaze-icon.json` (`registry:lib`)：`lib/*`
   - 124 个 `registry:ui`：`button.json`、`calendar.json`、`data-table.json`、`resizable.json` 等
   - 171 个 `registry:component`：`status-card.json`、`date-range-card.json`、`split-compare-card.json` 等（安装至 `components/cards/`）
   - 49 个 `registry:block`：`auth-login-block.json`、`data-management-block.json`、`calendar-booking-block.json` 等（安装至 `components/blocks/`）
   - 19 个 `registry:block` 整页示例：`page-mail-desk.json` ~ `page-wealth-dashboard.json`（安装至 `components/pages/`）
+  - 1430 个釉面图标：`icon-wallet.json`、`icon-bell.json` 等（安装至 `components/icons/`）
 
 ---
 

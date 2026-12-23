@@ -22,6 +22,7 @@ npx shadcn@latest add @glaze/stepper
 | --- | --- |
 | [Timeline](/llms/components/timeline.md) | Historical event logs rather than workflow progress |
 | [Tabs](/llms/components/tabs.md) | Independent panels that can be visited in any order |
+| [Questionnaire](/llms/components/questionnaire.md) | Each step is a question that collects an answer |
 
 ## API Reference
 

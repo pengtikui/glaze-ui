@@ -22,6 +22,7 @@ npx shadcn@latest add @glaze/breadcrumb
 | --- | --- |
 | [Tabs](/llms/components/tabs.md) | Sibling views at the same hierarchy level |
 | [Stepper](/llms/components/stepper.md) | Sequential multi-step workflows |
+| [OverflowList](/llms/components/overflow-list.md) | The path is too long and its middle levels should fold |
 
 ## API Reference
 

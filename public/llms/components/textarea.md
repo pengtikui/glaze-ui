@@ -22,6 +22,7 @@ npx shadcn@latest add @glaze/textarea
 | --- | --- |
 | [Input](/llms/components/input.md) | Single-line text entry |
 | [AiPromptInput](/llms/components/ai-prompt-input.md) | Composite AI chat composer with attachments, mode switches, and send button |
+| [TriggerMenu](/llms/components/trigger-menu.md) | Suggestions should open when @, #, or / is typed |
 
 ## API Reference
 

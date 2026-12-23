@@ -23,6 +23,7 @@ npx shadcn@latest add @glaze/preview-card
 | --- | --- |
 | [Popover](/llms/components/popover.md) | Click-opened floating panels containing buttons or forms |
 | [Tooltip](/llms/components/tooltip.md) | Single-line plain text explanation |
+| [Lightbox](/llms/components/lightbox.md) | Viewing the full image on click |
 
 ## Keyboard & Reduced Motion
 

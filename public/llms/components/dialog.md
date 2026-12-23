@@ -25,6 +25,7 @@ npx shadcn@latest add @glaze/dialog
 | [AlertDialog](/llms/components/alert-dialog.md) | Irreversible deletions or critical confirmations that must not close on backdrop click |
 | [Drawer](/llms/components/drawer.md) | Longer content (logs, approval details, filters) or keeping main page context visible |
 | [Popover](/llms/components/popover.md) | Lightweight inline settings without a full-page backdrop |
+| [Lightbox](/llms/components/lightbox.md) | Only enlarging an image |
 
 ## Keyboard & Reduced Motion
 

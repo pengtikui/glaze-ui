@@ -24,6 +24,7 @@ npx shadcn@latest add @glaze/tabs
 | [SegmentedControl](/llms/components/segmented-control.md) | Switching filters or chart timeframes without dedicated TabPanels |
 | [Accordion](/llms/components/accordion.md) | Vertically stacked sections that can be expanded together for comparison |
 | [Sidebar](/llms/components/sidebar.md) | App-level multi-page route navigation |
+| [Carousel](/llms/components/carousel.md) | Swiping through a set of similar items |
 
 ## Keyboard & Reduced Motion
 

@@ -52,6 +52,25 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'skeleton', when: '只需要加载占位，高度由内容决定' },
     ],
   },
+  'overflow-list': {
+    whenToUse: [
+      '标签、筛选条件、协作者等数量不定，要保持在一行内',
+      '路径或操作按钮随容器变窄，放不下的收进 +N 里查看',
+    ],
+    alternatives: [
+      { slug: 'scroll-area', when: '不折叠，让用户滚动查看全部内容' },
+      { slug: 'carousel', when: '逐张滑动浏览卡片或图片' },
+      { slug: 'tooltip', when: '只有一段文字放不下，悬停看全文' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Tab / Shift + Tab', desc: '在显示的项和 +N 按钮间移动焦点，跳过折叠的项' },
+        { key: 'Enter / Space', desc: '聚焦 +N 按钮时打开折叠的项' },
+        { key: 'Esc', desc: '关闭弹层并把焦点还给 +N 按钮' },
+      ],
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
   'status-pill': {
     whenToUse: [
       '表达 5 种固定业务状态：正常、注意、异常、信息、停用',
@@ -72,6 +91,7 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'status-pill', when: '表达正常/警告/错误/信息/停用语义' },
       { slug: 'toggle', when: '标签需要点击切换筛选选中态' },
       { slug: 'combobox', when: '需要输入并增删多个标签（ComboboxTagInput）' },
+      { slug: 'overflow-list', when: '标签太多，一行放不下' },
     ],
   },
   'status-dot': {
@@ -142,6 +162,7 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'progress', when: '可量化完成百分比的任务（上传、导入、导出）' },
       { slug: 'empty-state', when: '加载已完成但结果为空' },
+      { slug: 'aspect-ratio', when: '图片或视频只需按固定比例留出位置' },
     ],
     accessibility: {
       reducedMotion: '开启减动效时关闭 shimmer / pulse 闪烁，保持静态占位块',
@@ -240,6 +261,7 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'inline-edit', when: '阅读态展示文本，点击后原地进入编辑' },
       { slug: 'autocomplete', when: '允许自由输入同时给出联想建议' },
       { slug: 'password-field', when: '密码或令牌需要带显示、隐藏按钮' },
+      { slug: 'time-field', when: '填写几点几分' },
     ],
   },
   textarea: {
@@ -249,6 +271,7 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'input', when: '单行文本输入' },
       { slug: 'ai-prompt-input', when: 'AI 对话底部带附件、模式和发送键的复合输入框' },
+      { slug: 'trigger-menu', when: '输入 @、# 或 / 时要弹出建议' },
     ],
   },
   'number-field': {
@@ -259,6 +282,7 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'slider', when: '关注相对区间拖动，不要求逐位精确输入' },
       { slug: 'input', when: '手机号、邮编、卡号等只是数字字符的文本' },
+      { slug: 'time-field', when: '填写几点几分，而不是数量' },
     ],
     accessibility: {
       keys: [
@@ -381,6 +405,7 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'select', when: '选项超过 6 个，需要收进下拉列表节省空间' },
       { slug: 'segmented-control', when: '工具栏或卡片头部的紧凑即时切换' },
       { slug: 'checkbox-group', when: '允许同时勾选多项' },
+      { slug: 'questionnaire', when: '连续问几道题，一次只显示一题' },
     ],
     accessibility: {
       keys: [
@@ -473,6 +498,7 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'calendar', when: '日历需要直接平铺在页面或卡片内常驻显示' },
       { slug: 'select', when: '只需在固定预设区间里挑（近 7 天 / 近 30 天）' },
+      { slug: 'time-field', when: '填写几点几分' },
     ],
     accessibility: {
       keys: [
@@ -634,6 +660,7 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'combobox', when: '必须从给定集合里选值，不允许任意文本' },
       { slug: 'select', when: '选项少且不需要键盘打字过滤' },
+      { slug: 'trigger-menu', when: '只针对文本里 @、/ 后面的那一段给建议' },
     ],
     accessibility: {
       keys: [
@@ -732,6 +759,7 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'combobox', when: '表单内针对单一字段的下拉搜索选择' },
       { slug: 'menu', when: '一个按钮下的一组操作，不跨页面搜索' },
+      { slug: 'trigger-menu', when: '在输入框里输入 / 就地选择命令' },
     ],
     accessibility: {
       keys: [
@@ -753,6 +781,7 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'alert-dialog', when: '不可逆删除或关键确认，禁止点遮罩误关' },
       { slug: 'drawer', when: '内容较长（日志、审批详情、筛选器）或希望保留主页面上下文' },
       { slug: 'popover', when: '轻量设置或就地编辑，不需要整页遮罩打断' },
+      { slug: 'lightbox', when: '只是点开看大图' },
     ],
     accessibility: {
       keys: [
@@ -821,6 +850,7 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'popover', when: '需要点击打开并在内部操作按钮或表单' },
       { slug: 'tooltip', when: '只需一行简短文字说明' },
+      { slug: 'lightbox', when: '点击后全屏看大图' },
     ],
     accessibility: {
       keys: [{ key: 'Esc', desc: '收起悬停预览卡片' }],
@@ -931,6 +961,7 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'segmented-control', when: '只需切换筛选条件或图表周期，没有独立 TabPanel' },
       { slug: 'accordion', when: '内容块需要垂直依次展开对比，不互斥隐藏' },
       { slug: 'sidebar', when: '应用级多页面路由导航' },
+      { slug: 'carousel', when: '左右滑动浏览一组同类内容' },
     ],
     accessibility: {
       keys: [
@@ -976,6 +1007,7 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'tabs', when: '同层级视图切换，而非父子层级路径' },
       { slug: 'stepper', when: '有先后顺序的线性流程步骤' },
+      { slug: 'overflow-list', when: '路径太长，要把中间几层收起来' },
     ],
   },
   pagination: {
@@ -1020,6 +1052,7 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'timeline', when: '展示已发生的日志事件流而非流程进度' },
       { slug: 'tabs', when: '各个面板无先后依赖，可任意自由跳转' },
+      { slug: 'questionnaire', when: '每一步是一道题，要收集答案' },
     ],
   },
   'tree-view': {
@@ -1590,6 +1623,7 @@ export const SELECTION_GROUPS = [
       { slug: 'accordion', bestFor: '多组平级可展开/收起的分段内容', avoidWhen: '单个独立折叠区（用 Collapsible）' },
       { slug: 'collapsible', bestFor: '单个「高级选项 / 展开更多」控制', avoidWhen: '多组手风琴联动（用 Accordion）' },
       { slug: 'carousel', bestFor: '有限空间内滑动浏览推荐、活动、评价等同类内容', avoidWhen: '所有卡片需要同时看到（用 Grid）或面板有各自名称（用 Tabs）' },
+      { slug: 'overflow-list', bestFor: '标签、路径或操作保持一行，放不下的收进 +N', avoidWhen: '需要滚动查看全部内容（用 ScrollArea）' },
       { slug: 'stepper', bestFor: '有先后顺序的向导、导入或审批进度步骤', avoidWhen: '记录已发生的动态日志（用 Timeline）' },
       { slug: 'timeline', bestFor: '按时间排列的发布记录、物流轨迹或审计流', avoidWhen: '引导用户逐步完成的线性流程（用 Stepper）' },
       { slug: 'table', bestFor: '轻量静态二维表格展示', avoidWhen: '需排序、筛选、分页与多选批量操作（用 DataTable）' },

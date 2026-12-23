@@ -10,7 +10,7 @@ Glaze（釉）是一个以 shadcn Registry 形式分发的 React 界面库，同
 - **Registry 源码** `registry/glaze/`：组件、卡片、区块、页面、Token、样式。用户通过 `npx shadcn add @glaze/<name>` 把这些文件拷进自己的项目，所以这里的每个文件都必须能**单独**拷出去用。
 - **文档站** `src/`：Astro 7 + React 19 Islands，全部预渲染，部署在 Cloudflare Workers。简体中文与英文两套，路由都带语言前缀（`/zh-CN/...`、`/en/...`），见 §7。
 
-技术栈：`@base-ui/react` 1.10、Tailwind CSS v4、Recharts 3、`@tanstack/react-form` / `react-table`、`@xyflow/react` + `elkjs`、`@dnd-kit/react`、`motion`、`@phosphor-icons/react`，以及仓库自带的 Glaze Icons（`glaze-icons/`）。包管理器是 pnpm。
+技术栈：`@base-ui/react` 1.10、Tailwind CSS v4、Recharts 3、`@tanstack/react-form` / `react-table`、`@xyflow/react` + `elkjs`、`@dnd-kit/react`、`embla-carousel-react`、`lightbox3`、`@shadcn/react`、`motion`、`@phosphor-icons/react`，以及仓库自带的 Glaze Icons（`glaze-icons/`）。包管理器是 pnpm。
 
 ## 2. 命令
 

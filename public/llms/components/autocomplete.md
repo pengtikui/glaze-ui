@@ -24,6 +24,7 @@ npx shadcn@latest add @glaze/autocomplete
 | --- | --- |
 | [Combobox](/llms/components/combobox.md) | Values must come from a predefined set, disallowing arbitrary text |
 | [Select](/llms/components/select.md) | Few options where keyboard filtering is unnecessary |
+| [TriggerMenu](/llms/components/trigger-menu.md) | Suggestions only for the part typed after @ or / inside longer text |
 
 ## Keyboard & Reduced Motion
 

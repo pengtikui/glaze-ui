@@ -23,6 +23,7 @@ npx shadcn@latest add @glaze/radio-group
 | [Select](/llms/components/select.md) | More than 6 options that should collapse into a dropdown |
 | [SegmentedControl](/llms/components/segmented-control.md) | Compact instant switching in toolbars or card headers |
 | [CheckboxGroup](/llms/components/checkbox-group.md) | Allowing multiple options to be checked at once |
+| [Questionnaire](/llms/components/questionnaire.md) | Several questions in a row, shown one at a time |
 
 ## Keyboard & Reduced Motion
 

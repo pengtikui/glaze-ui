@@ -24,6 +24,7 @@ npx shadcn@latest add @glaze/number-field
 | --- | --- |
 | [Slider](/llms/components/slider.md) | Dragging within a relative range without digit-by-digit precision |
 | [Input](/llms/components/input.md) | Digit strings like phone numbers, postal codes, or card numbers |
+| [TimeField](/llms/components/time-field.md) | Entering a time of day instead of an amount |
 
 ## Keyboard & Reduced Motion
 

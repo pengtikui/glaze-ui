@@ -24,6 +24,7 @@ npx shadcn@latest add @glaze/hue-tag
 | [StatusPill](/llms/components/status-pill.md) | Semantic states (normal, warning, error, info, inactive) |
 | [Toggle](/llms/components/toggle.md) | Interactive filter chips that toggle selected state on click |
 | [Combobox](/llms/components/combobox.md) | Typing to add or remove multiple tags (ComboboxTagInput) |
+| [OverflowList](/llms/components/overflow-list.md) | There are too many tags for one row |
 
 ## API Reference
 

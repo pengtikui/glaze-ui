@@ -404,6 +404,13 @@
           "cnTitle": "可搜索下拉",
           "when": "需要输入并增删多个标签（ComboboxTagInput）",
           "whenEn": "Typing to add or remove multiple tags (ComboboxTagInput)"
+        },
+        {
+          "slug": "overflow-list",
+          "title": "OverflowList",
+          "cnTitle": "溢出折叠",
+          "when": "标签太多，一行放不下",
+          "whenEn": "There are too many tags for one row"
         }
       ]
     },
@@ -479,7 +486,60 @@
       "@glaze/popover",
       "@glaze/style"
     ],
-    "guidance": null,
+    "guidance": {
+      "whenToUse": [
+        "标签、筛选条件、协作者等数量不定，要保持在一行内",
+        "路径或操作按钮随容器变窄，放不下的收进 +N 里查看"
+      ],
+      "whenToUseEn": [
+        "Tags, filters, or collaborators of varying number that have to stay on one row",
+        "Paths or action buttons in a narrowing container, with the rest available under +N"
+      ],
+      "alternatives": [
+        {
+          "slug": "scroll-area",
+          "title": "ScrollArea",
+          "cnTitle": "滚动区",
+          "when": "不折叠，让用户滚动查看全部内容",
+          "whenEn": "Nothing folds and users scroll to see everything"
+        },
+        {
+          "slug": "carousel",
+          "title": "Carousel",
+          "cnTitle": "轮播",
+          "when": "逐张滑动浏览卡片或图片",
+          "whenEn": "Swiping through cards or images one by one"
+        },
+        {
+          "slug": "tooltip",
+          "title": "Tooltip",
+          "cnTitle": "文字提示",
+          "when": "只有一段文字放不下，悬停看全文",
+          "whenEn": "A single piece of text is cut off and shows in full on hover"
+        }
+      ],
+      "accessibility": {
+        "keys": [
+          {
+            "key": "Tab / Shift + Tab",
+            "desc": "在显示的项和 +N 按钮间移动焦点，跳过折叠的项",
+            "descEn": "Move focus between visible items and the +N button, skipping folded items"
+          },
+          {
+            "key": "Enter / Space",
+            "desc": "聚焦 +N 按钮时打开折叠的项",
+            "descEn": "Open the folded items from the +N button"
+          },
+          {
+            "key": "Esc",
+            "desc": "关闭弹层并把焦点还给 +N 按钮",
+            "descEn": "Close the popup and return focus to the +N button"
+          }
+        ],
+        "reducedMotion": "系统开启减动效时自动取消过渡与脉冲动画",
+        "reducedMotionEn": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+      }
+    },
     "api": {
       "exportedComponents": [
         "OverflowList",
@@ -1099,6 +1159,13 @@
           "cnTitle": "AI 输入框",
           "when": "AI 对话底部带附件、模式和发送键的复合输入框",
           "whenEn": "Composite AI chat composer with attachments, mode switches, and send button"
+        },
+        {
+          "slug": "trigger-menu",
+          "title": "TriggerMenu",
+          "cnTitle": "触发菜单",
+          "when": "输入 @、# 或 / 时要弹出建议",
+          "whenEn": "Suggestions should open when @, #, or / is typed"
         }
       ]
     },
@@ -1393,6 +1460,13 @@
           "cnTitle": "空状态",
           "when": "加载已完成但结果为空",
           "whenEn": "Loading has finished and returned no results"
+        },
+        {
+          "slug": "aspect-ratio",
+          "title": "AspectRatio",
+          "cnTitle": "宽高比",
+          "when": "图片或视频只需按固定比例留出位置",
+          "whenEn": "Images or video only need space reserved at a fixed ratio"
         }
       ],
       "accessibility": {
@@ -2458,6 +2532,13 @@
           "cnTitle": "密码输入框",
           "when": "密码或令牌需要带显示、隐藏按钮",
           "whenEn": "Passwords or tokens that need a show / hide button"
+        },
+        {
+          "slug": "time-field",
+          "title": "TimeField",
+          "cnTitle": "时间输入框",
+          "when": "填写几点几分",
+          "whenEn": "Entering a time of day"
         }
       ]
     },
@@ -2643,6 +2724,13 @@
           "cnTitle": "输入框",
           "when": "手机号、邮编、卡号等只是数字字符的文本",
           "whenEn": "Digit strings like phone numbers, postal codes, or card numbers"
+        },
+        {
+          "slug": "time-field",
+          "title": "TimeField",
+          "cnTitle": "时间输入框",
+          "when": "填写几点几分，而不是数量",
+          "whenEn": "Entering a time of day instead of an amount"
         }
       ],
       "accessibility": {
@@ -3786,6 +3874,13 @@
           "cnTitle": "复选框组",
           "when": "允许同时勾选多项",
           "whenEn": "Allowing multiple options to be checked at once"
+        },
+        {
+          "slug": "questionnaire",
+          "title": "Questionnaire",
+          "cnTitle": "问卷",
+          "when": "连续问几道题，一次只显示一题",
+          "whenEn": "Several questions in a row, shown one at a time"
         }
       ],
       "accessibility": {
@@ -6360,6 +6455,13 @@
           "cnTitle": "下拉选择",
           "when": "只需在固定预设区间里挑（近 7 天 / 近 30 天）",
           "whenEn": "Picking from fixed presets (Last 7 days / Last 30 days)"
+        },
+        {
+          "slug": "time-field",
+          "title": "TimeField",
+          "cnTitle": "时间输入框",
+          "when": "填写几点几分",
+          "whenEn": "Entering a time of day"
         }
       ],
       "accessibility": {
@@ -8949,6 +9051,13 @@
           "cnTitle": "下拉选择",
           "when": "选项少且不需要键盘打字过滤",
           "whenEn": "Few options where keyboard filtering is unnecessary"
+        },
+        {
+          "slug": "trigger-menu",
+          "title": "TriggerMenu",
+          "cnTitle": "触发菜单",
+          "when": "只针对文本里 @、/ 后面的那一段给建议",
+          "whenEn": "Suggestions only for the part typed after @ or / inside longer text"
         }
       ],
       "accessibility": {
@@ -9166,6 +9275,13 @@
           "cnTitle": "下拉菜单",
           "when": "一个按钮下的一组操作，不跨页面搜索",
           "whenEn": "One group of actions behind a single button, not a search across pages"
+        },
+        {
+          "slug": "trigger-menu",
+          "title": "TriggerMenu",
+          "cnTitle": "触发菜单",
+          "when": "在输入框里输入 / 就地选择命令",
+          "whenEn": "Picking a command by typing / inside a text field"
         }
       ],
       "accessibility": {
@@ -10266,6 +10382,13 @@
           "cnTitle": "气泡卡片",
           "when": "轻量设置或就地编辑，不需要整页遮罩打断",
           "whenEn": "Lightweight inline settings without a full-page backdrop"
+        },
+        {
+          "slug": "lightbox",
+          "title": "Lightbox",
+          "cnTitle": "图片预览",
+          "when": "只是点开看大图",
+          "whenEn": "Only enlarging an image"
         }
       ],
       "accessibility": {
@@ -10955,6 +11078,13 @@
           "cnTitle": "文字提示",
           "when": "只需一行简短文字说明",
           "whenEn": "Single-line plain text explanation"
+        },
+        {
+          "slug": "lightbox",
+          "title": "Lightbox",
+          "cnTitle": "图片预览",
+          "when": "点击后全屏看大图",
+          "whenEn": "Viewing the full image on click"
         }
       ],
       "accessibility": {
@@ -12758,6 +12888,13 @@
           "cnTitle": "侧边栏",
           "when": "应用级多页面路由导航",
           "whenEn": "App-level multi-page route navigation"
+        },
+        {
+          "slug": "carousel",
+          "title": "Carousel",
+          "cnTitle": "轮播",
+          "when": "左右滑动浏览一组同类内容",
+          "whenEn": "Swiping through a set of similar items"
         }
       ],
       "accessibility": {
@@ -15017,6 +15154,13 @@
           "cnTitle": "步骤条",
           "when": "有先后顺序的线性流程步骤",
           "whenEn": "Sequential multi-step workflows"
+        },
+        {
+          "slug": "overflow-list",
+          "title": "OverflowList",
+          "cnTitle": "溢出折叠",
+          "when": "路径太长，要把中间几层收起来",
+          "whenEn": "The path is too long and its middle levels should fold"
         }
       ]
     },
@@ -15481,6 +15625,13 @@
           "cnTitle": "标签页",
           "when": "各个面板无先后依赖，可任意自由跳转",
           "whenEn": "Independent panels that can be visited in any order"
+        },
+        {
+          "slug": "questionnaire",
+          "title": "Questionnaire",
+          "cnTitle": "问卷",
+          "when": "每一步是一道题，要收集答案",
+          "whenEn": "Each step is a question that collects an answer"
         }
       ]
     },

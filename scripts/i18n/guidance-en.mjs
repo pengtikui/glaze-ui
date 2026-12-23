@@ -46,6 +46,25 @@ export const COMPONENT_GUIDANCE_EN = {
       skeleton: 'Loading placeholders whose height comes from the content',
     },
   },
+  'overflow-list': {
+    whenToUse: [
+      'Tags, filters, or collaborators of varying number that have to stay on one row',
+      'Paths or action buttons in a narrowing container, with the rest available under +N',
+    ],
+    alternatives: {
+      'scroll-area': 'Nothing folds and users scroll to see everything',
+      carousel: 'Swiping through cards or images one by one',
+      tooltip: 'A single piece of text is cut off and shows in full on hover',
+    },
+    accessibility: {
+      keys: {
+        'Tab / Shift + Tab': 'Move focus between visible items and the +N button, skipping folded items',
+        'Enter / Space': 'Open the folded items from the +N button',
+        Esc: 'Close the popup and return focus to the +N button',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
   'status-pill': {
     whenToUse: [
       'Represent 5 fixed semantic states: normal, warning, error, info, and inactive',
@@ -66,6 +85,7 @@ export const COMPONENT_GUIDANCE_EN = {
       'status-pill': 'Semantic states (normal, warning, error, info, inactive)',
       toggle: 'Interactive filter chips that toggle selected state on click',
       combobox: 'Typing to add or remove multiple tags (ComboboxTagInput)',
+      'overflow-list': 'There are too many tags for one row',
     },
   },
   'status-dot': {
@@ -136,6 +156,7 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       progress: 'Tasks with measurable completion percentage (upload, import, export)',
       'empty-state': 'Loading has finished and returned no results',
+      'aspect-ratio': 'Images or video only need space reserved at a fixed ratio',
     },
     accessibility: {
       reducedMotion: 'Disables shimmer/pulse animations and renders static blocks when reduced motion is enabled',
@@ -238,6 +259,7 @@ export const COMPONENT_GUIDANCE_EN = {
       'inline-edit': 'Read-first text that switches to inline editing on click',
       autocomplete: 'Free-text input with live dropdown suggestions',
       'password-field': 'Passwords or tokens that need a show / hide button',
+      'time-field': 'Entering a time of day',
     },
   },
   textarea: {
@@ -247,6 +269,7 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       input: 'Single-line text entry',
       'ai-prompt-input': 'Composite AI chat composer with attachments, mode switches, and send button',
+      'trigger-menu': 'Suggestions should open when @, #, or / is typed',
     },
   },
   'number-field': {
@@ -257,6 +280,7 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       slider: 'Dragging within a relative range without digit-by-digit precision',
       input: 'Digit strings like phone numbers, postal codes, or card numbers',
+      'time-field': 'Entering a time of day instead of an amount',
     },
     accessibility: {
       keys: {
@@ -383,6 +407,7 @@ export const COMPONENT_GUIDANCE_EN = {
       select: 'More than 6 options that should collapse into a dropdown',
       'segmented-control': 'Compact instant switching in toolbars or card headers',
       'checkbox-group': 'Allowing multiple options to be checked at once',
+      questionnaire: 'Several questions in a row, shown one at a time',
     },
     accessibility: {
       keys: {
@@ -477,6 +502,7 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       calendar: 'Always-visible inline month grid on a page or card',
       select: 'Picking from fixed presets (Last 7 days / Last 30 days)',
+      'time-field': 'Entering a time of day',
     },
     accessibility: {
       keys: {
@@ -640,6 +666,7 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       combobox: 'Values must come from a predefined set, disallowing arbitrary text',
       select: 'Few options where keyboard filtering is unnecessary',
+      'trigger-menu': 'Suggestions only for the part typed after @ or / inside longer text',
     },
     accessibility: {
       keys: {
@@ -738,6 +765,7 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       combobox: 'Dropdown search for a single form field',
       menu: 'One group of actions behind a single button, not a search across pages',
+      'trigger-menu': 'Picking a command by typing / inside a text field',
     },
     accessibility: {
       keys: {
@@ -759,6 +787,7 @@ export const COMPONENT_GUIDANCE_EN = {
       'alert-dialog': 'Irreversible deletions or critical confirmations that must not close on backdrop click',
       drawer: 'Longer content (logs, approval details, filters) or keeping main page context visible',
       popover: 'Lightweight inline settings without a full-page backdrop',
+      lightbox: 'Only enlarging an image',
     },
     accessibility: {
       keys: {
@@ -827,6 +856,7 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       popover: 'Click-opened floating panels containing buttons or forms',
       tooltip: 'Single-line plain text explanation',
+      lightbox: 'Viewing the full image on click',
     },
     accessibility: {
       keys: {
@@ -943,6 +973,7 @@ export const COMPONENT_GUIDANCE_EN = {
       'segmented-control': 'Switching filters or chart timeframes without dedicated TabPanels',
       accordion: 'Vertically stacked sections that can be expanded together for comparison',
       sidebar: 'App-level multi-page route navigation',
+      carousel: 'Swiping through a set of similar items',
     },
     accessibility: {
       keys: {
@@ -990,6 +1021,7 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       tabs: 'Sibling views at the same hierarchy level',
       stepper: 'Sequential multi-step workflows',
+      'overflow-list': 'The path is too long and its middle levels should fold',
     },
   },
   pagination: {
@@ -1034,6 +1066,7 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       timeline: 'Historical event logs rather than workflow progress',
       tabs: 'Independent panels that can be visited in any order',
+      questionnaire: 'Each step is a question that collects an answer',
     },
   },
   'tree-view': {
@@ -1735,6 +1768,10 @@ export const SELECTION_GROUPS_EN = {
       carousel: {
         bestFor: 'Swiping through similar items such as recommendations, promotions, or reviews in limited space',
         avoidWhen: 'Every card should be visible at once (use Grid) or panels have their own names (use Tabs)',
+      },
+      'overflow-list': {
+        bestFor: 'Keeping tags, paths, or actions on one row, with the rest folded under +N',
+        avoidWhen: 'Users should scroll through everything (use ScrollArea)',
       },
       stepper: {
         bestFor: 'Ordered steps in wizards, imports, or approval workflows',

@@ -23,6 +23,7 @@ npx shadcn@latest add @glaze/command
 | --- | --- |
 | [Combobox](/llms/components/combobox.md) | Dropdown search for a single form field |
 | [Menu](/llms/components/menu.md) | One group of actions behind a single button, not a search across pages |
+| [TriggerMenu](/llms/components/trigger-menu.md) | Picking a command by typing / inside a text field |
 
 ## Keyboard & Reduced Motion
 

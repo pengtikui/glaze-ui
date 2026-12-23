@@ -491,6 +491,15 @@
           "avoidWhenEn": "Every card should be visible at once (use Grid) or panels have their own names (use Tabs)"
         },
         {
+          "slug": "overflow-list",
+          "title": "OverflowList",
+          "cnTitle": "溢出折叠",
+          "bestFor": "标签、路径或操作保持一行，放不下的收进 +N",
+          "bestForEn": "Keeping tags, paths, or actions on one row, with the rest folded under +N",
+          "avoidWhen": "需要滚动查看全部内容（用 ScrollArea）",
+          "avoidWhenEn": "Users should scroll through everything (use ScrollArea)"
+        },
+        {
           "slug": "stepper",
           "title": "Stepper",
           "cnTitle": "步骤条",
