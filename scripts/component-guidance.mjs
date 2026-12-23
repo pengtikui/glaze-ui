@@ -42,6 +42,16 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'popover', when: '需要贴着触发按钮弹出的局部浮层' },
     ],
   },
+  'aspect-ratio': {
+    whenToUse: [
+      '封面图、视频、地图或嵌入页面，宽度随布局变化而比例不变',
+      '图片尺寸不一或还在加载时，保持卡片对齐、页面不跳动',
+    ],
+    alternatives: [
+      { slug: 'avatar', when: '展示用户或组织头像' },
+      { slug: 'skeleton', when: '只需要加载占位，高度由内容决定' },
+    ],
+  },
   'status-pill': {
     whenToUse: [
       '表达 5 种固定业务状态：正常、注意、异常、信息、停用',

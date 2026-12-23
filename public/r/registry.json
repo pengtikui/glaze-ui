@@ -29211,6 +29211,24 @@
       ]
     },
     {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "AspectRatio",
+      "description": "Container with a fixed width-to-height ratio for images, video, or maps.",
+      "dependencies": [
+        "cn"
+      ],
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "status-pill",
       "type": "registry:ui",
       "title": "StatusPill",

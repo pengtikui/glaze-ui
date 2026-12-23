@@ -1,6 +1,6 @@
 # Glaze Design System
 
-> React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 117 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
+> React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 118 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -16,7 +16,7 @@
 
 ## Core Documentation
 
-- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 117 UI Components in top-down lookup order.
+- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 118 UI Components in top-down lookup order.
 - [Structured Catalog Index (JSON)](/llms/catalog-index.json): Lightweight machine-readable index with layers, sizes, domains, keywords, and Bento palettes.
 - [Multi-Tone Bento Color Recipes](/llms/color-recipes.md): 3 Color Modes (`restrained` / `harmonious` / `expressive`), 6 curated `BENTO_PALETTES`, semantic role mapping, and spatial composition rules.
 - [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.
@@ -31,6 +31,7 @@
 
 - [Grid](/llms/components/grid.md): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
 - [Tile](/llms/components/tile.md): Container for all cards with 15 tones and 5 grid sizes and a hairline border.
+- [AspectRatio](/llms/components/aspect-ratio.md): Container with a fixed width-to-height ratio for images, video, or maps.
 - [StatusPill](/llms/components/status-pill.md): Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
 - [HueTag](/llms/components/hue-tag.md): Compact tag in 9 pastel hues.
 - [StatusDot](/llms/components/status-dot.md): Indicator dot for online or alert states, with optional pulse animation.

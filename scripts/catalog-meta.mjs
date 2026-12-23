@@ -27,10 +27,10 @@ export const COMPONENT_CATEGORIES = [
 ]
 
 /**
- * All 117 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
+ * All 118 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
  */
 export const COMPONENTS_CATALOG = [
-  // 1. Primitives & Layout (16)
+  // 1. Primitives & Layout (17)
   {
     slug: 'grid',
     title: 'Grid',
@@ -55,6 +55,17 @@ export const COMPONENTS_CATALOG = [
       { attr: 'data-size', desc: '当前卡片栅格尺寸（s | w | t | l | f）' },
     ],
     cssVars: ['--radius-tile', '--tile-bg', '--tile-ink', '--tile-soft', '--tile-accent', '--tile-track'],
+  },
+  {
+    slug: 'aspect-ratio',
+    title: 'AspectRatio',
+    cnTitle: '宽高比',
+    category: 'primitives',
+    kind: 'primitive',
+    description: '宽高比固定的容器，放图片、视频或地图。',
+    parts: ['AspectRatio'],
+    dataAttributes: [],
+    cssVars: ['--aspect-ratio'],
   },
   {
     slug: 'status-pill',

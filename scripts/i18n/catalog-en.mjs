@@ -4,7 +4,7 @@
  */
 
 export const COMPONENTS_EN = {
-  // 1. Primitives & Layout (16)
+  // 1. Primitives & Layout (17)
   grid: {
     description: '4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.',
   },
@@ -14,6 +14,9 @@ export const COMPONENTS_EN = {
       'data-tone': 'Current card tone (white | sky | mint | ... | ink)',
       'data-size': 'Current card grid size (s | w | t | l | f)',
     },
+  },
+  'aspect-ratio': {
+    description: 'Container with a fixed width-to-height ratio for images, video, or maps.',
   },
   'status-pill': {
     description: 'Pill badge for 5 semantic states: normal, warning, error, info, and disabled.',

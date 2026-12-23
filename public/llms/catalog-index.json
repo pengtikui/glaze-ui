@@ -5,7 +5,7 @@
     "pages": 19,
     "blocks": 49,
     "cards": 171,
-    "ui": 117,
+    "ui": 118,
     "icons": 1430
   },
   "lookupOrder": [
@@ -7169,6 +7169,34 @@
         "sizes",
         "hairline",
         "border"
+      ]
+    },
+    {
+      "layer": "ui",
+      "slug": "aspect-ratio",
+      "registryName": "aspect-ratio",
+      "exportName": "AspectRatio",
+      "category": "primitives",
+      "summary": "Container with a fixed width-to-height ratio for images, video, or maps.",
+      "keywords": [
+        "aspect",
+        "ratio",
+        "primitives",
+        "layout",
+        "grid",
+        "tile",
+        "badge",
+        "tag",
+        "icon",
+        "skeleton",
+        "empty",
+        "json",
+        "key-value",
+        "aspectratio",
+        "container",
+        "fixed",
+        "width-to-height",
+        "images"
       ]
     },
     {

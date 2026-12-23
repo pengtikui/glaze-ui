@@ -441,6 +441,7 @@
   "Whether to show a dot under today's number (only when today isn't selected)": "是否在“今日”数字下方显示圆点提示（仅未选中今日时显示）",
   "Whether to show a pill handle with a grip icon in the middle of the separator": "是否在分隔条中央显示带抓手图标的胶囊把手",
   "Whether to show days from the previous / next month": "是否显示上/下月补齐日期",
+  "Width divided by height, such as 16 / 9": "宽除以高，如 16 / 9",
   "Working directory shown in the title bar": "标题栏显示的工作目录",
   "Wrap onto multiple lines, or scroll horizontally in one row": "换行排列，或单行横向滚动",
   "`danger` for destructive actions such as delete": "`danger` 用于删除等危险操作",

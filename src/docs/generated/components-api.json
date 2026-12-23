@@ -172,6 +172,77 @@
     },
     "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport {\n  TILE_THEMES,\n  type TileSize,\n  type TileTheme,\n  type TileTone,\n} from '@/lib/tokens'\n\nexport interface TileProps extends React.ComponentProps<'div'> {\n  /** Background */\n  tone?: TileTone\n  /** Grid size: s 1×1, w 2×1, t 1×2, l 2×2, f full width */\n  size?: TileSize\n  /** Lifts slightly on hover */\n  interactive?: boolean\n  /** Link opened in a new tab on click */\n  href?: string\n}\n\n/** Base Tile props for all cards; omits native events and attributes that often clash with card props. */\nexport type CardTileProps = Omit<\n  TileProps,\n  | 'children'\n  | 'title'\n  | 'color'\n  | 'defaultValue'\n  | 'onChange'\n  | 'onSelect'\n  | 'onSubmit'\n  | 'onCopy'\n  | 'onPlay'\n  | 'onToggle'\n>\n\nconst TileContext = React.createContext<TileTheme>(TILE_THEMES.white)\n\n/** Colors of the outer `<Tile>`; returns the white card colors outside a card. */\nexport function useTileTheme() {\n  return React.useContext(TileContext)\n}\n\nconst SIZE_CLASSES: Record<TileSize, string> = {\n  s: 'glaze-size-s',\n  w: 'glaze-size-w',\n  t: 'glaze-size-t',\n  l: 'glaze-size-l',\n  f: 'glaze-size-f',\n}\n\n/**\n * Card container. Background, text and hairline border colors are set via `--tile-bg` / `--tile-ink` / `--tile-border`;\n * `bg-*`, `text-*` and `border-*` in `className` override them directly.\n * Children can follow the card colors with `--tile-bg`, `--tile-ink`, `--tile-soft`, `--tile-accent`, `--tile-track`.\n */\nexport function Tile({\n  tone = 'white',\n  size = 's',\n  interactive = false,\n  href,\n  className,\n  style,\n  onClick,\n  ...props\n}: TileProps) {\n  const theme = TILE_THEMES[tone]\n\n  const handleClick: React.MouseEventHandler<HTMLDivElement> | undefined =\n    href || onClick\n      ? (e) => {\n          onClick?.(e)\n          if (href && !e.defaultPrevented) {\n            window.open(href, '_blank', 'noopener,noreferrer')\n          }\n        }\n      : undefined\n\n  return (\n    <TileContext.Provider value={theme}>\n      <div\n        data-slot=\"tile\"\n        data-tone={tone}\n        data-size={size}\n        onClick={handleClick}\n        className={cn(\n          'relative flex flex-col justify-between overflow-hidden rounded-tile border border-(--tile-border) bg-(--tile-bg) p-6 text-(--tile-ink) contain-[layout_style]',\n          SIZE_CLASSES[size],\n          // Dark cards stay dark in both color modes; their content uses the light-on-dark variable set\n          theme.dark && 'glaze-on-dark',\n          (interactive || Boolean(href)) &&\n            'cursor-pointer transition-[translate,filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:brightness-[0.985]',\n          className,\n        )}\n        style={\n          {\n            '--tile-bg': theme.bg,\n            '--tile-ink': theme.ink,\n            '--tile-soft': theme.soft,\n            '--tile-accent': theme.accent,\n            '--tile-track': theme.track,\n            // A hairline one step off the card background: light gray on white cards,\n            // a slightly deeper shade of the tone on tinted ones\n            '--tile-border':\n              tone === 'white'\n                ? 'var(--glaze-n50)'\n                : 'color-mix(in oklab, var(--tile-bg) 97.5%, var(--glaze-n900))',\n            ...style,\n          } as React.CSSProperties\n        }\n        {...props}\n      />\n    </TileContext.Provider>\n  )\n}\n"
   },
+  "aspect-ratio": {
+    "slug": "aspect-ratio",
+    "title": "AspectRatio",
+    "cnTitle": "宽高比",
+    "category": "primitives",
+    "kind": "primitive",
+    "description": "宽高比固定的容器，放图片、视频或地图。",
+    "parts": [
+      "AspectRatio"
+    ],
+    "dataAttributes": [],
+    "cssVars": [
+      "--aspect-ratio"
+    ],
+    "descriptionEn": "Container with a fixed width-to-height ratio for images, video, or maps.",
+    "baseUiUrl": null,
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "guidance": {
+      "whenToUse": [
+        "封面图、视频、地图或嵌入页面，宽度随布局变化而比例不变",
+        "图片尺寸不一或还在加载时，保持卡片对齐、页面不跳动"
+      ],
+      "whenToUseEn": [
+        "Cover images, video, maps, or embeds that follow the layout width at a constant ratio",
+        "Keeps cards aligned and the page still while images load or come in different sizes"
+      ],
+      "alternatives": [
+        {
+          "slug": "avatar",
+          "title": "Avatar",
+          "cnTitle": "头像",
+          "when": "展示用户或组织头像",
+          "whenEn": "User or organization avatars"
+        },
+        {
+          "slug": "skeleton",
+          "title": "Skeleton",
+          "cnTitle": "骨架屏",
+          "when": "只需要加载占位，高度由内容决定",
+          "whenEn": "Loading placeholders whose height comes from the content"
+        }
+      ]
+    },
+    "api": {
+      "exportedComponents": [
+        "AspectRatio"
+      ],
+      "sections": [
+        {
+          "name": "AspectRatio",
+          "extends": "React.ComponentProps<'div'>",
+          "props": [
+            {
+              "name": "ratio",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": "Width divided by height, such as 16 / 9",
+              "descriptionZh": "宽除以高，如 16 / 9"
+            }
+          ]
+        }
+      ],
+      "helperInterfaces": [],
+      "typeAliases": []
+    },
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\n\nexport interface AspectRatioProps extends React.ComponentProps<'div'> {\n  /** Width divided by height, such as 16 / 9 */\n  ratio: number\n}\n\n/** Box that keeps its ratio at any width. Fill it with `size-full` content, plus `object-cover` for images; taller content overflows. */\nexport function AspectRatio({ ratio, className, style, ...props }: AspectRatioProps) {\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      style={{ '--aspect-ratio': ratio, ...style } as React.CSSProperties}\n      className={cn('relative aspect-(--aspect-ratio) min-h-0 w-full', className)}\n      {...props}\n    />\n  )\n}\n"
+  },
   "status-pill": {
     "slug": "status-pill",
     "title": "StatusPill",

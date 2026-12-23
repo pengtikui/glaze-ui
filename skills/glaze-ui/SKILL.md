@@ -14,7 +14,7 @@ Before writing custom markup or styling a `<Tile>` from scratch, **read `referen
 1. **Pages (19)** — Full-screen reference layouts, navigation shells, and curated palette examples.
 2. **Blocks (49)** — Complete business workflows (Auth, KPI overview, CRUD table + drawer, Pricing, Billing, RBAC, Audit log, Approvals, Kanban, AI workbench, Stock trading, Checkout, Order fulfillment, Incident ops, Creator hub, etc.).
 3. **Cards (171)** — Specialized Bento tiles across `S` (1×1), `W` (2×1), `T` (1×2), `L` (2×2), and `F` (full-width). Never rebuild KPI cards, sparkline metrics, rings, gauges, weather, power flow, order tracking, API keys, approval cards, polls, countdowns, or AI cards by hand.
-4. **UI Components (117)** — Atomic primitives, forms, overlays, navigation, 16 charts, 17 AI elements, and 6 topology primitives. Only compose `<Tile>` + UI components when no Block or Card covers the requirement.
+4. **UI Components (118)** — Atomic primitives, forms, overlays, navigation, 16 charts, 17 AI elements, and 6 topology primitives. Only compose `<Tile>` + UI components when no Block or Card covers the requirement.
 
 When choosing between similar controls or checking anti-reinvention mappings, read `references/selection-guide.md`.
 
@@ -80,7 +80,7 @@ Read `references/foundations.md` for complete typography, motion, dark-mode, and
 
 ## 4. Bundled References
 
-- `references/catalog-compact.md` — Complete single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 117 UI Components.
+- `references/catalog-compact.md` — Complete single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 118 UI Components.
 - `references/selection-guide.md` — Top-down intent routing, anti-reinvention checklist, component comparison matrices, and keyboard/reduced-motion contracts.
 - `references/color-recipes.md` — Detailed 3-mode color system, 6 `BENTO_PALETTES`, semantic affinity hints, spatial rules, and live benchmark pages.
 - `references/foundations.md` — Full visual, typography, dark-mode, Base UI 1.10, Typeset, copy, motion, and accessibility specification.

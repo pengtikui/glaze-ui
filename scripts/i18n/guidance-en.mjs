@@ -36,6 +36,16 @@ export const COMPONENT_GUIDANCE_EN = {
       popover: 'Local floating panel anchored next to a trigger button',
     },
   },
+  'aspect-ratio': {
+    whenToUse: [
+      'Cover images, video, maps, or embeds that follow the layout width at a constant ratio',
+      'Keeps cards aligned and the page still while images load or come in different sizes',
+    ],
+    alternatives: {
+      avatar: 'User or organization avatars',
+      skeleton: 'Loading placeholders whose height comes from the content',
+    },
+  },
   'status-pill': {
     whenToUse: [
       'Represent 5 fixed semantic states: normal, warning, error, info, and inactive',

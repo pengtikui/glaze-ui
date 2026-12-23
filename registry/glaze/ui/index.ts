@@ -1,6 +1,7 @@
 // Layout & Design System Primitives (1 component per file)
 export * from './grid'
 export * from './tile'
+export * from './aspect-ratio'
 export * from './status-pill'
 export * from './hue-tag'
 export * from './status-dot'
