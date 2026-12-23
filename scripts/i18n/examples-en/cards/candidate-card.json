@@ -1,0 +1,5 @@
+{
+  "，第 ${currentStage + 1} / ${stages.length} 步": ", step ${currentStage + 1} of ${stages.length}",
+  "淘汰": "Reject",
+  "通过": "Advance"
+}

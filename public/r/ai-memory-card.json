@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-memory-card",
+  "type": "registry:component",
+  "title": "T33 AI Memory (AiMemoryCard)",
+  "description": "AI Memory (T33 · size T) — Remembered facts with dates · main switch · delete each one",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/switch",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "cards",
+    "ai",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/ai-memory-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/ai-memory-card.tsx",
+      "content": "import * as React from 'react'\nimport { X } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Switch } from '@/components/ui/switch'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface AiMemoryCardProps extends CardTileProps {\n  title?: string\n  /** Facts the assistant keeps between chats */\n  memories: AiMemoryItem[]\n  defaultEnabled?: boolean\n  onEnabledChange?: (enabled: boolean) => void\n  /** Called with the memory that was deleted */\n  onForget?: (memory: AiMemoryItem) => void\n}\n\nexport interface AiMemoryItem {\n  id: string\n  text: string\n  /** When it was learned */\n  time: string\n}\n\nexport function AiMemoryCard({\n  title = '记忆',\n  memories: initial,\n  defaultEnabled = true,\n  onEnabledChange,\n  onForget,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: AiMemoryCardProps) {\n  const [enabled, setEnabled] = React.useState(defaultEnabled)\n  const [memories, setMemories] = React.useState(initial)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"ai-memory-card\" className={cn('justify-start gap-4', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"flex items-baseline gap-2\">\n          <span className=\"text-base font-semibold\">{title}</span>\n          <span className=\"text-xs text-(--tile-soft)\">{memories.length} 条</span>\n        </span>\n        <Switch\n          checked={enabled}\n          aria-label={title}\n          onCheckedChange={(next) => {\n            setEnabled(next)\n            onEnabledChange?.(next)\n          }}\n        />\n      </div>\n\n      {memories.length === 0 ? (\n        <span className=\"flex-1 content-center text-center text-sm text-(--tile-soft)\">还没有记忆</span>\n      ) : (\n        <ul className={cn('m-0 flex list-none flex-col gap-3.5 p-0 transition-opacity', !enabled && 'opacity-50')}>\n          {memories.map((memory) => (\n            <li key={memory.id} className=\"group/memory flex items-start gap-2\">\n              <span className=\"flex min-w-0 flex-1 flex-col gap-0.5\">\n                <span className=\"line-clamp-2 text-sm\">{memory.text}</span>\n                <span className=\"text-xs text-(--tile-soft)\">{memory.time}</span>\n              </span>\n              <Button\n                size=\"icon\"\n                variant=\"ghost\"\n                className=\"size-7 text-(--tile-soft)\"\n                aria-label={`忘记：${memory.text}`}\n                disabled={!enabled}\n                onClick={() => {\n                  setMemories((prev) => prev.filter((m) => m.id !== memory.id))\n                  onForget?.(memory)\n                }}\n              >\n                <X size={14} />\n              </Button>\n            </li>\n          ))}\n        </ul>\n      )}\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cart-summary-card",
+  "type": "registry:component",
+  "title": "T29 Cart Summary (CartSummaryCard)",
+  "description": "Cart Summary (T29 · size T) — Products and quantities · shipping · total · checkout button",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/number-field",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "commerce",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/cart-summary-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/cart-summary-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport {\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n  NumberFieldRoot,\n} from '@/components/ui/number-field'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface CartSummaryCardProps extends CardTileProps {\n  title?: string\n  /** Products in the cart; setting a quantity to 0 removes the line */\n  items: CartItem[]\n  currency?: string\n  /** Order value from which shipping is free */\n  freeShippingFrom?: number\n  /** Shipping cost below that value */\n  shipping?: number\n  onCheckout?: (items: CartItem[]) => void\n}\n\nexport interface CartItem {\n  id: string\n  name: string\n  /** Size, color or other variant */\n  variant?: string\n  price: number\n  quantity: number\n}\n\nexport function CartSummaryCard({\n  title = '购物车',\n  items: initial,\n  currency = '¥',\n  freeShippingFrom,\n  shipping = 0,\n  onCheckout,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: CartSummaryCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [items, setItems] = React.useState(initial)\n  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)\n  const missing = freeShippingFrom !== undefined ? freeShippingFrom - subtotal : 0\n  const total = subtotal + (missing > 0 ? shipping : 0)\n  const money = (value: number) => `${currency}${value.toLocaleString('en-US')}`\n\n  const setQuantity = (id: string, quantity: number) =>\n    setItems((prev) => prev.flatMap((it) => (it.id !== id ? [it] : quantity > 0 ? [{ ...it, quantity }] : [])))\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"cart-summary-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"text-base font-semibold\">{title}</span>\n        <span className=\"text-xs text-(--tile-soft)\">{items.reduce((n, it) => n + it.quantity, 0)} 件</span>\n      </div>\n\n      {items.length === 0 ? (\n        <span className=\"flex-1 content-center text-center text-sm text-(--tile-soft)\">还没有商品</span>\n      ) : (\n        <ul className=\"m-0 flex flex-1 list-none flex-col gap-4 p-0\">\n          {items.map((item) => (\n            <li key={item.id} className=\"flex items-center gap-3\">\n              <span className=\"flex min-w-0 flex-1 flex-col\">\n                <span className=\"truncate text-sm font-medium\">{item.name}</span>\n                <span className=\"truncate text-xs text-(--tile-soft)\">\n                  {[item.variant, money(item.price)].filter(Boolean).join(' · ')}\n                </span>\n              </span>\n              <NumberFieldRoot value={item.quantity} min={0} max={99} onValueChange={(v) => setQuantity(item.id, v ?? 1)}>\n                <NumberFieldGroup className=\"h-8 p-0.5\" surface={theme.id === 'white' ? 'soft' : 'white'}>\n                  <NumberFieldDecrement className=\"size-7\" aria-label={`减少 ${item.name}`} />\n                  <NumberFieldInput className=\"w-8 min-w-8 text-sm\" aria-label={`${item.name} 数量`} />\n                  <NumberFieldIncrement className=\"size-7\" aria-label={`增加 ${item.name}`} />\n                </NumberFieldGroup>\n              </NumberFieldRoot>\n            </li>\n          ))}\n        </ul>\n      )}\n\n      <div className=\"flex flex-col gap-1.5 text-sm\">\n        <div className=\"flex justify-between text-(--tile-soft)\">\n          <span>运费</span>\n          <span>{missing > 0 ? money(shipping) : '免运费'}</span>\n        </div>\n        {missing > 0 && items.length > 0 && (\n          <span className=\"text-xs text-(--tile-soft)\">再买 {money(missing)} 免运费</span>\n        )}\n        <div className=\"flex items-baseline justify-between\">\n          <span className=\"font-medium\">合计</span>\n          <span className=\"text-xl font-semibold tracking-tight\">{money(items.length ? total : 0)}</span>\n        </div>\n      </div>\n\n      <Button\n        variant={theme.dark ? 'dark-surface' : 'primary'}\n        disabled={items.length === 0}\n        onClick={() => onCheckout?.(items)}\n      >\n        去结算\n      </Button>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

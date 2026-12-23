@@ -1,0 +1,4 @@
+{
+  ">公里<": ">km<",
+  "心率 ${split.heartRate}": "${split.heartRate} bpm"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flashcard-card",
+  "type": "registry:component",
+  "title": "S45 Flashcard (FlashcardCard)",
+  "description": "Flashcard (S45 · size S) — Word and pronunciation · reveal meaning · known or not",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "learning",
+    "size-s"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/flashcard-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/flashcard-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface FlashcardCardProps extends CardTileProps {\n  /** Words in study order */\n  words: FlashcardWord[]\n  /** Called with the word and whether it was known */\n  onAnswer?: (word: FlashcardWord, known: boolean) => void\n}\n\nexport interface FlashcardWord {\n  term: string\n  /** Pronunciation or part of speech */\n  hint?: string\n  meaning: string\n}\n\nexport function FlashcardCard({\n  words,\n  onAnswer,\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: FlashcardCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [index, setIndex] = React.useState(0)\n  const [flipped, setFlipped] = React.useState(false)\n  const word = words[index % words.length]!\n\n  const answer = (known: boolean) => {\n    onAnswer?.(word, known)\n    setFlipped(false)\n    setIndex((i) => i + 1)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"flashcard-card\" className={cn('gap-3', className)} {...props}>\n      <span className=\"text-xs text-(--tile-soft)\">\n        {(index % words.length) + 1} / {words.length}\n      </span>\n\n      <div className=\"flex min-w-0 flex-col gap-1\" aria-live=\"polite\">\n        <span className=\"truncate text-2xl font-semibold tracking-tight\">{word.term}</span>\n        <span className=\"line-clamp-2 min-h-5 text-sm text-(--tile-soft)\">{flipped ? word.meaning : word.hint}</span>\n      </div>\n\n      {flipped ? (\n        <div className=\"grid grid-cols-2 gap-2\">\n          <Button size=\"sm\" variant={theme.dark ? 'dark-surface' : 'secondary'} onClick={() => answer(false)}>\n            不认识\n          </Button>\n          <Button size=\"sm\" variant={theme.dark ? 'dark-surface' : 'primary'} onClick={() => answer(true)}>\n            认识\n          </Button>\n        </div>\n      ) : (\n        <Button size=\"sm\" variant={theme.dark ? 'dark-surface' : 'secondary'} onClick={() => setFlipped(true)}>\n          看释义\n        </Button>\n      )}\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

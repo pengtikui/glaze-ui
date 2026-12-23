@@ -1,4 +1,4 @@
-# Glaze 177 Specialized Cards Catalog
+# Glaze 210 Specialized Cards Catalog
 
 Cards are specialized Bento components on the same dimension as UI components. Install any card via `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`.
 
@@ -24,8 +24,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | S18 | `RatingCard` | `@glaze/rating-card` | S | metrics | Star Rating — Large score · 5-star display · review count |
 | S19 | `SliderControlCard` | `@glaze/slider-control-card` | S | controls | Slider Control — Live value · embedded Slider |
 | S20 | `MiniCalendarDayCard` | `@glaze/mini-calendar-day-card` | S | life | Today Date — Month pill · oversized day number · event count |
-| S21 | `HealthPulseCard` | `@glaze/health-pulse-card` | S | life | Heart Rate — Large BPM value · ECG sparkline |
-| S22 | `WaterIntakeCard` | `@glaze/water-intake-card` | S | life | Water Intake — Cup count · interactive +1 increment |
+| S21 | `HealthPulseCard` | `@glaze/health-pulse-card` | S | health | Heart Rate — Large BPM value · ECG sparkline |
+| S22 | `WaterIntakeCard` | `@glaze/water-intake-card` | S | health | Water Intake — Cup count · interactive +1 increment |
 | S23 | `SignalStrengthCard` | `@glaze/signal-strength-card` | S | ops | Signal Strength — SSID · 4-bar signal indicator · latency |
 | S24 | `DiskTempCard` | `@glaze/disk-temp-card` | S | ops | Hardware Temp — Temperature · vertical thermometer bar · device name |
 | S25 | `TagCloudCard` | `@glaze/tag-cloud-card` | S | workspace | Tag Cloud — Title · multi-hue HueTag cluster |
@@ -44,6 +44,13 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | S38 | `SavingsGoalCard` | `@glaze/savings-goal-card` | S | finance | Savings Goal — Saved amount · target percentage · progress bar · monthly contribution |
 | S39 | `PollCard` | `@glaze/poll-card` | S | workspace | Quick Poll — Question · votable option bars · live percentages and vote counts |
 | S40 | `BrandColorCard` | `@glaze/brand-color-card` | S | controls | Brand Color — Color sample · contrast ratio · color picker |
+| S41 | `AirQualityCard` | `@glaze/air-quality-card` | S | life | Air Quality — Location · AQI and level · six-level scale · pollutant readings |
+| S42 | `MedicationCard` | `@glaze/medication-card` | S | health | Medication Reminder — Medicine and dosage · doses of the day · take button |
+| S43 | `BloodPressureCard` | `@glaze/blood-pressure-card` | S | health | Blood Pressure — Systolic and diastolic · normal range scale · pulse and time |
+| S44 | `ReadingProgressCard` | `@glaze/reading-progress-card` | S | learning | Reading Progress — Cover · title and author · page progress · time left |
+| S45 | `FlashcardCard` | `@glaze/flashcard-card` | S | learning | Flashcard — Word and pronunciation · reveal meaning · known or not |
+| S46 | `ParkingCard` | `@glaze/parking-card` | S | travel | Parking — Space and car park · time parked · fee · pay button |
+| S47 | `LeaveBalanceCard` | `@glaze/leave-balance-card` | S | workspace | Leave Balance — Kinds of leave · days left and granted · progress bars |
 | W1 | `AreaTrendCard` | `@glaze/area-trend-card` | W | charts | Area Trend — Single or stacked area chart · current value · legend |
 | W2 | `LineTrendCard` | `@glaze/line-trend-card` | W | charts | Line Trend & Target — Dual-line comparison or target reference line · status pill |
 | W3 | `AppLauncherCard` | `@glaze/app-launcher-card` | W | controls | App Launcher — 8-tile colorful app shortcut grid |
@@ -57,7 +64,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | W11 | `UptimeStripCard` | `@glaze/uptime-strip-card` | W | ops | 30-Day Uptime — 30 daily availability bars · hover tooltip |
 | W12 | `ProfileCard` | `@glaze/profile-card` | W | social | Profile Bio — Verified avatar · bio/role · follow/share actions or 3-column stats |
 | W13 | `CommandLauncherCard` | `@glaze/command-launcher-card` | W | controls | Command Search — Inline fuzzy command filtering and execution |
-| W14 | `FlightRouteCard` | `@glaze/flight-route-card` | W | life | Flight Route — Airport codes · dashed flight path · gate info |
+| W14 | `FlightRouteCard` | `@glaze/flight-route-card` | W | travel | Flight Route — Airport codes · dashed flight path · gate info |
 | W15 | `WeatherForecastCard` | `@glaze/weather-forecast-card` | W | life | 5-Day Forecast — 5-day high/low temperatures and precipitation chance |
 | W16 | `ServerResourceCard` | `@glaze/server-resource-card` | W | ops | Server Resources — Node name · status · resource usage rings |
 | W17 | `BudgetMeterCard` | `@glaze/budget-meter-card` | W | commerce | Budget Meter — Threshold-aware semantic Meter · category tags |
@@ -101,6 +108,17 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | W55 | `NpsScoreCard` | `@glaze/nps-score-card` | W | metrics | NPS Score — NPS figure · promoter/passive/detractor 3-segment distribution bar |
 | W56 | `MemberCodeCard` | `@glaze/member-code-card` | W | commerce | Membership Barcode — Brand and level · points · barcode |
 | W57 | `SwipeTransferCard` | `@glaze/swipe-transfer-card` | W | finance | Transfer Confirmation — Recipient and account · amount · slide to confirm |
+| W58 | `SleepStagesCard` | `@glaze/sleep-stages-card` | W | health | Sleep Stages — Time asleep · awake, REM, light, and deep stages over the night |
+| W59 | `CourseProgressCard` | `@glaze/course-progress-card` | W | learning | Course Progress — Course and current chapter · progress per chapter · continue button |
+| W60 | `HotelStayCard` | `@glaze/hotel-stay-card` | W | travel | Hotel Stay — Hotel and address · check-in and check-out · room type · directions and call |
+| W61 | `RideTripCard` | `@glaze/ride-trip-card` | W | travel | Ride Trip — Status and arrival · car position · driver and plate · contact buttons |
+| W62 | `EvChargingCard` | `@glaze/ev-charging-card` | W | travel | EV Charging — Battery level and time left · target level · power, energy, and cost · stop button |
+| W63 | `CouponCard` | `@glaze/coupon-card` | W | commerce | Coupon — Amount and condition · scope · expiry date · claim button |
+| W64 | `SupportTicketCard` | `@glaze/support-ticket-card` | W | workspace | Support Ticket — Number and subject · priority · response deadline · customer · accept button |
+| W65 | `MeetingRoomCard` | `@glaze/meeting-room-card` | W | workspace | Meeting Room — Room and capacity · current status · bookings of the day · book button |
+| W66 | `FeatureFlagCard` | `@glaze/feature-flag-card` | W | ops | Feature Flag — Key and environment · on or off · rollout percentage · segments always on |
+| W67 | `LoanRepaymentCard` | `@glaze/loan-repayment-card` | W | finance | Loan Repayment — Principal left · installments paid · next payment · repay early |
+| W68 | `LiveStreamCard` | `@glaze/live-stream-card` | W | social | Live Stream — Time on air · current viewers · viewer trend · likes and sales |
 | T1 | `BarListCard` | `@glaze/bar-list-card` | T | metrics | Ranked Bar List — Total metric · ranked horizontal progress rows |
 | T2 | `EventTimelineCard` | `@glaze/event-timeline-card` | T | workspace | Event Timeline — Timestamps · status dots · event descriptions |
 | T3 | `BarTrendCard` | `@glaze/bar-trend-card` | T | charts | Bar Trend — Headline number · single or stacked vertical bar chart |
@@ -125,6 +143,15 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | T22 | `InvoiceHistoryCard` | `@glaze/invoice-history-card` | T | commerce | Invoice History — Billing period · amount · payment status pill · invoice download |
 | T23 | `EventTicketCard` | `@glaze/event-ticket-card` | T | life | Event Ticket — Event and venue · date and seat · entry QR code |
 | T24 | `PhotoAdjustCard` | `@glaze/photo-adjust-card` | T | controls | Photo Adjustments — Photo preview · exposure, contrast, and saturation · reset |
+| T25 | `NutritionCard` | `@glaze/nutrition-card` | T | health | Nutrition — Calories left · protein, carbs, and fat · meals of the day |
+| T26 | `QuizCard` | `@glaze/quiz-card` | T | learning | Quiz — Question progress · options with right or wrong · score |
+| T27 | `TransitBoardCard` | `@glaze/transit-board-card` | T | travel | Transit Board — Stop · lines and directions · minutes to arrival · next departure |
+| T28 | `ProductCard` | `@glaze/product-card` | T | commerce | Product — Picture · color options · price and rating · favorite · add to cart |
+| T29 | `CartSummaryCard` | `@glaze/cart-summary-card` | T | commerce | Cart Summary — Products and quantities · shipping · total · checkout button |
+| T30 | `ReviewSummaryCard` | `@glaze/review-summary-card` | T | commerce | Review Summary — Average score · distribution of five ratings · frequent keywords |
+| T31 | `SplitBillCard` | `@glaze/split-bill-card` | T | finance | Split Bill — Total and received · amount per person · payment status · remind button |
+| T32 | `CandidateCard` | `@glaze/candidate-card` | T | workspace | Candidate — Name and position · hiring stage · key facts · skills · advance or reject |
+| T33 | `AiMemoryCard` | `@glaze/ai-memory-card` | T | ai | AI Memory — Remembered facts with dates · main switch · delete each one |
 | L1 | `HeroMetricCard` | `@glaze/hero-metric-card` | L | metrics | Hero Metric — Dark surface · trend line · 3 secondary metrics |
 | L2 | `DonutChartCard` | `@glaze/donut-chart-card` | L | charts | Donut Chart — Multi-segment donut · center total · legend |
 | L3 | `ItemListCard` | `@glaze/item-list-card` | L | workspace | Item List — Icons · titles · status pill rows |
@@ -160,6 +187,11 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | L33 | `OnboardingChecklistCard` | `@glaze/onboarding-checklist-card` | L | workspace | Onboarding Checklist — Activation progress bar · interactive step checklist and quick actions |
 | L34 | `GeoRegionCard` | `@glaze/geo-region-card` | L | charts | Regional Distribution — Region code badges · proportional bars · values and YoY change |
 | L35 | `GlobeVisitorsCard` | `@glaze/globe-visitors-card` | L | charts | Live Visitors — People online · list of cities · draggable globe |
+| L36 | `RunSplitsCard` | `@glaze/run-splits-card` | L | health | Run Splits — Distance, time, pace, and heart rate · pace bar per kilometer |
+| L37 | `TripItineraryCard` | `@glaze/trip-itinerary-card` | L | travel | Trip Itinerary — Trip and dates · one tab per day · times, places, and transport |
+| L38 | `StockLevelCard` | `@glaze/stock-level-card` | L | commerce | Stock Levels — Products and stock · safety stock marker · days of cover · reorder button |
+| L39 | `SeatMapCard` | `@glaze/seat-map-card` | L | travel | Seat Map — Show and time · seat map · selected seats · confirm with price |
+| L40 | `ErrorGroupCard` | `@glaze/error-group-card` | L | ops | Error Groups — Error and source · trend of events · affected users · mark as resolved |
 | F1 | `DataTableCard` | `@glaze/data-table-card` | F | workspace | Data Table — Full-width table with sorting, search, filters, and column visibility |
 | F2 | `HierarchyCard` | `@glaze/hierarchy-card` | F | ops | Hierarchy Tree — Root node · branching child node tree |
 | F3 | `PhaseTimelineCard` | `@glaze/phase-timeline-card` | F | workspace | Phase Timeline — Horizontal milestone nodes with connecting track |
@@ -181,3 +213,4 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | F19 | `TickerTapeCard` | `@glaze/ticker-tape-card` | F | finance | Ticker Tape — Live label pill + status dot · continuous marquee quote strip |
 | F20 | `CohortRetentionCard` | `@glaze/cohort-retention-card` | F | charts | Cohort Retention — Weekly/monthly cohort retention heatmap table |
 | F21 | `PipelineRunCard` | `@glaze/pipeline-run-card` | F | ops | CI/CD Pipeline — Multi-stage build and deploy chain · durations, statuses, and retry action |
+| F22 | `ShiftRosterCard` | `@glaze/shift-roster-card` | F | workspace | Shift Roster — Staff · shifts of the week · color and hours per shift |

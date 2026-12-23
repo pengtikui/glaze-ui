@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stock-level-card",
+  "type": "registry:component",
+  "title": "L38 Stock Levels (StockLevelCard)",
+  "description": "Stock Levels (L38 · size L) — Products and stock · safety stock marker · days of cover · reorder button",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "commerce",
+    "size-l"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/stock-level-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/stock-level-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'\n\nexport interface StockLevelCardProps extends CardTileProps {\n  title?: string\n  items: StockLevelItem[]\n  /** Called when an item is reordered */\n  onReorder?: (item: StockLevelItem) => void\n}\n\nexport interface StockLevelItem {\n  name: string\n  /** Stock keeping unit */\n  sku: string\n  /** Units on hand */\n  stock: number\n  /** Units below which it should be reordered */\n  safety: number\n  /** Units the shelf can hold */\n  capacity: number\n  /** Units sold per day, used to estimate how long the stock lasts */\n  dailySales: number\n}\n\nexport function StockLevelCard({\n  title = '库存',\n  items,\n  onReorder,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: StockLevelCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [ordered, setOrdered] = React.useState<string[]>([])\n  const low = items.filter((item) => item.stock < item.safety).length\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"stock-level-card\" className={cn('justify-start gap-5', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"text-lg font-semibold\">{title}</span>\n        <span className=\"text-sm text-(--tile-soft)\">{low > 0 ? `${low} 件低于安全库存` : '库存充足'}</span>\n      </div>\n\n      <ul className=\"m-0 flex flex-1 list-none flex-col justify-between gap-4 p-0\">\n        {items.map((item) => {\n          const short = item.stock < item.safety\n          const days = item.dailySales > 0 ? Math.floor(item.stock / item.dailySales) : undefined\n          return (\n            <li key={item.sku} className=\"flex items-center gap-4\">\n              <span className=\"flex min-w-0 flex-1 flex-col gap-1.5\">\n                <span className=\"flex items-baseline justify-between gap-3\">\n                  <span className=\"flex min-w-0 items-baseline gap-2\">\n                    <span className=\"truncate text-sm font-medium\">{item.name}</span>\n                    <span className=\"shrink-0 font-glaze-mono text-xs text-(--tile-soft)\">{item.sku}</span>\n                  </span>\n                  <span className=\"shrink-0 text-sm\">\n                    <span className=\"font-semibold\">{item.stock}</span>\n                    <span className=\"text-(--tile-soft)\"> 件</span>\n                  </span>\n                </span>\n                <span className=\"relative h-2 rounded-full bg-(--tile-track)\">\n                  <span\n                    className=\"block h-full rounded-full\"\n                    style={{\n                      width: `${Math.min(100, (item.stock / item.capacity) * 100)}%`,\n                      backgroundColor: short ? HUE_PALETTES.coral[500] : 'var(--tile-accent)',\n                    }}\n                  />\n                  <span\n                    className=\"absolute -inset-y-0.5 w-0.5 -translate-x-1/2 rounded-full bg-(--tile-ink)\"\n                    style={{ left: `${(item.safety / item.capacity) * 100}%` }}\n                    aria-label={`安全库存 ${item.safety}`}\n                  />\n                </span>\n              </span>\n              <span className=\"flex w-20 shrink-0 justify-end\">\n                {short ? (\n                  <Button\n                    size=\"sm\"\n                    variant={theme.dark ? 'dark-surface' : 'secondary'}\n                    disabled={ordered.includes(item.sku)}\n                    onClick={() => {\n                      setOrdered((prev) => [...prev, item.sku])\n                      onReorder?.(item)\n                    }}\n                  >\n                    {ordered.includes(item.sku) ? '已补货' : '补货'}\n                  </Button>\n                ) : (\n                  <span className=\"text-xs text-(--tile-soft)\">{days !== undefined && `可卖 ${days} 天`}</span>\n                )}\n              </span>\n            </li>\n          )\n        })}\n      </ul>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "${minutesLeft} 分钟内首次回复": "First reply due in ${minutesLeft} min",
+  "已超时": "Overdue",
+  "{assignee ?? '我'} 处理中": "Handled by {assignee ?? 'you'}",
+  "接单": "Accept"
+}

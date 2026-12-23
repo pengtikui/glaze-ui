@@ -1,0 +1,12 @@
+{
+  "'可选'": "'Free'",
+  "'已选'": "'Selected'",
+  "'已售'": "'Sold'",
+  "${r + 1} 排 ${seatNo} 座": "Row ${r + 1}, seat ${seatNo}",
+  "${row} 排 ${no} 座": "Row ${row}, seat ${no}",
+  "'、'": "' · '",
+  "最多选 ${maxSeats} 个": "Up to ${maxSeats} seats",
+  "`确认 ${currency}": "`Confirm ${currency}",
+  "'确认'": "'Confirm'",
+  "currency = '¥'": "currency = '$'"
+}

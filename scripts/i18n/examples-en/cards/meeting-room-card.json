@@ -1,0 +1,6 @@
+{
+  "${clock(current.end)} 结束": "Until ${clock(current.end)}",
+  "空闲到 ${clock(next.start)}": "Free until ${clock(next.start)}",
+  "'空闲'": "'Free'",
+  "预订": "Book"
+}

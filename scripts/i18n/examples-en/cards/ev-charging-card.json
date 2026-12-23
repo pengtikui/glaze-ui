@@ -1,0 +1,5 @@
+{
+  "停止充电": "Stop",
+  "\"电量\"": "\"Battery level\"",
+  "充至 ${target}%": "Charge to ${target}%"
+}

@@ -1,0 +1,14 @@
+{
+  "'购物车'": "'Cart'",
+  "0)} 件": "0)} items",
+  "还没有商品": "Your cart is empty",
+  "减少 ${item.name}": "Decrease ${item.name}",
+  "${item.name} 数量": "${item.name} quantity",
+  "增加 ${item.name}": "Increase ${item.name}",
+  ">运费<": ">Shipping<",
+  "'免运费'": "'Free'",
+  "再买 {money(missing)} 免运费": "Add {money(missing)} for free shipping",
+  "合计": "Total",
+  "去结算": "Check out",
+  "currency = '¥'": "currency = '$'"
+}

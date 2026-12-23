@@ -1,0 +1,9 @@
+{
+  "第 ${index + 1} / ${questions.length} 题": "Question ${index + 1} of ${questions.length}",
+  "答对": "Correct",
+  "正确答案": "Right answer",
+  "答错了": "Wrong",
+  "再来一次": "Try again",
+  "看成绩": "See score",
+  "下一题": "Next"
+}

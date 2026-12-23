@@ -211,6 +211,9 @@ export const CARD_DOMAIN_CATEGORIES = [
   { id: 'finance', title: '金融', en: 'Finance & Markets' },
   { id: 'social', title: '社交与主页', en: 'Social & Creator' },
   { id: 'life', title: '生活与家居', en: 'Life & Smart Home' },
+  { id: 'health', title: '健康与运动', en: 'Health & Fitness' },
+  { id: 'learning', title: '学习', en: 'Learning' },
+  { id: 'travel', title: '出行', en: 'Travel & Transport' },
   { id: 'commerce', title: '商业与账单', en: 'Commerce & Billing' },
 ] as const
 

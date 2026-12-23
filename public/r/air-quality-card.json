@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "air-quality-card",
+  "type": "registry:component",
+  "title": "S41 Air Quality (AirQualityCard)",
+  "description": "Air Quality (S41 · size S) — Location · AQI and level · six-level scale · pollutant readings",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "life",
+    "size-s"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/air-quality-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/air-quality-card.tsx",
+      "content": "import { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, type PastelHue } from '@/lib/tokens'\n\nexport interface AirQualityCardProps extends CardTileProps {\n  /** Place of the reading */\n  location: string\n  /** Air quality index, 0–500 */\n  aqi: number\n  /** Readings under the scale, such as PM2.5 and ozone */\n  pollutants?: { label: string; value: number | string }[]\n}\n\nconst LEVELS: { max: number; label: string; hue: PastelHue }[] = [\n  { max: 50, label: '优', hue: 'mint' },\n  { max: 100, label: '良', hue: 'lemon' },\n  { max: 150, label: '轻度污染', hue: 'peach' },\n  { max: 200, label: '中度污染', hue: 'coral' },\n  { max: 300, label: '重度污染', hue: 'rose' },\n  { max: 500, label: '严重污染', hue: 'lilac' },\n]\n\nexport function AirQualityCard({\n  location,\n  aqi,\n  pollutants = [],\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: AirQualityCardProps) {\n  const value = Math.min(500, Math.max(0, aqi))\n  const index = LEVELS.findIndex((l) => value <= l.max)\n  const level = LEVELS[index]!\n  const floor = LEVELS[index - 1]?.max ?? 0\n  // Levels take equal widths on the scale, so the marker moves within its own segment\n  const position = ((index + (value - floor) / (level.max - floor)) / LEVELS.length) * 100\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"air-quality-card\" className={cn('gap-3', className)} {...props}>\n      <span className=\"truncate text-sm font-medium text-(--tile-soft)\">{location}</span>\n\n      <div className=\"flex items-baseline gap-2\">\n        <span className=\"text-4xl font-bold tracking-tight\">{aqi}</span>\n        <span className=\"text-sm font-medium\">{level.label}</span>\n      </div>\n\n      <div className=\"flex flex-col gap-3\">\n        <div className=\"relative flex gap-0.5\" role=\"img\" aria-label={`AQI ${aqi}，${level.label}`}>\n          {LEVELS.map((l) => (\n            <span\n              key={l.max}\n              className=\"h-1.5 flex-1 first:rounded-l-full last:rounded-r-full\"\n              style={{ backgroundColor: HUE_PALETTES[l.hue][500] }}\n            />\n          ))}\n          <span\n            className=\"absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-(--tile-bg)\"\n            style={{ left: `${Math.min(97, Math.max(3, position))}%`, backgroundColor: HUE_PALETTES[level.hue][700] }}\n          />\n        </div>\n        {pollutants.length > 0 && (\n          <dl className=\"flex justify-between gap-2 text-xs\">\n            {pollutants.map((p) => (\n              <div key={p.label} className=\"flex gap-1\">\n                <dt className=\"text-(--tile-soft)\">{p.label}</dt>\n                <dd className=\"m-0 font-medium\">{p.value}</dd>\n              </div>\n            ))}\n          </dl>\n        )}\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

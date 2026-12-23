@@ -4650,7 +4650,7 @@
       ],
       "categories": [
         "cards",
-        "life",
+        "health",
         "size-s"
       ],
       "files": [
@@ -4678,7 +4678,7 @@
       ],
       "categories": [
         "cards",
-        "life",
+        "health",
         "size-s"
       ],
       "files": [
@@ -5202,6 +5202,190 @@
       ]
     },
     {
+      "name": "air-quality-card",
+      "type": "registry:component",
+      "title": "S41 Air Quality (AirQualityCard)",
+      "description": "Air Quality (S41 · size S) — Location · AQI and level · six-level scale · pollutant readings",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "life",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/air-quality-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/air-quality-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "medication-card",
+      "type": "registry:component",
+      "title": "S42 Medication Reminder (MedicationCard)",
+      "description": "Medication Reminder (S42 · size S) — Medicine and dosage · doses of the day · take button",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "health",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/medication-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/medication-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "blood-pressure-card",
+      "type": "registry:component",
+      "title": "S43 Blood Pressure (BloodPressureCard)",
+      "description": "Blood Pressure (S43 · size S) — Systolic and diastolic · normal range scale · pulse and time",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/status-pill",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "health",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/blood-pressure-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/blood-pressure-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reading-progress-card",
+      "type": "registry:component",
+      "title": "S44 Reading Progress (ReadingProgressCard)",
+      "description": "Reading Progress (S44 · size S) — Cover · title and author · page progress · time left",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "learning",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/reading-progress-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/reading-progress-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flashcard-card",
+      "type": "registry:component",
+      "title": "S45 Flashcard (FlashcardCard)",
+      "description": "Flashcard (S45 · size S) — Word and pronunciation · reveal meaning · known or not",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "learning",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/flashcard-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/flashcard-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parking-card",
+      "type": "registry:component",
+      "title": "S46 Parking (ParkingCard)",
+      "description": "Parking (S46 · size S) — Space and car park · time parked · fee · pay button",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "travel",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/parking-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/parking-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "leave-balance-card",
+      "type": "registry:component",
+      "title": "S47 Leave Balance (LeaveBalanceCard)",
+      "description": "Leave Balance (S47 · size S) — Kinds of leave · days left and granted · progress bars",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/progress",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/leave-balance-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/leave-balance-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "area-trend-card",
       "type": "registry:component",
       "title": "W1 Area Trend (AreaTrendCard)",
@@ -5584,7 +5768,7 @@
       ],
       "categories": [
         "cards",
-        "life",
+        "travel",
         "size-w"
       ],
       "files": [
@@ -6821,6 +7005,314 @@
       ]
     },
     {
+      "name": "sleep-stages-card",
+      "type": "registry:component",
+      "title": "W58 Sleep Stages (SleepStagesCard)",
+      "description": "Sleep Stages (W58 · size W) — Time asleep · awake, REM, light, and deep stages over the night",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens",
+        "@glaze/tooltip"
+      ],
+      "categories": [
+        "cards",
+        "health",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/sleep-stages-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/sleep-stages-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "course-progress-card",
+      "type": "registry:component",
+      "title": "W59 Course Progress (CourseProgressCard)",
+      "description": "Course Progress (W59 · size W) — Course and current chapter · progress per chapter · continue button",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "learning",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/course-progress-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/course-progress-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hotel-stay-card",
+      "type": "registry:component",
+      "title": "W60 Hotel Stay (HotelStayCard)",
+      "description": "Hotel Stay (W60 · size W) — Hotel and address · check-in and check-out · room type · directions and call",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "travel",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/hotel-stay-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/hotel-stay-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ride-trip-card",
+      "type": "registry:component",
+      "title": "W61 Ride Trip (RideTripCard)",
+      "description": "Ride Trip (W61 · size W) — Status and arrival · car position · driver and plate · contact buttons",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "travel",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/ride-trip-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/ride-trip-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ev-charging-card",
+      "type": "registry:component",
+      "title": "W62 EV Charging (EvChargingCard)",
+      "description": "EV Charging (W62 · size W) — Battery level and time left · target level · power, energy, and cost · stop button",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "travel",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/ev-charging-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/ev-charging-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "coupon-card",
+      "type": "registry:component",
+      "title": "W63 Coupon (CouponCard)",
+      "description": "Coupon (W63 · size W) — Amount and condition · scope · expiry date · claim button",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/coupon-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/coupon-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "support-ticket-card",
+      "type": "registry:component",
+      "title": "W64 Support Ticket (SupportTicketCard)",
+      "description": "Support Ticket (W64 · size W) — Number and subject · priority · response deadline · customer · accept button",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/support-ticket-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/support-ticket-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meeting-room-card",
+      "type": "registry:component",
+      "title": "W65 Meeting Room (MeetingRoomCard)",
+      "description": "Meeting Room (W65 · size W) — Room and capacity · current status · bookings of the day · book button",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens",
+        "@glaze/tooltip"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/meeting-room-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/meeting-room-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-flag-card",
+      "type": "registry:component",
+      "title": "W66 Feature Flag (FeatureFlagCard)",
+      "description": "Feature Flag (W66 · size W) — Key and environment · on or off · rollout percentage · segments always on",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/hue-tag",
+        "@glaze/slider",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "ops",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/feature-flag-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/feature-flag-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loan-repayment-card",
+      "type": "registry:component",
+      "title": "W67 Loan Repayment (LoanRepaymentCard)",
+      "description": "Loan Repayment (W67 · size W) — Principal left · installments paid · next payment · repay early",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/progress",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/loan-repayment-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/loan-repayment-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-stream-card",
+      "type": "registry:component",
+      "title": "W68 Live Stream (LiveStreamCard)",
+      "description": "Live Stream (W68 · size W) — Time on air · current viewers · viewer trend · likes and sales",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/rolling-number",
+        "@glaze/spark-chart",
+        "@glaze/status-dot",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/live-stream-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/live-stream-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-list-card",
       "type": "registry:component",
       "title": "T1 Ranked Bar List (BarListCard)",
@@ -7477,6 +7969,252 @@
           "path": "registry/glaze/cards/photo-adjust-card.tsx",
           "type": "registry:component",
           "target": "components/cards/photo-adjust-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nutrition-card",
+      "type": "registry:component",
+      "title": "T25 Nutrition (NutritionCard)",
+      "description": "Nutrition (T25 · size T) — Calories left · protein, carbs, and fat · meals of the day",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "health",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/nutrition-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/nutrition-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quiz-card",
+      "type": "registry:component",
+      "title": "T26 Quiz (QuizCard)",
+      "description": "Quiz (T26 · size T) — Question progress · options with right or wrong · score",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "learning",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/quiz-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/quiz-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "transit-board-card",
+      "type": "registry:component",
+      "title": "T27 Transit Board (TransitBoardCard)",
+      "description": "Transit Board (T27 · size T) — Stop · lines and directions · minutes to arrival · next departure",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "travel",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/transit-board-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/transit-board-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-card",
+      "type": "registry:component",
+      "title": "T28 Product (ProductCard)",
+      "description": "Product (T28 · size T) — Picture · color options · price and rating · favorite · add to cart",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/product-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/product-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cart-summary-card",
+      "type": "registry:component",
+      "title": "T29 Cart Summary (CartSummaryCard)",
+      "description": "Cart Summary (T29 · size T) — Products and quantities · shipping · total · checkout button",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/number-field",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/cart-summary-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/cart-summary-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "review-summary-card",
+      "type": "registry:component",
+      "title": "T30 Review Summary (ReviewSummaryCard)",
+      "description": "Review Summary (T30 · size T) — Average score · distribution of five ratings · frequent keywords",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/hue-tag",
+        "@glaze/rating",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/review-summary-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/review-summary-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-bill-card",
+      "type": "registry:component",
+      "title": "T31 Split Bill (SplitBillCard)",
+      "description": "Split Bill (T31 · size T) — Total and received · amount per person · payment status · remind button",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/split-bill-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/split-bill-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "candidate-card",
+      "type": "registry:component",
+      "title": "T32 Candidate (CandidateCard)",
+      "description": "Candidate (T32 · size T) — Name and position · hiring stage · key facts · skills · advance or reject",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/hue-tag",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/candidate-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/candidate-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-memory-card",
+      "type": "registry:component",
+      "title": "T33 AI Memory (AiMemoryCard)",
+      "description": "AI Memory (T33 · size T) — Remembered facts with dates · main switch · delete each one",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/switch",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "ai",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/ai-memory-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/ai-memory-card.tsx"
         }
       ]
     },
@@ -8471,6 +9209,140 @@
       ]
     },
     {
+      "name": "run-splits-card",
+      "type": "registry:component",
+      "title": "L36 Run Splits (RunSplitsCard)",
+      "description": "Run Splits (L36 · size L) — Distance, time, pace, and heart rate · pace bar per kilometer",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "health",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/run-splits-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/run-splits-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trip-itinerary-card",
+      "type": "registry:component",
+      "title": "L37 Trip Itinerary (TripItineraryCard)",
+      "description": "Trip Itinerary (L37 · size L) — Trip and dates · one tab per day · times, places, and transport",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/item-icon",
+        "@glaze/segmented-control",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "travel",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/trip-itinerary-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/trip-itinerary-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stock-level-card",
+      "type": "registry:component",
+      "title": "L38 Stock Levels (StockLevelCard)",
+      "description": "Stock Levels (L38 · size L) — Products and stock · safety stock marker · days of cover · reorder button",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/stock-level-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/stock-level-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "seat-map-card",
+      "type": "registry:component",
+      "title": "L39 Seat Map (SeatMapCard)",
+      "description": "Seat Map (L39 · size L) — Show and time · seat map · selected seats · confirm with price",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "travel",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/seat-map-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/seat-map-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "error-group-card",
+      "type": "registry:component",
+      "title": "L40 Error Groups (ErrorGroupCard)",
+      "description": "Error Groups (L40 · size L) — Error and source · trend of events · affected users · mark as resolved",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/spark-chart",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ops",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/error-group-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/error-group-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table-card",
       "type": "registry:component",
       "title": "F1 Data Table (DataTableCard)",
@@ -9080,6 +9952,33 @@
           "path": "registry/glaze/cards/pipeline-run-card.tsx",
           "type": "registry:component",
           "target": "components/cards/pipeline-run-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shift-roster-card",
+      "type": "registry:component",
+      "title": "F22 Shift Roster (ShiftRosterCard)",
+      "description": "Shift Roster (F22 · size F) — Staff · shifts of the week · color and hours per shift",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-f"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/shift-roster-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/shift-roster-card.tsx"
         }
       ]
     },

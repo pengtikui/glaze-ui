@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "support-ticket-card",
+  "type": "registry:component",
+  "title": "W64 Support Ticket (SupportTicketCard)",
+  "description": "Support Ticket (W64 · size W) — Number and subject · priority · response deadline · customer · accept button",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/avatar",
+    "@glaze/button",
+    "@glaze/hue-tag",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "workspace",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/support-ticket-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/support-ticket-card.tsx",
+      "content": "import * as React from 'react'\nimport { Clock } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface SupportTicketCardProps extends CardTileProps {\n  /** Ticket number */\n  ticketNo: string\n  subject: string\n  customer: { name: string; initials: string; company?: string; hue?: Hue }\n  /** Priority tag */\n  priority?: { label: string; hue: Hue }\n  /** Minutes left in the response time agreed with the customer */\n  minutesLeft: number\n  /** Full length of that response time in minutes */\n  slaMinutes: number\n  /** Person handling the ticket; shows an accept button without it */\n  assignee?: string\n  onAccept?: () => void\n}\n\nexport function SupportTicketCard({\n  ticketNo,\n  subject,\n  customer,\n  priority,\n  minutesLeft,\n  slaMinutes,\n  assignee,\n  onAccept,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: SupportTicketCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [accepted, setAccepted] = React.useState(false)\n  const share = Math.min(1, Math.max(0, minutesLeft / slaMinutes))\n  const urgent = share < 0.25\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"support-ticket-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex min-w-0 flex-col gap-1\">\n        <div className=\"flex items-center justify-between gap-3\">\n          <span className=\"font-glaze-mono text-xs text-(--tile-soft)\">{ticketNo}</span>\n          {priority && (\n            <HueTag hue={priority.hue} size=\"xs\">\n              {priority.label}\n            </HueTag>\n          )}\n        </div>\n        <span className=\"line-clamp-2 text-base font-semibold\">{subject}</span>\n      </div>\n\n      <div className=\"flex flex-col gap-1.5\">\n        <div className=\"flex items-center gap-1.5 text-xs text-(--tile-soft)\">\n          <Clock size={14} aria-hidden />\n          <span>{minutesLeft > 0 ? `${minutesLeft} 分钟内首次回复` : '已超时'}</span>\n        </div>\n        <span className=\"h-1.5 overflow-hidden rounded-full bg-(--tile-track)\">\n          <span\n            className=\"block h-full rounded-full\"\n            style={{\n              width: `${share * 100}%`,\n              backgroundColor: urgent ? HUE_PALETTES.coral[500] : 'var(--tile-accent)',\n            }}\n          />\n        </span>\n      </div>\n\n      <div className=\"flex items-center gap-3\">\n        <Avatar hue={customer.hue} size=\"sm\">\n          <AvatarFallback>{customer.initials}</AvatarFallback>\n        </Avatar>\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <span className=\"truncate text-sm font-medium\">{customer.name}</span>\n          {customer.company && <span className=\"truncate text-xs text-(--tile-soft)\">{customer.company}</span>}\n        </div>\n        {assignee || accepted ? (\n          <span className=\"shrink-0 text-sm text-(--tile-soft)\">{assignee ?? '我'} 处理中</span>\n        ) : (\n          <Button\n            size=\"sm\"\n            variant={theme.dark ? 'dark-surface' : 'primary'}\n            onClick={() => {\n              setAccepted(true)\n              onAccept?.()\n            }}\n          >\n            接单\n          </Button>\n        )}\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "第 ${current + 1} 章 · ${chapter.title}": "Chapter ${current + 1} · ${chapter.title}",
+  "'已学完'": "'Finished'",
+  "已学 ${done} / ${chapters.length} 章": "${done} of ${chapters.length} chapters done",
+  "{chapters.length} 章": "{chapters.length} chapters",
+  "继续学习": "Continue",
+  "重新学习": "Start over"
+}

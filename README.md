@@ -5,7 +5,7 @@
 | | 数量 | 说明 |
 | --- | --- | --- |
 | 组件 | 144 | 按钮、表单、浮层、表格、图表、AI 对话、拓扑图 |
-| 卡片 | 177 | 放进 4 列栅格的指标、图表、协作、控制、AI、运维、金融、社交、生活与商业卡片 |
+| 卡片 | 210 | 放进 4 列栅格的指标、图表、协作、控制、AI、运维、金融、社交、生活、健康、学习、出行与商业卡片 |
 | 区块 | 50 | 登录引导、数据分析、协作项目、AI、运维、商业、金融与社交界面区块 |
 | 页面 | 19 | 能直接运行的整页：后台、邮件、日程、交易终端等 |
 | 图标 | 4 个图标库 | 界面图标用 Phosphor、Lucide 或 Remix Icon，展示图标用 Kubai |
@@ -15,7 +15,7 @@
 - **暗色模式**：所有颜色都是 CSS 变量，在 `<html>` 上切换 `.dark` 即可；自带 `useTheme` 和 `<ThemeToggle />`。
 - **Typeset**：给 Markdown、富文本和 AI 回答用的排版样式，外层加一个 `typeset` 类名就生效。
 - **拖拽**：任务看板、甘特图、可编辑仪表盘和排班，单独的列表用 `<SortableList />`。支持鼠标、触屏和键盘。
-- **金融**：19 张卡片、5 个区块、2 个页面。默认红涨绿跌，改 `@/lib/tokens` 里的 `TREND_HUES` / `TREND_STATUS` 可以对调。
+- **金融**：21 张卡片、5 个区块、2 个页面。默认红涨绿跌，改 `@/lib/tokens` 里的 `TREND_HUES` / `TREND_STATUS` 可以对调。
 - **给 AI 用的文档与 Skill**：提供可本地安装的 Agent Skill（`npx skills add pengtikui/glaze-ui`，位于 [`skills/glaze-ui/`](./skills/glaze-ui/SKILL.md)），以及构建时同步生成的 `catalog-compact.md`、`color-recipes.md`、`catalog-index.json`、`llms.txt`、`llms-full.txt` 和每个组件的 Markdown；可直接粘贴的 Agent 规则见文档站 `/docs/ai-agent`。仓库根目录的 [`AGENTS.md`](./AGENTS.md) 是给开发本仓库的 Agent 看的。
 - **文档站**：Astro 预渲染，部署在 Cloudflare Workers；卡片、区块、页面都有不带文档站外框的预览地址（`/view/{cards,blocks,pages}/:slug`）。
 
@@ -77,7 +77,7 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 - `/` — 首页
 - `/docs`、`/docs/installation`、`/docs/foundations/colors`、`/docs/ai-agent` — 文档
 - `/docs/components`、`/docs/components/:slug` — 144 个组件
-- `/cards` — 177 张卡片（单独预览 `/view/cards/:slug`）
+- `/cards` — 210 张卡片（单独预览 `/view/cards/:slug`）
 - `/blocks` — 50 个区块（单独预览 `/view/blocks/:slug`）
 - `/pages` — 19 个页面（单独预览 `/view/pages/:slug`）
 - `/icons` — 四个图标库的图标查询

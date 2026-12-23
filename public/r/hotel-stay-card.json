@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hotel-stay-card",
+  "type": "registry:component",
+  "title": "W60 Hotel Stay (HotelStayCard)",
+  "description": "Hotel Stay (W60 · size W) — Hotel and address · check-in and check-out · room type · directions and call",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "travel",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/hotel-stay-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/hotel-stay-card.tsx",
+      "content": "import { NavigationArrow, Phone } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { alpha, glass, TILE_THEMES } from '@/lib/tokens'\n\nexport interface HotelStayCardProps extends CardTileProps {\n  hotel: string\n  address: string\n  /** Room type */\n  room: string\n  checkIn: HotelStayTime\n  checkOut: HotelStayTime\n  nights: number\n  onNavigate?: () => void\n  onCall?: () => void\n}\n\nexport interface HotelStayTime {\n  /** Date such as `6 月 12 日 周五` */\n  date: string\n  /** Earliest check-in or latest check-out */\n  time: string\n}\n\nexport function HotelStayCard({\n  hotel,\n  address,\n  room,\n  checkIn,\n  checkOut,\n  nights,\n  onNavigate,\n  onCall,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: HotelStayCardProps) {\n  const theme = TILE_THEMES[tone]\n  const panel = theme.dark ? alpha(theme.ink, 10) : theme.id === 'white' ? 'var(--glaze-n25)' : glass(0.6)\n  const button = theme.dark ? 'dark-surface' : 'secondary'\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"hotel-stay-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-lg font-semibold\">{hotel}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">{address}</span>\n        </div>\n        <div className=\"flex shrink-0 gap-2\">\n          <Button size=\"icon\" variant={button} aria-label=\"导航\" onClick={onNavigate}>\n            <NavigationArrow size={16} weight=\"fill\" />\n          </Button>\n          <Button size=\"icon\" variant={button} aria-label=\"打电话\" onClick={onCall}>\n            <Phone size={16} weight=\"fill\" />\n          </Button>\n        </div>\n      </div>\n\n      <div className=\"flex items-center gap-4 rounded-inner px-4 py-3\" style={{ backgroundColor: panel }}>\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <span className=\"truncate text-sm font-semibold\">{checkIn.date}</span>\n          <span className=\"text-xs text-(--tile-soft)\">{checkIn.time} 后入住</span>\n        </div>\n        <span className=\"flex shrink-0 items-center gap-2 text-xs text-(--tile-soft)\">\n          <span className=\"h-px w-4 bg-(--tile-track)\" />\n          {nights} 晚\n          <span className=\"h-px w-4 bg-(--tile-track)\" />\n        </span>\n        <div className=\"flex min-w-0 flex-1 flex-col items-end\">\n          <span className=\"truncate text-sm font-semibold\">{checkOut.date}</span>\n          <span className=\"text-xs text-(--tile-soft)\">{checkOut.time} 前退房</span>\n        </div>\n      </div>\n\n      <span className=\"truncate text-sm text-(--tile-soft)\">{room}</span>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reading-progress-card",
+  "type": "registry:component",
+  "title": "S44 Reading Progress (ReadingProgressCard)",
+  "description": "Reading Progress (S44 · size S) — Cover · title and author · page progress · time left",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/progress",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "learning",
+    "size-s"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/reading-progress-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/reading-progress-card.tsx",
+      "content": "import { cn } from 'cn'\nimport { Progress } from '@/components/ui/progress'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface ReadingProgressCardProps extends CardTileProps {\n  /** Book title */\n  title: string\n  author: string\n  /** Current page */\n  page: number\n  /** Number of pages */\n  totalPages: number\n  /** Time left at the current speed */\n  timeLeft?: string\n  /** Cover image; a plain cover in `hue` is drawn without it */\n  cover?: string\n  /** Color of the plain cover */\n  hue?: Hue\n}\n\nexport function ReadingProgressCard({\n  title,\n  author,\n  page,\n  totalPages,\n  timeLeft,\n  cover,\n  hue = 'accent',\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: ReadingProgressCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"reading-progress-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-start gap-3.5\">\n        {cover ? (\n          <img src={cover} alt=\"\" className=\"h-20 w-14 shrink-0 rounded-thumb object-cover\" />\n        ) : (\n          <span\n            aria-hidden\n            className=\"flex h-20 w-14 shrink-0 items-end rounded-thumb border-l-4 px-1 py-1.5 text-2xs leading-tight font-medium\"\n            style={{\n              backgroundColor: HUE_PALETTES[hue][300],\n              borderColor: HUE_PALETTES[hue][500],\n              color: HUE_PALETTES[hue][900],\n            }}\n          >\n            <span className=\"line-clamp-4 min-w-0 wrap-anywhere\">{title}</span>\n          </span>\n        )}\n        <div className=\"flex min-w-0 flex-col gap-0.5\">\n          <span className=\"line-clamp-2 text-base font-semibold\">{title}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">{author}</span>\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-2\">\n        <Progress value={page} max={totalPages} size=\"sm\" aria-label={title} />\n        <div className=\"flex justify-between gap-2 text-xs text-(--tile-soft)\">\n          <span className=\"whitespace-nowrap\">\n            {page} / {totalPages} 页\n          </span>\n          {timeLeft && <span className=\"truncate\">{timeLeft}</span>}\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

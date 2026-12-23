@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "coupon-card",
+  "type": "registry:component",
+  "title": "W63 Coupon (CouponCard)",
+  "description": "Coupon (W63 · size W) — Amount and condition · scope · expiry date · claim button",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "commerce",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/coupon-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/coupon-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface CouponCardProps extends CardTileProps {\n  /** Amount or discount, such as `¥50` or `8 折` */\n  amount: string\n  /** Condition under the amount */\n  condition: string\n  /** Coupon name */\n  title: string\n  /** What it can be used for */\n  scope: string\n  /** Last day of use */\n  expires: string\n  /** Whether it is already claimed */\n  claimed?: boolean\n  onClaim?: () => void\n}\n\nexport function CouponCard({\n  amount,\n  condition,\n  title,\n  scope,\n  expires,\n  claimed: claimedProp,\n  onClaim,\n  size = 'w',\n  tone = 'coral',\n  className,\n  ...props\n}: CouponCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [claimedState, setClaimed] = React.useState(false)\n  const claimed = claimedProp ?? claimedState\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"coupon-card\"\n      className={cn('flex-row items-stretch justify-start gap-0 p-0', className)}\n      {...props}\n    >\n      <div className=\"flex w-2/5 flex-col items-center justify-center gap-1 px-4 py-6 text-center\">\n        <span className=\"text-4xl font-bold tracking-tight whitespace-nowrap\">{amount}</span>\n        <span className=\"text-sm text-(--tile-soft)\">{condition}</span>\n      </div>\n\n      <div aria-hidden className=\"flex w-0 flex-col items-center\">\n        <span className=\"-mt-2 size-4 shrink-0 rounded-full bg-glaze-canvas\" />\n        <span className=\"my-1.5 flex-1 border-l-2 border-dashed border-(--tile-track)\" />\n        <span className=\"-mb-2 size-4 shrink-0 rounded-full bg-glaze-canvas\" />\n      </div>\n\n      <div className=\"flex min-w-0 flex-1 flex-col justify-between gap-4 p-6\">\n        <div className=\"flex min-w-0 flex-col gap-0.5\">\n          <span className=\"truncate text-lg font-semibold\">{title}</span>\n          <span className=\"line-clamp-2 text-sm text-(--tile-soft)\">{scope}</span>\n        </div>\n        <div className=\"flex items-center justify-between gap-3\">\n          <span className=\"truncate text-xs text-(--tile-soft)\">{expires}</span>\n          <Button\n            size=\"sm\"\n            variant={theme.dark ? 'dark-surface' : 'primary'}\n            disabled={claimed}\n            onClick={() => {\n              setClaimed(true)\n              onClaim?.()\n            }}\n          >\n            {claimed ? '已领取' : '领取'}\n          </Button>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

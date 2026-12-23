@@ -1,0 +1,11 @@
+{
+  "'偏高'": "'High'",
+  "'偏低'": "'Low'",
+  "'正常高值'": "'Elevated'",
+  "'正常'": "'Normal'",
+  ">血压<": ">Blood pressure<",
+  "收缩压": "Systolic",
+  "舒张压": "Diastolic",
+  "心率 ${pulse}": "${pulse} bpm",
+  "w-10 shrink-0": "w-14 shrink-0"
+}

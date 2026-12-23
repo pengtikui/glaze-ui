@@ -1,0 +1,10 @@
+{
+  "title = '库存'": "title = 'Stock'",
+  "${low} 件低于安全库存": "${low} below safety stock",
+  "库存充足": "All stocked",
+  "> 件<": "> units<",
+  "安全库存 ${item.safety}": "Safety stock ${item.safety}",
+  "'已补货'": "'Ordered'",
+  "'补货'": "'Reorder'",
+  "可卖 ${days} 天": "${days} days left"
+}

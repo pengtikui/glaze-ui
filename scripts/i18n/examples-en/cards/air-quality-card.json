@@ -1,0 +1,9 @@
+{
+  "'优'": "'Good'",
+  "'良'": "'Moderate'",
+  "轻度污染": "Unhealthy for some",
+  "中度污染": "Unhealthy",
+  "重度污染": "Very unhealthy",
+  "严重污染": "Hazardous",
+  "，${level": ", ${level"
+}

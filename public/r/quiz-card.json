@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quiz-card",
+  "type": "registry:component",
+  "title": "T26 Quiz (QuizCard)",
+  "description": "Quiz (T26 · size T) — Question progress · options with right or wrong · score",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "learning",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/quiz-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/quiz-card.tsx",
+      "content": "import * as React from 'react'\nimport { CheckCircle, XCircle } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { alpha, glass, HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'\n\nexport interface QuizCardProps extends CardTileProps {\n  /** Questions in order */\n  questions: QuizQuestion[]\n  /** Called with the number of right answers after the last question */\n  onFinish?: (score: number) => void\n}\n\nexport interface QuizQuestion {\n  question: string\n  options: string[]\n  /** Index of the right option */\n  answer: number\n}\n\nexport function QuizCard({ questions, onFinish, size = 't', tone = 'white', className, ...props }: QuizCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [index, setIndex] = React.useState(0)\n  const [picked, setPicked] = React.useState<number | null>(null)\n  const [score, setScore] = React.useState(0)\n  const [finished, setFinished] = React.useState(false)\n  const { question, options, answer } = questions[index]!\n  const last = index === questions.length - 1\n  const idle = theme.dark ? alpha(theme.ink, 10) : theme.id === 'white' ? 'var(--glaze-n25)' : glass(0.6)\n\n  const pick = (i: number) => {\n    setPicked(i)\n    if (i === answer) setScore((s) => s + 1)\n  }\n\n  const next = () => {\n    setPicked(null)\n    if (last) {\n      setFinished(true)\n      onFinish?.(score)\n    } else {\n      setIndex((i) => i + 1)\n    }\n  }\n\n  const restart = () => {\n    setIndex(0)\n    setScore(0)\n    setFinished(false)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"quiz-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex gap-1\" role=\"img\" aria-label={`第 ${index + 1} / ${questions.length} 题`}>\n        {questions.map((_, i) => (\n          <span\n            key={i}\n            className={cn('h-1.5 flex-1 rounded-full', i < index || finished ? 'bg-(--tile-accent)' : 'bg-(--tile-track)')}\n          />\n        ))}\n      </div>\n\n      {finished ? (\n        <div className=\"flex flex-1 flex-col items-center justify-center gap-1 text-center\">\n          <span className=\"text-5xl font-bold tracking-tight\">\n            {score}/{questions.length}\n          </span>\n          <span className=\"text-sm text-(--tile-soft)\">答对</span>\n        </div>\n      ) : (\n        <>\n          <span className=\"text-base font-semibold\">{question}</span>\n          <div className=\"flex flex-1 flex-col gap-2\">\n            {options.map((option, i) => {\n              const right = picked !== null && i === answer\n              const wrong = picked === i && i !== answer\n              const palette = right ? HUE_PALETTES.mint : wrong ? HUE_PALETTES.coral : undefined\n              return (\n                <button\n                  key={option}\n                  type=\"button\"\n                  disabled={picked !== null}\n                  onClick={() => pick(i)}\n                  className=\"flex min-h-11 cursor-pointer items-center gap-3 rounded-inner px-4 py-2 text-left text-sm font-medium outline-none hover:brightness-[0.97] focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-default disabled:hover:brightness-100\"\n                  style={{ backgroundColor: palette?.[100] ?? idle, color: palette?.[900] }}\n                >\n                  <span className=\"flex-1\">{option}</span>\n                  {right && <CheckCircle size={18} weight=\"fill\" aria-label=\"正确答案\" />}\n                  {wrong && <XCircle size={18} weight=\"fill\" aria-label=\"答错了\" />}\n                </button>\n              )\n            })}\n          </div>\n        </>\n      )}\n\n      <Button\n        size=\"md\"\n        variant={theme.dark ? 'dark-surface' : 'primary'}\n        disabled={!finished && picked === null}\n        onClick={finished ? restart : next}\n      >\n        {finished ? '再来一次' : last ? '看成绩' : '下一题'}\n      </Button>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

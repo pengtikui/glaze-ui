@@ -1380,6 +1380,138 @@ export const CARDS_EN = {
     enName: 'Membership Barcode',
     slots: 'Brand and level · points · barcode',
   },
+  AirQualityCard: {
+    enName: 'Air Quality',
+    slots: 'Location · AQI and level · six-level scale · pollutant readings',
+  },
+  MedicationCard: {
+    enName: 'Medication Reminder',
+    slots: 'Medicine and dosage · doses of the day · take button',
+  },
+  BloodPressureCard: {
+    enName: 'Blood Pressure',
+    slots: 'Systolic and diastolic · normal range scale · pulse and time',
+  },
+  ReadingProgressCard: {
+    enName: 'Reading Progress',
+    slots: 'Cover · title and author · page progress · time left',
+  },
+  FlashcardCard: {
+    enName: 'Flashcard',
+    slots: 'Word and pronunciation · reveal meaning · known or not',
+  },
+  ParkingCard: {
+    enName: 'Parking',
+    slots: 'Space and car park · time parked · fee · pay button',
+  },
+  LeaveBalanceCard: {
+    enName: 'Leave Balance',
+    slots: 'Kinds of leave · days left and granted · progress bars',
+  },
+  SleepStagesCard: {
+    enName: 'Sleep Stages',
+    slots: 'Time asleep · awake, REM, light, and deep stages over the night',
+  },
+  CourseProgressCard: {
+    enName: 'Course Progress',
+    slots: 'Course and current chapter · progress per chapter · continue button',
+  },
+  HotelStayCard: {
+    enName: 'Hotel Stay',
+    slots: 'Hotel and address · check-in and check-out · room type · directions and call',
+  },
+  RideTripCard: {
+    enName: 'Ride Trip',
+    slots: 'Status and arrival · car position · driver and plate · contact buttons',
+  },
+  EvChargingCard: {
+    enName: 'EV Charging',
+    slots: 'Battery level and time left · target level · power, energy, and cost · stop button',
+  },
+  CouponCard: {
+    enName: 'Coupon',
+    slots: 'Amount and condition · scope · expiry date · claim button',
+  },
+  SupportTicketCard: {
+    enName: 'Support Ticket',
+    slots: 'Number and subject · priority · response deadline · customer · accept button',
+  },
+  MeetingRoomCard: {
+    enName: 'Meeting Room',
+    slots: 'Room and capacity · current status · bookings of the day · book button',
+  },
+  FeatureFlagCard: {
+    enName: 'Feature Flag',
+    slots: 'Key and environment · on or off · rollout percentage · segments always on',
+  },
+  LoanRepaymentCard: {
+    enName: 'Loan Repayment',
+    slots: 'Principal left · installments paid · next payment · repay early',
+  },
+  LiveStreamCard: {
+    enName: 'Live Stream',
+    slots: 'Time on air · current viewers · viewer trend · likes and sales',
+  },
+  NutritionCard: {
+    enName: 'Nutrition',
+    slots: 'Calories left · protein, carbs, and fat · meals of the day',
+  },
+  QuizCard: {
+    enName: 'Quiz',
+    slots: 'Question progress · options with right or wrong · score',
+  },
+  TransitBoardCard: {
+    enName: 'Transit Board',
+    slots: 'Stop · lines and directions · minutes to arrival · next departure',
+  },
+  ProductCard: {
+    enName: 'Product',
+    slots: 'Picture · color options · price and rating · favorite · add to cart',
+  },
+  CartSummaryCard: {
+    enName: 'Cart Summary',
+    slots: 'Products and quantities · shipping · total · checkout button',
+  },
+  ReviewSummaryCard: {
+    enName: 'Review Summary',
+    slots: 'Average score · distribution of five ratings · frequent keywords',
+  },
+  SplitBillCard: {
+    enName: 'Split Bill',
+    slots: 'Total and received · amount per person · payment status · remind button',
+  },
+  CandidateCard: {
+    enName: 'Candidate',
+    slots: 'Name and position · hiring stage · key facts · skills · advance or reject',
+  },
+  AiMemoryCard: {
+    enName: 'AI Memory',
+    slots: 'Remembered facts with dates · main switch · delete each one',
+  },
+  RunSplitsCard: {
+    enName: 'Run Splits',
+    slots: 'Distance, time, pace, and heart rate · pace bar per kilometer',
+  },
+  TripItineraryCard: {
+    enName: 'Trip Itinerary',
+    slots: 'Trip and dates · one tab per day · times, places, and transport',
+  },
+  StockLevelCard: {
+    enName: 'Stock Levels',
+    slots: 'Products and stock · safety stock marker · days of cover · reorder button',
+  },
+  SeatMapCard: {
+    enName: 'Seat Map',
+    slots: 'Show and time · seat map · selected seats · confirm with price',
+  },
+  ErrorGroupCard: {
+    enName: 'Error Groups',
+    slots: 'Error and source · trend of events · affected users · mark as resolved',
+  },
+  ShiftRosterCard: {
+    enName: 'Shift Roster',
+    slots: 'Staff · shifts of the week · color and hours per shift',
+  },
   SwipeTransferCard: {
     enName: 'Transfer Confirmation',
     slots: 'Recipient and account · amount · slide to confirm',

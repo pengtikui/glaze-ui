@@ -1,4 +1,4 @@
-# Glaze Compact Catalog (19 Pages · 50 Blocks · 177 Cards · 144 UI)
+# Glaze Compact Catalog (19 Pages · 50 Blocks · 210 Cards · 144 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
@@ -95,7 +95,7 @@
 - `social-feed-composer-block` (`SocialFeedComposerBlock`): Post composer with topic tags and visibility selector synced to a live community feed.
 - `social-landing-showcase-block` (`SocialLandingShowcaseBlock`): Bento hero header, four feature tiles, customer review wall, and bottom CTA banner.
 
-## 3. Cards (177)
+## 3. Cards (210)
 
 ### Cards — Metrics & KPI
 - `metric-card` (S2 S, `MetricCard`): KPI Metric — Label · primary figure · unit · icon
@@ -143,17 +143,21 @@
 - `members-card` (S12 S, `MembersCard`): Team Members — Headcount · avatar group · activity note
 - `tag-cloud-card` (S25 S, `TagCloudCard`): Tag Cloud — Title · multi-hue HueTag cluster
 - `poll-card` (S39 S, `PollCard`): Quick Poll — Question · votable option bars · live percentages and vote counts
+- `leave-balance-card` (S47 S, `LeaveBalanceCard`): Leave Balance — Kinds of leave · days left and granted · progress bars
 - `steps-card` (W4 W, `StepsCard`): Step Flow — Numbered progress steps · active step indicator
 - `milestone-banner-card` (W21 W, `MilestoneBannerCard`): Milestone — Version tag · progress bar · owner avatars
 - `notification-digest-card` (W23 W, `NotificationDigestCard`): Notification Digest — Unread count · category tags · latest preview
 - `date-range-card` (W27 W, `DateRangeCard`): Date Range — Cross-month range selection and quick preset switcher
 - `approval-request-card` (W54 W, `ApprovalRequestCard`): Approval Request — Requester avatar · summary · amount/scope · approve/reject actions
+- `support-ticket-card` (W64 W, `SupportTicketCard`): Support Ticket — Number and subject · priority · response deadline · customer · accept button
+- `meeting-room-card` (W65 W, `MeetingRoomCard`): Meeting Room — Room and capacity · current status · bookings of the day · book button
 - `event-timeline-card` (T2 T, `EventTimelineCard`): Event Timeline — Timestamps · status dots · event descriptions
 - `checklist-card` (T4 T, `ChecklistCard`): Checklist — Checkboxes · completion count · category tags
 - `leaderboard-card` (T5 T, `LeaderboardCard`): Leaderboard — Rank badges · avatars · scores
 - `file-list-card` (T6 T, `FileListCard`): Recent Files — File type icons · file sizes and timestamps
 - `schedule-agenda-card` (T7 T, `ScheduleAgendaCard`): Daily Agenda — Color markers · time slots · meeting locations
 - `contact-list-card` (T9 T, `ContactListCard`): Contacts — Avatars · roles · online status dots
+- `candidate-card` (T32 T, `CandidateCard`): Candidate — Name and position · hiring stage · key facts · skills · advance or reject
 - `item-list-card` (L3 L, `ItemListCard`): Item List — Icons · titles · status pill rows
 - `calendar-card` (L4 L, `CalendarCard`): Calendar — Month switcher · event dots · date selection
 - `kanban-mini-card` (L6 L, `KanbanMiniCard`): Mini Kanban — Column counters · stacked task cards
@@ -163,6 +167,7 @@
 - `data-table-card` (F1 F, `DataTableCard`): Data Table — Full-width table with sorting, search, filters, and column visibility
 - `phase-timeline-card` (F3 F, `PhaseTimelineCard`): Phase Timeline — Horizontal milestone nodes with connecting track
 - `gantt-schedule-card` (F7 F, `GanttScheduleCard`): Gantt Schedule — Multi-lane timeline bars · assignees
+- `shift-roster-card` (F22 F, `ShiftRosterCard`): Shift Roster — Staff · shifts of the week · color and hours per shift
 
 ### Cards — Controls & Forms
 - `quick-entry-card` (S8 S, `QuickEntryCard`): Quick Entry — Icon or platform badge · title · count badge · arrow
@@ -190,6 +195,7 @@
 - `ai-clarify-card` (W48 W, `AiClarifyCard`): AI Clarify — Shortcut-enabled option picker · custom follow-up input
 - `ai-plan-queue-card` (T14 T, `AiPlanQueueCard`): AI Plan & Queue — Stage progress bar · execution steps · pending task queue
 - `ai-sources-card` (T15 T, `AiSourcesCard`): Reference Sources — Matched documents · relevance scores · snippet links
+- `ai-memory-card` (T33 T, `AiMemoryCard`): AI Memory — Remembered facts with dates · main switch · delete each one
 - `ai-assistant-card` (L16 L, `AiAssistantCard`): AI Assistant — Collapsible streaming reasoning · message stream · live composer
 - `ai-trace-inspector-card` (L17 L, `AiTraceInspectorCard`): AI Trace Inspector — Chain-of-thought steps · retrieval chips · tool inputs and outputs
 - `ai-trace-waterfall-card` (L28 L, `AiTraceWaterfallCard`): AI Trace Waterfall — Multi-stage span latency waterfall · click to inspect details
@@ -210,12 +216,14 @@
 - `webhook-retry-card` (W43 W, `WebhookRetryCard`): Webhook Retry — Endpoint URL · backoff retry timeline · error code and retry button
 - `api-key-card` (W52 W, `ApiKeyCard`): API Key — Masked key reveal · one-click copy · scopes · rotate button
 - `on-call-card` (W53 W, `OnCallCard`): On-Call Rotation — Primary/backup responder avatars · handoff countdown · page button
+- `feature-flag-card` (W66 W, `FeatureFlagCard`): Feature Flag — Key and environment · on or off · rollout percentage · segments always on
 - `disk-partitions-card` (T8 T, `DiskPartitionsCard`): Disk Partitions — Per-volume Meters · mount paths
 - `server-rack-card` (L8 L, `ServerRackCard`): Server Rack — Dark rack bay · status LEDs · load bars
 - `incident-log-card` (L12 L, `IncidentLogCard`): Incident Log — Incident IDs · affected services · status badges
 - `service-mesh-card` (L18 L, `ServiceMeshCard`): Service Mesh — Core KPI strip · compact interactive topology preview
 - `json-inspector-card` (L29 L, `JsonInspectorCard`): JSON Inspector — Collapsible structured JSON tree · one-click payload copy
 - `live-log-card` (L30 L, `LiveLogCard`): Live Log Stream — Dark monospace log stream · level filter · pause and clear controls
+- `error-group-card` (L40 L, `ErrorGroupCard`): Error Groups — Error and source · trend of events · affected users · mark as resolved
 - `hierarchy-card` (F2 F, `HierarchyCard`): Hierarchy Tree — Root node · branching child node tree
 - `service-status-matrix-card` (F6 F, `ServiceStatusMatrixCard`): Service Status Matrix — Per-service uptime strips and status pills
 - `release-changelog-card` (F8 F, `ReleaseChangelogCard`): Release Changelog — 3-column release cards · highlight lists
@@ -232,9 +240,11 @@
 - `currency-converter-card` (W38 W, `CurrencyConverterCard`): Currency Converter — Amount input · source/target currency selects · swap button · converted output
 - `bank-card-card` (W39 W, `BankCardCard`): Bank Card — Bank and network · chip · masked number with reveal toggle · available balance
 - `swipe-transfer-card` (W57 W, `SwipeTransferCard`): Transfer Confirmation — Recipient and account · amount · slide to confirm
+- `loan-repayment-card` (W67 W, `LoanRepaymentCard`): Loan Repayment — Principal left · installments paid · next payment · repay early
 - `market-movers-card` (T19 T, `MarketMoversCard`): Market Movers — List switcher · ranked rows with ticker, price, and percent change
 - `order-book-card` (T20 T, `OrderBookCard`): Order Book — 5 ask depth levels · last price and spread · 5 bid depth levels
 - `transaction-list-card` (T21 T, `TransactionListCard`): Transactions — Type icon · title/memo · signed amount · timestamp
+- `split-bill-card` (T31 T, `SplitBillCard`): Split Bill — Total and received · amount per person · payment status · remind button
 - `candlestick-chart-card` (L21 L, `CandlestickChartCard`): Candlestick Chart — Timeframe switcher · OHLC candles + MA5 + volume bars · hover crosshair
 - `asset-allocation-card` (L22 L, `AssetAllocationCard`): Asset Allocation — Donut chart with center total · legend rows with weight, value, and delta
 - `watchlist-card` (L23 L, `WatchlistCard`): Watchlist — Group switcher · sparklines · last price · percent change · star toggle
@@ -257,6 +267,7 @@
 - `social-video-drop-card` (W33 W, `SocialVideoDropCard`): Latest Video — Pastel thumbnail · subscribe and watch-later controls · view metrics
 - `social-github-contrib-card` (W34 W, `SocialGithubContribCard`): GitHub Contributions — 7×18 contribution heatmap · streak · language bar and follow button
 - `social-app-download-card` (W35 W, `SocialAppDownloadCard`): App Download — App icon · star rating · interactive install/download button
+- `live-stream-card` (W68 W, `LiveStreamCard`): Live Stream — Time on air · current viewers · viewer trend · likes and sales
 - `social-links-stack-card` (T16 T, `SocialLinksStackCard`): Link Stack — Avatar header · stacked pill links · social icon footer
 - `social-presence-list-card` (T17 T, `SocialPresenceListCard`): Multi-Platform Presence — Overall availability status · live platform activity and follower rows
 - `social-milestone-feed-card` (T18 T, `SocialMilestoneFeedCard`): Follower Milestones — Cross-platform achievement timeline · platform icons and stat pills
@@ -272,10 +283,8 @@
 - `temperature-card` (S16 S, `TemperatureCard`): Thermostat — Room · interactive +/- temperature controls
 - `streak-card` (S17 S, `StreakCard`): Daily Streak — Day count · 7-day completion dots
 - `mini-calendar-day-card` (S20 S, `MiniCalendarDayCard`): Today Date — Month pill · oversized day number · event count
-- `health-pulse-card` (S21 S, `HealthPulseCard`): Heart Rate — Large BPM value · ECG sparkline
-- `water-intake-card` (S22 S, `WaterIntakeCard`): Water Intake — Cup count · interactive +1 increment
+- `air-quality-card` (S41 S, `AirQualityCard`): Air Quality — Location · AQI and level · six-level scale · pollutant readings
 - `media-player-card` (W10 W, `MediaPlayerCard`): Media Player — Cover art · play/pause/skip · scrubber bar · compact S mode
-- `flight-route-card` (W14 W, `FlightRouteCard`): Flight Route — Airport codes · dashed flight path · gate info
 - `weather-forecast-card` (W15 W, `WeatherForecastCard`): 5-Day Forecast — 5-day high/low temperatures and precipitation chance
 - `pomodoro-card` (W18 W, `PomodoroCard`): Pomodoro Timer — Live countdown timer · start/reset controls
 - `quick-note-card` (W19 W, `QuickNoteCard`): Quick Note — Editable note area · character count
@@ -285,13 +294,43 @@
 - `event-ticket-card` (T23 T, `EventTicketCard`): Event Ticket — Event and venue · date and seat · entry QR code
 - `floor-plan-sensor-card` (L9 L, `FloorPlanSensorCard`): Room Sensors — 4-room temperature, humidity, and lighting status
 
+### Cards — Health & Fitness
+- `health-pulse-card` (S21 S, `HealthPulseCard`): Heart Rate — Large BPM value · ECG sparkline
+- `water-intake-card` (S22 S, `WaterIntakeCard`): Water Intake — Cup count · interactive +1 increment
+- `medication-card` (S42 S, `MedicationCard`): Medication Reminder — Medicine and dosage · doses of the day · take button
+- `blood-pressure-card` (S43 S, `BloodPressureCard`): Blood Pressure — Systolic and diastolic · normal range scale · pulse and time
+- `sleep-stages-card` (W58 W, `SleepStagesCard`): Sleep Stages — Time asleep · awake, REM, light, and deep stages over the night
+- `nutrition-card` (T25 T, `NutritionCard`): Nutrition — Calories left · protein, carbs, and fat · meals of the day
+- `run-splits-card` (L36 L, `RunSplitsCard`): Run Splits — Distance, time, pace, and heart rate · pace bar per kilometer
+
+### Cards — Learning
+- `reading-progress-card` (S44 S, `ReadingProgressCard`): Reading Progress — Cover · title and author · page progress · time left
+- `flashcard-card` (S45 S, `FlashcardCard`): Flashcard — Word and pronunciation · reveal meaning · known or not
+- `course-progress-card` (W59 W, `CourseProgressCard`): Course Progress — Course and current chapter · progress per chapter · continue button
+- `quiz-card` (T26 T, `QuizCard`): Quiz — Question progress · options with right or wrong · score
+
+### Cards — Travel & Transport
+- `parking-card` (S46 S, `ParkingCard`): Parking — Space and car park · time parked · fee · pay button
+- `flight-route-card` (W14 W, `FlightRouteCard`): Flight Route — Airport codes · dashed flight path · gate info
+- `hotel-stay-card` (W60 W, `HotelStayCard`): Hotel Stay — Hotel and address · check-in and check-out · room type · directions and call
+- `ride-trip-card` (W61 W, `RideTripCard`): Ride Trip — Status and arrival · car position · driver and plate · contact buttons
+- `ev-charging-card` (W62 W, `EvChargingCard`): EV Charging — Battery level and time left · target level · power, energy, and cost · stop button
+- `transit-board-card` (T27 T, `TransitBoardCard`): Transit Board — Stop · lines and directions · minutes to arrival · next departure
+- `trip-itinerary-card` (L37 L, `TripItineraryCard`): Trip Itinerary — Trip and dates · one tab per day · times, places, and transport
+- `seat-map-card` (L39 L, `SeatMapCard`): Seat Map — Show and time · seat map · selected seats · confirm with price
+
 ### Cards — Commerce & Billing
 - `budget-meter-card` (W17 W, `BudgetMeterCard`): Budget Meter — Threshold-aware semantic Meter · category tags
 - `forecast-alert-card` (W42 W, `ForecastAlertCard`): Quota Forecast Alert — Usage summary · alert pill · dashed forecast curve and quota threshold line
 - `subscription-plan-card` (W49 W, `SubscriptionPlanCard`): Current Plan — Plan tier · renewal date · seat usage bar · upgrade action
 - `order-tracking-card` (W50 W, `OrderTrackingCard`): Order Tracking — Order ID · carrier · horizontal milestone track · ETA
 - `member-code-card` (W56 W, `MemberCodeCard`): Membership Barcode — Brand and level · points · barcode
+- `coupon-card` (W63 W, `CouponCard`): Coupon — Amount and condition · scope · expiry date · claim button
 - `invoice-history-card` (T22 T, `InvoiceHistoryCard`): Invoice History — Billing period · amount · payment status pill · invoice download
+- `product-card` (T28 T, `ProductCard`): Product — Picture · color options · price and rating · favorite · add to cart
+- `cart-summary-card` (T29 T, `CartSummaryCard`): Cart Summary — Products and quantities · shipping · total · checkout button
+- `review-summary-card` (T30 T, `ReviewSummaryCard`): Review Summary — Average score · distribution of five ratings · frequent keywords
+- `stock-level-card` (L38 L, `StockLevelCard`): Stock Levels — Products and stock · safety stock marker · days of cover · reorder button
 - `pricing-plans-card` (F5 F, `PricingPlansCard`): Pricing Plans — 3-column plan comparison · highlighted recommended tier
 
 ## 4. UI Components (144)

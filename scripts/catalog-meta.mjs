@@ -2941,12 +2941,15 @@ export const CARD_DOMAIN_CATEGORIES = [
   { id: 'finance', title: '金融', en: 'Finance & Markets' },
   { id: 'social', title: '社交与主页', en: 'Social & Creator' },
   { id: 'life', title: '生活与家居', en: 'Life & Smart Home' },
+  { id: 'health', title: '健康与运动', en: 'Health & Fitness' },
+  { id: 'learning', title: '学习', en: 'Learning' },
+  { id: 'travel', title: '出行', en: 'Travel & Transport' },
   { id: 'commerce', title: '商业与账单', en: 'Commerce & Billing' },
 ]
 
 export const CARDS_CATALOG_RAW = [
   // Format: [code, componentName, cnName, slots, domain]
-  // S (1×1) — 40 cards
+  // S (1×1) — 47 cards
   ['S1', 'StatusCard', '状态', '标签 · 状态大字 · 状态点', 'ops'],
   ['S2', 'MetricCard', '指标', '标签 · 主数字 · 单位 · 图标', 'metrics'],
   ['S3', 'ProgressCard', '进度与配额', '标签 · 百分比或用量/总量 · 线性进度条 · 说明', 'metrics'],
@@ -2967,8 +2970,8 @@ export const CARDS_CATALOG_RAW = [
   ['S18', 'RatingCard', '评分', '大数字评分 · 五星 · 评价数', 'metrics'],
   ['S19', 'SliderControlCard', '滑块', '实时数值 · 嵌入式 Slider', 'controls'],
   ['S20', 'MiniCalendarDayCard', '今日日期', '月份胶囊 · 超大日期 · 日程数', 'life'],
-  ['S21', 'HealthPulseCard', '心率', 'BPM 大数字 · 心电折线', 'life'],
-  ['S22', 'WaterIntakeCard', '饮水记录', '杯数统计 · 点击 +1 交互', 'life'],
+  ['S21', 'HealthPulseCard', '心率', 'BPM 大数字 · 心电折线', 'health'],
+  ['S22', 'WaterIntakeCard', '饮水记录', '杯数统计 · 点击 +1 交互', 'health'],
   ['S23', 'SignalStrengthCard', '信号强度', 'SSID · 4 格信号柱 · 延迟', 'ops'],
   ['S24', 'DiskTempCard', '硬件温度', '温度 · 竖条温度计 · 设备', 'ops'],
   ['S25', 'TagCloudCard', '标签云', '标题 · 多色 HueTag 集合', 'workspace'],
@@ -2987,8 +2990,15 @@ export const CARDS_CATALOG_RAW = [
   ['S38', 'SavingsGoalCard', '储蓄目标', '已存金额 · 目标占比 · 进度条 · 每月定投计划', 'finance'],
   ['S39', 'PollCard', '快速投票', '问题 · 可投票选项条 · 实时占比与票数', 'workspace'],
   ['S40', 'BrandColorCard', '品牌色', '色块 · 对比度 · 取色器', 'controls'],
+  ['S41', 'AirQualityCard', '空气质量', '地点 · AQI 与等级 · 六级色带 · 污染物读数', 'life'],
+  ['S42', 'MedicationCard', '服药提醒', '药名与剂量 · 当天各次时间 · 服用按钮', 'health'],
+  ['S43', 'BloodPressureCard', '血压', '收缩压与舒张压 · 正常范围刻度 · 心率与测量时间', 'health'],
+  ['S44', 'ReadingProgressCard', '在读书籍', '封面 · 书名与作者 · 页数进度 · 剩余时间', 'learning'],
+  ['S45', 'FlashcardCard', '单词卡', '单词与音标 · 翻看释义 · 认识或不认识', 'learning'],
+  ['S46', 'ParkingCard', '停车缴费', '车位号与停车场 · 已停时长 · 费用 · 缴费按钮', 'travel'],
+  ['S47', 'LeaveBalanceCard', '假期余额', '各类假期 · 剩余与总天数 · 进度条', 'workspace'],
 
-  // W (2×1) — 57 cards
+  // W (2×1) — 68 cards
   ['W1', 'AreaTrendCard', '面积趋势', '单序列或堆叠多序列面积图 · 现值 · 图例', 'charts'],
   ['W2', 'LineTrendCard', '折线对比与目标线', '双线对比或目标参考线 · 状态胶囊', 'charts'],
   ['W3', 'AppLauncherCard', '应用入口', '8 宫格彩色应用入口', 'controls'],
@@ -3002,7 +3012,7 @@ export const CARDS_CATALOG_RAW = [
   ['W11', 'UptimeStripCard', '30 天可用性', '30 根可用性绿条 · Tooltip', 'ops'],
   ['W12', 'ProfileCard', '个人名片', '头像认证 · 简介/职位 · 关注分享或 3 栏数据指标', 'social'],
   ['W13', 'CommandLauncherCard', '命令搜索', '卡片内模糊命令筛选与触发', 'controls'],
-  ['W14', 'FlightRouteCard', '航班行程', '三字码 · 虚线航迹 · 登机口', 'life'],
+  ['W14', 'FlightRouteCard', '航班行程', '三字码 · 虚线航迹 · 登机口', 'travel'],
   ['W15', 'WeatherForecastCard', '天气预报', '5 天最高/最低温与降水率', 'life'],
   ['W16', 'ServerResourceCard', '服务器资源', '节点名 · 状态 · 资源用量环图', 'ops'],
   ['W17', 'BudgetMeterCard', '预算', '自动语义 Meter · 分类标签', 'commerce'],
@@ -3046,8 +3056,19 @@ export const CARDS_CATALOG_RAW = [
   ['W55', 'NpsScoreCard', 'NPS 净推荐值', 'NPS 得分 · 推荐/中立/贬损三段分布条', 'metrics'],
   ['W56', 'MemberCodeCard', '会员码', '品牌与等级 · 积分 · 条形码', 'commerce'],
   ['W57', 'SwipeTransferCard', '转账确认', '收款人与账号 · 金额 · 滑动确认', 'finance'],
+  ['W58', 'SleepStagesCard', '睡眠分期', '睡眠时长 · 清醒、快速眼动、浅睡、深睡的时间分布', 'health'],
+  ['W59', 'CourseProgressCard', '课程进度', '课程与当前章节 · 分章进度条 · 继续学习', 'learning'],
+  ['W60', 'HotelStayCard', '酒店入住', '酒店与地址 · 入住和退房时间 · 房型 · 导航与电话', 'travel'],
+  ['W61', 'RideTripCard', '打车行程', '行程状态与到达时间 · 车辆位置 · 司机与车牌 · 联系按钮', 'travel'],
+  ['W62', 'EvChargingCard', '充电进度', '电量与剩余时间 · 目标电量 · 功率、电量与费用 · 停止充电', 'travel'],
+  ['W63', 'CouponCard', '优惠券', '面额与门槛 · 适用范围 · 有效期 · 领取按钮', 'commerce'],
+  ['W64', 'SupportTicketCard', '客服工单', '工单号与主题 · 优先级 · 回复时限 · 客户 · 接单按钮', 'workspace'],
+  ['W65', 'MeetingRoomCard', '会议室', '会议室与人数 · 当前状态 · 当天占用时段 · 预订按钮', 'workspace'],
+  ['W66', 'FeatureFlagCard', '功能开关', '开关名称与环境 · 启用状态 · 放量比例 · 始终开启的人群', 'ops'],
+  ['W67', 'LoanRepaymentCard', '贷款还款', '剩余本金 · 已还期数 · 下期应还 · 提前还款', 'finance'],
+  ['W68', 'LiveStreamCard', '直播数据', '直播时长 · 当前观看人数 · 人数走势 · 点赞与成交', 'social'],
 
-  // T (1×2) — 24 cards
+  // T (1×2) — 33 cards
   ['T1', 'BarListCard', '排行列表', '总指标 · 进度条排行列表', 'metrics'],
   ['T2', 'EventTimelineCard', '事件时间线', '时间戳 · 状态点 · 事件描述', 'workspace'],
   ['T3', 'BarTrendCard', '柱状趋势', '大数字 · 单序列或堆叠多序列竖柱', 'charts'],
@@ -3072,8 +3093,17 @@ export const CARDS_CATALOG_RAW = [
   ['T22', 'InvoiceHistoryCard', '账单发票', '账期 · 金额 · 支付状态胶囊 · 下载发票', 'commerce'],
   ['T23', 'EventTicketCard', '活动票', '活动与场馆 · 日期座位 · 入场二维码', 'life'],
   ['T24', 'PhotoAdjustCard', '照片调整', '照片预览 · 曝光、对比度、饱和度 · 恢复原图', 'controls'],
+  ['T25', 'NutritionCard', '营养摄入', '剩余热量环 · 蛋白质、碳水、脂肪 · 三餐明细', 'health'],
+  ['T26', 'QuizCard', '随堂测验', '题目进度 · 选项与对错 · 成绩', 'learning'],
+  ['T27', 'TransitBoardCard', '公交到站', '站名 · 线路与方向 · 到站分钟数 · 下一班', 'travel'],
+  ['T28', 'ProductCard', '商品', '商品图 · 颜色选择 · 价格与评分 · 收藏 · 加入购物车', 'commerce'],
+  ['T29', 'CartSummaryCard', '购物车', '商品与数量 · 运费 · 合计 · 去结算', 'commerce'],
+  ['T30', 'ReviewSummaryCard', '评价汇总', '平均分 · 五档评分分布 · 高频关键词', 'commerce'],
+  ['T31', 'SplitBillCard', '分摊账单', '总额与已收 · 每人金额 · 付款状态 · 提醒按钮', 'finance'],
+  ['T32', 'CandidateCard', '候选人', '姓名与应聘职位 · 招聘阶段 · 履历要点 · 技能 · 通过或淘汰', 'workspace'],
+  ['T33', 'AiMemoryCard', 'AI 记忆', '记忆条目与时间 · 总开关 · 逐条删除', 'ai'],
 
-  // L (2×2) — 35 cards
+  // L (2×2) — 40 cards
   ['L1', 'HeroMetricCard', '主指标', '深色底 · 趋势线 · 3 副指标', 'metrics'],
   ['L2', 'DonutChartCard', '环形图', '多段圆环 · 中心汇总 · 图例', 'charts'],
   ['L3', 'ItemListCard', '明细列表', '图标 · 标题 · 状态胶囊列表', 'workspace'],
@@ -3109,8 +3139,13 @@ export const CARDS_CATALOG_RAW = [
   ['L33', 'OnboardingChecklistCard', '入门引导', '总体激活进度条 · 交互式步骤清单与快捷动作', 'workspace'],
   ['L34', 'GeoRegionCard', '区域分布', '区域代码徽章 · 比例进度条 · 数值与同比变化', 'charts'],
   ['L35', 'GlobeVisitorsCard', '实时访客', '在线人数 · 城市列表 · 可拖动的地球', 'charts'],
+  ['L36', 'RunSplitsCard', '跑步分段', '距离、用时、配速、心率 · 每公里配速条', 'health'],
+  ['L37', 'TripItineraryCard', '旅行行程', '行程名与日期 · 按天切换 · 时间、地点与交通', 'travel'],
+  ['L38', 'StockLevelCard', '库存预警', '商品与库存 · 安全库存标记 · 可卖天数 · 补货按钮', 'commerce'],
+  ['L39', 'SeatMapCard', '选座', '场次 · 座位图 · 已选座位 · 确认价格', 'travel'],
+  ['L40', 'ErrorGroupCard', '错误聚合', '错误信息与来源 · 次数走势 · 影响用户 · 标记已解决', 'ops'],
 
-  // F (4×auto) — 21 cards
+  // F (4×auto) — 22 cards
   ['F1', 'DataTableCard', '数据表格', '排序、搜索、筛选与列显隐通栏表', 'workspace'],
   ['F2', 'HierarchyCard', '层级结构', '根节点 · 多分支节点树', 'ops'],
   ['F3', 'PhaseTimelineCard', '阶段时间轴', '横向里程碑节点连线', 'workspace'],
@@ -3132,6 +3167,7 @@ export const CARDS_CATALOG_RAW = [
   ['F19', 'TickerTapeCard', '行情跑马灯', '实时标签胶囊 + 状态点 · 无缝循环行情带', 'finance'],
   ['F20', 'CohortRetentionCard', '留存矩阵', '按周/月群组色阶留存热力表', 'charts'],
   ['F21', 'PipelineRunCard', 'CI/CD 流水线', '多阶段构建部署链条 · 耗时状态与重试按钮', 'ops'],
+  ['F22', 'ShiftRosterCard', '排班表', '员工与头像 · 一周班次 · 班次颜色与时间', 'workspace'],
 ]
 
 export const BLOCK_CATEGORIES = [

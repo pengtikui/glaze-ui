@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-bill-card",
+  "type": "registry:component",
+  "title": "T31 Split Bill (SplitBillCard)",
+  "description": "Split Bill (T31 · size T) — Total and received · amount per person · payment status · remind button",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/avatar",
+    "@glaze/button",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "finance",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/split-bill-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/split-bill-card.tsx",
+      "content": "import * as React from 'react'\nimport { Check } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface SplitBillCardProps extends CardTileProps {\n  /** What was paid for */\n  title: string\n  /** Date or place */\n  subtitle?: string\n  people: SplitBillPerson[]\n  currency?: string\n  /** Called when someone is reminded to pay */\n  onRemind?: (person: SplitBillPerson) => void\n}\n\nexport interface SplitBillPerson {\n  name: string\n  initials: string\n  amount: number\n  paid?: boolean\n  hue?: Hue\n}\n\nexport function SplitBillCard({\n  title,\n  subtitle,\n  people,\n  currency = '¥',\n  onRemind,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: SplitBillCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [reminded, setReminded] = React.useState<string[]>([])\n  const total = people.reduce((sum, p) => sum + p.amount, 0)\n  const received = people.reduce((sum, p) => (p.paid ? sum + p.amount : sum), 0)\n  const money = (value: number) => `${currency}${value.toLocaleString('en-US')}`\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"split-bill-card\" className={cn('justify-start gap-5', className)} {...props}>\n      <div className=\"flex flex-col gap-3\">\n        <div className=\"flex items-start justify-between gap-3\">\n          <div className=\"flex min-w-0 flex-col\">\n            <span className=\"truncate text-base font-semibold\">{title}</span>\n            {subtitle && <span className=\"truncate text-sm text-(--tile-soft)\">{subtitle}</span>}\n          </div>\n          <span className=\"shrink-0 text-2xl font-semibold tracking-tight\">{money(total)}</span>\n        </div>\n        <div className=\"flex flex-col gap-1.5\">\n          <span className=\"h-2 overflow-hidden rounded-full bg-(--tile-track)\">\n            <span\n              className=\"block h-full rounded-full bg-(--tile-accent)\"\n              style={{ width: `${total ? (received / total) * 100 : 0}%` }}\n            />\n          </span>\n          <span className=\"text-xs text-(--tile-soft)\">\n            已收 {money(received)}，还差 {money(total - received)}\n          </span>\n        </div>\n      </div>\n\n      <ul className=\"m-0 flex flex-1 list-none flex-col justify-between gap-3 p-0\">\n        {people.map((p) => (\n          <li key={p.name} className=\"flex h-8 items-center gap-3\">\n            <Avatar hue={p.hue} size=\"sm\">\n              <AvatarFallback>{p.initials}</AvatarFallback>\n            </Avatar>\n            <span className=\"min-w-0 flex-1 truncate text-sm font-medium\">{p.name}</span>\n            <span className=\"text-sm\">{money(p.amount)}</span>\n            {p.paid ? (\n              <span className=\"flex w-16 items-center justify-end gap-1 text-xs text-(--tile-soft)\">\n                <Check size={14} weight=\"bold\" aria-hidden />\n                已付\n              </span>\n            ) : (\n              <Button\n                size=\"sm\"\n                className=\"w-16\"\n                variant={theme.dark ? 'dark-surface' : 'secondary'}\n                disabled={reminded.includes(p.name)}\n                onClick={() => {\n                  setReminded((prev) => [...prev, p.name])\n                  onRemind?.(p)\n                }}\n              >\n                {reminded.includes(p.name) ? '已提醒' : '提醒'}\n              </Button>\n            )}\n          </li>\n        ))}\n      </ul>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

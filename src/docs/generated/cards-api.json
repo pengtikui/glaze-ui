@@ -1308,7 +1308,7 @@
     "slots": "BPM 大数字 · 心电折线",
     "slotsEn": "Large BPM value · ECG sparkline",
     "size": "s",
-    "domain": "life",
+    "domain": "health",
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -1360,7 +1360,7 @@
     "slots": "杯数统计 · 点击 +1 交互",
     "slotsEn": "Cup count · interactive +1 increment",
     "size": "s",
-    "domain": "life",
+    "domain": "health",
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -2782,6 +2782,365 @@
     "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { ColorPicker, ColorPickerContent, ColorPickerTrigger } from '@/components/ui/color-picker'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { getContrastRatio } from '@/lib/color'\nimport { DEEP_TILE_HEX } from '@/lib/tokens'\n\nexport interface BrandColorCardProps extends CardTileProps {\n  /** Card title */\n  title?: string\n  /** Initial color */\n  defaultValue?: string\n  /** Text on the sample */\n  sample?: string\n  /** Called once a color is picked */\n  onValueCommitted?: (value: string) => void\n}\n\nexport function BrandColorCard({\n  title = '品牌色',\n  defaultValue = '#4F62D8',\n  sample = '立即预约',\n  onValueCommitted,\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: BrandColorCardProps) {\n  const [color, setColor] = React.useState(defaultValue)\n  const onWhite = getContrastRatio('#ffffff', color)\n  const onInk = getContrastRatio(DEEP_TILE_HEX.light.ink, color)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"brand-color-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-2\">\n        <span className=\"text-base font-semibold\">{title}</span>\n        <span className=\"text-xs text-(--tile-soft)\">对比度 {Math.max(onWhite, onInk).toFixed(1)}</span>\n      </div>\n      <div\n        className={cn(\n          'flex min-h-14 flex-1 items-center justify-center rounded-inner text-sm font-medium',\n          onWhite >= onInk ? 'text-glaze-on-accent' : 'text-glaze-ink',\n        )}\n        style={{ backgroundColor: color }}\n      >\n        {sample}\n      </div>\n      <ColorPicker value={color} onValueChange={setColor} onValueCommitted={onValueCommitted}>\n        <ColorPickerTrigger surface={tone === 'white' ? 'soft' : 'white'} className=\"w-full\" />\n        <ColorPickerContent />\n      </ColorPicker>\n    </Tile>\n  )\n}\n"
   },
   {
+    "code": "S41",
+    "slug": "air-quality-card",
+    "componentName": "AirQualityCard",
+    "cnName": "空气质量",
+    "enName": "Air Quality",
+    "slots": "地点 · AQI 与等级 · 六级色带 · 污染物读数",
+    "slotsEn": "Location · AQI and level · six-level scale · pollutant readings",
+    "size": "s",
+    "domain": "life",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "location",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Place of the reading"
+      },
+      {
+        "name": "aqi",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Air quality index, 0–500"
+      },
+      {
+        "name": "pollutants",
+        "type": "{ label: string; value: number | string }[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Readings under the scale, such as PM2.5 and ozone"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, type PastelHue } from '@/lib/tokens'\n\nexport interface AirQualityCardProps extends CardTileProps {\n  /** Place of the reading */\n  location: string\n  /** Air quality index, 0–500 */\n  aqi: number\n  /** Readings under the scale, such as PM2.5 and ozone */\n  pollutants?: { label: string; value: number | string }[]\n}\n\nconst LEVELS: { max: number; label: string; hue: PastelHue }[] = [\n  { max: 50, label: '优', hue: 'mint' },\n  { max: 100, label: '良', hue: 'lemon' },\n  { max: 150, label: '轻度污染', hue: 'peach' },\n  { max: 200, label: '中度污染', hue: 'coral' },\n  { max: 300, label: '重度污染', hue: 'rose' },\n  { max: 500, label: '严重污染', hue: 'lilac' },\n]\n\nexport function AirQualityCard({\n  location,\n  aqi,\n  pollutants = [],\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: AirQualityCardProps) {\n  const value = Math.min(500, Math.max(0, aqi))\n  const index = LEVELS.findIndex((l) => value <= l.max)\n  const level = LEVELS[index]!\n  const floor = LEVELS[index - 1]?.max ?? 0\n  // Levels take equal widths on the scale, so the marker moves within its own segment\n  const position = ((index + (value - floor) / (level.max - floor)) / LEVELS.length) * 100\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"air-quality-card\" className={cn('gap-3', className)} {...props}>\n      <span className=\"truncate text-sm font-medium text-(--tile-soft)\">{location}</span>\n\n      <div className=\"flex items-baseline gap-2\">\n        <span className=\"text-4xl font-bold tracking-tight\">{aqi}</span>\n        <span className=\"text-sm font-medium\">{level.label}</span>\n      </div>\n\n      <div className=\"flex flex-col gap-3\">\n        <div className=\"relative flex gap-0.5\" role=\"img\" aria-label={`AQI ${aqi}，${level.label}`}>\n          {LEVELS.map((l) => (\n            <span\n              key={l.max}\n              className=\"h-1.5 flex-1 first:rounded-l-full last:rounded-r-full\"\n              style={{ backgroundColor: HUE_PALETTES[l.hue][500] }}\n            />\n          ))}\n          <span\n            className=\"absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-(--tile-bg)\"\n            style={{ left: `${Math.min(97, Math.max(3, position))}%`, backgroundColor: HUE_PALETTES[level.hue][700] }}\n          />\n        </div>\n        {pollutants.length > 0 && (\n          <dl className=\"flex justify-between gap-2 text-xs\">\n            {pollutants.map((p) => (\n              <div key={p.label} className=\"flex gap-1\">\n                <dt className=\"text-(--tile-soft)\">{p.label}</dt>\n                <dd className=\"m-0 font-medium\">{p.value}</dd>\n              </div>\n            ))}\n          </dl>\n        )}\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "S42",
+    "slug": "medication-card",
+    "componentName": "MedicationCard",
+    "cnName": "服药提醒",
+    "enName": "Medication Reminder",
+    "slots": "药名与剂量 · 当天各次时间 · 服用按钮",
+    "slotsEn": "Medicine and dosage · doses of the day · take button",
+    "size": "s",
+    "domain": "health",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Medicine name"
+      },
+      {
+        "name": "dosage",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Amount and how to take it"
+      },
+      {
+        "name": "doses",
+        "type": "MedicationDose[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Doses of the day in order"
+      },
+      {
+        "name": "onTake",
+        "type": "(index: number) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called with the index of the dose that was just taken"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Check } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface MedicationCardProps extends CardTileProps {\n  /** Medicine name */\n  name: string\n  /** Amount and how to take it */\n  dosage: string\n  /** Doses of the day in order */\n  doses: MedicationDose[]\n  /** Called with the index of the dose that was just taken */\n  onTake?: (index: number) => void\n}\n\nexport interface MedicationDose {\n  /** Time such as `08:00` */\n  time: string\n  taken?: boolean\n}\n\nexport function MedicationCard({\n  name,\n  dosage,\n  doses,\n  onTake,\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: MedicationCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [taken, setTaken] = React.useState(() => doses.map((d) => Boolean(d.taken)))\n  const next = taken.findIndex((t) => !t)\n\n  const take = () => {\n    setTaken((prev) => prev.map((t, i) => (i === next ? true : t)))\n    onTake?.(next)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"medication-card\" className={cn('gap-3', className)} {...props}>\n      <div className=\"flex min-w-0 flex-col\">\n        <span className=\"truncate text-base font-semibold\">{name}</span>\n        <span className=\"truncate text-sm text-(--tile-soft)\">{dosage}</span>\n      </div>\n\n      <ul className=\"m-0 flex list-none gap-2 p-0\">\n        {doses.map((dose, i) => (\n          <li key={dose.time} className=\"flex flex-1 flex-col items-center gap-1 text-xs text-(--tile-soft)\">\n            <span\n              className={cn(\n                'grid size-7 place-items-center rounded-full',\n                taken[i]\n                  ? 'bg-(--tile-accent) text-glaze-on-accent'\n                  : i === next\n                    ? 'ring-2 ring-(--tile-accent) ring-inset'\n                    : 'bg-(--tile-track)',\n              )}\n            >\n              {taken[i] && <Check size={14} weight=\"bold\" aria-label=\"已服用\" />}\n            </span>\n            {dose.time}\n          </li>\n        ))}\n      </ul>\n\n      <Button size=\"sm\" variant={theme.dark ? 'dark-surface' : 'primary'} disabled={next === -1} onClick={take}>\n        {next === -1 ? '今天已服完' : `服用 ${doses[next]!.time}`}\n      </Button>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "S43",
+    "slug": "blood-pressure-card",
+    "componentName": "BloodPressureCard",
+    "cnName": "血压",
+    "enName": "Blood Pressure",
+    "slots": "收缩压与舒张压 · 正常范围刻度 · 心率与测量时间",
+    "slotsEn": "Systolic and diastolic · normal range scale · pulse and time",
+    "size": "s",
+    "domain": "health",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/status-pill",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "systolic",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Upper value in mmHg"
+      },
+      {
+        "name": "diastolic",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Lower value in mmHg"
+      },
+      {
+        "name": "pulse",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Heart rate at the same time"
+      },
+      {
+        "name": "measuredAt",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Time of the reading"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, type Status } from '@/lib/tokens'\n\nexport interface BloodPressureCardProps extends CardTileProps {\n  /** Upper value in mmHg */\n  systolic: number\n  /** Lower value in mmHg */\n  diastolic: number\n  /** Heart rate at the same time */\n  pulse?: number\n  /** Time of the reading */\n  measuredAt?: string\n}\n\nconst SCALE: [number, number] = [40, 180]\nconst NORMAL = { systolic: [90, 120], diastolic: [60, 80] } as const\n\nfunction judge(systolic: number, diastolic: number): { label: string; status: Status } {\n  if (systolic >= 140 || diastolic >= 90) return { label: '偏高', status: 'error' }\n  if (systolic < 90 || diastolic < 60) return { label: '偏低', status: 'warning' }\n  if (systolic >= 120 || diastolic >= 80) return { label: '正常高值', status: 'warning' }\n  return { label: '正常', status: 'normal' }\n}\n\nconst toPct = (value: number) =>\n  Math.min(100, Math.max(0, ((value - SCALE[0]) / (SCALE[1] - SCALE[0])) * 100))\n\n/** One value on a shared scale, with the normal range shaded */\nfunction RangeRow({ label, value, range }: { label: string; value: number; range: readonly [number, number] }) {\n  return (\n    <div className=\"flex items-center gap-2.5 text-xs\">\n      <span className=\"w-10 shrink-0 text-(--tile-soft)\">{label}</span>\n      <span className=\"relative h-1.5 flex-1 rounded-full bg-(--tile-track)\">\n        <span\n          className=\"absolute inset-y-0 rounded-full\"\n          style={{\n            left: `${toPct(range[0])}%`,\n            right: `${100 - toPct(range[1])}%`,\n            backgroundColor: HUE_PALETTES.mint[300],\n          }}\n        />\n        <span\n          className=\"absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-(--tile-bg) bg-(--tile-ink)\"\n          style={{ left: `${toPct(value)}%` }}\n        />\n      </span>\n    </div>\n  )\n}\n\nexport function BloodPressureCard({\n  systolic,\n  diastolic,\n  pulse,\n  measuredAt,\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: BloodPressureCardProps) {\n  const { label, status } = judge(systolic, diastolic)\n  return (\n    <Tile size={size} tone={tone} data-slot=\"blood-pressure-card\" className={cn('gap-3', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-sm font-medium text-(--tile-soft)\">血压</span>\n        <StatusPill status={status} size=\"sm\">\n          {label}\n        </StatusPill>\n      </div>\n\n      <div className=\"flex items-baseline gap-1.5\">\n        <span className=\"text-3xl font-bold tracking-tight\">\n          {systolic}/{diastolic}\n        </span>\n        <span className=\"text-xs text-(--tile-soft)\">mmHg</span>\n      </div>\n\n      <div className=\"flex flex-col gap-2\">\n        <RangeRow label=\"收缩压\" value={systolic} range={NORMAL.systolic} />\n        <RangeRow label=\"舒张压\" value={diastolic} range={NORMAL.diastolic} />\n      </div>\n\n      {(pulse !== undefined || measuredAt) && (\n        <div className=\"flex justify-between text-xs text-(--tile-soft)\">\n          <span>{pulse !== undefined && `心率 ${pulse}`}</span>\n          <span>{measuredAt}</span>\n        </div>\n      )}\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "S44",
+    "slug": "reading-progress-card",
+    "componentName": "ReadingProgressCard",
+    "cnName": "在读书籍",
+    "enName": "Reading Progress",
+    "slots": "封面 · 书名与作者 · 页数进度 · 剩余时间",
+    "slotsEn": "Cover · title and author · page progress · time left",
+    "size": "s",
+    "domain": "learning",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/progress",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Book title"
+      },
+      {
+        "name": "author",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "page",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Current page"
+      },
+      {
+        "name": "totalPages",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Number of pages"
+      },
+      {
+        "name": "timeLeft",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Time left at the current speed"
+      },
+      {
+        "name": "cover",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Cover image; a plain cover in `hue` is drawn without it"
+      },
+      {
+        "name": "hue",
+        "type": "Hue",
+        "required": false,
+        "defaultValue": "'accent'",
+        "description": "Color of the plain cover"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Progress } from '@/components/ui/progress'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface ReadingProgressCardProps extends CardTileProps {\n  /** Book title */\n  title: string\n  author: string\n  /** Current page */\n  page: number\n  /** Number of pages */\n  totalPages: number\n  /** Time left at the current speed */\n  timeLeft?: string\n  /** Cover image; a plain cover in `hue` is drawn without it */\n  cover?: string\n  /** Color of the plain cover */\n  hue?: Hue\n}\n\nexport function ReadingProgressCard({\n  title,\n  author,\n  page,\n  totalPages,\n  timeLeft,\n  cover,\n  hue = 'accent',\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: ReadingProgressCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"reading-progress-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-start gap-3.5\">\n        {cover ? (\n          <img src={cover} alt=\"\" className=\"h-20 w-14 shrink-0 rounded-thumb object-cover\" />\n        ) : (\n          <span\n            aria-hidden\n            className=\"flex h-20 w-14 shrink-0 items-end rounded-thumb border-l-4 px-1 py-1.5 text-2xs leading-tight font-medium\"\n            style={{\n              backgroundColor: HUE_PALETTES[hue][300],\n              borderColor: HUE_PALETTES[hue][500],\n              color: HUE_PALETTES[hue][900],\n            }}\n          >\n            <span className=\"line-clamp-4 min-w-0 wrap-anywhere\">{title}</span>\n          </span>\n        )}\n        <div className=\"flex min-w-0 flex-col gap-0.5\">\n          <span className=\"line-clamp-2 text-base font-semibold\">{title}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">{author}</span>\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-2\">\n        <Progress value={page} max={totalPages} size=\"sm\" aria-label={title} />\n        <div className=\"flex justify-between gap-2 text-xs text-(--tile-soft)\">\n          <span className=\"whitespace-nowrap\">\n            {page} / {totalPages} 页\n          </span>\n          {timeLeft && <span className=\"truncate\">{timeLeft}</span>}\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "S45",
+    "slug": "flashcard-card",
+    "componentName": "FlashcardCard",
+    "cnName": "单词卡",
+    "enName": "Flashcard",
+    "slots": "单词与音标 · 翻看释义 · 认识或不认识",
+    "slotsEn": "Word and pronunciation · reveal meaning · known or not",
+    "size": "s",
+    "domain": "learning",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "words",
+        "type": "FlashcardWord[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Words in study order"
+      },
+      {
+        "name": "onAnswer",
+        "type": "(word: FlashcardWord, known: boolean) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called with the word and whether it was known"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface FlashcardCardProps extends CardTileProps {\n  /** Words in study order */\n  words: FlashcardWord[]\n  /** Called with the word and whether it was known */\n  onAnswer?: (word: FlashcardWord, known: boolean) => void\n}\n\nexport interface FlashcardWord {\n  term: string\n  /** Pronunciation or part of speech */\n  hint?: string\n  meaning: string\n}\n\nexport function FlashcardCard({\n  words,\n  onAnswer,\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: FlashcardCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [index, setIndex] = React.useState(0)\n  const [flipped, setFlipped] = React.useState(false)\n  const word = words[index % words.length]!\n\n  const answer = (known: boolean) => {\n    onAnswer?.(word, known)\n    setFlipped(false)\n    setIndex((i) => i + 1)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"flashcard-card\" className={cn('gap-3', className)} {...props}>\n      <span className=\"text-xs text-(--tile-soft)\">\n        {(index % words.length) + 1} / {words.length}\n      </span>\n\n      <div className=\"flex min-w-0 flex-col gap-1\" aria-live=\"polite\">\n        <span className=\"truncate text-2xl font-semibold tracking-tight\">{word.term}</span>\n        <span className=\"line-clamp-2 min-h-5 text-sm text-(--tile-soft)\">{flipped ? word.meaning : word.hint}</span>\n      </div>\n\n      {flipped ? (\n        <div className=\"grid grid-cols-2 gap-2\">\n          <Button size=\"sm\" variant={theme.dark ? 'dark-surface' : 'secondary'} onClick={() => answer(false)}>\n            不认识\n          </Button>\n          <Button size=\"sm\" variant={theme.dark ? 'dark-surface' : 'primary'} onClick={() => answer(true)}>\n            认识\n          </Button>\n        </div>\n      ) : (\n        <Button size=\"sm\" variant={theme.dark ? 'dark-surface' : 'secondary'} onClick={() => setFlipped(true)}>\n          看释义\n        </Button>\n      )}\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "S46",
+    "slug": "parking-card",
+    "componentName": "ParkingCard",
+    "cnName": "停车缴费",
+    "enName": "Parking",
+    "slots": "车位号与停车场 · 已停时长 · 费用 · 缴费按钮",
+    "slotsEn": "Space and car park · time parked · fee · pay button",
+    "size": "s",
+    "domain": "travel",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "place",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Car park name"
+      },
+      {
+        "name": "spot",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Space number, such as `B2-117`"
+      },
+      {
+        "name": "elapsed",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Time parked so far"
+      },
+      {
+        "name": "fee",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Amount due with its currency"
+      },
+      {
+        "name": "rate",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Pricing rule"
+      },
+      {
+        "name": "onPay",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface ParkingCardProps extends CardTileProps {\n  /** Car park name */\n  place: string\n  /** Space number, such as `B2-117` */\n  spot: string\n  /** Time parked so far */\n  elapsed: string\n  /** Amount due with its currency */\n  fee: string\n  /** Pricing rule */\n  rate?: string\n  onPay?: () => void\n}\n\nexport function ParkingCard({\n  place,\n  spot,\n  elapsed,\n  fee,\n  rate,\n  onPay,\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: ParkingCardProps) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size={size} tone={tone} data-slot=\"parking-card\" className={cn('gap-3', className)} {...props}>\n      <div className=\"flex min-w-0 flex-col\">\n        <span className=\"text-2xl font-semibold tracking-tight\">{spot}</span>\n        <span className=\"truncate text-sm text-(--tile-soft)\">{place}</span>\n      </div>\n\n      <dl className=\"flex justify-between gap-3\">\n        <div className=\"flex min-w-0 flex-col\">\n          <dt className=\"text-xs text-(--tile-soft)\">已停</dt>\n          <dd className=\"m-0 truncate text-base font-semibold\">{elapsed}</dd>\n        </div>\n        <div className=\"flex shrink-0 flex-col items-end\">\n          <dt className=\"text-xs text-(--tile-soft)\">{rate ?? '费用'}</dt>\n          <dd className=\"m-0 text-base font-semibold\">{fee}</dd>\n        </div>\n      </dl>\n\n      <Button size=\"sm\" variant={theme.dark ? 'dark-surface' : 'primary'} onClick={onPay}>\n        缴费\n      </Button>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "S47",
+    "slug": "leave-balance-card",
+    "componentName": "LeaveBalanceCard",
+    "cnName": "假期余额",
+    "enName": "Leave Balance",
+    "slots": "各类假期 · 剩余与总天数 · 进度条",
+    "slotsEn": "Kinds of leave · days left and granted · progress bars",
+    "size": "s",
+    "domain": "workspace",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/progress",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'假期余额'",
+        "description": ""
+      },
+      {
+        "name": "items",
+        "type": "LeaveBalanceItem[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Kinds of leave"
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'天'",
+        "description": "Unit after each number"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Progress } from '@/components/ui/progress'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport type { Hue } from '@/lib/tokens'\n\nexport interface LeaveBalanceCardProps extends CardTileProps {\n  title?: string\n  /** Kinds of leave */\n  items: LeaveBalanceItem[]\n  /** Unit after each number */\n  unit?: string\n}\n\nexport interface LeaveBalanceItem {\n  label: string\n  /** Days still available */\n  left: number\n  /** Days granted for the year */\n  total: number\n  hue?: Hue\n}\n\nexport function LeaveBalanceCard({\n  title = '假期余额',\n  items,\n  unit = '天',\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: LeaveBalanceCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"leave-balance-card\" className={cn('gap-3', className)} {...props}>\n      <span className=\"truncate text-sm font-medium text-(--tile-soft)\">{title}</span>\n      <ul className=\"m-0 flex list-none flex-col gap-2.5 p-0\">\n        {items.map((item) => (\n          <li key={item.label} className=\"flex flex-col gap-1.5\">\n            <div className=\"flex items-baseline justify-between gap-2 text-sm\">\n              <span className=\"truncate\">{item.label}</span>\n              <span className=\"shrink-0\">\n                <span className=\"font-semibold\">{item.left}</span>\n                <span className=\"text-xs text-(--tile-soft)\">\n                  {' '}\n                  / {item.total} {unit}\n                </span>\n              </span>\n            </div>\n            <Progress value={item.left} max={item.total} hue={item.hue} size=\"sm\" aria-label={item.label} />\n          </li>\n        ))}\n      </ul>\n    </Tile>\n  )\n}\n"
+  },
+  {
     "code": "W1",
     "slug": "area-trend-card",
     "componentName": "AreaTrendCard",
@@ -3819,7 +4178,7 @@
     "slots": "三字码 · 虚线航迹 · 登机口",
     "slotsEn": "Airport codes · dashed flight path · gate info",
     "size": "w",
-    "domain": "life",
+    "domain": "travel",
     "dependencies": [
       "@phosphor-icons/react",
       "cn"
@@ -7204,6 +7563,788 @@
     "sourceCode": "import { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport type { Hue } from '@/lib/tokens'\n\nexport interface SwipeTransferCardProps extends CardTileProps {\n  /** Person or company that gets the money */\n  recipient: string\n  /** Letters shown on the avatar */\n  initials: string\n  /** Avatar color */\n  hue?: Hue\n  /** Bank and last digits of the account */\n  account: string\n  /** Amount with its currency, such as `¥1,280.00` */\n  amount: string\n  /** Text on the track */\n  actionLabel?: string\n  /** Text after it went through */\n  confirmedLabel?: string\n  /** Sends the money. Return a promise to stay pending until it settles; a rejection lets people try again */\n  onConfirm?: () => void | Promise<unknown>\n}\n\nexport function SwipeTransferCard({\n  recipient,\n  initials,\n  hue = 'accent',\n  account,\n  amount,\n  actionLabel = '滑动转账',\n  confirmedLabel = '已转账',\n  onConfirm,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: SwipeTransferCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"swipe-transfer-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex items-center gap-3\">\n        <Avatar hue={hue} size=\"md\">\n          <AvatarFallback>{initials}</AvatarFallback>\n        </Avatar>\n        <div className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-base font-semibold\">{recipient}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">{account}</span>\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-4\">\n        <span className=\"text-4xl font-bold tracking-tight\">{amount}</span>\n        <SwipeToConfirm onConfirm={onConfirm}>\n          <SwipeToConfirmLabel>\n            {(status) =>\n              ({ idle: actionLabel, pending: '正在转账', confirmed: confirmedLabel, error: undefined })[status]\n            }\n          </SwipeToConfirmLabel>\n          <SwipeToConfirmThumb />\n        </SwipeToConfirm>\n      </div>\n    </Tile>\n  )\n}\n"
   },
   {
+    "code": "W58",
+    "slug": "sleep-stages-card",
+    "componentName": "SleepStagesCard",
+    "cnName": "睡眠分期",
+    "enName": "Sleep Stages",
+    "slots": "睡眠时长 · 清醒、快速眼动、浅睡、深睡的时间分布",
+    "slotsEn": "Time asleep · awake, REM, light, and deep stages over the night",
+    "size": "w",
+    "domain": "health",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens",
+      "@glaze/tooltip"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'昨晚睡眠'",
+        "description": ""
+      },
+      {
+        "name": "start",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Time of falling asleep, such as `23:24`"
+      },
+      {
+        "name": "end",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Time of waking up"
+      },
+      {
+        "name": "stages",
+        "type": "SleepStage[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Stages in order of time"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'\nimport { HUE_PALETTES } from '@/lib/tokens'\n\nexport interface SleepStagesCardProps extends CardTileProps {\n  title?: string\n  /** Time of falling asleep, such as `23:24` */\n  start: string\n  /** Time of waking up */\n  end: string\n  /** Stages in order of time */\n  stages: SleepStage[]\n}\n\nexport type SleepStageKind = 'awake' | 'rem' | 'light' | 'deep'\n\nexport interface SleepStage {\n  kind: SleepStageKind\n  minutes: number\n}\n\nconst KINDS: { kind: SleepStageKind; label: string; color: string }[] = [\n  { kind: 'awake', label: '清醒', color: HUE_PALETTES.peach[500] },\n  { kind: 'rem', label: '快速眼动', color: HUE_PALETTES.sky[500] },\n  { kind: 'light', label: '浅睡', color: HUE_PALETTES.accent[300] },\n  { kind: 'deep', label: '深睡', color: HUE_PALETTES.accent[700] },\n]\n\nconst duration = (minutes: number) => {\n  const h = Math.floor(minutes / 60)\n  const m = minutes % 60\n  return h ? `${h} 小时 ${m} 分` : `${m} 分`\n}\n\nexport function SleepStagesCard({\n  title = '昨晚睡眠',\n  start,\n  end,\n  stages,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: SleepStagesCardProps) {\n  const totals = Object.fromEntries(\n    KINDS.map((k) => [k.kind, stages.reduce((sum, s) => (s.kind === k.kind ? sum + s.minutes : sum), 0)]),\n  ) as Record<SleepStageKind, number>\n  const asleep = totals.rem + totals.light + totals.deep\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"sleep-stages-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"truncate text-sm font-medium text-(--tile-soft)\">{title}</span>\n        <span className=\"shrink-0 text-lg font-semibold\">{duration(asleep)}</span>\n      </div>\n\n      <div className=\"flex flex-col gap-1.5\">\n        <div className=\"relative flex h-16 gap-px\">\n          {stages.map((stage, i) => {\n            const row = KINDS.findIndex((k) => k.kind === stage.kind)\n            return (\n              <Tooltip key={i}>\n                <TooltipTrigger\n                  render={\n                    <span className=\"relative h-full min-w-0.5\" style={{ flex: `${stage.minutes} 1 0` }}>\n                      <span\n                        className=\"absolute inset-x-0 h-1/4 rounded-[4px]\"\n                        style={{ top: `${row * 25}%`, backgroundColor: KINDS[row]!.color }}\n                      />\n                    </span>\n                  }\n                />\n                <TooltipContent>\n                  {KINDS[row]!.label} {duration(stage.minutes)}\n                </TooltipContent>\n              </Tooltip>\n            )\n          })}\n        </div>\n        <div className=\"flex justify-between text-2xs text-(--tile-soft)\">\n          <span>{start}</span>\n          <span>{end}</span>\n        </div>\n      </div>\n\n      <ul className=\"m-0 flex list-none flex-wrap justify-between gap-x-4 gap-y-1 p-0 text-xs\">\n        {KINDS.map((k) => (\n          <li key={k.kind} className=\"flex items-center gap-1.5 whitespace-nowrap\">\n            <span className=\"size-2 rounded-full\" style={{ backgroundColor: k.color }} />\n            <span className=\"text-(--tile-soft)\">{k.label}</span>\n            <span className=\"font-medium\">{duration(totals[k.kind])}</span>\n          </li>\n        ))}\n      </ul>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W59",
+    "slug": "course-progress-card",
+    "componentName": "CourseProgressCard",
+    "cnName": "课程进度",
+    "enName": "Course Progress",
+    "slots": "课程与当前章节 · 分章进度条 · 继续学习",
+    "slotsEn": "Course and current chapter · progress per chapter · continue button",
+    "size": "w",
+    "domain": "learning",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "course",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Course name"
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "required": false,
+        "defaultValue": null,
+        "description": "Icon in front of the course name"
+      },
+      {
+        "name": "chapters",
+        "type": "CourseChapter[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Chapters in order; the first unfinished one is the current one"
+      },
+      {
+        "name": "timeLeft",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Time left in the course"
+      },
+      {
+        "name": "onContinue",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import type * as React from 'react'\nimport { Play } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface CourseProgressCardProps extends CardTileProps {\n  /** Course name */\n  course: string\n  /** Icon in front of the course name */\n  icon?: React.ReactNode\n  /** Chapters in order; the first unfinished one is the current one */\n  chapters: CourseChapter[]\n  /** Time left in the course */\n  timeLeft?: string\n  onContinue?: () => void\n}\n\nexport interface CourseChapter {\n  title: string\n  /** Finished share, 0–100 */\n  progress: number\n}\n\nexport function CourseProgressCard({\n  course,\n  icon,\n  chapters,\n  timeLeft,\n  onContinue,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: CourseProgressCardProps) {\n  const theme = TILE_THEMES[tone]\n  const current = chapters.findIndex((c) => c.progress < 100)\n  const done = current === -1 ? chapters.length : current\n  const chapter = chapters[current]\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"course-progress-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-center gap-3\">\n        {icon}\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <span className=\"truncate text-lg font-semibold\">{course}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">\n            {chapter ? `第 ${current + 1} 章 · ${chapter.title}` : '已学完'}\n          </span>\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-2\">\n        <div className=\"flex gap-1\" role=\"img\" aria-label={`已学 ${done} / ${chapters.length} 章`}>\n          {chapters.map((c, i) => (\n            <span key={i} className=\"h-2 flex-1 overflow-hidden rounded-full bg-(--tile-track)\">\n              <span className=\"block h-full rounded-full bg-(--tile-accent)\" style={{ width: `${c.progress}%` }} />\n            </span>\n          ))}\n        </div>\n        <div className=\"flex justify-between text-xs text-(--tile-soft)\">\n          <span>\n            {done} / {chapters.length} 章\n          </span>\n          {timeLeft && <span>{timeLeft}</span>}\n        </div>\n      </div>\n\n      <Button\n        className=\"self-start\"\n        size=\"sm\"\n        variant={theme.dark ? 'dark-surface' : 'primary'}\n        onClick={onContinue}\n      >\n        <Play size={14} weight=\"fill\" />\n        {chapter ? '继续学习' : '重新学习'}\n      </Button>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W60",
+    "slug": "hotel-stay-card",
+    "componentName": "HotelStayCard",
+    "cnName": "酒店入住",
+    "enName": "Hotel Stay",
+    "slots": "酒店与地址 · 入住和退房时间 · 房型 · 导航与电话",
+    "slotsEn": "Hotel and address · check-in and check-out · room type · directions and call",
+    "size": "w",
+    "domain": "travel",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "hotel",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "address",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "room",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Room type"
+      },
+      {
+        "name": "checkIn",
+        "type": "HotelStayTime",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "checkOut",
+        "type": "HotelStayTime",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "nights",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "onNavigate",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "onCall",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import { NavigationArrow, Phone } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { alpha, glass, TILE_THEMES } from '@/lib/tokens'\n\nexport interface HotelStayCardProps extends CardTileProps {\n  hotel: string\n  address: string\n  /** Room type */\n  room: string\n  checkIn: HotelStayTime\n  checkOut: HotelStayTime\n  nights: number\n  onNavigate?: () => void\n  onCall?: () => void\n}\n\nexport interface HotelStayTime {\n  /** Date such as `6 月 12 日 周五` */\n  date: string\n  /** Earliest check-in or latest check-out */\n  time: string\n}\n\nexport function HotelStayCard({\n  hotel,\n  address,\n  room,\n  checkIn,\n  checkOut,\n  nights,\n  onNavigate,\n  onCall,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: HotelStayCardProps) {\n  const theme = TILE_THEMES[tone]\n  const panel = theme.dark ? alpha(theme.ink, 10) : theme.id === 'white' ? 'var(--glaze-n25)' : glass(0.6)\n  const button = theme.dark ? 'dark-surface' : 'secondary'\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"hotel-stay-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-lg font-semibold\">{hotel}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">{address}</span>\n        </div>\n        <div className=\"flex shrink-0 gap-2\">\n          <Button size=\"icon\" variant={button} aria-label=\"导航\" onClick={onNavigate}>\n            <NavigationArrow size={16} weight=\"fill\" />\n          </Button>\n          <Button size=\"icon\" variant={button} aria-label=\"打电话\" onClick={onCall}>\n            <Phone size={16} weight=\"fill\" />\n          </Button>\n        </div>\n      </div>\n\n      <div className=\"flex items-center gap-4 rounded-inner px-4 py-3\" style={{ backgroundColor: panel }}>\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <span className=\"truncate text-sm font-semibold\">{checkIn.date}</span>\n          <span className=\"text-xs text-(--tile-soft)\">{checkIn.time} 后入住</span>\n        </div>\n        <span className=\"flex shrink-0 items-center gap-2 text-xs text-(--tile-soft)\">\n          <span className=\"h-px w-4 bg-(--tile-track)\" />\n          {nights} 晚\n          <span className=\"h-px w-4 bg-(--tile-track)\" />\n        </span>\n        <div className=\"flex min-w-0 flex-1 flex-col items-end\">\n          <span className=\"truncate text-sm font-semibold\">{checkOut.date}</span>\n          <span className=\"text-xs text-(--tile-soft)\">{checkOut.time} 前退房</span>\n        </div>\n      </div>\n\n      <span className=\"truncate text-sm text-(--tile-soft)\">{room}</span>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W61",
+    "slug": "ride-trip-card",
+    "componentName": "RideTripCard",
+    "cnName": "打车行程",
+    "enName": "Ride Trip",
+    "slots": "行程状态与到达时间 · 车辆位置 · 司机与车牌 · 联系按钮",
+    "slotsEn": "Status and arrival · car position · driver and plate · contact buttons",
+    "size": "w",
+    "domain": "travel",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "status",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "What the car is doing, such as `司机正在赶来`"
+      },
+      {
+        "name": "etaMinutes",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Minutes until the next stop"
+      },
+      {
+        "name": "progress",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Share of the way covered, 0–100"
+      },
+      {
+        "name": "driver",
+        "type": "{ name: string; initials: string; rating: number; hue?: Hue }",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "car",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Model and color"
+      },
+      {
+        "name": "plate",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "License plate"
+      },
+      {
+        "name": "onCall",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "onMessage",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import { Car, ChatCircle, Phone, Star } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface RideTripCardProps extends CardTileProps {\n  /** What the car is doing, such as `司机正在赶来` */\n  status: string\n  /** Minutes until the next stop */\n  etaMinutes: number\n  /** Share of the way covered, 0–100 */\n  progress: number\n  driver: { name: string; initials: string; rating: number; hue?: Hue }\n  /** Model and color */\n  car: string\n  /** License plate */\n  plate: string\n  onCall?: () => void\n  onMessage?: () => void\n}\n\nexport function RideTripCard({\n  status,\n  etaMinutes,\n  progress,\n  driver,\n  car,\n  plate,\n  onCall,\n  onMessage,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: RideTripCardProps) {\n  const theme = TILE_THEMES[tone]\n  const button = theme.dark ? 'dark-surface' : 'secondary'\n  const pct = Math.min(100, Math.max(0, progress))\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"ride-trip-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"truncate text-lg font-semibold\">{status}</span>\n        <span className=\"shrink-0 text-sm text-(--tile-soft)\">\n          <span className=\"text-2xl font-semibold tracking-tight text-(--tile-ink)\">{etaMinutes}</span> 分钟\n        </span>\n      </div>\n\n      <div className=\"relative mx-3.5 h-7\" role=\"progressbar\" aria-valuenow={pct} aria-label={status}>\n        <span className=\"absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-(--tile-track)\" />\n        <span\n          className=\"absolute top-1/2 left-0 h-1.5 -translate-y-1/2 rounded-full bg-(--tile-accent)\"\n          style={{ width: `${pct}%` }}\n        />\n        <span\n          className=\"absolute top-0 grid size-7 -translate-x-1/2 place-items-center rounded-full bg-(--tile-accent) text-glaze-on-accent\"\n          style={{ left: `${pct}%` }}\n        >\n          <Car size={16} weight=\"fill\" />\n        </span>\n      </div>\n\n      <div className=\"flex items-center gap-3\">\n        <Avatar hue={driver.hue} size=\"md\">\n          <AvatarFallback>{driver.initials}</AvatarFallback>\n        </Avatar>\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <span className=\"truncate text-base font-semibold\">{plate}</span>\n          <span className=\"flex items-center gap-1 truncate text-sm text-(--tile-soft)\">\n            {driver.name}\n            <Star size={12} weight=\"fill\" aria-hidden />\n            {driver.rating} · {car}\n          </span>\n        </div>\n        <Button size=\"icon\" variant={button} aria-label=\"发消息\" onClick={onMessage}>\n          <ChatCircle size={16} weight=\"fill\" />\n        </Button>\n        <Button size=\"icon\" variant={button} aria-label=\"打电话\" onClick={onCall}>\n          <Phone size={16} weight=\"fill\" />\n        </Button>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W62",
+    "slug": "ev-charging-card",
+    "componentName": "EvChargingCard",
+    "cnName": "充电进度",
+    "enName": "EV Charging",
+    "slots": "电量与剩余时间 · 目标电量 · 功率、电量与费用 · 停止充电",
+    "slotsEn": "Battery level and time left · target level · power, energy, and cost · stop button",
+    "size": "w",
+    "domain": "travel",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "station",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Station and charger number"
+      },
+      {
+        "name": "level",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Battery level, 0–100"
+      },
+      {
+        "name": "target",
+        "type": "number",
+        "required": false,
+        "defaultValue": "100",
+        "description": "Level the charge stops at"
+      },
+      {
+        "name": "timeLeft",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Time left until the target"
+      },
+      {
+        "name": "stats",
+        "type": "{ label: string; value: string }[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Values in the bottom row, such as power, energy and cost"
+      },
+      {
+        "name": "onStop",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import { Lightning } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface EvChargingCardProps extends CardTileProps {\n  /** Station and charger number */\n  station: string\n  /** Battery level, 0–100 */\n  level: number\n  /** Level the charge stops at */\n  target?: number\n  /** Time left until the target */\n  timeLeft: string\n  /** Values in the bottom row, such as power, energy and cost */\n  stats: { label: string; value: string }[]\n  onStop?: () => void\n}\n\nexport function EvChargingCard({\n  station,\n  level,\n  target = 100,\n  timeLeft,\n  stats,\n  onStop,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: EvChargingCardProps) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size={size} tone={tone} data-slot=\"ev-charging-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-sm text-(--tile-soft)\">{station}</span>\n          <span className=\"flex items-center gap-1.5\">\n            <span className=\"text-3xl font-bold tracking-tight\">{level}%</span>\n            <Lightning size={18} weight=\"fill\" className=\"animate-pulse text-(--tile-accent) motion-reduce:animate-none\" />\n            <span className=\"text-sm text-(--tile-soft)\">{timeLeft}</span>\n          </span>\n        </div>\n        <Button size=\"sm\" variant={theme.dark ? 'dark-surface' : 'secondary'} onClick={onStop}>\n          停止充电\n        </Button>\n      </div>\n\n      <div className=\"relative\">\n        <div className=\"relative h-6 overflow-hidden rounded-item bg-(--tile-track)\" role=\"meter\" aria-valuenow={level} aria-label=\"电量\">\n          <span className=\"absolute inset-y-0 left-0 bg-(--tile-accent)\" style={{ width: `${level}%` }} />\n        </div>\n        {target < 100 && (\n          <span\n            className=\"absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full bg-(--tile-ink)\"\n            style={{ left: `${target}%` }}\n            aria-label={`充至 ${target}%`}\n          />\n        )}\n      </div>\n\n      <dl className=\"flex justify-between gap-3\">\n        {stats.map((s) => (\n          <div key={s.label} className=\"flex min-w-0 flex-col\">\n            <dt className=\"text-xs text-(--tile-soft)\">{s.label}</dt>\n            <dd className=\"m-0 truncate text-sm font-semibold\">{s.value}</dd>\n          </div>\n        ))}\n      </dl>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W63",
+    "slug": "coupon-card",
+    "componentName": "CouponCard",
+    "cnName": "优惠券",
+    "enName": "Coupon",
+    "slots": "面额与门槛 · 适用范围 · 有效期 · 领取按钮",
+    "slotsEn": "Amount and condition · scope · expiry date · claim button",
+    "size": "w",
+    "domain": "commerce",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "amount",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Amount or discount, such as `¥50` or `8 折`"
+      },
+      {
+        "name": "condition",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Condition under the amount"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Coupon name"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "What it can be used for"
+      },
+      {
+        "name": "expires",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Last day of use"
+      },
+      {
+        "name": "claimed",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": "Whether it is already claimed"
+      },
+      {
+        "name": "onClaim",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface CouponCardProps extends CardTileProps {\n  /** Amount or discount, such as `¥50` or `8 折` */\n  amount: string\n  /** Condition under the amount */\n  condition: string\n  /** Coupon name */\n  title: string\n  /** What it can be used for */\n  scope: string\n  /** Last day of use */\n  expires: string\n  /** Whether it is already claimed */\n  claimed?: boolean\n  onClaim?: () => void\n}\n\nexport function CouponCard({\n  amount,\n  condition,\n  title,\n  scope,\n  expires,\n  claimed: claimedProp,\n  onClaim,\n  size = 'w',\n  tone = 'coral',\n  className,\n  ...props\n}: CouponCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [claimedState, setClaimed] = React.useState(false)\n  const claimed = claimedProp ?? claimedState\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"coupon-card\"\n      className={cn('flex-row items-stretch justify-start gap-0 p-0', className)}\n      {...props}\n    >\n      <div className=\"flex w-2/5 flex-col items-center justify-center gap-1 px-4 py-6 text-center\">\n        <span className=\"text-4xl font-bold tracking-tight whitespace-nowrap\">{amount}</span>\n        <span className=\"text-sm text-(--tile-soft)\">{condition}</span>\n      </div>\n\n      <div aria-hidden className=\"flex w-0 flex-col items-center\">\n        <span className=\"-mt-2 size-4 shrink-0 rounded-full bg-glaze-canvas\" />\n        <span className=\"my-1.5 flex-1 border-l-2 border-dashed border-(--tile-track)\" />\n        <span className=\"-mb-2 size-4 shrink-0 rounded-full bg-glaze-canvas\" />\n      </div>\n\n      <div className=\"flex min-w-0 flex-1 flex-col justify-between gap-4 p-6\">\n        <div className=\"flex min-w-0 flex-col gap-0.5\">\n          <span className=\"truncate text-lg font-semibold\">{title}</span>\n          <span className=\"line-clamp-2 text-sm text-(--tile-soft)\">{scope}</span>\n        </div>\n        <div className=\"flex items-center justify-between gap-3\">\n          <span className=\"truncate text-xs text-(--tile-soft)\">{expires}</span>\n          <Button\n            size=\"sm\"\n            variant={theme.dark ? 'dark-surface' : 'primary'}\n            disabled={claimed}\n            onClick={() => {\n              setClaimed(true)\n              onClaim?.()\n            }}\n          >\n            {claimed ? '已领取' : '领取'}\n          </Button>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W64",
+    "slug": "support-ticket-card",
+    "componentName": "SupportTicketCard",
+    "cnName": "客服工单",
+    "enName": "Support Ticket",
+    "slots": "工单号与主题 · 优先级 · 回复时限 · 客户 · 接单按钮",
+    "slotsEn": "Number and subject · priority · response deadline · customer · accept button",
+    "size": "w",
+    "domain": "workspace",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/hue-tag",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "ticketNo",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Ticket number"
+      },
+      {
+        "name": "subject",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "customer",
+        "type": "{ name: string; initials: string; company?: string; hue?: Hue }",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "priority",
+        "type": "{ label: string; hue: Hue }",
+        "required": false,
+        "defaultValue": null,
+        "description": "Priority tag"
+      },
+      {
+        "name": "minutesLeft",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Minutes left in the response time agreed with the customer"
+      },
+      {
+        "name": "slaMinutes",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Full length of that response time in minutes"
+      },
+      {
+        "name": "assignee",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Person handling the ticket; shows an accept button without it"
+      },
+      {
+        "name": "onAccept",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Clock } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface SupportTicketCardProps extends CardTileProps {\n  /** Ticket number */\n  ticketNo: string\n  subject: string\n  customer: { name: string; initials: string; company?: string; hue?: Hue }\n  /** Priority tag */\n  priority?: { label: string; hue: Hue }\n  /** Minutes left in the response time agreed with the customer */\n  minutesLeft: number\n  /** Full length of that response time in minutes */\n  slaMinutes: number\n  /** Person handling the ticket; shows an accept button without it */\n  assignee?: string\n  onAccept?: () => void\n}\n\nexport function SupportTicketCard({\n  ticketNo,\n  subject,\n  customer,\n  priority,\n  minutesLeft,\n  slaMinutes,\n  assignee,\n  onAccept,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: SupportTicketCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [accepted, setAccepted] = React.useState(false)\n  const share = Math.min(1, Math.max(0, minutesLeft / slaMinutes))\n  const urgent = share < 0.25\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"support-ticket-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex min-w-0 flex-col gap-1\">\n        <div className=\"flex items-center justify-between gap-3\">\n          <span className=\"font-glaze-mono text-xs text-(--tile-soft)\">{ticketNo}</span>\n          {priority && (\n            <HueTag hue={priority.hue} size=\"xs\">\n              {priority.label}\n            </HueTag>\n          )}\n        </div>\n        <span className=\"line-clamp-2 text-base font-semibold\">{subject}</span>\n      </div>\n\n      <div className=\"flex flex-col gap-1.5\">\n        <div className=\"flex items-center gap-1.5 text-xs text-(--tile-soft)\">\n          <Clock size={14} aria-hidden />\n          <span>{minutesLeft > 0 ? `${minutesLeft} 分钟内首次回复` : '已超时'}</span>\n        </div>\n        <span className=\"h-1.5 overflow-hidden rounded-full bg-(--tile-track)\">\n          <span\n            className=\"block h-full rounded-full\"\n            style={{\n              width: `${share * 100}%`,\n              backgroundColor: urgent ? HUE_PALETTES.coral[500] : 'var(--tile-accent)',\n            }}\n          />\n        </span>\n      </div>\n\n      <div className=\"flex items-center gap-3\">\n        <Avatar hue={customer.hue} size=\"sm\">\n          <AvatarFallback>{customer.initials}</AvatarFallback>\n        </Avatar>\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <span className=\"truncate text-sm font-medium\">{customer.name}</span>\n          {customer.company && <span className=\"truncate text-xs text-(--tile-soft)\">{customer.company}</span>}\n        </div>\n        {assignee || accepted ? (\n          <span className=\"shrink-0 text-sm text-(--tile-soft)\">{assignee ?? '我'} 处理中</span>\n        ) : (\n          <Button\n            size=\"sm\"\n            variant={theme.dark ? 'dark-surface' : 'primary'}\n            onClick={() => {\n              setAccepted(true)\n              onAccept?.()\n            }}\n          >\n            接单\n          </Button>\n        )}\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W65",
+    "slug": "meeting-room-card",
+    "componentName": "MeetingRoomCard",
+    "cnName": "会议室",
+    "enName": "Meeting Room",
+    "slots": "会议室与人数 · 当前状态 · 当天占用时段 · 预订按钮",
+    "slotsEn": "Room and capacity · current status · bookings of the day · book button",
+    "size": "w",
+    "domain": "workspace",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens",
+      "@glaze/tooltip"
+    ],
+    "props": [
+      {
+        "name": "room",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Room name"
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Floor or building"
+      },
+      {
+        "name": "capacity",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Number of seats"
+      },
+      {
+        "name": "bookings",
+        "type": "MeetingRoomBooking[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Bookings of the day"
+      },
+      {
+        "name": "now",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Current time in hours, such as `13.5` for 13:30"
+      },
+      {
+        "name": "hours",
+        "type": "[start: number, end: number]",
+        "required": false,
+        "defaultValue": "[8, 20]",
+        "description": "Opening hours shown on the timeline"
+      },
+      {
+        "name": "onBook",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import { Users } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface MeetingRoomCardProps extends CardTileProps {\n  /** Room name */\n  room: string\n  /** Floor or building */\n  location: string\n  /** Number of seats */\n  capacity: number\n  /** Bookings of the day */\n  bookings: MeetingRoomBooking[]\n  /** Current time in hours, such as `13.5` for 13:30 */\n  now: number\n  /** Opening hours shown on the timeline */\n  hours?: [start: number, end: number]\n  onBook?: () => void\n}\n\nexport interface MeetingRoomBooking {\n  /** Start in hours, such as `9.5` for 9:30 */\n  start: number\n  end: number\n  title: string\n}\n\nconst clock = (hours: number) => {\n  const minutes = Math.round((hours % 1) * 60)\n  return `${Math.floor(hours)}:${String(minutes).padStart(2, '0')}`\n}\n\nexport function MeetingRoomCard({\n  room,\n  location,\n  capacity,\n  bookings,\n  now,\n  hours = [8, 20],\n  onBook,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: MeetingRoomCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [open, close] = hours\n  const toPct = (h: number) => ((Math.min(close, Math.max(open, h)) - open) / (close - open)) * 100\n  const current = bookings.find((b) => b.start <= now && now < b.end)\n  const next = bookings.filter((b) => b.start > now).sort((a, b) => a.start - b.start)[0]\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"meeting-room-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-lg font-semibold\">{room}</span>\n          <span className=\"flex items-center gap-1 text-sm text-(--tile-soft)\">\n            {location} · <Users size={14} aria-hidden /> {capacity}\n          </span>\n        </div>\n        <StatusPill status={current ? 'error' : 'normal'}>\n          {current ? `${clock(current.end)} 结束` : next ? `空闲到 ${clock(next.start)}` : '空闲'}\n        </StatusPill>\n      </div>\n\n      <div className=\"flex flex-col gap-1.5\">\n        <div className=\"relative h-8 rounded-item bg-(--tile-track)\">\n          {bookings.map((b) => (\n            <Tooltip key={b.start}>\n              <TooltipTrigger\n                render={\n                  <span\n                    className=\"absolute inset-y-0 rounded-item border-x border-(--tile-bg) bg-(--tile-accent)\"\n                    style={{ left: `${toPct(b.start)}%`, width: `${toPct(b.end) - toPct(b.start)}%` }}\n                  />\n                }\n              />\n              <TooltipContent>\n                {clock(b.start)}–{clock(b.end)} {b.title}\n              </TooltipContent>\n            </Tooltip>\n          ))}\n          <span\n            aria-hidden\n            className=\"absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full bg-(--tile-ink)\"\n            style={{ left: `${toPct(now)}%` }}\n          />\n        </div>\n        <div className=\"flex justify-between text-2xs text-(--tile-soft)\">\n          {[0, 1, 2, 3].map((i) => (\n            <span key={i}>{clock(open + ((close - open) / 3) * i)}</span>\n          ))}\n        </div>\n      </div>\n\n      <Button\n        className=\"self-start\"\n        size=\"sm\"\n        variant={theme.dark ? 'dark-surface' : current ? 'secondary' : 'primary'}\n        onClick={onBook}\n      >\n        预订\n      </Button>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W66",
+    "slug": "feature-flag-card",
+    "componentName": "FeatureFlagCard",
+    "cnName": "功能开关",
+    "enName": "Feature Flag",
+    "slots": "开关名称与环境 · 启用状态 · 放量比例 · 始终开启的人群",
+    "slotsEn": "Key and environment · on or off · rollout percentage · segments always on",
+    "size": "w",
+    "domain": "ops",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/hue-tag",
+      "@glaze/slider",
+      "@glaze/style",
+      "@glaze/switch",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "flagKey",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Key used in code"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "What the flag controls"
+      },
+      {
+        "name": "environment",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Environment tag"
+      },
+      {
+        "name": "defaultEnabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": ""
+      },
+      {
+        "name": "defaultRollout",
+        "type": "number",
+        "required": false,
+        "defaultValue": "100",
+        "description": "Share of users that get the feature, 0–100"
+      },
+      {
+        "name": "segments",
+        "type": "string[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Groups that always get it"
+      },
+      {
+        "name": "onChange",
+        "type": "(state: { enabled: boolean; rollout: number }) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { Slider } from '@/components/ui/slider'\nimport { Switch } from '@/components/ui/switch'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface FeatureFlagCardProps extends CardTileProps {\n  /** Key used in code */\n  flagKey: string\n  /** What the flag controls */\n  description: string\n  /** Environment tag */\n  environment?: string\n  defaultEnabled?: boolean\n  /** Share of users that get the feature, 0–100 */\n  defaultRollout?: number\n  /** Groups that always get it */\n  segments?: string[]\n  onChange?: (state: { enabled: boolean; rollout: number }) => void\n}\n\nexport function FeatureFlagCard({\n  flagKey,\n  description,\n  environment,\n  defaultEnabled = true,\n  defaultRollout = 100,\n  segments = [],\n  onChange,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: FeatureFlagCardProps) {\n  const [enabled, setEnabled] = React.useState(defaultEnabled)\n  const [rollout, setRollout] = React.useState(defaultRollout)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"feature-flag-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"flex min-w-0 flex-col gap-0.5\">\n          <span className=\"flex items-center gap-2\">\n            <code className=\"truncate font-glaze-mono text-base font-semibold\">{flagKey}</code>\n            {environment && (\n              <HueTag tone=\"neutral\" size=\"xs\">\n                {environment}\n              </HueTag>\n            )}\n          </span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">{description}</span>\n        </div>\n        <Switch\n          checked={enabled}\n          aria-label={flagKey}\n          onCheckedChange={(next) => {\n            setEnabled(next)\n            onChange?.({ enabled: next, rollout })\n          }}\n        />\n      </div>\n\n      <div className=\"flex items-center gap-4\">\n        <Slider\n          className=\"flex-1\"\n          aria-label=\"放量比例\"\n          value={rollout}\n          disabled={!enabled}\n          onValueChange={(next) => setRollout(next as number)}\n          onValueCommitted={(next) => onChange?.({ enabled, rollout: next as number })}\n        />\n        <span className={cn('w-14 text-right text-2xl font-semibold tracking-tight', !enabled && 'text-(--tile-soft)')}>\n          {enabled ? rollout : 0}%\n        </span>\n      </div>\n\n      {segments.length > 0 && (\n        <div className=\"flex flex-wrap items-center gap-1.5 text-xs text-(--tile-soft)\">\n          <span>始终开启</span>\n          {segments.map((s) => (\n            <HueTag key={s} size=\"xs\">\n              {s}\n            </HueTag>\n          ))}\n        </div>\n      )}\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W67",
+    "slug": "loan-repayment-card",
+    "componentName": "LoanRepaymentCard",
+    "cnName": "贷款还款",
+    "enName": "Loan Repayment",
+    "slots": "剩余本金 · 已还期数 · 下期应还 · 提前还款",
+    "slotsEn": "Principal left · installments paid · next payment · repay early",
+    "size": "w",
+    "domain": "finance",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/progress",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Loan name"
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "required": false,
+        "defaultValue": null,
+        "description": "Icon in front of the name"
+      },
+      {
+        "name": "terms",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Interest rate and repayment method"
+      },
+      {
+        "name": "remaining",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Amount still owed"
+      },
+      {
+        "name": "paidPeriods",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Installments paid"
+      },
+      {
+        "name": "totalPeriods",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Number of installments"
+      },
+      {
+        "name": "next",
+        "type": "{ date: string; amount: number }",
+        "required": true,
+        "defaultValue": null,
+        "description": "Next installment"
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'¥'",
+        "description": ""
+      },
+      {
+        "name": "onRepay",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import type * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Progress } from '@/components/ui/progress'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface LoanRepaymentCardProps extends CardTileProps {\n  /** Loan name */\n  title: string\n  /** Icon in front of the name */\n  icon?: React.ReactNode\n  /** Interest rate and repayment method */\n  terms?: string\n  /** Amount still owed */\n  remaining: number\n  /** Installments paid */\n  paidPeriods: number\n  /** Number of installments */\n  totalPeriods: number\n  /** Next installment */\n  next: { date: string; amount: number }\n  currency?: string\n  onRepay?: () => void\n}\n\nexport function LoanRepaymentCard({\n  title,\n  icon,\n  terms,\n  remaining,\n  paidPeriods,\n  totalPeriods,\n  next,\n  currency = '¥',\n  onRepay,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: LoanRepaymentCardProps) {\n  const theme = TILE_THEMES[tone]\n  const money = (value: number) => `${currency}${value.toLocaleString('en-US')}`\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"loan-repayment-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <div className=\"flex min-w-0 items-center gap-3\">\n          {icon}\n          <div className=\"flex min-w-0 flex-col\">\n            <span className=\"truncate text-base font-semibold\">{title}</span>\n            {terms && <span className=\"truncate text-sm text-(--tile-soft)\">{terms}</span>}\n          </div>\n        </div>\n        <div className=\"flex shrink-0 flex-col items-end\">\n          <span className=\"text-2xl font-semibold tracking-tight\">{money(remaining)}</span>\n          <span className=\"text-xs text-(--tile-soft)\">剩余本金</span>\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-1.5\">\n        <Progress value={paidPeriods} max={totalPeriods} size=\"md\" aria-label={title} />\n        <span className=\"text-xs text-(--tile-soft)\">\n          已还 {paidPeriods} / {totalPeriods} 期\n        </span>\n      </div>\n\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"truncate text-sm\">\n          {next.date} 应还 <span className=\"font-semibold\">{money(next.amount)}</span>\n        </span>\n        <Button size=\"sm\" variant={theme.dark ? 'dark-surface' : 'secondary'} onClick={onRepay}>\n          提前还款\n        </Button>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W68",
+    "slug": "live-stream-card",
+    "componentName": "LiveStreamCard",
+    "cnName": "直播数据",
+    "enName": "Live Stream",
+    "slots": "直播时长 · 当前观看人数 · 人数走势 · 点赞与成交",
+    "slotsEn": "Time on air · current viewers · viewer trend · likes and sales",
+    "size": "w",
+    "domain": "social",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/rolling-number",
+      "@glaze/spark-chart",
+      "@glaze/status-dot",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Stream title"
+      },
+      {
+        "name": "duration",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Time on air"
+      },
+      {
+        "name": "viewers",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "People watching now"
+      },
+      {
+        "name": "trend",
+        "type": "number[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Viewers over time, oldest first"
+      },
+      {
+        "name": "stats",
+        "type": "{ label: string; value: string }[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Totals so far, such as peak viewers, likes and sales"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { RollingNumber } from '@/components/ui/rolling-number'\nimport { SparkChart } from '@/components/ui/spark-chart'\nimport { StatusDot } from '@/components/ui/status-dot'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface LiveStreamCardProps extends CardTileProps {\n  /** Stream title */\n  title: string\n  /** Time on air */\n  duration: string\n  /** People watching now */\n  viewers: number\n  /** Viewers over time, oldest first */\n  trend: number[]\n  /** Totals so far, such as peak viewers, likes and sales */\n  stats: { label: string; value: string }[]\n}\n\nexport function LiveStreamCard({\n  title,\n  duration,\n  viewers,\n  trend,\n  stats,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: LiveStreamCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"live-stream-card\" className={cn('gap-3', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"flex min-w-0 items-center gap-2\">\n          <StatusDot status=\"error\" mode=\"ripple\" />\n          <span className=\"truncate text-base font-semibold\">{title}</span>\n        </span>\n        <span className=\"shrink-0 text-sm text-(--tile-soft)\">{duration}</span>\n      </div>\n\n      <div className=\"flex items-end justify-between gap-6\">\n        <div className=\"flex shrink-0 flex-col\">\n          <RollingNumber value={viewers} className=\"text-4xl font-bold tracking-tight\" />\n          <span className=\"text-xs text-(--tile-soft)\">正在观看</span>\n        </div>\n        <SparkChart data={trend} variant=\"area\" tone={tone} label=\"观看人数\" className=\"h-14 min-w-0 flex-1\" />\n      </div>\n\n      <dl className=\"flex justify-between gap-3\">\n        {stats.map((s) => (\n          <div key={s.label} className=\"flex min-w-0 items-baseline gap-1.5 text-sm\">\n            <dt className=\"text-(--tile-soft)\">{s.label}</dt>\n            <dd className=\"m-0 truncate font-semibold\">{s.value}</dd>\n          </div>\n        ))}\n      </dl>\n    </Tile>\n  )\n}\n"
+  },
+  {
     "code": "T1",
     "slug": "bar-list-card",
     "componentName": "BarListCard",
@@ -8613,6 +9754,545 @@
       }
     ],
     "sourceCode": "import * as React from 'react'\nimport { ArrowCounterClockwise } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport {\n  ScrubSlider,\n  ScrubSliderGroup,\n  ScrubSliderInput,\n  ScrubSliderLabel,\n} from '@/components/ui/scrub-slider'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface PhotoAdjustments {\n  /** Brightness, -100 to 100 */\n  exposure: number\n  /** Contrast, -100 to 100 */\n  contrast: number\n  /** Color strength, -100 to 100 */\n  saturation: number\n}\n\nexport interface PhotoAdjustCardProps extends CardTileProps {\n  /** Card title */\n  title?: string\n  /** Photo URL */\n  src: string\n  /** Describes the photo */\n  alt: string\n  /** Initial adjustments; 0 keeps the photo as it is */\n  defaultAdjustments?: Partial<PhotoAdjustments>\n  /** Called while a value changes */\n  onAdjustmentsChange?: (adjustments: PhotoAdjustments) => void\n}\n\nconst ORIGINAL: PhotoAdjustments = { exposure: 0, contrast: 0, saturation: 0 }\n\nconst CONTROLS: { key: keyof PhotoAdjustments; label: string }[] = [\n  { key: 'exposure', label: '曝光' },\n  { key: 'contrast', label: '对比度' },\n  { key: 'saturation', label: '饱和度' },\n]\n\nexport function PhotoAdjustCard({\n  title = '照片调整',\n  src,\n  alt,\n  defaultAdjustments,\n  onAdjustmentsChange,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: PhotoAdjustCardProps) {\n  const [adjustments, setAdjustments] = React.useState({ ...ORIGINAL, ...defaultAdjustments })\n  const { exposure, contrast, saturation } = adjustments\n  const edited = CONTROLS.some(({ key }) => adjustments[key] !== 0)\n\n  const apply = (next: PhotoAdjustments) => {\n    setAdjustments(next)\n    onAdjustmentsChange?.(next)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"photo-adjust-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-base font-semibold\">{title}</span>\n        <Button\n          size=\"icon\"\n          variant=\"ghost\"\n          aria-label=\"恢复原图\"\n          disabled={!edited}\n          onClick={() => apply(ORIGINAL)}\n          className=\"-my-1 size-8\"\n        >\n          <ArrowCounterClockwise size={16} weight=\"bold\" />\n        </Button>\n      </div>\n\n      <img\n        src={src}\n        alt={alt}\n        className=\"min-h-36 w-full flex-1 basis-0 rounded-inner object-cover\"\n        style={{\n          filter: `brightness(${1 + exposure / 200}) contrast(${1 + contrast / 200}) saturate(${1 + saturation / 100})`,\n        }}\n      />\n\n      <ScrubSliderGroup surface={tone === 'white' ? 'soft' : 'white'}>\n        {CONTROLS.map(({ key, label }) => (\n          <ScrubSlider\n            key={key}\n            min={-100}\n            max={100}\n            value={adjustments[key]}\n            format={{ signDisplay: 'exceptZero' }}\n            onValueChange={(value) => apply({ ...adjustments, [key]: value })}\n          >\n            <ScrubSliderLabel>{label}</ScrubSliderLabel>\n            <ScrubSliderInput />\n          </ScrubSlider>\n        ))}\n      </ScrubSliderGroup>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T25",
+    "slug": "nutrition-card",
+    "componentName": "NutritionCard",
+    "cnName": "营养摄入",
+    "enName": "Nutrition",
+    "slots": "剩余热量环 · 蛋白质、碳水、脂肪 · 三餐明细",
+    "slotsEn": "Calories left · protein, carbs, and fat · meals of the day",
+    "size": "t",
+    "domain": "health",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/progress",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'今日摄入'",
+        "description": ""
+      },
+      {
+        "name": "calories",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Calories eaten today"
+      },
+      {
+        "name": "goal",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Calorie goal of the day"
+      },
+      {
+        "name": "nutrients",
+        "type": "Nutrient[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Protein, carbs and fat in grams"
+      },
+      {
+        "name": "meals",
+        "type": "{ name: string; items: string; calories: number }[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Meals of the day"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Progress, ProgressRing } from '@/components/ui/progress'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport type { Hue } from '@/lib/tokens'\n\nexport interface NutritionCardProps extends CardTileProps {\n  title?: string\n  /** Calories eaten today */\n  calories: number\n  /** Calorie goal of the day */\n  goal: number\n  /** Protein, carbs and fat in grams */\n  nutrients: Nutrient[]\n  /** Meals of the day */\n  meals?: { name: string; items: string; calories: number }[]\n}\n\nexport interface Nutrient {\n  label: string\n  /** Grams eaten */\n  value: number\n  /** Grams planned */\n  goal: number\n  hue: Hue\n}\n\nexport function NutritionCard({\n  title = '今日摄入',\n  calories,\n  goal,\n  nutrients,\n  meals = [],\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: NutritionCardProps) {\n  const left = goal - calories\n  return (\n    <Tile size={size} tone={tone} data-slot=\"nutrition-card\" className={cn('justify-start gap-5', className)} {...props}>\n      <span className=\"text-base font-semibold\">{title}</span>\n\n      <div className=\"flex items-center gap-5\">\n        <ProgressRing value={calories} max={goal} size={96} strokeWidth={9} aria-label={title}>\n          <span className=\"flex flex-col items-center leading-none\">\n            <span className=\"text-xl font-semibold\">{Math.abs(left).toLocaleString('en-US')}</span>\n            <span className=\"mt-1 text-2xs text-(--tile-soft)\">{left >= 0 ? '还可以吃' : '超出'}</span>\n          </span>\n        </ProgressRing>\n        <ul className=\"m-0 flex min-w-0 flex-1 list-none flex-col gap-2.5 p-0\">\n          {nutrients.map((n) => (\n            <li key={n.label} className=\"flex flex-col gap-1\">\n              <span className=\"flex justify-between gap-2 text-xs\">\n                <span className=\"truncate\">{n.label}</span>\n                <span className=\"shrink-0 text-(--tile-soft)\">\n                  {n.value}/{n.goal} g\n                </span>\n              </span>\n              <Progress value={Math.min(n.value, n.goal)} max={n.goal} hue={n.hue} size=\"sm\" aria-label={n.label} />\n            </li>\n          ))}\n        </ul>\n      </div>\n\n      {meals.length > 0 && (\n        <ul className=\"m-0 mt-auto flex list-none flex-col gap-3 p-0\">\n          {meals.map((meal) => (\n            <li key={meal.name} className=\"flex items-center justify-between gap-3\">\n              <span className=\"flex min-w-0 flex-col\">\n                <span className=\"text-sm font-medium\">{meal.name}</span>\n                <span className=\"truncate text-xs text-(--tile-soft)\">{meal.items}</span>\n              </span>\n              <span className=\"shrink-0 text-sm text-(--tile-soft)\">{meal.calories} 千卡</span>\n            </li>\n          ))}\n        </ul>\n      )}\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T26",
+    "slug": "quiz-card",
+    "componentName": "QuizCard",
+    "cnName": "随堂测验",
+    "enName": "Quiz",
+    "slots": "题目进度 · 选项与对错 · 成绩",
+    "slotsEn": "Question progress · options with right or wrong · score",
+    "size": "t",
+    "domain": "learning",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "questions",
+        "type": "QuizQuestion[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Questions in order"
+      },
+      {
+        "name": "onFinish",
+        "type": "(score: number) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called with the number of right answers after the last question"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { CheckCircle, XCircle } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { alpha, glass, HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'\n\nexport interface QuizCardProps extends CardTileProps {\n  /** Questions in order */\n  questions: QuizQuestion[]\n  /** Called with the number of right answers after the last question */\n  onFinish?: (score: number) => void\n}\n\nexport interface QuizQuestion {\n  question: string\n  options: string[]\n  /** Index of the right option */\n  answer: number\n}\n\nexport function QuizCard({ questions, onFinish, size = 't', tone = 'white', className, ...props }: QuizCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [index, setIndex] = React.useState(0)\n  const [picked, setPicked] = React.useState<number | null>(null)\n  const [score, setScore] = React.useState(0)\n  const [finished, setFinished] = React.useState(false)\n  const { question, options, answer } = questions[index]!\n  const last = index === questions.length - 1\n  const idle = theme.dark ? alpha(theme.ink, 10) : theme.id === 'white' ? 'var(--glaze-n25)' : glass(0.6)\n\n  const pick = (i: number) => {\n    setPicked(i)\n    if (i === answer) setScore((s) => s + 1)\n  }\n\n  const next = () => {\n    setPicked(null)\n    if (last) {\n      setFinished(true)\n      onFinish?.(score)\n    } else {\n      setIndex((i) => i + 1)\n    }\n  }\n\n  const restart = () => {\n    setIndex(0)\n    setScore(0)\n    setFinished(false)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"quiz-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex gap-1\" role=\"img\" aria-label={`第 ${index + 1} / ${questions.length} 题`}>\n        {questions.map((_, i) => (\n          <span\n            key={i}\n            className={cn('h-1.5 flex-1 rounded-full', i < index || finished ? 'bg-(--tile-accent)' : 'bg-(--tile-track)')}\n          />\n        ))}\n      </div>\n\n      {finished ? (\n        <div className=\"flex flex-1 flex-col items-center justify-center gap-1 text-center\">\n          <span className=\"text-5xl font-bold tracking-tight\">\n            {score}/{questions.length}\n          </span>\n          <span className=\"text-sm text-(--tile-soft)\">答对</span>\n        </div>\n      ) : (\n        <>\n          <span className=\"text-base font-semibold\">{question}</span>\n          <div className=\"flex flex-1 flex-col gap-2\">\n            {options.map((option, i) => {\n              const right = picked !== null && i === answer\n              const wrong = picked === i && i !== answer\n              const palette = right ? HUE_PALETTES.mint : wrong ? HUE_PALETTES.coral : undefined\n              return (\n                <button\n                  key={option}\n                  type=\"button\"\n                  disabled={picked !== null}\n                  onClick={() => pick(i)}\n                  className=\"flex min-h-11 cursor-pointer items-center gap-3 rounded-inner px-4 py-2 text-left text-sm font-medium outline-none hover:brightness-[0.97] focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-default disabled:hover:brightness-100\"\n                  style={{ backgroundColor: palette?.[100] ?? idle, color: palette?.[900] }}\n                >\n                  <span className=\"flex-1\">{option}</span>\n                  {right && <CheckCircle size={18} weight=\"fill\" aria-label=\"正确答案\" />}\n                  {wrong && <XCircle size={18} weight=\"fill\" aria-label=\"答错了\" />}\n                </button>\n              )\n            })}\n          </div>\n        </>\n      )}\n\n      <Button\n        size=\"md\"\n        variant={theme.dark ? 'dark-surface' : 'primary'}\n        disabled={!finished && picked === null}\n        onClick={finished ? restart : next}\n      >\n        {finished ? '再来一次' : last ? '看成绩' : '下一题'}\n      </Button>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T27",
+    "slug": "transit-board-card",
+    "componentName": "TransitBoardCard",
+    "cnName": "公交到站",
+    "enName": "Transit Board",
+    "slots": "站名 · 线路与方向 · 到站分钟数 · 下一班",
+    "slotsEn": "Stop · lines and directions · minutes to arrival · next departure",
+    "size": "t",
+    "domain": "travel",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "stop",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Stop name"
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Walking distance or stop number"
+      },
+      {
+        "name": "departures",
+        "type": "TransitDeparture[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Lines that stop here"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface TransitBoardCardProps extends CardTileProps {\n  /** Stop name */\n  stop: string\n  /** Walking distance or stop number */\n  subtitle?: string\n  /** Lines that stop here */\n  departures: TransitDeparture[]\n}\n\nexport interface TransitDeparture {\n  /** Line number */\n  line: string\n  /** Last stop in this direction */\n  destination: string\n  /** Minutes until the next one; 0 means it is arriving */\n  minutes: number\n  /** Minutes until the one after it */\n  following?: number\n  hue?: Hue\n}\n\nexport function TransitBoardCard({\n  stop,\n  subtitle,\n  departures,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: TransitBoardCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"transit-board-card\" className={cn('justify-start gap-5', className)} {...props}>\n      <div className=\"flex min-w-0 flex-col\">\n        <span className=\"truncate text-lg font-semibold\">{stop}</span>\n        {subtitle && <span className=\"truncate text-sm text-(--tile-soft)\">{subtitle}</span>}\n      </div>\n\n      <ul className=\"m-0 flex flex-1 list-none flex-col justify-between gap-4 p-0\">\n        {departures.map((d) => {\n          const palette = HUE_PALETTES[d.hue ?? 'accent']\n          return (\n            <li key={`${d.line}-${d.destination}`} className=\"flex items-center gap-3\">\n              <span\n                className=\"grid h-9 min-w-14 shrink-0 place-items-center rounded-item px-2 text-sm font-semibold\"\n                style={{ backgroundColor: palette[500], color: 'var(--glaze-on-accent)' }}\n              >\n                {d.line}\n              </span>\n              <span className=\"min-w-0 flex-1 truncate text-sm\">{d.destination}</span>\n              <span className=\"flex shrink-0 flex-col items-end\">\n                <span className=\"text-base font-semibold\">{d.minutes === 0 ? '进站' : `${d.minutes} 分`}</span>\n                {d.following !== undefined && (\n                  <span className=\"text-xs text-(--tile-soft)\">下一班 {d.following} 分</span>\n                )}\n              </span>\n            </li>\n          )\n        })}\n      </ul>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T28",
+    "slug": "product-card",
+    "componentName": "ProductCard",
+    "cnName": "商品",
+    "enName": "Product",
+    "slots": "商品图 · 颜色选择 · 价格与评分 · 收藏 · 加入购物车",
+    "slotsEn": "Picture · color options · price and rating · favorite · add to cart",
+    "size": "t",
+    "domain": "commerce",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "price",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Price with its currency"
+      },
+      {
+        "name": "originalPrice",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Price before the discount"
+      },
+      {
+        "name": "rating",
+        "type": "{ score: number; count: string }",
+        "required": false,
+        "defaultValue": null,
+        "description": "Average score and number of reviews"
+      },
+      {
+        "name": "colors",
+        "type": "ProductColor[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Picture per color; the area behind it follows the color"
+      },
+      {
+        "name": "onAddToCart",
+        "type": "(color: ProductColor) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "onFavoriteChange",
+        "type": "(favorite: boolean) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Heart, Star } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface ProductCardProps extends CardTileProps {\n  name: string\n  /** Price with its currency */\n  price: string\n  /** Price before the discount */\n  originalPrice?: string\n  /** Average score and number of reviews */\n  rating?: { score: number; count: string }\n  /** Picture per color; the area behind it follows the color */\n  colors: ProductColor[]\n  onAddToCart?: (color: ProductColor) => void\n  onFavoriteChange?: (favorite: boolean) => void\n}\n\nexport interface ProductColor {\n  name: string\n  hue: Hue\n  /** Photo or illustration of the product in this color */\n  media: React.ReactNode\n}\n\nexport function ProductCard({\n  name,\n  price,\n  originalPrice,\n  rating,\n  colors,\n  onAddToCart,\n  onFavoriteChange,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: ProductCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [selected, setSelected] = React.useState(0)\n  const [favorite, setFavorite] = React.useState(false)\n  const color = colors[selected]!\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"product-card\" className={cn('gap-4', className)} {...props}>\n      <div\n        className=\"relative -m-3 mb-0 grid min-h-44 flex-1 place-items-center overflow-hidden rounded-inner transition-colors duration-200\"\n        style={{ backgroundColor: HUE_PALETTES[color.hue][100] }}\n      >\n        {color.media}\n        <Button\n          size=\"icon\"\n          variant=\"ghost\"\n          className=\"absolute top-2 right-2\"\n          aria-label=\"收藏\"\n          aria-pressed={favorite}\n          onClick={() => {\n            setFavorite(!favorite)\n            onFavoriteChange?.(!favorite)\n          }}\n        >\n          <Heart\n            size={18}\n            weight={favorite ? 'fill' : 'regular'}\n            style={favorite ? { color: HUE_PALETTES.coral[500] } : undefined}\n          />\n        </Button>\n      </div>\n\n      <div className=\"flex flex-col gap-2\">\n        <div className=\"flex items-start justify-between gap-3\">\n          <span className=\"line-clamp-2 text-base font-semibold\">{name}</span>\n          {rating && (\n            <span className=\"flex shrink-0 items-center gap-1 text-sm text-(--tile-soft)\">\n              <Star size={14} weight=\"fill\" style={{ color: HUE_PALETTES.lemon[500] }} aria-hidden />\n              {rating.score} ({rating.count})\n            </span>\n          )}\n        </div>\n        <div className=\"flex items-center gap-2\" role=\"radiogroup\" aria-label=\"颜色\">\n          {colors.map((c, i) => (\n            <button\n              key={c.name}\n              type=\"button\"\n              role=\"radio\"\n              aria-checked={i === selected}\n              aria-label={c.name}\n              onClick={() => setSelected(i)}\n              className={cn(\n                'glaze-hit-area size-6 cursor-pointer rounded-full border-2 border-(--tile-bg) outline-none [--glaze-hit-size:32px] focus-visible:ring-2 focus-visible:ring-glaze-accent-500',\n                i === selected && 'ring-2 ring-(--tile-ink)',\n              )}\n              style={{ backgroundColor: HUE_PALETTES[c.hue][500] }}\n            />\n          ))}\n          <span className=\"ml-1 text-sm text-(--tile-soft)\">{color.name}</span>\n        </div>\n      </div>\n\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"flex min-w-0 items-baseline gap-1.5\">\n          <span className=\"text-xl font-semibold tracking-tight\">{price}</span>\n          {originalPrice && <s className=\"truncate text-sm text-(--tile-soft)\">{originalPrice}</s>}\n        </span>\n        <Button variant={theme.dark ? 'dark-surface' : 'primary'} onClick={() => onAddToCart?.(color)}>\n          加入购物车\n        </Button>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T29",
+    "slug": "cart-summary-card",
+    "componentName": "CartSummaryCard",
+    "cnName": "购物车",
+    "enName": "Cart Summary",
+    "slots": "商品与数量 · 运费 · 合计 · 去结算",
+    "slotsEn": "Products and quantities · shipping · total · checkout button",
+    "size": "t",
+    "domain": "commerce",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/number-field",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'购物车'",
+        "description": ""
+      },
+      {
+        "name": "items",
+        "type": "CartItem[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Products in the cart; setting a quantity to 0 removes the line"
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'¥'",
+        "description": ""
+      },
+      {
+        "name": "freeShippingFrom",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Order value from which shipping is free"
+      },
+      {
+        "name": "shipping",
+        "type": "number",
+        "required": false,
+        "defaultValue": "0",
+        "description": "Shipping cost below that value"
+      },
+      {
+        "name": "onCheckout",
+        "type": "(items: CartItem[]) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport {\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n  NumberFieldRoot,\n} from '@/components/ui/number-field'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface CartSummaryCardProps extends CardTileProps {\n  title?: string\n  /** Products in the cart; setting a quantity to 0 removes the line */\n  items: CartItem[]\n  currency?: string\n  /** Order value from which shipping is free */\n  freeShippingFrom?: number\n  /** Shipping cost below that value */\n  shipping?: number\n  onCheckout?: (items: CartItem[]) => void\n}\n\nexport interface CartItem {\n  id: string\n  name: string\n  /** Size, color or other variant */\n  variant?: string\n  price: number\n  quantity: number\n}\n\nexport function CartSummaryCard({\n  title = '购物车',\n  items: initial,\n  currency = '¥',\n  freeShippingFrom,\n  shipping = 0,\n  onCheckout,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: CartSummaryCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [items, setItems] = React.useState(initial)\n  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)\n  const missing = freeShippingFrom !== undefined ? freeShippingFrom - subtotal : 0\n  const total = subtotal + (missing > 0 ? shipping : 0)\n  const money = (value: number) => `${currency}${value.toLocaleString('en-US')}`\n\n  const setQuantity = (id: string, quantity: number) =>\n    setItems((prev) => prev.flatMap((it) => (it.id !== id ? [it] : quantity > 0 ? [{ ...it, quantity }] : [])))\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"cart-summary-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"text-base font-semibold\">{title}</span>\n        <span className=\"text-xs text-(--tile-soft)\">{items.reduce((n, it) => n + it.quantity, 0)} 件</span>\n      </div>\n\n      {items.length === 0 ? (\n        <span className=\"flex-1 content-center text-center text-sm text-(--tile-soft)\">还没有商品</span>\n      ) : (\n        <ul className=\"m-0 flex flex-1 list-none flex-col gap-4 p-0\">\n          {items.map((item) => (\n            <li key={item.id} className=\"flex items-center gap-3\">\n              <span className=\"flex min-w-0 flex-1 flex-col\">\n                <span className=\"truncate text-sm font-medium\">{item.name}</span>\n                <span className=\"truncate text-xs text-(--tile-soft)\">\n                  {[item.variant, money(item.price)].filter(Boolean).join(' · ')}\n                </span>\n              </span>\n              <NumberFieldRoot value={item.quantity} min={0} max={99} onValueChange={(v) => setQuantity(item.id, v ?? 1)}>\n                <NumberFieldGroup className=\"h-8 p-0.5\" surface={theme.id === 'white' ? 'soft' : 'white'}>\n                  <NumberFieldDecrement className=\"size-7\" aria-label={`减少 ${item.name}`} />\n                  <NumberFieldInput className=\"w-8 min-w-8 text-sm\" aria-label={`${item.name} 数量`} />\n                  <NumberFieldIncrement className=\"size-7\" aria-label={`增加 ${item.name}`} />\n                </NumberFieldGroup>\n              </NumberFieldRoot>\n            </li>\n          ))}\n        </ul>\n      )}\n\n      <div className=\"flex flex-col gap-1.5 text-sm\">\n        <div className=\"flex justify-between text-(--tile-soft)\">\n          <span>运费</span>\n          <span>{missing > 0 ? money(shipping) : '免运费'}</span>\n        </div>\n        {missing > 0 && items.length > 0 && (\n          <span className=\"text-xs text-(--tile-soft)\">再买 {money(missing)} 免运费</span>\n        )}\n        <div className=\"flex items-baseline justify-between\">\n          <span className=\"font-medium\">合计</span>\n          <span className=\"text-xl font-semibold tracking-tight\">{money(items.length ? total : 0)}</span>\n        </div>\n      </div>\n\n      <Button\n        variant={theme.dark ? 'dark-surface' : 'primary'}\n        disabled={items.length === 0}\n        onClick={() => onCheckout?.(items)}\n      >\n        去结算\n      </Button>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T30",
+    "slug": "review-summary-card",
+    "componentName": "ReviewSummaryCard",
+    "cnName": "评价汇总",
+    "enName": "Review Summary",
+    "slots": "平均分 · 五档评分分布 · 高频关键词",
+    "slotsEn": "Average score · distribution of five ratings · frequent keywords",
+    "size": "t",
+    "domain": "commerce",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/hue-tag",
+      "@glaze/rating",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'用户评价'",
+        "description": ""
+      },
+      {
+        "name": "score",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Average score out of 5"
+      },
+      {
+        "name": "distribution",
+        "type": "[number, number, number, number, number]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Number of reviews for 5, 4, 3, 2 and 1 stars"
+      },
+      {
+        "name": "keywords",
+        "type": "{ label: string; count: number }[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Points mentioned most often"
+      }
+    ],
+    "sourceCode": "import { Star } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { Rating } from '@/components/ui/rating'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface ReviewSummaryCardProps extends CardTileProps {\n  title?: string\n  /** Average score out of 5 */\n  score: number\n  /** Number of reviews for 5, 4, 3, 2 and 1 stars */\n  distribution: [number, number, number, number, number]\n  /** Points mentioned most often */\n  keywords?: { label: string; count: number }[]\n}\n\nexport function ReviewSummaryCard({\n  title = '用户评价',\n  score,\n  distribution,\n  keywords = [],\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: ReviewSummaryCardProps) {\n  const total = distribution.reduce((sum, n) => sum + n, 0)\n  return (\n    <Tile size={size} tone={tone} data-slot=\"review-summary-card\" className={cn('justify-start gap-5', className)} {...props}>\n      <span className=\"text-base font-semibold\">{title}</span>\n\n      <div className=\"flex items-center gap-4\">\n        <span className=\"text-5xl font-bold tracking-tight\">{score.toFixed(1)}</span>\n        <div className=\"flex flex-col gap-1\">\n          <Rating value={score} readOnly allowHalf size=\"sm\" hue=\"lemon\" aria-label={`${score} 分`} />\n          <span className=\"text-xs text-(--tile-soft)\">{total.toLocaleString('en-US')} 条评价</span>\n        </div>\n      </div>\n\n      <ul className=\"m-0 flex list-none flex-col gap-2.5 p-0\">\n        {distribution.map((count, i) => {\n          const pct = total ? Math.round((count / total) * 100) : 0\n          return (\n            <li key={i} className=\"flex items-center gap-2.5 text-xs\">\n              <span className=\"flex w-6 shrink-0 items-center gap-0.5 text-(--tile-soft)\">\n                {5 - i}\n                <Star size={10} weight=\"fill\" aria-label=\"星\" />\n              </span>\n              <span className=\"h-2 flex-1 overflow-hidden rounded-full bg-(--tile-track)\">\n                <span className=\"block h-full rounded-full bg-(--tile-accent)\" style={{ width: `${pct}%` }} />\n              </span>\n              <span className=\"w-8 shrink-0 text-right text-(--tile-soft)\">{pct}%</span>\n            </li>\n          )\n        })}\n      </ul>\n\n      {keywords.length > 0 && (\n        <div className=\"mt-auto flex flex-wrap gap-1.5\">\n          {keywords.map((k) => (\n            <HueTag key={k.label} tone=\"neutral\" size=\"sm\">\n              {k.label} {k.count}\n            </HueTag>\n          ))}\n        </div>\n      )}\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T31",
+    "slug": "split-bill-card",
+    "componentName": "SplitBillCard",
+    "cnName": "分摊账单",
+    "enName": "Split Bill",
+    "slots": "总额与已收 · 每人金额 · 付款状态 · 提醒按钮",
+    "slotsEn": "Total and received · amount per person · payment status · remind button",
+    "size": "t",
+    "domain": "finance",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "What was paid for"
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Date or place"
+      },
+      {
+        "name": "people",
+        "type": "SplitBillPerson[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'¥'",
+        "description": ""
+      },
+      {
+        "name": "onRemind",
+        "type": "(person: SplitBillPerson) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when someone is reminded to pay"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Check } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface SplitBillCardProps extends CardTileProps {\n  /** What was paid for */\n  title: string\n  /** Date or place */\n  subtitle?: string\n  people: SplitBillPerson[]\n  currency?: string\n  /** Called when someone is reminded to pay */\n  onRemind?: (person: SplitBillPerson) => void\n}\n\nexport interface SplitBillPerson {\n  name: string\n  initials: string\n  amount: number\n  paid?: boolean\n  hue?: Hue\n}\n\nexport function SplitBillCard({\n  title,\n  subtitle,\n  people,\n  currency = '¥',\n  onRemind,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: SplitBillCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [reminded, setReminded] = React.useState<string[]>([])\n  const total = people.reduce((sum, p) => sum + p.amount, 0)\n  const received = people.reduce((sum, p) => (p.paid ? sum + p.amount : sum), 0)\n  const money = (value: number) => `${currency}${value.toLocaleString('en-US')}`\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"split-bill-card\" className={cn('justify-start gap-5', className)} {...props}>\n      <div className=\"flex flex-col gap-3\">\n        <div className=\"flex items-start justify-between gap-3\">\n          <div className=\"flex min-w-0 flex-col\">\n            <span className=\"truncate text-base font-semibold\">{title}</span>\n            {subtitle && <span className=\"truncate text-sm text-(--tile-soft)\">{subtitle}</span>}\n          </div>\n          <span className=\"shrink-0 text-2xl font-semibold tracking-tight\">{money(total)}</span>\n        </div>\n        <div className=\"flex flex-col gap-1.5\">\n          <span className=\"h-2 overflow-hidden rounded-full bg-(--tile-track)\">\n            <span\n              className=\"block h-full rounded-full bg-(--tile-accent)\"\n              style={{ width: `${total ? (received / total) * 100 : 0}%` }}\n            />\n          </span>\n          <span className=\"text-xs text-(--tile-soft)\">\n            已收 {money(received)}，还差 {money(total - received)}\n          </span>\n        </div>\n      </div>\n\n      <ul className=\"m-0 flex flex-1 list-none flex-col justify-between gap-3 p-0\">\n        {people.map((p) => (\n          <li key={p.name} className=\"flex h-8 items-center gap-3\">\n            <Avatar hue={p.hue} size=\"sm\">\n              <AvatarFallback>{p.initials}</AvatarFallback>\n            </Avatar>\n            <span className=\"min-w-0 flex-1 truncate text-sm font-medium\">{p.name}</span>\n            <span className=\"text-sm\">{money(p.amount)}</span>\n            {p.paid ? (\n              <span className=\"flex w-16 items-center justify-end gap-1 text-xs text-(--tile-soft)\">\n                <Check size={14} weight=\"bold\" aria-hidden />\n                已付\n              </span>\n            ) : (\n              <Button\n                size=\"sm\"\n                className=\"w-16\"\n                variant={theme.dark ? 'dark-surface' : 'secondary'}\n                disabled={reminded.includes(p.name)}\n                onClick={() => {\n                  setReminded((prev) => [...prev, p.name])\n                  onRemind?.(p)\n                }}\n              >\n                {reminded.includes(p.name) ? '已提醒' : '提醒'}\n              </Button>\n            )}\n          </li>\n        ))}\n      </ul>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T32",
+    "slug": "candidate-card",
+    "componentName": "CandidateCard",
+    "cnName": "候选人",
+    "enName": "Candidate",
+    "slots": "姓名与应聘职位 · 招聘阶段 · 履历要点 · 技能 · 通过或淘汰",
+    "slotsEn": "Name and position · hiring stage · key facts · skills · advance or reject",
+    "size": "t",
+    "domain": "workspace",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/hue-tag",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "initials",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "hue",
+        "type": "Hue",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "position",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Position applied for"
+      },
+      {
+        "name": "facts",
+        "type": "{ label: string; value: string }[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Facts such as experience, last company and expected salary"
+      },
+      {
+        "name": "skills",
+        "type": "string[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": ""
+      },
+      {
+        "name": "stages",
+        "type": "string[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Hiring stages in order"
+      },
+      {
+        "name": "currentStage",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Index of the current stage"
+      },
+      {
+        "name": "onAdvance",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "onReject",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface CandidateCardProps extends CardTileProps {\n  name: string\n  initials: string\n  hue?: Hue\n  /** Position applied for */\n  position: string\n  /** Facts such as experience, last company and expected salary */\n  facts: { label: string; value: string }[]\n  skills?: string[]\n  /** Hiring stages in order */\n  stages: string[]\n  /** Index of the current stage */\n  currentStage: number\n  onAdvance?: () => void\n  onReject?: () => void\n}\n\nexport function CandidateCard({\n  name,\n  initials,\n  hue,\n  position,\n  facts,\n  skills = [],\n  stages,\n  currentStage,\n  onAdvance,\n  onReject,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: CandidateCardProps) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size={size} tone={tone} data-slot=\"candidate-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-center gap-3\">\n        <Avatar hue={hue} size=\"lg\">\n          <AvatarFallback>{initials}</AvatarFallback>\n        </Avatar>\n        <div className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-lg font-semibold\">{name}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">{position}</span>\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-1.5\">\n        <div className=\"flex gap-1\" role=\"img\" aria-label={`${stages[currentStage]}，第 ${currentStage + 1} / ${stages.length} 步`}>\n          {stages.map((stage, i) => (\n            <span\n              key={stage}\n              className={cn('h-1.5 flex-1 rounded-full', i <= currentStage ? 'bg-(--tile-accent)' : 'bg-(--tile-track)')}\n            />\n          ))}\n        </div>\n        <div className=\"flex gap-1 text-xs\">\n          {stages.map((stage, i) => (\n            <span\n              key={stage}\n              className={cn('flex-1 truncate', i === currentStage ? 'font-medium' : 'text-(--tile-soft)')}\n            >\n              {stage}\n            </span>\n          ))}\n        </div>\n      </div>\n\n      <dl className=\"flex flex-col gap-2.5 text-sm\">\n        {facts.map((f) => (\n          <div key={f.label} className=\"flex justify-between gap-4\">\n            <dt className=\"shrink-0 text-(--tile-soft)\">{f.label}</dt>\n            <dd className=\"m-0 truncate font-medium\">{f.value}</dd>\n          </div>\n        ))}\n      </dl>\n\n      {skills.length > 0 && (\n        <div className=\"flex flex-wrap gap-1.5\">\n          {skills.map((s) => (\n            <HueTag key={s} tone=\"neutral\" size=\"sm\">\n              {s}\n            </HueTag>\n          ))}\n        </div>\n      )}\n\n      <div className=\"grid grid-cols-2 gap-2\">\n        <Button variant={theme.dark ? 'dark-surface' : 'secondary'} onClick={onReject}>\n          淘汰\n        </Button>\n        <Button variant={theme.dark ? 'dark-surface' : 'primary'} onClick={onAdvance}>\n          通过\n        </Button>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T33",
+    "slug": "ai-memory-card",
+    "componentName": "AiMemoryCard",
+    "cnName": "AI 记忆",
+    "enName": "AI Memory",
+    "slots": "记忆条目与时间 · 总开关 · 逐条删除",
+    "slotsEn": "Remembered facts with dates · main switch · delete each one",
+    "size": "t",
+    "domain": "ai",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/switch",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'记忆'",
+        "description": ""
+      },
+      {
+        "name": "memories",
+        "type": "AiMemoryItem[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Facts the assistant keeps between chats"
+      },
+      {
+        "name": "defaultEnabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": ""
+      },
+      {
+        "name": "onEnabledChange",
+        "type": "(enabled: boolean) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "onForget",
+        "type": "(memory: AiMemoryItem) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called with the memory that was deleted"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { X } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Switch } from '@/components/ui/switch'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface AiMemoryCardProps extends CardTileProps {\n  title?: string\n  /** Facts the assistant keeps between chats */\n  memories: AiMemoryItem[]\n  defaultEnabled?: boolean\n  onEnabledChange?: (enabled: boolean) => void\n  /** Called with the memory that was deleted */\n  onForget?: (memory: AiMemoryItem) => void\n}\n\nexport interface AiMemoryItem {\n  id: string\n  text: string\n  /** When it was learned */\n  time: string\n}\n\nexport function AiMemoryCard({\n  title = '记忆',\n  memories: initial,\n  defaultEnabled = true,\n  onEnabledChange,\n  onForget,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: AiMemoryCardProps) {\n  const [enabled, setEnabled] = React.useState(defaultEnabled)\n  const [memories, setMemories] = React.useState(initial)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"ai-memory-card\" className={cn('justify-start gap-4', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"flex items-baseline gap-2\">\n          <span className=\"text-base font-semibold\">{title}</span>\n          <span className=\"text-xs text-(--tile-soft)\">{memories.length} 条</span>\n        </span>\n        <Switch\n          checked={enabled}\n          aria-label={title}\n          onCheckedChange={(next) => {\n            setEnabled(next)\n            onEnabledChange?.(next)\n          }}\n        />\n      </div>\n\n      {memories.length === 0 ? (\n        <span className=\"flex-1 content-center text-center text-sm text-(--tile-soft)\">还没有记忆</span>\n      ) : (\n        <ul className={cn('m-0 flex list-none flex-col gap-3.5 p-0 transition-opacity', !enabled && 'opacity-50')}>\n          {memories.map((memory) => (\n            <li key={memory.id} className=\"group/memory flex items-start gap-2\">\n              <span className=\"flex min-w-0 flex-1 flex-col gap-0.5\">\n                <span className=\"line-clamp-2 text-sm\">{memory.text}</span>\n                <span className=\"text-xs text-(--tile-soft)\">{memory.time}</span>\n              </span>\n              <Button\n                size=\"icon\"\n                variant=\"ghost\"\n                className=\"size-7 text-(--tile-soft)\"\n                aria-label={`忘记：${memory.text}`}\n                disabled={!enabled}\n                onClick={() => {\n                  setMemories((prev) => prev.filter((m) => m.id !== memory.id))\n                  onForget?.(memory)\n                }}\n              >\n                <X size={14} />\n              </Button>\n            </li>\n          ))}\n        </ul>\n      )}\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "L1",
@@ -11005,6 +12685,295 @@
     "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Globe, GlobeLabel, GlobeMarker, type GlobeLocation } from '@/components/ui/globe'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface GlobeVisitorsCardProps extends CardTileProps {\n  /** Card title */\n  title?: string\n  /** People online now; the sum of every place by default */\n  total?: number\n  /** Where people are. The globe turns to the one that is picked */\n  places: GlobeVisitorsPlace[]\n  /** Called when a place is picked, or with `null` when it is let go */\n  onPlaceChange?: (id: string | null) => void\n}\n\nexport interface GlobeVisitorsPlace {\n  /** Unique place ID */\n  id: string\n  /** City or region name */\n  name: string\n  /** Latitude and longitude */\n  location: GlobeLocation\n  /** People online there */\n  visitors: number\n}\n\nexport function GlobeVisitorsCard({\n  title = '实时访客',\n  total,\n  places,\n  onPlaceChange,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: GlobeVisitorsCardProps) {\n  const [picked, setPicked] = React.useState<string | null>(null)\n  const place = places.find((item) => item.id === picked)\n  const most = Math.max(...places.map((item) => item.visitors), 1)\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"globe-visitors-card\"\n      className={cn('gap-5 sm:flex-row sm:items-center', className)}\n      {...props}\n    >\n      <div className=\"flex shrink-0 flex-col justify-between gap-5 sm:w-44 sm:self-stretch\">\n        <div className=\"flex flex-col gap-1\">\n          <span className=\"text-sm font-medium text-(--tile-soft)\">{title}</span>\n          <span className=\"text-5xl font-bold tracking-tight\">\n            {(total ?? places.reduce((sum, item) => sum + item.visitors, 0)).toLocaleString()}\n          </span>\n        </div>\n\n        <div className=\"-mx-3 flex flex-col\">\n          {places.map((item) => {\n            const active = item.id === picked\n            return (\n              <button\n                key={item.id}\n                type=\"button\"\n                aria-pressed={active}\n                onClick={() => {\n                  const next = active ? null : item.id\n                  setPicked(next)\n                  onPlaceChange?.(next)\n                }}\n                className=\"flex h-9 cursor-pointer items-center justify-between gap-2 rounded-control px-3 text-sm outline-none transition-colors duration-150 hover:bg-(--tile-track)/40 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-(--tile-track)/70\"\n              >\n                <span className=\"truncate font-medium\">{item.name}</span>\n                <span className=\"text-(--tile-soft)\">{item.visitors.toLocaleString()}</span>\n              </button>\n            )\n          })}\n        </div>\n      </div>\n\n      <Globe\n        location={place?.location ?? null}\n        aria-label={title}\n        className=\"mx-auto -my-6 max-w-104 min-w-0 flex-1 sm:-mr-8\"\n      >\n        {places.map((item) => (\n          <GlobeMarker\n            key={item.id}\n            location={item.location}\n            size={0.02 + 0.04 * Math.sqrt(item.visitors / most)}\n          >\n            {item === place && <GlobeLabel>{item.name}</GlobeLabel>}\n          </GlobeMarker>\n        ))}\n      </Globe>\n    </Tile>\n  )\n}\n"
   },
   {
+    "code": "L36",
+    "slug": "run-splits-card",
+    "componentName": "RunSplitsCard",
+    "cnName": "跑步分段",
+    "enName": "Run Splits",
+    "slots": "距离、用时、配速、心率 · 每公里配速条",
+    "slotsEn": "Distance, time, pace, and heart rate · pace bar per kilometer",
+    "size": "l",
+    "domain": "health",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Name of the run"
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Date and time"
+      },
+      {
+        "name": "distance",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Distance in km"
+      },
+      {
+        "name": "stats",
+        "type": "{ label: string; value: string }[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Totals next to the distance, such as time, pace and heart rate"
+      },
+      {
+        "name": "splits",
+        "type": "RunSplit[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "One entry per kilometer"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface RunSplitsCardProps extends CardTileProps {\n  /** Name of the run */\n  title: string\n  /** Date and time */\n  subtitle?: string\n  /** Distance in km */\n  distance: number\n  /** Totals next to the distance, such as time, pace and heart rate */\n  stats: { label: string; value: string }[]\n  /** One entry per kilometer */\n  splits: RunSplit[]\n}\n\nexport interface RunSplit {\n  /** Pace in seconds per kilometer */\n  pace: number\n  heartRate?: number\n}\n\nconst formatPace = (seconds: number) => `${Math.floor(seconds / 60)}'${String(Math.round(seconds % 60)).padStart(2, '0')}\"`\n\nexport function RunSplitsCard({\n  title,\n  subtitle,\n  distance,\n  stats,\n  splits,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: RunSplitsCardProps) {\n  const paces = splits.map((s) => s.pace)\n  const fastest = Math.min(...paces)\n  const slowest = Math.max(...paces)\n  // Faster kilometers get longer bars; the slowest keeps 45% so differences stay readable\n  const widthOf = (pace: number) =>\n    slowest === fastest ? 100 : 45 + ((slowest - pace) / (slowest - fastest)) * 55\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"run-splits-card\" className={cn('justify-start gap-6', className)} {...props}>\n      <div className=\"flex flex-wrap items-end justify-between gap-x-8 gap-y-3\">\n        <div className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-sm text-(--tile-soft)\">{[title, subtitle].filter(Boolean).join(' · ')}</span>\n          <span className=\"flex items-baseline gap-1.5\">\n            <span className=\"text-5xl font-bold tracking-tight\">{distance.toFixed(2)}</span>\n            <span className=\"text-sm text-(--tile-soft)\">公里</span>\n          </span>\n        </div>\n        <dl className=\"flex gap-6\">\n          {stats.map((s) => (\n            <div key={s.label} className=\"flex flex-col\">\n              <dt className=\"text-xs text-(--tile-soft)\">{s.label}</dt>\n              <dd className=\"m-0 text-lg font-semibold\">{s.value}</dd>\n            </div>\n          ))}\n        </dl>\n      </div>\n\n      <ol className=\"m-0 flex flex-1 list-none flex-col justify-between gap-1.5 p-0\">\n        {splits.map((split, i) => {\n          const best = split.pace === fastest\n          return (\n            <li key={i} className=\"flex items-center gap-3 text-sm\">\n              <span className=\"w-5 shrink-0 text-right text-xs text-(--tile-soft)\">{i + 1}</span>\n              <span className=\"flex h-5 flex-1 items-center\">\n                <span\n                  className={cn('h-full rounded-[4px]', best ? 'bg-(--tile-accent)' : 'bg-(--tile-accent)/35')}\n                  style={{ width: `${widthOf(split.pace)}%` }}\n                />\n              </span>\n              <span className={cn('w-12 shrink-0 text-right', best ? 'font-semibold' : 'text-(--tile-soft)')}>\n                {formatPace(split.pace)}\n              </span>\n              {split.heartRate !== undefined && (\n                <span className=\"w-10 shrink-0 text-right text-xs text-(--tile-soft)\" aria-label={`心率 ${split.heartRate}`}>\n                  {split.heartRate}\n                </span>\n              )}\n            </li>\n          )\n        })}\n      </ol>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "L37",
+    "slug": "trip-itinerary-card",
+    "componentName": "TripItineraryCard",
+    "cnName": "旅行行程",
+    "enName": "Trip Itinerary",
+    "slots": "行程名与日期 · 按天切换 · 时间、地点与交通",
+    "slotsEn": "Trip and dates · one tab per day · times, places, and transport",
+    "size": "l",
+    "domain": "travel",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/item-icon",
+      "@glaze/segmented-control",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Trip name"
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Dates and number of travelers"
+      },
+      {
+        "name": "days",
+        "type": "TripDay[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { ItemIcon } from '@/components/ui/item-icon'\nimport { SegmentedControl } from '@/components/ui/segmented-control'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface TripItineraryCardProps extends CardTileProps {\n  /** Trip name */\n  title: string\n  /** Dates and number of travelers */\n  subtitle?: string\n  days: TripDay[]\n}\n\nexport interface TripDay {\n  /** Short label on the tab, such as `周五` */\n  label: string\n  stops: TripStop[]\n}\n\nexport interface TripStop {\n  time: string\n  title: string\n  /** Address, booking or other detail */\n  detail?: string\n  icon: React.ReactNode\n  hue?: Hue\n}\n\nexport function TripItineraryCard({\n  title,\n  subtitle,\n  days,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: TripItineraryCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [day, setDay] = React.useState('0')\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"trip-itinerary-card\" className={cn('justify-start gap-5', className)} {...props}>\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <div className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-xl font-semibold tracking-tight\">{title}</span>\n          {subtitle && <span className=\"truncate text-sm text-(--tile-soft)\">{subtitle}</span>}\n        </div>\n        <SegmentedControl\n          size=\"sm\"\n          dark={theme.dark}\n          value={day}\n          onValueChange={setDay}\n          options={days.map((d, i) => ({ value: String(i), label: d.label }))}\n        />\n      </div>\n\n      <ol className=\"m-0 flex list-none flex-col p-0\">\n        {days[Number(day)]!.stops.map((stop, i, stops) => (\n          <li key={`${stop.time}-${stop.title}`} className=\"flex gap-4\">\n            <span className=\"w-11 shrink-0 pt-2 text-sm text-(--tile-soft)\">{stop.time}</span>\n            <span className=\"flex flex-col items-center\">\n              <ItemIcon hue={stop.hue}>{stop.icon}</ItemIcon>\n              {i < stops.length - 1 && <span className=\"my-1 w-0.5 flex-1 rounded-full bg-(--tile-track)\" />}\n            </span>\n            <span className={cn('flex min-w-0 flex-1 flex-col pt-0.5', i < stops.length - 1 && 'pb-6')}>\n              <span className=\"truncate text-base font-medium\">{stop.title}</span>\n              {stop.detail && <span className=\"truncate text-sm text-(--tile-soft)\">{stop.detail}</span>}\n            </span>\n          </li>\n        ))}\n      </ol>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "L38",
+    "slug": "stock-level-card",
+    "componentName": "StockLevelCard",
+    "cnName": "库存预警",
+    "enName": "Stock Levels",
+    "slots": "商品与库存 · 安全库存标记 · 可卖天数 · 补货按钮",
+    "slotsEn": "Products and stock · safety stock marker · days of cover · reorder button",
+    "size": "l",
+    "domain": "commerce",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'库存'",
+        "description": ""
+      },
+      {
+        "name": "items",
+        "type": "StockLevelItem[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "onReorder",
+        "type": "(item: StockLevelItem) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when an item is reordered"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'\n\nexport interface StockLevelCardProps extends CardTileProps {\n  title?: string\n  items: StockLevelItem[]\n  /** Called when an item is reordered */\n  onReorder?: (item: StockLevelItem) => void\n}\n\nexport interface StockLevelItem {\n  name: string\n  /** Stock keeping unit */\n  sku: string\n  /** Units on hand */\n  stock: number\n  /** Units below which it should be reordered */\n  safety: number\n  /** Units the shelf can hold */\n  capacity: number\n  /** Units sold per day, used to estimate how long the stock lasts */\n  dailySales: number\n}\n\nexport function StockLevelCard({\n  title = '库存',\n  items,\n  onReorder,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: StockLevelCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [ordered, setOrdered] = React.useState<string[]>([])\n  const low = items.filter((item) => item.stock < item.safety).length\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"stock-level-card\" className={cn('justify-start gap-5', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"text-lg font-semibold\">{title}</span>\n        <span className=\"text-sm text-(--tile-soft)\">{low > 0 ? `${low} 件低于安全库存` : '库存充足'}</span>\n      </div>\n\n      <ul className=\"m-0 flex flex-1 list-none flex-col justify-between gap-4 p-0\">\n        {items.map((item) => {\n          const short = item.stock < item.safety\n          const days = item.dailySales > 0 ? Math.floor(item.stock / item.dailySales) : undefined\n          return (\n            <li key={item.sku} className=\"flex items-center gap-4\">\n              <span className=\"flex min-w-0 flex-1 flex-col gap-1.5\">\n                <span className=\"flex items-baseline justify-between gap-3\">\n                  <span className=\"flex min-w-0 items-baseline gap-2\">\n                    <span className=\"truncate text-sm font-medium\">{item.name}</span>\n                    <span className=\"shrink-0 font-glaze-mono text-xs text-(--tile-soft)\">{item.sku}</span>\n                  </span>\n                  <span className=\"shrink-0 text-sm\">\n                    <span className=\"font-semibold\">{item.stock}</span>\n                    <span className=\"text-(--tile-soft)\"> 件</span>\n                  </span>\n                </span>\n                <span className=\"relative h-2 rounded-full bg-(--tile-track)\">\n                  <span\n                    className=\"block h-full rounded-full\"\n                    style={{\n                      width: `${Math.min(100, (item.stock / item.capacity) * 100)}%`,\n                      backgroundColor: short ? HUE_PALETTES.coral[500] : 'var(--tile-accent)',\n                    }}\n                  />\n                  <span\n                    className=\"absolute -inset-y-0.5 w-0.5 -translate-x-1/2 rounded-full bg-(--tile-ink)\"\n                    style={{ left: `${(item.safety / item.capacity) * 100}%` }}\n                    aria-label={`安全库存 ${item.safety}`}\n                  />\n                </span>\n              </span>\n              <span className=\"flex w-20 shrink-0 justify-end\">\n                {short ? (\n                  <Button\n                    size=\"sm\"\n                    variant={theme.dark ? 'dark-surface' : 'secondary'}\n                    disabled={ordered.includes(item.sku)}\n                    onClick={() => {\n                      setOrdered((prev) => [...prev, item.sku])\n                      onReorder?.(item)\n                    }}\n                  >\n                    {ordered.includes(item.sku) ? '已补货' : '补货'}\n                  </Button>\n                ) : (\n                  <span className=\"text-xs text-(--tile-soft)\">{days !== undefined && `可卖 ${days} 天`}</span>\n                )}\n              </span>\n            </li>\n          )\n        })}\n      </ul>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "L39",
+    "slug": "seat-map-card",
+    "componentName": "SeatMapCard",
+    "cnName": "选座",
+    "enName": "Seat Map",
+    "slots": "场次 · 座位图 · 已选座位 · 确认价格",
+    "slotsEn": "Show and time · seat map · selected seats · confirm with price",
+    "size": "l",
+    "domain": "travel",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Show or film name"
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Time and hall"
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Number of rows"
+      },
+      {
+        "name": "blocks",
+        "type": "number[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Seats per row, split into blocks by the aisles, such as `[2, 6, 2]`"
+      },
+      {
+        "name": "taken",
+        "type": "string[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Seats already sold, as `row-seat` counted from 1"
+      },
+      {
+        "name": "maxSeats",
+        "type": "number",
+        "required": false,
+        "defaultValue": "4",
+        "description": "Most seats one order can hold"
+      },
+      {
+        "name": "price",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Price per seat"
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'¥'",
+        "description": ""
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": ""
+      },
+      {
+        "name": "onConfirm",
+        "type": "(seats: string[]) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface SeatMapCardProps extends CardTileProps {\n  /** Show or film name */\n  title: string\n  /** Time and hall */\n  subtitle?: string\n  /** Number of rows */\n  rows: number\n  /** Seats per row, split into blocks by the aisles, such as `[2, 6, 2]` */\n  blocks: number[]\n  /** Seats already sold, as `row-seat` counted from 1 */\n  taken?: string[]\n  /** Most seats one order can hold */\n  maxSeats?: number\n  /** Price per seat */\n  price: number\n  currency?: string\n  defaultSelected?: string[]\n  onConfirm?: (seats: string[]) => void\n}\n\nexport function SeatMapCard({\n  title,\n  subtitle,\n  rows,\n  blocks,\n  taken = [],\n  maxSeats = 4,\n  price,\n  currency = '¥',\n  defaultSelected = [],\n  onConfirm,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: SeatMapCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [selected, setSelected] = React.useState(defaultSelected)\n  const sold = new Set(taken)\n\n  const toggle = (seat: string) =>\n    setSelected((prev) =>\n      prev.includes(seat) ? prev.filter((s) => s !== seat) : prev.length < maxSeats ? [...prev, seat] : prev,\n    )\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"seat-map-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-4\">\n        <div className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-lg font-semibold\">{title}</span>\n          {subtitle && <span className=\"truncate text-sm text-(--tile-soft)\">{subtitle}</span>}\n        </div>\n        <ul className=\"m-0 flex shrink-0 list-none gap-3 p-0 pt-1.5 text-xs text-(--tile-soft)\">\n          {(\n            [\n              ['可选', 'ring-1 ring-(--tile-soft)/50 ring-inset'],\n              ['已选', 'bg-(--tile-accent)'],\n              ['已售', 'bg-(--tile-track)'],\n            ] as const\n          ).map(([label, look]) => (\n            <li key={label} className=\"flex items-center gap-1.5\">\n              <span className={cn('size-3 rounded-[4px]', look)} />\n              {label}\n            </li>\n          ))}\n        </ul>\n      </div>\n\n      <div className=\"flex flex-1 flex-col items-center justify-center gap-4 overflow-x-auto\">\n        <span aria-hidden className=\"h-1.5 w-3/5 rounded-full bg-(--tile-track)\" />\n        <div className=\"flex flex-col gap-1.5\">\n          {Array.from({ length: rows }, (_, r) => {\n            let seatNo = 0\n            return (\n              <div key={r} className=\"flex items-center gap-4\">\n                <span className=\"w-3 text-right text-2xs text-(--tile-soft)\">{r + 1}</span>\n                {blocks.map((count, b) => (\n                  <span key={b} className=\"flex gap-1.5\">\n                    {Array.from({ length: count }, () => {\n                      seatNo += 1\n                      const seat = `${r + 1}-${seatNo}`\n                      const isSelected = selected.includes(seat)\n                      return (\n                        <button\n                          key={seat}\n                          type=\"button\"\n                          disabled={sold.has(seat)}\n                          aria-pressed={isSelected}\n                          aria-label={`${r + 1} 排 ${seatNo} 座`}\n                          onClick={() => toggle(seat)}\n                          className={cn(\n                            'size-6 cursor-pointer rounded-thumb outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-1',\n                            sold.has(seat)\n                              ? 'cursor-default bg-(--tile-track)'\n                              : isSelected\n                                ? 'bg-(--tile-accent)'\n                                : 'ring-1 ring-(--tile-soft)/50 ring-inset hover:bg-(--tile-accent)/20',\n                          )}\n                        />\n                      )\n                    })}\n                  </span>\n                ))}\n              </div>\n            )\n          })}\n        </div>\n      </div>\n\n      <div className=\"flex items-center justify-between gap-4\">\n        <span className=\"min-w-0 truncate text-sm text-(--tile-soft)\">\n          {selected.length\n            ? selected\n                .map((seat) => {\n                  const [row, no] = seat.split('-')\n                  return `${row} 排 ${no} 座`\n                })\n                .join('、')\n            : `最多选 ${maxSeats} 个`}\n        </span>\n        <Button\n          variant={theme.dark ? 'dark-surface' : 'primary'}\n          disabled={selected.length === 0}\n          onClick={() => onConfirm?.(selected)}\n        >\n          {selected.length ? `确认 ${currency}${(selected.length * price).toLocaleString('en-US')}` : '确认'}\n        </Button>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "L40",
+    "slug": "error-group-card",
+    "componentName": "ErrorGroupCard",
+    "cnName": "错误聚合",
+    "enName": "Error Groups",
+    "slots": "错误信息与来源 · 次数走势 · 影响用户 · 标记已解决",
+    "slotsEn": "Error and source · trend of events · affected users · mark as resolved",
+    "size": "l",
+    "domain": "ops",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/spark-chart",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'未解决的错误'",
+        "description": ""
+      },
+      {
+        "name": "range",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'24 小时'",
+        "description": "Time range of the counts"
+      },
+      {
+        "name": "groups",
+        "type": "ErrorGroup[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "onResolve",
+        "type": "(group: ErrorGroup) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when a group is marked as resolved"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Check } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { SparkChart } from '@/components/ui/spark-chart'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface ErrorGroupCardProps extends CardTileProps {\n  title?: string\n  /** Time range of the counts */\n  range?: string\n  groups: ErrorGroup[]\n  /** Called when a group is marked as resolved */\n  onResolve?: (group: ErrorGroup) => void\n}\n\nexport interface ErrorGroup {\n  /** Error type and message */\n  message: string\n  /** File or route it comes from */\n  source: string\n  /** Number of events in the range */\n  events: number\n  /** Number of affected users */\n  users: number\n  /** Events over time, oldest first */\n  trend: number[]\n  /** Last time it happened */\n  lastSeen: string\n}\n\nexport function ErrorGroupCard({\n  title = '未解决的错误',\n  range = '24 小时',\n  groups,\n  onResolve,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: ErrorGroupCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [resolved, setResolved] = React.useState<string[]>([])\n  const open = groups.filter((g) => !resolved.includes(g.message))\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"error-group-card\" className={cn('justify-start gap-5', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"flex items-baseline gap-2\">\n          <span className=\"text-lg font-semibold\">{title}</span>\n          <span className=\"text-sm text-(--tile-soft)\">{open.length}</span>\n        </span>\n        <span className=\"text-sm text-(--tile-soft)\">{range}</span>\n      </div>\n\n      {open.length === 0 ? (\n        <span className=\"flex-1 content-center text-center text-sm text-(--tile-soft)\">全部解决了</span>\n      ) : (\n        <ul className=\"m-0 flex list-none flex-col gap-5 p-0\">\n          {open.map((group) => (\n            <li key={group.message} className=\"flex items-center gap-4\">\n              <span className=\"flex min-w-0 flex-1 flex-col gap-0.5\">\n                <code className=\"truncate font-glaze-mono text-sm font-medium\">{group.message}</code>\n                <span className=\"truncate text-xs text-(--tile-soft)\">\n                  {group.source} · {group.lastSeen}\n                </span>\n              </span>\n              <SparkChart data={group.trend} variant=\"bar\" hue=\"coral\" tone={tone} label=\"次数\" className=\"h-8 w-24 shrink-0\" />\n              <span className=\"flex w-16 shrink-0 flex-col items-end\">\n                <span className=\"text-sm font-semibold\">{group.events.toLocaleString('en-US')}</span>\n                <span className=\"text-xs text-(--tile-soft)\">{group.users} 人</span>\n              </span>\n              <Button\n                size=\"icon\"\n                className=\"size-8\"\n                variant={theme.dark ? 'dark-surface' : 'secondary'}\n                aria-label={`标记为已解决：${group.message}`}\n                onClick={() => {\n                  setResolved((prev) => [...prev, group.message])\n                  onResolve?.(group)\n                }}\n              >\n                <Check size={14} weight=\"bold\" />\n              </Button>\n            </li>\n          ))}\n        </ul>\n      )}\n    </Tile>\n  )\n}\n"
+  },
+  {
     "code": "F1",
     "slug": "data-table-card",
     "componentName": "DataTableCard",
@@ -12435,5 +14404,63 @@
       }
     ],
     "sourceCode": "import * as React from 'react'\nimport {\n  ArrowClockwise,\n  CheckCircle,\n  CircleNotch,\n  GitBranch,\n  MinusCircle,\n  WarningCircle,\n  XCircle,\n} from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport {\n  alpha,\n  glass,\n  SEMANTIC_TOKENS,\n  TILE_THEMES,\n  type Status,\n  type TileTone,\n} from '@/lib/tokens'\n\nexport interface PipelineStage {\n  /** Unique stage ID */\n  id: string\n  /** Stage name (e.g. \"Build\", \"Unit tests\", \"Release\") */\n  name: string\n  /** Stage duration (e.g. \"1m 12s\") */\n  duration: string\n  /** Stage status */\n  status: Status\n}\n\nexport interface PipelineRunCardProps extends CardTileProps {\n  /** Repository name */\n  repo: string\n  /** Branch name */\n  branch: string\n  /** Commit hash or message */\n  commit: string\n  /** Pipeline run number (e.g. \"#482\") */\n  runNumber: string\n  /** Total duration */\n  totalDuration: string\n  /** Overall run status */\n  status?: Status\n  /** Status text */\n  statusLabel?: string\n  /** Pipeline stages */\n  stages: PipelineStage[]\n  /** Selected stage ID (controlled) */\n  selectedStageId?: string\n  /** Default selected stage ID (uncontrolled) */\n  defaultSelectedStageId?: string\n  /** Called when the rerun button is clicked */\n  onRerun?: () => void\n  /** Called when a stage is clicked */\n  onSelectStage?: (id: string) => void\n  /** Card background */\n  tone?: TileTone\n}\n\nfunction StageStatusIcon({ status }: { status: Status }) {\n  const color = SEMANTIC_TOKENS[status].dot\n  switch (status) {\n    case 'normal':\n      return <CheckCircle size={16} weight=\"fill\" style={{ color }} />\n    case 'info':\n      return <CircleNotch size={16} weight=\"bold\" className=\"animate-spin\" style={{ color }} />\n    case 'warning':\n      return <WarningCircle size={16} weight=\"fill\" style={{ color }} />\n    case 'error':\n      return <XCircle size={16} weight=\"fill\" style={{ color }} />\n    case 'disabled':\n      return <MinusCircle size={16} weight=\"fill\" style={{ color }} />\n  }\n}\n\nexport function PipelineRunCard({\n  repo,\n  branch,\n  commit,\n  runNumber,\n  totalDuration,\n  status = 'normal',\n  statusLabel = '全部通过',\n  stages,\n  selectedStageId: controlledSelectedId,\n  defaultSelectedStageId,\n  onRerun,\n  onSelectStage,\n  tone = 'white',\n  size = 'f',\n  className,\n  ...props\n}: PipelineRunCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [uncontrolledSelectedId, setUncontrolledSelectedId] = React.useState(defaultSelectedStageId)\n  const activeStageId = controlledSelectedId ?? uncontrolledSelectedId\n\n  const stageBg = theme.dark\n    ? alpha(theme.ink, 10)\n    : theme.id === 'white'\n      ? 'var(--glaze-n25)'\n      : glass(0.65)\n\n  const handleStageSelect = (id: string) => {\n    if (controlledSelectedId === undefined) {\n      setUncontrolledSelectedId(id)\n    }\n    onSelectStage?.(id)\n  }\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"pipeline-run-card\"\n      className={cn('min-w-0 justify-between gap-4', className)}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <div className=\"flex min-w-0 flex-wrap items-center gap-2\">\n          <GitBranch size={18} weight=\"bold\" className=\"shrink-0\" style={{ color: theme.accent }} />\n          <span className=\"truncate font-glaze-display text-[17px] font-semibold text-(--tile-ink)\">\n            {repo}\n          </span>\n          <span className=\"font-glaze-mono text-[13px] font-semibold text-(--tile-soft)\">\n            {runNumber}\n          </span>\n          <StatusPill status={status} size=\"sm\">\n            {statusLabel}\n          </StatusPill>\n        </div>\n\n        <div className=\"flex flex-wrap items-center gap-2.5\">\n          <HueTag hue=\"periwinkle\" size=\"xs\" className=\"font-glaze-mono\">\n            {branch}\n          </HueTag>\n          <span className=\"font-glaze-mono text-[12px] text-(--tile-soft)\">{commit}</span>\n          <span className=\"font-glaze-mono text-[12px] whitespace-nowrap tabular-nums text-(--tile-soft)\">\n            总耗时 {totalDuration}\n          </span>\n          {onRerun && (\n            <Button\n              size=\"sm\"\n              variant={theme.dark ? 'dark-surface' : 'secondary'}\n              onClick={onRerun}\n            >\n              <ArrowClockwise size={14} weight=\"bold\" />\n              <span>重新运行</span>\n            </Button>\n          )}\n        </div>\n      </div>\n\n      <div className=\"flex items-center overflow-x-auto pb-0.5\">\n        {stages.map((stage, idx) => {\n          const isSelected = activeStageId === stage.id\n          const stageToken = SEMANTIC_TOKENS[stage.status]\n          const isActiveLine = stage.status !== 'disabled'\n\n          return (\n            <React.Fragment key={stage.id}>\n              {idx > 0 && (\n                <span\n                  aria-hidden=\"true\"\n                  className=\"mx-1.5 h-0.5 w-6 shrink-0 rounded-full\"\n                  style={{\n                    backgroundColor: isActiveLine ? alpha(stageToken.dot, 50) : theme.track,\n                  }}\n                />\n              )}\n              <button\n                type=\"button\"\n                aria-pressed={isSelected}\n                onClick={() => handleStageSelect(stage.id)}\n                className=\"flex min-w-[140px] flex-1 cursor-pointer flex-col gap-2 rounded-inner px-3.5 py-3 text-left transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500\"\n                style={{\n                  backgroundColor: stageBg,\n                  boxShadow: isSelected\n                    ? `inset 0 0 0 1.5px ${stageToken.dot}`\n                    : undefined,\n                }}\n              >\n                <div className=\"flex items-center gap-2\">\n                  <StageStatusIcon status={stage.status} />\n                  <span className=\"truncate text-[13px] font-semibold text-(--tile-ink)\">\n                    {stage.name}\n                  </span>\n                </div>\n                <div className=\"flex items-center justify-between gap-2 text-[12px]\">\n                  <span style={{ color: theme.dark ? stageToken.dot : stageToken.ink }}>\n                    {stageToken.label}\n                  </span>\n                  <span className=\"font-glaze-mono whitespace-nowrap tabular-nums text-(--tile-soft)\">\n                    {stage.duration}\n                  </span>\n                </div>\n              </button>\n            </React.Fragment>\n          )\n        })}\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "F22",
+    "slug": "shift-roster-card",
+    "componentName": "ShiftRosterCard",
+    "cnName": "排班表",
+    "enName": "Shift Roster",
+    "slots": "员工与头像 · 一周班次 · 班次颜色与时间",
+    "slotsEn": "Staff · shifts of the week · color and hours per shift",
+    "size": "f",
+    "domain": "workspace",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "days",
+        "type": "{ label: string; date: string }[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Column heads of the week"
+      },
+      {
+        "name": "today",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Index of today in `days`"
+      },
+      {
+        "name": "shifts",
+        "type": "Record<string, ShiftKind>",
+        "required": true,
+        "defaultValue": null,
+        "description": "Kinds of shift, keyed by the code used in the rows"
+      },
+      {
+        "name": "staff",
+        "type": "ShiftRosterRow[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "One row per person; a missing code is a day off"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface ShiftRosterCardProps extends CardTileProps {\n  title: string\n  /** Column heads of the week */\n  days: { label: string; date: string }[]\n  /** Index of today in `days` */\n  today?: number\n  /** Kinds of shift, keyed by the code used in the rows */\n  shifts: Record<string, ShiftKind>\n  /** One row per person; a missing code is a day off */\n  staff: ShiftRosterRow[]\n}\n\nexport interface ShiftKind {\n  label: string\n  /** Working hours, such as `9–17` */\n  hours: string\n  hue: Hue\n}\n\nexport interface ShiftRosterRow {\n  name: string\n  initials: string\n  hue?: Hue\n  /** Shift code per day */\n  shifts: (string | null)[]\n}\n\nexport function ShiftRosterCard({\n  title,\n  days,\n  today,\n  shifts,\n  staff,\n  size = 'f',\n  tone = 'white',\n  className,\n  ...props\n}: ShiftRosterCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"shift-roster-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <span className=\"text-lg font-semibold\">{title}</span>\n        <ul className=\"m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm text-(--tile-soft)\">\n          {Object.entries(shifts).map(([code, kind]) => (\n            <li key={code} className=\"flex items-center gap-1.5\">\n              <span className=\"size-2.5 rounded-full\" style={{ backgroundColor: HUE_PALETTES[kind.hue][500] }} />\n              {kind.label} {kind.hours}\n            </li>\n          ))}\n        </ul>\n      </div>\n\n      <div className=\"-mx-6 overflow-x-auto px-6\">\n        <table className=\"w-full min-w-180 table-fixed border-separate border-spacing-1 text-sm\">\n          <colgroup>\n            <col className=\"w-36\" />\n          </colgroup>\n          <thead>\n            <tr>\n              <td />\n              {days.map((d, i) => (\n                <th key={d.date} scope=\"col\" className=\"pb-1.5 text-center font-normal\">\n                  <span className={cn('block', i === today ? 'font-semibold' : 'text-(--tile-soft)')}>{d.label}</span>\n                  <span className=\"block text-xs text-(--tile-soft)\">{d.date}</span>\n                </th>\n              ))}\n            </tr>\n          </thead>\n          <tbody>\n            {staff.map((row) => (\n              <tr key={row.name}>\n                <th scope=\"row\" className=\"pr-3 text-left font-medium\">\n                  <span className=\"flex items-center gap-2.5\">\n                    <Avatar hue={row.hue} size=\"sm\">\n                      <AvatarFallback>{row.initials}</AvatarFallback>\n                    </Avatar>\n                    <span className=\"truncate\">{row.name}</span>\n                  </span>\n                </th>\n                {days.map((d, i) => {\n                  const kind = shifts[row.shifts[i] ?? '']\n                  return (\n                    <td key={d.date} className=\"p-0\">\n                      <span\n                        className={cn(\n                          'grid h-10 place-items-center rounded-item font-medium',\n                          !kind && 'bg-(--tile-track)/40 font-normal text-(--tile-soft)',\n                        )}\n                        style={\n                          kind && {\n                            backgroundColor: HUE_PALETTES[kind.hue][100],\n                            color: HUE_PALETTES[kind.hue][700],\n                          }\n                        }\n                      >\n                        {kind ? kind.label : '休'}\n                      </span>\n                    </td>\n                  )\n                })}\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </div>\n    </Tile>\n  )\n}\n"
   }
 ]

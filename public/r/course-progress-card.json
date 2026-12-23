@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "course-progress-card",
+  "type": "registry:component",
+  "title": "W59 Course Progress (CourseProgressCard)",
+  "description": "Course Progress (W59 · size W) — Course and current chapter · progress per chapter · continue button",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "learning",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/course-progress-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/course-progress-card.tsx",
+      "content": "import type * as React from 'react'\nimport { Play } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface CourseProgressCardProps extends CardTileProps {\n  /** Course name */\n  course: string\n  /** Icon in front of the course name */\n  icon?: React.ReactNode\n  /** Chapters in order; the first unfinished one is the current one */\n  chapters: CourseChapter[]\n  /** Time left in the course */\n  timeLeft?: string\n  onContinue?: () => void\n}\n\nexport interface CourseChapter {\n  title: string\n  /** Finished share, 0–100 */\n  progress: number\n}\n\nexport function CourseProgressCard({\n  course,\n  icon,\n  chapters,\n  timeLeft,\n  onContinue,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: CourseProgressCardProps) {\n  const theme = TILE_THEMES[tone]\n  const current = chapters.findIndex((c) => c.progress < 100)\n  const done = current === -1 ? chapters.length : current\n  const chapter = chapters[current]\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"course-progress-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-center gap-3\">\n        {icon}\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <span className=\"truncate text-lg font-semibold\">{course}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">\n            {chapter ? `第 ${current + 1} 章 · ${chapter.title}` : '已学完'}\n          </span>\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-2\">\n        <div className=\"flex gap-1\" role=\"img\" aria-label={`已学 ${done} / ${chapters.length} 章`}>\n          {chapters.map((c, i) => (\n            <span key={i} className=\"h-2 flex-1 overflow-hidden rounded-full bg-(--tile-track)\">\n              <span className=\"block h-full rounded-full bg-(--tile-accent)\" style={{ width: `${c.progress}%` }} />\n            </span>\n          ))}\n        </div>\n        <div className=\"flex justify-between text-xs text-(--tile-soft)\">\n          <span>\n            {done} / {chapters.length} 章\n          </span>\n          {timeLeft && <span>{timeLeft}</span>}\n        </div>\n      </div>\n\n      <Button\n        className=\"self-start\"\n        size=\"sm\"\n        variant={theme.dark ? 'dark-surface' : 'primary'}\n        onClick={onContinue}\n      >\n        <Play size={14} weight=\"fill\" />\n        {chapter ? '继续学习' : '重新学习'}\n      </Button>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

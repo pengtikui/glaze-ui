@@ -1,0 +1,5 @@
+{
+  "'进站'": "'Now'",
+  "${d.minutes} 分": "${d.minutes} min",
+  "下一班 {d.following} 分": "next {d.following} min"
+}

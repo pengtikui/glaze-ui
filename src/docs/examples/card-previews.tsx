@@ -1,21 +1,29 @@
 import * as React from 'react'
 import {
+  AirplaneTilt,
+  Bed,
   Broadcast,
   Cpu,
+  ForkKnife,
   HardDrives,
   House,
   Lamp,
   LockKey,
+  MapPin,
+  PersonSimpleWalk,
   Pulse,
   ShieldCheck,
   Stack,
   Television,
+  Train,
   WifiHigh,
 } from '@phosphor-icons/react'
 import ActivityIcon from 'kubai-icons-react/icons/activity'
+import ChartLineIcon from 'kubai-icons-react/icons/chart-line'
 import CodeIcon from 'kubai-icons-react/icons/code'
 import DatabaseIcon from 'kubai-icons-react/icons/database'
 import FileTextIcon from 'kubai-icons-react/icons/file-text'
+import HeadphonesIcon from 'kubai-icons-react/icons/headphones'
 import ImagesIcon from 'kubai-icons-react/icons/images'
 import KanbanIcon from 'kubai-icons-react/icons/kanban'
 import PenToolIcon from 'kubai-icons-react/icons/pen-tool'
@@ -28,9 +36,11 @@ import {
   AiAssistantCard,
   AiClarifyCard,
   AiGuardrailCard,
+  AiMemoryCard,
   AiModelEvalCard,
   AiPlanQueueCard,
   AiPromptBarCard,
+  AirQualityCard,
   AiSourcesCard,
   AiTokenBudgetCard,
   AiTraceInspectorCard,
@@ -47,11 +57,14 @@ import {
   BarListCard,
   BarTrendCard,
   BatteryCard,
+  BloodPressureCard,
   BrandColorCard,
   BudgetMeterCard,
   BulletTargetCard,
   CalendarCard,
+  CandidateCard,
   CandlestickChartCard,
+  CartSummaryCard,
   ChatPreviewCard,
   ChecklistCard,
   ClockCard,
@@ -63,8 +76,11 @@ import {
   ComposedChartCard,
   ContactListCard,
   CountdownCard,
+  CouponCard,
+  CourseProgressCard,
   CurrencyConverterCard,
   DataTableCard,
+  type DataTableRow,
   DateRangeCard,
   DeviceControlStripCard,
   DiskPartitionsCard,
@@ -72,11 +88,15 @@ import {
   DistributionBarCard,
   DonutChartCard,
   DotMatrixCard,
+  ErrorGroupCard,
+  EvChargingCard,
   EventTicketCard,
   EventTimelineCard,
   ExperimentCard,
+  FeatureFlagCard,
   FileDropzoneCard,
   FileListCard,
+  FlashcardCard,
   FlightRouteCard,
   FloorPlanSensorCard,
   ForecastAlertCard,
@@ -95,6 +115,7 @@ import {
   HoldActionCard,
   HoldingsCard,
   HorizontalBarRankCard,
+  HotelStayCard,
   IncidentLogCard,
   InteractiveAnalyticsCard,
   InvoiceHistoryCard,
@@ -103,11 +124,16 @@ import {
   KanbanMiniCard,
   KpiStripCard,
   LeaderboardCard,
+  LeaveBalanceCard,
   LineTrendCard,
   LiveLogCard,
+  LiveStreamCard,
+  LoanRepaymentCard,
   MarketMoversCard,
   MarketSentimentCard,
   MediaPlayerCard,
+  MedicationCard,
+  MeetingRoomCard,
   MemberCodeCard,
   MembersCard,
   MetricCard,
@@ -119,12 +145,14 @@ import {
   NodeHealthChainCard,
   NotificationDigestCard,
   NpsScoreCard,
+  NutritionCard,
   ObjectDetailCard,
-  OnCallCard,
   OnboardingChecklistCard,
+  OnCallCard,
   OrderBookCard,
   OrderTrackingCard,
   OtpVerifyCard,
+  ParkingCard,
   PhaseTimelineCard,
   PhotoAdjustCard,
   PipelineRunCard,
@@ -134,6 +162,7 @@ import {
   PortfolioSummaryCard,
   PowerFlowCard,
   PricingPlansCard,
+  ProductCard,
   ProfileCard,
   ProgressCard,
   QuickActionGridCard,
@@ -141,23 +170,31 @@ import {
   QuickFormCard,
   QuickNoteCard,
   QuickSettingsCard,
+  QuizCard,
   QuoteCard,
   RadialGoalsCard,
   RatingCard,
+  ReadingProgressCard,
   ReleaseChangelogCard,
   ResourceAllocationCard,
+  ReviewSummaryCard,
+  RideTripCard,
   RingCard,
+  RunSplitsCard,
   SankeyFlowCard,
   SavingsGoalCard,
   ScatterBubbleCard,
   ScheduleAgendaCard,
+  SeatMapCard,
   SectorHeatmapCard,
   ServerRackCard,
   ServerResourceCard,
   ServiceMeshCard,
   ServiceStatusMatrixCard,
+  ShiftRosterCard,
   SignalStrengthCard,
   SinceLastVisitCard,
+  SleepStagesCard,
   SliderControlCard,
   SocialAppDownloadCard,
   SocialAudienceTrendCard,
@@ -176,13 +213,16 @@ import {
   SocialSupportCard,
   SocialVideoDropCard,
   SparkMetricCard,
+  SplitBillCard,
   SplitCompareCard,
   SslCertExpiryCard,
   StatusCard,
   StepsCard,
+  StockLevelCard,
   StockScreenerCard,
   StreakCard,
   SubscriptionPlanCard,
+  SupportTicketCard,
   SwipeTransferCard,
   SwitchCard,
   TagCloudCard,
@@ -191,16 +231,19 @@ import {
   TopologyMapCard,
   TradeTicketCard,
   TransactionListCard,
+  TransitBoardCard,
   TreemapCard,
+  TripItineraryCard,
   UptimeStripCard,
   WatchlistCard,
-  WaterIntakeCard,
   WaterfallChartCard,
+  WaterIntakeCard,
   WeatherCard,
   WeatherForecastCard,
   WebhookRetryCard,
-  type DataTableRow,
 } from '@/components/cards'
+import { FeatureIcon } from '@/components/ui/feature-icon'
+import { ItemIcon } from '@/components/ui/item-icon'
 import { useToast } from '@/components/ui/toast'
 import { StatusPill } from '@/components/ui/status-pill'
 
@@ -2806,4 +2849,473 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
     />
   ),
   'brand-color-card': () => <BrandColorCard />,
+  'air-quality-card': () => (
+    <AirQualityCard
+      location="上海 · 静安"
+      aqi={68}
+      pollutants={[
+        { label: 'PM2.5', value: 42 },
+        { label: 'PM10', value: 71 },
+        { label: '臭氧', value: 88 },
+      ]}
+    />
+  ),
+  'medication-card': () => (
+    <MedicationCard
+      tone="mint"
+      name="阿莫西林"
+      dosage="0.5 g · 饭后"
+      doses={[{ time: '08:00', taken: true }, { time: '13:00' }, { time: '20:00' }]}
+    />
+  ),
+  'blood-pressure-card': () => (
+    <BloodPressureCard systolic={118} diastolic={76} pulse={68} measuredAt="今天 07:40" />
+  ),
+  'reading-progress-card': () => (
+    <ReadingProgressCard title="置身事内" author="兰小欢" page={218} totalPages={352} timeLeft="还剩约 3 小时" hue="peach" />
+  ),
+  'flashcard-card': () => (
+    <FlashcardCard
+      tone="lemon"
+      words={[
+        { term: 'serendipity', hint: '/ˌserənˈdɪpəti/', meaning: '意外发现美好事物的运气' },
+        { term: 'resilient', hint: '/rɪˈzɪliənt/', meaning: '有韧性的，能很快恢复的' },
+        { term: 'ambiguous', hint: '/æmˈbɪɡjuəs/', meaning: '含糊的，可作多种解释的' },
+      ]}
+    />
+  ),
+  'parking-card': ({ toast }) => (
+    <ParkingCard
+      place="前滩太古里停车场"
+      spot="B2-117"
+      elapsed="2 小时 18 分"
+      fee="¥30"
+      rate="¥10 / 小时"
+      onPay={() => toast({ title: '已缴费，15 分钟内离场', status: 'normal' })}
+    />
+  ),
+  'leave-balance-card': () => (
+    <LeaveBalanceCard
+      items={[
+        { label: '年假', left: 7, total: 12 },
+        { label: '病假', left: 4, total: 5, hue: 'mint' },
+        { label: '调休', left: 1.5, total: 3, hue: 'peach' },
+      ]}
+    />
+  ),
+  'sleep-stages-card': () => (
+    <SleepStagesCard
+      start="23:36"
+      end="07:12"
+      stages={[
+        { kind: 'awake', minutes: 8 },
+        { kind: 'light', minutes: 34 },
+        { kind: 'deep', minutes: 48 },
+        { kind: 'light', minutes: 42 },
+        { kind: 'rem', minutes: 22 },
+        { kind: 'light', minutes: 38 },
+        { kind: 'deep', minutes: 36 },
+        { kind: 'light', minutes: 46 },
+        { kind: 'rem', minutes: 34 },
+        { kind: 'awake', minutes: 6 },
+        { kind: 'light', minutes: 52 },
+        { kind: 'rem', minutes: 44 },
+        { kind: 'light', minutes: 36 },
+        { kind: 'awake', minutes: 10 },
+      ]}
+    />
+  ),
+  'course-progress-card': ({ toast }) => (
+    <CourseProgressCard
+      course="统计学入门"
+      icon={<FeatureIcon icon={ChartLineIcon} surface="soft" />}
+      chapters={[
+        { title: '数据的分布', progress: 100 },
+        { title: '概率基础', progress: 100 },
+        { title: '抽样与估计', progress: 100 },
+        { title: '假设检验', progress: 40 },
+        { title: '线性回归', progress: 0 },
+        { title: '方差分析', progress: 0 },
+      ]}
+      timeLeft="还剩 4 小时 20 分"
+      onContinue={() => toast({ title: '假设检验 · 12:40', status: 'info' })}
+    />
+  ),
+  'hotel-stay-card': () => (
+    <HotelStayCard
+      hotel="青石客舍"
+      address="杭州市西湖区满觉陇路 58 号"
+      room="庭院大床房 · 含双早 · 2 位成人"
+      checkIn={{ date: '10 月 16 日 周五', time: '14:00' }}
+      checkOut={{ date: '10 月 18 日 周日', time: '12:00' }}
+      nights={2}
+    />
+  ),
+  'ride-trip-card': () => (
+    <RideTripCard
+      status="司机正在赶来"
+      etaMinutes={4}
+      progress={62}
+      driver={{ name: '周师傅', initials: '周', rating: 4.9, hue: 'sky' }}
+      car="白色 比亚迪 汉"
+      plate="沪A·D52816"
+    />
+  ),
+  'ev-charging-card': ({ toast }) => (
+    <EvChargingCard
+      tone="aqua"
+      station="龙阳路超充站 · 06 号桩"
+      level={64}
+      target={90}
+      timeLeft="还需 18 分钟"
+      stats={[
+        { label: '功率', value: '142 kW' },
+        { label: '已充', value: '31.6 kWh' },
+        { label: '单价', value: '¥1.28 / kWh' },
+        { label: '费用', value: '¥40.45' },
+      ]}
+      onStop={() => toast({ title: '已停止充电', status: 'info' })}
+    />
+  ),
+  'coupon-card': () => (
+    <CouponCard amount="¥50" condition="满 300 可用" title="秋冬上新券" scope="外套、针织、鞋靴" expires="11 月 30 日到期" />
+  ),
+  'support-ticket-card': ({ toast }) => (
+    <SupportTicketCard
+      ticketNo="#20418"
+      subject="导出的对账单缺少 9 月最后两天的数据"
+      customer={{ name: '沈知行', initials: '沈', company: '云杉供应链', hue: 'aqua' }}
+      priority={{ label: '高', hue: 'coral' }}
+      minutesLeft={24}
+      slaMinutes={60}
+      onAccept={() => toast({ title: '已分配给你', status: 'normal' })}
+    />
+  ),
+  'meeting-room-card': ({ toast }) => (
+    <MeetingRoomCard
+      room="望江"
+      location="18 楼"
+      capacity={12}
+      now={13.4}
+      bookings={[
+        { start: 9.5, end: 11, title: '周会' },
+        { start: 11.5, end: 12.5, title: '候选人面试' },
+        { start: 14.5, end: 16, title: '预算评审' },
+        { start: 17, end: 18, title: '客户演示' },
+      ]}
+      onBook={() => toast({ title: '已预订 13:30–14:30', status: 'normal' })}
+    />
+  ),
+  'feature-flag-card': () => (
+    <FeatureFlagCard
+      flagKey="checkout-one-page"
+      description="单页结算"
+      environment="生产"
+      defaultRollout={25}
+      segments={['内部员工', '上海']}
+    />
+  ),
+  'loan-repayment-card': () => (
+    <LoanRepaymentCard
+      title="公寓贷款"
+      icon={
+        <ItemIcon>
+          <House size={20} weight="fill" />
+        </ItemIcon>
+      }
+      terms="等额本息 · 年利率 3.25%"
+      remaining={1284600}
+      paidPeriods={62}
+      totalPeriods={360}
+      next={{ date: '11 月 20 日', amount: 6480 }}
+    />
+  ),
+  'live-stream-card': () => (
+    <LiveStreamCard
+      title="秋季新品首发"
+      duration="01:24:36"
+      viewers={12846}
+      trend={[1200, 3800, 5200, 7600, 7100, 9400, 11800, 10900, 13600, 14200, 12100, 12846]}
+      stats={[
+        { label: '最高', value: '14,208' },
+        { label: '点赞', value: '8.6 万' },
+        { label: '成交', value: '¥36.2 万' },
+      ]}
+    />
+  ),
+  'nutrition-card': () => (
+    <NutritionCard
+      calories={1320}
+      goal={1900}
+      nutrients={[
+        { label: '蛋白质', value: 72, goal: 110, hue: 'accent' },
+        { label: '碳水', value: 148, goal: 210, hue: 'peach' },
+        { label: '脂肪', value: 41, goal: 60, hue: 'aqua' },
+      ]}
+      meals={[
+        { name: '早餐', items: '燕麦牛奶、水煮蛋', calories: 410 },
+        { name: '午餐', items: '鸡胸沙拉、全麦面包', calories: 620 },
+        { name: '加餐', items: '苹果、混合坚果', calories: 290 },
+      ]}
+    />
+  ),
+  'quiz-card': () => (
+    <QuizCard
+      questions={[
+        { question: '下面哪种云通常预示雷雨？', options: ['卷云', '积雨云', '层云', '高积云'], answer: 1 },
+        { question: '气压下降时，天气通常会？', options: ['转晴', '转阴或下雨', '保持不变', '降温结冰'], answer: 1 },
+        { question: '风从哪里吹向哪里？', options: ['高压到低压', '低压到高压', '赤道到两极', '海洋到陆地'], answer: 0 },
+      ]}
+    />
+  ),
+  'transit-board-card': () => (
+    <TransitBoardCard
+      stop="常德路北京西路"
+      subtitle="步行 3 分钟"
+      departures={[
+        { line: '15', destination: '天钥桥路', minutes: 0, following: 11, hue: 'mint' },
+        { line: '21', destination: '东方渔人码头', minutes: 4, following: 16, hue: 'sky' },
+        { line: '23', destination: '打浦桥', minutes: 7, following: 19, hue: 'peach' },
+        { line: '40', destination: '上海火车站', minutes: 12, hue: 'lilac' },
+        { line: '304', destination: '静安寺', minutes: 18, hue: 'rose' },
+      ]}
+    />
+  ),
+  'product-card': ({ toast }) => (
+    <ProductCard
+      name="头戴式降噪耳机"
+      price="¥899"
+      originalPrice="¥1,099"
+      rating={{ score: 4.8, count: '2,304' }}
+      colors={[
+        { name: '雾蓝', hue: 'sky', media: <FeatureIcon icon={HeadphonesIcon} hue="sky" surface="none" size={104} /> },
+        { name: '杏色', hue: 'peach', media: <FeatureIcon icon={HeadphonesIcon} hue="peach" surface="none" size={104} /> },
+        { name: '豆绿', hue: 'mint', media: <FeatureIcon icon={HeadphonesIcon} hue="mint" surface="none" size={104} /> },
+      ]}
+      onAddToCart={(color) => toast({ title: `已加入购物车：${color.name}`, status: 'normal' })}
+    />
+  ),
+  'cart-summary-card': ({ toast }) => (
+    <CartSummaryCard
+      items={[
+        { id: 'mug', name: '粗陶马克杯', variant: '米白', price: 68, quantity: 2 },
+        { id: 'tea', name: '桂花乌龙茶', variant: '100 g', price: 86, quantity: 1 },
+        { id: 'tray', name: '胡桃木托盘', variant: '中号', price: 129, quantity: 1 },
+      ]}
+      freeShippingFrom={399}
+      shipping={12}
+      onCheckout={() => toast({ title: '订单已生成', status: 'normal' })}
+    />
+  ),
+  'review-summary-card': () => (
+    <ReviewSummaryCard
+      score={4.6}
+      distribution={[1624, 412, 138, 46, 84]}
+      keywords={[
+        { label: '做工扎实', count: 386 },
+        { label: '发货快', count: 271 },
+        { label: '颜色好看', count: 198 },
+        { label: '偏重', count: 64 },
+      ]}
+    />
+  ),
+  'split-bill-card': ({ toast }) => (
+    <SplitBillCard
+      title="周五聚餐"
+      subtitle="10 月 16 日 · 顺和小馆"
+      people={[
+        { name: '林听雨', initials: '林', amount: 128, paid: true, hue: 'sky' },
+        { name: '陈屿', initials: '陈', amount: 128, paid: true, hue: 'mint' },
+        { name: '苏木', initials: '苏', amount: 96, paid: true, hue: 'peach' },
+        { name: '何远山', initials: '何', amount: 128, hue: 'lilac' },
+        { name: '白小满', initials: '白', amount: 96, hue: 'rose' },
+      ]}
+      onRemind={(p) => toast({ title: `已提醒${p.name}`, status: 'normal' })}
+    />
+  ),
+  'candidate-card': ({ toast }) => (
+    <CandidateCard
+      name="顾清和"
+      initials="顾"
+      hue="lilac"
+      position="高级产品设计师"
+      stages={['筛选', '初面', '作品', '终面']}
+      currentStage={2}
+      facts={[
+        { label: '经验', value: '7 年' },
+        { label: '最近公司', value: '山海出行' },
+        { label: '期望薪资', value: '35–40K' },
+        { label: '最快到岗', value: '两周内' },
+      ]}
+      skills={['设计系统', '用户研究', '动效']}
+      onAdvance={() => toast({ title: '已进入终面', status: 'normal' })}
+      onReject={() => toast({ title: '已淘汰', status: 'info' })}
+    />
+  ),
+  'ai-memory-card': () => (
+    <AiMemoryCard
+      memories={[
+        { id: '1', text: '住在成都，时区 UTC+8', time: '9 月 12 日' },
+        { id: '2', text: '写周报时先列数据，再写结论', time: '9 月 28 日' },
+        { id: '3', text: '对花生过敏，推荐菜谱时避开', time: '10 月 3 日' },
+        { id: '4', text: '正在准备 11 月的半程马拉松', time: '10 月 9 日' },
+        { id: '5', text: '代码示例用 TypeScript', time: '昨天' },
+      ]}
+    />
+  ),
+  'run-splits-card': () => (
+    <RunSplitsCard
+      title="滨江晨跑"
+      subtitle="今天 06:32"
+      distance={10.02}
+      stats={[
+        { label: '用时', value: '52:18' },
+        { label: '平均配速', value: `5'13"` },
+        { label: '平均心率', value: '152' },
+      ]}
+      splits={[
+        { pace: 332, heartRate: 138 },
+        { pace: 324, heartRate: 145 },
+        { pace: 318, heartRate: 148 },
+        { pace: 316, heartRate: 151 },
+        { pace: 312, heartRate: 153 },
+        { pace: 315, heartRate: 154 },
+        { pace: 320, heartRate: 154 },
+        { pace: 308, heartRate: 157 },
+        { pace: 302, heartRate: 160 },
+        { pace: 291, heartRate: 166 },
+      ]}
+    />
+  ),
+  'trip-itinerary-card': () => (
+    <TripItineraryCard
+      title="京都三日"
+      subtitle="11 月 20–22 日 · 2 人"
+      days={[
+        {
+          label: '周五',
+          stops: [
+            { time: '09:20', title: '浦东 → 关西', detail: 'MU515 · T1 登机口 24', icon: <AirplaneTilt size={20} weight="fill" />, hue: 'sky' },
+            { time: '14:10', title: '特快 Haruka', detail: '关西机场 → 京都 · 5 车 12A', icon: <Train size={20} weight="fill" />, hue: 'lilac' },
+            { time: '15:40', title: '入住 四条町屋', detail: '下京区 · 自助办理', icon: <Bed size={20} weight="fill" />, hue: 'peach' },
+            { time: '18:30', title: '锦市场晚餐', detail: '已订 2 位', icon: <ForkKnife size={20} weight="fill" />, hue: 'coral' },
+            { time: '20:30', title: '鸭川散步', detail: '回住处 12 分钟', icon: <PersonSimpleWalk size={20} weight="fill" />, hue: 'aqua' },
+          ],
+        },
+        {
+          label: '周六',
+          stops: [
+            { time: '08:00', title: '清水寺', detail: '早上人少', icon: <MapPin size={20} weight="fill" />, hue: 'mint' },
+            { time: '11:30', title: '二年坂散步', icon: <PersonSimpleWalk size={20} weight="fill" />, hue: 'aqua' },
+            { time: '17:00', title: '东福寺红叶', detail: '闭园 18:30', icon: <MapPin size={20} weight="fill" />, hue: 'coral' },
+          ],
+        },
+        {
+          label: '周日',
+          stops: [
+            { time: '09:30', title: '岚山竹林', icon: <MapPin size={20} weight="fill" />, hue: 'mint' },
+            { time: '13:00', title: '退房取行李', icon: <Bed size={20} weight="fill" />, hue: 'peach' },
+            { time: '18:45', title: '关西 → 浦东', detail: 'MU516 · 起飞前 2 小时到', icon: <AirplaneTilt size={20} weight="fill" />, hue: 'sky' },
+          ],
+        },
+      ]}
+    />
+  ),
+  'stock-level-card': ({ toast }) => (
+    <StockLevelCard
+      title="门店库存"
+      items={[
+        { name: '桂花乌龙茶', sku: 'TEA-012', stock: 18, safety: 40, capacity: 160, dailySales: 9 },
+        { name: '粗陶马克杯', sku: 'MUG-204', stock: 86, safety: 30, capacity: 120, dailySales: 4 },
+        { name: '胡桃木托盘', sku: 'TRY-031', stock: 12, safety: 20, capacity: 80, dailySales: 2 },
+        { name: '亚麻餐巾', sku: 'NAP-118', stock: 142, safety: 50, capacity: 200, dailySales: 6 },
+        { name: '手冲滤纸', sku: 'FLT-007', stock: 210, safety: 80, capacity: 300, dailySales: 15 },
+      ]}
+      onReorder={(item) => toast({ title: `已提交补货：${item.name}`, status: 'normal' })}
+    />
+  ),
+  'seat-map-card': ({ toast }) => (
+    <SeatMapCard
+      title="长安三万里"
+      subtitle="今天 19:40 · 3 号激光厅"
+      rows={7}
+      blocks={[2, 6, 2]}
+      price={48}
+      taken={['1-4', '1-5', '3-3', '3-4', '4-5', '4-6', '4-7', '5-1', '5-2', '5-8', '6-4', '6-5', '7-9', '7-10']}
+      defaultSelected={['5-5', '5-6']}
+      onConfirm={(seats) => toast({ title: `已锁定 ${seats.length} 个座位`, status: 'normal' })}
+    />
+  ),
+  'error-group-card': () => (
+    <ErrorGroupCard
+      groups={[
+        {
+          message: "TypeError: Cannot read properties of null (reading 'id')",
+          source: 'checkout/summary.tsx:84',
+          events: 1284,
+          users: 312,
+          trend: [12, 18, 22, 40, 86, 140, 210, 188, 164, 172, 120, 112],
+          lastSeen: '2 分钟前',
+        },
+        {
+          message: 'TimeoutError: payment-gateway 5000ms',
+          source: 'POST /api/orders',
+          events: 436,
+          users: 98,
+          trend: [8, 12, 60, 92, 48, 20, 16, 24, 40, 52, 36, 28],
+          lastSeen: '11 分钟前',
+        },
+        {
+          message: 'ChunkLoadError: Loading chunk 42 failed',
+          source: 'app/router.ts:17',
+          events: 152,
+          users: 87,
+          trend: [30, 24, 20, 16, 12, 10, 9, 8, 7, 6, 6, 4],
+          lastSeen: '1 小时前',
+        },
+        {
+          message: 'RangeError: Invalid time value',
+          source: 'reports/export.ts:203',
+          events: 41,
+          users: 9,
+          trend: [0, 0, 2, 4, 3, 6, 2, 8, 5, 4, 3, 4],
+          lastSeen: '3 小时前',
+        },
+        {
+          message: 'AbortError: The user aborted a request',
+          source: 'search/suggest.ts:58',
+          events: 28,
+          users: 21,
+          trend: [4, 2, 3, 1, 2, 3, 2, 1, 4, 2, 3, 1],
+          lastSeen: '5 小时前',
+        },
+      ]}
+    />
+  ),
+  'shift-roster-card': () => (
+    <ShiftRosterCard
+      title="静安店 · 第 42 周"
+      today={3}
+      days={[
+        { label: '周一', date: '10/12' },
+        { label: '周二', date: '10/13' },
+        { label: '周三', date: '10/14' },
+        { label: '周四', date: '10/15' },
+        { label: '周五', date: '10/16' },
+        { label: '周六', date: '10/17' },
+        { label: '周日', date: '10/18' },
+      ]}
+      shifts={{
+        am: { label: '早班', hours: '8–16', hue: 'lemon' },
+        pm: { label: '中班', hours: '12–20', hue: 'sky' },
+        night: { label: '晚班', hours: '16–24', hue: 'lilac' },
+      }}
+      staff={[
+        { name: '方晓晴', initials: '方', hue: 'peach', shifts: ['am', 'am', null, 'am', 'am', 'pm', null] },
+        { name: '贺之舟', initials: '贺', hue: 'sky', shifts: ['pm', 'pm', 'pm', null, null, 'am', 'am'] },
+        { name: '宋以宁', initials: '宋', hue: 'mint', shifts: ['night', null, 'night', 'night', 'night', null, 'pm'] },
+        { name: '罗一鸣', initials: '罗', hue: 'lilac', shifts: [null, 'night', 'am', 'pm', 'pm', 'night', 'night'] },
+      ]}
+    />
+  ),
 }

@@ -1,0 +1,9 @@
+{
+  "已收 {money(received)}，还差 {money(total - received)}": "{money(received)} received, {money(total - received)} to go",
+  "已付": "Paid",
+  "'已提醒'": "'Sent'",
+  "'提醒'": "'Remind'",
+  "currency = '¥'": "currency = '$'",
+  "className=\"w-16\"": "className=\"w-18\"",
+  "flex w-16": "flex w-18"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loan-repayment-card",
+  "type": "registry:component",
+  "title": "W67 Loan Repayment (LoanRepaymentCard)",
+  "description": "Loan Repayment (W67 · size W) — Principal left · installments paid · next payment · repay early",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/progress",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "finance",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/loan-repayment-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/loan-repayment-card.tsx",
+      "content": "import type * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Progress } from '@/components/ui/progress'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface LoanRepaymentCardProps extends CardTileProps {\n  /** Loan name */\n  title: string\n  /** Icon in front of the name */\n  icon?: React.ReactNode\n  /** Interest rate and repayment method */\n  terms?: string\n  /** Amount still owed */\n  remaining: number\n  /** Installments paid */\n  paidPeriods: number\n  /** Number of installments */\n  totalPeriods: number\n  /** Next installment */\n  next: { date: string; amount: number }\n  currency?: string\n  onRepay?: () => void\n}\n\nexport function LoanRepaymentCard({\n  title,\n  icon,\n  terms,\n  remaining,\n  paidPeriods,\n  totalPeriods,\n  next,\n  currency = '¥',\n  onRepay,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: LoanRepaymentCardProps) {\n  const theme = TILE_THEMES[tone]\n  const money = (value: number) => `${currency}${value.toLocaleString('en-US')}`\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"loan-repayment-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <div className=\"flex min-w-0 items-center gap-3\">\n          {icon}\n          <div className=\"flex min-w-0 flex-col\">\n            <span className=\"truncate text-base font-semibold\">{title}</span>\n            {terms && <span className=\"truncate text-sm text-(--tile-soft)\">{terms}</span>}\n          </div>\n        </div>\n        <div className=\"flex shrink-0 flex-col items-end\">\n          <span className=\"text-2xl font-semibold tracking-tight\">{money(remaining)}</span>\n          <span className=\"text-xs text-(--tile-soft)\">剩余本金</span>\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-1.5\">\n        <Progress value={paidPeriods} max={totalPeriods} size=\"md\" aria-label={title} />\n        <span className=\"text-xs text-(--tile-soft)\">\n          已还 {paidPeriods} / {totalPeriods} 期\n        </span>\n      </div>\n\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"truncate text-sm\">\n          {next.date} 应还 <span className=\"font-semibold\">{money(next.amount)}</span>\n        </span>\n        <Button size=\"sm\" variant={theme.dark ? 'dark-surface' : 'secondary'} onClick={onRepay}>\n          提前还款\n        </Button>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}
