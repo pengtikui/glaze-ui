@@ -26,7 +26,6 @@ import {
   SegmentedControl,
   StatusPill,
   Switch,
-  ThemeToggle,
   Tile,
   useToast,
 } from '@/components/ui'
@@ -56,6 +55,7 @@ import {
 } from '@/lib/tokens'
 import { cn } from 'cn'
 import { useTheme } from '@/lib/theme'
+import { SiteThemeToggle } from '@/docs/components/SiteThemeToggle'
 import type { Locale } from '@/docs/i18n'
 import { useLocale } from '@/docs/router'
 
@@ -949,7 +949,7 @@ export function FoundationsDarkModeSection() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 px-5 py-4 border border-glaze-n50">
         <span className="text-sm font-medium text-glaze-n700">{copy.darkCurrentMode}</span>
-        <ThemeToggle variant="segmented" showLabels />
+        <SiteThemeToggle variant="segmented" showLabels />
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

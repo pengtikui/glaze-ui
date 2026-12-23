@@ -20,3 +20,6 @@ declare module '@/docs/examples/demo-sources.en' {
 declare module '@/docs/pages/HomePageContent.en' {
   export * from '@/docs/pages/HomePageContent'
 }
+declare module '@/components/ui/theme-toggle.en' {
+  export * from '@/components/ui/theme-toggle'
+}

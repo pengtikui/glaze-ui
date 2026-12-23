@@ -15,9 +15,9 @@ import { getUi } from '@/docs/i18n/ui'
 import { Link, useRouter } from '@/docs/router'
 import { Kbd } from '@/components/ui/kbd'
 import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from '@/components/ui/menu'
-import { ThemeToggle } from '@/components/ui/theme-toggle'
 import { PRESS_CLASS } from '@/lib/motion'
 import { GlazeLogo } from './GlazeLogo'
+import { SiteThemeToggle } from './SiteThemeToggle'
 
 // The ⌘K palette (cmdk + dialog) and its index are only fetched when search is first used.
 const CommandSearch = React.lazy(() => import('./CommandSearch'))
@@ -215,7 +215,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
               </MenuContent>
             </Menu>
 
-            <ThemeToggle className="h-10 w-10 bg-glaze-n0 hover:bg-glaze-n100/80" />
+            <SiteThemeToggle className="h-10 w-10 bg-glaze-n0 hover:bg-glaze-n100/80" />
 
             <a
               href={SITE_CONFIG.githubUrl}
