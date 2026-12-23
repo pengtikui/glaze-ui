@@ -46,6 +46,22 @@ export const COMPONENT_GUIDANCE_EN = {
       skeleton: 'Loading placeholders whose height comes from the content',
     },
   },
+  resizable: {
+    whenToUse: [
+      'Workbenches, IDEs, split mail views, or log viewers where users drag handles to resize panes',
+    ],
+    alternatives: {
+      grid: 'Responsive Bento card layouts without manual drag resizing',
+    },
+    accessibility: {
+      keys: {
+        '← / →': 'Resize side-by-side panels with the handle focused',
+        '↑ / ↓': 'Resize stacked panels with the handle focused',
+        'Home / End': 'Move the handle to its minimum or maximum position',
+        Enter: 'Collapse or restore the panel before the handle if it is collapsible',
+      },
+    },
+  },
   'overflow-list': {
     whenToUse: [
       'Tags, filters, or collaborators of varying number that have to stay on one row',
@@ -65,22 +81,6 @@ export const COMPONENT_GUIDANCE_EN = {
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
   },
-  resizable: {
-    whenToUse: [
-      'Workbenches, IDEs, split mail views, or log viewers where users drag handles to resize panes',
-    ],
-    alternatives: {
-      grid: 'Responsive Bento card layouts without manual drag resizing',
-    },
-    accessibility: {
-      keys: {
-        '← / →': 'Resize side-by-side panels with the handle focused',
-        '↑ / ↓': 'Resize stacked panels with the handle focused',
-        'Home / End': 'Move the handle to its minimum or maximum position',
-        Enter: 'Collapse or restore the panel before the handle if it is collapsible',
-      },
-    },
-  },
   // ── Buttons & Actions ──────────────────────────────────────────────────────
   button: {
     whenToUse: [
@@ -95,23 +95,6 @@ export const COMPONENT_GUIDANCE_EN = {
     accessibility: {
       keys: {
         'Enter / Space': 'Activate the button',
-      },
-      reducedMotion: CSS_REDUCED_MOTION_EN,
-    },
-  },
-  'hold-button': {
-    whenToUse: [
-      'High-risk or irreversible actions (purge environment, rollback production, revoke keys) with press-and-hold confirmation',
-      'Replaces a confirmation modal when you want to avoid interrupting flow',
-    ],
-    alternatives: {
-      'alert-dialog': 'When consequences require explanation or typing a confirmation phrase',
-      'swipe-to-confirm': 'Payments, transfers, and similar actions on phones',
-      button: 'Standard reversible actions',
-    },
-    accessibility: {
-      keys: {
-        'Space / Enter': 'Hold to confirm. Release early to cancel',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
@@ -157,6 +140,38 @@ export const COMPONENT_GUIDANCE_EN = {
       },
     },
   },
+  'action-bar': {
+    whenToUse: [
+      'Floating bottom bulk-action bar after multi-selecting table rows, files, or cards (page- or container-scoped)',
+    ],
+    alternatives: {
+      toolbar: 'Fixed persistent toolbar at the top of a region',
+      'context-menu': 'Right-click shortcuts for a single record',
+    },
+    accessibility: {
+      keys: {
+        Esc: 'Bind to clear selection and dismiss the action bar',
+      },
+      reducedMotion: 'Toggles visibility immediately without slide motion when useReducedMotion is active',
+    },
+  },
+  'hold-button': {
+    whenToUse: [
+      'High-risk or irreversible actions (purge environment, rollback production, revoke keys) with press-and-hold confirmation',
+      'Replaces a confirmation modal when you want to avoid interrupting flow',
+    ],
+    alternatives: {
+      'alert-dialog': 'When consequences require explanation or typing a confirmation phrase',
+      'swipe-to-confirm': 'Payments, transfers, and similar actions on phones',
+      button: 'Standard reversible actions',
+    },
+    accessibility: {
+      keys: {
+        'Space / Enter': 'Hold to confirm. Release early to cancel',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
   'swipe-to-confirm': {
     whenToUse: [
       'Payments, transfers, and orders on phones that must not happen by accident',
@@ -174,33 +189,7 @@ export const COMPONENT_GUIDANCE_EN = {
       reducedMotion: 'The knob jumps into place instead of gliding',
     },
   },
-  'action-bar': {
-    whenToUse: [
-      'Floating bottom bulk-action bar after multi-selecting table rows, files, or cards (page- or container-scoped)',
-    ],
-    alternatives: {
-      toolbar: 'Fixed persistent toolbar at the top of a region',
-      'context-menu': 'Right-click shortcuts for a single record',
-    },
-    accessibility: {
-      keys: {
-        Esc: 'Bind to clear selection and dismiss the action bar',
-      },
-      reducedMotion: 'Toggles visibility immediately without slide motion when useReducedMotion is active',
-    },
-  },
   // ── Labels & Icons ─────────────────────────────────────────────────────────
-  'status-pill': {
-    whenToUse: [
-      'Represent 5 fixed semantic states: normal, warning, error, info, and inactive',
-      'Inline semantic status badge for list rows, table status columns, or card headers',
-    ],
-    alternatives: {
-      'hue-tag': 'Categories, tags, or brand themes without alert/success semantics',
-      'status-dot': 'Compact spaces where a single dot indicates online or alert state',
-      'count-badge': 'Displaying numeric counters or unread counts only',
-    },
-  },
   'hue-tag': {
     whenToUse: [
       'Distinguish categories, departments, environments, or content labels across the 9 pastel hues',
@@ -211,6 +200,17 @@ export const COMPONENT_GUIDANCE_EN = {
       toggle: 'Interactive filter chips that toggle selected state on click',
       combobox: 'Typing to add or remove multiple tags (ComboboxTagInput)',
       'overflow-list': 'There are too many tags for one row',
+    },
+  },
+  'status-pill': {
+    whenToUse: [
+      'Represent 5 fixed semantic states: normal, warning, error, info, and inactive',
+      'Inline semantic status badge for list rows, table status columns, or card headers',
+    ],
+    alternatives: {
+      'hue-tag': 'Categories, tags, or brand themes without alert/success semantics',
+      'status-dot': 'Compact spaces where a single dot indicates online or alert state',
+      'count-badge': 'Displaying numeric counters or unread counts only',
     },
   },
   'status-dot': {
@@ -281,6 +281,15 @@ export const COMPONENT_GUIDANCE_EN = {
       'trigger-menu': 'Suggestions should open when @, #, or / is typed',
     },
   },
+  form: {
+    whenToUse: [
+      'Coordinate form submission, field-level error aggregation, and validation state alongside Field and FieldSet',
+    ],
+    alternatives: {
+      field: 'Wrapping a single control with a label and error message',
+      questionnaire: 'Showing one question at a time, each answered before the next',
+    },
+  },
   'number-field': {
     whenToUse: [
       'Numeric inputs with step and boundary constraints such as quantities, quotas, thresholds, or amounts',
@@ -301,22 +310,6 @@ export const COMPONENT_GUIDANCE_EN = {
       },
     },
   },
-  'otp-field': {
-    whenToUse: [
-      'Fixed-length segmented entry for SMS codes, TOTP passcodes, or invite codes',
-    ],
-    alternatives: {
-      'password-field': 'Sign-in passwords and other variable-length secrets',
-      input: 'Plain variable-length text',
-    },
-    accessibility: {
-      keys: {
-        '← / →': 'Move the cursor between slots',
-        Backspace: 'Delete the current digit and move back. In an empty slot, delete the previous digit. The remaining digits shift left',
-        '⌘V / Ctrl+V': 'Paste a code across the slots',
-      },
-    },
-  },
   'password-field': {
     whenToUse: [
       'Sign-in, sign-up, and change-password fields, or API tokens that should be masked',
@@ -334,100 +327,20 @@ export const COMPONENT_GUIDANCE_EN = {
       },
     },
   },
-  'inline-edit': {
+  'otp-field': {
     whenToUse: [
-      'Titles, labels, or notes that are primarily read and edited in place occasionally',
+      'Fixed-length segmented entry for SMS codes, TOTP passcodes, or invite codes',
     ],
     alternatives: {
-      input: 'Always-editable form fields where an input box should stay visible',
+      'password-field': 'Sign-in passwords and other variable-length secrets',
+      input: 'Plain variable-length text',
     },
     accessibility: {
       keys: {
-        Enter: 'Start editing or commit changes',
-        Esc: 'Discard changes and restore the previous value',
+        '← / →': 'Move the cursor between slots',
+        Backspace: 'Delete the current digit and move back. In an empty slot, delete the previous digit. The remaining digits shift left',
+        '⌘V / Ctrl+V': 'Paste a code across the slots',
       },
-    },
-  },
-  slider: {
-    whenToUse: [
-      'Adjusting volume, budget, temperature, or thresholds along a continuous range or marked ticks (SliderMarks)',
-      'Supports single-value and dual-thumb range selection',
-    ],
-    alternatives: {
-      'number-field': 'Exact numeric entry or very wide numeric ranges',
-      'scrub-slider': 'Rows of values in a parameter panel, with the label and value inside the track',
-      rating: 'Discrete 1–5 star ratings',
-    },
-    accessibility: {
-      keys: {
-        '← / → / ↑ / ↓': 'Adjust the value by one step',
-        'PageUp / PageDown': 'Adjust the value by the large step',
-        'Home / End': 'Move the thumb to its lowest or highest allowed value',
-      },
-    },
-  },
-  'file-upload': {
-    whenToUse: [
-      'Drag-and-drop file upload with type/size validation and queue management in forms or import flows',
-    ],
-    alternatives: {
-      'ai-prompt-input': 'Attaching context files directly to AI chat messages',
-    },
-    accessibility: {
-      keys: {
-        'Enter / Space': 'Open the system file picker',
-      },
-    },
-  },
-  form: {
-    whenToUse: [
-      'Coordinate form submission, field-level error aggregation, and validation state alongside Field and FieldSet',
-    ],
-    alternatives: {
-      field: 'Wrapping a single control with a label and error message',
-      questionnaire: 'Showing one question at a time, each answered before the next',
-    },
-  },
-  questionnaire: {
-    whenToUse: [
-      'Onboarding, requirement gathering, and satisfaction surveys that ask one question at a time',
-      'Mixes single choice, multiple choice, and free text; optional questions can be skipped, and all answers are submitted together',
-    ],
-    alternatives: {
-      form: 'All fields should be visible at once, or each field needs async validation',
-      'radio-group': 'A single one-choice question',
-      stepper: 'Only showing which step a flow has reached, without collecting answers',
-      'ai-clarifying-question': 'One follow-up question in an AI chat that collapses to a line once answered',
-    },
-    accessibility: {
-      keys: {
-        '↑ / ↓': 'Move to the previous or next answer; single choice questions also select it',
-        Space: 'Select a radio or toggle a checkbox',
-        Enter: 'On a selected answer or a filled input, go to the next question, or submit on the last one',
-        '⌘Enter / Ctrl+Enter': 'Go to the next question from anywhere, or submit on the last one',
-        '← / →': 'Outside radios and text inputs, go back one question, or forward once it is answered',
-        'A–Z / 1–9': 'With shortcuts set, pick the matching answer; ignored while typing in an input',
-      },
-      reducedMotion: 'The progress bar jumps to its new width when reduced motion is on',
-    },
-  },
-  'scrub-slider': {
-    whenToUse: [
-      'Rows of numbers in a settings panel, with the name, value, and slider on one line',
-      'Values tuned by watching the result, with an exact number typed now and then',
-    ],
-    alternatives: {
-      slider: 'You need tick labels, a two-ended range, or a label on its own line',
-      'number-field': 'Exact numbers are typed most of the time',
-    },
-    accessibility: {
-      keys: {
-        '← / →': 'Lower or raise the value by one step',
-        'Shift + ← / →': 'Move ten steps at a time',
-        'Home / End': 'Go to the lowest or highest value',
-        Enter: 'Start typing in ScrubSliderInput; Enter again saves and Esc cancels',
-      },
-      reducedMotion: 'The row no longer stretches when dragged past its ends',
     },
   },
   'phone-field': {
@@ -473,41 +386,94 @@ export const COMPONENT_GUIDANCE_EN = {
       input: 'Account numbers that are not IBANs',
     },
   },
+  slider: {
+    whenToUse: [
+      'Adjusting volume, budget, temperature, or thresholds along a continuous range or marked ticks (SliderMarks)',
+      'Supports single-value and dual-thumb range selection',
+    ],
+    alternatives: {
+      'number-field': 'Exact numeric entry or very wide numeric ranges',
+      'scrub-slider': 'Rows of values in a parameter panel, with the label and value inside the track',
+      rating: 'Discrete 1–5 star ratings',
+    },
+    accessibility: {
+      keys: {
+        '← / → / ↑ / ↓': 'Adjust the value by one step',
+        'PageUp / PageDown': 'Adjust the value by the large step',
+        'Home / End': 'Move the thumb to its lowest or highest allowed value',
+      },
+    },
+  },
+  'scrub-slider': {
+    whenToUse: [
+      'Rows of numbers in a settings panel, with the name, value, and slider on one line',
+      'Values tuned by watching the result, with an exact number typed now and then',
+    ],
+    alternatives: {
+      slider: 'You need tick labels, a two-ended range, or a label on its own line',
+      'number-field': 'Exact numbers are typed most of the time',
+    },
+    accessibility: {
+      keys: {
+        '← / →': 'Lower or raise the value by one step',
+        'Shift + ← / →': 'Move ten steps at a time',
+        'Home / End': 'Go to the lowest or highest value',
+        Enter: 'Start typing in ScrubSliderInput; Enter again saves and Esc cancels',
+      },
+      reducedMotion: 'The row no longer stretches when dragged past its ends',
+    },
+  },
+  'file-upload': {
+    whenToUse: [
+      'Drag-and-drop file upload with type/size validation and queue management in forms or import flows',
+    ],
+    alternatives: {
+      'ai-prompt-input': 'Attaching context files directly to AI chat messages',
+    },
+    accessibility: {
+      keys: {
+        'Enter / Space': 'Open the system file picker',
+      },
+    },
+  },
+  'inline-edit': {
+    whenToUse: [
+      'Titles, labels, or notes that are primarily read and edited in place occasionally',
+    ],
+    alternatives: {
+      input: 'Always-editable form fields where an input box should stay visible',
+    },
+    accessibility: {
+      keys: {
+        Enter: 'Start editing or commit changes',
+        Esc: 'Discard changes and restore the previous value',
+      },
+    },
+  },
+  questionnaire: {
+    whenToUse: [
+      'Onboarding, requirement gathering, and satisfaction surveys that ask one question at a time',
+      'Mixes single choice, multiple choice, and free text; optional questions can be skipped, and all answers are submitted together',
+    ],
+    alternatives: {
+      form: 'All fields should be visible at once, or each field needs async validation',
+      'radio-group': 'A single one-choice question',
+      stepper: 'Only showing which step a flow has reached, without collecting answers',
+      'ai-clarifying-question': 'One follow-up question in an AI chat that collapses to a line once answered',
+    },
+    accessibility: {
+      keys: {
+        '↑ / ↓': 'Move to the previous or next answer; single choice questions also select it',
+        Space: 'Select a radio or toggle a checkbox',
+        Enter: 'On a selected answer or a filled input, go to the next question, or submit on the last one',
+        '⌘Enter / Ctrl+Enter': 'Go to the next question from anywhere, or submit on the last one',
+        '← / →': 'Outside radios and text inputs, go back one question, or forward once it is answered',
+        'A–Z / 1–9': 'With shortcuts set, pick the matching answer; ignored while typing in an input',
+      },
+      reducedMotion: 'The progress bar jumps to its new width when reduced motion is on',
+    },
+  },
   // ── Selection ──────────────────────────────────────────────────────────────
-  'segmented-control': {
-    whenToUse: [
-      'Instant switching between 2–5 mutually exclusive views, ranges, or filters (e.g. Day / Week / Month)',
-      'Compact mode switcher for toolbars or card headers',
-    ],
-    alternatives: {
-      tabs: 'When each option owns a dedicated content panel (TabPanel)',
-      'radio-group': 'Form submission choices with multi-line descriptions',
-      select: 'More than 5 options or long labels that do not fit in a horizontal pill bar',
-    },
-    accessibility: {
-      keys: {
-        '← / →': 'Move focus to the adjacent segment without changing the selection',
-        'Home / End': 'Focus the first or last segment',
-        'Enter / Space': 'Select the focused segment',
-      },
-      reducedMotion: CSS_REDUCED_MOTION_EN,
-    },
-  },
-  switch: {
-    whenToUse: [
-      'Immediate binary settings (notifications, dark mode, feature toggles)',
-    ],
-    alternatives: {
-      checkbox: 'Changes that require clicking Save/Submit, or multi-selecting list rows',
-      toggle: 'Toolbar icon or label toggle buttons (bold, pin)',
-    },
-    accessibility: {
-      keys: {
-        'Space / Enter': 'Toggle switch state',
-      },
-      reducedMotion: CSS_REDUCED_MOTION_EN,
-    },
-  },
   checkbox: {
     whenToUse: [
       'Single form opt-ins (accept terms) or multi-row selection in tables and lists',
@@ -550,6 +516,124 @@ export const COMPONENT_GUIDANCE_EN = {
       },
     },
   },
+  switch: {
+    whenToUse: [
+      'Immediate binary settings (notifications, dark mode, feature toggles)',
+    ],
+    alternatives: {
+      checkbox: 'Changes that require clicking Save/Submit, or multi-selecting list rows',
+      toggle: 'Toolbar icon or label toggle buttons (bold, pin)',
+    },
+    accessibility: {
+      keys: {
+        'Space / Enter': 'Toggle switch state',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  'segmented-control': {
+    whenToUse: [
+      'Instant switching between 2–5 mutually exclusive views, ranges, or filters (e.g. Day / Week / Month)',
+      'Compact mode switcher for toolbars or card headers',
+    ],
+    alternatives: {
+      tabs: 'When each option owns a dedicated content panel (TabPanel)',
+      'radio-group': 'Form submission choices with multi-line descriptions',
+      select: 'More than 5 options or long labels that do not fit in a horizontal pill bar',
+    },
+    accessibility: {
+      keys: {
+        '← / →': 'Move focus to the adjacent segment without changing the selection',
+        'Home / End': 'Focus the first or last segment',
+        'Enter / Space': 'Select the focused segment',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  select: {
+    whenToUse: [
+      'Single or multiple selection from fixed options, collapsed afterward with the result shown on the trigger',
+      'Form fields such as status, country, role, or sort order',
+      'Longer lists: wrap it in SelectFilterProvider to add a search box at the top of the dropdown',
+    ],
+    alternatives: {
+      combobox: 'Typing directly into the field to find an option, or multi-select tags (ComboboxTagInput)',
+      listbox: 'Options that stay visible on the page and are not submitted with a form',
+      autocomplete: 'Allowing arbitrary user text outside the suggestion list',
+      'segmented-control': '2–4 short options that are faster to click inline',
+      menu: 'Items execute actions or commands instead of selecting a form value',
+    },
+    accessibility: {
+      keys: {
+        'Space / Enter / ↓': 'Open the option list',
+        '↑ / ↓': 'Highlight the previous or next option',
+        Enter: 'Select the highlighted option and close the list. In multiple mode, toggle the option and keep the list open',
+        Esc: 'Close the list and keep the current selection',
+        'A–Z': 'Filter the open list inside SelectFilterProvider',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  combobox: {
+    whenToUse: [
+      'Finding an option mainly by typing, where the input itself is the entry point and values stay constrained to the list',
+      'Multi-select chip input (ComboboxTagInput)',
+    ],
+    alternatives: {
+      select: 'Opening a list first, with search only as an aid (SelectFilterProvider)',
+      autocomplete: 'Free-text entry where suggestions are optional hints',
+      command: 'Global search, page navigation, or command execution',
+    },
+    accessibility: {
+      keys: {
+        '↑ / ↓': 'Move the highlight through filtered results',
+        Enter: 'Select the highlighted item or toggle it in multiple mode. ComboboxTagInput adds the typed text as a tag',
+        Backspace: 'When the input is empty, remove the last chip. In ComboboxTagInput, press once to mark the last tag and again to remove it',
+        Esc: 'Close the dropdown list',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  autocomplete: {
+    whenToUse: [
+      'Search boxes, email inputs, or custom tags where users can keep any typed text',
+      'Dropdown suggestions assist typing without restricting the final value',
+    ],
+    alternatives: {
+      combobox: 'Values must come from a predefined set, disallowing arbitrary text',
+      select: 'Few options where keyboard filtering is unnecessary',
+      'trigger-menu': 'Suggestions only for the part typed after @ or / inside longer text',
+    },
+    accessibility: {
+      keys: {
+        '↑ / ↓': 'Move the highlight through suggestions',
+        Enter: 'Fill the input with the highlighted suggestion',
+        Esc: 'Dismiss the suggestion list',
+      },
+    },
+  },
+  listbox: {
+    whenToUse: [
+      'Options that stay visible in a card, sidebar, or settings page and are picked with one click',
+      'Range selection, modifier-key multi-select, or arrow-key switching like a file list',
+    ],
+    alternatives: {
+      select: 'Values submitted with a form, or lists that should collapse to save space',
+      'radio-group': '2–6 mutually exclusive options in a form',
+      'checkbox-group': 'Options in a form that can be checked together',
+      menu: 'Items that run an action instead of selecting a value',
+      'sortable-list': 'Changing the order of the items',
+    },
+    accessibility: {
+      keys: {
+        '↑ / ↓': 'Move focus. Use ← / → in a horizontal list',
+        'Home / End': 'Jump to the first or last option',
+        'Space / Enter': 'Select the focused option, or toggle it in multiple mode',
+        'Shift + ↑ / Shift + ↓': 'Grow or shrink the selected range in multiple mode',
+        'A–Z': 'Jump to the option starting with the typed text',
+      },
+    },
+  },
   rating: {
     whenToUse: [
       'Reviews, satisfaction, or priority scoring with half-star and read-only support',
@@ -580,72 +664,6 @@ export const COMPONENT_GUIDANCE_EN = {
         '← / → / ↑ / ↓': 'Select the previous or next color',
         Space: 'Select the focused color',
       },
-    },
-  },
-  select: {
-    whenToUse: [
-      'Single or multiple selection from fixed options, collapsed afterward with the result shown on the trigger',
-      'Form fields such as status, country, role, or sort order',
-      'Longer lists: wrap it in SelectFilterProvider to add a search box at the top of the dropdown',
-    ],
-    alternatives: {
-      combobox: 'Typing directly into the field to find an option, or multi-select tags (ComboboxTagInput)',
-      listbox: 'Options that stay visible on the page and are not submitted with a form',
-      autocomplete: 'Allowing arbitrary user text outside the suggestion list',
-      'segmented-control': '2–4 short options that are faster to click inline',
-      menu: 'Items execute actions or commands instead of selecting a form value',
-    },
-    accessibility: {
-      keys: {
-        'Space / Enter / ↓': 'Open the option list',
-        '↑ / ↓': 'Highlight the previous or next option',
-        Enter: 'Select the highlighted option and close the list. In multiple mode, toggle the option and keep the list open',
-        Esc: 'Close the list and keep the current selection',
-        'A–Z': 'Filter the open list inside SelectFilterProvider',
-      },
-      reducedMotion: CSS_REDUCED_MOTION_EN,
-    },
-  },
-  listbox: {
-    whenToUse: [
-      'Options that stay visible in a card, sidebar, or settings page and are picked with one click',
-      'Range selection, modifier-key multi-select, or arrow-key switching like a file list',
-    ],
-    alternatives: {
-      select: 'Values submitted with a form, or lists that should collapse to save space',
-      'radio-group': '2–6 mutually exclusive options in a form',
-      'checkbox-group': 'Options in a form that can be checked together',
-      menu: 'Items that run an action instead of selecting a value',
-      'sortable-list': 'Changing the order of the items',
-    },
-    accessibility: {
-      keys: {
-        '↑ / ↓': 'Move focus. Use ← / → in a horizontal list',
-        'Home / End': 'Jump to the first or last option',
-        'Space / Enter': 'Select the focused option, or toggle it in multiple mode',
-        'Shift + ↑ / Shift + ↓': 'Grow or shrink the selected range in multiple mode',
-        'A–Z': 'Jump to the option starting with the typed text',
-      },
-    },
-  },
-  combobox: {
-    whenToUse: [
-      'Finding an option mainly by typing, where the input itself is the entry point and values stay constrained to the list',
-      'Multi-select chip input (ComboboxTagInput)',
-    ],
-    alternatives: {
-      select: 'Opening a list first, with search only as an aid (SelectFilterProvider)',
-      autocomplete: 'Free-text entry where suggestions are optional hints',
-      command: 'Global search, page navigation, or command execution',
-    },
-    accessibility: {
-      keys: {
-        '↑ / ↓': 'Move the highlight through filtered results',
-        Enter: 'Select the highlighted item or toggle it in multiple mode. ComboboxTagInput adds the typed text as a tag',
-        Backspace: 'When the input is empty, remove the last chip. In ComboboxTagInput, press once to mark the last tag and again to remove it',
-        Esc: 'Close the dropdown list',
-      },
-      reducedMotion: CSS_REDUCED_MOTION_EN,
     },
   },
   'color-picker': {
@@ -683,44 +701,19 @@ export const COMPONENT_GUIDANCE_EN = {
       },
     },
   },
-  autocomplete: {
-    whenToUse: [
-      'Search boxes, email inputs, or custom tags where users can keep any typed text',
-      'Dropdown suggestions assist typing without restricting the final value',
-    ],
-    alternatives: {
-      combobox: 'Values must come from a predefined set, disallowing arbitrary text',
-      select: 'Few options where keyboard filtering is unnecessary',
-      'trigger-menu': 'Suggestions only for the part typed after @ or / inside longer text',
-    },
-    accessibility: {
-      keys: {
-        '↑ / ↓': 'Move the highlight through suggestions',
-        Enter: 'Fill the input with the highlighted suggestion',
-        Esc: 'Dismiss the suggestion list',
-      },
-    },
-  },
   // ── Date & Time ────────────────────────────────────────────────────────────
-  'time-field': {
+  calendar: {
     whenToUse: [
-      'Opening hours, reminders, shifts, and other times of day typed on the keyboard',
-      'The value is a 24-hour HH:mm string, and null until every part is filled',
+      'Always-visible month grid for booking pages, schedule panels, or sidebars',
     ],
     alternatives: {
-      'date-picker': 'Picking a date or a date range',
-      select: 'Choosing from fixed time slots',
-      'number-field': 'Entering a duration instead of a time of day',
+      'date-picker': 'Form input that opens the calendar on demand',
     },
     accessibility: {
       keys: {
-        '0–9': 'Fill the current part, then move to the next one',
-        '← / →': 'Move to the previous or next part',
-        '↑ / ↓': 'Raise or lower the current part by one',
-        'PageUp / PageDown': 'Change the hour by 2, or minutes and seconds by 15',
-        'Home / End': 'Set the lowest or highest value of the part',
-        'A / P': 'Set AM or PM while that part has focus',
-        Backspace: 'Clear the current part, or move back when it is already empty',
+        '← / →': 'Move focus by one day',
+        '↑ / ↓': 'Move focus by one week',
+        'PageUp / PageDown': 'Go to the previous or next month',
       },
     },
   },
@@ -743,21 +736,6 @@ export const COMPONENT_GUIDANCE_EN = {
         '↑ / ↓ / ← / →': 'Move between dates',
         'Enter / Space': 'Select',
         Esc: 'Close the popup',
-      },
-    },
-  },
-  calendar: {
-    whenToUse: [
-      'Always-visible month grid for booking pages, schedule panels, or sidebars',
-    ],
-    alternatives: {
-      'date-picker': 'Form input that opens the calendar on demand',
-    },
-    accessibility: {
-      keys: {
-        '← / →': 'Move focus by one day',
-        '↑ / ↓': 'Move focus by one week',
-        'PageUp / PageDown': 'Go to the previous or next month',
       },
     },
   },
@@ -834,24 +812,107 @@ export const COMPONENT_GUIDANCE_EN = {
       },
     },
   },
-  // ── Navigation & Menus ─────────────────────────────────────────────────────
-  'trigger-menu': {
+  'time-field': {
     whenToUse: [
-      'Comments and chat where @ mentions people, # links an item, or / picks a command',
-      'One input with several trigger characters, each with its own suggestions',
+      'Opening hours, reminders, shifts, and other times of day typed on the keyboard',
+      'The value is a 24-hour HH:mm string, and null until every part is filled',
     ],
     alternatives: {
-      autocomplete: 'Suggestions for the whole input instead of a part of its text',
-      command: 'Global search, page navigation, or running commands',
-      menu: 'A list of actions opened from a button',
+      'date-picker': 'Picking a date or a date range',
+      select: 'Choosing from fixed time slots',
+      'number-field': 'Entering a duration instead of a time of day',
     },
     accessibility: {
       keys: {
-        '↑ / ↓': 'Move the highlight while focus stays in the input',
-        'Enter / Tab': 'Replace the trigger and the text after it with the highlighted suggestion',
-        Esc: 'Close the suggestions and keep the typed text',
+        '0–9': 'Fill the current part, then move to the next one',
+        '← / →': 'Move to the previous or next part',
+        '↑ / ↓': 'Raise or lower the current part by one',
+        'PageUp / PageDown': 'Change the hour by 2, or minutes and seconds by 15',
+        'Home / End': 'Set the lowest or highest value of the part',
+        'A / P': 'Set AM or PM while that part has focus',
+        Backspace: 'Clear the current part, or move back when it is already empty',
+      },
+    },
+  },
+  // ── Navigation & Menus ─────────────────────────────────────────────────────
+  tabs: {
+    whenToUse: [
+      'Switch between mutually exclusive content panels (TabPanel) within the same page',
+    ],
+    alternatives: {
+      'segmented-control': 'Switching filters or chart timeframes without dedicated TabPanels',
+      accordion: 'Vertically stacked sections that can be expanded together for comparison',
+      sidebar: 'App-level multi-page route navigation',
+      carousel: 'Swiping through a set of similar items',
+    },
+    accessibility: {
+      keys: {
+        '← / →': 'Move focus between horizontal tabs',
+        'Home / End': 'Jump to the first or last tab',
+        'Enter / Space': 'Activate the focused tab (in manual activation mode)',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  breadcrumb: {
+    whenToUse: [
+      'Hierarchies 3+ levels deep (folders, file browsers, nested settings) to show location and jump back up',
+    ],
+    alternatives: {
+      tabs: 'Sibling views at the same hierarchy level',
+      stepper: 'Sequential multi-step workflows',
+      'overflow-list': 'The path is too long and its middle levels should fold',
+    },
+  },
+  pagination: {
+    whenToUse: [
+      'Server-paginated lists, search results, or card grids with explicit page numbers and navigation',
+    ],
+    alternatives: {
+      'data-table': 'Full-featured data table with built-in sorting, filtering, pagination, and bulk actions',
+    },
+  },
+  stepper: {
+    whenToUse: [
+      'Multi-step wizards, approval pipelines, or import flows showing current step and completion status',
+    ],
+    alternatives: {
+      timeline: 'Historical event logs rather than workflow progress',
+      tabs: 'Independent panels that can be visited in any order',
+      questionnaire: 'Each step is a question that collects an answer',
+    },
+  },
+  'navigation-menu': {
+    whenToUse: [
+      'Site header navigation with hover or click multi-column link panels and product entries',
+    ],
+    alternatives: {
+      sidebar: 'Persistent multi-level app navigation on the left edge',
+      tabs: 'Switching views within the same page',
+      menubar: 'Desktop-style command dropdown bar',
+    },
+    accessibility: {
+      keys: {
+        'Tab / ← / →': 'Move between top-level navigation items',
+        'Enter / Space': 'Open the panel when its trigger button has focus',
+        Enter: 'Follow the focused link',
+        Esc: 'Collapse the navigation panel',
+      },
+    },
+  },
+  sidebar: {
+    whenToUse: [
+      'Persistent app-level left navigation with desktop collapse and automatic mobile drawer behavior',
+    ],
+    alternatives: {
+      drawer: 'Temporary detail or filter panels dismissed after use',
+      'navigation-menu': 'Horizontal top-level site navigation',
+    },
+    accessibility: {
+      keys: {
+        'Enter / Space': 'Toggle the sidebar when its trigger has focus',
+        '⌘B / Ctrl+B': 'Toggle the sidebar. Use shortcut to change the key. Set it to false or enable contained to disable the shortcut',
+      },
     },
   },
   menu: {
@@ -917,24 +978,6 @@ export const COMPONENT_GUIDANCE_EN = {
       },
     },
   },
-  'navigation-menu': {
-    whenToUse: [
-      'Site header navigation with hover or click multi-column link panels and product entries',
-    ],
-    alternatives: {
-      sidebar: 'Persistent multi-level app navigation on the left edge',
-      tabs: 'Switching views within the same page',
-      menubar: 'Desktop-style command dropdown bar',
-    },
-    accessibility: {
-      keys: {
-        'Tab / ← / →': 'Move between top-level navigation items',
-        'Enter / Space': 'Open the panel when its trigger button has focus',
-        Enter: 'Follow the focused link',
-        Esc: 'Collapse the navigation panel',
-      },
-    },
-  },
   command: {
     whenToUse: [
       'Search pages, navigate, and run commands from one palette',
@@ -954,85 +997,74 @@ export const COMPONENT_GUIDANCE_EN = {
       },
     },
   },
-  tabs: {
+  'trigger-menu': {
     whenToUse: [
-      'Switch between mutually exclusive content panels (TabPanel) within the same page',
+      'Comments and chat where @ mentions people, # links an item, or / picks a command',
+      'One input with several trigger characters, each with its own suggestions',
     ],
     alternatives: {
-      'segmented-control': 'Switching filters or chart timeframes without dedicated TabPanels',
-      accordion: 'Vertically stacked sections that can be expanded together for comparison',
-      sidebar: 'App-level multi-page route navigation',
-      carousel: 'Swiping through a set of similar items',
+      autocomplete: 'Suggestions for the whole input instead of a part of its text',
+      command: 'Global search, page navigation, or running commands',
+      menu: 'A list of actions opened from a button',
     },
     accessibility: {
       keys: {
-        '← / →': 'Move focus between horizontal tabs',
-        'Home / End': 'Jump to the first or last tab',
-        'Enter / Space': 'Activate the focused tab (in manual activation mode)',
+        '↑ / ↓': 'Move the highlight while focus stays in the input',
+        'Enter / Tab': 'Replace the trigger and the text after it with the highlighted suggestion',
+        Esc: 'Close the suggestions and keep the typed text',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
   },
-  breadcrumb: {
-    whenToUse: [
-      'Hierarchies 3+ levels deep (folders, file browsers, nested settings) to show location and jump back up',
-    ],
-    alternatives: {
-      tabs: 'Sibling views at the same hierarchy level',
-      stepper: 'Sequential multi-step workflows',
-      'overflow-list': 'The path is too long and its middle levels should fold',
-    },
-  },
-  pagination: {
-    whenToUse: [
-      'Server-paginated lists, search results, or card grids with explicit page numbers and navigation',
-    ],
-    alternatives: {
-      'data-table': 'Full-featured data table with built-in sorting, filtering, pagination, and bulk actions',
-    },
-  },
-  stepper: {
-    whenToUse: [
-      'Multi-step wizards, approval pipelines, or import flows showing current step and completion status',
-    ],
-    alternatives: {
-      timeline: 'Historical event logs rather than workflow progress',
-      tabs: 'Independent panels that can be visited in any order',
-      questionnaire: 'Each step is a question that collects an answer',
-    },
-  },
-  sidebar: {
-    whenToUse: [
-      'Persistent app-level left navigation with desktop collapse and automatic mobile drawer behavior',
-    ],
-    alternatives: {
-      drawer: 'Temporary detail or filter panels dismissed after use',
-      'navigation-menu': 'Horizontal top-level site navigation',
-    },
-    accessibility: {
-      keys: {
-        'Enter / Space': 'Toggle the sidebar when its trigger has focus',
-        '⌘B / Ctrl+B': 'Toggle the sidebar. Use shortcut to change the key. Set it to false or enable contained to disable the shortcut',
-      },
-    },
-  },
   // ── Overlays ───────────────────────────────────────────────────────────────
-  'floating-panel': {
+  tooltip: {
     whenToUse: [
-      'Notes, calls, assistants, and inspectors used next to the page',
-      'People choose where the window sits and how big it is',
+      'One-line label or shortcut hint for icon-only buttons or truncated text',
+      'Strictly read-only; never place links or buttons inside',
     ],
     alternatives: {
-      dialog: 'It must be dealt with before going on',
-      drawer: 'It stays docked to one side of the screen',
-      popover: 'It belongs to a button and closes after use',
+      popover: 'Interactive content with buttons, links, or form controls',
+      'preview-card': 'Rich hover preview cards',
     },
     accessibility: {
       keys: {
-        '← → ↑ ↓': 'Move the panel while the handle has focus; hold Shift for bigger steps',
-        'Home / End': 'Dock to the left or right edge',
-        'PageUp / PageDown': 'Dock to the top or bottom edge',
-        Esc: 'Close the panel',
+        Tab: 'Show tooltip when the trigger receives focus',
+        Esc: 'Hide tooltip immediately',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  popover: {
+    whenToUse: [
+      'Click-triggered floating card anchored near its trigger for forms, filters, quick settings, or interactive content',
+    ],
+    alternatives: {
+      tooltip: 'Short read-only text hints with no interactive controls',
+      'preview-card': 'Hover previews over links or usernames',
+      menu: 'Vertical list of command items only',
+      'floating-panel': 'Staying open and moving to another spot on the page',
+    },
+    accessibility: {
+      keys: {
+        'Enter / Space': 'Open or close the popover from its trigger button',
+        'Tab / Shift + Tab': 'Move through controls. By default the popover closes when focus leaves',
+        Esc: 'Close and return focus to the trigger',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  'preview-card': {
+    whenToUse: [
+      'Read-only summary card shown when hovering or focusing links, usernames, or ticket IDs',
+    ],
+    alternatives: {
+      popover: 'Click-opened floating panels containing buttons or forms',
+      tooltip: 'Single-line plain text explanation',
+      lightbox: 'Viewing the full image on click',
+    },
+    accessibility: {
+      keys: {
+        Esc: 'Dismiss the hover preview card',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
@@ -1091,41 +1123,6 @@ export const COMPONENT_GUIDANCE_EN = {
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
   },
-  popover: {
-    whenToUse: [
-      'Click-triggered floating card anchored near its trigger for forms, filters, quick settings, or interactive content',
-    ],
-    alternatives: {
-      tooltip: 'Short read-only text hints with no interactive controls',
-      'preview-card': 'Hover previews over links or usernames',
-      menu: 'Vertical list of command items only',
-      'floating-panel': 'Staying open and moving to another spot on the page',
-    },
-    accessibility: {
-      keys: {
-        'Enter / Space': 'Open or close the popover from its trigger button',
-        'Tab / Shift + Tab': 'Move through controls. By default the popover closes when focus leaves',
-        Esc: 'Close and return focus to the trigger',
-      },
-      reducedMotion: CSS_REDUCED_MOTION_EN,
-    },
-  },
-  'preview-card': {
-    whenToUse: [
-      'Read-only summary card shown when hovering or focusing links, usernames, or ticket IDs',
-    ],
-    alternatives: {
-      popover: 'Click-opened floating panels containing buttons or forms',
-      tooltip: 'Single-line plain text explanation',
-      lightbox: 'Viewing the full image on click',
-    },
-    accessibility: {
-      keys: {
-        Esc: 'Dismiss the hover preview card',
-      },
-      reducedMotion: CSS_REDUCED_MOTION_EN,
-    },
-  },
   lightbox: {
     whenToUse: [
       'Enlarging photos from albums, product galleries, chat messages, or delivery records',
@@ -1144,24 +1141,75 @@ export const COMPONENT_GUIDANCE_EN = {
       reducedMotion: 'Opens and closes without the expanding animation when reduced motion is on',
     },
   },
-  tooltip: {
+  'floating-panel': {
     whenToUse: [
-      'One-line label or shortcut hint for icon-only buttons or truncated text',
-      'Strictly read-only; never place links or buttons inside',
+      'Notes, calls, assistants, and inspectors used next to the page',
+      'People choose where the window sits and how big it is',
     ],
     alternatives: {
-      popover: 'Interactive content with buttons, links, or form controls',
-      'preview-card': 'Rich hover preview cards',
+      dialog: 'It must be dealt with before going on',
+      drawer: 'It stays docked to one side of the screen',
+      popover: 'It belongs to a button and closes after use',
     },
     accessibility: {
       keys: {
-        Tab: 'Show tooltip when the trigger receives focus',
-        Esc: 'Hide tooltip immediately',
+        '← → ↑ ↓': 'Move the panel while the handle has focus; hold Shift for bigger steps',
+        'Home / End': 'Dock to the left or right edge',
+        'PageUp / PageDown': 'Dock to the top or bottom edge',
+        Esc: 'Close the panel',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
   },
   // ── Feedback ───────────────────────────────────────────────────────────────
+  alert: {
+    whenToUse: [
+      'Persistent banners for system notices, quota warnings, validation summaries, or upgrade prompts',
+    ],
+    alternatives: {
+      toast: 'Brief floating action feedback that does not occupy layout space',
+      'status-pill': 'Compact inline one-word status badge',
+      'empty-state': 'Full-area placeholder when no data exists',
+    },
+  },
+  toast: {
+    whenToUse: [
+      'Lightweight transient feedback after an action (saved, sent, copied, undo) that auto-dismisses',
+    ],
+    alternatives: {
+      alert: 'Persistent page-level messages that stay visible until resolved',
+      'alert-dialog': 'Blocking confirmation required before proceeding',
+    },
+    accessibility: {
+      keys: {
+        Esc: 'Dismiss the focused toast',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  progress: {
+    whenToUse: [
+      'In-flight task progress with a clear start and end (upload, build, sync, export), including indeterminate mode',
+    ],
+    alternatives: {
+      meter: 'Static quota, capacity usage, or health score rather than an active task',
+      'radial-chart': 'Circular progress rings or gauge visuals',
+      skeleton: 'Initial page loading placeholders where percentages are not emphasized',
+    },
+    accessibility: {
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  meter: {
+    whenToUse: [
+      'Static utilization or gauge readings within a known range (storage, CPU level, token quota, risk score)',
+    ],
+    alternatives: {
+      progress: 'Ongoing async tasks progressing toward completion',
+      'bullet-chart': 'Comparing actuals against a target marker and qualitative range bands',
+      'ai-context-meter': 'AI chat context-window meter with model switching and token breakdown',
+    },
+  },
   skeleton: {
     whenToUse: [
       'Async loading placeholder matching a known layout to prevent layout shift',
@@ -1197,65 +1245,23 @@ export const COMPONENT_GUIDANCE_EN = {
       reducedMotion: 'Nothing is played',
     },
   },
-  toast: {
-    whenToUse: [
-      'Lightweight transient feedback after an action (saved, sent, copied, undo) that auto-dismisses',
-    ],
-    alternatives: {
-      alert: 'Persistent page-level messages that stay visible until resolved',
-      'alert-dialog': 'Blocking confirmation required before proceeding',
-    },
-    accessibility: {
-      keys: {
-        Esc: 'Dismiss the focused toast',
-      },
-      reducedMotion: CSS_REDUCED_MOTION_EN,
-    },
-  },
-  alert: {
-    whenToUse: [
-      'Persistent banners for system notices, quota warnings, validation summaries, or upgrade prompts',
-    ],
-    alternatives: {
-      toast: 'Brief floating action feedback that does not occupy layout space',
-      'status-pill': 'Compact inline one-word status badge',
-      'empty-state': 'Full-area placeholder when no data exists',
-    },
-  },
-  progress: {
-    whenToUse: [
-      'In-flight task progress with a clear start and end (upload, build, sync, export), including indeterminate mode',
-    ],
-    alternatives: {
-      meter: 'Static quota, capacity usage, or health score rather than an active task',
-      'radial-chart': 'Circular progress rings or gauge visuals',
-      skeleton: 'Initial page loading placeholders where percentages are not emphasized',
-    },
-    accessibility: {
-      reducedMotion: CSS_REDUCED_MOTION_EN,
-    },
-  },
-  meter: {
-    whenToUse: [
-      'Static utilization or gauge readings within a known range (storage, CPU level, token quota, risk score)',
-    ],
-    alternatives: {
-      progress: 'Ongoing async tasks progressing toward completion',
-      'bullet-chart': 'Comparing actuals against a target marker and qualitative range bands',
-      'ai-context-meter': 'AI chat context-window meter with model switching and token breakdown',
-    },
-  },
   // ── Data Display ───────────────────────────────────────────────────────────
-  'rolling-number': {
+  table: {
     whenToUse: [
-      'Smooth rolling digit transitions for live dashboards, prices, counters, and KPI values',
-      'Infers decimal precision automatically with tabular numerals to avoid jitter',
+      'Lightweight static tables, structured comparisons, or externally managed tabular data',
     ],
     alternatives: {
-      'count-badge': 'Small static numeric badges next to nav items or tabs',
+      'data-table': 'Column sorting, search filtering, column visibility, pagination, or bulk selection',
+      'key-value-list': 'Attributes of a single object',
     },
-    accessibility: {
-      reducedMotion: 'Jumps directly to the target value without interpolation when useReducedMotion is active',
+  },
+  'data-table': {
+    whenToUse: [
+      'Admin and operational tables powered by TanStack Table with sorting, search, column visibility, pagination, and ActionBar',
+    ],
+    alternatives: {
+      table: 'Simple static tables without TanStack Table overhead',
+      'tree-view': 'Parent-child hierarchies of irregular depth',
     },
   },
   'key-value-list': {
@@ -1266,6 +1272,108 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       table: 'Comparing multiple homogeneous records across rows and columns',
       'json-viewer': 'Inspecting raw JSON payloads with arbitrary nesting depth',
+    },
+  },
+  'tree-view': {
+    whenToUse: [
+      'Browsing and selecting hierarchical structures such as file directories, org charts, nested categories, or code repos',
+    ],
+    alternatives: {
+      sidebar: 'Fixed 1–2 level app navigation',
+      'json-viewer': 'Read-only JSON objects with value-type syntax highlighting',
+    },
+    accessibility: {
+      keys: {
+        'Tab / Shift + Tab': 'Move focus between visible controls',
+        '→ / ←': 'Press → to expand the focused branch or ← to collapse it',
+        'Enter / Space': 'Toggle a branch or select a leaf',
+      },
+    },
+  },
+  'sortable-list': {
+    whenToUse: [
+      'Changing the order of priorities, steps, photos, or table columns',
+    ],
+    alternatives: {
+      'data-table': 'Rows are sorted by a column',
+      listbox: 'Items are picked, not reordered',
+    },
+    accessibility: {
+      keys: {
+        'Space / Enter': 'Pick up or drop the item',
+        '← → ↑ ↓': 'Move the item',
+        Esc: 'Put it back',
+      },
+    },
+  },
+  timeline: {
+    whenToUse: [
+      'Chronological feeds of past events: shipping updates, release history, ticket activity, or audit logs',
+    ],
+    alternatives: {
+      stepper: 'Guiding users sequentially through upcoming steps (wizards, checkout, imports)',
+      'ai-trace-waterfall': 'Millisecond timeline bars for nested execution spans',
+    },
+  },
+  accordion: {
+    whenToUse: [
+      'Uniform groups of FAQs, settings categories, or detail sections supporting single or multiple expansion',
+    ],
+    alternatives: {
+      collapsible: 'A single standalone expand/collapse section',
+      tabs: 'Peer sections viewed one at a time',
+    },
+    accessibility: {
+      keys: {
+        'Enter / Space': 'Expand or collapse the focused panel',
+        'Tab / Shift + Tab': 'Follow the page tab order, including controls in expanded panels',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  collapsible: {
+    whenToUse: [
+      'Single show/hide disclosure such as "Advanced settings", "More filters", or "Show details"',
+    ],
+    alternatives: {
+      accordion: 'Multiple peer collapsible sections coordinated together',
+    },
+    accessibility: {
+      keys: {
+        'Enter / Space': 'Toggle expanded / collapsed state',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  carousel: {
+    whenToUse: [
+      'Browsing a set of similar items in limited space: recommended products, promotions, reviews, or onboarding screens',
+    ],
+    alternatives: {
+      grid: 'There is room to show every card at once',
+      tabs: 'Panels have names and users jump straight to one of them',
+      'scroll-area': 'Content scrolls freely, without snapping or paging buttons',
+      stepper: 'Ordered steps that need to show completion status',
+    },
+    accessibility: {
+      keys: {
+        'Tab / Shift + Tab': 'Move focus between buttons, indicators, and slide content; focusing an off-screen slide scrolls to it',
+        '← / →': 'Go to the previous or next slide while focus is inside the carousel; swapped in right-to-left layouts',
+        '↑ / ↓': 'Go to the previous or next slide in a vertical carousel',
+      },
+      reducedMotion: 'Paging jumps straight to the target slide when the system prefers reduced motion',
+    },
+  },
+  'rolling-number': {
+    whenToUse: [
+      'Smooth rolling digit transitions for live dashboards, prices, counters, and KPI values',
+      'Infers decimal precision automatically with tabular numerals to avoid jitter',
+    ],
+    alternatives: {
+      'count-badge': 'Small static numeric badges next to nav items or tabs',
+    },
+    accessibility: {
+      reducedMotion: 'Jumps directly to the target value without interpolation when useReducedMotion is active',
     },
   },
   'json-viewer': {
@@ -1309,128 +1417,7 @@ export const COMPONENT_GUIDANCE_EN = {
       barcode: 'Short numbers read by a scanner',
     },
   },
-  'sortable-list': {
-    whenToUse: [
-      'Changing the order of priorities, steps, photos, or table columns',
-    ],
-    alternatives: {
-      'data-table': 'Rows are sorted by a column',
-      listbox: 'Items are picked, not reordered',
-    },
-    accessibility: {
-      keys: {
-        'Space / Enter': 'Pick up or drop the item',
-        '← → ↑ ↓': 'Move the item',
-        Esc: 'Put it back',
-      },
-    },
-  },
-  accordion: {
-    whenToUse: [
-      'Uniform groups of FAQs, settings categories, or detail sections supporting single or multiple expansion',
-    ],
-    alternatives: {
-      collapsible: 'A single standalone expand/collapse section',
-      tabs: 'Peer sections viewed one at a time',
-    },
-    accessibility: {
-      keys: {
-        'Enter / Space': 'Expand or collapse the focused panel',
-        'Tab / Shift + Tab': 'Follow the page tab order, including controls in expanded panels',
-      },
-      reducedMotion: CSS_REDUCED_MOTION_EN,
-    },
-  },
-  collapsible: {
-    whenToUse: [
-      'Single show/hide disclosure such as "Advanced settings", "More filters", or "Show details"',
-    ],
-    alternatives: {
-      accordion: 'Multiple peer collapsible sections coordinated together',
-    },
-    accessibility: {
-      keys: {
-        'Enter / Space': 'Toggle expanded / collapsed state',
-      },
-      reducedMotion: CSS_REDUCED_MOTION_EN,
-    },
-  },
-  table: {
-    whenToUse: [
-      'Lightweight static tables, structured comparisons, or externally managed tabular data',
-    ],
-    alternatives: {
-      'data-table': 'Column sorting, search filtering, column visibility, pagination, or bulk selection',
-      'key-value-list': 'Attributes of a single object',
-    },
-  },
-  'data-table': {
-    whenToUse: [
-      'Admin and operational tables powered by TanStack Table with sorting, search, column visibility, pagination, and ActionBar',
-    ],
-    alternatives: {
-      table: 'Simple static tables without TanStack Table overhead',
-      'tree-view': 'Parent-child hierarchies of irregular depth',
-    },
-  },
-  timeline: {
-    whenToUse: [
-      'Chronological feeds of past events: shipping updates, release history, ticket activity, or audit logs',
-    ],
-    alternatives: {
-      stepper: 'Guiding users sequentially through upcoming steps (wizards, checkout, imports)',
-      'ai-trace-waterfall': 'Millisecond timeline bars for nested execution spans',
-    },
-  },
-  'tree-view': {
-    whenToUse: [
-      'Browsing and selecting hierarchical structures such as file directories, org charts, nested categories, or code repos',
-    ],
-    alternatives: {
-      sidebar: 'Fixed 1–2 level app navigation',
-      'json-viewer': 'Read-only JSON objects with value-type syntax highlighting',
-    },
-    accessibility: {
-      keys: {
-        'Tab / Shift + Tab': 'Move focus between visible controls',
-        '→ / ←': 'Press → to expand the focused branch or ← to collapse it',
-        'Enter / Space': 'Toggle a branch or select a leaf',
-      },
-    },
-  },
-  carousel: {
-    whenToUse: [
-      'Browsing a set of similar items in limited space: recommended products, promotions, reviews, or onboarding screens',
-    ],
-    alternatives: {
-      grid: 'There is room to show every card at once',
-      tabs: 'Panels have names and users jump straight to one of them',
-      'scroll-area': 'Content scrolls freely, without snapping or paging buttons',
-      stepper: 'Ordered steps that need to show completion status',
-    },
-    accessibility: {
-      keys: {
-        'Tab / Shift + Tab': 'Move focus between buttons, indicators, and slide content; focusing an off-screen slide scrolls to it',
-        '← / →': 'Go to the previous or next slide while focus is inside the carousel; swapped in right-to-left layouts',
-        '↑ / ↓': 'Go to the previous or next slide in a vertical carousel',
-      },
-      reducedMotion: 'Paging jumps straight to the target slide when the system prefers reduced motion',
-    },
-  },
   // ── Charts & DataViz ───────────────────────────────────────────────────────
-  'globe': {
-    whenToUse: [
-      'Showing offices, data centers, or users around the world',
-      'Drawing routes between two places',
-    ],
-    alternatives: {
-      'bar-chart': 'Comparing exact numbers by region',
-      'topology-canvas': 'Showing how systems connect',
-    },
-    accessibility: {
-      reducedMotion: 'It does not spin by itself and jumps to a new place',
-    },
-  },
   chart: {
     whenToUse: [
       'Shared wrapper (ChartContainer), palette mapping, legends, and tooltips for all Recharts visualizations',
@@ -1480,6 +1467,19 @@ export const COMPONENT_GUIDANCE_EN = {
       'line-chart': 'Dense time series (> 20 points) focused on continuous slope',
       'waterfall-chart': 'Positive and negative step changes from opening to closing totals',
       'bullet-chart': 'Single metric compared against a target line and threshold bands',
+    },
+    accessibility: {
+      keys: CHART_KEY_NAV_EN,
+      reducedMotion: CHART_REDUCED_MOTION_EN,
+    },
+  },
+  'composed-chart': {
+    whenToUse: [
+      'Combining mixed series types or dual-axis scales in one chart (e.g. revenue bars + margin line)',
+    ],
+    alternatives: {
+      'bar-chart': 'All series share the same unit and bar representation',
+      'line-chart': 'All series share the same unit as trend lines',
     },
     accessibility: {
       keys: CHART_KEY_NAV_EN,
@@ -1537,19 +1537,6 @@ export const COMPONENT_GUIDANCE_EN = {
       reducedMotion: CHART_REDUCED_MOTION_EN,
     },
   },
-  'composed-chart': {
-    whenToUse: [
-      'Combining mixed series types or dual-axis scales in one chart (e.g. revenue bars + margin line)',
-    ],
-    alternatives: {
-      'bar-chart': 'All series share the same unit and bar representation',
-      'line-chart': 'All series share the same unit as trend lines',
-    },
-    accessibility: {
-      keys: CHART_KEY_NAV_EN,
-      reducedMotion: CHART_REDUCED_MOTION_EN,
-    },
-  },
   'spark-chart': {
     whenToUse: [
       'Minimal axis-free trend sparkline inside metric cards, table rows, or lists',
@@ -1561,16 +1548,28 @@ export const COMPONENT_GUIDANCE_EN = {
       reducedMotion: CHART_REDUCED_MOTION_EN,
     },
   },
-  'heatmap-chart': {
+  'bullet-chart': {
     whenToUse: [
-      'Activity calendars, time-slot load matrices, or correlation matrices highlighting peaks and troughs by color intensity',
+      'Compact single-row KPI tracking showing actual value, target benchmark line, and threshold bands together',
     ],
     alternatives: {
-      'scatter-chart': 'Continuous numeric X/Y coordinates instead of discrete cells',
-      'bar-chart': 'Comparing a single dimension of categories',
+      meter: 'Simple single utilization bar without target markers or background bands',
+      'radial-chart': 'Standalone large gauge visual occupying its own tile',
     },
     accessibility: {
       reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  'waterfall-chart': {
+    whenToUse: [
+      'Profit bridges, ARR movements, or budget breakdowns showing opening balance, positive/negative deltas, and closing total',
+    ],
+    alternatives: {
+      'bar-chart': 'Independent categories without cumulative bridging',
+    },
+    accessibility: {
+      keys: CHART_KEY_NAV_EN,
+      reducedMotion: CHART_REDUCED_MOTION_EN,
     },
   },
   'funnel-chart': {
@@ -1580,6 +1579,18 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       'sankey-chart': 'Flows with branching, loops, or multiple converging sources',
       'bar-chart': 'Independent categories without sequential drop-off',
+    },
+    accessibility: {
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  'heatmap-chart': {
+    whenToUse: [
+      'Activity calendars, time-slot load matrices, or correlation matrices highlighting peaks and troughs by color intensity',
+    ],
+    alternatives: {
+      'scatter-chart': 'Continuous numeric X/Y coordinates instead of discrete cells',
+      'bar-chart': 'Comparing a single dimension of categories',
     },
     accessibility: {
       reducedMotion: CSS_REDUCED_MOTION_EN,
@@ -1609,28 +1620,17 @@ export const COMPONENT_GUIDANCE_EN = {
       reducedMotion: CSS_REDUCED_MOTION_EN,
     },
   },
-  'waterfall-chart': {
+  'globe': {
     whenToUse: [
-      'Profit bridges, ARR movements, or budget breakdowns showing opening balance, positive/negative deltas, and closing total',
+      'Showing offices, data centers, or users around the world',
+      'Drawing routes between two places',
     ],
     alternatives: {
-      'bar-chart': 'Independent categories without cumulative bridging',
+      'bar-chart': 'Comparing exact numbers by region',
+      'topology-canvas': 'Showing how systems connect',
     },
     accessibility: {
-      keys: CHART_KEY_NAV_EN,
-      reducedMotion: CHART_REDUCED_MOTION_EN,
-    },
-  },
-  'bullet-chart': {
-    whenToUse: [
-      'Compact single-row KPI tracking showing actual value, target benchmark line, and threshold bands together',
-    ],
-    alternatives: {
-      meter: 'Simple single utilization bar without target markers or background bands',
-      'radial-chart': 'Standalone large gauge visual occupying its own tile',
-    },
-    accessibility: {
-      reducedMotion: CSS_REDUCED_MOTION_EN,
+      reducedMotion: 'It does not spin by itself and jumps to a new place',
     },
   },
   // ── AI Elements ────────────────────────────────────────────────────────────
@@ -1654,6 +1654,25 @@ export const COMPONENT_GUIDANCE_EN = {
         Enter: 'Submit the form by default, except during IME composition. When submitOnEnter is false, insert a line break',
         'Shift + Enter': 'Insert a line break',
       },
+    },
+  },
+  'ai-suggestions': {
+    whenToUse: [
+      'Empty-chat starter prompts, quick follow-up chips after a reply, or queued upcoming tasks',
+    ],
+    alternatives: {
+      'ai-clarifying-question': 'Blocking structured choices required before the agent can proceed',
+    },
+  },
+  'ai-voice': {
+    whenToUse: [
+      'Recording waveform bars, live status badge, and mic controls for voice input or real-time voice chat',
+    ],
+    alternatives: {
+      'ai-prompt-input': 'Keyboard text and file-attachment chat composer',
+    },
+    accessibility: {
+      reducedMotion: 'Stops waveform animation and pulse rings, showing static level bars when useReducedMotion is active',
     },
   },
   'ai-reasoning': {
@@ -1681,19 +1700,13 @@ export const COMPONENT_GUIDANCE_EN = {
       'ai-trace-waterfall': 'Engineering-grade span waterfall with full timing data',
     },
   },
-  'ai-trace-waterfall': {
+  'ai-plan': {
     whenToUse: [
-      'Agent observability and debugging panel showing nested spans, timing offset bars, token counts, and statuses',
+      'Present a step-by-step execution plan before the agent acts and update progress live as steps finish',
     ],
     alternatives: {
-      'ai-chain-of-thought': 'Simplified user-facing reasoning steps',
-      'ai-tool-call': 'Single tool invocation inputs and outputs inline in chat',
-    },
-    accessibility: {
-      keys: {
-        'Enter / Space': 'Call onSelectSpan so the app can select the focused span',
-      },
-      reducedMotion: 'With reduced motion, new rows appear immediately and the demo starts with the complete trace',
+      stepper: 'Fixed multi-step indicator for standard forms or wizards',
+      'ai-chain-of-thought': 'Replaying or streaming the model’s reasoning and retrieval trail',
     },
   },
   'ai-tool-call': {
@@ -1703,15 +1716,6 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       'ai-trace-waterfall': 'Reviewing an entire nested call tree with timeline offsets',
       'ai-confirmation': 'Pausing before a high-risk tool runs to request user approval',
-    },
-  },
-  'ai-plan': {
-    whenToUse: [
-      'Present a step-by-step execution plan before the agent acts and update progress live as steps finish',
-    ],
-    alternatives: {
-      stepper: 'Fixed multi-step indicator for standard forms or wizards',
-      'ai-chain-of-thought': 'Replaying or streaming the model’s reasoning and retrieval trail',
     },
   },
   'ai-confirmation': {
@@ -1741,21 +1745,12 @@ export const COMPONENT_GUIDANCE_EN = {
       },
     },
   },
-  'ai-diff-review': {
+  'ai-sources': {
     whenToUse: [
-      'Line-by-line additions/deletions across multi-file coding agent edits with per-file or global accept/reject',
+      'Inline citation badges and footer source lists for RAG or web-search answers',
     ],
     alternatives: {
-      'ai-code-block': 'Read-only code snippets or terminal output without before/after diff review',
-      'ai-confirmation': 'Approving shell commands or API calls rather than file patches',
-    },
-  },
-  'ai-artifact': {
-    whenToUse: [
-      'Dedicated container for generated deliverables (documents, components, HTML) with copy and preview/source switching',
-    ],
-    alternatives: {
-      'ai-code-block': 'Short inline code block in chat without a separate artifact header or live preview',
+      'preview-card': 'General hover preview card for standard links',
     },
   },
   'ai-code-block': {
@@ -1767,20 +1762,21 @@ export const COMPONENT_GUIDANCE_EN = {
       'json-viewer': 'Collapsible JSON tree inspection with JSONPath copy',
     },
   },
-  'ai-sources': {
+  'ai-artifact': {
     whenToUse: [
-      'Inline citation badges and footer source lists for RAG or web-search answers',
+      'Dedicated container for generated deliverables (documents, components, HTML) with copy and preview/source switching',
     ],
     alternatives: {
-      'preview-card': 'General hover preview card for standard links',
+      'ai-code-block': 'Short inline code block in chat without a separate artifact header or live preview',
     },
   },
-  'ai-suggestions': {
+  'ai-diff-review': {
     whenToUse: [
-      'Empty-chat starter prompts, quick follow-up chips after a reply, or queued upcoming tasks',
+      'Line-by-line additions/deletions across multi-file coding agent edits with per-file or global accept/reject',
     ],
     alternatives: {
-      'ai-clarifying-question': 'Blocking structured choices required before the agent can proceed',
+      'ai-code-block': 'Read-only code snippets or terminal output without before/after diff review',
+      'ai-confirmation': 'Approving shell commands or API calls rather than file patches',
     },
   },
   'ai-context-meter': {
@@ -1791,15 +1787,19 @@ export const COMPONENT_GUIDANCE_EN = {
       meter: 'Generic storage or resource meter without token breakdown or model selection',
     },
   },
-  'ai-voice': {
+  'ai-trace-waterfall': {
     whenToUse: [
-      'Recording waveform bars, live status badge, and mic controls for voice input or real-time voice chat',
+      'Agent observability and debugging panel showing nested spans, timing offset bars, token counts, and statuses',
     ],
     alternatives: {
-      'ai-prompt-input': 'Keyboard text and file-attachment chat composer',
+      'ai-chain-of-thought': 'Simplified user-facing reasoning steps',
+      'ai-tool-call': 'Single tool invocation inputs and outputs inline in chat',
     },
     accessibility: {
-      reducedMotion: 'Stops waveform animation and pulse rings, showing static level bars when useReducedMotion is active',
+      keys: {
+        'Enter / Space': 'Call onSelectSpan so the app can select the focused span',
+      },
+      reducedMotion: 'With reduced motion, new rows appear immediately and the demo starts with the complete trace',
     },
   },
   'ai-guardrail': {

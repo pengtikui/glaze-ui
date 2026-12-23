@@ -110,7 +110,7 @@ src/
 ### 新增或修改基础组件（`ui/`）
 
 1. `registry/glaze/ui/<slug>.tsx`，文件名即 registry 名。
-2. `scripts/catalog-meta.mjs` → `COMPONENTS_CATALOG` 加条目（`slug`、`title`、`cnTitle`、`category`、`description`、`baseUiSlug`、`parts`、`dataAttributes`、`cssVars`）；`scripts/i18n/catalog-en.mjs` → `COMPONENTS_EN` 加英文简介和 data 属性说明。有选型说明时，`component-guidance.mjs` 与 `i18n/guidance-en.mjs` 一起加。
+2. `scripts/catalog-meta.mjs` → `COMPONENTS_CATALOG` 加条目（`slug`、`title`、`cnTitle`、`category`、`description`、`baseUiSlug`、`parts`、`dataAttributes`、`cssVars`），条目顺序就是文档站的展示顺序：同一分类内从基础到复杂、从常用到少用，同类组件相邻，新组件插在最接近的兄弟旁边，不追加到末尾；`scripts/i18n/catalog-en.mjs` → `COMPONENTS_EN` 加英文简介和 data 属性说明。有选型说明时，`component-guidance.mjs` 与 `i18n/guidance-en.mjs` 一起加。
 3. `registry/glaze/ui/index.ts` 加 `export *`。
 4. 示例写进 `src/docs/examples/demos/` 下最接近的文件的 `*_DEMOS` 映射（示例文件按加载体积划分，与组件分类无关；新开一个示例文件时，同步 `demo-sources.ts` 与 `component-demos.tsx`）；新增的中文（标题、说明、示例数据）在 `scripts/i18n/examples-en/demos/<category>.json` 里补英文，组件自带的中文默认文案在 `scripts/i18n/examples-en/ui/<slug>.json` 里补英文，`pnpm run i18n:check` 归零。
 5. `pnpm run build:registry && pnpm run typecheck`。

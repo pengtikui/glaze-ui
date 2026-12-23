@@ -5,9 +5,6 @@
 
 export const COMPONENTS_EN = {
   // 1. Layout (8)
-  grid: {
-    description: '4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.',
-  },
   tile: {
     description: 'Container for all cards with 15 tones and 5 grid sizes and a hairline border.',
     dataAttributes: {
@@ -15,22 +12,8 @@ export const COMPONENTS_EN = {
       'data-size': 'Current card grid size (s | w | t | l | f)',
     },
   },
-  'aspect-ratio': {
-    description: 'Container with a fixed width-to-height ratio for images, video, or maps.',
-  },
-  'overflow-list': {
-    description: 'Single row that folds the items that do not fit into a +N button.',
-    dataAttributes: {
-      'data-hidden': 'Present on folded items',
-      'data-shrink': 'Present on the item that shrinks when there is no room',
-    },
-  },
-  'scroll-area': {
-    description: 'Scrollable container with custom-styled scrollbars.',
-    dataAttributes: {
-      'data-hovering': 'Present while the pointer hovers over the scroll area',
-      'data-scrolling': 'Present while actively scrolling',
-    },
+  grid: {
+    description: '4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.',
   },
   separator: {
     description: 'Horizontal or vertical dividing line.',
@@ -38,8 +21,15 @@ export const COMPONENTS_EN = {
       'data-orientation': 'horizontal | vertical',
     },
   },
-  'direction-provider': {
-    description: 'Sets left-to-right (LTR) or right-to-left (RTL) reading direction.',
+  'aspect-ratio': {
+    description: 'Container with a fixed width-to-height ratio for images, video, or maps.',
+  },
+  'scroll-area': {
+    description: 'Scrollable container with custom-styled scrollbars.',
+    dataAttributes: {
+      'data-hovering': 'Present while the pointer hovers over the scroll area',
+      'data-scrolling': 'Present while actively scrolling',
+    },
   },
   resizable: {
     description: 'Split-pane layout with draggable resize handles.',
@@ -50,6 +40,16 @@ export const COMPONENTS_EN = {
       'data-separator-overlay': 'Deferred preview line state (active | inactive)',
     },
   },
+  'overflow-list': {
+    description: 'Single row that folds the items that do not fit into a +N button.',
+    dataAttributes: {
+      'data-hidden': 'Present on folded items',
+      'data-shrink': 'Present on the item that shrinks when there is no room',
+    },
+  },
+  'direction-provider': {
+    description: 'Sets left-to-right (LTR) or right-to-left (RTL) reading direction.',
+  },
   // 2. Buttons & Actions (9)
   button: {
     description: 'Pill-shaped button in 7 variants with ButtonGroup composition.',
@@ -59,6 +59,12 @@ export const COMPONENTS_EN = {
       'data-disabled': 'Present when the button is disabled',
       'data-loading': 'Present while the button is loading',
       'data-popup-open': 'Present when the button triggers an open popup',
+    },
+  },
+  'copy-button': {
+    description: 'Button that copies text and shows whether the copy worked.',
+    dataAttributes: {
+      'data-status': 'Copy state (idle | copying | copied | failed)',
     },
   },
   'theme-toggle': {
@@ -77,10 +83,17 @@ export const COMPONENTS_EN = {
       'data-multiple': 'Present when multiple items can be pressed simultaneously',
     },
   },
-  'copy-button': {
-    description: 'Button that copies text and shows whether the copy worked.',
+  toolbar: {
+    description: 'Horizontal bar of buttons, groups, and separators.',
     dataAttributes: {
-      'data-status': 'Copy state (idle | copying | copied | failed)',
+      'data-orientation': 'Layout orientation',
+    },
+  },
+  'action-bar': {
+    description: 'Floating or inline bulk-action bar shown on multi-selection.',
+    dataAttributes: {
+      'data-position': 'Position mode (floating | inline)',
+      'data-scope': 'Floating boundary scope (page | container, applies only when floating)',
     },
   },
   'hold-button': {
@@ -99,24 +112,11 @@ export const COMPONENTS_EN = {
       'data-disabled': 'Present when disabled',
     },
   },
-  'action-bar': {
-    description: 'Floating or inline bulk-action bar shown on multi-selection.',
-    dataAttributes: {
-      'data-position': 'Position mode (floating | inline)',
-      'data-scope': 'Floating boundary scope (page | container, applies only when floating)',
-    },
-  },
-  toolbar: {
-    description: 'Horizontal bar of buttons, groups, and separators.',
-    dataAttributes: {
-      'data-orientation': 'Layout orientation',
-    },
-  },
   // 3. Labels & Icons (8)
-  'status-pill': {
-    description: 'Pill badge for 5 semantic states: normal, warning, error, info, and disabled.',
+  avatar: {
+    description: 'User avatar and avatar group with text fallback on image load failure.',
     dataAttributes: {
-      'data-status': 'Current status (normal | warning | error | info | disabled)',
+      'data-size': 'Current size (xs | sm | md | lg)',
     },
   },
   'hue-tag': {
@@ -124,6 +124,12 @@ export const COMPONENTS_EN = {
     dataAttributes: {
       'data-hue': 'Current hue',
       'data-tone': 'Current surface style (soft | solid | neutral)',
+    },
+  },
+  'status-pill': {
+    description: 'Pill badge for 5 semantic states: normal, warning, error, info, and disabled.',
+    dataAttributes: {
+      'data-status': 'Current status (normal | warning | error | info | disabled)',
     },
   },
   'status-dot': {
@@ -134,6 +140,13 @@ export const COMPONENTS_EN = {
   },
   'count-badge': {
     description: 'Compact badge for displaying numeric counts.',
+  },
+  kbd: {
+    description: 'A label for keys and key combinations. Bind shortcuts in your app.',
+    dataAttributes: {
+      'data-variant': 'Visual style (soft | raised | ghost)',
+      'data-size': 'Size preset (sm | md)',
+    },
   },
   'item-icon': {
     description: 'Tinted icon badge for list rows and inline headings.',
@@ -149,23 +162,7 @@ export const COMPONENTS_EN = {
       'data-surface': 'Current surface backdrop (none | soft | tinted | solid | circle)',
     },
   },
-  kbd: {
-    description: 'A label for keys and key combinations. Bind shortcuts in your app.',
-    dataAttributes: {
-      'data-variant': 'Visual style (soft | raised | ghost)',
-      'data-size': 'Size preset (sm | md)',
-    },
-  },
-  avatar: {
-    description: 'User avatar and avatar group with text fallback on image load failure.',
-    dataAttributes: {
-      'data-size': 'Current size (xs | sm | md | lg)',
-    },
-  },
   // 4. Inputs & Forms (16)
-  textarea: {
-    description: 'Multi-line text input field.',
-  },
   input: {
     description: 'Single-line text input with optional leading and trailing addons.',
     dataAttributes: {
@@ -175,34 +172,8 @@ export const COMPONENTS_EN = {
       'data-align': 'Alignment of InputGroupAddon (inline-start | inline-end)',
     },
   },
-  'number-field': {
-    description: 'Numeric input with increment/decrement controls, bounds, and unit labels.',
-    dataAttributes: {
-      'data-disabled': 'Present when disabled',
-      'data-scrubbing': 'Present while dragging the scrub area to adjust the value',
-    },
-  },
-  'otp-field': {
-    description: 'Segmented verification code input with paste support.',
-    dataAttributes: {
-      'data-filled': 'Present when the slot contains a character',
-      'data-focused': 'Present when the slot is focused',
-    },
-  },
-  'password-field': {
-    description: 'Password input with a show / hide button.',
-    dataAttributes: {
-      'data-revealed': 'Present while the password is shown as plain text',
-      'data-disabled': 'Present when the input and button are disabled',
-      'data-invalid': 'Present when validation fails inside a Field',
-    },
-  },
-  slider: {
-    description: 'Single-value or range slider control.',
-    dataAttributes: {
-      'data-dragging': 'Present while dragging the thumb',
-      'data-disabled': 'Present when disabled',
-    },
+  textarea: {
+    description: 'Multi-line text input field.',
   },
   field: {
     description: 'Composes a label, control, description, and validation message.',
@@ -230,40 +201,26 @@ export const COMPONENTS_EN = {
       'data-submitting': 'Present on FormSubmit during async submission',
     },
   },
-  questionnaire: {
-    description: 'Form that asks one question at a time, with single choice, multiple choice, and free text answers.',
+  'number-field': {
+    description: 'Numeric input with increment/decrement controls, bounds, and unit labels.',
     dataAttributes: {
-      'data-active': 'Present on the current question',
-      'data-status': 'Question status (unanswered | answered | skipped)',
-      'data-type': 'Choice type (radio | checkbox)',
-      'data-checked': 'Present on selected choices',
-      'data-shortcut': 'Key assigned to a choice or button',
-      'data-filled': 'Present when the input has text',
-      'data-invalid': 'Present after moving on without an answer, or when validation fails',
       'data-disabled': 'Present when disabled',
+      'data-scrubbing': 'Present while dragging the scrub area to adjust the value',
     },
   },
-  'file-upload': {
-    description: 'File uploader with drag-and-drop, type/size validation, and progress list.',
+  'password-field': {
+    description: 'Password input with a show / hide button.',
     dataAttributes: {
-      'data-dragging': 'Present while dragging files over the dropzone',
-      'data-status': 'Upload item status (idle | uploading | done | error)',
-      'data-disabled': 'Present when uploading is disabled',
+      'data-revealed': 'Present while the password is shown as plain text',
+      'data-disabled': 'Present when the input and button are disabled',
+      'data-invalid': 'Present when validation fails inside a Field',
     },
   },
-  'inline-edit': {
-    description: 'Click or press Enter to edit text in place without layout shift.',
+  'otp-field': {
+    description: 'Segmented verification code input with paste support.',
     dataAttributes: {
-      'data-editing': 'Present while in edit mode',
-      'data-disabled': 'Present when disabled',
-    },
-  },
-  'scrub-slider': {
-    description: 'Row that is a slider end to end, with a number you can also type.',
-    dataAttributes: {
-      'data-dragging': 'Present while dragging',
-      'data-editing': 'Present on ScrubSliderInput while the number is being typed',
-      'data-disabled': 'Present when disabled',
+      'data-filled': 'Present when the slot contains a character',
+      'data-focused': 'Present when the slot is focused',
     },
   },
   'phone-field': {
@@ -285,14 +242,50 @@ export const COMPONENTS_EN = {
       'data-invalid': 'Present on the input when the number is wrong or unfinished and focus has left',
     },
   },
-  // 5. Selection (14)
-  'segmented-control': {
-    description: 'Pill-shaped switcher for selecting one option from a small set.',
+  slider: {
+    description: 'Single-value or range slider control.',
     dataAttributes: {
-      'data-active': 'Present on the active segment item',
-      'data-disabled': 'Present when the segment item is disabled',
+      'data-dragging': 'Present while dragging the thumb',
+      'data-disabled': 'Present when disabled',
     },
   },
+  'scrub-slider': {
+    description: 'Row that is a slider end to end, with a number you can also type.',
+    dataAttributes: {
+      'data-dragging': 'Present while dragging',
+      'data-editing': 'Present on ScrubSliderInput while the number is being typed',
+      'data-disabled': 'Present when disabled',
+    },
+  },
+  'file-upload': {
+    description: 'File uploader with drag-and-drop, type/size validation, and progress list.',
+    dataAttributes: {
+      'data-dragging': 'Present while dragging files over the dropzone',
+      'data-status': 'Upload item status (idle | uploading | done | error)',
+      'data-disabled': 'Present when uploading is disabled',
+    },
+  },
+  'inline-edit': {
+    description: 'Click or press Enter to edit text in place without layout shift.',
+    dataAttributes: {
+      'data-editing': 'Present while in edit mode',
+      'data-disabled': 'Present when disabled',
+    },
+  },
+  questionnaire: {
+    description: 'Form that asks one question at a time, with single choice, multiple choice, and free text answers.',
+    dataAttributes: {
+      'data-active': 'Present on the current question',
+      'data-status': 'Question status (unanswered | answered | skipped)',
+      'data-type': 'Choice type (radio | checkbox)',
+      'data-checked': 'Present on selected choices',
+      'data-shortcut': 'Key assigned to a choice or button',
+      'data-filled': 'Present when the input has text',
+      'data-invalid': 'Present after moving on without an answer, or when validation fails',
+      'data-disabled': 'Present when disabled',
+    },
+  },
+  // 5. Selection (14)
   checkbox: {
     description: 'Checkbox control with indeterminate state support.',
     dataAttributes: {
@@ -330,6 +323,48 @@ export const COMPONENTS_EN = {
       'data-disabled': 'Present when disabled',
     },
   },
+  'segmented-control': {
+    description: 'Pill-shaped switcher for selecting one option from a small set.',
+    dataAttributes: {
+      'data-active': 'Present on the active segment item',
+      'data-disabled': 'Present when the segment item is disabled',
+    },
+  },
+  select: {
+    description: 'Dropdown select control with option groups and search.',
+    dataAttributes: {
+      'data-popup-open': 'Present when the dropdown list is open',
+      'data-highlighted': 'Present on the keyboard- or pointer-highlighted item',
+      'data-selected': 'Present on the currently selected item',
+      'data-starting-style': 'Present on the initial enter animation frame',
+      'data-ending-style': 'Present on the final exit animation frame',
+    },
+  },
+  combobox: {
+    description: 'Searchable dropdown select supporting single and multiple values.',
+    dataAttributes: {
+      'data-popup-open': 'Present when the options popup is open',
+      'data-highlighted': 'Present on the highlighted option',
+      'data-selected': 'Present on a selected option',
+      'data-invalid': 'Present when ComboboxTagInput holds text that failed validation',
+    },
+  },
+  autocomplete: {
+    description: 'Text input that shows matching suggestions as you type.',
+    dataAttributes: {
+      'data-popup-open': 'Present when the suggestion list is open',
+      'data-highlighted': 'Present on the highlighted suggestion',
+    },
+  },
+  listbox: {
+    description: 'Always-visible option list for single or multiple selection.',
+    dataAttributes: {
+      'data-selected': 'Present on a selected option',
+      'data-highlighted': 'Present on the focused option',
+      'data-disabled': 'Present when the option or the whole list is disabled',
+      'data-orientation': 'List orientation (vertical | horizontal)',
+    },
+  },
   rating: {
     description: 'Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.',
     dataAttributes: {
@@ -351,41 +386,6 @@ export const COMPONENTS_EN = {
       'data-disabled': 'Present when disabled',
     },
   },
-  select: {
-    description: 'Dropdown select control with option groups and search.',
-    dataAttributes: {
-      'data-popup-open': 'Present when the dropdown list is open',
-      'data-highlighted': 'Present on the keyboard- or pointer-highlighted item',
-      'data-selected': 'Present on the currently selected item',
-      'data-starting-style': 'Present on the initial enter animation frame',
-      'data-ending-style': 'Present on the final exit animation frame',
-    },
-  },
-  listbox: {
-    description: 'Always-visible option list for single or multiple selection.',
-    dataAttributes: {
-      'data-selected': 'Present on a selected option',
-      'data-highlighted': 'Present on the focused option',
-      'data-disabled': 'Present when the option or the whole list is disabled',
-      'data-orientation': 'List orientation (vertical | horizontal)',
-    },
-  },
-  combobox: {
-    description: 'Searchable dropdown select supporting single and multiple values.',
-    dataAttributes: {
-      'data-popup-open': 'Present when the options popup is open',
-      'data-highlighted': 'Present on the highlighted option',
-      'data-selected': 'Present on a selected option',
-      'data-invalid': 'Present when ComboboxTagInput holds text that failed validation',
-    },
-  },
-  autocomplete: {
-    description: 'Text input that shows matching suggestions as you type.',
-    dataAttributes: {
-      'data-popup-open': 'Present when the suggestion list is open',
-      'data-highlighted': 'Present on the highlighted suggestion',
-    },
-  },
   'emoji-picker': {
     description: 'Emoji panel with search, categories, and skin tones.',
     dataAttributes: {
@@ -394,17 +394,6 @@ export const COMPONENTS_EN = {
     },
   },
   // 6. Date & Time (7)
-  'time-field': {
-    description: 'Time of day typed one part at a time: hour, minute, and optional seconds.',
-    dataAttributes: {
-      'data-focused': 'Present while any part has focus',
-      'data-filled': 'Present when the time is complete',
-      'data-invalid': 'Present when out of range, incomplete, or invalid in a Field',
-      'data-disabled': 'Present when disabled',
-      'data-readonly': 'Present when read-only',
-      'data-placeholder': 'Present on parts that are still empty',
-    },
-  },
   calendar: {
     description: 'Date calendar supporting single, multiple, and range selection.',
     dataAttributes: {
@@ -467,21 +456,57 @@ export const COMPONENTS_EN = {
       'data-disabled': 'Present on cells that can’t be picked',
     },
   },
-  // 7. Navigation & Menus (11)
-  'trigger-menu': {
-    description: 'Suggestions at the caret, opened by typing a character such as @ or /.',
+  'time-field': {
+    description: 'Time of day typed one part at a time: hour, minute, and optional seconds.',
     dataAttributes: {
-      'data-popup-open': 'Present while the suggestions are open',
-      'data-highlighted': 'Present on the highlighted suggestion',
-      'data-disabled': 'Present on disabled suggestions or a disabled input',
+      'data-focused': 'Present while any part has focus',
+      'data-filled': 'Present when the time is complete',
+      'data-invalid': 'Present when out of range, incomplete, or invalid in a Field',
+      'data-disabled': 'Present when disabled',
+      'data-readonly': 'Present when read-only',
+      'data-placeholder': 'Present on parts that are still empty',
     },
   },
-  command: {
-    description: 'A palette for finding pages and running commands.',
+  // 7. Navigation & Menus (11)
+  tabs: {
+    description: 'Tabbed interface for switching between content views.',
     dataAttributes: {
-      'data-selected': 'Present on the highlighted command item (cmdk)',
-      'data-disabled': 'Present on disabled command items',
-      'data-open': 'Present when CommandDialog is open',
+      'data-active': 'Present on the active tab trigger',
+      'data-orientation': 'Layout orientation (horizontal | vertical)',
+    },
+  },
+  breadcrumb: {
+    description: 'Navigation trail showing the current page hierarchy.',
+  },
+  pagination: {
+    description: 'Standalone pill pagination with first, last, and ellipsis truncation.',
+    dataAttributes: {
+      'data-size': 'Page item size (sm | md)',
+      'data-active': 'Present on the active page item',
+    },
+  },
+  stepper: {
+    description: 'Horizontal or vertical step flow with summaries for completed steps.',
+    dataAttributes: {
+      'data-orientation': 'Layout orientation (horizontal | vertical)',
+      'data-status': 'Step status (complete | active | pending)',
+    },
+  },
+  'navigation-menu': {
+    description: 'Site navigation bar with expandable dropdown panels.',
+    dataAttributes: {
+      'data-popup-open': 'Present when the navigation panel is open',
+      'data-active': 'Present on the active navigation link',
+    },
+  },
+  sidebar: {
+    description: 'Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.',
+    dataAttributes: {
+      'data-state': 'Desktop sidebar state (expanded | collapsed)',
+      'data-collapsible': 'Collapse mode (icon | offcanvas | "")',
+      'data-variant': 'Appearance variant (floating | sidebar | inset)',
+      'data-side': 'Anchored side (left | right)',
+      'data-active': 'Present on the active route menu item',
     },
   },
   menu: {
@@ -508,48 +533,47 @@ export const COMPONENTS_EN = {
       'data-instant': 'Removes transition delay when switching quickly between menus',
     },
   },
-  'navigation-menu': {
-    description: 'Site navigation bar with expandable dropdown panels.',
+  command: {
+    description: 'A palette for finding pages and running commands.',
     dataAttributes: {
-      'data-popup-open': 'Present when the navigation panel is open',
-      'data-active': 'Present on the active navigation link',
+      'data-selected': 'Present on the highlighted command item (cmdk)',
+      'data-disabled': 'Present on disabled command items',
+      'data-open': 'Present when CommandDialog is open',
     },
   },
-  tabs: {
-    description: 'Tabbed interface for switching between content views.',
+  'trigger-menu': {
+    description: 'Suggestions at the caret, opened by typing a character such as @ or /.',
     dataAttributes: {
-      'data-active': 'Present on the active tab trigger',
-      'data-orientation': 'Layout orientation (horizontal | vertical)',
-    },
-  },
-  sidebar: {
-    description: 'Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.',
-    dataAttributes: {
-      'data-state': 'Desktop sidebar state (expanded | collapsed)',
-      'data-collapsible': 'Collapse mode (icon | offcanvas | "")',
-      'data-variant': 'Appearance variant (floating | sidebar | inset)',
-      'data-side': 'Anchored side (left | right)',
-      'data-active': 'Present on the active route menu item',
-    },
-  },
-  breadcrumb: {
-    description: 'Navigation trail showing the current page hierarchy.',
-  },
-  pagination: {
-    description: 'Standalone pill pagination with first, last, and ellipsis truncation.',
-    dataAttributes: {
-      'data-size': 'Page item size (sm | md)',
-      'data-active': 'Present on the active page item',
-    },
-  },
-  stepper: {
-    description: 'Horizontal or vertical step flow with summaries for completed steps.',
-    dataAttributes: {
-      'data-orientation': 'Layout orientation (horizontal | vertical)',
-      'data-status': 'Step status (complete | active | pending)',
+      'data-popup-open': 'Present while the suggestions are open',
+      'data-highlighted': 'Present on the highlighted suggestion',
+      'data-disabled': 'Present on disabled suggestions or a disabled input',
     },
   },
   // 8. Overlays (8)
+  tooltip: {
+    description: 'Brief label displayed on hover or focus.',
+    dataAttributes: {
+      'data-open': 'Present when the tooltip is visible',
+      'data-instant': 'Skips open delay when moving continuously between tooltips',
+    },
+  },
+  popover: {
+    description: 'Floating panel triggered on click for forms and quick actions.',
+    dataAttributes: {
+      'data-open': 'Present when the popover is open',
+      'data-side': 'Resolved placement side (top | bottom | left | right)',
+      'data-starting-style': 'Initial state of the enter animation',
+      'data-ending-style': 'Final state of the exit animation',
+    },
+  },
+  'preview-card': {
+    description: 'Hover-triggered preview card for links.',
+    dataAttributes: {
+      'data-open': 'Present when the preview card is open',
+      'data-starting-style': 'Initial state of the enter animation',
+      'data-ending-style': 'Final state of the exit animation',
+    },
+  },
   dialog: {
     description: 'Centered modal dialog.',
     dataAttributes: {
@@ -575,35 +599,11 @@ export const COMPONENTS_EN = {
       'data-ending-style': 'Target position for exit animation',
     },
   },
-  popover: {
-    description: 'Floating panel triggered on click for forms and quick actions.',
-    dataAttributes: {
-      'data-open': 'Present when the popover is open',
-      'data-side': 'Resolved placement side (top | bottom | left | right)',
-      'data-starting-style': 'Initial state of the enter animation',
-      'data-ending-style': 'Final state of the exit animation',
-    },
-  },
-  'preview-card': {
-    description: 'Hover-triggered preview card for links.',
-    dataAttributes: {
-      'data-open': 'Present when the preview card is open',
-      'data-starting-style': 'Initial state of the enter animation',
-      'data-ending-style': 'Final state of the exit animation',
-    },
-  },
   lightbox: {
     description: 'Full-screen image viewer opened from thumbnails, with zoom and gallery navigation.',
     dataAttributes: {
       'data-width': "Set on LightboxTrigger: the full image's natural width",
       'data-height': "Set on LightboxTrigger: the full image's natural height",
-    },
-  },
-  tooltip: {
-    description: 'Brief label displayed on hover or focus.',
-    dataAttributes: {
-      'data-open': 'Present when the tooltip is visible',
-      'data-instant': 'Skips open delay when moving continuously between tooltips',
     },
   },
   'floating-panel': {
@@ -616,18 +616,11 @@ export const COMPONENTS_EN = {
     },
   },
   // 9. Feedback (7)
-  skeleton: {
-    description: 'Loading placeholder block that adapts to the surrounding card tone.',
+  alert: {
+    description: 'Inline status banner supporting 5 semantic states and action buttons.',
     dataAttributes: {
-      'data-variant': 'Animation style (pulse | shimmer)',
-      'data-shape': 'Border radius shape (pill | box | circle | tile)',
-    },
-  },
-  'empty-state': {
-    description: 'Placeholder view with prompt and actions for empty lists, tables, or chats.',
-    dataAttributes: {
-      'data-size': 'Size preset (sm | md | lg)',
-      'data-surface': 'Surface background (transparent | soft)',
+      'data-status': 'Semantic status (normal | warning | error | info | disabled)',
+      'data-variant': 'Surface intensity (soft | tinted)',
     },
   },
   toast: {
@@ -653,21 +646,36 @@ export const COMPONENTS_EN = {
   meter: {
     description: 'Usage and quota gauge that shifts color automatically at thresholds.',
   },
-  alert: {
-    description: 'Inline status banner supporting 5 semantic states and action buttons.',
+  skeleton: {
+    description: 'Loading placeholder block that adapts to the surrounding card tone.',
     dataAttributes: {
-      'data-status': 'Semantic status (normal | warning | error | info | disabled)',
-      'data-variant': 'Surface intensity (soft | tinted)',
+      'data-variant': 'Animation style (pulse | shimmer)',
+      'data-shape': 'Border radius shape (pill | box | circle | tile)',
+    },
+  },
+  'empty-state': {
+    description: 'Placeholder view with prompt and actions for empty lists, tables, or chats.',
+    dataAttributes: {
+      'data-size': 'Size preset (sm | md | lg)',
+      'data-surface': 'Surface background (transparent | soft)',
     },
   },
   confetti: {
     description: 'Throws confetti when something is worth celebrating.',
   },
   // 10. Data Display (14)
-  'rolling-number': {
-    description: 'Tabular numeric display that smoothly animates value transitions.',
+  table: {
+    description: 'Base table with three row densities and optional sticky header.',
     dataAttributes: {
-      'data-trend': 'Direction of change (up | down | flat)',
+      'data-density': 'Table row density (compact | comfortable | spacious)',
+      'data-state': 'Highlights row background when set to selected',
+    },
+  },
+  'data-table': {
+    description: 'Data table built on TanStack Table with sorting, search, filters, selection, and pagination.',
+    dataAttributes: {
+      'data-density': 'Table row density (compact | comfortable | spacious)',
+      'data-state': 'Set to selected on checked rows',
     },
   },
   'key-value-list': {
@@ -677,6 +685,55 @@ export const COMPONENTS_EN = {
       'data-revealed': 'Present when a masked secret is revealed',
       'data-loading': 'Present while a masked secret loads its plaintext',
       'data-error': 'Present when loading a masked secret failed',
+    },
+  },
+  'tree-view': {
+    description: 'Hierarchical tree with expand/collapse, indent guides, and checkboxes.',
+    dataAttributes: {
+      'data-open': 'Present when a branch node is expanded',
+      'data-selected': 'Present on the selected node',
+    },
+  },
+  'sortable-list': {
+    description: 'List people reorder by dragging or from the keyboard.',
+    dataAttributes: {
+      'data-dragging': 'Present on the item being moved',
+      'data-disabled': 'Present on items that cannot be moved',
+      'data-orientation': 'vertical or horizontal',
+    },
+  },
+  timeline: {
+    description: 'Vertical chronological event list.',
+    dataAttributes: {
+      'data-status': 'Event node status (normal | warning | error | info | disabled)',
+    },
+  },
+  accordion: {
+    description: 'Stack of collapsible content panels.',
+    dataAttributes: {
+      'data-open': 'Present when the panel is expanded',
+      'data-panel-open': 'Present on the trigger when its panel is expanded',
+      'data-disabled': 'Present when the item is disabled',
+    },
+  },
+  collapsible: {
+    description: 'Single expandable and collapsible content section.',
+    dataAttributes: {
+      'data-open': 'Present when expanded',
+      'data-panel-open': 'Present on the trigger when the panel is expanded',
+    },
+  },
+  carousel: {
+    description: 'Horizontal or vertical set of slides to swipe through, built on Embla.',
+    dataAttributes: {
+      'data-orientation': 'Scroll direction (horizontal | vertical)',
+      'data-active': 'Present on the indicator of the current position',
+    },
+  },
+  'rolling-number': {
+    description: 'Tabular numeric display that smoothly animates value transitions.',
+    dataAttributes: {
+      'data-trend': 'Direction of change (up | down | flat)',
     },
   },
   'json-viewer': {
@@ -705,99 +762,42 @@ export const COMPONENTS_EN = {
       'data-invalid': 'Present when the content is too long or has unsupported characters',
     },
   },
-  accordion: {
-    description: 'Stack of collapsible content panels.',
-    dataAttributes: {
-      'data-open': 'Present when the panel is expanded',
-      'data-panel-open': 'Present on the trigger when its panel is expanded',
-      'data-disabled': 'Present when the item is disabled',
-    },
-  },
-  collapsible: {
-    description: 'Single expandable and collapsible content section.',
-    dataAttributes: {
-      'data-open': 'Present when expanded',
-      'data-panel-open': 'Present on the trigger when the panel is expanded',
-    },
-  },
-  table: {
-    description: 'Base table with three row densities and optional sticky header.',
-    dataAttributes: {
-      'data-density': 'Table row density (compact | comfortable | spacious)',
-      'data-state': 'Highlights row background when set to selected',
-    },
-  },
-  'data-table': {
-    description: 'Data table built on TanStack Table with sorting, search, filters, selection, and pagination.',
-    dataAttributes: {
-      'data-density': 'Table row density (compact | comfortable | spacious)',
-      'data-state': 'Set to selected on checked rows',
-    },
-  },
-  carousel: {
-    description: 'Horizontal or vertical set of slides to swipe through, built on Embla.',
-    dataAttributes: {
-      'data-orientation': 'Scroll direction (horizontal | vertical)',
-      'data-active': 'Present on the indicator of the current position',
-    },
-  },
-  timeline: {
-    description: 'Vertical chronological event list.',
-    dataAttributes: {
-      'data-status': 'Event node status (normal | warning | error | info | disabled)',
-    },
-  },
-  'tree-view': {
-    description: 'Hierarchical tree with expand/collapse, indent guides, and checkboxes.',
-    dataAttributes: {
-      'data-open': 'Present when a branch node is expanded',
-      'data-selected': 'Present on the selected node',
-    },
-  },
-  'sortable-list': {
-    description: 'List people reorder by dragging or from the keyboard.',
-    dataAttributes: {
-      'data-dragging': 'Present on the item being moved',
-      'data-disabled': 'Present on items that cannot be moved',
-      'data-orientation': 'vertical or horizontal',
-    },
-  },
   // 11. Charts & DataViz (17)
   chart: {
     description: 'Chart container, tooltip, and legend that inherit colors from the enclosing card.',
   },
-  'area-chart': {
-    description: 'Area chart supporting multiple and stacked series.',
-  },
   'line-chart': {
     description: 'Line chart supporting multiple series and reference lines.',
+  },
+  'area-chart': {
+    description: 'Area chart supporting multiple and stacked series.',
   },
   'bar-chart': {
     description: 'Vertical and horizontal bar chart supporting grouped and stacked layouts.',
   },
+  'composed-chart': {
+    description: 'Mixed bar, line, and area chart with dual Y-axis support.',
+  },
   'pie-chart': {
     description: 'Pie and donut chart.',
-  },
-  'radar-chart': {
-    description: 'Radar chart for comparing multi-dimensional series.',
   },
   'radial-chart': {
     description: 'Multi-ring radial progress chart and semi-circular gauge.',
   },
+  'radar-chart': {
+    description: 'Radar chart for comparing multi-dimensional series.',
+  },
   'scatter-chart': {
     description: 'Scatter plot and bubble chart.',
-  },
-  'composed-chart': {
-    description: 'Mixed bar, line, and area chart with dual Y-axis support.',
   },
   'spark-chart': {
     description: 'Axis-free sparkline chart designed to sit inside cards.',
   },
-  'heatmap-chart': {
-    description: '2D grid density and activity heatmap with cell tooltips.',
-    dataAttributes: {
-      'data-level': 'Cell intensity level (0..4)',
-    },
+  'bullet-chart': {
+    description: 'Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.',
+  },
+  'waterfall-chart': {
+    description: 'Waterfall bridge chart with cumulative totals colored by trend direction.',
   },
   'funnel-chart': {
     description: 'Stage conversion funnel with step-to-step conversion rates.',
@@ -805,17 +805,17 @@ export const COMPONENTS_EN = {
       'data-variant': 'Layout style (bars | centered)',
     },
   },
+  'heatmap-chart': {
+    description: '2D grid density and activity heatmap with cell tooltips.',
+    dataAttributes: {
+      'data-level': 'Cell intensity level (0..4)',
+    },
+  },
   'treemap-chart': {
     description: 'Proportional area treemap for cost, storage, and sector breakdown.',
   },
   'sankey-chart': {
     description: 'Sankey diagram visualizing node flows and proportional band widths.',
-  },
-  'waterfall-chart': {
-    description: 'Waterfall bridge chart with cumulative totals colored by trend direction.',
-  },
-  'bullet-chart': {
-    description: 'Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.',
   },
   globe: {
     description: 'Dotted globe to spin, with places and routes marked on it.',
@@ -838,6 +838,20 @@ export const COMPONENTS_EN = {
       'data-status': 'Submit button state (ready | submitted | streaming | error)',
     },
   },
+  'ai-suggestions': {
+    description: 'Quick prompt suggestion chips and pending task queue.',
+    dataAttributes: {
+      'data-layout': 'Suggestion layout mode (wrap | scroll)',
+      'data-variant': 'Suggestion style (neutral | tinted)',
+      'data-status': 'Queued task status (pending | running | completed)',
+    },
+  },
+  'ai-voice': {
+    description: 'Five-state voice orb, live audio level bars, and speech captions.',
+    dataAttributes: {
+      'data-state': 'Voice state (idle | connecting | listening | thinking | speaking)',
+    },
+  },
   'ai-reasoning': {
     description: 'Collapsible AI reasoning panel with live timer and skip-to-answer action.',
     dataAttributes: {
@@ -851,13 +865,6 @@ export const COMPONENTS_EN = {
       'data-status': 'Step status (complete | active | pending | error)',
     },
   },
-  'ai-tool-call': {
-    description: 'Displays a tool invocation’s status, structured arguments, and output.',
-    dataAttributes: {
-      'data-panel-open': 'Present when tool input/output details are expanded',
-      'data-tool-state': 'Invocation state (input-streaming | input-available | approval-requested | output-available | output-error)',
-    },
-  },
   'ai-plan': {
     description: 'Task breakdown and execution progress generated by an AI agent.',
     dataAttributes: {
@@ -865,11 +872,25 @@ export const COMPONENTS_EN = {
       'data-status': 'Plan step status (pending | running | done | skipped | error)',
     },
   },
+  'ai-tool-call': {
+    description: 'Displays a tool invocation’s status, structured arguments, and output.',
+    dataAttributes: {
+      'data-panel-open': 'Present when tool input/output details are expanded',
+      'data-tool-state': 'Invocation state (input-streaming | input-available | approval-requested | output-available | output-error)',
+    },
+  },
   'ai-confirmation': {
     description: 'Human-in-the-loop approval prompt before an agent runs sensitive actions.',
     dataAttributes: {
       'data-state': 'Approval state (requested | approved | rejected)',
       'data-risk': 'Action risk level (low | medium | high)',
+    },
+  },
+  'ai-clarifying-question': {
+    description: 'Follow-up prompt with quick options and custom input that collapses to a summary after answering.',
+    dataAttributes: {
+      'data-answered': 'Present when answered and collapsed',
+      'data-selected': 'Present on the selected option',
     },
   },
   'ai-sources': {
@@ -885,39 +906,10 @@ export const COMPONENTS_EN = {
       'data-status': 'Terminal execution status (running | success | error)',
     },
   },
-  'ai-suggestions': {
-    description: 'Quick prompt suggestion chips and pending task queue.',
-    dataAttributes: {
-      'data-layout': 'Suggestion layout mode (wrap | scroll)',
-      'data-variant': 'Suggestion style (neutral | tinted)',
-      'data-status': 'Queued task status (pending | running | completed)',
-    },
-  },
-  'ai-context-meter': {
-    description: 'Context window token meter and model selector.',
-    dataAttributes: {
-      'data-popup-open': 'Present when the usage breakdown or model selector popover is open',
-    },
-  },
   'ai-artifact': {
     description: 'Preview pane and checkpoints for AI-generated artifacts.',
     dataAttributes: {
       'data-view': 'Active view mode (preview | code)',
-    },
-  },
-  'ai-trace-waterfall': {
-    description: 'Waterfall timeline showing multi-agent and tool span durations and costs.',
-    dataAttributes: {
-      'data-kind': 'Span type (agent | llm | tool | retrieval)',
-      'data-status': 'Execution status (running | complete | error)',
-      'data-selected': 'Present on the selected span',
-    },
-  },
-  'ai-clarifying-question': {
-    description: 'Follow-up prompt with quick options and custom input that collapses to a summary after answering.',
-    dataAttributes: {
-      'data-answered': 'Present when answered and collapsed',
-      'data-selected': 'Present on the selected option',
     },
   },
   'ai-diff-review': {
@@ -926,10 +918,18 @@ export const COMPONENTS_EN = {
       'data-decision': 'Hunk review decision (pending | accepted | rejected)',
     },
   },
-  'ai-voice': {
-    description: 'Five-state voice orb, live audio level bars, and speech captions.',
+  'ai-context-meter': {
+    description: 'Context window token meter and model selector.',
     dataAttributes: {
-      'data-state': 'Voice state (idle | connecting | listening | thinking | speaking)',
+      'data-popup-open': 'Present when the usage breakdown or model selector popover is open',
+    },
+  },
+  'ai-trace-waterfall': {
+    description: 'Waterfall timeline showing multi-agent and tool span durations and costs.',
+    dataAttributes: {
+      'data-kind': 'Span type (agent | llm | tool | retrieval)',
+      'data-status': 'Execution status (running | complete | error)',
+      'data-selected': 'Present on the selected span',
     },
   },
   'ai-guardrail': {

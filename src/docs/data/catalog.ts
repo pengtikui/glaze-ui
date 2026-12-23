@@ -29,14 +29,12 @@ export * from './site'
 export const COMPONENTS_MAP = componentsApiRaw as unknown as Record<string, ComponentDocMeta>
 export const COMPONENTS_LIST: ComponentDocMeta[] = Object.values(COMPONENTS_MAP)
 
-/** 按组件英文名首字母（A–Z）返回指定分组下的组件列表 */
+/** 指定分组下的组件，顺序就是 `scripts/catalog-meta.mjs` 里 `COMPONENTS_CATALOG` 的顺序 */
 export function getComponentsByCategory(categoryId: string): ComponentDocMeta[] {
-  return COMPONENTS_LIST.filter((c) => c.category === categoryId).sort((a, b) =>
-    a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }),
-  )
+  return COMPONENTS_LIST.filter((c) => c.category === categoryId)
 }
 
-/** 按侧边栏分组顺序且组内首字母（A–Z）排好序的全量组件列表 */
+/** 按侧边栏分组顺序排列的全量组件列表 */
 export const COMPONENTS_SIDEBAR_ORDER: ComponentDocMeta[] = COMPONENT_CATEGORIES.flatMap((cat) =>
   getComponentsByCategory(cat.id),
 )
@@ -63,7 +61,7 @@ export const CATALOG_COUNTS: CatalogCounts = {
   pages: PAGES_LIST.length,
 }
 
-/** 与侧边栏同序：分组内按首字母（A–Z）排列 */
+/** 与侧边栏同序 */
 export const COMPONENT_SUMMARIES: ComponentSummary[] = COMPONENTS_SIDEBAR_ORDER.map(
   ({ slug, title, cnTitle, category }) => ({ slug, title, cnTitle, category }),
 )

@@ -647,27 +647,6 @@
       ]
     },
     {
-      "name": "grid",
-      "type": "registry:ui",
-      "title": "Grid",
-      "description": "4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "layout"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/grid.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "tile",
       "type": "registry:ui",
       "title": "Tile",
@@ -690,52 +669,11 @@
       ]
     },
     {
-      "name": "aspect-ratio",
+      "name": "grid",
       "type": "registry:ui",
-      "title": "AspectRatio",
-      "description": "Container with a fixed width-to-height ratio for images, video, or maps.",
+      "title": "Grid",
+      "description": "4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.",
       "dependencies": [
-        "cn"
-      ],
-      "categories": [
-        "layout"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/aspect-ratio.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "overflow-list",
-      "type": "registry:ui",
-      "title": "OverflowList",
-      "description": "Single row that folds the items that do not fit into a +N button.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/popover",
-        "@glaze/style"
-      ],
-      "categories": [
-        "layout"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/overflow-list.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "scroll-area",
-      "type": "registry:ui",
-      "title": "ScrollArea",
-      "description": "Scrollable container with custom-styled scrollbars.",
-      "dependencies": [
-        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
@@ -746,7 +684,7 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/scroll-area.tsx",
+          "path": "registry/glaze/ui/grid.tsx",
           "type": "registry:ui"
         }
       ]
@@ -774,19 +712,41 @@
       ]
     },
     {
-      "name": "direction-provider",
+      "name": "aspect-ratio",
       "type": "registry:ui",
-      "title": "DirectionProvider",
-      "description": "Sets left-to-right (LTR) or right-to-left (RTL) reading direction.",
+      "title": "AspectRatio",
+      "description": "Container with a fixed width-to-height ratio for images, video, or maps.",
       "dependencies": [
-        "@base-ui/react"
+        "cn"
       ],
       "categories": [
         "layout"
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/direction-provider.tsx",
+          "path": "registry/glaze/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "ScrollArea",
+      "description": "Scrollable container with custom-styled scrollbars.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/scroll-area.tsx",
           "type": "registry:ui"
         }
       ]
@@ -816,6 +776,46 @@
       ]
     },
     {
+      "name": "overflow-list",
+      "type": "registry:ui",
+      "title": "OverflowList",
+      "description": "Single row that folds the items that do not fit into a +N button.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/popover",
+        "@glaze/style"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/overflow-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "direction-provider",
+      "type": "registry:ui",
+      "title": "DirectionProvider",
+      "description": "Sets left-to-right (LTR) or right-to-left (RTL) reading direction.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/direction-provider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -836,6 +836,28 @@
       "files": [
         {
           "path": "registry/glaze/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "CopyButton",
+      "description": "Button that copies text and shows whether the copy worked.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/copy-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -912,23 +934,48 @@
       ]
     },
     {
-      "name": "copy-button",
+      "name": "toolbar",
       "type": "registry:ui",
-      "title": "CopyButton",
-      "description": "Button that copies text and shows whether the copy worked.",
+      "title": "Toolbar",
+      "description": "Horizontal bar of buttons, groups, and separators.",
       "dependencies": [
-        "@phosphor-icons/react",
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/button"
+        "@glaze/motion",
+        "@glaze/style"
       ],
       "categories": [
         "actions"
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/copy-button.tsx",
+          "path": "registry/glaze/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-bar",
+      "type": "registry:ui",
+      "title": "ActionBar",
+      "description": "Floating or inline bulk-action bar shown on multi-selection.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/action-bar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -980,58 +1027,12 @@
       ]
     },
     {
-      "name": "action-bar",
+      "name": "avatar",
       "type": "registry:ui",
-      "title": "ActionBar",
-      "description": "Floating or inline bulk-action bar shown on multi-selection.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn",
-        "motion"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "actions"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/action-bar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "toolbar",
-      "type": "registry:ui",
-      "title": "Toolbar",
-      "description": "Horizontal bar of buttons, groups, and separators.",
+      "title": "Avatar",
+      "description": "User avatar and avatar group with text fallback on image load failure.",
       "dependencies": [
         "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "actions"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/toolbar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "status-pill",
-      "type": "registry:ui",
-      "title": "StatusPill",
-      "description": "Pill badge for 5 semantic states: normal, warning, error, info, and disabled.",
-      "dependencies": [
         "cn"
       ],
       "registryDependencies": [
@@ -1043,7 +1044,7 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/status-pill.tsx",
+          "path": "registry/glaze/ui/avatar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1066,6 +1067,28 @@
       "files": [
         {
           "path": "registry/glaze/ui/hue-tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-pill",
+      "type": "registry:ui",
+      "title": "StatusPill",
+      "description": "Pill badge for 5 semantic states: normal, warning, error, info, and disabled.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "labels"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/status-pill.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1110,6 +1133,29 @@
       "files": [
         {
           "path": "registry/glaze/ui/count-badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A label for keys and key combinations. Bind shortcuts in your app.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "labels"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/kbd.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1162,74 +1208,6 @@
       ]
     },
     {
-      "name": "kbd",
-      "type": "registry:ui",
-      "title": "Kbd",
-      "description": "A label for keys and key combinations. Bind shortcuts in your app.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "labels"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/kbd.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "avatar",
-      "type": "registry:ui",
-      "title": "Avatar",
-      "description": "User avatar and avatar group with text fallback on image load failure.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "labels"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/avatar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "textarea",
-      "type": "registry:ui",
-      "title": "Textarea",
-      "description": "Multi-line text input field.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/textarea.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -1253,13 +1231,11 @@
       ]
     },
     {
-      "name": "number-field",
+      "name": "textarea",
       "type": "registry:ui",
-      "title": "NumberField",
-      "description": "Numeric input with increment/decrement controls, bounds, and unit labels.",
+      "title": "Textarea",
+      "description": "Multi-line text input field.",
       "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
@@ -1271,76 +1247,7 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/number-field.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "otp-field",
-      "type": "registry:ui",
-      "title": "OTPField",
-      "description": "Segmented verification code input with paste support.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/otp-field.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "password-field",
-      "type": "registry:ui",
-      "title": "PasswordField",
-      "description": "Password input with a show / hide button.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/password-field.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "slider",
-      "type": "registry:ui",
-      "title": "Slider",
-      "description": "Single-value or range slider control.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/slider.tsx",
+          "path": "registry/glaze/ui/textarea.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1414,65 +1321,12 @@
       ]
     },
     {
-      "name": "questionnaire",
+      "name": "number-field",
       "type": "registry:ui",
-      "title": "Questionnaire",
-      "description": "Form that asks one question at a time, with single choice, multiple choice, and free text answers.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "@shadcn/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/button",
-        "@glaze/input",
-        "@glaze/kbd",
-        "@glaze/style"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/questionnaire.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "file-upload",
-      "type": "registry:ui",
-      "title": "FileUpload",
-      "description": "File uploader with drag-and-drop, type/size validation, and progress list.",
+      "title": "NumberField",
+      "description": "Numeric input with increment/decrement controls, bounds, and unit labels.",
       "dependencies": [
         "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/button",
-        "@glaze/item-icon",
-        "@glaze/motion",
-        "@glaze/progress",
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/file-upload.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "inline-edit",
-      "type": "registry:ui",
-      "title": "InlineEdit",
-      "description": "Click or press Enter to edit text in place without layout shift.",
-      "dependencies": [
         "@phosphor-icons/react",
         "cn"
       ],
@@ -1485,30 +1339,53 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/inline-edit.tsx",
+          "path": "registry/glaze/ui/number-field.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "scrub-slider",
+      "name": "password-field",
       "type": "registry:ui",
-      "title": "ScrubSlider",
-      "description": "Row that is a slider end to end, with a number you can also type.",
+      "title": "PasswordField",
+      "description": "Password input with a show / hide button.",
       "dependencies": [
         "@base-ui/react",
+        "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tokens"
+        "@glaze/motion",
+        "@glaze/style"
       ],
       "categories": [
         "inputs"
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/scrub-slider.tsx",
+          "path": "registry/glaze/ui/password-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTPField",
+      "description": "Segmented verification code input with paste support.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/otp-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1591,23 +1468,124 @@
       ]
     },
     {
-      "name": "segmented-control",
+      "name": "slider",
       "type": "registry:ui",
-      "title": "SegmentedControl",
-      "description": "Pill-shaped switcher for selecting one option from a small set.",
+      "title": "Slider",
+      "description": "Single-value or range slider control.",
       "dependencies": [
         "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/style"
+        "@glaze/style",
+        "@glaze/tokens"
       ],
       "categories": [
-        "selection"
+        "inputs"
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/segmented-control.tsx",
+          "path": "registry/glaze/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scrub-slider",
+      "type": "registry:ui",
+      "title": "ScrubSlider",
+      "description": "Row that is a slider end to end, with a number you can also type.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/scrub-slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "FileUpload",
+      "description": "File uploader with drag-and-drop, type/size validation, and progress list.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/item-icon",
+        "@glaze/motion",
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "InlineEdit",
+      "description": "Click or press Enter to edit text in place without layout shift.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/inline-edit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "Form that asks one question at a time, with single choice, multiple choice, and free text answers.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "@shadcn/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/input",
+        "@glaze/kbd",
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/questionnaire.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1719,6 +1697,126 @@
       ]
     },
     {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "SegmentedControl",
+      "description": "Pill-shaped switcher for selecting one option from a small set.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Dropdown select control with option groups and search.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/input",
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable dropdown select supporting single and multiple values.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/input",
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "Text input that shows matching suggestions as you type.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/input",
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "Always-visible option list for single or multiple selection.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/listbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",
@@ -1799,104 +1897,6 @@
       ]
     },
     {
-      "name": "select",
-      "type": "registry:ui",
-      "title": "Select",
-      "description": "Dropdown select control with option groups and search.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/input",
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "selection"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/select.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "listbox",
-      "type": "registry:ui",
-      "title": "Listbox",
-      "description": "Always-visible option list for single or multiple selection.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "selection"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/listbox.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "combobox",
-      "type": "registry:ui",
-      "title": "Combobox",
-      "description": "Searchable dropdown select supporting single and multiple values.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/input",
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "selection"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/combobox.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "autocomplete",
-      "type": "registry:ui",
-      "title": "Autocomplete",
-      "description": "Text input that shows matching suggestions as you type.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/input",
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "selection"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/autocomplete.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "emoji-picker",
       "type": "registry:ui",
       "title": "EmojiPicker",
@@ -1916,30 +1916,6 @@
       "files": [
         {
           "path": "registry/glaze/ui/emoji-picker.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "time-field",
-      "type": "registry:ui",
-      "title": "TimeField",
-      "description": "Time of day typed one part at a time: hour, minute, and optional seconds.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/input",
-        "@glaze/style"
-      ],
-      "categories": [
-        "datetime"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/time-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2096,42 +2072,85 @@
       ]
     },
     {
-      "name": "trigger-menu",
+      "name": "time-field",
       "type": "registry:ui",
-      "title": "TriggerMenu",
-      "description": "Suggestions at the caret, opened by typing a character such as @ or /.",
+      "title": "TimeField",
+      "description": "Time of day typed one part at a time: hour, minute, and optional seconds.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/input",
+        "@glaze/style"
+      ],
+      "categories": [
+        "datetime"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/time-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabbed interface for switching between content views.",
       "dependencies": [
         "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/autocomplete",
-        "@glaze/style",
-        "@glaze/textarea"
+        "@glaze/style"
       ],
       "categories": [
         "navigation"
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/trigger-menu.tsx",
+          "path": "registry/glaze/ui/tabs.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "command",
+      "name": "breadcrumb",
       "type": "registry:ui",
-      "title": "Command",
-      "description": "A palette for finding pages and running commands.",
+      "title": "Breadcrumb",
+      "description": "Navigation trail showing the current page hierarchy.",
       "dependencies": [
         "@base-ui/react",
         "@phosphor-icons/react",
-        "cmdk",
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/kbd",
+        "@glaze/style"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Standalone pill pagination with first, last, and ellipsis truncation.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
         "@glaze/motion",
         "@glaze/style"
       ],
@@ -2140,7 +2159,83 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/command.tsx",
+          "path": "registry/glaze/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Horizontal or vertical step flow with summaries for completed steps.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "NavigationMenu",
+      "description": "Site navigation bar with expandable dropdown panels.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/motion",
+        "@glaze/popover",
+        "@glaze/skeleton",
+        "@glaze/style",
+        "@glaze/tooltip"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/sidebar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2218,16 +2313,18 @@
       ]
     },
     {
-      "name": "navigation-menu",
+      "name": "command",
       "type": "registry:ui",
-      "title": "NavigationMenu",
-      "description": "Site navigation bar with expandable dropdown panels.",
+      "title": "Command",
+      "description": "A palette for finding pages and running commands.",
       "dependencies": [
         "@base-ui/react",
         "@phosphor-icons/react",
+        "cmdk",
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/kbd",
         "@glaze/motion",
         "@glaze/style"
       ],
@@ -2236,92 +2333,42 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/navigation-menu.tsx",
+          "path": "registry/glaze/ui/command.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "tabs",
+      "name": "trigger-menu",
       "type": "registry:ui",
-      "title": "Tabs",
-      "description": "Tabbed interface for switching between content views.",
+      "title": "TriggerMenu",
+      "description": "Suggestions at the caret, opened by typing a character such as @ or /.",
       "dependencies": [
         "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "navigation"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/tabs.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "sidebar",
-      "type": "registry:ui",
-      "title": "Sidebar",
-      "description": "Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/button",
-        "@glaze/motion",
-        "@glaze/popover",
-        "@glaze/skeleton",
+        "@glaze/autocomplete",
         "@glaze/style",
-        "@glaze/tooltip"
+        "@glaze/textarea"
       ],
       "categories": [
         "navigation"
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/sidebar.tsx",
+          "path": "registry/glaze/ui/trigger-menu.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "breadcrumb",
+      "name": "tooltip",
       "type": "registry:ui",
-      "title": "Breadcrumb",
-      "description": "Navigation trail showing the current page hierarchy.",
+      "title": "Tooltip",
+      "description": "Brief label displayed on hover or focus.",
       "dependencies": [
         "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "navigation"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/breadcrumb.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "pagination",
-      "type": "registry:ui",
-      "title": "Pagination",
-      "description": "Standalone pill pagination with first, last, and ellipsis truncation.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
@@ -2329,35 +2376,56 @@
         "@glaze/style"
       ],
       "categories": [
-        "navigation"
+        "overlays"
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/pagination.tsx",
+          "path": "registry/glaze/ui/tooltip.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "stepper",
+      "name": "popover",
       "type": "registry:ui",
-      "title": "Stepper",
-      "description": "Horizontal or vertical step flow with summaries for completed steps.",
+      "title": "Popover",
+      "description": "Floating panel triggered on click for forms and quick actions.",
       "dependencies": [
-        "@phosphor-icons/react",
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
+        "@glaze/motion",
+        "@glaze/style"
       ],
       "categories": [
-        "navigation"
+        "overlays"
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/stepper.tsx",
+          "path": "registry/glaze/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "PreviewCard",
+      "description": "Hover-triggered preview card for links.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/preview-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2434,51 +2502,6 @@
       ]
     },
     {
-      "name": "popover",
-      "type": "registry:ui",
-      "title": "Popover",
-      "description": "Floating panel triggered on click for forms and quick actions.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "overlays"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/popover.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "preview-card",
-      "type": "registry:ui",
-      "title": "PreviewCard",
-      "description": "Hover-triggered preview card for links.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion"
-      ],
-      "categories": [
-        "overlays"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/preview-card.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "lightbox",
       "type": "registry:ui",
       "title": "Lightbox",
@@ -2497,29 +2520,6 @@
       "files": [
         {
           "path": "registry/glaze/ui/lightbox.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "tooltip",
-      "type": "registry:ui",
-      "title": "Tooltip",
-      "description": "Brief label displayed on hover or focus.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "overlays"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/tooltip.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2549,16 +2549,17 @@
       ]
     },
     {
-      "name": "skeleton",
+      "name": "alert",
       "type": "registry:ui",
-      "title": "Skeleton",
-      "description": "Loading placeholder block that adapts to the surrounding card tone.",
+      "title": "Alert",
+      "description": "Inline status banner supporting 5 semantic states and action buttons.",
       "dependencies": [
+        "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/motion",
         "@glaze/style",
-        "@glaze/tile",
         "@glaze/tokens"
       ],
       "categories": [
@@ -2566,32 +2567,7 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/skeleton.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "empty-state",
-      "type": "registry:ui",
-      "title": "EmptyState",
-      "description": "Placeholder view with prompt and actions for empty lists, tables, or chats.",
-      "dependencies": [
-        "cn",
-        "kubai-icons-react"
-      ],
-      "registryDependencies": [
-        "@glaze/feature-icon",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "feedback"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/empty-state.tsx",
+          "path": "registry/glaze/ui/alert.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2668,17 +2644,16 @@
       ]
     },
     {
-      "name": "alert",
+      "name": "skeleton",
       "type": "registry:ui",
-      "title": "Alert",
-      "description": "Inline status banner supporting 5 semantic states and action buttons.",
+      "title": "Skeleton",
+      "description": "Loading placeholder block that adapts to the surrounding card tone.",
       "dependencies": [
-        "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
-        "@glaze/motion",
         "@glaze/style",
+        "@glaze/tile",
         "@glaze/tokens"
       ],
       "categories": [
@@ -2686,7 +2661,32 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/alert.tsx",
+          "path": "registry/glaze/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "EmptyState",
+      "description": "Placeholder view with prompt and actions for empty lists, tables, or chats.",
+      "dependencies": [
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/feature-icon",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/empty-state.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2718,23 +2718,55 @@
       ]
     },
     {
-      "name": "rolling-number",
+      "name": "table",
       "type": "registry:ui",
-      "title": "RollingNumber",
-      "description": "Tabular numeric display that smoothly animates value transitions.",
+      "title": "Table",
+      "description": "Base table with three row densities and optional sticky header.",
       "dependencies": [
-        "cn",
-        "motion"
+        "cn"
       ],
       "registryDependencies": [
-        "@glaze/tokens"
+        "@glaze/style"
       ],
       "categories": [
         "data"
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/rolling-number.tsx",
+          "path": "registry/glaze/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "DataTable",
+      "description": "Data table built on TanStack Table with sorting, search, filters, selection, and pagination.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "@tanstack/react-table",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/empty-state",
+        "@glaze/input",
+        "@glaze/pagination",
+        "@glaze/popover",
+        "@glaze/segmented-control",
+        "@glaze/select",
+        "@glaze/skeleton",
+        "@glaze/style",
+        "@glaze/table"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/data-table.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2760,6 +2792,172 @@
       "files": [
         {
           "path": "registry/glaze/ui/key-value-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "TreeView",
+      "description": "Hierarchical tree with expand/collapse, indent guides, and checkboxes.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/checkbox",
+        "@glaze/style"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/tree-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "SortableList",
+      "description": "List people reorder by dragging or from the keyboard.",
+      "dependencies": [
+        "@dnd-kit/dom",
+        "@dnd-kit/helpers",
+        "@dnd-kit/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/sortable-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Vertical chronological event list.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/status-dot",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Stack of collapsible content panels.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Single expandable and collapsible content section.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Horizontal or vertical set of slides to swipe through, built on Embla.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn",
+        "embla-carousel-react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rolling-number",
+      "type": "registry:ui",
+      "title": "RollingNumber",
+      "description": "Tabular numeric display that smoothly animates value transitions.",
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/rolling-number.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2857,204 +3055,6 @@
       ]
     },
     {
-      "name": "accordion",
-      "type": "registry:ui",
-      "title": "Accordion",
-      "description": "Stack of collapsible content panels.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "data"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/accordion.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "collapsible",
-      "type": "registry:ui",
-      "title": "Collapsible",
-      "description": "Single expandable and collapsible content section.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "data"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/collapsible.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "table",
-      "type": "registry:ui",
-      "title": "Table",
-      "description": "Base table with three row densities and optional sticky header.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "data"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/table.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "data-table",
-      "type": "registry:ui",
-      "title": "DataTable",
-      "description": "Data table built on TanStack Table with sorting, search, filters, selection, and pagination.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "@tanstack/react-table",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/button",
-        "@glaze/checkbox",
-        "@glaze/empty-state",
-        "@glaze/input",
-        "@glaze/pagination",
-        "@glaze/popover",
-        "@glaze/segmented-control",
-        "@glaze/select",
-        "@glaze/skeleton",
-        "@glaze/style",
-        "@glaze/table"
-      ],
-      "categories": [
-        "data"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/data-table.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "carousel",
-      "type": "registry:ui",
-      "title": "Carousel",
-      "description": "Horizontal or vertical set of slides to swipe through, built on Embla.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn",
-        "embla-carousel-react"
-      ],
-      "registryDependencies": [
-        "@glaze/button",
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "data"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/carousel.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "timeline",
-      "type": "registry:ui",
-      "title": "Timeline",
-      "description": "Vertical chronological event list.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/status-dot",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "data"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/timeline.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "tree-view",
-      "type": "registry:ui",
-      "title": "TreeView",
-      "description": "Hierarchical tree with expand/collapse, indent guides, and checkboxes.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/checkbox",
-        "@glaze/style"
-      ],
-      "categories": [
-        "data"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/tree-view.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "sortable-list",
-      "type": "registry:ui",
-      "title": "SortableList",
-      "description": "List people reorder by dragging or from the keyboard.",
-      "dependencies": [
-        "@dnd-kit/dom",
-        "@dnd-kit/helpers",
-        "@dnd-kit/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "data"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/sortable-list.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
@@ -3074,29 +3074,6 @@
       "files": [
         {
           "path": "registry/glaze/ui/chart.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "area-chart",
-      "type": "registry:ui",
-      "title": "AreaChart",
-      "description": "Area chart supporting multiple and stacked series.",
-      "dependencies": [
-        "cn",
-        "recharts"
-      ],
-      "registryDependencies": [
-        "@glaze/chart",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "charts"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/area-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3125,6 +3102,29 @@
       ]
     },
     {
+      "name": "area-chart",
+      "type": "registry:ui",
+      "title": "AreaChart",
+      "description": "Area chart supporting multiple and stacked series.",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/area-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bar-chart",
       "type": "registry:ui",
       "title": "BarChart",
@@ -3143,6 +3143,29 @@
       "files": [
         {
           "path": "registry/glaze/ui/bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "composed-chart",
+      "type": "registry:ui",
+      "title": "ComposedChart",
+      "description": "Mixed bar, line, and area chart with dual Y-axis support.",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/composed-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3172,29 +3195,6 @@
       ]
     },
     {
-      "name": "radar-chart",
-      "type": "registry:ui",
-      "title": "RadarChart",
-      "description": "Radar chart for comparing multi-dimensional series.",
-      "dependencies": [
-        "cn",
-        "recharts"
-      ],
-      "registryDependencies": [
-        "@glaze/chart",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "charts"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/radar-chart.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "radial-chart",
       "type": "registry:ui",
       "title": "RadialChart",
@@ -3214,6 +3214,29 @@
       "files": [
         {
           "path": "registry/glaze/ui/radial-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:ui",
+      "title": "RadarChart",
+      "description": "Radar chart for comparing multi-dimensional series.",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/radar-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3242,29 +3265,6 @@
       ]
     },
     {
-      "name": "composed-chart",
-      "type": "registry:ui",
-      "title": "ComposedChart",
-      "description": "Mixed bar, line, and area chart with dual Y-axis support.",
-      "dependencies": [
-        "cn",
-        "recharts"
-      ],
-      "registryDependencies": [
-        "@glaze/chart",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "charts"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/composed-chart.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "spark-chart",
       "type": "registry:ui",
       "title": "SparkChart",
@@ -3283,6 +3283,76 @@
       "files": [
         {
           "path": "registry/glaze/ui/spark-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bullet-chart",
+      "type": "registry:ui",
+      "title": "BulletChart",
+      "description": "Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/bullet-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "registry:ui",
+      "title": "WaterfallChart",
+      "description": "Waterfall bridge chart with cumulative totals colored by trend direction.",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/waterfall-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:ui",
+      "title": "FunnelChart",
+      "description": "Stage conversion funnel with step-to-step conversion rates.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/funnel-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3307,29 +3377,6 @@
       "files": [
         {
           "path": "registry/glaze/ui/heatmap-chart.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "funnel-chart",
-      "type": "registry:ui",
-      "title": "FunnelChart",
-      "description": "Stage conversion funnel with step-to-step conversion rates.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/chart",
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "charts"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/funnel-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3378,53 +3425,6 @@
       "files": [
         {
           "path": "registry/glaze/ui/sankey-chart.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "waterfall-chart",
-      "type": "registry:ui",
-      "title": "WaterfallChart",
-      "description": "Waterfall bridge chart with cumulative totals colored by trend direction.",
-      "dependencies": [
-        "cn",
-        "recharts"
-      ],
-      "registryDependencies": [
-        "@glaze/chart",
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "charts"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/waterfall-chart.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "bullet-chart",
-      "type": "registry:ui",
-      "title": "BulletChart",
-      "description": "Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/chart",
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "charts"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/bullet-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3503,6 +3503,55 @@
       ]
     },
     {
+      "name": "ai-suggestions",
+      "type": "registry:ui",
+      "title": "AiSuggestions",
+      "description": "Quick prompt suggestion chips and pending task queue.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/ai-suggestions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-voice",
+      "type": "registry:ui",
+      "title": "AiVoice",
+      "description": "Five-state voice orb, live audio level bars, and speech captions.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/ai-voice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "ai-reasoning",
       "type": "registry:ui",
       "title": "AiReasoning",
@@ -3552,6 +3601,30 @@
       ]
     },
     {
+      "name": "ai-plan",
+      "type": "registry:ui",
+      "title": "AiPlan",
+      "description": "Task breakdown and execution progress generated by an AI agent.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/ai-plan.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "ai-tool-call",
       "type": "registry:ui",
       "title": "AiToolCall",
@@ -3578,30 +3651,6 @@
       ]
     },
     {
-      "name": "ai-plan",
-      "type": "registry:ui",
-      "title": "AiPlan",
-      "description": "Task breakdown and execution progress generated by an AI agent.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "ai"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/ai-plan.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "ai-confirmation",
       "type": "registry:ui",
       "title": "AiConfirmation",
@@ -3622,6 +3671,32 @@
       "files": [
         {
           "path": "registry/glaze/ui/ai-confirmation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-clarifying-question",
+      "type": "registry:ui",
+      "title": "AiClarifyingQuestion",
+      "description": "Follow-up prompt with quick options and custom input that collapses to a summary after answering.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/input",
+        "@glaze/kbd",
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/ai-clarifying-question.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3677,16 +3752,17 @@
       ]
     },
     {
-      "name": "ai-suggestions",
+      "name": "ai-artifact",
       "type": "registry:ui",
-      "title": "AiSuggestions",
-      "description": "Quick prompt suggestion chips and pending task queue.",
+      "title": "AiArtifact",
+      "description": "Preview pane and checkpoints for AI-generated artifacts.",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
         "@glaze/motion",
+        "@glaze/segmented-control",
         "@glaze/style",
         "@glaze/tokens"
       ],
@@ -3695,7 +3771,31 @@
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/ai-suggestions.tsx",
+          "path": "registry/glaze/ui/ai-artifact.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-diff-review",
+      "type": "registry:ui",
+      "title": "AiDiffReview",
+      "description": "Review and accept or reject AI-generated code patches hunk by hunk.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/status-pill",
+        "@glaze/style"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/ai-diff-review.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3726,31 +3826,6 @@
       ]
     },
     {
-      "name": "ai-artifact",
-      "type": "registry:ui",
-      "title": "AiArtifact",
-      "description": "Preview pane and checkpoints for AI-generated artifacts.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/segmented-control",
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "ai"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/ai-artifact.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "ai-trace-waterfall",
       "type": "registry:ui",
       "title": "AiTraceWaterfall",
@@ -3770,81 +3845,6 @@
       "files": [
         {
           "path": "registry/glaze/ui/ai-trace-waterfall.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "ai-clarifying-question",
-      "type": "registry:ui",
-      "title": "AiClarifyingQuestion",
-      "description": "Follow-up prompt with quick options and custom input that collapses to a summary after answering.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/button",
-        "@glaze/input",
-        "@glaze/kbd",
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "ai"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/ai-clarifying-question.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "ai-diff-review",
-      "type": "registry:ui",
-      "title": "AiDiffReview",
-      "description": "Review and accept or reject AI-generated code patches hunk by hunk.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/button",
-        "@glaze/status-pill",
-        "@glaze/style"
-      ],
-      "categories": [
-        "ai"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/ai-diff-review.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "ai-voice",
-      "type": "registry:ui",
-      "title": "AiVoice",
-      "description": "Five-state voice orb, live audio level bars, and speech captions.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn",
-        "motion"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "ai"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/ai-voice.tsx",
           "type": "registry:ui"
         }
       ]

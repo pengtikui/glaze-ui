@@ -29,174 +29,174 @@
 
 ## Components — Layout
 
-- [Grid](/llms/components/grid.md): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
 - [Tile](/llms/components/tile.md): Container for all cards with 15 tones and 5 grid sizes and a hairline border.
-- [AspectRatio](/llms/components/aspect-ratio.md): Container with a fixed width-to-height ratio for images, video, or maps.
-- [OverflowList](/llms/components/overflow-list.md): Single row that folds the items that do not fit into a +N button.
-- [ScrollArea](/llms/components/scroll-area.md): Scrollable container with custom-styled scrollbars.
+- [Grid](/llms/components/grid.md): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
 - [Separator](/llms/components/separator.md): Horizontal or vertical dividing line.
-- [DirectionProvider](/llms/components/direction-provider.md): Sets left-to-right (LTR) or right-to-left (RTL) reading direction.
+- [AspectRatio](/llms/components/aspect-ratio.md): Container with a fixed width-to-height ratio for images, video, or maps.
+- [ScrollArea](/llms/components/scroll-area.md): Scrollable container with custom-styled scrollbars.
 - [Resizable](/llms/components/resizable.md): Split-pane layout with draggable resize handles.
+- [OverflowList](/llms/components/overflow-list.md): Single row that folds the items that do not fit into a +N button.
+- [DirectionProvider](/llms/components/direction-provider.md): Sets left-to-right (LTR) or right-to-left (RTL) reading direction.
 
 ## Components — Buttons & Actions
 
 - [Button](/llms/components/button.md): Pill-shaped button in 7 variants with ButtonGroup composition.
+- [CopyButton](/llms/components/copy-button.md): Button that copies text and shows whether the copy worked.
 - [ThemeToggle](/llms/components/theme-toggle.md): Control for switching between light, dark, and system themes.
 - [Toggle](/llms/components/toggle.md): Two-state pressable button for actions like bold, favorite, or pin.
 - [ToggleGroup](/llms/components/toggle-group.md): Group of toggle buttons supporting single or multiple selection.
-- [CopyButton](/llms/components/copy-button.md): Button that copies text and shows whether the copy worked.
+- [Toolbar](/llms/components/toolbar.md): Horizontal bar of buttons, groups, and separators.
+- [ActionBar](/llms/components/action-bar.md): Floating or inline bulk-action bar shown on multi-selection.
 - [HoldButton](/llms/components/hold-button.md): Press-and-hold confirmation button to guard destructive actions.
 - [SwipeToConfirm](/llms/components/swipe-to-confirm.md): Track whose thumb must be dragged to the end to run an action.
-- [ActionBar](/llms/components/action-bar.md): Floating or inline bulk-action bar shown on multi-selection.
-- [Toolbar](/llms/components/toolbar.md): Horizontal bar of buttons, groups, and separators.
 
 ## Components — Labels & Icons
 
-- [StatusPill](/llms/components/status-pill.md): Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
+- [Avatar](/llms/components/avatar.md): User avatar and avatar group with text fallback on image load failure.
 - [HueTag](/llms/components/hue-tag.md): Compact tag in 9 pastel hues.
+- [StatusPill](/llms/components/status-pill.md): Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
 - [StatusDot](/llms/components/status-dot.md): Indicator dot for online or alert states, with optional pulse animation.
 - [CountBadge](/llms/components/count-badge.md): Compact badge for displaying numeric counts.
+- [Kbd](/llms/components/kbd.md): A label for keys and key combinations. Bind shortcuts in your app.
 - [ItemIcon](/llms/components/item-icon.md): Tinted icon badge for list rows and inline headings.
 - [FeatureIcon](/llms/components/feature-icon.md): Glaze icon container for primary card visuals and feature entries.
-- [Kbd](/llms/components/kbd.md): A label for keys and key combinations. Bind shortcuts in your app.
-- [Avatar](/llms/components/avatar.md): User avatar and avatar group with text fallback on image load failure.
 
 ## Components — Inputs & Forms
 
-- [Textarea](/llms/components/textarea.md): Multi-line text input field.
 - [Input](/llms/components/input.md): Single-line text input with optional leading and trailing addons.
-- [NumberField](/llms/components/number-field.md): Numeric input with increment/decrement controls, bounds, and unit labels.
-- [OTPField](/llms/components/otp-field.md): Segmented verification code input with paste support.
-- [PasswordField](/llms/components/password-field.md): Password input with a show / hide button.
-- [Slider](/llms/components/slider.md): Single-value or range slider control.
+- [Textarea](/llms/components/textarea.md): Multi-line text input field.
 - [Field](/llms/components/field.md): Composes a label, control, description, and validation message.
 - [FieldSet](/llms/components/fieldset.md): Grouped form fields with a shared legend.
 - [Form](/llms/components/form.md): Form wrapper built on TanStack Form with validation and error feedback.
-- [Questionnaire](/llms/components/questionnaire.md): Form that asks one question at a time, with single choice, multiple choice, and free text answers.
-- [FileUpload](/llms/components/file-upload.md): File uploader with drag-and-drop, type/size validation, and progress list.
-- [InlineEdit](/llms/components/inline-edit.md): Click or press Enter to edit text in place without layout shift.
-- [ScrubSlider](/llms/components/scrub-slider.md): Row that is a slider end to end, with a number you can also type.
+- [NumberField](/llms/components/number-field.md): Numeric input with increment/decrement controls, bounds, and unit labels.
+- [PasswordField](/llms/components/password-field.md): Password input with a show / hide button.
+- [OTPField](/llms/components/otp-field.md): Segmented verification code input with paste support.
 - [PhoneField](/llms/components/phone-field.md): Phone number with a searchable country picker, grouped as you type.
 - [CreditCardField](/llms/components/credit-card-field.md): Card number, expiry, and security code, with the network detected.
 - [IbanField](/llms/components/iban-field.md): International bank account number in groups of four, checked for typos.
+- [Slider](/llms/components/slider.md): Single-value or range slider control.
+- [ScrubSlider](/llms/components/scrub-slider.md): Row that is a slider end to end, with a number you can also type.
+- [FileUpload](/llms/components/file-upload.md): File uploader with drag-and-drop, type/size validation, and progress list.
+- [InlineEdit](/llms/components/inline-edit.md): Click or press Enter to edit text in place without layout shift.
+- [Questionnaire](/llms/components/questionnaire.md): Form that asks one question at a time, with single choice, multiple choice, and free text answers.
 
 ## Components — Selection
 
-- [SegmentedControl](/llms/components/segmented-control.md): Pill-shaped switcher for selecting one option from a small set.
 - [Checkbox](/llms/components/checkbox.md): Checkbox control with indeterminate state support.
 - [CheckboxGroup](/llms/components/checkbox-group.md): Group of checkboxes with select-all support.
 - [Radio](/llms/components/radio.md): Radio option used inside a RadioGroup.
 - [RadioGroup](/llms/components/radio-group.md): Group of mutually exclusive radio options.
 - [Switch](/llms/components/switch.md): Toggle switch with customizable accent hues.
+- [SegmentedControl](/llms/components/segmented-control.md): Pill-shaped switcher for selecting one option from a small set.
+- [Select](/llms/components/select.md): Dropdown select control with option groups and search.
+- [Combobox](/llms/components/combobox.md): Searchable dropdown select supporting single and multiple values.
+- [Autocomplete](/llms/components/autocomplete.md): Text input that shows matching suggestions as you type.
+- [Listbox](/llms/components/listbox.md): Always-visible option list for single or multiple selection.
 - [Rating](/llms/components/rating.md): Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.
 - [ColorSwatch](/llms/components/color-swatch.md): Compact circular color picker preconfigured with 9 pastel hues.
 - [ColorPicker](/llms/components/color-picker.md): Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.
-- [Select](/llms/components/select.md): Dropdown select control with option groups and search.
-- [Listbox](/llms/components/listbox.md): Always-visible option list for single or multiple selection.
-- [Combobox](/llms/components/combobox.md): Searchable dropdown select supporting single and multiple values.
-- [Autocomplete](/llms/components/autocomplete.md): Text input that shows matching suggestions as you type.
 - [EmojiPicker](/llms/components/emoji-picker.md): Emoji panel with search, categories, and skin tones.
 
 ## Components — Date & Time
 
-- [TimeField](/llms/components/time-field.md): Time of day typed one part at a time: hour, minute, and optional seconds.
 - [Calendar](/llms/components/calendar.md): Date calendar supporting single, multiple, and range selection.
 - [DatePicker](/llms/components/date-picker.md): Picks a day or a range of days, in a popup or on the page.
 - [WeekPicker](/llms/components/week-picker.md): Picks a whole week or several in a row.
 - [MonthPicker](/llms/components/month-picker.md): Picks a month or a range of months.
 - [QuarterPicker](/llms/components/quarter-picker.md): Picks a quarter or a range of quarters.
 - [YearPicker](/llms/components/year-picker.md): Picks a year or a range of years.
+- [TimeField](/llms/components/time-field.md): Time of day typed one part at a time: hour, minute, and optional seconds.
 
 ## Components — Navigation & Menus
 
-- [TriggerMenu](/llms/components/trigger-menu.md): Suggestions at the caret, opened by typing a character such as @ or /.
-- [Command](/llms/components/command.md): A palette for finding pages and running commands.
-- [Menu](/llms/components/menu.md): Dropdown menu triggered by a button, with optional search.
-- [ContextMenu](/llms/components/context-menu.md): Menu opened by right-clicking a target area.
-- [Menubar](/llms/components/menubar.md): Desktop-style top menu bar.
-- [NavigationMenu](/llms/components/navigation-menu.md): Site navigation bar with expandable dropdown panels.
 - [Tabs](/llms/components/tabs.md): Tabbed interface for switching between content views.
-- [Sidebar](/llms/components/sidebar.md): Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.
 - [Breadcrumb](/llms/components/breadcrumb.md): Navigation trail showing the current page hierarchy.
 - [Pagination](/llms/components/pagination.md): Standalone pill pagination with first, last, and ellipsis truncation.
 - [Stepper](/llms/components/stepper.md): Horizontal or vertical step flow with summaries for completed steps.
+- [NavigationMenu](/llms/components/navigation-menu.md): Site navigation bar with expandable dropdown panels.
+- [Sidebar](/llms/components/sidebar.md): Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.
+- [Menu](/llms/components/menu.md): Dropdown menu triggered by a button, with optional search.
+- [ContextMenu](/llms/components/context-menu.md): Menu opened by right-clicking a target area.
+- [Menubar](/llms/components/menubar.md): Desktop-style top menu bar.
+- [Command](/llms/components/command.md): A palette for finding pages and running commands.
+- [TriggerMenu](/llms/components/trigger-menu.md): Suggestions at the caret, opened by typing a character such as @ or /.
 
 ## Components — Overlays
 
+- [Tooltip](/llms/components/tooltip.md): Brief label displayed on hover or focus.
+- [Popover](/llms/components/popover.md): Floating panel triggered on click for forms and quick actions.
+- [PreviewCard](/llms/components/preview-card.md): Hover-triggered preview card for links.
 - [Dialog](/llms/components/dialog.md): Centered modal dialog.
 - [AlertDialog](/llms/components/alert-dialog.md): Confirmation dialog for irreversible actions; backdrop clicks do not dismiss it.
 - [Drawer](/llms/components/drawer.md): Slide-out panel anchored to a viewport edge.
-- [Popover](/llms/components/popover.md): Floating panel triggered on click for forms and quick actions.
-- [PreviewCard](/llms/components/preview-card.md): Hover-triggered preview card for links.
 - [Lightbox](/llms/components/lightbox.md): Full-screen image viewer opened from thumbnails, with zoom and gallery navigation.
-- [Tooltip](/llms/components/tooltip.md): Brief label displayed on hover or focus.
 - [FloatingPanel](/llms/components/floating-panel.md): Window that can be dragged, resized, and folded while the page stays usable.
 
 ## Components — Feedback
 
-- [Skeleton](/llms/components/skeleton.md): Loading placeholder block that adapts to the surrounding card tone.
-- [EmptyState](/llms/components/empty-state.md): Placeholder view with prompt and actions for empty lists, tables, or chats.
+- [Alert](/llms/components/alert.md): Inline status banner supporting 5 semantic states and action buttons.
 - [Toast](/llms/components/toast.md): Corner notification overlay with automatic stacking.
 - [Progress](/llms/components/progress.md): Linear, circular, and segmented progress indicators.
 - [Meter](/llms/components/meter.md): Usage and quota gauge that shifts color automatically at thresholds.
-- [Alert](/llms/components/alert.md): Inline status banner supporting 5 semantic states and action buttons.
+- [Skeleton](/llms/components/skeleton.md): Loading placeholder block that adapts to the surrounding card tone.
+- [EmptyState](/llms/components/empty-state.md): Placeholder view with prompt and actions for empty lists, tables, or chats.
 - [Confetti](/llms/components/confetti.md): Throws confetti when something is worth celebrating.
 
 ## Components — Data Display
 
-- [RollingNumber](/llms/components/rolling-number.md): Tabular numeric display that smoothly animates value transitions.
+- [Table](/llms/components/table.md): Base table with three row densities and optional sticky header.
+- [DataTable](/llms/components/data-table.md): Data table built on TanStack Table with sorting, search, filters, selection, and pagination.
 - [KeyValueList](/llms/components/key-value-list.md): Key-value property list with copy and masked secrets that can load on demand.
+- [TreeView](/llms/components/tree-view.md): Hierarchical tree with expand/collapse, indent guides, and checkboxes.
+- [SortableList](/llms/components/sortable-list.md): List people reorder by dragging or from the keyboard.
+- [Timeline](/llms/components/timeline.md): Vertical chronological event list.
+- [Accordion](/llms/components/accordion.md): Stack of collapsible content panels.
+- [Collapsible](/llms/components/collapsible.md): Single expandable and collapsible content section.
+- [Carousel](/llms/components/carousel.md): Horizontal or vertical set of slides to swipe through, built on Embla.
+- [RollingNumber](/llms/components/rolling-number.md): Tabular numeric display that smoothly animates value transitions.
 - [JsonViewer](/llms/components/json-viewer.md): Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
 - [QrCode](/llms/components/qr-code.md): Vector QR code with a choice of shape, color, and logo.
 - [Barcode](/llms/components/barcode.md): One-dimensional barcode in Code 128, EAN-13, and other formats.
 - [MatrixCode](/llms/components/matrix-code.md): Data Matrix, Aztec, and PDF417 codes.
-- [Accordion](/llms/components/accordion.md): Stack of collapsible content panels.
-- [Collapsible](/llms/components/collapsible.md): Single expandable and collapsible content section.
-- [Table](/llms/components/table.md): Base table with three row densities and optional sticky header.
-- [DataTable](/llms/components/data-table.md): Data table built on TanStack Table with sorting, search, filters, selection, and pagination.
-- [Carousel](/llms/components/carousel.md): Horizontal or vertical set of slides to swipe through, built on Embla.
-- [Timeline](/llms/components/timeline.md): Vertical chronological event list.
-- [TreeView](/llms/components/tree-view.md): Hierarchical tree with expand/collapse, indent guides, and checkboxes.
-- [SortableList](/llms/components/sortable-list.md): List people reorder by dragging or from the keyboard.
 
 ## Components — Charts & DataViz
 
 - [Chart](/llms/components/chart.md): Chart container, tooltip, and legend that inherit colors from the enclosing card.
-- [AreaChart](/llms/components/area-chart.md): Area chart supporting multiple and stacked series.
 - [LineChart](/llms/components/line-chart.md): Line chart supporting multiple series and reference lines.
+- [AreaChart](/llms/components/area-chart.md): Area chart supporting multiple and stacked series.
 - [BarChart](/llms/components/bar-chart.md): Vertical and horizontal bar chart supporting grouped and stacked layouts.
-- [PieChart](/llms/components/pie-chart.md): Pie and donut chart.
-- [RadarChart](/llms/components/radar-chart.md): Radar chart for comparing multi-dimensional series.
-- [RadialChart](/llms/components/radial-chart.md): Multi-ring radial progress chart and semi-circular gauge.
-- [ScatterChart](/llms/components/scatter-chart.md): Scatter plot and bubble chart.
 - [ComposedChart](/llms/components/composed-chart.md): Mixed bar, line, and area chart with dual Y-axis support.
+- [PieChart](/llms/components/pie-chart.md): Pie and donut chart.
+- [RadialChart](/llms/components/radial-chart.md): Multi-ring radial progress chart and semi-circular gauge.
+- [RadarChart](/llms/components/radar-chart.md): Radar chart for comparing multi-dimensional series.
+- [ScatterChart](/llms/components/scatter-chart.md): Scatter plot and bubble chart.
 - [SparkChart](/llms/components/spark-chart.md): Axis-free sparkline chart designed to sit inside cards.
-- [HeatmapChart](/llms/components/heatmap-chart.md): 2D grid density and activity heatmap with cell tooltips.
+- [BulletChart](/llms/components/bullet-chart.md): Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.
+- [WaterfallChart](/llms/components/waterfall-chart.md): Waterfall bridge chart with cumulative totals colored by trend direction.
 - [FunnelChart](/llms/components/funnel-chart.md): Stage conversion funnel with step-to-step conversion rates.
+- [HeatmapChart](/llms/components/heatmap-chart.md): 2D grid density and activity heatmap with cell tooltips.
 - [TreemapChart](/llms/components/treemap-chart.md): Proportional area treemap for cost, storage, and sector breakdown.
 - [SankeyChart](/llms/components/sankey-chart.md): Sankey diagram visualizing node flows and proportional band widths.
-- [WaterfallChart](/llms/components/waterfall-chart.md): Waterfall bridge chart with cumulative totals colored by trend direction.
-- [BulletChart](/llms/components/bullet-chart.md): Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.
 - [Globe](/llms/components/globe.md): Dotted globe to spin, with places and routes marked on it.
 
 ## Components — AI Elements
 
 - [AiConversation](/llms/components/ai-conversation.md): Chat message list, bubbles, citations, and queued follow-up prompts.
 - [AiPromptInput](/llms/components/ai-prompt-input.md): AI prompt composer with attachments, connector bar, send, and stop controls.
+- [AiSuggestions](/llms/components/ai-suggestions.md): Quick prompt suggestion chips and pending task queue.
+- [AiVoice](/llms/components/ai-voice.md): Five-state voice orb, live audio level bars, and speech captions.
 - [AiReasoning](/llms/components/ai-reasoning.md): Collapsible AI reasoning panel with live timer and skip-to-answer action.
 - [AiChainOfThought](/llms/components/ai-chain-of-thought.md): Timeline view for multi-step AI retrieval and analysis.
-- [AiToolCall](/llms/components/ai-tool-call.md): Displays a tool invocation’s status, structured arguments, and output.
 - [AiPlan](/llms/components/ai-plan.md): Task breakdown and execution progress generated by an AI agent.
+- [AiToolCall](/llms/components/ai-tool-call.md): Displays a tool invocation’s status, structured arguments, and output.
 - [AiConfirmation](/llms/components/ai-confirmation.md): Human-in-the-loop approval prompt before an agent runs sensitive actions.
+- [AiClarifyingQuestion](/llms/components/ai-clarifying-question.md): Follow-up prompt with quick options and custom input that collapses to a summary after answering.
 - [AiSources](/llms/components/ai-sources.md): Reference source list and inline citation badges for AI answers.
 - [AiCodeBlock](/llms/components/ai-code-block.md): Code block with diff highlighting and terminal output for AI responses.
-- [AiSuggestions](/llms/components/ai-suggestions.md): Quick prompt suggestion chips and pending task queue.
-- [AiContextMeter](/llms/components/ai-context-meter.md): Context window token meter and model selector.
 - [AiArtifact](/llms/components/ai-artifact.md): Preview pane and checkpoints for AI-generated artifacts.
-- [AiTraceWaterfall](/llms/components/ai-trace-waterfall.md): Waterfall timeline showing multi-agent and tool span durations and costs.
-- [AiClarifyingQuestion](/llms/components/ai-clarifying-question.md): Follow-up prompt with quick options and custom input that collapses to a summary after answering.
 - [AiDiffReview](/llms/components/ai-diff-review.md): Review and accept or reject AI-generated code patches hunk by hunk.
-- [AiVoice](/llms/components/ai-voice.md): Five-state voice orb, live audio level bars, and speech captions.
+- [AiContextMeter](/llms/components/ai-context-meter.md): Context window token meter and model selector.
+- [AiTraceWaterfall](/llms/components/ai-trace-waterfall.md): Waterfall timeline showing multi-agent and tool span durations and costs.
 - [AiGuardrail](/llms/components/ai-guardrail.md): Policy block alert, prompt injection warning, and monospace PII redaction.
 
 ## Components — Topology & Architecture

@@ -297,163 +297,163 @@
 ## 4. UI Components (142)
 
 ### UI — Layout
-- `grid` (`Grid`): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
 - `tile` (`Tile`): Container for all cards with 15 tones and 5 grid sizes and a hairline border.
-- `aspect-ratio` (`AspectRatio`): Container with a fixed width-to-height ratio for images, video, or maps.
-- `overflow-list` (`OverflowList`): Single row that folds the items that do not fit into a +N button.
-- `scroll-area` (`ScrollArea`): Scrollable container with custom-styled scrollbars.
+- `grid` (`Grid`): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
 - `separator` (`Separator`): Horizontal or vertical dividing line.
-- `direction-provider` (`DirectionProvider`): Sets left-to-right (LTR) or right-to-left (RTL) reading direction.
+- `aspect-ratio` (`AspectRatio`): Container with a fixed width-to-height ratio for images, video, or maps.
+- `scroll-area` (`ScrollArea`): Scrollable container with custom-styled scrollbars.
 - `resizable` (`Resizable`): Split-pane layout with draggable resize handles.
+- `overflow-list` (`OverflowList`): Single row that folds the items that do not fit into a +N button.
+- `direction-provider` (`DirectionProvider`): Sets left-to-right (LTR) or right-to-left (RTL) reading direction.
 
 ### UI — Buttons & Actions
 - `button` (`Button`): Pill-shaped button in 7 variants with ButtonGroup composition.
+- `copy-button` (`CopyButton`): Button that copies text and shows whether the copy worked.
 - `theme-toggle` (`ThemeToggle`): Control for switching between light, dark, and system themes.
 - `toggle` (`Toggle`): Two-state pressable button for actions like bold, favorite, or pin.
 - `toggle-group` (`ToggleGroup`): Group of toggle buttons supporting single or multiple selection.
-- `copy-button` (`CopyButton`): Button that copies text and shows whether the copy worked.
+- `toolbar` (`Toolbar`): Horizontal bar of buttons, groups, and separators.
+- `action-bar` (`ActionBar`): Floating or inline bulk-action bar shown on multi-selection.
 - `hold-button` (`HoldButton`): Press-and-hold confirmation button to guard destructive actions.
 - `swipe-to-confirm` (`SwipeToConfirm`): Track whose thumb must be dragged to the end to run an action.
-- `action-bar` (`ActionBar`): Floating or inline bulk-action bar shown on multi-selection.
-- `toolbar` (`Toolbar`): Horizontal bar of buttons, groups, and separators.
 
 ### UI — Labels & Icons
-- `status-pill` (`StatusPill`): Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
+- `avatar` (`Avatar`): User avatar and avatar group with text fallback on image load failure.
 - `hue-tag` (`HueTag`): Compact tag in 9 pastel hues.
+- `status-pill` (`StatusPill`): Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
 - `status-dot` (`StatusDot`): Indicator dot for online or alert states, with optional pulse animation.
 - `count-badge` (`CountBadge`): Compact badge for displaying numeric counts.
+- `kbd` (`Kbd`): A label for keys and key combinations. Bind shortcuts in your app.
 - `item-icon` (`ItemIcon`): Tinted icon badge for list rows and inline headings.
 - `feature-icon` (`FeatureIcon`): Glaze icon container for primary card visuals and feature entries.
-- `kbd` (`Kbd`): A label for keys and key combinations. Bind shortcuts in your app.
-- `avatar` (`Avatar`): User avatar and avatar group with text fallback on image load failure.
 
 ### UI — Inputs & Forms
-- `textarea` (`Textarea`): Multi-line text input field.
 - `input` (`Input`): Single-line text input with optional leading and trailing addons.
-- `number-field` (`NumberField`): Numeric input with increment/decrement controls, bounds, and unit labels.
-- `otp-field` (`OTPField`): Segmented verification code input with paste support.
-- `password-field` (`PasswordField`): Password input with a show / hide button.
-- `slider` (`Slider`): Single-value or range slider control.
+- `textarea` (`Textarea`): Multi-line text input field.
 - `field` (`Field`): Composes a label, control, description, and validation message.
 - `fieldset` (`FieldSet`): Grouped form fields with a shared legend.
 - `form` (`Form`): Form wrapper built on TanStack Form with validation and error feedback.
-- `questionnaire` (`Questionnaire`): Form that asks one question at a time, with single choice, multiple choice, and free text answers.
-- `file-upload` (`FileUpload`): File uploader with drag-and-drop, type/size validation, and progress list.
-- `inline-edit` (`InlineEdit`): Click or press Enter to edit text in place without layout shift.
-- `scrub-slider` (`ScrubSlider`): Row that is a slider end to end, with a number you can also type.
+- `number-field` (`NumberField`): Numeric input with increment/decrement controls, bounds, and unit labels.
+- `password-field` (`PasswordField`): Password input with a show / hide button.
+- `otp-field` (`OTPField`): Segmented verification code input with paste support.
 - `phone-field` (`PhoneField`): Phone number with a searchable country picker, grouped as you type.
 - `credit-card-field` (`CreditCardField`): Card number, expiry, and security code, with the network detected.
 - `iban-field` (`IbanField`): International bank account number in groups of four, checked for typos.
+- `slider` (`Slider`): Single-value or range slider control.
+- `scrub-slider` (`ScrubSlider`): Row that is a slider end to end, with a number you can also type.
+- `file-upload` (`FileUpload`): File uploader with drag-and-drop, type/size validation, and progress list.
+- `inline-edit` (`InlineEdit`): Click or press Enter to edit text in place without layout shift.
+- `questionnaire` (`Questionnaire`): Form that asks one question at a time, with single choice, multiple choice, and free text answers.
 
 ### UI — Selection
-- `segmented-control` (`SegmentedControl`): Pill-shaped switcher for selecting one option from a small set.
 - `checkbox` (`Checkbox`): Checkbox control with indeterminate state support.
 - `checkbox-group` (`CheckboxGroup`): Group of checkboxes with select-all support.
 - `radio` (`Radio`): Radio option used inside a RadioGroup.
 - `radio-group` (`RadioGroup`): Group of mutually exclusive radio options.
 - `switch` (`Switch`): Toggle switch with customizable accent hues.
+- `segmented-control` (`SegmentedControl`): Pill-shaped switcher for selecting one option from a small set.
+- `select` (`Select`): Dropdown select control with option groups and search.
+- `combobox` (`Combobox`): Searchable dropdown select supporting single and multiple values.
+- `autocomplete` (`Autocomplete`): Text input that shows matching suggestions as you type.
+- `listbox` (`Listbox`): Always-visible option list for single or multiple selection.
 - `rating` (`Rating`): Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.
 - `color-swatch` (`ColorSwatch`): Compact circular color picker preconfigured with 9 pastel hues.
 - `color-picker` (`ColorPicker`): Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.
-- `select` (`Select`): Dropdown select control with option groups and search.
-- `listbox` (`Listbox`): Always-visible option list for single or multiple selection.
-- `combobox` (`Combobox`): Searchable dropdown select supporting single and multiple values.
-- `autocomplete` (`Autocomplete`): Text input that shows matching suggestions as you type.
 - `emoji-picker` (`EmojiPicker`): Emoji panel with search, categories, and skin tones.
 
 ### UI — Date & Time
-- `time-field` (`TimeField`): Time of day typed one part at a time: hour, minute, and optional seconds.
 - `calendar` (`Calendar`): Date calendar supporting single, multiple, and range selection.
 - `date-picker` (`DatePicker`): Picks a day or a range of days, in a popup or on the page.
 - `week-picker` (`WeekPicker`): Picks a whole week or several in a row.
 - `month-picker` (`MonthPicker`): Picks a month or a range of months.
 - `quarter-picker` (`QuarterPicker`): Picks a quarter or a range of quarters.
 - `year-picker` (`YearPicker`): Picks a year or a range of years.
+- `time-field` (`TimeField`): Time of day typed one part at a time: hour, minute, and optional seconds.
 
 ### UI — Navigation & Menus
-- `trigger-menu` (`TriggerMenu`): Suggestions at the caret, opened by typing a character such as @ or /.
-- `command` (`Command`): A palette for finding pages and running commands.
-- `menu` (`Menu`): Dropdown menu triggered by a button, with optional search.
-- `context-menu` (`ContextMenu`): Menu opened by right-clicking a target area.
-- `menubar` (`Menubar`): Desktop-style top menu bar.
-- `navigation-menu` (`NavigationMenu`): Site navigation bar with expandable dropdown panels.
 - `tabs` (`Tabs`): Tabbed interface for switching between content views.
-- `sidebar` (`Sidebar`): Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.
 - `breadcrumb` (`Breadcrumb`): Navigation trail showing the current page hierarchy.
 - `pagination` (`Pagination`): Standalone pill pagination with first, last, and ellipsis truncation.
 - `stepper` (`Stepper`): Horizontal or vertical step flow with summaries for completed steps.
+- `navigation-menu` (`NavigationMenu`): Site navigation bar with expandable dropdown panels.
+- `sidebar` (`Sidebar`): Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.
+- `menu` (`Menu`): Dropdown menu triggered by a button, with optional search.
+- `context-menu` (`ContextMenu`): Menu opened by right-clicking a target area.
+- `menubar` (`Menubar`): Desktop-style top menu bar.
+- `command` (`Command`): A palette for finding pages and running commands.
+- `trigger-menu` (`TriggerMenu`): Suggestions at the caret, opened by typing a character such as @ or /.
 
 ### UI — Overlays
+- `tooltip` (`Tooltip`): Brief label displayed on hover or focus.
+- `popover` (`Popover`): Floating panel triggered on click for forms and quick actions.
+- `preview-card` (`PreviewCard`): Hover-triggered preview card for links.
 - `dialog` (`Dialog`): Centered modal dialog.
 - `alert-dialog` (`AlertDialog`): Confirmation dialog for irreversible actions; backdrop clicks do not dismiss it.
 - `drawer` (`Drawer`): Slide-out panel anchored to a viewport edge.
-- `popover` (`Popover`): Floating panel triggered on click for forms and quick actions.
-- `preview-card` (`PreviewCard`): Hover-triggered preview card for links.
 - `lightbox` (`Lightbox`): Full-screen image viewer opened from thumbnails, with zoom and gallery navigation.
-- `tooltip` (`Tooltip`): Brief label displayed on hover or focus.
 - `floating-panel` (`FloatingPanel`): Window that can be dragged, resized, and folded while the page stays usable.
 
 ### UI — Feedback
-- `skeleton` (`Skeleton`): Loading placeholder block that adapts to the surrounding card tone.
-- `empty-state` (`EmptyState`): Placeholder view with prompt and actions for empty lists, tables, or chats.
+- `alert` (`Alert`): Inline status banner supporting 5 semantic states and action buttons.
 - `toast` (`Toast`): Corner notification overlay with automatic stacking.
 - `progress` (`Progress`): Linear, circular, and segmented progress indicators.
 - `meter` (`Meter`): Usage and quota gauge that shifts color automatically at thresholds.
-- `alert` (`Alert`): Inline status banner supporting 5 semantic states and action buttons.
+- `skeleton` (`Skeleton`): Loading placeholder block that adapts to the surrounding card tone.
+- `empty-state` (`EmptyState`): Placeholder view with prompt and actions for empty lists, tables, or chats.
 - `confetti` (`Confetti`): Throws confetti when something is worth celebrating.
 
 ### UI — Data Display
-- `rolling-number` (`RollingNumber`): Tabular numeric display that smoothly animates value transitions.
+- `table` (`Table`): Base table with three row densities and optional sticky header.
+- `data-table` (`DataTable`): Data table built on TanStack Table with sorting, search, filters, selection, and pagination.
 - `key-value-list` (`KeyValueList`): Key-value property list with copy and masked secrets that can load on demand.
+- `tree-view` (`TreeView`): Hierarchical tree with expand/collapse, indent guides, and checkboxes.
+- `sortable-list` (`SortableList`): List people reorder by dragging or from the keyboard.
+- `timeline` (`Timeline`): Vertical chronological event list.
+- `accordion` (`Accordion`): Stack of collapsible content panels.
+- `collapsible` (`Collapsible`): Single expandable and collapsible content section.
+- `carousel` (`Carousel`): Horizontal or vertical set of slides to swipe through, built on Embla.
+- `rolling-number` (`RollingNumber`): Tabular numeric display that smoothly animates value transitions.
 - `json-viewer` (`JsonViewer`): Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
 - `qr-code` (`QrCode`): Vector QR code with a choice of shape, color, and logo.
 - `barcode` (`Barcode`): One-dimensional barcode in Code 128, EAN-13, and other formats.
 - `matrix-code` (`MatrixCode`): Data Matrix, Aztec, and PDF417 codes.
-- `accordion` (`Accordion`): Stack of collapsible content panels.
-- `collapsible` (`Collapsible`): Single expandable and collapsible content section.
-- `table` (`Table`): Base table with three row densities and optional sticky header.
-- `data-table` (`DataTable`): Data table built on TanStack Table with sorting, search, filters, selection, and pagination.
-- `carousel` (`Carousel`): Horizontal or vertical set of slides to swipe through, built on Embla.
-- `timeline` (`Timeline`): Vertical chronological event list.
-- `tree-view` (`TreeView`): Hierarchical tree with expand/collapse, indent guides, and checkboxes.
-- `sortable-list` (`SortableList`): List people reorder by dragging or from the keyboard.
 
 ### UI — Charts & DataViz
 - `chart` (`Chart`): Chart container, tooltip, and legend that inherit colors from the enclosing card.
-- `area-chart` (`AreaChart`): Area chart supporting multiple and stacked series.
 - `line-chart` (`LineChart`): Line chart supporting multiple series and reference lines.
+- `area-chart` (`AreaChart`): Area chart supporting multiple and stacked series.
 - `bar-chart` (`BarChart`): Vertical and horizontal bar chart supporting grouped and stacked layouts.
-- `pie-chart` (`PieChart`): Pie and donut chart.
-- `radar-chart` (`RadarChart`): Radar chart for comparing multi-dimensional series.
-- `radial-chart` (`RadialChart`): Multi-ring radial progress chart and semi-circular gauge.
-- `scatter-chart` (`ScatterChart`): Scatter plot and bubble chart.
 - `composed-chart` (`ComposedChart`): Mixed bar, line, and area chart with dual Y-axis support.
+- `pie-chart` (`PieChart`): Pie and donut chart.
+- `radial-chart` (`RadialChart`): Multi-ring radial progress chart and semi-circular gauge.
+- `radar-chart` (`RadarChart`): Radar chart for comparing multi-dimensional series.
+- `scatter-chart` (`ScatterChart`): Scatter plot and bubble chart.
 - `spark-chart` (`SparkChart`): Axis-free sparkline chart designed to sit inside cards.
-- `heatmap-chart` (`HeatmapChart`): 2D grid density and activity heatmap with cell tooltips.
+- `bullet-chart` (`BulletChart`): Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.
+- `waterfall-chart` (`WaterfallChart`): Waterfall bridge chart with cumulative totals colored by trend direction.
 - `funnel-chart` (`FunnelChart`): Stage conversion funnel with step-to-step conversion rates.
+- `heatmap-chart` (`HeatmapChart`): 2D grid density and activity heatmap with cell tooltips.
 - `treemap-chart` (`TreemapChart`): Proportional area treemap for cost, storage, and sector breakdown.
 - `sankey-chart` (`SankeyChart`): Sankey diagram visualizing node flows and proportional band widths.
-- `waterfall-chart` (`WaterfallChart`): Waterfall bridge chart with cumulative totals colored by trend direction.
-- `bullet-chart` (`BulletChart`): Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.
 - `globe` (`Globe`): Dotted globe to spin, with places and routes marked on it.
 
 ### UI — AI Elements
 - `ai-conversation` (`AiConversation`): Chat message list, bubbles, citations, and queued follow-up prompts.
 - `ai-prompt-input` (`AiPromptInput`): AI prompt composer with attachments, connector bar, send, and stop controls.
+- `ai-suggestions` (`AiSuggestions`): Quick prompt suggestion chips and pending task queue.
+- `ai-voice` (`AiVoice`): Five-state voice orb, live audio level bars, and speech captions.
 - `ai-reasoning` (`AiReasoning`): Collapsible AI reasoning panel with live timer and skip-to-answer action.
 - `ai-chain-of-thought` (`AiChainOfThought`): Timeline view for multi-step AI retrieval and analysis.
-- `ai-tool-call` (`AiToolCall`): Displays a tool invocation’s status, structured arguments, and output.
 - `ai-plan` (`AiPlan`): Task breakdown and execution progress generated by an AI agent.
+- `ai-tool-call` (`AiToolCall`): Displays a tool invocation’s status, structured arguments, and output.
 - `ai-confirmation` (`AiConfirmation`): Human-in-the-loop approval prompt before an agent runs sensitive actions.
+- `ai-clarifying-question` (`AiClarifyingQuestion`): Follow-up prompt with quick options and custom input that collapses to a summary after answering.
 - `ai-sources` (`AiSources`): Reference source list and inline citation badges for AI answers.
 - `ai-code-block` (`AiCodeBlock`): Code block with diff highlighting and terminal output for AI responses.
-- `ai-suggestions` (`AiSuggestions`): Quick prompt suggestion chips and pending task queue.
-- `ai-context-meter` (`AiContextMeter`): Context window token meter and model selector.
 - `ai-artifact` (`AiArtifact`): Preview pane and checkpoints for AI-generated artifacts.
-- `ai-trace-waterfall` (`AiTraceWaterfall`): Waterfall timeline showing multi-agent and tool span durations and costs.
-- `ai-clarifying-question` (`AiClarifyingQuestion`): Follow-up prompt with quick options and custom input that collapses to a summary after answering.
 - `ai-diff-review` (`AiDiffReview`): Review and accept or reject AI-generated code patches hunk by hunk.
-- `ai-voice` (`AiVoice`): Five-state voice orb, live audio level bars, and speech captions.
+- `ai-context-meter` (`AiContextMeter`): Context window token meter and model selector.
+- `ai-trace-waterfall` (`AiTraceWaterfall`): Waterfall timeline showing multi-agent and tool span durations and costs.
 - `ai-guardrail` (`AiGuardrail`): Policy block alert, prompt injection warning, and monospace PII redaction.
 
 ### UI — Topology & Architecture

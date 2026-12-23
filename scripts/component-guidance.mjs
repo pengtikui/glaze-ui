@@ -52,6 +52,22 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'skeleton', when: '只需要加载占位，高度由内容决定' },
     ],
   },
+  resizable: {
+    whenToUse: [
+      '工作台、IDE、邮件双栏或日志查看器，需要用户拖动分隔手柄调节面板比例',
+    ],
+    alternatives: [
+      { slug: 'grid', when: '响应式 Bento 卡片网格，无需手动拖拽改宽' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '← / →', desc: '聚焦分隔手柄后调整左右面板的宽度' },
+        { key: '↑ / ↓', desc: '聚焦分隔手柄后调整上下两块面板的高度' },
+        { key: 'Home / End', desc: '将分隔手柄移到允许范围的两端' },
+        { key: 'Enter', desc: '手柄前的面板可折叠时，折叠或恢复该面板' },
+      ],
+    },
+  },
   'overflow-list': {
     whenToUse: [
       '标签、筛选条件、协作者等数量不定，要保持在一行内',
@@ -71,22 +87,6 @@ export const COMPONENT_GUIDANCE = {
       reducedMotion: CSS_REDUCED_MOTION,
     },
   },
-  resizable: {
-    whenToUse: [
-      '工作台、IDE、邮件双栏或日志查看器，需要用户拖动分隔手柄调节面板比例',
-    ],
-    alternatives: [
-      { slug: 'grid', when: '响应式 Bento 卡片网格，无需手动拖拽改宽' },
-    ],
-    accessibility: {
-      keys: [
-        { key: '← / →', desc: '聚焦分隔手柄后调整左右面板的宽度' },
-        { key: '↑ / ↓', desc: '聚焦分隔手柄后调整上下两块面板的高度' },
-        { key: 'Home / End', desc: '将分隔手柄移到允许范围的两端' },
-        { key: 'Enter', desc: '手柄前的面板可折叠时，折叠或恢复该面板' },
-      ],
-    },
-  },
   // ── Buttons & Actions ──────────────────────────────────────────────────────
   button: {
     whenToUse: [
@@ -100,21 +100,6 @@ export const COMPONENT_GUIDANCE = {
     ],
     accessibility: {
       keys: [{ key: 'Enter / Space', desc: '触发按钮点击' }],
-      reducedMotion: CSS_REDUCED_MOTION,
-    },
-  },
-  'hold-button': {
-    whenToUse: [
-      '高风险或不可逆操作（清空环境、回滚生产、撤销密钥），用按住进度防误触',
-      '无需额外弹窗打断时替代二次确认',
-    ],
-    alternatives: [
-      { slug: 'alert-dialog', when: '需要详细说明后果或让用户输入确认词' },
-      { slug: 'swipe-to-confirm', when: '手机上的付款、转账等操作' },
-      { slug: 'button', when: '普通可撤销操作' },
-    ],
-    accessibility: {
-      keys: [{ key: 'Space / Enter', desc: '按住直至确认，提前松开取消' }],
       reducedMotion: CSS_REDUCED_MOTION,
     },
   },
@@ -157,6 +142,34 @@ export const COMPONENT_GUIDANCE = {
       ],
     },
   },
+  'action-bar': {
+    whenToUse: [
+      '表格、文件列表或卡片墙多选后的底部悬浮批量操作栏（支持页面底部和容器内底部两种定位）',
+    ],
+    alternatives: [
+      { slug: 'toolbar', when: '固定在区域顶部常驻的工具栏' },
+      { slug: 'context-menu', when: '针对单条记录的右键快捷操作' },
+    ],
+    accessibility: {
+      keys: [{ key: 'Esc', desc: '由业务绑定清空已选并收起操作栏' }],
+      reducedMotion: 'useReducedMotion 开启时直接显隐，关闭位移动效',
+    },
+  },
+  'hold-button': {
+    whenToUse: [
+      '高风险或不可逆操作（清空环境、回滚生产、撤销密钥），用按住进度防误触',
+      '无需额外弹窗打断时替代二次确认',
+    ],
+    alternatives: [
+      { slug: 'alert-dialog', when: '需要详细说明后果或让用户输入确认词' },
+      { slug: 'swipe-to-confirm', when: '手机上的付款、转账等操作' },
+      { slug: 'button', when: '普通可撤销操作' },
+    ],
+    accessibility: {
+      keys: [{ key: 'Space / Enter', desc: '按住直至确认，提前松开取消' }],
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
   'swipe-to-confirm': {
     whenToUse: [
       '手机上的付款、转账、下单等要避免误触的操作',
@@ -174,31 +187,7 @@ export const COMPONENT_GUIDANCE = {
       reducedMotion: '滑块直接到位，不播放滑动过程',
     },
   },
-  'action-bar': {
-    whenToUse: [
-      '表格、文件列表或卡片墙多选后的底部悬浮批量操作栏（支持页面底部和容器内底部两种定位）',
-    ],
-    alternatives: [
-      { slug: 'toolbar', when: '固定在区域顶部常驻的工具栏' },
-      { slug: 'context-menu', when: '针对单条记录的右键快捷操作' },
-    ],
-    accessibility: {
-      keys: [{ key: 'Esc', desc: '由业务绑定清空已选并收起操作栏' }],
-      reducedMotion: 'useReducedMotion 开启时直接显隐，关闭位移动效',
-    },
-  },
   // ── Labels & Icons ─────────────────────────────────────────────────────────
-  'status-pill': {
-    whenToUse: [
-      '表达 5 种固定业务状态：正常、注意、异常、信息、停用',
-      '列表行、表格状态列或卡片标题旁的语义状态标记',
-    ],
-    alternatives: [
-      { slug: 'hue-tag', when: '分类、标签或品牌主题，不带告警/成功语义' },
-      { slug: 'status-dot', when: '空间紧凑，仅用圆点表示在线或告警状态' },
-      { slug: 'count-badge', when: '只需展示数字角标或未读数' },
-    ],
-  },
   'hue-tag': {
     whenToUse: [
       '按 9 种柔彩色区分分类、部门、环境或内容标签',
@@ -209,6 +198,17 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'toggle', when: '标签需要点击切换筛选选中态' },
       { slug: 'combobox', when: '需要输入并增删多个标签（ComboboxTagInput）' },
       { slug: 'overflow-list', when: '标签太多，一行放不下' },
+    ],
+  },
+  'status-pill': {
+    whenToUse: [
+      '表达 5 种固定业务状态：正常、注意、异常、信息、停用',
+      '列表行、表格状态列或卡片标题旁的语义状态标记',
+    ],
+    alternatives: [
+      { slug: 'hue-tag', when: '分类、标签或品牌主题，不带告警/成功语义' },
+      { slug: 'status-dot', when: '空间紧凑，仅用圆点表示在线或告警状态' },
+      { slug: 'count-badge', when: '只需展示数字角标或未读数' },
     ],
   },
   'status-dot': {
@@ -279,6 +279,15 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'trigger-menu', when: '输入 @、# 或 / 时要弹出建议' },
     ],
   },
+  form: {
+    whenToUse: [
+      '配合 Field / FieldSet 统一处理表单提交、字段级错误汇总与校验状态',
+    ],
+    alternatives: [
+      { slug: 'field', when: '只需单个带标签与错误提示的控件包装' },
+      { slug: 'questionnaire', when: '一次只显示一题，答完再到下一题' },
+    ],
+  },
   'number-field': {
     whenToUse: [
       '数量、配额、阈值或金额等有步长与边界约束的数值输入',
@@ -299,22 +308,6 @@ export const COMPONENT_GUIDANCE = {
       ],
     },
   },
-  'otp-field': {
-    whenToUse: [
-      '短信验证码、TOTP 动态口令、邀请码等固定位数的分格输入',
-    ],
-    alternatives: [
-      { slug: 'password-field', when: '登录密码等长度不固定的保密内容' },
-      { slug: 'input', when: '长度不固定的普通文本' },
-    ],
-    accessibility: {
-      keys: [
-        { key: '← / →', desc: '在输入格间移动光标' },
-        { key: 'Backspace', desc: '删除当前位并退一格，当前格为空时删除前一位。后续数字前移' },
-        { key: '⌘V / Ctrl+V', desc: '粘贴整段验证码，自动分填到各格' },
-      ],
-    },
-  },
   'password-field': {
     whenToUse: [
       '登录、注册、修改密码，或填写 API 令牌等需要遮住内容的字段',
@@ -332,98 +325,20 @@ export const COMPONENT_GUIDANCE = {
       ],
     },
   },
-  'inline-edit': {
+  'otp-field': {
     whenToUse: [
-      '标题、标签、备注等以阅读为主、偶尔就地修改的字段',
+      '短信验证码、TOTP 动态口令、邀请码等固定位数的分格输入',
     ],
     alternatives: [
-      { slug: 'input', when: '始终处于表单填写态，直接展示输入框' },
+      { slug: 'password-field', when: '登录密码等长度不固定的保密内容' },
+      { slug: 'input', when: '长度不固定的普通文本' },
     ],
     accessibility: {
       keys: [
-        { key: 'Enter', desc: '进入编辑或提交当前修改' },
-        { key: 'Esc', desc: '放弃修改并恢复原值' },
+        { key: '← / →', desc: '在输入格间移动光标' },
+        { key: 'Backspace', desc: '删除当前位并退一格，当前格为空时删除前一位。后续数字前移' },
+        { key: '⌘V / Ctrl+V', desc: '粘贴整段验证码，自动分填到各格' },
       ],
-    },
-  },
-  slider: {
-    whenToUse: [
-      '在连续范围或刻度点（SliderMarks）内直观调节音量、预算、温度、阈值',
-      '支持单点或双滑块区间选择',
-    ],
-    alternatives: [
-      { slug: 'number-field', when: '需要精确输入具体数值或大范围数值' },
-      { slug: 'scrub-slider', when: '参数面板里成排的数值，标签和数值都放在滑块里' },
-      { slug: 'rating', when: '离散的 1–5 星评分' },
-    ],
-    accessibility: {
-      keys: [
-        { key: '← / → / ↑ / ↓', desc: '按步长调节滑块值' },
-        { key: 'PageUp / PageDown', desc: '按大步长调节' },
-        { key: 'Home / End', desc: '跳到当前滑块可达的最小值或最大值' },
-      ],
-    },
-  },
-  'file-upload': {
-    whenToUse: [
-      '表单或导入流程中的文件拖拽上传、类型大小校验与队列展示',
-    ],
-    alternatives: [
-      { slug: 'ai-prompt-input', when: 'AI 对话里随消息附带上下文附件' },
-    ],
-    accessibility: {
-      keys: [{ key: 'Enter / Space', desc: '打开系统文件选择器' }],
-    },
-  },
-  form: {
-    whenToUse: [
-      '配合 Field / FieldSet 统一处理表单提交、字段级错误汇总与校验状态',
-    ],
-    alternatives: [
-      { slug: 'field', when: '只需单个带标签与错误提示的控件包装' },
-      { slug: 'questionnaire', when: '一次只显示一题，答完再到下一题' },
-    ],
-  },
-  questionnaire: {
-    whenToUse: [
-      '注册引导、需求收集、满意度调查等一次问一题的流程',
-      '单选、多选和自由填写混排，选答题可以跳过，最后一起提交',
-    ],
-    alternatives: [
-      { slug: 'form', when: '所有字段要同时看到，或需要逐个字段异步校验' },
-      { slug: 'radio-group', when: '只有一道单选题' },
-      { slug: 'stepper', when: '只展示流程走到哪一步，不收集答案' },
-      { slug: 'ai-clarifying-question', when: '在 AI 对话里追问一个问题，答完收起成一行' },
-    ],
-    accessibility: {
-      keys: [
-        { key: '↑ / ↓', desc: '移到上一个或下一个答案，单选题同时选中' },
-        { key: 'Space', desc: '选中单选项，或切换复选项' },
-        { key: 'Enter', desc: '焦点在已选的答案或已填的输入框上时进入下一题，最后一题则提交' },
-        { key: '⌘Enter / Ctrl+Enter', desc: '在任意位置进入下一题，最后一题则提交' },
-        { key: '← / →', desc: '焦点不在单选项或输入框里时，回到上一题，或在作答后进入下一题' },
-        { key: 'A–Z / 1–9', desc: '设置 shortcuts 后选择对应的答案，输入框中不触发' },
-      ],
-      reducedMotion: '开启减动效时进度条直接到位',
-    },
-  },
-  'scrub-slider': {
-    whenToUse: [
-      '参数面板里成排的数值，名称、数值和滑块要挤在一行',
-      '需要边拖边看结果，偶尔也要输入精确数字',
-    ],
-    alternatives: [
-      { slug: 'slider', when: '需要刻度文字、区间两端，或标签单独占一行' },
-      { slug: 'number-field', when: '以输入精确数字为主' },
-    ],
-    accessibility: {
-      keys: [
-        { key: '← / →', desc: '减少或增加一步' },
-        { key: 'Shift + ← / →', desc: '每次十步' },
-        { key: 'Home / End', desc: '到最小值或最大值' },
-        { key: 'Enter', desc: '用 ScrubSliderInput 时开始输入；再按一次保存，Esc 取消' },
-      ],
-      reducedMotion: '拖过两端时不再拉伸',
     },
   },
   'phone-field': {
@@ -469,39 +384,92 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'input', when: '不使用 IBAN 的账号' },
     ],
   },
-  // ── Selection ──────────────────────────────────────────────────────────────
-  'segmented-control': {
+  slider: {
     whenToUse: [
-      '2–5 个互斥视图、周期或筛选条件的即时切换（如 日 / 周 / 月）',
-      '作为工具栏或卡片头部的紧凑状态切换器',
+      '在连续范围或刻度点（SliderMarks）内直观调节音量、预算、温度、阈值',
+      '支持单点或双滑块区间选择',
     ],
     alternatives: [
-      { slug: 'tabs', when: '每个选项对应一块独立的内容面板（TabPanel）' },
-      { slug: 'radio-group', when: '表单内提交单选值，且选项带多行说明' },
-      { slug: 'select', when: '选项超过 5 个或文字较长，放不下横排胶囊' },
+      { slug: 'number-field', when: '需要精确输入具体数值或大范围数值' },
+      { slug: 'scrub-slider', when: '参数面板里成排的数值，标签和数值都放在滑块里' },
+      { slug: 'rating', when: '离散的 1–5 星评分' },
     ],
     accessibility: {
       keys: [
-        { key: '← / →', desc: '将焦点移到相邻分段，保留当前选择' },
-        { key: 'Home / End', desc: '将焦点移到第一个或最后一个分段' },
-        { key: 'Enter / Space', desc: '选中聚焦的分段' },
+        { key: '← / → / ↑ / ↓', desc: '按步长调节滑块值' },
+        { key: 'PageUp / PageDown', desc: '按大步长调节' },
+        { key: 'Home / End', desc: '跳到当前滑块可达的最小值或最大值' },
       ],
-      reducedMotion: CSS_REDUCED_MOTION,
     },
   },
-  switch: {
+  'scrub-slider': {
     whenToUse: [
-      '即时生效的二态设置（通知开关、暗色模式、功能启用）',
+      '参数面板里成排的数值，名称、数值和滑块要挤在一行',
+      '需要边拖边看结果，偶尔也要输入精确数字',
     ],
     alternatives: [
-      { slug: 'checkbox', when: '需点击「保存/提交」才生效，或用于列表多选' },
-      { slug: 'toggle', when: '工具栏里的图标/文字状态按钮（加粗、置顶）' },
+      { slug: 'slider', when: '需要刻度文字、区间两端，或标签单独占一行' },
+      { slug: 'number-field', when: '以输入精确数字为主' },
     ],
     accessibility: {
-      keys: [{ key: 'Space / Enter', desc: '切换开关状态' }],
-      reducedMotion: CSS_REDUCED_MOTION,
+      keys: [
+        { key: '← / →', desc: '减少或增加一步' },
+        { key: 'Shift + ← / →', desc: '每次十步' },
+        { key: 'Home / End', desc: '到最小值或最大值' },
+        { key: 'Enter', desc: '用 ScrubSliderInput 时开始输入；再按一次保存，Esc 取消' },
+      ],
+      reducedMotion: '拖过两端时不再拉伸',
     },
   },
+  'file-upload': {
+    whenToUse: [
+      '表单或导入流程中的文件拖拽上传、类型大小校验与队列展示',
+    ],
+    alternatives: [
+      { slug: 'ai-prompt-input', when: 'AI 对话里随消息附带上下文附件' },
+    ],
+    accessibility: {
+      keys: [{ key: 'Enter / Space', desc: '打开系统文件选择器' }],
+    },
+  },
+  'inline-edit': {
+    whenToUse: [
+      '标题、标签、备注等以阅读为主、偶尔就地修改的字段',
+    ],
+    alternatives: [
+      { slug: 'input', when: '始终处于表单填写态，直接展示输入框' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Enter', desc: '进入编辑或提交当前修改' },
+        { key: 'Esc', desc: '放弃修改并恢复原值' },
+      ],
+    },
+  },
+  questionnaire: {
+    whenToUse: [
+      '注册引导、需求收集、满意度调查等一次问一题的流程',
+      '单选、多选和自由填写混排，选答题可以跳过，最后一起提交',
+    ],
+    alternatives: [
+      { slug: 'form', when: '所有字段要同时看到，或需要逐个字段异步校验' },
+      { slug: 'radio-group', when: '只有一道单选题' },
+      { slug: 'stepper', when: '只展示流程走到哪一步，不收集答案' },
+      { slug: 'ai-clarifying-question', when: '在 AI 对话里追问一个问题，答完收起成一行' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '↑ / ↓', desc: '移到上一个或下一个答案，单选题同时选中' },
+        { key: 'Space', desc: '选中单选项，或切换复选项' },
+        { key: 'Enter', desc: '焦点在已选的答案或已填的输入框上时进入下一题，最后一题则提交' },
+        { key: '⌘Enter / Ctrl+Enter', desc: '在任意位置进入下一题，最后一题则提交' },
+        { key: '← / →', desc: '焦点不在单选项或输入框里时，回到上一题，或在作答后进入下一题' },
+        { key: 'A–Z / 1–9', desc: '设置 shortcuts 后选择对应的答案，输入框中不触发' },
+      ],
+      reducedMotion: '开启减动效时进度条直接到位',
+    },
+  },
+  // ── Selection ──────────────────────────────────────────────────────────────
   checkbox: {
     whenToUse: [
       '表单里的单条勾选（同意条款）或表格/列表的多选行',
@@ -542,6 +510,122 @@ export const COMPONENT_GUIDANCE = {
       ],
     },
   },
+  switch: {
+    whenToUse: [
+      '即时生效的二态设置（通知开关、暗色模式、功能启用）',
+    ],
+    alternatives: [
+      { slug: 'checkbox', when: '需点击「保存/提交」才生效，或用于列表多选' },
+      { slug: 'toggle', when: '工具栏里的图标/文字状态按钮（加粗、置顶）' },
+    ],
+    accessibility: {
+      keys: [{ key: 'Space / Enter', desc: '切换开关状态' }],
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  'segmented-control': {
+    whenToUse: [
+      '2–5 个互斥视图、周期或筛选条件的即时切换（如 日 / 周 / 月）',
+      '作为工具栏或卡片头部的紧凑状态切换器',
+    ],
+    alternatives: [
+      { slug: 'tabs', when: '每个选项对应一块独立的内容面板（TabPanel）' },
+      { slug: 'radio-group', when: '表单内提交单选值，且选项带多行说明' },
+      { slug: 'select', when: '选项超过 5 个或文字较长，放不下横排胶囊' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '← / →', desc: '将焦点移到相邻分段，保留当前选择' },
+        { key: 'Home / End', desc: '将焦点移到第一个或最后一个分段' },
+        { key: 'Enter / Space', desc: '选中聚焦的分段' },
+      ],
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  select: {
+    whenToUse: [
+      '从固定选项中单选或多选，选完收起，触发按钮上显示结果',
+      '表单提交字段（状态、国家、角色、排序方式）',
+      '选项较多时套一层 SelectFilterProvider，在下拉列表顶部加搜索框',
+    ],
+    alternatives: [
+      { slug: 'combobox', when: '希望直接在输入框里打字查找，或需要多选标签（ComboboxTagInput）' },
+      { slug: 'listbox', when: '选项要一直展开在页面里，且不随表单提交' },
+      { slug: 'autocomplete', when: '允许用户输入列表里不存在的自由值，仅提供联想' },
+      { slug: 'segmented-control', when: '只有 2–4 个短选项，直接平铺点击更高效' },
+      { slug: 'menu', when: '点击列表项执行的是动作/命令，而不是选中并保留一个表单值' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Space / Enter / ↓', desc: '展开选项列表' },
+        { key: '↑ / ↓', desc: '高亮上一项或下一项' },
+        { key: 'Enter', desc: '单选时选中高亮项并关闭列表。多选时切换该项的选中状态，列表保持打开' },
+        { key: 'Esc', desc: '关闭列表，保留已做的选择' },
+        { key: 'A–Z', desc: '在 SelectFilterProvider 内打开列表后筛选选项' },
+      ],
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  combobox: {
+    whenToUse: [
+      '主要靠打字查找，输入框本身就是入口，结果仍受限于候选项',
+      '需要芯片式多选标签输入（ComboboxTagInput）',
+    ],
+    alternatives: [
+      { slug: 'select', when: '先点开再选，搜索只是辅助（SelectFilterProvider）' },
+      { slug: 'autocomplete', when: '允许自由文本输入，候选仅作补全提示' },
+      { slug: 'command', when: '全局搜索、跳转页面或执行命令' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '↑ / ↓', desc: '在过滤结果中移动高亮项' },
+        { key: 'Enter', desc: '选中高亮项，多选时切换选中状态。ComboboxTagInput 将输入内容添加为标签' },
+        { key: 'Backspace', desc: '输入为空时删除最后一个标签。ComboboxTagInput 第一次按下标记标签，第二次删除' },
+        { key: 'Esc', desc: '关闭下拉列表' },
+      ],
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  autocomplete: {
+    whenToUse: [
+      '搜索框、邮箱地址或自定义标签，允许用户保留自己输入的任意文本',
+      '下拉建议只是输入辅助，不强制限制在列表范围内',
+    ],
+    alternatives: [
+      { slug: 'combobox', when: '必须从给定集合里选值，不允许任意文本' },
+      { slug: 'select', when: '选项少且不需要键盘打字过滤' },
+      { slug: 'trigger-menu', when: '只针对文本里 @、/ 后面的那一段给建议' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '↑ / ↓', desc: '在建议项间移动高亮' },
+        { key: 'Enter', desc: '将高亮的建议填入输入框' },
+        { key: 'Esc', desc: '收起建议列表' },
+      ],
+    },
+  },
+  listbox: {
+    whenToUse: [
+      '选项始终展开在卡片、侧栏或设置页里，点一下就选中',
+      '需要连选、按住修饰键多选，或像文件列表那样用方向键切换',
+    ],
+    alternatives: [
+      { slug: 'select', when: '值要随表单提交，或需要收起列表节省空间' },
+      { slug: 'radio-group', when: '表单里 2–6 个互斥选项' },
+      { slug: 'checkbox-group', when: '表单里可同时勾选的选项' },
+      { slug: 'menu', when: '点击后执行操作，而不是选中一个值' },
+      { slug: 'sortable-list', when: '要调整各项的顺序' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '↑ / ↓', desc: '移动焦点。横排时用 ← / →' },
+        { key: 'Home / End', desc: '跳到第一项或最后一项' },
+        { key: 'Space / Enter', desc: '选中当前项，多选时切换选中状态' },
+        { key: 'Shift + ↑ / Shift + ↓', desc: '多选时扩大或缩小连选范围' },
+        { key: 'A–Z', desc: '跳到以输入文字开头的选项' },
+      ],
+    },
+  },
   rating: {
     whenToUse: [
       '评价、满意度或优先级打分（支持半星与只读展示）',
@@ -572,72 +656,6 @@ export const COMPONENT_GUIDANCE = {
         { key: '← / → / ↑ / ↓', desc: '选中上一个或下一个颜色' },
         { key: 'Space', desc: '选中聚焦的颜色' },
       ],
-    },
-  },
-  select: {
-    whenToUse: [
-      '从固定选项中单选或多选，选完收起，触发按钮上显示结果',
-      '表单提交字段（状态、国家、角色、排序方式）',
-      '选项较多时套一层 SelectFilterProvider，在下拉列表顶部加搜索框',
-    ],
-    alternatives: [
-      { slug: 'combobox', when: '希望直接在输入框里打字查找，或需要多选标签（ComboboxTagInput）' },
-      { slug: 'listbox', when: '选项要一直展开在页面里，且不随表单提交' },
-      { slug: 'autocomplete', when: '允许用户输入列表里不存在的自由值，仅提供联想' },
-      { slug: 'segmented-control', when: '只有 2–4 个短选项，直接平铺点击更高效' },
-      { slug: 'menu', when: '点击列表项执行的是动作/命令，而不是选中并保留一个表单值' },
-    ],
-    accessibility: {
-      keys: [
-        { key: 'Space / Enter / ↓', desc: '展开选项列表' },
-        { key: '↑ / ↓', desc: '高亮上一项或下一项' },
-        { key: 'Enter', desc: '单选时选中高亮项并关闭列表。多选时切换该项的选中状态，列表保持打开' },
-        { key: 'Esc', desc: '关闭列表，保留已做的选择' },
-        { key: 'A–Z', desc: '在 SelectFilterProvider 内打开列表后筛选选项' },
-      ],
-      reducedMotion: CSS_REDUCED_MOTION,
-    },
-  },
-  listbox: {
-    whenToUse: [
-      '选项始终展开在卡片、侧栏或设置页里，点一下就选中',
-      '需要连选、按住修饰键多选，或像文件列表那样用方向键切换',
-    ],
-    alternatives: [
-      { slug: 'select', when: '值要随表单提交，或需要收起列表节省空间' },
-      { slug: 'radio-group', when: '表单里 2–6 个互斥选项' },
-      { slug: 'checkbox-group', when: '表单里可同时勾选的选项' },
-      { slug: 'menu', when: '点击后执行操作，而不是选中一个值' },
-      { slug: 'sortable-list', when: '要调整各项的顺序' },
-    ],
-    accessibility: {
-      keys: [
-        { key: '↑ / ↓', desc: '移动焦点。横排时用 ← / →' },
-        { key: 'Home / End', desc: '跳到第一项或最后一项' },
-        { key: 'Space / Enter', desc: '选中当前项，多选时切换选中状态' },
-        { key: 'Shift + ↑ / Shift + ↓', desc: '多选时扩大或缩小连选范围' },
-        { key: 'A–Z', desc: '跳到以输入文字开头的选项' },
-      ],
-    },
-  },
-  combobox: {
-    whenToUse: [
-      '主要靠打字查找，输入框本身就是入口，结果仍受限于候选项',
-      '需要芯片式多选标签输入（ComboboxTagInput）',
-    ],
-    alternatives: [
-      { slug: 'select', when: '先点开再选，搜索只是辅助（SelectFilterProvider）' },
-      { slug: 'autocomplete', when: '允许自由文本输入，候选仅作补全提示' },
-      { slug: 'command', when: '全局搜索、跳转页面或执行命令' },
-    ],
-    accessibility: {
-      keys: [
-        { key: '↑ / ↓', desc: '在过滤结果中移动高亮项' },
-        { key: 'Enter', desc: '选中高亮项，多选时切换选中状态。ComboboxTagInput 将输入内容添加为标签' },
-        { key: 'Backspace', desc: '输入为空时删除最后一个标签。ComboboxTagInput 第一次按下标记标签，第二次删除' },
-        { key: 'Esc', desc: '关闭下拉列表' },
-      ],
-      reducedMotion: CSS_REDUCED_MOTION,
     },
   },
   'color-picker': {
@@ -675,44 +693,19 @@ export const COMPONENT_GUIDANCE = {
       ],
     },
   },
-  autocomplete: {
-    whenToUse: [
-      '搜索框、邮箱地址或自定义标签，允许用户保留自己输入的任意文本',
-      '下拉建议只是输入辅助，不强制限制在列表范围内',
-    ],
-    alternatives: [
-      { slug: 'combobox', when: '必须从给定集合里选值，不允许任意文本' },
-      { slug: 'select', when: '选项少且不需要键盘打字过滤' },
-      { slug: 'trigger-menu', when: '只针对文本里 @、/ 后面的那一段给建议' },
-    ],
-    accessibility: {
-      keys: [
-        { key: '↑ / ↓', desc: '在建议项间移动高亮' },
-        { key: 'Enter', desc: '将高亮的建议填入输入框' },
-        { key: 'Esc', desc: '收起建议列表' },
-      ],
-    },
-  },
   // ── Date & Time ────────────────────────────────────────────────────────────
-  'time-field': {
+  calendar: {
     whenToUse: [
-      '营业时间、提醒、排班等用键盘直接输入的具体时刻',
-      '值是 24 小时制的 HH:mm 字符串，没填完整时为 null',
+      '预约页、日程面板或侧栏里需要直接展示月历网格',
     ],
     alternatives: [
-      { slug: 'date-picker', when: '选择日期或日期区间' },
-      { slug: 'select', when: '只能从固定时段里选一个' },
-      { slug: 'number-field', when: '填写时长，而不是几点几分' },
+      { slug: 'date-picker', when: '作为表单字段，点击输入框再弹出日历' },
     ],
     accessibility: {
       keys: [
-        { key: '0–9', desc: '填写当前段，填满后跳到下一段' },
-        { key: '← / →', desc: '移到上一段或下一段' },
-        { key: '↑ / ↓', desc: '当前段加一或减一' },
-        { key: 'PageUp / PageDown', desc: '小时加减 2，分钟和秒加减 15' },
-        { key: 'Home / End', desc: '设为当前段的最小值或最大值' },
-        { key: 'A / P', desc: '焦点在上午、下午段时直接切换' },
-        { key: 'Backspace', desc: '清空当前段，已为空时退回上一段' },
+        { key: '← / →', desc: '按天移动日期焦点' },
+        { key: '↑ / ↓', desc: '按周移动日期焦点' },
+        { key: 'PageUp / PageDown', desc: '切换上一月或下一月' },
       ],
     },
   },
@@ -735,21 +728,6 @@ export const COMPONENT_GUIDANCE = {
         { key: '↑ / ↓ / ← / →', desc: '在日期间移动' },
         { key: 'Enter / Space', desc: '选中' },
         { key: 'Esc', desc: '关闭弹层' },
-      ],
-    },
-  },
-  calendar: {
-    whenToUse: [
-      '预约页、日程面板或侧栏里需要直接展示月历网格',
-    ],
-    alternatives: [
-      { slug: 'date-picker', when: '作为表单字段，点击输入框再弹出日历' },
-    ],
-    accessibility: {
-      keys: [
-        { key: '← / →', desc: '按天移动日期焦点' },
-        { key: '↑ / ↓', desc: '按周移动日期焦点' },
-        { key: 'PageUp / PageDown', desc: '切换上一月或下一月' },
       ],
     },
   },
@@ -826,24 +804,107 @@ export const COMPONENT_GUIDANCE = {
       ],
     },
   },
-  // ── Navigation & Menus ─────────────────────────────────────────────────────
-  'trigger-menu': {
+  'time-field': {
     whenToUse: [
-      '评论、聊天等多行文本里用 @ 提到人、用 # 引用条目、用 / 选择命令',
-      '一个输入框里有多种触发字符，各自对应不同的建议',
+      '营业时间、提醒、排班等用键盘直接输入的具体时刻',
+      '值是 24 小时制的 HH:mm 字符串，没填完整时为 null',
     ],
     alternatives: [
-      { slug: 'autocomplete', when: '建议针对整个输入框的内容，而不是其中一段' },
-      { slug: 'command', when: '全局搜索、跳转页面或执行命令' },
-      { slug: 'menu', when: '点按钮打开操作列表' },
+      { slug: 'date-picker', when: '选择日期或日期区间' },
+      { slug: 'select', when: '只能从固定时段里选一个' },
+      { slug: 'number-field', when: '填写时长，而不是几点几分' },
     ],
     accessibility: {
       keys: [
-        { key: '↑ / ↓', desc: '在建议间移动高亮，焦点留在输入框' },
-        { key: 'Enter / Tab', desc: '用高亮的建议替换触发字符和后面的文字' },
-        { key: 'Esc', desc: '关闭建议，保留已输入的文字' },
+        { key: '0–9', desc: '填写当前段，填满后跳到下一段' },
+        { key: '← / →', desc: '移到上一段或下一段' },
+        { key: '↑ / ↓', desc: '当前段加一或减一' },
+        { key: 'PageUp / PageDown', desc: '小时加减 2，分钟和秒加减 15' },
+        { key: 'Home / End', desc: '设为当前段的最小值或最大值' },
+        { key: 'A / P', desc: '焦点在上午、下午段时直接切换' },
+        { key: 'Backspace', desc: '清空当前段，已为空时退回上一段' },
+      ],
+    },
+  },
+  // ── Navigation & Menus ─────────────────────────────────────────────────────
+  tabs: {
+    whenToUse: [
+      '同一页面内切换多块互斥的内容面板（TabPanel）',
+    ],
+    alternatives: [
+      { slug: 'segmented-control', when: '只需切换筛选条件或图表周期，没有独立 TabPanel' },
+      { slug: 'accordion', when: '内容块需要垂直依次展开对比，不互斥隐藏' },
+      { slug: 'sidebar', when: '应用级多页面路由导航' },
+      { slug: 'carousel', when: '左右滑动浏览一组同类内容' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '← / →', desc: '水平标签页间移动焦点' },
+        { key: 'Home / End', desc: '跳到首尾标签页' },
+        { key: 'Enter / Space', desc: '激活标签页（手动激活模式下）' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  breadcrumb: {
+    whenToUse: [
+      '3 层及以上的深层目录、文件浏览器或设置子页，标明当前位置并支持快速回溯',
+    ],
+    alternatives: [
+      { slug: 'tabs', when: '同层级视图切换，而非父子层级路径' },
+      { slug: 'stepper', when: '有先后顺序的线性流程步骤' },
+      { slug: 'overflow-list', when: '路径太长，要把中间几层收起来' },
+    ],
+  },
+  pagination: {
+    whenToUse: [
+      '后端分页的列表、搜索结果或商品卡片墙，明确展示页码与跳转',
+    ],
+    alternatives: [
+      { slug: 'data-table', when: '内置排序、筛选、分页和批量操作的完整数据表格' },
+    ],
+  },
+  stepper: {
+    whenToUse: [
+      '多步骤向导、审批节点或导入流程，明确当前所处步骤与完成状态',
+    ],
+    alternatives: [
+      { slug: 'timeline', when: '展示已发生的日志事件流而非流程进度' },
+      { slug: 'tabs', when: '各个面板无先后依赖，可任意自由跳转' },
+      { slug: 'questionnaire', when: '每一步是一道题，要收集答案' },
+    ],
+  },
+  'navigation-menu': {
+    whenToUse: [
+      '站点顶部导航栏，悬停或点击展开多列分组链接与产品入口',
+    ],
+    alternatives: [
+      { slug: 'sidebar', when: '应用左侧持久展开的多级导航目录' },
+      { slug: 'tabs', when: '同一页面内的内容视图切换' },
+      { slug: 'menubar', when: '应用内命令式下拉菜单栏' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Tab / ← / →', desc: '在顶级导航项间移动' },
+        { key: 'Enter / Space', desc: '聚焦触发按钮时展开导航面板' },
+        { key: 'Enter', desc: '打开聚焦的链接' },
+        { key: 'Esc', desc: '收起导航面板' },
+      ],
+    },
+  },
+  sidebar: {
+    whenToUse: [
+      '应用级持久左侧导航栏，支持折叠收起与移动端自动切换为抽屉',
+    ],
+    alternatives: [
+      { slug: 'drawer', when: '临时打开、用完即关的详情或筛选侧栏' },
+      { slug: 'navigation-menu', when: '页面顶部的横向站点导航' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Enter / Space', desc: '聚焦切换按钮后展开或收起侧边栏' },
+        { key: '⌘B / Ctrl+B', desc: '默认切换侧边栏。用 shortcut 更换按键，设为 false 或启用 contained 时停用' },
+      ],
     },
   },
   menu: {
@@ -909,24 +970,6 @@ export const COMPONENT_GUIDANCE = {
       ],
     },
   },
-  'navigation-menu': {
-    whenToUse: [
-      '站点顶部导航栏，悬停或点击展开多列分组链接与产品入口',
-    ],
-    alternatives: [
-      { slug: 'sidebar', when: '应用左侧持久展开的多级导航目录' },
-      { slug: 'tabs', when: '同一页面内的内容视图切换' },
-      { slug: 'menubar', when: '应用内命令式下拉菜单栏' },
-    ],
-    accessibility: {
-      keys: [
-        { key: 'Tab / ← / →', desc: '在顶级导航项间移动' },
-        { key: 'Enter / Space', desc: '聚焦触发按钮时展开导航面板' },
-        { key: 'Enter', desc: '打开聚焦的链接' },
-        { key: 'Esc', desc: '收起导航面板' },
-      ],
-    },
-  },
   command: {
     whenToUse: [
       '在一个面板中搜索页面、跳转或执行命令',
@@ -946,86 +989,73 @@ export const COMPONENT_GUIDANCE = {
       ],
     },
   },
-  tabs: {
+  'trigger-menu': {
     whenToUse: [
-      '同一页面内切换多块互斥的内容面板（TabPanel）',
+      '评论、聊天等多行文本里用 @ 提到人、用 # 引用条目、用 / 选择命令',
+      '一个输入框里有多种触发字符，各自对应不同的建议',
     ],
     alternatives: [
-      { slug: 'segmented-control', when: '只需切换筛选条件或图表周期，没有独立 TabPanel' },
-      { slug: 'accordion', when: '内容块需要垂直依次展开对比，不互斥隐藏' },
-      { slug: 'sidebar', when: '应用级多页面路由导航' },
-      { slug: 'carousel', when: '左右滑动浏览一组同类内容' },
+      { slug: 'autocomplete', when: '建议针对整个输入框的内容，而不是其中一段' },
+      { slug: 'command', when: '全局搜索、跳转页面或执行命令' },
+      { slug: 'menu', when: '点按钮打开操作列表' },
     ],
     accessibility: {
       keys: [
-        { key: '← / →', desc: '水平标签页间移动焦点' },
-        { key: 'Home / End', desc: '跳到首尾标签页' },
-        { key: 'Enter / Space', desc: '激活标签页（手动激活模式下）' },
+        { key: '↑ / ↓', desc: '在建议间移动高亮，焦点留在输入框' },
+        { key: 'Enter / Tab', desc: '用高亮的建议替换触发字符和后面的文字' },
+        { key: 'Esc', desc: '关闭建议，保留已输入的文字' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
     },
   },
-  breadcrumb: {
+  // ── Overlays ───────────────────────────────────────────────────────────────
+  tooltip: {
     whenToUse: [
-      '3 层及以上的深层目录、文件浏览器或设置子页，标明当前位置并支持快速回溯',
+      '为纯图标按钮、截断文本或快捷键补充一行简短说明',
+      '内容只读，绝不在内部放链接或按钮',
     ],
     alternatives: [
-      { slug: 'tabs', when: '同层级视图切换，而非父子层级路径' },
-      { slug: 'stepper', when: '有先后顺序的线性流程步骤' },
-      { slug: 'overflow-list', when: '路径太长，要把中间几层收起来' },
-    ],
-  },
-  pagination: {
-    whenToUse: [
-      '后端分页的列表、搜索结果或商品卡片墙，明确展示页码与跳转',
-    ],
-    alternatives: [
-      { slug: 'data-table', when: '内置排序、筛选、分页和批量操作的完整数据表格' },
-    ],
-  },
-  stepper: {
-    whenToUse: [
-      '多步骤向导、审批节点或导入流程，明确当前所处步骤与完成状态',
-    ],
-    alternatives: [
-      { slug: 'timeline', when: '展示已发生的日志事件流而非流程进度' },
-      { slug: 'tabs', when: '各个面板无先后依赖，可任意自由跳转' },
-      { slug: 'questionnaire', when: '每一步是一道题，要收集答案' },
-    ],
-  },
-  sidebar: {
-    whenToUse: [
-      '应用级持久左侧导航栏，支持折叠收起与移动端自动切换为抽屉',
-    ],
-    alternatives: [
-      { slug: 'drawer', when: '临时打开、用完即关的详情或筛选侧栏' },
-      { slug: 'navigation-menu', when: '页面顶部的横向站点导航' },
+      { slug: 'popover', when: '需要包含按钮、链接或表单控件' },
+      { slug: 'preview-card', when: '悬停展示富媒体预览卡片' },
     ],
     accessibility: {
       keys: [
-        { key: 'Enter / Space', desc: '聚焦切换按钮后展开或收起侧边栏' },
-        { key: '⌘B / Ctrl+B', desc: '默认切换侧边栏。用 shortcut 更换按键，设为 false 或启用 contained 时停用' },
+        { key: 'Tab', desc: '聚焦触发器时自动显示提示' },
+        { key: 'Esc', desc: '立即隐藏提示' },
       ],
+      reducedMotion: CSS_REDUCED_MOTION,
     },
   },
-  // ── Overlays ───────────────────────────────────────────────────────────────
-  'floating-panel': {
+  popover: {
     whenToUse: [
-      '便签、通话、助手、属性面板等要边看页面边用的内容',
-      '用户需要自己决定窗口放在哪里、多大',
+      '点击触发器后在就近位置展开表单、筛选器、快捷设置或复杂交互内容',
     ],
     alternatives: [
-      { slug: 'dialog', when: '需要先处理完才能继续' },
-      { slug: 'drawer', when: '固定停在屏幕一侧' },
-      { slug: 'popover', when: '跟着某个按钮出现，用完就关' },
+      { slug: 'tooltip', when: '仅展示简短纯文字提示，里面没有任何可点击控件' },
+      { slug: 'preview-card', when: '鼠标悬停在链接/用户名上预览卡片信息' },
+      { slug: 'menu', when: '弹层里只是垂直排列的命令项' },
+      { slug: 'floating-panel', when: '要一直开着，还能拖到别处' },
     ],
     accessibility: {
       keys: [
-        { key: '← → ↑ ↓', desc: '焦点在移动按钮上时移动面板，按住 Shift 移动更多' },
-        { key: 'Home / End', desc: '贴到左边或右边' },
-        { key: 'PageUp / PageDown', desc: '贴到顶部或底部' },
-        { key: 'Esc', desc: '关闭面板' },
+        { key: 'Enter / Space', desc: '聚焦触发按钮时打开或关闭气泡卡片' },
+        { key: 'Tab / Shift + Tab', desc: '按顺序移动焦点。默认情况下，焦点移出时关闭气泡卡片' },
+        { key: 'Esc', desc: '关闭并将焦点归还触发器' },
       ],
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  'preview-card': {
+    whenToUse: [
+      '悬停或聚焦链接、用户名、工单号时展示只读摘要卡片',
+    ],
+    alternatives: [
+      { slug: 'popover', when: '需要点击打开并在内部操作按钮或表单' },
+      { slug: 'tooltip', when: '只需一行简短文字说明' },
+      { slug: 'lightbox', when: '点击后全屏看大图' },
+    ],
+    accessibility: {
+      keys: [{ key: 'Esc', desc: '收起悬停预览卡片' }],
       reducedMotion: CSS_REDUCED_MOTION,
     },
   },
@@ -1083,39 +1113,6 @@ export const COMPONENT_GUIDANCE = {
       reducedMotion: CSS_REDUCED_MOTION,
     },
   },
-  popover: {
-    whenToUse: [
-      '点击触发器后在就近位置展开表单、筛选器、快捷设置或复杂交互内容',
-    ],
-    alternatives: [
-      { slug: 'tooltip', when: '仅展示简短纯文字提示，里面没有任何可点击控件' },
-      { slug: 'preview-card', when: '鼠标悬停在链接/用户名上预览卡片信息' },
-      { slug: 'menu', when: '弹层里只是垂直排列的命令项' },
-      { slug: 'floating-panel', when: '要一直开着，还能拖到别处' },
-    ],
-    accessibility: {
-      keys: [
-        { key: 'Enter / Space', desc: '聚焦触发按钮时打开或关闭气泡卡片' },
-        { key: 'Tab / Shift + Tab', desc: '按顺序移动焦点。默认情况下，焦点移出时关闭气泡卡片' },
-        { key: 'Esc', desc: '关闭并将焦点归还触发器' },
-      ],
-      reducedMotion: CSS_REDUCED_MOTION,
-    },
-  },
-  'preview-card': {
-    whenToUse: [
-      '悬停或聚焦链接、用户名、工单号时展示只读摘要卡片',
-    ],
-    alternatives: [
-      { slug: 'popover', when: '需要点击打开并在内部操作按钮或表单' },
-      { slug: 'tooltip', when: '只需一行简短文字说明' },
-      { slug: 'lightbox', when: '点击后全屏看大图' },
-    ],
-    accessibility: {
-      keys: [{ key: 'Esc', desc: '收起悬停预览卡片' }],
-      reducedMotion: CSS_REDUCED_MOTION,
-    },
-  },
   lightbox: {
     whenToUse: [
       '相册、商品图、聊天图片、签收照片等，点开看大图',
@@ -1134,24 +1131,73 @@ export const COMPONENT_GUIDANCE = {
       reducedMotion: '系统开启减动效时直接显示和关闭，不播放展开动画',
     },
   },
-  tooltip: {
+  'floating-panel': {
     whenToUse: [
-      '为纯图标按钮、截断文本或快捷键补充一行简短说明',
-      '内容只读，绝不在内部放链接或按钮',
+      '便签、通话、助手、属性面板等要边看页面边用的内容',
+      '用户需要自己决定窗口放在哪里、多大',
     ],
     alternatives: [
-      { slug: 'popover', when: '需要包含按钮、链接或表单控件' },
-      { slug: 'preview-card', when: '悬停展示富媒体预览卡片' },
+      { slug: 'dialog', when: '需要先处理完才能继续' },
+      { slug: 'drawer', when: '固定停在屏幕一侧' },
+      { slug: 'popover', when: '跟着某个按钮出现，用完就关' },
     ],
     accessibility: {
       keys: [
-        { key: 'Tab', desc: '聚焦触发器时自动显示提示' },
-        { key: 'Esc', desc: '立即隐藏提示' },
+        { key: '← → ↑ ↓', desc: '焦点在移动按钮上时移动面板，按住 Shift 移动更多' },
+        { key: 'Home / End', desc: '贴到左边或右边' },
+        { key: 'PageUp / PageDown', desc: '贴到顶部或底部' },
+        { key: 'Esc', desc: '关闭面板' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
     },
   },
   // ── Feedback ───────────────────────────────────────────────────────────────
+  alert: {
+    whenToUse: [
+      '页面顶部或区块内持久展示的系统通知、配额告警、校验摘要或升级提示',
+    ],
+    alternatives: [
+      { slug: 'toast', when: '操作结果的短暂浮层提示，无需占页面版面' },
+      { slug: 'status-pill', when: '行内紧凑的单词级状态标记' },
+      { slug: 'empty-state', when: '整个区域没有数据时的大面积占位提示' },
+    ],
+  },
+  toast: {
+    whenToUse: [
+      '操作完成后的轻量异步反馈（已保存、已发送、已复制、撤回动作），几秒后自动消失',
+    ],
+    alternatives: [
+      { slug: 'alert', when: '需要持续停留在页面内容中让用户阅读或处理' },
+      { slug: 'alert-dialog', when: '必须阻断流程并等待用户确认' },
+    ],
+    accessibility: {
+      keys: [{ key: 'Esc', desc: '关闭当前聚焦的通知' }],
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  progress: {
+    whenToUse: [
+      '展示有明确起点和终点的任务进度（上传、构建、同步、导出），支持不确定加载态',
+    ],
+    alternatives: [
+      { slug: 'meter', when: '展示静态配额、容量占用或健康评分而非进行中任务' },
+      { slug: 'radial-chart', when: '需要环形进度或仪表盘视觉表现' },
+      { slug: 'skeleton', when: '页面内容首次加载占位，不强调百分比' },
+    ],
+    accessibility: {
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  meter: {
+    whenToUse: [
+      '表达静态区间内的占用比例或读数（存储空间、CPU 水位、Token 配额、风险分）',
+    ],
+    alternatives: [
+      { slug: 'progress', when: '表达正在推进并最终完成的异步任务进度' },
+      { slug: 'bullet-chart', when: '需要同时对比目标线与多段阈值背景' },
+      { slug: 'ai-context-meter', when: 'AI 对话里带模型切换和分项明细的上下文窗口仪表' },
+    ],
+  },
   skeleton: {
     whenToUse: [
       '已知目标布局结构的异步加载占位，减少内容到达后的抖动',
@@ -1187,53 +1233,123 @@ export const COMPONENT_GUIDANCE = {
       reducedMotion: '不播放',
     },
   },
-  toast: {
-    whenToUse: [
-      '操作完成后的轻量异步反馈（已保存、已发送、已复制、撤回动作），几秒后自动消失',
-    ],
-    alternatives: [
-      { slug: 'alert', when: '需要持续停留在页面内容中让用户阅读或处理' },
-      { slug: 'alert-dialog', when: '必须阻断流程并等待用户确认' },
-    ],
-    accessibility: {
-      keys: [{ key: 'Esc', desc: '关闭当前聚焦的通知' }],
-      reducedMotion: CSS_REDUCED_MOTION,
-    },
-  },
-  alert: {
-    whenToUse: [
-      '页面顶部或区块内持久展示的系统通知、配额告警、校验摘要或升级提示',
-    ],
-    alternatives: [
-      { slug: 'toast', when: '操作结果的短暂浮层提示，无需占页面版面' },
-      { slug: 'status-pill', when: '行内紧凑的单词级状态标记' },
-      { slug: 'empty-state', when: '整个区域没有数据时的大面积占位提示' },
-    ],
-  },
-  progress: {
-    whenToUse: [
-      '展示有明确起点和终点的任务进度（上传、构建、同步、导出），支持不确定加载态',
-    ],
-    alternatives: [
-      { slug: 'meter', when: '展示静态配额、容量占用或健康评分而非进行中任务' },
-      { slug: 'radial-chart', when: '需要环形进度或仪表盘视觉表现' },
-      { slug: 'skeleton', when: '页面内容首次加载占位，不强调百分比' },
-    ],
-    accessibility: {
-      reducedMotion: CSS_REDUCED_MOTION,
-    },
-  },
-  meter: {
-    whenToUse: [
-      '表达静态区间内的占用比例或读数（存储空间、CPU 水位、Token 配额、风险分）',
-    ],
-    alternatives: [
-      { slug: 'progress', when: '表达正在推进并最终完成的异步任务进度' },
-      { slug: 'bullet-chart', when: '需要同时对比目标线与多段阈值背景' },
-      { slug: 'ai-context-meter', when: 'AI 对话里带模型切换和分项明细的上下文窗口仪表' },
-    ],
-  },
   // ── Data Display ───────────────────────────────────────────────────────────
+  table: {
+    whenToUse: [
+      '轻量静态数据展示、键值对比或已由外部控制好数据的简单表格',
+    ],
+    alternatives: [
+      { slug: 'data-table', when: '需要列排序、搜索过滤、列显隐、分页或勾选批量操作' },
+      { slug: 'key-value-list', when: '只展示单条对象的属性名与值' },
+    ],
+  },
+  'data-table': {
+    whenToUse: [
+      '中后台管理列表：内置 TanStack Table 排序、搜索过滤、列显示切换、分页与多选 ActionBar',
+    ],
+    alternatives: [
+      { slug: 'table', when: '无交互的简单静态表格，不需要引入 TanStack Table' },
+      { slug: 'tree-view', when: '数据为不规则深度的父子层级树' },
+    ],
+  },
+  'key-value-list': {
+    whenToUse: [
+      '展示对象详情、工单属性、环境配置或含密钥的只读键值对',
+      '内置复制与脱敏密钥显隐（KeyValueSecret），明文可在点开时再向服务端请求',
+    ],
+    alternatives: [
+      { slug: 'table', when: '展示多行同构记录的二维对比' },
+      { slug: 'json-viewer', when: '展示嵌套层级未知的原始 JSON 载荷' },
+    ],
+  },
+  'tree-view': {
+    whenToUse: [
+      '文件目录、组织架构、多级分类或代码仓库结构的展开与选中',
+    ],
+    alternatives: [
+      { slug: 'sidebar', when: '一级或两级固定的应用侧栏导航' },
+      { slug: 'json-viewer', when: '展示带数据类型着色的只读 JSON 对象' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Tab / Shift + Tab', desc: '在可见控件间移动焦点' },
+        { key: '→ / ←', desc: '→ 展开当前目录，← 收起当前目录' },
+        { key: 'Enter / Space', desc: '展开或收起目录，或选中叶节点' },
+      ],
+    },
+  },
+  'sortable-list': {
+    whenToUse: [
+      '调整优先级、步骤、图片或表格列的顺序',
+    ],
+    alternatives: [
+      { slug: 'data-table', when: '按某一列自动排序' },
+      { slug: 'listbox', when: '只选择，不调整顺序' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Space / Enter', desc: '拿起或放下' },
+        { key: '← → ↑ ↓', desc: '移动拿起的项' },
+        { key: 'Esc', desc: '放回原来的位置' },
+      ],
+    },
+  },
+  timeline: {
+    whenToUse: [
+      '按时间顺序记录已发生的事件流：物流轨迹、发布记录、工单动态、审计流',
+    ],
+    alternatives: [
+      { slug: 'stepper', when: '引导用户按顺序完成待办步骤（向导、结账、导入流程）' },
+      { slug: 'ai-trace-waterfall', when: '需要按毫秒级时间轴和耗时条展示嵌套 Span 调用链' },
+    ],
+  },
+  accordion: {
+    whenToUse: [
+      '一组结构相同的 FAQ、配置分类或详情分段，支持单项或多项同时展开',
+    ],
+    alternatives: [
+      { slug: 'collapsible', when: '只有一个独立的展开/收起区域' },
+      { slug: 'tabs', when: '各区块地位平等且每次只看其中一个' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Enter / Space', desc: '展开或收起当前面板' },
+        { key: 'Tab / Shift + Tab', desc: '按页面顺序移动焦点，包括展开内容中的可聚焦控件' },
+      ],
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  collapsible: {
+    whenToUse: [
+      '单个「高级设置」「更多筛选」「展开详情」的局部显隐控制',
+    ],
+    alternatives: [
+      { slug: 'accordion', when: '多组平级折叠项需要统一编排或手风琴互斥' },
+    ],
+    accessibility: {
+      keys: [{ key: 'Enter / Space', desc: '切换展开 / 收起状态' }],
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  carousel: {
+    whenToUse: [
+      '空间有限，要横向或纵向滑动浏览一组同类内容：推荐商品、活动、评价、新手引导',
+    ],
+    alternatives: [
+      { slug: 'grid', when: '空间足够，所有卡片应该一眼看全' },
+      { slug: 'tabs', when: '面板各有名称，用户要直接跳到其中一个' },
+      { slug: 'scroll-area', when: '内容自由滚动，不需要逐张对齐和翻页按钮' },
+      { slug: 'stepper', when: '有先后顺序的流程，需要显示每一步的完成状态' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Tab / Shift + Tab', desc: '在按钮、指示点和内容间移动焦点，焦点进入屏外的内容时自动滚到那一张' },
+        { key: '← / →', desc: '焦点在轮播内时切换到上一张、下一张；从右到左排版时方向相反' },
+        { key: '↑ / ↓', desc: '纵向轮播中切换到上一张、下一张' },
+      ],
+      reducedMotion: '系统开启减动效时，翻页直接跳到目标位置，不再滑动',
+    },
+  },
   'rolling-number': {
     whenToUse: [
       '实时看板、价格、计数器或 KPI 数值变化时的平滑数字过渡',
@@ -1245,16 +1361,6 @@ export const COMPONENT_GUIDANCE = {
     accessibility: {
       reducedMotion: 'useReducedMotion 开启时直接跳到目标数值，不做中间帧插值',
     },
-  },
-  'key-value-list': {
-    whenToUse: [
-      '展示对象详情、工单属性、环境配置或含密钥的只读键值对',
-      '内置复制与脱敏密钥显隐（KeyValueSecret），明文可在点开时再向服务端请求',
-    ],
-    alternatives: [
-      { slug: 'table', when: '展示多行同构记录的二维对比' },
-      { slug: 'json-viewer', when: '展示嵌套层级未知的原始 JSON 载荷' },
-    ],
   },
   'json-viewer': {
     whenToUse: [
@@ -1297,126 +1403,7 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'barcode', when: '扫码枪读取的短编号' },
     ],
   },
-  'sortable-list': {
-    whenToUse: [
-      '调整优先级、步骤、图片或表格列的顺序',
-    ],
-    alternatives: [
-      { slug: 'data-table', when: '按某一列自动排序' },
-      { slug: 'listbox', when: '只选择，不调整顺序' },
-    ],
-    accessibility: {
-      keys: [
-        { key: 'Space / Enter', desc: '拿起或放下' },
-        { key: '← → ↑ ↓', desc: '移动拿起的项' },
-        { key: 'Esc', desc: '放回原来的位置' },
-      ],
-    },
-  },
-  accordion: {
-    whenToUse: [
-      '一组结构相同的 FAQ、配置分类或详情分段，支持单项或多项同时展开',
-    ],
-    alternatives: [
-      { slug: 'collapsible', when: '只有一个独立的展开/收起区域' },
-      { slug: 'tabs', when: '各区块地位平等且每次只看其中一个' },
-    ],
-    accessibility: {
-      keys: [
-        { key: 'Enter / Space', desc: '展开或收起当前面板' },
-        { key: 'Tab / Shift + Tab', desc: '按页面顺序移动焦点，包括展开内容中的可聚焦控件' },
-      ],
-      reducedMotion: CSS_REDUCED_MOTION,
-    },
-  },
-  collapsible: {
-    whenToUse: [
-      '单个「高级设置」「更多筛选」「展开详情」的局部显隐控制',
-    ],
-    alternatives: [
-      { slug: 'accordion', when: '多组平级折叠项需要统一编排或手风琴互斥' },
-    ],
-    accessibility: {
-      keys: [{ key: 'Enter / Space', desc: '切换展开 / 收起状态' }],
-      reducedMotion: CSS_REDUCED_MOTION,
-    },
-  },
-  table: {
-    whenToUse: [
-      '轻量静态数据展示、键值对比或已由外部控制好数据的简单表格',
-    ],
-    alternatives: [
-      { slug: 'data-table', when: '需要列排序、搜索过滤、列显隐、分页或勾选批量操作' },
-      { slug: 'key-value-list', when: '只展示单条对象的属性名与值' },
-    ],
-  },
-  'data-table': {
-    whenToUse: [
-      '中后台管理列表：内置 TanStack Table 排序、搜索过滤、列显示切换、分页与多选 ActionBar',
-    ],
-    alternatives: [
-      { slug: 'table', when: '无交互的简单静态表格，不需要引入 TanStack Table' },
-      { slug: 'tree-view', when: '数据为不规则深度的父子层级树' },
-    ],
-  },
-  timeline: {
-    whenToUse: [
-      '按时间顺序记录已发生的事件流：物流轨迹、发布记录、工单动态、审计流',
-    ],
-    alternatives: [
-      { slug: 'stepper', when: '引导用户按顺序完成待办步骤（向导、结账、导入流程）' },
-      { slug: 'ai-trace-waterfall', when: '需要按毫秒级时间轴和耗时条展示嵌套 Span 调用链' },
-    ],
-  },
-  'tree-view': {
-    whenToUse: [
-      '文件目录、组织架构、多级分类或代码仓库结构的展开与选中',
-    ],
-    alternatives: [
-      { slug: 'sidebar', when: '一级或两级固定的应用侧栏导航' },
-      { slug: 'json-viewer', when: '展示带数据类型着色的只读 JSON 对象' },
-    ],
-    accessibility: {
-      keys: [
-        { key: 'Tab / Shift + Tab', desc: '在可见控件间移动焦点' },
-        { key: '→ / ←', desc: '→ 展开当前目录，← 收起当前目录' },
-        { key: 'Enter / Space', desc: '展开或收起目录，或选中叶节点' },
-      ],
-    },
-  },
-  carousel: {
-    whenToUse: [
-      '空间有限，要横向或纵向滑动浏览一组同类内容：推荐商品、活动、评价、新手引导',
-    ],
-    alternatives: [
-      { slug: 'grid', when: '空间足够，所有卡片应该一眼看全' },
-      { slug: 'tabs', when: '面板各有名称，用户要直接跳到其中一个' },
-      { slug: 'scroll-area', when: '内容自由滚动，不需要逐张对齐和翻页按钮' },
-      { slug: 'stepper', when: '有先后顺序的流程，需要显示每一步的完成状态' },
-    ],
-    accessibility: {
-      keys: [
-        { key: 'Tab / Shift + Tab', desc: '在按钮、指示点和内容间移动焦点，焦点进入屏外的内容时自动滚到那一张' },
-        { key: '← / →', desc: '焦点在轮播内时切换到上一张、下一张；从右到左排版时方向相反' },
-        { key: '↑ / ↓', desc: '纵向轮播中切换到上一张、下一张' },
-      ],
-      reducedMotion: '系统开启减动效时，翻页直接跳到目标位置，不再滑动',
-    },
-  },
   // ── Charts & DataViz ───────────────────────────────────────────────────────
-  'globe': {
-    whenToUse: [
-      '展示办公室、机房、用户分布等全球性的地点',
-      '用航线表示两地之间的往来',
-    ],
-    alternatives: [
-      { slug: 'bar-chart', when: '比较各地区的具体数值' },
-      { slug: 'topology-canvas', when: '表达系统之间的连接关系' },
-    ],
-    accessibility: {
-      reducedMotion: '不自动旋转，切换地点时直接转到',
-    },
-  },
   chart: {
     whenToUse: [
       '所有 Recharts 图表的统一容器（ChartContainer）、色板映射、图例与浮层 Tooltip',
@@ -1466,6 +1453,19 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'line-chart', when: '时间点密集（> 20）且重点看连续趋势斜率' },
       { slug: 'waterfall-chart', when: '展示从期初到期末的正负增减拆解' },
       { slug: 'bullet-chart', when: '单指标对比实际值、目标线与区间阈值' },
+    ],
+    accessibility: {
+      keys: CHART_KEY_NAV,
+      reducedMotion: CHART_REDUCED_MOTION,
+    },
+  },
+  'composed-chart': {
+    whenToUse: [
+      '同图展示量级或类型不同的混合指标（如柱状营收 + 折线毛利率双轴）',
+    ],
+    alternatives: [
+      { slug: 'bar-chart', when: '所有系列量纲一致，纯柱状更清晰' },
+      { slug: 'line-chart', when: '所有系列均为同量纲趋势线' },
     ],
     accessibility: {
       keys: CHART_KEY_NAV,
@@ -1523,19 +1523,6 @@ export const COMPONENT_GUIDANCE = {
       reducedMotion: CHART_REDUCED_MOTION,
     },
   },
-  'composed-chart': {
-    whenToUse: [
-      '同图展示量级或类型不同的混合指标（如柱状营收 + 折线毛利率双轴）',
-    ],
-    alternatives: [
-      { slug: 'bar-chart', when: '所有系列量纲一致，纯柱状更清晰' },
-      { slug: 'line-chart', when: '所有系列均为同量纲趋势线' },
-    ],
-    accessibility: {
-      keys: CHART_KEY_NAV,
-      reducedMotion: CHART_REDUCED_MOTION,
-    },
-  },
   'spark-chart': {
     whenToUse: [
       '指标卡片、表格行或列表里无坐标轴的极简趋势缩略图',
@@ -1547,16 +1534,28 @@ export const COMPONENT_GUIDANCE = {
       reducedMotion: CHART_REDUCED_MOTION,
     },
   },
-  'heatmap-chart': {
+  'bullet-chart': {
     whenToUse: [
-      '活跃日历、时段负载矩阵或相关性矩阵，用颜色深浅直观暴露高峰与低谷',
+      'KPI 达成监控：在一行紧凑空间内同时呈现实际值、目标基准线与多段区间阈值',
     ],
     alternatives: [
-      { slug: 'scatter-chart', when: '横纵轴为连续实数坐标而非离散格子' },
-      { slug: 'bar-chart', when: '只需对比一维分类大小' },
+      { slug: 'meter', when: '只需展示单一占用率，无目标线和多段背景区间' },
+      { slug: 'radial-chart', when: '需要占据独立小卡的大号仪表盘视觉' },
     ],
     accessibility: {
       reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  'waterfall-chart': {
+    whenToUse: [
+      '财务利润桥、ARR 变动或预算拆解：清晰展示期初、各项正负增减与期末合计',
+    ],
+    alternatives: [
+      { slug: 'bar-chart', when: '各项独立并行，不存在累计桥接关系' },
+    ],
+    accessibility: {
+      keys: CHART_KEY_NAV,
+      reducedMotion: CHART_REDUCED_MOTION,
     },
   },
   'funnel-chart': {
@@ -1566,6 +1565,18 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'sankey-chart', when: '路径存在多分支分流、回流或多来源汇聚' },
       { slug: 'bar-chart', when: '各阶段无先后转化关系，只是普通分类对比' },
+    ],
+    accessibility: {
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  'heatmap-chart': {
+    whenToUse: [
+      '活跃日历、时段负载矩阵或相关性矩阵，用颜色深浅直观暴露高峰与低谷',
+    ],
+    alternatives: [
+      { slug: 'scatter-chart', when: '横纵轴为连续实数坐标而非离散格子' },
+      { slug: 'bar-chart', when: '只需对比一维分类大小' },
     ],
     accessibility: {
       reducedMotion: CSS_REDUCED_MOTION,
@@ -1595,28 +1606,17 @@ export const COMPONENT_GUIDANCE = {
       reducedMotion: CSS_REDUCED_MOTION,
     },
   },
-  'waterfall-chart': {
+  'globe': {
     whenToUse: [
-      '财务利润桥、ARR 变动或预算拆解：清晰展示期初、各项正负增减与期末合计',
+      '展示办公室、机房、用户分布等全球性的地点',
+      '用航线表示两地之间的往来',
     ],
     alternatives: [
-      { slug: 'bar-chart', when: '各项独立并行，不存在累计桥接关系' },
+      { slug: 'bar-chart', when: '比较各地区的具体数值' },
+      { slug: 'topology-canvas', when: '表达系统之间的连接关系' },
     ],
     accessibility: {
-      keys: CHART_KEY_NAV,
-      reducedMotion: CHART_REDUCED_MOTION,
-    },
-  },
-  'bullet-chart': {
-    whenToUse: [
-      'KPI 达成监控：在一行紧凑空间内同时呈现实际值、目标基准线与多段区间阈值',
-    ],
-    alternatives: [
-      { slug: 'meter', when: '只需展示单一占用率，无目标线和多段背景区间' },
-      { slug: 'radial-chart', when: '需要占据独立小卡的大号仪表盘视觉' },
-    ],
-    accessibility: {
-      reducedMotion: CSS_REDUCED_MOTION,
+      reducedMotion: '不自动旋转，切换地点时直接转到',
     },
   },
   // ── AI Elements ────────────────────────────────────────────────────────────
@@ -1642,6 +1642,25 @@ export const COMPONENT_GUIDANCE = {
       ],
     },
   },
+  'ai-suggestions': {
+    whenToUse: [
+      '空对话开场引导、回答后的下一步快捷追问，或排队中的待执行任务条',
+    ],
+    alternatives: [
+      { slug: 'ai-clarifying-question', when: '需要用户在多个明确约束项里做出选择后才能继续' },
+    ],
+  },
+  'ai-voice': {
+    whenToUse: [
+      '语音输入/实时语音对话的录音波形条、状态徽章与麦克风控制',
+    ],
+    alternatives: [
+      { slug: 'ai-prompt-input', when: '以键盘文字与附件输入为主的对话框' },
+    ],
+    accessibility: {
+      reducedMotion: 'useReducedMotion 开启时停止波形跳动与脉冲环，保持静态电平条',
+    },
+  },
   'ai-reasoning': {
     whenToUse: [
       '展示模型单段流式思考过程（如 DeepSeek / Claude Thinking），完成后自动折叠并显示耗时',
@@ -1665,18 +1684,14 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'ai-trace-waterfall', when: '面向工程调试的完整 Span 耗时瀑布流' },
     ],
   },
-  'ai-trace-waterfall': {
+  'ai-plan': {
     whenToUse: [
-      'Agent 可观测性与调试面板：按父子层级、时间偏移条和 Token/状态展示完整执行链路',
+      'Agent 动手前先给出分步执行计划，并在执行中实时更新每项完成进度',
     ],
     alternatives: [
-      { slug: 'ai-chain-of-thought', when: '面向终端用户的简化思考步骤展示' },
-      { slug: 'ai-tool-call', when: '对话流中展示单次工具调用的入参和返回结果' },
+      { slug: 'stepper', when: '普通业务表单或向导页面的固定流程条' },
+      { slug: 'ai-chain-of-thought', when: '事后或实时回放模型的思考检索轨迹' },
     ],
-    accessibility: {
-      keys: [{ key: 'Enter / Space', desc: '触发 onSelectSpan，由应用选中当前聚焦的 Span' }],
-      reducedMotion: '开启减动效时，新行直接显示，示例默认展示完整链路',
-    },
   },
   'ai-tool-call': {
     whenToUse: [
@@ -1685,15 +1700,6 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'ai-trace-waterfall', when: '同时审视一整条嵌套调用链的时间轴与耗时分布' },
       { slug: 'ai-confirmation', when: '高风险工具执行前需要先暂停并请用户批准' },
-    ],
-  },
-  'ai-plan': {
-    whenToUse: [
-      'Agent 动手前先给出分步执行计划，并在执行中实时更新每项完成进度',
-    ],
-    alternatives: [
-      { slug: 'stepper', when: '普通业务表单或向导页面的固定流程条' },
-      { slug: 'ai-chain-of-thought', when: '事后或实时回放模型的思考检索轨迹' },
     ],
   },
   'ai-confirmation': {
@@ -1723,21 +1729,12 @@ export const COMPONENT_GUIDANCE = {
       ],
     },
   },
-  'ai-diff-review': {
+  'ai-sources': {
     whenToUse: [
-      'AI 编程助手生成多文件修改时，展示行级增删差异并支持按文件或全局接受/拒绝',
+      'RAG 或联网搜索回答中的行内角标引用与底部来源列表',
     ],
     alternatives: [
-      { slug: 'ai-code-block', when: '展示完整代码片段或终端日志，不涉及前后对比审批' },
-      { slug: 'ai-confirmation', when: '审批命令行或 API 调用而非代码文件补丁' },
-    ],
-  },
-  'ai-artifact': {
-    whenToUse: [
-      '在对话旁或卡片内承载可独立预览、复制与切换源码/渲染态的生成产物（文档、组件、HTML）',
-    ],
-    alternatives: [
-      { slug: 'ai-code-block', when: '对话流里内联展示单段代码，无需独立产物头部和预览切换' },
+      { slug: 'preview-card', when: '通用页面链接的悬停预览卡片' },
     ],
   },
   'ai-code-block': {
@@ -1749,20 +1746,21 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'json-viewer', when: '需要树形折叠节点和复制 JSONPath' },
     ],
   },
-  'ai-sources': {
+  'ai-artifact': {
     whenToUse: [
-      'RAG 或联网搜索回答中的行内角标引用与底部来源列表',
+      '在对话旁或卡片内承载可独立预览、复制与切换源码/渲染态的生成产物（文档、组件、HTML）',
     ],
     alternatives: [
-      { slug: 'preview-card', when: '通用页面链接的悬停预览卡片' },
+      { slug: 'ai-code-block', when: '对话流里内联展示单段代码，无需独立产物头部和预览切换' },
     ],
   },
-  'ai-suggestions': {
+  'ai-diff-review': {
     whenToUse: [
-      '空对话开场引导、回答后的下一步快捷追问，或排队中的待执行任务条',
+      'AI 编程助手生成多文件修改时，展示行级增删差异并支持按文件或全局接受/拒绝',
     ],
     alternatives: [
-      { slug: 'ai-clarifying-question', when: '需要用户在多个明确约束项里做出选择后才能继续' },
+      { slug: 'ai-code-block', when: '展示完整代码片段或终端日志，不涉及前后对比审批' },
+      { slug: 'ai-confirmation', when: '审批命令行或 API 调用而非代码文件补丁' },
     ],
   },
   'ai-context-meter': {
@@ -1773,15 +1771,17 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'meter', when: '普通存储或资源占用条，不涉及 Token 分项与模型选择' },
     ],
   },
-  'ai-voice': {
+  'ai-trace-waterfall': {
     whenToUse: [
-      '语音输入/实时语音对话的录音波形条、状态徽章与麦克风控制',
+      'Agent 可观测性与调试面板：按父子层级、时间偏移条和 Token/状态展示完整执行链路',
     ],
     alternatives: [
-      { slug: 'ai-prompt-input', when: '以键盘文字与附件输入为主的对话框' },
+      { slug: 'ai-chain-of-thought', when: '面向终端用户的简化思考步骤展示' },
+      { slug: 'ai-tool-call', when: '对话流中展示单次工具调用的入参和返回结果' },
     ],
     accessibility: {
-      reducedMotion: 'useReducedMotion 开启时停止波形跳动与脉冲环，保持静态电平条',
+      keys: [{ key: 'Enter / Space', desc: '触发 onSelectSpan，由应用选中当前聚焦的 Span' }],
+      reducedMotion: '开启减动效时，新行直接显示，示例默认展示完整链路',
     },
   },
   'ai-guardrail': {
