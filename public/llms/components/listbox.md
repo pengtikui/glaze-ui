@@ -26,6 +26,7 @@ npx shadcn@latest add @glaze/listbox
 | [RadioGroup](/llms/components/radio-group.md) | 2–6 mutually exclusive options in a form |
 | [CheckboxGroup](/llms/components/checkbox-group.md) | Options in a form that can be checked together |
 | [Menu](/llms/components/menu.md) | Items that run an action instead of selecting a value |
+| [SortableList](/llms/components/sortable-list.md) | Changing the order of the items |
 
 ## Keyboard & Reduced Motion
 

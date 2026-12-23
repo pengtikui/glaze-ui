@@ -1,0 +1,5 @@
+{
+  "`${year} 年第 ${week} 周`": "`Week ${week}, ${year}`",
+  "选择起止周": "Pick a range of weeks",
+  "选择周": "Pick a week"
+}

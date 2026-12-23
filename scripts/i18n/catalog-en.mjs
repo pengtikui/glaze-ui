@@ -4,7 +4,7 @@
  */
 
 export const COMPONENTS_EN = {
-  // 1. Primitives & Layout (18)
+  // 1. Primitives & Layout (21)
   grid: {
     description: '4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.',
   },
@@ -113,8 +113,28 @@ export const COMPONENTS_EN = {
       'data-surface': 'Surface background (soft | white)',
     },
   },
+  'qr-code': {
+    description: 'Vector QR code with a choice of shape, color, and logo.',
+    dataAttributes: {
+      'data-invalid': 'Present when the content is too long to encode',
+    },
+  },
+  barcode: {
+    description: 'One-dimensional barcode in Code 128, EAN-13, and other formats.',
+    dataAttributes: {
+      'data-format': 'Barcode format',
+      'data-invalid': 'Present when the content does not fit the format',
+    },
+  },
+  'matrix-code': {
+    description: 'Data Matrix, Aztec, and PDF417 codes.',
+    dataAttributes: {
+      'data-format': 'data-matrix, aztec, or pdf417',
+      'data-invalid': 'Present when the content is too long or has unsupported characters',
+    },
+  },
 
-  // 2. Forms & Inputs (27)
+  // 2. Forms & Inputs (34)
   button: {
     description: 'Pill-shaped button in 7 variants with ButtonGroup composition.',
     dataAttributes: {
@@ -296,10 +316,10 @@ export const COMPONENTS_EN = {
     },
   },
   'date-picker': {
-    description: 'Popover date and range picker with quick presets.',
+    description: 'Picks a day or a range of days, in a popup or on the page.',
     dataAttributes: {
-      'data-popup-open': 'Present when the calendar popover is open',
-      'data-placeholder': 'Present when no date is selected',
+      'data-popup-open': 'Present on the trigger while the popup is open',
+      'data-placeholder': 'Present on the value while no date is selected',
     },
   },
   'hold-button': {
@@ -329,8 +349,92 @@ export const COMPONENTS_EN = {
       'data-checked': 'Present on the selected swatch',
     },
   },
+  'scrub-slider': {
+    description: 'Row that is a slider end to end, with a number you can also type.',
+    dataAttributes: {
+      'data-dragging': 'Present while dragging',
+      'data-editing': 'Present on ScrubSliderInput while the number is being typed',
+      'data-disabled': 'Present when disabled',
+    },
+  },
+  'swipe-to-confirm': {
+    description: 'Track whose thumb must be dragged to the end to run an action.',
+    dataAttributes: {
+      'data-status': 'idle, pending, confirmed, or error',
+      'data-dragging': 'Present while dragging',
+      'data-variant': 'primary, danger, or secondary',
+      'data-disabled': 'Present when disabled',
+    },
+  },
+  'color-picker': {
+    description: 'Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.',
+    dataAttributes: {
+      'data-popup-open': 'Present while the popup is open',
+      'data-invalid': 'Present when the typed text is not a color',
+      'data-disabled': 'Present when disabled',
+    },
+  },
+  'week-picker': {
+    description: 'Picks a whole week or several in a row.',
+    dataAttributes: {
+      'data-popup-open': 'Present on the trigger while the popup is open',
+      'data-placeholder': 'Present on the value while nothing is selected',
+    },
+  },
+  'month-picker': {
+    description: 'Picks a month or a range of months.',
+    dataAttributes: {
+      'data-popup-open': 'Present on the trigger while the popup is open',
+      'data-placeholder': 'Present on the value while nothing is selected',
+      'data-selected': 'Present on the selected cell or both ends of a range',
+      'data-in-range': 'Present on every cell in the range',
+      'data-today': 'Present on the current month',
+      'data-disabled': 'Present on cells that can’t be picked',
+    },
+  },
+  'quarter-picker': {
+    description: 'Picks a quarter or a range of quarters.',
+    dataAttributes: {
+      'data-popup-open': 'Present on the trigger while the popup is open',
+      'data-placeholder': 'Present on the value while nothing is selected',
+      'data-selected': 'Present on the selected cell or both ends of a range',
+      'data-in-range': 'Present on every cell in the range',
+      'data-today': 'Present on the current quarter',
+      'data-disabled': 'Present on cells that can’t be picked',
+    },
+  },
+  'year-picker': {
+    description: 'Picks a year or a range of years.',
+    dataAttributes: {
+      'data-popup-open': 'Present on the trigger while the popup is open',
+      'data-placeholder': 'Present on the value while nothing is selected',
+      'data-selected': 'Present on the selected cell or both ends of a range',
+      'data-in-range': 'Present on every cell in the range',
+      'data-today': 'Present on the current year',
+      'data-disabled': 'Present on cells that can’t be picked',
+    },
+  },
+  'phone-field': {
+    description: 'Phone number with a searchable country picker, grouped as you type.',
+    dataAttributes: {
+      'data-invalid': 'Present on the input when the length is wrong or a Field marks it invalid',
+    },
+  },
+  'credit-card-field': {
+    description: 'Card number, expiry, and security code, with the network detected.',
+    dataAttributes: {
+      'data-brand': 'Detected network, on the brand part',
+      'data-invalid': 'Present on an input that is wrong or unfinished and has lost focus',
+    },
+  },
+  'iban-field': {
+    description: 'International bank account number in groups of four, checked for typos.',
+    dataAttributes: {
+      'data-invalid': 'Present on the input when the number is wrong or unfinished and focus has left',
+    },
+  },
 
-  // 3. Selection & Menus (10)
+  // 3. Selection & Menus (11)
   select: {
     description: 'Dropdown select control with option groups and search.',
     dataAttributes: {
@@ -413,8 +517,15 @@ export const COMPONENTS_EN = {
       'data-active': 'Present on the active navigation link',
     },
   },
+  'emoji-picker': {
+    description: 'Emoji panel with search, categories, and skin tones.',
+    dataAttributes: {
+      'data-epr-active': 'Present on the hovered or focused emoji and the current category',
+      'data-epr-part': 'Name of an inner element, for styling',
+    },
+  },
 
-  // 4. Overlays & Feedback (12)
+  // 4. Overlays & Feedback (14)
   dialog: {
     description: 'Centered modal dialog.',
     dataAttributes: {
@@ -514,8 +625,20 @@ export const COMPONENTS_EN = {
       'data-scope': 'Floating boundary scope (page | container, applies only when floating)',
     },
   },
+  'floating-panel': {
+    description: 'Window that can be dragged, resized, and folded while the page stays usable.',
+    dataAttributes: {
+      'data-collapsed': 'Present while folded to the header',
+      'data-maximized': 'Present while filling its bounds',
+      'data-gesture': 'Present while moving or resizing',
+      'data-open': 'Present while open',
+    },
+  },
+  confetti: {
+    description: 'Throws confetti when something is worth celebrating.',
+  },
 
-  // 5. Navigation & Structure (17)
+  // 5. Navigation & Structure (18)
   tabs: {
     description: 'Tabbed interface for switching between content views.',
     dataAttributes: {
@@ -630,8 +753,16 @@ export const COMPONENTS_EN = {
       'data-selected': 'Present on the selected node',
     },
   },
+  'sortable-list': {
+    description: 'List people reorder by dragging or from the keyboard.',
+    dataAttributes: {
+      'data-dragging': 'Present on the item being moved',
+      'data-disabled': 'Present on items that cannot be moved',
+      'data-orientation': 'vertical or horizontal',
+    },
+  },
 
-  // 6. Data Visualization & Charts (16)
+  // 6. Data Visualization & Charts (17)
   chart: {
     description: 'Chart container, tooltip, and legend that inherit colors from the enclosing card.',
   },
@@ -685,6 +816,9 @@ export const COMPONENTS_EN = {
   },
   'bullet-chart': {
     description: 'Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.',
+  },
+  globe: {
+    description: 'Dotted globe to spin, with places and routes marked on it.',
   },
 
   // 7. AI Elements (17)
@@ -854,7 +988,7 @@ export const COMPONENTS_EN = {
 }
 
 export const CARDS_EN = {
-  // S (1×1) — 39 cards
+  // S (1×1) — 40 cards
   StatusCard: {
     enName: 'System Status',
     slots: 'Label · large status text · status dot',
@@ -1011,8 +1145,12 @@ export const CARDS_EN = {
     enName: 'Quick Poll',
     slots: 'Question · votable option bars · live percentages and vote counts',
   },
+  BrandColorCard: {
+    enName: 'Brand Color',
+    slots: 'Color sample · contrast ratio · color picker',
+  },
 
-  // W (2×1) — 55 cards
+  // W (2×1) — 57 cards
   AreaTrendCard: {
     enName: 'Area Trend',
     slots: 'Single or stacked area chart · current value · legend',
@@ -1233,8 +1371,16 @@ export const CARDS_EN = {
     enName: 'NPS Score',
     slots: 'NPS figure · promoter/passive/detractor 3-segment distribution bar',
   },
+  MemberCodeCard: {
+    enName: 'Membership Barcode',
+    slots: 'Brand and level · points · barcode',
+  },
+  SwipeTransferCard: {
+    enName: 'Transfer Confirmation',
+    slots: 'Recipient and account · amount · slide to confirm',
+  },
 
-  // T (1×2) — 22 cards
+  // T (1×2) — 24 cards
   BarListCard: {
     enName: 'Ranked Bar List',
     slots: 'Total metric · ranked horizontal progress rows',
@@ -1323,8 +1469,16 @@ export const CARDS_EN = {
     enName: 'Invoice History',
     slots: 'Billing period · amount · payment status pill · invoice download',
   },
+  EventTicketCard: {
+    enName: 'Event Ticket',
+    slots: 'Event and venue · date and seat · entry QR code',
+  },
+  PhotoAdjustCard: {
+    enName: 'Photo Adjustments',
+    slots: 'Photo preview · exposure, contrast, and saturation · reset',
+  },
 
-  // L (2×2) — 34 cards
+  // L (2×2) — 35 cards
   HeroMetricCard: {
     enName: 'Hero Metric',
     slots: 'Dark surface · trend line · 3 secondary metrics',
@@ -1460,6 +1614,10 @@ export const CARDS_EN = {
   GeoRegionCard: {
     enName: 'Regional Distribution',
     slots: 'Region code badges · proportional bars · values and YoY change',
+  },
+  GlobeVisitorsCard: {
+    enName: 'Live Visitors',
+    slots: 'People online · list of cities · draggable globe',
   },
 
   // F (4×auto) — 21 cards
@@ -1636,6 +1794,14 @@ export const BLOCKS_EN = {
       'Cross-column card dragging and whole-lane reordering',
       'WIP limit warnings and story point totals',
       'Keyboard-accessible drag with cancel and rollback',
+    ],
+  },
+  'gantt-block': {
+    description: 'Project schedule with a task tree, dependency lines and milestones.',
+    highlights: [
+      'Move and resize bars by dragging or with the arrow keys',
+      'Day, week, month and quarter scales',
+      'Conflicts between linked tasks turn red and can be pushed back in one click',
     ],
   },
   'sortable-list-block': {

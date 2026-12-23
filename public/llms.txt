@@ -1,6 +1,6 @@
 # Glaze Design System
 
-> React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 124 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
+> React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 142 single-file UI components, 177 specialized Bento cards, 50 reusable business blocks, and 19 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -16,14 +16,14 @@
 
 ## Core Documentation
 
-- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 124 UI Components in top-down lookup order.
+- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 50 Blocks, 177 Cards, and 142 UI Components in top-down lookup order.
 - [Structured Catalog Index (JSON)](/llms/catalog-index.json): Lightweight machine-readable index with layers, sizes, domains, keywords, and Bento palettes.
 - [Multi-Tone Bento Color Recipes](/llms/color-recipes.md): 3 Color Modes (`restrained` / `harmonious` / `expressive`), 6 curated `BENTO_PALETTES`, semantic role mapping, and spatial composition rules.
 - [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.
 - [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, radius tiers and pill controls, type scale, accent & Bento color modes, class-driven dark mode, 4-col dense grid, Base UI v1.10 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.
 - [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Top-down lookup protocol, intent-to-asset routing, anti-reinvention table, similar component comparisons, plus keyboard & reduced-motion guarantees.
-- [171 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
-- [49 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
+- [177 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
+- [50 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
 - [19 Full Application Pages](/llms/pages.md): End-to-end pages, color modes/palettes, and standalone preview routes (`/pages`).
 - [1430 Glaze Icons](/llms/icons.md): Every icon name for `<FeatureIcon>`, grouped by category (`/icons`).
 
@@ -47,6 +47,9 @@
 - [RollingNumber](/llms/components/rolling-number.md): Tabular numeric display that smoothly animates value transitions.
 - [KeyValueList](/llms/components/key-value-list.md): Key-value property list with copy and masked secrets that can load on demand.
 - [JsonViewer](/llms/components/json-viewer.md): Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
+- [QrCode](/llms/components/qr-code.md): Vector QR code with a choice of shape, color, and logo.
+- [Barcode](/llms/components/barcode.md): One-dimensional barcode in Code 128, EAN-13, and other formats.
+- [MatrixCode](/llms/components/matrix-code.md): Data Matrix, Aztec, and PDF417 codes.
 
 ## Components — Forms & Inputs
 
@@ -72,11 +75,21 @@
 - [Calendar](/llms/components/calendar.md): Date calendar supporting single, multiple, and range selection.
 - [CopyButton](/llms/components/copy-button.md): Button that copies text and shows whether the copy worked.
 - [FileUpload](/llms/components/file-upload.md): File uploader with drag-and-drop, type/size validation, and progress list.
-- [DatePicker](/llms/components/date-picker.md): Popover date and range picker with quick presets.
+- [DatePicker](/llms/components/date-picker.md): Picks a day or a range of days, in a popup or on the page.
 - [HoldButton](/llms/components/hold-button.md): Press-and-hold confirmation button to guard destructive actions.
 - [InlineEdit](/llms/components/inline-edit.md): Click or press Enter to edit text in place without layout shift.
 - [Rating](/llms/components/rating.md): Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.
 - [ColorSwatch](/llms/components/color-swatch.md): Compact circular color picker preconfigured with 9 pastel hues.
+- [ScrubSlider](/llms/components/scrub-slider.md): Row that is a slider end to end, with a number you can also type.
+- [SwipeToConfirm](/llms/components/swipe-to-confirm.md): Track whose thumb must be dragged to the end to run an action.
+- [ColorPicker](/llms/components/color-picker.md): Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.
+- [WeekPicker](/llms/components/week-picker.md): Picks a whole week or several in a row.
+- [MonthPicker](/llms/components/month-picker.md): Picks a month or a range of months.
+- [QuarterPicker](/llms/components/quarter-picker.md): Picks a quarter or a range of quarters.
+- [YearPicker](/llms/components/year-picker.md): Picks a year or a range of years.
+- [PhoneField](/llms/components/phone-field.md): Phone number with a searchable country picker, grouped as you type.
+- [CreditCardField](/llms/components/credit-card-field.md): Card number, expiry, and security code, with the network detected.
+- [IbanField](/llms/components/iban-field.md): International bank account number in groups of four, checked for typos.
 
 ## Components — Selection & Menus
 
@@ -90,6 +103,7 @@
 - [ContextMenu](/llms/components/context-menu.md): Menu opened by right-clicking a target area.
 - [Menubar](/llms/components/menubar.md): Desktop-style top menu bar.
 - [NavigationMenu](/llms/components/navigation-menu.md): Site navigation bar with expandable dropdown panels.
+- [EmojiPicker](/llms/components/emoji-picker.md): Emoji panel with search, categories, and skin tones.
 
 ## Components — Overlays & Feedback
 
@@ -106,6 +120,8 @@
 - [Avatar](/llms/components/avatar.md): User avatar and avatar group with text fallback on image load failure.
 - [Alert](/llms/components/alert.md): Inline status banner supporting 5 semantic states and action buttons.
 - [ActionBar](/llms/components/action-bar.md): Floating or inline bulk-action bar shown on multi-selection.
+- [FloatingPanel](/llms/components/floating-panel.md): Window that can be dragged, resized, and folded while the page stays usable.
+- [Confetti](/llms/components/confetti.md): Throws confetti when something is worth celebrating.
 
 ## Components — Navigation & Structure
 
@@ -126,6 +142,7 @@
 - [Timeline](/llms/components/timeline.md): Vertical chronological event list.
 - [Stepper](/llms/components/stepper.md): Horizontal or vertical step flow with summaries for completed steps.
 - [TreeView](/llms/components/tree-view.md): Hierarchical tree with expand/collapse, indent guides, and checkboxes.
+- [SortableList](/llms/components/sortable-list.md): List people reorder by dragging or from the keyboard.
 
 ## Components — Charts & DataViz
 
@@ -145,6 +162,7 @@
 - [SankeyChart](/llms/components/sankey-chart.md): Sankey diagram visualizing node flows and proportional band widths.
 - [WaterfallChart](/llms/components/waterfall-chart.md): Waterfall bridge chart with cumulative totals colored by trend direction.
 - [BulletChart](/llms/components/bullet-chart.md): Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.
+- [Globe](/llms/components/globe.md): Dotted globe to spin, with places and routes marked on it.
 
 ## Components — AI Elements
 

@@ -14,6 +14,7 @@ import { CompassIcon } from '@/components/icons/compass'
 import { RocketIcon } from '@/components/icons/rocket'
 import { ShieldCheckIcon } from '@/components/icons/shield-check'
 import { Button } from '@/components/ui/button'
+import { useConfetti } from '@/components/ui/confetti'
 import type { FeatureIconProps } from '@/components/ui/feature-icon'
 import { Grid } from '@/components/ui/grid'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -210,6 +211,7 @@ export function WorkspaceOnboardingHubBlock({
   ...props
 }: WorkspaceOnboardingHubBlockProps) {
   const toast = useToast()
+  const fireConfetti = useConfetti()
   const [steps, setSteps] = React.useState<OnboardingStep[]>(initialSteps)
   const [selectedVote, setSelectedVote] = React.useState<string | undefined>(undefined)
 
@@ -221,6 +223,7 @@ export function WorkspaceOnboardingHubBlock({
     const target = steps.find((s) => s.id === id)
     setSteps((prev) => prev.map((s) => (s.id === id ? { ...s, completed } : s)))
     onStepToggle?.(id, completed)
+    if (completed && steps.every((s) => s.id === id || s.completed)) fireConfetti({ preset: 'cannons' })
     if (target) {
       toast({
         title: completed ? `已完成「${target.title}」` : `已恢复待办「${target.title}」`,

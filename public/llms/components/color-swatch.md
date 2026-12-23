@@ -20,6 +20,7 @@ npx shadcn@latest add @glaze/color-swatch
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
+| [ColorPicker](/llms/components/color-picker.md) | Any color is allowed |
 | [RadioGroup](/llms/components/radio-group.md) | When options are text descriptions rather than visual color swatches |
 
 ## Keyboard & Reduced Motion

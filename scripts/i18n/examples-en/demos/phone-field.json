@@ -1,0 +1,17 @@
+{
+  "+8613800138000": "+12025550143",
+  "['CN', 'HK', 'SG', 'JP']": "['US', 'GB', 'SG', 'JP']",
+  "紧急联系人电话": "Emergency contact",
+  "收货电话": "Delivery phone",
+  "联系电话": "Phone",
+  "请填写电话": "Enter a phone number",
+  "手机号": "Phone number",
+  "+861380013": "+1202555",
+  "保存": "Save",
+  "未填写": "Empty",
+  "校验": "Validation",
+  "位数不对时不能提交，原因显示在 FieldError 里。": "A number with missing digits can’t be submitted; FieldError says why.",
+  "限定国家和地区": "Limit the countries",
+  "国际格式": "International format",
+  "输入框里始终带国家代码，粘贴其他国家的号码会自动切换。": "The country code stays in the input; pasting a number from another country switches to it."
+}

@@ -24,6 +24,7 @@ import { DevOpsReleaseGateBlock } from '@/components/blocks/devops-release-gate-
 import { FileBrowserBlock } from '@/components/blocks/file-browser-block'
 import { FinancePnlJournalBlock } from '@/components/blocks/finance-pnl-journal-block'
 import { FinanceTransferFxBlock } from '@/components/blocks/finance-transfer-fx-block'
+import { GanttBlock } from '@/components/blocks/gantt-block'
 import { KanbanBoardBlock } from '@/components/blocks/kanban-board-block'
 import { MarketOverviewBlock } from '@/components/blocks/market-overview-block'
 import { NotificationsInboxBlock } from '@/components/blocks/notifications-inbox-block'
@@ -67,6 +68,7 @@ export const BLOCK_PREVIEW_RENDERERS: BlockPreviewRenderers = {
   'file-browser-block': () => <FileBrowserBlock />,
   'notifications-inbox-block': () => <NotificationsInboxBlock />,
   'kanban-board-block': () => <KanbanBoardBlock />,
+  'gantt-block': () => <GanttBlock today={new Date(2026, 10, 19)} />,
   'sortable-list-block': () => <SortableListBlock />,
   'schedule-assign-block': () => <ScheduleAssignBlock />,
   'workspace-approval-center-block': () => <WorkspaceApprovalCenterBlock />,

@@ -66,13 +66,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ## 3. Install Components, Cards, Blocks, or Full Pages
 
 ```bash
-# Install UI primitives & charts (124 available)
+# Install UI primitives & charts (142 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
-# Install Bento business cards (171 available)
+# Install Bento business cards (177 available)
 npx shadcn@latest add @glaze/status-card @glaze/area-trend-card @glaze/data-table-card
 
-# Install reusable composite Blocks (49 available)
+# Install reusable composite Blocks (50 available)
 npx shadcn@latest add @glaze/auth-login-block @glaze/data-management-block @glaze/calendar-booking-block
 
 # Install a complete application Page (19 available)
@@ -100,9 +100,9 @@ npx shadcn@latest add @glaze/page-mail-desk
 ## Four-Layer Architecture & Top-Down Lookup Protocol
 Before writing any custom UI, check existing Glaze assets in **top-down order** using [the compact catalog](/llms/catalog-compact.md):
 1. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
-2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 49 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
-3. **Cards** (`@/components/cards/*`, URL `/cards`): 171 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
-4. **UI Components** (`@/components/ui/*`): 124 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
+2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 50 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
+3. **Cards** (`@/components/cards/*`, URL `/cards`): 177 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
+4. **UI Components** (`@/components/ui/*`): 142 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
 - Default font stacks (all SIL OFL): `--font-display` and `--font-sans` pair `IBM Plex Sans` with `Noto Sans SC` (falling back to native OS fonts when webfonts are not loaded); `--font-mono` pairs `IBM Plex Mono` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
@@ -183,7 +183,7 @@ These apply in any UI language.
 ## Accessibility & Reduced Motion Contract
 - With **reduced motion**, `@media (prefers-reduced-motion: reduce)` disables CSS transitions and keyframes. Motion components check `useReducedMotion()` or `useReducedMotionPreference()`. Recharts charts use `useChartAnimate(animate)` from `@/components/ui/chart` to turn off SVG animations.
 - For **keyboard navigation in charts**, pass a nonempty `a11ySummary` array to `ChartContainer` to enable focus and `aria-live="polite"` announcements. `LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `ComposedChart`, and `WaterfallChart` supply it for their data. Use ← / ↑ for the previous point, → / ↓ for the next, and Home / End for the first or last. Esc clears the active point and keeps focus on the chart.
-- To **reorder items with the keyboard**, focus a `SortableListBlock` handle or a `KanbanBoardBlock` task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. See [the selection guide](/llms/selection-guide.md) for focus and announcement behavior.
+- To **reorder items with the keyboard**, focus a `SortableList` handle or a `KanbanBoardBlock` task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. In `GanttBlock`, focus a bar and use ← / → to move it, Shift + ← / → to change its end date, and ↑ / ↓ to go to another task. See [the selection guide](/llms/selection-guide.md) for focus and announcement behavior.
 
 ---
 
@@ -272,30 +272,30 @@ export function DailyDashboard() {
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **19 Pages**, **50 Blocks**, **177 Cards**, and **142 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
 
 1. **Full Page?** Check the 19 Pages first for reference layouts, navigation shells, and palette recipes.
-2. **Business Section / Workflow?** Check the 49 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
-3. **Bento Card / Widget?** Check the 171 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
-4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 124 UI primitives.
+2. **Business Section / Workflow?** Check the 50 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
+3. **Bento Card / Widget?** Check the 177 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
+4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 142 UI primitives.
 
 ## Intent-to-Asset Routing (Start Here)
 
 | User Requirement / Intent | Check Block First | Check Card Next | Atomic UI Fallback |
 | --- | --- | --- | --- |
 | Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `password-field`, `otp-field`, `questionnaire`, `stepper` |
-| Dashboard KPIs & metrics | `dashboard-kpi-overview-block`, `analytics-growth-block` | `metric-card`, `spark-metric-card`, `multi-metric-card`, `hero-metric-card`, `compare-card` | `tile`, `rolling-number`, `spark-chart` |
+| Dashboard KPIs & metrics | `dashboard-kpi-overview-block`, `analytics-growth-block` | `metric-card`, `spark-metric-card`, `multi-metric-card`, `hero-metric-card`, `compare-card`, `globe-visitors-card` | `tile`, `rolling-number`, `spark-chart`, `date-picker`, `globe` |
 | CRUD admin table + drawer | `data-management-block`, `audit-log-block`, `csv-import-block` | `data-table-card` | `data-table`, `drawer`, `dialog`, `action-bar` |
-| Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-summary-card` | `meter`, `progress`, `tabs`, `table` |
-| Order fulfillment & catalog | `commerce-order-fulfillment-block`, `commerce-product-catalog-block` | `order-tracking-card` | `stepper`, `data-table`, `inline-edit`, `drawer`, `carousel`, `lightbox` |
-| Approvals, polls, onboarding, reviews | `workspace-approval-center-block`, `workspace-onboarding-hub-block`, `workspace-review-comments-block` | `approval-request-card`, `poll-card`, `nps-score-card`, `checklist-card` | `drawer`, `checkbox`, `questionnaire`, `trigger-menu`, `action-bar`, `status-pill` |
-| Project Kanban, backlog, roadmap, schedule | `kanban-board-block`, `sortable-list-block`, `workspace-roadmap-block`, `schedule-assign-block`, `calendar-booking-block` | `kanban-mini-card`, `gantt-schedule-card`, `phase-timeline-card`, `schedule-agenda-card`, `calendar-card` | `calendar`, `date-picker`, `time-field`, `timeline`, `stepper` |
-| Settings, team RBAC, API keys, integrations | `settings-account-block`, `team-members-block`, `roles-permissions-block`, `settings-api-webhooks-block`, `settings-integrations-block` | `api-key-card`, `webhook-retry-card`, `members-card`, `quick-settings-card` | `switch`, `key-value-list`, `copy-button`, `action-bar` |
-| AI chat, agent ops, RAG, eval, playground | `ai-chat-workbench-block`, `ai-agent-ops-block`, `ai-knowledge-rag-block`, `ai-eval-guardrail-block`, `ai-prompt-playground-block` | `ai-prompt-bar-card`, `ai-approval-card`, `ai-token-budget-card`, `ai-agent-status-card`, `ai-voice-card`, `ai-guardrail-card`, `ai-clarify-card`, `ai-plan-queue-card`, `ai-sources-card` | `ai-conversation`, `ai-prompt-input`, `ai-reasoning`, `ai-chain-of-thought`, `ai-tool-call`, `ai-trace-waterfall`, `ai-diff-review`, `ai-artifact` |
+| Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-summary-card` | `credit-card-field`, `phone-field`, `qr-code`, `meter`, `progress`, `tabs`, `table` |
+| Order fulfillment & catalog | `commerce-order-fulfillment-block`, `commerce-product-catalog-block` | `order-tracking-card`, `member-code-card` | `stepper`, `data-table`, `barcode`, `matrix-code`, `inline-edit`, `drawer`, `carousel`, `lightbox` |
+| Approvals, polls, onboarding, reviews | `workspace-approval-center-block`, `workspace-onboarding-hub-block`, `workspace-review-comments-block` | `approval-request-card`, `poll-card`, `nps-score-card`, `checklist-card` | `drawer`, `checkbox`, `questionnaire`, `trigger-menu`, `action-bar`, `status-pill`, `confetti` |
+| Project Kanban, Gantt chart, backlog, roadmap, schedule | `gantt-block`, `kanban-board-block`, `sortable-list-block`, `workspace-roadmap-block`, `schedule-assign-block`, `calendar-booking-block` | `kanban-mini-card`, `gantt-schedule-card`, `phase-timeline-card`, `schedule-agenda-card`, `calendar-card` | `sortable-list`, `calendar`, `date-picker`, `week-picker`, `month-picker`, `time-field`, `timeline`, `stepper` |
+| Settings, team RBAC, API keys, integrations | `settings-account-block`, `team-members-block`, `roles-permissions-block`, `settings-api-webhooks-block`, `settings-integrations-block` | `api-key-card`, `webhook-retry-card`, `members-card`, `quick-settings-card`, `brand-color-card` | `switch`, `phone-field`, `color-picker`, `qr-code`, `key-value-list`, `copy-button`, `action-bar` |
+| AI chat, agent ops, RAG, eval, playground | `ai-chat-workbench-block`, `ai-agent-ops-block`, `ai-knowledge-rag-block`, `ai-eval-guardrail-block`, `ai-prompt-playground-block` | `ai-prompt-bar-card`, `ai-approval-card`, `ai-token-budget-card`, `ai-agent-status-card`, `ai-voice-card`, `ai-guardrail-card`, `ai-clarify-card`, `ai-plan-queue-card`, `ai-sources-card` | `ai-conversation`, `ai-prompt-input`, `ai-reasoning`, `ai-chain-of-thought`, `ai-tool-call`, `ai-trace-waterfall`, `ai-diff-review`, `ai-artifact`, `scrub-slider` |
 | DevOps, CI/CD, on-call, logs, topology | `devops-release-gate-block`, `ops-incident-command-block`, `ops-cicd-console-block`, `topology-health-panel-block` | `status-card`, `uptime-strip-card`, `code-deploy-card`, `pipeline-run-card`, `live-log-stream-card`, `on-call-card`, `ssl-cert-expiry-card`, `server-resource-card` | `topology-canvas`, `topology-node`, `topology-edge`, `topology-inspector`, `json-viewer`, `hold-button` |
-| Finance, trading, portfolio, FX | `stock-trading-block`, `market-overview-block`, `portfolio-overview-block`, `finance-transfer-fx-block`, `finance-pnl-journal-block` | `quote-card`, `portfolio-summary-card`, `sector-heatmap-card`, `order-book-card`, `market-movers-card`, `currency-converter-card`, `bank-card-card`, `savings-goal-card` | `waterfall-chart`, `sankey-chart`, `treemap-chart`, `composed-chart`, `heatmap-chart` |
-| Social, creator profile, landing showcase | `social-creator-hub-block`, `social-feed-composer-block`, `social-landing-showcase-block` | `profile-card`, `social-follower-card`, `social-platform-row-card`, `social-qr-card`, `social-github-contrib-card`, `rating-card` | `avatar`, `hue-tag`, `rating`, `feature-icon`, `carousel`, `lightbox`, `aspect-ratio` |
-| Smart home, personal OS, life tracking | `dashboard-arrange-block`, `dashboard-command-search-block` | `weather-card`, `weather-forecast-card`, `temperature-card`, `power-flow-card`, `floor-plan-sensor-card`, `media-player-card`, `pomodoro-card`, `habit-tracker-card`, `streak-card`, `countdown-card`, `flight-route-card` | `slider`, `switch`, `segmented-control`, `command` |
+| Finance, trading, portfolio, FX | `stock-trading-block`, `market-overview-block`, `portfolio-overview-block`, `finance-transfer-fx-block`, `finance-pnl-journal-block` | `quote-card`, `portfolio-summary-card`, `sector-heatmap-card`, `order-book-card`, `market-movers-card`, `currency-converter-card`, `bank-card-card`, `swipe-transfer-card`, `savings-goal-card` | `iban-field`, `swipe-to-confirm`, `waterfall-chart`, `sankey-chart`, `treemap-chart`, `composed-chart`, `heatmap-chart` |
+| Social, creator profile, landing showcase | `social-creator-hub-block`, `social-feed-composer-block`, `social-landing-showcase-block` | `profile-card`, `social-follower-card`, `social-platform-row-card`, `social-qr-card`, `social-github-contrib-card`, `rating-card` | `avatar`, `emoji-picker`, `qr-code`, `hue-tag`, `rating`, `feature-icon`, `carousel`, `lightbox`, `aspect-ratio` |
+| Smart home, personal OS, life tracking | `dashboard-arrange-block`, `dashboard-command-search-block` | `weather-card`, `weather-forecast-card`, `temperature-card`, `power-flow-card`, `floor-plan-sensor-card`, `media-player-card`, `pomodoro-card`, `habit-tracker-card`, `streak-card`, `countdown-card`, `flight-route-card`, `event-ticket-card`, `photo-adjust-card` | `slider`, `scrub-slider`, `switch`, `segmented-control`, `command` |
 | Inbox, notifications, file browser | `split-inbox-block`, `notifications-inbox-block`, `file-browser-block` | `notification-digest-card`, `file-list-card`, `file-dropzone-card`, `chat-preview-card` | `resizable`, `tree-view`, `breadcrumb`, `overflow-list`, `file-upload`, `scroll-area` |
 
 ## Do Not Reinvent (Common Hand-Rolled UI vs. Existing Glaze Assets)
@@ -308,6 +308,10 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | Custom API key / secret mask + copy row | `KeyValueList` (`@glaze/key-value-list`), `CopyButton`, or `ApiKeyCard` |
 | Custom collapsible JSON payload viewer | `JsonViewer` (`@glaze/json-viewer`) |
 | Custom hold-to-confirm destructive button | `HoldButton` (`@glaze/hold-button`) or `HoldActionCard` |
+| Custom slide / swipe-to-confirm control for payments or transfers | `SwipeToConfirm` (`@glaze/swipe-to-confirm`) or `SwipeTransferCard` |
+| Custom Gantt chart or draggable task timeline | `GanttBlock` (`@glaze/gantt-block`) |
+| Custom drag-to-reorder list wired to dnd-kit | `SortableList` (`@glaze/sortable-list`) or `SortableListBlock` |
+| Custom draggable, resizable, or minimizable tool window | `FloatingPanel` (`@glaze/floating-panel`) |
 | Custom floating bulk-selection bottom bar | `ActionBar` (`@glaze/action-bar`) |
 | Custom empty state / loading skeleton | `EmptyState` (`@glaze/empty-state`) / `Skeleton` (`@glaze/skeleton`) |
 | Custom click-to-edit inline title/cell | `InlineEdit` (`@glaze/inline-edit`) |
@@ -315,6 +319,14 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | Custom search box inside a dropdown or menu | `SelectFilterProvider` (`@glaze/select`) / `MenuFilterProvider` (`@glaze/menu`) |
 | Custom always-visible selectable list | `Listbox` (`@glaze/listbox`) |
 | Custom hour / minute inputs or `<input type="time">` | `TimeField` (`@glaze/time-field`) |
+| Custom week, month, quarter, or year picker | `WeekPicker` (`@glaze/week-picker`), `MonthPicker` (`@glaze/month-picker`), `QuarterPicker` (`@glaze/quarter-picker`), `YearPicker` (`@glaze/year-picker`), each with an `XxxRangePicker`; put the calendar in the content part for a popup, or straight in the root to keep it on the page |
+| Custom phone input with a country or dial-code select | `PhoneField` (`@glaze/phone-field`) |
+| Custom card number, expiry, and CVC fields | `CreditCardField` (`@glaze/credit-card-field`) |
+| Custom grouped IBAN or bank account input | `IbanField` (`@glaze/iban-field`) |
+| Custom numeric parameter row that you drag to change | `ScrubSlider` (`@glaze/scrub-slider`) |
+| Custom color picker or `<input type="color">` | `ColorPicker` (`@glaze/color-picker`), or `ColorSwatch` for a fixed palette |
+| Custom emoji grid or search popup | `EmojiPicker` (`@glaze/emoji-picker`) |
+| Custom QR code, barcode, or Data Matrix image, or a remote QR API | `QrCode` (`@glaze/qr-code`), `Barcode` (`@glaze/barcode`), `MatrixCode` (`@glaze/matrix-code`) |
 | Custom 6-digit verification code inputs | `OTPField` (`@glaze/otp-field`) or `OtpVerifyCard` |
 | Custom @ mention, # reference, or / command popup in a textarea | `TriggerMenu` (`@glaze/trigger-menu`) |
 | Custom one-question-at-a-time survey or onboarding form | `Questionnaire` (`@glaze/questionnaire`) |
@@ -325,6 +337,8 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | Custom +N overflow for tags, filters, or paths | `OverflowList` (`@glaze/overflow-list`) |
 | Custom star rating widget | `Rating` (`@glaze/rating`) or `RatingCard` |
 | Custom status badge or category chip | `StatusPill` (5 statuses) / `HueTag` (9 pastel hues) |
+| Custom confetti or success celebration | `Confetti`, `ConfettiButton`, or `useConfetti` (`@glaze/confetti`) |
+| Custom WebGL or SVG globe with markers | `Globe` (`@glaze/globe`) or `GlobeVisitorsCard` |
 | Custom animated counter / rolling digits | `RollingNumber` (`@glaze/rolling-number`) |
 | Custom timeline or multi-step wizard bar | `Timeline` / `Stepper` or `EventTimelineCard` / `StepsCard` |
 | Custom AI thinking, tool call, approval, diff, or trace UI | `AiReasoning`, `AiToolCall`, `AiConfirmation`, `AiDiffReview`, `AiTraceWaterfall`, `AiGuardrail` |
@@ -340,6 +354,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | [Combobox](/llms/components/combobox.md) | Searchable single-select on large lists, or chip multi-select (ComboboxTagInput) | Users can keep arbitrary text outside the list (use Autocomplete) |
 | [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions | Value must be constrained to predefined options (use Combobox / Select) |
 | [TriggerMenu](/llms/components/trigger-menu.md) | Mentions, item links, and commands typed inside longer text with @, #, or / | Suggestions are for the whole input (use Autocomplete) |
+| [EmojiPicker](/llms/components/emoji-picker.md) | Adding emoji to chat and comments, or reacting to messages | Only a few fixed reactions are offered (use ToggleGroup) |
 | [Menu](/llms/components/menu.md) | Button-triggered action commands and nested submenus, searchable when long (MenuFilterProvider) | Selecting a form value displayed on the trigger (use Select) |
 | [ContextMenu](/llms/components/context-menu.md) | Right-click actions on table rows, nodes, or canvas items | Needs an always-visible button for touch devices (use Menu) |
 | [Command](/llms/components/command.md) | Global search, navigation, and command execution palette | Dropdown filter for a single form field (use Combobox) |
@@ -354,6 +369,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | [AlertDialog](/llms/components/alert-dialog.md) | Destructive confirmation that cannot be dismissed via backdrop click | Regular dismissible form modal (use Dialog) |
 | [Drawer](/llms/components/drawer.md) | Detail side panels, long filter panels, or mobile bottom sheets | Persistent left navigation that does not overlay the canvas (use Sidebar) |
 | [Popover](/llms/components/popover.md) | Anchored floating card with forms, sliders, or interactive buttons | Single-line read-only text hint (use Tooltip) |
+| [FloatingPanel](/llms/components/floating-panel.md) | Window people move and resize while using the page | It must be dealt with before going on (use Dialog) |
 | [PreviewCard](/llms/components/preview-card.md) | Read-only summary card on hovering links or usernames | Overlay contains interactive buttons or inputs (use Popover) |
 | [Lightbox](/llms/components/lightbox.md) | Full-screen viewing of an image from its thumbnail, with zoom and gallery navigation | The image comes with a form or a task flow (use Dialog) |
 | [Tooltip](/llms/components/tooltip.md) | One-line plain text hint for icon buttons or truncated text | Contains links, buttons, or multi-line rich content (use Popover / PreviewCard) |
@@ -378,6 +394,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | --- | --- | --- |
 | [Button](/llms/components/button.md) | Standard action triggers and ButtonGroup compositions | High-risk accidental-click guard (use HoldButton) or pure copy (use CopyButton) |
 | [HoldButton](/llms/components/hold-button.md) | In-place press-and-hold confirmation for destructive actions | Needs detailed consequence copy or typed confirmation (use AlertDialog) |
+| [SwipeToConfirm](/llms/components/swipe-to-confirm.md) | Payments and transfers on phones that run only after a full swipe | On desktop, or where only a button fits (use HoldButton) |
 | [CopyButton](/llms/components/copy-button.md) | One-click text copy with automatic copied feedback | Standard submit or navigation actions (use Button) |
 | [Switch](/llms/components/switch.md) | Immediate two-state settings that apply on toggle | Requires form submit or table multi-select (use Checkbox) |
 | [Checkbox](/llms/components/checkbox.md) | Form opt-ins, multi-row selection, and parent-child indeterminate states | Immediate system setting toggle (use Switch) |
@@ -394,13 +411,22 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | [NumberField](/llms/components/number-field.md) | Exact numbers with step, min/max bounds, and stepper buttons | Visual range dragging (use Slider) or digit strings like phone numbers (use Input) |
 | [OTPField](/llms/components/otp-field.md) | Fixed-length segmented entry for verification or TOTP codes | Variable-length text (use Input) or passwords (use PasswordField) |
 | [PasswordField](/llms/components/password-field.md) | Password and token entry with a show / hide button | Fixed-length verification codes (use OTPField) |
+| [PhoneField](/llms/components/phone-field.md) | Phone numbers from any country, stored as +86… | Entering the code from a text message (use OTPField) |
+| [CreditCardField](/llms/components/credit-card-field.md) | Number, expiry, and security code of the card that pays | Entering the bank account that receives money (use IbanField) |
+| [IbanField](/llms/components/iban-field.md) | Accounts that receive money in Europe, the Middle East, and other IBAN regions | Entering the credit card that pays (use CreditCardField) |
 | [InlineEdit](/llms/components/inline-edit.md) | Read-first titles or notes edited in place on click | Always-editable standard form fields (use Input) |
 | [Slider](/llms/components/slider.md) | Single or range dragging along a continuous or marked scale (SliderMarks) | Exact digit entry over a wide span (use NumberField) |
+| [ScrubSlider](/llms/components/scrub-slider.md) | Rows of numbers in a settings panel, dragged or typed | You need tick labels or a two-ended range (use Slider) |
 | [TimeField](/llms/components/time-field.md) | Typing a time of day part by part, with optional limits | Only fixed time slots are allowed (use Select) |
-| [DatePicker](/llms/components/date-picker.md) | Form field opening a popover for single date or date-range picking | Calendar must stay visible inline on the page (use Calendar) |
-| [Calendar](/llms/components/calendar.md) | Inline month grid for booking pages or schedule sidebars | Standard form date input (use DatePicker) |
+| [DatePicker](/llms/components/date-picker.md) | A day or a range of days, with clearing and shortcuts | Only whole weeks, months, quarters, or years count (use WeekPicker and the like) |
+| [WeekPicker](/llms/components/week-picker.md) | Whole weeks, such as weekly reports and shift plans | The range starts or ends mid-week (use DateRangePicker) |
+| [MonthPicker](/llms/components/month-picker.md) | Whole months, such as bills and budgets | A specific day matters (use DatePicker) |
+| [QuarterPicker](/llms/components/quarter-picker.md) | Quarters, such as financial reports and OKRs | A specific day matters (use DatePicker) |
+| [YearPicker](/llms/components/year-picker.md) | Years alone, such as annual reports and graduation years | The span of years is very wide (type it in a NumberField) |
+| [Calendar](/llms/components/calendar.md) | Inline month grid for booking pages or schedule sidebars | It is a form field, or needs clearing and shortcuts (use DatePicker) |
 | [Questionnaire](/llms/components/questionnaire.md) | Onboarding, requirement gathering, and surveys that ask one question at a time | All fields should be visible at once (use Form) or a chat needs one follow-up (use AiClarifyingQuestion) |
 | [FileUpload](/llms/components/file-upload.md) | Drag-and-drop uploads with type/size validation and file queue | Attaching files inside an AI chat composer (use AiPromptInput) |
+| [ColorPicker](/llms/components/color-picker.md) | Any color, by eye, by value, or from the screen | Only a few fixed colors are allowed (use ColorSwatch) |
 
 ## Navigation, Flows & Structured Data
 
@@ -415,6 +441,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | [Timeline](/llms/components/timeline.md) | Chronological release history, shipment tracking, or audit feeds | Guided sequential workflow steps (use Stepper) |
 | [Table](/llms/components/table.md) | Lightweight static 2D tabular data | Needs sorting, filtering, pagination, and bulk actions (use DataTable) |
 | [DataTable](/llms/components/data-table.md) | Full admin tables (sort / filter / paginate / column toggle / ActionBar) | Simple non-interactive table (use Table) |
+| [SortableList](/llms/components/sortable-list.md) | Reordering items by dragging or from the keyboard | Rows are sorted by a column (use DataTable) |
 | [KeyValueList](/llms/components/key-value-list.md) | Single-object property list with copy and secret masking | Debugging nested arbitrary JSON payloads (use JsonViewer) |
 | [JsonViewer](/llms/components/json-viewer.md) | Payload debugging with type coloring, fold counts, and JSONPath copy | Flat user-facing object properties (use KeyValueList) |
 | [TreeView](/llms/components/tree-view.md) | Irregular multi-level hierarchies like file trees or org charts | Fixed 1–2 level app navigation (use Sidebar) |
@@ -472,7 +499,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | --- | --- | --- |
 | Base UI Overlays & Selection | Tab and Shift + Tab cycle within modal dialogs and drawers, including AlertDialog. Popover closes by default when focus leaves. In Menu, Select, and Combobox, ↑ / ↓ highlight an item and Enter activates it. Esc dismisses the popup | Automatically disables CSS transitions under prefers-reduced-motion: reduce |
 | Recharts Charts | Focus the chart. Use ← / ↑ for the previous point and → / ↓ for the next. Home and End jump to the first and last points. Esc clears the active point and keeps focus on the chart | useChartAnimate disables Recharts animation; aria-live="polite" announces the active data point |
-| Drag & Drop Blocks | Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control | An aria-live="polite" region announces pickup, movement, drop, and cancellation. Keyboard focus follows the task across columns |
+| Drag & Drop, Kanban & Gantt | Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. In the Gantt chart, focus a bar and use ← / → to move it, Shift + ← / → to change its end date, and ↑ / ↓ to go to another task | An aria-live="polite" region announces pickup, movement, drop, and cancellation. Keyboard focus follows the task across columns |
 | Motion Components | Use Tab to focus a button and Enter or Space to activate it. RollingNumber only displays a number | With reduced motion, content appears immediately or stays still |
 
 ---
@@ -505,7 +532,7 @@ Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs fra
 
 ---
 
-# Glaze 49 Reusable Business Blocks
+# Glaze 50 Reusable Business Blocks
 
 Blocks are multi-component composite business sections built on top of Glaze UI primitives and Cards (inspired by shadcn Blocks). View standalone at `/view/blocks/<slug>` or install via `npx shadcn@latest add @glaze/<slug>`.
 
@@ -522,6 +549,7 @@ Blocks are multi-component composite business sections built on top of Glaze UI 
 | Resizable Split Inbox Block | `SplitInboxBlock` | workspace | `npx shadcn@latest add @glaze/split-inbox-block` | Resizable split inbox with thread list on the left and message viewer/reply on the right. |
 | Topology & Health Panel Block | `TopologyHealthPanelBlock` | ops | `npx shadcn@latest add @glaze/topology-health-panel-block` | Service topology map paired with health metrics and fault simulation. |
 | Drag-and-Drop Kanban Board | `KanbanBoardBlock` | workspace | `npx shadcn@latest add @glaze/kanban-board-block` | Drag-and-drop multi-column task board. |
+| Gantt Chart | `GanttBlock` | workspace | `npx shadcn@latest add @glaze/gantt-block` | Project schedule with a task tree, dependency lines and milestones. |
 | Sortable Priority List | `SortableListBlock` | workspace | `npx shadcn@latest add @glaze/sortable-list-block` | Drag-to-prioritize backlog list with automatic capacity cutoff line. |
 | Arrangeable Dashboard Grid | `DashboardArrangeBlock` | dashboard | `npx shadcn@latest add @glaze/dashboard-arrange-block` | Editable dashboard grid supporting card drag-reordering and width resizing. |
 | Drag-to-Assign Shift Schedule | `ScheduleAssignBlock` | workspace | `npx shadcn@latest add @glaze/schedule-assign-block` | Drag-to-assign shift roster mapping team members to time slots. |
@@ -563,7 +591,7 @@ Blocks are multi-component composite business sections built on top of Glaze UI 
 
 ---
 
-# Glaze 171 Specialized Cards Catalog
+# Glaze 177 Specialized Cards Catalog
 
 Cards are specialized Bento components on the same dimension as UI components. Install any card via `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`.
 
@@ -608,6 +636,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | S37 | `SslCertExpiryCard` | `@glaze/ssl-cert-expiry-card` | S | ops | SSL Certificate — Domain · days left · auto-renew status · expiry bar |
 | S38 | `SavingsGoalCard` | `@glaze/savings-goal-card` | S | finance | Savings Goal — Saved amount · target percentage · progress bar · monthly contribution |
 | S39 | `PollCard` | `@glaze/poll-card` | S | workspace | Quick Poll — Question · votable option bars · live percentages and vote counts |
+| S40 | `BrandColorCard` | `@glaze/brand-color-card` | S | controls | Brand Color — Color sample · contrast ratio · color picker |
 | W1 | `AreaTrendCard` | `@glaze/area-trend-card` | W | charts | Area Trend — Single or stacked area chart · current value · legend |
 | W2 | `LineTrendCard` | `@glaze/line-trend-card` | W | charts | Line Trend & Target — Dual-line comparison or target reference line · status pill |
 | W3 | `AppLauncherCard` | `@glaze/app-launcher-card` | W | controls | App Launcher — 8-tile colorful app shortcut grid |
@@ -663,6 +692,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | W53 | `OnCallCard` | `@glaze/on-call-card` | W | ops | On-Call Rotation — Primary/backup responder avatars · handoff countdown · page button |
 | W54 | `ApprovalRequestCard` | `@glaze/approval-request-card` | W | workspace | Approval Request — Requester avatar · summary · amount/scope · approve/reject actions |
 | W55 | `NpsScoreCard` | `@glaze/nps-score-card` | W | metrics | NPS Score — NPS figure · promoter/passive/detractor 3-segment distribution bar |
+| W56 | `MemberCodeCard` | `@glaze/member-code-card` | W | commerce | Membership Barcode — Brand and level · points · barcode |
+| W57 | `SwipeTransferCard` | `@glaze/swipe-transfer-card` | W | finance | Transfer Confirmation — Recipient and account · amount · slide to confirm |
 | T1 | `BarListCard` | `@glaze/bar-list-card` | T | metrics | Ranked Bar List — Total metric · ranked horizontal progress rows |
 | T2 | `EventTimelineCard` | `@glaze/event-timeline-card` | T | workspace | Event Timeline — Timestamps · status dots · event descriptions |
 | T3 | `BarTrendCard` | `@glaze/bar-trend-card` | T | charts | Bar Trend — Headline number · single or stacked vertical bar chart |
@@ -685,6 +716,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | T20 | `OrderBookCard` | `@glaze/order-book-card` | T | finance | Order Book — 5 ask depth levels · last price and spread · 5 bid depth levels |
 | T21 | `TransactionListCard` | `@glaze/transaction-list-card` | T | finance | Transactions — Type icon · title/memo · signed amount · timestamp |
 | T22 | `InvoiceHistoryCard` | `@glaze/invoice-history-card` | T | commerce | Invoice History — Billing period · amount · payment status pill · invoice download |
+| T23 | `EventTicketCard` | `@glaze/event-ticket-card` | T | life | Event Ticket — Event and venue · date and seat · entry QR code |
+| T24 | `PhotoAdjustCard` | `@glaze/photo-adjust-card` | T | controls | Photo Adjustments — Photo preview · exposure, contrast, and saturation · reset |
 | L1 | `HeroMetricCard` | `@glaze/hero-metric-card` | L | metrics | Hero Metric — Dark surface · trend line · 3 secondary metrics |
 | L2 | `DonutChartCard` | `@glaze/donut-chart-card` | L | charts | Donut Chart — Multi-segment donut · center total · legend |
 | L3 | `ItemListCard` | `@glaze/item-list-card` | L | workspace | Item List — Icons · titles · status pill rows |
@@ -719,6 +752,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | L32 | `HoldingsCard` | `@glaze/holdings-card` | L | finance | Holdings — Share quantity · cost vs market price · unrealized PnL · weight bars |
 | L33 | `OnboardingChecklistCard` | `@glaze/onboarding-checklist-card` | L | workspace | Onboarding Checklist — Activation progress bar · interactive step checklist and quick actions |
 | L34 | `GeoRegionCard` | `@glaze/geo-region-card` | L | charts | Regional Distribution — Region code badges · proportional bars · values and YoY change |
+| L35 | `GlobeVisitorsCard` | `@glaze/globe-visitors-card` | L | charts | Live Visitors — People online · list of cities · draggable globe |
 | F1 | `DataTableCard` | `@glaze/data-table-card` | F | workspace | Data Table — Full-width table with sorting, search, filters, and column visibility |
 | F2 | `HierarchyCard` | `@glaze/hierarchy-card` | F | ops | Hierarchy Tree — Root node · branching child node tree |
 | F3 | `PhaseTimelineCard` | `@glaze/phase-timeline-card` | F | workspace | Phase Timeline — Horizontal milestone nodes with connecting track |
@@ -743,7 +777,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 ---
 
-# UI Components API Reference (124 Components)
+# UI Components API Reference (142 Components)
 
 ## Grid — `@glaze/grid`
 
@@ -1055,6 +1089,53 @@ Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
 
 **Data Attributes:** `data-surface` (Surface background (soft | white))
 
+## QrCode — `@glaze/qr-code`
+
+Vector QR code with a choice of shape, color, and logo.
+- Install: `npx shadcn@latest add @glaze/qr-code`
+- Import: `import { QrCode, QrCodeLogo, QrCodeOverlay } from '@/components/ui/qr-code'`
+- Registry Deps: @glaze/code-image, @glaze/style, @glaze/tokens
+- When to use: Scan to sign in, join, pay, or connect to Wi-Fi; Codes to print or download; save them with downloadCodeImage
+- Alternatives: Barcode (Shipping labels and product numbers read by a scanner); MatrixCode (Parts, medicine, or tickets that require another format); CopyButton (People open the link on this device)
+
+**QrCode Props:**
+- `value: string` (required) — Text or link in the code
+- `level: QrCodeLevel` — Error correction, from L (7% can be covered) to H (30%). H when there is something on top of the code, otherwise M
+- `shape: QrCodeShape` = `'rounded'` — Shape of the modules
+- `hue: Hue | 'ink'` = `'ink'` — Color of the modules; always the dark shade, so it still scans
+
+**Data Attributes:** `data-invalid` (Present when the content is too long to encode)
+
+## Barcode — `@glaze/barcode`
+
+One-dimensional barcode in Code 128, EAN-13, and other formats.
+- Install: `npx shadcn@latest add @glaze/barcode`
+- Import: `import { Barcode, BarcodeBars, BarcodeValue } from '@/components/ui/barcode'`
+- Registry Deps: @glaze/style
+- When to use: Shipping labels, stock tags, and member cards read by a scanner; EAN and UPC codes on product packaging
+- Alternatives: QrCode (People scan it with a phone, or it holds a link); MatrixCode (There is little room for a lot of content)
+
+**Barcode Props:**
+- `value: string` (required) — Content of the barcode; each format accepts its own characters and length
+- `format: BarcodeFormat` = `'code128'` — Barcode standard: code128 for any text, ean13 / upca for retail goods, itf14 for cartons, gs1-128 for logistics
+
+**Data Attributes:** `data-format` (Barcode format), `data-invalid` (Present when the content does not fit the format)
+
+## MatrixCode — `@glaze/matrix-code`
+
+Data Matrix, Aztec, and PDF417 codes.
+- Install: `npx shadcn@latest add @glaze/matrix-code`
+- Import: `import { MatrixCode } from '@/components/ui/matrix-code'`
+- Registry Deps: @glaze/code-image, @glaze/style
+- When to use: Marks on parts and medicine (Data Matrix); Transit tickets (Aztec), boarding passes and IDs (PDF417)
+- Alternatives: QrCode (No format is required and people scan it with a phone); Barcode (Short numbers read by a scanner)
+
+**MatrixCode Props:**
+- `value: string` (required) — Content of the code
+- `format: MatrixCodeFormat` = `'data-matrix'` — Code standard: data-matrix for small parts and medicine, aztec for tickets, pdf417 for IDs and boarding passes
+
+**Data Attributes:** `data-format` (data-matrix, aztec, or pdf417), `data-invalid` (Present when the content is too long or has unsupported characters)
+
 ## Button — `@glaze/button`
 
 Pill-shaped button in 7 variants with ButtonGroup composition.
@@ -1083,11 +1164,11 @@ Pill-shaped button in 7 variants with ButtonGroup composition.
 
 Single-line text input with optional leading and trailing addons.
 - Install: `npx shadcn@latest add @glaze/input`
-- Import: `import { Input, InputGroup, InputGroupAddon, InputGroupInput, InputGroupText, InputGroupButton } from '@/components/ui/input'`
+- Import: `import { Input, InputGroup, InputGroupAddon, INPUT_GROUP_CONTROL, InputGroupInput, InputGroupText, InputGroupButton } from '@/components/ui/input'`
 - Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: Single-line text, email, search queries, or prefix/suffix compositions (InputGroup)
-- Alternatives: Textarea (Multi-line notes, long descriptions, or text requiring line breaks); NumberField (Numeric values with min/max bounds, steps, or increment/decrement buttons); InlineEdit (Read-first text that switches to inline editing on click); Autocomplete (Free-text input with live dropdown suggestions); PasswordField (Passwords or tokens that need a show / hide button); TimeField (Entering a time of day)
+- Alternatives: Textarea (Multi-line notes, long descriptions, or text requiring line breaks); NumberField (Numeric values with min/max bounds, steps, or increment/decrement buttons); InlineEdit (Read-first text that switches to inline editing on click); Autocomplete (Free-text input with live dropdown suggestions); PasswordField (Passwords or tokens that need a show / hide button); TimeField (Entering a time of day); PhoneField (Phone numbers with a country or region select); CreditCardField (Card number, expiry date, and security code); IbanField (International bank account numbers)
 
 **Input Props:**
 - `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
@@ -1114,7 +1195,7 @@ Numeric input with increment/decrement controls, bounds, and unit labels.
 - Base UI: `@base-ui/react/number-field` (https://base-ui.com/react/components/number-field)
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: Numeric inputs with step and boundary constraints such as quantities, quotas, thresholds, or amounts; Supports arrow-key stepping, +/- buttons, and pointer scrubbing (ScrubArea)
-- Alternatives: Slider (Dragging within a relative range without digit-by-digit precision); Input (Digit strings like phone numbers, postal codes, or card numbers); TimeField (Entering a time of day instead of an amount)
+- Alternatives: Slider (Dragging within a relative range without digit-by-digit precision); Input (Digit strings like postal codes or reference numbers); PhoneField (Phone numbers); CreditCardField (Card number, expiry date, and security code); TimeField (Entering a time of day instead of an amount)
 - Keys: `↑ / ↓` Increment or decrement by one step · `Shift + ↑ / Shift + ↓` Increment or decrement by the large step · `Home / End` Jump to min or max if the corresponding bound is set
 
 **NumberField Props:**
@@ -1277,7 +1358,7 @@ Single-value or range slider control.
 - Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
 - Registry Deps: @glaze/style, @glaze/tokens
 - When to use: Adjusting volume, budget, temperature, or thresholds along a continuous range or marked ticks (SliderMarks); Supports single-value and dual-thumb range selection
-- Alternatives: NumberField (Exact numeric entry or very wide numeric ranges); Rating (Discrete 1–5 star ratings)
+- Alternatives: NumberField (Exact numeric entry or very wide numeric ranges); ScrubSlider (Rows of values in a parameter panel, with the label and value inside the track); Rating (Discrete 1–5 star ratings)
 - Keys: `← / → / ↑ / ↓` Adjust the value by one step · `PageUp / PageDown` Adjust the value by the large step · `Home / End` Move the thumb to its lowest or highest allowed value
 
 **Slider Props:**
@@ -1436,7 +1517,7 @@ Form that asks one question at a time, with single choice, multiple choice, and 
 
 Date calendar supporting single, multiple, and range selection.
 - Install: `npx shadcn@latest add @glaze/calendar`
-- Import: `import { CalendarDayButton, Calendar } from '@/components/ui/calendar'`
+- Import: `import { getCalendarVars, CALENDAR_SURFACE_CLASS, CALENDAR_NAV_BUTTON, CalendarDayButton, Calendar } from '@/components/ui/calendar'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Always-visible month grid for booking pages, schedule panels, or sidebars
 - Alternatives: DatePicker (Form input that opens the calendar on demand)
@@ -1509,64 +1590,58 @@ File uploader with drag-and-drop, type/size validation, and progress list.
 
 ## DatePicker — `@glaze/date-picker`
 
-Popover date and range picker with quick presets.
+Picks a day or a range of days, in a popup or on the page.
 - Install: `npx shadcn@latest add @glaze/date-picker`
 - Import: `import { DatePicker, DateRangePicker, DatePickerTrigger, DatePickerValue, DatePickerContent, DatePickerCalendar, DatePickerPresets, DatePickerPreset, DatePickerClear } from '@/components/ui/date-picker'`
-- Registry Deps: @glaze/calendar, @glaze/motion, @glaze/popover, @glaze/style
-- When to use: Form field that opens a calendar popover to pick a single date or date range
-- Alternatives: Calendar (Always-visible inline month grid on a page or card); Select (Picking from fixed presets (Last 7 days / Last 30 days)); TimeField (Entering a time of day)
-- Keys: `↑ / ↓ / ← / →` Move focus between dates in the calendar · `Enter / Space` Select the focused date · `Esc` Close the date popover
+- Base UI: `@base-ui/react/popover` (https://base-ui.com/react/components/popover)
+- Registry Deps: @glaze/calendar, @glaze/date-picker-root, @glaze/motion, @glaze/popover, @glaze/style
+- When to use: Form field that opens a calendar for a day or a range of days; The calendar comes with shortcuts such as Today or Last 7 days
+- Alternatives: WeekPicker (Whole weeks); MonthPicker (Whole months); QuarterPicker (Quarters); YearPicker (Years); Calendar (Just the month grid, without a popup, clearing, or shortcuts); Select (Picking from fixed presets (Last 7 days / Last 30 days)); TimeField (Entering a time of day)
+- Keys: `↑ / ↓ / ← / →` Move between dates · `Enter / Space` Select · `Esc` Close the popup
 
 **DatePicker Props:**
-- `value: Date` — Selected date (controlled)
-- `defaultValue: Date` — Default selected date (uncontrolled)
-- `onValueChange: (date: Date | undefined) => void` — Called when the selected date changes
-- `open: boolean` — Popup open state (controlled)
-- `defaultOpen: boolean` = `false`
-- `onOpenChange: (open: boolean) => void`
-- `closeOnSelect: boolean` = `true` — Closes the popup after a date is selected
-- `formatStr: string` = `'yyyy/MM/dd'` — Display format, defaults to yyyy/MM/dd
-- `locale: Locale` = `zhCN` — date-fns locale
-- `accent: CalendarAccent` = `'accent'` — Calendar highlight color
-- `disabled: boolean` = `false` — Disables selection
-- `children: React.ReactNode`
+- `value: Date | null` — Selected date, always the first day of its week, month, quarter or year (controlled). `null` is empty
+- `defaultValue: Date | null` = `null` — Initial date when uncontrolled
+- `onValueChange: (value: Date | null) => void` — Called when the date changes, with `null` when it is cleared
+- `closeOnSelect: boolean` = `true` — Closes the popup after a click in the calendar
+- `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
+- `locale: Locale` — date-fns locale, Chinese by default
+- `accent: CalendarAccent` — Highlight color of the calendar
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean` — Turns off the trigger and leaves the value out of the form
 
 **DateRangePicker Props:**
-- `value: DateRange` — Selected date range (controlled)
-- `defaultValue: DateRange` — Default selected range (uncontrolled)
-- `onValueChange: (range: DateRange | undefined) => void` — Called when the selected range changes
-- `open: boolean` — Popup open state (controlled)
-- `defaultOpen: boolean` = `false`
-- `onOpenChange: (open: boolean) => void`
-- `formatStr: string` = `'yyyy/MM/dd'` — Display format, defaults to yyyy/MM/dd
-- `locale: Locale` = `zhCN` — date-fns locale
-- `accent: CalendarAccent` = `'accent'` — Calendar highlight color
-- `disabled: boolean` = `false` — Disables selection
-- `children: React.ReactNode`
+- `value: DateRange | null` — Selected range, from the first day of the first unit to the last day of the last one (controlled). `null` is empty
+- `defaultValue: DateRange | null` = `null` — Initial range when uncontrolled
+- `onValueChange: (value: DateRange | null) => void` — Called when either end changes, with `null` when the range is cleared
+- `name: string` — Identifies the field when a form is submitted; both ends are sent under this name
+- `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
+- `locale: Locale` — date-fns locale, Chinese by default
+- `accent: CalendarAccent` — Highlight color of the calendar
+- `disabled: boolean` — Turns off the trigger and leaves the value out of the form
 
 **DatePickerTrigger Props:**
 - `surface: DatePickerSurface` = `'soft'` — Background: soft on white cards, white on the page background
-- `size: DatePickerSize` = `'md'` — Height: sm 32px, md 40px
+- `size: DatePickerSize` = `'md'` — Height: sm 36px, md 40px
 - `className: string`
 
 **DatePickerValue Props:**
-- `placeholder: string` — Placeholder text when nothing is selected
-- `formatStr: string` — Overrides the parent format string
+- `placeholder: React.ReactNode` — Text shown while nothing is selected
+- `children: React.ReactNode | ((value: any) => React.ReactNode)` — Replaces the text. A function gets the date or range, `null` when empty
 
 **DatePickerCalendar Props:**
 - `numberOfMonths: number` — Number of months shown at once
-- `defaultMonth: Date` — Month shown by default
-- `disabled: Matcher | Matcher[]` — Disabled date matcher
+- `defaultMonth: Date` — Month shown first; the one with the selection by default
+- `disabled: Matcher | Matcher[]` — Dates that can't be picked
 - `showOutsideDays: boolean` — Whether to show days from the previous / next month
-- `locale: Locale` — Overrides the locale
 - `size: CalendarSize` = `'sm'` — Cell density
 - `className: string`
 
 **DatePickerPreset Props:**
-- `value: Date | DateRange` (required) — Date or range set on click
-- `closeOnSelect: boolean` = `true` — Closes the popup after selection
+- `value: Date | DateRange` (required) — Date to select, or a range inside a range picker
+- `closeOnClick: boolean` = `true` — Closes the popup on click
 
-**Data Attributes:** `data-popup-open` (Present when the calendar popover is open), `data-placeholder` (Present when no date is selected)
+**Data Attributes:** `data-popup-open` (Present on the trigger while the popup is open), `data-placeholder` (Present on the value while no date is selected)
 
 ## HoldButton — `@glaze/hold-button`
 
@@ -1575,7 +1650,7 @@ Press-and-hold confirmation button to guard destructive actions.
 - Import: `import { HoldButton } from '@/components/ui/hold-button'`
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: High-risk or irreversible actions (purge environment, rollback production, revoke keys) with press-and-hold confirmation; Replaces a confirmation modal when you want to avoid interrupting flow
-- Alternatives: AlertDialog (When consequences require explanation or typing a confirmation phrase); Button (Standard reversible actions)
+- Alternatives: AlertDialog (When consequences require explanation or typing a confirmation phrase); SwipeToConfirm (Payments, transfers, and similar actions on phones); Button (Standard reversible actions)
 - Keys: `Space / Enter` Hold to confirm. Release early to cancel
 
 **HoldButton Props:**
@@ -1643,7 +1718,7 @@ Compact circular color picker preconfigured with 9 pastel hues.
 - Import: `import { ColorSwatchGroup, ColorSwatch } from '@/components/ui/color-swatch'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Pick a theme or tag color from a preset palette (default 9 Glaze hues or custom colors)
-- Alternatives: RadioGroup (When options are text descriptions rather than visual color swatches)
+- Alternatives: ColorPicker (Any color is allowed); RadioGroup (When options are text descriptions rather than visual color swatches)
 - Keys: `Tab` Move focus to the selected color · `← / → / ↑ / ↓` Select the previous or next color · `Space` Select the focused color
 
 **ColorSwatchGroup Props:**
@@ -1659,6 +1734,427 @@ Compact circular color picker preconfigured with 9 pastel hues.
 - `color: string` — Swatch background; defaults to the Glaze 500 accent for value
 
 **Data Attributes:** `data-checked` (Present on the selected swatch)
+
+## ScrubSlider — `@glaze/scrub-slider`
+
+Row that is a slider end to end, with a number you can also type.
+- Install: `npx shadcn@latest add @glaze/scrub-slider`
+- Import: `import { ScrubSlider, ScrubSliderLabel, ScrubSliderValue, ScrubSliderInput, ScrubSliderTicks, ScrubSliderGroup } from '@/components/ui/scrub-slider'`
+- Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
+- Registry Deps: @glaze/style, @glaze/tokens
+- When to use: Rows of numbers in a settings panel, with the name, value, and slider on one line; Values tuned by watching the result, with an exact number typed now and then
+- Alternatives: Slider (You need tick labels, a two-ended range, or a label on its own line); NumberField (Exact numbers are typed most of the time)
+- Keys: `← / →` Lower or raise the value by one step · `Shift + ← / →` Move ten steps at a time · `Home / End` Go to the lowest or highest value · `Enter` Start typing in ScrubSliderInput; Enter again saves and Esc cancels
+
+**ScrubSlider Props:**
+- `hue: Hue` — Color of the fill and the handle
+- `size: ScrubSliderSize` — Height: sm 32px, md 40px
+- `surface: ScrubSliderSurface` — Background: soft on white cards, white on the page background
+- `className: string`
+- `style: React.CSSProperties`
+- `ref: React.Ref<HTMLDivElement>`
+
+**ScrubSliderTicks Props:**
+- `count: number` = `10` — Number of equal parts the row is divided into
+
+**ScrubSliderGroup Props:**
+- `size: ScrubSliderSize` = `'md'` — Height of every row inside: sm 32px, md 40px
+- `surface: ScrubSliderSurface` — Background of every row inside
+- `hue: Hue` — Color of every row inside
+
+**Data Attributes:** `data-dragging` (Present while dragging), `data-editing` (Present on ScrubSliderInput while the number is being typed), `data-disabled` (Present when disabled)
+
+## SwipeToConfirm — `@glaze/swipe-to-confirm`
+
+Track whose thumb must be dragged to the end to run an action.
+- Install: `npx shadcn@latest add @glaze/swipe-to-confirm`
+- Import: `import { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'`
+- Base UI: `@base-ui/react/button` (https://base-ui.com/react/components/button)
+- Registry Deps: @glaze/style
+- When to use: Payments, transfers, and orders on phones that must not happen by accident; Actions that wait for a server and show pending, done, or failed in place
+- Alternatives: HoldButton (On desktop, or where only a button fits); AlertDialog (The consequences need explaining first); Button (The action can be undone)
+- Keys: `Enter / Space` Confirm
+
+**SwipeToConfirm Props:**
+- `onConfirm: () => void | Promise<unknown>` — Runs when the thumb reaches the end. Return a promise to stay pending until it settles; a rejection shows the error state
+- `status: SwipeToConfirmStatus` — Status (controlled)
+- `defaultStatus: SwipeToConfirmStatus` = `'idle'` — Initial status (uncontrolled)
+- `onStatusChange: (status: SwipeToConfirmStatus) => void` — Called when the status changes
+- `threshold: number` = `0.9` — Share of the track (0.5 to 1) the thumb must pass before letting go confirms
+- `resetAfter: number` — Milliseconds from confirmed back to idle, for actions that can repeat
+- `variant: SwipeToConfirmVariant` = `'primary'`
+- `size: SwipeToConfirmSize` = `'md'` — Height: md 48px, lg 56px
+- `disabled: boolean` = `false`
+
+**SwipeToConfirmLabel Props:**
+- `children: StatusContent` — Text at rest, or a function that gets the status and returns the text; `undefined` keeps the default
+
+**SwipeToConfirmThumb Props:**
+- `children: StatusContent` — Icon at rest, or a function that gets the status and returns the icon; `undefined` keeps the default
+
+**Data Attributes:** `data-status` (idle, pending, confirmed, or error), `data-dragging` (Present while dragging), `data-variant` (primary, danger, or secondary), `data-disabled` (Present when disabled)
+
+## ColorPicker — `@glaze/color-picker`
+
+Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.
+- Install: `npx shadcn@latest add @glaze/color-picker`
+- Import: `import { ColorPicker, ColorPickerSwatch, ColorPickerValue, ColorPickerTrigger, ColorPickerContent, ColorPickerPanel, ColorPickerArea, ColorPickerHue, ColorPickerAlpha, ColorPickerInput, ColorPickerFormat, ColorPickerEyeDropper, ColorPickerSwatches } from '@/components/ui/color-picker'`
+- Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
+- Registry Deps: @glaze/button, @glaze/color, @glaze/color-swatch, @glaze/input, @glaze/motion, @glaze/popover, @glaze/select, @glaze/slider, @glaze/style, @glaze/tokens
+- When to use: Theme, brand, or annotation colors where any color is allowed; Pasting a color value or picking one from the screen
+- Alternatives: ColorSwatch (Only a few fixed colors are allowed)
+- Keys: `← / →` Change saturation on the area, or hue and opacity on the sliders · `↑ / ↓` Change brightness on the area · `Shift + ← → ↑ ↓` Move ten steps at a time · `Enter` Apply the typed color
+
+**ColorPicker Props:**
+- `value: string` — Color (controlled). Reads hex, `rgb()`, `hsl()` and `oklch()`
+- `defaultValue: string` = `'#7E84EB'` — Initial color when uncontrolled
+- `onValueChange: (value: string) => void` — Called while the color changes
+- `onValueCommitted: (value: string) => void` — Called once a drag, key press or typed color is done
+- `format: ColorFormat` = `'hex'` — Notation of the value handed to the callbacks and the form
+- `alpha: boolean` = `false` — Allows see-through colors
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean` = `false`
+
+**ColorPickerValue Props:**
+- `children: React.ReactNode | ((value: string) => React.ReactNode)` — Replaces the text. A function gets the value
+
+**ColorPickerTrigger Props:**
+- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
+- `className: string`
+
+**ColorPickerFormat Props:**
+- `formats: readonly ColorFormat[]` = `['hex', 'rgb', 'hsl', 'oklch']` — Notations to choose from
+
+**ColorPickerSwatches Props:**
+- `colors: readonly string[]` = `DEFAULT_COLORS` — Colors to offer; the nine Glaze hues by default
+
+**Data Attributes:** `data-popup-open` (Present while the popup is open), `data-invalid` (Present when the typed text is not a color), `data-disabled` (Present when disabled)
+
+## WeekPicker — `@glaze/week-picker`
+
+Picks a whole week or several in a row.
+- Install: `npx shadcn@latest add @glaze/week-picker`
+- Import: `import { WeekPicker, WeekRangePicker, WeekPickerCalendar, WeekPickerTrigger, WeekPickerValue, WeekPickerContent, WeekPickerPresets, WeekPickerPreset, WeekPickerClear } from '@/components/ui/week-picker'`
+- Base UI: `@base-ui/react/popover` (https://base-ui.com/react/components/popover)
+- Registry Deps: @glaze/calendar, @glaze/date-picker, @glaze/date-picker-root, @glaze/style
+- When to use: Weekly reports, shift plans, and timesheets
+- Alternatives: DatePicker (One day, or a range with any start and end); MonthPicker (Whole months)
+- Keys: `↑ / ↓` Move to the previous or next week · `Enter / Space` Select the week · `Esc` Close the popup
+
+**WeekPicker Props:**
+- `weekStartsOn: WeekStart` = `1` — First day of the week, 0 for Sunday
+- `value: Date | null` — Selected date, always the first day of its week, month, quarter or year (controlled). `null` is empty
+- `defaultValue: Date | null` = `null` — Initial date when uncontrolled
+- `onValueChange: (value: Date | null) => void` — Called when the date changes, with `null` when it is cleared
+- `closeOnSelect: boolean` = `true` — Closes the popup after a click in the calendar
+- `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
+- `locale: Locale` — date-fns locale, Chinese by default
+- `accent: CalendarAccent` — Highlight color of the calendar
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean` — Turns off the trigger and leaves the value out of the form
+
+**WeekRangePicker Props:**
+- `weekStartsOn: WeekStart` = `1` — First day of the week, 0 for Sunday
+- `value: DateRange | null` — Selected range, from the first day of the first unit to the last day of the last one (controlled). `null` is empty
+- `defaultValue: DateRange | null` = `null` — Initial range when uncontrolled
+- `onValueChange: (value: DateRange | null) => void` — Called when either end changes, with `null` when the range is cleared
+- `name: string` — Identifies the field when a form is submitted; both ends are sent under this name
+- `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
+- `locale: Locale` — date-fns locale, Chinese by default
+- `accent: CalendarAccent` — Highlight color of the calendar
+- `disabled: boolean` — Turns off the trigger and leaves the value out of the form
+
+**WeekPickerTrigger Props:**
+- `surface: DatePickerSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: DatePickerSize` = `'md'` — Height: sm 36px, md 40px
+- `className: string`
+
+**WeekPickerValue Props:**
+- `placeholder: React.ReactNode` — Text shown while nothing is selected
+- `children: React.ReactNode | ((value: any) => React.ReactNode)` — Replaces the text. A function gets the date or range, `null` when empty
+
+**WeekPickerPreset Props:**
+- `value: Date | DateRange` (required) — Date to select, or a range inside a range picker
+- `closeOnClick: boolean` = `true` — Closes the popup on click
+
+**Data Attributes:** `data-popup-open` (Present on the trigger while the popup is open), `data-placeholder` (Present on the value while nothing is selected)
+
+## MonthPicker — `@glaze/month-picker`
+
+Picks a month or a range of months.
+- Install: `npx shadcn@latest add @glaze/month-picker`
+- Import: `import { MonthPicker, MonthRangePicker, MonthPickerTrigger, MonthPickerValue, MonthPickerContent, MonthPickerPresets, MonthPickerPreset, MonthPickerClear, MonthPickerCalendar, MonthPickerHeader, MonthPickerPrevious, MonthPickerTitle, MonthPickerNext, MonthPickerGrid, MonthPickerCell } from '@/components/ui/month-picker'`
+- Base UI: `@base-ui/react/popover` (https://base-ui.com/react/components/popover)
+- Registry Deps: @glaze/calendar, @glaze/date-picker, @glaze/date-picker-grid, @glaze/date-picker-root
+- When to use: Bills, budgets, and payslips by month; Dates that stop at the month, such as a start month or best-before date
+- Alternatives: DatePicker (One day); QuarterPicker (Quarters); CreditCardField (The expiry date of a credit card)
+- Keys: `← → ↑ ↓` Move to the next cell in that direction · `Home / End` Go to the start or end of the row · `PageUp / PageDown` Go back or forward one page · `Enter / Space` Select · `Esc` Close the popup
+
+**MonthPicker Props:**
+- `value: Date | null` — Selected date, always the first day of its week, month, quarter or year (controlled). `null` is empty
+- `defaultValue: Date | null` = `null` — Initial date when uncontrolled
+- `onValueChange: (value: Date | null) => void` — Called when the date changes, with `null` when it is cleared
+- `closeOnSelect: boolean` = `true` — Closes the popup after a click in the calendar
+- `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
+- `locale: Locale` — date-fns locale, Chinese by default
+- `accent: CalendarAccent` — Highlight color of the calendar
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean` — Turns off the trigger and leaves the value out of the form
+
+**MonthRangePicker Props:**
+- `value: DateRange | null` — Selected range, from the first day of the first unit to the last day of the last one (controlled). `null` is empty
+- `defaultValue: DateRange | null` = `null` — Initial range when uncontrolled
+- `onValueChange: (value: DateRange | null) => void` — Called when either end changes, with `null` when the range is cleared
+- `name: string` — Identifies the field when a form is submitted; both ends are sent under this name
+- `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
+- `locale: Locale` — date-fns locale, Chinese by default
+- `accent: CalendarAccent` — Highlight color of the calendar
+- `disabled: boolean` — Turns off the trigger and leaves the value out of the form
+
+**MonthPickerTrigger Props:**
+- `surface: DatePickerSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: DatePickerSize` = `'md'` — Height: sm 36px, md 40px
+- `className: string`
+
+**MonthPickerValue Props:**
+- `placeholder: React.ReactNode` — Text shown while nothing is selected
+- `children: React.ReactNode | ((value: any) => React.ReactNode)` — Replaces the text. A function gets the date or range, `null` when empty
+
+**MonthPickerPreset Props:**
+- `value: Date | DateRange` (required) — Date to select, or a range inside a range picker
+- `closeOnClick: boolean` = `true` — Closes the popup on click
+
+**MonthPickerCalendar Props:**
+- `defaultMonth: Date` — Date whose page is shown first; the selection or today by default
+- `disabled: Matcher | Matcher[]` — What can't be picked. A cell is off when both its first and last day match
+- `accent: CalendarAccent` — Highlight color; the one of the picker by default
+- `surface: CalendarSurface` = `'embedded'` — Appearance: transparent for use inside a popup or card, white card, or light gray
+- `size: CalendarSize` = `'sm'` — Overall size, same steps as Calendar
+
+**MonthPickerGrid Props:**
+- `columns: number` — Cells in a row
+- `children: (date: Date) => React.ReactNode` — Renders the cell of a date; a cell with its name by default
+
+**MonthPickerCell Props:**
+- `value: Date` (required) — Date handed over by the grid
+
+**Data Attributes:** `data-popup-open` (Present on the trigger while the popup is open), `data-placeholder` (Present on the value while nothing is selected), `data-selected` (Present on the selected cell or both ends of a range), `data-in-range` (Present on every cell in the range), `data-today` (Present on the current month), `data-disabled` (Present on cells that can’t be picked)
+
+## QuarterPicker — `@glaze/quarter-picker`
+
+Picks a quarter or a range of quarters.
+- Install: `npx shadcn@latest add @glaze/quarter-picker`
+- Import: `import { QuarterPicker, QuarterRangePicker, QuarterPickerTrigger, QuarterPickerValue, QuarterPickerContent, QuarterPickerPresets, QuarterPickerPreset, QuarterPickerClear, QuarterPickerCalendar, QuarterPickerHeader, QuarterPickerPrevious, QuarterPickerTitle, QuarterPickerNext, QuarterPickerGrid, QuarterPickerCell } from '@/components/ui/quarter-picker'`
+- Base UI: `@base-ui/react/popover` (https://base-ui.com/react/components/popover)
+- Registry Deps: @glaze/calendar, @glaze/date-picker, @glaze/date-picker-grid, @glaze/date-picker-root
+- When to use: Financial reports and OKRs by quarter
+- Alternatives: MonthPicker (Whole months); YearPicker (Years)
+- Keys: `← → ↑ ↓` Move to the next cell in that direction · `Home / End` Go to the start or end of the row · `PageUp / PageDown` Go back or forward one page · `Enter / Space` Select · `Esc` Close the popup
+
+**QuarterPicker Props:**
+- `value: Date | null` — Selected date, always the first day of its week, month, quarter or year (controlled). `null` is empty
+- `defaultValue: Date | null` = `null` — Initial date when uncontrolled
+- `onValueChange: (value: Date | null) => void` — Called when the date changes, with `null` when it is cleared
+- `closeOnSelect: boolean` = `true` — Closes the popup after a click in the calendar
+- `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
+- `locale: Locale` — date-fns locale, Chinese by default
+- `accent: CalendarAccent` — Highlight color of the calendar
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean` — Turns off the trigger and leaves the value out of the form
+
+**QuarterRangePicker Props:**
+- `value: DateRange | null` — Selected range, from the first day of the first unit to the last day of the last one (controlled). `null` is empty
+- `defaultValue: DateRange | null` = `null` — Initial range when uncontrolled
+- `onValueChange: (value: DateRange | null) => void` — Called when either end changes, with `null` when the range is cleared
+- `name: string` — Identifies the field when a form is submitted; both ends are sent under this name
+- `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
+- `locale: Locale` — date-fns locale, Chinese by default
+- `accent: CalendarAccent` — Highlight color of the calendar
+- `disabled: boolean` — Turns off the trigger and leaves the value out of the form
+
+**QuarterPickerTrigger Props:**
+- `surface: DatePickerSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: DatePickerSize` = `'md'` — Height: sm 36px, md 40px
+- `className: string`
+
+**QuarterPickerValue Props:**
+- `placeholder: React.ReactNode` — Text shown while nothing is selected
+- `children: React.ReactNode | ((value: any) => React.ReactNode)` — Replaces the text. A function gets the date or range, `null` when empty
+
+**QuarterPickerPreset Props:**
+- `value: Date | DateRange` (required) — Date to select, or a range inside a range picker
+- `closeOnClick: boolean` = `true` — Closes the popup on click
+
+**QuarterPickerCalendar Props:**
+- `defaultMonth: Date` — Date whose page is shown first; the selection or today by default
+- `disabled: Matcher | Matcher[]` — What can't be picked. A cell is off when both its first and last day match
+- `accent: CalendarAccent` — Highlight color; the one of the picker by default
+- `surface: CalendarSurface` = `'embedded'` — Appearance: transparent for use inside a popup or card, white card, or light gray
+- `size: CalendarSize` = `'sm'` — Overall size, same steps as Calendar
+
+**QuarterPickerGrid Props:**
+- `columns: number` — Cells in a row
+- `children: (date: Date) => React.ReactNode` — Renders the cell of a date; a cell with its name by default
+
+**QuarterPickerCell Props:**
+- `value: Date` (required) — Date handed over by the grid
+
+**Data Attributes:** `data-popup-open` (Present on the trigger while the popup is open), `data-placeholder` (Present on the value while nothing is selected), `data-selected` (Present on the selected cell or both ends of a range), `data-in-range` (Present on every cell in the range), `data-today` (Present on the current quarter), `data-disabled` (Present on cells that can’t be picked)
+
+## YearPicker — `@glaze/year-picker`
+
+Picks a year or a range of years.
+- Install: `npx shadcn@latest add @glaze/year-picker`
+- Import: `import { YearPicker, YearRangePicker, YearPickerTrigger, YearPickerValue, YearPickerContent, YearPickerPresets, YearPickerPreset, YearPickerClear, YearPickerCalendar, YearPickerHeader, YearPickerPrevious, YearPickerTitle, YearPickerNext, YearPickerGrid, YearPickerCell } from '@/components/ui/year-picker'`
+- Base UI: `@base-ui/react/popover` (https://base-ui.com/react/components/popover)
+- Registry Deps: @glaze/calendar, @glaze/date-picker, @glaze/date-picker-grid, @glaze/date-picker-root
+- When to use: Annual reports and yearly goals; Fields that take only a year, such as graduation or manufacture
+- Alternatives: QuarterPicker (Quarters); NumberField (The span of years is so wide that typing is faster)
+- Keys: `← → ↑ ↓` Move to the next cell in that direction · `Home / End` Go to the start or end of the row · `PageUp / PageDown` Go back or forward one page · `Enter / Space` Select · `Esc` Close the popup
+
+**YearPicker Props:**
+- `value: Date | null` — Selected date, always the first day of its week, month, quarter or year (controlled). `null` is empty
+- `defaultValue: Date | null` = `null` — Initial date when uncontrolled
+- `onValueChange: (value: Date | null) => void` — Called when the date changes, with `null` when it is cleared
+- `closeOnSelect: boolean` = `true` — Closes the popup after a click in the calendar
+- `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
+- `locale: Locale` — date-fns locale, Chinese by default
+- `accent: CalendarAccent` — Highlight color of the calendar
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean` — Turns off the trigger and leaves the value out of the form
+
+**YearRangePicker Props:**
+- `value: DateRange | null` — Selected range, from the first day of the first unit to the last day of the last one (controlled). `null` is empty
+- `defaultValue: DateRange | null` = `null` — Initial range when uncontrolled
+- `onValueChange: (value: DateRange | null) => void` — Called when either end changes, with `null` when the range is cleared
+- `name: string` — Identifies the field when a form is submitted; both ends are sent under this name
+- `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
+- `locale: Locale` — date-fns locale, Chinese by default
+- `accent: CalendarAccent` — Highlight color of the calendar
+- `disabled: boolean` — Turns off the trigger and leaves the value out of the form
+
+**YearPickerTrigger Props:**
+- `surface: DatePickerSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: DatePickerSize` = `'md'` — Height: sm 36px, md 40px
+- `className: string`
+
+**YearPickerValue Props:**
+- `placeholder: React.ReactNode` — Text shown while nothing is selected
+- `children: React.ReactNode | ((value: any) => React.ReactNode)` — Replaces the text. A function gets the date or range, `null` when empty
+
+**YearPickerPreset Props:**
+- `value: Date | DateRange` (required) — Date to select, or a range inside a range picker
+- `closeOnClick: boolean` = `true` — Closes the popup on click
+
+**YearPickerCalendar Props:**
+- `defaultMonth: Date` — Date whose page is shown first; the selection or today by default
+- `disabled: Matcher | Matcher[]` — What can't be picked. A cell is off when both its first and last day match
+- `accent: CalendarAccent` — Highlight color; the one of the picker by default
+- `surface: CalendarSurface` = `'embedded'` — Appearance: transparent for use inside a popup or card, white card, or light gray
+- `size: CalendarSize` = `'sm'` — Overall size, same steps as Calendar
+
+**YearPickerGrid Props:**
+- `columns: number` — Cells in a row
+- `children: (date: Date) => React.ReactNode` — Renders the cell of a date; a cell with its name by default
+
+**YearPickerCell Props:**
+- `value: Date` (required) — Date handed over by the grid
+
+**Data Attributes:** `data-popup-open` (Present on the trigger while the popup is open), `data-placeholder` (Present on the value while nothing is selected), `data-selected` (Present on the selected cell or both ends of a range), `data-in-range` (Present on every cell in the range), `data-today` (Present on the current year), `data-disabled` (Present on cells that can’t be picked)
+
+## PhoneField — `@glaze/phone-field`
+
+Phone number with a searchable country picker, grouped as you type.
+- Install: `npx shadcn@latest add @glaze/phone-field`
+- Import: `import { formatPhoneNumber, formatPhoneNumberIntl, isPossiblePhoneNumber, isValidPhoneNumber, parsePhoneNumber, PhoneField, PhoneFieldCountry, PhoneFieldInput } from '@/components/ui/phone-field'`
+- Base UI: `@base-ui/react/combobox` (https://base-ui.com/react/components/combobox)
+- Registry Deps: @glaze/combobox, @glaze/formatted-input, @glaze/input, @glaze/style
+- When to use: Sign-up, delivery, and contact forms that ask for a phone number; People from several countries, with every number stored as +86…
+- Alternatives: OTPField (Entering the code from a text message); Input (Extensions and other numbers without a country format)
+- Keys: `Enter / ↓` Open the list while the country button has focus · `↑ / ↓` Move through the country list · `Enter` Pick a country and return to the input · `Esc` Close the list
+
+**PhoneField Props:**
+- `value: string` — Number in international form without spaces, such as `+8613800138000`; empty string while blank (controlled)
+- `defaultValue: string` — Initial number when uncontrolled
+- `onValueChange: (value: string, eventDetails: PhoneFieldChangeEventDetails) => void` — Called on every change
+- `defaultCountry: PhoneCountry` = `'CN'` — Country or region selected at first
+- `onCountryChange: (country: PhoneCountry | undefined) => void` — Called when another country or region is picked, or detected from the number
+- `countries: PhoneCountry[]` — Limits the list to these countries and regions
+- `preferredCountries: PhoneCountry[]` — Countries and regions listed first
+- `international: boolean` — Always writes the number with its country code, starting with `+`
+- `locale: string` = `'zh-CN'` — Language of the country names
+- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
+- `id: string` — The id of the input
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean`
+- `readOnly: boolean`
+- `required: boolean`
+
+**Data Attributes:** `data-invalid` (Present on the input when the length is wrong or a Field marks it invalid)
+
+## CreditCardField — `@glaze/credit-card-field`
+
+Card number, expiry, and security code, with the network detected.
+- Install: `npx shadcn@latest add @glaze/credit-card-field`
+- Import: `import { isValidCreditCardNumber, parseCreditCardExpiry, isValidCreditCard, CreditCardField, CreditCardFieldGroup, CreditCardFieldNumber, CreditCardFieldExpiry, CreditCardFieldCvc, CreditCardBrandMark, CreditCardFieldBrand } from '@/components/ui/credit-card-field'`
+- Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
+- Registry Deps: @glaze/formatted-input, @glaze/input, @glaze/style
+- When to use: Paying with or saving a credit card; Number, expiry, and security code in separate fields with their own labels
+- Alternatives: IbanField (The bank account that receives money, not the card that pays); OTPField (Entering a code or payment PIN)
+- Keys: `Backspace` Go back to the previous part when this one is empty
+
+**isValidCreditCard Props:**
+- `number: string` (required) — Digits only
+- `expiry: string` (required) — Four digits, month then year: `0928`
+- `cvc: string` (required) — Security code
+
+**CreditCardField Props:**
+- `value: CreditCardValue` — Card number, expiry and security code (controlled)
+- `defaultValue: Partial<CreditCardValue>` — Initial values when uncontrolled
+- `onValueChange: (value: CreditCardValue, eventDetails: CreditCardFieldChangeEventDetails) => void` — Called on every change
+- `disabled: boolean` = `false`
+
+**CreditCardFieldNumber Props:**
+- `style: React.CSSProperties`
+
+**CreditCardFieldExpiry Props:**
+- `style: React.CSSProperties`
+
+**CreditCardFieldCvc Props:**
+- `style: React.CSSProperties`
+
+**CreditCardBrandMark Props:**
+- `brand: CreditCardBrand | null` (required) — Card network; a plain card icon when `null`
+
+**Data Attributes:** `data-brand` (Detected network, on the brand part), `data-invalid` (Present on an input that is wrong or unfinished and has lost focus)
+
+## IbanField — `@glaze/iban-field`
+
+International bank account number in groups of four, checked for typos.
+- Install: `npx shadcn@latest add @glaze/iban-field`
+- Import: `import { IBAN_LENGTHS, getIbanCountry, isValidIban, IbanField, IbanFieldCountry, IbanFieldInput } from '@/components/ui/iban-field'`
+- Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
+- Registry Deps: @glaze/formatted-input, @glaze/input, @glaze/style
+- When to use: Paying bank accounts in Europe, the Middle East, and other IBAN regions; Saving payout accounts for suppliers or staff abroad
+- Alternatives: CreditCardField (Entering the credit card that pays); Input (Account numbers that are not IBANs)
+
+**IbanField Props:**
+- `value: string` — IBAN without spaces, in capitals; empty string while blank (controlled)
+- `defaultValue: string` = `''` — Initial IBAN when uncontrolled
+- `onValueChange: (value: string, eventDetails: IbanFieldChangeEventDetails) => void` — Called on every change
+- `countries: readonly string[]` — Accepts accounts from these countries only, such as `['DE', 'FR']`
+- `locale: string` = `'zh-CN'` — Language of the country name
+- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
+- `id: string` — The id of the input
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean`
+- `readOnly: boolean`
+- `required: boolean`
+
+**Data Attributes:** `data-invalid` (Present on the input when the number is wrong or unfinished and focus has left)
 
 ## Select — `@glaze/select`
 
@@ -1691,7 +2187,7 @@ Always-visible option list for single or multiple selection.
 - Base UI: `@base-ui/react/listbox` (https://base-ui.com/react/components/listbox)
 - Registry Deps: @glaze/style
 - When to use: Options that stay visible in a card, sidebar, or settings page and are picked with one click; Range selection, modifier-key multi-select, or arrow-key switching like a file list
-- Alternatives: Select (Values submitted with a form, or lists that should collapse to save space); RadioGroup (2–6 mutually exclusive options in a form); CheckboxGroup (Options in a form that can be checked together); Menu (Items that run an action instead of selecting a value)
+- Alternatives: Select (Values submitted with a form, or lists that should collapse to save space); RadioGroup (2–6 mutually exclusive options in a form); CheckboxGroup (Options in a form that can be checked together); Menu (Items that run an action instead of selecting a value); SortableList (Changing the order of the items)
 - Keys: `↑ / ↓` Move focus. Use ← / → in a horizontal list · `Home / End` Jump to the first or last option · `Space / Enter` Select the focused option, or toggle it in multiple mode · `Shift + ↑ / Shift + ↓` Grow or shrink the selected range in multiple mode · `A–Z` Jump to the option starting with the typed text
 
 **ListboxList Props:**
@@ -1872,6 +2368,31 @@ Site navigation bar with expandable dropdown panels.
 
 **Data Attributes:** `data-popup-open` (Present when the navigation panel is open), `data-active` (Present on the active navigation link)
 
+## EmojiPicker — `@glaze/emoji-picker`
+
+Emoji panel with search, categories, and skin tones.
+- Install: `npx shadcn@latest add @glaze/emoji-picker`
+- Import: `import { EmojiPicker, EmojiPickerSearch, EmojiPickerCategories, EmojiPickerList, EmojiPickerFooter, EmojiPickerPreview, EmojiPickerSkinTone } from '@/components/ui/emoji-picker'`
+- Registry Deps: @glaze/input, @glaze/style
+- When to use: Adding emoji to chat and comments, or reacting to messages; Choosing an icon for a page, group, or status
+- Alternatives: TriggerMenu (Suggesting emoji at the caret after typing :); ToggleGroup (Only a few fixed reactions are offered)
+- Keys: `← → ↑ ↓` Move between emoji · `Enter` Pick the emoji · `Space` Open skin tones when the emoji has them · `A–Z` Return to the search box and filter
+
+**EmojiPicker Props:**
+- `onEmojiSelect: (emoji: string, details: EmojiDetails) => void` — Called with the emoji character and its details
+- `emojiData: Picker.EmojiDataInput` = `loadEmojiData` — Emoji names and search words: an object, or a loader defined outside the component. Chinese by default
+- `suggestedEmojisMode: Picker.SuggestionModeValue` = `'recent'` — Which emojis fill the first group: last used or most used
+- `skinTone: EmojiSkinTone` — Current skin tone; use with `onSkinToneChange`
+- `onSkinToneChange: Picker.SkinToneChangeHandler` — Called when another skin tone is picked
+- `customEmojis: Picker.CustomEmoji[]` — Your own images, shown as an extra group
+- `labels: Partial<Picker.PickerLabels>` — Interface text; anything left out keeps the default
+
+**EmojiPickerSearch Props:**
+- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: InputSize` = `'sm'` — Height: sm 32px, md 40px
+
+**Data Attributes:** `data-epr-active` (Present on the hovered or focused emoji and the current category), `data-epr-part` (Name of an inner element, for styling)
+
 ## Dialog — `@glaze/dialog`
 
 Centered modal dialog.
@@ -1880,7 +2401,7 @@ Centered modal dialog.
 - Base UI: `@base-ui/react/dialog` (https://base-ui.com/react/components/dialog)
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: Focused standalone tasks (create project, edit form, inspect details); Allows dismissing anytime via backdrop click or Esc
-- Alternatives: AlertDialog (Irreversible deletions or critical confirmations that must not close on backdrop click); Drawer (Longer content (logs, approval details, filters) or keeping main page context visible); Popover (Lightweight inline settings without a full-page backdrop); Lightbox (Only enlarging an image)
+- Alternatives: AlertDialog (Irreversible deletions or critical confirmations that must not close on backdrop click); Drawer (Longer content (logs, approval details, filters) or keeping main page context visible); Popover (Lightweight inline settings without a full-page backdrop); FloatingPanel (A window people drag and resize while they keep working on the page); Lightbox (Only enlarging an image)
 - Keys: `Tab / Shift + Tab` Cycle focus within the dialog · `Esc` Close the dialog and return focus to the trigger
 
 **DialogContent Props:**
@@ -1925,7 +2446,7 @@ Floating panel triggered on click for forms and quick actions.
 - Base UI: `@base-ui/react/popover` (https://base-ui.com/react/components/popover)
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: Click-triggered floating card anchored near its trigger for forms, filters, quick settings, or interactive content
-- Alternatives: Tooltip (Short read-only text hints with no interactive controls); PreviewCard (Hover previews over links or usernames); Menu (Vertical list of command items only)
+- Alternatives: Tooltip (Short read-only text hints with no interactive controls); PreviewCard (Hover previews over links or usernames); Menu (Vertical list of command items only); FloatingPanel (Staying open and moving to another spot on the page)
 - Keys: `Enter / Space` Open or close the popover from its trigger button · `Tab / Shift + Tab` Move through controls. By default the popover closes when focus leaves · `Esc` Close and return focus to the trigger
 
 **Data Attributes:** `data-open` (Present when the popover is open), `data-side` (Resolved placement side (top | bottom | left | right)), `data-starting-style` (Initial state of the enter animation), `data-ending-style` (Final state of the exit animation)
@@ -2112,6 +2633,64 @@ Floating or inline bulk-action bar shown on multi-selection.
 - `count: number` (required) — Number of selected items
 
 **Data Attributes:** `data-position` (Position mode (floating | inline)), `data-scope` (Floating boundary scope (page | container, applies only when floating))
+
+## FloatingPanel — `@glaze/floating-panel`
+
+Window that can be dragged, resized, and folded while the page stays usable.
+- Install: `npx shadcn@latest add @glaze/floating-panel`
+- Import: `import { FloatingPanel, FloatingPanelTrigger, FloatingPanelContent, FloatingPanelHeader, FloatingPanelHandle, FloatingPanelTitle, FloatingPanelDescription, FloatingPanelActions, FloatingPanelCollapse, FloatingPanelMaximize, FloatingPanelClose, FloatingPanelBody, FloatingPanelFooter } from '@/components/ui/floating-panel'`
+- Base UI: `@base-ui/react/dialog` (https://base-ui.com/react/components/dialog)
+- Registry Deps: @glaze/motion, @glaze/style
+- When to use: Notes, calls, assistants, and inspectors used next to the page; People choose where the window sits and how big it is
+- Alternatives: Dialog (It must be dealt with before going on); Drawer (It stays docked to one side of the screen); Popover (It belongs to a button and closes after use)
+- Keys: `← → ↑ ↓` Move the panel while the handle has focus; hold Shift for bigger steps · `Home / End` Dock to the left or right edge · `PageUp / PageDown` Dock to the top or bottom edge · `Esc` Close the panel
+
+**FloatingPanel Props:**
+- `position: FloatingPanelPosition` — Position (controlled)
+- `defaultPosition: FloatingPanelPosition` — Initial position; without it, FloatingPanelContent's `placement` decides
+- `onPositionChange: (position: FloatingPanelPosition) => void` — Called when a move or resize ends, not on every frame
+- `size: FloatingPanelSize` — Size (controlled)
+- `defaultSize: FloatingPanelSize` = `DEFAULT_SIZE` — Initial size
+- `onSizeChange: (size: FloatingPanelSize) => void` — Called when a resize ends
+- `collapsed: boolean` — Folded to the header (controlled)
+- `defaultCollapsed: boolean` = `false`
+- `onCollapsedChange: (collapsed: boolean) => void`
+- `maximized: boolean` — Filling the bounds (controlled)
+- `defaultMaximized: boolean` = `false`
+- `onMaximizedChange: (maximized: boolean) => void`
+- `children: React.ReactNode`
+
+**FloatingPanelContent Props:**
+- `container: HTMLElement | React.RefObject<HTMLElement | null>` — Element the panel lives in and can't leave; it needs `position: relative`. The window when omitted
+- `placement: FloatingPanelPlacement` — Where the panel opens the first time
+- `inset: number` — Gap kept from the edges (px)
+- `snapDistance: number` — Sticks to an edge when dropped this close to it (px); 0 turns it off
+- `resizable: boolean` — Shows handles on every edge and corner
+- `minSize: FloatingPanelSize` — Smallest size when resizing
+- `maxSize: FloatingPanelSize` — Largest size when resizing; the bounds always apply too
+- `className: string`
+- `style: React.CSSProperties`
+
+**Data Attributes:** `data-collapsed` (Present while folded to the header), `data-maximized` (Present while filling its bounds), `data-gesture` (Present while moving or resizing), `data-open` (Present while open)
+
+## Confetti — `@glaze/confetti`
+
+Throws confetti when something is worth celebrating.
+- Install: `npx shadcn@latest add @glaze/confetti`
+- Import: `import { Confetti, useConfetti, ConfettiButton } from '@/components/ui/confetti'`
+- Registry Deps: @glaze/button, @glaze/tokens
+- When to use: Finishing onboarding, reaching a goal, or completing a purchase
+- Alternatives: Toast (People only need to know that it worked)
+
+**Confetti Props:**
+- `actionsRef: React.RefObject<ConfettiActions | null>` — A ref to imperative actions: `fire` throws confetti, `reset` clears it
+- `autoFire: boolean` = `false` — Fires once when the canvas scrolls into view
+- `preset: ConfettiPreset` — Shape of the show
+- `options: ConfettiOptions` — Overrides for canvas-confetti, such as `particleCount`, `spread` or `colors`
+
+**ConfettiButton Props:**
+- `preset: ConfettiPreset` = `'burst'` — Shape of the show
+- `options: ConfettiOptions` — Overrides for canvas-confetti
 
 ## Tabs — `@glaze/tabs`
 
@@ -2460,6 +3039,31 @@ Hierarchical tree with expand/collapse, indent guides, and checkboxes.
 - `hideIcon: boolean` = `false` — Hides the default icon
 
 **Data Attributes:** `data-open` (Present when a branch node is expanded), `data-selected` (Present on the selected node)
+
+## SortableList — `@glaze/sortable-list`
+
+List people reorder by dragging or from the keyboard.
+- Install: `npx shadcn@latest add @glaze/sortable-list`
+- Import: `import { SortableList, SortableListItem, SortableListHandle } from '@/components/ui/sortable-list'`
+- Registry Deps: @glaze/style
+- When to use: Changing the order of priorities, steps, photos, or table columns
+- Alternatives: DataTable (Rows are sorted by a column); Listbox (Items are picked, not reordered)
+- Keys: `Space / Enter` Pick up or drop the item · `← → ↑ ↓` Move the item · `Esc` Put it back
+
+**SortableList Props:**
+- `items: readonly T[]` (required) — Items in their current order
+- `onItemsChange: (items: T[]) => void` (required) — Called with the new order while an item is moving
+- `onItemsCommitted: (items: T[]) => void` — Called once with the final order after an item is dropped somewhere else
+- `itemToStringValue: (item: T) => string` = `readId` — Unique ID of an item; reads `id`, or the item itself when it is text
+- `itemToStringLabel: (item: T) => string` — Name read out while an item moves; the ID by default
+- `orientation: 'vertical' | 'horizontal'` = `'vertical'` — Direction items are laid out in; use `className` for a grid
+- `disabled: boolean` = `false` — Keeps the current order
+
+**SortableListItem Props:**
+- `value: string` (required) — ID of the item, as returned by `itemToStringValue`
+- `disabled: boolean` = `false` — Can't be dragged; others can still move around it
+
+**Data Attributes:** `data-dragging` (Present on the item being moved), `data-disabled` (Present on items that cannot be moved), `data-orientation` (vertical or horizontal)
 
 ## Chart — `@glaze/chart`
 
@@ -2914,6 +3518,34 @@ Bullet chart with three qualitative ranges and a target marker for SLOs and quot
 - `items: readonly BulletItem[]` (required)
 - `hue: Hue` = `'accent'`
 - `tone: TileTone`
+
+## Globe — `@glaze/globe`
+
+Dotted globe to spin, with places and routes marked on it.
+- Install: `npx shadcn@latest add @glaze/globe`
+- Import: `import { Globe, GlobeMarker, GlobeArc, GlobeLabel } from '@/components/ui/globe'`
+- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: Showing offices, data centers, or users around the world; Drawing routes between two places
+- Alternatives: BarChart (Comparing exact numbers by region); TopologyCanvas (Showing how systems connect)
+
+**Globe Props:**
+- `location: GlobeLocation | null` = `null` — Place to turn to; the globe glides there when it changes and stops spinning
+- `defaultLocation: GlobeLocation` = `[25, 105]` — Place facing the viewer at first
+- `autoRotate: boolean` = `true` — Spins slowly while nobody is dragging
+- `rotationSpeed: number` = `8` — Degrees per second when spinning
+- `interactive: boolean` = `true` — Turns when dragged
+- `hue: Hue` = `'accent'` — Color of the land, dots and lines
+- `aria-label: string` — Describes the globe for screen readers
+
+**GlobeMarker Props:**
+- `location: GlobeLocation` (required) — Where the dot sits
+- `size: number` = `0.03` — Dot size relative to the globe
+- `hue: Hue` — Color of the dot; the globe's `hue` when omitted
+
+**GlobeArc Props:**
+- `from: GlobeLocation` (required)
+- `to: GlobeLocation` (required)
+- `hue: Hue` — Color of the line; the globe's `hue` when omitted
 
 ## AiConversation — `@glaze/ai-conversation`
 

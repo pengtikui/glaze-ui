@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swipe-transfer-card",
+  "type": "registry:component",
+  "title": "W57 Transfer Confirmation (SwipeTransferCard)",
+  "description": "Transfer Confirmation (W57 · size W) — Recipient and account · amount · slide to confirm",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/avatar",
+    "@glaze/swipe-to-confirm",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "finance",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/swipe-transfer-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/swipe-transfer-card.tsx",
+      "content": "import { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport type { Hue } from '@/lib/tokens'\n\nexport interface SwipeTransferCardProps extends CardTileProps {\n  /** Person or company that gets the money */\n  recipient: string\n  /** Letters shown on the avatar */\n  initials: string\n  /** Avatar color */\n  hue?: Hue\n  /** Bank and last digits of the account */\n  account: string\n  /** Amount with its currency, such as `¥1,280.00` */\n  amount: string\n  /** Text on the track */\n  actionLabel?: string\n  /** Text after it went through */\n  confirmedLabel?: string\n  /** Sends the money. Return a promise to stay pending until it settles; a rejection lets people try again */\n  onConfirm?: () => void | Promise<unknown>\n}\n\nexport function SwipeTransferCard({\n  recipient,\n  initials,\n  hue = 'accent',\n  account,\n  amount,\n  actionLabel = '滑动转账',\n  confirmedLabel = '已转账',\n  onConfirm,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: SwipeTransferCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"swipe-transfer-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex items-center gap-3\">\n        <Avatar hue={hue} size=\"md\">\n          <AvatarFallback>{initials}</AvatarFallback>\n        </Avatar>\n        <div className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-base font-semibold\">{recipient}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">{account}</span>\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-4\">\n        <span className=\"text-4xl font-bold tracking-tight\">{amount}</span>\n        <SwipeToConfirm onConfirm={onConfirm}>\n          <SwipeToConfirmLabel>\n            {(status) =>\n              ({ idle: actionLabel, pending: '正在转账', confirmed: confirmedLabel, error: undefined })[status]\n            }\n          </SwipeToConfirmLabel>\n          <SwipeToConfirmThumb />\n        </SwipeToConfirm>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

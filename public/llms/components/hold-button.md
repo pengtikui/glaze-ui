@@ -22,6 +22,7 @@ npx shadcn@latest add @glaze/hold-button
 | Alternative | When to Choose It Instead |
 | --- | --- |
 | [AlertDialog](/llms/components/alert-dialog.md) | When consequences require explanation or typing a confirmation phrase |
+| [SwipeToConfirm](/llms/components/swipe-to-confirm.md) | Payments, transfers, and similar actions on phones |
 | [Button](/llms/components/button.md) | Standard reversible actions |
 
 ## Keyboard & Reduced Motion

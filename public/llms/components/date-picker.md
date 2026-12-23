@@ -1,6 +1,6 @@
 # DatePicker
 
-> Popover date and range picker with quick presets.
+> Picks a day or a range of days, in a popup or on the page.
 
 ## Installation (shadcn CLI)
 
@@ -11,16 +11,22 @@ npx shadcn@latest add @glaze/date-picker
 - **Registry JSON**: `/r/date-picker.json`
 - **Import Path**: `@/components/ui/date-picker`
 - **Exports**: `DatePicker`, `DateRangePicker`, `DatePickerTrigger`, `DatePickerValue`, `DatePickerContent`, `DatePickerCalendar`, `DatePickerPresets`, `DatePickerPreset`, `DatePickerClear`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `date-fns`
-- **Registry Dependencies**: `@glaze/calendar`, `@glaze/motion`, `@glaze/popover`, `@glaze/style`
+- **Base UI Primitive**: `@base-ui/react/popover` ([Base UI Docs](https://base-ui.com/react/components/popover))
+- **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `date-fns`, `react-day-picker`
+- **Registry Dependencies**: `@glaze/calendar`, `@glaze/date-picker-root`, `@glaze/motion`, `@glaze/popover`, `@glaze/style`
 
 ## When to Use & Alternatives
 
-- Form field that opens a calendar popover to pick a single date or date range
+- Form field that opens a calendar for a day or a range of days
+- The calendar comes with shortcuts such as Today or Last 7 days
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Calendar](/llms/components/calendar.md) | Always-visible inline month grid on a page or card |
+| [WeekPicker](/llms/components/week-picker.md) | Whole weeks |
+| [MonthPicker](/llms/components/month-picker.md) | Whole months |
+| [QuarterPicker](/llms/components/quarter-picker.md) | Quarters |
+| [YearPicker](/llms/components/year-picker.md) | Years |
+| [Calendar](/llms/components/calendar.md) | Just the month grid, without a popup, clearing, or shortcuts |
 | [Select](/llms/components/select.md) | Picking from fixed presets (Last 7 days / Last 30 days) |
 | [TimeField](/llms/components/time-field.md) | Entering a time of day |
 
@@ -28,44 +34,42 @@ npx shadcn@latest add @glaze/date-picker
 
 | Key | Action |
 | --- | --- |
-| `↑ / ↓ / ← / →` | Move focus between dates in the calendar |
-| `Enter / Space` | Select the focused date |
-| `Esc` | Close the date popover |
+| `↑ / ↓ / ← / →` | Move between dates |
+| `Enter / Space` | Select |
+| `Esc` | Close the popup |
 
 ## API Reference
 
 ### DatePicker
 
+Extends: `React.ComponentProps<typeof Popover.Root>`
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value?` | `Date` | — | Selected date (controlled) |
-| `defaultValue?` | `Date` | — | Default selected date (uncontrolled) |
-| `onValueChange?` | `(date: Date \| undefined) => void` | — | Called when the selected date changes |
-| `open?` | `boolean` | — | Popup open state (controlled) |
-| `defaultOpen?` | `boolean` | `false` | — |
-| `onOpenChange?` | `(open: boolean) => void` | — | — |
-| `closeOnSelect?` | `boolean` | `true` | Closes the popup after a date is selected |
-| `formatStr?` | `string` | `'yyyy/MM/dd'` | Display format, defaults to yyyy/MM/dd |
-| `locale?` | `Locale` | `zhCN` | date-fns locale |
-| `accent?` | `CalendarAccent` | `'accent'` | Calendar highlight color |
-| `disabled?` | `boolean` | `false` | Disables selection |
-| `children?` | `React.ReactNode` | — | — |
+| `value?` | `Date \| null` | — | Selected date, always the first day of its week, month, quarter or year (controlled). `null` is empty |
+| `defaultValue?` | `Date \| null` | `null` | Initial date when uncontrolled |
+| `onValueChange?` | `(value: Date \| null) => void` | — | Called when the date changes, with `null` when it is cleared |
+| `closeOnSelect?` | `boolean` | `true` | Closes the popup after a click in the calendar |
+| `format?` | `string` | — | date-fns format of the selected value, such as `yyyy-MM-dd` |
+| `locale?` | `Locale` | — | date-fns locale, Chinese by default |
+| `accent?` | `CalendarAccent` | — | Highlight color of the calendar |
+| `name?` | `string` | — | Identifies the field when a form is submitted |
+| `disabled?` | `boolean` | — | Turns off the trigger and leaves the value out of the form |
 
 ### DateRangePicker
 
+Extends: `React.ComponentProps<typeof Popover.Root>`
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value?` | `DateRange` | — | Selected date range (controlled) |
-| `defaultValue?` | `DateRange` | — | Default selected range (uncontrolled) |
-| `onValueChange?` | `(range: DateRange \| undefined) => void` | — | Called when the selected range changes |
-| `open?` | `boolean` | — | Popup open state (controlled) |
-| `defaultOpen?` | `boolean` | `false` | — |
-| `onOpenChange?` | `(open: boolean) => void` | — | — |
-| `formatStr?` | `string` | `'yyyy/MM/dd'` | Display format, defaults to yyyy/MM/dd |
-| `locale?` | `Locale` | `zhCN` | date-fns locale |
-| `accent?` | `CalendarAccent` | `'accent'` | Calendar highlight color |
-| `disabled?` | `boolean` | `false` | Disables selection |
-| `children?` | `React.ReactNode` | — | — |
+| `value?` | `DateRange \| null` | — | Selected range, from the first day of the first unit to the last day of the last one (controlled). `null` is empty |
+| `defaultValue?` | `DateRange \| null` | `null` | Initial range when uncontrolled |
+| `onValueChange?` | `(value: DateRange \| null) => void` | — | Called when either end changes, with `null` when the range is cleared |
+| `name?` | `string` | — | Identifies the field when a form is submitted; both ends are sent under this name |
+| `format?` | `string` | — | date-fns format of the selected value, such as `yyyy-MM-dd` |
+| `locale?` | `Locale` | — | date-fns locale, Chinese by default |
+| `accent?` | `CalendarAccent` | — | Highlight color of the calendar |
+| `disabled?` | `boolean` | — | Turns off the trigger and leaves the value out of the form |
 
 ### DatePickerTrigger
 
@@ -74,17 +78,17 @@ Extends: `Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `surface?` | `DatePickerSurface` | `'soft'` | Background: soft on white cards, white on the page background |
-| `size?` | `DatePickerSize` | `'md'` | Height: sm 32px, md 40px |
+| `size?` | `DatePickerSize` | `'md'` | Height: sm 36px, md 40px |
 | `className?` | `string` | — | — |
 
 ### DatePickerValue
 
-Extends: `React.ComponentProps<'span'>`
+Extends: `Omit<React.ComponentProps<'span'>, 'children'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `placeholder?` | `string` | — | Placeholder text when nothing is selected |
-| `formatStr?` | `string` | — | Overrides the parent format string |
+| `placeholder?` | `React.ReactNode` | — | Text shown while nothing is selected |
+| `children?` | `React.ReactNode \| ((value: any) => React.ReactNode)` | — | Replaces the text. A function gets the date or range, `null` when empty |
 
 ### DatePickerContent
 
@@ -92,15 +96,14 @@ Inherits standard Base UI / HTML element props.
 
 ### DatePickerCalendar
 
-Extends: `Omit<CalendarStyleProps, 'surface'>`
+Extends: `Omit<PropsBase, 'mode' | 'required' | 'locale'>, CalendarStyleProps`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `numberOfMonths?` | `number` | — | Number of months shown at once |
-| `defaultMonth?` | `Date` | — | Month shown by default |
-| `disabled?` | `Matcher \| Matcher[]` | — | Disabled date matcher |
+| `defaultMonth?` | `Date` | — | Month shown first; the one with the selection by default |
+| `disabled?` | `Matcher \| Matcher[]` | — | Dates that can't be picked |
 | `showOutsideDays?` | `boolean` | — | Whether to show days from the previous / next month |
-| `locale?` | `Locale` | — | Overrides the locale |
 | `size?` | `CalendarSize` | `'sm'` | Cell density |
 | `className?` | `string` | — | — |
 
@@ -116,8 +119,8 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `Date \| DateRange` | — | Date or range set on click |
-| `closeOnSelect?` | `boolean` | `true` | Closes the popup after selection |
+| `value` | `Date \| DateRange` | — | Date to select, or a range inside a range picker |
+| `closeOnClick?` | `boolean` | `true` | Closes the popup on click |
 
 ### DatePickerClear
 
@@ -125,30 +128,12 @@ Extends: `React.ComponentProps<'button'>`
 
 Inherits standard Base UI / HTML element props.
 
-### Supporting Types
-
-#### `DatePickerContextValue`
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `mode` | `'single' \| 'range'` | Yes |
-| `singleValue` | `Date \| undefined` | Yes |
-| `rangeValue` | `DateRange \| undefined` | Yes |
-| `onSelectSingle` | `(date: Date \| undefined) => void` | Yes |
-| `onSelectRange` | `(range: DateRange \| undefined) => void` | Yes |
-| `open` | `boolean` | Yes |
-| `setOpen` | `(open: boolean) => void` | Yes |
-| `formatStr` | `string` | Yes |
-| `locale` | `Locale` | Yes |
-| `accent` | `CalendarAccent` | Yes |
-| `disabled` | `boolean` | Yes |
-
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
-| `data-popup-open` | Present when the calendar popover is open |
-| `data-placeholder` | Present when no date is selected |
+| `data-popup-open` | Present on the trigger while the popup is open |
+| `data-placeholder` | Present on the value while no date is selected |
 
 ### CSS Variables
 
@@ -158,228 +143,64 @@ Inherits standard Base UI / HTML element props.
 
 ```tsx
 import * as React from 'react'
-import { format, type Locale } from 'date-fns'
-import { zhCN } from 'date-fns/locale'
+import { format, startOfDay } from 'date-fns'
+import type { PropsBase } from 'react-day-picker'
 import { CalendarBlank, CaretDown, X } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   Calendar,
-  type CalendarAccent,
   type CalendarSize,
   type CalendarStyleProps,
   type DateRange,
   type Matcher,
 } from '@/components/ui/calendar'
+import { PopoverContent, PopoverTrigger, type PopoverContentProps } from '@/components/ui/popover'
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-  type PopoverContentProps,
-} from '@/components/ui/popover'
+  DatePickerRoot,
+  DateRangePickerRoot,
+  useDatePicker,
+  type DatePickerRootProps,
+  type DateRangePickerRootProps,
+  type DateUnit,
+} from '@/lib/date-picker-root'
 import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL, PRESS_CLASS } from '@/lib/motion'
+
+const DAY: DateUnit = {
+  slot: 'date-picker',
+  start: (date) => startOfDay(date),
+  // Like Calendar, a range ends at the start of its last day
+  end: (date) => startOfDay(date),
+  format: (date, locale) => format(date, 'yyyy/MM/dd', { locale }),
+  serialize: (date) => format(date, 'yyyy-MM-dd'),
+  placeholder: '选择日期',
+  rangePlaceholder: '选择日期区间',
+}
+
+export interface DatePickerProps extends DatePickerRootProps {}
+
+/**
+ * Picks one date. Renders no DOM itself: put the calendar in DatePickerContent to open it from a trigger,
+ * or straight inside to keep it on the page.
+ */
+export function DatePicker(props: DatePickerProps) {
+  return <DatePickerRoot unit={DAY} {...props} />
+}
+
+export interface DateRangePickerProps extends DateRangePickerRootProps {}
+
+/** Picks a start and an end date with the same parts as DatePicker. The click after the end starts over. */
+export function DateRangePicker(props: DateRangePickerProps) {
+  return <DateRangePickerRoot unit={DAY} {...props} />
+}
 
 export type DatePickerSurface = 'soft' | 'white'
 export type DatePickerSize = 'sm' | 'md'
-
-interface DatePickerContextValue {
-  mode: 'single' | 'range'
-  singleValue: Date | undefined
-  rangeValue: DateRange | undefined
-  onSelectSingle: (date: Date | undefined) => void
-  onSelectRange: (range: DateRange | undefined) => void
-  open: boolean
-  setOpen: (open: boolean) => void
-  formatStr: string
-  locale: Locale
-  accent: CalendarAccent
-  disabled: boolean
-}
-
-const DatePickerContext = React.createContext<DatePickerContextValue | null>(null)
-
-function useDatePickerContext() {
-  const ctx = React.useContext(DatePickerContext)
-  if (!ctx) {
-    throw new Error('DatePicker parts must be used inside <DatePicker> or <DateRangePicker>.')
-  }
-  return ctx
-}
-
-export interface DatePickerProps {
-  /** Selected date (controlled) */
-  value?: Date
-  /** Default selected date (uncontrolled) */
-  defaultValue?: Date
-  /** Called when the selected date changes */
-  onValueChange?: (date: Date | undefined) => void
-  /** Popup open state (controlled) */
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  /** Closes the popup after a date is selected */
-  closeOnSelect?: boolean
-  /** Display format, defaults to yyyy/MM/dd */
-  formatStr?: string
-  /** date-fns locale */
-  locale?: Locale
-  /** Calendar highlight color */
-  accent?: CalendarAccent
-  /** Disables selection */
-  disabled?: boolean
-  children?: React.ReactNode
-}
-
-export function DatePicker({
-  value: controlledValue,
-  defaultValue,
-  onValueChange,
-  open: controlledOpen,
-  defaultOpen = false,
-  onOpenChange,
-  closeOnSelect = true,
-  formatStr = 'yyyy/MM/dd',
-  locale = zhCN,
-  accent = 'accent',
-  disabled = false,
-  children,
-}: DatePickerProps) {
-  const [uncontrolledValue, setUncontrolledValue] = React.useState<Date | undefined>(defaultValue)
-  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
-
-  const value = controlledValue !== undefined ? controlledValue : uncontrolledValue
-  const open = controlledOpen !== undefined ? controlledOpen : uncontrolledOpen
-
-  const setOpen = React.useCallback(
-    (next: boolean) => {
-      if (controlledOpen === undefined) setUncontrolledOpen(next)
-      onOpenChange?.(next)
-    },
-    [controlledOpen, onOpenChange],
-  )
-
-  const onSelectSingle = React.useCallback(
-    (next: Date | undefined) => {
-      if (controlledValue === undefined) setUncontrolledValue(next)
-      onValueChange?.(next)
-      if (closeOnSelect && next) setOpen(false)
-    },
-    [controlledValue, onValueChange, closeOnSelect, setOpen],
-  )
-
-  const ctx = React.useMemo<DatePickerContextValue>(
-    () => ({
-      mode: 'single',
-      singleValue: value,
-      rangeValue: undefined,
-      onSelectSingle,
-      onSelectRange: () => {},
-      open,
-      setOpen,
-      formatStr,
-      locale,
-      accent,
-      disabled,
-    }),
-    [value, onSelectSingle, open, setOpen, formatStr, locale, accent, disabled],
-  )
-
-  return (
-    <DatePickerContext.Provider value={ctx}>
-      <Popover open={open} onOpenChange={setOpen}>
-        {children}
-      </Popover>
-    </DatePickerContext.Provider>
-  )
-}
-
-export interface DateRangePickerProps {
-  /** Selected date range (controlled) */
-  value?: DateRange
-  /** Default selected range (uncontrolled) */
-  defaultValue?: DateRange
-  /** Called when the selected range changes */
-  onValueChange?: (range: DateRange | undefined) => void
-  /** Popup open state (controlled) */
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
-  /** Display format, defaults to yyyy/MM/dd */
-  formatStr?: string
-  /** date-fns locale */
-  locale?: Locale
-  /** Calendar highlight color */
-  accent?: CalendarAccent
-  /** Disables selection */
-  disabled?: boolean
-  children?: React.ReactNode
-}
-
-export function DateRangePicker({
-  value: controlledValue,
-  defaultValue,
-  onValueChange,
-  open: controlledOpen,
-  defaultOpen = false,
-  onOpenChange,
-  formatStr = 'yyyy/MM/dd',
-  locale = zhCN,
-  accent = 'accent',
-  disabled = false,
-  children,
-}: DateRangePickerProps) {
-  const [uncontrolledValue, setUncontrolledValue] = React.useState<DateRange | undefined>(defaultValue)
-  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
-
-  const value = controlledValue !== undefined ? controlledValue : uncontrolledValue
-  const open = controlledOpen !== undefined ? controlledOpen : uncontrolledOpen
-
-  const setOpen = React.useCallback(
-    (next: boolean) => {
-      if (controlledOpen === undefined) setUncontrolledOpen(next)
-      onOpenChange?.(next)
-    },
-    [controlledOpen, onOpenChange],
-  )
-
-  const onSelectRange = React.useCallback(
-    (next: DateRange | undefined) => {
-      if (controlledValue === undefined) setUncontrolledValue(next)
-      onValueChange?.(next)
-    },
-    [controlledValue, onValueChange],
-  )
-
-  const ctx = React.useMemo<DatePickerContextValue>(
-    () => ({
-      mode: 'range',
-      singleValue: undefined,
-      rangeValue: value,
-      onSelectSingle: () => {},
-      onSelectRange,
-      open,
-      setOpen,
-      formatStr,
-      locale,
-      accent,
-      disabled,
-    }),
-    [value, onSelectRange, open, setOpen, formatStr, locale, accent, disabled],
-  )
-
-  return (
-    <DatePickerContext.Provider value={ctx}>
-      <Popover open={open} onOpenChange={setOpen}>
-        {children}
-      </Popover>
-    </DatePickerContext.Provider>
-  )
-}
 
 export interface DatePickerTriggerProps
   extends Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'> {
   /** Background: soft on white cards, white on the page background */
   surface?: DatePickerSurface
-  /** Height: sm 32px, md 40px */
+  /** Height: sm 36px, md 40px */
   size?: DatePickerSize
   className?: string
 }
@@ -389,6 +210,7 @@ const TRIGGER_SIZE: Record<DatePickerSize, string> = {
   md: 'h-10 px-4 text-sm',
 }
 
+/** Opens the popup. Shows the selected value when children is omitted. */
 export function DatePickerTrigger({
   surface = 'soft',
   size = 'md',
@@ -397,23 +219,25 @@ export function DatePickerTrigger({
   children,
   ...props
 }: DatePickerTriggerProps) {
-  const { disabled } = useDatePickerContext()
+  const { unit, disabled } = useDatePicker()
 
   if (render) {
     return (
       <PopoverTrigger
-        data-slot="date-picker-trigger"
+        data-slot={`${unit.slot}-trigger`}
         disabled={disabled}
         render={render}
         className={className}
         {...props}
-      />
+      >
+        {children}
+      </PopoverTrigger>
     )
   }
 
   return (
     <PopoverTrigger
-      data-slot="date-picker-trigger"
+      data-slot={`${unit.slot}-trigger`}
       disabled={disabled}
       className={cn(
         'inline-flex cursor-pointer items-center justify-between gap-2.5 text-left font-medium text-glaze-n900 select-none',
@@ -434,127 +258,122 @@ export function DatePickerTrigger({
   )
 }
 
-export interface DatePickerValueProps extends React.ComponentProps<'span'> {
-  /** Placeholder text when nothing is selected */
-  placeholder?: string
-  /** Overrides the parent format string */
-  formatStr?: string
+export interface DatePickerValueProps extends Omit<React.ComponentProps<'span'>, 'children'> {
+  /** Text shown while nothing is selected */
+  placeholder?: React.ReactNode
+  /** Replaces the text. A function gets the date or range, `null` when empty */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  children?: React.ReactNode | ((value: any) => React.ReactNode)
 }
 
+/** Selected value as text. */
 export function DatePickerValue({
   placeholder,
-  formatStr: formatOverride,
   className,
+  children,
   ...props
 }: DatePickerValueProps) {
-  const { mode, singleValue, rangeValue, formatStr, locale } = useDatePickerContext()
-  const fmt = formatOverride ?? formatStr
+  const picker = useDatePicker()
+  const { unit, mode, value, range } = picker
 
-  let text: string | null = null
-  if (mode === 'single') {
-    text = singleValue ? format(singleValue, fmt, { locale }) : null
-  } else if (rangeValue?.from) {
-    const start = format(rangeValue.from, fmt, { locale })
-    text = rangeValue.to ? `${start} – ${format(rangeValue.to, fmt, { locale })}` : start
+  let text: React.ReactNode = null
+  if (typeof children === 'function') text = children(value)
+  else if (children != null) text = children
+  else if (range) {
+    const from = picker.format(range.from)
+    const to = picker.format(range.to)
+    text = mode === 'single' || from === to ? from : `${from} – ${to}`
   }
-
-  const fallback = placeholder ?? (mode === 'range' ? '选择日期区间' : '选择日期')
 
   return (
     <span
-      data-slot="date-picker-value"
-      data-placeholder={text ? undefined : ''}
-      className={cn('truncate tabular-nums', !text && 'text-glaze-n500', className)}
+      data-slot={`${unit.slot}-value`}
+      data-placeholder={range ? undefined : ''}
+      className={cn('truncate tabular-nums data-placeholder:text-glaze-n500', className)}
       {...props}
     >
-      {text ?? fallback}
+      {text ?? placeholder ?? (mode === 'range' ? unit.rangePlaceholder : unit.placeholder)}
     </span>
   )
 }
 
-export function DatePickerContent({
-  align = 'start',
-  className,
-  ...props
-}: PopoverContentProps) {
+/** Popup that holds the calendar. */
+export function DatePickerContent({ align = 'start', className, ref, ...props }: PopoverContentProps) {
+  const { unit } = useDatePicker()
+  const contentRef = React.useRef<HTMLDivElement>(null)
   return (
     <PopoverContent
-      data-slot="date-picker-content"
+      ref={(node) => {
+        contentRef.current = node
+        if (typeof ref === 'function') ref(node)
+        else if (ref) ref.current = node
+      }}
+      data-slot={`${unit.slot}-content`}
       align={align}
+      // Arrow keys work right away: focus lands on the selected date, not on the month buttons
+      initialFocus={() =>
+        contentRef.current?.querySelector<HTMLElement>('[role=grid] button[tabindex="0"]') ?? true
+      }
       className={cn('w-auto gap-3 p-3', className)}
       {...props}
     />
   )
 }
 
-export interface DatePickerCalendarProps extends Omit<CalendarStyleProps, 'surface'> {
+export interface DatePickerCalendarProps
+  extends Omit<PropsBase, 'mode' | 'required' | 'locale'>,
+    CalendarStyleProps {
   /** Number of months shown at once */
   numberOfMonths?: number
-  /** Month shown by default */
+  /** Month shown first; the one with the selection by default */
   defaultMonth?: Date
-  /** Disabled date matcher */
+  /** Dates that can't be picked */
   disabled?: Matcher | Matcher[]
   /** Whether to show days from the previous / next month */
   showOutsideDays?: boolean
-  /** Overrides the locale */
-  locale?: Locale
   /** Cell density */
   size?: CalendarSize
   className?: string
 }
 
+/** Calendar of days. Takes the same props as Calendar, apart from the selection. */
 export function DatePickerCalendar({
   size = 'sm',
-  accent: accentProp,
-  locale: localeProp,
+  surface = 'embedded',
+  accent,
   defaultMonth,
   ...props
 }: DatePickerCalendarProps) {
-  const {
-    mode,
-    singleValue,
-    rangeValue,
-    onSelectSingle,
-    onSelectRange,
-    accent,
-    locale,
-  } = useDatePickerContext()
+  const { mode, range, pick, ...picker } = useDatePicker()
+  const shared = {
+    'data-slot': 'date-picker-calendar',
+    surface,
+    size,
+    accent: accent ?? picker.accent,
+    locale: picker.locale,
+    defaultMonth: defaultMonth ?? range?.from,
+    ...props,
+  }
 
   if (mode === 'range') {
     return (
       <Calendar
+        {...shared}
         mode="range"
-        surface="embedded"
-        size={size}
-        accent={accentProp ?? accent}
-        locale={localeProp ?? locale}
-        selected={rangeValue}
-        onSelect={onSelectRange}
-        defaultMonth={defaultMonth ?? rangeValue?.from}
-        {...props}
+        selected={range ?? undefined}
+        onSelect={(_, date) => pick(date)}
       />
     )
   }
-
-  return (
-    <Calendar
-      mode="single"
-      surface="embedded"
-      size={size}
-      accent={accentProp ?? accent}
-      locale={localeProp ?? locale}
-      selected={singleValue}
-      onSelect={onSelectSingle}
-      defaultMonth={defaultMonth ?? singleValue}
-      {...props}
-    />
-  )
+  return <Calendar {...shared} mode="single" required selected={range?.from} onSelect={pick} />
 }
 
+/** Row of shortcuts under the calendar. */
 export function DatePickerPresets({ className, ...props }: React.ComponentProps<'div'>) {
+  const { unit } = useDatePicker()
   return (
     <div
-      data-slot="date-picker-presets"
+      data-slot={`${unit.slot}-presets`}
       className={cn('flex flex-wrap items-center gap-1.5 border-t border-glaze-n150 pt-2.5', className)}
       {...props}
     />
@@ -562,33 +381,29 @@ export function DatePickerPresets({ className, ...props }: React.ComponentProps<
 }
 
 export interface DatePickerPresetProps extends Omit<React.ComponentProps<'button'>, 'value'> {
-  /** Date or range set on click */
+  /** Date to select, or a range inside a range picker */
   value: Date | DateRange
-  /** Closes the popup after selection */
-  closeOnSelect?: boolean
+  /** Closes the popup on click */
+  closeOnClick?: boolean
 }
 
 export function DatePickerPreset({
   value,
-  closeOnSelect = true,
+  closeOnClick = true,
   className,
   onClick,
   ...props
 }: DatePickerPresetProps) {
-  const { mode, onSelectSingle, onSelectRange, setOpen } = useDatePickerContext()
+  const { unit, setValue, close } = useDatePicker()
 
   return (
     <button
       type="button"
-      data-slot="date-picker-preset"
-      onClick={(e) => {
-        if (mode === 'single' && value instanceof Date) {
-          onSelectSingle(value)
-        } else if (mode === 'range' && !(value instanceof Date)) {
-          onSelectRange(value)
-          if (closeOnSelect) setOpen(false)
-        }
-        onClick?.(e)
+      data-slot={`${unit.slot}-preset`}
+      onClick={(event) => {
+        onClick?.(event)
+        setValue(value)
+        if (closeOnClick) close()
       }}
       className={cn(
         'inline-flex h-7 cursor-pointer items-center rounded-full bg-glaze-n50 px-3 text-xs font-medium text-glaze-n700 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
@@ -600,26 +415,25 @@ export function DatePickerPreset({
   )
 }
 
+/** Empties the picker. Only there while something is selected. */
 export function DatePickerClear({
   className,
   onClick,
   children,
   ...props
 }: React.ComponentProps<'button'>) {
-  const { mode, singleValue, rangeValue, onSelectSingle, onSelectRange } = useDatePickerContext()
-  const hasValue = mode === 'single' ? Boolean(singleValue) : Boolean(rangeValue?.from)
-  if (!hasValue) return null
+  const { unit, range, setValue } = useDatePicker()
+  if (!range) return null
 
   return (
     <button
       type="button"
-      data-slot="date-picker-clear"
+      data-slot={`${unit.slot}-clear`}
       aria-label="清除日期"
-      onClick={(e) => {
-        e.stopPropagation()
-        if (mode === 'single') onSelectSingle(undefined)
-        else onSelectRange(undefined)
-        onClick?.(e)
+      onClick={(event) => {
+        event.stopPropagation()
+        onClick?.(event)
+        setValue(null)
       }}
       className={cn(
         'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium text-glaze-n600 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',

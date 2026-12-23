@@ -6,11 +6,13 @@ import { ChatPreviewCard } from '@/components/cards/chat-preview-card'
 import { ChecklistCard } from '@/components/cards/checklist-card'
 import { ClockCard } from '@/components/cards/clock-card'
 import { CountdownCard } from '@/components/cards/countdown-card'
+import { EventTicketCard } from '@/components/cards/event-ticket-card'
 import { FlightRouteCard } from '@/components/cards/flight-route-card'
 import { GalleryShowcaseCard } from '@/components/cards/gallery-showcase-card'
 import { HabitTrackerCard } from '@/components/cards/habit-tracker-card'
 import { HealthPulseCard } from '@/components/cards/health-pulse-card'
 import { MediaPlayerCard } from '@/components/cards/media-player-card'
+import { MemberCodeCard } from '@/components/cards/member-code-card'
 import { MiniCalendarDayCard } from '@/components/cards/mini-calendar-day-card'
 import { PollCard } from '@/components/cards/poll-card'
 import { PomodoroCard } from '@/components/cards/pomodoro-card'
@@ -205,6 +207,20 @@ export function PersonalOsDemoPage() {
               { sender: '我', text: '太棒了，我下午五点半准时到家～', mine: true, time: '10:18' },
             ]}
           />
+
+          <EventTicketCard
+            tone="lemon"
+            title="秋日音乐会"
+            venue="上海东方艺术中心"
+            details={[
+              { label: '日期', value: '11 月 28 日' },
+              { label: '入场', value: '19:00' },
+              { label: '座位', value: '6 排 12 座' },
+            ]}
+            ticketNo="SH-2811-0612"
+          />
+
+          <MemberCodeCard tone="aqua" brand="半山咖啡" level="金卡会员" balance="1,280" memberNo="8820260417356" />
 
           <CountdownCard
             tone="sky"

@@ -23,6 +23,7 @@ npx shadcn@latest add @glaze/slider
 | Alternative | When to Choose It Instead |
 | --- | --- |
 | [NumberField](/llms/components/number-field.md) | Exact numeric entry or very wide numeric ranges |
+| [ScrubSlider](/llms/components/scrub-slider.md) | Rows of values in a parameter panel, with the label and value inside the track |
 | [Rating](/llms/components/rating.md) | Discrete 1–5 star ratings |
 
 ## Keyboard & Reduced Motion

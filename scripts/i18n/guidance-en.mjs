@@ -230,6 +230,7 @@ export const COMPONENT_GUIDANCE_EN = {
     ],
     alternatives: {
       'alert-dialog': 'When consequences require explanation or typing a confirmation phrase',
+      'swipe-to-confirm': 'Payments, transfers, and similar actions on phones',
       button: 'Standard reversible actions',
     },
     accessibility: {
@@ -260,6 +261,9 @@ export const COMPONENT_GUIDANCE_EN = {
       autocomplete: 'Free-text input with live dropdown suggestions',
       'password-field': 'Passwords or tokens that need a show / hide button',
       'time-field': 'Entering a time of day',
+      'phone-field': 'Phone numbers with a country or region select',
+      'credit-card-field': 'Card number, expiry date, and security code',
+      'iban-field': 'International bank account numbers',
     },
   },
   textarea: {
@@ -279,7 +283,9 @@ export const COMPONENT_GUIDANCE_EN = {
     ],
     alternatives: {
       slider: 'Dragging within a relative range without digit-by-digit precision',
-      input: 'Digit strings like phone numbers, postal codes, or card numbers',
+      input: 'Digit strings like postal codes or reference numbers',
+      'phone-field': 'Phone numbers',
+      'credit-card-field': 'Card number, expiry date, and security code',
       'time-field': 'Entering a time of day instead of an amount',
     },
     accessibility: {
@@ -454,6 +460,7 @@ export const COMPONENT_GUIDANCE_EN = {
     ],
     alternatives: {
       'number-field': 'Exact numeric entry or very wide numeric ranges',
+      'scrub-slider': 'Rows of values in a parameter panel, with the label and value inside the track',
       rating: 'Discrete 1–5 star ratings',
     },
     accessibility: {
@@ -485,6 +492,7 @@ export const COMPONENT_GUIDANCE_EN = {
       'Pick a theme or tag color from a preset palette (default 9 Glaze hues or custom colors)',
     ],
     alternatives: {
+      'color-picker': 'Any color is allowed',
       'radio-group': 'When options are text descriptions rather than visual color swatches',
     },
     accessibility: {
@@ -497,18 +505,23 @@ export const COMPONENT_GUIDANCE_EN = {
   },
   'date-picker': {
     whenToUse: [
-      'Form field that opens a calendar popover to pick a single date or date range',
+      'Form field that opens a calendar for a day or a range of days',
+      'The calendar comes with shortcuts such as Today or Last 7 days',
     ],
     alternatives: {
-      calendar: 'Always-visible inline month grid on a page or card',
+      'week-picker': 'Whole weeks',
+      'month-picker': 'Whole months',
+      'quarter-picker': 'Quarters',
+      'year-picker': 'Years',
+      calendar: 'Just the month grid, without a popup, clearing, or shortcuts',
       select: 'Picking from fixed presets (Last 7 days / Last 30 days)',
       'time-field': 'Entering a time of day',
     },
     accessibility: {
       keys: {
-        '↑ / ↓ / ← / →': 'Move focus between dates in the calendar',
-        'Enter / Space': 'Select the focused date',
-        Esc: 'Close the date popover',
+        '↑ / ↓ / ← / →': 'Move between dates',
+        'Enter / Space': 'Select',
+        Esc: 'Close the popup',
       },
     },
   },
@@ -608,6 +621,7 @@ export const COMPONENT_GUIDANCE_EN = {
       'radio-group': '2–6 mutually exclusive options in a form',
       'checkbox-group': 'Options in a form that can be checked together',
       menu: 'Items that run an action instead of selecting a value',
+      'sortable-list': 'Changing the order of the items',
     },
     accessibility: {
       keys: {
@@ -637,6 +651,284 @@ export const COMPONENT_GUIDANCE_EN = {
         Esc: 'Close the dropdown list',
       },
       reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  'scrub-slider': {
+    whenToUse: [
+      'Rows of numbers in a settings panel, with the name, value, and slider on one line',
+      'Values tuned by watching the result, with an exact number typed now and then',
+    ],
+    alternatives: {
+      slider: 'You need tick labels, a two-ended range, or a label on its own line',
+      'number-field': 'Exact numbers are typed most of the time',
+    },
+    accessibility: {
+      keys: {
+        '← / →': 'Lower or raise the value by one step',
+        'Shift + ← / →': 'Move ten steps at a time',
+        'Home / End': 'Go to the lowest or highest value',
+        Enter: 'Start typing in ScrubSliderInput; Enter again saves and Esc cancels',
+      },
+      reducedMotion: 'The row no longer stretches when dragged past its ends',
+    },
+  },
+  'swipe-to-confirm': {
+    whenToUse: [
+      'Payments, transfers, and orders on phones that must not happen by accident',
+      'Actions that wait for a server and show pending, done, or failed in place',
+    ],
+    alternatives: {
+      'hold-button': 'On desktop, or where only a button fits',
+      'alert-dialog': 'The consequences need explaining first',
+      button: 'The action can be undone',
+    },
+    accessibility: {
+      keys: {
+        'Enter / Space': 'Confirm',
+      },
+      reducedMotion: 'The knob jumps into place instead of gliding',
+    },
+  },
+  'color-picker': {
+    whenToUse: [
+      'Theme, brand, or annotation colors where any color is allowed',
+      'Pasting a color value or picking one from the screen',
+    ],
+    alternatives: {
+      'color-swatch': 'Only a few fixed colors are allowed',
+    },
+    accessibility: {
+      keys: {
+        '← / →': 'Change saturation on the area, or hue and opacity on the sliders',
+        '↑ / ↓': 'Change brightness on the area',
+        'Shift + ← → ↑ ↓': 'Move ten steps at a time',
+        Enter: 'Apply the typed color',
+      },
+    },
+  },
+  'week-picker': {
+    whenToUse: [
+      'Weekly reports, shift plans, and timesheets',
+    ],
+    alternatives: {
+      'date-picker': 'One day, or a range with any start and end',
+      'month-picker': 'Whole months',
+    },
+    accessibility: {
+      keys: {
+        '↑ / ↓': 'Move to the previous or next week',
+        'Enter / Space': 'Select the week',
+        Esc: 'Close the popup',
+      },
+    },
+  },
+  'month-picker': {
+    whenToUse: [
+      'Bills, budgets, and payslips by month',
+      'Dates that stop at the month, such as a start month or best-before date',
+    ],
+    alternatives: {
+      'date-picker': 'One day',
+      'quarter-picker': 'Quarters',
+      'credit-card-field': 'The expiry date of a credit card',
+    },
+    accessibility: {
+      keys: {
+        '← → ↑ ↓': 'Move to the next cell in that direction',
+        'Home / End': 'Go to the start or end of the row',
+        'PageUp / PageDown': 'Go back or forward one page',
+        'Enter / Space': 'Select',
+        Esc: 'Close the popup',
+      },
+    },
+  },
+  'quarter-picker': {
+    whenToUse: [
+      'Financial reports and OKRs by quarter',
+    ],
+    alternatives: {
+      'month-picker': 'Whole months',
+      'year-picker': 'Years',
+    },
+    accessibility: {
+      keys: {
+        '← → ↑ ↓': 'Move to the next cell in that direction',
+        'Home / End': 'Go to the start or end of the row',
+        'PageUp / PageDown': 'Go back or forward one page',
+        'Enter / Space': 'Select',
+        Esc: 'Close the popup',
+      },
+    },
+  },
+  'year-picker': {
+    whenToUse: [
+      'Annual reports and yearly goals',
+      'Fields that take only a year, such as graduation or manufacture',
+    ],
+    alternatives: {
+      'quarter-picker': 'Quarters',
+      'number-field': 'The span of years is so wide that typing is faster',
+    },
+    accessibility: {
+      keys: {
+        '← → ↑ ↓': 'Move to the next cell in that direction',
+        'Home / End': 'Go to the start or end of the row',
+        'PageUp / PageDown': 'Go back or forward one page',
+        'Enter / Space': 'Select',
+        Esc: 'Close the popup',
+      },
+    },
+  },
+  'phone-field': {
+    whenToUse: [
+      'Sign-up, delivery, and contact forms that ask for a phone number',
+      'People from several countries, with every number stored as +86…',
+    ],
+    alternatives: {
+      'otp-field': 'Entering the code from a text message',
+      input: 'Extensions and other numbers without a country format',
+    },
+    accessibility: {
+      keys: {
+        'Enter / ↓': 'Open the list while the country button has focus',
+        '↑ / ↓': 'Move through the country list',
+        Enter: 'Pick a country and return to the input',
+        Esc: 'Close the list',
+      },
+    },
+  },
+  'credit-card-field': {
+    whenToUse: [
+      'Paying with or saving a credit card',
+      'Number, expiry, and security code in separate fields with their own labels',
+    ],
+    alternatives: {
+      'iban-field': 'The bank account that receives money, not the card that pays',
+      'otp-field': 'Entering a code or payment PIN',
+    },
+    accessibility: {
+      keys: {
+        Backspace: 'Go back to the previous part when this one is empty',
+      },
+    },
+  },
+  'iban-field': {
+    whenToUse: [
+      'Paying bank accounts in Europe, the Middle East, and other IBAN regions',
+      'Saving payout accounts for suppliers or staff abroad',
+    ],
+    alternatives: {
+      'credit-card-field': 'Entering the credit card that pays',
+      input: 'Account numbers that are not IBANs',
+    },
+  },
+  'emoji-picker': {
+    whenToUse: [
+      'Adding emoji to chat and comments, or reacting to messages',
+      'Choosing an icon for a page, group, or status',
+    ],
+    alternatives: {
+      'trigger-menu': 'Suggesting emoji at the caret after typing :',
+      'toggle-group': 'Only a few fixed reactions are offered',
+    },
+    accessibility: {
+      keys: {
+        '← → ↑ ↓': 'Move between emoji',
+        Enter: 'Pick the emoji',
+        Space: 'Open skin tones when the emoji has them',
+        'A–Z': 'Return to the search box and filter',
+      },
+    },
+  },
+  'floating-panel': {
+    whenToUse: [
+      'Notes, calls, assistants, and inspectors used next to the page',
+      'People choose where the window sits and how big it is',
+    ],
+    alternatives: {
+      dialog: 'It must be dealt with before going on',
+      drawer: 'It stays docked to one side of the screen',
+      popover: 'It belongs to a button and closes after use',
+    },
+    accessibility: {
+      keys: {
+        '← → ↑ ↓': 'Move the panel while the handle has focus; hold Shift for bigger steps',
+        'Home / End': 'Dock to the left or right edge',
+        'PageUp / PageDown': 'Dock to the top or bottom edge',
+        Esc: 'Close the panel',
+      },
+      reducedMotion: CSS_REDUCED_MOTION_EN,
+    },
+  },
+  'confetti': {
+    whenToUse: [
+      'Finishing onboarding, reaching a goal, or completing a purchase',
+    ],
+    alternatives: {
+      toast: 'People only need to know that it worked',
+    },
+    accessibility: {
+      reducedMotion: 'Nothing is played',
+    },
+  },
+  'qr-code': {
+    whenToUse: [
+      'Scan to sign in, join, pay, or connect to Wi-Fi',
+      'Codes to print or download; save them with downloadCodeImage',
+    ],
+    alternatives: {
+      barcode: 'Shipping labels and product numbers read by a scanner',
+      'matrix-code': 'Parts, medicine, or tickets that require another format',
+      'copy-button': 'People open the link on this device',
+    },
+  },
+  'barcode': {
+    whenToUse: [
+      'Shipping labels, stock tags, and member cards read by a scanner',
+      'EAN and UPC codes on product packaging',
+    ],
+    alternatives: {
+      'qr-code': 'People scan it with a phone, or it holds a link',
+      'matrix-code': 'There is little room for a lot of content',
+    },
+  },
+  'matrix-code': {
+    whenToUse: [
+      'Marks on parts and medicine (Data Matrix)',
+      'Transit tickets (Aztec), boarding passes and IDs (PDF417)',
+    ],
+    alternatives: {
+      'qr-code': 'No format is required and people scan it with a phone',
+      barcode: 'Short numbers read by a scanner',
+    },
+  },
+  'sortable-list': {
+    whenToUse: [
+      'Changing the order of priorities, steps, photos, or table columns',
+    ],
+    alternatives: {
+      'data-table': 'Rows are sorted by a column',
+      listbox: 'Items are picked, not reordered',
+    },
+    accessibility: {
+      keys: {
+        'Space / Enter': 'Pick up or drop the item',
+        '← → ↑ ↓': 'Move the item',
+        Esc: 'Put it back',
+      },
+    },
+  },
+  'globe': {
+    whenToUse: [
+      'Showing offices, data centers, or users around the world',
+      'Drawing routes between two places',
+    ],
+    alternatives: {
+      'bar-chart': 'Comparing exact numbers by region',
+      'topology-canvas': 'Showing how systems connect',
+    },
+    accessibility: {
+      reducedMotion: 'It does not spin by itself and jumps to a new place',
     },
   },
   'trigger-menu': {
@@ -787,6 +1079,7 @@ export const COMPONENT_GUIDANCE_EN = {
       'alert-dialog': 'Irreversible deletions or critical confirmations that must not close on backdrop click',
       drawer: 'Longer content (logs, approval details, filters) or keeping main page context visible',
       popover: 'Lightweight inline settings without a full-page backdrop',
+      'floating-panel': 'A window people drag and resize while they keep working on the page',
       lightbox: 'Only enlarging an image',
     },
     accessibility: {
@@ -839,6 +1132,7 @@ export const COMPONENT_GUIDANCE_EN = {
       tooltip: 'Short read-only text hints with no interactive controls',
       'preview-card': 'Hover previews over links or usernames',
       menu: 'Vertical list of command items only',
+      'floating-panel': 'Staying open and moving to another spot on the page',
     },
     accessibility: {
       keys: {
@@ -1565,6 +1859,10 @@ export const SELECTION_GROUPS_EN = {
         bestFor: 'Mentions, item links, and commands typed inside longer text with @, #, or /',
         avoidWhen: 'Suggestions are for the whole input (use Autocomplete)',
       },
+      'emoji-picker': {
+        bestFor: 'Adding emoji to chat and comments, or reacting to messages',
+        avoidWhen: 'Only a few fixed reactions are offered (use ToggleGroup)',
+      },
       autocomplete: {
         bestFor: 'Free-text input with live dropdown suggestions',
         avoidWhen: 'Value must be constrained to predefined options (use Combobox / Select)',
@@ -1608,6 +1906,10 @@ export const SELECTION_GROUPS_EN = {
       popover: {
         bestFor: 'Anchored floating card with forms, sliders, or interactive buttons',
         avoidWhen: 'Single-line read-only text hint (use Tooltip)',
+      },
+      'floating-panel': {
+        bestFor: 'Window people move and resize while using the page',
+        avoidWhen: 'It must be dealt with before going on (use Dialog)',
       },
       'preview-card': {
         bestFor: 'Read-only summary card on hovering links or usernames',
@@ -1673,6 +1975,10 @@ export const SELECTION_GROUPS_EN = {
         bestFor: 'In-place press-and-hold confirmation for destructive actions',
         avoidWhen: 'Needs detailed consequence copy or typed confirmation (use AlertDialog)',
       },
+      'swipe-to-confirm': {
+        bestFor: 'Payments and transfers on phones that run only after a full swipe',
+        avoidWhen: 'On desktop, or where only a button fits (use HoldButton)',
+      },
       'copy-button': {
         bestFor: 'One-click text copy with automatic copied feedback',
         avoidWhen: 'Standard submit or navigation actions (use Button)',
@@ -1725,6 +2031,18 @@ export const SELECTION_GROUPS_EN = {
         bestFor: 'Password and token entry with a show / hide button',
         avoidWhen: 'Fixed-length verification codes (use OTPField)',
       },
+      'phone-field': {
+        bestFor: 'Phone numbers from any country, stored as +86…',
+        avoidWhen: 'Entering the code from a text message (use OTPField)',
+      },
+      'credit-card-field': {
+        bestFor: 'Number, expiry, and security code of the card that pays',
+        avoidWhen: 'Entering the bank account that receives money (use IbanField)',
+      },
+      'iban-field': {
+        bestFor: 'Accounts that receive money in Europe, the Middle East, and other IBAN regions',
+        avoidWhen: 'Entering the credit card that pays (use CreditCardField)',
+      },
       'inline-edit': {
         bestFor: 'Read-first titles or notes edited in place on click',
         avoidWhen: 'Always-editable standard form fields (use Input)',
@@ -1733,13 +2051,33 @@ export const SELECTION_GROUPS_EN = {
         bestFor: 'Single or range dragging along a continuous or marked scale (SliderMarks)',
         avoidWhen: 'Exact digit entry over a wide span (use NumberField)',
       },
+      'scrub-slider': {
+        bestFor: 'Rows of numbers in a settings panel, dragged or typed',
+        avoidWhen: 'You need tick labels or a two-ended range (use Slider)',
+      },
       'date-picker': {
-        bestFor: 'Form field opening a popover for single date or date-range picking',
-        avoidWhen: 'Calendar must stay visible inline on the page (use Calendar)',
+        bestFor: 'A day or a range of days, with clearing and shortcuts',
+        avoidWhen: 'Only whole weeks, months, quarters, or years count (use WeekPicker and the like)',
+      },
+      'week-picker': {
+        bestFor: 'Whole weeks, such as weekly reports and shift plans',
+        avoidWhen: 'The range starts or ends mid-week (use DateRangePicker)',
+      },
+      'month-picker': {
+        bestFor: 'Whole months, such as bills and budgets',
+        avoidWhen: 'A specific day matters (use DatePicker)',
+      },
+      'quarter-picker': {
+        bestFor: 'Quarters, such as financial reports and OKRs',
+        avoidWhen: 'A specific day matters (use DatePicker)',
+      },
+      'year-picker': {
+        bestFor: 'Years alone, such as annual reports and graduation years',
+        avoidWhen: 'The span of years is very wide (type it in a NumberField)',
       },
       calendar: {
         bestFor: 'Inline month grid for booking pages or schedule sidebars',
-        avoidWhen: 'Standard form date input (use DatePicker)',
+        avoidWhen: 'It is a form field, or needs clearing and shortcuts (use DatePicker)',
       },
       questionnaire: {
         bestFor: 'Onboarding, requirement gathering, and surveys that ask one question at a time',
@@ -1748,6 +2086,10 @@ export const SELECTION_GROUPS_EN = {
       'file-upload': {
         bestFor: 'Drag-and-drop uploads with type/size validation and file queue',
         avoidWhen: 'Attaching files inside an AI chat composer (use AiPromptInput)',
+      },
+      'color-picker': {
+        bestFor: 'Any color, by eye, by value, or from the screen',
+        avoidWhen: 'Only a few fixed colors are allowed (use ColorSwatch)',
       },
     },
   },
@@ -1788,6 +2130,10 @@ export const SELECTION_GROUPS_EN = {
       'data-table': {
         bestFor: 'Full admin tables (sort / filter / paginate / column toggle / ActionBar)',
         avoidWhen: 'Simple non-interactive table (use Table)',
+      },
+      'sortable-list': {
+        bestFor: 'Reordering items by dragging or from the keyboard',
+        avoidWhen: 'Rows are sorted by a column (use DataTable)',
       },
       'key-value-list': {
         bestFor: 'Single-object property list with copy and secret masking',
@@ -1957,8 +2303,8 @@ export const RUNTIME_CONTRACTS_EN = {
     reducedMotion: 'useChartAnimate disables Recharts animation; aria-live="polite" announces the active data point',
   },
   'dnd-blocks': {
-    surface: 'Drag & Drop Blocks',
-    keyboard: 'Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control',
+    surface: 'Drag & Drop, Kanban & Gantt',
+    keyboard: 'Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. In the Gantt chart, focus a bar and use ← / → to move it, Shift + ← / → to change its end date, and ↑ / ↓ to go to another task',
     reducedMotion: 'An aria-live="polite" region announces pickup, movement, drop, and cancellation. Keyboard focus follows the task across columns',
   },
   'motion-components': {

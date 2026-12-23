@@ -1,0 +1,4 @@
+{
+  "`${FORMAT_LABELS[format]} 码`": "`${FORMAT_LABELS[format]} code`",
+  "内容不符合这种码的格式": "This text doesn’t fit the code format"
+}

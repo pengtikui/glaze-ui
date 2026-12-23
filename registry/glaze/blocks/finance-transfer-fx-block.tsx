@@ -5,7 +5,7 @@ import {
   ArrowRight,
   CheckCircle,
   Clock,
-  PaperPlaneTilt,
+  Plus,
   Receipt,
   TrendDown,
   TrendUp,
@@ -20,9 +20,13 @@ import {
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
+import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { HueTag } from '@/components/ui/hue-tag'
+import { getIbanCountry, IbanField, isValidIban } from '@/components/ui/iban-field'
 import { Input } from '@/components/ui/input'
+import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from '@/components/ui/popover'
 import { StatusPill } from '@/components/ui/status-pill'
+import { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import {
@@ -48,6 +52,8 @@ export interface FinanceTransferFxBlockProps
   fxTrends?: FxRateTrendItem[]
   /** Default transfer amount */
   defaultAmount?: number
+  /** Called when an account is added to the recipients */
+  onBeneficiaryAdd?: (beneficiary: TransferBeneficiary) => void
   /** Called after the transfer is confirmed */
   onTransfer?: (receipt: TransferReceipt) => void
 }
@@ -190,20 +196,81 @@ function formatMoney(value: number, fractionDigits = 2): string {
   })
 }
 
+// Accounts in these countries are paid in euros
+const EURO_COUNTRIES = ['AT', 'BE', 'DE', 'ES', 'FI', 'FR', 'IE', 'IT', 'LU', 'NL', 'PT']
+
+const countryNames = new Intl.DisplayNames('zh-CN', { type: 'region' })
+
+function AddBeneficiary({ onAdd }: { onAdd: (beneficiary: TransferBeneficiary) => void }) {
+  const [open, setOpen] = React.useState(false)
+  const [name, setName] = React.useState('')
+  const [iban, setIban] = React.useState('')
+  const country = getIbanCountry(iban)
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger render={<Button size="sm" variant="ghost" />}>
+        <Plus size={14} weight="bold" />
+        添加
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-90 max-w-(--available-width)">
+        <PopoverHeader>
+          <PopoverTitle>新收款人</PopoverTitle>
+        </PopoverHeader>
+        <form
+          className="flex flex-col gap-3.5"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (!country) return
+            onAdd({
+              id: `ben-${iban}`,
+              name: name.trim(),
+              initials: name.trim().slice(0, 1).toUpperCase(),
+              hue: 'lilac',
+              bank: countryNames.of(country) ?? country,
+              accountMask: `${iban.slice(0, 4)} •••• ${iban.slice(-4)}`,
+              currency: 'EUR',
+              eta: '预计 1–2 个工作日 · SEPA / SWIFT',
+            })
+            setOpen(false)
+            setName('')
+            setIban('')
+          }}
+        >
+          <Field>
+            <FieldLabel>户名</FieldLabel>
+            <Input value={name} onValueChange={setName} placeholder="个人或公司名称" />
+          </Field>
+          <Field validationMode="onBlur">
+            <FieldLabel>IBAN</FieldLabel>
+            <IbanField countries={EURO_COUNTRIES} value={iban} onValueChange={(next) => setIban(next)} />
+            <FieldError match="customError" />
+          </Field>
+          <Button type="submit" disabled={!name.trim() || !isValidIban(iban) || !EURO_COUNTRIES.includes(country!)}>
+            添加收款人
+          </Button>
+        </form>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
 export function FinanceTransferFxBlock({
   title = '跨境汇款与换汇',
   subtitle,
   account = DEFAULT_ACCOUNT,
   currencies = DEFAULT_CURRENCIES,
-  beneficiaries = DEFAULT_BENEFICIARIES,
+  beneficiaries: initialBeneficiaries = DEFAULT_BENEFICIARIES,
   fxTrends = DEFAULT_FX_TRENDS,
   defaultAmount = 12500,
+  onBeneficiaryAdd,
   onTransfer,
   className,
   ...props
 }: FinanceTransferFxBlockProps) {
   const toast = useToast()
   const [balanceValue, setBalanceValue] = React.useState(account.balanceValue)
+  const [beneficiaries, setBeneficiaries] = React.useState(initialBeneficiaries)
   const [beneficiaryId, setBeneficiaryId] = React.useState(beneficiaries[0]?.id ?? '')
   const [note, setNote] = React.useState('Q4 海外云服务结算')
   const [receipt, setReceipt] = React.useState<TransferReceipt | null>(null)
@@ -235,16 +302,13 @@ export function FinanceTransferFxBlock({
   const netSend = Math.max(0, validAmount - fee)
   const netReceive = netSend * unitRate
 
-  const handleConfirmTransfer = () => {
-    if (validAmount <= 0 || !activeBeneficiary) {
-      toast({ title: '请输入有效的汇款金额', status: 'warning' })
-      return
-    }
+  const handleConfirmTransfer = async () => {
     const deductedCny = validAmount * rateOf(fxState.from)
-    if (deductedCny > balanceValue) {
-      toast({ title: '账户可用余额不足', status: 'error' })
-      return
-    }
+    // Rejecting slides the knob back and shows the error label
+    if (deductedCny > balanceValue) throw new Error('Insufficient balance')
+
+    // Replace with the request to your bank
+    await new Promise((resolve) => setTimeout(resolve, 900))
 
     const now = new Date()
     const timeLabel = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
@@ -469,9 +533,16 @@ export function FinanceTransferFxBlock({
                   <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
                     选择收款人
                   </span>
-                  <span className="text-[12px] text-glaze-n600">
-                    {beneficiaries.length} 个常用账户
-                  </span>
+                  <AddBeneficiary
+                    onAdd={(beneficiary) => {
+                      setBeneficiaries((prev) => [
+                        ...prev.filter((item) => item.id !== beneficiary.id),
+                        beneficiary,
+                      ])
+                      setBeneficiaryId(beneficiary.id)
+                      onBeneficiaryAdd?.(beneficiary)
+                    }}
+                  />
                 </div>
 
                 <BaseRadioGroup
@@ -562,15 +633,14 @@ export function FinanceTransferFxBlock({
                 </div>
               </div>
 
-              <Button
-                variant="primary"
-                disabled={validAmount <= 0}
-                onClick={handleConfirmTransfer}
-                className="w-full"
-              >
-                <PaperPlaneTilt size={16} weight="bold" />
-                <span>确认汇款</span>
-              </Button>
+              <SwipeToConfirm disabled={validAmount <= 0} onConfirm={handleConfirmTransfer}>
+                <SwipeToConfirmLabel>
+                  {(status) =>
+                    ({ idle: '滑动汇款', pending: '正在汇出', confirmed: '已汇出', error: '余额不足' })[status]
+                  }
+                </SwipeToConfirmLabel>
+                <SwipeToConfirmThumb />
+              </SwipeToConfirm>
             </Tile>
           )}
         </div>

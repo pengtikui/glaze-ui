@@ -26,7 +26,7 @@ export interface DateRangeCardProps extends CardTileProps {
   /** Calendar accent color */
   accent?: Hue | 'ink'
   /** Called when the date range changes */
-  onChange?: (range: DateRange | undefined) => void
+  onChange?: (range: DateRange | null) => void
 }
 
 const DEFAULT_FROM = new Date(2026, 10, 12)
@@ -49,7 +49,7 @@ export function DateRangeCard({
   ...props
 }: DateRangeCardProps) {
   const theme = TILE_THEMES[tone]
-  const [range, setRange] = React.useState<DateRange | undefined>({
+  const [range, setRange] = React.useState<DateRange | null>({
     from: defaultFrom,
     to: defaultTo,
   })
@@ -60,7 +60,7 @@ export function DateRangeCard({
     return Math.max(1, differenceInCalendarDays(end, range.from) + 1)
   }, [range])
 
-  const applyRange = (next: DateRange | undefined) => {
+  const applyRange = (next: DateRange | null) => {
     setRange(next)
     onChange?.(next)
   }

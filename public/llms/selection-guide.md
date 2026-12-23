@@ -4,30 +4,30 @@
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **19 Pages**, **50 Blocks**, **177 Cards**, and **142 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
 
 1. **Full Page?** Check the 19 Pages first for reference layouts, navigation shells, and palette recipes.
-2. **Business Section / Workflow?** Check the 49 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
-3. **Bento Card / Widget?** Check the 171 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
-4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 124 UI primitives.
+2. **Business Section / Workflow?** Check the 50 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
+3. **Bento Card / Widget?** Check the 177 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
+4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 142 UI primitives.
 
 ## Intent-to-Asset Routing (Start Here)
 
 | User Requirement / Intent | Check Block First | Check Card Next | Atomic UI Fallback |
 | --- | --- | --- | --- |
 | Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `password-field`, `otp-field`, `questionnaire`, `stepper` |
-| Dashboard KPIs & metrics | `dashboard-kpi-overview-block`, `analytics-growth-block` | `metric-card`, `spark-metric-card`, `multi-metric-card`, `hero-metric-card`, `compare-card` | `tile`, `rolling-number`, `spark-chart` |
+| Dashboard KPIs & metrics | `dashboard-kpi-overview-block`, `analytics-growth-block` | `metric-card`, `spark-metric-card`, `multi-metric-card`, `hero-metric-card`, `compare-card`, `globe-visitors-card` | `tile`, `rolling-number`, `spark-chart`, `date-picker`, `globe` |
 | CRUD admin table + drawer | `data-management-block`, `audit-log-block`, `csv-import-block` | `data-table-card` | `data-table`, `drawer`, `dialog`, `action-bar` |
-| Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-summary-card` | `meter`, `progress`, `tabs`, `table` |
-| Order fulfillment & catalog | `commerce-order-fulfillment-block`, `commerce-product-catalog-block` | `order-tracking-card` | `stepper`, `data-table`, `inline-edit`, `drawer`, `carousel`, `lightbox` |
-| Approvals, polls, onboarding, reviews | `workspace-approval-center-block`, `workspace-onboarding-hub-block`, `workspace-review-comments-block` | `approval-request-card`, `poll-card`, `nps-score-card`, `checklist-card` | `drawer`, `checkbox`, `questionnaire`, `trigger-menu`, `action-bar`, `status-pill` |
-| Project Kanban, backlog, roadmap, schedule | `kanban-board-block`, `sortable-list-block`, `workspace-roadmap-block`, `schedule-assign-block`, `calendar-booking-block` | `kanban-mini-card`, `gantt-schedule-card`, `phase-timeline-card`, `schedule-agenda-card`, `calendar-card` | `calendar`, `date-picker`, `time-field`, `timeline`, `stepper` |
-| Settings, team RBAC, API keys, integrations | `settings-account-block`, `team-members-block`, `roles-permissions-block`, `settings-api-webhooks-block`, `settings-integrations-block` | `api-key-card`, `webhook-retry-card`, `members-card`, `quick-settings-card` | `switch`, `key-value-list`, `copy-button`, `action-bar` |
-| AI chat, agent ops, RAG, eval, playground | `ai-chat-workbench-block`, `ai-agent-ops-block`, `ai-knowledge-rag-block`, `ai-eval-guardrail-block`, `ai-prompt-playground-block` | `ai-prompt-bar-card`, `ai-approval-card`, `ai-token-budget-card`, `ai-agent-status-card`, `ai-voice-card`, `ai-guardrail-card`, `ai-clarify-card`, `ai-plan-queue-card`, `ai-sources-card` | `ai-conversation`, `ai-prompt-input`, `ai-reasoning`, `ai-chain-of-thought`, `ai-tool-call`, `ai-trace-waterfall`, `ai-diff-review`, `ai-artifact` |
+| Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-summary-card` | `credit-card-field`, `phone-field`, `qr-code`, `meter`, `progress`, `tabs`, `table` |
+| Order fulfillment & catalog | `commerce-order-fulfillment-block`, `commerce-product-catalog-block` | `order-tracking-card`, `member-code-card` | `stepper`, `data-table`, `barcode`, `matrix-code`, `inline-edit`, `drawer`, `carousel`, `lightbox` |
+| Approvals, polls, onboarding, reviews | `workspace-approval-center-block`, `workspace-onboarding-hub-block`, `workspace-review-comments-block` | `approval-request-card`, `poll-card`, `nps-score-card`, `checklist-card` | `drawer`, `checkbox`, `questionnaire`, `trigger-menu`, `action-bar`, `status-pill`, `confetti` |
+| Project Kanban, Gantt chart, backlog, roadmap, schedule | `gantt-block`, `kanban-board-block`, `sortable-list-block`, `workspace-roadmap-block`, `schedule-assign-block`, `calendar-booking-block` | `kanban-mini-card`, `gantt-schedule-card`, `phase-timeline-card`, `schedule-agenda-card`, `calendar-card` | `sortable-list`, `calendar`, `date-picker`, `week-picker`, `month-picker`, `time-field`, `timeline`, `stepper` |
+| Settings, team RBAC, API keys, integrations | `settings-account-block`, `team-members-block`, `roles-permissions-block`, `settings-api-webhooks-block`, `settings-integrations-block` | `api-key-card`, `webhook-retry-card`, `members-card`, `quick-settings-card`, `brand-color-card` | `switch`, `phone-field`, `color-picker`, `qr-code`, `key-value-list`, `copy-button`, `action-bar` |
+| AI chat, agent ops, RAG, eval, playground | `ai-chat-workbench-block`, `ai-agent-ops-block`, `ai-knowledge-rag-block`, `ai-eval-guardrail-block`, `ai-prompt-playground-block` | `ai-prompt-bar-card`, `ai-approval-card`, `ai-token-budget-card`, `ai-agent-status-card`, `ai-voice-card`, `ai-guardrail-card`, `ai-clarify-card`, `ai-plan-queue-card`, `ai-sources-card` | `ai-conversation`, `ai-prompt-input`, `ai-reasoning`, `ai-chain-of-thought`, `ai-tool-call`, `ai-trace-waterfall`, `ai-diff-review`, `ai-artifact`, `scrub-slider` |
 | DevOps, CI/CD, on-call, logs, topology | `devops-release-gate-block`, `ops-incident-command-block`, `ops-cicd-console-block`, `topology-health-panel-block` | `status-card`, `uptime-strip-card`, `code-deploy-card`, `pipeline-run-card`, `live-log-stream-card`, `on-call-card`, `ssl-cert-expiry-card`, `server-resource-card` | `topology-canvas`, `topology-node`, `topology-edge`, `topology-inspector`, `json-viewer`, `hold-button` |
-| Finance, trading, portfolio, FX | `stock-trading-block`, `market-overview-block`, `portfolio-overview-block`, `finance-transfer-fx-block`, `finance-pnl-journal-block` | `quote-card`, `portfolio-summary-card`, `sector-heatmap-card`, `order-book-card`, `market-movers-card`, `currency-converter-card`, `bank-card-card`, `savings-goal-card` | `waterfall-chart`, `sankey-chart`, `treemap-chart`, `composed-chart`, `heatmap-chart` |
-| Social, creator profile, landing showcase | `social-creator-hub-block`, `social-feed-composer-block`, `social-landing-showcase-block` | `profile-card`, `social-follower-card`, `social-platform-row-card`, `social-qr-card`, `social-github-contrib-card`, `rating-card` | `avatar`, `hue-tag`, `rating`, `feature-icon`, `carousel`, `lightbox`, `aspect-ratio` |
-| Smart home, personal OS, life tracking | `dashboard-arrange-block`, `dashboard-command-search-block` | `weather-card`, `weather-forecast-card`, `temperature-card`, `power-flow-card`, `floor-plan-sensor-card`, `media-player-card`, `pomodoro-card`, `habit-tracker-card`, `streak-card`, `countdown-card`, `flight-route-card` | `slider`, `switch`, `segmented-control`, `command` |
+| Finance, trading, portfolio, FX | `stock-trading-block`, `market-overview-block`, `portfolio-overview-block`, `finance-transfer-fx-block`, `finance-pnl-journal-block` | `quote-card`, `portfolio-summary-card`, `sector-heatmap-card`, `order-book-card`, `market-movers-card`, `currency-converter-card`, `bank-card-card`, `swipe-transfer-card`, `savings-goal-card` | `iban-field`, `swipe-to-confirm`, `waterfall-chart`, `sankey-chart`, `treemap-chart`, `composed-chart`, `heatmap-chart` |
+| Social, creator profile, landing showcase | `social-creator-hub-block`, `social-feed-composer-block`, `social-landing-showcase-block` | `profile-card`, `social-follower-card`, `social-platform-row-card`, `social-qr-card`, `social-github-contrib-card`, `rating-card` | `avatar`, `emoji-picker`, `qr-code`, `hue-tag`, `rating`, `feature-icon`, `carousel`, `lightbox`, `aspect-ratio` |
+| Smart home, personal OS, life tracking | `dashboard-arrange-block`, `dashboard-command-search-block` | `weather-card`, `weather-forecast-card`, `temperature-card`, `power-flow-card`, `floor-plan-sensor-card`, `media-player-card`, `pomodoro-card`, `habit-tracker-card`, `streak-card`, `countdown-card`, `flight-route-card`, `event-ticket-card`, `photo-adjust-card` | `slider`, `scrub-slider`, `switch`, `segmented-control`, `command` |
 | Inbox, notifications, file browser | `split-inbox-block`, `notifications-inbox-block`, `file-browser-block` | `notification-digest-card`, `file-list-card`, `file-dropzone-card`, `chat-preview-card` | `resizable`, `tree-view`, `breadcrumb`, `overflow-list`, `file-upload`, `scroll-area` |
 
 ## Do Not Reinvent (Common Hand-Rolled UI vs. Existing Glaze Assets)
@@ -40,6 +40,10 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | Custom API key / secret mask + copy row | `KeyValueList` (`@glaze/key-value-list`), `CopyButton`, or `ApiKeyCard` |
 | Custom collapsible JSON payload viewer | `JsonViewer` (`@glaze/json-viewer`) |
 | Custom hold-to-confirm destructive button | `HoldButton` (`@glaze/hold-button`) or `HoldActionCard` |
+| Custom slide / swipe-to-confirm control for payments or transfers | `SwipeToConfirm` (`@glaze/swipe-to-confirm`) or `SwipeTransferCard` |
+| Custom Gantt chart or draggable task timeline | `GanttBlock` (`@glaze/gantt-block`) |
+| Custom drag-to-reorder list wired to dnd-kit | `SortableList` (`@glaze/sortable-list`) or `SortableListBlock` |
+| Custom draggable, resizable, or minimizable tool window | `FloatingPanel` (`@glaze/floating-panel`) |
 | Custom floating bulk-selection bottom bar | `ActionBar` (`@glaze/action-bar`) |
 | Custom empty state / loading skeleton | `EmptyState` (`@glaze/empty-state`) / `Skeleton` (`@glaze/skeleton`) |
 | Custom click-to-edit inline title/cell | `InlineEdit` (`@glaze/inline-edit`) |
@@ -47,6 +51,14 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | Custom search box inside a dropdown or menu | `SelectFilterProvider` (`@glaze/select`) / `MenuFilterProvider` (`@glaze/menu`) |
 | Custom always-visible selectable list | `Listbox` (`@glaze/listbox`) |
 | Custom hour / minute inputs or `<input type="time">` | `TimeField` (`@glaze/time-field`) |
+| Custom week, month, quarter, or year picker | `WeekPicker` (`@glaze/week-picker`), `MonthPicker` (`@glaze/month-picker`), `QuarterPicker` (`@glaze/quarter-picker`), `YearPicker` (`@glaze/year-picker`), each with an `XxxRangePicker`; put the calendar in the content part for a popup, or straight in the root to keep it on the page |
+| Custom phone input with a country or dial-code select | `PhoneField` (`@glaze/phone-field`) |
+| Custom card number, expiry, and CVC fields | `CreditCardField` (`@glaze/credit-card-field`) |
+| Custom grouped IBAN or bank account input | `IbanField` (`@glaze/iban-field`) |
+| Custom numeric parameter row that you drag to change | `ScrubSlider` (`@glaze/scrub-slider`) |
+| Custom color picker or `<input type="color">` | `ColorPicker` (`@glaze/color-picker`), or `ColorSwatch` for a fixed palette |
+| Custom emoji grid or search popup | `EmojiPicker` (`@glaze/emoji-picker`) |
+| Custom QR code, barcode, or Data Matrix image, or a remote QR API | `QrCode` (`@glaze/qr-code`), `Barcode` (`@glaze/barcode`), `MatrixCode` (`@glaze/matrix-code`) |
 | Custom 6-digit verification code inputs | `OTPField` (`@glaze/otp-field`) or `OtpVerifyCard` |
 | Custom @ mention, # reference, or / command popup in a textarea | `TriggerMenu` (`@glaze/trigger-menu`) |
 | Custom one-question-at-a-time survey or onboarding form | `Questionnaire` (`@glaze/questionnaire`) |
@@ -57,6 +69,8 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | Custom +N overflow for tags, filters, or paths | `OverflowList` (`@glaze/overflow-list`) |
 | Custom star rating widget | `Rating` (`@glaze/rating`) or `RatingCard` |
 | Custom status badge or category chip | `StatusPill` (5 statuses) / `HueTag` (9 pastel hues) |
+| Custom confetti or success celebration | `Confetti`, `ConfettiButton`, or `useConfetti` (`@glaze/confetti`) |
+| Custom WebGL or SVG globe with markers | `Globe` (`@glaze/globe`) or `GlobeVisitorsCard` |
 | Custom animated counter / rolling digits | `RollingNumber` (`@glaze/rolling-number`) |
 | Custom timeline or multi-step wizard bar | `Timeline` / `Stepper` or `EventTimelineCard` / `StepsCard` |
 | Custom AI thinking, tool call, approval, diff, or trace UI | `AiReasoning`, `AiToolCall`, `AiConfirmation`, `AiDiffReview`, `AiTraceWaterfall`, `AiGuardrail` |
@@ -72,6 +86,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | [Combobox](/llms/components/combobox.md) | Searchable single-select on large lists, or chip multi-select (ComboboxTagInput) | Users can keep arbitrary text outside the list (use Autocomplete) |
 | [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions | Value must be constrained to predefined options (use Combobox / Select) |
 | [TriggerMenu](/llms/components/trigger-menu.md) | Mentions, item links, and commands typed inside longer text with @, #, or / | Suggestions are for the whole input (use Autocomplete) |
+| [EmojiPicker](/llms/components/emoji-picker.md) | Adding emoji to chat and comments, or reacting to messages | Only a few fixed reactions are offered (use ToggleGroup) |
 | [Menu](/llms/components/menu.md) | Button-triggered action commands and nested submenus, searchable when long (MenuFilterProvider) | Selecting a form value displayed on the trigger (use Select) |
 | [ContextMenu](/llms/components/context-menu.md) | Right-click actions on table rows, nodes, or canvas items | Needs an always-visible button for touch devices (use Menu) |
 | [Command](/llms/components/command.md) | Global search, navigation, and command execution palette | Dropdown filter for a single form field (use Combobox) |
@@ -86,6 +101,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | [AlertDialog](/llms/components/alert-dialog.md) | Destructive confirmation that cannot be dismissed via backdrop click | Regular dismissible form modal (use Dialog) |
 | [Drawer](/llms/components/drawer.md) | Detail side panels, long filter panels, or mobile bottom sheets | Persistent left navigation that does not overlay the canvas (use Sidebar) |
 | [Popover](/llms/components/popover.md) | Anchored floating card with forms, sliders, or interactive buttons | Single-line read-only text hint (use Tooltip) |
+| [FloatingPanel](/llms/components/floating-panel.md) | Window people move and resize while using the page | It must be dealt with before going on (use Dialog) |
 | [PreviewCard](/llms/components/preview-card.md) | Read-only summary card on hovering links or usernames | Overlay contains interactive buttons or inputs (use Popover) |
 | [Lightbox](/llms/components/lightbox.md) | Full-screen viewing of an image from its thumbnail, with zoom and gallery navigation | The image comes with a form or a task flow (use Dialog) |
 | [Tooltip](/llms/components/tooltip.md) | One-line plain text hint for icon buttons or truncated text | Contains links, buttons, or multi-line rich content (use Popover / PreviewCard) |
@@ -110,6 +126,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | --- | --- | --- |
 | [Button](/llms/components/button.md) | Standard action triggers and ButtonGroup compositions | High-risk accidental-click guard (use HoldButton) or pure copy (use CopyButton) |
 | [HoldButton](/llms/components/hold-button.md) | In-place press-and-hold confirmation for destructive actions | Needs detailed consequence copy or typed confirmation (use AlertDialog) |
+| [SwipeToConfirm](/llms/components/swipe-to-confirm.md) | Payments and transfers on phones that run only after a full swipe | On desktop, or where only a button fits (use HoldButton) |
 | [CopyButton](/llms/components/copy-button.md) | One-click text copy with automatic copied feedback | Standard submit or navigation actions (use Button) |
 | [Switch](/llms/components/switch.md) | Immediate two-state settings that apply on toggle | Requires form submit or table multi-select (use Checkbox) |
 | [Checkbox](/llms/components/checkbox.md) | Form opt-ins, multi-row selection, and parent-child indeterminate states | Immediate system setting toggle (use Switch) |
@@ -126,13 +143,22 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | [NumberField](/llms/components/number-field.md) | Exact numbers with step, min/max bounds, and stepper buttons | Visual range dragging (use Slider) or digit strings like phone numbers (use Input) |
 | [OTPField](/llms/components/otp-field.md) | Fixed-length segmented entry for verification or TOTP codes | Variable-length text (use Input) or passwords (use PasswordField) |
 | [PasswordField](/llms/components/password-field.md) | Password and token entry with a show / hide button | Fixed-length verification codes (use OTPField) |
+| [PhoneField](/llms/components/phone-field.md) | Phone numbers from any country, stored as +86… | Entering the code from a text message (use OTPField) |
+| [CreditCardField](/llms/components/credit-card-field.md) | Number, expiry, and security code of the card that pays | Entering the bank account that receives money (use IbanField) |
+| [IbanField](/llms/components/iban-field.md) | Accounts that receive money in Europe, the Middle East, and other IBAN regions | Entering the credit card that pays (use CreditCardField) |
 | [InlineEdit](/llms/components/inline-edit.md) | Read-first titles or notes edited in place on click | Always-editable standard form fields (use Input) |
 | [Slider](/llms/components/slider.md) | Single or range dragging along a continuous or marked scale (SliderMarks) | Exact digit entry over a wide span (use NumberField) |
+| [ScrubSlider](/llms/components/scrub-slider.md) | Rows of numbers in a settings panel, dragged or typed | You need tick labels or a two-ended range (use Slider) |
 | [TimeField](/llms/components/time-field.md) | Typing a time of day part by part, with optional limits | Only fixed time slots are allowed (use Select) |
-| [DatePicker](/llms/components/date-picker.md) | Form field opening a popover for single date or date-range picking | Calendar must stay visible inline on the page (use Calendar) |
-| [Calendar](/llms/components/calendar.md) | Inline month grid for booking pages or schedule sidebars | Standard form date input (use DatePicker) |
+| [DatePicker](/llms/components/date-picker.md) | A day or a range of days, with clearing and shortcuts | Only whole weeks, months, quarters, or years count (use WeekPicker and the like) |
+| [WeekPicker](/llms/components/week-picker.md) | Whole weeks, such as weekly reports and shift plans | The range starts or ends mid-week (use DateRangePicker) |
+| [MonthPicker](/llms/components/month-picker.md) | Whole months, such as bills and budgets | A specific day matters (use DatePicker) |
+| [QuarterPicker](/llms/components/quarter-picker.md) | Quarters, such as financial reports and OKRs | A specific day matters (use DatePicker) |
+| [YearPicker](/llms/components/year-picker.md) | Years alone, such as annual reports and graduation years | The span of years is very wide (type it in a NumberField) |
+| [Calendar](/llms/components/calendar.md) | Inline month grid for booking pages or schedule sidebars | It is a form field, or needs clearing and shortcuts (use DatePicker) |
 | [Questionnaire](/llms/components/questionnaire.md) | Onboarding, requirement gathering, and surveys that ask one question at a time | All fields should be visible at once (use Form) or a chat needs one follow-up (use AiClarifyingQuestion) |
 | [FileUpload](/llms/components/file-upload.md) | Drag-and-drop uploads with type/size validation and file queue | Attaching files inside an AI chat composer (use AiPromptInput) |
+| [ColorPicker](/llms/components/color-picker.md) | Any color, by eye, by value, or from the screen | Only a few fixed colors are allowed (use ColorSwatch) |
 
 ## Navigation, Flows & Structured Data
 
@@ -147,6 +173,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | [Timeline](/llms/components/timeline.md) | Chronological release history, shipment tracking, or audit feeds | Guided sequential workflow steps (use Stepper) |
 | [Table](/llms/components/table.md) | Lightweight static 2D tabular data | Needs sorting, filtering, pagination, and bulk actions (use DataTable) |
 | [DataTable](/llms/components/data-table.md) | Full admin tables (sort / filter / paginate / column toggle / ActionBar) | Simple non-interactive table (use Table) |
+| [SortableList](/llms/components/sortable-list.md) | Reordering items by dragging or from the keyboard | Rows are sorted by a column (use DataTable) |
 | [KeyValueList](/llms/components/key-value-list.md) | Single-object property list with copy and secret masking | Debugging nested arbitrary JSON payloads (use JsonViewer) |
 | [JsonViewer](/llms/components/json-viewer.md) | Payload debugging with type coloring, fold counts, and JSONPath copy | Flat user-facing object properties (use KeyValueList) |
 | [TreeView](/llms/components/tree-view.md) | Irregular multi-level hierarchies like file trees or org charts | Fixed 1–2 level app navigation (use Sidebar) |
@@ -204,5 +231,5 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components*
 | --- | --- | --- |
 | Base UI Overlays & Selection | Tab and Shift + Tab cycle within modal dialogs and drawers, including AlertDialog. Popover closes by default when focus leaves. In Menu, Select, and Combobox, ↑ / ↓ highlight an item and Enter activates it. Esc dismisses the popup | Automatically disables CSS transitions under prefers-reduced-motion: reduce |
 | Recharts Charts | Focus the chart. Use ← / ↑ for the previous point and → / ↓ for the next. Home and End jump to the first and last points. Esc clears the active point and keeps focus on the chart | useChartAnimate disables Recharts animation; aria-live="polite" announces the active data point |
-| Drag & Drop Blocks | Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control | An aria-live="polite" region announces pickup, movement, drop, and cancellation. Keyboard focus follows the task across columns |
+| Drag & Drop, Kanban & Gantt | Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. In the Gantt chart, focus a bar and use ← / → to move it, Shift + ← / → to change its end date, and ↑ / ↓ to go to another task | An aria-live="polite" region announces pickup, movement, drop, and cancellation. Keyboard focus follows the task across columns |
 | Motion Components | Use Tab to focus a button and Enter or Space to activate it. RollingNumber only displays a number | With reduced motion, content appears immediately or stays still |

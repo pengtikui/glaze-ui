@@ -1,0 +1,10 @@
+{
+  "locale = 'zh-CN'": "locale = 'en-US'",
+  "defaultCountry = 'CN'": "defaultCountry = 'US'",
+  "`国家和地区：${selected.label}`": "`Country or region: ${selected.label}`",
+  "选择国家和地区": "Choose a country or region",
+  "搜索国家、地区或区号": "Search countries or codes",
+  "没有匹配的国家或地区": "No matching country or region",
+  "手机号": "Phone number",
+  "号码位数不对": "Check the number of digits"
+}

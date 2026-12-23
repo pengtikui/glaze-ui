@@ -1,0 +1,18 @@
+{
+  "上海": "Shanghai",
+  "新加坡": "Singapore",
+  "迪拜": "Dubai",
+  "柏林": "Berlin",
+  "四个办公室的位置": "Our four offices",
+  "北京": "Beijing",
+  "城市": "City",
+  "`${city}的位置`": "`Location of ${city}`",
+  "\\`\\${city}的位置\\`": "\\`Location of \\${city}\\`",
+  "从香港出发的四条航线": "Four routes from Hong Kong",
+  "转到某地": "Turn to a place",
+  "东京": "Tokyo",
+  "悉尼": "Sydney",
+  "伦敦": "London",
+  "航线": "Routes",
+  "location 变化时地球转过去，并停下自转。": "A new location turns the globe there and stops the spinning."
+}

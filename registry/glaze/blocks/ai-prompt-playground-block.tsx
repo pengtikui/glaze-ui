@@ -21,7 +21,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
 import { HueTag } from '@/components/ui/hue-tag'
-import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
+import { ScrubSlider, ScrubSliderInput, ScrubSliderLabel } from '@/components/ui/scrub-slider'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
@@ -555,29 +555,18 @@ export function AiPromptPlaygroundBlock({
         </div>
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="w-full max-w-xs">
-            <Slider
-              value={temperature}
-              min={0}
-              max={1.5}
-              step={0.1}
-              hue="periwinkle"
-              onValueChange={(next) => {
-                const val = Array.isArray(next) ? next[0] : next
-                setTemperature(val)
-              }}
-            >
-              <div className="flex items-center justify-between">
-                <SliderLabel className="text-[13px] font-semibold text-glaze-n700">
-                  采样温度
-                </SliderLabel>
-                <SliderValue className="font-glaze-mono text-[13px]">
-                  {() => temperature.toFixed(1)}
-                </SliderValue>
-              </div>
-              <SliderControl />
-            </Slider>
-          </div>
+          <ScrubSlider
+            value={temperature}
+            min={0}
+            max={1.5}
+            step={0.1}
+            format={{ minimumFractionDigits: 1 }}
+            onValueChange={setTemperature}
+            className="w-full max-w-xs"
+          >
+            <ScrubSliderLabel>采样温度</ScrubSliderLabel>
+            <ScrubSliderInput />
+          </ScrubSlider>
 
           <div className="flex items-center gap-2">
             <span className="text-[12px] text-glaze-n600">

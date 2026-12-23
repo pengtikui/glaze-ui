@@ -1,0 +1,21 @@
+{
+  "emoji-picker-react/data/emojis-zh": "emoji-picker-react/data/emojis-en",
+  "表情与人物": "smileys & people",
+  "搜索表情": "Search emoji",
+  "清空": "Clear",
+  "没有匹配的表情": "No matching emoji",
+  "找到 1 个表情": "1 emoji found",
+  "找到 %n 个表情": "%n emoji found",
+  "搜索结果": "Search results",
+  "表情分类": "Emoji groups",
+  "正在载入": "Loading",
+  "载入失败": "Couldn’t load emoji",
+  "重试": "Retry",
+  "默认肤色": "Default skin tone",
+  "浅肤色": "Light skin tone",
+  "中浅肤色": "Medium-light skin tone",
+  "中等肤色": "Medium skin tone",
+  "中深肤色": "Medium-dark skin tone",
+  "深肤色": "Dark skin tone",
+  "选一个表情": "Pick an emoji"
+}

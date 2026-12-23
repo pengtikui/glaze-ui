@@ -1,0 +1,16 @@
+{
+  "万事达": "Mastercard",
+  "美国运通": "American Express",
+  "银联": "UnionPay",
+  "大来": "Diners Club",
+  "有效期不对": "Check the expiry date",
+  "卡片已过期": "This card has expired",
+  "卡号不对": "Check the card number",
+  "卡号": "Card number",
+  "有效期": "Expiry date",
+  "月 / 年": "MM / YY",
+  "`安全码是 ${length} 位数字`": "`The security code has ${length} digits`",
+  "placeholder=\"安全码\"": "placeholder=\"CVC\"",
+  "安全码": "Security code",
+  "银行卡": "Bank card"
+}

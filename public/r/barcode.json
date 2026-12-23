@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "barcode",
+  "type": "registry:ui",
+  "title": "Barcode",
+  "description": "One-dimensional barcode in Code 128, EAN-13, and other formats.",
+  "dependencies": [
+    "cn",
+    "etiket"
+  ],
+  "registryDependencies": [
+    "@glaze/style"
+  ],
+  "categories": [
+    "primitives"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/ui/barcode.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react'\nimport { encodeBars, type BarcodeType } from 'etiket/barcode'\nimport { cn } from 'cn'\n\nexport type BarcodeFormat = BarcodeType\n\nexport interface BarcodeProps extends React.ComponentProps<'div'> {\n  /** Content of the barcode; each format accepts its own characters and length */\n  value: string\n  /** Barcode standard: code128 for any text, ean13 / upca for retail goods, itf14 for cartons, gs1-128 for logistics */\n  format?: BarcodeFormat\n}\n\ninterface BarcodeContextValue {\n  value: string\n  format: BarcodeFormat\n  code: { width: number; path: string }\n  label: string\n}\n\nconst BarcodeContext = React.createContext<BarcodeContextValue | null>(null)\n\nfunction useBarcode() {\n  const context = React.useContext(BarcodeContext)\n  if (!context) throw new Error('Barcode parts must be used inside <Barcode>.')\n  return context\n}\n\n/** Retail codes accept the number without its last digit; print the complete one. */\nfunction getPrintedValue(value: string, format: BarcodeFormat) {\n  const length = format === 'ean13' ? 13 : format === 'ean8' ? 8 : format === 'upca' ? 12 : null\n  if (length === null) return value\n  let digits = value\n  if (digits.length === length - 1) {\n    const sum = [...digits].reduceRight(\n      (total, digit, index) => total + Number(digit) * ((digits.length - index) % 2 ? 3 : 1),\n      0,\n    )\n    digits += String((10 - (sum % 10)) % 10)\n  }\n  if (format === 'ean8') return `${digits.slice(0, 4)} ${digits.slice(4)}`\n  if (format === 'upca') {\n    return `${digits.slice(0, 1)} ${digits.slice(1, 6)} ${digits.slice(6, 11)} ${digits.slice(11)}`\n  }\n  return `${digits.slice(0, 1)} ${digits.slice(1, 7)} ${digits.slice(7)}`\n}\n\n/**\n * Linear barcode on a white plate, which scanners need in dark mode too. Set the size with `className`.\n * Shows the bars with their content below when children is omitted.\n */\nexport function Barcode({\n  value,\n  format = 'code128',\n  className,\n  children,\n  'aria-label': ariaLabel = `条形码 ${value}`,\n  ...props\n}: BarcodeProps) {\n  const code = React.useMemo(() => {\n    try {\n      const widths = encodeBars(value, { type: format })\n      let x = 0\n      let path = ''\n      widths.forEach((width, index) => {\n        // Bars and spaces alternate, starting with a bar\n        if (index % 2 === 0) path += `M${x} 0h${width}v1h${-width}z`\n        x += width\n      })\n      return { width: x, path }\n    } catch {\n      return null\n    }\n  }, [value, format])\n\n  return (\n    <div\n      data-slot=\"barcode\"\n      data-format={format}\n      data-invalid={code ? undefined : ''}\n      className={cn(\n        'light inline-flex h-24 w-60 max-w-full flex-col items-center justify-center gap-1.5 rounded-inner bg-glaze-n0 px-5 py-3 text-glaze-n900',\n        className,\n      )}\n      {...props}\n    >\n      {code ? (\n        <BarcodeContext.Provider value={{ value, format, code, label: ariaLabel }}>\n          {children ?? (\n            <>\n              <BarcodeBars />\n              <BarcodeValue />\n            </>\n          )}\n        </BarcodeContext.Provider>\n      ) : (\n        <span className=\"text-center text-xs text-glaze-n600\">内容不符合这种条形码的格式</span>\n      )}\n    </div>\n  )\n}\n\n/** The bars. */\nexport function BarcodeBars({ className, ...props }: React.ComponentProps<'svg'>) {\n  const { code, label } = useBarcode()\n  return (\n    <svg\n      data-slot=\"barcode-bars\"\n      data-code=\"barcode\"\n      role=\"img\"\n      aria-label={label}\n      viewBox={`0 0 ${code.width} 1`}\n      preserveAspectRatio=\"none\"\n      shapeRendering=\"crispEdges\"\n      className={cn('min-h-0 w-full flex-1', className)}\n      {...props}\n    >\n      <path d={code.path} fill=\"currentColor\" />\n    </svg>\n  )\n}\n\n/** Content of the barcode as text, grouped the way it is printed on goods. */\nexport function BarcodeValue({ className, children, ...props }: React.ComponentProps<'span'>) {\n  const { value, format } = useBarcode()\n  return (\n    <span\n      data-slot=\"barcode-value\"\n      // Already read out with the bars\n      aria-hidden=\"true\"\n      className={cn('max-w-full shrink-0 truncate font-glaze-mono text-xs tracking-wide', className)}\n      {...props}\n    >\n      {children ?? getPrintedValue(value, format)}\n    </span>\n  )\n}\n"
+    }
+  ]
+}

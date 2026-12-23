@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-color-card",
+  "type": "registry:component",
+  "title": "S40 Brand Color (BrandColorCard)",
+  "description": "Brand Color (S40 · size S) — Color sample · contrast ratio · color picker",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/color",
+    "@glaze/color-picker",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "controls",
+    "size-s"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/brand-color-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/brand-color-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { ColorPicker, ColorPickerContent, ColorPickerTrigger } from '@/components/ui/color-picker'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { getContrastRatio } from '@/lib/color'\nimport { DEEP_TILE_HEX } from '@/lib/tokens'\n\nexport interface BrandColorCardProps extends CardTileProps {\n  /** Card title */\n  title?: string\n  /** Initial color */\n  defaultValue?: string\n  /** Text on the sample */\n  sample?: string\n  /** Called once a color is picked */\n  onValueCommitted?: (value: string) => void\n}\n\nexport function BrandColorCard({\n  title = '品牌色',\n  defaultValue = '#4F62D8',\n  sample = '立即预约',\n  onValueCommitted,\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: BrandColorCardProps) {\n  const [color, setColor] = React.useState(defaultValue)\n  const onWhite = getContrastRatio('#ffffff', color)\n  const onInk = getContrastRatio(DEEP_TILE_HEX.light.ink, color)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"brand-color-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-2\">\n        <span className=\"text-base font-semibold\">{title}</span>\n        <span className=\"text-xs text-(--tile-soft)\">对比度 {Math.max(onWhite, onInk).toFixed(1)}</span>\n      </div>\n      <div\n        className={cn(\n          'flex min-h-14 flex-1 items-center justify-center rounded-inner text-sm font-medium',\n          onWhite >= onInk ? 'text-glaze-on-accent' : 'text-glaze-ink',\n        )}\n        style={{ backgroundColor: color }}\n      >\n        {sample}\n      </div>\n      <ColorPicker value={color} onValueChange={setColor} onValueCommitted={onValueCommitted}>\n        <ColorPickerTrigger surface={tone === 'white' ? 'soft' : 'white'} className=\"w-full\" />\n        <ColorPickerContent />\n      </ColorPicker>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

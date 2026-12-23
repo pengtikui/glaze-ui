@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/input
 
 - **Registry JSON**: `/r/input.json`
 - **Import Path**: `@/components/ui/input`
-- **Exports**: `Input`, `InputGroup`, `InputGroupAddon`, `InputGroupInput`, `InputGroupText`, `InputGroupButton`
+- **Exports**: `Input`, `InputGroup`, `InputGroupAddon`, `INPUT_GROUP_CONTROL`, `InputGroupInput`, `InputGroupText`, `InputGroupButton`
 - **Base UI Primitive**: `@base-ui/react/input` ([Base UI Docs](https://base-ui.com/react/components/input))
 - **NPM Dependencies**: `@base-ui/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
@@ -27,6 +27,9 @@ npx shadcn@latest add @glaze/input
 | [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions |
 | [PasswordField](/llms/components/password-field.md) | Passwords or tokens that need a show / hide button |
 | [TimeField](/llms/components/time-field.md) | Entering a time of day |
+| [PhoneField](/llms/components/phone-field.md) | Phone numbers with a country or region select |
+| [CreditCardField](/llms/components/credit-card-field.md) | Card number, expiry date, and security code |
+| [IbanField](/llms/components/iban-field.md) | International bank account numbers |
 
 ## API Reference
 
@@ -56,6 +59,10 @@ Extends: `React.ComponentProps<'div'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `align?` | `'inline-start' \| 'inline-end'` | `'inline-start'` | Whether it goes before or after the input |
+
+### INPUT_GROUP_CONTROL
+
+Inherits standard Base UI / HTML element props.
 
 ### InputGroupInput
 
@@ -185,6 +192,10 @@ export function InputGroupAddon({
   )
 }
 
+/** Look of the input inside an InputGroup, for controls that bring their own element */
+export const INPUT_GROUP_CONTROL =
+  'h-full w-full min-w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed'
+
 export function InputGroupInput({
   className,
   ...props
@@ -192,10 +203,7 @@ export function InputGroupInput({
   return (
     <BaseInput
       data-slot="input-group-control"
-      className={cn(
-        'h-full w-full min-w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed',
-        className,
-      )}
+      className={cn(INPUT_GROUP_CONTROL, className)}
       {...props}
     />
   )

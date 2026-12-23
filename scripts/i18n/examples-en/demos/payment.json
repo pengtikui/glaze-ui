@@ -1,0 +1,22 @@
+{
+  "卡号": "Card number",
+  "有效期": "Expiry date",
+  "安全码": "Security code",
+  "卡背面后三位": "3 digits on the back",
+  "绑定卡片": "Add card",
+  "收款账号": "Payout account",
+  "银行卡号": "Bank card number",
+  "收款账户（IBAN）": "Payout account (IBAN)",
+  "供应商账户": "Supplier account",
+  "账号核对无误": "The number checks out",
+  "欧元账户": "Euro account",
+  "德国、法国、荷兰": "Germany, France, Netherlands",
+  "分开填写": "Separate fields",
+  "每一项放进自己的 Field，填满后光标自动到下一项。": "Give each part its own Field; the caret moves on when one is complete.",
+  "只填卡号": "Card number only",
+  "卡组织标志": "Card brands",
+  "核对账号": "Check the account",
+  "限定国家": "Limit the countries",
+  "储蓄卡不需要有效期和安全码，只放 CreditCardFieldNumber。": "Debit cards need no expiry or security code, so use CreditCardFieldNumber alone.",
+  "位数和校验位不对时 FieldError 说明原因。两个部件可以换位置，也可以只放输入框。": "FieldError says what is wrong with the length or the check digits. Swap the two parts, or use the input alone."
+}

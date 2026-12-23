@@ -1,4 +1,4 @@
-# Glaze 171 Specialized Cards Catalog
+# Glaze 177 Specialized Cards Catalog
 
 Cards are specialized Bento components on the same dimension as UI components. Install any card via `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`.
 
@@ -43,6 +43,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | S37 | `SslCertExpiryCard` | `@glaze/ssl-cert-expiry-card` | S | ops | SSL Certificate — Domain · days left · auto-renew status · expiry bar |
 | S38 | `SavingsGoalCard` | `@glaze/savings-goal-card` | S | finance | Savings Goal — Saved amount · target percentage · progress bar · monthly contribution |
 | S39 | `PollCard` | `@glaze/poll-card` | S | workspace | Quick Poll — Question · votable option bars · live percentages and vote counts |
+| S40 | `BrandColorCard` | `@glaze/brand-color-card` | S | controls | Brand Color — Color sample · contrast ratio · color picker |
 | W1 | `AreaTrendCard` | `@glaze/area-trend-card` | W | charts | Area Trend — Single or stacked area chart · current value · legend |
 | W2 | `LineTrendCard` | `@glaze/line-trend-card` | W | charts | Line Trend & Target — Dual-line comparison or target reference line · status pill |
 | W3 | `AppLauncherCard` | `@glaze/app-launcher-card` | W | controls | App Launcher — 8-tile colorful app shortcut grid |
@@ -98,6 +99,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | W53 | `OnCallCard` | `@glaze/on-call-card` | W | ops | On-Call Rotation — Primary/backup responder avatars · handoff countdown · page button |
 | W54 | `ApprovalRequestCard` | `@glaze/approval-request-card` | W | workspace | Approval Request — Requester avatar · summary · amount/scope · approve/reject actions |
 | W55 | `NpsScoreCard` | `@glaze/nps-score-card` | W | metrics | NPS Score — NPS figure · promoter/passive/detractor 3-segment distribution bar |
+| W56 | `MemberCodeCard` | `@glaze/member-code-card` | W | commerce | Membership Barcode — Brand and level · points · barcode |
+| W57 | `SwipeTransferCard` | `@glaze/swipe-transfer-card` | W | finance | Transfer Confirmation — Recipient and account · amount · slide to confirm |
 | T1 | `BarListCard` | `@glaze/bar-list-card` | T | metrics | Ranked Bar List — Total metric · ranked horizontal progress rows |
 | T2 | `EventTimelineCard` | `@glaze/event-timeline-card` | T | workspace | Event Timeline — Timestamps · status dots · event descriptions |
 | T3 | `BarTrendCard` | `@glaze/bar-trend-card` | T | charts | Bar Trend — Headline number · single or stacked vertical bar chart |
@@ -120,6 +123,8 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | T20 | `OrderBookCard` | `@glaze/order-book-card` | T | finance | Order Book — 5 ask depth levels · last price and spread · 5 bid depth levels |
 | T21 | `TransactionListCard` | `@glaze/transaction-list-card` | T | finance | Transactions — Type icon · title/memo · signed amount · timestamp |
 | T22 | `InvoiceHistoryCard` | `@glaze/invoice-history-card` | T | commerce | Invoice History — Billing period · amount · payment status pill · invoice download |
+| T23 | `EventTicketCard` | `@glaze/event-ticket-card` | T | life | Event Ticket — Event and venue · date and seat · entry QR code |
+| T24 | `PhotoAdjustCard` | `@glaze/photo-adjust-card` | T | controls | Photo Adjustments — Photo preview · exposure, contrast, and saturation · reset |
 | L1 | `HeroMetricCard` | `@glaze/hero-metric-card` | L | metrics | Hero Metric — Dark surface · trend line · 3 secondary metrics |
 | L2 | `DonutChartCard` | `@glaze/donut-chart-card` | L | charts | Donut Chart — Multi-segment donut · center total · legend |
 | L3 | `ItemListCard` | `@glaze/item-list-card` | L | workspace | Item List — Icons · titles · status pill rows |
@@ -154,6 +159,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | L32 | `HoldingsCard` | `@glaze/holdings-card` | L | finance | Holdings — Share quantity · cost vs market price · unrealized PnL · weight bars |
 | L33 | `OnboardingChecklistCard` | `@glaze/onboarding-checklist-card` | L | workspace | Onboarding Checklist — Activation progress bar · interactive step checklist and quick actions |
 | L34 | `GeoRegionCard` | `@glaze/geo-region-card` | L | charts | Regional Distribution — Region code badges · proportional bars · values and YoY change |
+| L35 | `GlobeVisitorsCard` | `@glaze/globe-visitors-card` | L | charts | Live Visitors — People online · list of cities · draggable globe |
 | F1 | `DataTableCard` | `@glaze/data-table-card` | F | workspace | Data Table — Full-width table with sorting, search, filters, and column visibility |
 | F2 | `HierarchyCard` | `@glaze/hierarchy-card` | F | ops | Hierarchy Tree — Root node · branching child node tree |
 | F3 | `PhaseTimelineCard` | `@glaze/phase-timeline-card` | F | workspace | Phase Timeline — Horizontal milestone nodes with connecting track |

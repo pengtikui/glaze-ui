@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "photo-adjust-card",
+  "type": "registry:component",
+  "title": "T24 Photo Adjustments (PhotoAdjustCard)",
+  "description": "Photo Adjustments (T24 · size T) — Photo preview · exposure, contrast, and saturation · reset",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/scrub-slider",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "cards",
+    "controls",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/photo-adjust-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/photo-adjust-card.tsx",
+      "content": "import * as React from 'react'\nimport { ArrowCounterClockwise } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport {\n  ScrubSlider,\n  ScrubSliderGroup,\n  ScrubSliderInput,\n  ScrubSliderLabel,\n} from '@/components/ui/scrub-slider'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface PhotoAdjustments {\n  /** Brightness, -100 to 100 */\n  exposure: number\n  /** Contrast, -100 to 100 */\n  contrast: number\n  /** Color strength, -100 to 100 */\n  saturation: number\n}\n\nexport interface PhotoAdjustCardProps extends CardTileProps {\n  /** Card title */\n  title?: string\n  /** Photo URL */\n  src: string\n  /** Describes the photo */\n  alt: string\n  /** Initial adjustments; 0 keeps the photo as it is */\n  defaultAdjustments?: Partial<PhotoAdjustments>\n  /** Called while a value changes */\n  onAdjustmentsChange?: (adjustments: PhotoAdjustments) => void\n}\n\nconst ORIGINAL: PhotoAdjustments = { exposure: 0, contrast: 0, saturation: 0 }\n\nconst CONTROLS: { key: keyof PhotoAdjustments; label: string }[] = [\n  { key: 'exposure', label: '曝光' },\n  { key: 'contrast', label: '对比度' },\n  { key: 'saturation', label: '饱和度' },\n]\n\nexport function PhotoAdjustCard({\n  title = '照片调整',\n  src,\n  alt,\n  defaultAdjustments,\n  onAdjustmentsChange,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: PhotoAdjustCardProps) {\n  const [adjustments, setAdjustments] = React.useState({ ...ORIGINAL, ...defaultAdjustments })\n  const { exposure, contrast, saturation } = adjustments\n  const edited = CONTROLS.some(({ key }) => adjustments[key] !== 0)\n\n  const apply = (next: PhotoAdjustments) => {\n    setAdjustments(next)\n    onAdjustmentsChange?.(next)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"photo-adjust-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-base font-semibold\">{title}</span>\n        <Button\n          size=\"icon\"\n          variant=\"ghost\"\n          aria-label=\"恢复原图\"\n          disabled={!edited}\n          onClick={() => apply(ORIGINAL)}\n          className=\"-my-1 size-8\"\n        >\n          <ArrowCounterClockwise size={16} weight=\"bold\" />\n        </Button>\n      </div>\n\n      <img\n        src={src}\n        alt={alt}\n        className=\"min-h-36 w-full flex-1 basis-0 rounded-inner object-cover\"\n        style={{\n          filter: `brightness(${1 + exposure / 200}) contrast(${1 + contrast / 200}) saturate(${1 + saturation / 100})`,\n        }}\n      />\n\n      <ScrubSliderGroup surface={tone === 'white' ? 'soft' : 'white'}>\n        {CONTROLS.map(({ key, label }) => (\n          <ScrubSlider\n            key={key}\n            min={-100}\n            max={100}\n            value={adjustments[key]}\n            format={{ signDisplay: 'exceptZero' }}\n            onValueChange={(value) => apply({ ...adjustments, [key]: value })}\n          >\n            <ScrubSliderLabel>{label}</ScrubSliderLabel>\n            <ScrubSliderInput />\n          </ScrubSlider>\n        ))}\n      </ScrubSliderGroup>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

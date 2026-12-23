@@ -47,6 +47,7 @@ import {
   BarListCard,
   BarTrendCard,
   BatteryCard,
+  BrandColorCard,
   BudgetMeterCard,
   BulletTargetCard,
   CalendarCard,
@@ -71,6 +72,7 @@ import {
   DistributionBarCard,
   DonutChartCard,
   DotMatrixCard,
+  EventTicketCard,
   EventTimelineCard,
   ExperimentCard,
   FileDropzoneCard,
@@ -83,6 +85,7 @@ import {
   GanttScheduleCard,
   GaugeCard,
   GeoRegionCard,
+  GlobeVisitorsCard,
   GroupedBarChartCard,
   HabitTrackerCard,
   HealthPulseCard,
@@ -105,6 +108,7 @@ import {
   MarketMoversCard,
   MarketSentimentCard,
   MediaPlayerCard,
+  MemberCodeCard,
   MembersCard,
   MetricCard,
   MetricComparisonTableCard,
@@ -122,6 +126,7 @@ import {
   OrderTrackingCard,
   OtpVerifyCard,
   PhaseTimelineCard,
+  PhotoAdjustCard,
   PipelineRunCard,
   PnlCalendarCard,
   PollCard,
@@ -178,6 +183,7 @@ import {
   StockScreenerCard,
   StreakCard,
   SubscriptionPlanCard,
+  SwipeTransferCard,
   SwitchCard,
   TagCloudCard,
   TemperatureCard,
@@ -2759,4 +2765,45 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       onSelect={(code) => toast({ title: `已筛选区域：${code}`, status: 'info' })}
     />
   ),
+  'globe-visitors-card': () => (
+    <GlobeVisitorsCard
+      total={2846}
+      places={[
+        { id: 'shanghai', name: '上海', location: [31.23, 121.47], visitors: 1204 },
+        { id: 'singapore', name: '新加坡', location: [1.35, 103.82], visitors: 486 },
+        { id: 'tokyo', name: '东京', location: [35.68, 139.69], visitors: 352 },
+        { id: 'berlin', name: '柏林', location: [52.52, 13.4], visitors: 218 },
+        { id: 'san-francisco', name: '旧金山', location: [37.77, -122.42], visitors: 164 },
+      ]}
+    />
+  ),
+  'event-ticket-card': () => (
+    <EventTicketCard
+      title="秋日音乐会"
+      venue="上海东方艺术中心"
+      details={[
+        { label: '日期', value: '11 月 28 日' },
+        { label: '入场', value: '19:00' },
+        { label: '座位', value: '6 排 12 座' },
+      ]}
+      ticketNo="SH-2811-0612"
+    />
+  ),
+  'member-code-card': () => (
+    <MemberCodeCard brand="半山咖啡" level="金卡会员" balance="1,280" memberNo="8820260417356" />
+  ),
+  'photo-adjust-card': () => (
+    <PhotoAdjustCard src="/photos/lake.svg" alt="湖上帆船" defaultAdjustments={{ exposure: 12, saturation: 24 }} />
+  ),
+  'swipe-transfer-card': () => (
+    <SwipeTransferCard
+      recipient="许清禾"
+      initials="许"
+      hue="rose"
+      account="招商银行 · 尾号 6042"
+      amount="¥1,280.00"
+      onConfirm={() => new Promise((resolve) => setTimeout(resolve, 1200))}
+    />
+  ),
+  'brand-color-card': () => <BrandColorCard />,
 }

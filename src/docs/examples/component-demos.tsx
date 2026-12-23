@@ -1,10 +1,18 @@
 import { AI_DEMOS } from '@/docs/examples/demos/ai'
 import { CALENDAR_DEMO } from '@/docs/examples/demos/calendar'
 import { CHARTS_DEMOS } from '@/docs/examples/demos/charts'
+import { CODES_DEMOS } from '@/docs/examples/demos/codes'
+import { DATE_PICKERS_DEMOS } from '@/docs/examples/demos/date-pickers'
+import { EMOJI_PICKER_DEMOS } from '@/docs/examples/demos/emoji-picker'
+import { GLOBE_DEMOS } from '@/docs/examples/demos/globe'
 import { INPUTS_DEMOS } from '@/docs/examples/demos/inputs'
+import { INTERACTIONS_DEMOS } from '@/docs/examples/demos/interactions'
 import { LIGHTBOX_DEMO } from '@/docs/examples/demos/lightbox'
 import { NAVIGATION_DEMOS } from '@/docs/examples/demos/navigation'
 import { OVERLAYS_DEMOS } from '@/docs/examples/demos/overlays'
+import { PAYMENT_DEMOS } from '@/docs/examples/demos/payment'
+import { PHONE_FIELD_DEMOS } from '@/docs/examples/demos/phone-field'
+import { PICKERS_DEMOS } from '@/docs/examples/demos/pickers'
 import { PRIMITIVES_DEMOS } from '@/docs/examples/demos/primitives'
 import { QUESTIONNAIRE_DEMO } from '@/docs/examples/demos/questionnaire'
 import { RESIZABLE_DEMO } from '@/docs/examples/demos/resizable'
@@ -24,6 +32,14 @@ const DEMOS_BY_SOURCE: Record<DemoSource, DemoMap> = {
   primitives: PRIMITIVES_DEMOS,
   inputs: INPUTS_DEMOS,
   calendar: { calendar: CALENDAR_DEMO },
+  datePickers: DATE_PICKERS_DEMOS,
+  pickers: PICKERS_DEMOS,
+  payment: PAYMENT_DEMOS,
+  phone: PHONE_FIELD_DEMOS,
+  emoji: EMOJI_PICKER_DEMOS,
+  interactions: INTERACTIONS_DEMOS,
+  codes: CODES_DEMOS,
+  globe: GLOBE_DEMOS,
   questionnaire: { questionnaire: QUESTIONNAIRE_DEMO },
   selection: SELECTION_DEMOS,
   overlays: OVERLAYS_DEMOS,

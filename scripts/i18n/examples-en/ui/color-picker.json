@@ -1,0 +1,10 @@
+{
+  "饱和度和亮度": "Saturation and brightness",
+  "`饱和度 ${percent(color.s)}，亮度 ${percent(color.v)}`": "`Saturation ${percent(color.s)}, brightness ${percent(color.v)}`",
+  "色相": "Hue",
+  "不透明度": "Opacity",
+  "颜色值": "Color value",
+  "颜色格式": "Color format",
+  "从屏幕取色": "Pick from the screen",
+  "常用颜色": "Saved colors"
+}

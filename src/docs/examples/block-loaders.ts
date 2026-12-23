@@ -36,6 +36,8 @@ export const BLOCK_LOADERS: Record<string, () => Promise<React.ComponentType>> =
     import('@/components/blocks/notifications-inbox-block').then((m) => m.NotificationsInboxBlock),
   'kanban-board-block': () =>
     import('@/components/blocks/kanban-board-block').then((m) => m.KanbanBoardBlock),
+  'gantt-block': () =>
+    import('@/components/blocks/gantt-block').then((m) => m.GanttBlock),
   'sortable-list-block': () =>
     import('@/components/blocks/sortable-list-block').then((m) => m.SortableListBlock),
   'schedule-assign-block': () =>

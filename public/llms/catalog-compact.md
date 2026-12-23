@@ -1,4 +1,4 @@
-# Glaze Compact Catalog (19 Pages · 49 Blocks · 171 Cards · 124 UI)
+# Glaze Compact Catalog (19 Pages · 50 Blocks · 177 Cards · 142 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
@@ -25,7 +25,7 @@
 - `page-stock-terminal` (`StockTerminalPage`, finance, restrained/monochrome-pro): Linked trading desk, market overview, stock screener, and PnL journal.
 - `page-wealth-dashboard` (`WealthDashboardPage`, finance, restrained/monochrome-pro): Multi-account net worth, savings goals, PnL calendar, and cross-border FX transfers.
 
-## 2. Blocks (49)
+## 2. Blocks (50)
 
 ### Blocks — Auth & Onboarding
 - `auth-login-block` (`AuthLoginBlock`): Split-screen sign-in form supporting password, verification code, and Passkey.
@@ -45,6 +45,7 @@
 - `calendar-booking-block` (`CalendarBookingBlock`): End-to-end scheduling flow to pick a date, select a time slot, and confirm details.
 - `split-inbox-block` (`SplitInboxBlock`): Resizable split inbox with thread list on the left and message viewer/reply on the right.
 - `kanban-board-block` (`KanbanBoardBlock`): Drag-and-drop multi-column task board.
+- `gantt-block` (`GanttBlock`): Project schedule with a task tree, dependency lines and milestones.
 - `sortable-list-block` (`SortableListBlock`): Drag-to-prioritize backlog list with automatic capacity cutoff line.
 - `schedule-assign-block` (`ScheduleAssignBlock`): Drag-to-assign shift roster mapping team members to time slots.
 - `file-browser-block` (`FileBrowserBlock`): Directory tree, breadcrumb path, grid/list toggle, drag upload, and bulk actions.
@@ -94,7 +95,7 @@
 - `social-feed-composer-block` (`SocialFeedComposerBlock`): Post composer with topic tags and visibility selector synced to a live community feed.
 - `social-landing-showcase-block` (`SocialLandingShowcaseBlock`): Bento hero header, four feature tiles, customer review wall, and bottom CTA banner.
 
-## 3. Cards (171)
+## 3. Cards (177)
 
 ### Cards — Metrics & KPI
 - `metric-card` (S2 S, `MetricCard`): KPI Metric — Label · primary figure · unit · icon
@@ -134,6 +135,7 @@
 - `sankey-flow-card` (L26 L, `SankeyFlowCard`): Sankey Flow — Multi-level nodes and proportional flow bands for funnels and cost allocation
 - `treemap-card` (L27 L, `TreemapCard`): Treemap — Proportional area blocks for storage, market cap, or cost share
 - `geo-region-card` (L34 L, `GeoRegionCard`): Regional Distribution — Region code badges · proportional bars · values and YoY change
+- `globe-visitors-card` (L35 L, `GlobeVisitorsCard`): Live Visitors — People online · list of cities · draggable globe
 - `interactive-analytics-card` (F12 F, `InteractiveAnalyticsCard`): Multi-View Analytics — Instant area/line/bar switcher · 3-KPI summary strip
 - `cohort-retention-card` (F20 F, `CohortRetentionCard`): Cohort Retention — Weekly/monthly cohort retention heatmap table
 
@@ -168,11 +170,13 @@
 - `slider-control-card` (S19 S, `SliderControlCard`): Slider Control — Live value · embedded Slider
 - `quick-action-grid-card` (S26 S, `QuickActionGridCard`): Quick Actions — 4 high-density shortcut buttons
 - `hold-action-card` (S36 S, `HoldActionCard`): Hold to Confirm — Risky action note · press-and-hold confirmation button
+- `brand-color-card` (S40 S, `BrandColorCard`): Brand Color — Color sample · contrast ratio · color picker
 - `app-launcher-card` (W3 W, `AppLauncherCard`): App Launcher — 8-tile colorful app shortcut grid
 - `command-launcher-card` (W13 W, `CommandLauncherCard`): Command Search — Inline fuzzy command filtering and execution
 - `otp-verify-card` (W28 W, `OtpVerifyCard`): Two-Factor Verify — 6-digit verification code input with live validation
 - `file-dropzone-card` (W44 W, `FileDropzoneCard`): File Dropzone — Drag-and-drop area · format limit note · queued file list
 - `quick-settings-card` (T11 T, `QuickSettingsCard`): Quick Settings — Multiple live Switch preference rows
+- `photo-adjust-card` (T24 T, `PhotoAdjustCard`): Photo Adjustments — Photo preview · exposure, contrast, and saturation · reset
 - `quick-form-card` (L19 L, `QuickFormCard`): Quick Form — Lightweight ticket submission with live validation
 - `command-palette-bar-card` (F10 F, `CommandPaletteBarCard`): Command Bar — Dark command trigger bar · ⌘K palette dialog
 
@@ -227,6 +231,7 @@
 - `sector-heatmap-card` (W37 W, `SectorHeatmapCard`): Sector Heatmap — Trend legend bar · sector grid tiles · name and percentage change
 - `currency-converter-card` (W38 W, `CurrencyConverterCard`): Currency Converter — Amount input · source/target currency selects · swap button · converted output
 - `bank-card-card` (W39 W, `BankCardCard`): Bank Card — Bank and network · chip · masked number with reveal toggle · available balance
+- `swipe-transfer-card` (W57 W, `SwipeTransferCard`): Transfer Confirmation — Recipient and account · amount · slide to confirm
 - `market-movers-card` (T19 T, `MarketMoversCard`): Market Movers — List switcher · ranked rows with ticker, price, and percent change
 - `order-book-card` (T20 T, `OrderBookCard`): Order Book — 5 ask depth levels · last price and spread · 5 bid depth levels
 - `transaction-list-card` (T21 T, `TransactionListCard`): Transactions — Type icon · title/memo · signed amount · timestamp
@@ -277,6 +282,7 @@
 - `device-control-strip-card` (W20 W, `DeviceControlStripCard`): Device Switches — 3 toggleable smart device switches
 - `power-flow-card` (W40 W, `PowerFlowCard`): Energy Flow — Solar, battery, grid, and load nodes with animated power flow dots
 - `habit-tracker-card` (T10 T, `HabitTrackerCard`): Habit Tracker — Multiple habits × 7-day pill completion grid
+- `event-ticket-card` (T23 T, `EventTicketCard`): Event Ticket — Event and venue · date and seat · entry QR code
 - `floor-plan-sensor-card` (L9 L, `FloorPlanSensorCard`): Room Sensors — 4-room temperature, humidity, and lighting status
 
 ### Cards — Commerce & Billing
@@ -284,10 +290,11 @@
 - `forecast-alert-card` (W42 W, `ForecastAlertCard`): Quota Forecast Alert — Usage summary · alert pill · dashed forecast curve and quota threshold line
 - `subscription-plan-card` (W49 W, `SubscriptionPlanCard`): Current Plan — Plan tier · renewal date · seat usage bar · upgrade action
 - `order-tracking-card` (W50 W, `OrderTrackingCard`): Order Tracking — Order ID · carrier · horizontal milestone track · ETA
+- `member-code-card` (W56 W, `MemberCodeCard`): Membership Barcode — Brand and level · points · barcode
 - `invoice-history-card` (T22 T, `InvoiceHistoryCard`): Invoice History — Billing period · amount · payment status pill · invoice download
 - `pricing-plans-card` (F5 F, `PricingPlansCard`): Pricing Plans — 3-column plan comparison · highlighted recommended tier
 
-## 4. UI Components (124)
+## 4. UI Components (142)
 
 ### UI — Primitives & Layout
 - `grid` (`Grid`): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
@@ -308,6 +315,9 @@
 - `rolling-number` (`RollingNumber`): Tabular numeric display that smoothly animates value transitions.
 - `key-value-list` (`KeyValueList`): Key-value property list with copy and masked secrets that can load on demand.
 - `json-viewer` (`JsonViewer`): Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
+- `qr-code` (`QrCode`): Vector QR code with a choice of shape, color, and logo.
+- `barcode` (`Barcode`): One-dimensional barcode in Code 128, EAN-13, and other formats.
+- `matrix-code` (`MatrixCode`): Data Matrix, Aztec, and PDF417 codes.
 
 ### UI — Forms & Inputs
 - `button` (`Button`): Pill-shaped button in 7 variants with ButtonGroup composition.
@@ -332,11 +342,21 @@
 - `calendar` (`Calendar`): Date calendar supporting single, multiple, and range selection.
 - `copy-button` (`CopyButton`): Button that copies text and shows whether the copy worked.
 - `file-upload` (`FileUpload`): File uploader with drag-and-drop, type/size validation, and progress list.
-- `date-picker` (`DatePicker`): Popover date and range picker with quick presets.
+- `date-picker` (`DatePicker`): Picks a day or a range of days, in a popup or on the page.
 - `hold-button` (`HoldButton`): Press-and-hold confirmation button to guard destructive actions.
 - `inline-edit` (`InlineEdit`): Click or press Enter to edit text in place without layout shift.
 - `rating` (`Rating`): Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.
 - `color-swatch` (`ColorSwatch`): Compact circular color picker preconfigured with 9 pastel hues.
+- `scrub-slider` (`ScrubSlider`): Row that is a slider end to end, with a number you can also type.
+- `swipe-to-confirm` (`SwipeToConfirm`): Track whose thumb must be dragged to the end to run an action.
+- `color-picker` (`ColorPicker`): Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.
+- `week-picker` (`WeekPicker`): Picks a whole week or several in a row.
+- `month-picker` (`MonthPicker`): Picks a month or a range of months.
+- `quarter-picker` (`QuarterPicker`): Picks a quarter or a range of quarters.
+- `year-picker` (`YearPicker`): Picks a year or a range of years.
+- `phone-field` (`PhoneField`): Phone number with a searchable country picker, grouped as you type.
+- `credit-card-field` (`CreditCardField`): Card number, expiry, and security code, with the network detected.
+- `iban-field` (`IbanField`): International bank account number in groups of four, checked for typos.
 
 ### UI — Selection & Menus
 - `select` (`Select`): Dropdown select control with option groups and search.
@@ -349,6 +369,7 @@
 - `context-menu` (`ContextMenu`): Menu opened by right-clicking a target area.
 - `menubar` (`Menubar`): Desktop-style top menu bar.
 - `navigation-menu` (`NavigationMenu`): Site navigation bar with expandable dropdown panels.
+- `emoji-picker` (`EmojiPicker`): Emoji panel with search, categories, and skin tones.
 
 ### UI — Overlays & Feedback
 - `dialog` (`Dialog`): Centered modal dialog.
@@ -364,6 +385,8 @@
 - `avatar` (`Avatar`): User avatar and avatar group with text fallback on image load failure.
 - `alert` (`Alert`): Inline status banner supporting 5 semantic states and action buttons.
 - `action-bar` (`ActionBar`): Floating or inline bulk-action bar shown on multi-selection.
+- `floating-panel` (`FloatingPanel`): Window that can be dragged, resized, and folded while the page stays usable.
+- `confetti` (`Confetti`): Throws confetti when something is worth celebrating.
 
 ### UI — Navigation & Structure
 - `tabs` (`Tabs`): Tabbed interface for switching between content views.
@@ -383,6 +406,7 @@
 - `timeline` (`Timeline`): Vertical chronological event list.
 - `stepper` (`Stepper`): Horizontal or vertical step flow with summaries for completed steps.
 - `tree-view` (`TreeView`): Hierarchical tree with expand/collapse, indent guides, and checkboxes.
+- `sortable-list` (`SortableList`): List people reorder by dragging or from the keyboard.
 
 ### UI — Charts & DataViz
 - `chart` (`Chart`): Chart container, tooltip, and legend that inherit colors from the enclosing card.
@@ -401,6 +425,7 @@
 - `sankey-chart` (`SankeyChart`): Sankey diagram visualizing node flows and proportional band widths.
 - `waterfall-chart` (`WaterfallChart`): Waterfall bridge chart with cumulative totals colored by trend direction.
 - `bullet-chart` (`BulletChart`): Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.
+- `globe` (`Globe`): Dotted globe to spin, with places and routes marked on it.
 
 ### UI — AI Elements
 - `ai-conversation` (`AiConversation`): Chat message list, bubbles, citations, and queued follow-up prompts.

@@ -95,7 +95,6 @@
   "multiple={false} 每次替换已选文件；FileUploadTrigger 支持 render 组合自定义按钮，disabled 禁用整个区域。": "multiple={false} replaces the current file on each selection; FileUploadTrigger accepts render for custom triggers, and disabled locks the entire area.",
   "日期区间与预设": "Date range and presets",
   "双月面板、自定义格式与禁用日期": "Two-month view, custom format, and disabled dates",
-  "formatStr 定制展示格式，closeOnSelect={false} 选后保持展开；DatePickerCalendar 支持 numberOfMonths 和 disabled 规则。": "Customize display formatting with formatStr and keep open with closeOnSelect={false}; DatePickerCalendar supports numberOfMonths and disabled rules.",
   "底面、尺寸与禁用": "Surfaces, sizes, and disabled",
   "DatePickerTrigger 支持 surface=\"white\"、size=\"sm\" / \"md\"；disabled 禁用整组选择器。": "DatePickerTrigger supports surface=\"white\" and size=\"sm\" / \"md\"; disabled locks the entire picker.",
   "样式与尺寸": "Variants and sizes",
@@ -490,5 +489,8 @@
   "精确到秒": "With seconds",
   "剪辑起点": "Clip start",
   "计算工时": "Working hours",
-  "缺少任一部分时 onValueChange 收到 null。": "onValueChange receives null while any part is missing."
+  "缺少任一部分时 onValueChange 收到 null。": "onValueChange receives null while any part is missing.",
+  "放在页面上": "On the page",
+  "不写 DatePickerContent，日历就一直显示；其余部件可以放在任意位置。": "Leave out DatePickerContent and the calendar stays visible; the other parts can go anywhere.",
+  "format 设定显示格式，closeOnSelect={false} 选后不关闭；Calendar 的 props 都能写在 DatePickerCalendar 上。": "format sets how the date reads and closeOnSelect={false} keeps the popup open; DatePickerCalendar takes the props of Calendar."
 }

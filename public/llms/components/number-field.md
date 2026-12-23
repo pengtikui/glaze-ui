@@ -23,7 +23,9 @@ npx shadcn@latest add @glaze/number-field
 | Alternative | When to Choose It Instead |
 | --- | --- |
 | [Slider](/llms/components/slider.md) | Dragging within a relative range without digit-by-digit precision |
-| [Input](/llms/components/input.md) | Digit strings like phone numbers, postal codes, or card numbers |
+| [Input](/llms/components/input.md) | Digit strings like postal codes or reference numbers |
+| [PhoneField](/llms/components/phone-field.md) | Phone numbers |
+| [CreditCardField](/llms/components/credit-card-field.md) | Card number, expiry date, and security code |
 | [TimeField](/llms/components/time-field.md) | Entering a time of day instead of an amount |
 
 ## Keyboard & Reduced Motion

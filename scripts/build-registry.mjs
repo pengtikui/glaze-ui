@@ -109,6 +109,16 @@ function analyzeFileDependencies(code, selfName) {
       regDeps.add(depRef('social-icons'))
     } else if (spec === '@/lib/finance') {
       regDeps.add(depRef('finance'))
+    } else if (spec === '@/lib/color') {
+      regDeps.add(depRef('color'))
+    } else if (spec === '@/lib/code-image') {
+      regDeps.add(depRef('code-image'))
+    } else if (spec === '@/lib/formatted-input') {
+      regDeps.add(depRef('formatted-input'))
+    } else if (spec === '@/lib/date-picker-root') {
+      regDeps.add(depRef('date-picker-root'))
+    } else if (spec === '@/lib/date-picker-grid') {
+      regDeps.add(depRef('date-picker-grid'))
     } else if (spec === '@/lib/glaze-icon') {
       regDeps.add(depRef('glaze-icon'))
     } else if (spec.startsWith('@/components/icons/')) {
@@ -127,7 +137,7 @@ function analyzeFileDependencies(code, selfName) {
 
   // Detect glaze.css utility classes that require @glaze/style
   if (
-    /glaze-(grid|size-|accent-|popup|dialog-|drawer-|toast-|focus|topology|on-dark|elevated|glass-)|animate-glaze-|font-glaze-|-glaze-[a-z]|var\(--glaze-|rounded-(tile|overlay|inner|control|thumb|item|icon)|text-2xs/.test(
+    /glaze-(grid|size-|accent-|popup|dialog-|drawer-|floating-panel|toast-|focus|topology|on-dark|elevated|glass-)|animate-glaze-|font-glaze-|-glaze-[a-z]|var\(--glaze-|rounded-(tile|overlay|inner|control|thumb|item|icon)|text-2xs/.test(
       code,
     )
   ) {
@@ -174,8 +184,27 @@ function extractDefaultsFromFn(fnNode, sf) {
   return defaults
 }
 
+// File behind an `@/components/ui/*` or `@/lib/*` import
+function resolveRegistryFile(spec) {
+  const match = spec.match(/^@\/(?:components\/)?(ui|lib)\/([\w-]+)$/)
+  if (!match) return null
+  const base = path.join(ROOT, 'registry/glaze', match[1], match[2])
+  return [`${base}.tsx`, `${base}.ts`].find((file) => fs.existsSync(file)) ?? null
+}
+
+const apiInfoCache = new Map()
+
 // Parse TypeScript AST of a component/block file to extract Base UI-style Props API
 function extractApiInfo(filePath) {
+  return readApiInfo(filePath).api
+}
+
+function readApiInfo(filePath) {
+  if (!apiInfoCache.has(filePath)) apiInfoCache.set(filePath, parseApiInfo(filePath))
+  return apiInfoCache.get(filePath)
+}
+
+function parseApiInfo(filePath) {
   const code = fs.readFileSync(filePath, 'utf8')
   const sf = ts.createSourceFile(path.basename(filePath), code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
 
@@ -186,15 +215,55 @@ function extractApiInfo(filePath) {
   const componentPropsMap = new Map() // componentName -> interfaceName | inlineProps[]
   const componentExtendsMap = new Map() // componentName -> extends text for non-local prop types
   const exportedComponents = []
+  const importedFrom = new Map() // local name -> { file, name } for `@/lib/*` imports
+  const reExports = new Map() // exported name -> { file, name } for `export { A as B } from '@/…'`
+
+  for (const stmt of sf.statements) {
+    if (!ts.isImportDeclaration(stmt)) continue
+    const bindings = stmt.importClause?.namedBindings
+    if (!stmt.moduleSpecifier.text.startsWith('@/lib/') || !bindings || !ts.isNamedImports(bindings)) continue
+    const file = resolveRegistryFile(stmt.moduleSpecifier.text)
+    if (!file) continue
+    for (const el of bindings.elements) {
+      importedFrom.set(el.name.text, { file, name: (el.propertyName ?? el.name).text })
+    }
+  }
+
+  // Props an interface takes over from one that isn't in this file are listed with its own:
+  // `extends X` and `extends Omit<X, 'a' | 'b'>`, where X lives in `@/lib/*` (or next to X there)
+  function inheritProps(typeNode, isLib) {
+    let name = typeNode.expression ? typeNode.expression.getText(sf) : typeNode.typeName.getText(sf)
+    let omitted = []
+    if (name === 'Omit' && typeNode.typeArguments?.[0] && ts.isTypeReferenceNode(typeNode.typeArguments[0])) {
+      name = typeNode.typeArguments[0].typeName.getText(sf)
+      omitted = [...typeNode.typeArguments[1].getText(sf).matchAll(/'([^']+)'/g)].map((m) => m[1])
+    }
+    const target = importedFrom.get(name)
+    const source = target
+      ? readApiInfo(target.file).interfaces.get(target.name)
+      : isLib && interfaces.get(name)
+    if (!source) return null
+    return { extends: source.extends, props: source.props.filter((p) => !omitted.includes(p.name)) }
+  }
+  const isLibFile = filePath.includes(`${path.sep}lib${path.sep}`)
 
   // Pass 1: collect interfaces, type aliases, and component functions/forwardRefs
   for (const stmt of sf.statements) {
     const isExported = stmt.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)
 
     if (ts.isInterfaceDeclaration(stmt)) {
-      const ext = stmt.heritageClauses
-        ? stmt.heritageClauses.map((h) => h.types.map((t) => t.getText(sf)).join(', ')).join(', ')
-        : ''
+      const extendsParts = []
+      const inherited = []
+      for (const type of (stmt.heritageClauses ?? []).flatMap((h) => [...h.types])) {
+        const base = inheritProps(type, isLibFile)
+        if (base) {
+          inherited.push(...base.props)
+          if (base.extends) extendsParts.push(base.extends)
+        } else {
+          extendsParts.push(type.getText(sf))
+        }
+      }
+      const ext = extendsParts.join(', ')
       const props = []
       for (const member of stmt.members) {
         if (ts.isPropertySignature(member) && member.name) {
@@ -209,6 +278,8 @@ function extractApiInfo(filePath) {
           })
         }
       }
+      const own = new Set(props.map((p) => p.name))
+      props.push(...inherited.filter((p) => !own.has(p.name)))
       interfaces.set(stmt.name.text, { name: stmt.name.text, extends: ext, props })
     } else if (isExported && ts.isTypeAliasDeclaration(stmt)) {
       typeAliases.push({
@@ -229,6 +300,14 @@ function extractApiInfo(filePath) {
       exportedComponents.push(compName)
       componentDefaults.set(compName, extractDefaultsFromFn(stmt, sf))
       const firstParam = stmt.parameters[0]
+      if (isLibFile && firstParam?.type && ts.isIntersectionTypeNode(firstParam.type)) {
+        // Interfaces of a shared root keep its defaults, for the components that extend them
+        for (const t of firstParam.type.types) {
+          const iface = ts.isTypeReferenceNode(t) && interfaces.get(t.typeName.getText(sf))
+          if (!iface) continue
+          for (const p of iface.props) p.defaultValue ??= componentDefaults.get(compName).get(p.name) ?? null
+        }
+      }
       if (firstParam?.type) {
         const readMembers = (literal) => {
           const inlineProps = []
@@ -292,8 +371,11 @@ function extractApiInfo(filePath) {
         }
       }
     } else if (ts.isExportDeclaration(stmt) && !stmt.isTypeOnly && stmt.exportClause && ts.isNamedExports(stmt.exportClause)) {
+      const file = stmt.moduleSpecifier && resolveRegistryFile(stmt.moduleSpecifier.text)
       for (const el of stmt.exportClause.elements) {
-        if (!el.isTypeOnly) exportedComponents.push(el.name.text)
+        if (el.isTypeOnly) continue
+        exportedComponents.push(el.name.text)
+        if (file) reExports.set(el.name.text, { file, name: (el.propertyName ?? el.name).text })
       }
     }
   }
@@ -303,6 +385,13 @@ function extractApiInfo(filePath) {
   const consumedInterfaces = new Set()
 
   for (const compName of exportedComponents) {
+    const reExport = reExports.get(compName)
+    const source = reExport && readApiInfo(reExport.file).api.sections.find((s) => s.name === reExport.name)
+    if (source) {
+      sections.push({ ...source, name: compName, props: source.props.map((p) => ({ ...p })) })
+      continue
+    }
+
     const defaults = componentDefaults.get(compName) || new Map()
     const mapped = componentPropsMap.get(compName)
     let props = []
@@ -372,10 +461,8 @@ function extractApiInfo(filePath) {
   }
 
   return {
-    exportedComponents,
-    sections,
-    helperInterfaces,
-    typeAliases,
+    api: { exportedComponents, sections, helperInterfaces, typeAliases },
+    interfaces,
   }
 }
 
@@ -484,6 +571,7 @@ function addRegistryItem(itemSpec, fileContentsMap) {
     title: itemSpec.title,
     description: itemSpec.description,
     ...(itemSpec.dependencies?.length ? { dependencies: itemSpec.dependencies } : {}),
+    ...(itemSpec.devDependencies?.length ? { devDependencies: itemSpec.devDependencies } : {}),
     ...(itemSpec.registryDependencies?.length
       ? { registryDependencies: itemSpec.registryDependencies }
       : {}),
@@ -653,6 +741,55 @@ addRegistryItem(
   new Map([[financeLibPath, financeLibContent]]),
 )
 
+// Small helpers behind a few components
+for (const lib of [
+  {
+    name: 'color',
+    file: 'color.ts',
+    title: 'Glaze Color Helpers',
+    description: 'Reads and writes hex, rgb(), hsl() and oklch() colors, and measures contrast.',
+  },
+  {
+    name: 'code-image',
+    file: 'code-image.ts',
+    title: 'Glaze Code Images',
+    description: 'Draws QR code and barcode modules as SVG paths, and saves them as PNG or SVG.',
+  },
+  {
+    name: 'formatted-input',
+    file: 'formatted-input.tsx',
+    title: 'Glaze Formatted Input',
+    description: 'Input that shows grouped text while forms and Field get the clean value.',
+  },
+  {
+    name: 'date-picker-root',
+    file: 'date-picker-root.tsx',
+    title: 'Glaze Date Picker Root',
+    description: 'Selection, popup, and form value shared by the date, week, month, quarter, and year pickers.',
+  },
+  {
+    name: 'date-picker-grid',
+    file: 'date-picker-grid.tsx',
+    title: 'Glaze Date Picker Grid',
+    description: 'Calendar of months, quarters, or years behind the month, quarter, and year pickers.',
+  },
+]) {
+  const libPath = `registry/glaze/lib/${lib.file}`
+  const libContent = fs.readFileSync(path.join(ROOT, libPath), 'utf8')
+  addRegistryItem(
+    {
+      name: lib.name,
+      type: 'registry:lib',
+      title: lib.title,
+      description: lib.description,
+      ...analyzeFileDependencies(libContent, lib.name),
+      categories: ['core'],
+      files: [{ path: libPath, type: 'registry:lib', target: `lib/${lib.file}` }],
+    },
+    new Map([[libPath, libContent]]),
+  )
+}
+
 const glazeIconLibPath = 'registry/glaze/lib/glaze-icon.tsx'
 const glazeIconLibContent = fs.readFileSync(path.join(ROOT, glazeIconLibPath), 'utf8')
 addRegistryItem(
@@ -783,6 +920,7 @@ for (const meta of COMPONENTS_CATALOG) {
       title: meta.title,
       description: en(compEn?.description, `COMPONENTS_EN.${meta.slug}.description`),
       dependencies: deps.dependencies,
+      devDependencies: meta.devDependencies,
       registryDependencies: deps.registryDependencies,
       categories: [meta.category],
       files: [{ path: relPath, type: 'registry:ui' }],
@@ -1323,7 +1461,7 @@ These apply in any UI language.
 ## Accessibility & Reduced Motion Contract
 - With **reduced motion**, \`@media (prefers-reduced-motion: reduce)\` disables CSS transitions and keyframes. Motion components check \`useReducedMotion()\` or \`useReducedMotionPreference()\`. Recharts charts use \`useChartAnimate(animate)\` from \`@/components/ui/chart\` to turn off SVG animations.
 - For **keyboard navigation in charts**, pass a nonempty \`a11ySummary\` array to \`ChartContainer\` to enable focus and \`aria-live="polite"\` announcements. \`LineChart\`, \`AreaChart\`, \`BarChart\`, \`PieChart\`, \`RadarChart\`, \`ComposedChart\`, and \`WaterfallChart\` supply it for their data. Use ← / ↑ for the previous point, → / ↓ for the next, and Home / End for the first or last. Esc clears the active point and keeps focus on the chart.
-- To **reorder items with the keyboard**, focus a \`SortableListBlock\` handle or a \`KanbanBoardBlock\` task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. See [the selection guide](/llms/selection-guide.md) for focus and announcement behavior.
+- To **reorder items with the keyboard**, focus a \`SortableList\` handle or a \`KanbanBoardBlock\` task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. In \`GanttBlock\`, focus a bar and use ← / → to move it, Shift + ← / → to change its end date, and ↑ / ↓ to go to another task. See [the selection guide](/llms/selection-guide.md) for focus and announcement behavior.
 `
 fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'foundations.md'), foundationsMd, 'utf8')
 
@@ -1399,18 +1537,18 @@ const selectionGuideLines = [
   '| User Requirement / Intent | Check Block First | Check Card Next | Atomic UI Fallback |',
   '| --- | --- | --- | --- |',
   '| Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `password-field`, `otp-field`, `questionnaire`, `stepper` |',
-  '| Dashboard KPIs & metrics | `dashboard-kpi-overview-block`, `analytics-growth-block` | `metric-card`, `spark-metric-card`, `multi-metric-card`, `hero-metric-card`, `compare-card` | `tile`, `rolling-number`, `spark-chart` |',
+  '| Dashboard KPIs & metrics | `dashboard-kpi-overview-block`, `analytics-growth-block` | `metric-card`, `spark-metric-card`, `multi-metric-card`, `hero-metric-card`, `compare-card`, `globe-visitors-card` | `tile`, `rolling-number`, `spark-chart`, `date-picker`, `globe` |',
   '| CRUD admin table + drawer | `data-management-block`, `audit-log-block`, `csv-import-block` | `data-table-card` | `data-table`, `drawer`, `dialog`, `action-bar` |',
-  '| Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-summary-card` | `meter`, `progress`, `tabs`, `table` |',
-  '| Order fulfillment & catalog | `commerce-order-fulfillment-block`, `commerce-product-catalog-block` | `order-tracking-card` | `stepper`, `data-table`, `inline-edit`, `drawer`, `carousel`, `lightbox` |',
-  '| Approvals, polls, onboarding, reviews | `workspace-approval-center-block`, `workspace-onboarding-hub-block`, `workspace-review-comments-block` | `approval-request-card`, `poll-card`, `nps-score-card`, `checklist-card` | `drawer`, `checkbox`, `questionnaire`, `trigger-menu`, `action-bar`, `status-pill` |',
-  '| Project Kanban, backlog, roadmap, schedule | `kanban-board-block`, `sortable-list-block`, `workspace-roadmap-block`, `schedule-assign-block`, `calendar-booking-block` | `kanban-mini-card`, `gantt-schedule-card`, `phase-timeline-card`, `schedule-agenda-card`, `calendar-card` | `calendar`, `date-picker`, `time-field`, `timeline`, `stepper` |',
-  '| Settings, team RBAC, API keys, integrations | `settings-account-block`, `team-members-block`, `roles-permissions-block`, `settings-api-webhooks-block`, `settings-integrations-block` | `api-key-card`, `webhook-retry-card`, `members-card`, `quick-settings-card` | `switch`, `key-value-list`, `copy-button`, `action-bar` |',
-  '| AI chat, agent ops, RAG, eval, playground | `ai-chat-workbench-block`, `ai-agent-ops-block`, `ai-knowledge-rag-block`, `ai-eval-guardrail-block`, `ai-prompt-playground-block` | `ai-prompt-bar-card`, `ai-approval-card`, `ai-token-budget-card`, `ai-agent-status-card`, `ai-voice-card`, `ai-guardrail-card`, `ai-clarify-card`, `ai-plan-queue-card`, `ai-sources-card` | `ai-conversation`, `ai-prompt-input`, `ai-reasoning`, `ai-chain-of-thought`, `ai-tool-call`, `ai-trace-waterfall`, `ai-diff-review`, `ai-artifact` |',
+  '| Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-summary-card` | `credit-card-field`, `phone-field`, `qr-code`, `meter`, `progress`, `tabs`, `table` |',
+  '| Order fulfillment & catalog | `commerce-order-fulfillment-block`, `commerce-product-catalog-block` | `order-tracking-card`, `member-code-card` | `stepper`, `data-table`, `barcode`, `matrix-code`, `inline-edit`, `drawer`, `carousel`, `lightbox` |',
+  '| Approvals, polls, onboarding, reviews | `workspace-approval-center-block`, `workspace-onboarding-hub-block`, `workspace-review-comments-block` | `approval-request-card`, `poll-card`, `nps-score-card`, `checklist-card` | `drawer`, `checkbox`, `questionnaire`, `trigger-menu`, `action-bar`, `status-pill`, `confetti` |',
+  '| Project Kanban, Gantt chart, backlog, roadmap, schedule | `gantt-block`, `kanban-board-block`, `sortable-list-block`, `workspace-roadmap-block`, `schedule-assign-block`, `calendar-booking-block` | `kanban-mini-card`, `gantt-schedule-card`, `phase-timeline-card`, `schedule-agenda-card`, `calendar-card` | `sortable-list`, `calendar`, `date-picker`, `week-picker`, `month-picker`, `time-field`, `timeline`, `stepper` |',
+  '| Settings, team RBAC, API keys, integrations | `settings-account-block`, `team-members-block`, `roles-permissions-block`, `settings-api-webhooks-block`, `settings-integrations-block` | `api-key-card`, `webhook-retry-card`, `members-card`, `quick-settings-card`, `brand-color-card` | `switch`, `phone-field`, `color-picker`, `qr-code`, `key-value-list`, `copy-button`, `action-bar` |',
+  '| AI chat, agent ops, RAG, eval, playground | `ai-chat-workbench-block`, `ai-agent-ops-block`, `ai-knowledge-rag-block`, `ai-eval-guardrail-block`, `ai-prompt-playground-block` | `ai-prompt-bar-card`, `ai-approval-card`, `ai-token-budget-card`, `ai-agent-status-card`, `ai-voice-card`, `ai-guardrail-card`, `ai-clarify-card`, `ai-plan-queue-card`, `ai-sources-card` | `ai-conversation`, `ai-prompt-input`, `ai-reasoning`, `ai-chain-of-thought`, `ai-tool-call`, `ai-trace-waterfall`, `ai-diff-review`, `ai-artifact`, `scrub-slider` |',
   '| DevOps, CI/CD, on-call, logs, topology | `devops-release-gate-block`, `ops-incident-command-block`, `ops-cicd-console-block`, `topology-health-panel-block` | `status-card`, `uptime-strip-card`, `code-deploy-card`, `pipeline-run-card`, `live-log-stream-card`, `on-call-card`, `ssl-cert-expiry-card`, `server-resource-card` | `topology-canvas`, `topology-node`, `topology-edge`, `topology-inspector`, `json-viewer`, `hold-button` |',
-  '| Finance, trading, portfolio, FX | `stock-trading-block`, `market-overview-block`, `portfolio-overview-block`, `finance-transfer-fx-block`, `finance-pnl-journal-block` | `quote-card`, `portfolio-summary-card`, `sector-heatmap-card`, `order-book-card`, `market-movers-card`, `currency-converter-card`, `bank-card-card`, `savings-goal-card` | `waterfall-chart`, `sankey-chart`, `treemap-chart`, `composed-chart`, `heatmap-chart` |',
-  '| Social, creator profile, landing showcase | `social-creator-hub-block`, `social-feed-composer-block`, `social-landing-showcase-block` | `profile-card`, `social-follower-card`, `social-platform-row-card`, `social-qr-card`, `social-github-contrib-card`, `rating-card` | `avatar`, `hue-tag`, `rating`, `feature-icon`, `carousel`, `lightbox`, `aspect-ratio` |',
-  '| Smart home, personal OS, life tracking | `dashboard-arrange-block`, `dashboard-command-search-block` | `weather-card`, `weather-forecast-card`, `temperature-card`, `power-flow-card`, `floor-plan-sensor-card`, `media-player-card`, `pomodoro-card`, `habit-tracker-card`, `streak-card`, `countdown-card`, `flight-route-card` | `slider`, `switch`, `segmented-control`, `command` |',
+  '| Finance, trading, portfolio, FX | `stock-trading-block`, `market-overview-block`, `portfolio-overview-block`, `finance-transfer-fx-block`, `finance-pnl-journal-block` | `quote-card`, `portfolio-summary-card`, `sector-heatmap-card`, `order-book-card`, `market-movers-card`, `currency-converter-card`, `bank-card-card`, `swipe-transfer-card`, `savings-goal-card` | `iban-field`, `swipe-to-confirm`, `waterfall-chart`, `sankey-chart`, `treemap-chart`, `composed-chart`, `heatmap-chart` |',
+  '| Social, creator profile, landing showcase | `social-creator-hub-block`, `social-feed-composer-block`, `social-landing-showcase-block` | `profile-card`, `social-follower-card`, `social-platform-row-card`, `social-qr-card`, `social-github-contrib-card`, `rating-card` | `avatar`, `emoji-picker`, `qr-code`, `hue-tag`, `rating`, `feature-icon`, `carousel`, `lightbox`, `aspect-ratio` |',
+  '| Smart home, personal OS, life tracking | `dashboard-arrange-block`, `dashboard-command-search-block` | `weather-card`, `weather-forecast-card`, `temperature-card`, `power-flow-card`, `floor-plan-sensor-card`, `media-player-card`, `pomodoro-card`, `habit-tracker-card`, `streak-card`, `countdown-card`, `flight-route-card`, `event-ticket-card`, `photo-adjust-card` | `slider`, `scrub-slider`, `switch`, `segmented-control`, `command` |',
   '| Inbox, notifications, file browser | `split-inbox-block`, `notifications-inbox-block`, `file-browser-block` | `notification-digest-card`, `file-list-card`, `file-dropzone-card`, `chat-preview-card` | `resizable`, `tree-view`, `breadcrumb`, `overflow-list`, `file-upload`, `scroll-area` |',
   '',
   '## Do Not Reinvent (Common Hand-Rolled UI vs. Existing Glaze Assets)',
@@ -1423,6 +1561,10 @@ const selectionGuideLines = [
   '| Custom API key / secret mask + copy row | `KeyValueList` (`@glaze/key-value-list`), `CopyButton`, or `ApiKeyCard` |',
   '| Custom collapsible JSON payload viewer | `JsonViewer` (`@glaze/json-viewer`) |',
   '| Custom hold-to-confirm destructive button | `HoldButton` (`@glaze/hold-button`) or `HoldActionCard` |',
+  '| Custom slide / swipe-to-confirm control for payments or transfers | `SwipeToConfirm` (`@glaze/swipe-to-confirm`) or `SwipeTransferCard` |',
+  '| Custom Gantt chart or draggable task timeline | `GanttBlock` (`@glaze/gantt-block`) |',
+  '| Custom drag-to-reorder list wired to dnd-kit | `SortableList` (`@glaze/sortable-list`) or `SortableListBlock` |',
+  '| Custom draggable, resizable, or minimizable tool window | `FloatingPanel` (`@glaze/floating-panel`) |',
   '| Custom floating bulk-selection bottom bar | `ActionBar` (`@glaze/action-bar`) |',
   '| Custom empty state / loading skeleton | `EmptyState` (`@glaze/empty-state`) / `Skeleton` (`@glaze/skeleton`) |',
   '| Custom click-to-edit inline title/cell | `InlineEdit` (`@glaze/inline-edit`) |',
@@ -1430,6 +1572,14 @@ const selectionGuideLines = [
   '| Custom search box inside a dropdown or menu | `SelectFilterProvider` (`@glaze/select`) / `MenuFilterProvider` (`@glaze/menu`) |',
   '| Custom always-visible selectable list | `Listbox` (`@glaze/listbox`) |',
   '| Custom hour / minute inputs or `<input type="time">` | `TimeField` (`@glaze/time-field`) |',
+  '| Custom week, month, quarter, or year picker | `WeekPicker` (`@glaze/week-picker`), `MonthPicker` (`@glaze/month-picker`), `QuarterPicker` (`@glaze/quarter-picker`), `YearPicker` (`@glaze/year-picker`), each with an `XxxRangePicker`; put the calendar in the content part for a popup, or straight in the root to keep it on the page |',
+  '| Custom phone input with a country or dial-code select | `PhoneField` (`@glaze/phone-field`) |',
+  '| Custom card number, expiry, and CVC fields | `CreditCardField` (`@glaze/credit-card-field`) |',
+  '| Custom grouped IBAN or bank account input | `IbanField` (`@glaze/iban-field`) |',
+  '| Custom numeric parameter row that you drag to change | `ScrubSlider` (`@glaze/scrub-slider`) |',
+  '| Custom color picker or `<input type="color">` | `ColorPicker` (`@glaze/color-picker`), or `ColorSwatch` for a fixed palette |',
+  '| Custom emoji grid or search popup | `EmojiPicker` (`@glaze/emoji-picker`) |',
+  '| Custom QR code, barcode, or Data Matrix image, or a remote QR API | `QrCode` (`@glaze/qr-code`), `Barcode` (`@glaze/barcode`), `MatrixCode` (`@glaze/matrix-code`) |',
   '| Custom 6-digit verification code inputs | `OTPField` (`@glaze/otp-field`) or `OtpVerifyCard` |',
   '| Custom @ mention, # reference, or / command popup in a textarea | `TriggerMenu` (`@glaze/trigger-menu`) |',
   '| Custom one-question-at-a-time survey or onboarding form | `Questionnaire` (`@glaze/questionnaire`) |',
@@ -1440,6 +1590,8 @@ const selectionGuideLines = [
   '| Custom +N overflow for tags, filters, or paths | `OverflowList` (`@glaze/overflow-list`) |',
   '| Custom star rating widget | `Rating` (`@glaze/rating`) or `RatingCard` |',
   '| Custom status badge or category chip | `StatusPill` (5 statuses) / `HueTag` (9 pastel hues) |',
+  '| Custom confetti or success celebration | `Confetti`, `ConfettiButton`, or `useConfetti` (`@glaze/confetti`) |',
+  '| Custom WebGL or SVG globe with markers | `Globe` (`@glaze/globe`) or `GlobeVisitorsCard` |',
   '| Custom animated counter / rolling digits | `RollingNumber` (`@glaze/rolling-number`) |',
   '| Custom timeline or multi-step wizard bar | `Timeline` / `Stepper` or `EventTimelineCard` / `StepsCard` |',
   '| Custom AI thinking, tool call, approval, diff, or trace UI | `AiReasoning`, `AiToolCall`, `AiConfirmation`, `AiDiffReview`, `AiTraceWaterfall`, `AiGuardrail` |',

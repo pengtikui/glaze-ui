@@ -20,7 +20,7 @@ This bundles `SKILL.md` together with auto-synced `references/{catalog-compact,s
 
 | File | URL (GitHub Raw) | Contents |
 | --- | --- | --- |
-| `catalog-compact.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md` | **Start here**: single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 124 UI Components |
+| `catalog-compact.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md` | **Start here**: single-file index of all 19 Pages, 50 Blocks, 177 Cards, and 142 UI Components |
 | `color-recipes.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/color-recipes.md` | 3 Color Modes, 6 curated `BENTO_PALETTES`, role mapping, and spatial rules |
 | `selection-guide.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/selection-guide.md` | Top-down lookup protocol, intent routing, anti-reinvention list, component comparisons, and keyboard contracts |
 | `foundations.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/foundations.md` | Visual tokens, dark mode, motion, and accessibility |
@@ -28,8 +28,8 @@ This bundles `SKILL.md` together with auto-synced `references/{catalog-compact,s
 | `llms.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt` | Index |
 | `llms-full.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | Foundations, color recipes, selection guide, and full component APIs |
 | `registry.json` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | All installable registry items |
-| `cards.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards.md` | 171 cards |
-| `blocks.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks.md` | 49 blocks |
+| `cards.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards.md` | 177 cards |
+| `blocks.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks.md` | 50 blocks |
 | `pages.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages.md` | 19 pages (annotated with color mode & palette) |
 
 ## Agent Rules
@@ -43,8 +43,9 @@ Add this block to your project's `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/gla
 - Add: npx shadcn@latest add @glaze/<slug>
 - Docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/{catalog-compact.md,color-recipes.md,selection-guide.md,foundations.md,components/<slug>.md}
 - Lookup Protocol (BEFORE coding any UI):
-  1. Check `/llms/catalog-compact.md` (or local `glaze-ui` skill) top-down: **Pages (19) → Blocks (49) → Cards (171) → UI (124)**.
-  2. Never hand-roll an existing Block or Card (KPI metrics, rings, gauges, weather, power flow, API keys, order tracking, approvals, polls, AI chat/reasoning/tool calls/diffs, hold-to-confirm, JSON viewer, etc.) — install with `npx shadcn@latest add @glaze/<slug>`.
+  1. Check `/llms/catalog-compact.md` (or local `glaze-ui` skill) top-down: **Pages (19) → Blocks (50) → Cards (177) → UI (142)**.
+  2. Never hand-roll an existing Block or Card (KPI metrics, rings, gauges, weather, power flow, API keys, order tracking, approvals, polls, Gantt charts, AI chat/reasoning/tool calls/diffs, hold-to-confirm, JSON viewer, etc.) — install with `npx shadcn@latest add @glaze/<slug>`.
+  3. Same for specialized UI: week/month/quarter/year pickers, color and emoji pickers, phone/card/IBAN inputs, QR codes and barcodes, sortable lists, floating panels, swipe-to-confirm.
 - Visual:
   1. Canvas `bg-glaze-canvas`. <Tile> cards: built-in hairline border, NO shadow; do not add border or shadow classes.
   2. Single-line controls (Button, Input, Select, Tabs, SegmentedControl…): rounded-full, h-10, `bg-glaze-n25`, no border.

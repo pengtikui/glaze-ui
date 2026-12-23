@@ -5,8 +5,8 @@ import {
   CalendarBookingBlock,
   type CalendarBookingPayload,
 } from '@/components/blocks/calendar-booking-block'
+import { GanttBlock } from '@/components/blocks/gantt-block'
 import { ScheduleAssignBlock } from '@/components/blocks/schedule-assign-block'
-import { WorkspaceRoadmapBlock } from '@/components/blocks/workspace-roadmap-block'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
@@ -34,7 +34,7 @@ import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-type PlannerMode = 'schedule' | 'booking' | 'shifts' | 'roadmap'
+type PlannerMode = 'schedule' | 'booking' | 'shifts' | 'timeline'
 
 interface ScheduleEvent {
   id: string
@@ -158,7 +158,7 @@ export function CalendarPlannerPage() {
                 { value: 'schedule', label: '周视图' },
                 { value: 'booking', label: '预约页' },
                 { value: 'shifts', label: '班次排班' },
-                { value: 'roadmap', label: '项目排期' },
+                { value: 'timeline', label: '项目排期' },
               ]}
             />
             {mode === 'schedule' && (
@@ -179,7 +179,7 @@ export function CalendarPlannerPage() {
 
         {mode === 'shifts' && <ScheduleAssignBlock />}
 
-        {mode === 'roadmap' && <WorkspaceRoadmapBlock />}
+        {mode === 'timeline' && <GanttBlock />}
 
         {mode === 'schedule' && (
           <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12">

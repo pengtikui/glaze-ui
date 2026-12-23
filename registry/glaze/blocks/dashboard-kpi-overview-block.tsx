@@ -35,9 +35,9 @@ export interface DashboardKpiOverviewBlockProps
   /** Called when the time window changes */
   onRangeChange?: (range: DashboardKpiRangeKey) => void
   /** Called when the date range changes */
-  onDateRangeChange?: (range: DateRange | undefined) => void
+  onDateRangeChange?: (range: DateRange | null) => void
   /** Called when the export report button is clicked */
-  onExport?: (payload: { range: DashboardKpiRangeKey; dateRange?: DateRange }) => void
+  onExport?: (payload: { range: DashboardKpiRangeKey; dateRange: DateRange | null }) => void
 }
 
 export interface DashboardKpiRangeData {
@@ -131,7 +131,7 @@ export function DashboardKpiOverviewBlock({
 }: DashboardKpiOverviewBlockProps) {
   const toast = useToast()
   const [rangeKey, setRangeKey] = React.useState<DashboardKpiRangeKey>(defaultRange)
-  const [dateRange, setDateRange] = React.useState<DateRange | undefined>(defaultDateRange)
+  const [dateRange, setDateRange] = React.useState<DateRange | null>(defaultDateRange)
 
   const d = rangeData[rangeKey]
 
@@ -172,7 +172,7 @@ export function DashboardKpiOverviewBlock({
               setDateRange(next)
               onDateRangeChange?.(next)
             }}
-            formatStr="MM/dd"
+            format="MM/dd"
             accent="periwinkle"
           >
             <DatePickerTrigger surface="white" size="sm">

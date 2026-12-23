@@ -2003,6 +2003,7 @@
     ],
     "registryDependencies": [
       "@glaze/copy-button",
+      "@glaze/qr-code",
       "@glaze/social",
       "@glaze/style",
       "@glaze/tile",
@@ -2038,11 +2039,18 @@
         "description": "Extra info under the account (optional)"
       },
       {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "defaultValue": "handle",
+        "description": "Text or link in the QR code, such as a profile URL; the account by default"
+      },
+      {
         "name": "qrImageSrc",
         "type": "string",
         "required": false,
         "defaultValue": null,
-        "description": "Custom QR code image URL (generates a soft dot code when not passed)"
+        "description": "Image of an official QR code, for platforms that only accept their own"
       },
       {
         "name": "onCopy",
@@ -2059,7 +2067,7 @@
         "description": "Card tone"
       }
     ],
-    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { CopyButton } from '@/components/ui/copy-button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'\nimport { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'\n\nfunction buildMatrix(seed: string): boolean[][] {\n  let h = 2166136261\n  for (let i = 0; i < seed.length; i++) {\n    h ^= seed.charCodeAt(i)\n    h = Math.imul(h, 16777619)\n  }\n  const size = 9\n  const grid: boolean[][] = Array.from({ length: size }, () => Array(size).fill(false))\n  const setFinder = (r0: number, c0: number) => {\n    for (let r = 0; r < 3; r++) {\n      for (let c = 0; c < 3; c++) {\n        grid[r0 + r][c0 + c] = !(r === 1 && c === 1)\n      }\n    }\n  }\n  setFinder(0, 0)\n  setFinder(0, size - 3)\n  setFinder(size - 3, 0)\n  for (let r = 0; r < size; r++) {\n    for (let c = 0; c < size; c++) {\n      const inFinder =\n        (r < 3 && c < 3) || (r < 3 && c >= size - 3) || (r >= size - 3 && c < 3)\n      if (inFinder) continue\n      h = Math.imul(h ^ (r * 31 + c * 17), 16777619)\n      grid[r][c] = (h >>> 0) % 5 !== 0 && (h >>> 0) % 2 === 0\n    }\n  }\n  grid[4][4] = true\n  return grid\n}\n\nexport interface SocialQrCardProps extends CardTileProps {\n  /** Social platform preset (e.g. wechat, wechat-mp, xiaohongshu, bilibili, telegram) */\n  platform?: SocialPlatformId\n  /** Title (defaults to the platform name + card) */\n  title?: string\n  /** Account, WeChat ID or short profile link */\n  handle: string\n  /** Extra info under the account (optional) */\n  hint?: string\n  /** Custom QR code image URL (generates a soft dot code when not passed) */\n  qrImageSrc?: string\n  /** Called when the account is copied */\n  onCopy?: (handle: string) => void\n  /** Card tone */\n  tone?: TileTone\n}\n\nexport function SocialQrCard({\n  platform = 'wechat',\n  title,\n  handle,\n  hint,\n  qrImageSrc,\n  onCopy,\n  tone = 'mint',\n  size = 's',\n  className,\n  ...props\n}: SocialQrCardProps) {\n  const theme = TILE_THEMES[tone]\n  const preset = getSocialPlatform(platform)\n  const matrix = React.useMemo(() => buildMatrix(`${platform}:${handle}`), [platform, handle])\n\n  // Resolved inside the `.light` plate below, so n0 / n900 are white / near-black in both themes.\n  const qrPlateBg = theme.dark ? alpha('var(--glaze-n0)', 95) : 'var(--glaze-n0)'\n  const qrDotColor = theme.dark ? 'var(--glaze-n900)' : theme.ink\n  const btnBg = theme.dark\n    ? alpha(theme.ink, 16)\n    : theme.id === 'white'\n      ? 'var(--glaze-n50)'\n      : glass(0.72)\n\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot=\"social-qr-card\" {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <div className=\"flex min-w-0 items-center gap-2\">\n          <SocialPlatformBadge platform={platform} size=\"sm\" />\n          <span className=\"truncate text-[14px] font-bold\">\n            {title ?? `${preset.label}名片`}\n          </span>\n        </div>\n\n        <CopyButton\n          value={handle}\n          onCopied={onCopy}\n          aria-label=\"复制账号\"\n          className=\"h-7 gap-1 px-2.5 text-[12px]\"\n          style={{ backgroundColor: btnBg, color: theme.ink }}\n        />\n      </div>\n\n      <div className=\"flex items-center gap-3.5\">\n        <div\n          // QR codes need a white plate with dark modules in both themes.\n          className=\"light flex h-20 w-20 shrink-0 items-center justify-center rounded-inner p-2\"\n          style={{ backgroundColor: qrPlateBg }}\n        >\n          {qrImageSrc ? (\n            <img src={qrImageSrc} alt={`${preset.label} QR`} className=\"h-full w-full rounded-icon object-contain\" />\n          ) : (\n            <svg viewBox=\"0 0 90 90\" className=\"h-full w-full\" aria-hidden=\"true\">\n              {matrix.map((row, r) =>\n                row.map((on, c) =>\n                  on ? (\n                    <rect\n                      key={`${r}-${c}`}\n                      x={c * 10 + 1}\n                      y={r * 10 + 1}\n                      width={8}\n                      height={8}\n                      rx={2.5}\n                      fill={qrDotColor}\n                    />\n                  ) : null,\n                ),\n              )}\n            </svg>\n          )}\n        </div>\n\n        <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n          <span className=\"truncate font-glaze-mono text-[14px] font-bold\" style={{ color: theme.ink }}>\n            {handle}\n          </span>\n          {hint && (\n            <span className=\"line-clamp-2 text-[12px] leading-snug\" style={{ color: theme.soft }}>\n              {hint}\n            </span>\n          )}\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+    "sourceCode": "import { cn } from 'cn'\nimport { CopyButton } from '@/components/ui/copy-button'\nimport { QrCode } from '@/components/ui/qr-code'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'\nimport { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'\n\nexport interface SocialQrCardProps extends CardTileProps {\n  /** Social platform preset (e.g. wechat, wechat-mp, xiaohongshu, bilibili, telegram) */\n  platform?: SocialPlatformId\n  /** Title (defaults to the platform name + card) */\n  title?: string\n  /** Account, WeChat ID or short profile link */\n  handle: string\n  /** Extra info under the account (optional) */\n  hint?: string\n  /** Text or link in the QR code, such as a profile URL; the account by default */\n  value?: string\n  /** Image of an official QR code, for platforms that only accept their own */\n  qrImageSrc?: string\n  /** Called when the account is copied */\n  onCopy?: (handle: string) => void\n  /** Card tone */\n  tone?: TileTone\n}\n\nexport function SocialQrCard({\n  platform = 'wechat',\n  title,\n  handle,\n  hint,\n  value = handle,\n  qrImageSrc,\n  onCopy,\n  tone = 'mint',\n  size = 's',\n  className,\n  ...props\n}: SocialQrCardProps) {\n  const theme = TILE_THEMES[tone]\n  const preset = getSocialPlatform(platform)\n\n  const btnBg = theme.dark\n    ? alpha(theme.ink, 16)\n    : theme.id === 'white'\n      ? 'var(--glaze-n50)'\n      : glass(0.72)\n\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot=\"social-qr-card\" {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <div className=\"flex min-w-0 items-center gap-2\">\n          <SocialPlatformBadge platform={platform} size=\"sm\" />\n          <span className=\"truncate text-[14px] font-bold\">\n            {title ?? `${preset.label}名片`}\n          </span>\n        </div>\n\n        <CopyButton\n          value={handle}\n          onCopied={onCopy}\n          aria-label=\"复制账号\"\n          className=\"h-7 gap-1 px-2.5 text-[12px]\"\n          style={{ backgroundColor: btnBg, color: theme.ink }}\n        />\n      </div>\n\n      <div className=\"flex items-center gap-3.5\">\n        {qrImageSrc ? (\n          <img\n            src={qrImageSrc}\n            alt={`${preset.label} QR`}\n            className=\"light size-22 shrink-0 rounded-inner bg-glaze-n0 object-contain p-2\"\n          />\n        ) : (\n          <QrCode value={value} aria-label={`${preset.label} QR`} className=\"size-22 p-2\" />\n        )}\n\n        <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n          <span className=\"truncate font-glaze-mono text-[14px] font-bold\" style={{ color: theme.ink }}>\n            {handle}\n          </span>\n          {hint && (\n            <span className=\"line-clamp-2 text-[12px] leading-snug\" style={{ color: theme.soft }}>\n              {hint}\n            </span>\n          )}\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "S32",
@@ -2720,6 +2728,58 @@
       }
     ],
     "sourceCode": "import * as React from 'react'\nimport { Radio as BaseRadio } from '@base-ui/react/radio'\nimport { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'\nimport { CheckCircle } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, alpha, glass, type Hue } from '@/lib/tokens'\n\nexport interface PollCardProps extends CardTileProps {\n  /** Poll question */\n  question: string\n  /** Poll options */\n  options: PollOption[]\n  /** Selected option ID (controlled) */\n  value?: string\n  /** Default selected option ID (uncontrolled) */\n  defaultValue?: string\n  /** Called when a poll option is picked or changed */\n  onValueChange?: (optionId: string) => void\n  /** Custom text for the total votes at the bottom */\n  totalVotesLabel?: string\n}\n\nexport interface PollOption {\n  /** Unique option ID */\n  id: string\n  /** Option label */\n  label: string\n  /** Current votes */\n  votes: number\n  /** Progress bar accent hue */\n  hue?: Hue\n}\n\nexport function PollCard({\n  question,\n  options,\n  value: controlledValue,\n  defaultValue,\n  onValueChange,\n  totalVotesLabel,\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: PollCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [internalValue, setInternalValue] = React.useState<string | undefined>(defaultValue)\n  const isControlled = controlledValue !== undefined\n  const selectedId = isControlled ? controlledValue : internalValue\n  const hasVoted = selectedId !== undefined\n\n  const adjustedOptions = React.useMemo(() => {\n    if (isControlled) {\n      return options.map((opt) => ({ ...opt, count: opt.votes }))\n    }\n    return options.map((opt) => {\n      const added = opt.id === selectedId ? 1 : 0\n      const removed = opt.id === defaultValue ? 1 : 0\n      return { ...opt, count: Math.max(0, opt.votes + added - removed) }\n    })\n  }, [isControlled, options, selectedId, defaultValue])\n\n  const totalVotes = adjustedOptions.reduce((sum, opt) => sum + opt.count, 0)\n\n  const trackBg = theme.dark\n    ? alpha(theme.ink, 8)\n    : theme.id === 'white'\n      ? 'var(--glaze-n25)'\n      : glass(0.54)\n\n  const handleVote = (optionId: string) => {\n    if (!isControlled) {\n      setInternalValue(optionId)\n    }\n    onValueChange?.(optionId)\n  }\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"poll-card\"\n      className={cn('justify-between gap-3', className)}\n      {...props}\n    >\n      <div className=\"line-clamp-2 text-[15px] leading-5 font-semibold\">{question}</div>\n\n      <BaseRadioGroup\n        aria-label={question}\n        value={selectedId ?? null}\n        onValueChange={(next) => {\n          if (next != null) handleVote(next)\n        }}\n        className=\"flex flex-col gap-1.5\"\n      >\n        {adjustedOptions.map((opt) => {\n          const isSelected = selectedId === opt.id\n          const pct = totalVotes > 0 ? Math.round((opt.count / totalVotes) * 100) : 0\n          const accentColor = opt.hue ? HUE_PALETTES[opt.hue][500] : theme.accent\n          const barBg = isSelected\n            ? alpha(accentColor, theme.dark ? 32 : 24)\n            : alpha(opt.hue ? accentColor : theme.ink, theme.dark ? 16 : 11)\n\n          return (\n            <BaseRadio.Root\n              key={opt.id}\n              value={opt.id}\n              nativeButton\n              render={<button type=\"button\" />}\n              className=\"relative flex w-full cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-item border-0 px-3 py-2 text-left text-inherit transition-[box-shadow,filter] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:brightness-[0.98] focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 outline-none\"\n              style={{\n                backgroundColor: trackBg,\n                boxShadow: isSelected ? `inset 0 0 0 1.5px ${accentColor}` : undefined,\n              }}\n            >\n              <span\n                aria-hidden=\"true\"\n                className=\"pointer-events-none absolute inset-y-0 left-0 rounded-item transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none\"\n                style={{\n                  width: hasVoted ? `${pct}%` : '0%',\n                  backgroundColor: barBg,\n                }}\n              />\n              <span className=\"relative z-10 flex min-w-0 items-center gap-1.5\">\n                {isSelected && (\n                  <CheckCircle\n                    size={14}\n                    weight=\"fill\"\n                    className=\"shrink-0\"\n                    style={{ color: accentColor }}\n                  />\n                )}\n                <span className={cn('truncate text-[13px] leading-4', isSelected ? 'font-semibold' : 'font-medium')}>\n                  {opt.label}\n                </span>\n              </span>\n              {hasVoted && (\n                <span\n                  className=\"relative z-10 shrink-0 font-glaze-mono text-[12px] font-semibold tabular-nums\"\n                  style={{ color: isSelected ? theme.ink : theme.soft }}\n                >\n                  {pct}%\n                </span>\n              )}\n            </BaseRadio.Root>\n          )\n        })}\n      </BaseRadioGroup>\n\n      <div className=\"flex items-center justify-between gap-2 text-[12px]\" style={{ color: theme.soft }}>\n        <span className=\"truncate tabular-nums\">\n          {totalVotesLabel ?? `${totalVotes.toLocaleString('zh-CN')} 票`}\n        </span>\n        <span className=\"shrink-0\">{hasVoted ? '已投票' : '点击投票'}</span>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "S40",
+    "slug": "brand-color-card",
+    "componentName": "BrandColorCard",
+    "cnName": "品牌色",
+    "enName": "Brand Color",
+    "slots": "色块 · 对比度 · 取色器",
+    "slotsEn": "Color sample · contrast ratio · color picker",
+    "size": "s",
+    "domain": "controls",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/color",
+      "@glaze/color-picker",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'品牌色'",
+        "description": "Card title"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'#4F62D8'",
+        "description": "Initial color"
+      },
+      {
+        "name": "sample",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'立即预约'",
+        "description": "Text on the sample"
+      },
+      {
+        "name": "onValueCommitted",
+        "type": "(value: string) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called once a color is picked"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { ColorPicker, ColorPickerContent, ColorPickerTrigger } from '@/components/ui/color-picker'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { getContrastRatio } from '@/lib/color'\nimport { DEEP_TILE_HEX } from '@/lib/tokens'\n\nexport interface BrandColorCardProps extends CardTileProps {\n  /** Card title */\n  title?: string\n  /** Initial color */\n  defaultValue?: string\n  /** Text on the sample */\n  sample?: string\n  /** Called once a color is picked */\n  onValueCommitted?: (value: string) => void\n}\n\nexport function BrandColorCard({\n  title = '品牌色',\n  defaultValue = '#4F62D8',\n  sample = '立即预约',\n  onValueCommitted,\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: BrandColorCardProps) {\n  const [color, setColor] = React.useState(defaultValue)\n  const onWhite = getContrastRatio('#ffffff', color)\n  const onInk = getContrastRatio(DEEP_TILE_HEX.light.ink, color)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"brand-color-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-2\">\n        <span className=\"text-base font-semibold\">{title}</span>\n        <span className=\"text-xs text-(--tile-soft)\">对比度 {Math.max(onWhite, onInk).toFixed(1)}</span>\n      </div>\n      <div\n        className={cn(\n          'flex min-h-14 flex-1 items-center justify-center rounded-inner text-sm font-medium',\n          onWhite >= onInk ? 'text-glaze-on-accent' : 'text-glaze-ink',\n        )}\n        style={{ backgroundColor: color }}\n      >\n        {sample}\n      </div>\n      <ColorPicker value={color} onValueChange={setColor} onValueCommitted={onValueCommitted}>\n        <ColorPickerTrigger surface={tone === 'white' ? 'soft' : 'white'} className=\"w-full\" />\n        <ColorPickerContent />\n      </ColorPicker>\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "W1",
@@ -4621,13 +4681,13 @@
       },
       {
         "name": "onChange",
-        "type": "(range: DateRange | undefined) => void",
+        "type": "(range: DateRange | null) => void",
         "required": false,
         "defaultValue": null,
         "description": "Called when the date range changes"
       }
     ],
-    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { addDays, differenceInCalendarDays, format } from 'date-fns'\nimport { CalendarBlank } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport {\n  DatePickerCalendar,\n  DatePickerContent,\n  DatePickerTrigger,\n  DateRangePicker,\n  type DateRange,\n} from '@/components/ui/date-picker'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { PRESS_CLASS } from '@/lib/motion'\nimport { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface DateRangeCardProps extends CardTileProps {\n  /** Card title */\n  title?: string\n  /** Default start date */\n  defaultFrom?: Date\n  /** Default end date */\n  defaultTo?: Date\n  /** Quick day-count presets */\n  presets?: { label: string; days: number }[]\n  /** Calendar accent color */\n  accent?: Hue | 'ink'\n  /** Called when the date range changes */\n  onChange?: (range: DateRange | undefined) => void\n}\n\nconst DEFAULT_FROM = new Date(2026, 10, 12)\nconst DEFAULT_TO = new Date(2026, 10, 26)\n\nexport function DateRangeCard({\n  title = '统计周期',\n  defaultFrom = DEFAULT_FROM,\n  defaultTo = DEFAULT_TO,\n  presets = [\n    { label: '近 7 天', days: 6 },\n    { label: '近 14 天', days: 13 },\n    { label: '近 30 天', days: 29 },\n  ],\n  tone = 'white',\n  accent = 'periwinkle',\n  onChange,\n  size = 'w',\n  className,\n  ...props\n}: DateRangeCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [range, setRange] = React.useState<DateRange | undefined>({\n    from: defaultFrom,\n    to: defaultTo,\n  })\n\n  const dayCount = React.useMemo(() => {\n    if (!range?.from) return 0\n    const end = range.to ?? range.from\n    return Math.max(1, differenceInCalendarDays(end, range.from) + 1)\n  }, [range])\n\n  const applyRange = (next: DateRange | undefined) => {\n    setRange(next)\n    onChange?.(next)\n  }\n\n  const applyPreset = (days: number) => {\n    const end = new Date(2026, 10, 29)\n    applyRange({ from: addDays(end, -days), to: end })\n  }\n\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot=\"date-range-card\" {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-[14px] font-semibold\" style={{ color: theme.soft }}>\n          {title}\n        </span>\n        <span\n          className=\"rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold tabular-nums\"\n          style={{ backgroundColor: theme.track, color: theme.ink }}\n        >\n          共 {dayCount} 天\n        </span>\n      </div>\n\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <span className=\"font-glaze-display text-[22px] leading-tight font-semibold tabular-nums\">\n          {range?.from ? format(range.from, 'yyyy/MM/dd') : '开始日期'}\n          {' — '}\n          {range?.to ? format(range.to, 'MM/dd') : '结束日期'}\n        </span>\n\n        <DateRangePicker value={range} onValueChange={applyRange} accent={accent}>\n          <DatePickerTrigger\n            render={\n              <Button variant=\"secondary\" size=\"sm\">\n                <CalendarBlank size={15} weight=\"bold\" />\n                <span>修改区间</span>\n              </Button>\n            }\n          />\n          <DatePickerContent side=\"bottom\" align=\"end\">\n            <DatePickerCalendar defaultMonth={range?.from ?? DEFAULT_FROM} />\n          </DatePickerContent>\n        </DateRangePicker>\n      </div>\n\n      <div className=\"flex flex-wrap items-center gap-1.5\">\n        {presets.map((p) => (\n          <button\n            key={p.label}\n            type=\"button\"\n            onClick={() => applyPreset(p.days)}\n            className={`cursor-pointer rounded-full px-3 py-1 text-[12px] font-semibold transition-colors hover:brightness-95 ${PRESS_CLASS}`}\n            style={{ backgroundColor: theme.track, color: theme.ink }}\n          >\n            {p.label}\n          </button>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { addDays, differenceInCalendarDays, format } from 'date-fns'\nimport { CalendarBlank } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport {\n  DatePickerCalendar,\n  DatePickerContent,\n  DatePickerTrigger,\n  DateRangePicker,\n  type DateRange,\n} from '@/components/ui/date-picker'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { PRESS_CLASS } from '@/lib/motion'\nimport { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface DateRangeCardProps extends CardTileProps {\n  /** Card title */\n  title?: string\n  /** Default start date */\n  defaultFrom?: Date\n  /** Default end date */\n  defaultTo?: Date\n  /** Quick day-count presets */\n  presets?: { label: string; days: number }[]\n  /** Calendar accent color */\n  accent?: Hue | 'ink'\n  /** Called when the date range changes */\n  onChange?: (range: DateRange | null) => void\n}\n\nconst DEFAULT_FROM = new Date(2026, 10, 12)\nconst DEFAULT_TO = new Date(2026, 10, 26)\n\nexport function DateRangeCard({\n  title = '统计周期',\n  defaultFrom = DEFAULT_FROM,\n  defaultTo = DEFAULT_TO,\n  presets = [\n    { label: '近 7 天', days: 6 },\n    { label: '近 14 天', days: 13 },\n    { label: '近 30 天', days: 29 },\n  ],\n  tone = 'white',\n  accent = 'periwinkle',\n  onChange,\n  size = 'w',\n  className,\n  ...props\n}: DateRangeCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [range, setRange] = React.useState<DateRange | null>({\n    from: defaultFrom,\n    to: defaultTo,\n  })\n\n  const dayCount = React.useMemo(() => {\n    if (!range?.from) return 0\n    const end = range.to ?? range.from\n    return Math.max(1, differenceInCalendarDays(end, range.from) + 1)\n  }, [range])\n\n  const applyRange = (next: DateRange | null) => {\n    setRange(next)\n    onChange?.(next)\n  }\n\n  const applyPreset = (days: number) => {\n    const end = new Date(2026, 10, 29)\n    applyRange({ from: addDays(end, -days), to: end })\n  }\n\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot=\"date-range-card\" {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-[14px] font-semibold\" style={{ color: theme.soft }}>\n          {title}\n        </span>\n        <span\n          className=\"rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold tabular-nums\"\n          style={{ backgroundColor: theme.track, color: theme.ink }}\n        >\n          共 {dayCount} 天\n        </span>\n      </div>\n\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <span className=\"font-glaze-display text-[22px] leading-tight font-semibold tabular-nums\">\n          {range?.from ? format(range.from, 'yyyy/MM/dd') : '开始日期'}\n          {' — '}\n          {range?.to ? format(range.to, 'MM/dd') : '结束日期'}\n        </span>\n\n        <DateRangePicker value={range} onValueChange={applyRange} accent={accent}>\n          <DatePickerTrigger\n            render={\n              <Button variant=\"secondary\" size=\"sm\">\n                <CalendarBlank size={15} weight=\"bold\" />\n                <span>修改区间</span>\n              </Button>\n            }\n          />\n          <DatePickerContent side=\"bottom\" align=\"end\">\n            <DatePickerCalendar defaultMonth={range?.from ?? DEFAULT_FROM} />\n          </DatePickerContent>\n        </DateRangePicker>\n      </div>\n\n      <div className=\"flex flex-wrap items-center gap-1.5\">\n        {presets.map((p) => (\n          <button\n            key={p.label}\n            type=\"button\"\n            onClick={() => applyPreset(p.days)}\n            className={`cursor-pointer rounded-full px-3 py-1 text-[12px] font-semibold transition-colors hover:brightness-95 ${PRESS_CLASS}`}\n            style={{ backgroundColor: theme.track, color: theme.ink }}\n          >\n            {p.label}\n          </button>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "W28",
@@ -7002,6 +7062,148 @@
     "sourceCode": "import { cn } from 'cn'\nimport { SegmentedProgress } from '@/components/ui/progress'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Status } from '@/lib/tokens'\n\nexport interface NpsScoreCardProps extends CardTileProps {\n  /** Card title */\n  title: string\n  /** Net Promoter Score (-100 to 100) */\n  score: number\n  /** Change vs. last period (e.g. `+6`) */\n  delta?: string\n  /** Semantic status of the change pill */\n  deltaStatus?: Status\n  /** Valid responses */\n  responses: number\n  /** Promoter percentage (0–100) */\n  promoters: number\n  /** Passive percentage (0–100) */\n  passives: number\n  /** Detractor percentage (0–100) */\n  detractors: number\n}\n\nexport function NpsScoreCard({\n  title,\n  score,\n  delta,\n  deltaStatus = 'normal',\n  responses,\n  promoters,\n  passives,\n  detractors,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: NpsScoreCardProps) {\n  const theme = TILE_THEMES[tone]\n\n  const breakdown = [\n    {\n      label: '推荐者',\n      range: '9–10 分',\n      value: promoters,\n      color: HUE_PALETTES.mint[500],\n    },\n    {\n      label: '中立者',\n      range: '7–8 分',\n      value: passives,\n      color: HUE_PALETTES.peach[500],\n    },\n    {\n      label: '贬损者',\n      range: '0–6 分',\n      value: detractors,\n      color: HUE_PALETTES.coral[500],\n    },\n  ]\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"nps-score-card\"\n      className={cn('justify-between gap-3', className)}\n      {...props}\n    >\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"min-w-0\">\n          <div className=\"truncate text-[14px] font-medium\" style={{ color: theme.soft }}>\n            {title}\n          </div>\n          <div className=\"mt-1 flex items-baseline gap-2\">\n            <span className=\"font-glaze-display text-[40px] leading-none font-bold tracking-[-0.03em] tabular-nums\">\n              {score}\n            </span>\n            <span className=\"font-glaze-mono text-[12px] font-semibold\" style={{ color: theme.soft }}>\n              NPS\n            </span>\n          </div>\n        </div>\n\n        <div className=\"flex shrink-0 items-center gap-2\">\n          {delta && (\n            <StatusPill status={deltaStatus} showDot={false} size=\"sm\">\n              {delta}\n            </StatusPill>\n          )}\n          <span\n            className=\"text-[12px] whitespace-nowrap tabular-nums\"\n            style={{ color: theme.soft }}\n          >\n            {responses.toLocaleString('zh-CN')} 份反馈\n          </span>\n        </div>\n      </div>\n\n      <SegmentedProgress\n        size=\"lg\"\n        className=\"gap-1\"\n        segments={breakdown.map((item) => ({\n          label: item.label,\n          value: item.value,\n          color: item.color,\n        }))}\n      />\n\n      <div className=\"grid grid-cols-3 gap-3\">\n        {breakdown.map((item) => (\n          <div key={item.label} className=\"flex min-w-0 flex-col gap-0.5\">\n            <span className=\"flex items-center gap-1.5 text-[12px]\" style={{ color: theme.soft }}>\n              <span\n                className=\"h-2 w-2 shrink-0 rounded-full\"\n                style={{ backgroundColor: item.color }}\n              />\n              <span className=\"truncate\">{item.label}</span>\n            </span>\n            <div className=\"flex items-baseline gap-1.5\">\n              <span className=\"font-glaze-display text-[18px] font-semibold tabular-nums\">\n                {item.value}%\n              </span>\n              <span className=\"truncate font-glaze-mono text-[11px]\" style={{ color: theme.soft }}>\n                {item.range}\n              </span>\n            </div>\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
   },
   {
+    "code": "W56",
+    "slug": "member-code-card",
+    "componentName": "MemberCodeCard",
+    "cnName": "会员码",
+    "enName": "Membership Barcode",
+    "slots": "品牌与等级 · 积分 · 条形码",
+    "slotsEn": "Brand and level · points · barcode",
+    "size": "w",
+    "domain": "commerce",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/barcode",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "brand",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Store or brand name"
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "required": false,
+        "defaultValue": null,
+        "description": "Icon in front of the brand"
+      },
+      {
+        "name": "level",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Membership level"
+      },
+      {
+        "name": "balanceLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'积分'",
+        "description": "Label of the balance on the right"
+      },
+      {
+        "name": "balance",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Points or balance"
+      },
+      {
+        "name": "memberNo",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Member number in the barcode"
+      }
+    ],
+    "sourceCode": "import type * as React from 'react'\nimport { cn } from 'cn'\nimport { Barcode } from '@/components/ui/barcode'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface MemberCodeCardProps extends CardTileProps {\n  /** Store or brand name */\n  brand: string\n  /** Icon in front of the brand */\n  icon?: React.ReactNode\n  /** Membership level */\n  level?: string\n  /** Label of the balance on the right */\n  balanceLabel?: string\n  /** Points or balance */\n  balance: string\n  /** Member number in the barcode */\n  memberNo: string\n}\n\nexport function MemberCodeCard({\n  brand,\n  icon,\n  level,\n  balanceLabel = '积分',\n  balance,\n  memberNo,\n  size = 'w',\n  tone = 'ink',\n  className,\n  ...props\n}: MemberCodeCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"member-code-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"flex min-w-0 items-center gap-2.5\">\n          {icon}\n          <div className=\"flex min-w-0 flex-col\">\n            <span className=\"truncate text-lg font-semibold\">{brand}</span>\n            {level && <span className=\"truncate text-sm text-(--tile-soft)\">{level}</span>}\n          </div>\n        </div>\n        <div className=\"flex shrink-0 flex-col items-end\">\n          <span className=\"text-lg font-semibold\">{balance}</span>\n          <span className=\"text-sm text-(--tile-soft)\">{balanceLabel}</span>\n        </div>\n      </div>\n\n      <Barcode value={memberNo} className=\"w-full\" />\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W57",
+    "slug": "swipe-transfer-card",
+    "componentName": "SwipeTransferCard",
+    "cnName": "转账确认",
+    "enName": "Transfer Confirmation",
+    "slots": "收款人与账号 · 金额 · 滑动确认",
+    "slotsEn": "Recipient and account · amount · slide to confirm",
+    "size": "w",
+    "domain": "finance",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/swipe-to-confirm",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "recipient",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Person or company that gets the money"
+      },
+      {
+        "name": "initials",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Letters shown on the avatar"
+      },
+      {
+        "name": "hue",
+        "type": "Hue",
+        "required": false,
+        "defaultValue": "'accent'",
+        "description": "Avatar color"
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Bank and last digits of the account"
+      },
+      {
+        "name": "amount",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Amount with its currency, such as `¥1,280.00`"
+      },
+      {
+        "name": "actionLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'滑动转账'",
+        "description": "Text on the track"
+      },
+      {
+        "name": "confirmedLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'已转账'",
+        "description": "Text after it went through"
+      },
+      {
+        "name": "onConfirm",
+        "type": "() => void | Promise<unknown>",
+        "required": false,
+        "defaultValue": null,
+        "description": "Sends the money. Return a promise to stay pending until it settles; a rejection lets people try again"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport type { Hue } from '@/lib/tokens'\n\nexport interface SwipeTransferCardProps extends CardTileProps {\n  /** Person or company that gets the money */\n  recipient: string\n  /** Letters shown on the avatar */\n  initials: string\n  /** Avatar color */\n  hue?: Hue\n  /** Bank and last digits of the account */\n  account: string\n  /** Amount with its currency, such as `¥1,280.00` */\n  amount: string\n  /** Text on the track */\n  actionLabel?: string\n  /** Text after it went through */\n  confirmedLabel?: string\n  /** Sends the money. Return a promise to stay pending until it settles; a rejection lets people try again */\n  onConfirm?: () => void | Promise<unknown>\n}\n\nexport function SwipeTransferCard({\n  recipient,\n  initials,\n  hue = 'accent',\n  account,\n  amount,\n  actionLabel = '滑动转账',\n  confirmedLabel = '已转账',\n  onConfirm,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: SwipeTransferCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"swipe-transfer-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex items-center gap-3\">\n        <Avatar hue={hue} size=\"md\">\n          <AvatarFallback>{initials}</AvatarFallback>\n        </Avatar>\n        <div className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-base font-semibold\">{recipient}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">{account}</span>\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-4\">\n        <span className=\"text-4xl font-bold tracking-tight\">{amount}</span>\n        <SwipeToConfirm onConfirm={onConfirm}>\n          <SwipeToConfirmLabel>\n            {(status) =>\n              ({ idle: actionLabel, pending: '正在转账', confirmed: confirmedLabel, error: undefined })[status]\n            }\n          </SwipeToConfirmLabel>\n          <SwipeToConfirmThumb />\n        </SwipeToConfirm>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
     "code": "T1",
     "slug": "bar-list-card",
     "componentName": "BarListCard",
@@ -8295,6 +8497,122 @@
       }
     ],
     "sourceCode": "import * as React from 'react'\nimport { DownloadSimple } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { alpha, glass, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'\n\nexport interface InvoiceItem {\n  /** Unique invoice ID */\n  id: string\n  /** Billing period (e.g. \"March 2026\") */\n  period: string\n  /** Invoice amount (e.g. \"¥2,980.00\") */\n  amount: string\n  /** Payment status */\n  status: Status\n  /** Status text */\n  statusLabel: string\n  /** Issue date */\n  date: string\n}\n\nexport interface InvoiceHistoryCardProps extends CardTileProps {\n  /** Card title */\n  title?: string\n  /** Subtitle (count or period summary) */\n  subtitle?: string\n  /** Invoices */\n  invoices: InvoiceItem[]\n  /** Called when a single invoice is downloaded */\n  onDownload?: (id: string) => void\n  /** Card background */\n  tone?: TileTone\n}\n\nexport function InvoiceHistoryCard({\n  title = '账单记录',\n  subtitle,\n  invoices,\n  onDownload,\n  tone = 'white',\n  size = 't',\n  className,\n  ...props\n}: InvoiceHistoryCardProps) {\n  const theme = TILE_THEMES[tone]\n  const actionBg = theme.dark\n    ? alpha(theme.ink, 12)\n    : theme.id === 'white'\n      ? 'var(--glaze-n50)'\n      : glass(0.65)\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"invoice-history-card\"\n      className={cn('justify-start gap-4', className)}\n      {...props}\n    >\n      <div className=\"flex flex-col gap-0.5\">\n        <span className=\"font-glaze-display text-[20px] font-semibold text-(--tile-ink)\">\n          {title}\n        </span>\n        {subtitle && (\n          <span className=\"text-[12px] text-(--tile-soft)\">{subtitle}</span>\n        )}\n      </div>\n\n      <div className=\"flex min-h-0 flex-1 flex-col\">\n        {invoices.map((item, idx) => (\n          <div\n            key={item.id}\n            className=\"flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0\"\n            style={{\n              borderTop: idx > 0 ? `1px solid ${theme.divider}` : undefined,\n            }}\n          >\n            <div className=\"min-w-0 flex-1\">\n              <div className=\"flex items-center gap-2\">\n                <span className=\"truncate text-[14px] font-semibold text-(--tile-ink)\">\n                  {item.period}\n                </span>\n                <StatusPill status={item.status} size=\"sm\" showDot={false}>\n                  {item.statusLabel}\n                </StatusPill>\n              </div>\n              <div className=\"mt-1 font-glaze-mono text-[12px] tabular-nums text-(--tile-soft)\">\n                {item.date}\n              </div>\n            </div>\n\n            <div className=\"flex shrink-0 items-center gap-2.5\">\n              <span className=\"font-glaze-display text-[15px] font-semibold tabular-nums text-(--tile-ink)\">\n                {item.amount}\n              </span>\n              <Button\n                size=\"icon\"\n                variant={theme.dark ? 'dark-surface' : 'ghost'}\n                aria-label={`下载 ${item.period} 账单`}\n                className=\"h-8 w-8\"\n                style={\n                  theme.dark\n                    ? undefined\n                    : { backgroundColor: actionBg, color: theme.ink }\n                }\n                onClick={() => onDownload?.(item.id)}\n              >\n                <DownloadSimple size={15} weight=\"bold\" />\n              </Button>\n            </div>\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T23",
+    "slug": "event-ticket-card",
+    "componentName": "EventTicketCard",
+    "cnName": "活动票",
+    "enName": "Event Ticket",
+    "slots": "活动与场馆 · 日期座位 · 入场二维码",
+    "slotsEn": "Event and venue · date and seat · entry QR code",
+    "size": "t",
+    "domain": "life",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/qr-code",
+      "@glaze/style",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Event name"
+      },
+      {
+        "name": "venue",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Venue"
+      },
+      {
+        "name": "details",
+        "type": "{ label: string; value: string }[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Label and value pairs, such as date, time and seat"
+      },
+      {
+        "name": "ticketNo",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Ticket number printed under the code"
+      },
+      {
+        "name": "codeValue",
+        "type": "string",
+        "required": false,
+        "defaultValue": "ticketNo",
+        "description": "Text or link in the QR code; the ticket number by default"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { QrCode } from '@/components/ui/qr-code'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface EventTicketCardProps extends CardTileProps {\n  /** Event name */\n  title: string\n  /** Venue */\n  venue: string\n  /** Label and value pairs, such as date, time and seat */\n  details: { label: string; value: string }[]\n  /** Ticket number printed under the code */\n  ticketNo: string\n  /** Text or link in the QR code; the ticket number by default */\n  codeValue?: string\n}\n\nexport function EventTicketCard({\n  title,\n  venue,\n  details,\n  ticketNo,\n  codeValue = ticketNo,\n  size = 't',\n  tone = 'accent',\n  className,\n  ...props\n}: EventTicketCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"event-ticket-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex flex-col gap-4\">\n        <div className=\"flex flex-col gap-0.5\">\n          <span className=\"text-xl font-semibold tracking-tight\">{title}</span>\n          <span className=\"text-sm text-(--tile-soft)\">{venue}</span>\n        </div>\n        <dl className=\"m-0 flex flex-wrap justify-between gap-3\">\n          {details.map((detail) => (\n            <div key={detail.label} className=\"flex flex-col gap-0.5\">\n              <dt className=\"text-xs text-(--tile-soft)\">{detail.label}</dt>\n              <dd className=\"m-0 text-sm font-medium\">{detail.value}</dd>\n            </div>\n          ))}\n        </dl>\n      </div>\n\n      <div aria-hidden className=\"-mx-6 flex items-center\">\n        <span className=\"-ml-2 size-4 shrink-0 rounded-full bg-glaze-canvas\" />\n        <span className=\"mx-1.5 flex-1 border-t-2 border-dashed border-(--tile-track)\" />\n        <span className=\"-mr-2 size-4 shrink-0 rounded-full bg-glaze-canvas\" />\n      </div>\n\n      <div className=\"flex flex-col items-center gap-2.5\">\n        <QrCode value={codeValue} aria-label={`${title} · ${ticketNo}`} />\n        <span className=\"font-glaze-mono text-xs tracking-wide text-(--tile-soft)\">{ticketNo}</span>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T24",
+    "slug": "photo-adjust-card",
+    "componentName": "PhotoAdjustCard",
+    "cnName": "照片调整",
+    "enName": "Photo Adjustments",
+    "slots": "照片预览 · 曝光、对比度、饱和度 · 恢复原图",
+    "slotsEn": "Photo preview · exposure, contrast, and saturation · reset",
+    "size": "t",
+    "domain": "controls",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/scrub-slider",
+      "@glaze/style",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'照片调整'",
+        "description": "Card title"
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Photo URL"
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Describes the photo"
+      },
+      {
+        "name": "defaultAdjustments",
+        "type": "Partial<PhotoAdjustments>",
+        "required": false,
+        "defaultValue": null,
+        "description": "Initial adjustments; 0 keeps the photo as it is"
+      },
+      {
+        "name": "onAdjustmentsChange",
+        "type": "(adjustments: PhotoAdjustments) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called while a value changes"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { ArrowCounterClockwise } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport {\n  ScrubSlider,\n  ScrubSliderGroup,\n  ScrubSliderInput,\n  ScrubSliderLabel,\n} from '@/components/ui/scrub-slider'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface PhotoAdjustments {\n  /** Brightness, -100 to 100 */\n  exposure: number\n  /** Contrast, -100 to 100 */\n  contrast: number\n  /** Color strength, -100 to 100 */\n  saturation: number\n}\n\nexport interface PhotoAdjustCardProps extends CardTileProps {\n  /** Card title */\n  title?: string\n  /** Photo URL */\n  src: string\n  /** Describes the photo */\n  alt: string\n  /** Initial adjustments; 0 keeps the photo as it is */\n  defaultAdjustments?: Partial<PhotoAdjustments>\n  /** Called while a value changes */\n  onAdjustmentsChange?: (adjustments: PhotoAdjustments) => void\n}\n\nconst ORIGINAL: PhotoAdjustments = { exposure: 0, contrast: 0, saturation: 0 }\n\nconst CONTROLS: { key: keyof PhotoAdjustments; label: string }[] = [\n  { key: 'exposure', label: '曝光' },\n  { key: 'contrast', label: '对比度' },\n  { key: 'saturation', label: '饱和度' },\n]\n\nexport function PhotoAdjustCard({\n  title = '照片调整',\n  src,\n  alt,\n  defaultAdjustments,\n  onAdjustmentsChange,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: PhotoAdjustCardProps) {\n  const [adjustments, setAdjustments] = React.useState({ ...ORIGINAL, ...defaultAdjustments })\n  const { exposure, contrast, saturation } = adjustments\n  const edited = CONTROLS.some(({ key }) => adjustments[key] !== 0)\n\n  const apply = (next: PhotoAdjustments) => {\n    setAdjustments(next)\n    onAdjustmentsChange?.(next)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"photo-adjust-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-base font-semibold\">{title}</span>\n        <Button\n          size=\"icon\"\n          variant=\"ghost\"\n          aria-label=\"恢复原图\"\n          disabled={!edited}\n          onClick={() => apply(ORIGINAL)}\n          className=\"-my-1 size-8\"\n        >\n          <ArrowCounterClockwise size={16} weight=\"bold\" />\n        </Button>\n      </div>\n\n      <img\n        src={src}\n        alt={alt}\n        className=\"min-h-36 w-full flex-1 basis-0 rounded-inner object-cover\"\n        style={{\n          filter: `brightness(${1 + exposure / 200}) contrast(${1 + contrast / 200}) saturate(${1 + saturation / 100})`,\n        }}\n      />\n\n      <ScrubSliderGroup surface={tone === 'white' ? 'soft' : 'white'}>\n        {CONTROLS.map(({ key, label }) => (\n          <ScrubSlider\n            key={key}\n            min={-100}\n            max={100}\n            value={adjustments[key]}\n            format={{ signDisplay: 'exceptZero' }}\n            onValueChange={(value) => apply({ ...adjustments, [key]: value })}\n          >\n            <ScrubSliderLabel>{label}</ScrubSliderLabel>\n            <ScrubSliderInput />\n          </ScrubSlider>\n        ))}\n      </ScrubSliderGroup>\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "L1",
@@ -10635,6 +10953,56 @@
       }
     ],
     "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport {\n  HUE_PALETTES,\n  TILE_THEMES,\n  alpha,\n  glass,\n  type Hue,\n  type Status,\n} from '@/lib/tokens'\n\nexport interface GeoRegionCardProps extends CardTileProps {\n  /** Card title */\n  title: string\n  /** Optional subtitle on the right */\n  subtitle?: string\n  /** Summary metric value text */\n  totalValue: string\n  /** Summary metric unit */\n  unit?: string\n  /** Region distribution data */\n  regions: GeoRegionItem[]\n  /** Called when a region row is clicked */\n  onSelect?: (code: string) => void\n}\n\nexport interface GeoRegionItem {\n  /** Region code (e.g. `CN`, `US`, `EU`) */\n  code: string\n  /** Region name */\n  name: string\n  /** Region metric value text */\n  value: string\n  /** Region share percentage (0–100) */\n  percent: number\n  /** Optional change text (e.g. `+12.4%`) */\n  delta?: string\n  /** Semantic status of the change pill */\n  deltaStatus?: Status\n  /** Hue of the region bar and code badge */\n  hue?: Hue\n}\n\nconst DEFAULT_HUES: Hue[] = [\n  'periwinkle',\n  'sky',\n  'aqua',\n  'mint',\n  'peach',\n  'lilac',\n  'rose',\n  'coral',\n]\n\nexport function GeoRegionCard({\n  title,\n  subtitle,\n  totalValue,\n  unit,\n  regions,\n  onSelect,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: GeoRegionCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [selectedCode, setSelectedCode] = React.useState<string | undefined>(undefined)\n\n  const selectedBg = theme.dark\n    ? alpha(theme.ink, 12)\n    : theme.id === 'white'\n      ? 'var(--glaze-n25)'\n      : glass(0.62)\n\n  const hoverBg = theme.dark\n    ? alpha(theme.ink, 7)\n    : theme.id === 'white'\n      ? alpha('var(--glaze-n25)', 75)\n      : glass(0.38)\n\n  const handleSelect = (code: string) => {\n    setSelectedCode(code)\n    onSelect?.(code)\n  }\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"geo-region-card\"\n      className={cn('justify-start gap-3.5', className)}\n      {...props}\n    >\n      <div className=\"flex items-start justify-between gap-2\">\n        <div className=\"min-w-0\">\n          <div className=\"truncate text-[14px] font-medium\" style={{ color: theme.soft }}>\n            {title}\n          </div>\n          <div className=\"mt-1 flex items-baseline gap-1.5\">\n            <span className=\"truncate font-glaze-display text-[32px] leading-none font-bold tracking-[-0.03em] tabular-nums\">\n              {totalValue}\n            </span>\n            {unit && (\n              <span className=\"shrink-0 text-[14px] font-semibold\" style={{ color: theme.soft }}>\n                {unit}\n              </span>\n            )}\n          </div>\n        </div>\n\n        {subtitle && (\n          <span className=\"shrink-0 text-[12px] whitespace-nowrap\" style={{ color: theme.soft }}>\n            {subtitle}\n          </span>\n        )}\n      </div>\n\n      <div\n        className=\"flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto pr-0.5\"\n        style={{ '--region-hover': hoverBg } as React.CSSProperties}\n      >\n        {regions.map((region, idx) => {\n          const hue = region.hue ?? DEFAULT_HUES[idx % DEFAULT_HUES.length]\n          const palette = HUE_PALETTES[hue]\n          const clampedPct = Math.min(100, Math.max(0, region.percent))\n          const isSelected = selectedCode === region.code\n\n          const badgeBg = theme.dark\n            ? alpha(palette[500], 24)\n            : theme.id === 'white'\n              ? palette[100]\n              : glass(0.68)\n\n          const badgeInk = theme.dark ? palette[300] : palette[700]\n\n          return (\n            <button\n              key={region.code}\n              type=\"button\"\n              aria-pressed={isSelected}\n              onClick={() => handleSelect(region.code)}\n              className={cn(\n                'flex w-full shrink-0 cursor-pointer flex-col gap-1.5 rounded-control border-0 bg-transparent px-2.5 py-2 text-left text-inherit outline-none',\n                'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',\n                'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-inset',\n                !isSelected && 'hover:bg-(--region-hover)',\n              )}\n              style={{ backgroundColor: isSelected ? selectedBg : undefined }}\n            >\n              <div className=\"flex items-center justify-between gap-2\">\n                <div className=\"flex min-w-0 items-center gap-2.5\">\n                  <span\n                    className=\"w-10 shrink-0 rounded-icon py-0.5 text-center font-glaze-mono text-[11px] font-bold tracking-wider uppercase\"\n                    style={{ backgroundColor: badgeBg, color: badgeInk }}\n                  >\n                    {region.code}\n                  </span>\n                  <span className=\"truncate text-[14px] font-semibold\">{region.name}</span>\n                </div>\n\n                <div className=\"flex shrink-0 items-center gap-2 whitespace-nowrap tabular-nums\">\n                  {region.delta && (\n                    <StatusPill\n                      status={region.deltaStatus ?? 'normal'}\n                      showDot={false}\n                      size=\"sm\"\n                    >\n                      {region.delta}\n                    </StatusPill>\n                  )}\n                  <span className=\"font-glaze-display text-[14px] font-semibold\">\n                    {region.value}\n                  </span>\n                  <span\n                    className=\"w-10 text-right font-glaze-mono text-[12px]\"\n                    style={{ color: theme.soft }}\n                  >\n                    {region.percent}%\n                  </span>\n                </div>\n              </div>\n\n              <div\n                className=\"h-1.5 w-full overflow-hidden rounded-full\"\n                style={{ backgroundColor: theme.track }}\n              >\n                <div\n                  className=\"h-full rounded-full transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]\"\n                  style={{\n                    width: `${clampedPct}%`,\n                    backgroundColor: palette[500],\n                  }}\n                />\n              </div>\n            </button>\n          )\n        })}\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "L35",
+    "slug": "globe-visitors-card",
+    "componentName": "GlobeVisitorsCard",
+    "cnName": "实时访客",
+    "enName": "Live Visitors",
+    "slots": "在线人数 · 城市列表 · 可拖动的地球",
+    "slotsEn": "People online · list of cities · draggable globe",
+    "size": "l",
+    "domain": "charts",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/globe",
+      "@glaze/style",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'实时访客'",
+        "description": "Card title"
+      },
+      {
+        "name": "total",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "People online now; the sum of every place by default"
+      },
+      {
+        "name": "places",
+        "type": "GlobeVisitorsPlace[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Where people are. The globe turns to the one that is picked"
+      },
+      {
+        "name": "onPlaceChange",
+        "type": "(id: string | null) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when a place is picked, or with `null` when it is let go"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Globe, GlobeLabel, GlobeMarker, type GlobeLocation } from '@/components/ui/globe'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface GlobeVisitorsCardProps extends CardTileProps {\n  /** Card title */\n  title?: string\n  /** People online now; the sum of every place by default */\n  total?: number\n  /** Where people are. The globe turns to the one that is picked */\n  places: GlobeVisitorsPlace[]\n  /** Called when a place is picked, or with `null` when it is let go */\n  onPlaceChange?: (id: string | null) => void\n}\n\nexport interface GlobeVisitorsPlace {\n  /** Unique place ID */\n  id: string\n  /** City or region name */\n  name: string\n  /** Latitude and longitude */\n  location: GlobeLocation\n  /** People online there */\n  visitors: number\n}\n\nexport function GlobeVisitorsCard({\n  title = '实时访客',\n  total,\n  places,\n  onPlaceChange,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: GlobeVisitorsCardProps) {\n  const [picked, setPicked] = React.useState<string | null>(null)\n  const place = places.find((item) => item.id === picked)\n  const most = Math.max(...places.map((item) => item.visitors), 1)\n\n  return (\n    <Tile\n      size={size}\n      tone={tone}\n      data-slot=\"globe-visitors-card\"\n      className={cn('gap-5 sm:flex-row sm:items-center', className)}\n      {...props}\n    >\n      <div className=\"flex shrink-0 flex-col justify-between gap-5 sm:w-44 sm:self-stretch\">\n        <div className=\"flex flex-col gap-1\">\n          <span className=\"text-sm font-medium text-(--tile-soft)\">{title}</span>\n          <span className=\"text-5xl font-bold tracking-tight\">\n            {(total ?? places.reduce((sum, item) => sum + item.visitors, 0)).toLocaleString()}\n          </span>\n        </div>\n\n        <div className=\"-mx-3 flex flex-col\">\n          {places.map((item) => {\n            const active = item.id === picked\n            return (\n              <button\n                key={item.id}\n                type=\"button\"\n                aria-pressed={active}\n                onClick={() => {\n                  const next = active ? null : item.id\n                  setPicked(next)\n                  onPlaceChange?.(next)\n                }}\n                className=\"flex h-9 cursor-pointer items-center justify-between gap-2 rounded-control px-3 text-sm outline-none transition-colors duration-150 hover:bg-(--tile-track)/40 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-(--tile-track)/70\"\n              >\n                <span className=\"truncate font-medium\">{item.name}</span>\n                <span className=\"text-(--tile-soft)\">{item.visitors.toLocaleString()}</span>\n              </button>\n            )\n          })}\n        </div>\n      </div>\n\n      <Globe\n        location={place?.location ?? null}\n        aria-label={title}\n        className=\"mx-auto -my-6 max-w-104 min-w-0 flex-1 sm:-mr-8\"\n      >\n        {places.map((item) => (\n          <GlobeMarker\n            key={item.id}\n            location={item.location}\n            size={0.02 + 0.04 * Math.sqrt(item.visitors / most)}\n          >\n            {item === place && <GlobeLabel>{item.name}</GlobeLabel>}\n          </GlobeMarker>\n        ))}\n      </Globe>\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "F1",

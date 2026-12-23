@@ -24,6 +24,7 @@ npx shadcn@latest add @glaze/popover
 | [Tooltip](/llms/components/tooltip.md) | Short read-only text hints with no interactive controls |
 | [PreviewCard](/llms/components/preview-card.md) | Hover previews over links or usernames |
 | [Menu](/llms/components/menu.md) | Vertical list of command items only |
+| [FloatingPanel](/llms/components/floating-panel.md) | Staying open and moving to another spot on the page |
 
 ## Keyboard & Reduced Motion
 

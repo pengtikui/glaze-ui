@@ -1,0 +1,8 @@
+{
+  "`已拿起「${getLabel(id)}」，用方向键移动，空格放下，Esc 取消`": "`Picked up ${getLabel(id)}. Move with the arrow keys, drop with Space, cancel with Esc`",
+  "`已放回「${getLabel(id)}」`": "`Put ${getLabel(id)} back`",
+  "`「${getLabel(id)}」放在第 ${order.indexOf(id) + 1} 位，共 ${order.length} 项`": "`Dropped ${getLabel(id)} at position ${order.indexOf(id) + 1} of ${order.length}`",
+  "`「${getLabel(id)}」移到第 ${to + 1} 位，共 ${order.length} 项`": "`Moved ${getLabel(id)} to position ${to + 1} of ${order.length}`",
+  "可排序项": "sortable item",
+  "`移动「${list.getLabel(id)}」，第 ${list.ids.indexOf(id) + 1} 位，共 ${list.ids.length} 项`": "`Move ${list.getLabel(id)}, position ${list.ids.indexOf(id) + 1} of ${list.ids.length}`"
+}

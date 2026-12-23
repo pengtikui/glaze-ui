@@ -31,7 +31,6 @@
   "两步验证": "Two-factor authentication",
   "'已开启'": "'On'",
   "'未开启'": "'Off'",
-  "验证器 App 中的 6 位验证码": "6-digit code from your authenticator app",
   "开启": "Turn on",
   "其他设备": "Other devices",
   "{activeDevicesCount} 台设备已登录": "{activeDevicesCount} devices signed in",
@@ -40,5 +39,14 @@
   "让其他设备全部下线？": "Sign out all other devices?",
   "这些设备需要重新登录。": "They’ll need to sign in again.",
   "<AlertDialogCancel>取消</AlertDialogCancel>": "<AlertDialogCancel>Cancel</AlertDialogCancel>",
-  "`${activeDevicesCount} 台设备已下线`": "`Signed out ${activeDevicesCount} devices`"
+  "`${activeDevicesCount} 台设备已下线`": "`Signed out ${activeDevicesCount} devices`",
+  "+8613822186042": "+14155550142",
+  "请填写完整的手机号": "Enter the full phone number",
+  "<FormLabel>手机号</FormLabel>": "<FormLabel>Phone number</FormLabel>",
+  "issuer=Yunfan": "issuer=Cloudsail",
+  "验证器 App 绑定码": "Authenticator app setup code",
+  "用验证器 App 扫码，再填写 6 位验证码": "Scan with an authenticator app, then enter the 6-digit code",
+  "复制密钥": "Copy secret",
+  "请填写有效的邮箱": "Enter a valid email",
+  "<FormLabel required>邮箱</FormLabel>": "<FormLabel required>Email</FormLabel>"
 }

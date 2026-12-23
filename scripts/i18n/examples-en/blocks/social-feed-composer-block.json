@@ -53,5 +53,6 @@
   "`已赞 ${post.author} 的动态`": "`Liked ${post.author}’s post`",
   "本周活跃创作者": "Top creators this week",
   "`已加入「${community.communityName}」`": "`Joined ${community.communityName}`",
-  "`已退出「${community.communityName}」`": "`Left ${community.communityName}`"
+  "`已退出「${community.communityName}」`": "`Left ${community.communityName}`",
+  "插入表情": "Insert an emoji"
 }

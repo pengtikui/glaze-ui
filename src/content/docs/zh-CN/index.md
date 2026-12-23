@@ -9,9 +9,9 @@ order: 1
 
 | | 数量 | 安装到 | 内容 |
 | --- | --- | --- | --- |
-| [组件](/zh-CN/docs/components) | 124 | `components/ui/` | 按钮、表单、浮层、表格、图表、AI 对话、拓扑图 |
-| [卡片](/zh-CN/cards) | 171 | `components/cards/` | 放进 4 列栅格的指标、图表、协作、金融与生活卡片 |
-| [区块](/zh-CN/blocks) | 49 | `components/blocks/` | 登录引导、数据分析、协作、AI、运维、商业、金融与社交界面区块 |
+| [组件](/zh-CN/docs/components) | 142 | `components/ui/` | 按钮、表单、浮层、表格、图表、AI 对话、拓扑图 |
+| [卡片](/zh-CN/cards) | 177 | `components/cards/` | 放进 4 列栅格的指标、图表、协作、金融与生活卡片 |
+| [区块](/zh-CN/blocks) | 50 | `components/blocks/` | 登录引导、数据分析、协作、AI、运维、商业、金融与社交界面区块 |
 | [页面](/zh-CN/pages) | 19 | `components/pages/` | 能直接运行的整页 |
 | [图标](/zh-CN/icons) | 1430 | — | 釉面图标，配合 `<FeatureIcon />` 使用 |
 

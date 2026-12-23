@@ -94,6 +94,10 @@ export function InputGroupAddon({
   )
 }
 
+/** Look of the input inside an InputGroup, for controls that bring their own element */
+export const INPUT_GROUP_CONTROL =
+  'h-full w-full min-w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed'
+
 export function InputGroupInput({
   className,
   ...props
@@ -101,10 +105,7 @@ export function InputGroupInput({
   return (
     <BaseInput
       data-slot="input-group-control"
-      className={cn(
-        'h-full w-full min-w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed',
-        className,
-      )}
+      className={cn(INPUT_GROUP_CONTROL, className)}
       {...props}
     />
   )

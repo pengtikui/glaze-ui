@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
+import { CopyButton } from '@/components/ui/copy-button'
 import {
   Form,
   FormControl,
@@ -24,6 +25,13 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
+import {
+  isValidPhoneNumber,
+  PhoneField,
+  PhoneFieldCountry,
+  PhoneFieldInput,
+} from '@/components/ui/phone-field'
+import { QrCode } from '@/components/ui/qr-code'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -44,6 +52,8 @@ export interface SettingsAccountBlockProps
   defaultProfile?: AccountProfile
   /** Whether two-factor authentication is initially on */
   defaultMfaEnabled?: boolean
+  /** Secret for the authenticator app, also shown as a QR code */
+  mfaSecret?: string
   /** Number of other signed-in devices */
   activeDevicesCount?: number
   /** Notification channel toggles */
@@ -63,6 +73,8 @@ export interface AccountProfile {
   displayName: string
   /** Email address */
   email: string
+  /** Phone number in international form, such as `+8613800138000` */
+  phone: string
   /** Time zone ID */
   timezone: string
   /** Bio */
@@ -80,6 +92,7 @@ const TIMEZONE_OPTIONS = [
 const DEFAULT_PROFILE: AccountProfile = {
   displayName: '林知夏',
   email: 'lin@yunfan.io',
+  phone: '+8613822186042',
   timezone: 'Asia/Shanghai',
   bio: '前端工程师，负责订单与结算。',
   avatarHue: 'periwinkle',
@@ -98,6 +111,7 @@ export function SettingsAccountBlock({
   defaultTab = 'profile',
   defaultProfile = DEFAULT_PROFILE,
   defaultMfaEnabled = false,
+  mfaSecret = 'JBSWY3DPEHPK3PXP',
   activeDevicesCount = 4,
   notifications = DEFAULT_NOTIFICATIONS,
   onSave,
@@ -119,6 +133,7 @@ export function SettingsAccountBlock({
     defaultValues: {
       displayName: defaultProfile.displayName,
       email: defaultProfile.email,
+      phone: defaultProfile.phone,
       timezone: defaultProfile.timezone,
       bio: defaultProfile.bio,
     },
@@ -197,6 +212,51 @@ export function SettingsAccountBlock({
                   )}
                 </profileForm.Field>
 
+                <profileForm.Field
+                  name="email"
+                  validators={{
+                    onBlur: ({ value }) => (!/^\S+@\S+\.\S+$/.test(value) ? '请填写有效的邮箱' : undefined),
+                  }}
+                >
+                  {(field) => (
+                    <FormItem field={field}>
+                      <FormLabel required>邮箱</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="email"
+                          value={field.state.value}
+                          onBlur={field.handleBlur}
+                          onChange={(e) => field.handleChange(e.target.value)}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                </profileForm.Field>
+
+                <profileForm.Field
+                  name="phone"
+                  validators={{
+                    onBlur: ({ value }) => (value && !isValidPhoneNumber(value) ? '请填写完整的手机号' : undefined),
+                  }}
+                >
+                  {(field) => (
+                    <FormItem field={field}>
+                      <FormLabel>手机号</FormLabel>
+                      <PhoneField
+                        value={field.state.value}
+                        onValueChange={(phone) => field.handleChange(phone)}
+                      >
+                        <PhoneFieldCountry />
+                        <FormControl>
+                          <PhoneFieldInput onBlur={field.handleBlur} />
+                        </FormControl>
+                      </PhoneField>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                </profileForm.Field>
+
                 <profileForm.Field name="timezone">
                   {(field) => (
                     <FormItem field={field}>
@@ -255,34 +315,50 @@ export function SettingsAccountBlock({
                   {mfaEnabled ? '已开启' : '未开启'}
                 </StatusPill>
               </div>
-              <p className="m-0 text-[14px] leading-[20px] text-glaze-n700">
-                验证器 App 中的 6 位验证码
-              </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <OTPField length={6} surface="white" value={mfaCode} onValueChange={setMfaCode}>
-                  <OTPFieldInput />
-                  <OTPFieldInput />
-                  <OTPFieldInput />
-                  <OTPFieldSeparator />
-                  <OTPFieldInput />
-                  <OTPFieldInput />
-                  <OTPFieldInput />
-                </OTPField>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  disabled={mfaCode.length < 6}
-                  onClick={() => {
-                    const code = mfaCode
-                    setMfaEnabled(true)
-                    setMfaCode('')
-                    if (onEnableMfa) onEnableMfa(code)
-                    else toast({ title: '两步验证已开启', status: 'normal' })
-                  }}
-                >
-                  开启
-                </Button>
-              </div>
+              {!mfaEnabled && (
+                <div className="flex flex-wrap items-center gap-5">
+                  <QrCode
+                    value={`otpauth://totp/${encodeURIComponent(defaultProfile.email)}?secret=${mfaSecret}&issuer=Yunfan`}
+                    aria-label="验证器 App 绑定码"
+                  />
+                  <div className="flex min-w-0 flex-col gap-3">
+                    <div className="flex flex-col gap-1">
+                      <p className="m-0 text-sm text-glaze-n700">用验证器 App 扫码，再填写 6 位验证码</p>
+                      <div className="flex items-center gap-1">
+                        <code className="font-glaze-mono text-xs text-glaze-n600">
+                          {mfaSecret.replace(/(.{4})(?=.)/g, '$1 ')}
+                        </code>
+                        <CopyButton value={mfaSecret} size="icon" variant="ghost" aria-label="复制密钥" className="size-7" />
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <OTPField length={6} surface="white" value={mfaCode} onValueChange={setMfaCode}>
+                        <OTPFieldInput />
+                        <OTPFieldInput />
+                        <OTPFieldInput />
+                        <OTPFieldSeparator />
+                        <OTPFieldInput />
+                        <OTPFieldInput />
+                        <OTPFieldInput />
+                      </OTPField>
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        disabled={mfaCode.length < 6}
+                        onClick={() => {
+                          const code = mfaCode
+                          setMfaEnabled(true)
+                          setMfaCode('')
+                          if (onEnableMfa) onEnableMfa(code)
+                          else toast({ title: '两步验证已开启', status: 'normal' })
+                        }}
+                      >
+                        开启
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-coral-50 p-5">

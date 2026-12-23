@@ -1,0 +1,4 @@
+{
+  "`条形码 ${value}`": "`Barcode ${value}`",
+  "内容不符合这种条形码的格式": "This text doesn’t fit the barcode format"
+}

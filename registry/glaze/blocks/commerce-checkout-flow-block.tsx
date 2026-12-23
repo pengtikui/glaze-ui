@@ -7,7 +7,7 @@ import {
   LockSimple,
   Minus,
   Plus,
-  QrCode,
+  QrCode as QrCodeIcon,
   ShoppingBag,
   Tag,
   Trash,
@@ -16,11 +16,22 @@ import {
 import { cn } from 'cn'
 import { CheckIcon } from '@/components/icons/check'
 import { Button } from '@/components/ui/button'
+import {
+  CreditCardField,
+  CreditCardFieldBrand,
+  CreditCardFieldCvc,
+  CreditCardFieldExpiry,
+  CreditCardFieldGroup,
+  CreditCardFieldNumber,
+  isValidCreditCard,
+} from '@/components/ui/credit-card-field'
 import { FeatureIcon } from '@/components/ui/feature-icon'
-import { Field, FieldLabel } from '@/components/ui/field'
+import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input } from '@/components/ui/input'
 import { ItemIcon } from '@/components/ui/item-icon'
+import { formatPhoneNumberIntl, PhoneField } from '@/components/ui/phone-field'
+import { QrCode } from '@/components/ui/qr-code'
 import { RollingNumber } from '@/components/ui/rolling-number'
 import { Separator } from '@/components/ui/separator'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -72,7 +83,7 @@ export interface CheckoutCartItem {
 export interface CheckoutAddress {
   /** Recipient or contact */
   recipient: string
-  /** Phone number */
+  /** Phone number in international form, such as `+8613800138420` */
   phone: string
   /** Billing email */
   email: string
@@ -132,11 +143,13 @@ const DEFAULT_ITEMS: CheckoutCartItem[] = [
 
 const DEFAULT_ADDRESS: CheckoutAddress = {
   recipient: '沈知行',
-  phone: '138-0013-8420',
+  phone: '+8613800138420',
   email: 'billing@starlight.cn',
   street: '上海市徐汇区漕河泾开发区桂平路 418 号 A 座 12 层',
   note: '开具增值税电子专用发票 · 抬头：星芒科技有限公司',
 }
+
+const DEFAULT_CARD = { number: '4242424242424242', expiry: '0829', cvc: '123' }
 
 const PAYMENT_OPTIONS: {
   id: CheckoutPaymentMethod
@@ -145,7 +158,7 @@ const PAYMENT_OPTIONS: {
   icon: React.ComponentType<{ size?: number; weight?: 'bold' | 'duotone' }>
 }[] = [
   { id: 'card', label: '银行卡', hint: 'Visa / 银联 / 企业信用卡', icon: CreditCard },
-  { id: 'digital', label: '微信 / 支付宝', hint: '扫码即时到账', icon: QrCode },
+  { id: 'digital', label: '微信 / 支付宝', hint: '扫码即时到账', icon: QrCodeIcon },
   { id: 'wire', label: '对公转账', hint: '生成专属对公收款账号', icon: Buildings },
 ]
 
@@ -167,7 +180,7 @@ export function CommerceCheckoutFlowBlock({
   const [address, setAddress] = React.useState<CheckoutAddress>(defaultAddress)
   const [paymentMethod, setPaymentMethod] =
     React.useState<CheckoutPaymentMethod>(defaultPaymentMethod)
-  const [cardLast4, setCardLast4] = React.useState('4242 8810 2026 9012')
+  const [cardValid, setCardValid] = React.useState(true)
   const [promoInput, setPromoInput] = React.useState('')
   const [appliedPromo, setAppliedPromo] = React.useState<string | null>(null)
   const [promoError, setPromoError] = React.useState<string | null>(null)
@@ -235,6 +248,10 @@ export function CommerceCheckoutFlowBlock({
       toast({ title: '请补全收件人与地址信息', status: 'warning' })
       return
     }
+    if (paymentMethod === 'card' && !cardValid) {
+      toast({ title: '请检查银行卡信息', status: 'warning' })
+      return
+    }
     const orderNo = `ORD-2026-${String(Math.floor(100000 + Math.random() * 900000))}`
     const payload: CheckoutOrderPayload = {
       orderNo,
@@ -288,7 +305,7 @@ export function CommerceCheckoutFlowBlock({
             <div>
               <div className="text-[12px] text-glaze-n600">收件人与邮箱</div>
               <div className="mt-1 text-[14px] font-semibold text-glaze-n900">
-                {submittedOrder.address.recipient} · {submittedOrder.address.phone}
+                {submittedOrder.address.recipient} · {formatPhoneNumberIntl(submittedOrder.address.phone)}
               </div>
               <div className="mt-0.5 text-[12px] text-glaze-n600">{submittedOrder.address.email}</div>
             </div>
@@ -440,10 +457,9 @@ export function CommerceCheckoutFlowBlock({
               </Field>
               <Field>
                 <FieldLabel>联系电话</FieldLabel>
-                <Input
+                <PhoneField
                   value={address.phone}
-                  onChange={(e) => setAddress((prev) => ({ ...prev, phone: e.target.value }))}
-                  placeholder="手机号"
+                  onValueChange={(phone) => setAddress((prev) => ({ ...prev, phone }))}
                 />
               </Field>
               <Field className="sm:col-span-2">
@@ -510,26 +526,46 @@ export function CommerceCheckoutFlowBlock({
             </BaseRadioGroup>
 
             {paymentMethod === 'card' && (
-              <div className="grid grid-cols-1 gap-3 rounded-inner bg-glaze-n25 p-4 sm:grid-cols-3">
-                <Field className="sm:col-span-2">
+              <CreditCardField
+                defaultValue={DEFAULT_CARD}
+                onValueChange={(card) => setCardValid(isValidCreditCard(card))}
+                className="grid grid-cols-2 gap-3 rounded-inner bg-glaze-n25 p-4"
+              >
+                <Field validationMode="onBlur" className="col-span-2">
                   <FieldLabel>银行卡号</FieldLabel>
-                  <Input
-                    surface="white"
-                    value={cardLast4}
-                    onChange={(e) => setCardLast4(e.target.value)}
-                    className="font-glaze-mono"
-                  />
+                  <CreditCardFieldGroup surface="white">
+                    <CreditCardFieldNumber />
+                    <CreditCardFieldBrand />
+                  </CreditCardFieldGroup>
+                  <FieldError match="customError" />
                 </Field>
-                <Field>
+                <Field validationMode="onBlur">
                   <FieldLabel>有效期</FieldLabel>
-                  <Input surface="white" defaultValue="08/29" className="font-glaze-mono" />
+                  <CreditCardFieldGroup surface="white">
+                    <CreditCardFieldExpiry />
+                  </CreditCardFieldGroup>
+                  <FieldError match="customError" />
                 </Field>
-              </div>
+                <Field validationMode="onBlur">
+                  <FieldLabel>安全码</FieldLabel>
+                  <CreditCardFieldGroup surface="white">
+                    <CreditCardFieldCvc />
+                  </CreditCardFieldGroup>
+                  <FieldError match="customError" />
+                </Field>
+              </CreditCardField>
             )}
 
             {paymentMethod === 'digital' && (
-              <div className="rounded-inner bg-glaze-n25 px-4 py-3 text-[13px] text-glaze-n700">
-                提交订单后将弹出微信 / 支付宝聚合收银码，扫码后 3 秒内自动核销。
+              <div className="flex items-center gap-4 rounded-inner bg-glaze-n25 p-4">
+                <QrCode value={`https://pay.starlight.cn/checkout?amount=${total}`} aria-label="付款码" className="size-32" />
+                <div className="flex min-w-0 flex-col gap-1">
+                  <span className="text-sm font-medium text-glaze-n900">用微信或支付宝扫码</span>
+                  <span className="text-2xl font-semibold tracking-tight text-glaze-n900">
+                    ¥{total.toLocaleString()}
+                  </span>
+                  <span className="text-xs text-glaze-n600">15 分钟内有效</span>
+                </div>
               </div>
             )}
 
@@ -629,7 +665,7 @@ export function CommerceCheckoutFlowBlock({
                 disabled={items.length === 0}
                 onClick={handleSubmitOrder}
               >
-                立即支付 ¥{total.toLocaleString()}
+                {paymentMethod === 'digital' ? '我已付款' : `支付 ¥${total.toLocaleString()}`}
               </Button>
               <div className="text-center text-[12px] opacity-75">
                 7 天无理由退订 · 电子发票自动发送至账单邮箱

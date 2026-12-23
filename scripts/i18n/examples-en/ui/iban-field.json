@@ -1,0 +1,7 @@
+{
+  "locale = 'zh-CN'": "locale = 'en-US'",
+  "开头两位应是国家代码": "Start with a two-letter country code",
+  "不支持这个国家的账户": "Accounts from this country aren’t accepted",
+  "`还差 ${missing} 位`": "`${missing} more characters needed`",
+  "号码不对，请核对": "Check the number and try again"
+}

@@ -234,6 +234,7 @@ export const COMPONENT_GUIDANCE = {
     ],
     alternatives: [
       { slug: 'alert-dialog', when: '需要详细说明后果或让用户输入确认词' },
+      { slug: 'swipe-to-confirm', when: '手机上的付款、转账等操作' },
       { slug: 'button', when: '普通可撤销操作' },
     ],
     accessibility: {
@@ -262,6 +263,9 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'autocomplete', when: '允许自由输入同时给出联想建议' },
       { slug: 'password-field', when: '密码或令牌需要带显示、隐藏按钮' },
       { slug: 'time-field', when: '填写几点几分' },
+      { slug: 'phone-field', when: '手机号，需要选国家或地区' },
+      { slug: 'credit-card-field', when: '信用卡号、有效期和安全码' },
+      { slug: 'iban-field', when: '国际银行账号' },
     ],
   },
   textarea: {
@@ -281,7 +285,9 @@ export const COMPONENT_GUIDANCE = {
     ],
     alternatives: [
       { slug: 'slider', when: '关注相对区间拖动，不要求逐位精确输入' },
-      { slug: 'input', when: '手机号、邮编、卡号等只是数字字符的文本' },
+      { slug: 'input', when: '邮编、编号等只是数字字符的文本' },
+      { slug: 'phone-field', when: '手机号' },
+      { slug: 'credit-card-field', when: '信用卡号、有效期和安全码' },
       { slug: 'time-field', when: '填写几点几分，而不是数量' },
     ],
     accessibility: {
@@ -450,6 +456,7 @@ export const COMPONENT_GUIDANCE = {
     ],
     alternatives: [
       { slug: 'number-field', when: '需要精确输入具体数值或大范围数值' },
+      { slug: 'scrub-slider', when: '参数面板里成排的数值，标签和数值都放在滑块里' },
       { slug: 'rating', when: '离散的 1–5 星评分' },
     ],
     accessibility: {
@@ -481,6 +488,7 @@ export const COMPONENT_GUIDANCE = {
       '从预设色板（默认 Glaze 9 色系或自定义色值）中选择主题色或标签色',
     ],
     alternatives: [
+      { slug: 'color-picker', when: '可以选任意颜色' },
       { slug: 'radio-group', when: '选项以文字说明为主而非直观色块' },
     ],
     accessibility: {
@@ -493,18 +501,23 @@ export const COMPONENT_GUIDANCE = {
   },
   'date-picker': {
     whenToUse: [
-      '表单内需要弹出日历选择单个日期或日期区间（range）',
+      '表单里点开日历，选一天或一段日期',
+      '日历旁要有「今天」「近 7 天」这类快捷选项',
     ],
     alternatives: [
-      { slug: 'calendar', when: '日历需要直接平铺在页面或卡片内常驻显示' },
-      { slug: 'select', when: '只需在固定预设区间里挑（近 7 天 / 近 30 天）' },
+      { slug: 'week-picker', when: '按整周选择' },
+      { slug: 'month-picker', when: '按整月选择' },
+      { slug: 'quarter-picker', when: '按季度选择' },
+      { slug: 'year-picker', when: '按年选择' },
+      { slug: 'calendar', when: '只要一张日历，不需要弹出、清除和快捷选项' },
+      { slug: 'select', when: '只在几个固定区间里挑（近 7 天、近 30 天）' },
       { slug: 'time-field', when: '填写几点几分' },
     ],
     accessibility: {
       keys: [
-        { key: '↑ / ↓ / ← / →', desc: '在日期格间移动焦点' },
-        { key: 'Enter / Space', desc: '选中聚焦的日期' },
-        { key: 'Esc', desc: '关闭日期弹层' },
+        { key: '↑ / ↓ / ← / →', desc: '在日期间移动' },
+        { key: 'Enter / Space', desc: '选中' },
+        { key: 'Esc', desc: '关闭弹层' },
       ],
     },
   },
@@ -602,6 +615,7 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'radio-group', when: '表单里 2–6 个互斥选项' },
       { slug: 'checkbox-group', when: '表单里可同时勾选的选项' },
       { slug: 'menu', when: '点击后执行操作，而不是选中一个值' },
+      { slug: 'sortable-list', when: '要调整各项的顺序' },
     ],
     accessibility: {
       keys: [
@@ -631,6 +645,284 @@ export const COMPONENT_GUIDANCE = {
         { key: 'Esc', desc: '关闭下拉列表' },
       ],
       reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  'scrub-slider': {
+    whenToUse: [
+      '参数面板里成排的数值，名称、数值和滑块要挤在一行',
+      '需要边拖边看结果，偶尔也要输入精确数字',
+    ],
+    alternatives: [
+      { slug: 'slider', when: '需要刻度文字、区间两端，或标签单独占一行' },
+      { slug: 'number-field', when: '以输入精确数字为主' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '← / →', desc: '减少或增加一步' },
+        { key: 'Shift + ← / →', desc: '每次十步' },
+        { key: 'Home / End', desc: '到最小值或最大值' },
+        { key: 'Enter', desc: '用 ScrubSliderInput 时开始输入；再按一次保存，Esc 取消' },
+      ],
+      reducedMotion: '拖过两端时不再拉伸',
+    },
+  },
+  'swipe-to-confirm': {
+    whenToUse: [
+      '手机上的付款、转账、下单等要避免误触的操作',
+      '操作要等服务器返回，需要在原地显示进行中、成功或失败',
+    ],
+    alternatives: [
+      { slug: 'hold-button', when: '桌面端，或空间只够放一个按钮' },
+      { slug: 'alert-dialog', when: '要先说明后果再确认' },
+      { slug: 'button', when: '可以撤销的普通操作' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Enter / Space', desc: '直接确认' },
+      ],
+      reducedMotion: '滑块直接到位，不播放滑动过程',
+    },
+  },
+  'color-picker': {
+    whenToUse: [
+      '主题色、品牌色、标注颜色等要选任意颜色的地方',
+      '需要粘贴色值，或从屏幕上吸取颜色',
+    ],
+    alternatives: [
+      { slug: 'color-swatch', when: '只能从固定几种颜色里选' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '← / →', desc: '在色板上调饱和度，在滑杆上调色相或不透明度' },
+        { key: '↑ / ↓', desc: '在色板上调亮度' },
+        { key: 'Shift + ← → ↑ ↓', desc: '每次十步' },
+        { key: 'Enter', desc: '应用输入的颜色' },
+      ],
+    },
+  },
+  'week-picker': {
+    whenToUse: [
+      '周报、排班、考勤按整周选择',
+    ],
+    alternatives: [
+      { slug: 'date-picker', when: '选具体某一天，或任意起止日期' },
+      { slug: 'month-picker', when: '按整月选择' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '↑ / ↓', desc: '移到上一周或下一周' },
+        { key: 'Enter / Space', desc: '选中这一周' },
+        { key: 'Esc', desc: '关闭弹层' },
+      ],
+    },
+  },
+  'month-picker': {
+    whenToUse: [
+      '账单、预算、工资条按月份查看',
+      '入职月份、保质期等只精确到月的日期',
+    ],
+    alternatives: [
+      { slug: 'date-picker', when: '选具体某一天' },
+      { slug: 'quarter-picker', when: '按季度选择' },
+      { slug: 'credit-card-field', when: '填写信用卡有效期' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '← → ↑ ↓', desc: '移到相邻的一项' },
+        { key: 'Home / End', desc: '到这一行的开头或结尾' },
+        { key: 'PageUp / PageDown', desc: '往前或往后翻一页' },
+        { key: 'Enter / Space', desc: '选中' },
+        { key: 'Esc', desc: '关闭弹层' },
+      ],
+    },
+  },
+  'quarter-picker': {
+    whenToUse: [
+      '财报、OKR 按季度查看',
+    ],
+    alternatives: [
+      { slug: 'month-picker', when: '按整月选择' },
+      { slug: 'year-picker', when: '按年选择' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '← → ↑ ↓', desc: '移到相邻的一项' },
+        { key: 'Home / End', desc: '到这一行的开头或结尾' },
+        { key: 'PageUp / PageDown', desc: '往前或往后翻一页' },
+        { key: 'Enter / Space', desc: '选中' },
+        { key: 'Esc', desc: '关闭弹层' },
+      ],
+    },
+  },
+  'year-picker': {
+    whenToUse: [
+      '年报、年度目标按年查看',
+      '毕业年份、出厂年份等只填年份的字段',
+    ],
+    alternatives: [
+      { slug: 'quarter-picker', when: '按季度选择' },
+      { slug: 'number-field', when: '年份跨度很大，直接输入更快' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '← → ↑ ↓', desc: '移到相邻的一项' },
+        { key: 'Home / End', desc: '到这一行的开头或结尾' },
+        { key: 'PageUp / PageDown', desc: '往前或往后翻一页' },
+        { key: 'Enter / Space', desc: '选中' },
+        { key: 'Esc', desc: '关闭弹层' },
+      ],
+    },
+  },
+  'phone-field': {
+    whenToUse: [
+      '注册、收货、联系人等要填电话的表单',
+      '用户来自多个国家，需要统一存成 +86… 的格式',
+    ],
+    alternatives: [
+      { slug: 'otp-field', when: '填写短信验证码' },
+      { slug: 'input', when: '分机号等不按国家规则写的号码' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Enter / ↓', desc: '焦点在国家按钮上时打开列表' },
+        { key: '↑ / ↓', desc: '在国家列表里移动' },
+        { key: 'Enter', desc: '选中国家并回到输入框' },
+        { key: 'Esc', desc: '关闭列表' },
+      ],
+    },
+  },
+  'credit-card-field': {
+    whenToUse: [
+      '付款、绑卡时填写信用卡',
+      '卡号、有效期、安全码各占一格，配上自己的标签',
+    ],
+    alternatives: [
+      { slug: 'iban-field', when: '填写收款的银行账户，而不是付款的卡' },
+      { slug: 'otp-field', when: '填写验证码或支付密码' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Backspace', desc: '当前项为空时退回上一项' },
+      ],
+    },
+  },
+  'iban-field': {
+    whenToUse: [
+      '向欧洲、中东等地区的银行账户付款',
+      '录入供应商或员工的海外收款账户',
+    ],
+    alternatives: [
+      { slug: 'credit-card-field', when: '填写付款用的信用卡' },
+      { slug: 'input', when: '不使用 IBAN 的账号' },
+    ],
+  },
+  'emoji-picker': {
+    whenToUse: [
+      '聊天、评论里插入表情或回应消息',
+      '给页面、分组、状态选一个图标',
+    ],
+    alternatives: [
+      { slug: 'trigger-menu', when: '输入 : 后在光标处提示表情' },
+      { slug: 'toggle-group', when: '只有几个固定的回应' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '← → ↑ ↓', desc: '在表情间移动' },
+        { key: 'Enter', desc: '选中' },
+        { key: 'Space', desc: '有肤色可选时打开肤色' },
+        { key: 'A–Z', desc: '回到搜索框并筛选' },
+      ],
+    },
+  },
+  'floating-panel': {
+    whenToUse: [
+      '便签、通话、助手、属性面板等要边看页面边用的内容',
+      '用户需要自己决定窗口放在哪里、多大',
+    ],
+    alternatives: [
+      { slug: 'dialog', when: '需要先处理完才能继续' },
+      { slug: 'drawer', when: '固定停在屏幕一侧' },
+      { slug: 'popover', when: '跟着某个按钮出现，用完就关' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '← → ↑ ↓', desc: '焦点在移动按钮上时移动面板，按住 Shift 移动更多' },
+        { key: 'Home / End', desc: '贴到左边或右边' },
+        { key: 'PageUp / PageDown', desc: '贴到顶部或底部' },
+        { key: 'Esc', desc: '关闭面板' },
+      ],
+      reducedMotion: CSS_REDUCED_MOTION,
+    },
+  },
+  'confetti': {
+    whenToUse: [
+      '完成引导、达成目标、付款成功等值得庆祝的时刻',
+    ],
+    alternatives: [
+      { slug: 'toast', when: '只需告诉用户操作成功了' },
+    ],
+    accessibility: {
+      reducedMotion: '不播放',
+    },
+  },
+  'qr-code': {
+    whenToUse: [
+      '扫码登录、加群、付款、连接 Wi-Fi',
+      '要打印或下载的码，用 downloadCodeImage 存成图片',
+    ],
+    alternatives: [
+      { slug: 'barcode', when: '扫码枪读取的运单、商品编号' },
+      { slug: 'matrix-code', when: '零件、药品、车票等指定了其他码制' },
+      { slug: 'copy-button', when: '用户就在这台设备上打开链接' },
+    ],
+  },
+  'barcode': {
+    whenToUse: [
+      '运单、库存标签、会员卡等给扫码枪读取的编号',
+      '商品包装上的 EAN、UPC 条码',
+    ],
+    alternatives: [
+      { slug: 'qr-code', when: '给手机扫，或内容是链接' },
+      { slug: 'matrix-code', when: '空间很小但内容较长' },
+    ],
+  },
+  'matrix-code': {
+    whenToUse: [
+      '零件、药品标识（Data Matrix）',
+      '车票（Aztec）、登机牌和证件（PDF417）',
+    ],
+    alternatives: [
+      { slug: 'qr-code', when: '没有指定码制，给手机扫' },
+      { slug: 'barcode', when: '扫码枪读取的短编号' },
+    ],
+  },
+  'sortable-list': {
+    whenToUse: [
+      '调整优先级、步骤、图片或表格列的顺序',
+    ],
+    alternatives: [
+      { slug: 'data-table', when: '按某一列自动排序' },
+      { slug: 'listbox', when: '只选择，不调整顺序' },
+    ],
+    accessibility: {
+      keys: [
+        { key: 'Space / Enter', desc: '拿起或放下' },
+        { key: '← → ↑ ↓', desc: '移动拿起的项' },
+        { key: 'Esc', desc: '放回原来的位置' },
+      ],
+    },
+  },
+  'globe': {
+    whenToUse: [
+      '展示办公室、机房、用户分布等全球性的地点',
+      '用航线表示两地之间的往来',
+    ],
+    alternatives: [
+      { slug: 'bar-chart', when: '比较各地区的具体数值' },
+      { slug: 'topology-canvas', when: '表达系统之间的连接关系' },
+    ],
+    accessibility: {
+      reducedMotion: '不自动旋转，切换地点时直接转到',
     },
   },
   'trigger-menu': {
@@ -781,6 +1073,7 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'alert-dialog', when: '不可逆删除或关键确认，禁止点遮罩误关' },
       { slug: 'drawer', when: '内容较长（日志、审批详情、筛选器）或希望保留主页面上下文' },
       { slug: 'popover', when: '轻量设置或就地编辑，不需要整页遮罩打断' },
+      { slug: 'floating-panel', when: '打开后还要继续操作页面，窗口能拖动和缩放' },
       { slug: 'lightbox', when: '只是点开看大图' },
     ],
     accessibility: {
@@ -833,6 +1126,7 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'tooltip', when: '仅展示简短纯文字提示，里面没有任何可点击控件' },
       { slug: 'preview-card', when: '鼠标悬停在链接/用户名上预览卡片信息' },
       { slug: 'menu', when: '弹层里只是垂直排列的命令项' },
+      { slug: 'floating-panel', when: '要一直开着，还能拖到别处' },
     ],
     accessibility: {
       keys: [
@@ -1543,6 +1837,7 @@ export const SELECTION_GROUPS = [
       { slug: 'combobox', bestFor: '大列表搜索单选，或芯片多选标签（ComboboxTagInput）', avoidWhen: '允许用户输入列表外的任意自由文本（用 Autocomplete）' },
       { slug: 'autocomplete', bestFor: '自由文本输入 + 联想建议', avoidWhen: '必须限定在固定候选项内（用 Combobox / Select）' },
       { slug: 'trigger-menu', bestFor: '在多行文本里用 @、#、/ 就地提到人、引用条目或选择命令', avoidWhen: '建议针对整个输入框的内容（用 Autocomplete）' },
+      { slug: 'emoji-picker', bestFor: '聊天、评论里插入表情或回应消息', avoidWhen: '只有几个固定的回应（用 ToggleGroup）' },
       { slug: 'menu', bestFor: '点击按钮展开操作命令与子菜单，菜单项多时可搜索（MenuFilterProvider）', avoidWhen: '作为表单取值字段回显当前选中值（用 Select）' },
       { slug: 'context-menu', bestFor: '表格行、节点、画布的右键操作', avoidWhen: '需要页面可见按钮方便触屏点击（用 Menu）' },
       { slug: 'command', bestFor: '全局搜索、跳转与命令执行面板', avoidWhen: '表单里单个字段的下拉筛选（用 Combobox）' },
@@ -1559,6 +1854,7 @@ export const SELECTION_GROUPS = [
       { slug: 'alert-dialog', bestFor: '破坏性确认，禁止点遮罩关闭', avoidWhen: '普通可取消表单弹窗（用 Dialog）' },
       { slug: 'drawer', bestFor: '详情侧栏、长筛选器或移动端底部面板', avoidWhen: '常驻左侧不遮挡主画布的导航（用 Sidebar）' },
       { slug: 'popover', bestFor: '就近弹出含表单、滑块或按钮的交互卡片', avoidWhen: '只有一行只读文字说明（用 Tooltip）' },
+      { slug: 'floating-panel', bestFor: '能拖动、缩放的小窗，边看页面边用', avoidWhen: '需要先处理完才能继续（用 Dialog）' },
       { slug: 'preview-card', bestFor: '悬停链接/用户名预览只读摘要卡片', avoidWhen: '弹层内有按钮或输入框（用 Popover）' },
       { slug: 'lightbox', bestFor: '点缩略图全屏看大图，可缩放、左右切换', avoidWhen: '图片旁边还有表单或操作流程（用 Dialog）' },
       { slug: 'tooltip', bestFor: '图标按钮或截断文本的一行纯文字解释', avoidWhen: '包含链接、按钮或多段内容（用 Popover / PreviewCard）' },
@@ -1587,6 +1883,7 @@ export const SELECTION_GROUPS = [
     items: [
       { slug: 'button', bestFor: '常规触发动作与 ButtonGroup 拼接组', avoidWhen: '高风险防误触操作（用 HoldButton）或纯复制（用 CopyButton）' },
       { slug: 'hold-button', bestFor: '高危不可逆操作的原地长按确认', avoidWhen: '需要展示详细风险说明或输入确认词（用 AlertDialog）' },
+      { slug: 'swipe-to-confirm', bestFor: '手机上付款、转账等要滑到底才执行的操作', avoidWhen: '桌面端，或只放得下一个按钮（用 HoldButton）' },
       { slug: 'copy-button', bestFor: '一键复制文本并带已复制状态反馈', avoidWhen: '普通提交或跳转操作（用 Button）' },
       { slug: 'switch', bestFor: '拨动即生效的二态设置项', avoidWhen: '需提交表单生效或列表多选（用 Checkbox）' },
       { slug: 'checkbox', bestFor: '表单单项勾选、表格多选行与父子半选态', avoidWhen: '即时生效的系统设置开关（用 Switch）' },
@@ -1605,13 +1902,22 @@ export const SELECTION_GROUPS = [
       { slug: 'number-field', bestFor: '带步长、范围限制和微调按钮的精确数值', avoidWhen: '区间直觉拖动（用 Slider）或纯数字字符串如手机号（用 Input）' },
       { slug: 'otp-field', bestFor: '固定位数的验证码 / 动态口令分格输入', avoidWhen: '非定长文本（用 Input）或密码（用 PasswordField）' },
       { slug: 'password-field', bestFor: '密码与令牌输入，可切换显示', avoidWhen: '固定位数的验证码（用 OTPField）' },
+      { slug: 'phone-field', bestFor: '各国电话号码，统一存成 +86… 的格式', avoidWhen: '填写短信验证码（用 OTPField）' },
+      { slug: 'credit-card-field', bestFor: '付款用的卡号、有效期和安全码', avoidWhen: '填写收款的银行账户（用 IbanField）' },
+      { slug: 'iban-field', bestFor: '欧洲、中东等地区的收款账户', avoidWhen: '填写付款用的信用卡（用 CreditCardField）' },
       { slug: 'inline-edit', bestFor: '阅读为主、点击原地修改的标题或备注', avoidWhen: '常规始终可编辑的表单页（用 Input）' },
       { slug: 'slider', bestFor: '连续范围或刻度（SliderMarks）的单点/区间拖动', avoidWhen: '需精确逐位输入大跨度数字（用 NumberField）' },
+      { slug: 'scrub-slider', bestFor: '参数面板里成排的数值，拖动或直接输入', avoidWhen: '需要刻度文字或区间两端（用 Slider）' },
       { slug: 'time-field', bestFor: '用键盘分段输入几点几分，可限制范围', avoidWhen: '只能从固定时段里选（用 Select）' },
-      { slug: 'date-picker', bestFor: '表单里点击弹出的单日或日期区间选择', avoidWhen: '日历需常驻平铺在页面内（用 Calendar）' },
-      { slug: 'calendar', bestFor: '预约页或日程侧栏直接展示月历网格', avoidWhen: '普通表单字段输入日期（用 DatePicker）' },
+      { slug: 'date-picker', bestFor: '选一天或一段日期，带清除和快捷选项', avoidWhen: '只能按周、月、季度或年选（用 WeekPicker 等）' },
+      { slug: 'week-picker', bestFor: '按整周选择，如周报和排班', avoidWhen: '起止日期不在周的边界上（用 DateRangePicker）' },
+      { slug: 'month-picker', bestFor: '按整月选择，如账单和预算', avoidWhen: '要选具体某一天（用 DatePicker）' },
+      { slug: 'quarter-picker', bestFor: '按季度选择，如财报和 OKR', avoidWhen: '要选具体某一天（用 DatePicker）' },
+      { slug: 'year-picker', bestFor: '只选年份，如年报和毕业年份', avoidWhen: '年份跨度很大（用 NumberField 输入）' },
+      { slug: 'calendar', bestFor: '预约页或日程侧栏直接展示月历网格', avoidWhen: '表单字段，或要清除和快捷选项（用 DatePicker）' },
       { slug: 'questionnaire', bestFor: '一次问一题的注册引导、需求收集与调查', avoidWhen: '所有字段要同时看到（用 Form）或对话里只追问一题（用 AiClarifyingQuestion）' },
       { slug: 'file-upload', bestFor: '拖拽上传、类型大小校验与文件队列管理', avoidWhen: 'AI 聊天框内随消息附加文件（用 AiPromptInput）' },
+      { slug: 'color-picker', bestFor: '选任意颜色，可输入色值或从屏幕吸取', avoidWhen: '只能从固定几种颜色里选（用 ColorSwatch）' },
     ],
   },
   {
@@ -1628,6 +1934,7 @@ export const SELECTION_GROUPS = [
       { slug: 'timeline', bestFor: '按时间排列的发布记录、物流轨迹或审计流', avoidWhen: '引导用户逐步完成的线性流程（用 Stepper）' },
       { slug: 'table', bestFor: '轻量静态二维表格展示', avoidWhen: '需排序、筛选、分页与多选批量操作（用 DataTable）' },
       { slug: 'data-table', bestFor: '中后台完整列表（排序/过滤/分页/列开关/ActionBar）', avoidWhen: '简单无交互展示表（用 Table）' },
+      { slug: 'sortable-list', bestFor: '拖动或用键盘调整顺序', avoidWhen: '按某一列自动排序（用 DataTable）' },
       { slug: 'key-value-list', bestFor: '单对象属性列表，内置复制与脱敏密钥显隐', avoidWhen: '嵌套未知结构的原始 JSON 调试（用 JsonViewer）' },
       { slug: 'json-viewer', bestFor: '带类型着色、折叠计数与 JSONPath 复制的载荷调试', avoidWhen: '面向业务用户的扁平属性展示（用 KeyValueList）' },
       { slug: 'tree-view', bestFor: '文件树、组织树等多级不规则层级浏览', avoidWhen: '固定一两级应用导航（用 Sidebar）' },
@@ -1717,13 +2024,13 @@ export const RUNTIME_CONTRACTS = [
   },
   {
     id: 'dnd-blocks',
-    surface: '拖拽排序与看板区块',
-    enSurface: 'Drag & Drop Blocks (`SortableListBlock`, `KanbanBoardBlock`)',
-    components: [],
-    blockSlugs: ['sortable-list-block', 'kanban-board-block'],
+    surface: '拖拽排序、看板与甘特图',
+    enSurface: 'Drag & Drop (`SortableList`, `KanbanBoardBlock`, `GanttBlock`)',
+    components: ['sortable-list'],
+    blockSlugs: ['sortable-list-block', 'kanban-board-block', 'gantt-block'],
     keys: ['Space / Enter', '↑ / ↓', '← / →', 'Esc', 'Tab'],
-    keyboard: '聚焦列表手柄或看板任务，按 Space 或 Enter 抓起，再按一次放下。↑ / ↓ 调整顺序，← / → 跨列移动任务。Esc 撤销移动，Tab 放下并聚焦下一个控件',
-    enKeyboard: 'Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control',
+    keyboard: '聚焦列表手柄或看板任务，按 Space 或 Enter 抓起，再按一次放下。↑ / ↓ 调整顺序，← / → 跨列移动任务。Esc 撤销移动，Tab 放下并聚焦下一个控件。甘特图里聚焦任务条后，← / → 移动日期，Shift + ← / → 改结束日期，↑ / ↓ 切换任务',
+    enKeyboard: 'Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. In the Gantt chart, focus a bar and use ← / → to move it, Shift + ← / → to change its end date, and ↑ / ↓ to go to another task',
     reducedMotion: 'aria-live="polite" 播报抓起、移动、放下和取消。用键盘跨列移动时，焦点跟随任务',
     enReducedMotion: 'An aria-live="polite" region announces pickup, movement, drop, and cancellation. Keyboard focus follows the task across columns',
   },

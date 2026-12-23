@@ -13,6 +13,7 @@ import {
   type OrderTrackingStep,
 } from '@/components/cards/order-tracking-card'
 import { PackageCheckIcon } from '@/components/icons/package-check'
+import { Barcode } from '@/components/ui/barcode'
 import { Button } from '@/components/ui/button'
 import {
   Drawer,
@@ -541,6 +542,8 @@ export function CommerceOrderFulfillmentBlock({
               </DrawerHeader>
 
               <DrawerBody className="flex flex-col gap-5">
+                <Barcode value={selectedOrder.orderNo} className="w-full bg-glaze-n25" />
+
                 <div className="flex flex-col gap-2">
                   <div className="text-[13px] font-semibold text-glaze-n900">商品明细</div>
                   <div className="flex flex-col gap-2">

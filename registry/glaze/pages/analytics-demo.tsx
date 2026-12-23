@@ -11,6 +11,7 @@ import { BulletTargetCard } from '@/components/cards/bullet-target-card'
 import { ComposedChartCard } from '@/components/cards/composed-chart-card'
 import { DistributionBarCard } from '@/components/cards/distribution-bar-card'
 import { FunnelCard } from '@/components/cards/funnel-card'
+import { GlobeVisitorsCard, type GlobeVisitorsPlace } from '@/components/cards/globe-visitors-card'
 import { GroupedBarChartCard } from '@/components/cards/grouped-bar-chart-card'
 import { InteractiveAnalyticsCard } from '@/components/cards/interactive-analytics-card'
 import { KpiStripCard } from '@/components/cards/kpi-strip-card'
@@ -26,8 +27,13 @@ import { SparkMetricCard } from '@/components/cards/spark-metric-card'
 import type { BulletItem } from '@/components/ui/bullet-chart'
 import { Button } from '@/components/ui/button'
 import { Grid } from '@/components/ui/grid'
+import {
+  QuarterPicker,
+  QuarterPickerCalendar,
+  QuarterPickerContent,
+  QuarterPickerTrigger,
+} from '@/components/ui/quarter-picker'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useToast } from '@/components/ui/toast'
 import { HUE_PALETTES, type Hue, type Status } from '@/lib/tokens'
 
@@ -61,10 +67,22 @@ interface QuarterSnapshot {
   seatsSpark: { value: string; delta: string; points: number[] }
 }
 
-const QUARTER_OPTIONS: { value: QuarterKey; label: string }[] = [
-  { value: '2026-q4', label: '2026 Q4 实时' },
-  { value: '2026-q3', label: '2026 Q3 结账' },
-  { value: '2026-q2', label: '2026 Q2 结账' },
+const QUARTER_START: Record<QuarterKey, Date> = {
+  '2026-q4': new Date(2026, 9, 1),
+  '2026-q3': new Date(2026, 6, 1),
+  '2026-q2': new Date(2026, 3, 1),
+}
+
+const QUARTERS = Object.keys(QUARTER_START) as QuarterKey[]
+
+const isSameDay = (first: Date, second: Date) => first.toDateString() === second.toDateString()
+
+const VISITOR_PLACES: GlobeVisitorsPlace[] = [
+  { id: 'shanghai', name: '上海', location: [31.23, 121.47], visitors: 1204 },
+  { id: 'singapore', name: '新加坡', location: [1.35, 103.82], visitors: 486 },
+  { id: 'tokyo', name: '东京', location: [35.68, 139.69], visitors: 352 },
+  { id: 'sydney', name: '悉尼', location: [-33.87, 151.21], visitors: 218 },
+  { id: 'dubai', name: '迪拜', location: [25.2, 55.27], visitors: 164 },
 ]
 
 const VIEW_OPTIONS: { value: AnalyticsView; label: string }[] = [
@@ -294,24 +312,18 @@ export function AnalyticsDemoPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="w-42.5">
-              <Select
-                items={QUARTER_OPTIONS}
-                value={quarter}
-                onValueChange={(v) => v && setQuarter(v as QuarterKey)}
-              >
-                <SelectTrigger surface="white">
-                  <SelectValue placeholder="请选择" />
-                </SelectTrigger>
-                <SelectContent>
-                  {QUARTER_OPTIONS.map((o) => (
-                    <SelectItem key={o.value} value={o.value}>
-                      {o.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+            <QuarterPicker
+              value={QUARTER_START[quarter]}
+              onValueChange={(date) => {
+                const next = QUARTERS.find((key) => date && isSameDay(QUARTER_START[key], date))
+                if (next) setQuarter(next)
+              }}
+            >
+              <QuarterPickerTrigger surface="white" className="w-50" />
+              <QuarterPickerContent>
+                <QuarterPickerCalendar disabled={[{ before: QUARTER_START['2026-q2'] }, { after: new Date(2026, 11, 31) }]} />
+              </QuarterPickerContent>
+            </QuarterPicker>
             <Button
               variant="primary"
               onClick={() =>
@@ -373,6 +385,8 @@ export function AnalyticsDemoPage() {
               { type: 'line', dataKey: 'margin', label: '毛利率', yAxisId: 'right', unit: '%' },
             ]}
           />
+
+          <GlobeVisitorsCard tone="white" title="官网实时访客" total={2846} places={VISITOR_PLACES} />
 
           <BulletTargetCard
             tone="white"

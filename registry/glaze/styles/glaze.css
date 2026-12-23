@@ -450,6 +450,7 @@
 .glaze-elevated,
 .glaze-popup,
 .glaze-dialog-popup,
+.glaze-floating-panel,
 .glaze-drawer-popup,
 .glaze-toast-root,
 .glaze-toast-anchored-root {
@@ -890,6 +891,27 @@ body {
   opacity: 0;
   transform: translate3d(0, 6px, 0) scale(0.96);
   transition-duration: var(--glaze-dur-modal-exit);
+}
+
+/* Non-modal window: moves and resizes with the same timing it opens with, but follows the pointer directly */
+.glaze-floating-panel {
+  transition-property: opacity, transform, top, left, width, height;
+  transition-duration: var(--glaze-dur-base);
+  transition-timing-function: var(--glaze-ease-standard);
+}
+
+.glaze-floating-panel[data-starting-style],
+.glaze-floating-panel[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.glaze-floating-panel[data-ending-style] {
+  transition-duration: var(--glaze-dur-modal-exit);
+}
+
+.glaze-floating-panel[data-gesture] {
+  transition: none;
 }
 
 .glaze-drawer-backdrop {

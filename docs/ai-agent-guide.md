@@ -18,7 +18,7 @@ npx skills add pengtikui/glaze-ui
 
 Glaze 遵循 [llmstxt.org](https://llmstxt.org/) 规范自动生成实时同步的纯文本 / Markdown / JSON 索引，可直接通过 GitHub Raw 访问：
 
-- **首选全量紧凑目录**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md`（单文件按 Pages → Blocks → Cards → UI 收齐全部 363 个条目）
+- **首选全量紧凑目录**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md`（单文件按 Pages → Blocks → Cards → UI 收齐全部 388 个条目）
 - **多色卡片配方规范**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/color-recipes.md`（三档色彩模式、6 套 `BENTO_PALETTES`、角色映射与空间排布约束）
 - **结构化 JSON 索引**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-index.json`（含层级、尺寸、关键词与 6 套配色方案）
 - **轻量目录索引**：`https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt`
@@ -34,7 +34,7 @@ You are building UI with the Glaze Design System (Base UI 1.10 + Tailwind v4 + R
 - Install components via shadcn CLI: `npx shadcn@latest add @glaze/<name>` (first run `npx shadcn@latest add @glaze/style`).
 - Canvas background is `bg-glaze-canvas` (`#F7F8FB` light / `#0D0F13` dark). Cards (`<Tile>`) draw their own hairline border and have NO box-shadow; do not add `border-*` or `shadow-*` to them.
 - Single-line controls (Button, Input, Select, Combobox, Switch, Tabs, SegmentedControl) are `rounded-full` with `h-10` (40px) and soft `bg-glaze-n25` surface.
-- Check `public/llms/catalog-compact.md` (or the local `glaze-ui` skill) top-down BEFORE coding: **Pages (19) → Blocks (49) → Cards (171) → UI (124)**. Never hand-roll an existing Block or Card.
+- Check `public/llms/catalog-compact.md` (or the local `glaze-ui` skill) top-down BEFORE coding: **Pages (19) → Blocks (50) → Cards (177) → UI (142)**. Never hand-roll an existing Block or Card.
 - Accent & Multi-Tone Bento Cards (`BENTO_PALETTES` + `pickBentoTone` in `@/lib/tokens`, see `public/llms/color-recipes.md`):
   - Interactive UI controls/focus/links/first chart series always read one `accent` (`glaze-accent-<hue>` on `<html>` or page root).
   - Pick 1 of 3 modes + curated palette: `restrained` (`monochrome-pro`: ~70% white, `accent`, ≤2 deep), `harmonious` (`mineral-cool` / `glaze-studio`: ~55% white, 2–3 analogous pastels + matching `*-dark`), or `expressive` (`botanical` / `warm-editorial` / `pastel-bento`: ~35–45% white, 4–5 coordinated pastels + 1–2 deep).
@@ -59,7 +59,7 @@ You are building UI with the Glaze Design System (Base UI 1.10 + Tailwind v4 + R
 }
 ```
 
-配置了官方 `shadcn` MCP Server 的 AI Agent 即可自动调用 `search_items_in_registries`、`view_items_in_registries` 与 `get_add_command_for_items`，直接搜索 `@glaze` 中的 124 个组件、171 张卡片、49 个区块与 19 个页面并一键安装。
+配置了官方 `shadcn` MCP Server 的 AI Agent 即可自动调用 `search_items_in_registries`、`view_items_in_registries` 与 `get_add_command_for_items`，直接搜索 `@glaze` 中的 142 个组件、177 张卡片、50 个区块与 19 个页面并一键安装。
 
 ### 方式 E：文档页一键「复制为 Markdown」
 

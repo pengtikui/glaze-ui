@@ -43,8 +43,13 @@ const GROUPS = [
   // twinned so a component and the parts that read its React context always come from the same
   // copy. Toast and Tooltip stay shared: their providers live in GlazeProviders.
   { dir: 'registry/glaze/ui', dict: 'ui', exclude: ['toast.tsx', 'tooltip.tsx'] },
-  // Plain data modules with Chinese labels (status names, social platforms, topology kinds).
-  { dir: 'registry/glaze/lib', dict: 'lib', only: ['social.ts', 'tokens.ts', 'topology.ts'] },
+  // Data modules with Chinese labels (status names, social platforms, topology kinds), and the
+  // shared parts of the date pickers with their copy and date-fns `zhCN`.
+  {
+    dir: 'registry/glaze/lib',
+    dict: 'lib',
+    only: ['social.ts', 'tokens.ts', 'topology.ts', 'date-picker-root.tsx', 'date-picker-grid.tsx'],
+  },
 ]
 
 const CJK = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]/

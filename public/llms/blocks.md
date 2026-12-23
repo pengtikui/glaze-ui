@@ -1,4 +1,4 @@
-# Glaze 49 Reusable Business Blocks
+# Glaze 50 Reusable Business Blocks
 
 Blocks are multi-component composite business sections built on top of Glaze UI primitives and Cards (inspired by shadcn Blocks). View standalone at `/view/blocks/<slug>` or install via `npx shadcn@latest add @glaze/<slug>`.
 
@@ -15,6 +15,7 @@ Blocks are multi-component composite business sections built on top of Glaze UI 
 | Resizable Split Inbox Block | `SplitInboxBlock` | workspace | `npx shadcn@latest add @glaze/split-inbox-block` | Resizable split inbox with thread list on the left and message viewer/reply on the right. |
 | Topology & Health Panel Block | `TopologyHealthPanelBlock` | ops | `npx shadcn@latest add @glaze/topology-health-panel-block` | Service topology map paired with health metrics and fault simulation. |
 | Drag-and-Drop Kanban Board | `KanbanBoardBlock` | workspace | `npx shadcn@latest add @glaze/kanban-board-block` | Drag-and-drop multi-column task board. |
+| Gantt Chart | `GanttBlock` | workspace | `npx shadcn@latest add @glaze/gantt-block` | Project schedule with a task tree, dependency lines and milestones. |
 | Sortable Priority List | `SortableListBlock` | workspace | `npx shadcn@latest add @glaze/sortable-list-block` | Drag-to-prioritize backlog list with automatic capacity cutoff line. |
 | Arrangeable Dashboard Grid | `DashboardArrangeBlock` | dashboard | `npx shadcn@latest add @glaze/dashboard-arrange-block` | Editable dashboard grid supporting card drag-reordering and width resizing. |
 | Drag-to-Assign Shift Schedule | `ScheduleAssignBlock` | workspace | `npx shadcn@latest add @glaze/schedule-assign-block` | Drag-to-assign shift roster mapping team members to time slots. |

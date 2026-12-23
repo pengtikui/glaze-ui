@@ -51,6 +51,15 @@
           "avoidWhenEn": "Suggestions are for the whole input (use Autocomplete)"
         },
         {
+          "slug": "emoji-picker",
+          "title": "EmojiPicker",
+          "cnTitle": "表情选择",
+          "bestFor": "聊天、评论里插入表情或回应消息",
+          "bestForEn": "Adding emoji to chat and comments, or reacting to messages",
+          "avoidWhen": "只有几个固定的回应（用 ToggleGroup）",
+          "avoidWhenEn": "Only a few fixed reactions are offered (use ToggleGroup)"
+        },
+        {
           "slug": "menu",
           "title": "Menu",
           "cnTitle": "下拉菜单",
@@ -137,6 +146,15 @@
           "bestForEn": "Anchored floating card with forms, sliders, or interactive buttons",
           "avoidWhen": "只有一行只读文字说明（用 Tooltip）",
           "avoidWhenEn": "Single-line read-only text hint (use Tooltip)"
+        },
+        {
+          "slug": "floating-panel",
+          "title": "FloatingPanel",
+          "cnTitle": "浮动面板",
+          "bestFor": "能拖动、缩放的小窗，边看页面边用",
+          "bestForEn": "Window people move and resize while using the page",
+          "avoidWhen": "需要先处理完才能继续（用 Dialog）",
+          "avoidWhenEn": "It must be dealt with before going on (use Dialog)"
         },
         {
           "slug": "preview-card",
@@ -279,6 +297,15 @@
           "avoidWhenEn": "Needs detailed consequence copy or typed confirmation (use AlertDialog)"
         },
         {
+          "slug": "swipe-to-confirm",
+          "title": "SwipeToConfirm",
+          "cnTitle": "滑动确认",
+          "bestFor": "手机上付款、转账等要滑到底才执行的操作",
+          "bestForEn": "Payments and transfers on phones that run only after a full swipe",
+          "avoidWhen": "桌面端，或只放得下一个按钮（用 HoldButton）",
+          "avoidWhenEn": "On desktop, or where only a button fits (use HoldButton)"
+        },
+        {
           "slug": "copy-button",
           "title": "CopyButton",
           "cnTitle": "复制按钮",
@@ -385,6 +412,33 @@
           "avoidWhenEn": "Fixed-length verification codes (use OTPField)"
         },
         {
+          "slug": "phone-field",
+          "title": "PhoneField",
+          "cnTitle": "电话输入框",
+          "bestFor": "各国电话号码，统一存成 +86… 的格式",
+          "bestForEn": "Phone numbers from any country, stored as +86…",
+          "avoidWhen": "填写短信验证码（用 OTPField）",
+          "avoidWhenEn": "Entering the code from a text message (use OTPField)"
+        },
+        {
+          "slug": "credit-card-field",
+          "title": "CreditCardField",
+          "cnTitle": "信用卡输入框",
+          "bestFor": "付款用的卡号、有效期和安全码",
+          "bestForEn": "Number, expiry, and security code of the card that pays",
+          "avoidWhen": "填写收款的银行账户（用 IbanField）",
+          "avoidWhenEn": "Entering the bank account that receives money (use IbanField)"
+        },
+        {
+          "slug": "iban-field",
+          "title": "IbanField",
+          "cnTitle": "IBAN 输入框",
+          "bestFor": "欧洲、中东等地区的收款账户",
+          "bestForEn": "Accounts that receive money in Europe, the Middle East, and other IBAN regions",
+          "avoidWhen": "填写付款用的信用卡（用 CreditCardField）",
+          "avoidWhenEn": "Entering the credit card that pays (use CreditCardField)"
+        },
+        {
           "slug": "inline-edit",
           "title": "InlineEdit",
           "cnTitle": "行内编辑",
@@ -403,6 +457,15 @@
           "avoidWhenEn": "Exact digit entry over a wide span (use NumberField)"
         },
         {
+          "slug": "scrub-slider",
+          "title": "ScrubSlider",
+          "cnTitle": "数值滑块",
+          "bestFor": "参数面板里成排的数值，拖动或直接输入",
+          "bestForEn": "Rows of numbers in a settings panel, dragged or typed",
+          "avoidWhen": "需要刻度文字或区间两端（用 Slider）",
+          "avoidWhenEn": "You need tick labels or a two-ended range (use Slider)"
+        },
+        {
           "slug": "time-field",
           "title": "TimeField",
           "cnTitle": "时间输入框",
@@ -415,10 +478,46 @@
           "slug": "date-picker",
           "title": "DatePicker",
           "cnTitle": "日期选择",
-          "bestFor": "表单里点击弹出的单日或日期区间选择",
-          "bestForEn": "Form field opening a popover for single date or date-range picking",
-          "avoidWhen": "日历需常驻平铺在页面内（用 Calendar）",
-          "avoidWhenEn": "Calendar must stay visible inline on the page (use Calendar)"
+          "bestFor": "选一天或一段日期，带清除和快捷选项",
+          "bestForEn": "A day or a range of days, with clearing and shortcuts",
+          "avoidWhen": "只能按周、月、季度或年选（用 WeekPicker 等）",
+          "avoidWhenEn": "Only whole weeks, months, quarters, or years count (use WeekPicker and the like)"
+        },
+        {
+          "slug": "week-picker",
+          "title": "WeekPicker",
+          "cnTitle": "周选择",
+          "bestFor": "按整周选择，如周报和排班",
+          "bestForEn": "Whole weeks, such as weekly reports and shift plans",
+          "avoidWhen": "起止日期不在周的边界上（用 DateRangePicker）",
+          "avoidWhenEn": "The range starts or ends mid-week (use DateRangePicker)"
+        },
+        {
+          "slug": "month-picker",
+          "title": "MonthPicker",
+          "cnTitle": "月份选择",
+          "bestFor": "按整月选择，如账单和预算",
+          "bestForEn": "Whole months, such as bills and budgets",
+          "avoidWhen": "要选具体某一天（用 DatePicker）",
+          "avoidWhenEn": "A specific day matters (use DatePicker)"
+        },
+        {
+          "slug": "quarter-picker",
+          "title": "QuarterPicker",
+          "cnTitle": "季度选择",
+          "bestFor": "按季度选择，如财报和 OKR",
+          "bestForEn": "Quarters, such as financial reports and OKRs",
+          "avoidWhen": "要选具体某一天（用 DatePicker）",
+          "avoidWhenEn": "A specific day matters (use DatePicker)"
+        },
+        {
+          "slug": "year-picker",
+          "title": "YearPicker",
+          "cnTitle": "年份选择",
+          "bestFor": "只选年份，如年报和毕业年份",
+          "bestForEn": "Years alone, such as annual reports and graduation years",
+          "avoidWhen": "年份跨度很大（用 NumberField 输入）",
+          "avoidWhenEn": "The span of years is very wide (type it in a NumberField)"
         },
         {
           "slug": "calendar",
@@ -426,8 +525,8 @@
           "cnTitle": "日历",
           "bestFor": "预约页或日程侧栏直接展示月历网格",
           "bestForEn": "Inline month grid for booking pages or schedule sidebars",
-          "avoidWhen": "普通表单字段输入日期（用 DatePicker）",
-          "avoidWhenEn": "Standard form date input (use DatePicker)"
+          "avoidWhen": "表单字段，或要清除和快捷选项（用 DatePicker）",
+          "avoidWhenEn": "It is a form field, or needs clearing and shortcuts (use DatePicker)"
         },
         {
           "slug": "questionnaire",
@@ -446,6 +545,15 @@
           "bestForEn": "Drag-and-drop uploads with type/size validation and file queue",
           "avoidWhen": "AI 聊天框内随消息附加文件（用 AiPromptInput）",
           "avoidWhenEn": "Attaching files inside an AI chat composer (use AiPromptInput)"
+        },
+        {
+          "slug": "color-picker",
+          "title": "ColorPicker",
+          "cnTitle": "取色器",
+          "bestFor": "选任意颜色，可输入色值或从屏幕吸取",
+          "bestForEn": "Any color, by eye, by value, or from the screen",
+          "avoidWhen": "只能从固定几种颜色里选（用 ColorSwatch）",
+          "avoidWhenEn": "Only a few fixed colors are allowed (use ColorSwatch)"
         }
       ]
     },
@@ -534,6 +642,15 @@
           "bestForEn": "Full admin tables (sort / filter / paginate / column toggle / ActionBar)",
           "avoidWhen": "简单无交互展示表（用 Table）",
           "avoidWhenEn": "Simple non-interactive table (use Table)"
+        },
+        {
+          "slug": "sortable-list",
+          "title": "SortableList",
+          "cnTitle": "排序列表",
+          "bestFor": "拖动或用键盘调整顺序",
+          "bestForEn": "Reordering items by dragging or from the keyboard",
+          "avoidWhen": "按某一列自动排序（用 DataTable）",
+          "avoidWhenEn": "Rows are sorted by a column (use DataTable)"
         },
         {
           "slug": "key-value-list",
@@ -969,12 +1086,18 @@
     },
     {
       "id": "dnd-blocks",
-      "surface": "拖拽排序与看板区块",
-      "surfaceEn": "Drag & Drop Blocks",
-      "components": [],
+      "surface": "拖拽排序、看板与甘特图",
+      "surfaceEn": "Drag & Drop, Kanban & Gantt",
+      "components": [
+        {
+          "slug": "sortable-list",
+          "title": "SortableList"
+        }
+      ],
       "blockSlugs": [
         "sortable-list-block",
-        "kanban-board-block"
+        "kanban-board-block",
+        "gantt-block"
       ],
       "keys": [
         "Space / Enter",
@@ -983,8 +1106,8 @@
         "Esc",
         "Tab"
       ],
-      "keyboard": "聚焦列表手柄或看板任务，按 Space 或 Enter 抓起，再按一次放下。↑ / ↓ 调整顺序，← / → 跨列移动任务。Esc 撤销移动，Tab 放下并聚焦下一个控件",
-      "keyboardEn": "Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control",
+      "keyboard": "聚焦列表手柄或看板任务，按 Space 或 Enter 抓起，再按一次放下。↑ / ↓ 调整顺序，← / → 跨列移动任务。Esc 撤销移动，Tab 放下并聚焦下一个控件。甘特图里聚焦任务条后，← / → 移动日期，Shift + ← / → 改结束日期，↑ / ↓ 切换任务",
+      "keyboardEn": "Focus a list handle or a Kanban task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. In the Gantt chart, focus a bar and use ← / → to move it, Shift + ← / → to change its end date, and ↑ / ↓ to go to another task",
       "reducedMotion": "aria-live=\"polite\" 播报抓起、移动、放下和取消。用键盘跨列移动时，焦点跟随任务",
       "reducedMotionEn": "An aria-live=\"polite\" region announces pickup, movement, drop, and cancellation. Keyboard focus follows the task across columns"
     },

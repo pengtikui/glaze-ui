@@ -1,12 +1,19 @@
 import * as React from 'react'
-import { Globe, LockSimple, PaperPlaneTilt, Users } from '@phosphor-icons/react'
+import { Globe, LockSimple, PaperPlaneTilt, Smiley, Users } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { LeaderboardCard } from '@/components/cards/leaderboard-card'
 import { SocialCommunityInviteCard } from '@/components/cards/social-community-invite-card'
 import { SocialPostHighlightCard } from '@/components/cards/social-post-highlight-card'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
+import {
+  EmojiPicker,
+  EmojiPickerCategories,
+  EmojiPickerList,
+  EmojiPickerSearch,
+} from '@/components/ui/emoji-picker'
 import { HueTag } from '@/components/ui/hue-tag'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
@@ -207,6 +214,8 @@ export function SocialFeedComposerBlock({
   const toast = useToast()
   const [posts, setPosts] = React.useState<FeedPostItem[]>(initialPosts)
   const [draft, setDraft] = React.useState('')
+  const draftRef = React.useRef<HTMLTextAreaElement>(null)
+  const [emojiOpen, setEmojiOpen] = React.useState(false)
   const [selectedTopicId, setSelectedTopicId] = React.useState(topics[0]?.id ?? 'design')
   const [visibility, setVisibility] = React.useState<FeedVisibility>('public')
   const [filterTopicId, setFilterTopicId] = React.useState<string>('all')
@@ -312,6 +321,7 @@ export function SocialFeedComposerBlock({
               </Avatar>
               <div className="min-w-0 flex-1">
                 <Textarea
+                  ref={draftRef}
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   onKeyDown={(e) => {
@@ -347,17 +357,40 @@ export function SocialFeedComposerBlock({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <SegmentedControl
-                aria-label="选择可见范围"
-                size="sm"
-                value={visibility}
-                onValueChange={setVisibility}
-                options={[
-                  { value: 'public', label: '公开', icon: <Globe size={13} weight="bold" /> },
-                  { value: 'followers', label: '关注者', icon: <Users size={13} weight="bold" /> },
-                  { value: 'private', label: '仅自己', icon: <LockSimple size={13} weight="bold" /> },
-                ]}
-              />
+              <div className="flex items-center gap-2">
+                <Popover open={emojiOpen} onOpenChange={setEmojiOpen}>
+                  <PopoverTrigger
+                    render={<Button size="icon" variant="ghost" aria-label="插入表情" className="size-8" />}
+                  >
+                    <Smiley size={18} />
+                  </PopoverTrigger>
+                  <PopoverContent align="start" finalFocus={draftRef} className="w-auto gap-0 p-0">
+                    <EmojiPicker
+                      autoFocusSearch
+                      onEmojiSelect={(emoji) => {
+                        const caret = draftRef.current?.selectionStart ?? draft.length
+                        setDraft(draft.slice(0, caret) + emoji + draft.slice(caret))
+                        setEmojiOpen(false)
+                      }}
+                    >
+                      <EmojiPickerSearch />
+                      <EmojiPickerCategories />
+                      <EmojiPickerList />
+                    </EmojiPicker>
+                  </PopoverContent>
+                </Popover>
+                <SegmentedControl
+                  aria-label="选择可见范围"
+                  size="sm"
+                  value={visibility}
+                  onValueChange={setVisibility}
+                  options={[
+                    { value: 'public', label: '公开', icon: <Globe size={13} weight="bold" /> },
+                    { value: 'followers', label: '关注者', icon: <Users size={13} weight="bold" /> },
+                    { value: 'private', label: '仅自己', icon: <LockSimple size={13} weight="bold" /> },
+                  ]}
+                />
+              </div>
 
               <div className="flex items-center gap-3">
                 <span className="font-glaze-mono text-[12px] text-glaze-n500 tabular-nums">

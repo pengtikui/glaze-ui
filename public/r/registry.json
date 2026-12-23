@@ -545,6 +545,108 @@
       ]
     },
     {
+      "name": "color",
+      "type": "registry:lib",
+      "title": "Glaze Color Helpers",
+      "description": "Reads and writes hex, rgb(), hsl() and oklch() colors, and measures contrast.",
+      "categories": [
+        "core"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/lib/color.ts",
+          "type": "registry:lib",
+          "target": "lib/color.ts"
+        }
+      ]
+    },
+    {
+      "name": "code-image",
+      "type": "registry:lib",
+      "title": "Glaze Code Images",
+      "description": "Draws QR code and barcode modules as SVG paths, and saves them as PNG or SVG.",
+      "categories": [
+        "core"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/lib/code-image.ts",
+          "type": "registry:lib",
+          "target": "lib/code-image.ts"
+        }
+      ]
+    },
+    {
+      "name": "formatted-input",
+      "type": "registry:lib",
+      "title": "Glaze Formatted Input",
+      "description": "Input that shows grouped text while forms and Field get the clean value.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "categories": [
+        "core"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/lib/formatted-input.tsx",
+          "type": "registry:lib",
+          "target": "lib/formatted-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-root",
+      "type": "registry:lib",
+      "title": "Glaze Date Picker Root",
+      "description": "Selection, popup, and form value shared by the date, week, month, quarter, and year pickers.",
+      "dependencies": [
+        "@base-ui/react",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@glaze/calendar"
+      ],
+      "categories": [
+        "core"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/lib/date-picker-root.tsx",
+          "type": "registry:lib",
+          "target": "lib/date-picker-root.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-grid",
+      "type": "registry:lib",
+      "title": "Glaze Date Picker Grid",
+      "description": "Calendar of months, quarters, or years behind the month, quarter, and year pickers.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn",
+        "date-fns",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "@glaze/calendar",
+        "@glaze/date-picker-root",
+        "@glaze/style"
+      ],
+      "categories": [
+        "core"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/lib/date-picker-grid.tsx",
+          "type": "registry:lib",
+          "target": "lib/date-picker-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "glaze-icon",
       "type": "registry:lib",
       "title": "Glaze Icon Runtime",
@@ -29571,6 +29673,75 @@
       ]
     },
     {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QrCode",
+      "description": "Vector QR code with a choice of shape, color, and logo.",
+      "dependencies": [
+        "cn",
+        "etiket"
+      ],
+      "registryDependencies": [
+        "@glaze/code-image",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "barcode",
+      "type": "registry:ui",
+      "title": "Barcode",
+      "description": "One-dimensional barcode in Code 128, EAN-13, and other formats.",
+      "dependencies": [
+        "cn",
+        "etiket"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/barcode.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "matrix-code",
+      "type": "registry:ui",
+      "title": "MatrixCode",
+      "description": "Data Matrix, Aztec, and PDF417 codes.",
+      "dependencies": [
+        "cn",
+        "etiket"
+      ],
+      "registryDependencies": [
+        "@glaze/code-image",
+        "@glaze/style"
+      ],
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/matrix-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -30086,14 +30257,16 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "DatePicker",
-      "description": "Popover date and range picker with quick presets.",
+      "description": "Picks a day or a range of days, in a popup or on the page.",
       "dependencies": [
         "@phosphor-icons/react",
         "cn",
-        "date-fns"
+        "date-fns",
+        "react-day-picker"
       ],
       "registryDependencies": [
         "@glaze/calendar",
+        "@glaze/date-picker-root",
         "@glaze/motion",
         "@glaze/popover",
         "@glaze/style"
@@ -30199,6 +30372,257 @@
       "files": [
         {
           "path": "registry/glaze/ui/color-swatch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scrub-slider",
+      "type": "registry:ui",
+      "title": "ScrubSlider",
+      "description": "Row that is a slider end to end, with a number you can also type.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/scrub-slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "swipe-to-confirm",
+      "type": "registry:ui",
+      "title": "SwipeToConfirm",
+      "description": "Track whose thumb must be dragged to the end to run an action.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/swipe-to-confirm.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "ColorPicker",
+      "description": "Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/color",
+        "@glaze/color-swatch",
+        "@glaze/input",
+        "@glaze/motion",
+        "@glaze/popover",
+        "@glaze/select",
+        "@glaze/slider",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "week-picker",
+      "type": "registry:ui",
+      "title": "WeekPicker",
+      "description": "Picks a whole week or several in a row.",
+      "dependencies": [
+        "date-fns",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "@glaze/calendar",
+        "@glaze/date-picker",
+        "@glaze/date-picker-root",
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/week-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "month-picker",
+      "type": "registry:ui",
+      "title": "MonthPicker",
+      "description": "Picks a month or a range of months.",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@glaze/calendar",
+        "@glaze/date-picker",
+        "@glaze/date-picker-grid",
+        "@glaze/date-picker-root"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/month-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quarter-picker",
+      "type": "registry:ui",
+      "title": "QuarterPicker",
+      "description": "Picks a quarter or a range of quarters.",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@glaze/calendar",
+        "@glaze/date-picker",
+        "@glaze/date-picker-grid",
+        "@glaze/date-picker-root"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/quarter-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "year-picker",
+      "type": "registry:ui",
+      "title": "YearPicker",
+      "description": "Picks a year or a range of years.",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@glaze/calendar",
+        "@glaze/date-picker",
+        "@glaze/date-picker-grid",
+        "@glaze/date-picker-root"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/year-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "phone-field",
+      "type": "registry:ui",
+      "title": "PhoneField",
+      "description": "Phone number with a searchable country picker, grouped as you type.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn",
+        "react-phone-number-input"
+      ],
+      "registryDependencies": [
+        "@glaze/combobox",
+        "@glaze/formatted-input",
+        "@glaze/input",
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/phone-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "credit-card-field",
+      "type": "registry:ui",
+      "title": "CreditCardField",
+      "description": "Card number, expiry, and security code, with the network detected.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/formatted-input",
+        "@glaze/input",
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/credit-card-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "iban-field",
+      "type": "registry:ui",
+      "title": "IbanField",
+      "description": "International bank account number in groups of four, checked for typos.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/formatted-input",
+        "@glaze/input",
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/iban-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -30443,6 +30867,30 @@
       "files": [
         {
           "path": "registry/glaze/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "EmojiPicker",
+      "description": "Emoji panel with search, categories, and skin tones.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "emoji-picker-react"
+      ],
+      "registryDependencies": [
+        "@glaze/input",
+        "@glaze/style"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/emoji-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -30747,6 +31195,56 @@
       "files": [
         {
           "path": "registry/glaze/ui/action-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "floating-panel",
+      "type": "registry:ui",
+      "title": "FloatingPanel",
+      "description": "Window that can be dragged, resized, and folded while the page stays usable.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/floating-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "confetti",
+      "type": "registry:ui",
+      "title": "Confetti",
+      "description": "Throws confetti when something is worth celebrating.",
+      "dependencies": [
+        "canvas-confetti",
+        "cn"
+      ],
+      "devDependencies": [
+        "@types/canvas-confetti"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/confetti.tsx",
           "type": "registry:ui"
         }
       ]
@@ -31155,6 +31653,31 @@
       ]
     },
     {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "SortableList",
+      "description": "List people reorder by dragging or from the keyboard.",
+      "dependencies": [
+        "@dnd-kit/dom",
+        "@dnd-kit/helpers",
+        "@dnd-kit/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/sortable-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
@@ -31525,6 +32048,30 @@
       "files": [
         {
           "path": "registry/glaze/ui/bullet-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "globe",
+      "type": "registry:ui",
+      "title": "Globe",
+      "description": "Dotted globe to spin, with places and routes marked on it.",
+      "dependencies": [
+        "cn",
+        "cobe"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/globe.tsx",
           "type": "registry:ui"
         }
       ]
@@ -32948,6 +33495,7 @@
       ],
       "registryDependencies": [
         "@glaze/copy-button",
+        "@glaze/qr-code",
         "@glaze/social",
         "@glaze/style",
         "@glaze/tile",
@@ -33193,6 +33741,34 @@
           "path": "registry/glaze/cards/poll-card.tsx",
           "type": "registry:component",
           "target": "components/cards/poll-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "brand-color-card",
+      "type": "registry:component",
+      "title": "S40 Brand Color (BrandColorCard)",
+      "description": "Brand Color (S40 · size S) — Color sample · contrast ratio · color picker",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/color",
+        "@glaze/color-picker",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "controls",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/brand-color-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/brand-color-card.tsx"
         }
       ]
     },
@@ -34764,6 +35340,58 @@
       ]
     },
     {
+      "name": "member-code-card",
+      "type": "registry:component",
+      "title": "W56 Membership Barcode (MemberCodeCard)",
+      "description": "Membership Barcode (W56 · size W) — Brand and level · points · barcode",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/barcode",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/member-code-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/member-code-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swipe-transfer-card",
+      "type": "registry:component",
+      "title": "W57 Transfer Confirmation (SwipeTransferCard)",
+      "description": "Transfer Confirmation (W57 · size W) — Recipient and account · amount · slide to confirm",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/swipe-to-confirm",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/swipe-transfer-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/swipe-transfer-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-list-card",
       "type": "registry:component",
       "title": "T1 Ranked Bar List (BarListCard)",
@@ -35366,6 +35994,60 @@
           "path": "registry/glaze/cards/invoice-history-card.tsx",
           "type": "registry:component",
           "target": "components/cards/invoice-history-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-ticket-card",
+      "type": "registry:component",
+      "title": "T23 Event Ticket (EventTicketCard)",
+      "description": "Event Ticket (T23 · size T) — Event and venue · date and seat · entry QR code",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/qr-code",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "life",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/event-ticket-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/event-ticket-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "photo-adjust-card",
+      "type": "registry:component",
+      "title": "T24 Photo Adjustments (PhotoAdjustCard)",
+      "description": "Photo Adjustments (T24 · size T) — Photo preview · exposure, contrast, and saturation · reset",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/scrub-slider",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "controls",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/photo-adjust-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/photo-adjust-card.tsx"
         }
       ]
     },
@@ -36334,6 +37016,32 @@
       ]
     },
     {
+      "name": "globe-visitors-card",
+      "type": "registry:component",
+      "title": "L35 Live Visitors (GlobeVisitorsCard)",
+      "description": "Live Visitors (L35 · size L) — People online · list of cities · draggable globe",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/globe",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "charts",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/globe-visitors-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/globe-visitors-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table-card",
       "type": "registry:component",
       "title": "F1 Data Table (DataTableCard)",
@@ -37099,9 +37807,12 @@
         "@glaze/alert-dialog",
         "@glaze/avatar",
         "@glaze/button",
+        "@glaze/copy-button",
         "@glaze/form",
         "@glaze/input",
         "@glaze/otp-field",
+        "@glaze/phone-field",
+        "@glaze/qr-code",
         "@glaze/quick-settings-card",
         "@glaze/select",
         "@glaze/status-pill",
@@ -37339,14 +38050,45 @@
       ]
     },
     {
+      "name": "gantt-block",
+      "type": "registry:block",
+      "title": "Gantt Chart (GanttBlock)",
+      "description": "Project schedule with a task tree, dependency lines and milestones.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/date-picker",
+        "@glaze/popover",
+        "@glaze/scrub-slider",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens",
+        "@glaze/tooltip"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/gantt-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/gantt-block.tsx"
+        }
+      ]
+    },
+    {
       "name": "sortable-list-block",
       "type": "registry:block",
       "title": "Sortable Priority List (SortableListBlock)",
       "description": "Drag-to-prioritize backlog list with automatic capacity cutoff line.",
       "dependencies": [
-        "@dnd-kit/dom",
-        "@dnd-kit/helpers",
-        "@dnd-kit/react",
         "@phosphor-icons/react",
         "cn"
       ],
@@ -37354,6 +38096,7 @@
         "@glaze/button",
         "@glaze/hue-tag",
         "@glaze/progress",
+        "@glaze/sortable-list",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
@@ -38100,6 +38843,7 @@
       ],
       "registryDependencies": [
         "@glaze/button",
+        "@glaze/credit-card-field",
         "@glaze/feature-icon",
         "@glaze/field",
         "@glaze/hue-tag",
@@ -38107,6 +38851,8 @@
         "@glaze/input",
         "@glaze/item-icon",
         "@glaze/motion",
+        "@glaze/phone-field",
+        "@glaze/qr-code",
         "@glaze/rolling-number",
         "@glaze/separator",
         "@glaze/status-pill",
@@ -38138,6 +38884,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/barcode",
         "@glaze/button",
         "@glaze/drawer",
         "@glaze/empty-state",
@@ -38251,6 +38998,7 @@
       ],
       "registryDependencies": [
         "@glaze/button",
+        "@glaze/confetti",
         "@glaze/feature-icon",
         "@glaze/grid",
         "@glaze/icon-book-open",
@@ -38445,10 +39193,14 @@
         "@glaze/button",
         "@glaze/copy-button",
         "@glaze/currency-converter-card",
+        "@glaze/field",
         "@glaze/hue-tag",
+        "@glaze/iban-field",
         "@glaze/input",
+        "@glaze/popover",
         "@glaze/status-pill",
         "@glaze/style",
+        "@glaze/swipe-to-confirm",
         "@glaze/tile",
         "@glaze/toast",
         "@glaze/tokens"
@@ -38554,8 +39306,10 @@
       "registryDependencies": [
         "@glaze/avatar",
         "@glaze/button",
+        "@glaze/emoji-picker",
         "@glaze/hue-tag",
         "@glaze/leaderboard-card",
+        "@glaze/popover",
         "@glaze/segmented-control",
         "@glaze/social",
         "@glaze/social-community-invite-card",
@@ -38630,7 +39384,7 @@
         "@glaze/button",
         "@glaze/copy-button",
         "@glaze/hue-tag",
-        "@glaze/slider",
+        "@glaze/scrub-slider",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/textarea",
@@ -38745,6 +39499,7 @@
         "@glaze/checkbox",
         "@glaze/drawer",
         "@glaze/form",
+        "@glaze/gantt-block",
         "@glaze/input",
         "@glaze/schedule-assign-block",
         "@glaze/segmented-control",
@@ -38752,8 +39507,7 @@
         "@glaze/style",
         "@glaze/tile",
         "@glaze/toast",
-        "@glaze/tokens",
-        "@glaze/workspace-roadmap-block"
+        "@glaze/tokens"
       ],
       "categories": [
         "pages",
@@ -39274,6 +40028,7 @@
         "@glaze/composed-chart-card",
         "@glaze/distribution-bar-card",
         "@glaze/funnel-card",
+        "@glaze/globe-visitors-card",
         "@glaze/grid",
         "@glaze/grouped-bar-chart-card",
         "@glaze/interactive-analytics-card",
@@ -39284,10 +40039,10 @@
         "@glaze/multi-metric-card",
         "@glaze/nps-score-card",
         "@glaze/pricing-plans-card",
+        "@glaze/quarter-picker",
         "@glaze/quote-card",
         "@glaze/rating-card",
         "@glaze/segmented-control",
-        "@glaze/select",
         "@glaze/spark-metric-card",
         "@glaze/style",
         "@glaze/toast",
@@ -39318,12 +40073,14 @@
         "@glaze/checklist-card",
         "@glaze/clock-card",
         "@glaze/countdown-card",
+        "@glaze/event-ticket-card",
         "@glaze/flight-route-card",
         "@glaze/gallery-showcase-card",
         "@glaze/grid",
         "@glaze/habit-tracker-card",
         "@glaze/health-pulse-card",
         "@glaze/media-player-card",
+        "@glaze/member-code-card",
         "@glaze/mini-calendar-day-card",
         "@glaze/poll-card",
         "@glaze/pomodoro-card",

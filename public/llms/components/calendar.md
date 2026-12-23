@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/calendar
 
 - **Registry JSON**: `/r/calendar.json`
 - **Import Path**: `@/components/ui/calendar`
-- **Exports**: `CalendarDayButton`, `Calendar`
+- **Exports**: `getCalendarVars`, `CALENDAR_SURFACE_CLASS`, `CALENDAR_NAV_BUTTON`, `CalendarDayButton`, `Calendar`
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `date-fns`, `react-day-picker`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
@@ -31,6 +31,18 @@ npx shadcn@latest add @glaze/calendar
 | `PageUp / PageDown` | Go to the previous or next month |
 
 ## API Reference
+
+### getCalendarVars
+
+Inherits standard Base UI / HTML element props.
+
+### CALENDAR_SURFACE_CLASS
+
+Inherits standard Base UI / HTML element props.
+
+### CALENDAR_NAV_BUTTON
+
+Inherits standard Base UI / HTML element props.
 
 ### CalendarDayButton
 
@@ -143,6 +155,36 @@ function resolveCalendarPalette(accent: CalendarAccent) {
   }
 }
 
+/** CSS variables with the cell size and colors, shared by the calendars. */
+export function getCalendarVars(accent: CalendarAccent, size: CalendarSize) {
+  const colors = resolveCalendarPalette(accent)
+  return {
+    '--cal-cell': CELL_SIZE_MAP[size],
+    '--cal-accent': colors.accent,
+    '--cal-accent-ink': colors.accentInk,
+    '--cal-range-bg': colors.rangeBg,
+    '--cal-range-ink': colors.rangeInk,
+    '--cal-today-bg': colors.todayBg,
+    '--cal-today-ink': colors.todayInk,
+    '--cal-today-dot': colors.todayDot,
+  } as React.CSSProperties
+}
+
+/** Background and padding around the grid, shared by the calendars. */
+export const CALENDAR_SURFACE_CLASS: Record<CalendarSurface, string> = {
+  card: 'rounded-tile bg-glaze-n0 p-5',
+  soft: 'rounded-inner bg-glaze-n25 p-4',
+  embedded: 'bg-transparent p-1',
+}
+
+/** Round previous / next buttons, shared by the calendars. */
+export const CALENDAR_NAV_BUTTON = cn(
+  'pointer-events-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-glaze-n25 text-glaze-n900',
+  'hover:bg-glaze-n150 glaze-focus',
+  'disabled:pointer-events-none disabled:opacity-35 aria-disabled:pointer-events-none aria-disabled:opacity-35',
+  PRESS_CLASS,
+)
+
 export interface CalendarDayButtonProps extends DayButtonProps {
   /** Whether to show a dot under today when it isn't selected */
   showTodayDot?: boolean
@@ -242,7 +284,6 @@ export function Calendar({
   navLayout,
   ...props
 }: CalendarProps) {
-  const colors = resolveCalendarPalette(accent)
   const isChinese = !locale?.code || locale.code.toLowerCase().startsWith('zh')
   const isDropdownCaption = captionLayout !== 'label'
   const dateFnsLocale = (locale && 'localize' in locale && locale.localize ? locale : zhCN) as Locale
@@ -284,24 +325,7 @@ export function Calendar({
     [isChinese, labels],
   )
 
-  const cssVars = {
-    '--cal-cell': CELL_SIZE_MAP[size],
-    '--cal-accent': colors.accent,
-    '--cal-accent-ink': colors.accentInk,
-    '--cal-range-bg': colors.rangeBg,
-    '--cal-range-ink': colors.rangeInk,
-    '--cal-today-bg': colors.todayBg,
-    '--cal-today-ink': colors.todayInk,
-    '--cal-today-dot': colors.todayDot,
-    ...style,
-  } as React.CSSProperties
-
-  const navBtnClass = cn(
-    'pointer-events-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-glaze-n25 text-glaze-n900',
-    'hover:bg-glaze-n150 glaze-focus',
-    'disabled:pointer-events-none disabled:opacity-35 aria-disabled:pointer-events-none aria-disabled:opacity-35',
-    PRESS_CLASS,
-  )
+  const cssVars = { ...getCalendarVars(accent, size), ...style }
 
   const defaultClassNames: Partial<ClassNames> = {
     root: 'relative',
@@ -309,11 +333,11 @@ export function Calendar({
     month: cn('flex flex-col gap-3', navLayout && 'relative'),
     nav: 'pointer-events-none absolute inset-x-0 top-0 z-10 flex h-9 items-center justify-between',
     button_previous: cn(
-      navBtnClass,
+      CALENDAR_NAV_BUTTON,
       navLayout === 'around' && 'absolute top-0.5 left-0 z-10',
     ),
     button_next: cn(
-      navBtnClass,
+      CALENDAR_NAV_BUTTON,
       navLayout === 'around' && 'absolute top-0.5 right-0 z-10',
     ),
     month_caption: 'flex h-9 items-center justify-center px-10',
@@ -375,9 +399,7 @@ export function Calendar({
       style={cssVars}
       className={cn(
         'w-fit text-glaze-n900 select-none',
-        surface === 'card' && 'rounded-tile bg-glaze-n0 p-5',
-        surface === 'soft' && 'rounded-inner bg-glaze-n25 p-4',
-        surface === 'embedded' && 'bg-transparent p-1',
+        CALENDAR_SURFACE_CLASS[surface],
         className,
       )}
       classNames={mergedClassNames}

@@ -1797,7 +1797,7 @@ function FileUploadInteractiveDemo() {
 }
 
 function DatePickerSingleDemo() {
-  const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 10, 18))
+  const [date, setDate] = React.useState<Date | null>(new Date(2026, 10, 18))
   return (
     <DatePicker value={date} onValueChange={setDate}>
       <DatePickerTrigger className="w-56">
@@ -1816,7 +1816,7 @@ function DatePickerSingleDemo() {
 }
 
 function DateRangePickerDemo() {
-  const [range, setRange] = React.useState<DateRange | undefined>({
+  const [range, setRange] = React.useState<DateRange | null>({
     from: new Date(2026, 10, 10),
     to: new Date(2026, 10, 24),
   })
@@ -1835,6 +1835,21 @@ function DateRangePickerDemo() {
         </DatePickerPresets>
       </DatePickerContent>
     </DateRangePicker>
+  )
+}
+
+function DatePickerInlineDemo() {
+  const [date, setDate] = React.useState<Date | null>(new Date(2026, 10, 18))
+  return (
+    <DatePicker value={date} onValueChange={setDate}>
+      <div className="flex flex-col items-center gap-3">
+        <DatePickerCalendar surface="card" size="md" />
+        <div className="flex h-7 items-center gap-1 text-sm">
+          <DatePickerValue />
+          <DatePickerClear />
+        </div>
+      </div>
+    </DatePicker>
   )
 }
 
@@ -2056,12 +2071,12 @@ function FileUploadStatesDemo() {
 }
 
 function DatePickerConstraintsDemo() {
-  const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 10, 20))
+  const [date, setDate] = React.useState<Date | null>(new Date(2026, 10, 20))
   return (
     <DatePicker
       value={date}
       onValueChange={setDate}
-      formatStr="yyyy年MM月dd日"
+      format="yyyy年MM月dd日"
       closeOnSelect={false}
     >
       <DatePickerTrigger className="w-60">
@@ -5833,7 +5848,7 @@ import {
 } from '@/components/ui/date-picker'
 
 export function Example() {
-  const [date, setDate] = React.useState<Date | undefined>(new Date())
+  const [date, setDate] = React.useState<Date | null>(new Date())
   return (
     <DatePicker value={date} onValueChange={setDate}>
       <DatePickerTrigger className="w-56">
@@ -5870,7 +5885,7 @@ import {
 } from '@/components/ui/date-picker'
 
 export function Example() {
-  const [range, setRange] = React.useState<DateRange | undefined>()
+  const [range, setRange] = React.useState<DateRange | null>(null)
   const today = new Date()
   return (
     <DateRangePicker value={range} onValueChange={setRange}>
@@ -5890,9 +5905,39 @@ export function Example() {
 }`,
       },
       {
+        id: 'inline',
+        title: '放在页面上',
+        description: '不写 DatePickerContent，日历就一直显示；其余部件可以放在任意位置。',
+        surface: 'canvas',
+        minHeight: 460,
+        render: () => <DatePickerInlineDemo />,
+        code: `import * as React from 'react'
+import {
+  DatePicker,
+  DatePickerCalendar,
+  DatePickerClear,
+  DatePickerValue,
+} from '@/components/ui/date-picker'
+
+export function Example() {
+  const [date, setDate] = React.useState<Date | null>(new Date(2026, 10, 18))
+  return (
+    <DatePicker value={date} onValueChange={setDate}>
+      <div className="flex flex-col items-center gap-3">
+        <DatePickerCalendar surface="card" size="md" />
+        <div className="flex h-7 items-center gap-1 text-sm">
+          <DatePickerValue />
+          <DatePickerClear />
+        </div>
+      </div>
+    </DatePicker>
+  )
+}`,
+      },
+      {
         id: 'format-and-constraints',
         title: '双月面板、自定义格式与禁用日期',
-        description: 'formatStr 定制展示格式，closeOnSelect={false} 选后保持展开；DatePickerCalendar 支持 numberOfMonths 和 disabled 规则。',
+        description: 'format 设定显示格式，closeOnSelect={false} 选后不关闭；Calendar 的 props 都能写在 DatePickerCalendar 上。',
         render: () => <DatePickerConstraintsDemo />,
         code: `import * as React from 'react'
 import { addDays } from 'date-fns'
@@ -5908,12 +5953,12 @@ import {
 } from '@/components/ui/date-picker'
 
 export function Example() {
-  const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 10, 20))
+  const [date, setDate] = React.useState<Date | null>(new Date(2026, 10, 20))
   return (
     <DatePicker
       value={date}
       onValueChange={setDate}
-      formatStr="yyyy年MM月dd日"
+      format="yyyy年MM月dd日"
       closeOnSelect={false}
     >
       <DatePickerTrigger className="w-60">
