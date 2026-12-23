@@ -185,11 +185,16 @@ export const SITE_CONFIG = {
 }
 
 export const COMPONENT_CATEGORIES = [
-  { id: 'primitives', title: '布局与基础', en: 'Primitives & Layout' },
-  { id: 'inputs', title: '表单与输入', en: 'Forms & Inputs' },
-  { id: 'selection', title: '选择与菜单', en: 'Selection & Menus' },
-  { id: 'overlays', title: '浮层与反馈', en: 'Overlays & Feedback' },
-  { id: 'navigation', title: '导航与结构', en: 'Navigation & Structure' },
+  { id: 'layout', title: '布局', en: 'Layout' },
+  { id: 'actions', title: '按钮与操作', en: 'Buttons & Actions' },
+  { id: 'labels', title: '标签与图标', en: 'Labels & Icons' },
+  { id: 'inputs', title: '输入与表单', en: 'Inputs & Forms' },
+  { id: 'selection', title: '选择', en: 'Selection' },
+  { id: 'datetime', title: '日期与时间', en: 'Date & Time' },
+  { id: 'navigation', title: '导航与菜单', en: 'Navigation & Menus' },
+  { id: 'overlays', title: '浮层', en: 'Overlays' },
+  { id: 'feedback', title: '反馈', en: 'Feedback' },
+  { id: 'data', title: '数据展示', en: 'Data Display' },
   { id: 'charts', title: '图表', en: 'Charts & DataViz' },
   { id: 'ai', title: 'AI 对话', en: 'AI Elements' },
   { id: 'topology', title: '拓扑图', en: 'Topology & Architecture' },

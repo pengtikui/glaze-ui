@@ -658,7 +658,7 @@
         "@glaze/style"
       ],
       "categories": [
-        "primitives"
+        "layout"
       ],
       "files": [
         {
@@ -680,7 +680,7 @@
         "@glaze/tokens"
       ],
       "categories": [
-        "primitives"
+        "layout"
       ],
       "files": [
         {
@@ -698,11 +698,330 @@
         "cn"
       ],
       "categories": [
-        "primitives"
+        "layout"
       ],
       "files": [
         {
           "path": "registry/glaze/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "overflow-list",
+      "type": "registry:ui",
+      "title": "OverflowList",
+      "description": "Single row that folds the items that do not fit into a +N button.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/popover",
+        "@glaze/style"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/overflow-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "ScrollArea",
+      "description": "Scrollable container with custom-styled scrollbars.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Horizontal or vertical dividing line.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "direction-provider",
+      "type": "registry:ui",
+      "title": "DirectionProvider",
+      "description": "Sets left-to-right (LTR) or right-to-left (RTL) reading direction.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/direction-provider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Split-pane layout with draggable resize handles.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "react-resizable-panels"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Pill-shaped button in 7 variants with ButtonGroup composition.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "ThemeToggle",
+      "description": "Control for switching between light, dark, and system themes.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/theme"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/theme-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Two-state pressable button for actions like bold, favorite, or pin.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "ToggleGroup",
+      "description": "Group of toggle buttons supporting single or multiple selection.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/toggle"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "CopyButton",
+      "description": "Button that copies text and shows whether the copy worked.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "HoldButton",
+      "description": "Press-and-hold confirmation button to guard destructive actions.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/hold-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "swipe-to-confirm",
+      "type": "registry:ui",
+      "title": "SwipeToConfirm",
+      "description": "Track whose thumb must be dragged to the end to run an action.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/swipe-to-confirm.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-bar",
+      "type": "registry:ui",
+      "title": "ActionBar",
+      "description": "Floating or inline bulk-action bar shown on multi-selection.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/action-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Horizontal bar of buttons, groups, and separators.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/toolbar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -720,7 +1039,7 @@
         "@glaze/tokens"
       ],
       "categories": [
-        "primitives"
+        "labels"
       ],
       "files": [
         {
@@ -742,33 +1061,11 @@
         "@glaze/tokens"
       ],
       "categories": [
-        "primitives"
+        "labels"
       ],
       "files": [
         {
           "path": "registry/glaze/ui/hue-tag.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "overflow-list",
-      "type": "registry:ui",
-      "title": "OverflowList",
-      "description": "Single row that folds the items that do not fit into a +N button.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/popover",
-        "@glaze/style"
-      ],
-      "categories": [
-        "primitives"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/overflow-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -786,7 +1083,7 @@
         "@glaze/tokens"
       ],
       "categories": [
-        "primitives"
+        "labels"
       ],
       "files": [
         {
@@ -808,7 +1105,7 @@
         "@glaze/tokens"
       ],
       "categories": [
-        "primitives"
+        "labels"
       ],
       "files": [
         {
@@ -831,7 +1128,7 @@
         "@glaze/tokens"
       ],
       "categories": [
-        "primitives"
+        "labels"
       ],
       "files": [
         {
@@ -855,103 +1152,11 @@
         "@glaze/tokens"
       ],
       "categories": [
-        "primitives"
+        "labels"
       ],
       "files": [
         {
           "path": "registry/glaze/ui/feature-icon.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "textarea",
-      "type": "registry:ui",
-      "title": "Textarea",
-      "description": "Multi-line text input field.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "primitives"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/textarea.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "segmented-control",
-      "type": "registry:ui",
-      "title": "SegmentedControl",
-      "description": "Pill-shaped switcher for selecting one option from a small set.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "primitives"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/segmented-control.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "skeleton",
-      "type": "registry:ui",
-      "title": "Skeleton",
-      "description": "Loading placeholder block that adapts to the surrounding card tone.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "primitives"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/skeleton.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "empty-state",
-      "type": "registry:ui",
-      "title": "EmptyState",
-      "description": "Placeholder view with prompt and actions for empty lists, tables, or chats.",
-      "dependencies": [
-        "cn",
-        "kubai-icons-react"
-      ],
-      "registryDependencies": [
-        "@glaze/feature-icon",
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "primitives"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/empty-state.tsx",
           "type": "registry:ui"
         }
       ]
@@ -970,7 +1175,7 @@
         "@glaze/tokens"
       ],
       "categories": [
-        "primitives"
+        "labels"
       ],
       "files": [
         {
@@ -980,165 +1185,46 @@
       ]
     },
     {
-      "name": "rolling-number",
+      "name": "avatar",
       "type": "registry:ui",
-      "title": "RollingNumber",
-      "description": "Tabular numeric display that smoothly animates value transitions.",
-      "dependencies": [
-        "cn",
-        "motion"
-      ],
-      "registryDependencies": [
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "primitives"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/rolling-number.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "key-value-list",
-      "type": "registry:ui",
-      "title": "KeyValueList",
-      "description": "Key-value property list with copy and masked secrets that can load on demand.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/copy-button",
-        "@glaze/motion",
-        "@glaze/style",
-        "@glaze/tile"
-      ],
-      "categories": [
-        "primitives"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/key-value-list.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "json-viewer",
-      "type": "registry:ui",
-      "title": "JsonViewer",
-      "description": "Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/copy-button",
-        "@glaze/style"
-      ],
-      "categories": [
-        "primitives"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/json-viewer.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "qr-code",
-      "type": "registry:ui",
-      "title": "QrCode",
-      "description": "Vector QR code with a choice of shape, color, and logo.",
-      "dependencies": [
-        "cn",
-        "etiket"
-      ],
-      "registryDependencies": [
-        "@glaze/code-image",
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "primitives"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/qr-code.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "barcode",
-      "type": "registry:ui",
-      "title": "Barcode",
-      "description": "One-dimensional barcode in Code 128, EAN-13, and other formats.",
-      "dependencies": [
-        "cn",
-        "etiket"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "primitives"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/barcode.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "matrix-code",
-      "type": "registry:ui",
-      "title": "MatrixCode",
-      "description": "Data Matrix, Aztec, and PDF417 codes.",
-      "dependencies": [
-        "cn",
-        "etiket"
-      ],
-      "registryDependencies": [
-        "@glaze/code-image",
-        "@glaze/style"
-      ],
-      "categories": [
-        "primitives"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/matrix-code.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "button",
-      "type": "registry:ui",
-      "title": "Button",
-      "description": "Pill-shaped button in 7 variants with ButtonGroup composition.",
+      "title": "Avatar",
+      "description": "User avatar and avatar group with text fallback on image load failure.",
       "dependencies": [
         "@base-ui/react",
-        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "labels"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line text input field.",
+      "dependencies": [
         "cn"
       ],
       "registryDependencies": [
         "@glaze/motion",
-        "@glaze/style",
-        "@glaze/tokens"
+        "@glaze/style"
       ],
       "categories": [
         "inputs"
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/button.tsx",
+          "path": "registry/glaze/ui/textarea.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1213,30 +1299,6 @@
       ]
     },
     {
-      "name": "time-field",
-      "type": "registry:ui",
-      "title": "TimeField",
-      "description": "Time of day typed one part at a time: hour, minute, and optional seconds.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/input",
-        "@glaze/style"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/time-field.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "password-field",
       "type": "registry:ui",
       "title": "PasswordField",
@@ -1261,137 +1323,6 @@
       ]
     },
     {
-      "name": "checkbox",
-      "type": "registry:ui",
-      "title": "Checkbox",
-      "description": "Checkbox control with indeterminate state support.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/checkbox.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "checkbox-group",
-      "type": "registry:ui",
-      "title": "CheckboxGroup",
-      "description": "Group of checkboxes with select-all support.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/checkbox-group.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "radio",
-      "type": "registry:ui",
-      "title": "Radio",
-      "description": "Radio option used inside a RadioGroup.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/radio.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "radio-group",
-      "type": "registry:ui",
-      "title": "RadioGroup",
-      "description": "Group of mutually exclusive radio options.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/radio-group.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "theme-toggle",
-      "type": "registry:ui",
-      "title": "ThemeToggle",
-      "description": "Control for switching between light, dark, and system themes.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style",
-        "@glaze/theme"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/theme-toggle.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "switch",
-      "type": "registry:ui",
-      "title": "Switch",
-      "description": "Toggle switch with customizable accent hues.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/switch.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
@@ -1410,52 +1341,6 @@
       "files": [
         {
           "path": "registry/glaze/ui/slider.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "toggle",
-      "type": "registry:ui",
-      "title": "Toggle",
-      "description": "Two-state pressable button for actions like bold, favorite, or pin.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/toggle.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "toggle-group",
-      "type": "registry:ui",
-      "title": "ToggleGroup",
-      "description": "Group of toggle buttons supporting single or multiple selection.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/toggle"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/toggle-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1555,54 +1440,6 @@
       ]
     },
     {
-      "name": "calendar",
-      "type": "registry:ui",
-      "title": "Calendar",
-      "description": "Date calendar supporting single, multiple, and range selection.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn",
-        "date-fns",
-        "react-day-picker"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/calendar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "copy-button",
-      "type": "registry:ui",
-      "title": "CopyButton",
-      "description": "Button that copies text and shows whether the copy worked.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/button"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/copy-button.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "file-upload",
       "type": "registry:ui",
       "title": "FileUpload",
@@ -1631,57 +1468,6 @@
       ]
     },
     {
-      "name": "date-picker",
-      "type": "registry:ui",
-      "title": "DatePicker",
-      "description": "Picks a day or a range of days, in a popup or on the page.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn",
-        "date-fns",
-        "react-day-picker"
-      ],
-      "registryDependencies": [
-        "@glaze/calendar",
-        "@glaze/date-picker-root",
-        "@glaze/motion",
-        "@glaze/popover",
-        "@glaze/style"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/date-picker.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "hold-button",
-      "type": "registry:ui",
-      "title": "HoldButton",
-      "description": "Press-and-hold confirmation button to guard destructive actions.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/hold-button.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "inline-edit",
       "type": "registry:ui",
       "title": "InlineEdit",
@@ -1705,55 +1491,6 @@
       ]
     },
     {
-      "name": "rating",
-      "type": "registry:ui",
-      "title": "Rating",
-      "description": "Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/rating.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "color-swatch",
-      "type": "registry:ui",
-      "title": "ColorSwatch",
-      "description": "Compact circular color picker preconfigured with 9 pastel hues.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/color-swatch.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "scrub-slider",
       "type": "registry:ui",
       "title": "ScrubSlider",
@@ -1772,157 +1509,6 @@
       "files": [
         {
           "path": "registry/glaze/ui/scrub-slider.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "swipe-to-confirm",
-      "type": "registry:ui",
-      "title": "SwipeToConfirm",
-      "description": "Track whose thumb must be dragged to the end to run an action.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/swipe-to-confirm.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "color-picker",
-      "type": "registry:ui",
-      "title": "ColorPicker",
-      "description": "Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/button",
-        "@glaze/color",
-        "@glaze/color-swatch",
-        "@glaze/input",
-        "@glaze/motion",
-        "@glaze/popover",
-        "@glaze/select",
-        "@glaze/slider",
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/color-picker.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "week-picker",
-      "type": "registry:ui",
-      "title": "WeekPicker",
-      "description": "Picks a whole week or several in a row.",
-      "dependencies": [
-        "date-fns",
-        "react-day-picker"
-      ],
-      "registryDependencies": [
-        "@glaze/calendar",
-        "@glaze/date-picker",
-        "@glaze/date-picker-root",
-        "@glaze/style"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/week-picker.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "month-picker",
-      "type": "registry:ui",
-      "title": "MonthPicker",
-      "description": "Picks a month or a range of months.",
-      "dependencies": [
-        "date-fns"
-      ],
-      "registryDependencies": [
-        "@glaze/calendar",
-        "@glaze/date-picker",
-        "@glaze/date-picker-grid",
-        "@glaze/date-picker-root"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/month-picker.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "quarter-picker",
-      "type": "registry:ui",
-      "title": "QuarterPicker",
-      "description": "Picks a quarter or a range of quarters.",
-      "dependencies": [
-        "date-fns"
-      ],
-      "registryDependencies": [
-        "@glaze/calendar",
-        "@glaze/date-picker",
-        "@glaze/date-picker-grid",
-        "@glaze/date-picker-root"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/quarter-picker.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "year-picker",
-      "type": "registry:ui",
-      "title": "YearPicker",
-      "description": "Picks a year or a range of years.",
-      "dependencies": [
-        "date-fns"
-      ],
-      "registryDependencies": [
-        "@glaze/calendar",
-        "@glaze/date-picker",
-        "@glaze/date-picker-grid",
-        "@glaze/date-picker-root"
-      ],
-      "categories": [
-        "inputs"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/year-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2005,6 +1591,214 @@
       ]
     },
     {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "SegmentedControl",
+      "description": "Pill-shaped switcher for selecting one option from a small set.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Checkbox control with indeterminate state support.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "CheckboxGroup",
+      "description": "Group of checkboxes with select-all support.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/checkbox-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "Radio option used inside a RadioGroup.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/radio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "RadioGroup",
+      "description": "Group of mutually exclusive radio options.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Toggle switch with customizable accent hues.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-swatch",
+      "type": "registry:ui",
+      "title": "ColorSwatch",
+      "description": "Compact circular color picker preconfigured with 9 pastel hues.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/color-swatch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "ColorPicker",
+      "description": "Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/color",
+        "@glaze/color-swatch",
+        "@glaze/input",
+        "@glaze/motion",
+        "@glaze/popover",
+        "@glaze/select",
+        "@glaze/slider",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
@@ -2078,30 +1872,6 @@
       ]
     },
     {
-      "name": "trigger-menu",
-      "type": "registry:ui",
-      "title": "TriggerMenu",
-      "description": "Suggestions at the caret, opened by typing a character such as @ or /.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/autocomplete",
-        "@glaze/style",
-        "@glaze/textarea"
-      ],
-      "categories": [
-        "selection"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/trigger-menu.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "Autocomplete",
@@ -2127,6 +1897,229 @@
       ]
     },
     {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "EmojiPicker",
+      "description": "Emoji panel with search, categories, and skin tones.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "emoji-picker-react"
+      ],
+      "registryDependencies": [
+        "@glaze/input",
+        "@glaze/style"
+      ],
+      "categories": [
+        "selection"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/emoji-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-field",
+      "type": "registry:ui",
+      "title": "TimeField",
+      "description": "Time of day typed one part at a time: hour, minute, and optional seconds.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/input",
+        "@glaze/style"
+      ],
+      "categories": [
+        "datetime"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/time-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Date calendar supporting single, multiple, and range selection.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "date-fns",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "datetime"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "DatePicker",
+      "description": "Picks a day or a range of days, in a popup or on the page.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "date-fns",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "@glaze/calendar",
+        "@glaze/date-picker-root",
+        "@glaze/motion",
+        "@glaze/popover",
+        "@glaze/style"
+      ],
+      "categories": [
+        "datetime"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "week-picker",
+      "type": "registry:ui",
+      "title": "WeekPicker",
+      "description": "Picks a whole week or several in a row.",
+      "dependencies": [
+        "date-fns",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "@glaze/calendar",
+        "@glaze/date-picker",
+        "@glaze/date-picker-root",
+        "@glaze/style"
+      ],
+      "categories": [
+        "datetime"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/week-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "month-picker",
+      "type": "registry:ui",
+      "title": "MonthPicker",
+      "description": "Picks a month or a range of months.",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@glaze/calendar",
+        "@glaze/date-picker",
+        "@glaze/date-picker-grid",
+        "@glaze/date-picker-root"
+      ],
+      "categories": [
+        "datetime"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/month-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quarter-picker",
+      "type": "registry:ui",
+      "title": "QuarterPicker",
+      "description": "Picks a quarter or a range of quarters.",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@glaze/calendar",
+        "@glaze/date-picker",
+        "@glaze/date-picker-grid",
+        "@glaze/date-picker-root"
+      ],
+      "categories": [
+        "datetime"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/quarter-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "year-picker",
+      "type": "registry:ui",
+      "title": "YearPicker",
+      "description": "Picks a year or a range of years.",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@glaze/calendar",
+        "@glaze/date-picker",
+        "@glaze/date-picker-grid",
+        "@glaze/date-picker-root"
+      ],
+      "categories": [
+        "datetime"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/year-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trigger-menu",
+      "type": "registry:ui",
+      "title": "TriggerMenu",
+      "description": "Suggestions at the caret, opened by typing a character such as @ or /.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/autocomplete",
+        "@glaze/style",
+        "@glaze/textarea"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/trigger-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
@@ -2143,7 +2136,7 @@
         "@glaze/style"
       ],
       "categories": [
-        "selection"
+        "navigation"
       ],
       "files": [
         {
@@ -2169,7 +2162,7 @@
         "@glaze/style"
       ],
       "categories": [
-        "selection"
+        "navigation"
       ],
       "files": [
         {
@@ -2192,7 +2185,7 @@
         "@glaze/motion"
       ],
       "categories": [
-        "selection"
+        "navigation"
       ],
       "files": [
         {
@@ -2215,7 +2208,7 @@
         "@glaze/style"
       ],
       "categories": [
-        "selection"
+        "navigation"
       ],
       "files": [
         {
@@ -2239,7 +2232,7 @@
         "@glaze/style"
       ],
       "categories": [
-        "selection"
+        "navigation"
       ],
       "files": [
         {
@@ -2249,25 +2242,122 @@
       ]
     },
     {
-      "name": "emoji-picker",
+      "name": "tabs",
       "type": "registry:ui",
-      "title": "EmojiPicker",
-      "description": "Emoji panel with search, categories, and skin tones.",
+      "title": "Tabs",
+      "description": "Tabbed interface for switching between content views.",
       "dependencies": [
-        "@phosphor-icons/react",
-        "cn",
-        "emoji-picker-react"
+        "@base-ui/react",
+        "cn"
       ],
       "registryDependencies": [
-        "@glaze/input",
         "@glaze/style"
       ],
       "categories": [
-        "selection"
+        "navigation"
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/emoji-picker.tsx",
+          "path": "registry/glaze/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/motion",
+        "@glaze/popover",
+        "@glaze/skeleton",
+        "@glaze/style",
+        "@glaze/tooltip"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Navigation trail showing the current page hierarchy.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Standalone pill pagination with first, last, and ellipsis truncation.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Horizontal or vertical step flow with summaries for completed steps.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/stepper.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2435,148 +2525,6 @@
       ]
     },
     {
-      "name": "toast",
-      "type": "registry:ui",
-      "title": "Toast",
-      "description": "Corner notification overlay with automatic stacking.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "overlays"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/toast.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "progress",
-      "type": "registry:ui",
-      "title": "Progress",
-      "description": "Linear, circular, and segmented progress indicators.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "overlays"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/progress.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "meter",
-      "type": "registry:ui",
-      "title": "Meter",
-      "description": "Usage and quota gauge that shifts color automatically at thresholds.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "overlays"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/meter.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "avatar",
-      "type": "registry:ui",
-      "title": "Avatar",
-      "description": "User avatar and avatar group with text fallback on image load failure.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "overlays"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/avatar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "alert",
-      "type": "registry:ui",
-      "title": "Alert",
-      "description": "Inline status banner supporting 5 semantic states and action buttons.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "overlays"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/alert.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "action-bar",
-      "type": "registry:ui",
-      "title": "ActionBar",
-      "description": "Floating or inline bulk-action bar shown on multi-selection.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn",
-        "motion"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "overlays"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/action-bar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "floating-panel",
       "type": "registry:ui",
       "title": "FloatingPanel",
@@ -2601,6 +2549,149 @@
       ]
     },
     {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Loading placeholder block that adapts to the surrounding card tone.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "EmptyState",
+      "description": "Placeholder view with prompt and actions for empty lists, tables, or chats.",
+      "dependencies": [
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/feature-icon",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Corner notification overlay with automatic stacking.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Linear, circular, and segmented progress indicators.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Usage and quota gauge that shifts color automatically at thresholds.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Inline status banner supporting 5 semantic states and action buttons.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "confetti",
       "type": "registry:ui",
       "title": "Confetti",
@@ -2617,7 +2708,7 @@
         "@glaze/tokens"
       ],
       "categories": [
-        "overlays"
+        "feedback"
       ],
       "files": [
         {
@@ -2627,23 +2718,140 @@
       ]
     },
     {
-      "name": "tabs",
+      "name": "rolling-number",
       "type": "registry:ui",
-      "title": "Tabs",
-      "description": "Tabbed interface for switching between content views.",
+      "title": "RollingNumber",
+      "description": "Tabular numeric display that smoothly animates value transitions.",
       "dependencies": [
-        "@base-ui/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/rolling-number.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "key-value-list",
+      "type": "registry:ui",
+      "title": "KeyValueList",
+      "description": "Key-value property list with copy and masked secrets that can load on demand.",
+      "dependencies": [
+        "@phosphor-icons/react",
         "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/copy-button",
+        "@glaze/motion",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/key-value-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:ui",
+      "title": "JsonViewer",
+      "description": "Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/copy-button",
+        "@glaze/style"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/json-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QrCode",
+      "description": "Vector QR code with a choice of shape, color, and logo.",
+      "dependencies": [
+        "cn",
+        "etiket"
+      ],
+      "registryDependencies": [
+        "@glaze/code-image",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "barcode",
+      "type": "registry:ui",
+      "title": "Barcode",
+      "description": "One-dimensional barcode in Code 128, EAN-13, and other formats.",
+      "dependencies": [
+        "cn",
+        "etiket"
       ],
       "registryDependencies": [
         "@glaze/style"
       ],
       "categories": [
-        "navigation"
+        "data"
       ],
       "files": [
         {
-          "path": "registry/glaze/ui/tabs.tsx",
+          "path": "registry/glaze/ui/barcode.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "matrix-code",
+      "type": "registry:ui",
+      "title": "MatrixCode",
+      "description": "Data Matrix, Aztec, and PDF417 codes.",
+      "dependencies": [
+        "cn",
+        "etiket"
+      ],
+      "registryDependencies": [
+        "@glaze/code-image",
+        "@glaze/style"
+      ],
+      "categories": [
+        "data"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/matrix-code.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2662,7 +2870,7 @@
         "@glaze/style"
       ],
       "categories": [
-        "navigation"
+        "data"
       ],
       "files": [
         {
@@ -2685,96 +2893,11 @@
         "@glaze/style"
       ],
       "categories": [
-        "navigation"
+        "data"
       ],
       "files": [
         {
           "path": "registry/glaze/ui/collapsible.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "toolbar",
-      "type": "registry:ui",
-      "title": "Toolbar",
-      "description": "Horizontal bar of buttons, groups, and separators.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "navigation"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/toolbar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "scroll-area",
-      "type": "registry:ui",
-      "title": "ScrollArea",
-      "description": "Scrollable container with custom-styled scrollbars.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "navigation"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/scroll-area.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "separator",
-      "type": "registry:ui",
-      "title": "Separator",
-      "description": "Horizontal or vertical dividing line.",
-      "dependencies": [
-        "@base-ui/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "navigation"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/separator.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "direction-provider",
-      "type": "registry:ui",
-      "title": "DirectionProvider",
-      "description": "Sets left-to-right (LTR) or right-to-left (RTL) reading direction.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "categories": [
-        "navigation"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/direction-provider.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2791,7 +2914,7 @@
         "@glaze/style"
       ],
       "categories": [
-        "navigation"
+        "data"
       ],
       "files": [
         {
@@ -2824,63 +2947,11 @@
         "@glaze/table"
       ],
       "categories": [
-        "navigation"
+        "data"
       ],
       "files": [
         {
           "path": "registry/glaze/ui/data-table.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "sidebar",
-      "type": "registry:ui",
-      "title": "Sidebar",
-      "description": "Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/button",
-        "@glaze/motion",
-        "@glaze/popover",
-        "@glaze/skeleton",
-        "@glaze/style",
-        "@glaze/tooltip"
-      ],
-      "categories": [
-        "navigation"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/sidebar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "resizable",
-      "type": "registry:ui",
-      "title": "Resizable",
-      "description": "Split-pane layout with draggable resize handles.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn",
-        "react-resizable-panels"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "navigation"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/resizable.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2902,58 +2973,11 @@
         "@glaze/style"
       ],
       "categories": [
-        "navigation"
+        "data"
       ],
       "files": [
         {
           "path": "registry/glaze/ui/carousel.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "breadcrumb",
-      "type": "registry:ui",
-      "title": "Breadcrumb",
-      "description": "Navigation trail showing the current page hierarchy.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style"
-      ],
-      "categories": [
-        "navigation"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/breadcrumb.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "pagination",
-      "type": "registry:ui",
-      "title": "Pagination",
-      "description": "Standalone pill pagination with first, last, and ellipsis truncation.",
-      "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/motion",
-        "@glaze/style"
-      ],
-      "categories": [
-        "navigation"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/pagination.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2973,35 +2997,11 @@
         "@glaze/tokens"
       ],
       "categories": [
-        "navigation"
+        "data"
       ],
       "files": [
         {
           "path": "registry/glaze/ui/timeline.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "stepper",
-      "type": "registry:ui",
-      "title": "Stepper",
-      "description": "Horizontal or vertical step flow with summaries for completed steps.",
-      "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
-      ],
-      "registryDependencies": [
-        "@glaze/style",
-        "@glaze/tile",
-        "@glaze/tokens"
-      ],
-      "categories": [
-        "navigation"
-      ],
-      "files": [
-        {
-          "path": "registry/glaze/ui/stepper.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3020,7 +3020,7 @@
         "@glaze/style"
       ],
       "categories": [
-        "navigation"
+        "data"
       ],
       "files": [
         {
@@ -3045,7 +3045,7 @@
         "@glaze/style"
       ],
       "categories": [
-        "navigation"
+        "data"
       ],
       "files": [
         {

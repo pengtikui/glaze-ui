@@ -11,7 +11,7 @@
     "@glaze/style"
   ],
   "categories": [
-    "primitives"
+    "layout"
   ],
   "files": [
     {

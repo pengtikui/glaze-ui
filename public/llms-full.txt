@@ -814,6 +814,259 @@ Container with a fixed width-to-height ratio for images, video, or maps.
 **AspectRatio Props:**
 - `ratio: number` (required) — Width divided by height, such as 16 / 9
 
+## OverflowList — `@glaze/overflow-list`
+
+Single row that folds the items that do not fit into a +N button.
+- Install: `npx shadcn@latest add @glaze/overflow-list`
+- Import: `import { OverflowList, OverflowListCount } from '@/components/ui/overflow-list'`
+- Registry Deps: @glaze/popover, @glaze/style
+- When to use: Tags, filters, or collaborators of varying number that have to stay on one row; Paths or action buttons in a narrowing container, with the rest available under +N
+- Alternatives: ScrollArea (Nothing folds and users scroll to see everything); Carousel (Swiping through cards or images one by one); Tooltip (A single piece of text is cut off and shows in full on hover)
+- Keys: `Tab / Shift + Tab` Move focus between visible items and the +N button, skipping folded items · `Enter / Space` Open the folded items from the +N button · `Esc` Close the popup and return focus to the +N button
+
+**OverflowList Props:**
+- `items: readonly Item[]` (required) — Items in display order
+- `children: (item: Item, index: number) => React.ReactNode` (required) — Renders one item, both in the row and in the default popup
+- `collapseFrom: 'start' | 'middle' | 'end'` = `'end'` — Which side folds first; `middle` keeps the first item and folds the ones after it
+- `minVisible: number` = `1` — Items that always stay in the row; the last one shrinks when there is no room
+- `itemToKey: (item: Item, index: number) => React.Key` — Unique key of an item; the index by default
+- `renderOverflow: (hiddenItems: Item[]) => React.ReactNode` — Replaces the +N button and its popup, such as with a Menu that lists the folded items
+
+**OverflowListCount Props:**
+- `count: number` (required) — Number of folded items
+
+**Data Attributes:** `data-hidden` (Present on folded items), `data-shrink` (Present on the item that shrinks when there is no room)
+
+## ScrollArea — `@glaze/scroll-area`
+
+Scrollable container with custom-styled scrollbars.
+- Install: `npx shadcn@latest add @glaze/scroll-area`
+- Import: `import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'`
+- Base UI: `@base-ui/react/scroll-area` (https://base-ui.com/react/components/scroll-area)
+- Registry Deps: @glaze/style
+
+**Data Attributes:** `data-hovering` (Present while the pointer hovers over the scroll area), `data-scrolling` (Present while actively scrolling)
+
+## Separator — `@glaze/separator`
+
+Horizontal or vertical dividing line.
+- Install: `npx shadcn@latest add @glaze/separator`
+- Import: `import { Separator } from '@/components/ui/separator'`
+- Base UI: `@base-ui/react/separator` (https://base-ui.com/react/components/separator)
+- Registry Deps: @glaze/style
+
+**Data Attributes:** `data-orientation` (horizontal | vertical)
+
+## DirectionProvider — `@glaze/direction-provider`
+
+Sets left-to-right (LTR) or right-to-left (RTL) reading direction.
+- Install: `npx shadcn@latest add @glaze/direction-provider`
+- Import: `import { DirectionProvider } from '@/components/ui/direction-provider'`
+- Base UI: `@base-ui/react/direction-provider` (https://base-ui.com/react/components/direction-provider)
+
+## Resizable — `@glaze/resizable`
+
+Split-pane layout with draggable resize handles.
+- Install: `npx shadcn@latest add @glaze/resizable`
+- Import: `import { ResizablePanelGroup, ResizablePanel, ResizableHandle, ResizableSeparatorOverlay, useDefaultLayout, useGroupRef, usePanelRef, useParentGroup, useParentPanel } from '@/components/ui/resizable'`
+- Registry Deps: @glaze/style, @glaze/tokens
+- When to use: Workbenches, IDEs, split mail views, or log viewers where users drag handles to resize panes
+- Alternatives: Grid (Responsive Bento card layouts without manual drag resizing)
+- Keys: `← / →` Resize side-by-side panels with the handle focused · `↑ / ↓` Resize stacked panels with the handle focused · `Home / End` Move the handle to its minimum or maximum position · `Enter` Collapse or restore the panel before the handle if it is collapsible
+
+**ResizablePanelGroup Props:**
+- `orientation: ResizableOrientation` = `'horizontal'` — Panel direction: horizontal (side by side) or vertical (stacked)
+- `className: string` — Custom class name for the outer container
+
+**ResizablePanel Props:**
+- `className: string` — Class name for the panel content (react-resizable-panels v4 applies it to the inner flex child)
+
+**ResizableHandle Props:**
+- `withHandle: boolean` = `false` — Whether to show a pill handle with a grip icon in the middle of the separator
+- `variant: ResizableHandleVariant` = `'line'` — Separator style: line (thin line), pill (soft pill track), gap (transparent gap, for separating cards)
+- `hue: Hue` = `'accent'` — Accent color on hover, focus and drag
+- `className: string` — Custom class name for the separator container
+
+**ResizableSeparatorOverlay Props:**
+- `hue: Hue` = `'accent'` — Accent color of the preview line
+- `className: string` — Custom class name for the preview line
+
+**Data Attributes:** `data-orientation` (Panel group orientation (horizontal | vertical)), `data-variant` (Resize handle visual variant (line | pill | gap)), `data-separator` (Handle interaction state (inactive | hover | focus | active | disabled)), `data-separator-overlay` (Deferred preview line state (active | inactive))
+
+## Button — `@glaze/button`
+
+Pill-shaped button in 7 variants with ButtonGroup composition.
+- Install: `npx shadcn@latest add @glaze/button`
+- Import: `import { Button, ButtonGroup } from '@/components/ui/button'`
+- Base UI: `@base-ui/react/button` (https://base-ui.com/react/components/button)
+- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: Trigger page actions, submit forms, or open overlays; Join adjacent related actions with ButtonGroup
+- Alternatives: HoldButton (High-risk irreversible actions (drop prod DB, reset keys) requiring hold-to-confirm); CopyButton (One-click text copy with built-in copied feedback); Toggle (Buttons that persist pressed/unpressed state)
+- Keys: `Enter / Space` Activate the button
+
+**Button Props:**
+- `variant: ButtonVariant` = `'primary'`
+- `size: ButtonSize` = `'md'`
+- `hue: Hue` = `'accent'` — Color of the `soft` variant
+- `pressScale: boolean` = `true` — Scales to 0.97 when pressed; turned off automatically when used as a popup trigger
+- `loading: boolean` = `false` — Shows a spinner in place of the content; keeps the width and focus, and ignores presses
+- `className: string`
+
+**ButtonGroup Props:**
+- `orientation: ButtonGroupOrientation` = `'horizontal'` — Orientation: horizontal joins buttons side by side (e.g. split dropdown buttons), vertical stacks them
+
+**Data Attributes:** `data-variant` (Current button variant), `data-size` (Current button size (sm | md | lg | icon)), `data-disabled` (Present when the button is disabled), `data-loading` (Present while the button is loading), `data-popup-open` (Present when the button triggers an open popup)
+
+## ThemeToggle — `@glaze/theme-toggle`
+
+Control for switching between light, dark, and system themes.
+- Install: `npx shadcn@latest add @glaze/theme-toggle`
+- Import: `import { ThemeToggle } from '@/components/ui/theme-toggle'`
+- Registry Deps: @glaze/motion, @glaze/style, @glaze/theme
+
+**ThemeToggle Props:**
+- `variant: 'icon' | 'segmented'` = `'icon'` — icon is a single button switching between light and dark; segmented picks light, dark or system
+- `size: 'sm' | 'md'` = `'md'`
+- `showLabels: boolean` = `false` — Shows text next to the icons in the segmented style
+- `onThemeChange: (theme: ThemePreference) => void` — Called after switching
+
+## Toggle — `@glaze/toggle`
+
+Two-state pressable button for actions like bold, favorite, or pin.
+- Install: `npx shadcn@latest add @glaze/toggle`
+- Import: `import { Toggle } from '@/components/ui/toggle'`
+- Base UI: `@base-ui/react/toggle` (https://base-ui.com/react/components/toggle)
+- Registry Deps: @glaze/motion, @glaze/style
+- When to use: Standalone two-state button inside toolbars or cards (favorite, mute, filter active)
+- Alternatives: Switch (On/off sliders in settings pages); ToggleGroup (Multiple related toggle buttons grouped together (alignment, text formatting)); Button (One-shot actions without a persistent pressed state)
+- Keys: `Space / Enter` Toggle pressed / unpressed state
+
+**Toggle Props:**
+- `size: 'sm' | 'md'` = `'md'`
+- `pressScale: boolean` = `true` — Scales down slightly when pressed
+
+**Data Attributes:** `data-pressed` (Present when the toggle is pressed), `data-disabled` (Present when disabled)
+
+## ToggleGroup — `@glaze/toggle-group`
+
+Group of toggle buttons supporting single or multiple selection.
+- Install: `npx shadcn@latest add @glaze/toggle-group`
+- Import: `import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'`
+- Base UI: `@base-ui/react/toggle-group` (https://base-ui.com/react/components/toggle-group)
+- Registry Deps: @glaze/style, @glaze/toggle
+- When to use: Closely grouped toolbar icon or short-label toggles (left/center/right align, bold/italic/underline)
+- Alternatives: SegmentedControl (Single-select view switcher with a sliding pill indicator); CheckboxGroup (Multi-select text list inside a form)
+- Keys: `← / →` Move focus between buttons in a horizontal group · `↑ / ↓` Move focus between buttons in a vertical group · `Space / Enter` Toggle the focused item
+
+**ToggleGroup Props:**
+- `size: 'sm' | 'md'` — Default size of buttons in the group
+
+**Data Attributes:** `data-multiple` (Present when multiple items can be pressed simultaneously)
+
+## CopyButton — `@glaze/copy-button`
+
+Button that copies text and shows whether the copy worked.
+- Install: `npx shadcn@latest add @glaze/copy-button`
+- Import: `import { writeToClipboard, useCopyToClipboard, CopyButton } from '@/components/ui/copy-button'`
+- Registry Deps: @glaze/button
+- When to use: Copy code, tokens, invite links, or IDs with automatic copied or failed feedback; Text that has to be fetched from the server on click (pass an async function as value)
+- Alternatives: Button (General non-copy actions); KeyValueList (Displaying and copying multiple key-value fields together)
+
+**useCopyToClipboard Props:**
+- `timeout: number` = `1600` — How long `copied` / `failed` lasts before going back to `idle` (ms)
+
+**CopyButton Props:**
+- `value: CopySource` (required) — Text to copy, or a function that returns it (sync or async) when clicked
+- `label: React.ReactNode` = `'复制'` — Default button label (text is hidden when size="icon")
+- `copiedLabel: React.ReactNode` = `'已复制'` — Label after a successful copy
+- `failedLabel: React.ReactNode` = `'复制失败'` — Label after a failed copy
+- `timeout: number` = `1600` — How long the copied or failed state lasts (ms)
+- `icon: React.ReactNode` — Custom icon in the idle state
+- `onCopied: (text: string) => void` — Called after the text has been written to the clipboard
+- `onCopyError: (error: unknown) => void` — Called when resolving `value` or writing to the clipboard fails
+
+**Data Attributes:** `data-status` (Copy state (idle | copying | copied | failed))
+
+## HoldButton — `@glaze/hold-button`
+
+Press-and-hold confirmation button to guard destructive actions.
+- Install: `npx shadcn@latest add @glaze/hold-button`
+- Import: `import { HoldButton } from '@/components/ui/hold-button'`
+- Registry Deps: @glaze/motion, @glaze/style
+- When to use: High-risk or irreversible actions (purge environment, rollback production, revoke keys) with press-and-hold confirmation; Replaces a confirmation modal when you want to avoid interrupting flow
+- Alternatives: AlertDialog (When consequences require explanation or typing a confirmation phrase); SwipeToConfirm (Payments, transfers, and similar actions on phones); Button (Standard reversible actions)
+- Keys: `Space / Enter` Hold to confirm. Release early to cancel
+
+**HoldButton Props:**
+- `duration: number` = `1000` — Hold duration (ms)
+- `onConfirm: () => void` — Fired when the hold completes
+- `holdingLabel: React.ReactNode` — Label shown while holding
+- `confirmedLabel: React.ReactNode` = `'已确认'` — Brief label shown after completion
+- `variant: HoldButtonVariant` = `'danger'`
+- `size: HoldButtonSize` = `'md'`
+
+**Data Attributes:** `data-holding` (Present while holding to charge confirmation), `data-confirmed` (Present once confirmation triggers)
+
+## SwipeToConfirm — `@glaze/swipe-to-confirm`
+
+Track whose thumb must be dragged to the end to run an action.
+- Install: `npx shadcn@latest add @glaze/swipe-to-confirm`
+- Import: `import { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'`
+- Base UI: `@base-ui/react/button` (https://base-ui.com/react/components/button)
+- Registry Deps: @glaze/style
+- When to use: Payments, transfers, and orders on phones that must not happen by accident; Actions that wait for a server and show pending, done, or failed in place
+- Alternatives: HoldButton (On desktop, or where only a button fits); AlertDialog (The consequences need explaining first); Button (The action can be undone)
+- Keys: `Enter / Space` Confirm
+
+**SwipeToConfirm Props:**
+- `onConfirm: () => void | Promise<unknown>` — Runs when the thumb reaches the end. Return a promise to stay pending until it settles; a rejection shows the error state
+- `status: SwipeToConfirmStatus` — Status (controlled)
+- `defaultStatus: SwipeToConfirmStatus` = `'idle'` — Initial status (uncontrolled)
+- `onStatusChange: (status: SwipeToConfirmStatus) => void` — Called when the status changes
+- `threshold: number` = `0.9` — Share of the track (0.5 to 1) the thumb must pass before letting go confirms
+- `resetAfter: number` — Milliseconds from confirmed back to idle, for actions that can repeat
+- `variant: SwipeToConfirmVariant` = `'primary'`
+- `size: SwipeToConfirmSize` = `'md'` — Height: md 48px, lg 56px
+- `disabled: boolean` = `false`
+
+**SwipeToConfirmLabel Props:**
+- `children: StatusContent` — Text at rest, or a function that gets the status and returns the text; `undefined` keeps the default
+
+**SwipeToConfirmThumb Props:**
+- `children: StatusContent` — Icon at rest, or a function that gets the status and returns the icon; `undefined` keeps the default
+
+**Data Attributes:** `data-status` (idle, pending, confirmed, or error), `data-dragging` (Present while dragging), `data-variant` (primary, danger, or secondary), `data-disabled` (Present when disabled)
+
+## ActionBar — `@glaze/action-bar`
+
+Floating or inline bulk-action bar shown on multi-selection.
+- Install: `npx shadcn@latest add @glaze/action-bar`
+- Import: `import { ActionBar, ActionBarCount, ActionBarActions, ActionBarDismiss } from '@/components/ui/action-bar'`
+- Registry Deps: @glaze/motion, @glaze/style
+- When to use: Floating bottom bulk-action bar after multi-selecting table rows, files, or cards (page- or container-scoped)
+- Alternatives: Toolbar (Fixed persistent toolbar at the top of a region); ContextMenu (Right-click shortcuts for a single record)
+- Keys: `Esc` Bind to clear selection and dismiss the action bar
+
+**ActionBar Props:**
+- `open: boolean` = `true` — Whether the action bar is shown
+- `position: ActionBarPosition` = `'floating'` — Position: floating is a pill floating at the bottom, inline sits in the document flow
+- `scope: ActionBarScope` = `'page'` — Float scope (only with position="floating"): page fixes it to the bottom of the page, container floats it at the bottom of the nearest relative container
+
+**ActionBarCount Props:**
+- `count: number` (required) — Number of selected items
+
+**Data Attributes:** `data-position` (Position mode (floating | inline)), `data-scope` (Floating boundary scope (page | container, applies only when floating))
+
+## Toolbar — `@glaze/toolbar`
+
+Horizontal bar of buttons, groups, and separators.
+- Install: `npx shadcn@latest add @glaze/toolbar`
+- Import: `import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarLink, ToolbarInput } from '@/components/ui/toolbar'`
+- Base UI: `@base-ui/react/toolbar` (https://base-ui.com/react/components/toolbar)
+- Registry Deps: @glaze/motion, @glaze/style
+
+**Data Attributes:** `data-orientation` (Layout orientation)
+
 ## StatusPill — `@glaze/status-pill`
 
 Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
@@ -845,29 +1098,6 @@ Compact tag in 9 pastel hues.
 - `size: 'xs' | 'sm' | 'md'` = `'md'`
 
 **Data Attributes:** `data-hue` (Current hue), `data-tone` (Current surface style (soft | solid | neutral))
-
-## OverflowList — `@glaze/overflow-list`
-
-Single row that folds the items that do not fit into a +N button.
-- Install: `npx shadcn@latest add @glaze/overflow-list`
-- Import: `import { OverflowList, OverflowListCount } from '@/components/ui/overflow-list'`
-- Registry Deps: @glaze/popover, @glaze/style
-- When to use: Tags, filters, or collaborators of varying number that have to stay on one row; Paths or action buttons in a narrowing container, with the rest available under +N
-- Alternatives: ScrollArea (Nothing folds and users scroll to see everything); Carousel (Swiping through cards or images one by one); Tooltip (A single piece of text is cut off and shows in full on hover)
-- Keys: `Tab / Shift + Tab` Move focus between visible items and the +N button, skipping folded items · `Enter / Space` Open the folded items from the +N button · `Esc` Close the popup and return focus to the +N button
-
-**OverflowList Props:**
-- `items: readonly Item[]` (required) — Items in display order
-- `children: (item: Item, index: number) => React.ReactNode` (required) — Renders one item, both in the row and in the default popup
-- `collapseFrom: 'start' | 'middle' | 'end'` = `'end'` — Which side folds first; `middle` keeps the first item and folds the ones after it
-- `minVisible: number` = `1` — Items that always stay in the row; the last one shrinks when there is no room
-- `itemToKey: (item: Item, index: number) => React.Key` — Unique key of an item; the index by default
-- `renderOverflow: (hiddenItems: Item[]) => React.ReactNode` — Replaces the +N button and its popup, such as with a Menu that lists the folded items
-
-**OverflowListCount Props:**
-- `count: number` (required) — Number of folded items
-
-**Data Attributes:** `data-hidden` (Present on folded items), `data-shrink` (Present on the item that shrinks when there is no room)
 
 ## StatusDot — `@glaze/status-dot`
 
@@ -936,79 +1166,6 @@ Glaze icon container for primary card visuals and feature entries.
 
 **Data Attributes:** `data-feature-icon` (Marks the FeatureIcon root container), `data-hue` (Current hue (sky | mint | peach | ... | coral)), `data-surface` (Current surface backdrop (none | soft | tinted | solid | circle))
 
-## Textarea — `@glaze/textarea`
-
-Multi-line text input field.
-- Install: `npx shadcn@latest add @glaze/textarea`
-- Import: `import { Textarea } from '@/components/ui/textarea'`
-- Registry Deps: @glaze/motion, @glaze/style
-- When to use: Multi-line descriptions, comments, reasons, or long-form text fields
-- Alternatives: Input (Single-line text entry); AiPromptInput (Composite AI chat composer with attachments, mode switches, and send button); TriggerMenu (Suggestions should open when @, #, or / is typed)
-
-**Textarea Props:**
-- `surface: 'soft' | 'white'` = `'soft'` — Background: soft on white cards, white on the page background
-
-## SegmentedControl — `@glaze/segmented-control`
-
-Pill-shaped switcher for selecting one option from a small set.
-- Install: `npx shadcn@latest add @glaze/segmented-control`
-- Import: `import { SegmentedControl, SegmentedControlItem, SegmentedControlBadge } from '@/components/ui/segmented-control'`
-- Base UI: `@base-ui/react/tabs` (https://base-ui.com/react/components/tabs)
-- Registry Deps: @glaze/style
-- When to use: Instant switching between 2–5 mutually exclusive views, ranges, or filters (e.g. Day / Week / Month); Compact mode switcher for toolbars or card headers
-- Alternatives: Tabs (When each option owns a dedicated content panel (TabPanel)); RadioGroup (Form submission choices with multi-line descriptions); Select (More than 5 options or long labels that do not fit in a horizontal pill bar)
-- Keys: `← / →` Move focus to the adjacent segment without changing the selection · `Home / End` Focus the first or last segment · `Enter / Space` Select the focused segment
-
-**SegmentedControl Props:**
-- `options: SegmentedOption<T>[]` — Option data; or write SegmentedControlItem directly as children
-- `value: T`
-- `defaultValue: T`
-- `onValueChange: (value: T) => void`
-- `size: 'sm' | 'md'` = `'md'`
-- `dark: boolean` = `false` — On a dark background
-- `className: string` — Goes on the pill track; change width, background and corner radius here
-
-**Data Attributes:** `data-active` (Present on the active segment item), `data-disabled` (Present when the segment item is disabled)
-
-## Skeleton — `@glaze/skeleton`
-
-Loading placeholder block that adapts to the surrounding card tone.
-- Install: `npx shadcn@latest add @glaze/skeleton`
-- Import: `import { Skeleton, SkeletonText } from '@/components/ui/skeleton'`
-- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
-- When to use: Async loading placeholder matching a known layout to prevent layout shift; Automatically adapts placeholder tone inside any pastel or dark Tile
-- Alternatives: Progress (Tasks with measurable completion percentage (upload, import, export)); EmptyState (Loading has finished and returned no results); AspectRatio (Images or video only need space reserved at a fixed ratio)
-
-**Skeleton Props:**
-- `variant: SkeletonVariant` = `'pulse'` — Animation: pulse fades in and out, shimmer sweeps a highlight
-- `shape: SkeletonShape` = `'pill'` — Corner shape: pill, box inner radius, circle, tile card radius
-
-**SkeletonText Props:**
-- `lines: number` = `3` — Number of placeholder lines
-- `variant: SkeletonVariant` = `'pulse'` — Animation
-
-**Data Attributes:** `data-variant` (Animation style (pulse | shimmer)), `data-shape` (Border radius shape (pill | box | circle | tile))
-
-## EmptyState — `@glaze/empty-state`
-
-Placeholder view with prompt and actions for empty lists, tables, or chats.
-- Install: `npx shadcn@latest add @glaze/empty-state`
-- Import: `import { EmptyState, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from '@/components/ui/empty-state'`
-- Registry Deps: @glaze/feature-icon, @glaze/style, @glaze/tile, @glaze/tokens
-- When to use: Placeholder message and next-step actions when lists, tables, searches, or chats are empty; Consistent replacement for ad-hoc centered empty blocks
-- Alternatives: Alert (Top-level warning or error notice when primary page content is still present); Skeleton (Data is still loading and not yet confirmed empty)
-
-**EmptyState Props:**
-- `size: EmptyStateSize` = `'md'` — Size: sm for tables or compact cards, md default, lg for full pages
-- `surface: EmptyStateSurface` = `'transparent'` — Surface: transparent blends into the container, soft has a light gray background
-
-**EmptyStateIcon Props:**
-- `icon: FeatureIconProps['icon']` — Kubai icon component or a single-color icon element; uses the default icon when omitted and there are no children
-- `hue: Hue` = `'accent'` — Icon color
-- `surface: FeatureIconProps['surface']` = `'tinted'` — Backplate style
-
-**Data Attributes:** `data-size` (Size preset (sm | md | lg)), `data-surface` (Surface background (transparent | soft))
-
 ## Kbd — `@glaze/kbd`
 
 A label for keys and key combinations. Bind shortcuts in your app.
@@ -1022,143 +1179,35 @@ A label for keys and key combinations. Bind shortcuts in your app.
 
 **Data Attributes:** `data-variant` (Visual style (soft | raised | ghost)), `data-size` (Size preset (sm | md))
 
-## RollingNumber — `@glaze/rolling-number`
+## Avatar — `@glaze/avatar`
 
-Tabular numeric display that smoothly animates value transitions.
-- Install: `npx shadcn@latest add @glaze/rolling-number`
-- Import: `import { RollingNumber } from '@/components/ui/rolling-number'`
-- Registry Deps: @glaze/tokens
-- When to use: Smooth rolling digit transitions for live dashboards, prices, counters, and KPI values; Infers decimal precision automatically with tabular numerals to avoid jitter
-- Alternatives: CountBadge (Small static numeric badges next to nav items or tabs)
+User avatar and avatar group with text fallback on image load failure.
+- Install: `npx shadcn@latest add @glaze/avatar`
+- Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar'`
+- Base UI: `@base-ui/react/avatar` (https://base-ui.com/react/components/avatar)
+- Registry Deps: @glaze/style, @glaze/tokens
 
-**RollingNumber Props:**
-- `value: number` (required) — Value to display; rolls smoothly when it changes
-- `format: Intl.NumberFormatOptions` — Intl.NumberFormat options
-- `locale: string` = `'zh-CN'` — Locale, defaults to zh-CN
-- `prefix: React.ReactNode` — Value prefix, e.g. ¥, +
-- `suffix: React.ReactNode` — Value suffix, e.g. %, ms
-- `colorByTrend: boolean` = `false` — Colors by trend direction (red-up/green-down via TREND_HUES)
-- `animateOnMount: boolean` = `false` — Rolls from 0 to the target value on first mount
-
-**Data Attributes:** `data-trend` (Direction of change (up | down | flat))
-
-## KeyValueList — `@glaze/key-value-list`
-
-Key-value property list with copy and masked secrets that can load on demand.
-- Install: `npx shadcn@latest add @glaze/key-value-list`
-- Import: `import { KeyValueList, KeyValueItem, KeyValueLabel, KeyValueValue, KeyValueSecret } from '@/components/ui/key-value-list'`
-- Registry Deps: @glaze/copy-button, @glaze/motion, @glaze/style, @glaze/tile
-- When to use: Read-only property lists for object details, ticket metadata, environment configs, or secrets; Built-in copy action and masked secret reveal (KeyValueSecret), with the plaintext fetched only when revealed
-- Alternatives: Table (Comparing multiple homogeneous records across rows and columns); JsonViewer (Inspecting raw JSON payloads with arbitrary nesting depth)
-
-**KeyValueList Props:**
-- `layout: KeyValueLayout` = `'list'` — Layout: list separates rows, grid is a compact two-column layout
-
-**KeyValueValue Props:**
-- `copyValue: string` — When passed, a copy button is shown on the right
-- `mono: boolean` = `false` — Uses a monospace font
-
-**KeyValueSecret Props:**
-- `value: string` — Plaintext secret, when it is already on the client
-- `loadValue: () => Promise<string>` — Loads the plaintext on the first reveal or copy; the result is kept until unmount
-- `maskedValue: string` — Text shown while hidden; derived from `value` and `visiblePrefix` when omitted
-- `visiblePrefix: number` = `8` — Length of the plaintext prefix kept visible when the mask is derived from `value`
-- `copyable: boolean` = `true` — Allows copying
-- `revealed: boolean` — Controlled shown state
-- `defaultRevealed: boolean` = `false` — Initial shown state (uncontrolled)
-- `onRevealedChange: (revealed: boolean) => void` — Called when the shown state changes
-- `onLoadError: (error: unknown) => void` — Called when `loadValue` rejects
-- `errorLabel: React.ReactNode` = `'加载失败'` — Text shown when loading fails
-
-**Data Attributes:** `data-layout` (Layout mode (list | grid)), `data-revealed` (Present when a masked secret is revealed), `data-loading` (Present while a masked secret loads its plaintext), `data-error` (Present when loading a masked secret failed)
-
-## JsonViewer — `@glaze/json-viewer`
-
-Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
-- Install: `npx shadcn@latest add @glaze/json-viewer`
-- Import: `import { JsonViewer } from '@/components/ui/json-viewer'`
-- Registry Deps: @glaze/copy-button, @glaze/style
-- When to use: Inspecting webhook payloads, API responses, debug panels, or raw tool-call arguments; Collapsible tree nodes with one-click JSONPath copy
-- Alternatives: KeyValueList (Flat, user-facing property lists); AiCodeBlock (Full source code snippets or CLI output)
-
-**JsonViewer Props:**
-- `data: unknown` (required) — Any JSON data to display
-- `defaultExpandDepth: number` = `2` — Default expanded depth
-- `rootName: string` — Root node name (no key shown when omitted)
-- `surface: 'soft' | 'white'` = `'soft'` — Surface: soft light gray block, white plain white block
-
-**Data Attributes:** `data-surface` (Surface background (soft | white))
-
-## QrCode — `@glaze/qr-code`
-
-Vector QR code with a choice of shape, color, and logo.
-- Install: `npx shadcn@latest add @glaze/qr-code`
-- Import: `import { QrCode, QrCodeLogo, QrCodeOverlay } from '@/components/ui/qr-code'`
-- Registry Deps: @glaze/code-image, @glaze/style, @glaze/tokens
-- When to use: Scan to sign in, join, pay, or connect to Wi-Fi; Codes to print or download; save them with downloadCodeImage
-- Alternatives: Barcode (Shipping labels and product numbers read by a scanner); MatrixCode (Parts, medicine, or tickets that require another format); CopyButton (People open the link on this device)
-
-**QrCode Props:**
-- `value: string` (required) — Text or link in the code
-- `level: QrCodeLevel` — Error correction, from L (7% can be covered) to H (30%). H when there is something on top of the code, otherwise M
-- `shape: QrCodeShape` = `'rounded'` — Shape of the modules
-- `hue: Hue | 'ink'` = `'ink'` — Color of the modules; always the dark shade, so it still scans
-
-**Data Attributes:** `data-invalid` (Present when the content is too long to encode)
-
-## Barcode — `@glaze/barcode`
-
-One-dimensional barcode in Code 128, EAN-13, and other formats.
-- Install: `npx shadcn@latest add @glaze/barcode`
-- Import: `import { Barcode, BarcodeBars, BarcodeValue } from '@/components/ui/barcode'`
-- Registry Deps: @glaze/style
-- When to use: Shipping labels, stock tags, and member cards read by a scanner; EAN and UPC codes on product packaging
-- Alternatives: QrCode (People scan it with a phone, or it holds a link); MatrixCode (There is little room for a lot of content)
-
-**Barcode Props:**
-- `value: string` (required) — Content of the barcode; each format accepts its own characters and length
-- `format: BarcodeFormat` = `'code128'` — Barcode standard: code128 for any text, ean13 / upca for retail goods, itf14 for cartons, gs1-128 for logistics
-
-**Data Attributes:** `data-format` (Barcode format), `data-invalid` (Present when the content does not fit the format)
-
-## MatrixCode — `@glaze/matrix-code`
-
-Data Matrix, Aztec, and PDF417 codes.
-- Install: `npx shadcn@latest add @glaze/matrix-code`
-- Import: `import { MatrixCode } from '@/components/ui/matrix-code'`
-- Registry Deps: @glaze/code-image, @glaze/style
-- When to use: Marks on parts and medicine (Data Matrix); Transit tickets (Aztec), boarding passes and IDs (PDF417)
-- Alternatives: QrCode (No format is required and people scan it with a phone); Barcode (Short numbers read by a scanner)
-
-**MatrixCode Props:**
-- `value: string` (required) — Content of the code
-- `format: MatrixCodeFormat` = `'data-matrix'` — Code standard: data-matrix for small parts and medicine, aztec for tickets, pdf417 for IDs and boarding passes
-
-**Data Attributes:** `data-format` (data-matrix, aztec, or pdf417), `data-invalid` (Present when the content is too long or has unsupported characters)
-
-## Button — `@glaze/button`
-
-Pill-shaped button in 7 variants with ButtonGroup composition.
-- Install: `npx shadcn@latest add @glaze/button`
-- Import: `import { Button, ButtonGroup } from '@/components/ui/button'`
-- Base UI: `@base-ui/react/button` (https://base-ui.com/react/components/button)
-- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
-- When to use: Trigger page actions, submit forms, or open overlays; Join adjacent related actions with ButtonGroup
-- Alternatives: HoldButton (High-risk irreversible actions (drop prod DB, reset keys) requiring hold-to-confirm); CopyButton (One-click text copy with built-in copied feedback); Toggle (Buttons that persist pressed/unpressed state)
-- Keys: `Enter / Space` Activate the button
-
-**Button Props:**
-- `variant: ButtonVariant` = `'primary'`
-- `size: ButtonSize` = `'md'`
-- `hue: Hue` = `'accent'` — Color of the `soft` variant
-- `pressScale: boolean` = `true` — Scales to 0.97 when pressed; turned off automatically when used as a popup trigger
-- `loading: boolean` = `false` — Shows a spinner in place of the content; keeps the width and focus, and ignores presses
+**Avatar Props:**
+- `hue: Hue` = `'accent'` — Background color when there is no image
+- `size: AvatarSize` = `'md'` — Size: xs 24px, sm 32px, md 40px, lg 48px
 - `className: string`
 
-**ButtonGroup Props:**
-- `orientation: ButtonGroupOrientation` = `'horizontal'` — Orientation: horizontal joins buttons side by side (e.g. split dropdown buttons), vertical stacks them
+**AvatarGroupCount Props:**
+- `size: AvatarSize` = `'md'` — Same size as the avatars in the group
 
-**Data Attributes:** `data-variant` (Current button variant), `data-size` (Current button size (sm | md | lg | icon)), `data-disabled` (Present when the button is disabled), `data-loading` (Present while the button is loading), `data-popup-open` (Present when the button triggers an open popup)
+**Data Attributes:** `data-size` (Current size (xs | sm | md | lg))
+
+## Textarea — `@glaze/textarea`
+
+Multi-line text input field.
+- Install: `npx shadcn@latest add @glaze/textarea`
+- Import: `import { Textarea } from '@/components/ui/textarea'`
+- Registry Deps: @glaze/motion, @glaze/style
+- When to use: Multi-line descriptions, comments, reasons, or long-form text fields
+- Alternatives: Input (Single-line text entry); AiPromptInput (Composite AI chat composer with attachments, mode switches, and send button); TriggerMenu (Suggestions should open when @, #, or / is typed)
+
+**Textarea Props:**
+- `surface: 'soft' | 'white'` = `'soft'` — Background: soft on white cards, white on the page background
 
 ## Input — `@glaze/input`
 
@@ -1225,38 +1274,6 @@ Segmented verification code input with paste support.
 
 **Data Attributes:** `data-filled` (Present when the slot contains a character), `data-focused` (Present when the slot is focused)
 
-## TimeField — `@glaze/time-field`
-
-Time of day typed one part at a time: hour, minute, and optional seconds.
-- Install: `npx shadcn@latest add @glaze/time-field`
-- Import: `import { TimeField, TimeFieldSegments, TimeFieldSeparator, TimeFieldSegment, TimeFieldClear } from '@/components/ui/time-field'`
-- Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
-- Registry Deps: @glaze/input, @glaze/style
-- When to use: Opening hours, reminders, shifts, and other times of day typed on the keyboard; The value is a 24-hour HH:mm string, and null until every part is filled
-- Alternatives: DatePicker (Picking a date or a date range); Select (Choosing from fixed time slots); NumberField (Entering a duration instead of a time of day)
-- Keys: `0–9` Fill the current part, then move to the next one · `← / →` Move to the previous or next part · `↑ / ↓` Raise or lower the current part by one · `PageUp / PageDown` Change the hour by 2, or minutes and seconds by 15 · `Home / End` Set the lowest or highest value of the part · `A / P` Set AM or PM while that part has focus · `Backspace` Clear the current part, or move back when it is already empty
-
-**TimeField Props:**
-- `value: string | null` — Time as `HH:mm`, or `HH:mm:ss` with seconds; `null` while empty or incomplete
-- `defaultValue: string | null` = `null` — Initial time when uncontrolled
-- `onValueChange: (value: string | null, eventDetails: TimeFieldChangeEventDetails) => void` — Called with the new time, or `null` once a part is missing
-- `min: string` — Earliest time. With `min` later than `max`, the range runs past midnight
-- `max: string` — Latest time
-- `granularity: 'minute' | 'second'` = `'minute'` — Smallest part to enter
-- `hourCycle: 12 | 24` = `24` — 12-hour clock with AM / PM, or 24-hour clock; the value is always 24-hour
-- `locale: string` = `'zh-CN'` — Decides the order of the parts and the AM / PM text
-- `name: string` — Identifies the field when a form is submitted
-- `disabled: boolean` = `false`
-- `readOnly: boolean` = `false`
-- `required: boolean` = `false`
-- `surface: InputSurface` — Background: soft on white cards, white on the page background
-- `size: InputSize` — Height: sm 32px, md 40px
-
-**TimeFieldSegment Props:**
-- `part: TimeFieldPart` (required) — Which part of the time to edit
-
-**Data Attributes:** `data-focused` (Present while any part has focus), `data-filled` (Present when the time is complete), `data-invalid` (Present when out of range, incomplete, or invalid in a Field), `data-disabled` (Present when disabled), `data-readonly` (Present when read-only), `data-placeholder` (Present on parts that are still empty)
-
 ## PasswordField — `@glaze/password-field`
 
 Password input with a show / hide button.
@@ -1273,82 +1290,6 @@ Password input with a show / hide button.
 - `size: 'sm' | 'md'` = `'md'` — Height: sm 32px, md 40px
 
 **Data Attributes:** `data-revealed` (Present while the password is shown as plain text), `data-disabled` (Present when the input and button are disabled), `data-invalid` (Present when validation fails inside a Field)
-
-## Checkbox — `@glaze/checkbox`
-
-Checkbox control with indeterminate state support.
-- Install: `npx shadcn@latest add @glaze/checkbox`
-- Import: `import { Checkbox, CheckboxIndicator } from '@/components/ui/checkbox'`
-- Base UI: `@base-ui/react/checkbox` (https://base-ui.com/react/components/checkbox)
-- Registry Deps: @glaze/style
-- When to use: Single form opt-ins (accept terms) or multi-row selection in tables and lists; Parent-child hierarchies requiring an indeterminate state
-- Alternatives: Switch (System settings that take effect immediately); CheckboxGroup (Related multi-select options with shared state and select-all syncing); RadioGroup (Choosing exactly one option from a set)
-- Keys: `Space` Toggle checked / unchecked state
-
-**Data Attributes:** `data-checked` (Present when checked), `data-unchecked` (Present when unchecked), `data-indeterminate` (Present when indeterminate), `data-disabled` (Present when disabled)
-
-## CheckboxGroup — `@glaze/checkbox-group`
-
-Group of checkboxes with select-all support.
-- Install: `npx shadcn@latest add @glaze/checkbox-group`
-- Import: `import { CheckboxGroup } from '@/components/ui/checkbox-group'`
-- Base UI: `@base-ui/react/checkbox-group` (https://base-ui.com/react/components/checkbox-group)
-- When to use: Multiple simultaneously selectable preferences, permissions, or filters with select-all / indeterminate support
-- Alternatives: RadioGroup (Mutually exclusive choices where only one can be selected); Combobox (More than 8 options needing search filtering or tag chips)
-
-**Data Attributes:** `data-disabled` (Present when the entire group is disabled)
-
-## Radio — `@glaze/radio`
-
-Radio option used inside a RadioGroup.
-- Install: `npx shadcn@latest add @glaze/radio`
-- Import: `import { Radio, RadioIndicator } from '@/components/ui/radio'`
-- Base UI: `@base-ui/react/radio` (https://base-ui.com/react/components/radio)
-- Registry Deps: @glaze/style
-
-**Data Attributes:** `data-checked` (Present when selected), `data-unchecked` (Present when unselected), `data-disabled` (Present when disabled)
-
-## RadioGroup — `@glaze/radio-group`
-
-Group of mutually exclusive radio options.
-- Install: `npx shadcn@latest add @glaze/radio-group`
-- Import: `import { RadioGroup } from '@/components/ui/radio-group'`
-- Base UI: `@base-ui/react/radio-group` (https://base-ui.com/react/components/radio-group)
-- When to use: 2–6 mutually exclusive form options that should remain visible with optional descriptions
-- Alternatives: Select (More than 6 options that should collapse into a dropdown); SegmentedControl (Compact instant switching in toolbars or card headers); CheckboxGroup (Allowing multiple options to be checked at once); Questionnaire (Several questions in a row, shown one at a time)
-- Keys: `↑ / ↓ / ← / →` Move between radio options in the group · `Space` Select the focused option
-
-**Data Attributes:** `data-disabled` (Present when the entire group is disabled)
-
-## ThemeToggle — `@glaze/theme-toggle`
-
-Control for switching between light, dark, and system themes.
-- Install: `npx shadcn@latest add @glaze/theme-toggle`
-- Import: `import { ThemeToggle } from '@/components/ui/theme-toggle'`
-- Registry Deps: @glaze/motion, @glaze/style, @glaze/theme
-
-**ThemeToggle Props:**
-- `variant: 'icon' | 'segmented'` = `'icon'` — icon is a single button switching between light and dark; segmented picks light, dark or system
-- `size: 'sm' | 'md'` = `'md'`
-- `showLabels: boolean` = `false` — Shows text next to the icons in the segmented style
-- `onThemeChange: (theme: ThemePreference) => void` — Called after switching
-
-## Switch — `@glaze/switch`
-
-Toggle switch with customizable accent hues.
-- Install: `npx shadcn@latest add @glaze/switch`
-- Import: `import { Switch, SwitchThumb } from '@/components/ui/switch'`
-- Base UI: `@base-ui/react/switch` (https://base-ui.com/react/components/switch)
-- Registry Deps: @glaze/style, @glaze/tokens
-- When to use: Immediate binary settings (notifications, dark mode, feature toggles)
-- Alternatives: Checkbox (Changes that require clicking Save/Submit, or multi-selecting list rows); Toggle (Toolbar icon or label toggle buttons (bold, pin))
-- Keys: `Space / Enter` Toggle switch state
-
-**Switch Props:**
-- `hue: Hue | 'ink'` = `'accent'` — Background when on
-- `size: 'sm' | 'md'` = `'md'`
-
-**Data Attributes:** `data-checked` (Present when turned on), `data-unchecked` (Present when turned off), `data-disabled` (Present when disabled)
 
 ## Slider — `@glaze/slider`
 
@@ -1368,39 +1309,6 @@ Single-value or range slider control.
 - `active: boolean` = `false` — Whether this is the active tick
 
 **Data Attributes:** `data-dragging` (Present while dragging the thumb), `data-disabled` (Present when disabled)
-
-## Toggle — `@glaze/toggle`
-
-Two-state pressable button for actions like bold, favorite, or pin.
-- Install: `npx shadcn@latest add @glaze/toggle`
-- Import: `import { Toggle } from '@/components/ui/toggle'`
-- Base UI: `@base-ui/react/toggle` (https://base-ui.com/react/components/toggle)
-- Registry Deps: @glaze/motion, @glaze/style
-- When to use: Standalone two-state button inside toolbars or cards (favorite, mute, filter active)
-- Alternatives: Switch (On/off sliders in settings pages); ToggleGroup (Multiple related toggle buttons grouped together (alignment, text formatting)); Button (One-shot actions without a persistent pressed state)
-- Keys: `Space / Enter` Toggle pressed / unpressed state
-
-**Toggle Props:**
-- `size: 'sm' | 'md'` = `'md'`
-- `pressScale: boolean` = `true` — Scales down slightly when pressed
-
-**Data Attributes:** `data-pressed` (Present when the toggle is pressed), `data-disabled` (Present when disabled)
-
-## ToggleGroup — `@glaze/toggle-group`
-
-Group of toggle buttons supporting single or multiple selection.
-- Install: `npx shadcn@latest add @glaze/toggle-group`
-- Import: `import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'`
-- Base UI: `@base-ui/react/toggle-group` (https://base-ui.com/react/components/toggle-group)
-- Registry Deps: @glaze/style, @glaze/toggle
-- When to use: Closely grouped toolbar icon or short-label toggles (left/center/right align, bold/italic/underline)
-- Alternatives: SegmentedControl (Single-select view switcher with a sliding pill indicator); CheckboxGroup (Multi-select text list inside a form)
-- Keys: `← / →` Move focus between buttons in a horizontal group · `↑ / ↓` Move focus between buttons in a vertical group · `Space / Enter` Toggle the focused item
-
-**ToggleGroup Props:**
-- `size: 'sm' | 'md'` — Default size of buttons in the group
-
-**Data Attributes:** `data-multiple` (Present when multiple items can be pressed simultaneously)
 
 ## Field — `@glaze/field`
 
@@ -1513,51 +1421,6 @@ Form that asks one question at a time, with single choice, multiple choice, and 
 
 **Data Attributes:** `data-active` (Present on the current question), `data-status` (Question status (unanswered | answered | skipped)), `data-type` (Choice type (radio | checkbox)), `data-checked` (Present on selected choices), `data-shortcut` (Key assigned to a choice or button), `data-filled` (Present when the input has text), `data-invalid` (Present after moving on without an answer, or when validation fails), `data-disabled` (Present when disabled)
 
-## Calendar — `@glaze/calendar`
-
-Date calendar supporting single, multiple, and range selection.
-- Install: `npx shadcn@latest add @glaze/calendar`
-- Import: `import { getCalendarVars, CALENDAR_SURFACE_CLASS, CALENDAR_NAV_BUTTON, CalendarDayButton, Calendar } from '@/components/ui/calendar'`
-- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
-- When to use: Always-visible month grid for booking pages, schedule panels, or sidebars
-- Alternatives: DatePicker (Form input that opens the calendar on demand)
-- Keys: `← / →` Move focus by one day · `↑ / ↓` Move focus by one week · `PageUp / PageDown` Go to the previous or next month
-
-**CalendarDayButton Props:**
-- `showTodayDot: boolean` = `true` — Whether to show a dot under today when it isn't selected
-
-**Calendar Props:**
-- `accent: CalendarAccent` = `'ink'` — Highlight color for selected dates and ranges: ink by default, or one of the 9 hues
-- `surface: CalendarSurface` = `'card'` — Appearance: card (white card), soft (light gray background), embedded (transparent, no padding, for use inside Popover / Tile)
-- `size: CalendarSize` = `'md'` — Day cell density: sm (32px) | md (36px) | lg (42px)
-- `showTodayDot: boolean` = `true` — Whether to show a dot under today's number (only when today isn't selected)
-
-**Data Attributes:** `data-accent` (Accent color theme (accent | ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral)), `data-surface` (Outer surface style (card | soft | embedded)), `data-size` (Day cell size density (sm | md | lg)), `data-selected-single` (Present on selected day buttons in single or multiple mode), `data-range-start` (Present on the start date button of a selected range), `data-range-middle` (Present on intermediate date buttons within a selected range), `data-range-end` (Present on the end date button of a selected range), `data-today` (Present on today’s date button), `data-outside` (Present on leading or trailing days outside the current month), `data-disabled` (Present on unselectable disabled dates)
-
-## CopyButton — `@glaze/copy-button`
-
-Button that copies text and shows whether the copy worked.
-- Install: `npx shadcn@latest add @glaze/copy-button`
-- Import: `import { writeToClipboard, useCopyToClipboard, CopyButton } from '@/components/ui/copy-button'`
-- Registry Deps: @glaze/button
-- When to use: Copy code, tokens, invite links, or IDs with automatic copied or failed feedback; Text that has to be fetched from the server on click (pass an async function as value)
-- Alternatives: Button (General non-copy actions); KeyValueList (Displaying and copying multiple key-value fields together)
-
-**useCopyToClipboard Props:**
-- `timeout: number` = `1600` — How long `copied` / `failed` lasts before going back to `idle` (ms)
-
-**CopyButton Props:**
-- `value: CopySource` (required) — Text to copy, or a function that returns it (sync or async) when clicked
-- `label: React.ReactNode` = `'复制'` — Default button label (text is hidden when size="icon")
-- `copiedLabel: React.ReactNode` = `'已复制'` — Label after a successful copy
-- `failedLabel: React.ReactNode` = `'复制失败'` — Label after a failed copy
-- `timeout: number` = `1600` — How long the copied or failed state lasts (ms)
-- `icon: React.ReactNode` — Custom icon in the idle state
-- `onCopied: (text: string) => void` — Called after the text has been written to the clipboard
-- `onCopyError: (error: unknown) => void` — Called when resolving `value` or writing to the clipboard fails
-
-**Data Attributes:** `data-status` (Copy state (idle | copying | copied | failed))
-
 ## FileUpload — `@glaze/file-upload`
 
 File uploader with drag-and-drop, type/size validation, and progress list.
@@ -1587,6 +1450,502 @@ File uploader with drag-and-drop, type/size validation, and progress list.
 - `error: string` — Error message
 
 **Data Attributes:** `data-dragging` (Present while dragging files over the dropzone), `data-status` (Upload item status (idle | uploading | done | error)), `data-disabled` (Present when uploading is disabled)
+
+## InlineEdit — `@glaze/inline-edit`
+
+Click or press Enter to edit text in place without layout shift.
+- Install: `npx shadcn@latest add @glaze/inline-edit`
+- Import: `import { InlineEdit, InlineEditPreview, InlineEditInput, InlineEditControls } from '@/components/ui/inline-edit'`
+- Registry Deps: @glaze/motion, @glaze/style
+- When to use: Titles, labels, or notes that are primarily read and edited in place occasionally
+- Alternatives: Input (Always-editable form fields where an input box should stay visible)
+- Keys: `Enter` Start editing or commit changes · `Esc` Discard changes and restore the previous value
+
+**InlineEdit Props:**
+- `value: string` — Current text value (controlled)
+- `defaultValue: string` = `''` — Initial text value (uncontrolled)
+- `onValueCommit: (value: string) => void` — Called after saving is confirmed
+- `editing: boolean` — Whether it is in edit mode (controlled)
+- `onEditingChange: (editing: boolean) => void`
+- `placeholder: string` = `'点击编辑…'` — Placeholder text when empty
+- `submitOnBlur: boolean` = `true` — Saves on blur; otherwise reverts
+- `disabled: boolean` = `false`
+
+**InlineEditPreview Props:**
+- `showIcon: boolean` = `true` — Shows an edit icon on hover
+
+**Data Attributes:** `data-editing` (Present while in edit mode), `data-disabled` (Present when disabled)
+
+## ScrubSlider — `@glaze/scrub-slider`
+
+Row that is a slider end to end, with a number you can also type.
+- Install: `npx shadcn@latest add @glaze/scrub-slider`
+- Import: `import { ScrubSlider, ScrubSliderLabel, ScrubSliderValue, ScrubSliderInput, ScrubSliderTicks, ScrubSliderGroup } from '@/components/ui/scrub-slider'`
+- Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
+- Registry Deps: @glaze/style, @glaze/tokens
+- When to use: Rows of numbers in a settings panel, with the name, value, and slider on one line; Values tuned by watching the result, with an exact number typed now and then
+- Alternatives: Slider (You need tick labels, a two-ended range, or a label on its own line); NumberField (Exact numbers are typed most of the time)
+- Keys: `← / →` Lower or raise the value by one step · `Shift + ← / →` Move ten steps at a time · `Home / End` Go to the lowest or highest value · `Enter` Start typing in ScrubSliderInput; Enter again saves and Esc cancels
+
+**ScrubSlider Props:**
+- `hue: Hue` — Color of the fill and the handle
+- `size: ScrubSliderSize` — Height: sm 32px, md 40px
+- `surface: ScrubSliderSurface` — Background: soft on white cards, white on the page background
+- `className: string`
+- `style: React.CSSProperties`
+- `ref: React.Ref<HTMLDivElement>`
+
+**ScrubSliderTicks Props:**
+- `count: number` = `10` — Number of equal parts the row is divided into
+
+**ScrubSliderGroup Props:**
+- `size: ScrubSliderSize` = `'md'` — Height of every row inside: sm 32px, md 40px
+- `surface: ScrubSliderSurface` — Background of every row inside
+- `hue: Hue` — Color of every row inside
+
+**Data Attributes:** `data-dragging` (Present while dragging), `data-editing` (Present on ScrubSliderInput while the number is being typed), `data-disabled` (Present when disabled)
+
+## PhoneField — `@glaze/phone-field`
+
+Phone number with a searchable country picker, grouped as you type.
+- Install: `npx shadcn@latest add @glaze/phone-field`
+- Import: `import { formatPhoneNumber, formatPhoneNumberIntl, isPossiblePhoneNumber, isValidPhoneNumber, parsePhoneNumber, PhoneField, PhoneFieldCountry, PhoneFieldInput } from '@/components/ui/phone-field'`
+- Base UI: `@base-ui/react/combobox` (https://base-ui.com/react/components/combobox)
+- Registry Deps: @glaze/combobox, @glaze/formatted-input, @glaze/input, @glaze/style
+- When to use: Sign-up, delivery, and contact forms that ask for a phone number; People from several countries, with every number stored as +86…
+- Alternatives: OTPField (Entering the code from a text message); Input (Extensions and other numbers without a country format)
+- Keys: `Enter / ↓` Open the list while the country button has focus · `↑ / ↓` Move through the country list · `Enter` Pick a country and return to the input · `Esc` Close the list
+
+**PhoneField Props:**
+- `value: string` — Number in international form without spaces, such as `+8613800138000`; empty string while blank (controlled)
+- `defaultValue: string` — Initial number when uncontrolled
+- `onValueChange: (value: string, eventDetails: PhoneFieldChangeEventDetails) => void` — Called on every change
+- `defaultCountry: PhoneCountry` = `'CN'` — Country or region selected at first
+- `onCountryChange: (country: PhoneCountry | undefined) => void` — Called when another country or region is picked, or detected from the number
+- `countries: PhoneCountry[]` — Limits the list to these countries and regions
+- `preferredCountries: PhoneCountry[]` — Countries and regions listed first
+- `international: boolean` — Always writes the number with its country code, starting with `+`
+- `locale: string` = `'zh-CN'` — Language of the country names
+- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
+- `id: string` — The id of the input
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean`
+- `readOnly: boolean`
+- `required: boolean`
+
+**Data Attributes:** `data-invalid` (Present on the input when the length is wrong or a Field marks it invalid)
+
+## CreditCardField — `@glaze/credit-card-field`
+
+Card number, expiry, and security code, with the network detected.
+- Install: `npx shadcn@latest add @glaze/credit-card-field`
+- Import: `import { isValidCreditCardNumber, parseCreditCardExpiry, isValidCreditCard, CreditCardField, CreditCardFieldGroup, CreditCardFieldNumber, CreditCardFieldExpiry, CreditCardFieldCvc, CreditCardBrandMark, CreditCardFieldBrand } from '@/components/ui/credit-card-field'`
+- Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
+- Registry Deps: @glaze/formatted-input, @glaze/input, @glaze/style
+- When to use: Paying with or saving a credit card; Number, expiry, and security code in separate fields with their own labels
+- Alternatives: IbanField (The bank account that receives money, not the card that pays); OTPField (Entering a code or payment PIN)
+- Keys: `Backspace` Go back to the previous part when this one is empty
+
+**isValidCreditCard Props:**
+- `number: string` (required) — Digits only
+- `expiry: string` (required) — Four digits, month then year: `0928`
+- `cvc: string` (required) — Security code
+
+**CreditCardField Props:**
+- `value: CreditCardValue` — Card number, expiry and security code (controlled)
+- `defaultValue: Partial<CreditCardValue>` — Initial values when uncontrolled
+- `onValueChange: (value: CreditCardValue, eventDetails: CreditCardFieldChangeEventDetails) => void` — Called on every change
+- `disabled: boolean` = `false`
+
+**CreditCardFieldNumber Props:**
+- `style: React.CSSProperties`
+
+**CreditCardFieldExpiry Props:**
+- `style: React.CSSProperties`
+
+**CreditCardFieldCvc Props:**
+- `style: React.CSSProperties`
+
+**CreditCardBrandMark Props:**
+- `brand: CreditCardBrand | null` (required) — Card network; a plain card icon when `null`
+
+**Data Attributes:** `data-brand` (Detected network, on the brand part), `data-invalid` (Present on an input that is wrong or unfinished and has lost focus)
+
+## IbanField — `@glaze/iban-field`
+
+International bank account number in groups of four, checked for typos.
+- Install: `npx shadcn@latest add @glaze/iban-field`
+- Import: `import { IBAN_LENGTHS, getIbanCountry, isValidIban, IbanField, IbanFieldCountry, IbanFieldInput } from '@/components/ui/iban-field'`
+- Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
+- Registry Deps: @glaze/formatted-input, @glaze/input, @glaze/style
+- When to use: Paying bank accounts in Europe, the Middle East, and other IBAN regions; Saving payout accounts for suppliers or staff abroad
+- Alternatives: CreditCardField (Entering the credit card that pays); Input (Account numbers that are not IBANs)
+
+**IbanField Props:**
+- `value: string` — IBAN without spaces, in capitals; empty string while blank (controlled)
+- `defaultValue: string` = `''` — Initial IBAN when uncontrolled
+- `onValueChange: (value: string, eventDetails: IbanFieldChangeEventDetails) => void` — Called on every change
+- `countries: readonly string[]` — Accepts accounts from these countries only, such as `['DE', 'FR']`
+- `locale: string` = `'zh-CN'` — Language of the country name
+- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
+- `id: string` — The id of the input
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean`
+- `readOnly: boolean`
+- `required: boolean`
+
+**Data Attributes:** `data-invalid` (Present on the input when the number is wrong or unfinished and focus has left)
+
+## SegmentedControl — `@glaze/segmented-control`
+
+Pill-shaped switcher for selecting one option from a small set.
+- Install: `npx shadcn@latest add @glaze/segmented-control`
+- Import: `import { SegmentedControl, SegmentedControlItem, SegmentedControlBadge } from '@/components/ui/segmented-control'`
+- Base UI: `@base-ui/react/tabs` (https://base-ui.com/react/components/tabs)
+- Registry Deps: @glaze/style
+- When to use: Instant switching between 2–5 mutually exclusive views, ranges, or filters (e.g. Day / Week / Month); Compact mode switcher for toolbars or card headers
+- Alternatives: Tabs (When each option owns a dedicated content panel (TabPanel)); RadioGroup (Form submission choices with multi-line descriptions); Select (More than 5 options or long labels that do not fit in a horizontal pill bar)
+- Keys: `← / →` Move focus to the adjacent segment without changing the selection · `Home / End` Focus the first or last segment · `Enter / Space` Select the focused segment
+
+**SegmentedControl Props:**
+- `options: SegmentedOption<T>[]` — Option data; or write SegmentedControlItem directly as children
+- `value: T`
+- `defaultValue: T`
+- `onValueChange: (value: T) => void`
+- `size: 'sm' | 'md'` = `'md'`
+- `dark: boolean` = `false` — On a dark background
+- `className: string` — Goes on the pill track; change width, background and corner radius here
+
+**Data Attributes:** `data-active` (Present on the active segment item), `data-disabled` (Present when the segment item is disabled)
+
+## Checkbox — `@glaze/checkbox`
+
+Checkbox control with indeterminate state support.
+- Install: `npx shadcn@latest add @glaze/checkbox`
+- Import: `import { Checkbox, CheckboxIndicator } from '@/components/ui/checkbox'`
+- Base UI: `@base-ui/react/checkbox` (https://base-ui.com/react/components/checkbox)
+- Registry Deps: @glaze/style
+- When to use: Single form opt-ins (accept terms) or multi-row selection in tables and lists; Parent-child hierarchies requiring an indeterminate state
+- Alternatives: Switch (System settings that take effect immediately); CheckboxGroup (Related multi-select options with shared state and select-all syncing); RadioGroup (Choosing exactly one option from a set)
+- Keys: `Space` Toggle checked / unchecked state
+
+**Data Attributes:** `data-checked` (Present when checked), `data-unchecked` (Present when unchecked), `data-indeterminate` (Present when indeterminate), `data-disabled` (Present when disabled)
+
+## CheckboxGroup — `@glaze/checkbox-group`
+
+Group of checkboxes with select-all support.
+- Install: `npx shadcn@latest add @glaze/checkbox-group`
+- Import: `import { CheckboxGroup } from '@/components/ui/checkbox-group'`
+- Base UI: `@base-ui/react/checkbox-group` (https://base-ui.com/react/components/checkbox-group)
+- When to use: Multiple simultaneously selectable preferences, permissions, or filters with select-all / indeterminate support
+- Alternatives: RadioGroup (Mutually exclusive choices where only one can be selected); Combobox (More than 8 options needing search filtering or tag chips)
+
+**Data Attributes:** `data-disabled` (Present when the entire group is disabled)
+
+## Radio — `@glaze/radio`
+
+Radio option used inside a RadioGroup.
+- Install: `npx shadcn@latest add @glaze/radio`
+- Import: `import { Radio, RadioIndicator } from '@/components/ui/radio'`
+- Base UI: `@base-ui/react/radio` (https://base-ui.com/react/components/radio)
+- Registry Deps: @glaze/style
+
+**Data Attributes:** `data-checked` (Present when selected), `data-unchecked` (Present when unselected), `data-disabled` (Present when disabled)
+
+## RadioGroup — `@glaze/radio-group`
+
+Group of mutually exclusive radio options.
+- Install: `npx shadcn@latest add @glaze/radio-group`
+- Import: `import { RadioGroup } from '@/components/ui/radio-group'`
+- Base UI: `@base-ui/react/radio-group` (https://base-ui.com/react/components/radio-group)
+- When to use: 2–6 mutually exclusive form options that should remain visible with optional descriptions
+- Alternatives: Select (More than 6 options that should collapse into a dropdown); SegmentedControl (Compact instant switching in toolbars or card headers); CheckboxGroup (Allowing multiple options to be checked at once); Questionnaire (Several questions in a row, shown one at a time)
+- Keys: `↑ / ↓ / ← / →` Move between radio options in the group · `Space` Select the focused option
+
+**Data Attributes:** `data-disabled` (Present when the entire group is disabled)
+
+## Switch — `@glaze/switch`
+
+Toggle switch with customizable accent hues.
+- Install: `npx shadcn@latest add @glaze/switch`
+- Import: `import { Switch, SwitchThumb } from '@/components/ui/switch'`
+- Base UI: `@base-ui/react/switch` (https://base-ui.com/react/components/switch)
+- Registry Deps: @glaze/style, @glaze/tokens
+- When to use: Immediate binary settings (notifications, dark mode, feature toggles)
+- Alternatives: Checkbox (Changes that require clicking Save/Submit, or multi-selecting list rows); Toggle (Toolbar icon or label toggle buttons (bold, pin))
+- Keys: `Space / Enter` Toggle switch state
+
+**Switch Props:**
+- `hue: Hue | 'ink'` = `'accent'` — Background when on
+- `size: 'sm' | 'md'` = `'md'`
+
+**Data Attributes:** `data-checked` (Present when turned on), `data-unchecked` (Present when turned off), `data-disabled` (Present when disabled)
+
+## Rating — `@glaze/rating`
+
+Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.
+- Install: `npx shadcn@latest add @glaze/rating`
+- Import: `import { Rating } from '@/components/ui/rating'`
+- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: Reviews, satisfaction, or priority scoring with half-star and read-only support
+- Alternatives: Slider (Continuous values or fine-grained scales (e.g. 0–100)); RadioGroup (When each level needs an explicit text label)
+- Keys: `← / ↓` Decrease the rating · `→ / ↑` Increase the rating · `Home / End` Set the lowest or highest rating
+
+**Rating Props:**
+- `value: number` — Current score (controlled)
+- `defaultValue: number` = `0` — Default score (uncontrolled)
+- `onValueChange: (value: number) => void` — Called when the score changes
+- `max: number` = `5` — Total number of stars
+- `allowHalf: boolean` = `false` — Allows half stars (0.5 step)
+- `readOnly: boolean` = `false` — Read-only display mode
+- `disabled: boolean` = `false` — Disables interaction
+- `hue: Hue` = `'lemon'` — Star color
+- `size: RatingSize` = `'md'`
+
+**Data Attributes:** `data-readonly` (Present in read-only display mode), `data-disabled` (Present when disabled)
+
+## ColorSwatch — `@glaze/color-swatch`
+
+Compact circular color picker preconfigured with 9 pastel hues.
+- Install: `npx shadcn@latest add @glaze/color-swatch`
+- Import: `import { ColorSwatchGroup, ColorSwatch } from '@/components/ui/color-swatch'`
+- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: Pick a theme or tag color from a preset palette (default 9 Glaze hues or custom colors)
+- Alternatives: ColorPicker (Any color is allowed); RadioGroup (When options are text descriptions rather than visual color swatches)
+- Keys: `Tab` Move focus to the selected color · `← / → / ↑ / ↓` Select the previous or next color · `Space` Select the focused color
+
+**ColorSwatchGroup Props:**
+- `value: string` — Selected color value or hue name (controlled)
+- `defaultValue: string` — Default selected value (uncontrolled)
+- `onValueChange: (value: string) => void` — Change callback
+- `size: ColorSwatchSize` = `'md'` — Swatch size
+- `hues: readonly Hue[]` = `DEFAULT_HUES` — Renders the 9 Glaze preset pastel hues when children is omitted
+
+**ColorSwatch Props:**
+- `style: React.CSSProperties`
+- `value: string` (required) — Option value (e.g. a Hue name or CSS color)
+- `color: string` — Swatch background; defaults to the Glaze 500 accent for value
+
+**Data Attributes:** `data-checked` (Present on the selected swatch)
+
+## ColorPicker — `@glaze/color-picker`
+
+Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.
+- Install: `npx shadcn@latest add @glaze/color-picker`
+- Import: `import { ColorPicker, ColorPickerSwatch, ColorPickerValue, ColorPickerTrigger, ColorPickerContent, ColorPickerPanel, ColorPickerArea, ColorPickerHue, ColorPickerAlpha, ColorPickerInput, ColorPickerFormat, ColorPickerEyeDropper, ColorPickerSwatches } from '@/components/ui/color-picker'`
+- Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
+- Registry Deps: @glaze/button, @glaze/color, @glaze/color-swatch, @glaze/input, @glaze/motion, @glaze/popover, @glaze/select, @glaze/slider, @glaze/style, @glaze/tokens
+- When to use: Theme, brand, or annotation colors where any color is allowed; Pasting a color value or picking one from the screen
+- Alternatives: ColorSwatch (Only a few fixed colors are allowed)
+- Keys: `← / →` Change saturation on the area, or hue and opacity on the sliders · `↑ / ↓` Change brightness on the area · `Shift + ← → ↑ ↓` Move ten steps at a time · `Enter` Apply the typed color
+
+**ColorPicker Props:**
+- `value: string` — Color (controlled). Reads hex, `rgb()`, `hsl()` and `oklch()`
+- `defaultValue: string` = `'#7E84EB'` — Initial color when uncontrolled
+- `onValueChange: (value: string) => void` — Called while the color changes
+- `onValueCommitted: (value: string) => void` — Called once a drag, key press or typed color is done
+- `format: ColorFormat` = `'hex'` — Notation of the value handed to the callbacks and the form
+- `alpha: boolean` = `false` — Allows see-through colors
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean` = `false`
+
+**ColorPickerValue Props:**
+- `children: React.ReactNode | ((value: string) => React.ReactNode)` — Replaces the text. A function gets the value
+
+**ColorPickerTrigger Props:**
+- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
+- `className: string`
+
+**ColorPickerFormat Props:**
+- `formats: readonly ColorFormat[]` = `['hex', 'rgb', 'hsl', 'oklch']` — Notations to choose from
+
+**ColorPickerSwatches Props:**
+- `colors: readonly string[]` = `DEFAULT_COLORS` — Colors to offer; the nine Glaze hues by default
+
+**Data Attributes:** `data-popup-open` (Present while the popup is open), `data-invalid` (Present when the typed text is not a color), `data-disabled` (Present when disabled)
+
+## Select — `@glaze/select`
+
+Dropdown select control with option groups and search.
+- Install: `npx shadcn@latest add @glaze/select`
+- Import: `import { Select, SelectFilterProvider, useSelectFilter, SelectTrigger, SelectValue, SelectContent, SelectList, SelectInput, SelectClear, SelectEmpty, SelectItem, SelectGroup, SelectLabel, SelectSeparator } from '@/components/ui/select'`
+- Base UI: `@base-ui/react/select` (https://base-ui.com/react/components/select)
+- Registry Deps: @glaze/input, @glaze/motion, @glaze/style
+- When to use: Single or multiple selection from fixed options, collapsed afterward with the result shown on the trigger; Form fields such as status, country, role, or sort order; Longer lists: wrap it in SelectFilterProvider to add a search box at the top of the dropdown
+- Alternatives: Combobox (Typing directly into the field to find an option, or multi-select tags (ComboboxTagInput)); Listbox (Options that stay visible on the page and are not submitted with a form); Autocomplete (Allowing arbitrary user text outside the suggestion list); SegmentedControl (2–4 short options that are faster to click inline); Menu (Items execute actions or commands instead of selecting a form value)
+- Keys: `Space / Enter / ↓` Open the option list · `↑ / ↓` Highlight the previous or next option · `Enter` Select the highlighted option and close the list. In multiple mode, toggle the option and keep the list open · `Esc` Close the list and keep the current selection · `A–Z` Filter the open list inside SelectFilterProvider
+
+**SelectTrigger Props:**
+- `size: 'sm' | 'md'` = `'md'` — Height: sm 32px, md 40px
+- `surface: 'soft' | 'white'` = `'soft'` — Background: soft on white cards, white on the page background
+
+**SelectInput Props:**
+- `className: string` — Goes on the input shell
+
+**SelectItem Props:**
+- `description: React.ReactNode` — Extra line of info below the option label
+
+**Data Attributes:** `data-popup-open` (Present when the dropdown list is open), `data-highlighted` (Present on the keyboard- or pointer-highlighted item), `data-selected` (Present on the currently selected item), `data-starting-style` (Present on the initial enter animation frame), `data-ending-style` (Present on the final exit animation frame)
+
+## Listbox — `@glaze/listbox`
+
+Always-visible option list for single or multiple selection.
+- Install: `npx shadcn@latest add @glaze/listbox`
+- Import: `import { Listbox, ListboxLabel, ListboxList, ListboxItem, ListboxGroup, ListboxGroupLabel } from '@/components/ui/listbox'`
+- Base UI: `@base-ui/react/listbox` (https://base-ui.com/react/components/listbox)
+- Registry Deps: @glaze/style
+- When to use: Options that stay visible in a card, sidebar, or settings page and are picked with one click; Range selection, modifier-key multi-select, or arrow-key switching like a file list
+- Alternatives: Select (Values submitted with a form, or lists that should collapse to save space); RadioGroup (2–6 mutually exclusive options in a form); CheckboxGroup (Options in a form that can be checked together); Menu (Items that run an action instead of selecting a value); SortableList (Changing the order of the items)
+- Keys: `↑ / ↓` Move focus. Use ← / → in a horizontal list · `Home / End` Jump to the first or last option · `Space / Enter` Select the focused option, or toggle it in multiple mode · `Shift + ↑ / Shift + ↓` Grow or shrink the selected range in multiple mode · `A–Z` Jump to the option starting with the typed text
+
+**ListboxList Props:**
+- `className: string`
+
+**ListboxItem Props:**
+- `description: React.ReactNode` — Extra line of info below the option label
+
+**Data Attributes:** `data-selected` (Present on a selected option), `data-highlighted` (Present on the focused option), `data-disabled` (Present when the option or the whole list is disabled), `data-orientation` (List orientation (vertical | horizontal))
+
+## Combobox — `@glaze/combobox`
+
+Searchable dropdown select supporting single and multiple values.
+- Install: `npx shadcn@latest add @glaze/combobox`
+- Import: `import { Combobox, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxContent, ComboboxList, ComboboxEmpty, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxSeparator, ComboboxCollection, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxTagInput, useComboboxAnchor } from '@/components/ui/combobox'`
+- Base UI: `@base-ui/react/combobox` (https://base-ui.com/react/components/combobox)
+- Registry Deps: @glaze/input, @glaze/motion, @glaze/style
+- When to use: Finding an option mainly by typing, where the input itself is the entry point and values stay constrained to the list; Multi-select chip input (ComboboxTagInput)
+- Alternatives: Select (Opening a list first, with search only as an aid (SelectFilterProvider)); Autocomplete (Free-text entry where suggestions are optional hints); Command (Global search, page navigation, or command execution)
+- Keys: `↑ / ↓` Move the highlight through filtered results · `Enter` Select the highlighted item or toggle it in multiple mode. ComboboxTagInput adds the typed text as a tag · `Backspace` When the input is empty, remove the last chip. In ComboboxTagInput, press once to mark the last tag and again to remove it · `Esc` Close the dropdown list
+
+**ComboboxInput Props:**
+- `className: string` — Goes on the input shell
+- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
+- `showIcon: boolean` = `true` — Search icon on the left
+- `showTrigger: boolean` = `true` — Expand button on the right
+- `showClear: boolean` = `true` — Clear button on the right when there is a value
+
+**ComboboxChips Props:**
+- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
+
+**ComboboxChip Props:**
+- `showRemove: boolean` = `true` — Remove button on the right of a chip
+
+**ComboboxTagInput Props:**
+- `value: string[]` — Entered chips (controlled)
+- `defaultValue: string[]` = `[]` — Default chips (uncontrolled)
+- `onValueChange: (tags: string[]) => void` — Chips change callback
+- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `placeholder: string` = `'输入后按回车添加…'` — Input placeholder
+- `delimiters: RegExp` = `/[,，;\n]+/` — Separators that split input on paste or typing; defaults to comma, semicolon and newline
+- `validate: (tag: string) => boolean` — Custom validator; items returning false stay in the input, marked invalid
+- `onReject: (rejections: TagRejection[]) => void` — Called with the items that were not added, and why
+- `maxTags: number` — Max number of chips
+- `allowDuplicates: boolean` = `false` — Allows duplicate values
+- `disabled: boolean` = `false`
+
+**Data Attributes:** `data-popup-open` (Present when the options popup is open), `data-highlighted` (Present on the highlighted option), `data-selected` (Present on a selected option), `data-invalid` (Present when ComboboxTagInput holds text that failed validation)
+
+## Autocomplete — `@glaze/autocomplete`
+
+Text input that shows matching suggestions as you type.
+- Install: `npx shadcn@latest add @glaze/autocomplete`
+- Import: `import { Autocomplete, AutocompleteInput, AutocompleteClear, AutocompleteContent, AutocompleteList, AutocompleteEmpty, AutocompleteItem, AutocompleteGroup, AutocompleteLabel, AutocompleteSeparator, AutocompleteCollection } from '@/components/ui/autocomplete'`
+- Base UI: `@base-ui/react/autocomplete` (https://base-ui.com/react/components/autocomplete)
+- Registry Deps: @glaze/input, @glaze/motion, @glaze/style
+- When to use: Search boxes, email inputs, or custom tags where users can keep any typed text; Dropdown suggestions assist typing without restricting the final value
+- Alternatives: Combobox (Values must come from a predefined set, disallowing arbitrary text); Select (Few options where keyboard filtering is unnecessary); TriggerMenu (Suggestions only for the part typed after @ or / inside longer text)
+- Keys: `↑ / ↓` Move the highlight through suggestions · `Enter` Fill the input with the highlighted suggestion · `Esc` Dismiss the suggestion list
+
+**AutocompleteInput Props:**
+- `className: string` — Goes on the input shell
+- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
+- `showIcon: boolean` = `true` — Search icon on the left
+- `showClear: boolean` = `false` — Clear button on the right when there is input
+
+**Data Attributes:** `data-popup-open` (Present when the suggestion list is open), `data-highlighted` (Present on the highlighted suggestion)
+
+## EmojiPicker — `@glaze/emoji-picker`
+
+Emoji panel with search, categories, and skin tones.
+- Install: `npx shadcn@latest add @glaze/emoji-picker`
+- Import: `import { EmojiPicker, EmojiPickerSearch, EmojiPickerCategories, EmojiPickerList, EmojiPickerFooter, EmojiPickerPreview, EmojiPickerSkinTone } from '@/components/ui/emoji-picker'`
+- Registry Deps: @glaze/input, @glaze/style
+- When to use: Adding emoji to chat and comments, or reacting to messages; Choosing an icon for a page, group, or status
+- Alternatives: TriggerMenu (Suggesting emoji at the caret after typing :); ToggleGroup (Only a few fixed reactions are offered)
+- Keys: `← → ↑ ↓` Move between emoji · `Enter` Pick the emoji · `Space` Open skin tones when the emoji has them · `A–Z` Return to the search box and filter
+
+**EmojiPicker Props:**
+- `onEmojiSelect: (emoji: string, details: EmojiDetails) => void` — Called with the emoji character and its details
+- `emojiData: Picker.EmojiDataInput` = `loadEmojiData` — Emoji names and search words: an object, or a loader defined outside the component. Chinese by default
+- `suggestedEmojisMode: Picker.SuggestionModeValue` = `'recent'` — Which emojis fill the first group: last used or most used
+- `skinTone: EmojiSkinTone` — Current skin tone; use with `onSkinToneChange`
+- `onSkinToneChange: Picker.SkinToneChangeHandler` — Called when another skin tone is picked
+- `customEmojis: Picker.CustomEmoji[]` — Your own images, shown as an extra group
+- `labels: Partial<Picker.PickerLabels>` — Interface text; anything left out keeps the default
+
+**EmojiPickerSearch Props:**
+- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
+- `size: InputSize` = `'sm'` — Height: sm 32px, md 40px
+
+**Data Attributes:** `data-epr-active` (Present on the hovered or focused emoji and the current category), `data-epr-part` (Name of an inner element, for styling)
+
+## TimeField — `@glaze/time-field`
+
+Time of day typed one part at a time: hour, minute, and optional seconds.
+- Install: `npx shadcn@latest add @glaze/time-field`
+- Import: `import { TimeField, TimeFieldSegments, TimeFieldSeparator, TimeFieldSegment, TimeFieldClear } from '@/components/ui/time-field'`
+- Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
+- Registry Deps: @glaze/input, @glaze/style
+- When to use: Opening hours, reminders, shifts, and other times of day typed on the keyboard; The value is a 24-hour HH:mm string, and null until every part is filled
+- Alternatives: DatePicker (Picking a date or a date range); Select (Choosing from fixed time slots); NumberField (Entering a duration instead of a time of day)
+- Keys: `0–9` Fill the current part, then move to the next one · `← / →` Move to the previous or next part · `↑ / ↓` Raise or lower the current part by one · `PageUp / PageDown` Change the hour by 2, or minutes and seconds by 15 · `Home / End` Set the lowest or highest value of the part · `A / P` Set AM or PM while that part has focus · `Backspace` Clear the current part, or move back when it is already empty
+
+**TimeField Props:**
+- `value: string | null` — Time as `HH:mm`, or `HH:mm:ss` with seconds; `null` while empty or incomplete
+- `defaultValue: string | null` = `null` — Initial time when uncontrolled
+- `onValueChange: (value: string | null, eventDetails: TimeFieldChangeEventDetails) => void` — Called with the new time, or `null` once a part is missing
+- `min: string` — Earliest time. With `min` later than `max`, the range runs past midnight
+- `max: string` — Latest time
+- `granularity: 'minute' | 'second'` = `'minute'` — Smallest part to enter
+- `hourCycle: 12 | 24` = `24` — 12-hour clock with AM / PM, or 24-hour clock; the value is always 24-hour
+- `locale: string` = `'zh-CN'` — Decides the order of the parts and the AM / PM text
+- `name: string` — Identifies the field when a form is submitted
+- `disabled: boolean` = `false`
+- `readOnly: boolean` = `false`
+- `required: boolean` = `false`
+- `surface: InputSurface` — Background: soft on white cards, white on the page background
+- `size: InputSize` — Height: sm 32px, md 40px
+
+**TimeFieldSegment Props:**
+- `part: TimeFieldPart` (required) — Which part of the time to edit
+
+**Data Attributes:** `data-focused` (Present while any part has focus), `data-filled` (Present when the time is complete), `data-invalid` (Present when out of range, incomplete, or invalid in a Field), `data-disabled` (Present when disabled), `data-readonly` (Present when read-only), `data-placeholder` (Present on parts that are still empty)
+
+## Calendar — `@glaze/calendar`
+
+Date calendar supporting single, multiple, and range selection.
+- Install: `npx shadcn@latest add @glaze/calendar`
+- Import: `import { getCalendarVars, CALENDAR_SURFACE_CLASS, CALENDAR_NAV_BUTTON, CalendarDayButton, Calendar } from '@/components/ui/calendar'`
+- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- When to use: Always-visible month grid for booking pages, schedule panels, or sidebars
+- Alternatives: DatePicker (Form input that opens the calendar on demand)
+- Keys: `← / →` Move focus by one day · `↑ / ↓` Move focus by one week · `PageUp / PageDown` Go to the previous or next month
+
+**CalendarDayButton Props:**
+- `showTodayDot: boolean` = `true` — Whether to show a dot under today when it isn't selected
+
+**Calendar Props:**
+- `accent: CalendarAccent` = `'ink'` — Highlight color for selected dates and ranges: ink by default, or one of the 9 hues
+- `surface: CalendarSurface` = `'card'` — Appearance: card (white card), soft (light gray background), embedded (transparent, no padding, for use inside Popover / Tile)
+- `size: CalendarSize` = `'md'` — Day cell density: sm (32px) | md (36px) | lg (42px)
+- `showTodayDot: boolean` = `true` — Whether to show a dot under today's number (only when today isn't selected)
+
+**Data Attributes:** `data-accent` (Accent color theme (accent | ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral)), `data-surface` (Outer surface style (card | soft | embedded)), `data-size` (Day cell size density (sm | md | lg)), `data-selected-single` (Present on selected day buttons in single or multiple mode), `data-range-start` (Present on the start date button of a selected range), `data-range-middle` (Present on intermediate date buttons within a selected range), `data-range-end` (Present on the end date button of a selected range), `data-today` (Present on today’s date button), `data-outside` (Present on leading or trailing days outside the current month), `data-disabled` (Present on unselectable disabled dates)
 
 ## DatePicker — `@glaze/date-picker`
 
@@ -1642,194 +2001,6 @@ Picks a day or a range of days, in a popup or on the page.
 - `closeOnClick: boolean` = `true` — Closes the popup on click
 
 **Data Attributes:** `data-popup-open` (Present on the trigger while the popup is open), `data-placeholder` (Present on the value while no date is selected)
-
-## HoldButton — `@glaze/hold-button`
-
-Press-and-hold confirmation button to guard destructive actions.
-- Install: `npx shadcn@latest add @glaze/hold-button`
-- Import: `import { HoldButton } from '@/components/ui/hold-button'`
-- Registry Deps: @glaze/motion, @glaze/style
-- When to use: High-risk or irreversible actions (purge environment, rollback production, revoke keys) with press-and-hold confirmation; Replaces a confirmation modal when you want to avoid interrupting flow
-- Alternatives: AlertDialog (When consequences require explanation or typing a confirmation phrase); SwipeToConfirm (Payments, transfers, and similar actions on phones); Button (Standard reversible actions)
-- Keys: `Space / Enter` Hold to confirm. Release early to cancel
-
-**HoldButton Props:**
-- `duration: number` = `1000` — Hold duration (ms)
-- `onConfirm: () => void` — Fired when the hold completes
-- `holdingLabel: React.ReactNode` — Label shown while holding
-- `confirmedLabel: React.ReactNode` = `'已确认'` — Brief label shown after completion
-- `variant: HoldButtonVariant` = `'danger'`
-- `size: HoldButtonSize` = `'md'`
-
-**Data Attributes:** `data-holding` (Present while holding to charge confirmation), `data-confirmed` (Present once confirmation triggers)
-
-## InlineEdit — `@glaze/inline-edit`
-
-Click or press Enter to edit text in place without layout shift.
-- Install: `npx shadcn@latest add @glaze/inline-edit`
-- Import: `import { InlineEdit, InlineEditPreview, InlineEditInput, InlineEditControls } from '@/components/ui/inline-edit'`
-- Registry Deps: @glaze/motion, @glaze/style
-- When to use: Titles, labels, or notes that are primarily read and edited in place occasionally
-- Alternatives: Input (Always-editable form fields where an input box should stay visible)
-- Keys: `Enter` Start editing or commit changes · `Esc` Discard changes and restore the previous value
-
-**InlineEdit Props:**
-- `value: string` — Current text value (controlled)
-- `defaultValue: string` = `''` — Initial text value (uncontrolled)
-- `onValueCommit: (value: string) => void` — Called after saving is confirmed
-- `editing: boolean` — Whether it is in edit mode (controlled)
-- `onEditingChange: (editing: boolean) => void`
-- `placeholder: string` = `'点击编辑…'` — Placeholder text when empty
-- `submitOnBlur: boolean` = `true` — Saves on blur; otherwise reverts
-- `disabled: boolean` = `false`
-
-**InlineEditPreview Props:**
-- `showIcon: boolean` = `true` — Shows an edit icon on hover
-
-**Data Attributes:** `data-editing` (Present while in edit mode), `data-disabled` (Present when disabled)
-
-## Rating — `@glaze/rating`
-
-Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.
-- Install: `npx shadcn@latest add @glaze/rating`
-- Import: `import { Rating } from '@/components/ui/rating'`
-- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
-- When to use: Reviews, satisfaction, or priority scoring with half-star and read-only support
-- Alternatives: Slider (Continuous values or fine-grained scales (e.g. 0–100)); RadioGroup (When each level needs an explicit text label)
-- Keys: `← / ↓` Decrease the rating · `→ / ↑` Increase the rating · `Home / End` Set the lowest or highest rating
-
-**Rating Props:**
-- `value: number` — Current score (controlled)
-- `defaultValue: number` = `0` — Default score (uncontrolled)
-- `onValueChange: (value: number) => void` — Called when the score changes
-- `max: number` = `5` — Total number of stars
-- `allowHalf: boolean` = `false` — Allows half stars (0.5 step)
-- `readOnly: boolean` = `false` — Read-only display mode
-- `disabled: boolean` = `false` — Disables interaction
-- `hue: Hue` = `'lemon'` — Star color
-- `size: RatingSize` = `'md'`
-
-**Data Attributes:** `data-readonly` (Present in read-only display mode), `data-disabled` (Present when disabled)
-
-## ColorSwatch — `@glaze/color-swatch`
-
-Compact circular color picker preconfigured with 9 pastel hues.
-- Install: `npx shadcn@latest add @glaze/color-swatch`
-- Import: `import { ColorSwatchGroup, ColorSwatch } from '@/components/ui/color-swatch'`
-- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
-- When to use: Pick a theme or tag color from a preset palette (default 9 Glaze hues or custom colors)
-- Alternatives: ColorPicker (Any color is allowed); RadioGroup (When options are text descriptions rather than visual color swatches)
-- Keys: `Tab` Move focus to the selected color · `← / → / ↑ / ↓` Select the previous or next color · `Space` Select the focused color
-
-**ColorSwatchGroup Props:**
-- `value: string` — Selected color value or hue name (controlled)
-- `defaultValue: string` — Default selected value (uncontrolled)
-- `onValueChange: (value: string) => void` — Change callback
-- `size: ColorSwatchSize` = `'md'` — Swatch size
-- `hues: readonly Hue[]` = `DEFAULT_HUES` — Renders the 9 Glaze preset pastel hues when children is omitted
-
-**ColorSwatch Props:**
-- `style: React.CSSProperties`
-- `value: string` (required) — Option value (e.g. a Hue name or CSS color)
-- `color: string` — Swatch background; defaults to the Glaze 500 accent for value
-
-**Data Attributes:** `data-checked` (Present on the selected swatch)
-
-## ScrubSlider — `@glaze/scrub-slider`
-
-Row that is a slider end to end, with a number you can also type.
-- Install: `npx shadcn@latest add @glaze/scrub-slider`
-- Import: `import { ScrubSlider, ScrubSliderLabel, ScrubSliderValue, ScrubSliderInput, ScrubSliderTicks, ScrubSliderGroup } from '@/components/ui/scrub-slider'`
-- Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
-- Registry Deps: @glaze/style, @glaze/tokens
-- When to use: Rows of numbers in a settings panel, with the name, value, and slider on one line; Values tuned by watching the result, with an exact number typed now and then
-- Alternatives: Slider (You need tick labels, a two-ended range, or a label on its own line); NumberField (Exact numbers are typed most of the time)
-- Keys: `← / →` Lower or raise the value by one step · `Shift + ← / →` Move ten steps at a time · `Home / End` Go to the lowest or highest value · `Enter` Start typing in ScrubSliderInput; Enter again saves and Esc cancels
-
-**ScrubSlider Props:**
-- `hue: Hue` — Color of the fill and the handle
-- `size: ScrubSliderSize` — Height: sm 32px, md 40px
-- `surface: ScrubSliderSurface` — Background: soft on white cards, white on the page background
-- `className: string`
-- `style: React.CSSProperties`
-- `ref: React.Ref<HTMLDivElement>`
-
-**ScrubSliderTicks Props:**
-- `count: number` = `10` — Number of equal parts the row is divided into
-
-**ScrubSliderGroup Props:**
-- `size: ScrubSliderSize` = `'md'` — Height of every row inside: sm 32px, md 40px
-- `surface: ScrubSliderSurface` — Background of every row inside
-- `hue: Hue` — Color of every row inside
-
-**Data Attributes:** `data-dragging` (Present while dragging), `data-editing` (Present on ScrubSliderInput while the number is being typed), `data-disabled` (Present when disabled)
-
-## SwipeToConfirm — `@glaze/swipe-to-confirm`
-
-Track whose thumb must be dragged to the end to run an action.
-- Install: `npx shadcn@latest add @glaze/swipe-to-confirm`
-- Import: `import { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'`
-- Base UI: `@base-ui/react/button` (https://base-ui.com/react/components/button)
-- Registry Deps: @glaze/style
-- When to use: Payments, transfers, and orders on phones that must not happen by accident; Actions that wait for a server and show pending, done, or failed in place
-- Alternatives: HoldButton (On desktop, or where only a button fits); AlertDialog (The consequences need explaining first); Button (The action can be undone)
-- Keys: `Enter / Space` Confirm
-
-**SwipeToConfirm Props:**
-- `onConfirm: () => void | Promise<unknown>` — Runs when the thumb reaches the end. Return a promise to stay pending until it settles; a rejection shows the error state
-- `status: SwipeToConfirmStatus` — Status (controlled)
-- `defaultStatus: SwipeToConfirmStatus` = `'idle'` — Initial status (uncontrolled)
-- `onStatusChange: (status: SwipeToConfirmStatus) => void` — Called when the status changes
-- `threshold: number` = `0.9` — Share of the track (0.5 to 1) the thumb must pass before letting go confirms
-- `resetAfter: number` — Milliseconds from confirmed back to idle, for actions that can repeat
-- `variant: SwipeToConfirmVariant` = `'primary'`
-- `size: SwipeToConfirmSize` = `'md'` — Height: md 48px, lg 56px
-- `disabled: boolean` = `false`
-
-**SwipeToConfirmLabel Props:**
-- `children: StatusContent` — Text at rest, or a function that gets the status and returns the text; `undefined` keeps the default
-
-**SwipeToConfirmThumb Props:**
-- `children: StatusContent` — Icon at rest, or a function that gets the status and returns the icon; `undefined` keeps the default
-
-**Data Attributes:** `data-status` (idle, pending, confirmed, or error), `data-dragging` (Present while dragging), `data-variant` (primary, danger, or secondary), `data-disabled` (Present when disabled)
-
-## ColorPicker — `@glaze/color-picker`
-
-Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.
-- Install: `npx shadcn@latest add @glaze/color-picker`
-- Import: `import { ColorPicker, ColorPickerSwatch, ColorPickerValue, ColorPickerTrigger, ColorPickerContent, ColorPickerPanel, ColorPickerArea, ColorPickerHue, ColorPickerAlpha, ColorPickerInput, ColorPickerFormat, ColorPickerEyeDropper, ColorPickerSwatches } from '@/components/ui/color-picker'`
-- Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
-- Registry Deps: @glaze/button, @glaze/color, @glaze/color-swatch, @glaze/input, @glaze/motion, @glaze/popover, @glaze/select, @glaze/slider, @glaze/style, @glaze/tokens
-- When to use: Theme, brand, or annotation colors where any color is allowed; Pasting a color value or picking one from the screen
-- Alternatives: ColorSwatch (Only a few fixed colors are allowed)
-- Keys: `← / →` Change saturation on the area, or hue and opacity on the sliders · `↑ / ↓` Change brightness on the area · `Shift + ← → ↑ ↓` Move ten steps at a time · `Enter` Apply the typed color
-
-**ColorPicker Props:**
-- `value: string` — Color (controlled). Reads hex, `rgb()`, `hsl()` and `oklch()`
-- `defaultValue: string` = `'#7E84EB'` — Initial color when uncontrolled
-- `onValueChange: (value: string) => void` — Called while the color changes
-- `onValueCommitted: (value: string) => void` — Called once a drag, key press or typed color is done
-- `format: ColorFormat` = `'hex'` — Notation of the value handed to the callbacks and the form
-- `alpha: boolean` = `false` — Allows see-through colors
-- `name: string` — Identifies the field when a form is submitted
-- `disabled: boolean` = `false`
-
-**ColorPickerValue Props:**
-- `children: React.ReactNode | ((value: string) => React.ReactNode)` — Replaces the text. A function gets the value
-
-**ColorPickerTrigger Props:**
-- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
-- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
-- `className: string`
-
-**ColorPickerFormat Props:**
-- `formats: readonly ColorFormat[]` = `['hex', 'rgb', 'hsl', 'oklch']` — Notations to choose from
-
-**ColorPickerSwatches Props:**
-- `colors: readonly string[]` = `DEFAULT_COLORS` — Colors to offer; the nine Glaze hues by default
-
-**Data Attributes:** `data-popup-open` (Present while the popup is open), `data-invalid` (Present when the typed text is not a color), `data-disabled` (Present when disabled)
 
 ## WeekPicker — `@glaze/week-picker`
 
@@ -2063,181 +2234,6 @@ Picks a year or a range of years.
 
 **Data Attributes:** `data-popup-open` (Present on the trigger while the popup is open), `data-placeholder` (Present on the value while nothing is selected), `data-selected` (Present on the selected cell or both ends of a range), `data-in-range` (Present on every cell in the range), `data-today` (Present on the current year), `data-disabled` (Present on cells that can’t be picked)
 
-## PhoneField — `@glaze/phone-field`
-
-Phone number with a searchable country picker, grouped as you type.
-- Install: `npx shadcn@latest add @glaze/phone-field`
-- Import: `import { formatPhoneNumber, formatPhoneNumberIntl, isPossiblePhoneNumber, isValidPhoneNumber, parsePhoneNumber, PhoneField, PhoneFieldCountry, PhoneFieldInput } from '@/components/ui/phone-field'`
-- Base UI: `@base-ui/react/combobox` (https://base-ui.com/react/components/combobox)
-- Registry Deps: @glaze/combobox, @glaze/formatted-input, @glaze/input, @glaze/style
-- When to use: Sign-up, delivery, and contact forms that ask for a phone number; People from several countries, with every number stored as +86…
-- Alternatives: OTPField (Entering the code from a text message); Input (Extensions and other numbers without a country format)
-- Keys: `Enter / ↓` Open the list while the country button has focus · `↑ / ↓` Move through the country list · `Enter` Pick a country and return to the input · `Esc` Close the list
-
-**PhoneField Props:**
-- `value: string` — Number in international form without spaces, such as `+8613800138000`; empty string while blank (controlled)
-- `defaultValue: string` — Initial number when uncontrolled
-- `onValueChange: (value: string, eventDetails: PhoneFieldChangeEventDetails) => void` — Called on every change
-- `defaultCountry: PhoneCountry` = `'CN'` — Country or region selected at first
-- `onCountryChange: (country: PhoneCountry | undefined) => void` — Called when another country or region is picked, or detected from the number
-- `countries: PhoneCountry[]` — Limits the list to these countries and regions
-- `preferredCountries: PhoneCountry[]` — Countries and regions listed first
-- `international: boolean` — Always writes the number with its country code, starting with `+`
-- `locale: string` = `'zh-CN'` — Language of the country names
-- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
-- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
-- `id: string` — The id of the input
-- `name: string` — Identifies the field when a form is submitted
-- `disabled: boolean`
-- `readOnly: boolean`
-- `required: boolean`
-
-**Data Attributes:** `data-invalid` (Present on the input when the length is wrong or a Field marks it invalid)
-
-## CreditCardField — `@glaze/credit-card-field`
-
-Card number, expiry, and security code, with the network detected.
-- Install: `npx shadcn@latest add @glaze/credit-card-field`
-- Import: `import { isValidCreditCardNumber, parseCreditCardExpiry, isValidCreditCard, CreditCardField, CreditCardFieldGroup, CreditCardFieldNumber, CreditCardFieldExpiry, CreditCardFieldCvc, CreditCardBrandMark, CreditCardFieldBrand } from '@/components/ui/credit-card-field'`
-- Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
-- Registry Deps: @glaze/formatted-input, @glaze/input, @glaze/style
-- When to use: Paying with or saving a credit card; Number, expiry, and security code in separate fields with their own labels
-- Alternatives: IbanField (The bank account that receives money, not the card that pays); OTPField (Entering a code or payment PIN)
-- Keys: `Backspace` Go back to the previous part when this one is empty
-
-**isValidCreditCard Props:**
-- `number: string` (required) — Digits only
-- `expiry: string` (required) — Four digits, month then year: `0928`
-- `cvc: string` (required) — Security code
-
-**CreditCardField Props:**
-- `value: CreditCardValue` — Card number, expiry and security code (controlled)
-- `defaultValue: Partial<CreditCardValue>` — Initial values when uncontrolled
-- `onValueChange: (value: CreditCardValue, eventDetails: CreditCardFieldChangeEventDetails) => void` — Called on every change
-- `disabled: boolean` = `false`
-
-**CreditCardFieldNumber Props:**
-- `style: React.CSSProperties`
-
-**CreditCardFieldExpiry Props:**
-- `style: React.CSSProperties`
-
-**CreditCardFieldCvc Props:**
-- `style: React.CSSProperties`
-
-**CreditCardBrandMark Props:**
-- `brand: CreditCardBrand | null` (required) — Card network; a plain card icon when `null`
-
-**Data Attributes:** `data-brand` (Detected network, on the brand part), `data-invalid` (Present on an input that is wrong or unfinished and has lost focus)
-
-## IbanField — `@glaze/iban-field`
-
-International bank account number in groups of four, checked for typos.
-- Install: `npx shadcn@latest add @glaze/iban-field`
-- Import: `import { IBAN_LENGTHS, getIbanCountry, isValidIban, IbanField, IbanFieldCountry, IbanFieldInput } from '@/components/ui/iban-field'`
-- Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
-- Registry Deps: @glaze/formatted-input, @glaze/input, @glaze/style
-- When to use: Paying bank accounts in Europe, the Middle East, and other IBAN regions; Saving payout accounts for suppliers or staff abroad
-- Alternatives: CreditCardField (Entering the credit card that pays); Input (Account numbers that are not IBANs)
-
-**IbanField Props:**
-- `value: string` — IBAN without spaces, in capitals; empty string while blank (controlled)
-- `defaultValue: string` = `''` — Initial IBAN when uncontrolled
-- `onValueChange: (value: string, eventDetails: IbanFieldChangeEventDetails) => void` — Called on every change
-- `countries: readonly string[]` — Accepts accounts from these countries only, such as `['DE', 'FR']`
-- `locale: string` = `'zh-CN'` — Language of the country name
-- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
-- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
-- `id: string` — The id of the input
-- `name: string` — Identifies the field when a form is submitted
-- `disabled: boolean`
-- `readOnly: boolean`
-- `required: boolean`
-
-**Data Attributes:** `data-invalid` (Present on the input when the number is wrong or unfinished and focus has left)
-
-## Select — `@glaze/select`
-
-Dropdown select control with option groups and search.
-- Install: `npx shadcn@latest add @glaze/select`
-- Import: `import { Select, SelectFilterProvider, useSelectFilter, SelectTrigger, SelectValue, SelectContent, SelectList, SelectInput, SelectClear, SelectEmpty, SelectItem, SelectGroup, SelectLabel, SelectSeparator } from '@/components/ui/select'`
-- Base UI: `@base-ui/react/select` (https://base-ui.com/react/components/select)
-- Registry Deps: @glaze/input, @glaze/motion, @glaze/style
-- When to use: Single or multiple selection from fixed options, collapsed afterward with the result shown on the trigger; Form fields such as status, country, role, or sort order; Longer lists: wrap it in SelectFilterProvider to add a search box at the top of the dropdown
-- Alternatives: Combobox (Typing directly into the field to find an option, or multi-select tags (ComboboxTagInput)); Listbox (Options that stay visible on the page and are not submitted with a form); Autocomplete (Allowing arbitrary user text outside the suggestion list); SegmentedControl (2–4 short options that are faster to click inline); Menu (Items execute actions or commands instead of selecting a form value)
-- Keys: `Space / Enter / ↓` Open the option list · `↑ / ↓` Highlight the previous or next option · `Enter` Select the highlighted option and close the list. In multiple mode, toggle the option and keep the list open · `Esc` Close the list and keep the current selection · `A–Z` Filter the open list inside SelectFilterProvider
-
-**SelectTrigger Props:**
-- `size: 'sm' | 'md'` = `'md'` — Height: sm 32px, md 40px
-- `surface: 'soft' | 'white'` = `'soft'` — Background: soft on white cards, white on the page background
-
-**SelectInput Props:**
-- `className: string` — Goes on the input shell
-
-**SelectItem Props:**
-- `description: React.ReactNode` — Extra line of info below the option label
-
-**Data Attributes:** `data-popup-open` (Present when the dropdown list is open), `data-highlighted` (Present on the keyboard- or pointer-highlighted item), `data-selected` (Present on the currently selected item), `data-starting-style` (Present on the initial enter animation frame), `data-ending-style` (Present on the final exit animation frame)
-
-## Listbox — `@glaze/listbox`
-
-Always-visible option list for single or multiple selection.
-- Install: `npx shadcn@latest add @glaze/listbox`
-- Import: `import { Listbox, ListboxLabel, ListboxList, ListboxItem, ListboxGroup, ListboxGroupLabel } from '@/components/ui/listbox'`
-- Base UI: `@base-ui/react/listbox` (https://base-ui.com/react/components/listbox)
-- Registry Deps: @glaze/style
-- When to use: Options that stay visible in a card, sidebar, or settings page and are picked with one click; Range selection, modifier-key multi-select, or arrow-key switching like a file list
-- Alternatives: Select (Values submitted with a form, or lists that should collapse to save space); RadioGroup (2–6 mutually exclusive options in a form); CheckboxGroup (Options in a form that can be checked together); Menu (Items that run an action instead of selecting a value); SortableList (Changing the order of the items)
-- Keys: `↑ / ↓` Move focus. Use ← / → in a horizontal list · `Home / End` Jump to the first or last option · `Space / Enter` Select the focused option, or toggle it in multiple mode · `Shift + ↑ / Shift + ↓` Grow or shrink the selected range in multiple mode · `A–Z` Jump to the option starting with the typed text
-
-**ListboxList Props:**
-- `className: string`
-
-**ListboxItem Props:**
-- `description: React.ReactNode` — Extra line of info below the option label
-
-**Data Attributes:** `data-selected` (Present on a selected option), `data-highlighted` (Present on the focused option), `data-disabled` (Present when the option or the whole list is disabled), `data-orientation` (List orientation (vertical | horizontal))
-
-## Combobox — `@glaze/combobox`
-
-Searchable dropdown select supporting single and multiple values.
-- Install: `npx shadcn@latest add @glaze/combobox`
-- Import: `import { Combobox, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxContent, ComboboxList, ComboboxEmpty, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxSeparator, ComboboxCollection, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxTagInput, useComboboxAnchor } from '@/components/ui/combobox'`
-- Base UI: `@base-ui/react/combobox` (https://base-ui.com/react/components/combobox)
-- Registry Deps: @glaze/input, @glaze/motion, @glaze/style
-- When to use: Finding an option mainly by typing, where the input itself is the entry point and values stay constrained to the list; Multi-select chip input (ComboboxTagInput)
-- Alternatives: Select (Opening a list first, with search only as an aid (SelectFilterProvider)); Autocomplete (Free-text entry where suggestions are optional hints); Command (Global search, page navigation, or command execution)
-- Keys: `↑ / ↓` Move the highlight through filtered results · `Enter` Select the highlighted item or toggle it in multiple mode. ComboboxTagInput adds the typed text as a tag · `Backspace` When the input is empty, remove the last chip. In ComboboxTagInput, press once to mark the last tag and again to remove it · `Esc` Close the dropdown list
-
-**ComboboxInput Props:**
-- `className: string` — Goes on the input shell
-- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
-- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
-- `showIcon: boolean` = `true` — Search icon on the left
-- `showTrigger: boolean` = `true` — Expand button on the right
-- `showClear: boolean` = `true` — Clear button on the right when there is a value
-
-**ComboboxChips Props:**
-- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
-
-**ComboboxChip Props:**
-- `showRemove: boolean` = `true` — Remove button on the right of a chip
-
-**ComboboxTagInput Props:**
-- `value: string[]` — Entered chips (controlled)
-- `defaultValue: string[]` = `[]` — Default chips (uncontrolled)
-- `onValueChange: (tags: string[]) => void` — Chips change callback
-- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
-- `placeholder: string` = `'输入后按回车添加…'` — Input placeholder
-- `delimiters: RegExp` = `/[,，;\n]+/` — Separators that split input on paste or typing; defaults to comma, semicolon and newline
-- `validate: (tag: string) => boolean` — Custom validator; items returning false stay in the input, marked invalid
-- `onReject: (rejections: TagRejection[]) => void` — Called with the items that were not added, and why
-- `maxTags: number` — Max number of chips
-- `allowDuplicates: boolean` = `false` — Allows duplicate values
-- `disabled: boolean` = `false`
-
-**Data Attributes:** `data-popup-open` (Present when the options popup is open), `data-highlighted` (Present on the highlighted option), `data-selected` (Present on a selected option), `data-invalid` (Present when ComboboxTagInput holds text that failed validation)
-
 ## TriggerMenu — `@glaze/trigger-menu`
 
 Suggestions at the caret, opened by typing a character such as @ or /.
@@ -2267,26 +2263,6 @@ Suggestions at the caret, opened by typing a character such as @ or /.
 - `children: React.ReactNode`
 
 **Data Attributes:** `data-popup-open` (Present while the suggestions are open), `data-highlighted` (Present on the highlighted suggestion), `data-disabled` (Present on disabled suggestions or a disabled input)
-
-## Autocomplete — `@glaze/autocomplete`
-
-Text input that shows matching suggestions as you type.
-- Install: `npx shadcn@latest add @glaze/autocomplete`
-- Import: `import { Autocomplete, AutocompleteInput, AutocompleteClear, AutocompleteContent, AutocompleteList, AutocompleteEmpty, AutocompleteItem, AutocompleteGroup, AutocompleteLabel, AutocompleteSeparator, AutocompleteCollection } from '@/components/ui/autocomplete'`
-- Base UI: `@base-ui/react/autocomplete` (https://base-ui.com/react/components/autocomplete)
-- Registry Deps: @glaze/input, @glaze/motion, @glaze/style
-- When to use: Search boxes, email inputs, or custom tags where users can keep any typed text; Dropdown suggestions assist typing without restricting the final value
-- Alternatives: Combobox (Values must come from a predefined set, disallowing arbitrary text); Select (Few options where keyboard filtering is unnecessary); TriggerMenu (Suggestions only for the part typed after @ or / inside longer text)
-- Keys: `↑ / ↓` Move the highlight through suggestions · `Enter` Fill the input with the highlighted suggestion · `Esc` Dismiss the suggestion list
-
-**AutocompleteInput Props:**
-- `className: string` — Goes on the input shell
-- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
-- `size: InputSize` = `'md'` — Height: sm 32px, md 40px
-- `showIcon: boolean` = `true` — Search icon on the left
-- `showClear: boolean` = `false` — Clear button on the right when there is input
-
-**Data Attributes:** `data-popup-open` (Present when the suggestion list is open), `data-highlighted` (Present on the highlighted suggestion)
 
 ## Command — `@glaze/command`
 
@@ -2368,30 +2344,128 @@ Site navigation bar with expandable dropdown panels.
 
 **Data Attributes:** `data-popup-open` (Present when the navigation panel is open), `data-active` (Present on the active navigation link)
 
-## EmojiPicker — `@glaze/emoji-picker`
+## Tabs — `@glaze/tabs`
 
-Emoji panel with search, categories, and skin tones.
-- Install: `npx shadcn@latest add @glaze/emoji-picker`
-- Import: `import { EmojiPicker, EmojiPickerSearch, EmojiPickerCategories, EmojiPickerList, EmojiPickerFooter, EmojiPickerPreview, EmojiPickerSkinTone } from '@/components/ui/emoji-picker'`
-- Registry Deps: @glaze/input, @glaze/style
-- When to use: Adding emoji to chat and comments, or reacting to messages; Choosing an icon for a page, group, or status
-- Alternatives: TriggerMenu (Suggesting emoji at the caret after typing :); ToggleGroup (Only a few fixed reactions are offered)
-- Keys: `← → ↑ ↓` Move between emoji · `Enter` Pick the emoji · `Space` Open skin tones when the emoji has them · `A–Z` Return to the search box and filter
+Tabbed interface for switching between content views.
+- Install: `npx shadcn@latest add @glaze/tabs`
+- Import: `import { Tabs, TabsList, TabsIndicator, TabsTrigger, TabsContent } from '@/components/ui/tabs'`
+- Base UI: `@base-ui/react/tabs` (https://base-ui.com/react/components/tabs)
+- Registry Deps: @glaze/style
+- When to use: Switch between mutually exclusive content panels (TabPanel) within the same page
+- Alternatives: SegmentedControl (Switching filters or chart timeframes without dedicated TabPanels); Accordion (Vertically stacked sections that can be expanded together for comparison); Sidebar (App-level multi-page route navigation); Carousel (Swiping through a set of similar items)
+- Keys: `← / →` Move focus between horizontal tabs · `Home / End` Jump to the first or last tab · `Enter / Space` Activate the focused tab (in manual activation mode)
 
-**EmojiPicker Props:**
-- `onEmojiSelect: (emoji: string, details: EmojiDetails) => void` — Called with the emoji character and its details
-- `emojiData: Picker.EmojiDataInput` = `loadEmojiData` — Emoji names and search words: an object, or a loader defined outside the component. Chinese by default
-- `suggestedEmojisMode: Picker.SuggestionModeValue` = `'recent'` — Which emojis fill the first group: last used or most used
-- `skinTone: EmojiSkinTone` — Current skin tone; use with `onSkinToneChange`
-- `onSkinToneChange: Picker.SkinToneChangeHandler` — Called when another skin tone is picked
-- `customEmojis: Picker.CustomEmoji[]` — Your own images, shown as an extra group
-- `labels: Partial<Picker.PickerLabels>` — Interface text; anything left out keeps the default
+**Data Attributes:** `data-active` (Present on the active tab trigger), `data-orientation` (Layout orientation (horizontal | vertical))
 
-**EmojiPickerSearch Props:**
-- `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
-- `size: InputSize` = `'sm'` — Height: sm 32px, md 40px
+## Sidebar — `@glaze/sidebar`
 
-**Data Attributes:** `data-epr-active` (Present on the hovered or focused emoji and the current category), `data-epr-part` (Name of an inner element, for styling)
+Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.
+- Install: `npx shadcn@latest add @glaze/sidebar`
+- Import: `import { useSidebar, SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarRail, SidebarHeader, SidebarFooter, SidebarContent, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarGroupAction, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarMenuCollapsible, SidebarMenuCollapsibleTrigger, SidebarMenuCollapsibleContent, SidebarMenuSkeleton } from '@/components/ui/sidebar'`
+- Registry Deps: @glaze/button, @glaze/motion, @glaze/popover, @glaze/skeleton, @glaze/style, @glaze/tooltip
+- When to use: Persistent app-level left navigation with desktop collapse and automatic mobile drawer behavior
+- Alternatives: Drawer (Temporary detail or filter panels dismissed after use); NavigationMenu (Horizontal top-level site navigation)
+- Keys: `Enter / Space` Toggle the sidebar when its trigger has focus · `⌘B / Ctrl+B` Toggle the sidebar. Use shortcut to change the key. Set it to false or enable contained to disable the shortcut
+
+**SidebarProvider Props:**
+- `defaultOpen: boolean` = `true` — Initial expanded state when uncontrolled
+- `open: boolean` — Whether it is expanded on desktop
+- `onOpenChange: (open: boolean) => void`
+- `openMobile: boolean` — Whether the mobile drawer is open
+- `onOpenMobileChange: (open: boolean) => void`
+- `variant: SidebarVariant` = `'floating'` — Appearance, shared by Sidebar and SidebarInset
+- `shortcut: string | false` = `'b'` — Shortcut letter paired with ⌘ or Ctrl. Disabled when false or when contained is enabled
+- `contained: boolean` = `false` — Placed in a bounded container (e.g. a docs preview) instead of filling the viewport
+
+**Sidebar Props:**
+- `side: SidebarSide` = `'left'` — Docking side
+- `variant: SidebarVariant` — Appearance; follows SidebarProvider when omitted
+- `collapsible: SidebarCollapsible` = `'icon'` — Desktop collapse mode: icon collapses to an icon rail, offcanvas hides it completely, none doesn't collapse
+
+**SidebarMenuButton Props:**
+- `isActive: boolean` = `false` — Current page
+- `size: SidebarMenuButtonSize` = `'default'`
+- `tooltip: React.ReactNode` — Tooltip shown on hover when collapsed to the icon rail, usually the menu name
+
+**SidebarMenuAction Props:**
+- `showOnHover: boolean` = `false` — Shown only while hovering the menu item
+
+**SidebarMenuSubButton Props:**
+- `isActive: boolean` = `false`
+- `size: 'sm' | 'md'` = `'md'`
+
+**SidebarMenuCollapsible Props:**
+- `className: string`
+
+**SidebarMenuCollapsibleTrigger Props:**
+- `isActive: boolean` = `false` — The submenu contains the current page
+- `size: 'default' | 'sm'` = `'default'`
+
+**SidebarMenuSkeleton Props:**
+- `showIcon: boolean` = `true` — Shows an icon placeholder
+
+**Data Attributes:** `data-state` (Desktop sidebar state (expanded | collapsed)), `data-collapsible` (Collapse mode (icon | offcanvas | "")), `data-variant` (Appearance variant (floating | sidebar | inset)), `data-side` (Anchored side (left | right)), `data-active` (Present on the active route menu item)
+
+## Breadcrumb — `@glaze/breadcrumb`
+
+Navigation trail showing the current page hierarchy.
+- Install: `npx shadcn@latest add @glaze/breadcrumb`
+- Import: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from '@/components/ui/breadcrumb'`
+- Registry Deps: @glaze/style
+- When to use: Hierarchies 3+ levels deep (folders, file browsers, nested settings) to show location and jump back up
+- Alternatives: Tabs (Sibling views at the same hierarchy level); Stepper (Sequential multi-step workflows); OverflowList (The path is too long and its middle levels should fold)
+
+**Breadcrumb Props:**
+- `aria-label: string` — Screen reader label
+
+## Pagination — `@glaze/pagination`
+
+Standalone pill pagination with first, last, and ellipsis truncation.
+- Install: `npx shadcn@latest add @glaze/pagination`
+- Import: `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationFirst, PaginationLast, PaginationEllipsis, getPaginationRange } from '@/components/ui/pagination'`
+- Registry Deps: @glaze/motion, @glaze/style
+- When to use: Server-paginated lists, search results, or card grids with explicit page numbers and navigation
+- Alternatives: DataTable (Full-featured data table with built-in sorting, filtering, pagination, and bulk actions)
+
+**Pagination Props:**
+- `size: PaginationSize` = `'sm'` — Page button size
+
+**PaginationLink Props:**
+- `isActive: boolean` = `false` — Whether this is the current page
+- `size: PaginationSize` — Overrides the size of the parent Pagination
+
+**PaginationPrevious Props:**
+- `size: PaginationSize`
+
+**PaginationNext Props:**
+- `size: PaginationSize`
+
+**PaginationFirst Props:**
+- `size: PaginationSize`
+
+**PaginationLast Props:**
+- `size: PaginationSize`
+
+**Data Attributes:** `data-size` (Page item size (sm | md)), `data-active` (Present on the active page item)
+
+## Stepper — `@glaze/stepper`
+
+Horizontal or vertical step flow with summaries for completed steps.
+- Install: `npx shadcn@latest add @glaze/stepper`
+- Import: `import { Stepper, StepperItem, StepperSeparator, StepperIndicator, StepperContent, StepperTitle, StepperDescription, StepperSummary } from '@/components/ui/stepper'`
+- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: Multi-step wizards, approval pipelines, or import flows showing current step and completion status
+- Alternatives: Timeline (Historical event logs rather than workflow progress); Tabs (Independent panels that can be visited in any order); Questionnaire (Each step is a question that collects an answer)
+
+**Stepper Props:**
+- `activeStep: number` (required) — Current step index (0-based)
+- `orientation: StepperOrientation` = `'horizontal'` — Orientation
+- `hue: Hue` — Accent color
+
+**StepperItem Props:**
+- `step: number` (required) — Step index (0-based)
+
+**Data Attributes:** `data-orientation` (Layout orientation (horizontal | vertical)), `data-status` (Step status (complete | active | pending))
 
 ## Dialog — `@glaze/dialog`
 
@@ -2504,6 +2578,84 @@ Brief label displayed on hover or focus.
 
 **Data Attributes:** `data-open` (Present when the tooltip is visible), `data-instant` (Skips open delay when moving continuously between tooltips)
 
+## FloatingPanel — `@glaze/floating-panel`
+
+Window that can be dragged, resized, and folded while the page stays usable.
+- Install: `npx shadcn@latest add @glaze/floating-panel`
+- Import: `import { FloatingPanel, FloatingPanelTrigger, FloatingPanelContent, FloatingPanelHeader, FloatingPanelHandle, FloatingPanelTitle, FloatingPanelDescription, FloatingPanelActions, FloatingPanelCollapse, FloatingPanelMaximize, FloatingPanelClose, FloatingPanelBody, FloatingPanelFooter } from '@/components/ui/floating-panel'`
+- Base UI: `@base-ui/react/dialog` (https://base-ui.com/react/components/dialog)
+- Registry Deps: @glaze/motion, @glaze/style
+- When to use: Notes, calls, assistants, and inspectors used next to the page; People choose where the window sits and how big it is
+- Alternatives: Dialog (It must be dealt with before going on); Drawer (It stays docked to one side of the screen); Popover (It belongs to a button and closes after use)
+- Keys: `← → ↑ ↓` Move the panel while the handle has focus; hold Shift for bigger steps · `Home / End` Dock to the left or right edge · `PageUp / PageDown` Dock to the top or bottom edge · `Esc` Close the panel
+
+**FloatingPanel Props:**
+- `position: FloatingPanelPosition` — Position (controlled)
+- `defaultPosition: FloatingPanelPosition` — Initial position; without it, FloatingPanelContent's `placement` decides
+- `onPositionChange: (position: FloatingPanelPosition) => void` — Called when a move or resize ends, not on every frame
+- `size: FloatingPanelSize` — Size (controlled)
+- `defaultSize: FloatingPanelSize` = `DEFAULT_SIZE` — Initial size
+- `onSizeChange: (size: FloatingPanelSize) => void` — Called when a resize ends
+- `collapsed: boolean` — Folded to the header (controlled)
+- `defaultCollapsed: boolean` = `false`
+- `onCollapsedChange: (collapsed: boolean) => void`
+- `maximized: boolean` — Filling the bounds (controlled)
+- `defaultMaximized: boolean` = `false`
+- `onMaximizedChange: (maximized: boolean) => void`
+- `children: React.ReactNode`
+
+**FloatingPanelContent Props:**
+- `container: HTMLElement | React.RefObject<HTMLElement | null>` — Element the panel lives in and can't leave; it needs `position: relative`. The window when omitted
+- `placement: FloatingPanelPlacement` — Where the panel opens the first time
+- `inset: number` — Gap kept from the edges (px)
+- `snapDistance: number` — Sticks to an edge when dropped this close to it (px); 0 turns it off
+- `resizable: boolean` — Shows handles on every edge and corner
+- `minSize: FloatingPanelSize` — Smallest size when resizing
+- `maxSize: FloatingPanelSize` — Largest size when resizing; the bounds always apply too
+- `className: string`
+- `style: React.CSSProperties`
+
+**Data Attributes:** `data-collapsed` (Present while folded to the header), `data-maximized` (Present while filling its bounds), `data-gesture` (Present while moving or resizing), `data-open` (Present while open)
+
+## Skeleton — `@glaze/skeleton`
+
+Loading placeholder block that adapts to the surrounding card tone.
+- Install: `npx shadcn@latest add @glaze/skeleton`
+- Import: `import { Skeleton, SkeletonText } from '@/components/ui/skeleton'`
+- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: Async loading placeholder matching a known layout to prevent layout shift; Automatically adapts placeholder tone inside any pastel or dark Tile
+- Alternatives: Progress (Tasks with measurable completion percentage (upload, import, export)); EmptyState (Loading has finished and returned no results); AspectRatio (Images or video only need space reserved at a fixed ratio)
+
+**Skeleton Props:**
+- `variant: SkeletonVariant` = `'pulse'` — Animation: pulse fades in and out, shimmer sweeps a highlight
+- `shape: SkeletonShape` = `'pill'` — Corner shape: pill, box inner radius, circle, tile card radius
+
+**SkeletonText Props:**
+- `lines: number` = `3` — Number of placeholder lines
+- `variant: SkeletonVariant` = `'pulse'` — Animation
+
+**Data Attributes:** `data-variant` (Animation style (pulse | shimmer)), `data-shape` (Border radius shape (pill | box | circle | tile))
+
+## EmptyState — `@glaze/empty-state`
+
+Placeholder view with prompt and actions for empty lists, tables, or chats.
+- Install: `npx shadcn@latest add @glaze/empty-state`
+- Import: `import { EmptyState, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from '@/components/ui/empty-state'`
+- Registry Deps: @glaze/feature-icon, @glaze/style, @glaze/tile, @glaze/tokens
+- When to use: Placeholder message and next-step actions when lists, tables, searches, or chats are empty; Consistent replacement for ad-hoc centered empty blocks
+- Alternatives: Alert (Top-level warning or error notice when primary page content is still present); Skeleton (Data is still loading and not yet confirmed empty)
+
+**EmptyState Props:**
+- `size: EmptyStateSize` = `'md'` — Size: sm for tables or compact cards, md default, lg for full pages
+- `surface: EmptyStateSurface` = `'transparent'` — Surface: transparent blends into the container, soft has a light gray background
+
+**EmptyStateIcon Props:**
+- `icon: FeatureIconProps['icon']` — Kubai icon component or a single-color icon element; uses the default icon when omitted and there are no children
+- `hue: Hue` = `'accent'` — Icon color
+- `surface: FeatureIconProps['surface']` = `'tinted'` — Backplate style
+
+**Data Attributes:** `data-size` (Size preset (sm | md | lg)), `data-surface` (Surface background (transparent | soft))
+
 ## Toast — `@glaze/toast`
 
 Corner notification overlay with automatic stacking.
@@ -2580,24 +2732,6 @@ Usage and quota gauge that shifts color automatically at thresholds.
 **MeterValue Props:**
 - `children: React.ReactNode | ((formattedValue: string, value: number) => React.ReactNode)` — Displayed text; shows the percentage when omitted
 
-## Avatar — `@glaze/avatar`
-
-User avatar and avatar group with text fallback on image load failure.
-- Install: `npx shadcn@latest add @glaze/avatar`
-- Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar'`
-- Base UI: `@base-ui/react/avatar` (https://base-ui.com/react/components/avatar)
-- Registry Deps: @glaze/style, @glaze/tokens
-
-**Avatar Props:**
-- `hue: Hue` = `'accent'` — Background color when there is no image
-- `size: AvatarSize` = `'md'` — Size: xs 24px, sm 32px, md 40px, lg 48px
-- `className: string`
-
-**AvatarGroupCount Props:**
-- `size: AvatarSize` = `'md'` — Same size as the avatars in the group
-
-**Data Attributes:** `data-size` (Current size (xs | sm | md | lg))
-
 ## Alert — `@glaze/alert`
 
 Inline status banner supporting 5 semantic states and action buttons.
@@ -2613,65 +2747,6 @@ Inline status banner supporting 5 semantic states and action buttons.
 - `variant: AlertVariant` = `'soft'` — Surface strength: soft light pastel background, tinted slightly deeper pastel background
 
 **Data Attributes:** `data-status` (Semantic status (normal | warning | error | info | disabled)), `data-variant` (Surface intensity (soft | tinted))
-
-## ActionBar — `@glaze/action-bar`
-
-Floating or inline bulk-action bar shown on multi-selection.
-- Install: `npx shadcn@latest add @glaze/action-bar`
-- Import: `import { ActionBar, ActionBarCount, ActionBarActions, ActionBarDismiss } from '@/components/ui/action-bar'`
-- Registry Deps: @glaze/motion, @glaze/style
-- When to use: Floating bottom bulk-action bar after multi-selecting table rows, files, or cards (page- or container-scoped)
-- Alternatives: Toolbar (Fixed persistent toolbar at the top of a region); ContextMenu (Right-click shortcuts for a single record)
-- Keys: `Esc` Bind to clear selection and dismiss the action bar
-
-**ActionBar Props:**
-- `open: boolean` = `true` — Whether the action bar is shown
-- `position: ActionBarPosition` = `'floating'` — Position: floating is a pill floating at the bottom, inline sits in the document flow
-- `scope: ActionBarScope` = `'page'` — Float scope (only with position="floating"): page fixes it to the bottom of the page, container floats it at the bottom of the nearest relative container
-
-**ActionBarCount Props:**
-- `count: number` (required) — Number of selected items
-
-**Data Attributes:** `data-position` (Position mode (floating | inline)), `data-scope` (Floating boundary scope (page | container, applies only when floating))
-
-## FloatingPanel — `@glaze/floating-panel`
-
-Window that can be dragged, resized, and folded while the page stays usable.
-- Install: `npx shadcn@latest add @glaze/floating-panel`
-- Import: `import { FloatingPanel, FloatingPanelTrigger, FloatingPanelContent, FloatingPanelHeader, FloatingPanelHandle, FloatingPanelTitle, FloatingPanelDescription, FloatingPanelActions, FloatingPanelCollapse, FloatingPanelMaximize, FloatingPanelClose, FloatingPanelBody, FloatingPanelFooter } from '@/components/ui/floating-panel'`
-- Base UI: `@base-ui/react/dialog` (https://base-ui.com/react/components/dialog)
-- Registry Deps: @glaze/motion, @glaze/style
-- When to use: Notes, calls, assistants, and inspectors used next to the page; People choose where the window sits and how big it is
-- Alternatives: Dialog (It must be dealt with before going on); Drawer (It stays docked to one side of the screen); Popover (It belongs to a button and closes after use)
-- Keys: `← → ↑ ↓` Move the panel while the handle has focus; hold Shift for bigger steps · `Home / End` Dock to the left or right edge · `PageUp / PageDown` Dock to the top or bottom edge · `Esc` Close the panel
-
-**FloatingPanel Props:**
-- `position: FloatingPanelPosition` — Position (controlled)
-- `defaultPosition: FloatingPanelPosition` — Initial position; without it, FloatingPanelContent's `placement` decides
-- `onPositionChange: (position: FloatingPanelPosition) => void` — Called when a move or resize ends, not on every frame
-- `size: FloatingPanelSize` — Size (controlled)
-- `defaultSize: FloatingPanelSize` = `DEFAULT_SIZE` — Initial size
-- `onSizeChange: (size: FloatingPanelSize) => void` — Called when a resize ends
-- `collapsed: boolean` — Folded to the header (controlled)
-- `defaultCollapsed: boolean` = `false`
-- `onCollapsedChange: (collapsed: boolean) => void`
-- `maximized: boolean` — Filling the bounds (controlled)
-- `defaultMaximized: boolean` = `false`
-- `onMaximizedChange: (maximized: boolean) => void`
-- `children: React.ReactNode`
-
-**FloatingPanelContent Props:**
-- `container: HTMLElement | React.RefObject<HTMLElement | null>` — Element the panel lives in and can't leave; it needs `position: relative`. The window when omitted
-- `placement: FloatingPanelPlacement` — Where the panel opens the first time
-- `inset: number` — Gap kept from the edges (px)
-- `snapDistance: number` — Sticks to an edge when dropped this close to it (px); 0 turns it off
-- `resizable: boolean` — Shows handles on every edge and corner
-- `minSize: FloatingPanelSize` — Smallest size when resizing
-- `maxSize: FloatingPanelSize` — Largest size when resizing; the bounds always apply too
-- `className: string`
-- `style: React.CSSProperties`
-
-**Data Attributes:** `data-collapsed` (Present while folded to the header), `data-maximized` (Present while filling its bounds), `data-gesture` (Present while moving or resizing), `data-open` (Present while open)
 
 ## Confetti — `@glaze/confetti`
 
@@ -2692,18 +2767,119 @@ Throws confetti when something is worth celebrating.
 - `preset: ConfettiPreset` = `'burst'` — Shape of the show
 - `options: ConfettiOptions` — Overrides for canvas-confetti
 
-## Tabs — `@glaze/tabs`
+## RollingNumber — `@glaze/rolling-number`
 
-Tabbed interface for switching between content views.
-- Install: `npx shadcn@latest add @glaze/tabs`
-- Import: `import { Tabs, TabsList, TabsIndicator, TabsTrigger, TabsContent } from '@/components/ui/tabs'`
-- Base UI: `@base-ui/react/tabs` (https://base-ui.com/react/components/tabs)
+Tabular numeric display that smoothly animates value transitions.
+- Install: `npx shadcn@latest add @glaze/rolling-number`
+- Import: `import { RollingNumber } from '@/components/ui/rolling-number'`
+- Registry Deps: @glaze/tokens
+- When to use: Smooth rolling digit transitions for live dashboards, prices, counters, and KPI values; Infers decimal precision automatically with tabular numerals to avoid jitter
+- Alternatives: CountBadge (Small static numeric badges next to nav items or tabs)
+
+**RollingNumber Props:**
+- `value: number` (required) — Value to display; rolls smoothly when it changes
+- `format: Intl.NumberFormatOptions` — Intl.NumberFormat options
+- `locale: string` = `'zh-CN'` — Locale, defaults to zh-CN
+- `prefix: React.ReactNode` — Value prefix, e.g. ¥, +
+- `suffix: React.ReactNode` — Value suffix, e.g. %, ms
+- `colorByTrend: boolean` = `false` — Colors by trend direction (red-up/green-down via TREND_HUES)
+- `animateOnMount: boolean` = `false` — Rolls from 0 to the target value on first mount
+
+**Data Attributes:** `data-trend` (Direction of change (up | down | flat))
+
+## KeyValueList — `@glaze/key-value-list`
+
+Key-value property list with copy and masked secrets that can load on demand.
+- Install: `npx shadcn@latest add @glaze/key-value-list`
+- Import: `import { KeyValueList, KeyValueItem, KeyValueLabel, KeyValueValue, KeyValueSecret } from '@/components/ui/key-value-list'`
+- Registry Deps: @glaze/copy-button, @glaze/motion, @glaze/style, @glaze/tile
+- When to use: Read-only property lists for object details, ticket metadata, environment configs, or secrets; Built-in copy action and masked secret reveal (KeyValueSecret), with the plaintext fetched only when revealed
+- Alternatives: Table (Comparing multiple homogeneous records across rows and columns); JsonViewer (Inspecting raw JSON payloads with arbitrary nesting depth)
+
+**KeyValueList Props:**
+- `layout: KeyValueLayout` = `'list'` — Layout: list separates rows, grid is a compact two-column layout
+
+**KeyValueValue Props:**
+- `copyValue: string` — When passed, a copy button is shown on the right
+- `mono: boolean` = `false` — Uses a monospace font
+
+**KeyValueSecret Props:**
+- `value: string` — Plaintext secret, when it is already on the client
+- `loadValue: () => Promise<string>` — Loads the plaintext on the first reveal or copy; the result is kept until unmount
+- `maskedValue: string` — Text shown while hidden; derived from `value` and `visiblePrefix` when omitted
+- `visiblePrefix: number` = `8` — Length of the plaintext prefix kept visible when the mask is derived from `value`
+- `copyable: boolean` = `true` — Allows copying
+- `revealed: boolean` — Controlled shown state
+- `defaultRevealed: boolean` = `false` — Initial shown state (uncontrolled)
+- `onRevealedChange: (revealed: boolean) => void` — Called when the shown state changes
+- `onLoadError: (error: unknown) => void` — Called when `loadValue` rejects
+- `errorLabel: React.ReactNode` = `'加载失败'` — Text shown when loading fails
+
+**Data Attributes:** `data-layout` (Layout mode (list | grid)), `data-revealed` (Present when a masked secret is revealed), `data-loading` (Present while a masked secret loads its plaintext), `data-error` (Present when loading a masked secret failed)
+
+## JsonViewer — `@glaze/json-viewer`
+
+Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
+- Install: `npx shadcn@latest add @glaze/json-viewer`
+- Import: `import { JsonViewer } from '@/components/ui/json-viewer'`
+- Registry Deps: @glaze/copy-button, @glaze/style
+- When to use: Inspecting webhook payloads, API responses, debug panels, or raw tool-call arguments; Collapsible tree nodes with one-click JSONPath copy
+- Alternatives: KeyValueList (Flat, user-facing property lists); AiCodeBlock (Full source code snippets or CLI output)
+
+**JsonViewer Props:**
+- `data: unknown` (required) — Any JSON data to display
+- `defaultExpandDepth: number` = `2` — Default expanded depth
+- `rootName: string` — Root node name (no key shown when omitted)
+- `surface: 'soft' | 'white'` = `'soft'` — Surface: soft light gray block, white plain white block
+
+**Data Attributes:** `data-surface` (Surface background (soft | white))
+
+## QrCode — `@glaze/qr-code`
+
+Vector QR code with a choice of shape, color, and logo.
+- Install: `npx shadcn@latest add @glaze/qr-code`
+- Import: `import { QrCode, QrCodeLogo, QrCodeOverlay } from '@/components/ui/qr-code'`
+- Registry Deps: @glaze/code-image, @glaze/style, @glaze/tokens
+- When to use: Scan to sign in, join, pay, or connect to Wi-Fi; Codes to print or download; save them with downloadCodeImage
+- Alternatives: Barcode (Shipping labels and product numbers read by a scanner); MatrixCode (Parts, medicine, or tickets that require another format); CopyButton (People open the link on this device)
+
+**QrCode Props:**
+- `value: string` (required) — Text or link in the code
+- `level: QrCodeLevel` — Error correction, from L (7% can be covered) to H (30%). H when there is something on top of the code, otherwise M
+- `shape: QrCodeShape` = `'rounded'` — Shape of the modules
+- `hue: Hue | 'ink'` = `'ink'` — Color of the modules; always the dark shade, so it still scans
+
+**Data Attributes:** `data-invalid` (Present when the content is too long to encode)
+
+## Barcode — `@glaze/barcode`
+
+One-dimensional barcode in Code 128, EAN-13, and other formats.
+- Install: `npx shadcn@latest add @glaze/barcode`
+- Import: `import { Barcode, BarcodeBars, BarcodeValue } from '@/components/ui/barcode'`
 - Registry Deps: @glaze/style
-- When to use: Switch between mutually exclusive content panels (TabPanel) within the same page
-- Alternatives: SegmentedControl (Switching filters or chart timeframes without dedicated TabPanels); Accordion (Vertically stacked sections that can be expanded together for comparison); Sidebar (App-level multi-page route navigation); Carousel (Swiping through a set of similar items)
-- Keys: `← / →` Move focus between horizontal tabs · `Home / End` Jump to the first or last tab · `Enter / Space` Activate the focused tab (in manual activation mode)
+- When to use: Shipping labels, stock tags, and member cards read by a scanner; EAN and UPC codes on product packaging
+- Alternatives: QrCode (People scan it with a phone, or it holds a link); MatrixCode (There is little room for a lot of content)
 
-**Data Attributes:** `data-active` (Present on the active tab trigger), `data-orientation` (Layout orientation (horizontal | vertical))
+**Barcode Props:**
+- `value: string` (required) — Content of the barcode; each format accepts its own characters and length
+- `format: BarcodeFormat` = `'code128'` — Barcode standard: code128 for any text, ean13 / upca for retail goods, itf14 for cartons, gs1-128 for logistics
+
+**Data Attributes:** `data-format` (Barcode format), `data-invalid` (Present when the content does not fit the format)
+
+## MatrixCode — `@glaze/matrix-code`
+
+Data Matrix, Aztec, and PDF417 codes.
+- Install: `npx shadcn@latest add @glaze/matrix-code`
+- Import: `import { MatrixCode } from '@/components/ui/matrix-code'`
+- Registry Deps: @glaze/code-image, @glaze/style
+- When to use: Marks on parts and medicine (Data Matrix); Transit tickets (Aztec), boarding passes and IDs (PDF417)
+- Alternatives: QrCode (No format is required and people scan it with a phone); Barcode (Short numbers read by a scanner)
+
+**MatrixCode Props:**
+- `value: string` (required) — Content of the code
+- `format: MatrixCodeFormat` = `'data-matrix'` — Code standard: data-matrix for small parts and medicine, aztec for tickets, pdf417 for IDs and boarding passes
+
+**Data Attributes:** `data-format` (data-matrix, aztec, or pdf417), `data-invalid` (Present when the content is too long or has unsupported characters)
 
 ## Accordion — `@glaze/accordion`
 
@@ -2730,43 +2906,6 @@ Single expandable and collapsible content section.
 - Keys: `Enter / Space` Toggle expanded / collapsed state
 
 **Data Attributes:** `data-open` (Present when expanded), `data-panel-open` (Present on the trigger when the panel is expanded)
-
-## Toolbar — `@glaze/toolbar`
-
-Horizontal bar of buttons, groups, and separators.
-- Install: `npx shadcn@latest add @glaze/toolbar`
-- Import: `import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarLink, ToolbarInput } from '@/components/ui/toolbar'`
-- Base UI: `@base-ui/react/toolbar` (https://base-ui.com/react/components/toolbar)
-- Registry Deps: @glaze/motion, @glaze/style
-
-**Data Attributes:** `data-orientation` (Layout orientation)
-
-## ScrollArea — `@glaze/scroll-area`
-
-Scrollable container with custom-styled scrollbars.
-- Install: `npx shadcn@latest add @glaze/scroll-area`
-- Import: `import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'`
-- Base UI: `@base-ui/react/scroll-area` (https://base-ui.com/react/components/scroll-area)
-- Registry Deps: @glaze/style
-
-**Data Attributes:** `data-hovering` (Present while the pointer hovers over the scroll area), `data-scrolling` (Present while actively scrolling)
-
-## Separator — `@glaze/separator`
-
-Horizontal or vertical dividing line.
-- Install: `npx shadcn@latest add @glaze/separator`
-- Import: `import { Separator } from '@/components/ui/separator'`
-- Base UI: `@base-ui/react/separator` (https://base-ui.com/react/components/separator)
-- Registry Deps: @glaze/style
-
-**Data Attributes:** `data-orientation` (horizontal | vertical)
-
-## DirectionProvider — `@glaze/direction-provider`
-
-Sets left-to-right (LTR) or right-to-left (RTL) reading direction.
-- Install: `npx shadcn@latest add @glaze/direction-provider`
-- Import: `import { DirectionProvider } from '@/components/ui/direction-provider'`
-- Base UI: `@base-ui/react/direction-provider` (https://base-ui.com/react/components/direction-provider)
 
 ## Table — `@glaze/table`
 
@@ -2831,84 +2970,6 @@ Data table built on TanStack Table with sorting, search, filters, selection, and
 
 **Data Attributes:** `data-density` (Table row density (compact | comfortable | spacious)), `data-state` (Set to selected on checked rows)
 
-## Sidebar — `@glaze/sidebar`
-
-Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.
-- Install: `npx shadcn@latest add @glaze/sidebar`
-- Import: `import { useSidebar, SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarRail, SidebarHeader, SidebarFooter, SidebarContent, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarGroupAction, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarMenuCollapsible, SidebarMenuCollapsibleTrigger, SidebarMenuCollapsibleContent, SidebarMenuSkeleton } from '@/components/ui/sidebar'`
-- Registry Deps: @glaze/button, @glaze/motion, @glaze/popover, @glaze/skeleton, @glaze/style, @glaze/tooltip
-- When to use: Persistent app-level left navigation with desktop collapse and automatic mobile drawer behavior
-- Alternatives: Drawer (Temporary detail or filter panels dismissed after use); NavigationMenu (Horizontal top-level site navigation)
-- Keys: `Enter / Space` Toggle the sidebar when its trigger has focus · `⌘B / Ctrl+B` Toggle the sidebar. Use shortcut to change the key. Set it to false or enable contained to disable the shortcut
-
-**SidebarProvider Props:**
-- `defaultOpen: boolean` = `true` — Initial expanded state when uncontrolled
-- `open: boolean` — Whether it is expanded on desktop
-- `onOpenChange: (open: boolean) => void`
-- `openMobile: boolean` — Whether the mobile drawer is open
-- `onOpenMobileChange: (open: boolean) => void`
-- `variant: SidebarVariant` = `'floating'` — Appearance, shared by Sidebar and SidebarInset
-- `shortcut: string | false` = `'b'` — Shortcut letter paired with ⌘ or Ctrl. Disabled when false or when contained is enabled
-- `contained: boolean` = `false` — Placed in a bounded container (e.g. a docs preview) instead of filling the viewport
-
-**Sidebar Props:**
-- `side: SidebarSide` = `'left'` — Docking side
-- `variant: SidebarVariant` — Appearance; follows SidebarProvider when omitted
-- `collapsible: SidebarCollapsible` = `'icon'` — Desktop collapse mode: icon collapses to an icon rail, offcanvas hides it completely, none doesn't collapse
-
-**SidebarMenuButton Props:**
-- `isActive: boolean` = `false` — Current page
-- `size: SidebarMenuButtonSize` = `'default'`
-- `tooltip: React.ReactNode` — Tooltip shown on hover when collapsed to the icon rail, usually the menu name
-
-**SidebarMenuAction Props:**
-- `showOnHover: boolean` = `false` — Shown only while hovering the menu item
-
-**SidebarMenuSubButton Props:**
-- `isActive: boolean` = `false`
-- `size: 'sm' | 'md'` = `'md'`
-
-**SidebarMenuCollapsible Props:**
-- `className: string`
-
-**SidebarMenuCollapsibleTrigger Props:**
-- `isActive: boolean` = `false` — The submenu contains the current page
-- `size: 'default' | 'sm'` = `'default'`
-
-**SidebarMenuSkeleton Props:**
-- `showIcon: boolean` = `true` — Shows an icon placeholder
-
-**Data Attributes:** `data-state` (Desktop sidebar state (expanded | collapsed)), `data-collapsible` (Collapse mode (icon | offcanvas | "")), `data-variant` (Appearance variant (floating | sidebar | inset)), `data-side` (Anchored side (left | right)), `data-active` (Present on the active route menu item)
-
-## Resizable — `@glaze/resizable`
-
-Split-pane layout with draggable resize handles.
-- Install: `npx shadcn@latest add @glaze/resizable`
-- Import: `import { ResizablePanelGroup, ResizablePanel, ResizableHandle, ResizableSeparatorOverlay, useDefaultLayout, useGroupRef, usePanelRef, useParentGroup, useParentPanel } from '@/components/ui/resizable'`
-- Registry Deps: @glaze/style, @glaze/tokens
-- When to use: Workbenches, IDEs, split mail views, or log viewers where users drag handles to resize panes
-- Alternatives: Grid (Responsive Bento card layouts without manual drag resizing)
-- Keys: `← / →` Resize side-by-side panels with the handle focused · `↑ / ↓` Resize stacked panels with the handle focused · `Home / End` Move the handle to its minimum or maximum position · `Enter` Collapse or restore the panel before the handle if it is collapsible
-
-**ResizablePanelGroup Props:**
-- `orientation: ResizableOrientation` = `'horizontal'` — Panel direction: horizontal (side by side) or vertical (stacked)
-- `className: string` — Custom class name for the outer container
-
-**ResizablePanel Props:**
-- `className: string` — Class name for the panel content (react-resizable-panels v4 applies it to the inner flex child)
-
-**ResizableHandle Props:**
-- `withHandle: boolean` = `false` — Whether to show a pill handle with a grip icon in the middle of the separator
-- `variant: ResizableHandleVariant` = `'line'` — Separator style: line (thin line), pill (soft pill track), gap (transparent gap, for separating cards)
-- `hue: Hue` = `'accent'` — Accent color on hover, focus and drag
-- `className: string` — Custom class name for the separator container
-
-**ResizableSeparatorOverlay Props:**
-- `hue: Hue` = `'accent'` — Accent color of the preview line
-- `className: string` — Custom class name for the preview line
-
-**Data Attributes:** `data-orientation` (Panel group orientation (horizontal | vertical)), `data-variant` (Resize handle visual variant (line | pill | gap)), `data-separator` (Handle interaction state (inactive | hover | focus | active | disabled)), `data-separator-overlay` (Deferred preview line state (active | inactive))
-
 ## Carousel — `@glaze/carousel`
 
 Horizontal or vertical set of slides to swipe through, built on Embla.
@@ -2933,48 +2994,6 @@ Horizontal or vertical set of slides to swipe through, built on Embla.
 
 **Data Attributes:** `data-orientation` (Scroll direction (horizontal | vertical)), `data-active` (Present on the indicator of the current position)
 
-## Breadcrumb — `@glaze/breadcrumb`
-
-Navigation trail showing the current page hierarchy.
-- Install: `npx shadcn@latest add @glaze/breadcrumb`
-- Import: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from '@/components/ui/breadcrumb'`
-- Registry Deps: @glaze/style
-- When to use: Hierarchies 3+ levels deep (folders, file browsers, nested settings) to show location and jump back up
-- Alternatives: Tabs (Sibling views at the same hierarchy level); Stepper (Sequential multi-step workflows); OverflowList (The path is too long and its middle levels should fold)
-
-**Breadcrumb Props:**
-- `aria-label: string` — Screen reader label
-
-## Pagination — `@glaze/pagination`
-
-Standalone pill pagination with first, last, and ellipsis truncation.
-- Install: `npx shadcn@latest add @glaze/pagination`
-- Import: `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationFirst, PaginationLast, PaginationEllipsis, getPaginationRange } from '@/components/ui/pagination'`
-- Registry Deps: @glaze/motion, @glaze/style
-- When to use: Server-paginated lists, search results, or card grids with explicit page numbers and navigation
-- Alternatives: DataTable (Full-featured data table with built-in sorting, filtering, pagination, and bulk actions)
-
-**Pagination Props:**
-- `size: PaginationSize` = `'sm'` — Page button size
-
-**PaginationLink Props:**
-- `isActive: boolean` = `false` — Whether this is the current page
-- `size: PaginationSize` — Overrides the size of the parent Pagination
-
-**PaginationPrevious Props:**
-- `size: PaginationSize`
-
-**PaginationNext Props:**
-- `size: PaginationSize`
-
-**PaginationFirst Props:**
-- `size: PaginationSize`
-
-**PaginationLast Props:**
-- `size: PaginationSize`
-
-**Data Attributes:** `data-size` (Page item size (sm | md)), `data-active` (Present on the active page item)
-
 ## Timeline — `@glaze/timeline`
 
 Vertical chronological event list.
@@ -2992,25 +3011,6 @@ Vertical chronological event list.
 - `color: string` — Overrides the dot color (CSS color or variable)
 
 **Data Attributes:** `data-status` (Event node status (normal | warning | error | info | disabled))
-
-## Stepper — `@glaze/stepper`
-
-Horizontal or vertical step flow with summaries for completed steps.
-- Install: `npx shadcn@latest add @glaze/stepper`
-- Import: `import { Stepper, StepperItem, StepperSeparator, StepperIndicator, StepperContent, StepperTitle, StepperDescription, StepperSummary } from '@/components/ui/stepper'`
-- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
-- When to use: Multi-step wizards, approval pipelines, or import flows showing current step and completion status
-- Alternatives: Timeline (Historical event logs rather than workflow progress); Tabs (Independent panels that can be visited in any order); Questionnaire (Each step is a question that collects an answer)
-
-**Stepper Props:**
-- `activeStep: number` (required) — Current step index (0-based)
-- `orientation: StepperOrientation` = `'horizontal'` — Orientation
-- `hue: Hue` — Accent color
-
-**StepperItem Props:**
-- `step: number` (required) — Step index (0-based)
-
-**Data Attributes:** `data-orientation` (Layout orientation (horizontal | vertical)), `data-status` (Step status (complete | active | pending))
 
 ## TreeView — `@glaze/tree-view`
 

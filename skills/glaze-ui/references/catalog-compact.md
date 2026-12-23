@@ -296,82 +296,94 @@
 
 ## 4. UI Components (142)
 
-### UI — Primitives & Layout
+### UI — Layout
 - `grid` (`Grid`): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
 - `tile` (`Tile`): Container for all cards with 15 tones and 5 grid sizes and a hairline border.
 - `aspect-ratio` (`AspectRatio`): Container with a fixed width-to-height ratio for images, video, or maps.
+- `overflow-list` (`OverflowList`): Single row that folds the items that do not fit into a +N button.
+- `scroll-area` (`ScrollArea`): Scrollable container with custom-styled scrollbars.
+- `separator` (`Separator`): Horizontal or vertical dividing line.
+- `direction-provider` (`DirectionProvider`): Sets left-to-right (LTR) or right-to-left (RTL) reading direction.
+- `resizable` (`Resizable`): Split-pane layout with draggable resize handles.
+
+### UI — Buttons & Actions
+- `button` (`Button`): Pill-shaped button in 7 variants with ButtonGroup composition.
+- `theme-toggle` (`ThemeToggle`): Control for switching between light, dark, and system themes.
+- `toggle` (`Toggle`): Two-state pressable button for actions like bold, favorite, or pin.
+- `toggle-group` (`ToggleGroup`): Group of toggle buttons supporting single or multiple selection.
+- `copy-button` (`CopyButton`): Button that copies text and shows whether the copy worked.
+- `hold-button` (`HoldButton`): Press-and-hold confirmation button to guard destructive actions.
+- `swipe-to-confirm` (`SwipeToConfirm`): Track whose thumb must be dragged to the end to run an action.
+- `action-bar` (`ActionBar`): Floating or inline bulk-action bar shown on multi-selection.
+- `toolbar` (`Toolbar`): Horizontal bar of buttons, groups, and separators.
+
+### UI — Labels & Icons
 - `status-pill` (`StatusPill`): Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
 - `hue-tag` (`HueTag`): Compact tag in 9 pastel hues.
-- `overflow-list` (`OverflowList`): Single row that folds the items that do not fit into a +N button.
 - `status-dot` (`StatusDot`): Indicator dot for online or alert states, with optional pulse animation.
 - `count-badge` (`CountBadge`): Compact badge for displaying numeric counts.
 - `item-icon` (`ItemIcon`): Tinted icon badge for list rows and inline headings.
 - `feature-icon` (`FeatureIcon`): Glaze icon container for primary card visuals and feature entries.
-- `textarea` (`Textarea`): Multi-line text input field.
-- `segmented-control` (`SegmentedControl`): Pill-shaped switcher for selecting one option from a small set.
-- `skeleton` (`Skeleton`): Loading placeholder block that adapts to the surrounding card tone.
-- `empty-state` (`EmptyState`): Placeholder view with prompt and actions for empty lists, tables, or chats.
 - `kbd` (`Kbd`): A label for keys and key combinations. Bind shortcuts in your app.
-- `rolling-number` (`RollingNumber`): Tabular numeric display that smoothly animates value transitions.
-- `key-value-list` (`KeyValueList`): Key-value property list with copy and masked secrets that can load on demand.
-- `json-viewer` (`JsonViewer`): Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
-- `qr-code` (`QrCode`): Vector QR code with a choice of shape, color, and logo.
-- `barcode` (`Barcode`): One-dimensional barcode in Code 128, EAN-13, and other formats.
-- `matrix-code` (`MatrixCode`): Data Matrix, Aztec, and PDF417 codes.
+- `avatar` (`Avatar`): User avatar and avatar group with text fallback on image load failure.
 
-### UI — Forms & Inputs
-- `button` (`Button`): Pill-shaped button in 7 variants with ButtonGroup composition.
+### UI — Inputs & Forms
+- `textarea` (`Textarea`): Multi-line text input field.
 - `input` (`Input`): Single-line text input with optional leading and trailing addons.
 - `number-field` (`NumberField`): Numeric input with increment/decrement controls, bounds, and unit labels.
 - `otp-field` (`OTPField`): Segmented verification code input with paste support.
-- `time-field` (`TimeField`): Time of day typed one part at a time: hour, minute, and optional seconds.
 - `password-field` (`PasswordField`): Password input with a show / hide button.
-- `checkbox` (`Checkbox`): Checkbox control with indeterminate state support.
-- `checkbox-group` (`CheckboxGroup`): Group of checkboxes with select-all support.
-- `radio` (`Radio`): Radio option used inside a RadioGroup.
-- `radio-group` (`RadioGroup`): Group of mutually exclusive radio options.
-- `theme-toggle` (`ThemeToggle`): Control for switching between light, dark, and system themes.
-- `switch` (`Switch`): Toggle switch with customizable accent hues.
 - `slider` (`Slider`): Single-value or range slider control.
-- `toggle` (`Toggle`): Two-state pressable button for actions like bold, favorite, or pin.
-- `toggle-group` (`ToggleGroup`): Group of toggle buttons supporting single or multiple selection.
 - `field` (`Field`): Composes a label, control, description, and validation message.
 - `fieldset` (`FieldSet`): Grouped form fields with a shared legend.
 - `form` (`Form`): Form wrapper built on TanStack Form with validation and error feedback.
 - `questionnaire` (`Questionnaire`): Form that asks one question at a time, with single choice, multiple choice, and free text answers.
-- `calendar` (`Calendar`): Date calendar supporting single, multiple, and range selection.
-- `copy-button` (`CopyButton`): Button that copies text and shows whether the copy worked.
 - `file-upload` (`FileUpload`): File uploader with drag-and-drop, type/size validation, and progress list.
-- `date-picker` (`DatePicker`): Picks a day or a range of days, in a popup or on the page.
-- `hold-button` (`HoldButton`): Press-and-hold confirmation button to guard destructive actions.
 - `inline-edit` (`InlineEdit`): Click or press Enter to edit text in place without layout shift.
-- `rating` (`Rating`): Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.
-- `color-swatch` (`ColorSwatch`): Compact circular color picker preconfigured with 9 pastel hues.
 - `scrub-slider` (`ScrubSlider`): Row that is a slider end to end, with a number you can also type.
-- `swipe-to-confirm` (`SwipeToConfirm`): Track whose thumb must be dragged to the end to run an action.
-- `color-picker` (`ColorPicker`): Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.
-- `week-picker` (`WeekPicker`): Picks a whole week or several in a row.
-- `month-picker` (`MonthPicker`): Picks a month or a range of months.
-- `quarter-picker` (`QuarterPicker`): Picks a quarter or a range of quarters.
-- `year-picker` (`YearPicker`): Picks a year or a range of years.
 - `phone-field` (`PhoneField`): Phone number with a searchable country picker, grouped as you type.
 - `credit-card-field` (`CreditCardField`): Card number, expiry, and security code, with the network detected.
 - `iban-field` (`IbanField`): International bank account number in groups of four, checked for typos.
 
-### UI — Selection & Menus
+### UI — Selection
+- `segmented-control` (`SegmentedControl`): Pill-shaped switcher for selecting one option from a small set.
+- `checkbox` (`Checkbox`): Checkbox control with indeterminate state support.
+- `checkbox-group` (`CheckboxGroup`): Group of checkboxes with select-all support.
+- `radio` (`Radio`): Radio option used inside a RadioGroup.
+- `radio-group` (`RadioGroup`): Group of mutually exclusive radio options.
+- `switch` (`Switch`): Toggle switch with customizable accent hues.
+- `rating` (`Rating`): Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.
+- `color-swatch` (`ColorSwatch`): Compact circular color picker preconfigured with 9 pastel hues.
+- `color-picker` (`ColorPicker`): Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.
 - `select` (`Select`): Dropdown select control with option groups and search.
 - `listbox` (`Listbox`): Always-visible option list for single or multiple selection.
 - `combobox` (`Combobox`): Searchable dropdown select supporting single and multiple values.
-- `trigger-menu` (`TriggerMenu`): Suggestions at the caret, opened by typing a character such as @ or /.
 - `autocomplete` (`Autocomplete`): Text input that shows matching suggestions as you type.
+- `emoji-picker` (`EmojiPicker`): Emoji panel with search, categories, and skin tones.
+
+### UI — Date & Time
+- `time-field` (`TimeField`): Time of day typed one part at a time: hour, minute, and optional seconds.
+- `calendar` (`Calendar`): Date calendar supporting single, multiple, and range selection.
+- `date-picker` (`DatePicker`): Picks a day or a range of days, in a popup or on the page.
+- `week-picker` (`WeekPicker`): Picks a whole week or several in a row.
+- `month-picker` (`MonthPicker`): Picks a month or a range of months.
+- `quarter-picker` (`QuarterPicker`): Picks a quarter or a range of quarters.
+- `year-picker` (`YearPicker`): Picks a year or a range of years.
+
+### UI — Navigation & Menus
+- `trigger-menu` (`TriggerMenu`): Suggestions at the caret, opened by typing a character such as @ or /.
 - `command` (`Command`): A palette for finding pages and running commands.
 - `menu` (`Menu`): Dropdown menu triggered by a button, with optional search.
 - `context-menu` (`ContextMenu`): Menu opened by right-clicking a target area.
 - `menubar` (`Menubar`): Desktop-style top menu bar.
 - `navigation-menu` (`NavigationMenu`): Site navigation bar with expandable dropdown panels.
-- `emoji-picker` (`EmojiPicker`): Emoji panel with search, categories, and skin tones.
+- `tabs` (`Tabs`): Tabbed interface for switching between content views.
+- `sidebar` (`Sidebar`): Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.
+- `breadcrumb` (`Breadcrumb`): Navigation trail showing the current page hierarchy.
+- `pagination` (`Pagination`): Standalone pill pagination with first, last, and ellipsis truncation.
+- `stepper` (`Stepper`): Horizontal or vertical step flow with summaries for completed steps.
 
-### UI — Overlays & Feedback
+### UI — Overlays
 - `dialog` (`Dialog`): Centered modal dialog.
 - `alert-dialog` (`AlertDialog`): Confirmation dialog for irreversible actions; backdrop clicks do not dismiss it.
 - `drawer` (`Drawer`): Slide-out panel anchored to a viewport edge.
@@ -379,32 +391,30 @@
 - `preview-card` (`PreviewCard`): Hover-triggered preview card for links.
 - `lightbox` (`Lightbox`): Full-screen image viewer opened from thumbnails, with zoom and gallery navigation.
 - `tooltip` (`Tooltip`): Brief label displayed on hover or focus.
+- `floating-panel` (`FloatingPanel`): Window that can be dragged, resized, and folded while the page stays usable.
+
+### UI — Feedback
+- `skeleton` (`Skeleton`): Loading placeholder block that adapts to the surrounding card tone.
+- `empty-state` (`EmptyState`): Placeholder view with prompt and actions for empty lists, tables, or chats.
 - `toast` (`Toast`): Corner notification overlay with automatic stacking.
 - `progress` (`Progress`): Linear, circular, and segmented progress indicators.
 - `meter` (`Meter`): Usage and quota gauge that shifts color automatically at thresholds.
-- `avatar` (`Avatar`): User avatar and avatar group with text fallback on image load failure.
 - `alert` (`Alert`): Inline status banner supporting 5 semantic states and action buttons.
-- `action-bar` (`ActionBar`): Floating or inline bulk-action bar shown on multi-selection.
-- `floating-panel` (`FloatingPanel`): Window that can be dragged, resized, and folded while the page stays usable.
 - `confetti` (`Confetti`): Throws confetti when something is worth celebrating.
 
-### UI — Navigation & Structure
-- `tabs` (`Tabs`): Tabbed interface for switching between content views.
+### UI — Data Display
+- `rolling-number` (`RollingNumber`): Tabular numeric display that smoothly animates value transitions.
+- `key-value-list` (`KeyValueList`): Key-value property list with copy and masked secrets that can load on demand.
+- `json-viewer` (`JsonViewer`): Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy.
+- `qr-code` (`QrCode`): Vector QR code with a choice of shape, color, and logo.
+- `barcode` (`Barcode`): One-dimensional barcode in Code 128, EAN-13, and other formats.
+- `matrix-code` (`MatrixCode`): Data Matrix, Aztec, and PDF417 codes.
 - `accordion` (`Accordion`): Stack of collapsible content panels.
 - `collapsible` (`Collapsible`): Single expandable and collapsible content section.
-- `toolbar` (`Toolbar`): Horizontal bar of buttons, groups, and separators.
-- `scroll-area` (`ScrollArea`): Scrollable container with custom-styled scrollbars.
-- `separator` (`Separator`): Horizontal or vertical dividing line.
-- `direction-provider` (`DirectionProvider`): Sets left-to-right (LTR) or right-to-left (RTL) reading direction.
 - `table` (`Table`): Base table with three row densities and optional sticky header.
 - `data-table` (`DataTable`): Data table built on TanStack Table with sorting, search, filters, selection, and pagination.
-- `sidebar` (`Sidebar`): Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.
-- `resizable` (`Resizable`): Split-pane layout with draggable resize handles.
 - `carousel` (`Carousel`): Horizontal or vertical set of slides to swipe through, built on Embla.
-- `breadcrumb` (`Breadcrumb`): Navigation trail showing the current page hierarchy.
-- `pagination` (`Pagination`): Standalone pill pagination with first, last, and ellipsis truncation.
 - `timeline` (`Timeline`): Vertical chronological event list.
-- `stepper` (`Stepper`): Horizontal or vertical step flow with summaries for completed steps.
 - `tree-view` (`TreeView`): Hierarchical tree with expand/collapse, indent guides, and checkboxes.
 - `sortable-list` (`SortableList`): List people reorder by dragging or from the keyboard.
 

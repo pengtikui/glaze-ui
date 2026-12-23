@@ -14,7 +14,7 @@
     "@glaze/date-picker-root"
   ],
   "categories": [
-    "inputs"
+    "datetime"
   ],
   "files": [
     {

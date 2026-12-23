@@ -13,7 +13,7 @@
     "@glaze/motion"
   ],
   "categories": [
-    "selection"
+    "navigation"
   ],
   "files": [
     {
