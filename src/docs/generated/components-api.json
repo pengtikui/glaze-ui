@@ -4652,6 +4652,13 @@
           "cnTitle": "表单字段",
           "when": "只需单个带标签与错误提示的控件包装",
           "whenEn": "Wrapping a single control with a label and error message"
+        },
+        {
+          "slug": "questionnaire",
+          "title": "Questionnaire",
+          "cnTitle": "问卷",
+          "when": "一次只显示一题，答完再到下一题",
+          "whenEn": "Showing one question at a time, each answered before the next"
         }
       ]
     },
@@ -5064,6 +5071,446 @@
       ]
     },
     "sourceCode": "import * as React from 'react'\nimport {\n  createFormHook,\n  createFormHookContexts,\n  formOptions,\n  revalidateLogic,\n  useField,\n  useForm,\n  useStore,\n  type AnyFieldApi,\n  type AnyFormApi,\n  type DeepKeys,\n  type DeepValue,\n  type FieldApi,\n  type FormOptions,\n  type ReactFormExtendedApi,\n} from '@tanstack/react-form'\nimport { cn } from 'cn'\nimport { Alert } from '@/components/ui/alert'\nimport { Button, type ButtonProps } from '@/components/ui/button'\n\nexport {\n  createFormHook,\n  createFormHookContexts,\n  formOptions,\n  revalidateLogic,\n  useField,\n  useForm,\n  useStore,\n}\n\nexport type {\n  AnyFieldApi,\n  AnyFormApi,\n  DeepKeys,\n  DeepValue,\n  FieldApi,\n  FormOptions,\n  ReactFormExtendedApi,\n}\n\n// ============================================================================\n// Contexts & Utilities\n// ============================================================================\n\nexport type FormErrorVisibility = 'touched' | 'blurred' | 'submitted' | 'always'\n\nconst FormContext = React.createContext<AnyFormApi | null>(null)\n\nexport interface FormFieldContextValue {\n  /** Base DOM id shared by label, control, description and error message */\n  id: string\n  /** Control element id bound to FormLabel htmlFor */\n  controlId: string\n  /** Description element id for aria-describedby */\n  descriptionId: string\n  /** Error message element id for aria-describedby */\n  messageId: string\n  /** TanStack Form field name */\n  name: string\n  /** Bound TanStack Form field API instance */\n  field?: AnyFieldApi\n  /** Whether the field should display its invalid state */\n  invalid: boolean\n  /** Whether an async field validator is currently running */\n  isValidating: boolean\n  /** Normalized error messages from the field's validation meta */\n  errors: string[]\n  /** Whether the field item is marked disabled */\n  disabled: boolean\n}\n\nconst FormItemContext = React.createContext<FormFieldContextValue | null>(null)\n\n/**\n * Normalize a TanStack Form error entry (string, Standard Schema issue object, or Error)\n * into a displayable message string.\n */\nexport function formatFormError(error: unknown): string | null {\n  if (error == null || error === false) return null\n  if (typeof error === 'string') {\n    const trimmed = error.trim()\n    return trimmed.length > 0 ? trimmed : null\n  }\n  if (typeof error === 'object' && 'message' in error) {\n    const message = (error as { message?: unknown }).message\n    if (typeof message === 'string' && message.trim().length > 0) {\n      return message.trim()\n    }\n  }\n  if (error instanceof Error && error.message.trim().length > 0) {\n    return error.message.trim()\n  }\n  return String(error)\n}\n\n/**\n * Extract deduplicated, human-readable error strings from a TanStack Form field.\n */\nexport function getFieldErrors(field?: AnyFieldApi): string[] {\n  if (!field) return []\n  const rawErrors = field.state.meta.errors ?? []\n  const messages: string[] = []\n  const seen = new Set<string>()\n\n  for (const entry of rawErrors) {\n    const items = Array.isArray(entry) ? entry : [entry]\n    for (const item of items) {\n      const formatted = formatFormError(item)\n      if (formatted && !seen.has(formatted)) {\n        seen.add(formatted)\n        messages.push(formatted)\n      }\n    }\n  }\n\n  return messages\n}\n\n/**\n * Determine whether a TanStack Form field should currently display invalid styling & errors.\n */\nexport function isFieldInvalid(\n  field?: AnyFieldApi,\n  visibility: FormErrorVisibility = 'touched',\n): boolean {\n  if (!field) return false\n  const errors = getFieldErrors(field)\n  if (errors.length === 0) return false\n\n  const meta = field.state.meta\n  const hasSubmitted = (field.form?.state?.submissionAttempts ?? 0) > 0\n  const hasServerError = Boolean(meta.errorMap?.onServer)\n\n  if (hasServerError) return true\n\n  switch (visibility) {\n    case 'always':\n      return true\n    case 'submitted':\n      return hasSubmitted\n    case 'blurred':\n      return meta.isBlurred || hasSubmitted\n    case 'touched':\n    default:\n      return meta.isTouched || hasSubmitted\n  }\n}\n\n/**\n * Access the TanStack Form instance provided by the nearest `<Form form={form}>`.\n */\nexport function useFormContext(): AnyFormApi {\n  const form = React.useContext(FormContext)\n  if (!form) {\n    throw new Error('useFormContext must be used within a <Form form={form}> component.')\n  }\n  return form\n}\n\n/**\n * Access the current field metadata & accessibility ids inside `<FormItem>`.\n */\nexport function useFormField(): FormFieldContextValue {\n  const ctx = React.useContext(FormItemContext)\n  if (!ctx) {\n    throw new Error('useFormField must be used within a <FormItem> component.')\n  }\n  return ctx\n}\n\n// ============================================================================\n// Form Container\n// ============================================================================\n\nexport interface FormProps extends Omit<React.ComponentProps<'form'>, 'onSubmit'> {\n  /** TanStack Form instance created with `useForm()` */\n  form?: AnyFormApi\n  /** Optional submit event handler invoked alongside `form.handleSubmit()` */\n  onSubmit?: React.FormEventHandler<HTMLFormElement>\n  /** Disable native browser validation popups (defaults to `true` when `form` is provided) */\n  noValidate?: boolean\n}\n\nexport function Form({\n  form,\n  noValidate,\n  onSubmit,\n  onReset,\n  className,\n  children,\n  ...props\n}: FormProps) {\n  const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {\n    if (form) {\n      event.preventDefault()\n      event.stopPropagation()\n      onSubmit?.(event)\n      void form.handleSubmit()\n      return\n    }\n    onSubmit?.(event)\n  }\n\n  const handleReset: React.FormEventHandler<HTMLFormElement> = (event) => {\n    if (form) {\n      event.preventDefault()\n      form.reset()\n      onReset?.(event)\n      return\n    }\n    onReset?.(event)\n  }\n\n  const element = (\n    <form\n      data-slot=\"form\"\n      noValidate={noValidate ?? Boolean(form)}\n      onSubmit={handleSubmit}\n      onReset={handleReset}\n      className={cn('flex w-full flex-col gap-4', className)}\n      {...props}\n    >\n      {children}\n    </form>\n  )\n\n  if (!form) return element\n\n  return <FormContext.Provider value={form}>{element}</FormContext.Provider>\n}\n\n// ============================================================================\n// Field Layout & Accessibility Primitives\n// ============================================================================\n\nexport interface FormItemProps extends React.ComponentProps<'div'> {\n  /** TanStack Form field API from `<form.Field>` or `useField()` */\n  field?: AnyFieldApi\n  /** Manually override invalid state */\n  invalid?: boolean\n  /** Mark the field group as disabled */\n  disabled?: boolean\n  /** Control when validation errors become visible */\n  errorVisibility?: FormErrorVisibility\n}\n\nexport function FormItem({\n  field,\n  invalid,\n  disabled = false,\n  errorVisibility = 'touched',\n  className,\n  ...props\n}: FormItemProps) {\n  const reactId = React.useId()\n  const name = field ? String(field.name) : ''\n  const id = name ? `glaze-form-${name}-${reactId}` : `glaze-form-${reactId}`\n  const errors = getFieldErrors(field)\n  const computedInvalid = invalid ?? isFieldInvalid(field, errorVisibility)\n  const isValidating = Boolean(field?.state.meta.isValidating)\n  const isTouched = Boolean(field?.state.meta.isTouched)\n  const isDirty = Boolean(field?.state.meta.isDirty)\n  const isValid = Boolean(field && !computedInvalid && isTouched && errors.length === 0)\n\n  const contextValue = React.useMemo<FormFieldContextValue>(\n    () => ({\n      id,\n      controlId: id,\n      descriptionId: `${id}-description`,\n      messageId: `${id}-message`,\n      name,\n      field,\n      invalid: computedInvalid,\n      isValidating,\n      errors,\n      disabled,\n    }),\n    [id, name, field, computedInvalid, isValidating, errors, disabled],\n  )\n\n  return (\n    <FormItemContext.Provider value={contextValue}>\n      <div\n        data-slot=\"form-item\"\n        data-invalid={computedInvalid ? '' : undefined}\n        data-valid={isValid ? '' : undefined}\n        data-dirty={isDirty ? '' : undefined}\n        data-touched={isTouched ? '' : undefined}\n        data-validating={isValidating ? '' : undefined}\n        data-disabled={disabled ? '' : undefined}\n        className={cn('flex w-full flex-col gap-1.5', className)}\n        {...props}\n      />\n    </FormItemContext.Provider>\n  )\n}\n\nexport interface FormLabelProps extends React.ComponentProps<'label'> {\n  /** Render a visual required indicator next to the label text */\n  required?: boolean\n}\n\nexport function FormLabel({\n  required = false,\n  htmlFor,\n  className,\n  children,\n  ...props\n}: FormLabelProps) {\n  const item = React.useContext(FormItemContext)\n\n  return (\n    <label\n      data-slot=\"form-label\"\n      htmlFor={htmlFor ?? item?.controlId}\n      data-invalid={item?.invalid ? '' : undefined}\n      className={cn(\n        'inline-flex items-center gap-1 text-sm font-semibold text-glaze-n900',\n        className,\n      )}\n      {...props}\n    >\n      {children}\n      {required && (\n        <span data-slot=\"form-label-required\" aria-hidden=\"true\" className=\"text-glaze-coral-500\">\n          *\n        </span>\n      )}\n    </label>\n  )\n}\n\nexport interface FormControlProps {\n  /** Single Glaze input/control element (e.g. Input, Textarea, Select) */\n  // eslint-disable-next-line @typescript-eslint/no-explicit-any\n  children: React.ReactElement<any>\n}\n\nexport function FormControl({ children }: FormControlProps) {\n  const item = React.useContext(FormItemContext)\n\n  if (!item || !React.isValidElement(children)) {\n    return children\n  }\n\n  const existingProps = children.props as Record<string, unknown>\n  const existingDescribedBy =\n    typeof existingProps['aria-describedby'] === 'string'\n      ? existingProps['aria-describedby']\n      : undefined\n  const describedBy = [\n    existingDescribedBy,\n    item.descriptionId,\n    item.invalid ? item.messageId : undefined,\n  ]\n    .filter(Boolean)\n    .join(' ')\n\n  return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {\n    id: existingProps.id ?? item.controlId,\n    'aria-invalid': existingProps['aria-invalid'] ?? (item.invalid || undefined),\n    'aria-describedby': describedBy || undefined,\n    'data-invalid': existingProps['data-invalid'] ?? (item.invalid ? '' : undefined),\n  })\n}\n\nexport interface FormDescriptionProps extends React.ComponentProps<'p'> {}\n\nexport function FormDescription({ className, id, ...props }: FormDescriptionProps) {\n  const item = React.useContext(FormItemContext)\n\n  return (\n    <p\n      data-slot=\"form-description\"\n      id={id ?? item?.descriptionId}\n      className={cn('m-0 text-xs text-glaze-n600', className)}\n      {...props}\n    />\n  )\n}\n\nexport interface FormMessageProps extends React.ComponentProps<'p'> {\n  /** Optional TanStack Form field override when rendered outside `<FormItem>` */\n  field?: AnyFieldApi\n  /** Control when validation errors become visible (used when `field` prop is passed directly) */\n  errorVisibility?: FormErrorVisibility\n  /** Join all error messages instead of showing only the first */\n  showAll?: boolean\n  /** Optional hint shown while an async field validator is pending */\n  validatingText?: React.ReactNode\n}\n\nexport function FormMessage({\n  field: fieldProp,\n  errorVisibility = 'touched',\n  showAll = false,\n  validatingText,\n  id,\n  className,\n  children,\n  ...props\n}: FormMessageProps) {\n  const item = React.useContext(FormItemContext)\n  const errors = fieldProp ? getFieldErrors(fieldProp) : (item?.errors ?? [])\n  const invalid = fieldProp\n    ? isFieldInvalid(fieldProp, errorVisibility)\n    : (item?.invalid ?? false)\n  const isValidating = fieldProp\n    ? Boolean(fieldProp.state.meta.isValidating)\n    : (item?.isValidating ?? false)\n\n  if (children != null) {\n    return (\n      <p\n        data-slot=\"form-message\"\n        role=\"alert\"\n        id={id ?? item?.messageId}\n        className={cn('m-0 text-xs font-medium text-glaze-coral-700', className)}\n        {...props}\n      >\n        {children}\n      </p>\n    )\n  }\n\n  if (isValidating && validatingText) {\n    return (\n      <p\n        data-slot=\"form-message\"\n        data-validating=\"\"\n        id={id ?? item?.messageId}\n        className={cn('m-0 text-xs text-glaze-n600', className)}\n        {...props}\n      >\n        {validatingText}\n      </p>\n    )\n  }\n\n  if (!invalid || errors.length === 0) {\n    return null\n  }\n\n  const text = showAll ? errors.join('；') : errors[0]\n\n  return (\n    <p\n      data-slot=\"form-message\"\n      role=\"alert\"\n      id={id ?? item?.messageId}\n      className={cn('m-0 text-xs font-medium text-glaze-coral-700', className)}\n      {...props}\n    >\n      {text}\n    </p>\n  )\n}\n\n// ============================================================================\n// Form-Level Reactive Components (Errors, Subscribe, Submit, Reset)\n// ============================================================================\n\nexport interface FormErrorsProps extends React.ComponentProps<'div'> {\n  /** Optional TanStack Form instance (defaults to nearest `<Form form={form}>`) */\n  form?: AnyFormApi\n}\n\nfunction FormErrorsBound({\n  form,\n  className,\n  children,\n  ...props\n}: FormErrorsProps & { form: AnyFormApi }) {\n  const rawErrors = useStore(form.store, (state) => state.errors)\n\n  const messages = React.useMemo(() => {\n    const list: string[] = []\n    const seen = new Set<string>()\n    for (const entry of rawErrors ?? []) {\n      const items = Array.isArray(entry) ? entry : [entry]\n      for (const item of items) {\n        const formatted = formatFormError(item)\n        if (formatted && !seen.has(formatted)) {\n          seen.add(formatted)\n          list.push(formatted)\n        }\n      }\n    }\n    return list\n  }, [rawErrors])\n\n  if (children == null && messages.length === 0) return null\n\n  return (\n    <Alert\n      data-slot=\"form-errors\"\n      status=\"error\"\n      variant=\"tinted\"\n      className={cn('flex-col gap-1 rounded-control px-3.5 py-2.5 text-sm font-medium text-glaze-coral-700', className)}\n      {...props}\n    >\n      {children ??\n        messages.map((msg) => (\n          <p key={msg} className=\"m-0\">\n            {msg}\n          </p>\n        ))}\n    </Alert>\n  )\n}\n\nexport function FormErrors({ form: formProp, ...props }: FormErrorsProps) {\n  const contextForm = React.useContext(FormContext)\n  const resolvedForm = formProp ?? contextForm\n  if (!resolvedForm) return null\n  return <FormErrorsBound form={resolvedForm} {...props} />\n}\n\nexport interface FormSubscribeProps<TSelected = unknown> {\n  /** Optional TanStack Form instance (defaults to nearest `<Form form={form}>`) */\n  form?: AnyFormApi\n  /** Selector deriving the subscribed slice from `form.state` */\n  selector: (state: AnyFormApi['state']) => TSelected\n  /** Render callback receiving the selected form state slice */\n  children: (state: TSelected) => React.ReactNode\n}\n\nexport function FormSubscribe<TSelected = unknown>({\n  form: formProp,\n  selector,\n  children,\n}: FormSubscribeProps<TSelected>) {\n  const contextForm = React.useContext(FormContext)\n  const resolvedForm = formProp ?? contextForm\n  if (!resolvedForm) {\n    throw new Error('FormSubscribe must be used inside <Form form={form}> or receive a `form` prop.')\n  }\n  const selected = useStore(resolvedForm.store, selector)\n  return <>{children(selected)}</>\n}\n\nexport interface FormSubmitProps extends Omit<ButtonProps, 'form'> {\n  /** Optional TanStack Form instance (defaults to nearest `<Form form={form}>`) */\n  form?: AnyFormApi\n  /** Text shown while submitting; omit it to show a spinner that keeps the button width */\n  pendingText?: React.ReactNode\n  /** Also disable the submit button whenever `form.state.canSubmit` is false */\n  disableWhenInvalid?: boolean\n}\n\nfunction FormSubmitBound({\n  form,\n  pendingText,\n  disableWhenInvalid = false,\n  disabled,\n  loading = false,\n  focusableWhenDisabled = true,\n  children,\n  ...props\n}: FormSubmitProps & { form: AnyFormApi }) {\n  const canSubmit = useStore(form.store, (state) => state.canSubmit)\n  const isSubmitting = useStore(form.store, (state) => state.isSubmitting)\n\n  const showsPendingText = isSubmitting && pendingText != null\n  const isDisabled = Boolean(\n    disabled || showsPendingText || (disableWhenInvalid && !canSubmit),\n  )\n\n  return (\n    <Button\n      data-slot=\"form-submit\"\n      type=\"submit\"\n      loading={loading || (isSubmitting && !showsPendingText)}\n      disabled={isDisabled}\n      focusableWhenDisabled={focusableWhenDisabled}\n      data-submitting={isSubmitting ? '' : undefined}\n      {...props}\n    >\n      {showsPendingText ? pendingText : children}\n    </Button>\n  )\n}\n\nexport function FormSubmit({\n  form: formProp,\n  pendingText,\n  disableWhenInvalid = false,\n  ...props\n}: FormSubmitProps) {\n  const contextForm = React.useContext(FormContext)\n  const resolvedForm = formProp ?? contextForm\n\n  if (!resolvedForm) {\n    return <Button data-slot=\"form-submit\" type=\"submit\" {...props} />\n  }\n\n  return (\n    <FormSubmitBound\n      form={resolvedForm}\n      pendingText={pendingText}\n      disableWhenInvalid={disableWhenInvalid}\n      {...props}\n    />\n  )\n}\n\nexport interface FormResetProps extends Omit<ButtonProps, 'form'> {\n  /** Optional TanStack Form instance (defaults to nearest `<Form form={form}>`) */\n  form?: AnyFormApi\n  /** Disable the reset button when the form has no unsaved changes (`!isDirty`) */\n  disableWhenPristine?: boolean\n}\n\nfunction FormResetBound({\n  form,\n  disableWhenPristine = false,\n  variant = 'secondary',\n  disabled,\n  onClick,\n  ...props\n}: FormResetProps & { form: AnyFormApi }) {\n  const isDirty = useStore(form.store, (state) => state.isDirty)\n  const isDisabled = Boolean(disabled || (disableWhenPristine && !isDirty))\n\n  return (\n    <Button\n      data-slot=\"form-reset\"\n      type=\"button\"\n      variant={variant}\n      disabled={isDisabled}\n      onClick={(event) => {\n        form.reset()\n        onClick?.(event)\n      }}\n      {...props}\n    />\n  )\n}\n\nexport function FormReset({\n  form: formProp,\n  disableWhenPristine = false,\n  variant = 'secondary',\n  ...props\n}: FormResetProps) {\n  const contextForm = React.useContext(FormContext)\n  const resolvedForm = formProp ?? contextForm\n\n  if (!resolvedForm) {\n    return <Button data-slot=\"form-reset\" type=\"reset\" variant={variant} {...props} />\n  }\n\n  return (\n    <FormResetBound\n      form={resolvedForm}\n      disableWhenPristine={disableWhenPristine}\n      variant={variant}\n      {...props}\n    />\n  )\n}\n"
+  },
+  "questionnaire": {
+    "slug": "questionnaire",
+    "title": "Questionnaire",
+    "cnTitle": "问卷",
+    "category": "inputs",
+    "kind": "primitive",
+    "description": "一次只问一题的表单，支持单选、多选和自由填写。",
+    "parts": [
+      "Questionnaire",
+      "QuestionnaireProgress",
+      "QuestionnaireItem",
+      "QuestionnaireTitle",
+      "QuestionnaireDescription",
+      "QuestionnaireChoices",
+      "QuestionnaireChoice",
+      "QuestionnaireChoiceDescription",
+      "QuestionnaireInput",
+      "QuestionnaireError",
+      "QuestionnaireActions",
+      "QuestionnairePrevious",
+      "QuestionnaireSkip",
+      "QuestionnaireNext",
+      "QuestionnaireSubmit"
+    ],
+    "dataAttributes": [
+      {
+        "attr": "data-active",
+        "desc": "当前显示的题目",
+        "descEn": "Present on the current question"
+      },
+      {
+        "attr": "data-status",
+        "desc": "题目状态（unanswered | answered | skipped）",
+        "descEn": "Question status (unanswered | answered | skipped)"
+      },
+      {
+        "attr": "data-type",
+        "desc": "选项类型（radio | checkbox）",
+        "descEn": "Choice type (radio | checkbox)"
+      },
+      {
+        "attr": "data-checked",
+        "desc": "选中的选项",
+        "descEn": "Present on selected choices"
+      },
+      {
+        "attr": "data-shortcut",
+        "desc": "选项或按钮对应的按键",
+        "descEn": "Key assigned to a choice or button"
+      },
+      {
+        "attr": "data-filled",
+        "desc": "输入框已填写",
+        "descEn": "Present when the input has text"
+      },
+      {
+        "attr": "data-invalid",
+        "desc": "没作答就前进，或校验未通过",
+        "descEn": "Present after moving on without an answer, or when validation fails"
+      },
+      {
+        "attr": "data-disabled",
+        "desc": "禁用状态",
+        "descEn": "Present when disabled"
+      }
+    ],
+    "cssVars": [
+      "--tile-accent",
+      "--tile-track"
+    ],
+    "descriptionEn": "Form that asks one question at a time, with single choice, multiple choice, and free text answers.",
+    "baseUiUrl": null,
+    "dependencies": [
+      "@phosphor-icons/react",
+      "@shadcn/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/input",
+      "@glaze/kbd",
+      "@glaze/style"
+    ],
+    "guidance": {
+      "whenToUse": [
+        "注册引导、需求收集、满意度调查等一次问一题的流程",
+        "单选、多选和自由填写混排，选答题可以跳过，最后一起提交"
+      ],
+      "whenToUseEn": [
+        "Onboarding, requirement gathering, and satisfaction surveys that ask one question at a time",
+        "Mixes single choice, multiple choice, and free text; optional questions can be skipped, and all answers are submitted together"
+      ],
+      "alternatives": [
+        {
+          "slug": "form",
+          "title": "Form",
+          "cnTitle": "表单",
+          "when": "所有字段要同时看到，或需要逐个字段异步校验",
+          "whenEn": "All fields should be visible at once, or each field needs async validation"
+        },
+        {
+          "slug": "radio-group",
+          "title": "RadioGroup",
+          "cnTitle": "单选框组",
+          "when": "只有一道单选题",
+          "whenEn": "A single one-choice question"
+        },
+        {
+          "slug": "stepper",
+          "title": "Stepper",
+          "cnTitle": "步骤条",
+          "when": "只展示流程走到哪一步，不收集答案",
+          "whenEn": "Only showing which step a flow has reached, without collecting answers"
+        },
+        {
+          "slug": "ai-clarifying-question",
+          "title": "AiClarifyingQuestion",
+          "cnTitle": "AI 澄清提问",
+          "when": "在 AI 对话里追问一个问题，答完收起成一行",
+          "whenEn": "One follow-up question in an AI chat that collapses to a line once answered"
+        }
+      ],
+      "accessibility": {
+        "keys": [
+          {
+            "key": "↑ / ↓",
+            "desc": "移到上一个或下一个答案，单选题同时选中",
+            "descEn": "Move to the previous or next answer; single choice questions also select it"
+          },
+          {
+            "key": "Space",
+            "desc": "选中单选项，或切换复选项",
+            "descEn": "Select a radio or toggle a checkbox"
+          },
+          {
+            "key": "Enter",
+            "desc": "焦点在已选的答案或已填的输入框上时进入下一题，最后一题则提交",
+            "descEn": "On a selected answer or a filled input, go to the next question, or submit on the last one"
+          },
+          {
+            "key": "⌘Enter / Ctrl+Enter",
+            "desc": "在任意位置进入下一题，最后一题则提交",
+            "descEn": "Go to the next question from anywhere, or submit on the last one"
+          },
+          {
+            "key": "← / →",
+            "desc": "焦点不在单选项或输入框里时，回到上一题，或在作答后进入下一题",
+            "descEn": "Outside radios and text inputs, go back one question, or forward once it is answered"
+          },
+          {
+            "key": "A–Z / 1–9",
+            "desc": "设置 shortcuts 后选择对应的答案，输入框中不触发",
+            "descEn": "With shortcuts set, pick the matching answer; ignored while typing in an input"
+          }
+        ],
+        "reducedMotion": "开启减动效时进度条直接到位",
+        "reducedMotionEn": "The progress bar jumps to its new width when reduced motion is on"
+      }
+    },
+    "api": {
+      "exportedComponents": [
+        "Questionnaire",
+        "QuestionnaireProgress",
+        "QuestionnaireItem",
+        "QuestionnaireTitle",
+        "QuestionnaireDescription",
+        "QuestionnaireChoices",
+        "QuestionnaireChoice",
+        "QuestionnaireChoiceDescription",
+        "QuestionnaireInput",
+        "QuestionnaireError",
+        "QuestionnaireActions",
+        "QuestionnairePrevious",
+        "QuestionnaireSkip",
+        "QuestionnaireNext",
+        "QuestionnaireSubmit"
+      ],
+      "sections": [
+        {
+          "name": "Questionnaire",
+          "extends": "React.ComponentProps<typeof QuestionnairePrimitive.Root>",
+          "props": [
+            {
+              "name": "item",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Name of the current question (controlled)",
+              "descriptionZh": "当前题目的 name（受控）"
+            },
+            {
+              "name": "defaultItem",
+              "type": "string",
+              "required": false,
+              "defaultValue": null,
+              "description": "Name of the first question to show (uncontrolled); the first enabled one when omitted",
+              "descriptionZh": "最先显示的题目的 name（非受控），不传时为第一道可用的题"
+            },
+            {
+              "name": "onItemChange",
+              "type": "(item: string) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called with the question's name when the current question changes",
+              "descriptionZh": "切换题目时调用，传入新题目的 name"
+            },
+            {
+              "name": "items",
+              "type": "readonly QuestionnaireItemDefinition[]",
+              "required": false,
+              "defaultValue": null,
+              "description": "Questions in order, matching the rendered ones; lets the server render progress, buttons and shortcut keys",
+              "descriptionZh": "按顺序列出全部题目，与渲染的题目一致；传入后服务端就能渲染进度、按钮和快捷键"
+            },
+            {
+              "name": "shortcuts",
+              "type": "QuestionnaireShortcutMode",
+              "required": false,
+              "defaultValue": null,
+              "description": "Letter or number keys that pick an answer; the key shows on each choice",
+              "descriptionZh": "用字母键或数字键选择答案，按键显示在每个选项上"
+            },
+            {
+              "name": "surface",
+              "type": "QuestionnaireSurface",
+              "required": false,
+              "defaultValue": "'soft'",
+              "description": "Background of choices and inputs: soft on white cards, white on the page background",
+              "descriptionZh": "选项和输入框的背景：白色卡片上用 soft，页面背景上用 white"
+            }
+          ]
+        },
+        {
+          "name": "QuestionnaireProgress",
+          "extends": "Omit<React.ComponentProps<typeof QuestionnairePrimitive.Progress>, 'children' | 'render'>",
+          "props": [
+            {
+              "name": "children",
+              "type": "React.ReactNode | ((state: QuestionnaireProgressState) => React.ReactNode)",
+              "required": false,
+              "defaultValue": null,
+              "description": "Replaces the bar and the count; a function receives the current position",
+              "descriptionZh": "替换进度条和题数；传函数时可拿到当前位置"
+            }
+          ]
+        },
+        {
+          "name": "QuestionnaireItem",
+          "extends": "React.ComponentProps<typeof QuestionnairePrimitive.Item>",
+          "props": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "Unique name of the question; answers are submitted under it",
+              "descriptionZh": "题目的唯一 name，答案以它为字段名提交"
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": "false",
+              "description": "Must be answered; hides the Skip button",
+              "descriptionZh": "必答，并隐藏跳过按钮"
+            },
+            {
+              "name": "multiple",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": "Allows several choices, shown as checkboxes",
+              "descriptionZh": "可选多个答案，选项显示为复选框"
+            },
+            {
+              "name": "invalid",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": "Shows the error and blocks moving on, for your own validation",
+              "descriptionZh": "显示错误并阻止前进，用于自定义校验"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": "Leaves the question out of the order and the count, such as when an earlier answer rules it out",
+              "descriptionZh": "不参与排序和计数，例如前面的答案已经排除了这一题"
+            },
+            {
+              "name": "onStatusChange",
+              "type": "(status: QuestionnaireItemStatus) => void",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called when the question becomes answered, skipped or unanswered",
+              "descriptionZh": "题目变为已答、跳过或未答时调用"
+            }
+          ]
+        },
+        {
+          "name": "QuestionnaireTitle",
+          "extends": "React.ComponentProps<typeof QuestionnairePrimitive.Title>",
+          "props": []
+        },
+        {
+          "name": "QuestionnaireDescription",
+          "extends": "React.ComponentProps<typeof QuestionnairePrimitive.Description>",
+          "props": []
+        },
+        {
+          "name": "QuestionnaireChoices",
+          "extends": "React.ComponentProps<typeof QuestionnairePrimitive.Choices>",
+          "props": []
+        },
+        {
+          "name": "QuestionnaireChoice",
+          "extends": "React.ComponentProps<typeof QuestionnairePrimitive.Choice>",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "Submitted when this choice is selected",
+              "descriptionZh": "选中时提交的值"
+            },
+            {
+              "name": "checked",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": "Selected state (controlled)",
+              "descriptionZh": "选中状态（受控）"
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": null,
+              "description": "Selected at first, and again after a form reset (uncontrolled)",
+              "descriptionZh": "初始选中，表单重置后也恢复为选中（非受控）"
+            },
+            {
+              "name": "onChange",
+              "type": "React.ChangeEventHandler<HTMLInputElement>",
+              "required": false,
+              "defaultValue": null,
+              "description": "Called when this choice is selected or cleared",
+              "descriptionZh": "选中或取消选中时调用"
+            }
+          ]
+        },
+        {
+          "name": "QuestionnaireChoiceDescription",
+          "extends": "React.ComponentProps<'span'>",
+          "props": []
+        },
+        {
+          "name": "QuestionnaireInput",
+          "extends": "React.ComponentProps<typeof QuestionnairePrimitive.Input>",
+          "props": []
+        },
+        {
+          "name": "QuestionnaireError",
+          "extends": "React.ComponentProps<typeof QuestionnairePrimitive.Error>",
+          "props": []
+        },
+        {
+          "name": "QuestionnaireActions",
+          "extends": "React.ComponentProps<'div'>",
+          "props": []
+        },
+        {
+          "name": "QuestionnairePrevious",
+          "extends": "",
+          "props": []
+        },
+        {
+          "name": "QuestionnaireSkip",
+          "extends": "",
+          "props": []
+        },
+        {
+          "name": "QuestionnaireNext",
+          "extends": "",
+          "props": []
+        },
+        {
+          "name": "QuestionnaireSubmit",
+          "extends": "",
+          "props": []
+        }
+      ],
+      "helperInterfaces": [
+        {
+          "name": "QuestionnaireProgressState",
+          "extends": "",
+          "props": [
+            {
+              "name": "current",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": "Position of the current question, starting at 1"
+            },
+            {
+              "name": "total",
+              "type": "number",
+              "required": true,
+              "defaultValue": null,
+              "description": "Number of enabled questions"
+            },
+            {
+              "name": "first",
+              "type": "boolean",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            },
+            {
+              "name": "last",
+              "type": "boolean",
+              "required": true,
+              "defaultValue": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "typeAliases": [
+        {
+          "name": "QuestionnaireSurface",
+          "definition": "'soft' | 'white'",
+          "description": ""
+        }
+      ]
+    },
+    "sourceCode": "import * as React from 'react'\nimport {\n  Questionnaire as QuestionnairePrimitive,\n  type QuestionnaireItemDefinition,\n  type QuestionnaireItemStatus,\n  type QuestionnaireShortcutMode,\n} from '@shadcn/react/questionnaire'\nimport { Check } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button, type ButtonProps } from '@/components/ui/button'\nimport { Input } from '@/components/ui/input'\nimport { Kbd } from '@/components/ui/kbd'\n\nexport type { QuestionnaireItemDefinition, QuestionnaireItemStatus, QuestionnaireShortcutMode }\n\nexport type QuestionnaireSurface = 'soft' | 'white'\n\nexport interface QuestionnaireProps\n  extends React.ComponentProps<typeof QuestionnairePrimitive.Root> {\n  /** Name of the current question (controlled) */\n  item?: string\n  /** Name of the first question to show (uncontrolled); the first enabled one when omitted */\n  defaultItem?: string\n  /** Called with the question's name when the current question changes */\n  onItemChange?: (item: string) => void\n  /** Questions in order, matching the rendered ones; lets the server render progress, buttons and shortcut keys */\n  items?: readonly QuestionnaireItemDefinition[]\n  /** Letter or number keys that pick an answer; the key shows on each choice */\n  shortcuts?: QuestionnaireShortcutMode\n  /** Background of choices and inputs: soft on white cards, white on the page background */\n  surface?: QuestionnaireSurface\n}\n\nconst QuestionnaireContext = React.createContext<QuestionnaireSurface>('soft')\nconst QuestionnaireItemContext = React.createContext({ required: false })\n\n/**\n * A form that asks one question at a time. Answers are submitted under each question's `name`:\n * read them in `onSubmit` with `new FormData(event.currentTarget)`.\n */\nexport function Questionnaire({\n  surface = 'soft',\n  className,\n  onSubmit,\n  ...props\n}: QuestionnaireProps) {\n  return (\n    <QuestionnaireContext.Provider value={surface}>\n      <QuestionnairePrimitive.Root\n        data-slot=\"questionnaire\"\n        className={cn('flex w-full min-w-0 flex-col gap-5', className)}\n        onSubmit={(event) => {\n          // Enter submits from the answers too, so a disabled or loading button has to block it here\n          if (event.currentTarget.querySelector('[data-slot=questionnaire-submit][data-disabled]')) {\n            event.preventDefault()\n            return\n          }\n          onSubmit?.(event)\n        }}\n        {...props}\n      />\n    </QuestionnaireContext.Provider>\n  )\n}\n\nexport interface QuestionnaireProgressState {\n  /** Position of the current question, starting at 1 */\n  current: number\n  /** Number of enabled questions */\n  total: number\n  first: boolean\n  last: boolean\n}\n\nexport interface QuestionnaireProgressProps\n  extends Omit<React.ComponentProps<typeof QuestionnairePrimitive.Progress>, 'children' | 'render'> {\n  /** Replaces the bar and the count; a function receives the current position */\n  children?: React.ReactNode | ((state: QuestionnaireProgressState) => React.ReactNode)\n}\n\nexport function QuestionnaireProgress({\n  className,\n  children,\n  'aria-valuetext': valueText,\n  ...props\n}: QuestionnaireProgressProps) {\n  return (\n    <QuestionnairePrimitive.Progress\n      data-slot=\"questionnaire-progress\"\n      aria-label=\"问卷进度\"\n      className={cn('flex min-h-4 w-full items-center gap-3', className)}\n      {...props}\n      render={(progressProps, state) => (\n        <div\n          {...progressProps}\n          aria-valuetext={\n            valueText ?? (state.total ? `第 ${state.current} 题，共 ${state.total} 题` : undefined)\n          }\n        >\n          {typeof children === 'function'\n            ? children(state)\n            : (children ?? <QuestionnaireProgressBar {...state} />)}\n        </div>\n      )}\n    />\n  )\n}\n\nfunction QuestionnaireProgressBar({ current, total }: QuestionnaireProgressState) {\n  return (\n    <>\n      <span\n        data-slot=\"questionnaire-progress-track\"\n        className=\"h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--tile-track,var(--glaze-track))]\"\n      >\n        <span\n          data-slot=\"questionnaire-progress-indicator\"\n          className=\"block h-full rounded-full bg-[color:var(--tile-accent,var(--glaze-accent-500))] transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none\"\n          style={{ width: `${total ? (current / total) * 100 : 0}%` }}\n        />\n      </span>\n      {total > 0 && (\n        <span\n          data-slot=\"questionnaire-progress-value\"\n          className=\"shrink-0 text-xs font-medium text-glaze-n600\"\n        >\n          {current} / {total}\n        </span>\n      )}\n    </>\n  )\n}\n\nexport interface QuestionnaireItemProps\n  extends React.ComponentProps<typeof QuestionnairePrimitive.Item> {\n  /** Unique name of the question; answers are submitted under it */\n  name: string\n  /** Must be answered; hides the Skip button */\n  required?: boolean\n  /** Allows several choices, shown as checkboxes */\n  multiple?: boolean\n  /** Shows the error and blocks moving on, for your own validation */\n  invalid?: boolean\n  /** Leaves the question out of the order and the count, such as when an earlier answer rules it out */\n  disabled?: boolean\n  /** Called when the question becomes answered, skipped or unanswered */\n  onStatusChange?: (status: QuestionnaireItemStatus) => void\n}\n\n/** One question. Only the current one is visible; the others keep their answers. */\nexport function QuestionnaireItem({\n  required = false,\n  className,\n  ...props\n}: QuestionnaireItemProps) {\n  const ctx = React.useMemo(() => ({ required }), [required])\n  return (\n    <QuestionnaireItemContext.Provider value={ctx}>\n      <QuestionnairePrimitive.Item\n        data-slot=\"questionnaire-item\"\n        required={required}\n        className={cn('m-0 flex min-w-0 flex-col gap-4 border-0 p-0 outline-none', className)}\n        {...props}\n      />\n    </QuestionnaireItemContext.Provider>\n  )\n}\n\n/** The question, read out as the name of the group. */\nexport function QuestionnaireTitle({\n  className,\n  ...props\n}: React.ComponentProps<typeof QuestionnairePrimitive.Title>) {\n  return (\n    <QuestionnairePrimitive.Title\n      data-slot=\"questionnaire-title\"\n      className={cn(\n        // Browsers lay out a legend outside the fieldset's flex box, where `gap` has no effect, unless it floats\n        'float-left w-full p-0 text-base font-semibold text-pretty text-glaze-n900',\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function QuestionnaireDescription({\n  className,\n  ...props\n}: React.ComponentProps<typeof QuestionnairePrimitive.Description>) {\n  return (\n    <QuestionnairePrimitive.Description\n      data-slot=\"questionnaire-description\"\n      className={cn('m-0 -mt-3 text-sm text-pretty text-glaze-n600', className)}\n      {...props}\n    />\n  )\n}\n\n/** Stacks the choices; use `sm:grid-cols-2` in `className` to put short ones side by side. */\nexport function QuestionnaireChoices({\n  className,\n  ...props\n}: React.ComponentProps<typeof QuestionnairePrimitive.Choices>) {\n  return (\n    <QuestionnairePrimitive.Choices\n      data-slot=\"questionnaire-choices\"\n      className={cn('grid min-w-0 gap-2', className)}\n      {...props}\n    />\n  )\n}\n\nexport interface QuestionnaireChoiceProps\n  extends React.ComponentProps<typeof QuestionnairePrimitive.Choice> {\n  /** Submitted when this choice is selected */\n  value: string\n  /** Selected state (controlled) */\n  checked?: boolean\n  /** Selected at first, and again after a form reset (uncontrolled) */\n  defaultChecked?: boolean\n  /** Called when this choice is selected or cleared */\n  onChange?: React.ChangeEventHandler<HTMLInputElement>\n}\n\nconst CHOICE_SURFACE_CLASS: Record<QuestionnaireSurface, string> = {\n  soft: 'bg-glaze-n25 hover:bg-glaze-n150',\n  white: 'bg-glaze-n0 hover:bg-glaze-n25',\n}\n\n/** One answer: a radio, or a checkbox when the question is `multiple`. */\nexport function QuestionnaireChoice({ className, children, ...props }: QuestionnaireChoiceProps) {\n  const surface = React.useContext(QuestionnaireContext)\n  return (\n    <QuestionnairePrimitive.Choice\n      data-slot=\"questionnaire-choice\"\n      className={cn(\n        'group/questionnaire-choice relative flex min-w-0 cursor-pointer items-start gap-2.5 rounded-inner px-4 py-3 text-sm text-glaze-n900 select-none',\n        'transition-[background-color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',\n        CHOICE_SURFACE_CLASS[surface],\n        'data-checked:bg-glaze-accent-100',\n        'has-[>input:focus-visible]:ring-2 has-[>input:focus-visible]:ring-glaze-accent-500 has-[>input:focus-visible]:ring-inset',\n        'data-disabled:pointer-events-none data-disabled:opacity-45',\n        className,\n      )}\n      {...props}\n    >\n      {/* Invisible but full size, so screen readers and browser validation messages find the whole choice */}\n      <QuestionnairePrimitive.ChoiceInput\n        data-slot=\"questionnaire-choice-input\"\n        className=\"pointer-events-none absolute inset-0 m-0 size-full opacity-0\"\n      />\n      <span\n        data-slot=\"questionnaire-choice-indicator\"\n        aria-hidden=\"true\"\n        className={cn(\n          'inline-flex size-5 shrink-0 items-center justify-center rounded-md border-[1.5px] border-glaze-n400 bg-glaze-n0 text-glaze-on-inverse',\n          'transition-[background-color,border-color] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',\n          'group-data-[type=radio]/questionnaire-choice:rounded-full',\n          'group-data-invalid/questionnaire-choice:border-glaze-coral-500',\n          'group-data-checked/questionnaire-choice:border-glaze-n900 group-data-checked/questionnaire-choice:bg-glaze-inverse',\n        )}\n      >\n        <Check\n          size={12}\n          weight=\"bold\"\n          className=\"opacity-0 transition-opacity duration-150 group-data-checked/questionnaire-choice:opacity-100 group-data-[type=radio]/questionnaire-choice:hidden\"\n        />\n        <span className=\"size-2 rounded-full bg-current opacity-0 transition-opacity duration-150 group-data-checked/questionnaire-choice:opacity-100 group-data-[type=checkbox]/questionnaire-choice:hidden\" />\n      </span>\n      <QuestionnairePrimitive.ChoiceLabel\n        data-slot=\"questionnaire-choice-label\"\n        className=\"flex min-w-0 flex-1 flex-col gap-0.5 font-medium\"\n      >\n        {children}\n      </QuestionnairePrimitive.ChoiceLabel>\n      <QuestionnairePrimitive.ChoiceShortcut\n        data-slot=\"questionnaire-choice-shortcut\"\n        render={<Kbd variant={surface === 'white' ? 'soft' : 'raised'} />}\n      />\n    </QuestionnairePrimitive.Choice>\n  )\n}\n\n/** Second line inside a QuestionnaireChoice. */\nexport function QuestionnaireChoiceDescription({\n  className,\n  ...props\n}: React.ComponentProps<'span'>) {\n  return (\n    <span\n      data-slot=\"questionnaire-choice-description\"\n      className={cn('text-sm font-normal text-glaze-n600', className)}\n      {...props}\n    />\n  )\n}\n\n/**\n * Free text answer, alone or below the choices; name it with `aria-label` or a label.\n * Renders an Input; pass `render={<Textarea />}` for longer answers, where Enter starts a new line.\n */\nexport function QuestionnaireInput({\n  render,\n  onKeyDown,\n  ...props\n}: React.ComponentProps<typeof QuestionnairePrimitive.Input>) {\n  const surface = React.useContext(QuestionnaireContext)\n  return (\n    <QuestionnairePrimitive.Input\n      data-slot=\"questionnaire-input\"\n      render={render ?? <Input surface={surface} />}\n      onKeyDown={(event) => {\n        onKeyDown?.(event)\n        // Plain Enter goes to the next question; in a textarea it should only break the line\n        const multiline = (event.target as HTMLElement).tagName === 'TEXTAREA'\n        if (multiline && event.key === 'Enter' && !event.metaKey && !event.ctrlKey) {\n          event.stopPropagation()\n        }\n      }}\n      {...props}\n    />\n  )\n}\n\n/** Shown when moving on without an answer, or while the question is `invalid`. */\nexport function QuestionnaireError({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof QuestionnairePrimitive.Error>) {\n  const { required } = React.useContext(QuestionnaireItemContext)\n  return (\n    <QuestionnairePrimitive.Error\n      data-slot=\"questionnaire-error\"\n      className={cn('m-0 text-xs font-medium text-glaze-coral-700', className)}\n      {...props}\n    >\n      {children ?? (required ? '请先回答这一题' : '请先回答，或跳过这一题')}\n    </QuestionnairePrimitive.Error>\n  )\n}\n\n/** Button row: Previous on one side, the rest on the other. */\nexport function QuestionnaireActions({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"questionnaire-actions\"\n      className={cn('flex min-h-10 flex-wrap items-center justify-end gap-2', className)}\n      {...props}\n    />\n  )\n}\n\n/** Goes back one question; hidden on the first. */\nexport function QuestionnairePrevious({\n  variant = 'secondary',\n  disabled,\n  className,\n  children = '上一题',\n  ...props\n}: ButtonProps) {\n  return (\n    <QuestionnairePrimitive.Previous\n      data-slot=\"questionnaire-previous\"\n      disabled={disabled}\n      render={<Button variant={variant} className={cn('me-auto', className)} {...props} />}\n    >\n      {children}\n    </QuestionnairePrimitive.Previous>\n  )\n}\n\n/** Clears the answer and moves on; hidden when the question is `required`. On the last question it submits. */\nexport function QuestionnaireSkip({\n  variant = 'ghost',\n  disabled,\n  children = '跳过',\n  ...props\n}: ButtonProps) {\n  return (\n    <QuestionnairePrimitive.Skip\n      data-slot=\"questionnaire-skip\"\n      disabled={disabled}\n      render={<Button variant={variant} {...props} />}\n    >\n      {children}\n    </QuestionnairePrimitive.Skip>\n  )\n}\n\n/** Goes to the next question once this one is answered; hidden on the last. */\nexport function QuestionnaireNext({ disabled, children = '下一题', ...props }: ButtonProps) {\n  return (\n    <QuestionnairePrimitive.Next\n      data-slot=\"questionnaire-next\"\n      disabled={disabled}\n      render={<Button {...props} />}\n    >\n      {children}\n    </QuestionnairePrimitive.Next>\n  )\n}\n\n/** Submits all answers; shown only on the last question. */\nexport function QuestionnaireSubmit({ disabled, children = '提交', ...props }: ButtonProps) {\n  return (\n    <QuestionnairePrimitive.Submit\n      data-slot=\"questionnaire-submit\"\n      disabled={disabled}\n      render={<Button {...props} />}\n    >\n      {children}\n    </QuestionnairePrimitive.Submit>\n  )\n}\n"
   },
   "calendar": {
     "slug": "calendar",
@@ -23051,6 +23498,13 @@
           "cnTitle": "建议与任务队列",
           "when": "非阻塞的快捷追问气泡，点一下直接发消息",
           "whenEn": "Non-blocking quick follow-up chips sent immediately on click"
+        },
+        {
+          "slug": "questionnaire",
+          "title": "Questionnaire",
+          "cnTitle": "问卷",
+          "when": "一次要问好几题，逐题作答后一起提交",
+          "whenEn": "Asking several questions in a row and submitting the answers together"
         }
       ],
       "accessibility": {

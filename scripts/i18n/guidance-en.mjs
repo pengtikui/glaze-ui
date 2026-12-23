@@ -520,6 +520,30 @@ export const COMPONENT_GUIDANCE_EN = {
     ],
     alternatives: {
       field: 'Wrapping a single control with a label and error message',
+      questionnaire: 'Showing one question at a time, each answered before the next',
+    },
+  },
+  questionnaire: {
+    whenToUse: [
+      'Onboarding, requirement gathering, and satisfaction surveys that ask one question at a time',
+      'Mixes single choice, multiple choice, and free text; optional questions can be skipped, and all answers are submitted together',
+    ],
+    alternatives: {
+      form: 'All fields should be visible at once, or each field needs async validation',
+      'radio-group': 'A single one-choice question',
+      stepper: 'Only showing which step a flow has reached, without collecting answers',
+      'ai-clarifying-question': 'One follow-up question in an AI chat that collapses to a line once answered',
+    },
+    accessibility: {
+      keys: {
+        '↑ / ↓': 'Move to the previous or next answer; single choice questions also select it',
+        Space: 'Select a radio or toggle a checkbox',
+        Enter: 'On a selected answer or a filled input, go to the next question, or submit on the last one',
+        '⌘Enter / Ctrl+Enter': 'Go to the next question from anywhere, or submit on the last one',
+        '← / →': 'Outside radios and text inputs, go back one question, or forward once it is answered',
+        'A–Z / 1–9': 'With shortcuts set, pick the matching answer; ignored while typing in an input',
+      },
+      reducedMotion: 'The progress bar jumps to its new width when reduced motion is on',
     },
   },
 
@@ -1381,6 +1405,7 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       'ai-confirmation': 'The action is already defined and only needs approve or reject',
       'ai-suggestions': 'Non-blocking quick follow-up chips sent immediately on click',
+      questionnaire: 'Asking several questions in a row and submitting the answers together',
     },
     accessibility: {
       keys: {
@@ -1682,6 +1707,10 @@ export const SELECTION_GROUPS_EN = {
       calendar: {
         bestFor: 'Inline month grid for booking pages or schedule sidebars',
         avoidWhen: 'Standard form date input (use DatePicker)',
+      },
+      questionnaire: {
+        bestFor: 'Onboarding, requirement gathering, and surveys that ask one question at a time',
+        avoidWhen: 'All fields should be visible at once (use Form) or a chat needs one follow-up (use AiClarifyingQuestion)',
       },
       'file-upload': {
         bestFor: 'Drag-and-drop uploads with type/size validation and file queue',

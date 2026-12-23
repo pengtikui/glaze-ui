@@ -1,4 +1,4 @@
-# Glaze Compact Catalog (19 Pages · 49 Blocks · 171 Cards · 123 UI)
+# Glaze Compact Catalog (19 Pages · 49 Blocks · 171 Cards · 124 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
@@ -287,7 +287,7 @@
 - `invoice-history-card` (T22 T, `InvoiceHistoryCard`): Invoice History — Billing period · amount · payment status pill · invoice download
 - `pricing-plans-card` (F5 F, `PricingPlansCard`): Pricing Plans — 3-column plan comparison · highlighted recommended tier
 
-## 4. UI Components (123)
+## 4. UI Components (124)
 
 ### UI — Primitives & Layout
 - `grid` (`Grid`): 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
@@ -328,6 +328,7 @@
 - `field` (`Field`): Composes a label, control, description, and validation message.
 - `fieldset` (`FieldSet`): Grouped form fields with a shared legend.
 - `form` (`Form`): Form wrapper built on TanStack Form with validation and error feedback.
+- `questionnaire` (`Questionnaire`): Form that asks one question at a time, with single choice, multiple choice, and free text answers.
 - `calendar` (`Calendar`): Date calendar supporting single, multiple, and range selection.
 - `copy-button` (`CopyButton`): Button that copies text and shows whether the copy worked.
 - `file-upload` (`FileUpload`): File uploader with drag-and-drop, type/size validation, and progress list.

@@ -12,6 +12,7 @@ export const DEMO_SOURCES = {
   primitives: () => import('./demos/primitives').then((m): DemoMap => m.PRIMITIVES_DEMOS),
   inputs: () => import('./demos/inputs').then((m): DemoMap => m.INPUTS_DEMOS),
   calendar: () => import('./demos/calendar').then((m): DemoMap => ({ calendar: m.CALENDAR_DEMO })),
+  questionnaire: () => import('./demos/questionnaire').then((m): DemoMap => ({ questionnaire: m.QUESTIONNAIRE_DEMO })),
   selection: () => import('./demos/selection').then((m): DemoMap => m.SELECTION_DEMOS),
   overlays: () => import('./demos/overlays').then((m): DemoMap => m.OVERLAYS_DEMOS),
   lightbox: () => import('./demos/lightbox').then((m): DemoMap => ({ lightbox: m.LIGHTBOX_DEMO })),

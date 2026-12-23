@@ -430,6 +430,15 @@
           "avoidWhenEn": "Standard form date input (use DatePicker)"
         },
         {
+          "slug": "questionnaire",
+          "title": "Questionnaire",
+          "cnTitle": "问卷",
+          "bestFor": "一次问一题的注册引导、需求收集与调查",
+          "bestForEn": "Onboarding, requirement gathering, and surveys that ask one question at a time",
+          "avoidWhen": "所有字段要同时看到（用 Form）或对话里只追问一题（用 AiClarifyingQuestion）",
+          "avoidWhenEn": "All fields should be visible at once (use Form) or a chat needs one follow-up (use AiClarifyingQuestion)"
+        },
+        {
           "slug": "file-upload",
           "title": "FileUpload",
           "cnTitle": "文件上传",

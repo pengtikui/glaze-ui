@@ -514,7 +514,31 @@ export const COMPONENT_GUIDANCE = {
     ],
     alternatives: [
       { slug: 'field', when: '只需单个带标签与错误提示的控件包装' },
+      { slug: 'questionnaire', when: '一次只显示一题，答完再到下一题' },
     ],
+  },
+  questionnaire: {
+    whenToUse: [
+      '注册引导、需求收集、满意度调查等一次问一题的流程',
+      '单选、多选和自由填写混排，选答题可以跳过，最后一起提交',
+    ],
+    alternatives: [
+      { slug: 'form', when: '所有字段要同时看到，或需要逐个字段异步校验' },
+      { slug: 'radio-group', when: '只有一道单选题' },
+      { slug: 'stepper', when: '只展示流程走到哪一步，不收集答案' },
+      { slug: 'ai-clarifying-question', when: '在 AI 对话里追问一个问题，答完收起成一行' },
+    ],
+    accessibility: {
+      keys: [
+        { key: '↑ / ↓', desc: '移到上一个或下一个答案，单选题同时选中' },
+        { key: 'Space', desc: '选中单选项，或切换复选项' },
+        { key: 'Enter', desc: '焦点在已选的答案或已填的输入框上时进入下一题，最后一题则提交' },
+        { key: '⌘Enter / Ctrl+Enter', desc: '在任意位置进入下一题，最后一题则提交' },
+        { key: '← / →', desc: '焦点不在单选项或输入框里时，回到上一题，或在作答后进入下一题' },
+        { key: 'A–Z / 1–9', desc: '设置 shortcuts 后选择对应的答案，输入框中不触发' },
+      ],
+      reducedMotion: '开启减动效时进度条直接到位',
+    },
   },
 
   // ── Selection & Menus ──────────────────────────────────────────────────────
@@ -1363,6 +1387,7 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'ai-confirmation', when: '方案已确定，只需用户点击批准或拒绝' },
       { slug: 'ai-suggestions', when: '非阻塞的快捷追问气泡，点一下直接发消息' },
+      { slug: 'questionnaire', when: '一次要问好几题，逐题作答后一起提交' },
     ],
     accessibility: {
       keys: [
@@ -1552,6 +1577,7 @@ export const SELECTION_GROUPS = [
       { slug: 'time-field', bestFor: '用键盘分段输入几点几分，可限制范围', avoidWhen: '只能从固定时段里选（用 Select）' },
       { slug: 'date-picker', bestFor: '表单里点击弹出的单日或日期区间选择', avoidWhen: '日历需常驻平铺在页面内（用 Calendar）' },
       { slug: 'calendar', bestFor: '预约页或日程侧栏直接展示月历网格', avoidWhen: '普通表单字段输入日期（用 DatePicker）' },
+      { slug: 'questionnaire', bestFor: '一次问一题的注册引导、需求收集与调查', avoidWhen: '所有字段要同时看到（用 Form）或对话里只追问一题（用 AiClarifyingQuestion）' },
       { slug: 'file-upload', bestFor: '拖拽上传、类型大小校验与文件队列管理', avoidWhen: 'AI 聊天框内随消息附加文件（用 AiPromptInput）' },
     ],
   },

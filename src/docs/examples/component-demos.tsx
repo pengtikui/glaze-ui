@@ -6,6 +6,7 @@ import { LIGHTBOX_DEMO } from '@/docs/examples/demos/lightbox'
 import { NAVIGATION_DEMOS } from '@/docs/examples/demos/navigation'
 import { OVERLAYS_DEMOS } from '@/docs/examples/demos/overlays'
 import { PRIMITIVES_DEMOS } from '@/docs/examples/demos/primitives'
+import { QUESTIONNAIRE_DEMO } from '@/docs/examples/demos/questionnaire'
 import { RESIZABLE_DEMO } from '@/docs/examples/demos/resizable'
 import { SELECTION_DEMOS } from '@/docs/examples/demos/selection'
 import { TOPOLOGY_DEMOS } from '@/docs/examples/demos/topology'
@@ -23,6 +24,7 @@ const DEMOS_BY_SOURCE: Record<DemoSource, DemoMap> = {
   primitives: PRIMITIVES_DEMOS,
   inputs: INPUTS_DEMOS,
   calendar: { calendar: CALENDAR_DEMO },
+  questionnaire: { questionnaire: QUESTIONNAIRE_DEMO },
   selection: SELECTION_DEMOS,
   overlays: OVERLAYS_DEMOS,
   lightbox: { lightbox: LIGHTBOX_DEMO },

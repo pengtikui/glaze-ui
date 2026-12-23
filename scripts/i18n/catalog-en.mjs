@@ -114,7 +114,7 @@ export const COMPONENTS_EN = {
     },
   },
 
-  // 2. Forms & Inputs (26)
+  // 2. Forms & Inputs (27)
   button: {
     description: 'Pill-shaped button in 7 variants with ButtonGroup composition.',
     dataAttributes: {
@@ -251,6 +251,19 @@ export const COMPONENTS_EN = {
       'data-touched': 'Present when the field has been touched or blurred',
       'data-validating': 'Present while an async validator is running',
       'data-submitting': 'Present on FormSubmit during async submission',
+    },
+  },
+  questionnaire: {
+    description: 'Form that asks one question at a time, with single choice, multiple choice, and free text answers.',
+    dataAttributes: {
+      'data-active': 'Present on the current question',
+      'data-status': 'Question status (unanswered | answered | skipped)',
+      'data-type': 'Choice type (radio | checkbox)',
+      'data-checked': 'Present on selected choices',
+      'data-shortcut': 'Key assigned to a choice or button',
+      'data-filled': 'Present when the input has text',
+      'data-invalid': 'Present after moving on without an answer, or when validation fails',
+      'data-disabled': 'Present when disabled',
     },
   },
   calendar: {

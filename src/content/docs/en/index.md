@@ -9,7 +9,7 @@ order: 1
 
 | | Count | Installed To | Contents |
 | --- | --- | --- | --- |
-| [Components](/en/docs/components) | 123 | `components/ui/` | Buttons, forms, overlays, tables, charts, AI chat, topology |
+| [Components](/en/docs/components) | 124 | `components/ui/` | Buttons, forms, overlays, tables, charts, AI chat, topology |
 | [Cards](/en/cards) | 171 | `components/cards/` | Metrics, charts, workspace, finance, and smart-home cards for a 4-column grid |
 | [Blocks](/en/blocks) | 49 | `components/blocks/` | Auth, analytics, collaboration, AI, ops, commerce, finance, and social sections |
 | [Pages](/en/pages) | 19 | `components/pages/` | Ready-to-run full pages |

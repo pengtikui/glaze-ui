@@ -1,6 +1,6 @@
 # Glaze Design System
 
-> React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 123 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
+> React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI. 124 single-file UI components, 171 specialized Bento cards, 49 reusable business blocks, and 19 full application pages published as a shadcn Registry.
 
 ## Quick CLI Reference
 
@@ -16,7 +16,7 @@
 
 ## Core Documentation
 
-- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 123 UI Components in top-down lookup order.
+- [Compact Catalog — All 4 Layers](/llms/catalog-compact.md): **Start here.** Single-file index of all 19 Pages, 49 Blocks, 171 Cards, and 124 UI Components in top-down lookup order.
 - [Structured Catalog Index (JSON)](/llms/catalog-index.json): Lightweight machine-readable index with layers, sizes, domains, keywords, and Bento palettes.
 - [Multi-Tone Bento Color Recipes](/llms/color-recipes.md): 3 Color Modes (`restrained` / `harmonious` / `expressive`), 6 curated `BENTO_PALETTES`, semantic role mapping, and spatial composition rules.
 - [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.
@@ -68,6 +68,7 @@
 - [Field](/llms/components/field.md): Composes a label, control, description, and validation message.
 - [FieldSet](/llms/components/fieldset.md): Grouped form fields with a shared legend.
 - [Form](/llms/components/form.md): Form wrapper built on TanStack Form with validation and error feedback.
+- [Questionnaire](/llms/components/questionnaire.md): Form that asks one question at a time, with single choice, multiple choice, and free text answers.
 - [Calendar](/llms/components/calendar.md): Date calendar supporting single, multiple, and range selection.
 - [CopyButton](/llms/components/copy-button.md): Button that copies text and shows whether the copy worked.
 - [FileUpload](/llms/components/file-upload.md): File uploader with drag-and-drop, type/size validation, and progress list.

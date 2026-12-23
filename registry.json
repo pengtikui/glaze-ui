@@ -29981,6 +29981,32 @@
       ]
     },
     {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "Form that asks one question at a time, with single choice, multiple choice, and free text answers.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "@shadcn/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/input",
+        "@glaze/kbd",
+        "@glaze/style"
+      ],
+      "categories": [
+        "inputs"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/questionnaire.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",

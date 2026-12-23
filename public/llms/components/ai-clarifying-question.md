@@ -22,6 +22,7 @@ npx shadcn@latest add @glaze/ai-clarifying-question
 | --- | --- |
 | [AiConfirmation](/llms/components/ai-confirmation.md) | The action is already defined and only needs approve or reject |
 | [AiSuggestions](/llms/components/ai-suggestions.md) | Non-blocking quick follow-up chips sent immediately on click |
+| [Questionnaire](/llms/components/questionnaire.md) | Asking several questions in a row and submitting the answers together |
 
 ## Keyboard & Reduced Motion
 

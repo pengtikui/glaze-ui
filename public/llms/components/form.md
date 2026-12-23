@@ -21,6 +21,7 @@ npx shadcn@latest add @glaze/form
 | Alternative | When to Choose It Instead |
 | --- | --- |
 | [Field](/llms/components/field.md) | Wrapping a single control with a label and error message |
+| [Questionnaire](/llms/components/questionnaire.md) | Showing one question at a time, each answered before the next |
 
 ## API Reference
 

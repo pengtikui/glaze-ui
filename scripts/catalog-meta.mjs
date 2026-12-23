@@ -27,7 +27,7 @@ export const COMPONENT_CATEGORIES = [
 ]
 
 /**
- * All 123 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
+ * All 124 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
  */
 export const COMPONENTS_CATALOG = [
   // 1. Primitives & Layout (18)
@@ -274,7 +274,7 @@ export const COMPONENTS_CATALOG = [
     cssVars: [],
   },
 
-  // 2. Forms & Inputs (26)
+  // 2. Forms & Inputs (27)
   {
     slug: 'button',
     title: 'Button',
@@ -628,6 +628,42 @@ export const COMPONENTS_CATALOG = [
       { attr: 'data-submitting', desc: 'FormSubmit 处于异步提交进行中' },
     ],
     cssVars: [],
+  },
+  {
+    slug: 'questionnaire',
+    title: 'Questionnaire',
+    cnTitle: '问卷',
+    category: 'inputs',
+    kind: 'primitive',
+    description: '一次只问一题的表单，支持单选、多选和自由填写。',
+    parts: [
+      'Questionnaire',
+      'QuestionnaireProgress',
+      'QuestionnaireItem',
+      'QuestionnaireTitle',
+      'QuestionnaireDescription',
+      'QuestionnaireChoices',
+      'QuestionnaireChoice',
+      'QuestionnaireChoiceDescription',
+      'QuestionnaireInput',
+      'QuestionnaireError',
+      'QuestionnaireActions',
+      'QuestionnairePrevious',
+      'QuestionnaireSkip',
+      'QuestionnaireNext',
+      'QuestionnaireSubmit',
+    ],
+    dataAttributes: [
+      { attr: 'data-active', desc: '当前显示的题目' },
+      { attr: 'data-status', desc: '题目状态（unanswered | answered | skipped）' },
+      { attr: 'data-type', desc: '选项类型（radio | checkbox）' },
+      { attr: 'data-checked', desc: '选中的选项' },
+      { attr: 'data-shortcut', desc: '选项或按钮对应的按键' },
+      { attr: 'data-filled', desc: '输入框已填写' },
+      { attr: 'data-invalid', desc: '没作答就前进，或校验未通过' },
+      { attr: 'data-disabled', desc: '禁用状态' },
+    ],
+    cssVars: ['--tile-accent', '--tile-track'],
   },
   {
     slug: 'calendar',

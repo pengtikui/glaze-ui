@@ -5,7 +5,7 @@
     "pages": 19,
     "blocks": 49,
     "cards": 171,
-    "ui": 123,
+    "ui": 124,
     "icons": 1430
   },
   "lookupOrder": [
@@ -7938,6 +7938,29 @@
         "validation",
         "error",
         "feedback"
+      ]
+    },
+    {
+      "layer": "ui",
+      "slug": "questionnaire",
+      "registryName": "questionnaire",
+      "exportName": "Questionnaire",
+      "category": "inputs",
+      "summary": "Form that asks one question at a time, with single choice, multiple choice, and free text answers.",
+      "keywords": [
+        "questionnaire",
+        "inputs",
+        "form",
+        "asks",
+        "one",
+        "question",
+        "time",
+        "single",
+        "choice",
+        "multiple",
+        "free",
+        "text",
+        "answers"
       ]
     },
     {

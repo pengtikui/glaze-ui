@@ -1,0 +1,10 @@
+{
+  "aria-label=\"问卷进度\"": "aria-label=\"Questionnaire progress\"",
+  "`第 ${state.current} 题，共 ${state.total} 题`": "`Question ${state.current} of ${state.total}`",
+  "请先回答这一题": "Answer this question to continue",
+  "请先回答，或跳过这一题": "Answer this question or skip it",
+  "'上一题'": "'Back'",
+  "'跳过'": "'Skip'",
+  "'下一题'": "'Next'",
+  "'提交'": "'Submit'"
+}

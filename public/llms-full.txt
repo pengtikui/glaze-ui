@@ -66,7 +66,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ## 3. Install Components, Cards, Blocks, or Full Pages
 
 ```bash
-# Install UI primitives & charts (123 available)
+# Install UI primitives & charts (124 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
 # Install Bento business cards (171 available)
@@ -102,7 +102,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 1. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
 2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 49 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
 3. **Cards** (`@/components/cards/*`, URL `/cards`): 171 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
-4. **UI Components** (`@/components/ui/*`): 123 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
+4. **UI Components** (`@/components/ui/*`): 124 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
 - Default font stacks (all SIL OFL): `--font-display` and `--font-sans` pair `IBM Plex Sans` with `Noto Sans SC` (falling back to native OS fonts when webfonts are not loaded); `--font-mono` pairs `IBM Plex Mono` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
@@ -272,12 +272,12 @@ export function DailyDashboard() {
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **123 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **124 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
 
 1. **Full Page?** Check the 19 Pages first for reference layouts, navigation shells, and palette recipes.
 2. **Business Section / Workflow?** Check the 49 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
 3. **Bento Card / Widget?** Check the 171 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
-4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 123 UI primitives.
+4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 124 UI primitives.
 
 ## Intent-to-Asset Routing (Start Here)
 
@@ -392,6 +392,7 @@ Glaze ships **19 Pages**, **49 Blocks**, **171 Cards**, and **123 UI Components*
 | [TimeField](/llms/components/time-field.md) | Typing a time of day part by part, with optional limits | Only fixed time slots are allowed (use Select) |
 | [DatePicker](/llms/components/date-picker.md) | Form field opening a popover for single date or date-range picking | Calendar must stay visible inline on the page (use Calendar) |
 | [Calendar](/llms/components/calendar.md) | Inline month grid for booking pages or schedule sidebars | Standard form date input (use DatePicker) |
+| [Questionnaire](/llms/components/questionnaire.md) | Onboarding, requirement gathering, and surveys that ask one question at a time | All fields should be visible at once (use Form) or a chat needs one follow-up (use AiClarifyingQuestion) |
 | [FileUpload](/llms/components/file-upload.md) | Drag-and-drop uploads with type/size validation and file queue | Attaching files inside an AI chat composer (use AiPromptInput) |
 
 ## Navigation, Flows & Structured Data
@@ -734,7 +735,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 ---
 
-# UI Components API Reference (123 Components)
+# UI Components API Reference (124 Components)
 
 ## Grid — `@glaze/grid`
 
@@ -1339,7 +1340,7 @@ Form wrapper built on TanStack Form with validation and error feedback.
 - Import: `import { createFormHook, createFormHookContexts, formOptions, revalidateLogic, useField, useForm, useStore, formatFormError, getFieldErrors, isFieldInvalid, useFormContext, useFormField, Form, FormItem, FormLabel, FormControl, FormDescription, FormMessage, FormErrors, FormSubscribe, FormSubmit, FormReset } from '@/components/ui/form'`
 - Registry Deps: @glaze/alert, @glaze/button, @glaze/style
 - When to use: Coordinate form submission, field-level error aggregation, and validation state alongside Field and FieldSet
-- Alternatives: Field (Wrapping a single control with a label and error message)
+- Alternatives: Field (Wrapping a single control with a label and error message); Questionnaire (Showing one question at a time, each answered before the next)
 
 **Form Props:**
 - `form: AnyFormApi` — TanStack Form instance created with `useForm()`
@@ -1382,6 +1383,43 @@ Form wrapper built on TanStack Form with validation and error feedback.
 - `disableWhenPristine: boolean` = `false` — Disable the reset button when the form has no unsaved changes (`!isDirty`)
 
 **Data Attributes:** `data-invalid` (Present when validation fails (synced to FormItem, FormLabel, and FormControl children)), `data-valid` (Present when the field is touched and valid), `data-dirty` (Present when the field value differs from its default), `data-touched` (Present when the field has been touched or blurred), `data-validating` (Present while an async validator is running), `data-submitting` (Present on FormSubmit during async submission)
+
+## Questionnaire — `@glaze/questionnaire`
+
+Form that asks one question at a time, with single choice, multiple choice, and free text answers.
+- Install: `npx shadcn@latest add @glaze/questionnaire`
+- Import: `import { Questionnaire, QuestionnaireProgress, QuestionnaireItem, QuestionnaireTitle, QuestionnaireDescription, QuestionnaireChoices, QuestionnaireChoice, QuestionnaireChoiceDescription, QuestionnaireInput, QuestionnaireError, QuestionnaireActions, QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext, QuestionnaireSubmit } from '@/components/ui/questionnaire'`
+- Registry Deps: @glaze/button, @glaze/input, @glaze/kbd, @glaze/style
+- When to use: Onboarding, requirement gathering, and satisfaction surveys that ask one question at a time; Mixes single choice, multiple choice, and free text; optional questions can be skipped, and all answers are submitted together
+- Alternatives: Form (All fields should be visible at once, or each field needs async validation); RadioGroup (A single one-choice question); Stepper (Only showing which step a flow has reached, without collecting answers); AiClarifyingQuestion (One follow-up question in an AI chat that collapses to a line once answered)
+- Keys: `↑ / ↓` Move to the previous or next answer; single choice questions also select it · `Space` Select a radio or toggle a checkbox · `Enter` On a selected answer or a filled input, go to the next question, or submit on the last one · `⌘Enter / Ctrl+Enter` Go to the next question from anywhere, or submit on the last one · `← / →` Outside radios and text inputs, go back one question, or forward once it is answered · `A–Z / 1–9` With shortcuts set, pick the matching answer; ignored while typing in an input
+
+**Questionnaire Props:**
+- `item: string` — Name of the current question (controlled)
+- `defaultItem: string` — Name of the first question to show (uncontrolled); the first enabled one when omitted
+- `onItemChange: (item: string) => void` — Called with the question's name when the current question changes
+- `items: readonly QuestionnaireItemDefinition[]` — Questions in order, matching the rendered ones; lets the server render progress, buttons and shortcut keys
+- `shortcuts: QuestionnaireShortcutMode` — Letter or number keys that pick an answer; the key shows on each choice
+- `surface: QuestionnaireSurface` = `'soft'` — Background of choices and inputs: soft on white cards, white on the page background
+
+**QuestionnaireProgress Props:**
+- `children: React.ReactNode | ((state: QuestionnaireProgressState) => React.ReactNode)` — Replaces the bar and the count; a function receives the current position
+
+**QuestionnaireItem Props:**
+- `name: string` (required) — Unique name of the question; answers are submitted under it
+- `required: boolean` = `false` — Must be answered; hides the Skip button
+- `multiple: boolean` — Allows several choices, shown as checkboxes
+- `invalid: boolean` — Shows the error and blocks moving on, for your own validation
+- `disabled: boolean` — Leaves the question out of the order and the count, such as when an earlier answer rules it out
+- `onStatusChange: (status: QuestionnaireItemStatus) => void` — Called when the question becomes answered, skipped or unanswered
+
+**QuestionnaireChoice Props:**
+- `value: string` (required) — Submitted when this choice is selected
+- `checked: boolean` — Selected state (controlled)
+- `defaultChecked: boolean` — Selected at first, and again after a form reset (uncontrolled)
+- `onChange: React.ChangeEventHandler<HTMLInputElement>` — Called when this choice is selected or cleared
+
+**Data Attributes:** `data-active` (Present on the current question), `data-status` (Question status (unanswered | answered | skipped)), `data-type` (Choice type (radio | checkbox)), `data-checked` (Present on selected choices), `data-shortcut` (Key assigned to a choice or button), `data-filled` (Present when the input has text), `data-invalid` (Present after moving on without an answer, or when validation fails), `data-disabled` (Present when disabled)
 
 ## Calendar — `@glaze/calendar`
 
@@ -3252,7 +3290,7 @@ Follow-up prompt with quick options and custom input that collapses to a summary
 - Import: `import { AiClarifyingQuestion, AiClarifyingQuestionHeader, AiClarifyingQuestionOptions, AiClarifyingQuestionOption, AiClarifyingQuestionInput } from '@/components/ui/ai-clarifying-question'`
 - Registry Deps: @glaze/button, @glaze/input, @glaze/kbd, @glaze/motion, @glaze/style
 - When to use: Structured single-select, multi-select, or free-text follow-up card when the agent needs clarification before acting
-- Alternatives: AiConfirmation (The action is already defined and only needs approve or reject); AiSuggestions (Non-blocking quick follow-up chips sent immediately on click)
+- Alternatives: AiConfirmation (The action is already defined and only needs approve or reject); AiSuggestions (Non-blocking quick follow-up chips sent immediately on click); Questionnaire (Asking several questions in a row and submitting the answers together)
 - Keys: `Enter / Space` Choose the focused option · `1 / 2 / 3` Press the key set by shortcut to choose an option. Focus must be inside the expanded question and outside text fields · `Enter` Submit a nonempty answer from the text field
 
 **AiClarifyingQuestion Props:**
