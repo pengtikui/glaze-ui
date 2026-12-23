@@ -1,4 +1,4 @@
-# Glaze 19 Full Application Pages
+# Glaze 31 Full Application Pages
 
 Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs frame) or installed via shadcn CLI.
 
@@ -23,3 +23,15 @@ Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs fra
 | 17 | Drag-and-Drop Dashboard Builder (`DashboardBuilderPage`) | dashboard | restrained / `monochrome-pro` | `/view/pages/dashboard-builder` | `npx shadcn@latest add @glaze/page-dashboard-builder` | Card assembler, drag-and-drop grid editor, and global command search console. |
 | 18 | Stock Trading Terminal (`StockTerminalPage`) | finance | restrained / `monochrome-pro` | `/view/pages/stock-terminal` | `npx shadcn@latest add @glaze/page-stock-terminal` | Linked trading desk, market overview, stock screener, and PnL journal. |
 | 19 | Personal Wealth Dashboard (`WealthDashboardPage`) | finance | restrained / `monochrome-pro` | `/view/pages/wealth-dashboard` | `npx shadcn@latest add @glaze/page-wealth-dashboard` | Multi-account net worth, savings goals, PnL calendar, and cross-border FX transfers. |
+| 20 | Product Landing Page (`LandingPage`) | site | restrained / `monochrome-pro` | `/view/pages/landing` | `npx shadcn@latest add @glaze/page-landing` | Single-page product site with hero, features, pricing, and FAQ. |
+| 21 | Article Reader (`ArticleReaderPage`) | site | restrained / `monochrome-pro` | `/view/pages/article-reader` | `npx shadcn@latest add @glaze/page-article-reader` | Long-form article with table of contents and reading progress. |
+| 22 | Product Detail (`ProductDetailPage`) | commerce | restrained / `monochrome-pro` | `/view/pages/product-detail` | `npx shadcn@latest add @glaze/page-product-detail` | Product pictures, variants, reviews, and related items. |
+| 23 | Checkout (`CheckoutPage`) | commerce | restrained / `monochrome-pro` | `/view/pages/checkout` | `npx shadcn@latest add @glaze/page-checkout` | Address, shipping, payment, and order summary. |
+| 24 | Point of Sale (`PosRegisterPage`) | commerce | restrained / `monochrome-pro` | `/view/pages/pos-register` | `npx shadcn@latest add @glaze/page-pos-register` | Ring up by tap or barcode, with member pricing and cash change. |
+| 25 | Inventory (`InventoryPage`) | commerce | restrained / `monochrome-pro` | `/view/pages/inventory` | `npx shadcn@latest add @glaze/page-inventory` | Stock across warehouses, movements, and restocking. |
+| 26 | Support Inbox (`SupportInboxPage`) | app | restrained / `monochrome-pro` | `/view/pages/support-inbox` | `npx shadcn@latest add @glaze/page-support-inbox` | Queue, conversation, and customer details side by side. |
+| 27 | Recruiting (`RecruitingPage`) | app | restrained / `monochrome-pro` | `/view/pages/recruiting` | `npx shadcn@latest add @glaze/page-recruiting` | Candidates by stage with feedback and interview scores. |
+| 28 | Course Player (`CoursePlayerPage`) | life | restrained / `monochrome-pro` | `/view/pages/course-player` | `npx shadcn@latest add @glaze/page-course-player` | Course outline, notes, questions, and a quiz. |
+| 29 | Trip Planner (`TripPlannerPage`) | life | restrained / `monochrome-pro` | `/view/pages/trip-planner` | `npx shadcn@latest add @glaze/page-trip-planner` | Day-by-day plan with hotel, flight, and budget. |
+| 30 | Weekly Health Report (`HealthReportPage`) | life | restrained / `monochrome-pro` | `/view/pages/health-report` | `npx shadcn@latest add @glaze/page-health-report` | A week of steps, sleep, heart rate, and exercise. |
+| 31 | SQL Console (`SqlConsolePage`) | ops | restrained / `monochrome-pro` | `/view/pages/sql-console` | `npx shadcn@latest add @glaze/page-sql-console` | Schema tree, SQL editor, result table, and chart. |

@@ -1089,5 +1089,571 @@
       "@glaze/toast",
       "@glaze/tokens"
     ]
+  },
+  {
+    "slug": "landing",
+    "registryName": "page-landing",
+    "file": "landing-page.tsx",
+    "exportName": "LandingPage",
+    "index": "20",
+    "title": "产品官网",
+    "enTitle": "Product Landing Page",
+    "badge": "SITE.HOME",
+    "tone": "peach",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "site",
+    "fullBleed": true,
+    "description": "首屏、功能、价格与常见问题的单页官网。",
+    "highlights": [
+      "首屏直接展示产品界面",
+      "按月 / 按年切换价格",
+      "手机号开通试用"
+    ],
+    "badgeEn": "SITE.HOME",
+    "descriptionEn": "Single-page product site with hero, features, pricing, and FAQ.",
+    "highlightsEn": [
+      "Hero shows the product interface",
+      "Monthly and yearly prices",
+      "Trial sign-up by phone number"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "kubai-icons-react"
+    ],
+    "registryDependencies": [
+      "@glaze/accordion",
+      "@glaze/avatar",
+      "@glaze/bar-trend-card",
+      "@glaze/button",
+      "@glaze/dialog",
+      "@glaze/feature-icon",
+      "@glaze/field",
+      "@glaze/hue-tag",
+      "@glaze/input",
+      "@glaze/leave-balance-card",
+      "@glaze/menu",
+      "@glaze/segmented-control",
+      "@glaze/shift-roster-card",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "article-reader",
+    "registryName": "page-article-reader",
+    "file": "article-reader-page.tsx",
+    "exportName": "ArticleReaderPage",
+    "index": "21",
+    "title": "文章阅读",
+    "enTitle": "Article Reader",
+    "badge": "READ.POST",
+    "tone": "mint",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "site",
+    "fullBleed": true,
+    "description": "长文排版、目录与阅读进度。",
+    "highlights": [
+      "目录跟随滚动高亮",
+      "三档字号",
+      "正文可插入图表和表格"
+    ],
+    "badgeEn": "READ.POST",
+    "descriptionEn": "Long-form article with table of contents and reading progress.",
+    "highlightsEn": [
+      "Contents follow the scroll position",
+      "Three text sizes",
+      "Charts and tables inside the text"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/bar-chart",
+      "@glaze/button",
+      "@glaze/copy-button",
+      "@glaze/hue-tag",
+      "@glaze/menu",
+      "@glaze/progress",
+      "@glaze/social-newsletter-card",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/typeset"
+    ]
+  },
+  {
+    "slug": "product-detail",
+    "registryName": "page-product-detail",
+    "file": "product-detail-page.tsx",
+    "exportName": "ProductDetailPage",
+    "index": "22",
+    "title": "商品详情",
+    "enTitle": "Product Detail",
+    "badge": "SHOP.ITEM",
+    "tone": "sky",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "commerce",
+    "fullBleed": true,
+    "description": "商品图、规格、评价与搭配购买。",
+    "highlights": [
+      "颜色与尺寸联动库存",
+      "评价按星级筛选",
+      "侧边购物车实时计数"
+    ],
+    "badgeEn": "SHOP.ITEM",
+    "descriptionEn": "Product pictures, variants, reviews, and related items.",
+    "highlightsEn": [
+      "Stock follows color and size",
+      "Reviews filtered by stars",
+      "Cart drawer with a live count"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "kubai-icons-react"
+    ],
+    "registryDependencies": [
+      "@glaze/breadcrumb",
+      "@glaze/button",
+      "@glaze/cart-summary-card",
+      "@glaze/commerce-product-detail-block",
+      "@glaze/commerce-product-reviews-block",
+      "@glaze/count-badge",
+      "@glaze/drawer",
+      "@glaze/feature-icon",
+      "@glaze/grid",
+      "@glaze/product-card",
+      "@glaze/style",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "checkout",
+    "registryName": "page-checkout",
+    "file": "checkout-page.tsx",
+    "exportName": "CheckoutPage",
+    "index": "23",
+    "title": "结算",
+    "enTitle": "Checkout",
+    "badge": "SHOP.PAY",
+    "tone": "peach",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "commerce",
+    "fullBleed": true,
+    "description": "地址、配送、支付与订单明细。",
+    "highlights": [
+      "配送与优惠券实时改变应付金额",
+      "银行卡格式校验",
+      "付款后显示配送进度"
+    ],
+    "badgeEn": "SHOP.PAY",
+    "descriptionEn": "Address, shipping, payment, and order summary.",
+    "highlightsEn": [
+      "Shipping and coupons update the total",
+      "Bank card validation",
+      "Delivery progress after payment"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "kubai-icons-react"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/collapsible",
+      "@glaze/credit-card-field",
+      "@glaze/feature-icon",
+      "@glaze/field",
+      "@glaze/input",
+      "@glaze/order-tracking-card",
+      "@glaze/radio",
+      "@glaze/radio-group",
+      "@glaze/select",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "pos-register",
+    "registryName": "page-pos-register",
+    "file": "pos-register-page.tsx",
+    "exportName": "PosRegisterPage",
+    "index": "24",
+    "title": "门店收银",
+    "enTitle": "Point of Sale",
+    "badge": "POS.DESK",
+    "tone": "peach",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "commerce",
+    "fullBleed": true,
+    "description": "点选或扫码开单，支持会员与现金找零。",
+    "highlights": [
+      "扫码枪输入后自动加入",
+      "挂单与取单",
+      "现金键盘计算找零"
+    ],
+    "badgeEn": "POS.DESK",
+    "descriptionEn": "Ring up by tap or barcode, with member pricing and cash change.",
+    "highlightsEn": [
+      "Barcode scans add the item",
+      "Hold and resume a ticket",
+      "Cash keypad works out the change"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "kubai-icons-react"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/dialog",
+      "@glaze/feature-icon",
+      "@glaze/input",
+      "@glaze/motion",
+      "@glaze/segmented-control",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "inventory",
+    "registryName": "page-inventory",
+    "file": "inventory-page.tsx",
+    "exportName": "InventoryPage",
+    "index": "25",
+    "title": "库存",
+    "enTitle": "Inventory",
+    "badge": "STOCK.OPS",
+    "tone": "aqua",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "commerce",
+    "fullBleed": false,
+    "description": "多仓库存、出入库记录与补货。",
+    "highlights": [
+      "按仓库和库存状态筛选",
+      "安全库存线与可售天数",
+      "补货单计入在途"
+    ],
+    "badgeEn": "STOCK.OPS",
+    "descriptionEn": "Stock across warehouses, movements, and restocking.",
+    "highlightsEn": [
+      "Filter by warehouse and stock level",
+      "Safety stock line and days left",
+      "Orders count as incoming stock"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/dialog",
+      "@glaze/field",
+      "@glaze/input",
+      "@glaze/kpi-strip-card",
+      "@glaze/line-chart",
+      "@glaze/meter",
+      "@glaze/number-field",
+      "@glaze/segmented-control",
+      "@glaze/select",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/table",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "support-inbox",
+    "registryName": "page-support-inbox",
+    "file": "support-inbox-page.tsx",
+    "exportName": "SupportInboxPage",
+    "index": "26",
+    "title": "客服会话",
+    "enTitle": "Support Inbox",
+    "badge": "CHAT.CARE",
+    "tone": "sky",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "app",
+    "fullBleed": true,
+    "description": "会话队列、聊天与客户资料三栏。",
+    "highlights": [
+      "待接入会话显示等待时长",
+      "快捷回复与内部备注",
+      "客户资料和订单同屏"
+    ],
+    "badgeEn": "CHAT.CARE",
+    "descriptionEn": "Queue, conversation, and customer details side by side.",
+    "highlightsEn": [
+      "Waiting time on every queued chat",
+      "Quick replies and internal notes",
+      "Profile and orders on the same screen"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/empty-state",
+      "@glaze/hue-tag",
+      "@glaze/key-value-list",
+      "@glaze/segmented-control",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/textarea",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "recruiting",
+    "registryName": "page-recruiting",
+    "file": "recruiting-page.tsx",
+    "exportName": "RecruitingPage",
+    "index": "27",
+    "title": "招聘",
+    "enTitle": "Recruiting",
+    "badge": "HR.HIRE",
+    "tone": "lilac",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "app",
+    "fullBleed": false,
+    "description": "按阶段查看候选人、评价与面试评分。",
+    "highlights": [
+      "各阶段人数一览",
+      "五维面试评分雷达图",
+      "通过后进入下一阶段"
+    ],
+    "badgeEn": "HR.HIRE",
+    "descriptionEn": "Candidates by stage with feedback and interview scores.",
+    "highlightsEn": [
+      "Head count per stage",
+      "Radar chart of five interview scores",
+      "Advance to the next stage"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/empty-state",
+      "@glaze/hue-tag",
+      "@glaze/radar-chart",
+      "@glaze/rating",
+      "@glaze/select",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "course-player",
+    "registryName": "page-course-player",
+    "file": "course-player-page.tsx",
+    "exportName": "CoursePlayerPage",
+    "index": "28",
+    "title": "课程学习",
+    "enTitle": "Course Player",
+    "badge": "LEARN.PLAY",
+    "tone": "periwinkle",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "life",
+    "fullBleed": false,
+    "description": "课程目录、笔记、问答与随堂测验。",
+    "highlights": [
+      "学完自动进入下一节",
+      "笔记关联课时与时间点",
+      "资料下载与测验"
+    ],
+    "badgeEn": "LEARN.PLAY",
+    "descriptionEn": "Course outline, notes, questions, and a quiz.",
+    "highlightsEn": [
+      "Moves on when a lesson is finished",
+      "Notes linked to lesson and time",
+      "Downloads and a quiz"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "kubai-icons-react"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/feature-icon",
+      "@glaze/life-course-outline-block",
+      "@glaze/quiz-card",
+      "@glaze/style",
+      "@glaze/tabs",
+      "@glaze/textarea",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "trip-planner",
+    "registryName": "page-trip-planner",
+    "file": "trip-planner-page.tsx",
+    "exportName": "TripPlannerPage",
+    "index": "29",
+    "title": "行程",
+    "enTitle": "Trip Planner",
+    "badge": "TRIP.PLAN",
+    "tone": "mint",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "life",
+    "fullBleed": false,
+    "description": "按天排列的行程、酒店、航班与预算。",
+    "highlights": [
+      "每天一列，按时间排序",
+      "添加和删除地点",
+      "复制行程文本"
+    ],
+    "badgeEn": "TRIP.PLAN",
+    "descriptionEn": "Day-by-day plan with hotel, flight, and budget.",
+    "highlightsEn": [
+      "One column per day, sorted by time",
+      "Add and remove stops",
+      "Copy the plan as text"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/budget-meter-card",
+      "@glaze/button",
+      "@glaze/checklist-card",
+      "@glaze/copy-button",
+      "@glaze/dialog",
+      "@glaze/field",
+      "@glaze/flight-route-card",
+      "@glaze/grid",
+      "@glaze/hotel-stay-card",
+      "@glaze/input",
+      "@glaze/item-icon",
+      "@glaze/segmented-control",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/time-field",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "health-report",
+    "registryName": "page-health-report",
+    "file": "health-report-page.tsx",
+    "exportName": "HealthReportPage",
+    "index": "30",
+    "title": "健康周报",
+    "enTitle": "Weekly Health Report",
+    "badge": "BODY.WEEK",
+    "tone": "rose",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "life",
+    "fullBleed": false,
+    "description": "步数、睡眠、心率与运动的一周汇总。",
+    "highlights": [
+      "与上周对比",
+      "睡眠分期堆叠图",
+      "跑步分段与习惯打卡"
+    ],
+    "badgeEn": "BODY.WEEK",
+    "descriptionEn": "A week of steps, sleep, heart rate, and exercise.",
+    "highlightsEn": [
+      "Compared with the week before",
+      "Stacked sleep stages",
+      "Run splits and habits"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/bar-chart",
+      "@glaze/blood-pressure-card",
+      "@glaze/button",
+      "@glaze/grid",
+      "@glaze/habit-tracker-card",
+      "@glaze/line-chart",
+      "@glaze/nutrition-card",
+      "@glaze/progress",
+      "@glaze/run-splits-card",
+      "@glaze/style",
+      "@glaze/tile"
+    ]
+  },
+  {
+    "slug": "sql-console",
+    "registryName": "page-sql-console",
+    "file": "sql-console-page.tsx",
+    "exportName": "SqlConsolePage",
+    "index": "31",
+    "title": "数据查询",
+    "enTitle": "SQL Console",
+    "badge": "DATA.SQL",
+    "tone": "periwinkle",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "ops",
+    "fullBleed": true,
+    "description": "表结构、SQL 编辑、结果表格与图表。",
+    "highlights": [
+      "⌘↵ 运行并记录历史",
+      "结果切换为图表",
+      "导出 CSV"
+    ],
+    "badgeEn": "DATA.SQL",
+    "descriptionEn": "Schema tree, SQL editor, result table, and chart.",
+    "highlightsEn": [
+      "Run with ⌘↵ and keep a history",
+      "Switch the result to a chart",
+      "Export as CSV"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/alert",
+      "@glaze/bar-chart",
+      "@glaze/button",
+      "@glaze/empty-state",
+      "@glaze/kbd",
+      "@glaze/select",
+      "@glaze/style",
+      "@glaze/table",
+      "@glaze/tabs",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tree-view"
+    ]
   }
 ]

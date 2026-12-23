@@ -12,7 +12,7 @@ order: 1
 | [Components](/en/docs/components) | 144 | `components/ui/` | Buttons, forms, overlays, tables, charts, AI chat, topology |
 | [Cards](/en/cards) | 210 | `components/cards/` | Metrics, charts, workspace, finance, and smart-home cards for a 4-column grid |
 | [Blocks](/en/blocks) | 70 | `components/blocks/` | Auth, analytics, collaboration, AI, ops, commerce, finance, and social sections |
-| [Pages](/en/pages) | 19 | `components/pages/` | Ready-to-run full pages |
+| [Pages](/en/pages) | 31 | `components/pages/` | Ready-to-run full pages |
 | [Icons](/en/icons) | 4 libraries | — | Phosphor, Lucide, or Remix Icon for UI icons, Kubai for feature icons |
 
 ## Conventions

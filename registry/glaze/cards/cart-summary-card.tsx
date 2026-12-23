@@ -20,6 +20,8 @@ export interface CartSummaryCardProps extends CardTileProps {
   freeShippingFrom?: number
   /** Shipping cost below that value */
   shipping?: number
+  /** Called with the new list when a quantity changes or a line is removed */
+  onItemsChange?: (items: CartItem[]) => void
   onCheckout?: (items: CartItem[]) => void
 }
 
@@ -38,6 +40,7 @@ export function CartSummaryCard({
   currency = '¥',
   freeShippingFrom,
   shipping = 0,
+  onItemsChange,
   onCheckout,
   size = 't',
   tone = 'white',
@@ -51,8 +54,11 @@ export function CartSummaryCard({
   const total = subtotal + (missing > 0 ? shipping : 0)
   const money = (value: number) => `${currency}${value.toLocaleString('en-US')}`
 
-  const setQuantity = (id: string, quantity: number) =>
-    setItems((prev) => prev.flatMap((it) => (it.id !== id ? [it] : quantity > 0 ? [{ ...it, quantity }] : [])))
+  const setQuantity = (id: string, quantity: number) => {
+    const next = items.flatMap((it) => (it.id !== id ? [it] : quantity > 0 ? [{ ...it, quantity }] : []))
+    setItems(next)
+    onItemsChange?.(next)
+  }
 
   return (
     <Tile size={size} tone={tone} data-slot="cart-summary-card" className={cn('gap-4', className)} {...props}>

@@ -679,6 +679,389 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
         </div>
       )
 
+    case 'landing':
+      return (
+        <div
+          className="flex h-36 w-full flex-col justify-between rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-6 rounded-full bg-glaze-inverse" />
+            <span className="ml-auto h-1.5 w-5 rounded-full bg-glaze-n0" />
+            <span className="h-1.5 w-5 rounded-full bg-glaze-n0" />
+            <span className="h-3 w-7 rounded-full bg-glaze-inverse" />
+          </div>
+          <div className="flex items-end justify-between">
+            <div className="flex flex-col gap-1.5">
+              <span className="h-3 w-24 rounded-full bg-glaze-inverse" />
+              <span className="h-3 w-16 rounded-full bg-glaze-inverse" />
+            </div>
+            <span className="h-4 w-10 rounded-full" style={{ backgroundColor: accent }} />
+          </div>
+          <div className="grid grid-cols-7 gap-1 rounded-[7px] bg-glaze-n0 p-2">
+            {[1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0].map((on, idx) => (
+              <span
+                key={idx}
+                className="h-2.5 rounded-[3px] bg-glaze-n50"
+                style={on ? { backgroundColor: soft } : undefined}
+              />
+            ))}
+          </div>
+        </div>
+      )
+
+    case 'article-reader':
+      return (
+        <div
+          className="flex h-36 w-full justify-center gap-4 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="flex w-3/5 flex-col gap-2 rounded-[7px] bg-glaze-n0 p-3">
+            <span className="h-2.5 w-4/5 rounded-full bg-glaze-inverse" />
+            <span className="h-1.5 w-full rounded-full bg-glaze-n150" />
+            <span className="h-1.5 w-5/6 rounded-full bg-glaze-n150" />
+            <div className="flex flex-1 items-end gap-1.5 rounded-[5px] bg-glaze-n25 px-2 pt-2">
+              {[70, 28, 88, 34, 60, 24].map((h, idx) => (
+                <span
+                  key={idx}
+                  className="flex-1 rounded-t-[2px] bg-glaze-n300"
+                  style={{ height: `${h}%`, ...(idx % 2 ? { backgroundColor: accent } : {}) }}
+                />
+              ))}
+            </div>
+            <span className="h-1.5 w-2/3 rounded-full bg-glaze-n150" />
+          </div>
+          <div className="flex flex-col gap-2 pt-1">
+            <span className="h-2.5 w-14 rounded-full" style={{ backgroundColor: soft }} />
+            <span className="h-1.5 w-10 rounded-full bg-glaze-n0" />
+            <span className="h-1.5 w-12 rounded-full bg-glaze-n0" />
+          </div>
+        </div>
+      )
+
+    case 'product-detail':
+      return (
+        <div
+          className="flex h-36 w-full gap-3 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="flex w-1/2 items-center justify-center rounded-[7px] bg-glaze-n0">
+            <span className="h-14 w-11 rounded-t-[16px] rounded-b-[7px]" style={{ backgroundColor: accent }} />
+          </div>
+          <div className="flex flex-1 flex-col gap-2 py-1">
+            <span className="h-2.5 w-4/5 rounded-full bg-glaze-inverse" />
+            <span className="h-2 w-2/5 rounded-full bg-glaze-n0" />
+            <span className="mt-1 flex gap-1.5">
+              <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: accent }} />
+              <span className="h-3.5 w-3.5 rounded-full bg-glaze-peach-500" />
+              <span className="h-3.5 w-3.5 rounded-full bg-glaze-mint-500" />
+            </span>
+            <span className="mt-1 flex gap-1.5">
+              <span className="h-4 w-7 rounded-full bg-glaze-inverse" />
+              <span className="h-4 w-7 rounded-full bg-glaze-n0" />
+              <span className="h-4 w-7 rounded-full bg-glaze-n0" />
+            </span>
+            <span className="mt-auto h-5 w-full rounded-full bg-glaze-inverse" />
+          </div>
+        </div>
+      )
+
+    case 'checkout':
+      return (
+        <div
+          className="flex h-36 w-full gap-2.5 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="flex flex-1 flex-col gap-2">
+            {[0, 1, 2].map((row) => (
+              <div key={row} className="flex flex-1 items-center gap-2 rounded-[7px] bg-glaze-n0 px-2.5">
+                <span
+                  className="h-3 w-3 rounded-full border-2 border-glaze-n300"
+                  style={row === 0 ? { borderColor: accent, backgroundColor: accent } : undefined}
+                />
+                <span className="h-1.5 w-2/3 rounded-full bg-glaze-n150" />
+              </div>
+            ))}
+          </div>
+          <div className="flex w-2/5 flex-col gap-2 rounded-[7px] bg-glaze-n0 p-2.5">
+            <span className="flex justify-between">
+              <span className="h-1.5 w-8 rounded-full bg-glaze-n150" />
+              <span className="h-1.5 w-4 rounded-full bg-glaze-n300" />
+            </span>
+            <span className="flex justify-between">
+              <span className="h-1.5 w-6 rounded-full bg-glaze-n150" />
+              <span className="h-1.5 w-4 rounded-full bg-glaze-n300" />
+            </span>
+            <span className="mt-auto h-3 w-10 rounded-full bg-glaze-inverse" />
+            <span className="h-5 w-full rounded-full" style={{ backgroundColor: accent }} />
+          </div>
+        </div>
+      )
+
+    case 'pos-register':
+      return (
+        <div
+          className="flex h-36 w-full gap-2.5 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="grid flex-1 grid-cols-3 gap-1.5">
+            {Array.from({ length: 6 }, (_, idx) => (
+              <span key={idx} className="flex flex-col justify-between rounded-[7px] bg-glaze-n0 p-1.5">
+                <span
+                  className="h-4 w-4 rounded-[5px]"
+                  style={{ backgroundColor: idx % 4 === 0 ? accent : soft }}
+                />
+                <span className="h-1.5 w-3/4 rounded-full bg-glaze-n150" />
+              </span>
+            ))}
+          </div>
+          <div className="flex w-1/3 flex-col gap-1.5 rounded-[7px] bg-glaze-n0 p-2">
+            <span className="h-1.5 w-full rounded-full bg-glaze-n150" />
+            <span className="h-1.5 w-4/5 rounded-full bg-glaze-n150" />
+            <span className="h-1.5 w-full rounded-full bg-glaze-n150" />
+            <span className="mt-auto h-3 w-3/5 self-end rounded-full bg-glaze-inverse" />
+            <span className="flex gap-1">
+              <span className="h-5 flex-1 rounded-full bg-glaze-n50" />
+              <span className="h-5 flex-1 rounded-full bg-glaze-inverse" />
+            </span>
+          </div>
+        </div>
+      )
+
+    case 'inventory':
+      return (
+        <div
+          className="flex h-36 w-full gap-2.5 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="flex flex-1 flex-col justify-between rounded-[7px] bg-glaze-n0 p-2.5">
+            {[22, 58, 6, 84, 40].map((level, idx) => (
+              <span key={idx} className="flex items-center gap-2">
+                <span className="h-1.5 w-8 rounded-full bg-glaze-n300" />
+                <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-glaze-n50">
+                  <span
+                    className="block h-full rounded-full"
+                    style={{ width: `${level}%`, backgroundColor: level < 30 ? 'var(--glaze-coral-500)' : accent }}
+                  />
+                </span>
+                <span className="h-2.5 w-5 rounded-full bg-glaze-n50" />
+              </span>
+            ))}
+          </div>
+          <div className="flex w-2/5 flex-col gap-2 rounded-[7px] bg-glaze-n0 p-2.5">
+            <span className="h-2 w-10 rounded-full bg-glaze-inverse" />
+            <div className="flex flex-1 items-end gap-0.5 border-b border-dashed border-glaze-n300">
+              {[92, 80, 74, 60, 48, 36].map((h, idx) => (
+                <span key={idx} className="flex-1" style={{ height: `${h}%`, backgroundColor: soft }} />
+              ))}
+            </div>
+            <span className="h-1.5 w-4/5 rounded-full bg-glaze-n150" />
+          </div>
+        </div>
+      )
+
+    case 'support-inbox':
+      return (
+        <div
+          className="flex h-36 w-full gap-2 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="flex w-1/4 flex-col gap-1.5">
+            {[0, 1, 2, 3].map((row) => (
+              <span
+                key={row}
+                className="flex flex-1 items-center gap-1.5 rounded-[7px] px-1.5"
+                style={row === 0 ? { backgroundColor: 'var(--glaze-n0)' } : undefined}
+              >
+                <span className="h-3.5 w-3.5 shrink-0 rounded-full" style={{ backgroundColor: soft }} />
+                <span className="h-1.5 flex-1 rounded-full bg-glaze-n300" />
+              </span>
+            ))}
+          </div>
+          <div className="flex flex-1 flex-col gap-1.5 rounded-[7px] bg-glaze-n0 p-2.5">
+            <span className="h-4 w-3/5 rounded-full bg-glaze-n50" />
+            <span className="h-4 w-1/2 self-end rounded-full" style={{ backgroundColor: soft }} />
+            <span className="h-4 w-2/3 rounded-full bg-glaze-n50" />
+            <span className="mt-auto flex h-5 items-center justify-end rounded-full bg-glaze-n25 px-1">
+              <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: accent }} />
+            </span>
+          </div>
+          <div className="flex w-1/5 flex-col items-center gap-2 rounded-[7px] bg-glaze-n0 p-2">
+            <span className="h-6 w-6 rounded-full" style={{ backgroundColor: soft }} />
+            <span className="h-1.5 w-full rounded-full bg-glaze-n150" />
+            <span className="h-1.5 w-full rounded-full bg-glaze-n150" />
+          </div>
+        </div>
+      )
+
+    case 'recruiting':
+      return (
+        <div
+          className="flex h-36 w-full flex-col gap-2 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="grid grid-cols-5 gap-1.5">
+            {[0, 1, 2, 3, 4].map((stage) => (
+              <span
+                key={stage}
+                className={stage === 2 ? 'h-6 rounded-[5px] bg-glaze-inverse' : 'h-6 rounded-[5px] bg-glaze-n0'}
+              />
+            ))}
+          </div>
+          <div className="flex min-h-0 flex-1 gap-2">
+            <div className="flex w-1/3 flex-col gap-1.5">
+              <span className="flex-1 rounded-[7px]" style={{ backgroundColor: soft }} />
+              <span className="flex-1 rounded-[7px] bg-glaze-n0" />
+            </div>
+            <div className="flex flex-1 items-center gap-2.5 rounded-[7px] bg-glaze-n0 p-2.5">
+              <div className="flex flex-1 flex-col gap-1.5">
+                <span className="h-2 w-2/3 rounded-full bg-glaze-inverse" />
+                <span className="h-1.5 w-full rounded-full bg-glaze-n150" />
+                <span className="h-1.5 w-4/5 rounded-full bg-glaze-n150" />
+              </div>
+              <span
+                className="h-12 w-12"
+                style={{
+                  backgroundColor: accent,
+                  clipPath: 'polygon(50% 6%, 92% 40%, 74% 88%, 30% 78%, 12% 36%)',
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )
+
+    case 'course-player':
+      return (
+        <div
+          className="flex h-36 w-full gap-2.5 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="flex flex-1 flex-col gap-2">
+            <div className="flex flex-1 items-center justify-center rounded-[7px] bg-glaze-n0">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full" style={{ backgroundColor: accent }}>
+                <span className="ml-0.5 h-3 w-2.5 bg-glaze-n0" style={{ clipPath: 'polygon(0 0, 100% 50%, 0 100%)' }} />
+              </span>
+            </div>
+            <span className="h-1.5 w-full overflow-hidden rounded-full bg-glaze-n0">
+              <span className="block h-full w-2/5 rounded-full" style={{ backgroundColor: accent }} />
+            </span>
+          </div>
+          <div className="flex w-1/3 flex-col gap-1.5 rounded-[7px] bg-glaze-n0 p-2">
+            {[1, 1, 2, 0, 0].map((state, idx) => (
+              <span
+                key={idx}
+                className="flex flex-1 items-center gap-1.5 rounded-[5px] px-1"
+                style={state === 2 ? { backgroundColor: soft } : undefined}
+              >
+                <span
+                  className="h-2 w-2 shrink-0 rounded-full bg-glaze-n150"
+                  style={state === 1 ? { backgroundColor: accent } : undefined}
+                />
+                <span className="h-1.5 flex-1 rounded-full bg-glaze-n150" />
+              </span>
+            ))}
+          </div>
+        </div>
+      )
+
+    case 'trip-planner':
+      return (
+        <div
+          className="grid h-36 w-full grid-cols-4 gap-2 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          {[3, 2, 3, 2].map((stops, day) => (
+            <div key={day} className="flex flex-col gap-2 rounded-[7px] bg-glaze-n0 p-2">
+              <span className="h-2 w-3/4 rounded-full bg-glaze-inverse" />
+              {Array.from({ length: stops }, (_, idx) => (
+                <span key={idx} className="flex items-center gap-1.5">
+                  <span
+                    className="h-4 w-4 shrink-0 rounded-[5px]"
+                    style={{ backgroundColor: (day + idx) % 3 === 0 ? accent : soft }}
+                  />
+                  <span className="h-1.5 flex-1 rounded-full bg-glaze-n150" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      )
+
+    case 'health-report':
+      return (
+        <div
+          className="grid h-36 w-full grid-cols-3 grid-rows-2 gap-2 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="row-span-2 flex items-center justify-center rounded-[7px]" style={{ backgroundColor: soft }}>
+            <span
+              className="h-14 w-14 rounded-full"
+              style={{
+                background: `conic-gradient(${accent} 0 82%, var(--glaze-n0) 82% 100%)`,
+                mask: 'radial-gradient(circle, transparent 50%, #000 52%)',
+                WebkitMask: 'radial-gradient(circle, transparent 50%, #000 52%)',
+              }}
+            />
+          </div>
+          <div className="col-span-2 flex items-end gap-1.5 rounded-[7px] bg-glaze-n0 px-2.5 pt-2.5 pb-1.5">
+            {[58, 66, 48, 76, 56, 96, 44].map((h, idx) => (
+              <span
+                key={idx}
+                className="flex-1 rounded-t-[3px]"
+                style={{ height: `${h}%`, backgroundColor: h > 60 ? accent : soft }}
+              />
+            ))}
+          </div>
+          <div className="flex flex-col justify-between rounded-[7px] bg-glaze-n0 p-2">
+            <span className="h-1.5 w-7 rounded-full bg-glaze-n300" />
+            <span className="h-3 w-9 rounded-full bg-glaze-inverse" />
+          </div>
+          <div className="flex flex-col justify-between rounded-[7px] bg-glaze-n0 p-2">
+            <span className="h-1.5 w-7 rounded-full bg-glaze-n300" />
+            <span className="h-3 w-7 rounded-full" style={{ backgroundColor: accent }} />
+          </div>
+        </div>
+      )
+
+    case 'sql-console':
+      return (
+        <div
+          className="flex h-36 w-full gap-2 rounded-inner p-3.5"
+          style={{ backgroundColor: bg }}
+        >
+          <div className="flex w-1/4 flex-col gap-1.5 rounded-[7px] bg-glaze-n0 p-2">
+            <span className="h-2 w-4/5 rounded-full bg-glaze-n300" />
+            <span className="ml-2 h-1.5 w-3/5 rounded-full bg-glaze-n150" />
+            <span className="ml-2 h-1.5 w-1/2 rounded-full bg-glaze-n150" />
+            <span className="h-2 w-3/5 rounded-full bg-glaze-n300" />
+            <span className="h-2 w-2/3 rounded-full bg-glaze-n300" />
+          </div>
+          <div className="flex flex-1 flex-col gap-2">
+            <div className="relative flex flex-1 flex-col gap-1.5 rounded-[7px] bg-glaze-n0 p-2.5">
+              <span className="flex gap-1">
+                <span className="h-1.5 w-6 rounded-full" style={{ backgroundColor: accent }} />
+                <span className="h-1.5 w-12 rounded-full bg-glaze-n300" />
+              </span>
+              <span className="flex gap-1">
+                <span className="h-1.5 w-4 rounded-full" style={{ backgroundColor: accent }} />
+                <span className="h-1.5 w-9 rounded-full bg-glaze-n300" />
+              </span>
+              <span className="absolute right-2 bottom-2 h-4 w-8 rounded-full bg-glaze-inverse" />
+            </div>
+            <div className="grid flex-1 grid-cols-3 content-between gap-x-3 rounded-[7px] bg-glaze-n0 p-2.5">
+              {Array.from({ length: 9 }, (_, idx) => (
+                <span
+                  key={idx}
+                  className="h-1.5 rounded-full bg-glaze-n150"
+                  style={idx < 3 ? { backgroundColor: soft } : undefined}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )
+
     default:
       return (
         <div

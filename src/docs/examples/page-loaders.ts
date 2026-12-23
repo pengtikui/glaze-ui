@@ -32,4 +32,18 @@ export const PAGE_LOADERS: Record<string, () => Promise<React.ComponentType>> = 
     import('@/registry/glaze/pages/stock-terminal-page').then((m) => m.StockTerminalPage),
   'wealth-dashboard': () =>
     import('@/registry/glaze/pages/wealth-dashboard-page').then((m) => m.WealthDashboardPage),
+  landing: () => import('@/registry/glaze/pages/landing-page').then((m) => m.LandingPage),
+  'article-reader': () =>
+    import('@/registry/glaze/pages/article-reader-page').then((m) => m.ArticleReaderPage),
+  'product-detail': () =>
+    import('@/registry/glaze/pages/product-detail-page').then((m) => m.ProductDetailPage),
+  checkout: () => import('@/registry/glaze/pages/checkout-page').then((m) => m.CheckoutPage),
+  'pos-register': () => import('@/registry/glaze/pages/pos-register-page').then((m) => m.PosRegisterPage),
+  inventory: () => import('@/registry/glaze/pages/inventory-page').then((m) => m.InventoryPage),
+  'support-inbox': () => import('@/registry/glaze/pages/support-inbox-page').then((m) => m.SupportInboxPage),
+  recruiting: () => import('@/registry/glaze/pages/recruiting-page').then((m) => m.RecruitingPage),
+  'course-player': () => import('@/registry/glaze/pages/course-player-page').then((m) => m.CoursePlayerPage),
+  'trip-planner': () => import('@/registry/glaze/pages/trip-planner-page').then((m) => m.TripPlannerPage),
+  'health-report': () => import('@/registry/glaze/pages/health-report-page').then((m) => m.HealthReportPage),
+  'sql-console': () => import('@/registry/glaze/pages/sql-console-page').then((m) => m.SqlConsolePage),
 }

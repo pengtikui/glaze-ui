@@ -13262,6 +13262,440 @@
           "target": "components/pages/wealth-dashboard-page.tsx"
         }
       ]
+    },
+    {
+      "name": "page-landing",
+      "type": "registry:block",
+      "title": "Page 20 · Product Landing Page",
+      "description": "Single-page product site with hero, features, pricing, and FAQ.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/accordion",
+        "@glaze/avatar",
+        "@glaze/bar-trend-card",
+        "@glaze/button",
+        "@glaze/dialog",
+        "@glaze/feature-icon",
+        "@glaze/field",
+        "@glaze/hue-tag",
+        "@glaze/input",
+        "@glaze/leave-balance-card",
+        "@glaze/menu",
+        "@glaze/segmented-control",
+        "@glaze/shift-roster-card",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "site"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/landing-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/landing-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-article-reader",
+      "type": "registry:block",
+      "title": "Page 21 · Article Reader",
+      "description": "Long-form article with table of contents and reading progress.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/bar-chart",
+        "@glaze/button",
+        "@glaze/copy-button",
+        "@glaze/hue-tag",
+        "@glaze/menu",
+        "@glaze/progress",
+        "@glaze/social-newsletter-card",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/typeset"
+      ],
+      "categories": [
+        "pages",
+        "site"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/article-reader-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/article-reader-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-product-detail",
+      "type": "registry:block",
+      "title": "Page 22 · Product Detail",
+      "description": "Product pictures, variants, reviews, and related items.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/breadcrumb",
+        "@glaze/button",
+        "@glaze/cart-summary-card",
+        "@glaze/commerce-product-detail-block",
+        "@glaze/commerce-product-reviews-block",
+        "@glaze/count-badge",
+        "@glaze/drawer",
+        "@glaze/feature-icon",
+        "@glaze/grid",
+        "@glaze/product-card",
+        "@glaze/style",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/product-detail-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/product-detail-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-checkout",
+      "type": "registry:block",
+      "title": "Page 23 · Checkout",
+      "description": "Address, shipping, payment, and order summary.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/collapsible",
+        "@glaze/credit-card-field",
+        "@glaze/feature-icon",
+        "@glaze/field",
+        "@glaze/input",
+        "@glaze/order-tracking-card",
+        "@glaze/radio",
+        "@glaze/radio-group",
+        "@glaze/select",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/checkout-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/checkout-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-pos-register",
+      "type": "registry:block",
+      "title": "Page 24 · Point of Sale",
+      "description": "Ring up by tap or barcode, with member pricing and cash change.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/dialog",
+        "@glaze/feature-icon",
+        "@glaze/input",
+        "@glaze/motion",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/pos-register-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/pos-register-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-inventory",
+      "type": "registry:block",
+      "title": "Page 25 · Inventory",
+      "description": "Stock across warehouses, movements, and restocking.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/dialog",
+        "@glaze/field",
+        "@glaze/input",
+        "@glaze/kpi-strip-card",
+        "@glaze/line-chart",
+        "@glaze/meter",
+        "@glaze/number-field",
+        "@glaze/segmented-control",
+        "@glaze/select",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/inventory-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/inventory-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-support-inbox",
+      "type": "registry:block",
+      "title": "Page 26 · Support Inbox",
+      "description": "Queue, conversation, and customer details side by side.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/empty-state",
+        "@glaze/hue-tag",
+        "@glaze/key-value-list",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/support-inbox-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/support-inbox-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-recruiting",
+      "type": "registry:block",
+      "title": "Page 27 · Recruiting",
+      "description": "Candidates by stage with feedback and interview scores.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/empty-state",
+        "@glaze/hue-tag",
+        "@glaze/radar-chart",
+        "@glaze/rating",
+        "@glaze/select",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/recruiting-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/recruiting-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-course-player",
+      "type": "registry:block",
+      "title": "Page 28 · Course Player",
+      "description": "Course outline, notes, questions, and a quiz.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/feature-icon",
+        "@glaze/life-course-outline-block",
+        "@glaze/quiz-card",
+        "@glaze/style",
+        "@glaze/tabs",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/course-player-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/course-player-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-trip-planner",
+      "type": "registry:block",
+      "title": "Page 29 · Trip Planner",
+      "description": "Day-by-day plan with hotel, flight, and budget.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/budget-meter-card",
+        "@glaze/button",
+        "@glaze/checklist-card",
+        "@glaze/copy-button",
+        "@glaze/dialog",
+        "@glaze/field",
+        "@glaze/flight-route-card",
+        "@glaze/grid",
+        "@glaze/hotel-stay-card",
+        "@glaze/input",
+        "@glaze/item-icon",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/time-field",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/trip-planner-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/trip-planner-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-health-report",
+      "type": "registry:block",
+      "title": "Page 30 · Weekly Health Report",
+      "description": "A week of steps, sleep, heart rate, and exercise.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/bar-chart",
+        "@glaze/blood-pressure-card",
+        "@glaze/button",
+        "@glaze/grid",
+        "@glaze/habit-tracker-card",
+        "@glaze/line-chart",
+        "@glaze/nutrition-card",
+        "@glaze/progress",
+        "@glaze/run-splits-card",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "pages",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/health-report-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/health-report-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-sql-console",
+      "type": "registry:block",
+      "title": "Page 31 · SQL Console",
+      "description": "Schema tree, SQL editor, result table, and chart.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/alert",
+        "@glaze/bar-chart",
+        "@glaze/button",
+        "@glaze/empty-state",
+        "@glaze/kbd",
+        "@glaze/select",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tabs",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tree-view"
+      ],
+      "categories": [
+        "pages",
+        "ops"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/sql-console-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/sql-console-page.tsx"
+        }
+      ]
     }
   ]
 }

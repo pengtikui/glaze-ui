@@ -42,7 +42,7 @@ registry/glaze/
   ui/*.tsx                144 个基础组件（每个文件一个 registry:ui 条目）
   cards/*.tsx             210 张卡片
   blocks/*.tsx            70 个区块
-  pages/*.tsx             19 个页面
+  pages/*.tsx             31 个页面
   {ui,cards,blocks}/index.ts   仅供文档站使用的 barrel，不会发布
   assets/simple-icons/    Simple Icons 原始 SVG（脚本生成）
 

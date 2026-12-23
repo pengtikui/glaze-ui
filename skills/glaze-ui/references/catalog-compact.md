@@ -1,9 +1,9 @@
-# Glaze Compact Catalog (19 Pages · 70 Blocks · 210 Cards · 144 UI)
+# Glaze Compact Catalog (31 Pages · 70 Blocks · 210 Cards · 144 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
 
-## 1. Pages (19)
+## 1. Pages (31)
 
 - `page-mail-desk` (`MailDeskPage`, app, restrained/monochrome-pro): Three-pane mail interface with built-in notification center and approval queue.
 - `page-calendar-planner` (`CalendarPlannerPage`, workspace, restrained/monochrome-pro): Weekly calendar, public booking page, shift roster, and project schedule.
@@ -24,6 +24,18 @@
 - `page-dashboard-builder` (`DashboardBuilderPage`, dashboard, restrained/monochrome-pro): Card assembler, drag-and-drop grid editor, and global command search console.
 - `page-stock-terminal` (`StockTerminalPage`, finance, restrained/monochrome-pro): Linked trading desk, market overview, stock screener, and PnL journal.
 - `page-wealth-dashboard` (`WealthDashboardPage`, finance, restrained/monochrome-pro): Multi-account net worth, savings goals, PnL calendar, and cross-border FX transfers.
+- `page-landing` (`LandingPage`, site, restrained/monochrome-pro): Single-page product site with hero, features, pricing, and FAQ.
+- `page-article-reader` (`ArticleReaderPage`, site, restrained/monochrome-pro): Long-form article with table of contents and reading progress.
+- `page-product-detail` (`ProductDetailPage`, commerce, restrained/monochrome-pro): Product pictures, variants, reviews, and related items.
+- `page-checkout` (`CheckoutPage`, commerce, restrained/monochrome-pro): Address, shipping, payment, and order summary.
+- `page-pos-register` (`PosRegisterPage`, commerce, restrained/monochrome-pro): Ring up by tap or barcode, with member pricing and cash change.
+- `page-inventory` (`InventoryPage`, commerce, restrained/monochrome-pro): Stock across warehouses, movements, and restocking.
+- `page-support-inbox` (`SupportInboxPage`, app, restrained/monochrome-pro): Queue, conversation, and customer details side by side.
+- `page-recruiting` (`RecruitingPage`, app, restrained/monochrome-pro): Candidates by stage with feedback and interview scores.
+- `page-course-player` (`CoursePlayerPage`, life, restrained/monochrome-pro): Course outline, notes, questions, and a quiz.
+- `page-trip-planner` (`TripPlannerPage`, life, restrained/monochrome-pro): Day-by-day plan with hotel, flight, and budget.
+- `page-health-report` (`HealthReportPage`, life, restrained/monochrome-pro): A week of steps, sleep, heart rate, and exercise.
+- `page-sql-console` (`SqlConsolePage`, ops, restrained/monochrome-pro): Schema tree, SQL editor, result table, and chart.
 
 ## 2. Blocks (70)
 

@@ -139,6 +139,9 @@ function analyzeFileDependencies(code, selfName) {
     regDeps.add(depRef('style'))
   }
 
+  // `.typeset` classes come from a separate stylesheet
+  if (/\btypeset typeset-/.test(code)) regDeps.add(depRef('typeset'))
+
   return {
     dependencies: [...npmDeps].sort(),
     registryDependencies: [...regDeps].sort(),

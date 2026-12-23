@@ -73,6 +73,6 @@ npx shadcn@latest add @glaze/status-card @glaze/area-trend-card @glaze/data-tabl
 # Install reusable composite Blocks (70 available)
 npx shadcn@latest add @glaze/auth-login-block @glaze/data-management-block @glaze/calendar-booking-block
 
-# Install a complete application Page (19 available)
+# Install a complete application Page (31 available)
 npx shadcn@latest add @glaze/page-mail-desk
 ```

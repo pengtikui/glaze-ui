@@ -2579,4 +2579,112 @@ export const PAGES_EN = {
       'Live multi-currency FX estimate and transfer receipt generation',
     ],
   },
+  'landing': {
+    badge: 'SITE.HOME',
+    description: 'Single-page product site with hero, features, pricing, and FAQ.',
+    highlights: [
+      'Hero shows the product interface',
+      'Monthly and yearly prices',
+      'Trial sign-up by phone number',
+    ],
+  },
+  'article-reader': {
+    badge: 'READ.POST',
+    description: 'Long-form article with table of contents and reading progress.',
+    highlights: [
+      'Contents follow the scroll position',
+      'Three text sizes',
+      'Charts and tables inside the text',
+    ],
+  },
+  'product-detail': {
+    badge: 'SHOP.ITEM',
+    description: 'Product pictures, variants, reviews, and related items.',
+    highlights: [
+      'Stock follows color and size',
+      'Reviews filtered by stars',
+      'Cart drawer with a live count',
+    ],
+  },
+  'checkout': {
+    badge: 'SHOP.PAY',
+    description: 'Address, shipping, payment, and order summary.',
+    highlights: [
+      'Shipping and coupons update the total',
+      'Bank card validation',
+      'Delivery progress after payment',
+    ],
+  },
+  'pos-register': {
+    badge: 'POS.DESK',
+    description: 'Ring up by tap or barcode, with member pricing and cash change.',
+    highlights: [
+      'Barcode scans add the item',
+      'Hold and resume a ticket',
+      'Cash keypad works out the change',
+    ],
+  },
+  'inventory': {
+    badge: 'STOCK.OPS',
+    description: 'Stock across warehouses, movements, and restocking.',
+    highlights: [
+      'Filter by warehouse and stock level',
+      'Safety stock line and days left',
+      'Orders count as incoming stock',
+    ],
+  },
+  'support-inbox': {
+    badge: 'CHAT.CARE',
+    description: 'Queue, conversation, and customer details side by side.',
+    highlights: [
+      'Waiting time on every queued chat',
+      'Quick replies and internal notes',
+      'Profile and orders on the same screen',
+    ],
+  },
+  'recruiting': {
+    badge: 'HR.HIRE',
+    description: 'Candidates by stage with feedback and interview scores.',
+    highlights: [
+      'Head count per stage',
+      'Radar chart of five interview scores',
+      'Advance to the next stage',
+    ],
+  },
+  'course-player': {
+    badge: 'LEARN.PLAY',
+    description: 'Course outline, notes, questions, and a quiz.',
+    highlights: [
+      'Moves on when a lesson is finished',
+      'Notes linked to lesson and time',
+      'Downloads and a quiz',
+    ],
+  },
+  'trip-planner': {
+    badge: 'TRIP.PLAN',
+    description: 'Day-by-day plan with hotel, flight, and budget.',
+    highlights: [
+      'One column per day, sorted by time',
+      'Add and remove stops',
+      'Copy the plan as text',
+    ],
+  },
+  'health-report': {
+    badge: 'BODY.WEEK',
+    description: 'A week of steps, sleep, heart rate, and exercise.',
+    highlights: [
+      'Compared with the week before',
+      'Stacked sleep stages',
+      'Run splits and habits',
+    ],
+  },
+  'sql-console': {
+    badge: 'DATA.SQL',
+    description: 'Schema tree, SQL editor, result table, and chart.',
+    highlights: [
+      'Run with ⌘↵ and keep a history',
+      'Switch the result to a chart',
+      'Export as CSV',
+    ],
+  },
 }

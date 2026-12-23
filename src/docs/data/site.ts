@@ -238,6 +238,9 @@ export const PAGE_CATEGORIES = [
   { id: 'dashboard', title: '看板', en: 'Dashboards & Consoles' },
   { id: 'ops', title: '运维', en: 'Ops & Topology' },
   { id: 'finance', title: '金融', en: 'Finance & Trading' },
+  { id: 'commerce', title: '零售与电商', en: 'Retail & Commerce' },
+  { id: 'life', title: '生活与学习', en: 'Life & Learning' },
+  { id: 'site', title: '官网与内容', en: 'Websites & Content' },
 ] as const
 
 
