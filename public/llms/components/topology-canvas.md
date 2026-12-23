@@ -828,7 +828,7 @@ function TopologyCanvasInner({
           deleteKeyCode={null}
           fitView
           fitViewOptions={fitOptionsRef.current}
-          minZoom={0.3}
+          minZoom={0.2}
           maxZoom={1.75}
           proOptions={{ hideAttribution: true }}
           className={cn(

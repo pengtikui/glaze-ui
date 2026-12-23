@@ -189,7 +189,7 @@ function HoldingsTile({
         </span>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] gap-x-3 px-2.5 text-[12px] leading-[16px] font-semibold text-glaze-n600 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]">
+      <div className="grid grid-cols-[minmax(0,1fr)_86px_86px] gap-x-2 sm:gap-x-3 px-2.5 text-[12px] leading-[16px] font-semibold text-glaze-n600 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]">
         <span>标的 / 持仓</span>
         <span className="text-right">市值</span>
         <span className="text-right">浮动盈亏</span>
@@ -205,7 +205,7 @@ function HoldingsTile({
               <button
                 type="button"
                 onClick={() => onSelect(holding)}
-                className="grid w-full cursor-pointer grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 rounded-control px-2.5 py-2 text-left outline-none transition-colors hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]"
+                className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_86px_86px] items-center gap-x-2 sm:gap-x-3 rounded-control px-2.5 py-2 text-left outline-none transition-colors hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <span
@@ -216,7 +216,8 @@ function HoldingsTile({
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-[14px] leading-[20px] font-bold text-glaze-n900">{holding.name}</span>
                     <span className="truncate font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">
-                      {holding.symbol} · {holding.quantity}
+                      {holding.symbol}
+                      <span className="max-sm:hidden"> · {holding.quantity}</span>
                     </span>
                   </span>
                 </span>

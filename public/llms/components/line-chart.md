@@ -131,6 +131,7 @@ import {
   chartLegendOrder,
   formatChartValue,
   resolveSeriesColor,
+  referenceHeadroom,
   useChartAnimate,
   useChartHiddenKeys,
   useChartInteraction,
@@ -354,7 +355,7 @@ export function LineChart({
             domain={
               yDomain ??
               (referenceLine
-                ? [0, (dataMax: number) => Math.max(dataMax, Math.ceil(referenceLine.y * 1.12))]
+                ? [0, (dataMax: number) => Math.max(dataMax, referenceHeadroom(referenceLine.y))]
                 : undefined)
             }
             axisLine={false}

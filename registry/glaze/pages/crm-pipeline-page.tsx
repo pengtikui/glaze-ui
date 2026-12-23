@@ -203,7 +203,9 @@ export function CrmPipelinePage() {
         {view === 'board' && (
           <KanbanBoardBlock
             title="商机阶段看板"
-            subtitle="8 个活跃商机 · 合计 ¥183.3万"
+            subtitle="合计 ¥183.3万"
+            itemName="商机"
+            pointsUnit="万"
             columns={CRM_COLUMNS}
             defaultTasks={CRM_DEALS}
             onTaskOpen={(task) =>

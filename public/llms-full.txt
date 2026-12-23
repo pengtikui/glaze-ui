@@ -3124,7 +3124,7 @@ Data Matrix, Aztec, and PDF417 codes.
 
 Chart container, tooltip, and legend that inherit colors from the enclosing card.
 - Install: `npx shadcn@latest add @glaze/chart`
-- Import: `import { CHART_ANIMATION_DURATION, CHART_ANIMATION_EASING, usePrefersReducedMotion, useChartAnimate, getChartTheme, useChartTheme, resolveSeriesColor, chartLegendOrder, formatChartValue, chartFill, useChart, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartCenter, chartAxisTitle, ChartMarks, ChartBrush, ChartErrorBar, ChartValueLabels, useChartInteraction, ChartZoom, useChartHiddenKeys } from '@/components/ui/chart'`
+- Import: `import { CHART_ANIMATION_DURATION, CHART_ANIMATION_EASING, usePrefersReducedMotion, referenceHeadroom, useChartAnimate, getChartTheme, useChartTheme, resolveSeriesColor, chartLegendOrder, formatChartValue, chartFill, useChart, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartCenter, chartAxisTitle, ChartMarks, ChartBrush, ChartErrorBar, ChartValueLabels, useChartInteraction, ChartZoom, useChartHiddenKeys } from '@/components/ui/chart'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
 - When to use: Shared wrapper (ChartContainer), palette mapping, legends, and tooltips for all Recharts visualizations; Pass a nonempty a11ySummary array to ChartContainer to focus the chart and read each point with the arrow keys
 - Alternatives: LineChart (Ready-to-use time-series line chart without wiring Recharts manually); BarChart (Ready-to-use categorical comparison bar chart)
@@ -3568,6 +3568,7 @@ Axis-free sparkline chart designed to sit inside cards.
 - `label: string` = `'数值'`
 - `unit: string`
 - `showTooltip: boolean` = `true`
+- `zeroBaseline: boolean` = `false` — Start the value axis at 0 instead of fitting it to the data; bars always start at 0
 - `valueFormatter: (value: number | string) => React.ReactNode`
 - `tone: TileTone`
 - `animate: boolean` = `true`

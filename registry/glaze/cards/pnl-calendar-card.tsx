@@ -15,6 +15,8 @@ export interface PnlCalendarCardProps extends CardTileProps {
   title: string
   /** Month label (e.g. `November 2026`) */
   monthLabel: string
+  /** Month as `YYYY-MM`; lines days up with their weekday and drops the weekend columns when no day falls on one */
+  month?: string
   /** Month-to-date P&L text (e.g. `+¥18,420`) */
   totalPnl: string
   /** Direction of the month-to-date P&L */
@@ -58,6 +60,7 @@ function formatFullPnl(value: number): string {
 export function PnlCalendarCard({
   title,
   monthLabel,
+  month,
   totalPnl,
   totalTrend,
   winRate,
@@ -91,6 +94,17 @@ export function PnlCalendarCard({
     const maxFound = days.reduce((m, d) => Math.max(m, Math.abs(d.pnl)), 0)
     return maxFound > 0 ? maxFound : 1
   }, [days, maxAbsPnl])
+
+  // Column (0 is Monday) of each day; `null` keeps days in the order given
+  const columnOf = React.useMemo(() => {
+    const [year, monthNumber] = (month ?? '').split('-').map(Number)
+    if (!year || !monthNumber) return null
+    const first = (new Date(Date.UTC(year, monthNumber - 1, 1)).getUTCDay() + 6) % 7
+    return (day: number) => (first + day - 1) % 7
+  }, [month])
+  const weekdays =
+    columnOf && days.every((d) => columnOf(d.day) < 5) ? WEEKDAYS.slice(0, 5) : WEEKDAYS
+  const gridStyle = { gridTemplateColumns: `repeat(${weekdays.length}, minmax(0, 1fr))` }
 
   const neutralCellBg = theme.dark
     ? alpha(theme.ink, 8)
@@ -138,15 +152,15 @@ export function PnlCalendarCard({
       </div>
 
       <div className="flex flex-1 flex-col justify-center gap-1.5">
-        <div className="grid grid-cols-7 gap-1.5 text-center">
-          {WEEKDAYS.map((w) => (
+        <div className="grid gap-1.5 text-center" style={gridStyle}>
+          {weekdays.map((w) => (
             <span key={w} className="text-[11px] font-medium" style={{ color: theme.soft }}>
               {w}
             </span>
           ))}
         </div>
 
-        <div className="grid grid-cols-7 gap-1.5">
+        <div className="grid gap-1.5" style={gridStyle}>
           {days.map((item) => {
             const trend = trendFromNumber(item.pnl)
             const ratio = Math.min(1, Math.abs(item.pnl) / scaleMax)
@@ -178,6 +192,7 @@ export function PnlCalendarCard({
                   'hover:brightness-[0.96] focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
                 )}
                 style={{
+                  gridColumnStart: columnOf ? columnOf(item.day) + 1 : undefined,
                   backgroundColor: cellBg,
                   boxShadow: isSelected ? `inset 0 0 0 1.5px ${theme.ink}` : undefined,
                 }}

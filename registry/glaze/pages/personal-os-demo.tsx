@@ -30,6 +30,12 @@ const PALETTE = BENTO_PALETTES['pastel-bento']
 
 type PersonalOsView = 'today' | 'creator' | 'community'
 
+const VIEW_HEADINGS: Record<PersonalOsView, string> = {
+  today: '早安，今天有 3 件事',
+  creator: '创作者主页',
+  community: '社区',
+}
+
 const FOCUS_PLAYLIST = [
   { title: 'Lo-Fi Rainy Desk', artist: '白噪音 · 专注歌单', duration: '03:48', progress: 56 },
   { title: 'Midnight Kyoto Jazz', artist: '深夜爵士 · 胶片精选', duration: '04:12', progress: 34 },
@@ -56,7 +62,7 @@ export function PersonalOsDemoPage() {
     <div className={`${PALETTE.accentClass} flex flex-col gap-8`}>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
-          早安，今天有 3 件事
+          {VIEW_HEADINGS[view]}
         </h1>
 
         <div className="max-w-full overflow-x-auto">
@@ -82,7 +88,7 @@ export function PersonalOsDemoPage() {
             weekday="星期五"
             eventsCount={3}
           />
-          <ClockCard tone="white" weekday="上海 · 周五" live />
+          <ClockCard tone="white" weekday="上海 · 周五" time="08:24" dateText="2026 年 11 月 27 日" />
           <WaterIntakeCard tone="sky" defaultValue={5} goal={8} />
           <HealthPulseCard tone="mint" bpm={64} zone="恢复良好" />
 

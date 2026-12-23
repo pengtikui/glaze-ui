@@ -387,71 +387,73 @@ export function SettingsIntegrationsBlock({
             </Button>
           </Tile>
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {filteredItems.map((item) => {
-              const catMeta = CATEGORY_LABEL[item.category]
-              return (
-                <Tile
-                  key={item.id}
-                  size="s"
-                  tone="white"
-                  className="justify-between gap-4"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    {item.platform ? (
-                      <SocialPlatformBadge platform={item.platform} size="lg" />
-                    ) : (
-                      <FeatureIcon
-                        icon={item.icon ?? PlugIcon}
-                        hue={item.hue}
-                        surface="tinted"
-                        size="md"
+          <div className="@container">
+            <div className="grid grid-cols-1 gap-4 @lg:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4">
+              {filteredItems.map((item) => {
+                const catMeta = CATEGORY_LABEL[item.category]
+                return (
+                  <Tile
+                    key={item.id}
+                    size="s"
+                    tone="white"
+                    className="justify-between gap-4"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      {item.platform ? (
+                        <SocialPlatformBadge platform={item.platform} size="lg" />
+                      ) : (
+                        <FeatureIcon
+                          icon={item.icon ?? PlugIcon}
+                          hue={item.hue}
+                          surface="tinted"
+                          size="md"
+                        />
+                      )}
+                      <Switch
+                        size="sm"
+                        hue="mint"
+                        checked={item.enabled}
+                        aria-label={`启用 ${item.name}`}
+                        onCheckedChange={(checked) => handleToggle(item, checked)}
                       />
-                    )}
-                    <Switch
-                      size="sm"
-                      hue="mint"
-                      checked={item.enabled}
-                      aria-label={`启用 ${item.name}`}
-                      onCheckedChange={(checked) => handleToggle(item, checked)}
-                    />
-                  </div>
-
-                  <div className="flex min-w-0 flex-col gap-1.5">
-                    <div className="flex items-center gap-2">
-                      <span className="truncate font-glaze-display text-[17px] font-semibold text-glaze-n900">
-                        {item.name}
-                      </span>
-                      <HueTag hue={catMeta.hue} size="xs">
-                        {catMeta.label}
-                      </HueTag>
                     </div>
-                    <p className="m-0 line-clamp-2 text-[13px] leading-5 text-glaze-n600">
-                      {item.summary}
-                    </p>
-                  </div>
 
-                  <div className="flex items-center justify-between gap-2 border-t border-glaze-n150 pt-3">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <StatusPill status={item.enabled ? 'normal' : 'disabled'} size="sm">
-                        {item.enabled ? '已连接' : '未连接'}
-                      </StatusPill>
-                      <span className="truncate text-[12px] text-glaze-n500">
-                        {item.lastSynced}
-                      </span>
+                    <div className="flex min-w-0 flex-col gap-1.5">
+                      <div className="flex items-center gap-2">
+                        <span className="truncate font-glaze-display text-[17px] font-semibold text-glaze-n900">
+                          {item.name}
+                        </span>
+                        <HueTag hue={catMeta.hue} size="xs">
+                          {catMeta.label}
+                        </HueTag>
+                      </div>
+                      <p className="m-0 line-clamp-2 text-[13px] leading-5 text-glaze-n600">
+                        {item.summary}
+                      </p>
                     </div>
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={() => handleOpenConfig(item)}
-                    >
-                      <SlidersHorizontal size={13} weight="bold" />
-                      <span>配置</span>
-                    </Button>
-                  </div>
-                </Tile>
-              )
-            })}
+
+                    <div className="flex items-center justify-between gap-2 border-t border-glaze-n150 pt-3">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <StatusPill status={item.enabled ? 'normal' : 'disabled'} size="sm">
+                          {item.enabled ? '已连接' : '未连接'}
+                        </StatusPill>
+                        <span className="truncate text-[12px] text-glaze-n500">
+                          {item.lastSynced}
+                        </span>
+                      </div>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => handleOpenConfig(item)}
+                      >
+                        <SlidersHorizontal size={13} weight="bold" />
+                        <span>配置</span>
+                      </Button>
+                    </div>
+                  </Tile>
+                )
+              })}
+            </div>
           </div>
         )}
       </Tabs>

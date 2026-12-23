@@ -180,7 +180,7 @@ const DEFAULT_ITEMS: SearchResultItem[] = [
     hue: 'lilac',
     status: { label: '在线', kind: 'normal' },
     updatedAt: '活跃于 3 分钟前',
-    path: 'zhixia@glaze.team',
+    path: 'zhixia@yunfan.io',
     shortcut: 'M 1',
     meta: [
       { label: '所在城市', value: '杭州' },
@@ -200,7 +200,7 @@ const DEFAULT_ITEMS: SearchResultItem[] = [
     hue: 'aqua',
     status: { label: '值班中', kind: 'info' },
     updatedAt: '活跃于 11 分钟前',
-    path: 'mingzhe@glaze.team',
+    path: 'mingzhe@yunfan.io',
     shortcut: 'M 2',
     meta: [
       { label: '所在城市', value: '上海' },

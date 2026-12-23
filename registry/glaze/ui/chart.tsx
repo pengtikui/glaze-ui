@@ -84,6 +84,14 @@ export function usePrefersReducedMotion(): boolean {
   return reduced
 }
 
+/** Upper bound that leaves headroom above a reference line, rounded to its own magnitude (0.1 → 0.12, 25 → 28). */
+export function referenceHeadroom(value: number): number {
+  if (!(value > 0)) return 0
+  const digits = 1 - Math.floor(Math.log10(value))
+  const unit = 10 ** digits
+  return Math.ceil(value * 1.12 * unit) / unit
+}
+
 /** Combines the `animate` prop with the system reduced motion preference to decide whether Recharts animates. */
 export function useChartAnimate(animate = true): boolean {
   const reduced = usePrefersReducedMotion()

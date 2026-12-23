@@ -951,8 +951,10 @@ export function HomeNetworkDemoPage() {
       {pageMode === 'topology' ? (
         <main className="relative flex-1 overflow-hidden">
           <TopologyCanvas
+            key={view}
             nodes={currentView.nodes}
             edges={currentView.edges}
+            defaultCollapsedGroupIds={view === 'physical' ? ['home-grp-media', 'home-grp-iot'] : undefined}
             direction={direction}
             animateFlow={animateFlow}
             selection={selection}
@@ -962,6 +964,15 @@ export function HomeNetworkDemoPage() {
             nodeStatusOverrides={faultImpact.nodeStatuses}
             edgeStatusOverrides={faultImpact.edgeStatuses}
             fitViewKey={`${view}-${direction}`}
+            fitViewOptions={{
+              // Keep the graph clear of the legend, the toolbar and the open inspector.
+              padding: {
+                top: '56px',
+                bottom: '88px',
+                left: '24px',
+                right: selection && window.innerWidth >= 1024 ? '396px' : '24px',
+              },
+            }}
             draggable
           >
             <TopologyLegend position="top-left" />
@@ -989,7 +1000,8 @@ export function HomeNetworkDemoPage() {
               <TopologyToolbarZoom />
             </TopologyToolbar>
 
-            <TopologyMinimap position="bottom-right" className="hidden xl:block" />
+            {/* The open inspector covers this corner */}
+            {!selection && <TopologyMinimap position="bottom-right" className="hidden xl:block" />}
           </TopologyCanvas>
 
           {/* Right Floating Device / Link Telemetry Inspector (sheet overlay on mobile) */}

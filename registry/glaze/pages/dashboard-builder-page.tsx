@@ -474,8 +474,9 @@ function SortableSlot({
       data-dragging={isDragging || undefined}
       className={cn(
         SIZE_CLASS[widget.size],
-        // The card keeps its own Tile; the slot owns the grid span and stretches it.
-        'relative flex rounded-tile [&>[data-slot=tile]]:min-w-0 [&>[data-slot=tile]]:flex-1',
+        // The slot owns the grid span; its first child is the card, stretched to fill the slot.
+        // Match by position: every card sets its own `data-slot`.
+        'relative flex rounded-tile *:first:min-w-0 *:first:flex-1',
         'data-dragging:z-10 data-dragging:shadow-glaze-overlay',
       )}
     >
@@ -487,9 +488,9 @@ function SortableSlot({
             ref={handleRef}
             type="button"
             aria-label={`拖拽移动「${widget.title}」`}
-            className="absolute inset-0 z-10 cursor-grab touch-none rounded-tile bg-transparent outline-2 outline-offset-[-2px] outline-glaze-accent-300 outline-dashed focus-visible:outline-glaze-accent-500 focus-visible:outline-solid active:cursor-grabbing"
+            className="absolute inset-0 z-10 cursor-grab touch-none rounded-tile bg-glaze-canvas/60 outline-2 outline-offset-[-2px] outline-glaze-accent-300 outline-dashed focus-visible:outline-glaze-accent-500 focus-visible:outline-solid active:cursor-grabbing"
           />
-          <div className="pointer-events-none absolute top-3 right-3 z-20 flex items-center gap-2">
+          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2">
             <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-inverse px-3 text-xs font-medium text-glaze-on-inverse">
               <ArrowsOutCardinal size={14} weight="bold" />
               {widget.title}

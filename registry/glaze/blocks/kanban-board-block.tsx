@@ -71,6 +71,10 @@ export interface KanbanBoardBlockProps
   columns?: KanbanColumn[]
   /** Initial task groups */
   defaultTasks?: KanbanBoardState
+  /** What a card is called in the create button, column buttons and placeholders */
+  itemName?: string
+  /** Unit after the column totals */
+  pointsUnit?: string
   /** Called after a task is dropped or quick-created */
   onTasksChange?: (tasks: KanbanBoardState) => void
   /** Called when a task card or its open button is clicked */
@@ -227,6 +231,8 @@ function BoardColumn({
   index,
   tasks,
   grabbedTaskId,
+  itemName,
+  pointsUnit,
   isDimmed,
   onAdd,
   onOpen,
@@ -234,6 +240,8 @@ function BoardColumn({
 }: {
   column: KanbanColumn
   index: number
+  itemName: string
+  pointsUnit: string
   tasks: KanbanTask[]
   grabbedTaskId: string | null
   isDimmed: (task: KanbanTask) => boolean
@@ -291,10 +299,10 @@ function BoardColumn({
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{points} pt</span>
+          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{points} {pointsUnit}</span>
           <button
             type="button"
-            aria-label={`在「${column.title}」添加任务`}
+            aria-label={`在「${column.title}」添加${itemName}`}
             onClick={() => setAdding(true)}
             className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
           >
@@ -309,7 +317,7 @@ function BoardColumn({
           surface="white"
           size="sm"
           value={draft}
-          placeholder="任务标题"
+          placeholder={`${itemName}标题`}
           onChange={(e) => setDraft(e.target.value)}
           onBlur={commit}
           onKeyDown={(e) => {
@@ -350,6 +358,8 @@ export function KanbanBoardBlock({
   subtitle,
   columns = DEFAULT_COLUMNS,
   defaultTasks = DEFAULT_TASKS,
+  itemName = '任务',
+  pointsUnit = 'pt',
   onTasksChange,
   onTaskOpen,
   className,
@@ -529,9 +539,9 @@ export function KanbanBoardBlock({
               </SelectContent>
             </Select>
           </div>
-          <Button size="sm" variant="primary" onClick={() => addTask(columnOrder[0], '未命名任务')}>
+          <Button size="sm" variant="primary" onClick={() => addTask(columnOrder[0], `未命名${itemName}`)}>
             <Plus size={14} weight="bold" />
-            <span>新建任务</span>
+            <span>{`新建${itemName}`}</span>
           </Button>
         </div>
       </div>
@@ -597,6 +607,8 @@ export function KanbanBoardBlock({
               if (!column) return null
               return (
                 <BoardColumn
+                  itemName={itemName}
+                  pointsUnit={pointsUnit}
                   key={column.id}
                   column={column}
                   index={columnIndex}

@@ -2675,6 +2675,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       tone="white"
       title="收益日历"
       monthLabel="2026 年 11 月"
+      month="2026-11"
       totalPnl="+¥18,420"
       totalTrend="up"
       winRate="68%"

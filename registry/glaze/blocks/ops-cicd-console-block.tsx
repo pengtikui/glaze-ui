@@ -126,7 +126,7 @@ const DEFAULT_STAGES: CicdStageDetail[] = [
     badge: '200 OK',
     payload: {
       stage: 'build',
-      image: 'registry.glaze-cloud.cn/web/console:4.12.0-b482',
+      image: 'registry.yunfan.cloud/web/console:4.12.0-b482',
       sizeMB: 84.6,
       layersCached: 9,
       sbomGenerated: true,
@@ -153,7 +153,7 @@ const DEFAULT_STAGES: CicdStageDetail[] = [
 ]
 
 const DEFAULT_DEPLOYMENT: CicdDeploymentSummary = {
-  repo: 'glaze-cloud/commerce-web',
+  repo: 'yunfan/commerce-web',
   branch: 'main',
   commit: 'a8f31c9 · 优化结算页并发锁',
   duration: '4m 02s',
@@ -177,7 +177,7 @@ function incrementRunNumber(current: string): string {
 export function OpsCicdConsoleBlock({
   title = 'CI/CD 构建台',
   subtitle,
-  repo = 'glaze-cloud/commerce-web',
+  repo = 'yunfan/commerce-web',
   branch,
   commit = 'a8f31c9 · 优化结算页并发锁',
   runNumber: initialRunNumber = '#482',

@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/chart
 
 - **Registry JSON**: `/r/chart.json`
 - **Import Path**: `@/components/ui/chart`
-- **Exports**: `CHART_ANIMATION_DURATION`, `CHART_ANIMATION_EASING`, `usePrefersReducedMotion`, `useChartAnimate`, `getChartTheme`, `useChartTheme`, `resolveSeriesColor`, `chartLegendOrder`, `formatChartValue`, `chartFill`, `useChart`, `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent`, `ChartCenter`, `chartAxisTitle`, `ChartMarks`, `ChartBrush`, `ChartErrorBar`, `ChartValueLabels`, `useChartInteraction`, `ChartZoom`, `useChartHiddenKeys`
+- **Exports**: `CHART_ANIMATION_DURATION`, `CHART_ANIMATION_EASING`, `usePrefersReducedMotion`, `referenceHeadroom`, `useChartAnimate`, `getChartTheme`, `useChartTheme`, `resolveSeriesColor`, `chartLegendOrder`, `formatChartValue`, `chartFill`, `useChart`, `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent`, `ChartCenter`, `chartAxisTitle`, `ChartMarks`, `ChartBrush`, `ChartErrorBar`, `ChartValueLabels`, `useChartInteraction`, `ChartZoom`, `useChartHiddenKeys`
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
 
@@ -46,6 +46,10 @@ Inherits standard Base UI / HTML element props.
 Inherits standard Base UI / HTML element props.
 
 ### usePrefersReducedMotion
+
+Inherits standard Base UI / HTML element props.
+
+### referenceHeadroom
 
 Inherits standard Base UI / HTML element props.
 
@@ -370,6 +374,14 @@ export function usePrefersReducedMotion(): boolean {
   }, [])
 
   return reduced
+}
+
+/** Upper bound that leaves headroom above a reference line, rounded to its own magnitude (0.1 → 0.12, 25 → 28). */
+export function referenceHeadroom(value: number): number {
+  if (!(value > 0)) return 0
+  const digits = 1 - Math.floor(Math.log10(value))
+  const unit = 10 ** digits
+  return Math.ceil(value * 1.12 * unit) / unit
 }
 
 /** Combines the `animate` prop with the system reduced motion preference to decide whether Recharts animates. */

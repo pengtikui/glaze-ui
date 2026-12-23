@@ -171,36 +171,35 @@ const DEFAULT_MONTHS: PnlJournalMonth[] = [
     shortLabel: '10 月',
     totalPnl: '+¥15,940',
     totalTrend: 'up',
-    winRate: '61%',
+    winRate: '65%',
     winDays: 11,
-    lossDays: 7,
+    lossDays: 6,
     maxDrawdown: '-4.85%',
-    maxDrawdownNote: '10-18 节后获利盘回吐',
+    maxDrawdownNote: '10-19 节后获利盘回吐',
     sharpeRatio: '1.74',
     profitFactor: '1.92',
     tradeCount: 31,
     days: [
       { day: 8, pnl: 4650, label: '节后首日开门红' },
       { day: 9, pnl: 1820, label: '顺势持有主线' },
-      { day: 10, pnl: -2140, label: '冲高回落减仓' },
+      { day: 12, pnl: -2140, label: '冲高回落减仓' },
       { day: 13, pnl: -1580, label: '板块切换试错' },
       { day: 14, pnl: 2310, label: '新能源龙头修复' },
       { day: 15, pnl: 1940, label: '做 T 降低持仓成本' },
       { day: 16, pnl: -2860, label: '跌破 10 日线止损' },
-      { day: 17, pnl: -1120, label: '缩量阴跌减仓' },
+      { day: 19, pnl: -1120, label: '缩量阴跌减仓' },
       { day: 20, pnl: 3280, label: '错杀标的反弹' },
       { day: 21, pnl: 2450, label: '业绩预告兑现' },
       { day: 22, pnl: 1380, label: '稳健持有高股息' },
       { day: 23, pnl: -940, label: '尾盘小幅回撤' },
-      { day: 24, pnl: 1760, label: '波段回补仓位' },
+      { day: 26, pnl: 1760, label: '波段回补仓位' },
       { day: 27, pnl: 2640, label: '指数放量普涨' },
       { day: 28, pnl: -1450, label: '兑现部分短线仓' },
       { day: 29, pnl: 2120, label: '银行与公用事业领涨' },
-      { day: 30, pnl: -1020, label: '月底调仓换股' },
-      { day: 31, pnl: 2700, label: '月底收红' },
+      { day: 30, pnl: 1680, label: '调仓换股，月底收红' },
     ],
     notes: {
-      31: {
+      30: {
         summary: '10 月中旬回撤偏大，原因在于单只成长股仓位超过 35%。月底重新按 25% 上限再平衡。',
         tags: [
           { label: '仓位上限', hue: 'peach' },
@@ -253,11 +252,11 @@ const DEFAULT_MONTHS: PnlJournalMonth[] = [
       { day: 15, pnl: -1780, label: '假突破回撤' },
       { day: 16, pnl: -2460, label: '触发月度回撤线' },
       { day: 17, pnl: -980, label: '降仓至 40%' },
-      { day: 21, pnl: 1920, label: '只做龙头回踩' },
-      { day: 22, pnl: 1340, label: '缩量企稳' },
-      { day: 23, pnl: -860, label: '小仓位试探' },
-      { day: 24, pnl: 1680, label: '消费修复' },
-      { day: 25, pnl: -1120, label: '节前避险减仓' },
+      { day: 18, pnl: 1920, label: '只做龙头回踩' },
+      { day: 21, pnl: 1340, label: '缩量企稳' },
+      { day: 22, pnl: -860, label: '小仓位试探' },
+      { day: 23, pnl: 1680, label: '消费修复' },
+      { day: 24, pnl: -1120, label: '节前避险减仓' },
       { day: 28, pnl: 1520, label: '低吸回补' },
       { day: 29, pnl: 2190, label: '月底企稳反弹' },
     ],
@@ -488,6 +487,7 @@ export function FinancePnlJournalBlock({
           key={activeMonth.id}
           title="每日盈亏日历"
           monthLabel={activeMonth.label}
+          month={activeMonth.id}
           totalPnl={activeMonth.totalPnl}
           totalTrend={activeMonth.totalTrend}
           winRate={activeMonth.winRate}

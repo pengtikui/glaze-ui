@@ -999,6 +999,15 @@ export function NetworkTopologyDemoPage() {
             nodeStatusOverrides={faultImpact.nodeStatuses}
             edgeStatusOverrides={faultImpact.edgeStatuses}
             fitViewKey={`${preset}-${direction}`}
+            fitViewOptions={{
+              // Keep the graph clear of the legend, the toolbar and the open inspector.
+              padding: {
+                top: '56px',
+                bottom: '88px',
+                left: '24px',
+                right: selection && window.innerWidth >= 1024 ? '396px' : '24px',
+              },
+            }}
             draggable
           >
             <TopologyLegend position="top-left" />
@@ -1026,7 +1035,8 @@ export function NetworkTopologyDemoPage() {
               <TopologyToolbarZoom />
             </TopologyToolbar>
 
-            <TopologyMinimap position="bottom-right" className="hidden xl:block" />
+            {/* The open inspector covers this corner */}
+            {!selection && <TopologyMinimap position="bottom-right" className="hidden xl:block" />}
           </TopologyCanvas>
 
           {/* Floating Right-Side Observability Inspector (sheet overlay on mobile) */}

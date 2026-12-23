@@ -102,7 +102,7 @@ export function CloudOpsDemoPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="overflow-x-auto pb-0.5">
           <SegmentedControl<CloudOpsView>
             size="sm"
             aria-label="切换运维视图"
@@ -197,6 +197,8 @@ export function CloudOpsDemoPage() {
               { id: 'SH-A-02', role: 'Postgres 主库', load: 68, status: 'normal', temp: '54°C' },
               { id: 'SH-A-03', role: 'Redis 集群', load: 35, status: 'normal', temp: '41°C' },
               { id: 'SH-A-04', role: 'Worker 计算池', load: 84, status: 'warning', temp: '65°C' },
+              { id: 'SH-A-05', role: '日志与追踪', load: 57, status: 'normal', temp: '49°C' },
+              { id: 'SH-A-06', role: '备份与归档', load: 23, status: 'normal', temp: '38°C' },
             ]}
           />
 
@@ -234,6 +236,7 @@ export function CloudOpsDemoPage() {
           />
 
           <SslCertExpiryCard
+            size="w"
             tone="white"
             domain="api.yunfan.cloud"
             issuer="DigiCert Global G2"
@@ -296,6 +299,18 @@ export function CloudOpsDemoPage() {
             ]}
           />
 
+          <LiveLogCard
+            tone="ink"
+            size="l"
+            title="集群实时日志"
+            service="k8s-prod-sh-01"
+            entries={clusterLogs}
+            onClear={() => {
+              setClusterLogs([])
+              toast({ title: '集群日志已清空', status: 'info' })
+            }}
+          />
+
           <LineTrendCard
             tone="accent"
             title="网关 P99 延迟"
@@ -314,6 +329,26 @@ export function CloudOpsDemoPage() {
               { t: '18:00', p99: 18 },
             ]}
             series={[{ dataKey: 'p99', label: 'P99 延迟', unit: 'ms' }]}
+          />
+
+          <LineTrendCard
+            tone="white"
+            title="网关 5xx 比例"
+            currentValue="0.04%"
+            targetValue={0.1}
+            targetLabel="SLA 上限 0.1%"
+            status="normal"
+            statusLabel="低于阈值"
+            xKey="t"
+            data={[
+              { t: '08:00', rate: 0.03 },
+              { t: '10:00', rate: 0.05 },
+              { t: '12:00', rate: 0.08 },
+              { t: '14:00', rate: 0.06 },
+              { t: '16:00', rate: 0.04 },
+              { t: '18:00', rate: 0.04 },
+            ]}
+            series={[{ dataKey: 'rate', label: '5xx 比例', unit: '%' }]}
           />
 
           <ServiceStatusMatrixCard
@@ -336,18 +371,6 @@ export function CloudOpsDemoPage() {
               { name: '数据平台', share: 22, hue: 'lilac', members: ['吴', '沈'], quota: '96 vCPU' },
               { name: '基础运维', share: 12, hue: 'peach', members: ['高'], quota: '48 vCPU' },
             ]}
-          />
-
-          <LiveLogCard
-            tone="ink"
-            size="l"
-            title="集群实时日志"
-            service="k8s-prod-sh-01"
-            entries={clusterLogs}
-            onClear={() => {
-              setClusterLogs([])
-              toast({ title: '集群日志已清空', status: 'info' })
-            }}
           />
 
           <ReleaseChangelogCard

@@ -138,7 +138,7 @@ export function OrderBookCard({
       </div>
 
       <div
-        className="flex items-center justify-between gap-2 rounded-control px-3 py-2"
+        className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-control px-3 py-2"
         style={{
           backgroundColor: theme.dark
             ? alpha(theme.ink, 8)
@@ -147,9 +147,9 @@ export function OrderBookCard({
               : alpha(theme.ink, 6),
         }}
       >
-        <div className="flex min-w-0 items-baseline gap-2">
+        <div className="flex items-baseline gap-2">
           <span
-            className="truncate font-glaze-display text-[22px] leading-7 font-semibold tracking-[-0.02em] tabular-nums"
+            className="font-glaze-display text-[22px] leading-7 font-semibold tracking-[-0.02em] tabular-nums"
             style={{ color: lastInk }}
           >
             {lastPrice.toFixed(precision)}

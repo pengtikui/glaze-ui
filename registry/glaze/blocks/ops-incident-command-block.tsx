@@ -181,7 +181,7 @@ const DEFAULT_LOGS: LiveLogEntry[] = [
 ]
 
 const DEFAULT_SSL_CERT: SslCertSummary = {
-  domain: 'api.glaze-cloud.cn',
+  domain: 'api.yunfan.cloud',
   issuer: 'DigiCert Global G2',
   daysLeft: 18,
   totalDays: 90,

@@ -103,8 +103,8 @@ const DEFAULT_API_KEYS: ApiKeyRecord[] = [
   {
     id: 'key-prod-core',
     name: '生产网关主密钥',
-    keyPrefix: 'glz_live_9f2a',
-    secretKey: 'glz_live_9f2a7c81e4b60d3a519f88c27b0e4d12',
+    keyPrefix: 'yf_live_9f2a',
+    secretKey: 'yf_live_9f2a7c81e4b60d3a519f88c27b0e4d12',
     scopes: ['orders:read', 'orders:write', 'billing:read'],
     lastUsed: '2 分钟前',
     status: 'normal',
@@ -113,8 +113,8 @@ const DEFAULT_API_KEYS: ApiKeyRecord[] = [
   {
     id: 'key-webhook-sync',
     name: '财务对账同步服务',
-    keyPrefix: 'glz_live_4c8e',
-    secretKey: 'glz_live_4c8e11a9d7023f6b8a4e91c05f3d7a29',
+    keyPrefix: 'yf_live_4c8e',
+    secretKey: 'yf_live_4c8e11a9d7023f6b8a4e91c05f3d7a29',
     scopes: ['billing:read', 'analytics:read'],
     lastUsed: '18 分钟前',
     status: 'normal',
@@ -123,8 +123,8 @@ const DEFAULT_API_KEYS: ApiKeyRecord[] = [
   {
     id: 'key-staging-ci',
     name: '预发布集成测试',
-    keyPrefix: 'glz_test_7b1d',
-    secretKey: 'glz_test_7b1d66e3a2094c8f1d5e20b89a4c6e31',
+    keyPrefix: 'yf_test_7b1d',
+    secretKey: 'yf_test_7b1d66e3a2094c8f1d5e20b89a4c6e31',
     scopes: ['orders:read', 'webhooks:manage'],
     lastUsed: '3 小时前',
     status: 'info',
@@ -204,7 +204,7 @@ const DEFAULT_DELIVERIES: WebhookDeliveryRecord[] = [
       created_at: '2026-12-20T11:05:19Z',
       data: {
         key_id: 'key-prod-core',
-        prefix: 'glz_live_9f2a',
+        prefix: 'yf_live_9f2a',
         operator: 'lin@yunfan.io',
         grace_period_hours: 24,
       },
@@ -261,7 +261,7 @@ export function SettingsApiWebhooksBlock({
     if (!trimmed || selectedScopes.length === 0) return
 
     const rand4 = Math.random().toString(16).slice(2, 6)
-    const keyPrefix = `glz_${newEnv}_${rand4}`
+    const keyPrefix = `yf_${newEnv}_${rand4}`
     const created: ApiKeyRecord = {
       id: `key-${Date.now()}`,
       name: trimmed,

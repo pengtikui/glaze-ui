@@ -125,6 +125,8 @@ export function SocialAudienceTrendCard({
           showGrid
           showXAxis
           showYAxis={false}
+          // Follower counts move by a few percent: fit the axis to the data, or the line looks flat.
+          yDomain={['dataMin', 'dataMax']}
           gradient
         />
       </div>

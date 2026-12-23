@@ -125,14 +125,14 @@ export function ProjectKanbanPage() {
             v2.2 迭代
           </h1>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex max-w-full min-w-0 flex-wrap items-center gap-3">
             <div className="flex items-center pl-2">
               {TEAM.map((member) => (
                 <Avatar key={member.initials} hue={member.hue} size="sm" className="-ml-2 ring-2 ring-glaze-canvas"><AvatarFallback>{member.initials}</AvatarFallback></Avatar>
               ))}
             </div>
             <StatusPill status="info">Sprint 24 · 剩余 6 天</StatusPill>
-            <div className="max-w-full overflow-x-auto">
+            <div className="max-w-full min-w-0 overflow-x-auto">
               <SegmentedControl
                 size="sm"
                 value={view}

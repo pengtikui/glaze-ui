@@ -2,6 +2,7 @@ import * as React from 'react'
 import {
   Archive,
   Bell,
+  CaretLeft,
   CheckSquareOffset,
   EnvelopeSimple,
   MagnifyingGlass,
@@ -179,6 +180,8 @@ export function MailDeskPage() {
   const [folder, setFolder] = React.useState<MailboxFolder>('inbox')
   const [query, setQuery] = React.useState('')
   const [selectedId, setSelectedId] = React.useState(INITIAL_MAILS[0].id)
+  // Phones show one pane at a time: the list, or the open mail.
+  const [reading, setReading] = React.useState(false)
   const [replyText, setReplyText] = React.useState('')
   const [composeOpen, setComposeOpen] = React.useState(false)
   const [unreadNotices, setUnreadNotices] = React.useState(2)
@@ -279,6 +282,7 @@ export function MailDeskPage() {
                           onClick={() => {
                             setDeskView('mail')
                             setFolder(item.id)
+                            setReading(false)
                           }}
                         >
                           <Icon size={17} weight={active ? 'fill' : 'regular'} />
@@ -340,6 +344,7 @@ export function MailDeskPage() {
                         onClick={() => {
                           setDeskView('mail')
                           setQuery(tag.name)
+                          setReading(false)
                         }}
                       >
                         <Tag size={16} style={{ color: tag.color }} weight="fill" />
@@ -365,16 +370,16 @@ export function MailDeskPage() {
 
         <SidebarInset className="flex h-full min-h-0 flex-col overflow-hidden bg-glaze-canvas">
           <header className="flex h-15 shrink-0 items-center justify-between gap-3 border-b border-glaze-n100 bg-glaze-canvas px-4">
-            <div className="flex items-center gap-2.5">
+            <div className="flex shrink-0 items-center gap-2.5">
               <SidebarTrigger />
               <span className="text-base font-semibold text-glaze-n900">
                 {VIEW_TITLE[deskView]}
               </span>
-              <StatusPill status="normal" size="sm">已同步</StatusPill>
+              <StatusPill status="normal" size="sm" className="max-sm:hidden">已同步</StatusPill>
             </div>
 
             {deskView === 'mail' && (
-              <div className="w-64 sm:w-80">
+              <div className="min-w-0 flex-1 sm:max-w-80">
                 <InputGroup surface="white" size="sm">
                   <InputGroupAddon>
                     <MagnifyingGlass size={16} />
@@ -391,7 +396,14 @@ export function MailDeskPage() {
 
           {deskView === 'mail' && (
             <div className="min-h-0 flex-1 p-4">
-              <ResizablePanelGroup orientation="horizontal">
+              <ResizablePanelGroup
+                orientation="horizontal"
+                className={
+                  reading
+                    ? 'max-md:[&>[data-slot=resizable-panel]:first-child]:hidden!'
+                    : 'max-md:[&>[data-slot=resizable-panel]:last-child]:hidden!'
+                }
+              >
                 <ResizablePanel defaultSize="38%" minSize="26%">
                   <div className="flex h-full flex-col rounded-tile bg-glaze-n0 p-3">
                     <div className="flex items-center justify-between px-2 pb-2.5">
@@ -418,6 +430,7 @@ export function MailDeskPage() {
                               type="button"
                               onClick={() => {
                                 setSelectedId(m.id)
+                                setReading(true)
                                 setMails((prev) =>
                                   prev.map((item) =>
                                     item.id === m.id ? { ...item, unread: false } : item,
@@ -460,12 +473,21 @@ export function MailDeskPage() {
                   </div>
                 </ResizablePanel>
 
-                <ResizableHandle withHandle variant="gap" />
+                <ResizableHandle withHandle variant="gap" className="max-md:hidden" />
 
                 <ResizablePanel defaultSize="62%" minSize="38%">
                   {activeMail ? (
-                    <div className="flex h-full flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-6">
+                    <div className="flex h-full flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-4 md:p-6">
                       <div className="flex min-h-0 flex-1 flex-col gap-4">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="self-start md:hidden"
+                          onClick={() => setReading(false)}
+                        >
+                          <CaretLeft size={14} weight="bold" />
+                          <span>返回</span>
+                        </Button>
                         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-glaze-n150 pb-4">
                           <div className="flex items-center gap-3">
                             <Avatar hue={activeMail.hue} size="md"><AvatarFallback>{activeMail.initials}</AvatarFallback></Avatar>
@@ -518,6 +540,7 @@ export function MailDeskPage() {
                                     item.id === activeMail.id ? { ...item, folder: 'archive' } : item,
                                   ),
                                 )
+                                setReading(false)
                                 toast({ title: '已归档', status: 'info' })
                               }}
                             >
@@ -529,6 +552,7 @@ export function MailDeskPage() {
                               aria-label="删除"
                               onClick={() => {
                                 setMails((prev) => prev.filter((item) => item.id !== activeMail.id))
+                                setReading(false)
                                 toast({ title: '已删除', status: 'warning' })
                               }}
                             >

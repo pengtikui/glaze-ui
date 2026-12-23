@@ -133,6 +133,7 @@ import {
   chartLegendOrder,
   formatChartValue,
   resolveSeriesColor,
+  referenceHeadroom,
   useChartAnimate,
   useChartHiddenKeys,
   useChartInteraction,
@@ -416,7 +417,7 @@ export function AreaChart({
             domain={
               yDomain ??
               (referenceLine
-                ? [0, (dataMax: number) => Math.max(dataMax, Math.ceil(referenceLine.y * 1.12))]
+                ? [0, (dataMax: number) => Math.max(dataMax, referenceHeadroom(referenceLine.y))]
                 : stacked === 'stream'
                   ? ['dataMin', 'dataMax']
                   : undefined)

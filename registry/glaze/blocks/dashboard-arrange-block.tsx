@@ -156,7 +156,7 @@ function SortableWidget({
       size={widget.size}
       data-dragging={isDragging || undefined}
       className={cn(
-        'min-h-[168px] p-5 transition-shadow duration-150',
+        'min-h-42 gap-3 p-5 transition-shadow duration-150',
         'data-dragging:z-10 data-dragging:shadow-glaze-overlay',
         editing && 'outline-2 outline-offset-[-2px] outline-glaze-periwinkle-300 outline-dashed',
       )}

@@ -713,5 +713,6 @@
   "`justify` moves end nodes to the right edge, `left` keeps each node at its own depth": "`justify` 把末端节点移到最右侧，`left` 让节点留在各自的层级",
   "Sorts the nodes of a column to reduce crossings; false keeps the given order": "对同列节点排序以减少交叉；false 保持传入顺序",
   "Curvature of the links, from 0 (straight) to 1": "连线的弯曲程度，0 为直线，最大为 1",
-  "Called with the node when it is clicked": "点击节点时触发，参数为该节点"
+  "Called with the node when it is clicked": "点击节点时触发，参数为该节点",
+  "Start the value axis at 0 instead of fitting it to the data; bars always start at 0": "数值轴从 0 开始，默认按数据范围缩放；柱形始终从 0 开始"
 }

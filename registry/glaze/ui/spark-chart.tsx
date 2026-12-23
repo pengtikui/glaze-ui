@@ -7,6 +7,7 @@ import {
   Line,
   LineChart as RechartsLineChart,
   Rectangle,
+  YAxis,
   type BarShapeProps,
 } from 'recharts'
 import { cn } from 'cn'
@@ -36,9 +37,16 @@ export interface SparkChartProps extends Omit<React.ComponentProps<'div'>, 'chil
   label?: string
   unit?: string
   showTooltip?: boolean
+  /** Start the value axis at 0 instead of fitting it to the data; bars always start at 0 */
+  zeroBaseline?: boolean
   valueFormatter?: (value: number | string) => React.ReactNode
   tone?: TileTone
   animate?: boolean
+}
+
+// Leaves a little room under the lowest point, so an area keeps some fill there.
+function fitDomain([min, max]: readonly [number, number]): [number, number] {
+  return min === max ? [min - 1, max + 1] : [min - (max - min) * 0.2, max]
 }
 
 export type SparkChartDataItem = number | { label?: string; value: number }
@@ -55,6 +63,7 @@ export function SparkChart({
   label = '数值',
   unit,
   showTooltip = true,
+  zeroBaseline = false,
   valueFormatter,
   tone,
   animate = true,
@@ -102,6 +111,7 @@ export function SparkChart({
     />
   ) : null
 
+  const valueAxis = zeroBaseline ? null : <YAxis hide domain={fitDomain} />
   const lastIdx = normalized.length - 1
   const chart =
     variant === 'bar' ? (
@@ -138,6 +148,7 @@ export function SparkChart({
             <stop offset="100%" stopColor={accent} stopOpacity={0.02} />
           </linearGradient>
         </defs>
+        {valueAxis}
         {tooltip}
         <Area
           type={curve}
@@ -159,6 +170,7 @@ export function SparkChart({
         data={normalized}
         margin={{ top: 3, right: 2, bottom: 3, left: 2 }}
       >
+        {valueAxis}
         {tooltip}
         <Line
           type={curve}
