@@ -1558,6 +1558,15 @@ export const COMPONENT_GUIDANCE = {
       reducedMotion: CHART_REDUCED_MOTION,
     },
   },
+  'candlestick-chart': {
+    whenToUse: [
+      '股票、基金、外汇等有开高低收四个价格的行情',
+    ],
+    alternatives: [
+      { slug: 'line-chart', when: '只有收盘价，或只看走势' },
+      { slug: 'bar-chart', when: '只有起止两个值，用 [起, 止] 画浮动条形' },
+    ],
+  },
   'funnel-chart': {
     whenToUse: [
       '严格单向递减的阶段转化分析（访问 → 注册 → 试用 → 付费），自动计算步进转化率',
@@ -1593,6 +1602,15 @@ export const COMPONENT_GUIDANCE = {
     accessibility: {
       reducedMotion: CHART_REDUCED_MOTION,
     },
+  },
+  'sunburst-chart': {
+    whenToUse: [
+      '两到三层的分类占比，需要同时看整体和每一层的拆分（支出、组织、品类）',
+    ],
+    alternatives: [
+      { slug: 'pie-chart', when: '只有一层，或只需要内外两圈' },
+      { slug: 'treemap-chart', when: '分类很多，或要点进下一级细看' },
+    ],
   },
   'sankey-chart': {
     whenToUse: [
@@ -1955,6 +1973,8 @@ export const SELECTION_GROUPS = [
       { slug: 'funnel-chart', bestFor: '单链条严格递减的阶段转化与步进转化率', avoidWhen: '多来源汇聚与多分支分流（用 SankeyChart）' },
       { slug: 'sankey-chart', bestFor: '多阶段多分支的流量、资金或能耗流向占比', avoidWhen: '交互式系统架构节点拓扑（用 TopologyCanvas）' },
       { slug: 'treemap-chart', bestFor: '在矩形内展示大量分类或层级占比体量', avoidWhen: '分类很少（用 PieChart）或强调精确排名（用 BarChart）' },
+      { slug: 'sunburst-chart', bestFor: '两到三层分类占比，同时看整体和每层拆分', avoidWhen: '只有一层（用 PieChart）或分类很多（用 TreemapChart）' },
+      { slug: 'candlestick-chart', bestFor: '带开高低收的行情，配成交量和均线', avoidWhen: '只有收盘价（用 LineChart）' },
       { slug: 'heatmap-chart', bestFor: '日历活跃度、星期×时段负载或相关性矩阵', avoidWhen: '横纵轴为连续实数散点（用 ScatterChart）' },
       { slug: 'scatter-chart', bestFor: '双连续变量相关性、聚类与三维气泡大小', avoidWhen: '离散网格密度热点（用 HeatmapChart）' },
       { slug: 'radar-chart', bestFor: '3–8 维综合能力画像与多对象对比', avoidWhen: '维度超过 8 个（用 BarChart）' },

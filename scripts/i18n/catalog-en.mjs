@@ -799,6 +799,9 @@ export const COMPONENTS_EN = {
   'waterfall-chart': {
     description: 'Waterfall bridge chart with cumulative totals colored by trend direction.',
   },
+  'candlestick-chart': {
+    description: 'Open-high-low-close candles with optional volume, moving averages, price lines, and a range slider.',
+  },
   'funnel-chart': {
     description: 'Stage conversion funnel with step-to-step conversion rates.',
     dataAttributes: {
@@ -813,6 +816,9 @@ export const COMPONENTS_EN = {
   },
   'treemap-chart': {
     description: 'Proportional area treemap for cost, storage, and sector breakdown.',
+  },
+  'sunburst-chart': {
+    description: 'Rings of nested categories; each ring outward splits the segments of the ring before it.',
   },
   'sankey-chart': {
     description: 'Sankey diagram visualizing node flows and proportional band widths.',

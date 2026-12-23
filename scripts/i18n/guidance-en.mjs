@@ -1572,6 +1572,15 @@ export const COMPONENT_GUIDANCE_EN = {
       reducedMotion: CHART_REDUCED_MOTION_EN,
     },
   },
+  'candlestick-chart': {
+    whenToUse: [
+      'Market data with open, high, low, and close prices, such as stocks, funds, or currencies',
+    ],
+    alternatives: {
+      'line-chart': 'Closing prices only, or the overall trend',
+      'bar-chart': 'Just a start and an end value; draw floating bars with [start, end]',
+    },
+  },
   'funnel-chart': {
     whenToUse: [
       'Strictly monotonic stage conversion analysis (Visit → Sign up → Trial → Paid) with automatic step conversion rates',
@@ -1606,6 +1615,15 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       reducedMotion: CHART_REDUCED_MOTION_EN,
+    },
+  },
+  'sunburst-chart': {
+    whenToUse: [
+      'Two or three levels of categories where the whole and each breakdown matter (expenses, organizations, product lines)',
+    ],
+    alternatives: {
+      'pie-chart': 'A single level, or just an inner and an outer ring',
+      'treemap-chart': 'Many categories, or a need to open the next level',
     },
   },
   'sankey-chart': {
@@ -2193,6 +2211,14 @@ export const SELECTION_GROUPS_EN = {
       'treemap-chart': {
         bestFor: 'Many categories or hierarchical proportions packed into a rectangle',
         avoidWhen: 'Very few categories (use PieChart) or exact rankings (use BarChart)',
+      },
+      'sunburst-chart': {
+        bestFor: 'Two or three levels of categories, showing the whole and each breakdown',
+        avoidWhen: 'A single level (use PieChart) or many categories (use TreemapChart)',
+      },
+      'candlestick-chart': {
+        bestFor: 'Open-high-low-close market data with volume and moving averages',
+        avoidWhen: 'Closing prices only (use LineChart)',
       },
       'heatmap-chart': {
         bestFor: 'Activity calendars, day × hour load matrices, or correlation grids',

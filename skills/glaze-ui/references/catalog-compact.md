@@ -1,4 +1,4 @@
-# Glaze Compact Catalog (19 Pages · 50 Blocks · 177 Cards · 142 UI)
+# Glaze Compact Catalog (19 Pages · 50 Blocks · 177 Cards · 144 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
@@ -294,7 +294,7 @@
 - `invoice-history-card` (T22 T, `InvoiceHistoryCard`): Invoice History — Billing period · amount · payment status pill · invoice download
 - `pricing-plans-card` (F5 F, `PricingPlansCard`): Pricing Plans — 3-column plan comparison · highlighted recommended tier
 
-## 4. UI Components (142)
+## 4. UI Components (144)
 
 ### UI — Layout
 - `tile` (`Tile`): Container for all cards with 15 tones and 5 grid sizes and a hairline border.
@@ -431,9 +431,11 @@
 - `spark-chart` (`SparkChart`): Axis-free sparkline chart designed to sit inside cards.
 - `bullet-chart` (`BulletChart`): Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.
 - `waterfall-chart` (`WaterfallChart`): Waterfall bridge chart with cumulative totals colored by trend direction.
+- `candlestick-chart` (`CandlestickChart`): Open-high-low-close candles with optional volume, moving averages, price lines, and a range slider.
 - `funnel-chart` (`FunnelChart`): Stage conversion funnel with step-to-step conversion rates.
 - `heatmap-chart` (`HeatmapChart`): 2D grid density and activity heatmap with cell tooltips.
 - `treemap-chart` (`TreemapChart`): Proportional area treemap for cost, storage, and sector breakdown.
+- `sunburst-chart` (`SunburstChart`): Rings of nested categories; each ring outward splits the segments of the ring before it.
 - `sankey-chart` (`SankeyChart`): Sankey diagram visualizing node flows and proportional band widths.
 - `globe` (`Globe`): Dotted globe to spin, with places and routes marked on it.
 

@@ -1,4 +1,5 @@
 {
   "↓ 转化率 {step.stepRate}%": "↓ {step.stepRate}% converted",
-  "总转化 {step.pct}%": "Overall {step.pct}%"
+  "总转化 {step.pct}%": "Overall {step.pct}%",
+  "`${s.label}：${text(s)}（${s.pct}%）`": "`${s.label}: ${text(s)} (${s.pct}%)`"
 }

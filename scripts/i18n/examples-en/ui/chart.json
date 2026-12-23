@@ -1,4 +1,6 @@
 {
   "图表，按左右方向键逐点读取": "chart; use the left and right arrow keys to read each point",
-  "}：${": "}: ${"
+  "}：${": "}: ${",
+  "合计": "Total",
+  "重置缩放": "Reset zoom"
 }

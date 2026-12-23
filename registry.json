@@ -3060,6 +3060,7 @@
       "title": "Chart",
       "description": "Chart container, tooltip, and legend that inherit colors from the enclosing card.",
       "dependencies": [
+        "@phosphor-icons/react",
         "cn",
         "recharts"
       ],
@@ -3135,6 +3136,7 @@
       ],
       "registryDependencies": [
         "@glaze/chart",
+        "@glaze/style",
         "@glaze/tokens"
       ],
       "categories": [
@@ -3335,12 +3337,37 @@
       ]
     },
     {
+      "name": "candlestick-chart",
+      "type": "registry:ui",
+      "title": "CandlestickChart",
+      "description": "Open-high-low-close candles with optional volume, moving averages, price lines, and a range slider.",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/candlestick-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "funnel-chart",
       "type": "registry:ui",
       "title": "FunnelChart",
       "description": "Stage conversion funnel with step-to-step conversion rates.",
       "dependencies": [
-        "cn"
+        "cn",
+        "recharts"
       ],
       "registryDependencies": [
         "@glaze/chart",
@@ -3391,6 +3418,7 @@
         "recharts"
       ],
       "registryDependencies": [
+        "@glaze/breadcrumb",
         "@glaze/chart",
         "@glaze/style",
         "@glaze/tokens"
@@ -3401,6 +3429,30 @@
       "files": [
         {
           "path": "registry/glaze/ui/treemap-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sunburst-chart",
+      "type": "registry:ui",
+      "title": "SunburstChart",
+      "description": "Rings of nested categories; each ring outward splits the segments of the ring before it.",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@glaze/chart",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/ui/sunburst-chart.tsx",
           "type": "registry:ui"
         }
       ]

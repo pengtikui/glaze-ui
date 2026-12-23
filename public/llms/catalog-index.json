@@ -5,7 +5,7 @@
     "pages": 19,
     "blocks": 50,
     "cards": 177,
-    "ui": 142
+    "ui": 144
   },
   "lookupOrder": [
     "page",
@@ -10167,6 +10167,34 @@
     },
     {
       "layer": "ui",
+      "slug": "candlestick-chart",
+      "registryName": "candlestick-chart",
+      "exportName": "CandlestickChart",
+      "category": "charts",
+      "summary": "Open-high-low-close candles with optional volume, moving averages, price lines, and a range slider.",
+      "keywords": [
+        "candlestick",
+        "chart",
+        "charts",
+        "dataviz",
+        "graph",
+        "trend",
+        "area",
+        "line",
+        "bar",
+        "heatmap",
+        "funnel",
+        "bullet",
+        "experiment",
+        "candlestickchart",
+        "open-high-low-close",
+        "candles",
+        "optional",
+        "volume"
+      ]
+    },
+    {
+      "layer": "ui",
       "slug": "funnel-chart",
       "registryName": "funnel-chart",
       "exportName": "FunnelChart",
@@ -10246,6 +10274,34 @@
         "cost",
         "storage",
         "sector"
+      ]
+    },
+    {
+      "layer": "ui",
+      "slug": "sunburst-chart",
+      "registryName": "sunburst-chart",
+      "exportName": "SunburstChart",
+      "category": "charts",
+      "summary": "Rings of nested categories; each ring outward splits the segments of the ring before it.",
+      "keywords": [
+        "sunburst",
+        "chart",
+        "charts",
+        "dataviz",
+        "graph",
+        "trend",
+        "area",
+        "line",
+        "bar",
+        "heatmap",
+        "funnel",
+        "bullet",
+        "experiment",
+        "sunburstchart",
+        "rings",
+        "nested",
+        "categories",
+        "each"
       ]
     },
     {

@@ -51,8 +51,10 @@ export interface RadarSeries {
   color?: string
   hue?: Hue
   unit?: string
+  /** Pass 0 to draw the outline only */
   fillOpacity?: number
   strokeWidth?: number
+  dashed?: boolean
 }
 
 export function RadarChart({
@@ -163,6 +165,7 @@ export function RadarChart({
             dataKey={s.dataKey}
             stroke={s.resolvedColor}
             strokeWidth={s.strokeWidth ?? 2.25}
+            strokeDasharray={s.dashed ? '5 4' : undefined}
             fill={s.resolvedColor}
             fillOpacity={s.fillOpacity ?? 0.22}
             dot={{ r: 3, fill: s.resolvedColor, strokeWidth: 0 }}

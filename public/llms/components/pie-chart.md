@@ -47,9 +47,16 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `variant?` | `'donut' \| 'pie'` | `'donut'` | Donut or solid pie chart |
 | `tone?` | `TileTone` | — | — |
 | `innerRadius?` | `number \| string` | — | — |
-| `outerRadius?` | `number \| string` | `'88%'` | — |
+| `outerRadius?` | `number \| string` | — | — |
 | `paddingAngle?` | `number` | — | — |
 | `cornerRadius?` | `number` | — | — |
+| `outerData?` | `PieChartItem[]` | — | Items of a second, thinner ring around the main one, e.g. the breakdown of each slice |
+| `labels?` | `'none' \| 'outside' \| 'inside'` | `'none'` | Text on the slices: name and share `outside` with a line, or the share `inside` |
+| `startAngle?` | `number` | `90` | Where the first slice starts, in degrees; 90 is the top. Use 180 and 0 for a half circle |
+| `endAngle?` | `number` | `-270` | — |
+| `minAngle?` | `number` | — | Smallest angle of a slice, so tiny values stay visible |
+| `activeIndex?` | `number` | — | Index of a slice drawn larger than the rest |
+| `onSliceClick?` | `(item: PieChartItem, index: number) => void` | — | Called with the item and its index when a slice is clicked |
 | `centerValue?` | `React.ReactNode` | — | Main value in the donut center |
 | `centerLabel?` | `React.ReactNode` | — | Caption below the center value |
 | `showTooltip?` | `boolean` | `true` | — |
@@ -69,18 +76,20 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `color` | `string` | No |
 | `hue` | `Hue` | No |
 | `display` | `string` | No |
+| `pattern` | `ChartPattern` | No |
 
 ## Source Code
 
 ```tsx
 import * as React from 'react'
-import { Pie, PieChart as RechartsPieChart } from 'recharts'
+import { Pie, PieChart as RechartsPieChart, Sector, type PieLabelRenderProps, type PieSectorShapeProps } from 'recharts'
 import { cn } from 'cn'
 import { DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 import {
   CHART_ANIMATION_DURATION,
   CHART_ANIMATION_EASING,
   ChartCenter,
+  chartFill,
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
@@ -90,6 +99,7 @@ import {
   useChartAnimate,
   useChartTheme,
   type ChartConfig,
+  type ChartPattern,
 } from '@/components/ui/chart'
 
 export interface PieChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
@@ -101,6 +111,19 @@ export interface PieChartProps extends Omit<React.ComponentProps<'div'>, 'childr
   outerRadius?: number | string
   paddingAngle?: number
   cornerRadius?: number
+  /** Items of a second, thinner ring around the main one, e.g. the breakdown of each slice */
+  outerData?: PieChartItem[]
+  /** Text on the slices: name and share `outside` with a line, or the share `inside` */
+  labels?: 'none' | 'outside' | 'inside'
+  /** Where the first slice starts, in degrees; 90 is the top. Use 180 and 0 for a half circle */
+  startAngle?: number
+  endAngle?: number
+  /** Smallest angle of a slice, so tiny values stay visible */
+  minAngle?: number
+  /** Index of a slice drawn larger than the rest */
+  activeIndex?: number
+  /** Called with the item and its index when a slice is clicked */
+  onSliceClick?: (item: PieChartItem, index: number) => void
   /** Main value in the donut center */
   centerValue?: React.ReactNode
   /** Caption below the center value */
@@ -119,6 +142,26 @@ export interface PieChartItem {
   color?: string
   hue?: Hue
   display?: string
+  /** Draws the slice as a pattern, so slices differ without relying on color */
+  pattern?: ChartPattern
+}
+
+function resolveItems(items: readonly PieChartItem[], shade: 300 | 500 = 500) {
+  return items.map((item, idx) => {
+    const color =
+      item.color ??
+      (item.hue ? HUE_PALETTES[item.hue][shade] : undefined) ??
+      DATAVIZ_PALETTES.series[idx % DATAVIZ_PALETTES.series.length]!
+    return { ...item, color, fill: chartFill(color, item.pattern) }
+  })
+}
+
+const RADIAN = Math.PI / 180
+
+/** Slice that grows a little when hovered or selected */
+function PieSlice({ isActive, index, selectedIndex, ...sector }: PieSectorShapeProps & { selectedIndex?: number }) {
+  const grown = isActive || index === selectedIndex
+  return <Sector {...sector} outerRadius={Number(sector.outerRadius ?? 0) + (grown ? 5 : 0)} />
 }
 
 export function PieChart({
@@ -126,9 +169,16 @@ export function PieChart({
   variant = 'donut',
   tone,
   innerRadius,
-  outerRadius = '88%',
+  outerRadius,
   paddingAngle,
   cornerRadius,
+  outerData,
+  labels = 'none',
+  startAngle = 90,
+  endAngle = -270,
+  minAngle,
+  activeIndex,
+  onSliceClick,
   centerValue,
   centerLabel,
   showTooltip = true,
@@ -143,25 +193,20 @@ export function PieChart({
   const shouldAnimate = useChartAnimate(animate)
   const isDonut = variant === 'donut'
 
-  const resolvedData = React.useMemo(
-    () =>
-      data.map((item, idx) => ({
-        ...item,
-        fill:
-          item.color ??
-          (item.hue ? HUE_PALETTES[item.hue][500] : undefined) ??
-          DATAVIZ_PALETTES.series[idx % DATAVIZ_PALETTES.series.length],
-      })),
-    [data],
+  const resolvedData = React.useMemo(() => resolveItems(data), [data])
+  const resolvedOuter = React.useMemo(
+    // Without colors of its own the outer ring uses the light shades, so it reads as secondary
+    () => (outerData ? resolveItems(outerData, 300) : undefined),
+    [outerData],
   )
 
   const config = React.useMemo<ChartConfig>(() => {
     const out: ChartConfig = {}
-    resolvedData.forEach((d) => {
-      out[d.name] = { label: d.name, color: d.fill }
+    ;[...(resolvedOuter ?? []), ...resolvedData].forEach((d) => {
+      out[d.name] = { label: d.name, color: d.color }
     })
     return out
-  }, [resolvedData])
+  }, [resolvedData, resolvedOuter])
 
   const a11ySummary = React.useMemo(() => {
     const total = resolvedData.reduce((s, d) => s + d.value, 0)
@@ -170,6 +215,55 @@ export function PieChart({
       return `${d.name}：${d.display ?? d.value.toLocaleString()}（${pct}%）`
     })
   }, [resolvedData])
+
+  const hasOuter = Boolean(resolvedOuter?.length)
+  // An upper half circle sits on the bottom edge, so it can be nearly twice as large
+  const isHalf = Math.abs(endAngle - startAngle) === 180 && Math.min(startAngle, endAngle) === 0
+  const scale = isHalf ? 1.9 : 1
+  const mainRadius = outerRadius ?? `${(labels === 'outside' ? 66 : hasOuter ? 64 : 88) * scale}%`
+  const cy = isHalf ? '96%' : '50%'
+
+  const renderLabel = (label: PieLabelRenderProps) => {
+    const share = Math.round(Number(label.percent ?? 0) * 100)
+    if (labels === 'outside') {
+      return (
+        <text
+          x={label.x}
+          y={label.y}
+          textAnchor={label.textAnchor as 'start' | 'middle' | 'end'}
+          dominantBaseline="central"
+          fontSize={12}
+          fontWeight={600}
+          fill={theme.tile.ink}
+          stroke="none"
+        >
+          {label.name}
+          <tspan dx={5} fontWeight={500} fill={theme.axisColor}>
+            {share}%
+          </tspan>
+        </text>
+      )
+    }
+    if (share < 6) return null
+    const inner = Number(label.innerRadius)
+    const radius = inner + (Number(label.outerRadius) - inner) * (inner > 0 ? 0.5 : 0.62)
+    const angle = -Number(label.midAngle ?? 0) * RADIAN
+    return (
+      <text
+        x={Number(label.cx) + radius * Math.cos(angle)}
+        y={Number(label.cy) + radius * Math.sin(angle)}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontSize={12}
+        fontWeight={700}
+        fill="var(--glaze-on-accent)"
+        stroke="none"
+        pointerEvents="none"
+      >
+        {share}%
+      </text>
+    )
+  }
 
   return (
     <ChartContainer
@@ -197,20 +291,45 @@ export function PieChart({
           dataKey="value"
           nameKey="name"
           cx="50%"
-          cy="50%"
-          startAngle={90}
-          endAngle={-270}
-          innerRadius={innerRadius ?? (isDonut ? '65%' : 0)}
-          outerRadius={outerRadius}
+          cy={cy}
+          startAngle={startAngle}
+          endAngle={endAngle}
+          minAngle={minAngle}
+          innerRadius={innerRadius ?? (isDonut ? `${(labels === 'inside' || hasOuter ? 42 : 65) * scale}%` : 0)}
+          outerRadius={mainRadius}
           paddingAngle={paddingAngle ?? (isDonut ? 3 : 1.5)}
           cornerRadius={cornerRadius ?? (isDonut ? 6 : 3)}
           stroke="none"
+          shape={(sector: PieSectorShapeProps) => <PieSlice {...sector} selectedIndex={activeIndex} />}
+          label={labels === 'none' ? false : renderLabel}
+          labelLine={labels === 'outside' ? { stroke: theme.cursorStroke, strokeWidth: 1.25 } : false}
+          onClick={onSliceClick ? (_, index) => data[index] && onSliceClick(data[index], index) : undefined}
           isAnimationActive={shouldAnimate}
           animationDuration={CHART_ANIMATION_DURATION}
           animationEasing={CHART_ANIMATION_EASING}
         />
+        {hasOuter && (
+          <Pie
+            data={resolvedOuter}
+            dataKey="value"
+            nameKey="name"
+            cx="50%"
+            cy={cy}
+            startAngle={startAngle}
+            endAngle={endAngle}
+            innerRadius={`${72 * scale}%`}
+            outerRadius={`${88 * scale}%`}
+            paddingAngle={1.5}
+            cornerRadius={4}
+            legendType="none"
+            stroke="none"
+            isAnimationActive={shouldAnimate}
+            animationDuration={CHART_ANIMATION_DURATION}
+            animationEasing={CHART_ANIMATION_EASING}
+          />
+        )}
         {isDonut && (centerValue !== undefined || centerLabel !== undefined) && (
-          <ChartCenter>
+          <ChartCenter className={isHalf ? 'justify-end pb-2' : undefined}>
             {centerValue !== undefined && (
               <span
                 className="font-glaze-display text-3xl leading-8 font-bold tracking-tight"

@@ -5,25 +5,43 @@ import {
   CartesianGrid,
   ComposedChart as RechartsComposedChart,
   Line,
+  ReferenceLine,
+  Scatter,
   XAxis,
   YAxis,
+  type XAxisProps,
+  type YAxisProps,
 } from 'recharts'
 import { cn } from 'cn'
 import type { Hue, TileTone } from '@/lib/tokens'
 import {
   CHART_ANIMATION_DURATION,
   CHART_ANIMATION_EASING,
+  chartAxisTitle,
+  chartFill,
+  ChartBrush,
   ChartContainer,
+  ChartErrorBar,
   ChartLegend,
   ChartLegendContent,
+  ChartMarks,
   ChartTooltip,
   ChartTooltipContent,
+  ChartValueLabels,
+  ChartZoom,
   chartLegendOrder,
+  formatChartValue,
   resolveSeriesColor,
   useChartAnimate,
   useChartHiddenKeys,
+  useChartInteraction,
   useChartTheme,
+  type ChartAnnotation,
+  type ChartBand,
+  type ChartBrushProps,
   type ChartConfig,
+  type ChartMarker,
+  type ChartPattern,
 } from '@/components/ui/chart'
 
 export interface ComposedChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
@@ -32,7 +50,9 @@ export interface ComposedChartProps extends Omit<React.ComponentProps<'div'>, 'c
   series: ComposedSeries[]
   config?: ChartConfig
   tone?: TileTone
-  curve?: 'monotone' | 'natural' | 'linear'
+  curve?: 'monotone' | 'natural' | 'linear' | 'step' | 'stepAfter'
+  /** `horizontal` swaps the axes: categories on the left, values running to the right */
+  orientation?: 'vertical' | 'horizontal'
   showGrid?: boolean
   showXAxis?: boolean
   showYAxis?: boolean
@@ -40,19 +60,49 @@ export interface ComposedChartProps extends Omit<React.ComponentProps<'div'>, 'c
   showLegend?: boolean
   /** Click legend items to show / hide series */
   interactiveLegend?: boolean
+  referenceLine?: { value: number; label?: string; color?: string }
+  /** Marker lines: vertical at `x` (a release, the forecast start), horizontal at `y` */
+  annotations?: readonly ChartAnnotation[]
   xTickFormatter?: (value: unknown) => string
   leftYTickFormatter?: (value: unknown) => string
   rightYTickFormatter?: (value: unknown) => string
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+  labelFormatter?: (label: React.ReactNode) => React.ReactNode
   leftYAxisWidth?: number | 'auto'
   rightYAxisWidth?: number | 'auto'
+  margin?: { top?: number; right?: number; bottom?: number; left?: number }
+  /** Shaded ranges, e.g. a target zone or a maintenance window */
+  bands?: readonly ChartBand[]
+  /** Highlighted points with an optional label */
+  markers?: readonly ChartMarker[]
+  /** Range slider below the chart; pass an object for the initial range, height and `onChange` */
+  brush?: boolean | Omit<ChartBrushProps, 'dataKey'>
+  /** Drag across the plot to zoom in; a reset button appears while zoomed */
+  zoomable?: boolean
+  /** Charts with the same id share the hovered position and the brush range */
+  syncId?: string | number
+  /** Title of the X axis */
+  xTitle?: string
+  /** Title of the Y axis */
+  yTitle?: string
+  /** Title of the right Y axis */
+  rightYTitle?: string
+  /** Any other Recharts `XAxis` props: `type`, `scale`, `domain`, `interval`, `angle`, `reversed` … */
+  xAxisProps?: Partial<XAxisProps>
+  /** Any other Recharts `YAxis` props: `scale`, `tickCount`, `reversed`, `orientation` … */
+  yAxisProps?: Partial<YAxisProps>
+  /** Any other Recharts `YAxis` props of the right axis */
+  rightYAxisProps?: Partial<YAxisProps>
+  /** Called with the data row and its index when a position is clicked */
+  onPointClick?: (row: object, index: number) => void
   animate?: boolean
   /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode
 }
 
 export interface ComposedSeries {
-  type: 'bar' | 'line' | 'area'
+  type: 'bar' | 'line' | 'area' | 'scatter'
+  /** Field with the value, or with a `[low, high]` pair to draw a range */
   dataKey: string
   label?: string
   color?: string
@@ -64,6 +114,16 @@ export interface ComposedSeries {
   barSize?: number
   strokeWidth?: number
   fillOpacity?: number
+  /** Curve of this line or area; defaults to the chart's `curve` */
+  curve?: ComposedChartProps['curve']
+  /** Dots on a line; on by default */
+  showDots?: boolean
+  /** Shows the value above each bar or point */
+  showLabels?: boolean
+  /** Field with the error of each point: a distance, or `[below, above]` */
+  errorKey?: string
+  /** Draws bars or areas as a pattern, so series differ without relying on color */
+  pattern?: ChartPattern
 }
 
 export function ComposedChart({
@@ -73,18 +133,35 @@ export function ComposedChart({
   config,
   tone,
   curve = 'monotone',
+  orientation = 'vertical',
   showGrid = true,
   showXAxis = true,
   showYAxis = true,
   showTooltip = true,
   showLegend = true,
   interactiveLegend = true,
+  referenceLine,
+  annotations,
   xTickFormatter,
   leftYTickFormatter,
   rightYTickFormatter,
   valueFormatter,
+  labelFormatter,
   leftYAxisWidth = 'auto',
   rightYAxisWidth = 'auto',
+  margin,
+  bands,
+  markers,
+  brush = false,
+  zoomable = false,
+  syncId,
+  xTitle,
+  yTitle,
+  rightYTitle,
+  xAxisProps,
+  yAxisProps,
+  rightYAxisProps,
+  onPointClick,
   animate = true,
   className,
   children,
@@ -93,9 +170,12 @@ export function ComposedChart({
   const uid = React.useId().replace(/:/g, '')
   const theme = useChartTheme(tone)
   const shouldAnimate = useChartAnimate(animate)
+  const interaction = useChartInteraction({ data, zoomable, onPointClick })
+  const visibleData = interaction.data
   const [hiddenKeys, toggleKey] = useChartHiddenKeys()
 
-  const hasRightAxis = series.some((s) => s.yAxisId === 'right')
+  const isHorizontal = orientation === 'horizontal'
+  const hasRightAxis = !isHorizontal && series.some((s) => s.yAxisId === 'right')
 
   const resolvedSeries = React.useMemo(
     () =>
@@ -122,15 +202,15 @@ export function ComposedChart({
 
   const a11ySummary = React.useMemo(
     () =>
-      data.map((row) => {
+      visibleData.map((row) => {
         const record = row as Record<string, unknown>
         const label = String(record[xKey] ?? '')
         const parts = resolvedSeries
           .filter((s) => !hiddenKeys.has(s.dataKey) && record[s.dataKey] !== undefined)
-          .map((s) => `${s.resolvedLabel} ${String(record[s.dataKey])}${s.unit ? ` ${s.unit}` : ''}`)
+          .map((s) => `${s.resolvedLabel} ${formatChartValue(record[s.dataKey])}${s.unit ? ` ${s.unit}` : ''}`)
         return `${label}：${parts.join('，')}`
       }),
-    [data, xKey, resolvedSeries, hiddenKeys],
+    [visibleData, xKey, resolvedSeries, hiddenKeys],
   )
 
   return (
@@ -142,8 +222,16 @@ export function ComposedChart({
       {...props}
     >
       <RechartsComposedChart
-        data={data}
-        margin={{ top: 8, right: hasRightAxis ? 8 : 10, bottom: 0, left: 6 }}
+        data={visibleData}
+        layout={isHorizontal ? 'vertical' : 'horizontal'}
+        syncId={syncId}
+        margin={{
+          top: margin?.top ?? (series.some((s) => s.showLabels) ? 22 : 8),
+          right: margin?.right ?? (hasRightAxis ? 8 : 10),
+          bottom: margin?.bottom ?? 0,
+          left: margin?.left ?? 6,
+        }}
+        {...interaction.handlers}
       >
         {showLegend && (
           <ChartLegend
@@ -175,36 +263,48 @@ export function ComposedChart({
 
         {showGrid && (
           <CartesianGrid
-            vertical={false}
+            yAxisId="left"
+            vertical={isHorizontal}
+            horizontal={!isHorizontal}
             stroke={theme.gridColor}
           />
         )}
 
         {showXAxis && (
           <XAxis
-            dataKey={xKey}
+            type={isHorizontal ? 'number' : 'category'}
+            dataKey={isHorizontal ? undefined : xKey}
             axisLine={false}
             tickLine={false}
             tickMargin={8}
             tick={{ fill: theme.axisColor }}
             tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
+            height={xTitle ? 52 : undefined}
+            label={chartAxisTitle(xTitle, 'bottom', theme.axisColor)}
+            {...xAxisProps}
           />
         )}
 
-        {showYAxis && (
-          <YAxis
-            yAxisId="left"
-            width={leftYAxisWidth}
-            axisLine={false}
-            tickLine={false}
-            tickMargin={6}
-            tick={{ fill: theme.axisColor }}
-            tickFormatter={leftYTickFormatter ? (v) => leftYTickFormatter(v) : undefined}
-          />
-        )}
+        {!showXAxis && isHorizontal && <XAxis type="number" hide />}
 
-        {showYAxis && hasRightAxis && (
+        <YAxis
+          yAxisId="left"
+          hide={!showYAxis}
+          type={isHorizontal ? 'category' : 'number'}
+          dataKey={isHorizontal ? xKey : undefined}
+          width={leftYAxisWidth}
+          axisLine={false}
+          tickLine={false}
+          tickMargin={6}
+          tick={{ fill: theme.axisColor }}
+          tickFormatter={leftYTickFormatter ? (v) => leftYTickFormatter(v) : undefined}
+          label={chartAxisTitle(yTitle, 'left', theme.axisColor)}
+          {...yAxisProps}
+        />
+
+        {hasRightAxis && (
           <YAxis
+            hide={!showYAxis}
             yAxisId="right"
             orientation="right"
             width={rightYAxisWidth}
@@ -213,19 +313,75 @@ export function ComposedChart({
             tickMargin={6}
             tick={{ fill: theme.axisColor }}
             tickFormatter={rightYTickFormatter ? (v) => rightYTickFormatter(v) : undefined}
+            label={chartAxisTitle(rightYTitle, 'right', theme.axisColor)}
+            {...rightYAxisProps}
           />
         )}
+
+        {referenceLine && (
+          <ReferenceLine
+            yAxisId="left"
+            x={isHorizontal ? referenceLine.value : undefined}
+            y={isHorizontal ? undefined : referenceLine.value}
+            ifOverflow="extendDomain"
+            stroke={referenceLine.color ?? theme.cursorStroke}
+            strokeDasharray="4 4"
+            strokeWidth={1.5}
+            label={
+              referenceLine.label
+                ? {
+                    value: referenceLine.label,
+                    position: 'insideTopRight',
+                    fill: referenceLine.color ?? theme.axisColor,
+                    fontSize: 12,
+                    fontWeight: 600,
+                  }
+                : undefined
+            }
+          />
+        )}
+
+        <ChartMarks bands={bands} annotations={annotations} markers={markers} yAxisId="left" />
 
         {showTooltip && (
           <ChartTooltip
             cursor={{ fill: theme.cursorFill, radius: 6 }}
-            content={<ChartTooltipContent valueFormatter={valueFormatter} />}
+            content={<ChartTooltipContent valueFormatter={valueFormatter} labelFormatter={labelFormatter} />}
           />
         )}
 
         {resolvedSeries.map((s) => {
           const hide = hiddenKeys.has(s.dataKey)
-          const yAxisId = s.yAxisId ?? 'left'
+          const yAxisId = isHorizontal ? 'left' : (s.yAxisId ?? 'left')
+          const extras = (
+            <>
+              {s.errorKey && <ChartErrorBar dataKey={s.errorKey} />}
+              {s.showLabels && (
+                <ChartValueLabels
+                  dataKey={s.dataKey}
+                  position={isHorizontal ? 'right' : 'top'}
+                  formatter={valueFormatter}
+                />
+              )}
+            </>
+          )
+          if (s.type === 'scatter') {
+            return (
+              <Scatter
+                key={s.dataKey}
+                hide={hide}
+                yAxisId={yAxisId}
+                dataKey={s.dataKey}
+                name={String(s.resolvedLabel)}
+                fill={s.resolvedColor}
+                isAnimationActive={shouldAnimate}
+                animationDuration={CHART_ANIMATION_DURATION}
+                animationEasing={CHART_ANIMATION_EASING}
+              >
+                {extras}
+              </Scatter>
+            )
+          }
           if (s.type === 'bar') {
             return (
               <Bar
@@ -235,13 +391,15 @@ export function ComposedChart({
                 dataKey={s.dataKey}
                 name={String(s.resolvedLabel)}
                 stackId={s.stackId}
-                fill={s.resolvedColor}
+                fill={chartFill(s.resolvedColor, s.pattern)}
                 barSize={s.barSize ?? 20}
-                radius={[4, 4, 0, 0]}
+                radius={isHorizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]}
                 isAnimationActive={shouldAnimate}
                 animationDuration={CHART_ANIMATION_DURATION}
                 animationEasing={CHART_ANIMATION_EASING}
-              />
+              >
+                {extras}
+              </Bar>
             )
           }
           if (s.type === 'area') {
@@ -250,20 +408,23 @@ export function ComposedChart({
                 key={s.dataKey}
                 hide={hide}
                 yAxisId={yAxisId}
-                type={curve}
+                type={s.curve ?? curve}
                 dataKey={s.dataKey}
                 name={String(s.resolvedLabel)}
                 stackId={s.stackId}
                 stroke={s.resolvedColor}
                 strokeWidth={s.strokeWidth ?? 2}
                 strokeDasharray={s.dashed ? '5 4' : undefined}
-                fill={`url(#glaze-composed-${uid}-${s.dataKey})`}
+                fill={s.pattern ? chartFill(s.resolvedColor, s.pattern) : `url(#glaze-composed-${uid}-${s.dataKey})`}
+                fillOpacity={s.pattern ? (s.fillOpacity ?? 0.6) : 1}
                 dot={false}
                 activeDot={{ r: 4, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
                 isAnimationActive={shouldAnimate}
                 animationDuration={CHART_ANIMATION_DURATION}
                 animationEasing={CHART_ANIMATION_EASING}
-              />
+              >
+                {extras}
+              </Area>
             )
           }
           return (
@@ -271,21 +432,31 @@ export function ComposedChart({
               key={s.dataKey}
               hide={hide}
               yAxisId={yAxisId}
-              type={curve}
+              type={s.curve ?? curve}
               dataKey={s.dataKey}
               name={String(s.resolvedLabel)}
               stroke={s.resolvedColor}
               strokeWidth={s.strokeWidth ?? 2}
               strokeDasharray={s.dashed ? '5 4' : undefined}
               strokeLinecap="round"
-              dot={{ r: 3.5, fill: theme.tile.bg, stroke: s.resolvedColor, strokeWidth: 2 }}
+              dot={
+                s.showDots === false
+                  ? false
+                  : { r: 3.5, fill: theme.tile.bg, stroke: s.resolvedColor, strokeWidth: 2 }
+              }
               activeDot={{ r: 4.5, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
               isAnimationActive={shouldAnimate}
               animationDuration={CHART_ANIMATION_DURATION}
               animationEasing={CHART_ANIMATION_EASING}
-            />
+            >
+              {extras}
+            </Line>
           )
         })}
+        {brush && (
+          <ChartBrush dataKey={xKey} tickFormatter={xTickFormatter} {...(brush === true ? undefined : brush)} />
+        )}
+        <ChartZoom interaction={interaction} yAxisId="left" />
         {children}
       </RechartsComposedChart>
     </ChartContainer>

@@ -1,0 +1,13 @@
+{
+  "value >= 1e8 ? `${(value / 1e8).toFixed(2)}亿` : value >= 1e4 ? `${(value / 1e4).toFixed(1)}万`": "value >= 1e9 ? `${(value / 1e9).toFixed(2)}B` : value >= 1e6 ? `${(value / 1e6).toFixed(1)}M`",
+  "：开 ": ": open ",
+  "，高 ": ", high ",
+  "，低 ": ", low ",
+  "，收 ": ", close ",
+  "'开'": "'Open'",
+  "'高'": "'High'",
+  "'低'": "'Low'",
+  "'收'": "'Close'",
+  "'涨跌'": "'Change'",
+  "'量'": "'Volume'"
+}

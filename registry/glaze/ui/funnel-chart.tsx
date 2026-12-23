@@ -1,6 +1,16 @@
 import * as React from 'react'
+import { Funnel, FunnelChart as RechartsFunnelChart, LabelList, useChartWidth } from 'recharts'
 import { cn } from 'cn'
-import { useChartTheme } from '@/components/ui/chart'
+import {
+  CHART_ANIMATION_DURATION,
+  CHART_ANIMATION_EASING,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  useChartAnimate,
+  useChartTheme,
+  type ChartConfig,
+} from '@/components/ui/chart'
 import { alpha, DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface FunnelStep {
@@ -19,11 +29,95 @@ export interface FunnelChartProps extends Omit<React.ComponentProps<'div'>, 'chi
   steps: readonly FunnelStep[]
   /** Default single hue; falls back to the card's main color or the categorical palette when omitted */
   hue?: Hue
-  /** Bar layout: bars are left-aligned progress bars, centered is a centered funnel */
-  variant?: 'bars' | 'centered'
+  /** `bars`: left-aligned progress bars; `centered`: centered bars; `trapezoid`: a classic funnel with sloped sides */
+  variant?: 'bars' | 'centered' | 'trapezoid'
   /** Shows step-to-step conversion rates between steps */
   showConversion?: boolean
   tone?: TileTone
+  /** Entrance animation of the `trapezoid` variant */
+  animate?: boolean
+}
+
+type ResolvedStep = FunnelStep & { pct: number; stepRate: number | null; fill: string; display: React.ReactNode }
+
+/** One column of labels at the chart edge, so they never touch the slopes */
+function FunnelLabels({ dataKey, side, color }: { dataKey: string; side: 'left' | 'right'; color: string }) {
+  const chartWidth = useChartWidth() ?? 0
+  return (
+    <LabelList
+      dataKey={dataKey}
+      content={({ viewBox, value }) => {
+        if (!viewBox || !('y' in viewBox)) return null
+        return (
+          <text
+            x={side === 'left' ? 0 : chartWidth}
+            y={(viewBox.y ?? 0) + (viewBox.height ?? 0) / 2}
+            textAnchor={side === 'left' ? 'start' : 'end'}
+            dominantBaseline="central"
+            fill={color}
+            fontSize={12}
+            fontWeight={600}
+          >
+            {value}
+          </text>
+        )
+      }}
+    />
+  )
+}
+
+function FunnelTrapezoid({
+  steps,
+  tone,
+  animate,
+  className,
+  ...props
+}: Omit<React.ComponentProps<'div'>, 'children'> & {
+  steps: ResolvedStep[]
+  tone?: TileTone
+  animate: boolean
+}) {
+  const theme = useChartTheme(tone)
+  const shouldAnimate = useChartAnimate(animate)
+  const text = (step: ResolvedStep) =>
+    typeof step.display === 'string' || typeof step.display === 'number' ? String(step.display) : `${step.pct}%`
+  const data = steps.map((step) => ({
+    name: step.label,
+    value: step.value ?? step.pct,
+    fill: step.fill,
+    text: text(step),
+  }))
+  const config: ChartConfig = Object.fromEntries(steps.map((s) => [s.label, { label: s.label, color: s.fill }]))
+
+  return (
+    <ChartContainer
+      data-slot="funnel-chart"
+      data-variant="trapezoid"
+      config={config}
+      tone={tone}
+      a11ySummary={steps.map((s) => `${s.label}：${text(s)}（${s.pct}%）`)}
+      className={cn('aspect-auto h-60', className)}
+      {...props}
+    >
+      <RechartsFunnelChart margin={{ top: 4, right: 96, bottom: 4, left: 96 }}>
+        <ChartTooltip content={<ChartTooltipContent hideLabel nameKey="name" />} />
+        <Funnel
+          data={data}
+          dataKey="value"
+          nameKey="name"
+          lastShapeType="rectangle"
+          stroke={theme.tile.bg}
+          strokeWidth={3}
+          isAnimationActive={shouldAnimate}
+          animationDuration={CHART_ANIMATION_DURATION}
+          animationEasing={CHART_ANIMATION_EASING}
+        >
+          <FunnelLabels dataKey="name" side="left" color={theme.tile.ink} />
+          <FunnelLabels dataKey="text" side="right" color={theme.axisColor} />
+        </Funnel>
+      </RechartsFunnelChart>
+    </ChartContainer>
+  )
 }
 
 export function FunnelChart({
@@ -32,6 +126,7 @@ export function FunnelChart({
   variant = 'bars',
   showConversion = false,
   tone,
+  animate = true,
   className,
   ...props
 }: FunnelChartProps) {
@@ -59,7 +154,7 @@ export function FunnelChart({
         ? HUE_PALETTES[step.hue][500]
         : hue
           ? HUE_PALETTES[hue][500]
-          : variant === 'centered'
+          : variant !== 'bars'
             ? DATAVIZ_PALETTES.series[idx % DATAVIZ_PALETTES.series.length]
             : theme.tile.accent)
     const display =
@@ -68,6 +163,10 @@ export function FunnelChart({
 
     return { ...step, pct, stepRate, fill, display }
   })
+
+  if (variant === 'trapezoid') {
+    return <FunnelTrapezoid steps={resolved} tone={tone} animate={animate} className={className} {...props} />
+  }
 
   return (
     <div

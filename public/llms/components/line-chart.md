@@ -58,7 +58,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `showDots?` | `boolean` | `false` | — |
 | `connectNulls?` | `boolean` | `true` | — |
 | `referenceLine?` | `{ y: number; label?: string; color?: string }` | — | — |
-| `annotations?` | `{ x: string \| number; label?: string; hue?: Hue; color?: string }[]` | — | Vertical event marker lines (e.g. release, last visit, forecast start) |
+| `annotations?` | `readonly ChartAnnotation[]` | — | Marker lines: vertical at `x` (a release, the forecast start), horizontal at `y` |
 | `xAxisTicks?` | `(string \| number)[]` | — | — |
 | `xTickFormatter?` | `(value: unknown) => string` | — | — |
 | `yTickFormatter?` | `(value: unknown) => string` | — | — |
@@ -67,6 +67,16 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `yDomain?` | `[number \| 'auto' \| 'dataMin' \| 'dataMax', number \| 'auto' \| 'dataMin' \| 'dataMax']` | — | — |
 | `yAxisWidth?` | `number \| 'auto'` | `'auto'` | — |
 | `margin?` | `{ top?: number; right?: number; bottom?: number; left?: number }` | — | — |
+| `bands?` | `readonly ChartBand[]` | — | Shaded ranges, e.g. a target zone or a maintenance window |
+| `markers?` | `readonly ChartMarker[]` | — | Highlighted points with an optional label |
+| `brush?` | `boolean \| Omit<ChartBrushProps, 'dataKey'>` | `false` | Range slider below the chart; pass an object for the initial range, height and `onChange` |
+| `zoomable?` | `boolean` | `false` | Drag across the plot to zoom in; a reset button appears while zoomed |
+| `syncId?` | `string \| number` | — | Charts with the same id share the hovered position and the brush range |
+| `xTitle?` | `string` | — | Title of the X axis |
+| `yTitle?` | `string` | — | Title of the Y axis |
+| `xAxisProps?` | `Partial<XAxisProps>` | — | Any other Recharts `XAxis` props: `type`, `scale`, `domain`, `interval`, `angle`, `reversed` … |
+| `yAxisProps?` | `Partial<YAxisProps>` | — | Any other Recharts `YAxis` props: `scale`, `tickCount`, `reversed`, `orientation` … |
+| `onPointClick?` | `(row: object, index: number) => void` | — | Called with the data row and its index when a position is clicked |
 | `animate?` | `boolean` | `true` | — |
 | `children?` | `React.ReactNode` | — | Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip |
 
@@ -84,6 +94,9 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `dashed` | `boolean` | No |
 | `strokeWidth` | `number` | No |
 | `showDots` | `boolean` | No |
+| `curve` | `LineChartProps['curve']` | No |
+| `showLabels` | `boolean` | No |
+| `errorKey` | `string` | No |
 
 ## Source Code
 
@@ -96,23 +109,37 @@ import {
   ReferenceLine,
   XAxis,
   YAxis,
+  type XAxisProps,
+  type YAxisProps,
 } from 'recharts'
 import { cn } from 'cn'
-import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
+import type { Hue, TileTone } from '@/lib/tokens'
 import {
   CHART_ANIMATION_DURATION,
   CHART_ANIMATION_EASING,
+  chartAxisTitle,
+  ChartBrush,
   ChartContainer,
+  ChartErrorBar,
   ChartLegend,
   ChartLegendContent,
+  ChartMarks,
   ChartTooltip,
   ChartTooltipContent,
+  ChartValueLabels,
+  ChartZoom,
   chartLegendOrder,
+  formatChartValue,
   resolveSeriesColor,
   useChartAnimate,
   useChartHiddenKeys,
+  useChartInteraction,
   useChartTheme,
+  type ChartAnnotation,
+  type ChartBand,
+  type ChartBrushProps,
   type ChartConfig,
+  type ChartMarker,
 } from '@/components/ui/chart'
 
 export interface LineChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
@@ -132,8 +159,8 @@ export interface LineChartProps extends Omit<React.ComponentProps<'div'>, 'child
   showDots?: boolean
   connectNulls?: boolean
   referenceLine?: { y: number; label?: string; color?: string }
-  /** Vertical event marker lines (e.g. release, last visit, forecast start) */
-  annotations?: { x: string | number; label?: string; hue?: Hue; color?: string }[]
+  /** Marker lines: vertical at `x` (a release, the forecast start), horizontal at `y` */
+  annotations?: readonly ChartAnnotation[]
   xAxisTicks?: (string | number)[]
   xTickFormatter?: (value: unknown) => string
   yTickFormatter?: (value: unknown) => string
@@ -142,6 +169,26 @@ export interface LineChartProps extends Omit<React.ComponentProps<'div'>, 'child
   yDomain?: [number | 'auto' | 'dataMin' | 'dataMax', number | 'auto' | 'dataMin' | 'dataMax']
   yAxisWidth?: number | 'auto'
   margin?: { top?: number; right?: number; bottom?: number; left?: number }
+  /** Shaded ranges, e.g. a target zone or a maintenance window */
+  bands?: readonly ChartBand[]
+  /** Highlighted points with an optional label */
+  markers?: readonly ChartMarker[]
+  /** Range slider below the chart; pass an object for the initial range, height and `onChange` */
+  brush?: boolean | Omit<ChartBrushProps, 'dataKey'>
+  /** Drag across the plot to zoom in; a reset button appears while zoomed */
+  zoomable?: boolean
+  /** Charts with the same id share the hovered position and the brush range */
+  syncId?: string | number
+  /** Title of the X axis */
+  xTitle?: string
+  /** Title of the Y axis */
+  yTitle?: string
+  /** Any other Recharts `XAxis` props: `type`, `scale`, `domain`, `interval`, `angle`, `reversed` … */
+  xAxisProps?: Partial<XAxisProps>
+  /** Any other Recharts `YAxis` props: `scale`, `tickCount`, `reversed`, `orientation` … */
+  yAxisProps?: Partial<YAxisProps>
+  /** Called with the data row and its index when a position is clicked */
+  onPointClick?: (row: object, index: number) => void
   animate?: boolean
   /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode
@@ -156,6 +203,12 @@ export interface LineSeries {
   dashed?: boolean
   strokeWidth?: number
   showDots?: boolean
+  /** Curve of this series; defaults to the chart's `curve` */
+  curve?: LineChartProps['curve']
+  /** Shows the value above each point */
+  showLabels?: boolean
+  /** Field with the error of each point: a distance, or `[below, above]` */
+  errorKey?: string
 }
 
 export function LineChart({
@@ -183,6 +236,16 @@ export function LineChart({
   yDomain,
   yAxisWidth = 'auto',
   margin,
+  bands,
+  markers,
+  brush = false,
+  zoomable = false,
+  syncId,
+  xTitle,
+  yTitle,
+  xAxisProps,
+  yAxisProps,
+  onPointClick,
   animate = true,
   className,
   children,
@@ -190,6 +253,8 @@ export function LineChart({
 }: LineChartProps) {
   const theme = useChartTheme(tone)
   const shouldAnimate = useChartAnimate(animate)
+  const interaction = useChartInteraction({ data, zoomable, onPointClick })
+  const visibleData = interaction.data
   const [hiddenKeys, toggleKey] = useChartHiddenKeys()
 
   const resolvedSeries = React.useMemo(
@@ -224,15 +289,15 @@ export function LineChart({
 
   const a11ySummary = React.useMemo(
     () =>
-      data.map((row) => {
+      visibleData.map((row) => {
         const record = row as Record<string, unknown>
         const label = String(record[xKey] ?? '')
         const parts = resolvedSeries
           .filter((s) => !hiddenKeys.has(s.dataKey) && record[s.dataKey] !== undefined && record[s.dataKey] !== null)
-          .map((s) => `${s.resolvedLabel} ${String(record[s.dataKey])}${s.unit ? ` ${s.unit}` : ''}`)
+          .map((s) => `${s.resolvedLabel} ${formatChartValue(record[s.dataKey])}${s.unit ? ` ${s.unit}` : ''}`)
         return `${label}：${parts.join('，')}`
       }),
-    [data, xKey, resolvedSeries, hiddenKeys],
+    [visibleData, xKey, resolvedSeries, hiddenKeys],
   )
 
   return (
@@ -243,7 +308,12 @@ export function LineChart({
       className={cn('aspect-auto', showLegend ? 'h-63' : 'h-55', className)}
       {...props}
     >
-      <RechartsLineChart data={data} margin={chartMargin}>
+      <RechartsLineChart
+        data={visibleData}
+        margin={chartMargin}
+        syncId={syncId}
+        {...interaction.handlers}
+      >
         {showLegend && (
           <ChartLegend
             verticalAlign="top"
@@ -271,10 +341,13 @@ export function LineChart({
             padding={{ left: 6, right: 6 }}
             tick={{ fill: theme.axisColor }}
             tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
+            height={xTitle ? 52 : undefined}
+            label={chartAxisTitle(xTitle, 'bottom', theme.axisColor)}
+            {...xAxisProps}
           />
         )}
 
-        {(showYAxis || Boolean(referenceLine)) && (
+        {(showYAxis || Boolean(referenceLine || yDomain || yAxisProps)) && (
           <YAxis
             hide={!showYAxis}
             width={yAxisWidth}
@@ -289,6 +362,8 @@ export function LineChart({
             tickMargin={6}
             tick={{ fill: theme.axisColor }}
             tickFormatter={yTickFormatter ? (v) => yTickFormatter(v) : undefined}
+            label={chartAxisTitle(yTitle, 'left', theme.axisColor)}
+            {...yAxisProps}
           />
         )}
 
@@ -313,30 +388,7 @@ export function LineChart({
           />
         )}
 
-        {annotations?.map((ann, idx) => {
-          const stroke = ann.color ?? (ann.hue ? HUE_PALETTES[ann.hue][500] : theme.cursorStroke)
-          const labelFill = ann.color ?? (ann.hue ? HUE_PALETTES[ann.hue][700] : theme.axisColor)
-          return (
-            <ReferenceLine
-              key={`${String(ann.x)}-${idx}`}
-              x={ann.x}
-              stroke={stroke}
-              strokeDasharray="4 4"
-              strokeWidth={1.5}
-              label={
-                ann.label
-                  ? {
-                      value: ann.label,
-                      position: 'insideTopRight',
-                      fill: labelFill,
-                      fontSize: 11,
-                      fontWeight: 600,
-                    }
-                  : undefined
-              }
-            />
-          )
-        })}
+        <ChartMarks bands={bands} annotations={annotations} markers={markers} />
 
         {showTooltip && (
           <ChartTooltip
@@ -355,7 +407,7 @@ export function LineChart({
             <Line
               key={s.dataKey}
               hide={hiddenKeys.has(s.dataKey)}
-              type={curve}
+              type={s.curve ?? curve}
               dataKey={s.dataKey}
               name={String(s.resolvedLabel)}
               stroke={s.resolvedColor}
@@ -378,9 +430,16 @@ export function LineChart({
               isAnimationActive={shouldAnimate}
               animationDuration={CHART_ANIMATION_DURATION}
               animationEasing={CHART_ANIMATION_EASING}
-            />
+            >
+              {s.errorKey && <ChartErrorBar dataKey={s.errorKey} />}
+              {s.showLabels && <ChartValueLabels formatter={valueFormatter} />}
+            </Line>
           )
         })}
+        {brush && (
+          <ChartBrush dataKey={xKey} tickFormatter={xTickFormatter} {...(brush === true ? undefined : brush)} />
+        )}
+        <ChartZoom interaction={interaction} />
         {children}
       </RechartsLineChart>
     </ChartContainer>

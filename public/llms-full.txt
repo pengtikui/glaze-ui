@@ -66,7 +66,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ## 3. Install Components, Cards, Blocks, or Full Pages
 
 ```bash
-# Install UI primitives & charts (142 available)
+# Install UI primitives & charts (144 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
 # Install Bento business cards (177 available)
@@ -102,7 +102,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 1. **Pages** (`@/components/pages/*`, URL `/pages`): 19 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
 2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 50 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
 3. **Cards** (`@/components/cards/*`, URL `/cards`): 177 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
-4. **UI Components** (`@/components/ui/*`): 142 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
+4. **UI Components** (`@/components/ui/*`): 144 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
 - Default font stacks (all SIL OFL): `--font-display` and `--font-sans` pair `IBM Plex Sans` with `Noto Sans SC` (falling back to native OS fonts when webfonts are not loaded); `--font-mono` pairs `IBM Plex Mono` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
@@ -272,12 +272,12 @@ export function DailyDashboard() {
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **19 Pages**, **50 Blocks**, **177 Cards**, and **142 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **19 Pages**, **50 Blocks**, **177 Cards**, and **144 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
 
 1. **Full Page?** Check the 19 Pages first for reference layouts, navigation shells, and palette recipes.
 2. **Business Section / Workflow?** Check the 50 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
 3. **Bento Card / Widget?** Check the 177 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
-4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 142 UI primitives.
+4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 144 UI primitives.
 
 ## Intent-to-Asset Routing (Start Here)
 
@@ -461,6 +461,8 @@ Glaze ships **19 Pages**, **50 Blocks**, **177 Cards**, and **142 UI Components*
 | [FunnelChart](/llms/components/funnel-chart.md) | Single-path monotonic stage conversion and step rates | Multiple converging sources and branching paths (use SankeyChart) |
 | [SankeyChart](/llms/components/sankey-chart.md) | Multi-stage, multi-branch proportional traffic, funds, or energy flows | Interactive system architecture node graph (use TopologyCanvas) |
 | [TreemapChart](/llms/components/treemap-chart.md) | Many categories or hierarchical proportions packed into a rectangle | Very few categories (use PieChart) or exact rankings (use BarChart) |
+| [SunburstChart](/llms/components/sunburst-chart.md) | Two or three levels of categories, showing the whole and each breakdown | A single level (use PieChart) or many categories (use TreemapChart) |
+| [CandlestickChart](/llms/components/candlestick-chart.md) | Open-high-low-close market data with volume and moving averages | Closing prices only (use LineChart) |
 | [HeatmapChart](/llms/components/heatmap-chart.md) | Activity calendars, day × hour load matrices, or correlation grids | Continuous numeric X/Y scatter plots (use ScatterChart) |
 | [ScatterChart](/llms/components/scatter-chart.md) | Correlation, clustering, and 3D bubble sizing for two continuous variables | Discrete grid density hotspots (use HeatmapChart) |
 | [RadarChart](/llms/components/radar-chart.md) | 3–8 dimensional capability profiles and multi-entity comparisons | More than 8 dimensions (use BarChart) |
@@ -777,7 +779,7 @@ Cards are specialized Bento components on the same dimension as UI components. I
 
 ---
 
-# UI Components API Reference (142 Components)
+# UI Components API Reference (144 Components)
 
 ## Tile — `@glaze/tile`
 
@@ -3069,7 +3071,7 @@ Data Matrix, Aztec, and PDF417 codes.
 
 Chart container, tooltip, and legend that inherit colors from the enclosing card.
 - Install: `npx shadcn@latest add @glaze/chart`
-- Import: `import { CHART_ANIMATION_DURATION, CHART_ANIMATION_EASING, usePrefersReducedMotion, useChartAnimate, getChartTheme, useChartTheme, resolveSeriesColor, chartLegendOrder, useChart, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartCenter, useChartHiddenKeys } from '@/components/ui/chart'`
+- Import: `import { CHART_ANIMATION_DURATION, CHART_ANIMATION_EASING, usePrefersReducedMotion, useChartAnimate, getChartTheme, useChartTheme, resolveSeriesColor, chartLegendOrder, formatChartValue, chartFill, useChart, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartCenter, chartAxisTitle, ChartMarks, ChartBrush, ChartErrorBar, ChartValueLabels, useChartInteraction, ChartZoom, useChartHiddenKeys } from '@/components/ui/chart'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
 - When to use: Shared wrapper (ChartContainer), palette mapping, legends, and tooltips for all Recharts visualizations; Pass a nonempty a11ySummary array to ChartContainer to focus the chart and read each point with the arrow keys
 - Alternatives: LineChart (Ready-to-use time-series line chart without wiring Recharts manually); BarChart (Ready-to-use categorical comparison bar chart)
@@ -3091,6 +3093,9 @@ Chart container, tooltip, and legend that inherit colors from the enclosing card
 - `hideLabel: boolean` = `false`
 - `hideIndicator: boolean` = `false`
 - `unit: string` — Default unit when config doesn't specify one
+- `showPercent: boolean` = `false` — Appends each item's share of the total
+- `showTotal: boolean` = `false` — Adds a row with the sum of all items, for stacked series
+- `totalLabel: React.ReactNode` = `'合计'` — Label of the total row
 - `nameKey: string` — Field of the data item used as the config key; defaults to dataKey
 - `labelFormatter: (label: React.ReactNode, payload?: readonly TooltipPayloadEntry[]) => React.ReactNode`
 - `valueFormatter: (value: number | string, name?: string, item?: unknown) => React.ReactNode`
@@ -3103,6 +3108,40 @@ Chart container, tooltip, and legend that inherit colors from the enclosing card
 - `nameKey: string` — Field of the data item used as the config key; defaults to dataKey
 - `hideIcon: boolean` = `false`
 - `onToggleKey: (key: string) => void` — Called with the item's dataKey when a legend item is clicked; when passed, legend items become toggle buttons
+
+**ChartMarks Props:**
+- `bands: readonly ChartBand[]`
+- `annotations: readonly ChartAnnotation[]`
+- `markers: readonly ChartMarker[]`
+- `yAxisId: string | number` — Y axis the marks belong to, in charts with several axes
+
+**ChartBrush Props:**
+- `dataKey: string` — X field shown at the two ends while dragging
+- `startIndex: number` — First visible data index
+- `endIndex: number` — Last visible data index
+- `height: number` = `28`
+- `tickFormatter: (value: unknown) => string`
+- `onChange: (range: { startIndex: number; endIndex: number }) => void`
+
+**ChartErrorBar Props:**
+- `dataKey: string` (required)
+- `direction: 'x' | 'y'`
+
+**ChartValueLabels Props:**
+- `dataKey: string`
+- `position: React.ComponentProps<typeof LabelList>['position']` = `'top'`
+- `formatter: (value: number | string, name?: string) => React.ReactNode`
+- `color: string`
+
+**useChartInteraction Props:**
+- `data: readonly Row[]` (required)
+- `zoomable: boolean` = `false` — Drag across the plot to zoom into a range
+- `onPointClick: (row: Row, index: number) => void`
+
+**ChartZoom Props:**
+- `interaction: Pick<ChartInteraction<object>, 'selection' | 'zoomed' | 'reset'>` (required)
+- `yAxisId: string | number`
+- `resetLabel: string` = `'重置缩放'`
 
 ## LineChart — `@glaze/line-chart`
 
@@ -3130,7 +3169,7 @@ Line chart supporting multiple series and reference lines.
 - `showDots: boolean` = `false`
 - `connectNulls: boolean` = `true`
 - `referenceLine: { y: number; label?: string; color?: string }`
-- `annotations: { x: string | number; label?: string; hue?: Hue; color?: string }[]` — Vertical event marker lines (e.g. release, last visit, forecast start)
+- `annotations: readonly ChartAnnotation[]` — Marker lines: vertical at `x` (a release, the forecast start), horizontal at `y`
 - `xAxisTicks: (string | number)[]`
 - `xTickFormatter: (value: unknown) => string`
 - `yTickFormatter: (value: unknown) => string`
@@ -3139,6 +3178,16 @@ Line chart supporting multiple series and reference lines.
 - `yDomain: [number | 'auto' | 'dataMin' | 'dataMax', number | 'auto' | 'dataMin' | 'dataMax']`
 - `yAxisWidth: number | 'auto'` = `'auto'`
 - `margin: { top?: number; right?: number; bottom?: number; left?: number }`
+- `bands: readonly ChartBand[]` — Shaded ranges, e.g. a target zone or a maintenance window
+- `markers: readonly ChartMarker[]` — Highlighted points with an optional label
+- `brush: boolean | Omit<ChartBrushProps, 'dataKey'>` = `false` — Range slider below the chart; pass an object for the initial range, height and `onChange`
+- `zoomable: boolean` = `false` — Drag across the plot to zoom in; a reset button appears while zoomed
+- `syncId: string | number` — Charts with the same id share the hovered position and the brush range
+- `xTitle: string` — Title of the X axis
+- `yTitle: string` — Title of the Y axis
+- `xAxisProps: Partial<XAxisProps>` — Any other Recharts `XAxis` props: `type`, `scale`, `domain`, `interval`, `angle`, `reversed` …
+- `yAxisProps: Partial<YAxisProps>` — Any other Recharts `YAxis` props: `scale`, `tickCount`, `reversed`, `orientation` …
+- `onPointClick: (row: object, index: number) => void` — Called with the data row and its index when a position is clicked
 - `animate: boolean` = `true`
 - `children: React.ReactNode` — Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip
 
@@ -3159,7 +3208,7 @@ Area chart supporting multiple and stacked series.
 - `config: ChartConfig`
 - `tone: TileTone`
 - `curve: 'monotone' | 'natural' | 'linear' | 'step' | 'stepAfter'` = `'monotone'`
-- `stacked: boolean` = `false`
+- `stacked: boolean | 'percent' | 'stream'` = `false` — Stacks the series; `percent` fills the height with shares, `stream` centers them around the middle
 - `gradient: boolean` = `true`
 - `showGrid: boolean` = `true`
 - `showXAxis: boolean` = `true`
@@ -3168,8 +3217,9 @@ Area chart supporting multiple and stacked series.
 - `showLegend: boolean` = `false`
 - `interactiveLegend: boolean` = `true` — Click legend items to show / hide series
 - `showDots: boolean` = `false`
+- `connectNulls: boolean` = `false` — Draws across missing values instead of leaving a gap
 - `referenceLine: { y: number; label?: string; color?: string }`
-- `annotations: { x: string | number; label?: string; hue?: Hue; color?: string }[]` — Vertical event marker lines (e.g. release, last visit, forecast start)
+- `annotations: readonly ChartAnnotation[]` — Marker lines: vertical at `x` (a release, the forecast start), horizontal at `y`
 - `xAxisTicks: (string | number)[]`
 - `xTickFormatter: (value: unknown) => string`
 - `yTickFormatter: (value: unknown) => string`
@@ -3178,6 +3228,16 @@ Area chart supporting multiple and stacked series.
 - `yDomain: [number | 'auto' | 'dataMin' | 'dataMax', number | 'auto' | 'dataMin' | 'dataMax']`
 - `yAxisWidth: number | 'auto'` = `'auto'`
 - `margin: { top?: number; right?: number; bottom?: number; left?: number }`
+- `bands: readonly ChartBand[]` — Shaded ranges, e.g. a target zone or a maintenance window
+- `markers: readonly ChartMarker[]` — Highlighted points with an optional label
+- `brush: boolean | Omit<ChartBrushProps, 'dataKey'>` = `false` — Range slider below the chart; pass an object for the initial range, height and `onChange`
+- `zoomable: boolean` = `false` — Drag across the plot to zoom in; a reset button appears while zoomed
+- `syncId: string | number` — Charts with the same id share the hovered position and the brush range
+- `xTitle: string` — Title of the X axis
+- `yTitle: string` — Title of the Y axis
+- `xAxisProps: Partial<XAxisProps>` — Any other Recharts `XAxis` props: `type`, `scale`, `domain`, `interval`, `angle`, `reversed` …
+- `yAxisProps: Partial<YAxisProps>` — Any other Recharts `YAxis` props: `scale`, `tickCount`, `reversed`, `orientation` …
+- `onPointClick: (row: object, index: number) => void` — Called with the data row and its index when a position is clicked
 - `animate: boolean` = `true`
 - `children: React.ReactNode` — Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip
 
@@ -3186,7 +3246,7 @@ Area chart supporting multiple and stacked series.
 Vertical and horizontal bar chart supporting grouped and stacked layouts.
 - Install: `npx shadcn@latest add @glaze/bar-chart`
 - Import: `import { BarChart } from '@/components/ui/bar-chart'`
-- Registry Deps: @glaze/chart, @glaze/tokens
+- Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
 - When to use: Discrete category comparisons, grouped/stacked bars, or horizontal rankings (layout="vertical")
 - Alternatives: LineChart (Dense time series (> 20 points) focused on continuous slope); WaterfallChart (Positive and negative step changes from opening to closing totals); BulletChart (Single metric compared against a target line and threshold bands)
 - Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
@@ -3198,7 +3258,7 @@ Vertical and horizontal bar chart supporting grouped and stacked layouts.
 - `config: ChartConfig`
 - `tone: TileTone`
 - `orientation: 'vertical' | 'horizontal'` = `'vertical'` — 'vertical' renders upright columns; 'horizontal' renders left-to-right bars
-- `stacked: boolean` = `false`
+- `stacked: boolean | 'percent' | 'sign'` = `false` — Stacks the series; `percent` fills the length with shares, `sign` stacks negative values to the other side of zero
 - `barSize: number`
 - `barGap: number` = `6`
 - `barCategoryGap: number | string` = `'22%'`
@@ -3211,13 +3271,27 @@ Vertical and horizontal bar chart supporting grouped and stacked layouts.
 - `showTooltip: boolean` = `true`
 - `showLegend: boolean` = `false`
 - `interactiveLegend: boolean` = `true` — Click legend items to show / hide series
+- `showTrack: boolean` = `false` — Draws a full-length track behind each bar
+- `minPointSize: number` — Shortest length of a bar in px, so small values stay visible
+- `valueDomain: [number | 'auto' | 'dataMin' | 'dataMax', number | 'auto' | 'dataMin' | 'dataMax']` — Range of the value axis
 - `referenceLine: { value: number; label?: string; color?: string }`
+- `annotations: readonly ChartAnnotation[]` — Marker lines: vertical at `x` (a release, the forecast start), horizontal at `y`
 - `xTickFormatter: (value: unknown) => string`
 - `yTickFormatter: (value: unknown) => string`
 - `valueFormatter: (value: number | string, name?: string) => React.ReactNode`
 - `labelFormatter: (label: React.ReactNode) => React.ReactNode`
 - `yAxisWidth: number | 'auto'` = `'auto'`
 - `margin: { top?: number; right?: number; bottom?: number; left?: number }`
+- `bands: readonly ChartBand[]` — Shaded ranges, e.g. a target zone or a maintenance window
+- `markers: readonly ChartMarker[]` — Highlighted points with an optional label
+- `brush: boolean | Omit<ChartBrushProps, 'dataKey'>` = `false` — Range slider below the chart; pass an object for the initial range, height and `onChange`
+- `zoomable: boolean` = `false` — Drag across the plot to zoom in; a reset button appears while zoomed
+- `syncId: string | number` — Charts with the same id share the hovered position and the brush range
+- `xTitle: string` — Title of the X axis
+- `yTitle: string` — Title of the Y axis
+- `xAxisProps: Partial<XAxisProps>` — Any other Recharts `XAxis` props: `type`, `scale`, `domain`, `interval`, `angle`, `reversed` …
+- `yAxisProps: Partial<YAxisProps>` — Any other Recharts `YAxis` props: `scale`, `tickCount`, `reversed`, `orientation` …
+- `onPointClick: (row: object, index: number) => void` — Called with the data row and its index when a position is clicked
 - `animate: boolean` = `true`
 - `children: React.ReactNode` — Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip
 
@@ -3237,19 +3311,36 @@ Mixed bar, line, and area chart with dual Y-axis support.
 - `series: ComposedSeries[]` (required)
 - `config: ChartConfig`
 - `tone: TileTone`
-- `curve: 'monotone' | 'natural' | 'linear'` = `'monotone'`
+- `curve: 'monotone' | 'natural' | 'linear' | 'step' | 'stepAfter'` = `'monotone'`
+- `orientation: 'vertical' | 'horizontal'` = `'vertical'` — `horizontal` swaps the axes: categories on the left, values running to the right
 - `showGrid: boolean` = `true`
 - `showXAxis: boolean` = `true`
 - `showYAxis: boolean` = `true`
 - `showTooltip: boolean` = `true`
 - `showLegend: boolean` = `true`
 - `interactiveLegend: boolean` = `true` — Click legend items to show / hide series
+- `referenceLine: { value: number; label?: string; color?: string }`
+- `annotations: readonly ChartAnnotation[]` — Marker lines: vertical at `x` (a release, the forecast start), horizontal at `y`
 - `xTickFormatter: (value: unknown) => string`
 - `leftYTickFormatter: (value: unknown) => string`
 - `rightYTickFormatter: (value: unknown) => string`
 - `valueFormatter: (value: number | string, name?: string) => React.ReactNode`
+- `labelFormatter: (label: React.ReactNode) => React.ReactNode`
 - `leftYAxisWidth: number | 'auto'` = `'auto'`
 - `rightYAxisWidth: number | 'auto'` = `'auto'`
+- `margin: { top?: number; right?: number; bottom?: number; left?: number }`
+- `bands: readonly ChartBand[]` — Shaded ranges, e.g. a target zone or a maintenance window
+- `markers: readonly ChartMarker[]` — Highlighted points with an optional label
+- `brush: boolean | Omit<ChartBrushProps, 'dataKey'>` = `false` — Range slider below the chart; pass an object for the initial range, height and `onChange`
+- `zoomable: boolean` = `false` — Drag across the plot to zoom in; a reset button appears while zoomed
+- `syncId: string | number` — Charts with the same id share the hovered position and the brush range
+- `xTitle: string` — Title of the X axis
+- `yTitle: string` — Title of the Y axis
+- `rightYTitle: string` — Title of the right Y axis
+- `xAxisProps: Partial<XAxisProps>` — Any other Recharts `XAxis` props: `type`, `scale`, `domain`, `interval`, `angle`, `reversed` …
+- `yAxisProps: Partial<YAxisProps>` — Any other Recharts `YAxis` props: `scale`, `tickCount`, `reversed`, `orientation` …
+- `rightYAxisProps: Partial<YAxisProps>` — Any other Recharts `YAxis` props of the right axis
+- `onPointClick: (row: object, index: number) => void` — Called with the data row and its index when a position is clicked
 - `animate: boolean` = `true`
 - `children: React.ReactNode` — Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip
 
@@ -3268,9 +3359,16 @@ Pie and donut chart.
 - `variant: 'donut' | 'pie'` = `'donut'` — Donut or solid pie chart
 - `tone: TileTone`
 - `innerRadius: number | string`
-- `outerRadius: number | string` = `'88%'`
+- `outerRadius: number | string`
 - `paddingAngle: number`
 - `cornerRadius: number`
+- `outerData: PieChartItem[]` — Items of a second, thinner ring around the main one, e.g. the breakdown of each slice
+- `labels: 'none' | 'outside' | 'inside'` = `'none'` — Text on the slices: name and share `outside` with a line, or the share `inside`
+- `startAngle: number` = `90` — Where the first slice starts, in degrees; 90 is the top. Use 180 and 0 for a half circle
+- `endAngle: number` = `-270`
+- `minAngle: number` — Smallest angle of a slice, so tiny values stay visible
+- `activeIndex: number` — Index of a slice drawn larger than the rest
+- `onSliceClick: (item: PieChartItem, index: number) => void` — Called with the item and its index when a slice is clicked
 - `centerValue: React.ReactNode` — Main value in the donut center
 - `centerLabel: React.ReactNode` — Caption below the center value
 - `showTooltip: boolean` = `true`
@@ -3297,6 +3395,8 @@ Multi-ring radial progress chart and semi-circular gauge.
 - `innerRadius: number | string` = `'36%'`
 - `outerRadius: number | string` = `'92%'`
 - `barSize: number` = `12`
+- `stacked: boolean` = `false` — Joins all items into one ring instead of one ring per item
+- `showLabels: boolean` = `false` — Shows the name at the start of each ring
 - `centerValue: React.ReactNode` — Main value in the center
 - `centerLabel: React.ReactNode` — Caption below the center value
 - `showTooltip: boolean` = `true`
@@ -3378,6 +3478,19 @@ Scatter plot and bubble chart.
 - `xTickFormatter: (value: unknown) => string`
 - `yTickFormatter: (value: unknown) => string`
 - `yAxisWidth: number | 'auto'` = `'auto'`
+- `xDomain: XAxisProps['domain']` — Range of the X axis; fits the data when omitted
+- `yDomain: YAxisProps['domain']` — Range of the Y axis; fits the data when omitted
+- `labelKey: string` — Field shown as text above each point
+- `errorXKey: string` — Field with the horizontal error of each point: a distance, or `[below, above]`
+- `errorYKey: string` — Field with the vertical error of each point: a distance, or `[below, above]`
+- `bands: readonly ChartBand[]` — Shaded ranges, e.g. a target zone or one quadrant
+- `annotations: readonly ChartAnnotation[]` — Marker lines: vertical at `x`, horizontal at `y`; two of them split the plot into quadrants
+- `markers: readonly ChartMarker[]` — Highlighted points with an optional label
+- `xTitle: string` — Title of the X axis
+- `yTitle: string` — Title of the Y axis
+- `xAxisProps: Partial<XAxisProps>` — Any other Recharts `XAxis` props: `scale`, `tickCount`, `reversed` …
+- `yAxisProps: Partial<YAxisProps>` — Any other Recharts `YAxis` props: `scale`, `tickCount`, `reversed` …
+- `onPointClick: (row: object) => void` — Called with the data row when a point is clicked
 - `animate: boolean` = `true`
 - `children: React.ReactNode` — Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip
 
@@ -3444,6 +3557,35 @@ Waterfall bridge chart with cumulative totals colored by trend direction.
 - `valueFormatter: (value: number, kind?: 'up' | 'down' | 'total') => string`
 - `animate: boolean` = `true`
 
+## CandlestickChart — `@glaze/candlestick-chart`
+
+Open-high-low-close candles with optional volume, moving averages, price lines, and a range slider.
+- Install: `npx shadcn@latest add @glaze/candlestick-chart`
+- Import: `import { CandlestickChart } from '@/components/ui/candlestick-chart'`
+- Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+- When to use: Market data with open, high, low, and close prices, such as stocks, funds, or currencies
+- Alternatives: LineChart (Closing prices only, or the overall trend); BarChart (Just a start and an end value; draw floating bars with [start, end])
+
+**CandlestickChart Props:**
+- `data: readonly CandlestickPoint[]` (required)
+- `tone: TileTone`
+- `showVolume: boolean` — Volume bars along the bottom; on by default when the data has a volume
+- `averages: readonly { period: number; hue?: Hue }[]` — Moving average lines, e.g. `[{ period: 5 }, { period: 20 }]`
+- `upHue: Hue` — Color of rising candles; follows `TREND_HUES` by default
+- `downHue: Hue` — Color of falling candles; follows `TREND_HUES` by default
+- `precision: number` = `2` — Decimal places of the prices
+- `annotations: readonly ChartAnnotation[]` — Marker lines: vertical at `x`, horizontal at `y`, e.g. a cost or stop price
+- `showGrid: boolean` = `true`
+- `showXAxis: boolean` = `true`
+- `showYAxis: boolean` = `true`
+- `showTooltip: boolean` = `true`
+- `brush: boolean | Omit<ChartBrushProps, 'dataKey'>` = `false` — Range slider below the chart; pass an object for the initial range, height and `onChange`
+- `zoomable: boolean` = `false` — Drag across the plot to zoom in; a reset button appears while zoomed
+- `syncId: string | number` — Charts with the same id share the hovered position and the brush range
+- `xTickFormatter: (value: unknown) => string`
+- `volumeFormatter: (value: number) => string` = `compact`
+- `onPointClick: (point: CandlestickPoint, index: number) => void` — Called with the candle and its index when a position is clicked
+
 ## FunnelChart — `@glaze/funnel-chart`
 
 Stage conversion funnel with step-to-step conversion rates.
@@ -3456,9 +3598,10 @@ Stage conversion funnel with step-to-step conversion rates.
 **FunnelChart Props:**
 - `steps: readonly FunnelStep[]` (required)
 - `hue: Hue` — Default single hue; falls back to the card's main color or the categorical palette when omitted
-- `variant: 'bars' | 'centered'` = `'bars'` — Bar layout: bars are left-aligned progress bars, centered is a centered funnel
+- `variant: 'bars' | 'centered' | 'trapezoid'` = `'bars'` — `bars`: left-aligned progress bars; `centered`: centered bars; `trapezoid`: a classic funnel with sloped sides
 - `showConversion: boolean` = `false` — Shows step-to-step conversion rates between steps
 - `tone: TileTone`
+- `animate: boolean` = `true` — Entrance animation of the `trapezoid` variant
 
 **Data Attributes:** `data-variant` (Layout style (bars | centered))
 
@@ -3489,7 +3632,7 @@ Stage conversion funnel with step-to-step conversion rates.
 Proportional area treemap for cost, storage, and sector breakdown.
 - Install: `npx shadcn@latest add @glaze/treemap-chart`
 - Import: `import { TreemapChart } from '@/components/ui/treemap-chart'`
-- Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+- Registry Deps: @glaze/breadcrumb, @glaze/chart, @glaze/style, @glaze/tokens
 - When to use: Comparing proportional volume across many categories in a compact rectangle (disk usage, budget breakdown, category revenue)
 - Alternatives: PieChart (6 or fewer categories where a donut chart is easier to scan); BarChart (Exact rankings and direct length comparisons)
 
@@ -3497,9 +3640,34 @@ Proportional area treemap for cost, storage, and sector breakdown.
 - `data: readonly TreemapNode[]` (required)
 - `dataKey: string` = `'size'` — Value key, defaults to size
 - `tone: TileTone`
+- `drilldown: boolean` = `false` — Shows one level at a time; clicking a group opens it, the breadcrumb leads back
+- `rootLabel: string` = `'全部'` — First breadcrumb, for the top level
 - `showTooltip: boolean` = `true`
 - `valueFormatter: (value: number | string, name?: string) => React.ReactNode`
+- `onNodeClick: (node: TreemapNode) => void` — Called with the item when a cell is clicked
 - `animate: boolean` = `true`
+
+## SunburstChart — `@glaze/sunburst-chart`
+
+Rings of nested categories; each ring outward splits the segments of the ring before it.
+- Install: `npx shadcn@latest add @glaze/sunburst-chart`
+- Import: `import { SunburstChart } from '@/components/ui/sunburst-chart'`
+- Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+- When to use: Two or three levels of categories where the whole and each breakdown matter (expenses, organizations, product lines)
+- Alternatives: PieChart (A single level, or just an inner and an outer ring); TreemapChart (Many categories, or a need to open the next level)
+
+**SunburstChart Props:**
+- `data: readonly SunburstNode[]` (required) — Items of the innermost ring; `children` form the next ring outward
+- `tone: TileTone`
+- `innerRadius: number` = `44` — Radius of the hole in px
+- `startAngle: number` = `90`
+- `endAngle: number` = `450`
+- `centerValue: React.ReactNode` — Main value in the center
+- `centerLabel: React.ReactNode` — Caption below the center value
+- `showLabels: boolean` = `true` — Names on the segments that have room for them
+- `showTooltip: boolean` = `true`
+- `valueFormatter: (value: number | string, name?: string) => React.ReactNode`
+- `onNodeClick: (node: SunburstNode) => void` — Called with the item when a segment is clicked
 
 ## SankeyChart — `@glaze/sankey-chart`
 
@@ -3516,7 +3684,11 @@ Sankey diagram visualizing node flows and proportional band widths.
 - `tone: TileTone`
 - `nodeWidth: number` = `12`
 - `nodePadding: number` = `20`
+- `align: 'justify' | 'left'` = `'justify'` — `justify` moves end nodes to the right edge, `left` keeps each node at its own depth
+- `sort: boolean` = `true` — Sorts the nodes of a column to reduce crossings; false keeps the given order
+- `linkCurvature: number` = `0.5` — Curvature of the links, from 0 (straight) to 1
 - `showTooltip: boolean` = `true`
+- `onNodeClick: (node: SankeyNodeData, index: number) => void` — Called with the node when it is clicked
 - `valueFormatter: (value: number | string, name?: string) => React.ReactNode`
 
 ## Globe — `@glaze/globe`

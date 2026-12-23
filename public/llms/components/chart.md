@@ -10,8 +10,8 @@ npx shadcn@latest add @glaze/chart
 
 - **Registry JSON**: `/r/chart.json`
 - **Import Path**: `@/components/ui/chart`
-- **Exports**: `CHART_ANIMATION_DURATION`, `CHART_ANIMATION_EASING`, `usePrefersReducedMotion`, `useChartAnimate`, `getChartTheme`, `useChartTheme`, `resolveSeriesColor`, `chartLegendOrder`, `useChart`, `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent`, `ChartCenter`, `useChartHiddenKeys`
-- **NPM Dependencies**: `cn`, `recharts`
+- **Exports**: `CHART_ANIMATION_DURATION`, `CHART_ANIMATION_EASING`, `usePrefersReducedMotion`, `useChartAnimate`, `getChartTheme`, `useChartTheme`, `resolveSeriesColor`, `chartLegendOrder`, `formatChartValue`, `chartFill`, `useChart`, `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent`, `ChartCenter`, `chartAxisTitle`, `ChartMarks`, `ChartBrush`, `ChartErrorBar`, `ChartValueLabels`, `useChartInteraction`, `ChartZoom`, `useChartHiddenKeys`
+- **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `recharts`
 - **Registry Dependencies**: `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
 
 ## When to Use & Alternatives
@@ -69,6 +69,14 @@ Inherits standard Base UI / HTML element props.
 
 Inherits standard Base UI / HTML element props.
 
+### formatChartValue
+
+Inherits standard Base UI / HTML element props.
+
+### chartFill
+
+Inherits standard Base UI / HTML element props.
+
 ### useChart
 
 Inherits standard Base UI / HTML element props.
@@ -103,6 +111,9 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children' | 'content'>`
 | `hideLabel?` | `boolean` | `false` | — |
 | `hideIndicator?` | `boolean` | `false` | — |
 | `unit?` | `string` | — | Default unit when config doesn't specify one |
+| `showPercent?` | `boolean` | `false` | Appends each item's share of the total |
+| `showTotal?` | `boolean` | `false` | Adds a row with the sum of all items, for stacked series |
+| `totalLabel?` | `React.ReactNode` | `'合计'` | Label of the total row |
 | `nameKey?` | `string` | — | Field of the data item used as the config key; defaults to dataKey |
 | `labelFormatter?` | `(label: React.ReactNode, payload?: readonly TooltipPayloadEntry[]) => React.ReactNode` | — | — |
 | `valueFormatter?` | `(value: number \| string, name?: string, item?: unknown) => React.ReactNode` | — | — |
@@ -128,6 +139,64 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children' | 'content'>`
 ### ChartCenter
 
 Inherits standard Base UI / HTML element props.
+
+### chartAxisTitle
+
+Inherits standard Base UI / HTML element props.
+
+### ChartMarks
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `bands?` | `readonly ChartBand[]` | — | — |
+| `annotations?` | `readonly ChartAnnotation[]` | — | — |
+| `markers?` | `readonly ChartMarker[]` | — | — |
+| `yAxisId?` | `string \| number` | — | Y axis the marks belong to, in charts with several axes |
+
+### ChartBrush
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `dataKey?` | `string` | — | X field shown at the two ends while dragging |
+| `startIndex?` | `number` | — | First visible data index |
+| `endIndex?` | `number` | — | Last visible data index |
+| `height?` | `number` | `28` | — |
+| `tickFormatter?` | `(value: unknown) => string` | — | — |
+| `onChange?` | `(range: { startIndex: number; endIndex: number }) => void` | — | — |
+
+### ChartErrorBar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `dataKey` | `string` | — | — |
+| `direction?` | `'x' \| 'y'` | — | — |
+
+### ChartValueLabels
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `dataKey?` | `string` | — | — |
+| `position?` | `React.ComponentProps<typeof LabelList>['position']` | `'top'` | — |
+| `formatter?` | `(value: number \| string, name?: string) => React.ReactNode` | — | — |
+| `color?` | `string` | — | — |
+
+### useChartInteraction
+
+Extends: `ChartInteractionOptions<Row>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `readonly Row[]` | — | — |
+| `zoomable?` | `boolean` | `false` | Drag across the plot to zoom into a range |
+| `onPointClick?` | `(row: Row, index: number) => void` | — | — |
+
+### ChartZoom
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `interaction` | `Pick<ChartInteraction<object>, 'selection' \| 'zoomed' \| 'reset'>` | — | — |
+| `yAxisId?` | `string \| number` | — | — |
+| `resetLabel?` | `string` | `'重置缩放'` | — |
 
 ### useChartHiddenKeys
 
@@ -164,6 +233,48 @@ Inherits standard Base UI / HTML element props.
 | `theme` | `ChartTheme` | Yes |
 | `colors` | `Record<string, string>` | Yes |
 
+#### `ChartAnnotation`
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `x` | `string \| number` | No |
+| `y` | `string \| number` | No |
+| `label` | `string` | No |
+| `hue` | `Hue` | No |
+| `color` | `string` | No |
+
+#### `ChartBand`
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `x1` | `string \| number` | No |
+| `x2` | `string \| number` | No |
+| `y1` | `string \| number` | No |
+| `y2` | `string \| number` | No |
+| `label` | `string` | No |
+| `hue` | `Hue` | No |
+| `color` | `string` | No |
+
+#### `ChartMarker`
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `x` | `string \| number` | Yes |
+| `y` | `string \| number` | Yes |
+| `label` | `string` | No |
+| `hue` | `Hue` | No |
+| `color` | `string` | No |
+
+#### `ChartInteraction`
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `data` | `readonly Row[]` | Yes |
+| `handlers` | `{ onMouseDown?: (state: MouseHandlerDataParam) => void onMouseMove?: (state: MouseHandlerDataParam) => void onMouseUp?: () => void onClick?: (state: MouseHandlerDataParam) => void }` | Yes |
+| `selection` | `{ from: string \| number; to: string \| number } \| null` | Yes |
+| `zoomed` | `boolean` | Yes |
+| `reset` | `() => void` | Yes |
+
 ### CSS Variables
 
 - `--color-<key>`
@@ -177,13 +288,23 @@ Inherits standard Base UI / HTML element props.
 ```tsx
 import * as React from 'react'
 import {
+  Brush,
+  ErrorBar,
+  LabelList,
   Legend as RechartsLegend,
+  pattern,
+  patterns,
+  ReferenceArea,
+  ReferenceDot,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip as RechartsTooltip,
   usePlotArea,
   type LegendPayload,
+  type MouseHandlerDataParam,
   type TooltipPayloadEntry,
 } from 'recharts'
+import { ArrowsOutLineHorizontal } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   DATAVIZ_PALETTES,
@@ -303,6 +424,36 @@ export function chartLegendOrder(keys: readonly string[]) {
   }
 }
 
+/** Text of a data value: thousands separators, and `12 – 20` for a `[low, high]` range */
+export function formatChartValue(value: unknown): string {
+  if (Array.isArray(value)) return value.map((v) => formatChartValue(v)).join(' – ')
+  if (typeof value === 'number') return value.toLocaleString('en-US')
+  return value === undefined || value === null ? '' : String(value)
+}
+
+/** A plain color, or undefined for `none`, gradients and patterns (`url(#…)`) */
+function solidColor(color: unknown): string | undefined {
+  return typeof color === 'string' && color !== 'none' && !color.startsWith('url(') ? color : undefined
+}
+
+/** Fill pattern that tells series apart without relying on color */
+export type ChartPattern = 'diagonal' | 'crosshatch' | 'horizontal' | 'vertical' | 'grid' | 'dots' | 'zigzag'
+
+const PATTERN_DEFINITIONS = {
+  diagonal: pattern(patterns.diagonal),
+  crosshatch: pattern(patterns.crosshatch),
+  horizontal: pattern(patterns.horizontal),
+  vertical: pattern(patterns.vertical),
+  grid: pattern(patterns.grid),
+  dots: pattern(patterns.dots),
+  zigzag: pattern(patterns.zigzag),
+} satisfies Record<ChartPattern, unknown>
+
+/** Recharts `fill` value: the color itself, or the color drawn as a pattern */
+export function chartFill(color: string, name?: ChartPattern) {
+  return name ? { color, definition: PATTERN_DEFINITIONS[name] } : color
+}
+
 const ChartContext = React.createContext<ChartContextValue | null>(null)
 
 export function useChart(): ChartContextValue {
@@ -420,6 +571,8 @@ export function ChartContainer({
           // Recharts defaults (#ccc) for grid and cursor follow the tile theme.
           "[&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-(--chart-grid) [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-(--chart-grid)",
           "[&_.recharts-tooltip-cursor[stroke='#ccc']]:stroke-(--chart-cursor) [&_.recharts-rectangle.recharts-tooltip-cursor[fill='#ccc']]:fill-(--chart-cursor-fill)",
+          // Range slider: rounded track without Recharts' default outline
+          '[&_.recharts-brush>rect]:[rx:8px] [&_.recharts-brush>rect:first-child]:stroke-none [&_.recharts-brush-texts_text]:fill-(--chart-axis) [&_.recharts-brush-texts_text]:text-xs',
           className,
         )}
         style={
@@ -494,6 +647,12 @@ export interface ChartTooltipContentProps
   hideIndicator?: boolean
   /** Default unit when config doesn't specify one */
   unit?: string
+  /** Appends each item's share of the total */
+  showPercent?: boolean
+  /** Adds a row with the sum of all items, for stacked series */
+  showTotal?: boolean
+  /** Label of the total row */
+  totalLabel?: React.ReactNode
   /** Field of the data item used as the config key; defaults to dataKey */
   nameKey?: string
   labelFormatter?: (label: React.ReactNode, payload?: readonly TooltipPayloadEntry[]) => React.ReactNode
@@ -510,6 +669,9 @@ export function ChartTooltipContent({
   hideLabel = false,
   hideIndicator = false,
   unit,
+  showPercent = false,
+  showTotal = false,
+  totalLabel = '合计',
   nameKey,
   labelFormatter,
   valueFormatter,
@@ -523,6 +685,11 @@ export function ChartTooltipContent({
   }
 
   const isInk = surface === 'ink'
+  const total =
+    showPercent || showTotal
+      ? payload.reduce((sum, entry) => sum + (typeof entry.value === 'number' ? entry.value : 0), 0)
+      : 0
+  const totalUnit = unit ?? config[String(payload[0]?.dataKey ?? '')]?.unit
   const formattedLabel = labelFormatter ? labelFormatter(label, payload) : label
 
   return (
@@ -558,8 +725,8 @@ export function ChartTooltipContent({
           )
           const cfg = config[dataKey] ?? config[String(entry.name ?? '')]
           const swatchColor =
-            (entry.color && entry.color !== 'none' ? entry.color : undefined) ??
-            (typeof entryPayload?.fill === 'string' ? entryPayload.fill : undefined) ??
+            solidColor(entry.color) ??
+            solidColor(entryPayload?.fill) ??
             cfg?.color ??
             (cfg?.hue ? HUE_PALETTES[cfg.hue][500] : undefined) ??
             DATAVIZ_PALETTES.series[idx % DATAVIZ_PALETTES.series.length]
@@ -570,9 +737,7 @@ export function ChartTooltipContent({
           const formattedVal =
             valueFormatter && rawVal !== undefined && rawVal !== null
               ? valueFormatter(rawVal as number | string, String(displayName), entry)
-              : typeof rawVal === 'number'
-                ? `${rawVal.toLocaleString('en-US')}${itemUnit ? ` ${itemUnit}` : ''}`
-                : `${rawVal ?? ''}${itemUnit ? ` ${itemUnit}` : ''}`
+              : `${formatChartValue(rawVal)}${itemUnit ? ` ${itemUnit}` : ''}`
           const Icon = cfg?.icon
 
           return (
@@ -619,10 +784,31 @@ export function ChartTooltipContent({
                 )}
               >
                 {formattedVal}
+                {showPercent && typeof rawVal === 'number' && total > 0 && (
+                  <span className={cn('ml-1.5 font-medium', isInk ? 'text-glaze-n0/60' : 'text-glaze-n600')}>
+                    {Math.round((rawVal / total) * 100)}%
+                  </span>
+                )}
               </span>
             </div>
           )
         })}
+        {showTotal && (
+          <div
+            data-slot="chart-tooltip-total"
+            className={cn(
+              'flex items-center justify-between gap-3 border-t pt-1.5',
+              isInk ? 'border-glaze-n0/15 text-glaze-n0/80' : 'border-glaze-n100 text-glaze-n700',
+            )}
+          >
+            <span>{totalLabel}</span>
+            <span className={cn('font-glaze-display font-bold', isInk ? 'text-glaze-n0' : 'text-glaze-n900')}>
+              {valueFormatter
+                ? valueFormatter(total, String(totalLabel))
+                : `${formatChartValue(total)}${totalUnit ? ` ${totalUnit}` : ''}`}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   )
@@ -782,6 +968,358 @@ export function ChartCenter({ className, children, ...props }: ChartCenterProps)
         {children}
       </div>
     </foreignObject>
+  )
+}
+
+/** Title of an axis, for the Recharts `label` prop of `XAxis` / `YAxis` */
+export function chartAxisTitle(title: string | undefined, side: 'bottom' | 'left' | 'right', color: string) {
+  if (!title) return undefined
+  const text = { value: title, fill: color, fontSize: 12, fontWeight: 500, style: { textAnchor: 'middle' as const } }
+  if (side === 'bottom') return { ...text, position: 'insideBottom' as const, offset: 5 }
+  return side === 'left'
+    ? { ...text, position: 'insideLeft' as const, angle: -90 }
+    : { ...text, position: 'insideRight' as const, angle: 90 }
+}
+
+function resolveMarkColor(theme: ChartTheme, item: { hue?: Hue; color?: string }) {
+  return {
+    line: item.color ?? (item.hue ? HUE_PALETTES[item.hue][500] : theme.cursorStroke),
+    text: item.color ?? (item.hue ? HUE_PALETTES[item.hue][700] : theme.axisColor),
+  }
+}
+
+/** Marker line: vertical when `x` is set, horizontal when `y` is set */
+export interface ChartAnnotation {
+  x?: string | number
+  y?: string | number
+  label?: string
+  hue?: Hue
+  color?: string
+}
+
+/** Shaded range; leave out a side to extend it to the edge of the plot */
+export interface ChartBand {
+  x1?: string | number
+  x2?: string | number
+  y1?: string | number
+  y2?: string | number
+  label?: string
+  hue?: Hue
+  color?: string
+}
+
+/** Highlighted point */
+export interface ChartMarker {
+  x: string | number
+  y: string | number
+  label?: string
+  hue?: Hue
+  color?: string
+}
+
+export interface ChartMarksProps {
+  bands?: readonly ChartBand[]
+  annotations?: readonly ChartAnnotation[]
+  markers?: readonly ChartMarker[]
+  /** Y axis the marks belong to, in charts with several axes */
+  yAxisId?: string | number
+}
+
+/** Shaded ranges, marker lines and highlighted points, placed inside a Recharts Cartesian chart */
+export function ChartMarks({ bands, annotations, markers, yAxisId }: ChartMarksProps) {
+  const { theme } = useChart()
+  const axis = yAxisId === undefined ? undefined : { yAxisId }
+  return (
+    <>
+      {bands?.map((band, idx) => {
+        const color = resolveMarkColor(theme, band)
+        return (
+          <ReferenceArea
+            key={`band-${idx}`}
+            {...axis}
+            x1={band.x1}
+            x2={band.x2}
+            y1={band.y1}
+            y2={band.y2}
+            ifOverflow="hidden"
+            fill={color.line}
+            fillOpacity={theme.isDark ? 0.2 : 0.14}
+            stroke="none"
+            label={
+              band.label
+                ? { value: band.label, position: 'insideTopLeft', fill: color.text, fontSize: 12, fontWeight: 600 }
+                : undefined
+            }
+          />
+        )
+      })}
+      {annotations?.map((ann, idx) => {
+        const color = resolveMarkColor(theme, ann)
+        return (
+          <ReferenceLine
+            key={`annotation-${idx}`}
+            {...axis}
+            x={ann.x}
+            y={ann.y}
+            stroke={color.line}
+            strokeDasharray="4 4"
+            strokeWidth={1.5}
+            label={
+              ann.label
+                ? { value: ann.label, position: 'insideTopRight', fill: color.text, fontSize: 12, fontWeight: 600 }
+                : undefined
+            }
+          />
+        )
+      })}
+      {markers?.map((marker, idx) => {
+        const color = resolveMarkColor(theme, { hue: marker.hue ?? 'accent', color: marker.color })
+        return (
+          <ReferenceDot
+            key={`marker-${idx}`}
+            {...axis}
+            x={marker.x}
+            y={marker.y}
+            r={5}
+            fill={color.line}
+            stroke={theme.tile.bg}
+            strokeWidth={2}
+            label={
+              marker.label
+                ? { value: marker.label, position: 'top', offset: 10, fill: color.text, fontSize: 12, fontWeight: 600 }
+                : undefined
+            }
+          />
+        )
+      })}
+    </>
+  )
+}
+
+export interface ChartBrushProps {
+  /** X field shown at the two ends while dragging */
+  dataKey?: string
+  /** First visible data index */
+  startIndex?: number
+  /** Last visible data index */
+  endIndex?: number
+  height?: number
+  tickFormatter?: (value: unknown) => string
+  onChange?: (range: { startIndex: number; endIndex: number }) => void
+}
+
+function ChartBrushHandle({ x, y, width, height }: { x: number; y: number; width: number; height: number }) {
+  const { theme } = useChart()
+  return (
+    <g>
+      <rect x={x} y={y} width={width} height={height} rx={width / 2} fill={theme.tile.accent} />
+      <rect x={x + width / 2 - 0.75} y={y + height / 2 - 5} width={1.5} height={10} rx={0.75} fill={theme.tile.bg} />
+    </g>
+  )
+}
+
+/** Range slider under a Cartesian chart; drag either end, or the middle, to pick the visible points */
+export function ChartBrush({ height = 28, tickFormatter, onChange, ...props }: ChartBrushProps) {
+  const { theme } = useChart()
+  return (
+    <Brush
+      height={height}
+      travellerWidth={8}
+      fill={theme.tile.track}
+      stroke={theme.tile.accent}
+      traveller={(handle) => <ChartBrushHandle {...handle} />}
+      tickFormatter={tickFormatter}
+      onChange={
+        onChange
+          ? ({ startIndex, endIndex }) => {
+              if (startIndex !== undefined && endIndex !== undefined) onChange({ startIndex, endIndex })
+            }
+          : undefined
+      }
+      {...props}
+    />
+  )
+}
+
+/** Error bars of a Bar, Line or Scatter; the field holds the distance, or `[below, above]` */
+export function ChartErrorBar({ dataKey, direction }: { dataKey: string; direction?: 'x' | 'y' }) {
+  const { theme } = useChart()
+  return (
+    <ErrorBar
+      dataKey={dataKey}
+      direction={direction}
+      width={5}
+      strokeWidth={1.5}
+      stroke={alpha(theme.tile.ink, 72)}
+      isAnimationActive={false}
+    />
+  )
+}
+
+export interface ChartValueLabelsProps {
+  dataKey?: string
+  position?: React.ComponentProps<typeof LabelList>['position']
+  formatter?: (value: number | string, name?: string) => React.ReactNode
+  color?: string
+}
+
+/** Value labels of a Bar, Line, Area or Scatter */
+export function ChartValueLabels({ dataKey, position = 'top', formatter, color }: ChartValueLabelsProps) {
+  const { theme } = useChart()
+  return (
+    <LabelList
+      dataKey={dataKey}
+      position={position}
+      offset={position === 'top' ? 7 : 6}
+      fill={color ?? theme.tile.ink}
+      stroke="none"
+      fontSize={12}
+      fontWeight={600}
+      formatter={(value) =>
+        formatter && (typeof value === 'number' || typeof value === 'string')
+          ? (formatter(value) as string)
+          : formatChartValue(value)
+      }
+    />
+  )
+}
+
+export interface ChartInteractionOptions<Row extends object> {
+  data: readonly Row[]
+  /** Drag across the plot to zoom into a range */
+  zoomable?: boolean
+  onPointClick?: (row: Row, index: number) => void
+}
+
+export interface ChartInteraction<Row extends object> {
+  /** Data of the zoomed range */
+  data: readonly Row[]
+  /** Mouse handlers for the Recharts chart */
+  handlers: {
+    onMouseDown?: (state: MouseHandlerDataParam) => void
+    onMouseMove?: (state: MouseHandlerDataParam) => void
+    onMouseUp?: () => void
+    onClick?: (state: MouseHandlerDataParam) => void
+  }
+  selection: { from: string | number; to: string | number } | null
+  zoomed: boolean
+  reset: () => void
+}
+
+/** Drag-to-zoom and point clicks of a Cartesian chart; render `<ChartZoom>` inside the chart */
+export function useChartInteraction<Row extends object>({
+  data,
+  zoomable = false,
+  onPointClick,
+}: ChartInteractionOptions<Row>): ChartInteraction<Row> {
+  type Edge = { index: number; label: string | number }
+  const [range, setRange] = React.useState<[number, number] | null>(null)
+  const [drag, setDrag] = React.useState<{ from: Edge; to: Edge } | null>(null)
+  const dragged = React.useRef(false)
+
+  const active = zoomable && range && range[1] < data.length ? range : null
+  const start = active?.[0] ?? 0
+  const visible = React.useMemo(() => (active ? data.slice(active[0], active[1] + 1) : data), [active, data])
+
+  const edgeOf = (state: MouseHandlerDataParam): Edge | null => {
+    const index = Number(state.activeTooltipIndex ?? NaN)
+    return Number.isInteger(index) && state.activeLabel !== undefined
+      ? { index: index + start, label: state.activeLabel }
+      : null
+  }
+
+  // Releasing the button outside the chart ends the selection too
+  const dragging = drag !== null
+  React.useEffect(() => {
+    if (!dragging) return
+    const cancel = () => setDrag(null)
+    window.addEventListener('mouseup', cancel)
+    return () => window.removeEventListener('mouseup', cancel)
+  }, [dragging])
+
+  const handlers: ChartInteraction<Row>['handlers'] = {}
+  if (zoomable) {
+    handlers.onMouseDown = (state) => {
+      dragged.current = false
+      const edge = edgeOf(state)
+      if (edge) setDrag({ from: edge, to: edge })
+    }
+    handlers.onMouseMove = (state) => {
+      if (!drag) return
+      const edge = edgeOf(state)
+      if (edge && edge.index !== drag.to.index) setDrag({ ...drag, to: edge })
+    }
+    handlers.onMouseUp = () => {
+      if (!drag || drag.from.index === drag.to.index) return
+      dragged.current = true
+      setRange([Math.min(drag.from.index, drag.to.index), Math.max(drag.from.index, drag.to.index)])
+      setDrag(null)
+    }
+  }
+  if (onPointClick) {
+    handlers.onClick = (state) => {
+      if (dragged.current) {
+        dragged.current = false
+        return
+      }
+      const edge = edgeOf(state)
+      const row = edge && data[edge.index]
+      if (row) onPointClick(row, edge.index)
+    }
+  }
+
+  return {
+    data: visible,
+    handlers,
+    selection: drag && drag.from.index !== drag.to.index ? { from: drag.from.label, to: drag.to.label } : null,
+    zoomed: active !== null,
+    reset: () => setRange(null),
+  }
+}
+
+/** Selection overlay and reset button of `useChartInteraction` */
+export function ChartZoom({
+  interaction,
+  yAxisId,
+  resetLabel = '重置缩放',
+}: {
+  interaction: Pick<ChartInteraction<object>, 'selection' | 'zoomed' | 'reset'>
+  yAxisId?: string | number
+  resetLabel?: string
+}) {
+  const { theme } = useChart()
+  const area = usePlotArea()
+  const { selection, zoomed, reset } = interaction
+  return (
+    <>
+      {selection && (
+        <ReferenceArea
+          {...(yAxisId === undefined ? undefined : { yAxisId })}
+          x1={selection.from}
+          x2={selection.to}
+          fill={theme.tile.accent}
+          fillOpacity={0.16}
+          stroke="none"
+        />
+      )}
+      {zoomed && area && (
+        <foreignObject x={area.x + area.width - 32} y={area.y} width={32} height={32} overflow="visible">
+          <button
+            type="button"
+            aria-label={resetLabel}
+            title={resetLabel}
+            onMouseDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation()
+              reset()
+            }}
+            className="glaze-focus glaze-elevated flex size-8 cursor-pointer items-center justify-center rounded-full border border-glaze-n100 bg-glaze-n0 text-glaze-n700 hover:text-glaze-n900"
+          >
+            <ArrowsOutLineHorizontal size={16} weight="bold" />
+          </button>
+        </foreignObject>
+      )}
+    </>
   )
 }
 

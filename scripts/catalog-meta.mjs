@@ -32,7 +32,7 @@ export const COMPONENT_CATEGORIES = [
 ]
 
 /**
- * All 142 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
+ * All 144 UI components with Base UI mapping, API metadata (data attributes, CSS vars, parts).
  *
  * The order here is the display order everywhere (sidebar, index page, previous / next links, AI docs):
  * inside a category go from basic to complex and from common to rare, and keep siblings together
@@ -2371,6 +2371,17 @@ export const COMPONENTS_CATALOG = [
     cssVars: [],
   },
   {
+    slug: 'candlestick-chart',
+    title: 'CandlestickChart',
+    cnTitle: 'K 线图',
+    category: 'charts',
+    kind: 'chart',
+    description: '开高低收 K 线，可加成交量、均线、价格线和范围滑块。',
+    parts: ['CandlestickChart'],
+    dataAttributes: [],
+    cssVars: [],
+  },
+  {
     slug: 'funnel-chart',
     title: 'FunnelChart',
     cnTitle: '漏斗图',
@@ -2400,6 +2411,17 @@ export const COMPONENTS_CATALOG = [
     kind: 'chart',
     description: '面积占比矩形树图，适合成本、存储与板块分布。',
     parts: ['TreemapChart'],
+    dataAttributes: [],
+    cssVars: [],
+  },
+  {
+    slug: 'sunburst-chart',
+    title: 'SunburstChart',
+    cnTitle: '旭日图',
+    category: 'charts',
+    kind: 'chart',
+    description: '多层环形图，每往外一圈就把内圈的扇区再拆一层。',
+    parts: ['SunburstChart'],
     dataAttributes: [],
     cssVars: [],
   },

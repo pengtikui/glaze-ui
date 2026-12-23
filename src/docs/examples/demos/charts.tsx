@@ -1,3 +1,4 @@
+import * as React from 'react'
 import {
   Area,
   AreaChart as RechartsAreaChart,
@@ -12,6 +13,7 @@ import {
 import { AreaChart } from '@/components/ui/area-chart'
 import { BarChart } from '@/components/ui/bar-chart'
 import { BulletChart } from '@/components/ui/bullet-chart'
+import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
 import {
   ChartCenter,
   ChartContainer,
@@ -32,6 +34,7 @@ import { GaugeChart, RadialChart } from '@/components/ui/radial-chart'
 import { SankeyChart } from '@/components/ui/sankey-chart'
 import { ScatterChart } from '@/components/ui/scatter-chart'
 import { SparkChart } from '@/components/ui/spark-chart'
+import { SunburstChart } from '@/components/ui/sunburst-chart'
 import { Tile } from '@/components/ui/tile'
 import { TreemapChart } from '@/components/ui/treemap-chart'
 import { WaterfallChart } from '@/components/ui/waterfall-chart'
@@ -76,6 +79,204 @@ const RADAR_DATA = [
   { skill: '沟通', current: 90, benchmark: 80 },
   { skill: '合规', current: 95, benchmark: 68 },
 ]
+
+/** Half-hourly gateway load, long enough to need a range slider */
+const LOAD_DATA = Array.from({ length: 48 }, (_, i) => {
+  const hour = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`
+  const wave = Math.sin(((i - 14) / 48) * Math.PI * 2)
+  return {
+    hour,
+    requests: Math.round(520 + wave * 310 + ((i * 37) % 11) * 14),
+    latency: Math.round(46 + wave * 18 + ((i * 37) % 11) * 1.1),
+  }
+})
+
+const TRIAL_DATA = [
+  { day: '第 1 天', score: 42, error: 6 },
+  { day: '第 3 天', score: 51, error: 5 },
+  { day: '第 7 天', score: 63, error: [4, 7] },
+  { day: '第 14 天', score: 70, error: 4 },
+  { day: '第 28 天', score: 74, error: 3 },
+]
+
+/** Uneven sampling: a time scale keeps the real distances */
+const GROWTH_DATA = [
+  { at: Date.UTC(2026, 0, 5), users: 120 },
+  { at: Date.UTC(2026, 0, 12), users: 310 },
+  { at: Date.UTC(2026, 1, 2), users: 940 },
+  { at: Date.UTC(2026, 2, 16), users: 4200 },
+  { at: Date.UTC(2026, 3, 1), users: 9800 },
+  { at: Date.UTC(2026, 5, 20), users: 68000 },
+]
+
+const TEMPERATURE_DATA = [
+  { day: '周一', range: [18, 26], median: 22 },
+  { day: '周二', range: [17, 27], median: 23 },
+  { day: '周三', range: [19, 30], median: 25 },
+  { day: '周四', range: [21, 31], median: 27 },
+  { day: '周五', range: [20, 28], median: 24 },
+  { day: '周六', range: [18, 25], median: 21 },
+  { day: '周日', range: [16, 24], median: 20 },
+]
+
+const CASH_DATA = [
+  { month: '1月', net: 42 },
+  { month: '2月', net: 18 },
+  { month: '3月', net: -26 },
+  { month: '4月', net: -38 },
+  { month: '5月', net: 12 },
+  { month: '6月', net: 55 },
+  { month: '7月', net: 31 },
+]
+
+const STREAM_DATA = [
+  { week: 'W1', search: 40, social: 24, direct: 30, ads: 12 },
+  { week: 'W2', search: 46, social: 38, direct: 28, ads: 18 },
+  { week: 'W3', search: 52, social: 60, direct: 31, ads: 34 },
+  { week: 'W4', search: 49, social: 48, direct: 36, ads: 46 },
+  { week: 'W5', search: 58, social: 30, direct: 40, ads: 30 },
+  { week: 'W6', search: 64, social: 26, direct: 38, ads: 16 },
+]
+const STREAM_SERIES = [
+  { dataKey: 'search', label: '搜索' },
+  { dataKey: 'social', label: '社交' },
+  { dataKey: 'direct', label: '直接访问' },
+  { dataKey: 'ads', label: '广告' },
+]
+
+const POPULATION_DATA = [
+  { age: '65+', male: -6, female: 8 },
+  { age: '50–64', male: -11, female: 12 },
+  { age: '35–49', male: -15, female: 14 },
+  { age: '20–34', male: -13, female: 12 },
+  { age: '0–19', male: -9, female: 8 },
+]
+
+const SCHEDULE_DATA = [
+  { task: '需求评审', span: [0, 2] },
+  { task: '接口开发', span: [2, 7] },
+  { task: '前端联调', span: [5, 10] },
+  { task: '灰度发布', span: [10, 12] },
+]
+
+const PARETO_DATA = [
+  { reason: '物流延误', count: 86, prev: 74, share: 41 },
+  { reason: '包装破损', count: 52, prev: 58, share: 66 },
+  { reason: '尺码不符', count: 34, prev: 30, share: 82 },
+  { reason: '描述不符', count: 22, prev: 26, share: 93 },
+  { reason: '其他', count: 15, prev: 12, share: 100 },
+]
+
+const FORECAST_DATA = [
+  { month: '1月', actual: 32, sample: 34 },
+  { month: '2月', actual: 38, sample: 35 },
+  { month: '3月', actual: 41, sample: 44 },
+  { month: '4月', actual: 47, sample: 45, forecast: 47, range: [47, 47] },
+  { month: '5月', forecast: 52, range: [47, 58] },
+  { month: '6月', forecast: 57, range: [48, 66] },
+  { month: '7月', forecast: 61, range: [49, 74] },
+]
+
+const RISE_DATA = [
+  { height: 158, weight: 52 }, { height: 162, weight: 56 }, { height: 165, weight: 61 },
+  { height: 170, weight: 63 }, { height: 173, weight: 70 }, { height: 178, weight: 72 }, { height: 183, weight: 81 },
+]
+const FALL_DATA = [
+  { height: 155, weight: 48 }, { height: 160, weight: 50 }, { height: 163, weight: 57 },
+  { height: 168, weight: 58 }, { height: 171, weight: 62 }, { height: 175, weight: 68 },
+]
+
+const SKU_DATA = [
+  { name: '保温杯', price: 89, sales: 820, pe: 6, se: 70 },
+  { name: '露营灯', price: 169, sales: 640, pe: 12, se: 60 },
+  { name: '折叠椅', price: 219, sales: 310, pe: 16, se: 45 },
+  { name: '登山包', price: 399, sales: 420, pe: 24, se: 50 },
+  { name: '睡袋', price: 329, sales: 160, pe: 20, se: 30 },
+]
+
+const BUDGET_TREE = [
+  {
+    name: '研发',
+    hue: 'accent' as const,
+    children: [
+      { name: '人力', size: 420 },
+      { name: '云资源', size: 180 },
+      { name: '工具', size: 60 },
+    ],
+  },
+  {
+    name: '市场',
+    hue: 'aqua' as const,
+    children: [
+      { name: '投放', size: 260 },
+      { name: '活动', size: 90 },
+    ],
+  },
+  { name: '行政', hue: 'peach' as const, children: [{ name: '房租', size: 150 }, { name: '差旅', size: 50 }] },
+]
+
+const EXPENSE_RINGS = [
+  {
+    name: '居住',
+    children: [
+      { name: '房租', value: 4200 },
+      { name: '水电', value: 460 },
+      { name: '物业', value: 320 },
+    ],
+  },
+  {
+    name: '餐饮',
+    children: [
+      { name: '买菜', value: 1500 },
+      { name: '外卖', value: 980 },
+    ],
+  },
+  {
+    name: '出行',
+    children: [
+      { name: '地铁', value: 360 },
+      { name: '打车', value: 520 },
+    ],
+  },
+  {
+    name: '娱乐',
+    children: [
+      { name: '电影', value: 240 },
+      { name: '健身', value: 600 },
+    ],
+  },
+]
+
+/** Deterministic random walk, so the server and the browser render the same candles */
+const CANDLES = Array.from({ length: 44 }, (_, i) => i).reduce<CandlestickPoint[]>((list, i) => {
+  const open = list.length ? list[list.length - 1]!.close : 182
+  const drift = Math.sin(i / 5) * 2.6 + (((i * 29) % 13) - 6) * 0.62
+  const close = Number((open + drift).toFixed(2))
+  const date = new Date(Date.UTC(2026, 8, 1 + i))
+  list.push({
+    time: `${date.getUTCMonth() + 1}/${date.getUTCDate()}`,
+    open,
+    close,
+    high: Number((Math.max(open, close) + 0.8 + ((i * 17) % 7) * 0.4).toFixed(2)),
+    low: Number((Math.min(open, close) - 0.8 - ((i * 23) % 7) * 0.4).toFixed(2)),
+    volume: 42_000 + ((i * 7919) % 23) * 3100 + Math.round(Math.abs(drift) * 6000),
+  })
+  return list
+}, [])
+
+function SelectableDonut() {
+  const [active, setActive] = React.useState(1)
+  const item = PIE_DATA[active]!
+  return (
+    <PieChart
+      data={PIE_DATA}
+      activeIndex={active}
+      onSliceClick={(_, index) => setActive(index)}
+      centerValue={item.value}
+      centerLabel={item.name}
+    />
+  )
+}
 
 const TRAFFIC_CONFIG = {
   inbound: { label: '入站流量', unit: 'MB/s' },
@@ -397,6 +598,47 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'tooltip-total',
+        title: '占比与合计',
+        description: 'ChartTooltipContent 的 showPercent 和 showTotal 用在堆叠图上。',
+        align: 'start',
+        render: () => (
+          <AreaChart
+            data={TRAFFIC_DATA}
+            xKey="month"
+            stacked
+            showTooltip={false}
+            series={[
+              { dataKey: 'inbound', label: '入站流量', unit: 'MB/s' },
+              { dataKey: 'outbound', label: '出站流量', unit: 'MB/s' },
+              { dataKey: 'cache', label: '边缘缓存', unit: 'MB/s' },
+            ]}
+          >
+            <ChartTooltip defaultIndex={3} content={<ChartTooltipContent showPercent showTotal />} />
+          </AreaChart>
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+import { ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
+
+export function Example() {
+  return (
+    <AreaChart
+      data={data}
+      xKey="month"
+      stacked
+      showTooltip={false}
+      series={[
+        { dataKey: 'inbound', label: '入站流量', unit: 'MB/s' },
+        { dataKey: 'outbound', label: '出站流量', unit: 'MB/s' },
+        { dataKey: 'cache', label: '边缘缓存', unit: 'MB/s' },
+      ]}
+    >
+      <ChartTooltip defaultIndex={3} content={<ChartTooltipContent showPercent showTotal />} />
+    </AreaChart>
+  )
+}`,
+      },
     ],
   },
 
@@ -608,6 +850,138 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'percent',
+        title: '百分比堆叠',
+        description: '提示框同时显示数值和占比。',
+        align: 'start',
+        render: () => (
+          <AreaChart
+            data={STREAM_DATA}
+            xKey="week"
+            stacked="percent"
+            gradient={false}
+            showYAxis
+            showLegend
+            series={STREAM_SERIES.map((s) => ({ ...s, fillOpacity: 0.7 }))}
+          />
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+
+export function Example() {
+  return (
+    <AreaChart
+      data={data}
+      xKey="week"
+      stacked="percent"
+      gradient={false}
+      showYAxis
+      showLegend
+      series={series.map((s) => ({ ...s, fillOpacity: 0.7 }))}
+    />
+  )
+}`,
+      },
+      {
+        id: 'stream',
+        title: '河流图',
+        description: 'stacked="stream" 让各层围绕中线展开。',
+        align: 'start',
+        render: () => (
+          <AreaChart
+            data={STREAM_DATA}
+            xKey="week"
+            stacked="stream"
+            gradient={false}
+            curve="natural"
+            showGrid={false}
+            showLegend
+            series={STREAM_SERIES.map((s) => ({ ...s, fillOpacity: 0.72, strokeWidth: 0 }))}
+          />
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+
+export function Example() {
+  return (
+    <AreaChart
+      data={data}
+      xKey="week"
+      stacked="stream"
+      gradient={false}
+      curve="natural"
+      showGrid={false}
+      showLegend
+      series={series.map((s) => ({ ...s, fillOpacity: 0.72, strokeWidth: 0 }))}
+    />
+  )
+}`,
+      },
+      {
+        id: 'range',
+        title: '数值区间',
+        description: '字段值写成 [低, 高] 就画成区间。',
+        align: 'start',
+        render: () => (
+          <AreaChart
+            data={TEMPERATURE_DATA}
+            xKey="day"
+            gradient={false}
+            showYAxis
+            showLegend
+            yDomain={[10, 35]}
+            series={[
+              { dataKey: 'range', label: '最低到最高', unit: '°C', strokeWidth: 0 },
+              { dataKey: 'median', label: '平均', unit: '°C', fillOpacity: 0, hue: 'peach' },
+            ]}
+          />
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+
+export function Example() {
+  return (
+    <AreaChart
+      data={data}
+      xKey="day"
+      gradient={false}
+      showYAxis
+      showLegend
+      yDomain={[10, 35]}
+      series={[
+        { dataKey: 'range', label: '最低到最高', unit: '°C', strokeWidth: 0 },
+        { dataKey: 'median', label: '平均', unit: '°C', fillOpacity: 0, hue: 'peach' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'positive-negative',
+        title: '正负分色',
+        description: 'negativeHue 设置零线以下的颜色。',
+        align: 'start',
+        render: () => (
+          <AreaChart
+            data={CASH_DATA}
+            xKey="month"
+            showYAxis
+            annotations={[{ y: 0 }]}
+            series={[{ dataKey: 'net', label: '净现金流', unit: '万', hue: 'mint', negativeHue: 'coral' }]}
+          />
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+
+export function Example() {
+  return (
+    <AreaChart
+      data={data}
+      xKey="month"
+      showYAxis
+      annotations={[{ y: 0 }]}
+      series={[{ dataKey: 'net', label: '净现金流', unit: '万', hue: 'mint', negativeHue: 'coral' }]}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -793,6 +1167,251 @@ export function Example() {
       yDomain={[0, 50]}
       yTickFormatter={(v) => \`\${v}ms\`}
       series={[{ dataKey: 'p95', label: '网关延迟' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'brush',
+        title: '范围滑块',
+        description: '拖动两端改变显示范围，拖动中间平移。',
+        align: 'start',
+        render: () => (
+          <LineChart
+            data={LOAD_DATA}
+            xKey="hour"
+            className="h-68"
+            showYAxis
+            brush={{ startIndex: 12, endIndex: 36 }}
+            series={[{ dataKey: 'requests', label: '请求数', unit: '次/秒' }]}
+          />
+        ),
+        code: `import { LineChart } from '@/components/ui/line-chart'
+
+export function Example() {
+  return (
+    <LineChart
+      data={data}
+      xKey="hour"
+      className="h-68"
+      showYAxis
+      brush={{ startIndex: 12, endIndex: 36 }}
+      series={[{ dataKey: 'requests', label: '请求数', unit: '次/秒' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'drag-zoom',
+        title: '框选缩放',
+        description: '在图上按住拖动选出一段，右上角的按钮恢复全部数据。',
+        align: 'start',
+        render: () => (
+          <LineChart
+            data={LOAD_DATA}
+            xKey="hour"
+            showYAxis
+            zoomable
+            series={[{ dataKey: 'latency', label: 'P95 延迟', unit: 'ms' }]}
+          />
+        ),
+        code: `import { LineChart } from '@/components/ui/line-chart'
+
+export function Example() {
+  return (
+    <LineChart
+      data={data}
+      xKey="hour"
+      showYAxis
+      zoomable
+      series={[{ dataKey: 'latency', label: 'P95 延迟', unit: 'ms' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'sync',
+        title: '多图联动',
+        description: 'syncId 相同的图表共用悬停位置和滑块范围。',
+        align: 'start',
+        render: () => (
+          <div className="flex w-full flex-col gap-3">
+            <LineChart
+              data={LOAD_DATA}
+              xKey="hour"
+              className="h-36"
+              syncId="gateway"
+              showXAxis={false}
+              series={[{ dataKey: 'requests', label: '请求数', unit: '次/秒' }]}
+            />
+            <LineChart
+              data={LOAD_DATA}
+              xKey="hour"
+              className="h-40"
+              syncId="gateway"
+              series={[{ dataKey: 'latency', label: 'P95 延迟', unit: 'ms', hue: 'aqua' }]}
+            />
+          </div>
+        ),
+        code: `import { LineChart } from '@/components/ui/line-chart'
+
+export function Example() {
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <LineChart
+        data={data}
+        xKey="hour"
+        className="h-36"
+        syncId="gateway"
+        showXAxis={false}
+        series={[{ dataKey: 'requests', label: '请求数', unit: '次/秒' }]}
+      />
+      <LineChart
+        data={data}
+        xKey="hour"
+        className="h-40"
+        syncId="gateway"
+        series={[{ dataKey: 'latency', label: 'P95 延迟', unit: 'ms', hue: 'aqua' }]}
+      />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'bands-and-markers',
+        title: '区间与标记点',
+        description: 'bands 画出目标区间或时间窗口，markers 标出单个点。',
+        align: 'start',
+        render: () => (
+          <LineChart
+            data={TRAFFIC_DATA}
+            xKey="month"
+            showYAxis
+            bands={[
+              { y1: 24, y2: 28, label: '目标区间', hue: 'mint' },
+              { x1: '3月', x2: '4月', label: '扩容', hue: 'peach' },
+            ]}
+            markers={[{ x: '6月', y: 21, label: '最低' }]}
+            yDomain={[10, 40]}
+            series={[{ dataKey: 'p95', label: 'P95 延迟', unit: 'ms' }]}
+          />
+        ),
+        code: `import { LineChart } from '@/components/ui/line-chart'
+
+export function Example() {
+  return (
+    <LineChart
+      data={data}
+      xKey="month"
+      showYAxis
+      bands={[
+        { y1: 24, y2: 28, label: '目标区间', hue: 'mint' },
+        { x1: '3月', x2: '4月', label: '扩容', hue: 'peach' },
+      ]}
+      markers={[{ x: '6月', y: 21, label: '最低' }]}
+      yDomain={[10, 40]}
+      series={[{ dataKey: 'p95', label: 'P95 延迟', unit: 'ms' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'labels',
+        title: '数值标签',
+        align: 'start',
+        render: () => (
+          <LineChart
+            data={TRAFFIC_DATA}
+            xKey="month"
+            showDots
+            margin={{ top: 28 }}
+            series={[{ dataKey: 'inbound', label: '入站流量', unit: 'MB/s', showLabels: true }]}
+          />
+        ),
+        code: `import { LineChart } from '@/components/ui/line-chart'
+
+export function Example() {
+  return (
+    <LineChart
+      data={data}
+      xKey="month"
+      showDots
+      margin={{ top: 28 }}
+      series={[{ dataKey: 'inbound', label: '入站流量', unit: 'MB/s', showLabels: true }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'error-bars',
+        title: '误差线',
+        description: 'errorKey 指向误差字段，值是距离或 [下, 上]。',
+        align: 'start',
+        render: () => (
+          <LineChart
+            data={TRIAL_DATA}
+            xKey="day"
+            showDots
+            showYAxis
+            yDomain={[20, 80]}
+            series={[{ dataKey: 'score', label: '记忆得分', errorKey: 'error' }]}
+          />
+        ),
+        code: `import { LineChart } from '@/components/ui/line-chart'
+
+export function Example() {
+  return (
+    <LineChart
+      data={data}
+      xKey="day"
+      showDots
+      showYAxis
+      yDomain={[20, 80]}
+      series={[{ dataKey: 'score', label: '记忆得分', errorKey: 'error' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'time-and-log-axis',
+        title: '时间轴、对数轴与轴标题',
+        description: 'xAxisProps 和 yAxisProps 原样传给 Recharts 的坐标轴。',
+        align: 'start',
+        render: () => (
+          <LineChart
+            data={GROWTH_DATA}
+            xKey="at"
+            className="h-68"
+            showDots
+            showYAxis
+            xTitle="注册时间"
+            yTitle="累计用户"
+            xAxisProps={{ type: 'number', scale: 'time', domain: ['dataMin', 'dataMax'] }}
+            yAxisProps={{ scale: 'log', domain: [100, 100000], ticks: [100, 1000, 10000, 100000] }}
+            xTickFormatter={(v) => `${new Date(Number(v)).getUTCMonth() + 1}月`}
+            yTickFormatter={(v) => Number(v).toLocaleString('en-US')}
+            labelFormatter={(v) => new Date(Number(v)).toISOString().slice(0, 10)}
+            series={[{ dataKey: 'users', label: '用户', unit: '人' }]}
+          />
+        ),
+        code: `import { LineChart } from '@/components/ui/line-chart'
+
+export function Example() {
+  return (
+    <LineChart
+      data={data}
+      xKey="at"
+      className="h-68"
+      showDots
+      showYAxis
+      xTitle="注册时间"
+      yTitle="累计用户"
+      xAxisProps={{ type: 'number', scale: 'time', domain: ['dataMin', 'dataMax'] }}
+      yAxisProps={{ scale: 'log', domain: [100, 100000], ticks: [100, 1000, 10000, 100000] }}
+      xTickFormatter={(v) => \`\${new Date(Number(v)).getUTCMonth() + 1}月\`}
+      yTickFormatter={(v) => Number(v).toLocaleString('en-US')}
+      labelFormatter={(v) => new Date(Number(v)).toISOString().slice(0, 10)}
+      series={[{ dataKey: 'users', label: '用户', unit: '人' }]}
     />
   )
 }`,
@@ -989,6 +1608,251 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'labels-and-track',
+        title: '数值标签与底轨',
+        description: 'minPointSize 让很小的值也看得见。',
+        align: 'start',
+        render: () => (
+          <BarChart
+            data={RANKING_DATA}
+            xKey="region"
+            orientation="horizontal"
+            showGrid={false}
+            showXAxis={false}
+            showYAxis
+            showTrack
+            barSize={18}
+            minPointSize={4}
+            series={[{ dataKey: 'qps', label: 'QPS', showLabels: true }]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={data}
+      xKey="region"
+      orientation="horizontal"
+      showGrid={false}
+      showXAxis={false}
+      showYAxis
+      showTrack
+      barSize={18}
+      minPointSize={4}
+      series={[{ dataKey: 'qps', label: 'QPS', showLabels: true }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'percent-stacked',
+        title: '百分比堆叠',
+        align: 'start',
+        render: () => (
+          <BarChart
+            data={REVENUE_DATA}
+            xKey="quarter"
+            stacked="percent"
+            showYAxis
+            showLegend
+            barSize={36}
+            series={[
+              { dataKey: 'enterprise', label: '企业订阅', unit: '万' },
+              { dataKey: 'selfServe', label: '自助专业版', unit: '万' },
+              { dataKey: 'addon', label: '增购', unit: '万' },
+            ]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={data}
+      xKey="quarter"
+      stacked="percent"
+      showYAxis
+      showLegend
+      barSize={36}
+      series={[
+        { dataKey: 'enterprise', label: '企业订阅', unit: '万' },
+        { dataKey: 'selfServe', label: '自助专业版', unit: '万' },
+        { dataKey: 'addon', label: '增购', unit: '万' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'grouped-stacks',
+        title: '分组堆叠',
+        description: 'stackId 相同的序列叠成一根柱子，不同的并排。',
+        align: 'start',
+        render: () => (
+          <BarChart
+            data={REVENUE_DATA}
+            xKey="quarter"
+            showYAxis
+            showLegend
+            series={[
+              { dataKey: 'enterprise', label: '企业订阅', unit: '万', stackId: 'actual' },
+              { dataKey: 'selfServe', label: '自助专业版', unit: '万', stackId: 'actual', hue: 'aqua' },
+              { dataKey: 'forecast', label: '目标', unit: '万', stackId: 'target', pattern: 'diagonal', color: 'var(--glaze-n400)' },
+            ]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={data}
+      xKey="quarter"
+      showYAxis
+      showLegend
+      series={[
+        { dataKey: 'enterprise', label: '企业订阅', unit: '万', stackId: 'actual' },
+        { dataKey: 'selfServe', label: '自助专业版', unit: '万', stackId: 'actual', hue: 'aqua' },
+        { dataKey: 'forecast', label: '目标', unit: '万', stackId: 'target', pattern: 'diagonal', color: 'var(--glaze-n400)' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'positive-negative',
+        title: '正负值',
+        align: 'start',
+        render: () => (
+          <BarChart
+            data={CASH_DATA}
+            xKey="month"
+            showYAxis
+            annotations={[{ y: 0 }]}
+            series={[{ dataKey: 'net', label: '净现金流', unit: '万', hue: 'mint', negativeHue: 'coral' }]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={data}
+      xKey="month"
+      showYAxis
+      annotations={[{ y: 0 }]}
+      series={[{ dataKey: 'net', label: '净现金流', unit: '万', hue: 'mint', negativeHue: 'coral' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'pyramid',
+        title: '人口金字塔',
+        description: 'stacked="sign" 把负值堆到零线另一侧。',
+        align: 'start',
+        render: () => (
+          <BarChart
+            data={POPULATION_DATA}
+            xKey="age"
+            orientation="horizontal"
+            stacked="sign"
+            showYAxis
+            showLegend
+            barCategoryGap="12%"
+            xTickFormatter={(v) => `${Math.abs(Number(v))}%`}
+            valueFormatter={(v) => `${Math.abs(Number(v))}%`}
+            series={[
+              { dataKey: 'male', label: '男' },
+              { dataKey: 'female', label: '女', hue: 'peach' },
+            ]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={data}
+      xKey="age"
+      orientation="horizontal"
+      stacked="sign"
+      showYAxis
+      showLegend
+      barCategoryGap="12%"
+      xTickFormatter={(v) => \`\${Math.abs(Number(v))}%\`}
+      valueFormatter={(v) => \`\${Math.abs(Number(v))}%\`}
+      series={[
+        { dataKey: 'male', label: '男' },
+        { dataKey: 'female', label: '女', hue: 'peach' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'floating',
+        title: '浮动条形',
+        description: '字段值写成 [起, 止]，适合排期和区间。',
+        align: 'start',
+        render: () => (
+          <BarChart
+            data={SCHEDULE_DATA}
+            xKey="task"
+            orientation="horizontal"
+            showYAxis
+            barSize={20}
+            xTickFormatter={(v) => `第 ${v} 天`}
+            annotations={[{ x: 8, label: '今天', hue: 'coral' }]}
+            series={[{ dataKey: 'span', label: '排期', unit: '天' }]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={data}
+      xKey="task"
+      orientation="horizontal"
+      showYAxis
+      barSize={20}
+      xTickFormatter={(v) => \`第 \${v} 天\`}
+      annotations={[{ x: 8, label: '今天', hue: 'coral' }]}
+      series={[{ dataKey: 'span', label: '排期', unit: '天' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'error-bars',
+        title: '误差线',
+        align: 'start',
+        render: () => (
+          <BarChart
+            data={TRIAL_DATA}
+            xKey="day"
+            showYAxis
+            barSize={28}
+            series={[{ dataKey: 'score', label: '记忆得分', errorKey: 'error' }]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={data}
+      xKey="day"
+      showYAxis
+      barSize={28}
+      series={[{ dataKey: 'score', label: '记忆得分', errorKey: 'error' }]}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -1109,6 +1973,150 @@ export function Example() {
         { name: '数据库快照', value: 185 },
         { name: '日志索引', value: 95 },
       ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'outside-labels',
+        title: '外侧标签',
+        align: 'start',
+        render: () => (
+          <PieChart className="h-64" data={PIE_DATA} variant="pie" labels="outside" />
+        ),
+        code: `import { PieChart } from '@/components/ui/pie-chart'
+
+export function Example() {
+  return (
+    <PieChart className="h-64" data={data} variant="pie" labels="outside" />
+  )
+}`,
+      },
+      {
+        id: 'inside-labels',
+        title: '内侧占比',
+        description: '小于 6% 的扇区不显示文字。',
+        align: 'start',
+        render: () => (
+          <PieChart
+            data={[
+              { name: '微信', value: 46, hue: 'mint' },
+              { name: '支付宝', value: 34, hue: 'sky' },
+              { name: '银行卡', value: 15, hue: 'accent' },
+              { name: '其他', value: 5, hue: 'rose' },
+            ]}
+            labels="inside"
+            showLegend
+          />
+        ),
+        code: `import { PieChart } from '@/components/ui/pie-chart'
+
+export function Example() {
+  return (
+    <PieChart
+      data={[
+        { name: '微信', value: 46, hue: 'mint' },
+        { name: '支付宝', value: 34, hue: 'sky' },
+        { name: '银行卡', value: 15, hue: 'accent' },
+        { name: '其他', value: 5, hue: 'rose' },
+      ]}
+      labels="inside"
+      showLegend
+    />
+  )
+}`,
+      },
+      {
+        id: 'two-rings',
+        title: '双层环形',
+        description: 'outerData 画第二圈，常用来拆分内圈的每一项。',
+        align: 'start',
+        render: () => (
+          <PieChart
+            className="h-64"
+            data={[
+              { name: '国内', value: 640, hue: 'accent' },
+              { name: '海外', value: 360, hue: 'aqua' },
+            ]}
+            outerData={[
+              { name: '华东', value: 310, hue: 'accent' },
+              { name: '华南', value: 200, hue: 'accent' },
+              { name: '其他地区', value: 130, hue: 'accent' },
+              { name: '东南亚', value: 220, hue: 'aqua' },
+              { name: '欧美', value: 140, hue: 'aqua' },
+            ]}
+          />
+        ),
+        code: `import { PieChart } from '@/components/ui/pie-chart'
+
+export function Example() {
+  return (
+    <PieChart
+      className="h-64"
+      data={[
+        { name: '国内', value: 640, hue: 'accent' },
+        { name: '海外', value: 360, hue: 'aqua' },
+      ]}
+      outerData={[
+        { name: '华东', value: 310, hue: 'accent' },
+        { name: '华南', value: 200, hue: 'accent' },
+        { name: '其他地区', value: 130, hue: 'accent' },
+        { name: '东南亚', value: 220, hue: 'aqua' },
+        { name: '欧美', value: 140, hue: 'aqua' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'half-circle',
+        title: '半圆',
+        align: 'start',
+        render: () => (
+          <PieChart
+            className="h-44"
+            data={PIE_DATA}
+            startAngle={180}
+            endAngle={0}
+            centerValue="1,120"
+            centerLabel="总营收（万）"
+          />
+        ),
+        code: `import { PieChart } from '@/components/ui/pie-chart'
+
+export function Example() {
+  return (
+    <PieChart
+      className="h-44"
+      data={data}
+      startAngle={180}
+      endAngle={0}
+      centerValue="1,120"
+      centerLabel="总营收（万）"
+    />
+  )
+}`,
+      },
+      {
+        id: 'selectable',
+        title: '点击选中',
+        description: 'activeIndex 放大选中的扇区。',
+        align: 'start',
+        render: () => (
+          <SelectableDonut />
+        ),
+        code: `import * as React from 'react'
+import { PieChart } from '@/components/ui/pie-chart'
+
+export function Example() {
+  const [active, setActive] = React.useState(1)
+  return (
+    <PieChart
+      data={data}
+      activeIndex={active}
+      onSliceClick={(_, index) => setActive(index)}
+      centerValue={data[active].value}
+      centerLabel={data[active].name}
     />
   )
 }`,
@@ -1244,6 +2252,37 @@ export function Example() {
         { metric: '扩展性', score: 4.3 },
       ]}
       series={[{ dataKey: 'score', label: '产品评分', strokeWidth: 2.5 }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'outline',
+        title: '只画轮廓',
+        align: 'start',
+        render: () => (
+          <RadarChart
+            data={RADAR_DATA}
+            angleKey="skill"
+            showLegend
+            series={[
+              { dataKey: 'current', label: '本月' },
+              { dataKey: 'benchmark', label: '行业基准', fillOpacity: 0, dashed: true, color: 'var(--glaze-n500)' },
+            ]}
+          />
+        ),
+        code: `import { RadarChart } from '@/components/ui/radar-chart'
+
+export function Example() {
+  return (
+    <RadarChart
+      data={data}
+      angleKey="skill"
+      showLegend
+      series={[
+        { dataKey: 'current', label: '本月' },
+        { dataKey: 'benchmark', label: '行业基准', fillOpacity: 0, dashed: true, color: 'var(--glaze-n500)' },
+      ]}
     />
   )
 }`,
@@ -1397,6 +2436,82 @@ export function Example() {
         showTooltip
       />
     </div>
+  )
+}`,
+      },
+      {
+        id: 'stacked',
+        title: '单环堆叠',
+        align: 'start',
+        render: () => (
+          <RadialChart
+            stacked
+            showLegend
+            innerRadius="70%"
+            barSize={18}
+            centerValue="68%"
+            centerLabel="已用"
+            data={[
+              { name: '照片', value: 34 },
+              { name: '应用', value: 22, hue: 'aqua' },
+              { name: '系统', value: 12, hue: 'peach' },
+            ]}
+          />
+        ),
+        code: `import { RadialChart } from '@/components/ui/radial-chart'
+
+export function Example() {
+  return (
+    <RadialChart
+      stacked
+      showLegend
+      innerRadius="70%"
+      barSize={18}
+      centerValue="68%"
+      centerLabel="已用"
+      data={[
+        { name: '照片', value: 34 },
+        { name: '应用', value: 22, hue: 'aqua' },
+        { name: '系统', value: 12, hue: 'peach' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'labels',
+        title: '环上名称',
+        align: 'start',
+        render: () => (
+          <RadialChart
+            className="h-64"
+            showLabels
+            barSize={20}
+            startAngle={90}
+            endAngle={-180}
+            data={[
+              { name: '站立', value: 62, hue: 'aqua' },
+              { name: '锻炼', value: 78, hue: 'mint' },
+              { name: '活动', value: 91, hue: 'coral' },
+            ]}
+          />
+        ),
+        code: `import { RadialChart } from '@/components/ui/radial-chart'
+
+export function Example() {
+  return (
+    <RadialChart
+      className="h-64"
+      showLabels
+      barSize={20}
+      startAngle={90}
+      endAngle={-180}
+      data={[
+        { name: '站立', value: 62, hue: 'aqua' },
+        { name: '锻炼', value: 78, hue: 'mint' },
+        { name: '活动', value: 91, hue: 'coral' },
+      ]}
+    />
   )
 }`,
       },
@@ -1610,6 +2725,96 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'shapes-and-fit',
+        title: '形状与拟合线',
+        align: 'start',
+        render: () => (
+          <ScatterChart
+            xKey="height"
+            yKey="weight"
+            xLabel="身高"
+            yLabel="体重"
+            xUnit="cm"
+            yUnit="kg"
+            xDomain={[150, 190]}
+            yDomain={[40, 90]}
+            series={[
+              { name: '男', data: RISE_DATA, shape: 'triangle', line: 'fit' },
+              { name: '女', data: FALL_DATA, shape: 'diamond', line: 'fit', hue: 'peach' },
+            ]}
+          />
+        ),
+        code: `import { ScatterChart } from '@/components/ui/scatter-chart'
+
+export function Example() {
+  return (
+    <ScatterChart
+      xKey="height"
+      yKey="weight"
+      xLabel="身高"
+      yLabel="体重"
+      xUnit="cm"
+      yUnit="kg"
+      xDomain={[150, 190]}
+      yDomain={[40, 90]}
+      series={[
+        { name: '男', data: men, shape: 'triangle', line: 'fit' },
+        { name: '女', data: women, shape: 'diamond', line: 'fit', hue: 'peach' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'labels-and-errors',
+        title: '点名称与误差线',
+        align: 'start',
+        render: () => (
+          <ScatterChart
+            className="h-68"
+            xKey="price"
+            yKey="sales"
+            xLabel="单价"
+            yLabel="月销量"
+            labelKey="name"
+            errorXKey="pe"
+            errorYKey="se"
+            showLegend={false}
+            xDomain={[0, 480]}
+            yDomain={[0, 1000]}
+            annotations={[{ x: 240 }, { y: 500 }]}
+            bands={[{ x1: 0, x2: 240, y1: 500, y2: 1000, label: '主推', hue: 'mint' }]}
+            xTitle="单价（元）"
+            yTitle="月销量（件）"
+            series={[{ name: '商品', data: SKU_DATA }]}
+          />
+        ),
+        code: `import { ScatterChart } from '@/components/ui/scatter-chart'
+
+export function Example() {
+  return (
+    <ScatterChart
+      className="h-68"
+      xKey="price"
+      yKey="sales"
+      xLabel="单价"
+      yLabel="月销量"
+      labelKey="name"
+      errorXKey="pe"
+      errorYKey="se"
+      showLegend={false}
+      xDomain={[0, 480]}
+      yDomain={[0, 1000]}
+      annotations={[{ x: 240 }, { y: 500 }]}
+      bands={[{ x1: 0, x2: 240, y1: 500, y2: 1000, label: '主推', hue: 'mint' }]}
+      xTitle="单价（元）"
+      yTitle="月销量（件）"
+      series={[{ name: '商品', data: products }]}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -1757,6 +2962,106 @@ export function Example() {
     >
       <ReferenceLine yAxisId="right" y={70} stroke="var(--glaze-mint-500)" strokeDasharray="4 4" />
     </ComposedChart>
+  )
+}`,
+      },
+      {
+        id: 'forecast-band',
+        title: '预测区间',
+        description: '面积画区间，折线画走势，散点画实测值。',
+        align: 'start',
+        render: () => (
+          <ComposedChart
+            data={FORECAST_DATA}
+            xKey="month"
+            annotations={[{ x: '4月', label: '预测起点' }]}
+            series={[
+              { type: 'area', dataKey: 'range', label: '预测区间', unit: '万', strokeWidth: 0, pattern: 'diagonal', fillOpacity: 0.35 },
+              { type: 'line', dataKey: 'actual', label: '实际', unit: '万', hue: 'accent' },
+              { type: 'line', dataKey: 'forecast', label: '预测', unit: '万', hue: 'accent', dashed: true, showDots: false },
+              { type: 'scatter', dataKey: 'sample', label: '抽样', unit: '万', hue: 'peach' },
+            ]}
+          />
+        ),
+        code: `import { ComposedChart } from '@/components/ui/composed-chart'
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="month"
+      annotations={[{ x: '4月', label: '预测起点' }]}
+      series={[
+        { type: 'area', dataKey: 'range', label: '预测区间', unit: '万', strokeWidth: 0, pattern: 'diagonal', fillOpacity: 0.35 },
+        { type: 'line', dataKey: 'actual', label: '实际', unit: '万', hue: 'accent' },
+        { type: 'line', dataKey: 'forecast', label: '预测', unit: '万', hue: 'accent', dashed: true, showDots: false },
+        { type: 'scatter', dataKey: 'sample', label: '抽样', unit: '万', hue: 'peach' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'pareto',
+        title: '帕累托图',
+        align: 'start',
+        render: () => (
+          <ComposedChart
+            data={PARETO_DATA}
+            xKey="reason"
+            rightYTickFormatter={(v) => `${v}%`}
+            rightYAxisProps={{ domain: [0, 100] }}
+            series={[
+              { type: 'bar', dataKey: 'count', label: '退货单', unit: '单', barSize: 32, showLabels: true },
+              { type: 'line', dataKey: 'share', label: '累计占比', unit: '%', yAxisId: 'right', hue: 'peach' },
+            ]}
+          />
+        ),
+        code: `import { ComposedChart } from '@/components/ui/composed-chart'
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="reason"
+      rightYTickFormatter={(v) => \`\${v}%\`}
+      rightYAxisProps={{ domain: [0, 100] }}
+      series={[
+        { type: 'bar', dataKey: 'count', label: '退货单', unit: '单', barSize: 32, showLabels: true },
+        { type: 'line', dataKey: 'share', label: '累计占比', unit: '%', yAxisId: 'right', hue: 'peach' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'horizontal',
+        title: '横向',
+        align: 'start',
+        render: () => (
+          <ComposedChart
+            data={PARETO_DATA}
+            xKey="reason"
+            orientation="horizontal"
+            series={[
+              { type: 'bar', dataKey: 'count', label: '本月', unit: '单', barSize: 14 },
+              { type: 'line', dataKey: 'prev', label: '上月', unit: '单', hue: 'peach' },
+            ]}
+          />
+        ),
+        code: `import { ComposedChart } from '@/components/ui/composed-chart'
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="reason"
+      orientation="horizontal"
+      series={[
+        { type: 'bar', dataKey: 'count', label: '本月', unit: '单', barSize: 14 },
+        { type: 'line', dataKey: 'prev', label: '上月', unit: '单', hue: 'peach' },
+      ]}
+    />
   )
 }`,
       },
@@ -2137,6 +3442,37 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'trapezoid',
+        title: '梯形漏斗',
+        align: 'start',
+        render: () => (
+          <FunnelChart
+            variant="trapezoid"
+            steps={[
+              { label: '浏览商品', value: 12480, displayValue: '12,480' },
+              { label: '加入购物车', value: 5210, displayValue: '5,210' },
+              { label: '提交订单', value: 2860, displayValue: '2,860' },
+              { label: '完成支付', value: 2390, displayValue: '2,390' },
+            ]}
+          />
+        ),
+        code: `import { FunnelChart } from '@/components/ui/funnel-chart'
+
+export function Example() {
+  return (
+    <FunnelChart
+      variant="trapezoid"
+      steps={[
+        { label: '浏览商品', value: 12480, displayValue: '12,480' },
+        { label: '加入购物车', value: 5210, displayValue: '5,210' },
+        { label: '提交订单', value: 2860, displayValue: '2,860' },
+        { label: '完成支付', value: 2390, displayValue: '2,390' },
+      ]}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -2258,6 +3594,226 @@ export function Example() {
       ]}
       valueFormatter={(v) => \`¥\${v} 万\`}
     />
+  )
+}`,
+      },
+      {
+        id: 'drilldown',
+        title: '逐级下钻',
+        description: '点击分组进入下一级，面包屑返回。',
+        align: 'start',
+        render: () => (
+          <TreemapChart drilldown data={BUDGET_TREE} valueFormatter={(v) => `¥${v} 万`} />
+        ),
+        code: `import { TreemapChart } from '@/components/ui/treemap-chart'
+
+export function Example() {
+  return (
+    <TreemapChart drilldown data={data} valueFormatter={(v) => \`¥\${v} 万\`} />
+  )
+}`,
+      },
+    ],
+  },
+
+  'sunburst-chart': {
+    hero: {
+      align: 'start',
+      render: () => (
+        <SunburstChart
+          data={EXPENSE_RINGS}
+          centerValue="¥9,180"
+          centerLabel="本月支出"
+          valueFormatter={(v) => `¥${Number(v).toLocaleString('en-US')}`}
+        />
+      ),
+      code: `import { SunburstChart } from '@/components/ui/sunburst-chart'
+
+export function Example() {
+  return (
+    <SunburstChart
+      data={data}
+      centerValue="¥9,180"
+      centerLabel="本月支出"
+      valueFormatter={(v) => \`¥\${Number(v).toLocaleString('en-US')}\`}
+    />
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'three-levels',
+        title: '三层结构',
+        description: 'hue 设在哪一层，下面几层就沿用它的色系。',
+        align: 'start',
+        render: () => (
+          <SunburstChart
+            className="h-88"
+            innerRadius={34}
+            data={[
+              {
+                name: '东区',
+                hue: 'accent',
+                children: [
+                  { name: '上海', children: [{ name: '徐汇', value: 42 }, { name: '浦东', value: 58 }] },
+                  { name: '杭州', children: [{ name: '西湖', value: 36 }, { name: '滨江', value: 28 }] },
+                ],
+              },
+              {
+                name: '南区',
+                hue: 'aqua',
+                children: [
+                  { name: '深圳', children: [{ name: '南山', value: 46 }, { name: '福田', value: 30 }] },
+                  { name: '广州', value: 40 },
+                ],
+              },
+              { name: '北区', hue: 'peach', children: [{ name: '北京', value: 62 }, { name: '天津', value: 24 }] },
+            ]}
+          />
+        ),
+        code: `import { SunburstChart } from '@/components/ui/sunburst-chart'
+
+export function Example() {
+  return (
+    <SunburstChart
+      className="h-88"
+      innerRadius={34}
+      data={[
+        {
+          name: '东区',
+          hue: 'accent',
+          children: [
+            { name: '上海', children: [{ name: '徐汇', value: 42 }, { name: '浦东', value: 58 }] },
+            { name: '杭州', children: [{ name: '西湖', value: 36 }, { name: '滨江', value: 28 }] },
+          ],
+        },
+        {
+          name: '南区',
+          hue: 'aqua',
+          children: [
+            { name: '深圳', children: [{ name: '南山', value: 46 }, { name: '福田', value: 30 }] },
+            { name: '广州', value: 40 },
+          ],
+        },
+        { name: '北区', hue: 'peach', children: [{ name: '北京', value: 62 }, { name: '天津', value: 24 }] },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'half-circle',
+        title: '半圆',
+        align: 'start',
+        render: () => (
+          <SunburstChart
+            className="aspect-auto h-64 w-full"
+            data={EXPENSE_RINGS}
+            startAngle={0}
+            endAngle={180}
+          />
+        ),
+        code: `import { SunburstChart } from '@/components/ui/sunburst-chart'
+
+export function Example() {
+  return (
+    <SunburstChart
+      className="aspect-auto h-64 w-full"
+      data={data}
+      startAngle={0}
+      endAngle={180}
+    />
+  )
+}`,
+      },
+      {
+        id: 'dark-sunburst',
+        title: '深色背景',
+        align: 'start',
+        surface: 'dark',
+        render: () => (
+          <SunburstChart tone="ink" data={EXPENSE_RINGS} centerLabel="支出" />
+        ),
+        code: `import { SunburstChart } from '@/components/ui/sunburst-chart'
+
+export function Example() {
+  return (
+    <SunburstChart tone="ink" data={data} centerLabel="支出" />
+  )
+}`,
+      },
+    ],
+  },
+
+  'candlestick-chart': {
+    hero: {
+      align: 'start',
+      render: () => (
+        <CandlestickChart data={CANDLES} averages={[{ period: 5 }, { period: 10 }]} />
+      ),
+      code: `import { CandlestickChart } from '@/components/ui/candlestick-chart'
+
+export function Example() {
+  return (
+    <CandlestickChart data={data} averages={[{ period: 5 }, { period: 10 }]} />
+  )
+}`,
+    },
+    examples: [
+      {
+        id: 'brush-and-lines',
+        title: '范围滑块与价格线',
+        align: 'start',
+        render: () => (
+          <CandlestickChart
+            className="h-80"
+            data={CANDLES}
+            brush={{ startIndex: 14 }}
+            annotations={[{ y: 196, label: '成本价', hue: 'accent' }]}
+          />
+        ),
+        code: `import { CandlestickChart } from '@/components/ui/candlestick-chart'
+
+export function Example() {
+  return (
+    <CandlestickChart
+      className="h-80"
+      data={data}
+      brush={{ startIndex: 14 }}
+      annotations={[{ y: 196, label: '成本价', hue: 'accent' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'colors-and-zoom',
+        title: '涨跌颜色与框选缩放',
+        description: '默认红涨绿跌，用 upHue 和 downHue 改成绿涨红跌。',
+        align: 'start',
+        render: () => (
+          <CandlestickChart data={CANDLES} upHue="mint" downHue="coral" showVolume={false} zoomable />
+        ),
+        code: `import { CandlestickChart } from '@/components/ui/candlestick-chart'
+
+export function Example() {
+  return (
+    <CandlestickChart data={data} upHue="mint" downHue="coral" showVolume={false} zoomable />
+  )
+}`,
+      },
+      {
+        id: 'dark-candles',
+        title: '深色背景',
+        align: 'start',
+        surface: 'dark',
+        render: () => (
+          <CandlestickChart tone="ink" data={CANDLES} averages={[{ period: 10, hue: 'lemon' }]} />
+        ),
+        code: `import { CandlestickChart } from '@/components/ui/candlestick-chart'
+
+export function Example() {
+  return (
+    <CandlestickChart tone="ink" data={data} averages={[{ period: 10, hue: 'lemon' }]} />
   )
 }`,
       },
@@ -2425,6 +3981,56 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'align-left',
+        title: '按层级对齐',
+        description: 'align="left" 让每个节点停在自己的层级，不推到最右。',
+        align: 'start',
+        render: () => (
+          <SankeyChart
+            align="left"
+            linkCurvature={0.62}
+            nodes={[
+              { name: '首页' },
+              { name: '搜索' },
+              { name: '商品页' },
+              { name: '离开', color: 'var(--glaze-n400)' },
+              { name: '下单', hue: 'mint' },
+            ]}
+            links={[
+              { source: 0, target: 1, value: 420 },
+              { source: 0, target: 3, value: 180 },
+              { source: 1, target: 2, value: 320 },
+              { source: 1, target: 3, value: 100 },
+              { source: 2, target: 4, value: 210 },
+            ]}
+          />
+        ),
+        code: `import { SankeyChart } from '@/components/ui/sankey-chart'
+
+export function Example() {
+  return (
+    <SankeyChart
+      align="left"
+      linkCurvature={0.62}
+      nodes={[
+        { name: '首页' },
+        { name: '搜索' },
+        { name: '商品页' },
+        { name: '离开', color: 'var(--glaze-n400)' },
+        { name: '下单', hue: 'mint' },
+      ]}
+      links={[
+        { source: 0, target: 1, value: 420 },
+        { source: 0, target: 3, value: 180 },
+        { source: 1, target: 2, value: 320 },
+        { source: 1, target: 3, value: 100 },
+        { source: 2, target: 4, value: 210 },
+      ]}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -2571,6 +4177,7 @@ export function Example() {
         </div>
       ),
       code: `import { BulletChart } from '@/components/ui/bullet-chart'
+import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
 
 export function Example() {
   return (
@@ -2601,6 +4208,7 @@ export function Example() {
           </div>
         ),
         code: `import { BulletChart } from '@/components/ui/bullet-chart'
+import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
 
 export function Example() {
   return (
@@ -2631,6 +4239,7 @@ export function Example() {
           </div>
         ),
         code: `import { BulletChart } from '@/components/ui/bullet-chart'
+import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
 
 export function Example() {
   return (

@@ -15,6 +15,7 @@ import {
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
+  ChartValueLabels,
   chartLegendOrder,
   useChartAnimate,
   useChartTheme,
@@ -31,6 +32,10 @@ export interface RadialChartProps extends Omit<React.ComponentProps<'div'>, 'chi
   innerRadius?: number | string
   outerRadius?: number | string
   barSize?: number
+  /** Joins all items into one ring instead of one ring per item */
+  stacked?: boolean
+  /** Shows the name at the start of each ring */
+  showLabels?: boolean
   /** Main value in the center */
   centerValue?: React.ReactNode
   /** Caption below the center value */
@@ -59,6 +64,8 @@ export function RadialChart({
   innerRadius = '36%',
   outerRadius = '92%',
   barSize = 12,
+  stacked = false,
+  showLabels = false,
   centerValue,
   centerLabel,
   showTooltip = true,
@@ -84,6 +91,11 @@ export function RadialChart({
     [data],
   )
 
+  // Stacked: one row with a field per item, so all of them share a ring
+  const rings: object[] = stacked
+    ? [Object.fromEntries(resolvedData.map((d, idx) => [`v${idx}`, d.value]))]
+    : resolvedData
+
   const config = React.useMemo<ChartConfig>(() => {
     const out: ChartConfig = {}
     resolvedData.forEach((d) => {
@@ -100,7 +112,7 @@ export function RadialChart({
       {...props}
     >
       <RechartsRadialBarChart
-        data={resolvedData}
+        data={rings}
         cx="50%"
         cy="50%"
         innerRadius={innerRadius}
@@ -119,17 +131,48 @@ export function RadialChart({
             align="center"
             wrapperStyle={{ left: 0, width: '100%' }}
             itemSorter={chartLegendOrder(data.map((d) => d.name))}
-            content={<ChartLegendContent />}
+            content={
+              stacked
+                ? // Recharts lists rows, and a stacked ring is a single row
+                  () => (
+                    <ChartLegendContent
+                      align="center"
+                      verticalAlign="bottom"
+                      payload={resolvedData.map((d) => ({ value: d.name, color: d.fill, type: 'circle' }))}
+                    />
+                  )
+                : <ChartLegendContent />
+            }
           />
         )}
-        <RadialBar
-          dataKey="value"
-          cornerRadius={999}
-          background={{ fill: theme.tile.track }}
-          isAnimationActive={shouldAnimate}
-          animationDuration={CHART_ANIMATION_DURATION}
-          animationEasing={CHART_ANIMATION_EASING}
-        />
+        {stacked ? (
+          resolvedData.map((d, idx) => (
+            <RadialBar
+              key={d.name}
+              dataKey={`v${idx}`}
+              name={d.name}
+              stackId="glaze-radial"
+              fill={d.fill}
+              cornerRadius={4}
+              // One track behind the whole ring
+              background={idx === 0 ? { fill: theme.tile.track } : undefined}
+              isAnimationActive={shouldAnimate}
+              animationDuration={CHART_ANIMATION_DURATION}
+              animationEasing={CHART_ANIMATION_EASING}
+            />
+          ))
+        ) : (
+          <RadialBar
+            dataKey="value"
+            cornerRadius={999}
+            background={{ fill: theme.tile.track }}
+            isAnimationActive={shouldAnimate}
+            animationDuration={CHART_ANIMATION_DURATION}
+            animationEasing={CHART_ANIMATION_EASING}
+          >
+            {showLabels && <ChartValueLabels dataKey="name" position="insideStart" color="var(--glaze-on-accent)" />}
+          </RadialBar>
+        )}
         {(centerValue !== undefined || centerLabel !== undefined) && (
           <ChartCenter>
             {centerValue !== undefined && (

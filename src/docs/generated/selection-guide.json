@@ -786,6 +786,24 @@
           "avoidWhenEn": "Very few categories (use PieChart) or exact rankings (use BarChart)"
         },
         {
+          "slug": "sunburst-chart",
+          "title": "SunburstChart",
+          "cnTitle": "旭日图",
+          "bestFor": "两到三层分类占比，同时看整体和每层拆分",
+          "bestForEn": "Two or three levels of categories, showing the whole and each breakdown",
+          "avoidWhen": "只有一层（用 PieChart）或分类很多（用 TreemapChart）",
+          "avoidWhenEn": "A single level (use PieChart) or many categories (use TreemapChart)"
+        },
+        {
+          "slug": "candlestick-chart",
+          "title": "CandlestickChart",
+          "cnTitle": "K 线图",
+          "bestFor": "带开高低收的行情，配成交量和均线",
+          "bestForEn": "Open-high-low-close market data with volume and moving averages",
+          "avoidWhen": "只有收盘价（用 LineChart）",
+          "avoidWhenEn": "Closing prices only (use LineChart)"
+        },
+        {
           "slug": "heatmap-chart",
           "title": "HeatmapChart",
           "cnTitle": "热力图",

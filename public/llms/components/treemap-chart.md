@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/treemap-chart
 - **Import Path**: `@/components/ui/treemap-chart`
 - **Exports**: `TreemapChart`
 - **NPM Dependencies**: `cn`, `recharts`
-- **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
+- **Registry Dependencies**: `@glaze/breadcrumb`, `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
 
 ## When to Use & Alternatives
 
@@ -38,8 +38,11 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `data` | `readonly TreemapNode[]` | — | — |
 | `dataKey?` | `string` | `'size'` | Value key, defaults to size |
 | `tone?` | `TileTone` | — | — |
+| `drilldown?` | `boolean` | `false` | Shows one level at a time; clicking a group opens it, the breadcrumb leads back |
+| `rootLabel?` | `string` | `'全部'` | First breadcrumb, for the top level |
 | `showTooltip?` | `boolean` | `true` | — |
 | `valueFormatter?` | `(value: number \| string, name?: string) => React.ReactNode` | — | — |
+| `onNodeClick?` | `(node: TreemapNode) => void` | — | Called with the item when a cell is clicked |
 | `animate?` | `boolean` | `true` | — |
 
 ### Supporting Types
@@ -70,6 +73,14 @@ import * as React from 'react'
 import { Treemap as RechartsTreemap } from 'recharts'
 import { cn } from 'cn'
 import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
+import {
   CHART_ANIMATION_DURATION,
   CHART_ANIMATION_EASING,
   ChartContainer,
@@ -94,8 +105,14 @@ export interface TreemapChartProps extends Omit<React.ComponentProps<'div'>, 'ch
   /** Value key, defaults to size */
   dataKey?: string
   tone?: TileTone
+  /** Shows one level at a time; clicking a group opens it, the breadcrumb leads back */
+  drilldown?: boolean
+  /** First breadcrumb, for the top level */
+  rootLabel?: string
   showTooltip?: boolean
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+  /** Called with the item when a cell is clicked */
+  onNodeClick?: (node: TreemapNode) => void
   animate?: boolean
 }
 
@@ -175,6 +192,8 @@ interface CustomCellProps {
   nodeMap: Map<string, { node: TreemapNode; index: number }>
   gapColor: string
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+  /** Click handler of a cell; undefined when the cell does nothing */
+  actionOf?: (node: TreemapNode) => (() => void) | undefined
 }
 
 function GlazeTreemapCell({
@@ -189,10 +208,13 @@ function GlazeTreemapCell({
   nodeMap,
   gapColor,
   valueFormatter,
+  actionOf,
 }: CustomCellProps) {
   if (depth === 0 || width <= 4 || height <= 4) return null
 
   const entry = name ? nodeMap.get(name) : undefined
+  // A group is the area of its children; its own fill would show in the gaps
+  if (entry?.node.children?.length) return null
   const style = resolveNodeStyle(entry?.node, entry?.index ?? index)
   const pad = 2.5
   const rectW = Math.max(0, width - pad * 2)
@@ -203,8 +225,10 @@ function GlazeTreemapCell({
   const labelText = String(name ?? '')
   const clippedLabel = labelText.length > maxChars ? `${labelText.slice(0, maxChars - 1)}…` : labelText
 
+  const action = entry && actionOf?.(entry.node)
+
   return (
-    <g>
+    <g onClick={action} className={action && 'cursor-pointer transition-opacity hover:opacity-85'}>
       <rect
         x={x + pad}
         y={y + pad}
@@ -283,10 +307,19 @@ function TreemapTooltipBox({
   )
 }
 
+/** Value of a node: its own, or the sum of its children */
+function nodeSize(node: TreemapNode, dataKey: string): number {
+  if (node.children?.length) return node.children.reduce((sum, child) => sum + nodeSize(child, dataKey), 0)
+  return Number(node[dataKey] ?? node.size ?? 0)
+}
+
 export function TreemapChart({
-  data,
+  data: rootData,
   dataKey = 'size',
   tone,
+  drilldown = false,
+  rootLabel = '全部',
+  onNodeClick,
   showTooltip = true,
   valueFormatter,
   animate = true,
@@ -295,6 +328,38 @@ export function TreemapChart({
 }: TreemapChartProps) {
   const theme = useChartTheme(tone)
   const shouldAnimate = useChartAnimate(animate)
+  const [path, setPath] = React.useState<string[]>([])
+
+  // Names instead of nodes, so the open level survives a data refresh
+  const trail: TreemapNode[] = []
+  for (const name of path) {
+    const next = (trail.length ? trail[trail.length - 1]!.children : rootData)?.find((n) => n.name === name)
+    if (!next?.children?.length) break
+    trail.push(next)
+  }
+  const level = trail.length ? trail[trail.length - 1]!.children! : rootData
+  const parentHue = trail.length ? trail[trail.length - 1]!.hue : undefined
+  const groups = new Set(level.filter((n) => n.children?.length).map((n) => n.name))
+  const data = React.useMemo(
+    () =>
+      drilldown
+        ? level.map(({ children: _children, ...node }) => ({
+            hue: parentHue,
+            ...node,
+            [dataKey]: nodeSize({ ...node, children: _children } as TreemapNode, dataKey),
+          }))
+        : rootData,
+    [drilldown, level, parentHue, dataKey, rootData],
+  ) as readonly TreemapNode[]
+
+  const actionOf = (node: TreemapNode) => {
+    const opens = drilldown && groups.has(node.name)
+    if (!opens && !onNodeClick) return undefined
+    return () => {
+      onNodeClick?.(node)
+      if (opens) setPath([...trail.map((n) => n.name), node.name])
+    }
+  }
 
   const { nodeMap, total, config } = React.useMemo(() => {
     const map = new Map<string, { node: TreemapNode; index: number }>()
@@ -319,7 +384,7 @@ export function TreemapChart({
     return { nodeMap: map, total: sum, config: cfg }
   }, [data, dataKey])
 
-  return (
+  const chart = (
     <ChartContainer
       data-slot="treemap-chart"
       config={config}
@@ -339,6 +404,7 @@ export function TreemapChart({
             nodeMap={nodeMap}
             gapColor={theme.tile.bg}
             valueFormatter={valueFormatter}
+            actionOf={actionOf}
           />
         }
       >
@@ -355,6 +421,33 @@ export function TreemapChart({
         )}
       </RechartsTreemap>
     </ChartContainer>
+  )
+
+  if (!drilldown) return chart
+  return (
+    <div className="flex w-full min-w-0 flex-col gap-2">
+      <Breadcrumb>
+        <BreadcrumbList>
+          {[rootLabel, ...trail.map((n) => n.name)].map((name, idx, all) => (
+            <React.Fragment key={`${name}-${idx}`}>
+              {idx > 0 && <BreadcrumbSeparator />}
+              <BreadcrumbItem>
+                {idx === all.length - 1 ? (
+                  <BreadcrumbPage>{name}</BreadcrumbPage>
+                ) : (
+                  <BreadcrumbLink
+                    render={<button type="button" onClick={() => setPath(trail.slice(0, idx).map((n) => n.name))} />}
+                  >
+                    {name}
+                  </BreadcrumbLink>
+                )}
+              </BreadcrumbItem>
+            </React.Fragment>
+          ))}
+        </BreadcrumbList>
+      </Breadcrumb>
+      {chart}
+    </div>
   )
 }
 ```

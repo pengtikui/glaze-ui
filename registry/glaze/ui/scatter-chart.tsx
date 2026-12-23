@@ -6,23 +6,32 @@ import {
   XAxis,
   YAxis,
   ZAxis,
+  type XAxisProps,
+  type YAxisProps,
 } from 'recharts'
 import { cn } from 'cn'
 import type { Hue, TileTone } from '@/lib/tokens'
 import {
   CHART_ANIMATION_DURATION,
   CHART_ANIMATION_EASING,
+  chartAxisTitle,
   ChartContainer,
+  ChartErrorBar,
   ChartLegend,
   ChartLegendContent,
+  ChartMarks,
   ChartTooltip,
   ChartTooltipContent,
+  ChartValueLabels,
   chartLegendOrder,
   resolveSeriesColor,
   useChartAnimate,
   useChartHiddenKeys,
   useChartTheme,
+  type ChartAnnotation,
+  type ChartBand,
   type ChartConfig,
+  type ChartMarker,
 } from '@/components/ui/chart'
 
 export interface ScatterChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
@@ -46,6 +55,32 @@ export interface ScatterChartProps extends Omit<React.ComponentProps<'div'>, 'ch
   xTickFormatter?: (value: unknown) => string
   yTickFormatter?: (value: unknown) => string
   yAxisWidth?: number | 'auto'
+  /** Range of the X axis; fits the data when omitted */
+  xDomain?: XAxisProps['domain']
+  /** Range of the Y axis; fits the data when omitted */
+  yDomain?: YAxisProps['domain']
+  /** Field shown as text above each point */
+  labelKey?: string
+  /** Field with the horizontal error of each point: a distance, or `[below, above]` */
+  errorXKey?: string
+  /** Field with the vertical error of each point: a distance, or `[below, above]` */
+  errorYKey?: string
+  /** Shaded ranges, e.g. a target zone or one quadrant */
+  bands?: readonly ChartBand[]
+  /** Marker lines: vertical at `x`, horizontal at `y`; two of them split the plot into quadrants */
+  annotations?: readonly ChartAnnotation[]
+  /** Highlighted points with an optional label */
+  markers?: readonly ChartMarker[]
+  /** Title of the X axis */
+  xTitle?: string
+  /** Title of the Y axis */
+  yTitle?: string
+  /** Any other Recharts `XAxis` props: `scale`, `tickCount`, `reversed` … */
+  xAxisProps?: Partial<XAxisProps>
+  /** Any other Recharts `YAxis` props: `scale`, `tickCount`, `reversed` … */
+  yAxisProps?: Partial<YAxisProps>
+  /** Called with the data row when a point is clicked */
+  onPointClick?: (row: object) => void
   animate?: boolean
   /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode
@@ -57,6 +92,10 @@ export interface ScatterSeries {
   data: readonly object[]
   color?: string
   hue?: Hue
+  /** Symbol of the points, so series differ without relying on color */
+  shape?: 'circle' | 'cross' | 'diamond' | 'square' | 'star' | 'triangle' | 'wye'
+  /** `joint` connects the points in order, `fit` draws the line of best fit */
+  line?: 'joint' | 'fit'
 }
 
 export function ScatterChart({
@@ -79,6 +118,19 @@ export function ScatterChart({
   xTickFormatter,
   yTickFormatter,
   yAxisWidth = 'auto',
+  xDomain,
+  yDomain,
+  labelKey,
+  errorXKey,
+  errorYKey,
+  bands,
+  annotations,
+  markers,
+  xTitle,
+  yTitle,
+  xAxisProps,
+  yAxisProps,
+  onPointClick,
   animate = true,
   className,
   children,
@@ -133,34 +185,40 @@ export function ScatterChart({
         {showGrid && (
           <CartesianGrid stroke={theme.gridColor} />
         )}
-        {showXAxis && (
-          <XAxis
-            type="number"
-            dataKey={xKey}
-            name={xLabel ?? xKey}
-            unit={xUnit}
-            axisLine={false}
-            tickLine={false}
-            tickMargin={8}
-            tick={{ fill: theme.axisColor }}
-            tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
-          />
-        )}
-        {showYAxis && (
-          <YAxis
-            type="number"
-            dataKey={yKey}
-            name={yLabel ?? yKey}
-            unit={yUnit}
-            width={yAxisWidth}
-            axisLine={false}
-            tickLine={false}
-            tickMargin={6}
-            tick={{ fill: theme.axisColor }}
-            tickFormatter={yTickFormatter ? (v) => yTickFormatter(v) : undefined}
-          />
-        )}
+        <XAxis
+          hide={!showXAxis}
+          domain={xDomain}
+          type="number"
+          dataKey={xKey}
+          name={xLabel ?? xKey}
+          unit={xUnit}
+          axisLine={false}
+          tickLine={false}
+          tickMargin={8}
+          tick={{ fill: theme.axisColor }}
+          tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
+          height={xTitle ? 52 : undefined}
+          label={chartAxisTitle(xTitle, 'bottom', theme.axisColor)}
+          {...xAxisProps}
+        />
+        <YAxis
+          hide={!showYAxis}
+          domain={yDomain}
+          type="number"
+          dataKey={yKey}
+          name={yLabel ?? yKey}
+          unit={yUnit}
+          width={yAxisWidth}
+          axisLine={false}
+          tickLine={false}
+          tickMargin={6}
+          tick={{ fill: theme.axisColor }}
+          tickFormatter={yTickFormatter ? (v) => yTickFormatter(v) : undefined}
+          label={chartAxisTitle(yTitle, 'left', theme.axisColor)}
+          {...yAxisProps}
+        />
         {zKey && <ZAxis type="number" dataKey={zKey} range={zRange} />}
+        <ChartMarks bands={bands} annotations={annotations} markers={markers} />
         {showTooltip && (
           <ChartTooltip
             cursor={{ strokeDasharray: '3 3', stroke: theme.cursorStroke }}
@@ -177,10 +235,22 @@ export function ScatterChart({
             fillOpacity={0.78}
             stroke={s.resolvedColor}
             strokeWidth={1.5}
+            shape={s.shape}
+            line={
+              s.line
+                ? { stroke: s.resolvedColor, strokeWidth: 2, strokeDasharray: s.line === 'fit' ? '5 4' : undefined }
+                : false
+            }
+            lineType={s.line === 'fit' ? 'fitting' : 'joint'}
+            onClick={onPointClick ? (point) => onPointClick(point.payload as object) : undefined}
             isAnimationActive={shouldAnimate}
             animationDuration={CHART_ANIMATION_DURATION}
             animationEasing={CHART_ANIMATION_EASING}
-          />
+          >
+            {errorXKey && <ChartErrorBar dataKey={errorXKey} direction="x" />}
+            {errorYKey && <ChartErrorBar dataKey={errorYKey} direction="y" />}
+            {labelKey && <ChartValueLabels dataKey={labelKey} />}
+          </Scatter>
         ))}
         {children}
       </RechartsScatterChart>

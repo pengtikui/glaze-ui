@@ -27,7 +27,15 @@ export interface SankeyChartProps extends Omit<React.ComponentProps<'div'>, 'chi
   tone?: TileTone
   nodeWidth?: number
   nodePadding?: number
+  /** `justify` moves end nodes to the right edge, `left` keeps each node at its own depth */
+  align?: 'justify' | 'left'
+  /** Sorts the nodes of a column to reduce crossings; false keeps the given order */
+  sort?: boolean
+  /** Curvature of the links, from 0 (straight) to 1 */
+  linkCurvature?: number
   showTooltip?: boolean
+  /** Called with the node when it is clicked */
+  onNodeClick?: (node: SankeyNodeData, index: number) => void
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
 }
 
@@ -187,7 +195,11 @@ export function SankeyChart({
   tone,
   nodeWidth = 12,
   nodePadding = 20,
+  align = 'justify',
+  sort = true,
+  linkCurvature = 0.5,
   showTooltip = true,
+  onNodeClick,
   valueFormatter,
   className,
   ...props
@@ -236,6 +248,17 @@ export function SankeyChart({
         data={data}
         nodeWidth={nodeWidth}
         nodePadding={nodePadding}
+        align={align}
+        sort={sort}
+        linkCurvature={linkCurvature}
+        onClick={
+          onNodeClick
+            ? (item, type) => {
+                const node = type === 'node' ? nodes[item.index] : undefined
+                if (node) onNodeClick(node, item.index)
+              }
+            : undefined
+        }
         margin={{ top: 14, right: 16, bottom: 14, left: 16 }}
         node={
           <GlazeSankeyNode
