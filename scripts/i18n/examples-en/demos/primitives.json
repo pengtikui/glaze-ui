@@ -1,4 +1,9 @@
 {
+  "单色图标与文字": "Single-color icons and text",
+  "传图标元素，颜色和尺寸由 FeatureIcon 决定。": "Pass an icon element; FeatureIcon sets its color and size.",
+  "悬停动效触发与联动": "Hover motion and parent sync",
+  "trigger 控制触发时机，hover 可由父级卡片悬停状态受控驱动。": "trigger controls when motion fires, and hover can be driven by a parent card hover state.",
+  "受控联动": "Controlled",
   "湖边日落": "Sunset over a lake",
   "常用比例": "Common ratios",
   "卡片封面": "Card covers",
@@ -44,8 +49,6 @@
   "背景样式": "Surfaces",
   "尺寸与未读数": "Sizes and badge count",
   "深色卡片内": "Inside dark tiles",
-  "图标库里没有的图标": "Custom fallback icons",
-  "传 Phosphor 图标元素（weight=\"duotone\"）或一两个字。": "Pass a Phosphor icon element (weight=\"duotone\") or one to two characters.",
   "形状与多行文本": "Shapes and multi-line text",
   "shape 支持 pill、box、circle、tile；SkeletonText 自动缩短最后一行。": "shape accepts pill, box, circle, or tile; SkeletonText automatically shortens the last line.",
   "扫光与卡片适配": "Shimmer and tile adaptation",

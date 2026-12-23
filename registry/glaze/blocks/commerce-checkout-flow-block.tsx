@@ -3,7 +3,6 @@ import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import {
   Buildings,
-  CheckCircleIcon,
   CreditCard,
   LockSimple,
   Minus,
@@ -15,6 +14,7 @@ import {
   X,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import CheckIcon from 'kubai-icons-react/icons/circle-check'
 import { Button } from '@/components/ui/button'
 import {
   CreditCardField,
@@ -290,7 +290,7 @@ export function CommerceCheckoutFlowBlock({
         {...props}
       >
         <Tile size="f" tone="white" className="items-center gap-5 py-10 text-center">
-          <FeatureIcon icon={<CheckCircleIcon weight="duotone" />} hue="mint" surface="tinted" size="lg" />
+          <FeatureIcon icon={CheckIcon} hue="mint" surface="tinted" size="lg" />
           <div className="flex flex-col items-center gap-1.5">
             <StatusPill status="normal" size="sm">支付成功</StatusPill>
             <h2 className="m-0 font-glaze-display text-[24px] font-bold text-glaze-n900">

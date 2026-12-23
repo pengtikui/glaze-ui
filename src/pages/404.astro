@@ -4,7 +4,7 @@ import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
 import { LOCALE_DETECT_EXPR } from '@/docs/i18n'
 
 // Redirect legacy paths to /<locale>/...: the old /zh prefix (now /zh-CN) and unprefixed docs paths
-// (e.g. /docs, /cards, /blocks, /pages). Adapt 404 copy to English when the path starts
+// (e.g. /docs, /cards, /blocks, /pages, /icons). Adapt 404 copy to English when the path starts
 // with /en or the user prefers English.
 const NOT_FOUND_SCRIPT = `(function(){
   var p = location.pathname.replace(/\\/+$/, '') || '/';
@@ -12,7 +12,7 @@ const NOT_FOUND_SCRIPT = `(function(){
     location.replace('/zh-CN' + p.slice(3) + location.search + location.hash);
     return;
   }
-  var legacy = /^\\/(docs|cards|blocks|pages)(\\/|$)/.test(p);
+  var legacy = /^\\/(docs|cards|blocks|pages|icons)(\\/|$)/.test(p);
   if (legacy) {
     var l = ${LOCALE_DETECT_EXPR};
     location.replace('/' + l + p + location.search + location.hash);

@@ -67,6 +67,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
         to: '/docs/components',
         match: (p: string) => p.startsWith('/docs/components'),
       },
+      { label: ui.nav.icons, to: '/icons', match: (p: string) => p.startsWith('/icons') },
       { label: ui.nav.cards, to: '/cards', match: (p: string) => p.startsWith('/cards') },
       { label: ui.nav.blocks, to: '/blocks', match: (p: string) => p.startsWith('/blocks') },
       { label: ui.nav.pages, to: '/pages', match: (p: string) => p.startsWith('/pages') },

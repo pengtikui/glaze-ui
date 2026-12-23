@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
+import { IconsIndexIsland } from '@/docs/islands/IconsIndexIsland'
+import { LOCALES, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
+import { ICON_SETS, type IconSetId } from '@/docs/data/icon-sets'
+import { iconSetCount } from '../../../../scripts/icon-sets.mjs'
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }))
+}
+
+const locale = Astro.params.locale as Locale
+const ui = getUi(locale)
+const entries = await Promise.all(ICON_SETS.map(async (s) => [s.id, await iconSetCount(s.id)] as const))
+const counts = Object.fromEntries(entries) as Record<IconSetId, number>
+---
+
+<BaseLayout locale={locale} title={ui.meta.iconsTitle} description={ui.meta.iconsDescription}>
+  <SiteHeaderIsland pathname={`/${locale}/icons`} locale={locale} client:load />
+  <IconsIndexIsland counts={counts} locale={locale} client:load />
+</BaseLayout>

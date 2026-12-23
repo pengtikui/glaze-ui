@@ -4,12 +4,12 @@ import {
   CheckCircle,
   MagnifyingGlass,
   Package,
-  PackageIcon,
   Prohibit,
   SquaresFour,
   Table as TableIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import PackageIcon from 'kubai-icons-react/icons/package'
 import {
   ActionBar,
   ActionBarActions,
@@ -437,7 +437,7 @@ export function CommerceProductCatalogBlock({
       {filteredProducts.length === 0 ? (
         <Tile tone="white" size="f" className="p-6">
           <EmptyState size="md">
-            <EmptyStateIcon icon={<PackageIcon weight="duotone" />} hue="periwinkle" />
+            <EmptyStateIcon icon={PackageIcon} hue="periwinkle" />
             <EmptyStateTitle>没有匹配的商品</EmptyStateTitle>
             <EmptyStateDescription>调整关键词或库存筛选条件后再查看。</EmptyStateDescription>
             <EmptyStateActions>

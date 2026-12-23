@@ -8,6 +8,7 @@
 | 卡片 | 177 | 放进 4 列栅格的指标、图表、协作、控制、AI、运维、金融、社交、生活与商业卡片 |
 | 区块 | 50 | 登录引导、数据分析、协作项目、AI、运维、商业、金融与社交界面区块 |
 | 页面 | 19 | 能直接运行的整页：后台、邮件、日程、交易终端等 |
+| 图标 | 4 个图标库 | 界面图标用 Phosphor、Lucide 或 Remix Icon，展示图标用 Kubai |
 
 另外还有：
 
@@ -79,6 +80,7 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 - `/cards` — 177 张卡片（单独预览 `/view/cards/:slug`）
 - `/blocks` — 50 个区块（单独预览 `/view/blocks/:slug`）
 - `/pages` — 19 个页面（单独预览 `/view/pages/:slug`）
+- `/icons` — 四个图标库的图标查询
 
 ---
 
@@ -86,3 +88,8 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 
 [MIT](./LICENSE)
 
+---
+
+## 致谢
+
+图标来自 [Phosphor Icons](https://phosphoricons.com)（MIT）、[Lucide](https://lucide.dev)（ISC）、[Remix Icon](https://remixicon.com)（Remix Icon License）和 [Kubai Icons](https://icons.kubai.design)（MIT）。Glaze 只依赖它们的 npm 包，不再分发图标文件。

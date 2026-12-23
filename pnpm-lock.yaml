@@ -190,6 +190,9 @@ importers:
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@remixicon/react':
+        specifier: ^4.9.0
+        version: 4.9.0(react@19.3.1)
       '@shadcn/react':
         specifier: ^0.3.1
         version: 0.3.1(@types/react@19.3.3)(react@19.3.1)
@@ -229,9 +232,15 @@ importers:
       etiket:
         specifier: ^1.1.0
         version: 1.1.0
+      kubai-icons-react:
+        specifier: ^0.31.1
+        version: 0.31.1(react@19.3.1)
       lightbox3:
         specifier: ^1.4.0
         version: 1.4.0
+      lucide-react:
+        specifier: ^1.95.0
+        version: 1.95.0(@types/react@19.3.3)(react@19.3.1)
       motion:
         specifier: ^14.14.0
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -266,6 +275,9 @@ importers:
       '@fontsource-variable/noto-sans-sc':
         specifier: ^5.3.2
         version: 5.3.2
+      '@phosphor-icons/core':
+        specifier: ^2.1.1
+        version: 2.1.1
       '@tailwindcss/vite':
         specifier: ^4.1.8
         version: 4.3.5(vite@8.4.0(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -281,6 +293,15 @@ importers:
       astro:
         specifier: ^7.4.13
         version: 7.4.13(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      kubai-icons:
+        specifier: 0.31.1
+        version: 0.31.1
+      lucide-static:
+        specifier: ^1.95.0
+        version: 1.95.0
+      remixicon:
+        specifier: ^4.9.1
+        version: 4.9.1
       shiki:
         specifier: ^4.6.0
         version: 4.6.0
@@ -1115,6 +1136,9 @@ packages:
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
 
+  '@phosphor-icons/core@2.1.1':
+    resolution: {integrity: sha512-v4ARvrip4qBCImOE5rmPUylOEK4iiED9ZyKjcvzuezqMaiRASCHKcRIuvvxL/twvLpkfnEODCOJp5dM4eZilxQ==}
+
   '@phosphor-icons/react@2.1.10':
     resolution: {integrity: sha512-vt8Tvq8GLjheAZZYa+YG/pW7HDbov8El/MANW8pOAz4eGxrwhnbfrQZq0Cp4q8zBEu8NIhHdnr+r8thnfRSNYA==}
     engines: {node: '>=10'}
@@ -1309,6 +1333,11 @@ packages:
         optional: true
       react-redux:
         optional: true
+
+  '@remixicon/react@4.9.0':
+    resolution: {integrity: sha512-5/jLDD4DtKxH2B4QVXTobvV1C2uL8ab9D5yAYNtFt+w80O0Ys1xFOrspqROL3fjrZi+7ElFUWE37hBfaAl6U+Q==}
+    peerDependencies:
+      react: '>=18.2.0'
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     resolution: {integrity: sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==}
@@ -2459,6 +2488,14 @@ packages:
     resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
     engines: {node: '>=6'}
 
+  kubai-icons-react@0.31.1:
+    resolution: {integrity: sha512-scq4hPUV93vspb+3RJbya0PtcnAswmCwfB+gPpyEhL+jP3FYiLj1t2wi18uFqJGZK9WQmAeYJw1+sQTUi6TRLQ==}
+    peerDependencies:
+      react: '>=18'
+
+  kubai-icons@0.31.1:
+    resolution: {integrity: sha512-MXVBS1G5QTu/4sWXTutffwwj3bM/Fa191RHSxgpxXclt88VJZ491zVtjTtpYELzibgsPvHIk5nhkPvzJTLZPdw==}
+
   libphonenumber-js@1.13.19:
     resolution: {integrity: sha512-8M4x3urCocM+QsOy5jX4GQkWFBMCBQEw9GUO8ydnWmeiZhRV9cRLFAnDR/dkwEnlJWNGfe8sBL2/xaAiOf4yNw==}
 
@@ -2546,6 +2583,18 @@ packages:
   lru-cache@11.5.3:
     resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
     engines: {node: 20 || >=22}
+
+  lucide-react@1.95.0:
+    resolution: {integrity: sha512-fPg1dm4dSJH0dxfjPSm08KfAXWxOm4p/uUJABiN4usg3fYueVD7pMkp7ndtHigv84aKGSTQFnpdN41f8cP0Bfg==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  lucide-static@1.95.0:
+    resolution: {integrity: sha512-V6qNSrEYPU6ANk/NTuSy1WLvlpJ9SJr5Bm4G1SniJpW4IgGmb3V8EzyIwbgOe7ROBgizwpSIArF/RVx2OmVetw==}
 
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
@@ -2880,6 +2929,9 @@ packages:
 
   regex@6.1.0:
     resolution: {integrity: sha512-6VwtthbV4o/7+OaAF9I5L5V3llLEsoPyq9P1JVXkedTP33c7MfCG0/5NOPcSJn0TzXcG9YUrR0gQSWioew3LDg==}
+
+  remixicon@4.9.1:
+    resolution: {integrity: sha512-36gLSoujkabnCFZFDyP17VNh9piuBA/rsXUb4auSJWLGsHVXtmxLj/EM5FjaEAGnk8oIAj1Azob/DZ2N+90lAQ==}
 
   request-light@0.5.8:
     resolution: {integrity: sha512-3Zjgh+8b5fhRJBQZoy+zbVKpAQGLyka0MPgW3zruTF4dFFJ8Fqcfu9YsAvi/rvdcaTeWG3MkbZv4WKxAn/84Lg==}
@@ -4209,6 +4261,8 @@ snapshots:
 
   '@oxc-project/types@0.160.0': {}
 
+  '@phosphor-icons/core@2.1.1': {}
+
   '@phosphor-icons/react@2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
@@ -4378,6 +4432,10 @@ snapshots:
       '@types/react': 19.3.3
       react: 19.3.1
       react-redux: 9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1)
+
+  '@remixicon/react@4.9.0(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     optional: true
@@ -5459,6 +5517,13 @@ snapshots:
 
   kleur@4.1.5: {}
 
+  kubai-icons-react@0.31.1(react@19.3.1):
+    dependencies:
+      kubai-icons: 0.31.1
+      react: 19.3.1
+
+  kubai-icons@0.31.1: {}
+
   libphonenumber-js@1.13.19: {}
 
   lightbox3@1.4.0: {}
@@ -5517,6 +5582,14 @@ snapshots:
       js-tokens: 4.0.0
 
   lru-cache@11.5.3: {}
+
+  lucide-react@1.95.0(@types/react@19.3.3)(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.3
+
+  lucide-static@1.95.0: {}
 
   magic-string@1.4.5:
     dependencies:
@@ -5818,6 +5891,8 @@ snapshots:
   regex@6.1.0:
     dependencies:
       regex-utilities: 2.3.0
+
+  remixicon@4.9.1: {}
 
   request-light@0.5.8: {}
 

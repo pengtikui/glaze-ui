@@ -8,6 +8,8 @@ export interface DocsUiMessages {
     homeDescription: (counts: { components: number; cards: number; blocks: number; pages: number }) => string
     componentsTitle: string
     componentsDescription: (count: number) => string
+    iconsTitle: string
+    iconsDescription: string
     cardsTitle: string
     cardsDescription: (count: number) => string
     blocksTitle: string
@@ -24,6 +26,7 @@ export interface DocsUiMessages {
     drawerTitle: string
     docs: string
     components: string
+    icons: string
     cards: string
     blocks: string
     pages: string
@@ -166,6 +169,8 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
         `基于 Base UI、Tailwind CSS v4 与 Recharts 的 React 组件库，用 shadcn CLI 安装：${components} 个组件、${cards} 张卡片、${blocks} 个区块和 ${pages} 个页面。`,
       componentsTitle: '全部组件 · Glaze UI',
       componentsDescription: (count) => `${count} 个基础组件，基于 Base UI 1.10、Tailwind CSS v4 与 Recharts`,
+      iconsTitle: '图标 · Glaze UI',
+      iconsDescription: '界面图标用 Phosphor、Lucide 或 Remix Icon，展示图标用 Kubai',
       cardsTitle: '卡片 · Glaze UI',
       cardsDescription: (count) => `${count} 张可直接安装的卡片组件`,
       blocksTitle: '区块 · Glaze UI',
@@ -183,6 +188,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       drawerTitle: '导航',
       docs: '文档',
       components: '组件',
+      icons: '图标',
       cards: '卡片',
       blocks: '区块',
       pages: '页面',
@@ -326,6 +332,8 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       componentsTitle: 'All Components · Glaze UI',
       componentsDescription: (count) =>
         `${count} UI components built on Base UI 1.10, Tailwind CSS v4, and Recharts`,
+      iconsTitle: 'Icons · Glaze UI',
+      iconsDescription: 'Phosphor, Lucide, or Remix Icon for UI icons, Kubai for feature icons',
       cardsTitle: 'Cards · Glaze UI',
       cardsDescription: (count) => `${count} ready-to-install card components`,
       blocksTitle: 'Blocks · Glaze UI',
@@ -344,6 +352,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       drawerTitle: 'Navigation',
       docs: 'Docs',
       components: 'Components',
+      icons: 'Icons',
       cards: 'Cards',
       blocks: 'Blocks',
       pages: 'Pages',

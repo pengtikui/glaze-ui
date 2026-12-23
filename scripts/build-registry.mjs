@@ -1382,7 +1382,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **NEVER** pass \`asChild\` (that is Radix UI). Base UI uses the \`render\` prop (e.g., \`<DialogTrigger render={<Button>Open</Button>} />\`).
 - Import directly from single component files: \`@/components/ui/button\`, \`@/components/cards/status-card\`, \`@/components/blocks/auth-login-block\`, \`@/lib/tokens\`, \`@/lib/motion\`.
 - Utility class merger is \`import { cn } from 'cn'\` (\`shadcn-ui/cn\`).
-- Icons: use \`@phosphor-icons/react\` everywhere. Controls, list rows and inline status render the icon directly (14–20px; put it in \`<ItemIcon>\` when it needs a tinted box). Card hero icons, app entries, empty and result states pass a duotone element to \`<FeatureIcon>\` (24px and up): \`icon={<Wallet weight="duotone" />}\`.
+- Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use \`@phosphor-icons/react\`, boxed with \`<ItemIcon>\` when tinted; a project already on \`lucide-react\` (\`strokeWidth={1.75}\`) or \`@remixicon/react\` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside \`<FeatureIcon>\`: \`import WalletIcon from 'kubai-icons-react/icons/wallet'\`, \`icon={WalletIcon}\`; names in \`/llms/icons.md\`. Never put Kubai icons in controls or rows.
 
 ## Customizing Components (shadcn-style)
 - Every rendered part accepts \`className\` (merged last with \`cn\`, so it wins) and forwards the rest of its HTML / Base UI props. Do not look for style props like \`maxWidth\`, \`width\` or \`xxxClassName\`; they do not exist.
@@ -1621,6 +1621,41 @@ for (const b of blocksApiList) {
 }
 blocksMdLines.push('')
 fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'blocks.md'), blocksMdLines.join('\n'), 'utf8')
+
+// Write icons.md: names an agent can pass to <FeatureIcon>; badged variants follow one naming rule
+const kubaiAll = require('kubai-icons/icons.json')
+const kubaiIcons = kubaiAll.filter((i) => !i.badge)
+const kubaiBadges = [...new Set(kubaiAll.filter((i) => i.badge).map((i) => i.badge))].sort()
+const iconsMdLines = [
+  '# Glaze Icons',
+  '',
+  'Pick by the role the icon plays:',
+  '',
+  '| Role | Where | Size | Library | Wrapper |',
+  '| --- | --- | --- | --- | --- |',
+  '| UI icon | Buttons, inputs, menus, table actions, list rows, inline status | 14–20px | `@phosphor-icons/react` (Glaze source uses it); `lucide-react` or `@remixicon/react` when the project already does | none, or `<ItemIcon>` for a tinted box |',
+  '| Feature icon | Card hero, app entry, empty and result states | 24px+ | `kubai-icons-react` | `<FeatureIcon>` |',
+  '',
+  'UI icons are single color and follow the text color; use one UI library per app. Kubai icons are layered, take one seed color and play a motion on hover; keep them out of controls and rows.',
+  '',
+  '```tsx',
+  "import WalletIcon from 'kubai-icons-react/icons/wallet'",
+  "import { FeatureIcon } from '@/components/ui/feature-icon'",
+  '',
+  '<FeatureIcon icon={WalletIcon} hue="mint" />',
+  '```',
+  '',
+  `## Kubai icon names (${kubaiIcons.length})`,
+  '',
+  `Import path: \`kubai-icons-react/icons/<name>\`. Many names also exist with a badge as \`<name>-<badge>\` (${kubaiBadges.map((b) => `\`${b}\``).join(', ')}).`,
+  '',
+]
+for (const cat of require('kubai-icons/categories.json')) {
+  const list = kubaiIcons.filter((i) => i.category === cat.id)
+  if (!list.length) continue
+  iconsMdLines.push(`### ${cat.en}`, '', list.map((i) => `\`${i.name}\``).join(' · '), '')
+}
+fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'icons.md'), iconsMdLines.join('\n'), 'utf8')
 
 // Write pages.md
 const pagesMdLines = [
@@ -1909,6 +1944,7 @@ const llmsTxtLines = [
   '- [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Top-down lookup protocol, intent-to-asset routing, anti-reinvention table, similar component comparisons, plus keyboard & reduced-motion guarantees.',
   `- [${cardsApiList.length} Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (\`/cards\`).`,
   `- [${blocksApiList.length} Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (\`/blocks\`).`,
+  '- [Icons](/llms/icons.md): Which icon library to use where, and every Kubai icon name for `<FeatureIcon>` (`/icons`).',
   `- [${pagesApiList.length} Full Application Pages](/llms/pages.md): End-to-end pages, color modes/palettes, and standalone preview routes (\`/pages\`).`,
   '',
 ]

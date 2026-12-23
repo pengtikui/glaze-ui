@@ -115,9 +115,17 @@ function buildSearchIndex(locale: Locale): SearchIndex {
       id: 'doc-icons',
       group: 'docs',
       title: isEn ? 'Icons Guide' : '图标用法',
-      subtitle: isEn ? 'Small icons render directly, large icons go in FeatureIcon' : '小图标直接用，大图标放进 FeatureIcon',
+      subtitle: isEn ? 'UI icons and feature icons: which library, which size' : '界面图标与展示图标怎么选、怎么用',
       to: localizePath('/docs/icons', locale),
       keywords: ['icons', 'phosphor', 'feature-icon', 'item-icon', '图标', '规范'],
+    },
+    {
+      id: 'page-icons-gallery',
+      group: 'docs',
+      title: isEn ? 'Icons Gallery' : '图标库',
+      subtitle: 'Phosphor · Lucide · Remix Icon · Kubai',
+      to: localizePath('/icons', locale),
+      keywords: ['icons', 'gallery', 'svg', 'phosphor', 'lucide', 'remix', 'kubai', '图标库'],
     },
     {
       id: 'doc-selection-guide',

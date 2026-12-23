@@ -62,7 +62,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<DialogTrigger render={<Button>Open</Button>} />`).
 - Import directly from single component files: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`, `@/lib/motion`.
 - Utility class merger is `import { cn } from 'cn'` (`shadcn-ui/cn`).
-- Icons: use `@phosphor-icons/react` everywhere. Controls, list rows and inline status render the icon directly (14–20px; put it in `<ItemIcon>` when it needs a tinted box). Card hero icons, app entries, empty and result states pass a duotone element to `<FeatureIcon>` (24px and up): `icon={<Wallet weight="duotone" />}`.
+- Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use `@phosphor-icons/react`, boxed with `<ItemIcon>` when tinted; a project already on `lucide-react` (`strokeWidth={1.75}`) or `@remixicon/react` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside `<FeatureIcon>`: `import WalletIcon from 'kubai-icons-react/icons/wallet'`, `icon={WalletIcon}`; names in `/llms/icons.md`. Never put Kubai icons in controls or rows.
 
 ## Customizing Components (shadcn-style)
 - Every rendered part accepts `className` (merged last with `cn`, so it wins) and forwards the rest of its HTML / Base UI props. Do not look for style props like `maxWidth`, `width` or `xxxClassName`; they do not exist.

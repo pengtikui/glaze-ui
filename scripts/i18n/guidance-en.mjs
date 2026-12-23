@@ -115,14 +115,14 @@ export const COMPONENT_GUIDANCE_EN = {
       '14–20px icon container for list rows, settings items, or secondary card titles (with Phosphor icons)',
     ],
     alternatives: {
-      'feature-icon': '24px+ primary card icons, feature entries, or empty states (with Phosphor duotone icons)',
+      'feature-icon': '24px+ primary card icons, feature entries, or empty states (with Kubai icons)',
       avatar: 'User portraits or team logos',
     },
   },
   'feature-icon': {
     whenToUse: [
       'Primary card visuals, feature entries, app icons, empty states, and result pages (24px+)',
-      'Takes Phosphor duotone icons and adapts to the 9 pastel hues',
+      'Takes Kubai icons, follows the 9 pastel hues, and plays their motion on hover',
     ],
     alternatives: {
       'item-icon': '14–20px inline icons inside controls or list rows',

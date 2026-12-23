@@ -1,26 +1,26 @@
 import * as React from 'react'
 import {
   Broadcast,
-  CodeIcon,
   Cpu,
-  DatabaseIcon,
-  FileTextIcon,
   HardDrives,
   House,
-  ImagesIcon,
-  KanbanIcon,
   Lamp,
   LockKey,
-  PenNibIcon,
   Pulse,
-  PulseIcon,
   ShieldCheck,
-  ShieldIcon,
   Stack,
   Television,
-  TerminalWindowIcon,
   WifiHigh,
 } from '@phosphor-icons/react'
+import ActivityIcon from 'kubai-icons-react/icons/activity'
+import CodeIcon from 'kubai-icons-react/icons/code'
+import DatabaseIcon from 'kubai-icons-react/icons/database'
+import FileTextIcon from 'kubai-icons-react/icons/file-text'
+import ImagesIcon from 'kubai-icons-react/icons/images'
+import KanbanIcon from 'kubai-icons-react/icons/kanban'
+import PenToolIcon from 'kubai-icons-react/icons/pen-tool'
+import ShieldIcon from 'kubai-icons-react/icons/shield'
+import TerminalIcon from 'kubai-icons-react/icons/terminal'
 import {
   ActivityFeedCard,
   AiAgentStatusCard,
@@ -527,7 +527,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                     tone="lilac"
                     title="接口文档"
                     subtitle="42 个接口 · 昨天更新"
-                    icon={<FileTextIcon weight="duotone" />}
+                    icon={FileTextIcon}
                     onClick={() => toast({ title: '已打开接口文档', status: 'info' })}
                   />
   ),
@@ -550,7 +550,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                     description={demoSwitch ? '已启用 · 03:00' : '已暂停'}
                     checked={demoSwitch}
                     onCheckedChange={setDemoSwitch}
-                    icon={<DatabaseIcon weight="duotone" />}
+                    icon={DatabaseIcon}
                     iconHue="mint"
                   />
   ),
@@ -638,14 +638,14 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                     title="常用应用"
                     summary="8 个"
                     apps={[
-                      { id: '1', name: '文档', icon: <FileTextIcon weight="duotone" />, hue: 'sky' },
-                      { id: '2', name: '代码', icon: <CodeIcon weight="duotone" />, hue: 'periwinkle' },
-                      { id: '3', name: '看板', icon: <KanbanIcon weight="duotone" />, hue: 'mint' },
-                      { id: '4', name: '监控', icon: <PulseIcon weight="duotone" />, hue: 'peach', count: 2 },
-                      { id: '5', name: '设计', icon: <PenNibIcon weight="duotone" />, hue: 'lilac' },
-                      { id: '6', name: '相册', icon: <ImagesIcon weight="duotone" />, hue: 'rose' },
-                      { id: '7', name: '终端', icon: <TerminalWindowIcon weight="duotone" />, hue: 'aqua' },
-                      { id: '8', name: '安全', icon: <ShieldIcon weight="duotone" />, hue: 'lemon' },
+                      { id: '1', name: '文档', icon: FileTextIcon, hue: 'sky' },
+                      { id: '2', name: '代码', icon: CodeIcon, hue: 'periwinkle' },
+                      { id: '3', name: '看板', icon: KanbanIcon, hue: 'mint' },
+                      { id: '4', name: '监控', icon: ActivityIcon, hue: 'peach', count: 2 },
+                      { id: '5', name: '设计', icon: PenToolIcon, hue: 'lilac' },
+                      { id: '6', name: '相册', icon: ImagesIcon, hue: 'rose' },
+                      { id: '7', name: '终端', icon: TerminalIcon, hue: 'aqua' },
+                      { id: '8', name: '安全', icon: ShieldIcon, hue: 'lemon' },
                     ]}
                   />
   ),

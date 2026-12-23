@@ -348,7 +348,8 @@
       "Streaming reasoning synced with artifact preview and live terminal"
     ],
     "dependencies": [
-      "@phosphor-icons/react"
+      "@phosphor-icons/react",
+      "kubai-icons-react"
     ],
     "registryDependencies": [
       "@glaze/ai-agent-ops-block",
@@ -424,7 +425,8 @@
       "Fault simulation syncs health cards, live logs, and JSON payloads"
     ],
     "dependencies": [
-      "@phosphor-icons/react"
+      "@phosphor-icons/react",
+      "kubai-icons-react"
     ],
     "registryDependencies": [
       "@glaze/button",
@@ -474,7 +476,8 @@
       "Includes solar power flow, signal strength, SSL certs, and device switches"
     ],
     "dependencies": [
-      "@phosphor-icons/react"
+      "@phosphor-icons/react",
+      "kubai-icons-react"
     ],
     "registryDependencies": [
       "@glaze/button",
@@ -526,7 +529,8 @@
       "4-column dense grid with a modal dialog to add services"
     ],
     "dependencies": [
-      "@phosphor-icons/react"
+      "@phosphor-icons/react",
+      "kubai-icons-react"
     ],
     "registryDependencies": [
       "@glaze/app-launcher-card",
@@ -657,7 +661,8 @@
       "Hold-to-confirm away power-off guard and multi-track media player"
     ],
     "dependencies": [
-      "@phosphor-icons/react"
+      "@phosphor-icons/react",
+      "kubai-icons-react"
     ],
     "registryDependencies": [
       "@glaze/area-trend-card",

@@ -20,7 +20,7 @@ npx shadcn@latest add @glaze/item-icon
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [FeatureIcon](/llms/components/feature-icon.md) | 24px+ primary card icons, feature entries, or empty states (with Phosphor duotone icons) |
+| [FeatureIcon](/llms/components/feature-icon.md) | 24px+ primary card icons, feature entries, or empty states (with Kubai icons) |
 | [Avatar](/llms/components/avatar.md) | User portraits or team logos |
 
 ## API Reference

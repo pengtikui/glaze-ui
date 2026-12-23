@@ -3,22 +3,22 @@ import {
   ArrowRight,
   ArrowUpRight,
   BellRinging,
-  CalendarDotsIcon,
-  ChartDonutIcon,
-  ChartPieSliceIcon,
   Check,
   Copy,
   MagnifyingGlass,
-  NetworkIcon,
-  RobotIcon,
-  RocketIcon,
-  SlidersHorizontalIcon,
   Sparkle,
-  SparkleIcon,
-  SquaresFourIcon,
   TerminalWindow,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import BlocksIcon from 'kubai-icons-react/icons/blocks'
+import BotIcon from 'kubai-icons-react/icons/bot'
+import CalendarIcon from 'kubai-icons-react/icons/calendar'
+import ChartDonutIcon from 'kubai-icons-react/icons/chart-donut'
+import ChartPieIcon from 'kubai-icons-react/icons/chart-pie'
+import NetworkIcon from 'kubai-icons-react/icons/network'
+import RocketIcon from 'kubai-icons-react/icons/rocket'
+import SlidersIcon from 'kubai-icons-react/icons/sliders'
+import SparklesIcon from 'kubai-icons-react/icons/sparkles'
 import { AiAgentStatusCard } from '@/components/cards/ai-agent-status-card'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { DonutChartCard } from '@/components/cards/donut-chart-card'
@@ -153,13 +153,13 @@ const DARK_TONE_FOR_HUE: Partial<Record<PastelHue, DarkTone>> = {
   aqua: 'aqua-dark',
 }
 
-const HERO_ICONS: { icon: React.ReactElement; label: keyof HomeCopy['heroIcons'] }[] = [
-  { icon: <SparkleIcon weight="duotone" />, label: 'ai' },
-  { icon: <ChartDonutIcon weight="duotone" />, label: 'charts' },
-  { icon: <RobotIcon weight="duotone" />, label: 'agents' },
-  { icon: <NetworkIcon weight="duotone" />, label: 'topology' },
-  { icon: <CalendarDotsIcon weight="duotone" />, label: 'calendar' },
-  { icon: <RocketIcon weight="duotone" />, label: 'pages' },
+const HERO_ICONS: { icon: typeof SparklesIcon; label: keyof HomeCopy['heroIcons'] }[] = [
+  { icon: SparklesIcon, label: 'ai' },
+  { icon: ChartDonutIcon, label: 'charts' },
+  { icon: BotIcon, label: 'agents' },
+  { icon: NetworkIcon, label: 'topology' },
+  { icon: CalendarIcon, label: 'calendar' },
+  { icon: RocketIcon, label: 'pages' },
 ]
 
 const AI_MODELS: { id: string; key: keyof HomeCopy['modelTags']; name: string; provider: string; contextWindow: string }[] = [
@@ -238,7 +238,7 @@ const HOME_COPY_ZH = {
     pages: '页面',
     pagesTags: '后台 · 看板 · 邮件 · 交易',
     icons: '图标',
-    iconsTag: 'Phosphor',
+    iconsTag: 'Phosphor · Lucide · Remix · Kubai',
     aiAgent: '让 AI 使用 Glaze',
   },
   capabilities: {
@@ -364,7 +364,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       pages: 'Pages',
       pagesTags: 'Admin · Dashboards · Mail · Trading',
       icons: 'Icons',
-      iconsTag: 'Phosphor',
+      iconsTag: 'Phosphor · Lucide · Remix · Kubai',
       aiAgent: 'Use Glaze with AI',
     },
     capabilities: {
@@ -780,7 +780,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold text-glaze-n900">{copy.stage.icons}</span>
                 <a
-                  href={L('/docs/icons')}
+                  href={L('/icons')}
                   className="inline-flex items-center gap-0.5 text-xs font-medium text-glaze-accent-700 no-underline hover:underline"
                 >
                   <span>{copy.stage.all}</span>
@@ -792,7 +792,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 {HERO_ICONS.map((item) => (
                   <a
                     key={item.label}
-                    href={L('/docs/icons')}
+                    href={L('/icons')}
                     title={copy.heroIcons[item.label]}
                     className="flex items-center justify-center no-underline"
                   >
@@ -1068,22 +1068,27 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
         {/* Twin Ecosystem Strip: Icons + AI Agent */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <a
-            href={L('/docs/icons')}
+            href={L('/icons')}
             className="group flex flex-wrap items-center justify-between gap-4 rounded-tile bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="flex flex-col gap-0.5">
-              <span className="font-glaze-display text-base font-semibold text-glaze-n900">
-                {copy.layers.icons}
-              </span>
+              <div className="flex items-baseline gap-2">
+                <span className="font-glaze-display text-xl font-semibold text-glaze-n900">
+                  6,400+
+                </span>
+                <span className="font-glaze-display text-base font-semibold text-glaze-n900">
+                  {copy.layers.icons}
+                </span>
+              </div>
               <span className="text-sm text-glaze-n600">{copy.layers.iconsTag}</span>
             </div>
 
             <div className="flex items-center gap-2">
-              <FeatureIcon icon={<SquaresFourIcon weight="duotone" />} hue="accent" surface="tinted" size={20} />
-              <FeatureIcon icon={<ChartPieSliceIcon weight="duotone" />} hue="accent" surface="tinted" size={20} />
-              <FeatureIcon icon={<RobotIcon weight="duotone" />} hue="accent" surface="tinted" size={20} />
-              <FeatureIcon icon={<NetworkIcon weight="duotone" />} hue="accent" surface="tinted" size={20} />
-              <FeatureIcon icon={<SlidersHorizontalIcon weight="duotone" />} hue="accent" surface="tinted" size={20} />
+              <FeatureIcon icon={BlocksIcon} hue="accent" surface="tinted" size={20} />
+              <FeatureIcon icon={ChartPieIcon} hue="accent" surface="tinted" size={20} />
+              <FeatureIcon icon={BotIcon} hue="accent" surface="tinted" size={20} />
+              <FeatureIcon icon={NetworkIcon} hue="accent" surface="tinted" size={20} />
+              <FeatureIcon icon={SlidersIcon} hue="accent" surface="tinted" size={20} />
               <ArrowRight
                 size={16}
                 weight="bold"
@@ -1740,6 +1745,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             {[
               { label: ui.nav.docs, href: L('/docs') },
               { label: ui.nav.components, href: L('/docs/components') },
+              { label: ui.nav.icons, href: L('/icons') },
               { label: ui.nav.cards, href: L('/cards') },
               { label: ui.nav.blocks, href: L('/blocks') },
               { label: ui.nav.pages, href: L('/pages') },

@@ -1,13 +1,10 @@
 import * as React from 'react'
-import {
-  ChartBarIcon,
-  CloudArrowUpIcon,
-  CreditCardIcon,
-  MagnifyingGlass,
-  PlugIcon,
-  SlidersHorizontal,
-} from '@phosphor-icons/react'
+import { MagnifyingGlass, SlidersHorizontal } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import ChartBarIcon from 'kubai-icons-react/icons/chart-bar'
+import CloudServerIcon from 'kubai-icons-react/icons/server'
+import CreditCardIcon from 'kubai-icons-react/icons/credit-card'
+import PlugIcon from 'kubai-icons-react/icons/plug'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -183,7 +180,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     hue: 'mint',
     enabled: true,
     lastSynced: '6 分钟前',
-    icon: <CreditCardIcon weight="duotone" />,
+    icon: CreditCardIcon,
     config: {
       endpoint: 'https://api.stripe.com/v1',
       token: 'rk_live_51Q9m20a',
@@ -199,7 +196,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     hue: 'lilac',
     enabled: true,
     lastSynced: '1 分钟前',
-    icon: <ChartBarIcon weight="duotone" />,
+    icon: ChartBarIcon,
     config: {
       endpoint: 'https://api.datadoghq.com/api/v2',
       token: 'dd_app_82c91e30',
@@ -231,7 +228,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     hue: 'peach',
     enabled: false,
     lastSynced: '未同步',
-    icon: <CloudArrowUpIcon weight="duotone" />,
+    icon: CloudServerIcon,
     config: {
       endpoint: 'https://api.cloudflare.com/client/v4',
       token: '',
@@ -405,7 +402,7 @@ export function SettingsIntegrationsBlock({
                       <SocialPlatformBadge platform={item.platform} size="lg" />
                     ) : (
                       <FeatureIcon
-                        icon={item.icon ?? <PlugIcon weight="duotone" />}
+                        icon={item.icon ?? PlugIcon}
                         hue={item.hue}
                         surface="tinted"
                         size="md"

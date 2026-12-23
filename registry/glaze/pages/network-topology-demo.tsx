@@ -4,10 +4,10 @@ import {
   Cloud,
   Graph,
   HardDrives,
-  NetworkIcon,
   Pulse,
   WarningCircle,
 } from '@phosphor-icons/react'
+import NetworkIcon from 'kubai-icons-react/icons/network'
 import { TopologyHealthPanelBlock } from '@/components/blocks/topology-health-panel-block'
 import { JsonInspectorCard } from '@/components/cards/json-inspector-card'
 import { LiveLogCard, type LiveLogEntry } from '@/components/cards/live-log-card'
@@ -896,7 +896,7 @@ export function NetworkTopologyDemoPage() {
       {/* Top Floating Workbench Header */}
       <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-2">
         <div className="flex min-w-0 items-center gap-3">
-          <FeatureIcon icon={<NetworkIcon weight="duotone" />} hue="accent" surface="solid" size={24} className="size-10 rounded-control" />
+          <FeatureIcon icon={NetworkIcon} hue="accent" surface="solid" size={24} className="size-10 rounded-control" />
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               网络拓扑

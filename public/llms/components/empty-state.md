@@ -11,7 +11,7 @@ npx shadcn@latest add @glaze/empty-state
 - **Registry JSON**: `/r/empty-state.json`
 - **Import Path**: `@/components/ui/empty-state`
 - **Exports**: `EmptyState`, `EmptyStateIcon`, `EmptyStateTitle`, `EmptyStateDescription`, `EmptyStateActions`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
+- **NPM Dependencies**: `cn`, `kubai-icons-react`
 - **Registry Dependencies**: `@glaze/feature-icon`, `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
 
 ## When to Use & Alternatives
@@ -41,7 +41,7 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `icon?` | `FeatureIconProps['icon']` | — | Phosphor icon element (`weight="duotone"` recommended); uses the default icon when omitted and there are no children |
+| `icon?` | `FeatureIconProps['icon']` | — | Kubai icon component or a single-color icon element; uses the default icon when omitted and there are no children |
 | `hue?` | `Hue` | `'accent'` | Icon color |
 | `surface?` | `FeatureIconProps['surface']` | `'tinted'` | Backplate style |
 
@@ -79,7 +79,7 @@ Inherits standard Base UI / HTML element props.
 ```tsx
 import * as React from 'react'
 import { cn } from 'cn'
-import { TrayIcon } from '@phosphor-icons/react'
+import InboxIcon from 'kubai-icons-react/icons/inbox'
 import { FeatureIcon, type FeatureIconProps, type FeatureIconSize } from '@/components/ui/feature-icon'
 import { useTileTheme } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
@@ -127,7 +127,7 @@ export function EmptyState({
 }
 
 export interface EmptyStateIconProps extends React.ComponentProps<'div'> {
-  /** Phosphor icon element (`weight="duotone"` recommended); uses the default icon when omitted and there are no children */
+  /** Kubai icon component or a single-color icon element; uses the default icon when omitted and there are no children */
   icon?: FeatureIconProps['icon']
   /** Icon color */
   hue?: Hue
@@ -182,7 +182,7 @@ export function EmptyStateIcon({
       {...props}
     >
       <FeatureIcon
-        icon={icon ?? <TrayIcon weight="duotone" />}
+        icon={icon ?? InboxIcon}
         hue={hue}
         surface={surface}
         size={FEATURE_ICON_SIZE[size]}

@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
+import type { KubaiIconComponent } from 'kubai-icons-react'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 import { useTileTheme } from '@/components/ui/tile'
 
@@ -8,8 +9,11 @@ export type FeatureIconSize = 'md' | 'lg' | 'xl'
 
 export interface FeatureIconProps
   extends Omit<React.ComponentProps<'span'>, 'color' | 'title'> {
-  /** Phosphor icon element (`weight="duotone"` recommended), or one or two characters */
-  icon: React.ReactElement | string
+  /**
+   * Kubai icon component, e.g. `WalletIcon` from `kubai-icons-react/icons/wallet`; color, size and hover motion are set for you.
+   * Also takes an element from any single-color library (Phosphor `weight="duotone"`, Lucide, Remix) or one or two characters.
+   */
+  icon: KubaiIconComponent | React.ReactElement | string
   /** One of the 9 hues */
   hue?: Hue
   /** Backplate style: `solid` is a solid fill with a white icon, for alerts that need emphasis */
@@ -22,6 +26,10 @@ export interface FeatureIconProps
   title?: string
   /** Background of the enclosing card; reads the tone of the outer <Tile> by default */
   onTone?: TileTone
+  /** What plays the hover motion of a Kubai icon: `parent` (default with a backplate), `hover` (default without one) or `none` */
+  trigger?: 'hover' | 'parent' | 'none'
+  /** Controlled hover motion, e.g. pass true while the whole card is hovered */
+  hover?: boolean
 }
 
 const SIZE_MAP: Record<FeatureIconSize, { icon: number; box: number; radius: string }> = {
@@ -31,8 +39,10 @@ const SIZE_MAP: Record<FeatureIconSize, { icon: number; box: number; radius: str
 }
 
 interface ResolvedColors {
-  /** Color of the icon and text */
+  /** Color of single-color icons and text */
   accent: string
+  /** Seed color of Kubai icons */
+  kubai: string
   surfaceBg: string
   /** Icon sits on a dark background: the root gets `glaze-on-dark`, icon and text use the light-on-dark coloring */
   onDark: boolean
@@ -43,12 +53,13 @@ function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): R
   const theme = TILE_THEMES[tone]
 
   if (surface === 'solid') {
-    return { accent: 'var(--glaze-n0)', surfaceBg: palette[500], onDark: true }
+    return { accent: 'var(--glaze-n0)', kubai: palette[300], surfaceBg: palette[500], onDark: true }
   }
 
   if (theme.dark) {
     return {
       accent: surface === 'none' ? 'var(--glaze-n0)' : palette[500],
+      kubai: palette[500],
       surfaceBg: surface === 'none' ? 'transparent' : glass(0.12),
       onDark: true,
     }
@@ -60,6 +71,7 @@ function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): R
   return {
     // Without a backplate on pastel cards, darken the main color for contrast
     accent: isPastelTile && surface === 'none' ? palette[700] : palette[500],
+    kubai: palette[500],
     surfaceBg:
       surface === 'none'
         ? 'transparent'
@@ -87,6 +99,8 @@ export function FeatureIcon({
   count,
   title,
   onTone,
+  trigger,
+  hover,
   className,
   style,
   ...props
@@ -105,6 +119,38 @@ export function FeatureIcon({
         }
       : SIZE_MAP[size]
 
+  let glyph: React.ReactNode
+  if (typeof icon === 'string' || React.isValidElement(icon)) {
+    // Single-color icons and text: the svg follows this font size and color
+    glyph = (
+      <span
+        role={title ? 'img' : undefined}
+        aria-label={title}
+        aria-hidden={title ? undefined : true}
+        className="inline-flex items-center justify-center font-bold leading-none [&>svg]:h-[1em] [&>svg]:w-[1em]"
+        style={{
+          fontSize: typeof icon === 'string' ? Math.round(metrics.icon * 0.78) : metrics.icon,
+          color: colors.accent,
+        }}
+      >
+        {icon}
+      </span>
+    )
+  } else {
+    // Kubai icons derive every layer from one color, so the hue variable is enough in both themes.
+    // Their canvas keeps room for badges and motion; 1.15 brings the shape to the size of single-color icons.
+    const KubaiIcon = icon
+    glyph = (
+      <KubaiIcon
+        size={Math.round(metrics.icon * 1.15)}
+        color={colors.kubai}
+        title={title}
+        trigger={trigger ?? (surface === 'none' ? 'hover' : 'parent')}
+        hover={hover}
+      />
+    )
+  }
+
   return (
     <span
       data-slot="feature-icon"
@@ -121,29 +167,19 @@ export function FeatureIcon({
         {
           '--feature-icon-box': `${surface === 'none' ? metrics.icon : metrics.box}px`,
           '--feature-icon-bg': colors.surfaceBg,
+          // Resolved here, outside the badge's glaze-on-dark scope
+          '--feature-icon-ring': ringColor,
           ...style,
         } as React.CSSProperties
       }
       {...props}
     >
-      {/* The svg follows this font size and color */}
-      <span
-        role={title ? 'img' : undefined}
-        aria-label={title}
-        aria-hidden={title ? undefined : true}
-        className="inline-flex items-center justify-center font-bold leading-none [&>svg]:h-[1em] [&>svg]:w-[1em]"
-        style={{
-          fontSize: typeof icon === 'string' ? Math.round(metrics.icon * 0.78) : metrics.icon,
-          color: colors.accent,
-        }}
-      >
-        {icon}
-      </span>
+      {glyph}
       {count !== undefined && count > 0 && (
         <span
           data-slot="feature-icon-count"
           className="glaze-on-dark absolute -top-1.5 -right-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-glaze-coral-500 px-1.5 text-xs font-medium text-glaze-n0 tabular-nums"
-          style={{ boxShadow: `0 0 0 2px ${ringColor}` }}
+          style={{ boxShadow: '0 0 0 2px var(--feature-icon-ring)' }}
         >
           {count > 99 ? '99+' : count}
         </span>

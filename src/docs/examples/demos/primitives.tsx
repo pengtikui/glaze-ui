@@ -3,33 +3,35 @@ import {
   Archive,
   ArrowUpRight,
   Bell,
-  BellIcon,
   CalendarBlank,
-  CalendarDotsIcon,
   CaretRight,
   ChartBar,
-  ChartPieSliceIcon,
-  ClockIcon,
   CloudCheck,
   Copy,
   Cpu,
-  DatabaseIcon,
   DownloadSimple,
-  FolderIcon,
   FolderSimple,
-  GameControllerIcon,
   Gear,
   House,
   ListBullets,
-  RocketIcon,
   ShareNetwork,
   ShieldCheck,
   Sparkle,
-  SparkleIcon,
   SquaresFour,
   TerminalWindow,
-  WalletIcon,
 } from '@phosphor-icons/react'
+import { RiWechatFill } from '@remixicon/react'
+import BellIcon from 'kubai-icons-react/icons/bell'
+import CalendarIcon from 'kubai-icons-react/icons/calendar'
+import ChartPieIcon from 'kubai-icons-react/icons/chart-pie'
+import ClockIcon from 'kubai-icons-react/icons/clock'
+import DatabaseIcon from 'kubai-icons-react/icons/database'
+import FolderIcon from 'kubai-icons-react/icons/folder'
+import GamepadIcon from 'kubai-icons-react/icons/gamepad'
+import RocketIcon from 'kubai-icons-react/icons/rocket'
+import SparklesIcon from 'kubai-icons-react/icons/sparkles'
+import WalletIcon from 'kubai-icons-react/icons/wallet'
+import { CloudUpload } from 'lucide-react'
 import { AspectRatio } from '@/components/ui/aspect-ratio'
 import { Button } from '@/components/ui/button'
 import { CountBadge } from '@/components/ui/count-badge'
@@ -304,6 +306,39 @@ function RollingNumberMountLocaleDemo() {
       <Button size="sm" variant="secondary" onClick={() => setRunKey((k) => k + 1)}>
         重播入场动画
       </Button>
+    </div>
+  )
+}
+
+function FeatureIconMotionDemo() {
+  const [hovered, setHovered] = React.useState(false)
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-4">
+      <div
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        className="flex cursor-pointer items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
+      >
+        <FeatureIcon icon={RocketIcon} hue="accent" surface="tinted" size="md" hover={hovered} />
+        <div>
+          <div className="text-sm font-semibold">受控联动</div>
+          <div className="text-xs text-glaze-n600">悬停整张卡片触发</div>
+        </div>
+      </div>
+      <div className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
+        <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="md" trigger="hover" />
+        <div>
+          <div className="text-sm font-semibold">trigger=&quot;hover&quot;</div>
+          <div className="text-xs text-glaze-n600">仅悬停图标本身</div>
+        </div>
+      </div>
+      <div className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
+        <FeatureIcon icon={WalletIcon} hue="accent" surface="tinted" size="md" trigger="none" />
+        <div>
+          <div className="text-sm font-semibold">trigger=&quot;none&quot;</div>
+          <div className="text-xs text-glaze-n600">关闭悬停动效</div>
+        </div>
+      </div>
     </div>
   )
 }
@@ -1628,36 +1663,34 @@ export function Example() {
       minHeight: 190,
       render: () => (
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <FeatureIcon icon={<WalletIcon weight="duotone" />} hue="peach" size="lg" />
-          <FeatureIcon icon={<ClockIcon weight="duotone" />} hue="sky" size="lg" />
-          <FeatureIcon icon={<ChartPieSliceIcon weight="duotone" />} hue="aqua" size="lg" />
-          <FeatureIcon icon={<CalendarDotsIcon weight="duotone" />} hue="rose" size="lg" />
-          <FeatureIcon icon={<DatabaseIcon weight="duotone" />} hue="coral" size="lg" />
-          <FeatureIcon icon={<GameControllerIcon weight="duotone" />} hue="accent" size="lg" />
-          <FeatureIcon icon={<BellIcon weight="duotone" />} hue="lemon" size="lg" />
-          <FeatureIcon icon={<FolderIcon weight="duotone" />} hue="mint" size="lg" />
-          <FeatureIcon icon={<SparkleIcon weight="duotone" />} hue="lilac" size="lg" />
+          <FeatureIcon icon={WalletIcon} hue="peach" size="lg" />
+          <FeatureIcon icon={ClockIcon} hue="sky" size="lg" />
+          <FeatureIcon icon={ChartPieIcon} hue="aqua" size="lg" />
+          <FeatureIcon icon={CalendarIcon} hue="rose" size="lg" />
+          <FeatureIcon icon={DatabaseIcon} hue="coral" size="lg" />
+          <FeatureIcon icon={GamepadIcon} hue="accent" size="lg" />
+          <FeatureIcon icon={BellIcon} hue="lemon" size="lg" />
+          <FeatureIcon icon={FolderIcon} hue="mint" size="lg" />
+          <FeatureIcon icon={SparklesIcon} hue="lilac" size="lg" />
         </div>
       ),
-      code: `import {
-  CalendarDotsIcon,
-  ChartPieSliceIcon,
-  ClockIcon,
-  DatabaseIcon,
-  GameControllerIcon,
-  WalletIcon,
-} from '@phosphor-icons/react'
+      code: `import WalletIcon from 'kubai-icons-react/icons/wallet'
+import ClockIcon from 'kubai-icons-react/icons/clock'
+import ChartPieIcon from 'kubai-icons-react/icons/chart-pie'
+import CalendarIcon from 'kubai-icons-react/icons/calendar'
+import DatabaseIcon from 'kubai-icons-react/icons/database'
+import GamepadIcon from 'kubai-icons-react/icons/gamepad'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 
 export function Example() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <FeatureIcon icon={<WalletIcon weight="duotone" />} hue="peach" size="lg" />
-      <FeatureIcon icon={<ClockIcon weight="duotone" />} hue="sky" size="lg" />
-      <FeatureIcon icon={<ChartPieSliceIcon weight="duotone" />} hue="aqua" size="lg" />
-      <FeatureIcon icon={<CalendarDotsIcon weight="duotone" />} hue="rose" size="lg" />
-      <FeatureIcon icon={<DatabaseIcon weight="duotone" />} hue="coral" size="lg" />
-      <FeatureIcon icon={<GameControllerIcon weight="duotone" />} hue="accent" size="lg" />
+      <FeatureIcon icon={WalletIcon} hue="peach" size="lg" />
+      <FeatureIcon icon={ClockIcon} hue="sky" size="lg" />
+      <FeatureIcon icon={ChartPieIcon} hue="aqua" size="lg" />
+      <FeatureIcon icon={CalendarIcon} hue="rose" size="lg" />
+      <FeatureIcon icon={DatabaseIcon} hue="coral" size="lg" />
+      <FeatureIcon icon={GamepadIcon} hue="accent" size="lg" />
     </div>
   )
 }`,
@@ -1671,23 +1704,23 @@ export function Example() {
           <div className="flex flex-wrap items-center justify-center gap-5">
             {(['soft', 'tinted', 'solid', 'circle', 'none'] as const).map((surface) => (
               <div key={surface} className="flex flex-col items-center gap-1.5">
-                <FeatureIcon icon={<RocketIcon weight="duotone" />} hue="accent" surface={surface} size="lg" />
+                <FeatureIcon icon={RocketIcon} hue="accent" surface={surface} size="lg" />
                 <span className="text-2xs text-glaze-n600">{surface}</span>
               </div>
             ))}
           </div>
         ),
-        code: `import { RocketIcon } from '@phosphor-icons/react'
+        code: `import RocketIcon from 'kubai-icons-react/icons/rocket'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 
 export function Example() {
   return (
     <div className="flex items-center gap-4">
-      <FeatureIcon icon={<RocketIcon weight="duotone" />} hue="accent" surface="soft" size="lg" />
-      <FeatureIcon icon={<RocketIcon weight="duotone" />} hue="accent" surface="tinted" size="lg" />
-      <FeatureIcon icon={<RocketIcon weight="duotone" />} hue="accent" surface="solid" size="lg" />
-      <FeatureIcon icon={<RocketIcon weight="duotone" />} hue="accent" surface="circle" size="lg" />
-      <FeatureIcon icon={<RocketIcon weight="duotone" />} hue="accent" surface="none" size="lg" />
+      <FeatureIcon icon={RocketIcon} hue="accent" surface="soft" size="lg" />
+      <FeatureIcon icon={RocketIcon} hue="accent" surface="tinted" size="lg" />
+      <FeatureIcon icon={RocketIcon} hue="accent" surface="solid" size="lg" />
+      <FeatureIcon icon={RocketIcon} hue="accent" surface="circle" size="lg" />
+      <FeatureIcon icon={RocketIcon} hue="accent" surface="none" size="lg" />
     </div>
   )
 }`,
@@ -1698,20 +1731,20 @@ export function Example() {
         minHeight: 170,
         render: () => (
           <div className="flex flex-wrap items-end justify-center gap-5">
-            <FeatureIcon icon={<BellIcon weight="duotone" />} hue="accent" surface="tinted" size="md" count={3} />
-            <FeatureIcon icon={<BellIcon weight="duotone" />} hue="accent" surface="tinted" size="lg" count={12} />
-            <FeatureIcon icon={<BellIcon weight="duotone" />} hue="accent" surface="tinted" size="xl" count={128} />
+            <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="md" count={3} />
+            <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="lg" count={12} />
+            <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="xl" count={128} />
           </div>
         ),
-        code: `import { BellIcon } from '@phosphor-icons/react'
+        code: `import BellIcon from 'kubai-icons-react/icons/bell'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 
 export function Example() {
   return (
     <div className="flex items-end gap-4">
-      <FeatureIcon icon={<BellIcon weight="duotone" />} hue="accent" surface="tinted" size="md" count={3} />
-      <FeatureIcon icon={<BellIcon weight="duotone" />} hue="accent" surface="tinted" size="lg" count={12} />
-      <FeatureIcon icon={<BellIcon weight="duotone" />} hue="accent" surface="tinted" size="xl" count={128} />
+      <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="md" count={3} />
+      <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="lg" count={12} />
+      <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="xl" count={128} />
     </div>
   )
 }`,
@@ -1723,14 +1756,14 @@ export function Example() {
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
             <Tile tone="ink" className="p-5 min-h-0 flex-row items-center gap-3">
-              <FeatureIcon icon={<SparkleIcon weight="duotone" />} hue="accent" surface="soft" />
+              <FeatureIcon icon={SparklesIcon} hue="accent" surface="soft" />
               <div>
                 <div className="text-sm font-semibold">智能摘要</div>
                 <div className="text-xs opacity-70">3 条新建议</div>
               </div>
             </Tile>
             <Tile tone="ink" className="p-5 min-h-0 flex-row items-center gap-3">
-              <FeatureIcon icon={<ClockIcon weight="duotone" />} hue="accent" surface="none" size={34} />
+              <FeatureIcon icon={ClockIcon} hue="accent" surface="none" size={34} />
               <div>
                 <div className="text-sm font-semibold">专注时长</div>
                 <div className="text-xs opacity-70">今天 2 小时 40 分</div>
@@ -1738,7 +1771,8 @@ export function Example() {
             </Tile>
           </div>
         ),
-        code: `import { ClockIcon, SparkleIcon } from '@phosphor-icons/react'
+        code: `import ClockIcon from 'kubai-icons-react/icons/clock'
+import SparklesIcon from 'kubai-icons-react/icons/sparkles'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 
@@ -1746,34 +1780,70 @@ export function Example() {
   return (
     <div className="grid grid-cols-2 gap-3">
       <Tile tone="ink" className="p-5">
-        <FeatureIcon icon={<SparkleIcon weight="duotone" />} hue="accent" surface="soft" />
+        <FeatureIcon icon={SparklesIcon} hue="accent" surface="soft" />
       </Tile>
       <Tile tone="ink" className="p-5">
-        <FeatureIcon icon={<ClockIcon weight="duotone" />} hue="accent" surface="none" size={34} />
+        <FeatureIcon icon={ClockIcon} hue="accent" surface="none" size={34} />
       </Tile>
     </div>
   )
 }`,
       },
       {
-        id: 'fallback',
-        title: '图标库里没有的图标',
-        description: '传 Phosphor 图标元素（weight="duotone"）或一两个字。',
-        minHeight: 170,
+        id: 'other-libraries',
+        title: '单色图标与文字',
+        description: '传图标元素，颜色和尺寸由 FeatureIcon 决定。',
+        minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <FeatureIcon icon={<CloudCheck weight="duotone" />} hue="accent" surface="tinted" size="lg" />
-            <FeatureIcon icon="林" hue="accent" surface="tinted" size="lg" />
+            <FeatureIcon icon={<CloudCheck weight="duotone" />} surface="tinted" size="lg" />
+            <FeatureIcon icon={<CloudUpload strokeWidth={1.75} />} surface="tinted" size="lg" />
+            <FeatureIcon icon={<RiWechatFill />} hue="mint" surface="tinted" size="lg" />
+            <FeatureIcon icon="林" hue="rose" surface="tinted" size="lg" />
           </div>
         ),
         code: `import { CloudCheck } from '@phosphor-icons/react'
+import { RiWechatFill } from '@remixicon/react'
+import { CloudUpload } from 'lucide-react'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 
 export function Example() {
   return (
-    <div className="flex items-center gap-4">
-      <FeatureIcon icon={<CloudCheck weight="duotone" />} hue="accent" surface="tinted" size="lg" />
-      <FeatureIcon icon="林" hue="accent" surface="tinted" size="lg" />
+    <div className="flex flex-wrap items-center gap-4">
+      <FeatureIcon icon={<CloudCheck weight="duotone" />} surface="tinted" size="lg" />
+      <FeatureIcon icon={<CloudUpload strokeWidth={1.75} />} surface="tinted" size="lg" />
+      <FeatureIcon icon={<RiWechatFill />} hue="mint" surface="tinted" size="lg" />
+      <FeatureIcon icon="林" hue="rose" surface="tinted" size="lg" />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'motion-and-hover',
+        title: '悬停动效触发与联动',
+        description: 'trigger 控制触发时机，hover 可由父级卡片悬停状态受控驱动。',
+        minHeight: 170,
+        render: () => <FeatureIconMotionDemo />,
+        code: `import * as React from 'react'
+import BellIcon from 'kubai-icons-react/icons/bell'
+import RocketIcon from 'kubai-icons-react/icons/rocket'
+import WalletIcon from 'kubai-icons-react/icons/wallet'
+import { FeatureIcon } from '@/components/ui/feature-icon'
+
+export function Example() {
+  const [hovered, setHovered] = React.useState(false)
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <div
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        className="flex cursor-pointer items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
+      >
+        <FeatureIcon icon={RocketIcon} hue="accent" surface="tinted" hover={hovered} />
+        <span>受控联动</span>
+      </div>
+      <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" trigger="hover" />
+      <FeatureIcon icon={WalletIcon} hue="accent" surface="tinted" trigger="none" />
     </div>
   )
 }`,
@@ -1886,7 +1956,7 @@ export function Example() {
     hero: {
       render: () => (
         <EmptyState>
-          <EmptyStateIcon icon={<FolderIcon weight="duotone" />} />
+          <EmptyStateIcon icon={FolderIcon} />
           <EmptyStateTitle>还没有文件</EmptyStateTitle>
           <EmptyStateDescription>上传设计稿或新建文件夹开始整理</EmptyStateDescription>
           <EmptyStateActions>
@@ -1895,7 +1965,7 @@ export function Example() {
           </EmptyStateActions>
         </EmptyState>
       ),
-      code: `import { FolderIcon } from '@phosphor-icons/react'
+      code: `import FolderIcon from 'kubai-icons-react/icons/folder'
 import { Button } from '@/components/ui/button'
 import {
   EmptyState,
@@ -1908,7 +1978,7 @@ import {
 export function Example() {
   return (
     <EmptyState>
-      <EmptyStateIcon icon={<FolderIcon weight="duotone" />} />
+      <EmptyStateIcon icon={FolderIcon} />
       <EmptyStateTitle>还没有文件</EmptyStateTitle>
       <EmptyStateDescription>上传设计稿或新建文件夹开始整理</EmptyStateDescription>
       <EmptyStateActions>
@@ -1926,12 +1996,12 @@ export function Example() {
         description: 'size="sm" 适合卡片或表格内；surface="soft" 带柔灰底面。',
         render: () => (
           <EmptyState size="sm" surface="soft" className="max-w-sm">
-            <EmptyStateIcon icon={<SparkleIcon weight="duotone" />} />
+            <EmptyStateIcon icon={SparklesIcon} />
             <EmptyStateTitle>没有匹配的结果</EmptyStateTitle>
             <EmptyStateDescription>换个关键词试试</EmptyStateDescription>
           </EmptyState>
         ),
-        code: `import { SparkleIcon } from '@phosphor-icons/react'
+        code: `import SparklesIcon from 'kubai-icons-react/icons/sparkles'
 import {
   EmptyState,
   EmptyStateDescription,
@@ -1942,7 +2012,7 @@ import {
 export function Example() {
   return (
     <EmptyState size="sm" surface="soft">
-      <EmptyStateIcon icon={<SparkleIcon weight="duotone" />} />
+      <EmptyStateIcon icon={SparklesIcon} />
       <EmptyStateTitle>没有匹配的结果</EmptyStateTitle>
       <EmptyStateDescription>换个关键词试试</EmptyStateDescription>
     </EmptyState>
@@ -2003,13 +2073,13 @@ export function Example() {
         render: () => (
           <Tile tone="ink" className="w-full max-w-sm">
             <EmptyState size="sm">
-              <EmptyStateIcon icon={<DatabaseIcon weight="duotone" />} surface="soft" />
+              <EmptyStateIcon icon={DatabaseIcon} surface="soft" />
               <EmptyStateTitle>尚未接入数据源</EmptyStateTitle>
               <EmptyStateDescription>连接集群后将在此展示实时指标</EmptyStateDescription>
             </EmptyState>
           </Tile>
         ),
-        code: `import { DatabaseIcon } from '@phosphor-icons/react'
+        code: `import DatabaseIcon from 'kubai-icons-react/icons/database'
 import {
   EmptyState,
   EmptyStateDescription,
@@ -2022,7 +2092,7 @@ export function Example() {
   return (
     <Tile tone="ink" className="max-w-sm">
       <EmptyState size="sm">
-        <EmptyStateIcon icon={<DatabaseIcon weight="duotone" />} surface="soft" />
+        <EmptyStateIcon icon={DatabaseIcon} surface="soft" />
         <EmptyStateTitle>尚未接入数据源</EmptyStateTitle>
         <EmptyStateDescription>连接集群后将在此展示实时指标</EmptyStateDescription>
       </EmptyState>

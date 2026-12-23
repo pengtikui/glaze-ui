@@ -24,6 +24,7 @@
 - [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Top-down lookup protocol, intent-to-asset routing, anti-reinvention table, similar component comparisons, plus keyboard & reduced-motion guarantees.
 - [177 Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (`/cards`).
 - [50 Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (`/blocks`).
+- [Icons](/llms/icons.md): Which icon library to use where, and every Kubai icon name for `<FeatureIcon>` (`/icons`).
 - [19 Full Application Pages](/llms/pages.md): End-to-end pages, color modes/palettes, and standalone preview routes (`/pages`).
 
 ## Components — Primitives & Layout

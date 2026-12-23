@@ -2,13 +2,13 @@ import * as React from 'react'
 import {
   ArrowCounterClockwise,
   Graph,
-  HouseIcon,
   Lightning,
   PlugsConnected,
   Pulse,
   ShareNetwork,
   WarningCircle,
 } from '@phosphor-icons/react'
+import HomeIcon from 'kubai-icons-react/icons/home'
 import { DeviceControlStripCard } from '@/components/cards/device-control-strip-card'
 import { DiskTempCard } from '@/components/cards/disk-temp-card'
 import { PowerFlowCard } from '@/components/cards/power-flow-card'
@@ -857,7 +857,7 @@ export function HomeNetworkDemoPage() {
       {/* Workbench Header */}
       <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-2">
         <div className="flex min-w-0 items-center gap-3">
-          <FeatureIcon icon={<HouseIcon weight="duotone" />} hue="accent" surface="solid" size={24} className="size-10 rounded-control" />
+          <FeatureIcon icon={HomeIcon} hue="accent" surface="solid" size={24} className="size-10 rounded-control" />
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               家庭网络

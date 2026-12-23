@@ -1,20 +1,14 @@
 import * as React from 'react'
-import {
-  ArrowRight,
-  CheckCircle,
-  GlobeIcon,
-  PlayCircle,
-  Quotes,
-  RocketIcon,
-  ShieldCheckIcon,
-  Sparkle,
-  StackIcon,
-} from '@phosphor-icons/react'
+import { ArrowRight, CheckCircle, PlayCircle, Quotes, Sparkle } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { RatingCard } from '@/components/cards/rating-card'
+import GlobeIcon from 'kubai-icons-react/icons/globe'
+import LayersIcon from 'kubai-icons-react/icons/layers'
+import RocketIcon from 'kubai-icons-react/icons/rocket'
+import ShieldCheckIcon from 'kubai-icons-react/icons/shield-check'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { FeatureIcon } from '@/components/ui/feature-icon'
+import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Tile } from '@/components/ui/tile'
@@ -69,7 +63,7 @@ export interface ShowcaseFeatureItem {
   /** Metric label */
   metric: string
   /** Glaze icon component */
-  icon: React.ReactElement
+  icon: FeatureIconProps['icon']
   /** Icon and tag color */
   hue: Hue
   /** Card background */
@@ -103,7 +97,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     title: '分钟级发布上线',
     description: '连接代码仓库后自动构建与灰度切流，每次提交都有独立预览链接。',
     metric: '平均 42 秒',
-    icon: <RocketIcon weight="duotone" />,
+    icon: RocketIcon,
     hue: 'sky',
     tone: 'sky',
   },
@@ -112,7 +106,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     title: '模块化积木拼装',
     description: '统一色彩变量与排版层级，业务页面从原型到交付保持一致观感。',
     metric: '120+ 模块',
-    icon: <StackIcon weight="duotone" />,
+    icon: LayersIcon,
     hue: 'lilac',
     tone: 'white',
   },
@@ -121,7 +115,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     title: '细粒度权限与审计',
     description: '角色策略、操作日志与敏感操作二次确认默认齐备，合规省心。',
     metric: 'SOC2 就绪',
-    icon: <ShieldCheckIcon weight="duotone" />,
+    icon: ShieldCheckIcon,
     hue: 'mint',
     tone: 'mint',
   },
@@ -130,7 +124,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     title: '多区域就近加速',
     description: '静态资源与边缘函数自动分发至最近节点，跨区访问同样流畅。',
     metric: '< 35ms TTFB',
-    icon: <GlobeIcon weight="duotone" />,
+    icon: GlobeIcon,
     hue: 'peach',
     tone: 'peach',
   },

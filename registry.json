@@ -846,7 +846,8 @@
       "title": "FeatureIcon",
       "description": "Glaze icon container for primary card visuals and feature entries.",
       "dependencies": [
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/style",
@@ -936,8 +937,8 @@
       "title": "EmptyState",
       "description": "Placeholder view with prompt and actions for empty lists, tables, or chats.",
       "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/feature-icon",
@@ -4234,7 +4235,8 @@
       "description": "Quick Entry (S8 · size S) — Icon or platform badge · title · count badge · arrow",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/feature-icon",
@@ -4314,8 +4316,8 @@
       "title": "S11 Quick Switch (SwitchCard)",
       "description": "Quick Switch (S11 · size S) — Icon · live Switch toggle",
       "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/feature-icon",
@@ -4395,8 +4397,8 @@
       "title": "S14 Weather (WeatherCard)",
       "description": "Weather (S14 · size S) — City · temperature · feels-like and humidity",
       "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/feature-icon",
@@ -5344,8 +5346,8 @@
       "title": "W8 Alert Banner (AlertBannerCard)",
       "description": "Alert Banner (W8 · size W) — Title · description · action button",
       "dependencies": [
-        "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -5402,7 +5404,8 @@
       "description": "Media Player (W10 · size W) — Cover art · play/pause/skip · scrubber bar · compact S mode",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/feature-icon",
@@ -9217,7 +9220,8 @@
       "dependencies": [
         "@phosphor-icons/react",
         "cn",
-        "date-fns"
+        "date-fns",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -9793,7 +9797,8 @@
       "description": "Directory tree, breadcrumb path, grid/list toggle, drag upload, and bulk actions.",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/action-bar",
@@ -9859,7 +9864,8 @@
       "description": "All, mentions, and unread inbox filter with inline approvals and do-not-disturb toggle.",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/avatar",
@@ -10210,7 +10216,8 @@
       "dependencies": [
         "@base-ui/react",
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -10251,7 +10258,8 @@
       "description": "Multi-status order list synced with horizontal shipment tracking and a refund detail drawer.",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/barcode",
@@ -10324,7 +10332,8 @@
       "description": "Pending approval queue with category filters, detail drawer, and batch approval.",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/approval-request-card",
@@ -10362,7 +10371,8 @@
       "description": "Activation checklist, quick team poll, NPS sentiment score, and key workspace links.",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -10469,7 +10479,8 @@
       "description": "Searchable third-party integrations directory with enable toggles and config modal.",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -10620,7 +10631,8 @@
       "description": "Dual grid/table product catalog with inline price editing, publish toggles, and bulk actions.",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/action-bar",
@@ -10698,7 +10710,8 @@
       "description": "Bento hero header, four feature tiles, customer review wall, and bottom CTA banner.",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/avatar",
@@ -10764,7 +10777,8 @@
       "description": "Dark command bar, resource type filters, grouped results, and live right-side preview.",
       "dependencies": [
         "@phosphor-icons/react",
-        "cn"
+        "cn",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/avatar",
@@ -11055,7 +11069,8 @@
       "title": "Page 07 · AI Agent Studio",
       "description": "AI chat, agent operations, RAG knowledge base, evaluation guardrails, and prompt playground.",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/ai-agent-ops-block",
@@ -11120,7 +11135,8 @@
       "title": "Page 08 · Network & Architecture Topology",
       "description": "Cloud architecture and datacenter topology paired with health diagnostics and live logs.",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -11159,7 +11175,8 @@
       "title": "Page 09 · Home Network & Homelab Topology",
       "description": "Home network wiring topology paired with solar energy flow and device diagnostics.",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -11200,7 +11217,8 @@
       "title": "Page 10 · Homelab Control Center",
       "description": "Self-hosted servers, NAS storage, container logs, certificates, and app launcher.",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/app-launcher-card",
@@ -11309,7 +11327,8 @@
       "title": "Page 12 · Smart Home Console",
       "description": "Room sensors, climate and lighting controls, solar power flow, and home scenes.",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@glaze/area-trend-card",

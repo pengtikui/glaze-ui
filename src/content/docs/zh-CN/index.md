@@ -13,6 +13,7 @@ order: 1
 | [卡片](/zh-CN/cards) | 177 | `components/cards/` | 放进 4 列栅格的指标、图表、协作、金融与生活卡片 |
 | [区块](/zh-CN/blocks) | 50 | `components/blocks/` | 登录引导、数据分析、协作、AI、运维、商业、金融与社交界面区块 |
 | [页面](/zh-CN/pages) | 19 | `components/pages/` | 能直接运行的整页 |
+| [图标](/zh-CN/icons) | 4 个图标库 | — | 界面图标用 Phosphor、Lucide 或 Remix Icon，展示图标用 Kubai |
 
 ## 约定
 
@@ -22,7 +23,7 @@ order: 1
 - 颜色用 Token 类（`bg-glaze-*` / `text-glaze-*`），不写死色值，[暗色模式](/zh-CN/docs/foundations/dark-mode)自动生效。
 - 底层是 Base UI：自定义触发元素用 `render`，没有 Radix 的 `asChild`。
 - 写法和 shadcn 一样是组合式：`<Drawer>` 里放 `DrawerTrigger`、`DrawerContent`、`DrawerHeader`……；改样式写在对应部件的 `className` 上。
-- 小图标用 `@phosphor-icons/react`，卡片主图标和功能入口用 [`<FeatureIcon />`](/zh-CN/docs/icons)。
+- 按钮、菜单和列表里的图标用 `@phosphor-icons/react`，卡片主图标和功能入口用 [`<FeatureIcon />`](/zh-CN/docs/icons) 配 Kubai。
 - 合并类名用 `import { cn } from 'cn'`。
 
 ## 下一步

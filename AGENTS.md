@@ -10,7 +10,7 @@ Glaze（釉）是一个以 shadcn Registry 形式分发的 React 界面库，同
 - **Registry 源码** `registry/glaze/`：组件、卡片、区块、页面、Token、样式。用户通过 `npx shadcn add @glaze/<name>` 把这些文件拷进自己的项目，所以这里的每个文件都必须能**单独**拷出去用。
 - **文档站** `src/`：Astro 7 + React 19 Islands，全部预渲染，部署在 Cloudflare Workers。简体中文与英文两套，路由都带语言前缀（`/zh-CN/...`、`/en/...`），见 §7。
 
-技术栈：`@base-ui/react` 1.10、Tailwind CSS v4、Recharts 3、`@tanstack/react-form` / `react-table`、`@xyflow/react` + `elkjs`、`@dnd-kit/react`、`embla-carousel-react`、`lightbox3`、`react-day-picker`、`emoji-picker-react`、`react-phone-number-input`、`etiket`（二维码与条形码）、`cobe`（地球）、`canvas-confetti`、`@shadcn/react`、`motion`、`@phosphor-icons/react`。包管理器是 pnpm。
+技术栈：`@base-ui/react` 1.10、Tailwind CSS v4、Recharts 3、`@tanstack/react-form` / `react-table`、`@xyflow/react` + `elkjs`、`@dnd-kit/react`、`embla-carousel-react`、`lightbox3`、`react-day-picker`、`emoji-picker-react`、`react-phone-number-input`、`etiket`（二维码与条形码）、`cobe`（地球）、`canvas-confetti`、`@shadcn/react`、`motion`、`@phosphor-icons/react`（界面图标）、`kubai-icons-react`（展示图标）。包管理器是 pnpm。
 
 ## 2. 命令
 
@@ -50,6 +50,9 @@ scripts/
   catalog-meta.mjs        所有条目的元数据：名称、分类、简介、Base UI 映射、卡片编号……
   build-registry.mjs      Registry 编译器 + TS AST 提取 Props + llms 文档生成器
   sync-simple-icons.mjs   同步 Simple Icons（联网）
+  icon-sets.mjs           图标页的数据：构建时从 npm 包读取四个图标库的名称、标签和图形，不提交进仓库
+  kubai-modules.mjs       Vite 插件：把 Kubai 图标按分类合成懒加载模块，给图标页用
+  sync-lucide-categories.mjs  同步 Lucide 的分类表（联网），升级 lucide-react 后运行
   i18n/catalog-en.mjs     catalog-meta 的英文版：组件简介与 data 属性、卡片名与槽位、区块与页面的简介和要点
   i18n/guidance-en.mjs    component-guidance 的英文版：何时选用、替代方案、键盘与减动效说明
   i18n/api-zh.json        组件 Props 说明的中文（英文 JSDoc 原文 → 中文），只给 /zh-CN 页面的 API 表用
@@ -65,6 +68,7 @@ src/
   pages/view/、source/    不分语言：/view/{cards,blocks,pages}/[slug]（不带文档站外框的预览）、/source/[kind]/[slug].json
   docs/i18n/              index.ts（语言列表、localizePath 等）、ui.ts（文档站界面文案）
   docs/data/catalog.ts    读取 generated/*.json 的完整目录，体积大，只能在 .astro frontmatter / endpoint 里导入
+  pages/icon-sets/        /icon-sets/<图标库>[-<样式>].json，图标页按需加载
   docs/data/site.ts       可在 Island 中使用的常量与类型（含分类表）
   docs/examples/          组件示例、卡片 / 区块预览、懒加载表
   docs/islands/           各页面的 React Island
@@ -158,7 +162,9 @@ src/
 - 注释和 JSDoc 用英文（源码会原样装进用户项目，也会进 llms 文档）。界面默认文案和示例数据照常写中文，英文页由 §7 的英文版本处理。
 - 底层是 Base UI 1.10，**不要用 Radix API**：没有 `asChild`，组合触发器用 `render={<Button />}`。
 - `cn` 从 `'cn'` 导入。
-- 图标一律用 `@phosphor-icons/react`：控件、列表行、跟在文字旁的状态直接用（14–20px，需要底色时套 `<ItemIcon>`）；卡片主图标、功能入口、应用图标、空状态和结果页把双色图标元素传给 `<FeatureIcon>`（24px 以上）：`icon={<Wallet weight="duotone" />}`。不要引入 `lucide-react`。
+- 图标分两类，不混用（完整说明见 `src/content/docs/zh-CN/icons.md`）：
+  - **界面图标**（按钮、输入框、菜单、列表行、跟在文字旁的状态，14–20px）：Registry 与文档站源码一律用 `@phosphor-icons/react`，需要底色时套 `<ItemIcon>`。`lucide-react` 与 `@remixicon/react` 只出现在图标页和演示它们的示例里。
+  - **展示图标**（卡片主图标、功能入口、应用图标、空状态、结果页，24px 以上）：用 Kubai 配 `<FeatureIcon>`，逐个导入 `import WalletIcon from 'kubai-icons-react/icons/wallet'`，传组件 `icon={WalletIcon}`。不要从包的入口整体导入，开发时会一次加载三千多个模块。
 - 涨跌、盈亏、买卖、资金流向一律读 `TREND_HUES` / `TREND_STATUS`（红涨绿跌），不要直接写 `coral` / `mint` 或 `'error'` / `'normal'`。
 
 ### 组件接口

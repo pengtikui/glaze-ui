@@ -1,4 +1,4 @@
-import { CloudSunIcon } from '@phosphor-icons/react'
+import CloudSunIcon from 'kubai-icons-react/icons/cloud-sun'
 import { cn } from 'cn'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -30,7 +30,7 @@ export function WeatherCard({
           {city}
         </span>
         <FeatureIcon
-          icon={<CloudSunIcon weight="duotone" />}
+          icon={CloudSunIcon}
           hue={tone in HUE_PALETTES ? (tone as Hue) : 'sky'}
           surface="none"
           size={28}

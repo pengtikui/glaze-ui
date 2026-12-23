@@ -13,6 +13,7 @@ order: 1
 | [Cards](/en/cards) | 177 | `components/cards/` | Metrics, charts, workspace, finance, and smart-home cards for a 4-column grid |
 | [Blocks](/en/blocks) | 50 | `components/blocks/` | Auth, analytics, collaboration, AI, ops, commerce, finance, and social sections |
 | [Pages](/en/pages) | 19 | `components/pages/` | Ready-to-run full pages |
+| [Icons](/en/icons) | 4 libraries | — | Phosphor, Lucide, or Remix Icon for UI icons, Kubai for feature icons |
 
 ## Conventions
 
@@ -22,7 +23,7 @@ order: 1
 - Colors use token classes (`bg-glaze-*` / `text-glaze-*`) instead of hard-coded values, so [dark mode](/en/docs/foundations/dark-mode) works automatically.
 - Built on Base UI: customize triggers with `render`, never Radix's `asChild`.
 - Composition API matches shadcn: place `DrawerTrigger`, `DrawerContent`, and `DrawerHeader` inside `<Drawer>`, and customize styles via `className` on each part.
-- Small UI icons use `@phosphor-icons/react`; card hero icons and feature entries use [`<FeatureIcon />`](/en/docs/icons).
+- Icons in buttons, menus, and lists come from `@phosphor-icons/react`; card hero icons and feature entries use [`<FeatureIcon />`](/en/docs/icons) with Kubai.
 - Merge classes with `import { cn } from 'cn'`.
 
 ## Next Steps

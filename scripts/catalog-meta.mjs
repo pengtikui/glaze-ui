@@ -3596,7 +3596,7 @@ export const BLOCKS_CATALOG = [
     category: 'social',
     tone: 'ink',
     description: 'Bento 风格 Hero、四项特性卡、评分证言墙与底部转化横幅。',
-    highlights: ['深色主卡配柔和特性格的视觉节奏', '双色图标与客户评价墙组合', '主副操作按钮与转化回调完整'],
+    highlights: ['深色主卡配柔和特性格的视觉节奏', '展示图标与客户评价墙组合', '主副操作按钮与转化回调完整'],
   },
   {
     slug: 'ai-prompt-playground-block',

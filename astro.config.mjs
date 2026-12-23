@@ -3,6 +3,7 @@ import cloudflare from '@astrojs/cloudflare'
 import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 import { glazeExamplesEn } from './scripts/i18n/examples-en.mjs'
+import { kubaiModules } from './scripts/kubai-modules.mjs'
 
 const r = (rel) => new URL(rel, import.meta.url).pathname
 
@@ -65,7 +66,12 @@ export default defineConfig({
   },
   vite: {
     // `glazeExamplesEn` serves `<module>.en` twins of demos, cards and blocks with English sample data.
-    plugins: [glazeExamplesEn(), tailwindcss()],
+    // `kubaiModules` groups the Kubai icon modules by category for the /icons page.
+    plugins: [glazeExamplesEn(), kubaiModules(), tailwindcss()],
+    optimizeDeps: {
+      // One ES module per icon: pre-bundling would re-run for every icon a page adds.
+      exclude: ['kubai-icons', 'kubai-icons-react'],
+    },
     resolve: {
       alias: [
         { find: /^@\/components\/ui$/, replacement: r('./registry/glaze/ui/index.ts') },
