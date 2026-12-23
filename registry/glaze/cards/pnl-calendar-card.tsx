@@ -153,8 +153,8 @@ export function PnlCalendarCard({
 
       <div className="flex flex-1 flex-col justify-center gap-1.5">
         <div className="grid gap-1.5 text-center" style={gridStyle}>
-          {weekdays.map((w) => (
-            <span key={w} className="text-[11px] font-medium" style={{ color: theme.soft }}>
+          {weekdays.map((w, i) => (
+            <span key={i} className="text-[11px] font-medium" style={{ color: theme.soft }}>
               {w}
             </span>
           ))}
