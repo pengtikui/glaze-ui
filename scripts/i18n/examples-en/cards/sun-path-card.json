@@ -1,0 +1,8 @@
+{
+  ">小时<": ">hr<",
+  ">分<": ">min<",
+  "比昨天 {change}": "{change} from yesterday",
+  "`日出 ${sunrise}，日落 ${sunset}，现在 ${now}`": "`Sunrise ${sunrise}, sunset ${sunset}, now ${now}`",
+  "日出 {sunrise}": "Sunrise {sunrise}",
+  "日落 {sunset}": "Sunset {sunset}"
+}

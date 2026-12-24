@@ -1,0 +1,102 @@
+import * as React from 'react'
+import { CaretDown, CaretLeft, CaretRight, CaretUp, House, Minus, Plus } from '@phosphor-icons/react'
+import { cn } from 'cn'
+import { Button } from '@/components/ui/button'
+import { StatusDot } from '@/components/ui/status-dot'
+import { Tile, type CardTileProps } from '@/components/ui/tile'
+
+export interface CameraFeedCardProps extends Omit<CardTileProps, 'tone'> {
+  /** Camera name */
+  name: string
+  /** Current picture */
+  picture: string
+  /** Clock burned into the picture */
+  timestamp: string
+  /** Called with the new view after every move */
+  onViewChange?: (view: CameraView) => void
+}
+
+export interface CameraView {
+  /** Left and right, -100 to 100 */
+  pan: number
+  /** Up and down, -100 to 100 */
+  tilt: number
+  /** 1 to 4 */
+  zoom: number
+}
+
+const HOME: CameraView = { pan: 0, tilt: 0, zoom: 1.4 }
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
+
+const PAD = [
+  { label: '向上', x: 0, y: -1, icon: CaretUp, className: 'top-0 left-1/2 -translate-x-1/2' },
+  { label: '向右', x: 1, y: 0, icon: CaretRight, className: 'top-1/2 right-0 -translate-y-1/2' },
+  { label: '向下', x: 0, y: 1, icon: CaretDown, className: 'bottom-0 left-1/2 -translate-x-1/2' },
+  { label: '向左', x: -1, y: 0, icon: CaretLeft, className: 'top-1/2 left-0 -translate-y-1/2' },
+]
+
+/** Live view with a pan and tilt pad over the picture. */
+export function CameraFeedCard({ name, picture, timestamp, onViewChange, size = 'l', className, ...props }: CameraFeedCardProps) {
+  const [view, setView] = React.useState(HOME)
+
+  const move = (next: CameraView) => {
+    const limited = { pan: clamp(next.pan, -100, 100), tilt: clamp(next.tilt, -100, 100), zoom: clamp(next.zoom, 1.2, 4) }
+    setView(limited)
+    onViewChange?.(limited)
+  }
+  // How far the enlarged picture can slide before its edge shows, in percent
+  const room = (view.zoom - 1) * 50
+
+  return (
+    <Tile size={size} tone="ink" data-slot="camera-feed-card" className={cn('border-0 p-5', className)} {...props}>
+      <img
+        src={picture}
+        alt={name}
+        className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out motion-reduce:transition-none"
+        style={{ transform: `translate(${(-view.pan / 100) * room}%, ${(-view.tilt / 100) * room}%) scale(${view.zoom})` }}
+      />
+      <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-4 size-[calc(100%-2rem)]" fill="none" stroke="var(--glaze-n0)" strokeWidth="2">
+        <path d="M0 8V0H8M92 0H100V8M100 92V100H92M8 100H0V92" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <div className="relative flex items-center justify-between gap-3 p-2">
+        <span className="flex items-center gap-2 rounded-full bg-glaze-ink/70 px-3 py-1.5 text-sm font-medium">
+          <StatusDot status="error" />
+          {name}
+        </span>
+        <span className="rounded-full bg-glaze-ink/70 px-3 py-1.5 font-glaze-mono text-xs">{timestamp}</span>
+      </div>
+      <div className="relative flex items-end justify-between p-2">
+        <div className="flex flex-col rounded-full bg-glaze-ink/70 p-1">
+          <Button size="icon" variant="ghost" aria-label="放大" disabled={view.zoom >= 4} className="text-glaze-n0 hover:bg-glaze-n0/20 hover:text-glaze-n0" onClick={() => move({ ...view, zoom: view.zoom + 0.4 })}>
+            <Plus size={18} weight="bold" />
+          </Button>
+          <span className="py-0.5 text-center text-2xs tabular-nums">{view.zoom.toFixed(1)}×</span>
+          <Button size="icon" variant="ghost" aria-label="缩小" disabled={view.zoom <= 1.2} className="text-glaze-n0 hover:bg-glaze-n0/20 hover:text-glaze-n0" onClick={() => move({ ...view, zoom: view.zoom - 0.4 })}>
+            <Minus size={18} weight="bold" />
+          </Button>
+        </div>
+        <div role="group" aria-label="云台" className="relative size-36 rounded-full bg-glaze-ink/70">
+          {PAD.map(({ label, x, y, icon: Icon, className: position }) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              onClick={() => move({ ...view, pan: view.pan + x * 20, tilt: view.tilt + y * 20 })}
+              className={cn('absolute flex size-12 cursor-pointer items-center justify-center rounded-full outline-none hover:bg-glaze-n0/20 focus-visible:ring-2 focus-visible:ring-glaze-n0 active:bg-glaze-n0/35', position)}
+            >
+              <Icon size={18} weight="bold" />
+            </button>
+          ))}
+          <button
+            type="button"
+            aria-label="回到初始位置"
+            onClick={() => move(HOME)}
+            className="absolute inset-0 m-auto flex size-12 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+          >
+            <House size={18} weight="fill" />
+          </button>
+        </div>
+      </div>
+    </Tile>
+  )
+}

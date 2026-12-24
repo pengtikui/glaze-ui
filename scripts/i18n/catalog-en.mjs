@@ -1840,6 +1840,134 @@ export const CARDS_EN = {
     enName: 'CI/CD Pipeline',
     slots: 'Multi-stage build and deploy chain · durations, statuses, and retry action',
   },
+  VinylCard: {
+    enName: 'Vinyl Record',
+    slots: 'Record label cover · track and artist · spins while playing',
+  },
+  MoonPhaseCard: {
+    enName: 'Moon Phase',
+    slots: 'Moon shape · phase name · moonrise and moonset',
+  },
+  WindCompassCard: {
+    enName: 'Wind Compass',
+    slots: 'Compass · wind direction and speed · gusts',
+  },
+  MoodCard: {
+    enName: 'Mood',
+    slots: 'Face · mood slider · color that follows the mood',
+  },
+  TypeSpecimenCard: {
+    enName: 'Type Specimen',
+    slots: 'Large letters · typeface name · weights',
+  },
+  BookQuoteCard: {
+    enName: 'Book Quote',
+    slots: 'Quote with a highlight · book and author · copy and like',
+  },
+  VoiceMemoCard: {
+    enName: 'Voice Memo',
+    slots: 'Draggable waveform · playback position · length',
+  },
+  StampRewardCard: {
+    enName: 'Stamp Card',
+    slots: 'Shop · stamps · how many are left for the reward',
+  },
+  ScoreboardCard: {
+    enName: 'Scoreboard',
+    slots: 'Score of both teams · match clock · goals',
+  },
+  PostcardCard: {
+    enName: 'Postcard',
+    slots: 'Picture · stamp and postmark · message · address',
+  },
+  SunPathCard: {
+    enName: 'Sunrise and Sunset',
+    slots: 'Day length · path of the sun · sunrise and sunset times',
+  },
+  TruckLoadCard: {
+    enName: 'Truck Load',
+    slots: 'Plate and dock · pallet spaces · pallets per stop',
+  },
+  AssetLabelCard: {
+    enName: 'Asset Label',
+    slots: 'Part number · Data Matrix code · fields · warning stripe',
+  },
+  PaletteStripCard: {
+    enName: 'Color Palette',
+    slots: 'Five color strips · lock and shuffle · click to copy',
+  },
+  DestinationCard: {
+    enName: 'Destination',
+    slots: 'Full-bleed picture · place and region · price · save',
+  },
+  StoryCard: {
+    enName: 'Story',
+    slots: 'Full-bleed picture · segmented progress · moves on by itself',
+  },
+  LyricsCard: {
+    enName: 'Lyrics',
+    slots: 'Lyrics lit line by line · track · play button',
+  },
+  ReceiptCard: {
+    enName: 'Receipt',
+    slots: 'Store · items · total and payment · barcode',
+  },
+  RecipeCard: {
+    enName: 'Recipe',
+    slots: 'Picture · servings that scale amounts · ingredients',
+  },
+  KeypadCard: {
+    enName: 'Door Keypad',
+    slots: 'Code dots · number keys · opened and wrong states',
+  },
+  ReadingStackCard: {
+    enName: 'Reading Stack',
+    slots: 'Pile of articles · swipe to keep or skip · progress',
+  },
+  FloorDirectoryCard: {
+    enName: 'Floor Directory',
+    slots: 'Building section · shops · lift position',
+  },
+  PhotoCarouselCard: {
+    enName: 'Photo Carousel',
+    slots: 'Edge-to-edge pictures · album name · click to enlarge',
+  },
+  CameraFeedCard: {
+    enName: 'Camera Feed',
+    slots: 'Live picture · pan and tilt pad · zoom',
+  },
+  PrizeWheelCard: {
+    enName: 'Prize Wheel',
+    slots: 'Wheel of prizes · spins left · result',
+  },
+  SunburstCard: {
+    enName: 'Sunburst',
+    slots: 'Two rings of shares · items per group',
+  },
+  YearPixelsCard: {
+    enName: 'Year in Pixels',
+    slots: 'One pixel per day · year picker · filter by level',
+  },
+  WarehouseMapCard: {
+    enName: 'Warehouse Map',
+    slots: 'Shelves from above · how full each bin is · docks',
+  },
+  DepartureBoardCard: {
+    enName: 'Departure Board',
+    slots: 'Time and flight · destination · gate · remark',
+  },
+  TournamentBracketCard: {
+    enName: 'Tournament Bracket',
+    slots: 'Matches and scores by round · lines to the next round · champion',
+  },
+  StepSequencerCard: {
+    enName: 'Step Sequencer',
+    slots: 'Tracks · 16 steps · tempo · playback',
+  },
+  MenuBoardCard: {
+    enName: 'Menu Board',
+    slots: 'Restaurant · dishes by section · prices · spicy and vegetarian marks',
+  },
 }
 
 export const BLOCKS_EN = {
@@ -2403,6 +2531,166 @@ export const BLOCKS_EN = {
       'Add to calendar after registering',
     ],
   },
+  'site-header-block': {
+    description: 'Navigation with dropdown panels above a large headline.',
+    highlights: [
+      'Dropdown panels with a picture',
+      'Menu moves into a drawer on phones',
+      'Light and dark switch',
+    ],
+  },
+  'site-testimonials-block': {
+    description: 'Customer quotes in large type, one at a time.',
+    highlights: [
+      'A color for each quote',
+      'Company names switch quotes',
+      'A result or a picture beside the quote',
+    ],
+  },
+  'site-footer-block': {
+    description: 'Dark footer with the brand name across the bottom.',
+    highlights: [
+      'Newsletter sign-up with validation',
+      'Language picker',
+      'Links to social accounts',
+    ],
+  },
+  'media-photo-wall-block': {
+    description: 'Photos of mixed heights that open full size.',
+    highlights: [
+      'Filter by album or favorites',
+      'Select several to favorite, download, or delete',
+      'Browse full-size photos',
+    ],
+  },
+  'media-magazine-block': {
+    description: 'Lead story, ranking, and articles in newspaper columns.',
+    highlights: [
+      'Filter stories by topic',
+      'Author details on hover',
+      'Pages of stories',
+    ],
+  },
+  'media-stream-shelf-block': {
+    description: 'A large still above rows of posters that scroll sideways.',
+    highlights: [
+      'Posters change the large picture',
+      'Oversize ranking numbers',
+      'Resume progress and a watchlist',
+    ],
+  },
+  'site-survey-block': {
+    description: 'A satisfaction survey with one question per screen.',
+    highlights: [
+      'Background changes with each question',
+      'Picture answers and a 0–10 scale',
+      'Works from the keyboard',
+    ],
+  },
+  'life-stay-search-block': {
+    description: 'Search by place, dates, and guests, with results on a map.',
+    highlights: [
+      'List and map prices highlight together',
+      'Filter by amenities and price',
+      'Placeholders while loading',
+    ],
+  },
+  'life-clinic-booking-block': {
+    description: 'Book a doctor by department, day, and time.',
+    highlights: [
+      'Every opening in one table',
+      'Find a doctor by name',
+      'Visit number after booking',
+    ],
+  },
+  'auth-profile-select-block': {
+    description: 'Choose a profile on a shared device and enter its PIN.',
+    highlights: [
+      'Four-digit PIN checked when complete',
+      'Locks for 30 seconds after three wrong tries',
+      'Guest mode',
+    ],
+  },
+  'workspace-doc-editor-block': {
+    description: 'A paper-style document editor with a menu bar, formatting toolbar and comments.',
+    highlights: [
+      'Slash menu for styles',
+      '@ mentions',
+      'Floating comments',
+    ],
+  },
+  'workspace-spreadsheet-block': {
+    description: 'A monthly budget sheet with working formulas and weekly spending.',
+    highlights: [
+      'Live formulas',
+      'Range totals',
+      'Context menu',
+    ],
+  },
+  'workspace-org-chart-block': {
+    description: 'A company org chart laid out by reporting line.',
+    highlights: [
+      'Expandable teams',
+      'People search',
+      'Zoom and pan',
+    ],
+  },
+  'ai-code-review-block': {
+    description: 'Go through AI changes one at a time, then merge.',
+    highlights: [
+      'File tree',
+      'Accept or reject each change',
+      'Review progress',
+    ],
+  },
+  'workspace-locale-preview-block': {
+    description: 'Source and translation side by side on two phones.',
+    highlights: [
+      'Right-to-left layout',
+      'Length warnings',
+      'Large text',
+    ],
+  },
+  'dashboard-period-report-block': {
+    description: 'A print-style revenue report by week, month, quarter or year.',
+    highlights: [
+      'Four period types',
+      'Compared with the previous period',
+      'Print',
+    ],
+  },
+  'life-intake-form-block': {
+    description: 'A three-part check-in form for clinic visits.',
+    highlights: [
+      'Body map',
+      'Pain scale',
+      'Progress by section',
+    ],
+  },
+  'finance-chart-analysis-block': {
+    description: 'A dark candlestick chart with averages, volume and price alerts.',
+    highlights: [
+      'Draggable alert lines',
+      'Moving averages',
+      'Symbol switcher',
+    ],
+  },
+  'ops-workflow-builder-block': {
+    description: 'Build an automated workflow on a canvas and test it.',
+    highlights: [
+      'Add steps',
+      'Conditional branches',
+      'Test runs',
+    ],
+  },
+  'social-live-room-block': {
+    description: 'A live stream with chat, gifts and a featured product.',
+    highlights: [
+      'Live chat',
+      'Gifts',
+      'Featured product',
+    ],
+  },
 }
 
 export const PAGES_EN = {
@@ -2683,6 +2971,96 @@ export const PAGES_EN = {
       'Run with ⌘↵ and keep a history',
       'Switch the result to a chart',
       'Export as CSV',
+    ],
+  },
+  'music-player': {
+    badge: 'PLAY.NOW',
+    description: 'A spinning record, synced lyrics, and an album shelf.',
+    highlights: [
+      'Lyrics follow the song; click a line to jump there',
+      'Shuffle, repeat, and volume',
+      'Switch between lyrics and queue',
+    ],
+  },
+  'magazine': {
+    badge: 'READ.ISSUE',
+    description: 'Masthead, lead story, feature band, and an article index.',
+    highlights: [
+      'Hover a byline to see the writer',
+      'Filter by topic, then page through',
+      'Read summaries and save them in a drawer',
+    ],
+  },
+  'stay-booking': {
+    badge: 'STAY.BOOK',
+    description: 'Photo mosaic, rooms, a map of the area, and booking.',
+    highlights: [
+      'Five-photo mosaic that opens full screen',
+      'Dates, guests, and room update the total',
+      '10% off from five nights',
+    ],
+  },
+  'portfolio': {
+    badge: 'WORK.SHOW',
+    description: 'Poster-size opener, stacked full-screen projects, and a contact form.',
+    highlights: [
+      'Each project slides over the last as you scroll',
+      'Four projects, four picture layouts',
+      'Contact form with a budget',
+    ],
+  },
+  'event-invite': {
+    badge: 'SAVE.DATE',
+    description: 'Cover, countdown, schedule, dress colors, and RSVP.',
+    highlights: [
+      'Countdown updates every second',
+      'Tap a color for outfit ideas',
+      'Confetti when you say yes',
+    ],
+  },
+  'kiosk-order': {
+    badge: 'KIOSK.FOOD',
+    description: 'Touchscreen ordering in a restaurant, from menu to pickup number.',
+    highlights: [
+      'A color per category, photos for signature dishes',
+      'Large buttons for size and extras',
+      'Pickup number that counts down to the next guest',
+    ],
+  },
+  'design-editor': {
+    badge: 'DRAW.POSTER',
+    description: 'A poster artboard with floating layer and property panels.',
+    highlights: [
+      'Drag, resize, and right-click shapes',
+      'Panels that move and collapse',
+      'Undo, redo, and SVG export',
+    ],
+  },
+  'factory-board': {
+    badge: 'LINE.LIVE',
+    description: 'A wall display beside the line: output, stations, and help calls.',
+    highlights: [
+      'Output and gap in type you can read from afar',
+      'Touch a station to call for help and stop the belt',
+      'Hourly output against the target line',
+    ],
+  },
+  'learning-path': {
+    badge: 'LEARN.PATH',
+    description: 'A language course you follow lesson by lesson along a trail.',
+    highlights: [
+      'Every unit is terrain in its own color',
+      'Choice and sentence exercises, with missed ones repeated',
+      'Streak, XP, and hearts',
+    ],
+  },
+  'dispatch-map': {
+    badge: 'CITY.DISPATCH',
+    description: 'A full-screen map for tracking couriers and assigning orders.',
+    highlights: [
+      'Couriers moving along the streets',
+      'Nearest couriers first, assigned in one press',
+      'Pan and zoom under floating panels',
     ],
   },
 }

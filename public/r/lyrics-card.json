@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lyrics-card",
+  "type": "registry:component",
+  "title": "T36 Lyrics (LyricsCard)",
+  "description": "Lyrics (T36 · size T) — Lyrics lit line by line · track · play button",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "media",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/lyrics-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/lyrics-card.tsx",
+      "content": "import * as React from 'react'\nimport { Pause, Play } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface LyricsCardProps extends CardTileProps {\n  title: string\n  artist: string\n  lines: string[]\n  /** Line sung at first, starting at 0 */\n  defaultLine?: number\n  /** Seconds per line while playing */\n  secondsPerLine?: number\n  /** Called when another line is sung */\n  onLineChange?: (index: number) => void\n}\n\nconst LINE_HEIGHT = 72\n\n/** The current line stays in place while the words scroll past; click a line to jump to it. */\nexport function LyricsCard({\n  title,\n  artist,\n  lines,\n  defaultLine = 0,\n  secondsPerLine = 3,\n  onLineChange,\n  size = 't',\n  tone = 'lilac-dark',\n  className,\n  ...props\n}: LyricsCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [line, setLine] = React.useState(defaultLine)\n  const [playing, setPlaying] = React.useState(false)\n\n  const go = (index: number) => {\n    setLine(index)\n    onLineChange?.(index)\n  }\n  const latestGo = React.useRef(go)\n  latestGo.current = go\n\n  React.useEffect(() => {\n    if (!playing) return\n    const timer = window.setTimeout(() => latestGo.current((line + 1) % lines.length), secondsPerLine * 1000)\n    return () => window.clearTimeout(timer)\n  }, [playing, line, lines.length, secondsPerLine])\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"lyrics-card\" className={cn('gap-4 p-0', className)} {...props}>\n      <div\n        className=\"min-h-0 flex-1 basis-72 overflow-hidden\"\n        style={{ maskImage: 'linear-gradient(transparent, var(--glaze-ink) 22%, var(--glaze-ink) 62%, transparent)' }}\n      >\n        <ol\n          className=\"m-0 list-none p-0 px-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none\"\n          style={{ transform: `translateY(${LINE_HEIGHT - line * LINE_HEIGHT}px)` }}\n        >\n          {lines.map((text, i) => (\n            <li key={i} className=\"flex items-center\" style={{ height: LINE_HEIGHT }}>\n              <button\n                type=\"button\"\n                aria-current={i === line ? 'true' : undefined}\n                onClick={() => go(i)}\n                className={cn(\n                  'line-clamp-2 cursor-pointer rounded-item text-left text-2xl font-semibold tracking-tight outline-none transition-opacity duration-300 focus-visible:ring-2 focus-visible:ring-glaze-n0',\n                  i === line ? 'opacity-100' : 'opacity-35 hover:opacity-70',\n                )}\n              >\n                {text}\n              </button>\n            </li>\n          ))}\n        </ol>\n      </div>\n      <div className=\"flex items-center justify-between gap-3 px-6 pb-6\">\n        <span className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-base font-semibold\">{title}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">{artist}</span>\n        </span>\n        <Button\n          size=\"icon\"\n          variant={theme.dark ? 'dark-surface' : 'primary'}\n          aria-label={playing ? '暂停' : '播放'}\n          onClick={() => setPlaying(!playing)}\n        >\n          {playing ? <Pause size={18} weight=\"fill\" /> : <Play size={18} weight=\"fill\" />}\n        </Button>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

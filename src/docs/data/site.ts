@@ -215,6 +215,8 @@ export const CARD_DOMAIN_CATEGORIES = [
   { id: 'learning', title: '学习', en: 'Learning' },
   { id: 'travel', title: '出行', en: 'Travel & Transport' },
   { id: 'commerce', title: '商业与账单', en: 'Commerce & Billing' },
+  { id: 'media', title: '影音与阅读', en: 'Media & Reading' },
+  { id: 'industry', title: '仓储与制造', en: 'Warehousing & Manufacturing' },
 ] as const
 
 export const BLOCK_CATEGORIES = [
@@ -229,6 +231,8 @@ export const BLOCK_CATEGORIES = [
   { id: 'finance', title: '金融与资产', en: 'Finance & Markets' },
   { id: 'social', title: '社交与内容', en: 'Social & Marketing' },
   { id: 'life', title: '生活与出行', en: 'Life & Travel' },
+  { id: 'media', title: '影音与阅读', en: 'Media & Reading' },
+  { id: 'site', title: '官网与营销', en: 'Websites & Marketing' },
 ] as const
 
 export const PAGE_CATEGORIES = [

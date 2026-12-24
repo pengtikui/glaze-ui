@@ -1,0 +1,13 @@
+{
+  "新月": "New moon",
+  "蛾眉月": "Waxing crescent",
+  "上弦月": "First quarter",
+  "盈凸月": "Waxing gibbous",
+  "满月": "Full moon",
+  "亏凸月": "Waning gibbous",
+  "下弦月": "Last quarter",
+  "残月": "Waning crescent",
+  "`${name}，照亮 ${lit}%`": "`${name}, ${lit}% lit`",
+  "升 {rise}": "Rise {rise}",
+  "落 {set}": "Set {set}"
+}

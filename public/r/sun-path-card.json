@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sun-path-card",
+  "type": "registry:component",
+  "title": "W74 Sunrise and Sunset (SunPathCard)",
+  "description": "Sunrise and Sunset (W74 · size W) — Day length · path of the sun · sunrise and sunset times",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "life",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/sun-path-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/sun-path-card.tsx",
+      "content": "import { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface SunPathCardProps extends CardTileProps {\n  /** Sunrise as HH:mm */\n  sunrise: string\n  /** Sunset as HH:mm */\n  sunset: string\n  /** Current time as HH:mm */\n  now: string\n  /** Difference in day length to yesterday */\n  change?: string\n}\n\nconst minutes = (time: string) => {\n  const [hour = 0, minute = 0] = time.split(':').map(Number)\n  return hour * 60 + minute\n}\n\nconst HORIZON = 96\n\nexport function SunPathCard({ sunrise, sunset, now, change, size = 'w', tone = 'peach', className, ...props }: SunPathCardProps) {\n  const theme = TILE_THEMES[tone]\n  const rise = minutes(sunrise)\n  const set = minutes(sunset)\n  const noon = (rise + set) / 2\n  const length = set - rise\n\n  // One day as a cosine wave that crosses the horizon at sunrise and sunset\n  const offset = Math.cos((length / 1440) * Math.PI)\n  const height = (time: number) => HORIZON - ((Math.cos(((time - noon) / 720) * Math.PI) - offset) / (1 - offset)) * 72\n  const x = (time: number) => (time / 1440) * 480\n  const curve = Array.from({ length: 97 }, (_, i) => `${i ? 'L' : 'M'}${x(i * 15)} ${height(i * 15).toFixed(1)}`).join('')\n  const current = minutes(now)\n  const up = current >= rise && current <= set\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"sun-path-card\" className={cn('p-0', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-3 px-6 pt-5\">\n        <span className=\"text-3xl font-bold tracking-tight tabular-nums\">\n          {Math.floor(length / 60)}\n          <span className=\"mx-1 text-base font-medium\">小时</span>\n          {length % 60}\n          <span className=\"ml-1 text-base font-medium\">分</span>\n        </span>\n        {change && <span className=\"pt-2 text-sm text-(--tile-soft)\">比昨天 {change}</span>}\n      </div>\n      <svg viewBox=\"0 0 480 140\" preserveAspectRatio=\"none\" role=\"img\" aria-label={`日出 ${sunrise}，日落 ${sunset}，现在 ${now}`} className=\"h-36 w-full\">\n        <path d={`${curve}L480 ${HORIZON}H0Z`} fill={theme.mutedBar} opacity=\"0.55\" />\n        <rect y={HORIZON} width=\"480\" height={140 - HORIZON} fill={theme.accent} />\n        <path d={curve} fill=\"none\" stroke={theme.ink} strokeWidth=\"2\" vectorEffect=\"non-scaling-stroke\" strokeDasharray=\"1 6\" strokeLinecap=\"round\" />\n      </svg>\n      <span\n        aria-hidden\n        className={cn('absolute size-9 -translate-x-1/2 translate-y-1/2 rounded-full', up ? 'bg-(--tile-ink)' : 'bg-glaze-n0/60')}\n        style={{ left: `${Math.round((current / 1440) * 1000) / 10}%`, bottom: `${Math.round(((140 - height(current)) / 140) * 144)}px` }}\n      />\n      <div className=\"absolute inset-x-6 bottom-2.5 flex justify-between text-sm font-medium text-glaze-on-accent tabular-nums\">\n        <span>日出 {sunrise}</span>\n        <span>日落 {sunset}</span>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

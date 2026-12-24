@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "camera-feed-card",
+  "type": "registry:component",
+  "title": "L42 Camera Feed (CameraFeedCard)",
+  "description": "Camera Feed (L42 · size L) — Live picture · pan and tilt pad · zoom",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/status-dot",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "cards",
+    "life",
+    "size-l"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/camera-feed-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/camera-feed-card.tsx",
+      "content": "import * as React from 'react'\nimport { CaretDown, CaretLeft, CaretRight, CaretUp, House, Minus, Plus } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { StatusDot } from '@/components/ui/status-dot'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface CameraFeedCardProps extends Omit<CardTileProps, 'tone'> {\n  /** Camera name */\n  name: string\n  /** Current picture */\n  picture: string\n  /** Clock burned into the picture */\n  timestamp: string\n  /** Called with the new view after every move */\n  onViewChange?: (view: CameraView) => void\n}\n\nexport interface CameraView {\n  /** Left and right, -100 to 100 */\n  pan: number\n  /** Up and down, -100 to 100 */\n  tilt: number\n  /** 1 to 4 */\n  zoom: number\n}\n\nconst HOME: CameraView = { pan: 0, tilt: 0, zoom: 1.4 }\nconst clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))\n\nconst PAD = [\n  { label: '向上', x: 0, y: -1, icon: CaretUp, className: 'top-0 left-1/2 -translate-x-1/2' },\n  { label: '向右', x: 1, y: 0, icon: CaretRight, className: 'top-1/2 right-0 -translate-y-1/2' },\n  { label: '向下', x: 0, y: 1, icon: CaretDown, className: 'bottom-0 left-1/2 -translate-x-1/2' },\n  { label: '向左', x: -1, y: 0, icon: CaretLeft, className: 'top-1/2 left-0 -translate-y-1/2' },\n]\n\n/** Live view with a pan and tilt pad over the picture. */\nexport function CameraFeedCard({ name, picture, timestamp, onViewChange, size = 'l', className, ...props }: CameraFeedCardProps) {\n  const [view, setView] = React.useState(HOME)\n\n  const move = (next: CameraView) => {\n    const limited = { pan: clamp(next.pan, -100, 100), tilt: clamp(next.tilt, -100, 100), zoom: clamp(next.zoom, 1.2, 4) }\n    setView(limited)\n    onViewChange?.(limited)\n  }\n  // How far the enlarged picture can slide before its edge shows, in percent\n  const room = (view.zoom - 1) * 50\n\n  return (\n    <Tile size={size} tone=\"ink\" data-slot=\"camera-feed-card\" className={cn('border-0 p-5', className)} {...props}>\n      <img\n        src={picture}\n        alt={name}\n        className=\"absolute inset-0 size-full object-cover transition-transform duration-500 ease-out motion-reduce:transition-none\"\n        style={{ transform: `translate(${(-view.pan / 100) * room}%, ${(-view.tilt / 100) * room}%) scale(${view.zoom})` }}\n      />\n      <svg aria-hidden viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" className=\"absolute inset-4 size-[calc(100%-2rem)]\" fill=\"none\" stroke=\"var(--glaze-n0)\" strokeWidth=\"2\">\n        <path d=\"M0 8V0H8M92 0H100V8M100 92V100H92M8 100H0V92\" vectorEffect=\"non-scaling-stroke\" />\n      </svg>\n      <div className=\"relative flex items-center justify-between gap-3 p-2\">\n        <span className=\"flex items-center gap-2 rounded-full bg-glaze-ink/70 px-3 py-1.5 text-sm font-medium\">\n          <StatusDot status=\"error\" />\n          {name}\n        </span>\n        <span className=\"rounded-full bg-glaze-ink/70 px-3 py-1.5 font-glaze-mono text-xs\">{timestamp}</span>\n      </div>\n      <div className=\"relative flex items-end justify-between p-2\">\n        <div className=\"flex flex-col rounded-full bg-glaze-ink/70 p-1\">\n          <Button size=\"icon\" variant=\"ghost\" aria-label=\"放大\" disabled={view.zoom >= 4} className=\"text-glaze-n0 hover:bg-glaze-n0/20 hover:text-glaze-n0\" onClick={() => move({ ...view, zoom: view.zoom + 0.4 })}>\n            <Plus size={18} weight=\"bold\" />\n          </Button>\n          <span className=\"py-0.5 text-center text-2xs tabular-nums\">{view.zoom.toFixed(1)}×</span>\n          <Button size=\"icon\" variant=\"ghost\" aria-label=\"缩小\" disabled={view.zoom <= 1.2} className=\"text-glaze-n0 hover:bg-glaze-n0/20 hover:text-glaze-n0\" onClick={() => move({ ...view, zoom: view.zoom - 0.4 })}>\n            <Minus size={18} weight=\"bold\" />\n          </Button>\n        </div>\n        <div role=\"group\" aria-label=\"云台\" className=\"relative size-36 rounded-full bg-glaze-ink/70\">\n          {PAD.map(({ label, x, y, icon: Icon, className: position }) => (\n            <button\n              key={label}\n              type=\"button\"\n              aria-label={label}\n              onClick={() => move({ ...view, pan: view.pan + x * 20, tilt: view.tilt + y * 20 })}\n              className={cn('absolute flex size-12 cursor-pointer items-center justify-center rounded-full outline-none hover:bg-glaze-n0/20 focus-visible:ring-2 focus-visible:ring-glaze-n0 active:bg-glaze-n0/35', position)}\n            >\n              <Icon size={18} weight=\"bold\" />\n            </button>\n          ))}\n          <button\n            type=\"button\"\n            aria-label=\"回到初始位置\"\n            onClick={() => move(HOME)}\n            className=\"absolute inset-0 m-auto flex size-12 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500\"\n          >\n            <House size={18} weight=\"fill\" />\n          </button>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

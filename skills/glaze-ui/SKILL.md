@@ -11,9 +11,9 @@ Glaze is a React 19 design system built on **Base UI 1.10**, **Tailwind CSS v4**
 
 Before writing custom markup or styling a `<Tile>` from scratch, **read `references/catalog-compact.md` first** and search in this exact top-down order:
 
-1. **Pages (31)** — Full-screen reference layouts, navigation shells, and curated palette examples.
-2. **Blocks (70)** — Complete business workflows (Auth, KPI overview, CRUD table + drawer, Pricing, Billing, RBAC, Audit log, Approvals, Kanban, Gantt chart, AI workbench, Stock trading, Checkout, Order fulfillment, Incident ops, Creator hub, etc.).
-3. **Cards (210)** — Specialized Bento tiles across `S` (1×1), `W` (2×1), `T` (1×2), `L` (2×2), and `F` (full-width). Never rebuild KPI cards, sparkline metrics, rings, gauges, weather, power flow, order tracking, API keys, approval cards, polls, countdowns, event tickets, membership codes, or AI cards by hand.
+1. **Pages (41)** — Full-screen reference layouts, navigation shells, and curated palette examples.
+2. **Blocks (90)** — Complete business workflows (Auth, KPI overview, CRUD table + drawer, Pricing, Billing, RBAC, Audit log, Approvals, Kanban, Gantt chart, AI workbench, Stock trading, Checkout, Order fulfillment, Incident ops, Creator hub, etc.).
+3. **Cards (242)** — Specialized Bento tiles across `S` (1×1), `W` (2×1), `T` (1×2), `L` (2×2), and `F` (full-width). Never rebuild KPI cards, sparkline metrics, rings, gauges, weather, power flow, order tracking, API keys, approval cards, polls, countdowns, event tickets, membership codes, or AI cards by hand.
 4. **UI Components (144)** — Atomic primitives, forms, overlays, navigation, 18 charts, 17 AI elements, and 6 topology primitives. Never rebuild carousels, image lightboxes, @-mention or slash menus, time inputs, week / month / quarter / year pickers, color pickers, emoji pickers, phone / card / IBAN inputs, QR codes, barcodes, sortable lists, floating panels, scrub sliders, swipe-to-confirm controls, globes, confetti, one-question-at-a-time forms, or +N overflow rows by hand. Only compose `<Tile>` + UI components when no Block or Card covers the requirement.
 
 When choosing between similar controls or checking anti-reinvention mappings, read `references/selection-guide.md`.

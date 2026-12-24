@@ -1,0 +1,18 @@
+{
+  "阿宁": "Annie",
+  "老周": "Joe",
+  "汤圆": "Mochi",
+  "外婆": "Grandma",
+  "谁在用？": "Who’s here?",
+  "示例密码 1234": "Sample PIN: 1234",
+  "试错太多次，${lockLeft} 秒后再试": "Too many tries. Try again in ${lockLeft} seconds",
+  "密码不对，还能试 ${maxAttempts - attempts} 次": "Wrong PIN. Tries left: ${maxAttempts - attempts}",
+  "返回": "Back",
+  "访客模式": "Guest mode",
+  "${profile?.name}，欢迎回来": "Welcome back, ${profile?.name}",
+  "换个账号": "Switch profile",
+  "${profile.name}的密码": "PIN for ${profile.name}",
+  "第 ${index + 1} 位": "Digit ${index + 1}",
+  "正在核对": "Checking",
+  "以访客身份进入": "Continue as guest"
+}

@@ -1,0 +1,6 @@
+{
+  "已开门": "Unlocked",
+  "密码不对": "Wrong code",
+  "`已输入 ${code.length} 位，共 ${length} 位`": "`${code.length} of ${length} digits entered`",
+  "删除": "Delete"
+}

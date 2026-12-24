@@ -1,4 +1,4 @@
-# Glaze 31 Full Application Pages
+# Glaze 41 Full Application Pages
 
 Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs frame) or installed via shadcn CLI.
 
@@ -35,3 +35,13 @@ Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs fra
 | 29 | Trip Planner (`TripPlannerPage`) | life | restrained / `monochrome-pro` | `/view/pages/trip-planner` | `npx shadcn@latest add @glaze/page-trip-planner` | Day-by-day plan with hotel, flight, and budget. |
 | 30 | Weekly Health Report (`HealthReportPage`) | life | restrained / `monochrome-pro` | `/view/pages/health-report` | `npx shadcn@latest add @glaze/page-health-report` | A week of steps, sleep, heart rate, and exercise. |
 | 31 | SQL Console (`SqlConsolePage`) | ops | restrained / `monochrome-pro` | `/view/pages/sql-console` | `npx shadcn@latest add @glaze/page-sql-console` | Schema tree, SQL editor, result table, and chart. |
+| 32 | Music Player (`MusicPlayerPage`) | life | harmonious / `glaze-studio` | `/view/pages/music-player` | `npx shadcn@latest add @glaze/page-music-player` | A spinning record, synced lyrics, and an album shelf. |
+| 33 | Magazine (`MagazinePage`) | site | expressive / `warm-editorial` | `/view/pages/magazine` | `npx shadcn@latest add @glaze/page-magazine` | Masthead, lead story, feature band, and an article index. |
+| 34 | Stay Booking (`StayBookingPage`) | life | expressive / `botanical` | `/view/pages/stay-booking` | `npx shadcn@latest add @glaze/page-stay-booking` | Photo mosaic, rooms, a map of the area, and booking. |
+| 35 | Portfolio (`PortfolioPage`) | site | expressive / `pastel-bento` | `/view/pages/portfolio` | `npx shadcn@latest add @glaze/page-portfolio` | Poster-size opener, stacked full-screen projects, and a contact form. |
+| 36 | Event Invitation (`EventInvitePage`) | life | expressive / `warm-editorial` | `/view/pages/event-invite` | `npx shadcn@latest add @glaze/page-event-invite` | Cover, countdown, schedule, dress colors, and RSVP. |
+| 37 | Self-Order Kiosk (`KioskOrderPage`) | commerce | expressive / `warm-editorial` | `/view/pages/kiosk-order` | `npx shadcn@latest add @glaze/page-kiosk-order` | Touchscreen ordering in a restaurant, from menu to pickup number. |
+| 38 | Design Editor (`DesignEditorPage`) | app | harmonious / `glaze-studio` | `/view/pages/design-editor` | `npx shadcn@latest add @glaze/page-design-editor` | A poster artboard with floating layer and property panels. |
+| 39 | Factory Wall Board (`FactoryBoardPage`) | ops | harmonious / `mineral-cool` | `/view/pages/factory-board` | `npx shadcn@latest add @glaze/page-factory-board` | A wall display beside the line: output, stations, and help calls. |
+| 40 | Learning Path (`LearningPathPage`) | life | expressive / `pastel-bento` | `/view/pages/learning-path` | `npx shadcn@latest add @glaze/page-learning-path` | A language course you follow lesson by lesson along a trail. |
+| 41 | Delivery Dispatch (`DispatchMapPage`) | ops | harmonious / `mineral-cool` | `/view/pages/dispatch-map` | `npx shadcn@latest add @glaze/page-dispatch-map` | A full-screen map for tracking couriers and assigning orders. |

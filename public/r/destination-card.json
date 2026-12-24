@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "destination-card",
+  "type": "registry:component",
+  "title": "T34 Destination (DestinationCard)",
+  "description": "Destination (T34 · size T) — Full-bleed picture · place and region · price · save",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "cards",
+    "travel",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/destination-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/destination-card.tsx",
+      "content": "import * as React from 'react'\nimport { Heart } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface DestinationCardProps extends Omit<CardTileProps, 'tone'> {\n  /** Picture that fills the card */\n  picture: string\n  name: string\n  /** Country or region */\n  region?: string\n  /** Price with currency, e.g. `¥1,280` */\n  price?: string\n  /** Label of the main button */\n  action?: string\n  defaultSaved?: boolean\n  onSavedChange?: (saved: boolean) => void\n  /** Called when the main button is clicked */\n  onOpen?: () => void\n}\n\n/** The picture is the card; text sits on a scrim at the bottom. */\nexport function DestinationCard({\n  picture,\n  name,\n  region,\n  price,\n  action = '看行程',\n  defaultSaved = false,\n  onSavedChange,\n  onOpen,\n  size = 't',\n  className,\n  ...props\n}: DestinationCardProps) {\n  const [saved, setSaved] = React.useState(defaultSaved)\n\n  return (\n    <Tile size={size} tone=\"ink\" data-slot=\"destination-card\" className={cn('justify-between border-0 p-5', className)} {...props}>\n      <img src={picture} alt=\"\" className=\"absolute inset-0 size-full object-cover\" />\n      <span aria-hidden className=\"absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-glaze-ink via-glaze-ink/60 to-transparent\" />\n      <Button\n        size=\"icon\"\n        variant=\"dark-surface\"\n        aria-label={saved ? '取消收藏' : '收藏'}\n        aria-pressed={saved}\n        className=\"relative ml-auto bg-glaze-ink/45 hover:bg-glaze-ink/60\"\n        onClick={() => {\n          setSaved(!saved)\n          onSavedChange?.(!saved)\n        }}\n      >\n        <Heart size={18} weight={saved ? 'fill' : 'bold'} />\n      </Button>\n      <div className=\"relative flex flex-col gap-4\">\n        <div className=\"flex flex-col\">\n          {region && <span className=\"text-sm\">{region}</span>}\n          <span className=\"font-glaze-display text-4xl font-semibold tracking-tight\">{name}</span>\n        </div>\n        <div className=\"flex items-center justify-between gap-3\">\n          {price && (\n            <span className=\"text-base font-semibold tabular-nums\">\n              {price}\n              <span className=\"ml-1 text-xs font-normal\">起</span>\n            </span>\n          )}\n          <Button className=\"bg-glaze-n0 text-glaze-n900 hover:bg-glaze-n50\" onClick={onOpen}>\n            {action}\n          </Button>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

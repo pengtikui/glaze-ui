@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stamp-reward-card",
+  "type": "registry:component",
+  "title": "W71 Stamp Card (StampRewardCard)",
+  "description": "Stamp Card (W71 · size W) — Shop · stamps · how many are left for the reward",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "commerce",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/stamp-reward-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/stamp-reward-card.tsx",
+      "content": "import * as React from 'react'\nimport { Coffee, Gift } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface StampRewardCardProps extends CardTileProps {\n  /** Shop name */\n  shop: string\n  /** What a full card is worth */\n  reward: string\n  /** Stamps needed; the last spot is the reward */\n  total?: number\n  /** Stamps collected at first */\n  defaultStamps?: number\n  /** Icon pressed onto each collected spot */\n  icon?: React.ReactNode\n  /** Called when a full card is redeemed; the card then starts over */\n  onRedeem?: () => void\n}\n\n/** Slight turns, so the stamps look pressed by hand */\nconst TURNS = [-14, 9, -6, 16, -10, 5, -18, 12, -4, 8]\n\nexport function StampRewardCard({\n  shop,\n  reward,\n  total = 10,\n  defaultStamps = 0,\n  icon = <Coffee weight=\"fill\" />,\n  onRedeem,\n  size = 'w',\n  tone = 'peach',\n  className,\n  ...props\n}: StampRewardCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [stamps, setStamps] = React.useState(defaultStamps)\n  const full = stamps >= total\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"stamp-reward-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-3\">\n        <span className=\"font-glaze-display text-xl font-semibold\">{shop}</span>\n        {full ? (\n          <Button\n            size=\"sm\"\n            variant={theme.dark ? 'dark-surface' : 'primary'}\n            onClick={() => {\n              setStamps(0)\n              onRedeem?.()\n            }}\n          >\n            兑换{reward}\n          </Button>\n        ) : (\n          <span className=\"pt-1 text-sm text-(--tile-soft)\">\n            还差 {total - stamps} 个换{reward}\n          </span>\n        )}\n      </div>\n      <ol\n        className=\"m-0 grid list-none gap-3 p-0\"\n        style={{ gridTemplateColumns: `repeat(${Math.ceil(total / 2)}, minmax(0, 1fr))` }}\n        aria-label={`已集 ${stamps} 个，共 ${total} 个`}\n      >\n        {Array.from({ length: total }, (_, i) => {\n          const stamped = i < stamps\n          const last = i === total - 1\n          return (\n            <li\n              key={i}\n              className=\"flex aspect-square w-full max-w-14 items-center justify-center justify-self-center rounded-full text-sm tabular-nums [&_svg]:size-7\"\n              style={\n                stamped\n                  ? { backgroundColor: theme.accent, color: theme.bg, rotate: `${TURNS[i % TURNS.length]}deg` }\n                  : { boxShadow: `inset 0 0 0 2px ${last ? theme.accent : theme.mutedBar}`, color: last ? theme.accent : theme.soft }\n              }\n            >\n              {stamped ? icon : last ? <Gift weight=\"fill\" aria-label={reward} /> : i + 1}\n            </li>\n          )\n        })}\n      </ol>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

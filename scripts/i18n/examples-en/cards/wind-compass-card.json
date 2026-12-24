@@ -1,0 +1,10 @@
+{
+  "'北', '东北', '东', '东南', '南', '西南', '西', '西北'": "'N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'",
+  "label: '北'": "label: 'N'",
+  "label: '东'": "label: 'E'",
+  "label: '南'": "label: 'S'",
+  "label: '西'": "label: 'W'",
+  "`${direction}风 ${speed} ${unit}`": "`${direction} wind, ${speed} ${unit}`",
+  "{direction}风": "{direction}",
+  "阵风 {gust}": "Gusts {gust}"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "photo-carousel-card",
+  "type": "registry:component",
+  "title": "L41 Photo Carousel (PhotoCarouselCard)",
+  "description": "Photo Carousel (L41 · size L) — Edge-to-edge pictures · album name · click to enlarge",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/carousel",
+    "@glaze/lightbox",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "cards",
+    "media",
+    "size-l"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/photo-carousel-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/photo-carousel-card.tsx",
+      "content": "import { cn } from 'cn'\nimport { Carousel, CarouselContent, CarouselIndicators, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel'\nimport { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface PhotoCarouselCardProps extends Omit<CardTileProps, 'tone'> {\n  /** Album name */\n  title: string\n  /** Place or date below the name */\n  meta?: string\n  photos: CarouselPhoto[]\n}\n\nexport interface CarouselPhoto {\n  src: string\n  alt: string\n  caption?: string\n}\n\n/** Pictures run edge to edge; swipe to browse, click to enlarge. */\nexport function PhotoCarouselCard({ title, meta, photos, size = 'l', className, ...props }: PhotoCarouselCardProps) {\n  return (\n    <Tile size={size} tone=\"ink\" data-slot=\"photo-carousel-card\" className={cn('border-0 p-0', className)} {...props}>\n      <Lightbox loop>\n        <Carousel aria-label={title} opts={{ loop: true }} className=\"absolute inset-0 gap-0 [&_[data-slot=carousel-content]]:h-full [&_[data-slot=carousel-viewport]]:h-full\">\n          <CarouselContent className=\"ml-0\">\n            {photos.map((photo) => (\n              <CarouselItem key={photo.alt} className=\"pl-0\">\n                <LightboxTrigger href={photo.src} caption={photo.caption ?? photo.alt} className=\"size-full rounded-none focus-visible:ring-inset\">\n                  <img src={photo.src} alt={photo.alt} draggable={false} className=\"size-full object-cover\" />\n                </LightboxTrigger>\n              </CarouselItem>\n            ))}\n          </CarouselContent>\n          <span aria-hidden className=\"pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-glaze-ink to-transparent\" />\n          <div className=\"pointer-events-none absolute inset-x-6 bottom-6 flex items-end justify-between gap-4\">\n            <div className=\"flex min-w-0 flex-col\">\n              <span className=\"truncate font-glaze-display text-2xl font-semibold tracking-tight\">{title}</span>\n              {meta && <span className=\"truncate text-sm\">{meta}</span>}\n            </div>\n            <div className=\"pointer-events-auto flex shrink-0 gap-2\">\n              <CarouselPrevious variant=\"dark-surface\" />\n              <CarouselNext variant=\"dark-surface\" />\n            </div>\n          </div>\n          <CarouselIndicators className=\"absolute inset-x-0 top-4 [&_[data-slot=carousel-indicator]]:bg-glaze-n0/50 [&_[data-slot=carousel-indicator][data-active]]:bg-glaze-n0\" />\n        </Carousel>\n      </Lightbox>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

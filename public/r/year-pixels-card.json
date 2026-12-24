@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "year-pixels-card",
+  "type": "registry:component",
+  "title": "L45 Year in Pixels (YearPixelsCard)",
+  "description": "Year in Pixels (L45 · size L) — One pixel per day · year picker · filter by level",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens",
+    "@glaze/year-picker"
+  ],
+  "categories": [
+    "cards",
+    "health",
+    "size-l"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/year-pixels-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/year-pixels-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { YearPicker, YearPickerCalendar, YearPickerContent, YearPickerTrigger } from '@/components/ui/year-picker'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface YearPixelsCardProps extends CardTileProps {\n  title: string\n  /** What the colors stand for */\n  levels: YearPixelLevel[]\n  /** Level index per day of the year, starting January 1; `null` for no entry */\n  getDays: (year: number) => readonly (number | null)[]\n  /** Year shown at first */\n  defaultYear: number\n  /** Called when a day is clicked */\n  onDaySelect?: (date: Date, level: number | null) => void\n}\n\nexport interface YearPixelLevel {\n  label: string\n  hue: Hue\n}\n\n/** One pixel per day: months run down, days run across. */\nexport function YearPixelsCard({\n  title,\n  levels,\n  getDays,\n  defaultYear,\n  onDaySelect,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: YearPixelsCardProps) {\n  const [year, setYear] = React.useState(defaultYear)\n  const [filter, setFilter] = React.useState<number | null>(null)\n  const days = React.useMemo(() => getDays(year), [getDays, year])\n  const counts = levels.map((_, level) => days.filter((day) => day === level).length)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"year-pixels-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"text-xl font-semibold\">{title}</span>\n        <YearPicker value={new Date(year, 0, 1)} onValueChange={(date) => date && setYear(date.getFullYear())}>\n          <YearPickerTrigger size=\"sm\" className=\"w-32\" />\n          <YearPickerContent align=\"end\">\n            <YearPickerCalendar disabled={{ after: new Date(defaultYear, 11, 31) }} />\n          </YearPickerContent>\n        </YearPicker>\n      </div>\n      <div className=\"flex flex-1 flex-col gap-1\">\n        {Array.from({ length: 12 }, (_, month) => {\n          const length = new Date(year, month + 1, 0).getDate()\n          const start = Math.round((Date.UTC(year, month, 1) - Date.UTC(year, 0, 1)) / 86_400_000)\n          return (\n            <div key={month} className=\"flex min-h-5 flex-1 items-center gap-1\">\n              <span className=\"w-5 shrink-0 text-2xs text-(--tile-soft) tabular-nums\">{month + 1}</span>\n              <div className=\"grid flex-1 self-stretch gap-0.5\" style={{ gridTemplateColumns: 'repeat(31, minmax(0, 1fr))' }}>\n                {Array.from({ length }, (_, day) => {\n                  const level = days[start + day] ?? null\n                  const item = level === null ? undefined : levels[level]\n                  return (\n                    <button\n                      key={day}\n                      type=\"button\"\n                      tabIndex={-1}\n                      aria-label={`${month + 1} 月 ${day + 1} 日${item ? ` ${item.label}` : ''}`}\n                      title={`${month + 1} 月 ${day + 1} 日${item ? ` ${item.label}` : ''}`}\n                      onClick={() => onDaySelect?.(new Date(year, month, day + 1), level)}\n                      className=\"cursor-pointer rounded-xs transition-opacity hover:opacity-70\"\n                      style={{\n                        backgroundColor: item ? HUE_PALETTES[item.hue][500] : 'var(--tile-track)',\n                        opacity: filter !== null && filter !== level ? 0.15 : undefined,\n                      }}\n                    />\n                  )\n                })}\n              </div>\n            </div>\n          )\n        })}\n      </div>\n      <div className=\"flex flex-wrap gap-1\">\n        {levels.map((level, i) => (\n          <button\n            key={level.label}\n            type=\"button\"\n            aria-pressed={filter === i}\n            onClick={() => setFilter(filter === i ? null : i)}\n            className=\"flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs outline-none hover:bg-(--tile-track) focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-(--tile-track)\"\n          >\n            <span className=\"size-3 rounded-xs\" style={{ backgroundColor: HUE_PALETTES[level.hue][500] }} />\n            {level.label}\n            <span className=\"text-(--tile-soft) tabular-nums\">{counts[i]}</span>\n          </button>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

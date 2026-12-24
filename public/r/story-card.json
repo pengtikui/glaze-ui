@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "story-card",
+  "type": "registry:component",
+  "title": "T35 Story (StoryCard)",
+  "description": "Story (T35 · size T) — Full-bleed picture · segmented progress · moves on by itself",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/avatar",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "social",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/story-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/story-card.tsx",
+      "content": "import * as React from 'react'\nimport { Pause, Play } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport type { Hue } from '@/lib/tokens'\n\nexport interface StoryCardProps extends Omit<CardTileProps, 'tone'> {\n  author: string\n  authorHue?: Hue\n  frames: StoryFrame[]\n  /** Seconds each picture stays */\n  interval?: number\n  /** Whether it plays on its own at first */\n  defaultPlaying?: boolean\n  /** Called when another picture shows */\n  onFrameChange?: (index: number) => void\n}\n\nexport interface StoryFrame {\n  picture: string\n  caption: string\n  /** Time since posting */\n  time: string\n}\n\nconst TICK = 100\n\n/** Tap the right half for the next picture, the left half for the one before. */\nexport function StoryCard({\n  author,\n  authorHue = 'accent',\n  frames,\n  interval = 5,\n  defaultPlaying = true,\n  onFrameChange,\n  size = 't',\n  className,\n  ...props\n}: StoryCardProps) {\n  const [index, setIndex] = React.useState(0)\n  const [elapsed, setElapsed] = React.useState(0)\n  const [playing, setPlaying] = React.useState(defaultPlaying)\n  const frame = frames[index]!\n\n  const go = (step: number) => {\n    const next = (index + step + frames.length) % frames.length\n    setIndex(next)\n    setElapsed(0)\n    onFrameChange?.(next)\n  }\n  const latestGo = React.useRef(go)\n  latestGo.current = go\n\n  // Moving on by itself is motion too: leave it to the reader who asked for less\n  React.useEffect(() => {\n    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false)\n  }, [])\n\n  React.useEffect(() => {\n    if (!playing) return\n    if (elapsed >= interval * 1000) {\n      latestGo.current(1)\n      return\n    }\n    const timer = window.setTimeout(() => setElapsed((current) => current + TICK), TICK)\n    return () => window.clearTimeout(timer)\n  }, [playing, elapsed, interval])\n\n  return (\n    <Tile size={size} tone=\"ink\" data-slot=\"story-card\" className={cn('border-0 p-4', className)} {...props}>\n      <img key={index} src={frame.picture} alt=\"\" className=\"absolute inset-0 size-full object-cover transition-opacity duration-300 starting:opacity-0\" />\n      <span aria-hidden className=\"absolute inset-x-0 top-0 h-32 bg-linear-to-b from-glaze-ink/80 to-transparent\" />\n      <span aria-hidden className=\"absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-glaze-ink to-transparent\" />\n      <button type=\"button\" aria-label=\"上一张\" onClick={() => go(-1)} className=\"absolute inset-y-0 left-0 w-1/3 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset\" />\n      <button type=\"button\" aria-label=\"下一张\" onClick={() => go(1)} className=\"absolute inset-y-0 right-0 w-2/3 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset\" />\n\n      <div className=\"pointer-events-none relative flex flex-col gap-3\">\n        <div className=\"flex gap-1\" role=\"img\" aria-label={`第 ${index + 1} / ${frames.length} 张`}>\n          {frames.map((_, i) => (\n            <span key={i} className=\"h-1 flex-1 overflow-hidden rounded-full bg-glaze-n0/35\">\n              <span\n                className=\"block h-full rounded-full bg-glaze-n0\"\n                style={{ width: i < index ? '100%' : i === index ? `${(elapsed / (interval * 1000)) * 100}%` : 0 }}\n              />\n            </span>\n          ))}\n        </div>\n        <div className=\"flex items-center gap-2.5\">\n          <Avatar size=\"sm\" hue={authorHue}>\n            <AvatarFallback>{author.slice(0, 1)}</AvatarFallback>\n          </Avatar>\n          <span className=\"min-w-0 flex-1 truncate text-sm font-medium\">\n            {author}\n            <span className=\"ml-2 text-xs font-normal\">{frame.time}</span>\n          </span>\n          <button\n            type=\"button\"\n            aria-label={playing ? '暂停' : '播放'}\n            onClick={() => setPlaying(!playing)}\n            className=\"glaze-hit-area pointer-events-auto flex size-8 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0\"\n          >\n            {playing ? <Pause size={18} weight=\"fill\" /> : <Play size={18} weight=\"fill\" />}\n          </button>\n        </div>\n      </div>\n      <p className=\"pointer-events-none relative m-0 text-lg font-semibold text-pretty\">{frame.caption}</p>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

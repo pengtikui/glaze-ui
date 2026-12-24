@@ -1,0 +1,3 @@
+{
+  "`${month + 1} 月 ${day + 1} 日${item": "`${month + 1}/${day + 1}${item"
+}

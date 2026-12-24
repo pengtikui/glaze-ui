@@ -1,9 +1,9 @@
-# Glaze Compact Catalog (31 Pages · 70 Blocks · 210 Cards · 144 UI)
+# Glaze Compact Catalog (41 Pages · 90 Blocks · 242 Cards · 144 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
 
-## 1. Pages (31)
+## 1. Pages (41)
 
 - `page-mail-desk` (`MailDeskPage`, app, restrained/monochrome-pro): Three-pane mail interface with built-in notification center and approval queue.
 - `page-calendar-planner` (`CalendarPlannerPage`, workspace, restrained/monochrome-pro): Weekly calendar, public booking page, shift roster, and project schedule.
@@ -36,13 +36,24 @@
 - `page-trip-planner` (`TripPlannerPage`, life, restrained/monochrome-pro): Day-by-day plan with hotel, flight, and budget.
 - `page-health-report` (`HealthReportPage`, life, restrained/monochrome-pro): A week of steps, sleep, heart rate, and exercise.
 - `page-sql-console` (`SqlConsolePage`, ops, restrained/monochrome-pro): Schema tree, SQL editor, result table, and chart.
+- `page-music-player` (`MusicPlayerPage`, life, harmonious/glaze-studio): A spinning record, synced lyrics, and an album shelf.
+- `page-magazine` (`MagazinePage`, site, expressive/warm-editorial): Masthead, lead story, feature band, and an article index.
+- `page-stay-booking` (`StayBookingPage`, life, expressive/botanical): Photo mosaic, rooms, a map of the area, and booking.
+- `page-portfolio` (`PortfolioPage`, site, expressive/pastel-bento): Poster-size opener, stacked full-screen projects, and a contact form.
+- `page-event-invite` (`EventInvitePage`, life, expressive/warm-editorial): Cover, countdown, schedule, dress colors, and RSVP.
+- `page-kiosk-order` (`KioskOrderPage`, commerce, expressive/warm-editorial): Touchscreen ordering in a restaurant, from menu to pickup number.
+- `page-design-editor` (`DesignEditorPage`, app, harmonious/glaze-studio): A poster artboard with floating layer and property panels.
+- `page-factory-board` (`FactoryBoardPage`, ops, harmonious/mineral-cool): A wall display beside the line: output, stations, and help calls.
+- `page-learning-path` (`LearningPathPage`, life, expressive/pastel-bento): A language course you follow lesson by lesson along a trail.
+- `page-dispatch-map` (`DispatchMapPage`, ops, harmonious/mineral-cool): A full-screen map for tracking couriers and assigning orders.
 
-## 2. Blocks (70)
+## 2. Blocks (90)
 
 ### Blocks — Auth & Onboarding
 - `auth-login-block` (`AuthLoginBlock`): Split-screen sign-in form supporting password, verification code, and Passkey.
 - `auth-onboarding-wizard-block` (`AuthOnboardingWizardBlock`): Four-step workspace setup wizard: account, team size, member invites, and activation pass.
 - `auth-security-recovery-block` (`AuthSecurityRecoveryBlock`): OTP verification, Passkey credentials, and active device session revocation.
+- `auth-profile-select-block` (`AuthProfileSelectBlock`): Choose a profile on a shared device and enter its PIN.
 
 ### Blocks — Analytics & Data
 - `dashboard-kpi-overview-block` (`DashboardKpiOverviewBlock`): Top-of-dashboard KPI card row with synchronized date range switching.
@@ -52,6 +63,7 @@
 - `analytics-growth-block` (`AnalyticsGrowthBlock`): Time-window switcher driving cohort retention, A/B experiments, funnel, and regional breakdown.
 - `analytics-financial-report-block` (`AnalyticsFinancialReportBlock`): Quarterly P&L waterfall, revenue Sankey flow, and cost treemap breakdown.
 - `dashboard-command-search-block` (`DashboardCommandSearchBlock`): Dark command bar, resource type filters, grouped results, and live right-side preview.
+- `dashboard-period-report-block` (`DashboardPeriodReportBlock`): A print-style revenue report by week, month, quarter or year.
 
 ### Blocks — Workspace & Projects
 - `calendar-booking-block` (`CalendarBookingBlock`): End-to-end scheduling flow to pick a date, select a time slot, and confirm details.
@@ -68,6 +80,10 @@
 - `workspace-review-comments-block` (`WorkspaceReviewCommentsBlock`): Threaded document review comments with open/resolved filter, likes, and inline replies.
 - `workspace-customer-profile-block` (`WorkspaceCustomerProfileBlock`): Contact details, open deals, and follow-ups.
 - `workspace-leave-request-block` (`WorkspaceLeaveRequestBlock`): Pick a type and dates to request leave.
+- `workspace-doc-editor-block` (`WorkspaceDocEditorBlock`): A paper-style document editor with a menu bar, formatting toolbar and comments.
+- `workspace-spreadsheet-block` (`WorkspaceSpreadsheetBlock`): A monthly budget sheet with working formulas and weekly spending.
+- `workspace-org-chart-block` (`WorkspaceOrgChartBlock`): A company org chart laid out by reporting line.
+- `workspace-locale-preview-block` (`WorkspaceLocalePreviewBlock`): Source and translation side by side on two phones.
 
 ### Blocks — AI & Agents
 - `ai-chat-workbench-block` (`AiChatWorkbenchBlock`): Split AI chat and artifact preview workbench with a draggable divider.
@@ -76,6 +92,7 @@
 - `ai-eval-guardrail-block` (`AiEvalGuardrailBlock`): Primary route benchmarks, PII/injection guardrails, clarifying prompts, and voice interaction.
 - `ai-prompt-playground-block` (`AiPromptPlaygroundBlock`): Side-by-side dual-model prompt runner with system prompt, temperature, latency, and cost comparison.
 - `ai-meeting-notes-block` (`AiMeetingNotesBlock`): Key points, action items, and a transcript.
+- `ai-code-review-block` (`AiCodeReviewBlock`): Go through AI changes one at a time, then merge.
 
 ### Blocks — Ops & Engineering
 - `topology-health-panel-block` (`TopologyHealthPanelBlock`): Service topology map paired with health metrics and fault simulation.
@@ -85,6 +102,7 @@
 - `ops-status-page-block` (`OpsStatusPageBlock`): Public uptime and incident updates.
 - `ops-log-search-block` (`OpsLogSearchBlock`): Log search with a volume histogram.
 - `ops-feature-flags-block` (`OpsFeatureFlagsBlock`): Flags and rollout by environment.
+- `ops-workflow-builder-block` (`OpsWorkflowBuilderBlock`): Build an automated workflow on a canvas and test it.
 
 ### Blocks — Settings & Admin
 - `settings-account-block` (`SettingsAccountBlock`): Account profile, two-factor authentication, and notification preferences.
@@ -115,6 +133,7 @@
 - `finance-transaction-list-block` (`FinanceTransactionListBlock`): Income and spending by day with a category breakdown.
 - `finance-invoice-block` (`FinanceInvoiceBlock`): An invoice with its payment actions.
 - `finance-expense-claim-block` (`FinanceExpenseClaimBlock`): Enter expenses line by line and submit them for approval.
+- `finance-chart-analysis-block` (`FinanceChartAnalysisBlock`): A dark candlestick chart with averages, volume and price alerts.
 
 ### Blocks — Social & Marketing
 - `social-creator-hub-block` (`SocialCreatorHubBlock`): Creator bio card, multi-platform follower grid, portfolio gallery, audience trend, and tipping.
@@ -122,14 +141,29 @@
 - `social-landing-showcase-block` (`SocialLandingShowcaseBlock`): Bento hero header, four feature tiles, customer review wall, and bottom CTA banner.
 - `social-help-center-block` (`SocialHelpCenterBlock`): Searchable frequently asked questions.
 - `social-changelog-block` (`SocialChangelogBlock`): Product updates by version.
+- `social-live-room-block` (`SocialLiveRoomBlock`): A live stream with chat, gifts and a featured product.
 
 ### Blocks — Life & Travel
 - `life-course-outline-block` (`LifeCourseOutlineBlock`): Chapters beside the current lesson.
 - `life-workout-session-block` (`LifeWorkoutSessionBlock`): Log weight and reps set by set.
 - `life-flight-search-block` (`LifeFlightSearchBlock`): Route search with a list of flights.
 - `life-event-registration-block` (`LifeEventRegistrationBlock`): Event details, agenda, and tickets.
+- `life-stay-search-block` (`LifeStaySearchBlock`): Search by place, dates, and guests, with results on a map.
+- `life-clinic-booking-block` (`LifeClinicBookingBlock`): Book a doctor by department, day, and time.
+- `life-intake-form-block` (`LifeIntakeFormBlock`): A three-part check-in form for clinic visits.
 
-## 3. Cards (210)
+### Blocks — Media & Reading
+- `media-photo-wall-block` (`MediaPhotoWallBlock`): Photos of mixed heights that open full size.
+- `media-magazine-block` (`MediaMagazineBlock`): Lead story, ranking, and articles in newspaper columns.
+- `media-stream-shelf-block` (`MediaStreamShelfBlock`): A large still above rows of posters that scroll sideways.
+
+### Blocks — Websites & Marketing
+- `site-header-block` (`SiteHeaderBlock`): Navigation with dropdown panels above a large headline.
+- `site-testimonials-block` (`SiteTestimonialsBlock`): Customer quotes in large type, one at a time.
+- `site-footer-block` (`SiteFooterBlock`): Dark footer with the brand name across the bottom.
+- `site-survey-block` (`SiteSurveyBlock`): A satisfaction survey with one question per screen.
+
+## 3. Cards (242)
 
 ### Cards — Metrics & KPI
 - `metric-card` (S2 S, `MetricCard`): KPI Metric — Label · primary figure · unit · icon
@@ -170,6 +204,7 @@
 - `treemap-card` (L27 L, `TreemapCard`): Treemap — Proportional area blocks for storage, market cap, or cost share
 - `geo-region-card` (L34 L, `GeoRegionCard`): Regional Distribution — Region code badges · proportional bars · values and YoY change
 - `globe-visitors-card` (L35 L, `GlobeVisitorsCard`): Live Visitors — People online · list of cities · draggable globe
+- `sunburst-card` (L44 L, `SunburstCard`): Sunburst — Two rings of shares · items per group
 - `interactive-analytics-card` (F12 F, `InteractiveAnalyticsCard`): Multi-View Analytics — Instant area/line/bar switcher · 3-KPI summary strip
 - `cohort-retention-card` (F20 F, `CohortRetentionCard`): Cohort Retention — Weekly/monthly cohort retention heatmap table
 
@@ -214,8 +249,10 @@
 - `command-launcher-card` (W13 W, `CommandLauncherCard`): Command Search — Inline fuzzy command filtering and execution
 - `otp-verify-card` (W28 W, `OtpVerifyCard`): Two-Factor Verify — 6-digit verification code input with live validation
 - `file-dropzone-card` (W44 W, `FileDropzoneCard`): File Dropzone — Drag-and-drop area · format limit note · queued file list
+- `palette-strip-card` (W77 W, `PaletteStripCard`): Color Palette — Five color strips · lock and shuffle · click to copy
 - `quick-settings-card` (T11 T, `QuickSettingsCard`): Quick Settings — Multiple live Switch preference rows
 - `photo-adjust-card` (T24 T, `PhotoAdjustCard`): Photo Adjustments — Photo preview · exposure, contrast, and saturation · reset
+- `keypad-card` (T39 T, `KeypadCard`): Door Keypad — Code dots · number keys · opened and wrong states
 - `quick-form-card` (L19 L, `QuickFormCard`): Quick Form — Lightweight ticket submission with live validation
 - `command-palette-bar-card` (F10 F, `CommandPaletteBarCard`): Command Bar — Dark command trigger bar · ⌘K palette dialog
 
@@ -305,6 +342,7 @@
 - `social-links-stack-card` (T16 T, `SocialLinksStackCard`): Link Stack — Avatar header · stacked pill links · social icon footer
 - `social-presence-list-card` (T17 T, `SocialPresenceListCard`): Multi-Platform Presence — Overall availability status · live platform activity and follower rows
 - `social-milestone-feed-card` (T18 T, `SocialMilestoneFeedCard`): Follower Milestones — Cross-platform achievement timeline · platform icons and stat pills
+- `story-card` (T35 T, `StoryCard`): Story — Full-bleed picture · segmented progress · moves on by itself
 - `gallery-showcase-card` (L11 L, `GalleryShowcaseCard`): Gallery Showcase — 2×2 media tiles or interactive portfolio gallery
 - `social-audience-trend-card` (L20 L, `SocialAudienceTrendCard`): Audience Trend — Platform segmented switcher · area trend · engagement rate and daily net gain
 - `social-hub-banner-card` (F17 F, `SocialHubBannerCard`): Social Hub Banner — Creator profile · total followers · 4-column platform grid · featured bar
@@ -318,24 +356,33 @@
 - `streak-card` (S17 S, `StreakCard`): Daily Streak — Day count · 7-day completion dots
 - `mini-calendar-day-card` (S20 S, `MiniCalendarDayCard`): Today Date — Month pill · oversized day number · event count
 - `air-quality-card` (S41 S, `AirQualityCard`): Air Quality — Location · AQI and level · six-level scale · pollutant readings
+- `moon-phase-card` (S49 S, `MoonPhaseCard`): Moon Phase — Moon shape · phase name · moonrise and moonset
+- `wind-compass-card` (S50 S, `WindCompassCard`): Wind Compass — Compass · wind direction and speed · gusts
 - `media-player-card` (W10 W, `MediaPlayerCard`): Media Player — Cover art · play/pause/skip · scrubber bar · compact S mode
 - `weather-forecast-card` (W15 W, `WeatherForecastCard`): 5-Day Forecast — 5-day high/low temperatures and precipitation chance
 - `pomodoro-card` (W18 W, `PomodoroCard`): Pomodoro Timer — Live countdown timer · start/reset controls
 - `quick-note-card` (W19 W, `QuickNoteCard`): Quick Note — Editable note area · character count
 - `device-control-strip-card` (W20 W, `DeviceControlStripCard`): Device Switches — 3 toggleable smart device switches
 - `power-flow-card` (W40 W, `PowerFlowCard`): Energy Flow — Solar, battery, grid, and load nodes with animated power flow dots
+- `sun-path-card` (W74 W, `SunPathCard`): Sunrise and Sunset — Day length · path of the sun · sunrise and sunset times
 - `habit-tracker-card` (T10 T, `HabitTrackerCard`): Habit Tracker — Multiple habits × 7-day pill completion grid
 - `event-ticket-card` (T23 T, `EventTicketCard`): Event Ticket — Event and venue · date and seat · entry QR code
+- `recipe-card` (T38 T, `RecipeCard`): Recipe — Picture · servings that scale amounts · ingredients
 - `floor-plan-sensor-card` (L9 L, `FloorPlanSensorCard`): Room Sensors — 4-room temperature, humidity, and lighting status
+- `camera-feed-card` (L42 L, `CameraFeedCard`): Camera Feed — Live picture · pan and tilt pad · zoom
 
 ### Cards — Health & Fitness
 - `health-pulse-card` (S21 S, `HealthPulseCard`): Heart Rate — Large BPM value · ECG sparkline
 - `water-intake-card` (S22 S, `WaterIntakeCard`): Water Intake — Cup count · interactive +1 increment
 - `medication-card` (S42 S, `MedicationCard`): Medication Reminder — Medicine and dosage · doses of the day · take button
 - `blood-pressure-card` (S43 S, `BloodPressureCard`): Blood Pressure — Systolic and diastolic · normal range scale · pulse and time
+- `mood-card` (S51 S, `MoodCard`): Mood — Face · mood slider · color that follows the mood
 - `sleep-stages-card` (W58 W, `SleepStagesCard`): Sleep Stages — Time asleep · awake, REM, light, and deep stages over the night
+- `scoreboard-card` (W72 W, `ScoreboardCard`): Scoreboard — Score of both teams · match clock · goals
 - `nutrition-card` (T25 T, `NutritionCard`): Nutrition — Calories left · protein, carbs, and fat · meals of the day
 - `run-splits-card` (L36 L, `RunSplitsCard`): Run Splits — Distance, time, pace, and heart rate · pace bar per kilometer
+- `year-pixels-card` (L45 L, `YearPixelsCard`): Year in Pixels — One pixel per day · year picker · filter by level
+- `tournament-bracket-card` (F24 F, `TournamentBracketCard`): Tournament Bracket — Matches and scores by round · lines to the next round · champion
 
 ### Cards — Learning
 - `reading-progress-card` (S44 S, `ReadingProgressCard`): Reading Progress — Cover · title and author · page progress · time left
@@ -349,9 +396,12 @@
 - `hotel-stay-card` (W60 W, `HotelStayCard`): Hotel Stay — Hotel and address · check-in and check-out · room type · directions and call
 - `ride-trip-card` (W61 W, `RideTripCard`): Ride Trip — Status and arrival · car position · driver and plate · contact buttons
 - `ev-charging-card` (W62 W, `EvChargingCard`): EV Charging — Battery level and time left · target level · power, energy, and cost · stop button
+- `postcard-card` (W73 W, `PostcardCard`): Postcard — Picture · stamp and postmark · message · address
 - `transit-board-card` (T27 T, `TransitBoardCard`): Transit Board — Stop · lines and directions · minutes to arrival · next departure
+- `destination-card` (T34 T, `DestinationCard`): Destination — Full-bleed picture · place and region · price · save
 - `trip-itinerary-card` (L37 L, `TripItineraryCard`): Trip Itinerary — Trip and dates · one tab per day · times, places, and transport
 - `seat-map-card` (L39 L, `SeatMapCard`): Seat Map — Show and time · seat map · selected seats · confirm with price
+- `departure-board-card` (F23 F, `DepartureBoardCard`): Departure Board — Time and flight · destination · gate · remark
 
 ### Cards — Commerce & Billing
 - `budget-meter-card` (W17 W, `BudgetMeterCard`): Budget Meter — Threshold-aware semantic Meter · category tags
@@ -360,12 +410,32 @@
 - `order-tracking-card` (W50 W, `OrderTrackingCard`): Order Tracking — Order ID · carrier · horizontal milestone track · ETA
 - `member-code-card` (W56 W, `MemberCodeCard`): Membership Barcode — Brand and level · points · barcode
 - `coupon-card` (W63 W, `CouponCard`): Coupon — Amount and condition · scope · expiry date · claim button
+- `stamp-reward-card` (W71 W, `StampRewardCard`): Stamp Card — Shop · stamps · how many are left for the reward
 - `invoice-history-card` (T22 T, `InvoiceHistoryCard`): Invoice History — Billing period · amount · payment status pill · invoice download
 - `product-card` (T28 T, `ProductCard`): Product — Picture · color options · price and rating · favorite · add to cart
 - `cart-summary-card` (T29 T, `CartSummaryCard`): Cart Summary — Products and quantities · shipping · total · checkout button
 - `review-summary-card` (T30 T, `ReviewSummaryCard`): Review Summary — Average score · distribution of five ratings · frequent keywords
+- `receipt-card` (T37 T, `ReceiptCard`): Receipt — Store · items · total and payment · barcode
+- `floor-directory-card` (T41 T, `FloorDirectoryCard`): Floor Directory — Building section · shops · lift position
 - `stock-level-card` (L38 L, `StockLevelCard`): Stock Levels — Products and stock · safety stock marker · days of cover · reorder button
+- `prize-wheel-card` (L43 L, `PrizeWheelCard`): Prize Wheel — Wheel of prizes · spins left · result
 - `pricing-plans-card` (F5 F, `PricingPlansCard`): Pricing Plans — 3-column plan comparison · highlighted recommended tier
+- `menu-board-card` (F26 F, `MenuBoardCard`): Menu Board — Restaurant · dishes by section · prices · spicy and vegetarian marks
+
+### Cards — Media & Reading
+- `vinyl-card` (S48 S, `VinylCard`): Vinyl Record — Record label cover · track and artist · spins while playing
+- `type-specimen-card` (S52 S, `TypeSpecimenCard`): Type Specimen — Large letters · typeface name · weights
+- `book-quote-card` (W69 W, `BookQuoteCard`): Book Quote — Quote with a highlight · book and author · copy and like
+- `voice-memo-card` (W70 W, `VoiceMemoCard`): Voice Memo — Draggable waveform · playback position · length
+- `lyrics-card` (T36 T, `LyricsCard`): Lyrics — Lyrics lit line by line · track · play button
+- `reading-stack-card` (T40 T, `ReadingStackCard`): Reading Stack — Pile of articles · swipe to keep or skip · progress
+- `photo-carousel-card` (L41 L, `PhotoCarouselCard`): Photo Carousel — Edge-to-edge pictures · album name · click to enlarge
+- `step-sequencer-card` (F25 F, `StepSequencerCard`): Step Sequencer — Tracks · 16 steps · tempo · playback
+
+### Cards — Warehousing & Manufacturing
+- `truck-load-card` (W75 W, `TruckLoadCard`): Truck Load — Plate and dock · pallet spaces · pallets per stop
+- `asset-label-card` (W76 W, `AssetLabelCard`): Asset Label — Part number · Data Matrix code · fields · warning stripe
+- `warehouse-map-card` (L46 L, `WarehouseMapCard`): Warehouse Map — Shelves from above · how full each bin is · docks
 
 ## 4. UI Components (144)
 

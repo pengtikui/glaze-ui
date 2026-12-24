@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prize-wheel-card",
+  "type": "registry:component",
+  "title": "L43 Prize Wheel (PrizeWheelCard)",
+  "description": "Prize Wheel (L43 · size L) — Wheel of prizes · spins left · result",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/confetti",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "commerce",
+    "size-l"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/prize-wheel-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/prize-wheel-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Confetti, type ConfettiActions } from '@/components/ui/confetti'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface PrizeWheelCardProps extends CardTileProps {\n  title: string\n  prizes: WheelPrize[]\n  /** Free spins */\n  spins?: number\n  /** Picks the winning index; ask your server here. Random by default */\n  onSpin?: () => number | Promise<number>\n  /** Called when the wheel stops */\n  onWin?: (prize: WheelPrize) => void\n}\n\nexport interface WheelPrize {\n  name: string\n  hue: Hue\n  /** Losing slice: no confetti */\n  blank?: boolean\n}\n\nconst point = (angle: number, radius: number) => {\n  const radians = ((angle - 90) * Math.PI) / 180\n  return `${(100 + Math.cos(radians) * radius).toFixed(2)} ${(100 + Math.sin(radians) * radius).toFixed(2)}`\n}\n\nexport function PrizeWheelCard({\n  title,\n  prizes,\n  spins = 3,\n  onSpin,\n  onWin,\n  size = 'l',\n  tone = 'rose',\n  className,\n  ...props\n}: PrizeWheelCardProps) {\n  const theme = TILE_THEMES[tone]\n  const slice = 360 / prizes.length\n  const [angle, setAngle] = React.useState(0)\n  const [spinning, setSpinning] = React.useState(false)\n  const [left, setLeft] = React.useState(spins)\n  const [result, setResult] = React.useState<WheelPrize | null>(null)\n  const confetti = React.useRef<ConfettiActions>(null)\n\n  const spin = async () => {\n    setSpinning(true)\n    setResult(null)\n    const winner = await (onSpin?.() ?? Math.floor(Math.random() * prizes.length))\n    setLeft(left - 1)\n    // Five full turns, then stop with the winning slice under the pointer\n    const rest = (360 - (winner * slice + slice / 2) + 360) % 360\n    const next = angle - (angle % 360) + 360 * 5 + rest\n    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 3600\n    setAngle(next)\n    window.setTimeout(() => {\n      const prize = prizes[winner]!\n      setSpinning(false)\n      setResult(prize)\n      onWin?.(prize)\n      if (!prize.blank) confetti.current?.fire()\n    }, duration)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"prize-wheel-card\" className={cn('flex-row items-center justify-between gap-4 max-sm:flex-col', className)} {...props}>\n      <div className=\"flex min-w-0 flex-1 flex-col gap-5 max-sm:items-center\">\n        <span className=\"font-glaze-display text-3xl font-semibold tracking-tight text-pretty\">{title}</span>\n        <span className=\"flex min-h-14 flex-col\" aria-live=\"polite\">\n          {result && (\n            <>\n              <span className=\"text-sm text-(--tile-soft)\">{result.blank ? '这次没中' : '抽到了'}</span>\n              <span className=\"text-xl font-semibold\">{result.name}</span>\n            </>\n          )}\n        </span>\n        <Button size=\"lg\" className=\"self-start max-sm:self-center\" variant={theme.dark ? 'dark-surface' : 'primary'} disabled={spinning || left <= 0} onClick={spin}>\n          {left > 0 ? `抽奖 · 剩 ${left} 次` : '次数用完了'}\n        </Button>\n      </div>\n      <div className=\"relative w-[58%] max-w-88 shrink-0 max-sm:w-full\">\n        <svg\n          viewBox=\"0 0 200 200\"\n          role=\"img\"\n          aria-label={prizes.map((prize) => prize.name).join('、')}\n          className=\"w-full transition-transform duration-[3600ms] ease-[cubic-bezier(0.15,0.8,0.2,1)] motion-reduce:transition-none\"\n          style={{ transform: `rotate(${angle}deg)` }}\n        >\n          <circle cx=\"100\" cy=\"100\" r=\"99\" fill={theme.ink} />\n          {prizes.map((prize, i) => {\n            const palette = HUE_PALETTES[prize.hue]\n            return (\n              <g key={i}>\n                <path\n                  d={`M100 100L${point(i * slice, 92)}A92 92 0 0 1 ${point((i + 1) * slice, 92)}Z`}\n                  fill={palette[i % 2 ? 300 : 100]}\n                  stroke={theme.ink}\n                  strokeWidth=\"1.5\"\n                />\n                <text\n                  x=\"100\"\n                  y=\"32\"\n                  textAnchor=\"middle\"\n                  fill={palette[900]}\n                  fontSize=\"10\"\n                  fontWeight=\"600\"\n                  transform={`rotate(${(i + 0.5) * slice} 100 100)`}\n                >\n                  {prize.name}\n                </text>\n              </g>\n            )\n          })}\n          <circle cx=\"100\" cy=\"100\" r=\"15\" fill={theme.ink} />\n          <circle cx=\"100\" cy=\"100\" r=\"6\" fill={theme.bg} />\n        </svg>\n        <svg aria-hidden viewBox=\"0 0 24 30\" className=\"absolute -top-2 left-1/2 w-7 -translate-x-1/2\">\n          <path d=\"M12 30L1 9A12 12 0 0 1 23 9Z\" fill={theme.accent} stroke={theme.bg} strokeWidth=\"2\" />\n        </svg>\n      </div>\n      <Confetti actionsRef={confetti} className=\"pointer-events-none absolute inset-0 size-full\" />\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

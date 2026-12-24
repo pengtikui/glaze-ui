@@ -1062,6 +1062,246 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
         </div>
       )
 
+    case 'music-player':
+      return (
+        <div className="glaze-on-dark relative flex flex-col h-36 w-full overflow-hidden rounded-inner" style={{ backgroundColor: bg }}>
+          <div className="flex flex-1 items-center gap-5 px-5">
+            <span className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: accent }}>
+              <span className="h-12 w-12 rounded-full bg-glaze-lilac-500" />
+              <span className="absolute h-5 w-5 rounded-full" style={{ backgroundColor: bg }} />
+            </span>
+            <div className="flex flex-1 flex-col gap-2.5">
+              <span className="h-2.5 w-3/5 rounded-full bg-glaze-n0/25" />
+              <span className="h-4 w-full rounded-full bg-glaze-n0" />
+              <span className="h-2.5 w-4/5 rounded-full bg-glaze-n0/25" />
+            </div>
+          </div>
+          <div className="flex h-9 items-center gap-3 bg-glaze-ink px-5">
+            <span className="h-5 w-5 rounded-full" style={{ backgroundColor: accent }} />
+            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-glaze-n0/20">
+              <span className="block h-full w-2/5 rounded-full" style={{ backgroundColor: accent }} />
+            </span>
+          </div>
+        </div>
+      )
+
+    case 'magazine':
+      return (
+        <div className="flex flex-col gap-2 pt-3 h-36 w-full overflow-hidden rounded-inner" style={{ backgroundColor: 'var(--glaze-peach-50)' }}>
+          <span className="mx-auto h-6 w-3/5 rounded-[3px] bg-glaze-n900" />
+          <span className="mx-4 h-px bg-glaze-n900" />
+          <div className="flex flex-1 gap-3 px-4">
+            <div className="flex w-3/5 flex-col gap-1.5 border-r border-glaze-n300 pr-3">
+              <span className="flex-1" style={{ backgroundColor: accent }} />
+              <span className="h-2.5 w-4/5 rounded-full bg-glaze-n900" />
+            </div>
+            <div className="flex flex-1 flex-col gap-1.5">
+              <span className="h-6" style={{ backgroundColor: soft }} />
+              <span className="h-1.5 w-full rounded-full bg-glaze-n400" />
+              <span className="h-1.5 w-3/4 rounded-full bg-glaze-n400" />
+            </div>
+          </div>
+          <span className="flex h-8 items-center bg-glaze-coral-300 px-4">
+            <span className="h-2.5 w-1/2 rounded-full bg-glaze-coral-900" />
+          </span>
+        </div>
+      )
+
+    case 'stay-booking':
+      return (
+        <div className="flex flex-col gap-2.5 h-36 w-full overflow-hidden rounded-inner" style={{ backgroundColor: 'var(--glaze-mint-50)' }}>
+          <div className="grid h-16 grid-cols-4 grid-rows-2 gap-0.5">
+            <span className="col-span-2 row-span-2" style={{ backgroundColor: accent }} />
+            <span className="bg-glaze-peach-300" />
+            <span className="bg-glaze-mint-300" />
+            <span className="bg-glaze-sky-300" />
+            <span className="bg-glaze-lemon-300" />
+          </div>
+          <div className="flex flex-1 gap-3 px-3.5 pb-3">
+            <div className="flex flex-1 flex-col gap-2">
+              <span className="h-3 w-3/4 rounded-full bg-glaze-n900" />
+              <span className="h-1.5 w-1/2 rounded-full bg-glaze-n400" />
+              <span className="mt-auto h-4 w-full rounded-[5px]" style={{ backgroundColor: soft }} />
+            </div>
+            <div className="glaze-on-dark flex w-2/5 flex-col justify-between rounded-[7px] bg-glaze-aqua-dark p-2">
+              <span className="h-2.5 w-1/2 rounded-full bg-glaze-n0" />
+              <span className="h-3.5 w-full rounded-full bg-glaze-lemon-300" />
+            </div>
+          </div>
+        </div>
+      )
+
+    case 'portfolio':
+      return (
+        <div className="relative h-36 w-full overflow-hidden rounded-inner" style={{ backgroundColor: soft }}>
+          <span className="absolute top-3.5 left-4 h-5 w-2/5 rounded-[3px] bg-glaze-periwinkle-900" />
+          <span className="absolute top-3 right-8 h-6 w-6 rounded-full bg-glaze-coral-500" />
+          <div className="absolute inset-x-0 top-12 bottom-0 flex items-start gap-1.5 bg-glaze-rose-300 px-4 pt-2">
+            <span className="h-3 w-1/4 rounded-[3px] bg-glaze-rose-900" />
+          </div>
+          <div className="absolute inset-x-0 top-19 bottom-0 flex items-start bg-glaze-lemon-300 px-4 pt-2">
+            <span className="h-3 w-1/3 rounded-[3px] bg-glaze-lemon-900" />
+          </div>
+          <div className="absolute inset-x-0 top-26 bottom-0 flex items-center justify-between bg-glaze-mint-300 pl-4">
+            <span className="h-3 w-1/4 rounded-[3px] bg-glaze-mint-900" />
+            <span className="h-full w-2/5" style={{ backgroundColor: accent }} />
+          </div>
+        </div>
+      )
+
+    case 'event-invite':
+      return (
+        <div className="flex justify-center h-36 w-full overflow-hidden rounded-inner" style={{ backgroundColor: soft }}>
+          <div className="flex h-full w-2/5 flex-col bg-glaze-rose-100">
+            <div className="flex flex-1 flex-col items-center justify-center gap-1.5" style={{ backgroundColor: accent }}>
+              <span className="h-2.5 w-3/5 rounded-full bg-glaze-on-accent" />
+              <span className="h-1.5 w-1.5 rounded-full bg-glaze-on-accent" />
+              <span className="h-2.5 w-2/5 rounded-full bg-glaze-on-accent" />
+            </div>
+            <div className="grid h-6 grid-cols-4 items-center justify-items-center bg-glaze-coral-300">
+              {Array.from({ length: 4 }, (_, idx) => (
+                <span key={idx} className="h-2.5 w-3 rounded-[3px] bg-glaze-coral-900" />
+              ))}
+            </div>
+            <div className="flex h-9 items-center justify-center gap-1.5">
+              <span className="h-3.5 w-3.5 rounded-full bg-glaze-peach-500" />
+              <span className="h-3.5 w-3.5 rounded-full bg-glaze-lemon-500" />
+              <span className="h-3.5 w-3.5 rounded-full bg-glaze-coral-500" />
+            </div>
+          </div>
+        </div>
+      )
+
+    case 'kiosk-order':
+      return (
+        <div className="flex h-36 w-full flex-col gap-1.5 overflow-hidden rounded-inner bg-glaze-ink p-2">
+                  <div className="flex min-h-0 flex-1 gap-1.5">
+                    <div className="flex w-7 flex-col gap-1">
+                      <span className="h-6 rounded-thumb bg-glaze-coral-300" />
+                      <span className="mx-auto mt-1 h-3 w-3 rounded-full" style={{ backgroundColor: soft }} />
+                      <span className="mx-auto mt-1 h-3 w-3 rounded-full" style={{ backgroundColor: soft }} />
+                      <span className="mx-auto mt-1 h-3 w-3 rounded-full" style={{ backgroundColor: soft }} />
+                    </div>
+                    <div className="grid flex-1 grid-cols-3 grid-rows-2 gap-1.5 rounded-item p-1.5" style={{ backgroundColor: bg }}>
+                      <span className="relative col-span-2 overflow-hidden rounded-thumb bg-glaze-coral-500">
+                        <span className="absolute -top-2 right-2 h-14 w-14 rounded-full" style={{ backgroundColor: soft }} />
+                      </span>
+                      <span className="rounded-thumb bg-glaze-lemon-300" />
+                      <span className="rounded-thumb bg-glaze-mint-300" />
+                      <span className="rounded-thumb bg-glaze-rose-300" />
+                      <span className="rounded-thumb" style={{ backgroundColor: accent }} />
+                    </div>
+                  </div>
+                  <div className="flex h-5 items-center gap-1.5">
+                    <span className="h-4 w-10 rounded-thumb bg-glaze-coral-300" />
+                    <span className="h-4 w-10 rounded-thumb bg-glaze-lemon-300" />
+                    <span className="ml-auto h-5 w-14 rounded-full" style={{ backgroundColor: accent }} />
+                  </div>
+                </div>
+      )
+
+    case 'design-editor':
+      return (
+        <div className="flex h-36 w-full flex-col gap-1.5 overflow-hidden rounded-inner bg-glaze-lilac-dark p-2">
+                  <div className="flex h-3 items-center gap-1">
+                    <span className="h-2.5 w-14 rounded-full" style={{ backgroundColor: soft }} />
+                    <span className="ml-auto h-2.5 w-7 rounded-full" style={{ backgroundColor: accent }} />
+                  </div>
+                  <div className="relative flex-1 rounded-item" style={{ backgroundColor: bg }}>
+                    <div className="absolute top-2 left-1/2 h-20 w-16 -translate-x-1/2 bg-glaze-lemon-100 p-1.5">
+                      <span className="block h-9 w-full rounded-thumb" style={{ backgroundColor: soft }} />
+                      <span className="absolute top-8 right-1 h-5 w-5 rounded-full bg-glaze-coral-500" />
+                      <span className="mt-2 block h-2 w-3/5 rounded-full bg-glaze-lilac-900" />
+                      <span className="mt-1 block h-1.5 w-full rounded-full" style={{ backgroundColor: accent }} />
+                    </div>
+                    <div className="absolute top-2 left-2 flex w-12 flex-col gap-1.5 rounded-thumb bg-glaze-n0 p-1.5">
+                      <span className="h-1.5 w-full rounded-full bg-glaze-n300" />
+                      <span className="h-1.5 w-4/5 rounded-full" style={{ backgroundColor: accent }} />
+                      <span className="h-1.5 w-full rounded-full bg-glaze-n150" />
+                      <span className="h-1.5 w-3/5 rounded-full bg-glaze-n150" />
+                    </div>
+                    <div className="absolute top-2 right-2 flex w-12 flex-col gap-1.5 rounded-thumb bg-glaze-n0 p-1.5">
+                      <span className="h-3 w-full rounded-full bg-glaze-n100" />
+                      <span className="h-3 w-full rounded-full" style={{ backgroundColor: accent }} />
+                      <span className="h-3 w-full rounded-full bg-glaze-n100" />
+                    </div>
+                    <div className="absolute bottom-1.5 left-1/2 h-4 w-24 -translate-x-1/2 rounded-full bg-glaze-n0" />
+                  </div>
+                </div>
+      )
+
+    case 'factory-board':
+      return (
+        <div className="flex h-36 w-full flex-col overflow-hidden rounded-inner bg-glaze-sky-dark">
+                  <div className="flex items-end justify-between px-3 pt-3 pb-2">
+                    <span className="h-7 w-20 rounded-thumb bg-glaze-on-accent" />
+                    <span className="h-5 w-12 rounded-thumb" style={{ backgroundColor: accent }} />
+                  </div>
+                  <span className="h-3 w-full bg-glaze-coral-500" />
+                  <div className="flex justify-around pt-2">
+                    {[0, 1, 2, 3, 4, 5].map((idx) => (
+                      <span key={idx} className="flex flex-col items-center">
+                        <span
+                          className="h-6 w-6 rounded-full"
+                          style={{ backgroundColor: idx === 3 ? 'var(--glaze-coral-500)' : 'var(--glaze-aqua-500)' }}
+                        />
+                        <span className="h-2 w-1" style={{ backgroundColor: soft }} />
+                      </span>
+                    ))}
+                  </div>
+                  <span className="h-2 w-full" style={{ backgroundColor: soft }} />
+                  <div className="flex flex-1 items-end gap-1 bg-glaze-ink px-3 pt-2">
+                    {[78, 92, 88, 96, 54, 84, 40, 8, 8, 8].map((h, idx) => (
+                      <span
+                        key={idx}
+                        className="flex-1 rounded-t-[2px]"
+                        style={{ height: `${h}%`, backgroundColor: idx === 4 ? 'var(--glaze-peach-500)' : idx > 6 ? 'var(--glaze-n600)' : accent }}
+                      />
+                    ))}
+                  </div>
+                </div>
+      )
+
+    case 'learning-path':
+      return (
+        <div className="relative flex h-36 w-full flex-col overflow-hidden rounded-inner" style={{ backgroundColor: bg }}>
+                  <svg viewBox="0 0 240 144" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
+                    <path d="M0 84C50 66 90 70 130 86S210 100 240 80V144H0Z" fill="var(--glaze-peach-100)" />
+                    <path d="M120 -6C120 24 164 24 164 48S96 72 88 92S124 120 136 150" fill="none" stroke={soft} strokeWidth="12" strokeLinecap="round" />
+                    <rect x="78" y="6" width="84" height="16" rx="8" fill="var(--glaze-mint-700)" />
+                    <circle cx="164" cy="46" r="12" fill={accent} />
+                    <circle cx="124" cy="70" r="12" fill={accent} />
+                    <circle cx="88" cy="94" r="15" fill="var(--glaze-peach-500)" />
+                    <circle cx="116" cy="124" r="12" fill="var(--glaze-n0)" />
+                    <circle cx="36" cy="46" r="16" fill={soft} />
+                    <rect x="33" y="58" width="6" height="16" rx="3" fill="var(--glaze-peach-500)" />
+                    <path d="M176 128L198 96L222 128Z" fill="var(--glaze-peach-300)" />
+                  </svg>
+                </div>
+      )
+
+    case 'dispatch-map':
+      return (
+        <div className="relative h-36 w-full overflow-hidden rounded-inner bg-glaze-n100">
+                  <svg viewBox="0 0 240 144" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
+                    <rect x="60" y="10" width="44" height="28" rx="6" fill="var(--glaze-mint-300)" />
+                    <path d="M-10 74C50 64 80 96 130 92S190 40 250 44" fill="none" stroke={soft} strokeWidth="16" />
+                    <path d="M0 46H240M0 88H240M52 0V144M112 0V144M172 0V144" fill="none" stroke="var(--glaze-n0)" strokeWidth="6" />
+                    <path d="M52 88H112V46H172" fill="none" stroke="var(--glaze-coral-500)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle cx="52" cy="88" r="8" fill="var(--glaze-coral-500)" stroke="var(--glaze-n0)" strokeWidth="2" />
+                    <circle cx="112" cy="20" r="7" fill="var(--glaze-periwinkle-500)" stroke="var(--glaze-n0)" strokeWidth="2" />
+                    <path d="M172 46L166 38H156V26H188V38H178Z" fill={accent} />
+                  </svg>
+                  <span className="absolute top-2 left-2 h-4 w-20 rounded-full bg-glaze-n0/90" />
+                  <span className="absolute top-2 right-2 h-14 w-12 rounded-item bg-glaze-n0/90" />
+                  <div className="absolute inset-x-0 bottom-0 flex h-10 gap-1.5 rounded-t-item bg-glaze-n0/90 p-2">
+                    <span className="h-full w-16 rounded-thumb bg-glaze-coral-100" />
+                    <span className="h-full w-16 rounded-thumb" style={{ backgroundColor: bg }} />
+                    <span className="h-full w-16 rounded-thumb" style={{ backgroundColor: bg }} />
+                  </div>
+                </div>
+      )
+
     default:
       return (
         <div

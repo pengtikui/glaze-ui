@@ -1,0 +1,7 @@
+{
+  "上一张": "Previous",
+  "下一张": "Next",
+  "`第 ${index + 1} / ${frames.length} 张`": "`${index + 1} of ${frames.length}`",
+  "暂停": "Pause",
+  "播放": "Play"
+}

@@ -69,6 +69,26 @@ import { LifeCourseOutlineBlock } from '@/components/blocks/life-course-outline-
 import { LifeWorkoutSessionBlock } from '@/components/blocks/life-workout-session-block'
 import { LifeFlightSearchBlock } from '@/components/blocks/life-flight-search-block'
 import { LifeEventRegistrationBlock } from '@/components/blocks/life-event-registration-block'
+import { SiteHeaderBlock } from '@/components/blocks/site-header-block'
+import { SiteTestimonialsBlock } from '@/components/blocks/site-testimonials-block'
+import { SiteFooterBlock } from '@/components/blocks/site-footer-block'
+import { MediaPhotoWallBlock } from '@/components/blocks/media-photo-wall-block'
+import { MediaMagazineBlock } from '@/components/blocks/media-magazine-block'
+import { MediaStreamShelfBlock } from '@/components/blocks/media-stream-shelf-block'
+import { SiteSurveyBlock } from '@/components/blocks/site-survey-block'
+import { LifeStaySearchBlock } from '@/components/blocks/life-stay-search-block'
+import { LifeClinicBookingBlock } from '@/components/blocks/life-clinic-booking-block'
+import { AuthProfileSelectBlock } from '@/components/blocks/auth-profile-select-block'
+import { WorkspaceDocEditorBlock } from '@/components/blocks/workspace-doc-editor-block'
+import { WorkspaceSpreadsheetBlock } from '@/components/blocks/workspace-spreadsheet-block'
+import { WorkspaceOrgChartBlock } from '@/components/blocks/workspace-org-chart-block'
+import { AiCodeReviewBlock } from '@/components/blocks/ai-code-review-block'
+import { WorkspaceLocalePreviewBlock } from '@/components/blocks/workspace-locale-preview-block'
+import { DashboardPeriodReportBlock } from '@/components/blocks/dashboard-period-report-block'
+import { LifeIntakeFormBlock } from '@/components/blocks/life-intake-form-block'
+import { FinanceChartAnalysisBlock } from '@/components/blocks/finance-chart-analysis-block'
+import { OpsWorkflowBuilderBlock } from '@/components/blocks/ops-workflow-builder-block'
+import { SocialLiveRoomBlock } from '@/components/blocks/social-live-room-block'
 
 export type BlockPreviewRenderers = Record<string, () => React.ReactNode>
 
@@ -143,4 +163,24 @@ export const BLOCK_PREVIEW_RENDERERS: BlockPreviewRenderers = {
   'life-workout-session-block': () => <LifeWorkoutSessionBlock />,
   'life-flight-search-block': () => <LifeFlightSearchBlock />,
   'life-event-registration-block': () => <LifeEventRegistrationBlock />,
+  'site-header-block': () => <SiteHeaderBlock />,
+  'site-testimonials-block': () => <SiteTestimonialsBlock />,
+  'site-footer-block': () => <SiteFooterBlock />,
+  'media-photo-wall-block': () => <MediaPhotoWallBlock />,
+  'media-magazine-block': () => <MediaMagazineBlock />,
+  'media-stream-shelf-block': () => <MediaStreamShelfBlock />,
+  'site-survey-block': () => <SiteSurveyBlock />,
+  'life-stay-search-block': () => <LifeStaySearchBlock />,
+  'life-clinic-booking-block': () => <LifeClinicBookingBlock />,
+  'auth-profile-select-block': () => <AuthProfileSelectBlock />,
+  'workspace-doc-editor-block': () => <WorkspaceDocEditorBlock />,
+  'workspace-spreadsheet-block': () => <WorkspaceSpreadsheetBlock />,
+  'workspace-org-chart-block': () => <WorkspaceOrgChartBlock />,
+  'ai-code-review-block': () => <AiCodeReviewBlock />,
+  'workspace-locale-preview-block': () => <WorkspaceLocalePreviewBlock />,
+  'dashboard-period-report-block': () => <DashboardPeriodReportBlock />,
+  'life-intake-form-block': () => <LifeIntakeFormBlock />,
+  'finance-chart-analysis-block': () => <FinanceChartAnalysisBlock />,
+  'ops-workflow-builder-block': () => <OpsWorkflowBuilderBlock />,
+  'social-live-room-block': () => <SocialLiveRoomBlock />,
 }

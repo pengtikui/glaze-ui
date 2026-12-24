@@ -1,0 +1,5 @@
+{
+  "兑换{reward}": "Get {reward}",
+  "还差 {total - stamps} 个换{reward}": "{total - stamps} more for {reward}",
+  "`已集 ${stamps} 个，共 ${total} 个`": "`${stamps} of ${total} stamps`"
+}

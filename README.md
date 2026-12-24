@@ -5,9 +5,9 @@
 | | 数量 | 说明 |
 | --- | --- | --- |
 | 组件 | 144 | 按钮、表单、浮层、表格、图表、AI 对话、拓扑图 |
-| 卡片 | 210 | 放进 4 列栅格的指标、图表、协作、控制、AI、运维、金融、社交、生活、健康、学习、出行与商业卡片 |
-| 区块 | 70 | 登录引导、数据分析、协作项目、AI、运维、设置、商业、金融、社交与生活出行界面区块 |
-| 页面 | 31 | 能直接运行的整页：后台、邮件、日程、交易终端等 |
+| 卡片 | 242 | 放进 4 列栅格的指标、图表、协作、控制、AI、运维、金融、社交、生活、健康、学习、出行、影音、仓储与商业卡片 |
+| 区块 | 90 | 登录引导、数据分析、协作项目、AI、运维、设置、商业、金融、社交、影音、官网与生活出行界面区块 |
+| 页面 | 41 | 能直接运行的整页：后台、邮件、日程、交易终端等 |
 | 图标 | 4 个图标库 | 界面图标用 Phosphor、Lucide 或 Remix Icon，展示图标用 Kubai |
 
 另外还有：
@@ -77,9 +77,9 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 - `/` — 首页
 - `/docs`、`/docs/installation`、`/docs/foundations/colors`、`/docs/ai-agent` — 文档
 - `/docs/components`、`/docs/components/:slug` — 144 个组件
-- `/cards` — 210 张卡片（单独预览 `/view/cards/:slug`）
-- `/blocks` — 70 个区块（单独预览 `/view/blocks/:slug`）
-- `/pages` — 31 个页面（单独预览 `/view/pages/:slug`）
+- `/cards` — 242 张卡片（单独预览 `/view/cards/:slug`）
+- `/blocks` — 90 个区块（单独预览 `/view/blocks/:slug`）
+- `/pages` — 41 个页面（单独预览 `/view/pages/:slug`）
 - `/icons` — 四个图标库的图标查询
 
 ---

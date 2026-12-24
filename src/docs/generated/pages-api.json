@@ -1654,5 +1654,451 @@
       "@glaze/toast",
       "@glaze/tree-view"
     ]
+  },
+  {
+    "slug": "music-player",
+    "registryName": "page-music-player",
+    "file": "music-player-page.tsx",
+    "exportName": "MusicPlayerPage",
+    "index": "32",
+    "title": "音乐播放器",
+    "enTitle": "Music Player",
+    "badge": "PLAY.NOW",
+    "tone": "lilac-dark",
+    "colorMode": "harmonious",
+    "palette": "glaze-studio",
+    "category": "life",
+    "fullBleed": true,
+    "description": "旋转唱片、同步歌词与专辑架。",
+    "highlights": [
+      "歌词跟随播放，点一句跳到那里",
+      "随机、循环与音量",
+      "歌词和播放列表切换"
+    ],
+    "badgeEn": "PLAY.NOW",
+    "descriptionEn": "A spinning record, synced lyrics, and an album shelf.",
+    "highlightsEn": [
+      "Lyrics follow the song; click a line to jump there",
+      "Shuffle, repeat, and volume",
+      "Switch between lyrics and queue"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/carousel",
+      "@glaze/scenes",
+      "@glaze/segmented-control",
+      "@glaze/slider",
+      "@glaze/style",
+      "@glaze/toast",
+      "@glaze/toggle"
+    ]
+  },
+  {
+    "slug": "magazine",
+    "registryName": "page-magazine",
+    "file": "magazine-page.tsx",
+    "exportName": "MagazinePage",
+    "index": "33",
+    "title": "杂志",
+    "enTitle": "Magazine",
+    "badge": "READ.ISSUE",
+    "tone": "peach",
+    "colorMode": "expressive",
+    "palette": "warm-editorial",
+    "category": "site",
+    "fullBleed": true,
+    "description": "报头、头条、专题色带与文章目录。",
+    "highlights": [
+      "悬停作者名看简介",
+      "按栏目筛选与翻页",
+      "侧边抽屉读摘要、收藏"
+    ],
+    "badgeEn": "READ.ISSUE",
+    "descriptionEn": "Masthead, lead story, feature band, and an article index.",
+    "highlightsEn": [
+      "Hover a byline to see the writer",
+      "Filter by topic, then page through",
+      "Read summaries and save them in a drawer"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/copy-button",
+      "@glaze/drawer",
+      "@glaze/input",
+      "@glaze/navigation-menu",
+      "@glaze/overflow-list",
+      "@glaze/pagination",
+      "@glaze/preview-card",
+      "@glaze/scenes",
+      "@glaze/style",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "stay-booking",
+    "registryName": "page-stay-booking",
+    "file": "stay-booking-page.tsx",
+    "exportName": "StayBookingPage",
+    "index": "34",
+    "title": "民宿详情",
+    "enTitle": "Stay Booking",
+    "badge": "STAY.BOOK",
+    "tone": "aqua",
+    "colorMode": "expressive",
+    "palette": "botanical",
+    "category": "life",
+    "fullBleed": true,
+    "description": "照片墙、房型、周边地图与预订栏。",
+    "highlights": [
+      "五张照片拼接，点开看大图",
+      "日期、人数、房型实时算价",
+      "连住五晚打九折"
+    ],
+    "badgeEn": "STAY.BOOK",
+    "descriptionEn": "Photo mosaic, rooms, a map of the area, and booking.",
+    "highlightsEn": [
+      "Five-photo mosaic that opens full screen",
+      "Dates, guests, and room update the total",
+      "10% off from five nights"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "date-fns",
+      "kubai-icons-react"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/carousel",
+      "@glaze/date-picker",
+      "@glaze/feature-icon",
+      "@glaze/lightbox",
+      "@glaze/radio",
+      "@glaze/radio-group",
+      "@glaze/rating",
+      "@glaze/scenes",
+      "@glaze/style",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "portfolio",
+    "registryName": "page-portfolio",
+    "file": "portfolio-page.tsx",
+    "exportName": "PortfolioPage",
+    "index": "35",
+    "title": "作品集",
+    "enTitle": "Portfolio",
+    "badge": "WORK.SHOW",
+    "tone": "periwinkle",
+    "colorMode": "expressive",
+    "palette": "pastel-bento",
+    "category": "site",
+    "fullBleed": true,
+    "description": "大字首屏、整屏项目叠放与约稿表单。",
+    "highlights": [
+      "滚动时项目一屏盖一屏",
+      "四个项目四种图片排法",
+      "约稿表单可选预算"
+    ],
+    "badgeEn": "WORK.SHOW",
+    "descriptionEn": "Poster-size opener, stacked full-screen projects, and a contact form.",
+    "highlightsEn": [
+      "Each project slides over the last as you scroll",
+      "Four projects, four picture layouts",
+      "Contact form with a budget"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "kubai-icons-react"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/copy-button",
+      "@glaze/dialog",
+      "@glaze/feature-icon",
+      "@glaze/field",
+      "@glaze/input",
+      "@glaze/scenes",
+      "@glaze/segmented-control",
+      "@glaze/style",
+      "@glaze/textarea",
+      "@glaze/theme-toggle"
+    ]
+  },
+  {
+    "slug": "event-invite",
+    "registryName": "page-event-invite",
+    "file": "event-invite-page.tsx",
+    "exportName": "EventInvitePage",
+    "index": "36",
+    "title": "活动邀请",
+    "enTitle": "Event Invitation",
+    "badge": "SAVE.DATE",
+    "tone": "rose",
+    "colorMode": "expressive",
+    "palette": "warm-editorial",
+    "category": "life",
+    "fullBleed": true,
+    "description": "封面、倒计时、流程、着装与回复。",
+    "highlights": [
+      "倒计时每秒更新",
+      "着装颜色点选参考",
+      "回复后撒花"
+    ],
+    "badgeEn": "SAVE.DATE",
+    "descriptionEn": "Cover, countdown, schedule, dress colors, and RSVP.",
+    "highlightsEn": [
+      "Countdown updates every second",
+      "Tap a color for outfit ideas",
+      "Confetti when you say yes"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "kubai-icons-react"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/carousel",
+      "@glaze/color-swatch",
+      "@glaze/confetti",
+      "@glaze/copy-button",
+      "@glaze/feature-icon",
+      "@glaze/input",
+      "@glaze/scenes",
+      "@glaze/segmented-control",
+      "@glaze/style",
+      "@glaze/textarea",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "kiosk-order",
+    "registryName": "page-kiosk-order",
+    "file": "kiosk-order-page.tsx",
+    "exportName": "KioskOrderPage",
+    "index": "37",
+    "title": "自助点餐",
+    "enTitle": "Self-Order Kiosk",
+    "badge": "KIOSK.FOOD",
+    "tone": "peach",
+    "colorMode": "expressive",
+    "palette": "warm-editorial",
+    "category": "commerce",
+    "fullBleed": true,
+    "description": "门店触屏点餐，从选餐到取餐号。",
+    "highlights": [
+      "分类各有颜色，招牌菜用大图",
+      "份量与加料大按钮",
+      "取餐号页倒计时后回到首屏"
+    ],
+    "badgeEn": "KIOSK.FOOD",
+    "descriptionEn": "Touchscreen ordering in a restaurant, from menu to pickup number.",
+    "highlightsEn": [
+      "A color per category, photos for signature dishes",
+      "Large buttons for size and extras",
+      "Pickup number that counts down to the next guest"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "kubai-icons-react"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/dialog",
+      "@glaze/drawer",
+      "@glaze/feature-icon",
+      "@glaze/scenes",
+      "@glaze/style",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "design-editor",
+    "registryName": "page-design-editor",
+    "file": "design-editor-page.tsx",
+    "exportName": "DesignEditorPage",
+    "index": "38",
+    "title": "设计编辑器",
+    "enTitle": "Design Editor",
+    "badge": "DRAW.POSTER",
+    "tone": "lilac",
+    "colorMode": "harmonious",
+    "palette": "glaze-studio",
+    "category": "app",
+    "fullBleed": true,
+    "description": "海报画板，图层和属性面板浮在上方。",
+    "highlights": [
+      "图形可拖动、缩放、右键操作",
+      "图层与属性面板可移动、收起",
+      "撤销重做，导出 SVG"
+    ],
+    "badgeEn": "DRAW.POSTER",
+    "descriptionEn": "A poster artboard with floating layer and property panels.",
+    "highlightsEn": [
+      "Drag, resize, and right-click shapes",
+      "Panels that move and collapse",
+      "Undo, redo, and SVG export"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/color-picker",
+      "@glaze/context-menu",
+      "@glaze/floating-panel",
+      "@glaze/menubar",
+      "@glaze/number-field",
+      "@glaze/scenes",
+      "@glaze/scrub-slider",
+      "@glaze/style",
+      "@glaze/textarea",
+      "@glaze/tokens",
+      "@glaze/toolbar",
+      "@glaze/tree-view"
+    ]
+  },
+  {
+    "slug": "factory-board",
+    "registryName": "page-factory-board",
+    "file": "factory-board-page.tsx",
+    "exportName": "FactoryBoardPage",
+    "index": "39",
+    "title": "车间大屏",
+    "enTitle": "Factory Wall Board",
+    "badge": "LINE.LIVE",
+    "tone": "sky",
+    "colorMode": "harmonious",
+    "palette": "mineral-cool",
+    "category": "ops",
+    "fullBleed": true,
+    "description": "挂在产线旁的大屏：产量、工位与呼叫。",
+    "highlights": [
+      "大字号产量与差额，远处能看清",
+      "点工位呼叫，传送带随之停下",
+      "每小时产量对比目标线"
+    ],
+    "badgeEn": "LINE.LIVE",
+    "descriptionEn": "A wall display beside the line: output, stations, and help calls.",
+    "highlightsEn": [
+      "Output and gap in type you can read from afar",
+      "Touch a station to call for help and stop the belt",
+      "Hourly output against the target line"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "kubai-icons-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/feature-icon",
+      "@glaze/rolling-number",
+      "@glaze/style",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "learning-path",
+    "registryName": "page-learning-path",
+    "file": "learning-path-page.tsx",
+    "exportName": "LearningPathPage",
+    "index": "40",
+    "title": "学习路径",
+    "enTitle": "Learning Path",
+    "badge": "LEARN.PATH",
+    "tone": "mint",
+    "colorMode": "expressive",
+    "palette": "pastel-bento",
+    "category": "life",
+    "fullBleed": true,
+    "description": "沿小路一课课往前走的语言课程。",
+    "highlights": [
+      "每个单元一片不同颜色的地形",
+      "选择与组句练习，错题回到末尾",
+      "连续天数、经验与红心"
+    ],
+    "badgeEn": "LEARN.PATH",
+    "descriptionEn": "A language course you follow lesson by lesson along a trail.",
+    "highlightsEn": [
+      "Every unit is terrain in its own color",
+      "Choice and sentence exercises, with missed ones repeated",
+      "Streak, XP, and hearts"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "kubai-icons-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/confetti",
+      "@glaze/dialog",
+      "@glaze/feature-icon",
+      "@glaze/progress",
+      "@glaze/style",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "dispatch-map",
+    "registryName": "page-dispatch-map",
+    "file": "dispatch-map-page.tsx",
+    "exportName": "DispatchMapPage",
+    "index": "41",
+    "title": "配送调度",
+    "enTitle": "Delivery Dispatch",
+    "badge": "CITY.DISPATCH",
+    "tone": "aqua",
+    "colorMode": "harmonious",
+    "palette": "mineral-cool",
+    "category": "ops",
+    "fullBleed": true,
+    "description": "全屏地图上看骑手位置并派单。",
+    "highlights": [
+      "骑手沿街道实时移动",
+      "按距离推荐骑手，一键派单",
+      "地图可拖动缩放，面板浮在上方"
+    ],
+    "badgeEn": "CITY.DISPATCH",
+    "descriptionEn": "A full-screen map for tracking couriers and assigning orders.",
+    "highlightsEn": [
+      "Couriers moving along the streets",
+      "Nearest couriers first, assigned in one press",
+      "Pan and zoom under floating panels"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/floating-panel",
+      "@glaze/segmented-control",
+      "@glaze/style",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
   }
 ]

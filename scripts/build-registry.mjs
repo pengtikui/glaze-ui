@@ -112,6 +112,8 @@ function analyzeFileDependencies(code, selfName) {
       regDeps.add(depRef('color'))
     } else if (spec === '@/lib/code-image') {
       regDeps.add(depRef('code-image'))
+    } else if (spec === '@/lib/scenes') {
+      regDeps.add(depRef('scenes'))
     } else if (spec === '@/lib/controllable') {
       regDeps.add(depRef('controllable'))
     } else if (spec === '@/lib/formatted-input') {
@@ -754,6 +756,12 @@ for (const lib of [
     file: 'code-image.ts',
     title: 'Glaze Code Images',
     description: 'Draws QR code and barcode modules as SVG paths, and saves them as PNG or SVG.',
+  },
+  {
+    name: 'scenes',
+    file: 'scenes.ts',
+    title: 'Glaze Placeholder Pictures',
+    description: 'Landscapes, food, interiors, and abstract covers drawn as SVG data URIs, to stand in for photos.',
   },
   {
     name: 'controllable',

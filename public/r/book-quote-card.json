@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "book-quote-card",
+  "type": "registry:component",
+  "title": "W69 Book Quote (BookQuoteCard)",
+  "description": "Book Quote (W69 · size W) — Quote with a highlight · book and author · copy and like",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/copy-button",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "media",
+    "size-w"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/book-quote-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/book-quote-card.tsx",
+      "content": "import * as React from 'react'\nimport { Heart } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { CopyButton } from '@/components/ui/copy-button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface BookQuoteCardProps extends CardTileProps {\n  quote: string\n  /** Part of the quote to run a marker over */\n  highlight?: string\n  book: string\n  author?: string\n  /** Page the quote is on */\n  page?: number\n  /** Whether it is a favorite at first */\n  defaultLiked?: boolean\n  onLikedChange?: (liked: boolean) => void\n}\n\nexport function BookQuoteCard({\n  quote,\n  highlight,\n  book,\n  author,\n  page,\n  defaultLiked = false,\n  onLikedChange,\n  size = 'w',\n  tone = 'lemon',\n  className,\n  ...props\n}: BookQuoteCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [liked, setLiked] = React.useState(defaultLiked)\n  const start = highlight ? quote.indexOf(highlight) : -1\n  const button = theme.dark ? 'dark-surface' : 'ghost'\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"book-quote-card\" className={cn('gap-4 pl-16', className)} {...props}>\n      <svg viewBox=\"0 0 40 32\" aria-hidden className=\"absolute top-6 left-5 w-8\" fill={theme.accent}>\n        <path d=\"M0 32V18Q0 4 14 0L16 5Q9 8 9 15H17V32ZM22 32V18Q22 4 36 0L38 5Q31 8 31 15H39V32Z\" />\n      </svg>\n      <blockquote className=\"m-0 text-2xl leading-9 font-semibold text-pretty\">\n        {start < 0 || !highlight ? (\n          quote\n        ) : (\n          <>\n            {quote.slice(0, start)}\n            <mark className=\"box-decoration-clone rounded-thumb px-1 text-inherit\" style={{ backgroundColor: theme.mutedBar }}>\n              {highlight}\n            </mark>\n            {quote.slice(start + highlight.length)}\n          </>\n        )}\n      </blockquote>\n      <footer className=\"flex items-center justify-between gap-3\">\n        <span className=\"min-w-0 truncate text-sm text-(--tile-soft)\">\n          {[`《${book}》`, author, page && `第 ${page} 页`].filter(Boolean).join(' · ')}\n        </span>\n        <span className=\"flex\">\n          <CopyButton size=\"icon\" variant={button} value={`${quote}\\n——《${book}》`} label=\"复制\" className=\"text-inherit\" />\n          <Button\n            size=\"icon\"\n            variant={button}\n            aria-label=\"喜欢\"\n            aria-pressed={liked}\n            className=\"text-inherit\"\n            onClick={() => {\n              setLiked(!liked)\n              onLikedChange?.(!liked)\n            }}\n          >\n            <Heart size={18} weight={liked ? 'fill' : 'regular'} />\n          </Button>\n        </span>\n      </footer>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

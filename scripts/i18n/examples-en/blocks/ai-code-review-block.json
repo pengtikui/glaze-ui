@@ -1,0 +1,17 @@
+{
+  "按分累加，0.1 + 0.2 的误差不会再出现在小票上。": "Adding in cents keeps 0.1 + 0.2 errors off the receipt.",
+  "优惠额大于订单金额时，结果仍会是负数。": "The total still goes negative when the coupon exceeds the order.",
+  "修正购物车金额误差": "Fix cart rounding errors",
+  "个文件": "files",
+  "改动的文件": "Changed files",
+  "还有 ${left} 处": "${left} left",
+  "看完了": "Reviewed",
+  "审查进度": "Review progress",
+  "已采纳": "Accepted",
+  "已拒绝": "Rejected",
+  "待处理": "Pending",
+  "已合并 {accepted} 处改动": "Changes merged: {accepted}",
+  "全部采纳": "Accept all",
+  "下一处": "Next change",
+  "合并": "Merge"
+}

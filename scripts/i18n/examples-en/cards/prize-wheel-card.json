@@ -1,0 +1,7 @@
+{
+  "这次没中": "No luck this time",
+  "抽到了": "You won",
+  "`抽奖 · 剩 ${left} 次`": "`Spin · ${left} left`",
+  "次数用完了": "No spins left",
+  "'、'": "', '"
+}

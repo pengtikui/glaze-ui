@@ -36,14 +36,15 @@ registry/glaze/
   styles/glaze.css        核心样式：明暗两套 CSS 变量、Tailwind v4 @theme 映射、glaze-* 工具类
   styles/typeset.css      Typeset 富文本排版
   lib/*.ts                tokens / motion / theme / topology / social / social-icons / finance /
-                          color（取色换算）/ code-image（二维码与条形码的绘制和下载）
+                          color（取色换算）/ code-image（二维码与条形码的绘制和下载）/
+                          scenes（示例用的占位图片，内联 SVG）
   lib/controllable.ts     受控与非受控状态、变更回调的 eventDetails、合并 ref
   lib/formatted-input.tsx 边输边分组的输入框，卡号、IBAN 共用
   lib/date-picker-*.tsx   日期、周、月、季度、年选择器共用的选中状态与弹层（root）、月份等单元格（grid）
   ui/*.tsx                144 个基础组件（每个文件一个 registry:ui 条目）
-  cards/*.tsx             210 张卡片
-  blocks/*.tsx            70 个区块
-  pages/*.tsx             31 个页面
+  cards/*.tsx             242 张卡片
+  blocks/*.tsx            90 个区块
+  pages/*.tsx             41 个页面
   {ui,cards,blocks}/index.ts   仅供文档站使用的 barrel，不会发布
   assets/simple-icons/    Simple Icons 原始 SVG（脚本生成）
 

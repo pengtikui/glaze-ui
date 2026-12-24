@@ -1,4 +1,4 @@
-# Glaze 70 Reusable Business Blocks
+# Glaze 90 Reusable Business Blocks
 
 Blocks are multi-component composite business sections built on top of Glaze UI primitives and Cards (inspired by shadcn Blocks). View standalone at `/view/blocks/<slug>` or install via `npx shadcn@latest add @glaze/<slug>`.
 
@@ -74,3 +74,23 @@ Blocks are multi-component composite business sections built on top of Glaze UI 
 | Workout Session | `LifeWorkoutSessionBlock` | life | `npx shadcn@latest add @glaze/life-workout-session-block` | Log weight and reps set by set. |
 | Flight Search | `LifeFlightSearchBlock` | life | `npx shadcn@latest add @glaze/life-flight-search-block` | Route search with a list of flights. |
 | Event Registration | `LifeEventRegistrationBlock` | life | `npx shadcn@latest add @glaze/life-event-registration-block` | Event details, agenda, and tickets. |
+| Site Header & Hero | `SiteHeaderBlock` | site | `npx shadcn@latest add @glaze/site-header-block` | Navigation with dropdown panels above a large headline. |
+| Testimonials | `SiteTestimonialsBlock` | site | `npx shadcn@latest add @glaze/site-testimonials-block` | Customer quotes in large type, one at a time. |
+| Site Footer | `SiteFooterBlock` | site | `npx shadcn@latest add @glaze/site-footer-block` | Dark footer with the brand name across the bottom. |
+| Photo Wall | `MediaPhotoWallBlock` | media | `npx shadcn@latest add @glaze/media-photo-wall-block` | Photos of mixed heights that open full size. |
+| Magazine Front Page | `MediaMagazineBlock` | media | `npx shadcn@latest add @glaze/media-magazine-block` | Lead story, ranking, and articles in newspaper columns. |
+| Streaming Shelves | `MediaStreamShelfBlock` | media | `npx shadcn@latest add @glaze/media-stream-shelf-block` | A large still above rows of posters that scroll sideways. |
+| Survey | `SiteSurveyBlock` | site | `npx shadcn@latest add @glaze/site-survey-block` | A satisfaction survey with one question per screen. |
+| Stay Search | `LifeStaySearchBlock` | life | `npx shadcn@latest add @glaze/life-stay-search-block` | Search by place, dates, and guests, with results on a map. |
+| Clinic Booking | `LifeClinicBookingBlock` | life | `npx shadcn@latest add @glaze/life-clinic-booking-block` | Book a doctor by department, day, and time. |
+| Profile Picker | `AuthProfileSelectBlock` | auth | `npx shadcn@latest add @glaze/auth-profile-select-block` | Choose a profile on a shared device and enter its PIN. |
+| Document Editor | `WorkspaceDocEditorBlock` | workspace | `npx shadcn@latest add @glaze/workspace-doc-editor-block` | A paper-style document editor with a menu bar, formatting toolbar and comments. |
+| Budget Spreadsheet | `WorkspaceSpreadsheetBlock` | workspace | `npx shadcn@latest add @glaze/workspace-spreadsheet-block` | A monthly budget sheet with working formulas and weekly spending. |
+| Org Chart | `WorkspaceOrgChartBlock` | workspace | `npx shadcn@latest add @glaze/workspace-org-chart-block` | A company org chart laid out by reporting line. |
+| Code Review | `AiCodeReviewBlock` | ai | `npx shadcn@latest add @glaze/ai-code-review-block` | Go through AI changes one at a time, then merge. |
+| Translation Preview | `WorkspaceLocalePreviewBlock` | workspace | `npx shadcn@latest add @glaze/workspace-locale-preview-block` | Source and translation side by side on two phones. |
+| Period Report | `DashboardPeriodReportBlock` | dashboard | `npx shadcn@latest add @glaze/dashboard-period-report-block` | A print-style revenue report by week, month, quarter or year. |
+| Patient Intake Form | `LifeIntakeFormBlock` | life | `npx shadcn@latest add @glaze/life-intake-form-block` | A three-part check-in form for clinic visits. |
+| Candlestick Analysis | `FinanceChartAnalysisBlock` | finance | `npx shadcn@latest add @glaze/finance-chart-analysis-block` | A dark candlestick chart with averages, volume and price alerts. |
+| Workflow Builder | `OpsWorkflowBuilderBlock` | ops | `npx shadcn@latest add @glaze/ops-workflow-builder-block` | Build an automated workflow on a canvas and test it. |
+| Live Room | `SocialLiveRoomBlock` | social | `npx shadcn@latest add @glaze/social-live-room-block` | A live stream with chat, gifts and a featured product. |

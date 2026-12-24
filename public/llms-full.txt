@@ -69,13 +69,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
 # Install UI primitives & charts (144 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
-# Install Bento business cards (210 available)
+# Install Bento business cards (242 available)
 npx shadcn@latest add @glaze/status-card @glaze/area-trend-card @glaze/data-table-card
 
-# Install reusable composite Blocks (70 available)
+# Install reusable composite Blocks (90 available)
 npx shadcn@latest add @glaze/auth-login-block @glaze/data-management-block @glaze/calendar-booking-block
 
-# Install a complete application Page (31 available)
+# Install a complete application Page (41 available)
 npx shadcn@latest add @glaze/page-mail-desk
 ```
 
@@ -99,9 +99,9 @@ npx shadcn@latest add @glaze/page-mail-desk
 
 ## Four-Layer Architecture & Top-Down Lookup Protocol
 Before writing any custom UI, check existing Glaze assets in **top-down order** using [the compact catalog](/llms/catalog-compact.md):
-1. **Pages** (`@/components/pages/*`, URL `/pages`): 31 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
-2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 70 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
-3. **Cards** (`@/components/cards/*`, URL `/cards`): 210 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
+1. **Pages** (`@/components/pages/*`, URL `/pages`): 41 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
+2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 90 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
+3. **Cards** (`@/components/cards/*`, URL `/cards`): 242 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
 4. **UI Components** (`@/components/ui/*`): 144 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
@@ -274,11 +274,11 @@ export function DailyDashboard() {
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **31 Pages**, **70 Blocks**, **210 Cards**, and **144 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **41 Pages**, **90 Blocks**, **242 Cards**, and **144 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
 
-1. **Full Page?** Check the 31 Pages first for reference layouts, navigation shells, and palette recipes.
-2. **Business Section / Workflow?** Check the 70 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
-3. **Bento Card / Widget?** Check the 210 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
+1. **Full Page?** Check the 41 Pages first for reference layouts, navigation shells, and palette recipes.
+2. **Business Section / Workflow?** Check the 90 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
+3. **Bento Card / Widget?** Check the 242 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
 4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 144 UI primitives.
 
 ## Intent-to-Asset Routing (Start Here)
@@ -508,7 +508,7 @@ Glaze ships **31 Pages**, **70 Blocks**, **210 Cards**, and **144 UI Components*
 
 ---
 
-# Glaze 31 Full Application Pages
+# Glaze 41 Full Application Pages
 
 Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs frame) or installed via shadcn CLI.
 
@@ -545,10 +545,20 @@ Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs fra
 | 29 | Trip Planner (`TripPlannerPage`) | life | restrained / `monochrome-pro` | `/view/pages/trip-planner` | `npx shadcn@latest add @glaze/page-trip-planner` | Day-by-day plan with hotel, flight, and budget. |
 | 30 | Weekly Health Report (`HealthReportPage`) | life | restrained / `monochrome-pro` | `/view/pages/health-report` | `npx shadcn@latest add @glaze/page-health-report` | A week of steps, sleep, heart rate, and exercise. |
 | 31 | SQL Console (`SqlConsolePage`) | ops | restrained / `monochrome-pro` | `/view/pages/sql-console` | `npx shadcn@latest add @glaze/page-sql-console` | Schema tree, SQL editor, result table, and chart. |
+| 32 | Music Player (`MusicPlayerPage`) | life | harmonious / `glaze-studio` | `/view/pages/music-player` | `npx shadcn@latest add @glaze/page-music-player` | A spinning record, synced lyrics, and an album shelf. |
+| 33 | Magazine (`MagazinePage`) | site | expressive / `warm-editorial` | `/view/pages/magazine` | `npx shadcn@latest add @glaze/page-magazine` | Masthead, lead story, feature band, and an article index. |
+| 34 | Stay Booking (`StayBookingPage`) | life | expressive / `botanical` | `/view/pages/stay-booking` | `npx shadcn@latest add @glaze/page-stay-booking` | Photo mosaic, rooms, a map of the area, and booking. |
+| 35 | Portfolio (`PortfolioPage`) | site | expressive / `pastel-bento` | `/view/pages/portfolio` | `npx shadcn@latest add @glaze/page-portfolio` | Poster-size opener, stacked full-screen projects, and a contact form. |
+| 36 | Event Invitation (`EventInvitePage`) | life | expressive / `warm-editorial` | `/view/pages/event-invite` | `npx shadcn@latest add @glaze/page-event-invite` | Cover, countdown, schedule, dress colors, and RSVP. |
+| 37 | Self-Order Kiosk (`KioskOrderPage`) | commerce | expressive / `warm-editorial` | `/view/pages/kiosk-order` | `npx shadcn@latest add @glaze/page-kiosk-order` | Touchscreen ordering in a restaurant, from menu to pickup number. |
+| 38 | Design Editor (`DesignEditorPage`) | app | harmonious / `glaze-studio` | `/view/pages/design-editor` | `npx shadcn@latest add @glaze/page-design-editor` | A poster artboard with floating layer and property panels. |
+| 39 | Factory Wall Board (`FactoryBoardPage`) | ops | harmonious / `mineral-cool` | `/view/pages/factory-board` | `npx shadcn@latest add @glaze/page-factory-board` | A wall display beside the line: output, stations, and help calls. |
+| 40 | Learning Path (`LearningPathPage`) | life | expressive / `pastel-bento` | `/view/pages/learning-path` | `npx shadcn@latest add @glaze/page-learning-path` | A language course you follow lesson by lesson along a trail. |
+| 41 | Delivery Dispatch (`DispatchMapPage`) | ops | harmonious / `mineral-cool` | `/view/pages/dispatch-map` | `npx shadcn@latest add @glaze/page-dispatch-map` | A full-screen map for tracking couriers and assigning orders. |
 
 ---
 
-# Glaze 70 Reusable Business Blocks
+# Glaze 90 Reusable Business Blocks
 
 Blocks are multi-component composite business sections built on top of Glaze UI primitives and Cards (inspired by shadcn Blocks). View standalone at `/view/blocks/<slug>` or install via `npx shadcn@latest add @glaze/<slug>`.
 
@@ -624,10 +634,30 @@ Blocks are multi-component composite business sections built on top of Glaze UI 
 | Workout Session | `LifeWorkoutSessionBlock` | life | `npx shadcn@latest add @glaze/life-workout-session-block` | Log weight and reps set by set. |
 | Flight Search | `LifeFlightSearchBlock` | life | `npx shadcn@latest add @glaze/life-flight-search-block` | Route search with a list of flights. |
 | Event Registration | `LifeEventRegistrationBlock` | life | `npx shadcn@latest add @glaze/life-event-registration-block` | Event details, agenda, and tickets. |
+| Site Header & Hero | `SiteHeaderBlock` | site | `npx shadcn@latest add @glaze/site-header-block` | Navigation with dropdown panels above a large headline. |
+| Testimonials | `SiteTestimonialsBlock` | site | `npx shadcn@latest add @glaze/site-testimonials-block` | Customer quotes in large type, one at a time. |
+| Site Footer | `SiteFooterBlock` | site | `npx shadcn@latest add @glaze/site-footer-block` | Dark footer with the brand name across the bottom. |
+| Photo Wall | `MediaPhotoWallBlock` | media | `npx shadcn@latest add @glaze/media-photo-wall-block` | Photos of mixed heights that open full size. |
+| Magazine Front Page | `MediaMagazineBlock` | media | `npx shadcn@latest add @glaze/media-magazine-block` | Lead story, ranking, and articles in newspaper columns. |
+| Streaming Shelves | `MediaStreamShelfBlock` | media | `npx shadcn@latest add @glaze/media-stream-shelf-block` | A large still above rows of posters that scroll sideways. |
+| Survey | `SiteSurveyBlock` | site | `npx shadcn@latest add @glaze/site-survey-block` | A satisfaction survey with one question per screen. |
+| Stay Search | `LifeStaySearchBlock` | life | `npx shadcn@latest add @glaze/life-stay-search-block` | Search by place, dates, and guests, with results on a map. |
+| Clinic Booking | `LifeClinicBookingBlock` | life | `npx shadcn@latest add @glaze/life-clinic-booking-block` | Book a doctor by department, day, and time. |
+| Profile Picker | `AuthProfileSelectBlock` | auth | `npx shadcn@latest add @glaze/auth-profile-select-block` | Choose a profile on a shared device and enter its PIN. |
+| Document Editor | `WorkspaceDocEditorBlock` | workspace | `npx shadcn@latest add @glaze/workspace-doc-editor-block` | A paper-style document editor with a menu bar, formatting toolbar and comments. |
+| Budget Spreadsheet | `WorkspaceSpreadsheetBlock` | workspace | `npx shadcn@latest add @glaze/workspace-spreadsheet-block` | A monthly budget sheet with working formulas and weekly spending. |
+| Org Chart | `WorkspaceOrgChartBlock` | workspace | `npx shadcn@latest add @glaze/workspace-org-chart-block` | A company org chart laid out by reporting line. |
+| Code Review | `AiCodeReviewBlock` | ai | `npx shadcn@latest add @glaze/ai-code-review-block` | Go through AI changes one at a time, then merge. |
+| Translation Preview | `WorkspaceLocalePreviewBlock` | workspace | `npx shadcn@latest add @glaze/workspace-locale-preview-block` | Source and translation side by side on two phones. |
+| Period Report | `DashboardPeriodReportBlock` | dashboard | `npx shadcn@latest add @glaze/dashboard-period-report-block` | A print-style revenue report by week, month, quarter or year. |
+| Patient Intake Form | `LifeIntakeFormBlock` | life | `npx shadcn@latest add @glaze/life-intake-form-block` | A three-part check-in form for clinic visits. |
+| Candlestick Analysis | `FinanceChartAnalysisBlock` | finance | `npx shadcn@latest add @glaze/finance-chart-analysis-block` | A dark candlestick chart with averages, volume and price alerts. |
+| Workflow Builder | `OpsWorkflowBuilderBlock` | ops | `npx shadcn@latest add @glaze/ops-workflow-builder-block` | Build an automated workflow on a canvas and test it. |
+| Live Room | `SocialLiveRoomBlock` | social | `npx shadcn@latest add @glaze/social-live-room-block` | A live stream with chat, gifts and a featured product. |
 
 ---
 
-# Glaze 210 Specialized Cards Catalog
+# Glaze 242 Specialized Cards Catalog
 
 Cards are specialized Bento components on the same dimension as UI components. Install any card via `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`.
 
@@ -680,6 +710,11 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | S45 | `FlashcardCard` | `@glaze/flashcard-card` | S | learning | Flashcard — Word and pronunciation · reveal meaning · known or not |
 | S46 | `ParkingCard` | `@glaze/parking-card` | S | travel | Parking — Space and car park · time parked · fee · pay button |
 | S47 | `LeaveBalanceCard` | `@glaze/leave-balance-card` | S | workspace | Leave Balance — Kinds of leave · days left and granted · progress bars |
+| S48 | `VinylCard` | `@glaze/vinyl-card` | S | media | Vinyl Record — Record label cover · track and artist · spins while playing |
+| S49 | `MoonPhaseCard` | `@glaze/moon-phase-card` | S | life | Moon Phase — Moon shape · phase name · moonrise and moonset |
+| S50 | `WindCompassCard` | `@glaze/wind-compass-card` | S | life | Wind Compass — Compass · wind direction and speed · gusts |
+| S51 | `MoodCard` | `@glaze/mood-card` | S | health | Mood — Face · mood slider · color that follows the mood |
+| S52 | `TypeSpecimenCard` | `@glaze/type-specimen-card` | S | media | Type Specimen — Large letters · typeface name · weights |
 | W1 | `AreaTrendCard` | `@glaze/area-trend-card` | W | charts | Area Trend — Single or stacked area chart · current value · legend |
 | W2 | `LineTrendCard` | `@glaze/line-trend-card` | W | charts | Line Trend & Target — Dual-line comparison or target reference line · status pill |
 | W3 | `AppLauncherCard` | `@glaze/app-launcher-card` | W | controls | App Launcher — 8-tile colorful app shortcut grid |
@@ -748,6 +783,15 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | W66 | `FeatureFlagCard` | `@glaze/feature-flag-card` | W | ops | Feature Flag — Key and environment · on or off · rollout percentage · segments always on |
 | W67 | `LoanRepaymentCard` | `@glaze/loan-repayment-card` | W | finance | Loan Repayment — Principal left · installments paid · next payment · repay early |
 | W68 | `LiveStreamCard` | `@glaze/live-stream-card` | W | social | Live Stream — Time on air · current viewers · viewer trend · likes and sales |
+| W69 | `BookQuoteCard` | `@glaze/book-quote-card` | W | media | Book Quote — Quote with a highlight · book and author · copy and like |
+| W70 | `VoiceMemoCard` | `@glaze/voice-memo-card` | W | media | Voice Memo — Draggable waveform · playback position · length |
+| W71 | `StampRewardCard` | `@glaze/stamp-reward-card` | W | commerce | Stamp Card — Shop · stamps · how many are left for the reward |
+| W72 | `ScoreboardCard` | `@glaze/scoreboard-card` | W | health | Scoreboard — Score of both teams · match clock · goals |
+| W73 | `PostcardCard` | `@glaze/postcard-card` | W | travel | Postcard — Picture · stamp and postmark · message · address |
+| W74 | `SunPathCard` | `@glaze/sun-path-card` | W | life | Sunrise and Sunset — Day length · path of the sun · sunrise and sunset times |
+| W75 | `TruckLoadCard` | `@glaze/truck-load-card` | W | industry | Truck Load — Plate and dock · pallet spaces · pallets per stop |
+| W76 | `AssetLabelCard` | `@glaze/asset-label-card` | W | industry | Asset Label — Part number · Data Matrix code · fields · warning stripe |
+| W77 | `PaletteStripCard` | `@glaze/palette-strip-card` | W | controls | Color Palette — Five color strips · lock and shuffle · click to copy |
 | T1 | `BarListCard` | `@glaze/bar-list-card` | T | metrics | Ranked Bar List — Total metric · ranked horizontal progress rows |
 | T2 | `EventTimelineCard` | `@glaze/event-timeline-card` | T | workspace | Event Timeline — Timestamps · status dots · event descriptions |
 | T3 | `BarTrendCard` | `@glaze/bar-trend-card` | T | charts | Bar Trend — Headline number · single or stacked vertical bar chart |
@@ -781,6 +825,14 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | T31 | `SplitBillCard` | `@glaze/split-bill-card` | T | finance | Split Bill — Total and received · amount per person · payment status · remind button |
 | T32 | `CandidateCard` | `@glaze/candidate-card` | T | workspace | Candidate — Name and position · hiring stage · key facts · skills · advance or reject |
 | T33 | `AiMemoryCard` | `@glaze/ai-memory-card` | T | ai | AI Memory — Remembered facts with dates · main switch · delete each one |
+| T34 | `DestinationCard` | `@glaze/destination-card` | T | travel | Destination — Full-bleed picture · place and region · price · save |
+| T35 | `StoryCard` | `@glaze/story-card` | T | social | Story — Full-bleed picture · segmented progress · moves on by itself |
+| T36 | `LyricsCard` | `@glaze/lyrics-card` | T | media | Lyrics — Lyrics lit line by line · track · play button |
+| T37 | `ReceiptCard` | `@glaze/receipt-card` | T | commerce | Receipt — Store · items · total and payment · barcode |
+| T38 | `RecipeCard` | `@glaze/recipe-card` | T | life | Recipe — Picture · servings that scale amounts · ingredients |
+| T39 | `KeypadCard` | `@glaze/keypad-card` | T | controls | Door Keypad — Code dots · number keys · opened and wrong states |
+| T40 | `ReadingStackCard` | `@glaze/reading-stack-card` | T | media | Reading Stack — Pile of articles · swipe to keep or skip · progress |
+| T41 | `FloorDirectoryCard` | `@glaze/floor-directory-card` | T | commerce | Floor Directory — Building section · shops · lift position |
 | L1 | `HeroMetricCard` | `@glaze/hero-metric-card` | L | metrics | Hero Metric — Dark surface · trend line · 3 secondary metrics |
 | L2 | `DonutChartCard` | `@glaze/donut-chart-card` | L | charts | Donut Chart — Multi-segment donut · center total · legend |
 | L3 | `ItemListCard` | `@glaze/item-list-card` | L | workspace | Item List — Icons · titles · status pill rows |
@@ -821,6 +873,12 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | L38 | `StockLevelCard` | `@glaze/stock-level-card` | L | commerce | Stock Levels — Products and stock · safety stock marker · days of cover · reorder button |
 | L39 | `SeatMapCard` | `@glaze/seat-map-card` | L | travel | Seat Map — Show and time · seat map · selected seats · confirm with price |
 | L40 | `ErrorGroupCard` | `@glaze/error-group-card` | L | ops | Error Groups — Error and source · trend of events · affected users · mark as resolved |
+| L41 | `PhotoCarouselCard` | `@glaze/photo-carousel-card` | L | media | Photo Carousel — Edge-to-edge pictures · album name · click to enlarge |
+| L42 | `CameraFeedCard` | `@glaze/camera-feed-card` | L | life | Camera Feed — Live picture · pan and tilt pad · zoom |
+| L43 | `PrizeWheelCard` | `@glaze/prize-wheel-card` | L | commerce | Prize Wheel — Wheel of prizes · spins left · result |
+| L44 | `SunburstCard` | `@glaze/sunburst-card` | L | charts | Sunburst — Two rings of shares · items per group |
+| L45 | `YearPixelsCard` | `@glaze/year-pixels-card` | L | health | Year in Pixels — One pixel per day · year picker · filter by level |
+| L46 | `WarehouseMapCard` | `@glaze/warehouse-map-card` | L | industry | Warehouse Map — Shelves from above · how full each bin is · docks |
 | F1 | `DataTableCard` | `@glaze/data-table-card` | F | workspace | Data Table — Full-width table with sorting, search, filters, and column visibility |
 | F2 | `HierarchyCard` | `@glaze/hierarchy-card` | F | ops | Hierarchy Tree — Root node · branching child node tree |
 | F3 | `PhaseTimelineCard` | `@glaze/phase-timeline-card` | F | workspace | Phase Timeline — Horizontal milestone nodes with connecting track |
@@ -843,6 +901,10 @@ Cards are specialized Bento components on the same dimension as UI components. I
 | F20 | `CohortRetentionCard` | `@glaze/cohort-retention-card` | F | charts | Cohort Retention — Weekly/monthly cohort retention heatmap table |
 | F21 | `PipelineRunCard` | `@glaze/pipeline-run-card` | F | ops | CI/CD Pipeline — Multi-stage build and deploy chain · durations, statuses, and retry action |
 | F22 | `ShiftRosterCard` | `@glaze/shift-roster-card` | F | workspace | Shift Roster — Staff · shifts of the week · color and hours per shift |
+| F23 | `DepartureBoardCard` | `@glaze/departure-board-card` | F | travel | Departure Board — Time and flight · destination · gate · remark |
+| F24 | `TournamentBracketCard` | `@glaze/tournament-bracket-card` | F | health | Tournament Bracket — Matches and scores by round · lines to the next round · champion |
+| F25 | `StepSequencerCard` | `@glaze/step-sequencer-card` | F | media | Step Sequencer — Tracks · 16 steps · tempo · playback |
+| F26 | `MenuBoardCard` | `@glaze/menu-board-card` | F | commerce | Menu Board — Restaurant · dishes by section · prices · spicy and vegetarian marks |
 
 ---
 

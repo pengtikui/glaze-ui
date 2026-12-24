@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wind-compass-card",
+  "type": "registry:component",
+  "title": "S50 Wind Compass (WindCompassCard)",
+  "description": "Wind Compass (S50 · size S) — Compass · wind direction and speed · gusts",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "life",
+    "size-s"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/wind-compass-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/wind-compass-card.tsx",
+      "content": "import { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface WindCompassCardProps extends CardTileProps {\n  /** Where the wind comes from, in degrees clockwise from north */\n  degrees: number\n  speed: number\n  unit?: string\n  /** Strongest gust in the same unit */\n  gust?: number\n}\n\nconst DIRECTIONS = ['北', '东北', '东', '东南', '南', '西南', '西', '西北']\nconst CARDINALS = [\n  { label: '北', x: 100, y: 34 },\n  { label: '东', x: 167, y: 100 },\n  { label: '南', x: 100, y: 167 },\n  { label: '西', x: 34, y: 100 },\n]\n\nexport function WindCompassCard({\n  degrees,\n  speed,\n  unit = 'km/h',\n  gust,\n  size = 's',\n  tone = 'aqua',\n  className,\n  ...props\n}: WindCompassCardProps) {\n  const theme = TILE_THEMES[tone]\n  const direction = DIRECTIONS[Math.round((((degrees % 360) + 360) % 360) / 45) % 8]\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"wind-compass-card\" className={cn('items-center justify-center p-3', className)} {...props}>\n      <svg viewBox=\"0 0 200 200\" role=\"img\" aria-label={`${direction}风 ${speed} ${unit}`} className=\"size-44\">\n        {Array.from({ length: 72 }, (_, i) => (\n          <line\n            key={i}\n            x1=\"100\"\n            x2=\"100\"\n            y1=\"4\"\n            y2={i % 6 === 0 ? 16 : 11}\n            stroke={i % 6 === 0 ? theme.ink : theme.mutedBar}\n            strokeWidth=\"2\"\n            strokeLinecap=\"round\"\n            transform={`rotate(${i * 5} 100 100)`}\n          />\n        ))}\n        {CARDINALS.map((cardinal) => (\n          <text\n            key={cardinal.label}\n            x={cardinal.x}\n            y={cardinal.y}\n            textAnchor=\"middle\"\n            dominantBaseline=\"central\"\n            fill={theme.soft}\n            className=\"text-sm font-medium\"\n          >\n            {cardinal.label}\n          </text>\n        ))}\n        {/* The arrow flies with the wind: tail where it comes from, head where it goes */}\n        <g transform={`rotate(${degrees + 180} 100 100)`} fill=\"none\" stroke={theme.accent} strokeWidth=\"6\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n          <path d=\"M100 178V146M100 54V24M86 40L100 24L114 40\" />\n          <circle cx=\"100\" cy=\"182\" r=\"5\" />\n        </g>\n        <circle cx=\"100\" cy=\"100\" r=\"42\" fill={theme.bg} />\n        <text x=\"100\" y=\"96\" textAnchor=\"middle\" dominantBaseline=\"central\" fill={theme.ink} className=\"text-4xl font-bold tracking-tight\">\n          {speed}\n        </text>\n        <text x=\"100\" y=\"124\" textAnchor=\"middle\" fill={theme.soft} className=\"text-xs\">\n          {unit}\n        </text>\n      </svg>\n      <span className=\"absolute bottom-4 left-5 text-sm font-medium\">{direction}风</span>\n      {gust != null && <span className=\"absolute right-5 bottom-4 text-xs text-(--tile-soft) tabular-nums\">阵风 {gust}</span>}\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

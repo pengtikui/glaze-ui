@@ -3141,6 +3141,249 @@
     "sourceCode": "import { cn } from 'cn'\nimport { Progress } from '@/components/ui/progress'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport type { Hue } from '@/lib/tokens'\n\nexport interface LeaveBalanceCardProps extends CardTileProps {\n  title?: string\n  /** Kinds of leave */\n  items: LeaveBalanceItem[]\n  /** Unit after each number */\n  unit?: string\n}\n\nexport interface LeaveBalanceItem {\n  label: string\n  /** Days still available */\n  left: number\n  /** Days granted for the year */\n  total: number\n  hue?: Hue\n}\n\nexport function LeaveBalanceCard({\n  title = '假期余额',\n  items,\n  unit = '天',\n  size = 's',\n  tone = 'white',\n  className,\n  ...props\n}: LeaveBalanceCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"leave-balance-card\" className={cn('gap-3', className)} {...props}>\n      <span className=\"truncate text-sm font-medium text-(--tile-soft)\">{title}</span>\n      <ul className=\"m-0 flex list-none flex-col gap-2.5 p-0\">\n        {items.map((item) => (\n          <li key={item.label} className=\"flex flex-col gap-1.5\">\n            <div className=\"flex items-baseline justify-between gap-2 text-sm\">\n              <span className=\"truncate\">{item.label}</span>\n              <span className=\"shrink-0\">\n                <span className=\"font-semibold\">{item.left}</span>\n                <span className=\"text-xs text-(--tile-soft)\">\n                  {' '}\n                  / {item.total} {unit}\n                </span>\n              </span>\n            </div>\n            <Progress value={item.left} max={item.total} hue={item.hue} size=\"sm\" aria-label={item.label} />\n          </li>\n        ))}\n      </ul>\n    </Tile>\n  )\n}\n"
   },
   {
+    "code": "S48",
+    "slug": "vinyl-card",
+    "componentName": "VinylCard",
+    "cnName": "黑胶唱片",
+    "enName": "Vinyl Record",
+    "slots": "唱片封面 · 曲名与歌手 · 播放时旋转",
+    "slotsEn": "Record label cover · track and artist · spins while playing",
+    "size": "s",
+    "domain": "media",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Track name"
+      },
+      {
+        "name": "artist",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "cover",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Cover image printed on the record label"
+      },
+      {
+        "name": "defaultPlaying",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Whether the record is spinning at first"
+      },
+      {
+        "name": "onPlayingChange",
+        "type": "(playing: boolean) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when playback starts or stops"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Pause, Play } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface VinylCardProps extends CardTileProps {\n  /** Track name */\n  title: string\n  artist: string\n  /** Cover image printed on the record label */\n  cover: string\n  /** Whether the record is spinning at first */\n  defaultPlaying?: boolean\n  /** Called when playback starts or stops */\n  onPlayingChange?: (playing: boolean) => void\n}\n\nexport function VinylCard({\n  title,\n  artist,\n  cover,\n  defaultPlaying = false,\n  onPlayingChange,\n  size = 's',\n  tone = 'peach',\n  className,\n  ...props\n}: VinylCardProps) {\n  const [playing, setPlaying] = React.useState(defaultPlaying)\n\n  const toggle = () => {\n    setPlaying(!playing)\n    onPlayingChange?.(!playing)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"vinyl-card\" className={cn('justify-end', className)} {...props}>\n      <div\n        aria-hidden\n        className=\"glaze-on-dark absolute -top-14 -right-14 size-60 animate-[spin_5s_linear_infinite] rounded-full bg-glaze-ink motion-reduce:animate-none\"\n        style={{\n          animationPlayState: playing ? 'running' : 'paused',\n          backgroundImage:\n            'repeating-radial-gradient(circle, transparent 0 4px, color-mix(in srgb, var(--glaze-n0) 9%, transparent) 4px 5px)',\n        }}\n      >\n        <img src={cover} alt=\"\" className=\"absolute inset-0 m-auto size-24 rounded-full object-cover\" />\n        <span className=\"absolute inset-0 m-auto size-3 rounded-full bg-(--tile-bg)\" />\n      </div>\n\n      <div className=\"relative flex items-end justify-between gap-3\">\n        <div className=\"flex min-w-0 flex-col rounded-control bg-(--tile-bg) py-1 pr-3\">\n          <span className=\"truncate text-lg font-semibold\">{title}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">{artist}</span>\n        </div>\n        <Button\n          size=\"icon\"\n          variant=\"ghost\"\n          className=\"bg-(--tile-bg) text-(--tile-ink) hover:bg-(--tile-bg) hover:text-(--tile-ink) hover:brightness-95\"\n          aria-label={playing ? '暂停' : '播放'}\n          onClick={toggle}\n        >\n          {playing ? <Pause size={18} weight=\"fill\" /> : <Play size={18} weight=\"fill\" />}\n        </Button>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "S49",
+    "slug": "moon-phase-card",
+    "componentName": "MoonPhaseCard",
+    "cnName": "月相",
+    "enName": "Moon Phase",
+    "slots": "月亮形状 · 月相名称 · 月升与月落",
+    "slotsEn": "Moon shape · phase name · moonrise and moonset",
+    "size": "s",
+    "domain": "life",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "phase",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Position in the lunar cycle: 0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter"
+      },
+      {
+        "name": "rise",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Moonrise time"
+      },
+      {
+        "name": "set",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Moonset time"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { alpha, TILE_THEMES } from '@/lib/tokens'\n\nexport interface MoonPhaseCardProps extends CardTileProps {\n  /** Position in the lunar cycle: 0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter */\n  phase: number\n  /** Moonrise time */\n  rise: string\n  /** Moonset time */\n  set: string\n}\n\nconst PHASE_NAMES = ['新月', '蛾眉月', '上弦月', '盈凸月', '满月', '亏凸月', '下弦月', '残月']\n\n/** Stars as [x, y, radius] in percent of the card */\nconst STARS = [\n  [8, 62, 1], [16, 22, 1.5], [27, 46, 1], [36, 14, 1], [44, 70, 1.5], [52, 30, 1], [93, 16, 1.5], [90, 78, 1], [60, 88, 1],\n] as const\n\n/** Outline of the lit part of a moon with radius 50 at (50, 50) */\nfunction litPath(phase: number) {\n  const waxing = phase < 0.5\n  const curve = Math.cos(phase * Math.PI * 2)\n  const radius = Math.abs(curve) * 50\n  const crescent = curve > 0\n  const limb = waxing ? 1 : 0\n  const terminator = crescent ? 1 - limb : limb\n  return `M50 0A50 50 0 0 ${limb} 50 100A${radius} 50 0 0 ${terminator} 50 0Z`\n}\n\nexport function MoonPhaseCard({ phase, rise, set, size = 's', tone = 'ink', className, ...props }: MoonPhaseCardProps) {\n  const theme = TILE_THEMES[tone]\n  const clip = React.useId()\n  const cycle = ((phase % 1) + 1) % 1\n  const lit = Math.round(((1 - Math.cos(cycle * Math.PI * 2)) / 2) * 100)\n  const name = PHASE_NAMES[Math.round(cycle * 8) % 8]\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"moon-phase-card\" className={cn('justify-end', className)} {...props}>\n      <svg aria-hidden className=\"absolute inset-0 size-full\">\n        {STARS.map(([x, y, radius]) => (\n          <circle key={`${x}-${y}`} cx={`${x}%`} cy={`${y}%`} r={radius} fill={theme.soft} />\n        ))}\n      </svg>\n      <svg\n        viewBox=\"0 0 100 100\"\n        role=\"img\"\n        aria-label={`${name}，照亮 ${lit}%`}\n        className=\"absolute top-5 right-5 size-32\"\n      >\n        <circle cx=\"50\" cy=\"50\" r=\"50\" fill={alpha(theme.ink, 12)} />\n        <clipPath id={clip}>\n          <path d={litPath(cycle)} />\n        </clipPath>\n        <path d={litPath(cycle)} fill=\"var(--glaze-lemon-100)\" />\n        <g fill=\"var(--glaze-lemon-300)\" opacity=\"0.6\" clipPath={`url(#${clip})`}>\n          <circle cx=\"66\" cy=\"34\" r=\"9\" />\n          <circle cx=\"78\" cy=\"56\" r=\"6\" />\n          <circle cx=\"60\" cy=\"68\" r=\"7\" />\n          <circle cx=\"36\" cy=\"52\" r=\"5\" />\n        </g>\n      </svg>\n      <div className=\"relative flex flex-col gap-1\">\n        <span className=\"text-2xl font-semibold tracking-tight\">{name}</span>\n        <span className=\"flex gap-3 text-xs text-(--tile-soft) tabular-nums\">\n          <span>升 {rise}</span>\n          <span>落 {set}</span>\n        </span>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "S50",
+    "slug": "wind-compass-card",
+    "componentName": "WindCompassCard",
+    "cnName": "风向",
+    "enName": "Wind Compass",
+    "slots": "罗盘 · 风向与风速 · 阵风",
+    "slotsEn": "Compass · wind direction and speed · gusts",
+    "size": "s",
+    "domain": "life",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "degrees",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Where the wind comes from, in degrees clockwise from north"
+      },
+      {
+        "name": "speed",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'km/h'",
+        "description": ""
+      },
+      {
+        "name": "gust",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Strongest gust in the same unit"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface WindCompassCardProps extends CardTileProps {\n  /** Where the wind comes from, in degrees clockwise from north */\n  degrees: number\n  speed: number\n  unit?: string\n  /** Strongest gust in the same unit */\n  gust?: number\n}\n\nconst DIRECTIONS = ['北', '东北', '东', '东南', '南', '西南', '西', '西北']\nconst CARDINALS = [\n  { label: '北', x: 100, y: 34 },\n  { label: '东', x: 167, y: 100 },\n  { label: '南', x: 100, y: 167 },\n  { label: '西', x: 34, y: 100 },\n]\n\nexport function WindCompassCard({\n  degrees,\n  speed,\n  unit = 'km/h',\n  gust,\n  size = 's',\n  tone = 'aqua',\n  className,\n  ...props\n}: WindCompassCardProps) {\n  const theme = TILE_THEMES[tone]\n  const direction = DIRECTIONS[Math.round((((degrees % 360) + 360) % 360) / 45) % 8]\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"wind-compass-card\" className={cn('items-center justify-center p-3', className)} {...props}>\n      <svg viewBox=\"0 0 200 200\" role=\"img\" aria-label={`${direction}风 ${speed} ${unit}`} className=\"size-44\">\n        {Array.from({ length: 72 }, (_, i) => (\n          <line\n            key={i}\n            x1=\"100\"\n            x2=\"100\"\n            y1=\"4\"\n            y2={i % 6 === 0 ? 16 : 11}\n            stroke={i % 6 === 0 ? theme.ink : theme.mutedBar}\n            strokeWidth=\"2\"\n            strokeLinecap=\"round\"\n            transform={`rotate(${i * 5} 100 100)`}\n          />\n        ))}\n        {CARDINALS.map((cardinal) => (\n          <text\n            key={cardinal.label}\n            x={cardinal.x}\n            y={cardinal.y}\n            textAnchor=\"middle\"\n            dominantBaseline=\"central\"\n            fill={theme.soft}\n            className=\"text-sm font-medium\"\n          >\n            {cardinal.label}\n          </text>\n        ))}\n        {/* The arrow flies with the wind: tail where it comes from, head where it goes */}\n        <g transform={`rotate(${degrees + 180} 100 100)`} fill=\"none\" stroke={theme.accent} strokeWidth=\"6\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n          <path d=\"M100 178V146M100 54V24M86 40L100 24L114 40\" />\n          <circle cx=\"100\" cy=\"182\" r=\"5\" />\n        </g>\n        <circle cx=\"100\" cy=\"100\" r=\"42\" fill={theme.bg} />\n        <text x=\"100\" y=\"96\" textAnchor=\"middle\" dominantBaseline=\"central\" fill={theme.ink} className=\"text-4xl font-bold tracking-tight\">\n          {speed}\n        </text>\n        <text x=\"100\" y=\"124\" textAnchor=\"middle\" fill={theme.soft} className=\"text-xs\">\n          {unit}\n        </text>\n      </svg>\n      <span className=\"absolute bottom-4 left-5 text-sm font-medium\">{direction}风</span>\n      {gust != null && <span className=\"absolute right-5 bottom-4 text-xs text-(--tile-soft) tabular-nums\">阵风 {gust}</span>}\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "S51",
+    "slug": "mood-card",
+    "componentName": "MoodCard",
+    "cnName": "心情",
+    "enName": "Mood",
+    "slots": "表情 · 心情滑块 · 随心情变色",
+    "slotsEn": "Face · mood slider · color that follows the mood",
+    "size": "s",
+    "domain": "health",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/slider",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "required": false,
+        "defaultValue": "72",
+        "description": "Mood from 0 (awful) to 100 (great)"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called while the slider moves"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Slider } from '@/components/ui/slider'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type TileTone } from '@/lib/tokens'\n\nexport interface MoodCardProps extends Omit<CardTileProps, 'tone'> {\n  /** Mood from 0 (awful) to 100 (great) */\n  defaultValue?: number\n  /** Called while the slider moves */\n  onValueChange?: (value: number) => void\n}\n\nconst MOODS: { label: string; tone: TileTone }[] = [\n  { label: '很糟', tone: 'coral' },\n  { label: '有点低落', tone: 'lilac' },\n  { label: '一般', tone: 'sky' },\n  { label: '不错', tone: 'mint' },\n  { label: '很开心', tone: 'lemon' },\n]\n\n/** The face and the card color follow the slider. */\nexport function MoodCard({ defaultValue = 72, onValueChange, size = 's', className, ...props }: MoodCardProps) {\n  const [value, setValue] = React.useState(defaultValue)\n  const mood = MOODS[Math.min(MOODS.length - 1, Math.floor((value / 100) * MOODS.length))]!\n  const theme = TILE_THEMES[mood.tone]\n  // -1 frown … 1 smile\n  const smile = value / 50 - 1\n\n  return (\n    <Tile\n      size={size}\n      tone={mood.tone}\n      data-slot=\"mood-card\"\n      className={cn('items-center gap-3 transition-colors duration-300', className)}\n      {...props}\n    >\n      <svg viewBox=\"0 0 120 84\" aria-hidden className=\"h-24 w-full\" fill=\"none\" stroke={theme.ink} strokeWidth=\"8\" strokeLinecap=\"round\">\n        <path d={`M34 ${28 - smile * 4}V${38 + smile * 2}`} />\n        <path d={`M86 ${28 - smile * 4}V${38 + smile * 2}`} />\n        <path d={`M30 ${62 - smile * 6}Q60 ${62 + smile * 24} 90 ${62 - smile * 6}`} />\n        <path d={`M24 ${12 + Math.max(0, -smile) * 2}L42 ${12 - Math.max(0, -smile) * 8}`} strokeWidth=\"5\" />\n        <path d={`M96 ${12 + Math.max(0, -smile) * 2}L78 ${12 - Math.max(0, -smile) * 8}`} strokeWidth=\"5\" />\n      </svg>\n      <span className=\"text-lg font-semibold\" aria-live=\"polite\">\n        {mood.label}\n      </span>\n      <Slider\n        hue=\"ink\"\n        value={value}\n        aria-label=\"今天的心情\"\n        onValueChange={(next) => {\n          const mood = Number(next)\n          setValue(mood)\n          onValueChange?.(mood)\n        }}\n      />\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "S52",
+    "slug": "type-specimen-card",
+    "componentName": "TypeSpecimenCard",
+    "cnName": "字体样张",
+    "enName": "Type Specimen",
+    "slots": "大字样 · 字体名 · 字重切换",
+    "slotsEn": "Large letters · typeface name · weights",
+    "size": "s",
+    "domain": "media",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Typeface name"
+      },
+      {
+        "name": "fontFamily",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "CSS font-family; inherits the page font when omitted"
+      },
+      {
+        "name": "sample",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'Ag'",
+        "description": "Letters shown large"
+      },
+      {
+        "name": "weights",
+        "type": "FontWeightOption[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "defaultWeight",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Weight shown at first"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface TypeSpecimenCardProps extends CardTileProps {\n  /** Typeface name */\n  name: string\n  /** CSS font-family; inherits the page font when omitted */\n  fontFamily?: string\n  /** Letters shown large */\n  sample?: string\n  weights: FontWeightOption[]\n  /** Weight shown at first */\n  defaultWeight?: number\n}\n\nexport interface FontWeightOption {\n  value: number\n  label: string\n}\n\nexport function TypeSpecimenCard({\n  name,\n  fontFamily,\n  sample = 'Ag',\n  weights,\n  defaultWeight,\n  size = 's',\n  tone = 'lilac',\n  className,\n  ...props\n}: TypeSpecimenCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [weight, setWeight] = React.useState(defaultWeight ?? weights[0]?.value ?? 400)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"type-specimen-card\" className={cn('justify-end p-0', className)} {...props}>\n      <svg viewBox=\"0 0 260 200\" preserveAspectRatio=\"xMidYMid slice\" role=\"img\" aria-label={sample} className=\"absolute inset-0 size-full\">\n        <text x=\"132\" y=\"142\" textAnchor=\"middle\" fontSize=\"150\" letterSpacing=\"-6\" fontWeight={weight} fill={theme.ink} style={{ fontFamily }}>\n          {sample}\n        </text>\n      </svg>\n      <span className=\"absolute top-4 left-5 text-xs font-medium text-(--tile-soft)\">{name}</span>\n      <div role=\"group\" aria-label=\"字重\" className=\"relative flex\">\n        {weights.map((option) => (\n          <button\n            key={option.value}\n            type=\"button\"\n            aria-label={option.label}\n            aria-pressed={option.value === weight}\n            title={option.label}\n            onClick={() => setWeight(option.value)}\n            className=\"h-11 flex-1 cursor-pointer bg-(--tile-bg) text-sm text-(--tile-soft) outline-none hover:text-(--tile-ink) focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset aria-pressed:bg-(--tile-ink) aria-pressed:text-(--tile-bg)\"\n            style={{ fontFamily, fontWeight: option.value }}\n          >\n            {option.value}\n          </button>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
     "code": "W1",
     "slug": "area-trend-card",
     "componentName": "AreaTrendCard",
@@ -8345,6 +8588,550 @@
     "sourceCode": "import { cn } from 'cn'\nimport { RollingNumber } from '@/components/ui/rolling-number'\nimport { SparkChart } from '@/components/ui/spark-chart'\nimport { StatusDot } from '@/components/ui/status-dot'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface LiveStreamCardProps extends CardTileProps {\n  /** Stream title */\n  title: string\n  /** Time on air */\n  duration: string\n  /** People watching now */\n  viewers: number\n  /** Viewers over time, oldest first */\n  trend: number[]\n  /** Totals so far, such as peak viewers, likes and sales */\n  stats: { label: string; value: string }[]\n}\n\nexport function LiveStreamCard({\n  title,\n  duration,\n  viewers,\n  trend,\n  stats,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: LiveStreamCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"live-stream-card\" className={cn('gap-3', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"flex min-w-0 items-center gap-2\">\n          <StatusDot status=\"error\" mode=\"ripple\" />\n          <span className=\"truncate text-base font-semibold\">{title}</span>\n        </span>\n        <span className=\"shrink-0 text-sm text-(--tile-soft)\">{duration}</span>\n      </div>\n\n      <div className=\"flex items-end justify-between gap-6\">\n        <div className=\"flex shrink-0 flex-col\">\n          <RollingNumber value={viewers} className=\"text-4xl font-bold tracking-tight\" />\n          <span className=\"text-xs text-(--tile-soft)\">正在观看</span>\n        </div>\n        <SparkChart data={trend} variant=\"area\" tone={tone} label=\"观看人数\" className=\"h-14 min-w-0 flex-1\" />\n      </div>\n\n      <dl className=\"flex justify-between gap-3\">\n        {stats.map((s) => (\n          <div key={s.label} className=\"flex min-w-0 items-baseline gap-1.5 text-sm\">\n            <dt className=\"text-(--tile-soft)\">{s.label}</dt>\n            <dd className=\"m-0 truncate font-semibold\">{s.value}</dd>\n          </div>\n        ))}\n      </dl>\n    </Tile>\n  )\n}\n"
   },
   {
+    "code": "W69",
+    "slug": "book-quote-card",
+    "componentName": "BookQuoteCard",
+    "cnName": "书摘",
+    "enName": "Book Quote",
+    "slots": "引文与划线 · 书名与作者 · 复制和喜欢",
+    "slotsEn": "Quote with a highlight · book and author · copy and like",
+    "size": "w",
+    "domain": "media",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/copy-button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "quote",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "highlight",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Part of the quote to run a marker over"
+      },
+      {
+        "name": "book",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "author",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "page",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Page the quote is on"
+      },
+      {
+        "name": "defaultLiked",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Whether it is a favorite at first"
+      },
+      {
+        "name": "onLikedChange",
+        "type": "(liked: boolean) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Heart } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { CopyButton } from '@/components/ui/copy-button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface BookQuoteCardProps extends CardTileProps {\n  quote: string\n  /** Part of the quote to run a marker over */\n  highlight?: string\n  book: string\n  author?: string\n  /** Page the quote is on */\n  page?: number\n  /** Whether it is a favorite at first */\n  defaultLiked?: boolean\n  onLikedChange?: (liked: boolean) => void\n}\n\nexport function BookQuoteCard({\n  quote,\n  highlight,\n  book,\n  author,\n  page,\n  defaultLiked = false,\n  onLikedChange,\n  size = 'w',\n  tone = 'lemon',\n  className,\n  ...props\n}: BookQuoteCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [liked, setLiked] = React.useState(defaultLiked)\n  const start = highlight ? quote.indexOf(highlight) : -1\n  const button = theme.dark ? 'dark-surface' : 'ghost'\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"book-quote-card\" className={cn('gap-4 pl-16', className)} {...props}>\n      <svg viewBox=\"0 0 40 32\" aria-hidden className=\"absolute top-6 left-5 w-8\" fill={theme.accent}>\n        <path d=\"M0 32V18Q0 4 14 0L16 5Q9 8 9 15H17V32ZM22 32V18Q22 4 36 0L38 5Q31 8 31 15H39V32Z\" />\n      </svg>\n      <blockquote className=\"m-0 text-2xl leading-9 font-semibold text-pretty\">\n        {start < 0 || !highlight ? (\n          quote\n        ) : (\n          <>\n            {quote.slice(0, start)}\n            <mark className=\"box-decoration-clone rounded-thumb px-1 text-inherit\" style={{ backgroundColor: theme.mutedBar }}>\n              {highlight}\n            </mark>\n            {quote.slice(start + highlight.length)}\n          </>\n        )}\n      </blockquote>\n      <footer className=\"flex items-center justify-between gap-3\">\n        <span className=\"min-w-0 truncate text-sm text-(--tile-soft)\">\n          {[`《${book}》`, author, page && `第 ${page} 页`].filter(Boolean).join(' · ')}\n        </span>\n        <span className=\"flex\">\n          <CopyButton size=\"icon\" variant={button} value={`${quote}\\n——《${book}》`} label=\"复制\" className=\"text-inherit\" />\n          <Button\n            size=\"icon\"\n            variant={button}\n            aria-label=\"喜欢\"\n            aria-pressed={liked}\n            className=\"text-inherit\"\n            onClick={() => {\n              setLiked(!liked)\n              onLikedChange?.(!liked)\n            }}\n          >\n            <Heart size={18} weight={liked ? 'fill' : 'regular'} />\n          </Button>\n        </span>\n      </footer>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W70",
+    "slug": "voice-memo-card",
+    "componentName": "VoiceMemoCard",
+    "cnName": "语音备忘",
+    "enName": "Voice Memo",
+    "slots": "可拖动波形 · 播放进度 · 时长",
+    "slotsEn": "Draggable waveform · playback position · length",
+    "size": "w",
+    "domain": "media",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "recordedAt",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "When it was recorded"
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Length in seconds"
+      },
+      {
+        "name": "levels",
+        "type": "readonly number[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Loudness of each bar, 0 to 1"
+      },
+      {
+        "name": "defaultPosition",
+        "type": "number",
+        "required": false,
+        "defaultValue": "0",
+        "description": "Playback position at first, in seconds"
+      },
+      {
+        "name": "onPositionChange",
+        "type": "(seconds: number) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called while playing and when the position is dragged"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Pause, Play } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface VoiceMemoCardProps extends CardTileProps {\n  title: string\n  /** When it was recorded */\n  recordedAt?: string\n  /** Length in seconds */\n  duration: number\n  /** Loudness of each bar, 0 to 1 */\n  levels: readonly number[]\n  /** Playback position at first, in seconds */\n  defaultPosition?: number\n  /** Called while playing and when the position is dragged */\n  onPositionChange?: (seconds: number) => void\n}\n\nconst clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`\n\n/** The waveform is the seek bar: click, drag, or use the arrow keys. */\nexport function VoiceMemoCard({\n  title,\n  recordedAt,\n  duration,\n  levels,\n  defaultPosition = 0,\n  onPositionChange,\n  size = 'w',\n  tone = 'coral',\n  className,\n  ...props\n}: VoiceMemoCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [position, setPosition] = React.useState(defaultPosition)\n  const [playing, setPlaying] = React.useState(false)\n\n  const seek = (seconds: number) => {\n    const next = Math.min(duration, Math.max(0, seconds))\n    setPosition(next)\n    onPositionChange?.(next)\n  }\n  const latestSeek = React.useRef(seek)\n  latestSeek.current = seek\n\n  React.useEffect(() => {\n    if (!playing) return\n    if (position >= duration) {\n      setPlaying(false)\n      return\n    }\n    const timer = window.setTimeout(() => latestSeek.current(position + 0.25), 250)\n    return () => window.clearTimeout(timer)\n  }, [playing, position, duration])\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"voice-memo-card\" className={cn('gap-3 px-0', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-3 px-6\">\n        <span className=\"truncate text-base font-semibold\">{title}</span>\n        {recordedAt && <span className=\"shrink-0 text-xs text-(--tile-soft)\">{recordedAt}</span>}\n      </div>\n\n      <div className=\"relative h-20 w-full\">\n        <div aria-hidden className=\"flex size-full items-center gap-0.5\">\n          {levels.map((level, i) => (\n            <span\n              key={i}\n              className=\"min-w-0 flex-1 rounded-full\"\n              style={{\n                height: `${Math.max(6, Math.round(level * 100))}%`,\n                backgroundColor: (i + 0.5) / levels.length <= position / duration ? theme.ink : theme.mutedBar,\n              }}\n            />\n          ))}\n        </div>\n        <span\n          aria-hidden\n          className=\"pointer-events-none absolute -inset-y-1 w-0.5 rounded-full bg-(--tile-accent)\"\n          style={{ left: `${(position / duration) * 100}%` }}\n        />\n        <input\n          type=\"range\"\n          min={0}\n          max={duration}\n          step={0.25}\n          value={position}\n          aria-label=\"播放位置\"\n          aria-valuetext={clock(position)}\n          onChange={(event) => seek(Number(event.target.value))}\n          className=\"absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-control bg-transparent opacity-0 focus-visible:opacity-40 focus-visible:outline-2 focus-visible:outline-glaze-accent-500\"\n        />\n      </div>\n\n      <div className=\"flex items-center justify-between gap-3 px-6\">\n        <span className=\"text-3xl font-bold tracking-tight tabular-nums\">{clock(position)}</span>\n        <span className=\"flex items-center gap-3\">\n          <span className=\"text-sm text-(--tile-soft) tabular-nums\">{clock(duration)}</span>\n          <Button\n            size=\"icon\"\n            variant={theme.dark ? 'dark-surface' : 'primary'}\n            aria-label={playing ? '暂停' : '播放'}\n            onClick={() => {\n              if (!playing && position >= duration) seek(0)\n              setPlaying(!playing)\n            }}\n          >\n            {playing ? <Pause size={18} weight=\"fill\" /> : <Play size={18} weight=\"fill\" />}\n          </Button>\n        </span>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W71",
+    "slug": "stamp-reward-card",
+    "componentName": "StampRewardCard",
+    "cnName": "集章卡",
+    "enName": "Stamp Card",
+    "slots": "店名 · 印章格 · 差几个可兑换",
+    "slotsEn": "Shop · stamps · how many are left for the reward",
+    "size": "w",
+    "domain": "commerce",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "shop",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Shop name"
+      },
+      {
+        "name": "reward",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "What a full card is worth"
+      },
+      {
+        "name": "total",
+        "type": "number",
+        "required": false,
+        "defaultValue": "10",
+        "description": "Stamps needed; the last spot is the reward"
+      },
+      {
+        "name": "defaultStamps",
+        "type": "number",
+        "required": false,
+        "defaultValue": "0",
+        "description": "Stamps collected at first"
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "required": false,
+        "defaultValue": "<Coffee weight=\"fill\" />",
+        "description": "Icon pressed onto each collected spot"
+      },
+      {
+        "name": "onRedeem",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when a full card is redeemed; the card then starts over"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Coffee, Gift } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface StampRewardCardProps extends CardTileProps {\n  /** Shop name */\n  shop: string\n  /** What a full card is worth */\n  reward: string\n  /** Stamps needed; the last spot is the reward */\n  total?: number\n  /** Stamps collected at first */\n  defaultStamps?: number\n  /** Icon pressed onto each collected spot */\n  icon?: React.ReactNode\n  /** Called when a full card is redeemed; the card then starts over */\n  onRedeem?: () => void\n}\n\n/** Slight turns, so the stamps look pressed by hand */\nconst TURNS = [-14, 9, -6, 16, -10, 5, -18, 12, -4, 8]\n\nexport function StampRewardCard({\n  shop,\n  reward,\n  total = 10,\n  defaultStamps = 0,\n  icon = <Coffee weight=\"fill\" />,\n  onRedeem,\n  size = 'w',\n  tone = 'peach',\n  className,\n  ...props\n}: StampRewardCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [stamps, setStamps] = React.useState(defaultStamps)\n  const full = stamps >= total\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"stamp-reward-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-3\">\n        <span className=\"font-glaze-display text-xl font-semibold\">{shop}</span>\n        {full ? (\n          <Button\n            size=\"sm\"\n            variant={theme.dark ? 'dark-surface' : 'primary'}\n            onClick={() => {\n              setStamps(0)\n              onRedeem?.()\n            }}\n          >\n            兑换{reward}\n          </Button>\n        ) : (\n          <span className=\"pt-1 text-sm text-(--tile-soft)\">\n            还差 {total - stamps} 个换{reward}\n          </span>\n        )}\n      </div>\n      <ol\n        className=\"m-0 grid list-none gap-3 p-0\"\n        style={{ gridTemplateColumns: `repeat(${Math.ceil(total / 2)}, minmax(0, 1fr))` }}\n        aria-label={`已集 ${stamps} 个，共 ${total} 个`}\n      >\n        {Array.from({ length: total }, (_, i) => {\n          const stamped = i < stamps\n          const last = i === total - 1\n          return (\n            <li\n              key={i}\n              className=\"flex aspect-square w-full max-w-14 items-center justify-center justify-self-center rounded-full text-sm tabular-nums [&_svg]:size-7\"\n              style={\n                stamped\n                  ? { backgroundColor: theme.accent, color: theme.bg, rotate: `${TURNS[i % TURNS.length]}deg` }\n                  : { boxShadow: `inset 0 0 0 2px ${last ? theme.accent : theme.mutedBar}`, color: last ? theme.accent : theme.soft }\n              }\n            >\n              {stamped ? icon : last ? <Gift weight=\"fill\" aria-label={reward} /> : i + 1}\n            </li>\n          )\n        })}\n      </ol>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W72",
+    "slug": "scoreboard-card",
+    "componentName": "ScoreboardCard",
+    "cnName": "比分",
+    "enName": "Scoreboard",
+    "slots": "双方比分 · 比赛时间 · 进球记录",
+    "slotsEn": "Score of both teams · match clock · goals",
+    "size": "w",
+    "domain": "health",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "home",
+        "type": "ScoreboardTeam",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "away",
+        "type": "ScoreboardTeam",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "clock",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Shown between the two sides, such as the match clock"
+      },
+      {
+        "name": "competition",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Competition and round"
+      },
+      {
+        "name": "events",
+        "type": "ScoreboardEvent[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Scoring moments, in order"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface ScoreboardCardProps extends Omit<CardTileProps, 'tone'> {\n  home: ScoreboardTeam\n  away: ScoreboardTeam\n  /** Shown between the two sides, such as the match clock */\n  clock: string\n  /** Competition and round */\n  competition?: string\n  /** Scoring moments, in order */\n  events?: ScoreboardEvent[]\n}\n\nexport interface ScoreboardTeam {\n  name: string\n  score: number\n  hue: Hue\n}\n\nexport interface ScoreboardEvent {\n  side: 'home' | 'away'\n  time: string\n  player: string\n}\n\n/** Two teams, one color each. */\nexport function ScoreboardCard({\n  home,\n  away,\n  clock,\n  competition,\n  events = [],\n  size = 'w',\n  className,\n  ...props\n}: ScoreboardCardProps) {\n  return (\n    <Tile size={size} data-slot=\"scoreboard-card\" className={cn('flex-row justify-start p-0', className)} {...props}>\n      {(['home', 'away'] as const).map((side) => {\n        const team = side === 'home' ? home : away\n        const palette = HUE_PALETTES[team.hue]\n        return (\n          <div\n            key={side}\n            className={cn('flex min-w-0 flex-1 flex-col justify-between gap-2 p-6', side === 'away' && 'items-end text-right')}\n            style={{ backgroundColor: palette[side === 'home' ? 100 : 300], color: palette[900] }}\n          >\n            <span className=\"max-w-full truncate text-base font-semibold\">{team.name}</span>\n            <span className=\"text-6xl font-bold tracking-tight tabular-nums\">{team.score}</span>\n            <ul className=\"m-0 flex min-h-8 list-none flex-col p-0 text-xs\">\n              {events\n                .filter((event) => event.side === side)\n                .map((event) => (\n                  <li key={event.time} className=\"truncate\">\n                    {event.player} {event.time}\n                  </li>\n                ))}\n            </ul>\n          </div>\n        )\n      })}\n      <div className=\"pointer-events-none absolute inset-0 m-auto flex size-fit max-w-2/5 flex-col items-center rounded-overlay bg-glaze-inverse px-4 py-2 text-center text-glaze-on-inverse\">\n        <span className=\"text-lg font-semibold tabular-nums\">{clock}</span>\n        {competition && <span className=\"text-xs\">{competition}</span>}\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W73",
+    "slug": "postcard-card",
+    "componentName": "PostcardCard",
+    "cnName": "明信片",
+    "enName": "Postcard",
+    "slots": "图片 · 邮票与邮戳 · 留言 · 收件地址",
+    "slotsEn": "Picture · stamp and postmark · message · address",
+    "size": "w",
+    "domain": "travel",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "picture",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Picture on the left half"
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Describes the picture"
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Who signed it"
+      },
+      {
+        "name": "to",
+        "type": "string[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Address lines"
+      },
+      {
+        "name": "place",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Place in the postmark"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Date in the postmark"
+      },
+      {
+        "name": "stamp",
+        "type": "string",
+        "required": false,
+        "defaultValue": "picture",
+        "description": "Small picture on the stamp; the main picture by default"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface PostcardCardProps extends CardTileProps {\n  /** Picture on the left half */\n  picture: string\n  /** Describes the picture */\n  alt: string\n  message: string\n  /** Who signed it */\n  from: string\n  /** Address lines */\n  to: string[]\n  /** Place in the postmark */\n  place: string\n  /** Date in the postmark */\n  date: string\n  /** Small picture on the stamp; the main picture by default */\n  stamp?: string\n}\n\nconst PERFORATION = [\n  ...Array.from({ length: 8 }, (_, i) => [[i * 8, 0], [i * 8, 68]]).flat(),\n  ...Array.from({ length: 8 }, (_, i) => [[0, i * 8 + 6], [56, i * 8 + 6]]).flat(),\n] as [number, number][]\n\nexport function PostcardCard({\n  picture,\n  alt,\n  message,\n  from,\n  to,\n  place,\n  date,\n  stamp = picture,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: PostcardCardProps) {\n  const theme = TILE_THEMES[tone]\n  const id = React.useId()\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"postcard-card\" className={cn('flex-row justify-start gap-4 p-3', className)} {...props}>\n      <img src={picture} alt={alt} className=\"w-2/5 shrink-0 rounded-inner object-cover\" />\n      <div className=\"relative flex min-w-0 flex-1 flex-col justify-between gap-3 py-2 pr-2\">\n        <svg viewBox=\"0 0 56 68\" aria-hidden className=\"h-17 self-end\">\n          <rect width=\"56\" height=\"68\" fill={theme.track} />\n          <image href={stamp} x=\"6\" y=\"6\" width=\"44\" height=\"56\" preserveAspectRatio=\"xMidYMid slice\" />\n          {/* Perforation: dots in the card color along the edge */}\n          {PERFORATION.map(([x, y]) => (\n            <circle key={`${x}-${y}`} cx={x} cy={y} r=\"2.2\" fill={theme.bg} />\n          ))}\n        </svg>\n        <svg viewBox=\"0 0 140 70\" aria-hidden className=\"absolute top-4 right-8 h-16 -rotate-12\" fill=\"none\" stroke={theme.soft}>\n          <circle cx=\"35\" cy=\"35\" r=\"31\" strokeWidth=\"1.5\" />\n          <circle cx=\"35\" cy=\"35\" r=\"20\" strokeWidth=\"1\" />\n          <path d=\"M70 22q8-6 16 0t16 0t16 0t16 0M71 34q8-6 16 0t16 0t16 0t16 0M70 46q8-6 16 0t16 0t16 0t16 0\" strokeWidth=\"1.5\" />\n          <path id={id} d=\"M10 35a25 25 0 0 1 50 0\" stroke=\"none\" />\n          <text fill={theme.soft} stroke=\"none\" fontSize=\"8\" textAnchor=\"middle\">\n            <textPath href={`#${id}`} startOffset=\"50%\">\n              {place}\n            </textPath>\n          </text>\n          <text x=\"35\" y=\"38\" fill={theme.soft} stroke=\"none\" fontSize=\"8\" textAnchor=\"middle\">\n            {date}\n          </text>\n        </svg>\n        <p className=\"m-0 text-sm text-pretty\">\n          {message}\n          <span className=\"mt-1 block font-medium\">{from}</span>\n        </p>\n        <address className=\"flex flex-col text-xs text-(--tile-soft) not-italic\">\n          {to.map((line) => (\n            <span key={line} className=\"border-b border-(--tile-track) py-1\">\n              {line}\n            </span>\n          ))}\n        </address>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W74",
+    "slug": "sun-path-card",
+    "componentName": "SunPathCard",
+    "cnName": "日出日落",
+    "enName": "Sunrise and Sunset",
+    "slots": "白昼时长 · 太阳轨迹 · 日出与日落时间",
+    "slotsEn": "Day length · path of the sun · sunrise and sunset times",
+    "size": "w",
+    "domain": "life",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "sunrise",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Sunrise as HH:mm"
+      },
+      {
+        "name": "sunset",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Sunset as HH:mm"
+      },
+      {
+        "name": "now",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Current time as HH:mm"
+      },
+      {
+        "name": "change",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Difference in day length to yesterday"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface SunPathCardProps extends CardTileProps {\n  /** Sunrise as HH:mm */\n  sunrise: string\n  /** Sunset as HH:mm */\n  sunset: string\n  /** Current time as HH:mm */\n  now: string\n  /** Difference in day length to yesterday */\n  change?: string\n}\n\nconst minutes = (time: string) => {\n  const [hour = 0, minute = 0] = time.split(':').map(Number)\n  return hour * 60 + minute\n}\n\nconst HORIZON = 96\n\nexport function SunPathCard({ sunrise, sunset, now, change, size = 'w', tone = 'peach', className, ...props }: SunPathCardProps) {\n  const theme = TILE_THEMES[tone]\n  const rise = minutes(sunrise)\n  const set = minutes(sunset)\n  const noon = (rise + set) / 2\n  const length = set - rise\n\n  // One day as a cosine wave that crosses the horizon at sunrise and sunset\n  const offset = Math.cos((length / 1440) * Math.PI)\n  const height = (time: number) => HORIZON - ((Math.cos(((time - noon) / 720) * Math.PI) - offset) / (1 - offset)) * 72\n  const x = (time: number) => (time / 1440) * 480\n  const curve = Array.from({ length: 97 }, (_, i) => `${i ? 'L' : 'M'}${x(i * 15)} ${height(i * 15).toFixed(1)}`).join('')\n  const current = minutes(now)\n  const up = current >= rise && current <= set\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"sun-path-card\" className={cn('p-0', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-3 px-6 pt-5\">\n        <span className=\"text-3xl font-bold tracking-tight tabular-nums\">\n          {Math.floor(length / 60)}\n          <span className=\"mx-1 text-base font-medium\">小时</span>\n          {length % 60}\n          <span className=\"ml-1 text-base font-medium\">分</span>\n        </span>\n        {change && <span className=\"pt-2 text-sm text-(--tile-soft)\">比昨天 {change}</span>}\n      </div>\n      <svg viewBox=\"0 0 480 140\" preserveAspectRatio=\"none\" role=\"img\" aria-label={`日出 ${sunrise}，日落 ${sunset}，现在 ${now}`} className=\"h-36 w-full\">\n        <path d={`${curve}L480 ${HORIZON}H0Z`} fill={theme.mutedBar} opacity=\"0.55\" />\n        <rect y={HORIZON} width=\"480\" height={140 - HORIZON} fill={theme.accent} />\n        <path d={curve} fill=\"none\" stroke={theme.ink} strokeWidth=\"2\" vectorEffect=\"non-scaling-stroke\" strokeDasharray=\"1 6\" strokeLinecap=\"round\" />\n      </svg>\n      <span\n        aria-hidden\n        className={cn('absolute size-9 -translate-x-1/2 translate-y-1/2 rounded-full', up ? 'bg-(--tile-ink)' : 'bg-glaze-n0/60')}\n        style={{ left: `${Math.round((current / 1440) * 1000) / 10}%`, bottom: `${Math.round(((140 - height(current)) / 140) * 144)}px` }}\n      />\n      <div className=\"absolute inset-x-6 bottom-2.5 flex justify-between text-sm font-medium text-glaze-on-accent tabular-nums\">\n        <span>日出 {sunrise}</span>\n        <span>日落 {sunset}</span>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W75",
+    "slug": "truck-load-card",
+    "componentName": "TruckLoadCard",
+    "cnName": "装车图",
+    "enName": "Truck Load",
+    "slots": "车牌与月台 · 车厢托盘位 · 各站托数",
+    "slotsEn": "Plate and dock · pallet spaces · pallets per stop",
+    "size": "w",
+    "domain": "industry",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "plate",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "License plate"
+      },
+      {
+        "name": "dock",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Loading dock"
+      },
+      {
+        "name": "departAt",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Departure time"
+      },
+      {
+        "name": "capacity",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Pallets the truck can take, in two rows"
+      },
+      {
+        "name": "stops",
+        "type": "TruckLoadStop[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Stops in loading order: the first one goes in deepest"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface TruckLoadCardProps extends CardTileProps {\n  /** License plate */\n  plate: string\n  /** Loading dock */\n  dock: string\n  /** Departure time */\n  departAt: string\n  /** Pallets the truck can take, in two rows */\n  capacity: number\n  /** Stops in loading order: the first one goes in deepest */\n  stops: TruckLoadStop[]\n}\n\nexport interface TruckLoadStop {\n  name: string\n  pallets: number\n  hue: Hue\n}\n\n/** Side view of a truck; every cell is one pallet in the color of its stop. */\nexport function TruckLoadCard({\n  plate,\n  dock,\n  departAt,\n  capacity,\n  stops,\n  size = 'w',\n  tone = 'white',\n  className,\n  ...props\n}: TruckLoadCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [selected, setSelected] = React.useState<string | null>(null)\n  const pallets = stops.flatMap((stop) => Array.from({ length: stop.pallets }, () => stop))\n  const columns = Math.ceil(capacity / 2)\n  const shown = stops.find((stop) => stop.name === selected)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"truck-load-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"text-xl font-semibold tracking-tight\">{plate}</span>\n        <span className=\"text-sm text-(--tile-soft) tabular-nums\">\n          {dock} · {departAt} 发车\n        </span>\n      </div>\n\n      <div className=\"relative flex items-end gap-1.5 pb-5\">\n        <div className=\"min-w-0 flex-1 rounded-item bg-(--tile-track) p-1.5\">\n          <div className=\"grid grid-flow-col grid-rows-2 gap-1\" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>\n            {Array.from({ length: capacity }, (_, i) => {\n              const stop = pallets[i]\n              return (\n                <span\n                  key={i}\n                  className=\"h-7 rounded-thumb transition-opacity\"\n                  style={{\n                    backgroundColor: stop ? HUE_PALETTES[stop.hue][500] : 'transparent',\n                    boxShadow: stop ? undefined : `inset 0 0 0 1.5px ${theme.track}`,\n                    opacity: stop && shown && stop !== shown ? 0.25 : 1,\n                  }}\n                />\n              )\n            })}\n          </div>\n        </div>\n        <svg viewBox=\"0 0 62 58\" aria-hidden className=\"h-15 shrink-0\">\n          <path d=\"M0 4Q0 0 4 0H36Q40 0 42 4L52 24Q62 27 62 34V54Q62 58 58 58H4Q0 58 0 54Z\" fill={theme.ink} />\n          <path d=\"M8 8H33L42 26H8Z\" fill={theme.track} />\n          <path d=\"M8 8H33L42 26H8Z\" fill={theme.bg} opacity=\"0.5\" />\n        </svg>\n        <span aria-hidden className=\"absolute inset-x-6 bottom-0 flex justify-between\">\n          {[0, 1, 2].map((wheel) => (\n            <span key={wheel} className={cn('size-8 rounded-full border-8 border-(--tile-ink) bg-(--tile-bg)', wheel === 1 && 'ml-auto mr-[22%]')} />\n          ))}\n        </span>\n      </div>\n\n      <div className=\"flex items-center gap-1 overflow-hidden\">\n        {stops.map((stop) => (\n          <button\n            key={stop.name}\n            type=\"button\"\n            aria-pressed={selected === stop.name}\n            onClick={() => setSelected(selected === stop.name ? null : stop.name)}\n            className=\"flex h-8 min-w-0 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs outline-none hover:bg-(--tile-track) focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-(--tile-track)\"\n          >\n            <span className=\"size-2 shrink-0 rounded-full\" style={{ backgroundColor: HUE_PALETTES[stop.hue][500] }} />\n            <span className=\"truncate\">{stop.name}</span>\n            <span className=\"text-(--tile-soft) tabular-nums\">{stop.pallets}</span>\n          </button>\n        ))}\n        <span className=\"ml-auto shrink-0 text-sm font-medium tabular-nums\">\n          {pallets.length}/{capacity} 托\n        </span>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W76",
+    "slug": "asset-label-card",
+    "componentName": "AssetLabelCard",
+    "cnName": "物料标签",
+    "enName": "Asset Label",
+    "slots": "编号 · DataMatrix 码 · 规格字段 · 警示条",
+    "slotsEn": "Part number · Data Matrix code · fields · warning stripe",
+    "size": "w",
+    "domain": "industry",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/matrix-code",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Asset or part number, also the content of the code"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "fields",
+        "type": "{ label: string; value: string }[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Short rows printed on the label"
+      },
+      {
+        "name": "notice",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Handling note on the striped edge"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { MatrixCode } from '@/components/ui/matrix-code'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface AssetLabelCardProps extends CardTileProps {\n  /** Asset or part number, also the content of the code */\n  code: string\n  name: string\n  /** Short rows printed on the label */\n  fields: { label: string; value: string }[]\n  /** Handling note on the striped edge */\n  notice?: string\n}\n\n/** Looks like the printed label on a machine or a crate. */\nexport function AssetLabelCard({\n  code,\n  name,\n  fields,\n  notice,\n  size = 'w',\n  tone = 'lemon',\n  className,\n  ...props\n}: AssetLabelCardProps) {\n  const theme = TILE_THEMES[tone]\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"asset-label-card\" className={cn('flex-row justify-start gap-0 p-0', className)} {...props}>\n      <div\n        aria-hidden={!notice}\n        className=\"flex w-11 shrink-0 items-center justify-center\"\n        style={{\n          backgroundImage: `repeating-linear-gradient(-45deg, ${theme.ink} 0 12px, ${theme.accent} 12px 24px)`,\n        }}\n      >\n        {notice && (\n          <span className=\"rotate-180 rounded-thumb bg-(--tile-ink) px-1 py-2 text-xs font-medium tracking-wide text-(--tile-bg) [writing-mode:vertical-rl]\">\n            {notice}\n          </span>\n        )}\n      </div>\n      <div className=\"flex min-w-0 flex-1 flex-col justify-between gap-3 p-5\">\n        <div className=\"flex items-start justify-between gap-4\">\n          <div className=\"flex min-w-0 flex-col gap-1\">\n            <span className=\"font-glaze-mono text-2xl font-semibold tracking-tight break-all\">{code}</span>\n            <span className=\"text-sm text-(--tile-soft)\">{name}</span>\n          </div>\n          <MatrixCode value={code} className=\"size-22 rounded-item p-2\" />\n        </div>\n        <dl className=\"m-0 grid auto-cols-fr grid-flow-col border-t-2 border-(--tile-ink) pt-2.5\">\n          {fields.map((field) => (\n            <div key={field.label} className=\"flex min-w-0 flex-col\">\n              <dt className=\"text-xs text-(--tile-soft)\">{field.label}</dt>\n              <dd className=\"m-0 truncate font-glaze-mono text-sm font-medium\">{field.value}</dd>\n            </div>\n          ))}\n        </dl>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "W77",
+    "slug": "palette-strip-card",
+    "componentName": "PaletteStripCard",
+    "cnName": "配色方案",
+    "enName": "Color Palette",
+    "slots": "五色色条 · 锁定与换一组 · 点击复制",
+    "slotsEn": "Five color strips · lock and shuffle · click to copy",
+    "size": "w",
+    "domain": "controls",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/color",
+      "@glaze/style",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "defaultColors",
+        "type": "string[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Five or so hex colors shown at first"
+      },
+      {
+        "name": "onColorsChange",
+        "type": "(colors: string[]) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called with the new colors after shuffling"
+      },
+      {
+        "name": "onCopied",
+        "type": "(color: string) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called after a color has been copied"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Check, LockSimple, LockSimpleOpen, Shuffle } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { formatColor, getContrastRatio, type Hsva } from '@/lib/color'\n\nexport interface PaletteStripCardProps extends Omit<CardTileProps, 'tone'> {\n  /** Five or so hex colors shown at first */\n  defaultColors: string[]\n  /** Called with the new colors after shuffling */\n  onColorsChange?: (colors: string[]) => void\n  /** Called after a color has been copied */\n  onCopied?: (color: string) => void\n}\n\n/** Colors that go together: one base hue, neighbors a few degrees apart, from light to dark */\nfunction harmonize(count: number): string[] {\n  const base = Math.random() * 360\n  const step = 14 + Math.random() * 30\n  return Array.from({ length: count }, (_, i) => {\n    const color: Hsva = {\n      h: (base + i * step) % 360,\n      s: 0.22 + i * (0.46 / count) + Math.random() * 0.14,\n      v: 0.97 - i * (0.58 / count),\n      a: 1,\n    }\n    return formatColor(color)\n  })\n}\n\n/** Click a color to copy it; lock the ones to keep and shuffle the rest. */\nexport function PaletteStripCard({\n  defaultColors,\n  onColorsChange,\n  onCopied,\n  size = 'w',\n  className,\n  ...props\n}: PaletteStripCardProps) {\n  const [colors, setColors] = React.useState(defaultColors)\n  const [locked, setLocked] = React.useState<readonly number[]>([])\n  const [copied, setCopied] = React.useState<number | null>(null)\n\n  React.useEffect(() => {\n    if (copied === null) return\n    const timer = window.setTimeout(() => setCopied(null), 1200)\n    return () => window.clearTimeout(timer)\n  }, [copied])\n\n  const shuffle = () => {\n    const fresh = harmonize(colors.length)\n    const next = colors.map((color, i) => (locked.includes(i) ? color : fresh[i]!))\n    setColors(next)\n    onColorsChange?.(next)\n  }\n\n  const copy = async (color: string, index: number) => {\n    try {\n      await navigator.clipboard.writeText(color)\n      setCopied(index)\n      onCopied?.(color)\n    } catch {\n      // No clipboard permission: the value is on screen to select by hand\n    }\n  }\n\n  return (\n    <Tile size={size} data-slot=\"palette-strip-card\" className={cn('flex-row justify-start p-0', className)} {...props}>\n      {colors.map((color, i) => {\n        const light = getContrastRatio(color, '#FFFFFF') < 3\n        const lock = locked.includes(i)\n        return (\n          <div\n            key={i}\n            className={cn('light flex min-w-0 flex-1 flex-col transition-colors duration-300', light ? 'text-glaze-n900' : 'text-glaze-n0')}\n            style={{ backgroundColor: color }}\n          >\n            <button\n              type=\"button\"\n              aria-label={lock ? `解锁 ${color}` : `锁定 ${color}`}\n              aria-pressed={lock}\n              onClick={() => setLocked(lock ? locked.filter((item) => item !== i) : [...locked, i])}\n              className=\"flex h-12 cursor-pointer items-center justify-center opacity-50 outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-inset aria-pressed:opacity-100\"\n            >\n              {lock ? <LockSimple size={16} weight=\"fill\" /> : <LockSimpleOpen size={16} />}\n            </button>\n            <button\n              type=\"button\"\n              aria-label={`复制 ${color}`}\n              onClick={() => copy(color, i)}\n              className=\"flex flex-1 cursor-pointer items-end justify-center pb-5 outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-inset\"\n            >\n              <span className=\"flex h-5 items-center font-glaze-mono text-xs font-medium [writing-mode:vertical-rl] sm:h-auto sm:[writing-mode:horizontal-tb]\">\n                {copied === i ? <Check size={16} weight=\"bold\" aria-label=\"已复制\" /> : color.replace('#', '')}\n              </span>\n            </button>\n          </div>\n        )\n      })}\n      <Button size=\"icon\" aria-label=\"换一组\" onClick={shuffle} className=\"absolute inset-0 m-auto\">\n        <Shuffle size={18} />\n      </Button>\n    </Tile>\n  )\n}\n"
+  },
+  {
     "code": "T1",
     "slug": "bar-list-card",
     "componentName": "BarListCard",
@@ -10300,6 +11087,487 @@
       }
     ],
     "sourceCode": "import * as React from 'react'\nimport { X } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Switch } from '@/components/ui/switch'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface AiMemoryCardProps extends CardTileProps {\n  title?: string\n  /** Facts the assistant keeps between chats */\n  memories: AiMemoryItem[]\n  defaultEnabled?: boolean\n  onEnabledChange?: (enabled: boolean) => void\n  /** Called with the memory that was deleted */\n  onForget?: (memory: AiMemoryItem) => void\n}\n\nexport interface AiMemoryItem {\n  id: string\n  text: string\n  /** When it was learned */\n  time: string\n}\n\nexport function AiMemoryCard({\n  title = '记忆',\n  memories: initial,\n  defaultEnabled = true,\n  onEnabledChange,\n  onForget,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: AiMemoryCardProps) {\n  const [enabled, setEnabled] = React.useState(defaultEnabled)\n  const [memories, setMemories] = React.useState(initial)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"ai-memory-card\" className={cn('justify-start gap-4', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"flex items-baseline gap-2\">\n          <span className=\"text-base font-semibold\">{title}</span>\n          <span className=\"text-xs text-(--tile-soft)\">{memories.length} 条</span>\n        </span>\n        <Switch\n          checked={enabled}\n          aria-label={title}\n          onCheckedChange={(next) => {\n            setEnabled(next)\n            onEnabledChange?.(next)\n          }}\n        />\n      </div>\n\n      {memories.length === 0 ? (\n        <span className=\"flex-1 content-center text-center text-sm text-(--tile-soft)\">还没有记忆</span>\n      ) : (\n        <ul className={cn('m-0 flex list-none flex-col gap-3.5 p-0 transition-opacity', !enabled && 'opacity-50')}>\n          {memories.map((memory) => (\n            <li key={memory.id} className=\"group/memory flex items-start gap-2\">\n              <span className=\"flex min-w-0 flex-1 flex-col gap-0.5\">\n                <span className=\"line-clamp-2 text-sm\">{memory.text}</span>\n                <span className=\"text-xs text-(--tile-soft)\">{memory.time}</span>\n              </span>\n              <Button\n                size=\"icon\"\n                variant=\"ghost\"\n                className=\"size-7 text-(--tile-soft)\"\n                aria-label={`忘记：${memory.text}`}\n                disabled={!enabled}\n                onClick={() => {\n                  setMemories((prev) => prev.filter((m) => m.id !== memory.id))\n                  onForget?.(memory)\n                }}\n              >\n                <X size={14} />\n              </Button>\n            </li>\n          ))}\n        </ul>\n      )}\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T34",
+    "slug": "destination-card",
+    "componentName": "DestinationCard",
+    "cnName": "目的地",
+    "enName": "Destination",
+    "slots": "整图背景 · 地名与地区 · 价格 · 收藏",
+    "slotsEn": "Full-bleed picture · place and region · price · save",
+    "size": "t",
+    "domain": "travel",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "picture",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Picture that fills the card"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "region",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Country or region"
+      },
+      {
+        "name": "price",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Price with currency, e.g. `¥1,280`"
+      },
+      {
+        "name": "action",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'看行程'",
+        "description": "Label of the main button"
+      },
+      {
+        "name": "defaultSaved",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": ""
+      },
+      {
+        "name": "onSavedChange",
+        "type": "(saved: boolean) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "onOpen",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when the main button is clicked"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Heart } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface DestinationCardProps extends Omit<CardTileProps, 'tone'> {\n  /** Picture that fills the card */\n  picture: string\n  name: string\n  /** Country or region */\n  region?: string\n  /** Price with currency, e.g. `¥1,280` */\n  price?: string\n  /** Label of the main button */\n  action?: string\n  defaultSaved?: boolean\n  onSavedChange?: (saved: boolean) => void\n  /** Called when the main button is clicked */\n  onOpen?: () => void\n}\n\n/** The picture is the card; text sits on a scrim at the bottom. */\nexport function DestinationCard({\n  picture,\n  name,\n  region,\n  price,\n  action = '看行程',\n  defaultSaved = false,\n  onSavedChange,\n  onOpen,\n  size = 't',\n  className,\n  ...props\n}: DestinationCardProps) {\n  const [saved, setSaved] = React.useState(defaultSaved)\n\n  return (\n    <Tile size={size} tone=\"ink\" data-slot=\"destination-card\" className={cn('justify-between border-0 p-5', className)} {...props}>\n      <img src={picture} alt=\"\" className=\"absolute inset-0 size-full object-cover\" />\n      <span aria-hidden className=\"absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-glaze-ink via-glaze-ink/60 to-transparent\" />\n      <Button\n        size=\"icon\"\n        variant=\"dark-surface\"\n        aria-label={saved ? '取消收藏' : '收藏'}\n        aria-pressed={saved}\n        className=\"relative ml-auto bg-glaze-ink/45 hover:bg-glaze-ink/60\"\n        onClick={() => {\n          setSaved(!saved)\n          onSavedChange?.(!saved)\n        }}\n      >\n        <Heart size={18} weight={saved ? 'fill' : 'bold'} />\n      </Button>\n      <div className=\"relative flex flex-col gap-4\">\n        <div className=\"flex flex-col\">\n          {region && <span className=\"text-sm\">{region}</span>}\n          <span className=\"font-glaze-display text-4xl font-semibold tracking-tight\">{name}</span>\n        </div>\n        <div className=\"flex items-center justify-between gap-3\">\n          {price && (\n            <span className=\"text-base font-semibold tabular-nums\">\n              {price}\n              <span className=\"ml-1 text-xs font-normal\">起</span>\n            </span>\n          )}\n          <Button className=\"bg-glaze-n0 text-glaze-n900 hover:bg-glaze-n50\" onClick={onOpen}>\n            {action}\n          </Button>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T35",
+    "slug": "story-card",
+    "componentName": "StoryCard",
+    "cnName": "快拍",
+    "enName": "Story",
+    "slots": "整图背景 · 分段进度 · 自动翻页",
+    "slotsEn": "Full-bleed picture · segmented progress · moves on by itself",
+    "size": "t",
+    "domain": "social",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "author",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "authorHue",
+        "type": "Hue",
+        "required": false,
+        "defaultValue": "'accent'",
+        "description": ""
+      },
+      {
+        "name": "frames",
+        "type": "StoryFrame[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "interval",
+        "type": "number",
+        "required": false,
+        "defaultValue": "5",
+        "description": "Seconds each picture stays"
+      },
+      {
+        "name": "defaultPlaying",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": "Whether it plays on its own at first"
+      },
+      {
+        "name": "onFrameChange",
+        "type": "(index: number) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when another picture shows"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Pause, Play } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport type { Hue } from '@/lib/tokens'\n\nexport interface StoryCardProps extends Omit<CardTileProps, 'tone'> {\n  author: string\n  authorHue?: Hue\n  frames: StoryFrame[]\n  /** Seconds each picture stays */\n  interval?: number\n  /** Whether it plays on its own at first */\n  defaultPlaying?: boolean\n  /** Called when another picture shows */\n  onFrameChange?: (index: number) => void\n}\n\nexport interface StoryFrame {\n  picture: string\n  caption: string\n  /** Time since posting */\n  time: string\n}\n\nconst TICK = 100\n\n/** Tap the right half for the next picture, the left half for the one before. */\nexport function StoryCard({\n  author,\n  authorHue = 'accent',\n  frames,\n  interval = 5,\n  defaultPlaying = true,\n  onFrameChange,\n  size = 't',\n  className,\n  ...props\n}: StoryCardProps) {\n  const [index, setIndex] = React.useState(0)\n  const [elapsed, setElapsed] = React.useState(0)\n  const [playing, setPlaying] = React.useState(defaultPlaying)\n  const frame = frames[index]!\n\n  const go = (step: number) => {\n    const next = (index + step + frames.length) % frames.length\n    setIndex(next)\n    setElapsed(0)\n    onFrameChange?.(next)\n  }\n  const latestGo = React.useRef(go)\n  latestGo.current = go\n\n  // Moving on by itself is motion too: leave it to the reader who asked for less\n  React.useEffect(() => {\n    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false)\n  }, [])\n\n  React.useEffect(() => {\n    if (!playing) return\n    if (elapsed >= interval * 1000) {\n      latestGo.current(1)\n      return\n    }\n    const timer = window.setTimeout(() => setElapsed((current) => current + TICK), TICK)\n    return () => window.clearTimeout(timer)\n  }, [playing, elapsed, interval])\n\n  return (\n    <Tile size={size} tone=\"ink\" data-slot=\"story-card\" className={cn('border-0 p-4', className)} {...props}>\n      <img key={index} src={frame.picture} alt=\"\" className=\"absolute inset-0 size-full object-cover transition-opacity duration-300 starting:opacity-0\" />\n      <span aria-hidden className=\"absolute inset-x-0 top-0 h-32 bg-linear-to-b from-glaze-ink/80 to-transparent\" />\n      <span aria-hidden className=\"absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-glaze-ink to-transparent\" />\n      <button type=\"button\" aria-label=\"上一张\" onClick={() => go(-1)} className=\"absolute inset-y-0 left-0 w-1/3 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset\" />\n      <button type=\"button\" aria-label=\"下一张\" onClick={() => go(1)} className=\"absolute inset-y-0 right-0 w-2/3 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset\" />\n\n      <div className=\"pointer-events-none relative flex flex-col gap-3\">\n        <div className=\"flex gap-1\" role=\"img\" aria-label={`第 ${index + 1} / ${frames.length} 张`}>\n          {frames.map((_, i) => (\n            <span key={i} className=\"h-1 flex-1 overflow-hidden rounded-full bg-glaze-n0/35\">\n              <span\n                className=\"block h-full rounded-full bg-glaze-n0\"\n                style={{ width: i < index ? '100%' : i === index ? `${(elapsed / (interval * 1000)) * 100}%` : 0 }}\n              />\n            </span>\n          ))}\n        </div>\n        <div className=\"flex items-center gap-2.5\">\n          <Avatar size=\"sm\" hue={authorHue}>\n            <AvatarFallback>{author.slice(0, 1)}</AvatarFallback>\n          </Avatar>\n          <span className=\"min-w-0 flex-1 truncate text-sm font-medium\">\n            {author}\n            <span className=\"ml-2 text-xs font-normal\">{frame.time}</span>\n          </span>\n          <button\n            type=\"button\"\n            aria-label={playing ? '暂停' : '播放'}\n            onClick={() => setPlaying(!playing)}\n            className=\"glaze-hit-area pointer-events-auto flex size-8 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0\"\n          >\n            {playing ? <Pause size={18} weight=\"fill\" /> : <Play size={18} weight=\"fill\" />}\n          </button>\n        </div>\n      </div>\n      <p className=\"pointer-events-none relative m-0 text-lg font-semibold text-pretty\">{frame.caption}</p>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T36",
+    "slug": "lyrics-card",
+    "componentName": "LyricsCard",
+    "cnName": "滚动歌词",
+    "enName": "Lyrics",
+    "slots": "逐行高亮歌词 · 曲名 · 播放按钮",
+    "slotsEn": "Lyrics lit line by line · track · play button",
+    "size": "t",
+    "domain": "media",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "artist",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "lines",
+        "type": "string[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "defaultLine",
+        "type": "number",
+        "required": false,
+        "defaultValue": "0",
+        "description": "Line sung at first, starting at 0"
+      },
+      {
+        "name": "secondsPerLine",
+        "type": "number",
+        "required": false,
+        "defaultValue": "3",
+        "description": "Seconds per line while playing"
+      },
+      {
+        "name": "onLineChange",
+        "type": "(index: number) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when another line is sung"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Pause, Play } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface LyricsCardProps extends CardTileProps {\n  title: string\n  artist: string\n  lines: string[]\n  /** Line sung at first, starting at 0 */\n  defaultLine?: number\n  /** Seconds per line while playing */\n  secondsPerLine?: number\n  /** Called when another line is sung */\n  onLineChange?: (index: number) => void\n}\n\nconst LINE_HEIGHT = 72\n\n/** The current line stays in place while the words scroll past; click a line to jump to it. */\nexport function LyricsCard({\n  title,\n  artist,\n  lines,\n  defaultLine = 0,\n  secondsPerLine = 3,\n  onLineChange,\n  size = 't',\n  tone = 'lilac-dark',\n  className,\n  ...props\n}: LyricsCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [line, setLine] = React.useState(defaultLine)\n  const [playing, setPlaying] = React.useState(false)\n\n  const go = (index: number) => {\n    setLine(index)\n    onLineChange?.(index)\n  }\n  const latestGo = React.useRef(go)\n  latestGo.current = go\n\n  React.useEffect(() => {\n    if (!playing) return\n    const timer = window.setTimeout(() => latestGo.current((line + 1) % lines.length), secondsPerLine * 1000)\n    return () => window.clearTimeout(timer)\n  }, [playing, line, lines.length, secondsPerLine])\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"lyrics-card\" className={cn('gap-4 p-0', className)} {...props}>\n      <div\n        className=\"min-h-0 flex-1 basis-72 overflow-hidden\"\n        style={{ maskImage: 'linear-gradient(transparent, var(--glaze-ink) 22%, var(--glaze-ink) 62%, transparent)' }}\n      >\n        <ol\n          className=\"m-0 list-none p-0 px-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none\"\n          style={{ transform: `translateY(${LINE_HEIGHT - line * LINE_HEIGHT}px)` }}\n        >\n          {lines.map((text, i) => (\n            <li key={i} className=\"flex items-center\" style={{ height: LINE_HEIGHT }}>\n              <button\n                type=\"button\"\n                aria-current={i === line ? 'true' : undefined}\n                onClick={() => go(i)}\n                className={cn(\n                  'line-clamp-2 cursor-pointer rounded-item text-left text-2xl font-semibold tracking-tight outline-none transition-opacity duration-300 focus-visible:ring-2 focus-visible:ring-glaze-n0',\n                  i === line ? 'opacity-100' : 'opacity-35 hover:opacity-70',\n                )}\n              >\n                {text}\n              </button>\n            </li>\n          ))}\n        </ol>\n      </div>\n      <div className=\"flex items-center justify-between gap-3 px-6 pb-6\">\n        <span className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-base font-semibold\">{title}</span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">{artist}</span>\n        </span>\n        <Button\n          size=\"icon\"\n          variant={theme.dark ? 'dark-surface' : 'primary'}\n          aria-label={playing ? '暂停' : '播放'}\n          onClick={() => setPlaying(!playing)}\n        >\n          {playing ? <Pause size={18} weight=\"fill\" /> : <Play size={18} weight=\"fill\" />}\n        </Button>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T37",
+    "slug": "receipt-card",
+    "componentName": "ReceiptCard",
+    "cnName": "购物小票",
+    "enName": "Receipt",
+    "slots": "店名 · 商品明细 · 合计与支付方式 · 条形码",
+    "slotsEn": "Store · items · total and payment · barcode",
+    "size": "t",
+    "domain": "commerce",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/barcode",
+      "@glaze/style",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "store",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "time",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Date and time of the purchase"
+      },
+      {
+        "name": "number",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Receipt number, also the content of the barcode"
+      },
+      {
+        "name": "items",
+        "type": "ReceiptItem[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "adjustments",
+        "type": "{ label: string; amount: number }[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Extra rows above the total, such as a discount"
+      },
+      {
+        "name": "payment",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "How it was paid"
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'¥'",
+        "description": "Currency symbol"
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Barcode, BarcodeBars } from '@/components/ui/barcode'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface ReceiptCardProps extends CardTileProps {\n  store: string\n  /** Date and time of the purchase */\n  time: string\n  /** Receipt number, also the content of the barcode */\n  number: string\n  items: ReceiptItem[]\n  /** Extra rows above the total, such as a discount */\n  adjustments?: { label: string; amount: number }[]\n  /** How it was paid */\n  payment?: string\n  /** Currency symbol */\n  currency?: string\n}\n\nexport interface ReceiptItem {\n  name: string\n  quantity: number\n  /** Price of one */\n  price: number\n}\n\nconst TOOTH = 12\n\n/** A till receipt with torn edges on a colored card. */\nexport function ReceiptCard({\n  store,\n  time,\n  number,\n  items,\n  adjustments = [],\n  payment,\n  currency = '¥',\n  size = 't',\n  tone = 'mint',\n  className,\n  ...props\n}: ReceiptCardProps) {\n  const total =\n    items.reduce((sum, item) => sum + item.quantity * item.price, 0) + adjustments.reduce((sum, row) => sum + row.amount, 0)\n  const edge = `conic-gradient(from 135deg at top, transparent, var(--glaze-ink) 1deg 89deg, transparent 90deg) 50% 0 / ${TOOTH}px 51% repeat-x, conic-gradient(from -45deg at bottom, transparent, var(--glaze-ink) 1deg 89deg, transparent 90deg) 50% 100% / ${TOOTH}px 51% repeat-x`\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"receipt-card\" className={cn('justify-center px-7 py-5', className)} {...props}>\n      <div\n        className=\"light -rotate-1 bg-glaze-n0 px-5 py-6 font-glaze-mono text-xs text-glaze-n900 tabular-nums\"\n        style={{ mask: edge }}\n      >\n        <div className=\"flex flex-col items-center gap-0.5 pb-3 text-center\">\n          <span className=\"text-base font-semibold\">{store}</span>\n          <span className=\"text-glaze-n600\">{time}</span>\n        </div>\n        <ul className=\"m-0 flex list-none flex-col gap-1.5 border-y border-dashed border-glaze-n400 px-0 py-3\">\n          {items.map((item) => (\n            <li key={item.name} className=\"flex justify-between gap-2\">\n              <span className=\"min-w-0\">\n                {item.name}\n                {item.quantity > 1 && <span className=\"text-glaze-n600\"> ×{item.quantity}</span>}\n              </span>\n              <span>{(item.quantity * item.price).toFixed(2)}</span>\n            </li>\n          ))}\n        </ul>\n        <dl className=\"m-0 flex flex-col gap-1.5 py-3\">\n          {adjustments.map((row) => (\n            <div key={row.label} className=\"flex justify-between gap-2 text-glaze-n600\">\n              <dt>{row.label}</dt>\n              <dd className=\"m-0\">{row.amount.toFixed(2)}</dd>\n            </div>\n          ))}\n          <div className=\"flex items-baseline justify-between gap-2\">\n            <dt className=\"text-sm font-medium\">合计</dt>\n            <dd className=\"m-0 text-xl font-semibold\">\n              {currency}\n              {total.toFixed(2)}\n            </dd>\n          </div>\n          {payment && (\n            <div className=\"flex justify-between gap-2 text-glaze-n600\">\n              <dt>支付</dt>\n              <dd className=\"m-0\">{payment}</dd>\n            </div>\n          )}\n        </dl>\n        <Barcode value={number} className=\"w-full rounded-none p-0\">\n          <BarcodeBars className=\"h-9 w-full\" />\n        </Barcode>\n        <span className=\"mt-1 block text-center text-2xs text-glaze-n600\">{number}</span>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T38",
+    "slug": "recipe-card",
+    "componentName": "RecipeCard",
+    "cnName": "菜谱",
+    "enName": "Recipe",
+    "slots": "成品图 · 人数换算 · 食材清单",
+    "slotsEn": "Picture · servings that scale amounts · ingredients",
+    "size": "t",
+    "domain": "life",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "picture",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "minutes",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Cooking time in minutes"
+      },
+      {
+        "name": "servings",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Servings the amounts are written for"
+      },
+      {
+        "name": "ingredients",
+        "type": "RecipeIngredient[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "onServingsChange",
+        "type": "(servings: number) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called with the new number of servings"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Minus, Plus, Timer } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface RecipeCardProps extends CardTileProps {\n  picture: string\n  name: string\n  /** Cooking time in minutes */\n  minutes: number\n  /** Servings the amounts are written for */\n  servings: number\n  ingredients: RecipeIngredient[]\n  /** Called with the new number of servings */\n  onServingsChange?: (servings: number) => void\n}\n\nexport interface RecipeIngredient {\n  name: string\n  /** Leave out for \"to taste\" */\n  amount?: number\n  unit?: string\n}\n\n/** Amounts follow the number of servings; tick off what is ready. */\nexport function RecipeCard({\n  picture,\n  name,\n  minutes,\n  servings,\n  ingredients,\n  onServingsChange,\n  size = 't',\n  tone = 'mint',\n  className,\n  ...props\n}: RecipeCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [people, setPeople] = React.useState(servings)\n  const [ready, setReady] = React.useState<readonly string[]>([])\n  const button = theme.dark ? 'dark-surface' : 'ghost'\n\n  const change = (next: number) => {\n    setPeople(next)\n    onServingsChange?.(next)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"recipe-card\" className={cn('justify-start p-0', className)} {...props}>\n      <img src={picture} alt=\"\" className=\"h-44 w-full rounded-b-[50%_28%] object-cover\" />\n      <span className=\"absolute top-4 left-4 flex items-center gap-1 rounded-full bg-(--tile-bg) px-2.5 py-1 text-xs font-medium tabular-nums\">\n        <Timer size={14} weight=\"bold\" aria-hidden />\n        {minutes} 分钟\n      </span>\n      <div className=\"flex flex-1 flex-col gap-3 px-6 pt-3 pb-5\">\n        <span className=\"text-center font-glaze-display text-xl font-semibold\">{name}</span>\n        <div className=\"flex items-center justify-center gap-2\">\n          <Button size=\"icon\" variant={button} className=\"size-8 text-inherit\" aria-label=\"少一人\" disabled={people <= 1} onClick={() => change(people - 1)}>\n            <Minus size={14} weight=\"bold\" />\n          </Button>\n          <span className=\"w-14 text-center text-sm font-medium tabular-nums\" aria-live=\"polite\">\n            {people} 人份\n          </span>\n          <Button size=\"icon\" variant={button} className=\"size-8 text-inherit\" aria-label=\"多一人\" disabled={people >= 12} onClick={() => change(people + 1)}>\n            <Plus size={14} weight=\"bold\" />\n          </Button>\n        </div>\n        <ul className=\"m-0 flex list-none flex-col p-0\">\n          {ingredients.map((item) => {\n            const done = ready.includes(item.name)\n            return (\n              <li key={item.name}>\n                <button\n                  type=\"button\"\n                  aria-pressed={done}\n                  onClick={() => setReady(done ? ready.filter((other) => other !== item.name) : [...ready, item.name])}\n                  className={cn(\n                    'flex min-h-8 w-full cursor-pointer items-baseline gap-2 rounded-item py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',\n                    done && 'line-through opacity-45',\n                  )}\n                >\n                  <span>{item.name}</span>\n                  <span aria-hidden className=\"flex-1 border-b-2 border-dotted border-(--tile-track)\" />\n                  <span className=\"font-medium tabular-nums\">\n                    {item.amount == null\n                      ? '适量'\n                      : `${Number(((item.amount * people) / servings).toFixed(1))} ${item.unit ?? ''}`}\n                  </span>\n                </button>\n              </li>\n            )\n          })}\n        </ul>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T39",
+    "slug": "keypad-card",
+    "componentName": "KeypadCard",
+    "cnName": "门禁键盘",
+    "enName": "Door Keypad",
+    "slots": "位数圆点 · 数字键盘 · 开门与输错状态",
+    "slotsEn": "Code dots · number keys · opened and wrong states",
+    "size": "t",
+    "domain": "controls",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Place the code opens"
+      },
+      {
+        "name": "length",
+        "type": "number",
+        "required": false,
+        "defaultValue": "4",
+        "description": "Digits to enter"
+      },
+      {
+        "name": "onSubmit",
+        "type": "(code: string) => boolean | Promise<boolean>",
+        "required": false,
+        "defaultValue": null,
+        "description": "Checks a full code; resolve to true to open"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Backspace, LockKey, LockKeyOpen } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface KeypadCardProps extends CardTileProps {\n  /** Place the code opens */\n  name: string\n  /** Digits to enter */\n  length?: number\n  /** Checks a full code; resolve to true to open */\n  onSubmit?: (code: string) => boolean | Promise<boolean>\n}\n\nconst KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9']\n\n/** Door keypad. Also takes digits and Backspace from the keyboard while focused. */\nexport function KeypadCard({\n  name,\n  length = 4,\n  onSubmit,\n  size = 't',\n  tone = 'ink',\n  className,\n  ...props\n}: KeypadCardProps) {\n  const [code, setCode] = React.useState('')\n  const [state, setState] = React.useState<'idle' | 'checking' | 'open' | 'wrong'>('idle')\n\n  React.useEffect(() => {\n    if (state !== 'open' && state !== 'wrong') return\n    const timer = window.setTimeout(\n      () => {\n        setCode('')\n        setState('idle')\n      },\n      state === 'open' ? 2600 : 700,\n    )\n    return () => window.clearTimeout(timer)\n  }, [state])\n\n  const press = async (digit: string) => {\n    if (state !== 'idle') return\n    const next = code + digit\n    setCode(next)\n    if (next.length < length) return\n    setState('checking')\n    const right = await (onSubmit?.(next) ?? true)\n    setState(right ? 'open' : 'wrong')\n  }\n\n  const key =\n    'flex aspect-square w-full max-w-16 cursor-pointer items-center justify-center rounded-full bg-(--tile-track) text-2xl font-medium outline-none transition-colors select-none hover:bg-(--tile-ink)/25 focus-visible:ring-2 focus-visible:ring-(--tile-ink) active:bg-(--tile-ink) active:text-(--tile-bg)'\n\n  return (\n    <Tile\n      size={size}\n      tone={state === 'open' ? 'mint' : tone}\n      data-slot=\"keypad-card\"\n      className={cn('items-center gap-5 transition-colors duration-300', className)}\n      onKeyDown={(event) => {\n        if (/^\\d$/.test(event.key)) press(event.key)\n        else if (event.key === 'Backspace') setCode(code.slice(0, -1))\n      }}\n      {...props}\n    >\n      <div className=\"flex flex-col items-center gap-4\">\n        <span className=\"flex items-center gap-2 text-base font-semibold\" aria-live=\"polite\">\n          {state === 'open' ? <LockKeyOpen size={18} weight=\"fill\" /> : <LockKey size={18} weight=\"fill\" />}\n          {state === 'open' ? '已开门' : state === 'wrong' ? '密码不对' : name}\n        </span>\n        <span\n          role=\"img\"\n          aria-label={`已输入 ${code.length} 位，共 ${length} 位`}\n          className={cn('flex gap-3.5', state === 'wrong' && 'animate-[glaze-blink_0.3s_ease_2] text-glaze-coral-500')}\n        >\n          {Array.from({ length }, (_, i) => (\n            <span key={i} className={cn('size-3 rounded-full bg-current transition-opacity', i >= code.length && 'opacity-25')} />\n          ))}\n        </span>\n      </div>\n      <div className=\"grid w-full max-w-56 grid-cols-3 justify-items-center gap-3\">\n        {KEYS.map((digit) => (\n          <button key={digit} type=\"button\" className={key} onClick={() => press(digit)}>\n            {digit}\n          </button>\n        ))}\n        <span />\n        <button type=\"button\" className={key} onClick={() => press('0')}>\n          0\n        </button>\n        <button type=\"button\" aria-label=\"删除\" className={cn(key, 'bg-transparent')} onClick={() => setCode(code.slice(0, -1))}>\n          <Backspace size={24} />\n        </button>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T40",
+    "slug": "reading-stack-card",
+    "componentName": "ReadingStackCard",
+    "cnName": "待读卡堆",
+    "enName": "Reading Stack",
+    "slots": "层叠文章卡 · 左右滑动取舍 · 进度",
+    "slotsEn": "Pile of articles · swipe to keep or skip · progress",
+    "size": "t",
+    "domain": "media",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "articles",
+        "type": "StackArticle[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "onDecide",
+        "type": "(article: StackArticle, keep: boolean) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when an article is kept (swiped right) or skipped (swiped left)"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { ArrowCounterClockwise, BookmarkSimple, X } from '@phosphor-icons/react'\nimport { animate, motion, useMotionValue, useTransform } from 'motion/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface ReadingStackCardProps extends CardTileProps {\n  articles: StackArticle[]\n  /** Called when an article is kept (swiped right) or skipped (swiped left) */\n  onDecide?: (article: StackArticle, keep: boolean) => void\n}\n\nexport interface StackArticle {\n  title: string\n  source: string\n  /** Reading time in minutes */\n  minutes: number\n  hue: Hue\n}\n\nconst SWIPE_DISTANCE = 90\n\n/** A pile of articles: drag the top one right to keep it, left to skip, or use the two buttons. */\nexport function ReadingStackCard({ articles, onDecide, size = 't', tone = 'white', className, ...props }: ReadingStackCardProps) {\n  const [index, setIndex] = React.useState(0)\n  const [kept, setKept] = React.useState(0)\n  const x = useMotionValue(0)\n  const rotate = useTransform(x, [-200, 200], [-14, 14])\n  const left = articles.slice(index, index + 3)\n\n  const decide = async (keep: boolean) => {\n    const article = articles[index]\n    if (!article) return\n    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches\n    await animate(x, keep ? 420 : -420, { duration: reduced ? 0 : 0.22 })\n    x.set(0)\n    setIndex((current) => current + 1)\n    if (keep) setKept((current) => current + 1)\n    onDecide?.(article, keep)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"reading-stack-card\" className={cn('gap-5 px-5', className)} {...props}>\n      <div className=\"relative min-h-0 flex-1\">\n        {left.length === 0 ? (\n          <div className=\"flex size-full flex-col items-center justify-center gap-1 text-center\">\n            <span className=\"text-5xl font-bold tracking-tight tabular-nums\">{kept}</span>\n            <span className=\"text-sm text-(--tile-soft)\">篇留着读</span>\n          </div>\n        ) : (\n          left\n            .map((article, depth) => {\n              const palette = HUE_PALETTES[article.hue]\n              const top = depth === 0\n              return (\n                <motion.div\n                  key={article.title}\n                  drag={top ? 'x' : false}\n                  dragSnapToOrigin\n                  onDragEnd={(_, info) => {\n                    if (Math.abs(info.offset.x) > SWIPE_DISTANCE) decide(info.offset.x > 0)\n                  }}\n                  className={cn(\n                    'absolute inset-x-0 top-0 bottom-6 flex touch-pan-y flex-col justify-between rounded-overlay p-5 select-none',\n                    top && 'cursor-grab active:cursor-grabbing',\n                  )}\n                  initial={false}\n                  animate={{ y: depth * 12, scale: 1 - depth * 0.06 }}\n                  transition={{ duration: 0.25 }}\n                  style={{\n                    x: top ? x : 0,\n                    rotate: top ? rotate : 0,\n                    zIndex: 3 - depth,\n                    backgroundColor: palette[top ? 100 : 300],\n                    color: palette[900],\n                  }}\n                >\n                  <span className=\"text-sm\" style={{ color: palette[700] }}>\n                    {article.source}\n                  </span>\n                  <span className=\"text-2xl font-semibold tracking-tight text-pretty\">{article.title}</span>\n                  <span className=\"text-sm tabular-nums\" style={{ color: palette[700] }}>\n                    {article.minutes} 分钟\n                  </span>\n                </motion.div>\n              )\n            })\n            .reverse()\n        )}\n      </div>\n      <div className=\"flex items-center justify-center gap-4\">\n        {left.length === 0 ? (\n          <Button\n            variant=\"secondary\"\n            onClick={() => {\n              setIndex(0)\n              setKept(0)\n            }}\n          >\n            <ArrowCounterClockwise size={16} />\n            再看一遍\n          </Button>\n        ) : (\n          <>\n            <Button size=\"icon\" variant=\"secondary\" className=\"size-12\" aria-label=\"跳过\" onClick={() => decide(false)}>\n              <X size={20} weight=\"bold\" />\n            </Button>\n            <span className=\"w-12 text-center text-sm text-(--tile-soft) tabular-nums\">\n              {index + 1}/{articles.length}\n            </span>\n            <Button size=\"icon\" className=\"size-12\" aria-label=\"留着读\" onClick={() => decide(true)}>\n              <BookmarkSimple size={20} weight=\"fill\" />\n            </Button>\n          </>\n        )}\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "T41",
+    "slug": "floor-directory-card",
+    "componentName": "FloorDirectoryCard",
+    "cnName": "楼层导览",
+    "enName": "Floor Directory",
+    "slots": "楼层剖面 · 店铺 · 电梯位置",
+    "slotsEn": "Building section · shops · lift position",
+    "size": "t",
+    "domain": "commerce",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "building",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Building name"
+      },
+      {
+        "name": "floors",
+        "type": "DirectoryFloor[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Floors from top to bottom"
+      },
+      {
+        "name": "defaultFloor",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Label of the floor you are on"
+      },
+      {
+        "name": "onFloorChange",
+        "type": "(floor: DirectoryFloor) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when a floor is picked"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Elevator } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface FloorDirectoryCardProps extends CardTileProps {\n  /** Building name */\n  building: string\n  /** Floors from top to bottom */\n  floors: DirectoryFloor[]\n  /** Label of the floor you are on */\n  defaultFloor?: string\n  /** Called when a floor is picked */\n  onFloorChange?: (floor: DirectoryFloor) => void\n}\n\nexport interface DirectoryFloor {\n  /** `5F`, `B1` */\n  label: string\n  name: string\n  /** Shops shown while the floor is picked */\n  shops: string[]\n  hue: Hue\n}\n\n/** The floors stack up as a building; the lift rides to the one you pick. */\nexport function FloorDirectoryCard({\n  building,\n  floors,\n  defaultFloor,\n  onFloorChange,\n  size = 't',\n  tone = 'sky',\n  className,\n  ...props\n}: FloorDirectoryCardProps) {\n  const [current, setCurrent] = React.useState(defaultFloor ?? floors.at(-1)?.label)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"floor-directory-card\" className={cn('gap-4 px-5 pb-0', className)} {...props}>\n      <span className=\"font-glaze-display text-xl font-semibold\">{building}</span>\n      <ol className=\"m-0 flex flex-1 list-none flex-col gap-1 p-0\">\n        {floors.map((floor, i) => {\n          const palette = HUE_PALETTES[floor.hue]\n          const active = floor.label === current\n          return (\n            <li key={floor.label} className={cn('flex transition-[flex-grow] duration-300 motion-reduce:transition-none', active ? 'grow-3' : 'grow')}>\n              <button\n                type=\"button\"\n                aria-pressed={active}\n                onClick={() => {\n                  setCurrent(floor.label)\n                  onFloorChange?.(floor)\n                }}\n                className={cn(\n                  'flex min-h-11 w-full cursor-pointer items-center gap-3 px-3 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',\n                  i === 0 && 'rounded-t-overlay',\n                )}\n                style={{ backgroundColor: palette[active ? 300 : 100], color: palette[900] }}\n              >\n                <span className=\"w-8 shrink-0 font-glaze-display text-lg font-semibold tabular-nums\">{floor.label}</span>\n                <span className=\"flex min-w-0 flex-1 flex-col\">\n                  <span className=\"truncate text-sm font-medium\">{floor.name}</span>\n                  {active && <span className=\"line-clamp-2 text-xs\" style={{ color: palette[700] }}>{floor.shops.join('、')}</span>}\n                </span>\n                <span\n                  aria-hidden\n                  className=\"flex h-9 w-7 shrink-0 items-center justify-center rounded-thumb\"\n                  style={active ? { backgroundColor: palette[900], color: palette[100] } : { boxShadow: `inset 0 0 0 1.5px ${palette[300]}` }}\n                >\n                  {active && <Elevator size={16} weight=\"fill\" />}\n                </span>\n              </button>\n            </li>\n          )\n        })}\n      </ol>\n    </Tile>\n  )\n}\n"
   },
   {
     "code": "L1",
@@ -12988,6 +14256,320 @@
     "sourceCode": "import * as React from 'react'\nimport { Check } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { SparkChart } from '@/components/ui/spark-chart'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface ErrorGroupCardProps extends CardTileProps {\n  title?: string\n  /** Time range of the counts */\n  range?: string\n  groups: ErrorGroup[]\n  /** Called when a group is marked as resolved */\n  onResolve?: (group: ErrorGroup) => void\n}\n\nexport interface ErrorGroup {\n  /** Error type and message */\n  message: string\n  /** File or route it comes from */\n  source: string\n  /** Number of events in the range */\n  events: number\n  /** Number of affected users */\n  users: number\n  /** Events over time, oldest first */\n  trend: number[]\n  /** Last time it happened */\n  lastSeen: string\n}\n\nexport function ErrorGroupCard({\n  title = '未解决的错误',\n  range = '24 小时',\n  groups,\n  onResolve,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: ErrorGroupCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [resolved, setResolved] = React.useState<string[]>([])\n  const open = groups.filter((g) => !resolved.includes(g.message))\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"error-group-card\" className={cn('justify-start gap-5', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"flex items-baseline gap-2\">\n          <span className=\"text-lg font-semibold\">{title}</span>\n          <span className=\"text-sm text-(--tile-soft)\">{open.length}</span>\n        </span>\n        <span className=\"text-sm text-(--tile-soft)\">{range}</span>\n      </div>\n\n      {open.length === 0 ? (\n        <span className=\"flex-1 content-center text-center text-sm text-(--tile-soft)\">全部解决了</span>\n      ) : (\n        <ul className=\"m-0 flex list-none flex-col gap-5 p-0\">\n          {open.map((group) => (\n            <li key={group.message} className=\"flex items-center gap-4\">\n              <span className=\"flex min-w-0 flex-1 flex-col gap-0.5\">\n                <code className=\"truncate font-glaze-mono text-sm font-medium\">{group.message}</code>\n                <span className=\"truncate text-xs text-(--tile-soft)\">\n                  {group.source} · {group.lastSeen}\n                </span>\n              </span>\n              <SparkChart data={group.trend} variant=\"bar\" hue=\"coral\" tone={tone} label=\"次数\" className=\"h-8 w-24 shrink-0\" />\n              <span className=\"flex w-16 shrink-0 flex-col items-end\">\n                <span className=\"text-sm font-semibold\">{group.events.toLocaleString('en-US')}</span>\n                <span className=\"text-xs text-(--tile-soft)\">{group.users} 人</span>\n              </span>\n              <Button\n                size=\"icon\"\n                className=\"size-8\"\n                variant={theme.dark ? 'dark-surface' : 'secondary'}\n                aria-label={`标记为已解决：${group.message}`}\n                onClick={() => {\n                  setResolved((prev) => [...prev, group.message])\n                  onResolve?.(group)\n                }}\n              >\n                <Check size={14} weight=\"bold\" />\n              </Button>\n            </li>\n          ))}\n        </ul>\n      )}\n    </Tile>\n  )\n}\n"
   },
   {
+    "code": "L41",
+    "slug": "photo-carousel-card",
+    "componentName": "PhotoCarouselCard",
+    "cnName": "相册轮播",
+    "enName": "Photo Carousel",
+    "slots": "整图轮播 · 相册名 · 点击放大",
+    "slotsEn": "Edge-to-edge pictures · album name · click to enlarge",
+    "size": "l",
+    "domain": "media",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/carousel",
+      "@glaze/lightbox",
+      "@glaze/style",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Album name"
+      },
+      {
+        "name": "meta",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Place or date below the name"
+      },
+      {
+        "name": "photos",
+        "type": "CarouselPhoto[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import { cn } from 'cn'\nimport { Carousel, CarouselContent, CarouselIndicators, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel'\nimport { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface PhotoCarouselCardProps extends Omit<CardTileProps, 'tone'> {\n  /** Album name */\n  title: string\n  /** Place or date below the name */\n  meta?: string\n  photos: CarouselPhoto[]\n}\n\nexport interface CarouselPhoto {\n  src: string\n  alt: string\n  caption?: string\n}\n\n/** Pictures run edge to edge; swipe to browse, click to enlarge. */\nexport function PhotoCarouselCard({ title, meta, photos, size = 'l', className, ...props }: PhotoCarouselCardProps) {\n  return (\n    <Tile size={size} tone=\"ink\" data-slot=\"photo-carousel-card\" className={cn('border-0 p-0', className)} {...props}>\n      <Lightbox loop>\n        <Carousel aria-label={title} opts={{ loop: true }} className=\"absolute inset-0 gap-0 [&_[data-slot=carousel-content]]:h-full [&_[data-slot=carousel-viewport]]:h-full\">\n          <CarouselContent className=\"ml-0\">\n            {photos.map((photo) => (\n              <CarouselItem key={photo.alt} className=\"pl-0\">\n                <LightboxTrigger href={photo.src} caption={photo.caption ?? photo.alt} className=\"size-full rounded-none focus-visible:ring-inset\">\n                  <img src={photo.src} alt={photo.alt} draggable={false} className=\"size-full object-cover\" />\n                </LightboxTrigger>\n              </CarouselItem>\n            ))}\n          </CarouselContent>\n          <span aria-hidden className=\"pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-glaze-ink to-transparent\" />\n          <div className=\"pointer-events-none absolute inset-x-6 bottom-6 flex items-end justify-between gap-4\">\n            <div className=\"flex min-w-0 flex-col\">\n              <span className=\"truncate font-glaze-display text-2xl font-semibold tracking-tight\">{title}</span>\n              {meta && <span className=\"truncate text-sm\">{meta}</span>}\n            </div>\n            <div className=\"pointer-events-auto flex shrink-0 gap-2\">\n              <CarouselPrevious variant=\"dark-surface\" />\n              <CarouselNext variant=\"dark-surface\" />\n            </div>\n          </div>\n          <CarouselIndicators className=\"absolute inset-x-0 top-4 [&_[data-slot=carousel-indicator]]:bg-glaze-n0/50 [&_[data-slot=carousel-indicator][data-active]]:bg-glaze-n0\" />\n        </Carousel>\n      </Lightbox>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "L42",
+    "slug": "camera-feed-card",
+    "componentName": "CameraFeedCard",
+    "cnName": "摄像头画面",
+    "enName": "Camera Feed",
+    "slots": "实时画面 · 云台方向盘 · 缩放",
+    "slotsEn": "Live picture · pan and tilt pad · zoom",
+    "size": "l",
+    "domain": "life",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/status-dot",
+      "@glaze/style",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Camera name"
+      },
+      {
+        "name": "picture",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Current picture"
+      },
+      {
+        "name": "timestamp",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Clock burned into the picture"
+      },
+      {
+        "name": "onViewChange",
+        "type": "(view: CameraView) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called with the new view after every move"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { CaretDown, CaretLeft, CaretRight, CaretUp, House, Minus, Plus } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { StatusDot } from '@/components/ui/status-dot'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface CameraFeedCardProps extends Omit<CardTileProps, 'tone'> {\n  /** Camera name */\n  name: string\n  /** Current picture */\n  picture: string\n  /** Clock burned into the picture */\n  timestamp: string\n  /** Called with the new view after every move */\n  onViewChange?: (view: CameraView) => void\n}\n\nexport interface CameraView {\n  /** Left and right, -100 to 100 */\n  pan: number\n  /** Up and down, -100 to 100 */\n  tilt: number\n  /** 1 to 4 */\n  zoom: number\n}\n\nconst HOME: CameraView = { pan: 0, tilt: 0, zoom: 1.4 }\nconst clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))\n\nconst PAD = [\n  { label: '向上', x: 0, y: -1, icon: CaretUp, className: 'top-0 left-1/2 -translate-x-1/2' },\n  { label: '向右', x: 1, y: 0, icon: CaretRight, className: 'top-1/2 right-0 -translate-y-1/2' },\n  { label: '向下', x: 0, y: 1, icon: CaretDown, className: 'bottom-0 left-1/2 -translate-x-1/2' },\n  { label: '向左', x: -1, y: 0, icon: CaretLeft, className: 'top-1/2 left-0 -translate-y-1/2' },\n]\n\n/** Live view with a pan and tilt pad over the picture. */\nexport function CameraFeedCard({ name, picture, timestamp, onViewChange, size = 'l', className, ...props }: CameraFeedCardProps) {\n  const [view, setView] = React.useState(HOME)\n\n  const move = (next: CameraView) => {\n    const limited = { pan: clamp(next.pan, -100, 100), tilt: clamp(next.tilt, -100, 100), zoom: clamp(next.zoom, 1.2, 4) }\n    setView(limited)\n    onViewChange?.(limited)\n  }\n  // How far the enlarged picture can slide before its edge shows, in percent\n  const room = (view.zoom - 1) * 50\n\n  return (\n    <Tile size={size} tone=\"ink\" data-slot=\"camera-feed-card\" className={cn('border-0 p-5', className)} {...props}>\n      <img\n        src={picture}\n        alt={name}\n        className=\"absolute inset-0 size-full object-cover transition-transform duration-500 ease-out motion-reduce:transition-none\"\n        style={{ transform: `translate(${(-view.pan / 100) * room}%, ${(-view.tilt / 100) * room}%) scale(${view.zoom})` }}\n      />\n      <svg aria-hidden viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" className=\"absolute inset-4 size-[calc(100%-2rem)]\" fill=\"none\" stroke=\"var(--glaze-n0)\" strokeWidth=\"2\">\n        <path d=\"M0 8V0H8M92 0H100V8M100 92V100H92M8 100H0V92\" vectorEffect=\"non-scaling-stroke\" />\n      </svg>\n      <div className=\"relative flex items-center justify-between gap-3 p-2\">\n        <span className=\"flex items-center gap-2 rounded-full bg-glaze-ink/70 px-3 py-1.5 text-sm font-medium\">\n          <StatusDot status=\"error\" />\n          {name}\n        </span>\n        <span className=\"rounded-full bg-glaze-ink/70 px-3 py-1.5 font-glaze-mono text-xs\">{timestamp}</span>\n      </div>\n      <div className=\"relative flex items-end justify-between p-2\">\n        <div className=\"flex flex-col rounded-full bg-glaze-ink/70 p-1\">\n          <Button size=\"icon\" variant=\"ghost\" aria-label=\"放大\" disabled={view.zoom >= 4} className=\"text-glaze-n0 hover:bg-glaze-n0/20 hover:text-glaze-n0\" onClick={() => move({ ...view, zoom: view.zoom + 0.4 })}>\n            <Plus size={18} weight=\"bold\" />\n          </Button>\n          <span className=\"py-0.5 text-center text-2xs tabular-nums\">{view.zoom.toFixed(1)}×</span>\n          <Button size=\"icon\" variant=\"ghost\" aria-label=\"缩小\" disabled={view.zoom <= 1.2} className=\"text-glaze-n0 hover:bg-glaze-n0/20 hover:text-glaze-n0\" onClick={() => move({ ...view, zoom: view.zoom - 0.4 })}>\n            <Minus size={18} weight=\"bold\" />\n          </Button>\n        </div>\n        <div role=\"group\" aria-label=\"云台\" className=\"relative size-36 rounded-full bg-glaze-ink/70\">\n          {PAD.map(({ label, x, y, icon: Icon, className: position }) => (\n            <button\n              key={label}\n              type=\"button\"\n              aria-label={label}\n              onClick={() => move({ ...view, pan: view.pan + x * 20, tilt: view.tilt + y * 20 })}\n              className={cn('absolute flex size-12 cursor-pointer items-center justify-center rounded-full outline-none hover:bg-glaze-n0/20 focus-visible:ring-2 focus-visible:ring-glaze-n0 active:bg-glaze-n0/35', position)}\n            >\n              <Icon size={18} weight=\"bold\" />\n            </button>\n          ))}\n          <button\n            type=\"button\"\n            aria-label=\"回到初始位置\"\n            onClick={() => move(HOME)}\n            className=\"absolute inset-0 m-auto flex size-12 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500\"\n          >\n            <House size={18} weight=\"fill\" />\n          </button>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "L43",
+    "slug": "prize-wheel-card",
+    "componentName": "PrizeWheelCard",
+    "cnName": "抽奖转盘",
+    "enName": "Prize Wheel",
+    "slots": "奖品转盘 · 剩余次数 · 中奖结果",
+    "slotsEn": "Wheel of prizes · spins left · result",
+    "size": "l",
+    "domain": "commerce",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/confetti",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "prizes",
+        "type": "WheelPrize[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "spins",
+        "type": "number",
+        "required": false,
+        "defaultValue": "3",
+        "description": "Free spins"
+      },
+      {
+        "name": "onSpin",
+        "type": "() => number | Promise<number>",
+        "required": false,
+        "defaultValue": null,
+        "description": "Picks the winning index; ask your server here. Random by default"
+      },
+      {
+        "name": "onWin",
+        "type": "(prize: WheelPrize) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when the wheel stops"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Confetti, type ConfettiActions } from '@/components/ui/confetti'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface PrizeWheelCardProps extends CardTileProps {\n  title: string\n  prizes: WheelPrize[]\n  /** Free spins */\n  spins?: number\n  /** Picks the winning index; ask your server here. Random by default */\n  onSpin?: () => number | Promise<number>\n  /** Called when the wheel stops */\n  onWin?: (prize: WheelPrize) => void\n}\n\nexport interface WheelPrize {\n  name: string\n  hue: Hue\n  /** Losing slice: no confetti */\n  blank?: boolean\n}\n\nconst point = (angle: number, radius: number) => {\n  const radians = ((angle - 90) * Math.PI) / 180\n  return `${(100 + Math.cos(radians) * radius).toFixed(2)} ${(100 + Math.sin(radians) * radius).toFixed(2)}`\n}\n\nexport function PrizeWheelCard({\n  title,\n  prizes,\n  spins = 3,\n  onSpin,\n  onWin,\n  size = 'l',\n  tone = 'rose',\n  className,\n  ...props\n}: PrizeWheelCardProps) {\n  const theme = TILE_THEMES[tone]\n  const slice = 360 / prizes.length\n  const [angle, setAngle] = React.useState(0)\n  const [spinning, setSpinning] = React.useState(false)\n  const [left, setLeft] = React.useState(spins)\n  const [result, setResult] = React.useState<WheelPrize | null>(null)\n  const confetti = React.useRef<ConfettiActions>(null)\n\n  const spin = async () => {\n    setSpinning(true)\n    setResult(null)\n    const winner = await (onSpin?.() ?? Math.floor(Math.random() * prizes.length))\n    setLeft(left - 1)\n    // Five full turns, then stop with the winning slice under the pointer\n    const rest = (360 - (winner * slice + slice / 2) + 360) % 360\n    const next = angle - (angle % 360) + 360 * 5 + rest\n    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 3600\n    setAngle(next)\n    window.setTimeout(() => {\n      const prize = prizes[winner]!\n      setSpinning(false)\n      setResult(prize)\n      onWin?.(prize)\n      if (!prize.blank) confetti.current?.fire()\n    }, duration)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"prize-wheel-card\" className={cn('flex-row items-center justify-between gap-4 max-sm:flex-col', className)} {...props}>\n      <div className=\"flex min-w-0 flex-1 flex-col gap-5 max-sm:items-center\">\n        <span className=\"font-glaze-display text-3xl font-semibold tracking-tight text-pretty\">{title}</span>\n        <span className=\"flex min-h-14 flex-col\" aria-live=\"polite\">\n          {result && (\n            <>\n              <span className=\"text-sm text-(--tile-soft)\">{result.blank ? '这次没中' : '抽到了'}</span>\n              <span className=\"text-xl font-semibold\">{result.name}</span>\n            </>\n          )}\n        </span>\n        <Button size=\"lg\" className=\"self-start max-sm:self-center\" variant={theme.dark ? 'dark-surface' : 'primary'} disabled={spinning || left <= 0} onClick={spin}>\n          {left > 0 ? `抽奖 · 剩 ${left} 次` : '次数用完了'}\n        </Button>\n      </div>\n      <div className=\"relative w-[58%] max-w-88 shrink-0 max-sm:w-full\">\n        <svg\n          viewBox=\"0 0 200 200\"\n          role=\"img\"\n          aria-label={prizes.map((prize) => prize.name).join('、')}\n          className=\"w-full transition-transform duration-[3600ms] ease-[cubic-bezier(0.15,0.8,0.2,1)] motion-reduce:transition-none\"\n          style={{ transform: `rotate(${angle}deg)` }}\n        >\n          <circle cx=\"100\" cy=\"100\" r=\"99\" fill={theme.ink} />\n          {prizes.map((prize, i) => {\n            const palette = HUE_PALETTES[prize.hue]\n            return (\n              <g key={i}>\n                <path\n                  d={`M100 100L${point(i * slice, 92)}A92 92 0 0 1 ${point((i + 1) * slice, 92)}Z`}\n                  fill={palette[i % 2 ? 300 : 100]}\n                  stroke={theme.ink}\n                  strokeWidth=\"1.5\"\n                />\n                <text\n                  x=\"100\"\n                  y=\"32\"\n                  textAnchor=\"middle\"\n                  fill={palette[900]}\n                  fontSize=\"10\"\n                  fontWeight=\"600\"\n                  transform={`rotate(${(i + 0.5) * slice} 100 100)`}\n                >\n                  {prize.name}\n                </text>\n              </g>\n            )\n          })}\n          <circle cx=\"100\" cy=\"100\" r=\"15\" fill={theme.ink} />\n          <circle cx=\"100\" cy=\"100\" r=\"6\" fill={theme.bg} />\n        </svg>\n        <svg aria-hidden viewBox=\"0 0 24 30\" className=\"absolute -top-2 left-1/2 w-7 -translate-x-1/2\">\n          <path d=\"M12 30L1 9A12 12 0 0 1 23 9Z\" fill={theme.accent} stroke={theme.bg} strokeWidth=\"2\" />\n        </svg>\n      </div>\n      <Confetti actionsRef={confetti} className=\"pointer-events-none absolute inset-0 size-full\" />\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "L44",
+    "slug": "sunburst-card",
+    "componentName": "SunburstCard",
+    "cnName": "旭日图",
+    "enName": "Sunburst",
+    "slots": "两级占比圆环 · 分组明细",
+    "slotsEn": "Two rings of shares · items per group",
+    "size": "l",
+    "domain": "charts",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/sunburst-chart",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "data",
+        "type": "SunburstNode[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Groups on the inner ring; `children` go on the ring around it"
+      },
+      {
+        "name": "totalLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Caption below the total"
+      },
+      {
+        "name": "valueFormatter",
+        "type": "(value: number) => string",
+        "required": false,
+        "defaultValue": "(value) => value.toLocaleString()",
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { SunburstChart, type SunburstNode } from '@/components/ui/sunburst-chart'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES } from '@/lib/tokens'\n\nexport interface SunburstCardProps extends CardTileProps {\n  title: string\n  /** Groups on the inner ring; `children` go on the ring around it */\n  data: SunburstNode[]\n  /** Caption below the total */\n  totalLabel?: string\n  valueFormatter?: (value: number) => string\n}\n\nconst sum = (node: SunburstNode): number => node.children?.reduce((total, child) => total + sum(child), 0) ?? node.value ?? 0\n\n/** Two levels of shares at once; pick a group to list what is inside. */\nexport function SunburstCard({\n  title,\n  data,\n  totalLabel,\n  valueFormatter = (value) => value.toLocaleString(),\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: SunburstCardProps) {\n  const [active, setActive] = React.useState(data[0]?.name)\n  const total = data.reduce((all, node) => all + sum(node), 0)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"sunburst-card\" className={cn('flex-row items-stretch gap-5 max-sm:flex-col', className)} {...props}>\n      <SunburstChart\n        data={data}\n        tone={tone}\n        innerRadius={52}\n        centerValue={valueFormatter(total)}\n        centerLabel={totalLabel}\n        valueFormatter={(value) => valueFormatter(Number(value))}\n        onNodeClick={(node) => {\n          const group = data.find((item) => item.name === node.name || item.children?.some((child) => child.name === node.name))\n          if (group) setActive(group.name)\n        }}\n        className=\"h-auto min-h-72 min-w-0 flex-1\"\n      />\n      <div className=\"flex w-2/5 shrink-0 flex-col gap-3 max-sm:w-full\">\n        <span className=\"text-xl font-semibold\">{title}</span>\n        <div className=\"flex flex-1 flex-col justify-center\">\n          {data.map((node) => {\n            const palette = HUE_PALETTES[node.hue ?? 'accent']\n            const open = node.name === active\n            return (\n              <div key={node.name} className=\"rounded-inner transition-colors\" style={open ? { backgroundColor: palette[100], color: palette[900] } : undefined}>\n                <button\n                  type=\"button\"\n                  aria-expanded={open}\n                  onClick={() => setActive(node.name)}\n                  className=\"flex w-full cursor-pointer items-center gap-2.5 rounded-inner px-3 py-2.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500\"\n                >\n                  <span className=\"size-2.5 rounded-full\" style={{ backgroundColor: palette[500] }} />\n                  <span className=\"min-w-0 flex-1 truncate text-left\">{node.name}</span>\n                  <span className=\"tabular-nums\">{Math.round((sum(node) / total) * 100)}%</span>\n                </button>\n                {open && (\n                  <ul className=\"m-0 flex list-none flex-col gap-1.5 px-3 pt-0 pb-3 pl-8 text-sm\" style={{ color: palette[700] }}>\n                    {node.children?.map((child) => (\n                      <li key={child.name} className=\"flex justify-between gap-3 tabular-nums\">\n                        <span className=\"truncate\">{child.name}</span>\n                        {valueFormatter(sum(child))}\n                      </li>\n                    ))}\n                  </ul>\n                )}\n              </div>\n            )\n          })}\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "L45",
+    "slug": "year-pixels-card",
+    "componentName": "YearPixelsCard",
+    "cnName": "年度像素",
+    "enName": "Year in Pixels",
+    "slots": "每天一格 · 年份切换 · 按状态筛选",
+    "slotsEn": "One pixel per day · year picker · filter by level",
+    "size": "l",
+    "domain": "health",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens",
+      "@glaze/year-picker"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "levels",
+        "type": "YearPixelLevel[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "What the colors stand for"
+      },
+      {
+        "name": "getDays",
+        "type": "(year: number) => readonly (number | null)[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Level index per day of the year, starting January 1; `null` for no entry"
+      },
+      {
+        "name": "defaultYear",
+        "type": "number",
+        "required": true,
+        "defaultValue": null,
+        "description": "Year shown at first"
+      },
+      {
+        "name": "onDaySelect",
+        "type": "(date: Date, level: number | null) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when a day is clicked"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { YearPicker, YearPickerCalendar, YearPickerContent, YearPickerTrigger } from '@/components/ui/year-picker'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface YearPixelsCardProps extends CardTileProps {\n  title: string\n  /** What the colors stand for */\n  levels: YearPixelLevel[]\n  /** Level index per day of the year, starting January 1; `null` for no entry */\n  getDays: (year: number) => readonly (number | null)[]\n  /** Year shown at first */\n  defaultYear: number\n  /** Called when a day is clicked */\n  onDaySelect?: (date: Date, level: number | null) => void\n}\n\nexport interface YearPixelLevel {\n  label: string\n  hue: Hue\n}\n\n/** One pixel per day: months run down, days run across. */\nexport function YearPixelsCard({\n  title,\n  levels,\n  getDays,\n  defaultYear,\n  onDaySelect,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: YearPixelsCardProps) {\n  const [year, setYear] = React.useState(defaultYear)\n  const [filter, setFilter] = React.useState<number | null>(null)\n  const days = React.useMemo(() => getDays(year), [getDays, year])\n  const counts = levels.map((_, level) => days.filter((day) => day === level).length)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"year-pixels-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"text-xl font-semibold\">{title}</span>\n        <YearPicker value={new Date(year, 0, 1)} onValueChange={(date) => date && setYear(date.getFullYear())}>\n          <YearPickerTrigger size=\"sm\" className=\"w-32\" />\n          <YearPickerContent align=\"end\">\n            <YearPickerCalendar disabled={{ after: new Date(defaultYear, 11, 31) }} />\n          </YearPickerContent>\n        </YearPicker>\n      </div>\n      <div className=\"flex flex-1 flex-col gap-1\">\n        {Array.from({ length: 12 }, (_, month) => {\n          const length = new Date(year, month + 1, 0).getDate()\n          const start = Math.round((Date.UTC(year, month, 1) - Date.UTC(year, 0, 1)) / 86_400_000)\n          return (\n            <div key={month} className=\"flex min-h-5 flex-1 items-center gap-1\">\n              <span className=\"w-5 shrink-0 text-2xs text-(--tile-soft) tabular-nums\">{month + 1}</span>\n              <div className=\"grid flex-1 self-stretch gap-0.5\" style={{ gridTemplateColumns: 'repeat(31, minmax(0, 1fr))' }}>\n                {Array.from({ length }, (_, day) => {\n                  const level = days[start + day] ?? null\n                  const item = level === null ? undefined : levels[level]\n                  return (\n                    <button\n                      key={day}\n                      type=\"button\"\n                      tabIndex={-1}\n                      aria-label={`${month + 1} 月 ${day + 1} 日${item ? ` ${item.label}` : ''}`}\n                      title={`${month + 1} 月 ${day + 1} 日${item ? ` ${item.label}` : ''}`}\n                      onClick={() => onDaySelect?.(new Date(year, month, day + 1), level)}\n                      className=\"cursor-pointer rounded-xs transition-opacity hover:opacity-70\"\n                      style={{\n                        backgroundColor: item ? HUE_PALETTES[item.hue][500] : 'var(--tile-track)',\n                        opacity: filter !== null && filter !== level ? 0.15 : undefined,\n                      }}\n                    />\n                  )\n                })}\n              </div>\n            </div>\n          )\n        })}\n      </div>\n      <div className=\"flex flex-wrap gap-1\">\n        {levels.map((level, i) => (\n          <button\n            key={level.label}\n            type=\"button\"\n            aria-pressed={filter === i}\n            onClick={() => setFilter(filter === i ? null : i)}\n            className=\"flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs outline-none hover:bg-(--tile-track) focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-(--tile-track)\"\n          >\n            <span className=\"size-3 rounded-xs\" style={{ backgroundColor: HUE_PALETTES[level.hue][500] }} />\n            {level.label}\n            <span className=\"text-(--tile-soft) tabular-nums\">{counts[i]}</span>\n          </button>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "L46",
+    "slug": "warehouse-map-card",
+    "componentName": "WarehouseMapCard",
+    "cnName": "库位图",
+    "enName": "Warehouse Map",
+    "slots": "货架俯视图 · 库位占用率 · 出入库口",
+    "slotsEn": "Shelves from above · how full each bin is · docks",
+    "size": "l",
+    "domain": "industry",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Warehouse name"
+      },
+      {
+        "name": "aisles",
+        "type": "WarehouseAisle[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "defaultBin",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Bin selected at first, e.g. `B-04`"
+      },
+      {
+        "name": "onBinChange",
+        "type": "(bin: string, fill: number) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'\n\nexport interface WarehouseMapCardProps extends CardTileProps {\n  /** Warehouse name */\n  name: string\n  aisles: WarehouseAisle[]\n  /** Bin selected at first, e.g. `B-04` */\n  defaultBin?: string\n  onBinChange?: (bin: string, fill: number) => void\n}\n\nexport interface WarehouseAisle {\n  /** Aisle letter */\n  label: string\n  /** How full each bin is, 0 to 100; two rows back to back */\n  bins: readonly number[]\n}\n\n/** Quiet when there is room, loud when a bin is close to full */\nfunction binColor(fill: number) {\n  if (fill >= 95) return HUE_PALETTES.coral[500]\n  if (fill >= 70) return HUE_PALETTES.aqua[700]\n  if (fill >= 40) return HUE_PALETTES.aqua[500]\n  if (fill > 0) return HUE_PALETTES.aqua[300]\n  return 'transparent'\n}\n\n/** Shelves seen from above. */\nexport function WarehouseMapCard({\n  name,\n  aisles,\n  defaultBin,\n  onBinChange,\n  size = 'l',\n  tone = 'aqua',\n  className,\n  ...props\n}: WarehouseMapCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [selected, setSelected] = React.useState(defaultBin)\n  const bins = aisles.flatMap((aisle) => aisle.bins.map((fill, i) => ({ id: `${aisle.label}-${String(i + 1).padStart(2, '0')}`, fill })))\n  const current = bins.find((bin) => bin.id === selected)\n  const average = Math.round(bins.reduce((sum, bin) => sum + bin.fill, 0) / bins.length)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"warehouse-map-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex items-end justify-between gap-3\">\n        <div className=\"flex flex-col\">\n          <span className=\"text-sm text-(--tile-soft)\">{current ? current.id : name}</span>\n          <span className=\"text-4xl font-bold tracking-tight tabular-nums\" aria-live=\"polite\">\n            {current ? current.fill : average}%\n          </span>\n        </div>\n        <span className=\"flex items-center gap-3 text-xs text-(--tile-soft)\">\n          {[\n            ['空', 0],\n            ['有余', 50],\n            ['快满', 80],\n            ['已满', 100],\n          ].map(([label, fill]) => (\n            <span key={label} className=\"flex items-center gap-1\">\n              <span className=\"size-2.5 rounded-xs\" style={{ backgroundColor: binColor(Number(fill)), boxShadow: fill === 0 ? `inset 0 0 0 1.5px ${theme.mutedBar}` : undefined }} />\n              {label}\n            </span>\n          ))}\n        </span>\n      </div>\n      <div className=\"flex min-h-0 flex-1 justify-between gap-3\">\n        {aisles.map((aisle) => (\n          <div key={aisle.label} className=\"flex min-w-0 flex-1 flex-col items-center gap-2\">\n            <div className=\"grid w-full flex-1 grid-cols-2 gap-0.5 rounded-item bg-(--tile-ink)/10 p-1\" style={{ gridAutoRows: 'minmax(20px, 1fr)' }}>\n              {aisle.bins.map((fill, i) => {\n                const id = `${aisle.label}-${String(i + 1).padStart(2, '0')}`\n                const active = id === selected\n                return (\n                  <button\n                    key={id}\n                    type=\"button\"\n                    aria-label={`${id} ${fill}%`}\n                    aria-pressed={active}\n                    onClick={() => {\n                      setSelected(active ? undefined : id)\n                      onBinChange?.(id, fill)\n                    }}\n                    className=\"cursor-pointer rounded-xs outline-none hover:brightness-90 focus-visible:ring-2 focus-visible:ring-(--tile-ink) aria-pressed:ring-3 aria-pressed:ring-(--tile-ink)\"\n                    style={{ backgroundColor: binColor(fill), boxShadow: fill === 0 && !active ? `inset 0 0 0 1.5px ${theme.mutedBar}` : undefined }}\n                  />\n                )\n              })}\n            </div>\n            <span className=\"text-sm font-semibold\">{aisle.label}</span>\n          </div>\n        ))}\n      </div>\n      <div aria-hidden className=\"-mx-6 -mb-6 flex h-9 items-center justify-around bg-(--tile-ink)/10 text-xs text-(--tile-soft)\">\n        <span>入库口</span>\n        <span className=\"h-0 w-1/3 border-t-2 border-dashed border-(--tile-accent)\" />\n        <span>出库口</span>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
     "code": "F1",
     "slug": "data-table-card",
     "componentName": "DataTableCard",
@@ -14476,5 +16058,203 @@
       }
     ],
     "sourceCode": "import { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface ShiftRosterCardProps extends CardTileProps {\n  title: string\n  /** Column heads of the week */\n  days: { label: string; date: string }[]\n  /** Index of today in `days` */\n  today?: number\n  /** Kinds of shift, keyed by the code used in the rows */\n  shifts: Record<string, ShiftKind>\n  /** One row per person; a missing code is a day off */\n  staff: ShiftRosterRow[]\n}\n\nexport interface ShiftKind {\n  label: string\n  /** Working hours, such as `9–17` */\n  hours: string\n  hue: Hue\n}\n\nexport interface ShiftRosterRow {\n  name: string\n  initials: string\n  hue?: Hue\n  /** Shift code per day */\n  shifts: (string | null)[]\n}\n\nexport function ShiftRosterCard({\n  title,\n  days,\n  today,\n  shifts,\n  staff,\n  size = 'f',\n  tone = 'white',\n  className,\n  ...props\n}: ShiftRosterCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"shift-roster-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <span className=\"text-lg font-semibold\">{title}</span>\n        <ul className=\"m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm text-(--tile-soft)\">\n          {Object.entries(shifts).map(([code, kind]) => (\n            <li key={code} className=\"flex items-center gap-1.5\">\n              <span className=\"size-2.5 rounded-full\" style={{ backgroundColor: HUE_PALETTES[kind.hue][500] }} />\n              {kind.label} {kind.hours}\n            </li>\n          ))}\n        </ul>\n      </div>\n\n      <div className=\"-mx-6 overflow-x-auto px-6\">\n        <table className=\"w-full min-w-180 table-fixed border-separate border-spacing-1 text-sm\">\n          <colgroup>\n            <col className=\"w-36\" />\n          </colgroup>\n          <thead>\n            <tr>\n              <td />\n              {days.map((d, i) => (\n                <th key={d.date} scope=\"col\" className=\"pb-1.5 text-center font-normal\">\n                  <span className={cn('block', i === today ? 'font-semibold' : 'text-(--tile-soft)')}>{d.label}</span>\n                  <span className=\"block text-xs text-(--tile-soft)\">{d.date}</span>\n                </th>\n              ))}\n            </tr>\n          </thead>\n          <tbody>\n            {staff.map((row) => (\n              <tr key={row.name}>\n                <th scope=\"row\" className=\"pr-3 text-left font-medium\">\n                  <span className=\"flex items-center gap-2.5\">\n                    <Avatar hue={row.hue} size=\"sm\">\n                      <AvatarFallback>{row.initials}</AvatarFallback>\n                    </Avatar>\n                    <span className=\"truncate\">{row.name}</span>\n                  </span>\n                </th>\n                {days.map((d, i) => {\n                  const kind = shifts[row.shifts[i] ?? '']\n                  return (\n                    <td key={d.date} className=\"p-0\">\n                      <span\n                        className={cn(\n                          'grid h-10 place-items-center rounded-item font-medium',\n                          !kind && 'bg-(--tile-track)/40 font-normal text-(--tile-soft)',\n                        )}\n                        style={\n                          kind && {\n                            backgroundColor: HUE_PALETTES[kind.hue][100],\n                            color: HUE_PALETTES[kind.hue][700],\n                          }\n                        }\n                      >\n                        {kind ? kind.label : '休'}\n                      </span>\n                    </td>\n                  )\n                })}\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "F23",
+    "slug": "departure-board-card",
+    "componentName": "DepartureBoardCard",
+    "cnName": "航班翻牌屏",
+    "enName": "Departure Board",
+    "slots": "时间与航班 · 目的地 · 登机口 · 状态",
+    "slotsEn": "Time and flight · destination · gate · remark",
+    "size": "f",
+    "domain": "travel",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Station or terminal"
+      },
+      {
+        "name": "time",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Current time on the board"
+      },
+      {
+        "name": "departures",
+        "type": "Departure[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "destinationLength",
+        "type": "number",
+        "required": false,
+        "defaultValue": "9",
+        "description": "Letters per destination; shorter names are padded with empty flaps"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { AirplaneTakeoff } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES } from '@/lib/tokens'\n\nexport interface DepartureBoardCardProps extends Omit<CardTileProps, 'tone'> {\n  /** Station or terminal */\n  title: string\n  /** Current time on the board */\n  time: string\n  departures: Departure[]\n  /** Letters per destination; shorter names are padded with empty flaps */\n  destinationLength?: number\n}\n\nexport interface Departure {\n  time: string\n  flight: string\n  destination: string\n  gate: string\n  remark: string\n  /** Remark color */\n  state?: 'normal' | 'boarding' | 'delayed'\n}\n\nconst REMARK_COLORS = {\n  normal: 'var(--glaze-n0)',\n  boarding: HUE_PALETTES.mint[300],\n  delayed: HUE_PALETTES.coral[300],\n}\n\n/** One cell per letter, split across the middle like the old mechanical boards */\nfunction Flaps({ text, length, delay, color }: { text: string; length?: number; delay: number; color?: string }) {\n  const cells = [...text.padEnd(length ?? 0, ' ')]\n  return (\n    <span className=\"flex gap-0.5\" role=\"text\" aria-label={text}>\n      {cells.map((letter, i) => (\n        <span\n          key={`${i}-${letter}`}\n          aria-hidden\n          className=\"relative flex h-9 w-6 items-center justify-center overflow-hidden rounded-xs bg-glaze-n0/12 font-glaze-mono text-lg font-medium transition-[translate,opacity] duration-300 motion-reduce:transition-none starting:-translate-y-4 starting:opacity-0\"\n          style={{ transitionDelay: `${delay + i * 25}ms`, color }}\n        >\n          {letter}\n          <span className=\"absolute inset-x-0 top-1/2 h-px bg-glaze-ink/45\" />\n        </span>\n      ))}\n    </span>\n  )\n}\n\nexport function DepartureBoardCard({\n  title,\n  time,\n  departures,\n  destinationLength = 9,\n  size = 'f',\n  className,\n  ...props\n}: DepartureBoardCardProps) {\n  return (\n    <Tile size={size} tone=\"ink\" data-slot=\"departure-board-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3 text-glaze-lemon-300\">\n        <span className=\"flex items-center gap-3 text-2xl font-semibold tracking-tight\">\n          <AirplaneTakeoff size={28} weight=\"fill\" aria-hidden />\n          {title}\n        </span>\n        <span className=\"text-3xl font-bold tracking-tight tabular-nums\">{time}</span>\n      </div>\n      <div className=\"-mx-6 overflow-x-auto px-6\">\n        <table className=\"w-full min-w-max border-separate border-spacing-x-0 border-spacing-y-1.5 text-left\">\n          <thead>\n            <tr className=\"text-xs text-(--tile-soft) [&>th]:pb-1 [&>th]:font-normal\">\n              <th>时间</th>\n              <th>航班</th>\n              <th>目的地</th>\n              <th>登机口</th>\n              <th>状态</th>\n            </tr>\n          </thead>\n          <tbody>\n            {departures.map((row, i) => (\n              <tr key={row.flight} className=\"[&>td]:pr-6 [&>td:last-child]:pr-0\">\n                <td><Flaps text={row.time} delay={i * 90} /></td>\n                <td><Flaps text={row.flight} length={6} delay={i * 90 + 60} color={HUE_PALETTES.lemon[300]} /></td>\n                <td><Flaps text={row.destination} length={destinationLength} delay={i * 90 + 120} /></td>\n                <td><Flaps text={row.gate} length={3} delay={i * 90 + 240} /></td>\n                <td className=\"text-base font-medium whitespace-nowrap\" style={{ color: REMARK_COLORS[row.state ?? 'normal'] }}>\n                  {row.remark}\n                </td>\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "F24",
+    "slug": "tournament-bracket-card",
+    "componentName": "TournamentBracketCard",
+    "cnName": "淘汰赛对阵",
+    "enName": "Tournament Bracket",
+    "slots": "各轮对阵与比分 · 晋级连线 · 冠军",
+    "slotsEn": "Matches and scores by round · lines to the next round · champion",
+    "size": "f",
+    "domain": "health",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "rounds",
+        "type": "BracketRound[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Rounds from first to final; each has half as many matches as the one before"
+      }
+    ],
+    "sourceCode": "import { Trophy } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface TournamentBracketCardProps extends CardTileProps {\n  title: string\n  /** Rounds from first to final; each has half as many matches as the one before */\n  rounds: BracketRound[]\n}\n\nexport interface BracketRound {\n  name: string\n  matches: BracketMatch[]\n}\n\nexport interface BracketMatch {\n  /** Leave a side out until it is known */\n  home?: BracketSide\n  away?: BracketSide\n  /** Start time of a match still to come */\n  time?: string\n}\n\nexport interface BracketSide {\n  name: string\n  hue: Hue\n  score?: number\n}\n\nfunction Side({ side, won, lost }: { side?: BracketSide; won: boolean; lost: boolean }) {\n  const palette = side && HUE_PALETTES[side.hue]\n  return (\n    <span\n      className=\"flex h-9 items-center gap-2 px-3 text-sm\"\n      style={won && palette ? { backgroundColor: palette[300], color: palette[900] } : undefined}\n    >\n      <span className=\"size-2 shrink-0 rounded-full\" style={{ backgroundColor: palette?.[500] ?? 'var(--tile-track)' }} />\n      <span className={cn('min-w-0 flex-1 truncate', won && 'font-semibold', (lost || !side) && 'opacity-55')}>{side?.name ?? '待定'}</span>\n      <span className={cn('tabular-nums', won ? 'font-semibold' : 'opacity-55')}>{side?.score}</span>\n    </span>\n  )\n}\n\nexport function TournamentBracketCard({\n  title,\n  rounds,\n  size = 'f',\n  tone = 'periwinkle',\n  className,\n  ...props\n}: TournamentBracketCardProps) {\n  const theme = TILE_THEMES[tone]\n  const final = rounds.at(-1)?.matches[0]\n  const decided = final?.home?.score != null && final.away?.score != null\n  const champion = decided ? (final.home!.score! > final.away!.score! ? final.home : final.away) : undefined\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"tournament-bracket-card\" className={cn('gap-5', className)} {...props}>\n      <span className=\"font-glaze-display text-2xl font-semibold tracking-tight\">{title}</span>\n      <div className=\"-mx-6 overflow-x-auto px-6\">\n        <div className=\"flex min-w-3xl items-stretch\">\n          {rounds.map((round, column) => (\n            <div key={round.name} className=\"flex min-w-0 flex-1 flex-col\">\n              <span className=\"pb-2 text-sm text-(--tile-soft)\">{round.name}</span>\n              <div className=\"flex flex-1 flex-col\">\n                {round.matches.map((match, i) => {\n                  const played = match.home?.score != null && match.away?.score != null\n                  const homeWon = played && match.home!.score! > match.away!.score!\n                  const last = column === rounds.length - 1\n                  return (\n                    <div key={i} className=\"relative flex flex-1 items-center py-2 pr-8\">\n                      {/* Lines to the next round: out to the middle of the gap, then half a match up or down */}\n                      {!last && (\n                        <svg aria-hidden viewBox=\"0 0 32 100\" preserveAspectRatio=\"none\" className=\"absolute inset-y-0 right-0 h-full w-8\" fill=\"none\" stroke={theme.accent} strokeWidth=\"2\">\n                          <path\n                            d={round.matches.length === 1 ? 'M0 50H32' : i % 2 === 0 ? 'M0 50H16V100' : 'M0 50H16V0'}\n                            vectorEffect=\"non-scaling-stroke\"\n                          />\n                        </svg>\n                      )}\n                      {column > 0 && <span aria-hidden className=\"absolute top-1/2 -left-4 h-0.5 w-4 -translate-y-1/2 bg-(--tile-accent)\" />}\n                      <div className=\"relative w-full overflow-hidden rounded-inner bg-glaze-n0 text-glaze-n900\">\n                        <Side side={match.home} won={homeWon} lost={played && !homeWon} />\n                        <Side side={match.away} won={played && !homeWon} lost={homeWon} />\n                        {match.time && !played && (\n                          <span className=\"absolute top-1/2 right-3 -translate-y-1/2 text-xs text-glaze-n600 tabular-nums\">{match.time}</span>\n                        )}\n                      </div>\n                    </div>\n                  )\n                })}\n              </div>\n            </div>\n          ))}\n          <div className=\"flex w-36 shrink-0 flex-col items-center justify-center gap-2 text-center\">\n            <Trophy size={72} weight=\"duotone\" color={theme.accent} aria-hidden />\n            <span className=\"text-base font-semibold\">{champion?.name ?? '冠军'}</span>\n          </div>\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "F25",
+    "slug": "step-sequencer-card",
+    "componentName": "StepSequencerCard",
+    "cnName": "节拍机",
+    "enName": "Step Sequencer",
+    "slots": "音轨 · 16 步按钮 · 速度 · 播放",
+    "slotsEn": "Tracks · 16 steps · tempo · playback",
+    "size": "f",
+    "domain": "media",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/scrub-slider",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "tracks",
+        "type": "SequencerTrack[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "defaultTempo",
+        "type": "number",
+        "required": false,
+        "defaultValue": "112",
+        "description": "Beats per minute at first"
+      },
+      {
+        "name": "onPatternChange",
+        "type": "(patterns: Record<string, number[]>) => void",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when a step is switched on or off"
+      }
+    ],
+    "sourceCode": "import * as React from 'react'\nimport { Pause, Play, Trash } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { ScrubSlider, ScrubSliderInput, ScrubSliderLabel } from '@/components/ui/scrub-slider'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, type Hue } from '@/lib/tokens'\n\nexport interface StepSequencerCardProps extends Omit<CardTileProps, 'tone'> {\n  title: string\n  tracks: SequencerTrack[]\n  /** Beats per minute at first */\n  defaultTempo?: number\n  /** Called when a step is switched on or off */\n  onPatternChange?: (patterns: Record<string, number[]>) => void\n}\n\nexport interface SequencerTrack {\n  name: string\n  hue: Hue\n  /** Built-in sound */\n  sound: 'kick' | 'snare' | 'hat' | 'bass'\n  /** Steps that play at first, 0 to 15 */\n  steps: number[]\n}\n\nconst STEPS = 16\n\n/** Four small synth voices, so the card needs no audio files */\nfunction playSound(context: AudioContext, sound: SequencerTrack['sound']) {\n  const now = context.currentTime\n  const gain = context.createGain()\n  gain.connect(context.destination)\n\n  if (sound === 'kick' || sound === 'bass') {\n    const tone = context.createOscillator()\n    tone.type = sound === 'kick' ? 'sine' : 'triangle'\n    tone.frequency.setValueAtTime(sound === 'kick' ? 150 : 82, now)\n    if (sound === 'kick') tone.frequency.exponentialRampToValueAtTime(45, now + 0.12)\n    gain.gain.setValueAtTime(sound === 'kick' ? 0.7 : 0.35, now)\n    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28)\n    tone.connect(gain)\n    tone.start(now)\n    tone.stop(now + 0.3)\n    return\n  }\n\n  const length = sound === 'snare' ? 0.16 : 0.05\n  const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * length), context.sampleRate)\n  const samples = buffer.getChannelData(0)\n  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1\n  const noise = context.createBufferSource()\n  noise.buffer = buffer\n  const filter = context.createBiquadFilter()\n  filter.type = 'highpass'\n  filter.frequency.value = sound === 'snare' ? 1400 : 7000\n  gain.gain.setValueAtTime(sound === 'snare' ? 0.3 : 0.14, now)\n  gain.gain.exponentialRampToValueAtTime(0.001, now + length)\n  noise.connect(filter).connect(gain)\n  noise.start(now)\n}\n\nexport function StepSequencerCard({\n  title,\n  tracks,\n  defaultTempo = 112,\n  onPatternChange,\n  size = 'f',\n  className,\n  ...props\n}: StepSequencerCardProps) {\n  const [patterns, setPatterns] = React.useState<Record<string, number[]>>(() =>\n    Object.fromEntries(tracks.map((track) => [track.name, track.steps])),\n  )\n  const [tempo, setTempo] = React.useState(defaultTempo)\n  const [step, setStep] = React.useState<number | null>(null)\n  const playing = step !== null\n  const audio = React.useRef<AudioContext | null>(null)\n  const latest = React.useRef({ patterns, tracks })\n  latest.current = { patterns, tracks }\n\n  React.useEffect(() => {\n    if (step === null || !audio.current) return\n    for (const track of latest.current.tracks) {\n      if (latest.current.patterns[track.name]?.includes(step)) playSound(audio.current, track.sound)\n    }\n    // Sixteenth notes: four steps per beat\n    const timer = window.setTimeout(() => setStep((current) => (current === null ? null : (current + 1) % STEPS)), 15000 / tempo)\n    return () => window.clearTimeout(timer)\n  }, [step, tempo])\n\n  React.useEffect(() => () => void audio.current?.close(), [])\n\n  const change = (next: Record<string, number[]>) => {\n    setPatterns(next)\n    onPatternChange?.(next)\n  }\n\n  const toggle = (name: string, index: number) => {\n    const steps = patterns[name] ?? []\n    change({ ...patterns, [name]: steps.includes(index) ? steps.filter((item) => item !== index) : [...steps, index] })\n  }\n\n  return (\n    <Tile size={size} tone=\"ink\" data-slot=\"step-sequencer-card\" className={cn('gap-6', className)} {...props}>\n      <div className=\"flex flex-wrap items-center gap-3\">\n        <Button\n          size=\"icon\"\n          aria-label={playing ? '停止' : '播放'}\n          className=\"size-12 bg-glaze-n0 text-glaze-n900 hover:bg-glaze-n100\"\n          onClick={() => {\n            audio.current ??= new AudioContext()\n            setStep(playing ? null : 0)\n          }}\n        >\n          {playing ? <Pause size={20} weight=\"fill\" /> : <Play size={20} weight=\"fill\" />}\n        </Button>\n        <span className=\"mr-auto text-xl font-semibold\">{title}</span>\n        <ScrubSlider min={60} max={180} value={tempo} onValueChange={setTempo} className=\"w-44\">\n          <ScrubSliderLabel>速度</ScrubSliderLabel>\n          <ScrubSliderInput />\n        </ScrubSlider>\n        <Button size=\"icon\" variant=\"dark-surface\" aria-label=\"清空\" onClick={() => change({})}>\n          <Trash size={18} />\n        </Button>\n      </div>\n      <div className=\"-mx-6 overflow-x-auto px-6 pb-1\">\n        <div className=\"flex min-w-2xl flex-col gap-2\">\n          {tracks.map((track) => (\n            <div key={track.name} role=\"group\" aria-label={track.name} className=\"flex items-center gap-3\">\n              <span className=\"w-12 shrink-0 text-sm font-medium\">{track.name}</span>\n              <div className=\"grid flex-1 gap-1.5\" style={{ gridTemplateColumns: `repeat(${STEPS}, minmax(0, 1fr))` }}>\n                {Array.from({ length: STEPS }, (_, i) => {\n                  const on = patterns[track.name]?.includes(i) ?? false\n                  return (\n                    <button\n                      key={i}\n                      type=\"button\"\n                      aria-label={`第 ${i + 1} 拍`}\n                      aria-pressed={on}\n                      onClick={() => toggle(track.name, i)}\n                      className={cn(\n                        'h-12 cursor-pointer rounded-item outline-none transition-[background-color,filter] duration-75 focus-visible:ring-2 focus-visible:ring-glaze-n0',\n                        !on && (Math.floor(i / 4) % 2 ? 'bg-glaze-n0/8 hover:bg-glaze-n0/20' : 'bg-glaze-n0/14 hover:bg-glaze-n0/25'),\n                        step === i && (on ? 'brightness-125' : 'bg-glaze-n0/35'),\n                      )}\n                      style={on ? { backgroundColor: HUE_PALETTES[track.hue][step === i ? 300 : 500] } : undefined}\n                    />\n                  )\n                })}\n              </div>\n            </div>\n          ))}\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+  },
+  {
+    "code": "F26",
+    "slug": "menu-board-card",
+    "componentName": "MenuBoardCard",
+    "cnName": "菜单板",
+    "enName": "Menu Board",
+    "slots": "店名 · 分类菜品 · 价格 · 辣与素标记",
+    "slotsEn": "Restaurant · dishes by section · prices · spicy and vegetarian marks",
+    "size": "f",
+    "domain": "commerce",
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/style",
+      "@glaze/tile"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Restaurant or menu name"
+      },
+      {
+        "name": "meta",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Opening hours or the day it is for"
+      },
+      {
+        "name": "picture",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Picture beside the menu"
+      },
+      {
+        "name": "sections",
+        "type": "MenuBoardSection[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "required": false,
+        "defaultValue": "''",
+        "description": "Currency symbol; leave empty to show numbers alone"
+      }
+    ],
+    "sourceCode": "import { Fire, Leaf } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface MenuBoardCardProps extends CardTileProps {\n  /** Restaurant or menu name */\n  title: string\n  /** Opening hours or the day it is for */\n  meta?: string\n  /** Picture beside the menu */\n  picture?: string\n  sections: MenuBoardSection[]\n  /** Currency symbol; leave empty to show numbers alone */\n  currency?: string\n}\n\nexport interface MenuBoardSection {\n  name: string\n  items: MenuBoardItem[]\n}\n\nexport interface MenuBoardItem {\n  name: string\n  price: number\n  spicy?: boolean\n  vegetarian?: boolean\n  soldOut?: boolean\n}\n\n/** Reads like the board on a restaurant wall: big headings, dotted lines, prices on the right. */\nexport function MenuBoardCard({\n  title,\n  meta,\n  picture,\n  sections,\n  currency = '',\n  size = 'f',\n  tone = 'aqua-dark',\n  className,\n  ...props\n}: MenuBoardCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"menu-board-card\" className={cn('flex-row items-stretch justify-start gap-0 p-0 max-md:flex-col', className)} {...props}>\n      <div className=\"flex shrink-0 flex-col justify-between gap-6 p-8 md:w-1/4\">\n        <div className=\"flex flex-col gap-2\">\n          <span className=\"font-glaze-display text-5xl font-semibold tracking-tight text-(--tile-accent)\">{title}</span>\n          {meta && <span className=\"text-sm text-(--tile-soft)\">{meta}</span>}\n        </div>\n        {picture && <img src={picture} alt=\"\" className=\"aspect-square w-full max-w-44 rounded-full object-cover\" />}\n      </div>\n      <div className=\"grid flex-1 gap-x-10 gap-y-8 p-8 sm:grid-cols-2 lg:grid-cols-3\">\n        {sections.map((section) => (\n          <section key={section.name} className=\"flex flex-col gap-3\">\n            <h3 className=\"m-0 border-b-2 border-(--tile-accent) pb-2 text-2xl font-semibold\">{section.name}</h3>\n            <ul className=\"m-0 flex list-none flex-col gap-2.5 p-0\">\n              {section.items.map((item) => (\n                <li key={item.name} className={cn('flex items-baseline gap-2 text-base', item.soldOut && 'opacity-45')}>\n                  <span className={cn('flex items-center gap-1.5', item.soldOut && 'line-through')}>\n                    {item.name}\n                    {item.spicy && <Fire size={16} weight=\"fill\" className=\"text-glaze-coral-300\" aria-label=\"辣\" />}\n                    {item.vegetarian && <Leaf size={16} weight=\"fill\" className=\"text-glaze-mint-300\" aria-label=\"素\" />}\n                  </span>\n                  <span aria-hidden className=\"flex-1 border-b-2 border-dotted border-(--tile-ink)/25\" />\n                  <span className=\"font-semibold tabular-nums\">{item.soldOut ? '售罄' : `${currency}${item.price}`}</span>\n                </li>\n              ))}\n            </ul>\n          </section>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
   }
 ]

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "departure-board-card",
+  "type": "registry:component",
+  "title": "F23 Departure Board (DepartureBoardCard)",
+  "description": "Departure Board (F23 · size F) — Time and flight · destination · gate · remark",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "travel",
+    "size-f"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/departure-board-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/departure-board-card.tsx",
+      "content": "import * as React from 'react'\nimport { AirplaneTakeoff } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES } from '@/lib/tokens'\n\nexport interface DepartureBoardCardProps extends Omit<CardTileProps, 'tone'> {\n  /** Station or terminal */\n  title: string\n  /** Current time on the board */\n  time: string\n  departures: Departure[]\n  /** Letters per destination; shorter names are padded with empty flaps */\n  destinationLength?: number\n}\n\nexport interface Departure {\n  time: string\n  flight: string\n  destination: string\n  gate: string\n  remark: string\n  /** Remark color */\n  state?: 'normal' | 'boarding' | 'delayed'\n}\n\nconst REMARK_COLORS = {\n  normal: 'var(--glaze-n0)',\n  boarding: HUE_PALETTES.mint[300],\n  delayed: HUE_PALETTES.coral[300],\n}\n\n/** One cell per letter, split across the middle like the old mechanical boards */\nfunction Flaps({ text, length, delay, color }: { text: string; length?: number; delay: number; color?: string }) {\n  const cells = [...text.padEnd(length ?? 0, ' ')]\n  return (\n    <span className=\"flex gap-0.5\" role=\"text\" aria-label={text}>\n      {cells.map((letter, i) => (\n        <span\n          key={`${i}-${letter}`}\n          aria-hidden\n          className=\"relative flex h-9 w-6 items-center justify-center overflow-hidden rounded-xs bg-glaze-n0/12 font-glaze-mono text-lg font-medium transition-[translate,opacity] duration-300 motion-reduce:transition-none starting:-translate-y-4 starting:opacity-0\"\n          style={{ transitionDelay: `${delay + i * 25}ms`, color }}\n        >\n          {letter}\n          <span className=\"absolute inset-x-0 top-1/2 h-px bg-glaze-ink/45\" />\n        </span>\n      ))}\n    </span>\n  )\n}\n\nexport function DepartureBoardCard({\n  title,\n  time,\n  departures,\n  destinationLength = 9,\n  size = 'f',\n  className,\n  ...props\n}: DepartureBoardCardProps) {\n  return (\n    <Tile size={size} tone=\"ink\" data-slot=\"departure-board-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3 text-glaze-lemon-300\">\n        <span className=\"flex items-center gap-3 text-2xl font-semibold tracking-tight\">\n          <AirplaneTakeoff size={28} weight=\"fill\" aria-hidden />\n          {title}\n        </span>\n        <span className=\"text-3xl font-bold tracking-tight tabular-nums\">{time}</span>\n      </div>\n      <div className=\"-mx-6 overflow-x-auto px-6\">\n        <table className=\"w-full min-w-max border-separate border-spacing-x-0 border-spacing-y-1.5 text-left\">\n          <thead>\n            <tr className=\"text-xs text-(--tile-soft) [&>th]:pb-1 [&>th]:font-normal\">\n              <th>时间</th>\n              <th>航班</th>\n              <th>目的地</th>\n              <th>登机口</th>\n              <th>状态</th>\n            </tr>\n          </thead>\n          <tbody>\n            {departures.map((row, i) => (\n              <tr key={row.flight} className=\"[&>td]:pr-6 [&>td:last-child]:pr-0\">\n                <td><Flaps text={row.time} delay={i * 90} /></td>\n                <td><Flaps text={row.flight} length={6} delay={i * 90 + 60} color={HUE_PALETTES.lemon[300]} /></td>\n                <td><Flaps text={row.destination} length={destinationLength} delay={i * 90 + 120} /></td>\n                <td><Flaps text={row.gate} length={3} delay={i * 90 + 240} /></td>\n                <td className=\"text-base font-medium whitespace-nowrap\" style={{ color: REMARK_COLORS[row.state ?? 'normal'] }}>\n                  {row.remark}\n                </td>\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

@@ -577,6 +577,22 @@
       ]
     },
     {
+      "name": "scenes",
+      "type": "registry:lib",
+      "title": "Glaze Placeholder Pictures",
+      "description": "Landscapes, food, interiors, and abstract covers drawn as SVG data URIs, to stand in for photos.",
+      "categories": [
+        "core"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/lib/scenes.ts",
+          "type": "registry:lib",
+          "target": "lib/scenes.ts"
+        }
+      ]
+    },
+    {
       "name": "controllable",
       "type": "registry:lib",
       "title": "Glaze Controllable State",
@@ -5457,6 +5473,136 @@
       ]
     },
     {
+      "name": "vinyl-card",
+      "type": "registry:component",
+      "title": "S48 Vinyl Record (VinylCard)",
+      "description": "Vinyl Record (S48 · size S) — Record label cover · track and artist · spins while playing",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "media",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/vinyl-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/vinyl-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "moon-phase-card",
+      "type": "registry:component",
+      "title": "S49 Moon Phase (MoonPhaseCard)",
+      "description": "Moon Phase (S49 · size S) — Moon shape · phase name · moonrise and moonset",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "life",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/moon-phase-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/moon-phase-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wind-compass-card",
+      "type": "registry:component",
+      "title": "S50 Wind Compass (WindCompassCard)",
+      "description": "Wind Compass (S50 · size S) — Compass · wind direction and speed · gusts",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "life",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/wind-compass-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/wind-compass-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mood-card",
+      "type": "registry:component",
+      "title": "S51 Mood (MoodCard)",
+      "description": "Mood (S51 · size S) — Face · mood slider · color that follows the mood",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/slider",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "health",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/mood-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/mood-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "type-specimen-card",
+      "type": "registry:component",
+      "title": "S52 Type Specimen (TypeSpecimenCard)",
+      "description": "Type Specimen (S52 · size S) — Large letters · typeface name · weights",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "media",
+        "size-s"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/type-specimen-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/type-specimen-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "area-trend-card",
       "type": "registry:component",
       "title": "W1 Area Trend (AreaTrendCard)",
@@ -7384,6 +7530,250 @@
       ]
     },
     {
+      "name": "book-quote-card",
+      "type": "registry:component",
+      "title": "W69 Book Quote (BookQuoteCard)",
+      "description": "Book Quote (W69 · size W) — Quote with a highlight · book and author · copy and like",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/copy-button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "media",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/book-quote-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/book-quote-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "voice-memo-card",
+      "type": "registry:component",
+      "title": "W70 Voice Memo (VoiceMemoCard)",
+      "description": "Voice Memo (W70 · size W) — Draggable waveform · playback position · length",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "media",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/voice-memo-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/voice-memo-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stamp-reward-card",
+      "type": "registry:component",
+      "title": "W71 Stamp Card (StampRewardCard)",
+      "description": "Stamp Card (W71 · size W) — Shop · stamps · how many are left for the reward",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/stamp-reward-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/stamp-reward-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scoreboard-card",
+      "type": "registry:component",
+      "title": "W72 Scoreboard (ScoreboardCard)",
+      "description": "Scoreboard (W72 · size W) — Score of both teams · match clock · goals",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "health",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/scoreboard-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/scoreboard-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "postcard-card",
+      "type": "registry:component",
+      "title": "W73 Postcard (PostcardCard)",
+      "description": "Postcard (W73 · size W) — Picture · stamp and postmark · message · address",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "travel",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/postcard-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/postcard-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sun-path-card",
+      "type": "registry:component",
+      "title": "W74 Sunrise and Sunset (SunPathCard)",
+      "description": "Sunrise and Sunset (W74 · size W) — Day length · path of the sun · sunrise and sunset times",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "life",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/sun-path-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/sun-path-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "truck-load-card",
+      "type": "registry:component",
+      "title": "W75 Truck Load (TruckLoadCard)",
+      "description": "Truck Load (W75 · size W) — Plate and dock · pallet spaces · pallets per stop",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "industry",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/truck-load-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/truck-load-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "asset-label-card",
+      "type": "registry:component",
+      "title": "W76 Asset Label (AssetLabelCard)",
+      "description": "Asset Label (W76 · size W) — Part number · Data Matrix code · fields · warning stripe",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/matrix-code",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "industry",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/asset-label-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/asset-label-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "palette-strip-card",
+      "type": "registry:component",
+      "title": "W77 Color Palette (PaletteStripCard)",
+      "description": "Color Palette (W77 · size W) — Five color strips · lock and shuffle · click to copy",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/color",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "controls",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/palette-strip-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/palette-strip-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-list-card",
       "type": "registry:component",
       "title": "T1 Ranked Bar List (BarListCard)",
@@ -8286,6 +8676,225 @@
           "path": "registry/glaze/cards/ai-memory-card.tsx",
           "type": "registry:component",
           "target": "components/cards/ai-memory-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "destination-card",
+      "type": "registry:component",
+      "title": "T34 Destination (DestinationCard)",
+      "description": "Destination (T34 · size T) — Full-bleed picture · place and region · price · save",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "travel",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/destination-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/destination-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "story-card",
+      "type": "registry:component",
+      "title": "T35 Story (StoryCard)",
+      "description": "Story (T35 · size T) — Full-bleed picture · segmented progress · moves on by itself",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "social",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/story-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/story-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lyrics-card",
+      "type": "registry:component",
+      "title": "T36 Lyrics (LyricsCard)",
+      "description": "Lyrics (T36 · size T) — Lyrics lit line by line · track · play button",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "media",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/lyrics-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/lyrics-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "receipt-card",
+      "type": "registry:component",
+      "title": "T37 Receipt (ReceiptCard)",
+      "description": "Receipt (T37 · size T) — Store · items · total and payment · barcode",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/barcode",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/receipt-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/receipt-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "recipe-card",
+      "type": "registry:component",
+      "title": "T38 Recipe (RecipeCard)",
+      "description": "Recipe (T38 · size T) — Picture · servings that scale amounts · ingredients",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "life",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/recipe-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/recipe-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "keypad-card",
+      "type": "registry:component",
+      "title": "T39 Door Keypad (KeypadCard)",
+      "description": "Door Keypad (T39 · size T) — Code dots · number keys · opened and wrong states",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "controls",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/keypad-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/keypad-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reading-stack-card",
+      "type": "registry:component",
+      "title": "T40 Reading Stack (ReadingStackCard)",
+      "description": "Reading Stack (T40 · size T) — Pile of articles · swipe to keep or skip · progress",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "media",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/reading-stack-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/reading-stack-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "floor-directory-card",
+      "type": "registry:component",
+      "title": "T41 Floor Directory (FloorDirectoryCard)",
+      "description": "Floor Directory (T41 · size T) — Building section · shops · lift position",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/floor-directory-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/floor-directory-card.tsx"
         }
       ]
     },
@@ -9414,6 +10023,169 @@
       ]
     },
     {
+      "name": "photo-carousel-card",
+      "type": "registry:component",
+      "title": "L41 Photo Carousel (PhotoCarouselCard)",
+      "description": "Photo Carousel (L41 · size L) — Edge-to-edge pictures · album name · click to enlarge",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/carousel",
+        "@glaze/lightbox",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "media",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/photo-carousel-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/photo-carousel-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "camera-feed-card",
+      "type": "registry:component",
+      "title": "L42 Camera Feed (CameraFeedCard)",
+      "description": "Camera Feed (L42 · size L) — Live picture · pan and tilt pad · zoom",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/status-dot",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "life",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/camera-feed-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/camera-feed-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prize-wheel-card",
+      "type": "registry:component",
+      "title": "L43 Prize Wheel (PrizeWheelCard)",
+      "description": "Prize Wheel (L43 · size L) — Wheel of prizes · spins left · result",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/confetti",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/prize-wheel-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/prize-wheel-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sunburst-card",
+      "type": "registry:component",
+      "title": "L44 Sunburst (SunburstCard)",
+      "description": "Sunburst (L44 · size L) — Two rings of shares · items per group",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/sunburst-chart",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "charts",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/sunburst-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/sunburst-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "year-pixels-card",
+      "type": "registry:component",
+      "title": "L45 Year in Pixels (YearPixelsCard)",
+      "description": "Year in Pixels (L45 · size L) — One pixel per day · year picker · filter by level",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens",
+        "@glaze/year-picker"
+      ],
+      "categories": [
+        "cards",
+        "health",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/year-pixels-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/year-pixels-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "warehouse-map-card",
+      "type": "registry:component",
+      "title": "L46 Warehouse Map (WarehouseMapCard)",
+      "description": "Warehouse Map (L46 · size L) — Shelves from above · how full each bin is · docks",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "industry",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/warehouse-map-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/warehouse-map-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table-card",
       "type": "registry:component",
       "title": "F1 Data Table (DataTableCard)",
@@ -10050,6 +10822,115 @@
           "path": "registry/glaze/cards/shift-roster-card.tsx",
           "type": "registry:component",
           "target": "components/cards/shift-roster-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "departure-board-card",
+      "type": "registry:component",
+      "title": "F23 Departure Board (DepartureBoardCard)",
+      "description": "Departure Board (F23 · size F) — Time and flight · destination · gate · remark",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "travel",
+        "size-f"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/departure-board-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/departure-board-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tournament-bracket-card",
+      "type": "registry:component",
+      "title": "F24 Tournament Bracket (TournamentBracketCard)",
+      "description": "Tournament Bracket (F24 · size F) — Matches and scores by round · lines to the next round · champion",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "health",
+        "size-f"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/tournament-bracket-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/tournament-bracket-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-sequencer-card",
+      "type": "registry:component",
+      "title": "F25 Step Sequencer (StepSequencerCard)",
+      "description": "Step Sequencer (F25 · size F) — Tracks · 16 steps · tempo · playback",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/scrub-slider",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "media",
+        "size-f"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/step-sequencer-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/step-sequencer-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu-board-card",
+      "type": "registry:component",
+      "title": "F26 Menu Board (MenuBoardCard)",
+      "description": "Menu Board (F26 · size F) — Restaurant · dishes by section · prices · spicy and vegetarian marks",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-f"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/menu-board-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/menu-board-card.tsx"
         }
       ]
     },
@@ -12454,6 +13335,629 @@
       ]
     },
     {
+      "name": "site-header-block",
+      "type": "registry:block",
+      "title": "Site Header & Hero (SiteHeaderBlock)",
+      "description": "Navigation with dropdown panels above a large headline.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/drawer",
+        "@glaze/feature-icon",
+        "@glaze/navigation-menu",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/theme-toggle",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "site"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/site-header-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/site-header-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-testimonials-block",
+      "type": "registry:block",
+      "title": "Testimonials (SiteTestimonialsBlock)",
+      "description": "Customer quotes in large type, one at a time.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/carousel",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "site"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/site-testimonials-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/site-testimonials-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-footer-block",
+      "type": "registry:block",
+      "title": "Site Footer (SiteFooterBlock)",
+      "description": "Dark footer with the brand name across the bottom.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/select",
+        "@glaze/social",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "blocks",
+        "site"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/site-footer-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/site-footer-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "media-photo-wall-block",
+      "type": "registry:block",
+      "title": "Photo Wall (MediaPhotoWallBlock)",
+      "description": "Photos of mixed heights that open full size.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/action-bar",
+        "@glaze/aspect-ratio",
+        "@glaze/button",
+        "@glaze/lightbox",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/toast",
+        "@glaze/toggle-group"
+      ],
+      "categories": [
+        "blocks",
+        "media"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/media-photo-wall-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/media-photo-wall-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "media-magazine-block",
+      "type": "registry:block",
+      "title": "Magazine Front Page (MediaMagazineBlock)",
+      "description": "Lead story, ranking, and articles in newspaper columns.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/aspect-ratio",
+        "@glaze/avatar",
+        "@glaze/menu",
+        "@glaze/overflow-list",
+        "@glaze/pagination",
+        "@glaze/preview-card",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "media"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/media-magazine-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/media-magazine-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "media-stream-shelf-block",
+      "type": "registry:block",
+      "title": "Streaming Shelves (MediaStreamShelfBlock)",
+      "description": "A large still above rows of posters that scroll sideways.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/aspect-ratio",
+        "@glaze/button",
+        "@glaze/carousel",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "blocks",
+        "media"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/media-stream-shelf-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/media-stream-shelf-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-survey-block",
+      "type": "registry:block",
+      "title": "Survey (SiteSurveyBlock)",
+      "description": "A satisfaction survey with one question per screen.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/feature-icon",
+        "@glaze/questionnaire",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "site"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/site-survey-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/site-survey-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "life-stay-search-block",
+      "type": "registry:block",
+      "title": "Stay Search (LifeStaySearchBlock)",
+      "description": "Search by place, dates, and guests, with results on a map.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/autocomplete",
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/checkbox-group",
+        "@glaze/date-picker",
+        "@glaze/pagination",
+        "@glaze/scenes",
+        "@glaze/skeleton",
+        "@glaze/slider",
+        "@glaze/style"
+      ],
+      "categories": [
+        "blocks",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/life-stay-search-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/life-stay-search-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "life-clinic-booking-block",
+      "type": "registry:block",
+      "title": "Clinic Booking (LifeClinicBookingBlock)",
+      "description": "Book a doctor by department, day, and time.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/combobox",
+        "@glaze/feature-icon",
+        "@glaze/listbox",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/life-clinic-booking-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/life-clinic-booking-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auth-profile-select-block",
+      "type": "registry:block",
+      "title": "Profile Picker (AuthProfileSelectBlock)",
+      "description": "Choose a profile on a shared device and enter its PIN.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/otp-field",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "auth"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/auth-profile-select-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/auth-profile-select-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workspace-doc-editor-block",
+      "type": "registry:block",
+      "title": "Document Editor (WorkspaceDocEditorBlock)",
+      "description": "A paper-style document editor with a menu bar, formatting toolbar and comments.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/floating-panel",
+        "@glaze/menubar",
+        "@glaze/style",
+        "@glaze/tokens",
+        "@glaze/toolbar",
+        "@glaze/trigger-menu",
+        "@glaze/typeset"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/workspace-doc-editor-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/workspace-doc-editor-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workspace-spreadsheet-block",
+      "type": "registry:block",
+      "title": "Budget Spreadsheet (WorkspaceSpreadsheetBlock)",
+      "description": "A monthly budget sheet with working formulas and weekly spending.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/context-menu",
+        "@glaze/month-picker",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/workspace-spreadsheet-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/workspace-spreadsheet-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workspace-org-chart-block",
+      "type": "registry:block",
+      "title": "Org Chart (WorkspaceOrgChartBlock)",
+      "description": "A company org chart laid out by reporting line.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/input",
+        "@glaze/preview-card",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/workspace-org-chart-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/workspace-org-chart-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-code-review-block",
+      "type": "registry:block",
+      "title": "Code Review (AiCodeReviewBlock)",
+      "description": "Go through AI changes one at a time, then merge.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/ai-diff-review",
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tree-view"
+      ],
+      "categories": [
+        "blocks",
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/ai-code-review-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-code-review-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workspace-locale-preview-block",
+      "type": "registry:block",
+      "title": "Translation Preview (WorkspaceLocalePreviewBlock)",
+      "description": "Source and translation side by side on two phones.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/direction-provider",
+        "@glaze/input",
+        "@glaze/segmented-control",
+        "@glaze/slider",
+        "@glaze/style",
+        "@glaze/switch"
+      ],
+      "categories": [
+        "blocks",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/workspace-locale-preview-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/workspace-locale-preview-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-period-report-block",
+      "type": "registry:block",
+      "title": "Period Report (DashboardPeriodReportBlock)",
+      "description": "A print-style revenue report by week, month, quarter or year.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "date-fns",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/chart",
+        "@glaze/month-picker",
+        "@glaze/quarter-picker",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/week-picker",
+        "@glaze/year-picker"
+      ],
+      "categories": [
+        "blocks",
+        "dashboard"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/dashboard-period-report-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/dashboard-period-report-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "life-intake-form-block",
+      "type": "registry:block",
+      "title": "Patient Intake Form (LifeIntakeFormBlock)",
+      "description": "A three-part check-in form for clinic visits.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/checkbox-group",
+        "@glaze/combobox",
+        "@glaze/date-picker",
+        "@glaze/feature-icon",
+        "@glaze/field",
+        "@glaze/fieldset",
+        "@glaze/input",
+        "@glaze/phone-field",
+        "@glaze/radio",
+        "@glaze/radio-group",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/time-field"
+      ],
+      "categories": [
+        "blocks",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/life-intake-form-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/life-intake-form-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "finance-chart-analysis-block",
+      "type": "registry:block",
+      "title": "Candlestick Analysis (FinanceChartAnalysisBlock)",
+      "description": "A dark candlestick chart with averages, volume and price alerts.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/candlestick-chart",
+        "@glaze/menubar",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tokens",
+        "@glaze/toolbar"
+      ],
+      "categories": [
+        "blocks",
+        "finance"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/finance-chart-analysis-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/finance-chart-analysis-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ops-workflow-builder-block",
+      "type": "registry:block",
+      "title": "Workflow Builder (OpsWorkflowBuilderBlock)",
+      "description": "Build an automated workflow on a canvas and test it.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "@xyflow/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/collapsible",
+        "@glaze/field",
+        "@glaze/input",
+        "@glaze/item-icon",
+        "@glaze/number-field",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/tokens",
+        "@glaze/topology",
+        "@glaze/topology-canvas",
+        "@glaze/topology-edge",
+        "@glaze/topology-group",
+        "@glaze/topology-node"
+      ],
+      "categories": [
+        "blocks",
+        "ops"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/ops-workflow-builder-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ops-workflow-builder-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-live-room-block",
+      "type": "registry:block",
+      "title": "Live Room (SocialLiveRoomBlock)",
+      "description": "A live stream with chat, gifts and a featured product.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/emoji-picker",
+        "@glaze/popover",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "blocks",
+        "social"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/blocks/social-live-room-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/social-live-room-block.tsx"
+        }
+      ]
+    },
+    {
       "name": "page-mail-desk",
       "type": "registry:block",
       "title": "Page 01 · Mail & Support Desk",
@@ -13763,6 +15267,342 @@
           "path": "registry/glaze/pages/sql-console-page.tsx",
           "type": "registry:page",
           "target": "components/pages/sql-console-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-music-player",
+      "type": "registry:block",
+      "title": "Page 32 · Music Player",
+      "description": "A spinning record, synced lyrics, and an album shelf.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/carousel",
+        "@glaze/scenes",
+        "@glaze/segmented-control",
+        "@glaze/slider",
+        "@glaze/style",
+        "@glaze/toast",
+        "@glaze/toggle"
+      ],
+      "categories": [
+        "pages",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/music-player-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/music-player-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-magazine",
+      "type": "registry:block",
+      "title": "Page 33 · Magazine",
+      "description": "Masthead, lead story, feature band, and an article index.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/copy-button",
+        "@glaze/drawer",
+        "@glaze/input",
+        "@glaze/navigation-menu",
+        "@glaze/overflow-list",
+        "@glaze/pagination",
+        "@glaze/preview-card",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "site"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/magazine-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/magazine-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-stay-booking",
+      "type": "registry:block",
+      "title": "Page 34 · Stay Booking",
+      "description": "Photo mosaic, rooms, a map of the area, and booking.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "date-fns",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/carousel",
+        "@glaze/date-picker",
+        "@glaze/feature-icon",
+        "@glaze/lightbox",
+        "@glaze/radio",
+        "@glaze/radio-group",
+        "@glaze/rating",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/stay-booking-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/stay-booking-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-portfolio",
+      "type": "registry:block",
+      "title": "Page 35 · Portfolio",
+      "description": "Poster-size opener, stacked full-screen projects, and a contact form.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/copy-button",
+        "@glaze/dialog",
+        "@glaze/feature-icon",
+        "@glaze/field",
+        "@glaze/input",
+        "@glaze/scenes",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/theme-toggle"
+      ],
+      "categories": [
+        "pages",
+        "site"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/portfolio-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/portfolio-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-event-invite",
+      "type": "registry:block",
+      "title": "Page 36 · Event Invitation",
+      "description": "Cover, countdown, schedule, dress colors, and RSVP.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/carousel",
+        "@glaze/color-swatch",
+        "@glaze/confetti",
+        "@glaze/copy-button",
+        "@glaze/feature-icon",
+        "@glaze/input",
+        "@glaze/scenes",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/event-invite-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/event-invite-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-kiosk-order",
+      "type": "registry:block",
+      "title": "Page 37 · Self-Order Kiosk",
+      "description": "Touchscreen ordering in a restaurant, from menu to pickup number.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/dialog",
+        "@glaze/drawer",
+        "@glaze/feature-icon",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/kiosk-order-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/kiosk-order-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-design-editor",
+      "type": "registry:block",
+      "title": "Page 38 · Design Editor",
+      "description": "A poster artboard with floating layer and property panels.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/color-picker",
+        "@glaze/context-menu",
+        "@glaze/floating-panel",
+        "@glaze/menubar",
+        "@glaze/number-field",
+        "@glaze/scenes",
+        "@glaze/scrub-slider",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tokens",
+        "@glaze/toolbar",
+        "@glaze/tree-view"
+      ],
+      "categories": [
+        "pages",
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/design-editor-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/design-editor-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-factory-board",
+      "type": "registry:block",
+      "title": "Page 39 · Factory Wall Board",
+      "description": "A wall display beside the line: output, stations, and help calls.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/feature-icon",
+        "@glaze/rolling-number",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "ops"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/factory-board-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/factory-board-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-learning-path",
+      "type": "registry:block",
+      "title": "Page 40 · Learning Path",
+      "description": "A language course you follow lesson by lesson along a trail.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/confetti",
+        "@glaze/dialog",
+        "@glaze/feature-icon",
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/learning-path-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/learning-path-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-dispatch-map",
+      "type": "registry:block",
+      "title": "Page 41 · Delivery Dispatch",
+      "description": "A full-screen map for tracking couriers and assigning orders.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/floating-panel",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "ops"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/dispatch-map-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/dispatch-map-page.tsx"
         }
       ]
     }

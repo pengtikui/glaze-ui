@@ -53,15 +53,18 @@ import {
   ApprovalRequestCard,
   AreaTrendCard,
   AssetAllocationCard,
+  AssetLabelCard,
   BankCardCard,
   BarListCard,
   BarTrendCard,
   BatteryCard,
   BloodPressureCard,
+  BookQuoteCard,
   BrandColorCard,
   BudgetMeterCard,
   BulletTargetCard,
   CalendarCard,
+  CameraFeedCard,
   CandidateCard,
   CandlestickChartCard,
   CartSummaryCard,
@@ -82,6 +85,8 @@ import {
   DataTableCard,
   type DataTableRow,
   DateRangeCard,
+  DepartureBoardCard,
+  DestinationCard,
   DeviceControlStripCard,
   DiskPartitionsCard,
   DiskTempCard,
@@ -98,6 +103,7 @@ import {
   FileListCard,
   FlashcardCard,
   FlightRouteCard,
+  FloorDirectoryCard,
   FloorPlanSensorCard,
   ForecastAlertCard,
   FunnelCard,
@@ -122,6 +128,7 @@ import {
   ItemListCard,
   JsonInspectorCard,
   KanbanMiniCard,
+  KeypadCard,
   KpiStripCard,
   LeaderboardCard,
   LeaveBalanceCard,
@@ -129,6 +136,7 @@ import {
   LiveLogCard,
   LiveStreamCard,
   LoanRepaymentCard,
+  LyricsCard,
   MarketMoversCard,
   MarketSentimentCard,
   MediaPlayerCard,
@@ -136,10 +144,13 @@ import {
   MeetingRoomCard,
   MemberCodeCard,
   MembersCard,
+  MenuBoardCard,
   MetricCard,
   MetricComparisonTableCard,
   MilestoneBannerCard,
   MiniCalendarDayCard,
+  MoodCard,
+  MoonPhaseCard,
   MultiMetricCard,
   MultiRadarCompareCard,
   NodeHealthChainCard,
@@ -152,16 +163,20 @@ import {
   OrderBookCard,
   OrderTrackingCard,
   OtpVerifyCard,
+  PaletteStripCard,
   ParkingCard,
   PhaseTimelineCard,
   PhotoAdjustCard,
+  PhotoCarouselCard,
   PipelineRunCard,
   PnlCalendarCard,
   PollCard,
   PomodoroCard,
   PortfolioSummaryCard,
+  PostcardCard,
   PowerFlowCard,
   PricingPlansCard,
+  PrizeWheelCard,
   ProductCard,
   ProfileCard,
   ProgressCard,
@@ -175,6 +190,9 @@ import {
   RadialGoalsCard,
   RatingCard,
   ReadingProgressCard,
+  ReadingStackCard,
+  ReceiptCard,
+  RecipeCard,
   ReleaseChangelogCard,
   ResourceAllocationCard,
   ReviewSummaryCard,
@@ -185,6 +203,7 @@ import {
   SavingsGoalCard,
   ScatterBubbleCard,
   ScheduleAgendaCard,
+  ScoreboardCard,
   SeatMapCard,
   SectorHeatmapCard,
   ServerRackCard,
@@ -216,12 +235,17 @@ import {
   SplitBillCard,
   SplitCompareCard,
   SslCertExpiryCard,
+  StampRewardCard,
   StatusCard,
   StepsCard,
+  StepSequencerCard,
   StockLevelCard,
   StockScreenerCard,
+  StoryCard,
   StreakCard,
   SubscriptionPlanCard,
+  SunburstCard,
+  SunPathCard,
   SupportTicketCard,
   SwipeTransferCard,
   SwitchCard,
@@ -229,19 +253,28 @@ import {
   TemperatureCard,
   TickerTapeCard,
   TopologyMapCard,
+  TournamentBracketCard,
   TradeTicketCard,
   TransactionListCard,
   TransitBoardCard,
   TreemapCard,
   TripItineraryCard,
+  TruckLoadCard,
+  TypeSpecimenCard,
   UptimeStripCard,
+  VinylCard,
+  VoiceMemoCard,
+  WarehouseMapCard,
   WatchlistCard,
   WaterfallChartCard,
   WaterIntakeCard,
   WeatherCard,
   WeatherForecastCard,
   WebhookRetryCard,
+  WindCompassCard,
+  YearPixelsCard,
 } from '@/components/cards'
+import { SCENES } from '@/lib/scenes'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { useToast } from '@/components/ui/toast'
@@ -360,6 +393,15 @@ export interface BlockPreviewContext {
 }
 
 export type CardPreviewRenderers = Record<string, (ctx: BlockPreviewContext) => React.ReactNode>
+
+/** A made-up year of sleep: mostly fine, with rough patches, and nothing after December 24, 2026 */
+function getSleepYear(year: number) {
+  return Array.from({ length: 365 }, (_, day) => {
+    if (year === 2026 && day > 357) return null
+    const wave = Math.sin(day / 26 + year) + Math.sin(day * 1.7 + year) * 0.9
+    return wave > 0.7 ? 0 : wave > -0.4 ? 1 : wave > -1.2 ? 2 : 3
+  })
+}
 
 export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   'spark-metric-card': () => (
@@ -3316,6 +3358,321 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
         { name: '贺之舟', initials: '贺', hue: 'sky', shifts: ['pm', 'pm', 'pm', null, null, 'am', 'am'] },
         { name: '宋以宁', initials: '宋', hue: 'mint', shifts: ['night', null, 'night', 'night', 'night', null, 'pm'] },
         { name: '罗一鸣', initials: '罗', hue: 'lilac', shifts: [null, 'night', 'am', 'pm', 'pm', 'night', 'night'] },
+      ]}
+    />
+  ),
+  'vinyl-card': () => <VinylCard title="慢车去海边" artist="南风乐队" cover={SCENES.rings} defaultPlaying />,
+  'moon-phase-card': () => <MoonPhaseCard phase={0.17} rise="09:42" set="20:15" />,
+  'wind-compass-card': () => <WindCompassCard degrees={52} speed={18} gust={31} />,
+  'mood-card': () => <MoodCard />,
+  'type-specimen-card': () => (
+    <TypeSpecimenCard
+      name="IBM Plex Sans"
+      defaultWeight={600}
+      weights={[
+        { value: 400, label: '常规' },
+        { value: 500, label: '中等' },
+        { value: 600, label: '半粗' },
+        { value: 700, label: '粗体' },
+      ]}
+    />
+  ),
+  'book-quote-card': () => (
+    <BookQuoteCard
+      quote="她把地图折好放回抽屉，心想，迷路也是一种认识城市的办法。"
+      highlight="迷路也是一种认识城市的办法"
+      book="河岸散步"
+      author="温以宁"
+      page={86}
+      defaultLiked
+    />
+  ),
+  'voice-memo-card': () => (
+    <VoiceMemoCard
+      title="和装修队的电话"
+      recordedAt="今天 10:24"
+      duration={148}
+      defaultPosition={56}
+      levels={Array.from({ length: 72 }, (_, i) =>
+        Math.min(1, 0.16 + Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.23)) * 0.8 + (i % 7 === 0 ? 0.12 : 0)),
+      )}
+    />
+  ),
+  'stamp-reward-card': () => <StampRewardCard shop="半山咖啡" reward="拿铁" defaultStamps={7} />,
+  'scoreboard-card': () => (
+    <ScoreboardCard
+      home={{ name: '江湾联队', score: 2, hue: 'coral' }}
+      away={{ name: '北岸青年', score: 1, hue: 'sky' }}
+      clock="67:20"
+      competition="业余联赛 第 9 轮"
+      events={[
+        { side: 'home', time: "12'", player: '许然' },
+        { side: 'away', time: "38'", player: '贺之舟' },
+        { side: 'home', time: "61'", player: '陈舟' },
+      ]}
+    />
+  ),
+  'postcard-card': () => (
+    <PostcardCard
+      picture={SCENES.lake}
+      stamp={SCENES.flowers}
+      alt="湖上的帆船"
+      message="风很大，帽子差点飞进湖里。下次带你来。"
+      from="小满"
+      to={['林悦 收', '上海市徐汇区', '天平路 88 号']}
+      place="大理"
+      date="12.18"
+    />
+  ),
+  'sun-path-card': () => <SunPathCard sunrise="06:52" sunset="16:56" now="14:30" change="+1 分钟" />,
+  'truck-load-card': () => (
+    <TruckLoadCard
+      plate="沪A·D8820"
+      dock="3 号月台"
+      departAt="18:30"
+      capacity={24}
+      stops={[
+        { name: '杭州', pallets: 8, hue: 'periwinkle' },
+        { name: '绍兴', pallets: 5, hue: 'peach' },
+        { name: '宁波', pallets: 6, hue: 'mint' },
+      ]}
+    />
+  ),
+  'asset-label-card': () => (
+    <AssetLabelCard
+      code="PMP-0427-A"
+      name="离心泵 · 2 号冷却回路"
+      notice="断电后检修"
+      fields={[
+        { label: '功率', value: '7.5 kW' },
+        { label: '投用', value: '2025-03' },
+        { label: '下次保养', value: '2027-01' },
+      ]}
+    />
+  ),
+  'palette-strip-card': () => <PaletteStripCard defaultColors={['#FCE8C8', '#F2C14E', '#E86A58', '#8557A8', '#173B45']} />,
+  'destination-card': () => <DestinationCard picture={SCENES.dawn} region="浙江" name="莫干山" price="¥1,280" />,
+  'story-card': () => (
+    <StoryCard
+      author="江听雨"
+      authorHue="peach"
+      frames={[
+        { picture: SCENES.night, caption: '第一晚的营地，风停了以后能听见溪水', time: '2 小时前' },
+        { picture: SCENES.forest, caption: '下山的路全是松针', time: '1 小时前' },
+        { picture: SCENES.noodles, caption: '山脚下这碗面，走了十公里来吃', time: '20 分钟前' },
+      ]}
+    />
+  ),
+  'lyrics-card': () => (
+    <LyricsCard
+      title="慢车去海边"
+      artist="南风乐队"
+      defaultLine={2}
+      lines={['把闹钟留在抽屉里', '车窗外的田一格一格', '我们坐最慢的那班车', '去看没有名字的海', '你说浪像在翻书', '一页也不肯折角', '那就再坐一站吧']}
+    />
+  ),
+  'receipt-card': () => (
+    <ReceiptCard
+      store="禾木烘焙"
+      time="2026-12-24 08:12"
+      number="A0318-2247"
+      items={[
+        { name: '海盐可颂', quantity: 2, price: 16 },
+        { name: '全麦吐司', quantity: 1, price: 28 },
+        { name: '热美式', quantity: 1, price: 18 },
+      ]}
+      adjustments={[{ label: '会员优惠', amount: -7.8 }]}
+      payment="微信支付"
+    />
+  ),
+  'recipe-card': () => (
+    <RecipeCard
+      picture={SCENES.dish}
+      name="溏心蛋沙拉"
+      minutes={15}
+      servings={2}
+      ingredients={[
+        { name: '鸡蛋', amount: 2, unit: '个' },
+        { name: '生菜', amount: 150, unit: '克' },
+        { name: '小番茄', amount: 8, unit: '颗' },
+        { name: '海盐' },
+      ]}
+    />
+  ),
+  'keypad-card': () => <KeypadCard name="输入 1234" onSubmit={(code) => code === '1234'} />,
+  'reading-stack-card': () => (
+    <ReadingStackCard
+      articles={[
+        { title: '为什么老城区的树更高', source: '街道笔记', minutes: 8, hue: 'peach' },
+        { title: '一家书店的三次搬家', source: '城市周刊', minutes: 12, hue: 'mint' },
+        { title: '夜班公交上的人', source: '南风窗口', minutes: 6, hue: 'periwinkle' },
+        { title: '给阳台番茄的一封信', source: '小园记', minutes: 4, hue: 'lemon' },
+      ]}
+    />
+  ),
+  'floor-directory-card': () => (
+    <FloorDirectoryCard
+      building="青柚百货"
+      defaultFloor="3F"
+      floors={[
+        { label: '5F', name: '影院与餐厅', shops: ['光点影院', '小满火锅'], hue: 'lilac' },
+        { label: '4F', name: '童装与玩具', shops: ['木马乐园', '积木工坊'], hue: 'rose' },
+        { label: '3F', name: '家居', shops: ['一间家具', '北岸灯具', '纸杯咖啡'], hue: 'peach' },
+        { label: '2F', name: '服装', shops: ['慢线', '禾木'], hue: 'lemon' },
+        { label: '1F', name: '美妆与珠宝', shops: ['白鹭', '郁青'], hue: 'mint' },
+        { label: 'B1', name: '超市与停车', shops: ['青柚生鲜', '停车场'], hue: 'aqua' },
+      ]}
+    />
+  ),
+  'photo-carousel-card': () => (
+    <PhotoCarouselCard
+      title="冬天的北线"
+      meta="12 月 · 5 张"
+      photos={[
+        { src: SCENES.snow, alt: '雪山缆车' },
+        { src: SCENES.cabin, alt: '林间木屋' },
+        { src: SCENES.night, alt: '星空下的帐篷' },
+        { src: SCENES.forest, alt: '松林' },
+        { src: SCENES.city, alt: '傍晚的城市' },
+      ]}
+    />
+  ),
+  'camera-feed-card': () => <CameraFeedCard name="院子" picture={SCENES.cabin} timestamp="2026-12-24 17:42:08" />,
+  'prize-wheel-card': () => (
+    <PrizeWheelCard
+      title="满 88 元，转一次"
+      prizes={[
+        { name: '8 折券', hue: 'lemon' },
+        { name: '帆布袋', hue: 'mint' },
+        { name: '再接再厉', hue: 'sky', blank: true },
+        { name: '免单', hue: 'coral' },
+        { name: '10 元券', hue: 'peach' },
+        { name: '贴纸', hue: 'lilac' },
+        { name: '下次再来', hue: 'aqua', blank: true },
+        { name: '热可可', hue: 'rose' },
+      ]}
+    />
+  ),
+  'sunburst-card': () => (
+    <SunburstCard
+      title="家庭支出"
+      totalLabel="12 月"
+      valueFormatter={(value) => `¥${value.toLocaleString()}`}
+      data={[
+        { name: '住房', hue: 'periwinkle', children: [{ name: '房贷', value: 6200 }, { name: '物业水电', value: 1180 }] },
+        { name: '吃饭', hue: 'peach', children: [{ name: '买菜', value: 1860 }, { name: '外出就餐', value: 1420 }, { name: '咖啡', value: 360 }] },
+        { name: '出行', hue: 'aqua', children: [{ name: '地铁', value: 420 }, { name: '加油', value: 780 }] },
+        { name: '孩子', hue: 'rose', children: [{ name: '课程', value: 2400 }, { name: '玩具', value: 350 }] },
+      ]}
+    />
+  ),
+  'year-pixels-card': () => (
+    <YearPixelsCard
+      title="每天睡得怎么样"
+      defaultYear={2026}
+      levels={[
+        { label: '很好', hue: 'mint' },
+        { label: '还行', hue: 'lemon' },
+        { label: '一般', hue: 'peach' },
+        { label: '没睡好', hue: 'coral' },
+      ]}
+      getDays={getSleepYear}
+    />
+  ),
+  'warehouse-map-card': () => (
+    <WarehouseMapCard
+      name="嘉定仓 · 1 层"
+      defaultBin="C-05"
+      aisles={['A', 'B', 'C', 'D', 'E', 'F'].map((label, aisle) => ({
+        label,
+        bins: Array.from({ length: 16 }, (_, i) => {
+          const fill = (aisle * 37 + i * 29 + ((i * aisle) % 5) * 11) % 118
+          return fill > 100 ? 100 : fill < 12 ? 0 : fill
+        }),
+      }))}
+    />
+  ),
+  'departure-board-card': () => (
+    <DepartureBoardCard
+      title="出发"
+      time="14:26"
+      destinationLength={8}
+      departures={[
+        { time: '14:40', flight: 'MU5137', destination: '北京首都', gate: 'B12', remark: '正在登机', state: 'boarding' },
+        { time: '14:55', flight: 'CZ3524', destination: '广州白云', gate: 'B07', remark: '15:05 登机' },
+        { time: '15:10', flight: 'CA1858', destination: '成都天府', gate: 'C21', remark: '晚点 40 分钟', state: 'delayed' },
+        { time: '15:25', flight: 'HO1252', destination: '昆明长水', gate: 'A03', remark: '准点' },
+        { time: '15:50', flight: 'MU5722', destination: '大理凤仪', gate: 'B04', remark: '准点' },
+      ]}
+    />
+  ),
+  'tournament-bracket-card': () => (
+    <TournamentBracketCard
+      title="公司乒乓球赛"
+      rounds={[
+        {
+          name: '四分之一决赛',
+          matches: [
+            { home: { name: '林悦', hue: 'peach', score: 3 }, away: { name: '许然', hue: 'sky', score: 1 } },
+            { home: { name: '陈舟', hue: 'mint', score: 2 }, away: { name: '周宁', hue: 'lilac', score: 3 } },
+            { home: { name: '方晓晴', hue: 'rose', score: 3 }, away: { name: '罗一鸣', hue: 'aqua', score: 0 } },
+            { home: { name: '宋以宁', hue: 'coral', score: 1 }, away: { name: '贺之舟', hue: 'lemon', score: 3 } },
+          ],
+        },
+        {
+          name: '半决赛',
+          matches: [
+            { home: { name: '林悦', hue: 'peach', score: 3 }, away: { name: '周宁', hue: 'lilac', score: 2 } },
+            { home: { name: '方晓晴', hue: 'rose' }, away: { name: '贺之舟', hue: 'lemon' }, time: '今天 18:00' },
+          ],
+        },
+        { name: '决赛', matches: [{ home: { name: '林悦', hue: 'peach' }, time: '周五 18:30' }] },
+      ]}
+    />
+  ),
+  'step-sequencer-card': () => (
+    <StepSequencerCard
+      title="地下室节拍"
+      tracks={[
+        { name: '踩镲', hue: 'lemon', sound: 'hat', steps: [0, 2, 4, 6, 8, 10, 12, 14, 15] },
+        { name: '军鼓', hue: 'rose', sound: 'snare', steps: [4, 12] },
+        { name: '底鼓', hue: 'periwinkle', sound: 'kick', steps: [0, 3, 8, 10] },
+        { name: '贝斯', hue: 'aqua', sound: 'bass', steps: [0, 6, 8, 14] },
+      ]}
+    />
+  ),
+  'menu-board-card': () => (
+    <MenuBoardCard
+      title="巷口小馆"
+      meta="11:00–21:30"
+      picture={SCENES.noodles}
+      sections={[
+        {
+          name: '面',
+          items: [
+            { name: '红烧牛肉面', price: 32 },
+            { name: '藤椒鸡丝面', price: 26, spicy: true },
+            { name: '菌菇清汤面', price: 24, vegetarian: true },
+            { name: '葱油拌面', price: 18, vegetarian: true },
+          ],
+        },
+        {
+          name: '小菜',
+          items: [
+            { name: '拍黄瓜', price: 12, vegetarian: true },
+            { name: '口水鸡', price: 28, spicy: true },
+            { name: '桂花糖藕', price: 16, soldOut: true },
+            { name: '溏心蛋', price: 6 },
+          ],
+        },
+        {
+          name: '喝的',
+          items: [
+            { name: '冰豆浆', price: 8 },
+            { name: '酸梅汤', price: 10 },
+            { name: '热黄酒', price: 22 },
+          ],
+        },
       ]}
     />
   ),
