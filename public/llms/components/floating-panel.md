@@ -944,17 +944,17 @@ export function FloatingPanelMaximize({
   )
 }
 
-export function FloatingPanelClose({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseDialog.Close>) {
+/** The X in the header. An element passed to `render`, such as a Button in the body or footer, keeps its own look and name. */
+export function FloatingPanelClose(props: React.ComponentProps<typeof BaseDialog.Close>) {
+  if (props.render) return <BaseDialog.Close data-slot="floating-panel-close" {...props} />
+
+  const { className, children, ...rest } = props
   return (
     <BaseDialog.Close
       data-slot="floating-panel-close"
       aria-label="关闭"
       className={cn(HEADER_BUTTON, className)}
-      {...props}
+      {...rest}
     >
       {children ?? <X size={14} weight="bold" />}
     </BaseDialog.Close>

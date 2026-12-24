@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { LockSimple, PhoneSlash, Power } from '@phosphor-icons/react'
+import { LockSimple, PhoneDisconnect, Power } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Confetti, ConfettiButton, useConfetti, type ConfettiActions } from '@/components/ui/confetti'
@@ -237,7 +237,7 @@ function FloatingPanelWindowDemo() {
           <span className="text-base font-semibold text-glaze-n900">周雨</span>
           <span className="text-sm text-glaze-n600 tabular-nums">02:14</span>
           <FloatingPanelClose render={<Button variant="danger" />}>
-            <PhoneSlash size={16} weight="fill" />
+            <PhoneDisconnect size={16} weight="fill" />
             挂断
           </FloatingPanelClose>
         </FloatingPanelBody>
@@ -581,7 +581,7 @@ export function Example() {
         description: '不传 container 时可以拖到窗口任意位置，手机上改为贴在底部。',
         minHeight: 160,
         render: () => <FloatingPanelWindowDemo />,
-        code: `import { PhoneSlash } from '@phosphor-icons/react'
+        code: `import { PhoneDisconnect } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -617,7 +617,7 @@ export function Example() {
           <span className="text-base font-semibold text-glaze-n900">周雨</span>
           <span className="text-sm text-glaze-n600 tabular-nums">02:14</span>
           <FloatingPanelClose render={<Button variant="danger" />}>
-            <PhoneSlash size={16} weight="fill" />
+            <PhoneDisconnect size={16} weight="fill" />
             挂断
           </FloatingPanelClose>
         </FloatingPanelBody>
