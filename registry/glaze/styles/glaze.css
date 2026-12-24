@@ -1377,6 +1377,10 @@ body > .lightbox3-overlay {
   --xy-attribution-background-color: transparent;
 }
 
+.glaze-topology[data-surface='transparent'] {
+  --xy-background-color: transparent;
+}
+
 .glaze-topology .react-flow__node {
   border: none !important;
   box-shadow: none !important;
