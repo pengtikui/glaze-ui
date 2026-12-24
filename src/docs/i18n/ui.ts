@@ -60,7 +60,9 @@ export interface DocsUiMessages {
   common: {
     copy: string
     copied: string
+    copyFailed: string
     copyCommandAria: string
+    packageManagerAria: string
     copiedCommandToast: string
     copiedCodeToast: string
     loadingSource: string
@@ -70,6 +72,8 @@ export interface DocsUiMessages {
     code: string
     source: string
     reset: string
+    resetFilters: string
+    filterAriaLabel: string
     openInNewTab: string
     install: string
     dependencies: (count: number) => string
@@ -91,6 +95,7 @@ export interface DocsUiMessages {
     tocDataAttrs: string
     tocCssVars: string
     tocDeps: string
+    breadcrumbAria: string
     breadcrumbComponents: string
     installHeading: string
     guidanceHeading: string
@@ -110,6 +115,7 @@ export interface DocsUiMessages {
   componentsIndex: {
     title: string
     searchPlaceholder: string
+    empty: string
   }
   selectionGuide: {
     title: string
@@ -118,7 +124,6 @@ export interface DocsUiMessages {
     filterAriaLabel: string
     emptyTitle: string
     emptyDescription: string
-    resetFilters: string
     colComponent: string
     colBestFor: string
     colAvoidWhen: string
@@ -127,12 +132,17 @@ export interface DocsUiMessages {
   cardsIndex: {
     title: string
     searchPlaceholder: string
+    empty: string
     allSizes: string
+    sizeAriaLabel: string
     sourceTitle: string
+    sourceAria: (title: string) => string
+    openAria: (title: string) => string
   }
   blocksIndex: {
     title: string
     searchPlaceholder: string
+    empty: string
     viewportDesktop: string
     viewportTablet: string
     viewportMobile: string
@@ -223,7 +233,9 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
     common: {
       copy: '复制',
       copied: '已复制',
+      copyFailed: '复制失败',
       copyCommandAria: '复制命令',
+      packageManagerAria: '包管理器',
       copiedCommandToast: '已复制安装命令',
       copiedCodeToast: '已复制代码',
       loadingSource: '正在加载源码…',
@@ -233,6 +245,8 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       code: '代码',
       source: '源码',
       reset: '重置',
+      resetFilters: '重置筛选',
+      filterAriaLabel: '按分类筛选',
       openInNewTab: '新窗口打开',
       install: '安装',
       dependencies: (count) => `依赖 (${count})`,
@@ -254,6 +268,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       tocDataAttrs: 'Data Attributes',
       tocCssVars: 'CSS Variables',
       tocDeps: '依赖',
+      breadcrumbAria: '当前位置',
       breadcrumbComponents: '组件',
       installHeading: '安装',
       guidanceHeading: '选型与交互',
@@ -273,6 +288,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
     componentsIndex: {
       title: '组件',
       searchPlaceholder: '搜索组件',
+      empty: '没有找到组件',
     },
     selectionGuide: {
       title: '选型对照',
@@ -281,7 +297,6 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       filterAriaLabel: '按分组筛选',
       emptyTitle: '没有匹配的选型条目',
       emptyDescription: '换个关键词或重置分组筛选。',
-      resetFilters: '重置筛选',
       colComponent: '组件',
       colBestFor: '何时选用',
       colAvoidWhen: '换别的组件',
@@ -290,12 +305,17 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
     cardsIndex: {
       title: '卡片',
       searchPlaceholder: '搜索卡片',
+      empty: '没有找到卡片',
       allSizes: '全部',
+      sizeAriaLabel: '按尺寸筛选',
       sourceTitle: '源码',
+      sourceAria: (title) => `查看${title}的源码`,
+      openAria: (title) => `在新标签页打开${title}`,
     },
     blocksIndex: {
       title: '区块',
       searchPlaceholder: '搜索区块',
+      empty: '没有找到区块',
       viewportDesktop: '桌面',
       viewportTablet: '平板',
       viewportMobile: '手机',
@@ -387,7 +407,9 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
     common: {
       copy: 'Copy',
       copied: 'Copied',
+      copyFailed: 'Copy failed',
       copyCommandAria: 'Copy command',
+      packageManagerAria: 'Package manager',
       copiedCommandToast: 'Install command copied',
       copiedCodeToast: 'Code copied',
       loadingSource: 'Loading source…',
@@ -397,6 +419,8 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       code: 'Code',
       source: 'Source',
       reset: 'Reset',
+      resetFilters: 'Reset filters',
+      filterAriaLabel: 'Filter by category',
       openInNewTab: 'Open in new tab',
       install: 'Installation',
       dependencies: (count) => `Dependencies (${count})`,
@@ -418,6 +442,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       tocDataAttrs: 'Data Attributes',
       tocCssVars: 'CSS Variables',
       tocDeps: 'Dependencies',
+      breadcrumbAria: 'Breadcrumb',
       breadcrumbComponents: 'Components',
       installHeading: 'Installation',
       guidanceHeading: 'Selection & Interaction',
@@ -437,6 +462,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
     componentsIndex: {
       title: 'Components',
       searchPlaceholder: 'Search components',
+      empty: 'No components found',
     },
     selectionGuide: {
       title: 'Selection Guide',
@@ -445,7 +471,6 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       filterAriaLabel: 'Filter by group',
       emptyTitle: 'No matching entries',
       emptyDescription: 'Try another keyword or reset the group filter.',
-      resetFilters: 'Reset filters',
       colComponent: 'Component',
       colBestFor: 'Best for',
       colAvoidWhen: 'Use instead',
@@ -454,12 +479,17 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
     cardsIndex: {
       title: 'Cards',
       searchPlaceholder: 'Search cards',
+      empty: 'No cards found',
       allSizes: 'All',
+      sizeAriaLabel: 'Filter by size',
       sourceTitle: 'Source',
+      sourceAria: (title) => `${title} source`,
+      openAria: (title) => `Open ${title} in a new tab`,
     },
     blocksIndex: {
       title: 'Blocks',
       searchPlaceholder: 'Search blocks',
+      empty: 'No blocks found',
       viewportDesktop: 'Desktop',
       viewportTablet: 'Tablet',
       viewportMobile: 'Mobile',

@@ -494,21 +494,23 @@ function CalendarThemesDemo() {
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-overlay bg-glaze-n0 px-4 py-3">
-        <SegmentedControl
-          size="sm"
-          value={accent}
-          onValueChange={(v) => setAccent(v as CalendarAccent)}
-          options={[
-            { value: 'ink', label: '黑色' },
-            { value: 'accent', label: '强调色' },
-            { value: 'periwinkle', label: '长春花' },
-            { value: 'sky', label: '天蓝' },
-            { value: 'mint', label: '薄荷' },
-            { value: 'aqua', label: '湖水' },
-            { value: 'coral', label: '珊瑚' },
-          ]}
-        />
+      <div className="flex max-w-full flex-wrap items-center justify-center gap-2.5 rounded-overlay bg-glaze-n0 px-4 py-3">
+        <div className="max-w-full overflow-x-auto">
+          <SegmentedControl
+            size="sm"
+            value={accent}
+            onValueChange={(v) => setAccent(v as CalendarAccent)}
+            options={[
+              { value: 'ink', label: '黑色' },
+              { value: 'accent', label: '强调色' },
+              { value: 'periwinkle', label: '长春花' },
+              { value: 'sky', label: '天蓝' },
+              { value: 'mint', label: '薄荷' },
+              { value: 'aqua', label: '湖水' },
+              { value: 'coral', label: '珊瑚' },
+            ]}
+          />
+        </div>
         <SegmentedControl
           size="sm"
           value={size}

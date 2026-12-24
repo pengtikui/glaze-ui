@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { ArrowsClockwise, Code, Eye } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { Button } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import type { PreviewSurface } from '@/docs/examples/types'
 import { getUi } from '@/docs/i18n/ui'
@@ -47,15 +48,15 @@ export function ComponentPreview({
         />
 
         {tab === 'preview' && (
-          <button
-            type="button"
+          <Button
+            variant="secondary"
+            size="sm"
             onClick={() => setMountKey((k) => k + 1)}
-            title={ui.common.reset}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1.5 text-xs font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900"
+            className="gap-1 bg-glaze-n0 text-glaze-n700 hover:text-glaze-n900"
           >
             <ArrowsClockwise size={13} />
-            <span>{ui.common.reset}</span>
-          </button>
+            {ui.common.reset}
+          </Button>
         )}
       </div>
 
@@ -69,7 +70,7 @@ export function ComponentPreview({
           surface === 'canvas' && 'bg-glaze-n100 text-glaze-n900',
           surface === 'dark' && 'glaze-on-dark bg-glaze-ink text-glaze-n0',
           align === 'center'
-            ? 'items-center justify-center'
+            ? 'items-center justify-center *:max-w-full'
             : 'flex-col items-stretch justify-start',
         )}
         style={{ minHeight }}

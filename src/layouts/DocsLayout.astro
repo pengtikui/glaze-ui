@@ -93,8 +93,9 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
                   href={item.to}
                   data-sidebar-link
                   data-href={item.to}
+                  aria-current={active ? 'page' : undefined}
                   class:list={[
-                    'rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
+                    'glaze-focus rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
                     active
                       ? 'bg-glaze-n0 text-glaze-n900'
                       : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
@@ -118,8 +119,9 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
                     href={item.to}
                     data-sidebar-link
                     data-href={item.to}
+                    aria-current={active ? 'page' : undefined}
                     class:list={[
-                      'rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
+                      'glaze-focus rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
                       active
                         ? 'bg-glaze-n0 text-glaze-n900'
                         : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
@@ -147,8 +149,9 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
                       href={to}
                       data-sidebar-link
                       data-href={to}
+                      aria-current={active ? 'page' : undefined}
                       class:list={[
-                        'flex items-center justify-between gap-2 rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
+                        'glaze-focus flex items-center justify-between gap-2 rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
                         active
                           ? 'bg-glaze-n0 text-glaze-n900'
                           : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
@@ -181,7 +184,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
             <span class="text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
               {ui.nav.tocHeading}
             </span>
-            <nav id="docs-toc-nav" class="flex flex-col border-l border-glaze-n100">
+            <nav id="docs-toc-nav" aria-label={ui.nav.tocHeading} class="flex flex-col border-l border-glaze-n100">
               {toc.map((item, idx) => (
                 <a
                   href={`#${item.id}`}
@@ -277,6 +280,8 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
           const href = normalizePath(a.getAttribute('data-href') || a.getAttribute('href'))
           const active = href === current
 
+          if (active) a.setAttribute('aria-current', 'page')
+          else a.removeAttribute('aria-current')
           a.classList.toggle('bg-glaze-n0', active)
           a.classList.toggle('text-glaze-n900', active)
           a.classList.toggle('text-glaze-n700', !active)
@@ -285,21 +290,24 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
         })
       }
 
-      function initTocObserver() {
-        if (window.__glazeTocObserver) {
-          window.__glazeTocObserver.disconnect()
-          window.__glazeTocObserver = null
+      // Highlights the section being read: the last one whose top has passed under the header.
+      function initToc() {
+        if (window.__glazeTocSync) {
+          removeEventListener('scroll', window.__glazeTocSync)
+          removeEventListener('resize', window.__glazeTocSync)
+          removeEventListener('hashchange', window.__glazeTocSync)
+          removeEventListener('popstate', window.__glazeTocSync)
+          window.__glazeTocSync = null
         }
 
         const links = Array.from(document.querySelectorAll('.docs-toc-link'))
         if (!links.length) return
         const ids = links.map((a) => a.getAttribute('data-toc-id')).filter(Boolean)
-        const targets = ids.map((id) => document.getElementById(id)).filter(Boolean)
-        if (!targets.length) return
-
         const setActive = (id) => {
           links.forEach((a) => {
             const active = a.getAttribute('data-toc-id') === id
+            if (active) a.setAttribute('aria-current', 'location')
+            else a.removeAttribute('aria-current')
             a.classList.toggle('border-glaze-accent-500', active)
             a.classList.toggle('font-medium', active)
             a.classList.toggle('text-glaze-n900', active)
@@ -308,19 +316,41 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
           })
         }
 
-        const obs = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                setActive(entry.target.id)
-                break
-              }
+        const sync = () => {
+          // Looked up every time: filters on the page can remove sections
+          const targets = ids.map((id) => document.getElementById(id)).filter(Boolean)
+          if (!targets.length) return
+          const page = document.documentElement
+          let current = targets[0]
+          if (scrollY > 0 && scrollY + innerHeight >= page.scrollHeight - 2) {
+            // The last sections are too short to reach the header: prefer the one linked to
+            const linked = targets.find((el) => `#${el.id}` === decodeURIComponent(location.hash))
+            current =
+              linked && linked.getBoundingClientRect().top >= 0 ? linked : targets[targets.length - 1]
+          } else {
+            // scroll-margin-top is 84px, or 96px with `scroll-mt-24`
+            for (const el of targets) {
+              if (el.getBoundingClientRect().top <= 100) current = el
             }
-          },
-          { rootMargin: '-84px 0px -65% 0px', threshold: 0 },
-        )
-        targets.forEach((el) => obs.observe(el))
-        window.__glazeTocObserver = obs
+          }
+          setActive(current.id)
+        }
+
+        let frame = 0
+        const onScroll = () => {
+          if (frame) return
+          frame = requestAnimationFrame(() => {
+            frame = 0
+            sync()
+          })
+        }
+        addEventListener('scroll', onScroll, { passive: true })
+        addEventListener('resize', onScroll)
+        addEventListener('hashchange', onScroll)
+        // <ClientRouter /> reports in-page links as popstate
+        addEventListener('popstate', onScroll)
+        window.__glazeTocSync = onScroll
+        sync()
       }
 
       if (!window.__glazeDocsBound) {
@@ -330,12 +360,12 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
         document.addEventListener('astro:after-swap', syncSidebar)
         document.addEventListener('astro:page-load', () => {
           syncSidebar()
-          initTocObserver()
+          initToc()
         })
 
         // Initial mount / hard refresh only
         syncSidebar()
-        initTocObserver()
+        initToc()
       }
     })()
   </script>

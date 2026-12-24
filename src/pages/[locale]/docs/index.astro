@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content'
 import DocsLayout from '@/layouts/DocsLayout.astro'
+import MarkdownBody from '@/components/MarkdownBody.astro'
 import { LOCALES, type Locale } from '@/docs/i18n'
 
 export function getStaticPaths() {
@@ -29,8 +30,8 @@ const toc = headings
       <p class="m-0 text-base text-glaze-n700">{entry.data.description}</p>
     </header>
 
-    <div class="typeset typeset-docs docs-prose">
+    <MarkdownBody locale={locale}>
       <Content />
-    </div>
+    </MarkdownBody>
   </article>
 </DocsLayout>

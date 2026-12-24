@@ -56,6 +56,7 @@ export const PAGES_MAP: Record<string, PageDocMeta> = Object.fromEntries(
 
 export const CATALOG_COUNTS: CatalogCounts = {
   components: COMPONENTS_LIST.length,
+  aiComponents: COMPONENTS_LIST.filter((c) => c.category === 'ai').length,
   cards: CARDS_LIST.length,
   blocks: BLOCKS_LIST.length,
   pages: PAGES_LIST.length,

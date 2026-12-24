@@ -1,7 +1,6 @@
 import * as React from 'react'
-import { Check, Copy } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { useToast } from '@/components/ui/toast'
+import { SiteCopyButton } from '@/docs/components/SiteCopyButton'
 import { getUi } from '@/docs/i18n/ui'
 import { useLocale } from '@/docs/router'
 
@@ -27,21 +26,10 @@ export function CodeBlock({
   maxHeight,
   className,
 }: CodeBlockProps) {
-  const toast = useToast()
   const locale = useLocale()
   const ui = getUi(locale)
-  const [copied, setCopied] = React.useState(false)
   const bodyRef = React.useRef<HTMLDivElement | null>(null)
   const trimmed = code?.trim()
-
-  const handleCopy = () => {
-    const text = trimmed ?? bodyRef.current?.textContent?.trim()
-    if (!text) return
-    navigator.clipboard?.writeText(text).catch(() => {})
-    setCopied(true)
-    toast({ title: ui.common.copiedCodeToast, description: filename || language.toUpperCase(), status: 'normal' })
-    window.setTimeout(() => setCopied(false), 1600)
-  }
 
   return (
     <div
@@ -56,14 +44,14 @@ export function CodeBlock({
             {filename || language}
           </span>
         </div>
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0/10 px-3 py-1 text-xs font-medium text-glaze-n150 transition-colors hover:bg-glaze-n0/15 hover:text-glaze-n0"
-        >
-          {copied ? <Check size={13} weight="bold" className="text-glaze-mint-300" /> : <Copy size={13} />}
-          <span>{copied ? ui.common.copied : ui.common.copy}</span>
-        </button>
+        <SiteCopyButton
+          value={() => trimmed ?? bodyRef.current?.textContent?.trim() ?? ''}
+          disabled={!trimmed && !highlightedHtml}
+          toastTitle={ui.common.copiedCodeToast}
+          toastDescription={filename || language.toUpperCase()}
+          variant="dark-surface"
+          className="h-7"
+        />
       </div>
       {highlightedHtml ? (
         <div

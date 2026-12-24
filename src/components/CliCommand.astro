@@ -1,7 +1,7 @@
 ---
-import { Check, Copy, TerminalWindow } from '@phosphor-icons/react'
+import { TerminalWindow } from '@phosphor-icons/react'
+import { StaticCopyButton } from '@/docs/components/StaticCopyButton'
 import { DEFAULT_LOCALE, type Locale } from '@/docs/i18n'
-import { getUi } from '@/docs/i18n/ui'
 
 /**
  * Static install command with a package-manager switcher. Rendered as plain HTML and wired
@@ -22,7 +22,6 @@ const PM_PREFIX = {
 } as const
 
 const { command, locale = DEFAULT_LOCALE, class: className } = Astro.props
-const ui = getUi(locale)
 const managers = Object.keys(PM_PREFIX) as (keyof typeof PM_PREFIX)[]
 ---
 
@@ -41,22 +40,14 @@ const managers = Object.keys(PM_PREFIX) as (keyof typeof PM_PREFIX)[]
             data-cli-pm={pm}
             data-prefix={PM_PREFIX[pm]}
             aria-pressed={idx === 0 ? 'true' : 'false'}
-            class="cursor-pointer rounded-full px-2.5 py-1 font-glaze-mono text-2xs font-medium text-glaze-n400 transition-colors hover:text-glaze-n150 aria-pressed:bg-glaze-n0/15 aria-pressed:text-glaze-n0"
+            class="glaze-focus cursor-pointer rounded-full px-2.5 py-1 font-glaze-mono text-2xs font-medium text-glaze-n400 transition-colors hover:text-glaze-n150 aria-pressed:bg-glaze-n0/15 aria-pressed:text-glaze-n0"
           >
             {pm}
           </button>
         ))
       }
     </div>
-    <button
-      type="button"
-      data-cli-copy
-      class="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0/10 px-3 py-1 text-xs font-medium text-glaze-n150 transition-colors hover:bg-glaze-n0/15 hover:text-glaze-n0"
-    >
-      <Copy size={13} className="group-data-[copied=true]:hidden" />
-      <Check size={13} weight="bold" className="hidden text-glaze-mint-300 group-data-[copied=true]:block" />
-      <span data-copy-label data-label-done={ui.common.copied}>{ui.common.copy}</span>
-    </button>
+    <StaticCopyButton data-cli-copy locale={locale} />
   </div>
 
   <div class="flex items-center justify-between gap-3 px-4 py-3">

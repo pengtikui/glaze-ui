@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content'
 import DocsLayout from '@/layouts/DocsLayout.astro'
+import MarkdownBody from '@/components/MarkdownBody.astro'
 import AiEndpoints from '@/components/AiEndpoints.astro'
 import { FoundationsIsland, type FoundationsSection } from '@/docs/islands/FoundationsIsland'
 import { TypesetPlaygroundIsland } from '@/docs/islands/TypesetPlaygroundIsland'
@@ -62,8 +63,8 @@ const foundationsSection = entry.data.interactiveWidget
       <TypesetPlaygroundIsland locale={locale} client:load />
     )}
 
-    <div class="typeset typeset-docs docs-prose">
+    <MarkdownBody locale={locale}>
       <Content />
-    </div>
+    </MarkdownBody>
   </article>
 </DocsLayout>

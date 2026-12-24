@@ -6,17 +6,20 @@ import {
   DeviceTablet,
   MagnifyingGlass,
 } from '@phosphor-icons/react'
-import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control'
 import { CliCommand } from '@/docs/components/CliCommand'
 import { CodeBlock } from '@/docs/components/CodeBlock'
+import { FilterPills } from '@/docs/components/FilterPills'
+import { LinkButton } from '@/docs/components/LinkButton'
+import { NoResults } from '@/docs/components/NoResults'
 import { SiteHeader } from '@/docs/components/SiteHeader'
 import { BLOCK_CATEGORIES, type BlockSummary } from '@/docs/data/site'
 import type { BlockPreviewRenderers } from '@/docs/examples/block-previews'
 import { pickLocale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
+import { useRevealHash } from '@/docs/lib/reveal-hash'
 import { useSource } from '@/docs/lib/source'
 import { useLocale } from '@/docs/router'
 import type { Hue } from '@/lib/tokens'
@@ -97,15 +100,10 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
             </SegmentedControl>
           )}
 
-          <a
-            href={standaloneUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-inverse px-3.5 text-xs font-medium text-glaze-on-inverse no-underline transition-colors hover:bg-glaze-inverse-hover"
-          >
-            <span>{ui.common.openInNewTab}</span>
+          <LinkButton href={standaloneUrl} external size="sm" className="gap-1.5">
+            {ui.common.openInNewTab}
             <ArrowSquareOut size={13} weight="bold" />
-          </a>
+          </LinkButton>
         </div>
       </div>
 
@@ -173,6 +171,12 @@ export function BlocksIndexPage({ blocks, hideHeader = false, renderers }: Block
     })
   }, [blocks, category, query])
 
+  const resetFilters = () => {
+    setCategory('all')
+    setQuery('')
+  }
+  useRevealHash((id) => blocks.some((block) => block.slug === id), resetFilters)
+
   return (
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
       {!hideHeader && <SiteHeader />}
@@ -202,24 +206,20 @@ export function BlocksIndexPage({ blocks, hideHeader = false, renderers }: Block
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            {BLOCK_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setCategory(cat.id)}
-                className={cn(
-                  'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
-                  category === cat.id
-                    ? 'bg-glaze-inverse text-glaze-on-inverse'
-                    : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
-                )}
-              >
-                {locale === 'en' ? cat.en : cat.title}
-              </button>
-            ))}
-          </div>
+          <FilterPills
+            value={category}
+            onValueChange={setCategory}
+            aria-label={ui.common.filterAriaLabel}
+            options={BLOCK_CATEGORIES.map((cat) => ({
+              value: cat.id,
+              label: pickLocale(locale, cat.title, cat.en),
+            }))}
+          />
         </header>
+
+        {filtered.length === 0 && (
+          <NoResults title={ui.blocksIndex.empty} onReset={resetFilters} />
+        )}
 
         <div className="flex flex-col gap-14">
           {filtered.map((block) => (

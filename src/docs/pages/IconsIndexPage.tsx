@@ -40,11 +40,9 @@ import {
 import { KUBAI_CATEGORIES } from 'virtual:kubai-icons'
 import { Button } from '@/components/ui/button'
 import { ColorSwatch, ColorSwatchGroup } from '@/components/ui/color-swatch'
-import { CopyButton } from '@/components/ui/copy-button'
 import {
   Drawer,
   DrawerBody,
-  DrawerContent,
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
@@ -61,6 +59,9 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
+import { LinkButton } from '@/docs/components/LinkButton'
+import { SiteCopyButton } from '@/docs/components/SiteCopyButton'
+import { SiteDrawerContent } from '@/docs/components/SiteOverlays'
 import {
   ICON_SETS,
   ICON_SET_BY_ID,
@@ -327,36 +328,20 @@ const IconCell = React.memo(function IconCell({
   )
 })
 
-function SetTile({
-  set,
-  count,
-  active,
-  copy,
-  onSelect,
-}: {
-  set: IconSetMeta
-  count: number
-  active: boolean
-  copy: IconsCopy
-  onSelect: () => void
-}) {
+function SetTile({ set, count, copy }: { set: IconSetMeta; count: number; copy: IconsCopy }) {
   return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={active}
-      onClick={onSelect}
-      className={cn(
-        'glaze-focus flex min-w-0 flex-1 cursor-pointer flex-row-reverse items-center justify-between gap-5 rounded-tile bg-glaze-n0 px-5 py-3.5 text-left transition-colors sm:flex-col sm:items-stretch sm:py-5',
-        active ? 'ring-2 ring-glaze-accent-500' : 'hover:bg-glaze-n25',
-      )}
+    <BaseRadio.Root
+      value={set.id}
+      nativeButton
+      render={<button type="button" />}
+      className="glaze-focus flex min-w-0 flex-1 cursor-pointer flex-row-reverse items-center justify-between gap-5 rounded-tile bg-glaze-n0 px-5 py-3.5 text-left transition-colors hover:bg-glaze-n25 data-checked:bg-glaze-n0 data-checked:ring-2 data-checked:ring-glaze-accent-500 sm:flex-col sm:items-stretch sm:py-5"
     >
       <span className="flex h-8 items-center justify-between gap-2.5 text-glaze-n900 sm:max-w-52 sm:gap-0">{SAMPLES[set.id]}</span>
       <span className="flex shrink-0 flex-col justify-between sm:flex-row sm:items-baseline sm:gap-2">
         <span className="text-base font-semibold text-glaze-n900">{set.name}</span>
         <span className="text-xs text-glaze-n600">{copy.count(count)}</span>
       </span>
-    </button>
+    </BaseRadio.Root>
   )
 }
 
@@ -831,13 +816,18 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
     <main className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 pt-8 pb-24 text-glaze-n900 sm:px-6">
       <header className="flex flex-wrap items-center gap-3">
         <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight">{copy.title}</h1>
-        <Button size="sm" variant="secondary" nativeButton={false} render={<a href={localizePath('/docs/icons', locale)} />}>
+        <LinkButton href={localizePath('/docs/icons', locale)} size="sm" variant="secondary">
           {copy.usage}
           <ArrowRight size={14} weight="bold" />
-        </Button>
+        </LinkButton>
       </header>
 
-      <div role="radiogroup" aria-label={copy.title} className="grid gap-x-4 gap-y-5 lg:grid-cols-4">
+      <RadioGroup
+        aria-label={copy.title}
+        value={setId}
+        onValueChange={(next) => selectSet(next as IconSetId)}
+        className="grid gap-x-4 gap-y-5 lg:grid-cols-4"
+      >
         {(['ui', 'feature'] as const).map((role) => (
           <div key={role} className={cn('flex min-w-0 flex-col gap-2', role === 'ui' && 'lg:col-span-3')}>
             <div className="flex items-baseline gap-2 px-1">
@@ -846,12 +836,12 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
             </div>
             <div className="flex flex-1 flex-col gap-2.5 sm:flex-row sm:gap-4">
               {ICON_SETS.filter((s) => s.role === role).map((s) => (
-                <SetTile key={s.id} set={s} count={counts[s.id]} active={s.id === setId} copy={copy} onSelect={() => selectSet(s.id)} />
+                <SetTile key={s.id} set={s} count={counts[s.id]} copy={copy} />
               ))}
             </div>
           </div>
         ))}
-      </div>
+      </RadioGroup>
 
       <div className="flex min-w-0 gap-4 lg:items-start">
         <aside className="sticky top-19 hidden w-52 shrink-0 lg:block">
@@ -963,7 +953,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
       </footer>
 
       <Drawer open={selected !== null} onOpenChange={(open) => !open && setSelected(null)} swipeDirection="down">
-        <DrawerContent>
+        <SiteDrawerContent>
           <DrawerHeader>
             <DrawerTitle>{selected ? exportName(setId, selected, look) : copy.details}</DrawerTitle>
             {selected && (
@@ -975,20 +965,21 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
           {selected && (
             <DrawerBody className="flex flex-col gap-4">
               {selected.s && (
-                <div role="radiogroup" aria-label={copy.style} className="grid grid-cols-3 gap-3">
+                <RadioGroup
+                  aria-label={copy.style}
+                  value={kubaiStyle ?? ''}
+                  onValueChange={(next) => selectStyle('kubai', next as KubaiStyle)}
+                  className="grid grid-cols-3 gap-3"
+                >
                   {selected.s.map((style) => {
                     const Icon = kubaiCache[style][selected.n]
                     return (
-                      <button
+                      <BaseRadio.Root
                         key={style}
-                        type="button"
-                        role="radio"
-                        aria-checked={style === kubaiStyle}
-                        onClick={() => selectStyle('kubai', style)}
-                        className={cn(
-                          'glaze-focus flex cursor-pointer flex-col items-center gap-2 rounded-inner bg-glaze-n25 px-2 py-4 text-sm font-medium text-glaze-n900 transition-colors',
-                          style === kubaiStyle ? 'ring-2 ring-glaze-accent-500 ring-inset' : 'hover:bg-glaze-n50',
-                        )}
+                        value={style}
+                        nativeButton
+                        render={<button type="button" />}
+                        className="glaze-focus flex cursor-pointer flex-col items-center gap-2 rounded-inner bg-glaze-n25 px-2 py-4 text-sm font-medium text-glaze-n900 transition-colors hover:bg-glaze-n50 data-checked:bg-glaze-n25 data-checked:ring-2 data-checked:ring-glaze-accent-500 data-checked:ring-inset"
                       >
                         {Icon ? (
                           <FeatureIcon icon={Icon} hue={look.hue} surface="none" size={40} onTone="white" trigger="parent" />
@@ -996,10 +987,10 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
                           <Skeleton shape="box" className="size-10" />
                         )}
                         {copy.styles[style]}
-                      </button>
+                      </BaseRadio.Root>
                     )
                   })}
-                </div>
+                </RadioGroup>
               )}
               <div className="grid gap-3 sm:grid-cols-2">
                 {[false, true].map((isDark) => (
@@ -1050,20 +1041,20 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
           )}
           {selected && (
             <DrawerFooter>
-              <Button variant="ghost" size="sm" nativeButton={false} render={<a href={meta.url} target="_blank" rel="noreferrer" />}>
+              <LinkButton href={meta.url} external variant="ghost" size="sm">
                 {copy.website}
                 <ArrowUpRight size={14} weight="bold" />
-              </Button>
-              <CopyButton
+              </LinkButton>
+              <SiteCopyButton
                 size="sm"
                 variant="secondary"
                 label={copy.install}
                 value={setId === 'kubai' ? 'npx shadcn@latest add @glaze/feature-icon' : `npm i ${meta.pkg}`}
               />
-              <CopyButton size="sm" variant="primary" label={copy.copyCode} value={snippet(setId, selected, look)} />
+              <SiteCopyButton size="sm" variant="primary" label={copy.copyCode} value={snippet(setId, selected, look)} />
             </DrawerFooter>
           )}
-        </DrawerContent>
+        </SiteDrawerContent>
       </Drawer>
     </main>
   )

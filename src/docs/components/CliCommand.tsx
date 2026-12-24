@@ -1,7 +1,8 @@
 import * as React from 'react'
-import { Check, Copy, TerminalWindow } from '@phosphor-icons/react'
+import { TerminalWindow } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { useToast } from '@/components/ui/toast'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { SiteCopyButton } from '@/docs/components/SiteCopyButton'
 import { getUi } from '@/docs/i18n/ui'
 import { useLocale } from '@/docs/router'
 
@@ -22,20 +23,11 @@ export interface CliCommandProps {
 }
 
 export function CliCommand({ command, className, compact = false }: CliCommandProps) {
-  const toast = useToast()
   const locale = useLocale()
   const ui = getUi(locale)
   const [pm, setPm] = React.useState<Pm>('pnpm')
-  const [copied, setCopied] = React.useState(false)
 
   const fullCommand = `${PM_PREFIX[pm]} ${command}`
-
-  const handleCopy = () => {
-    navigator.clipboard?.writeText(fullCommand).catch(() => {})
-    setCopied(true)
-    toast({ title: ui.common.copiedCommandToast, description: fullCommand, status: 'normal' })
-    window.setTimeout(() => setCopied(false), 1600)
-  }
 
   return (
     <div
@@ -48,30 +40,29 @@ export function CliCommand({ command, className, compact = false }: CliCommandPr
         <div className="flex items-center justify-between border-b border-glaze-n0/10 px-3.5 py-2">
           <div className="flex items-center gap-1">
             <TerminalWindow size={14} className="mr-1.5 text-glaze-n500" />
-            {(['pnpm', 'npm', 'yarn', 'bun'] as Pm[]).map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setPm(item)}
-                className={cn(
-                  'cursor-pointer rounded-full px-2.5 py-1 font-glaze-mono text-2xs font-medium transition-colors',
-                  pm === item
-                    ? 'bg-glaze-n0/15 text-glaze-n0'
-                    : 'text-glaze-n400 hover:text-glaze-n150',
-                )}
-              >
-                {item}
-              </button>
-            ))}
+            <ToggleGroup
+              value={[pm]}
+              onValueChange={([next]) => next && setPm(next as Pm)}
+              aria-label={ui.common.packageManagerAria}
+              className="rounded-none bg-transparent p-0"
+            >
+              {(Object.keys(PM_PREFIX) as Pm[]).map((item) => (
+                <ToggleGroupItem
+                  key={item}
+                  value={item}
+                  className="h-6 bg-transparent px-2.5 font-glaze-mono text-2xs text-glaze-n400 hover:bg-transparent hover:text-glaze-n150 data-pressed:bg-glaze-n0/15 data-pressed:text-glaze-n0"
+                >
+                  {item}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
           </div>
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0/10 px-3 py-1 text-xs font-medium text-glaze-n150 transition-colors hover:bg-glaze-n0/15 hover:text-glaze-n0"
-          >
-            {copied ? <Check size={13} weight="bold" className="text-glaze-mint-300" /> : <Copy size={13} />}
-            <span>{copied ? ui.common.copied : ui.common.copy}</span>
-          </button>
+          <SiteCopyButton
+            value={fullCommand}
+            toastTitle={ui.common.copiedCommandToast}
+            variant="dark-surface"
+            className="h-7"
+          />
         </div>
       )}
 
@@ -81,14 +72,14 @@ export function CliCommand({ command, className, compact = false }: CliCommandPr
           <span className="text-glaze-n100">{command}</span>
         </code>
         {compact && (
-          <button
-            type="button"
-            onClick={handleCopy}
-            aria-label={ui.common.copyCommandAria}
-            className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n0/10 text-glaze-n150 hover:bg-glaze-n0/20 hover:text-glaze-n0"
-          >
-            {copied ? <Check size={13} weight="bold" className="text-glaze-mint-300" /> : <Copy size={13} />}
-          </button>
+          <SiteCopyButton
+            value={fullCommand}
+            toastTitle={ui.common.copiedCommandToast}
+            label={ui.common.copyCommandAria}
+            variant="dark-surface"
+            size="icon"
+            className="size-7"
+          />
         )}
       </div>
     </div>

@@ -1,8 +1,7 @@
 ---
 import { Code } from 'astro:components'
-import { Check, Copy } from '@phosphor-icons/react'
+import { StaticCopyButton } from '@/docs/components/StaticCopyButton'
 import { DEFAULT_LOCALE, type Locale } from '@/docs/i18n'
-import { getUi } from '@/docs/i18n/ui'
 
 /**
  * Static code block: highlighted by Astro's built-in Shiki `<Code />` at build time and
@@ -18,7 +17,6 @@ export interface Props {
 }
 
 const { code, language = 'tsx', filename, maxHeight, locale = DEFAULT_LOCALE, class: className } = Astro.props
-const ui = getUi(locale)
 ---
 
 <div
@@ -27,15 +25,7 @@ const ui = getUi(locale)
 >
   <div class="flex items-center justify-between border-b border-glaze-n0/10 px-4 py-2.5">
     <span class="font-glaze-mono text-xs font-medium text-glaze-n400">{filename || language}</span>
-    <button
-      type="button"
-      data-copy-code
-      class="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0/10 px-3 py-1 text-xs font-medium text-glaze-n150 transition-colors hover:bg-glaze-n0/15 hover:text-glaze-n0"
-    >
-      <Copy size={13} className="group-data-[copied=true]:hidden" />
-      <Check size={13} weight="bold" className="hidden text-glaze-mint-300 group-data-[copied=true]:block" />
-      <span data-copy-label data-label-done={ui.common.copied}>{ui.common.copy}</span>
-    </button>
+    <StaticCopyButton data-copy-code locale={locale} />
   </div>
   <div
     class="docs-codeblock-body docs-code-scroll overflow-auto"

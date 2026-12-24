@@ -26,3 +26,12 @@ declare module '@/docs/pages/HomePageContent.en' {
 declare module '@/components/ui/theme-toggle.en' {
   export * from '@/components/ui/theme-toggle'
 }
+declare module '@/components/ui/command.en' {
+  export * from '@/components/ui/command'
+}
+declare module '@/components/ui/dialog.en' {
+  export * from '@/components/ui/dialog'
+}
+declare module '@/components/ui/drawer.en' {
+  export * from '@/components/ui/drawer'
+}

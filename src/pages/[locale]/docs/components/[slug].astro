@@ -3,7 +3,18 @@ import DocsLayout, { type TocItem } from '@/layouts/DocsLayout.astro'
 import CliCommand from '@/components/CliCommand.astro'
 import CodeBlock from '@/components/CodeBlock.astro'
 import CopyMarkdownButton from '@/components/CopyMarkdownButton.astro'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
+import { HueTag } from '@/components/ui/hue-tag'
+import { Kbd } from '@/components/ui/kbd'
 import { ApiReference } from '@/docs/components/ApiReference'
+import { LinkButton } from '@/docs/components/LinkButton'
 import { COMPONENT_CATEGORIES, COMPONENTS_SIDEBAR_ORDER } from '@/docs/data/catalog'
 import { COMPONENT_DEMOS, DEMO_SOURCE_BY_SLUG } from '@/docs/examples/component-demos'
 import { COMPONENT_DEMOS as COMPONENT_DEMOS_EN } from '@/docs/examples/component-demos.en'
@@ -27,6 +38,7 @@ export async function getStaticPaths() {
 
 const { locale, comp, prev, next } = Astro.props
 const ui = getUi(locale)
+const componentSlugs = new Set(COMPONENTS_SIDEBAR_ORDER.map((c) => c.slug))
 const cat = COMPONENT_CATEGORIES.find((c) => c.id === comp.category)
 const catLabel = cat ? (locale === 'en' ? cat.en : cat.title) : ''
 const compDescription = pickLocale(locale, comp.description, comp.descriptionEn)
@@ -75,38 +87,35 @@ const toc: TocItem[] = [
   <article class="flex flex-col gap-9">
     <header class="flex flex-col gap-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 text-xs text-glaze-n600">
-          <a
-            href={localizePath('/docs/components', locale)}
-            class="font-medium text-glaze-n600 no-underline hover:text-glaze-accent-700"
-          >
-            {ui.componentPage.breadcrumbComponents}
-          </a>
-          <span>/</span>
-          <span>{catLabel}</span>
-          <span>/</span>
-          <span class="font-semibold text-glaze-n900">{comp.title}</span>
-        </div>
+        <Breadcrumb aria-label={ui.componentPage.breadcrumbAria}>
+          <BreadcrumbList className="text-xs">
+            <BreadcrumbItem>
+              <BreadcrumbLink href={localizePath('/docs/components', locale)}>
+                {ui.componentPage.breadcrumbComponents}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href={`${localizePath('/docs/components', locale)}#cat-${comp.category}`}>
+                {catLabel}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{comp.title}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
 
         <div class="flex flex-wrap items-center gap-1.5">
           <CopyMarkdownButton slug={comp.slug} variant="pill" locale={locale} />
-          <a
-            href={`/r/${comp.slug}.json`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 rounded-full bg-glaze-n0 px-3 py-1 text-xs font-medium text-glaze-n700 no-underline hover:bg-glaze-n100 hover:text-glaze-n900"
-          >
-            <span>JSON ↗</span>
-          </a>
+          <LinkButton href={`/r/${comp.slug}.json`} external variant="secondary" size="sm" className="h-7 bg-glaze-n0">
+            JSON ↗
+          </LinkButton>
           {comp.baseUiUrl && (
-            <a
-              href={comp.baseUiUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 rounded-full bg-glaze-accent-50 px-3 py-1 text-xs font-medium text-glaze-accent-700 no-underline transition-colors hover:bg-glaze-accent-100"
-            >
-              <span>Base UI ↗</span>
-            </a>
+            <LinkButton href={comp.baseUiUrl} external variant="soft" size="sm" className="h-7">
+              Base UI ↗
+            </LinkButton>
           )}
         </div>
       </div>
@@ -118,9 +127,9 @@ const toc: TocItem[] = [
         {locale === 'zh-CN' && (
           <span class="text-base font-semibold text-glaze-n600">{comp.cnTitle}</span>
         )}
-        <span class="inline-flex items-center rounded-full bg-glaze-n0 px-2.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-n700">
+        <HueTag tone="neutral" size="sm" className="bg-glaze-n0 font-glaze-mono text-2xs select-text">
           @glaze/{comp.slug}
-        </span>
+        </HueTag>
       </div>
 
       <p class="m-0 text-sm text-glaze-n700">{compDescription}</p>
@@ -225,9 +234,7 @@ const toc: TocItem[] = [
                     {guidance.accessibility.keys.map((kb) => (
                       <div class="flex items-start justify-between gap-3 text-sm">
                         <dt class="shrink-0">
-                          <kbd class="inline-flex items-center rounded-thumb bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-n900 shadow-glaze-subtle">
-                            {kb.key}
-                          </kbd>
+                          <Kbd variant="raised">{kb.key}</Kbd>
                         </dt>
                         <dd class="m-0 text-right leading-relaxed text-glaze-n700">
                           {pickLocale(locale, kb.desc, kb.descEn)}
@@ -267,9 +274,9 @@ const toc: TocItem[] = [
           <h2 class="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
             {ui.componentPage.examplesHeading}
           </h2>
-          <span class="rounded-full bg-glaze-n0 px-2.5 py-0.5 text-2xs font-medium text-glaze-n600">
+          <HueTag tone="neutral" size="sm" className="bg-glaze-n0 text-2xs">
             {examples.length}
-          </span>
+          </HueTag>
         </div>
 
         <div class="flex flex-col gap-9">
@@ -308,7 +315,7 @@ const toc: TocItem[] = [
       <CodeBlock code={comp.sourceCode} filename={`components/ui/${comp.slug}.tsx`} maxHeight={380} locale={locale} />
     </section>
 
-    <ApiReference component={comp} locale={locale} />
+    <ApiReference component={comp} componentSlugs={componentSlugs} locale={locale} />
 
     <nav class="grid grid-cols-1 gap-3 border-t border-glaze-n100 pt-6 sm:grid-cols-2">
       {prev ? (

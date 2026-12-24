@@ -10,7 +10,6 @@ import {
 } from '@phosphor-icons/react'
 import {
   Command,
-  CommandDialog,
   CommandEmpty,
   CommandFooter,
   CommandGroup,
@@ -19,6 +18,8 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/components/ui/command'
+import { HueTag } from '@/components/ui/hue-tag'
+import { SiteCommandDialog } from '@/docs/components/SiteOverlays'
 import type { SearchGroupKey, SearchIndex, SearchIndexItem } from '@/docs/data/site'
 import { getUi } from '@/docs/i18n/ui'
 import { useRouter } from '@/docs/router'
@@ -103,16 +104,16 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <span className="rounded-full bg-glaze-n50 px-2 py-0.5 text-2xs font-medium text-glaze-n700">
+        <HueTag tone="neutral" size="xs" className="text-2xs">
           {ui.search.groups[item.group]}
-        </span>
+        </HueTag>
         <ArrowRight size={13} className="text-glaze-n500" />
       </div>
     </CommandItem>
   )
 
   return (
-    <CommandDialog
+    <SiteCommandDialog
       open={open}
       onOpenChange={onOpenChange}
       title={ui.search.title}
@@ -153,6 +154,6 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
           {index && <span>{ui.search.footerCounts(index.counts)}</span>}
         </CommandFooter>
       </Command>
-    </CommandDialog>
+    </SiteCommandDialog>
   )
 }

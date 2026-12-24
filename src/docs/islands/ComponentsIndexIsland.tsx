@@ -2,6 +2,7 @@ import * as React from 'react'
 import { ArrowRight, MagnifyingGlass } from '@phosphor-icons/react'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
+import { NoResults } from '@/docs/components/NoResults'
 import { COMPONENT_CATEGORIES, type ComponentSummary } from '@/docs/data/site'
 import { DEFAULT_LOCALE, localizePath, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
@@ -16,6 +17,13 @@ export function ComponentsIndexIsland({
   const ui = getUi(locale)
   const [query, setQuery] = React.useState('')
   const q = query.trim().toLowerCase()
+  const matched = components.filter(
+    (c) =>
+      !q ||
+      c.title.toLowerCase().includes(q) ||
+      c.cnTitle.toLowerCase().includes(q) ||
+      c.slug.includes(q),
+  )
 
   return (
     <GlazeProviders pathname={localizePath('/docs/components', locale)} locale={locale}>
@@ -38,15 +46,12 @@ export function ComponentsIndexIsland({
           </div>
         </header>
 
+        {matched.length === 0 && (
+          <NoResults title={ui.componentsIndex.empty} onReset={() => setQuery('')} />
+        )}
+
         {COMPONENT_CATEGORIES.map((cat) => {
-          const items = components.filter(
-            (c) =>
-              c.category === cat.id &&
-              (!q ||
-                c.title.toLowerCase().includes(q) ||
-                c.cnTitle.toLowerCase().includes(q) ||
-                c.slug.includes(q)),
-          )
+          const items = matched.filter((c) => c.category === cat.id)
           if (items.length === 0) return null
 
           return (

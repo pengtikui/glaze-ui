@@ -1,5 +1,6 @@
 ---
 import { ArrowSquareOut, FileText } from '@phosphor-icons/react'
+import { HueTag } from '@/components/ui/hue-tag'
 import { DEFAULT_LOCALE, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
 
@@ -33,16 +34,16 @@ const endpoints = [
         href={ep.href}
         target="_blank"
         rel="noopener noreferrer"
-        class="flex items-center justify-between gap-2 rounded-inner bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
+        class="glaze-focus flex items-center justify-between gap-2 rounded-inner bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
       >
-        <span class="inline-flex items-center gap-2 font-glaze-mono text-sm font-medium text-glaze-n900">
-          <FileText size={15} className="text-glaze-accent-500" />
-          {ep.title}
+        <span class="inline-flex min-w-0 items-center gap-2 font-glaze-mono text-sm font-medium text-glaze-n900">
+          <FileText size={15} className="shrink-0 text-glaze-accent-500" />
+          <span class="min-w-0 break-words">{ep.title}</span>
         </span>
-        <span class="inline-flex items-center gap-1 rounded-full bg-glaze-accent-50 px-2.5 py-0.5 text-2xs font-medium text-glaze-accent-700">
+        <HueTag size="sm" className="shrink-0 bg-glaze-accent-50 text-2xs">
           {ep.tag}
           <ArrowSquareOut size={12} />
-        </span>
+        </HueTag>
       </a>
     ))
   }

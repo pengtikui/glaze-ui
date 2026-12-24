@@ -7,12 +7,15 @@ import {
   EmptyStateDescription,
   EmptyStateTitle,
 } from '@/components/ui/empty-state'
+import { HueTag } from '@/components/ui/hue-tag'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { Kbd } from '@/components/ui/kbd'
+import { FilterPills } from '@/docs/components/FilterPills'
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
 import type { SelectionGuideDoc } from '@/docs/data/site'
 import { DEFAULT_LOCALE, localizePath, pickLocale, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
+import { useRevealHash } from '@/docs/lib/reveal-hash'
 
 interface SelectionGuideIslandProps {
   guide: SelectionGuideDoc
@@ -45,6 +48,12 @@ function renderLinkedCopy(
       </a>
     )
   })
+}
+
+/** Table of contents links also work for groups the filters hide. Needs the router context. */
+function RevealGroup({ guide, onReveal }: { guide: SelectionGuideDoc; onReveal: () => void }) {
+  useRevealHash((id) => guide.groups.some((group) => group.id === id), onReveal)
+  return null
 }
 
 export function SelectionGuideIsland({
@@ -96,8 +105,14 @@ export function SelectionGuideIsland({
 
   const matchedCount = filteredGroups.reduce((sum, g) => sum + g.items.length, 0)
 
+  const resetFilters = () => {
+    setQuery('')
+    setActiveGroup('all')
+  }
+
   return (
     <GlazeProviders pathname={localizePath('/docs/selection-guide', locale)} locale={locale}>
+      <RevealGroup guide={guide} onReveal={resetFilters} />
       <div className="flex flex-col gap-9">
         <header className="flex flex-col gap-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -125,36 +140,15 @@ export function SelectionGuideIsland({
           </div>
 
           {/* Group filter pills */}
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={ui.selectionGuide.filterAriaLabel}>
-            <button
-              type="button"
-              onClick={() => setActiveGroup('all')}
-              className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-                activeGroup === 'all'
-                  ? 'bg-glaze-inverse text-glaze-on-inverse'
-                  : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900'
-              }`}
-            >
-              {ui.common.all}
-            </button>
-            {guide.groups.map((g) => {
-              const active = activeGroup === g.id
-              return (
-                <button
-                  key={g.id}
-                  type="button"
-                  onClick={() => setActiveGroup(g.id)}
-                  className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-                    active
-                      ? 'bg-glaze-inverse text-glaze-on-inverse'
-                      : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900'
-                  }`}
-                >
-                  {locale === 'en' ? g.enTitle : g.title}
-                </button>
-              )
-            })}
-          </div>
+          <FilterPills
+            value={activeGroup}
+            onValueChange={setActiveGroup}
+            aria-label={ui.selectionGuide.filterAriaLabel}
+            options={[
+              { value: 'all', label: ui.common.all },
+              ...guide.groups.map((g) => ({ value: g.id, label: pickLocale(locale, g.title, g.enTitle) })),
+            ]}
+          />
         </header>
 
         {matchedCount === 0 ? (
@@ -165,12 +159,9 @@ export function SelectionGuideIsland({
               <Button
                 variant="secondary"
                 size="sm"
-                onClick={() => {
-                  setQuery('')
-                  setActiveGroup('all')
-                }}
+                onClick={resetFilters}
               >
-                {ui.selectionGuide.resetFilters}
+                {ui.common.resetFilters}
               </Button>
             </EmptyStateActions>
           </EmptyState>
@@ -189,9 +180,9 @@ export function SelectionGuideIsland({
                       </span>
                     )}
                   </div>
-                  <span className="rounded-full bg-glaze-n0 px-2.5 py-0.5 text-2xs font-medium text-glaze-n600">
+                  <HueTag tone="neutral" size="sm" className="bg-glaze-n0 text-2xs">
                     {group.items.length}
-                  </span>
+                  </HueTag>
                 </div>
 
                 <div className="overflow-hidden rounded-tile bg-glaze-n0">
@@ -251,9 +242,9 @@ export function SelectionGuideIsland({
             <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               {ui.selectionGuide.contractsHeading}
             </h2>
-            <span className="rounded-full bg-glaze-n0 px-2.5 py-0.5 text-2xs font-medium text-glaze-n600">
+            <HueTag tone="neutral" size="sm" className="bg-glaze-n0 text-2xs">
               {guide.contracts.length}
-            </span>
+            </HueTag>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

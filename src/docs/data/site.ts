@@ -257,6 +257,8 @@ export interface SourcePayload {
 
 export interface CatalogCounts {
   components: number
+  /** Components in the AI category */
+  aiComponents: number
   cards: number
   blocks: number
   pages: number

@@ -13,10 +13,11 @@ import {
 } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
 import { Link, useRouter } from '@/docs/router'
+import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from '@/components/ui/menu'
-import { PRESS_CLASS } from '@/lib/motion'
 import { GlazeLogo } from './GlazeLogo'
+import { LinkButton } from './LinkButton'
 import { SiteThemeToggle } from './SiteThemeToggle'
 
 // The ⌘K palette (cmdk + dialog) and its index are only fetched when search is first used.
@@ -113,6 +114,21 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [setSearch])
 
+  // ⌘ only exists on Apple keyboards; decided after hydration because the HTML is prerendered
+  const [searchShortcut, setSearchShortcut] = React.useState('⌘K')
+  React.useEffect(() => {
+    if (!/mac|iphone|ipad|ipod/i.test(navigator.platform)) setSearchShortcut('Ctrl K')
+  }, [])
+
+  // The pill row scrolls sideways on phones: bring the current section into view
+  const mobileNavRef = React.useRef<HTMLElement>(null)
+  React.useEffect(() => {
+    const nav = mobileNavRef.current
+    const active = nav?.querySelector<HTMLElement>('[aria-current]')
+    if (!nav || !active) return
+    nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2
+  }, [strippedPath])
+
   const handleSwitchLocale = (next: Locale) => {
     if (next === locale) return
     persistLocale(next)
@@ -130,17 +146,16 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
           {/* Left: Brand Lockup */}
           <div className="flex shrink-0 items-center gap-2.5">
             {showMobileMenuButton && (
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="icon"
                 onClick={onOpenMobileMenu}
                 aria-label={ui.nav.openMenuAriaLabel}
-                className={cn(
-                  'inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 transition-colors hover:bg-glaze-n100 lg:hidden',
-                  PRESS_CLASS,
-                )}
+                aria-haspopup="dialog"
+                className="bg-glaze-n0 lg:hidden"
               >
                 <List size={18} weight="bold" />
-              </button>
+              </Button>
             )}
             <Link
               to="/"
@@ -167,8 +182,9 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
                 <Link
                   key={item.to}
                   to={item.to}
+                  aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap no-underline transition-colors duration-150 xl:px-3.5',
+                    'glaze-focus rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap no-underline transition-colors duration-150 xl:px-3.5',
                     active
                       ? 'bg-glaze-inverse text-glaze-on-inverse'
                       : 'text-glaze-n700 hover:bg-glaze-canvas hover:text-glaze-n900',
@@ -182,17 +198,20 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
 
           {/* Right: Compact Utility Pills */}
           <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
+            <Button
+              variant="secondary"
               onClick={() => setSearch(true)}
               onPointerEnter={() => preloadSearch(locale)}
               onFocus={() => preloadSearch(locale)}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-glaze-n0 px-3 text-sm font-medium text-glaze-n600 transition-colors hover:bg-glaze-n100/80 hover:text-glaze-n900 sm:px-3.5"
+              aria-haspopup="dialog"
+              className="bg-glaze-n0 px-3 text-glaze-n600 hover:text-glaze-n900 sm:px-3.5"
             >
               <MagnifyingGlass size={15} weight="bold" />
               <span className="max-sm:sr-only">{ui.nav.search}</span>
-              <Kbd className="hidden bg-glaze-canvas px-2 sm:inline-flex lg:max-xl:hidden">⌘K</Kbd>
-            </button>
+              <Kbd className="hidden bg-glaze-canvas px-2 sm:inline-flex lg:max-xl:hidden">
+                {searchShortcut}
+              </Kbd>
+            </Button>
 
             <Menu>
               <MenuTrigger
@@ -217,47 +236,47 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
 
             <SiteThemeToggle className="h-10 w-10 bg-glaze-n0 hover:bg-glaze-n100/80" />
 
-            <a
+            <LinkButton
               href={SITE_CONFIG.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              external
+              variant="secondary"
+              size="icon"
               aria-label={ui.nav.githubAriaLabel}
               title="GitHub: pengtikui/glaze-ui"
-              className={cn(
-                'hidden h-10 w-10 items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 no-underline sm:inline-flex transition-colors hover:bg-glaze-n100/80',
-                PRESS_CLASS,
-              )}
+              className="bg-glaze-n0 max-sm:hidden"
             >
               <GithubLogo size={17} weight="bold" />
-            </a>
+            </LinkButton>
 
-            <a
+            <LinkButton
               href="/llms.txt"
-              target="_blank"
-              rel="noopener noreferrer"
+              external
+              variant="soft"
               title={ui.nav.llmsTitle}
-              className={cn(
-                'hidden h-10 items-center gap-1.5 rounded-full bg-glaze-accent-100 px-3.5 text-xs font-medium text-glaze-accent-700 no-underline transition-colors hover:brightness-95 sm:inline-flex',
-                PRESS_CLASS,
-              )}
+              className="gap-1.5 px-3.5 text-xs max-sm:hidden"
             >
               <Robot size={15} weight="duotone" />
               <span className="lg:max-xl:sr-only">llms.txt</span>
-            </a>
+            </LinkButton>
           </div>
         </div>
       </header>
 
       {/* Mobile Secondary Pill Nav */}
-      <div className="flex items-center gap-1.5 overflow-x-auto bg-glaze-canvas px-4 pb-2.5 sm:px-6 lg:hidden">
+      <nav
+        ref={mobileNavRef}
+        aria-label={ui.nav.mainAriaLabel}
+        className="flex items-center gap-1.5 overflow-x-auto bg-glaze-canvas px-4 pt-1 pb-2.5 sm:px-6 lg:hidden"
+      >
         {topNav.map((item) => {
           const active = item.match(strippedPath)
           return (
             <Link
               key={item.to}
               to={item.to}
+              aria-current={active ? 'page' : undefined}
               className={cn(
-                'shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium no-underline transition-colors',
+                'glaze-focus shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium no-underline transition-colors',
                 active ? 'bg-glaze-inverse text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n700',
               )}
             >
@@ -265,7 +284,7 @@ export function SiteHeader({ onOpenMobileMenu, showMobileMenuButton = false }: S
             </Link>
           )
         })}
-      </div>
+      </nav>
 
       {searchMounted && (
         <React.Suspense fallback={null}>

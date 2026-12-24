@@ -1,15 +1,30 @@
 import { ArrowSquareOut, Cube, Link as LinkIcon, Package } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
+import { LinkButton } from '@/docs/components/LinkButton'
 import { DEFAULT_LOCALE, localizePath, pickLocale, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
 import type { ComponentDocMeta } from '@/docs/data/site'
 
 export interface ApiReferenceProps {
   component: ComponentDocMeta
+  /** Slugs that have their own page; other registry items (`style`, `tokens`…) are shown without a link */
+  componentSlugs: ReadonlySet<string>
   locale?: Locale
 }
 
-export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenceProps) {
+export function ApiReference({
+  component,
+  componentSlugs,
+  locale = DEFAULT_LOCALE,
+}: ApiReferenceProps) {
   const ui = getUi(locale)
   const { api, dataAttributes, cssVars, baseUiUrl, baseUiPackage, dependencies, registryDependencies } =
     component
@@ -21,28 +36,24 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
           API
         </h2>
         {baseUiUrl && (
-          <a
-            href={baseUiUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-glaze-accent-50 px-3 py-1 text-xs font-medium text-glaze-accent-700 no-underline transition-colors hover:bg-glaze-accent-100"
-          >
-            <span>{baseUiPackage}</span>
+          <LinkButton href={baseUiUrl} external variant="soft" size="sm" className="h-7 gap-1.5">
+            {baseUiPackage}
             <ArrowSquareOut size={13} weight="bold" />
-          </a>
+          </LinkButton>
         )}
       </div>
 
       {api.exportedComponents.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {api.exportedComponents.map((part) => (
-            <span
+            <HueTag
               key={part}
-              className="inline-flex items-center gap-1.5 rounded-full bg-glaze-n0 px-3 py-1 font-glaze-mono text-xs font-medium text-glaze-n800"
+              tone="neutral"
+              className="gap-1.5 bg-glaze-n0 font-glaze-mono text-xs text-glaze-n800 select-text"
             >
               <Cube size={13} className="text-glaze-n500" />
               {part}
-            </span>
+            </HueTag>
           ))}
         </div>
       )}
@@ -64,33 +75,33 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
           </div>
 
           {sec.props.length > 0 ? (
-            <div className="overflow-x-auto rounded-tile bg-glaze-n0">
-              <table className="w-full border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-glaze-n150 text-xs font-medium text-glaze-n600">
-                    <th className="px-4 py-2.5">{ui.componentPage.apiProp}</th>
-                    <th className="px-4 py-2.5">{ui.componentPage.apiType}</th>
-                    <th className="px-4 py-2.5">{ui.componentPage.apiDefault}</th>
-                    <th className="px-4 py-2.5">{ui.componentPage.apiDescription}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-glaze-n50">
+            <div className="overflow-hidden rounded-tile bg-glaze-n0">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{ui.componentPage.apiProp}</TableHead>
+                    <TableHead>{ui.componentPage.apiType}</TableHead>
+                    <TableHead>{ui.componentPage.apiDefault}</TableHead>
+                    <TableHead>{ui.componentPage.apiDescription}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {sec.props.map((prop) => (
-                    <tr key={prop.name} className="align-top hover:bg-glaze-n25">
-                      <td className="px-4 py-2.5 whitespace-nowrap">
+                    <TableRow key={prop.name}>
+                      <TableCell className="align-top whitespace-nowrap">
                         <code className="rounded-thumb bg-glaze-accent-50 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-accent-700">
                           {prop.name}
                         </code>
                         {prop.required && (
                           <span className="ml-1 text-2xs font-medium text-glaze-coral-500">*</span>
                         )}
-                      </td>
-                      <td className="px-4 py-2.5">
+                      </TableCell>
+                      <TableCell className="align-top">
                         <code className="font-glaze-mono text-xs text-glaze-n700 break-words">
                           {prop.type}
                         </code>
-                      </td>
-                      <td className="px-4 py-2.5 whitespace-nowrap">
+                      </TableCell>
+                      <TableCell className="align-top whitespace-nowrap">
                         {prop.defaultValue ? (
                           <code className="rounded-thumb bg-glaze-n50 px-1.5 py-0.5 font-glaze-mono text-xs text-glaze-n900">
                             {prop.defaultValue}
@@ -98,14 +109,14 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
                         ) : (
                           <span className="text-glaze-n500">—</span>
                         )}
-                      </td>
-                      <td className="px-4 py-2.5 text-glaze-n700">
+                      </TableCell>
+                      <TableCell className="align-top text-glaze-n700">
                         {(locale === 'zh-CN' && prop.descriptionZh) || prop.description || '—'}
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
           ) : (
             <div className="rounded-tile bg-glaze-n0 px-5 py-4 text-sm text-glaze-n600">
@@ -134,25 +145,25 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
             Types
           </h3>
           {api.helperInterfaces.map((iface) => (
-            <div key={iface.name} className="overflow-x-auto rounded-tile bg-glaze-n0">
+            <div key={iface.name} className="overflow-hidden rounded-tile bg-glaze-n0">
               <div className="border-b border-glaze-n150 px-4 py-2 font-glaze-mono text-xs font-medium text-glaze-n900">
                 {iface.name}
               </div>
-              <table className="w-full border-collapse text-left text-sm">
-                <tbody className="divide-y divide-glaze-n50">
+              <Table>
+                <TableBody>
                   {iface.props.map((p) => (
-                    <tr key={p.name}>
-                      <td className="w-44 px-4 py-2 font-glaze-mono text-xs font-medium text-glaze-accent-700">
+                    <TableRow key={p.name}>
+                      <TableCell className="align-top w-44 font-glaze-mono text-xs font-medium text-glaze-accent-700">
                         {p.name}
                         {p.required ? '*' : '?'}
-                      </td>
-                      <td className="px-4 py-2 font-glaze-mono text-xs text-glaze-n700">
+                      </TableCell>
+                      <TableCell className="align-top font-glaze-mono text-xs text-glaze-n700">
                         {p.type}
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
           ))}
         </div>
@@ -173,23 +184,23 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
       {dataAttributes.length > 0 && (
         <div id="data-attributes" className="flex flex-col gap-2.5">
           <h3 className="m-0 text-sm font-semibold text-glaze-n900">Data Attributes</h3>
-          <div className="overflow-x-auto rounded-tile bg-glaze-n0">
-            <table className="w-full border-collapse text-left text-sm">
-              <tbody className="divide-y divide-glaze-n50">
+          <div className="overflow-hidden rounded-tile bg-glaze-n0">
+            <Table>
+              <TableBody>
                 {dataAttributes.map((da) => (
-                  <tr key={da.attr}>
-                    <td className="w-56 px-4 py-2.5">
+                  <TableRow key={da.attr}>
+                    <TableCell className="align-top w-56">
                       <code className="rounded-thumb bg-glaze-n50 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n800">
                         {da.attr}
                       </code>
-                    </td>
-                    <td className="px-4 py-2.5 text-glaze-n700">
+                    </TableCell>
+                    <TableCell className="align-top text-glaze-n700">
                       {pickLocale(locale, da.desc, da.descEn)}
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         </div>
       )}
@@ -236,9 +247,9 @@ export function ApiReference({ component, locale = DEFAULT_LOCALE }: ApiReferenc
             {registryDependencies.length > 0 ? (
               registryDependencies.map((d) => {
                 const slug = d.replace(/^@glaze\//, '')
-                const isUi = !['style', 'tokens', 'motion', 'theme', 'topology', 'social', 'social-icons', 'finance'].includes(slug)
-                return isUi ? (
-                  <a key={d} href={localizePath(`/docs/components/${slug}`, locale)} className="no-underline">
+                const isComponent = componentSlugs.has(slug)
+                return isComponent ? (
+                  <a key={d} href={localizePath(`/docs/components/${slug}`, locale)} className="glaze-focus rounded-full no-underline">
                     <HueTag hue="accent" size="xs">
                       {d}
                     </HueTag>

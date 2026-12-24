@@ -1,31 +1,43 @@
 import * as React from 'react'
 import {
   ArrowSquareOut,
-  Check,
   Code,
-  Copy,
   MagnifyingGlass,
   TerminalWindow,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { Button } from '@/components/ui/button'
 import {
   Dialog,
   DialogBody,
-  DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { useToast } from '@/components/ui/toast'
 import { CliCommand } from '@/docs/components/CliCommand'
 import { CodeBlock } from '@/docs/components/CodeBlock'
+import { FilterPills } from '@/docs/components/FilterPills'
+import { LinkButton } from '@/docs/components/LinkButton'
+import { NoResults } from '@/docs/components/NoResults'
+import { SiteCopyButton } from '@/docs/components/SiteCopyButton'
 import { SiteHeader } from '@/docs/components/SiteHeader'
+import { SiteDialogContent } from '@/docs/components/SiteOverlays'
 import { CARD_DOMAIN_CATEGORIES, type CardSummary } from '@/docs/data/site'
 import type { CardPreviewRenderers } from '@/docs/examples/card-previews'
 import { pickLocale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
+import { useRevealHash } from '@/docs/lib/reveal-hash'
 import { useSource } from '@/docs/lib/source'
 import { useLocale } from '@/docs/router'
 
@@ -66,7 +78,6 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
   const [inspectCard, setInspectCard] = React.useState<CardSummary | null>(null)
   // Source + prop table are prerendered per card and fetched when the dialog opens.
   const inspectSource = useSource('cards', inspectCard?.slug ?? null)
-  const [copiedSlug, setCopiedSlug] = React.useState<string | null>(null)
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -91,13 +102,12 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
     })
   }, [cards, domain, size, query])
 
-  const copyCli = (slug: string) => {
-    const cmd = `npx shadcn@latest add @glaze/${slug}`
-    navigator.clipboard?.writeText(cmd).catch(() => {})
-    setCopiedSlug(slug)
-    toast({ title: ui.common.copiedCommandToast, description: cmd, status: 'normal' })
-    window.setTimeout(() => setCopiedSlug(null), 1500)
+  const resetFilters = () => {
+    setDomain('all')
+    setSize('all')
+    setQuery('')
   }
+  useRevealHash((id) => cards.some((card) => card.slug === id), resetFilters)
 
   const cardLabel = (c: CardSummary) => pickLocale(locale, c.cnName, c.enName || c.componentName)
 
@@ -130,28 +140,21 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {CARD_DOMAIN_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setDomain(cat.id)}
-                  className={cn(
-                    'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
-                    domain === cat.id
-                      ? 'bg-glaze-inverse text-glaze-on-inverse'
-                      : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
-                  )}
-                >
-                  {locale === 'en' ? cat.en : cat.title}
-                </button>
-              ))}
-            </div>
+            <FilterPills
+              value={domain}
+              onValueChange={setDomain}
+              aria-label={ui.common.filterAriaLabel}
+              options={CARD_DOMAIN_CATEGORIES.map((cat) => ({
+                value: cat.id,
+                label: pickLocale(locale, cat.title, cat.en),
+              }))}
+            />
 
             <SegmentedControl
               size="sm"
               value={size}
               onValueChange={setSize}
+              aria-label={ui.cardsIndex.sizeAriaLabel}
               className="bg-glaze-n100"
               options={[
                 { value: 'all', label: ui.cardsIndex.allSizes },
@@ -164,6 +167,10 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
             />
           </div>
         </header>
+
+        {filtered.length === 0 && (
+          <NoResults title={ui.cardsIndex.empty} onReset={resetFilters} />
+        )}
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {filtered.map((card) => {
@@ -185,32 +192,37 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
                   </div>
 
                   <div className="flex shrink-0 items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => copyCli(card.slug)}
+                    <SiteCopyButton
+                      value={`npx shadcn@latest add @glaze/${card.slug}`}
+                      toastTitle={ui.common.copiedCommandToast}
                       title={`npx shadcn@latest add @glaze/${card.slug}`}
-                      className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 text-2xs font-medium text-glaze-n700 transition-colors hover:bg-glaze-inverse hover:text-glaze-on-inverse"
-                    >
-                      {copiedSlug === card.slug ? <Check size={12} weight="bold" /> : <TerminalWindow size={12} />}
-                      <span className="hidden sm:inline">CLI</span>
-                    </button>
-                    <button
-                      type="button"
+                      aria-label={ui.common.copyCommandAria}
+                      icon={<TerminalWindow size={13} weight="bold" />}
+                      label={<span className="max-sm:hidden">CLI</span>}
+                      copiedLabel={<span className="max-sm:hidden">CLI</span>}
+                      className="h-7 gap-1 bg-glaze-n0 px-2.5 text-2xs text-glaze-n700 [--glaze-hit-size:32px]"
+                    />
+                    <Button
+                      variant="secondary"
+                      size="icon"
                       onClick={() => setInspectCard(card)}
                       title={ui.cardsIndex.sourceTitle}
-                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n700 transition-colors hover:bg-glaze-accent-100 hover:text-glaze-accent-900"
+                      aria-label={ui.cardsIndex.sourceAria(cardLabel(card))}
+                      className="size-7 bg-glaze-n0 text-glaze-n700 [--glaze-hit-size:32px]"
                     >
                       <Code size={13} weight="bold" />
-                    </button>
-                    <a
+                    </Button>
+                    <LinkButton
                       href={`/view/cards/${card.slug}${locale === 'en' ? '?lang=en' : ''}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      external
+                      variant="secondary"
+                      size="icon"
                       title={ui.common.openInNewTab}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-glaze-n0 text-glaze-n700 no-underline transition-colors hover:bg-glaze-sky-100 hover:text-glaze-sky-900"
+                      aria-label={ui.cardsIndex.openAria(cardLabel(card))}
+                      className="size-7 bg-glaze-n0 text-glaze-n700 [--glaze-hit-size:32px]"
                     >
                       <ArrowSquareOut size={13} weight="bold" />
-                    </a>
+                    </LinkButton>
                   </div>
                 </div>
 
@@ -229,7 +241,7 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
       </main>
 
       <Dialog open={Boolean(inspectCard)} onOpenChange={(open) => !open && setInspectCard(null)}>
-        <DialogContent className="max-w-[760px]">
+        <SiteDialogContent className="max-w-[760px]">
           <DialogHeader>
             <DialogTitle>{inspectCard ? `${inspectCard.code} ${cardLabel(inspectCard)}` : ''}</DialogTitle>
             <DialogDescription>
@@ -244,30 +256,30 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
                 <CliCommand command={`shadcn@latest add @glaze/${inspectCard.slug}`} />
 
                 {inspectSource && inspectSource.props.length > 0 && (
-                  <div className="overflow-x-auto rounded-inner border border-glaze-n150">
-                    <table className="w-full border-collapse text-left text-xs">
-                      <thead>
-                        <tr className="border-b border-glaze-n150 bg-glaze-n25 text-glaze-n600">
-                          <th className="px-3 py-2">Prop</th>
-                          <th className="px-3 py-2">Type</th>
-                          <th className="px-3 py-2">Default</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-glaze-n50">
+                  <div className="overflow-hidden rounded-inner border border-glaze-n150">
+                    <Table density="compact" className="text-xs">
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Prop</TableHead>
+                          <TableHead>Type</TableHead>
+                          <TableHead>Default</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
                         {inspectSource.props.map((p) => (
-                          <tr key={p.name}>
-                            <td className="px-3 py-2 font-glaze-mono font-medium text-glaze-accent-700">
+                          <TableRow key={p.name}>
+                            <TableCell className="font-glaze-mono font-medium text-glaze-accent-700">
                               {p.name}
                               {p.required ? '*' : '?'}
-                            </td>
-                            <td className="px-3 py-2 font-glaze-mono text-glaze-sky-700">{p.type}</td>
-                            <td className="px-3 py-2 font-glaze-mono text-glaze-n700">
+                            </TableCell>
+                            <TableCell className="font-glaze-mono text-glaze-sky-700">{p.type}</TableCell>
+                            <TableCell className="font-glaze-mono text-glaze-n700">
                               {p.defaultValue || '—'}
-                            </td>
-                          </tr>
+                            </TableCell>
+                          </TableRow>
                         ))}
-                      </tbody>
-                    </table>
+                      </TableBody>
+                    </Table>
                   </div>
                 )}
 
@@ -279,20 +291,21 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
                 />
 
                 <div className="flex items-center justify-end">
-                  <a
+                  <LinkButton
                     href={`/r/${inspectCard.slug}.json`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-glaze-accent-700 no-underline hover:underline"
+                    external
+                    variant="ghost"
+                    size="sm"
+                    className="text-glaze-accent-700"
                   >
-                    <Copy size={12} />
-                    <span>Registry JSON</span>
-                  </a>
+                    Registry JSON
+                    <ArrowSquareOut size={13} weight="bold" />
+                  </LinkButton>
                 </div>
               </div>
             )}
           </DialogBody>
-        </DialogContent>
+        </SiteDialogContent>
       </Dialog>
     </div>
   )

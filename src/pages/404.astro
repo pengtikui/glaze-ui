@@ -1,19 +1,20 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import { LinkButton } from '@/docs/components/LinkButton'
 import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
 import { LOCALE_DETECT_EXPR } from '@/docs/i18n'
 
-// Redirect legacy paths to /<locale>/...: the old /zh prefix (now /zh-CN) and unprefixed docs paths
-// (e.g. /docs, /cards, /blocks, /pages, /icons). Adapt 404 copy to English when the path starts
-// with /en or the user prefers English.
+// Redirect to /<locale>/...: the old /zh prefix (now /zh-CN) and any unprefixed docs path (e.g. /docs,
+// /cards), so the header and the copy below end up in the same language. Adapt 404 copy to English when
+// the path starts with /en or the user prefers English.
 const NOT_FOUND_SCRIPT = `(function(){
   var p = location.pathname.replace(/\\/+$/, '') || '/';
   if (p === '/zh' || p.indexOf('/zh/') === 0) {
     location.replace('/zh-CN' + p.slice(3) + location.search + location.hash);
     return;
   }
-  var legacy = /^\\/(docs|cards|blocks|pages|icons)(\\/|$)/.test(p);
-  if (legacy) {
+  var unprefixed = !/^\\/(zh-CN|en|view|source|r|llms|404)(\\/|$)/.test(p) && p.indexOf('.') < 0;
+  if (unprefixed) {
     var l = ${LOCALE_DETECT_EXPR};
     location.replace('/' + l + p + location.search + location.hash);
     return;
@@ -39,20 +40,8 @@ const NOT_FOUND_SCRIPT = `(function(){
       <h1 class="m-0 font-glaze-display text-4xl font-bold tracking-tight text-glaze-n900">404</h1>
       <p id="nf-msg" class="m-0 mt-2 text-base text-glaze-n700">这个页面不存在。</p>
       <div class="mt-6 flex flex-wrap justify-center gap-2.5">
-        <a
-          id="nf-home"
-          href="/zh-CN"
-          class="inline-flex h-10 items-center rounded-full bg-glaze-inverse px-4 text-sm font-medium text-glaze-on-inverse no-underline hover:bg-glaze-inverse-hover"
-        >
-          返回首页
-        </a>
-        <a
-          id="nf-docs"
-          href="/zh-CN/docs"
-          class="inline-flex h-10 items-center rounded-full bg-glaze-n50 px-4 text-sm font-medium text-glaze-n900 no-underline hover:bg-glaze-n100"
-        >
-          看文档
-        </a>
+        <LinkButton id="nf-home" href="/zh-CN">返回首页</LinkButton>
+        <LinkButton id="nf-docs" href="/zh-CN/docs" variant="secondary">看文档</LinkButton>
       </div>
     </div>
   </main>

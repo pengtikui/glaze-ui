@@ -8,25 +8,34 @@
  *
  * Bound once on `document`, so it keeps working across `<ClientRouter />` navigations.
  */
-const COPIED_MS = 1600
+const STATUS_MS = 1600
+const timers = new WeakMap<HTMLElement, number>()
 
-function flashCopied(button: HTMLElement) {
+function flashStatus(button: HTMLElement, status: 'copied' | 'failed') {
   const label = button.querySelector<HTMLElement>('[data-copy-label]')
-  if (label && !label.dataset.labelIdle) label.dataset.labelIdle = label.textContent ?? ''
-  button.dataset.copied = 'true'
-  if (label?.dataset.labelDone) label.textContent = label.dataset.labelDone
-  window.setTimeout(() => {
-    delete button.dataset.copied
-    if (label?.dataset.labelIdle) label.textContent = label.dataset.labelIdle
-  }, COPIED_MS)
+  if (label) {
+    label.dataset.labelIdle ??= label.textContent ?? ''
+    label.textContent = (status === 'copied' ? label.dataset.labelCopied : label.dataset.labelFailed) ?? ''
+  }
+  button.dataset.copyStatus = status
+  // A second click restarts the countdown instead of being cut short by the first one
+  window.clearTimeout(timers.get(button))
+  timers.set(
+    button,
+    window.setTimeout(() => {
+      delete button.dataset.copyStatus
+      if (label) label.textContent = label.dataset.labelIdle ?? ''
+    }, STATUS_MS),
+  )
 }
 
-async function copy(text: string, button: HTMLElement) {
+async function copy(source: string | Promise<string>, button: HTMLElement) {
   try {
-    await navigator.clipboard.writeText(text)
-    flashCopied(button)
+    await navigator.clipboard.writeText(await source)
+    flashStatus(button, 'copied')
   } catch {
-    // Clipboard unavailable (insecure context / permission denied): leave the button as is.
+    // Clipboard unavailable (insecure context, permission denied) or the file failed to load
+    flashStatus(button, 'failed')
   }
 }
 
@@ -48,10 +57,10 @@ function onClick(event: MouseEvent) {
 
   const copyUrl = target.closest<HTMLElement>('[data-copy-url]')
   if (copyUrl?.dataset.copyUrl) {
-    void fetch(copyUrl.dataset.copyUrl)
-      .then((res) => (res.ok ? res.text() : Promise.reject(new Error(`HTTP ${res.status}`))))
-      .then((text) => copy(text, copyUrl))
-      .catch(() => {})
+    const text = fetch(copyUrl.dataset.copyUrl).then((res) =>
+      res.ok ? res.text() : Promise.reject(new Error(`HTTP ${res.status}`)),
+    )
+    void copy(text, copyUrl)
     return
   }
 

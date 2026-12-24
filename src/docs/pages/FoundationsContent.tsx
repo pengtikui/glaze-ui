@@ -16,6 +16,7 @@ import {
 import {
   Button,
   Grid,
+  HueTag,
   Input,
   Popover,
   PopoverContent,
@@ -55,8 +56,10 @@ import {
 } from '@/lib/tokens'
 import { cn } from 'cn'
 import { useTheme } from '@/lib/theme'
+import { SiteCopyButton } from '@/docs/components/SiteCopyButton'
 import { SiteThemeToggle } from '@/docs/components/SiteThemeToggle'
 import type { Locale } from '@/docs/i18n'
+import { useCopyWithToast } from '@/docs/lib/copy'
 import { useLocale } from '@/docs/router'
 
 export type FoundationsSection =
@@ -465,7 +468,7 @@ function SectionHeader({
 }
 
 function useCopyHex() {
-  const toast = useToast()
+  const copyWithToast = useCopyWithToast()
   const { copy } = useFoundationsLocale()
 
   return React.useCallback(
@@ -474,16 +477,14 @@ function useCopyHex() {
       const hex = token
         ? getComputedStyle(document.documentElement).getPropertyValue(token).trim() || value
         : value
-      navigator.clipboard?.writeText(hex).catch(() => {})
-      toast({ title: copy.copied(hex), description: name, status: 'normal' })
+      void copyWithToast(hex, copy.copied(hex), name)
     },
-    [copy, toast],
+    [copy, copyWithToast],
   )
 }
 
 function BentoPaletteCard({ palette }: { palette: BentoPalette }) {
   const { isEn, copy } = useFoundationsLocale()
-  const toast = useToast()
 
   const miniTiles: { tone: TileTone; span: string; label?: string }[] = [
     { tone: palette.hero, span: 'col-span-2', label: palette.hero },
@@ -505,16 +506,6 @@ function BentoPaletteCard({ palette }: { palette: BentoPalette }) {
   const pastelShare = Math.max(0, 90 - palette.whiteShare)
   const pastelSliceWidth = palette.tones.length ? pastelShare / palette.tones.length : 0
 
-  const copySnippet = () => {
-    const snippet = `BENTO_PALETTES['${palette.id}']`
-    navigator.clipboard?.writeText(snippet).catch(() => {})
-    toast({
-      title: copy.bentoCopied(palette.id),
-      description: `${palette.accentClass} · ${palette.tones.join(' / ')} · ${palette.hero}`,
-      status: 'normal',
-    })
-  }
-
   return (
     <div
       className={cn(
@@ -528,21 +519,20 @@ function BentoPaletteCard({ palette }: { palette: BentoPalette }) {
             <span className="text-base font-semibold text-glaze-n900">
               {isEn ? palette.en : palette.cn}
             </span>
-            <span className="rounded-full bg-glaze-accent-100 px-2.5 py-0.5 text-2xs font-medium text-glaze-accent-700">
+            <HueTag size="sm" className="text-2xs">
               {copy.bentoModeLabels[palette.mode]}
-            </span>
+            </HueTag>
           </div>
           <span className="font-glaze-mono text-xs text-glaze-n600">{palette.id}</span>
         </div>
 
-        <button
-          type="button"
-          onClick={copySnippet}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border-0 bg-glaze-n25 px-3 text-xs font-medium text-glaze-n700 transition-colors hover:bg-glaze-n50 hover:text-glaze-n900 cursor-pointer glaze-focus"
-        >
-          <Copy size={12} />
-          <span>{copy.bentoCopyHint}</span>
-        </button>
+        <SiteCopyButton
+          value={`BENTO_PALETTES['${palette.id}']`}
+          label={copy.bentoCopyHint}
+          toastTitle={copy.bentoCopied(palette.id)}
+          toastDescription={`${palette.accentClass} · ${palette.tones.join(' / ')} · ${palette.hero}`}
+          className="bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n50"
+        />
       </div>
 
       {/* Live 4-col mini Bento preview */}
@@ -752,7 +742,7 @@ export function FoundationsColorsSection() {
                 key={n.name}
                 type="button"
                 onClick={() => copyHex(isDarkTheme ? n.darkHex : n.hex, n.name)}
-                className="flex items-center gap-3 border-0 bg-transparent p-1.5 -m-1.5 rounded-control text-left hover:bg-glaze-n25 cursor-pointer transition-colors"
+                className="flex items-center gap-3 border-0 bg-transparent p-1.5 -m-1.5 glaze-focus rounded-control text-left hover:bg-glaze-n25 cursor-pointer transition-colors"
               >
                 <span
                   className="w-10 h-10 shrink-0 rounded-control"
@@ -820,7 +810,7 @@ export function FoundationsColorsSection() {
                   key={hex}
                   type="button"
                   onClick={() => copyHex(hex, copy.seriesColor(i + 1))}
-                  className="flex flex-col items-center gap-1.5 border-0 bg-transparent p-0 cursor-pointer"
+                  className="glaze-focus flex cursor-pointer flex-col items-center gap-1.5 rounded-control border-0 bg-transparent p-0"
                 >
                   <span
                     className="w-12.5 h-12.5 rounded-control hover:scale-105 transition-transform"
@@ -839,7 +829,7 @@ export function FoundationsColorsSection() {
                   key={hex}
                   type="button"
                   onClick={() => copyHex(hex, copy.categoricalColor(i + 1))}
-                  className="flex flex-col items-center gap-1.5 border-0 bg-transparent p-0 cursor-pointer"
+                  className="glaze-focus flex cursor-pointer flex-col items-center gap-1.5 rounded-control border-0 bg-transparent p-0"
                 >
                   <span
                     className="w-12.5 h-12.5 rounded-control hover:scale-105 transition-transform"
@@ -1363,7 +1353,12 @@ export function FoundationsMotionSection() {
           <span className="text-xs font-medium text-glaze-n600">{copy.switchLabel}</span>
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium">{motionSwitch ? copy.switchOn : copy.switchOff}</span>
-            <Switch hue="accent" checked={motionSwitch} onCheckedChange={setMotionSwitch} />
+            <Switch
+              hue="accent"
+              checked={motionSwitch}
+              onCheckedChange={setMotionSwitch}
+              aria-label={copy.switchLabel}
+            />
           </div>
         </div>
 

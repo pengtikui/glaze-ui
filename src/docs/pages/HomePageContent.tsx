@@ -46,6 +46,7 @@ import {
 import { AreaChart } from '@/components/ui/area-chart'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { useCopyToClipboard } from '@/components/ui/copy-button'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -58,6 +59,7 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import {
   AiToolCall,
   AiToolCallContent,
@@ -67,6 +69,7 @@ import {
 } from '@/components/ui/ai-tool-call'
 import { CliCommand } from '@/docs/components/CliCommand'
 import { GlazeLogo } from '@/docs/components/GlazeLogo'
+import { LinkButton } from '@/docs/components/LinkButton'
 import { MiniThumb } from '@/docs/components/MiniThumb'
 import {
   SITE_CONFIG,
@@ -76,6 +79,7 @@ import {
 } from '@/docs/data/site'
 import { localizePath, pickLocale, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
+import { useCopyWithToast } from '@/docs/lib/copy'
 import { useLocale } from '@/docs/router'
 import { PRESS_CLASS } from '@/lib/motion'
 import {
@@ -214,9 +218,10 @@ const HOME_COPY_ZH = {
     savedDescription: (hue: string, volume: number) => `${hue} · 音量 ${volume}%`,
     tryIt: '试一下',
     liveRequests: '实时请求',
+    accentAria: '强调色',
     requests: '请求量',
     aiAssistant: 'AI 助手',
-    aiComponents: '12 AI 组件',
+    aiComponents: (count: number) => `${count} 个 AI 组件`,
     view: '查看',
     icons: '图标',
     all: '全部',
@@ -246,6 +251,7 @@ const HOME_COPY_ZH = {
     tabsAria: '分类',
     tabs: { controls: '控件', charts: '图表', ai: 'AI', ops: '运维', social: '社交' },
     formControls: '表单控件',
+    switches: ['消息通知', '自动保存', '勿扰模式'],
     search: '搜索',
     submitted: '已提交',
     primary: '主按钮',
@@ -280,6 +286,7 @@ const HOME_COPY_ZH = {
     heading: '设计规范',
     all: '全部规范',
     paletteTitle: '9 种颜色 · 6 级深浅',
+    paletteAria: '颜色',
     paletteName: (cn: string, en: string) => `${cn} · ${en}`,
     copiedShade: (hue: string, step: number) => `已复制 ${hue} ${step}`,
     white: '白色 70%',
@@ -340,9 +347,10 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       savedDescription: (hue, volume) => `${hue} · Volume ${volume}%`,
       tryIt: 'Try it',
       liveRequests: 'Live requests',
+      accentAria: 'Accent color',
       requests: 'Requests',
       aiAssistant: 'AI Assistant',
-      aiComponents: '12 AI components',
+      aiComponents: (count) => `${count} AI components`,
       view: 'View',
       icons: 'Icons',
       all: 'All',
@@ -372,6 +380,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       tabsAria: 'Category',
       tabs: { controls: 'Controls', charts: 'Charts', ai: 'AI', ops: 'Ops', social: 'Social' },
       formControls: 'Form controls',
+      switches: ['Notifications', 'Autosave', 'Do not disturb'],
       search: 'Search',
       submitted: 'Submitted',
       primary: 'Primary',
@@ -406,6 +415,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       heading: 'Foundations',
       all: 'All foundations',
       paletteTitle: '9 colors · 6 shades',
+      paletteAria: 'Color',
       paletteName: (_cn, en) => en,
       copiedShade: (hue, step) => `Copied ${hue} ${step}`,
       white: 'White 70%',
@@ -487,11 +497,12 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
   const [intensity, setIntensity] = React.useState<number>(72)
   const [autoTint, setAutoTint] = React.useState<boolean>(true)
   const [heroChecks, setHeroChecks] = React.useState<Record<string, boolean>>({
-    accent: true,
+    borderless: true,
     pill: true,
     a11y: true,
   })
-  const [copiedHeroCli, setCopiedHeroCli] = React.useState(false)
+  const heroCli = useCopyToClipboard()
+  const copyText = useCopyWithToast()
 
   // Capabilities tab state
   const [capTab, setCapTab] = React.useState<CapabilityTab>('controls')
@@ -524,17 +535,14 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
 
   const checkedCount = Object.values(heroChecks).filter(Boolean).length
 
-  const copyText = (text: string, title: string) => {
-    navigator.clipboard?.writeText(text).catch(() => {})
-    toast({ title, description: text, status: 'normal' })
-  }
-
-  const handleCopyHeroCli = () => {
+  const handleCopyHeroCli = async () => {
     const cmd = 'npx shadcn@latest add @glaze/style'
-    navigator.clipboard?.writeText(cmd).catch(() => {})
-    setCopiedHeroCli(true)
-    toast({ title: ui.common.copiedCommandToast, description: cmd, status: 'normal' })
-    window.setTimeout(() => setCopiedHeroCli(false), 1600)
+    const result = await heroCli.copy(cmd)
+    toast({
+      title: result.ok ? ui.common.copiedCommandToast : ui.common.copyFailed,
+      description: cmd,
+      status: result.ok ? 'normal' : 'error',
+    })
   }
 
   return (
@@ -564,78 +572,63 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
 
           {/* Action Pills */}
           <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <a
-              href={L('/docs/installation')}
-              className={cn(
-                'inline-flex h-11 items-center gap-2 rounded-full bg-glaze-inverse px-5 text-base font-medium text-glaze-on-inverse no-underline hover:bg-glaze-inverse-hover',
-                PRESS_CLASS,
-              )}
-            >
-              <span>{copy.hero.getStarted}</span>
+            <LinkButton href={L('/docs/installation')} size="lg">
+              {copy.hero.getStarted}
               <ArrowRight size={15} weight="bold" />
-            </a>
+            </LinkButton>
 
-            <a
+            <LinkButton
               href={L('/docs/components')}
-              className={cn(
-                'inline-flex h-11 items-center gap-2 rounded-full bg-glaze-n0 px-5 text-base font-medium text-glaze-n900 no-underline hover:bg-glaze-n50',
-                PRESS_CLASS,
-              )}
+              variant="secondary"
+              size="lg"
+              className="bg-glaze-n0 hover:bg-glaze-n50"
             >
-              <span>{copy.hero.browseComponents}</span>
-            </a>
+              {copy.hero.browseComponents}
+            </LinkButton>
 
-            <button
-              type="button"
+            <Button
+              size="lg"
               onClick={handleCopyHeroCli}
-              className={cn(
-                'inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-full glaze-on-dark bg-glaze-ink px-5 font-glaze-mono text-sm text-glaze-n100 hover:brightness-110',
-                PRESS_CLASS,
-              )}
               aria-label={ui.common.copyCommandAria}
+              className="glaze-on-dark gap-2.5 bg-glaze-ink font-glaze-mono text-sm font-normal text-glaze-n100 hover:bg-glaze-ink hover:brightness-110"
             >
               <TerminalWindow size={15} className="text-glaze-accent-300" />
               <span className="hidden sm:inline">npx shadcn@latest add @glaze/style</span>
               <span className="sm:hidden">add @glaze/style</span>
-              {copiedHeroCli ? (
+              {heroCli.copied ? (
                 <Check size={14} weight="bold" className="text-glaze-accent-300" />
               ) : (
                 <Copy size={14} className="text-glaze-n500" />
               )}
-            </button>
+            </Button>
           </div>
         </div>
 
         {/* Accent picker: re-points `--glaze-accent-*` for the whole stage */}
         <div className={cn('flex flex-col gap-4', `glaze-accent-${activeHue}`)}>
-          <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
-            {HUE_LIST.map((h) => {
-              const selected = h.id === activeHue
-              return (
-                <button
-                  key={h.id}
-                  type="button"
-                  onClick={() => setActiveHue(h.id)}
-                  aria-pressed={selected}
-                  className={cn(
-                    'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-1.5 text-xs font-medium transition-all duration-200 sm:px-2.5',
-                    selected
-                      ? 'bg-glaze-n0 px-2.5 pr-3 text-glaze-n900 sm:pr-3.5'
-                      : 'bg-transparent text-glaze-n700 hover:bg-glaze-n0/70',
-                  )}
-                >
-                  <span
-                    className="h-3.5 w-3.5 rounded-full transition-transform"
-                    style={{
-                      backgroundColor: h[500],
-                      transform: selected ? 'scale(1.1)' : 'scale(1)',
-                    }}
-                  />
-                  {selected && <span>{hueName(h)}</span>}
-                </button>
-              )
-            })}
-          </div>
+          <ToggleGroup
+            size="sm"
+            value={[activeHue]}
+            onValueChange={([next]) => next && setActiveHue(next as PastelHue)}
+            aria-label={copy.stage.accentAria}
+            className="flex flex-wrap justify-center rounded-none bg-transparent p-0 sm:gap-1.5"
+          >
+            {HUE_LIST.map((h) => (
+              <ToggleGroupItem
+                key={h.id}
+                value={h.id}
+                aria-label={hueName(h)}
+                title={hueName(h)}
+                className="group bg-transparent px-1.5 hover:bg-glaze-n0/70 data-pressed:bg-glaze-n0 data-pressed:px-2.5 data-pressed:pr-3 data-pressed:text-glaze-n900 sm:px-2.5 sm:data-pressed:pr-3.5"
+              >
+                <span
+                  className="size-3.5 rounded-full transition-transform group-data-pressed:scale-110"
+                  style={{ backgroundColor: h[500] }}
+                />
+                {h.id === activeHue && <span>{hueName(h)}</span>}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
 
           {/* Live 4-column stage (70% white · 20% accent · 10% dark) */}
           <Grid>
@@ -763,7 +756,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
 
               <div className="flex items-center justify-between gap-2">
                 <HueTag hue="accent" size="xs">
-                  {copy.stage.aiComponents}
+                  {copy.stage.aiComponents(counts.aiComponents)}
                 </HueTag>
                 <a
                   href={L('/docs/components/ai-conversation')}
@@ -1211,9 +1204,9 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 ))}
               </div>
               <div className="flex items-center justify-between pt-1">
-                <Switch checked={switchA} onCheckedChange={setSwitchA} hue="accent" size="sm" />
-                <Switch checked={switchB} onCheckedChange={setSwitchB} hue="accent" size="sm" />
-                <Switch checked={switchC} onCheckedChange={setSwitchC} hue="accent" size="sm" />
+                <Switch checked={switchA} onCheckedChange={setSwitchA} aria-label={copy.capabilities.switches[0]} hue="accent" size="sm" />
+                <Switch checked={switchB} onCheckedChange={setSwitchB} aria-label={copy.capabilities.switches[1]} hue="accent" size="sm" />
+                <Switch checked={switchC} onCheckedChange={setSwitchC} aria-label={copy.capabilities.switches[2]} hue="accent" size="sm" />
               </div>
             </Tile>
           </Grid>
@@ -1432,29 +1425,25 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             </div>
 
             {/* 9 PastelHue Selector Pills */}
-            <div className="flex flex-wrap gap-1.5">
-              {HUE_LIST.map((h) => {
-                const selected = h.id === paletteHue
-                return (
-                  <button
-                    key={h.id}
-                    type="button"
-                    onClick={() => setPaletteHue(h.id)}
-                    className={cn(
-                      'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
-                      selected ? 'text-glaze-n900' : 'bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n150',
-                    )}
-                    style={selected ? { backgroundColor: h[100], color: h[900] } : undefined}
-                  >
-                    <span
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: h[500] }}
-                    />
-                    <span>{hueName(h)}</span>
-                  </button>
-                )
-              })}
-            </div>
+            <ToggleGroup
+              size="sm"
+              value={[paletteHue]}
+              onValueChange={([next]) => next && setPaletteHue(next as PastelHue)}
+              aria-label={copy.foundations.paletteAria}
+              className="flex flex-wrap gap-1.5 rounded-none bg-transparent p-0"
+            >
+              {HUE_LIST.map((h) => (
+                <ToggleGroupItem
+                  key={h.id}
+                  value={h.id}
+                  className="bg-glaze-n25"
+                  style={h.id === paletteHue ? { backgroundColor: h[100], color: h[900] } : undefined}
+                >
+                  <span className="size-2.5 rounded-full" style={{ backgroundColor: h[500] }} />
+                  {hueName(h)}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
 
             {/* 6-Shade Ramp */}
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -1467,7 +1456,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     type="button"
                     onClick={() => copyText(hex, copy.foundations.copiedShade(hueName(HUE_PALETTES[paletteHue]), step))}
                     className={cn(
-                      'group flex h-24 cursor-pointer flex-col justify-between rounded-inner p-3 text-left transition-transform hover:-translate-y-0.5',
+                      'glaze-focus group flex h-24 cursor-pointer flex-col justify-between rounded-inner p-3 text-left transition-transform hover:-translate-y-0.5',
                       PRESS_CLASS,
                     )}
                     style={{
@@ -1621,18 +1610,16 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                         @glaze/{page.registryName}
                       </span>
                     </div>
-                    <a
+                    <LinkButton
                       href={`/view/pages/${page.slug}${locale === 'en' ? '?lang=en' : ''}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={cn(
-                        'inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-glaze-n50 px-3.5 text-xs font-medium text-glaze-n900 no-underline transition-colors hover:bg-glaze-inverse hover:text-glaze-on-inverse',
-                        PRESS_CLASS,
-                      )}
+                      external
+                      variant="secondary"
+                      size="sm"
+                      className="gap-1 px-3.5"
                     >
-                      <span>{copy.gallery.preview}</span>
+                      {copy.gallery.preview}
                       <ArrowUpRight size={13} weight="bold" />
-                    </a>
+                    </LinkButton>
                   </div>
                 </div>
               )
@@ -1666,18 +1653,16 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                         @glaze/{block.slug}
                       </span>
                     </div>
-                    <a
+                    <LinkButton
                       href={`/view/blocks/${block.slug}${locale === 'en' ? '?lang=en' : ''}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={cn(
-                        'inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-glaze-n50 px-3.5 text-xs font-medium text-glaze-n900 no-underline transition-colors hover:bg-glaze-inverse hover:text-glaze-on-inverse',
-                        PRESS_CLASS,
-                      )}
+                      external
+                      variant="secondary"
+                      size="sm"
+                      className="gap-1 px-3.5"
                     >
-                      <span>{copy.gallery.preview}</span>
+                      {copy.gallery.preview}
                       <ArrowUpRight size={13} weight="bold" />
-                    </a>
+                    </LinkButton>
                   </div>
                 </div>
               )
@@ -1710,25 +1695,17 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           <div className="flex flex-col gap-3.5 lg:col-span-6">
             <CliCommand command="shadcn@latest add @glaze/style" />
             <div className="flex flex-wrap items-center gap-2.5">
-              <a
+              <LinkButton
                 href={L('/docs/installation')}
-                className={cn(
-                  'inline-flex h-10 items-center gap-2 rounded-full bg-glaze-n0 px-4 text-sm font-medium text-glaze-n900 no-underline hover:bg-glaze-n50',
-                  PRESS_CLASS,
-                )}
+                variant="secondary"
+                className="bg-glaze-n0 hover:bg-glaze-n50"
               >
-                <span>{copy.banner.installation}</span>
+                {copy.banner.installation}
                 <ArrowRight size={14} weight="bold" />
-              </a>
-              <a
-                href={L('/docs/ai-agent')}
-                className={cn(
-                  'inline-flex h-10 items-center gap-2 rounded-full bg-glaze-n0/15 px-4 text-sm font-medium text-glaze-n0 no-underline hover:bg-glaze-n0/25',
-                  PRESS_CLASS,
-                )}
-              >
-                <span>{copy.banner.forAi}</span>
-              </a>
+              </LinkButton>
+              <LinkButton href={L('/docs/ai-agent')} variant="dark-surface">
+                {copy.banner.forAi}
+              </LinkButton>
             </div>
           </div>
         </div>

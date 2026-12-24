@@ -1,0 +1,36 @@
+---
+import { StaticCopyButton } from '@/docs/components/StaticCopyButton'
+import { DEFAULT_LOCALE, type Locale } from '@/docs/i18n'
+
+/**
+ * Rendered Markdown. `markdown-body.ts` puts every fenced code block into the frame below (same
+ * markup as `CodeBlock.astro`) and lets wide tables scroll sideways.
+ */
+export interface Props {
+  locale?: Locale
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props
+---
+
+<div class="typeset typeset-docs docs-prose">
+  <slot />
+</div>
+
+<template data-md-code-frame>
+  <div
+    data-code-block
+    class="glaze-on-dark overflow-hidden rounded-inner bg-(--docs-code-surface) text-glaze-n100"
+  >
+    <div class="flex items-center justify-between border-b border-glaze-n0/10 px-4 py-2.5">
+      <span data-md-code-lang class="font-glaze-mono text-xs font-medium text-glaze-n400"></span>
+      <StaticCopyButton data-copy-code locale={locale} />
+    </div>
+    <div class="docs-codeblock-body docs-code-scroll overflow-auto"></div>
+  </div>
+</template>
+
+<script>
+  import '@/scripts/copy-actions'
+  import '@/scripts/markdown-body'
+</script>

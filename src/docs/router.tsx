@@ -67,6 +67,9 @@ export function RouterProvider({
     }
     const onHash = () => setHash(window.location.hash)
 
+    // The prerendered path can differ from the real one: 404.html answers for every unknown address
+    syncLocation()
+
     window.addEventListener('hashchange', onHash)
     window.addEventListener('popstate', syncLocation)
     document.addEventListener('astro:after-swap', syncLocation)
