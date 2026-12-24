@@ -373,19 +373,19 @@ export function BarChart({
           </>
         ) : (
           <>
-            {showXAxis && (
-              <XAxis
-                dataKey={xKey}
-                axisLine={false}
-                tickLine={false}
-                tickMargin={8}
-                tick={{ fill: theme.axisColor }}
-                tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
-                height={xTitle ? 52 : undefined}
-                label={chartAxisTitle(xTitle, 'bottom', theme.axisColor)}
-                {...xAxisProps}
-              />
-            )}
+            {/* Hidden rather than left out: the tooltip title, bands and markers still need its field */}
+            <XAxis
+              hide={!showXAxis}
+              dataKey={xKey}
+              axisLine={false}
+              tickLine={false}
+              tickMargin={8}
+              tick={{ fill: theme.axisColor }}
+              tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
+              height={xTitle ? 52 : undefined}
+              label={chartAxisTitle(xTitle, 'bottom', theme.axisColor)}
+              {...xAxisProps}
+            />
             {(showYAxis || valueDomain || yAxisProps) && (
               <YAxis
                 hide={!showYAxis}
@@ -449,7 +449,7 @@ export function BarChart({
         {brush && (
           <ChartBrush dataKey={xKey} tickFormatter={xTickFormatter} {...(brush === true ? undefined : brush)} />
         )}
-        <ChartZoom interaction={interaction} />
+        {zoomable && <ChartZoom interaction={interaction} />}
         {children}
       </RechartsBarChart>
     </ChartContainer>

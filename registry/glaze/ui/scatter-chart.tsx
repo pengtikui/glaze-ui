@@ -218,7 +218,6 @@ export function ScatterChart({
           {...yAxisProps}
         />
         {zKey && <ZAxis type="number" dataKey={zKey} range={zRange} />}
-        <ChartMarks bands={bands} annotations={annotations} markers={markers} />
         {showTooltip && (
           <ChartTooltip
             cursor={{ strokeDasharray: '3 3', stroke: theme.cursorStroke }}
@@ -252,6 +251,8 @@ export function ScatterChart({
             {labelKey && <ChartValueLabels dataKey={labelKey} />}
           </Scatter>
         ))}
+        {/* After the series: Recharts stacks marker points and scatter points on one layer, in document order */}
+        <ChartMarks bands={bands} annotations={annotations} markers={markers} />
         {children}
       </RechartsScatterChart>
     </ChartContainer>

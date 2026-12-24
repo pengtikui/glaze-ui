@@ -1,6 +1,6 @@
 # ComposedChart
 
-> Mixed bar, line, and area chart with dual Y-axis support.
+> Bars, lines, areas, and points in one chart, with dual Y axes, forecast ranges, a range slider, and drag to zoom.
 
 ## Installation (shadcn CLI)
 
@@ -379,22 +379,20 @@ export function ComposedChart({
           />
         )}
 
-        {showXAxis && (
-          <XAxis
-            type={isHorizontal ? 'number' : 'category'}
-            dataKey={isHorizontal ? undefined : xKey}
-            axisLine={false}
-            tickLine={false}
-            tickMargin={8}
-            tick={{ fill: theme.axisColor }}
-            tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
-            height={xTitle ? 52 : undefined}
-            label={chartAxisTitle(xTitle, 'bottom', theme.axisColor)}
-            {...xAxisProps}
-          />
-        )}
-
-        {!showXAxis && isHorizontal && <XAxis type="number" hide />}
+        {/* Hidden rather than left out: the tooltip title, bands and markers still need its field */}
+        <XAxis
+          hide={!showXAxis}
+          type={isHorizontal ? 'number' : 'category'}
+          dataKey={isHorizontal ? undefined : xKey}
+          axisLine={false}
+          tickLine={false}
+          tickMargin={8}
+          tick={{ fill: theme.axisColor }}
+          tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
+          height={xTitle ? 52 : undefined}
+          label={chartAxisTitle(xTitle, 'bottom', theme.axisColor)}
+          {...xAxisProps}
+        />
 
         <YAxis
           yAxisId="left"
@@ -449,8 +447,6 @@ export function ComposedChart({
             }
           />
         )}
-
-        <ChartMarks bands={bands} annotations={annotations} markers={markers} yAxisId="left" />
 
         {showTooltip && (
           <ChartTooltip
@@ -562,10 +558,12 @@ export function ComposedChart({
             </Line>
           )
         })}
+        {/* After the series: Recharts stacks marker points and scatter points on one layer, in document order */}
+        <ChartMarks bands={bands} annotations={annotations} markers={markers} yAxisId="left" />
         {brush && (
           <ChartBrush dataKey={xKey} tickFormatter={xTickFormatter} {...(brush === true ? undefined : brush)} />
         )}
-        <ChartZoom interaction={interaction} yAxisId="left" />
+        {zoomable && <ChartZoom interaction={interaction} yAxisId="left" />}
         {children}
       </RechartsComposedChart>
     </ChartContainer>

@@ -3137,7 +3137,7 @@ Data Matrix, Aztec, and PDF417 codes.
 
 ## Chart — `@glaze/chart`
 
-Chart container, tooltip, and legend that inherit colors from the enclosing card.
+Building blocks for your own Recharts charts: container, tooltip, legend, bands and markers, range slider, drag to zoom, and pattern fills.
 - Install: `npx shadcn@latest add @glaze/chart`
 - Import: `import { CHART_ANIMATION_DURATION, CHART_ANIMATION_EASING, usePrefersReducedMotion, referenceHeadroom, useChartAnimate, getChartTheme, useChartTheme, resolveSeriesColor, chartLegendOrder, formatChartValue, chartFill, useChart, ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartCenter, chartAxisTitle, ChartMarks, ChartBrush, ChartErrorBar, ChartValueLabels, useChartInteraction, ChartZoom, useChartHiddenKeys } from '@/components/ui/chart'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
@@ -3213,7 +3213,7 @@ Chart container, tooltip, and legend that inherit colors from the enclosing card
 
 ## LineChart — `@glaze/line-chart`
 
-Line chart supporting multiple series and reference lines.
+Line chart with forecast dashes, bands and markers, error bars, a range slider, drag to zoom, and synced charts.
 - Install: `npx shadcn@latest add @glaze/line-chart`
 - Import: `import { LineChart } from '@/components/ui/line-chart'`
 - Registry Deps: @glaze/chart, @glaze/tokens
@@ -3261,7 +3261,7 @@ Line chart supporting multiple series and reference lines.
 
 ## AreaChart — `@glaze/area-chart`
 
-Area chart supporting multiple and stacked series.
+Area chart with stacking, streams, value ranges, colors by sign, a range slider, drag to zoom, and synced charts.
 - Install: `npx shadcn@latest add @glaze/area-chart`
 - Import: `import { AreaChart } from '@/components/ui/area-chart'`
 - Registry Deps: @glaze/chart, @glaze/tokens
@@ -3311,7 +3311,7 @@ Area chart supporting multiple and stacked series.
 
 ## BarChart — `@glaze/bar-chart`
 
-Vertical and horizontal bar chart supporting grouped and stacked layouts.
+Vertical and horizontal bars with grouping, stacking, negative values, floating bars, error bars, a range slider, and drag to zoom.
 - Install: `npx shadcn@latest add @glaze/bar-chart`
 - Import: `import { BarChart } from '@/components/ui/bar-chart'`
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
@@ -3365,7 +3365,7 @@ Vertical and horizontal bar chart supporting grouped and stacked layouts.
 
 ## ComposedChart — `@glaze/composed-chart`
 
-Mixed bar, line, and area chart with dual Y-axis support.
+Bars, lines, areas, and points in one chart, with dual Y axes, forecast ranges, a range slider, and drag to zoom.
 - Install: `npx shadcn@latest add @glaze/composed-chart`
 - Import: `import { ComposedChart } from '@/components/ui/composed-chart'`
 - Registry Deps: @glaze/chart, @glaze/tokens
@@ -3414,7 +3414,7 @@ Mixed bar, line, and area chart with dual Y-axis support.
 
 ## PieChart — `@glaze/pie-chart`
 
-Pie and donut chart.
+Pie and donut chart with two rings, half circles, slice labels, and click to select.
 - Install: `npx shadcn@latest add @glaze/pie-chart`
 - Import: `import { PieChart } from '@/components/ui/pie-chart'`
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
@@ -3519,7 +3519,7 @@ Radar chart for comparing multi-dimensional series.
 
 ## ScatterChart — `@glaze/scatter-chart`
 
-Scatter plot and bubble chart.
+Scatter plot and bubble chart with fitted lines, point names, error bars, quadrants, and log axes.
 - Install: `npx shadcn@latest add @glaze/scatter-chart`
 - Import: `import { ScatterChart } from '@/components/ui/scatter-chart'`
 - Registry Deps: @glaze/chart, @glaze/tokens
@@ -3647,6 +3647,7 @@ Open-high-low-close candles with optional volume, moving averages, price lines, 
 - `showGrid: boolean` = `true`
 - `showXAxis: boolean` = `true`
 - `showYAxis: boolean` = `true`
+- `yAxisWidth: number | 'auto'` = `'auto'`
 - `showTooltip: boolean` = `true`
 - `brush: boolean | Omit<ChartBrushProps, 'dataKey'>` = `false` — Range slider below the chart; pass an object for the initial range, height and `onChange`
 - `zoomable: boolean` = `false` — Drag across the plot to zoom in; a reset button appears while zoomed

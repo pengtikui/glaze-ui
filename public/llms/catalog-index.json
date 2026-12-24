@@ -11568,7 +11568,7 @@
       "registryName": "chart",
       "exportName": "Chart",
       "category": "charts",
-      "summary": "Chart container, tooltip, and legend that inherit colors from the enclosing card.",
+      "summary": "Building blocks for your own Recharts charts: container, tooltip, legend, bands and markers, range slider, drag to zoom, and pattern fills.",
       "keywords": [
         "chart",
         "charts",
@@ -11582,12 +11582,12 @@
         "funnel",
         "bullet",
         "experiment",
-        "container",
-        "tooltip",
-        "legend",
-        "inherit",
-        "colors",
-        "enclosing"
+        "building",
+        "blocks",
+        "your",
+        "own",
+        "recharts",
+        "container"
       ]
     },
     {
@@ -11596,7 +11596,7 @@
       "registryName": "line-chart",
       "exportName": "LineChart",
       "category": "charts",
-      "summary": "Line chart supporting multiple series and reference lines.",
+      "summary": "Line chart with forecast dashes, bands and markers, error bars, a range slider, drag to zoom, and synced charts.",
       "keywords": [
         "line",
         "chart",
@@ -11611,11 +11611,11 @@
         "bullet",
         "experiment",
         "linechart",
-        "supporting",
-        "multiple",
-        "series",
-        "reference",
-        "lines"
+        "forecast",
+        "dashes",
+        "bands",
+        "markers",
+        "error"
       ]
     },
     {
@@ -11624,7 +11624,7 @@
       "registryName": "area-chart",
       "exportName": "AreaChart",
       "category": "charts",
-      "summary": "Area chart supporting multiple and stacked series.",
+      "summary": "Area chart with stacking, streams, value ranges, colors by sign, a range slider, drag to zoom, and synced charts.",
       "keywords": [
         "area",
         "chart",
@@ -11639,10 +11639,11 @@
         "bullet",
         "experiment",
         "areachart",
-        "supporting",
-        "multiple",
-        "stacked",
-        "series"
+        "stacking",
+        "streams",
+        "value",
+        "ranges",
+        "colors"
       ]
     },
     {
@@ -11651,7 +11652,7 @@
       "registryName": "bar-chart",
       "exportName": "BarChart",
       "category": "charts",
-      "summary": "Vertical and horizontal bar chart supporting grouped and stacked layouts.",
+      "summary": "Vertical and horizontal bars with grouping, stacking, negative values, floating bars, error bars, a range slider, and drag to zoom.",
       "keywords": [
         "bar",
         "chart",
@@ -11668,9 +11669,9 @@
         "barchart",
         "vertical",
         "horizontal",
-        "supporting",
-        "grouped",
-        "stacked"
+        "bars",
+        "grouping",
+        "stacking"
       ]
     },
     {
@@ -11679,7 +11680,7 @@
       "registryName": "composed-chart",
       "exportName": "ComposedChart",
       "category": "charts",
-      "summary": "Mixed bar, line, and area chart with dual Y-axis support.",
+      "summary": "Bars, lines, areas, and points in one chart, with dual Y axes, forecast ranges, a range slider, and drag to zoom.",
       "keywords": [
         "composed",
         "chart",
@@ -11695,10 +11696,10 @@
         "bullet",
         "experiment",
         "composedchart",
-        "mixed",
-        "dual",
-        "y-axis",
-        "support"
+        "bars",
+        "lines",
+        "areas",
+        "points"
       ]
     },
     {
@@ -11707,7 +11708,7 @@
       "registryName": "pie-chart",
       "exportName": "PieChart",
       "category": "charts",
-      "summary": "Pie and donut chart.",
+      "summary": "Pie and donut chart with two rings, half circles, slice labels, and click to select.",
       "keywords": [
         "pie",
         "chart",
@@ -11723,7 +11724,10 @@
         "bullet",
         "experiment",
         "piechart",
-        "donut"
+        "donut",
+        "two",
+        "rings",
+        "half"
       ]
     },
     {
@@ -11787,7 +11791,7 @@
       "registryName": "scatter-chart",
       "exportName": "ScatterChart",
       "category": "charts",
-      "summary": "Scatter plot and bubble chart.",
+      "summary": "Scatter plot and bubble chart with fitted lines, point names, error bars, quadrants, and log axes.",
       "keywords": [
         "scatter",
         "chart",
@@ -11804,7 +11808,9 @@
         "experiment",
         "scatterchart",
         "plot",
-        "bubble"
+        "bubble",
+        "fitted",
+        "lines"
       ]
     },
     {

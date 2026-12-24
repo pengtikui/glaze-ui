@@ -1,6 +1,6 @@
 # AreaChart
 
-> Area chart supporting multiple and stacked series.
+> Area chart with stacking, streams, value ranges, colors by sign, a range slider, drag to zoom, and synced charts.
 
 ## Installation (shadcn CLI)
 
@@ -394,21 +394,21 @@ export function AreaChart({
           <CartesianGrid vertical={false} stroke={theme.gridColor} />
         )}
 
-        {showXAxis && (
-          <XAxis
-            dataKey={xKey}
-            ticks={xAxisTicks}
-            axisLine={false}
-            tickLine={false}
-            tickMargin={8}
-            padding={{ left: 6, right: 6 }}
-            tick={{ fill: theme.axisColor }}
-            tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
-            height={xTitle ? 52 : undefined}
-            label={chartAxisTitle(xTitle, 'bottom', theme.axisColor)}
-            {...xAxisProps}
-          />
-        )}
+        {/* Hidden rather than left out: the tooltip title, bands and markers still need its field */}
+        <XAxis
+          hide={!showXAxis}
+          dataKey={xKey}
+          ticks={xAxisTicks}
+          axisLine={false}
+          tickLine={false}
+          tickMargin={8}
+          padding={{ left: 6, right: 6 }}
+          tick={{ fill: theme.axisColor }}
+          tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
+          height={xTitle ? 52 : undefined}
+          label={chartAxisTitle(xTitle, 'bottom', theme.axisColor)}
+          {...xAxisProps}
+        />
 
         {(showYAxis || stacked === 'stream' || Boolean(referenceLine || yDomain || yAxisProps)) && (
           <YAxis
@@ -511,7 +511,7 @@ export function AreaChart({
         {brush && (
           <ChartBrush dataKey={xKey} tickFormatter={xTickFormatter} {...(brush === true ? undefined : brush)} />
         )}
-        <ChartZoom interaction={interaction} />
+        {zoomable && <ChartZoom interaction={interaction} />}
         {children}
       </RechartsAreaChart>
     </ChartContainer>

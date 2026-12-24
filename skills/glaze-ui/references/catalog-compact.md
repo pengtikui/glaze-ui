@@ -492,15 +492,15 @@
 - `matrix-code` (`MatrixCode`): Data Matrix, Aztec, and PDF417 codes.
 
 ### UI — Charts & DataViz
-- `chart` (`Chart`): Chart container, tooltip, and legend that inherit colors from the enclosing card.
-- `line-chart` (`LineChart`): Line chart supporting multiple series and reference lines.
-- `area-chart` (`AreaChart`): Area chart supporting multiple and stacked series.
-- `bar-chart` (`BarChart`): Vertical and horizontal bar chart supporting grouped and stacked layouts.
-- `composed-chart` (`ComposedChart`): Mixed bar, line, and area chart with dual Y-axis support.
-- `pie-chart` (`PieChart`): Pie and donut chart.
+- `chart` (`Chart`): Building blocks for your own Recharts charts: container, tooltip, legend, bands and markers, range slider, drag to zoom, and pattern fills.
+- `line-chart` (`LineChart`): Line chart with forecast dashes, bands and markers, error bars, a range slider, drag to zoom, and synced charts.
+- `area-chart` (`AreaChart`): Area chart with stacking, streams, value ranges, colors by sign, a range slider, drag to zoom, and synced charts.
+- `bar-chart` (`BarChart`): Vertical and horizontal bars with grouping, stacking, negative values, floating bars, error bars, a range slider, and drag to zoom.
+- `composed-chart` (`ComposedChart`): Bars, lines, areas, and points in one chart, with dual Y axes, forecast ranges, a range slider, and drag to zoom.
+- `pie-chart` (`PieChart`): Pie and donut chart with two rings, half circles, slice labels, and click to select.
 - `radial-chart` (`RadialChart`): Multi-ring radial progress chart and semi-circular gauge.
 - `radar-chart` (`RadarChart`): Radar chart for comparing multi-dimensional series.
-- `scatter-chart` (`ScatterChart`): Scatter plot and bubble chart.
+- `scatter-chart` (`ScatterChart`): Scatter plot and bubble chart with fitted lines, point names, error bars, quadrants, and log axes.
 - `spark-chart` (`SparkChart`): Axis-free sparkline chart designed to sit inside cards.
 - `bullet-chart` (`BulletChart`): Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.
 - `waterfall-chart` (`WaterfallChart`): Waterfall bridge chart with cumulative totals colored by trend direction.

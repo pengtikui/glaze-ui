@@ -229,21 +229,21 @@ export function LineChart({
           />
         )}
 
-        {showXAxis && (
-          <XAxis
-            dataKey={xKey}
-            ticks={xAxisTicks}
-            axisLine={false}
-            tickLine={false}
-            tickMargin={8}
-            padding={{ left: 6, right: 6 }}
-            tick={{ fill: theme.axisColor }}
-            tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
-            height={xTitle ? 52 : undefined}
-            label={chartAxisTitle(xTitle, 'bottom', theme.axisColor)}
-            {...xAxisProps}
-          />
-        )}
+        {/* Hidden rather than left out: the tooltip title, bands and markers still need its field */}
+        <XAxis
+          hide={!showXAxis}
+          dataKey={xKey}
+          ticks={xAxisTicks}
+          axisLine={false}
+          tickLine={false}
+          tickMargin={8}
+          padding={{ left: 6, right: 6 }}
+          tick={{ fill: theme.axisColor }}
+          tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
+          height={xTitle ? 52 : undefined}
+          label={chartAxisTitle(xTitle, 'bottom', theme.axisColor)}
+          {...xAxisProps}
+        />
 
         {(showYAxis || Boolean(referenceLine || yDomain || yAxisProps)) && (
           <YAxis
@@ -337,7 +337,7 @@ export function LineChart({
         {brush && (
           <ChartBrush dataKey={xKey} tickFormatter={xTickFormatter} {...(brush === true ? undefined : brush)} />
         )}
-        <ChartZoom interaction={interaction} />
+        {zoomable && <ChartZoom interaction={interaction} />}
         {children}
       </RechartsLineChart>
     </ChartContainer>

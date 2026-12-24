@@ -3058,7 +3058,7 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
-      "description": "Chart container, tooltip, and legend that inherit colors from the enclosing card.",
+      "description": "Building blocks for your own Recharts charts: container, tooltip, legend, bands and markers, range slider, drag to zoom, and pattern fills.",
       "dependencies": [
         "@phosphor-icons/react",
         "cn",
@@ -3083,7 +3083,7 @@
       "name": "line-chart",
       "type": "registry:ui",
       "title": "LineChart",
-      "description": "Line chart supporting multiple series and reference lines.",
+      "description": "Line chart with forecast dashes, bands and markers, error bars, a range slider, drag to zoom, and synced charts.",
       "dependencies": [
         "cn",
         "recharts"
@@ -3106,7 +3106,7 @@
       "name": "area-chart",
       "type": "registry:ui",
       "title": "AreaChart",
-      "description": "Area chart supporting multiple and stacked series.",
+      "description": "Area chart with stacking, streams, value ranges, colors by sign, a range slider, drag to zoom, and synced charts.",
       "dependencies": [
         "cn",
         "recharts"
@@ -3129,7 +3129,7 @@
       "name": "bar-chart",
       "type": "registry:ui",
       "title": "BarChart",
-      "description": "Vertical and horizontal bar chart supporting grouped and stacked layouts.",
+      "description": "Vertical and horizontal bars with grouping, stacking, negative values, floating bars, error bars, a range slider, and drag to zoom.",
       "dependencies": [
         "cn",
         "recharts"
@@ -3153,7 +3153,7 @@
       "name": "composed-chart",
       "type": "registry:ui",
       "title": "ComposedChart",
-      "description": "Mixed bar, line, and area chart with dual Y-axis support.",
+      "description": "Bars, lines, areas, and points in one chart, with dual Y axes, forecast ranges, a range slider, and drag to zoom.",
       "dependencies": [
         "cn",
         "recharts"
@@ -3176,7 +3176,7 @@
       "name": "pie-chart",
       "type": "registry:ui",
       "title": "PieChart",
-      "description": "Pie and donut chart.",
+      "description": "Pie and donut chart with two rings, half circles, slice labels, and click to select.",
       "dependencies": [
         "cn",
         "recharts"
@@ -3247,7 +3247,7 @@
       "name": "scatter-chart",
       "type": "registry:ui",
       "title": "ScatterChart",
-      "description": "Scatter plot and bubble chart.",
+      "description": "Scatter plot and bubble chart with fitted lines, point names, error bars, quadrants, and log axes.",
       "dependencies": [
         "cn",
         "recharts"

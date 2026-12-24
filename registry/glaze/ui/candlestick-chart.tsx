@@ -52,6 +52,7 @@ export interface CandlestickChartProps extends Omit<React.ComponentProps<'div'>,
   showGrid?: boolean
   showXAxis?: boolean
   showYAxis?: boolean
+  yAxisWidth?: number | 'auto'
   showTooltip?: boolean
   /** Range slider below the chart; pass an object for the initial range, height and `onChange` */
   brush?: boolean | Omit<ChartBrushProps, 'dataKey'>
@@ -92,6 +93,7 @@ export function CandlestickChart({
   showGrid = true,
   showXAxis = true,
   showYAxis = true,
+  yAxisWidth = 'auto',
   showTooltip = true,
   brush = false,
   zoomable = false,
@@ -203,7 +205,7 @@ export function CandlestickChart({
           yAxisId="price"
           hide={!showYAxis}
           orientation="right"
-          width="auto"
+          width={yAxisWidth}
           domain={domain}
           ticks={prices.length ? getNiceTickValues([low, high], 5).filter((t) => t >= low - (high - low) * 0.05) : undefined}
           allowDataOverflow
@@ -256,7 +258,7 @@ export function CandlestickChart({
         {brush && (
           <ChartBrush dataKey="time" tickFormatter={xTickFormatter} {...(brush === true ? undefined : brush)} />
         )}
-        <ChartZoom interaction={interaction} yAxisId="price" />
+        {zoomable && <ChartZoom interaction={interaction} yAxisId="price" />}
       </RechartsComposedChart>
     </ChartContainer>
   )

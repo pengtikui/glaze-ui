@@ -293,6 +293,8 @@ export function ChartContainer({
           "[&_.recharts-tooltip-cursor[stroke='#ccc']]:stroke-(--chart-cursor) [&_.recharts-rectangle.recharts-tooltip-cursor[fill='#ccc']]:fill-(--chart-cursor-fill)",
           // Range slider: rounded track without Recharts' default outline
           '[&_.recharts-brush>rect]:[rx:8px] [&_.recharts-brush>rect:first-child]:stroke-none [&_.recharts-brush-texts_text]:fill-(--chart-axis) [&_.recharts-brush-texts_text]:text-xs',
+          // Drag to zoom: the cursor shows that the plot can be selected; Recharts sets an inline cursor
+          '[&_.recharts-wrapper:has([data-slot=chart-zoom])]:cursor-crosshair!',
           className,
         )}
         style={
@@ -914,8 +916,9 @@ export interface ChartInteractionOptions<Row extends object> {
 export interface ChartInteraction<Row extends object> {
   /** Data of the zoomed range */
   data: readonly Row[]
-  /** Mouse handlers for the Recharts chart */
+  /** Mouse handlers and event settings for the Recharts chart */
   handlers: {
+    throttledEvents?: never[]
     onMouseDown?: (state: MouseHandlerDataParam) => void
     onMouseMove?: (state: MouseHandlerDataParam) => void
     onMouseUp?: () => void
@@ -925,6 +928,10 @@ export interface ChartInteraction<Row extends object> {
   zoomed: boolean
   reset: () => void
 }
+
+// Recharts updates the active point one frame after the mouse moves. A tap sends the move and the click
+// at once, so a delayed update would report the point of the previous tap.
+const UNTHROTTLED: never[] = []
 
 /** Drag-to-zoom and point clicks of a Cartesian chart; render `<ChartZoom>` inside the chart */
 export function useChartInteraction<Row extends object>({
@@ -957,7 +964,8 @@ export function useChartInteraction<Row extends object>({
     return () => window.removeEventListener('mouseup', cancel)
   }, [dragging])
 
-  const handlers: ChartInteraction<Row>['handlers'] = {}
+  const handlers: ChartInteraction<Row>['handlers'] =
+    zoomable || onPointClick ? { throttledEvents: UNTHROTTLED } : {}
   if (zoomable) {
     handlers.onMouseDown = (state) => {
       dragged.current = false
@@ -1011,7 +1019,7 @@ export function ChartZoom({
   const area = usePlotArea()
   const { selection, zoomed, reset } = interaction
   return (
-    <>
+    <g data-slot="chart-zoom">
       {selection && (
         <ReferenceArea
           {...(yAxisId === undefined ? undefined : { yAxisId })}
@@ -1039,7 +1047,7 @@ export function ChartZoom({
           </button>
         </foreignObject>
       )}
-    </>
+    </g>
   )
 }
 

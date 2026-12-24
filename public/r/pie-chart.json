@@ -3,7 +3,7 @@
   "name": "pie-chart",
   "type": "registry:ui",
   "title": "PieChart",
-  "description": "Pie and donut chart.",
+  "description": "Pie and donut chart with two rings, half circles, slice labels, and click to select.",
   "dependencies": [
     "cn",
     "recharts"

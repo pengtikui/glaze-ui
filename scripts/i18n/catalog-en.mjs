@@ -764,22 +764,22 @@ export const COMPONENTS_EN = {
   },
   // 11. Charts & DataViz (17)
   chart: {
-    description: 'Chart container, tooltip, and legend that inherit colors from the enclosing card.',
+    description: 'Building blocks for your own Recharts charts: container, tooltip, legend, bands and markers, range slider, drag to zoom, and pattern fills.',
   },
   'line-chart': {
-    description: 'Line chart supporting multiple series and reference lines.',
+    description: 'Line chart with forecast dashes, bands and markers, error bars, a range slider, drag to zoom, and synced charts.',
   },
   'area-chart': {
-    description: 'Area chart supporting multiple and stacked series.',
+    description: 'Area chart with stacking, streams, value ranges, colors by sign, a range slider, drag to zoom, and synced charts.',
   },
   'bar-chart': {
-    description: 'Vertical and horizontal bar chart supporting grouped and stacked layouts.',
+    description: 'Vertical and horizontal bars with grouping, stacking, negative values, floating bars, error bars, a range slider, and drag to zoom.',
   },
   'composed-chart': {
-    description: 'Mixed bar, line, and area chart with dual Y-axis support.',
+    description: 'Bars, lines, areas, and points in one chart, with dual Y axes, forecast ranges, a range slider, and drag to zoom.',
   },
   'pie-chart': {
-    description: 'Pie and donut chart.',
+    description: 'Pie and donut chart with two rings, half circles, slice labels, and click to select.',
   },
   'radial-chart': {
     description: 'Multi-ring radial progress chart and semi-circular gauge.',
@@ -788,7 +788,7 @@ export const COMPONENTS_EN = {
     description: 'Radar chart for comparing multi-dimensional series.',
   },
   'scatter-chart': {
-    description: 'Scatter plot and bubble chart.',
+    description: 'Scatter plot and bubble chart with fitted lines, point names, error bars, quadrants, and log axes.',
   },
   'spark-chart': {
     description: 'Axis-free sparkline chart designed to sit inside cards.',

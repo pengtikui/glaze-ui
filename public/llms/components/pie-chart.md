@@ -1,6 +1,6 @@
 # PieChart
 
-> Pie and donut chart.
+> Pie and donut chart with two rings, half circles, slice labels, and click to select.
 
 ## Installation (shadcn CLI)
 

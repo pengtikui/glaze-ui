@@ -2,27 +2,41 @@ import * as React from 'react'
 import {
   Area,
   AreaChart as RechartsAreaChart,
+  Bar,
+  BarChart as RechartsBarChart,
   CartesianGrid,
   Cell,
+  Line,
+  LineChart as RechartsLineChart,
   Pie,
   PieChart as RechartsPieChart,
   ReferenceArea,
   ReferenceLine,
   XAxis,
+  YAxis,
 } from 'recharts'
 import { AreaChart } from '@/components/ui/area-chart'
 import { BarChart } from '@/components/ui/bar-chart'
 import { BulletChart } from '@/components/ui/bullet-chart'
 import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
 import {
+  chartAxisTitle,
+  ChartBrush,
   ChartCenter,
   ChartContainer,
+  ChartErrorBar,
+  chartFill,
   ChartLegend,
   ChartLegendContent,
+  ChartMarks,
   ChartTooltip,
   ChartTooltipContent,
+  ChartValueLabels,
+  ChartZoom,
   useChartHiddenKeys,
+  useChartInteraction,
   type ChartConfig,
+  type ChartPattern,
 } from '@/components/ui/chart'
 import { ComposedChart } from '@/components/ui/composed-chart'
 import { FunnelChart } from '@/components/ui/funnel-chart'
@@ -34,7 +48,7 @@ import { GaugeChart, RadialChart } from '@/components/ui/radial-chart'
 import { SankeyChart } from '@/components/ui/sankey-chart'
 import { ScatterChart } from '@/components/ui/scatter-chart'
 import { SparkChart } from '@/components/ui/spark-chart'
-import { SunburstChart } from '@/components/ui/sunburst-chart'
+import { SunburstChart, type SunburstNode } from '@/components/ui/sunburst-chart'
 import { Tile } from '@/components/ui/tile'
 import { TreemapChart } from '@/components/ui/treemap-chart'
 import { WaterfallChart } from '@/components/ui/waterfall-chart'
@@ -92,11 +106,20 @@ const LOAD_DATA = Array.from({ length: 48 }, (_, i) => {
 })
 
 const TRIAL_DATA = [
-  { day: '第 1 天', score: 42, error: 6 },
-  { day: '第 3 天', score: 51, error: 5 },
-  { day: '第 7 天', score: 63, error: [4, 7] },
-  { day: '第 14 天', score: 70, error: 4 },
-  { day: '第 28 天', score: 74, error: 3 },
+  { day: '第 1 天', score: 42, control: 40, error: 6 },
+  { day: '第 3 天', score: 51, control: 44, error: 5 },
+  { day: '第 7 天', score: 63, control: 49, error: [4, 7] },
+  { day: '第 14 天', score: 70, control: 52, error: 4 },
+  { day: '第 28 天', score: 74, control: 53, error: 3 },
+]
+
+const GAP_DATA = [
+  { hour: '08:00', p95: 22 },
+  { hour: '10:00', p95: 26 },
+  { hour: '12:00', p95: null },
+  { hour: '14:00', p95: 34 },
+  { hour: '16:00', p95: 29 },
+  { hour: '18:00', p95: 24 },
 ]
 
 /** Uneven sampling: a time scale keeps the real distances */
@@ -194,6 +217,19 @@ const SKU_DATA = [
   { name: '睡袋', price: 329, sales: 160, pe: 20, se: 30 },
 ]
 
+/** Feature adoption spans four orders of magnitude, which only a log scale spreads out */
+const ADOPTION_DATA = [
+  { name: '报表订阅', users: 320, retention: 62 },
+  { name: '批量导入', users: 1800, retention: 48 },
+  { name: '自动化', users: 5200, retention: 71 },
+  { name: '移动端', users: 46000, retention: 39 },
+  { name: '搜索', users: 380000, retention: 66 },
+]
+
+const PATTERNS: ChartPattern[] = ['diagonal', 'crosshatch', 'horizontal', 'vertical', 'grid', 'dots', 'zigzag']
+const PATTERN_DATA = [{ diagonal: 92, crosshatch: 84, horizontal: 77, vertical: 70, grid: 62, dots: 55, zigzag: 48 }]
+const PATTERN_CONFIG = Object.fromEntries(PATTERNS.map((name) => [name, { label: name }])) satisfies ChartConfig
+
 const BUDGET_TREE = [
   {
     name: '研发',
@@ -264,6 +300,12 @@ const CANDLES = Array.from({ length: 44 }, (_, i) => i).reduce<CandlestickPoint[
   return list
 }, [])
 
+/** Net money flow of each candle, following the direction of its price */
+const FLOW_DATA = CANDLES.map((c, i) => ({
+  time: c.time,
+  flow: Math.round((c.close - c.open) * 320 + (((i * 31) % 9) - 4) * 40),
+}))
+
 function SelectableDonut() {
   const [active, setActive] = React.useState(1)
   const item = PIE_DATA[active]!
@@ -283,6 +325,13 @@ const TRAFFIC_CONFIG = {
   outbound: { label: '出站流量', unit: 'MB/s' },
   cache: { label: '边缘缓存', unit: 'MB/s' },
 } satisfies ChartConfig
+
+const LOAD_CONFIG = { requests: { label: '请求数', unit: '次/秒' } } satisfies ChartConfig
+const P95_CONFIG = { p95: { label: 'P95 延迟', unit: 'ms' } } satisfies ChartConfig
+const TRIAL_CONFIG = { score: { label: '记忆得分', unit: '分' } } satisfies ChartConfig
+
+const sunburstTotal = (node: SunburstNode): number =>
+  node.children?.reduce((sum, child) => sum + sunburstTotal(child), 0) ?? node.value ?? 0
 
 function ChartLegendToggleDemo() {
   const [hiddenKeys, toggleKey] = useChartHiddenKeys()
@@ -312,6 +361,125 @@ function ChartLegendToggleDemo() {
         ))}
       </RechartsAreaChart>
     </ChartContainer>
+  )
+}
+
+function ChartBrushDemo() {
+  const [range, setRange] = React.useState({ startIndex: 12, endIndex: 36 })
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <span className="text-sm font-medium text-glaze-n700 tabular-nums">
+        {LOAD_DATA[range.startIndex]?.hour} – {LOAD_DATA[range.endIndex]?.hour}
+      </span>
+      <ChartContainer config={LOAD_CONFIG} className="h-60">
+        <RechartsAreaChart data={LOAD_DATA} margin={{ top: 8, right: 12, left: 12 }}>
+          <CartesianGrid vertical={false} strokeDasharray="3 4" />
+          <XAxis dataKey="hour" axisLine={false} tickLine={false} tickMargin={8} />
+          <ChartTooltip />
+          <Area
+            dataKey="requests"
+            type="monotone"
+            stroke="var(--color-requests)"
+            fill="var(--color-requests)"
+            fillOpacity={0.16}
+            strokeWidth={2}
+          />
+          <ChartBrush dataKey="hour" startIndex={12} endIndex={36} onChange={setRange} />
+        </RechartsAreaChart>
+      </ChartContainer>
+    </div>
+  )
+}
+
+function ChartZoomDemo() {
+  const [picked, setPicked] = React.useState(LOAD_DATA[20]!)
+  const interaction = useChartInteraction({ data: LOAD_DATA, zoomable: true, onPointClick: setPicked })
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <span className="text-sm font-medium text-glaze-n700 tabular-nums">
+        {picked.hour} · {picked.requests} 次/秒
+      </span>
+      <ChartContainer config={LOAD_CONFIG} className="h-60">
+        <RechartsBarChart data={interaction.data} margin={{ top: 8, right: 12, left: 12 }} {...interaction.handlers}>
+          <CartesianGrid vertical={false} strokeDasharray="3 4" />
+          <XAxis dataKey="hour" axisLine={false} tickLine={false} tickMargin={8} />
+          <ChartTooltip />
+          <Bar dataKey="requests" fill="var(--color-requests)" radius={[3, 3, 0, 0]} />
+          <ChartZoom interaction={interaction} />
+        </RechartsBarChart>
+      </ChartContainer>
+    </div>
+  )
+}
+
+function SelectablePointDemo() {
+  const [index, setIndex] = React.useState(2)
+  const row = TRAFFIC_DATA[index]!
+  return (
+    <LineChart
+      data={TRAFFIC_DATA}
+      xKey="month"
+      showDots
+      margin={{ top: 28, right: 36, left: 36 }}
+      markers={[{ x: row.month, y: row.inbound, label: `${row.inbound} MB/s` }]}
+      onPointClick={(_, next) => setIndex(next)}
+      series={[{ dataKey: 'inbound', label: '入站流量', unit: 'MB/s' }]}
+    />
+  )
+}
+
+function SelectableBarDemo() {
+  const [index, setIndex] = React.useState(2)
+  const row = REVENUE_DATA[index]!
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <span className="flex items-baseline gap-2">
+        <span className="font-glaze-display text-2xl font-semibold text-glaze-n900">{row.enterprise} 万</span>
+        <span className="text-sm text-glaze-n600">{row.quarter}</span>
+      </span>
+      <BarChart
+        data={REVENUE_DATA}
+        xKey="quarter"
+        className="h-48"
+        highlightIndex={index}
+        onPointClick={(_, next) => setIndex(next)}
+        series={[{ dataKey: 'enterprise', label: '企业订阅', unit: '万' }]}
+      />
+    </div>
+  )
+}
+
+function SelectableScatterDemo() {
+  const [picked, setPicked] = React.useState(SKU_DATA[3]!)
+  return (
+    <ScatterChart
+      className="h-60"
+      xKey="price"
+      yKey="sales"
+      xLabel="单价"
+      yLabel="月销量"
+      xUnit="元"
+      yUnit="件"
+      showLegend={false}
+      xDomain={[0, 500]}
+      xAxisProps={{ ticks: [0, 100, 200, 300, 400, 500] }}
+      yDomain={[0, 1000]}
+      markers={[{ x: picked.price, y: picked.sales, label: picked.name, hue: 'coral' }]}
+      onPointClick={(row) => setPicked(row as typeof picked)}
+      series={[{ name: '商品', data: SKU_DATA }]}
+    />
+  )
+}
+
+function SelectableSunburstDemo() {
+  const [node, setNode] = React.useState<SunburstNode>(EXPENSE_RINGS[0]!)
+  return (
+    <SunburstChart
+      data={EXPENSE_RINGS}
+      centerValue={`¥${sunburstTotal(node).toLocaleString('en-US')}`}
+      centerLabel={node.name}
+      onNodeClick={setNode}
+    />
   )
 }
 
@@ -636,6 +804,217 @@ export function Example() {
     >
       <ChartTooltip defaultIndex={3} content={<ChartTooltipContent showPercent showTotal />} />
     </AreaChart>
+  )
+}`,
+      },
+      {
+        id: 'patterns',
+        title: '填充图案',
+        description: 'chartFill 把颜色画成图案，不靠颜色也能区分序列。',
+        align: 'start',
+        render: () => (
+          <ChartContainer config={PATTERN_CONFIG} className="h-60">
+            <RechartsBarChart data={PATTERN_DATA} margin={{ top: 24 }} barGap={12}>
+              <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+              {PATTERNS.map((name) => (
+                <Bar key={name} dataKey={name} radius={[8, 8, 0, 0]} fill={chartFill(`var(--color-${name})`, name)}>
+                  <ChartValueLabels dataKey={name} formatter={() => name} />
+                </Bar>
+              ))}
+            </RechartsBarChart>
+          </ChartContainer>
+        ),
+        code: `import { Bar, BarChart } from 'recharts'
+import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartValueLabels, chartFill, type ChartPattern } from '@/components/ui/chart'
+
+const patterns: ChartPattern[] = ['diagonal', 'crosshatch', 'horizontal', 'vertical', 'grid', 'dots', 'zigzag']
+
+export function Example() {
+  return (
+    <ChartContainer config={config} className="h-60">
+      <BarChart data={data} margin={{ top: 24 }} barGap={12}>
+        <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+        {patterns.map((name) => (
+          <Bar key={name} dataKey={name} radius={[8, 8, 0, 0]} fill={chartFill(\`var(--color-\${name})\`, name)}>
+            <ChartValueLabels dataKey={name} formatter={() => name} />
+          </Bar>
+        ))}
+      </BarChart>
+    </ChartContainer>
+  )
+}`,
+      },
+      {
+        id: 'marks',
+        title: '区间、标注线与标记点',
+        description: 'ChartMarks 画区间、标注线和标记点，chartAxisTitle 给坐标轴加标题。',
+        align: 'start',
+        render: () => (
+          <ChartContainer config={P95_CONFIG} className="h-68">
+            <RechartsLineChart data={TRAFFIC_DATA} margin={{ top: 8, right: 12, left: 4 }}>
+              <CartesianGrid vertical={false} strokeDasharray="3 4" />
+              <XAxis
+                dataKey="month"
+                axisLine={false}
+                tickLine={false}
+                tickMargin={8}
+                height={52}
+                label={chartAxisTitle('月份', 'bottom', 'var(--chart-axis)')}
+              />
+              <YAxis
+                domain={[10, 40]}
+                axisLine={false}
+                tickLine={false}
+                width="auto"
+                label={chartAxisTitle('延迟（ms）', 'left', 'var(--chart-axis)')}
+              />
+              <ChartTooltip />
+              <Line dataKey="p95" type="monotone" stroke="var(--color-p95)" strokeWidth={2.5} dot={false} />
+              <ChartMarks
+                bands={[{ y1: 20, y2: 28, label: '目标区间', hue: 'mint' }]}
+                annotations={[{ x: '4月', label: '扩容', hue: 'peach' }]}
+                markers={[{ x: '3月', y: 34, label: '最高', hue: 'coral' }]}
+              />
+            </RechartsLineChart>
+          </ChartContainer>
+        ),
+        code: `import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts'
+import { ChartContainer, ChartMarks, ChartTooltip, chartAxisTitle } from '@/components/ui/chart'
+
+export function Example() {
+  return (
+    <ChartContainer config={config} className="h-68">
+      <LineChart data={data} margin={{ top: 8, right: 12, left: 4 }}>
+        <CartesianGrid vertical={false} strokeDasharray="3 4" />
+        <XAxis
+          dataKey="month"
+          axisLine={false}
+          tickLine={false}
+          tickMargin={8}
+          height={52}
+          label={chartAxisTitle('月份', 'bottom', 'var(--chart-axis)')}
+        />
+        <YAxis
+          domain={[10, 40]}
+          axisLine={false}
+          tickLine={false}
+          width="auto"
+          label={chartAxisTitle('延迟（ms）', 'left', 'var(--chart-axis)')}
+        />
+        <ChartTooltip />
+        <Line dataKey="p95" type="monotone" stroke="var(--color-p95)" strokeWidth={2.5} dot={false} />
+        <ChartMarks
+          bands={[{ y1: 20, y2: 28, label: '目标区间', hue: 'mint' }]}
+          annotations={[{ x: '4月', label: '扩容', hue: 'peach' }]}
+          markers={[{ x: '3月', y: 34, label: '最高', hue: 'coral' }]}
+        />
+      </LineChart>
+    </ChartContainer>
+  )
+}`,
+      },
+      {
+        id: 'brush',
+        title: '范围滑块',
+        description: 'ChartBrush 的 onChange 返回当前显示的起止位置。',
+        align: 'start',
+        render: () => <ChartBrushDemo />,
+        code: `import * as React from 'react'
+import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts'
+import { ChartBrush, ChartContainer, ChartTooltip } from '@/components/ui/chart'
+
+export function Example() {
+  const [range, setRange] = React.useState({ startIndex: 12, endIndex: 36 })
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <span className="text-sm font-medium text-glaze-n700 tabular-nums">
+        {data[range.startIndex]?.hour} – {data[range.endIndex]?.hour}
+      </span>
+      <ChartContainer config={config} className="h-60">
+        <AreaChart data={data} margin={{ top: 8, right: 12, left: 12 }}>
+          <CartesianGrid vertical={false} strokeDasharray="3 4" />
+          <XAxis dataKey="hour" axisLine={false} tickLine={false} tickMargin={8} />
+          <ChartTooltip />
+          <Area
+            dataKey="requests"
+            type="monotone"
+            stroke="var(--color-requests)"
+            fill="var(--color-requests)"
+            fillOpacity={0.16}
+            strokeWidth={2}
+          />
+          <ChartBrush dataKey="hour" startIndex={12} endIndex={36} onChange={setRange} />
+        </AreaChart>
+      </ChartContainer>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'zoom-and-click',
+        title: '框选缩放与点击',
+        description: '按住拖动放大一段，点击柱子读取那一行数据。',
+        align: 'start',
+        render: () => <ChartZoomDemo />,
+        code: `import * as React from 'react'
+import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts'
+import { ChartContainer, ChartTooltip, ChartZoom, useChartInteraction } from '@/components/ui/chart'
+
+export function Example() {
+  const [picked, setPicked] = React.useState(data[20]!)
+  const interaction = useChartInteraction({ data: data, zoomable: true, onPointClick: setPicked })
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <span className="text-sm font-medium text-glaze-n700 tabular-nums">
+        {picked.hour} · {picked.requests} 次/秒
+      </span>
+      <ChartContainer config={config} className="h-60">
+        <BarChart data={interaction.data} margin={{ top: 8, right: 12, left: 12 }} {...interaction.handlers}>
+          <CartesianGrid vertical={false} strokeDasharray="3 4" />
+          <XAxis dataKey="hour" axisLine={false} tickLine={false} tickMargin={8} />
+          <ChartTooltip />
+          <Bar dataKey="requests" fill="var(--color-requests)" radius={[3, 3, 0, 0]} />
+          <ChartZoom interaction={interaction} />
+        </BarChart>
+      </ChartContainer>
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'labels-and-errors',
+        title: '数值标签与误差线',
+        description: '放进 Bar、Line、Area 或 Scatter 里使用。',
+        align: 'start',
+        render: () => (
+          <ChartContainer config={TRIAL_CONFIG} className="h-60">
+            <RechartsBarChart data={TRIAL_DATA} margin={{ top: 8, right: 12, left: 12 }}>
+              <CartesianGrid vertical={false} strokeDasharray="3 4" />
+              <XAxis dataKey="day" axisLine={false} tickLine={false} tickMargin={8} />
+              <ChartTooltip />
+              <Bar dataKey="score" fill="var(--color-score)" barSize={36} radius={[8, 8, 0, 0]}>
+                <ChartErrorBar dataKey="error" />
+                <ChartValueLabels dataKey="score" position="center" color="var(--glaze-on-accent)" formatter={(v) => `${v} 分`} />
+              </Bar>
+            </RechartsBarChart>
+          </ChartContainer>
+        ),
+        code: `import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts'
+import { ChartContainer, ChartErrorBar, ChartTooltip, ChartValueLabels } from '@/components/ui/chart'
+
+export function Example() {
+  return (
+    <ChartContainer config={config} className="h-60">
+      <BarChart data={data} margin={{ top: 8, right: 12, left: 12 }}>
+        <CartesianGrid vertical={false} strokeDasharray="3 4" />
+        <XAxis dataKey="day" axisLine={false} tickLine={false} tickMargin={8} />
+        <ChartTooltip />
+        <Bar dataKey="score" fill="var(--color-score)" barSize={36} radius={[8, 8, 0, 0]}>
+          <ChartErrorBar dataKey="error" />
+          <ChartValueLabels dataKey="score" position="center" color="var(--glaze-on-accent)" formatter={(v) => \`\${v} 分\`} />
+        </Bar>
+      </BarChart>
+    </ChartContainer>
   )
 }`,
       },
@@ -982,6 +1361,238 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'brush',
+        title: '范围滑块',
+        description: '拖动两端改变显示范围，拖动中间平移。',
+        align: 'start',
+        render: () => (
+          <AreaChart
+            data={LOAD_DATA}
+            xKey="hour"
+            className="h-68"
+            showYAxis
+            brush={{ startIndex: 12, endIndex: 36 }}
+            series={[{ dataKey: 'requests', label: '请求数', unit: '次/秒' }]}
+          />
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+
+export function Example() {
+  return (
+    <AreaChart
+      data={data}
+      xKey="hour"
+      className="h-68"
+      showYAxis
+      brush={{ startIndex: 12, endIndex: 36 }}
+      series={[{ dataKey: 'requests', label: '请求数', unit: '次/秒' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'drag-zoom',
+        title: '框选缩放',
+        description: '在图上按住拖动选出一段，右上角的按钮恢复全部数据。',
+        align: 'start',
+        render: () => (
+          <AreaChart
+            data={LOAD_DATA}
+            xKey="hour"
+            showYAxis
+            zoomable
+            series={[{ dataKey: 'latency', label: 'P95 延迟', unit: 'ms' }]}
+          />
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+
+export function Example() {
+  return (
+    <AreaChart
+      data={data}
+      xKey="hour"
+      showYAxis
+      zoomable
+      series={[{ dataKey: 'latency', label: 'P95 延迟', unit: 'ms' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'sync',
+        title: '多图联动',
+        description: 'syncId 相同的图表共用悬停位置和滑块范围。',
+        align: 'start',
+        render: () => (
+          <div className="flex w-full flex-col gap-3">
+            <AreaChart
+              data={LOAD_DATA}
+              xKey="hour"
+              className="h-40"
+              syncId="traffic"
+              showXAxis={false}
+              showYAxis
+              yAxisWidth={44}
+              series={[{ dataKey: 'requests', label: '请求数', unit: '次/秒' }]}
+            />
+            <BarChart
+              data={LOAD_DATA}
+              xKey="hour"
+              className="h-48"
+              syncId="traffic"
+              showYAxis
+              yAxisWidth={44}
+              brush
+              series={[{ dataKey: 'latency', label: 'P95 延迟', unit: 'ms', hue: 'aqua' }]}
+            />
+          </div>
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <AreaChart
+        data={data}
+        xKey="hour"
+        className="h-40"
+        syncId="traffic"
+        showXAxis={false}
+        showYAxis
+        yAxisWidth={44}
+        series={[{ dataKey: 'requests', label: '请求数', unit: '次/秒' }]}
+      />
+      <BarChart
+        data={data}
+        xKey="hour"
+        className="h-48"
+        syncId="traffic"
+        showYAxis
+        yAxisWidth={44}
+        brush
+        series={[{ dataKey: 'latency', label: 'P95 延迟', unit: 'ms', hue: 'aqua' }]}
+      />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'bands-and-markers',
+        title: '区间、标记点与轴标题',
+        align: 'start',
+        render: () => (
+          <AreaChart
+            data={TRAFFIC_DATA}
+            xKey="month"
+            className="h-68"
+            showYAxis
+            yDomain={[0, 1000]}
+            xTitle="月份"
+            yTitle="流量（MB/s）"
+            bands={[
+              { y1: 800, y2: 1000, label: '超出带宽', hue: 'coral' },
+              { x1: '3月', x2: '4月', label: '大促', hue: 'peach' },
+            ]}
+            markers={[{ x: '5月', y: 735, label: '新机房上线' }]}
+            series={[{ dataKey: 'inbound', label: '入站流量', unit: 'MB/s' }]}
+          />
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+
+export function Example() {
+  return (
+    <AreaChart
+      data={data}
+      xKey="month"
+      className="h-68"
+      showYAxis
+      yDomain={[0, 1000]}
+      xTitle="月份"
+      yTitle="流量（MB/s）"
+      bands={[
+        { y1: 800, y2: 1000, label: '超出带宽', hue: 'coral' },
+        { x1: '3月', x2: '4月', label: '大促', hue: 'peach' },
+      ]}
+      markers={[{ x: '5月', y: 735, label: '新机房上线' }]}
+      series={[{ dataKey: 'inbound', label: '入站流量', unit: 'MB/s' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'patterns-and-labels',
+        title: '图案填充与数值标签',
+        description: 'pattern 让序列不靠颜色也能区分。',
+        align: 'start',
+        render: () => (
+          <AreaChart
+            data={TRAFFIC_DATA}
+            xKey="month"
+            showLegend
+            margin={{ top: 24, left: 20, right: 20 }}
+            series={[
+              { dataKey: 'inbound', label: '入站流量', unit: 'MB/s', pattern: 'diagonal', showLabels: true },
+              { dataKey: 'outbound', label: '出站流量', unit: 'MB/s', pattern: 'dots', hue: 'aqua' },
+            ]}
+          />
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+
+export function Example() {
+  return (
+    <AreaChart
+      data={data}
+      xKey="month"
+      showLegend
+      margin={{ top: 24, left: 20, right: 20 }}
+      series={[
+        { dataKey: 'inbound', label: '入站流量', unit: 'MB/s', pattern: 'diagonal', showLabels: true },
+        { dataKey: 'outbound', label: '出站流量', unit: 'MB/s', pattern: 'dots', hue: 'aqua' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'missing-values',
+        title: '缺失数据',
+        description: '默认在缺失处断开，connectNulls 跨过缺失值连线。',
+        align: 'start',
+        render: () => (
+          <div className="grid w-full gap-6 sm:grid-cols-2">
+            <AreaChart data={GAP_DATA} xKey="hour" className="h-44" showDots series={[{ dataKey: 'p95', label: '断开', unit: 'ms' }]} showLegend />
+            <AreaChart
+              data={GAP_DATA}
+              xKey="hour"
+              className="h-44"
+              showDots
+              connectNulls
+              showLegend
+              series={[{ dataKey: 'p95', label: '连接', unit: 'ms' }]}
+            />
+          </div>
+        ),
+        code: `import { AreaChart } from '@/components/ui/area-chart'
+
+export function Example() {
+  return (
+    <div className="grid w-full gap-6 sm:grid-cols-2">
+      <AreaChart data={data} xKey="hour" className="h-44" showDots series={[{ dataKey: 'p95', label: '断开', unit: 'ms' }]} showLegend />
+      <AreaChart
+        data={data}
+        xKey="hour"
+        className="h-44"
+        showDots
+        connectNulls
+        showLegend
+        series={[{ dataKey: 'p95', label: '连接', unit: 'ms' }]}
+      />
+    </div>
+  )
+}`,
+      },
     ],
   },
 
@@ -1242,13 +1853,18 @@ export function Example() {
               className="h-36"
               syncId="gateway"
               showXAxis={false}
+              showYAxis
+              yAxisWidth={44}
               series={[{ dataKey: 'requests', label: '请求数', unit: '次/秒' }]}
             />
             <LineChart
               data={LOAD_DATA}
               xKey="hour"
-              className="h-40"
+              className="h-48"
               syncId="gateway"
+              showYAxis
+              yAxisWidth={44}
+              brush
               series={[{ dataKey: 'latency', label: 'P95 延迟', unit: 'ms', hue: 'aqua' }]}
             />
           </div>
@@ -1264,13 +1880,18 @@ export function Example() {
         className="h-36"
         syncId="gateway"
         showXAxis={false}
+        showYAxis
+        yAxisWidth={44}
         series={[{ dataKey: 'requests', label: '请求数', unit: '次/秒' }]}
       />
       <LineChart
         data={data}
         xKey="hour"
-        className="h-40"
+        className="h-48"
         syncId="gateway"
+        showYAxis
+        yAxisWidth={44}
+        brush
         series={[{ dataKey: 'latency', label: 'P95 延迟', unit: 'ms', hue: 'aqua' }]}
       />
     </div>
@@ -1412,6 +2033,31 @@ export function Example() {
       yTickFormatter={(v) => Number(v).toLocaleString('en-US')}
       labelFormatter={(v) => new Date(Number(v)).toISOString().slice(0, 10)}
       series={[{ dataKey: 'users', label: '用户', unit: '人' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'selectable',
+        title: '点击数据点',
+        description: 'onPointClick 返回点中的那一行。',
+        align: 'start',
+        render: () => <SelectablePointDemo />,
+        code: `import * as React from 'react'
+import { LineChart } from '@/components/ui/line-chart'
+
+export function Example() {
+  const [index, setIndex] = React.useState(2)
+  const row = data[index]!
+  return (
+    <LineChart
+      data={data}
+      xKey="month"
+      showDots
+      margin={{ top: 28, right: 36, left: 36 }}
+      markers={[{ x: row.month, y: row.inbound, label: \`\${row.inbound} MB/s\` }]}
+      onPointClick={(_, next) => setIndex(next)}
+      series={[{ dataKey: 'inbound', label: '入站流量', unit: 'MB/s' }]}
     />
   )
 }`,
@@ -1853,6 +2499,169 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'patterns',
+        title: '图案填充',
+        description: 'pattern 让序列不靠颜色也能区分。',
+        align: 'start',
+        render: () => (
+          <BarChart
+            data={REVENUE_DATA}
+            xKey="quarter"
+            showYAxis
+            showLegend
+            series={[
+              { dataKey: 'enterprise', label: '企业订阅', unit: '万', pattern: 'diagonal' },
+              { dataKey: 'selfServe', label: '自助专业版', unit: '万', pattern: 'dots', hue: 'aqua' },
+              { dataKey: 'addon', label: '增购', unit: '万', pattern: 'crosshatch', hue: 'peach' },
+            ]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={data}
+      xKey="quarter"
+      showYAxis
+      showLegend
+      series={[
+        { dataKey: 'enterprise', label: '企业订阅', unit: '万', pattern: 'diagonal' },
+        { dataKey: 'selfServe', label: '自助专业版', unit: '万', pattern: 'dots', hue: 'aqua' },
+        { dataKey: 'addon', label: '增购', unit: '万', pattern: 'crosshatch', hue: 'peach' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'selectable',
+        title: '点击选中',
+        description: 'onPointClick 返回点中的行和序号，highlightIndex 高亮它。',
+        align: 'start',
+        render: () => <SelectableBarDemo />,
+        code: `import * as React from 'react'
+import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  const [index, setIndex] = React.useState(2)
+  const row = data[index]!
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <span className="flex items-baseline gap-2">
+        <span className="font-glaze-display text-2xl font-semibold text-glaze-n900">{row.enterprise} 万</span>
+        <span className="text-sm text-glaze-n600">{row.quarter}</span>
+      </span>
+      <BarChart
+        data={data}
+        xKey="quarter"
+        className="h-48"
+        highlightIndex={index}
+        onPointClick={(_, next) => setIndex(next)}
+        series={[{ dataKey: 'enterprise', label: '企业订阅', unit: '万' }]}
+      />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'bands-and-markers',
+        title: '区间、标记点与轴标题',
+        align: 'start',
+        render: () => (
+          <BarChart
+            data={REVENUE_DATA}
+            xKey="quarter"
+            className="h-68"
+            showYAxis
+            barSize={36}
+            valueDomain={[0, 500]}
+            xTitle="季度"
+            yTitle="营收（万元）"
+            bands={[{ y1: 300, y2: 400, label: '目标区间', hue: 'mint' }]}
+            markers={[{ x: 'Q4', y: 396, label: '年内最高', hue: 'coral' }]}
+            series={[{ dataKey: 'enterprise', label: '企业订阅', unit: '万' }]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={data}
+      xKey="quarter"
+      className="h-68"
+      showYAxis
+      barSize={36}
+      valueDomain={[0, 500]}
+      xTitle="季度"
+      yTitle="营收（万元）"
+      bands={[{ y1: 300, y2: 400, label: '目标区间', hue: 'mint' }]}
+      markers={[{ x: 'Q4', y: 396, label: '年内最高', hue: 'coral' }]}
+      series={[{ dataKey: 'enterprise', label: '企业订阅', unit: '万' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'brush',
+        title: '范围滑块',
+        description: '拖动两端改变显示范围，拖动中间平移。',
+        align: 'start',
+        render: () => (
+          <BarChart
+            data={LOAD_DATA}
+            xKey="hour"
+            className="h-68"
+            showYAxis
+            brush={{ startIndex: 12, endIndex: 36 }}
+            series={[{ dataKey: 'requests', label: '请求数', unit: '次/秒' }]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={data}
+      xKey="hour"
+      className="h-68"
+      showYAxis
+      brush={{ startIndex: 12, endIndex: 36 }}
+      series={[{ dataKey: 'requests', label: '请求数', unit: '次/秒' }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'drag-zoom',
+        title: '框选缩放',
+        description: '在图上按住拖动选出一段，右上角的按钮恢复全部数据。',
+        align: 'start',
+        render: () => (
+          <BarChart
+            data={LOAD_DATA}
+            xKey="hour"
+            showYAxis
+            zoomable
+            series={[{ dataKey: 'latency', label: 'P95 延迟', unit: 'ms' }]}
+          />
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+
+export function Example() {
+  return (
+    <BarChart
+      data={data}
+      xKey="hour"
+      showYAxis
+      zoomable
+      series={[{ dataKey: 'latency', label: 'P95 延迟', unit: 'ms' }]}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -2117,6 +2926,42 @@ export function Example() {
       onSliceClick={(_, index) => setActive(index)}
       centerValue={data[active].value}
       centerLabel={data[active].name}
+    />
+  )
+}`,
+      },
+      {
+        id: 'patterns',
+        title: '图案填充与最小扇区',
+        description: 'minAngle 让占比很小的扇区也看得见。',
+        align: 'start',
+        render: () => (
+          <PieChart
+            data={[
+              { name: '国内门店', value: 640, hue: 'accent', pattern: 'diagonal' },
+              { name: '电商平台', value: 420, hue: 'aqua', pattern: 'dots' },
+              { name: '海外门店', value: 160, hue: 'peach', pattern: 'crosshatch' },
+              { name: '员工内购', value: 6, hue: 'coral' },
+            ]}
+            variant="pie"
+            minAngle={6}
+            showLegend
+          />
+        ),
+        code: `import { PieChart } from '@/components/ui/pie-chart'
+
+export function Example() {
+  return (
+    <PieChart
+      data={[
+        { name: '国内门店', value: 640, hue: 'accent', pattern: 'diagonal' },
+        { name: '电商平台', value: 420, hue: 'aqua', pattern: 'dots' },
+        { name: '海外门店', value: 160, hue: 'peach', pattern: 'crosshatch' },
+        { name: '员工内购', value: 6, hue: 'coral' },
+      ]}
+      variant="pie"
+      minAngle={6}
+      showLegend
     />
   )
 }`,
@@ -2815,6 +3660,85 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'log-axis',
+        title: '对数轴',
+        description: '数值跨几个数量级时，用 xAxisProps 换成对数轴。',
+        align: 'start',
+        render: () => (
+          <ScatterChart
+            className="h-68"
+            xKey="users"
+            yKey="retention"
+            xLabel="用户数"
+            yLabel="次月留存"
+            yUnit="%"
+            labelKey="name"
+            showLegend={false}
+            xDomain={[100, 1000000]}
+            yDomain={[0, 80]}
+            xAxisProps={{ scale: 'log', ticks: [100, 1000, 10000, 100000, 1000000] }}
+            xTickFormatter={(v) => Number(v).toLocaleString('en-US')}
+            xTitle="用户数"
+            yTitle="次月留存（%）"
+            series={[{ name: '功能', data: ADOPTION_DATA }]}
+          />
+        ),
+        code: `import { ScatterChart } from '@/components/ui/scatter-chart'
+
+export function Example() {
+  return (
+    <ScatterChart
+      className="h-68"
+      xKey="users"
+      yKey="retention"
+      xLabel="用户数"
+      yLabel="次月留存"
+      yUnit="%"
+      labelKey="name"
+      showLegend={false}
+      xDomain={[100, 1000000]}
+      yDomain={[0, 80]}
+      xAxisProps={{ scale: 'log', ticks: [100, 1000, 10000, 100000, 1000000] }}
+      xTickFormatter={(v) => Number(v).toLocaleString('en-US')}
+      xTitle="用户数"
+      yTitle="次月留存（%）"
+      series={[{ name: '功能', data: data }]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'selectable',
+        title: '点击数据点',
+        description: 'onPointClick 返回点中的那一行，markers 标出它。',
+        align: 'start',
+        render: () => <SelectableScatterDemo />,
+        code: `import * as React from 'react'
+import { ScatterChart } from '@/components/ui/scatter-chart'
+
+export function Example() {
+  const [picked, setPicked] = React.useState(products[3]!)
+  return (
+    <ScatterChart
+      className="h-60"
+      xKey="price"
+      yKey="sales"
+      xLabel="单价"
+      yLabel="月销量"
+      xUnit="元"
+      yUnit="件"
+      showLegend={false}
+      xDomain={[0, 500]}
+      xAxisProps={{ ticks: [0, 100, 200, 300, 400, 500] }}
+      yDomain={[0, 1000]}
+      markers={[{ x: picked.price, y: picked.sales, label: picked.name, hue: 'coral' }]}
+      onPointClick={(row) => setPicked(row as typeof picked)}
+      series={[{ name: '商品', data: products }]}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -3060,6 +3984,148 @@ export function Example() {
       series={[
         { type: 'bar', dataKey: 'count', label: '本月', unit: '单', barSize: 14 },
         { type: 'line', dataKey: 'prev', label: '上月', unit: '单', hue: 'peach' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'brush',
+        title: '范围滑块',
+        description: '拖动两端改变显示范围，拖动中间平移。',
+        align: 'start',
+        render: () => (
+          <ComposedChart
+            data={LOAD_DATA}
+            xKey="hour"
+            className="h-76"
+            brush={{ startIndex: 12, endIndex: 36 }}
+            series={[
+              { type: 'bar', dataKey: 'requests', label: '请求数', unit: '次/秒' },
+              { type: 'line', dataKey: 'latency', label: 'P95 延迟', unit: 'ms', yAxisId: 'right', hue: 'peach', showDots: false },
+            ]}
+          />
+        ),
+        code: `import { ComposedChart } from '@/components/ui/composed-chart'
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="hour"
+      className="h-76"
+      brush={{ startIndex: 12, endIndex: 36 }}
+      series={[
+        { type: 'bar', dataKey: 'requests', label: '请求数', unit: '次/秒' },
+        { type: 'line', dataKey: 'latency', label: 'P95 延迟', unit: 'ms', yAxisId: 'right', hue: 'peach', showDots: false },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'drag-zoom',
+        title: '框选缩放',
+        description: '在图上按住拖动选出一段，右上角的按钮恢复全部数据。',
+        align: 'start',
+        render: () => (
+          <ComposedChart
+            data={LOAD_DATA}
+            xKey="hour"
+            zoomable
+            series={[
+              { type: 'bar', dataKey: 'requests', label: '请求数', unit: '次/秒' },
+              { type: 'line', dataKey: 'latency', label: 'P95 延迟', unit: 'ms', yAxisId: 'right', hue: 'peach', showDots: false },
+            ]}
+          />
+        ),
+        code: `import { ComposedChart } from '@/components/ui/composed-chart'
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="hour"
+      zoomable
+      series={[
+        { type: 'bar', dataKey: 'requests', label: '请求数', unit: '次/秒' },
+        { type: 'line', dataKey: 'latency', label: 'P95 延迟', unit: 'ms', yAxisId: 'right', hue: 'peach', showDots: false },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'bands-and-titles',
+        title: '区间、标记点与轴标题',
+        description: 'yTitle 和 rightYTitle 分别设置左右坐标轴的标题。',
+        align: 'start',
+        render: () => (
+          <ComposedChart
+            data={REVENUE_DATA}
+            xKey="quarter"
+            className="h-76"
+            xTitle="季度"
+            yTitle="营收（万元）"
+            rightYTitle="毛利率（%）"
+            bands={[{ x1: 'Q3', x2: 'Q4', label: '旺季', hue: 'peach' }]}
+            markers={[{ x: 'Q4', y: 396, label: '年内最高', hue: 'coral' }]}
+            yAxisProps={{ domain: [0, 500] }}
+            rightYAxisProps={{ domain: [40, 80] }}
+            series={[
+              { type: 'bar', dataKey: 'enterprise', label: '企业订阅', unit: '万', barSize: 32 },
+              { type: 'line', dataKey: 'margin', label: '毛利率', unit: '%', yAxisId: 'right', hue: 'aqua' },
+            ]}
+          />
+        ),
+        code: `import { ComposedChart } from '@/components/ui/composed-chart'
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="quarter"
+      className="h-76"
+      xTitle="季度"
+      yTitle="营收（万元）"
+      rightYTitle="毛利率（%）"
+      bands={[{ x1: 'Q3', x2: 'Q4', label: '旺季', hue: 'peach' }]}
+      markers={[{ x: 'Q4', y: 396, label: '年内最高', hue: 'coral' }]}
+      yAxisProps={{ domain: [0, 500] }}
+      rightYAxisProps={{ domain: [40, 80] }}
+      series={[
+        { type: 'bar', dataKey: 'enterprise', label: '企业订阅', unit: '万', barSize: 32 },
+        { type: 'line', dataKey: 'margin', label: '毛利率', unit: '%', yAxisId: 'right', hue: 'aqua' },
+      ]}
+    />
+  )
+}`,
+      },
+      {
+        id: 'error-bars',
+        title: '误差线',
+        description: 'errorKey 指向误差字段，值是距离或 [下, 上]。',
+        align: 'start',
+        render: () => (
+          <ComposedChart
+            data={TRIAL_DATA}
+            xKey="day"
+            series={[
+              { type: 'bar', dataKey: 'score', label: '实验组', unit: '分', errorKey: 'error', barSize: 28 },
+              { type: 'line', dataKey: 'control', label: '对照组', unit: '分', hue: 'peach' },
+            ]}
+          />
+        ),
+        code: `import { ComposedChart } from '@/components/ui/composed-chart'
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="day"
+      series={[
+        { type: 'bar', dataKey: 'score', label: '实验组', unit: '分', errorKey: 'error', barSize: 28 },
+        { type: 'line', dataKey: 'control', label: '对照组', unit: '分', hue: 'peach' },
       ]}
     />
   )
@@ -3742,6 +4808,30 @@ export function Example() {
   )
 }`,
       },
+      {
+        id: 'selectable',
+        title: '点击选中',
+        description: 'onNodeClick 返回点中的扇区。',
+        align: 'start',
+        render: () => <SelectableSunburstDemo />,
+        code: `import * as React from 'react'
+import { SunburstChart, type SunburstNode } from '@/components/ui/sunburst-chart'
+
+const total = (node: SunburstNode): number =>
+  node.children?.reduce((sum, child) => sum + total(child), 0) ?? node.value ?? 0
+
+export function Example() {
+  const [node, setNode] = React.useState<SunburstNode>(data[0]!)
+  return (
+    <SunburstChart
+      data={data}
+      centerValue={\`¥\${total(node).toLocaleString('en-US')}\`}
+      centerLabel={node.name}
+      onNodeClick={setNode}
+    />
+  )
+}`,
+      },
     ],
   },
 
@@ -3814,6 +4904,51 @@ export function Example() {
 export function Example() {
   return (
     <CandlestickChart tone="ink" data={data} averages={[{ period: 10, hue: 'lemon' }]} />
+  )
+}`,
+      },
+      {
+        id: 'sync',
+        title: '多图联动',
+        description: 'syncId 相同的图表共用悬停位置。',
+        align: 'start',
+        render: () => (
+          <div className="flex w-full flex-col gap-3">
+            <CandlestickChart data={CANDLES} className="h-60" syncId="stock" showVolume={false} showXAxis={false} yAxisWidth={56} />
+            <BarChart
+              data={FLOW_DATA}
+              xKey="time"
+              className="h-36"
+              syncId="stock"
+              showYAxis
+              yAxisWidth={56}
+              yAxisProps={{ orientation: 'right' }}
+              margin={{ right: 4 }}
+              annotations={[{ y: 0 }]}
+              series={[{ dataKey: 'flow', label: '主力净流入', unit: '万', hue: 'coral', negativeHue: 'mint' }]}
+            />
+          </div>
+        ),
+        code: `import { BarChart } from '@/components/ui/bar-chart'
+import { CandlestickChart } from '@/components/ui/candlestick-chart'
+
+export function Example() {
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <CandlestickChart data={candles} className="h-60" syncId="stock" showVolume={false} showXAxis={false} yAxisWidth={56} />
+      <BarChart
+        data={flows}
+        xKey="time"
+        className="h-36"
+        syncId="stock"
+        showYAxis
+        yAxisWidth={56}
+        yAxisProps={{ orientation: 'right' }}
+        margin={{ right: 4 }}
+        annotations={[{ y: 0 }]}
+        series={[{ dataKey: 'flow', label: '主力净流入', unit: '万', hue: 'coral', negativeHue: 'mint' }]}
+      />
+    </div>
   )
 }`,
       },

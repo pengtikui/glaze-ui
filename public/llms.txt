@@ -161,15 +161,15 @@
 
 ## Components — Charts & DataViz
 
-- [Chart](/llms/components/chart.md): Chart container, tooltip, and legend that inherit colors from the enclosing card.
-- [LineChart](/llms/components/line-chart.md): Line chart supporting multiple series and reference lines.
-- [AreaChart](/llms/components/area-chart.md): Area chart supporting multiple and stacked series.
-- [BarChart](/llms/components/bar-chart.md): Vertical and horizontal bar chart supporting grouped and stacked layouts.
-- [ComposedChart](/llms/components/composed-chart.md): Mixed bar, line, and area chart with dual Y-axis support.
-- [PieChart](/llms/components/pie-chart.md): Pie and donut chart.
+- [Chart](/llms/components/chart.md): Building blocks for your own Recharts charts: container, tooltip, legend, bands and markers, range slider, drag to zoom, and pattern fills.
+- [LineChart](/llms/components/line-chart.md): Line chart with forecast dashes, bands and markers, error bars, a range slider, drag to zoom, and synced charts.
+- [AreaChart](/llms/components/area-chart.md): Area chart with stacking, streams, value ranges, colors by sign, a range slider, drag to zoom, and synced charts.
+- [BarChart](/llms/components/bar-chart.md): Vertical and horizontal bars with grouping, stacking, negative values, floating bars, error bars, a range slider, and drag to zoom.
+- [ComposedChart](/llms/components/composed-chart.md): Bars, lines, areas, and points in one chart, with dual Y axes, forecast ranges, a range slider, and drag to zoom.
+- [PieChart](/llms/components/pie-chart.md): Pie and donut chart with two rings, half circles, slice labels, and click to select.
 - [RadialChart](/llms/components/radial-chart.md): Multi-ring radial progress chart and semi-circular gauge.
 - [RadarChart](/llms/components/radar-chart.md): Radar chart for comparing multi-dimensional series.
-- [ScatterChart](/llms/components/scatter-chart.md): Scatter plot and bubble chart.
+- [ScatterChart](/llms/components/scatter-chart.md): Scatter plot and bubble chart with fitted lines, point names, error bars, quadrants, and log axes.
 - [SparkChart](/llms/components/spark-chart.md): Axis-free sparkline chart designed to sit inside cards.
 - [BulletChart](/llms/components/bullet-chart.md): Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.
 - [WaterfallChart](/llms/components/waterfall-chart.md): Waterfall bridge chart with cumulative totals colored by trend direction.
