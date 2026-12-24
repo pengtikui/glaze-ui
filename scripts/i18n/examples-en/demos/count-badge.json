@@ -1,0 +1,12 @@
+{
+  "动态计数": "Dynamic counter",
+  "超过 99 时自己传字符串 \"99+\"。": "Pass a string like \"99+\" when capping values above 99.",
+  "列表计数": "In navigation lists",
+  "未读消息": "Unread",
+  "设为": "Set to",
+  "列表": "List",
+  "告警": "Alerts",
+  "告警事件": "Alert events",
+  "待审批工单": "Pending approvals",
+  "已归档快照": "Archived snapshots"
+}

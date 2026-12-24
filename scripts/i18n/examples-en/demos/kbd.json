@@ -1,0 +1,9 @@
+{
+  "尺寸": "Tile sizes",
+  "外观与尺寸": "Variants and sizes",
+  "variant 支持 soft、raised、ghost；size 支持 sm 和 md。": "variant accepts soft, raised, or ghost; size accepts sm or md.",
+  "卡片内自动适配": "Tile adaptation",
+  "卡片": "Card",
+  "切换视图": "Switch view",
+  "命令面板": "Command palette"
+}

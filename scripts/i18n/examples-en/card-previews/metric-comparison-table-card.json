@@ -1,0 +1,9 @@
+{
+  "P99 延迟": "P99 latency",
+  "可用率": "Availability",
+  "上海": "New York",
+  "节点对比": "Region comparison",
+  "['上海', '北京', '新加坡']": "['Virginia', 'Oregon', 'Singapore']",
+  "峰值 QPS": "Peak QPS",
+  "月可用率": "Monthly uptime"
+}

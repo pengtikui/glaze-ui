@@ -2,11 +2,8 @@
  * `<module>.en` twins are served by the `glazeExamplesEn` Vite plugin
  * (scripts/i18n/examples-en.mjs): same exports as `<module>`, with English sample data.
  */
-declare module '@/docs/examples/card-previews.en' {
-  export * from '@/docs/examples/card-previews'
-}
-declare module '@/docs/examples/block-previews.en' {
-  export * from '@/docs/examples/block-previews'
+declare module '@/docs/examples/card-preview-loaders.en' {
+  export * from '@/docs/examples/card-preview-loaders'
 }
 declare module '@/docs/examples/block-loaders.en' {
   export * from '@/docs/examples/block-loaders'

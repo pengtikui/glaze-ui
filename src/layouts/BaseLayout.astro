@@ -57,6 +57,34 @@ const enAltPath = isLocalizedRoute ? switchLocalePath(pathname, 'en') : null
         next.style.colorScheme = dark ? 'dark' : 'light'
       })
     </script>
+    {clientRouter && (
+      <script is:inline>
+        // Show a bar while ClientRouter fetches the next page; quick loads (prefetched or cached) skip it.
+        ;(function () {
+          if (window.__glazeNavProgress) return
+          window.__glazeNavProgress = 1
+          var bar
+          var timer = 0
+          document.addEventListener('astro:before-preparation', function () {
+            clearTimeout(timer)
+            timer = setTimeout(function () {
+              if (!bar) {
+                bar = document.createElement('div')
+                bar.className = 'docs-nav-progress'
+                bar.setAttribute('aria-hidden', 'true')
+                document.documentElement.appendChild(bar)
+                void bar.offsetWidth
+              }
+              bar.dataset.state = 'loading'
+            }, 120)
+          })
+          document.addEventListener('astro:page-load', function () {
+            clearTimeout(timer)
+            if (bar && bar.dataset.state === 'loading') bar.dataset.state = 'done'
+          })
+        })()
+      </script>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     {/* Latin fonts: self-hosted via Astro's Fonts API (astro.config.mjs); stacks live in docs.css */}

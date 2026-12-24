@@ -1,0 +1,18 @@
+{
+  "邮箱补全": "Email autocomplete",
+  "白底样式": "White surface",
+  "分组建议、紧凑尺寸与禁用": "Grouped suggestions, compact size, and disabled",
+  "AutocompleteGroup、AutocompleteLabel、AutocompleteSeparator 与 AutocompleteCollection 组合分组；支持 size=\"sm\"、showIcon={false} 与 disabled。": "Group items with AutocompleteGroup, AutocompleteLabel, AutocompleteSeparator, and AutocompleteCollection; supports size=\"sm\", showIcon={false}, and disabled.",
+  "运维": "Ops",
+  "输入命令": "Enter a command",
+  "没有匹配的命令": "No matching commands",
+  "收件人邮箱": "Recipient email",
+  "没有匹配的邮箱": "No matching emails",
+  "当前输入：": "Input: ",
+  "发布与重启": "Deploy and restart",
+  "巡检与维护": "Checks and maintenance",
+  "输入运维命令": "Enter an ops command",
+  "搜索节点": "Search nodes",
+  "发布": "Release",
+  "'空'": "'(empty)'"
+}

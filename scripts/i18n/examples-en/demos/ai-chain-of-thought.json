@@ -1,0 +1,20 @@
+{
+  "全部步骤状态与自定义图标": "Step statuses and custom icons",
+  "AiChainOfThoughtStep 支持 complete、active、pending、error 四种状态，可通过 icon 覆盖节点图标。": "AiChainOfThoughtStep supports complete, active, pending, and error statuses, with an optional icon prop to override the node icon.",
+  "排查订单接口变慢": "Debug slow orders API",
+  "3 步": "3 steps",
+  "查询近 7 天延迟指标": "Query latency metrics for the last 7 days",
+  "P99 从周三 14:00 起由 45ms 升到 180ms": "P99 rose from 45ms to 180ms after 14:00 on Wednesday",
+  "查阅联合索引文档": "Read composite index docs",
+  "在预发环境验证新索引": "Verify the new index on staging",
+  "1 项失败": "1 failed",
+  "预发环境回归巡检": "Staging regression check",
+  "拉取最新容器镜像": "Pull latest container image",
+  "执行连接池健康检查": "Run connection pool health check",
+  "连接超时（3000ms）": "connection timed out (3000ms)",
+  "重试备用只读副本": "Retry on backup read replica",
+  "汇总巡检报告": "Summarize check report",
+  "连接超时": "Connection timed out",
+  "。": ".",
+  "）": ")"
+}

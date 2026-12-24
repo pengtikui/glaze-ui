@@ -1,0 +1,19 @@
+{
+  "弹出方向": "Placements",
+  "名片与指标": "Profile and metric cards",
+  "延迟时间与对齐": "Delay and alignment",
+  "PreviewCardTrigger 的 delay 与 closeDelay 控制悬停开合延迟，align 调整面板对齐。": "delay and closeDelay on PreviewCardTrigger tune hover timing, and align controls panel alignment.",
+  "林": "L",
+  "上方": "Top",
+  "右侧": "Right",
+  "下方": "Bottom",
+  "左侧": "Left",
+  "订单服务": "Order service",
+  "处理下单、支付回调与退款，由交易组维护。": "Handles checkout, payment callbacks, and refunds. Owned by the Payments team.",
+  "林知行": "Lucas Lin",
+  "前端工程师": "Frontend engineer",
+  "在线": "Online",
+  "交易组": "Payments",
+  "近 6 小时吞吐": "Throughput, last 6h",
+  "立即展开 · 移出 300ms 后关闭": "to open · closes 300ms after leaving"
+}

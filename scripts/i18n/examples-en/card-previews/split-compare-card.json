@@ -1,0 +1,10 @@
+{
+  "P99 延迟": "P99 latency",
+  "主集群": "Main cluster",
+  "错误率": "Error rate",
+  "稳定版 v4.11": "Stable v4.11",
+  "流量": "traffic",
+  "CPU 均值": "CPU avg",
+  "灰度 v4.12": "Canary v4.12",
+  "灰度集群": "Canary cluster"
+}

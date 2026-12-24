@@ -1,0 +1,14 @@
+{
+  "尺寸": "Sizes",
+  "图标与后缀": "Icons and addons",
+  "尺寸与背景": "Sizes and surfaces",
+  "size 取 sm / md；放在页面背景上时用 surface=\"white\"。": "size accepts sm or md; use surface=\"white\" on the gray page background.",
+  "禁用与只读": "Disabled and read-only",
+  "季度报表": "Quarterly report",
+  "搜索": "Search",
+  "清空": "Clear",
+  "；": "; ",
+  "小号": "Small",
+  "默认": "Default",
+  "搜索节点": "Search nodes"
+}

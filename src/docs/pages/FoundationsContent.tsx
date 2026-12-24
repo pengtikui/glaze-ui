@@ -13,23 +13,23 @@ import {
   Star,
   Sun,
 } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import { Grid } from '@/components/ui/grid'
+import { HueTag } from '@/components/ui/hue-tag'
+import { Input } from '@/components/ui/input'
 import {
-  Button,
-  Grid,
-  HueTag,
-  Input,
   Popover,
   PopoverContent,
   PopoverDescription,
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-  SegmentedControl,
-  StatusPill,
-  Switch,
-  Tile,
-  useToast,
-} from '@/components/ui'
+} from '@/components/ui/popover'
+import { SegmentedControl } from '@/components/ui/segmented-control'
+import { StatusPill } from '@/components/ui/status-pill'
+import { Switch } from '@/components/ui/switch'
+import { Tile } from '@/components/ui/tile'
+import { useToast } from '@/components/ui/toast'
 import {
   DURATION,
   EASE_STANDARD,

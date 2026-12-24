@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { CARD_SUMMARIES } from '@/docs/data/catalog'
-import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
+import SiteHeader from '@/components/SiteHeader.astro'
 import { CardsIndexIsland } from '@/docs/islands/CardsIndexIsland'
 import { CardsIndexIslandEn } from '@/docs/islands/CardsIndexIslandEn'
-import { LOCALES, type Locale } from '@/docs/i18n'
+import { LOCALES, localizePath, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
 
 export function getStaticPaths() {
@@ -20,7 +20,7 @@ const ui = getUi(locale)
   title={ui.meta.cardsTitle}
   description={ui.meta.cardsDescription(CARD_SUMMARIES.length)}
 >
-  <SiteHeaderIsland pathname={`/${locale}/cards`} locale={locale} client:load />
+  <SiteHeader locale={locale} pathname={localizePath('/cards', locale)} />
   {locale === 'en' ? (
     <CardsIndexIslandEn cards={CARD_SUMMARIES} client:load />
   ) : (

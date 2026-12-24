@@ -1,0 +1,12 @@
+{
+  "今年": "This year",
+  "label: '周'": "label: 'Week'",
+  "label: '月'": "label: 'Month'",
+  "label: '季度'": "label: 'Quarter'",
+  "label: '年'": "label: 'Year'",
+  "时间单位": "Unit",
+  "不能选的年份": "Years that can’t be picked",
+  "disabled 接受日期、区间或函数，这里只能选到今年。": "disabled takes dates, ranges or a function; here it stops at this year.",
+  "按周、月、季度或年切换": "Switch between weeks, months, quarters and years",
+  "几个选择器共用同一个日期，切换后还停在原来的时间。": "The pickers share one date, so switching stays at the same point in time."
+}

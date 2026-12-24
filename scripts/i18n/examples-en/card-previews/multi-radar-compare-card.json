@@ -1,0 +1,11 @@
+{
+  "版本能力对比": "Release comparison",
+  "性能": "Performance",
+  "稳定性": "Stability",
+  "安全": "Security",
+  "易用性": "Usability",
+  "扩展性": "Extensibility",
+  "文档": "Docs",
+  "unit: '分'": "unit: 'pts'",
+  "行业基准": "Industry avg"
+}

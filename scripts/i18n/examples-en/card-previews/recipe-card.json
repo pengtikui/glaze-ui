@@ -1,0 +1,8 @@
+{
+  "unit: '个'": "unit: 'teams'",
+  "溏心蛋沙拉": "Soft egg salad",
+  "name: '鸡蛋', amount: 2, unit: '个'": "name: 'Eggs', amount: 2",
+  "name: '生菜', amount: 150, unit: '克'": "name: 'Lettuce', amount: 150, unit: 'g'",
+  "name: '小番茄', amount: 8, unit: '颗'": "name: 'Cherry tomatoes', amount: 8",
+  "name: '海盐'": "name: 'Sea salt'"
+}

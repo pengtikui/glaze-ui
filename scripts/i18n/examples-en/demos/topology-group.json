@@ -1,0 +1,21 @@
+{
+  "收起": "Collapse",
+  "故障、选中、弱化与默认摘要": "Faulted, selected, dimmed, and default summaries",
+  "TopologyGroupBadge 和 TopologyGroupSummary 不传 children 时自动按 kind / status 生成默认文案。": "TopologyGroupBadge and TopologyGroupSummary generate default labels from kind and status when children is omitted.",
+  "节点在线": "nodes online",
+  "数据层": "Data tier",
+  "订单库": "Orders DB",
+  "库存缓存": "Inventory cache",
+  "分片": "shards",
+  "订单事件": "Order events",
+  "分区": "partitions",
+  "存储": "Storage",
+  "个节点": "nodes",
+  "节点": "Nodes",
+  "可用区 AZ-A · 核心区": "Zone AZ-A · Core",
+  "服务器网": "Server subnet",
+  "节点告警": "node alerting",
+  "主存储": "Primary storage",
+  "华南推理集群": "US West inference cluster",
+  "备用机柜": "spare rack"
+}

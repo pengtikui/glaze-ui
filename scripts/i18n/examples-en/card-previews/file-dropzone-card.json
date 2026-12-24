@@ -1,0 +1,6 @@
+{
+  "上传财务凭证": "Upload receipts",
+  "最多 5 个文件": "Up to 5 files",
+  "PDF、PNG、JPG 或 XLSX · 单文件 ≤ 10 MB": "PDF, PNG, JPG or XLSX · Max 10 MB each",
+  "已选择 ${files.length} 个文件": "${files.length} files selected"
+}

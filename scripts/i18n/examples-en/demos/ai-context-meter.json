@@ -1,0 +1,9 @@
+{
+  "水位阈值色、白色底面与模型分组": "Threshold colors, white surface, and model groups",
+  "用量达 65% 与 85% 自动切警示色；在灰色页面背景上给 Trigger 传 surface=\"white\"。": "Automatically switches to warning colors at 65% and 85% usage; pass surface=\"white\" to Trigger on a gray page background.",
+  "推理": "Reasoning",
+  "编程": "Coding",
+  "极速": "Fast",
+  "选择模型": "Select model",
+  "。": "."
+}

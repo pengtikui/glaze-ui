@@ -1,0 +1,11 @@
+{
+  "模块调用量": "Calls by module",
+  "单位：万次": "In thousands",
+  "调用量": "Calls",
+  "unit=\"万\"": "unit=\"K\"",
+  "身份鉴权": "Auth",
+  "消息推送": "Push",
+  "文件存储": "File storage",
+  "name: '全文检索'": "name: 'Search'",
+  "全文检索": "Full-text search"
+}

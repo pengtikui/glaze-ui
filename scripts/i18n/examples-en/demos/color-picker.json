@@ -1,0 +1,12 @@
+{
+  "品牌色": "Brand color",
+  "立即预订": "Book now",
+  "文字颜色": "Text color",
+  "底色": "Background",
+  "点击打开": "Open from a button",
+  "换成 ColorPickerTrigger 和 ColorPickerContent，操作项放在弹层里。": "Use ColorPickerTrigger and ColorPickerContent to put the controls in a popup.",
+  "透明度": "Transparency",
+  "加上 alpha 可以选半透明颜色，format 决定值的写法。": "alpha allows see-through colors; format sets the notation of the value.",
+  "检查对比度": "Check contrast",
+  "算出文字和底色的对比度，正文不低于 4.5。": "Measures text against its background; body text needs at least 4.5."
+}

@@ -1,0 +1,21 @@
+{
+  "拖拽微调": "Scrub to adjust",
+  "标签放进 NumberFieldScrubArea，按住左右拖动就能调整数值。": "Put the label in NumberFieldScrubArea, then drag it left or right to change the value.",
+  "格式与步长": "Formatting and steps",
+  "format 接受 Intl.NumberFormatOptions；step / smallStep 设置步长。": "format accepts Intl.NumberFormatOptions; step and smallStep configure increment intervals.",
+  "背景与禁用": "Surfaces and disabled",
+  "组合写法": "Composable parts",
+  "用 NumberField、NumberFieldScrubArea、NumberFieldGroup 等子部件自由排布标签与加减按钮。": "Arrange labels and step buttons freely with NumberField, NumberFieldScrubArea, NumberFieldGroup, and related parts.",
+  "副本数": "Replicas",
+  ">台<": ">nodes<",
+  "预估并发：": "Est. throughput: ",
+  "重置": "Reset",
+  "：": ": ",
+  "；": "; ",
+  "月度预算": "Monthly budget",
+  "缩放比例": "Zoom",
+  "最大连接数": "Max connections",
+  "配额": "Quota",
+  "内存配额": "Memory quota",
+  "拖动标签可调": "Drag the label"
+}

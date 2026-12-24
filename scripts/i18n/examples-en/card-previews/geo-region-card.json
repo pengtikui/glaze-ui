@@ -1,0 +1,14 @@
+{
+  "上海": "New York",
+  "亚太": "APAC",
+  "区域请求分布": "Requests by region",
+  "近 24 小时": "Last 24 hours",
+  "totalValue=\"486.2\"": "totalValue=\"4.86\"",
+  "unit=\"万次\"": "unit=\"M\"",
+  "code: 'CN', name: '华东 · 上海', value: '184.6万'": "code: 'VA', name: 'US East · Virginia', value: '1.85M'",
+  "code: 'BJ', name: '华北 · 北京', value: '126.4万'": "code: 'OR', name: 'US West · Oregon', value: '1.26M'",
+  "code: 'SZ', name: '华南 · 深圳', value: '97.2万'": "code: 'DE', name: 'Europe · Frankfurt', value: '972K'",
+  "name: '亚太 · 新加坡', value: '48.6万'": "name: 'Asia · Singapore', value: '486K'",
+  "code: 'US', name: '北美 · 硅谷', value: '29.4万'": "code: 'BR', name: 'S. America · São Paulo', value: '294K'",
+  "已筛选区域：": "Filtered to "
+}

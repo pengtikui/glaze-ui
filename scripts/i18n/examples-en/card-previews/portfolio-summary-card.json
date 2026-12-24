@@ -1,0 +1,15 @@
+{
+  "label: '周'": "label: '1W'",
+  "'周'": "'Z'",
+  "label: '日'": "label: '1D'",
+  "label: '月'": "label: '1M'",
+  "label: '年'": "label: '1Y'",
+  "今年": "This year",
+  "账户总资产": "Total balance",
+  "持仓市值": "Holdings",
+  "可用资金": "Buying power",
+  "今日盈亏": "P&L today",
+  "本周盈亏": "P&L this week",
+  "本月盈亏": "P&L this month",
+  "今年盈亏": "P&L YTD"
+}

@@ -1,0 +1,21 @@
+{
+  "尺寸": "Sizes",
+  "受控模式": "Controlled",
+  "禁用状态": "Disabled states",
+  "尺寸、纯图标与按压缩放": "Sizes, icon-only, and press scale",
+  "size 支持 sm 和 md；pressScale={false} 关闭按压缩放。": "size accepts sm or md; pass pressScale={false} to disable press scaling.",
+  "小尺寸": "Small",
+  "默认尺寸": "Default",
+  "加粗": "Bold",
+  "斜体": "Italic",
+  "收藏": "Save",
+  "已收藏": "Saved",
+  "静音": "Mute",
+  "已静音": "Muted",
+  "声音开启": "Sound on",
+  "锁定": "Lock",
+  "已锁定": "Locked",
+  "未锁定": "Unlocked",
+  "；": "; ",
+  "默认": "Default"
+}

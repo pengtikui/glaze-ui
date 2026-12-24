@@ -1,0 +1,7 @@
+{
+  "展开深度与根节点名": "Expand depth and root name",
+  "defaultExpandDepth 控制初始展开层级，rootName 显示最外层键名；悬停任意节点可复制 JSONPath。": "defaultExpandDepth sets initial expansion depth and rootName labels the root node; hover any node to copy its JSONPath.",
+  "白色底面与全折叠": "White surface and fully collapsed",
+  "放在页面背景或彩色卡片上用 surface=\"white\"；defaultExpandDepth={0} 默认收起全部层级。": "Use surface=\"white\" on the page background or pastel tiles, and defaultExpandDepth={0} to collapse all levels initially.",
+  "卡片": "Card"
+}

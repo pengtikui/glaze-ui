@@ -1,0 +1,18 @@
+{
+  "加入群聊的二维码": "QR code to join the group",
+  "扫码加入「周末徒步」": "Scan to join Weekend Hikes",
+  "方形二维码": "QR code with squares",
+  "圆角二维码": "QR code with rounded corners",
+  "圆点二维码": "QR code with dots",
+  "登录二维码": "Sign-in QR code",
+  "二维码已过期": "This code has expired",
+  "刷新": "Refresh",
+  "店内 Wi-Fi 二维码": "QR code for the café Wi-Fi",
+  "中间放标志": "Logo in the middle",
+  "有标志时自动提高容错，遮住一部分仍能扫出来。": "With a logo, error correction goes up so the covered code still scans.",
+  "形状和颜色": "Shapes and colors",
+  "过期后刷新": "Refresh after it expires",
+  "盖住二维码，只留下操作。": "Covers the code and leaves only the action.",
+  "下载图片": "Download the image",
+  "可存成 PNG 或 SVG。": "Saves as PNG or SVG."
+}

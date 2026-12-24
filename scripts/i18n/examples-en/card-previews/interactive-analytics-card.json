@@ -1,0 +1,17 @@
+{
+  "m: '1月'": "m: 'Jan'",
+  "m: '2月'": "m: 'Feb'",
+  "m: '3月'": "m: 'Mar'",
+  "m: '4月'": "m: 'Apr'",
+  "m: '5月'": "m: 'May'",
+  "m: '6月'": "m: 'Jun'",
+  "业务增长": "Growth",
+  "累计活跃用户": "Total active users",
+  "留存率": "Retention",
+  "转化率": "Conversion",
+  "目标": "Target",
+  "活跃团队": "Active teams",
+  "付费团队": "Paid teams",
+  "unit: '个'": "unit: 'teams'",
+  "活跃": "Active"
+}

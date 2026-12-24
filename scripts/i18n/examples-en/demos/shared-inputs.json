@@ -1,0 +1,21 @@
+{
+  "部署": "Deploy",
+  "均衡": "Balanced",
+  "异地备份": "Off-site backup",
+  "节能模式": "Power saver",
+  "夜间自动降低后台同步频率": "Syncs less often at night",
+  "均衡模式": "Balanced",
+  "性能与能耗自动平衡（推荐）": "Balances performance and power (recommended)",
+  "极速模式": "Performance",
+  "满载算力，响应延迟最低": "Full power, lowest latency",
+  "入门版 · 免费": "Starter · Free",
+  "3 个边缘节点": "3 edge nodes",
+  "专业版 · ¥99 / 月": "Pro · $99 / mo",
+  "不限节点，自动异地备份": "Unlimited nodes, off-site backup",
+  "企业版 · 私有化部署": "Enterprise · Self-hosted",
+  "专属集群，7×24 小时支持": "Dedicated cluster, 24/7 support",
+  "）": ")",
+  "入门版": "Starter",
+  "专业版": "Pro",
+  "24 小时": "24 hours"
+}

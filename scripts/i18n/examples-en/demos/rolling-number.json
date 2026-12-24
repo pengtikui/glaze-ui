@@ -1,0 +1,11 @@
+{
+  "小数格式与涨跌色": "Decimals and trend colors",
+  "传 format 控制小数位，colorByTrend 按增减自动切换涨跌色。": "Control decimals with format and automatically apply trend colors with colorByTrend.",
+  "挂载动画与地区格式": "Mount animation and locale",
+  "animateOnMount 首次挂载时从 0 滚动到目标值，locale 指定千分位与货币格式。": "animateOnMount rolls from 0 on initial mount; locale configures grouping and currency formatting.",
+  "设为": "Set to",
+  "挂载滚动": "on mount",
+  "重播入场动画": "Replay animation",
+  "value={amount} prefix=\"¥\"": "value={amount} prefix=\"$\"",
+  "value={amount}\n        prefix=\"¥\"": "value={amount}\n        prefix=\"$\""
+}

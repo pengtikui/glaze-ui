@@ -1,0 +1,8 @@
+{
+  "带文字的上下页": "Labeled prev/next",
+  "首尾页按钮与链接渲染": "First/last buttons and link rendering",
+  "PaginationFirst / PaginationLast 跳到首尾页；render 传入 <a> 支持服务端分页链接，getPaginationRange 支持自定义 siblingCount。": "Jump to ends with PaginationFirst and PaginationLast; pass <a> via render for server links and configure siblingCount with getPaginationRange.",
+  "第 {page} / {totalPages} 页": "Page {page} of {totalPages}",
+  "上一页": "Previous",
+  "下一页": "Next"
+}

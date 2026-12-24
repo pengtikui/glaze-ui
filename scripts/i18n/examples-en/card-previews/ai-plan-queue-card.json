@@ -1,0 +1,11 @@
+{
+  "文档": "Docs",
+  "接口文档": "API docs",
+  "读取订单表结构": "Read orders schema",
+  "编写导出接口": "Write export endpoint",
+  "运行类型检查": "Run type check",
+  "提交合并请求": "Open pull request",
+  "更新接口文档": "Update API docs",
+  "部署到预发环境": "Deploy to staging",
+  "部署": "Deploy"
+}

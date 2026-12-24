@@ -55,6 +55,7 @@ scripts/
   icon-sets.mjs           图标页的数据：构建时从 npm 包读取四个图标库的名称、标签和图形，不提交进仓库
   kubai-modules.mjs       Vite 插件：把 Kubai 图标按样式和分类合成懒加载模块，给图标页用
   sync-lucide-categories.mjs  同步 Lucide 的分类表（联网），升级 lucide-react 后运行
+  preload-islands.mjs     Astro 集成：构建后给每个页面加上 Island 依赖的 modulepreload
   i18n/catalog-en.mjs     catalog-meta 的英文版：组件简介与 data 属性、卡片名与槽位、区块与页面的简介和要点
   i18n/guidance-en.mjs    component-guidance 的英文版：何时选用、替代方案、键盘与减动效说明
   i18n/api-zh.json        组件 Props 说明的中文（英文 JSDoc 原文 → 中文），只给 /zh-CN 页面的 API 表用
@@ -72,10 +73,10 @@ src/
   docs/data/catalog.ts    读取 generated/*.json 的完整目录，体积大，只能在 .astro frontmatter / endpoint 里导入
   pages/icon-sets/        /icon-sets/<图标库>[-<样式>].json，图标页按需加载
   docs/data/site.ts       可在 Island 中使用的常量与类型（含分类表）
-  docs/examples/          组件示例、卡片 / 区块预览、懒加载表
+  docs/examples/          组件示例（demos/）、卡片预览（card-previews/）、各自的懒加载表
   docs/islands/           各页面的 React Island
   docs/components/        文档站自用 React 组件（MiniThumb、ApiReference……）
-  components/*.astro      零 JS 的静态文档部件
+  components/*.astro      静态文档部件（顶栏 SiteHeader、代码块……）
 ```
 
 ### 路径别名
@@ -114,14 +115,14 @@ src/
 1. `registry/glaze/ui/<slug>.tsx`，文件名即 registry 名。
 2. `scripts/catalog-meta.mjs` → `COMPONENTS_CATALOG` 加条目（`slug`、`title`、`cnTitle`、`category`、`description`、`baseUiSlug`、`parts`、`dataAttributes`、`cssVars`），条目顺序就是文档站的展示顺序：同一分类内从基础到复杂、从常用到少用，同类组件相邻，新组件插在最接近的兄弟旁边，不追加到末尾；`scripts/i18n/catalog-en.mjs` → `COMPONENTS_EN` 加英文简介和 data 属性说明。有选型说明时，`component-guidance.mjs` 与 `i18n/guidance-en.mjs` 一起加。
 3. `registry/glaze/ui/index.ts` 加 `export *`。
-4. 示例写进 `src/docs/examples/demos/` 下最接近的文件的 `*_DEMOS` 映射（示例文件按加载体积划分，与组件分类无关；新开一个示例文件时，同步 `demo-sources.ts` 与 `component-demos.tsx`）；新增的中文（标题、说明、示例数据）在 `scripts/i18n/examples-en/demos/<category>.json` 里补英文，组件自带的中文默认文案在 `scripts/i18n/examples-en/ui/<slug>.json` 里补英文，`pnpm run i18n:check` 归零。
+4. 示例写进 `src/docs/examples/demos/<slug>.tsx`，默认导出一个 `ComponentDemoGroup`（每个组件一个文件，组件页只加载自己的示例；多个组件共用的示例数据放同目录的 `shared-*.tsx`），并在 `demo-sources.ts` 的 `DEMO_LOADERS` 加一项；新增的中文（标题、说明、示例数据）在 `scripts/i18n/examples-en/demos/<slug>.json` 里补英文，组件自带的中文默认文案在 `scripts/i18n/examples-en/ui/<slug>.json` 里补英文，`pnpm run i18n:check` 归零。
 5. `pnpm run build:registry && pnpm run typecheck`。
 
 ### 新增卡片（`cards/`）
 
 1. `registry/glaze/cards/<kebab-name>-card.tsx`，导出 `XxxCard` 与 `XxxCardProps`，根元素是 `<Tile size=… tone=…>`。
 2. `CARDS_CATALOG_RAW` 加一行 `[编号, 组件名, 中文名, 内容槽位, 领域]`。编号首字母即尺寸（`S/W/T/L/F`），在同尺寸里顺延；slug 由组件名转 kebab-case 得到，必须与文件名一致，否则构建报错。`CARDS_EN` 以组件名为键加 `enName` 与 `slots`。
-3. `cards/index.ts` 加导出；`src/docs/examples/card-previews.tsx` → `CARD_PREVIEW_RENDERERS` 加预览（带好示例数据）。
+3. `cards/index.ts` 加导出；预览写进 `src/docs/examples/card-previews/<slug>.tsx`（默认导出一个 `CardPreview`，带好示例数据），并在 `card-preview-loaders.ts` 的 `CARD_PREVIEW_LOADERS` 加一项；英文在 `scripts/i18n/examples-en/card-previews/<slug>.json`。
 4. 新领域要同时加到 `catalog-meta.mjs` 与 `src/docs/data/site.ts` 两处的 `CARD_DOMAIN_CATEGORIES`。
 
 | 尺寸 | 栅格（桌面 4 列） | 最小高度 |
@@ -136,7 +137,7 @@ src/
 
 1. `registry/glaze/blocks/<slug>-block.tsx`。
 2. `BLOCKS_CATALOG` 加条目（`slug`、`exportName`、`title`、`enTitle`、`category`、`tone`、`description`、`highlights`）；`BLOCKS_EN` 加英文 `description` 与 `highlights`。
-3. `blocks/index.ts`、`src/docs/examples/block-previews.tsx`（`BLOCK_PREVIEW_RENDERERS`）、`src/docs/examples/block-loaders.ts`（`BLOCK_LOADERS`）各加一项。
+3. `blocks/index.ts`、`src/docs/examples/block-loaders.ts`（`BLOCK_LOADERS`）各加一项。
 4. 新分类同步 `catalog-meta.mjs` 与 `site.ts` 的 `BLOCK_CATEGORIES`。
 
 ### 新增页面（`pages/`）
@@ -245,7 +246,9 @@ src/
 ## 7. 文档站约定
 
 - `src/docs/data/catalog.ts` 体积约 1.6 MB，只在 `.astro` frontmatter 或 endpoint 里导入；Island 拿裁剪后的 props，或懒加载 `/<locale>/search-index.json`、`/source/*`。Island 里要用的常量放 `site.ts`。
-- 示例、卡片、区块、页面都按需懒加载（`demo-sources.ts`、`block-loaders.ts`、`page-loaders.ts`），不要在 Island 里把整个目录一次性导入。
+- 示例、卡片、区块、页面都按需懒加载，每项一个分块（`demo-sources.ts`、`card-preview-loaders.ts`、`block-loaders.ts`、`page-loaders.ts`），不要在 Island 里把整个目录一次性导入。文档站代码按文件导入组件（`@/components/ui/button`），不从 `@/components/{ui,cards,blocks}` 的 barrel 导入，否则一个页面会带上全部组件。卡片页和区块页只预渲染前几项，其余滚动到附近才加载和渲染（`src/docs/lib/lazy-previews.tsx`）。
+- 顶栏是静态 HTML（`src/components/SiteHeader.astro`），链接不依赖脚本；只有搜索、语言、主题（`HeaderActionsIsland`）和窄屏的导航抽屉（`MobileNavIsland`，从页面里的侧边栏读取链接）是 Island。新增顶栏内容时，不需要交互的写进 `.astro`。
+- Island 默认用 `client:visible` 或 `client:idle`，只有首屏就要操作的才用 `client:load`。构建时 `scripts/preload-islands.mjs` 会把每页 Island 的整条依赖写成 `<link rel="modulepreload">`，分块规则在 `astro.config.mjs` 的 `clientCodeSplitting`；改了这两处或新增大依赖后，看一眼 `dist/client/<页面>/index.html` 里的预加载列表有没有混进不该有的大文件。
 - 页面默认预渲染；确实需要服务端能力的路由才加 `export const prerender = false`。
 - 文档站界面本身也是用 Glaze 搭的，同样遵守 §6 与 §8。
 
@@ -258,10 +261,10 @@ src/
 - 目录数据的英文字段（`descriptionEn`、`slotsEn`、`highlightsEn`……）由 `build:registry` 从 `scripts/i18n/*.mjs` 合并进生成的 JSON，展示时用 `pickLocale(locale, zh, en)`。这些英文字段同时是 Registry 与 llms 的唯一来源，新增条目必须写全。
 - `registry/glaze/lib` 里的中文说明（`NEUTRALS.use`、`MOTION_TOKENS` 等）属于发布给用户的源码，不加英文字段；文档站需要英文时在页面里按 key 映射（见 `FoundationsContent.tsx` 的 `TOKENS_EN`）。
 - 新增文档页时，`src/content/docs/zh-CN/` 与 `en/` 同名各写一份，Markdown 里的站内链接带上对应的 `/zh-CN` 或 `/en` 前缀。
-- 示例数据（组件示例、卡片预览，卡片、区块与页面源码里的默认数据和文案，以及 `ui/` 组件和 `lib/{social,tokens,topology}.ts` 自带的中文文案）不复制源码：英文页导入 `<模块>.en`（如 `@/docs/examples/card-previews.en`），`scripts/i18n/examples-en.mjs` 里的 Vite 插件读原文件，按 `scripts/i18n/examples-en/<分组>/<文件名>.json` 把中文片段换成英文，并把它导入的卡片、区块、页面、示例、`ui/` 组件和上述 `lib` 文件也换成 `.en` 版本。中文源码照常写，不用为英文改结构。
+- 示例数据（组件示例、卡片预览，卡片、区块与页面源码里的默认数据和文案，以及 `ui/` 组件和 `lib/{social,tokens,topology}.ts` 自带的中文文案）不复制源码：英文页导入 `<模块>.en`（如 `@/docs/examples/card-preview-loaders.en`），`scripts/i18n/examples-en.mjs` 里的 Vite 插件读原文件，按 `scripts/i18n/examples-en/<分组>/<文件名>.json` 把中文片段换成英文，并把它导入的卡片、区块、页面、示例、`ui/` 组件和上述 `lib` 文件也换成 `.en` 版本。中文源码照常写，不用为英文改结构。
   - 词典的键是源码里的原样子串，最长优先、全文件替换，所以示例的渲染和 `code` 字符串一起被翻译。值留空算未翻译，确实要去掉的片段写一个空格。语序不同时用包含插值的长键（`"已选 ${count} 项": "${count} selected"`）；`'zh-CN'` 之类的非中文片段也可以作键。
   - 改了示例、卡片、区块或页面里的中文后，跑 `node scripts/i18n/examples-en.mjs report <文件>` 看缺哪些、替换后有没有语法错误，`todo <文件>` 输出带空值的词典骨架；`pnpm run i18n:check` 全部归零再提交。缺译不会让构建失败，英文页会显示中文原文。
-  - 英文页的卡片 / 区块索引用 `CardsIndexIslandEn` / `BlocksIndexIslandEn`，每页只打包一套预览；`/view/{cards,blocks,pages}/*` 带 `?lang=en` 时加载英文版本，并把 `<html lang>` 和标题换成英文（`src/docs/islands/standalone-locale.ts`），英文页里指向它们的链接都要带上这个参数。`toast.tsx` 与 `tooltip.tsx` 不做英文版本（它们的 Provider 在 `GlazeProviders` 里，必须共用一份）；新增的 `ui/` 文件如果要和文档站代码共用 React Context，也要加进 `examples-en.mjs` 的 `exclude`。
+  - 英文页的卡片 / 区块索引用 `CardsIndexIslandEn` / `BlocksIndexIslandEn`，每页只引用一种语言的预览；`/view/{cards,blocks,pages}/*` 带 `?lang=en` 时加载英文版本，并把 `<html lang>` 和标题换成英文（`src/docs/islands/standalone-locale.ts`），英文页里指向它们的链接都要带上这个参数。`toast.tsx` 与 `tooltip.tsx` 不做英文版本（它们的 Provider 在 `GlazeProviders` 里，必须共用一份）；新增的 `ui/` 文件如果要和文档站代码共用 React Context，也要加进 `examples-en.mjs` 的 `exclude`。
 - 英文文案同样遵守 §8：写用户平时会说的话，按钮写动作，不夸实现。
 
 ## 8. 文案规范

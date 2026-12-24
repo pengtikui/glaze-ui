@@ -1,4 +1,5 @@
 import type * as React from 'react'
+import type { useToast } from '@/components/ui/toast'
 
 export type PreviewSurface = 'white' | 'canvas' | 'dark'
 
@@ -42,3 +43,13 @@ export interface ComponentDemoGroup {
   /** Additional Base UI-style scenario demos rendered under #examples */
   examples: ComponentDemoItem[]
 }
+
+/** What a card preview may use from the page that shows it. */
+export interface CardPreviewContext {
+  toast: ReturnType<typeof useToast>
+  demoSwitch: boolean
+  setDemoSwitch: (v: boolean) => void
+}
+
+/** `card-previews/<slug>.tsx`: a card rendered with its sample data. */
+export type CardPreview = (ctx: CardPreviewContext) => React.ReactNode

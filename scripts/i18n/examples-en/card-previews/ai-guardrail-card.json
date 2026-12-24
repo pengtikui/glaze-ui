@@ -1,0 +1,11 @@
+{
+  "检测到客户手机号": "Customer phone number detected",
+  "外发客服工单前已自动脱敏处理": "Masked before the support ticket was sent",
+  "PII-CN-PHONE": "PII-US-PHONE",
+  "手机号": "Phone number",
+  "请联系客户 ": "Call the customer at ",
+  "138-0013-8000": "(415) 555-0132",
+  " 确认发票寄送地址。": " to confirm the invoice mailing address.",
+  "已本次放行": "Allowed once",
+  "已维持脱敏拦截": "Kept masked"
+}

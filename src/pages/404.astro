@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { LinkButton } from '@/docs/components/LinkButton'
-import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
+import SiteHeader from '@/components/SiteHeader.astro'
 import { LOCALE_DETECT_EXPR } from '@/docs/i18n'
 
 // Redirect to /<locale>/...: the old /zh prefix (now /zh-CN) and any unprefixed docs path (e.g. /docs,
@@ -29,12 +29,17 @@ const NOT_FOUND_SCRIPT = `(function(){
     if (msg) msg.textContent = 'This page does not exist.';
     if (home) { home.textContent = 'Back to Home'; home.setAttribute('href', '/en'); }
     if (docs) { docs.textContent = 'Read Docs'; docs.setAttribute('href', '/en/docs'); }
+    var links = document.querySelectorAll('[data-alt-href]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].setAttribute('href', links[i].getAttribute('data-alt-href'));
+      if (links[i].hasAttribute('data-alt-label')) links[i].textContent = links[i].getAttribute('data-alt-label');
+    }
   }
 })()`
 ---
 
 <BaseLayout title="页面未找到 · Glaze UI">
-  <SiteHeaderIsland pathname="/zh-CN/404" locale="zh-CN" client:load />
+  <SiteHeader locale="zh-CN" pathname="/zh-CN/404" altLocale="en" />
   <main class="mx-auto flex min-h-[70vh] max-w-[640px] flex-col items-center justify-center gap-4 px-6 text-center">
     <div class="rounded-tile bg-glaze-n0 p-10">
       <h1 class="m-0 font-glaze-display text-4xl font-bold tracking-tight text-glaze-n900">404</h1>

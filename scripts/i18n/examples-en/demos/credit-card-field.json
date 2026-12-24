@@ -1,0 +1,14 @@
+{
+  "卡号": "Card number",
+  "有效期": "Expiry date",
+  "安全码": "Security code",
+  "卡背面后三位": "3 digits on the back",
+  "绑定卡片": "Add card",
+  "收款账号": "Payout account",
+  "银行卡号": "Bank card number",
+  "分开填写": "Separate fields",
+  "每一项放进自己的 Field，填满后光标自动到下一项。": "Give each part its own Field; the caret moves on when one is complete.",
+  "只填卡号": "Card number only",
+  "卡组织标志": "Card brands",
+  "储蓄卡不需要有效期和安全码，只放 CreditCardFieldNumber。": "Debit cards need no expiry or security code, so use CreditCardFieldNumber alone."
+}

@@ -4,7 +4,7 @@
  * Component demos (`src/docs/examples/**`), cards (`registry/glaze/cards/*`), blocks
  * (`registry/glaze/blocks/*`), pages (`registry/glaze/pages/*`) and the built-in copy of ui
  * components and a few lib modules are written in Chinese. English pages import the same modules
- * with a `.en` suffix (`@/docs/examples/card-previews.en`); the Vite plugin below loads the
+ * with a `.en` suffix (`@/docs/examples/card-preview-loaders.en`); the Vite plugin below loads the
  * original file, swaps every Chinese snippet for its English entry from
  * `scripts/i18n/examples-en/<group>/<file>.json`, and points the module's own card / block /
  * demo / ui / lib imports at their `.en` twins. The Chinese sources stay untouched.
@@ -35,6 +35,7 @@ const DICT_ROOT = path.join(ROOT, 'scripts/i18n/examples-en')
  */
 const GROUPS = [
   { dir: 'src/docs/examples/demos', dict: 'demos' },
+  { dir: 'src/docs/examples/card-previews', dict: 'card-previews' },
   { dir: 'src/docs/examples', dict: '' },
   { dir: 'registry/glaze/cards', dict: 'cards' },
   { dir: 'registry/glaze/blocks', dict: 'blocks' },
@@ -59,7 +60,7 @@ const CJK_RUN =
 
 /** Imports inside an English module that are rewritten to their `.en` twin. */
 const TWIN_SPEC =
-  /^(?:@\/components\/(?:cards|blocks|ui)(?:\/[\w-]+)?|@\/registry\/glaze\/pages\/[\w-]+|@\/lib\/[\w-]+|@\/docs\/examples\/(?:demos\/)?[\w-]+|\.{1,2}\/(?:demos\/)?[\w-]+)$/
+  /^(?:@\/components\/(?:cards|blocks|ui)(?:\/[\w-]+)?|@\/registry\/glaze\/pages\/[\w-]+|@\/lib\/[\w-]+|@\/docs\/examples\/(?:(?:demos|card-previews)\/)?[\w-]+|\.{1,2}\/(?:(?:demos|card-previews)\/)?[\w-]+)$/
 const TWIN_SKIP = new Set(['types'])
 
 let ts

@@ -1,0 +1,11 @@
+{
+  "多块补丁审查与批量操作栏": "Multi-hunk review and batch actions",
+  "同一文件内可包含多个受控 AiDiffReviewHunk，搭配 AiDiffReviewActions 做批量采纳或拒绝。": "Render multiple controlled AiDiffReviewHunk blocks within one file alongside AiDiffReviewActions for bulk accept or reject.",
+  "2 处改动": "2 changes",
+  "放宽突发窗口": "Raise burst limit",
+  "返回 Retry-After 响应头": "Return Retry-After header",
+  "全部拒绝": "Reject all",
+  "全部采纳": "Accept all",
+  "。": ".",
+  "补充复合索引查询条件": "Add composite index query condition"
+}

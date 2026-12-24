@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { PAGES_LIST } from '@/docs/data/catalog'
-import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
+import SiteHeader from '@/components/SiteHeader.astro'
 import { PagesIndexIsland } from '@/docs/islands/PagesIndexIsland'
-import { LOCALES, type Locale } from '@/docs/i18n'
+import { LOCALES, localizePath, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
 
 export function getStaticPaths() {
@@ -19,6 +19,6 @@ const ui = getUi(locale)
   title={ui.meta.pagesTitle}
   description={ui.meta.pagesDescription(PAGES_LIST.length)}
 >
-  <SiteHeaderIsland pathname={`/${locale}/pages`} locale={locale} client:load />
+  <SiteHeader locale={locale} pathname={localizePath('/pages', locale)} />
   <PagesIndexIsland pages={PAGES_LIST} locale={locale} client:load />
 </BaseLayout>

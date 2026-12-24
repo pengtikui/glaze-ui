@@ -1,0 +1,18 @@
+{
+  "尺寸": "Tile sizes",
+  "深色卡": "Dark tones",
+  "尺寸与圆角": "Sizes and radius",
+  "列表行": "In list rows",
+  "不同底色与中性色": "Tile surfaces and neutral hue",
+  "支持 hue=\"neutral\"；在柔彩卡、深色卡内自动适配，也可通过 onTone 手动指定底色。": "Supports hue=\"neutral\"; adapts automatically inside pastel and dark tiles, or override explicitly with onTone.",
+  "列表": "List",
+  "林": "L",
+  "防火墙规则": "Firewall rules",
+  "条 · 2 分钟前同步": "rules · synced 2 min ago",
+  "异地备份": "Offsite backup",
+  "今天 03:00 完成": "Completed today at 03:00",
+  "证书续签": "Certificate renewal",
+  "天后到期": "days until expiry",
+  "中性底托": "Neutral base",
+  "同色柔彩卡": "Matching pastel card"
+}

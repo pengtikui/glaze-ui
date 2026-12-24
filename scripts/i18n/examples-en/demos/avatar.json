@@ -1,0 +1,20 @@
+{
+  "尺寸与状态": "Sizes and status",
+  "size 可选 xs、sm、md、lg。": "size accepts xs, sm, md, or lg.",
+  "超出折叠": "Group overflow",
+  "描边默认跟随所在卡片底色，其它背景上用 *:ring-… 改成背景色。": "Ring borders match the containing tile by default; override with *:ring-... on other backgrounds.",
+  "图片加载、失败兜底与卡片适配": "Image fallback and tile adaptation",
+  "AvatarImage 加载失败时自动显示 AvatarFallback；放在柔彩卡片内 AvatarGroup 自动继承卡片底色描边。": "AvatarFallback displays automatically when AvatarImage fails to load; AvatarGroup inherits ring colors inside pastel tiles.",
+  "林": "L",
+  "周": "Z",
+  "陈": "C",
+  "顾": "G",
+  "许": "K",
+  "沈": "S",
+  "陆": "D",
+  "周然": "Zoe Zhou",
+  "人正在查看": "viewing",
+  "林致远": "Leo Lin",
+  "加载失败兜底": "Fallback on load error",
+  "协作中": "Collaborating"
+}

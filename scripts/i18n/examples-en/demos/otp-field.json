@@ -1,0 +1,14 @@
+{
+  "校验结果": "Verification state",
+  "长度与分隔": "Length and separators",
+  "length 和 OTPFieldInput 的数量一致；OTPFieldSeparator 放在哪里就在哪里分隔。": "Match length to the number of OTPFieldInput slots and insert OTPFieldSeparator wherever needed.",
+  "密文与禁用": "Masked and disabled",
+  "白色底面与自定义分隔符": "White surface and custom separator",
+  "放在页面背景或彩色卡片上时给 OTPField 设 surface=\"white\"；OTPFieldSeparator 支持自定义分隔字符。": "Set surface=\"white\" on OTPField over the page background or pastel tiles; OTPFieldSeparator supports custom characters.",
+  "清空": "Clear",
+  "验证通过": "Verified",
+  "验证码不正确": "Incorrect code",
+  "测试码": "Test code:",
+  "；": "; ",
+  "通过": "Approve"
+}

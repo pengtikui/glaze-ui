@@ -496,7 +496,7 @@ function QuestionnaireSurfaceDemo() {
   )
 }
 
-export const QUESTIONNAIRE_DEMO: ComponentDemoGroup = {
+const demo: ComponentDemoGroup = {
   hero: {
     minHeight: 420,
     align: 'start',
@@ -1009,3 +1009,5 @@ export function Example() {
     },
   ],
 }
+
+export default demo

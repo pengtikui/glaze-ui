@@ -1,0 +1,14 @@
+{
+  "已完成": "Done",
+  "告警": "Alerts",
+  " 分钟前": " min ago",
+  " 小时前": " hr ago",
+  "近期告警": "Recent alerts",
+  "缓存节点短暂抖动": "Cache node flapped",
+  "已恢复": "Recovered",
+  "弹性扩容 2 实例": "Scaled out 2 instances",
+  "例行灾备演练通过": "DR drill passed",
+  "正常": "Normal",
+  "'2 小时前'": "'2h ago'",
+  "'20 分钟前'": "'20m ago'"
+}

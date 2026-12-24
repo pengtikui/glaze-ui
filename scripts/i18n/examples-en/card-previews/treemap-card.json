@@ -1,0 +1,14 @@
+{
+  "¥": "$",
+  "'zh-CN'": "'en-US'",
+  "数据库": "Database",
+  "流量": "traffic",
+  "云资源月度开销": "Monthly cloud spend",
+  "11 月账单 · 按服务": "Nov bill · By service",
+  "GPU 推理": "GPU inference",
+  "容器集群": "Containers",
+  "托管数据库": "Managed DB",
+  "对象存储": "Object storage",
+  "CDN 流量": "CDN traffic",
+  "日志检索": "Log search"
+}

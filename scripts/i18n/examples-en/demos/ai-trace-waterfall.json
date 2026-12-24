@@ -1,0 +1,23 @@
+{
+  "失败跨度与静态回溯": "Error spans and static replay",
+  "不传 elapsedMs 渲染静态完成态；AiTraceSpan 设 status=\"error\" 高亮失败调用，AiTraceDuration 的子元素替换默认耗时。": "Omit elapsedMs for a finished trace; status=\"error\" on AiTraceSpan marks a failed call, and children of AiTraceDuration replace the default time.",
+  "完成": "Finish",
+  "总控代理 · 协调诊断规划、并发取数与结论汇总": "Orchestrator · plans the diagnosis, fetches data in parallel, and summarizes findings",
+  "拆解慢查询与运维手册两条并行检索路径": "Splits work into parallel slow-query and runbook lookups",
+  "扫描近 7 天 orders 表 P99 超过 300ms 记录": "Scans orders queries from the last 7 days with P99 over 300ms",
+  "3 篇": "3 docs",
+  "知识库检索 · 召回索引在线迁移与锁表排查文档": "Knowledge base search · finds docs on online index migration and table locks",
+  "确认新增复合索引可消除回表全扫描": "Confirms the new composite index removes the full table scan",
+  "生成 CONCURRENTLY 迁移 SQL 与回滚建议": "Writes CONCURRENTLY migration SQL and a rollback plan",
+  "订单延迟排查链路": "Order latency investigation",
+  "重播": "Replay",
+  "暂停": "Pause",
+  "继续": "Resume",
+  "。": ".",
+  "）": ")",
+  "EXPLAIN ANALYZE 验证索引命中": "EXPLAIN ANALYZE to verify index usage",
+  "慢查询诊断（含重试）": "Slow query diagnosis (with retry)",
+  "1 次重试": "1 retry",
+  "meta=\"超时\"": "meta=\"Timeout\"",
+  "\"超时\"": "\"Timeout\""
+}

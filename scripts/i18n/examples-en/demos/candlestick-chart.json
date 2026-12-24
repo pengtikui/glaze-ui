@@ -1,0 +1,13 @@
+{
+  "深色背景": "Dark background",
+  "unit: '万'": "unit: 'K'",
+  "范围滑块": "Range slider",
+  "框选缩放": "Drag to zoom",
+  "多图联动": "Synced charts",
+  "范围滑块与价格线": "Range slider and price line",
+  "成本价": "Cost",
+  "涨跌颜色与框选缩放": "Custom colors and drag to zoom",
+  "默认红涨绿跌，用 upHue 和 downHue 改成绿涨红跌。": "Candles rise in red and fall in green by default; swap them with upHue and downHue.",
+  "syncId 相同的图表共用悬停位置。": "Charts with the same syncId share the hovered position.",
+  "主力净流入": "Net inflow"
+}

@@ -1,0 +1,12 @@
+{
+  "五种状态、尺寸色系与自定义波形": "Voice states, sizes, hues, and custom waveform",
+  "AiVoiceOrb 支持 size、hue 与 5 种语音状态；AiVoiceBarWaveform 用 bars 传音量。": "AiVoiceOrb takes size, hue, and 5 voice states; pass volumes to AiVoiceBarWaveform with bars.",
+  "点击球体切换语音状态": "Click the orb to change voice state",
+  "正在分析今天华东集群的延迟曲线": "Analyzing today’s latency on the us-east cluster",
+  "思考中": "Thinking",
+  "。": ".",
+  "待机": "Idle",
+  "连接中": "Connecting",
+  "聆听中": "Listening",
+  "播报中": "Speaking"
+}

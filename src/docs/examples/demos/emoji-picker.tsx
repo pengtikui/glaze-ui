@@ -10,7 +10,12 @@ import {
   EmojiPickerSearch,
   EmojiPickerSkinTone,
 } from '@/components/ui/emoji-picker'
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input'
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Toggle } from '@/components/ui/toggle'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
@@ -122,12 +127,11 @@ function EmojiPickerReactionsDemo() {
   )
 }
 
-export const EMOJI_PICKER_DEMOS: Record<string, ComponentDemoGroup> = {
-  'emoji-picker': {
-    hero: {
-      minHeight: 480,
-      render: () => <EmojiPickerHeroDemo />,
-      code: `import * as React from 'react'
+const demo: ComponentDemoGroup = {
+  hero: {
+    minHeight: 480,
+    render: () => <EmojiPickerHeroDemo />,
+    code: `import * as React from 'react'
 import {
   EmojiPicker,
   EmojiPickerCategories,
@@ -161,15 +165,15 @@ export function Example() {
     </div>
   )
 }`,
-    },
-    examples: [
-      {
-        id: 'popover',
-        title: '插入到输入框',
-        description: '放进 Popover，选中后把表情写到光标处。',
-        minHeight: 200,
-        render: () => <EmojiPickerPopoverDemo />,
-        code: `import * as React from 'react'
+  },
+  examples: [
+    {
+      id: 'popover',
+      title: '插入到输入框',
+      description: '放进 Popover，选中后把表情写到光标处。',
+      minHeight: 200,
+      render: () => <EmojiPickerPopoverDemo />,
+      code: `import * as React from 'react'
 import { Smiley } from '@phosphor-icons/react'
 import { EmojiPicker, EmojiPickerCategories, EmojiPickerList, EmojiPickerSearch } from '@/components/ui/emoji-picker'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input'
@@ -207,13 +211,13 @@ export function Example() {
     </InputGroup>
   )
 }`,
-      },
-      {
-        id: 'reactions',
-        title: '回应消息',
-        minHeight: 180,
-        render: () => <EmojiPickerReactionsDemo />,
-        code: `import * as React from 'react'
+    },
+    {
+      id: 'reactions',
+      title: '回应消息',
+      minHeight: 180,
+      render: () => <EmojiPickerReactionsDemo />,
+      code: `import * as React from 'react'
 import { SmileySticker } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { EmojiPicker, EmojiPickerList, EmojiPickerSearch } from '@/components/ui/emoji-picker'
@@ -269,7 +273,8 @@ export function Example() {
     </div>
   )
 }`,
-      },
-    ],
-  },
+    },
+  ],
 }
+
+export default demo

@@ -1,0 +1,147 @@
+---
+import { GithubLogo, Robot } from '@phosphor-icons/react'
+import { GlazeLogo } from '@/docs/components/GlazeLogo'
+import { LinkButton } from '@/docs/components/LinkButton'
+import { SITE_CONFIG } from '@/docs/data/site'
+import { localizePath, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
+import { HeaderActionsIsland } from '@/docs/islands/HeaderActionsIsland'
+import { MobileNavIsland } from '@/docs/islands/MobileNavIsland'
+import { getTopNav } from '@/docs/lib/top-nav'
+
+/*
+ * Site header as static HTML: its links work as soon as the page paints. Only search, language
+ * and theme (and the docs drawer on narrow screens) are React islands.
+ */
+export interface Props {
+  locale: Locale
+  pathname: string
+  /** Docs pages: a menu button below `lg` that opens the sidebar links in a drawer. */
+  mobileMenu?: boolean
+  /** 404 only: a second language the page script can switch the links to (`data-alt-*`). */
+  altLocale?: Locale
+}
+
+const { locale, pathname, mobileMenu = false, altLocale } = Astro.props
+const ui = getUi(locale)
+const topNav = getTopNav(locale, pathname)
+const altNav = altLocale ? getTopNav(altLocale, pathname) : null
+const alt = (index: number) =>
+  altLocale && altNav
+    ? { 'data-alt-label': altNav[index].label, 'data-alt-href': localizePath(altNav[index].to, altLocale) }
+    : {}
+---
+
+<header class="sticky top-0 z-40 h-16 bg-glaze-canvas/92 backdrop-blur-md">
+  <div class="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
+    <div class="flex shrink-0 items-center gap-2.5">
+      {mobileMenu && (
+        <MobileNavIsland
+          pathname={pathname}
+          locale={locale}
+          transition:persist={`mobile-nav-${locale}`}
+          client:media="(max-width: 1023px)"
+        />
+      )}
+      <a
+        href={localizePath('/', locale)}
+        {...(altLocale ? { 'data-alt-href': localizePath('/', altLocale) } : {})}
+        class="group inline-flex items-center gap-2.5 rounded-full py-1 pr-2 no-underline outline-none glaze-focus"
+      >
+        <GlazeLogo
+          size={30}
+          className="shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+        />
+        <span class="font-glaze-display text-base font-semibold tracking-tight whitespace-nowrap text-glaze-n900 max-[359px]:sr-only">
+          Glaze UI
+        </span>
+      </a>
+    </div>
+
+    <nav aria-label={ui.nav.mainAriaLabel} class="hidden items-center gap-0.5 rounded-full bg-glaze-n0 p-1 lg:flex">
+      {topNav.map((item, index) => (
+        <a
+          href={localizePath(item.to, locale)}
+          aria-current={item.active ? 'page' : undefined}
+          {...alt(index)}
+          class:list={[
+            'glaze-focus rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap no-underline transition-colors duration-150 xl:px-3.5',
+            item.active
+              ? 'bg-glaze-inverse text-glaze-on-inverse'
+              : 'text-glaze-n700 hover:bg-glaze-canvas hover:text-glaze-n900',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <HeaderActionsIsland
+        pathname={pathname}
+        locale={locale}
+        transition:persist={`header-actions-${locale}`}
+        client:load
+      />
+
+      <LinkButton
+        href={SITE_CONFIG.githubUrl}
+        external
+        variant="secondary"
+        size="icon"
+        aria-label={ui.nav.githubAriaLabel}
+        title="GitHub: pengtikui/glaze-ui"
+        className="bg-glaze-n0 max-sm:hidden"
+      >
+        <GithubLogo size={17} weight="bold" />
+      </LinkButton>
+
+      <LinkButton
+        href="/llms.txt"
+        external
+        variant="soft"
+        title={ui.nav.llmsTitle}
+        className="gap-1.5 px-3.5 text-xs max-sm:hidden"
+      >
+        <Robot size={15} weight="duotone" />
+        <span class="lg:max-xl:sr-only">llms.txt</span>
+      </LinkButton>
+    </div>
+  </div>
+</header>
+
+<nav
+  data-mobile-top-nav
+  aria-label={ui.nav.mainAriaLabel}
+  class="flex items-center gap-1.5 overflow-x-auto bg-glaze-canvas px-4 pt-1 pb-2.5 sm:px-6 lg:hidden"
+>
+  {topNav.map((item, index) => (
+    <a
+      href={localizePath(item.to, locale)}
+      aria-current={item.active ? 'page' : undefined}
+      {...alt(index)}
+      class:list={[
+        'glaze-focus shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium no-underline transition-colors',
+        item.active ? 'bg-glaze-inverse text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n700',
+      ]}
+    >
+      {item.label}
+    </a>
+  ))}
+</nav>
+
+<script is:inline>
+  // The pill row scrolls sideways on phones: bring the current section into view.
+  ;(function () {
+    function center() {
+      var nav = document.querySelector('[data-mobile-top-nav]')
+      var active = nav && nav.querySelector('[aria-current]')
+      if (active) nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2
+    }
+    if (!window.__glazeTopNavBound) {
+      window.__glazeTopNavBound = 1
+      document.addEventListener('astro:page-load', center)
+    }
+    center()
+  })()
+</script>

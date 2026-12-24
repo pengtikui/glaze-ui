@@ -1,0 +1,17 @@
+{
+  "已完成": "Done",
+  "告警": "Alerts",
+  "空间初始化": "Workspace setup",
+  "已完成 2 / 4 项": "2 of 4 done",
+  "创建首个项目": "Create first project",
+  "已创建「结算中心」": "Created “Billing Center”",
+  "绑定企业单点登录": "Connect SSO",
+  "已接入 OIDC 身份源": "OIDC provider connected",
+  "配置告警接收群": "Set up alert channel",
+  "推送延迟与错误告警": "Latency and error alerts",
+  "去配置": "Set up",
+  "邀请首批成员": "Invite teammates",
+  "至少邀请 2 位协作者": "Invite at least 2 people",
+  "发邀请": "Invite",
+  "打开步骤：": "Opening step "
+}

@@ -1,0 +1,11 @@
+{
+  "day: '一'": "day: 'Mon'",
+  "day: '二'": "day: 'Tue'",
+  "day: '三'": "day: 'Wed'",
+  "day: '四'": "day: 'Thu'",
+  "day: '五'": "day: 'Fri'",
+  "本周工单处理": "Tickets this week",
+  "unit=\"单\"": "unit=\"tickets\"",
+  "已解决": "Resolved",
+  "处理中": "Open"
+}

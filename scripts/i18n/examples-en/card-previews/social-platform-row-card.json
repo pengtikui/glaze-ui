@@ -1,0 +1,5 @@
+{
+  "全平台粉丝": "Followers",
+  "打开 ${item.label ?? item.platform} 主页": "Open ${item.label ?? item.platform} profile",
+  "${item.followers} 粉丝": "${item.followers} followers"
+}

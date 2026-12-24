@@ -1,0 +1,8 @@
+{
+  "已清空预发缓存": "Staging cache cleared",
+  "清空预发缓存": "Clear staging cache",
+  "将刷新全部 Redis 热点键，短时延迟可能上升": "Flushes all hot Redis keys. Latency may spike briefly",
+  "长按清空": "Hold to clear",
+  "继续按住": "Keep holding",
+  "已清空": "Cleared"
+}

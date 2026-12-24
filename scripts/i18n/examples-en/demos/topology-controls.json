@@ -1,0 +1,10 @@
+{
+  "密度和分组": "Density and grouping",
+  "自定义图例与带文字工具按钮": "Custom legend and labeled toolbar buttons",
+  "TopologyLegendItem 支持 status、自定义 color 与 dashed 虚线；方向/流向按钮设 size=\"sm\" 显示文字，TopologyToolbarButton 支持 tooltip。": "TopologyLegendItem supports status, custom color, and dashed lines; direction buttons show labels at size=\"sm\", and TopologyToolbarButton supports tooltip.",
+  "延迟": "latency",
+  "主链路": "Primary link",
+  "延迟告警": "Latency alert",
+  "异步复制": "Async replication",
+  "触发巡检": "Run health check"
+}

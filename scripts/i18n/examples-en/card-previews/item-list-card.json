@@ -1,0 +1,16 @@
+{
+  "运行中": "Running",
+  "在线": "Online",
+  "数据库": "Database",
+  "核心服务": "Core services",
+  "summary=\"4 个\"": "summary=\"4 services\"",
+  "API 网关集群": "API gateway",
+  "12 实例运行中": "12 instances running",
+  "主数据库集群": "Primary database",
+  "主从同步正常": "Replication healthy",
+  "图像转码队列": "Image transcoding",
+  "堆积 18 项任务": "18 jobs queued",
+  "推送服务": "Push service",
+  "长连接在线": "Connections open",
+  "正常": "Normal"
+}

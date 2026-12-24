@@ -1,0 +1,16 @@
+{
+  "尺寸": "Tile sizes",
+  "size 取 s / w / t / l / f，对应 1×1、2×1、1×2、2×2 和整行。": "size accepts s, w, t, l, or f for 1x1, 2x1, 1x2, 2x2, and full-width spans.",
+  "固定列数": "Fixed columns",
+  "在线": "Online",
+  "在线设备": "Devices online",
+  "可用率": "Uptime",
+  "本周订单": "Orders this week",
+  "笔，比上周多": "orders, up",
+  "当前在线连接": "Active connections",
+  "待办 6 项": "6 to-dos",
+  "整行": "full width",
+  "条记录": "records",
+  "已用": "Used",
+  "剩余": "Left"
+}

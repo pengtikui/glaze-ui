@@ -1,0 +1,23 @@
+{
+  "搭配文件树": "With file tree",
+  "直接组合 TreeView 展示产物涉及的变更文件。": "Compose with TreeView to list changed files associated with the artifact.",
+  "受控视图切换、自定义配色与检查点恢复": "Controlled view switching, custom hues, and checkpoints",
+  "通过 view / onViewChange 受控切换预览与代码；AiCheckpoint 里不放 AiCheckpointRestore 就是只读的。": "Switch between preview and code with view and onViewChange; an AiCheckpoint without AiCheckpointRestore is read-only.",
+  "推理": "Reasoning",
+  "订单超时监控卡片": "Order timeout monitor card",
+  "当前视图：": "Current view: ",
+  "v2：已接入 P99 同比趋势与告警阈值": "v2: P99 year-over-year trend and alert thresholds added",
+  "v1：基础延迟指标卡片": "v1: Basic latency metric card",
+  "P99 延迟": "P99 latency",
+  "检查点 #1 · 初始版本": "Checkpoint #1 · Initial version",
+  "切回 v1": "Restore v1",
+  "检查点 #2 · 当前版本（只读）": "Checkpoint #2 · Current version (read-only)",
+  "。": ".",
+  "吞吐量卡片": "Throughput card",
+  "2 分钟前生成": "Generated 2 min ago",
+  "实时推理吞吐": "Live inference throughput",
+  "检查点 #2 · 已生成卡片": "Checkpoint #2 · Card generated",
+  "预览内容（": "Preview (",
+  "）": ")",
+  "代码内容（": "Code ("
+}

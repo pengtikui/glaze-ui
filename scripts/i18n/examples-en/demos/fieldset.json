@@ -1,0 +1,14 @@
+{
+  "整组禁用": "Disabled group",
+  "字段分组": "Field group",
+  "）": ")",
+  "通知设置": "Notifications",
+  "Webhook 告警": "Webhook alerts",
+  "邮件日报": "Daily email digest",
+  "TLS 证书": "TLS certificate",
+  "主域名": "Primary domain",
+  "续期提醒邮箱": "Renewal reminder email",
+  "企业版功能（未开通）": "Enterprise features (not enabled)",
+  "固定出口 IP": "Static egress IP",
+  "独享网关": "Dedicated gateway"
+}

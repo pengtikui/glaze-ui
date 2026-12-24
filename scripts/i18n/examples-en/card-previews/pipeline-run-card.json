@@ -1,0 +1,10 @@
+{
+  "代码": "Code",
+  "灰度发布": "Canary deploy",
+  "优化并发扣库存锁": "Optimize inventory lock",
+  "全部通过": "All passed",
+  "代码检查": "Lint",
+  "单元测试": "Unit tests",
+  "镜像构建": "Build image",
+  "已触发重新运行 #482": "Rerun #482 started"
+}

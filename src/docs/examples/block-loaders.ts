@@ -1,9 +1,9 @@
 import type * as React from 'react'
 
 /**
- * Lazy per-block chunks for the standalone `/view/blocks/:slug` canvases (also embedded as
- * iframes on /blocks), so each canvas only downloads the one block it shows.
- * The eager equivalent for the /blocks index is `BLOCK_PREVIEW_RENDERERS`.
+ * One lazy chunk per block. The blocks index and the standalone `/view/blocks/:slug` canvases
+ * (also embedded as iframes on /blocks) load a block when it is about to be shown, so no page
+ * downloads the whole catalog.
  */
 export const BLOCK_LOADERS: Record<string, () => Promise<React.ComponentType>> = {
   'auth-login-block': () =>

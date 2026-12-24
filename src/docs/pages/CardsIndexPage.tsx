@@ -31,12 +31,12 @@ import { FilterPills } from '@/docs/components/FilterPills'
 import { LinkButton } from '@/docs/components/LinkButton'
 import { NoResults } from '@/docs/components/NoResults'
 import { SiteCopyButton } from '@/docs/components/SiteCopyButton'
-import { SiteHeader } from '@/docs/components/SiteHeader'
 import { SiteDialogContent } from '@/docs/components/SiteOverlays'
 import { CARD_DOMAIN_CATEGORIES, type CardSummary } from '@/docs/data/site'
-import type { CardPreviewRenderers } from '@/docs/examples/card-previews'
+import type { CardPreview, CardPreviewContext } from '@/docs/examples/types'
 import { pickLocale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
+import { type PreviewStore, useNearViewport } from '@/docs/lib/lazy-previews'
 import { useRevealHash } from '@/docs/lib/reveal-hash'
 import { useSource } from '@/docs/lib/source'
 import { useLocale } from '@/docs/router'
@@ -62,12 +62,120 @@ const SIZE_HEIGHT_CLASS: Record<CardSummary['size'], string> = {
 export interface CardsIndexPageProps {
   /** Trimmed catalog rows from the build-time catalog (no source code / prop tables). */
   cards: CardSummary[]
-  hideHeader?: boolean
-  /** `CARD_PREVIEW_RENDERERS` from `card-previews` or its English twin `card-previews.en`. */
-  renderers: CardPreviewRenderers
+  /** Built from `CARD_PREVIEW_LOADERS`, or from its English twin on the English page. */
+  previews: PreviewStore<CardPreview>
 }
 
-export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIndexPageProps) {
+/** Cards prerendered into the page: the first screens. The rest load as they scroll into reach. */
+const EAGER_CARD_COUNT = 12
+
+function CardPreviewView({
+  slug,
+  previews,
+  context,
+}: {
+  slug: string
+  previews: PreviewStore<CardPreview>
+  context: CardPreviewContext
+}) {
+  return previews.use(slug)?.(context) ?? null
+}
+
+/**
+ * One grid cell. Cells past the first screens start as a label over a blank card; their buttons
+ * and preview are added when the cell comes near the viewport.
+ */
+function CardCell({
+  card,
+  eager,
+  previews,
+  context,
+  onInspect,
+}: {
+  card: CardSummary
+  eager: boolean
+  previews: PreviewStore<CardPreview>
+  context: CardPreviewContext
+  onInspect: (card: CardSummary) => void
+}) {
+  const locale = useLocale()
+  const ui = getUi(locale)
+  const [ref, near] = useNearViewport<HTMLDivElement>(eager)
+  const label = pickLocale(locale, card.cnName, card.enName || card.componentName)
+  const placeholder = <div aria-busy="true" className="min-h-50 rounded-tile bg-glaze-n0" />
+
+  return (
+    <div
+      ref={ref}
+      id={card.slug}
+      className={cn('flex min-w-0 flex-col gap-2', SIZE_GRID_CLASS[card.size])}
+    >
+      <div className="flex min-h-7 items-center justify-between gap-2 px-1">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className="rounded-thumb bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-n700">
+            {card.code}
+          </span>
+          <span className="truncate text-sm font-semibold text-glaze-n900">
+            {label}
+          </span>
+        </div>
+
+        {near && (
+          <div className="flex shrink-0 items-center gap-1">
+            <SiteCopyButton
+              value={`npx shadcn@latest add @glaze/${card.slug}`}
+              toastTitle={ui.common.copiedCommandToast}
+              title={`npx shadcn@latest add @glaze/${card.slug}`}
+              aria-label={ui.common.copyCommandAria}
+              icon={<TerminalWindow size={13} weight="bold" />}
+              label={<span className="max-sm:hidden">CLI</span>}
+              copiedLabel={<span className="max-sm:hidden">CLI</span>}
+              className="h-7 gap-1 bg-glaze-n0 px-2.5 text-2xs text-glaze-n700 [--glaze-hit-size:32px]"
+            />
+            <Button
+              variant="secondary"
+              size="icon"
+              onClick={() => onInspect(card)}
+              title={ui.cardsIndex.sourceTitle}
+              aria-label={ui.cardsIndex.sourceAria(label)}
+              className="size-7 bg-glaze-n0 text-glaze-n700 [--glaze-hit-size:32px]"
+            >
+              <Code size={13} weight="bold" />
+            </Button>
+            <LinkButton
+              href={`/view/cards/${card.slug}${locale === 'en' ? '?lang=en' : ''}`}
+              external
+              variant="secondary"
+              size="icon"
+              title={ui.common.openInNewTab}
+              aria-label={ui.cardsIndex.openAria(label)}
+              className="size-7 bg-glaze-n0 text-glaze-n700 [--glaze-hit-size:32px]"
+            >
+              <ArrowSquareOut size={13} weight="bold" />
+            </LinkButton>
+          </div>
+        )}
+      </div>
+
+      <div
+        className={cn(
+          'flex min-w-0 flex-1 flex-col [&>*]:w-full [&>*]:flex-1',
+          SIZE_HEIGHT_CLASS[card.size],
+        )}
+      >
+        {near ? (
+          <React.Suspense fallback={placeholder}>
+            <CardPreviewView slug={card.slug} previews={previews} context={context} />
+          </React.Suspense>
+        ) : (
+          placeholder
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function CardsIndexPage({ cards, previews }: CardsIndexPageProps) {
   const toast = useToast()
   const locale = useLocale()
   const ui = getUi(locale)
@@ -111,10 +219,17 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
 
   const cardLabel = (c: CardSummary) => pickLocale(locale, c.cnName, c.enName || c.componentName)
 
+  const eagerSlugs = React.useMemo(
+    () => new Set(cards.slice(0, EAGER_CARD_COUNT).map((card) => card.slug)),
+    [cards],
+  )
+  const previewContext = React.useMemo(
+    () => ({ toast, demoSwitch, setDemoSwitch }),
+    [toast, demoSwitch],
+  )
+
   return (
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
-      {!hideHeader && <SiteHeader />}
-
       <main className="mx-auto flex max-w-[1340px] flex-col gap-7 px-4 pt-9 pb-24 sm:px-6">
         <header className="flex flex-col gap-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -173,70 +288,16 @@ export function CardsIndexPage({ cards, hideHeader = false, renderers }: CardsIn
         )}
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {filtered.map((card) => {
-            const renderPreview = renderers[card.slug]
-            return (
-              <div
-                key={card.slug}
-                id={card.slug}
-                className={cn('flex min-w-0 flex-col gap-2', SIZE_GRID_CLASS[card.size])}
-              >
-                <div className="flex items-center justify-between gap-2 px-1">
-                  <div className="flex min-w-0 items-center gap-1.5">
-                    <span className="rounded-thumb bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-n700">
-                      {card.code}
-                    </span>
-                    <span className="truncate text-sm font-semibold text-glaze-n900">
-                      {cardLabel(card)}
-                    </span>
-                  </div>
-
-                  <div className="flex shrink-0 items-center gap-1">
-                    <SiteCopyButton
-                      value={`npx shadcn@latest add @glaze/${card.slug}`}
-                      toastTitle={ui.common.copiedCommandToast}
-                      title={`npx shadcn@latest add @glaze/${card.slug}`}
-                      aria-label={ui.common.copyCommandAria}
-                      icon={<TerminalWindow size={13} weight="bold" />}
-                      label={<span className="max-sm:hidden">CLI</span>}
-                      copiedLabel={<span className="max-sm:hidden">CLI</span>}
-                      className="h-7 gap-1 bg-glaze-n0 px-2.5 text-2xs text-glaze-n700 [--glaze-hit-size:32px]"
-                    />
-                    <Button
-                      variant="secondary"
-                      size="icon"
-                      onClick={() => setInspectCard(card)}
-                      title={ui.cardsIndex.sourceTitle}
-                      aria-label={ui.cardsIndex.sourceAria(cardLabel(card))}
-                      className="size-7 bg-glaze-n0 text-glaze-n700 [--glaze-hit-size:32px]"
-                    >
-                      <Code size={13} weight="bold" />
-                    </Button>
-                    <LinkButton
-                      href={`/view/cards/${card.slug}${locale === 'en' ? '?lang=en' : ''}`}
-                      external
-                      variant="secondary"
-                      size="icon"
-                      title={ui.common.openInNewTab}
-                      aria-label={ui.cardsIndex.openAria(cardLabel(card))}
-                      className="size-7 bg-glaze-n0 text-glaze-n700 [--glaze-hit-size:32px]"
-                    >
-                      <ArrowSquareOut size={13} weight="bold" />
-                    </LinkButton>
-                  </div>
-                </div>
-
-                <div
-                  className={cn(
-                    'flex min-w-0 flex-1 flex-col [&>*]:w-full [&>*]:flex-1',
-                    SIZE_HEIGHT_CLASS[card.size],
-                  )}
-                >
-                  {renderPreview ? renderPreview({ toast, demoSwitch, setDemoSwitch }) : null}
-                </div>
-              </div>
-            )
-          })}
+          {filtered.map((card) => (
+            <CardCell
+              key={card.slug}
+              card={card}
+              eager={eagerSlugs.has(card.slug)}
+              previews={previews}
+              context={previewContext}
+              onInspect={setInspectCard}
+            />
+          ))}
         </div>
       </main>
 

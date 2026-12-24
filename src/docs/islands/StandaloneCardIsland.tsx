@@ -2,7 +2,8 @@ import * as React from 'react'
 import { useToast } from '@/components/ui/toast'
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
 import type { CardSummary } from '@/docs/data/site'
-import type { CardPreviewRenderers } from '@/docs/examples/card-previews'
+import { CARD_PREVIEW_LOADERS } from '@/docs/examples/card-preview-loaders'
+import type { CardPreview } from '@/docs/examples/types'
 import { getStandaloneLocale, useStandaloneLocale } from '@/docs/islands/standalone-locale'
 
 export interface StandaloneCardIslandProps {
@@ -20,22 +21,26 @@ const MAX_WIDTH: Record<CardSummary['size'], string> = {
   f: 'max-w-[1200px]',
 }
 
-let renderersPromise: Promise<CardPreviewRenderers> | undefined
+const previews = new Map<string, Promise<CardPreview | undefined>>()
 
 /** `?lang=en` (links from English pages) loads the `.en` twin with English sample data. */
-function loadRenderers(): Promise<CardPreviewRenderers> {
-  renderersPromise ??= (
-    getStandaloneLocale() === 'en'
-      ? import('@/docs/examples/card-previews.en')
-      : import('@/docs/examples/card-previews')
-  ).then((m) => m.CARD_PREVIEW_RENDERERS)
-  return renderersPromise
+function loadPreview(slug: string): Promise<CardPreview | undefined> {
+  let preview = previews.get(slug)
+  if (!preview) {
+    const loaders =
+      getStandaloneLocale() === 'en'
+        ? import('@/docs/examples/card-preview-loaders.en').then((m) => m.CARD_PREVIEW_LOADERS)
+        : Promise.resolve(CARD_PREVIEW_LOADERS)
+    preview = loaders.then((all) => all[slug]?.())
+    previews.set(slug, preview)
+  }
+  return preview
 }
 
 function StandaloneCardView({ slug, size }: Pick<StandaloneCardIslandProps, 'slug' | 'size'>) {
   const toast = useToast()
   const [demoSwitch, setDemoSwitch] = React.useState(true)
-  const renderPreview = React.use(loadRenderers())[slug]
+  const renderPreview = React.use(loadPreview(slug))
 
   if (!renderPreview) {
     return (

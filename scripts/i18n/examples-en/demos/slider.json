@@ -1,0 +1,23 @@
+{
+  "颜色": "Hues",
+  "联动预览": "Live preview",
+  "颜色与禁用": "Hues and disabled",
+  "自定义轨道与拇指": "Custom track and thumb",
+  "给 SliderControl 传 children，各部件用 className 改样式。": "Pass children to SliderControl and style individual parts with className.",
+  "档位刻度": "Discrete marks",
+  "SliderMarks 与 SliderMark 在轨道下方放离散档位，点击直接切换。": "Place SliderMarks and SliderMark beneath the track for clickable discrete stops.",
+  "快速": "Fast",
+  "均衡": "Balanced",
+  "深度": "Deep",
+  "极限": "Max",
+  "推理强度": "Reasoning effort",
+  "亮度": "Brightness",
+  "告警阈值": "Alert threshold",
+  "圆角": "Radius",
+  "预览": "Preview",
+  "配额": "Quota",
+  "音量": "Volume",
+  "对比度": "Contrast",
+  "配额上限": "Quota limit",
+  "价格区间": "Price range"
+}

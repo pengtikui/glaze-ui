@@ -1,0 +1,7 @@
+{
+  "运单号": "Tracking number",
+  "商品条码": "Product barcode",
+  "填 12 位或 13 位数字，校验位会自动补上。": "Pass 12 or 13 digits; the check digit is filled in for you.",
+  "改大小": "Size",
+  "宽高用 className 设置；只放 BarcodeBars 就不显示下方文字。": "Set the size with className; use BarcodeBars alone to leave out the text below."
+}

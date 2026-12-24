@@ -1,0 +1,10 @@
+{
+  "收款账户（IBAN）": "Payout account (IBAN)",
+  "供应商账户": "Supplier account",
+  "账号核对无误": "The number checks out",
+  "欧元账户": "Euro account",
+  "德国、法国、荷兰": "Germany, France, Netherlands",
+  "核对账号": "Check the account",
+  "限定国家": "Limit the countries",
+  "位数和校验位不对时 FieldError 说明原因。两个部件可以换位置，也可以只放输入框。": "FieldError says what is wrong with the length or the check digits. Swap the two parts, or use the input alone."
+}

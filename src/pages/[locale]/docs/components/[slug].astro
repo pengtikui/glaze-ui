@@ -16,7 +16,7 @@ import { Kbd } from '@/components/ui/kbd'
 import { ApiReference } from '@/docs/components/ApiReference'
 import { LinkButton } from '@/docs/components/LinkButton'
 import { COMPONENT_CATEGORIES, COMPONENTS_SIDEBAR_ORDER } from '@/docs/data/catalog'
-import { COMPONENT_DEMOS, DEMO_SOURCE_BY_SLUG } from '@/docs/examples/component-demos'
+import { COMPONENT_DEMOS } from '@/docs/examples/component-demos'
 import { COMPONENT_DEMOS as COMPONENT_DEMOS_EN } from '@/docs/examples/component-demos.en'
 import { ComponentDemoIsland } from '@/docs/islands/ComponentDemoIsland'
 import { LOCALES, localizePath, pickLocale, type Locale } from '@/docs/i18n'
@@ -51,7 +51,6 @@ const examples = (demoGroup?.examples ?? []).map((ex) => ({
 }))
 
 const importCode = `import { ${comp.api.exportedComponents.join(', ') || comp.title} } from '@/components/ui/${comp.slug}'`
-const demoSource = DEMO_SOURCE_BY_SLUG[comp.slug]
 const guidance = comp.guidance ?? null
 const whenToUsePoints =
   locale === 'en' && guidance?.whenToUseEn?.length
@@ -140,11 +139,11 @@ const toc: TocItem[] = [
       {
         demoGroup &&
           (demoGroup.hero.clientOnly ? (
-            <ComponentDemoIsland slug={comp.slug} locale={locale} source={demoSource} client:only="react">
+            <ComponentDemoIsland slug={comp.slug} locale={locale} client:only="react">
               <CodeBlock slot="code" code={demoGroup.hero.code} filename={`${comp.slug}-demo.tsx`} maxHeight={460} locale={locale} />
             </ComponentDemoIsland>
           ) : (
-            <ComponentDemoIsland slug={comp.slug} locale={locale} source={demoSource} client:visible>
+            <ComponentDemoIsland slug={comp.slug} locale={locale} client:visible>
               <CodeBlock slot="code" code={demoGroup.hero.code} filename={`${comp.slug}-demo.tsx`} maxHeight={460} locale={locale} />
             </ComponentDemoIsland>
           ))
@@ -293,11 +292,11 @@ const toc: TocItem[] = [
                 )}
               </div>
               {ex.clientOnly ? (
-                <ComponentDemoIsland slug={comp.slug} locale={locale} source={demoSource} exampleId={ex.id} client:only="react">
+                <ComponentDemoIsland slug={comp.slug} locale={locale} exampleId={ex.id} client:only="react">
                   <CodeBlock slot="code" code={ex.code} filename={`${comp.slug}-${ex.id}.tsx`} maxHeight={460} locale={locale} />
                 </ComponentDemoIsland>
               ) : (
-                <ComponentDemoIsland slug={comp.slug} locale={locale} source={demoSource} exampleId={ex.id} client:visible>
+                <ComponentDemoIsland slug={comp.slug} locale={locale} exampleId={ex.id} client:visible>
                   <CodeBlock slot="code" code={ex.code} filename={`${comp.slug}-${ex.id}.tsx`} maxHeight={460} locale={locale} />
                 </ComponentDemoIsland>
               )}

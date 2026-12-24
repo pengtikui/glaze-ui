@@ -1,0 +1,21 @@
+{
+  "阈值变色": "Threshold colors",
+  "默认 hue=\"auto\"，颜色随数值变化。": "Defaults to hue=\"auto\", shifting color based on the value.",
+  "范围与颜色": "Custom range and hue",
+  "自动百分比与非零下限": "Auto percentage and non-zero minimum",
+  "MeterValue 不传 children 时自动格式化百分比，也可传函数；min 支持设置非零下限。": "MeterValue formats percentages automatically when children is omitted or accepts a render function; min supports non-zero bounds.",
+  "负载": "load",
+  "内存占用": "Memory usage",
+  "）": ")",
+  "模拟负载": "Simulated load",
+  "设置": "Settings",
+  "存储": "Storage",
+  "正常负载": "Normal load",
+  "警戒水位": "Warning level",
+  "临界告警": "Critical",
+  "对象存储配额": "Object storage quota",
+  "活跃线程": "Active threads",
+  "磁盘 IOPS 利用率": "Disk IOPS usage",
+  "核心温度": "core temp",
+  "（30–95°C）": " (30–95°C)"
+}

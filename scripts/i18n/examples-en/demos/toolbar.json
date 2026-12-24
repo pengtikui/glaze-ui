@@ -1,0 +1,20 @@
+{
+  "编辑器工具栏": "Editor toolbar",
+  "分组与禁用": "Groups and disabled items",
+  "内置输入框与纵向工具栏": "Embedded input and vertical layout",
+  "ToolbarInput 在工具栏中嵌入搜索框；orientation=\"vertical\" 改为纵向排布。": "Embed a search box with ToolbarInput and switch to a vertical toolbar with orientation=\"vertical\".",
+  "日志": "Logs",
+  "加粗": "Bold",
+  "斜体": "Italic",
+  "下划线": "Underline",
+  "左对齐": "Align left",
+  "居中": "Align center",
+  "右对齐": "Align right",
+  "帮助": "Help",
+  "撤销": "Undo",
+  "重做": "Redo",
+  "格式化": "Format",
+  "导出": "Export",
+  "过滤日志": "Filter logs",
+  "刷新": "Refresh"
+}

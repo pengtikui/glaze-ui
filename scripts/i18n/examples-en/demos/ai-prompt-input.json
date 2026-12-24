@@ -1,0 +1,22 @@
+{
+  "发送状态": "Submit states",
+  "底部工具状态栏": "Footer connector bar",
+  "AiPromptInputFooter 放在工具栏下方，展示已接入的 MCP 或数据源。": "Place AiPromptInputFooter below the toolbar to show connected MCP servers or data sources.",
+  "柔灰底面、只读附件与 Enter 换行": "Soft surface, read-only attachments, and Enter for newline",
+  "surface=\"soft\" 适合嵌在白卡内；submitOnEnter={false} 改为仅按钮提交，不传 onRemove 的附件为只读。": "Use surface=\"soft\" inside white tiles; set submitOnEnter={false} for button-only submission, and omit onRemove for read-only attachments.",
+  "延迟曲线.png": "latency-chart.png",
+  "给助手发消息": "Message the assistant",
+  "附件": "Attach",
+  "深度思考": "Deep think",
+  "联网搜索": "Web search",
+  "输入要排查的服务或慢查询": "Enter a service or slow query",
+  "已连接": "Connected",
+  "Postgres 只读": "Postgres read-only",
+  "运维知识库": "Ops runbooks",
+  "Enter 提交": "Enter to submit",
+  "架构草图.png": "architecture-sketch.png",
+  "支持按 Enter 自由换行，点击右侧按钮提交": "Enter adds a new line. Use the button to send",
+  "添加附件": "Add attachment",
+  "按 Enter 换行，点按钮提交": "Enter for new line, button to send",
+  "。": "."
+}

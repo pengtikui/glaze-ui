@@ -1,0 +1,20 @@
+{
+  "失焦不保存与空值占位": "Revert on blur and placeholder",
+  "submitOnBlur={false} 时失焦自动还原，需按 Enter 或点保存按钮确认；showIcon={false} 隐藏悬停编辑图标。": "With submitOnBlur={false}, blurring reverts changes unless confirmed via Enter or save; showIcon={false} hides the hover edit icon.",
+  "受控编辑态与禁用": "Controlled editing and disabled",
+  "通过 editing 和 onEditingChange 由外部按钮触发编辑；disabled 禁用编辑。": "Trigger editing externally with editing and onEditingChange; disabled prevents editing.",
+  "当前": "resolved",
+  "备注": "Notes",
+  "保存": "Save",
+  "华东主集群 · 边缘网关": "Primary cluster · Edge gateway",
+  "当前值：": "Current value: ",
+  "：": ": ",
+  "核心交易网关": "Core payments gateway",
+  "重命名": "Rename",
+  "只读环境名称": "Read-only environment name",
+  "；": "; ",
+  "通过": "Approve",
+  "添加": "Add",
+  "生产环境配置": "Production config",
+  "添加项目备注": "Add project notes"
+}

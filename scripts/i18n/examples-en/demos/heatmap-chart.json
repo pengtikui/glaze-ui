@@ -1,0 +1,22 @@
+{
+  "深色背景": "Dark background",
+  "连续数值自动分档与自定义提示": "Auto-binned continuous values and custom tooltip",
+  "不传 hue 时使用内置多色阶；values 传真实连续数值会自动分 4 档，cellTooltip 自定义单元格悬浮提示。": "Omit hue for the built-in multi-hue scale; continuous values are automatically binned into 4 levels, with cellTooltip for custom hover content.",
+  "华东": "US East",
+  "华北": "US West",
+  "华南": "Europe",
+  "海外": "APAC",
+  "周一": "Mon",
+  "周二": "Tue",
+  "周三": "Wed",
+  "周四": "Thu",
+  "周五": "Fri",
+  "08 时": "08:00",
+  "12 时": "12:00",
+  "16 时": "16:00",
+  "20 时": "20:00",
+  "上午": "Morning",
+  "午间": "Noon",
+  "下午": "Afternoon",
+  "晚间": "Evening"
+}

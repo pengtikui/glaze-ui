@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import { SiteHeaderIsland } from '@/docs/islands/SiteHeaderIsland'
+import SiteHeader from '@/components/SiteHeader.astro'
 import { COMPONENT_CATEGORIES, COMPONENTS_LIST, getComponentsByCategory } from '@/docs/data/catalog'
 import { DEFAULT_LOCALE, localizePath, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
@@ -46,8 +46,7 @@ const foundationsNav = docEntries
   .filter((entry) => entry.data.section === 'foundations')
   .map(toDocNavItem)
 
-// Sidebar groups, computed once here and reused by the desktop sidebar and the mobile drawer
-// (the drawer island gets them as props instead of bundling the catalog).
+// Sidebar groups. The mobile drawer reads them back from this markup (`data-nav-*`).
 const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
   title: locale === 'en' ? cat.en : cat.title,
   items: getComponentsByCategory(cat.id).map(({ slug, title, cnTitle, category }) => ({
@@ -61,17 +60,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
 
 <BaseLayout title={title} description={description} locale={locale}>
   <div class="min-h-screen bg-glaze-canvas text-glaze-n900">
-    <SiteHeaderIsland
-      pathname={rawPath}
-      locale={locale}
-      docsNav={docsNav}
-      foundationsNav={foundationsNav}
-      componentNav={componentNav}
-      showMobileMenuButton={true}
-      transition:persist={`docs-header-${locale}`}
-      transition:animate="none"
-      client:load
-    />
+    <SiteHeader locale={locale} pathname={rawPath} mobileMenu />
 
     <div class="mx-auto flex max-w-[1440px] items-start gap-8 px-4 pb-24 sm:px-6">
       {/* Left Sticky Sidebar — persisted per locale across SPA transitions to preserve scroll position */}
@@ -82,8 +71,8 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
         class="docs-sidebar-scroll sticky top-16 hidden max-h-[calc(100vh-64px)] w-[248px] shrink-0 overflow-y-auto pr-2 lg:block"
       >
         <div class="flex flex-col gap-6 pt-8 pb-12">
-          <div class="flex flex-col gap-1">
-            <span class="px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
+          <div data-nav-group class="flex flex-col gap-1">
+            <span data-nav-title class="px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
               {ui.nav.guideSection}
             </span>
             {docsNav.map((item) => {
@@ -108,8 +97,8 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
           </div>
 
           {foundationsNav.length > 0 && (
-            <div class="flex flex-col gap-1">
-              <span class="px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
+            <div data-nav-group class="flex flex-col gap-1">
+              <span data-nav-title class="px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
                 {ui.nav.foundationsSection}
               </span>
               {foundationsNav.map((item) => {
@@ -137,8 +126,8 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
           {componentNav.map((cat) => {
             const items = cat.items
             return (
-              <div class="flex flex-col gap-0.5">
-                <span class="mb-1 px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
+              <div data-nav-group class="flex flex-col gap-0.5">
+                <span data-nav-title class="mb-1 px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
                   {cat.title} ({items.length})
                 </span>
                 {items.map((c) => {
@@ -157,9 +146,9 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
                           : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
                       ]}
                     >
-                      <span class="truncate">{c.title}</span>
+                      <span data-nav-label class="truncate">{c.title}</span>
                       {locale === 'zh-CN' && (
-                        <span class="shrink-0 text-2xs text-glaze-n600">{c.cnTitle}</span>
+                        <span data-nav-hint class="shrink-0 text-2xs text-glaze-n600">{c.cnTitle}</span>
                       )}
                     </a>
                   )

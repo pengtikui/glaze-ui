@@ -1,0 +1,22 @@
+{
+  "全选": "Select all",
+  "CheckboxGroup 传 allValues，全选项加 parent。": "Pass allValues to CheckboxGroup and add parent to the master checkbox.",
+  "整组禁用": "Disabled group",
+  "自动安全更新": "Automatic security updates",
+  "异常指标告警推送": "Anomaly alerts",
+  "每周运营摘要邮件": "Weekly summary email",
+  "只读查看": "View only",
+  "配置编辑": "Edit config",
+  "生产发布": "Deploy to production",
+  "安全审计日志": "Audit logs",
+  "全部权限": "All permissions",
+  "发布": "Publish",
+  "合规策略": "Compliance",
+  "强制 TLS 1.3 加密": "Enforce TLS 1.3",
+  "保留 90 天审计日志": "Keep audit logs for 90 days",
+  "允许匿名公网访问": "Allow anonymous public access",
+  "强制 TLS 1.3": "Enforce TLS 1.3",
+  "允许匿名访问": "Allow anonymous access",
+  "查看": "View",
+  "全部": "All"
+}

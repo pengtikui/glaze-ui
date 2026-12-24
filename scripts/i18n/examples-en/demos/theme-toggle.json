@@ -1,0 +1,20 @@
+{
+  "尺寸": "Sizes",
+  "分段样式": "Segmented style",
+  "自定义控件": "Custom control",
+  "useTheme() 读取和设置主题，与页面上其他开关保持同步。": "useTheme() reads and updates the theme in sync with other toggles on the page.",
+  "局部主题": "Scoped theme",
+  "给容器加 .dark 或 .light 类名，固定这一块的主题。": "Add .dark or .light to a container to lock the theme for that section.",
+  "紧凑尺寸与切换回调": "Compact size and change callback",
+  "size=\"sm\" 适配紧凑工具栏；onThemeChange 在用户主动切换主题时触发。": "size=\"sm\" fits compact toolbars; onThemeChange fires when the user manually switches themes.",
+  "偏好": "Preference",
+  "当前": "resolved",
+  "切换明暗": "Toggle theme",
+  "跟随系统": "Use system",
+  "：": ": ",
+  "触发：": "fired: ",
+  "；": "; ",
+  "本月账单": "This month’s bill",
+  "支付": "Pay",
+  "查看": "View"
+}

@@ -1,0 +1,15 @@
+{
+  "规划": "Planning",
+  "P99 延迟": "P99 latency",
+  "文档": "Docs",
+  "运维": "Ops",
+  "查询延迟指标": "Query latency metrics",
+  "故障根因分析链路": "Root cause analysis",
+  "规划排查步骤": "Plan investigation",
+  "主智能体编排指标查询与日志关联。": "Lead agent coordinates metric queries and log correlation.",
+  "检索近 4 小时 ap-east-1 网关 P99 延迟。": "Fetch ap-east-1 gateway P99 for the last 4 hours.",
+  "召回运维手册": "Retrieve runbooks",
+  "命中限流与连接池调优文档。": "Matched rate-limit and pool-tuning docs.",
+  "生成诊断结论": "Write diagnosis",
+  "输出扩容与限速配置建议。": "Recommends scaling and rate-limit settings."
+}

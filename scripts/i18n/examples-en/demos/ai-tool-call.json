@@ -1,0 +1,13 @@
+{
+  "全部执行状态、自定义图标与文本载荷": "Execution states, custom icons, and text payloads",
+  "覆盖 input-streaming、input-available、approval-requested 等状态；input / output 传字符串时直接以代码块渲染，支持自定义 label。": "Covers input-streaming, input-available, approval-requested, and other states; string input/output renders as a code block, with support for custom labels.",
+  "查询集群延迟指标": "Query cluster latency metrics",
+  "推送边缘函数": "Deploy edge function",
+  "流式接收查询参数": "Streaming query parameters",
+  "SQL 片段": "SQL snippet",
+  "等待人工批准扩容": "Waiting for scale-up approval",
+  "分析执行计划": "Analyze query plan",
+  "执行 SQL": "Run SQL",
+  "执行计划": "Query plan",
+  "。": "."
+}

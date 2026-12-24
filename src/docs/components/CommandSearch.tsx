@@ -11,6 +11,7 @@ import {
 import {
   Command,
   CommandDialog,
+  CommandDialogContent,
   CommandDialogDescription,
   CommandDialogTitle,
   CommandEmpty,
@@ -21,8 +22,8 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/components/ui/command'
+import { CommandDialogContent as CommandDialogContentEn } from '@/components/ui/command.en'
 import { HueTag } from '@/components/ui/hue-tag'
-import { SiteCommandDialogContent } from '@/docs/components/SiteOverlays'
 import type { SearchGroupKey, SearchIndex, SearchIndexItem } from '@/docs/data/site'
 import { getUi } from '@/docs/i18n/ui'
 import { useRouter } from '@/docs/router'
@@ -39,13 +40,15 @@ export interface CommandSearchProps {
 const EMPTY_ITEMS: SearchItem[] = []
 
 /**
- * ⌘K dialog. Loaded lazily by `SiteHeader` (which also owns the keyboard shortcut), so the
+ * ⌘K dialog. Loaded lazily by `HeaderActionsIsland` (which also owns the keyboard shortcut), so the
  * command palette and its index stay out of every page's initial bundle.
  */
 export default function CommandSearch({ open, onOpenChange, index }: CommandSearchProps) {
   const { navigate, locale } = useRouter()
   const ui = getUi(locale)
   const [query, setQuery] = React.useState('')
+  // The close button's label is part of the component, so the English page uses the English copy.
+  const DialogContent = locale === 'en' ? CommandDialogContentEn : CommandDialogContent
 
   const groups = React.useMemo(() => {
     const by = (group: SearchGroupKey) =>
@@ -117,7 +120,7 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <SiteCommandDialogContent>
+      <DialogContent>
         <CommandDialogTitle>{ui.search.title}</CommandDialogTitle>
         <CommandDialogDescription>{ui.search.description}</CommandDialogDescription>
         <Command loop>
@@ -155,7 +158,7 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
             {index && <span>{ui.search.footerCounts(index.counts)}</span>}
           </CommandFooter>
         </Command>
-      </SiteCommandDialogContent>
+      </DialogContent>
     </CommandDialog>
   )
 }

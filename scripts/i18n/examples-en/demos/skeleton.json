@@ -1,0 +1,7 @@
+{
+  "形状与多行文本": "Shapes and multi-line text",
+  "shape 支持 pill、box、circle、tile；SkeletonText 自动缩短最后一行。": "shape accepts pill, box, circle, or tile; SkeletonText automatically shortens the last line.",
+  "扫光与卡片适配": "Shimmer and tile adaptation",
+  "variant=\"shimmer\" 开启扫光；放在柔彩或深色 Tile 内自动跟随卡片配色。": "Enable shimmer with variant=\"shimmer\"; adapts automatically inside pastel and dark tiles.",
+  "卡片": "Card"
+}

@@ -1,0 +1,18 @@
+{
+  "环形进度": "Progress ring",
+  "未知进度": "Indeterminate",
+  "value={null} 表示进度未知。": "Pass value={null} for an indeterminate progress state.",
+  "自定义中心内容与卡片适配": "Custom center content and tile adaptation",
+  "ProgressRing 支持自定义 children、max 和 hue=\"ink\"；放在深色或柔彩 Tile 中不传 hue 时自动继承配色。": "ProgressRing supports custom children, max, and hue=\"ink\"; inside dark or pastel tiles it inherits the tile palette when hue is omitted.",
+  "完成": "Done",
+  "上传进度": "Upload progress",
+  "正在连接远程节点": "Connecting to remote node",
+  "归档": "Archive",
+  "镜像同步进度": "Mirror sync progress",
+  "计算": "Compute",
+  "存储": "Storage",
+  "缓存": "Cache",
+  "归档配额": "Archive quota",
+  "夜间备份": "Nightly backup",
+  "同步校验中": "Verifying sync"
+}

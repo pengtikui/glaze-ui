@@ -1,0 +1,19 @@
+{
+  "¥": "$",
+  "家庭支出": "Household spending",
+  "totalLabel=\"12 月\"": "totalLabel=\"December\"",
+  "`¥${value.toLocaleString()}`": "`$${value.toLocaleString()}`",
+  "name: '住房'": "name: 'Housing'",
+  "房贷": "Mortgage",
+  "物业水电": "Utilities",
+  "name: '吃饭'": "name: 'Food'",
+  "买菜": "Groceries",
+  "外出就餐": "Dining out",
+  "name: '咖啡'": "name: 'Coffee'",
+  "name: '出行'": "name: 'Travel'",
+  "name: '地铁'": "name: 'Subway'",
+  "name: '加油'": "name: 'Gas'",
+  "name: '孩子'": "name: 'Kids'",
+  "name: '课程'": "name: 'Classes'",
+  "name: '玩具'": "name: 'Toys'"
+}

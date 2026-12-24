@@ -18,6 +18,7 @@ const CITIES: Record<string, GlobeLocation> = {
 }
 
 const HUB: GlobeLocation = [22.3, 113.92]
+
 const ROUTES: { id: string; to: GlobeLocation }[] = [
   { id: 'tokyo', to: [35.55, 139.78] },
   { id: 'sydney', to: [-33.95, 151.18] },
@@ -81,12 +82,11 @@ function GlobeArcsDemo() {
   )
 }
 
-export const GLOBE_DEMOS: Record<string, ComponentDemoGroup> = {
-  globe: {
-    hero: {
-      minHeight: 440,
-      render: () => <GlobeHeroDemo />,
-      code: `import { Globe, GlobeLabel, GlobeMarker } from '@/components/ui/globe'
+const demo: ComponentDemoGroup = {
+  hero: {
+    minHeight: 440,
+    render: () => <GlobeHeroDemo />,
+    code: `import { Globe, GlobeLabel, GlobeMarker } from '@/components/ui/globe'
 
 const OFFICES = [
   { id: 'shanghai', name: '上海', location: [31.23, 121.47] as [number, number] },
@@ -106,15 +106,15 @@ export function Example() {
     </Globe>
   )
 }`,
-    },
-    examples: [
-      {
-        id: 'location',
-        title: '转到某地',
-        description: 'location 变化时地球转过去，并停下自转。',
-        minHeight: 460,
-        render: () => <GlobeLocationDemo />,
-        code: `import * as React from 'react'
+  },
+  examples: [
+    {
+      id: 'location',
+      title: '转到某地',
+      description: 'location 变化时地球转过去，并停下自转。',
+      minHeight: 460,
+      render: () => <GlobeLocationDemo />,
+      code: `import * as React from 'react'
 import { Globe, GlobeLabel, GlobeMarker, type GlobeLocation } from '@/components/ui/globe'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 
@@ -148,13 +148,13 @@ export function Example() {
     </div>
   )
 }`,
-      },
-      {
-        id: 'arcs',
-        title: '航线',
-        minHeight: 420,
-        render: () => <GlobeArcsDemo />,
-        code: `import * as React from 'react'
+    },
+    {
+      id: 'arcs',
+      title: '航线',
+      minHeight: 420,
+      render: () => <GlobeArcsDemo />,
+      code: `import * as React from 'react'
 import { Globe, GlobeArc, GlobeMarker, type GlobeLocation } from '@/components/ui/globe'
 
 const HUB: GlobeLocation = [22.3, 113.92]
@@ -184,7 +184,8 @@ export function Example() {
     </Globe>
   )
 }`,
-      },
-    ],
-  },
+    },
+  ],
 }
+
+export default demo

@@ -99,7 +99,7 @@ function LightboxActionsDemo() {
   )
 }
 
-export const LIGHTBOX_DEMO: ComponentDemoGroup = {
+const demo: ComponentDemoGroup = {
   hero: {
     minHeight: 420,
     render: () => <LightboxHeroDemo />,
@@ -247,3 +247,5 @@ export function Example() {
     },
   ],
 }
+
+export default demo

@@ -1,0 +1,21 @@
+{
+  "节点 / 分组 / 连线视图与故障注入": "Node, group, and edge views with fault injection",
+  "根据 selection 自动切换详情视图；传入 onToggleFault、onClose 与 footerActions 开启故障模拟与自定义操作。": "Switches detail views automatically based on selection; pass onToggleFault, onClose, and footerActions for fault simulation and custom actions.",
+  "组合式自定义详情面板": "Composable custom inspector",
+  "使用 TopologyInspectorContent、Header、Metrics、Section、Item、Footer 等子部件搭建专属面板。": "Build a tailored panel with TopologyInspectorContent, Header, Metrics, Section, Item, and Footer parts.",
+  "延迟": "latency",
+  "重启": "Restart",
+  "查看日志": "View logs",
+  "节点": "Nodes",
+  "节点详情": "Node",
+  "分组详情": "Group",
+  "连线详情": "Edge",
+  "重新打开面板": "Reopen panel",
+  "华东": "US East",
+  "核心指标": "Key metrics",
+  "错误率": "Error rate",
+  "水位": "usage",
+  "下游依赖": "Downstream dependencies",
+  "导出诊断": "Export diagnostics",
+  "重启实例": "Restart instance"
+}

@@ -1,0 +1,21 @@
+{
+  "复选框多选": "Checkbox selection",
+  "TreeViewCheckbox 阻止事件冒泡，勾选时不会触发节点展开或收起；hideIcon 隐藏默认文件图标。": "TreeViewCheckbox stops event propagation so checking does not toggle expansion; hideIcon hides default file icons.",
+  "受控展开与自定义图标": "Controlled expansion and custom icons",
+  "通过 value / expanded 受控管理选中与展开状态；icon 替换默认目录/文件图标。": "Control selection and expansion with value and expanded; pass icon to replace the default folder and file icons.",
+  "状态": "Status",
+  "节点": "Node",
+  "全部收起": "Collapse all",
+  "全部展开": "Expand all",
+  "项目权限": "Project permissions",
+  "只读查看": "View only",
+  "修改配置": "Edit settings",
+  "发布到生产": "Deploy to production",
+  "已勾选 {count} 项权限": "{count} permissions selected",
+  "集群服务": "Cluster services",
+  "边缘接入层": "Edge layer",
+  "健康": "Healthy",
+  "选中节点：": "Selected: ",
+  "收起": "Collapse",
+  "展开": "Expand"
+}

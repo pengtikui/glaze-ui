@@ -1,0 +1,6 @@
+{
+  "扩容生产网关": "Scale production gateway",
+  "inference-gateway 副本 6 → 10，每月多 $420。": "inference-gateway replicas 6 → 10, +$420/month.",
+  "已批准": "Approved",
+  "已拒绝": "Rejected"
+}

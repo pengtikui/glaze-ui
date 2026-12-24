@@ -14,11 +14,10 @@ import { CodeBlock } from '@/docs/components/CodeBlock'
 import { FilterPills } from '@/docs/components/FilterPills'
 import { LinkButton } from '@/docs/components/LinkButton'
 import { NoResults } from '@/docs/components/NoResults'
-import { SiteHeader } from '@/docs/components/SiteHeader'
 import { BLOCK_CATEGORIES, type BlockSummary } from '@/docs/data/site'
-import type { BlockPreviewRenderers } from '@/docs/examples/block-previews'
 import { pickLocale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
+import { type PreviewStore, useNearViewport } from '@/docs/lib/lazy-previews'
 import { useRevealHash } from '@/docs/lib/reveal-hash'
 import { useSource } from '@/docs/lib/source'
 import { useLocale } from '@/docs/router'
@@ -32,22 +31,47 @@ const VIEWPORT_WIDTH: Record<ViewportMode, string> = {
   mobile: '410px',
 }
 
-function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderers: BlockPreviewRenderers }) {
+type BlockPreviews = PreviewStore<React.ComponentType>
+
+/** Blocks prerendered into the page: the first screen. The rest load as they scroll into reach. */
+const EAGER_BLOCK_COUNT = 2
+
+/** Props for blocks that would otherwise read the clock: prerendered and hydrated output must agree. */
+const PREVIEW_PROPS: Record<string, Record<string, unknown>> = {
+  'gantt-block': { today: new Date(2026, 10, 19) },
+}
+
+function BlockPreviewView({ slug, previews }: { slug: string; previews: BlockPreviews }) {
+  const Block = previews.use(slug) as React.ComponentType<Record<string, unknown>> | undefined
+  return Block ? <Block {...PREVIEW_PROPS[slug]} /> : null
+}
+
+/**
+ * One block. Blocks past the first screen start as a title over a blank panel; their toolbar and
+ * preview are added when the block comes near the viewport.
+ */
+function BlockShowcaseItem({
+  block,
+  eager,
+  previews,
+}: {
+  block: BlockSummary
+  eager: boolean
+  previews: BlockPreviews
+}) {
   const locale = useLocale()
   const ui = getUi(locale)
+  const [ref, near] = useNearViewport<HTMLElement>(eager)
   const [tab, setTab] = React.useState<'preview' | 'code'>('preview')
   const [viewport, setViewport] = React.useState<ViewportMode>('desktop')
-  const renderBlock = renderers[block.slug]
+  const placeholder = <div aria-busy="true" className="min-h-120 rounded-tile bg-glaze-n0" />
   const standaloneUrl = `/view/blocks/${block.slug}${locale === 'en' ? '?lang=en' : ''}`
   // Prerendered, highlighted source is only fetched once the source tab is opened.
   const source = useSource('blocks', tab === 'code' ? block.slug : null)
   const displayTitle = pickLocale(locale, block.title, block.enTitle)
 
   return (
-    <section
-      id={block.slug}
-      className="flex scroll-mt-24 flex-col gap-3.5"
-    >
+    <section ref={ref} id={block.slug} className="flex scroll-mt-24 flex-col gap-3.5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
@@ -58,61 +82,67 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
           </HueTag>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <SegmentedControl
-            size="sm"
-            value={tab}
-            onValueChange={setTab}
-            className="bg-glaze-n100"
-            options={[
-              { value: 'preview', label: ui.common.preview },
-              { value: 'code', label: ui.common.source },
-            ]}
-          />
-
-          {tab === 'preview' && (
+        {near && (
+          <div className="flex flex-wrap items-center gap-2">
             <SegmentedControl
               size="sm"
-              value={viewport}
-              onValueChange={setViewport}
-              className="hidden bg-glaze-n100 sm:inline-flex"
-            >
-              {(
-                [
-                  { id: 'desktop', icon: Desktop, label: ui.blocksIndex.viewportDesktop },
-                  { id: 'tablet', icon: DeviceTablet, label: ui.blocksIndex.viewportTablet },
-                  { id: 'mobile', icon: DeviceMobile, label: ui.blocksIndex.viewportMobile },
-                ] as const
-              ).map((item) => {
-                const Icon = item.icon
-                return (
-                  <SegmentedControlItem
-                    key={item.id}
-                    value={item.id}
-                    title={item.label}
-                    aria-label={item.label}
-                    className="w-8 px-0"
-                  >
-                    <Icon size={14} weight="bold" />
-                  </SegmentedControlItem>
-                )
-              })}
-            </SegmentedControl>
-          )}
+              value={tab}
+              onValueChange={setTab}
+              className="bg-glaze-n100"
+              options={[
+                { value: 'preview', label: ui.common.preview },
+                { value: 'code', label: ui.common.source },
+              ]}
+            />
 
-          <LinkButton href={standaloneUrl} external size="sm" className="gap-1.5">
-            {ui.common.openInNewTab}
-            <ArrowSquareOut size={13} weight="bold" />
-          </LinkButton>
-        </div>
+            {tab === 'preview' && (
+              <SegmentedControl
+                size="sm"
+                value={viewport}
+                onValueChange={setViewport}
+                className="hidden bg-glaze-n100 sm:inline-flex"
+              >
+                {(
+                  [
+                    { id: 'desktop', icon: Desktop, label: ui.blocksIndex.viewportDesktop },
+                    { id: 'tablet', icon: DeviceTablet, label: ui.blocksIndex.viewportTablet },
+                    { id: 'mobile', icon: DeviceMobile, label: ui.blocksIndex.viewportMobile },
+                  ] as const
+                ).map((item) => {
+                  const Icon = item.icon
+                  return (
+                    <SegmentedControlItem
+                      key={item.id}
+                      value={item.id}
+                      title={item.label}
+                      aria-label={item.label}
+                      className="w-8 px-0"
+                    >
+                      <Icon size={14} weight="bold" />
+                    </SegmentedControlItem>
+                  )
+                })}
+              </SegmentedControl>
+            )}
+
+            <LinkButton href={standaloneUrl} external size="sm" className="gap-1.5">
+              {ui.common.openInNewTab}
+              <ArrowSquareOut size={13} weight="bold" />
+            </LinkButton>
+          </div>
+        )}
       </div>
 
-      <CliCommand command={`shadcn@latest add @glaze/${block.slug}`} compact />
+      {near && <CliCommand command={`shadcn@latest add @glaze/${block.slug}`} compact />}
 
-      {tab === 'preview' ? (
+      {!near ? (
+        <div className="rounded-tile bg-glaze-n100/75 p-4 sm:p-6">{placeholder}</div>
+      ) : tab === 'preview' ? (
         viewport === 'desktop' ? (
           <div className="rounded-tile bg-glaze-n100/75 p-4 sm:p-6">
-            {renderBlock ? renderBlock() : null}
+            <React.Suspense fallback={placeholder}>
+              <BlockPreviewView slug={block.slug} previews={previews} />
+            </React.Suspense>
           </div>
         ) : (
           <div className="flex justify-center overflow-x-auto rounded-tile bg-glaze-n100/75 p-4 sm:p-6">
@@ -140,12 +170,11 @@ function BlockShowcaseItem({ block, renderers }: { block: BlockSummary; renderer
 export interface BlocksIndexPageProps {
   /** Trimmed catalog rows from the build-time catalog (no source code / prop tables). */
   blocks: BlockSummary[]
-  hideHeader?: boolean
-  /** `BLOCK_PREVIEW_RENDERERS` from `block-previews` or its English twin `block-previews.en`. */
-  renderers: BlockPreviewRenderers
+  /** Built from `BLOCK_LOADERS`, or from its English twin on the English page. */
+  previews: BlockPreviews
 }
 
-export function BlocksIndexPage({ blocks, hideHeader = false, renderers }: BlocksIndexPageProps) {
+export function BlocksIndexPage({ blocks, previews }: BlocksIndexPageProps) {
   const locale = useLocale()
   const ui = getUi(locale)
   const [category, setCategory] = React.useState('all')
@@ -177,10 +206,13 @@ export function BlocksIndexPage({ blocks, hideHeader = false, renderers }: Block
   }
   useRevealHash((id) => blocks.some((block) => block.slug === id), resetFilters)
 
+  const eagerSlugs = React.useMemo(
+    () => new Set(blocks.slice(0, EAGER_BLOCK_COUNT).map((block) => block.slug)),
+    [blocks],
+  )
+
   return (
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
-      {!hideHeader && <SiteHeader />}
-
       <main className="mx-auto flex max-w-[1340px] flex-col gap-10 px-4 pt-9 pb-24 sm:px-6">
         <header className="flex flex-col gap-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -223,7 +255,12 @@ export function BlocksIndexPage({ blocks, hideHeader = false, renderers }: Block
 
         <div className="flex flex-col gap-14">
           {filtered.map((block) => (
-            <BlockShowcaseItem key={block.slug} block={block} renderers={renderers} />
+            <BlockShowcaseItem
+              key={block.slug}
+              block={block}
+              eager={eagerSlugs.has(block.slug)}
+              previews={previews}
+            />
           ))}
         </div>
       </main>

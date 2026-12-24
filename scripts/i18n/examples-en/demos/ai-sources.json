@@ -1,0 +1,17 @@
+{
+  "默认折叠、自动解析域名与字符角标": "Collapsed by default, auto domain, and string badges",
+  "AiInlineCitation 的 index 可传字符串；AiSourceItem 省略 domain 时自动从 href 提取域名。": "AiInlineCitation accepts string values for index; AiSourceItem extracts the domain from href when domain is omitted.",
+  "用 <code": "Using <code",
+  "创建索引不会阻塞表的写入": "to create an index doesn’t block writes to the table",
+  "PostgreSQL 文档：": "PostgreSQL docs: ",
+  "并发创建索引时不会阻塞对表的插入、更新和删除。": "Building an index concurrently does not block inserts, updates, or deletes on the table.",
+  "，但耗时更长，失败后会留下无效索引，需要删除后重建": ", but it takes longer, and a failed build leaves an invalid index that has to be dropped and rebuilt",
+  "并发创建失败留下的无效索引可以删除后重建。": "An invalid index left by a failed concurrent build can be dropped and rebuilt.",
+  "。": ".",
+  "用 CONCURRENTLY 创建索引不会阻塞表的写入": "Using CONCURRENTLY to create an index doesn’t block writes to the table",
+  "HTTP/3 基于 QUIC 协议实现零往返握手": "HTTP/3 uses QUIC to enable zero round-trip handshakes",
+  "，减少弱网环境下的队头阻塞。": ", which reduces head-of-line blocking on poor networks.",
+  "展开参考规范（2 篇）": "Show references (2)",
+  "HTTP/3 基于 QUIC 实现零往返握手": "HTTP/3 uses QUIC for zero round-trip handshakes",
+  "）": ")"
+}

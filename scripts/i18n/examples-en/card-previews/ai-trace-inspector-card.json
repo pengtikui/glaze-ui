@@ -1,0 +1,6 @@
+{
+  "检索近 4 小时网关 P99 指标": "Fetch gateway P99 for the last 4 hours",
+  "关联发布日志与缓存命中率变化": "Correlate deploys with cache hit rate",
+  "输出限速与副本分流建议": "Suggest rate limits and replica split",
+  "查询延迟指标": "Query latency metrics"
+}

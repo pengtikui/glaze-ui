@@ -1,0 +1,19 @@
+{
+  "白色背景": "White surface",
+  "放在页面背景或彩色卡片上时用 surface=\"white\"。": "Use surface=\"white\" on the page background or pastel tiles.",
+  "字数统计": "Character counter",
+  "禁用与只读": "Disabled and read-only",
+  "修复订单导出超时，列表页加载更快了。": "Fixed order export timeouts; the list page loads faster.",
+  "更新说明": "Release notes",
+  "列表": "List",
+  "新": "New",
+  "卡片": "Card",
+  "只读": "Read-only",
+  "输入备注": "Add a note",
+  "该记录已归档。": "This record is archived.",
+  "自动增高": "Auto-grow",
+  "高度随内容增加，到 320px 后滚动；用 max-h-* 改上限，rows 改起始高度。": "Grows with its content up to 320px, then scrolls; set the limit with max-h-* and the starting height with rows.",
+  "周三例会\\n1. 华东仓补货\\n2. 退货流程\\n3. 新人培训\\n4. 十二月排班": "Wednesday sync\\n1. Restock the east warehouse\\n2. Returns process\\n3. New hire training\\n4. December shifts",
+  "输入会议记录": "Add meeting notes",
+  "华东仓": "East warehouse"
+}

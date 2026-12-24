@@ -1,0 +1,7 @@
+{
+  "近两周": "Last 2 weeks",
+  "近四周": "Last 4 weeks",
+  "放在页面上": "On the page",
+  "选起止周": "A range of weeks",
+  "换成 WeekRangePicker，其余部件不变。": "Use WeekRangePicker as the root; the other parts stay the same."
+}

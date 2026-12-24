@@ -1,0 +1,7 @@
+{
+  "API P99 延迟": "API P99 latency",
+  "P99 延迟": "P99 latency",
+  "P50 延迟": "P50 latency",
+  "SLA 上限": "SLA limit",
+  "达标": "Within SLA"
+}

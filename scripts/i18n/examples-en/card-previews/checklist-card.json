@@ -1,0 +1,12 @@
+{
+  "文档": "Docs",
+  "发版检查清单": "Release checklist",
+  "更新版本号和变更日志": "Bump version and changelog",
+  "评审数据库迁移脚本": "Review DB migrations",
+  "后端": "Backend",
+  "跑完回归测试": "Run regression tests",
+  "灰度 10% 流量观察一小时": "Watch 10% canary for 1 hour",
+  "运维": "Ops",
+  "数据库": "Database",
+  "流量": "traffic"
+}

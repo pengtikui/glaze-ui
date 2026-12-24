@@ -1,0 +1,15 @@
+{
+  "尺寸": "Sizes",
+  "尺寸与限定色系": "Sizes and hue subset",
+  "size 支持 sm、md、lg；传 hues 限定可选色系子集，defaultValue 非受控使用。": "size accepts sm, md, or lg; pass hues to restrict available hues and defaultValue for uncontrolled selection.",
+  "自定义色值组合": "Custom color values",
+  "在 ColorSwatchGroup 内组合 ColorSwatch，传入任意 CSS 色值作为选项。": "Compose ColorSwatch items inside ColorSwatchGroup with any CSS color values.",
+  "：": ": ",
+  "品牌蓝": "Brand blue",
+  "翡翠绿": "Emerald",
+  "琥珀黄": "Amber",
+  "玫红": "Rose",
+  "靛蓝": "Indigo",
+  "选中色值：": "Selected: ",
+  "；": "; "
+}

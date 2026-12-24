@@ -1,0 +1,15 @@
+{
+  "尺寸": "Tile sizes",
+  "圆点与文案": "Dot and default label",
+  "showDot={false} 隐藏圆点；不传 label 时显示默认文案。": "showDot={false} hides the dot; omitting label shows the default status text.",
+  "在线": "Online",
+  "运行正常": "Healthy",
+  "容量偏高": "High usage",
+  "节点离线": "Node offline",
+  "构建部署中": "Deploying",
+  "已停用": "Disabled",
+  "排队中": "Queued",
+  "失败": "Failed",
+  "同步中": "Syncing",
+  "仅剩 3 天": "3 days left"
+}

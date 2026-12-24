@@ -1,0 +1,18 @@
+{
+  "'林'": "'L'",
+  "'陈'": "'C'",
+  "周五": "Fri",
+  "周五聚餐": "Friday dinner",
+  "10 月 16 日 · 顺和小馆": "Oct 16 · Harvest Table",
+  "林听雨": "Lena Lin",
+  "initials: '林'": "initials: 'L'",
+  "陈屿": "Owen Chen",
+  "initials: '陈'": "initials: 'O'",
+  "苏木": "Sumi Park",
+  "initials: '苏'": "initials: 'S'",
+  "何远山": "Henry He",
+  "initials: '何'": "initials: 'H'",
+  "白小满": "May Bai",
+  "initials: '白'": "initials: 'M'",
+  "已提醒${p.name}": "Reminded ${p.name}"
+}

@@ -1,0 +1,23 @@
+{
+  "密度切换": "Density",
+  "density 可选 compact、comfortable、spacious。": "density accepts compact, comfortable, or spacious.",
+  "固定表头滚动": "Sticky header scroll",
+  "传 stickyHeader 并给 [data-slot=table-container] 限定最大高度，滚动时表头固定在顶部。": "Pass stickyHeader and constrain max-height on [data-slot=table-container] to pin the header while scrolling.",
+  "华东 · 上海": "Shanghai",
+  "亚太 · 新加坡": "Singapore",
+  "新加坡": "Singapore",
+  "高负载": "High load",
+  "区域": "Region",
+  "状态": "Status",
+  "表格密度": "Table density",
+  "紧凑": "Compact",
+  "标准": "Standard",
+  "宽松": "Spacious",
+  "节点": "Node",
+  "角色": "Role",
+  "内存": "Memory",
+  "在线": "Online",
+  "核心集群节点资源用量": "Core cluster node usage",
+  "集群合计": "Cluster total",
+  "平均 58%": "Avg 58%"
+}

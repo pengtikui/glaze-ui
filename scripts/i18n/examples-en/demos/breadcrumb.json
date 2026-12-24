@@ -1,0 +1,18 @@
+{
+  "折叠中间层级": "Collapsed middle items",
+  "自定义分隔符与按钮链接": "Custom separator and link rendering",
+  "BreadcrumbSeparator 支持自定义子元素；BreadcrumbLink 的 render 可替换成任意路由或按钮组件。": "BreadcrumbSeparator accepts custom children; BreadcrumbLink supports render for router links or buttons.",
+  "节点": "Node",
+  "日志": "Logs",
+  "工作空间": "Workspace",
+  "文档路径": "Docs path",
+  "文档": "Docs",
+  "集群管理": "Clusters",
+  "华东主节点": "Shanghai primary node",
+  "首页": "Home",
+  "设置": "Settings",
+  "访问密钥": "Access keys",
+  "全部项目": "All projects",
+  "支付网关": "Payment gateway",
+  "回调日志": "Webhook logs"
+}

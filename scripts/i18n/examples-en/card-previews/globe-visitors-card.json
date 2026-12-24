@@ -1,0 +1,8 @@
+{
+  "上海": "New York",
+  "{ id: 'shanghai', name: '上海', location: [31.23, 121.47], visitors: 1204 }": "{ id: 'new-york', name: 'New York', location: [40.71, -74.01], visitors: 1204 }",
+  "name: '新加坡', location": "name: 'Singapore', location",
+  "name: '东京', location": "name: 'Tokyo', location",
+  "name: '柏林', location": "name: 'Berlin', location",
+  "name: '旧金山', location": "name: 'San Francisco', location"
+}

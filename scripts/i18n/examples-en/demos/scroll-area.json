@@ -1,0 +1,12 @@
+{
+  "横向滚动": "Horizontal scrolling",
+  "内层设 w-max，children 里加横向 ScrollBar。": "Set w-max on the inner container and include a horizontal ScrollBar in children.",
+  "双向滚动": "Both axes",
+  "区域": "Region",
+  "P95 延迟": "P95 latency",
+  "延迟": "Latency",
+  "节点": "Node",
+  "内存": "Memory",
+  "集群事件记录": "Cluster event",
+  "宽表格内容": "wide table content"
+}

@@ -10,14 +10,7 @@ import {
   subDays,
 } from 'date-fns'
 import { enUS, ja, zhCN } from 'date-fns/locale'
-import {
-  AirplaneTilt,
-  CalendarBlank,
-  CalendarDots,
-  Clock,
-  Sparkle,
-  X,
-} from '@phosphor-icons/react'
+import { AirplaneTilt, CalendarBlank, CalendarDots, Clock, Sparkle, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Calendar,
@@ -913,10 +906,7 @@ function CalendarFormDemo() {
   )
 }
 
-/* ============================================================================
- * Exported Demo Group
- * ========================================================================== */
-export const CALENDAR_DEMO: ComponentDemoGroup = {
+const demo: ComponentDemoGroup = {
   hero: {
     align: 'center',
     minHeight: 420,
@@ -1344,3 +1334,5 @@ export function NavOptionsExample() {
     },
   ],
 }
+
+export default demo

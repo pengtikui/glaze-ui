@@ -1,0 +1,17 @@
+{
+  "林一": "Liam Brooks",
+  "周舟": "Zoe Miller",
+  "陈晨": "Chloe Evans",
+  "已完成": "Done",
+  "设计": "Design",
+  "进行中": "In progress",
+  "文档": "Docs",
+  "接口文档": "API docs",
+  "后端": "Backend",
+  "前端": "Frontend",
+  "本次迭代": "This sprint",
+  "补全接口文档": "Finish API docs",
+  "订单页联调": "Orders page integration",
+  "支付回调重构": "Refactor payment callback",
+  "登录页改版": "Login page redesign"
+}

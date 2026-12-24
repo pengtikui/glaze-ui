@@ -1,0 +1,23 @@
+{
+  "尺寸": "Sizes",
+  "日期区间与预设": "Date range and presets",
+  "双月面板、自定义格式与禁用日期": "Two-month view, custom format, and disabled dates",
+  "底面、尺寸与禁用": "Surfaces, sizes, and disabled",
+  "DatePickerTrigger 支持 surface=\"white\"、size=\"sm\" / \"md\"；disabled 禁用整组选择器。": "DatePickerTrigger supports surface=\"white\" and size=\"sm\" / \"md\"; disabled locks the entire picker.",
+  "发布": "Publish",
+  "选择发布日期": "Pick a release date",
+  "今天": "Today",
+  "一周后": "In 1 week",
+  "选择统计区间": "Pick a date range",
+  "近 7 天": "Last 7 days",
+  "近 30 天": "Last 30 days",
+  "yyyy年MM月dd日": "MM/dd/yyyy",
+  "选择排期日期": "Pick a date",
+  "两周后": "In 2 weeks",
+  "；": "; ",
+  "7 天": "7 days",
+  "30 天": "30 days",
+  "放在页面上": "On the page",
+  "不写 DatePickerContent，日历就一直显示；其余部件可以放在任意位置。": "Leave out DatePickerContent and the calendar stays visible; the other parts can go anywhere.",
+  "format 设定显示格式，closeOnSelect={false} 选后不关闭；Calendar 的 props 都能写在 DatePickerCalendar 上。": "format sets how the date reads and closeOnSelect={false} keeps the popup open; DatePickerCalendar takes the props of Calendar."
+}

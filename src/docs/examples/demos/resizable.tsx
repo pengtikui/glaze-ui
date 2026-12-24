@@ -35,8 +35,8 @@ import { StatusDot } from '@/components/ui/status-dot'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
 import { Tile } from '@/components/ui/tile'
-import type { ComponentDemoGroup } from '@/docs/examples/types'
 import type { Hue } from '@/lib/tokens'
+import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 /* ============================================================================
  * 1. Hero — 三栏嵌套工作台（水平 + 垂直）
@@ -843,10 +843,7 @@ function ResizableMailWorkbenchDemo() {
   )
 }
 
-/* ============================================================================
- * Exported Demo Group
- * ========================================================================== */
-export const RESIZABLE_DEMO: ComponentDemoGroup = {
+const demo: ComponentDemoGroup = {
   hero: {
     align: 'start',
     minHeight: 400,
@@ -1204,3 +1201,5 @@ export function DisabledAndPixelExample() {
     },
   ],
 }
+
+export default demo

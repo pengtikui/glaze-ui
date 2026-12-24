@@ -1,0 +1,8 @@
+{
+  "深色与终端": "Dark variant and terminal",
+  "variant=\"dark\" 用深色背景；status=\"running\" 显示光标。": "Use variant=\"dark\" for a dark background and status=\"running\" to show an active cursor.",
+  "隐藏行号与终端报错状态": "Hidden line numbers and terminal error state",
+  "AiCodeBlock 设 showLineNumbers={false} 隐藏行号；AiTerminal 支持 status=\"error\"、exitCode 与自定义 cwd。": "Set showLineNumbers={false} on AiCodeBlock to hide line numbers; AiTerminal supports status=\"error\", exitCode, and custom cwd.",
+  "。": ".",
+  "总结上周的订单告警": "Summarize last week’s order alerts"
+}

@@ -1,0 +1,13 @@
+{
+  "¥${v}万": "$${v}K",
+  "¥": "$",
+  "Q4 ARR 净增拆解": "Q4 net new ARR",
+  "单位：万元": "In $K",
+  "+¥148万": "+$148K",
+  "期初 ARR": "Starting ARR",
+  "新签客户": "New customers",
+  "增购升级": "Expansion",
+  "降级缩容": "Contraction",
+  "客户流失": "Churn",
+  "期末 ARR": "Ending ARR"
+}

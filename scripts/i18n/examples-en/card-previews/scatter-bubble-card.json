@@ -1,0 +1,9 @@
+{
+  "节点延迟与吞吐": "Node latency vs throughput",
+  "气泡大小：并发连接数": "Bubble size: concurrent connections",
+  "6 个节点": "6 nodes",
+  "xLabel=\"延迟\"": "xLabel=\"Latency\"",
+  "吞吐": "Throughput",
+  "主集群": "Main cluster",
+  "'灰度'": "'Canary'"
+}

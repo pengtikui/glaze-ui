@@ -25,7 +25,6 @@ import { MiniThumb } from '@/docs/components/MiniThumb'
 import { FilterPills } from '@/docs/components/FilterPills'
 import { LinkButton } from '@/docs/components/LinkButton'
 import { NoResults } from '@/docs/components/NoResults'
-import { SiteHeader } from '@/docs/components/SiteHeader'
 import { SiteDialogContent } from '@/docs/components/SiteOverlays'
 import { PAGE_CATEGORIES, type PageDocMeta } from '@/docs/data/site'
 import { pickLocale } from '@/docs/i18n'
@@ -35,7 +34,6 @@ import type { TileTone } from '@/lib/tokens'
 
 export interface PagesIndexPageProps {
   pages: PageDocMeta[]
-  hideHeader?: boolean
 }
 
 /** The whole row copies the command; the badge on the right shows the result. */
@@ -73,7 +71,7 @@ function CopyCommandRow({ command }: { command: string }) {
   )
 }
 
-export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProps) {
+export function PagesIndexPage({ pages }: PagesIndexPageProps) {
   const locale = useLocale()
   const ui = getUi(locale)
   const [category, setCategory] = React.useState('all')
@@ -106,8 +104,6 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
 
   return (
     <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
-      {!hideHeader && <SiteHeader />}
-
       <main className="mx-auto flex max-w-[1360px] flex-col gap-7 px-4 pt-9 pb-24 sm:px-6">
         <header className="flex flex-col gap-4">
           <div className="flex flex-wrap items-end justify-between gap-4">

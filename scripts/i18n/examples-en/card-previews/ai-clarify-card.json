@@ -1,0 +1,12 @@
+{
+  "导出订单报表使用哪种口径？": "Which date should the order report use?",
+  "不同口径对应的结算金额略有差异": "Totals differ slightly by date",
+  "按支付成功时间统计": "Payment date",
+  "与财务收款流水对齐": "Matches finance receipts",
+  "按订单创建时间统计": "Order date",
+  "与运营转化漏斗对齐": "Matches the conversion funnel",
+  "按确认收货时间统计": "Delivery date",
+  "不含退款订单": "Excludes refunds",
+  "或输入自定义统计口径": "Or describe your own",
+  "已确认口径": "Confirmed"
+}

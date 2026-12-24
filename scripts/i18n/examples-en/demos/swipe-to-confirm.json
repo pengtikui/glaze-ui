@@ -1,0 +1,14 @@
+{
+  "滑动付款": "Swipe to pay",
+  "正在转账": "Sending",
+  "已转出": "Sent",
+  "网络超时，再滑一次": "Timed out, swipe again",
+  "滑动转出": "Swipe to send",
+  "滑动关闭服务器": "Swipe to shut down the server",
+  "余额不足": "Not enough balance",
+  "失败后重试": "Retry after a failure",
+  "危险操作": "Dangerous actions",
+  "禁用": "Disabled",
+  "onConfirm 返回的 Promise 失败时滑块退回起点。SwipeToConfirmLabel 接收函数，按状态返回文字。": "When the promise from onConfirm fails, the thumb goes back to the start. SwipeToConfirmLabel takes a function that returns the text for a status.",
+  "SwipeToConfirmThumb 里放静止时的图标。": "Put the icon shown at rest in SwipeToConfirmThumb."
+}

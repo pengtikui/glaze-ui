@@ -1,0 +1,10 @@
+{
+  "颜色": "Pastel tones",
+  "深色卡": "Dark tones",
+  "链接与配色": "Links and theme context",
+  "用 render 把卡片换成链接；子组件用 useTileTheme() 读取卡片配色。": "Turn the card into a link with render; child components read its colors with useTileTheme().",
+  "卡片": "Card",
+  "活跃节点": "Active nodes",
+  "链接卡片": "Link card",
+  "深色卡片": "Dark tile"
+}

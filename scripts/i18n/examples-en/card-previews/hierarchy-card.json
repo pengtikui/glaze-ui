@@ -1,0 +1,14 @@
+{
+  "在线": "Online",
+  "4 区域多活 · 142 Pods": "4 regions · 142 Pods",
+  "接入层": "Edge layer",
+  "HTTP/3 网关": "HTTP/3 gateway",
+  "'18 节点'": "'18 nodes'",
+  "服务层": "Service layer",
+  "健康": "Healthy",
+  "业务集群": "App cluster",
+  "存储层": "Storage layer",
+  "同步中": "Syncing",
+  "分布式主从库": "Primary/replica DB",
+  "延迟 0 ms": "Lag 0 ms"
+}
