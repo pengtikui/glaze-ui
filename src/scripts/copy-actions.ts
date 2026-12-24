@@ -7,6 +7,7 @@
  * - `[data-cli-copy]`    copy the full command of the enclosing `[data-cli]`
  *
  * Bound once on `document`, so it keeps working across `<ClientRouter />` navigations.
+ * Loaded by `DocsLayout.astro`, once for all of them.
  */
 const STATUS_MS = 1600
 const timers = new WeakMap<HTMLElement, number>()

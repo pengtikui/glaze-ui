@@ -248,7 +248,8 @@ src/
 - `src/docs/data/catalog.ts` 体积约 1.6 MB，只在 `.astro` frontmatter 或 endpoint 里导入；Island 拿裁剪后的 props，或懒加载 `/<locale>/search-index.json`、`/source/*`。Island 里要用的常量放 `site.ts`。
 - 示例、卡片、区块、页面都按需懒加载，每项一个分块（`demo-sources.ts`、`card-preview-loaders.ts`、`block-loaders.ts`、`page-loaders.ts`），不要在 Island 里把整个目录一次性导入。文档站代码按文件导入组件（`@/components/ui/button`），不从 `@/components/{ui,cards,blocks}` 的 barrel 导入，否则一个页面会带上全部组件。卡片页和区块页只预渲染前几项，其余滚动到附近才加载和渲染（`src/docs/lib/lazy-previews.tsx`）。
 - 顶栏是静态 HTML（`src/components/SiteHeader.astro`），链接不依赖脚本；只有搜索、语言、主题（`HeaderActionsIsland`）和窄屏的导航抽屉（`MobileNavIsland`，从页面里的侧边栏读取链接）是 Island。新增顶栏内容时，不需要交互的写进 `.astro`。
-- Island 默认用 `client:visible` 或 `client:idle`，只有首屏就要操作的才用 `client:load`。构建时 `scripts/preload-islands.mjs` 会把每页 Island 的整条依赖写成 `<link rel="modulepreload">`，分块规则在 `astro.config.mjs` 的 `clientCodeSplitting`；改了这两处或新增大依赖后，看一眼 `dist/client/<页面>/index.html` 里的预加载列表有没有混进不该有的大文件。
+- Island 默认用 `client:visible` 或 `client:idle`，只有首屏就要操作的才用 `client:load`。构建时 `scripts/preload-islands.mjs` 会把每页 Island 的整条依赖写成 `<link rel="modulepreload">`，分块规则在 `astro.config.mjs` 的 `clientCodeSplitting`：顶栏 Island 和它用到的一切合成 `shell`，文档站自己的公共部件（`src/docs/{components,lib,i18n,data}` 里被多种页面用到的）合成 `app`，每个页面都只多加载这两个文件，其余按页面拆开。改了这两处、新增大依赖，或者让 `src/docs/components` 里的公共部件引入了图表之类的大库之后，看一眼 `dist/client/<页面>/index.html` 里的预加载列表有没有变长、有没有混进不该有的大文件。
+- 文档页里不带 Island 的静态部件（`CodeBlock.astro`、`CliCommand.astro`、`CopyMarkdownButton.astro`、`MarkdownBody.astro`）不各自带 `<script>`，交互统一由 `DocsLayout.astro` 里的一段脚本处理（`src/scripts/`），每个部件单独写脚本会各生成一个文件。
 - 页面默认预渲染；确实需要服务端能力的路由才加 `export const prerender = false`。
 - 文档站界面本身也是用 Glaze 搭的，同样遵守 §6 与 §8。
 

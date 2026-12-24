@@ -197,6 +197,16 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
     </div>
   </div>
 
+  <!--
+    One script for every static docs widget (copy buttons in CodeBlock, CliCommand,
+    CopyMarkdownButton; Markdown code frames and table scrollers). Both files listen on
+    `document`, so loading them here once replaces a script entry per component.
+  -->
+  <script>
+    import '@/scripts/copy-actions'
+    import '@/scripts/markdown-body'
+  </script>
+
   <script is:inline>
     ;(function () {
       const STORAGE_KEY = 'glaze:docs-sidebar-scroll'

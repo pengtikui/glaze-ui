@@ -9,18 +9,34 @@ import { preloadIslands } from './scripts/preload-islands.mjs'
 
 const r = (rel) => new URL(rel, import.meta.url).pathname
 
-// A module joins the `core` chunk once this many entries use it. There are about 1,400 entries
-// (every lazy demo, card, block and page, each in two languages): lower values grow the chunk
-// that every page loads, higher values leave more small files for the header to fetch.
-const CORE_MIN_SHARE_COUNT = 150
-
-// Client chunking. The site has several hundred lazy entries (demos, cards, blocks, pages, icon
-// categories), so automatic chunking alone gives every widely shared module its own file: about
-// 1,400 chunks and a six-level import chain before anything can hydrate.
+// Client chunking. The site has about 1,100 lazy entries (every demo, card, block and page, each
+// in two languages). Left alone, Rolldown gives every module its own file per set of entries
+// that share it: a page ends up fetching 40 to 150 files, most of them under 4 KB.
 //
-// `core` collects the registry modules and small libraries that most entries need. A registry
-// file only qualifies when nothing it imports, directly or not, reaches a library outside
-// CORE_PACKAGES, so the chunk never drags charts, the flow canvas or pickers onto a text page.
+// The groups below go from "every page" to "one library". A group also takes what its modules
+// import, unless a group with a higher priority has claimed it, so the order matters:
+//
+// - `react`, `astro`, `utils`: needed by every island.
+// - `shell`: the header islands and everything they use. Every page loads exactly this, so it
+//   is one file instead of thirty.
+// - `app`: the docs site's own shared components (providers, copy button, CLI command, filters).
+//   Every page with a content island loads it.
+// - `core`: registry modules and small libraries that at least CORE_MIN_SHARE_COUNT entries use.
+// - `d3`, `charts`, `flow`: libraries that load as a whole wherever they are used.
+//
+// What is left is specific to a page (the icons and components it shows) and stays split, so a
+// page never downloads another page's code. Measured alternatives that were worse: a lower
+// `core` threshold (60 adds 70 KB gzip to every page for two or three fewer files), merging
+// small chunks by entry set (`entriesAwareMergeThreshold`: more files and twice the bytes), and
+// a group rooted at the home island (its charts and cards then load on every page).
+const CORE_MIN_SHARE_COUNT = 150
+// A docs component joins `app` once this many entries use it. Each page island exists twice
+// (zh-CN and en), so 4 means "more than one kind of page".
+const APP_MIN_SHARE_COUNT = 4
+
+// A registry file only qualifies for `core` when nothing it imports, directly or not, reaches a
+// library outside CORE_PACKAGES, so the chunk never drags charts, the flow canvas or pickers
+// onto a text page.
 const CORE_PACKAGES = /^(?:react|react-dom|scheduler|cn|clsx|tailwind-merge|tabbable|reselect|use-sync-external-store|@base-ui\/|@floating-ui\/|@phosphor-icons\/)/
 const REGISTRY_DIR = r('./registry/glaze/')
 const IMPORT_RE = /(?:import|export)\s+(?:type\s+)?(?:[^'"]*?\sfrom\s+)?['"]([^'"]+)['"]/g
@@ -68,18 +84,41 @@ const isCoreModule = (id) => {
 
 const clientCodeSplitting = {
   groups: [
-    // Needed by every island: one file each.
     { name: 'react', test: pkg('react|react-dom|scheduler'), priority: 40 },
+    // Astro's island runtime, view transitions and prefetch, plus Vite's dynamic-import helper.
+    { name: 'astro', test: /[\\/]node_modules[\\/](?:astro|@astrojs)[\\/]|astro:|vite[\\/]preload-helper/, priority: 39 },
     // Tiny helpers that Base UI, Recharts and the registry all import. Claimed here so that no
     // library group below absorbs one of them and becomes a dependency of every page.
     { name: 'utils', test: pkg('cn|clsx|tailwind-merge|reselect|use-sync-external-store|tabbable'), priority: 35 },
+    // Motion and the Kubai icon runtime keep their automatic split (`entriesAware`). Claimed
+    // before `app`, whose providers use a small part of Motion: without this the whole library
+    // would follow that part into `app`.
+    {
+      name: 'motion',
+      test: pkg('motion|framer-motion|motion-dom|motion-utils|kubai-icons|kubai-icons-react'),
+      priority: 34,
+      entriesAware: true,
+    },
+    { name: 'shell', test: /[\\/]src[\\/]docs[\\/]islands[\\/](?:HeaderActionsIsland|MobileNavIsland)\.tsx$/, priority: 33 },
+    {
+      name: 'app',
+      test: /[\\/]src[\\/]docs[\\/](?:(?:components|lib|i18n|data)[\\/]|router\.tsx$)/,
+      priority: 32,
+      minShareCount: APP_MIN_SHARE_COUNT,
+    },
     { name: 'core', test: isCoreModule, priority: 30, minShareCount: CORE_MIN_SHARE_COUNT },
-    // Libraries that load as a whole wherever they are used. d3 is shared by charts and the flow canvas.
+    // d3 is shared by charts and the flow canvas.
     { name: 'd3', test: pkg('d3-[^\\\\/]+|internmap'), priority: 20 },
     { name: 'charts', test: pkg('recharts|victory-vendor|decimal\\.js-light'), priority: 10 },
     { name: 'flow', test: pkg('@xyflow'), priority: 10 },
   ],
 }
+
+// `entriesAware` names each part after the entries that use it, which gives file names of a
+// hundred characters. Those are shortened to `motion.<hash>.js`; every other chunk keeps the
+// name Astro would give it.
+const clientChunkFileNames = (chunk) =>
+  `_astro/${chunk.name.startsWith('motion~') ? 'motion' : chunk.name.replace(/[^\w.-]/g, '_')}.[hash].js`
 
 // Latin fonts are downloaded at build time via Astro's Fonts API and self-hosted from our own
 // origin (no render-blocking request to fonts.googleapis.com).
@@ -144,7 +183,11 @@ export default defineConfig({
     plugins: [glazeExamplesEn(), kubaiModules(), tailwindcss()],
     environments: {
       client: {
-        build: { rolldownOptions: { output: { codeSplitting: clientCodeSplitting } } },
+        build: {
+          rolldownOptions: {
+            output: { codeSplitting: clientCodeSplitting, chunkFileNames: clientChunkFileNames },
+          },
+        },
       },
     },
     optimizeDeps: {
