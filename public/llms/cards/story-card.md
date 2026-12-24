@@ -3,6 +3,7 @@
 > Story (T35) — Full-bleed picture · segmented progress · moves on by itself
 
 - Install: `npx shadcn@latest add @glaze/story-card`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { StoryCard } from '@/components/cards/story-card'`
 - Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
 - Domain: social

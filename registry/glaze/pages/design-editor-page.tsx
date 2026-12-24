@@ -54,9 +54,10 @@ import {
 import { NumberField, NumberFieldGroup, NumberFieldInput, NumberFieldLabel, NumberFieldScrubArea } from '@/components/ui/number-field'
 import { ScrubSlider, ScrubSliderGroup, ScrubSliderInput, ScrubSliderLabel } from '@/components/ui/scrub-slider'
 import { Textarea } from '@/components/ui/textarea'
+import { useToast } from '@/components/ui/toast'
 import { Toolbar, ToolbarButton, ToolbarSeparator } from '@/components/ui/toolbar'
 import { TreeView, TreeViewItem, TreeViewItemContent, TreeViewItemTrigger } from '@/components/ui/tree-view'
-import { SCENES } from '@/lib/scenes'
+import { SCENES, sceneDataUrl } from '@/lib/scenes'
 import { HUE_HEX } from '@/lib/tokens'
 
 type ShapeKind = 'rect' | 'ellipse' | 'text' | 'picture'
@@ -122,9 +123,11 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 const escapeXml = (text: string) => text.replace(/[&<>"]/g, (char) => `&#${char.charCodeAt(0)};`)
 
 /** The poster as a standalone SVG file */
-function toSvg(shapes: Shape[], background: string) {
-  const body = shapes
-    .filter((item) => !item.hidden)
+async function toSvg(shapes: Shape[], background: string) {
+  const visible = shapes.filter((item) => !item.hidden)
+  const photos = new Set(visible.flatMap((item) => (item.kind === 'picture' && item.src ? [item.src] : [])))
+  const embedded = new Map(await Promise.all([...photos].map(async (src) => [src, await sceneDataUrl(src)] as const)))
+  const body = visible
     .map((item) => {
       const { x, y, width, height, fill } = item
       const common = `opacity="${item.opacity / 100}" transform="rotate(${item.rotation} ${x + width / 2} ${y + height / 2})"`
@@ -133,7 +136,7 @@ function toSvg(shapes: Shape[], background: string) {
       if (item.kind === 'text')
         return `<text x="${x}" y="${y + (item.fontSize ?? 24)}" font-size="${item.fontSize}" font-weight="700" font-family="sans-serif" fill="${fill}" ${common}>${escapeXml(item.text ?? '')}</text>`
       if (item.kind === 'picture')
-        return `<clipPath id="clip-${item.id}"><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${item.radius}"/></clipPath><g ${common}><image href="${escapeXml(item.src ?? '')}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-${item.id})"/></g>`
+        return `<clipPath id="clip-${item.id}"><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${item.radius}"/></clipPath><g ${common}><image href="${escapeXml(embedded.get(item.src!) ?? '')}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-${item.id})"/></g>`
       return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${item.radius}" fill="${fill}" ${common}/>`
     })
     .join('')
@@ -167,6 +170,7 @@ function Coordinate({
 
 /** Poster editor: an open workspace with an artboard, and every tool floating above it */
 export function DesignEditorPage() {
+  const toast = useToast()
   const [history, setHistory] = React.useState<History>({ past: [], shapes: POSTER, future: [] })
   const [background, setBackground] = React.useState<string>(INK.lemon[100])
   const [selectedId, setSelectedId] = React.useState<string | null>('title')
@@ -262,8 +266,13 @@ export function DesignEditorPage() {
     })
   }
 
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([toSvg(shapes, background)], { type: 'image/svg+xml' }))
+  const download = async () => {
+    const svg = await toSvg(shapes, background).catch(() => null)
+    if (!svg) {
+      toast({ title: '照片加载失败，无法导出海报', status: 'error' })
+      return
+    }
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
     const link = document.createElement('a')
     link.href = url
     link.download = 'poster.svg'

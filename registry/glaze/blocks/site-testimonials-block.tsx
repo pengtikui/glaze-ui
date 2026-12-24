@@ -61,7 +61,7 @@ const DEFAULT_TESTIMONIALS: SiteTestimonial[] = [
     role: '创始人',
     hue: 'sky',
     tone: 'sky-dark',
-    picture: SCENES.city,
+    picture: SCENES.gym,
   },
   {
     company: '小满花店',

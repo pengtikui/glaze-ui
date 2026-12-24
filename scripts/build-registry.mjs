@@ -25,6 +25,7 @@ import {
 import { baseUiUrl, resolveInherits } from './build/upstream.mjs'
 import { readCardExample, readDemoExamples } from './build/examples.mjs'
 import {
+  demoPhotoNote,
   inheritLink,
   rulesTable,
   renderAgentRules,
@@ -89,6 +90,13 @@ function publishedSource(absPath) {
       code = result.code
       for (const l of result.leftovers) untranslated.push(`${rel}:${l.line}  ${l.run}`)
       for (const e of result.syntaxErrors) untranslated.push(`${rel}:${e.line}  syntax error after translation: ${e.message}`)
+    }
+    // shadcn installs the library without the docs site's public directory.
+    if (absPath === path.join(REG_ROOT, 'lib/scenes.ts')) {
+      code = code.replace(/(['"])(\/photos\/[\w-]+\.webp)\1/g, (_, quote, src) => {
+        if (!fs.existsSync(path.join(ROOT, 'public', src))) throw new Error(`Missing demo photo: ${src}`)
+        return `${quote}${REGISTRY_BASE_URL}${src}${quote}`
+      })
     }
     publishedCache.set(absPath, code)
   }
@@ -882,8 +890,8 @@ for (const lib of [
   {
     name: 'scenes',
     file: 'scenes.ts',
-    title: 'Glaze Placeholder Pictures',
-    description: 'Landscapes, food, interiors, and abstract covers drawn as SVG data URIs, to stand in for photos.',
+    title: 'Glaze Demo Photos',
+    description: 'Curated Unsplash photos for example galleries, listings, menus, avatars, and album covers.',
   },
   {
     name: 'controllable',
@@ -1348,6 +1356,7 @@ function renderComponentMarkdown(comp) {
   lines.push(`> ${E.description}`)
   lines.push('')
   lines.push(`- Install: \`npx shadcn@latest add @glaze/${comp.slug}\``)
+  lines.push(...demoPhotoNote(examples.map((example) => example.code).join('\n')))
   lines.push(`- Import from: \`@/components/ui/${comp.slug}\``)
   lines.push(`- Exports: ${comp.api.exportedComponents.map((c) => `\`${c}\``).join(', ') || `\`${comp.title}\``}`)
   if (comp.baseUiUrl) {
@@ -2374,6 +2383,7 @@ for (const meta of COMPONENTS_CATALOG) {
   lines.push('')
   lines.push(E.description)
   lines.push(`- Install: \`npx shadcn@latest add @glaze/${comp.slug}\``)
+  lines.push(...demoPhotoNote(componentExamples[comp.slug][0].code))
   lines.push(`- Import: \`import { ${comp.api.exportedComponents.join(', ') || comp.title} } from '@/components/ui/${comp.slug}'\``)
   if (comp.baseUiUrl) lines.push(`- Base UI: \`${comp.baseUiPackage}\` (${comp.baseUiUrl})`)
   if (comp.registryDependencies.length) {

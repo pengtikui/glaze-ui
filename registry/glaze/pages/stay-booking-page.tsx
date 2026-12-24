@@ -35,11 +35,11 @@ import { SCENES } from '@/lib/scenes'
 import type { Hue } from '@/lib/tokens'
 
 const PHOTOS = [
-  { src: SCENES.cabin, alt: '木屋正面', caption: '木屋和门前的小路' },
+  { src: SCENES.cabin, alt: '木屋正面', caption: '木屋和门前的台阶' },
   { src: SCENES.room, alt: '客厅里的扶手椅', caption: '客厅，早上有太阳' },
   { src: SCENES.forest, alt: '晨雾里的松林', caption: '推开后门就是松林' },
   { src: SCENES.lake, alt: '湖面上的帆船', caption: '走路八分钟到湖边' },
-  { src: SCENES.night, alt: '星空下的帐篷', caption: '夏天可以在院子里搭帐篷' },
+  { src: SCENES.night, focus: 'object-bottom', alt: '星空下的帐篷', caption: '夏天可以在院子里搭帐篷' },
 ]
 
 const AMENITIES: { label: string; detail: string; hue: Hue; icon: React.ReactNode }[] = [
@@ -52,8 +52,8 @@ const AMENITIES: { label: string; detail: string; hue: Hue; icon: React.ReactNod
 ]
 
 const ROOMS = [
-  { id: 'loft', name: '阁楼房', detail: '1 张双人床 · 18 m²', guests: 2, price: 480, photo: SCENES.dawn },
-  { id: 'garden', name: '庭院房', detail: '2 张单人床 · 24 m²', guests: 3, price: 560, photo: SCENES.flowers },
+  { id: 'loft', name: '阁楼房', detail: '1 张双人床 · 18 m²', guests: 2, price: 480, photo: SCENES.loft },
+  { id: 'garden', name: '庭院房', detail: '2 张单人床 · 24 m²', guests: 3, price: 560, photo: SCENES.twin },
   { id: 'whole', name: '整栋木屋', detail: '3 间卧室 · 96 m²', guests: 6, price: 1380, photo: SCENES.cabin },
 ]
 
@@ -112,15 +112,13 @@ export function StayBookingPage() {
               key={photo.alt}
               href={photo.src}
               caption={photo.caption}
-              data-width={900}
-              data-height={600}
               className={cn(
                 'size-full rounded-none focus-visible:ring-inset focus-visible:ring-offset-0',
                 index === 0 && 'col-span-2 md:row-span-2',
                 index > 2 && 'hidden md:block',
               )}
             >
-              <img src={photo.src} alt={photo.alt} className="size-full object-cover transition-[scale] duration-300 hover:scale-[1.02] motion-reduce:transition-none" />
+              <img src={photo.src} alt={photo.alt} className={cn('size-full object-cover transition-[scale] duration-300 hover:scale-[1.02] motion-reduce:transition-none', photo.focus)} />
             </LightboxTrigger>
           ))}
         </div>
@@ -260,7 +258,7 @@ export function StayBookingPage() {
                   item.id === roomId ? 'bg-glaze-aqua-300 text-glaze-aqua-900' : 'bg-glaze-n0 hover:bg-glaze-aqua-50',
                 )}
               >
-                <img src={item.photo} alt="" className="h-28 w-full object-cover" />
+                <img src={item.photo} alt="" className={cn('h-28 w-full object-cover', item.id === 'loft' && 'object-bottom')} />
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <span className="text-lg font-semibold">{item.name}</span>
                   <span className="text-sm">{item.detail}</span>

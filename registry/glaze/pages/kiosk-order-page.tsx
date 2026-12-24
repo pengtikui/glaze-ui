@@ -254,7 +254,7 @@ export function KioskOrderPage() {
   if (screen === 'start') {
     return (
       <div className="glaze-accent-peach grid min-h-svh grid-cols-1 grid-rows-[minmax(16rem,1fr)_auto] bg-glaze-coral-100 text-glaze-coral-900 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-1">
-        <div className="grid min-h-0 grid-cols-2 grid-rows-2">
+        <div className="grid min-h-0 grid-cols-2 grid-rows-2 contain-size">
           {[SCENES.noodles, SCENES.coffee, SCENES.cake, SCENES.dish].map((photo) => (
             <img key={photo} src={photo} alt="" className="size-full min-h-0 object-cover" />
           ))}

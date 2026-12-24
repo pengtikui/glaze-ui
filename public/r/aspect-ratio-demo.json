@@ -6,6 +6,7 @@
   "description": "Usage examples for AspectRatio: basic usage; Common ratios; Card covers; Loading placeholder.",
   "registryDependencies": [
     "@glaze/aspect-ratio",
+    "@glaze/scenes",
     "@glaze/skeleton",
     "@glaze/style",
     "@glaze/tile"
@@ -19,19 +20,19 @@
       "path": "examples/aspect-ratio/usage.tsx",
       "type": "registry:component",
       "target": "components/examples/aspect-ratio/usage.tsx",
-      "content": "import { AspectRatio } from '@/components/ui/aspect-ratio'\n\nexport function Example() {\n  return (\n    <AspectRatio ratio={16 / 9} className=\"max-w-md\">\n      <img src=\"/photos/lake.jpg\" alt=\"Sunset over a lake\" className=\"size-full rounded-inner object-cover\" />\n    </AspectRatio>\n  )\n}\n"
+      "content": "import { AspectRatio } from '@/components/ui/aspect-ratio'\nimport { SCENES } from '@/lib/scenes'\n\nexport function Example() {\n  return (\n    <AspectRatio ratio={16 / 9} className=\"max-w-md\">\n      <img src={SCENES.sunset} alt=\"Sunset over a lake\" className=\"size-full rounded-inner object-cover\" />\n    </AspectRatio>\n  )\n}\n"
     },
     {
       "path": "examples/aspect-ratio/ratios.tsx",
       "type": "registry:component",
       "target": "components/examples/aspect-ratio/ratios.tsx",
-      "content": "import { AspectRatio } from '@/components/ui/aspect-ratio'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-4 items-end gap-4\">\n      {[4 / 3, 1, 3 / 4, 9 / 16].map((ratio) => (\n        <AspectRatio key={ratio} ratio={ratio}>\n          <img src=\"/photos/lake.jpg\" alt=\"Sunset over a lake\" className=\"size-full rounded-inner object-cover\" />\n        </AspectRatio>\n      ))}\n    </div>\n  )\n}\n"
+      "content": "import { AspectRatio } from '@/components/ui/aspect-ratio'\nimport { SCENES } from '@/lib/scenes'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-4 items-end gap-4\">\n      {[4 / 3, 1, 3 / 4, 9 / 16].map((ratio) => (\n        <AspectRatio key={ratio} ratio={ratio}>\n          <img src={SCENES.sunset} alt=\"Sunset over a lake\" className=\"size-full rounded-inner object-cover\" />\n        </AspectRatio>\n      ))}\n    </div>\n  )\n}\n"
     },
     {
       "path": "examples/aspect-ratio/card-cover.tsx",
       "type": "registry:component",
       "target": "components/examples/aspect-ratio/card-cover.tsx",
-      "content": "import { AspectRatio } from '@/components/ui/aspect-ratio'\nimport { Tile } from '@/components/ui/tile'\n\nconst STAYS = [\n  { name: 'Lakeside cabin', price: '¥680 / night', photo: '/photos/lake.jpg' },\n  { name: 'Forest cottage', price: '¥920 / night', photo: '/photos/forest.jpg' },\n]\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-2 gap-4\">\n      {STAYS.map((stay) => (\n        <Tile key={stay.name} tone=\"white\" className=\"gap-3 p-3\">\n          <AspectRatio ratio={4 / 3}>\n            <img src={stay.photo} alt={stay.name} className=\"size-full rounded-inner object-cover\" />\n          </AspectRatio>\n          <div className=\"flex justify-between px-1 pb-1 text-sm\">\n            <span className=\"font-semibold\">{stay.name}</span>\n            <span className=\"font-medium\">{stay.price}</span>\n          </div>\n        </Tile>\n      ))}\n    </div>\n  )\n}\n"
+      "content": "import { AspectRatio } from '@/components/ui/aspect-ratio'\nimport { Tile } from '@/components/ui/tile'\nimport { SCENES } from '@/lib/scenes'\n\nconst STAYS = [\n  { name: 'Lakeside cabin', price: '¥680 / night', photo: SCENES.lakeside },\n  { name: 'Forest cottage', price: '¥920 / night', photo: SCENES.cabin },\n]\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-2 gap-4\">\n      {STAYS.map((stay) => (\n        <Tile key={stay.name} tone=\"white\" className=\"gap-3 p-3\">\n          <AspectRatio ratio={4 / 3}>\n            <img src={stay.photo} alt={stay.name} className=\"size-full rounded-inner object-cover\" />\n          </AspectRatio>\n          <div className=\"flex justify-between px-1 pb-1 text-sm\">\n            <span className=\"font-semibold\">{stay.name}</span>\n            <span className=\"font-medium\">{stay.price}</span>\n          </div>\n        </Tile>\n      ))}\n    </div>\n  )\n}\n"
     },
     {
       "path": "examples/aspect-ratio/loading.tsx",

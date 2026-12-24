@@ -49,15 +49,15 @@ export interface MediaPhoto {
 }
 
 const DEFAULT_PHOTOS: MediaPhoto[] = [
-  { id: 'dawn', src: SCENES.dawn, alt: '日出时的群山', album: '山', caption: '莫干山，5:40', ratio: 3 / 4, favorite: true },
+  { id: 'dawn', src: SCENES.dawn, alt: '日出时的群山', album: '山', caption: '山顶，5:40', ratio: 3 / 4, favorite: true },
   { id: 'coffee', src: SCENES.coffee, alt: '一杯拿铁', album: '吃喝', caption: '下山第一杯', ratio: 1 },
-  { id: 'lake', src: SCENES.lake, alt: '湖上的帆船', album: '水边', caption: '太湖，风力 3 级', ratio: 3 / 2, favorite: true },
+  { id: 'lake', src: SCENES.lake, alt: '湖上的帆船', album: '水边', caption: '湖上，风力 3 级', ratio: 3 / 2, favorite: true },
   { id: 'cabin', src: SCENES.cabin, alt: '林间木屋', album: '山', caption: '住了两晚的木屋', ratio: 4 / 5 },
   { id: 'noodles', src: SCENES.noodles, alt: '一碗汤面', album: '吃喝', caption: '车站对面的面馆', ratio: 4 / 3 },
   { id: 'night', src: SCENES.night, alt: '星空下的帐篷', album: '山', caption: '营地，没有路灯', ratio: 2 / 3 },
   { id: 'field', src: SCENES.field, alt: '成排的花田', album: '路上', caption: '国道边的花田', ratio: 5 / 4 },
   { id: 'cake', src: SCENES.cake, alt: '草莓蛋糕', album: '吃喝', caption: '阿宁生日', ratio: 1 },
-  { id: 'snow', src: SCENES.snow, alt: '雪山与缆车', album: '山', caption: '缆车上往下看', ratio: 3 / 4 },
+  { id: 'snow', src: SCENES.snow, alt: '雪山与缆车', album: '山', caption: '上山的缆车', ratio: 3 / 4 },
   { id: 'city', src: SCENES.city, alt: '傍晚的城市', album: '路上', caption: '到家，18:20', ratio: 16 / 9, favorite: true },
   { id: 'forest', src: SCENES.forest, alt: '雾里的松林', album: '山', caption: '下山路', ratio: 5 / 6 },
   { id: 'dunes', src: SCENES.dunes, alt: '沙丘', album: '路上', caption: '返程经过', ratio: 7 / 4 },
@@ -206,7 +206,7 @@ export function MediaPhotoWallBlock({
                     </span>
                   </button>
                 ) : (
-                  <LightboxTrigger href={photo.src} caption={photo.caption} data-width={900} data-height={600} className="rounded-tile">
+                  <LightboxTrigger href={photo.src} caption={photo.caption} className="rounded-tile">
                     {picture}
                   </LightboxTrigger>
                 )}

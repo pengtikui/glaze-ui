@@ -579,8 +579,8 @@
     {
       "name": "scenes",
       "type": "registry:lib",
-      "title": "Glaze Placeholder Pictures",
-      "description": "Landscapes, food, interiors, and abstract covers drawn as SVG data URIs, to stand in for photos.",
+      "title": "Glaze Demo Photos",
+      "description": "Curated Unsplash photos for example galleries, listings, menus, avatars, and album covers.",
       "categories": [
         "core"
       ],
@@ -880,6 +880,7 @@
       "description": "Usage examples for AspectRatio: basic usage; Common ratios; Card covers; Loading placeholder.",
       "registryDependencies": [
         "@glaze/aspect-ratio",
+        "@glaze/scenes",
         "@glaze/skeleton",
         "@glaze/style",
         "@glaze/tile"
@@ -1766,6 +1767,7 @@
       "description": "Usage examples for Avatar: basic usage; Sizes and status; Group overflow; Image fallback and tile adaptation.",
       "registryDependencies": [
         "@glaze/avatar",
+        "@glaze/scenes",
         "@glaze/status-dot",
         "@glaze/style",
         "@glaze/tile",
@@ -5728,7 +5730,9 @@
       "registryDependencies": [
         "@glaze/button",
         "@glaze/lightbox",
-        "@glaze/style"
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/toast"
       ],
       "categories": [
         "examples",
@@ -6565,6 +6569,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "@glaze/scenes",
         "@glaze/sortable-list",
         "@glaze/style"
       ],
@@ -21264,6 +21269,7 @@
         "@glaze/scrub-slider",
         "@glaze/style",
         "@glaze/textarea",
+        "@glaze/toast",
         "@glaze/tokens",
         "@glaze/toolbar",
         "@glaze/tree-view"

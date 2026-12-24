@@ -94,6 +94,13 @@ function depsLines(item, base) {
   return lines
 }
 
+// Photo examples have an optional dependency that the component itself doesn't need.
+export function demoPhotoNote(code) {
+  return code.includes("from '@/lib/scenes'")
+    ? ['- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.']
+    : []
+}
+
 export function renderCardDoc(card, { base, propDesc }) {
   const size = SIZE_SPECS[card.size]
   return [
@@ -102,6 +109,7 @@ export function renderCardDoc(card, { base, propDesc }) {
     `> ${card.enName} (${card.code}) — ${card.slotsEn}`,
     '',
     `- Install: \`npx shadcn@latest add @glaze/${card.slug}\``,
+    ...demoPhotoNote(card.example),
     `- Import: \`import { ${card.componentName} } from '@/components/cards/${card.slug}'\``,
     `- Size: \`${card.size}\` — ${size.span} in the 4-column \`<Grid>\`, min height ${size.minHeight}`,
     `- Domain: ${card.domain}`,

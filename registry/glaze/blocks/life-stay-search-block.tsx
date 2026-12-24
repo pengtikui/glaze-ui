@@ -94,7 +94,7 @@ export interface LifeStay {
 
 const DEFAULT_STAYS: LifeStay[] = [
   { id: 'cabin', name: '松林木屋', place: '莫干山', meta: '2 室 · 3 张床', price: 680, rating: 4.9, reviews: 212, guests: 4, amenities: ['壁炉', '可带宠物'], picture: SCENES.cabin, x: 24, y: 26 },
-  { id: 'lake', name: '湖岸三号', place: '太湖南岸', meta: '1 室 · 1 张床', price: 920, rating: 4.8, reviews: 96, guests: 2, amenities: ['湖景', '浴缸'], picture: SCENES.lake, x: 62, y: 46 },
+  { id: 'lake', name: '湖岸三号', place: '太湖南岸', meta: '1 室 · 1 张床', price: 920, rating: 4.8, reviews: 96, guests: 2, amenities: ['湖景', '浴缸'], picture: SCENES.lakeside, x: 62, y: 46 },
   { id: 'room', name: '绿扶手椅的家', place: '莫干山', meta: '整套 · 2 张床', price: 460, rating: 4.7, reviews: 318, guests: 3, amenities: ['厨房', '可带宠物'], picture: SCENES.room, x: 38, y: 40 },
   { id: 'camp', name: '星空营地', place: '莫干山', meta: '帐篷 · 2 张床', price: 380, rating: 4.6, reviews: 151, guests: 2, amenities: ['可带宠物'], picture: SCENES.night, x: 14, y: 50 },
   { id: 'dawn', name: '云上民宿', place: '莫干山', meta: '3 室 · 4 张床', price: 1280, rating: 4.9, reviews: 74, guests: 6, amenities: ['浴缸', '厨房', '壁炉'], picture: SCENES.dawn, x: 30, y: 64 },

@@ -6,6 +6,7 @@
   "description": "Usage examples for Avatar: basic usage; Sizes and status; Group overflow; Image fallback and tile adaptation.",
   "registryDependencies": [
     "@glaze/avatar",
+    "@glaze/scenes",
     "@glaze/status-dot",
     "@glaze/style",
     "@glaze/tile",
@@ -20,7 +21,7 @@
       "path": "examples/avatar/usage.tsx",
       "type": "registry:component",
       "target": "components/examples/avatar/usage.tsx",
-      "content": "import {\n  Avatar,\n  AvatarFallback,\n  AvatarGroup,\n  AvatarGroupCount,\n  AvatarImage,\n} from '@/components/ui/avatar'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <Avatar hue=\"sky\">\n        <AvatarImage src=\"/avatars/zhou.png\" alt=\"Zoe Zhou\" />\n        <AvatarFallback>Z</AvatarFallback>\n      </Avatar>\n      <AvatarGroup>\n        <Avatar size=\"sm\"><AvatarFallback>L</AvatarFallback></Avatar>\n        <Avatar hue=\"sky\" size=\"sm\"><AvatarFallback>Z</AvatarFallback></Avatar>\n        <Avatar hue=\"mint\" size=\"sm\"><AvatarFallback>C</AvatarFallback></Avatar>\n        <Avatar size=\"sm\"><AvatarFallback>G</AvatarFallback></Avatar>\n        <AvatarGroupCount size=\"sm\">+1</AvatarGroupCount>\n      </AvatarGroup>\n    </div>\n  )\n}\n"
+      "content": "import {\n  Avatar,\n  AvatarFallback,\n  AvatarGroup,\n  AvatarGroupCount,\n  AvatarImage,\n} from '@/components/ui/avatar'\nimport { SCENES } from '@/lib/scenes'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <Avatar hue=\"sky\">\n        <AvatarImage src={SCENES.avatar} alt=\"Zoe Zhou\" />\n        <AvatarFallback>Z</AvatarFallback>\n      </Avatar>\n      <AvatarGroup>\n        <Avatar size=\"sm\"><AvatarFallback>L</AvatarFallback></Avatar>\n        <Avatar hue=\"sky\" size=\"sm\"><AvatarFallback>Z</AvatarFallback></Avatar>\n        <Avatar hue=\"mint\" size=\"sm\"><AvatarFallback>C</AvatarFallback></Avatar>\n        <Avatar size=\"sm\"><AvatarFallback>G</AvatarFallback></Avatar>\n        <AvatarGroupCount size=\"sm\">+1</AvatarGroupCount>\n      </AvatarGroup>\n    </div>\n  )\n}\n"
     },
     {
       "path": "examples/avatar/sizes-and-status.tsx",
@@ -38,7 +39,7 @@
       "path": "examples/avatar/image-and-tile.tsx",
       "type": "registry:component",
       "target": "components/examples/avatar/image-and-tile.tsx",
-      "content": "import {\n  Avatar,\n  AvatarFallback,\n  AvatarGroup,\n  AvatarGroupCount,\n  AvatarImage,\n} from '@/components/ui/avatar'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <Avatar hue=\"sky\" size=\"lg\">\n        <AvatarImage src=\"/avatars/lin.png\" alt=\"Leo Lin\" />\n        <AvatarFallback>L</AvatarFallback>\n      </Avatar>\n      <Tile tone=\"accent\" className=\"flex-row items-center gap-3 px-4 py-3\">\n        <AvatarGroup>\n          <Avatar size=\"sm\"><AvatarFallback>L</AvatarFallback></Avatar>\n          <Avatar hue=\"sky\" size=\"sm\"><AvatarFallback>Z</AvatarFallback></Avatar>\n          <AvatarGroupCount size=\"sm\">+5</AvatarGroupCount>\n        </AvatarGroup>\n      </Tile>\n    </div>\n  )\n}\n"
+      "content": "import {\n  Avatar,\n  AvatarFallback,\n  AvatarGroup,\n  AvatarGroupCount,\n  AvatarImage,\n} from '@/components/ui/avatar'\nimport { Tile } from '@/components/ui/tile'\nimport { SCENES } from '@/lib/scenes'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <Avatar hue=\"sky\" size=\"lg\">\n        <AvatarImage src={SCENES.avatar} alt=\"Leo Lin\" />\n        <AvatarFallback>L</AvatarFallback>\n      </Avatar>\n      <Tile tone=\"accent\" className=\"flex-row items-center gap-3 px-4 py-3\">\n        <AvatarGroup>\n          <Avatar size=\"sm\"><AvatarFallback>L</AvatarFallback></Avatar>\n          <Avatar hue=\"sky\" size=\"sm\"><AvatarFallback>Z</AvatarFallback></Avatar>\n          <AvatarGroupCount size=\"sm\">+5</AvatarGroupCount>\n        </AvatarGroup>\n      </Tile>\n    </div>\n  )\n}\n"
     }
   ]
 }

@@ -71,7 +71,7 @@ Also takes the props of [Tile](https://raw.githubusercontent.com/pengtikui/glaze
 | `summary` | `string` | Yes | — |
 | `meta` | `string[]` | Yes | Year, length and similar facts |
 | `picture` | `string` | Yes | — |
-| `focus` | `string` | No | CSS `object-position` for the tall poster crop |
+| `focus` | `string` | No | CSS `object-position` for the poster and wide crops |
 
 - `MediaStreamShelfBlockChangeEventDetails` = `ChangeEventDetails<'item-press'>`
 

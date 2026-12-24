@@ -1102,17 +1102,19 @@ export function Example() {
 
 Container with a fixed width-to-height ratio for images, video, or maps.
 - Install: `npx shadcn@latest add @glaze/aspect-ratio`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { AspectRatio } from '@/components/ui/aspect-ratio'`
 - When to use: Cover images, video, maps, or embeds that follow the layout width at a constant ratio; Keeps cards aligned and the page still while images load or come in different sizes
 - Alternatives: Avatar (User or organization avatars); Skeleton (Loading placeholders whose height comes from the content)
 
 ```tsx
 import { AspectRatio } from '@/components/ui/aspect-ratio'
+import { SCENES } from '@/lib/scenes'
 
 export function Example() {
   return (
     <AspectRatio ratio={16 / 9} className="max-w-md">
-      <img src="/photos/lake.jpg" alt="Sunset over a lake" className="size-full rounded-inner object-cover" />
+      <img src={SCENES.sunset} alt="Sunset over a lake" className="size-full rounded-inner object-cover" />
     </AspectRatio>
   )
 }
@@ -1630,6 +1632,7 @@ export function Example() {
 
 User avatar and avatar group with text fallback on image load failure.
 - Install: `npx shadcn@latest add @glaze/avatar`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar'`
 - Base UI: `@base-ui/react/avatar` (https://base-ui.com/react/components/avatar)
 - Registry Deps: @glaze/style, @glaze/tokens
@@ -1642,12 +1645,13 @@ import {
   AvatarGroupCount,
   AvatarImage,
 } from '@/components/ui/avatar'
+import { SCENES } from '@/lib/scenes'
 
 export function Example() {
   return (
     <div className="flex items-center gap-6">
       <Avatar hue="sky">
-        <AvatarImage src="/avatars/zhou.png" alt="Zoe Zhou" />
+        <AvatarImage src={SCENES.avatar} alt="Zoe Zhou" />
         <AvatarFallback>Z</AvatarFallback>
       </Avatar>
       <AvatarGroup>
@@ -5419,6 +5423,7 @@ export function Example() {
 
 Full-screen image viewer opened from thumbnails, with zoom and gallery navigation.
 - Install: `npx shadcn@latest add @glaze/lightbox`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { Lightbox, LightboxTrigger, LightboxActions } from '@/components/ui/lightbox'`
 - Registry Deps: @glaze/controllable, @glaze/style
 - When to use: Enlarging photos from albums, product galleries, chat messages, or delivery records
@@ -5427,11 +5432,12 @@ Full-screen image viewer opened from thumbnails, with zoom and gallery navigatio
 
 ```tsx
 import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'
+import { SCENES } from '@/lib/scenes'
 
 const photos = [
-  { src: '/photos/sunrise.svg', alt: 'Sunrise over mountains', caption: 'Mount Mogan summit, 5:40 am', width: 2400, height: 1600 },
-  { src: '/photos/lake.svg', alt: 'Sailboat on a lake', caption: 'Sailing on Lake Tai, light breeze', width: 2400, height: 1600 },
-  { src: '/photos/forest.svg', alt: 'Pine forest', caption: 'Pine forest on the way down', width: 1600, height: 2400 },
+  { src: SCENES.dawn, alt: 'Sunrise over mountains', caption: 'Above the clouds before sunrise, 5:40 am', width: 1500, height: 1000 },
+  { src: SCENES.lake, alt: 'Sailboat on a lake', caption: 'Sailing on the lake, light breeze', width: 1500, height: 844 },
+  { src: SCENES.forest, alt: 'Pine forest', caption: 'Pine forest on the way down', width: 1034, height: 1350 },
 ]
 
 export function Example() {

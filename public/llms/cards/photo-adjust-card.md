@@ -3,6 +3,7 @@
 > Photo Adjustments (T24) — Photo preview · exposure, contrast, and saturation · reset
 
 - Install: `npx shadcn@latest add @glaze/photo-adjust-card`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { PhotoAdjustCard } from '@/components/cards/photo-adjust-card'`
 - Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
 - Domain: controls
@@ -12,9 +13,10 @@
 
 ```tsx
 import { PhotoAdjustCard } from '@/components/cards/photo-adjust-card'
+import { SCENES } from '@/lib/scenes'
 
 export function Example() {
-  return <PhotoAdjustCard src="/photos/lake.svg" alt="Sailboat on a lake" defaultAdjustments={{ exposure: 12, saturation: 24 }} />
+  return <PhotoAdjustCard src={SCENES.lake} alt="Sailboat on a lake" defaultAdjustments={{ exposure: 12, saturation: 24 }} />
 }
 ```
 

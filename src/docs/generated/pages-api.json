@@ -1971,6 +1971,7 @@
       "@glaze/scrub-slider",
       "@glaze/style",
       "@glaze/textarea",
+      "@glaze/toast",
       "@glaze/tokens",
       "@glaze/toolbar",
       "@glaze/tree-view"

@@ -3,6 +3,7 @@
 > Container with a fixed width-to-height ratio for images, video, or maps.
 
 - Install: `npx shadcn@latest add @glaze/aspect-ratio`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import from: `@/components/ui/aspect-ratio`
 - Exports: `AspectRatio`
 - npm dependencies: `cn`
@@ -12,11 +13,12 @@
 
 ```tsx
 import { AspectRatio } from '@/components/ui/aspect-ratio'
+import { SCENES } from '@/lib/scenes'
 
 export function Example() {
   return (
     <AspectRatio ratio={16 / 9} className="max-w-md">
-      <img src="/photos/lake.jpg" alt="Sunset over a lake" className="size-full rounded-inner object-cover" />
+      <img src={SCENES.sunset} alt="Sunset over a lake" className="size-full rounded-inner object-cover" />
     </AspectRatio>
   )
 }
@@ -28,13 +30,14 @@ export function Example() {
 
 ```tsx
 import { AspectRatio } from '@/components/ui/aspect-ratio'
+import { SCENES } from '@/lib/scenes'
 
 export function Example() {
   return (
     <div className="grid grid-cols-4 items-end gap-4">
       {[4 / 3, 1, 3 / 4, 9 / 16].map((ratio) => (
         <AspectRatio key={ratio} ratio={ratio}>
-          <img src="/photos/lake.jpg" alt="Sunset over a lake" className="size-full rounded-inner object-cover" />
+          <img src={SCENES.sunset} alt="Sunset over a lake" className="size-full rounded-inner object-cover" />
         </AspectRatio>
       ))}
     </div>
@@ -49,10 +52,11 @@ One photo is landscape and one is portrait; both covers are the same height.
 ```tsx
 import { AspectRatio } from '@/components/ui/aspect-ratio'
 import { Tile } from '@/components/ui/tile'
+import { SCENES } from '@/lib/scenes'
 
 const STAYS = [
-  { name: 'Lakeside cabin', price: '¥680 / night', photo: '/photos/lake.jpg' },
-  { name: 'Forest cottage', price: '¥920 / night', photo: '/photos/forest.jpg' },
+  { name: 'Lakeside cabin', price: '¥680 / night', photo: SCENES.lakeside },
+  { name: 'Forest cottage', price: '¥920 / night', photo: SCENES.cabin },
 ]
 
 export function Example() {

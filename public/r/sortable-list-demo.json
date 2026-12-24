@@ -8,6 +8,7 @@
     "@phosphor-icons/react"
   ],
   "registryDependencies": [
+    "@glaze/scenes",
     "@glaze/sortable-list",
     "@glaze/style"
   ],
@@ -32,7 +33,7 @@
       "path": "examples/sortable-list/horizontal.tsx",
       "type": "registry:component",
       "target": "components/examples/sortable-list/horizontal.tsx",
-      "content": "import * as React from 'react'\nimport { SortableList, SortableListItem } from '@/components/ui/sortable-list'\n\nconst PHOTOS = [\n  { id: 'sunrise', src: '/photos/sunrise.svg', alt: 'Sunrise over mountains' },\n  { id: 'lake', src: '/photos/lake.svg', alt: 'Sailboat on a lake' },\n  { id: 'forest', src: '/photos/forest.svg', alt: 'Pine forest' },\n  { id: 'camp', src: '/photos/camp.svg', alt: 'Tent under the stars' },\n  { id: 'coast', src: '/photos/coast.svg', alt: 'Lighthouse by the sea' },\n  { id: 'dunes', src: '/photos/dunes.svg', alt: 'Sand dunes' },\n]\n\nexport function Example() {\n  const [photos, setPhotos] = React.useState(PHOTOS)\n\n  return (\n    <SortableList\n      orientation=\"horizontal\"\n      items={photos}\n      onItemsChange={setPhotos}\n      itemToStringLabel={(photo) => photo.alt}\n      className=\"grid w-full max-w-md grid-cols-3\"\n    >\n      {photos.map((photo) => (\n        <SortableListItem key={photo.id} value={photo.id} className=\"overflow-hidden p-0\">\n          <img src={photo.src} alt={photo.alt} draggable={false} className=\"aspect-4/3 w-full object-cover\" />\n        </SortableListItem>\n      ))}\n    </SortableList>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { SortableList, SortableListItem } from '@/components/ui/sortable-list'\nimport { SCENES } from '@/lib/scenes'\n\nconst PHOTOS = [\n  { id: 'sunrise', src: SCENES.dawn, alt: 'Sunrise over mountains' },\n  { id: 'lake', src: SCENES.lake, alt: 'Sailboat on a lake' },\n  { id: 'forest', src: SCENES.forest, alt: 'Pine forest' },\n  { id: 'camp', src: SCENES.night, alt: 'Tent under the stars' },\n  { id: 'coast', src: SCENES.coast, alt: 'Lighthouse by the sea' },\n  { id: 'dunes', src: SCENES.dunes, alt: 'Sand dunes' },\n]\n\nexport function Example() {\n  const [photos, setPhotos] = React.useState(PHOTOS)\n\n  return (\n    <SortableList\n      orientation=\"horizontal\"\n      items={photos}\n      onItemsChange={setPhotos}\n      itemToStringLabel={(photo) => photo.alt}\n      className=\"grid w-full max-w-md grid-cols-3\"\n    >\n      {photos.map((photo) => (\n        <SortableListItem key={photo.id} value={photo.id} className=\"overflow-hidden p-0\">\n          <img src={photo.src} alt={photo.alt} draggable={false} className=\"aspect-4/3 w-full object-cover\" />\n        </SortableListItem>\n      ))}\n    </SortableList>\n  )\n}\n"
     },
     {
       "path": "examples/sortable-list/locked.tsx",

@@ -49,7 +49,7 @@ registry/glaze/
   styles/typeset.css      Typeset 富文本排版
   lib/*.ts                tokens / motion / theme / topology / social / social-icons / finance /
                           color（取色换算）/ code-image（二维码与条形码的绘制和下载）/
-                          scenes（示例用的占位图片，内联 SVG）
+                          scenes（示例照片，作者和来源随源码保留）
   lib/controllable.ts     受控与非受控状态、变更回调的 eventDetails、合并 ref
   lib/formatted-input.tsx 边输边分组的输入框，卡号、IBAN 共用
   lib/date-picker-*.tsx   日期、周、月、季度、年选择器共用的选中状态与弹层（root）、月份等单元格（grid）
@@ -160,6 +160,7 @@ src/
 
 - **依赖是从 import 语句自动分析的**（`analyzeFileDependencies`）。npm 依赖取包名；`@/components/{ui,cards,blocks}/<slug>` 与 `@/lib/<name>` 转成 `registryDependencies`；用到 `glaze-*` 类名、`var(--glaze-*)` 或 `rounded-tile` 等圆角类会自动依赖 `@glaze/style`。所以 registry 代码里**只能**用这些别名导入彼此，不要用相对路径、不要导入 `src/` 下的任何东西。新增 npm 依赖要同时加到 `package.json`。
 - 新增 `lib/*.ts` 时，要在 `build-registry.mjs` 里手动加条目，并在 `analyzeFileDependencies` 里加别名映射。
+- 示例照片放在 `public/photos/`，用 `@/lib/scenes` 的 `SCENES` 引用。选与场景匹配、许可允许分发的照片，在 `scenes.ts` 里记录作者和原页。构建时会把 `/photos/*.webp` 转成 Registry 的完整地址。
 - **Props 表来自文件中第一个导出的 interface**，属性上的 JSDoc 会成为说明列。把 `XxxProps` 放在文件靠前位置。JSDoc 用英文写，每个属性都要有；`/zh-CN` 页面显示的中文在 `scripts/i18n/api-zh.json` 里按英文原文对照，新增或改动组件 Props 说明后在那里补中文，`pnpm run i18n:check` 会列出缺的。
 - `glaze.css` 中 `:root` 里的颜色变量必须在 `.dark` 里有对应值。
 

@@ -3,6 +3,7 @@
 > Postcard (W73) — Picture · stamp and postmark · message · address
 
 - Install: `npx shadcn@latest add @glaze/postcard-card`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { PostcardCard } from '@/components/cards/postcard-card'`
 - Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
 - Domain: travel
@@ -17,13 +18,13 @@ import { SCENES } from '@/lib/scenes'
 export function Example() {
   return (
     <PostcardCard
-      picture={SCENES.lake}
+      picture={SCENES.sunset}
       stamp={SCENES.flowers}
       alt="Sailboat on a lake"
       message="So windy my hat nearly went in the lake. You’re coming next time."
       from="Mia"
       to={['Lena Yates', '88 Maple Street', 'Portland, OR 97205']}
-      place="LAKE COMO"
+      place="CALGARY"
       date="12.18"
     />
   )

@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { LockSimpleIcon } from '@phosphor-icons/react'
 import { SortableList, SortableListHandle, SortableListItem } from '@/components/ui/sortable-list'
+import { SCENES } from '@/lib/scenes'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 const STOPS = [
@@ -11,12 +12,12 @@ const STOPS = [
 ]
 
 const PHOTOS = [
-  { id: 'sunrise', src: '/photos/sunrise.svg', alt: '群山日出' },
-  { id: 'lake', src: '/photos/lake.svg', alt: '湖上帆船' },
-  { id: 'forest', src: '/photos/forest.svg', alt: '松林' },
-  { id: 'camp', src: '/photos/camp.svg', alt: '星空下的帐篷' },
-  { id: 'coast', src: '/photos/coast.svg', alt: '海边灯塔' },
-  { id: 'dunes', src: '/photos/dunes.svg', alt: '沙丘' },
+  { id: 'sunrise', src: SCENES.dawn, alt: '群山日出' },
+  { id: 'lake', src: SCENES.lake, alt: '湖上帆船' },
+  { id: 'forest', src: SCENES.forest, alt: '松林' },
+  { id: 'camp', src: SCENES.night, alt: '星空下的帐篷' },
+  { id: 'coast', src: SCENES.coast, alt: '海边灯塔' },
+  { id: 'dunes', src: SCENES.dunes, alt: '沙丘' },
 ]
 
 const STEPS = [
@@ -172,14 +173,15 @@ export function Example() {
       render: () => <SortableListHorizontalDemo />,
       code: `import * as React from 'react'
 import { SortableList, SortableListItem } from '@/components/ui/sortable-list'
+import { SCENES } from '@/lib/scenes'
 
 const PHOTOS = [
-  { id: 'sunrise', src: '/photos/sunrise.svg', alt: '群山日出' },
-  { id: 'lake', src: '/photos/lake.svg', alt: '湖上帆船' },
-  { id: 'forest', src: '/photos/forest.svg', alt: '松林' },
-  { id: 'camp', src: '/photos/camp.svg', alt: '星空下的帐篷' },
-  { id: 'coast', src: '/photos/coast.svg', alt: '海边灯塔' },
-  { id: 'dunes', src: '/photos/dunes.svg', alt: '沙丘' },
+  { id: 'sunrise', src: SCENES.dawn, alt: '群山日出' },
+  { id: 'lake', src: SCENES.lake, alt: '湖上帆船' },
+  { id: 'forest', src: SCENES.forest, alt: '松林' },
+  { id: 'camp', src: SCENES.night, alt: '星空下的帐篷' },
+  { id: 'coast', src: SCENES.coast, alt: '海边灯塔' },
+  { id: 'dunes', src: SCENES.dunes, alt: '沙丘' },
 ]
 
 export function Example() {

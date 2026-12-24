@@ -3,6 +3,7 @@
 > Destination (T34) — Full-bleed picture · place and region · price · save
 
 - Install: `npx shadcn@latest add @glaze/destination-card`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { DestinationCard } from '@/components/cards/destination-card'`
 - Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
 - Domain: travel
@@ -15,7 +16,7 @@ import { DestinationCard } from '@/components/cards/destination-card'
 import { SCENES } from '@/lib/scenes'
 
 export function Example() {
-  return <DestinationCard picture={SCENES.dawn} region="Washington" name="Cascades" price="$180" />
+  return <DestinationCard picture={SCENES.moganshan} region="Zhejiang" name="Moganshan" price="$180" />
 }
 ```
 

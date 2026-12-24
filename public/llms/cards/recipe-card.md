@@ -3,6 +3,7 @@
 > Recipe (T38) — Picture · servings that scale amounts · ingredients
 
 - Install: `npx shadcn@latest add @glaze/recipe-card`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { RecipeCard } from '@/components/cards/recipe-card'`
 - Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
 - Domain: life

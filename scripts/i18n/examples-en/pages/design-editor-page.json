@@ -16,6 +16,7 @@
   "图片": "Picture",
   "文件": "File",
   "导出": "Export",
+  "照片加载失败，无法导出海报": "Couldn’t export the poster because a photo failed to load",
   "恢复初稿": "Restore first draft",
   "编辑": "Edit",
   "撤销": "Undo",

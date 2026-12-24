@@ -73,7 +73,7 @@ export const RULES = [
     patterns: ["['\"]#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?['\"]"],
     ignore: [
       'registry/glaze/lib/tokens\\.ts$', // HUE_HEX is the one place hex values are defined
-      'registry/glaze/lib/(scenes|social|social-icons|color)\\.ts$', // drawn pictures, brand colors, color math
+      'registry/glaze/lib/(social|social-icons|color)\\.ts$', // brand colors, color math
       'registry/glaze/ui/(color-picker|color-swatch|qr-code|barcode|matrix-code)\\.tsx$', // the value is a color
       'registry/glaze/cards/(palette-strip-card|brand-color-card)\\.tsx$', // cards that show a palette
       'registry/glaze/(blocks|pages)/', // sample data: brand colors, swatches and artboards

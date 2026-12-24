@@ -41,10 +41,10 @@ const PROJECTS: Project[] = [
     client: '独立厂牌',
     year: '2026',
     work: '品牌 · 封面 · 周边',
-    story: '每张唱片用同一条波浪，换一组颜色。两年出了十四张，架子上一眼能认出来。',
+    story: '海浪、帆船、灯塔，每张唱片都从水边取景。',
     layout: 'strip',
     tone: 'bg-glaze-rose-300 text-glaze-rose-900',
-    pictures: [SCENES.waves, SCENES.rings, SCENES.blocks],
+    pictures: [SCENES.waves, SCENES.sunset, SCENES.coast],
   },
   {
     id: 'noon',
@@ -74,10 +74,10 @@ const PROJECTS: Project[] = [
     client: '城市更新',
     year: '2024',
     work: '海报 · 展览',
-    story: '一套圆和方，拼出三十二个摊位的招牌，摊主自己就能换。',
+    story: '把屋顶的轮廓印上海报，也做成了三十二个摊位的招牌。',
     layout: 'poster',
     tone: 'bg-glaze-sky-300 text-glaze-sky-900',
-    pictures: [SCENES.arcs],
+    pictures: [SCENES.blocks],
   },
 ]
 

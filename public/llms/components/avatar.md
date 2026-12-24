@@ -3,6 +3,7 @@
 > User avatar and avatar group with text fallback on image load failure.
 
 - Install: `npx shadcn@latest add @glaze/avatar`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import from: `@/components/ui/avatar`
 - Exports: `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarGroup`, `AvatarGroupCount`
 - Built on: `@base-ui/react/avatar` ([Base UI docs](https://base-ui.com/react/components/avatar.md))
@@ -20,12 +21,13 @@ import {
   AvatarGroupCount,
   AvatarImage,
 } from '@/components/ui/avatar'
+import { SCENES } from '@/lib/scenes'
 
 export function Example() {
   return (
     <div className="flex items-center gap-6">
       <Avatar hue="sky">
-        <AvatarImage src="/avatars/zhou.png" alt="Zoe Zhou" />
+        <AvatarImage src={SCENES.avatar} alt="Zoe Zhou" />
         <AvatarFallback>Z</AvatarFallback>
       </Avatar>
       <AvatarGroup>
@@ -113,12 +115,13 @@ import {
   AvatarImage,
 } from '@/components/ui/avatar'
 import { Tile } from '@/components/ui/tile'
+import { SCENES } from '@/lib/scenes'
 
 export function Example() {
   return (
     <div className="flex items-center gap-6">
       <Avatar hue="sky" size="lg">
-        <AvatarImage src="/avatars/lin.png" alt="Leo Lin" />
+        <AvatarImage src={SCENES.avatar} alt="Leo Lin" />
         <AvatarFallback>L</AvatarFallback>
       </Avatar>
       <Tile tone="accent" className="flex-row items-center gap-3 px-4 py-3">

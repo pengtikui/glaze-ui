@@ -2,15 +2,17 @@ import * as React from 'react'
 import { DownloadSimpleIcon, ImagesIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Lightbox, LightboxActions, LightboxTrigger } from '@/components/ui/lightbox'
+import { useToast } from '@/components/ui/toast'
+import { SCENES, downloadScene } from '@/lib/scenes'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 const PHOTOS = [
-  { src: '/photos/sunrise.svg', alt: '群山日出', caption: '莫干山顶，清晨 5:40', width: 2400, height: 1600 },
-  { src: '/photos/lake.svg', alt: '湖上帆船', caption: '太湖帆船，风力 3 级', width: 2400, height: 1600 },
-  { src: '/photos/forest.svg', alt: '松林', caption: '下山路上的松林', width: 1600, height: 2400 },
-  { src: '/photos/camp.svg', alt: '星空下的帐篷', caption: '第一晚的营地', width: 2400, height: 1600 },
-  { src: '/photos/coast.svg', alt: '海边灯塔', caption: '东极岛灯塔', width: 2400, height: 1600 },
-  { src: '/photos/dunes.svg', alt: '沙丘', caption: '返程经过的沙丘', width: 3000, height: 1300 },
+  { src: SCENES.dawn, alt: '群山日出', caption: '日出前的云海，5:40', width: 1500, height: 1000 },
+  { src: SCENES.lake, alt: '湖上帆船', caption: '湖上扬帆，风力 3 级', width: 1500, height: 844 },
+  { src: SCENES.forest, alt: '松林', caption: '下山路上的松林', width: 1034, height: 1350 },
+  { src: SCENES.night, alt: '星空下的帐篷', caption: '第一晚的营地', width: 1500, height: 1000 },
+  { src: SCENES.coast, alt: '海边灯塔', caption: '雷耶斯角灯塔', width: 1440, height: 1079 },
+  { src: SCENES.dunes, alt: '沙丘', caption: '返程经过的沙丘', width: 1620, height: 1080 },
 ]
 
 /* ============================================================================
@@ -74,11 +76,13 @@ function LightboxControlledDemo() {
  * ========================================================================== */
 function LightboxActionsDemo() {
   const [value, setValue] = React.useState(0)
+  const toast = useToast()
+  const photos = PHOTOS.slice(3, 5)
 
   return (
     <Lightbox value={value} onValueChange={setValue}>
       <div className="grid w-full max-w-md grid-cols-2 gap-3">
-        {PHOTOS.slice(3, 5).map((photo) => (
+        {photos.map((photo) => (
           <LightboxTrigger key={photo.src} href={photo.src} caption={photo.caption}>
             <img src={photo.src} alt={photo.alt} className="aspect-4/3 w-full object-cover" />
           </LightboxTrigger>
@@ -89,8 +93,7 @@ function LightboxActionsDemo() {
           variant="dark-surface"
           size="icon"
           aria-label="下载原图"
-          nativeButton={false}
-          render={<a href={PHOTOS[3 + value].src} download />}
+          onClick={() => downloadScene(photos[value].src).catch(() => toast({ title: '下载失败', status: 'error' }))}
         >
           <DownloadSimpleIcon size={18} weight="bold" />
         </Button>
@@ -100,9 +103,9 @@ function LightboxActionsDemo() {
 }
 
 const PHOTOS_CODE = `const photos = [
-  { src: '/photos/sunrise.svg', alt: '群山日出', caption: '莫干山顶，清晨 5:40', width: 2400, height: 1600 },
-  { src: '/photos/lake.svg', alt: '湖上帆船', caption: '太湖帆船，风力 3 级', width: 2400, height: 1600 },
-  { src: '/photos/forest.svg', alt: '松林', caption: '下山路上的松林', width: 1600, height: 2400 },
+  { src: SCENES.dawn, alt: '群山日出', caption: '日出前的云海，5:40', width: 1500, height: 1000 },
+  { src: SCENES.lake, alt: '湖上帆船', caption: '湖上扬帆，风力 3 级', width: 1500, height: 844 },
+  { src: SCENES.forest, alt: '松林', caption: '下山路上的松林', width: 1034, height: 1350 },
 ]`
 
 const demo: ComponentDemoGroup = {
@@ -110,6 +113,7 @@ const demo: ComponentDemoGroup = {
     minHeight: 420,
     render: () => <LightboxHeroDemo />,
     code: `import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'
+import { SCENES } from '@/lib/scenes'
 
 ${PHOTOS_CODE}
 
@@ -144,6 +148,7 @@ export function Example() {
 import { ImagesIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'
+import { SCENES } from '@/lib/scenes'
 
 ${PHOTOS_CODE}
 
@@ -187,14 +192,17 @@ export function Example() {
 import { DownloadSimpleIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Lightbox, LightboxActions, LightboxTrigger } from '@/components/ui/lightbox'
+import { useToast } from '@/components/ui/toast'
+import { SCENES, downloadScene } from '@/lib/scenes'
 
 const photos = [
-  { src: '/photos/camp.svg', alt: '星空下的帐篷', caption: '第一晚的营地' },
-  { src: '/photos/coast.svg', alt: '海边灯塔', caption: '东极岛灯塔' },
+  { src: SCENES.night, alt: '星空下的帐篷', caption: '第一晚的营地' },
+  { src: SCENES.coast, alt: '海边灯塔', caption: '雷耶斯角灯塔' },
 ]
 
 export function Example() {
   const [value, setValue] = React.useState(0)
+  const toast = useToast()
 
   return (
     <Lightbox value={value} onValueChange={setValue}>
@@ -210,8 +218,7 @@ export function Example() {
           variant="dark-surface"
           size="icon"
           aria-label="下载原图"
-          nativeButton={false}
-          render={<a href={photos[value]?.src} download />}
+          onClick={() => downloadScene(photos[value].src).catch(() => toast({ title: '下载失败', status: 'error' }))}
         >
           <DownloadSimpleIcon size={18} weight="bold" />
         </Button>
@@ -227,9 +234,9 @@ export function Example() {
       render: () => (
         <Lightbox>
           <p className="m-0 text-sm text-glaze-n700">
-            包裹已放在前台，
+            包裹已放在门口，
             <LightboxTrigger
-              href="/photos/coast.svg"
+              href={SCENES.parcel}
               caption="12 月 23 日 15:20 签收"
               className="inline cursor-pointer rounded-thumb font-medium text-glaze-accent-700 underline underline-offset-4"
             >
@@ -239,14 +246,15 @@ export function Example() {
         </Lightbox>
       ),
       code: `import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'
+import { SCENES } from '@/lib/scenes'
 
 export function Example() {
   return (
     <Lightbox>
       <p className="text-sm text-glaze-n700">
-        包裹已放在前台，
+        包裹已放在门口，
         <LightboxTrigger
-          href="/photos/coast.svg"
+          href={SCENES.parcel}
           caption="12 月 23 日 15:20 签收"
           className="inline cursor-pointer rounded-thumb font-medium text-glaze-accent-700 underline underline-offset-4"
         >

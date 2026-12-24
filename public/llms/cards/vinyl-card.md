@@ -3,6 +3,7 @@
 > Vinyl Record (S48) — Record label cover · track and artist · spins while playing
 
 - Install: `npx shadcn@latest add @glaze/vinyl-card`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { VinylCard } from '@/components/cards/vinyl-card'`
 - Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
 - Domain: media
@@ -15,7 +16,7 @@ import { VinylCard } from '@/components/cards/vinyl-card'
 import { SCENES } from '@/lib/scenes'
 
 export function Example() {
-  return <VinylCard title="Slow Train to the Sea" artist="South Wind" cover={SCENES.rings} defaultPlaying />
+  return <VinylCard title="Slow Train to the Sea" artist="South Wind" cover={SCENES.waves} defaultPlaying />
 }
 ```
 

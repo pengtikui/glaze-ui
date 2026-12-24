@@ -95,3 +95,5 @@ pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 ## 致谢
 
 图标来自 [Phosphor Icons](https://phosphoricons.com)（MIT）、[Lucide](https://lucide.dev)（ISC）、[Remix Icon](https://remixicon.com)（Remix Icon License）和 [Kubai Icons](https://icons.kubai.design)（MIT）。Glaze 只依赖它们的 npm 包，不再分发图标文件。
+
+示例照片适用 [Unsplash License](https://unsplash.com/license)，摄影师和作品链接见[照片清单](./registry/glaze/lib/scenes.ts)。文档站使用 `public/photos/` 下的 WebP 文件。复制用到 `SCENES` 的示例时，运行 `npx shadcn@latest add @glaze/scenes` 即可从 Registry 加载照片。

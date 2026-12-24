@@ -3,6 +3,7 @@
 > Menu Board (F26) — Restaurant · dishes by section · prices · spicy and vegetarian marks
 
 - Install: `npx shadcn@latest add @glaze/menu-board-card`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { MenuBoardCard } from '@/components/cards/menu-board-card'`
 - Size: `f` — full width in the 4-column `<Grid>`, min height auto
 - Domain: commerce

@@ -3,6 +3,7 @@
 > Photo Carousel (L41) — Edge-to-edge pictures · album name · click to enlarge
 
 - Install: `npx shadcn@latest add @glaze/photo-carousel-card`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { PhotoCarouselCard } from '@/components/cards/photo-carousel-card'`
 - Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
 - Domain: media

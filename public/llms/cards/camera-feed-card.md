@@ -3,6 +3,7 @@
 > Camera Feed (L42) — Live picture · pan and tilt pad · zoom
 
 - Install: `npx shadcn@latest add @glaze/camera-feed-card`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { CameraFeedCard } from '@/components/cards/camera-feed-card'`
 - Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
 - Domain: life
@@ -15,7 +16,7 @@ import { CameraFeedCard } from '@/components/cards/camera-feed-card'
 import { SCENES } from '@/lib/scenes'
 
 export function Example() {
-  return <CameraFeedCard name="Backyard" picture={SCENES.cabin} timestamp="2026-12-24 17:42:08" />
+  return <CameraFeedCard name="Front door" picture={SCENES.cabin} timestamp="2026-12-24 17:42:08" />
 }
 ```
 

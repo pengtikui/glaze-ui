@@ -3,6 +3,7 @@
 > List people reorder by dragging or from the keyboard.
 
 - Install: `npx shadcn@latest add @glaze/sortable-list`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import from: `@/components/ui/sortable-list`
 - Exports: `SortableList`, `SortableListItem`, `SortableListHandle`
 - npm dependencies: `@base-ui/react`, `@dnd-kit/dom`, `@dnd-kit/helpers`, `@dnd-kit/react`, `@phosphor-icons/react`, `cn`
@@ -76,14 +77,15 @@ orientation lays items out in a row that wraps; use a grid class for fixed colum
 ```tsx
 import * as React from 'react'
 import { SortableList, SortableListItem } from '@/components/ui/sortable-list'
+import { SCENES } from '@/lib/scenes'
 
 const PHOTOS = [
-  { id: 'sunrise', src: '/photos/sunrise.svg', alt: 'Sunrise over mountains' },
-  { id: 'lake', src: '/photos/lake.svg', alt: 'Sailboat on a lake' },
-  { id: 'forest', src: '/photos/forest.svg', alt: 'Pine forest' },
-  { id: 'camp', src: '/photos/camp.svg', alt: 'Tent under the stars' },
-  { id: 'coast', src: '/photos/coast.svg', alt: 'Lighthouse by the sea' },
-  { id: 'dunes', src: '/photos/dunes.svg', alt: 'Sand dunes' },
+  { id: 'sunrise', src: SCENES.dawn, alt: 'Sunrise over mountains' },
+  { id: 'lake', src: SCENES.lake, alt: 'Sailboat on a lake' },
+  { id: 'forest', src: SCENES.forest, alt: 'Pine forest' },
+  { id: 'camp', src: SCENES.night, alt: 'Tent under the stars' },
+  { id: 'coast', src: SCENES.coast, alt: 'Lighthouse by the sea' },
+  { id: 'dunes', src: SCENES.dunes, alt: 'Sand dunes' },
 ]
 
 export function Example() {

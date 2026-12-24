@@ -115,7 +115,7 @@ const DEFAULT_GIFTS: LiveGift[] = [
   { id: 'crown', name: '皇冠', emoji: '👑', coins: 520 },
 ]
 
-const DEFAULT_PRODUCT: LiveProduct = { name: '夏日花束配蓝瓶', image: SCENES.flowers, price: '¥128', stock: 24 }
+const DEFAULT_PRODUCT: LiveProduct = { name: '夏日花束配玻璃瓶', image: SCENES.flowers, price: '¥128', stock: 24 }
 
 const HEARTS = ['❤️', '🧡', '💛', '💜']
 

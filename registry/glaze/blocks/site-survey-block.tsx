@@ -81,9 +81,9 @@ const DEFAULT_QUESTIONS: SiteSurveyQuestion[] = [
     multiple: true,
     choices: [
       { value: 'view', label: '窗外的湖', picture: SCENES.lake },
-      { value: 'breakfast', label: '早餐', picture: SCENES.dish },
+      { value: 'breakfast', label: '早餐', picture: SCENES.breakfast },
       { value: 'room', label: '房间', picture: SCENES.room },
-      { value: 'stars', label: '晚上的星星', picture: SCENES.night },
+      { value: 'stars', label: '晚上的星星', picture: SCENES.moganshan },
       { value: 'walk', label: '松林散步', picture: SCENES.forest },
       { value: 'coffee', label: '那杯咖啡', picture: SCENES.coffee },
     ],

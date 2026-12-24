@@ -73,12 +73,12 @@ const DEFAULT_AUTHORS: MediaAuthor[] = [
 
 const DEFAULT_LEAD: MediaStory = {
   title: '灯塔看守人的最后一个冬天',
-  summary: '东极岛的灯塔将在三月改为自动控制。守了二十六年灯的人，正在教一台机器认识雾。',
+  summary: '岛上的灯塔将在三月改为自动控制。守了二十六年灯的人，正在教一台机器认识雾。',
   href: '#lighthouse',
   topic: '人物',
   author: 'jiang',
   minutes: 18,
-  picture: SCENES.lake,
+  picture: SCENES.coast,
 }
 
 const DEFAULT_POPULAR = [

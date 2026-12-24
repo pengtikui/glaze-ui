@@ -47,12 +47,12 @@ export interface MediaStreamTitle {
   /** Year, length and similar facts */
   meta: string[]
   picture: string
-  /** CSS `object-position` for the tall poster crop */
+  /** CSS `object-position` for the poster and wide crops */
   focus?: string
 }
 
 const DEFAULT_TITLES: MediaStreamTitle[] = [
-  { id: 'signal', title: '山顶没有信号', summary: '四个多年不见的朋友被大雪困在营地，天亮前必须说出谁拿走了那封信。', meta: ['2026', '8 集', '悬疑'], picture: SCENES.night },
+  { id: 'signal', title: '山顶没有信号', summary: '四个多年不见的朋友被大雪困在营地，天亮前必须说出谁拿走了那封信。', meta: ['2026', '8 集', '悬疑'], picture: SCENES.night, focus: '60% 100%' },
   { id: 'cable', title: '雪线以北', summary: '缆车停运的那个冬天，检修员发现有人每晚独自上山。', meta: ['2026', '112 分钟', '剧情'], picture: SCENES.snow, focus: '40% 50%' },
   { id: 'dusk', title: '十七楼的灯', summary: '城市停电三小时，一栋楼里的人第一次认识了彼此。', meta: ['2025', '6 集', '都市'], picture: SCENES.city },
   { id: 'bloom', title: '花期', summary: '花农的女儿带着一笔债回到小镇，花田还有十九天开放。', meta: ['2025', '12 集', '家庭'], picture: SCENES.field },
@@ -138,7 +138,7 @@ export function MediaStreamShelfBlock({
       {...props}
     >
       <div ref={heroRef} className="relative flex min-h-130 scroll-mt-4 flex-col justify-end sm:min-h-150">
-        <img key={hero.id} src={hero.picture} alt="" className="absolute inset-0 size-full object-cover" />
+        <img key={hero.id} src={hero.picture} alt="" className="absolute inset-0 size-full object-cover" style={{ objectPosition: hero.focus }} />
         <span className="absolute inset-0 bg-linear-to-t from-glaze-ink via-glaze-ink/30 to-transparent" />
         <span className="absolute inset-0 bg-linear-to-r from-glaze-ink/80 to-transparent to-70%" />
         <div aria-live="polite" className="relative flex max-w-2xl flex-col items-start gap-5 px-6 pb-12 sm:px-12">
@@ -198,7 +198,7 @@ export function MediaStreamShelfBlock({
                   >
                     <span className="relative block w-full overflow-hidden rounded-inner">
                       <AspectRatio ratio={16 / 9}>
-                        <img src={item.picture} alt="" draggable={false} className="size-full object-cover" />
+                        <img src={item.picture} alt="" draggable={false} className="size-full object-cover" style={{ objectPosition: item.focus }} />
                       </AspectRatio>
                       <span className="absolute inset-0 flex items-center justify-center bg-glaze-ink/25 transition-colors group-hover:bg-glaze-ink/50">
                         <span className="flex size-12 items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900">

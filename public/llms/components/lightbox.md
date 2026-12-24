@@ -3,6 +3,7 @@
 > Full-screen image viewer opened from thumbnails, with zoom and gallery navigation.
 
 - Install: `npx shadcn@latest add @glaze/lightbox`
+- For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import from: `@/components/ui/lightbox`
 - Exports: `Lightbox`, `LightboxTrigger`, `LightboxActions`
 - npm dependencies: `@base-ui/react`, `cn`, `lightbox3`
@@ -13,11 +14,12 @@
 
 ```tsx
 import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'
+import { SCENES } from '@/lib/scenes'
 
 const photos = [
-  { src: '/photos/sunrise.svg', alt: 'Sunrise over mountains', caption: 'Mount Mogan summit, 5:40 am', width: 2400, height: 1600 },
-  { src: '/photos/lake.svg', alt: 'Sailboat on a lake', caption: 'Sailing on Lake Tai, light breeze', width: 2400, height: 1600 },
-  { src: '/photos/forest.svg', alt: 'Pine forest', caption: 'Pine forest on the way down', width: 1600, height: 2400 },
+  { src: SCENES.dawn, alt: 'Sunrise over mountains', caption: 'Above the clouds before sunrise, 5:40 am', width: 1500, height: 1000 },
+  { src: SCENES.lake, alt: 'Sailboat on a lake', caption: 'Sailing on the lake, light breeze', width: 1500, height: 844 },
+  { src: SCENES.forest, alt: 'Pine forest', caption: 'Pine forest on the way down', width: 1034, height: 1350 },
 ]
 
 export function Example() {
@@ -52,11 +54,12 @@ import * as React from 'react'
 import { ImagesIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'
+import { SCENES } from '@/lib/scenes'
 
 const photos = [
-  { src: '/photos/sunrise.svg', alt: 'Sunrise over mountains', caption: 'Mount Mogan summit, 5:40 am', width: 2400, height: 1600 },
-  { src: '/photos/lake.svg', alt: 'Sailboat on a lake', caption: 'Sailing on Lake Tai, light breeze', width: 2400, height: 1600 },
-  { src: '/photos/forest.svg', alt: 'Pine forest', caption: 'Pine forest on the way down', width: 1600, height: 2400 },
+  { src: SCENES.dawn, alt: 'Sunrise over mountains', caption: 'Above the clouds before sunrise, 5:40 am', width: 1500, height: 1000 },
+  { src: SCENES.lake, alt: 'Sailboat on a lake', caption: 'Sailing on the lake, light breeze', width: 1500, height: 844 },
+  { src: SCENES.forest, alt: 'Pine forest', caption: 'Pine forest on the way down', width: 1034, height: 1350 },
 ]
 
 export function Example() {
@@ -99,14 +102,17 @@ import * as React from 'react'
 import { DownloadSimpleIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Lightbox, LightboxActions, LightboxTrigger } from '@/components/ui/lightbox'
+import { useToast } from '@/components/ui/toast'
+import { SCENES, downloadScene } from '@/lib/scenes'
 
 const photos = [
-  { src: '/photos/camp.svg', alt: 'Tent under the stars', caption: 'Camp on the first night' },
-  { src: '/photos/coast.svg', alt: 'Lighthouse by the sea', caption: 'Dongji Island lighthouse' },
+  { src: SCENES.night, alt: 'Tent under the stars', caption: 'Camp on the first night' },
+  { src: SCENES.coast, alt: 'Lighthouse by the sea', caption: 'Point Reyes Lighthouse' },
 ]
 
 export function Example() {
   const [value, setValue] = React.useState(0)
+  const toast = useToast()
 
   return (
     <Lightbox value={value} onValueChange={setValue}>
@@ -122,8 +128,7 @@ export function Example() {
           variant="dark-surface"
           size="icon"
           aria-label="Download original"
-          nativeButton={false}
-          render={<a href={photos[value]?.src} download />}
+          onClick={() => downloadScene(photos[value].src).catch(() => toast({ title: 'Download failed', status: 'error' }))}
         >
           <DownloadSimpleIcon size={18} weight="bold" />
         </Button>
@@ -137,14 +142,15 @@ export function Example() {
 
 ```tsx
 import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'
+import { SCENES } from '@/lib/scenes'
 
 export function Example() {
   return (
     <Lightbox>
       <p className="text-sm text-glaze-n700">
-        Your parcel is at the front desk. 
+        Your parcel is at the door.{' '}
         <LightboxTrigger
-          href="/photos/coast.svg"
+          href={SCENES.parcel}
           caption="Signed for on Dec 23, 3:20 pm"
           className="inline cursor-pointer rounded-thumb font-medium text-glaze-accent-700 underline underline-offset-4"
         >

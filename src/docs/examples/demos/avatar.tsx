@@ -9,6 +9,7 @@ import {
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile } from '@/components/ui/tile'
 import type { Hue } from '@/lib/tokens'
+import { SCENES } from '@/lib/scenes'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 const TEAM_AVATARS: { label: string; hue: Hue }[] = [
@@ -20,12 +21,6 @@ const TEAM_AVATARS: { label: string; hue: Hue }[] = [
   { label: '沈', hue: 'mint' },
 ]
 
-const AVATAR_SAMPLE_DATA_URI =
-  'data:image/svg+xml;utf8,' +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7693FF"/><stop offset="100%" stop-color="#3FC6D0"/></linearGradient></defs><rect width="80" height="80" fill="url(#g)"/><circle cx="40" cy="31" r="14" fill="#fff" fill-opacity="0.92"/><path d="M16 74c3-14 13-22 24-22s21 8 24 22" fill="#fff" fill-opacity="0.92"/></svg>',
-  )
-
 const demo: ComponentDemoGroup = {
   hero: {
     render: () => (
@@ -35,6 +30,7 @@ const demo: ComponentDemoGroup = {
             <AvatarFallback>林</AvatarFallback>
           </Avatar>
           <Avatar hue="sky" size="md">
+            <AvatarImage src={SCENES.avatar} alt="周然" />
             <AvatarFallback>周</AvatarFallback>
           </Avatar>
           <Avatar size="lg">
@@ -58,12 +54,13 @@ const demo: ComponentDemoGroup = {
   AvatarGroupCount,
   AvatarImage,
 } from '@/components/ui/avatar'
+import { SCENES } from '@/lib/scenes'
 
 export function Example() {
   return (
     <div className="flex items-center gap-6">
       <Avatar hue="sky">
-        <AvatarImage src="/avatars/zhou.png" alt="周然" />
+        <AvatarImage src={SCENES.avatar} alt="周然" />
         <AvatarFallback>周</AvatarFallback>
       </Avatar>
       <AvatarGroup>
@@ -186,7 +183,7 @@ export function Example() {
         <div className="flex flex-wrap items-center gap-6">
           <div className="flex items-center gap-3">
             <Avatar hue="sky" size="lg">
-              <AvatarImage src={AVATAR_SAMPLE_DATA_URI} alt="林致远" />
+              <AvatarImage src={SCENES.avatar} alt="林致远" />
               <AvatarFallback>林</AvatarFallback>
             </Avatar>
             <Avatar size="lg">
@@ -213,12 +210,13 @@ export function Example() {
   AvatarImage,
 } from '@/components/ui/avatar'
 import { Tile } from '@/components/ui/tile'
+import { SCENES } from '@/lib/scenes'
 
 export function Example() {
   return (
     <div className="flex items-center gap-6">
       <Avatar hue="sky" size="lg">
-        <AvatarImage src="/avatars/lin.png" alt="林致远" />
+        <AvatarImage src={SCENES.avatar} alt="林致远" />
         <AvatarFallback>林</AvatarFallback>
       </Avatar>
       <Tile tone="accent" className="flex-row items-center gap-3 px-4 py-3">

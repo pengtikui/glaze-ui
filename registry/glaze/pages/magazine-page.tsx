@@ -65,7 +65,7 @@ const STORIES: Story[] = [
   { id: 'boat', title: '在湖上住了三十天以后', summary: '没有地址，快递送到码头。船主老秦说，最难习惯的是夜里太安静。', topic: '远行', author: 'gu', date: '12 月 20 日', minutes: 14, cover: SCENES.lake },
   { id: 'noodle', title: '一碗面里的二十四个小时', summary: '凌晨四点熬汤，中午十二点卖完。我们跟着面馆老板过了一整天。', topic: '餐桌', author: 'tan', date: '12 月 18 日', minutes: 9, cover: SCENES.noodles },
   { id: 'vase', title: '花市收摊前的半小时', summary: '剩下的花不会便宜，但老板会多送你一枝。', topic: '手艺', author: 'ye', date: '12 月 17 日', minutes: 6, cover: SCENES.flowers },
-  { id: 'chair', title: '把旧沙发留下来', summary: '换面料、换海绵、换一条腿，比买新的贵，也值得。', topic: '居住', author: 'ye', date: '12 月 15 日', minutes: 7, cover: SCENES.room },
+  { id: 'chair', title: '把旧沙发留下来', summary: '换面料、换海绵、换一条腿，比买新的贵，也值得。', topic: '居住', author: 'ye', date: '12 月 15 日', minutes: 7, cover: SCENES.sofa },
   { id: 'snow', title: '缆车停运的那个下午', summary: '山顶困了四十个人，有人开始煮姜茶。', topic: '远行', author: 'gu', date: '12 月 12 日', minutes: 11, cover: SCENES.snow },
   { id: 'cake', title: '草莓蛋糕该在几月吃', summary: '一月的草莓最甜，五月的最香。', topic: '餐桌', author: 'tan', date: '12 月 10 日', minutes: 5, cover: SCENES.cake },
   { id: 'cabin', title: '自己盖一间木屋要多少钱', summary: '账本摊开给你看，最贵的是那条路。', topic: '居住', author: 'gu', date: '12 月 8 日', minutes: 13, cover: SCENES.cabin },
