@@ -1385,7 +1385,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **NEVER** pass \`asChild\` (that is Radix UI). Base UI uses the \`render\` prop (e.g., \`<DialogTrigger render={<Button>Open</Button>} />\`).
 - Import directly from single component files: \`@/components/ui/button\`, \`@/components/cards/status-card\`, \`@/components/blocks/auth-login-block\`, \`@/lib/tokens\`, \`@/lib/motion\`.
 - Utility class merger is \`import { cn } from 'cn'\` (\`shadcn-ui/cn\`).
-- Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use \`@phosphor-icons/react\`, boxed with \`<ItemIcon>\` when tinted; a project already on \`lucide-react\` (\`strokeWidth={1.75}\`) or \`@remixicon/react\` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside \`<FeatureIcon>\`: \`import WalletIcon from 'kubai-icons-react/icons/wallet'\`, \`icon={WalletIcon}\`; names in \`/llms/icons.md\`. Never put Kubai icons in controls or rows.
+- Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use \`@phosphor-icons/react\`, boxed with \`<ItemIcon>\` when tinted; a project already on \`lucide-react\` (\`strokeWidth={1.75}\`) or \`@remixicon/react\` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside \`<FeatureIcon>\`: \`import WalletIcon from 'kubai-icons-react/icons/wallet'\`, \`icon={WalletIcon}\`; names in \`/llms/icons.md\`. The import path picks the style: \`/icons/*\` is layered (default), \`/duotone/icons/*\` duotone, \`/line/icons/*\` line (\`variant\`, \`strokeWidth\`); keep one style per page. Never put Kubai icons in controls or rows.
 
 ## Customizing Components (shadcn-style)
 - Every rendered part accepts \`className\` (merged last with \`cn\`, so it wins) and forwards the rest of its HTML / Base UI props. Do not look for style props like \`maxWidth\`, \`width\` or \`xxxClassName\`; they do not exist.
@@ -1626,9 +1626,24 @@ blocksMdLines.push('')
 fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'blocks.md'), blocksMdLines.join('\n'), 'utf8')
 
 // Write icons.md: names an agent can pass to <FeatureIcon>; badged variants follow one naming rule
-const kubaiAll = require('kubai-icons/icons.json')
-const kubaiIcons = kubaiAll.filter((i) => !i.badge)
-const kubaiBadges = [...new Set(kubaiAll.filter((i) => i.badge).map((i) => i.badge))].sort()
+const KUBAI_STYLES = [
+  { label: 'layered', dir: '' },
+  { label: 'duotone', dir: 'duotone/' },
+  { label: 'line', dir: 'line/' },
+]
+const kubaiIcons = new Map()
+const kubaiBadges = {}
+for (const { label, dir } of KUBAI_STYLES) {
+  const all = require(`kubai-icons/${dir}icons.json`)
+  kubaiBadges[label] = [...new Set(all.filter((i) => i.badge).map((i) => i.badge))].sort()
+  for (const i of all) {
+    if (i.badge) continue
+    const entry = kubaiIcons.get(i.name) ?? { name: i.name, category: i.category, styles: [] }
+    entry.styles.push(label)
+    kubaiIcons.set(i.name, entry)
+  }
+}
+const badgeList = (label) => kubaiBadges[label].map((b) => `\`${b}\``).join(', ')
 const iconsMdLines = [
   '# Glaze Icons',
   '',
@@ -1639,24 +1654,47 @@ const iconsMdLines = [
   '| UI icon | Buttons, inputs, menus, table actions, list rows, inline status | 14–20px | `@phosphor-icons/react` (Glaze source uses it); `lucide-react` or `@remixicon/react` when the project already does | none, or `<ItemIcon>` for a tinted box |',
   '| Feature icon | Card hero, app entry, empty and result states | 24px+ | `kubai-icons-react` | `<FeatureIcon>` |',
   '',
-  'UI icons are single color and follow the text color; use one UI library per app. Kubai icons are layered, take one seed color and play a motion on hover; keep them out of controls and rows.',
+  'UI icons are single color and follow the text color; use one UI library per app. Kubai icons take one seed color and play a motion on hover; keep them out of controls and rows.',
+  '',
+  '## Kubai styles',
+  '',
+  'The import path picks the style. Use one style per page.',
+  '',
+  '| Style | Import path | Pick it for | `variant` |',
+  '| --- | --- | --- | --- |',
+  '| Layered (default) | `kubai-icons-react/icons/<name>` | Card heroes, empty and result states | `color` (default), `soft` |',
+  '| Duotone | `kubai-icons-react/duotone/icons/<name>` | Many icons on one screen: feature lists, settings groups | none |',
+  '| Line | `kubai-icons-react/line/icons/<name>` | Dense pages that need a lighter icon | `outline` (default), `line-duo`, `fill`, `solid-tint`; also `strokeWidth` (default 2) |',
   '',
   '```tsx',
   "import WalletIcon from 'kubai-icons-react/icons/wallet'",
+  "import WalletLine from 'kubai-icons-react/line/icons/wallet'",
   "import { FeatureIcon } from '@/components/ui/feature-icon'",
   '',
   '<FeatureIcon icon={WalletIcon} hue="mint" />',
+  '<FeatureIcon icon={WalletLine} hue="mint" variant="line-duo" strokeWidth={1.5} />',
   '```',
   '',
-  `## Kubai icon names (${kubaiIcons.length})`,
+  `## Kubai icon names (${kubaiIcons.size})`,
   '',
-  `Import path: \`kubai-icons-react/icons/<name>\`. Many names also exist with a badge as \`<name>-<badge>\` (${kubaiBadges.map((b) => `\`${b}\``).join(', ')}).`,
+  'Names are grouped by the styles they come in; importing a name in another style fails.',
+  '',
+  'Many names also exist with a badge as `<name>-<badge>`:',
+  '',
+  ...KUBAI_STYLES.map(({ label }) => `- ${label}: ${badgeList(label)}`),
   '',
 ]
 for (const cat of require('kubai-icons/categories.json')) {
-  const list = kubaiIcons.filter((i) => i.category === cat.id)
+  const list = [...kubaiIcons.values()].filter((i) => i.category === cat.id)
   if (!list.length) continue
-  iconsMdLines.push(`### ${cat.en}`, '', list.map((i) => `\`${i.name}\``).join(' · '), '')
+  const groups = Map.groupBy(list, (i) =>
+    i.styles.length === KUBAI_STYLES.length ? 'All styles' : `Only ${i.styles.join(' and ')}`,
+  )
+  iconsMdLines.push(`### ${cat.en}`, '')
+  for (const [label, names] of [...groups].sort((a, b) => b[1][0].styles.length - a[1][0].styles.length)) {
+    iconsMdLines.push(`- ${label}: ${names.map((i) => `\`${i.name}\``).join(' · ')}`)
+  }
+  iconsMdLines.push('')
 }
 fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'icons.md'), iconsMdLines.join('\n'), 'utf8')
 

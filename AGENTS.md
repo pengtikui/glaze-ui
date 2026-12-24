@@ -51,7 +51,7 @@ scripts/
   build-registry.mjs      Registry 编译器 + TS AST 提取 Props + llms 文档生成器
   sync-simple-icons.mjs   同步 Simple Icons（联网）
   icon-sets.mjs           图标页的数据：构建时从 npm 包读取四个图标库的名称、标签和图形，不提交进仓库
-  kubai-modules.mjs       Vite 插件：把 Kubai 图标按分类合成懒加载模块，给图标页用
+  kubai-modules.mjs       Vite 插件：把 Kubai 图标按样式和分类合成懒加载模块，给图标页用
   sync-lucide-categories.mjs  同步 Lucide 的分类表（联网），升级 lucide-react 后运行
   i18n/catalog-en.mjs     catalog-meta 的英文版：组件简介与 data 属性、卡片名与槽位、区块与页面的简介和要点
   i18n/guidance-en.mjs    component-guidance 的英文版：何时选用、替代方案、键盘与减动效说明
@@ -164,7 +164,7 @@ src/
 - `cn` 从 `'cn'` 导入。
 - 图标分两类，不混用（完整说明见 `src/content/docs/zh-CN/icons.md`）：
   - **界面图标**（按钮、输入框、菜单、列表行、跟在文字旁的状态，14–20px）：Registry 与文档站源码一律用 `@phosphor-icons/react`，需要底色时套 `<ItemIcon>`。`lucide-react` 与 `@remixicon/react` 只出现在图标页和演示它们的示例里。
-  - **展示图标**（卡片主图标、功能入口、应用图标、空状态、结果页，24px 以上）：用 Kubai 配 `<FeatureIcon>`，逐个导入 `import WalletIcon from 'kubai-icons-react/icons/wallet'`，传组件 `icon={WalletIcon}`。不要从包的入口整体导入，开发时会一次加载三千多个模块。
+  - **展示图标**（卡片主图标、功能入口、应用图标、空状态、结果页，24px 以上）：用 Kubai 配 `<FeatureIcon>`，逐个导入 `import WalletIcon from 'kubai-icons-react/icons/wallet'`，传组件 `icon={WalletIcon}`。三种样式按导入路径区分：立体 `/icons/*`（默认）、双色 `/duotone/icons/*`、线性 `/line/icons/*`，一个页面只用一种。不要从包的入口整体导入，开发时会一次加载三千多个模块。
 - 涨跌、盈亏、买卖、资金流向一律读 `TREND_HUES` / `TREND_STATUS`（红涨绿跌），不要直接写 `coral` / `mint` 或 `'error'` / `'normal'`。
 
 ### 组件接口

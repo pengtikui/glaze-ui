@@ -5,8 +5,10 @@
  */
 export type IconSetId = 'phosphor' | 'lucide' | 'remix' | 'kubai'
 
-/** `ui`: single color, 14–20px, inside controls and rows. `feature`: layered, 24px and up, inside FeatureIcon. */
+/** `ui`: single color, 14–20px, inside controls and rows. `feature`: 24px and up, with motion, inside FeatureIcon. */
 export type IconRole = 'ui' | 'feature'
+
+export type KubaiStyle = 'layered' | 'duotone' | 'line'
 
 export interface IconSetMeta {
   id: IconSetId
@@ -16,7 +18,7 @@ export interface IconSetMeta {
   pkg: string
   url: string
   license: string
-  /** Style files under `/icon-sets/<id>-<style>.json`; Kubai loads live components instead */
+  /** Styles to choose from; shapes are in `/icon-sets/<id>-<style>.json`, except Kubai's, which load as live components */
   styles: string[]
 }
 
@@ -55,19 +57,24 @@ export const ICON_SETS: IconSetMeta[] = [
     pkg: 'kubai-icons-react',
     url: 'https://icons.kubai.design',
     license: 'MIT',
-    styles: [],
+    styles: ['layered', 'duotone', 'line'],
   },
 ]
 
 export const ICON_SET_BY_ID = Object.fromEntries(ICON_SETS.map((s) => [s.id, s])) as Record<IconSetId, IconSetMeta>
 
-/** One icon in `/icon-sets/<id>.json`: name, component name, category, search words, badge variants (Kubai) */
+/** One icon in `/icon-sets/<id>.json`: name, component name, category, search words */
 export interface IconEntry {
   n: string
   e: string
   c: string
   t: string
-  b?: string[]
+  /** Remix icons without a line / fill pair */
+  single?: boolean
+  /** Styles a Kubai icon exists in */
+  s?: KubaiStyle[]
+  /** Badge variants of a Kubai icon in each style */
+  b?: Partial<Record<KubaiStyle, string[]>>
 }
 
 export interface IconSetIndex {

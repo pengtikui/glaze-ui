@@ -21,6 +21,8 @@ import {
   TerminalWindow,
 } from '@phosphor-icons/react'
 import { RiWechatFill } from '@remixicon/react'
+import RocketDuotone from 'kubai-icons-react/duotone/icons/rocket'
+import WalletDuotone from 'kubai-icons-react/duotone/icons/wallet'
 import BellIcon from 'kubai-icons-react/icons/bell'
 import CalendarIcon from 'kubai-icons-react/icons/calendar'
 import ChartPieIcon from 'kubai-icons-react/icons/chart-pie'
@@ -31,6 +33,8 @@ import GamepadIcon from 'kubai-icons-react/icons/gamepad'
 import RocketIcon from 'kubai-icons-react/icons/rocket'
 import SparklesIcon from 'kubai-icons-react/icons/sparkles'
 import WalletIcon from 'kubai-icons-react/icons/wallet'
+import RocketLine from 'kubai-icons-react/line/icons/rocket'
+import WalletLine from 'kubai-icons-react/line/icons/wallet'
 import { CloudUpload } from 'lucide-react'
 import { AspectRatio } from '@/components/ui/aspect-ratio'
 import { Button } from '@/components/ui/button'
@@ -1696,6 +1700,82 @@ export function Example() {
 }`,
     },
     examples: [
+      {
+        id: 'styles',
+        title: '三种样式',
+        description: '导入路径决定样式，用法相同。',
+        minHeight: 260,
+        render: () => (
+          <div className="grid grid-cols-[repeat(3,auto)] items-center gap-x-10 gap-y-4 sm:gap-x-16">
+            {(
+              [
+                ['立体', WalletIcon, RocketIcon],
+                ['双色', WalletDuotone, RocketDuotone],
+                ['线性', WalletLine, RocketLine],
+              ] as const
+            ).map(([label, Wallet, Rocket]) => (
+              <div key={label} className="flex flex-col items-center gap-3">
+                <FeatureIcon icon={Wallet} hue="peach" surface="tinted" size="lg" />
+                <FeatureIcon icon={Rocket} hue="accent" surface="solid" size="lg" />
+                <span className="text-xs text-glaze-n600">{label}</span>
+              </div>
+            ))}
+          </div>
+        ),
+        code: `import WalletDuotone from 'kubai-icons-react/duotone/icons/wallet'
+import WalletIcon from 'kubai-icons-react/icons/wallet'
+import WalletLine from 'kubai-icons-react/line/icons/wallet'
+import { FeatureIcon } from '@/components/ui/feature-icon'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <FeatureIcon icon={WalletIcon} hue="peach" surface="tinted" size="lg" />
+      <FeatureIcon icon={WalletDuotone} hue="peach" surface="tinted" size="lg" />
+      <FeatureIcon icon={WalletLine} hue="peach" surface="tinted" size="lg" />
+    </div>
+  )
+}`,
+      },
+      {
+        id: 'variants',
+        title: '画法与线条粗细',
+        minHeight: 170,
+        render: () => (
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            {(['outline', 'line-duo', 'fill', 'solid-tint'] as const).map((variant) => (
+              <div key={variant} className="flex flex-col items-center gap-1.5">
+                <FeatureIcon icon={WalletLine} variant={variant} size="lg" />
+                <span className="text-2xs text-glaze-n600">{variant}</span>
+              </div>
+            ))}
+            <div className="flex flex-col items-center gap-1.5">
+              <FeatureIcon icon={WalletLine} strokeWidth={1.5} size="lg" />
+              <span className="text-2xs text-glaze-n600">1.5</span>
+            </div>
+            <div className="flex flex-col items-center gap-1.5">
+              <FeatureIcon icon={WalletIcon} variant="soft" size="lg" />
+              <span className="text-2xs text-glaze-n600">soft</span>
+            </div>
+          </div>
+        ),
+        code: `import WalletIcon from 'kubai-icons-react/icons/wallet'
+import WalletLine from 'kubai-icons-react/line/icons/wallet'
+import { FeatureIcon } from '@/components/ui/feature-icon'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <FeatureIcon icon={WalletLine} size="lg" />
+      <FeatureIcon icon={WalletLine} variant="line-duo" size="lg" />
+      <FeatureIcon icon={WalletLine} variant="fill" size="lg" />
+      <FeatureIcon icon={WalletLine} variant="solid-tint" size="lg" />
+      <FeatureIcon icon={WalletLine} strokeWidth={1.5} size="lg" />
+      <FeatureIcon icon={WalletIcon} variant="soft" size="lg" />
+    </div>
+  )
+}`,
+      },
       {
         id: 'surfaces',
         title: '背景样式',

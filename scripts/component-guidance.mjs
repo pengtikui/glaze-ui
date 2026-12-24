@@ -245,7 +245,7 @@ export const COMPONENT_GUIDANCE = {
   'feature-icon': {
     whenToUse: [
       '卡片主视觉、功能入口、应用图标或空状态 / 结果页（24px 以上）',
-      '配 Kubai 图标，颜色跟随 9 种柔彩色，悬停时播放动效',
+      '配 Kubai 图标，有立体、双色、线性三种样式，颜色跟随 9 种柔彩色，悬停时播放动效',
     ],
     alternatives: [
       { slug: 'item-icon', when: '控件内或列表行的 14–20px 小图标' },

@@ -211,7 +211,7 @@
   "Hue of total bars, defaults to the accent": "汇总柱色系，默认强调色",
   "Hunk header or change note, e.g. `@@ -24,6 +24,9 @@`": "区块头部位置或修改说明，如 `@@ -24,6 +24,9 @@`",
   "Icon color": "图标颜色",
-  "Kubai icon component, e.g. `WalletIcon` from `kubai-icons-react/icons/wallet`; color, size and hover motion are set for you. Also takes an element from any single-color library (Phosphor `weight=\"duotone\"`, Lucide, Remix) or one or two characters.": "Kubai 图标组件，例如 `kubai-icons-react/icons/wallet` 的 `WalletIcon`，颜色、尺寸和悬停动效会自动设置。也可以传单色图标库的元素（Phosphor `weight=\"duotone\"`、Lucide、Remix）或一两个字。",
+  "Kubai icon component, e.g. `WalletIcon` from `kubai-icons-react/icons/wallet`; color, size and hover motion are set for you. The import path picks the style: `/icons/*` is layered, `/duotone/icons/*` duotone and `/line/icons/*` line. Also takes an element from any single-color library (Phosphor `weight=\"duotone\"`, Lucide, Remix) or one or two characters.": "Kubai 图标组件，例如 `kubai-icons-react/icons/wallet` 的 `WalletIcon`，颜色、尺寸和悬停动效会自动设置。样式由导入路径决定：`/icons/*` 是立体，`/duotone/icons/*` 是双色，`/line/icons/*` 是线性。也可以传单色图标库的元素（Phosphor `weight=\"duotone\"`、Lucide、Remix）或一两个字。",
   "Kubai icon component or a single-color icon element; uses the default icon when omitted and there are no children": "Kubai 图标组件或单色图标元素；不传且无 children 时用默认图标",
   "What plays the hover motion of a Kubai icon: `parent` (default with a backplate), `hover` (default without one) or `none`": "Kubai 图标的动作由谁触发：`parent` 整个底托（有底托时默认）、`hover` 图标本身（没有底托时默认）、`none` 不播放",
   "Controlled hover motion, e.g. pass true while the whole card is hovered": "受控的悬停动作，例如整张卡片悬停时传 true",
@@ -714,5 +714,7 @@
   "Sorts the nodes of a column to reduce crossings; false keeps the given order": "对同列节点排序以减少交叉；false 保持传入顺序",
   "Curvature of the links, from 0 (straight) to 1": "连线的弯曲程度，0 为直线，最大为 1",
   "Called with the node when it is clicked": "点击节点时触发，参数为该节点",
-  "Start the value axis at 0 instead of fitting it to the data; bars always start at 0": "数值轴从 0 开始，默认按数据范围缩放；柱形始终从 0 开始"
+  "Start the value axis at 0 instead of fitting it to the data; bars always start at 0": "数值轴从 0 开始，默认按数据范围缩放；柱形始终从 0 开始",
+  "Drawing of a Kubai icon: `color` (default) or `soft` for layered icons; `outline` (default), `line-duo`, `fill` or `solid-tint` for line icons": "Kubai 图标的画法：立体图标可选 `color`（默认）和 `soft`，线性图标可选 `outline`（默认）、`line-duo`、`fill` 和 `solid-tint`",
+  "Stroke width of a Kubai line icon, 2 by default": "Kubai 线性图标的线条粗细，默认 2"
 }

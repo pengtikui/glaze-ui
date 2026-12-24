@@ -81,24 +81,33 @@ function remixIndex() {
         c: f.category.toLowerCase(),
         t: '',
         // Icons without a line / fill pair export one component without the suffix
-        ...(f.line === f.fill ? { b: ['single'] } : {}),
+        ...(f.line === f.fill ? { single: true } : {}),
       }))
       .sort(byName),
   }
 }
 
+const KUBAI_STYLES = { layered: 'icons.json', duotone: 'duotone/icons.json', line: 'line/icons.json' }
+
+/** One entry per icon name; many names exist in more than one style */
 function kubaiIndex() {
-  const all = readJson('kubai-icons/dist/icons.json')
-  const badges = new Map()
-  for (const i of all) {
-    if (i.base && i.badge) badges.set(i.base, [...(badges.get(i.base) ?? []), i.badge])
+  const entries = new Map()
+  for (const [style, file] of Object.entries(KUBAI_STYLES)) {
+    const all = readJson(`kubai-icons/dist/${file}`)
+    const badges = new Map()
+    for (const i of all) {
+      if (i.base && i.badge) badges.set(i.base, [...(badges.get(i.base) ?? []), i.badge])
+    }
+    for (const i of all) {
+      if (i.badge) continue
+      const entry = entries.get(i.name) ?? { n: i.name, e: `${pascal(i.name)}Icon`, c: i.category, t: '', s: [] }
+      entry.s.push(style)
+      entry.t = [...new Set([...entry.t.split(' '), ...i.tags.join(' ').split(' ')])].join(' ').trim()
+      if (badges.has(i.name)) entry.b = { ...entry.b, [style]: badges.get(i.name) }
+      entries.set(i.name, entry)
+    }
   }
-  return {
-    viewBox: '0 -3 31 31',
-    icons: all
-      .filter((i) => !i.badge)
-      .map((i) => ({ n: i.name, e: `${pascal(i.name)}Icon`, c: i.category, t: i.tags.join(' '), b: badges.get(i.name) })),
-  }
+  return { viewBox: '0 -3 31 31', icons: [...entries.values()] }
 }
 
 export async function iconSetIndex(id) {

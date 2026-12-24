@@ -7,11 +7,11 @@ interface Props {
   style?: string
 }
 
-/** `/icon-sets/<id>.json` lists a library; `/icon-sets/<id>-<style>.json` holds its shapes in one style. */
+/** `/icon-sets/<id>.json` lists a library; `/icon-sets/<id>-<style>.json` holds its shapes in one style (UI icon libraries only). */
 export const getStaticPaths = (() =>
   ICON_SETS.flatMap((set) => [
     { params: { file: set.id }, props: { id: set.id } },
-    ...set.styles.map((style) => ({ params: { file: `${set.id}-${style}` }, props: { id: set.id, style } })),
+    ...(set.role === 'feature' ? [] : set.styles).map((style) => ({ params: { file: `${set.id}-${style}` }, props: { id: set.id, style } })),
   ])) satisfies GetStaticPaths
 
 export const GET: APIRoute<Props> = async ({ props }) =>

@@ -247,7 +247,7 @@ export const COMPONENT_GUIDANCE_EN = {
   'feature-icon': {
     whenToUse: [
       'Primary card visuals, feature entries, app icons, empty states, and result pages (24px+)',
-      'Takes Kubai icons, follows the 9 pastel hues, and plays their motion on hover',
+      'Takes Kubai icons in layered, duotone, or line style, follows the 9 pastel hues, and plays their motion on hover',
     ],
     alternatives: {
       'item-icon': '14–20px inline icons inside controls or list rows',

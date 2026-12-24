@@ -145,7 +145,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<DialogTrigger render={<Button>Open</Button>} />`).
 - Import directly from single component files: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`, `@/lib/motion`.
 - Utility class merger is `import { cn } from 'cn'` (`shadcn-ui/cn`).
-- Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use `@phosphor-icons/react`, boxed with `<ItemIcon>` when tinted; a project already on `lucide-react` (`strokeWidth={1.75}`) or `@remixicon/react` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside `<FeatureIcon>`: `import WalletIcon from 'kubai-icons-react/icons/wallet'`, `icon={WalletIcon}`; names in `/llms/icons.md`. Never put Kubai icons in controls or rows.
+- Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use `@phosphor-icons/react`, boxed with `<ItemIcon>` when tinted; a project already on `lucide-react` (`strokeWidth={1.75}`) or `@remixicon/react` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside `<FeatureIcon>`: `import WalletIcon from 'kubai-icons-react/icons/wallet'`, `icon={WalletIcon}`; names in `/llms/icons.md`. The import path picks the style: `/icons/*` is layered (default), `/duotone/icons/*` duotone, `/line/icons/*` line (`variant`, `strokeWidth`); keep one style per page. Never put Kubai icons in controls or rows.
 
 ## Customizing Components (shadcn-style)
 - Every rendered part accepts `className` (merged last with `cn`, so it wins) and forwards the rest of its HTML / Base UI props. Do not look for style props like `maxWidth`, `width` or `xxxClassName`; they do not exist.
@@ -1248,11 +1248,11 @@ Glaze icon container for primary card visuals and feature entries.
 - Install: `npx shadcn@latest add @glaze/feature-icon`
 - Import: `import { FeatureIcon } from '@/components/ui/feature-icon'`
 - Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
-- When to use: Primary card visuals, feature entries, app icons, empty states, and result pages (24px+); Takes Kubai icons, follows the 9 pastel hues, and plays their motion on hover
+- When to use: Primary card visuals, feature entries, app icons, empty states, and result pages (24px+); Takes Kubai icons in layered, duotone, or line style, follows the 9 pastel hues, and plays their motion on hover
 - Alternatives: ItemIcon (14–20px inline icons inside controls or list rows); Avatar (Real user or organization avatars)
 
 **FeatureIcon Props:**
-- `icon: KubaiIconComponent | React.ReactElement | string` (required) — Kubai icon component, e.g. `WalletIcon` from `kubai-icons-react/icons/wallet`; color, size and hover motion are set for you. Also takes an element from any single-color library (Phosphor `weight="duotone"`, Lucide, Remix) or one or two characters.
+- `icon: KubaiIconComponent | React.ReactElement | string` (required) — Kubai icon component, e.g. `WalletIcon` from `kubai-icons-react/icons/wallet`; color, size and hover motion are set for you. The import path picks the style: `/icons/*` is layered, `/duotone/icons/*` duotone and `/line/icons/*` line. Also takes an element from any single-color library (Phosphor `weight="duotone"`, Lucide, Remix) or one or two characters.
 - `hue: Hue` = `'accent'` — One of the 9 hues
 - `surface: FeatureIconSurface` = `'soft'` — Backplate style: `solid` is a solid fill with a white icon, for alerts that need emphasis
 - `size: FeatureIconSize | number` = `'md'` — Size: md 48px, lg 64px, xl 80px (backplate side); a number sets the icon size itself
@@ -1261,6 +1261,8 @@ Glaze icon container for primary card visuals and feature entries.
 - `onTone: TileTone` — Background of the enclosing card; reads the tone of the outer <Tile> by default
 - `trigger: 'hover' | 'parent' | 'none'` — What plays the hover motion of a Kubai icon: `parent` (default with a backplate), `hover` (default without one) or `none`
 - `hover: boolean` — Controlled hover motion, e.g. pass true while the whole card is hovered
+- `variant: KubaiIconProps['variant']` — Drawing of a Kubai icon: `color` (default) or `soft` for layered icons; `outline` (default), `line-duo`, `fill` or `solid-tint` for line icons
+- `strokeWidth: number` — Stroke width of a Kubai line icon, 2 by default
 
 **Data Attributes:** `data-feature-icon` (Marks the FeatureIcon root container), `data-hue` (Current hue (sky | mint | peach | ... | coral)), `data-surface` (Current surface backdrop (none | soft | tinted | solid | circle))
 

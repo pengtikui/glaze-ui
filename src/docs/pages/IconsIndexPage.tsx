@@ -2,12 +2,14 @@ import * as React from 'react'
 import { ArrowRight, ArrowUpRight, Bell, CalendarBlank, GearSix, MagnifyingGlass, Moon, Sun, Wallet, X } from '@phosphor-icons/react'
 import { RiCalendarLine, RiNotification3Line, RiSearchLine, RiSettings3Line, RiWallet3Line } from '@remixicon/react'
 import { cn } from 'cn'
-import type { KubaiIconComponent } from 'kubai-icons-react'
+import type { KubaiIconComponent, KubaiIconProps } from 'kubai-icons-react'
 import BellKubai from 'kubai-icons-react/icons/bell'
 import CalendarKubai from 'kubai-icons-react/icons/calendar'
+import BellDuotone from 'kubai-icons-react/duotone/icons/bell'
+import CalendarDuotone from 'kubai-icons-react/duotone/icons/calendar'
+import BellLine from 'kubai-icons-react/line/icons/bell'
+import CalendarLine from 'kubai-icons-react/line/icons/calendar'
 import SearchKubai from 'kubai-icons-react/icons/search'
-import SettingsKubai from 'kubai-icons-react/icons/settings'
-import WalletKubai from 'kubai-icons-react/icons/wallet'
 import {
   Bell as BellLucide,
   Calendar as CalendarLucide,
@@ -43,6 +45,7 @@ import {
   type IconSetIndex,
   type IconSetMeta,
   type IconShapes,
+  type KubaiStyle,
 } from '@/docs/data/icon-sets'
 import { categoryEn, ICON_CATEGORY_ZH, iconSearchWords } from '@/docs/data/icon-terms'
 import { localizePath, type Locale } from '@/docs/i18n'
@@ -59,11 +62,17 @@ const COPY_ZH = {
   clearSearch: '清空搜索',
   all: '全部',
   styleAria: '样式',
+  variantAria: '画法',
+  strokeAria: '线条粗细',
+  surfaceAria: '底色',
   sizeAria: '尺寸',
   hueAria: '颜色',
   backgroundAria: '切换预览背景',
   styles: {
-    thin: '极细', light: '细', regular: '常规', bold: '粗', fill: '填充', duotone: '双色', line: '线性',
+    thin: '极细', light: '细', regular: '常规', bold: '粗', fill: '填充', duotone: '双色', line: '线性', layered: '立体',
+  } as Record<string, string>,
+  variants: {
+    color: '标准', soft: '柔和', outline: '线框', 'line-duo': '深浅线', fill: '填充', 'solid-tint': '浅底',
   } as Record<string, string>,
   surfaces: { none: '无底', soft: '灰底', tinted: '彩底', solid: '实色' } as Record<string, string>,
   loadError: '图标没有加载出来',
@@ -94,10 +103,18 @@ const ICONS_COPY: Record<Locale, IconsCopy> = {
     clearSearch: 'Clear search',
     all: 'All',
     styleAria: 'Style',
+    variantAria: 'Variant',
+    strokeAria: 'Stroke width',
+    surfaceAria: 'Backplate',
     sizeAria: 'Size',
     hueAria: 'Color',
     backgroundAria: 'Toggle preview background',
-    styles: { thin: 'Thin', light: 'Light', regular: 'Regular', bold: 'Bold', fill: 'Fill', duotone: 'Duotone', line: 'Line' },
+    styles: {
+      thin: 'Thin', light: 'Light', regular: 'Regular', bold: 'Bold', fill: 'Fill', duotone: 'Duotone', line: 'Line', layered: 'Layered',
+    },
+    variants: {
+      color: 'Color', soft: 'Soft', outline: 'Outline', 'line-duo': 'Line duo', fill: 'Fill', 'solid-tint': 'Tinted',
+    },
     surfaces: { none: 'None', soft: 'Soft', tinted: 'Tinted', solid: 'Solid' },
     loadError: 'Icons failed to load',
     retry: 'Retry',
@@ -114,7 +131,7 @@ const ICONS_COPY: Record<Locale, IconsCopy> = {
   },
 }
 
-/** The same five concepts in every library, so the difference in style shows at a glance */
+/** The same concepts in every library, so the difference in style shows at a glance; Kubai shows two in each of its styles */
 const SAMPLES: Record<IconSetId, React.ReactNode[]> = {
   phosphor: [Wallet, Bell, CalendarBlank, MagnifyingGlass, GearSix].map((I, i) => <I key={i} size={20} />),
   lucide: [WalletLucide, BellLucide, CalendarLucide, SearchLucide, SettingsLucide].map((I, i) => (
@@ -123,12 +140,23 @@ const SAMPLES: Record<IconSetId, React.ReactNode[]> = {
   remix: [RiWallet3Line, RiNotification3Line, RiCalendarLine, RiSearchLine, RiSettings3Line].map((I, i) => (
     <I key={i} size={20} />
   )),
-  kubai: [WalletKubai, BellKubai, CalendarKubai, SearchKubai, SettingsKubai].map((I, i) => (
-    <I key={i} size={28} color="var(--glaze-accent-500)" />
-  )),
+  kubai: [
+    <BellKubai key="layered-0" size={28} color="var(--glaze-accent-500)" />,
+    <CalendarKubai key="layered-1" size={28} color="var(--glaze-accent-500)" />,
+    <BellDuotone key="duotone-0" size={24} color="var(--glaze-accent-500)" />,
+    <CalendarDuotone key="duotone-1" size={24} color="var(--glaze-accent-500)" />,
+    <BellLine key="line-0" size={24} color="var(--glaze-accent-500)" />,
+    <CalendarLine key="line-1" size={24} color="var(--glaze-accent-500)" />,
+  ],
 }
 
-const LUCIDE_STROKES = ['1', '1.5', '1.75', '2', '2.5']
+const STROKES = ['1', '1.5', '1.75', '2', '2.5']
+/** Drawings of one Kubai style; the first is the default */
+const KUBAI_VARIANTS: Record<KubaiStyle, string[]> = {
+  layered: ['color', 'soft'],
+  duotone: [],
+  line: ['outline', 'line-duo', 'fill', 'solid-tint'],
+}
 const UI_SIZES = ['16', '20', '24', '32']
 const FEATURE_SIZES = ['24', '32', '40']
 const PAGE_SIZE = 160
@@ -143,15 +171,15 @@ async function loadJson<T>(file: string): Promise<T> {
   return jsonCache.get(file) as T
 }
 
-const kubaiCache: Record<string, KubaiIconComponent> = {}
+const kubaiCache: Record<KubaiStyle, Record<string, KubaiIconComponent>> = { layered: {}, duotone: {}, line: {} }
 const kubaiLoaded = new Set<string>()
 /** Loads the live components of the given categories; resolves to true when something new arrived */
-async function loadKubai(categories: string[]) {
-  const missing = categories.filter((c) => !kubaiLoaded.has(c) && KUBAI_CATEGORIES[c])
+async function loadKubai(style: KubaiStyle, categories: string[]) {
+  const missing = categories.filter((c) => !kubaiLoaded.has(`${style}/${c}`) && KUBAI_CATEGORIES[style][c])
   await Promise.all(
     missing.map(async (c) => {
-      Object.assign(kubaiCache, (await KUBAI_CATEGORIES[c]()).default)
-      kubaiLoaded.add(c)
+      Object.assign(kubaiCache[style], (await KUBAI_CATEGORIES[style][c]()).default)
+      kubaiLoaded.add(`${style}/${c}`)
     }),
   )
   return missing.length > 0
@@ -165,16 +193,18 @@ interface LoadedSet {
 }
 
 interface Look {
-  /** Phosphor weight, Remix line / fill */
+  /** Phosphor weight, Remix line / fill, Kubai style */
   style: string
-  /** Lucide stroke width */
+  /** Drawing within a Kubai style */
+  variant: string
+  /** Stroke width of Lucide and of Kubai line icons */
   stroke: string
   size: string
   hue: PastelHue | 'accent'
   surface: FeatureIconSurface
 }
 
-const DEFAULT_STYLE: Record<IconSetId, string> = { phosphor: 'regular', lucide: 'outline', remix: 'line', kubai: '' }
+const DEFAULT_STYLE: Record<IconSetId, string> = { phosphor: 'regular', lucide: 'outline', remix: 'line', kubai: 'layered' }
 
 function Shape({ set, markup, size, stroke }: { set: LoadedSet; markup: string; size: number; stroke: string }) {
   const outline =
@@ -196,13 +226,21 @@ function Shape({ set, markup, size, stroke }: { set: LoadedSet; markup: string; 
 
 /** Component name to import; Remix encodes the style in the name */
 const exportName = (id: IconSetId, icon: IconEntry, look: Look) =>
-  id === 'remix' && icon.b?.[0] !== 'single' ? `${icon.e}${look.style === 'fill' ? 'Fill' : 'Line'}` : icon.e
+  id === 'remix' && !icon.single ? `${icon.e}${look.style === 'fill' ? 'Fill' : 'Line'}` : icon.e
 
 function snippet(id: IconSetId, icon: IconEntry, look: Look) {
   const name = exportName(id, icon, look)
   if (id === 'kubai') {
-    const props = [`icon={${name}}`, `hue="${look.hue}"`, look.surface !== 'soft' && `surface="${look.surface}"`]
-    return `import ${name} from 'kubai-icons-react/icons/${icon.n}'
+    const style = look.style as KubaiStyle
+    const dir = style === 'layered' ? '' : `${style}/`
+    const props = [
+      `icon={${name}}`,
+      `hue="${look.hue}"`,
+      look.surface !== 'soft' && `surface="${look.surface}"`,
+      look.variant !== KUBAI_VARIANTS[style][0] && look.variant && `variant="${look.variant}"`,
+      style === 'line' && look.stroke !== '2' && `strokeWidth={${look.stroke}}`,
+    ]
+    return `import ${name} from 'kubai-icons-react/${dir}icons/${icon.n}'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 
 <FeatureIcon ${props.filter(Boolean).join(' ')} />`
@@ -312,7 +350,14 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
   const copy = ICONS_COPY[locale]
 
   const [setId, setSetId] = React.useState<IconSetId>('phosphor')
-  const [look, setLook] = React.useState<Look>({ style: 'regular', stroke: '1.75', size: '24', hue: 'periwinkle', surface: 'soft' })
+  const [look, setLook] = React.useState<Look>({
+    style: 'regular',
+    variant: '',
+    stroke: '1.75',
+    size: '24',
+    hue: 'periwinkle',
+    surface: 'soft',
+  })
   const [query, setQuery] = React.useState('')
   const [category, setCategory] = React.useState('all')
   const [limit, setLimit] = React.useState(PAGE_SIZE)
@@ -324,16 +369,28 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
   const [, bumpKubai] = React.useReducer((n: number) => n + 1, 0)
   const searchRef = React.useRef<HTMLInputElement>(null)
   const sentinelRef = React.useRef<HTMLDivElement>(null)
+  const toolbarRef = React.useRef<HTMLDivElement>(null)
+  const [toolbarHeight, setToolbarHeight] = React.useState(60)
+
+  // The toolbar wraps to two rows for some libraries; the category list sticks right below it
+  React.useEffect(() => {
+    const node = toolbarRef.current
+    if (!node) return
+    const obs = new ResizeObserver(() => setToolbarHeight(node.offsetHeight))
+    obs.observe(node)
+    return () => obs.disconnect()
+  }, [])
 
   const meta = ICON_SET_BY_ID[setId]
   const isFeature = meta.role === 'feature'
+  const kubaiStyle: KubaiStyle | null = setId === 'kubai' ? (look.style as KubaiStyle) : null
   const patch = (next: Partial<Look>) => setLook((l) => ({ ...l, ...next }))
 
-  // `?set=lucide&q=user` opens the page on a library and a search
+  // `?set=kubai&style=line&q=user` opens the page on a library, a style and a search
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const id = params.get('set') as IconSetId | null
-    if (id && ICON_SET_BY_ID[id]) selectSet(id)
+    if (id && ICON_SET_BY_ID[id]) selectSet(id, params.get('style') ?? undefined)
     setQuery(params.get('q') ?? '')
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null
@@ -345,13 +402,20 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  function selectSet(id: IconSetId) {
+  function selectSet(id: IconSetId, style = DEFAULT_STYLE[id]) {
     setSetId(id)
     setCategory('all')
     setSelected(null)
-    patch({ style: DEFAULT_STYLE[id], size: id === 'kubai' ? '32' : '24' })
+    patch({ size: id === 'kubai' ? '32' : '24', stroke: id === 'kubai' ? '2' : '1.75' })
+    selectStyle(id, ICON_SET_BY_ID[id].styles.includes(style) ? style : DEFAULT_STYLE[id])
+  }
+
+  function selectStyle(id: IconSetId, style: string) {
+    patch({ style, variant: id === 'kubai' ? (KUBAI_VARIANTS[style as KubaiStyle][0] ?? '') : '' })
     const url = new URL(window.location.href)
     url.searchParams.set('set', id)
+    if (style === DEFAULT_STYLE[id]) url.searchParams.delete('style')
+    else url.searchParams.set('style', style)
     window.history.replaceState(window.history.state, '', url)
   }
 
@@ -360,7 +424,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
     setFailed(false)
     Promise.all([
       loadJson<IconSetIndex>(setId),
-      look.style ? loadJson<IconShapes>(`${setId}-${look.style}`) : Promise.resolve<IconShapes>({}),
+      setId === 'kubai' ? Promise.resolve<IconShapes>({}) : loadJson<IconShapes>(`${setId}-${look.style}`),
     ])
       .then(([index, shapes]) => alive && setLoaded({ id: setId, style: look.style, index, shapes }))
       .catch(() => alive && setFailed(true))
@@ -371,7 +435,10 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
 
   // While a new style loads, the previous one of the same library stays on screen
   const current = loaded?.id === setId ? loaded : null
-  const icons = current?.index.icons
+  const icons = React.useMemo(
+    () => current?.index.icons.filter((i) => !kubaiStyle || i.s?.includes(kubaiStyle)),
+    [current?.index, kubaiStyle],
+  )
 
   const words = React.useMemo(() => iconSearchWords(query), [query])
   const matched = React.useMemo(() => {
@@ -403,17 +470,29 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
 
   React.useEffect(() => setLimit(PAGE_SIZE), [setId, query, activeCategory])
 
-  const neededKubai = setId === 'kubai' ? [...new Set(visible.map((i) => i.c))].join() : ''
+  const neededKubai = kubaiStyle ? [...new Set(visible.map((i) => i.c))].join() : ''
   React.useEffect(() => {
-    if (!neededKubai) return
+    if (!neededKubai || !kubaiStyle) return
     let alive = true
-    loadKubai(neededKubai.split(','))
+    loadKubai(kubaiStyle, neededKubai.split(','))
       .then((fresh) => alive && fresh && bumpKubai())
       .catch(() => alive && setFailed(true))
     return () => {
       alive = false
     }
-  }, [neededKubai, attempt])
+  }, [neededKubai, kubaiStyle, attempt])
+
+  // The details show the icon in every style it comes in
+  React.useEffect(() => {
+    if (!selected?.s) return
+    let alive = true
+    Promise.all(selected.s.map((style) => loadKubai(style, [selected.c])))
+      .then((fresh) => alive && fresh.some(Boolean) && bumpKubai())
+      .catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [selected])
 
   React.useEffect(() => {
     const node = sentinelRef.current
@@ -424,10 +503,21 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
   }, [limit, list.length])
 
   const renderIcon = (icon: IconEntry, size: number, hot?: boolean) => {
-    if (setId === 'kubai') {
-      const Icon = kubaiCache[icon.n]
+    if (kubaiStyle) {
+      const Icon = kubaiCache[kubaiStyle][icon.n]
       if (!Icon) return <Skeleton shape="box" style={{ width: size, height: size }} />
-      return <FeatureIcon icon={Icon} hue={look.hue} surface={look.surface} size={size} onTone="white" hover={hot} />
+      return (
+        <FeatureIcon
+          icon={Icon}
+          hue={look.hue}
+          surface={look.surface}
+          size={size}
+          onTone="white"
+          hover={hot}
+          variant={(look.variant || undefined) as KubaiIconProps['variant']}
+          strokeWidth={kubaiStyle === 'line' ? Number(look.stroke) : undefined}
+        />
+      )
     }
     const markup = current?.shapes[icon.n]
     return markup ? <Shape set={current!} markup={markup} size={size} stroke={look.stroke} /> : null
@@ -482,7 +572,10 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
         ))}
       </div>
 
-      <div className="sticky top-19 z-30 flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-tile bg-glaze-n0 px-4 py-3">
+      <div
+        ref={toolbarRef}
+        className="z-30 flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-tile bg-glaze-n0 px-4 py-3 lg:sticky lg:top-19"
+      >
         <InputGroup size="sm" className="w-full sm:w-64">
           <InputGroupAddon>
             <MagnifyingGlass size={16} />
@@ -506,33 +599,44 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
           </InputGroupAddon>
         </InputGroup>
 
-        <div className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-2.5 sm:justify-end">
-          {setId === 'lucide' && (
+        {meta.styles.length > 1 && (
+          <div className="max-w-full overflow-x-auto">
             <SegmentedControl
               size="sm"
               aria-label={copy.styleAria}
-              value={look.stroke}
-              onValueChange={(stroke) => patch({ stroke })}
-              options={LUCIDE_STROKES.map((v) => ({ value: v, label: v }))}
+              value={look.style}
+              onValueChange={(style) => selectStyle(setId, style)}
+              options={meta.styles.map((v) => ({ value: v, label: copy.styles[v] }))}
             />
-          )}
-          {meta.styles.length > 1 && (
-            <div className="max-w-full overflow-x-auto">
-              <SegmentedControl
-                size="sm"
-                aria-label={copy.styleAria}
-                value={look.style}
-                onValueChange={(style) => patch({ style })}
-                options={meta.styles.map((v) => ({ value: v, label: copy.styles[v] }))}
-              />
-            </div>
-          )}
+          </div>
+        )}
+
+        {kubaiStyle && KUBAI_VARIANTS[kubaiStyle].length > 0 && (
+          <SegmentedControl
+            size="sm"
+            aria-label={copy.variantAria}
+            value={look.variant}
+            onValueChange={(variant) => patch({ variant })}
+            options={KUBAI_VARIANTS[kubaiStyle].map((v) => ({ value: v, label: copy.variants[v] }))}
+          />
+        )}
+        {(setId === 'lucide' || kubaiStyle === 'line') && (
+          <SegmentedControl
+            size="sm"
+            aria-label={copy.strokeAria}
+            value={look.stroke}
+            onValueChange={(stroke) => patch({ stroke })}
+            options={STROKES.map((v) => ({ value: v, label: v }))}
+          />
+        )}
+
+        <div className="flex grow flex-wrap items-center gap-x-4 gap-y-2.5 sm:justify-end">
           {isFeature && (
             <>
               <SwatchRow hue={look.hue} onChange={(hue) => patch({ hue })} copy={copy} isEn={isEn} />
               <SegmentedControl
                 size="sm"
-                aria-label={copy.styleAria}
+                aria-label={copy.surfaceAria}
                 value={look.surface}
                 onValueChange={(surface) => patch({ surface: surface as FeatureIconSurface })}
                 options={Object.entries(copy.surfaces).map(([value, label]) => ({ value, label }))}
@@ -564,8 +668,11 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
           {categoryButton('all', copy.all, matched.length)}
           {categories.map((c) => categoryButton(c.id, c.label, c.count))}
         </aside>
-        <aside className="sticky top-39 hidden w-52 shrink-0 lg:block">
-          <ScrollArea className="max-h-[calc(100vh-176px)] rounded-tile bg-glaze-n0 [&_[data-slot=scroll-area-viewport]]:max-h-[calc(100vh-176px)]">
+        <aside
+          className="sticky top-[calc(var(--toolbar-height)+96px)] hidden w-52 shrink-0 lg:block"
+          style={{ '--toolbar-height': `${toolbarHeight}px` } as React.CSSProperties}
+        >
+          <ScrollArea className="max-h-[calc(100vh-var(--toolbar-height)-116px)] rounded-tile bg-glaze-n0 [&_[data-slot=scroll-area-viewport]]:max-h-[calc(100vh-var(--toolbar-height)-116px)]">
             <div className="flex w-52 flex-col gap-0.5 p-2.5">
               {categoryButton('all', copy.all, matched.length)}
               {categories.map((c) => categoryButton(c.id, c.label, c.count))}
@@ -643,6 +750,33 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
           </DrawerHeader>
           {selected && (
             <DrawerBody className="flex flex-col gap-4">
+              {selected.s && (
+                <div role="radiogroup" aria-label={copy.styleAria} className="grid grid-cols-3 gap-3">
+                  {selected.s.map((style) => {
+                    const Icon = kubaiCache[style][selected.n]
+                    return (
+                      <button
+                        key={style}
+                        type="button"
+                        role="radio"
+                        aria-checked={style === kubaiStyle}
+                        onClick={() => selectStyle('kubai', style)}
+                        className={cn(
+                          'glaze-focus flex cursor-pointer flex-col items-center gap-2 rounded-inner bg-glaze-n25 px-2 py-4 text-sm font-medium text-glaze-n900 transition-colors',
+                          style === kubaiStyle ? 'ring-2 ring-glaze-accent-500 ring-inset' : 'hover:bg-glaze-n50',
+                        )}
+                      >
+                        {Icon ? (
+                          <FeatureIcon icon={Icon} hue={look.hue} surface="none" size={40} onTone="white" trigger="parent" />
+                        ) : (
+                          <Skeleton shape="box" className="size-10" />
+                        )}
+                        {copy.styles[style]}
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
               <div className="grid gap-3 sm:grid-cols-2">
                 {[false, true].map((isDark) => (
                   <div
@@ -675,10 +809,10 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
                   </div>
                 ))}
               </div>
-              {setId === 'kubai' && selected.b && (
+              {kubaiStyle && selected.b?.[kubaiStyle] && (
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="mr-1 text-sm text-glaze-n700">{copy.badges}</span>
-                  {selected.b.map((badge) => (
+                  {selected.b[kubaiStyle].map((badge) => (
                     <code key={badge} className="rounded-full bg-glaze-n25 px-2.5 py-1 font-glaze-mono text-xs text-glaze-n700">
                       {selected.n}-{badge}
                     </code>
