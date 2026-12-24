@@ -129,7 +129,7 @@
   "Day cell density: sm (32px) | md (36px) | lg (42px)": "日期单元格尺寸密度：sm (32px) | md (36px) | lg (42px)",
   "Default auto-close duration (ms); `0` disables auto-close. @default 4200": "默认自动关闭时长（ms），`0` 表示不自动关闭。 @default 4200",
   "Default auto-close duration of anchored toasts (ms); `0` disables auto-close. @default 2600": "锚定通知默认自动关闭时长（ms），`0` 表示不自动关闭。 @default 2600",
-  "Default button label (text is hidden when size=\"icon\")": "默认按钮文案（size=\"icon\" 时自动隐藏文字）",
+  "Default button label (with size=\"icon\" it is only the accessible name)": "默认按钮文案（size=\"icon\" 时只用作无障碍名称）",
   "Default chips (uncontrolled)": "默认标签列表（非受控）",
   "Default expanded depth": "默认展开深度",
   "Default score (uncontrolled)": "默认分值（非受控）",

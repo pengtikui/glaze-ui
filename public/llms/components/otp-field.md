@@ -81,7 +81,7 @@ export function OTPField({ surface = 'soft', className, ...props }: OTPFieldProp
     <OTPFieldSurfaceContext.Provider value={surface}>
       <BaseOTPField.Root
         data-slot="otp-field"
-        className={cn('inline-flex items-center gap-2', className)}
+        className={cn('inline-flex max-w-full items-center gap-2', className)}
         {...props}
       />
     </OTPFieldSurfaceContext.Provider>
@@ -97,7 +97,7 @@ export function OTPFieldInput({
     <BaseOTPField.Input
       data-slot="otp-field-input"
       className={cn(
-        'h-12 w-11 rounded-inner border-0 text-center font-glaze-display text-base font-semibold text-glaze-n900 tabular-nums outline-none',
+        'h-12 w-11 min-w-0 rounded-inner border-0 text-center font-glaze-display text-base font-semibold text-glaze-n900 tabular-nums outline-none',
         surface === 'white'
           ? 'bg-glaze-n0 shadow-glaze-subtle hover:bg-glaze-n25'
           : 'bg-glaze-n25 hover:bg-glaze-n150',

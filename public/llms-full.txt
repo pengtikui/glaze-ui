@@ -998,7 +998,7 @@ Button that copies text and shows whether the copy worked.
 
 **CopyButton Props:**
 - `value: CopySource` (required) — Text to copy, or a function that returns it (sync or async) when clicked
-- `label: React.ReactNode` = `'复制'` — Default button label (text is hidden when size="icon")
+- `label: React.ReactNode` = `'复制'` — Default button label (with size="icon" it is only the accessible name)
 - `copiedLabel: React.ReactNode` = `'已复制'` — Label after a successful copy
 - `failedLabel: React.ReactNode` = `'复制失败'` — Label after a failed copy
 - `timeout: number` = `1600` — How long the copied or failed state lasts (ms)

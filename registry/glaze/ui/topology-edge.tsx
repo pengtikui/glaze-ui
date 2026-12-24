@@ -257,8 +257,8 @@ export const TopologyEdge = React.memo(function TopologyEdge({
         className="transition-opacity duration-150"
         style={{ opacity: dimmed ? 0.2 : 1 }}
       >
+        {/* No DOM id: two canvases showing the same edge would repeat it */}
         <BaseEdge
-          id={id}
           path={edgePath}
           markerStart={markerStart}
           markerEnd={markerEnd}

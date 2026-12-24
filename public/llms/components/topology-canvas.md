@@ -800,6 +800,9 @@ function TopologyCanvasInner({
     ],
   )
 
+  // React Flow derives SVG pattern and description ids from this; the default repeats on every canvas
+  const flowId = React.useId()
+
   return (
     <TopologyViewContext.Provider value={ctxValue}>
       <div
@@ -813,6 +816,7 @@ function TopologyCanvasInner({
         )}
       >
         <ReactFlow<TopologyFlowNode, TopologyFlowEdge>
+          id={flowId}
           nodes={renderedNodes}
           edges={edges}
           nodeTypes={mergedNodeTypes}
@@ -839,6 +843,7 @@ function TopologyCanvasInner({
         >
           {showGrid && (
             <Background
+              id={flowId}
               variant={BackgroundVariant.Dots}
               gap={22}
               size={1.4}

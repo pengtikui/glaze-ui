@@ -150,7 +150,7 @@ export function PaginationContent({ className, ...props }: React.ComponentProps<
   return (
     <ul
       data-slot="pagination-content"
-      className={cn('m-0 flex flex-row items-center gap-1 p-0 list-none', className)}
+      className={cn('m-0 flex flex-row flex-wrap items-center justify-center gap-1 p-0 list-none', className)}
       {...props}
     />
   )

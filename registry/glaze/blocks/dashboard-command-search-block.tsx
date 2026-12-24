@@ -368,19 +368,21 @@ export function DashboardCommandSearchBlock({
           <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
-        <SegmentedControl
-          aria-label="按资源类型筛选"
-          size="sm"
-          value={category}
-          onValueChange={setCategory}
-          options={[
-            { value: 'all', label: '全部', badge: categoryCounts.all },
-            { value: 'page', label: '页面', badge: categoryCounts.page },
-            { value: 'ticket', label: '工单', badge: categoryCounts.ticket },
-            { value: 'member', label: '成员', badge: categoryCounts.member },
-            { value: 'doc', label: '文档', badge: categoryCounts.doc },
-          ]}
-        />
+        <div className="max-w-full overflow-x-auto pb-0.5">
+          <SegmentedControl
+            aria-label="按资源类型筛选"
+            size="sm"
+            value={category}
+            onValueChange={setCategory}
+            options={[
+              { value: 'all', label: '全部', badge: categoryCounts.all },
+              { value: 'page', label: '页面', badge: categoryCounts.page },
+              { value: 'ticket', label: '工单', badge: categoryCounts.ticket },
+              { value: 'member', label: '成员', badge: categoryCounts.member },
+              { value: 'doc', label: '文档', badge: categoryCounts.doc },
+            ]}
+          />
+        </div>
       </div>
 
       <CommandPaletteBarCard

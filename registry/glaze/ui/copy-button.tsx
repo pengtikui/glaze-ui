@@ -11,7 +11,7 @@ export type CopyStatus = 'idle' | 'copying' | 'copied' | 'failed'
 export interface CopyButtonProps extends Omit<ButtonProps, 'value' | 'children'> {
   /** Text to copy, or a function that returns it (sync or async) when clicked */
   value: CopySource
-  /** Default button label (text is hidden when size="icon") */
+  /** Default button label (with size="icon" it is only the accessible name) */
   label?: React.ReactNode
   /** Label after a successful copy */
   copiedLabel?: React.ReactNode
@@ -206,7 +206,15 @@ export function CopyButton({
     )
 
   const text = status === 'copied' ? copiedLabel : status === 'failed' ? failedLabel : label
-  const iconAriaLabel = status === 'copied' ? '已复制' : status === 'failed' ? '复制失败' : '复制'
+  // An icon button shows no text, so its label becomes the accessible name
+  const iconAriaLabel =
+    typeof text === 'string'
+      ? text
+      : status === 'copied'
+        ? '已复制'
+        : status === 'failed'
+          ? '复制失败'
+          : '复制'
 
   return (
     <Button
