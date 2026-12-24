@@ -49,7 +49,7 @@ export function GroupedBarChartCard({
           </span>
         </div>
       </div>
-      <div className="min-h-60 flex-1 w-full pt-2">
+      <div className="relative mt-2 min-h-58 flex-1 w-full">
         <BarChart
           data={groups}
           xKey="label"
@@ -61,7 +61,7 @@ export function GroupedBarChartCard({
           barSize={20}
           barGap={6}
           showYAxis
-          className="h-full"
+          className="absolute inset-0 h-full"
         />
       </div>
     </Tile>

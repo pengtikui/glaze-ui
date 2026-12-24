@@ -53,7 +53,7 @@ export function HeroMetricCard({
           </span>
         )}
       </span>
-      <div className="min-h-30 flex-1 w-full">
+      <div className="relative min-h-30 flex-1 w-full">
         <AreaChart
           data={chartData}
           xKey="idx"
@@ -63,7 +63,7 @@ export function HeroMetricCard({
           showXAxis={false}
           showYAxis={false}
           margin={{ top: 8, right: 4, bottom: 2, left: 4 }}
-          className="h-full"
+          className="absolute inset-0 h-full"
         />
       </div>
       <div
