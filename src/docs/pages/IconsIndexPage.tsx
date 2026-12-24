@@ -1,6 +1,25 @@
 import * as React from 'react'
-import { ArrowRight, ArrowUpRight, Bell, CalendarBlank, GearSix, MagnifyingGlass, Moon, Sun, Wallet, X } from '@phosphor-icons/react'
-import { RiCalendarLine, RiNotification3Line, RiSearchLine, RiSettings3Line, RiWallet3Line } from '@remixicon/react'
+import { Radio as BaseRadio } from '@base-ui/react/radio'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bell,
+  CalendarBlank,
+  GearSix,
+  MagnifyingGlass,
+  SlidersHorizontal,
+  Wallet,
+  X,
+  type IconWeight,
+} from '@phosphor-icons/react'
+import {
+  RiCalendarLine,
+  RiNotification3Fill,
+  RiNotification3Line,
+  RiSearchLine,
+  RiSettings3Line,
+  RiWallet3Line,
+} from '@remixicon/react'
 import { cn } from 'cn'
 import type { KubaiIconComponent, KubaiIconProps } from 'kubai-icons-react'
 import BellKubai from 'kubai-icons-react/icons/bell'
@@ -19,6 +38,7 @@ import {
 } from 'lucide-react'
 import { KUBAI_CATEGORIES } from 'virtual:kubai-icons'
 import { Button } from '@/components/ui/button'
+import { ColorSwatch, ColorSwatchGroup } from '@/components/ui/color-swatch'
 import { CopyButton } from '@/components/ui/copy-button'
 import {
   Drawer,
@@ -34,9 +54,11 @@ import { FeatureIcon, type FeatureIconSurface } from '@/components/ui/feature-ic
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { Kbd } from '@/components/ui/kbd'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { RadioGroup } from '@/components/ui/radio-group'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
 import {
   ICON_SETS,
   ICON_SET_BY_ID,
@@ -61,13 +83,14 @@ const COPY_ZH = {
   searchPlaceholder: (name: string) => `搜索 ${name}`,
   clearSearch: '清空搜索',
   all: '全部',
-  styleAria: '样式',
-  variantAria: '画法',
-  strokeAria: '线条粗细',
-  surfaceAria: '底色',
-  sizeAria: '尺寸',
-  hueAria: '颜色',
-  backgroundAria: '切换预览背景',
+  appearance: '外观',
+  resetAppearance: '重置',
+  style: '样式',
+  variant: '效果',
+  stroke: '线条粗细',
+  surface: '底色',
+  size: '尺寸',
+  hue: '颜色',
   styles: {
     thin: '极细', light: '细', regular: '常规', bold: '粗', fill: '填充', duotone: '双色', line: '线性', layered: '立体',
   } as Record<string, string>,
@@ -102,13 +125,14 @@ const ICONS_COPY: Record<Locale, IconsCopy> = {
     searchPlaceholder: (name) => `Search ${name}`,
     clearSearch: 'Clear search',
     all: 'All',
-    styleAria: 'Style',
-    variantAria: 'Variant',
-    strokeAria: 'Stroke width',
-    surfaceAria: 'Backplate',
-    sizeAria: 'Size',
-    hueAria: 'Color',
-    backgroundAria: 'Toggle preview background',
+    appearance: 'Appearance',
+    resetAppearance: 'Reset',
+    style: 'Style',
+    variant: 'Variant',
+    stroke: 'Stroke width',
+    surface: 'Backplate',
+    size: 'Size',
+    hue: 'Color',
     styles: {
       thin: 'Thin', light: 'Light', regular: 'Regular', bold: 'Bold', fill: 'Fill', duotone: 'Duotone', line: 'Line', layered: 'Layered',
     },
@@ -150,15 +174,13 @@ const SAMPLES: Record<IconSetId, React.ReactNode[]> = {
   ],
 }
 
-const STROKES = ['1', '1.5', '1.75', '2', '2.5']
 /** Drawings of one Kubai style; the first is the default */
 const KUBAI_VARIANTS: Record<KubaiStyle, string[]> = {
   layered: ['color', 'soft'],
   duotone: [],
   line: ['outline', 'line-duo', 'fill', 'solid-tint'],
 }
-const UI_SIZES = ['16', '20', '24', '32']
-const FEATURE_SIZES = ['24', '32', '40']
+const SURFACES: FeatureIconSurface[] = ['none', 'soft', 'tinted', 'solid']
 const PAGE_SIZE = 160
 
 const jsonCache = new Map<string, unknown>()
@@ -198,15 +220,26 @@ interface Look {
   /** Drawing within a Kubai style */
   variant: string
   /** Stroke width of Lucide and of Kubai line icons */
-  stroke: string
-  size: string
+  stroke: number
+  size: number
   hue: PastelHue | 'accent'
   surface: FeatureIconSurface
 }
 
 const DEFAULT_STYLE: Record<IconSetId, string> = { phosphor: 'regular', lucide: 'outline', remix: 'line', kubai: 'layered' }
 
-function Shape({ set, markup, size, stroke }: { set: LoadedSet; markup: string; size: number; stroke: string }) {
+const defaultVariant = (id: IconSetId, style: string) => (id === 'kubai' ? (KUBAI_VARIANTS[style as KubaiStyle][0] ?? '') : '')
+
+const defaultLook = (id: IconSetId, style = DEFAULT_STYLE[id]): Look => ({
+  style,
+  variant: defaultVariant(id, style),
+  stroke: id === 'kubai' ? 2 : 1.75,
+  size: id === 'kubai' ? 32 : 24,
+  hue: 'periwinkle',
+  surface: 'soft',
+})
+
+function Shape({ set, markup, size, stroke }: { set: LoadedSet; markup: string; size: number; stroke: number }) {
   const outline =
     set.id === 'lucide'
       ? { fill: 'none', stroke: 'currentColor', strokeWidth: stroke, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
@@ -238,7 +271,7 @@ function snippet(id: IconSetId, icon: IconEntry, look: Look) {
       `hue="${look.hue}"`,
       look.surface !== 'soft' && `surface="${look.surface}"`,
       look.variant !== KUBAI_VARIANTS[style][0] && look.variant && `variant="${look.variant}"`,
-      style === 'line' && look.stroke !== '2' && `strokeWidth={${look.stroke}}`,
+      style === 'line' && look.stroke !== 2 && `strokeWidth={${look.stroke}}`,
     ]
     return `import ${name} from 'kubai-icons-react/${dir}icons/${icon.n}'
 import { FeatureIcon } from '@/components/ui/feature-icon'
@@ -248,7 +281,7 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
   const props = [
     'size={16}',
     id === 'phosphor' && look.style !== 'regular' && `weight="${look.style}"`,
-    id === 'lucide' && look.stroke !== '2' && `strokeWidth={${look.stroke}}`,
+    id === 'lucide' && look.stroke !== 2 && `strokeWidth={${look.stroke}}`,
   ]
   return `import { ${name} } from '${ICON_SET_BY_ID[id].pkg}'
 
@@ -321,25 +354,219 @@ function SetTile({
   )
 }
 
-function SwatchRow({ hue, onChange, copy, isEn }: { hue: Look['hue']; onChange: (h: PastelHue) => void; copy: IconsCopy; isEn: boolean }) {
+interface OptionTile {
+  value: string
+  label: string
+  preview: React.ReactNode
+}
+
+/** Single choice shown as tiles, each previewing a real icon with that option applied */
+function OptionTiles({
+  label,
+  value,
+  options,
+  columns,
+  onChange,
+}: {
+  label: string
+  value: string
+  options: OptionTile[]
+  columns: number
+  onChange: (value: string) => void
+}) {
+  const id = React.useId()
   return (
-    <div role="radiogroup" aria-label={copy.hueAria} className="flex items-center gap-1.5">
-      {HUE_LIST.map((h) => (
-        <button
-          key={h.id}
-          type="button"
-          role="radio"
-          aria-checked={hue === h.id}
-          aria-label={isEn ? h.en : h.cn}
-          title={isEn ? h.en : h.cn}
-          onClick={() => onChange(h.id)}
-          className={cn(
-            'glaze-hit-area relative size-5 cursor-pointer rounded-full [--glaze-hit-size:28px]',
-            hue === h.id && 'ring-2 ring-glaze-n900 ring-offset-2 ring-offset-glaze-n0',
-          )}
-          style={{ backgroundColor: h[500] }}
+    <div className="flex flex-col gap-1">
+      <span id={id} className="text-xs font-medium text-glaze-n600">
+        {label}
+      </span>
+      <RadioGroup
+        aria-labelledby={id}
+        value={value}
+        onValueChange={(next) => onChange(next as string)}
+        className="-mx-1.5 grid gap-1"
+        style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+      >
+        {options.map((option) => (
+          <BaseRadio.Root
+            key={option.value}
+            value={option.value}
+            nativeButton
+            render={<button type="button" />}
+            className="glaze-focus flex min-w-0 cursor-pointer flex-col items-center gap-0.5 rounded-item py-1.5 text-2xs font-medium text-glaze-n700 transition-colors hover:bg-glaze-n25 data-checked:bg-glaze-accent-100 data-checked:text-glaze-accent-900"
+          >
+            <span className="flex h-8 items-center justify-center">{option.preview}</span>
+            <span className="max-w-full truncate">{option.label}</span>
+          </BaseRadio.Root>
+        ))}
+      </RadioGroup>
+    </div>
+  )
+}
+
+function ValueSlider({
+  label,
+  value,
+  min,
+  max,
+  step,
+  unit = '',
+  onChange,
+}: {
+  label: string
+  value: number
+  min: number
+  max: number
+  step: number
+  unit?: string
+  onChange: (value: number) => void
+}) {
+  return (
+    <Slider
+      value={value}
+      min={min}
+      max={max}
+      step={step}
+      onValueChange={(next) => onChange(next as number)}
+      className="gap-0.5"
+    >
+      <span className="flex items-center justify-between">
+        <SliderLabel className="text-xs font-medium text-glaze-n600">{label}</SliderLabel>
+        <SliderValue className="text-xs">{() => `${value}${unit}`}</SliderValue>
+      </span>
+      <SliderControl />
+    </Slider>
+  )
+}
+
+const KUBAI_BELL: Record<KubaiStyle, KubaiIconComponent> = { layered: BellKubai, duotone: BellDuotone, line: BellLine }
+
+/** Every setting of the current library, labeled and previewed; settings a library doesn't have are left out */
+function AppearancePanel({
+  setId,
+  look,
+  copy,
+  isEn,
+  onPatch,
+  onStyle,
+  onReset,
+}: {
+  setId: IconSetId
+  look: Look
+  copy: IconsCopy
+  isEn: boolean
+  onPatch: (next: Partial<Look>) => void
+  onStyle: (style: string) => void
+  onReset: () => void
+}) {
+  const { styles, role } = ICON_SET_BY_ID[setId]
+  const kubaiStyle = setId === 'kubai' ? (look.style as KubaiStyle) : null
+  const variants = kubaiStyle ? KUBAI_VARIANTS[kubaiStyle] : []
+  // Resetting keeps the style; color and backplate only exist for feature icons
+  const defaults = defaultLook(setId, look.style)
+  const keys: (keyof Look)[] = role === 'feature' ? ['variant', 'stroke', 'size', 'hue', 'surface'] : ['stroke', 'size']
+  const changed = keys.some((key) => look[key] !== defaults[key])
+
+  const stylePreview = (style: string) => {
+    if (setId === 'phosphor') return <Bell size={22} weight={style as IconWeight} />
+    if (setId === 'remix') return style === 'fill' ? <RiNotification3Fill size={22} /> : <RiNotification3Line size={22} />
+    return <FeatureIcon icon={KUBAI_BELL[style as KubaiStyle]} hue={look.hue} surface="none" size={26} onTone="white" trigger="none" />
+  }
+
+  return (
+    <div className="flex flex-col gap-3.5">
+      <div className="flex h-6 items-center justify-between">
+        <span className="text-sm font-semibold text-glaze-n900">{copy.appearance}</span>
+        {changed && (
+          <Button size="sm" variant="ghost" onClick={onReset} className="-mr-2 h-7 px-2 text-xs">
+            {copy.resetAppearance}
+          </Button>
+        )}
+      </div>
+
+      {styles.length > 1 && (
+        <OptionTiles
+          label={copy.style}
+          value={look.style}
+          columns={Math.min(styles.length, 3)}
+          onChange={onStyle}
+          options={styles.map((v) => ({ value: v, label: copy.styles[v], preview: stylePreview(v) }))}
         />
-      ))}
+      )}
+      {kubaiStyle && variants.length > 0 && (
+        <OptionTiles
+          label={copy.variant}
+          value={look.variant}
+          columns={variants.length}
+          onChange={(variant) => onPatch({ variant })}
+          options={variants.map((v) => ({
+            value: v,
+            label: copy.variants[v],
+            preview: (
+              <FeatureIcon
+                icon={KUBAI_BELL[kubaiStyle]}
+                hue={look.hue}
+                surface="none"
+                size={24}
+                onTone="white"
+                trigger="none"
+                variant={v as KubaiIconProps['variant']}
+              />
+            ),
+          }))}
+        />
+      )}
+      {role === 'feature' && (
+        <>
+          <div className="flex flex-col gap-2">
+            <span className="text-xs font-medium text-glaze-n600">{copy.hue}</span>
+            <ColorSwatchGroup
+              size="sm"
+              aria-label={copy.hue}
+              value={look.hue}
+              onValueChange={(hue) => onPatch({ hue: hue as PastelHue })}
+              className="flex w-full flex-nowrap justify-between gap-0"
+            >
+              {HUE_LIST.map((h) => (
+                <ColorSwatch key={h.id} value={h.id} aria-label={isEn ? h.en : h.cn} title={isEn ? h.en : h.cn} className="size-4.5" />
+              ))}
+            </ColorSwatchGroup>
+          </div>
+          <OptionTiles
+            label={copy.surface}
+            value={look.surface}
+            columns={4}
+            onChange={(surface) => onPatch({ surface: surface as FeatureIconSurface })}
+            options={SURFACES.map((v) => ({
+              value: v,
+              label: copy.surfaces[v],
+              preview: (
+                <FeatureIcon
+                  icon={KUBAI_BELL[kubaiStyle ?? 'layered']}
+                  hue={look.hue}
+                  surface={v}
+                  size={16}
+                  onTone="white"
+                  trigger="none"
+                  className="rounded-item"
+                />
+              ),
+            }))}
+          />
+        </>
+      )}
+      <ValueSlider
+        label={copy.size}
+        value={look.size}
+        unit="px"
+        min={role === 'feature' ? 24 : 14}
+        max={role === 'feature' ? 40 : 32}
+        step={2}
+        onChange={(size) => onPatch({ size })}
+      />
+      {(setId === 'lucide' || kubaiStyle === 'line') && (
+        <ValueSlider label={copy.stroke} value={look.stroke} min={1} max={2.5} step={0.25} onChange={(stroke) => onPatch({ stroke })} />
+      )}
     </div>
   )
 }
@@ -350,18 +577,10 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
   const copy = ICONS_COPY[locale]
 
   const [setId, setSetId] = React.useState<IconSetId>('phosphor')
-  const [look, setLook] = React.useState<Look>({
-    style: 'regular',
-    variant: '',
-    stroke: '1.75',
-    size: '24',
-    hue: 'periwinkle',
-    surface: 'soft',
-  })
+  const [look, setLook] = React.useState<Look>(() => defaultLook('phosphor'))
   const [query, setQuery] = React.useState('')
   const [category, setCategory] = React.useState('all')
   const [limit, setLimit] = React.useState(PAGE_SIZE)
-  const [dark, setDark] = React.useState(false)
   const [selected, setSelected] = React.useState<IconEntry | null>(null)
   const [loaded, setLoaded] = React.useState<LoadedSet | null>(null)
   const [failed, setFailed] = React.useState(false)
@@ -369,17 +588,6 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
   const [, bumpKubai] = React.useReducer((n: number) => n + 1, 0)
   const searchRef = React.useRef<HTMLInputElement>(null)
   const sentinelRef = React.useRef<HTMLDivElement>(null)
-  const toolbarRef = React.useRef<HTMLDivElement>(null)
-  const [toolbarHeight, setToolbarHeight] = React.useState(60)
-
-  // The toolbar wraps to two rows for some libraries; the category list sticks right below it
-  React.useEffect(() => {
-    const node = toolbarRef.current
-    if (!node) return
-    const obs = new ResizeObserver(() => setToolbarHeight(node.offsetHeight))
-    obs.observe(node)
-    return () => obs.disconnect()
-  }, [])
 
   const meta = ICON_SET_BY_ID[setId]
   const isFeature = meta.role === 'feature'
@@ -406,12 +614,13 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
     setSetId(id)
     setCategory('all')
     setSelected(null)
-    patch({ size: id === 'kubai' ? '32' : '24', stroke: id === 'kubai' ? '2' : '1.75' })
+    const { size, stroke } = defaultLook(id)
+    patch({ size, stroke })
     selectStyle(id, ICON_SET_BY_ID[id].styles.includes(style) ? style : DEFAULT_STYLE[id])
   }
 
   function selectStyle(id: IconSetId, style: string) {
-    patch({ style, variant: id === 'kubai' ? (KUBAI_VARIANTS[style as KubaiStyle][0] ?? '') : '' })
+    patch({ style, variant: defaultVariant(id, style) })
     const url = new URL(window.location.href)
     url.searchParams.set('set', id)
     if (style === DEFAULT_STYLE[id]) url.searchParams.delete('style')
@@ -515,7 +724,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
           onTone="white"
           hover={hot}
           variant={(look.variant || undefined) as KubaiIconProps['variant']}
-          strokeWidth={kubaiStyle === 'line' ? Number(look.stroke) : undefined}
+          strokeWidth={kubaiStyle === 'line' ? look.stroke : undefined}
         />
       )
     }
@@ -527,6 +736,18 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
     setQuery('')
     setCategory('all')
   }
+
+  const appearance = (
+    <AppearancePanel
+      setId={setId}
+      look={look}
+      copy={copy}
+      isEn={isEn}
+      onPatch={patch}
+      onStyle={(style) => selectStyle(setId, style)}
+      onReset={() => setLook(defaultLook(setId, look.style))}
+    />
+  )
 
   const categoryButton = (id: string, label: string, count: number) => (
     <button
@@ -572,161 +793,106 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
         ))}
       </div>
 
-      <div
-        ref={toolbarRef}
-        className="z-30 flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-tile bg-glaze-n0 px-4 py-3 lg:sticky lg:top-19"
-      >
-        <InputGroup size="sm" className="w-full sm:w-64">
-          <InputGroupAddon>
-            <MagnifyingGlass size={16} />
-          </InputGroupAddon>
-          <InputGroupInput
-            ref={searchRef}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
-            placeholder={copy.searchPlaceholder(meta.name)}
-            aria-label={copy.searchPlaceholder(meta.name)}
-          />
-          <InputGroupAddon align="inline-end">
-            {query ? (
-              <InputGroupButton aria-label={copy.clearSearch} onClick={() => setQuery('')}>
-                <X size={14} />
-              </InputGroupButton>
-            ) : (
-              <Kbd className="hidden sm:inline-flex">/</Kbd>
-            )}
-          </InputGroupAddon>
-        </InputGroup>
-
-        {meta.styles.length > 1 && (
-          <div className="max-w-full overflow-x-auto">
-            <SegmentedControl
-              size="sm"
-              aria-label={copy.styleAria}
-              value={look.style}
-              onValueChange={(style) => selectStyle(setId, style)}
-              options={meta.styles.map((v) => ({ value: v, label: copy.styles[v] }))}
-            />
-          </div>
-        )}
-
-        {kubaiStyle && KUBAI_VARIANTS[kubaiStyle].length > 0 && (
-          <SegmentedControl
-            size="sm"
-            aria-label={copy.variantAria}
-            value={look.variant}
-            onValueChange={(variant) => patch({ variant })}
-            options={KUBAI_VARIANTS[kubaiStyle].map((v) => ({ value: v, label: copy.variants[v] }))}
-          />
-        )}
-        {(setId === 'lucide' || kubaiStyle === 'line') && (
-          <SegmentedControl
-            size="sm"
-            aria-label={copy.strokeAria}
-            value={look.stroke}
-            onValueChange={(stroke) => patch({ stroke })}
-            options={STROKES.map((v) => ({ value: v, label: v }))}
-          />
-        )}
-
-        <div className="flex grow flex-wrap items-center gap-x-4 gap-y-2.5 sm:justify-end">
-          {isFeature && (
-            <>
-              <SwatchRow hue={look.hue} onChange={(hue) => patch({ hue })} copy={copy} isEn={isEn} />
-              <SegmentedControl
-                size="sm"
-                aria-label={copy.surfaceAria}
-                value={look.surface}
-                onValueChange={(surface) => patch({ surface: surface as FeatureIconSurface })}
-                options={Object.entries(copy.surfaces).map(([value, label]) => ({ value, label }))}
-              />
-            </>
-          )}
-          <SegmentedControl
-            size="sm"
-            aria-label={copy.sizeAria}
-            value={look.size}
-            onValueChange={(size) => patch({ size })}
-            options={(isFeature ? FEATURE_SIZES : UI_SIZES).map((v) => ({ value: v, label: v }))}
-          />
-          <Button
-            size="sm"
-            variant="secondary"
-            aria-label={copy.backgroundAria}
-            aria-pressed={dark}
-            onClick={() => setDark((d) => !d)}
-            className="px-2"
-          >
-            {dark ? <Moon size={16} weight="fill" /> : <Sun size={16} weight="fill" />}
-          </Button>
-        </div>
-      </div>
-
-      <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start">
-        <aside className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 lg:hidden">
-          {categoryButton('all', copy.all, matched.length)}
-          {categories.map((c) => categoryButton(c.id, c.label, c.count))}
-        </aside>
-        <aside
-          className="sticky top-[calc(var(--toolbar-height)+96px)] hidden w-52 shrink-0 lg:block"
-          style={{ '--toolbar-height': `${toolbarHeight}px` } as React.CSSProperties}
-        >
-          <ScrollArea className="max-h-[calc(100vh-var(--toolbar-height)-116px)] rounded-tile bg-glaze-n0 [&_[data-slot=scroll-area-viewport]]:max-h-[calc(100vh-var(--toolbar-height)-116px)]">
-            <div className="flex w-52 flex-col gap-0.5 p-2.5">
+      <div className="flex min-w-0 gap-4 lg:items-start">
+        <aside className="sticky top-19 hidden max-h-[calc(100vh-92px)] w-60 shrink-0 flex-col gap-4 overflow-y-auto rounded-tile [scrollbar-width:none] lg:flex">
+          <div className="shrink-0 rounded-tile bg-glaze-n0 p-4">{appearance}</div>
+          <ScrollArea className="flex min-h-44 flex-col rounded-tile bg-glaze-n0 [&_[data-slot=scroll-area-viewport]]:h-auto [&_[data-slot=scroll-area-viewport]]:min-h-0 [&_[data-slot=scroll-area-viewport]]:flex-1">
+            <div className="flex w-60 flex-col gap-0.5 p-2.5">
               {categoryButton('all', copy.all, matched.length)}
               {categories.map((c) => categoryButton(c.id, c.label, c.count))}
             </div>
           </ScrollArea>
         </aside>
 
-        <section
-          className={cn('min-h-96 min-w-0 flex-1 rounded-tile bg-glaze-n0 p-3 text-glaze-n900 sm:p-4', dark && 'dark')}
-        >
-          {failed ? (
-            <EmptyState className="py-20">
-              <EmptyStateIcon hue="coral" />
-              <EmptyStateTitle>{copy.loadError}</EmptyStateTitle>
-              <EmptyStateActions>
-                <Button size="sm" variant="secondary" onClick={() => setAttempt((n) => n + 1)}>
-                  {copy.retry}
-                </Button>
-              </EmptyStateActions>
-            </EmptyState>
-          ) : current && list.length === 0 ? (
-            <EmptyState className="py-20">
-              <EmptyStateIcon icon={SearchKubai} />
-              <EmptyStateTitle>{copy.empty}</EmptyStateTitle>
-              <EmptyStateActions>
-                <Button size="sm" variant="secondary" onClick={reset}>
-                  {copy.reset}
-                </Button>
-              </EmptyStateActions>
-            </EmptyState>
-          ) : (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-1">
-              {current
-                ? visible.map((icon) => (
-                    <IconCell key={icon.n} icon={icon} selected={selected?.n === icon.n} onSelect={setSelected}>
-                      {(hot) => renderIcon(icon, Number(look.size), hot)}
-                    </IconCell>
-                  ))
-                : Array.from({ length: 48 }, (_, i) => (
-                    <div key={i} className="flex flex-col items-center gap-2 py-3">
-                      <Skeleton shape="box" className="size-12" />
-                      <Skeleton className="h-2.5 w-12" />
-                    </div>
-                  ))}
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          {/* The canvas color around the bar hides the icons scrolling under it */}
+          <div className="sticky top-16 z-30 -my-3 bg-glaze-canvas py-3">
+            <div className="flex items-center gap-2.5 rounded-tile bg-glaze-n0 p-3">
+              <InputGroup className="min-w-0 flex-1">
+                <InputGroupAddon>
+                  <MagnifyingGlass size={16} />
+                </InputGroupAddon>
+                <InputGroupInput
+                  ref={searchRef}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
+                  placeholder={copy.searchPlaceholder(meta.name)}
+                  aria-label={copy.searchPlaceholder(meta.name)}
+                />
+                <InputGroupAddon align="inline-end">
+                  {query ? (
+                    <InputGroupButton aria-label={copy.clearSearch} onClick={() => setQuery('')}>
+                      <X size={14} />
+                    </InputGroupButton>
+                  ) : (
+                    <Kbd className="hidden sm:inline-flex">/</Kbd>
+                  )}
+                </InputGroupAddon>
+              </InputGroup>
+              <Popover>
+                <PopoverTrigger render={<Button variant="secondary" className="lg:hidden" />}>
+                  <SlidersHorizontal size={16} weight="bold" />
+                  {copy.appearance}
+                </PopoverTrigger>
+                <PopoverContent align="end" collisionPadding={16} className="max-h-(--available-height) w-68 overflow-y-auto p-4">
+                  {appearance}
+                </PopoverContent>
+              </Popover>
             </div>
-          )}
-          {!failed && current && limit < list.length && (
-            <div ref={sentinelRef} className="flex justify-center pt-5 pb-2">
-              <Button size="sm" variant="secondary" onClick={() => setLimit((n) => n + PAGE_SIZE)}>
-                {copy.more(list.length - limit)}
-              </Button>
-            </div>
-          )}
-        </section>
+          </div>
+
+          <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:hidden">
+            {categoryButton('all', copy.all, matched.length)}
+            {categories.map((c) => categoryButton(c.id, c.label, c.count))}
+          </div>
+
+          <section className="min-h-96 min-w-0 rounded-tile bg-glaze-n0 p-3 text-glaze-n900 sm:p-4">
+            {failed ? (
+              <EmptyState className="py-20">
+                <EmptyStateIcon hue="coral" />
+                <EmptyStateTitle>{copy.loadError}</EmptyStateTitle>
+                <EmptyStateActions>
+                  <Button size="sm" variant="secondary" onClick={() => setAttempt((n) => n + 1)}>
+                    {copy.retry}
+                  </Button>
+                </EmptyStateActions>
+              </EmptyState>
+            ) : current && list.length === 0 ? (
+              <EmptyState className="py-20">
+                <EmptyStateIcon icon={SearchKubai} />
+                <EmptyStateTitle>{copy.empty}</EmptyStateTitle>
+                <EmptyStateActions>
+                  <Button size="sm" variant="secondary" onClick={reset}>
+                    {copy.reset}
+                  </Button>
+                </EmptyStateActions>
+              </EmptyState>
+            ) : (
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-1">
+                {current
+                  ? visible.map((icon) => (
+                      <IconCell key={icon.n} icon={icon} selected={selected?.n === icon.n} onSelect={setSelected}>
+                        {(hot) => renderIcon(icon, look.size, hot)}
+                      </IconCell>
+                    ))
+                  : Array.from({ length: 48 }, (_, i) => (
+                      <div key={i} className="flex flex-col items-center gap-2 py-3">
+                        <Skeleton shape="box" className="size-12" />
+                        <Skeleton className="h-2.5 w-12" />
+                      </div>
+                    ))}
+              </div>
+            )}
+            {!failed && current && limit < list.length && (
+              <div ref={sentinelRef} className="flex justify-center pt-5 pb-2">
+                <Button size="sm" variant="secondary" onClick={() => setLimit((n) => n + PAGE_SIZE)}>
+                  {copy.more(list.length - limit)}
+                </Button>
+              </div>
+            )}
+          </section>
+        </div>
       </div>
 
       <footer className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-glaze-n600">
@@ -751,7 +917,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
           {selected && (
             <DrawerBody className="flex flex-col gap-4">
               {selected.s && (
-                <div role="radiogroup" aria-label={copy.styleAria} className="grid grid-cols-3 gap-3">
+                <div role="radiogroup" aria-label={copy.style} className="grid grid-cols-3 gap-3">
                   {selected.s.map((style) => {
                     const Icon = kubaiCache[style][selected.n]
                     return (
