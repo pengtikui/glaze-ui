@@ -2,18 +2,129 @@
 
 > Stack of collapsible content panels.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/accordion`
+- Import from: `@/components/ui/accordion`
+- Exports: `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`
+- Built on: `@base-ui/react/accordion` ([Base UI docs](https://base-ui.com/react/components/accordion.md))
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/accordion.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/accordion-demo.json
 
-```bash
-npx shadcn@latest add @glaze/accordion
+## Usage
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+
+export function Example() {
+  return (
+    <Accordion defaultValue={['a']}>
+      <AccordionItem value="a">
+        <AccordionTrigger>How do I get an invoice?</AccordionTrigger>
+        <AccordionContent>
+          Request one from Order details after you pay. We email it within 1 business day.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="b">
+        <AccordionTrigger>Which payment methods do you accept?</AccordionTrigger>
+        <AccordionContent>
+          Credit card, PayPal, and Apple Pay. Business customers can pay by bank transfer.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/accordion.json`
-- **Import Path**: `@/components/ui/accordion`
-- **Exports**: `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`
-- **Base UI Primitive**: `@base-ui/react/accordion` ([Base UI Docs](https://base-ui.com/react/components/accordion))
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`
+## Examples
+
+### Multiple expanded
+
+```tsx
+import * as React from 'react'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import { Button } from '@/components/ui/button'
+
+export function Example() {
+  const [openItems, setOpenItems] = React.useState<string[]>(['network'])
+  return (
+    <div className="flex flex-col gap-3">
+      <Button size="sm" variant="secondary" onClick={() => setOpenItems(['network', 'storage'])}>
+        Expand all
+      </Button>
+      <Accordion multiple value={openItems} onValueChange={(v) => setOpenItems(v as string[])}>
+        <AccordionItem value="network">
+          <AccordionTrigger>
+            <span className="flex min-w-0 flex-col">
+              Network and edge acceleration
+              <span className="text-xs font-normal text-glaze-n600">Anycast BGP · TLS 1.3</span>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent>
+            HTTP/3 acceleration is on for all 42 edge PoPs worldwide.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="storage">
+          <AccordionTrigger>
+            <span className="flex min-w-0 flex-col">
+              Snapshot policy
+              <span className="text-xs font-normal text-glaze-n600">Incremental every 6 hours</span>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent>
+            Cross-region backups; restore in seconds.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </div>
+  )
+}
+```
+
+### Subtitles
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import { StatusPill } from '@/components/ui/status-pill'
+
+export function Example() {
+  return (
+    <Accordion defaultValue={['node-1']}>
+      <AccordionItem value="node-1">
+        <AccordionTrigger>
+          <span className="flex min-w-0 flex-col">
+            Shanghai primary cluster
+            <span className="text-xs font-normal text-glaze-n600">14 nodes online · 11ms latency</span>
+          </span>
+        </AccordionTrigger>
+        <AccordionContent>
+          <StatusPill status="normal" size="sm">Health check passed</StatusPill>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  )
+}
+```
+
+### Disabled item
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+
+export function Example() {
+  return (
+    <Accordion defaultValue={['basic']}>
+      <AccordionItem value="basic">
+        <AccordionTrigger>Basic settings</AccordionTrigger>
+        <AccordionContent>Change the instance size and backup schedule anytime.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="enterprise" disabled>
+        <AccordionTrigger>Compliance audit (Enterprise)</AccordionTrigger>
+        <AccordionContent>Not enabled</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,8 +132,8 @@ npx shadcn@latest add @glaze/accordion
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Collapsible](/llms/components/collapsible.md) | A single standalone expand/collapse section |
-| [Tabs](/llms/components/tabs.md) | Peer sections viewed one at a time |
+| [Collapsible](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/collapsible.md) | A single standalone expand/collapse section |
+| [Tabs](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tabs.md) | Peer sections viewed one at a time |
 
 ## Keyboard & Reduced Motion
 
@@ -37,29 +148,21 @@ npx shadcn@latest add @glaze/accordion
 
 ### Accordion
 
-Extends: `React.ComponentProps<typeof BaseAccordion.Root>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Accordion.Root](https://base-ui.com/react/components/accordion.md).
 
 ### AccordionItem
 
-Extends: `React.ComponentProps<typeof BaseAccordion.Item>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Accordion.Item](https://base-ui.com/react/components/accordion.md).
 
 ### AccordionTrigger
 
-Extends: `React.ComponentProps<typeof BaseAccordion.Trigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Accordion.Trigger](https://base-ui.com/react/components/accordion.md).
 
 ### AccordionContent
 
-Extends: `React.ComponentProps<typeof BaseAccordion.Panel>`
+Also takes the props of [Base UI Accordion.Panel](https://base-ui.com/react/components/accordion.md).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -70,82 +173,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--accordion-panel-height`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Accordion as BaseAccordion } from '@base-ui/react/accordion'
-import { CaretDown } from '@phosphor-icons/react'
-import { cn } from 'cn'
-
-export function Accordion({ className, ...props }: React.ComponentProps<typeof BaseAccordion.Root>) {
-  return (
-    <BaseAccordion.Root
-      data-slot="accordion"
-      className={cn('flex w-full flex-col gap-2', className)}
-      {...props}
-    />
-  )
-}
-
-export function AccordionItem({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAccordion.Item>) {
-  return (
-    <BaseAccordion.Item
-      data-slot="accordion-item"
-      className={cn(
-        'overflow-hidden rounded-inner bg-glaze-n25 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-open:bg-glaze-n150',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-/** Header row with an expand chevron on the right. */
-export function AccordionTrigger({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseAccordion.Trigger>) {
-  return (
-    <BaseAccordion.Header data-slot="accordion-header" className="flex">
-      <BaseAccordion.Trigger
-        data-slot="accordion-trigger"
-        className={cn(
-          'group flex flex-1 cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-semibold text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
-          className,
-        )}
-        {...props}
-      >
-        {children}
-        <CaretDown
-          size={16}
-          weight="bold"
-          className="shrink-0 text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
-        />
-      </BaseAccordion.Trigger>
-    </BaseAccordion.Header>
-  )
-}
-
-/** Expanded content. `className` goes on the inner content, so set padding with `px-*`, `pb-*` directly. */
-export function AccordionContent({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseAccordion.Panel>) {
-  return (
-    <BaseAccordion.Panel
-      data-slot="accordion-content"
-      className="h-(--accordion-panel-height) overflow-hidden text-sm leading-relaxed text-glaze-n700 transition-[height,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0"
-      {...props}
-    >
-      <div className={cn('px-4 pb-4', className)}>{children}</div>
-    </BaseAccordion.Panel>
-  )
-}
-```

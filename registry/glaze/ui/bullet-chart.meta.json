@@ -1,0 +1,37 @@
+{
+  "title": "BulletChart",
+  "cnTitle": "子弹图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "带三档区间与目标刻度线的子弹图，适合 SLO 与配额。",
+    "en": "Bullet chart with three qualitative ranges and a target marker for SLOs and quotas."
+  },
+  "parts": [
+    "BulletChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "KPI 达成监控：在一行紧凑空间内同时呈现实际值、目标基准线与多段区间阈值",
+      "en": "Compact single-row KPI tracking showing actual value, target benchmark line, and threshold bands together"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "meter",
+      "zh": "只需展示单一占用率，无目标线和多段背景区间",
+      "en": "Simple single utilization bar without target markers or background bands"
+    },
+    {
+      "slug": "radial-chart",
+      "zh": "要单独占一张卡片的大号仪表盘",
+      "en": "Standalone large gauge visual occupying its own tile"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

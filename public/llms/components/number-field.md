@@ -2,31 +2,204 @@
 
 > Numeric input with increment/decrement controls, bounds, and unit labels.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/number-field`
+- Import from: `@/components/ui/number-field`
+- Exports: `NumberField`, `NumberFieldScrubArea`, `NumberFieldLabel`, `NumberFieldGroup`, `NumberFieldInput`, `NumberFieldUnit`, `NumberFieldDecrement`, `NumberFieldIncrement`
+- Built on: `@base-ui/react/number-field` ([Base UI docs](https://base-ui.com/react/components/number-field.md))
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/number-field.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/number-field-demo.json
 
-```bash
-npx shadcn@latest add @glaze/number-field
+## Usage
+
+```tsx
+import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldUnit,
+} from '@/components/ui/number-field'
+
+export function Example() {
+  return (
+    <NumberField defaultValue={24} min={16} max={32}>
+      <NumberFieldGroup>
+        <NumberFieldDecrement />
+        <NumberFieldInput />
+        <NumberFieldUnit>°C</NumberFieldUnit>
+        <NumberFieldIncrement />
+      </NumberFieldGroup>
+    </NumberField>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/number-field.json`
-- **Import Path**: `@/components/ui/number-field`
-- **Exports**: `NumberField`, `NumberFieldScrubArea`, `NumberFieldLabel`, `NumberFieldGroup`, `NumberFieldInput`, `NumberFieldUnit`, `NumberFieldDecrement`, `NumberFieldIncrement`
-- **Base UI Primitive**: `@base-ui/react/number-field` ([Base UI Docs](https://base-ui.com/react/components/number-field))
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Scrub to adjust
+
+Put the label in NumberFieldScrubArea, then drag it left or right to change the value.
+
+```tsx
+import * as React from 'react'
+import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldLabel,
+  NumberFieldScrubArea,
+  NumberFieldUnit,
+} from '@/components/ui/number-field'
+
+export function Example() {
+  const [replicas, setReplicas] = React.useState<number | null>(3)
+  return (
+    <NumberField
+      value={replicas}
+      onValueChange={setReplicas}
+      min={1}
+      max={16}
+    >
+      <NumberFieldScrubArea>
+        <NumberFieldLabel>Replicas</NumberFieldLabel>
+      </NumberFieldScrubArea>
+      <NumberFieldGroup>
+        <NumberFieldDecrement />
+        <NumberFieldInput />
+        <NumberFieldUnit>nodes</NumberFieldUnit>
+        <NumberFieldIncrement />
+      </NumberFieldGroup>
+    </NumberField>
+  )
+}
+```
+
+### Formatting and steps
+
+format accepts Intl.NumberFormatOptions; step and smallStep configure increment intervals.
+
+```tsx
+import {
+  NumberField,
+  NumberFieldGroup,
+  NumberFieldLabel,
+  NumberFieldScrubArea,
+} from '@/components/ui/number-field'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap gap-4">
+      <NumberField
+        defaultValue={1200}
+        step={100}
+        format={{ style: 'currency', currency: 'CNY', maximumFractionDigits: 0 }}
+      >
+        <NumberFieldScrubArea>
+          <NumberFieldLabel>Monthly budget</NumberFieldLabel>
+        </NumberFieldScrubArea>
+        <NumberFieldGroup />
+      </NumberField>
+      <NumberField
+        defaultValue={0.75}
+        min={0}
+        max={1}
+        step={0.05}
+        format={{ style: 'percent' }}
+      >
+        <NumberFieldScrubArea>
+          <NumberFieldLabel>Zoom</NumberFieldLabel>
+        </NumberFieldScrubArea>
+        <NumberFieldGroup />
+      </NumberField>
+    </div>
+  )
+}
+```
+
+### Surfaces and disabled
+
+```tsx
+import {
+  NumberField,
+  NumberFieldGroup,
+  NumberFieldLabel,
+  NumberFieldScrubArea,
+} from '@/components/ui/number-field'
+
+export function Example() {
+  return (
+    <div className="flex gap-4">
+      <NumberField defaultValue={128} step={16}>
+        <NumberFieldScrubArea>
+          <NumberFieldLabel>Max connections</NumberFieldLabel>
+        </NumberFieldScrubArea>
+        <NumberFieldGroup surface="white" />
+      </NumberField>
+      <NumberField defaultValue={64} disabled>
+        <NumberFieldScrubArea>
+          <NumberFieldLabel>Quota</NumberFieldLabel>
+        </NumberFieldScrubArea>
+        <NumberFieldGroup surface="white" />
+      </NumberField>
+    </div>
+  )
+}
+```
+
+### Composable parts
+
+Arrange labels and step buttons freely with NumberField, NumberFieldScrubArea, NumberFieldGroup, and related parts.
+
+```tsx
+import {
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldLabel,
+  NumberField,
+  NumberFieldScrubArea,
+  NumberFieldUnit,
+} from '@/components/ui/number-field'
+
+export function Example() {
+  return (
+    <NumberField defaultValue={512} min={64} max={4096} step={64} className="w-56">
+      <div className="flex items-center justify-between">
+        <NumberFieldScrubArea>
+          <NumberFieldLabel>Memory quota</NumberFieldLabel>
+        </NumberFieldScrubArea>
+        <span className="text-xs text-glaze-n600">Drag the label</span>
+      </div>
+      <NumberFieldGroup>
+        <NumberFieldDecrement />
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-1 px-2">
+          <NumberFieldInput />
+          <NumberFieldUnit>MB</NumberFieldUnit>
+        </div>
+        <NumberFieldIncrement />
+      </NumberFieldGroup>
+    </NumberField>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
 - Numeric inputs with step and boundary constraints such as quantities, quotas, thresholds, or amounts
-- Supports arrow-key stepping, +/- buttons, and pointer scrubbing (ScrubArea)
+- Supports arrow-key stepping, +/- buttons, and pointer scrubbing (NumberFieldScrubArea)
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Slider](/llms/components/slider.md) | Dragging within a relative range without digit-by-digit precision |
-| [Input](/llms/components/input.md) | Digit strings like postal codes or reference numbers |
-| [PhoneField](/llms/components/phone-field.md) | Phone numbers |
-| [CreditCardField](/llms/components/credit-card-field.md) | Card number, expiry date, and security code |
-| [TimeField](/llms/components/time-field.md) | Entering a time of day instead of an amount |
+| [Slider](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/slider.md) | Dragging within a relative range without digit-by-digit precision |
+| [Input](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/input.md) | Digit strings like postal codes or reference numbers |
+| [PhoneField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/phone-field.md) | Phone numbers |
+| [CreditCardField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/credit-card-field.md) | Card number, expiry date, and security code |
+| [TimeField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/time-field.md) | Entering a time of day instead of an amount |
 
 ## Keyboard & Reduced Motion
 
@@ -40,23 +213,19 @@ npx shadcn@latest add @glaze/number-field
 
 ### NumberField
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### NumberFieldScrubArea
 
-Extends: `React.ComponentProps<typeof BaseNumberField.ScrubArea>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI NumberField.ScrubArea](https://base-ui.com/react/components/number-field.md).
 
 ### NumberFieldLabel
 
-Extends: `React.ComponentProps<'label'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label).
 
 ### NumberFieldGroup
 
-Extends: `React.ComponentProps<typeof BaseNumberField.Group>`
+Also takes the props of [Base UI NumberField.Group](https://base-ui.com/react/components/number-field.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -64,185 +233,27 @@ Extends: `React.ComponentProps<typeof BaseNumberField.Group>`
 
 ### NumberFieldInput
 
-Extends: `React.ComponentProps<typeof BaseNumberField.Input>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI NumberField.Input](https://base-ui.com/react/components/number-field.md).
 
 ### NumberFieldUnit
 
-Extends: `React.ComponentProps<'span'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 ### NumberFieldDecrement
 
-Extends: `React.ComponentProps<typeof BaseNumberField.Decrement>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI NumberField.Decrement](https://base-ui.com/react/components/number-field.md).
 
 ### NumberFieldIncrement
 
-Extends: `React.ComponentProps<typeof BaseNumberField.Increment>`
+Also takes the props of [Base UI NumberField.Increment](https://base-ui.com/react/components/number-field.md).
 
-Inherits standard Base UI / HTML element props.
+### Types
 
-### Data Attributes (Base UI State)
+- `NumberFieldProps` = `React.ComponentProps<typeof BaseNumberField.Root>`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-disabled` | Present when disabled |
 | `data-scrubbing` | Present while dragging the scrub area to adjust the value |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { NumberField as BaseNumberField } from '@base-ui/react/number-field'
-import { Minus, Plus } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL, PRESS_CLASS } from '@/lib/motion'
-
-export type NumberFieldProps = React.ComponentProps<typeof BaseNumberField.Root>
-
-const NumberFieldIdContext = React.createContext<string | undefined>(undefined)
-
-/** Number input with step buttons. Shows a NumberFieldGroup when children is omitted. */
-export function NumberField({ id: idProp, className, children, ...props }: NumberFieldProps) {
-  const generatedId = React.useId()
-  const id = idProp ?? generatedId
-  return (
-    <NumberFieldIdContext.Provider value={id}>
-      <BaseNumberField.Root
-        data-slot="number-field"
-        id={id}
-        className={cn('flex flex-col gap-1.5', className)}
-        {...props}
-      >
-        {children ?? <NumberFieldGroup />}
-      </BaseNumberField.Root>
-    </NumberFieldIdContext.Provider>
-  )
-}
-
-/** Drag left or right on what is inside, usually the label, to change the value. */
-export function NumberFieldScrubArea({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseNumberField.ScrubArea>) {
-  return (
-    <BaseNumberField.ScrubArea
-      data-slot="number-field-scrub-area"
-      className={cn('cursor-ew-resize select-none', className)}
-      {...props}
-    />
-  )
-}
-
-/** Names the input of the surrounding NumberField. */
-export function NumberFieldLabel({ className, ...props }: React.ComponentProps<'label'>) {
-  const id = React.useContext(NumberFieldIdContext)
-  return (
-    <label
-      data-slot="number-field-label"
-      htmlFor={id}
-      className={cn('text-sm font-semibold text-glaze-n900', className)}
-      {...props}
-    />
-  )
-}
-
-export interface NumberFieldGroupProps extends React.ComponentProps<typeof BaseNumberField.Group> {
-  /** Background: soft on white cards, white on the page background */
-  surface?: 'soft' | 'white'
-}
-
-/** Pill around the input. Holds the input between the two step buttons when children is omitted. */
-export function NumberFieldGroup({
-  surface = 'soft',
-  className,
-  children,
-  ...props
-}: NumberFieldGroupProps) {
-  return (
-    <BaseNumberField.Group
-      data-slot="number-field-group"
-      className={cn(
-        'inline-flex h-10 items-center justify-center gap-1 p-1',
-        PILL_CONTROL,
-        surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
-        className,
-      )}
-      {...props}
-    >
-      {children ?? (
-        <>
-          <NumberFieldDecrement />
-          <NumberFieldInput />
-          <NumberFieldIncrement />
-        </>
-      )}
-    </BaseNumberField.Group>
-  )
-}
-
-export function NumberFieldInput({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseNumberField.Input>) {
-  return (
-    <BaseNumberField.Input
-      data-slot="number-field-input"
-      className={cn(
-        'w-full max-w-20 min-w-10 bg-transparent text-center font-glaze-display text-base font-semibold text-glaze-n900 tabular-nums outline-none',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function NumberFieldUnit({ className, ...props }: React.ComponentProps<'span'>) {
-  return (
-    <span
-      data-slot="number-field-unit"
-      className={cn('shrink-0 text-xs font-medium text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-
-const STEP_BUTTON =
-  'glaze-hit-area inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-raised text-glaze-n900 shadow-glaze-subtle hover:bg-glaze-n50 disabled:opacity-40'
-
-export function NumberFieldDecrement({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseNumberField.Decrement>) {
-  return (
-    <BaseNumberField.Decrement
-      data-slot="number-field-decrement"
-      className={cn(STEP_BUTTON, PRESS_CLASS, 'mr-auto', className)}
-      {...props}
-    >
-      {children ?? <Minus size={14} weight="bold" />}
-    </BaseNumberField.Decrement>
-  )
-}
-
-export function NumberFieldIncrement({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseNumberField.Increment>) {
-  return (
-    <BaseNumberField.Increment
-      data-slot="number-field-increment"
-      className={cn(STEP_BUTTON, PRESS_CLASS, 'ml-auto', className)}
-      {...props}
-    >
-      {children ?? <Plus size={14} weight="bold" />}
-    </BaseNumberField.Increment>
-  )
-}
-```

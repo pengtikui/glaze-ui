@@ -1,0 +1,27 @@
+{
+  "exportName": "AiMeetingNotesBlock",
+  "title": {
+    "zh": "AI 会议纪要",
+    "en": "AI Meeting Notes"
+  },
+  "category": "ai",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "要点、待办与逐字稿。",
+    "en": "Key points, action items, and a transcript."
+  },
+  "highlights": [
+    {
+      "zh": "点要点跳到录音对应位置",
+      "en": "Key points jump to their moment in the recording"
+    },
+    {
+      "zh": "说话人配色的时间轴",
+      "en": "Timeline colored by speaker"
+    },
+    {
+      "zh": "逐字稿跟随播放高亮并可搜索",
+      "en": "Searchable transcript that follows playback"
+    }
+  ]
+}

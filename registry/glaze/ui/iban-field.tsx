@@ -1,6 +1,6 @@
 import * as React from 'react'
 import type { Input as BaseInput } from '@base-ui/react/input'
-import { Bank } from '@phosphor-icons/react'
+import { BankIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   INPUT_GROUP_CONTROL,
@@ -46,8 +46,11 @@ export interface IbanFieldProps
   id?: string
   /** Identifies the field when a form is submitted */
   name?: string
+  /** Disables the field */
   disabled?: boolean
+  /** Makes the value read-only */
   readOnly?: boolean
+  /** Requires a value before the form can be submitted */
   required?: boolean
 }
 
@@ -194,7 +197,7 @@ export function IbanFieldCountry({ className, children, ...props }: InputGroupAd
             {getFlag(country)}
           </span>
         ) : (
-          <Bank size={16} aria-hidden />
+          <BankIcon size={16} aria-hidden />
         ))}
     </InputGroupAddon>
   )

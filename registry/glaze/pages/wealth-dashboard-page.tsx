@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowsLeftRight, CalendarCheck, ChartLineUp, Wallet } from '@phosphor-icons/react'
+import { ArrowsLeftRightIcon, CalendarCheckIcon, ChartLineUpIcon, WalletIcon } from '@phosphor-icons/react'
 import { FinancePnlJournalBlock } from '@/components/blocks/finance-pnl-journal-block'
 import { FinanceTransferFxBlock } from '@/components/blocks/finance-transfer-fx-block'
 import { PortfolioOverviewBlock } from '@/components/blocks/portfolio-overview-block'
@@ -115,7 +115,7 @@ export function WealthDashboardPage() {
   const parsedAmount = Number(amount)
   const amountValid = Number.isFinite(parsedAmount) && parsedAmount > 0
 
-  const submitTransfer = (event: React.FormEvent) => {
+  const submitTransfer = (event: React.SubmitEvent) => {
     event.preventDefault()
     if (!amountValid) return
     toast({
@@ -143,7 +143,7 @@ export function WealthDashboardPage() {
               <DialogTrigger
                 render={
                   <Button variant="secondary">
-                    <ArrowsLeftRight size={16} weight="bold" />
+                    <ArrowsLeftRightIcon size={16} weight="bold" />
                     <span>银证转账</span>
                   </Button>
                 }
@@ -196,7 +196,7 @@ export function WealthDashboardPage() {
               variant="primary"
               onClick={() => toast({ title: '正在打开交易终端', status: 'info' })}
             >
-              <ChartLineUp size={16} weight="bold" />
+              <ChartLineUpIcon size={16} weight="bold" />
               <span>去交易</span>
             </Button>
           </div>
@@ -209,9 +209,9 @@ export function WealthDashboardPage() {
             value={view}
             onValueChange={setView}
             options={[
-              { value: 'overview', label: '资产总览', icon: <Wallet size={14} weight="bold" /> },
-              { value: 'journal', label: '收益日历', icon: <CalendarCheck size={14} weight="bold" /> },
-              { value: 'transfer', label: '转账与汇兑', icon: <ArrowsLeftRight size={14} weight="bold" /> },
+              { value: 'overview', label: '资产总览', icon: <WalletIcon size={14} weight="bold" /> },
+              { value: 'journal', label: '收益日历', icon: <CalendarCheckIcon size={14} weight="bold" /> },
+              { value: 'transfer', label: '转账与汇兑', icon: <ArrowsLeftRightIcon size={14} weight="bold" /> },
             ]}
           />
         </div>

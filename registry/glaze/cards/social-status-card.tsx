@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { ArrowUpRight } from '@phosphor-icons/react'
+import { ArrowUpRightIcon } from '@phosphor-icons/react'
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
@@ -19,7 +19,7 @@ export interface SocialStatusCardProps extends CardTileProps {
   activity: string
   /** Activity subtitle, e.g. M83 · Hurry Up, We're Dreaming */
   detail?: string
-  /** Duration or viewer count, e.g. 24m so far / 1.4K watching */
+  /** Duration or viewer count, e.g. 24m so far / 1.4K watching; omit to hide it */
   elapsed?: string
   /** Custom icon override */
   icon?: React.ReactNode
@@ -61,13 +61,13 @@ export function SocialStatusCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <SocialPlatformBadge platform={platform} size="sm" icon={icon} />
-          <span className="truncate text-[12px] font-semibold" style={{ color: theme.soft }}>
+          <span className="truncate text-xs font-medium" style={{ color: theme.soft }}>
             {platformName ?? preset.label}
           </span>
         </div>
 
         <span
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-semibold whitespace-nowrap"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap"
           style={{
             backgroundColor:
               status === 'error'
@@ -86,21 +86,23 @@ export function SocialStatusCard({
       </div>
 
       <div className="flex min-w-0 flex-col gap-1">
-        <div className="line-clamp-2 font-glaze-display text-[22px] leading-snug font-semibold tracking-[-0.02em]">
+        <div className="line-clamp-2 font-glaze-display text-xl leading-snug font-semibold tracking-tight">
           {activity}
         </div>
         {detail && (
-          <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+          <div className="truncate text-xs" style={{ color: theme.soft }}>
             {detail}
           </div>
         )}
       </div>
 
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
-          {elapsed ?? '刚刚更新'}
-        </span>
-        {href && <ArrowUpRight size={15} weight="bold" className="shrink-0" style={{ color: theme.ink }} />}
+        {elapsed && (
+          <span className="truncate font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
+            {elapsed}
+          </span>
+        )}
+        {href && <ArrowUpRightIcon size={15} weight="bold" className="ml-auto shrink-0" style={{ color: theme.ink }} />}
       </div>
     </Tile>
   )

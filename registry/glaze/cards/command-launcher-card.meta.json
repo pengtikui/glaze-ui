@@ -1,0 +1,13 @@
+{
+  "code": "W13",
+  "componentName": "CommandLauncherCard",
+  "name": {
+    "zh": "命令搜索",
+    "en": "Command Search"
+  },
+  "slots": {
+    "zh": "卡片内模糊命令筛选与触发",
+    "en": "Inline fuzzy command filtering and execution"
+  },
+  "domain": "controls"
+}

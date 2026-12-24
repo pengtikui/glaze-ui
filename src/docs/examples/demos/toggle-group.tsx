@@ -1,11 +1,11 @@
 import * as React from 'react'
 import {
-  TextAlignCenter,
-  TextAlignLeft,
-  TextAlignRight,
-  TextB,
-  TextItalic,
-  TextUnderline,
+  TextAlignCenterIcon,
+  TextAlignLeftIcon,
+  TextAlignRightIcon,
+  TextBIcon,
+  TextItalicIcon,
+  TextUnderlineIcon,
 } from '@phosphor-icons/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
@@ -14,9 +14,9 @@ function ToggleGroupHeroDemo() {
   const [align, setAlign] = React.useState<string[]>(['left'])
   return (
     <ToggleGroup value={align} onValueChange={setAlign}>
-      <ToggleGroupItem value="left" aria-label="左对齐"><TextAlignLeft size={16} /></ToggleGroupItem>
-      <ToggleGroupItem value="center" aria-label="居中"><TextAlignCenter size={16} /></ToggleGroupItem>
-      <ToggleGroupItem value="right" aria-label="右对齐"><TextAlignRight size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="left" aria-label="左对齐"><TextAlignLeftIcon size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="center" aria-label="居中"><TextAlignCenterIcon size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="right" aria-label="右对齐"><TextAlignRightIcon size={16} /></ToggleGroupItem>
     </ToggleGroup>
   )
 }
@@ -27,13 +27,13 @@ function ToggleGroupMultipleDemo() {
     <div className="flex flex-col items-center gap-3">
       <ToggleGroup multiple value={styles} onValueChange={setStyles}>
         <ToggleGroupItem value="bold" aria-label="加粗">
-          <TextB size={16} weight="bold" />
+          <TextBIcon size={16} weight="bold" />
         </ToggleGroupItem>
         <ToggleGroupItem value="italic" aria-label="斜体">
-          <TextItalic size={16} weight="bold" />
+          <TextItalicIcon size={16} weight="bold" />
         </ToggleGroupItem>
         <ToggleGroupItem value="underline" aria-label="下划线">
-          <TextUnderline size={16} weight="bold" />
+          <TextUnderlineIcon size={16} weight="bold" />
         </ToggleGroupItem>
       </ToggleGroup>
     </div>
@@ -43,15 +43,15 @@ function ToggleGroupMultipleDemo() {
 const demo: ComponentDemoGroup = {
   hero: {
     render: () => <ToggleGroupHeroDemo />,
-    code: `import { TextAlignCenter, TextAlignLeft, TextAlignRight } from '@phosphor-icons/react'
+    code: `import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon } from '@phosphor-icons/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 export function Example() {
   return (
     <ToggleGroup defaultValue={['left']}>
-      <ToggleGroupItem value="left" aria-label="左对齐"><TextAlignLeft size={16} /></ToggleGroupItem>
-      <ToggleGroupItem value="center" aria-label="居中"><TextAlignCenter size={16} /></ToggleGroupItem>
-      <ToggleGroupItem value="right" aria-label="右对齐"><TextAlignRight size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="left" aria-label="左对齐"><TextAlignLeftIcon size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="center" aria-label="居中"><TextAlignCenterIcon size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="right" aria-label="右对齐"><TextAlignRightIcon size={16} /></ToggleGroupItem>
     </ToggleGroup>
   )
 }`,
@@ -63,16 +63,16 @@ export function Example() {
       minHeight: 160,
       render: () => <ToggleGroupMultipleDemo />,
       code: `import * as React from 'react'
-import { TextB, TextItalic, TextUnderline } from '@phosphor-icons/react'
+import { TextBIcon, TextItalicIcon, TextUnderlineIcon } from '@phosphor-icons/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 export function Example() {
   const [styles, setStyles] = React.useState(['bold', 'underline'])
   return (
     <ToggleGroup multiple value={styles} onValueChange={setStyles}>
-      <ToggleGroupItem value="bold" aria-label="加粗"><TextB size={16} /></ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="斜体"><TextItalic size={16} /></ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="下划线"><TextUnderline size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="bold" aria-label="加粗"><TextBIcon size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="italic" aria-label="斜体"><TextItalicIcon size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="underline" aria-label="下划线"><TextUnderlineIcon size={16} /></ToggleGroupItem>
     </ToggleGroup>
   )
 }`,
@@ -116,13 +116,13 @@ export function Example() {
             <ToggleGroupItem value="30d">30 天</ToggleGroupItem>
           </ToggleGroup>
           <ToggleGroup orientation="vertical" size="sm" defaultValue={['left']} className="flex-col rounded-inner">
-            <ToggleGroupItem value="left" aria-label="左对齐"><TextAlignLeft size={15} /></ToggleGroupItem>
-            <ToggleGroupItem value="center" aria-label="居中"><TextAlignCenter size={15} /></ToggleGroupItem>
-            <ToggleGroupItem value="right" aria-label="右对齐"><TextAlignRight size={15} /></ToggleGroupItem>
+            <ToggleGroupItem value="left" aria-label="左对齐"><TextAlignLeftIcon size={15} /></ToggleGroupItem>
+            <ToggleGroupItem value="center" aria-label="居中"><TextAlignCenterIcon size={15} /></ToggleGroupItem>
+            <ToggleGroupItem value="right" aria-label="右对齐"><TextAlignRightIcon size={15} /></ToggleGroupItem>
           </ToggleGroup>
         </div>
       ),
-      code: `import { TextAlignCenter, TextAlignLeft, TextAlignRight } from '@phosphor-icons/react'
+      code: `import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon } from '@phosphor-icons/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 export function Example() {
@@ -133,9 +133,9 @@ export function Example() {
         <ToggleGroupItem value="7d">7 天</ToggleGroupItem>
       </ToggleGroup>
       <ToggleGroup orientation="vertical" size="sm" defaultValue={['left']} className="flex-col rounded-inner">
-        <ToggleGroupItem value="left" aria-label="左对齐"><TextAlignLeft size={15} /></ToggleGroupItem>
-        <ToggleGroupItem value="center" aria-label="居中"><TextAlignCenter size={15} /></ToggleGroupItem>
-        <ToggleGroupItem value="right" aria-label="右对齐"><TextAlignRight size={15} /></ToggleGroupItem>
+        <ToggleGroupItem value="left" aria-label="左对齐"><TextAlignLeftIcon size={15} /></ToggleGroupItem>
+        <ToggleGroupItem value="center" aria-label="居中"><TextAlignCenterIcon size={15} /></ToggleGroupItem>
+        <ToggleGroupItem value="right" aria-label="右对齐"><TextAlignRightIcon size={15} /></ToggleGroupItem>
       </ToggleGroup>
     </div>
   )

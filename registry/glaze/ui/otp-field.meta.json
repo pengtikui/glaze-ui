@@ -1,0 +1,65 @@
+{
+  "title": "OTPField",
+  "cnTitle": "验证码输入框",
+  "category": "inputs",
+  "kind": "base-ui",
+  "baseUiSlug": "otp-field",
+  "baseUiPackage": "@base-ui/react/otp-field",
+  "description": {
+    "zh": "分格的验证码输入框，支持粘贴。",
+    "en": "Segmented verification code input with paste support."
+  },
+  "parts": [
+    "OTPField",
+    "OTPFieldInput",
+    "OTPFieldSeparator"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-filled",
+      "zh": "该槽位已输入字符",
+      "en": "Present when the slot contains a character"
+    },
+    {
+      "attr": "data-focused",
+      "zh": "该槽位处于聚焦激活态",
+      "en": "Present when the slot is focused"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "短信验证码、TOTP 动态口令、邀请码等固定位数的分格输入",
+      "en": "Fixed-length segmented entry for SMS codes, TOTP passcodes, or invite codes"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "password-field",
+      "zh": "登录密码等长度不固定的保密内容",
+      "en": "Sign-in passwords and other variable-length secrets"
+    },
+    {
+      "slug": "input",
+      "zh": "长度不固定的普通文本",
+      "en": "Plain variable-length text"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / →",
+      "zh": "在输入格间移动光标",
+      "en": "Move the cursor between slots"
+    },
+    {
+      "key": "Backspace",
+      "zh": "删除当前位并退一格，当前格为空时删除前一位。后续数字前移",
+      "en": "Delete the current digit and move back. In an empty slot, delete the previous digit. The remaining digits shift left"
+    },
+    {
+      "key": "⌘V / Ctrl+V",
+      "zh": "粘贴整段验证码，自动分填到各格",
+      "en": "Paste a code across the slots"
+    }
+  ]
+}

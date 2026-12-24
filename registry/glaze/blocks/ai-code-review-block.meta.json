@@ -1,0 +1,27 @@
+{
+  "exportName": "AiCodeReviewBlock",
+  "title": {
+    "zh": "代码审查",
+    "en": "Code Review"
+  },
+  "category": "ai",
+  "tone": "ink",
+  "description": {
+    "zh": "逐处查看 AI 改动，采纳后合并。",
+    "en": "Go through AI changes one at a time, then merge."
+  },
+  "highlights": [
+    {
+      "zh": "文件树",
+      "en": "File tree"
+    },
+    {
+      "zh": "逐处采纳",
+      "en": "Accept or reject each change"
+    },
+    {
+      "zh": "审查进度",
+      "en": "Review progress"
+    }
+  ]
+}

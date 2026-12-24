@@ -1,13 +1,18 @@
-import { Thermometer } from '@phosphor-icons/react'
+import { ThermometerIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface DiskTempCardProps extends CardTileProps {
+  /** Caption in the card header */
   label: string
+  /** Current temperature in degrees Celsius */
   tempC: number
+  /** Temperature in degrees Celsius at which the gauge is full */
   maxC?: number
+  /** Device name under the temperature */
   device: string
+  /** Card background */
   tone?: TileTone
 }
 
@@ -26,17 +31,17 @@ export function DiskTempCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="disk-temp-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+        <span className="text-sm font-medium" style={{ color: theme.soft }}>
           {label}
         </span>
-        <Thermometer size={18} weight="bold" style={{ color: theme.accent }} />
+        <ThermometerIcon size={18} weight="bold" style={{ color: theme.accent }} />
       </div>
       <div className="flex items-center justify-between">
         <div>
-          <div className="font-glaze-display text-[48px] leading-none font-bold">
+          <div className="font-glaze-display text-5xl leading-none font-bold">
             {tempC}°
           </div>
-          <div className="mt-1 text-[12px]" style={{ color: theme.soft }}>
+          <div className="mt-1 text-xs" style={{ color: theme.soft }}>
             {device}
           </div>
         </div>

@@ -1,6 +1,5 @@
 import * as React from 'react'
-import { cn } from 'cn'
-import { Cube } from '@phosphor-icons/react'
+import { CubeIcon } from '@phosphor-icons/react'
 import { ItemIcon } from '@/components/ui/item-icon'
 import {
   KeyValueItem,
@@ -13,13 +12,21 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
 export interface ObjectDetailCardProps extends CardTileProps {
+  /** Name of the object */
   name: string
+  /** Line under the name */
   subtitle: string
+  /** Status color of the pill */
   status: Status
+  /** Text of the status pill; the default label of the status without it */
   statusLabel?: string
+  /** Icon before the name; a cube without it */
   icon?: React.ReactNode
+  /** Color of the icon background */
   iconHue?: Hue
+  /** Label and value pairs laid out in a grid */
   fields: { label: string; value: string }[]
+  /** Card background */
   tone?: TileTone
 }
 
@@ -41,11 +48,11 @@ export function ObjectDetailCard({
     <Tile size={size} tone={tone} data-slot="object-detail-card" className={className} {...props}>
       <div className="flex items-center gap-3">
         <ItemIcon hue={iconHue} size="md" className="w-10 h-10 rounded-item">
-          {icon ?? <Cube />}
+          {icon ?? <CubeIcon />}
         </ItemIcon>
         <span className="flex-1 min-w-0 flex flex-col gap-0.5">
-          <span className="text-[17px] font-bold truncate">{name}</span>
-          <span className="text-[12px] truncate" style={{ color: theme.soft }}>
+          <span className="text-base font-semibold truncate">{name}</span>
+          <span className="text-xs truncate" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         </span>

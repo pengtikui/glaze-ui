@@ -1,0 +1,27 @@
+{
+  "exportName": "DataManagementBlock",
+  "title": {
+    "zh": "数据管理",
+    "en": "CRUD Data Management Block"
+  },
+  "category": "dashboard",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "带指标、表格、详情抽屉、新建和删除的增删改查界面。",
+    "en": "Full CRUD interface with KPI summary, data table, detail drawer, create modal, and delete confirmation."
+  },
+  "highlights": [
+    {
+      "zh": "排序、搜索、筛选、列显隐与行选择",
+      "en": "Sorting, search, faceted filters, column toggles, and row selection"
+    },
+    {
+      "zh": "右侧 Drawer 详情检查与一键审批",
+      "en": "Right-side Drawer inspection with one-click approval"
+    },
+    {
+      "zh": "新建表单校验 + 删除二次确认",
+      "en": "Validated creation form and two-step delete confirmation"
+    }
+  ]
+}

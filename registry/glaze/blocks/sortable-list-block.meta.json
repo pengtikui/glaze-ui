@@ -1,0 +1,27 @@
+{
+  "exportName": "SortableListBlock",
+  "title": {
+    "zh": "排序清单",
+    "en": "Sortable Priority List"
+  },
+  "category": "workspace",
+  "tone": "sky",
+  "description": {
+    "zh": "拖拽调整优先级的清单，按容量自动划线。",
+    "en": "Drag-to-prioritize backlog list with automatic capacity cutoff line."
+  },
+  "highlights": [
+    {
+      "zh": "手柄拖拽排序 + 序号实时更新",
+      "en": "Drag-handle reordering with live rank updates"
+    },
+    {
+      "zh": "容量占用与承诺/候补自动划线",
+      "en": "Capacity utilization with committed vs. stretch cutoff line"
+    },
+    {
+      "zh": "按影响力排序、恢复与保存",
+      "en": "Sort by impact, reset, and save actions"
+    }
+  ]
+}

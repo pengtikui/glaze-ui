@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { ArrowsLeftRight } from '@phosphor-icons/react'
+import { ArrowsLeftRightIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   InputGroup,
@@ -29,17 +29,21 @@ export interface CurrencyConverterState {
 }
 
 export interface CurrencyConverterCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
+  /** Currencies offered in both selects, with their rates */
   currencies: CurrencyConverterCurrency[]
   /** Initial source currency code. */
   defaultFrom: string
   /** Initial target currency code. */
   defaultTo: string
+  /** Amount entered at first */
   defaultAmount?: number
   /** Quote timestamp caption (e.g. `Updated 14:32`). */
   updatedAt?: string
   /** Fired whenever the amount or either currency changes. */
   onChange?: (state: CurrencyConverterState) => void
+  /** Card background */
   tone?: TileTone
 }
 
@@ -108,11 +112,11 @@ export function CurrencyConverterCard({
   return (
     <Tile size={size} tone={tone} className={cn('gap-3', className)} data-slot="currency-converter-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
+        <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
           {title}
         </span>
         {updatedAt && (
-          <span className="shrink-0 text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
+          <span className="shrink-0 text-xs whitespace-nowrap" style={{ color: theme.soft }}>
             {updatedAt}
           </span>
         )}
@@ -163,7 +167,7 @@ export function CurrencyConverterCard({
             className={pastel ? 'hover:brightness-95' : undefined}
             style={pastel ? { backgroundColor: glass(0.7), color: theme.ink } : undefined}
           >
-            <ArrowsLeftRight size={16} weight="bold" />
+            <ArrowsLeftRightIcon size={16} weight="bold" />
           </Button>
           <div className="min-w-0 flex-1">
             <Select
@@ -188,18 +192,18 @@ export function CurrencyConverterCard({
 
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <div className="flex min-w-0 items-baseline gap-1.5">
-          <span className="truncate font-glaze-display text-[32px] leading-10 font-bold tracking-[-0.03em] tabular-nums">
+          <span className="truncate font-glaze-display text-3xl leading-10 font-bold tracking-tight tabular-nums">
             {formatAmount(result)}
           </span>
           <span
-            className="shrink-0 font-glaze-mono text-[14px] font-bold"
+            className="shrink-0 font-glaze-mono text-sm font-semibold"
             style={{ color: theme.soft }}
           >
             {to}
           </span>
         </div>
         <span
-          className="shrink-0 font-glaze-mono text-[12px] whitespace-nowrap tabular-nums"
+          className="shrink-0 font-glaze-mono text-xs whitespace-nowrap tabular-nums"
           style={{ color: theme.soft }}
         >
           1 {from} = {formatRate(unitRate)} {to}

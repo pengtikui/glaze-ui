@@ -1,0 +1,27 @@
+{
+  "exportName": "FinancePnlJournalBlock",
+  "title": {
+    "zh": "交易复盘与收益日历",
+    "en": "Trading Review & PnL Journal"
+  },
+  "category": "finance",
+  "tone": "mint",
+  "description": {
+    "zh": "月度红绿收益日历、持仓明细、储蓄目标与胜率回撤摘要。",
+    "en": "Monthly profit/loss calendar, holdings breakdown, savings goal, and win-rate summary."
+  },
+  "highlights": [
+    {
+      "zh": "月度切换联动收益热力与胜率指标",
+      "en": "Month switcher updates PnL heatmap and win-rate metrics"
+    },
+    {
+      "zh": "遵循红涨绿跌规范展示盈亏分布",
+      "en": "Follows trend color conventions for daily profit and loss"
+    },
+    {
+      "zh": "整合持仓仓位占比与目标储蓄进度",
+      "en": "Combines position weights with savings goal progress"
+    }
+  ]
+}

@@ -10,11 +10,12 @@ export interface TripItineraryCardProps extends CardTileProps {
   title: string
   /** Dates and number of travelers */
   subtitle?: string
+  /** Days of the trip, one tab each */
   days: TripDay[]
 }
 
 export interface TripDay {
-  /** Short label on the tab, such as `周五` */
+  /** Short label on the tab, such as `Fri` */
   label: string
   stops: TripStop[]
 }

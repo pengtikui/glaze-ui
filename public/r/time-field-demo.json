@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-field-demo",
+  "type": "registry:component",
+  "title": "TimeField examples",
+  "description": "Usage examples for TimeField: basic usage; Limits; 12-hour clock; With seconds; Working hours.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/field",
+    "@glaze/input",
+    "@glaze/style",
+    "@glaze/time-field"
+  ],
+  "categories": [
+    "examples",
+    "datetime"
+  ],
+  "files": [
+    {
+      "path": "examples/time-field/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/time-field/usage.tsx",
+      "content": "import { ClockIcon } from '@phosphor-icons/react'\nimport { Field, FieldLabel } from '@/components/ui/field'\nimport { InputGroupAddon } from '@/components/ui/input'\nimport { TimeField, TimeFieldClear, TimeFieldSegments } from '@/components/ui/time-field'\n\nexport function Example() {\n  return (\n    <Field className=\"max-w-56\">\n      <FieldLabel>Reminder</FieldLabel>\n      <TimeField defaultValue=\"09:30\">\n        <InputGroupAddon>\n          <ClockIcon size={15} />\n        </InputGroupAddon>\n        <TimeFieldSegments />\n        <TimeFieldClear />\n      </TimeField>\n    </Field>\n  )\n}\n"
+    },
+    {
+      "path": "examples/time-field/range.tsx",
+      "type": "registry:component",
+      "target": "components/examples/time-field/range.tsx",
+      "content": "import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'\nimport { TimeField } from '@/components/ui/time-field'\n\nexport function Example() {\n  return (\n    <Field validationMode=\"onBlur\" className=\"max-w-56\">\n      <FieldLabel>Arrival time</FieldLabel>\n      <TimeField name=\"arrival\" min=\"10:00\" max=\"21:30\" defaultValue=\"18:00\" required />\n      <FieldDescription>10:00 – 21:30</FieldDescription>\n      <FieldError match=\"rangeUnderflow\">Opens at 10:00</FieldError>\n      <FieldError match=\"rangeOverflow\">Last entry at 21:30</FieldError>\n      <FieldError match=\"customError\" />\n    </Field>\n  )\n}\n"
+    },
+    {
+      "path": "examples/time-field/hour-cycle.tsx",
+      "type": "registry:component",
+      "target": "components/examples/time-field/hour-cycle.tsx",
+      "content": "import { TimeField } from '@/components/ui/time-field'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap gap-3\">\n      <TimeField aria-label=\"Meeting time (Chinese)\" locale=\"zh-CN\" hourCycle={12} defaultValue=\"15:30\" className=\"w-40\" />\n      <TimeField\n        aria-label=\"Meeting time\"\n        hourCycle={12}\n        locale=\"en-US\"\n        defaultValue=\"15:30\"\n        className=\"w-40\"\n      />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/time-field/seconds.tsx",
+      "type": "registry:component",
+      "target": "components/examples/time-field/seconds.tsx",
+      "content": "import { TimeField } from '@/components/ui/time-field'\n\nexport function Example() {\n  return (\n    <TimeField\n      aria-label=\"Clip start\"\n      granularity=\"second\"\n      defaultValue=\"00:12:45\"\n      className=\"w-36\"\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/time-field/controlled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/time-field/controlled.tsx",
+      "content": "import * as React from 'react'\nimport { Field, FieldLabel } from '@/components/ui/field'\nimport { TimeField } from '@/components/ui/time-field'\n\nconst toMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5))\n\nexport function Example() {\n  const [start, setStart] = React.useState<string | null>('09:00')\n  const [end, setEnd] = React.useState<string | null>('17:30')\n  const minutes = start && end ? (toMinutes(end) - toMinutes(start) + 1440) % 1440 : null\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-3\">\n      <div className=\"flex gap-3\">\n        <Field>\n          <FieldLabel>Start</FieldLabel>\n          <TimeField value={start} onValueChange={setStart} />\n        </Field>\n        <Field>\n          <FieldLabel>End</FieldLabel>\n          <TimeField value={end} onValueChange={setEnd} />\n        </Field>\n      </div>\n      <span className=\"text-sm text-glaze-n600\">\n        {minutes === null ? 'No shift' : `${Math.floor(minutes / 60)} h ${minutes % 60} min in total`}\n      </span>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

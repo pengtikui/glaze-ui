@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { DownloadSimple, Images } from '@phosphor-icons/react'
+import { DownloadSimpleIcon, ImagesIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Lightbox, LightboxActions, LightboxTrigger } from '@/components/ui/lightbox'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
@@ -61,7 +61,7 @@ function LightboxControlledDemo() {
             setOpen(true)
           }}
         >
-          <Images size={16} weight="bold" />
+          <ImagesIcon size={16} weight="bold" />
           从头看
         </Button>
       </div>
@@ -92,12 +92,18 @@ function LightboxActionsDemo() {
           nativeButton={false}
           render={<a href={PHOTOS[3 + value].src} download />}
         >
-          <DownloadSimple size={18} weight="bold" />
+          <DownloadSimpleIcon size={18} weight="bold" />
         </Button>
       </LightboxActions>
     </Lightbox>
   )
 }
+
+const PHOTOS_CODE = `const photos = [
+  { src: '/photos/sunrise.svg', alt: '群山日出', caption: '莫干山顶，清晨 5:40', width: 2400, height: 1600 },
+  { src: '/photos/lake.svg', alt: '湖上帆船', caption: '太湖帆船，风力 3 级', width: 2400, height: 1600 },
+  { src: '/photos/forest.svg', alt: '松林', caption: '下山路上的松林', width: 1600, height: 2400 },
+]`
 
 const demo: ComponentDemoGroup = {
   hero: {
@@ -105,11 +111,7 @@ const demo: ComponentDemoGroup = {
     render: () => <LightboxHeroDemo />,
     code: `import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'
 
-const photos = [
-  { src: '/photos/sunrise.svg', alt: '群山日出', caption: '莫干山顶，清晨 5:40', width: 2400, height: 1600 },
-  { src: '/photos/lake.svg', alt: '湖上帆船', caption: '太湖帆船，风力 3 级', width: 2400, height: 1600 },
-  { src: '/photos/forest.svg', alt: '松林', caption: '下山路上的松林', width: 1600, height: 2400 },
-]
+${PHOTOS_CODE}
 
 export function Example() {
   return (
@@ -139,9 +141,11 @@ export function Example() {
       minHeight: 260,
       render: () => <LightboxControlledDemo />,
       code: `import * as React from 'react'
-import { Images } from '@phosphor-icons/react'
+import { ImagesIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'
+
+${PHOTOS_CODE}
 
 export function Example() {
   const [open, setOpen] = React.useState(false)
@@ -149,23 +153,26 @@ export function Example() {
 
   return (
     <Lightbox open={open} onOpenChange={setOpen} value={value} onValueChange={setValue} loop>
-      <div className="grid grid-cols-3 gap-3">
-        {photos.map((photo) => (
-          <LightboxTrigger key={photo.src} href={photo.src} caption={photo.caption}>
-            <img src={photo.src} alt={photo.alt} className="aspect-square w-full object-cover" />
-          </LightboxTrigger>
-        ))}
+      <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-3 gap-3">
+          {photos.map((photo) => (
+            <LightboxTrigger key={photo.src} href={photo.src} caption={photo.caption}>
+              <img src={photo.src} alt={photo.alt} className="aspect-square w-full object-cover" />
+            </LightboxTrigger>
+          ))}
+        </div>
+        <Button
+          variant="secondary"
+          className="self-start"
+          onClick={() => {
+            setValue(0)
+            setOpen(true)
+          }}
+        >
+          <ImagesIcon size={16} weight="bold" />
+          从头看
+        </Button>
       </div>
-      <Button
-        variant="secondary"
-        onClick={() => {
-          setValue(0)
-          setOpen(true)
-        }}
-      >
-        <Images size={16} weight="bold" />
-        从头看
-      </Button>
     </Lightbox>
   )
 }`,
@@ -177,9 +184,14 @@ export function Example() {
       minHeight: 240,
       render: () => <LightboxActionsDemo />,
       code: `import * as React from 'react'
-import { DownloadSimple } from '@phosphor-icons/react'
+import { DownloadSimpleIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Lightbox, LightboxActions, LightboxTrigger } from '@/components/ui/lightbox'
+
+const photos = [
+  { src: '/photos/camp.svg', alt: '星空下的帐篷', caption: '第一晚的营地' },
+  { src: '/photos/coast.svg', alt: '海边灯塔', caption: '东极岛灯塔' },
+]
 
 export function Example() {
   const [value, setValue] = React.useState(0)
@@ -199,9 +211,9 @@ export function Example() {
           size="icon"
           aria-label="下载原图"
           nativeButton={false}
-          render={<a href={photos[value].src} download />}
+          render={<a href={photos[value]?.src} download />}
         >
-          <DownloadSimple size={18} weight="bold" />
+          <DownloadSimpleIcon size={18} weight="bold" />
         </Button>
       </LightboxActions>
     </Lightbox>

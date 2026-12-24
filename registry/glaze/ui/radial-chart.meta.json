@@ -1,0 +1,43 @@
+{
+  "title": "RadialChart",
+  "cnTitle": "环形进度与仪表盘",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "多环进度图和半圆仪表盘。",
+    "en": "Multi-ring radial progress chart and semi-circular gauge."
+  },
+  "parts": [
+    "RadialChart",
+    "GaugeChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "单个或多个目标的完成度环形条、半圆仪表盘（GaugeChart）",
+      "en": "Circular goal-completion rings or semi-circular gauges (GaugeChart) for one or more targets"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "pie-chart",
+      "zh": "展示各分类加总为 100% 的占比拆分",
+      "en": "Category shares summing to 100%"
+    },
+    {
+      "slug": "progress",
+      "zh": "列表或表单内简洁的线性进度条",
+      "en": "Simple linear progress bar inside lists or forms"
+    },
+    {
+      "slug": "bullet-chart",
+      "zh": "空间紧凑且需要标出目标线与优/良/差区间",
+      "en": "Compact single-row target marker with qualitative performance bands"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+    "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
+  }
+}

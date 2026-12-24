@@ -1,5 +1,5 @@
 {
-  "{ CheckCircle, CreditCard, LockSimple, Wallet, WechatLogo }": "{ AppleLogo, CheckCircle, CreditCard, LockSimple, PaypalLogo }",
+  "{ CheckCircleIcon, CreditCardIcon, LockSimpleIcon, WalletIcon, WechatLogoIcon }": "{ AppleLogoIcon, CheckCircleIcon, CreditCardIcon, LockSimpleIcon, PaypalLogoIcon }",
   "细口手冲壶": "Gooseneck kettle",
   "600ml · 磨砂白": "600 ml · Matte white",
   "云南保山日晒豆": "Yunnan natural beans",
@@ -19,8 +19,8 @@
   "湖墅南路店 · 2 小时后可取": "Fremont store · Ready in 2 hours",
   "'wechat'": "'apple-pay'",
   "'alipay'": "'paypal'",
-  "label: '微信支付', icon: WechatLogo": "label: 'Apple Pay', icon: AppleLogo",
-  "label: '支付宝', icon: Wallet": "label: 'PayPal', icon: PaypalLogo",
+  "label: '微信支付', icon: WechatLogoIcon": "label: 'Apple Pay', icon: AppleLogoIcon",
+  "label: '支付宝', icon: WalletIcon": "label: 'PayPal', icon: PaypalLogoIcon",
   "label: '银行卡'": "label: 'Card'",
   "不使用": "None",
   "新客立减 ¥30": "$10 off first order",

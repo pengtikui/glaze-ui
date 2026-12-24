@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FileCode, Sparkle } from '@phosphor-icons/react'
+import { FileCodeIcon, SparkleIcon } from '@phosphor-icons/react'
 import {
   AiArtifact,
   AiArtifactActions,
@@ -49,7 +49,7 @@ function FileTreeDemo() {
           <TreeViewItemContent>
             <TreeViewItem value="src/services/auth/session.ts">
               <TreeViewItemTrigger
-                icon={<FileCode size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />}
+                icon={<FileCodeIcon size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />}
                 className="text-xs"
               >
                 <span className="truncate font-glaze-mono">session.ts</span>
@@ -58,7 +58,7 @@ function FileTreeDemo() {
             </TreeViewItem>
             <TreeViewItem value="src/services/auth/token.ts">
               <TreeViewItemTrigger
-                icon={<FileCode size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />}
+                icon={<FileCodeIcon size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />}
                 className="text-xs"
               >
                 <span className="truncate font-glaze-mono">token.ts</span>
@@ -67,7 +67,7 @@ function FileTreeDemo() {
             </TreeViewItem>
             <TreeViewItem value="src/services/auth/index.ts">
               <TreeViewItemTrigger
-                icon={<FileCode size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />}
+                icon={<FileCodeIcon size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />}
                 className="text-xs"
               >
                 <span className="truncate font-glaze-mono">index.ts</span>
@@ -89,7 +89,7 @@ function ArtifactControlledDemo() {
     <div className="flex w-full max-w-2xl flex-col gap-3">
       <AiArtifact view={view} onViewChange={setView}>
         <AiArtifactHeader>
-          <AiArtifactHeading icon={<FileCode size={16} weight="duotone" />}>
+          <AiArtifactHeading icon={<FileCodeIcon size={16} weight="duotone" />}>
             <AiArtifactTitle badge={version.toUpperCase()}>订单超时监控卡片</AiArtifactTitle>
             <AiArtifactDescription>当前视图：{view}</AiArtifactDescription>
           </AiArtifactHeading>
@@ -148,7 +148,7 @@ const demo: ComponentDemoGroup = {
           <AiArtifactContent view="preview">
             <Tile tone="accent" className="p-5 min-h-28">
               <div className="flex items-center gap-1.5 text-xs font-medium">
-                <Sparkle size={14} weight="duotone" />
+                <SparkleIcon size={14} weight="duotone" />
                 <span>实时推理吞吐</span>
               </div>
               <span className="mt-2 font-glaze-display text-3xl font-bold">118 tok/s</span>
@@ -176,7 +176,8 @@ const demo: ComponentDemoGroup = {
         </AiCheckpoint>
       </div>
     ),
-    code: `import {
+    code: `import { SparkleIcon } from '@phosphor-icons/react'
+import {
   AiArtifact,
   AiArtifactActions,
   AiArtifactContent,
@@ -190,11 +191,25 @@ const demo: ComponentDemoGroup = {
   AiCheckpointRestore,
   AiCheckpointTime,
 } from '@/components/ui/ai-artifact'
+import {
+  AiCodeBlock,
+  AiCodeBlockActions,
+  AiCodeBlockContent,
+  AiCodeBlockCopyButton,
+  AiCodeBlockHeader,
+  AiCodeBlockTitle,
+} from '@/components/ui/ai-code-block'
 import { CopyButton } from '@/components/ui/copy-button'
+import { Tile } from '@/components/ui/tile'
+
+const source = \`<Tile tone="accent" className="p-5">
+  <span>实时推理吞吐</span>
+  <strong>118 tok/s</strong>
+</Tile>\`
 
 export function Example() {
   return (
-    <>
+    <div className="flex flex-col gap-4">
       <AiArtifact defaultView="preview">
         <AiArtifactHeader>
           <AiArtifactHeading>
@@ -206,15 +221,33 @@ export function Example() {
             <CopyButton value={source} />
           </AiArtifactActions>
         </AiArtifactHeader>
-        <AiArtifactContent view="preview">{preview}</AiArtifactContent>
-        <AiArtifactContent view="code">{code}</AiArtifactContent>
+        <AiArtifactContent view="preview">
+          <Tile tone="accent" className="min-h-28 p-5">
+            <div className="flex items-center gap-1.5 text-xs font-medium">
+              <SparkleIcon size={14} weight="duotone" />
+              <span>实时推理吞吐</span>
+            </div>
+            <span className="mt-2 font-glaze-display text-3xl font-bold">118 tok/s</span>
+          </Tile>
+        </AiArtifactContent>
+        <AiArtifactContent view="code">
+          <AiCodeBlock language="tsx" code={source}>
+            <AiCodeBlockHeader>
+              <AiCodeBlockTitle />
+              <AiCodeBlockActions>
+                <AiCodeBlockCopyButton />
+              </AiCodeBlockActions>
+            </AiCodeBlockHeader>
+            <AiCodeBlockContent />
+          </AiCodeBlock>
+        </AiArtifactContent>
       </AiArtifact>
       <AiCheckpoint>
         <AiCheckpointLabel>检查点 #2 · 已生成卡片</AiCheckpointLabel>
         <AiCheckpointTime>11:32</AiCheckpointTime>
         <AiCheckpointRestore />
       </AiCheckpoint>
-    </>
+    </div>
   )
 }`,
   },
@@ -225,7 +258,7 @@ export function Example() {
       description: '直接组合 TreeView 展示产物涉及的变更文件。',
       render: () => <FileTreeDemo />,
       code: `import * as React from 'react'
-import { FileCode } from '@phosphor-icons/react'
+import { FileCodeIcon } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
 import {
   TreeView,
@@ -242,7 +275,7 @@ export function Example() {
         <TreeViewItemTrigger>src/services/auth</TreeViewItemTrigger>
         <TreeViewItemContent>
           <TreeViewItem value="src/services/auth/token.ts">
-            <TreeViewItemTrigger icon={<FileCode size={14} weight="duotone" />}>
+            <TreeViewItemTrigger icon={<FileCodeIcon size={14} weight="duotone" />}>
               <span className="font-glaze-mono">token.ts</span>
               <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
             </TreeViewItemTrigger>
@@ -260,7 +293,7 @@ export function Example() {
       surface: 'canvas',
       render: () => <ArtifactControlledDemo />,
       code: `import * as React from 'react'
-import { FileCode } from '@phosphor-icons/react'
+import { FileCodeIcon } from '@phosphor-icons/react'
 import {
   AiArtifact,
   AiArtifactActions,
@@ -284,7 +317,7 @@ export function Example() {
     <div className="flex flex-col gap-3">
       <AiArtifact view={view} onViewChange={setView}>
         <AiArtifactHeader>
-          <AiArtifactHeading icon={<FileCode size={16} />}>
+          <AiArtifactHeading icon={<FileCodeIcon size={16} />}>
             <AiArtifactTitle badge={version.toUpperCase()}>订单超时监控卡片</AiArtifactTitle>
             <AiArtifactDescription>当前视图：{view}</AiArtifactDescription>
           </AiArtifactHeading>

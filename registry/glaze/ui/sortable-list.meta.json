@@ -1,0 +1,68 @@
+{
+  "title": "SortableList",
+  "cnTitle": "排序列表",
+  "category": "data",
+  "kind": "primitive",
+  "description": {
+    "zh": "拖动或用键盘调整顺序的列表。",
+    "en": "List people reorder by dragging or from the keyboard."
+  },
+  "parts": [
+    "SortableList",
+    "SortableListItem",
+    "SortableListHandle"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-dragging",
+      "zh": "正在移动的项",
+      "en": "Present on the item being moved"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "不能移动的项",
+      "en": "Present on items that cannot be moved"
+    },
+    {
+      "attr": "data-orientation",
+      "zh": "vertical 或 horizontal",
+      "en": "vertical or horizontal"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "调整优先级、步骤、图片或表格列的顺序",
+      "en": "Changing the order of priorities, steps, photos, or table columns"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "data-table",
+      "zh": "按某一列自动排序",
+      "en": "Rows are sorted by a column"
+    },
+    {
+      "slug": "listbox",
+      "zh": "只选择，不调整顺序",
+      "en": "Items are picked, not reordered"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Space / Enter",
+      "zh": "拿起或放下",
+      "en": "Pick up or drop the item"
+    },
+    {
+      "key": "← → ↑ ↓",
+      "zh": "移动拿起的项",
+      "en": "Move the item"
+    },
+    {
+      "key": "Esc",
+      "zh": "放回原来的位置",
+      "en": "Put it back"
+    }
+  ]
+}

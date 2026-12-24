@@ -2,17 +2,348 @@
 
 > Bars, lines, areas, and points in one chart, with dual Y axes, forecast ranges, a range slider, and drag to zoom.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/composed-chart`
+- Import from: `@/components/ui/composed-chart`
+- Exports: `ComposedChart`
+- npm dependencies: `cn`, `recharts`
+- Registry dependencies: `@glaze/chart`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/composed-chart.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/composed-chart-demo.json
 
-```bash
-npx shadcn@latest add @glaze/composed-chart
+## Usage
+
+```tsx
+import { ComposedChart } from '@/components/ui/composed-chart'
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={[{ quarter: 'Q1', enterprise: 240, selfServe: 120, margin: 64 }]}
+      xKey="quarter"
+      series={[
+        { dataKey: 'enterprise', type: 'bar', label: 'Enterprise', unit: 'K' },
+        { dataKey: 'selfServe', type: 'bar', label: 'Self-serve', unit: 'K' },
+        { dataKey: 'margin', type: 'line', label: 'Gross margin', yAxisId: 'right', unit: '%' },
+      ]}
+    />
+  )
+}
 ```
 
-- **Registry JSON**: `/r/composed-chart.json`
-- **Import Path**: `@/components/ui/composed-chart`
-- **Exports**: `ComposedChart`
-- **NPM Dependencies**: `cn`, `recharts`
-- **Registry Dependencies**: `@glaze/chart`, `@glaze/tokens`
+## Examples
+
+### Mixed series types
+
+Bars sharing a stackId stack together; series with yAxisId="right" bind to the right axis.
+
+```tsx
+import { ComposedChart } from '@/components/ui/composed-chart'
+
+const data = [
+  { quarter: 'Q1', enterprise: 240, selfServe: 120, addon: 48, margin: 64, forecast: 380 },
+  { quarter: 'Q2', enterprise: 285, selfServe: 148, addon: 62, margin: 67, forecast: 460 },
+  { quarter: 'Q3', enterprise: 332, selfServe: 176, addon: 78, margin: 70, forecast: 550 },
+  { quarter: 'Q4', enterprise: 396, selfServe: 214, addon: 96, margin: 74, forecast: 680 },
+]
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="quarter"
+      series={[
+        { dataKey: 'enterprise', type: 'bar', stackId: 'rev', label: 'Enterprise' },
+        { dataKey: 'selfServe', type: 'bar', stackId: 'rev', label: 'Self-serve' },
+        { dataKey: 'forecast', type: 'line', label: 'Revenue target', dashed: true },
+        { dataKey: 'margin', type: 'area', label: 'Gross margin', yAxisId: 'right' },
+      ]}
+    />
+  )
+}
+```
+
+### Dark background
+
+```tsx
+import { ComposedChart } from '@/components/ui/composed-chart'
+
+const data = [
+  { quarter: 'Q1', enterprise: 240, selfServe: 120, addon: 48, margin: 64, forecast: 380 },
+  { quarter: 'Q2', enterprise: 285, selfServe: 148, addon: 62, margin: 67, forecast: 460 },
+  { quarter: 'Q3', enterprise: 332, selfServe: 176, addon: 78, margin: 70, forecast: 550 },
+  { quarter: 'Q4', enterprise: 396, selfServe: 214, addon: 96, margin: 74, forecast: 680 },
+]
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="quarter"
+      tone="ink"
+      series={[
+        { dataKey: 'enterprise', type: 'bar', label: 'Enterprise revenue' },
+        { dataKey: 'margin', type: 'line', label: 'Gross margin', yAxisId: 'right' },
+      ]}
+    />
+  )
+}
+```
+
+### Dual-axis formatting and right-axis reference line
+
+Format both axes independently with leftYTickFormatter and rightYTickFormatter, set bar width with barSize, and insert a right-axis ReferenceLine via children.
+
+```tsx
+import { ReferenceLine } from 'recharts'
+import { ComposedChart } from '@/components/ui/composed-chart'
+
+const data = [
+  { quarter: 'Q1', enterprise: 240, selfServe: 120, addon: 48, margin: 64, forecast: 380 },
+  { quarter: 'Q2', enterprise: 285, selfServe: 148, addon: 62, margin: 67, forecast: 460 },
+  { quarter: 'Q3', enterprise: 332, selfServe: 176, addon: 78, margin: 70, forecast: 550 },
+  { quarter: 'Q4', enterprise: 396, selfServe: 214, addon: 96, margin: 74, forecast: 680 },
+]
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="quarter"
+      curve="linear"
+      leftYTickFormatter={(v) => `$${v}K`}
+      rightYTickFormatter={(v) => `${v}%`}
+      series={[
+        { dataKey: 'enterprise', type: 'bar', label: 'Enterprise revenue', barSize: 28 },
+        { dataKey: 'margin', type: 'line', label: 'Gross margin', yAxisId: 'right' },
+      ]}
+    >
+      <ReferenceLine yAxisId="right" y={70} stroke="var(--glaze-mint-500)" strokeDasharray="4 4" />
+    </ComposedChart>
+  )
+}
+```
+
+### Forecast range
+
+The area shows the range, the line the trend, and the dots the measured values.
+
+```tsx
+import { ComposedChart } from '@/components/ui/composed-chart'
+
+const data = [
+  { month: 'Jan', actual: 32, sample: 34 },
+  { month: 'Feb', actual: 38, sample: 35 },
+  { month: 'Mar', actual: 41, sample: 44 },
+  { month: 'Apr', actual: 47, sample: 45, forecast: 47, range: [47, 47] },
+  { month: 'May', forecast: 52, range: [47, 58] },
+  { month: 'Jun', forecast: 57, range: [48, 66] },
+  { month: 'Jul', forecast: 61, range: [49, 74] },
+]
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="month"
+      annotations={[{ x: 'Apr', label: 'Forecast start' }]}
+      series={[
+        { type: 'area', dataKey: 'range', label: 'Forecast range', unit: 'K', strokeWidth: 0, pattern: 'diagonal', fillOpacity: 0.35 },
+        { type: 'line', dataKey: 'actual', label: 'Actual', unit: 'K', hue: 'accent' },
+        { type: 'line', dataKey: 'forecast', label: 'Forecast', unit: 'K', hue: 'accent', dashed: true, showDots: false },
+        { type: 'scatter', dataKey: 'sample', label: 'Sample', unit: 'K', hue: 'peach' },
+      ]}
+    />
+  )
+}
+```
+
+### Pareto chart
+
+```tsx
+import { ComposedChart } from '@/components/ui/composed-chart'
+
+const data = [
+  { reason: 'Late delivery', count: 86, prev: 74, share: 41 },
+  { reason: 'Damaged packaging', count: 52, prev: 58, share: 66 },
+  { reason: 'Wrong size', count: 34, prev: 30, share: 82 },
+  { reason: 'Not as described', count: 22, prev: 26, share: 93 },
+  { reason: 'Other', count: 15, prev: 12, share: 100 },
+]
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="reason"
+      rightYTickFormatter={(v) => `${v}%`}
+      rightYAxisProps={{ domain: [0, 100] }}
+      series={[
+        { type: 'bar', dataKey: 'count', label: 'Returns', barSize: 32, showLabels: true },
+        { type: 'line', dataKey: 'share', label: 'Cumulative share', unit: '%', yAxisId: 'right', hue: 'peach' },
+      ]}
+    />
+  )
+}
+```
+
+### Horizontal
+
+```tsx
+import { ComposedChart } from '@/components/ui/composed-chart'
+
+const data = [
+  { reason: 'Late delivery', count: 86, prev: 74, share: 41 },
+  { reason: 'Damaged packaging', count: 52, prev: 58, share: 66 },
+  { reason: 'Wrong size', count: 34, prev: 30, share: 82 },
+  { reason: 'Not as described', count: 22, prev: 26, share: 93 },
+  { reason: 'Other', count: 15, prev: 12, share: 100 },
+]
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="reason"
+      orientation="horizontal"
+      series={[
+        { type: 'bar', dataKey: 'count', label: 'This month', barSize: 14 },
+        { type: 'line', dataKey: 'prev', label: 'Last month', hue: 'peach' },
+      ]}
+    />
+  )
+}
+```
+
+### Range slider
+
+Drag either end to change the range, or the middle to pan.
+
+```tsx
+import { ComposedChart } from '@/components/ui/composed-chart'
+
+// Half-hourly gateway load, long enough to need a range slider
+const data = Array.from({ length: 48 }, (_, i) => {
+  const hour = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`
+  const wave = Math.sin(((i - 14) / 48) * Math.PI * 2)
+  return {
+    hour,
+    requests: Math.round(520 + wave * 310 + ((i * 37) % 11) * 14),
+    latency: Math.round(46 + wave * 18 + ((i * 37) % 11) * 1.1),
+  }
+})
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="hour"
+      className="h-76"
+      brush={{ startIndex: 12, endIndex: 36 }}
+      series={[
+        { type: 'bar', dataKey: 'requests', label: 'Requests', unit: 'req/s' },
+        { type: 'line', dataKey: 'latency', label: 'P95 latency', unit: 'ms', yAxisId: 'right', hue: 'peach', showDots: false },
+      ]}
+    />
+  )
+}
+```
+
+### Drag to zoom
+
+Drag across the plot to select a range; the button in the top right restores all data.
+
+```tsx
+import { ComposedChart } from '@/components/ui/composed-chart'
+
+// Half-hourly gateway load, long enough to need a range slider
+const data = Array.from({ length: 48 }, (_, i) => {
+  const hour = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`
+  const wave = Math.sin(((i - 14) / 48) * Math.PI * 2)
+  return {
+    hour,
+    requests: Math.round(520 + wave * 310 + ((i * 37) % 11) * 14),
+    latency: Math.round(46 + wave * 18 + ((i * 37) % 11) * 1.1),
+  }
+})
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="hour"
+      zoomable
+      series={[
+        { type: 'bar', dataKey: 'requests', label: 'Requests', unit: 'req/s' },
+        { type: 'line', dataKey: 'latency', label: 'P95 latency', unit: 'ms', yAxisId: 'right', hue: 'peach', showDots: false },
+      ]}
+    />
+  )
+}
+```
+
+### Bands, markers, and axis titles
+
+yTitle and rightYTitle set the titles of the left and right axes.
+
+```tsx
+import { ComposedChart } from '@/components/ui/composed-chart'
+
+const data = [
+  { quarter: 'Q1', enterprise: 240, selfServe: 120, addon: 48, margin: 64, forecast: 380 },
+  { quarter: 'Q2', enterprise: 285, selfServe: 148, addon: 62, margin: 67, forecast: 460 },
+  { quarter: 'Q3', enterprise: 332, selfServe: 176, addon: 78, margin: 70, forecast: 550 },
+  { quarter: 'Q4', enterprise: 396, selfServe: 214, addon: 96, margin: 74, forecast: 680 },
+]
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="quarter"
+      className="h-76"
+      xTitle="Quarter"
+      yTitle="Revenue (K)"
+      rightYTitle="Gross margin (%)"
+      bands={[{ x1: 'Q3', x2: 'Q4', label: 'Peak season', hue: 'peach' }]}
+      markers={[{ x: 'Q4', y: 396, label: 'Year high', hue: 'coral' }]}
+      yAxisProps={{ domain: [0, 500] }}
+      rightYAxisProps={{ domain: [40, 80] }}
+      series={[
+        { type: 'bar', dataKey: 'enterprise', label: 'Enterprise', unit: 'K', barSize: 32 },
+        { type: 'line', dataKey: 'margin', label: 'Gross margin', unit: '%', yAxisId: 'right', hue: 'aqua' },
+      ]}
+    />
+  )
+}
+```
+
+### Error bars
+
+errorKey names the error field: a distance, or [below, above].
+
+```tsx
+import { ComposedChart } from '@/components/ui/composed-chart'
+
+const data = [
+  { day: 'Day 1', score: 42, control: 40, error: 6 },
+  { day: 'Day 3', score: 51, control: 44, error: 5 },
+  { day: 'Day 7', score: 63, control: 49, error: [4, 7] },
+  { day: 'Day 14', score: 70, control: 52, error: 4 },
+  { day: 'Day 28', score: 74, control: 53, error: 3 },
+]
+
+export function Example() {
+  return (
+    <ComposedChart
+      data={data}
+      xKey="day"
+      series={[
+        { type: 'bar', dataKey: 'score', label: 'Treatment', unit: 'pts', errorKey: 'error', barSize: 28 },
+        { type: 'line', dataKey: 'control', label: 'Control', unit: 'pts', hue: 'peach' },
+      ]}
+    />
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,8 +351,8 @@ npx shadcn@latest add @glaze/composed-chart
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [BarChart](/llms/components/bar-chart.md) | All series share the same unit and bar representation |
-| [LineChart](/llms/components/line-chart.md) | All series share the same unit as trend lines |
+| [BarChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/bar-chart.md) | All series share the same unit and bar representation |
+| [LineChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/line-chart.md) | All series share the same unit as trend lines |
 
 ## Keyboard & Reduced Motion
 
@@ -38,33 +369,33 @@ npx shadcn@latest add @glaze/composed-chart
 
 ### ComposedChart
 
-Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div). Narrowed as `Omit<React.ComponentProps<'div'>, 'children'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `data` | `readonly object[]` | — | — |
-| `xKey` | `string` | — | — |
-| `series` | `ComposedSeries[]` | — | — |
-| `config?` | `ChartConfig` | — | — |
-| `tone?` | `TileTone` | — | — |
-| `curve?` | `'monotone' \| 'natural' \| 'linear' \| 'step' \| 'stepAfter'` | `'monotone'` | — |
+| `data` | `readonly object[]` | — | Rows to plot, one per X position |
+| `xKey` | `string` | — | Field of each row used for the category axis |
+| `series` | `ComposedSeries[]` | — | Series to draw, each as a bar, line, area or scatter |
+| `config?` | `ChartConfig` | — | Label, color and unit for each series, keyed by dataKey |
+| `tone?` | `TileTone` | — | Card tone that sets grid and axis colors; follows the enclosing Tile when omitted |
+| `curve?` | `'monotone' \| 'natural' \| 'linear' \| 'step' \| 'stepAfter'` | `'monotone'` | How points are joined; a series can override it |
 | `orientation?` | `'vertical' \| 'horizontal'` | `'vertical'` | `horizontal` swaps the axes: categories on the left, values running to the right |
-| `showGrid?` | `boolean` | `true` | — |
-| `showXAxis?` | `boolean` | `true` | — |
-| `showYAxis?` | `boolean` | `true` | — |
-| `showTooltip?` | `boolean` | `true` | — |
-| `showLegend?` | `boolean` | `true` | — |
+| `showGrid?` | `boolean` | `true` | Shows the grid lines |
+| `showXAxis?` | `boolean` | `true` | Shows the X axis |
+| `showYAxis?` | `boolean` | `true` | Shows the Y axes, including the right one |
+| `showTooltip?` | `boolean` | `true` | Shows a tooltip on hover |
+| `showLegend?` | `boolean` | `true` | Shows the legend above the plot |
 | `interactiveLegend?` | `boolean` | `true` | Click legend items to show / hide series |
-| `referenceLine?` | `{ value: number; label?: string; color?: string }` | — | — |
+| `referenceLine?` | `{ value: number; label?: string; color?: string }` | — | Dashed line at a value on the left axis, with an optional label |
 | `annotations?` | `readonly ChartAnnotation[]` | — | Marker lines: vertical at `x` (a release, the forecast start), horizontal at `y` |
-| `xTickFormatter?` | `(value: unknown) => string` | — | — |
-| `leftYTickFormatter?` | `(value: unknown) => string` | — | — |
-| `rightYTickFormatter?` | `(value: unknown) => string` | — | — |
-| `valueFormatter?` | `(value: number \| string, name?: string) => React.ReactNode` | — | — |
-| `labelFormatter?` | `(label: React.ReactNode) => React.ReactNode` | — | — |
-| `leftYAxisWidth?` | `number \| 'auto'` | `'auto'` | — |
-| `rightYAxisWidth?` | `number \| 'auto'` | `'auto'` | — |
-| `margin?` | `{ top?: number; right?: number; bottom?: number; left?: number }` | — | — |
+| `xTickFormatter?` | `(value: unknown) => string` | — | Formats the X axis tick labels |
+| `leftYTickFormatter?` | `(value: unknown) => string` | — | Formats the tick labels of the left Y axis; categories when horizontal |
+| `rightYTickFormatter?` | `(value: unknown) => string` | — | Formats the tick labels of the right Y axis |
+| `valueFormatter?` | `(value: number \| string, name?: string) => React.ReactNode` | — | Formats values in the tooltip and value labels |
+| `labelFormatter?` | `(label: React.ReactNode) => React.ReactNode` | — | Formats the tooltip title |
+| `leftYAxisWidth?` | `number \| 'auto'` | `'auto'` | Width of the left Y axis in px; auto fits the tick labels |
+| `rightYAxisWidth?` | `number \| 'auto'` | `'auto'` | Width of the right Y axis in px; auto fits the tick labels |
+| `margin?` | `{ top?: number; right?: number; bottom?: number; left?: number }` | — | Space around the plot in px; omitted sides keep the chart defaults |
 | `bands?` | `readonly ChartBand[]` | — | Shaded ranges, e.g. a target zone or a maintenance window |
 | `markers?` | `readonly ChartMarker[]` | — | Highlighted points with an optional label |
 | `brush?` | `boolean \| Omit<ChartBrushProps, 'dataKey'>` | `false` | Range slider below the chart; pass an object for the initial range, height and `onChange` |
@@ -77,496 +408,29 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 | `yAxisProps?` | `Partial<YAxisProps>` | — | Any other Recharts `YAxis` props: `scale`, `tickCount`, `reversed`, `orientation` … |
 | `rightYAxisProps?` | `Partial<YAxisProps>` | — | Any other Recharts `YAxis` props of the right axis |
 | `onPointClick?` | `(row: object, index: number) => void` | — | Called with the data row and its index when a position is clicked |
-| `animate?` | `boolean` | `true` | — |
+| `animate?` | `boolean` | `true` | Animates the series; always off when the user prefers reduced motion |
 | `children?` | `React.ReactNode` | — | Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip |
 
-### Supporting Types
+### Types
 
-#### `ComposedSeries`
+**`ComposedSeries`**
 
-| Property | Type | Required |
-| --- | --- | --- |
-| `type` | `'bar' \| 'line' \| 'area' \| 'scatter'` | Yes |
-| `dataKey` | `string` | Yes |
-| `label` | `string` | No |
-| `color` | `string` | No |
-| `hue` | `Hue` | No |
-| `unit` | `string` | No |
-| `yAxisId` | `'left' \| 'right'` | No |
-| `stackId` | `string` | No |
-| `dashed` | `boolean` | No |
-| `barSize` | `number` | No |
-| `strokeWidth` | `number` | No |
-| `fillOpacity` | `number` | No |
-| `curve` | `ComposedChartProps['curve']` | No |
-| `showDots` | `boolean` | No |
-| `showLabels` | `boolean` | No |
-| `errorKey` | `string` | No |
-| `pattern` | `ChartPattern` | No |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import {
-  Area,
-  Bar,
-  CartesianGrid,
-  ComposedChart as RechartsComposedChart,
-  Line,
-  ReferenceLine,
-  Scatter,
-  XAxis,
-  YAxis,
-  type XAxisProps,
-  type YAxisProps,
-} from 'recharts'
-import { cn } from 'cn'
-import type { Hue, TileTone } from '@/lib/tokens'
-import {
-  CHART_ANIMATION_DURATION,
-  CHART_ANIMATION_EASING,
-  chartAxisTitle,
-  chartFill,
-  ChartBrush,
-  ChartContainer,
-  ChartErrorBar,
-  ChartLegend,
-  ChartLegendContent,
-  ChartMarks,
-  ChartTooltip,
-  ChartTooltipContent,
-  ChartValueLabels,
-  ChartZoom,
-  chartLegendOrder,
-  formatChartValue,
-  resolveSeriesColor,
-  useChartAnimate,
-  useChartHiddenKeys,
-  useChartInteraction,
-  useChartTheme,
-  type ChartAnnotation,
-  type ChartBand,
-  type ChartBrushProps,
-  type ChartConfig,
-  type ChartMarker,
-  type ChartPattern,
-} from '@/components/ui/chart'
-
-export interface ComposedChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
-  data: readonly object[]
-  xKey: string
-  series: ComposedSeries[]
-  config?: ChartConfig
-  tone?: TileTone
-  curve?: 'monotone' | 'natural' | 'linear' | 'step' | 'stepAfter'
-  /** `horizontal` swaps the axes: categories on the left, values running to the right */
-  orientation?: 'vertical' | 'horizontal'
-  showGrid?: boolean
-  showXAxis?: boolean
-  showYAxis?: boolean
-  showTooltip?: boolean
-  showLegend?: boolean
-  /** Click legend items to show / hide series */
-  interactiveLegend?: boolean
-  referenceLine?: { value: number; label?: string; color?: string }
-  /** Marker lines: vertical at `x` (a release, the forecast start), horizontal at `y` */
-  annotations?: readonly ChartAnnotation[]
-  xTickFormatter?: (value: unknown) => string
-  leftYTickFormatter?: (value: unknown) => string
-  rightYTickFormatter?: (value: unknown) => string
-  valueFormatter?: (value: number | string, name?: string) => React.ReactNode
-  labelFormatter?: (label: React.ReactNode) => React.ReactNode
-  leftYAxisWidth?: number | 'auto'
-  rightYAxisWidth?: number | 'auto'
-  margin?: { top?: number; right?: number; bottom?: number; left?: number }
-  /** Shaded ranges, e.g. a target zone or a maintenance window */
-  bands?: readonly ChartBand[]
-  /** Highlighted points with an optional label */
-  markers?: readonly ChartMarker[]
-  /** Range slider below the chart; pass an object for the initial range, height and `onChange` */
-  brush?: boolean | Omit<ChartBrushProps, 'dataKey'>
-  /** Drag across the plot to zoom in; a reset button appears while zoomed */
-  zoomable?: boolean
-  /** Charts with the same id share the hovered position and the brush range */
-  syncId?: string | number
-  /** Title of the X axis */
-  xTitle?: string
-  /** Title of the Y axis */
-  yTitle?: string
-  /** Title of the right Y axis */
-  rightYTitle?: string
-  /** Any other Recharts `XAxis` props: `type`, `scale`, `domain`, `interval`, `angle`, `reversed` … */
-  xAxisProps?: Partial<XAxisProps>
-  /** Any other Recharts `YAxis` props: `scale`, `tickCount`, `reversed`, `orientation` … */
-  yAxisProps?: Partial<YAxisProps>
-  /** Any other Recharts `YAxis` props of the right axis */
-  rightYAxisProps?: Partial<YAxisProps>
-  /** Called with the data row and its index when a position is clicked */
-  onPointClick?: (row: object, index: number) => void
-  animate?: boolean
-  /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
-  children?: React.ReactNode
-}
-
-export interface ComposedSeries {
-  type: 'bar' | 'line' | 'area' | 'scatter'
-  /** Field with the value, or with a `[low, high]` pair to draw a range */
-  dataKey: string
-  label?: string
-  color?: string
-  hue?: Hue
-  unit?: string
-  yAxisId?: 'left' | 'right'
-  stackId?: string
-  dashed?: boolean
-  barSize?: number
-  strokeWidth?: number
-  fillOpacity?: number
-  /** Curve of this line or area; defaults to the chart's `curve` */
-  curve?: ComposedChartProps['curve']
-  /** Dots on a line; on by default */
-  showDots?: boolean
-  /** Shows the value above each bar or point */
-  showLabels?: boolean
-  /** Field with the error of each point: a distance, or `[below, above]` */
-  errorKey?: string
-  /** Draws bars or areas as a pattern, so series differ without relying on color */
-  pattern?: ChartPattern
-}
-
-export function ComposedChart({
-  data,
-  xKey,
-  series,
-  config,
-  tone,
-  curve = 'monotone',
-  orientation = 'vertical',
-  showGrid = true,
-  showXAxis = true,
-  showYAxis = true,
-  showTooltip = true,
-  showLegend = true,
-  interactiveLegend = true,
-  referenceLine,
-  annotations,
-  xTickFormatter,
-  leftYTickFormatter,
-  rightYTickFormatter,
-  valueFormatter,
-  labelFormatter,
-  leftYAxisWidth = 'auto',
-  rightYAxisWidth = 'auto',
-  margin,
-  bands,
-  markers,
-  brush = false,
-  zoomable = false,
-  syncId,
-  xTitle,
-  yTitle,
-  rightYTitle,
-  xAxisProps,
-  yAxisProps,
-  rightYAxisProps,
-  onPointClick,
-  animate = true,
-  className,
-  children,
-  ...props
-}: ComposedChartProps) {
-  const uid = React.useId().replace(/:/g, '')
-  const theme = useChartTheme(tone)
-  const shouldAnimate = useChartAnimate(animate)
-  const interaction = useChartInteraction({ data, zoomable, onPointClick })
-  const visibleData = interaction.data
-  const [hiddenKeys, toggleKey] = useChartHiddenKeys()
-
-  const isHorizontal = orientation === 'horizontal'
-  const hasRightAxis = !isHorizontal && series.some((s) => s.yAxisId === 'right')
-
-  const resolvedSeries = React.useMemo(
-    () =>
-      series.map((s, idx) => ({
-        ...s,
-        resolvedColor: resolveSeriesColor(s.dataKey, idx, config, s.color, s.hue),
-        resolvedLabel: s.label ?? config?.[s.dataKey]?.label ?? s.dataKey,
-      })),
-    [series, config],
-  )
-
-  const mergedConfig = React.useMemo<ChartConfig>(() => {
-    const out: ChartConfig = { ...config }
-    resolvedSeries.forEach((s) => {
-      out[s.dataKey] = {
-        ...out[s.dataKey],
-        label: s.resolvedLabel,
-        color: s.resolvedColor,
-        unit: s.unit ?? out[s.dataKey]?.unit,
-      }
-    })
-    return out
-  }, [config, resolvedSeries])
-
-  const a11ySummary = React.useMemo(
-    () =>
-      visibleData.map((row) => {
-        const record = row as Record<string, unknown>
-        const label = String(record[xKey] ?? '')
-        const parts = resolvedSeries
-          .filter((s) => !hiddenKeys.has(s.dataKey) && record[s.dataKey] !== undefined)
-          .map((s) => `${s.resolvedLabel} ${formatChartValue(record[s.dataKey])}${s.unit ? ` ${s.unit}` : ''}`)
-        return `${label}：${parts.join('，')}`
-      }),
-    [visibleData, xKey, resolvedSeries, hiddenKeys],
-  )
-
-  return (
-    <ChartContainer
-      config={mergedConfig}
-      tone={tone}
-      a11ySummary={a11ySummary}
-      className={cn('aspect-auto', showLegend ? 'h-68' : 'h-60', className)}
-      {...props}
-    >
-      <RechartsComposedChart
-        data={visibleData}
-        layout={isHorizontal ? 'vertical' : 'horizontal'}
-        syncId={syncId}
-        margin={{
-          top: margin?.top ?? (series.some((s) => s.showLabels) ? 22 : 8),
-          right: margin?.right ?? (hasRightAxis ? 8 : 10),
-          bottom: margin?.bottom ?? 0,
-          left: margin?.left ?? 6,
-        }}
-        {...interaction.handlers}
-      >
-        {showLegend && (
-          <ChartLegend
-            verticalAlign="top"
-            align="left"
-            wrapperStyle={{ top: 0, left: 0, width: '100%' }}
-            itemSorter={chartLegendOrder(series.map((s) => s.dataKey))}
-            content={<ChartLegendContent onToggleKey={interactiveLegend ? toggleKey : undefined} />}
-          />
-        )}
-
-        <defs>
-          {resolvedSeries
-            .filter((s) => s.type === 'area')
-            .map((s) => (
-              <linearGradient
-                key={s.dataKey}
-                id={`glaze-composed-${uid}-${s.dataKey}`}
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="1"
-              >
-                <stop offset="0%" stopColor={s.resolvedColor} stopOpacity={s.fillOpacity ?? 0.24} />
-                <stop offset="96%" stopColor={s.resolvedColor} stopOpacity={0.01} />
-              </linearGradient>
-            ))}
-        </defs>
-
-        {showGrid && (
-          <CartesianGrid
-            yAxisId="left"
-            vertical={isHorizontal}
-            horizontal={!isHorizontal}
-            stroke={theme.gridColor}
-          />
-        )}
-
-        {/* Hidden rather than left out: the tooltip title, bands and markers still need its field */}
-        <XAxis
-          hide={!showXAxis}
-          type={isHorizontal ? 'number' : 'category'}
-          dataKey={isHorizontal ? undefined : xKey}
-          axisLine={false}
-          tickLine={false}
-          tickMargin={8}
-          tick={{ fill: theme.axisColor }}
-          tickFormatter={xTickFormatter ? (v) => xTickFormatter(v) : undefined}
-          height={xTitle ? 52 : undefined}
-          label={chartAxisTitle(xTitle, 'bottom', theme.axisColor)}
-          {...xAxisProps}
-        />
-
-        <YAxis
-          yAxisId="left"
-          hide={!showYAxis}
-          type={isHorizontal ? 'category' : 'number'}
-          dataKey={isHorizontal ? xKey : undefined}
-          width={leftYAxisWidth}
-          axisLine={false}
-          tickLine={false}
-          tickMargin={6}
-          tick={{ fill: theme.axisColor }}
-          tickFormatter={leftYTickFormatter ? (v) => leftYTickFormatter(v) : undefined}
-          label={chartAxisTitle(yTitle, 'left', theme.axisColor)}
-          {...yAxisProps}
-        />
-
-        {hasRightAxis && (
-          <YAxis
-            hide={!showYAxis}
-            yAxisId="right"
-            orientation="right"
-            width={rightYAxisWidth}
-            axisLine={false}
-            tickLine={false}
-            tickMargin={6}
-            tick={{ fill: theme.axisColor }}
-            tickFormatter={rightYTickFormatter ? (v) => rightYTickFormatter(v) : undefined}
-            label={chartAxisTitle(rightYTitle, 'right', theme.axisColor)}
-            {...rightYAxisProps}
-          />
-        )}
-
-        {referenceLine && (
-          <ReferenceLine
-            yAxisId="left"
-            x={isHorizontal ? referenceLine.value : undefined}
-            y={isHorizontal ? undefined : referenceLine.value}
-            ifOverflow="extendDomain"
-            stroke={referenceLine.color ?? theme.cursorStroke}
-            strokeDasharray="4 4"
-            strokeWidth={1.5}
-            label={
-              referenceLine.label
-                ? {
-                    value: referenceLine.label,
-                    position: 'insideTopRight',
-                    fill: referenceLine.color ?? theme.axisColor,
-                    fontSize: 12,
-                    fontWeight: 600,
-                  }
-                : undefined
-            }
-          />
-        )}
-
-        {showTooltip && (
-          <ChartTooltip
-            cursor={{ fill: theme.cursorFill, radius: 6 }}
-            content={<ChartTooltipContent valueFormatter={valueFormatter} labelFormatter={labelFormatter} />}
-          />
-        )}
-
-        {resolvedSeries.map((s) => {
-          const hide = hiddenKeys.has(s.dataKey)
-          const yAxisId = isHorizontal ? 'left' : (s.yAxisId ?? 'left')
-          const extras = (
-            <>
-              {s.errorKey && <ChartErrorBar dataKey={s.errorKey} />}
-              {s.showLabels && (
-                <ChartValueLabels
-                  dataKey={s.dataKey}
-                  position={isHorizontal ? 'right' : 'top'}
-                  formatter={valueFormatter}
-                />
-              )}
-            </>
-          )
-          if (s.type === 'scatter') {
-            return (
-              <Scatter
-                key={s.dataKey}
-                hide={hide}
-                yAxisId={yAxisId}
-                dataKey={s.dataKey}
-                name={String(s.resolvedLabel)}
-                fill={s.resolvedColor}
-                isAnimationActive={shouldAnimate}
-                animationDuration={CHART_ANIMATION_DURATION}
-                animationEasing={CHART_ANIMATION_EASING}
-              >
-                {extras}
-              </Scatter>
-            )
-          }
-          if (s.type === 'bar') {
-            return (
-              <Bar
-                key={s.dataKey}
-                hide={hide}
-                yAxisId={yAxisId}
-                dataKey={s.dataKey}
-                name={String(s.resolvedLabel)}
-                stackId={s.stackId}
-                fill={chartFill(s.resolvedColor, s.pattern)}
-                barSize={s.barSize ?? 20}
-                radius={isHorizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]}
-                isAnimationActive={shouldAnimate}
-                animationDuration={CHART_ANIMATION_DURATION}
-                animationEasing={CHART_ANIMATION_EASING}
-              >
-                {extras}
-              </Bar>
-            )
-          }
-          if (s.type === 'area') {
-            return (
-              <Area
-                key={s.dataKey}
-                hide={hide}
-                yAxisId={yAxisId}
-                type={s.curve ?? curve}
-                dataKey={s.dataKey}
-                name={String(s.resolvedLabel)}
-                stackId={s.stackId}
-                stroke={s.resolvedColor}
-                strokeWidth={s.strokeWidth ?? 2}
-                strokeDasharray={s.dashed ? '5 4' : undefined}
-                fill={s.pattern ? chartFill(s.resolvedColor, s.pattern) : `url(#glaze-composed-${uid}-${s.dataKey})`}
-                fillOpacity={s.pattern ? (s.fillOpacity ?? 0.6) : 1}
-                dot={false}
-                activeDot={{ r: 4, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
-                isAnimationActive={shouldAnimate}
-                animationDuration={CHART_ANIMATION_DURATION}
-                animationEasing={CHART_ANIMATION_EASING}
-              >
-                {extras}
-              </Area>
-            )
-          }
-          return (
-            <Line
-              key={s.dataKey}
-              hide={hide}
-              yAxisId={yAxisId}
-              type={s.curve ?? curve}
-              dataKey={s.dataKey}
-              name={String(s.resolvedLabel)}
-              stroke={s.resolvedColor}
-              strokeWidth={s.strokeWidth ?? 2}
-              strokeDasharray={s.dashed ? '5 4' : undefined}
-              strokeLinecap="round"
-              dot={
-                s.showDots === false
-                  ? false
-                  : { r: 3.5, fill: theme.tile.bg, stroke: s.resolvedColor, strokeWidth: 2 }
-              }
-              activeDot={{ r: 4.5, fill: s.resolvedColor, stroke: theme.tile.bg, strokeWidth: 2 }}
-              isAnimationActive={shouldAnimate}
-              animationDuration={CHART_ANIMATION_DURATION}
-              animationEasing={CHART_ANIMATION_EASING}
-            >
-              {extras}
-            </Line>
-          )
-        })}
-        {/* After the series: Recharts stacks marker points and scatter points on one layer, in document order */}
-        <ChartMarks bands={bands} annotations={annotations} markers={markers} yAxisId="left" />
-        {brush && (
-          <ChartBrush dataKey={xKey} tickFormatter={xTickFormatter} {...(brush === true ? undefined : brush)} />
-        )}
-        {zoomable && <ChartZoom interaction={interaction} yAxisId="left" />}
-        {children}
-      </RechartsComposedChart>
-    </ChartContainer>
-  )
-}
-```
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `type` | `'bar' \| 'line' \| 'area' \| 'scatter'` | Yes | — |
+| `dataKey` | `string` | Yes | Field with the value, or with a `[low, high]` pair to draw a range |
+| `label` | `string` | No | — |
+| `color` | `string` | No | — |
+| `hue` | `Hue` | No | — |
+| `unit` | `string` | No | — |
+| `yAxisId` | `'left' \| 'right'` | No | — |
+| `stackId` | `string` | No | — |
+| `dashed` | `boolean` | No | — |
+| `barSize` | `number` | No | — |
+| `strokeWidth` | `number` | No | — |
+| `fillOpacity` | `number` | No | — |
+| `curve` | `ComposedChartProps['curve']` | No | Curve of this line or area; defaults to the chart's `curve` |
+| `showDots` | `boolean` | No | Dots on a line; on by default |
+| `showLabels` | `boolean` | No | Shows the value above each bar or point |
+| `errorKey` | `string` | No | Field with the error of each point: a distance, or `[below, above]` |
+| `pattern` | `ChartPattern` | No | Draws bars or areas as a pattern, so series differ without relying on color |

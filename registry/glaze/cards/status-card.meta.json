@@ -1,0 +1,13 @@
+{
+  "code": "S1",
+  "componentName": "StatusCard",
+  "name": {
+    "zh": "状态",
+    "en": "System Status"
+  },
+  "slots": {
+    "zh": "标签 · 状态大字 · 状态点",
+    "en": "Label · large status text · status dot"
+  },
+  "domain": "ops"
+}

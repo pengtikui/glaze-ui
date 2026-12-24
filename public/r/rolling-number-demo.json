@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rolling-number-demo",
+  "type": "registry:component",
+  "title": "RollingNumber examples",
+  "description": "Usage examples for RollingNumber: basic usage; Decimals and trend colors; Mount animation and locale.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/rolling-number",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "data"
+  ],
+  "files": [
+    {
+      "path": "examples/rolling-number/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/rolling-number/usage.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { RollingNumber } from '@/components/ui/rolling-number'\n\nexport function Example() {\n  const [amount, setAmount] = React.useState(12840)\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <RollingNumber value={amount} prefix=\"$\" className=\"font-glaze-display text-4xl font-bold\" />\n      <Button size=\"sm\" variant=\"secondary\" onClick={() => setAmount((v) => v + 2400)}>\n        +2,400\n      </Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/rolling-number/decimal-and-trend.tsx",
+      "type": "registry:component",
+      "target": "components/examples/rolling-number/decimal-and-trend.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { RollingNumber } from '@/components/ui/rolling-number'\n\nexport function Example() {\n  const [rate, setRate] = React.useState(99.82)\n  return (\n    <div className=\"flex items-center gap-4\">\n      <RollingNumber\n        value={rate}\n        suffix=\"%\"\n        colorByTrend\n        format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}\n        className=\"font-glaze-display text-3xl font-bold\"\n      />\n      <Button size=\"sm\" variant=\"secondary\" onClick={() => setRate((v) => Number((v + 0.12).toFixed(2)))}>\n        +0.12%\n      </Button>\n      <Button size=\"sm\" variant=\"secondary\" onClick={() => setRate((v) => Number((v - 0.18).toFixed(2)))}>\n        -0.18%\n      </Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/rolling-number/mount-and-locale.tsx",
+      "type": "registry:component",
+      "target": "components/examples/rolling-number/mount-and-locale.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { RollingNumber } from '@/components/ui/rolling-number'\n\nexport function Example() {\n  const [runKey, setRunKey] = React.useState(0)\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <div className=\"flex items-baseline gap-8\">\n        <RollingNumber key={`cn-${runKey}`} value={48290} animateOnMount prefix=\"¥\" />\n        <RollingNumber\n          key={`us-${runKey}`}\n          value={1248500}\n          animateOnMount\n          locale=\"en-US\"\n          format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}\n        />\n        <RollingNumber\n          key={`de-${runKey}`}\n          value={3640.5}\n          animateOnMount\n          locale=\"de-DE\"\n          format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}\n          suffix=\" €\"\n        />\n      </div>\n      <Button size=\"sm\" variant=\"secondary\" onClick={() => setRunKey((k) => k + 1)}>\n        Replay animation\n      </Button>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

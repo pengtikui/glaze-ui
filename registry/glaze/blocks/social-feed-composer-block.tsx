@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Globe, LockSimple, PaperPlaneTilt, Smiley, Users } from '@phosphor-icons/react'
+import { GlobeIcon, LockSimpleIcon, PaperPlaneTiltIcon, SmileyIcon, UsersIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { LeaderboardCard } from '@/components/cards/leaderboard-card'
 import { SocialCommunityInviteCard } from '@/components/cards/social-community-invite-card'
@@ -18,6 +18,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { SocialPlatformId } from '@/lib/social'
 import type { Hue, TileTone } from '@/lib/tokens'
 
@@ -27,19 +28,29 @@ export interface SocialFeedComposerBlockProps
   title?: string
   /** Block subtitle (shows the post count when omitted) */
   subtitle?: string
-  /** Initial feed posts */
+  /** Feed posts, newest first; pass it together with onPostsChange to control the list */
   posts?: FeedPostItem[]
-  /** Available topics */
+  /** Feed posts the block starts with when it manages the list itself */
+  defaultPosts?: FeedPostItem[]
+  /** Called with the next list when a post is published */
+  onPostsChange?: (posts: FeedPostItem[], eventDetails: SocialFeedComposerBlockChangeEventDetails) => void
+  /** Topics offered in the composer and as feed filters */
   topics?: FeedTopicOption[]
   /** Active creators leaderboard on the right */
   leaderboard?: FeedLeaderboardEntry[]
   /** Community invite card config on the right */
   community?: FeedCommunityConfig
-  /** Current poster info */
+  /** Author of the posts written in the composer */
   currentUser?: { name: string; handle: string; initials: string; hue: Hue }
-  /** Called after a new post is published */
+  /** Called with the new post after it is published */
   onPublish?: (post: FeedPostItem) => void
+  /** Called with the post and the next state when its like button is pressed */
+  onLikeChange?: (post: FeedPostItem, liked: boolean) => void
+  /** Called with the next state when the join button of the community card is pressed */
+  onJoinChange?: (joined: boolean) => void
 }
+
+export type SocialFeedComposerBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'keyboard'>
 
 export type FeedVisibility = 'public' | 'followers' | 'private'
 
@@ -107,6 +118,10 @@ export interface FeedCommunityConfig {
   onlineCount: string
   /** Total member count text */
   memberCount: string
+  /** Avatars of active members; the card shows sample avatars when omitted */
+  members?: { label: string; hue: Hue; src?: string }[]
+  /** Invite link opened when the visitor joins */
+  inviteUrl?: string
 }
 
 const DEFAULT_TOPICS: FeedTopicOption[] = [
@@ -202,17 +217,25 @@ const VISIBILITY_LABELS: Record<FeedVisibility, string> = {
 export function SocialFeedComposerBlock({
   title = '社区动态',
   subtitle,
-  posts: initialPosts = DEFAULT_POSTS,
+  posts: postsProp,
+  defaultPosts = DEFAULT_POSTS,
   topics = DEFAULT_TOPICS,
   leaderboard = DEFAULT_LEADERBOARD,
   community = DEFAULT_COMMUNITY,
   currentUser = DEFAULT_USER,
+  onPostsChange,
   onPublish,
+  onLikeChange,
+  onJoinChange,
   className,
   ...props
 }: SocialFeedComposerBlockProps) {
   const toast = useToast()
-  const [posts, setPosts] = React.useState<FeedPostItem[]>(initialPosts)
+  const [posts, setPosts] = useControllableState<FeedPostItem[], SocialFeedComposerBlockChangeEventDetails>(
+    postsProp,
+    defaultPosts,
+    onPostsChange,
+  )
   const [draft, setDraft] = React.useState('')
   const draftRef = React.useRef<HTMLTextAreaElement>(null)
   const [emojiOpen, setEmojiOpen] = React.useState(false)
@@ -233,7 +256,7 @@ export function SocialFeedComposerBlock({
     [posts, filterTopicId],
   )
 
-  const handlePublish = () => {
+  const handlePublish = (event: React.SyntheticEvent) => {
     const content = draft.trim()
     if (!content) {
       toast({ title: '请先输入动态内容', status: 'warning' })
@@ -256,7 +279,8 @@ export function SocialFeedComposerBlock({
       views: '1',
       tone: 'white',
     }
-    setPosts((prev) => [nextPost, ...prev])
+    const eventDetails = createChangeEventDetails(event.type === 'keydown' ? 'keyboard' : 'item-press', event)
+    if (!setPosts([nextPost, ...posts], eventDetails)) return
     setDraft('')
     setFilterTopicId('all')
     onPublish?.(nextPost)
@@ -277,17 +301,17 @@ export function SocialFeedComposerBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold tracking-tight text-glaze-n900">
             {title}
           </h2>
-          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
+          <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setFilterTopicId('all')}
-            className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+            className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           >
             <HueTag hue="periwinkle" tone={filterTopicId === 'all' ? 'solid' : 'neutral'} size="sm">
               全部
@@ -298,7 +322,7 @@ export function SocialFeedComposerBlock({
               key={topic.id}
               type="button"
               onClick={() => setFilterTopicId(topic.id)}
-              className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+              className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
             >
               <HueTag
                 hue={topic.hue}
@@ -327,7 +351,7 @@ export function SocialFeedComposerBlock({
                   onKeyDown={(e) => {
                     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
                       e.preventDefault()
-                      handlePublish()
+                      handlePublish(e)
                     }
                   }}
                   placeholder="分享今天的进展、复盘或灵感…"
@@ -346,7 +370,7 @@ export function SocialFeedComposerBlock({
                     type="button"
                     aria-pressed={selected}
                     onClick={() => setSelectedTopicId(topic.id)}
-                    className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+                    className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                   >
                     <HueTag hue={topic.hue} tone={selected ? 'solid' : 'soft'} size="sm">
                       {topic.label}
@@ -362,7 +386,7 @@ export function SocialFeedComposerBlock({
                   <PopoverTrigger
                     render={<Button size="icon" variant="ghost" aria-label="插入表情" className="size-8" />}
                   >
-                    <Smiley size={18} />
+                    <SmileyIcon size={18} />
                   </PopoverTrigger>
                   <PopoverContent align="start" finalFocus={draftRef} className="w-auto gap-0 p-0">
                     <EmojiPicker
@@ -385,19 +409,19 @@ export function SocialFeedComposerBlock({
                   value={visibility}
                   onValueChange={setVisibility}
                   options={[
-                    { value: 'public', label: '公开', icon: <Globe size={13} weight="bold" /> },
-                    { value: 'followers', label: '关注者', icon: <Users size={13} weight="bold" /> },
-                    { value: 'private', label: '仅自己', icon: <LockSimple size={13} weight="bold" /> },
+                    { value: 'public', label: '公开', icon: <GlobeIcon size={13} weight="bold" /> },
+                    { value: 'followers', label: '关注者', icon: <UsersIcon size={13} weight="bold" /> },
+                    { value: 'private', label: '仅自己', icon: <LockSimpleIcon size={13} weight="bold" /> },
                   ]}
                 />
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="font-glaze-mono text-[12px] text-glaze-n500 tabular-nums">
+                <span className="font-glaze-mono text-xs text-glaze-n600 tabular-nums">
                   {draft.length} / 280
                 </span>
                 <Button size="sm" onClick={handlePublish} disabled={draft.trim().length === 0}>
-                  <PaperPlaneTilt size={14} weight="bold" />
+                  <PaperPlaneTiltIcon size={14} weight="bold" />
                   <span>发布动态</span>
                 </Button>
               </div>
@@ -430,6 +454,7 @@ export function SocialFeedComposerBlock({
                       if (liked) {
                         toast({ title: `已赞 ${post.author} 的动态`, status: 'info' })
                       }
+                      onLikeChange?.(post, liked)
                     }}
                     className="min-h-0"
                   />
@@ -454,16 +479,19 @@ export function SocialFeedComposerBlock({
             subtitle={community.subtitle}
             onlineCount={community.onlineCount}
             memberCount={community.memberCount}
+            members={community.members}
+            inviteUrl={community.inviteUrl}
             tone="periwinkle"
             size="s"
-            onJoinChange={(joined) =>
+            onJoinChange={(joined) => {
               toast({
                 title: joined
                   ? `已加入「${community.communityName}」`
                   : `已退出「${community.communityName}」`,
                 status: joined ? 'normal' : 'info',
               })
-            }
+              onJoinChange?.(joined)
+            }}
           />
         </div>
       </div>

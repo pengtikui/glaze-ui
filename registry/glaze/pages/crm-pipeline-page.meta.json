@@ -1,0 +1,33 @@
+{
+  "slug": "crm-pipeline",
+  "exportName": "CrmPipelinePage",
+  "index": "03",
+  "title": {
+    "zh": "CRM",
+    "en": "CRM & Order Pipeline"
+  },
+  "badge": "CRM.PIPE",
+  "tone": "mint",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "app",
+  "fullBleed": true,
+  "description": {
+    "zh": "订单台账、拖拽商机看板、订单履约与转化分析。",
+    "en": "Order ledger, drag-and-drop deal Kanban, fulfillment tracking, and conversion analytics."
+  },
+  "highlights": [
+    {
+      "zh": "订单台账 / 拖拽商机看板 / 订单履约 / 转化分析",
+      "en": "Four views: Order Ledger, Deal Kanban, Fulfillment, and Analytics"
+    },
+    {
+      "zh": "弹窗内置 CSV 线索批量导入向导",
+      "en": "Modal CSV lead import wizard built in"
+    },
+    {
+      "zh": "漏斗、双轴回款、区域分布与 NPS 联合分析",
+      "en": "Combines funnel, dual-axis revenue, regional distribution, and NPS"
+    }
+  ]
+}

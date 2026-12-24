@@ -1,0 +1,13 @@
+{
+  "code": "W30",
+  "componentName": "SocialPlatformRowCard",
+  "name": {
+    "zh": "多平台粉丝",
+    "en": "Platform Followers"
+  },
+  "slots": {
+    "zh": "全网总粉 · 4 平台粉丝数与增速快捷矩阵",
+    "en": "Total audience · 4-platform follower counts and growth rates"
+  },
+  "domain": "social"
+}

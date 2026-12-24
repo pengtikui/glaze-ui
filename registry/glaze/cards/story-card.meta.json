@@ -1,0 +1,13 @@
+{
+  "code": "T35",
+  "componentName": "StoryCard",
+  "name": {
+    "zh": "快拍",
+    "en": "Story"
+  },
+  "slots": {
+    "zh": "整图背景 · 分段进度 · 自动翻页",
+    "en": "Full-bleed picture · segmented progress · moves on by itself"
+  },
+  "domain": "social"
+}

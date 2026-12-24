@@ -1,0 +1,13 @@
+{
+  "code": "L30",
+  "componentName": "LiveLogCard",
+  "name": {
+    "zh": "实时日志流",
+    "en": "Live Log Stream"
+  },
+  "slots": {
+    "zh": "深色等宽日志流 · 级别筛选 · 暂停与清空",
+    "en": "Dark monospace log stream · level filter · pause and clear controls"
+  },
+  "domain": "ops"
+}

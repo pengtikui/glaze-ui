@@ -1,0 +1,27 @@
+{
+  "exportName": "WorkspaceSpreadsheetBlock",
+  "title": {
+    "zh": "预算表格",
+    "en": "Budget Spreadsheet"
+  },
+  "category": "workspace",
+  "tone": "mint",
+  "description": {
+    "zh": "能算公式的月度预算表，按周记录支出。",
+    "en": "A monthly budget sheet with working formulas and weekly spending."
+  },
+  "highlights": [
+    {
+      "zh": "公式计算",
+      "en": "Live formulas"
+    },
+    {
+      "zh": "框选求和",
+      "en": "Range totals"
+    },
+    {
+      "zh": "右键菜单",
+      "en": "Context menu"
+    }
+  ]
+}

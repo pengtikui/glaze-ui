@@ -12,9 +12,11 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
 export interface CartSummaryCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
   /** Products in the cart; setting a quantity to 0 removes the line */
   items: CartItem[]
+  /** Currency sign shown before amounts */
   currency?: string
   /** Order value from which shipping is free */
   freeShippingFrom?: number
@@ -22,6 +24,7 @@ export interface CartSummaryCardProps extends CardTileProps {
   shipping?: number
   /** Called with the new list when a quantity changes or a line is removed */
   onItemsChange?: (items: CartItem[]) => void
+  /** Called with the cart lines when the checkout button is clicked */
   onCheckout?: (items: CartItem[]) => void
 }
 

@@ -4,6 +4,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue } from '@/lib/tokens'
 
 export interface LeaveBalanceCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
   /** Kinds of leave */
   items: LeaveBalanceItem[]

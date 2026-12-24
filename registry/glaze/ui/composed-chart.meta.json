@@ -1,0 +1,59 @@
+{
+  "title": "ComposedChart",
+  "cnTitle": "组合图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "柱、线、面积、散点混合的图表，含双 Y 轴和预测区间。",
+    "en": "Bars, lines, areas, and points in one chart, with dual Y axes, forecast ranges, a range slider, and drag to zoom."
+  },
+  "parts": [
+    "ComposedChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "同图展示量级或类型不同的混合指标（如柱状营收 + 折线毛利率双轴）",
+      "en": "Combining mixed series types or dual-axis scales in one chart (e.g. revenue bars + margin line)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "bar-chart",
+      "zh": "所有系列量纲一致，纯柱状更清晰",
+      "en": "All series share the same unit and bar representation"
+    },
+    {
+      "slug": "line-chart",
+      "zh": "所有系列均为同量纲趋势线",
+      "en": "All series share the same unit as trend lines"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / ↑",
+      "zh": "读取并播报上一个数据点",
+      "en": "Move to and announce the previous data point"
+    },
+    {
+      "key": "→ / ↓",
+      "zh": "读取并播报下一个数据点",
+      "en": "Move to and announce the next data point"
+    },
+    {
+      "key": "Home / End",
+      "zh": "跳到首尾数据点",
+      "en": "Jump to the first or last data point"
+    },
+    {
+      "key": "Esc",
+      "zh": "清除当前读取的数据点，焦点留在图表上",
+      "en": "Clear the active data point and keep focus on the chart"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+    "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
+  }
+}

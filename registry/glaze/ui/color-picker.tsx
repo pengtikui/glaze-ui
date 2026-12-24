@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { CaretDown, Eyedropper } from '@phosphor-icons/react'
+import { CaretDownIcon, EyedropperIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { ColorSwatch, ColorSwatchGroup, type ColorSwatchGroupProps } from '@/components/ui/color-swatch'
@@ -61,6 +61,7 @@ export interface ColorPickerProps extends React.ComponentProps<typeof Popover> {
   alpha?: boolean
   /** Identifies the field when a form is submitted */
   name?: string
+  /** Disables the trigger, the controls and the form field */
   disabled?: boolean
 }
 
@@ -183,6 +184,7 @@ export interface ColorPickerTriggerProps
   surface?: InputSurface
   /** Height: sm 32px, md 40px */
   size?: InputSize
+  /** Class names added to the root element */
   className?: string
 }
 
@@ -219,7 +221,7 @@ export function ColorPickerTrigger({
           <>
             <ColorPickerSwatch />
             <ColorPickerValue className="flex-1" />
-            <CaretDown size={14} weight="bold" aria-hidden className="shrink-0 text-glaze-n500" />
+            <CaretDownIcon size={14} weight="bold" aria-hidden className="shrink-0 text-glaze-n500" />
           </>
         ))}
     </PopoverTrigger>
@@ -557,7 +559,7 @@ export function ColorPickerEyeDropper({
         props,
       )}
     >
-      {children ?? <Eyedropper size={16} aria-hidden />}
+      {children ?? <EyedropperIcon size={16} aria-hidden />}
     </Button>
   )
 }

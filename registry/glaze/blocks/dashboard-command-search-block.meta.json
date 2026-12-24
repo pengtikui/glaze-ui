@@ -1,0 +1,27 @@
+{
+  "exportName": "DashboardCommandSearchBlock",
+  "title": {
+    "zh": "全局检索与筛选台",
+    "en": "Global Search & Faceted Filter"
+  },
+  "category": "dashboard",
+  "tone": "sky",
+  "description": {
+    "zh": "深色命令栏、资源类型分段过滤、分组结果列表与右侧实时预览。",
+    "en": "Dark command bar, resource type filters, grouped results, and live right-side preview."
+  },
+  "highlights": [
+    {
+      "zh": "支持关键词实时模糊匹配与类型切换",
+      "en": "Live fuzzy keyword matching with resource category filters"
+    },
+    {
+      "zh": "结果项带快捷键提示与元信息预览",
+      "en": "Result items show shortcut hints and metadata previews"
+    },
+    {
+      "zh": "集成 CommandPaletteBarCard 弹窗入口",
+      "en": "Integrates CommandPaletteBarCard modal trigger"
+    }
+  ]
+}

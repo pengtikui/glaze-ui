@@ -1,7 +1,7 @@
 import * as React from 'react'
 import type { Input as BaseInput } from '@base-ui/react/input'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { CreditCard } from '@phosphor-icons/react'
+import { CreditCardIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   INPUT_GROUP_CONTROL,
@@ -37,6 +37,7 @@ export interface CreditCardFieldProps extends Omit<React.ComponentProps<'div'>, 
   defaultValue?: Partial<CreditCardValue>
   /** Called on every change */
   onValueChange?: (value: CreditCardValue, eventDetails: CreditCardFieldChangeEventDetails) => void
+  /** Disables all the card inputs */
   disabled?: boolean
 }
 
@@ -387,7 +388,7 @@ export function CreditCardBrandMark({ brand, className, ...props }: CreditCardBr
           {BRAND_MARKS[brand]}
         </svg>
       ) : (
-        <CreditCard size={20} aria-hidden />
+        <CreditCardIcon size={20} aria-hidden />
       )}
     </span>
   )

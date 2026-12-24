@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CalendarBlank, CalendarPlus, CheckCircle, MapPin, Minus, Plus } from '@phosphor-icons/react'
+import { CalendarBlankIcon, CalendarPlusIcon, CheckCircleIcon, MapPinIcon, MinusIcon, PlusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import MicVocalIcon from 'kubai-icons-react/icons/mic-vocal'
 import { Avatar, AvatarFallback, AvatarGroup } from '@/components/ui/avatar'
@@ -10,36 +10,47 @@ import type { Hue } from '@/lib/tokens'
 
 export interface LifeEventRegistrationBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Event name */
   title?: string
   /** Formatted date and time */
   date?: string
+  /** Venue and city */
   location?: string
+  /** Kubai icon drawn in the banner */
   icon?: React.ReactNode
+  /** Sessions of the event in order; each needs its own time */
   agenda?: EventAgendaItem[]
+  /** Ticket types on sale; the first one starts with a quantity of 1 */
   tickets?: EventTicketType[]
   /** People who are going */
   attendees?: { name: string; hue: Hue }[]
+  /** Number of people registered, shown next to the avatars */
   attendeeCount?: number
   /** Currency symbol before every price */
   currency?: string
   /** Text shown instead of the price of a free ticket */
   freeLabel?: string
-  /** Called with the quantity per ticket ID */
+  /** Called with the quantity per ticket id and the total price when registering */
   onRegister?: (quantities: Record<string, number>, total: number) => void
-  /** Called when the calendar button is clicked after registering */
+  /** Called when the calendar button is pressed after registering */
   onAddToCalendar?: () => void
 }
 
 export interface EventAgendaItem {
+  /** Formatted start time */
   time: string
+  /** Session name */
   title: string
   /** Speaker or host */
   speaker?: string
 }
 
 export interface EventTicketType {
+  /** Unique ticket type id, the key in the quantities passed to onRegister */
   id: string
+  /** Ticket name */
   name: string
+  /** Price of one ticket; 0 shows freeLabel */
   price: number
   /** Tickets left */
   remaining: number
@@ -107,11 +118,11 @@ export function LifeEventRegistrationBlock({
             <h3 className="m-0 font-glaze-display text-3xl font-semibold">{title}</h3>
             <span className="flex flex-col gap-1.5 text-base text-glaze-peach-700">
               <span className="flex items-center gap-2">
-                <CalendarBlank size={18} aria-hidden />
+                <CalendarBlankIcon size={18} aria-hidden />
                 {date}
               </span>
               <span className="flex items-center gap-2">
-                <MapPin size={18} aria-hidden />
+                <MapPinIcon size={18} aria-hidden />
                 {location}
               </span>
             </span>
@@ -134,7 +145,7 @@ export function LifeEventRegistrationBlock({
       <Tile className="min-w-0 gap-5 p-6">
         {registered ? (
           <div className="flex flex-col items-center gap-4 py-6 text-center">
-            <CheckCircle size={56} weight="duotone" className="text-glaze-mint-500" aria-hidden />
+            <CheckCircleIcon size={56} weight="duotone" className="text-glaze-mint-500" aria-hidden />
             <span className="flex flex-col gap-1">
               <span className="text-lg font-semibold">报名成功</span>
               <span className="text-sm text-glaze-n600">{count} 张票</span>
@@ -144,7 +155,7 @@ export function LifeEventRegistrationBlock({
                 修改
               </Button>
               <Button onClick={onAddToCalendar}>
-                <CalendarPlus size={16} />
+                <CalendarPlusIcon size={16} />
                 加到日历
               </Button>
             </span>
@@ -169,11 +180,11 @@ export function LifeEventRegistrationBlock({
                   ) : (
                     <span className="flex items-center gap-1">
                       <Button size="icon" variant="secondary" className="size-8" aria-label={`减少${ticket.name}`} disabled={quantity === 0} onClick={() => change(ticket, -1)}>
-                        <Minus size={14} />
+                        <MinusIcon size={14} />
                       </Button>
                       <span className="w-7 text-center text-base font-semibold tabular-nums">{quantity}</span>
                       <Button size="icon" variant="secondary" className="size-8" aria-label={`增加${ticket.name}`} disabled={quantity === ticket.remaining} onClick={() => change(ticket, 1)}>
-                        <Plus size={14} />
+                        <PlusIcon size={14} />
                       </Button>
                     </span>
                   )}

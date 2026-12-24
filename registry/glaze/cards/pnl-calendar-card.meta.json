@@ -1,0 +1,13 @@
+{
+  "code": "L31",
+  "componentName": "PnlCalendarCard",
+  "name": {
+    "zh": "收益日历",
+    "en": "PnL Calendar"
+  },
+  "slots": {
+    "zh": "月历每日红绿盈亏热力 · 胜率与月度净收益",
+    "en": "Monthly daily profit/loss heatmap · win rate and net monthly return"
+  },
+  "domain": "finance"
+}

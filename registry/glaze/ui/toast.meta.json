@@ -1,0 +1,98 @@
+{
+  "title": "Toast",
+  "cnTitle": "通知",
+  "category": "feedback",
+  "kind": "base-ui",
+  "baseUiSlug": "toast",
+  "baseUiPackage": "@base-ui/react/toast",
+  "description": {
+    "zh": "屏幕角落弹出的通知，多条自动堆叠。",
+    "en": "Corner notification overlay with automatic stacking."
+  },
+  "parts": [
+    "ToastProvider",
+    "AnchoredToastProvider",
+    "useToast",
+    "useAnchoredToast",
+    "createToaster"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-position",
+      "zh": "视口停靠位置（top/bottom × left/center/right）",
+      "en": "Viewport anchor position (top/bottom × left/center/right)"
+    },
+    {
+      "attr": "data-status",
+      "zh": "当前通知语义状态（normal / warning / error / info / disabled / loading）",
+      "en": "Semantic toast status (normal / warning / error / info / disabled / loading)"
+    },
+    {
+      "attr": "data-bump",
+      "zh": "重复触发同一 ID 或状态更新时的缩放提醒动效标记（a / b）",
+      "en": "Scale-pulse animation marker on repeated ID trigger or status update (a / b)"
+    },
+    {
+      "attr": "data-expanded",
+      "zh": "通知堆叠处于展开态",
+      "en": "Present when the toast stack is expanded"
+    },
+    {
+      "attr": "data-behind",
+      "zh": "处于非最前方的折叠内容",
+      "en": "Present on collapsed items behind the front toast"
+    },
+    {
+      "attr": "data-swiping",
+      "zh": "正在滑动关闭",
+      "en": "Present while swiping to dismiss"
+    },
+    {
+      "attr": "data-swipe-direction",
+      "zh": "滑动关闭方向（up / down / left / right）",
+      "en": "Swipe dismiss direction (up / down / left / right)"
+    },
+    {
+      "attr": "data-limited",
+      "zh": "超出最大显示数量被隐藏",
+      "en": "Present when hidden beyond the visible stack limit"
+    }
+  ],
+  "cssVars": [
+    "--toast-index",
+    "--toast-offset-y",
+    "--toast-height",
+    "--glaze-toast-dir",
+    "--glaze-toast-inset",
+    "--glaze-dur-toast"
+  ],
+  "whenToUse": [
+    {
+      "zh": "操作完成后的轻量异步反馈（已保存、已发送、已复制、撤回动作），几秒后自动消失",
+      "en": "Lightweight transient feedback after an action (saved, sent, copied, undo) that auto-dismisses"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "alert",
+      "zh": "需要持续停留在页面内容中让用户阅读或处理",
+      "en": "Persistent page-level messages that stay visible until resolved"
+    },
+    {
+      "slug": "alert-dialog",
+      "zh": "必须阻断流程并等待用户确认",
+      "en": "Blocking confirmation required before proceeding"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Esc",
+      "zh": "关闭当前聚焦的通知",
+      "en": "Dismiss the focused toast"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

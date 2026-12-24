@@ -1,0 +1,13 @@
+{
+  "code": "F11",
+  "componentName": "MetricComparisonTableCard",
+  "name": {
+    "zh": "指标对比表",
+    "en": "Metric Comparison Table"
+  },
+  "slots": {
+    "zh": "横向指标矩阵 · 最优值高亮",
+    "en": "Horizontal metric matrix · best-value highlights"
+  },
+  "domain": "metrics"
+}

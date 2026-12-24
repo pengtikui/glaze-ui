@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "overflow-list-demo",
+  "type": "registry:component",
+  "title": "OverflowList examples",
+  "description": "Usage examples for OverflowList: basic usage; Fold the middle of a path; Fold into a menu; Too narrow for one item.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/hue-tag",
+    "@glaze/menu",
+    "@glaze/overflow-list",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "layout"
+  ],
+  "files": [
+    {
+      "path": "examples/overflow-list/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/overflow-list/usage.tsx",
+      "content": "import { HueTag } from '@/components/ui/hue-tag'\nimport { OverflowList } from '@/components/ui/overflow-list'\n\nconst TAGS = ['Fresh food', 'Urgent', 'Cold chain', 'East warehouse', 'Cash on delivery', 'Invoice needed', 'Returning customer']\n\nexport function Example() {\n  return (\n    <div className=\"w-75\">\n      <OverflowList items={TAGS}>{(tag) => <HueTag size=\"sm\">{tag}</HueTag>}</OverflowList>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/overflow-list/middle.tsx",
+      "type": "registry:component",
+      "target": "components/examples/overflow-list/middle.tsx",
+      "content": "import { CaretRightIcon } from '@phosphor-icons/react'\nimport { OverflowList } from '@/components/ui/overflow-list'\n\nconst PATH = ['Projects', '2026', 'Autumn launch', 'Packaging', 'Version 3', 'Print files']\n\nexport function Example() {\n  return (\n    <nav aria-label=\"File location\" className=\"w-72\">\n      <OverflowList items={PATH} collapseFrom=\"middle\" minVisible={2} className=\"gap-1\">\n        {(name, index) => (\n          <span className=\"inline-flex items-center gap-1 text-sm\">\n            {index > 0 && <CaretRightIcon size={14} className=\"shrink-0 text-glaze-n500\" />}\n            <a href=\"/files\" className=\"truncate px-1 text-glaze-n600\">\n              {name}\n            </a>\n          </span>\n        )}\n      </OverflowList>\n    </nav>\n  )\n}\n"
+    },
+    {
+      "path": "examples/overflow-list/menu.tsx",
+      "type": "registry:component",
+      "target": "components/examples/overflow-list/menu.tsx",
+      "content": "import { ArchiveIcon, CopyIcon, DownloadSimpleIcon, FolderSimpleIcon, ShareNetworkIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'\nimport { OverflowList, OverflowListCount } from '@/components/ui/overflow-list'\n\nconst ACTIONS = [\n  { id: 'copy', label: 'Copy', icon: <CopyIcon size={16} /> },\n  { id: 'move', label: 'Move', icon: <FolderSimpleIcon size={16} /> },\n  { id: 'share', label: 'Share', icon: <ShareNetworkIcon size={16} /> },\n  { id: 'download', label: 'Download', icon: <DownloadSimpleIcon size={16} /> },\n  { id: 'archive', label: 'Archive', icon: <ArchiveIcon size={16} /> },\n]\n\nexport function Example() {\n  return (\n    <div className=\"w-64\">\n      <OverflowList\n        items={ACTIONS}\n        itemToKey={(action) => action.id}\n        renderOverflow={(hidden) => (\n          <Menu>\n            <MenuTrigger\n              render={<OverflowListCount count={hidden.length} className=\"h-8 px-3\" />}\n            />\n            <MenuContent align=\"end\">\n              {hidden.map((action) => (\n                <MenuItem key={action.id}>\n                  {action.icon}\n                  {action.label}\n                </MenuItem>\n              ))}\n            </MenuContent>\n          </Menu>\n        )}\n      >\n        {(action) => (\n          <Button variant=\"secondary\" size=\"sm\">\n            {action.icon}\n            {action.label}\n          </Button>\n        )}\n      </OverflowList>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/overflow-list/narrow.tsx",
+      "type": "registry:component",
+      "target": "components/examples/overflow-list/narrow.tsx",
+      "content": "import { HueTag } from '@/components/ui/hue-tag'\nimport { OverflowList } from '@/components/ui/overflow-list'\n\nconst TAGS = ['Shanghai Pudong Airport cargo area', 'Urgent']\n\nexport function Example() {\n  return (\n    <div className=\"flex w-32 flex-col gap-3\">\n      <OverflowList items={TAGS}>\n        {(tag) => <HueTag size=\"sm\" className=\"block\">{tag}</HueTag>}\n      </OverflowList>\n      <OverflowList items={TAGS} minVisible={0}>\n        {(tag) => <HueTag size=\"sm\">{tag}</HueTag>}\n      </OverflowList>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

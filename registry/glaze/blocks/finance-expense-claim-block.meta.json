@@ -1,0 +1,27 @@
+{
+  "exportName": "FinanceExpenseClaimBlock",
+  "title": {
+    "zh": "费用报销",
+    "en": "Expense Claim"
+  },
+  "category": "finance",
+  "tone": "peach",
+  "description": {
+    "zh": "逐笔填写费用并提交审批。",
+    "en": "Enter expenses line by line and submit them for approval."
+  },
+  "highlights": [
+    {
+      "zh": "增删明细并实时合计",
+      "en": "Add and remove lines with a live total"
+    },
+    {
+      "zh": "超出标准即时提示",
+      "en": "Flags amounts over the limit"
+    },
+    {
+      "zh": "上传票据，提交后可撤回",
+      "en": "Upload receipts and withdraw after submitting"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "exportName": "AuthSecurityRecoveryBlock",
+  "title": {
+    "zh": "安全验证与会话",
+    "en": "Security Recovery & Sessions"
+  },
+  "category": "auth",
+  "tone": "sky",
+  "description": {
+    "zh": "验证码校验、Passkey 凭证与活跃设备会话下线管理。",
+    "en": "OTP verification, Passkey credentials, and active device session revocation."
+  },
+  "highlights": [
+    {
+      "zh": "6 位验证码校验与密码重置流程",
+      "en": "6-digit OTP verification and password reset flow"
+    },
+    {
+      "zh": "Passkey 设备列表增删管理",
+      "en": "Add and remove registered Passkey devices"
+    },
+    {
+      "zh": "活跃登录会话一键强制下线",
+      "en": "One-click sign-out for active device sessions"
+    }
+  ]
+}

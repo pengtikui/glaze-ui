@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-demo",
+  "type": "registry:component",
+  "title": "Menu examples",
+  "description": "Usage examples for Menu: basic usage; Callbacks and disabled items; Placement; Groups, checkboxes, and radio items; Nested submenus and links; Search menu items; Search a submenu only.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/menu",
+    "@glaze/toast"
+  ],
+  "categories": [
+    "examples",
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "examples/menu/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/menu/usage.tsx",
+      "content": "import { CopyIcon, DownloadSimpleIcon, TrashIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport {\n  Menu,\n  MenuContent,\n  MenuItem,\n  MenuSeparator,\n  MenuShortcut,\n  MenuTrigger,\n} from '@/components/ui/menu'\n\nexport function Example() {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"secondary\">More actions</Button>} />\n      <MenuContent align=\"end\">\n        <MenuItem>\n          <CopyIcon size={15} />\n          Copy config\n          <MenuShortcut>⌘C</MenuShortcut>\n        </MenuItem>\n        <MenuItem>\n          <DownloadSimpleIcon size={15} />\n          Export JSON\n          <MenuShortcut>⌘E</MenuShortcut>\n        </MenuItem>\n        <MenuSeparator />\n        <MenuItem variant=\"danger\">\n          <TrashIcon size={15} />\n          Destroy instance\n        </MenuItem>\n      </MenuContent>\n    </Menu>\n  )\n}\n"
+    },
+    {
+      "path": "examples/menu/interactive-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/menu/interactive-disabled.tsx",
+      "content": "import { CopyIcon, SparkleIcon, TrashIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'\nimport { useToast } from '@/components/ui/toast'\n\nexport function Example() {\n  const toast = useToast()\n  return (\n    <Menu>\n      <MenuTrigger render={<Button>Deploy</Button>} />\n      <MenuContent align=\"end\">\n        <MenuItem onClick={() => toast({ title: 'URL copied', status: 'normal' })}>\n          <CopyIcon size={15} />\n          Copy URL\n        </MenuItem>\n        <MenuItem disabled>\n          <SparkleIcon size={15} />\n          Roll back to previous version\n        </MenuItem>\n        <MenuSeparator />\n        <MenuItem variant=\"danger\" onClick={() => toast({ title: 'Instance destroyed', status: 'error' })}>\n          <TrashIcon size={15} />\n          Destroy instance\n        </MenuItem>\n      </MenuContent>\n    </Menu>\n  )\n}\n"
+    },
+    {
+      "path": "examples/menu/placement.tsx",
+      "type": "registry:component",
+      "target": "components/examples/menu/placement.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'\n\nexport function Example() {\n  return (\n    <div className=\"flex gap-3\">\n      <Menu>\n        <MenuTrigger render={<Button size=\"sm\">Bottom start</Button>} />\n        <MenuContent side=\"bottom\" align=\"start\">\n          <MenuItem>New folder</MenuItem>\n        </MenuContent>\n      </Menu>\n      <Menu>\n        <MenuTrigger render={<Button size=\"sm\">Top center</Button>} />\n        <MenuContent side=\"top\" align=\"center\">\n          <MenuItem>Copy config</MenuItem>\n        </MenuContent>\n      </Menu>\n      <Menu>\n        <MenuTrigger render={<Button size=\"sm\">Right side</Button>} />\n        <MenuContent side=\"right\" align=\"start\">\n          <MenuItem>View details</MenuItem>\n        </MenuContent>\n      </Menu>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/menu/checkbox-and-radio.tsx",
+      "type": "registry:component",
+      "target": "components/examples/menu/checkbox-and-radio.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport {\n  Menu,\n  MenuCheckboxItem,\n  MenuContent,\n  MenuGroup,\n  MenuLabel,\n  MenuRadioGroup,\n  MenuRadioItem,\n  MenuSeparator,\n  MenuTrigger,\n} from '@/components/ui/menu'\n\ntype RefreshInterval = '10s' | '30s' | '5m'\n\nexport function Example() {\n  const [showMetric, setShowMetric] = React.useState(true)\n  const [interval, setInterval] = React.useState<RefreshInterval>('30s')\n\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"secondary\">Dashboard options</Button>} />\n      <MenuContent align=\"start\">\n        <MenuGroup>\n          <MenuLabel>Show</MenuLabel>\n          <MenuCheckboxItem checked={showMetric} onCheckedChange={setShowMetric}>\n            Year-over-year trend\n          </MenuCheckboxItem>\n        </MenuGroup>\n        <MenuSeparator />\n        <MenuGroup>\n          <MenuLabel>Refresh interval</MenuLabel>\n          <MenuRadioGroup value={interval} onValueChange={setInterval}>\n            <MenuRadioItem value=\"10s\">Every 10 sec</MenuRadioItem>\n            <MenuRadioItem value=\"30s\">Every 30 sec</MenuRadioItem>\n            <MenuRadioItem value=\"5m\">Every 5 min</MenuRadioItem>\n          </MenuRadioGroup>\n        </MenuGroup>\n      </MenuContent>\n    </Menu>\n  )\n}\n"
+    },
+    {
+      "path": "examples/menu/submenu-and-link.tsx",
+      "type": "registry:component",
+      "target": "components/examples/menu/submenu-and-link.tsx",
+      "content": "import { EyeIcon, FolderPlusIcon, ShareNetworkIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport {\n  Menu,\n  MenuContent,\n  MenuItem,\n  MenuLinkItem,\n  MenuSeparator,\n  MenuSub,\n  MenuSubContent,\n  MenuSubTrigger,\n  MenuTrigger,\n} from '@/components/ui/menu'\n\nexport function Example() {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"secondary\">Workspace</Button>} />\n      <MenuContent align=\"start\">\n        <MenuItem><FolderPlusIcon size={15} />New project</MenuItem>\n        <MenuSub>\n          <MenuSubTrigger><ShareNetworkIcon size={15} />Export format</MenuSubTrigger>\n          <MenuSubContent>\n            <MenuItem>Export as CSV</MenuItem>\n            <MenuItem>Export as JSON</MenuItem>\n            <MenuItem>Export as PDF</MenuItem>\n          </MenuSubContent>\n        </MenuSub>\n        <MenuSeparator />\n        <MenuLinkItem href=\"#examples\"><EyeIcon size={15} />View full example</MenuLinkItem>\n      </MenuContent>\n    </Menu>\n  )\n}\n"
+    },
+    {
+      "path": "examples/menu/searchable.tsx",
+      "type": "registry:component",
+      "target": "components/examples/menu/searchable.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  Menu,\n  MenuContent,\n  MenuEmpty,\n  MenuFilterProvider,\n  MenuGroup,\n  MenuInput,\n  MenuItem,\n  MenuLabel,\n  MenuList,\n  MenuSeparator,\n  MenuTrigger,\n} from '@/components/ui/menu'\n\nexport function Example() {\n  return (\n    <MenuFilterProvider autoHighlight>\n      <Menu>\n        <MenuTrigger render={<Button variant=\"secondary\">Instance actions</Button>} />\n        <MenuContent align=\"start\" className=\"min-w-60\">\n          <MenuInput aria-label=\"Search actions\" placeholder=\"Search actions\" />\n          <MenuEmpty>No matching action</MenuEmpty>\n          <MenuList>\n            <MenuGroup>\n              <MenuLabel>Run</MenuLabel>\n              <MenuItem>Restart instance</MenuItem>\n              <MenuItem>View metrics</MenuItem>\n              <MenuItem>Open terminal</MenuItem>\n            </MenuGroup>\n            <MenuSeparator />\n            <MenuGroup>\n              <MenuLabel>Configure</MenuLabel>\n              <MenuItem label=\"Resize scale upgrade\">Resize</MenuItem>\n              <MenuItem>Replace system disk</MenuItem>\n              <MenuItem>Create backup</MenuItem>\n              <MenuItem>Connect domain</MenuItem>\n            </MenuGroup>\n            <MenuSeparator />\n            <MenuGroup>\n              <MenuLabel>Billing</MenuLabel>\n              <MenuItem>Renew</MenuItem>\n              <MenuItem variant=\"danger\">Release instance</MenuItem>\n            </MenuGroup>\n          </MenuList>\n        </MenuContent>\n      </Menu>\n    </MenuFilterProvider>\n  )\n}\n"
+    },
+    {
+      "path": "examples/menu/searchable-submenu.tsx",
+      "type": "registry:component",
+      "target": "components/examples/menu/searchable-submenu.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  Menu,\n  MenuContent,\n  MenuEmpty,\n  MenuFilterProvider,\n  MenuInput,\n  MenuItem,\n  MenuList,\n  MenuSeparator,\n  MenuSub,\n  MenuSubContent,\n  MenuSubTrigger,\n  MenuTrigger,\n} from '@/components/ui/menu'\n\nconst FOLDERS = ['Product docs', 'Contracts', 'Finance reports', 'Hiring', 'Marketing assets', 'Design files', 'Customer files', 'Archive']\n\nexport function Example() {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"secondary\">File actions</Button>} />\n      <MenuContent align=\"start\">\n        <MenuItem>Rename</MenuItem>\n        <MenuItem>Duplicate</MenuItem>\n        <MenuFilterProvider autoHighlight>\n          <MenuSub>\n            <MenuSubTrigger>Move to folder</MenuSubTrigger>\n            <MenuSubContent>\n              <MenuInput aria-label=\"Search folders\" placeholder=\"Search folders\" />\n              <MenuEmpty>No matching folder</MenuEmpty>\n              <MenuList>\n                {FOLDERS.map((folder) => (\n                  <MenuItem key={folder}>{folder}</MenuItem>\n                ))}\n              </MenuList>\n            </MenuSubContent>\n          </MenuSub>\n        </MenuFilterProvider>\n        <MenuSeparator />\n        <MenuItem variant=\"danger\">Move to trash</MenuItem>\n      </MenuContent>\n    </Menu>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
-import { CheckCircle } from '@phosphor-icons/react'
+import { CheckCircleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, alpha, glass, type Hue } from '@/lib/tokens'
@@ -84,7 +84,7 @@ export function PollCard({
       className={cn('justify-between gap-3', className)}
       {...props}
     >
-      <div className="line-clamp-2 text-[15px] leading-5 font-semibold">{question}</div>
+      <div className="line-clamp-2 text-base leading-5 font-semibold">{question}</div>
 
       <BaseRadioGroup
         aria-label={question}
@@ -108,7 +108,7 @@ export function PollCard({
               value={opt.id}
               nativeButton
               render={<button type="button" />}
-              className="relative flex w-full cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-item border-0 px-3 py-2 text-left text-inherit transition-[box-shadow,filter] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:brightness-[0.98] focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 outline-none"
+              className="relative flex w-full cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-item border-0 px-3 py-2 text-left text-inherit transition-[box-shadow,filter] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:brightness-[0.98] focus-visible:ring-2 focus-visible:ring-glaze-accent-500 outline-none"
               style={{
                 backgroundColor: trackBg,
                 boxShadow: isSelected ? `inset 0 0 0 1.5px ${accentColor}` : undefined,
@@ -124,20 +124,20 @@ export function PollCard({
               />
               <span className="relative z-10 flex min-w-0 items-center gap-1.5">
                 {isSelected && (
-                  <CheckCircle
+                  <CheckCircleIcon
                     size={14}
                     weight="fill"
                     className="shrink-0"
                     style={{ color: accentColor }}
                   />
                 )}
-                <span className={cn('truncate text-[13px] leading-4', isSelected ? 'font-semibold' : 'font-medium')}>
+                <span className={cn('truncate text-sm leading-4', isSelected ? 'font-semibold' : 'font-medium')}>
                   {opt.label}
                 </span>
               </span>
               {hasVoted && (
                 <span
-                  className="relative z-10 shrink-0 font-glaze-mono text-[12px] font-semibold tabular-nums"
+                  className="relative z-10 shrink-0 font-glaze-mono text-xs font-medium tabular-nums"
                   style={{ color: isSelected ? theme.ink : theme.soft }}
                 >
                   {pct}%
@@ -148,7 +148,7 @@ export function PollCard({
         })}
       </BaseRadioGroup>
 
-      <div className="flex items-center justify-between gap-2 text-[12px]" style={{ color: theme.soft }}>
+      <div className="flex items-center justify-between gap-2 text-xs" style={{ color: theme.soft }}>
         <span className="truncate tabular-nums">
           {totalVotesLabel ?? `${totalVotes.toLocaleString('zh-CN')} 票`}
         </span>

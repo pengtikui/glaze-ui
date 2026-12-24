@@ -1,0 +1,13 @@
+{
+  "code": "S34",
+  "componentName": "QuoteCard",
+  "name": {
+    "zh": "行情报价",
+    "en": "Market Quote"
+  },
+  "slots": {
+    "zh": "代码/币种对 · 涨跌幅胶囊 · 现价 · 分时微图 · 区间高低",
+    "en": "Ticker/pair · change pill · last price · intraday sparkline · high/low"
+  },
+  "domain": "finance"
+}

@@ -52,7 +52,7 @@ export function MultiMetricCard({
       {...props}
     >
       {title && (
-        <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
+        <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
           {title}
         </span>
       )}
@@ -81,21 +81,21 @@ export function MultiMetricCard({
                 borderLeft: i === 0 ? 'none' : `1px solid ${theme.divider}`,
               }}
             >
-              <span className="truncate text-[12px] font-medium" style={{ color: theme.soft }}>
+              <span className="truncate text-xs font-medium" style={{ color: theme.soft }}>
                 {m.label}
               </span>
               <span className="flex items-baseline gap-0.5 whitespace-nowrap">
-                <span className="font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] tabular-nums">
+                <span className="font-glaze-display text-3xl leading-9 font-bold tracking-tight tabular-nums">
                   {m.value}
                 </span>
                 {m.unit && (
-                  <span className="text-[15px] font-bold" style={{ color: theme.soft }}>
+                  <span className="text-base font-semibold" style={{ color: theme.soft }}>
                     {m.unit}
                   </span>
                 )}
               </span>
               {m.delta && (
-                <span className="text-[12px] font-semibold tabular-nums" style={{ color: deltaColor }}>
+                <span className="text-xs font-medium tabular-nums" style={{ color: deltaColor }}>
                   {m.delta}
                 </span>
               )}

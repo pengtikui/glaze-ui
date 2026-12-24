@@ -1,0 +1,13 @@
+{
+  "code": "T16",
+  "componentName": "SocialLinksStackCard",
+  "name": {
+    "zh": "链接列表",
+    "en": "Link Stack"
+  },
+  "slots": {
+    "zh": "头像抬头 · 胶囊堆叠链接树 · 底部社媒栏",
+    "en": "Avatar header · stacked pill links · social icon footer"
+  },
+  "domain": "social"
+}

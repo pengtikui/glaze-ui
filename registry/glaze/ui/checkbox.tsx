@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
-import { Check, Minus } from '@phosphor-icons/react'
+import { CheckIcon, MinusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 
 /** The checkbox itself; compose the text label with an outer `<label>` or Field. Renders the default check icon when children is omitted. */
@@ -13,7 +13,7 @@ export function Checkbox({
     <BaseCheckbox.Root
       data-slot="checkbox"
       className={cn(
-        'glaze-hit-area [--glaze-hit-size:32px] relative box-border inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md border-[1.5px] p-0 outline-none',
+        'glaze-hit-area [--glaze-hit-size:32px] relative box-border inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-thumb border-[1.5px] p-0 outline-none',
         'transition-[transform,background-color,border-color,color] duration-150 ease-[cubic-bezier(0.2,0,0,1)] active:[transform:scale(0.97)]',
         'border-glaze-n400 bg-glaze-n0 hover:border-glaze-n600',
         'data-checked:border-glaze-n900 data-checked:bg-glaze-inverse data-checked:text-glaze-on-inverse',
@@ -46,8 +46,8 @@ export function CheckboxIndicator({
     >
       {children ?? (
         <>
-          <Check size={12} weight="bold" className="in-data-indeterminate:hidden" />
-          <Minus size={12} weight="bold" className="hidden in-data-indeterminate:block" />
+          <CheckIcon size={12} weight="bold" className="in-data-indeterminate:hidden" />
+          <MinusIcon size={12} weight="bold" className="hidden in-data-indeterminate:block" />
         </>
       )}
     </BaseCheckbox.Indicator>

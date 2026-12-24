@@ -14,6 +14,7 @@ export interface ParkingCardProps extends CardTileProps {
   fee: string
   /** Pricing rule */
   rate?: string
+  /** Called when the pay button is clicked */
   onPay?: () => void
 }
 

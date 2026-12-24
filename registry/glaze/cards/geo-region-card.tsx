@@ -96,15 +96,15 @@ export function GeoRegionCard({
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
+          <div className="truncate text-sm font-medium" style={{ color: theme.soft }}>
             {title}
           </div>
           <div className="mt-1 flex items-baseline gap-1.5">
-            <span className="truncate font-glaze-display text-[32px] leading-none font-bold tracking-[-0.03em] tabular-nums">
+            <span className="truncate font-glaze-display text-3xl leading-none font-bold tracking-tight tabular-nums">
               {totalValue}
             </span>
             {unit && (
-              <span className="shrink-0 text-[14px] font-semibold" style={{ color: theme.soft }}>
+              <span className="shrink-0 text-sm font-semibold" style={{ color: theme.soft }}>
                 {unit}
               </span>
             )}
@@ -112,7 +112,7 @@ export function GeoRegionCard({
         </div>
 
         {subtitle && (
-          <span className="shrink-0 text-[12px] whitespace-nowrap" style={{ color: theme.soft }}>
+          <span className="shrink-0 text-xs whitespace-nowrap" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         )}
@@ -145,7 +145,7 @@ export function GeoRegionCard({
               className={cn(
                 'flex w-full shrink-0 cursor-pointer flex-col gap-1.5 rounded-control border-0 bg-transparent px-2.5 py-2 text-left text-inherit outline-none',
                 'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-                'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-inset',
+                'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
                 !isSelected && 'hover:bg-(--region-hover)',
               )}
               style={{ backgroundColor: isSelected ? selectedBg : undefined }}
@@ -153,12 +153,12 @@ export function GeoRegionCard({
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
-                    className="w-10 shrink-0 rounded-icon py-0.5 text-center font-glaze-mono text-[11px] font-bold tracking-wider uppercase"
+                    className="w-10 shrink-0 rounded-icon py-0.5 text-center font-glaze-mono text-2xs font-medium tracking-wide uppercase"
                     style={{ backgroundColor: badgeBg, color: badgeInk }}
                   >
                     {region.code}
                   </span>
-                  <span className="truncate text-[14px] font-semibold">{region.name}</span>
+                  <span className="truncate text-sm font-semibold">{region.name}</span>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2 whitespace-nowrap tabular-nums">
@@ -171,11 +171,11 @@ export function GeoRegionCard({
                       {region.delta}
                     </StatusPill>
                   )}
-                  <span className="font-glaze-display text-[14px] font-semibold">
+                  <span className="font-glaze-display text-sm font-semibold">
                     {region.value}
                   </span>
                   <span
-                    className="w-10 text-right font-glaze-mono text-[12px]"
+                    className="w-10 text-right font-glaze-mono text-xs"
                     style={{ color: theme.soft }}
                   >
                     {region.percent}%

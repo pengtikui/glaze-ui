@@ -8,17 +8,23 @@ export interface RadialGoalItem extends RadialChartItem {
 }
 
 export interface RadialGoalsCardProps extends CardTileProps {
+  /** Heading of the card */
   title: string
+  /** Short note to the right of the heading, e.g. the period; omit to hide it */
   subtitle?: string
+  /** Formatted figure in the middle of the chart */
   centerValue: string
+  /** Caption under the center figure */
   centerLabel?: string
+  /** Goals drawn as rings and listed below, value is a percentage */
   goals: RadialGoalItem[]
+  /** Card background */
   tone?: TileTone
 }
 
 export function RadialGoalsCard({
   title,
-  subtitle = '季度 OKR',
+  subtitle,
   centerValue,
   centerLabel = '总达成率',
   goals,
@@ -31,10 +37,12 @@ export function RadialGoalsCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="radial-goals-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="truncate text-[17px] font-bold">{title}</span>
-        <span className="shrink-0 text-[12px]" style={{ color: theme.soft }}>
-          {subtitle}
-        </span>
+        <span className="truncate text-base font-semibold">{title}</span>
+        {subtitle && (
+          <span className="shrink-0 text-xs" style={{ color: theme.soft }}>
+            {subtitle}
+          </span>
+        )}
       </div>
       <RadialChart
         data={goals}
@@ -52,7 +60,7 @@ export function RadialGoalsCard({
           return (
             <div
               key={g.name}
-              className="flex items-center justify-between gap-2 pt-2 text-[14px]"
+              className="flex items-center justify-between gap-2 pt-2 text-sm"
               style={{ borderTop: idx === 0 ? 'none' : `1px solid ${theme.divider}` }}
             >
               <div className="flex min-w-0 items-center gap-2">
@@ -61,7 +69,7 @@ export function RadialGoalsCard({
               </div>
               <div className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap">
                 {g.detail && (
-                  <span className="text-[12px]" style={{ color: theme.soft }}>
+                  <span className="text-xs" style={{ color: theme.soft }}>
                     {g.detail}
                   </span>
                 )}

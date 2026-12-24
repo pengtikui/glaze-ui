@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spark-chart-demo",
+  "type": "registry:component",
+  "title": "SparkChart examples",
+  "description": "Usage examples for SparkChart: basic usage; Inside metric tiles; Last-point highlight; Labeled points, custom format, and static mode.",
+  "registryDependencies": [
+    "@glaze/spark-chart",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "examples",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "examples/spark-chart/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/spark-chart/usage.tsx",
+      "content": "import { SparkChart } from '@/components/ui/spark-chart'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-3 gap-4\">\n      <SparkChart data={[24, 32, 29, 44, 52, 66]} variant=\"area\" className=\"h-12\" />\n      <SparkChart data={[18, 22, 19, 30, 28, 42]} variant=\"line\" className=\"h-12\" />\n      <SparkChart data={[12, 28, 19, 36, 24, 44]} variant=\"bar\" className=\"h-12\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/spark-chart/inside-metric-tiles.tsx",
+      "type": "registry:component",
+      "target": "components/examples/spark-chart/inside-metric-tiles.tsx",
+      "content": "import { SparkChart } from '@/components/ui/spark-chart'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <Tile tone=\"ink\" className=\"p-5\">\n      <span className=\"text-xs opacity-75\">Requests/s</span>\n      <span className=\"font-glaze-display text-2xl font-semibold\">48.2k</span>\n      <SparkChart data={[22, 31, 28, 39, 35, 48]} variant=\"bar\" className=\"h-9.5\" unit=\"k/s\" />\n    </Tile>\n  )\n}\n"
+    },
+    {
+      "path": "examples/spark-chart/curve-and-highlight.tsx",
+      "type": "registry:component",
+      "target": "components/examples/spark-chart/curve-and-highlight.tsx",
+      "content": "import { SparkChart } from '@/components/ui/spark-chart'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-2 gap-4\">\n      <SparkChart data={[14, 22, 18, 29, 25, 42]} variant=\"bar\" highlightLast className=\"h-12\" />\n      <SparkChart data={[14, 22, 18, 29, 25, 42]} variant=\"bar\" highlightLast={false} className=\"h-12\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/spark-chart/labeled-and-no-tooltip.tsx",
+      "type": "registry:component",
+      "target": "components/examples/spark-chart/labeled-and-no-tooltip.tsx",
+      "content": "import { SparkChart } from '@/components/ui/spark-chart'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <SparkChart\n        data={[\n          { label: 'Mon', value: 124 },\n          { label: 'Tue', value: 168 },\n          { label: 'Wed', value: 248 },\n        ]}\n        variant=\"area\"\n       \n        label=\"Orders\"\n        valueFormatter={(v) => `${v} orders`}\n        className=\"h-14\"\n      />\n      <SparkChart data={[18, 24, 21, 29, 34]} variant=\"line\" showTooltip={false} className=\"h-8 w-28\" />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

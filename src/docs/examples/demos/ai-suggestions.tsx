@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Database, ShieldWarning, Sparkle, TerminalWindow } from '@phosphor-icons/react'
+import { DatabaseIcon, ShieldWarningIcon, SparkleIcon, TerminalWindowIcon } from '@phosphor-icons/react'
 import { AiQueue, AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'
 import { Button } from '@/components/ui/button'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
@@ -11,10 +11,10 @@ function SuggestionsInteractiveDemo() {
     <div className="flex w-full max-w-xl flex-col gap-4">
       <AiSuggestions layout="scroll">
         {[
-          { text: '排查订单超时', icon: <TerminalWindow size={14} weight="duotone" /> },
-          { text: '生成索引迁移脚本', icon: <Database size={14} weight="duotone" /> },
-          { text: '对比本周错误率变化', icon: <Sparkle size={14} weight="duotone" /> },
-          { text: '检查高风险依赖漏洞', icon: <ShieldWarning size={14} weight="duotone" /> },
+          { text: '排查订单超时', icon: <TerminalWindowIcon size={14} weight="duotone" /> },
+          { text: '生成索引迁移脚本', icon: <DatabaseIcon size={14} weight="duotone" /> },
+          { text: '对比本周错误率变化', icon: <SparkleIcon size={14} weight="duotone" /> },
+          { text: '检查高风险依赖漏洞', icon: <ShieldWarningIcon size={14} weight="duotone" /> },
         ].map((item) => (
           <AiSuggestion
             key={item.text}
@@ -93,7 +93,7 @@ export function Example() {
       description: 'AiSuggestions 设 layout="scroll" 横向滚动；AiSuggestion 支持 icon 与 onSelect，AiQueue 支持自定义 title 与 showCompleted。',
       render: () => <SuggestionsInteractiveDemo />,
       code: `import * as React from 'react'
-import { Database, TerminalWindow } from '@phosphor-icons/react'
+import { DatabaseIcon, TerminalWindowIcon } from '@phosphor-icons/react'
 import { AiQueue, AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'
 
 export function Example() {
@@ -101,8 +101,8 @@ export function Example() {
   return (
     <div className="flex flex-col gap-4">
       <AiSuggestions layout="scroll">
-        <AiSuggestion suggestion="排查订单超时" variant="tinted" icon={<TerminalWindow size={14} />} onSelect={setPicked} />
-        <AiSuggestion suggestion="生成索引迁移脚本" variant="tinted" icon={<Database size={14} />} onSelect={setPicked} />
+        <AiSuggestion suggestion="排查订单超时" variant="tinted" icon={<TerminalWindowIcon size={14} />} onSelect={setPicked} />
+        <AiSuggestion suggestion="生成索引迁移脚本" variant="tinted" icon={<DatabaseIcon size={14} />} onSelect={setPicked} />
       </AiSuggestions>
       <AiQueue
         title="发布流水线"

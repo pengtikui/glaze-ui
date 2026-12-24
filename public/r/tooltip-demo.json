@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip-demo",
+  "type": "registry:component",
+  "title": "Tooltip examples",
+  "description": "Usage examples for Tooltip: basic usage; Sides and delay; Keyboard shortcuts; TooltipProvider group delay.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/style",
+    "@glaze/tooltip"
+  ],
+  "categories": [
+    "examples",
+    "overlays"
+  ],
+  "files": [
+    {
+      "path": "examples/tooltip/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tooltip/usage.tsx",
+      "content": "import { CopyIcon, GearIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <Tooltip>\n        <TooltipTrigger render={<Button variant=\"secondary\" size=\"icon\" aria-label=\"Copy\"><CopyIcon size={16} /></Button>} />\n        <TooltipContent>Copy</TooltipContent>\n      </Tooltip>\n      <Tooltip>\n        <TooltipTrigger render={<Button variant=\"secondary\" size=\"icon\" aria-label=\"Settings\"><GearIcon size={16} /></Button>} />\n        <TooltipContent side=\"bottom\">Settings</TooltipContent>\n      </Tooltip>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/tooltip/sides-and-delay.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tooltip/sides-and-delay.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'\n\nexport function Example() {\n  return (\n    <div className=\"flex gap-2\">\n      <Tooltip>\n        <TooltipTrigger render={<Button size=\"sm\">Top</Button>} />\n        <TooltipContent side=\"top\">Top tooltip</TooltipContent>\n      </Tooltip>\n      <Tooltip>\n        <TooltipTrigger render={<Button size=\"sm\">Right</Button>} />\n        <TooltipContent side=\"right\">Right tooltip</TooltipContent>\n      </Tooltip>\n      <Tooltip>\n        <TooltipTrigger render={<Button size=\"sm\">Bottom</Button>} />\n        <TooltipContent side=\"bottom\">Bottom tooltip</TooltipContent>\n      </Tooltip>\n      <Tooltip>\n        <TooltipTrigger render={<Button size=\"sm\">Left</Button>} />\n        <TooltipContent side=\"left\">Left tooltip</TooltipContent>\n      </Tooltip>\n      <Tooltip>\n        <TooltipTrigger render={<Button size=\"sm\">No delay</Button>} delay={0} />\n        <TooltipContent>Data refreshes every 5 min</TooltipContent>\n      </Tooltip>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/tooltip/rich-shortcut.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tooltip/rich-shortcut.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'\n\nexport function Example() {\n  return (\n    <Tooltip>\n      <TooltipTrigger render={<Button>Search</Button>} />\n      <TooltipContent>\n        <span className=\"inline-flex items-center gap-2\">\n          <span>Command palette</span>\n          <kbd className=\"rounded bg-glaze-on-inverse/20 px-1.5 py-0.5 text-2xs\">⌘K</kbd>\n        </span>\n      </TooltipContent>\n    </Tooltip>\n  )\n}\n"
+    },
+    {
+      "path": "examples/tooltip/provider-group.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tooltip/provider-group.tsx",
+      "content": "import { CopyIcon, GearIcon, TrashIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'\n\nexport function Example() {\n  return (\n    <TooltipProvider delay={300}>\n      <div className=\"flex items-center gap-2\">\n        <Tooltip>\n          <TooltipTrigger render={<Button size=\"icon\" variant=\"secondary\"><CopyIcon size={16} /></Button>} />\n          <TooltipContent align=\"start\" sideOffset={10}>Copy link</TooltipContent>\n        </Tooltip>\n        <Tooltip>\n          <TooltipTrigger render={<Button size=\"icon\" variant=\"secondary\"><GearIcon size={16} /></Button>} />\n          <TooltipContent sideOffset={10}>Preferences</TooltipContent>\n        </Tooltip>\n        <Tooltip>\n          <TooltipTrigger render={<Button size=\"icon\" variant=\"secondary\"><TrashIcon size={16} /></Button>} />\n          <TooltipContent align=\"end\" sideOffset={10}>Delete record</TooltipContent>\n        </Tooltip>\n      </div>\n    </TooltipProvider>\n  )\n}\n"
+    }
+  ]
+}

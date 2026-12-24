@@ -1,0 +1,53 @@
+{
+  "title": "TopologyNode",
+  "cnTitle": "拓扑节点",
+  "category": "topology",
+  "kind": "topology",
+  "description": {
+    "zh": "服务器、数据库、网络设备等节点。",
+    "en": "Architecture node for servers, databases, and network devices."
+  },
+  "parts": [
+    "TopologyNode",
+    "TopologyNodeCard",
+    "TopologyNodeHeader",
+    "TopologyNodeIcon",
+    "TopologyNodeTitle",
+    "TopologyNodeDescription",
+    "TopologyNodeStatusDot",
+    "TopologyNodeMetrics",
+    "TopologyNodeMetric",
+    "TopologyNodeFooter",
+    "TopologyNodeBadge",
+    "TopologyNodeCount",
+    "TopologyNodeToolbar",
+    "TopologyNodeHandle",
+    "TopologyKindIcon",
+    "useTopologyNodeState"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-kind",
+      "zh": "节点语义类型（service | database | firewall | switch 等 26 种）",
+      "en": "Node semantic kind (26 types including service | database | firewall | switch)"
+    },
+    {
+      "attr": "data-status",
+      "zh": "当前健康状态（normal | warning | error | info | disabled）",
+      "en": "Current health status (normal | warning | error | info | disabled)"
+    },
+    {
+      "attr": "data-selected",
+      "zh": "节点处于选中高亮态",
+      "en": "Present when the node is selected"
+    },
+    {
+      "attr": "data-dimmed",
+      "zh": "链路追踪或过滤时弱化显示",
+      "en": "Present when dimmed during path tracing or filtering"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ]
+}

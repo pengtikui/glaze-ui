@@ -1,0 +1,27 @@
+{
+  "exportName": "MediaStreamShelfBlock",
+  "title": {
+    "zh": "影视货架",
+    "en": "Streaming Shelves"
+  },
+  "category": "media",
+  "tone": "ink",
+  "description": {
+    "zh": "大幅剧照配横向滑动的海报。",
+    "en": "A large still above rows of posters that scroll sideways."
+  },
+  "highlights": [
+    {
+      "zh": "点海报换主视觉",
+      "en": "Posters change the large picture"
+    },
+    {
+      "zh": "热播排名大数字",
+      "en": "Oversize ranking numbers"
+    },
+    {
+      "zh": "续播进度与片单",
+      "en": "Resume progress and a watchlist"
+    }
+  ]
+}

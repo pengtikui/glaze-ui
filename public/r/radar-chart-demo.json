@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radar-chart-demo",
+  "type": "registry:component",
+  "title": "RadarChart examples",
+  "description": "Usage examples for RadarChart: basic usage; Circular grid; Dark background; Custom domain and formatting; Outline only.",
+  "registryDependencies": [
+    "@glaze/radar-chart",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "examples/radar-chart/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radar-chart/usage.tsx",
+      "content": "import { RadarChart } from '@/components/ui/radar-chart'\n\nconst data = [\n  { skill: 'Response time', current: 92, benchmark: 76 },\n  { skill: 'Resolution', current: 96, benchmark: 70 },\n  { skill: 'Satisfaction', current: 88, benchmark: 72 },\n  { skill: 'Expertise', current: 94, benchmark: 78 },\n  { skill: 'Communication', current: 90, benchmark: 80 },\n  { skill: 'Compliance', current: 95, benchmark: 68 },\n]\n\nexport function Example() {\n  return (\n    <RadarChart\n      angleKey=\"skill\"\n      showLegend\n      data={data}\n      series={[\n        { dataKey: 'current', label: 'This quarter' },\n        { dataKey: 'benchmark', label: 'Last quarter' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/radar-chart/circle-grid.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radar-chart/circle-grid.tsx",
+      "content": "import { RadarChart } from '@/components/ui/radar-chart'\n\nconst data = [\n  { skill: 'Response time', current: 92, benchmark: 76 },\n  { skill: 'Resolution', current: 96, benchmark: 70 },\n  { skill: 'Satisfaction', current: 88, benchmark: 72 },\n  { skill: 'Expertise', current: 94, benchmark: 78 },\n  { skill: 'Communication', current: 90, benchmark: 80 },\n  { skill: 'Compliance', current: 95, benchmark: 68 },\n]\n\nexport function Example() {\n  return (\n    <RadarChart\n      angleKey=\"skill\"\n      gridType=\"circle\"\n      showRadiusAxis\n      data={data}\n      series={[{ dataKey: 'current', label: 'Overall score', fillOpacity: 0.28 }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/radar-chart/dark-radar.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radar-chart/dark-radar.tsx",
+      "content": "import { RadarChart } from '@/components/ui/radar-chart'\n\nconst data = [\n  { skill: 'Response time', current: 92, benchmark: 76 },\n  { skill: 'Resolution', current: 96, benchmark: 70 },\n  { skill: 'Satisfaction', current: 88, benchmark: 72 },\n  { skill: 'Expertise', current: 94, benchmark: 78 },\n  { skill: 'Communication', current: 90, benchmark: 80 },\n  { skill: 'Compliance', current: 95, benchmark: 68 },\n]\n\nexport function Example() {\n  return (\n    <RadarChart\n      tone=\"ink\"\n      angleKey=\"skill\"\n      showLegend\n      data={data}\n      series={[{ dataKey: 'current', label: 'This quarter' }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/radar-chart/custom-domain-format.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radar-chart/custom-domain-format.tsx",
+      "content": "import { RadarChart } from '@/components/ui/radar-chart'\n\nexport function Example() {\n  return (\n    <RadarChart\n      angleKey=\"metric\"\n      domain={[0, 5]}\n      showRadiusAxis\n      valueFormatter={(v) => `${v} / 5`}\n      data={[\n        { metric: 'Stability', score: 4.8 },\n        { metric: 'Docs', score: 4.4 },\n        { metric: 'Performance', score: 4.9 },\n        { metric: 'Usability', score: 4.6 },\n        { metric: 'Extensibility', score: 4.3 },\n      ]}\n      series={[{ dataKey: 'score', label: 'Product rating', strokeWidth: 2.5 }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/radar-chart/outline.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radar-chart/outline.tsx",
+      "content": "import { RadarChart } from '@/components/ui/radar-chart'\n\nconst data = [\n  { skill: 'Response time', current: 92, benchmark: 76 },\n  { skill: 'Resolution', current: 96, benchmark: 70 },\n  { skill: 'Satisfaction', current: 88, benchmark: 72 },\n  { skill: 'Expertise', current: 94, benchmark: 78 },\n  { skill: 'Communication', current: 90, benchmark: 80 },\n  { skill: 'Compliance', current: 95, benchmark: 68 },\n]\n\nexport function Example() {\n  return (\n    <RadarChart\n      data={data}\n      angleKey=\"skill\"\n      showLegend\n      series={[\n        { dataKey: 'current', label: 'This month' },\n        { dataKey: 'benchmark', label: 'Industry benchmark', fillOpacity: 0, dashed: true, color: 'var(--glaze-n500)' },\n      ]}\n    />\n  )\n}\n"
+    }
+  ]
+}

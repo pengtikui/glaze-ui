@@ -16,13 +16,21 @@ export interface AnalyticsSummaryItem {
 }
 
 export interface InteractiveAnalyticsCardProps extends CardTileProps {
+  /** Heading of the card */
   title: string
+  /** Line under the title; omit to hide it */
   subtitle?: string
+  /** Summary figures above the chart; only the first three are shown */
   summaries: AnalyticsSummaryItem[]
+  /** Chart rows, one object per point on the x axis */
   data: readonly object[]
+  /** Field of each data row used for the x axis */
   xKey: string
+  /** Data fields to plot, with their legend labels and colors */
   series: { dataKey: string; label: string; hue?: Hue; color?: string; unit?: string }[]
+  /** Horizontal line drawn at value y; omit to hide it */
   referenceLine?: { y: number; label?: string }
+  /** Card background */
   tone?: TileTone
 }
 
@@ -46,9 +54,9 @@ export function InteractiveAnalyticsCard({
     <Tile size={size} tone={tone} className={cn('gap-5', className)} data-slot="interactive-analytics-card" {...props}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
+          <div className="font-glaze-display text-xl font-semibold">{title}</div>
           {subtitle && (
-            <div className="mt-0.5 text-[14px]" style={{ color: theme.soft }}>
+            <div className="mt-0.5 text-sm" style={{ color: theme.soft }}>
               {subtitle}
             </div>
           )}
@@ -79,10 +87,10 @@ export function InteractiveAnalyticsCard({
             }}
           >
             <div>
-              <div className="text-[12px]" style={{ color: theme.soft }}>
+              <div className="text-xs" style={{ color: theme.soft }}>
                 {s.label}
               </div>
-              <div className="mt-0.5 font-glaze-display text-[22px] leading-7 font-semibold">
+              <div className="mt-0.5 font-glaze-display text-xl leading-7 font-semibold">
                 {s.value}
               </div>
             </div>

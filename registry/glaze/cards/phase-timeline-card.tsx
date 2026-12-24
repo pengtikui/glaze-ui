@@ -9,9 +9,13 @@ export interface PhaseItem {
 }
 
 export interface PhaseTimelineCardProps extends CardTileProps {
+  /** Heading of the timeline */
   title: string
+  /** Short text at the right of the heading */
   subtitle?: string
+  /** Stages in order; the one with state 'cur' is highlighted */
   phases: PhaseItem[]
+  /** Card background */
   tone?: TileTone
 }
 
@@ -35,11 +39,11 @@ export function PhaseTimelineCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-7', className)} data-slot="phase-timeline-card" {...props}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="font-glaze-display text-[22px] font-semibold">
+        <span className="font-glaze-display text-xl font-semibold">
           {title}
         </span>
         {subtitle && (
-          <span className="text-[14px]" style={{ color: theme.soft }}>
+          <span className="text-sm" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         )}
@@ -91,12 +95,12 @@ export function PhaseTimelineCard({
               />
               <span className="flex flex-col gap-0.5">
                 <span
-                  className="text-[14px]"
+                  className="text-sm"
                   style={{ fontWeight: isCur ? 700 : 500 }}
                 >
                   {p.name}
                 </span>
-                <span className="text-[12px]" style={{ color: theme.soft }}>
+                <span className="text-xs" style={{ color: theme.soft }}>
                   {p.date}
                 </span>
               </span>

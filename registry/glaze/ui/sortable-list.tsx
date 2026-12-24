@@ -4,18 +4,29 @@ import { move } from '@dnd-kit/helpers'
 import { DragDropProvider, PointerSensor } from '@dnd-kit/react'
 import { useSortable } from '@dnd-kit/react/sortable'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { DotsSixVertical } from '@phosphor-icons/react'
+import { DotsSixVerticalIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { useMergedRefs } from '@/lib/controllable'
+import {
+  createChangeEventDetails,
+  createCommitEventDetails,
+  useMergedRefs,
+  type ChangeEventDetails,
+  type CommitEventDetails,
+} from '@/lib/controllable'
+
+/** `escape-key` when Escape puts an item picked up from the keyboard back */
+export type SortableListChangeEventDetails = ChangeEventDetails<'drag' | 'keyboard' | 'escape-key'>
+/** `focus-out` when focus leaves the list while an item is picked up */
+export type SortableListCommitEventDetails = CommitEventDetails<'drag' | 'keyboard' | 'focus-out'>
 
 export interface SortableListProps<T>
   extends Omit<React.ComponentProps<'ul'>, 'defaultValue' | 'onChange'> {
   /** Items in their current order */
   items: readonly T[]
   /** Called with the new order while an item is moving */
-  onItemsChange: (items: T[]) => void
+  onItemsChange: (items: T[], eventDetails: SortableListChangeEventDetails) => void
   /** Called once with the final order after an item is dropped somewhere else */
-  onItemsCommitted?: (items: T[]) => void
+  onItemsCommitted?: (items: T[], eventDetails: SortableListCommitEventDetails) => void
   /** Unique ID of an item; reads `id`, or the item itself when it is text */
   itemToStringValue?: (item: T) => string
   /** Name read out while an item moves; the ID by default */
@@ -72,7 +83,6 @@ export function SortableList<T>({
   disabled = false,
   className,
   children,
-  onBlur,
   ...props
 }: SortableListProps<T>) {
   const [grabbedId, setGrabbedId] = React.useState<string | null>(null)
@@ -94,11 +104,14 @@ export function SortableList<T>({
     return item === undefined ? id : (itemToStringLabel?.(item) ?? id)
   }
 
-  function reorder(nextIds: string[]) {
+  /** False when the owner canceled the move. */
+  function reorder(nextIds: string[], eventDetails: SortableListChangeEventDetails) {
     const byId = new Map(latest.current.map((item) => [itemToStringValue(item), item]))
     const next = nextIds.map((id) => byId.get(id)!)
+    onItemsChange(next, eventDetails)
+    if (eventDetails.isCanceled) return false
     latest.current = next
-    onItemsChange(next)
+    return true
   }
 
   function pickUp(id: string) {
@@ -106,18 +119,20 @@ export function SortableList<T>({
     setMessage(`已拿起「${getLabel(id)}」，用方向键移动，空格放下，Esc 取消`)
   }
 
-  function drop(id: string, canceled = false) {
+  function putBack(id: string, eventDetails: SortableListChangeEventDetails) {
     setGrabbedId(null)
-    if (canceled) {
-      latest.current = snapshot.current
-      onItemsChange([...snapshot.current])
-      setMessage(`已放回「${getLabel(id)}」`)
-      return
-    }
+    onItemsChange([...snapshot.current], eventDetails)
+    if (eventDetails.isCanceled) return
+    latest.current = snapshot.current
+    setMessage(`已放回「${getLabel(id)}」`)
+  }
+
+  function drop(id: string, eventDetails: SortableListCommitEventDetails) {
+    setGrabbedId(null)
     const order = latest.current.map(itemToStringValue)
     setMessage(`「${getLabel(id)}」放在第 ${order.indexOf(id) + 1} 位，共 ${order.length} 项`)
     if (order.some((orderedId, index) => orderedId !== itemToStringValue(snapshot.current[index]))) {
-      onItemsCommitted?.([...latest.current])
+      onItemsCommitted?.([...latest.current], eventDetails)
     }
   }
 
@@ -132,7 +147,7 @@ export function SortableList<T>({
       if (event.key === ' ' || event.key === 'Enter') {
         event.preventDefault()
         if (event.repeat) return
-        if (grabbed) drop(id)
+        if (grabbed) drop(id, createCommitEventDetails('keyboard', event))
         else {
           pickUp(id)
           setGrabbedId(id)
@@ -141,7 +156,7 @@ export function SortableList<T>({
       } else if (grabbed && event.key === 'Escape') {
         event.preventDefault()
         event.stopPropagation()
-        drop(id, true)
+        putBack(id, createChangeEventDetails('escape-key', event))
       } else if (grabbed && event.key in STEPS) {
         event.preventDefault()
         const order = latest.current.map(itemToStringValue)
@@ -149,8 +164,9 @@ export function SortableList<T>({
         const to = from + STEPS[event.key]
         if (to < 0 || to >= order.length) return
         order.splice(to, 0, ...order.splice(from, 1))
-        reorder(order)
-        setMessage(`「${getLabel(id)}」移到第 ${to + 1} 位，共 ${order.length} 项`)
+        if (reorder(order, createChangeEventDetails('keyboard', event))) {
+          setMessage(`「${getLabel(id)}」移到第 ${to + 1} 位，共 ${order.length} 项`)
+        }
       }
     },
   }
@@ -161,8 +177,17 @@ export function SortableList<T>({
         // The list writes its own announcements for both dragging and the keyboard
         plugins={(defaults) => defaults.filter((plugin) => plugin !== Accessibility)}
         onDragStart={({ operation: { source } }) => source && pickUp(String(source.id))}
-        onDragOver={(event) => reorder(move(latest.current.map(itemToStringValue), event))}
-        onDragEnd={({ operation: { source }, canceled }) => source && drop(String(source.id), canceled)}
+        onDragOver={(event) => {
+          const moved = reorder(move(latest.current.map(itemToStringValue), event), createChangeEventDetails('drag'))
+          // Keeps dnd-kit from moving the row on its own
+          if (!moved) event.preventDefault()
+        }}
+        onDragEnd={({ operation: { source }, canceled, nativeEvent }) => {
+          if (!source) return
+          const id = String(source.id)
+          if (canceled) putBack(id, createChangeEventDetails('drag', nativeEvent))
+          else drop(id, createCommitEventDetails('drag', nativeEvent))
+        }}
       >
         <span className="sr-only" aria-live="assertive" aria-atomic="true">
           {message}
@@ -175,14 +200,17 @@ export function SortableList<T>({
             orientation === 'vertical' ? 'flex-col' : 'flex-row flex-wrap',
             className,
           )}
-          onBlur={(event) => {
-            onBlur?.(event)
-            // Reordering also blurs the row, but only leaving the list ends the move
-            if (grabbedId && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
-              drop(grabbedId)
-            }
-          }}
-          {...props}
+          {...mergeProps<'ul'>(
+            {
+              onBlur(event) {
+                // Reordering also blurs the row, but only leaving the list ends the move
+                if (grabbedId && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+                  drop(grabbedId, createCommitEventDetails('focus-out', event))
+                }
+              },
+            },
+            props,
+          )}
         >
           {children}
         </ul>
@@ -289,7 +317,7 @@ export function SortableListHandle({
       )}
       {...mergeProps<'button'>({ onKeyDown: (event) => list.onHandleKeyDown(event, id) }, props)}
     >
-      {children ?? <DotsSixVertical size={18} weight="bold" aria-hidden />}
+      {children ?? <DotsSixVerticalIcon size={18} weight="bold" aria-hidden />}
     </button>
   )
 }

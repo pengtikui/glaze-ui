@@ -1,4 +1,4 @@
-import { ArrowUpRight } from '@phosphor-icons/react'
+import { ArrowUpRightIcon } from '@phosphor-icons/react'
 import { Tile, useTileTheme } from '@/components/ui/tile'
 import { ALL_HUES } from './shared-primitives'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
@@ -115,7 +115,7 @@ export function Example() {
           >
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold">链接卡片</span>
-              <ArrowUpRight size={16} weight="bold" />
+              <ArrowUpRightIcon size={16} weight="bold" />
             </div>
             <TileThemeReader />
           </Tile>
@@ -129,19 +129,40 @@ export function Example() {
           </Tile>
         </div>
       ),
-      code: `import { Tile, useTileTheme } from '@/components/ui/tile'
+      code: `import { ArrowUpRightIcon } from '@phosphor-icons/react'
+import { Tile, useTileTheme } from '@/components/ui/tile'
 
 function ThemeBadge() {
   const theme = useTileTheme()
-  return <span style={{ color: theme.accent }}>dark: {String(Boolean(theme.dark))}</span>
+  return (
+    <div className="mt-2 flex items-center justify-between text-xs" style={{ color: theme.soft }}>
+      <span>dark: {String(Boolean(theme.dark))}</span>
+      <span className="font-glaze-mono" style={{ color: theme.accent }}>
+        {theme.accent}
+      </span>
+    </div>
+  )
 }
 
 export function Example() {
   return (
-    <Tile tone="ink" interactive href="#details">
-      <span className="font-semibold">深色卡片</span>
-      <ThemeBadge />
-    </Tile>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <Tile tone="white" interactive render={<a href="#details" />} className="min-h-32">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-semibold">链接卡片</span>
+          <ArrowUpRightIcon size={16} weight="bold" />
+        </div>
+        <ThemeBadge />
+      </Tile>
+      <Tile tone="accent" className="min-h-32 p-5">
+        <span className="text-sm font-semibold">className=&quot;p-5&quot;</span>
+        <ThemeBadge />
+      </Tile>
+      <Tile tone="ink" className="min-h-32 p-5">
+        <span className="text-sm font-semibold">深色卡片</span>
+        <ThemeBadge />
+      </Tile>
+    </div>
   )
 }`,
     },

@@ -1,0 +1,48 @@
+{
+  "title": "MatrixCode",
+  "cnTitle": "矩阵码",
+  "category": "data",
+  "kind": "primitive",
+  "description": {
+    "zh": "Data Matrix、Aztec 和 PDF417 码。",
+    "en": "Data Matrix, Aztec, and PDF417 codes."
+  },
+  "parts": [
+    "MatrixCode"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-format",
+      "zh": "data-matrix、aztec 或 pdf417",
+      "en": "data-matrix, aztec, or pdf417"
+    },
+    {
+      "attr": "data-invalid",
+      "zh": "内容太长或有不支持的字符",
+      "en": "Present when the content is too long or has unsupported characters"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "零件、药品标识（Data Matrix）",
+      "en": "Marks on parts and medicine (Data Matrix)"
+    },
+    {
+      "zh": "车票（Aztec）、登机牌和证件（PDF417）",
+      "en": "Transit tickets (Aztec), boarding passes and IDs (PDF417)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "qr-code",
+      "zh": "没有指定码制，给手机扫",
+      "en": "No format is required and people scan it with a phone"
+    },
+    {
+      "slug": "barcode",
+      "zh": "扫码枪读取的短编号",
+      "en": "Short numbers read by a scanner"
+    }
+  ]
+}

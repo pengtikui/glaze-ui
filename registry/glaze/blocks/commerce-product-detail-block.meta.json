@@ -1,0 +1,27 @@
+{
+  "exportName": "CommerceProductDetailBlock",
+  "title": {
+    "zh": "商品详情",
+    "en": "Product Detail"
+  },
+  "category": "commerce",
+  "tone": "sky",
+  "description": {
+    "zh": "图集、颜色尺寸选择和加购。",
+    "en": "Gallery, color and size pickers, and add to cart."
+  },
+  "highlights": [
+    {
+      "zh": "颜色切换同步换图",
+      "en": "Switching color swaps the gallery"
+    },
+    {
+      "zh": "按尺寸显示库存与售罄",
+      "en": "Stock and sold-out states per size"
+    },
+    {
+      "zh": "规格、配送、退换折叠展开",
+      "en": "Collapsible specs, shipping, and returns"
+    }
+  ]
+}

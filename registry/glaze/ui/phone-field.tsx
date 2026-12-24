@@ -7,7 +7,7 @@ import PhoneInput, {
 } from 'react-phone-number-input'
 import type { Input as BaseInput } from '@base-ui/react/input'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { CaretDown, Globe } from '@phosphor-icons/react'
+import { CaretDownIcon, GlobeIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   Combobox,
@@ -69,8 +69,11 @@ export interface PhoneFieldProps
   id?: string
   /** Identifies the field when a form is submitted */
   name?: string
+  /** Disables the input and the country button */
   disabled?: boolean
+  /** Shows the number without allowing changes */
   readOnly?: boolean
+  /** The form cannot be submitted while empty */
   required?: boolean
 }
 
@@ -254,9 +257,9 @@ export function PhoneFieldCountry({
                 +{getCountryCallingCode(selected.value)}
               </>
             ) : (
-              <Globe size={16} aria-hidden />
+              <GlobeIcon size={16} aria-hidden />
             )}
-            <CaretDown size={12} weight="bold" aria-hidden className="text-glaze-n500" />
+            <CaretDownIcon size={12} weight="bold" aria-hidden className="text-glaze-n500" />
           </>
         )}
       </ComboboxTrigger>

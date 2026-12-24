@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-demo",
+  "type": "registry:component",
+  "title": "Alert examples",
+  "description": "Usage examples for Alert: basic usage; With actions and close; Tinted fill, disabled status, and custom hue.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/alert",
+    "@glaze/button"
+  ],
+  "categories": [
+    "examples",
+    "feedback"
+  ],
+  "files": [
+    {
+      "path": "examples/alert/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/alert/usage.tsx",
+      "content": "import {\n  Alert,\n  AlertContent,\n  AlertDescription,\n  AlertIcon,\n  AlertTitle,\n} from '@/components/ui/alert'\n\nexport function Example() {\n  return (\n    <Alert status=\"info\">\n      <AlertIcon />\n      <AlertContent>\n        <AlertTitle>New version ready</AlertTitle>\n        <AlertDescription>Refresh the page to use the v2.4 incremental sync engine.</AlertDescription>\n      </AlertContent>\n    </Alert>\n  )\n}\n"
+    },
+    {
+      "path": "examples/alert/action-and-close.tsx",
+      "type": "registry:component",
+      "target": "components/examples/alert/action-and-close.tsx",
+      "content": "import { Alert, AlertAction, AlertClose, AlertContent, AlertDescription, AlertIcon, AlertTitle } from '@/components/ui/alert'\nimport { Button } from '@/components/ui/button'\n\nexport function Example() {\n  return (\n    <Alert status=\"warning\">\n      <AlertIcon />\n      <AlertContent>\n        <AlertTitle>SSL certificate expires in 7 days</AlertTitle>\n        <AlertDescription>Check auto-renewal soon.</AlertDescription>\n      </AlertContent>\n      <AlertAction>\n        <Button size=\"sm\" variant=\"soft\" hue=\"peach\">Renew</Button>\n      </AlertAction>\n      <AlertClose onClick={() => {}} />\n    </Alert>\n  )\n}\n"
+    },
+    {
+      "path": "examples/alert/variants-and-custom.tsx",
+      "type": "registry:component",
+      "target": "components/examples/alert/variants-and-custom.tsx",
+      "content": "import { LightningIcon } from '@phosphor-icons/react'\nimport {\n  Alert,\n  AlertContent,\n  AlertDescription,\n  AlertIcon,\n  AlertTitle,\n} from '@/components/ui/alert'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Alert status=\"normal\" variant=\"tinted\">\n        <AlertIcon />\n        <AlertContent>\n          <AlertTitle>Canary traffic at 100%</AlertTitle>\n          <AlertDescription>0% error rate over the last 30 min.</AlertDescription>\n        </AlertContent>\n      </Alert>\n      <Alert status=\"disabled\">\n        <AlertIcon />\n        <AlertContent>\n          <AlertTitle>Scheduled archive job paused</AlertTitle>\n        </AlertContent>\n      </Alert>\n      <Alert hue=\"accent\" variant=\"tinted\">\n        <AlertIcon><LightningIcon size={16} weight=\"duotone\" /></AlertIcon>\n        <AlertContent>\n          <AlertTitle>Edge acceleration enabled</AlertTitle>\n        </AlertContent>\n      </Alert>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

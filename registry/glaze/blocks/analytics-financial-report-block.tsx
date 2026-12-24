@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { DownloadSimple } from '@phosphor-icons/react'
+import { DownloadSimpleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { KpiStripCard } from '@/components/cards/kpi-strip-card'
 import { SankeyFlowCard } from '@/components/cards/sankey-flow-card'
@@ -26,9 +26,9 @@ export interface AnalyticsFinancialReportBlockProps
   defaultQuarter?: FinancialQuarter
   /** Financial report datasets overridden per quarter */
   dataByQuarter?: Partial<Record<FinancialQuarter, FinancialQuarterDataset>>
-  /** Called when the quarter changes */
+  /** Called with the quarter when another one is picked */
   onQuarterChange?: (quarter: FinancialQuarter) => void
-  /** Called when the export report button is clicked */
+  /** Called with the quarter on screen when the export button is clicked */
   onExport?: (quarter: FinancialQuarter) => void
 }
 
@@ -277,11 +277,11 @@ export function AnalyticsFinancialReportBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">{subtitle}</p>
           )}
         </div>
 
@@ -298,7 +298,7 @@ export function AnalyticsFinancialReportBlock({
             ]}
           />
           <Button variant="primary" size="sm" onClick={handleExport}>
-            <DownloadSimple size={15} weight="bold" />
+            <DownloadSimpleIcon size={15} weight="bold" />
             <span>导出报表</span>
           </Button>
         </div>

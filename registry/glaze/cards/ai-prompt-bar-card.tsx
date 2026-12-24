@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { Brain, Globe } from '@phosphor-icons/react'
+import { BrainIcon, GlobeIcon } from '@phosphor-icons/react'
 import {
   AiModelSelector,
   AiModelSelectorContent,
@@ -22,26 +22,26 @@ import {
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-const DEFAULT_MODELS: AiModelOption[] = [
-  { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: '推理', hue: 'periwinkle' },
-  { id: 'claude-4-sonnet', name: 'Claude 4 Sonnet', provider: 'Anthropic', contextWindow: '200k', tag: '编程', hue: 'peach' },
-  { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: '快速', hue: 'mint' },
-]
-
 export interface AiPromptBarCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
+  /** Hint shown in the empty input */
   placeholder?: string
+  /** Prompt chips below the input; clicking one submits it; omit to hide them */
   suggestions?: string[]
+  /** Models offered in the selector; the first one is selected at first; omit to hide the selector */
   models?: AiModelOption[]
-  onSubmitPrompt?: (prompt: string, opts: { model: string; deepThink: boolean; webSearch: boolean }) => void
+  /** Called on submit or chip click with the trimmed prompt, the selected model id (if any) and toggle states */
+  onSubmitPrompt?: (prompt: string, opts: { model?: string; deepThink: boolean; webSearch: boolean }) => void
+  /** Card background */
   tone?: TileTone
 }
 
 export function AiPromptBarCard({
   title = '向 AI 提问',
   placeholder = '输入问题…',
-  suggestions = ['排查线上延迟毛刺', '生成本周营收摘要', '编写单元测试'],
-  models = DEFAULT_MODELS,
+  suggestions = [],
+  models = [],
   onSubmitPrompt,
   tone = 'white',
   size = 'w',
@@ -49,7 +49,7 @@ export function AiPromptBarCard({
   ...props
 }: AiPromptBarCardProps) {
   const [value, setValue] = React.useState('')
-  const [model, setModel] = React.useState(models[0]?.id ?? 'gemini-3-pro')
+  const [model, setModel] = React.useState(models[0]?.id)
   const currentModel = models.find((m) => m.id === model) ?? models[0]
   const [deepThink, setDeepThink] = React.useState(true)
   const [webSearch, setWebSearch] = React.useState(false)
@@ -67,9 +67,9 @@ export function AiPromptBarCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="ai-prompt-bar-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+        <span className="font-glaze-display text-base font-semibold">{title}</span>
         {lastSent && (
-          <span className="max-w-[240px] truncate rounded-full bg-glaze-periwinkle-100 px-2.5 py-0.5 text-[12px] font-semibold text-glaze-periwinkle-900">
+          <span className="max-w-[240px] truncate rounded-full bg-glaze-accent-100 px-2.5 py-0.5 text-xs font-medium text-glaze-accent-900">
             已发送：{lastSent}
           </span>
         )}
@@ -84,21 +84,23 @@ export function AiPromptBarCard({
         />
         <AiPromptInputToolbar>
           <AiPromptInputTools>
-            <AiModelSelector value={model} onValueChange={setModel}>
-              <AiModelSelectorTrigger hue={currentModel?.hue} surface={theme.id === 'white' ? 'white' : 'soft'}>{currentModel?.name}</AiModelSelectorTrigger>
-              <AiModelSelectorContent>
-                <AiModelSelectorGroup>
-                  <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
-                  {models.map((m) => (
-                    <AiModelSelectorItem key={m.id} model={m} />
-                  ))}
-                </AiModelSelectorGroup>
-              </AiModelSelectorContent>
-            </AiModelSelector>
+            {currentModel && (
+              <AiModelSelector value={model} onValueChange={setModel}>
+                <AiModelSelectorTrigger hue={currentModel.hue} surface={theme.id === 'white' ? 'white' : 'soft'}>{currentModel.name}</AiModelSelectorTrigger>
+                <AiModelSelectorContent>
+                  <AiModelSelectorGroup>
+                    <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+                    {models.map((m) => (
+                      <AiModelSelectorItem key={m.id} model={m} />
+                    ))}
+                  </AiModelSelectorGroup>
+                </AiModelSelectorContent>
+              </AiModelSelector>
+            )}
             <AiPromptInputAction
               active={deepThink}
               hue="lilac"
-              icon={<Brain size={14} weight="duotone" />}
+              icon={<BrainIcon size={14} weight="duotone" />}
               onClick={() => setDeepThink((v) => !v)}
             >
               思考
@@ -106,7 +108,7 @@ export function AiPromptBarCard({
             <AiPromptInputAction
               active={webSearch}
               hue="sky"
-              icon={<Globe size={14} weight="bold" />}
+              icon={<GlobeIcon size={14} weight="bold" />}
               onClick={() => setWebSearch((v) => !v)}
             >
               联网
@@ -116,11 +118,13 @@ export function AiPromptBarCard({
         </AiPromptInputToolbar>
       </AiPromptInput>
 
-      <AiSuggestions layout="scroll">
-        {suggestions.map((s) => (
-          <AiSuggestion key={s} suggestion={s} onSelect={(text) => submit(text)} />
-        ))}
-      </AiSuggestions>
+      {suggestions.length > 0 && (
+        <AiSuggestions layout="scroll">
+          {suggestions.map((s) => (
+            <AiSuggestion key={s} suggestion={s} onSelect={(text) => submit(text)} />
+          ))}
+        </AiSuggestions>
+      )}
     </Tile>
   )
 }

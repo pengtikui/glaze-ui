@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-dot-demo",
+  "type": "registry:component",
+  "title": "StatusDot examples",
+  "description": "Usage examples for StatusDot: basic usage; Animations; Sizes and colors.",
+  "registryDependencies": [
+    "@glaze/status-dot",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "labels"
+  ],
+  "files": [
+    {
+      "path": "examples/status-dot/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/status-dot/usage.tsx",
+      "content": "import { StatusDot } from '@/components/ui/status-dot'\n\nexport function Example() {\n  return <StatusDot status=\"normal\" mode=\"ripple\" size=\"lg\" />\n}\n"
+    },
+    {
+      "path": "examples/status-dot/modes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/status-dot/modes.tsx",
+      "content": "import { StatusDot } from '@/components/ui/status-dot'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <StatusDot status=\"normal\" mode=\"static\" size=\"lg\" />\n      <StatusDot status=\"normal\" mode=\"ripple\" size=\"lg\" />\n      <StatusDot status=\"error\" mode=\"blink\" size=\"lg\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/status-dot/sizes-and-color.tsx",
+      "type": "registry:component",
+      "target": "components/examples/status-dot/sizes-and-color.tsx",
+      "content": "import { StatusDot } from '@/components/ui/status-dot'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <StatusDot status=\"info\" size=\"sm\" />\n      <StatusDot status=\"info\" size=\"md\" />\n      <StatusDot status=\"info\" size=\"lg\" />\n      <StatusDot mode=\"ripple\" className=\"text-glaze-accent-500 size-3.5\" />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

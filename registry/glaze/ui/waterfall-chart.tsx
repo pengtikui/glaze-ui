@@ -29,18 +29,29 @@ export interface WaterfallItem {
 }
 
 export interface WaterfallChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Changes and totals in order, left to right */
   data: readonly WaterfallItem[]
   /** Hue of total bars, defaults to the accent */
   totalHue?: Hue
+  /** Card tone behind the chart, for matching text and grid colors */
   tone?: TileTone
+  /** Shows the horizontal grid lines */
   showGrid?: boolean
+  /** Shows the X axis labels */
   showXAxis?: boolean
+  /** Shows the Y axis labels */
   showYAxis?: boolean
+  /** Shows the legend for increases, decreases and totals */
   showLegend?: boolean
+  /** Shows the amount above each bar */
   showLabels?: boolean
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
+  /** Formats the Y axis labels */
   yTickFormatter?: (value: unknown) => string
+  /** Formats bar and tooltip amounts; receives the amount and its kind */
   valueFormatter?: (value: number, kind?: 'up' | 'down' | 'total') => string
+  /** Plays the entrance animation */
   animate?: boolean
 }
 
@@ -128,14 +139,14 @@ function WaterfallTooltipBox({
       </div>
       <div className="mt-1 flex flex-col gap-0.5 font-glaze-mono tabular-nums">
         <div className="flex items-center justify-between gap-4">
-          <span className="text-glaze-n500">{row.kind === 'total' ? '汇总' : '本期变动'}</span>
+          <span className="text-glaze-n600">{row.kind === 'total' ? '汇总' : '本期变动'}</span>
           <span className="font-bold" style={{ color: row.textColor }}>
             {row.formatted}
           </span>
         </div>
         {row.kind !== 'total' && (
           <div className="flex items-center justify-between gap-4">
-            <span className="text-glaze-n500">变动后累计</span>
+            <span className="text-glaze-n600">变动后累计</span>
             <span className="font-semibold text-glaze-n900">{cumulative}</span>
           </div>
         )}

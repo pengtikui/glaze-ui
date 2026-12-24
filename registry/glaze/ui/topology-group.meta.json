@@ -1,0 +1,51 @@
+{
+  "title": "TopologyGroup",
+  "cnTitle": "拓扑分组",
+  "category": "topology",
+  "kind": "topology",
+  "description": {
+    "zh": "把节点框成一组，如 VPC、可用区、机柜。",
+    "en": "Grouping container for nodes such as VPCs, availability zones, and racks."
+  },
+  "parts": [
+    "TopologyGroup",
+    "TopologyGroupSurface",
+    "TopologyGroupHeader",
+    "TopologyGroupCollapseTrigger",
+    "TopologyGroupBadge",
+    "TopologyGroupTitle",
+    "TopologyGroupDescription",
+    "TopologyGroupSummary",
+    "TopologyGroupContent"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-kind",
+      "zh": "分组类型（vpc | az | subnet | cluster | vlan | rack | zone）",
+      "en": "Group type (vpc | az | subnet | cluster | vlan | rack | zone)"
+    },
+    {
+      "attr": "data-status",
+      "zh": "区域汇总状态",
+      "en": "Aggregated group health status"
+    },
+    {
+      "attr": "data-collapsed",
+      "zh": "分组已收起",
+      "en": "Present when the group is collapsed"
+    },
+    {
+      "attr": "data-selected",
+      "zh": "分组被选中高亮",
+      "en": "Present when the group is selected"
+    },
+    {
+      "attr": "data-dimmed",
+      "zh": "链路追踪或过滤时弱化显示",
+      "en": "Present when dimmed during path tracing or filtering"
+    }
+  ],
+  "cssVars": [
+    "--radius-tile"
+  ]
+}

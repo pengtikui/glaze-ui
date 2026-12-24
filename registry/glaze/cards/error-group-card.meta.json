@@ -1,0 +1,13 @@
+{
+  "code": "L40",
+  "componentName": "ErrorGroupCard",
+  "name": {
+    "zh": "错误聚合",
+    "en": "Error Groups"
+  },
+  "slots": {
+    "zh": "错误信息与来源 · 次数走势 · 影响用户 · 标记已解决",
+    "en": "Error and source · trend of events · affected users · mark as resolved"
+  },
+  "domain": "ops"
+}

@@ -40,16 +40,21 @@ export interface AiTraceToolItem {
 }
 
 export interface AiTraceInspectorCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
-  summary?: string
+  /** Text of the collapsible header above the steps */
+  summary: string
+  /** Reasoning steps in order */
   steps: AiTraceStepItem[]
+  /** Tool call shown collapsed below the steps; omit to hide it */
   toolCall?: AiTraceToolItem
+  /** Card background */
   tone?: TileTone
 }
 
 export function AiTraceInspectorCard({
   title = '执行过程',
-  summary = '已完成 3 步调研',
+  summary,
   steps,
   toolCall,
   tone = 'white',
@@ -59,7 +64,7 @@ export function AiTraceInspectorCard({
 }: AiTraceInspectorCardProps) {
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="ai-trace-inspector-card" {...props}>
-      <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+      <span className="font-glaze-display text-base font-semibold">{title}</span>
 
       <AiChainOfThought defaultOpen>
         <AiChainOfThoughtHeader

@@ -1,0 +1,33 @@
+{
+  "slug": "analytics",
+  "exportName": "AnalyticsDemoPage",
+  "index": "13",
+  "title": {
+    "zh": "营收分析",
+    "en": "SaaS Revenue & Finance"
+  },
+  "badge": "FINOPS.HQ",
+  "tone": "peach",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "dashboard",
+  "fullBleed": false,
+  "description": {
+    "zh": "经营总览、增长留存、利润流向与商品计费分析。",
+    "en": "Revenue overview, growth cohorts, P&L flow reports, and product billing analytics."
+  },
+  "highlights": [
+    {
+      "zh": "经营总览 / 增长留存 / 利润流向 / 商品计费四视图",
+      "en": "Four views: Overview, Growth & Cohorts, P&L Flow, and Product & Billing"
+    },
+    {
+      "zh": "季度切换动态联动 KPI、子弹图与 NPS",
+      "en": "Quarter selector dynamically updates KPIs, bullet charts, and NPS"
+    },
+    {
+      "zh": "内置留存矩阵、A/B 实验、利润瀑布与桑基流向",
+      "en": "Includes cohort retention, A/B experiments, waterfall, and Sankey flow"
+    }
+  ]
+}

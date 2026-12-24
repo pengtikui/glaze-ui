@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ShieldCheck } from '@phosphor-icons/react'
+import { ShieldCheckIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   ActionBar,
@@ -12,7 +12,10 @@ import { HueTag } from '@/components/ui/hue-tag'
 import { Switch } from '@/components/ui/switch'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
+
+export type RolesPermissionsBlockChangeEventDetails = ChangeEventDetails<'item-press'>
 
 export interface RoleDefinition {
   /** Unique role ID */
@@ -54,8 +57,12 @@ export interface RolesPermissionsBlockProps
   roles?: RoleDefinition[]
   /** Permission groups */
   permissionGroups?: PermissionGroup[]
+  /** Saved permission matrix; pass it together with onMatrixChange to control it */
+  matrix?: PermissionMatrix
   /** Initial permission matrix, keyed by role ID */
   defaultMatrix?: PermissionMatrix
+  /** Called with the next matrix when permission changes are saved */
+  onMatrixChange?: (matrix: PermissionMatrix, eventDetails: RolesPermissionsBlockChangeEventDetails) => void
   /** Initially selected role ID */
   defaultRoleId?: string
   /** Called when the current role changes */
@@ -140,7 +147,9 @@ export function RolesPermissionsBlock({
   subtitle,
   roles = DEFAULT_ROLES,
   permissionGroups = DEFAULT_PERMISSION_GROUPS,
+  matrix: matrixProp,
   defaultMatrix = DEFAULT_MATRIX,
+  onMatrixChange,
   defaultRoleId,
   onRoleChange,
   onSave,
@@ -153,8 +162,18 @@ export function RolesPermissionsBlock({
       defaultRoleId ??
       (roles.some((r) => r.id === 'engineer') ? 'engineer' : (roles[0]?.id ?? '')),
   )
-  const [saved, setSaved] = React.useState<PermissionMatrix>(defaultMatrix)
-  const [draft, setDraft] = React.useState<PermissionMatrix>(defaultMatrix)
+  const [saved, setSaved] = useControllableState<PermissionMatrix, RolesPermissionsBlockChangeEventDetails>(
+    matrixProp,
+    defaultMatrix,
+    onMatrixChange,
+  )
+  // Switches flipped since the last save, laid over the saved matrix
+  const [edits, setEdits] = React.useState<PermissionMatrix>({})
+  const draft = React.useMemo(() => {
+    const next: PermissionMatrix = { ...saved }
+    for (const [roleId, perms] of Object.entries(edits)) next[roleId] = { ...saved[roleId], ...perms }
+    return next
+  }, [saved, edits])
 
   const changedCount = React.useMemo(() => {
     let count = 0
@@ -179,7 +198,7 @@ export function RolesPermissionsBlock({
 
   const togglePerm = (key: string, checked: boolean) => {
     if (!currentRoleId) return
-    setDraft((prev) => ({
+    setEdits((prev) => ({
       ...prev,
       [currentRoleId]: { ...(prev[currentRoleId] ?? {}), [key]: checked },
     }))
@@ -195,11 +214,11 @@ export function RolesPermissionsBlock({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-icon bg-glaze-sky-100 text-glaze-sky-700">
-              <ShieldCheck size={18} weight="duotone" />
+              <ShieldCheckIcon size={18} weight="duotone" />
             </span>
             <div>
-              <h3 className="m-0 font-glaze-display text-[19px] font-semibold">{title}</h3>
-              <p className="m-0 text-[12px] text-glaze-n600">
+              <h3 className="m-0 font-glaze-display text-xl font-semibold">{title}</h3>
+              <p className="m-0 text-xs text-glaze-n600">
                 {subtitle ?? `${roles.length} 个角色 · ${totalMembers} 名成员`}
               </p>
             </div>
@@ -216,7 +235,7 @@ export function RolesPermissionsBlock({
                 }}
               >
                 <span>{role.name}</span>
-                <span className="font-glaze-mono text-[11px] opacity-75">{role.members}</span>
+                <span className="font-glaze-mono text-2xs opacity-75">{role.members}</span>
               </Button>
             ))}
           </div>
@@ -226,7 +245,7 @@ export function RolesPermissionsBlock({
           {permissionGroups.map((group) => (
             <div key={group.group} className="flex flex-col gap-2.5 rounded-inner bg-glaze-n25 p-4">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-bold text-glaze-n900">{group.group}</span>
+                <span className="text-sm font-semibold text-glaze-n900">{group.group}</span>
                 <HueTag hue={roleMeta?.hue ?? 'sky'} size="xs">
                   {group.items.filter((i) => currentPerms[i.key]).length} / {group.items.length}
                 </HueTag>
@@ -238,10 +257,10 @@ export function RolesPermissionsBlock({
                     className="flex cursor-pointer items-center justify-between gap-2 rounded-control bg-glaze-n0 px-3 py-2.5"
                   >
                     <div className="min-w-0">
-                      <div className="truncate text-[13px] font-semibold text-glaze-n900">
+                      <div className="truncate text-sm font-semibold text-glaze-n900">
                         {perm.label}
                       </div>
-                      <div className="truncate font-glaze-mono text-[11px] text-glaze-n500">
+                      <div className="truncate font-glaze-mono text-2xs text-glaze-n600">
                         {perm.scope}
                       </div>
                     </div>
@@ -263,15 +282,16 @@ export function RolesPermissionsBlock({
             <Button
               size="sm"
               variant="dark-surface"
-              onClick={() => {
-                setSaved(draft)
+              onClick={(event) => {
+                if (!setSaved(draft, createChangeEventDetails('item-press', event))) return
+                setEdits({})
                 onSave?.(draft, changedCount)
                 toast({ title: `已保存 ${changedCount} 项权限变更`, status: 'normal' })
               }}
             >
               保存变更
             </Button>
-            <ActionBarDismiss onClick={() => setDraft(saved)}>撤销</ActionBarDismiss>
+            <ActionBarDismiss onClick={() => setEdits({})}>撤销</ActionBarDismiss>
           </ActionBarActions>
         </ActionBar>
       </Tile>

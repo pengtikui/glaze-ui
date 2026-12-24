@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Archive, MagnifyingGlass, PaperPlaneTilt, Star } from '@phosphor-icons/react'
+import { ArchiveIcon, MagnifyingGlassIcon, PaperPlaneTiltIcon, StarIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -16,7 +16,10 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
+
+export type SplitInboxBlockChangeEventDetails = ChangeEventDetails<'item-press'>
 
 export interface SplitInboxBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -24,8 +27,12 @@ export interface SplitInboxBlockProps
   title?: string
   /** Subtitle (unread count or mailbox account) */
   subtitle?: string
+  /** Conversations in the list; pass it together with onThreadsChange to control the list */
+  threads?: InboxThread[]
   /** Initial conversations */
   defaultThreads?: InboxThread[]
+  /** Called with the next list when a conversation is read, starred or archived */
+  onThreadsChange?: (threads: InboxThread[], eventDetails: SplitInboxBlockChangeEventDetails) => void
   /** Initially selected conversation ID */
   defaultActiveId?: string
   /** Called when a conversation is selected */
@@ -113,7 +120,9 @@ const DEFAULT_THREADS: InboxThread[] = [
 export function SplitInboxBlock({
   title = '收件箱',
   subtitle,
+  threads: threadsProp,
   defaultThreads = DEFAULT_THREADS,
+  onThreadsChange,
   defaultActiveId,
   onSelectThread,
   onToggleStar,
@@ -123,11 +132,15 @@ export function SplitInboxBlock({
   ...props
 }: SplitInboxBlockProps) {
   const toast = useToast()
-  const [threads, setThreads] = React.useState<InboxThread[]>(defaultThreads)
+  const [threads, setThreads] = useControllableState<InboxThread[], SplitInboxBlockChangeEventDetails>(
+    threadsProp,
+    defaultThreads,
+    onThreadsChange,
+  )
   const [filter, setFilter] = React.useState<'all' | 'unread' | 'starred'>('all')
   const [query, setQuery] = React.useState('')
   const [activeId, setActiveId] = React.useState(
-    defaultActiveId ?? defaultThreads[0]?.id ?? '',
+    defaultActiveId ?? threads[0]?.id ?? '',
   )
   const [reply, setReply] = React.useState('')
 
@@ -143,16 +156,18 @@ export function SplitInboxBlock({
 
   const active = threads.find((t) => t.id === activeId) ?? visible[0] ?? null
 
-  const toggleStar = (id: string) => {
+  const toggleStar = (event: React.MouseEvent, id: string) => {
     const target = threads.find((t) => t.id === id)
     if (!target) return
     const nextStarred = !target.starred
-    setThreads((prev) => prev.map((t) => (t.id === id ? { ...t, starred: nextStarred } : t)))
+    const next = threads.map((t) => (t.id === id ? { ...t, starred: nextStarred } : t))
+    if (!setThreads(next, createChangeEventDetails('item-press', event))) return
     onToggleStar?.(id, nextStarred)
   }
 
-  const archiveThread = (thread: InboxThread) => {
-    setThreads((prev) => prev.filter((t) => t.id !== thread.id))
+  const archiveThread = (event: React.MouseEvent, thread: InboxThread) => {
+    const next = threads.filter((t) => t.id !== thread.id)
+    if (!setThreads(next, createChangeEventDetails('item-press', event))) return
     if (onArchive) onArchive(thread)
     else toast({ title: '已归档', description: thread.subject, status: 'info' })
   }
@@ -177,11 +192,11 @@ export function SplitInboxBlock({
             <div className="flex h-full flex-col gap-3 rounded-inner bg-glaze-n25 p-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-baseline gap-2">
-                  <span className="truncate text-[17px] leading-[24px] font-bold text-glaze-sky-900">
+                  <span className="truncate text-base leading-6 font-semibold text-glaze-sky-900">
                     {title}
                   </span>
                   {subtitle && (
-                    <span className="truncate text-[12px] leading-[16px] text-glaze-n600">
+                    <span className="truncate text-xs leading-4 text-glaze-n600">
                       {subtitle}
                     </span>
                   )}
@@ -200,7 +215,7 @@ export function SplitInboxBlock({
 
               <InputGroup surface="white" size="sm">
                 <InputGroupAddon>
-                  <MagnifyingGlass size={14} />
+                  <MagnifyingGlassIcon size={14} />
                 </InputGroupAddon>
                 <InputGroupInput
                   value={query}
@@ -217,11 +232,14 @@ export function SplitInboxBlock({
                       <button
                         key={t.id}
                         type="button"
-                        onClick={() => {
+                        onClick={(event) => {
                           setActiveId(t.id)
-                          setThreads((prev) =>
-                            prev.map((item) => (item.id === t.id ? { ...item, unread: false } : item)),
-                          )
+                          if (t.unread) {
+                            setThreads(
+                              threads.map((item) => (item.id === t.id ? { ...item, unread: false } : item)),
+                              createChangeEventDetails('item-press', event),
+                            )
+                          }
                           onSelectThread?.({ ...t, unread: false })
                         }}
                         className={cn(
@@ -232,15 +250,15 @@ export function SplitInboxBlock({
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <Avatar hue={t.hue} size="xs"><AvatarFallback>{t.initials}</AvatarFallback></Avatar>
-                            <span className="text-[14px] leading-[20px] font-bold text-glaze-n900">{t.sender}</span>
+                            <span className="text-sm leading-5 font-semibold text-glaze-n900">{t.sender}</span>
                             {t.unread && <span className="h-2 w-2 rounded-full bg-glaze-sky-500" />}
                           </div>
-                          <span className="text-[12px] leading-[16px] text-glaze-n600">{t.time}</span>
+                          <span className="text-xs leading-4 text-glaze-n600">{t.time}</span>
                         </div>
-                        <div className="truncate text-[14px] leading-[20px] font-semibold text-glaze-sky-900">
+                        <div className="truncate text-sm leading-5 font-semibold text-glaze-sky-900">
                           {t.subject}
                         </div>
-                        <div className="line-clamp-2 text-[12px] leading-[16px] text-glaze-n600">{t.preview}</div>
+                        <div className="line-clamp-2 text-xs leading-4 text-glaze-n600">{t.preview}</div>
                       </button>
                     )
                   })}
@@ -259,10 +277,10 @@ export function SplitInboxBlock({
                     <div className="flex items-center gap-3">
                       <Avatar hue={active.hue} size="md"><AvatarFallback>{active.initials}</AvatarFallback></Avatar>
                       <div>
-                        <h3 className="m-0 font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
+                        <h3 className="m-0 font-glaze-display text-base font-semibold text-glaze-sky-900">
                           {active.subject}
                         </h3>
-                        <div className="mt-1 flex items-center gap-2 text-[12px] text-glaze-n600">
+                        <div className="mt-1 flex items-center gap-2 text-xs text-glaze-n600">
                           <span>{active.sender}</span>
                           <span>·</span>
                           <span>{active.time}</span>
@@ -277,9 +295,9 @@ export function SplitInboxBlock({
                         size="icon"
                         variant="secondary"
                         aria-label="标星"
-                        onClick={() => toggleStar(active.id)}
+                        onClick={(event) => toggleStar(event, active.id)}
                       >
-                        <Star
+                        <StarIcon
                           size={15}
                           weight={active.starred ? 'fill' : 'regular'}
                           className={active.starred ? 'text-glaze-peach-500' : ''}
@@ -289,14 +307,14 @@ export function SplitInboxBlock({
                         size="icon"
                         variant="secondary"
                         aria-label="归档"
-                        onClick={() => archiveThread(active)}
+                        onClick={(event) => archiveThread(event, active)}
                       >
-                        <Archive size={15} />
+                        <ArchiveIcon size={15} />
                       </Button>
                     </div>
                   </div>
 
-                  <div className="rounded-inner bg-glaze-n0 p-4 text-[15px] leading-[24px] whitespace-pre-line text-glaze-n900">
+                  <div className="rounded-inner bg-glaze-n0 p-4 text-base leading-6 whitespace-pre-line text-glaze-n900">
                     {active.body}
                   </div>
                 </div>
@@ -317,14 +335,14 @@ export function SplitInboxBlock({
                       disabled={!reply.trim()}
                       onClick={sendReply}
                     >
-                      <PaperPlaneTilt size={14} weight="fill" />
+                      <PaperPlaneTiltIcon size={14} weight="fill" />
                       <span>发送</span>
                     </Button>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="flex h-full items-center justify-center rounded-inner bg-glaze-n25 text-[14px] leading-[20px] text-glaze-n500">
+              <div className="flex h-full items-center justify-center rounded-inner bg-glaze-n25 text-sm leading-5 text-glaze-n600">
                 没有消息
               </div>
             )}

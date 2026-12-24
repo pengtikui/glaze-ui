@@ -1,0 +1,27 @@
+{
+  "exportName": "LifeFlightSearchBlock",
+  "title": {
+    "zh": "机票搜索",
+    "en": "Flight Search"
+  },
+  "category": "life",
+  "tone": "sky",
+  "description": {
+    "zh": "航线搜索与航班列表。",
+    "en": "Route search with a list of flights."
+  },
+  "highlights": [
+    {
+      "zh": "一键交换出发和到达",
+      "en": "Swap origin and destination in one click"
+    },
+    {
+      "zh": "按价格、时长、起飞排序",
+      "en": "Sort by price, duration, or departure"
+    },
+    {
+      "zh": "只看直飞",
+      "en": "Direct flights only"
+    }
+  ]
+}

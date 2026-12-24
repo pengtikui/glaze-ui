@@ -1,0 +1,13 @@
+{
+  "code": "L5",
+  "componentName": "GroupedBarChartCard",
+  "name": {
+    "zh": "分组柱状图",
+    "en": "Grouped Bar Chart"
+  },
+  "slots": {
+    "zh": "双色并排分组柱状图",
+    "en": "Two-tone side-by-side grouped bars"
+  },
+  "domain": "charts"
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-icon-demo",
+  "type": "registry:component",
+  "title": "FeatureIcon examples",
+  "description": "Usage examples for FeatureIcon: basic usage; Three styles; Variants and stroke width; Surfaces; Sizes and badge count; Inside dark tiles; Single-color icons and text; Hover motion and parent sync.",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "@remixicon/react",
+    "kubai-icons-react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@glaze/feature-icon",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "examples",
+    "labels"
+  ],
+  "files": [
+    {
+      "path": "examples/feature-icon/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/feature-icon/usage.tsx",
+      "content": "import WalletIcon from 'kubai-icons-react/icons/wallet'\nimport ClockIcon from 'kubai-icons-react/icons/clock'\nimport ChartPieIcon from 'kubai-icons-react/icons/chart-pie'\nimport CalendarIcon from 'kubai-icons-react/icons/calendar'\nimport DatabaseIcon from 'kubai-icons-react/icons/database'\nimport GamepadIcon from 'kubai-icons-react/icons/gamepad'\nimport SettingsIcon from 'kubai-icons-react/icons/settings'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-3\">\n      <FeatureIcon hue=\"peach\" size=\"xl\"><WalletIcon /></FeatureIcon>\n      <FeatureIcon hue=\"sky\" size=\"xl\"><ClockIcon /></FeatureIcon>\n      <FeatureIcon hue=\"aqua\" size=\"xl\"><ChartPieIcon /></FeatureIcon>\n      <FeatureIcon hue=\"rose\" size=\"xl\"><CalendarIcon /></FeatureIcon>\n      <FeatureIcon hue=\"coral\" size=\"xl\"><DatabaseIcon /></FeatureIcon>\n      <FeatureIcon hue=\"accent\" size=\"xl\"><GamepadIcon /></FeatureIcon>\n      <FeatureIcon hue=\"neutral\" size=\"xl\"><SettingsIcon /></FeatureIcon>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/feature-icon/styles.tsx",
+      "type": "registry:component",
+      "target": "components/examples/feature-icon/styles.tsx",
+      "content": "import WalletDuotone from 'kubai-icons-react/duotone/icons/wallet'\nimport WalletIcon from 'kubai-icons-react/icons/wallet'\nimport WalletLine from 'kubai-icons-react/line/icons/wallet'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <FeatureIcon hue=\"peach\" surface=\"tinted\" size=\"xl\"><WalletIcon /></FeatureIcon>\n      <FeatureIcon hue=\"peach\" surface=\"tinted\" size=\"xl\"><WalletDuotone /></FeatureIcon>\n      <FeatureIcon hue=\"peach\" surface=\"tinted\" size=\"xl\"><WalletLine /></FeatureIcon>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/feature-icon/variants.tsx",
+      "type": "registry:component",
+      "target": "components/examples/feature-icon/variants.tsx",
+      "content": "import WalletIcon from 'kubai-icons-react/icons/wallet'\nimport WalletLine from 'kubai-icons-react/line/icons/wallet'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <FeatureIcon size=\"xl\"><WalletLine /></FeatureIcon>\n      <FeatureIcon size=\"xl\"><WalletLine variant=\"line-duo\" /></FeatureIcon>\n      <FeatureIcon size=\"xl\"><WalletLine variant=\"fill\" /></FeatureIcon>\n      <FeatureIcon size=\"xl\"><WalletLine variant=\"solid-tint\" /></FeatureIcon>\n      <FeatureIcon size=\"xl\"><WalletLine strokeWidth={1.5} /></FeatureIcon>\n      <FeatureIcon size=\"xl\"><WalletIcon variant=\"soft\" /></FeatureIcon>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/feature-icon/surfaces.tsx",
+      "type": "registry:component",
+      "target": "components/examples/feature-icon/surfaces.tsx",
+      "content": "import RocketIcon from 'kubai-icons-react/icons/rocket'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <FeatureIcon hue=\"accent\" surface=\"soft\" size=\"xl\"><RocketIcon /></FeatureIcon>\n      <FeatureIcon hue=\"accent\" surface=\"tinted\" size=\"xl\"><RocketIcon /></FeatureIcon>\n      <FeatureIcon hue=\"accent\" surface=\"solid\" size=\"xl\"><RocketIcon /></FeatureIcon>\n      <FeatureIcon hue=\"accent\" surface=\"none\" size=\"md\"><RocketIcon /></FeatureIcon>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/feature-icon/sizes-and-count.tsx",
+      "type": "registry:component",
+      "target": "components/examples/feature-icon/sizes-and-count.tsx",
+      "content": "import BellIcon from 'kubai-icons-react/icons/bell'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-end gap-4\">\n      <FeatureIcon hue=\"accent\" surface=\"tinted\" count={3}><BellIcon /></FeatureIcon>\n      <FeatureIcon hue=\"accent\" surface=\"tinted\" size=\"xl\" count={12}><BellIcon /></FeatureIcon>\n      <FeatureIcon hue=\"accent\" surface=\"tinted\" size=\"2xl\" count={128}><BellIcon /></FeatureIcon>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/feature-icon/dark-tile-adaptation.tsx",
+      "type": "registry:component",
+      "target": "components/examples/feature-icon/dark-tile-adaptation.tsx",
+      "content": "import ClockIcon from 'kubai-icons-react/icons/clock'\nimport SparklesIcon from 'kubai-icons-react/icons/sparkles'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-2 gap-3\">\n      <Tile tone=\"ink\" className=\"p-5\">\n        <FeatureIcon hue=\"accent\" surface=\"soft\"><SparklesIcon /></FeatureIcon>\n      </Tile>\n      <Tile tone=\"ink\" className=\"p-5\">\n        <FeatureIcon hue=\"accent\" surface=\"none\" size=\"sm\"><ClockIcon /></FeatureIcon>\n      </Tile>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/feature-icon/other-libraries.tsx",
+      "type": "registry:component",
+      "target": "components/examples/feature-icon/other-libraries.tsx",
+      "content": "import { CloudCheckIcon } from '@phosphor-icons/react'\nimport { RiWechatFill } from '@remixicon/react'\nimport { CloudUpload } from 'lucide-react'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-4\">\n      <FeatureIcon surface=\"tinted\" size=\"xl\"><CloudCheckIcon weight=\"duotone\" /></FeatureIcon>\n      <FeatureIcon surface=\"tinted\" size=\"xl\"><CloudUpload strokeWidth={1.75} /></FeatureIcon>\n      <FeatureIcon hue=\"mint\" surface=\"tinted\" size=\"xl\"><RiWechatFill /></FeatureIcon>\n      <FeatureIcon hue=\"rose\" surface=\"tinted\" size=\"xl\">L</FeatureIcon>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/feature-icon/motion-and-hover.tsx",
+      "type": "registry:component",
+      "target": "components/examples/feature-icon/motion-and-hover.tsx",
+      "content": "import * as React from 'react'\nimport BellIcon from 'kubai-icons-react/icons/bell'\nimport RocketIcon from 'kubai-icons-react/icons/rocket'\nimport WalletIcon from 'kubai-icons-react/icons/wallet'\nimport { FeatureIcon } from '@/components/ui/feature-icon'\n\nexport function Example() {\n  const [hovered, setHovered] = React.useState(false)\n  return (\n    <div className=\"flex flex-wrap items-center gap-4\">\n      <div\n        onMouseEnter={() => setHovered(true)}\n        onMouseLeave={() => setHovered(false)}\n        className=\"flex cursor-pointer items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3\"\n      >\n        <FeatureIcon hue=\"accent\" surface=\"tinted\"><RocketIcon hover={hovered} /></FeatureIcon>\n        <span>Controlled</span>\n      </div>\n      <div data-kubai-trigger=\"\" className=\"flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3\">\n        <FeatureIcon hue=\"accent\" surface=\"tinted\"><BellIcon trigger=\"parent\" /></FeatureIcon>\n        <span>Hover anywhere on the row</span>\n      </div>\n      <FeatureIcon hue=\"accent\" surface=\"tinted\"><WalletIcon trigger=\"none\" /></FeatureIcon>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { Timer } from '@phosphor-icons/react'
+import { TimerIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES } from '@/lib/tokens'
 
 export interface PomodoroCardProps extends CardTileProps {
   /** Current focus task name */
@@ -58,14 +58,14 @@ export function PomodoroCard({
   return (
     <Tile size={size} tone={tone} className={cn('flex-row items-center justify-between gap-4', className)} data-slot="pomodoro-card" {...props}>
       <div className="flex flex-col gap-1.5">
-        <div className="flex items-center gap-1.5 text-[14px] font-semibold" style={{ color: theme.soft }}>
-          <Timer size={16} weight="bold" />
+        <div className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: theme.soft }}>
+          <TimerIcon size={16} weight="bold" />
           <span>番茄钟</span>
         </div>
-        <div className="font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em] tabular-nums">
+        <div className="font-glaze-display text-5xl leading-none font-bold tracking-tight tabular-nums">
           {mm}:{ss}
         </div>
-        <span className="text-[12px]" style={{ color: theme.soft }}>
+        <span className="text-xs" style={{ color: theme.soft }}>
           {task}
         </span>
       </div>

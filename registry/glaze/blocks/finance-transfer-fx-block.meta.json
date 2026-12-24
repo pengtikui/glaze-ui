@@ -1,0 +1,27 @@
+{
+  "exportName": "FinanceTransferFxBlock",
+  "title": {
+    "zh": "转账与跨境汇兑",
+    "en": "Cross-Border Transfer & FX Desk"
+  },
+  "category": "finance",
+  "tone": "sky",
+  "description": {
+    "zh": "付款银行卡、实时汇率换算、收款人选择、手续费试算与回执。",
+    "en": "Source bank card, live FX converter, recipient selector, fee breakdown, and receipt."
+  },
+  "highlights": [
+    {
+      "zh": "BankCard 与多币种汇率换算联动",
+      "en": "BankCard linked with multi-currency FX conversion"
+    },
+    {
+      "zh": "收款人切换与到账手续费透明试算",
+      "en": "Recipient switcher with transparent fee and arrival estimate"
+    },
+    {
+      "zh": "提交转账生成交易参考号回执",
+      "en": "Generates a transfer reference receipt on submission"
+    }
+  ]
+}

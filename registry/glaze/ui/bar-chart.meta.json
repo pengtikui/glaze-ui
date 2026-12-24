@@ -1,0 +1,64 @@
+{
+  "title": "BarChart",
+  "cnTitle": "柱状图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "柱状图和条形图，含分组、堆叠、正负值和误差线。",
+    "en": "Vertical and horizontal bars with grouping, stacking, negative values, floating bars, error bars, a range slider, and drag to zoom."
+  },
+  "parts": [
+    "BarChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "离散分类对比、分组/堆叠对比或横向排行榜（layout=\"vertical\"）",
+      "en": "Discrete category comparisons, grouped/stacked bars, or horizontal rankings (layout=\"vertical\")"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "line-chart",
+      "zh": "时间点密集（> 20）且重点看连续趋势斜率",
+      "en": "Dense time series (> 20 points) focused on continuous slope"
+    },
+    {
+      "slug": "waterfall-chart",
+      "zh": "展示从期初到期末的正负增减拆解",
+      "en": "Positive and negative step changes from opening to closing totals"
+    },
+    {
+      "slug": "bullet-chart",
+      "zh": "单指标对比实际值、目标线与区间阈值",
+      "en": "Single metric compared against a target line and threshold bands"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / ↑",
+      "zh": "读取并播报上一个数据点",
+      "en": "Move to and announce the previous data point"
+    },
+    {
+      "key": "→ / ↓",
+      "zh": "读取并播报下一个数据点",
+      "en": "Move to and announce the next data point"
+    },
+    {
+      "key": "Home / End",
+      "zh": "跳到首尾数据点",
+      "en": "Jump to the first or last data point"
+    },
+    {
+      "key": "Esc",
+      "zh": "清除当前读取的数据点，焦点留在图表上",
+      "en": "Clear the active data point and keep focus on the chart"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+    "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
+  }
+}

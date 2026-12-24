@@ -1,0 +1,27 @@
+{
+  "exportName": "WorkspaceCustomerProfileBlock",
+  "title": {
+    "zh": "客户档案",
+    "en": "Customer Profile"
+  },
+  "category": "workspace",
+  "tone": "aqua",
+  "description": {
+    "zh": "客户资料、商机与跟进记录。",
+    "en": "Contact details, open deals, and follow-ups."
+  },
+  "highlights": [
+    {
+      "zh": "联系方式一键复制",
+      "en": "Copy contact details in one click"
+    },
+    {
+      "zh": "商机按阶段显示进度",
+      "en": "Deal progress by stage"
+    },
+    {
+      "zh": "写跟进后立即进入时间线",
+      "en": "New notes go straight to the timeline"
+    }
+  ]
+}

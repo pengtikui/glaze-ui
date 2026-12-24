@@ -1,0 +1,46 @@
+{
+  "title": "Timeline",
+  "cnTitle": "时间轴",
+  "category": "data",
+  "kind": "primitive",
+  "description": {
+    "zh": "按时间顺序排列的垂直事件轴。",
+    "en": "Vertical chronological event list."
+  },
+  "parts": [
+    "Timeline",
+    "TimelineItem",
+    "TimelineConnector",
+    "TimelineDot",
+    "TimelineContent",
+    "TimelineTitle",
+    "TimelineDescription",
+    "TimelineTime"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-status",
+      "zh": "节点状态（normal | warning | error | info | disabled）",
+      "en": "Event node status (normal | warning | error | info | disabled)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "按时间顺序记录已发生的事件流：物流轨迹、发布记录、工单动态、审计流",
+      "en": "Chronological feeds of past events: shipping updates, release history, ticket activity, or audit logs"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "stepper",
+      "zh": "引导用户按顺序完成待办步骤（向导、结账、导入流程）",
+      "en": "Guiding users sequentially through upcoming steps (wizards, checkout, imports)"
+    },
+    {
+      "slug": "ai-trace-waterfall",
+      "zh": "需要按毫秒级时间轴和耗时条展示嵌套 Span 调用链",
+      "en": "Millisecond timeline bars for nested execution spans"
+    }
+  ]
+}

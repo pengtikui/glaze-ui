@@ -1,0 +1,33 @@
+{
+  "slug": "trip-planner",
+  "exportName": "TripPlannerPage",
+  "index": "29",
+  "title": {
+    "zh": "行程",
+    "en": "Trip Planner"
+  },
+  "badge": "TRIP.PLAN",
+  "tone": "mint",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "life",
+  "fullBleed": false,
+  "description": {
+    "zh": "按天排列的行程、酒店、航班与预算。",
+    "en": "Day-by-day plan with hotel, flight, and budget."
+  },
+  "highlights": [
+    {
+      "zh": "每天一列，按时间排序",
+      "en": "One column per day, sorted by time"
+    },
+    {
+      "zh": "添加和删除地点",
+      "en": "Add and remove stops"
+    },
+    {
+      "zh": "复制行程文本",
+      "en": "Copy the plan as text"
+    }
+  ]
+}

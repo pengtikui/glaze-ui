@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-demo",
+  "type": "registry:component",
+  "title": "Select examples",
+  "description": "Usage examples for Select: basic usage; Sizes and white surface; Disabled; Controlled; Custom value and trigger alignment; Search inside the dropdown; Keep the query in multiple mode.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/select",
+    "@glaze/status-dot"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/select/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/select/usage.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Select,\n  SelectContent,\n  SelectGroup,\n  SelectItem,\n  SelectLabel,\n  SelectSeparator,\n  SelectTrigger,\n  SelectValue,\n} from '@/components/ui/select'\n\nconst REGIONS = [\n  { value: 'cn-sh', label: 'US East · Virginia', description: 'Low latency 12ms' },\n  { value: 'cn-bj', label: 'US Central · Iowa', description: 'Active-active primary' },\n  { value: 'ap-sg', label: 'Asia Pacific · Singapore', description: 'Dedicated line' },\n]\n\nexport function Example() {\n  const [region, setRegion] = React.useState('cn-sh')\n  return (\n    <Select items={REGIONS} value={region} onValueChange={(v) => v && setRegion(v)}>\n      <SelectTrigger>\n        <SelectValue placeholder=\"Select region\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectGroup>\n          <SelectLabel>North America</SelectLabel>\n          {REGIONS.slice(0, 2).map((item) => (\n            <SelectItem key={item.value} value={item.value} description={item.description}>\n              {item.label}\n            </SelectItem>\n          ))}\n        </SelectGroup>\n        <SelectSeparator />\n        <SelectGroup>\n          <SelectLabel>International</SelectLabel>\n          <SelectItem value=\"ap-sg\" description=\"Dedicated line\">\n            Asia Pacific · Singapore\n          </SelectItem>\n        </SelectGroup>\n      </SelectContent>\n    </Select>\n  )\n}\n"
+    },
+    {
+      "path": "examples/select/sizes-and-surface.tsx",
+      "type": "registry:component",
+      "target": "components/examples/select/sizes-and-surface.tsx",
+      "content": "import {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from '@/components/ui/select'\n\nconst REGIONS = [\n  { value: 'cn-sh', label: 'US East · Virginia' },\n  { value: 'ap-sg', label: 'Asia Pacific · Singapore' },\n]\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-2.5\">\n      <Select items={REGIONS} defaultValue=\"cn-sh\">\n        <SelectTrigger size=\"sm\" surface=\"white\">\n          <SelectValue />\n        </SelectTrigger>\n        <SelectContent>\n          {REGIONS.map((item) => (\n            <SelectItem key={item.value} value={item.value}>\n              {item.label}\n            </SelectItem>\n          ))}\n        </SelectContent>\n      </Select>\n      <Select items={REGIONS} defaultValue=\"ap-sg\">\n        <SelectTrigger surface=\"white\">\n          <SelectValue />\n        </SelectTrigger>\n        <SelectContent>\n          {REGIONS.map((item) => (\n            <SelectItem key={item.value} value={item.value}>\n              {item.label}\n            </SelectItem>\n          ))}\n        </SelectContent>\n      </Select>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/select/disabled-options.tsx",
+      "type": "registry:component",
+      "target": "components/examples/select/disabled-options.tsx",
+      "content": "import {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from '@/components/ui/select'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Select\n        defaultValue=\"standard\"\n        items={[\n          { value: 'standard', label: 'Standard NVMe storage' },\n          { value: 'ultra', label: 'Turbo RAID-10 (sold out)' },\n        ]}\n      >\n        <SelectTrigger>\n          <SelectValue />\n        </SelectTrigger>\n        <SelectContent>\n          <SelectItem value=\"standard\">Standard NVMe storage</SelectItem>\n          <SelectItem value=\"ultra\" disabled>\n            Turbo RAID-10 (sold out)\n          </SelectItem>\n        </SelectContent>\n      </Select>\n      <Select disabled defaultValue=\"locked\" items={[{ value: 'locked', label: 'Default cluster' }]}>\n        <SelectTrigger>\n          <SelectValue />\n        </SelectTrigger>\n        <SelectContent>\n          <SelectItem value=\"locked\">Default cluster</SelectItem>\n        </SelectContent>\n      </Select>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/select/controlled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/select/controlled.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from '@/components/ui/select'\n\nconst ENVS = [\n  { value: 'dev', label: 'Development' },\n  { value: 'prod', label: 'Production' },\n]\n\nexport function Example() {\n  const [env, setEnv] = React.useState('prod')\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Select items={ENVS} value={env} onValueChange={(v) => v && setEnv(v)}>\n        <SelectTrigger>\n          <SelectValue />\n        </SelectTrigger>\n        <SelectContent>\n          {ENVS.map((item) => (\n            <SelectItem key={item.value} value={item.value}>\n              {item.label}\n            </SelectItem>\n          ))}\n        </SelectContent>\n      </Select>\n      <Button size=\"sm\" onClick={() => setEnv('dev')}>Use dev</Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/select/custom-value.tsx",
+      "type": "registry:component",
+      "target": "components/examples/select/custom-value.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from '@/components/ui/select'\nimport { StatusDot } from '@/components/ui/status-dot'\n\nconst OPTIONS = [\n  { value: 'normal', label: 'Healthy', status: 'normal' as const },\n  { value: 'warning', label: 'High load', status: 'warning' as const },\n  { value: 'error', label: 'Degraded', status: 'error' as const },\n]\n\nexport function Example() {\n  const [status, setStatus] = React.useState('normal')\n  return (\n    <Select items={OPTIONS} value={status} onValueChange={(v) => v && setStatus(v)}>\n      <SelectTrigger>\n        <SelectValue>\n          {(val: string | null) => {\n            const found = OPTIONS.find((item) => item.value === val)\n            return found ? (\n              <span className=\"inline-flex items-center gap-2\">\n                <StatusDot status={found.status} size=\"sm\" />\n                <span>{found.label}</span>\n              </span>\n            ) : (\n              'Select status'\n            )\n          }}\n        </SelectValue>\n      </SelectTrigger>\n      <SelectContent alignItemWithTrigger>\n        {OPTIONS.map((item) => (\n          <SelectItem key={item.value} value={item.value}>\n            <span className=\"inline-flex items-center gap-2\">\n              <StatusDot status={item.status} size=\"sm\" />\n              <span>{item.label}</span>\n            </span>\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  )\n}\n"
+    },
+    {
+      "path": "examples/select/filterable.tsx",
+      "type": "registry:component",
+      "target": "components/examples/select/filterable.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Select,\n  SelectContent,\n  SelectEmpty,\n  SelectFilterProvider,\n  SelectGroup,\n  SelectInput,\n  SelectItem,\n  SelectLabel,\n  SelectList,\n  SelectSeparator,\n  SelectTrigger,\n  SelectValue,\n} from '@/components/ui/select'\n\nconst CITY_GROUPS = [\n  {\n    label: 'China',\n    items: [\n      { value: 'sha', label: 'Shanghai', code: 'SHA' },\n      { value: 'bjs', label: 'Beijing', code: 'BJS' },\n      { value: 'can', label: 'Guangzhou', code: 'CAN' },\n      { value: 'szx', label: 'Shenzhen', code: 'SZX' },\n      { value: 'ctu', label: 'Chengdu', code: 'CTU' },\n    ],\n  },\n  {\n    label: 'Overseas',\n    items: [\n      { value: 'tyo', label: 'Tokyo', code: 'TYO' },\n      { value: 'sin', label: 'Singapore', code: 'SIN' },\n      { value: 'lon', label: 'London', code: 'LON' },\n    ],\n  },\n]\n\nconst CITIES = CITY_GROUPS.flatMap((group) => group.items)\n\nexport function Example() {\n  return (\n    <div className=\"w-full max-w-xs\">\n      <SelectFilterProvider autoHighlight>\n        <Select items={CITIES} defaultValue=\"sha\">\n          <SelectTrigger aria-label=\"Departure city\">\n            <SelectValue placeholder=\"Select a city\" />\n          </SelectTrigger>\n          <SelectContent>\n            <SelectInput aria-label=\"Search cities\" placeholder=\"City or airport code\" />\n            <SelectEmpty>No matching city</SelectEmpty>\n            <SelectList>\n              {CITY_GROUPS.map((group, index) => (\n                <React.Fragment key={group.label}>\n                  {index > 0 && <SelectSeparator />}\n                  <SelectGroup>\n                    <SelectLabel>{group.label}</SelectLabel>\n                    {group.items.map((city) => (\n                      <SelectItem\n                        key={city.value}\n                        value={city.value}\n                        label={`${city.label} ${city.code}`}\n                      >\n                        {city.label}\n                      </SelectItem>\n                    ))}\n                  </SelectGroup>\n                </React.Fragment>\n              ))}\n            </SelectList>\n          </SelectContent>\n        </Select>\n      </SelectFilterProvider>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/select/filterable-multiple.tsx",
+      "type": "registry:component",
+      "target": "components/examples/select/filterable-multiple.tsx",
+      "content": "import {\n  Select,\n  SelectContent,\n  SelectEmpty,\n  SelectFilterProvider,\n  SelectInput,\n  SelectItem,\n  SelectList,\n  SelectTrigger,\n  SelectValue,\n} from '@/components/ui/select'\n\nconst LANGUAGES = [\n  { value: 'zh', label: 'Chinese' },\n  { value: 'en', label: 'English' },\n  { value: 'ja', label: 'Japanese' },\n  { value: 'ko', label: 'Korean' },\n  { value: 'fr', label: 'French' },\n  { value: 'de', label: 'German' },\n  { value: 'es', label: 'Spanish' },\n]\n\nexport function Example() {\n  return (\n    <div className=\"w-full max-w-xs\">\n      <SelectFilterProvider\n        onValueChange={(_query, details) => {\n          if (details.isItemPress) details.cancel()\n        }}\n      >\n        <Select multiple items={LANGUAGES} defaultValue={['zh', 'en']}>\n          <SelectTrigger aria-label=\"Subtitle languages\">\n            <SelectValue placeholder=\"Select languages\" />\n          </SelectTrigger>\n          <SelectContent>\n            <SelectInput aria-label=\"Search languages\" placeholder=\"Search languages\" />\n            <SelectEmpty>No matching language</SelectEmpty>\n            <SelectList>\n              {LANGUAGES.map((language) => (\n                <SelectItem key={language.value} value={language.value}>\n                  {language.label}\n                </SelectItem>\n              ))}\n            </SelectList>\n          </SelectContent>\n        </Select>\n      </SelectFilterProvider>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

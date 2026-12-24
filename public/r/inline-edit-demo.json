@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inline-edit-demo",
+  "type": "registry:component",
+  "title": "InlineEdit examples",
+  "description": "Usage examples for InlineEdit: basic usage; Revert on blur and placeholder; Controlled editing and disabled.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/inline-edit",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "examples/inline-edit/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/inline-edit/usage.tsx",
+      "content": "import * as React from 'react'\nimport {\n  InlineEdit,\n  InlineEditControls,\n  InlineEditInput,\n  InlineEditPreview,\n} from '@/components/ui/inline-edit'\n\nexport function Example() {\n  const [title, setTitle] = React.useState('Primary cluster · Edge gateway')\n  return (\n    <InlineEdit value={title} onValueCommitted={setTitle} className=\"font-glaze-display text-xl font-semibold\">\n      <InlineEditPreview />\n      <InlineEditInput />\n      <InlineEditControls />\n    </InlineEdit>\n  )\n}\n"
+    },
+    {
+      "path": "examples/inline-edit/blur-and-placeholder.tsx",
+      "type": "registry:component",
+      "target": "components/examples/inline-edit/blur-and-placeholder.tsx",
+      "content": "import {\n  InlineEdit,\n  InlineEditControls,\n  InlineEditInput,\n  InlineEditPreview,\n} from '@/components/ui/inline-edit'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col items-start gap-3\">\n      <InlineEdit defaultValue=\"Production config\" submitOnBlur={false}>\n        <InlineEditPreview />\n        <InlineEditInput />\n        <InlineEditControls />\n      </InlineEdit>\n      <InlineEdit placeholder=\"Add project notes…\">\n        <InlineEditPreview showIcon={false} />\n        <InlineEditInput />\n      </InlineEdit>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/inline-edit/controlled-and-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/inline-edit/controlled-and-disabled.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport {\n  InlineEdit,\n  InlineEditControls,\n  InlineEditInput,\n  InlineEditPreview,\n} from '@/components/ui/inline-edit'\n\nexport function Example() {\n  const [name, setName] = React.useState('Core payments gateway')\n  const [editing, setEditing] = React.useState(false)\n\n  return (\n    <div className=\"flex items-center gap-2\">\n      <InlineEdit\n        value={name}\n        onValueCommitted={setName}\n        editing={editing}\n        onEditingChange={setEditing}\n      >\n        <InlineEditPreview />\n        <InlineEditInput />\n        <InlineEditControls />\n      </InlineEdit>\n      {!editing && (\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => setEditing(true)}>\n          Rename\n        </Button>\n      )}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

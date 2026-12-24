@@ -1,0 +1,13 @@
+{
+  "code": "L41",
+  "componentName": "PhotoCarouselCard",
+  "name": {
+    "zh": "相册轮播",
+    "en": "Photo Carousel"
+  },
+  "slots": {
+    "zh": "整图轮播 · 相册名 · 点击放大",
+    "en": "Edge-to-edge pictures · album name · click to enlarge"
+  },
+  "domain": "media"
+}

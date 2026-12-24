@@ -4,8 +4,11 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface TagCloudCardProps extends CardTileProps {
+  /** Heading of the card */
   label: string
+  /** Tags to show; only the first eight are rendered */
   tags: { text: string; hue: Hue }[]
+  /** Card background */
   tone?: TileTone
 }
 
@@ -20,7 +23,7 @@ export function TagCloudCard({
   const theme = TILE_THEMES[tone]
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="tag-cloud-card" {...props}>
-      <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
+      <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
       <div className="flex flex-wrap content-start gap-1.5 overflow-hidden">

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "month-picker-demo",
+  "type": "registry:component",
+  "title": "MonthPicker examples",
+  "description": "Usage examples for MonthPicker: basic usage; On the page; A range of months; Your own layout and cells.",
+  "registryDependencies": [
+    "@glaze/month-picker"
+  ],
+  "categories": [
+    "examples",
+    "datetime"
+  ],
+  "files": [
+    {
+      "path": "examples/month-picker/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/month-picker/usage.tsx",
+      "content": "import {\n  MonthPicker,\n  MonthPickerCalendar,\n  MonthPickerContent,\n  MonthPickerTrigger,\n} from '@/components/ui/month-picker'\n\nexport function Example() {\n  return (\n    <MonthPicker defaultValue={new Date(2026, 11, 1)}>\n      <MonthPickerTrigger className=\"w-48\" />\n      <MonthPickerContent>\n        <MonthPickerCalendar />\n      </MonthPickerContent>\n    </MonthPicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/month-picker/inline.tsx",
+      "type": "registry:component",
+      "target": "components/examples/month-picker/inline.tsx",
+      "content": "import * as React from 'react'\nimport { MonthPicker, MonthPickerCalendar } from '@/components/ui/month-picker'\n\nexport function Example() {\n  const [month, setMonth] = React.useState<Date | null>(new Date(2026, 11, 1))\n\n  return (\n    <MonthPicker value={month} onValueChange={setMonth}>\n      <MonthPickerCalendar surface=\"card\" size=\"md\" />\n    </MonthPicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/month-picker/range.tsx",
+      "type": "registry:component",
+      "target": "components/examples/month-picker/range.tsx",
+      "content": "import * as React from 'react'\nimport {\n  type DateRange,\n  MonthPickerCalendar,\n  MonthPickerClear,\n  MonthPickerContent,\n  MonthPickerPreset,\n  MonthPickerPresets,\n  MonthPickerTrigger,\n  MonthPickerValue,\n  MonthRangePicker,\n} from '@/components/ui/month-picker'\n\nexport function Example() {\n  const [range, setRange] = React.useState<DateRange | null>({\n    from: new Date(2026, 6, 1),\n    to: new Date(2026, 11, 31),\n  })\n\n  return (\n    <MonthRangePicker value={range} onValueChange={setRange}>\n      <MonthPickerTrigger className=\"w-72\">\n        <MonthPickerValue placeholder=\"Pick a period\" />\n      </MonthPickerTrigger>\n      <MonthPickerContent>\n        <MonthPickerCalendar />\n        <MonthPickerPresets>\n          <MonthPickerPreset value={{ from: new Date(2026, 9, 1), to: new Date(2026, 11, 31) }}>\n            Last 3 months\n          </MonthPickerPreset>\n          <MonthPickerPreset value={{ from: new Date(2026, 0, 1), to: new Date(2026, 11, 31) }}>\n            This year\n          </MonthPickerPreset>\n          <MonthPickerClear className=\"ml-auto\" />\n        </MonthPickerPresets>\n      </MonthPickerContent>\n    </MonthRangePicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/month-picker/custom-cells.tsx",
+      "type": "registry:component",
+      "target": "components/examples/month-picker/custom-cells.tsx",
+      "content": "import {\n  MonthPicker,\n  MonthPickerCalendar,\n  MonthPickerCell,\n  MonthPickerGrid,\n  MonthPickerHeader,\n  MonthPickerNext,\n  MonthPickerPrevious,\n  MonthPickerTitle,\n} from '@/components/ui/month-picker'\n\nconst BILLS = [286, 241, 263, 198, 204, 231, 342, 358, 276, 219, 247, 305]\n\nexport function Example() {\n  return (\n    <MonthPicker defaultValue={new Date(2026, 11, 1)}>\n      <MonthPickerCalendar surface=\"card\" className=\"w-full max-w-md\">\n        <MonthPickerHeader>\n          <span className=\"text-base font-semibold\">Electricity bills</span>\n          <div className=\"flex items-center\">\n            <MonthPickerPrevious />\n            <MonthPickerTitle />\n            <MonthPickerNext />\n          </div>\n        </MonthPickerHeader>\n        <MonthPickerGrid columns={4}>\n          {(month) => (\n            <MonthPickerCell value={month} className=\"h-14 gap-0.5\">\n              {month.toLocaleString('en', { month: 'short' })}\n              <span className=\"text-xs font-normal opacity-70\">€{BILLS[month.getMonth()]}</span>\n            </MonthPickerCell>\n          )}\n        </MonthPickerGrid>\n      </MonthPickerCalendar>\n    </MonthPicker>\n  )\n}\n"
+    }
+  ]
+}

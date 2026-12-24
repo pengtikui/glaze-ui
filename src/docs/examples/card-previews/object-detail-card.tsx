@@ -1,4 +1,4 @@
-import { HardDrives } from '@phosphor-icons/react'
+import { HardDrivesIcon } from '@phosphor-icons/react'
 import { ObjectDetailCard } from '@/components/cards/object-detail-card'
 import type { CardPreview } from '@/docs/examples/types'
 
@@ -8,7 +8,7 @@ const preview: CardPreview = () => (
                   name="DS920+ 主存储"
                   subtitle="10.10.10.20 · DSM 7.2"
                   status="normal"
-                  icon={<HardDrives size={20} weight="duotone" />}
+                  icon={<HardDrivesIcon size={20} weight="duotone" />}
                   iconHue="sky"
                   fields={[
                     { label: '阵列', value: 'RAID 5' },

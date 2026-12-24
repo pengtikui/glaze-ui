@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowCounterClockwise, FileCode, FlagBanner } from '@phosphor-icons/react'
+import { ArrowCounterClockwiseIcon, FileCodeIcon, FlagBannerIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   SegmentedControl,
@@ -13,10 +13,13 @@ import { PRESS_CLASS } from '@/lib/motion'
 export type AiArtifactView = 'preview' | 'code'
 
 export interface AiArtifactProps extends React.ComponentProps<'div'> {
+  /** Color of the file icon and the title badge */
   hue?: Hue
   /** Current view (controlled) */
   view?: AiArtifactView
+  /** Initial view when uncontrolled */
   defaultView?: AiArtifactView
+  /** Called with the new view when the preview / source toggle changes */
   onViewChange?: (view: AiArtifactView, eventDetails: SegmentedControlChangeEventDetails) => void
 }
 
@@ -114,7 +117,7 @@ export function AiArtifactHeading({ icon, className, children, ...props }: AiArt
           ICON_HUE[hue],
         )}
       >
-        {icon ?? <FileCode size={16} weight="duotone" />}
+        {icon ?? <FileCodeIcon size={16} weight="duotone" />}
       </span>
       <div className="min-w-0">{children}</div>
     </div>
@@ -219,7 +222,7 @@ export function AiCheckpoint({ className, children, ...props }: React.ComponentP
     >
       <span className="h-px flex-1 bg-glaze-n100" />
       <div className="flex items-center gap-2 rounded-full bg-glaze-n25 px-3 py-1 text-xs font-medium text-glaze-n700 has-[>[data-slot=ai-checkpoint-restore]]:pr-2">
-        <FlagBanner size={14} weight="duotone" className="text-glaze-accent-700" />
+        <FlagBannerIcon size={14} weight="duotone" className="text-glaze-accent-700" />
         {children ?? <AiCheckpointLabel />}
       </div>
       <span className="h-px flex-1 bg-glaze-n100" />
@@ -266,7 +269,7 @@ export function AiCheckpointRestore({
     >
       {children ?? (
         <>
-          <ArrowCounterClockwise size={14} weight="bold" />
+          <ArrowCounterClockwiseIcon size={14} weight="bold" />
           恢复到这里
         </>
       )}

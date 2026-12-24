@@ -1,0 +1,13 @@
+{
+  "code": "S22",
+  "componentName": "WaterIntakeCard",
+  "name": {
+    "zh": "饮水记录",
+    "en": "Water Intake"
+  },
+  "slots": {
+    "zh": "杯数统计 · 点击 +1 交互",
+    "en": "Cup count · interactive +1 increment"
+  },
+  "domain": "health"
+}

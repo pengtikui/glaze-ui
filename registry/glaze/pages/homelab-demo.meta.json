@@ -1,0 +1,33 @@
+{
+  "slug": "homelab",
+  "exportName": "HomelabDemoPage",
+  "index": "10",
+  "title": {
+    "zh": "家庭服务器",
+    "en": "Homelab Control Center"
+  },
+  "badge": "HOME.LOCAL",
+  "tone": "sky",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "dashboard",
+  "fullBleed": false,
+  "description": {
+    "zh": "主机、NAS 容量、容器日志、证书与应用入口总览。",
+    "en": "Self-hosted servers, NAS storage, container logs, certificates, and app launcher."
+  },
+  "highlights": [
+    {
+      "zh": "新增 NAS 矩形树图、TLS 证书与实时容器日志",
+      "en": "NAS storage treemap, TLS cert expiry, and live container logs"
+    },
+    {
+      "zh": "集成 JSON 集群配置检视与长按防误触重启",
+      "en": "JSON cluster config inspector and hold-to-confirm reboot guard"
+    },
+    {
+      "zh": "4 列 dense 栅格混排与实时新增服务 Dialog",
+      "en": "4-column dense grid with a modal dialog to add services"
+    }
+  ]
+}

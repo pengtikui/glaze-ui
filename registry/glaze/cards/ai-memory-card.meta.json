@@ -1,0 +1,13 @@
+{
+  "code": "T33",
+  "componentName": "AiMemoryCard",
+  "name": {
+    "zh": "AI 记忆",
+    "en": "AI Memory"
+  },
+  "slots": {
+    "zh": "记忆条目与时间 · 总开关 · 逐条删除",
+    "en": "Remembered facts with dates · main switch · delete each one"
+  },
+  "domain": "ai"
+}

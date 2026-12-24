@@ -2,18 +2,174 @@
 
 > Pill-shaped button in 7 variants with ButtonGroup composition.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/button`
+- Import from: `@/components/ui/button`
+- Exports: `Button`, `ButtonGroup`
+- Built on: `@base-ui/react/button` ([Base UI docs](https://base-ui.com/react/components/button.md))
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/button.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/button-demo.json
 
-```bash
-npx shadcn@latest add @glaze/button
+## Usage
+
+```tsx
+import { PlusIcon } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-2.5">
+      <Button variant="primary">Save</Button>
+      <Button variant="secondary">Cancel</Button>
+      <Button variant="soft">Preview</Button>
+      <Button variant="danger">Delete</Button>
+      <Button variant="ghost">Skip</Button>
+      <Button variant="primary" size="icon" aria-label="Add"><PlusIcon size={18} weight="bold" /></Button>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/button.json`
-- **Import Path**: `@/components/ui/button`
-- **Exports**: `Button`, `ButtonGroup`
-- **Base UI Primitive**: `@base-ui/react/button` ([Base UI Docs](https://base-ui.com/react/components/button))
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Sizes
+
+```tsx
+import { PlusIcon } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <Button size="sm">Small</Button>
+      <Button size="md">Default</Button>
+      <Button size="lg">Large</Button>
+      <Button size="icon" aria-label="Add"><PlusIcon size={18} /></Button>
+    </div>
+  )
+}
+```
+
+### Hues
+
+```tsx
+import { Button } from '@/components/ui/button'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button variant="soft" hue="accent">accent</Button>
+      <Button variant="soft" hue="sky">sky</Button>
+      <Button variant="soft" hue="mint">mint</Button>
+      <Button variant="soft" hue="peach">peach</Button>
+    </div>
+  )
+}
+```
+
+### Dark backgrounds
+
+Use variant="dark-surface" on dark tiles and variant="dark-on-coral" on coral tiles.
+
+```tsx
+import { Button } from '@/components/ui/button'
+
+export function Example() {
+  return (
+    <div className="flex gap-3">
+      <Button variant="dark-surface">View details</Button>
+      <Button variant="dark-on-coral">Resolve</Button>
+    </div>
+  )
+}
+```
+
+### Loading and links
+
+While loading, the button keeps its width and focus and ignores presses; render={<a />} renders the button as a link.
+
+```tsx
+import * as React from 'react'
+import { ArrowRightIcon } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+
+export function Example() {
+  const [loading, setLoading] = React.useState(false)
+  return (
+    <div className="flex flex-wrap items-center gap-2.5">
+      <Button loading={loading} onClick={() => setLoading(true)}>
+        Deploy
+      </Button>
+      <Button variant="soft" render={<a href="#examples" />} nativeButton={false}>
+        <span>View docs</span>
+        <ArrowRightIcon size={15} />
+      </Button>
+    </div>
+  )
+}
+```
+
+### Button group and split menu
+
+Combine adjacent buttons with ButtonGroup and pair with MenuTrigger for a split dropdown button.
+
+```tsx
+import { CaretDownIcon } from '@phosphor-icons/react'
+import { Button, ButtonGroup } from '@/components/ui/button'
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <ButtonGroup>
+        <Button>Publish now</Button>
+        <Menu>
+          <MenuTrigger
+            render={
+              <Button size="icon" aria-label="More publish options">
+                <CaretDownIcon size={15} weight="bold" />
+              </Button>
+            }
+          />
+          <MenuContent align="end">
+            <MenuItem>Publish now</MenuItem>
+            <MenuItem>Canary 10%</MenuItem>
+            <MenuItem>Schedule 02:00</MenuItem>
+          </MenuContent>
+        </Menu>
+      </ButtonGroup>
+      <ButtonGroup>
+        <Button variant="secondary" size="sm">Day</Button>
+        <Button variant="secondary" size="sm">Week</Button>
+        <Button variant="secondary" size="sm">Month</Button>
+      </ButtonGroup>
+    </div>
+  )
+}
+```
+
+### Vertical group and disabled press scale
+
+Set orientation="vertical" on ButtonGroup to stack buttons vertically; pass pressScale={false} to disable press scaling.
+
+```tsx
+import { Button, ButtonGroup } from '@/components/ui/button'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-6">
+      <ButtonGroup orientation="vertical">
+        <Button variant="secondary" size="sm">Zoom in</Button>
+        <Button variant="secondary" size="sm">Reset</Button>
+        <Button variant="secondary" size="sm">Zoom out</Button>
+      </ButtonGroup>
+      <Button variant="soft" pressScale={false}>
+        No press scale
+      </Button>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -22,9 +178,9 @@ npx shadcn@latest add @glaze/button
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [HoldButton](/llms/components/hold-button.md) | High-risk irreversible actions (drop prod DB, reset keys) requiring hold-to-confirm |
-| [CopyButton](/llms/components/copy-button.md) | One-click text copy with built-in copied feedback |
-| [Toggle](/llms/components/toggle.md) | Buttons that persist pressed/unpressed state |
+| [HoldButton](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/hold-button.md) | High-risk irreversible actions (drop prod DB, reset keys) requiring hold-to-confirm |
+| [CopyButton](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/copy-button.md) | One-click text copy with built-in copied feedback |
+| [Toggle](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toggle.md) | Buttons that persist pressed/unpressed state |
 
 ## Keyboard & Reduced Motion
 
@@ -38,26 +194,32 @@ npx shadcn@latest add @glaze/button
 
 ### Button
 
-Extends: `Omit<React.ComponentProps<typeof BaseButton>, 'className'>`
+Also takes the props of [Base UI Button](https://base-ui.com/react/components/button.md). Narrowed as `Omit<React.ComponentProps<typeof BaseButton>, 'className'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant?` | `ButtonVariant` | `'primary'` | — |
-| `size?` | `ButtonSize` | `'md'` | — |
+| `variant?` | `ButtonVariant` | `'primary'` | Visual style of the button |
+| `size?` | `ButtonSize` | `'md'` | Height: sm 32px, md 40px, lg 44px; icon is a 40px square |
 | `hue?` | `Hue` | `'accent'` | Color of the `soft` variant |
 | `pressScale?` | `boolean` | `true` | Scales to 0.97 when pressed; turned off automatically when used as a popup trigger |
 | `loading?` | `boolean` | `false` | Shows a spinner in place of the content; keeps the width and focus, and ignores presses |
-| `className?` | `string` | — | — |
+| `className?` | `string` | — | Class names added to the root element |
 
 ### ButtonGroup
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `orientation?` | `ButtonGroupOrientation` | `'horizontal'` | Orientation: horizontal joins buttons side by side (e.g. split dropdown buttons), vertical stacks them |
 
-### Data Attributes (Base UI State)
+### Types
+
+- `ButtonVariant` = `\| 'primary' \| 'secondary' \| 'ghost' \| 'soft' \| 'danger' \| 'dark-surface' \| 'dark-on-coral'`
+- `ButtonSize` = `'sm' \| 'md' \| 'lg' \| 'icon'`
+- `ButtonGroupOrientation` = `'horizontal' \| 'vertical'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -70,210 +232,3 @@ Extends: `React.ComponentProps<'div'>`
 ### CSS Variables
 
 - `--glaze-dur-fast`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Button as BaseButton } from '@base-ui/react/button'
-import { CircleNotch } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import type { Hue } from '@/lib/tokens'
-import { PRESS_CLASS, useIsPopupTrigger } from '@/lib/motion'
-
-export type ButtonVariant =
-  | 'primary'
-  | 'secondary'
-  | 'ghost'
-  | 'soft'
-  | 'danger'
-  | 'dark-surface'
-  | 'dark-on-coral'
-export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon'
-
-export interface ButtonProps
-  extends Omit<React.ComponentProps<typeof BaseButton>, 'className'> {
-  variant?: ButtonVariant
-  size?: ButtonSize
-  /** Color of the `soft` variant */
-  hue?: Hue
-  /** Scales to 0.97 when pressed; turned off automatically when used as a popup trigger */
-  pressScale?: boolean
-  /** Shows a spinner in place of the content; keeps the width and focus, and ignores presses */
-  loading?: boolean
-  className?: string
-}
-
-const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-xs',
-  md: 'h-10 px-4 text-sm',
-  lg: 'h-11 px-5 text-base',
-  icon: 'h-10 w-10 p-0',
-}
-
-const SPINNER_SIZE: Record<ButtonSize, number> = { sm: 14, md: 16, lg: 18, icon: 16 }
-
-const SOFT_CLASSES: Record<Hue, string> = {
-  sky: 'bg-glaze-sky-100 text-glaze-sky-700',
-  mint: 'bg-glaze-mint-100 text-glaze-mint-700',
-  peach: 'bg-glaze-peach-100 text-glaze-peach-700',
-  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',
-  rose: 'bg-glaze-rose-100 text-glaze-rose-700',
-  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
-  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
-  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
-  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
-  coral: 'bg-glaze-coral-100 text-glaze-coral-700',
-}
-
-const VARIANT_CLASSES: Record<Exclude<ButtonVariant, 'soft'>, string> = {
-  primary:
-    'bg-glaze-inverse text-glaze-on-inverse hover:bg-glaze-inverse-hover data-popup-open:bg-glaze-inverse-hover',
-  secondary: 'bg-glaze-n50 text-glaze-n900 hover:bg-glaze-n100 data-popup-open:bg-glaze-n100',
-  ghost:
-    'bg-transparent text-glaze-n700 hover:bg-glaze-n50 hover:text-glaze-n900 data-popup-open:bg-glaze-n50 data-popup-open:text-glaze-n900',
-  danger:
-    'bg-glaze-coral-100 text-glaze-coral-700 hover:bg-glaze-coral-300/70 data-popup-open:bg-glaze-coral-300/70',
-  'dark-surface':
-    'glaze-on-dark bg-glaze-n0/15 text-glaze-n0 hover:bg-glaze-n0/25 data-popup-open:bg-glaze-n0/25',
-  'dark-on-coral':
-    'bg-glaze-coral-900 text-glaze-on-inverse hover:brightness-90 data-popup-open:brightness-90',
-}
-
-/** In a group, icon buttons have no fixed height (no fixed width when vertical); sibling buttons size them */
-const GROUP_ICON_CLASSES: Record<ButtonGroupOrientation, string> = {
-  horizontal: 'min-h-10 w-10 p-0',
-  vertical: 'h-10 min-w-10 p-0',
-}
-
-/** Grouped buttons touch each other, so the touch target only grows across the group, never into a neighbor */
-const GROUP_HIT_CLASSES: Record<ButtonGroupOrientation, string> = {
-  horizontal: 'pointer-coarse:before:w-full',
-  vertical: 'pointer-coarse:before:h-full',
-}
-
-const ButtonGroupContext = React.createContext<ButtonGroupOrientation | null>(null)
-
-export function Button({
-  variant = 'primary',
-  size = 'md',
-  hue = 'accent',
-  pressScale = true,
-  loading = false,
-  className,
-  disabled,
-  focusableWhenDisabled,
-  children,
-  ...props
-}: ButtonProps) {
-  const isPopupTrigger = useIsPopupTrigger()
-  const groupOrientation = React.useContext(ButtonGroupContext)
-  const enablePressScale = !disabled && !loading && pressScale && !isPopupTrigger
-
-  return (
-    <BaseButton
-      data-slot="button"
-      data-variant={variant}
-      data-size={size}
-      data-loading={loading ? '' : undefined}
-      aria-busy={loading || undefined}
-      disabled={disabled || loading}
-      // Stay focusable while loading, so keyboard focus isn't lost when the work ends
-      focusableWhenDisabled={loading || focusableWhenDisabled}
-      className={cn(
-        'glaze-hit-area inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none outline-none',
-        enablePressScale
-          ? PRESS_CLASS
-          : 'transition-[background-color,color,filter,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
-        'data-disabled:pointer-events-none',
-        loading ? 'relative' : 'data-disabled:opacity-45',
-        size === 'icon' && groupOrientation
-          ? GROUP_ICON_CLASSES[groupOrientation]
-          : SIZE_CLASSES[size],
-        groupOrientation && GROUP_HIT_CLASSES[groupOrientation],
-        variant === 'soft'
-          ? cn(SOFT_CLASSES[hue], 'hover:brightness-[0.96] data-popup-open:brightness-[0.96]')
-          : VARIANT_CLASSES[variant],
-        className,
-      )}
-      {...props}
-    >
-      {loading ? (
-        <>
-          {/* Transparent, not removed: the label still sets the width and the accessible name */}
-          <span
-            data-slot="button-content"
-            className="inline-flex [flex-direction:inherit] items-center justify-center gap-[inherit] opacity-0"
-          >
-            {children}
-          </span>
-          <span
-            data-slot="button-spinner"
-            aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center"
-          >
-            <CircleNotch size={SPINNER_SIZE[size]} weight="bold" className="animate-spin" />
-          </span>
-        </>
-      ) : (
-        children
-      )}
-    </BaseButton>
-  )
-}
-
-export type ButtonGroupOrientation = 'horizontal' | 'vertical'
-
-export interface ButtonGroupProps extends React.ComponentProps<'div'> {
-  /** Orientation: horizontal joins buttons side by side (e.g. split dropdown buttons), vertical stacks them */
-  orientation?: ButtonGroupOrientation
-}
-
-/*
- * Group members = direct children with data-slot; first and last use :nth-child(1 of [data-slot]).
- * Can't use :first-child / :last-child: when a popup opens, Base UI inserts focus guards and other
- * helper nodes around the trigger, so it's no longer first or last and its corners get flattened.
- */
-const GROUP_CLASSES: Record<ButtonGroupOrientation, string> = {
-  horizontal: cn(
-    'flex-row',
-    '[&>[data-slot]:not(:nth-child(1_of_[data-slot]))]:rounded-l-none',
-    '[&>[data-slot]:not(:nth-last-child(1_of_[data-slot]))]:rounded-r-none',
-    '[&>[data-slot]:not(:nth-child(1_of_[data-slot]))]:border-l',
-  ),
-  vertical: cn(
-    'flex-col',
-    '[&>[data-slot]:not(:nth-child(1_of_[data-slot]))]:rounded-t-none',
-    '[&>[data-slot]:not(:nth-last-child(1_of_[data-slot]))]:rounded-b-none',
-    '[&>[data-slot]:not(:nth-child(1_of_[data-slot]))]:border-t',
-  ),
-}
-
-/** Joins adjacent buttons; with MenuTrigger it forms a split button with a main action and a dropdown menu. */
-export function ButtonGroup({
-  orientation = 'horizontal',
-  className,
-  ...props
-}: ButtonGroupProps) {
-  return (
-    <ButtonGroupContext.Provider value={orientation}>
-      <div
-        data-slot="button-group"
-        data-orientation={orientation}
-        role="group"
-        className={cn(
-          'inline-flex items-stretch',
-          // The divider follows the button's own text color, so it's visible in every variant and color mode
-          '[&>[data-slot]]:border-current/15',
-          // Keep the focus ring from being covered by adjacent buttons
-          '[&>[data-slot]]:focus-visible:relative [&>[data-slot]]:focus-visible:z-10',
-          GROUP_CLASSES[orientation],
-          className,
-        )}
-        {...props}
-      />
-    </ButtonGroupContext.Provider>
-  )
-}
-```

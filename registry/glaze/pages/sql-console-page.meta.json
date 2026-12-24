@@ -1,0 +1,33 @@
+{
+  "slug": "sql-console",
+  "exportName": "SqlConsolePage",
+  "index": "31",
+  "title": {
+    "zh": "数据查询",
+    "en": "SQL Console"
+  },
+  "badge": "DATA.SQL",
+  "tone": "periwinkle",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "ops",
+  "fullBleed": true,
+  "description": {
+    "zh": "表结构、SQL 编辑、结果表格与图表。",
+    "en": "Schema tree, SQL editor, result table, and chart."
+  },
+  "highlights": [
+    {
+      "zh": "⌘↵ 运行并记录历史",
+      "en": "Run with ⌘↵ and keep a history"
+    },
+    {
+      "zh": "结果切换为图表",
+      "en": "Switch the result to a chart"
+    },
+    {
+      "zh": "导出 CSV",
+      "en": "Export as CSV"
+    }
+  ]
+}

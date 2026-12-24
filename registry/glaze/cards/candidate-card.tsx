@@ -6,19 +6,25 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface CandidateCardProps extends CardTileProps {
+  /** Name of the candidate */
   name: string
+  /** Letters shown in the avatar */
   initials: string
+  /** Color of the avatar */
   hue?: Hue
   /** Position applied for */
   position: string
   /** Facts such as experience, last company and expected salary */
   facts: { label: string; value: string }[]
+  /** Skills shown as tags */
   skills?: string[]
   /** Hiring stages in order */
   stages: string[]
   /** Index of the current stage */
   currentStage: number
+  /** Called when the pass button is clicked */
   onAdvance?: () => void
+  /** Called when the reject button is clicked */
   onReject?: () => void
 }
 

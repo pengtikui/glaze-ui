@@ -1,9 +1,9 @@
 import * as React from 'react'
 import {
-  ArrowsClockwise,
-  Database,
-  MagnifyingGlass,
-  PaperPlaneRight,
+  ArrowsClockwiseIcon,
+  DatabaseIcon,
+  MagnifyingGlassIcon,
+  PaperPlaneRightIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { AiSourcesCard } from '@/components/cards/ai-sources-card'
@@ -28,6 +28,7 @@ import {
 } from '@/components/ui/table'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue, Status } from '@/lib/tokens'
 
 export interface AiKnowledgeRagBlockProps
@@ -36,19 +37,35 @@ export interface AiKnowledgeRagBlockProps
   title?: string
   /** Optional subtitle (knowledge base stats) */
   subtitle?: string
-  /** Initial indexed knowledge documents */
+  /** Indexed documents; pass it together with onDocumentsChange to control the list */
+  documents?: RagDocumentItem[]
+  /** Indexed documents the block starts with when it manages the list itself */
   defaultDocuments?: RagDocumentItem[]
-  /** Default retrieval query */
+  /** Called with the next list when a document is switched on or off, uploaded or synced */
+  onDocumentsChange?: (documents: RagDocumentItem[], eventDetails: AiKnowledgeRagBlockChangeEventDetails) => void
+  /** Query the search field starts with and the first results are shown for */
   defaultQuery?: string
-  /** Default matched chunk sources */
+  /** Questions offered as one-click queries under the search field */
+  sampleQueries?: string[]
+  /** Chunks the retrieval matched; pass it together with onSourcesChange to control the list */
+  sources?: RagSourceChunk[]
+  /** Matched chunks the block starts with when it manages the list itself */
   defaultSources?: RagSourceChunk[]
-  /** Default retrieval pipeline trace spans */
-  defaultTraceSpans?: AiTraceSpanItem[]
-  /** Called when a new document is uploaded to the knowledge base */
+  /** Called with the next list when an uploaded document adds its chunks */
+  onSourcesChange?: (sources: RagSourceChunk[], eventDetails: AiKnowledgeRagBlockChangeEventDetails) => void
+  /** Spans of the retrieval pipeline shown in the trace waterfall */
+  traceSpans?: AiTraceSpanItem[]
+  /** Duration in ms that the trace waterfall is scaled to */
+  traceTotalMs?: number
+  /** Called with the dropped files when documents are uploaded */
   onUpload?: (files: File[]) => void
-  /** Called when a retrieval debug run starts */
+  /** Called with the query and the ids of the enabled documents when a search runs */
   onQuery?: (payload: { query: string; activeDocIds: string[] }) => void
+  /** Called with the current documents when the sync index button is pressed */
+  onSync?: (documents: RagDocumentItem[]) => void
 }
+
+export type AiKnowledgeRagBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface RagDocumentItem {
   /** Unique document ID */
@@ -263,22 +280,37 @@ function detectFormat(name: string): { format: RagDocumentItem['format']; hue: H
 export function AiKnowledgeRagBlock({
   title = '知识库与检索调试',
   subtitle,
+  documents: documentsProp,
   defaultDocuments = DEFAULT_DOCUMENTS,
+  onDocumentsChange,
   defaultQuery = SAMPLE_QUERIES[0],
+  sampleQueries = SAMPLE_QUERIES,
+  sources: sourcesProp,
   defaultSources = DEFAULT_SOURCES,
-  defaultTraceSpans = DEFAULT_TRACE_SPANS,
+  onSourcesChange,
+  traceSpans = DEFAULT_TRACE_SPANS,
+  traceTotalMs = 1240,
   onUpload,
   onQuery,
+  onSync,
   className,
   ...props
 }: AiKnowledgeRagBlockProps) {
   const toast = useToast()
-  const [documents, setDocuments] = React.useState<RagDocumentItem[]>(defaultDocuments)
+  const [documents, setDocuments] = useControllableState<RagDocumentItem[], AiKnowledgeRagBlockChangeEventDetails>(
+    documentsProp,
+    defaultDocuments,
+    onDocumentsChange,
+  )
   const [uploadedFiles, setUploadedFiles] = React.useState<File[]>([])
   const [queryInput, setQueryInput] = React.useState(defaultQuery)
   const [activeQuery, setActiveQuery] = React.useState(defaultQuery)
   const [queryCount, setQueryCount] = React.useState(1)
-  const [customSources, setCustomSources] = React.useState<RagSourceChunk[]>(defaultSources)
+  const [customSources, setCustomSources] = useControllableState<RagSourceChunk[], AiKnowledgeRagBlockChangeEventDetails>(
+    sourcesProp,
+    defaultSources,
+    onSourcesChange,
+  )
 
   const enabledDocIds = React.useMemo(
     () => new Set(documents.filter((d) => d.enabled).map((d) => d.id)),
@@ -303,9 +335,9 @@ export function AiKnowledgeRagBlock({
       .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
   }, [activeQuery, customSources, enabledDocIds])
 
-  const traceSpans = React.useMemo<AiTraceSpanItem[]>(() => {
+  const shownSpans = React.useMemo<AiTraceSpanItem[]>(() => {
     const offset = ((queryCount - 1) % 3) * 18
-    return defaultTraceSpans.map((span) => {
+    return traceSpans.map((span) => {
       if (span.id === 'rag-rerank') {
         return {
           ...span,
@@ -321,11 +353,12 @@ export function AiKnowledgeRagBlock({
       }
       return span
     })
-  }, [defaultTraceSpans, matchedSources.length, queryCount, totalChunks])
+  }, [traceSpans, matchedSources.length, queryCount, totalChunks])
 
-  const handleToggleDoc = (id: string, checked: boolean) => {
-    setDocuments((prev) =>
-      prev.map((doc) => (doc.id === id ? { ...doc, enabled: checked } : doc)),
+  const handleToggleDoc = (id: string, checked: boolean, event?: Event) => {
+    setDocuments(
+      documents.map((doc) => (doc.id === id ? { ...doc, enabled: checked } : doc)),
+      createChangeEventDetails('item-press', event),
     )
   }
 
@@ -362,13 +395,14 @@ export function AiKnowledgeRagBlock({
         hue: doc.hue,
         keywords: [doc.name, '新上传'],
       }))
-      setDocuments((prev) => [...addedDocs, ...prev])
-      setCustomSources((prev) => [...addedChunks, ...prev])
-      toast({
-        title: `已索引 ${addedDocs.length} 份文档`,
-        description: addedDocs.map((d) => d.name).join('、'),
-        status: 'normal',
-      })
+      if (setDocuments([...addedDocs, ...documents], createChangeEventDetails('none'))) {
+        setCustomSources([...addedChunks, ...customSources], createChangeEventDetails('none'))
+        toast({
+          title: `已索引 ${addedDocs.length} 份文档`,
+          description: addedDocs.map((d) => d.name).join('、'),
+          status: 'normal',
+        })
+      }
     }
     onUpload?.(files)
   }
@@ -399,11 +433,11 @@ export function AiKnowledgeRagBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">{subtitle}</p>
           )}
         </div>
 
@@ -414,14 +448,19 @@ export function AiKnowledgeRagBlock({
           <Button
             variant="secondary"
             size="sm"
-            onClick={() => {
-              setDocuments((prev) =>
-                prev.map((d) => ({ ...d, status: 'normal', statusLabel: '已索引', updatedAt: '刚刚' })),
-              )
+            onClick={(event) => {
+              const synced: RagDocumentItem[] = documents.map((d) => ({
+                ...d,
+                status: 'normal',
+                statusLabel: '已索引',
+                updatedAt: '刚刚',
+              }))
+              if (!setDocuments(synced, createChangeEventDetails('item-press', event))) return
               toast({ title: '向量索引已同步', status: 'normal' })
+              onSync?.(synced)
             }}
           >
-            <ArrowsClockwise size={14} weight="bold" />
+            <ArrowsClockwiseIcon size={14} weight="bold" />
             <span>同步索引</span>
           </Button>
         </div>
@@ -437,7 +476,7 @@ export function AiKnowledgeRagBlock({
         >
           <InputGroup surface="white" className="sm:flex-1">
             <InputGroupAddon>
-              <MagnifyingGlass size={16} />
+              <MagnifyingGlassIcon size={16} />
             </InputGroupAddon>
             <InputGroupInput
               value={queryInput}
@@ -446,19 +485,19 @@ export function AiKnowledgeRagBlock({
             />
           </InputGroup>
           <Button type="submit" variant="primary" size="md">
-            <PaperPlaneRight size={15} weight="bold" />
+            <PaperPlaneRightIcon size={15} weight="bold" />
             <span>执行检索</span>
           </Button>
         </form>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[12px] font-medium text-(--tile-soft)">快捷调试</span>
-          {SAMPLE_QUERIES.map((sample) => (
+          <span className="text-xs font-medium text-(--tile-soft)">快捷调试</span>
+          {sampleQueries.map((sample) => (
             <button
               key={sample}
               type="button"
               onClick={() => runQuery(sample)}
-              className="cursor-pointer rounded-full border-0 bg-glaze-n0/70 px-3 py-1 text-[12px] font-medium text-glaze-periwinkle-900 transition-colors hover:bg-glaze-n0"
+              className="cursor-pointer rounded-full border-0 bg-glaze-n0/70 px-3 py-1 text-xs font-medium text-glaze-periwinkle-900 transition-colors hover:bg-glaze-n0"
             >
               {sample}
             </button>
@@ -499,8 +538,8 @@ export function AiKnowledgeRagBlock({
           <Tile size="f" tone="white" className="min-h-0 justify-start gap-3 p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Database size={17} weight="duotone" className="text-glaze-periwinkle-700" />
-                <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+                <DatabaseIcon size={17} weight="duotone" className="text-glaze-periwinkle-700" />
+                <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                   文档切片与索引源
                 </span>
               </div>
@@ -527,7 +566,7 @@ export function AiKnowledgeRagBlock({
                         size="sm"
                         hue="periwinkle"
                         checked={doc.enabled}
-                        onCheckedChange={(checked) => handleToggleDoc(doc.id, checked)}
+                        onCheckedChange={(checked, eventDetails) => handleToggleDoc(doc.id, checked, eventDetails.event)}
                         aria-label={`启用 ${doc.name}`}
                       />
                     </TableCell>
@@ -546,7 +585,7 @@ export function AiKnowledgeRagBlock({
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-right font-glaze-mono text-[12px] text-glaze-n700">
+                    <TableCell className="text-right font-glaze-mono text-xs text-glaze-n700">
                       {doc.chunks}
                     </TableCell>
                     <TableCell>
@@ -554,7 +593,7 @@ export function AiKnowledgeRagBlock({
                         {doc.enabled ? doc.statusLabel : '已停用'}
                       </StatusPill>
                     </TableCell>
-                    <TableCell className="text-right text-[12px] whitespace-nowrap text-glaze-n600">
+                    <TableCell className="text-right text-xs whitespace-nowrap text-glaze-n600">
                       {doc.updatedAt}
                     </TableCell>
                   </TableRow>
@@ -567,8 +606,8 @@ export function AiKnowledgeRagBlock({
             size="f"
             tone="white"
             title="检索与重排链路"
-            totalMs={1240}
-            spans={traceSpans}
+            totalMs={traceTotalMs}
+            spans={shownSpans}
             defaultSelectedId="rag-rerank"
             className="min-h-0 flex-1"
           />

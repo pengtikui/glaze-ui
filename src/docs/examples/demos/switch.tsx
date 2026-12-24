@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Lock } from '@phosphor-icons/react'
+import { LockIcon } from '@phosphor-icons/react'
 import { Switch, SwitchThumb } from '@/components/ui/switch'
 import { ALL_HUES } from './shared-inputs'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
@@ -17,7 +17,7 @@ function SwitchHeroDemo() {
         <Switch checked={b} onCheckedChange={setB} hue="accent" />
         <span>专注模式</span>
       </label>
-      <label className="flex items-center gap-2.5 text-sm text-glaze-n500">
+      <label className="flex items-center gap-2.5 text-sm text-glaze-n600">
         <Switch checked disabled />
         <span>系统锁定</span>
       </label>
@@ -119,14 +119,14 @@ export function Example() {
         <div className="flex flex-wrap items-center gap-5">
           <Switch defaultChecked hue="accent" aria-label="静音切换">
             <SwitchThumb className="flex items-center justify-center text-glaze-accent-700">
-              <Lock size={11} weight="bold" />
+              <LockIcon size={11} weight="bold" />
             </SwitchThumb>
           </Switch>
           <Switch disabled aria-label="禁用关" />
           <Switch disabled defaultChecked hue="mint" aria-label="禁用开" />
         </div>
       ),
-      code: `import { Lock } from '@phosphor-icons/react'
+      code: `import { LockIcon } from '@phosphor-icons/react'
 import { Switch, SwitchThumb } from '@/components/ui/switch'
 
 export function Example() {
@@ -134,7 +134,7 @@ export function Example() {
     <div className="flex items-center gap-5">
       <Switch defaultChecked hue="accent" aria-label="锁定">
         <SwitchThumb className="flex items-center justify-center text-glaze-accent-700">
-          <Lock size={11} weight="bold" />
+          <LockIcon size={11} weight="bold" />
         </SwitchThumb>
       </Switch>
       <Switch disabled />

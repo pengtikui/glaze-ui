@@ -2,18 +2,393 @@
 
 > Dropdown select control with option groups and search.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/select`
+- Import from: `@/components/ui/select`
+- Exports: `Select`, `SelectFilterProvider`, `useSelectFilter`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectList`, `SelectInput`, `SelectClear`, `SelectEmpty`, `SelectItem`, `SelectGroup`, `SelectLabel`, `SelectSeparator`
+- Built on: `@base-ui/react/select` ([Base UI docs](https://base-ui.com/react/components/select.md))
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/input`, `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/select.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/select-demo.json
 
-```bash
-npx shadcn@latest add @glaze/select
+## Usage
+
+```tsx
+import * as React from 'react'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
+const REGIONS = [
+  { value: 'cn-sh', label: 'US East · Virginia', description: 'Low latency 12ms' },
+  { value: 'cn-bj', label: 'US Central · Iowa', description: 'Active-active primary' },
+  { value: 'ap-sg', label: 'Asia Pacific · Singapore', description: 'Dedicated line' },
+]
+
+export function Example() {
+  const [region, setRegion] = React.useState('cn-sh')
+  return (
+    <Select items={REGIONS} value={region} onValueChange={(v) => v && setRegion(v)}>
+      <SelectTrigger>
+        <SelectValue placeholder="Select region" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectGroup>
+          <SelectLabel>North America</SelectLabel>
+          {REGIONS.slice(0, 2).map((item) => (
+            <SelectItem key={item.value} value={item.value} description={item.description}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
+        <SelectSeparator />
+        <SelectGroup>
+          <SelectLabel>International</SelectLabel>
+          <SelectItem value="ap-sg" description="Dedicated line">
+            Asia Pacific · Singapore
+          </SelectItem>
+        </SelectGroup>
+      </SelectContent>
+    </Select>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/select.json`
-- **Import Path**: `@/components/ui/select`
-- **Exports**: `Select`, `SelectFilterProvider`, `useSelectFilter`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectList`, `SelectInput`, `SelectClear`, `SelectEmpty`, `SelectItem`, `SelectGroup`, `SelectLabel`, `SelectSeparator`
-- **Base UI Primitive**: `@base-ui/react/select` ([Base UI Docs](https://base-ui.com/react/components/select))
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/input`, `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Sizes and white surface
+
+Apply size and surface to SelectTrigger; use surface="white" on the gray page background.
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
+const REGIONS = [
+  { value: 'cn-sh', label: 'US East · Virginia' },
+  { value: 'ap-sg', label: 'Asia Pacific · Singapore' },
+]
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-2.5">
+      <Select items={REGIONS} defaultValue="cn-sh">
+        <SelectTrigger size="sm" surface="white">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {REGIONS.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <Select items={REGIONS} defaultValue="ap-sg">
+        <SelectTrigger surface="white">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {REGIONS.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  )
+}
+```
+
+### Disabled
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Select
+        defaultValue="standard"
+        items={[
+          { value: 'standard', label: 'Standard NVMe storage' },
+          { value: 'ultra', label: 'Turbo RAID-10 (sold out)' },
+        ]}
+      >
+        <SelectTrigger>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="standard">Standard NVMe storage</SelectItem>
+          <SelectItem value="ultra" disabled>
+            Turbo RAID-10 (sold out)
+          </SelectItem>
+        </SelectContent>
+      </Select>
+      <Select disabled defaultValue="locked" items={[{ value: 'locked', label: 'Default cluster' }]}>
+        <SelectTrigger>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="locked">Default cluster</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  )
+}
+```
+
+### Controlled
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
+const ENVS = [
+  { value: 'dev', label: 'Development' },
+  { value: 'prod', label: 'Production' },
+]
+
+export function Example() {
+  const [env, setEnv] = React.useState('prod')
+  return (
+    <div className="flex flex-col gap-3">
+      <Select items={ENVS} value={env} onValueChange={(v) => v && setEnv(v)}>
+        <SelectTrigger>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {ENVS.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <Button size="sm" onClick={() => setEnv('dev')}>Use dev</Button>
+    </div>
+  )
+}
+```
+
+### Custom value and trigger alignment
+
+Pass a render function to SelectValue for custom display, and set alignItemWithTrigger on SelectContent to align the selected item with the trigger.
+
+```tsx
+import * as React from 'react'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { StatusDot } from '@/components/ui/status-dot'
+
+const OPTIONS = [
+  { value: 'normal', label: 'Healthy', status: 'normal' as const },
+  { value: 'warning', label: 'High load', status: 'warning' as const },
+  { value: 'error', label: 'Degraded', status: 'error' as const },
+]
+
+export function Example() {
+  const [status, setStatus] = React.useState('normal')
+  return (
+    <Select items={OPTIONS} value={status} onValueChange={(v) => v && setStatus(v)}>
+      <SelectTrigger>
+        <SelectValue>
+          {(val: string | null) => {
+            const found = OPTIONS.find((item) => item.value === val)
+            return found ? (
+              <span className="inline-flex items-center gap-2">
+                <StatusDot status={found.status} size="sm" />
+                <span>{found.label}</span>
+              </span>
+            ) : (
+              'Select status'
+            )
+          }}
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent alignItemWithTrigger>
+        {OPTIONS.map((item) => (
+          <SelectItem key={item.value} value={item.value}>
+            <span className="inline-flex items-center gap-2">
+              <StatusDot status={item.status} size="sm" />
+              <span>{item.label}</span>
+            </span>
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}
+```
+
+### Search inside the dropdown
+
+Wrap the Select in SelectFilterProvider and put options in SelectList; use label on SelectItem to add searchable text such as an airport code.
+
+```tsx
+import * as React from 'react'
+import {
+  Select,
+  SelectContent,
+  SelectEmpty,
+  SelectFilterProvider,
+  SelectGroup,
+  SelectInput,
+  SelectItem,
+  SelectLabel,
+  SelectList,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
+const CITY_GROUPS = [
+  {
+    label: 'China',
+    items: [
+      { value: 'sha', label: 'Shanghai', code: 'SHA' },
+      { value: 'bjs', label: 'Beijing', code: 'BJS' },
+      { value: 'can', label: 'Guangzhou', code: 'CAN' },
+      { value: 'szx', label: 'Shenzhen', code: 'SZX' },
+      { value: 'ctu', label: 'Chengdu', code: 'CTU' },
+    ],
+  },
+  {
+    label: 'Overseas',
+    items: [
+      { value: 'tyo', label: 'Tokyo', code: 'TYO' },
+      { value: 'sin', label: 'Singapore', code: 'SIN' },
+      { value: 'lon', label: 'London', code: 'LON' },
+    ],
+  },
+]
+
+const CITIES = CITY_GROUPS.flatMap((group) => group.items)
+
+export function Example() {
+  return (
+    <div className="w-full max-w-xs">
+      <SelectFilterProvider autoHighlight>
+        <Select items={CITIES} defaultValue="sha">
+          <SelectTrigger aria-label="Departure city">
+            <SelectValue placeholder="Select a city" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectInput aria-label="Search cities" placeholder="City or airport code" />
+            <SelectEmpty>No matching city</SelectEmpty>
+            <SelectList>
+              {CITY_GROUPS.map((group, index) => (
+                <React.Fragment key={group.label}>
+                  {index > 0 && <SelectSeparator />}
+                  <SelectGroup>
+                    <SelectLabel>{group.label}</SelectLabel>
+                    {group.items.map((city) => (
+                      <SelectItem
+                        key={city.value}
+                        value={city.value}
+                        label={`${city.label} ${city.code}`}
+                      >
+                        {city.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </React.Fragment>
+              ))}
+            </SelectList>
+          </SelectContent>
+        </Select>
+      </SelectFilterProvider>
+    </div>
+  )
+}
+```
+
+### Keep the query in multiple mode
+
+Picking an option clears the query by default; cancel that change in onValueChange to keep it.
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectEmpty,
+  SelectFilterProvider,
+  SelectInput,
+  SelectItem,
+  SelectList,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
+const LANGUAGES = [
+  { value: 'zh', label: 'Chinese' },
+  { value: 'en', label: 'English' },
+  { value: 'ja', label: 'Japanese' },
+  { value: 'ko', label: 'Korean' },
+  { value: 'fr', label: 'French' },
+  { value: 'de', label: 'German' },
+  { value: 'es', label: 'Spanish' },
+]
+
+export function Example() {
+  return (
+    <div className="w-full max-w-xs">
+      <SelectFilterProvider
+        onValueChange={(_query, details) => {
+          if (details.isItemPress) details.cancel()
+        }}
+      >
+        <Select multiple items={LANGUAGES} defaultValue={['zh', 'en']}>
+          <SelectTrigger aria-label="Subtitle languages">
+            <SelectValue placeholder="Select languages" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectInput aria-label="Search languages" placeholder="Search languages" />
+            <SelectEmpty>No matching language</SelectEmpty>
+            <SelectList>
+              {LANGUAGES.map((language) => (
+                <SelectItem key={language.value} value={language.value}>
+                  {language.label}
+                </SelectItem>
+              ))}
+            </SelectList>
+          </SelectContent>
+        </Select>
+      </SelectFilterProvider>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -23,11 +398,11 @@ npx shadcn@latest add @glaze/select
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Combobox](/llms/components/combobox.md) | Typing directly into the field to find an option, or multi-select tags (ComboboxTagInput) |
-| [Listbox](/llms/components/listbox.md) | Options that stay visible on the page and are not submitted with a form |
-| [Autocomplete](/llms/components/autocomplete.md) | Allowing arbitrary user text outside the suggestion list |
-| [SegmentedControl](/llms/components/segmented-control.md) | 2–4 short options that are faster to click inline |
-| [Menu](/llms/components/menu.md) | Items execute actions or commands instead of selecting a form value |
+| [Combobox](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/combobox.md) | Typing directly into the field to find an option, or multi-select tags (ComboboxTagInput) |
+| [Listbox](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/listbox.md) | Options that stay visible on the page and are not submitted with a form |
+| [Autocomplete](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/autocomplete.md) | Allowing arbitrary user text outside the suggestion list |
+| [SegmentedControl](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/segmented-control.md) | 2–4 short options that are faster to click inline |
+| [Menu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md) | Items execute actions or commands instead of selecting a form value |
 
 ## Keyboard & Reduced Motion
 
@@ -45,21 +420,19 @@ npx shadcn@latest add @glaze/select
 
 ### Select
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### SelectFilterProvider
 
-Extends: `React.ComponentProps<typeof BaseSelect.FilterProvider>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Select.FilterProvider](https://base-ui.com/react/components/select.md).
 
 ### useSelectFilter
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### SelectTrigger
 
-Extends: `React.ComponentProps<typeof BaseSelect.Trigger>`
+Also takes the props of [Base UI Select.Trigger](https://base-ui.com/react/components/select.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -68,28 +441,19 @@ Extends: `React.ComponentProps<typeof BaseSelect.Trigger>`
 
 ### SelectValue
 
-Extends: `React.ComponentProps<typeof BaseSelect.Value>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Select.Value](https://base-ui.com/react/components/select.md).
 
 ### SelectContent
 
-Extends: `React.ComponentProps<typeof BaseSelect.Popup>, Pick<
-      React.ComponentProps<typeof BaseSelect.Positioner>,
-      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'alignItemWithTrigger'
-    >`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Select.Popup](https://base-ui.com/react/components/select.md), [Base UI Select.Positioner](https://base-ui.com/react/components/select.md). Narrowed as `React.ComponentProps<typeof BaseSelect.Popup>, Pick< React.ComponentProps<typeof BaseSelect.Positioner>, 'side' \| 'sideOffset' \| 'align' \| 'alignOffset' \| 'alignItemWithTrigger' >`.
 
 ### SelectList
 
-Extends: `React.ComponentProps<typeof BaseSelect.List>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Select.List](https://base-ui.com/react/components/select.md).
 
 ### SelectInput
 
-Extends: `Omit<React.ComponentProps<typeof BaseSelect.Input>, 'className'>`
+Also takes the props of [Base UI Select.Input](https://base-ui.com/react/components/select.md). Narrowed as `Omit<React.ComponentProps<typeof BaseSelect.Input>, 'className'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -97,19 +461,15 @@ Extends: `Omit<React.ComponentProps<typeof BaseSelect.Input>, 'className'>`
 
 ### SelectClear
 
-Extends: `React.ComponentProps<typeof BaseSelect.Clear>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Select.Clear](https://base-ui.com/react/components/select.md).
 
 ### SelectEmpty
 
-Extends: `React.ComponentProps<typeof BaseSelect.Empty>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Select.Empty](https://base-ui.com/react/components/select.md).
 
 ### SelectItem
 
-Extends: `React.ComponentProps<typeof BaseSelect.Item>`
+Also takes the props of [Base UI Select.Item](https://base-ui.com/react/components/select.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -117,23 +477,17 @@ Extends: `React.ComponentProps<typeof BaseSelect.Item>`
 
 ### SelectGroup
 
-Extends: `React.ComponentProps<typeof BaseSelect.Group>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Select.Group](https://base-ui.com/react/components/select.md).
 
 ### SelectLabel
 
-Extends: `React.ComponentProps<typeof BaseSelect.GroupLabel>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Select.GroupLabel](https://base-ui.com/react/components/select.md).
 
 ### SelectSeparator
 
-Extends: `React.ComponentProps<typeof BaseSelect.Separator>`
+Also takes the props of [Base UI Select.Separator](https://base-ui.com/react/components/select.md).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -147,291 +501,3 @@ Inherits standard Base UI / HTML element props.
 
 - `--transform-origin`
 - `--anchor-width`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Select as BaseSelect } from '@base-ui/react/select'
-import { CaretUpDown, Check, MagnifyingGlass, X } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { InputGroup, InputGroupAddon } from '@/components/ui/input'
-import {
-  CONTROL_SOFT,
-  CONTROL_WHITE,
-  PILL_CONTROL,
-  POPUP_SURFACE,
-  POPUP_TRANSITION_CLASS,
-} from '@/lib/motion'
-
-export interface SelectTriggerProps extends React.ComponentProps<typeof BaseSelect.Trigger> {
-  /** Height: sm 32px, md 40px */
-  size?: 'sm' | 'md'
-  /** Background: soft on white cards, white on the page background */
-  surface?: 'soft' | 'white'
-}
-
-/** Select root; renders no DOM. When `items` is passed, SelectValue shows the selected item's label automatically. */
-export const Select = BaseSelect.Root
-
-const SelectFilterContext = React.createContext(false)
-
-/**
- * Makes the wrapped Select searchable. Inside it, SelectContent holds a SelectInput, a SelectEmpty
- * and a SelectList with the options. Base UI marks filtering as preview, so its API may still change.
- */
-export function SelectFilterProvider(
-  props: React.ComponentProps<typeof BaseSelect.FilterProvider>,
-) {
-  return (
-    <SelectFilterContext.Provider value={true}>
-      <BaseSelect.FilterProvider {...props} />
-    </SelectFilterContext.Provider>
-  )
-}
-
-/** Locale-aware `contains`, `startsWith` and `endsWith` for SelectFilterProvider's `filter`. */
-export const useSelectFilter = BaseSelect.useFilter
-
-export function SelectTrigger({
-  size = 'md',
-  surface = 'soft',
-  className,
-  children,
-  ...props
-}: SelectTriggerProps) {
-  return (
-    <BaseSelect.Trigger
-      data-slot="select-trigger"
-      data-size={size}
-      className={cn(
-        'inline-flex w-full cursor-pointer items-center justify-between gap-2 px-4 text-glaze-n900',
-        PILL_CONTROL,
-        surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
-        size === 'sm' ? 'h-8 text-sm' : 'h-10 text-sm',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-45',
-        'data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-glaze-coral-500',
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      <BaseSelect.Icon data-slot="select-icon" className="shrink-0 text-glaze-n500">
-        <CaretUpDown size={15} weight="bold" />
-      </BaseSelect.Icon>
-    </BaseSelect.Trigger>
-  )
-}
-
-export function SelectValue({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseSelect.Value>) {
-  return (
-    <BaseSelect.Value
-      data-slot="select-value"
-      className={cn('truncate font-medium data-placeholder:text-glaze-n500', className)}
-      {...props}
-    />
-  )
-}
-
-export interface SelectContentProps
-  extends React.ComponentProps<typeof BaseSelect.Popup>,
-    Pick<
-      React.ComponentProps<typeof BaseSelect.Positioner>,
-      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'alignItemWithTrigger'
-    > {}
-
-/**
- * Dropdown panel. `className` goes on the panel; override the list height with something like
- * `[&_[data-slot=select-list]]:max-h-96`. Inside SelectFilterProvider, wrap the options in SelectList yourself.
- */
-export function SelectContent({
-  side,
-  sideOffset = 8,
-  align,
-  alignOffset,
-  alignItemWithTrigger = false,
-  className,
-  children,
-  ...props
-}: SelectContentProps) {
-  const filterable = React.useContext(SelectFilterContext)
-  return (
-    <BaseSelect.Portal>
-      <BaseSelect.Positioner
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        alignItemWithTrigger={alignItemWithTrigger}
-        className="z-50"
-      >
-        <BaseSelect.Popup
-          data-slot="select-content"
-          className={cn(
-            POPUP_SURFACE,
-            POPUP_TRANSITION_CLASS,
-            'min-w-(--anchor-width) overflow-hidden p-1.5',
-            className,
-          )}
-          {...props}
-        >
-          {filterable ? children : <SelectList>{children}</SelectList>}
-        </BaseSelect.Popup>
-      </BaseSelect.Positioner>
-    </BaseSelect.Portal>
-  )
-}
-
-/** Scrollable options list. SelectContent adds it for you, except inside SelectFilterProvider. */
-export function SelectList({ className, ...props }: React.ComponentProps<typeof BaseSelect.List>) {
-  return (
-    <BaseSelect.List
-      data-slot="select-list"
-      className={cn(
-        'max-h-70 overflow-y-auto outline-none',
-        // Separators would dangle once a group has no matches
-        '[&:has(>[data-slot=select-group][hidden])>[data-slot=select-separator]]:hidden',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export interface SelectInputProps
-  extends Omit<React.ComponentProps<typeof BaseSelect.Input>, 'className'> {
-  /** Goes on the input shell */
-  className?: string
-}
-
-/** Search box at the top of the panel, with a clear button. Give it an `aria-label`. */
-export function SelectInput({ className, ...props }: SelectInputProps) {
-  return (
-    <InputGroup data-slot="select-input" size="sm" className={cn('mb-1.5 px-3', className)}>
-      <InputGroupAddon>
-        <MagnifyingGlass size={15} />
-      </InputGroupAddon>
-      <BaseSelect.Input
-        data-slot="select-input-control"
-        className="h-full w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500"
-        {...props}
-      />
-      <InputGroupAddon align="inline-end">
-        <SelectClear />
-      </InputGroupAddon>
-    </InputGroup>
-  )
-}
-
-/** Clears the search text, not the selected value; shown only while there is text. */
-export function SelectClear({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseSelect.Clear>) {
-  return (
-    <BaseSelect.Clear
-      data-slot="select-clear"
-      className={cn(
-        'glaze-hit-area inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900',
-        className,
-      )}
-      {...props}
-    >
-      {children ?? <X size={14} weight="bold" />}
-    </BaseSelect.Clear>
-  )
-}
-
-/** Message shown when no option matches the search text. */
-export function SelectEmpty({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseSelect.Empty>) {
-  return (
-    <BaseSelect.Empty
-      data-slot="select-empty"
-      className={cn('px-3 py-5 text-center text-sm text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-
-export interface SelectItemProps extends React.ComponentProps<typeof BaseSelect.Item> {
-  /** Extra line of info below the option label */
-  description?: React.ReactNode
-}
-
-export function SelectItem({ className, children, description, ...props }: SelectItemProps) {
-  return (
-    <BaseSelect.Item
-      data-slot="select-item"
-      className={cn(
-        'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-sm text-glaze-n900 select-none outline-none',
-        'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-        'data-highlighted:bg-glaze-n50',
-        'data-selected:bg-glaze-accent-100/70 data-selected:font-semibold data-selected:text-glaze-accent-900',
-        'data-disabled:pointer-events-none data-disabled:opacity-40',
-        className,
-      )}
-      {...props}
-    >
-      <div className="flex min-w-0 flex-col">
-        <BaseSelect.ItemText data-slot="select-item-text" className="truncate">
-          {children}
-        </BaseSelect.ItemText>
-        {description != null && (
-          <span
-            data-slot="select-item-description"
-            className="truncate text-xs font-normal text-glaze-n600"
-          >
-            {description}
-          </span>
-        )}
-      </div>
-      <BaseSelect.ItemIndicator
-        data-slot="select-item-indicator"
-        className="shrink-0 text-glaze-accent-700"
-      >
-        <Check size={15} weight="bold" />
-      </BaseSelect.ItemIndicator>
-    </BaseSelect.Item>
-  )
-}
-
-export function SelectGroup({ className, ...props }: React.ComponentProps<typeof BaseSelect.Group>) {
-  return <BaseSelect.Group data-slot="select-group" className={className} {...props} />
-}
-
-export function SelectLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseSelect.GroupLabel>) {
-  return (
-    <BaseSelect.GroupLabel
-      data-slot="select-label"
-      className={cn(
-        'px-3 py-1.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function SelectSeparator({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseSelect.Separator>) {
-  return (
-    <BaseSelect.Separator
-      data-slot="select-separator"
-      className={cn('my-1 h-px bg-glaze-n150', className)}
-      {...props}
-    />
-  )
-}
-```

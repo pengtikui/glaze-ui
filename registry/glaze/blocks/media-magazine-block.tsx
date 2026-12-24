@@ -34,22 +34,34 @@ export interface MediaMagazineBlockProps extends Omit<React.ComponentProps<'sect
 }
 
 export interface MediaStory {
+  /** Headline; also the key of the story, so keep it unique */
   title: string
+  /** One or two sentences under the headline */
   summary: string
+  /** Link of the headline */
   href: string
+  /** Topic the story is filed under, used by the topic filter */
   topic: string
   /** `id` of an entry in `authors` */
   author: string
+  /** Reading time in minutes */
   minutes: number
+  /** Picture URL; a story without one gets a larger headline */
   picture?: string
 }
 
 export interface MediaAuthor {
+  /** Unique author id, referenced by a story's `author` */
   id: string
+  /** Name in the byline */
   name: string
+  /** Job title in the preview card */
   role: string
+  /** Short biography in the preview card */
   bio: string
+  /** Number of articles published */
   articles: number
+  /** Avatar color */
   hue: Hue
 }
 
@@ -243,7 +255,7 @@ export function MediaMagazineBlock({
           </PaginationItem>
           {Array.from({ length: pages }, (_, index) => (
             <PaginationItem key={index}>
-              <PaginationLink isActive={page === index + 1} onClick={() => setPage(index + 1)}>
+              <PaginationLink active={page === index + 1} onClick={() => setPage(index + 1)}>
                 {index + 1}
               </PaginationLink>
             </PaginationItem>

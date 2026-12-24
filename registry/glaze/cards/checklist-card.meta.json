@@ -1,0 +1,13 @@
+{
+  "code": "T4",
+  "componentName": "ChecklistCard",
+  "name": {
+    "zh": "待办清单",
+    "en": "Checklist"
+  },
+  "slots": {
+    "zh": "复选框 · 完成统计 · 分类标签",
+    "en": "Checkboxes · completion count · category tags"
+  },
+  "domain": "workspace"
+}

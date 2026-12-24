@@ -1,0 +1,13 @@
+{
+  "code": "S49",
+  "componentName": "MoonPhaseCard",
+  "name": {
+    "zh": "月相",
+    "en": "Moon Phase"
+  },
+  "slots": {
+    "zh": "月亮形状 · 月相名称 · 月升与月落",
+    "en": "Moon shape · phase name · moonrise and moonset"
+  },
+  "domain": "life"
+}

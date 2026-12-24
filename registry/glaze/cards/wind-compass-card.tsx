@@ -5,7 +5,9 @@ import { TILE_THEMES } from '@/lib/tokens'
 export interface WindCompassCardProps extends CardTileProps {
   /** Where the wind comes from, in degrees clockwise from north */
   degrees: number
+  /** Wind speed, shown in the middle of the dial */
   speed: number
+  /** Unit of the speed and gust */
   unit?: string
   /** Strongest gust in the same unit */
   gust?: number

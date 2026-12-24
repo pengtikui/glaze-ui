@@ -24,7 +24,9 @@ export interface MarketMoversList {
 }
 
 export interface MarketMoversCardProps extends CardTileProps {
+  /** Heading of the card */
   title: string
+  /** Ranked lists to switch between; the switch is hidden when there is only one */
   lists: MarketMoversList[]
   /** `id` of the initially selected list; defaults to the first one. */
   defaultList?: string
@@ -34,6 +36,7 @@ export interface MarketMoversCardProps extends CardTileProps {
   onSelect?: (symbol: string) => void
   /** Fired when the user switches list. */
   onListChange?: (id: string) => void
+  /** Card background */
   tone?: TileTone
 }
 
@@ -63,7 +66,7 @@ export function MarketMoversCard({
 
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-3.5', className)} data-slot="market-movers-card" {...props}>
-      <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
+      <span className="truncate font-glaze-display text-base font-semibold">{title}</span>
 
       {lists.length > 1 && (
         <SegmentedControl
@@ -85,7 +88,7 @@ export function MarketMoversCard({
           const row = (
             <>
               <span
-                className="inline-flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full font-glaze-display text-[12px] font-semibold tabular-nums"
+                className="inline-flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full font-glaze-display text-xs font-medium tabular-nums"
                 style={{
                   backgroundColor: idx < 3 ? theme.ink : theme.track,
                   color: idx < 3 ? theme.onInk : theme.soft,
@@ -94,22 +97,22 @@ export function MarketMoversCard({
                 {idx + 1}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-glaze-mono text-[14px] leading-4.5 font-bold">
+                <span className="block truncate font-glaze-mono text-sm leading-4.5 font-semibold">
                   {item.symbol}
                 </span>
                 <span
-                  className="block truncate text-[12px] leading-4"
+                  className="block truncate text-xs leading-4"
                   style={{ color: theme.soft }}
                 >
                   {item.name}
                 </span>
               </span>
               <span className="shrink-0 text-right">
-                <span className="block font-glaze-display text-[14px] leading-4.5 font-semibold tabular-nums">
+                <span className="block font-glaze-display text-sm leading-4.5 font-semibold tabular-nums">
                   {item.price}
                 </span>
                 <span
-                  className="block font-glaze-mono text-[12px] leading-4 font-semibold tabular-nums"
+                  className="block font-glaze-mono text-xs leading-4 font-medium tabular-nums"
                   style={{ color: pctColor(item.changePct, theme) }}
                 >
                   {formatSignedPct(item.changePct)}

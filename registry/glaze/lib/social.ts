@@ -1,19 +1,19 @@
 import * as React from 'react'
 import {
-  BookOpen,
-  ChatTeardropDots,
-  CodepenLogo,
-  EnvelopeSimple,
-  Globe,
-  LinkedinLogo,
-  MicrophoneStage,
-  Newspaper,
-  Planet,
-  ReadCvLogo,
-  SlackLogo,
-  Sparkle,
-  Storefront,
-  TwitterLogo,
+  BookOpenIcon,
+  ChatTeardropDotsIcon,
+  CodepenLogoIcon,
+  EnvelopeSimpleIcon,
+  GlobeIcon,
+  LinkedinLogoIcon,
+  MicrophoneStageIcon,
+  NewspaperIcon,
+  PlanetIcon,
+  ReadCvLogoIcon,
+  SlackLogoIcon,
+  SparkleIcon,
+  StorefrontIcon,
+  TwitterLogoIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { SIMPLE_ICONS, type SimpleIconSlug } from '@/lib/social-icons'
@@ -228,18 +228,18 @@ function definePlatform(spec: RawPlatformSpec): SocialPlatformMeta {
     brandBg: bg,
     brandFg: contrastInkForHex(bg),
     badgeShape: spec.badgeShape ?? 'squircle',
-    Icon: spec.fallbackIcon ?? Globe,
+    Icon: spec.fallbackIcon ?? GlobeIcon,
   }
 }
 
 const RAW_PLATFORMS: RawPlatformSpec[] = [
   // Global Social & Messaging
   { id: 'x', label: 'X', enLabel: 'X', hue: 'periwinkle', category: 'global', defaultMetricLabel: '关注者', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', badgeShape: 'circle', simpleIcon: 'x' },
-  { id: 'twitter', label: 'Twitter', enLabel: 'Twitter', hue: 'sky', category: 'global', defaultMetricLabel: 'Followers', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', badgeShape: 'circle', fallbackIcon: TwitterLogo, fallbackBg: '#1DA1F2' },
+  { id: 'twitter', label: 'Twitter', enLabel: 'Twitter', hue: 'sky', category: 'global', defaultMetricLabel: 'Followers', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', badgeShape: 'circle', fallbackIcon: TwitterLogoIcon, fallbackBg: '#1DA1F2' },
   { id: 'instagram', label: 'Instagram', enLabel: 'Instagram', hue: 'rose', category: 'global', defaultMetricLabel: '粉丝', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', simpleIcon: 'instagram' },
   { id: 'threads', label: 'Threads', enLabel: 'Threads', hue: 'lilac', category: 'global', defaultMetricLabel: '粉丝', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', simpleIcon: 'threads' },
   { id: 'facebook', label: 'Facebook', enLabel: 'Facebook', hue: 'sky', category: 'global', defaultMetricLabel: '好友与粉丝', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', badgeShape: 'circle', simpleIcon: 'facebook' },
-  { id: 'linkedin', label: 'LinkedIn', enLabel: 'LinkedIn', hue: 'sky', category: 'global', defaultMetricLabel: '人脉', defaultActionLabel: '建立联系', defaultActiveActionLabel: '已联系', fallbackIcon: LinkedinLogo, fallbackBg: '#0A66C2' },
+  { id: 'linkedin', label: 'LinkedIn', enLabel: 'LinkedIn', hue: 'sky', category: 'global', defaultMetricLabel: '人脉', defaultActionLabel: '建立联系', defaultActiveActionLabel: '已联系', fallbackIcon: LinkedinLogoIcon, fallbackBg: '#0A66C2' },
   { id: 'tiktok', label: 'TikTok', enLabel: 'TikTok', hue: 'aqua', category: 'global', defaultMetricLabel: '粉丝', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', simpleIcon: 'tiktok' },
   { id: 'snapchat', label: 'Snapchat', enLabel: 'Snapchat', hue: 'lemon', category: 'global', defaultMetricLabel: '订阅者', defaultActionLabel: '订阅', defaultActiveActionLabel: '已订阅', simpleIcon: 'snapchat' },
   { id: 'pinterest', label: 'Pinterest', enLabel: 'Pinterest', hue: 'coral', category: 'global', defaultMetricLabel: '月浏览', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', badgeShape: 'circle', simpleIcon: 'pinterest' },
@@ -251,7 +251,7 @@ const RAW_PLATFORMS: RawPlatformSpec[] = [
   { id: 'telegram', label: 'Telegram', enLabel: 'Telegram', hue: 'sky', category: 'global', defaultMetricLabel: '频道订阅', defaultActionLabel: '加入频道', defaultActiveActionLabel: '已加入', badgeShape: 'circle', simpleIcon: 'telegram' },
   { id: 'whatsapp', label: 'WhatsApp', enLabel: 'WhatsApp', hue: 'mint', category: 'global', defaultMetricLabel: '频道关注', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', badgeShape: 'circle', simpleIcon: 'whatsapp' },
   { id: 'messenger', label: 'Messenger', enLabel: 'Messenger', hue: 'sky', category: 'global', defaultMetricLabel: '联系人', defaultActionLabel: '发消息', defaultActiveActionLabel: '已连接', badgeShape: 'circle', simpleIcon: 'messenger' },
-  { id: 'slack', label: 'Slack', enLabel: 'Slack', hue: 'lilac', category: 'global', defaultMetricLabel: '社区成员', defaultActionLabel: '加入', defaultActiveActionLabel: '已加入', fallbackIcon: SlackLogo, fallbackBg: '#4A154B' },
+  { id: 'slack', label: 'Slack', enLabel: 'Slack', hue: 'lilac', category: 'global', defaultMetricLabel: '社区成员', defaultActionLabel: '加入', defaultActiveActionLabel: '已加入', fallbackIcon: SlackLogoIcon, fallbackBg: '#4A154B' },
   { id: 'line', label: 'LINE', enLabel: 'LINE', hue: 'mint', category: 'global', defaultMetricLabel: '好友', defaultActionLabel: '添加', defaultActiveActionLabel: '已添加', simpleIcon: 'line' },
 
   // China & Asia Mainstream Platforms
@@ -263,14 +263,14 @@ const RAW_PLATFORMS: RawPlatformSpec[] = [
   { id: 'kuaishou', label: '快手', enLabel: 'Kuaishou', hue: 'coral', category: 'china', defaultMetricLabel: '粉丝', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', simpleIcon: 'kuaishou' },
   { id: 'weibo', label: '微博', enLabel: 'Sina Weibo', hue: 'coral', category: 'china', defaultMetricLabel: '粉丝', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', badgeShape: 'circle', simpleIcon: 'sinaweibo' },
   { id: 'zhihu', label: '知乎', enLabel: 'Zhihu', hue: 'sky', category: 'china', defaultMetricLabel: '关注者', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', simpleIcon: 'zhihu' },
-  { id: 'jike', label: '即刻', enLabel: 'Jike', hue: 'lemon', category: 'china', defaultMetricLabel: '关注者', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', badgeShape: 'circle', fallbackIcon: Sparkle, fallbackBg: '#FFE411' },
+  { id: 'jike', label: '即刻', enLabel: 'Jike', hue: 'lemon', category: 'china', defaultMetricLabel: '关注者', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', badgeShape: 'circle', fallbackIcon: SparkleIcon, fallbackBg: '#FFE411' },
   { id: 'juejin', label: '稀土掘金', enLabel: 'Juejin', hue: 'sky', category: 'china', defaultMetricLabel: '关注者', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', simpleIcon: 'juejin' },
   { id: 'douban', label: '豆瓣', enLabel: 'Douban', hue: 'mint', category: 'china', defaultMetricLabel: '友邻', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', simpleIcon: 'douban' },
   { id: 'netease-music', label: '网易云音乐', enLabel: 'NetEase Cloud Music', hue: 'coral', category: 'china', defaultMetricLabel: '听众', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', badgeShape: 'circle', simpleIcon: 'neteasecloudmusic' },
   { id: 'qq', label: 'QQ 频道', enLabel: 'QQ', hue: 'sky', category: 'china', defaultMetricLabel: '频道成员', defaultActionLabel: '加入频道', defaultActiveActionLabel: '已加入', badgeShape: 'circle', simpleIcon: 'qq' },
-  { id: 'feishu', label: '飞书', enLabel: 'Feishu', hue: 'aqua', category: 'china', defaultMetricLabel: '协作成员', defaultActionLabel: '加入', defaultActiveActionLabel: '已加入', fallbackIcon: ChatTeardropDots, fallbackBg: '#3370FF' },
-  { id: 'zsxq', label: '知识星球', enLabel: 'ZSXQ', hue: 'aqua', category: 'china', defaultMetricLabel: '星友', defaultActionLabel: '加入星球', defaultActiveActionLabel: '已加入', badgeShape: 'circle', fallbackIcon: Planet, fallbackBg: '#16B998' },
-  { id: 'xiaoyuzhou', label: '小宇宙', enLabel: 'Xiaoyuzhou', hue: 'periwinkle', category: 'china', defaultMetricLabel: '播客订阅', defaultActionLabel: '订阅播客', defaultActiveActionLabel: '已订阅', badgeShape: 'circle', fallbackIcon: MicrophoneStage, fallbackBg: '#5C82F5' },
+  { id: 'feishu', label: '飞书', enLabel: 'Feishu', hue: 'aqua', category: 'china', defaultMetricLabel: '协作成员', defaultActionLabel: '加入', defaultActiveActionLabel: '已加入', fallbackIcon: ChatTeardropDotsIcon, fallbackBg: '#3370FF' },
+  { id: 'zsxq', label: '知识星球', enLabel: 'ZSXQ', hue: 'aqua', category: 'china', defaultMetricLabel: '星友', defaultActionLabel: '加入星球', defaultActiveActionLabel: '已加入', badgeShape: 'circle', fallbackIcon: PlanetIcon, fallbackBg: '#16B998' },
+  { id: 'xiaoyuzhou', label: '小宇宙', enLabel: 'Xiaoyuzhou', hue: 'periwinkle', category: 'china', defaultMetricLabel: '播客订阅', defaultActionLabel: '订阅播客', defaultActiveActionLabel: '已订阅', badgeShape: 'circle', fallbackIcon: MicrophoneStageIcon, fallbackBg: '#5C82F5' },
   { id: 'afdian', label: '爱发电', enLabel: 'AFDIAN', hue: 'lilac', category: 'china', defaultMetricLabel: '发电支持者', defaultActionLabel: '发电支持', defaultActiveActionLabel: '已发电', simpleIcon: 'afdian' },
   { id: 'gitee', label: 'Gitee', enLabel: 'Gitee', hue: 'coral', category: 'china', defaultMetricLabel: 'Stars', defaultActionLabel: 'Star', defaultActiveActionLabel: 'Starred', simpleIcon: 'gitee' },
   { id: 'csdn', label: 'CSDN', enLabel: 'CSDN', hue: 'coral', category: 'china', defaultMetricLabel: '粉丝', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', simpleIcon: 'csdn' },
@@ -288,11 +288,11 @@ const RAW_PLATFORMS: RawPlatformSpec[] = [
   { id: 'deviantart', label: 'DeviantArt', enLabel: 'DeviantArt', hue: 'mint', category: 'dev', defaultMetricLabel: 'Watchers', defaultActionLabel: 'Watch', defaultActiveActionLabel: 'Watching', simpleIcon: 'deviantart' },
   { id: 'unsplash', label: 'Unsplash', enLabel: 'Unsplash', hue: 'periwinkle', category: 'dev', defaultMetricLabel: '下载量', defaultActionLabel: 'Follow', defaultActiveActionLabel: 'Following', simpleIcon: 'unsplash' },
   { id: 'vsco', label: 'VSCO', enLabel: 'VSCO', hue: 'periwinkle', category: 'dev', defaultMetricLabel: '摄影作品', defaultActionLabel: 'Follow', defaultActiveActionLabel: 'Following', badgeShape: 'circle', simpleIcon: 'vsco' },
-  { id: 'codepen', label: 'CodePen', enLabel: 'CodePen', hue: 'aqua', category: 'dev', defaultMetricLabel: 'Followers', defaultActionLabel: 'Follow', defaultActiveActionLabel: 'Following', fallbackIcon: CodepenLogo, fallbackBg: '#1B1F27' },
+  { id: 'codepen', label: 'CodePen', enLabel: 'CodePen', hue: 'aqua', category: 'dev', defaultMetricLabel: 'Followers', defaultActionLabel: 'Follow', defaultActiveActionLabel: 'Following', fallbackIcon: CodepenLogoIcon, fallbackBg: '#1B1F27' },
   { id: 'devto', label: 'DEV', enLabel: 'dev.to', hue: 'periwinkle', category: 'dev', defaultMetricLabel: '读者', defaultActionLabel: 'Follow', defaultActiveActionLabel: 'Following', simpleIcon: 'devdotto' },
   { id: 'stackoverflow', label: 'Stack Overflow', enLabel: 'Stack Overflow', hue: 'peach', category: 'dev', defaultMetricLabel: '声望', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', simpleIcon: 'stackoverflow' },
   { id: 'notion', label: 'Notion', enLabel: 'Notion', hue: 'lemon', category: 'dev', defaultMetricLabel: '公开页面', defaultActionLabel: '浏览', defaultActiveActionLabel: '已收藏', simpleIcon: 'notion' },
-  { id: 'readcv', label: 'Read.cv', enLabel: 'Read.cv', hue: 'aqua', category: 'dev', defaultMetricLabel: '个人履历', defaultActionLabel: '查看履历', defaultActiveActionLabel: '已关注', fallbackIcon: ReadCvLogo, fallbackBg: '#17625B' },
+  { id: 'readcv', label: 'Read.cv', enLabel: 'Read.cv', hue: 'aqua', category: 'dev', defaultMetricLabel: '个人履历', defaultActionLabel: '查看履历', defaultActiveActionLabel: '已关注', fallbackIcon: ReadCvLogoIcon, fallbackBg: '#17625B' },
   { id: 'producthunt', label: 'Product Hunt', enLabel: 'Product Hunt', hue: 'coral', category: 'dev', defaultMetricLabel: 'Upvotes', defaultActionLabel: 'Upvote', defaultActiveActionLabel: 'Upvoted', badgeShape: 'circle', simpleIcon: 'producthunt' },
   { id: 'huggingface', label: 'Hugging Face', enLabel: 'Hugging Face', hue: 'lemon', category: 'dev', defaultMetricLabel: 'Likes', defaultActionLabel: 'Follow', defaultActiveActionLabel: 'Following', badgeShape: 'circle', simpleIcon: 'huggingface' },
   { id: 'linear', label: 'Linear', enLabel: 'Linear', hue: 'periwinkle', category: 'dev', defaultMetricLabel: '公开路线图', defaultActionLabel: '查看', defaultActiveActionLabel: '已关注', badgeShape: 'circle', simpleIcon: 'linear' },
@@ -320,14 +320,14 @@ const RAW_PLATFORMS: RawPlatformSpec[] = [
   { id: 'coffee', label: 'Buy Me a Coffee', enLabel: 'Buy Me a Coffee', hue: 'lemon', category: 'creator', defaultMetricLabel: '支持者', defaultActionLabel: '支持', defaultActiveActionLabel: '已支持', badgeShape: 'circle', simpleIcon: 'buymeacoffee' },
   { id: 'kofi', label: 'Ko-fi', enLabel: 'Ko-fi', hue: 'coral', category: 'creator', defaultMetricLabel: '支持者', defaultActionLabel: '支持', defaultActiveActionLabel: '已支持', badgeShape: 'circle', simpleIcon: 'kofi' },
   { id: 'gumroad', label: 'Gumroad', enLabel: 'Gumroad', hue: 'rose', category: 'creator', defaultMetricLabel: '数字商品', defaultActionLabel: '购买', defaultActiveActionLabel: '已收藏', badgeShape: 'circle', simpleIcon: 'gumroad' },
-  { id: 'newsletter', label: '周刊订阅', enLabel: 'Newsletter', hue: 'peach', category: 'creator', defaultMetricLabel: '订阅者', defaultActionLabel: '订阅', defaultActiveActionLabel: '已订阅', fallbackIcon: EnvelopeSimple, fallbackBg: HUE_PALETTES.peach[500] },
-  { id: 'blog', label: '个人博客', enLabel: 'Blog', hue: 'aqua', category: 'creator', defaultMetricLabel: '文章', defaultActionLabel: '订阅', defaultActiveActionLabel: '已订阅', fallbackIcon: BookOpen, fallbackBg: HUE_PALETTES.aqua[500] },
+  { id: 'newsletter', label: '周刊订阅', enLabel: 'Newsletter', hue: 'peach', category: 'creator', defaultMetricLabel: '订阅者', defaultActionLabel: '订阅', defaultActiveActionLabel: '已订阅', fallbackIcon: EnvelopeSimpleIcon, fallbackBg: HUE_PALETTES.peach[500] },
+  { id: 'blog', label: '个人博客', enLabel: 'Blog', hue: 'aqua', category: 'creator', defaultMetricLabel: '文章', defaultActionLabel: '订阅', defaultActiveActionLabel: '已订阅', fallbackIcon: BookOpenIcon, fallbackBg: HUE_PALETTES.aqua[500] },
   { id: 'rss', label: 'RSS 订阅', enLabel: 'RSS', hue: 'peach', category: 'creator', defaultMetricLabel: '订阅源', defaultActionLabel: '订阅 RSS', defaultActiveActionLabel: '已复制', simpleIcon: 'rss' },
-  { id: 'shop', label: '数字商店', enLabel: 'Shop', hue: 'rose', category: 'creator', defaultMetricLabel: '数字商品', defaultActionLabel: '逛逛', defaultActiveActionLabel: '已收藏', fallbackIcon: Storefront, fallbackBg: HUE_PALETTES.rose[500] },
+  { id: 'shop', label: '数字商店', enLabel: 'Shop', hue: 'rose', category: 'creator', defaultMetricLabel: '数字商品', defaultActionLabel: '逛逛', defaultActiveActionLabel: '已收藏', fallbackIcon: StorefrontIcon, fallbackBg: HUE_PALETTES.rose[500] },
   { id: 'appstore', label: 'App Store', enLabel: 'App Store', hue: 'sky', category: 'creator', defaultMetricLabel: 'iOS 应用', defaultActionLabel: '获取', defaultActiveActionLabel: '已获取', simpleIcon: 'appstore' },
   { id: 'googleplay', label: 'Google Play', enLabel: 'Google Play', hue: 'mint', category: 'creator', defaultMetricLabel: 'Android 应用', defaultActionLabel: '安装', defaultActiveActionLabel: '已安装', simpleIcon: 'googleplay' },
-  { id: 'website', label: '个人官网', enLabel: 'Website', hue: 'periwinkle', category: 'creator', defaultMetricLabel: '访问主页', defaultActionLabel: '访问', defaultActiveActionLabel: '已访问', badgeShape: 'circle', fallbackIcon: Globe, fallbackBg: HUE_PALETTES.periwinkle[500] },
-  { id: 'custom', label: '社交主页', enLabel: 'Social', hue: 'sky', category: 'creator', defaultMetricLabel: '粉丝', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', fallbackIcon: Newspaper, fallbackBg: HUE_PALETTES.sky[500] },
+  { id: 'website', label: '个人官网', enLabel: 'Website', hue: 'periwinkle', category: 'creator', defaultMetricLabel: '访问主页', defaultActionLabel: '访问', defaultActiveActionLabel: '已访问', badgeShape: 'circle', fallbackIcon: GlobeIcon, fallbackBg: HUE_PALETTES.periwinkle[500] },
+  { id: 'custom', label: '社交主页', enLabel: 'Social', hue: 'sky', category: 'creator', defaultMetricLabel: '粉丝', defaultActionLabel: '关注', defaultActiveActionLabel: '已关注', fallbackIcon: NewspaperIcon, fallbackBg: HUE_PALETTES.sky[500] },
 ]
 
 /**
@@ -377,7 +377,7 @@ export function SocialPlatformBadge({
     meta.badgeShape === 'circle'
       ? 'rounded-full'
       : meta.badgeShape === 'pill'
-        ? 'rounded-[13px]'
+        ? 'rounded-inner'
         : size === 'xs' || size === 'sm'
           ? 'rounded-icon'
           : 'rounded-control'

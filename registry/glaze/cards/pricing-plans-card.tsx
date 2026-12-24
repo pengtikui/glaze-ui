@@ -1,11 +1,11 @@
-import { Check } from '@phosphor-icons/react'
-import { cn } from 'cn'
+import { CheckIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface PricingPlansCardProps extends CardTileProps {
+  /** Plans side by side, only the first three are shown; highlighted marks the featured one */
   plans: {
     id: string
     name: string
@@ -16,7 +16,9 @@ export interface PricingPlansCardProps extends CardTileProps {
     features: string[]
     highlighted?: boolean
   }[]
+  /** Called with the plan id when its button is clicked */
   onSelect?: (id: string) => void
+  /** Card background */
   tone?: TileTone
 }
 
@@ -42,7 +44,7 @@ export function PricingPlansCard({
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-glaze-display text-[17px] font-semibold">{p.name}</span>
+                <span className="font-glaze-display text-base font-semibold">{p.name}</span>
                 {p.badge && (
                   <HueTag hue={p.hue} tone={p.highlighted ? 'solid' : 'soft'} size="sm">
                     {p.badge}
@@ -50,15 +52,15 @@ export function PricingPlansCard({
                 )}
               </div>
               <div className="mt-3 flex items-baseline gap-1">
-                <span className="font-glaze-display text-[38px] leading-none font-bold">
+                <span className="font-glaze-display text-4xl leading-none font-bold">
                   {p.price}
                 </span>
-                <span className="text-[14px] opacity-70">{p.period}</span>
+                <span className="text-sm opacity-70">{p.period}</span>
               </div>
               <ul className="mt-4 flex flex-col gap-2">
                 {p.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2 text-[14px]">
-                    <Check size={14} weight="bold" />
+                  <li key={f} className="flex items-center gap-2 text-sm">
+                    <CheckIcon size={14} weight="bold" />
                     <span>{f}</span>
                   </li>
                 ))}

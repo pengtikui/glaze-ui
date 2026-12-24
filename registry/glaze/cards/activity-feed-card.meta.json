@@ -1,0 +1,13 @@
+{
+  "code": "L7",
+  "componentName": "ActivityFeedCard",
+  "name": {
+    "zh": "动态",
+    "en": "Activity Feed"
+  },
+  "slots": {
+    "zh": "头像 · 动作目标 · 时间",
+    "en": "Avatars · action targets · timestamps"
+  },
+  "domain": "workspace"
+}

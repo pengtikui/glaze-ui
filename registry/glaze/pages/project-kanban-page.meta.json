@@ -1,0 +1,33 @@
+{
+  "slug": "project-kanban",
+  "exportName": "ProjectKanbanPage",
+  "index": "16",
+  "title": {
+    "zh": "项目看板",
+    "en": "Project Kanban & Sprint Planner"
+  },
+  "badge": "BOARD.DND",
+  "tone": "periwinkle",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "workspace",
+  "fullBleed": true,
+  "description": {
+    "zh": "任务看板、优先级排序、排班、路线图、评审与审批。",
+    "en": "Kanban board, priority backlog, shift roster, roadmap, document reviews, and approvals."
+  },
+  "highlights": [
+    {
+      "zh": "看板 / 优先级 / 排班 / 路线图 / 评审 / 审批六视图",
+      "en": "Six views: Kanban, Priority, Roster, Roadmap, Reviews, and Approvals"
+    },
+    {
+      "zh": "拖拽流转实时联动迭代指标与任务详情 Drawer",
+      "en": "Dragging cards updates sprint metrics and opens task detail Drawer"
+    },
+    {
+      "zh": "打通从需求排期到评审审批的研发交付闭环",
+      "en": "Covers the delivery workflow from planning to review and approval"
+    }
+  ]
+}

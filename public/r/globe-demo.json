@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "globe-demo",
+  "type": "registry:component",
+  "title": "Globe examples",
+  "description": "Usage examples for Globe: basic usage; Turn to a place; Routes.",
+  "registryDependencies": [
+    "@glaze/globe",
+    "@glaze/segmented-control"
+  ],
+  "categories": [
+    "examples",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "examples/globe/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/globe/usage.tsx",
+      "content": "import { Globe, GlobeLabel, GlobeMarker } from '@/components/ui/globe'\n\nconst OFFICES = [\n  { id: 'shanghai', name: 'Shanghai', location: [31.23, 121.47] as [number, number] },\n  { id: 'singapore', name: 'Singapore', location: [1.35, 103.82] as [number, number] },\n  { id: 'dubai', name: 'Dubai', location: [25.2, 55.27] as [number, number] },\n  { id: 'berlin', name: 'Berlin', location: [52.52, 13.4] as [number, number] },\n]\n\nexport function Example() {\n  return (\n    <Globe aria-label=\"Our four offices\" className=\"max-w-sm\">\n      {OFFICES.map((office) => (\n        <GlobeMarker key={office.id} location={office.location}>\n          <GlobeLabel>{office.name}</GlobeLabel>\n        </GlobeMarker>\n      ))}\n    </Globe>\n  )\n}\n"
+    },
+    {
+      "path": "examples/globe/location.tsx",
+      "type": "registry:component",
+      "target": "components/examples/globe/location.tsx",
+      "content": "import * as React from 'react'\nimport { Globe, GlobeLabel, GlobeMarker, type GlobeLocation } from '@/components/ui/globe'\nimport { SegmentedControl } from '@/components/ui/segmented-control'\n\nconst CITIES: Record<string, GlobeLocation> = {\n  Beijing: [39.9, 116.4],\n  Tokyo: [35.68, 139.69],\n  Sydney: [-33.87, 151.21],\n  London: [51.51, -0.13],\n}\n\nexport function Example() {\n  const [city, setCity] = React.useState('Beijing')\n\n  return (\n    <div className=\"flex w-full flex-col items-center gap-4\">\n      <SegmentedControl\n        aria-label=\"City\"\n        options={Object.keys(CITIES).map((name) => ({ value: name, label: name }))}\n        value={city}\n        onValueChange={setCity}\n      />\n      <Globe\n        location={CITIES[city]}\n        aria-label={`Location of ${city}`}\n        className=\"max-w-80\"\n      >\n        <GlobeMarker location={CITIES[city]} size={0.05}>\n          <GlobeLabel>{city}</GlobeLabel>\n        </GlobeMarker>\n      </Globe>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/globe/arcs.tsx",
+      "type": "registry:component",
+      "target": "components/examples/globe/arcs.tsx",
+      "content": "import * as React from 'react'\nimport { Globe, GlobeArc, GlobeMarker, type GlobeLocation } from '@/components/ui/globe'\n\nconst HUB: GlobeLocation = [22.3, 113.92]\nconst ROUTES: { id: string; to: GlobeLocation }[] = [\n  { id: 'tokyo', to: [35.55, 139.78] },\n  { id: 'sydney', to: [-33.95, 151.18] },\n  { id: 'dubai', to: [25.25, 55.36] },\n  { id: 'frankfurt', to: [50.03, 8.57] },\n]\n\nexport function Example() {\n  return (\n    <Globe\n      hue=\"aqua\"\n      defaultLocation={[15, 105]}\n      autoRotate={false}\n      aria-label=\"Four routes from Hong Kong\"\n      className=\"max-w-sm\"\n    >\n      <GlobeMarker location={HUB} size={0.05} />\n      {ROUTES.map(({ id, to }) => (\n        <React.Fragment key={id}>\n          <GlobeArc from={HUB} to={to} />\n          <GlobeMarker location={to} />\n        </React.Fragment>\n      ))}\n    </Globe>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ChartLineUp, Funnel, MagnifyingGlass, Notebook, Swap } from '@phosphor-icons/react'
+import { ChartLineUpIcon, FunnelIcon, MagnifyingGlassIcon, NotebookIcon, SwapIcon } from '@phosphor-icons/react'
 import { FinancePnlJournalBlock } from '@/components/blocks/finance-pnl-journal-block'
 import { MarketOverviewBlock } from '@/components/blocks/market-overview-block'
 import { StockTradingBlock, type TradingInstrument } from '@/components/blocks/stock-trading-block'
@@ -149,7 +149,7 @@ export function StockTerminalPage() {
             >
               <InputGroup surface="white" size="sm">
                 <InputGroupAddon>
-                  <MagnifyingGlass size={16} weight="bold" />
+                  <MagnifyingGlassIcon size={16} weight="bold" />
                 </InputGroupAddon>
                 <InputGroupInput
                   value={query}
@@ -164,10 +164,10 @@ export function StockTerminalPage() {
               value={view}
               onValueChange={setView}
               options={[
-                { value: 'trade', label: '交易', icon: <Swap size={14} weight="bold" /> },
-                { value: 'market', label: '行情', icon: <ChartLineUp size={14} weight="bold" /> },
-                { value: 'screener', label: '选股', icon: <Funnel size={14} weight="bold" /> },
-                { value: 'journal', label: '复盘与收益', icon: <Notebook size={14} weight="bold" /> },
+                { value: 'trade', label: '交易', icon: <SwapIcon size={14} weight="bold" /> },
+                { value: 'market', label: '行情', icon: <ChartLineUpIcon size={14} weight="bold" /> },
+                { value: 'screener', label: '选股', icon: <FunnelIcon size={14} weight="bold" /> },
+                { value: 'journal', label: '复盘与收益', icon: <NotebookIcon size={14} weight="bold" /> },
               ]}
             />
           </div>

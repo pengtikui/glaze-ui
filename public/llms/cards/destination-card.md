@@ -1,0 +1,43 @@
+# DestinationCard
+
+> Destination (T34) — Full-bleed picture · place and region · price · save
+
+- Install: `npx shadcn@latest add @glaze/destination-card`
+- Import: `import { DestinationCard } from '@/components/cards/destination-card'`
+- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Domain: travel
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/destination-card.json
+
+## Usage
+
+```tsx
+import { DestinationCard } from '@/components/cards/destination-card'
+import { SCENES } from '@/lib/scenes'
+
+export function Example() {
+  return <DestinationCard picture={SCENES.dawn} region="Washington" name="Cascades" price="$180" />
+}
+```
+
+## Props
+
+### DestinationCard
+
+Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps, 'tone'>`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `picture` | `string` | — | Picture that fills the card |
+| `name` | `string` | — | Name of the destination |
+| `region?` | `string` | — | Country or region |
+| `price?` | `string` | — | Price with currency, e.g. `¥1,280` |
+| `action?` | `string` | `'See trip'` | Label of the main button |
+| `defaultSaved?` | `boolean` | `false` | Whether the destination is saved at first |
+| `onSavedChange?` | `(saved: boolean) => void` | — | Called with the new state when the heart button is toggled |
+| `onOpen?` | `() => void` | — | Called when the main button is clicked |
+
+## Built from
+
+- UI components: [button](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/button.md), [tile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md)
+- Styles and helpers: `@glaze/style`
+- npm: `@phosphor-icons/react`, `cn`

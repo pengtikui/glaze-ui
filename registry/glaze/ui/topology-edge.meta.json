@@ -1,0 +1,29 @@
+{
+  "title": "TopologyEdge",
+  "cnTitle": "拓扑连线",
+  "category": "topology",
+  "kind": "topology",
+  "description": {
+    "zh": "节点之间的连线，带方向箭头、状态和流量动画。",
+    "en": "Connection line between nodes with directional arrows, status styling, and animated traffic flow."
+  },
+  "parts": [
+    "TopologyEdge",
+    "TopologyEdgeLabel",
+    "TopologyEdgeArrow",
+    "useTopologyEdgeState"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-status",
+      "zh": "链路健康状态（normal | warning | error | disabled）",
+      "en": "Link health status (normal | warning | error | disabled)"
+    },
+    {
+      "attr": "data-selected",
+      "zh": "链路被选中高亮",
+      "en": "Present when the link is selected"
+    }
+  ],
+  "cssVars": []
+}

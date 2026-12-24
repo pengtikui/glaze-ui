@@ -1,0 +1,13 @@
+{
+  "code": "F4",
+  "componentName": "KpiStripCard",
+  "name": {
+    "zh": "指标带",
+    "en": "KPI Strip"
+  },
+  "slots": {
+    "zh": "4 列通栏大数字与环比",
+    "en": "4-column full-width headline numbers and period deltas"
+  },
+  "domain": "metrics"
+}

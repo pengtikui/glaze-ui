@@ -50,5 +50,11 @@
   "确认邮件已发送至 ${email}": "Confirmation sent to ${email}",
   "感谢支持 ${tier}": "Thanks for ${tier} of coffee",
   "`${profile.name} 已收到你的赞助`": "`${profile.name} received your support`",
-  "已复制合作联系邮箱": "Contact email copied"
+  "已复制合作联系邮箱": "Contact email copied",
+  "label: '林'": "label: 'A'",
+  "label: '周'": "label: 'M'",
+  "label: '陈'": "label: 'J'",
+  "label: '苏'": "label: 'S'",
+  "label: '陆'": "label: 'L'",
+  "label: '沈'": "label: 'E'"
 }

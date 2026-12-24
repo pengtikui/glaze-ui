@@ -15,7 +15,7 @@
 - Cards size to their content. When a short card sits beside a tall one, give it more content or change its grid span; do not let `justify-between` push content to the top and bottom with a hole in the middle.
 
 ## Four-Layer Architecture & Top-Down Lookup Protocol
-Before writing any custom UI, check existing Glaze assets in **top-down order** using [the compact catalog](/llms/catalog-compact.md):
+Before writing any custom UI, check existing Glaze assets in **top-down order** using [the compact catalog](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md):
 1. **Pages** (`@/components/pages/*`, URL `/pages`): 41 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
 2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 90 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
 3. **Cards** (`@/components/cards/*`, URL `/cards`): 242 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
@@ -38,7 +38,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **Setting the brand color**: `accent` points at periwinkle by default. Put `glaze-accent-<hue>` (one of the 9 hues) on `<html>` or any container, or assign `--glaze-accent-50 … --glaze-accent-900` yourself for a custom brand scale. App-wide accents go on `<html>` so portalled overlays follow.
 - **9 Pastel Hue Families** (`PastelHue`): `sky`, `mint`, `peach`, `lilac`, `rose`, `lemon`, `aqua`, `periwinkle`, `coral` — each with 6 shades: `50, 100, 300, 500, 700, 900`. `Hue` = `PastelHue | 'accent'`.
 - **15 Tile Tones** (`TileTone`): `white`, `accent`, 9 pastel hues, and 4 deep tones (`sky-dark`, `lilac-dark`, `aqua-dark`, `ink`).
-- **3 Bento Color Modes & Curated Palettes** (`BENTO_PALETTES` in `@/lib/tokens`, full guide in [/llms/color-recipes.md](/llms/color-recipes.md)):
+- **3 Bento Color Modes & Curated Palettes** (`BENTO_PALETTES` in `@/lib/tokens`, full guide in [/llms/color-recipes.md](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/color-recipes.md)):
   - **Restrained** (`monochrome-pro`): ~70% `white`, ~20% `accent`, ≤2 deep anchors — for finance terminals, enterprise admin, cloud ops, and settings.
   - **Harmonious** (`mineral-cool`, `glaze-studio`): ~55% `white`, 2–3 analogous pastel hues, 1 matching deep anchor — for AI studios, engineering workspaces, and analytics.
   - **Expressive** (`botanical`, `warm-editorial`, `pastel-bento`): ~35–40% `white`, 4–5 coordinated pastel hues, 1–2 deep anchors — for personal OS, smart home, creator hubs, and Bento showcases.
@@ -62,7 +62,7 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<DialogTrigger render={<Button>Open</Button>} />`).
 - Import directly from single component files: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`, `@/lib/motion`.
 - Utility class merger is `import { cn } from 'cn'` (`shadcn-ui/cn`).
-- Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use `@phosphor-icons/react`, boxed with `<ItemIcon>` when tinted; a project already on `lucide-react` (`strokeWidth={1.75}`) or `@remixicon/react` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside `<FeatureIcon>`: `import WalletIcon from 'kubai-icons-react/icons/wallet'`, `<FeatureIcon><WalletIcon /></FeatureIcon>` (the wrapper sets color and size); names in `/llms/icons.md`. The import path picks the style: `/icons/*` is layered (default), `/duotone/icons/*` duotone, `/line/icons/*` line (`variant`, `strokeWidth`); keep one style per page. Never put Kubai icons in controls or rows.
+- Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use `@phosphor-icons/react`, boxed with `<ItemIcon>` when tinted; a project already on `lucide-react` (`strokeWidth={1.75}`) or `@remixicon/react` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside `<FeatureIcon>`: `import WalletIcon from 'kubai-icons-react/icons/wallet'`, `<FeatureIcon><WalletIcon /></FeatureIcon>` (the wrapper sets color and size); names in `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/icons.md`. The import path picks the style: `/icons/*` is layered (default), `/duotone/icons/*` duotone, `/line/icons/*` line (`variant`, `strokeWidth`); keep one style per page. Never put Kubai icons in controls or rows.
 
 ## Customizing Components (shadcn-style)
 - Every rendered part accepts `className` (merged last with `cn`, so it wins) and forwards the rest of its HTML / Base UI props. Do not look for style props like `maxWidth`, `width` or `xxxClassName`; they do not exist.
@@ -71,6 +71,17 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - Composite components are composition-only, with shadcn names: the root keeps the plain name (`Drawer`, `Select`, `Tooltip`) and parts are `DrawerTrigger`, `DrawerContent`, `DrawerHeader`, `DrawerTitle`, `DrawerFooter`, `SelectTrigger`, `SelectItem`… There are no `title` / `footer` / `items` / `options` shortcut props. Glaze-only components (charts, AI, topology, `SegmentedControl`, `StatusPill`) take data props and also export composable parts.
 - Every part carries `data-slot="<component>-<part>"`; style descendants from a parent with `[&_[data-slot=drawer-footer]]:justify-between`.
 - Root state props (`open`, `defaultOpen`, `onOpenChange`, `value`, `onValueChange`, `disabled`…) pass straight through to Base UI.
+- Glaze's prop tables list only the props Glaze adds. Each part names what it inherits (a Base UI part, an HTML element, a Recharts or TanStack type) with a link to that library's own page; read it there.
+
+## Data in Cards, Blocks and Pages
+- Blocks and cards take their data through props; do not edit an installed file to change its data. A block renders sample content when given no props. A card renders what you pass: required props are marked in its table, and its page has a working example.
+- Data a block changes itself (rows added or deleted, items reordered, requests approved) comes as three props: `x` (controlled), `defaultX` (initial value) and `onXChange(next, eventDetails)`. Keep it in your own state or store by passing `x` and `onXChange`; `eventDetails.cancel()` rejects a change.
+- Actions that leave a block (submit, send, pay, approve, export) call an `onXxx` prop.
+- Pages are templates, not components with a data API: install one, then edit the file. Their sample data sits in constants near the top.
+- The installed source is English. Pass your own copy through props or children for another language.
+
+## Check Your Code
+- `npx shadcn@latest add @glaze/check` adds `scripts/glaze-check.mjs`. Run `node scripts/glaze-check.mjs` after writing UI code; it reports `file:line` for Radix API, hard-coded colors, off-scale type, wrong icon imports and the other rules in [/llms/rules.md](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/rules.md).
 
 ## 4-Column Dense Bento Grid
 - Use `<Grid>` (`.glaze-grid`: 4 cols desktop, 2 cols tablet, 1 col mobile, 16px gap, `grid-auto-flow: row dense`).
@@ -102,4 +113,4 @@ These apply in any UI language.
 ## Accessibility & Reduced Motion Contract
 - With **reduced motion**, `@media (prefers-reduced-motion: reduce)` disables CSS transitions and keyframes. Motion components check `useReducedMotion()` or `useReducedMotionPreference()`. Recharts charts use `useChartAnimate(animate)` from `@/components/ui/chart` to turn off SVG animations.
 - For **keyboard navigation in charts**, pass a nonempty `a11ySummary` array to `ChartContainer` to enable focus and `aria-live="polite"` announcements. `LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `ComposedChart`, and `WaterfallChart` supply it for their data. Use ← / ↑ for the previous point, → / ↓ for the next, and Home / End for the first or last. Esc clears the active point and keeps focus on the chart.
-- To **reorder items with the keyboard**, focus a `SortableList` handle or a `KanbanBoardBlock` task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. In `GanttBlock`, focus a bar and use ← / → to move it, Shift + ← / → to change its end date, and ↑ / ↓ to go to another task. See [the selection guide](/llms/selection-guide.md) for focus and announcement behavior.
+- To **reorder items with the keyboard**, focus a `SortableList` handle or a `KanbanBoardBlock` task. Press Space or Enter to pick it up and again to drop it. Use ↑ / ↓ to reorder and ← / → to move tasks between columns. Esc cancels the move. Tab drops the item and moves focus to the next control. In `GanttBlock`, focus a bar and use ← / → to move it, Shift + ← / → to change its end date, and ↑ / ↓ to go to another task. See [the selection guide](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/selection-guide.md) for focus and announcement behavior.

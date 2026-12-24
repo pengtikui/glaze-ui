@@ -1,0 +1,13 @@
+{
+  "code": "W19",
+  "componentName": "QuickNoteCard",
+  "name": {
+    "zh": "便签",
+    "en": "Quick Note"
+  },
+  "slots": {
+    "zh": "可编辑文本区 · 字数统计",
+    "en": "Editable note area · character count"
+  },
+  "domain": "life"
+}

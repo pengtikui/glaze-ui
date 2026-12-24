@@ -1,4 +1,4 @@
-import { ShieldCheck, WarningOctagon } from '@phosphor-icons/react'
+import { CheckIcon, ShieldCheckIcon, WarningOctagonIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HoldButton, type HoldButtonVariant } from '@/components/ui/hold-button'
 import { ItemIcon } from '@/components/ui/item-icon'
@@ -37,7 +37,7 @@ export function HoldActionCard({
   description,
   actionLabel,
   holdingLabel,
-  confirmedLabel = '已确认',
+  confirmedLabel,
   duration = 1200,
   variant = 'danger',
   hue,
@@ -63,13 +63,13 @@ export function HoldActionCard({
         <div className="flex items-center justify-between gap-2">
           <ItemIcon hue={resolvedHue} size="sm" className="rounded-icon">
             {variant === 'danger' ? (
-              <WarningOctagon weight="duotone" />
+              <WarningOctagonIcon weight="duotone" />
             ) : (
-              <ShieldCheck weight="duotone" />
+              <ShieldCheckIcon weight="duotone" />
             )}
           </ItemIcon>
           <span
-            className="font-glaze-mono text-[12px] font-semibold tabular-nums"
+            className="font-glaze-mono text-xs font-medium tabular-nums"
             style={{ color: theme.soft }}
           >
             长按 {seconds}s
@@ -77,10 +77,10 @@ export function HoldActionCard({
         </div>
 
         <div className="flex flex-col gap-1">
-          <span className="font-glaze-display text-[17px] leading-snug font-semibold">
+          <span className="font-glaze-display text-base leading-snug font-semibold">
             {title}
           </span>
-          <span className="text-[13px] leading-relaxed" style={{ color: theme.soft }}>
+          <span className="text-sm leading-relaxed" style={{ color: theme.soft }}>
             {description}
           </span>
         </div>
@@ -89,13 +89,20 @@ export function HoldActionCard({
       <HoldButton
         variant={variant}
         duration={duration}
-        holdingLabel={holdingLabel}
-        confirmedLabel={confirmedLabel}
         onConfirm={onConfirm}
         className="w-full"
         style={!theme.dark && theme.id !== 'white' ? { backgroundColor: glass(0.72) } : undefined}
       >
-        {actionLabel}
+        {(status) => {
+          if (status === 'idle') return actionLabel
+          if (status === 'holding') return holdingLabel
+          return confirmedLabel ? (
+            <>
+              <CheckIcon size={15} weight="bold" />
+              <span>{confirmedLabel}</span>
+            </>
+          ) : undefined
+        }}
       </HoldButton>
     </Tile>
   )

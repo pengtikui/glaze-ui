@@ -1,0 +1,27 @@
+{
+  "exportName": "CommerceProductCatalogBlock",
+  "title": {
+    "zh": "商品与库存管理",
+    "en": "Product & Inventory Catalog"
+  },
+  "category": "commerce",
+  "tone": "lemon",
+  "description": {
+    "zh": "网格/表格双视图商品管理，支持行内改价、上下架与批量操作。",
+    "en": "Dual grid/table product catalog with inline price editing, publish toggles, and bulk actions."
+  },
+  "highlights": [
+    {
+      "zh": "网格与列表视图无缝切换",
+      "en": "Switch between card grid and table layouts"
+    },
+    {
+      "zh": "InlineEdit 行内即时调整商品售价",
+      "en": "Edit product prices in place using InlineEdit"
+    },
+    {
+      "zh": "多选触发容器底部悬浮批量操作条",
+      "en": "Multi-selection opens a floating container bulk ActionBar"
+    }
+  ]
+}

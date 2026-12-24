@@ -1,20 +1,20 @@
 import * as React from 'react'
 import * as Picker from 'emoji-picker-react/primitives'
 import {
-  Airplane,
-  ArrowClockwise,
-  CircleNotch,
-  ClockCounterClockwise,
-  Flag,
-  ForkKnife,
-  Hash,
-  Lightbulb,
-  MagnifyingGlass,
-  PawPrint,
-  Smiley,
-  SoccerBall,
-  Sparkle,
-  X,
+  AirplaneIcon,
+  ArrowClockwiseIcon,
+  CircleNotchIcon,
+  ClockCounterClockwiseIcon,
+  FlagIcon,
+  ForkKnifeIcon,
+  HashIcon,
+  LightbulbIcon,
+  MagnifyingGlassIcon,
+  PawPrintIcon,
+  SmileyIcon,
+  SoccerBallIcon,
+  SparkleIcon,
+  XIcon,
   type Icon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
@@ -83,15 +83,15 @@ const LABELS: Partial<Picker.PickerLabels> = {
 }
 
 const CATEGORY_ICONS: Record<string, Icon> = {
-  suggested: ClockCounterClockwise,
-  smileys_people: Smiley,
-  animals_nature: PawPrint,
-  food_drink: ForkKnife,
-  travel_places: Airplane,
-  activities: SoccerBall,
-  objects: Lightbulb,
-  symbols: Hash,
-  flags: Flag,
+  suggested: ClockCounterClockwiseIcon,
+  smileys_people: SmileyIcon,
+  animals_nature: PawPrintIcon,
+  food_drink: ForkKnifeIcon,
+  travel_places: AirplaneIcon,
+  activities: SoccerBallIcon,
+  objects: LightbulbIcon,
+  symbols: HashIcon,
+  flags: FlagIcon,
 }
 
 const FOCUS_RING = 'outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500'
@@ -114,7 +114,7 @@ const COMPONENTS: Picker.PickerComponents = {
     )
   },
   CategoryButton({ category, className, children: _children, ...props }) {
-    const CategoryIcon = CATEGORY_ICONS[category.id] ?? Sparkle
+    const CategoryIcon = CATEGORY_ICONS[category.id] ?? SparkleIcon
     return (
       <button
         {...props}
@@ -191,13 +191,13 @@ export function EmojiPickerSearch({
     <div data-slot="emoji-picker-search" className={cn('shrink-0 px-3 pt-3 pb-1', className)} {...props}>
       <InputGroup surface={surface} size={size} className="px-3">
         <InputGroupAddon>
-          <MagnifyingGlass size={15} aria-hidden />
+          <MagnifyingGlassIcon size={15} aria-hidden />
         </InputGroupAddon>
         <Picker.SearchInput as={InputGroupInput} />
         {search && (
           <InputGroupAddon align="inline-end">
             <InputGroupButton aria-label="清空" onClick={clear} className="-mr-1">
-              <X size={13} aria-hidden />
+              <XIcon size={13} aria-hidden />
             </InputGroupButton>
           </InputGroupAddon>
         )}
@@ -240,15 +240,15 @@ export function EmojiPickerList({
     >
       <Picker.List />
       <Picker.Empty className="flex h-full items-center justify-center p-6 text-sm text-glaze-n600" />
-      <Picker.Loading className="flex h-full items-center justify-center p-6 text-glaze-n500">
-        <CircleNotch size={18} aria-hidden className="animate-spin motion-reduce:animate-none" />
+      <Picker.Loading className="flex h-full items-center justify-center p-6 text-glaze-n600">
+        <CircleNotchIcon size={18} aria-hidden className="animate-spin motion-reduce:animate-none" />
       </Picker.Loading>
       <Picker.LoadError className="flex h-full flex-col items-center justify-center gap-2 p-6 text-sm text-glaze-n600">
         {({ retry }) => (
           <>
             载入失败
             <InputGroupButton onClick={retry} className="h-8 px-3 text-glaze-n700">
-              <ArrowClockwise size={14} aria-hidden />
+              <ArrowClockwiseIcon size={14} aria-hidden />
               重试
             </InputGroupButton>
           </>
@@ -289,7 +289,7 @@ export function EmojiPickerPreview({ className, children, ...props }: React.Comp
           <span className="truncate text-sm text-glaze-n700">{active.names.at(-1)}</span>
         </>
       ) : (
-        (children ?? <span className="text-sm text-glaze-n500">选一个表情</span>)
+        (children ?? <span className="text-sm text-glaze-n600">选一个表情</span>)
       )}
     </div>
   )

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sortable-list-demo",
+  "type": "registry:component",
+  "title": "SortableList examples",
+  "description": "Usage examples for SortableList: basic usage; Drag the whole row; Rows and grids; Pin an item.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/sortable-list",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "data"
+  ],
+  "files": [
+    {
+      "path": "examples/sortable-list/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sortable-list/usage.tsx",
+      "content": "import * as React from 'react'\nimport { SortableList, SortableListHandle, SortableListItem } from '@/components/ui/sortable-list'\n\nconst STOPS = [\n  { id: 'museum', name: 'City museum', time: '2 h' },\n  { id: 'lunch', name: 'Lunch in the old town', time: '1 h' },\n  { id: 'lake', name: 'Bike ride by the lake', time: '1.5 h' },\n  { id: 'tower', name: 'Yellow Crane Tower', time: '1 h' },\n]\n\nexport function Example() {\n  const [stops, setStops] = React.useState(STOPS)\n\n  return (\n    <SortableList\n      items={stops}\n      onItemsChange={setStops}\n      itemToStringLabel={(stop) => stop.name}\n      className=\"w-full max-w-sm\"\n    >\n      {stops.map((stop) => (\n        <SortableListItem key={stop.id} value={stop.id}>\n          <SortableListHandle />\n          <span className=\"flex-1 font-medium\">{stop.name}</span>\n          <span className=\"text-xs text-glaze-n600\">{stop.time}</span>\n        </SortableListItem>\n      ))}\n    </SortableList>\n  )\n}\n"
+    },
+    {
+      "path": "examples/sortable-list/whole-row.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sortable-list/whole-row.tsx",
+      "content": "import * as React from 'react'\nimport { SortableList, SortableListItem } from '@/components/ui/sortable-list'\n\nexport function Example() {\n  const [columns, setColumns] = React.useState(['Name', 'Department', 'Start date', 'Email'])\n\n  return (\n    <SortableList items={columns} onItemsChange={setColumns} className=\"w-full max-w-xs gap-1.5\">\n      {columns.map((column) => (\n        <SortableListItem key={column} value={column}>\n          {column}\n        </SortableListItem>\n      ))}\n    </SortableList>\n  )\n}\n"
+    },
+    {
+      "path": "examples/sortable-list/horizontal.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sortable-list/horizontal.tsx",
+      "content": "import * as React from 'react'\nimport { SortableList, SortableListItem } from '@/components/ui/sortable-list'\n\nconst PHOTOS = [\n  { id: 'sunrise', src: '/photos/sunrise.svg', alt: 'Sunrise over mountains' },\n  { id: 'lake', src: '/photos/lake.svg', alt: 'Sailboat on a lake' },\n  { id: 'forest', src: '/photos/forest.svg', alt: 'Pine forest' },\n  { id: 'camp', src: '/photos/camp.svg', alt: 'Tent under the stars' },\n  { id: 'coast', src: '/photos/coast.svg', alt: 'Lighthouse by the sea' },\n  { id: 'dunes', src: '/photos/dunes.svg', alt: 'Sand dunes' },\n]\n\nexport function Example() {\n  const [photos, setPhotos] = React.useState(PHOTOS)\n\n  return (\n    <SortableList\n      orientation=\"horizontal\"\n      items={photos}\n      onItemsChange={setPhotos}\n      itemToStringLabel={(photo) => photo.alt}\n      className=\"grid w-full max-w-md grid-cols-3\"\n    >\n      {photos.map((photo) => (\n        <SortableListItem key={photo.id} value={photo.id} className=\"overflow-hidden p-0\">\n          <img src={photo.src} alt={photo.alt} draggable={false} className=\"aspect-4/3 w-full object-cover\" />\n        </SortableListItem>\n      ))}\n    </SortableList>\n  )\n}\n"
+    },
+    {
+      "path": "examples/sortable-list/locked.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sortable-list/locked.tsx",
+      "content": "import * as React from 'react'\nimport { LockSimpleIcon } from '@phosphor-icons/react'\nimport { SortableList, SortableListHandle, SortableListItem } from '@/components/ui/sortable-list'\n\nconst STEPS = [\n  { id: 'submit', name: 'Submit request', locked: true },\n  { id: 'manager', name: 'Manager approval', locked: false },\n  { id: 'finance', name: 'Finance review', locked: false },\n  { id: 'legal', name: 'Legal review', locked: false },\n]\n\nexport function Example() {\n  const [steps, setSteps] = React.useState(STEPS)\n\n  return (\n    <SortableList\n      items={steps}\n      onItemsChange={(next, eventDetails) => (next[0].locked ? setSteps(next) : eventDetails.cancel())}\n      itemToStringLabel={(step) => step.name}\n      className=\"w-full max-w-sm\"\n    >\n      {steps.map((step) => (\n        <SortableListItem key={step.id} value={step.id} disabled={step.locked}>\n          {step.locked ? (\n            <LockSimpleIcon size={16} className=\"mx-1 text-glaze-n500\" />\n          ) : (\n            <SortableListHandle />\n          )}\n          {step.name}\n        </SortableListItem>\n      ))}\n    </SortableList>\n  )\n}\n"
+    }
+  ]
+}

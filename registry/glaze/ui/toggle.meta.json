@@ -1,0 +1,58 @@
+{
+  "title": "Toggle",
+  "cnTitle": "切换按钮",
+  "category": "actions",
+  "kind": "base-ui",
+  "baseUiSlug": "toggle",
+  "baseUiPackage": "@base-ui/react/toggle",
+  "description": {
+    "zh": "可以按下保持的按钮，如加粗、收藏、置顶。",
+    "en": "Two-state pressable button for actions like bold, favorite, or pin."
+  },
+  "parts": [
+    "Toggle"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-pressed",
+      "zh": "按钮处于激活按下态",
+      "en": "Present when the toggle is pressed"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用状态",
+      "en": "Present when disabled"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "工具栏或卡片内的独立二态切换按钮（收藏、静音、筛选启用）",
+      "en": "Standalone two-state button inside toolbars or cards (favorite, mute, filter active)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "switch",
+      "zh": "设置页里的开启/关闭滑块",
+      "en": "On/off sliders in settings pages"
+    },
+    {
+      "slug": "toggle-group",
+      "zh": "多个切换按钮组成一组（如对齐方式、格式开关）",
+      "en": "Multiple related toggle buttons grouped together (alignment, text formatting)"
+    },
+    {
+      "slug": "button",
+      "zh": "一次性触发动作，不需要持久按下态",
+      "en": "One-shot actions without a persistent pressed state"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Space / Enter",
+      "zh": "切换按下 / 抬起状态",
+      "en": "Toggle pressed / unpressed state"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowRight, CheckCircle, PlayCircle, Quotes, Sparkle } from '@phosphor-icons/react'
+import { ArrowRightIcon, CheckCircleIcon, PlayCircleIcon, QuotesIcon, SparkleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { RatingCard } from '@/components/cards/rating-card'
 import GlobeIcon from 'kubai-icons-react/icons/globe'
@@ -51,6 +51,8 @@ export interface SocialLandingShowcaseBlockProps
   onPrimaryAction?: () => void
   /** Called when the secondary action button is clicked */
   onSecondaryAction?: () => void
+  /** Called with the feature when its card is clicked */
+  onFeatureSelect?: (feature: ShowcaseFeatureItem) => void
 }
 
 export interface ShowcaseFeatureItem {
@@ -178,9 +180,10 @@ export function SocialLandingShowcaseBlock({
   testimonials = DEFAULT_TESTIMONIALS,
   ctaHeadline = '准备好和团队一起提速了吗？',
   ctaSubtext = '14 天全功能试用，无需绑定信用卡。',
-  ctaActionLabel = '立即创建工作空间',
+  ctaActionLabel = '创建工作空间',
   onPrimaryAction,
   onSecondaryAction,
+  onFeatureSelect,
   className,
   ...props
 }: SocialLandingShowcaseBlockProps) {
@@ -218,11 +221,11 @@ export function SocialLandingShowcaseBlock({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             {title && (
-              <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+              <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold tracking-tight text-glaze-n900">
                 {title}
               </h2>
             )}
-            {subtitle && <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{subtitle}</p>}
+            {subtitle && <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{subtitle}</p>}
           </div>
           <div className="flex items-center gap-2">
             <Button variant="secondary" size="sm" onClick={triggerSecondary}>
@@ -241,23 +244,23 @@ export function SocialLandingShowcaseBlock({
             <div className="flex max-w-2xl flex-col gap-4">
               <div className="flex items-center gap-2">
                 <span
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
                   style={{
                     backgroundColor: alpha(heroTheme.ink, heroTheme.dark ? 14 : 10),
                     color: heroTheme.ink,
                   }}
                 >
-                  <Sparkle size={13} weight="fill" />
+                  <SparkleIcon size={13} weight="fill" />
                   <span>{heroBadge}</span>
                 </span>
               </div>
 
-              <h3 className="m-0 font-glaze-display text-[32px] leading-[1.15] font-bold tracking-[-0.03em] sm:text-[40px]">
+              <h3 className="m-0 font-glaze-display text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
                 {heroHeadline}
               </h3>
 
               <p
-                className="m-0 max-w-xl text-[15px] leading-relaxed"
+                className="m-0 max-w-xl text-base leading-relaxed"
                 style={{ color: heroTheme.soft }}
               >
                 {heroDescription}
@@ -271,14 +274,14 @@ export function SocialLandingShowcaseBlock({
                   onClick={triggerPrimary}
                 >
                   <span>{primaryActionLabel}</span>
-                  <ArrowRight size={16} weight="bold" />
+                  <ArrowRightIcon size={16} weight="bold" />
                 </Button>
                 <Button
                   size="lg"
                   variant={heroTheme.dark ? 'dark-surface' : 'secondary'}
                   onClick={triggerSecondary}
                 >
-                  <PlayCircle size={17} weight="duotone" />
+                  <PlayCircleIcon size={17} weight="duotone" />
                   <span>{secondaryActionLabel}</span>
                 </Button>
               </div>
@@ -293,10 +296,10 @@ export function SocialLandingShowcaseBlock({
                     backgroundColor: alpha(heroTheme.ink, heroTheme.dark ? 10 : 6),
                   }}
                 >
-                  <div className="font-glaze-display text-[24px] leading-7 font-bold tracking-[-0.02em] tabular-nums">
+                  <div className="font-glaze-display text-2xl leading-7 font-semibold tracking-tight tabular-nums">
                     {m.value}
                   </div>
-                  <div className="mt-1 text-[12px]" style={{ color: heroTheme.soft }}>
+                  <div className="mt-1 text-xs" style={{ color: heroTheme.soft }}>
                     {m.label}
                   </div>
                 </div>
@@ -315,6 +318,7 @@ export function SocialLandingShowcaseBlock({
               interactive
               onClick={() => {
                 setSelectedFeatureId(feature.id)
+                onFeatureSelect?.(feature)
                 toast({
                   title: feature.title,
                   description: feature.metric,
@@ -323,7 +327,7 @@ export function SocialLandingShowcaseBlock({
               }}
               className={cn(
                 'justify-between gap-4',
-                active && 'ring-2 ring-inset ring-glaze-periwinkle-500',
+                active && 'ring-2 ring-inset ring-glaze-accent-500',
               )}
             >
               <div className="flex items-start justify-between gap-2">
@@ -334,10 +338,10 @@ export function SocialLandingShowcaseBlock({
               </div>
 
               <div className="flex flex-col gap-1">
-                <div className="font-glaze-display text-[17px] leading-snug font-semibold">
+                <div className="font-glaze-display text-base leading-snug font-semibold">
                   {feature.title}
                 </div>
-                <p className="m-0 text-[13px] leading-relaxed text-(--tile-soft)">
+                <p className="m-0 text-sm leading-relaxed text-(--tile-soft)">
                   {feature.description}
                 </p>
               </div>
@@ -356,16 +360,16 @@ export function SocialLandingShowcaseBlock({
         {testimonials.slice(0, 3).map((item) => (
           <Tile key={item.id} tone="white" size="s" className="justify-between gap-4">
             <div className="flex flex-col gap-2.5">
-              <Quotes size={18} weight="fill" className="text-glaze-periwinkle-300" />
-              <p className="m-0 text-[14px] leading-relaxed text-glaze-n900">{item.quote}</p>
+              <QuotesIcon size={18} weight="fill" className="text-glaze-periwinkle-300" />
+              <p className="m-0 text-sm leading-relaxed text-glaze-n900">{item.quote}</p>
             </div>
             <div className="flex items-center gap-2.5">
               <Avatar hue={item.hue} size="sm">
                 <AvatarFallback>{item.initials}</AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <div className="truncate text-[13px] font-bold text-glaze-n900">{item.author}</div>
-                <div className="truncate text-[12px] text-glaze-n600">{item.role}</div>
+                <div className="truncate text-sm font-semibold text-glaze-n900">{item.author}</div>
+                <div className="truncate text-xs text-glaze-n600">{item.role}</div>
               </div>
             </div>
           </Tile>
@@ -375,12 +379,12 @@ export function SocialLandingShowcaseBlock({
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
-                <CheckCircle size={18} weight="fill" className="text-glaze-periwinkle-700" />
-                <span className="font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em]">
+                <CheckCircleIcon size={18} weight="fill" className="text-glaze-periwinkle-700" />
+                <span className="font-glaze-display text-xl leading-7 font-semibold tracking-tight">
                   {ctaHeadline}
                 </span>
               </div>
-              <p className="m-0 text-[14px] text-(--tile-soft)">{ctaSubtext}</p>
+              <p className="m-0 text-sm text-(--tile-soft)">{ctaSubtext}</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -389,7 +393,7 @@ export function SocialLandingShowcaseBlock({
               </Button>
               <Button onClick={triggerPrimary}>
                 <span>{ctaActionLabel}</span>
-                <ArrowRight size={15} weight="bold" />
+                <ArrowRightIcon size={15} weight="bold" />
               </Button>
             </div>
           </div>

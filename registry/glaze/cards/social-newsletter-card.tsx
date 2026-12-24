@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { ArrowRight, Check } from '@phosphor-icons/react'
+import { ArrowRightIcon, CheckIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
@@ -16,11 +16,11 @@ export interface SocialNewsletterCardProps extends CardTileProps {
   description?: string
   /** Subscriber count text, e.g. 18.4K readers */
   subscribers: string
-  /** Publishing frequency, e.g. Every Friday */
+  /** Publishing frequency, e.g. Every Friday; omit to hide it */
   cadence?: string
-  /** Latest issue tag, e.g. Issue 42 */
+  /** Latest issue tag, e.g. Issue 42; omit to hide it */
   latestIssue?: string
-  /** Subscriber avatars */
+  /** Subscriber avatars; omit to hide them */
   readerAvatars?: { label: string; hue: Hue; src?: string }[]
   /** Input placeholder */
   placeholder?: string
@@ -32,20 +32,14 @@ export interface SocialNewsletterCardProps extends CardTileProps {
   tone?: TileTone
 }
 
-const DEFAULT_READERS: { label: string; hue: Hue; src?: string }[] = [
-  { label: '林', hue: 'periwinkle' },
-  { label: '周', hue: 'rose' },
-  { label: '陈', hue: 'mint' },
-]
-
 export function SocialNewsletterCard({
   platform = 'newsletter',
   title,
   description,
   subscribers,
-  cadence = '每周更新',
-  latestIssue = '第 42 期',
-  readerAvatars = DEFAULT_READERS,
+  cadence,
+  latestIssue,
+  readerAvatars = [],
   placeholder = '邮箱地址',
   submitLabel = '订阅',
   onSubscribe,
@@ -64,7 +58,7 @@ export function SocialNewsletterCard({
       ? 'var(--glaze-n25)'
       : glass(0.82)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault()
     const trimmed = email.trim()
     if (!trimmed) return
@@ -80,12 +74,12 @@ export function SocialNewsletterCard({
           <SocialPlatformBadge platform={platform} size="md" />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate font-glaze-display text-[17px] leading-snug font-semibold">
+              <span className="truncate font-glaze-display text-base leading-snug font-semibold">
                 {title}
               </span>
               {latestIssue && (
                 <span
-                  className="hidden shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold sm:inline-flex"
+                  className="hidden shrink-0 rounded-full px-2 py-0.5 text-xs font-medium sm:inline-flex"
                   style={{ backgroundColor: inputBg, color: theme.ink }}
                 >
                   {latestIssue}
@@ -93,7 +87,7 @@ export function SocialNewsletterCard({
               )}
             </div>
             {description && (
-              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+              <div className="truncate text-xs" style={{ color: theme.soft }}>
                 {description}
               </div>
             )}
@@ -102,26 +96,30 @@ export function SocialNewsletterCard({
 
         <div className="flex shrink-0 flex-col items-end gap-1 text-right">
           <div className="flex items-center gap-1.5">
-            <AvatarGroup>
-              {readerAvatars.slice(0, 3).map((m, idx) => (
-                <Avatar key={idx} hue={m.hue} size="xs">
-                  {m.src && <AvatarImage src={m.src} alt={m.label} />}
-                  <AvatarFallback>{m.label}</AvatarFallback>
-                </Avatar>
-              ))}
-              {readerAvatars.length > 3 && (
-                <AvatarGroupCount size="xs" style={{ backgroundColor: inputBg, color: theme.ink }}>
-                  +{readerAvatars.length - 3}
-                </AvatarGroupCount>
-              )}
-            </AvatarGroup>
-            <span className="font-glaze-mono text-[12px] font-semibold tabular-nums">
+            {readerAvatars.length > 0 && (
+              <AvatarGroup>
+                {readerAvatars.slice(0, 3).map((m, idx) => (
+                  <Avatar key={idx} hue={m.hue} size="xs">
+                    {m.src && <AvatarImage src={m.src} alt={m.label} />}
+                    <AvatarFallback>{m.label}</AvatarFallback>
+                  </Avatar>
+                ))}
+                {readerAvatars.length > 3 && (
+                  <AvatarGroupCount size="xs" style={{ backgroundColor: inputBg, color: theme.ink }}>
+                    +{readerAvatars.length - 3}
+                  </AvatarGroupCount>
+                )}
+              </AvatarGroup>
+            )}
+            <span className="font-glaze-mono text-xs font-medium tabular-nums">
               {subscribers}
             </span>
           </div>
-          <span className="text-[12px] font-medium" style={{ color: theme.soft }}>
-            {cadence}
-          </span>
+          {cadence && (
+            <span className="text-xs font-medium" style={{ color: theme.soft }}>
+              {cadence}
+            </span>
+          )}
         </div>
       </div>
 
@@ -135,7 +133,7 @@ export function SocialNewsletterCard({
           }}
           placeholder={subscribed ? '已订阅，请查收确认邮件' : placeholder}
           aria-label="订阅邮箱"
-          className="h-11 min-w-0 flex-1 rounded-full border-0 px-4 text-[14px] font-medium outline-none glaze-focus"
+          className="h-11 min-w-0 flex-1 rounded-full border-0 px-4 text-sm font-medium outline-none glaze-focus"
           style={{
             backgroundColor: inputBg,
             color: theme.ink,
@@ -143,7 +141,7 @@ export function SocialNewsletterCard({
         />
         <button
           type="submit"
-          className={`inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[14px] font-bold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-sm font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor: subscribed
               ? theme.dark
@@ -159,13 +157,13 @@ export function SocialNewsletterCard({
         >
           {subscribed ? (
             <>
-              <Check size={14} weight="bold" />
+              <CheckIcon size={14} weight="bold" />
               <span>已订阅</span>
             </>
           ) : (
             <>
               <span>{submitLabel}</span>
-              <ArrowRight size={14} weight="bold" />
+              <ArrowRightIcon size={14} weight="bold" />
             </>
           )}
         </button>

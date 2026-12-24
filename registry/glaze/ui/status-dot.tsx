@@ -3,6 +3,7 @@ import { cn } from 'cn'
 import type { Status } from '@/lib/tokens'
 
 export interface StatusDotProps extends React.ComponentProps<'span'> {
+  /** Status that sets the color of the dot */
   status?: Status
   /** Animation: static, ripple spreads outward, blink */
   mode?: 'static' | 'ripple' | 'blink'

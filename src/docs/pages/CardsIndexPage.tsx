@@ -1,9 +1,10 @@
 import * as React from 'react'
 import {
-  ArrowSquareOut,
-  Code,
-  MagnifyingGlass,
-  TerminalWindow,
+  ArrowSquareOutIcon,
+  CheckIcon,
+  CodeIcon,
+  MagnifyingGlassIcon,
+  TerminalWindowIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
@@ -127,11 +128,21 @@ function CardCell({
               toastTitle={ui.common.copiedCommandToast}
               title={`npx shadcn@latest add @glaze/${card.slug}`}
               aria-label={ui.common.copyCommandAria}
-              icon={<TerminalWindow size={13} weight="bold" />}
-              label={<span className="max-sm:hidden">CLI</span>}
-              copiedLabel={<span className="max-sm:hidden">CLI</span>}
               className="h-7 gap-1 bg-glaze-n0 px-2.5 text-2xs text-glaze-n700 [--glaze-hit-size:32px]"
-            />
+            >
+              {(status) =>
+                status === 'failed' ? undefined : (
+                  <>
+                    {status === 'copied' ? (
+                      <CheckIcon size={13} weight="bold" />
+                    ) : (
+                      <TerminalWindowIcon size={13} weight="bold" />
+                    )}
+                    <span className="max-sm:hidden">CLI</span>
+                  </>
+                )
+              }
+            </SiteCopyButton>
             <Button
               variant="secondary"
               size="icon"
@@ -140,7 +151,7 @@ function CardCell({
               aria-label={ui.cardsIndex.sourceAria(label)}
               className="size-7 bg-glaze-n0 text-glaze-n700 [--glaze-hit-size:32px]"
             >
-              <Code size={13} weight="bold" />
+              <CodeIcon size={13} weight="bold" />
             </Button>
             <LinkButton
               href={`/view/cards/${card.slug}${locale === 'en' ? '?lang=en' : ''}`}
@@ -151,7 +162,7 @@ function CardCell({
               aria-label={ui.cardsIndex.openAria(label)}
               className="size-7 bg-glaze-n0 text-glaze-n700 [--glaze-hit-size:32px]"
             >
-              <ArrowSquareOut size={13} weight="bold" />
+              <ArrowSquareOutIcon size={13} weight="bold" />
             </LinkButton>
           </div>
         )}
@@ -243,7 +254,7 @@ export function CardsIndexPage({ cards, previews }: CardsIndexPageProps) {
             <div className="w-full sm:w-68">
               <InputGroup surface="white">
                 <InputGroupAddon>
-                  <MagnifyingGlass size={16} />
+                  <MagnifyingGlassIcon size={16} />
                 </InputGroupAddon>
                 <InputGroupInput
                   value={query}
@@ -360,7 +371,7 @@ export function CardsIndexPage({ cards, previews }: CardsIndexPageProps) {
                     className="text-glaze-accent-700"
                   >
                     Registry JSON
-                    <ArrowSquareOut size={13} weight="bold" />
+                    <ArrowSquareOutIcon size={13} weight="bold" />
                   </LinkButton>
                 </div>
               </div>

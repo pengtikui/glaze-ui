@@ -174,7 +174,7 @@ export function AiTraceAxis({ className, ...props }: React.ComponentProps<'div'>
       data-slot="ai-trace-axis"
       aria-hidden="true"
       className={cn(
-        'mb-1 grid items-center gap-3 px-2.5 pb-1 font-glaze-mono text-2xs text-glaze-n500 tabular-nums',
+        'mb-1 grid items-center gap-3 px-2.5 pb-1 font-glaze-mono text-2xs text-glaze-n600 tabular-nums',
         TRACE_ROW_GRID,
         className,
       )}
@@ -206,6 +206,7 @@ export interface AiTraceSpanProps extends Omit<React.ComponentProps<'button'>, '
   durationMs: number
   /** Untraced wait gap before the span (ms), rendered as a hatched placeholder */
   gapBeforeMs?: number
+  /** Span state; running pulses and error turns red */
   status?: AiTraceSpanStatus
   /** Extra metric on the right, e.g. tokens or cost */
   meta?: React.ReactNode
@@ -332,7 +333,7 @@ export function AiTraceSpan({
             {status === 'error' ? (
               <span className="truncate font-semibold text-glaze-coral-700">失败</span>
             ) : meta ? (
-              <span className="hidden truncate text-glaze-n500 sm:inline">{meta}</span>
+              <span className="hidden truncate text-glaze-n600 sm:inline">{meta}</span>
             ) : null}
             <span
               className={cn(

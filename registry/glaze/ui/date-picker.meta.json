@@ -1,0 +1,102 @@
+{
+  "title": "DatePicker",
+  "cnTitle": "日期选择",
+  "category": "datetime",
+  "kind": "base-ui",
+  "baseUiSlug": "popover",
+  "baseUiPackage": "@base-ui/react/popover",
+  "description": {
+    "zh": "选一天或一段日期，可弹出，也可放在页面上。",
+    "en": "Picks a day or a range of days, in a popup or on the page."
+  },
+  "parts": [
+    "DatePicker",
+    "DateRangePicker",
+    "DatePickerTrigger",
+    "DatePickerValue",
+    "DatePickerContent",
+    "DatePickerCalendar",
+    "DatePickerPresets",
+    "DatePickerPreset",
+    "DatePickerClear"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "日历弹层已打开，在 Trigger 上",
+      "en": "Present on the trigger while the popup is open"
+    },
+    {
+      "attr": "data-placeholder",
+      "zh": "还没有选日期，在 Value 上",
+      "en": "Present on the value while no date is selected"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin"
+  ],
+  "whenToUse": [
+    {
+      "zh": "表单里点开日历，选一天或一段日期",
+      "en": "Form field that opens a calendar for a day or a range of days"
+    },
+    {
+      "zh": "日历旁要有「今天」「近 7 天」这类快捷选项",
+      "en": "The calendar comes with shortcuts such as Today or Last 7 days"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "week-picker",
+      "zh": "按整周选择",
+      "en": "Whole weeks"
+    },
+    {
+      "slug": "month-picker",
+      "zh": "按整月选择",
+      "en": "Whole months"
+    },
+    {
+      "slug": "quarter-picker",
+      "zh": "按季度选择",
+      "en": "Quarters"
+    },
+    {
+      "slug": "year-picker",
+      "zh": "按年选择",
+      "en": "Years"
+    },
+    {
+      "slug": "calendar",
+      "zh": "只要一张日历，不需要弹出、清除和快捷选项",
+      "en": "Just the month grid, without a popup, clearing, or shortcuts"
+    },
+    {
+      "slug": "select",
+      "zh": "只在几个固定区间里挑（近 7 天、近 30 天）",
+      "en": "Picking from fixed presets (Last 7 days / Last 30 days)"
+    },
+    {
+      "slug": "time-field",
+      "zh": "填写几点几分",
+      "en": "Entering a time of day"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "↑ / ↓ / ← / →",
+      "zh": "在日期间移动",
+      "en": "Move between dates"
+    },
+    {
+      "key": "Enter / Space",
+      "zh": "选中",
+      "en": "Select"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭弹层",
+      "en": "Close the popup"
+    }
+  ]
+}

@@ -52,7 +52,7 @@ function DiffReviewActionsDemo() {
 const demo: ComponentDemoGroup = {
   hero: {
     render: () => (
-      <AiDiffReview filePath="src/services/orders.ts" additions={3} deletions={1} className="max-w-xl">
+      <AiDiffReview filePath="src/services/orders.ts" additions={2} deletions={1} className="max-w-xl">
         <AiDiffReviewHeader />
         <AiDiffReviewHunk>
           <AiDiffReviewHunkHeader>
@@ -77,6 +77,13 @@ const demo: ComponentDemoGroup = {
   AiDiffReviewHunkHeader,
   AiDiffReviewHunkTitle,
 } from '@/components/ui/ai-diff-review'
+
+const patch = \`  const rows = await db.orders.findMany({
+-   where: { userId },
++   where: { userId, createdAt: { gte: since } },
++   orderBy: { createdAt: 'desc' },
+    take: 20,
+  })\`
 
 export function Example() {
   return (
@@ -113,6 +120,18 @@ import {
   type AiDiffDecision,
 } from '@/components/ui/ai-diff-review'
 import { HueTag } from '@/components/ui/hue-tag'
+
+const hunk1 = \`- const burstLimit = 40
++ const burstLimit = 120
++ const windowMs = 60_000\`
+
+const hunk2 = \`  if (exceeded) {
+-   return new Response('Too Many Requests', { status: 429 })
++   return new Response('Too Many Requests', {
++     status: 429,
++     headers: { 'Retry-After': '30' },
++   })
+  }\`
 
 export function Example() {
   const [d1, setD1] = React.useState<AiDiffDecision>('accepted')

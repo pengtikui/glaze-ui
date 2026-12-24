@@ -15,12 +15,12 @@ import {
 } from 'date-fns'
 import { zhCN } from 'date-fns/locale'
 import {
-  ArrowCounterClockwise,
-  ArrowLineRight,
-  CaretLeft,
-  CaretRight,
-  Check,
-  Warning,
+  ArrowCounterClockwiseIcon,
+  ArrowLineRightIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  CheckIcon,
+  WarningIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -37,6 +37,7 @@ import { ScrubSlider, ScrubSliderInput, ScrubSliderLabel } from '@/components/ui
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile } from '@/components/ui/tile'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface GanttTask {
@@ -64,15 +65,21 @@ export interface GanttTask {
 
 export type GanttScale = 'day' | 'week' | 'month' | 'quarter'
 
+export type GanttBlockChangeEventDetails = ChangeEventDetails<
+  'item-press' | 'drag' | 'track-press' | 'keyboard' | 'input-change' | 'none'
+>
+
 export interface GanttBlockProps extends Omit<React.ComponentProps<'section'>, 'title' | 'onChange'> {
   /** Block title */
   title?: string
   /** Subtitle; a count of tasks, finished tasks and conflicts by default */
   subtitle?: string
-  /** Initial tasks, in the order of the rows */
+  /** Tasks in the order of the rows; pass it together with onTasksChange to control the list */
   tasks?: GanttTask[]
-  /** Called with every task after one is moved, resized or edited */
-  onTasksChange?: (tasks: GanttTask[]) => void
+  /** Tasks the chart starts with when it manages the list itself */
+  defaultTasks?: GanttTask[]
+  /** Called with every task after one is moved, resized or edited, or a change is undone */
+  onTasksChange?: (tasks: GanttTask[], eventDetails: GanttBlockChangeEventDetails) => void
   /** Initial time scale */
   defaultScale?: GanttScale
   /** Day marked as today; the current date by default */
@@ -292,6 +299,10 @@ function applyChange(tasks: GanttTask[], { id, mode, days }: TaskChange): GanttT
   })
 }
 
+function withProgress(tasks: GanttTask[], id: string, progress: number): GanttTask[] {
+  return tasks.map((task) => (task.id === id ? { ...task, progress } : task))
+}
+
 /** Gives every group the dates and progress of what it holds */
 function summarize(tasks: GanttTask[]): GanttTask[] {
   const children = new Map<string, GanttTask[]>()
@@ -395,7 +406,8 @@ const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce
 export function GanttBlock({
   title = '门店小程序改版',
   subtitle,
-  tasks: initialTasks = DEFAULT_TASKS,
+  tasks: tasksProp,
+  defaultTasks = DEFAULT_TASKS,
   onTasksChange,
   defaultScale = 'week',
   today: todayProp,
@@ -404,11 +416,17 @@ export function GanttBlock({
   className,
   ...props
 }: GanttBlockProps) {
-  const [tasks, setTasks] = React.useState(initialTasks)
+  const [tasks, setTasks] = useControllableState<GanttTask[], GanttBlockChangeEventDetails>(
+    tasksProp,
+    defaultTasks,
+    onTasksChange,
+  )
   const [history, setHistory] = React.useState<GanttTask[][]>([])
   const [scale, setScale] = React.useState<GanttScale>(defaultScale)
   const [collapsed, setCollapsed] = React.useState<ReadonlySet<string>>(new Set())
   const [draft, setDraft] = React.useState<TaskChange | null>(null)
+  // Progress shown while its slider moves; the list is written once, when the slider is let go
+  const [progressDraft, setProgressDraft] = React.useState<{ id: string; progress: number } | null>(null)
   const [hoveredId, setHoveredId] = React.useState<string | null>(null)
   const [editing, setEditing] = React.useState<{ id: string; open: boolean } | null>(null)
   const [message, setMessage] = React.useState('')
@@ -422,11 +440,11 @@ export function GanttBlock({
   /** Day in the middle of the view; it stays there when the scale or the range changes */
   const centerRef = React.useRef<number | null>(null)
   const draggedRef = React.useRef(false)
-  const beforeEditRef = React.useRef<GanttTask[] | null>(null)
 
   const { pixels, snap, margin, upper, lower, showOffDays } = SCALES[scale]
 
-  const shown = summarize(draft ? applyChange(tasks, draft) : tasks)
+  const pending = progressDraft ? withProgress(tasks, progressDraft.id, progressDraft.progress) : tasks
+  const shown = summarize(draft ? applyChange(pending, draft) : pending)
   const byId = new Map(shown.map((task) => [task.id, task]))
   const parentIds = new Set(shown.map((task) => task.parentId))
   const getDepth = (task: GanttTask): number => {
@@ -486,30 +504,25 @@ export function GanttBlock({
     if (todayDay !== null && todayDay <= lastTaskDay) scrollToDay(todayDay, 'instant')
   }, [todayDay])
 
-  function commit(next: GanttTask[], announcement: string, previous = tasks) {
-    setTasks(next)
-    setHistory((items) => [...items, previous])
+  /** Writes the list, with every group carrying the dates and progress of its tasks */
+  function commit(next: GanttTask[], announcement: string, eventDetails: GanttBlockChangeEventDetails) {
+    if (!setTasks(summarize(next), eventDetails)) return
+    setHistory((items) => [...items, tasks])
     setMessage(announcement)
-    onTasksChange?.(summarize(next))
   }
 
-  function changeTask(change: TaskChange) {
+  function changeTask(change: TaskChange, eventDetails: GanttBlockChangeEventDetails) {
     const next = applyChange(tasks, change)
     const task = summarize(next).find((item) => item.id === change.id)
-    if (task) commit(next, `${task.name}，${formatDates(task)}`)
+    if (task) commit(next, `${task.name}，${formatDates(task)}`, eventDetails)
   }
 
-  function updateProgress(id: string, progress: number) {
-    return tasks.map((task) => (task.id === id ? { ...task, progress } : task))
-  }
-
-  function undo() {
+  function undo(event: React.MouseEvent) {
     const previous = history.at(-1)
     if (!previous) return
-    setTasks(previous)
+    if (!setTasks(summarize(previous), createChangeEventDetails('item-press', event))) return
     setHistory(history.slice(0, -1))
     setMessage('已撤销')
-    onTasksChange?.(summarize(previous))
   }
 
   function toggleGroup(id: string) {
@@ -553,16 +566,16 @@ export function GanttBlock({
       pointerX = next.clientX
       update()
     }
-    const finish = (save: boolean) => {
+    const finish = (save: boolean, last?: PointerEvent) => {
       cancelAnimationFrame(frame)
       target.removeEventListener('pointermove', move)
       target.removeEventListener('pointerup', drop)
       target.removeEventListener('pointercancel', cancel)
       window.removeEventListener('keydown', cancelWithKey, true)
       setDraft(null)
-      if (save && days) changeTask({ id, mode, days })
+      if (save && days) changeTask({ id, mode, days }, createChangeEventDetails('drag', last))
     }
-    const drop = () => finish(true)
+    const drop = (last: PointerEvent) => finish(true, last)
     const cancel = () => finish(false)
     const cancelWithKey = (next: KeyboardEvent) => {
       if (next.key !== 'Escape') return
@@ -590,8 +603,9 @@ export function GanttBlock({
     event.preventDefault()
     const canResize = task.type !== 'milestone' && !parentIds.has(task.id)
     const days = event.key === 'ArrowLeft' ? -snap : snap
-    if (event.shiftKey && canResize) changeTask({ id: task.id, mode: 'end', days })
-    else if (!event.shiftKey) changeTask({ id: task.id, mode: 'move', days })
+    const eventDetails = createChangeEventDetails('keyboard', event)
+    if (event.shiftKey && canResize) changeTask({ id: task.id, mode: 'end', days }, eventDetails)
+    else if (!event.shiftKey) changeTask({ id: task.id, mode: 'move', days }, eventDetails)
   }
 
   const activeId = draft?.id ?? (editing?.open ? editing.id : hoveredId)
@@ -642,7 +656,7 @@ export function GanttBlock({
                 onClick={undo}
                 className="w-8 px-0"
               >
-                <ArrowCounterClockwise size={15} weight="bold" />
+                <ArrowCounterClockwiseIcon size={15} weight="bold" />
               </Button>
             )}
             <ButtonGroup aria-label="时间范围">
@@ -653,7 +667,7 @@ export function GanttBlock({
                 onClick={() => scrollerRef.current?.scrollBy({ left: -getViewWidth() * 0.8, behavior: isReducedMotion() ? 'instant' : 'smooth' })}
                 className="px-2.5"
               >
-                <CaretLeft size={14} weight="bold" />
+                <CaretLeftIcon size={14} weight="bold" />
               </Button>
               <Button
                 size="sm"
@@ -670,7 +684,7 @@ export function GanttBlock({
                 onClick={() => scrollerRef.current?.scrollBy({ left: getViewWidth() * 0.8, behavior: isReducedMotion() ? 'instant' : 'smooth' })}
                 className="px-2.5"
               >
-                <CaretRight size={14} weight="bold" />
+                <CaretRightIcon size={14} weight="bold" />
               </Button>
             </ButtonGroup>
             <SegmentedControl
@@ -804,7 +818,7 @@ export function GanttBlock({
                             onClick={() => toggleGroup(task.id)}
                             className="glaze-hit-area flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n600 [--glaze-hit-size:32px] glaze-focus hover:bg-glaze-n100 hover:text-glaze-n900"
                           >
-                            <CaretRight
+                            <CaretRightIcon
                               size={12}
                               weight="bold"
                               className={cn('transition-transform duration-150', !collapsed.has(task.id) && 'rotate-90')}
@@ -824,7 +838,7 @@ export function GanttBlock({
                           {task.name}
                         </button>
                         {blocked && (
-                          <Warning
+                          <WarningIcon
                             size={14}
                             weight="fill"
                             aria-label="和前面的任务冲突"
@@ -900,7 +914,7 @@ export function GanttBlock({
                                 >
                                   <span className="truncate">{task.name}</span>
                                   {progress === 100 && measureLabel(task.name) + 16 < width && (
-                                    <Check size={12} weight="bold" className="shrink-0" />
+                                    <CheckIcon size={12} weight="bold" className="shrink-0" />
                                   )}
                                 </span>
                               )}
@@ -976,7 +990,10 @@ export function GanttBlock({
 
       <Popover
         open={!!edited && !!editing?.open}
-        onOpenChange={(open) => setEditing((current) => current && { ...current, open })}
+        onOpenChange={(open) => {
+          setEditing((current) => current && { ...current, open })
+          if (!open) setProgressDraft(null)
+        }}
       >
         <PopoverContent
           anchor={() => (editing ? (barRefs.current.get(editing.id) ?? null) : null)}
@@ -994,8 +1011,12 @@ export function GanttBlock({
                   <DatePicker
                     value={edited.start}
                     format="M 月 d 日"
-                    onValueChange={(date) => {
-                      if (date) changeTask({ id: edited.id, mode: 'move', days: toDay(date) - toDay(edited.start) })
+                    onValueChange={(date, eventDetails) => {
+                      if (!date) return
+                      changeTask(
+                        { id: edited.id, mode: 'move', days: toDay(date) - toDay(edited.start) },
+                        createChangeEventDetails('item-press', eventDetails.event),
+                      )
                     }}
                   >
                     <DatePickerTrigger aria-label="开始日期" className="min-w-0 flex-1">
@@ -1009,8 +1030,12 @@ export function GanttBlock({
                     <DatePicker
                       value={edited.end}
                       format="M 月 d 日"
-                      onValueChange={(date) => {
-                        if (date) changeTask({ id: edited.id, mode: 'end', days: toDay(date) - toDay(edited.end) })
+                      onValueChange={(date, eventDetails) => {
+                        if (!date) return
+                        changeTask(
+                          { id: edited.id, mode: 'end', days: toDay(date) - toDay(edited.end) },
+                          createChangeEventDetails('item-press', eventDetails.event),
+                        )
                       }}
                     >
                       <DatePickerTrigger aria-label="结束日期" className="min-w-0 flex-1">
@@ -1027,17 +1052,14 @@ export function GanttBlock({
                     value={edited.progress ?? 0}
                     step={5}
                     format={{ style: 'unit', unit: 'percent' }}
-                    onValueChange={(progress) => {
-                      beforeEditRef.current ??= tasks
-                      setTasks(updateProgress(edited.id, progress))
-                    }}
-                    onValueCommitted={(progress) => {
+                    onValueChange={(progress) => setProgressDraft({ id: edited.id, progress })}
+                    onValueCommitted={(progress, eventDetails) => {
+                      setProgressDraft(null)
                       commit(
-                        updateProgress(edited.id, progress),
+                        withProgress(tasks, edited.id, progress),
                         `${edited.name}，完成 ${progress}%`,
-                        beforeEditRef.current ?? tasks,
+                        createChangeEventDetails(eventDetails.reason, eventDetails.event),
                       )
-                      beforeEditRef.current = null
                     }}
                   >
                     <ScrubSliderLabel>进度</ScrubSliderLabel>
@@ -1051,9 +1073,15 @@ export function GanttBlock({
                   <Button
                     size="sm"
                     variant="danger"
-                    onClick={() => commit(resolveConflicts(tasks, edited.id), `${edited.name}已顺延`)}
+                    onClick={(event) =>
+                      commit(
+                        resolveConflicts(tasks, edited.id),
+                        `${edited.name}已顺延`,
+                        createChangeEventDetails('item-press', event),
+                      )
+                    }
                   >
-                    <ArrowLineRight size={14} weight="bold" />
+                    <ArrowLineRightIcon size={14} weight="bold" />
                     顺延
                   </Button>
                 </div>

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "topology-edge-demo",
+  "type": "registry:component",
+  "title": "TopologyEdge examples",
+  "description": "Usage examples for TopologyEdge: basic usage; Direction and line styles; Custom edge parts and disabled state.",
+  "dependencies": [
+    "@xyflow/react"
+  ],
+  "registryDependencies": [
+    "@glaze/style",
+    "@glaze/topology",
+    "@glaze/topology-canvas",
+    "@glaze/topology-edge"
+  ],
+  "categories": [
+    "examples",
+    "topology"
+  ],
+  "files": [
+    {
+      "path": "examples/topology-edge/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/topology-edge/usage.tsx",
+      "content": "import { TopologyCanvas } from '@/components/ui/topology-canvas'\nimport type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'\n\nconst nodes: TopologyFlowNode[] = [\n  { id: 's1', type: 'topologyNode', position: { x: 20, y: 20 }, data: { label: 'Core router', subtitle: '192.168.1.1', kind: 'router', hue: 'sky' } },\n  { id: 't1', type: 'topologyNode', position: { x: 330, y: 20 }, data: { label: 'Aggregation switch', subtitle: 'SFP+ OK', kind: 'switch', hue: 'aqua' } },\n  { id: 's2', type: 'topologyNode', position: { x: 20, y: 120 }, data: { label: 'Order service', subtitle: 'AZ-A', kind: 'service', hue: 'accent' } },\n  { id: 't2', type: 'topologyNode', position: { x: 330, y: 120 }, data: { label: 'Primary database', subtitle: 'High write latency', kind: 'database', hue: 'peach', status: 'warning' } },\n  { id: 's3', type: 'topologyNode', position: { x: 20, y: 220 }, data: { label: 'Backup ISP WAN2', subtitle: 'Hot standby', kind: 'internet', hue: 'mint' } },\n  { id: 't3', type: 'topologyNode', position: { x: 330, y: 220 }, data: { label: 'Edge firewall', subtitle: 'Down', kind: 'firewall', hue: 'coral', status: 'error' } },\n]\n\nconst edges: TopologyFlowEdge[] = [\n  { id: 'ed-1', source: 's1', target: 't1', type: 'topologyEdge', data: { label: '10GbE · 0.2ms', status: 'normal', animated: true } },\n  { id: 'ed-2', source: 's2', target: 't2', type: 'topologyEdge', data: { label: 'SQL · 68ms', status: 'warning', curve: 'bezier', animated: true } },\n  { id: 'ed-3', source: 's3', target: 't3', type: 'topologyEdge', data: { label: 'Packet loss 100%', status: 'error', dashed: true, animated: true } },\n]\n\nexport function Example() {\n  return (\n    <div className=\"h-[320px] w-full overflow-hidden rounded-inner\">\n      <TopologyCanvas nodes={nodes} edges={edges} density=\"compact\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/topology-edge/direction.tsx",
+      "type": "registry:component",
+      "target": "components/examples/topology-edge/direction.tsx",
+      "content": "import { TopologyCanvas } from '@/components/ui/topology-canvas'\nimport type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'\n\nconst nodes: TopologyFlowNode[] = [\n  { id: 'l-gw', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'API Gateway', kind: 'gateway', hue: 'sky' } },\n  { id: 'l-pg', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Primary DB', kind: 'database' } },\n  { id: 'l-replica', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Read replica', kind: 'database', hue: 'aqua' } },\n  { id: 'l-sw', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Core switch', kind: 'switch' } },\n  { id: 'l-nas', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Storage', kind: 'nas' } },\n  { id: 'l-ap', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: '2F AP', kind: 'ap' } },\n  { id: 'l-cam', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Entrance camera', kind: 'camera' } },\n]\n\nconst edges: TopologyFlowEdge[] = [\n  // Arrow at the target end by default\n  { id: 'le-1', source: 'l-gw', target: 'l-pg', type: 'topologyEdge', data: { label: 'One-way' } },\n  { id: 'le-2', source: 'l-pg', target: 'l-replica', type: 'topologyEdge', data: { label: 'Two-way sync', bidirectional: true } },\n  // Remove arrows for undirected links like cables\n  { id: 'le-3', source: 'l-sw', target: 'l-nas', type: 'topologyEdge', data: { label: '10GbE', arrow: false, curve: 'straight' } },\n  { id: 'le-4', source: 'l-sw', target: 'l-ap', type: 'topologyEdge', data: { label: '2.5GbE', arrow: false, curve: 'straight' } },\n  { id: 'le-5', source: 'l-sw', target: 'l-cam', type: 'topologyEdge', data: { label: 'PoE', arrow: false, curve: 'straight', animated: false } },\n]\n\nexport function Example() {\n  return (\n    <div className=\"h-[340px] w-full overflow-hidden rounded-inner\">\n      <TopologyCanvas nodes={nodes} edges={edges} density=\"compact\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/topology-edge/custom-edge-and-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/topology-edge/custom-edge-and-disabled.tsx",
+      "content": "import { BaseEdge, getSmoothStepPath } from '@xyflow/react'\nimport { TopologyCanvas } from '@/components/ui/topology-canvas'\nimport {\n  TopologyEdgeArrow,\n  TopologyEdgeLabel,\n  useTopologyEdgeState,\n  type TopologyEdgeProps,\n} from '@/components/ui/topology-edge'\nimport type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'\n\nfunction CustomBandwidthEdge(props: TopologyEdgeProps) {\n  const { id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data, selected } = props\n  const state = useTopologyEdgeState(id, { selected, status: data?.status })\n  const [edgePath, labelX, labelY] = getSmoothStepPath({\n    sourceX,\n    sourceY,\n    sourcePosition,\n    targetX,\n    targetY,\n    targetPosition,\n    borderRadius: 16,\n  })\n  const angle = Math.atan2(targetY - sourceY, targetX - sourceX) * (180 / Math.PI)\n\n  return (\n    <>\n      <BaseEdge\n        id={id}\n        path={edgePath}\n        style={{\n          stroke: state.stroke,\n          strokeWidth: state.selected ? 2.5 : 1.75,\n          opacity: state.dimmed ? 0.2 : 1,\n          strokeDasharray: state.status === 'disabled' ? '5 5' : undefined,\n        }}\n      />\n      <TopologyEdgeArrow x={targetX} y={targetY} angle={angle} stroke={state.stroke} />\n      <TopologyEdgeLabel\n        x={labelX}\n        y={labelY}\n        status={state.status}\n        selected={state.selected}\n        dimmed={state.dimmed}\n      >\n        {data?.label ?? data?.bandwidth ?? data?.protocol ?? 'link'}\n      </TopologyEdgeLabel>\n    </>\n  )\n}\n\nconst edgeTypes = { customBandwidth: CustomBandwidthEdge }\n\nconst nodes: TopologyFlowNode[] = [\n  { id: 'ce-a', type: 'topologyNode', position: { x: 20, y: 40 }, data: { label: 'Ingress load balancer', kind: 'load-balancer', hue: 'sky' } },\n  { id: 'ce-b', type: 'topologyNode', position: { x: 340, y: 20 }, data: { label: 'Primary cluster service', kind: 'service', hue: 'accent' } },\n  { id: 'ce-c', type: 'topologyNode', position: { x: 340, y: 150 }, data: { label: 'Retired standby DB', kind: 'database', status: 'disabled' } },\n]\n\nconst edges: TopologyFlowEdge[] = [\n  { id: 'ce-1', source: 'ce-a', target: 'ce-b', type: 'customBandwidth', data: { label: 'Custom edge · 20GbE', status: 'info' } },\n  { id: 'ce-2', source: 'ce-a', target: 'ce-c', type: 'topologyEdge', data: { bandwidth: '10GbE', latency: '4ms', status: 'disabled' } },\n]\n\nexport function Example() {\n  return (\n    <div className=\"h-[280px] w-full overflow-hidden rounded-inner\">\n      <TopologyCanvas nodes={nodes} edges={edges} edgeTypes={edgeTypes} density=\"compact\" />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

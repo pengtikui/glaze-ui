@@ -1,0 +1,29 @@
+{
+  "title": "Kbd",
+  "cnTitle": "快捷键",
+  "category": "labels",
+  "kind": "primitive",
+  "description": {
+    "zh": "展示按键或组合键的标签，快捷键由应用绑定。",
+    "en": "A label for keys and key combinations. Bind shortcuts in your app."
+  },
+  "parts": [
+    "Kbd",
+    "KbdGroup"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-variant",
+      "zh": "外观（soft | raised | ghost）",
+      "en": "Visual style (soft | raised | ghost)"
+    },
+    {
+      "attr": "data-size",
+      "zh": "尺寸（sm | md）",
+      "en": "Size preset (sm | md)"
+    }
+  ],
+  "cssVars": [
+    "--glaze-shadow-subtle"
+  ]
+}

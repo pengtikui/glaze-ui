@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Heart } from '@phosphor-icons/react'
+import { HeartIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
@@ -7,15 +7,19 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
 export interface BookQuoteCardProps extends CardTileProps {
+  /** Text of the quote */
   quote: string
   /** Part of the quote to run a marker over */
   highlight?: string
+  /** Book title, without title marks */
   book: string
+  /** Author of the book, omit to hide */
   author?: string
   /** Page the quote is on */
   page?: number
   /** Whether it is a favorite at first */
   defaultLiked?: boolean
+  /** Called with the new state when the heart button is toggled */
   onLikedChange?: (liked: boolean) => void
 }
 
@@ -60,7 +64,7 @@ export function BookQuoteCard({
           {[`《${book}》`, author, page && `第 ${page} 页`].filter(Boolean).join(' · ')}
         </span>
         <span className="flex">
-          <CopyButton size="icon" variant={button} value={`${quote}\n——《${book}》`} label="复制" className="text-inherit" />
+          <CopyButton size="icon" variant={button} value={`${quote}\n——《${book}》`} className="text-inherit" />
           <Button
             size="icon"
             variant={button}
@@ -72,7 +76,7 @@ export function BookQuoteCard({
               onLikedChange?.(!liked)
             }}
           >
-            <Heart size={18} weight={liked ? 'fill' : 'regular'} />
+            <HeartIcon size={18} weight={liked ? 'fill' : 'regular'} />
           </Button>
         </span>
       </footer>

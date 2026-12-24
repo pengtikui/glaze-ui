@@ -1,0 +1,80 @@
+{
+  "title": "WeekPicker",
+  "cnTitle": "周选择",
+  "category": "datetime",
+  "kind": "base-ui",
+  "baseUiSlug": "popover",
+  "baseUiPackage": "@base-ui/react/popover",
+  "description": {
+    "zh": "在日历里选一整周，或连续几周。",
+    "en": "Picks a whole week or several in a row."
+  },
+  "parts": [
+    "WeekPicker",
+    "WeekRangePicker",
+    "WeekPickerTrigger",
+    "WeekPickerValue",
+    "WeekPickerContent",
+    "WeekPickerCalendar",
+    "WeekPickerPresets",
+    "WeekPickerPreset",
+    "WeekPickerClear"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "日历弹层已打开，在 Trigger 上",
+      "en": "Present on the trigger while the popup is open"
+    },
+    {
+      "attr": "data-placeholder",
+      "zh": "还没有选择，在 Value 上",
+      "en": "Present on the value while nothing is selected"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin",
+    "--cal-cell",
+    "--cal-accent",
+    "--cal-accent-ink",
+    "--cal-range-bg",
+    "--cal-range-ink",
+    "--cal-today-bg",
+    "--cal-today-ink"
+  ],
+  "whenToUse": [
+    {
+      "zh": "周报、排班、考勤按整周选择",
+      "en": "Weekly reports, shift plans, and timesheets"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "date-picker",
+      "zh": "选具体某一天，或任意起止日期",
+      "en": "One day, or a range with any start and end"
+    },
+    {
+      "slug": "month-picker",
+      "zh": "按整月选择",
+      "en": "Whole months"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "↑ / ↓",
+      "zh": "移到上一周或下一周",
+      "en": "Move to the previous or next week"
+    },
+    {
+      "key": "Enter / Space",
+      "zh": "选中这一周",
+      "en": "Select the week"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭弹层",
+      "en": "Close the popup"
+    }
+  ]
+}

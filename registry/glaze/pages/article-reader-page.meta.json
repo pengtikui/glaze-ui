@@ -1,0 +1,33 @@
+{
+  "slug": "article-reader",
+  "exportName": "ArticleReaderPage",
+  "index": "21",
+  "title": {
+    "zh": "文章阅读",
+    "en": "Article Reader"
+  },
+  "badge": "READ.POST",
+  "tone": "mint",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "site",
+  "fullBleed": true,
+  "description": {
+    "zh": "长文排版、目录与阅读进度。",
+    "en": "Long-form article with table of contents and reading progress."
+  },
+  "highlights": [
+    {
+      "zh": "目录跟随滚动高亮",
+      "en": "Contents follow the scroll position"
+    },
+    {
+      "zh": "三档字号",
+      "en": "Three text sizes"
+    },
+    {
+      "zh": "正文可插入图表和表格",
+      "en": "Charts and tables inside the text"
+    }
+  ]
+}

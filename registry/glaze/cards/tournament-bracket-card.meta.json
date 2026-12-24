@@ -1,0 +1,13 @@
+{
+  "code": "F24",
+  "componentName": "TournamentBracketCard",
+  "name": {
+    "zh": "淘汰赛对阵",
+    "en": "Tournament Bracket"
+  },
+  "slots": {
+    "zh": "各轮对阵与比分 · 晋级连线 · 冠军",
+    "en": "Matches and scores by round · lines to the next round · champion"
+  },
+  "domain": "health"
+}

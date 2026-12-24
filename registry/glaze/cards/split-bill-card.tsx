@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Check } from '@phosphor-icons/react'
+import { CheckIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -11,7 +11,9 @@ export interface SplitBillCardProps extends CardTileProps {
   title: string
   /** Date or place */
   subtitle?: string
+  /** People sharing the bill, with their amounts and whether they paid */
   people: SplitBillPerson[]
+  /** Currency symbol shown before amounts */
   currency?: string
   /** Called when someone is reminded to pay */
   onRemind?: (person: SplitBillPerson) => void
@@ -75,7 +77,7 @@ export function SplitBillCard({
             <span className="text-sm">{money(p.amount)}</span>
             {p.paid ? (
               <span className="flex w-16 items-center justify-end gap-1 text-xs text-(--tile-soft)">
-                <Check size={14} weight="bold" aria-hidden />
+                <CheckIcon size={14} weight="bold" aria-hidden />
                 已付
               </span>
             ) : (

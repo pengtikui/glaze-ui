@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "direction-provider-demo",
+  "type": "registry:component",
+  "title": "DirectionProvider examples",
+  "description": "Usage examples for DirectionProvider: basic usage; RTL support; Direction comparison.",
+  "registryDependencies": [
+    "@glaze/direction-provider",
+    "@glaze/input",
+    "@glaze/progress",
+    "@glaze/slider",
+    "@glaze/switch",
+    "@glaze/tabs"
+  ],
+  "categories": [
+    "examples",
+    "layout"
+  ],
+  "files": [
+    {
+      "path": "examples/direction-provider/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/direction-provider/usage.tsx",
+      "content": "import * as React from 'react'\nimport { DirectionProvider } from '@/components/ui/direction-provider'\nimport { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'\nimport { Switch } from '@/components/ui/switch'\n\nexport function Example() {\n  const [rtl, setRtl] = React.useState(false)\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Switch checked={rtl} onCheckedChange={setRtl} />\n        Right to left\n      </label>\n      <DirectionProvider direction={rtl ? 'rtl' : 'ltr'}>\n        <div dir={rtl ? 'rtl' : 'ltr'}>\n          <Slider defaultValue={62}>\n            <div className=\"flex items-center justify-between\">\n              <SliderLabel>Volume</SliderLabel>\n              <SliderValue>{([value]) => `${value}%`}</SliderValue>\n            </div>\n            <SliderControl />\n          </Slider>\n        </div>\n      </DirectionProvider>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/direction-provider/multi-components-rtl.tsx",
+      "type": "registry:component",
+      "target": "components/examples/direction-provider/multi-components-rtl.tsx",
+      "content": "import { DirectionProvider } from '@/components/ui/direction-provider'\nimport { Input } from '@/components/ui/input'\nimport { Progress, ProgressValue } from '@/components/ui/progress'\nimport { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'\n\nexport function Example() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\" className=\"flex flex-col gap-4\">\n        <Tabs defaultValue=\"a\">\n          <TabsList>\n            <TabsTrigger value=\"a\">لوحة التحكم</TabsTrigger>\n            <TabsTrigger value=\"b\">التحليلات</TabsTrigger>\n          </TabsList>\n        </Tabs>\n        <Input placeholder=\"ابحث...\" />\n        <Progress value={74}>\n          <ProgressValue />\n        </Progress>\n      </div>\n    </DirectionProvider>\n  )\n}\n"
+    },
+    {
+      "path": "examples/direction-provider/side-by-side-override.tsx",
+      "type": "registry:component",
+      "target": "components/examples/direction-provider/side-by-side-override.tsx",
+      "content": "import { DirectionProvider } from '@/components/ui/direction-provider'\nimport { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-2 gap-4\">\n      <DirectionProvider direction=\"ltr\">\n        <Slider dir=\"ltr\" defaultValue={70}>\n          <div className=\"flex items-center justify-between\">\n            <SliderLabel>Progress</SliderLabel>\n            <SliderValue />\n          </div>\n          <SliderControl />\n        </Slider>\n      </DirectionProvider>\n      <DirectionProvider direction=\"rtl\">\n        <Slider dir=\"rtl\" defaultValue={70}>\n          <div className=\"flex items-center justify-between\">\n            <SliderLabel>التقدم</SliderLabel>\n            <SliderValue />\n          </div>\n          <SliderControl />\n        </Slider>\n      </DirectionProvider>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "exportName": "FinanceChartAnalysisBlock",
+  "title": {
+    "zh": "K 线分析",
+    "en": "Candlestick Analysis"
+  },
+  "category": "finance",
+  "tone": "sky-dark",
+  "description": {
+    "zh": "深色 K 线图，带均线、成交量和价格提醒。",
+    "en": "A dark candlestick chart with averages, volume and price alerts."
+  },
+  "highlights": [
+    {
+      "zh": "拖动提醒线",
+      "en": "Draggable alert lines"
+    },
+    {
+      "zh": "切换均线",
+      "en": "Moving averages"
+    },
+    {
+      "zh": "股票切换",
+      "en": "Symbol switcher"
+    }
+  ]
+}

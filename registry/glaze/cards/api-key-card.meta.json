@@ -1,0 +1,13 @@
+{
+  "code": "W52",
+  "componentName": "ApiKeyCard",
+  "name": {
+    "zh": "API 密钥",
+    "en": "API Key"
+  },
+  "slots": {
+    "zh": "掩码密钥显隐 · 一键复制 · 作用域 · 轮换按钮",
+    "en": "Masked key reveal · one-click copy · scopes · rotate button"
+  },
+  "domain": "ops"
+}

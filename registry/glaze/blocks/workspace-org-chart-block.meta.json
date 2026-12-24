@@ -1,0 +1,27 @@
+{
+  "exportName": "WorkspaceOrgChartBlock",
+  "title": {
+    "zh": "组织架构",
+    "en": "Org Chart"
+  },
+  "category": "workspace",
+  "tone": "sky",
+  "description": {
+    "zh": "按汇报关系展开的公司组织架构图。",
+    "en": "A company org chart laid out by reporting line."
+  },
+  "highlights": [
+    {
+      "zh": "展开下属",
+      "en": "Expandable teams"
+    },
+    {
+      "zh": "搜索同事",
+      "en": "People search"
+    },
+    {
+      "zh": "缩放拖动",
+      "en": "Zoom and pan"
+    }
+  ]
+}

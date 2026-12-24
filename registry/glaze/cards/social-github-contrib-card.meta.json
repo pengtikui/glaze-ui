@@ -1,0 +1,13 @@
+{
+  "code": "W34",
+  "componentName": "SocialGithubContribCard",
+  "name": {
+    "zh": "GitHub 提交记录",
+    "en": "GitHub Contributions"
+  },
+  "slots": {
+    "zh": "7×18 绿阶贡献热力图 · 连续提交 · 语言条与 Follow",
+    "en": "7×18 contribution heatmap · streak · language bar and follow button"
+  },
+  "domain": "social"
+}

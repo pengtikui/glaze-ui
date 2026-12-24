@@ -5,7 +5,8 @@ import {
   type QuestionnaireItemStatus,
   type QuestionnaireShortcutMode,
 } from '@shadcn/react/questionnaire'
-import { Check } from '@phosphor-icons/react'
+import { mergeProps } from '@base-ui/react/merge-props'
+import { CheckIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -254,14 +255,14 @@ export function QuestionnaireChoice({ className, children, ...props }: Questionn
         data-slot="questionnaire-choice-indicator"
         aria-hidden="true"
         className={cn(
-          'inline-flex size-5 shrink-0 items-center justify-center rounded-md border-[1.5px] border-glaze-n400 bg-glaze-n0 text-glaze-on-inverse',
+          'inline-flex size-5 shrink-0 items-center justify-center rounded-thumb border-[1.5px] border-glaze-n400 bg-glaze-n0 text-glaze-on-inverse',
           'transition-[background-color,border-color] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
           'group-data-[type=radio]/questionnaire-choice:rounded-full',
           'group-data-invalid/questionnaire-choice:border-glaze-coral-500',
           'group-data-checked/questionnaire-choice:border-glaze-n900 group-data-checked/questionnaire-choice:bg-glaze-inverse',
         )}
       >
-        <Check
+        <CheckIcon
           size={12}
           weight="bold"
           className="opacity-0 transition-opacity duration-150 group-data-checked/questionnaire-choice:opacity-100 group-data-[type=radio]/questionnaire-choice:hidden"
@@ -302,7 +303,6 @@ export function QuestionnaireChoiceDescription({
  */
 export function QuestionnaireInput({
   render,
-  onKeyDown,
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Input>) {
   const surface = React.useContext(QuestionnaireContext)
@@ -310,15 +310,18 @@ export function QuestionnaireInput({
     <QuestionnairePrimitive.Input
       data-slot="questionnaire-input"
       render={render ?? <Input surface={surface} />}
-      onKeyDown={(event) => {
-        onKeyDown?.(event)
-        // Plain Enter goes to the next question; in a textarea it should only break the line
-        const multiline = (event.target as HTMLElement).tagName === 'TEXTAREA'
-        if (multiline && event.key === 'Enter' && !event.metaKey && !event.ctrlKey) {
-          event.stopPropagation()
-        }
-      }}
-      {...props}
+      {...mergeProps<typeof QuestionnairePrimitive.Input>(
+        {
+          onKeyDown(event) {
+            // Plain Enter goes to the next question; in a textarea it should only break the line
+            const multiline = (event.target as HTMLElement).tagName === 'TEXTAREA'
+            if (multiline && event.key === 'Enter' && !event.metaKey && !event.ctrlKey) {
+              event.stopPropagation()
+            }
+          },
+        },
+        props,
+      )}
     />
   )
 }

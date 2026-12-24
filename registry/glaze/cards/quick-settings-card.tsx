@@ -42,14 +42,14 @@ export function QuickSettingsCard({
 
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="quick-settings-card" {...props}>
-      <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+      <span className="font-glaze-display text-base font-semibold">{title}</span>
       <div className="flex flex-col gap-3.5">
         {settings.map((s) => (
           <div key={s.id} className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="truncate text-[14px] font-bold">{s.label}</div>
+              <div className="truncate text-sm font-semibold">{s.label}</div>
               {s.desc && (
-                <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+                <div className="truncate text-xs" style={{ color: theme.soft }}>
                   {s.desc}
                 </div>
               )}

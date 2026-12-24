@@ -1,0 +1,27 @@
+{
+  "exportName": "FileBrowserBlock",
+  "title": {
+    "zh": "文件管理",
+    "en": "File Browser"
+  },
+  "category": "workspace",
+  "tone": "white",
+  "description": {
+    "zh": "目录树、面包屑、网格列表切换、拖拽上传与批量操作。",
+    "en": "Directory tree, breadcrumb path, grid/list toggle, drag upload, and bulk actions."
+  },
+  "highlights": [
+    {
+      "zh": "TreeView 目录联动 Breadcrumb 路径",
+      "en": "TreeView folders synchronized with Breadcrumb path"
+    },
+    {
+      "zh": "网格与列表双视图切换",
+      "en": "Toggle between grid and list file views"
+    },
+    {
+      "zh": "多选触发容器底部悬浮 ActionBar",
+      "en": "Multi-selection triggers a floating container ActionBar"
+    }
+  ]
+}

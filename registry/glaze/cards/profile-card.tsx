@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { Check, LinkSimple, MapPin, Plus, SealCheck } from '@phosphor-icons/react'
+import { CheckIcon, LinkSimpleIcon, MapPinIcon, PlusIcon, SealCheckIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { CopyButton } from '@/components/ui/copy-button'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -50,7 +50,7 @@ export interface ProfileCardProps extends CardTileProps {
   tags?: string[]
   /** Three stats at the bottom (business card mode) */
   stats?: ProfileStatItem[]
-  /** Profile link (for copy/share) */
+  /** Profile link copied by the share button; omit to hide the button */
   profileUrl?: string
   /** Follow state (controlled) */
   following?: boolean
@@ -69,7 +69,7 @@ export function ProfileCard({
   bio,
   avatarSrc,
   initials,
-  avatarHue = 'periwinkle',
+  avatarHue = 'accent',
   verified = false,
   status = 'normal',
   statusLabel,
@@ -90,8 +90,7 @@ export function ProfileCard({
   const isFollowing = controlledFollowing ?? innerFollowing
   const theme = TILE_THEMES[tone]
 
-  const shareUrl = profileUrl ?? (handle ? `https://example.com/${handle.replace(/^@/, '')}` : undefined)
-  const showActions = Boolean(onFollowChange || shareUrl)
+  const showActions = Boolean(onFollowChange || profileUrl)
 
   const chipBg = theme.dark
     ? alpha(theme.ink, 14)
@@ -132,11 +131,11 @@ export function ProfileCard({
 
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="truncate font-glaze-display text-[20px] leading-tight font-semibold">
+              <span className="truncate font-glaze-display text-xl leading-tight font-semibold">
                 {name}
               </span>
               {verified && (
-                <SealCheck
+                <SealCheckIcon
                   size={17}
                   weight="fill"
                   className="shrink-0"
@@ -146,7 +145,7 @@ export function ProfileCard({
             </div>
             {(handle || role) && (
               <div
-                className={cn('truncate text-[12px]', handle && !role && 'font-glaze-mono')}
+                className={cn('truncate text-xs', handle && !role && 'font-glaze-mono')}
                 style={{ color: theme.soft }}
               >
                 {role && handle ? `${role} · ${handle}` : (role ?? handle)}
@@ -162,26 +161,27 @@ export function ProfileCard({
                 type="button"
                 onClick={handleFollow}
                 aria-pressed={isFollowing}
-                className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3.5 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+                className={`glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3.5 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
                 style={{
                   backgroundColor: isFollowing ? chipBg : theme.ink,
                   color: isFollowing ? theme.ink : theme.onInk,
                 }}
               >
-                {isFollowing ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
+                {isFollowing ? <CheckIcon size={14} weight="bold" /> : <PlusIcon size={14} weight="bold" />}
                 <span>{isFollowing ? '已关注' : '关注'}</span>
               </button>
             )}
-            {shareUrl && (
+            {profileUrl && (
               <CopyButton
-                value={shareUrl}
-                label="分享"
-                icon={<LinkSimple size={14} weight="bold" />}
+                value={profileUrl}
                 onCopied={onShare}
                 aria-label="复制主页链接"
                 className="gap-1 px-3"
                 style={{ backgroundColor: chipBg, color: theme.ink }}
-              />
+              >
+                <LinkSimpleIcon size={14} weight="bold" />
+                分享
+              </CopyButton>
             )}
           </div>
         ) : statusLabel ? (
@@ -192,7 +192,7 @@ export function ProfileCard({
       </div>
 
       {bio && (
-        <p className="m-0 line-clamp-2 text-[14px] leading-relaxed" style={{ color: theme.ink }}>
+        <p className="m-0 line-clamp-2 text-sm leading-relaxed" style={{ color: theme.ink }}>
           {bio}
         </p>
       )}
@@ -207,10 +207,10 @@ export function ProfileCard({
         >
           {stats.map((s) => (
             <div key={s.label} className="min-w-0">
-              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+              <div className="truncate text-xs" style={{ color: theme.soft }}>
                 {s.label}
               </div>
-              <div className="truncate font-glaze-display text-[17px] font-semibold tabular-nums" style={{ color: theme.ink }}>
+              <div className="truncate font-glaze-display text-base font-semibold tabular-nums" style={{ color: theme.ink }}>
                 {s.value}
               </div>
             </div>
@@ -220,17 +220,17 @@ export function ProfileCard({
         <div className="flex flex-wrap items-center gap-1.5">
           {location && (
             <span
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-medium"
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium"
               style={{ backgroundColor: chipBg, color: theme.soft }}
             >
-              <MapPin size={14} weight="fill" />
+              <MapPinIcon size={14} weight="fill" />
               <span>{location}</span>
             </span>
           )}
           {tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
+              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
               style={{ backgroundColor: chipBg, color: theme.ink }}
             >
               {tag}

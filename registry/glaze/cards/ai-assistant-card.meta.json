@@ -1,0 +1,13 @@
+{
+  "code": "L16",
+  "componentName": "AiAssistantCard",
+  "name": {
+    "zh": "AI 对话",
+    "en": "AI Assistant"
+  },
+  "slots": {
+    "zh": "流式推理折叠 · 对话流 · 实时发送",
+    "en": "Collapsible streaming reasoning · message stream · live composer"
+  },
+  "domain": "ai"
+}

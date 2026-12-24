@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "key-value-list-demo",
+  "type": "registry:component",
+  "title": "KeyValueList examples",
+  "description": "Usage examples for KeyValueList: basic usage; Two-column grid layout; Secret prefix and read-only masking; Fetch the plaintext on reveal; Tile adaptation.",
+  "registryDependencies": [
+    "@glaze/key-value-list",
+    "@glaze/status-pill",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "examples",
+    "data"
+  ],
+  "files": [
+    {
+      "path": "examples/key-value-list/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/key-value-list/usage.tsx",
+      "content": "import {\n  KeyValueItem,\n  KeyValueLabel,\n  KeyValueList,\n  KeyValueSecret,\n  KeyValueValue,\n} from '@/components/ui/key-value-list'\n\nexport function Example() {\n  return (\n    <KeyValueList>\n      <KeyValueItem>\n        <KeyValueLabel>Webhook URL</KeyValueLabel>\n        <KeyValueValue mono copyValue=\"https://api.example.com/hooks/orders\">\n          https://api.example.com/hooks/orders\n        </KeyValueValue>\n      </KeyValueItem>\n      <KeyValueItem>\n        <KeyValueLabel>Signing secret</KeyValueLabel>\n        <KeyValueSecret value=\"whsec_9f2a8c4e1b7d036a5c\" />\n      </KeyValueItem>\n    </KeyValueList>\n  )\n}\n"
+    },
+    {
+      "path": "examples/key-value-list/grid-layout.tsx",
+      "type": "registry:component",
+      "target": "components/examples/key-value-list/grid-layout.tsx",
+      "content": "import {\n  KeyValueItem,\n  KeyValueLabel,\n  KeyValueList,\n  KeyValueValue,\n} from '@/components/ui/key-value-list'\nimport { StatusPill } from '@/components/ui/status-pill'\n\nexport function Example() {\n  return (\n    <KeyValueList layout=\"grid\">\n      <KeyValueItem>\n        <KeyValueLabel>Instance type</KeyValueLabel>\n        <KeyValueValue>8C · 32 GB</KeyValueValue>\n      </KeyValueItem>\n      <KeyValueItem>\n        <KeyValueLabel>Private IP</KeyValueLabel>\n        <KeyValueValue mono copyValue=\"10.24.0.18\">10.24.0.18</KeyValueValue>\n      </KeyValueItem>\n      <KeyValueItem>\n        <KeyValueLabel>Status</KeyValueLabel>\n        <KeyValueValue><StatusPill size=\"sm\" status=\"normal\">Running</StatusPill></KeyValueValue>\n      </KeyValueItem>\n      <KeyValueItem>\n        <KeyValueLabel>Expires</KeyValueLabel>\n        <KeyValueValue>2027-06-30</KeyValueValue>\n      </KeyValueItem>\n    </KeyValueList>\n  )\n}\n"
+    },
+    {
+      "path": "examples/key-value-list/secret-options.tsx",
+      "type": "registry:component",
+      "target": "components/examples/key-value-list/secret-options.tsx",
+      "content": "import {\n  KeyValueItem,\n  KeyValueLabel,\n  KeyValueList,\n  KeyValueSecret,\n} from '@/components/ui/key-value-list'\n\nexport function Example() {\n  return (\n    <KeyValueList>\n      <KeyValueItem>\n        <KeyValueLabel>Access Token</KeyValueLabel>\n        <KeyValueSecret value=\"sk_live_4e8f9a1c2d7b6031aa9f\" visiblePrefix={12} />\n      </KeyValueItem>\n      <KeyValueItem>\n        <KeyValueLabel>Recovery code</KeyValueLabel>\n        <KeyValueSecret value=\"RCV-9284-7710-3351\" visiblePrefix={4} copyable={false} />\n      </KeyValueItem>\n    </KeyValueList>\n  )\n}\n"
+    },
+    {
+      "path": "examples/key-value-list/async-secret.tsx",
+      "type": "registry:component",
+      "target": "components/examples/key-value-list/async-secret.tsx",
+      "content": "import {\n  KeyValueItem,\n  KeyValueLabel,\n  KeyValueList,\n  KeyValueSecret,\n  KeyValueSecretError,\n} from '@/components/ui/key-value-list'\n\nexport function Example({ keyId, prefix }: { keyId: string; prefix: string }) {\n  return (\n    <KeyValueList>\n      <KeyValueItem>\n        <KeyValueLabel>API key</KeyValueLabel>\n        <KeyValueSecret\n          maskedValue={`${prefix}••••••••`}\n          loadValue={async () => {\n            const res = await fetch(`/api/keys/${keyId}/secret`)\n            if (!res.ok) throw new Error(String(res.status))\n            return (await res.json()).secret\n          }}\n        >\n          <KeyValueSecretError>Access denied</KeyValueSecretError>\n        </KeyValueSecret>\n      </KeyValueItem>\n    </KeyValueList>\n  )\n}\n"
+    },
+    {
+      "path": "examples/key-value-list/in-tile.tsx",
+      "type": "registry:component",
+      "target": "components/examples/key-value-list/in-tile.tsx",
+      "content": "import {\n  KeyValueItem,\n  KeyValueLabel,\n  KeyValueList,\n  KeyValueValue,\n} from '@/components/ui/key-value-list'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <Tile tone=\"ink\" className=\"p-5\">\n      <KeyValueList>\n        <KeyValueItem>\n          <KeyValueLabel>Build</KeyValueLabel>\n          <KeyValueValue mono>v2.14.3</KeyValueValue>\n        </KeyValueItem>\n        <KeyValueItem>\n          <KeyValueLabel>Image digest</KeyValueLabel>\n          <KeyValueValue mono>sha256:9f2a…c1</KeyValueValue>\n        </KeyValueItem>\n      </KeyValueList>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

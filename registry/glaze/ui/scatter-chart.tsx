@@ -35,25 +35,43 @@ import {
 } from '@/components/ui/chart'
 
 export interface ScatterChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Groups of points, each with its own data */
   series: ScatterSeries[]
+  /** Numeric field plotted on the X axis */
   xKey: string
+  /** Numeric field plotted on the Y axis */
   yKey: string
+  /** Numeric field that sets the point size */
   zKey?: string
+  /** Name of the X value in the tooltip; the field name when omitted */
   xLabel?: string
+  /** Name of the Y value in the tooltip; the field name when omitted */
   yLabel?: string
+  /** Unit of the X value */
   xUnit?: string
+  /** Unit of the Y value */
   yUnit?: string
+  /** Smallest and largest point area in square pixels, used with zKey */
   zRange?: [number, number]
+  /** Card tone that sets grid and axis colors; follows the enclosing Tile when omitted */
   tone?: TileTone
+  /** Shows the grid lines */
   showGrid?: boolean
+  /** Shows the X axis */
   showXAxis?: boolean
+  /** Shows the Y axis */
   showYAxis?: boolean
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
+  /** Shows the legend above the plot */
   showLegend?: boolean
   /** Click legend items to show / hide series */
   interactiveLegend?: boolean
+  /** Formats the X axis tick labels */
   xTickFormatter?: (value: unknown) => string
+  /** Formats the Y axis tick labels */
   yTickFormatter?: (value: unknown) => string
+  /** Width of the Y axis in px; auto fits the tick labels */
   yAxisWidth?: number | 'auto'
   /** Range of the X axis; fits the data when omitted */
   xDomain?: XAxisProps['domain']
@@ -81,6 +99,7 @@ export interface ScatterChartProps extends Omit<React.ComponentProps<'div'>, 'ch
   yAxisProps?: Partial<YAxisProps>
   /** Called with the data row when a point is clicked */
   onPointClick?: (row: object) => void
+  /** Animates the series; always off when the user prefers reduced motion */
   animate?: boolean
   /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode

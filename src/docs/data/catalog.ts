@@ -29,7 +29,7 @@ export * from './site'
 export const COMPONENTS_MAP = componentsApiRaw as unknown as Record<string, ComponentDocMeta>
 export const COMPONENTS_LIST: ComponentDocMeta[] = Object.values(COMPONENTS_MAP)
 
-/** 指定分组下的组件，顺序就是 `scripts/catalog-meta.mjs` 里 `COMPONENTS_CATALOG` 的顺序 */
+/** 指定分组下的组件，顺序就是 `scripts/catalog/order.json` 里的顺序 */
 export function getComponentsByCategory(categoryId: string): ComponentDocMeta[] {
   return COMPONENTS_LIST.filter((c) => c.category === categoryId)
 }

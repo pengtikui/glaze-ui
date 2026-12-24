@@ -1,0 +1,53 @@
+{
+  "title": "AiCodeBlock",
+  "cnTitle": "代码块与终端",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "AI 输出的代码块（支持 Diff）和终端。",
+    "en": "Code block with diff highlighting and terminal output for AI responses."
+  },
+  "parts": [
+    "AiCodeBlock",
+    "AiCodeBlockHeader",
+    "AiCodeBlockTitle",
+    "AiCodeBlockActions",
+    "AiCodeBlockWrapButton",
+    "AiCodeBlockCopyButton",
+    "AiCodeBlockContent",
+    "AiTerminal"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-variant",
+      "zh": "代码块底色（light | dark）",
+      "en": "Code block surface theme (light | dark)"
+    },
+    {
+      "attr": "data-status",
+      "zh": "终端运行状态（running | success | error）",
+      "en": "Terminal execution status (running | success | error)"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "带语言标签、一键复制和终端输出样式的代码与命令行展示",
+      "en": "Syntax-labeled code snippets and terminal output with one-click copy"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "ai-diff-review",
+      "zh": "需要展示增删行 diff 并审批代码改动",
+      "en": "Reviewing and approving line-level code changes"
+    },
+    {
+      "slug": "json-viewer",
+      "zh": "需要树形折叠节点和复制 JSONPath",
+      "en": "Collapsible JSON tree inspection with JSONPath copy"
+    }
+  ]
+}

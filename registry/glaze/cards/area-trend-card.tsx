@@ -11,7 +11,7 @@ export interface AreaTrendCardProps extends CardTileProps {
   summary?: string
   /** Structured multi-series data (used with xKey and series) */
   data?: readonly object[]
-  /** X-axis field key (default `label`) */
+  /** Field of `data` read for the X axis */
   xKey?: string
   /** Area series definitions */
   series?: AreaSeries[]
@@ -37,7 +37,7 @@ export function AreaTrendCard({
   showLegend,
   points,
   axisLabels,
-  hue = 'periwinkle',
+  hue = 'accent',
   size = 'w',
   tone = 'white',
   className,
@@ -48,8 +48,7 @@ export function AreaTrendCard({
 
   const chartData = React.useMemo(() => {
     if (isMulti) return data!
-    const src = points ?? [18, 20, 14, 22, 34, 30, 16, 26, 56, 48, 38, 58, 88, 82, 64, 70, 74, 72]
-    return src.map((v, i) => ({ idx: `#${i + 1}`, value: v }))
+    return (points ?? []).map((v, i) => ({ idx: `#${i + 1}`, value: v }))
   }, [isMulti, data, points])
 
   const resolvedSeries: AreaSeries[] = React.useMemo(() => {
@@ -76,12 +75,12 @@ export function AreaTrendCard({
       {...props}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="truncate text-[17px] font-bold">{title}</span>
+        <span className="truncate text-base font-semibold">{title}</span>
         {summary && (
           <span
             className={cn(
               'shrink-0 whitespace-nowrap tabular-nums',
-              isMulti ? 'font-glaze-display text-[17px] font-semibold' : 'text-[14px]',
+              isMulti ? 'font-glaze-display text-base font-semibold' : 'text-sm',
             )}
             style={{ color: isMulti ? theme.ink : theme.soft }}
           >
@@ -107,7 +106,7 @@ export function AreaTrendCard({
       </div>
 
       {!isMulti && axisLabels && axisLabels.length > 0 && (
-        <div className="flex justify-between text-[12px]" style={{ color: theme.soft }}>
+        <div className="flex justify-between text-xs" style={{ color: theme.soft }}>
           {axisLabels.map((lbl, i) => (
             <span key={i}>{lbl}</span>
           ))}

@@ -1,0 +1,33 @@
+{
+  "slug": "home-network",
+  "exportName": "HomeNetworkDemoPage",
+  "index": "09",
+  "title": {
+    "zh": "家庭网络拓扑",
+    "en": "Home Network & Homelab Topology"
+  },
+  "badge": "HOME.LAN",
+  "tone": "mint",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "ops",
+  "fullBleed": true,
+  "description": {
+    "zh": "家庭网络布线拓扑图，配套能源流向与设备状态视图。",
+    "en": "Home network wiring topology paired with solar energy flow and device diagnostics."
+  },
+  "highlights": [
+    {
+      "zh": "双宽带 + 软路由 + 万兆交换机 + 4 VLAN 拓扑",
+      "en": "Dual WAN, soft router, 10GbE switch, and 4-VLAN topology graph"
+    },
+    {
+      "zh": "网络拓扑与能源设备诊断双视图切换",
+      "en": "Switch between network topology and energy/device diagnostic views"
+    },
+    {
+      "zh": "集成光伏能源流向、信号强度、证书与设备开关",
+      "en": "Includes solar power flow, signal strength, SSL certs, and device switches"
+    }
+  ]
+}

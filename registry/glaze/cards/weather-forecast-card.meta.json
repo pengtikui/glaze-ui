@@ -1,0 +1,13 @@
+{
+  "code": "W15",
+  "componentName": "WeatherForecastCard",
+  "name": {
+    "zh": "天气预报",
+    "en": "5-Day Forecast"
+  },
+  "slots": {
+    "zh": "5 天最高/最低温与降水率",
+    "en": "5-day high/low temperatures and precipitation chance"
+  },
+  "domain": "life"
+}

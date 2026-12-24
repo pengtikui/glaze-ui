@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fieldset-demo",
+  "type": "registry:component",
+  "title": "FieldSet examples",
+  "description": "Usage examples for FieldSet: basic usage; Field group; Disabled group.",
+  "registryDependencies": [
+    "@glaze/field",
+    "@glaze/fieldset",
+    "@glaze/input",
+    "@glaze/switch"
+  ],
+  "categories": [
+    "examples",
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "examples/fieldset/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/fieldset/usage.tsx",
+      "content": "import { FieldLegend, FieldSet } from '@/components/ui/fieldset'\nimport { Switch } from '@/components/ui/switch'\n\nexport function Example() {\n  return (\n    <FieldSet>\n      <FieldLegend>Notifications</FieldLegend>\n      <label className=\"flex items-center justify-between\">\n        <span>Webhook alerts</span>\n        <Switch defaultChecked hue=\"accent\" />\n      </label>\n      <label className=\"flex items-center justify-between\">\n        <span>Daily email digest</span>\n        <Switch hue=\"accent\" />\n      </label>\n    </FieldSet>\n  )\n}\n"
+    },
+    {
+      "path": "examples/fieldset/multi-field-group.tsx",
+      "type": "registry:component",
+      "target": "components/examples/fieldset/multi-field-group.tsx",
+      "content": "import { Field, FieldLabel } from '@/components/ui/field'\nimport { FieldLegend, FieldSet } from '@/components/ui/fieldset'\nimport { Input } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <FieldSet>\n      <FieldLegend>TLS certificate</FieldLegend>\n      <Field name=\"cn\">\n        <FieldLabel>Primary domain</FieldLabel>\n        <Input surface=\"white\" defaultValue=\"shop.example.com\" />\n      </Field>\n      <Field name=\"email\">\n        <FieldLabel>Renewal reminder email</FieldLabel>\n        <Input surface=\"white\" type=\"email\" defaultValue=\"ops@example.com\" />\n      </Field>\n    </FieldSet>\n  )\n}\n"
+    },
+    {
+      "path": "examples/fieldset/disabled-fieldset.tsx",
+      "type": "registry:component",
+      "target": "components/examples/fieldset/disabled-fieldset.tsx",
+      "content": "import { Field, FieldLabel } from '@/components/ui/field'\nimport { FieldLegend, FieldSet } from '@/components/ui/fieldset'\nimport { Input } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <FieldSet disabled>\n      <FieldLegend>Enterprise features (not enabled)</FieldLegend>\n      <Field name=\"ip\">\n        <FieldLabel>Static egress IP</FieldLabel>\n        <Input surface=\"white\" defaultValue=\"103.24.18.9\" />\n      </Field>\n    </FieldSet>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "pos-register",
+  "exportName": "PosRegisterPage",
+  "index": "24",
+  "title": {
+    "zh": "门店收银",
+    "en": "Point of Sale"
+  },
+  "badge": "POS.DESK",
+  "tone": "peach",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "commerce",
+  "fullBleed": true,
+  "description": {
+    "zh": "点选或扫码开单，支持会员与现金找零。",
+    "en": "Ring up by tap or barcode, with member pricing and cash change."
+  },
+  "highlights": [
+    {
+      "zh": "扫码枪输入后自动加入",
+      "en": "Barcode scans add the item"
+    },
+    {
+      "zh": "挂单与取单",
+      "en": "Hold and resume a ticket"
+    },
+    {
+      "zh": "现金键盘计算找零",
+      "en": "Cash keypad works out the change"
+    }
+  ]
+}

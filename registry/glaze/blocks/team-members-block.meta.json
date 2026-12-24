@@ -1,0 +1,27 @@
+{
+  "exportName": "TeamMembersBlock",
+  "title": {
+    "zh": "团队成员",
+    "en": "Team Members & RBAC Block"
+  },
+  "category": "settings",
+  "tone": "mint",
+  "description": {
+    "zh": "成员列表、角色调整和邀请成员。",
+    "en": "Workspace member directory with inline role updates and member invitations."
+  },
+  "highlights": [
+    {
+      "zh": "顶部成员叠放与席位配额卡片",
+      "en": "Header avatar stack and seat quota summary cards"
+    },
+    {
+      "zh": "实时检索成员与行内切换 RBAC 角色",
+      "en": "Live member search with inline RBAC role switching"
+    },
+    {
+      "zh": "内置表单校验的新成员邀请弹窗",
+      "en": "Validated invite dialog for adding new members"
+    }
+  ]
+}

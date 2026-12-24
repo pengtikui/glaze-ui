@@ -5,7 +5,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface MoodCardProps extends Omit<CardTileProps, 'tone'> {
-  /** Mood from 0 (awful) to 100 (great) */
+  /** Mood at first, from 0 (awful) to 100 (great) */
   defaultValue?: number
   /** Called while the slider moves */
   onValueChange?: (value: number) => void
@@ -20,7 +20,7 @@ const MOODS: { label: string; tone: TileTone }[] = [
 ]
 
 /** The face and the card color follow the slider. */
-export function MoodCard({ defaultValue = 72, onValueChange, size = 's', className, ...props }: MoodCardProps) {
+export function MoodCard({ defaultValue = 50, onValueChange, size = 's', className, ...props }: MoodCardProps) {
   const [value, setValue] = React.useState(defaultValue)
   const mood = MOODS[Math.min(MOODS.length - 1, Math.floor((value / 100) * MOODS.length))]!
   const theme = TILE_THEMES[mood.tone]

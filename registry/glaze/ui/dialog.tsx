@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
-import { X } from '@phosphor-icons/react'
+import { XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
 
@@ -69,7 +69,7 @@ export function DialogContent({
                 PRESS_CLASS,
               )}
             >
-              <X size={16} weight="bold" />
+              <XIcon size={16} weight="bold" />
             </DialogClose>
           )}
         </BaseDialog.Popup>

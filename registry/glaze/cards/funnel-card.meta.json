@@ -1,0 +1,13 @@
+{
+  "code": "T12",
+  "componentName": "FunnelCard",
+  "name": {
+    "zh": "转化漏斗",
+    "en": "Conversion Funnel"
+  },
+  "slots": {
+    "zh": "4 阶段递减宽条 · 转化率",
+    "en": "4 tapered stage bars · conversion percentages"
+  },
+  "domain": "charts"
+}

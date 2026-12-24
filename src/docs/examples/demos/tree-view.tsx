@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FolderSimple, Pulse, ShieldCheck } from '@phosphor-icons/react'
+import { FolderSimpleIcon, PulseIcon, ShieldCheckIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
 import {
@@ -70,17 +70,17 @@ function TreeViewControlledDemo() {
         onExpandedChange={setExpandedIds}
       >
         <TreeViewItem value="svc" branch>
-          <TreeViewItemTrigger icon={<FolderSimple size={15} weight="duotone" className="text-glaze-n600" />}>
+          <TreeViewItemTrigger icon={<FolderSimpleIcon size={15} weight="duotone" className="text-glaze-n600" />}>
             集群服务
           </TreeViewItemTrigger>
           <TreeViewItemContent>
             <TreeViewItem value="svc/edge" branch>
-              <TreeViewItemTrigger icon={<Pulse size={15} weight="duotone" className="text-glaze-accent-700" />}>
+              <TreeViewItemTrigger icon={<PulseIcon size={15} weight="duotone" className="text-glaze-accent-700" />}>
                 边缘接入层
               </TreeViewItemTrigger>
               <TreeViewItemContent>
                 <TreeViewItem value="svc/gateway">
-                  <TreeViewItemTrigger icon={<ShieldCheck size={15} weight="duotone" className="text-glaze-mint-700" />}>
+                  <TreeViewItemTrigger icon={<ShieldCheckIcon size={15} weight="duotone" className="text-glaze-mint-700" />}>
                     <span>api-gateway</span>
                     <HueTag hue="mint" size="xs" className="ml-auto">健康</HueTag>
                   </TreeViewItemTrigger>
@@ -201,7 +201,7 @@ export function Example() {
       description: '通过 value / expanded 受控管理选中与展开状态；icon 替换默认目录/文件图标。',
       render: () => <TreeViewControlledDemo />,
       code: `import * as React from 'react'
-import { FolderSimple, Pulse, ShieldCheck } from '@phosphor-icons/react'
+import { FolderSimpleIcon, PulseIcon, ShieldCheckIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
 import {
@@ -228,13 +228,13 @@ export function Example() {
         onExpandedChange={setExpandedIds}
       >
         <TreeViewItem value="svc" branch>
-          <TreeViewItemTrigger icon={<FolderSimple size={15} />}>集群服务</TreeViewItemTrigger>
+          <TreeViewItemTrigger icon={<FolderSimpleIcon size={15} />}>集群服务</TreeViewItemTrigger>
           <TreeViewItemContent>
             <TreeViewItem value="svc/edge" branch>
-              <TreeViewItemTrigger icon={<Pulse size={15} />}>边缘接入层</TreeViewItemTrigger>
+              <TreeViewItemTrigger icon={<PulseIcon size={15} />}>边缘接入层</TreeViewItemTrigger>
               <TreeViewItemContent>
                 <TreeViewItem value="svc/gateway">
-                  <TreeViewItemTrigger icon={<ShieldCheck size={15} />}>
+                  <TreeViewItemTrigger icon={<ShieldCheckIcon size={15} />}>
                     <span>api-gateway</span>
                     <HueTag hue="mint" size="xs" className="ml-auto">健康</HueTag>
                   </TreeViewItemTrigger>

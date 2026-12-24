@@ -1,0 +1,27 @@
+{
+  "exportName": "AiKnowledgeRagBlock",
+  "title": {
+    "zh": "AI 知识库与检索台",
+    "en": "AI Knowledge Base & RAG Debugger"
+  },
+  "category": "ai",
+  "tone": "lilac",
+  "description": {
+    "zh": "拖拽文档入库、索引状态开关、语义召回与链路耗时调试。",
+    "en": "Drag-and-drop document ingestion, index toggles, semantic recall, and retrieval latency trace."
+  },
+  "highlights": [
+    {
+      "zh": "FileDropzoneCard 拖拽新增文档",
+      "en": "Add knowledge files via FileDropzoneCard"
+    },
+    {
+      "zh": "按文档源启停控制检索范围",
+      "en": "Toggle individual document sources in the search scope"
+    },
+    {
+      "zh": "实时查询联动参考来源与检索瀑布",
+      "en": "Live query linked to matched sources and latency waterfall"
+    }
+  ]
+}

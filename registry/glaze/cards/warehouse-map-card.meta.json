@@ -1,0 +1,13 @@
+{
+  "code": "L46",
+  "componentName": "WarehouseMapCard",
+  "name": {
+    "zh": "库位图",
+    "en": "Warehouse Map"
+  },
+  "slots": {
+    "zh": "货架俯视图 · 库位占用率 · 出入库口",
+    "en": "Shelves from above · how full each bin is · docks"
+  },
+  "domain": "industry"
+}

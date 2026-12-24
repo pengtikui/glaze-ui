@@ -1,0 +1,63 @@
+{
+  "title": "KeyValueList",
+  "cnTitle": "属性列表",
+  "category": "data",
+  "kind": "primitive",
+  "description": {
+    "zh": "键值属性列表，带复制和可按需加载的脱敏密钥。",
+    "en": "Key-value property list with copy and masked secrets that can load on demand."
+  },
+  "parts": [
+    "KeyValueList",
+    "KeyValueItem",
+    "KeyValueLabel",
+    "KeyValueValue",
+    "KeyValueSecret",
+    "KeyValueSecretError"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-layout",
+      "zh": "布局方式（list | grid）",
+      "en": "Layout mode (list | grid)"
+    },
+    {
+      "attr": "data-revealed",
+      "zh": "脱敏密钥已展开显示",
+      "en": "Present when a masked secret is revealed"
+    },
+    {
+      "attr": "data-loading",
+      "zh": "脱敏密钥正在加载明文",
+      "en": "Present while a masked secret loads its plaintext"
+    },
+    {
+      "attr": "data-error",
+      "zh": "脱敏密钥加载失败",
+      "en": "Present when loading a masked secret failed"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "展示对象详情、工单属性、环境配置或含密钥的只读键值对",
+      "en": "Read-only property lists for object details, ticket metadata, environment configs, or secrets"
+    },
+    {
+      "zh": "内置复制与脱敏密钥显隐（KeyValueSecret），明文可在点开时再向服务端请求",
+      "en": "Built-in copy action and masked secret reveal (KeyValueSecret), with the plaintext fetched only when revealed"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "table",
+      "zh": "展示多行同构记录的二维对比",
+      "en": "Comparing multiple homogeneous records across rows and columns"
+    },
+    {
+      "slug": "json-viewer",
+      "zh": "展示嵌套层级未知的原始 JSON 载荷",
+      "en": "Inspecting raw JSON payloads with arbitrary nesting depth"
+    }
+  ]
+}

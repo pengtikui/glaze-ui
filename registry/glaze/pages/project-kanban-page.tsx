@@ -1,14 +1,14 @@
 import * as React from 'react'
 import {
-  CalendarBlank,
-  ChatCircle,
-  ChatCircleText,
-  CheckSquareOffset,
-  Flag,
-  Kanban,
-  ListNumbers,
-  Path,
-  UsersThree,
+  CalendarBlankIcon,
+  ChatCircleIcon,
+  ChatCircleTextIcon,
+  CheckSquareOffsetIcon,
+  FlagIcon,
+  KanbanIcon,
+  ListNumbersIcon,
+  PathIcon,
+  UsersThreeIcon,
 } from '@phosphor-icons/react'
 import {
   KanbanBoardBlock,
@@ -138,12 +138,12 @@ export function ProjectKanbanPage() {
                 value={view}
                 onValueChange={setView}
                 options={[
-                  { value: 'board', label: '看板', icon: <Kanban size={14} weight="bold" /> },
-                  { value: 'priority', label: '优先级', icon: <ListNumbers size={14} weight="bold" /> },
-                  { value: 'schedule', label: '排班', icon: <UsersThree size={14} weight="bold" /> },
-                  { value: 'roadmap', label: '路线图', icon: <Path size={14} weight="bold" /> },
-                  { value: 'reviews', label: '评审讨论', icon: <ChatCircleText size={14} weight="bold" /> },
-                  { value: 'approvals', label: '审批中心', icon: <CheckSquareOffset size={14} weight="bold" /> },
+                  { value: 'board', label: '看板', icon: <KanbanIcon size={14} weight="bold" /> },
+                  { value: 'priority', label: '优先级', icon: <ListNumbersIcon size={14} weight="bold" /> },
+                  { value: 'schedule', label: '排班', icon: <UsersThreeIcon size={14} weight="bold" /> },
+                  { value: 'roadmap', label: '路线图', icon: <PathIcon size={14} weight="bold" /> },
+                  { value: 'reviews', label: '评审讨论', icon: <ChatCircleTextIcon size={14} weight="bold" /> },
+                  { value: 'approvals', label: '审批中心', icon: <CheckSquareOffsetIcon size={14} weight="bold" /> },
                 ]}
               />
             </div>
@@ -228,14 +228,14 @@ export function ProjectKanbanPage() {
                   <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-4">
                     <dt className="text-xs text-glaze-n600">优先级</dt>
                     <dd className="m-0 flex items-center gap-1.5 font-medium">
-                      <Flag size={14} weight="fill" className="text-glaze-coral-500" />
+                      <FlagIcon size={14} weight="fill" className="text-glaze-coral-500" />
                       {PRIORITY_LABEL[opened.task.priority]}
                     </dd>
                   </div>
                   <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-4">
                     <dt className="text-xs text-glaze-n600">截止日期</dt>
                     <dd className="m-0 flex items-center gap-1.5 font-medium">
-                      <CalendarBlank size={14} />
+                      <CalendarBlankIcon size={14} />
                       {opened.task.due}
                     </dd>
                   </div>
@@ -243,7 +243,7 @@ export function ProjectKanbanPage() {
                     <dt className="text-xs text-glaze-n600">故事点 / 评论</dt>
                     <dd className="m-0 flex items-center gap-1.5 font-medium">
                       {opened.task.points} pt
-                      <ChatCircle size={14} className="ml-2" />
+                      <ChatCircleIcon size={14} className="ml-2" />
                       {opened.task.comments}
                     </dd>
                   </div>

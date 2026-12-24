@@ -1,0 +1,27 @@
+{
+  "exportName": "AuthLoginBlock",
+  "title": {
+    "zh": "登录",
+    "en": "Auth Login Split Block"
+  },
+  "category": "auth",
+  "tone": "sky",
+  "description": {
+    "zh": "左右分栏的登录表单，支持密码、验证码和 Passkey。",
+    "en": "Split-screen sign-in form supporting password, verification code, and Passkey."
+  },
+  "highlights": [
+    {
+      "zh": "密码 / 2FA 验证码双模切换",
+      "en": "Switch between password and 2FA verification code modes"
+    },
+    {
+      "zh": "TanStack Form 实时表单校验",
+      "en": "Live form validation with TanStack Form"
+    },
+    {
+      "zh": "深色品牌视觉栏 + 纯白表单卡",
+      "en": "Dark brand panel paired with a white form card"
+    }
+  ]
+}

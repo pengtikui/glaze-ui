@@ -1,0 +1,13 @@
+{
+  "code": "W59",
+  "componentName": "CourseProgressCard",
+  "name": {
+    "zh": "课程进度",
+    "en": "Course Progress"
+  },
+  "slots": {
+    "zh": "课程与当前章节 · 分章进度条 · 继续学习",
+    "en": "Course and current chapter · progress per chapter · continue button"
+  },
+  "domain": "learning"
+}

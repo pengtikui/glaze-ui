@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowLeft, ArrowRight } from '@phosphor-icons/react'
+import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import {
@@ -15,21 +15,26 @@ import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface SiteTestimonialsBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'defaultValue'> {
+  /** Heading above the quotes, also the label of the carousel */
   title?: string
   /** One full-color panel per quote */
   testimonials?: SiteTestimonial[]
   /** Quote shown first, starting at 0 */
   defaultValue?: number
-  /** Called when another quote is shown */
+  /** Called with the index of the quote when another quote is shown */
   onValueChange?: (value: number) => void
 }
 
 export interface SiteTestimonial {
   /** Company or product name, shown in the row that switches quotes */
   company: string
+  /** What the person said */
   quote: string
+  /** Name of the person quoted */
   name: string
+  /** Job title of the person quoted */
   role: string
+  /** Avatar color */
   hue: Hue
   /** Panel background; give neighbors different ones */
   tone: TileTone
@@ -119,10 +124,10 @@ export function SiteTestimonialsBlock({
           <h2 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
           <div className="flex shrink-0 gap-2">
             <CarouselPrevious variant="primary" aria-label="上一条">
-              <ArrowLeft size={18} weight="bold" />
+              <ArrowLeftIcon size={18} weight="bold" />
             </CarouselPrevious>
             <CarouselNext variant="primary" aria-label="下一条">
-              <ArrowRight size={18} weight="bold" />
+              <ArrowRightIcon size={18} weight="bold" />
             </CarouselNext>
           </div>
         </div>

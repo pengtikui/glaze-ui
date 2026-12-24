@@ -1,0 +1,57 @@
+{
+  "title": "ColorSwatch",
+  "cnTitle": "色板选择",
+  "category": "selection",
+  "kind": "primitive",
+  "description": {
+    "zh": "紧凑的圆点色板单选器，默认内置 9 种柔彩色系。",
+    "en": "Compact circular color picker preconfigured with 9 pastel hues."
+  },
+  "parts": [
+    "ColorSwatchGroup",
+    "ColorSwatch"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-checked",
+      "zh": "当前选中色块",
+      "en": "Present on the selected swatch"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "从预设色板（默认 Glaze 9 色系或自定义色值）中选择主题色或标签色",
+      "en": "Pick a theme or tag color from a preset palette (default 9 Glaze hues or custom colors)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "color-picker",
+      "zh": "可以选任意颜色",
+      "en": "Any color is allowed"
+    },
+    {
+      "slug": "radio-group",
+      "zh": "选项以文字说明为主而非直观色块",
+      "en": "When options are text descriptions rather than visual color swatches"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Tab",
+      "zh": "移到当前选中的颜色",
+      "en": "Move focus to the selected color"
+    },
+    {
+      "key": "← / → / ↑ / ↓",
+      "zh": "选中上一个或下一个颜色",
+      "en": "Select the previous or next color"
+    },
+    {
+      "key": "Space",
+      "zh": "选中聚焦的颜色",
+      "en": "Select the focused color"
+    }
+  ]
+}

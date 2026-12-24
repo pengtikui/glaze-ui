@@ -1,15 +1,16 @@
 import * as React from 'react'
 import {
-  Bed,
-  Bicycle,
-  Camera,
-  Coffee,
-  Drop,
-  ForkKnife,
-  Mountains,
-  Plus,
-  Train,
-  X,
+  BedIcon,
+  BicycleIcon,
+  CameraIcon,
+  CoffeeIcon,
+  CopyIcon,
+  DropIcon,
+  ForkKnifeIcon,
+  MountainsIcon,
+  PlusIcon,
+  TrainIcon,
+  XIcon,
   type Icon,
 } from '@phosphor-icons/react'
 import { BudgetMeterCard } from '@/components/cards/budget-meter-card'
@@ -41,10 +42,10 @@ import type { Hue } from '@/lib/tokens'
 type StopType = 'transit' | 'food' | 'sight' | 'stay'
 
 const STOP_TYPES: Record<StopType, { label: string; icon: Icon; hue: Hue }> = {
-  sight: { label: '游玩', icon: Mountains, hue: 'mint' },
-  food: { label: '吃饭', icon: ForkKnife, hue: 'peach' },
-  transit: { label: '交通', icon: Train, hue: 'sky' },
-  stay: { label: '住宿', icon: Bed, hue: 'lilac' },
+  sight: { label: '游玩', icon: MountainsIcon, hue: 'mint' },
+  food: { label: '吃饭', icon: ForkKnifeIcon, hue: 'peach' },
+  transit: { label: '交通', icon: TrainIcon, hue: 'sky' },
+  stay: { label: '住宿', icon: BedIcon, hue: 'lilac' },
 }
 
 interface Stop {
@@ -73,7 +74,7 @@ const DAYS: Day[] = [
     stops: [
       { id: '1', time: '12:35', title: '大理站', detail: 'D8662 · 二等座 4 人', type: 'transit' },
       { id: '2', time: '14:00', title: '段公子白族菜', detail: '酸辣鱼、乳扇', type: 'food' },
-      { id: '3', time: '16:30', title: '古城南门', detail: '日落前拍合影', type: 'sight', icon: Camera },
+      { id: '3', time: '16:30', title: '古城南门', detail: '日落前拍合影', type: 'sight', icon: CameraIcon },
       { id: '4', time: '18:30', title: '海东民宿', detail: '办理入住', type: 'stay' },
     ],
   },
@@ -83,9 +84,9 @@ const DAYS: Day[] = [
     weather: '5–18°',
     rain: '0%',
     stops: [
-      { id: '5', time: '08:30', title: '洱海生态廊道', detail: '租车点：龙龛码头', type: 'sight', icon: Bicycle },
+      { id: '5', time: '08:30', title: '洱海生态廊道', detail: '租车点：龙龛码头', type: 'sight', icon: BicycleIcon },
       { id: '6', time: '12:00', title: '喜洲粑粑', detail: '四方街东口', type: 'food' },
-      { id: '7', time: '14:30', title: '喜洲麦田咖啡', detail: '已订靠窗 4 位', type: 'food', icon: Coffee },
+      { id: '7', time: '14:30', title: '喜洲麦田咖啡', detail: '已订靠窗 4 位', type: 'food', icon: CoffeeIcon },
     ],
   },
   {
@@ -105,7 +106,7 @@ const DAYS: Day[] = [
     weather: '6–16°',
     rain: '10%',
     stops: [
-      { id: '11', time: '10:00', title: '床单厂艺术区', detail: '周日市集', type: 'sight', icon: Camera },
+      { id: '11', time: '10:00', title: '床单厂艺术区', detail: '周日市集', type: 'sight', icon: CameraIcon },
       { id: '12', time: '14:20', title: '大理凤仪机场', detail: 'MU5722 · 提前 90 分钟', type: 'transit' },
     ],
   },
@@ -134,7 +135,7 @@ export function TripPlannerPage() {
     setAddingTo(dayId)
   }
 
-  const addStop = (event: React.FormEvent) => {
+  const addStop = (event: React.SubmitEvent) => {
     event.preventDefault()
     if (!title.trim()) return
     const stop: Stop = { id: `s${Date.now()}`, time, title: title.trim(), type }
@@ -173,7 +174,10 @@ export function TripPlannerPage() {
               </Avatar>
             ))}
           </AvatarGroup>
-          <CopyButton size="md" variant="primary" value={shareText} label="复制行程" />
+          <CopyButton size="md" variant="primary" value={shareText}>
+            <CopyIcon size={14} weight="bold" />
+            复制行程
+          </CopyButton>
         </div>
       </header>
 
@@ -186,7 +190,7 @@ export function TripPlannerPage() {
                 {day.weather}
                 {day.rain !== '0%' && (
                   <span className="flex items-center gap-0.5 text-glaze-sky-700">
-                    <Drop size={14} weight="fill" aria-label="降水" />
+                    <DropIcon size={14} weight="fill" aria-label="降水" />
                     {day.rain}
                   </span>
                 )}
@@ -213,14 +217,14 @@ export function TripPlannerPage() {
                       aria-label={`删除${stop.title}`}
                       onClick={() => removeStop(day.id, stop.id)}
                     >
-                      <X size={14} />
+                      <XIcon size={14} />
                     </Button>
                   </li>
                 )
               })}
             </ol>
             <Button variant="secondary" size="sm" onClick={() => openAdd(day.id)}>
-              <Plus size={14} weight="bold" />
+              <PlusIcon size={14} weight="bold" />
               添加
             </Button>
           </Tile>

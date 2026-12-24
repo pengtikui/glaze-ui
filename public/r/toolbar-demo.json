@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar-demo",
+  "type": "registry:component",
+  "title": "Toolbar examples",
+  "description": "Usage examples for Toolbar: basic usage; Editor toolbar; Groups and disabled items; Embedded input and vertical layout.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/select",
+    "@glaze/style",
+    "@glaze/toggle-group",
+    "@glaze/toolbar"
+  ],
+  "categories": [
+    "examples",
+    "actions"
+  ],
+  "files": [
+    {
+      "path": "examples/toolbar/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toolbar/usage.tsx",
+      "content": "import { TextBIcon, TextItalicIcon, TextUnderlineIcon } from '@phosphor-icons/react'\nimport { Toolbar, ToolbarButton, ToolbarGroup, ToolbarLink, ToolbarSeparator } from '@/components/ui/toolbar'\n\nexport function Example() {\n  return (\n    <Toolbar>\n      <ToolbarGroup>\n        <ToolbarButton aria-label=\"Bold\"><TextBIcon size={16} weight=\"bold\" /></ToolbarButton>\n        <ToolbarButton aria-label=\"Italic\"><TextItalicIcon size={16} weight=\"bold\" /></ToolbarButton>\n        <ToolbarButton aria-label=\"Underline\"><TextUnderlineIcon size={16} weight=\"bold\" /></ToolbarButton>\n      </ToolbarGroup>\n      <ToolbarSeparator />\n      <ToolbarLink href=\"#docs\">Help</ToolbarLink>\n    </Toolbar>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toolbar/rich-editor.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toolbar/rich-editor.tsx",
+      "content": "import * as React from 'react'\nimport { TextBIcon, TextItalicIcon } from '@phosphor-icons/react'\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'\nimport { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'\nimport { Toolbar, ToolbarSeparator } from '@/components/ui/toolbar'\n\nconst FONT_SIZES = [\n  { value: '14', label: '14 px' },\n  { value: '16', label: '16 px' },\n]\n\nexport function Example() {\n  const [formats, setFormats] = React.useState(['bold'])\n  const [fontSize, setFontSize] = React.useState('14')\n  return (\n    <Toolbar>\n      <ToggleGroup size=\"sm\" multiple value={formats} onValueChange={setFormats} className=\"bg-transparent p-0\">\n        <ToggleGroupItem value=\"bold\" aria-label=\"Bold\"><TextBIcon size={15} /></ToggleGroupItem>\n        <ToggleGroupItem value=\"italic\" aria-label=\"Italic\"><TextItalicIcon size={15} /></ToggleGroupItem>\n      </ToggleGroup>\n      <ToolbarSeparator />\n      <Select items={FONT_SIZES} value={fontSize} onValueChange={(v) => v && setFontSize(v)}>\n        <SelectTrigger size=\"sm\" surface=\"white\" className=\"w-24\">\n          <SelectValue />\n        </SelectTrigger>\n        <SelectContent>\n          {FONT_SIZES.map((o) => (\n            <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>\n          ))}\n        </SelectContent>\n      </Select>\n    </Toolbar>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toolbar/disabled-items.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toolbar/disabled-items.tsx",
+      "content": "import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from '@/components/ui/toolbar'\n\nexport function Example() {\n  return (\n    <Toolbar>\n      <ToolbarGroup>\n        <ToolbarButton>Undo</ToolbarButton>\n        <ToolbarButton disabled>Redo</ToolbarButton>\n      </ToolbarGroup>\n      <ToolbarSeparator />\n      <ToolbarGroup>\n        <ToolbarButton>Format</ToolbarButton>\n      </ToolbarGroup>\n    </Toolbar>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toolbar/input-and-vertical.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toolbar/input-and-vertical.tsx",
+      "content": "import { TextBIcon, TextItalicIcon, TextUnderlineIcon } from '@phosphor-icons/react'\nimport { Toolbar, ToolbarButton, ToolbarInput, ToolbarSeparator } from '@/components/ui/toolbar'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <Toolbar>\n        <ToolbarInput placeholder=\"Filter logs…\" className=\"w-40\" />\n        <ToolbarSeparator />\n        <ToolbarButton>Refresh</ToolbarButton>\n      </Toolbar>\n      <Toolbar orientation=\"vertical\" className=\"flex-col rounded-inner\">\n        <ToolbarButton aria-label=\"Bold\"><TextBIcon size={15} /></ToolbarButton>\n        <ToolbarButton aria-label=\"Italic\"><TextItalicIcon size={15} /></ToolbarButton>\n        <ToolbarButton aria-label=\"Underline\"><TextUnderlineIcon size={15} /></ToolbarButton>\n      </Toolbar>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

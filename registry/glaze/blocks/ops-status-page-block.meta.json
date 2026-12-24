@@ -1,0 +1,27 @@
+{
+  "exportName": "OpsStatusPageBlock",
+  "title": {
+    "zh": "服务状态页",
+    "en": "Status Page"
+  },
+  "category": "ops",
+  "tone": "mint",
+  "description": {
+    "zh": "对外公开的可用性与事故进展。",
+    "en": "Public uptime and incident updates."
+  },
+  "highlights": [
+    {
+      "zh": "总体状态由各服务自动得出",
+      "en": "Overall status derived from the services"
+    },
+    {
+      "zh": "每天一格的可用性历史",
+      "en": "Uptime history with one bar per day"
+    },
+    {
+      "zh": "按时间线更新事故，支持邮件订阅",
+      "en": "Incident timelines and email subscription"
+    }
+  ]
+}

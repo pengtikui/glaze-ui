@@ -1,0 +1,13 @@
+{
+  "code": "T39",
+  "componentName": "KeypadCard",
+  "name": {
+    "zh": "门禁键盘",
+    "en": "Door Keypad"
+  },
+  "slots": {
+    "zh": "位数圆点 · 数字键盘 · 开门与输错状态",
+    "en": "Code dots · number keys · opened and wrong states"
+  },
+  "domain": "controls"
+}

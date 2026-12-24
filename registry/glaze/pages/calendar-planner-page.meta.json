@@ -1,0 +1,33 @@
+{
+  "slug": "calendar-planner",
+  "exportName": "CalendarPlannerPage",
+  "index": "02",
+  "title": {
+    "zh": "日程",
+    "en": "Schedule & Booking Planner"
+  },
+  "badge": "PLAN.CAL",
+  "tone": "sky",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "workspace",
+  "fullBleed": true,
+  "description": {
+    "zh": "周视图日程、对外预约、班次排班与项目排期。",
+    "en": "Weekly calendar, public booking page, shift roster, and project schedule."
+  },
+  "highlights": [
+    {
+      "zh": "周视图 / 预约页 / 班次排班 / 项目排期四视图",
+      "en": "Four views: Week Calendar, Booking, Shift Roster, and Roadmap"
+    },
+    {
+      "zh": "预约确认后实时写入团队周日程",
+      "en": "Confirmed bookings write directly into the team weekly schedule"
+    },
+    {
+      "zh": "右侧 Drawer 表单新建团队日程",
+      "en": "Right-side Drawer form for creating team events"
+    }
+  ]
+}

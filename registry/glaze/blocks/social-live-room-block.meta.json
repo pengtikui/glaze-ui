@@ -1,0 +1,27 @@
+{
+  "exportName": "SocialLiveRoomBlock",
+  "title": {
+    "zh": "直播间",
+    "en": "Live Room"
+  },
+  "category": "social",
+  "tone": "rose",
+  "description": {
+    "zh": "带聊天、礼物和商品的直播间。",
+    "en": "A live stream with chat, gifts and a featured product."
+  },
+  "highlights": [
+    {
+      "zh": "实时聊天",
+      "en": "Live chat"
+    },
+    {
+      "zh": "送礼物",
+      "en": "Gifts"
+    },
+    {
+      "zh": "讲解商品",
+      "en": "Featured product"
+    }
+  ]
+}

@@ -1,22 +1,24 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { Check } from '@phosphor-icons/react'
+import { CheckIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export type HoldButtonVariant = 'primary' | 'danger' | 'secondary'
 export type HoldButtonSize = 'sm' | 'md' | 'lg'
+export type HoldButtonStatus = 'idle' | 'holding' | 'confirmed'
 
-export interface HoldButtonProps extends Omit<React.ComponentProps<'button'>, 'onClick'> {
+export interface HoldButtonProps
+  extends Omit<React.ComponentProps<'button'>, 'onClick' | 'children'> {
   /** Hold duration (ms) */
   duration?: number
   /** Fired when the hold completes */
   onConfirm?: () => void
-  /** Label shown while holding */
-  holdingLabel?: React.ReactNode
-  /** Brief label shown after completion */
-  confirmedLabel?: React.ReactNode
+  /** Content at rest, or a function that gets the status and returns the content; `undefined` keeps the default */
+  children?: React.ReactNode | ((status: HoldButtonStatus) => React.ReactNode)
+  /** Color of the button and its hold fill */
   variant?: HoldButtonVariant
+  /** Height and padding of the button */
   size?: HoldButtonSize
 }
 
@@ -41,13 +43,11 @@ const FILL_VARIANT: Record<HoldButtonVariant, string> = {
 export function HoldButton({
   duration = 1000,
   onConfirm,
-  holdingLabel,
-  confirmedLabel = '已确认',
   variant = 'danger',
   size = 'md',
   disabled,
   className,
-  children = '长按确认',
+  children,
   ...props
 }: HoldButtonProps) {
   const [holding, setHolding] = React.useState(false)
@@ -92,16 +92,21 @@ export function HoldButton({
     setHolding(false)
   }, [clearTimers])
 
-  const activeContent = confirmed ? (
-    <>
-      <Check size={15} weight="bold" />
-      <span>{confirmedLabel}</span>
-    </>
-  ) : holding && holdingLabel ? (
-    holdingLabel
-  ) : (
-    children
-  )
+  const status: HoldButtonStatus = confirmed ? 'confirmed' : holding ? 'holding' : 'idle'
+  const own = typeof children === 'function' ? children(status) : undefined
+  const rest = (typeof children === 'function' ? children('idle') : children) ?? '长按确认'
+  const activeContent =
+    own !== undefined ? (
+      own
+    ) : confirmed ? (
+      <>
+        <CheckIcon size={15} weight="bold" />
+        <span>已确认</span>
+      </>
+    ) : (
+      // Holding keeps the resting content unless the function returns something for it
+      rest
+    )
 
   return (
     <button

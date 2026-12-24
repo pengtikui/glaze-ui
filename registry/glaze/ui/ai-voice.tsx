@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { Microphone, Sparkle, Stop, Waveform } from '@phosphor-icons/react'
+import { MicrophoneIcon, SparkleIcon, StopIcon, WaveformIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
@@ -119,11 +119,11 @@ export function AiVoiceOrb({
 
         <span className="relative z-10 inline-flex items-center justify-center">
           {state === 'idle' ? (
-            <Microphone size={iconSize} weight="fill" />
+            <MicrophoneIcon size={iconSize} weight="fill" />
           ) : state === 'thinking' ? (
-            <Sparkle size={iconSize} weight="fill" />
+            <SparkleIcon size={iconSize} weight="fill" />
           ) : (
-            <Waveform size={iconSize} weight="bold" />
+            <WaveformIcon size={iconSize} weight="bold" />
           )}
         </span>
       </motion.span>
@@ -270,7 +270,7 @@ export function AiVoiceBarStop({ className, children, ...props }: React.Componen
       )}
       {...props}
     >
-      {children ?? <Stop size={14} weight="fill" />}
+      {children ?? <StopIcon size={14} weight="fill" />}
     </button>
   )
 }

@@ -1,0 +1,13 @@
+{
+  "code": "F3",
+  "componentName": "PhaseTimelineCard",
+  "name": {
+    "zh": "阶段时间轴",
+    "en": "Phase Timeline"
+  },
+  "slots": {
+    "zh": "横向里程碑节点连线",
+    "en": "Horizontal milestone nodes with connecting track"
+  },
+  "domain": "workspace"
+}

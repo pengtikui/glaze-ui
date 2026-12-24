@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CheckSquareOffset, FolderOpen, Plus, SquaresFour } from '@phosphor-icons/react'
+import { CheckSquareOffsetIcon, FolderOpenIcon, PlusIcon, SquaresFourIcon } from '@phosphor-icons/react'
 import { FileBrowserBlock } from '@/components/blocks/file-browser-block'
 import { WorkspaceApprovalCenterBlock } from '@/components/blocks/workspace-approval-center-block'
 import { WorkspaceOnboardingHubBlock } from '@/components/blocks/workspace-onboarding-hub-block'
@@ -128,6 +128,17 @@ const SPRINT_OPTIONS = [
   { value: 'sprint-25', label: 'Sprint 25 (规划中)' },
 ]
 
+// One row per day from Monday, one value per hour: commit activity from 0 (none) to 4 (most)
+const COMMITS_BY_HOUR = [
+  [1, 0, 0, 0, 0, 1, 0, 1, 1, 3, 4, 3, 1, 1, 1, 2, 1, 1, 1, 3, 4, 3, 3, 1],
+  [0, 1, 0, 0, 0, 0, 1, 1, 1, 3, 3, 4, 1, 1, 1, 1, 2, 1, 1, 3, 3, 4, 3, 1],
+  [0, 0, 1, 0, 0, 0, 0, 2, 1, 3, 3, 3, 2, 1, 1, 1, 1, 2, 1, 3, 3, 3, 4, 1],
+  [0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 3, 3, 1, 2, 1, 1, 1, 1, 2, 3, 3, 3, 3, 2],
+  [0, 0, 0, 0, 1, 0, 0, 1, 1, 4, 3, 3, 1, 1, 2, 1, 1, 1, 1, 4, 3, 3, 3, 1],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 4, 2, 2, 2, 3, 2, 2, 2, 4, 4, 4, 4, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 4, 2, 2, 2, 2, 3, 2, 2, 4, 4, 4, 4, 0],
+].flat()
+
 type WorkspaceView = 'overview' | 'approvals' | 'files'
 
 export function WorkspaceDemoPage() {
@@ -141,7 +152,7 @@ export function WorkspaceDemoPage() {
   const [taskState, setTaskState] = React.useState<'doing' | 'done' | 'risk'>('doing')
   const [taskProgress, setTaskProgress] = React.useState(60)
 
-  const handleCreateTask = (e: React.FormEvent) => {
+  const handleCreateTask = (e: React.SubmitEvent) => {
     e.preventDefault()
     if (!taskName.trim()) return
     const groupHueMap: Record<typeof taskGroup, Hue> = {
@@ -194,9 +205,9 @@ export function WorkspaceDemoPage() {
               value={view}
               onValueChange={setView}
               options={[
-                { value: 'overview', label: '项目总览', icon: <SquaresFour size={14} weight="duotone" /> },
-                { value: 'approvals', label: '审批与入门', icon: <CheckSquareOffset size={14} weight="duotone" /> },
-                { value: 'files', label: '文件与评审', icon: <FolderOpen size={14} weight="duotone" /> },
+                { value: 'overview', label: '项目总览', icon: <SquaresFourIcon size={14} weight="duotone" /> },
+                { value: 'approvals', label: '审批与入门', icon: <CheckSquareOffsetIcon size={14} weight="duotone" /> },
+                { value: 'files', label: '文件与评审', icon: <FolderOpenIcon size={14} weight="duotone" /> },
               ]}
             />
           </div>
@@ -224,7 +235,7 @@ export function WorkspaceDemoPage() {
             <DialogTrigger
               render={
                 <Button variant="primary">
-                  <Plus size={16} weight="bold" />
+                  <PlusIcon size={16} weight="bold" />
                   新建任务
                 </Button>
               }
@@ -313,6 +324,7 @@ export function WorkspaceDemoPage() {
             label="迭代完成率"
             value="78.4%"
             delta="今日 +6.2%"
+            points={[18, 22, 16, 28, 46, 38, 24, 48, 82, 74, 96, 102]}
             subMetrics={[
               { label: '已完成', value: '64 SP' },
               { label: '剩余', value: '18 SP' },
@@ -379,7 +391,7 @@ export function WorkspaceDemoPage() {
             statusLabel="预览已部署"
           />
 
-          <HeatmapCard tone="white" title="近 12 周提交" />
+          <HeatmapCard tone="white" title="近 12 周提交" matrix={COMMITS_BY_HOUR} />
 
           <PipelineRunCard
             tone="white"
@@ -439,6 +451,7 @@ export function WorkspaceDemoPage() {
           <EventTimelineCard
             tone="white"
             title="今日动态"
+            subtitle="今天"
             events={[
               { time: '14:20', text: '合并 PR #142 退款流程重构', status: 'normal' },
               { time: '11:45', text: '完成订单详情页设计评审', status: 'info' },

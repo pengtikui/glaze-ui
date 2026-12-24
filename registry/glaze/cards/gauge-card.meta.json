@@ -1,0 +1,13 @@
+{
+  "code": "S7",
+  "componentName": "GaugeCard",
+  "name": {
+    "zh": "仪表盘",
+    "en": "Arc Gauge"
+  },
+  "slots": {
+    "zh": "标签 · 弧形表盘 · 百分比",
+    "en": "Label · arc gauge · percentage"
+  },
+  "domain": "metrics"
+}

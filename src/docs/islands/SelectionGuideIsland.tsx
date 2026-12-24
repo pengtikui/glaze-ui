@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowRight, MagnifyingGlass } from '@phosphor-icons/react'
+import { ArrowRightIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   EmptyState,
@@ -128,7 +128,7 @@ export function SelectionGuideIsland({
             <div className="w-full sm:w-72">
               <InputGroup surface="white">
                 <InputGroupAddon>
-                  <MagnifyingGlass size={16} />
+                  <MagnifyingGlassIcon size={16} />
                 </InputGroupAddon>
                 <InputGroupInput
                   value={query}
@@ -211,7 +211,7 @@ export function SelectionGuideIsland({
                             {locale === 'zh-CN' && (
                               <span className="text-xs text-glaze-n600">{item.cnTitle}</span>
                             )}
-                            <ArrowRight
+                            <ArrowRightIcon
                               size={12}
                               className="shrink-0 self-center text-glaze-n500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-glaze-accent-700 group-hover:opacity-100"
                             />

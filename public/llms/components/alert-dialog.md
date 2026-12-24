@@ -2,18 +2,172 @@
 
 > Confirmation dialog for irreversible actions; backdrop clicks do not dismiss it.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/alert-dialog`
+- Import from: `@/components/ui/alert-dialog`
+- Exports: `AlertDialog`, `AlertDialogTrigger`, `AlertDialogPortal`, `AlertDialogOverlay`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel`
+- Built on: `@base-ui/react/alert-dialog` ([Base UI docs](https://base-ui.com/react/components/alert-dialog.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/button`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/alert-dialog.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/alert-dialog-demo.json
 
-```bash
-npx shadcn@latest add @glaze/alert-dialog
+## Usage
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
+
+export function Example() {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger render={<Button variant="danger">Destroy node</Button>} />
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Destroy this node?</AlertDialogTitle>
+          <AlertDialogDescription>This can’t be undone. Temporary cache volumes on this node will be permanently erased.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction variant="danger">Destroy</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/alert-dialog.json`
-- **Import Path**: `@/components/ui/alert-dialog`
-- **Exports**: `AlertDialog`, `AlertDialogTrigger`, `AlertDialogPortal`, `AlertDialogOverlay`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel`
-- **Base UI Primitive**: `@base-ui/react/alert-dialog` ([Base UI Docs](https://base-ui.com/react/components/alert-dialog))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/button`, `@glaze/style`
+## Examples
+
+### Standard confirmation
+
+AlertDialogAction renders as a standard confirmation button when variant is omitted.
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
+
+export function Example() {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger render={<Button variant="soft">Release</Button>} />
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Release v2.4.0 to production?</AlertDialogTitle>
+          <AlertDialogDescription>14 edge nodes will be updated in batches. This takes about 2 minutes.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Not now</AlertDialogCancel>
+          <AlertDialogAction onClick={() => console.log('deploy started')}>Release</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+```
+
+### Shared dialog
+
+Omit AlertDialogTrigger and control open programmatically so multiple rows share one dialog.
+
+```tsx
+import * as React from 'react'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
+
+export function Example() {
+  const [target, setTarget] = React.useState<string | null>(null)
+  return (
+    <>
+      <Button size="sm" variant="danger" onClick={() => setTarget('nas-volume-01')}>Unmount</Button>
+      <AlertDialog open={Boolean(target)} onOpenChange={(open) => !open && setTarget(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{`Unmount volume ${target ?? ''}?`}</AlertDialogTitle>
+            <AlertDialogDescription>Containers writing to this volume will lose access until it is remounted.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction variant="danger" onClick={() => setTarget(null)}>
+              Unmount
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  )
+}
+```
+
+### Input-gated confirmation
+
+AlertDialogAction extends ButtonProps, supporting disabled, variant, hue, and more.
+
+```tsx
+import * as React from 'react'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+
+export function Example() {
+  const [confirmText, setConfirmText] = React.useState('')
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger render={<Button variant="soft" hue="peach">Reset staging</Button>} />
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Type the environment name to reset</AlertDialogTitle>
+          <AlertDialogDescription>Type staging to enable the reset button.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <Input value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder="staging" />
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction variant="danger" disabled={confirmText !== 'staging'}>
+            Reset
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -22,8 +176,8 @@ npx shadcn@latest add @glaze/alert-dialog
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Dialog](/llms/components/dialog.md) | Standard forms or informational modals |
-| [HoldButton](/llms/components/hold-button.md) | In-place hold-to-confirm without opening a modal |
+| [Dialog](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/dialog.md) | Standard forms or informational modals |
+| [HoldButton](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/hold-button.md) | In-place hold-to-confirm without opening a modal |
 
 ## Keyboard & Reduced Motion
 
@@ -38,67 +192,53 @@ npx shadcn@latest add @glaze/alert-dialog
 
 ### AlertDialog
 
-Extends: `React.ComponentProps<typeof BaseAlertDialog.Root>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI AlertDialog.Root](https://base-ui.com/react/components/alert-dialog.md).
 
 ### AlertDialogTrigger
 
-Extends: `React.ComponentProps<typeof BaseAlertDialog.Trigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI AlertDialog.Trigger](https://base-ui.com/react/components/alert-dialog.md).
 
 ### AlertDialogPortal
 
-Extends: `React.ComponentProps<typeof BaseAlertDialog.Portal>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI AlertDialog.Portal](https://base-ui.com/react/components/alert-dialog.md).
 
 ### AlertDialogOverlay
 
-Extends: `React.ComponentProps<typeof BaseAlertDialog.Backdrop>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI AlertDialog.Backdrop](https://base-ui.com/react/components/alert-dialog.md).
 
 ### AlertDialogContent
 
-Extends: `React.ComponentProps<typeof BaseAlertDialog.Popup>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI AlertDialog.Popup](https://base-ui.com/react/components/alert-dialog.md).
 
 ### AlertDialogHeader
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AlertDialogFooter
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AlertDialogTitle
 
-Extends: `React.ComponentProps<typeof BaseAlertDialog.Title>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI AlertDialog.Title](https://base-ui.com/react/components/alert-dialog.md).
 
 ### AlertDialogDescription
 
-Extends: `React.ComponentProps<typeof BaseAlertDialog.Description>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI AlertDialog.Description](https://base-ui.com/react/components/alert-dialog.md).
 
 ### AlertDialogAction
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### AlertDialogCancel
 
-Inherits standard Base UI / HTML element props.
+No props.
 
-### Data Attributes (Base UI State)
+### Types
+
+- `AlertDialogActionProps` = `React.ComponentProps<typeof Button>`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -110,125 +250,3 @@ Inherits standard Base UI / HTML element props.
 
 - `--glaze-dur-base`
 - `--glaze-dur-modal-exit`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog'
-import { cn } from 'cn'
-import { Button } from '@/components/ui/button'
-
-export type AlertDialogActionProps = React.ComponentProps<typeof Button>
-
-export function AlertDialog(props: React.ComponentProps<typeof BaseAlertDialog.Root>) {
-  return <BaseAlertDialog.Root {...props} />
-}
-
-export function AlertDialogTrigger(props: React.ComponentProps<typeof BaseAlertDialog.Trigger>) {
-  return <BaseAlertDialog.Trigger data-slot="alert-dialog-trigger" {...props} />
-}
-
-export function AlertDialogPortal(props: React.ComponentProps<typeof BaseAlertDialog.Portal>) {
-  return <BaseAlertDialog.Portal data-slot="alert-dialog-portal" {...props} />
-}
-
-export function AlertDialogOverlay({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAlertDialog.Backdrop>) {
-  return (
-    <BaseAlertDialog.Backdrop
-      data-slot="alert-dialog-overlay"
-      className={cn('glaze-dialog-backdrop fixed inset-0 z-50 bg-glaze-scrim', className)}
-      {...props}
-    />
-  )
-}
-
-/** Alert dialog panel, 420px max width by default; clicking the backdrop doesn't close it. */
-export function AlertDialogContent({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAlertDialog.Popup>) {
-  return (
-    <AlertDialogPortal>
-      <AlertDialogOverlay />
-      <BaseAlertDialog.Viewport
-        data-slot="alert-dialog-viewport"
-        className="fixed inset-0 z-50 flex flex-col overflow-y-auto p-4"
-      >
-        <BaseAlertDialog.Popup
-          data-slot="alert-dialog-content"
-          className={cn(
-            'glaze-dialog-popup m-auto w-full max-w-105 shrink-0 rounded-tile bg-glaze-n0 p-6 shadow-glaze-modal outline-none',
-            className,
-          )}
-          {...props}
-        />
-      </BaseAlertDialog.Viewport>
-    </AlertDialogPortal>
-  )
-}
-
-export function AlertDialogHeader({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div data-slot="alert-dialog-header" className={cn('flex flex-col gap-2', className)} {...props} />
-  )
-}
-
-export function AlertDialogFooter({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="alert-dialog-footer"
-      className={cn('mt-6 flex items-center justify-end gap-2', className)}
-      {...props}
-    />
-  )
-}
-
-export function AlertDialogTitle({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAlertDialog.Title>) {
-  return (
-    <BaseAlertDialog.Title
-      data-slot="alert-dialog-title"
-      className={cn('font-glaze-display text-xl font-semibold text-glaze-n900', className)}
-      {...props}
-    />
-  )
-}
-
-export function AlertDialogDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAlertDialog.Description>) {
-  return (
-    <BaseAlertDialog.Description
-      data-slot="alert-dialog-description"
-      className={cn('text-sm leading-relaxed text-glaze-n700', className)}
-      {...props}
-    />
-  )
-}
-
-/** Confirm button; closes the dialog on click. Pass `variant="danger"` for destructive actions. */
-export function AlertDialogAction({ variant = 'primary', ...props }: AlertDialogActionProps) {
-  return (
-    <BaseAlertDialog.Close
-      data-slot="alert-dialog-action"
-      render={<Button variant={variant} {...props} />}
-    />
-  )
-}
-
-export function AlertDialogCancel({ variant = 'secondary', ...props }: AlertDialogActionProps) {
-  return (
-    <BaseAlertDialog.Close
-      data-slot="alert-dialog-cancel"
-      render={<Button variant={variant} {...props} />}
-    />
-  )
-}
-```

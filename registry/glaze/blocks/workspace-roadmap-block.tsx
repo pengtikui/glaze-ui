@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowsClockwise, FunnelSimple } from '@phosphor-icons/react'
+import { ArrowsClockwiseIcon, FunnelSimpleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { ActivityFeedCard } from '@/components/cards/activity-feed-card'
 import { GanttScheduleCard } from '@/components/cards/gantt-schedule-card'
@@ -28,6 +28,10 @@ export interface WorkspaceRoadmapBlockProps
   defaultOwner?: string
   /** Called when the quarter or owner filter changes */
   onFilterChange?: (filter: { quarter: string; owner: string }) => void
+  /** Called with the quarter on screen when the sync button is pressed */
+  onSync?: (quarter: RoadmapQuarterData) => void
+  /** Called with the milestone when its card is clicked */
+  onMilestoneOpen?: (milestone: RoadmapMilestoneItem) => void
 }
 
 export interface RoadmapGanttLane {
@@ -247,6 +251,8 @@ export function WorkspaceRoadmapBlock({
   defaultQuarter,
   defaultOwner = 'all',
   onFilterChange,
+  onSync,
+  onMilestoneOpen,
   className,
   ...props
 }: WorkspaceRoadmapBlockProps) {
@@ -317,7 +323,7 @@ export function WorkspaceRoadmapBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status="info" size="sm">
@@ -325,7 +331,7 @@ export function WorkspaceRoadmapBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -341,7 +347,7 @@ export function WorkspaceRoadmapBlock({
             <Select items={ownerOptions} value={owner} onValueChange={handleOwnerChange}>
               <SelectTrigger size="sm" surface="white" aria-label="按负责人筛选">
                 <span className="inline-flex min-w-0 items-center gap-1.5">
-                  <FunnelSimple size={14} weight="bold" className="shrink-0 text-glaze-n500" />
+                  <FunnelSimpleIcon size={14} weight="bold" className="shrink-0 text-glaze-n500" />
                   <SelectValue placeholder="负责人" />
                 </span>
               </SelectTrigger>
@@ -358,15 +364,16 @@ export function WorkspaceRoadmapBlock({
           <Button
             size="sm"
             variant="secondary"
-            onClick={() =>
+            onClick={() => {
               toast({
                 title: '路线图排期已同步',
                 description: `${currentQuarter.label} · ${filteredLanes.length} 条任务泳道`,
                 status: 'normal',
               })
-            }
+              onSync?.(currentQuarter)
+            }}
           >
-            <ArrowsClockwise size={14} weight="bold" />
+            <ArrowsClockwiseIcon size={14} weight="bold" />
             <span>同步排期</span>
           </Button>
         </div>
@@ -391,7 +398,7 @@ export function WorkspaceRoadmapBlock({
           />
         ) : (
           <Tile size="f" tone="white" className="items-center justify-center gap-3 py-10 text-center">
-            <div className="text-[14px] text-glaze-n600">
+            <div className="text-sm text-glaze-n600">
               {owner} 在 {currentQuarter.label} 暂无排期任务
             </div>
             <Button size="sm" variant="secondary" onClick={() => handleOwnerChange('all')}>
@@ -418,13 +425,14 @@ export function WorkspaceRoadmapBlock({
             dueDate={ms.dueDate}
             owners={ms.owners.map((o) => ({ initials: o.initials, hue: o.hue }))}
             interactive
-            onClick={() =>
+            onClick={() => {
               toast({
                 title: `${ms.version} ${ms.title}`,
                 description: `当前进度 ${ms.progress}% · 目标交付 ${ms.dueDate}`,
                 status: 'info',
               })
-            }
+              onMilestoneOpen?.(ms)
+            }}
           />
         ))}
       </Grid>

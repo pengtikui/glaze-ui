@@ -1,4 +1,4 @@
-import { Pulse, ShieldCheck, WarningCircle } from '@phosphor-icons/react'
+import { PulseIcon, ShieldCheckIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import {
   Timeline,
   TimelineConnector,
@@ -74,12 +74,12 @@ export function Example() {
     {
       id: 'icon-dots-and-statuses',
       title: '图标节点、全部状态与自定义色',
-      description: 'TimelineDot 传入图标子元素切换为图标圆点；支持 5 种状态与 color 覆盖。',
+      description: 'TimelineDot 里放图标就是图标圆点；圆点颜色跟 status 走。',
       render: () => (
         <Timeline className="max-w-md">
           <TimelineItem status="normal">
             <TimelineConnector />
-            <TimelineDot><ShieldCheck size={12} weight="bold" /></TimelineDot>
+            <TimelineDot><ShieldCheckIcon size={12} weight="bold" /></TimelineDot>
             <TimelineContent>
               <TimelineTitle>安全扫描通过</TimelineTitle>
               <TimelineDescription>零高危漏洞，镜像已签名</TimelineDescription>
@@ -88,7 +88,7 @@ export function Example() {
           </TimelineItem>
           <TimelineItem status="error">
             <TimelineConnector />
-            <TimelineDot><WarningCircle size={12} weight="bold" /></TimelineDot>
+            <TimelineDot><WarningCircleIcon size={12} weight="bold" /></TimelineDot>
             <TimelineContent>
               <TimelineTitle>压测节点超限</TimelineTitle>
               <TimelineDescription>华南 2 号机 P99 超过 400ms</TimelineDescription>
@@ -97,7 +97,7 @@ export function Example() {
           </TimelineItem>
           <TimelineItem status="info">
             <TimelineConnector />
-            <TimelineDot color="var(--glaze-accent-500)"><Pulse size={12} weight="bold" /></TimelineDot>
+            <TimelineDot><PulseIcon size={12} weight="bold" /></TimelineDot>
             <TimelineContent>
               <TimelineTitle>切换流量镜像（自定义颜色）</TimelineTitle>
               <TimelineTime>10:15</TimelineTime>
@@ -113,7 +113,7 @@ export function Example() {
           </TimelineItem>
         </Timeline>
       ),
-      code: `import { Pulse, ShieldCheck, WarningCircle } from '@phosphor-icons/react'
+      code: `import { PulseIcon, ShieldCheckIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import {
   Timeline,
   TimelineConnector,
@@ -130,7 +130,7 @@ export function Example() {
     <Timeline>
       <TimelineItem status="normal">
         <TimelineConnector />
-        <TimelineDot><ShieldCheck size={12} weight="bold" /></TimelineDot>
+        <TimelineDot><ShieldCheckIcon size={12} weight="bold" /></TimelineDot>
         <TimelineContent>
           <TimelineTitle>安全扫描通过</TimelineTitle>
           <TimelineDescription>零高危漏洞，镜像已签名</TimelineDescription>
@@ -139,7 +139,7 @@ export function Example() {
       </TimelineItem>
       <TimelineItem status="error">
         <TimelineConnector />
-        <TimelineDot><WarningCircle size={12} weight="bold" /></TimelineDot>
+        <TimelineDot><WarningCircleIcon size={12} weight="bold" /></TimelineDot>
         <TimelineContent>
           <TimelineTitle>压测节点超限</TimelineTitle>
           <TimelineTime>10:42</TimelineTime>
@@ -147,7 +147,7 @@ export function Example() {
       </TimelineItem>
       <TimelineItem status="info">
         <TimelineConnector />
-        <TimelineDot color="var(--glaze-accent-500)"><Pulse size={12} weight="bold" /></TimelineDot>
+        <TimelineDot><PulseIcon size={12} weight="bold" /></TimelineDot>
         <TimelineContent>
           <TimelineTitle>切换流量镜像</TimelineTitle>
           <TimelineTime>10:15</TimelineTime>

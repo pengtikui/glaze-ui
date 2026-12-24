@@ -1,0 +1,106 @@
+{
+  "title": "Calendar",
+  "cnTitle": "日历",
+  "category": "datetime",
+  "kind": "primitive",
+  "description": {
+    "zh": "日期选择日历，支持单选、多选和区间。",
+    "en": "Date calendar supporting single, multiple, and range selection."
+  },
+  "parts": [
+    "Calendar",
+    "CalendarDayButton"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-accent",
+      "zh": "当前强调色主题（accent | ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral）",
+      "en": "Accent color theme (accent | ink | sky | mint | peach | lilac | rose | lemon | aqua | periwinkle | coral)"
+    },
+    {
+      "attr": "data-surface",
+      "zh": "外层表面形态（card | soft | embedded）",
+      "en": "Outer surface style (card | soft | embedded)"
+    },
+    {
+      "attr": "data-size",
+      "zh": "日期单元格的大小（sm | md | lg）",
+      "en": "Day cell size density (sm | md | lg)"
+    },
+    {
+      "attr": "data-selected-single",
+      "zh": "单选/多选模式下处于选中态的日期按钮",
+      "en": "Present on selected day buttons in single or multiple mode"
+    },
+    {
+      "attr": "data-range-start",
+      "zh": "范围选择起始日期按钮",
+      "en": "Present on the start date button of a selected range"
+    },
+    {
+      "attr": "data-range-middle",
+      "zh": "范围选择中间连续区间日期按钮",
+      "en": "Present on intermediate date buttons within a selected range"
+    },
+    {
+      "attr": "data-range-end",
+      "zh": "范围选择结束日期按钮",
+      "en": "Present on the end date button of a selected range"
+    },
+    {
+      "attr": "data-today",
+      "zh": "今日高亮标记",
+      "en": "Present on today’s date button"
+    },
+    {
+      "attr": "data-outside",
+      "zh": "属于上月或下月的补齐日期",
+      "en": "Present on leading or trailing days outside the current month"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "不可选择的禁用日期",
+      "en": "Present on unselectable disabled dates"
+    }
+  ],
+  "cssVars": [
+    "--cal-cell",
+    "--cal-accent",
+    "--cal-accent-ink",
+    "--cal-range-bg",
+    "--cal-range-ink",
+    "--cal-today-bg",
+    "--cal-today-ink",
+    "--cal-today-dot"
+  ],
+  "whenToUse": [
+    {
+      "zh": "预约页、日程面板或侧栏里需要直接展示月历网格",
+      "en": "Always-visible month grid for booking pages, schedule panels, or sidebars"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "date-picker",
+      "zh": "作为表单字段，点击输入框再弹出日历",
+      "en": "Form input that opens the calendar on demand"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / →",
+      "zh": "按天移动日期焦点",
+      "en": "Move focus by one day"
+    },
+    {
+      "key": "↑ / ↓",
+      "zh": "按周移动日期焦点",
+      "en": "Move focus by one week"
+    },
+    {
+      "key": "PageUp / PageDown",
+      "zh": "切换上一月或下一月",
+      "en": "Go to the previous or next month"
+    }
+  ]
+}

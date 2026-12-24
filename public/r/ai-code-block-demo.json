@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-code-block-demo",
+  "type": "registry:component",
+  "title": "AiCodeBlock examples",
+  "description": "Usage examples for AiCodeBlock: basic usage; Dark variant and terminal; Hidden line numbers and terminal error state.",
+  "registryDependencies": [
+    "@glaze/ai-code-block"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-code-block/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-code-block/usage.tsx",
+      "content": "import {\n  AiCodeBlock,\n  AiCodeBlockActions,\n  AiCodeBlockContent,\n  AiCodeBlockCopyButton,\n  AiCodeBlockHeader,\n  AiCodeBlockTitle,\n  AiCodeBlockWrapButton,\n  AiTerminal,\n} from '@/components/ui/ai-code-block'\n\nconst DIFF = `--- a/skeleton.css\n+++ b/skeleton.css\n- .skeleton { opacity: 0.5; }\n+ .skeleton {\n+   animation: shimmer 2.2s linear infinite;\n+ }`\n\nexport function Example() {\n  return (\n    <>\n      <AiCodeBlock language=\"diff\" diff code={DIFF}>\n        <AiCodeBlockHeader>\n          <AiCodeBlockTitle>src/styles/skeleton.css</AiCodeBlockTitle>\n          <AiCodeBlockActions>\n            <AiCodeBlockWrapButton />\n            <AiCodeBlockCopyButton />\n          </AiCodeBlockActions>\n        </AiCodeBlockHeader>\n        <AiCodeBlockContent className=\"max-h-60\" />\n      </AiCodeBlock>\n      <AiTerminal\n        command=\"pnpm run lint && pnpm test\"\n        output=\"✓ 18 test suites passed\"\n        status=\"success\"\n        exitCode={0}\n        className=\"max-h-50\"\n      />\n    </>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-code-block/dark-code-block.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-code-block/dark-code-block.tsx",
+      "content": "import {\n  AiCodeBlock,\n  AiCodeBlockActions,\n  AiCodeBlockContent,\n  AiCodeBlockCopyButton,\n  AiCodeBlockHeader,\n  AiCodeBlockTitle,\n  AiTerminal,\n} from '@/components/ui/ai-code-block'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <AiCodeBlock\n        variant=\"dark\"\n        language=\"ts\"\n        code={\"const result = await streamText({ model: google('gemini-3-pro') })\"}\n      >\n        <AiCodeBlockHeader>\n          <AiCodeBlockTitle>agent.ts</AiCodeBlockTitle>\n          <AiCodeBlockActions>\n            <AiCodeBlockCopyButton />\n          </AiCodeBlockActions>\n        </AiCodeBlockHeader>\n        <AiCodeBlockContent />\n      </AiCodeBlock>\n      <AiTerminal command=\"pnpm test --watch\" output=\"Running 18 test suites...\" status=\"running\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-code-block/line-numbers-and-error-terminal.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-code-block/line-numbers-and-error-terminal.tsx",
+      "content": "import {\n  AiCodeBlock,\n  AiCodeBlockActions,\n  AiCodeBlockContent,\n  AiCodeBlockCopyButton,\n  AiCodeBlockHeader,\n  AiCodeBlockTitle,\n  AiCodeBlockWrapButton,\n  AiTerminal,\n} from '@/components/ui/ai-code-block'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <AiCodeBlock language=\"bash\" showLineNumbers={false} code=\"curl https://api.example.com/health\">\n        <AiCodeBlockHeader>\n          <AiCodeBlockTitle />\n          <AiCodeBlockActions>\n            <AiCodeBlockWrapButton />\n            <AiCodeBlockCopyButton />\n          </AiCodeBlockActions>\n        </AiCodeBlockHeader>\n        <AiCodeBlockContent />\n      </AiCodeBlock>\n      <AiTerminal\n        cwd=\"~/services/order-api\"\n        command=\"pnpm run typecheck\"\n        output=\"error TS2339: Property 'tenantId' does not exist.\"\n        status=\"error\"\n        exitCode={1}\n      />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

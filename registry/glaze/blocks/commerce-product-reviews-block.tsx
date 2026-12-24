@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ThumbsUp } from '@phosphor-icons/react'
+import { ThumbsUpIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -16,16 +16,31 @@ import { Rating } from '@/components/ui/rating'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
+
+export type CommerceProductReviewsBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface CommerceProductReviewsBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Heading of the score summary */
   title?: string
   /** Average score out of 5 */
   average?: number
   /** Number of reviews per star, from five stars down to one */
   distribution?: [number, number, number, number, number]
+  /** Reviews in the list; pass it together with onReviewsChange to control the list */
   reviews?: ProductReview[]
+  /** Reviews the block starts with when it manages the list itself */
+  defaultReviews?: ProductReview[]
+  /** Called with the next list when a review is posted */
+  onReviewsChange?: (reviews: ProductReview[], eventDetails: CommerceProductReviewsBlockChangeEventDetails) => void
+  /** Ids of the reviews marked as helpful; pass it together with onHelpfulIdsChange to control them */
+  helpfulIds?: string[]
+  /** Ids of the reviews marked as helpful at the start */
+  defaultHelpfulIds?: string[]
+  /** Called with the next ids when a review is marked as helpful or unmarked */
+  onHelpfulIdsChange?: (ids: string[], eventDetails: CommerceProductReviewsBlockChangeEventDetails) => void
   /** Name shown on a review written here */
   currentUser?: string
   /** Called when a new review is posted */
@@ -37,7 +52,9 @@ export interface CommerceProductReviewsBlockProps
 export interface ProductReview {
   id: string
   author: string
+  /** Avatar color */
   hue: Hue
+  /** Stars given, 1 to 5 */
   rating: number
   /** Variant the reviewer bought */
   variant: string
@@ -53,6 +70,8 @@ const SORT_OPTIONS = [
   { value: 'high', label: '评分从高到低' },
   { value: 'low', label: '评分从低到高' },
 ]
+
+const DEFAULT_HELPFUL_IDS: string[] = []
 
 const DEFAULT_REVIEWS: ProductReview[] = [
   {
@@ -91,17 +110,30 @@ export function CommerceProductReviewsBlock({
   title = '评价',
   average = 4.7,
   distribution = [942, 226, 71, 28, 19],
-  reviews = DEFAULT_REVIEWS,
+  reviews: reviewsProp,
+  defaultReviews = DEFAULT_REVIEWS,
+  onReviewsChange,
+  helpfulIds,
+  defaultHelpfulIds = DEFAULT_HELPFUL_IDS,
+  onHelpfulIdsChange,
   currentUser = '我',
   onReviewCreate,
   onHelpfulChange,
   className,
   ...props
 }: CommerceProductReviewsBlockProps) {
-  const [items, setItems] = React.useState(reviews)
+  const [items, setItems] = useControllableState<ProductReview[], CommerceProductReviewsBlockChangeEventDetails>(
+    reviewsProp,
+    defaultReviews,
+    onReviewsChange,
+  )
   const [star, setStar] = React.useState<number | null>(null)
   const [sort, setSort] = React.useState('helpful')
-  const [helpful, setHelpful] = React.useState<string[]>([])
+  const [helpful, setHelpful] = useControllableState<string[], CommerceProductReviewsBlockChangeEventDetails>(
+    helpfulIds,
+    defaultHelpfulIds,
+    onHelpfulIdsChange,
+  )
   const [open, setOpen] = React.useState(false)
   const [draftRating, setDraftRating] = React.useState(5)
   const [draft, setDraft] = React.useState('')
@@ -113,22 +145,26 @@ export function CommerceProductReviewsBlock({
       sort === 'helpful' ? b.helpful - a.helpful : sort === 'high' ? b.rating - a.rating : a.rating - b.rating,
     )
 
-  const submit = () => {
+  const submit = (event: React.MouseEvent) => {
     const content = draft.trim()
     if (!content) return
-    setItems([
-      {
-        id: `new-${items.length}`,
-        author: currentUser,
-        hue: 'accent',
-        rating: draftRating,
-        variant: '',
-        date: '刚刚',
-        content,
-        helpful: 0,
-      },
-      ...items,
-    ])
+    const posted = setItems(
+      [
+        {
+          id: `new-${items.length}`,
+          author: currentUser,
+          hue: 'accent',
+          rating: draftRating,
+          variant: '',
+          date: '刚刚',
+          content,
+          helpful: 0,
+        },
+        ...items,
+      ],
+      createChangeEventDetails('item-press', event),
+    )
+    if (!posted) return
     onReviewCreate?.({ rating: draftRating, content })
     setDraft('')
     setStar(null)
@@ -162,7 +198,7 @@ export function CommerceProductReviewsBlock({
                 aria-pressed={star === value}
                 onClick={() => setStar(star === value ? null : value)}
                 className={cn(
-                  '-mx-2 flex h-8 cursor-pointer items-center gap-3 rounded-full px-2 text-sm text-glaze-n600 outline-none transition-opacity hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                  'glaze-hit-area -mx-2 flex h-8 cursor-pointer items-center gap-3 rounded-full px-2 text-sm text-glaze-n600 outline-none transition-opacity hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                   star !== null && star !== value && 'opacity-45',
                 )}
               >
@@ -241,12 +277,14 @@ export function CommerceProductReviewsBlock({
                   variant={marked ? 'soft' : 'ghost'}
                   aria-pressed={marked}
                   className="-ml-3 self-start"
-                  onClick={() => {
-                    setHelpful(marked ? helpful.filter((id) => id !== review.id) : [...helpful, review.id])
-                    onHelpfulChange?.(review.id, !marked)
+                  onClick={(event) => {
+                    const next = marked ? helpful.filter((id) => id !== review.id) : [...helpful, review.id]
+                    if (setHelpful(next, createChangeEventDetails('item-press', event))) {
+                      onHelpfulChange?.(review.id, !marked)
+                    }
                   }}
                 >
-                  <ThumbsUp size={14} weight={marked ? 'fill' : 'regular'} />
+                  <ThumbsUpIcon size={14} weight={marked ? 'fill' : 'regular'} />
                   有用 {review.helpful + (marked ? 1 : 0)}
                 </Button>
               </li>

@@ -2,13 +2,13 @@ import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { Progress as BaseProgress } from '@base-ui/react/progress'
 import {
-  CaretDown,
-  CheckCircle,
-  Circle,
-  CircleNotch,
-  ListChecks,
-  MinusCircle,
-  WarningCircle,
+  CaretDownIcon,
+  CheckCircleIcon,
+  CircleIcon,
+  CircleNotchIcon,
+  ListChecksIcon,
+  MinusCircleIcon,
+  WarningCircleIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
@@ -18,9 +18,11 @@ export type AiPlanStepStatus = 'pending' | 'running' | 'done' | 'skipped' | 'err
 export interface AiPlanProps extends React.ComponentProps<typeof BaseCollapsible.Root> {
   /** Completed steps; shown with total as a count and progress bar */
   completed?: number
+  /** Total steps; the count and bar need both completed and total */
   total?: number
   /** Plan is still being generated; the title shows a shimmer */
   streaming?: boolean
+  /** Color of the icon, step count and progress bar */
   hue?: Hue
 }
 
@@ -91,7 +93,7 @@ export function AiPlanHeader({ className, children, ...props }: React.ComponentP
             className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-icon"
             style={{ backgroundColor: palette[100], color: palette[700] }}
           >
-            <ListChecks size={15} weight="bold" />
+            <ListChecksIcon size={15} weight="bold" />
           </span>
           <div className="min-w-0">{children}</div>
         </div>
@@ -104,7 +106,7 @@ export function AiPlanHeader({ className, children, ...props }: React.ComponentP
               {completed}/{total}
             </span>
           )}
-          <CaretDown
+          <CaretDownIcon
             size={14}
             weight="bold"
             className="text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
@@ -164,9 +166,13 @@ export function AiPlanContent({
 }
 
 export interface AiPlanStepProps extends Omit<React.ComponentProps<'div'>, 'title'> {
+  /** Name of the step */
   title: React.ReactNode
+  /** Secondary line under the title */
   detail?: React.ReactNode
+  /** State of the step, which sets its icon and styling */
   status?: AiPlanStepStatus
+  /** Time taken as display text, e.g. 12s */
   duration?: string
 }
 
@@ -180,20 +186,20 @@ export function AiPlanStep({
 }: AiPlanStepProps) {
   const icon =
     status === 'done' ? (
-      <CheckCircle size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.normal.dot }} />
+      <CheckCircleIcon size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.normal.dot }} />
     ) : status === 'running' ? (
-      <CircleNotch
+      <CircleNotchIcon
         size={15}
         weight="bold"
         className="animate-spin"
         style={{ color: HUE_PALETTES.accent[500] }}
       />
     ) : status === 'error' ? (
-      <WarningCircle size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.error.dot }} />
+      <WarningCircleIcon size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.error.dot }} />
     ) : status === 'skipped' ? (
-      <MinusCircle size={15} weight="fill" className="text-glaze-n300" />
+      <MinusCircleIcon size={15} weight="fill" className="text-glaze-n300" />
     ) : (
-      <Circle size={14} weight="bold" className="text-glaze-n300" />
+      <CircleIcon size={14} weight="bold" className="text-glaze-n300" />
     )
 
   return (

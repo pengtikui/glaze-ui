@@ -1,0 +1,13 @@
+{
+  "code": "W36",
+  "componentName": "PortfolioSummaryCard",
+  "name": {
+    "zh": "投资组合",
+    "en": "Portfolio Summary"
+  },
+  "slots": {
+    "zh": "总资产大字 · 盈亏胶囊 + 收益率 · 周期分段切换 · 净值面积图",
+    "en": "Total equity · PnL pill and return rate · timeframe switcher · NAV area chart"
+  },
+  "domain": "finance"
+}

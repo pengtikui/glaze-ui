@@ -1,0 +1,13 @@
+{
+  "code": "W2",
+  "componentName": "LineTrendCard",
+  "name": {
+    "zh": "折线对比与目标线",
+    "en": "Line Trend & Target"
+  },
+  "slots": {
+    "zh": "双线对比或目标参考线 · 状态胶囊",
+    "en": "Dual-line comparison or target reference line · status pill"
+  },
+  "domain": "charts"
+}

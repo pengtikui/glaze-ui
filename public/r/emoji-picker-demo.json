@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "emoji-picker-demo",
+  "type": "registry:component",
+  "title": "EmojiPicker examples",
+  "description": "Usage examples for EmojiPicker: basic usage; Insert into an input; React to a message.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/emoji-picker",
+    "@glaze/input",
+    "@glaze/popover",
+    "@glaze/style",
+    "@glaze/toggle"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/emoji-picker/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/emoji-picker/usage.tsx",
+      "content": "import * as React from 'react'\nimport {\n  EmojiPicker,\n  EmojiPickerCategories,\n  EmojiPickerFooter,\n  EmojiPickerList,\n  EmojiPickerPreview,\n  EmojiPickerSearch,\n  EmojiPickerSkinTone,\n} from '@/components/ui/emoji-picker'\n\nexport function Example() {\n  const [emoji, setEmoji] = React.useState('🎉')\n\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <span aria-live=\"polite\" className=\"text-3xl\">\n        {emoji}\n      </span>\n      <EmojiPicker\n        onEmojiSelect={setEmoji}\n        className=\"rounded-overlay border border-glaze-n100 bg-glaze-n0\"\n      >\n        <EmojiPickerSearch />\n        <EmojiPickerCategories />\n        <EmojiPickerList />\n        <EmojiPickerFooter>\n          <EmojiPickerPreview />\n          <EmojiPickerSkinTone />\n        </EmojiPickerFooter>\n      </EmojiPicker>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/emoji-picker/popover.tsx",
+      "type": "registry:component",
+      "target": "components/examples/emoji-picker/popover.tsx",
+      "content": "import * as React from 'react'\nimport { SmileyIcon } from '@phosphor-icons/react'\nimport { EmojiPicker, EmojiPickerCategories, EmojiPickerList, EmojiPickerSearch } from '@/components/ui/emoji-picker'\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\n\nexport function Example() {\n  const inputRef = React.useRef<HTMLInputElement>(null)\n  const [open, setOpen] = React.useState(false)\n  const [text, setText] = React.useState('See you this weekend')\n\n  return (\n    <InputGroup className=\"max-w-sm\">\n      <InputGroupInput ref={inputRef} aria-label=\"Message\" value={text} onValueChange={setText} />\n      <InputGroupAddon align=\"inline-end\">\n        <Popover open={open} onOpenChange={setOpen}>\n          <PopoverTrigger render={<InputGroupButton aria-label=\"Pick an emoji\" />}>\n            <SmileyIcon size={18} />\n          </PopoverTrigger>\n          <PopoverContent align=\"end\" finalFocus={inputRef} className=\"w-auto gap-0 p-0\">\n            <EmojiPicker\n              autoFocusSearch\n              onEmojiSelect={(emoji) => {\n                const caret = inputRef.current?.selectionStart ?? text.length\n                setText(text.slice(0, caret) + emoji + text.slice(caret))\n                setOpen(false)\n              }}\n            >\n              <EmojiPickerSearch />\n              <EmojiPickerCategories />\n              <EmojiPickerList />\n            </EmojiPicker>\n          </PopoverContent>\n        </Popover>\n      </InputGroupAddon>\n    </InputGroup>\n  )\n}\n"
+    },
+    {
+      "path": "examples/emoji-picker/reactions.tsx",
+      "type": "registry:component",
+      "target": "components/examples/emoji-picker/reactions.tsx",
+      "content": "import * as React from 'react'\nimport { SmileyStickerIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { EmojiPicker, EmojiPickerList, EmojiPickerSearch } from '@/components/ui/emoji-picker'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\nimport { Toggle } from '@/components/ui/toggle'\n\nexport function Example() {\n  const [open, setOpen] = React.useState(false)\n  const [mine, setMine] = React.useState(['👍'])\n  const [emojis, setEmojis] = React.useState([\n    { emoji: '👍', others: 3 },\n    { emoji: '🎂', others: 5 },\n  ])\n\n  return (\n    <div className=\"flex flex-col items-start gap-2\">\n      <p className=\"m-0 rounded-inner bg-glaze-n25 px-4 py-2.5 text-sm text-glaze-n900\">\n        It's Lin's birthday, cake at 4 pm in the meeting room\n      </p>\n      <div className=\"flex flex-wrap items-center gap-1.5\">\n        {emojis.map(({ emoji, others }) => (\n          <Toggle\n            key={emoji}\n            size=\"sm\"\n            pressed={mine.includes(emoji)}\n            onPressedChange={(pressed) =>\n              setMine(pressed ? [...mine, emoji] : mine.filter((item) => item !== emoji))\n            }\n          >\n            {emoji} {others + (mine.includes(emoji) ? 1 : 0)}\n          </Toggle>\n        ))}\n        <Popover open={open} onOpenChange={setOpen}>\n          <PopoverTrigger render={<Button variant=\"ghost\" size=\"icon\" aria-label=\"Add a reaction\" className=\"size-8\" />}>\n            <SmileyStickerIcon size={18} />\n          </PopoverTrigger>\n          <PopoverContent align=\"start\" className=\"w-auto gap-0 p-0\">\n            <EmojiPicker\n              autoFocusSearch\n              className=\"h-72\"\n              onEmojiSelect={(emoji) => {\n                if (!emojis.some((item) => item.emoji === emoji)) setEmojis([...emojis, { emoji, others: 0 }])\n                if (!mine.includes(emoji)) setMine([...mine, emoji])\n                setOpen(false)\n              }}\n            >\n              <EmojiPickerSearch />\n              <EmojiPickerList />\n            </EmojiPicker>\n          </PopoverContent>\n        </Popover>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

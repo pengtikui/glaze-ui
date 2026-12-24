@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-demo",
+  "type": "registry:component",
+  "title": "Button examples",
+  "description": "Usage examples for Button: basic usage; Sizes; Hues; Dark backgrounds; Loading and links; Button group and split menu; Vertical group and disabled press scale.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/menu"
+  ],
+  "categories": [
+    "examples",
+    "actions"
+  ],
+  "files": [
+    {
+      "path": "examples/button/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/button/usage.tsx",
+      "content": "import { PlusIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2.5\">\n      <Button variant=\"primary\">Save</Button>\n      <Button variant=\"secondary\">Cancel</Button>\n      <Button variant=\"soft\">Preview</Button>\n      <Button variant=\"danger\">Delete</Button>\n      <Button variant=\"ghost\">Skip</Button>\n      <Button variant=\"primary\" size=\"icon\" aria-label=\"Add\"><PlusIcon size={18} weight=\"bold\" /></Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/button/sizes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/button/sizes.tsx",
+      "content": "import { PlusIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <Button size=\"sm\">Small</Button>\n      <Button size=\"md\">Default</Button>\n      <Button size=\"lg\">Large</Button>\n      <Button size=\"icon\" aria-label=\"Add\"><PlusIcon size={18} /></Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/button/soft-hues.tsx",
+      "type": "registry:component",
+      "target": "components/examples/button/soft-hues.tsx",
+      "content": "import { Button } from '@/components/ui/button'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <Button variant=\"soft\" hue=\"accent\">accent</Button>\n      <Button variant=\"soft\" hue=\"sky\">sky</Button>\n      <Button variant=\"soft\" hue=\"mint\">mint</Button>\n      <Button variant=\"soft\" hue=\"peach\">peach</Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/button/dark-variants.tsx",
+      "type": "registry:component",
+      "target": "components/examples/button/dark-variants.tsx",
+      "content": "import { Button } from '@/components/ui/button'\n\nexport function Example() {\n  return (\n    <div className=\"flex gap-3\">\n      <Button variant=\"dark-surface\">View details</Button>\n      <Button variant=\"dark-on-coral\">Resolve</Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/button/states-and-render.tsx",
+      "type": "registry:component",
+      "target": "components/examples/button/states-and-render.tsx",
+      "content": "import * as React from 'react'\nimport { ArrowRightIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\n\nexport function Example() {\n  const [loading, setLoading] = React.useState(false)\n  return (\n    <div className=\"flex flex-wrap items-center gap-2.5\">\n      <Button loading={loading} onClick={() => setLoading(true)}>\n        Deploy\n      </Button>\n      <Button variant=\"soft\" render={<a href=\"#examples\" />} nativeButton={false}>\n        <span>View docs</span>\n        <ArrowRightIcon size={15} />\n      </Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/button/button-group.tsx",
+      "type": "registry:component",
+      "target": "components/examples/button/button-group.tsx",
+      "content": "import { CaretDownIcon } from '@phosphor-icons/react'\nimport { Button, ButtonGroup } from '@/components/ui/button'\nimport { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-4\">\n      <ButtonGroup>\n        <Button>Publish now</Button>\n        <Menu>\n          <MenuTrigger\n            render={\n              <Button size=\"icon\" aria-label=\"More publish options\">\n                <CaretDownIcon size={15} weight=\"bold\" />\n              </Button>\n            }\n          />\n          <MenuContent align=\"end\">\n            <MenuItem>Publish now</MenuItem>\n            <MenuItem>Canary 10%</MenuItem>\n            <MenuItem>Schedule 02:00</MenuItem>\n          </MenuContent>\n        </Menu>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant=\"secondary\" size=\"sm\">Day</Button>\n        <Button variant=\"secondary\" size=\"sm\">Week</Button>\n        <Button variant=\"secondary\" size=\"sm\">Month</Button>\n      </ButtonGroup>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/button/vertical-group-and-press.tsx",
+      "type": "registry:component",
+      "target": "components/examples/button/vertical-group-and-press.tsx",
+      "content": "import { Button, ButtonGroup } from '@/components/ui/button'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <ButtonGroup orientation=\"vertical\">\n        <Button variant=\"secondary\" size=\"sm\">Zoom in</Button>\n        <Button variant=\"secondary\" size=\"sm\">Reset</Button>\n        <Button variant=\"secondary\" size=\"sm\">Zoom out</Button>\n      </ButtonGroup>\n      <Button variant=\"soft\" pressScale={false}>\n        No press scale\n      </Button>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

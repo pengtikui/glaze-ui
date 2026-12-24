@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowDownRight, ArrowUpRight, Printer } from '@phosphor-icons/react'
+import { ArrowDownRightIcon, ArrowUpRightIcon, PrinterIcon } from '@phosphor-icons/react'
 import { addDays, addMonths, addWeeks, getISOWeek, getQuarter, startOfWeek } from 'date-fns'
 import { cn } from 'cn'
 import { Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from 'recharts'
@@ -21,7 +21,9 @@ import { YearPicker, YearPickerCalendar, YearPickerContent, YearPickerTrigger } 
 export interface DashboardPeriodReportBlockProps extends Omit<React.ComponentProps<'section'>, 'title'> {
   /** Name printed in the masthead */
   company?: string
+  /** Period selected at first */
   defaultPeriod?: ReportPeriod
+  /** A day inside the period shown at first */
   defaultDate?: Date
   /** Product lines and their share of revenue; shares add up to 1 */
   lines?: { name: string; share: number }[]
@@ -29,6 +31,10 @@ export interface DashboardPeriodReportBlockProps extends Omit<React.ComponentPro
   getReport?: (period: ReportPeriod, date: Date) => PeriodReport
   /** Currency symbol before every amount */
   currency?: string
+  /** Called with the period and a day inside it when the reader picks another period or date */
+  onPeriodChange?: (period: ReportPeriod, date: Date) => void
+  /** Called with the period and date when the print button is pressed */
+  onPrint?: (period: ReportPeriod, date: Date) => void
 }
 
 export type ReportPeriod = 'week' | 'month' | 'quarter' | 'year'
@@ -36,7 +42,9 @@ export type ReportPeriod = 'week' | 'month' | 'quarter' | 'year'
 export interface PeriodReport {
   /** Revenue of each part of the period, next to the same part of the period before */
   points: { label: string; revenue: number; previous: number }[]
+  /** Orders in the period */
   orders: number
+  /** Orders in the period before */
   previousOrders: number
 }
 
@@ -132,6 +140,8 @@ export function DashboardPeriodReportBlock({
   lines = DEFAULT_LINES,
   getReport = sampleReport,
   currency = '¥',
+  onPeriodChange,
+  onPrint,
   className,
   ...props
 }: DashboardPeriodReportBlockProps) {
@@ -167,16 +177,33 @@ export function DashboardPeriodReportBlock({
           aria-label="报告周期"
           options={PERIODS.map(({ value, label }) => ({ value, label }))}
           value={period}
-          onValueChange={setPeriod}
+          onValueChange={(value) => {
+            setPeriod(value)
+            onPeriodChange?.(value, date)
+          }}
         />
-        <Picker value={date} onValueChange={(value) => value && setDate(value)}>
+        <Picker
+          value={date}
+          onValueChange={(value) => {
+            if (!value) return
+            setDate(value)
+            onPeriodChange?.(period, value)
+          }}
+        >
           <PickerTrigger surface="white" className="w-52" />
           <PickerContent>
             <PickerCalendar />
           </PickerContent>
         </Picker>
-        <Button variant="secondary" className="ml-auto" onClick={() => window.print()}>
-          <Printer size={16} />
+        <Button
+          variant="secondary"
+          className="ml-auto"
+          onClick={() => {
+            onPrint?.(period, date)
+            window.print()
+          }}
+        >
+          <PrinterIcon size={16} />
           打印
         </Button>
       </div>
@@ -212,7 +239,7 @@ export function DashboardPeriodReportBlock({
                       fact.note
                     ) : (
                       <>
-                        {fact.change >= 0 ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
+                        {fact.change >= 0 ? <ArrowUpRightIcon size={14} /> : <ArrowDownRightIcon size={14} />}
                         {signed(fact.change)}
                       </>
                     )}

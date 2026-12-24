@@ -1,0 +1,13 @@
+{
+  "code": "S50",
+  "componentName": "WindCompassCard",
+  "name": {
+    "zh": "风向",
+    "en": "Wind Compass"
+  },
+  "slots": {
+    "zh": "罗盘 · 风向与风速 · 阵风",
+    "en": "Compass · wind direction and speed · gusts"
+  },
+  "domain": "life"
+}

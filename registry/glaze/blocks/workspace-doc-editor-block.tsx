@@ -1,18 +1,18 @@
 import * as React from 'react'
 import {
-  ArrowUUpLeft,
-  ArrowUUpRight,
-  ChatCircleDots,
-  Check,
-  ListBullets,
-  Quotes,
-  TextAlignCenter,
-  TextAlignLeft,
-  TextB,
-  TextHTwo,
-  TextItalic,
-  TextT,
-  TextUnderline,
+  ArrowUUpLeftIcon,
+  ArrowUUpRightIcon,
+  ChatCircleDotsIcon,
+  CheckIcon,
+  ListBulletsIcon,
+  QuotesIcon,
+  TextAlignCenterIcon,
+  TextAlignLeftIcon,
+  TextBIcon,
+  TextHTwoIcon,
+  TextItalicIcon,
+  TextTIcon,
+  TextUnderlineIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback, AvatarGroup } from '@/components/ui/avatar'
@@ -49,23 +49,38 @@ import {
   TriggerMenuItem,
   TriggerMenuList,
 } from '@/components/ui/trigger-menu'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
 
-export interface WorkspaceDocEditorBlockProps extends Omit<React.ComponentProps<'section'>, 'title' | 'onChange'> {
+export type WorkspaceDocEditorBlockChangeEventDetails = ChangeEventDetails<
+  'item-press' | 'input-change' | 'keyboard' | 'none'
+>
+
+export interface WorkspaceDocEditorBlockProps
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onChange' | 'content'> {
   /** File name in the top bar */
   title?: string
+  /** Paragraphs of the document; pass it together with onContentChange to control the text */
+  content?: DocParagraph[]
+  /** Paragraphs the editor starts with when it manages the document itself */
   defaultContent?: DocParagraph[]
+  /** Comments in the panel; pass it together with onCommentsChange to control the list */
+  comments?: DocComment[]
+  /** Comments the panel starts with when it manages the list itself */
   defaultComments?: DocComment[]
   /** People who have the file open; also the suggestions after `@` */
   members?: DocMember[]
-  /** Called with the whole document after every edit */
-  onContentChange?: (content: DocParagraph[]) => void
+  /** Called with the whole document after every edit, undo and redo */
+  onContentChange?: (content: DocParagraph[], eventDetails: WorkspaceDocEditorBlockChangeEventDetails) => void
+  /** Called with the remaining comments when one is marked as resolved */
+  onCommentsChange?: (comments: DocComment[], eventDetails: WorkspaceDocEditorBlockChangeEventDetails) => void
 }
 
 export type DocParagraphKind = 'title' | 'heading' | 'text' | 'quote' | 'bullet'
 
 export interface DocParagraph {
   id: string
+  /** Decides the tag and the style of the paragraph */
   kind: DocParagraphKind
   text: string
   bold?: boolean
@@ -79,14 +94,18 @@ export interface DocComment {
   /** Paragraph the comment is about */
   paragraphId: string
   author: string
+  /** Avatar color */
   hue: Hue
   text: string
+  /** Formatted time */
   time: string
 }
 
 export interface DocMember {
   name: string
+  /** Shown next to the name in the `@` suggestions */
   role: string
+  /** Avatar color */
   hue: Hue
 }
 
@@ -114,10 +133,10 @@ const DEFAULT_MEMBERS: DocMember[] = [
 ]
 
 const KINDS: { value: Exclude<DocParagraphKind, 'title'>; label: string; icon: React.ReactNode }[] = [
-  { value: 'text', label: '正文', icon: <TextT size={16} /> },
-  { value: 'heading', label: '标题', icon: <TextHTwo size={16} /> },
-  { value: 'bullet', label: '列表', icon: <ListBullets size={16} /> },
-  { value: 'quote', label: '引用', icon: <Quotes size={16} /> },
+  { value: 'text', label: '正文', icon: <TextTIcon size={16} /> },
+  { value: 'heading', label: '标题', icon: <TextHTwoIcon size={16} /> },
+  { value: 'bullet', label: '列表', icon: <ListBulletsIcon size={16} /> },
+  { value: 'quote', label: '引用', icon: <QuotesIcon size={16} /> },
 ]
 
 const TAGS = { title: 'h1', heading: 'h2', text: 'p', quote: 'p', bullet: 'p' } as const
@@ -126,19 +145,31 @@ type InsertItem = { value: string; label: string; hint?: string; icon?: React.Re
 
 export function WorkspaceDocEditorBlock({
   title = '老厂房改造方案',
+  content: contentProp,
   defaultContent = DEFAULT_CONTENT,
+  comments: commentsProp,
   defaultComments = DEFAULT_COMMENTS,
   members = DEFAULT_MEMBERS,
   onContentChange,
+  onCommentsChange,
   className,
   ...props
 }: WorkspaceDocEditorBlockProps) {
   const deskRef = React.useRef<HTMLDivElement>(null)
   const nextId = React.useRef(0)
-  const [history, setHistory] = React.useState({ steps: [defaultContent], index: 0 })
-  const content = history.steps[history.index]!
-  const [activeId, setActiveId] = React.useState(defaultContent[0]?.id ?? '')
-  const [comments, setComments] = React.useState(defaultComments)
+  const [content, setContent] = useControllableState<DocParagraph[], WorkspaceDocEditorBlockChangeEventDetails>(
+    contentProp,
+    defaultContent,
+    onContentChange,
+  )
+  // Undo steps of the edits made here; the first one is the document as it was opened
+  const [history, setHistory] = React.useState({ steps: [content], index: 0 })
+  const [activeId, setActiveId] = React.useState(content[0]?.id ?? '')
+  const [comments, setComments] = useControllableState<DocComment[], WorkspaceDocEditorBlockChangeEventDetails>(
+    commentsProp,
+    defaultComments,
+    onCommentsChange,
+  )
   const [commentsOpen, setCommentsOpen] = React.useState(true)
   const [zoom, setZoom] = React.useState('100')
   const [draft, setDraft] = React.useState('')
@@ -151,20 +182,28 @@ export function WorkspaceDocEditorBlock({
     if (window.matchMedia('(max-width: 767px)').matches) setCommentsOpen(false)
   }, [])
 
-  const commit = (next: DocParagraph[]) => {
-    setHistory(({ steps, index }) => ({ steps: [...steps.slice(0, index + 1), next], index: index + 1 }))
-    onContentChange?.(next)
+  const press = (event: React.MouseEvent) =>
+    createChangeEventDetails<WorkspaceDocEditorBlockChangeEventDetails['reason']>('item-press', event)
+  const commit = (next: DocParagraph[], eventDetails: WorkspaceDocEditorBlockChangeEventDetails) => {
+    if (!setContent(next, eventDetails)) return false
+    setHistory({ steps: [...history.steps.slice(0, history.index + 1), next], index: history.index + 1 })
+    return true
   }
-  const step = (by: number) =>
-    setHistory((h) => ({ ...h, index: Math.min(h.steps.length - 1, Math.max(0, h.index + by)) }))
-  const patch = (id: string, change: Partial<DocParagraph>) =>
-    commit(content.map((item) => (item.id === id ? { ...item, ...change } : item)))
+  const step = (by: number, event: React.MouseEvent) => {
+    const index = Math.min(history.steps.length - 1, Math.max(0, history.index + by))
+    if (index !== history.index && setContent(history.steps[index]!, press(event))) setHistory({ ...history, index })
+  }
+  const patch = (id: string, change: Partial<DocParagraph>, eventDetails: WorkspaceDocEditorBlockChangeEventDetails) =>
+    commit(
+      content.map((item) => (item.id === id ? { ...item, ...change } : item)),
+      eventDetails,
+    )
 
-  const addParagraph = () => {
+  const addParagraph = (event: React.KeyboardEvent) => {
     const text = draft.trim()
     if (!text) return
     const id = `new-${nextId.current++}`
-    commit([...content, { id, kind: draftKind, text }])
+    if (!commit([...content, { id, kind: draftKind, text }], createChangeEventDetails('keyboard', event))) return
     setActiveId(id)
     setDraft('')
     setDraftKind('text')
@@ -193,7 +232,7 @@ export function WorkspaceDocEditorBlock({
           aria-pressed={commentsOpen}
           onClick={() => setCommentsOpen((open) => !open)}
         >
-          <ChatCircleDots size={16} />
+          <ChatCircleDotsIcon size={16} />
           {comments.length}
         </Button>
       </header>
@@ -203,7 +242,7 @@ export function WorkspaceDocEditorBlock({
           <MenubarMenu>
             <MenubarTrigger>文件</MenubarTrigger>
             <MenubarContent>
-              <MenubarItem onClick={() => commit(defaultContent)}>恢复原稿</MenubarItem>
+              <MenubarItem onClick={(event) => commit(history.steps[0]!, press(event))}>恢复原稿</MenubarItem>
               <MenubarItem onClick={() => window.print()}>
                 打印
                 <MenubarShortcut>⌘P</MenubarShortcut>
@@ -213,17 +252,22 @@ export function WorkspaceDocEditorBlock({
           <MenubarMenu>
             <MenubarTrigger>编辑</MenubarTrigger>
             <MenubarContent>
-              <MenubarItem disabled={history.index === 0} onClick={() => step(-1)}>
+              <MenubarItem disabled={history.index === 0} onClick={(event) => step(-1, event)}>
                 撤销
               </MenubarItem>
-              <MenubarItem disabled={history.index === history.steps.length - 1} onClick={() => step(1)}>
+              <MenubarItem disabled={history.index === history.steps.length - 1} onClick={(event) => step(1, event)}>
                 重做
               </MenubarItem>
               <MenubarSeparator />
               <MenubarItem
                 variant="danger"
                 disabled={!active || content.length === 1}
-                onClick={() => commit(content.filter((item) => item.id !== activeId))}
+                onClick={(event) =>
+                  commit(
+                    content.filter((item) => item.id !== activeId),
+                    press(event),
+                  )
+                }
               >
                 删除段落
               </MenubarItem>
@@ -249,11 +293,11 @@ export function WorkspaceDocEditorBlock({
 
         <Toolbar aria-label="格式" className="rounded-overlay sm:rounded-full">
           <ToolbarGroup>
-            <ToolbarButton aria-label="撤销" disabled={history.index === 0} onClick={() => step(-1)}>
-              <ArrowUUpLeft size={16} />
+            <ToolbarButton aria-label="撤销" disabled={history.index === 0} onClick={(event) => step(-1, event)}>
+              <ArrowUUpLeftIcon size={16} />
             </ToolbarButton>
-            <ToolbarButton aria-label="重做" disabled={history.index === history.steps.length - 1} onClick={() => step(1)}>
-              <ArrowUUpRight size={16} />
+            <ToolbarButton aria-label="重做" disabled={history.index === history.steps.length - 1} onClick={(event) => step(1, event)}>
+              <ArrowUUpRightIcon size={16} />
             </ToolbarButton>
           </ToolbarGroup>
           <ToolbarSeparator />
@@ -264,7 +308,7 @@ export function WorkspaceDocEditorBlock({
                 aria-label={kind.label}
                 aria-pressed={active?.kind === kind.value}
                 disabled={!active || active.kind === 'title'}
-                onClick={() => patch(activeId, { kind: kind.value })}
+                onClick={(event) => patch(activeId, { kind: kind.value }, press(event))}
               >
                 {kind.icon}
               </ToolbarButton>
@@ -274,9 +318,9 @@ export function WorkspaceDocEditorBlock({
           <ToolbarGroup>
             {(
               [
-                ['bold', '加粗', <TextB size={16} weight="bold" />],
-                ['italic', '斜体', <TextItalic size={16} />],
-                ['underline', '下划线', <TextUnderline size={16} />],
+                ['bold', '加粗', <TextBIcon size={16} weight="bold" />],
+                ['italic', '斜体', <TextItalicIcon size={16} />],
+                ['underline', '下划线', <TextUnderlineIcon size={16} />],
               ] as const
             ).map(([key, label, icon]) => (
               <ToolbarButton
@@ -284,7 +328,7 @@ export function WorkspaceDocEditorBlock({
                 aria-label={label}
                 aria-pressed={Boolean(active?.[key])}
                 disabled={!active}
-                onClick={() => patch(activeId, { [key]: !active?.[key] })}
+                onClick={(event) => patch(activeId, { [key]: !active?.[key] }, press(event))}
               >
                 {icon}
               </ToolbarButton>
@@ -293,9 +337,11 @@ export function WorkspaceDocEditorBlock({
               aria-label="居中"
               aria-pressed={active?.align === 'center'}
               disabled={!active}
-              onClick={() => patch(activeId, { align: active?.align === 'center' ? 'left' : 'center' })}
+              onClick={(event) =>
+                patch(activeId, { align: active?.align === 'center' ? 'left' : 'center' }, press(event))
+              }
             >
-              {active?.align === 'center' ? <TextAlignCenter size={16} /> : <TextAlignLeft size={16} />}
+              {active?.align === 'center' ? <TextAlignCenterIcon size={16} /> : <TextAlignLeftIcon size={16} />}
             </ToolbarButton>
           </ToolbarGroup>
         </Toolbar>
@@ -315,7 +361,9 @@ export function WorkspaceDocEditorBlock({
                   active={item.id === activeId}
                   commented={comments.some((comment) => comment.paragraphId === item.id)}
                   onFocus={() => setActiveId(item.id)}
-                  onCommit={(text) => text !== item.text && patch(item.id, { text })}
+                  onCommit={(text, event) =>
+                    text !== item.text && patch(item.id, { text }, createChangeEventDetails('input-change', event))
+                  }
                 />
               ))}
             </article>
@@ -346,7 +394,7 @@ export function WorkspaceDocEditorBlock({
                   onKeyDown={(event) => {
                     if (event.key !== 'Enter' || event.shiftKey || menuOpen.current || event.nativeEvent.isComposing) return
                     event.preventDefault()
-                    addParagraph()
+                    addParagraph(event)
                   }}
                 />
                 <TriggerMenuContent>
@@ -408,9 +456,14 @@ export function WorkspaceDocEditorBlock({
                       variant="ghost"
                       aria-label="标为已处理"
                       className="size-7"
-                      onClick={() => setComments((list) => list.filter((item) => item.id !== comment.id))}
+                      onClick={(event) =>
+                        setComments(
+                          comments.filter((item) => item.id !== comment.id),
+                          press(event),
+                        )
+                      }
                     >
-                      <Check size={16} />
+                      <CheckIcon size={16} />
                     </Button>
                   </div>
                   <p className="m-0 text-sm text-glaze-n800">{comment.text}</p>
@@ -434,7 +487,7 @@ interface EditableParagraphProps {
   active: boolean
   commented: boolean
   onFocus: () => void
-  onCommit: (text: string) => void
+  onCommit: (text: string, event: React.FocusEvent) => void
 }
 
 /** The browser owns the text while typing; React writes it back only when it changed elsewhere, such as by undo. */
@@ -454,7 +507,7 @@ function EditableParagraph({ item, active, commented, onFocus, onCommit }: Edita
       suppressContentEditableWarning
       spellCheck={false}
       onFocus={onFocus}
-      onBlur={(event: React.FocusEvent<HTMLElement>) => onCommit(event.currentTarget.textContent ?? '')}
+      onBlur={(event: React.FocusEvent<HTMLElement>) => onCommit(event.currentTarget.textContent ?? '', event)}
       onKeyDown={(event: React.KeyboardEvent<HTMLElement>) => {
         if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
           event.preventDefault()

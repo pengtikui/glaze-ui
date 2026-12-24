@@ -50,6 +50,11 @@ import {
 } from '@/components/ui/ai-prompt-input'
 import { AiReasoning, AiReasoningContent, AiReasoningTrigger } from '@/components/ui/ai-reasoning'
 import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
+import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
@@ -67,8 +72,15 @@ export interface AiChatWorkbenchBlockProps
   models?: AiModelOption[]
   /** Model ID selected by default */
   defaultModel?: string
-  /** Initial chat messages */
+  /** Chat messages; pass it together with onMessagesChange to control the conversation */
+  messages?: AiWorkbenchMessage[]
+  /** Chat messages the conversation starts with when the block manages it itself */
   defaultMessages?: AiWorkbenchMessage[]
+  /** Called with the next list when a message is added to the conversation */
+  onMessagesChange?: (
+    messages: AiWorkbenchMessage[],
+    eventDetails: AiChatWorkbenchBlockChangeEventDetails,
+  ) => void
   /** Quick prompts */
   suggestions?: AiWorkbenchSuggestion[]
   /** Context window token usage */
@@ -83,9 +95,11 @@ export interface AiChatWorkbenchBlockProps
   artifactPreview?: React.ReactNode
   /** Called when the model changes */
   onModelChange?: (modelId: string) => void
-  /** Called when a message is sent */
+  /** Called with the text and model on send; when set, the sample reply is not added */
   onSend?: (payload: { text: string; model: string }) => void
 }
+
+export type AiChatWorkbenchBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface AiWorkbenchMessage {
   /** Message sender */
@@ -151,7 +165,9 @@ export function AiChatWorkbenchBlock({
   subtitle,
   models = DEFAULT_MODELS,
   defaultModel,
+  messages: messagesProp,
   defaultMessages = DEFAULT_MESSAGES,
+  onMessagesChange,
   suggestions = DEFAULT_SUGGESTIONS,
   contextUsage = DEFAULT_CONTEXT_USAGE,
   artifactTitle = 'LiveMetricsStrip.tsx',
@@ -166,23 +182,28 @@ export function AiChatWorkbenchBlock({
   const [model, setModel] = React.useState(defaultModel ?? models[0]?.id ?? 'sonnet')
   const currentModel = models.find((m) => m.id === model) ?? models[0]
   const [input, setInput] = React.useState('')
-  const [messages, setMessages] = React.useState<AiWorkbenchMessage[]>(defaultMessages)
+  const [messages, setMessages] = useControllableState<
+    AiWorkbenchMessage[],
+    AiChatWorkbenchBlockChangeEventDetails
+  >(messagesProp, defaultMessages, onMessagesChange)
 
-  const sendMessage = (text: string) => {
+  const sendMessage = (text: string, eventDetails: AiChatWorkbenchBlockChangeEventDetails) => {
     const trimmed = text.trim()
     if (!trimmed) return
     if (onSend) {
-      setMessages((prev) => [...prev, { role: 'user', text: trimmed }])
+      if (!setMessages([...messages, { role: 'user', text: trimmed }], eventDetails)) return
       onSend({ text: trimmed, model })
     } else {
-      setMessages((prev) => [
-        ...prev,
+      // Without onSend the block answers by itself so the sample conversation keeps going
+      const next: AiWorkbenchMessage[] = [
+        ...messages,
         { role: 'user', text: trimmed },
         {
           role: 'assistant',
           text: `已按「${trimmed}」更新。`,
         },
-      ])
+      ]
+      if (!setMessages(next, eventDetails)) return
     }
     setInput('')
   }
@@ -197,11 +218,11 @@ export function AiChatWorkbenchBlock({
         <div className="flex flex-wrap items-center justify-between gap-2 px-2">
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="flex items-baseline gap-2">
-              <span className="font-glaze-display text-[17px] font-semibold text-glaze-sky-900">
+              <span className="font-glaze-display text-base font-semibold text-glaze-sky-900">
                 {title}
               </span>
               {subtitle && (
-                <span className="text-[12px] leading-[16px] text-glaze-n600">{subtitle}</span>
+                <span className="text-xs leading-4 text-glaze-n600">{subtitle}</span>
               )}
             </div>
             {currentModel && (
@@ -254,7 +275,7 @@ export function AiChatWorkbenchBlock({
                               <AiReasoningContent>{m.reasoning}</AiReasoningContent>
                             </AiReasoning>
                           )}
-                          <div className="text-[15px] leading-[24px]">{m.text}</div>
+                          <div className="text-base leading-6">{m.text}</div>
                         </AiMessageContent>
                       </AiMessage>
                     ))}
@@ -268,7 +289,9 @@ export function AiChatWorkbenchBlock({
                         <AiSuggestion
                           key={s.prompt}
                           suggestion={s.prompt}
-                          onSelect={(prompt) => sendMessage(prompt)}
+                          onSelect={(prompt) =>
+                            sendMessage(prompt, createChangeEventDetails('item-press'))
+                          }
                         >
                           {s.label}
                         </AiSuggestion>
@@ -276,7 +299,11 @@ export function AiChatWorkbenchBlock({
                     </AiSuggestions>
                   )}
 
-                  <AiPromptInput onSubmit={() => sendMessage(input)}>
+                  <AiPromptInput
+                    onSubmit={(event) =>
+                      sendMessage(input, createChangeEventDetails('none', event))
+                    }
+                  >
                     <AiPromptInputTextarea
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
@@ -308,16 +335,16 @@ export function AiChatWorkbenchBlock({
                     <div className="flex h-full flex-col justify-center gap-3 p-4">
                       <div className="grid grid-cols-2 gap-3">
                         <div className="rounded-tile bg-glaze-mint-100 p-5 text-glaze-mint-900">
-                          <div className="text-[12px] leading-[16px] font-medium opacity-75">边缘节点</div>
-                          <div className="mt-2 font-glaze-display text-[32px] leading-[36px] font-bold">在线</div>
-                          <div className="mt-1 text-[12px] leading-[16px] opacity-80">24/24 健康</div>
+                          <div className="text-xs leading-4 font-medium opacity-75">边缘节点</div>
+                          <div className="mt-2 font-glaze-display text-3xl leading-9 font-bold">在线</div>
+                          <div className="mt-1 text-xs leading-4 opacity-80">24/24 健康</div>
                         </div>
                         <div className="rounded-tile bg-glaze-sky-100 p-5 text-glaze-sky-900">
-                          <div className="text-[12px] leading-[16px] font-medium opacity-75">实时 QPS</div>
-                          <div className="mt-2 font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] tabular-nums">
+                          <div className="text-xs leading-4 font-medium opacity-75">实时 QPS</div>
+                          <div className="mt-2 font-glaze-display text-3xl leading-9 font-bold tracking-tight tabular-nums">
                             54.2k
                           </div>
-                          <div className="mt-1 text-[12px] leading-[16px] font-semibold text-glaze-mint-700">+18% 环比</div>
+                          <div className="mt-1 text-xs leading-4 font-medium text-glaze-mint-700">+18% 环比</div>
                         </div>
                       </div>
                     </div>

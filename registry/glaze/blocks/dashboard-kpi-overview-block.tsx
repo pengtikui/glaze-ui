@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { DownloadSimple } from '@phosphor-icons/react'
+import { DownloadSimpleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { AreaTrendCard } from '@/components/cards/area-trend-card'
 import { MetricCard } from '@/components/cards/metric-card'
@@ -143,11 +143,11 @@ export function DashboardKpiOverviewBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">{subtitle}</p>
           )}
         </div>
 
@@ -191,7 +191,7 @@ export function DashboardKpiOverviewBlock({
               else toast({ title: '报表已导出', status: 'normal' })
             }}
           >
-            <DownloadSimple size={15} weight="bold" />
+            <DownloadSimpleIcon size={15} weight="bold" />
             <span>导出报表</span>
           </Button>
         </div>

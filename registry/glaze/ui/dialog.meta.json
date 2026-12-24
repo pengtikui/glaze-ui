@@ -1,0 +1,100 @@
+{
+  "title": "Dialog",
+  "cnTitle": "对话框",
+  "category": "overlays",
+  "kind": "base-ui",
+  "baseUiSlug": "dialog",
+  "baseUiPackage": "@base-ui/react/dialog",
+  "description": {
+    "zh": "居中弹出的对话框。",
+    "en": "Centered modal dialog."
+  },
+  "parts": [
+    "Dialog",
+    "DialogTrigger",
+    "DialogContent",
+    "DialogHeader",
+    "DialogTitle",
+    "DialogDescription",
+    "DialogBody",
+    "DialogFooter",
+    "DialogClose",
+    "DialogOverlay",
+    "DialogPortal"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-open",
+      "zh": "对话框已打开",
+      "en": "Present when the dialog is open"
+    },
+    {
+      "attr": "data-starting-style",
+      "zh": "进场动画起点",
+      "en": "Initial state of the enter animation"
+    },
+    {
+      "attr": "data-ending-style",
+      "zh": "退场动画终点",
+      "en": "Final state of the exit animation"
+    }
+  ],
+  "cssVars": [
+    "--glaze-dur-base",
+    "--glaze-dur-modal-exit",
+    "--radius-tile"
+  ],
+  "whenToUse": [
+    {
+      "zh": "需要用户专注完成一个独立任务（新建项目、编辑表单、查看详情）",
+      "en": "Focused standalone tasks (create project, edit form, inspect details)"
+    },
+    {
+      "zh": "允许点击遮罩或按 Esc 随时取消退出",
+      "en": "Allows dismissing anytime via backdrop click or Esc"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "alert-dialog",
+      "zh": "不可逆删除或关键确认，禁止点遮罩误关",
+      "en": "Irreversible deletions or critical confirmations that must not close on backdrop click"
+    },
+    {
+      "slug": "drawer",
+      "zh": "内容较长（日志、审批详情、筛选器）或希望保留主页面上下文",
+      "en": "Longer content (logs, approval details, filters) or keeping main page context visible"
+    },
+    {
+      "slug": "popover",
+      "zh": "轻量设置或就地编辑，不需要整页遮罩打断",
+      "en": "Lightweight inline settings without a full-page backdrop"
+    },
+    {
+      "slug": "floating-panel",
+      "zh": "打开后还要继续操作页面，窗口能拖动和缩放",
+      "en": "A window people drag and resize while they keep working on the page"
+    },
+    {
+      "slug": "lightbox",
+      "zh": "只是点开看大图",
+      "en": "Only enlarging an image"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Tab / Shift + Tab",
+      "zh": "焦点限制在对话框内循环",
+      "en": "Cycle focus within the dialog"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭对话框并将焦点归还触发器",
+      "en": "Close the dialog and return focus to the trigger"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

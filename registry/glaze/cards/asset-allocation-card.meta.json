@@ -1,0 +1,13 @@
+{
+  "code": "L22",
+  "componentName": "AssetAllocationCard",
+  "name": {
+    "zh": "资产配置",
+    "en": "Asset Allocation"
+  },
+  "slots": {
+    "zh": "环形图 + 中心总资产 · 图例行（占比/市值/涨跌）",
+    "en": "Donut chart with center total · legend rows with weight, value, and delta"
+  },
+  "domain": "finance"
+}

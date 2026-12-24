@@ -1,0 +1,13 @@
+{
+  "code": "S27",
+  "componentName": "AiTokenBudgetCard",
+  "name": {
+    "zh": "Token 用量",
+    "en": "Token Budget"
+  },
+  "slots": {
+    "zh": "Token 环形用量 · 缓存命中 · 费用",
+    "en": "Radial token usage · cache hit rate · cost"
+  },
+  "domain": "ai"
+}

@@ -2,18 +2,202 @@
 
 > Always-visible option list for single or multiple selection.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/listbox`
+- Import from: `@/components/ui/listbox`
+- Exports: `Listbox`, `ListboxLabel`, `ListboxList`, `ListboxItem`, `ListboxGroup`, `ListboxGroupLabel`
+- Built on: `@base-ui/react/listbox` ([Base UI docs](https://base-ui.com/react/components/listbox.md))
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/listbox.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/listbox-demo.json
 
-```bash
-npx shadcn@latest add @glaze/listbox
+## Usage
+
+```tsx
+import {
+  Listbox,
+  ListboxItem,
+  ListboxLabel,
+  ListboxList,
+} from '@/components/ui/listbox'
+
+const ROOMS = [
+  { value: '301', label: 'Room 301', description: '8 seats · Display' },
+  { value: '302', label: 'Room 302', description: '4 seats · Whiteboard' },
+  { value: '501', label: 'Room 501', description: '20 seats · Video' },
+  { value: '502', label: 'Room 502', description: 'Under repair', disabled: true },
+]
+
+export function Example() {
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <Listbox defaultValue="301">
+        <ListboxLabel>Meeting room</ListboxLabel>
+        <ListboxList>
+          {ROOMS.map((room) => (
+            <ListboxItem
+              key={room.value}
+              value={room.value}
+              description={room.description}
+              disabled={room.disabled}
+            >
+              {room.label}
+            </ListboxItem>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/listbox.json`
-- **Import Path**: `@/components/ui/listbox`
-- **Exports**: `Listbox`, `ListboxLabel`, `ListboxList`, `ListboxItem`, `ListboxGroup`, `ListboxGroupLabel`
-- **Base UI Primitive**: `@base-ui/react/listbox` ([Base UI Docs](https://base-ui.com/react/components/listbox))
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`
+## Examples
+
+### Multiple selection
+
+Shift-click selects a range.
+
+```tsx
+import * as React from 'react'
+import {
+  Listbox,
+  ListboxItem,
+  ListboxLabel,
+  ListboxList,
+} from '@/components/ui/listbox'
+
+const ISSUE_LABELS = ['Bug', 'Design', 'Docs', 'Feature', 'Performance', 'Security', 'Tests']
+
+export function Example() {
+  const [labels, setLabels] = React.useState(['Bug', 'Performance'])
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <Listbox multiple value={labels} onValueChange={setLabels}>
+        <div className="flex items-center justify-between">
+          <ListboxLabel>Labels</ListboxLabel>
+          <span className="text-xs text-glaze-n600">{labels.length} selected</span>
+        </div>
+        <ListboxList className="max-h-56">
+          {ISSUE_LABELS.map((label) => (
+            <ListboxItem key={label} value={label}>
+              {label}
+            </ListboxItem>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}
+```
+
+### File-list selection
+
+With multiple="opt-in", a click selects one item; hold ⌘ or Ctrl to select more.
+
+```tsx
+import * as React from 'react'
+import { Listbox, ListboxItem, ListboxList } from '@/components/ui/listbox'
+
+const FILES = ['Final contract.pdf', 'Quote.xlsx', 'Product photos.zip', 'Meeting notes.docx', 'Invoice.pdf']
+
+export function Example() {
+  const [files, setFiles] = React.useState(['Final contract.pdf'])
+  return (
+    <div className="w-full max-w-xs">
+      <Listbox multiple="opt-in" activateOnFocus value={files} onValueChange={setFiles}>
+        <ListboxList aria-label="Files">
+          {FILES.map((file) => (
+            <ListboxItem key={file} value={file}>
+              {file}
+            </ListboxItem>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}
+```
+
+### Grouped
+
+```tsx
+import {
+  Listbox,
+  ListboxGroup,
+  ListboxGroupLabel,
+  ListboxItem,
+  ListboxLabel,
+  ListboxList,
+} from '@/components/ui/listbox'
+
+const ASSIGNEES = [
+  {
+    team: 'Engineering',
+    members: [
+      { id: 'chen', name: 'Alex Chen' },
+      { id: 'zhou', name: 'Sam Zhou' },
+    ],
+  },
+  {
+    team: 'Design',
+    members: [
+      { id: 'lin', name: 'Robin Lin' },
+      { id: 'xu', name: 'Casey Xu' },
+    ],
+  },
+]
+
+export function Example() {
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <Listbox defaultValue="zhou">
+        <ListboxLabel>Assignee</ListboxLabel>
+        <ListboxList>
+          {ASSIGNEES.map((group) => (
+            <ListboxGroup key={group.team}>
+              <ListboxGroupLabel>{group.team}</ListboxGroupLabel>
+              {group.members.map((member) => (
+                <ListboxItem key={member.id} value={member.id}>
+                  {member.name}
+                </ListboxItem>
+              ))}
+            </ListboxGroup>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}
+```
+
+### Horizontal and disabled
+
+```tsx
+import {
+  Listbox,
+  ListboxItem,
+  ListboxLabel,
+  ListboxList,
+} from '@/components/ui/listbox'
+
+const TIME_SLOTS = ['09:00', '10:30', '14:00', '15:30']
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-2">
+      <Listbox orientation="horizontal" defaultValue="10:30">
+        <ListboxLabel>Time slot</ListboxLabel>
+        <ListboxList>
+          {TIME_SLOTS.map((time) => (
+            <ListboxItem key={time} value={time} disabled={time === '14:00'}>
+              {time}
+            </ListboxItem>
+          ))}
+        </ListboxList>
+      </Listbox>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -22,11 +206,11 @@ npx shadcn@latest add @glaze/listbox
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Select](/llms/components/select.md) | Values submitted with a form, or lists that should collapse to save space |
-| [RadioGroup](/llms/components/radio-group.md) | 2–6 mutually exclusive options in a form |
-| [CheckboxGroup](/llms/components/checkbox-group.md) | Options in a form that can be checked together |
-| [Menu](/llms/components/menu.md) | Items that run an action instead of selecting a value |
-| [SortableList](/llms/components/sortable-list.md) | Changing the order of the items |
+| [Select](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/select.md) | Values submitted with a form, or lists that should collapse to save space |
+| [RadioGroup](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/radio-group.md) | 2–6 mutually exclusive options in a form |
+| [CheckboxGroup](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/checkbox-group.md) | Options in a form that can be checked together |
+| [Menu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md) | Items that run an action instead of selecting a value |
+| [SortableList](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/sortable-list.md) | Changing the order of the items |
 
 ## Keyboard & Reduced Motion
 
@@ -42,25 +226,23 @@ npx shadcn@latest add @glaze/listbox
 
 ### Listbox
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### ListboxLabel
 
-Extends: `React.ComponentProps<typeof BaseListbox.Label>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI ListboxPreview.Label](https://base-ui.com/react/components/listbox.md).
 
 ### ListboxList
 
-Extends: `Omit<React.ComponentProps<typeof BaseListbox.List>, 'className'>`
+Also takes the props of [Base UI ListboxPreview.List](https://base-ui.com/react/components/listbox.md). Narrowed as `Omit<React.ComponentProps<typeof BaseListbox.List>, 'className'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `className?` | `string` | — | — |
+| `className?` | `string` | — | Classes of the list |
 
 ### ListboxItem
 
-Extends: `React.ComponentProps<typeof BaseListbox.Item>`
+Also takes the props of [Base UI ListboxPreview.Item](https://base-ui.com/react/components/listbox.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -68,17 +250,13 @@ Extends: `React.ComponentProps<typeof BaseListbox.Item>`
 
 ### ListboxGroup
 
-Extends: `React.ComponentProps<typeof BaseListbox.Group>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI ListboxPreview.Group](https://base-ui.com/react/components/listbox.md).
 
 ### ListboxGroupLabel
 
-Extends: `React.ComponentProps<typeof BaseListbox.GroupLabel>`
+Also takes the props of [Base UI ListboxPreview.GroupLabel](https://base-ui.com/react/components/listbox.md).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -86,124 +264,3 @@ Inherits standard Base UI / HTML element props.
 | `data-highlighted` | Present on the focused option |
 | `data-disabled` | Present when the option or the whole list is disabled |
 | `data-orientation` | List orientation (vertical | horizontal) |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { ListboxPreview as BaseListbox } from '@base-ui/react/listbox'
-import { Check } from '@phosphor-icons/react'
-import { cn } from 'cn'
-
-export interface ListboxItemProps extends React.ComponentProps<typeof BaseListbox.Item> {
-  /** Extra line of info below the option label */
-  description?: React.ReactNode
-}
-
-/**
- * Always-visible list root; renders no DOM. `multiple` toggles each option, `multiple="opt-in"`
- * replaces the selection unless a modifier key is held. The value isn't submitted with forms.
- * Built on a Base UI preview component, whose API may still change.
- */
-export const Listbox = BaseListbox.Root
-
-/** Visible name of the list; clicking it focuses the list. Without one, set `aria-label` on ListboxList. */
-export function ListboxLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseListbox.Label>) {
-  return (
-    <BaseListbox.Label
-      data-slot="listbox-label"
-      className={cn('cursor-default text-sm font-medium text-glaze-n900', className)}
-      {...props}
-    />
-  )
-}
-
-/** Options container. Set a height such as `max-h-72` in `className` to make it scroll. */
-export function ListboxList({
-  className,
-  ...props
-}: Omit<React.ComponentProps<typeof BaseListbox.List>, 'className'> & { className?: string }) {
-  return (
-    <BaseListbox.List
-      data-slot="listbox-list"
-      className={(state) =>
-        cn(
-          'relative flex w-full gap-0.5 overflow-auto outline-none',
-          state.orientation === 'horizontal' ? 'flex-row' : 'flex-col',
-          className,
-        )
-      }
-      {...props}
-    />
-  )
-}
-
-export function ListboxItem({ className, children, description, ...props }: ListboxItemProps) {
-  return (
-    <BaseListbox.Item
-      data-slot="listbox-item"
-      className={cn(
-        'flex shrink-0 cursor-pointer items-center justify-between gap-3 rounded-control px-3 py-2 text-sm text-glaze-n900 select-none outline-none',
-        'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-        'hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500',
-        'data-selected:bg-glaze-accent-100/70 data-selected:font-semibold data-selected:text-glaze-accent-900',
-        'data-disabled:pointer-events-none data-disabled:opacity-40',
-        className,
-      )}
-      {...props}
-    >
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div data-slot="listbox-item-text" className="flex min-w-0 items-center gap-2 truncate">
-          {children}
-        </div>
-        {description != null && (
-          <span
-            data-slot="listbox-item-description"
-            className="truncate text-xs font-normal text-glaze-n600"
-          >
-            {description}
-          </span>
-        )}
-      </div>
-      <BaseListbox.ItemIndicator
-        data-slot="listbox-item-indicator"
-        className="shrink-0 text-glaze-accent-700"
-      >
-        <Check size={15} weight="bold" />
-      </BaseListbox.ItemIndicator>
-    </BaseListbox.Item>
-  )
-}
-
-export function ListboxGroup({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseListbox.Group>) {
-  return (
-    <BaseListbox.Group
-      data-slot="listbox-group"
-      className={cn('flex flex-col gap-0.5', className)}
-      {...props}
-    />
-  )
-}
-
-export function ListboxGroupLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseListbox.GroupLabel>) {
-  return (
-    <BaseListbox.GroupLabel
-      data-slot="listbox-group-label"
-      className={cn(
-        'px-3 py-1.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-```

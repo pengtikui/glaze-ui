@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group-demo",
+  "type": "registry:component",
+  "title": "ToggleGroup examples",
+  "description": "Usage examples for ToggleGroup: basic usage; Multiple selection; Text and disabled items; Disabled group and vertical layout.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/style",
+    "@glaze/toggle-group"
+  ],
+  "categories": [
+    "examples",
+    "actions"
+  ],
+  "files": [
+    {
+      "path": "examples/toggle-group/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toggle-group/usage.tsx",
+      "content": "import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon } from '@phosphor-icons/react'\nimport { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'\n\nexport function Example() {\n  return (\n    <ToggleGroup defaultValue={['left']}>\n      <ToggleGroupItem value=\"left\" aria-label=\"Align left\"><TextAlignLeftIcon size={16} /></ToggleGroupItem>\n      <ToggleGroupItem value=\"center\" aria-label=\"Align center\"><TextAlignCenterIcon size={16} /></ToggleGroupItem>\n      <ToggleGroupItem value=\"right\" aria-label=\"Align right\"><TextAlignRightIcon size={16} /></ToggleGroupItem>\n    </ToggleGroup>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toggle-group/multiple.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toggle-group/multiple.tsx",
+      "content": "import * as React from 'react'\nimport { TextBIcon, TextItalicIcon, TextUnderlineIcon } from '@phosphor-icons/react'\nimport { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'\n\nexport function Example() {\n  const [styles, setStyles] = React.useState(['bold', 'underline'])\n  return (\n    <ToggleGroup multiple value={styles} onValueChange={setStyles}>\n      <ToggleGroupItem value=\"bold\" aria-label=\"Bold\"><TextBIcon size={16} /></ToggleGroupItem>\n      <ToggleGroupItem value=\"italic\" aria-label=\"Italic\"><TextItalicIcon size={16} /></ToggleGroupItem>\n      <ToggleGroupItem value=\"underline\" aria-label=\"Underline\"><TextUnderlineIcon size={16} /></ToggleGroupItem>\n    </ToggleGroup>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toggle-group/text-and-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toggle-group/text-and-disabled.tsx",
+      "content": "import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'\n\nexport function Example() {\n  return (\n    <ToggleGroup size=\"sm\" defaultValue={['7d']}>\n      <ToggleGroupItem value=\"24h\">24 hours</ToggleGroupItem>\n      <ToggleGroupItem value=\"7d\">7 days</ToggleGroupItem>\n      <ToggleGroupItem value=\"30d\">30 days</ToggleGroupItem>\n      <ToggleGroupItem value=\"all\" disabled>All</ToggleGroupItem>\n    </ToggleGroup>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toggle-group/disabled-and-vertical.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toggle-group/disabled-and-vertical.tsx",
+      "content": "import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon } from '@phosphor-icons/react'\nimport { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <ToggleGroup disabled defaultValue={['7d']}>\n        <ToggleGroupItem value=\"24h\">24 hours</ToggleGroupItem>\n        <ToggleGroupItem value=\"7d\">7 days</ToggleGroupItem>\n      </ToggleGroup>\n      <ToggleGroup orientation=\"vertical\" size=\"sm\" defaultValue={['left']} className=\"flex-col rounded-inner\">\n        <ToggleGroupItem value=\"left\" aria-label=\"Align left\"><TextAlignLeftIcon size={15} /></ToggleGroupItem>\n        <ToggleGroupItem value=\"center\" aria-label=\"Align center\"><TextAlignCenterIcon size={15} /></ToggleGroupItem>\n        <ToggleGroupItem value=\"right\" aria-label=\"Align right\"><TextAlignRightIcon size={15} /></ToggleGroupItem>\n      </ToggleGroup>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -2,17 +2,140 @@
 
 > Standalone pill pagination with first, last, and ellipsis truncation.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/pagination`
+- Import from: `@/components/ui/pagination`
+- Exports: `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, `PaginationFirst`, `PaginationLast`, `PaginationEllipsis`, `getPaginationRange`
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/pagination.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/pagination-demo.json
 
-```bash
-npx shadcn@latest add @glaze/pagination
+## Usage
+
+```tsx
+import * as React from 'react'
+import {
+  getPaginationRange,
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '@/components/ui/pagination'
+
+export function Example() {
+  const [page, setPage] = React.useState(4)
+  const totalPages = 12
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious disabled={page <= 1} onClick={() => setPage(page - 1)} />
+        </PaginationItem>
+        {getPaginationRange(page, totalPages).map((item, i) => (
+          <PaginationItem key={item === 'ellipsis' ? `el-${i}` : item}>
+            {item === 'ellipsis' ? (
+              <PaginationEllipsis />
+            ) : (
+              <PaginationLink active={item === page} onClick={() => setPage(item)}>
+                {item}
+              </PaginationLink>
+            )}
+          </PaginationItem>
+        ))}
+        <PaginationItem>
+          <PaginationNext disabled={page >= totalPages} onClick={() => setPage(page + 1)} />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/pagination.json`
-- **Import Path**: `@/components/ui/pagination`
-- **Exports**: `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, `PaginationFirst`, `PaginationLast`, `PaginationEllipsis`, `getPaginationRange`
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Labeled prev/next
+
+```tsx
+import * as React from 'react'
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '@/components/ui/pagination'
+
+export function Example() {
+  const [page, setPage] = React.useState(2)
+  return (
+    <Pagination size="md">
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
+            Previous
+          </PaginationPrevious>
+        </PaginationItem>
+        {[1, 2, 3, 4].map((p) => (
+          <PaginationItem key={p}>
+            <PaginationLink active={p === page} onClick={() => setPage(p)}>{p}</PaginationLink>
+          </PaginationItem>
+        ))}
+        <PaginationItem>
+          <PaginationNext disabled={page >= 4} onClick={() => setPage((p) => p + 1)}>
+            Next
+          </PaginationNext>
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}
+```
+
+### First/last buttons and link rendering
+
+Jump to ends with PaginationFirst and PaginationLast; pass <a> via render for server links and configure siblingCount with getPaginationRange.
+
+```tsx
+import {
+  getPaginationRange,
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationFirst,
+  PaginationItem,
+  PaginationLast,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '@/components/ui/pagination'
+
+export function Example() {
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem><PaginationFirst render={<a href="?page=1" />} /></PaginationItem>
+        <PaginationItem><PaginationPrevious render={<a href="?page=5" />} /></PaginationItem>
+        {getPaginationRange(6, 20, 2).map((item, i) => (
+          <PaginationItem key={item === 'ellipsis' ? `el-${i}` : item}>
+            {item === 'ellipsis' ? (
+              <PaginationEllipsis />
+            ) : (
+              <PaginationLink active={item === 6} render={<a href={`?page=${item}`} />}>
+                {item}
+              </PaginationLink>
+            )}
+          </PaginationItem>
+        ))}
+        <PaginationItem><PaginationNext render={<a href="?page=7" />} /></PaginationItem>
+        <PaginationItem><PaginationLast render={<a href="?page=20" />} /></PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,13 +143,13 @@ npx shadcn@latest add @glaze/pagination
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [DataTable](/llms/components/data-table.md) | Full-featured data table with built-in sorting, filtering, pagination, and bulk actions |
+| [DataTable](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/data-table.md) | Full-featured data table with built-in sorting, filtering, pagination, and bulk actions |
 
 ## API Reference
 
 ### Pagination
 
-Extends: `React.ComponentProps<'nav'>`
+Also takes the props of [`<nav>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -34,311 +157,68 @@ Extends: `React.ComponentProps<'nav'>`
 
 ### PaginationContent
 
-Extends: `React.ComponentProps<'ul'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<ul>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ul).
 
 ### PaginationItem
 
-Extends: `React.ComponentProps<'li'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<li>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/li).
 
 ### PaginationLink
 
-Extends: `useRender.ComponentProps<'button'>`
+Also takes the props of [useRender (`render` prop)](https://base-ui.com/react/utils/use-render.md), [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `isActive?` | `boolean` | `false` | Whether this is the current page |
+| `active?` | `boolean` | `false` | Whether this is the current page |
 | `size?` | `PaginationSize` | — | Overrides the size of the parent Pagination |
 
 ### PaginationPrevious
 
-Extends: `useRender.ComponentProps<'button'>`
+Also takes the props of [useRender (`render` prop)](https://base-ui.com/react/utils/use-render.md), [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size?` | `PaginationSize` | — | — |
+| `size?` | `PaginationSize` | — | Button size; follows Pagination's size when omitted |
 
 ### PaginationNext
 
-Extends: `useRender.ComponentProps<'button'>`
+Also takes the props of [useRender (`render` prop)](https://base-ui.com/react/utils/use-render.md), [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size?` | `PaginationSize` | — | — |
+| `size?` | `PaginationSize` | — | Button size; follows Pagination's size when omitted |
 
 ### PaginationFirst
 
-Extends: `useRender.ComponentProps<'button'>`
+Also takes the props of [useRender (`render` prop)](https://base-ui.com/react/utils/use-render.md), [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size?` | `PaginationSize` | — | — |
+| `size?` | `PaginationSize` | — | Button size; follows Pagination's size when omitted |
 
 ### PaginationLast
 
-Extends: `useRender.ComponentProps<'button'>`
+Also takes the props of [useRender (`render` prop)](https://base-ui.com/react/utils/use-render.md), [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size?` | `PaginationSize` | — | — |
+| `size?` | `PaginationSize` | — | Button size; follows Pagination's size when omitted |
 
 ### PaginationEllipsis
 
-Extends: `React.ComponentProps<'span'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 ### getPaginationRange
 
-Inherits standard Base UI / HTML element props.
+No props.
 
-### Data Attributes (Base UI State)
+### Types
+
+- `PaginationSize` = `'sm' \| 'md'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-size` | Page item size (sm | md) |
 | `data-active` | Present on the active page item |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { useRender } from '@base-ui/react/use-render'
-import {
-  CaretDoubleLeft,
-  CaretDoubleRight,
-  CaretLeft,
-  CaretRight,
-  DotsThree,
-} from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { PRESS_CLASS } from '@/lib/motion'
-
-export type PaginationSize = 'sm' | 'md'
-
-export interface PaginationProps extends React.ComponentProps<'nav'> {
-  /** Page button size */
-  size?: PaginationSize
-}
-
-const PaginationContext = React.createContext<PaginationSize>('sm')
-
-export function Pagination({
-  size = 'sm',
-  'aria-label': ariaLabel = '分页导航',
-  className,
-  ...props
-}: PaginationProps) {
-  return (
-    <PaginationContext.Provider value={size}>
-      <nav
-        data-slot="pagination"
-        data-size={size}
-        role="navigation"
-        aria-label={ariaLabel}
-        className={cn('flex items-center justify-center', className)}
-        {...props}
-      />
-    </PaginationContext.Provider>
-  )
-}
-
-export function PaginationContent({ className, ...props }: React.ComponentProps<'ul'>) {
-  return (
-    <ul
-      data-slot="pagination-content"
-      className={cn('m-0 flex flex-row flex-wrap items-center justify-center gap-1 p-0 list-none', className)}
-      {...props}
-    />
-  )
-}
-
-export function PaginationItem({ className, ...props }: React.ComponentProps<'li'>) {
-  return <li data-slot="pagination-item" className={cn('inline-flex', className)} {...props} />
-}
-
-export interface PaginationLinkProps extends useRender.ComponentProps<'button'> {
-  /** Whether this is the current page */
-  isActive?: boolean
-  /** Overrides the size of the parent Pagination */
-  size?: PaginationSize
-}
-
-const LINK_SIZE_CLASSES: Record<PaginationSize, string> = {
-  sm: 'h-8 min-w-8 px-2 text-xs',
-  md: 'h-9 min-w-9 px-2.5 text-sm',
-}
-
-/** Page button; for links pass `render={<a href="…" />}`. */
-export function PaginationLink({
-  isActive = false,
-  size: sizeProp,
-  render,
-  className,
-  ...props
-}: PaginationLinkProps) {
-  const ctxSize = React.useContext(PaginationContext)
-  const size = sizeProp ?? ctxSize
-
-  return useRender({
-    defaultTagName: 'button',
-    render,
-    props: {
-      type: render ? undefined : 'button',
-      'data-slot': 'pagination-link',
-      'data-active': isActive ? '' : undefined,
-      'aria-current': isActive ? 'page' : undefined,
-      className: cn(
-        'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full font-sans font-medium tabular-nums no-underline select-none outline-none',
-        PRESS_CLASS,
-        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-        'disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40',
-        LINK_SIZE_CLASSES[size],
-        isActive
-          ? 'bg-glaze-inverse text-glaze-on-inverse'
-          : 'bg-transparent text-glaze-n700 hover:bg-glaze-n50 hover:text-glaze-n900',
-        className,
-      ),
-      ...props,
-    },
-  })
-}
-
-const NAV_BUTTON_BASE = cn(
-  'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full bg-glaze-n25 font-sans font-medium text-glaze-n700 no-underline select-none outline-none',
-  PRESS_CLASS,
-  'hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-  'disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40',
-)
-
-export interface PaginationNavButtonProps extends useRender.ComponentProps<'button'> {
-  size?: PaginationSize
-}
-
-function renderNavButton(
-  slot: string,
-  defaultLabel: string,
-  icon: React.ReactNode,
-  { size: sizeProp, render, className, children, ...props }: PaginationNavButtonProps,
-  iconAfter = false,
-) {
-  const ctxSize = React.useContext(PaginationContext)
-  const size = sizeProp ?? ctxSize
-  const hasLabel = children !== undefined && children !== null && children !== false
-  const iconOnlyClass = size === 'md' ? 'h-9 w-9 p-0' : 'h-8 w-8 p-0'
-  const labeledClass = size === 'md' ? 'h-9 px-3 text-sm' : 'h-8 px-2.5 text-xs'
-
-  return useRender({
-    defaultTagName: 'button',
-    render,
-    props: {
-      type: render ? undefined : 'button',
-      'data-slot': slot,
-      'aria-label': hasLabel ? undefined : defaultLabel,
-      className: cn(NAV_BUTTON_BASE, hasLabel ? labeledClass : iconOnlyClass, className),
-      children: hasLabel ? (
-        iconAfter ? (
-          <>
-            {children}
-            {icon}
-          </>
-        ) : (
-          <>
-            {icon}
-            {children}
-          </>
-        )
-      ) : (
-        icon
-      ),
-      ...props,
-    },
-  })
-}
-
-export function PaginationPrevious(props: PaginationNavButtonProps) {
-  return renderNavButton(
-    'pagination-previous',
-    '上一页',
-    <CaretLeft size={14} weight="bold" />,
-    props,
-  )
-}
-
-export function PaginationNext(props: PaginationNavButtonProps) {
-  return renderNavButton(
-    'pagination-next',
-    '下一页',
-    <CaretRight size={14} weight="bold" />,
-    props,
-    true,
-  )
-}
-
-export function PaginationFirst(props: PaginationNavButtonProps) {
-  return renderNavButton(
-    'pagination-first',
-    '首页',
-    <CaretDoubleLeft size={14} weight="bold" />,
-    props,
-  )
-}
-
-export function PaginationLast(props: PaginationNavButtonProps) {
-  return renderNavButton(
-    'pagination-last',
-    '末页',
-    <CaretDoubleRight size={14} weight="bold" />,
-    props,
-    true,
-  )
-}
-
-export function PaginationEllipsis({ className, ...props }: React.ComponentProps<'span'>) {
-  return (
-    <span
-      data-slot="pagination-ellipsis"
-      aria-hidden="true"
-      className={cn(
-        'inline-flex h-8 w-7 items-center justify-center text-glaze-n500 select-none',
-        className,
-      )}
-      {...props}
-    >
-      <DotsThree size={16} weight="bold" />
-      <span className="sr-only">更多页码</span>
-    </span>
-  )
-}
-
-/**
- * Computes the visible page sequence with ellipses (1-based), e.g. `[1, 'ellipsis', 4, 5, 6, 'ellipsis', 12]`.
- */
-export function getPaginationRange(
-  page: number,
-  totalPages: number,
-  siblingCount = 1,
-): (number | 'ellipsis')[] {
-  const total = Math.max(1, totalPages)
-  const current = Math.min(Math.max(1, page), total)
-  const maxVisible = siblingCount * 2 + 3
-
-  if (total <= maxVisible) {
-    return Array.from({ length: total }, (_, i) => i + 1)
-  }
-
-  const items: (number | 'ellipsis')[] = [1]
-  const start = Math.max(2, current - siblingCount)
-  const end = Math.min(total - 1, current + siblingCount)
-
-  if (start > 2) items.push('ellipsis')
-  for (let p = start; p <= end; p++) items.push(p)
-  if (end < total - 1) items.push('ellipsis')
-  items.push(total)
-
-  return items
-}
-```

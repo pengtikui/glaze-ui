@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Pause, Play } from '@phosphor-icons/react'
+import { PauseIcon, PlayIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -7,6 +7,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 export interface VinylCardProps extends CardTileProps {
   /** Track name */
   title: string
+  /** Artist name */
   artist: string
   /** Cover image printed on the record label */
   cover: string
@@ -61,7 +62,7 @@ export function VinylCard({
           aria-label={playing ? '暂停' : '播放'}
           onClick={toggle}
         >
-          {playing ? <Pause size={18} weight="fill" /> : <Play size={18} weight="fill" />}
+          {playing ? <PauseIcon size={18} weight="fill" /> : <PlayIcon size={18} weight="fill" />}
         </Button>
       </div>
     </Tile>

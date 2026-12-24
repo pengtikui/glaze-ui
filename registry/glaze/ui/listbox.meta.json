@@ -1,0 +1,107 @@
+{
+  "title": "Listbox",
+  "cnTitle": "列表选择",
+  "category": "selection",
+  "kind": "base-ui",
+  "baseUiSlug": "listbox",
+  "baseUiPackage": "@base-ui/react/listbox",
+  "description": {
+    "zh": "直接展开在页面里的选项列表，可单选或多选。",
+    "en": "Always-visible option list for single or multiple selection."
+  },
+  "parts": [
+    "Listbox",
+    "ListboxLabel",
+    "ListboxList",
+    "ListboxItem",
+    "ListboxGroup",
+    "ListboxGroupLabel"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-selected",
+      "zh": "当前已选中选项",
+      "en": "Present on a selected option"
+    },
+    {
+      "attr": "data-highlighted",
+      "zh": "当前获得焦点的选项",
+      "en": "Present on the focused option"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "选项或整个列表已禁用",
+      "en": "Present when the option or the whole list is disabled"
+    },
+    {
+      "attr": "data-orientation",
+      "zh": "列表方向（vertical | horizontal）",
+      "en": "List orientation (vertical | horizontal)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "选项始终展开在卡片、侧栏或设置页里，点一下就选中",
+      "en": "Options that stay visible in a card, sidebar, or settings page and are picked with one click"
+    },
+    {
+      "zh": "需要连选、按住修饰键多选，或像文件列表那样用方向键切换",
+      "en": "Range selection, modifier-key multi-select, or arrow-key switching like a file list"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "select",
+      "zh": "值要随表单提交，或需要收起列表节省空间",
+      "en": "Values submitted with a form, or lists that should collapse to save space"
+    },
+    {
+      "slug": "radio-group",
+      "zh": "表单里 2–6 个互斥选项",
+      "en": "2–6 mutually exclusive options in a form"
+    },
+    {
+      "slug": "checkbox-group",
+      "zh": "表单里可同时勾选的选项",
+      "en": "Options in a form that can be checked together"
+    },
+    {
+      "slug": "menu",
+      "zh": "点击后执行操作，而不是选中一个值",
+      "en": "Items that run an action instead of selecting a value"
+    },
+    {
+      "slug": "sortable-list",
+      "zh": "要调整各项的顺序",
+      "en": "Changing the order of the items"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "↑ / ↓",
+      "zh": "移动焦点。横排时用 ← / →",
+      "en": "Move focus. Use ← / → in a horizontal list"
+    },
+    {
+      "key": "Home / End",
+      "zh": "跳到第一项或最后一项",
+      "en": "Jump to the first or last option"
+    },
+    {
+      "key": "Space / Enter",
+      "zh": "选中当前项，多选时切换选中状态",
+      "en": "Select the focused option, or toggle it in multiple mode"
+    },
+    {
+      "key": "Shift + ↑ / Shift + ↓",
+      "zh": "多选时扩大或缩小连选范围",
+      "en": "Grow or shrink the selected range in multiple mode"
+    },
+    {
+      "key": "A–Z",
+      "zh": "跳到以输入文字开头的选项",
+      "en": "Jump to the option starting with the typed text"
+    }
+  ]
+}

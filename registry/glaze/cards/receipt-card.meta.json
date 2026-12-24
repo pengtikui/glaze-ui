@@ -1,0 +1,13 @@
+{
+  "code": "T37",
+  "componentName": "ReceiptCard",
+  "name": {
+    "zh": "购物小票",
+    "en": "Receipt"
+  },
+  "slots": {
+    "zh": "店名 · 商品明细 · 合计与支付方式 · 条形码",
+    "en": "Store · items · total and payment · barcode"
+  },
+  "domain": "commerce"
+}

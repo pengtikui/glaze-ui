@@ -1,13 +1,13 @@
 import * as React from 'react'
 import {
-  ArrowRight,
-  ArrowUpRight,
-  BellRinging,
-  Check,
-  Copy,
-  MagnifyingGlass,
-  Sparkle,
-  TerminalWindow,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  BellRingingIcon,
+  CheckIcon,
+  CopyIcon,
+  MagnifyingGlassIcon,
+  SparkleIcon,
+  TerminalWindowIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import BlocksIcon from 'kubai-icons-react/icons/blocks'
@@ -194,6 +194,39 @@ const AI_MODELS: { id: string; key: keyof HomeCopy['modelTags']; name: string; p
 /* ============================================================================
    Copy (zh / en)
    ============================================================================ */
+
+// One row per day from Monday, one value per hour: activity from 0 (none) to 4 (most)
+const HEATMAP_LEVELS = [
+  [1, 0, 0, 0, 0, 1, 0, 1, 1, 3, 4, 3, 1, 1, 1, 2, 1, 1, 1, 3, 4, 3, 3, 1],
+  [0, 1, 0, 0, 0, 0, 1, 1, 1, 3, 3, 4, 1, 1, 1, 1, 2, 1, 1, 3, 3, 4, 3, 1],
+  [0, 0, 1, 0, 0, 0, 0, 2, 1, 3, 3, 3, 2, 1, 1, 1, 1, 2, 1, 3, 3, 3, 4, 1],
+  [0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 3, 3, 1, 2, 1, 1, 1, 1, 2, 3, 3, 3, 3, 2],
+  [0, 0, 0, 0, 1, 0, 0, 1, 1, 4, 3, 3, 1, 1, 2, 1, 1, 1, 1, 4, 3, 3, 3, 1],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 4, 2, 2, 2, 3, 2, 2, 2, 4, 4, 4, 4, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 4, 2, 2, 2, 2, 3, 2, 2, 4, 4, 4, 4, 0],
+].flat()
+
+// One array per week, oldest first; seven contribution levels from 0 (none) to 4 (most)
+const CONTRIBUTION_WEEKS = [
+  [0, 2, 0, 0, 0, 0, 0],
+  [1, 0, 2, 1, 0, 1, 4],
+  [1, 0, 3, 0, 0, 0, 0],
+  [3, 2, 2, 4, 1, 0, 2],
+  [3, 4, 3, 1, 1, 4, 2],
+  [4, 3, 1, 1, 0, 1, 2],
+  [0, 2, 0, 2, 0, 1, 0],
+  [2, 1, 3, 1, 1, 0, 2],
+  [0, 4, 4, 2, 2, 2, 1],
+  [1, 1, 1, 2, 0, 3, 1],
+  [3, 1, 0, 4, 0, 1, 2],
+  [3, 0, 0, 2, 4, 3, 0],
+  [2, 1, 2, 1, 0, 2, 3],
+  [0, 0, 0, 2, 4, 3, 1],
+  [3, 2, 4, 1, 0, 3, 0],
+  [0, 0, 0, 1, 0, 3, 4],
+  [1, 1, 0, 0, 1, 3, 0],
+  [2, 0, 4, 1, 0, 1, 3],
+]
 
 const HOME_COPY_ZH = {
   periodSummary: { day: '今日活跃 · 峰值 94', week: '近 7 天 · 持续增长', month: '本月累计 · 新高' },
@@ -575,7 +608,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             <LinkButton href={L('/docs/installation')} size="lg">
               {copy.hero.getStarted}
-              <ArrowRight size={15} weight="bold" />
+              <ArrowRightIcon size={15} weight="bold" />
             </LinkButton>
 
             <LinkButton
@@ -593,13 +626,13 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               aria-label={ui.common.copyCommandAria}
               className="glaze-on-dark gap-2.5 bg-glaze-ink font-glaze-mono text-sm font-normal text-glaze-n100 hover:bg-glaze-ink hover:brightness-110"
             >
-              <TerminalWindow size={15} className="text-glaze-accent-300" />
+              <TerminalWindowIcon size={15} className="text-glaze-accent-300" />
               <span className="hidden sm:inline">npx shadcn@latest add @glaze/style</span>
               <span className="sm:hidden">add @glaze/style</span>
               {heroCli.copied ? (
-                <Check size={14} weight="bold" className="text-glaze-accent-300" />
+                <CheckIcon size={14} weight="bold" className="text-glaze-accent-300" />
               ) : (
-                <Copy size={14} className="text-glaze-n500" />
+                <CopyIcon size={14} className="text-glaze-n500" />
               )}
             </Button>
           </div>
@@ -689,7 +722,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                       })
                     }
                   >
-                    <BellRinging size={14} weight="bold" />
+                    <BellRingingIcon size={14} weight="bold" />
                     <span>{copy.stage.tryIt}</span>
                   </Button>
                 </div>
@@ -750,7 +783,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   Glaze Agent
                 </div>
                 <div className="flex items-center gap-1.5 font-glaze-mono text-xs text-glaze-n600">
-                  <Sparkle size={13} weight="fill" className="text-glaze-accent-500" />
+                  <SparkleIcon size={13} weight="fill" className="text-glaze-accent-500" />
                   <span>tool_call · 0.32s</span>
                 </div>
               </div>
@@ -764,7 +797,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   className="inline-flex items-center gap-1 text-xs font-medium text-glaze-n700 no-underline hover:text-glaze-accent-700"
                 >
                   <span>{copy.stage.view}</span>
-                  <ArrowRight size={12} weight="bold" />
+                  <ArrowRightIcon size={12} weight="bold" />
                 </a>
               </div>
             </Tile>
@@ -778,7 +811,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   className="inline-flex items-center gap-0.5 text-xs font-medium text-glaze-accent-700 no-underline hover:underline"
                 >
                   <span>{copy.stage.all}</span>
-                  <ArrowRight size={12} weight="bold" />
+                  <ArrowRightIcon size={12} weight="bold" />
                 </a>
               </div>
 
@@ -925,7 +958,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 </div>
                 <span className="text-sm text-glaze-n600">{copy.layers.componentsTags}</span>
               </div>
-              <ArrowRight
+              <ArrowRightIcon
                 size={16}
                 weight="bold"
                 className="shrink-0 text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-accent-700"
@@ -957,7 +990,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 </div>
                 <span className="text-sm text-glaze-n600">{copy.layers.cardsTags}</span>
               </div>
-              <ArrowRight
+              <ArrowRightIcon
                 size={16}
                 weight="bold"
                 className="shrink-0 text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-accent-700"
@@ -1002,7 +1035,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 </div>
                 <span className="text-sm text-glaze-n600">{copy.layers.blocksTags}</span>
               </div>
-              <ArrowRight
+              <ArrowRightIcon
                 size={16}
                 weight="bold"
                 className="shrink-0 text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-accent-700"
@@ -1046,7 +1079,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 </div>
                 <span className="text-sm text-glaze-n600">{copy.layers.pagesTags}</span>
               </div>
-              <ArrowRight
+              <ArrowRightIcon
                 size={16}
                 weight="bold"
                 className="shrink-0 text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-accent-700"
@@ -1079,7 +1112,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               <FeatureIcon hue="accent" surface="tinted" size="md"><BotIcon /></FeatureIcon>
               <FeatureIcon hue="accent" surface="tinted" size="md"><NetworkIcon /></FeatureIcon>
               <FeatureIcon hue="accent" surface="tinted" size="md"><SlidersIcon /></FeatureIcon>
-              <ArrowRight
+              <ArrowRightIcon
                 size={16}
                 weight="bold"
                 className="ml-1 text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-accent-700"
@@ -1104,7 +1137,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   {ep}
                 </span>
               ))}
-              <ArrowRight
+              <ArrowRightIcon
                 size={16}
                 weight="bold"
                 className="ml-1 text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-accent-700"
@@ -1148,7 +1181,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               <div className="flex flex-col gap-3">
                 <InputGroup>
                   <InputGroupAddon>
-                    <MagnifyingGlass size={16} />
+                    <MagnifyingGlassIcon size={16} />
                   </InputGroupAddon>
                   <InputGroupInput
                     value={demoQuery}
@@ -1290,7 +1323,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               </div>
 
               <div className="flex items-center gap-2.5 rounded-inner bg-glaze-accent-50 px-3.5 py-2.5 text-sm font-medium text-glaze-accent-900">
-                <Sparkle size={15} weight="fill" className="shrink-0 text-glaze-accent-500" />
+                <SparkleIcon size={15} weight="fill" className="shrink-0 text-glaze-accent-500" />
                 <span className="truncate">{copy.capabilities.aiAnswer}</span>
               </div>
 
@@ -1356,7 +1389,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 { id: 'db', label: copy.capabilities.nodes.database, kind: 'database', hue: 'accent', status: 'normal', latency: '3ms' },
               ]}
             />
-            <HeatmapCard title={copy.capabilities.heatmap} tone="white" />
+            <HeatmapCard title={copy.capabilities.heatmap} tone="white" matrix={HEATMAP_LEVELS} />
           </Grid>
         )}
 
@@ -1369,6 +1402,12 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               totalCommits="1,428"
               streak={copy.capabilities.streak}
               stars="2.4K"
+              weeks={CONTRIBUTION_WEEKS}
+              languages={[
+                { name: 'TypeScript', percent: 68, hue: 'sky' },
+                { name: 'CSS', percent: 20, hue: 'lilac' },
+                { name: 'Rust', percent: 12, hue: 'peach' },
+              ]}
               href={SITE_CONFIG.githubUrl}
               tone="white"
             />
@@ -1407,7 +1446,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             className="inline-flex items-center gap-1 text-sm font-medium text-glaze-accent-700 no-underline hover:underline"
           >
             <span>{copy.foundations.all}</span>
-            <ArrowRight size={13} weight="bold" />
+            <ArrowRightIcon size={13} weight="bold" />
           </a>
         </div>
 
@@ -1469,7 +1508,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     <span className="font-glaze-mono text-2xs font-medium opacity-80">{step}</span>
                     <span className="flex items-center justify-between font-glaze-mono text-2xs font-medium">
                       {hex}
-                      <Copy size={11} className="opacity-0 transition-opacity group-hover:opacity-70" />
+                      <CopyIcon size={11} className="opacity-0 transition-opacity group-hover:opacity-70" />
                     </span>
                   </button>
                 )
@@ -1565,7 +1604,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               className="inline-flex items-center gap-1 text-sm font-medium text-glaze-accent-700 no-underline hover:underline"
             >
               <span>{copy.gallery.viewAll(galleryTab === 'pages' ? counts.pages : counts.blocks)}</span>
-              <ArrowRight size={13} weight="bold" />
+              <ArrowRightIcon size={13} weight="bold" />
             </a>
           </div>
 
@@ -1617,7 +1656,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                       className="gap-1 px-3.5"
                     >
                       {copy.gallery.preview}
-                      <ArrowUpRight size={13} weight="bold" />
+                      <ArrowUpRightIcon size={13} weight="bold" />
                     </LinkButton>
                   </div>
                 </div>
@@ -1660,7 +1699,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                       className="gap-1 px-3.5"
                     >
                       {copy.gallery.preview}
-                      <ArrowUpRight size={13} weight="bold" />
+                      <ArrowUpRightIcon size={13} weight="bold" />
                     </LinkButton>
                   </div>
                 </div>
@@ -1700,7 +1739,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                 className="bg-glaze-n0 hover:bg-glaze-n50"
               >
                 {copy.banner.installation}
-                <ArrowRight size={14} weight="bold" />
+                <ArrowRightIcon size={14} weight="bold" />
               </LinkButton>
               <LinkButton href={L('/docs/ai-agent')} variant="dark-surface">
                 {copy.banner.forAi}

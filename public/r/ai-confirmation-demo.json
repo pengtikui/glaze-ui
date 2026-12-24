@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-confirmation-demo",
+  "type": "registry:component",
+  "title": "AiConfirmation examples",
+  "description": "Usage examples for AiConfirmation: basic usage; Risk levels; Parameter details, always allow, and result.",
+  "registryDependencies": [
+    "@glaze/ai-confirmation"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-confirmation/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-confirmation/usage.tsx",
+      "content": "import {\n  AiConfirmation,\n  AiConfirmationActions,\n  AiConfirmationApprove,\n  AiConfirmationCommand,\n  AiConfirmationDescription,\n  AiConfirmationHeader,\n  AiConfirmationReject,\n  AiConfirmationTitle,\n} from '@/components/ui/ai-confirmation'\n\nexport function Example() {\n  return (\n    <AiConfirmation state=\"requested\" risk=\"high\">\n      <AiConfirmationHeader>\n        <AiConfirmationTitle>Run database index migration</AiConfirmationTitle>\n        <AiConfirmationDescription>Creates an index concurrently on the primary orders table.</AiConfirmationDescription>\n      </AiConfirmationHeader>\n      <AiConfirmationCommand>\n        CREATE INDEX CONCURRENTLY idx_orders_tenant ON orders (tenant_id);\n      </AiConfirmationCommand>\n      <AiConfirmationActions>\n        <AiConfirmationReject onClick={() => {}} />\n        <AiConfirmationApprove onClick={() => {}} />\n      </AiConfirmationActions>\n    </AiConfirmation>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-confirmation/risk-levels.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-confirmation/risk-levels.tsx",
+      "content": "import {\n  AiConfirmation,\n  AiConfirmationDescription,\n  AiConfirmationHeader,\n  AiConfirmationTitle,\n} from '@/components/ui/ai-confirmation'\n\nexport function Example() {\n  return (\n    <AiConfirmation risk=\"medium\" state=\"requested\">\n      <AiConfirmationHeader>\n        <AiConfirmationTitle>Update staging environment variables</AiConfirmationTitle>\n        <AiConfirmationDescription>Adds FEATURE_AI_TRACE=true.</AiConfirmationDescription>\n      </AiConfirmationHeader>\n    </AiConfirmation>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-confirmation/details-and-always.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-confirmation/details-and-always.tsx",
+      "content": "import {\n  AiConfirmation,\n  AiConfirmationActions,\n  AiConfirmationApprove,\n  AiConfirmationApproveAlways,\n  AiConfirmationDetail,\n  AiConfirmationDetails,\n  AiConfirmationHeader,\n  AiConfirmationReject,\n  AiConfirmationResult,\n  AiConfirmationTitle,\n} from '@/components/ui/ai-confirmation'\n\nexport function Example() {\n  return (\n    <AiConfirmation risk=\"low\" state=\"requested\" expiresIn=\"Expires in 4m 30s\">\n      <AiConfirmationHeader>\n        <AiConfirmationTitle>Sync staging environment variables</AiConfirmationTitle>\n      </AiConfirmationHeader>\n      <AiConfirmationDetails>\n        <AiConfirmationDetail label=\"Tool\" mono>env.patch</AiConfirmationDetail>\n        <AiConfirmationDetail label=\"Environment\">Staging · us-east</AiConfirmationDetail>\n      </AiConfirmationDetails>\n      <AiConfirmationActions>\n        <AiConfirmationReject />\n        <AiConfirmationApproveAlways />\n        <AiConfirmationApprove />\n      </AiConfirmationActions>\n      <AiConfirmationResult />\n    </AiConfirmation>\n  )\n}\n"
+    }
+  ]
+}

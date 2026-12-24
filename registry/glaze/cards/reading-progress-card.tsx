@@ -6,6 +6,7 @@ import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 export interface ReadingProgressCardProps extends CardTileProps {
   /** Book title */
   title: string
+  /** Author of the book */
   author: string
   /** Current page */
   page: number

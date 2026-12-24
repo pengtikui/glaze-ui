@@ -1,0 +1,82 @@
+{
+  "title": "Slider",
+  "cnTitle": "滑块",
+  "category": "inputs",
+  "kind": "base-ui",
+  "baseUiSlug": "slider",
+  "baseUiPackage": "@base-ui/react/slider",
+  "description": {
+    "zh": "单值或区间滑块。",
+    "en": "Single-value or range slider control."
+  },
+  "parts": [
+    "Slider",
+    "SliderLabel",
+    "SliderValue",
+    "SliderControl",
+    "SliderTrack",
+    "SliderIndicator",
+    "SliderThumb",
+    "SliderMarks",
+    "SliderMark"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-dragging",
+      "zh": "正在拖拽滑块",
+      "en": "Present while dragging the thumb"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用状态",
+      "en": "Present when disabled"
+    }
+  ],
+  "cssVars": [
+    "--slider-accent"
+  ],
+  "whenToUse": [
+    {
+      "zh": "在连续范围或刻度点（SliderMarks）内直观调节音量、预算、温度、阈值",
+      "en": "Adjusting volume, budget, temperature, or thresholds along a continuous range or marked ticks (SliderMarks)"
+    },
+    {
+      "zh": "支持单点或双滑块区间选择",
+      "en": "Supports single-value and dual-thumb range selection"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "number-field",
+      "zh": "需要精确输入具体数值或大范围数值",
+      "en": "Exact numeric entry or very wide numeric ranges"
+    },
+    {
+      "slug": "scrub-slider",
+      "zh": "参数面板里成排的数值，标签和数值都放在滑块里",
+      "en": "Rows of values in a parameter panel, with the label and value inside the track"
+    },
+    {
+      "slug": "rating",
+      "zh": "离散的 1–5 星评分",
+      "en": "Discrete 1–5 star ratings"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / → / ↑ / ↓",
+      "zh": "按步长调节滑块值",
+      "en": "Adjust the value by one step"
+    },
+    {
+      "key": "PageUp / PageDown",
+      "zh": "按大步长调节",
+      "en": "Adjust the value by the large step"
+    },
+    {
+      "key": "Home / End",
+      "zh": "跳到当前滑块可达的最小值或最大值",
+      "en": "Move the thumb to its lowest or highest allowed value"
+    }
+  ]
+}

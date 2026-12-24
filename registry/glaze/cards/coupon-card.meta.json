@@ -1,0 +1,13 @@
+{
+  "code": "W63",
+  "componentName": "CouponCard",
+  "name": {
+    "zh": "优惠券",
+    "en": "Coupon"
+  },
+  "slots": {
+    "zh": "面额与门槛 · 适用范围 · 有效期 · 领取按钮",
+    "en": "Amount and condition · scope · expiry date · claim button"
+  },
+  "domain": "commerce"
+}

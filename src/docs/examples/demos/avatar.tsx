@@ -1,4 +1,4 @@
-import { Bell } from '@phosphor-icons/react'
+import { BellIcon } from '@phosphor-icons/react'
 import {
   Avatar,
   AvatarFallback,
@@ -142,7 +142,7 @@ export function Example() {
             <AvatarGroupCount>+{TEAM_AVATARS.length - 3}</AvatarGroupCount>
           </AvatarGroup>
           <div className="flex items-center gap-2 text-sm font-medium text-glaze-n700">
-            <Bell size={15} />
+            <BellIcon size={15} />
             <span>{TEAM_AVATARS.length} 人正在查看</span>
           </div>
         </div>

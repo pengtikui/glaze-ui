@@ -10,6 +10,7 @@ export interface TypeSpecimenCardProps extends CardTileProps {
   fontFamily?: string
   /** Letters shown large */
   sample?: string
+  /** Font weights offered as buttons under the sample */
   weights: FontWeightOption[]
   /** Weight shown at first */
   defaultWeight?: number

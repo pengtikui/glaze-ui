@@ -1,0 +1,13 @@
+{
+  "code": "L44",
+  "componentName": "SunburstCard",
+  "name": {
+    "zh": "旭日图",
+    "en": "Sunburst"
+  },
+  "slots": {
+    "zh": "两级占比圆环 · 分组明细",
+    "en": "Two rings of shares · items per group"
+  },
+  "domain": "charts"
+}

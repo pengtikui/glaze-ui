@@ -1,0 +1,13 @@
+{
+  "code": "W28",
+  "componentName": "OtpVerifyCard",
+  "name": {
+    "zh": "两步验证",
+    "en": "Two-Factor Verify"
+  },
+  "slots": {
+    "zh": "6 位安全验证码实时校验",
+    "en": "6-digit verification code input with live validation"
+  },
+  "domain": "controls"
+}

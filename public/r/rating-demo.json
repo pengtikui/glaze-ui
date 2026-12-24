@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating-demo",
+  "type": "registry:component",
+  "title": "Rating examples",
+  "description": "Usage examples for Rating: basic usage; Read-only and hues; Custom max, disabled, and dark tile.",
+  "registryDependencies": [
+    "@glaze/rating",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/rating/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/rating/usage.tsx",
+      "content": "import * as React from 'react'\nimport { Rating } from '@/components/ui/rating'\n\nexport function Example() {\n  const [score, setScore] = React.useState(4.5)\n  return <Rating value={score} onValueChange={setScore} allowHalf size=\"lg\" />\n}\n"
+    },
+    {
+      "path": "examples/rating/readonly-and-hues.tsx",
+      "type": "registry:component",
+      "target": "components/examples/rating/readonly-and-hues.tsx",
+      "content": "import { Rating } from '@/components/ui/rating'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-6\">\n      <Rating value={5} readOnly size=\"sm\" hue=\"peach\" />\n      <Rating value={3.5} allowHalf readOnly size=\"md\" hue=\"rose\" />\n      <Rating value={4} readOnly size=\"lg\" hue=\"accent\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/rating/max-disabled-tile.tsx",
+      "type": "registry:component",
+      "target": "components/examples/rating/max-disabled-tile.tsx",
+      "content": "import { Rating } from '@/components/ui/rating'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <Rating defaultValue={7} max={10} hue=\"accent\" />\n      <Rating defaultValue={3} disabled />\n      <Tile tone=\"ink\" className=\"flex-row items-center gap-3 px-5 py-3\">\n        <span>Customer satisfaction</span>\n        <Rating defaultValue={4.5} allowHalf readOnly />\n      </Tile>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

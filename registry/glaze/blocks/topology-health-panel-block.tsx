@@ -12,6 +12,7 @@ import {
   TopologyToolbarZoom,
 } from '@/components/ui/topology-controls'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Status } from '@/lib/tokens'
 import type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'
 
@@ -29,6 +30,8 @@ export interface TopologyHealthPanelBlockProps
   faultTargetNodeId?: string
   /** Target service name for fault injection drills */
   faultTargetLabel?: string
+  /** Whether the fault drill is running; pass it together with onFaultInjectedChange to control it */
+  faultInjected?: boolean
   /** Whether fault injection is initially active */
   defaultFaultInjected?: boolean
   /** Service name in the bottom uptime bar */
@@ -37,9 +40,11 @@ export interface TopologyHealthPanelBlockProps
   uptimePct?: string
   /** Daily uptime status for the last 30 days */
   uptimeDays?: ('ok' | 'warn' | 'down')[]
-  /** Called when the fault drill is toggled */
-  onFaultToggle?: (injected: boolean) => void
+  /** Called with the next state when the fault drill is toggled */
+  onFaultInjectedChange?: (injected: boolean, eventDetails: TopologyHealthPanelBlockChangeEventDetails) => void
 }
+
+export type TopologyHealthPanelBlockChangeEventDetails = ChangeEventDetails<'item-press'>
 
 const DEFAULT_NODES: TopologyFlowNode[] = [
   {
@@ -92,16 +97,21 @@ export function TopologyHealthPanelBlock({
   edges = DEFAULT_EDGES,
   faultTargetNodeId = 'redis',
   faultTargetLabel = 'Redis',
+  faultInjected: faultInjectedProp,
   defaultFaultInjected = false,
   uptimeService = 'Core API 与 Edge Gateway · 近 30 天可用性',
   uptimePct = '99.97%',
   uptimeDays = DEFAULT_SLA_30,
-  onFaultToggle,
+  onFaultInjectedChange,
   className,
   ...props
 }: TopologyHealthPanelBlockProps) {
   const toast = useToast()
-  const [faultInjected, setFaultInjected] = React.useState(defaultFaultInjected)
+  const [faultInjected, setFaultInjected] = useControllableState<boolean, TopologyHealthPanelBlockChangeEventDetails>(
+    faultInjectedProp,
+    defaultFaultInjected,
+    onFaultInjectedChange,
+  )
 
   return (
     <section
@@ -112,12 +122,12 @@ export function TopologyHealthPanelBlock({
       {(title || subtitle) && (
         <div>
           {title && (
-            <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">{subtitle}</p>
           )}
         </div>
       )}
@@ -149,24 +159,20 @@ export function TopologyHealthPanelBlock({
           ]}
         />
         <Tile tone="sky-dark" className="justify-between gap-3">
-          <span className="text-[14px] leading-[20px] font-medium text-(--tile-soft)">故障演练</span>
-          <div className="font-glaze-display text-[22px] leading-[28px] font-semibold text-(--tile-ink)">
+          <span className="text-sm leading-5 font-medium text-(--tile-soft)">故障演练</span>
+          <div className="font-glaze-display text-xl leading-7 font-semibold text-(--tile-ink)">
             {faultInjected ? `${faultTargetLabel} 延迟中` : '未开始'}
           </div>
           <Button
             variant="secondary"
             size="sm"
-            onClick={() => {
+            onClick={(event) => {
               const next = !faultInjected
-              setFaultInjected(next)
-              if (onFaultToggle) {
-                onFaultToggle(next)
-              } else {
-                toast({
-                  title: next ? `已注入 ${faultTargetLabel} 延迟` : '已恢复',
-                  status: next ? 'warning' : 'normal',
-                })
-              }
+              if (!setFaultInjected(next, createChangeEventDetails('item-press', event)) || onFaultInjectedChange) return
+              toast({
+                title: next ? `已注入 ${faultTargetLabel} 延迟` : '已恢复',
+                status: next ? 'warning' : 'normal',
+              })
             }}
           >
             {faultInjected ? '恢复' : '注入延迟'}

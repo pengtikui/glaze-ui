@@ -8,6 +8,7 @@ import { SparkMetricCard } from '@/components/cards/spark-metric-card'
 import { Grid } from '@/components/ui/grid'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 
 export interface AnalyticsGrowthBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -15,15 +16,23 @@ export interface AnalyticsGrowthBlockProps
   title?: string
   /** Optional subtitle (metric basis or time period) */
   subtitle?: string
-  /** Default time range */
+  /** Time range selected at first */
   defaultRange?: GrowthRangeKey
-  /** Custom datasets per time range (partially override the default data) */
+  /** Datasets per time range; a range left out shows the sample data */
   dataByRange?: Partial<Record<GrowthRangeKey, GrowthRangeDataset>>
-  /** Called when the time range changes */
+  /** Ranges whose experiment is rolled out; pass it with onShippedRangesChange to control it */
+  shippedRanges?: GrowthRangeKey[]
+  /** Ranges whose experiment is already rolled out when the block manages the list itself */
+  defaultShippedRanges?: GrowthRangeKey[]
+  /** Called with the next list when the experiment of the current range is rolled out */
+  onShippedRangesChange?: (ranges: GrowthRangeKey[], eventDetails: AnalyticsGrowthBlockChangeEventDetails) => void
+  /** Called with the selected range when the time range changes */
   onRangeChange?: (range: GrowthRangeKey) => void
-  /** Called when the full rollout of the winning experiment variant is clicked */
+  /** Called with the winning variant id and the range when the rollout button is pressed */
   onShipExperiment?: (variantId: string, range: GrowthRangeKey) => void
 }
+
+export type AnalyticsGrowthBlockChangeEventDetails = ChangeEventDetails<'item-press'>
 
 export type GrowthRangeKey = '30d' | '90d' | '180d'
 
@@ -205,6 +214,8 @@ const DEFAULT_GROWTH_DATA: Record<GrowthRangeKey, GrowthRangeDataset> = {
   },
 }
 
+const DEFAULT_SHIPPED_RANGES: GrowthRangeKey[] = []
+
 const RANGE_LABELS: Record<GrowthRangeKey, string> = {
   '30d': '近 30 天',
   '90d': '近 90 天',
@@ -216,6 +227,9 @@ export function AnalyticsGrowthBlock({
   subtitle,
   defaultRange = '90d',
   dataByRange,
+  shippedRanges: shippedRangesProp,
+  defaultShippedRanges = DEFAULT_SHIPPED_RANGES,
+  onShippedRangesChange,
   onRangeChange,
   onShipExperiment,
   className,
@@ -223,10 +237,14 @@ export function AnalyticsGrowthBlock({
 }: AnalyticsGrowthBlockProps) {
   const toast = useToast()
   const [range, setRange] = React.useState<GrowthRangeKey>(defaultRange)
-  const [shippedMap, setShippedMap] = React.useState<Record<string, boolean>>({})
+  const [shippedRanges, setShippedRanges] = useControllableState<GrowthRangeKey[], AnalyticsGrowthBlockChangeEventDetails>(
+    shippedRangesProp,
+    defaultShippedRanges,
+    onShippedRangesChange,
+  )
 
   const dataset = dataByRange?.[range] ?? DEFAULT_GROWTH_DATA[range]
-  const isShipped = Boolean(shippedMap[range])
+  const isShipped = shippedRanges.includes(range)
 
   const handleRangeChange = (next: GrowthRangeKey) => {
     setRange(next)
@@ -234,7 +252,7 @@ export function AnalyticsGrowthBlock({
   }
 
   const handleShip = (variantId: string) => {
-    setShippedMap((prev) => ({ ...prev, [range]: true }))
+    if (!setShippedRanges([...shippedRanges, range], createChangeEventDetails('item-press'))) return
     const winner = dataset.experimentVariants.find((v) => v.id === variantId)
     toast({
       title: '实验已全量发布',
@@ -252,11 +270,11 @@ export function AnalyticsGrowthBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">{subtitle}</p>
           )}
         </div>
 

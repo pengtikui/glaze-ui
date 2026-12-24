@@ -1,5 +1,6 @@
 import * as React from 'react'
-import { ArrowLeft, ArrowRight, FlowArrow, Pulse, WarningCircle, X } from '@phosphor-icons/react'
+import { mergeProps } from '@base-ui/react/merge-props'
+import { ArrowLeftIcon, ArrowRightIcon, FlowArrowIcon, PulseIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -39,7 +40,7 @@ export interface TopologyInspectorProps
   /** Edge status overrides */
   edgeStatusOverrides?: Map<string, Status>
   /** The selected node is in simulated failure */
-  isFaultInjected?: boolean
+  faultInjected?: boolean
   /** When passed, a "Simulate failure / Restore node" button is shown at the bottom of node details */
   onToggleFault?: (nodeId: string) => void
   /** Other actions at the bottom of node details */
@@ -49,33 +50,22 @@ export interface TopologyInspectorProps
 /**
  * Details panel shell. Clicks and touches don't bubble to the canvas, so closing it doesn't select the node behind.
  */
-export function TopologyInspectorContent({
-  className,
-  onClick,
-  onPointerDown,
-  onTouchStart,
-  ...props
-}: React.ComponentProps<'aside'>) {
+export function TopologyInspectorContent({ className, ...props }: React.ComponentProps<'aside'>) {
   return (
     <aside
       data-slot="topology-inspector"
-      onClick={(e) => {
-        e.stopPropagation()
-        onClick?.(e)
-      }}
-      onPointerDown={(e) => {
-        e.stopPropagation()
-        onPointerDown?.(e)
-      }}
-      onTouchStart={(e) => {
-        e.stopPropagation()
-        onTouchStart?.(e)
-      }}
       className={cn(
         'flex w-full max-w-[356px] touch-manipulation flex-col overflow-hidden rounded-tile border border-glaze-n100 bg-glaze-n0 shadow-glaze-overlay',
         className,
       )}
-      {...props}
+      {...mergeProps<'aside'>(
+        {
+          onClick: (event) => event.stopPropagation(),
+          onPointerDown: (event) => event.stopPropagation(),
+          onTouchStart: (event) => event.stopPropagation(),
+        },
+        props,
+      )}
     />
   )
 }
@@ -117,7 +107,6 @@ export function TopologyInspectorDescription({ className, ...props }: React.Comp
 export function TopologyInspectorClose({
   className,
   children,
-  onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
   return (
@@ -128,14 +117,17 @@ export function TopologyInspectorClose({
       variant="ghost"
       aria-label="关闭"
       className={cn('h-8 w-8 shrink-0 touch-manipulation', className)}
-      onClick={(e) => {
-        e.stopPropagation()
-        e.preventDefault()
-        onClick?.(e)
-      }}
-      {...props}
+      {...mergeProps<typeof Button>(
+        {
+          onClick(event) {
+            event.stopPropagation()
+            event.preventDefault()
+          },
+        },
+        props,
+      )}
     >
-      {children ?? <X size={15} />}
+      {children ?? <XIcon size={15} />}
     </Button>
   )
 }
@@ -185,7 +177,9 @@ export function TopologyInspectorMetrics({ className, ...props }: React.Componen
 
 export interface TopologyInspectorMetricProps
   extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Name of the metric */
   label: React.ReactNode
+  /** Current reading of the metric */
   value: React.ReactNode
   /** Colors the value by status */
   status?: Status
@@ -266,7 +260,7 @@ function EdgeView({
       <TopologyInspectorHeader>
         <div className="flex min-w-0 items-center gap-3">
           <ItemIcon hue={hue} size="md">
-            <FlowArrow weight="duotone" />
+            <FlowArrowIcon weight="duotone" />
           </ItemIcon>
           <div className="min-w-0">
             <TopologyInspectorTitle>{d?.label ?? '网络链路'}</TopologyInspectorTitle>
@@ -295,7 +289,7 @@ function EdgeView({
                 onClick={() => onSelect?.({ type: 'node', id: src.id })}
               >
                 <span className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-glaze-n900">
-                  <ArrowRight size={14} className="shrink-0 text-glaze-sky-500" />
+                  <ArrowRightIcon size={14} className="shrink-0 text-glaze-sky-500" />
                   <span className="truncate">{src.data.label}</span>
                 </span>
                 <span className="shrink-0 text-xs text-glaze-n600">源端</span>
@@ -307,7 +301,7 @@ function EdgeView({
                 onClick={() => onSelect?.({ type: 'node', id: tgt.id })}
               >
                 <span className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-glaze-n900">
-                  <ArrowLeft size={14} className="shrink-0 text-glaze-accent-500" />
+                  <ArrowLeftIcon size={14} className="shrink-0 text-glaze-accent-500" />
                   <span className="truncate">{tgt.data.label}</span>
                 </span>
                 <span className="shrink-0 text-xs text-glaze-n600">目标</span>
@@ -333,7 +327,7 @@ function EdgeView({
           <div className="rounded-inner bg-glaze-n25 p-3.5">
             <div className="mb-2 flex items-center justify-between text-xs">
               <span className="font-semibold text-glaze-n700">吞吐趋势</span>
-              <Pulse size={14} className="text-glaze-sky-500" />
+              <PulseIcon size={14} className="text-glaze-sky-500" />
             </div>
             <SparkChart data={d.series} variant="area" hue={hue} className="h-16" label="吞吐" />
           </div>
@@ -456,7 +450,7 @@ function HopList({
             onClick={() => onSelect?.({ type: 'node', id: peer.id })}
           >
             <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-glaze-n900">
-              <ArrowRight
+              <ArrowRightIcon
                 size={14}
                 className={cn(
                   'shrink-0',
@@ -484,7 +478,7 @@ function NodeView({
   onSelect,
   nodeStatusOverrides,
   edgeStatusOverrides,
-  isFaultInjected = false,
+  faultInjected = false,
   onToggleFault,
   footerActions,
 }: InspectorViewProps & { node: TopologyNodeItem }) {
@@ -517,7 +511,7 @@ function NodeView({
       <TopologyInspectorBody>
         <div className="flex flex-wrap items-center gap-1.5">
           <StatusPill status={status}>
-            {isFaultInjected
+            {faultInjected
               ? '模拟故障中'
               : status === 'error' || status === 'warning'
                 ? statusText(status)
@@ -613,12 +607,12 @@ function NodeView({
             {onToggleFault && (
               <Button
                 size="sm"
-                variant={isFaultInjected ? 'secondary' : 'danger'}
+                variant={faultInjected ? 'secondary' : 'danger'}
                 onClick={() => onToggleFault(node.id)}
                 className="flex-1"
               >
-                <WarningCircle size={15} weight="bold" />
-                <span>{isFaultInjected ? '恢复节点' : '模拟故障'}</span>
+                <WarningCircleIcon size={15} weight="bold" />
+                <span>{faultInjected ? '恢复节点' : '模拟故障'}</span>
               </Button>
             )}
             {footerActions}
@@ -641,7 +635,7 @@ export function TopologyInspector({
   onSelect,
   nodeStatusOverrides,
   edgeStatusOverrides,
-  isFaultInjected,
+  faultInjected,
   onToggleFault,
   footerActions,
   ...props
@@ -657,7 +651,7 @@ export function TopologyInspector({
     onSelect,
     nodeStatusOverrides,
     edgeStatusOverrides,
-    isFaultInjected,
+    faultInjected,
     onToggleFault,
     footerActions,
   }

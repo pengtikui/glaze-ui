@@ -8,6 +8,7 @@ export interface PhotoCarouselCardProps extends Omit<CardTileProps, 'tone'> {
   title: string
   /** Place or date below the name */
   meta?: string
+  /** Slides in order; alt must be unique */
   photos: CarouselPhoto[]
 }
 

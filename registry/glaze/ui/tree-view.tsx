@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { CaretRight, File, Folder, FolderOpen } from '@phosphor-icons/react'
+import { CaretRightIcon, FileIcon, FolderIcon, FolderOpenIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -189,7 +189,7 @@ export function TreeViewItemTrigger({
     >
       <span className="flex min-w-0 flex-1 items-center gap-1.5">
         {isBranch ? (
-          <CaretRight
+          <CaretRightIcon
             size={13}
             weight="bold"
             className={cn(
@@ -204,12 +204,12 @@ export function TreeViewItemTrigger({
           (icon ??
             (isBranch ? (
               isOpen ? (
-                <FolderOpen size={14} weight="duotone" className="shrink-0 text-glaze-sky-500" />
+                <FolderOpenIcon size={14} weight="duotone" className="shrink-0 text-glaze-sky-500" />
               ) : (
-                <Folder size={14} weight="duotone" className="shrink-0 text-glaze-sky-500" />
+                <FolderIcon size={14} weight="duotone" className="shrink-0 text-glaze-sky-500" />
               )
             ) : (
-              <File size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />
+              <FileIcon size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />
             )))}
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2 truncate">
           {children}

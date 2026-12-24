@@ -1,13 +1,13 @@
 import {
-  Bell,
-  CalendarBlank,
-  CloudCheck,
-  Cpu,
-  Gear,
-  House,
-  ShieldCheck,
-  Sparkle,
-  TerminalWindow,
+  BellIcon,
+  CalendarBlankIcon,
+  CloudCheckIcon,
+  CpuIcon,
+  GearIcon,
+  HouseIcon,
+  ShieldCheckIcon,
+  SparkleIcon,
+  TerminalWindowIcon,
 } from '@phosphor-icons/react'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { Tile } from '@/components/ui/tile'
@@ -17,20 +17,20 @@ const demo: ComponentDemoGroup = {
   hero: {
     render: () => (
       <div className="flex flex-wrap items-center gap-3">
-        <ItemIcon hue="accent"><House weight="duotone" /></ItemIcon>
-        <ItemIcon hue="mint"><Sparkle weight="duotone" /></ItemIcon>
-        <ItemIcon hue="peach"><Bell weight="duotone" /></ItemIcon>
-        <ItemIcon hue="sky"><Gear weight="duotone" /></ItemIcon>
+        <ItemIcon hue="accent"><HouseIcon weight="duotone" /></ItemIcon>
+        <ItemIcon hue="mint"><SparkleIcon weight="duotone" /></ItemIcon>
+        <ItemIcon hue="peach"><BellIcon weight="duotone" /></ItemIcon>
+        <ItemIcon hue="sky"><GearIcon weight="duotone" /></ItemIcon>
         <ItemIcon hue="rose" className="text-base font-semibold">林</ItemIcon>
       </div>
     ),
-    code: `import { House } from '@phosphor-icons/react'
+    code: `import { HouseIcon } from '@phosphor-icons/react'
 import { ItemIcon } from '@/components/ui/item-icon'
 
 export function Example() {
   return (
     <ItemIcon hue="accent">
-      <House weight="duotone" />
+      <HouseIcon weight="duotone" />
     </ItemIcon>
   )
 }`,
@@ -43,25 +43,25 @@ export function Example() {
       render: () => (
         <div className="flex flex-col items-center gap-5">
           <div className="flex items-end gap-3">
-            <ItemIcon hue="accent" size="sm"><Cpu weight="duotone" /></ItemIcon>
-            <ItemIcon hue="accent" size="md"><Cpu weight="duotone" /></ItemIcon>
+            <ItemIcon hue="accent" size="sm"><CpuIcon weight="duotone" /></ItemIcon>
+            <ItemIcon hue="accent" size="md"><CpuIcon weight="duotone" /></ItemIcon>
           </div>
           <div className="flex items-center gap-3">
-            <ItemIcon hue="accent" className="rounded-icon"><TerminalWindow weight="duotone" /></ItemIcon>
-            <ItemIcon hue="accent"><TerminalWindow weight="duotone" /></ItemIcon>
-            <ItemIcon hue="accent" className="rounded-full"><TerminalWindow weight="duotone" /></ItemIcon>
+            <ItemIcon hue="accent" className="rounded-icon"><TerminalWindowIcon weight="duotone" /></ItemIcon>
+            <ItemIcon hue="accent"><TerminalWindowIcon weight="duotone" /></ItemIcon>
+            <ItemIcon hue="accent" className="rounded-full"><TerminalWindowIcon weight="duotone" /></ItemIcon>
           </div>
         </div>
       ),
-      code: `import { Cpu } from '@phosphor-icons/react'
+      code: `import { CpuIcon } from '@phosphor-icons/react'
 import { ItemIcon } from '@/components/ui/item-icon'
 
 export function Example() {
   return (
     <div className="flex items-center gap-3">
-      <ItemIcon hue="accent" size="sm" className="rounded-icon"><Cpu /></ItemIcon>
-      <ItemIcon hue="accent" size="md"><Cpu /></ItemIcon>
-      <ItemIcon hue="accent" size="md" className="rounded-full"><Cpu /></ItemIcon>
+      <ItemIcon hue="accent" size="sm" className="rounded-icon"><CpuIcon /></ItemIcon>
+      <ItemIcon hue="accent" size="md"><CpuIcon /></ItemIcon>
+      <ItemIcon hue="accent" size="md" className="rounded-full"><CpuIcon /></ItemIcon>
     </div>
   )
 }`,
@@ -73,9 +73,9 @@ export function Example() {
       render: () => (
         <Tile tone="white" className="p-5 min-h-0 w-full max-w-sm gap-3">
           {[
-            { icon: <ShieldCheck size={16} weight="duotone" />, hue: 'accent' as const, title: '防火墙规则', meta: '12 条 · 2 分钟前同步' },
-            { icon: <CloudCheck size={16} weight="duotone" />, hue: 'accent' as const, title: '异地备份', meta: '今天 03:00 完成' },
-            { icon: <CalendarBlank size={16} weight="duotone" />, hue: 'accent' as const, title: '证书续签', meta: '7 天后到期' },
+            { icon: <ShieldCheckIcon size={16} weight="duotone" />, hue: 'accent' as const, title: '防火墙规则', meta: '12 条 · 2 分钟前同步' },
+            { icon: <CloudCheckIcon size={16} weight="duotone" />, hue: 'accent' as const, title: '异地备份', meta: '今天 03:00 完成' },
+            { icon: <CalendarBlankIcon size={16} weight="duotone" />, hue: 'accent' as const, title: '证书续签', meta: '7 天后到期' },
           ].map((row) => (
             <div key={row.title} className="flex items-center gap-3">
               <ItemIcon hue={row.hue} size="sm" className="rounded-icon">{row.icon}</ItemIcon>
@@ -87,14 +87,14 @@ export function Example() {
           ))}
         </Tile>
       ),
-      code: `import { ShieldCheck } from '@phosphor-icons/react'
+      code: `import { ShieldCheckIcon } from '@phosphor-icons/react'
 import { ItemIcon } from '@/components/ui/item-icon'
 
 export function Example() {
   return (
     <div className="flex items-center gap-3">
       <ItemIcon hue="accent" size="sm" className="rounded-icon">
-        <ShieldCheck weight="duotone" />
+        <ShieldCheckIcon weight="duotone" />
       </ItemIcon>
       <div>
         <div className="text-sm font-semibold">防火墙规则</div>
@@ -113,20 +113,20 @@ export function Example() {
       render: () => (
         <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
           <Tile tone="white" className="p-4 min-h-0 flex-row items-center gap-3">
-            <ItemIcon hue="neutral"><Gear weight="duotone" /></ItemIcon>
+            <ItemIcon hue="neutral"><GearIcon weight="duotone" /></ItemIcon>
             <span className="text-sm font-medium">中性底托</span>
           </Tile>
           <Tile tone="accent" className="p-4 min-h-0 flex-row items-center gap-3">
-            <ItemIcon hue="accent"><CloudCheck weight="duotone" /></ItemIcon>
+            <ItemIcon hue="accent"><CloudCheckIcon weight="duotone" /></ItemIcon>
             <span className="text-sm font-medium">同色柔彩卡</span>
           </Tile>
           <Tile tone="ink" className="p-4 min-h-0 flex-row items-center gap-3">
-            <ItemIcon hue="accent" onTone="ink"><Sparkle weight="duotone" /></ItemIcon>
+            <ItemIcon hue="accent" onTone="ink"><SparkleIcon weight="duotone" /></ItemIcon>
             <span className="text-sm font-medium">深色卡</span>
           </Tile>
         </div>
       ),
-      code: `import { CloudCheck, Gear, Sparkle } from '@phosphor-icons/react'
+      code: `import { CloudCheckIcon, GearIcon, SparkleIcon } from '@phosphor-icons/react'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { Tile } from '@/components/ui/tile'
 
@@ -134,15 +134,15 @@ export function Example() {
   return (
     <div className="grid grid-cols-3 gap-3">
       <Tile tone="white" className="p-4 flex-row items-center gap-3">
-        <ItemIcon hue="neutral"><Gear weight="duotone" /></ItemIcon>
+        <ItemIcon hue="neutral"><GearIcon weight="duotone" /></ItemIcon>
         <span>中性底托</span>
       </Tile>
       <Tile tone="accent" className="p-4 flex-row items-center gap-3">
-        <ItemIcon hue="accent"><CloudCheck weight="duotone" /></ItemIcon>
+        <ItemIcon hue="accent"><CloudCheckIcon weight="duotone" /></ItemIcon>
         <span>同色柔彩卡</span>
       </Tile>
       <Tile tone="ink" className="p-4 flex-row items-center gap-3">
-        <ItemIcon hue="accent" onTone="ink"><Sparkle weight="duotone" /></ItemIcon>
+        <ItemIcon hue="accent" onTone="ink"><SparkleIcon weight="duotone" /></ItemIcon>
         <span>深色卡</span>
       </Tile>
     </div>

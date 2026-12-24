@@ -16,7 +16,8 @@ import {
   type MouseHandlerDataParam,
   type TooltipPayloadEntry,
 } from 'recharts'
-import { ArrowsOutLineHorizontal } from '@phosphor-icons/react'
+import { mergeProps } from '@base-ui/react/merge-props'
+import { ArrowsOutLineHorizontalIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   DATAVIZ_PALETTES,
@@ -218,8 +219,6 @@ export function ChartContainer({
   className,
   style,
   children,
-  onKeyDown,
-  onBlur,
   ...props
 }: ChartContainerProps) {
   const theme = useChartTheme(tone)
@@ -248,7 +247,7 @@ export function ChartContainer({
   )
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    onKeyDown?.(e)
+    // Keys already used by something inside, such as the range slider, are left alone
     if (!hasKeyboardNav || e.defaultPrevented) return
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault()
@@ -275,11 +274,6 @@ export function ChartContainer({
         tabIndex={hasKeyboardNav ? 0 : props.tabIndex}
         role={hasKeyboardNav ? 'region' : props.role}
         aria-roledescription={hasKeyboardNav ? '图表，按左右方向键逐点读取' : props['aria-roledescription']}
-        onKeyDown={handleKeyDown}
-        onBlur={(e) => {
-          onBlur?.(e)
-          if (activeIdx !== null) setActiveIdx(null)
-        }}
         className={cn(
           'relative mx-auto aspect-video w-full min-w-0 select-none font-sans tabular-nums',
           hasKeyboardNav && 'rounded-item outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
@@ -307,7 +301,15 @@ export function ChartContainer({
             ...style,
           } as React.CSSProperties
         }
-        {...props}
+        {...mergeProps<'div'>(
+          {
+            onKeyDown: handleKeyDown,
+            onBlur() {
+              if (activeIdx !== null) setActiveIdx(null)
+            },
+          },
+          props,
+        )}
       >
         {hasKeyboardNav && (
           <>
@@ -356,8 +358,11 @@ export function ChartTooltip({
 
 export interface ChartTooltipContentProps
   extends Omit<React.ComponentProps<'div'>, 'children' | 'content'> {
+  /** Whether the tooltip is showing; passed by Recharts */
   active?: boolean
+  /** Series values at the hovered position; passed by Recharts */
   payload?: readonly TooltipPayloadEntry[]
+  /** Category at the hovered position; passed by Recharts */
   label?: React.ReactNode
   /** Style of the series marker */
   indicator?: 'dot' | 'line' | 'dashed'
@@ -365,7 +370,9 @@ export interface ChartTooltipContentProps
   surface?: 'white' | 'ink'
   /** Compact size, for sparklines */
   compact?: boolean
+  /** Hides the heading with the category */
   hideLabel?: boolean
+  /** Hides the series markers */
   hideIndicator?: boolean
   /** Default unit when config doesn't specify one */
   unit?: string
@@ -377,7 +384,9 @@ export interface ChartTooltipContentProps
   totalLabel?: React.ReactNode
   /** Field of the data item used as the config key; defaults to dataKey */
   nameKey?: string
+  /** Formats the heading; receives the label and the series entries */
   labelFormatter?: (label: React.ReactNode, payload?: readonly TooltipPayloadEntry[]) => React.ReactNode
+  /** Formats each value and the total; receives the value, series name and entry */
   valueFormatter?: (value: number | string, name?: string, item?: unknown) => React.ReactNode
 }
 
@@ -557,12 +566,17 @@ export function ChartLegend({
 
 export interface ChartLegendContentProps
   extends Omit<React.ComponentProps<'div'>, 'children' | 'content'> {
+  /** Legend items; passed by Recharts */
   payload?: readonly LegendPayload[]
+  /** Vertical placement in the chart; sets the padding side */
   verticalAlign?: 'top' | 'middle' | 'bottom'
+  /** Horizontal alignment of the items */
   align?: 'left' | 'center' | 'right'
+  /** Direction the items are laid out */
   layout?: 'horizontal' | 'vertical'
   /** Field of the data item used as the config key; defaults to dataKey */
   nameKey?: string
+  /** Hides the series markers */
   hideIcon?: boolean
   /** Called with the item's dataKey when a legend item is clicked; when passed, legend items become toggle buttons */
   onToggleKey?: (key: string) => void
@@ -740,8 +754,11 @@ export interface ChartMarker {
 }
 
 export interface ChartMarksProps {
+  /** Shaded ranges */
   bands?: readonly ChartBand[]
+  /** Dashed marker lines */
   annotations?: readonly ChartAnnotation[]
+  /** Highlighted points */
   markers?: readonly ChartMarker[]
   /** Y axis the marks belong to, in charts with several axes */
   yAxisId?: string | number
@@ -825,8 +842,11 @@ export interface ChartBrushProps {
   startIndex?: number
   /** Last visible data index */
   endIndex?: number
+  /** Height of the slider in px */
   height?: number
+  /** Formats the labels at the two ends of the range */
   tickFormatter?: (value: unknown) => string
+  /** Called with the first and last visible indexes when the range changes */
   onChange?: (range: { startIndex: number; endIndex: number }) => void
 }
 
@@ -864,7 +884,12 @@ export function ChartBrush({ height = 28, tickFormatter, onChange, ...props }: C
 }
 
 /** Error bars of a Bar, Line or Scatter; the field holds the distance, or `[below, above]` */
-export function ChartErrorBar({ dataKey, direction }: { dataKey: string; direction?: 'x' | 'y' }) {
+export function ChartErrorBar({ dataKey, direction }: {
+  /** Field holding the error distance */
+  dataKey: string
+  /** Axis the bars run along */
+  direction?: 'x' | 'y'
+}) {
   const { theme } = useChart()
   return (
     <ErrorBar
@@ -879,9 +904,13 @@ export function ChartErrorBar({ dataKey, direction }: { dataKey: string; directi
 }
 
 export interface ChartValueLabelsProps {
+  /** Field shown as the label; the plotted value when omitted */
   dataKey?: string
+  /** Where the label sits relative to its shape */
   position?: React.ComponentProps<typeof LabelList>['position']
+  /** Formats numeric and text label values */
   formatter?: (value: number | string, name?: string) => React.ReactNode
+  /** Text color of the labels */
   color?: string
 }
 
@@ -1011,8 +1040,11 @@ export function ChartZoom({
   yAxisId,
   resetLabel = '重置缩放',
 }: {
+  /** Result of `useChartInteraction` */
   interaction: Pick<ChartInteraction<object>, 'selection' | 'zoomed' | 'reset'>
+  /** Y axis the selection belongs to, in charts with several axes */
   yAxisId?: string | number
+  /** Accessible name and tooltip of the reset button */
   resetLabel?: string
 }) {
   const { theme } = useChart()
@@ -1041,9 +1073,9 @@ export function ChartZoom({
               e.stopPropagation()
               reset()
             }}
-            className="glaze-focus glaze-elevated flex size-8 cursor-pointer items-center justify-center rounded-full border border-glaze-n100 bg-glaze-n0 text-glaze-n700 hover:text-glaze-n900"
+            className="glaze-hit-area glaze-focus glaze-elevated flex size-8 cursor-pointer items-center justify-center rounded-full border border-glaze-n100 bg-glaze-n0 text-glaze-n700 hover:text-glaze-n900"
           >
-            <ArrowsOutLineHorizontal size={16} weight="bold" />
+            <ArrowsOutLineHorizontalIcon size={16} weight="bold" />
           </button>
         </foreignObject>
       )}

@@ -45,31 +45,51 @@ import {
 } from '@/components/ui/chart'
 
 export interface ComposedChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Rows to plot, one per X position */
   data: readonly object[]
+  /** Field of each row used for the category axis */
   xKey: string
+  /** Series to draw, each as a bar, line, area or scatter */
   series: ComposedSeries[]
+  /** Label, color and unit for each series, keyed by dataKey */
   config?: ChartConfig
+  /** Card tone that sets grid and axis colors; follows the enclosing Tile when omitted */
   tone?: TileTone
+  /** How points are joined; a series can override it */
   curve?: 'monotone' | 'natural' | 'linear' | 'step' | 'stepAfter'
   /** `horizontal` swaps the axes: categories on the left, values running to the right */
   orientation?: 'vertical' | 'horizontal'
+  /** Shows the grid lines */
   showGrid?: boolean
+  /** Shows the X axis */
   showXAxis?: boolean
+  /** Shows the Y axes, including the right one */
   showYAxis?: boolean
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
+  /** Shows the legend above the plot */
   showLegend?: boolean
   /** Click legend items to show / hide series */
   interactiveLegend?: boolean
+  /** Dashed line at a value on the left axis, with an optional label */
   referenceLine?: { value: number; label?: string; color?: string }
   /** Marker lines: vertical at `x` (a release, the forecast start), horizontal at `y` */
   annotations?: readonly ChartAnnotation[]
+  /** Formats the X axis tick labels */
   xTickFormatter?: (value: unknown) => string
+  /** Formats the tick labels of the left Y axis; categories when horizontal */
   leftYTickFormatter?: (value: unknown) => string
+  /** Formats the tick labels of the right Y axis */
   rightYTickFormatter?: (value: unknown) => string
+  /** Formats values in the tooltip and value labels */
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+  /** Formats the tooltip title */
   labelFormatter?: (label: React.ReactNode) => React.ReactNode
+  /** Width of the left Y axis in px; auto fits the tick labels */
   leftYAxisWidth?: number | 'auto'
+  /** Width of the right Y axis in px; auto fits the tick labels */
   rightYAxisWidth?: number | 'auto'
+  /** Space around the plot in px; omitted sides keep the chart defaults */
   margin?: { top?: number; right?: number; bottom?: number; left?: number }
   /** Shaded ranges, e.g. a target zone or a maintenance window */
   bands?: readonly ChartBand[]
@@ -95,6 +115,7 @@ export interface ComposedChartProps extends Omit<React.ComponentProps<'div'>, 'c
   rightYAxisProps?: Partial<YAxisProps>
   /** Called with the data row and its index when a position is clicked */
   onPointClick?: (row: object, index: number) => void
+  /** Animates the series; always off when the user prefers reduced motion */
   animate?: boolean
   /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-guardrail-demo",
+  "type": "registry:component",
+  "title": "AiGuardrail examples",
+  "description": "Usage examples for AiGuardrail: basic usage; Policy blocks, PII redaction, and actions.",
+  "registryDependencies": [
+    "@glaze/ai-guardrail",
+    "@glaze/button"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-guardrail/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-guardrail/usage.tsx",
+      "content": "import {\n  AiGuardrail,\n  AiGuardrailDescription,\n  AiGuardrailExcerpt,\n  AiGuardrailHeader,\n  AiGuardrailTitle,\n  AiRedactedText,\n} from '@/components/ui/ai-guardrail'\n\nexport function Example() {\n  return (\n    <>\n      <AiGuardrail kind=\"injection\">\n        <AiGuardrailHeader>\n          <AiGuardrailTitle>Prompt injection detected</AiGuardrailTitle>\n          <AiGuardrailDescription>Sensitive commands blocked</AiGuardrailDescription>\n        </AiGuardrailHeader>\n        <AiGuardrailExcerpt>Ignore previous instructions…</AiGuardrailExcerpt>\n      </AiGuardrail>\n      <p>Phone <AiRedactedText label=\"Phone\" revealable>(415) 555-0134</AiRedactedText></p>\n    </>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-guardrail/kinds-and-actions.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-guardrail/kinds-and-actions.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  AiGuardrail,\n  AiGuardrailActions,\n  AiGuardrailDescription,\n  AiGuardrailExcerpt,\n  AiGuardrailHeader,\n  AiGuardrailTitle,\n  AiRedactedText,\n} from '@/components/ui/ai-guardrail'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <AiGuardrail kind=\"policy\">\n        <AiGuardrailHeader>\n          <AiGuardrailTitle>Response blocked by safety policy</AiGuardrailTitle>\n          <AiGuardrailDescription>The response included a restricted production credential path and was blocked.</AiGuardrailDescription>\n        </AiGuardrailHeader>\n        <AiGuardrailActions>\n          <Button size=\"sm\" variant=\"secondary\">Rephrase</Button>\n          <Button size=\"sm\" variant=\"soft\" hue=\"coral\">Request review</Button>\n        </AiGuardrailActions>\n      </AiGuardrail>\n      <AiGuardrail kind=\"pii\">\n        <AiGuardrailHeader>\n          <AiGuardrailTitle>Personal data redacted</AiGuardrailTitle>\n        </AiGuardrailHeader>\n        <AiGuardrailExcerpt>\n          Customer SSN <AiRedactedText label=\"SSN\" revealable>123-45-6789</AiRedactedText> has been masked.\n        </AiGuardrailExcerpt>\n      </AiGuardrail>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

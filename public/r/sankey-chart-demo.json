@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sankey-chart-demo",
+  "type": "registry:component",
+  "title": "SankeyChart examples",
+  "description": "Usage examples for SankeyChart: basic usage; Node sizing and budget flow; Dark background; Aligned by depth.",
+  "registryDependencies": [
+    "@glaze/sankey-chart",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "examples/sankey-chart/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sankey-chart/usage.tsx",
+      "content": "import { SankeyChart } from '@/components/ui/sankey-chart'\n\nexport function Example() {\n  return (\n    <SankeyChart\n      nodes={[\n        { name: 'Organic search' },\n        { name: 'Community' },\n        { name: 'Paid ads' },\n        { name: 'Started trial' },\n        { name: 'Bounced' },\n        { name: 'Stayed free' },\n        { name: 'Pro' },\n        { name: 'Enterprise' },\n      ]}\n      links={[\n        { source: 0, target: 3, value: 360 },\n        { source: 0, target: 4, value: 160 },\n        { source: 1, target: 3, value: 240 },\n        { source: 1, target: 4, value: 80 },\n        { source: 2, target: 3, value: 100 },\n        { source: 2, target: 4, value: 60 },\n        { source: 3, target: 5, value: 490 },\n        { source: 3, target: 6, value: 150 },\n        { source: 3, target: 7, value: 60 },\n      ]}\n      valueFormatter={(v) => `${v} users`}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/sankey-chart/sizing-and-budget.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sankey-chart/sizing-and-budget.tsx",
+      "content": "import { SankeyChart } from '@/components/ui/sankey-chart'\n\nexport function Example() {\n  return (\n    <SankeyChart\n      nodeWidth={16}\n      nodePadding={28}\n      valueFormatter={(v) => `$${v}K`}\n      nodes={[\n        { name: 'R&D budget' },\n        { name: 'Infrastructure' },\n        { name: 'Models' },\n        { name: 'Product engineering' },\n        { name: 'Compute' },\n        { name: 'Storage & network' },\n      ]}\n      links={[\n        { source: 0, target: 1, value: 420 },\n        { source: 0, target: 2, value: 360 },\n        { source: 0, target: 3, value: 220 },\n        { source: 1, target: 4, value: 260 },\n        { source: 1, target: 5, value: 160 },\n        { source: 2, target: 4, value: 240 },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/sankey-chart/dark-sankey.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sankey-chart/dark-sankey.tsx",
+      "content": "import { SankeyChart } from '@/components/ui/sankey-chart'\n\nexport function Example() {\n  return (\n    <SankeyChart\n      tone=\"ink\"\n      valueFormatter={(v) => `${v} GB/s`}\n      nodes={[\n        { name: 'Public ingress' },\n        { name: 'CDN hit' },\n        { name: 'Origin gateway' },\n      ]}\n      links={[\n        { source: 0, target: 1, value: 680 },\n        { source: 0, target: 2, value: 320 },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/sankey-chart/align-left.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sankey-chart/align-left.tsx",
+      "content": "import { SankeyChart } from '@/components/ui/sankey-chart'\n\nexport function Example() {\n  return (\n    <SankeyChart\n      align=\"left\"\n      linkCurvature={0.62}\n      nodes={[\n        { name: 'Home' },\n        { name: 'Search' },\n        { name: 'Product page' },\n        { name: 'Exit', color: 'var(--glaze-n400)' },\n        { name: 'Ordered', hue: 'mint' },\n      ]}\n      links={[\n        { source: 0, target: 1, value: 420 },\n        { source: 0, target: 3, value: 180 },\n        { source: 1, target: 2, value: 320 },\n        { source: 1, target: 3, value: 100 },\n        { source: 2, target: 4, value: 210 },\n      ]}\n    />\n  )\n}\n"
+    }
+  ]
+}

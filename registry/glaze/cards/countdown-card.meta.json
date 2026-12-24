@@ -1,0 +1,13 @@
+{
+  "code": "S10",
+  "componentName": "CountdownCard",
+  "name": {
+    "zh": "倒计时",
+    "en": "Countdown"
+  },
+  "slots": {
+    "zh": "事件名 · 剩余天数 · 进度格",
+    "en": "Event name · days remaining · progress blocks"
+  },
+  "domain": "life"
+}

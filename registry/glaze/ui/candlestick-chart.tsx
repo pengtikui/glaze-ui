@@ -35,7 +35,9 @@ export interface CandlestickPoint {
 }
 
 export interface CandlestickChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Price points from oldest to newest */
   data: readonly CandlestickPoint[]
+  /** Card tone behind the chart, for matching text and grid colors */
   tone?: TileTone
   /** Volume bars along the bottom; on by default when the data has a volume */
   showVolume?: boolean
@@ -49,10 +51,15 @@ export interface CandlestickChartProps extends Omit<React.ComponentProps<'div'>,
   precision?: number
   /** Marker lines: vertical at `x`, horizontal at `y`, e.g. a cost or stop price */
   annotations?: readonly ChartAnnotation[]
+  /** Shows the horizontal grid lines */
   showGrid?: boolean
+  /** Shows the X axis labels */
   showXAxis?: boolean
+  /** Shows the Y axis labels */
   showYAxis?: boolean
+  /** Width of the Y axis in px, or `'auto'` to fit the labels */
   yAxisWidth?: number | 'auto'
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
   /** Range slider below the chart; pass an object for the initial range, height and `onChange` */
   brush?: boolean | Omit<ChartBrushProps, 'dataKey'>
@@ -60,7 +67,9 @@ export interface CandlestickChartProps extends Omit<React.ComponentProps<'div'>,
   zoomable?: boolean
   /** Charts with the same id share the hovered position and the brush range */
   syncId?: string | number
+  /** Formats the time labels on the X axis and the range slider */
   xTickFormatter?: (value: unknown) => string
+  /** Formats the volume in the tooltip */
   volumeFormatter?: (value: number) => string
   /** Called with the candle and its index when a position is clicked */
   onPointClick?: (point: CandlestickPoint, index: number) => void

@@ -1,0 +1,13 @@
+{
+  "code": "L37",
+  "componentName": "TripItineraryCard",
+  "name": {
+    "zh": "旅行行程",
+    "en": "Trip Itinerary"
+  },
+  "slots": {
+    "zh": "行程名与日期 · 按天切换 · 时间、地点与交通",
+    "en": "Trip and dates · one tab per day · times, places, and transport"
+  },
+  "domain": "travel"
+}

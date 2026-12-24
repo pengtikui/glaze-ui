@@ -1,0 +1,13 @@
+{
+  "code": "L27",
+  "componentName": "TreemapCard",
+  "name": {
+    "zh": "矩形树图",
+    "en": "Treemap"
+  },
+  "slots": {
+    "zh": "层级面积占比块 · 容量/市值/成本构成",
+    "en": "Proportional area blocks for storage, market cap, or cost share"
+  },
+  "domain": "charts"
+}

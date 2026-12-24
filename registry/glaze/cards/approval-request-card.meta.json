@@ -1,0 +1,13 @@
+{
+  "code": "W54",
+  "componentName": "ApprovalRequestCard",
+  "name": {
+    "zh": "审批请求",
+    "en": "Approval Request"
+  },
+  "slots": {
+    "zh": "申请人头像 · 事由摘要 · 金额/范围 · 同意/驳回",
+    "en": "Requester avatar · summary · amount/scope · approve/reject actions"
+  },
+  "domain": "workspace"
+}

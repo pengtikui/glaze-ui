@@ -1,0 +1,47 @@
+{
+  "title": "StatusDot",
+  "cnTitle": "状态点",
+  "category": "labels",
+  "kind": "primitive",
+  "description": {
+    "zh": "表示在线、告警等状态的圆点，可带动画。",
+    "en": "Indicator dot for online or alert states, with optional pulse animation."
+  },
+  "parts": [
+    "StatusDot"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-status",
+      "zh": "当前状态（normal | warning | error | info | disabled）",
+      "en": "Current status (normal | warning | error | info | disabled)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "头像、节点或设备名旁紧凑表示在线、告警、离线状态",
+      "en": "Compact online, alert, or offline indicator next to avatars, nodes, or device names"
+    },
+    {
+      "zh": "需要轻量呼吸动画提示实时运行中",
+      "en": "Subtle breathing pulse to signal live activity"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "status-pill",
+      "zh": "需要文字直接说明状态含义",
+      "en": "When text is needed to state the status explicitly"
+    },
+    {
+      "slug": "count-badge",
+      "zh": "需要表达具体数量",
+      "en": "When displaying an exact numeric count"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "开启减动效时停止呼吸脉冲动画",
+    "en": "Stops the breathing pulse animation when reduced motion is enabled"
+  }
+}

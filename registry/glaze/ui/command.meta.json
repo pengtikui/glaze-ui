@@ -1,0 +1,99 @@
+{
+  "title": "Command",
+  "cnTitle": "命令面板",
+  "category": "navigation",
+  "kind": "primitive",
+  "description": {
+    "zh": "搜索页面或执行命令的面板。",
+    "en": "A palette for finding pages and running commands."
+  },
+  "parts": [
+    "Command",
+    "CommandDialog",
+    "CommandDialogTrigger",
+    "CommandDialogContent",
+    "CommandDialogTitle",
+    "CommandDialogDescription",
+    "CommandDialogClose",
+    "CommandInput",
+    "CommandList",
+    "CommandEmpty",
+    "CommandLoading",
+    "CommandGroup",
+    "CommandSeparator",
+    "CommandItem",
+    "CommandShortcut",
+    "CommandFooter"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-selected",
+      "zh": "当前键盘或鼠标高亮选中的命令项（cmdk）",
+      "en": "Present on the highlighted command item (cmdk)"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "不可触发的禁用命令项",
+      "en": "Present on disabled command items"
+    },
+    {
+      "attr": "data-open",
+      "zh": "CommandDialog 模态面板处于打开态",
+      "en": "Present when CommandDialog is open"
+    }
+  ],
+  "cssVars": [
+    "--radius-tile",
+    "--glaze-dur-base",
+    "--glaze-dur-modal-exit"
+  ],
+  "whenToUse": [
+    {
+      "zh": "在一个面板中搜索页面、跳转或执行命令",
+      "en": "Search pages, navigate, and run commands from one palette"
+    },
+    {
+      "zh": "CommandShortcut 只显示按键，快捷键由应用绑定",
+      "en": "CommandShortcut displays the key combination. Bind the shortcut in your app"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "combobox",
+      "zh": "表单内针对单一字段的下拉搜索选择",
+      "en": "Dropdown search for a single form field"
+    },
+    {
+      "slug": "menu",
+      "zh": "一个按钮下的一组操作，不跨页面搜索",
+      "en": "One group of actions behind a single button, not a search across pages"
+    },
+    {
+      "slug": "trigger-menu",
+      "zh": "在输入框里输入 / 就地选择命令",
+      "en": "Picking a command by typing / inside a text field"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "⌘K / Ctrl+K",
+      "zh": "需由应用绑定才能打开 CommandDialog",
+      "en": "Bind this shortcut in your app to open CommandDialog"
+    },
+    {
+      "key": "↑ / ↓",
+      "zh": "在匹配命令间移动",
+      "en": "Move between matching commands"
+    },
+    {
+      "key": "Enter",
+      "zh": "执行当前高亮命令",
+      "en": "Run the highlighted command"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭 CommandDialog 弹窗",
+      "en": "Dismiss CommandDialog"
+    }
+  ]
+}

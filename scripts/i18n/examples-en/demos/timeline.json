@@ -1,6 +1,6 @@
 {
   "图标节点、全部状态与自定义色": "Icon dots, statuses, and custom colors",
-  "TimelineDot 传入图标子元素切换为图标圆点；支持 5 种状态与 color 覆盖。": "Pass an icon child to TimelineDot to render an icon dot; supports all 5 statuses and custom color overrides.",
+  "TimelineDot 里放图标就是图标圆点；圆点颜色跟 status 走。": "Put an icon inside TimelineDot for an icon dot; the dot color follows status.",
   "深色卡片适配": "Dark tile adaptation",
   "状态": "Status",
   "节点": "Node",

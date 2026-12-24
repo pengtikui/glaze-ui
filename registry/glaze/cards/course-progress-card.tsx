@@ -1,5 +1,5 @@
 import type * as React from 'react'
-import { Play } from '@phosphor-icons/react'
+import { PlayIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -14,6 +14,7 @@ export interface CourseProgressCardProps extends CardTileProps {
   chapters: CourseChapter[]
   /** Time left in the course */
   timeLeft?: string
+  /** Called when the continue or restart button is clicked */
   onContinue?: () => void
 }
 
@@ -73,7 +74,7 @@ export function CourseProgressCard({
         variant={theme.dark ? 'dark-surface' : 'primary'}
         onClick={onContinue}
       >
-        <Play size={14} weight="fill" />
+        <PlayIcon size={14} weight="fill" />
         {chapter ? '继续学习' : '重新学习'}
       </Button>
     </Tile>

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CaretDown, CaretLeft, CaretRight, CaretUp, House, Minus, Plus } from '@phosphor-icons/react'
+import { CaretDownIcon, CaretLeftIcon, CaretRightIcon, CaretUpIcon, HouseIcon, MinusIcon, PlusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -29,10 +29,10 @@ const HOME: CameraView = { pan: 0, tilt: 0, zoom: 1.4 }
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
 const PAD = [
-  { label: '向上', x: 0, y: -1, icon: CaretUp, className: 'top-0 left-1/2 -translate-x-1/2' },
-  { label: '向右', x: 1, y: 0, icon: CaretRight, className: 'top-1/2 right-0 -translate-y-1/2' },
-  { label: '向下', x: 0, y: 1, icon: CaretDown, className: 'bottom-0 left-1/2 -translate-x-1/2' },
-  { label: '向左', x: -1, y: 0, icon: CaretLeft, className: 'top-1/2 left-0 -translate-y-1/2' },
+  { label: '向上', x: 0, y: -1, icon: CaretUpIcon, className: 'top-0 left-1/2 -translate-x-1/2' },
+  { label: '向右', x: 1, y: 0, icon: CaretRightIcon, className: 'top-1/2 right-0 -translate-y-1/2' },
+  { label: '向下', x: 0, y: 1, icon: CaretDownIcon, className: 'bottom-0 left-1/2 -translate-x-1/2' },
+  { label: '向左', x: -1, y: 0, icon: CaretLeftIcon, className: 'top-1/2 left-0 -translate-y-1/2' },
 ]
 
 /** Live view with a pan and tilt pad over the picture. */
@@ -68,11 +68,11 @@ export function CameraFeedCard({ name, picture, timestamp, onViewChange, size = 
       <div className="relative flex items-end justify-between p-2">
         <div className="flex flex-col rounded-full bg-glaze-ink/70 p-1">
           <Button size="icon" variant="ghost" aria-label="放大" disabled={view.zoom >= 4} className="text-glaze-n0 hover:bg-glaze-n0/20 hover:text-glaze-n0" onClick={() => move({ ...view, zoom: view.zoom + 0.4 })}>
-            <Plus size={18} weight="bold" />
+            <PlusIcon size={18} weight="bold" />
           </Button>
           <span className="py-0.5 text-center text-2xs tabular-nums">{view.zoom.toFixed(1)}×</span>
           <Button size="icon" variant="ghost" aria-label="缩小" disabled={view.zoom <= 1.2} className="text-glaze-n0 hover:bg-glaze-n0/20 hover:text-glaze-n0" onClick={() => move({ ...view, zoom: view.zoom - 0.4 })}>
-            <Minus size={18} weight="bold" />
+            <MinusIcon size={18} weight="bold" />
           </Button>
         </div>
         <div role="group" aria-label="云台" className="relative size-36 rounded-full bg-glaze-ink/70">
@@ -93,7 +93,7 @@ export function CameraFeedCard({ name, picture, timestamp, onViewChange, size = 
             onClick={() => move(HOME)}
             className="absolute inset-0 m-auto flex size-12 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           >
-            <House size={18} weight="fill" />
+            <HouseIcon size={18} weight="fill" />
           </button>
         </div>
       </div>

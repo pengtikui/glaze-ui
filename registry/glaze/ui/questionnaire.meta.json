@@ -1,0 +1,141 @@
+{
+  "title": "Questionnaire",
+  "cnTitle": "问卷",
+  "category": "inputs",
+  "kind": "primitive",
+  "description": {
+    "zh": "一次只问一题的表单，支持单选、多选和自由填写。",
+    "en": "Form that asks one question at a time, with single choice, multiple choice, and free text answers."
+  },
+  "parts": [
+    "Questionnaire",
+    "QuestionnaireProgress",
+    "QuestionnaireItem",
+    "QuestionnaireTitle",
+    "QuestionnaireDescription",
+    "QuestionnaireChoices",
+    "QuestionnaireChoice",
+    "QuestionnaireChoiceDescription",
+    "QuestionnaireInput",
+    "QuestionnaireError",
+    "QuestionnaireActions",
+    "QuestionnairePrevious",
+    "QuestionnaireSkip",
+    "QuestionnaireNext",
+    "QuestionnaireSubmit"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-active",
+      "zh": "当前显示的题目",
+      "en": "Present on the current question"
+    },
+    {
+      "attr": "data-status",
+      "zh": "题目状态（unanswered | answered | skipped）",
+      "en": "Question status (unanswered | answered | skipped)"
+    },
+    {
+      "attr": "data-type",
+      "zh": "选项类型（radio | checkbox）",
+      "en": "Choice type (radio | checkbox)"
+    },
+    {
+      "attr": "data-checked",
+      "zh": "选中的选项",
+      "en": "Present on selected choices"
+    },
+    {
+      "attr": "data-shortcut",
+      "zh": "选项或按钮对应的按键",
+      "en": "Key assigned to a choice or button"
+    },
+    {
+      "attr": "data-filled",
+      "zh": "输入框已填写",
+      "en": "Present when the input has text"
+    },
+    {
+      "attr": "data-invalid",
+      "zh": "没作答就前进，或校验未通过",
+      "en": "Present after moving on without an answer, or when validation fails"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用状态",
+      "en": "Present when disabled"
+    }
+  ],
+  "cssVars": [
+    "--tile-accent",
+    "--tile-track"
+  ],
+  "whenToUse": [
+    {
+      "zh": "注册引导、需求收集、满意度调查等一次问一题的流程",
+      "en": "Onboarding, requirement gathering, and satisfaction surveys that ask one question at a time"
+    },
+    {
+      "zh": "单选、多选和自由填写混排，选答题可以跳过，最后一起提交",
+      "en": "Mixes single choice, multiple choice, and free text; optional questions can be skipped, and all answers are submitted together"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "form",
+      "zh": "所有字段要同时看到，或需要逐个字段异步校验",
+      "en": "All fields should be visible at once, or each field needs async validation"
+    },
+    {
+      "slug": "radio-group",
+      "zh": "只有一道单选题",
+      "en": "A single one-choice question"
+    },
+    {
+      "slug": "stepper",
+      "zh": "只展示流程走到哪一步，不收集答案",
+      "en": "Only showing which step a flow has reached, without collecting answers"
+    },
+    {
+      "slug": "ai-clarifying-question",
+      "zh": "在 AI 对话里追问一个问题，答完收起成一行",
+      "en": "One follow-up question in an AI chat that collapses to a line once answered"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "↑ / ↓",
+      "zh": "移到上一个或下一个答案，单选题同时选中",
+      "en": "Move to the previous or next answer; single choice questions also select it"
+    },
+    {
+      "key": "Space",
+      "zh": "选中单选项，或切换复选项",
+      "en": "Select a radio or toggle a checkbox"
+    },
+    {
+      "key": "Enter",
+      "zh": "焦点在已选的答案或已填的输入框上时进入下一题，最后一题则提交",
+      "en": "On a selected answer or a filled input, go to the next question, or submit on the last one"
+    },
+    {
+      "key": "⌘Enter / Ctrl+Enter",
+      "zh": "在任意位置进入下一题，最后一题则提交",
+      "en": "Go to the next question from anywhere, or submit on the last one"
+    },
+    {
+      "key": "← / →",
+      "zh": "焦点不在单选项或输入框里时，回到上一题，或在作答后进入下一题",
+      "en": "Outside radios and text inputs, go back one question, or forward once it is answered"
+    },
+    {
+      "key": "A–Z / 1–9",
+      "zh": "设置 shortcuts 后选择对应的答案，输入框中不触发",
+      "en": "With shortcuts set, pick the matching answer; ignored while typing in an input"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "开启减动效时进度条直接到位",
+    "en": "The progress bar jumps to its new width when reduced motion is on"
+  }
+}

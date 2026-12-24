@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowRight, ArrowsDownUp, Check, List } from '@phosphor-icons/react'
+import { ArrowRightIcon, ArrowsDownUpIcon, CheckIcon, ListIcon } from '@phosphor-icons/react'
 import CalendarCheckIcon from 'kubai-icons-react/icons/calendar-check'
 import CoinsIcon from 'kubai-icons-react/icons/coins'
 import StoreIcon from 'kubai-icons-react/icons/store'
@@ -83,7 +83,7 @@ export function LandingPage() {
   const [trialOpen, setTrialOpen] = React.useState(false)
   const [phone, setPhone] = React.useState('')
 
-  const submitTrial = (event: React.FormEvent) => {
+  const submitTrial = (event: React.SubmitEvent) => {
     event.preventDefault()
     setTrialOpen(false)
     setPhone('')
@@ -113,7 +113,7 @@ export function LandingPage() {
               <MenuTrigger
                 render={
                   <Button size="icon" variant="ghost" className="sm:hidden" aria-label="打开菜单">
-                    <List size={20} />
+                    <ListIcon size={20} />
                   </Button>
                 }
               />
@@ -144,7 +144,7 @@ export function LandingPage() {
               <div className="flex flex-wrap gap-2.5">
                 <Button size="lg" onClick={() => setTrialOpen(true)}>
                   免费试用
-                  <ArrowRight size={16} weight="bold" />
+                  <ArrowRightIcon size={16} weight="bold" />
                 </Button>
                 <Button size="lg" variant="soft" nativeButton={false} render={<a href="#pricing" />}>
                   查看价格
@@ -227,7 +227,7 @@ export function LandingPage() {
                   </span>
                 ))}
                 <span className="absolute top-1/2 left-1/2 flex size-8 -translate-1/2 items-center justify-center rounded-full bg-(--tile-accent) text-glaze-on-accent">
-                  <ArrowsDownUp size={16} weight="bold" aria-label="互换" />
+                  <ArrowsDownUpIcon size={16} weight="bold" aria-label="互换" />
                 </span>
               </div>
               <div className="flex flex-col gap-3">
@@ -292,7 +292,7 @@ export function LandingPage() {
                   <ul className="m-0 flex flex-1 list-none flex-col gap-3 p-0 text-base">
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2.5">
-                        <Check size={16} weight="bold" className="shrink-0 text-(--tile-accent)" aria-hidden />
+                        <CheckIcon size={16} weight="bold" className="shrink-0 text-(--tile-accent)" aria-hidden />
                         {feature}
                       </li>
                     ))}

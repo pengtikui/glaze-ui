@@ -1,0 +1,13 @@
+{
+  "code": "T11",
+  "componentName": "QuickSettingsCard",
+  "name": {
+    "zh": "设置开关",
+    "en": "Quick Settings"
+  },
+  "slots": {
+    "zh": "多项实时 Switch 偏好项",
+    "en": "Multiple live Switch preference rows"
+  },
+  "domain": "controls"
+}

@@ -1,0 +1,13 @@
+{
+  "code": "W35",
+  "componentName": "SocialAppDownloadCard",
+  "name": {
+    "zh": "App 下载",
+    "en": "App Download"
+  },
+  "slots": {
+    "zh": "应用图标 · 评分 · 交互式获取/下载按钮",
+    "en": "App icon · star rating · interactive install/download button"
+  },
+  "domain": "social"
+}

@@ -1,0 +1,13 @@
+{
+  "code": "S43",
+  "componentName": "BloodPressureCard",
+  "name": {
+    "zh": "血压",
+    "en": "Blood Pressure"
+  },
+  "slots": {
+    "zh": "收缩压与舒张压 · 正常范围刻度 · 心率与测量时间",
+    "en": "Systolic and diastolic · normal range scale · pulse and time"
+  },
+  "domain": "health"
+}

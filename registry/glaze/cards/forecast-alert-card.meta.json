@@ -1,0 +1,13 @@
+{
+  "code": "W42",
+  "componentName": "ForecastAlertCard",
+  "name": {
+    "zh": "配额预测告警",
+    "en": "Quota Forecast Alert"
+  },
+  "slots": {
+    "zh": "用量摘要 · 预警胶囊 · 虚线预测趋势与配额线",
+    "en": "Usage summary · alert pill · dashed forecast curve and quota threshold line"
+  },
+  "domain": "commerce"
+}

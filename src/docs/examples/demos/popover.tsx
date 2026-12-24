@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { SlidersHorizontal } from '@phosphor-icons/react'
+import { SlidersHorizontalIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -25,7 +25,7 @@ function PopoverQuickTuneDemo() {
       <PopoverTrigger
         render={
           <Button variant="soft">
-            <SlidersHorizontal size={16} weight="bold" />
+            <SlidersHorizontalIcon size={16} weight="bold" />
             <span>采样率 {rate}%</span>
           </Button>
         }

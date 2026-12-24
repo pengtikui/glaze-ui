@@ -38,6 +38,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
 
 export interface SettingsAccountBlockProps
@@ -50,10 +55,18 @@ export interface SettingsAccountBlockProps
   defaultTab?: 'profile' | 'security' | 'notifications'
   /** Initial profile data */
   defaultProfile?: AccountProfile
+  /** Time zones offered in the profile form */
+  timezones?: AccountTimezone[]
+  /** Whether two-factor authentication is on; pass it with onMfaEnabledChange to control it */
+  mfaEnabled?: boolean
   /** Whether two-factor authentication is initially on */
   defaultMfaEnabled?: boolean
+  /** Called with the next state when two-factor authentication is turned on */
+  onMfaEnabledChange?: (enabled: boolean, eventDetails: SettingsAccountBlockChangeEventDetails) => void
   /** Secret for the authenticator app, also shown as a QR code */
   mfaSecret?: string
+  /** Service name the authenticator app shows next to the account */
+  mfaIssuer?: string
   /** Number of other signed-in devices */
   activeDevicesCount?: number
   /** Notification channel toggles */
@@ -66,6 +79,15 @@ export interface SettingsAccountBlockProps
   onSignOutDevices?: () => void
   /** Called when a notification toggle changes */
   onNotificationChange?: (id: string, checked: boolean) => void
+}
+
+export type SettingsAccountBlockChangeEventDetails = ChangeEventDetails<'item-press'>
+
+export interface AccountTimezone {
+  /** Time zone ID stored on the profile */
+  value: string
+  /** Name shown in the select */
+  label: string
 }
 
 export interface AccountProfile {
@@ -83,7 +105,7 @@ export interface AccountProfile {
   avatarHue?: Hue
 }
 
-const TIMEZONE_OPTIONS = [
+const DEFAULT_TIMEZONES: AccountTimezone[] = [
   { value: 'Asia/Shanghai', label: 'UTC+8 · 上海 / 北京' },
   { value: 'Asia/Tokyo', label: 'UTC+9 · 东京' },
   { value: 'America/Los_Angeles', label: 'UTC-8 · 旧金山' },
@@ -110,8 +132,12 @@ export function SettingsAccountBlock({
   subtitle,
   defaultTab = 'profile',
   defaultProfile = DEFAULT_PROFILE,
+  timezones = DEFAULT_TIMEZONES,
+  mfaEnabled: mfaEnabledProp,
   defaultMfaEnabled = false,
+  onMfaEnabledChange,
   mfaSecret = 'JBSWY3DPEHPK3PXP',
+  mfaIssuer = 'Yunfan',
   activeDevicesCount = 4,
   notifications = DEFAULT_NOTIFICATIONS,
   onSave,
@@ -123,7 +149,10 @@ export function SettingsAccountBlock({
 }: SettingsAccountBlockProps) {
   const toast = useToast()
   const [mfaCode, setMfaCode] = React.useState('')
-  const [mfaEnabled, setMfaEnabled] = React.useState(defaultMfaEnabled)
+  const [mfaEnabled, setMfaEnabled] = useControllableState<
+    boolean,
+    SettingsAccountBlockChangeEventDetails
+  >(mfaEnabledProp, defaultMfaEnabled, onMfaEnabledChange)
   const [dangerOpen, setDangerOpen] = React.useState(false)
   const [displayInitial, setDisplayInitial] = React.useState(
     defaultProfile.displayName.slice(0, 1) || '林',
@@ -168,11 +197,11 @@ export function SettingsAccountBlock({
               <AvatarFallback>{displayInitial}</AvatarFallback>
             </Avatar>
             <div>
-              <h2 className="m-0 font-glaze-display text-[22px] font-semibold text-glaze-sky-900">
+              <h2 className="m-0 font-glaze-display text-xl font-semibold text-glaze-sky-900">
                 {title}
               </h2>
               {subtitle && (
-                <p className="m-0 mt-0.5 text-[14px] leading-[20px] text-glaze-n600">{subtitle}</p>
+                <p className="m-0 mt-0.5 text-sm leading-5 text-glaze-n600">{subtitle}</p>
               )}
             </div>
           </div>
@@ -262,9 +291,9 @@ export function SettingsAccountBlock({
                     <FormItem field={field}>
                       <FormLabel>时区</FormLabel>
                       <Select
-                        items={TIMEZONE_OPTIONS}
+                        items={timezones}
                         value={field.state.value}
-                        onValueChange={(v) => field.handleChange(v ?? 'Asia/Shanghai')}
+                        onValueChange={(v) => field.handleChange(v ?? field.state.value)}
                       >
                         <FormControl>
                           <SelectTrigger>
@@ -272,7 +301,7 @@ export function SettingsAccountBlock({
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {TIMEZONE_OPTIONS.map((o) => (
+                          {timezones.map((o) => (
                             <SelectItem key={o.value} value={o.value}>
                               {o.label}
                             </SelectItem>
@@ -308,7 +337,7 @@ export function SettingsAccountBlock({
           <TabsContent value="security" className="flex flex-col gap-5 pt-4">
             <div className="flex flex-col gap-3 rounded-inner bg-glaze-n25 p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[17px] leading-[24px] font-bold text-glaze-n900">
+                <span className="text-base leading-6 font-semibold text-glaze-n900">
                   两步验证
                 </span>
                 <StatusPill status={mfaEnabled ? 'normal' : 'info'} size="sm">
@@ -318,7 +347,7 @@ export function SettingsAccountBlock({
               {!mfaEnabled && (
                 <div className="flex flex-wrap items-center gap-5">
                   <QrCode
-                    value={`otpauth://totp/${encodeURIComponent(defaultProfile.email)}?secret=${mfaSecret}&issuer=Yunfan`}
+                    value={`otpauth://totp/${encodeURIComponent(defaultProfile.email)}?secret=${mfaSecret}&issuer=${encodeURIComponent(mfaIssuer)}`}
                     aria-label="验证器 App 绑定码"
                   />
                   <div className="flex min-w-0 flex-col gap-3">
@@ -345,9 +374,9 @@ export function SettingsAccountBlock({
                         variant="primary"
                         size="sm"
                         disabled={mfaCode.length < 6}
-                        onClick={() => {
+                        onClick={(event) => {
                           const code = mfaCode
-                          setMfaEnabled(true)
+                          if (!setMfaEnabled(true, createChangeEventDetails('item-press', event))) return
                           setMfaCode('')
                           if (onEnableMfa) onEnableMfa(code)
                           else toast({ title: '两步验证已开启', status: 'normal' })
@@ -363,10 +392,10 @@ export function SettingsAccountBlock({
 
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-coral-50 p-5">
               <div>
-                <div className="font-glaze-display text-[15px] leading-[24px] font-semibold text-glaze-coral-700">
+                <div className="font-glaze-display text-base leading-6 font-semibold text-glaze-coral-700">
                   其他设备
                 </div>
-                <div className="mt-0.5 text-[14px] leading-[20px] text-glaze-coral-700/80">
+                <div className="mt-0.5 text-sm leading-5 text-glaze-coral-700/80">
                   {activeDevicesCount} 台设备已登录
                 </div>
               </div>

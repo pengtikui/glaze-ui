@@ -65,7 +65,7 @@ function ColorPickerContrastDemo() {
         className="flex w-full items-center justify-between rounded-inner px-5 py-4 text-base font-medium"
         style={{ color: text, backgroundColor: background }}
       >
-        立即预订
+        预订
         <StatusPill status={ratio >= 4.5 ? 'normal' : 'warning'} size="sm">
           {ratio.toFixed(1)}
         </StatusPill>
@@ -180,7 +180,7 @@ export function Example() {
         className="flex w-full items-center justify-between rounded-inner px-5 py-4 text-base font-medium"
         style={{ color: text, backgroundColor: background }}
       >
-        立即预订
+        预订
         <StatusPill status={ratio >= 4.5 ? 'normal' : 'warning'} size="sm">
           {ratio.toFixed(1)}
         </StatusPill>

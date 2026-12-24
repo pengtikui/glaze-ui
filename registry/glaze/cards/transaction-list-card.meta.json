@@ -1,0 +1,13 @@
+{
+  "code": "T21",
+  "componentName": "TransactionListCard",
+  "name": {
+    "zh": "交易流水",
+    "en": "Transactions"
+  },
+  "slots": {
+    "zh": "类型图标 · 标题/说明 · 带符号金额 · 时间",
+    "en": "Type icon · title/memo · signed amount · timestamp"
+  },
+  "domain": "finance"
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CaretRight, Check, House, Package, Scooter, User, Warning } from '@phosphor-icons/react'
+import { CaretRightIcon, CheckIcon, HouseIcon, PackageIcon, ScooterIcon, UserIcon, WarningIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { DirectionProvider } from '@/components/ui/direction-provider'
@@ -7,25 +7,42 @@ import { Input } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Slider, SliderControl } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 
 export interface WorkspaceLocalePreviewBlockProps extends Omit<React.ComponentProps<'section'>, 'title'> {
+  /** Heading next to the language switch */
   title?: string
   /** Texts of the screen in the language they were written in */
   source?: Record<ScreenText, string>
+  /** Languages to check, each with its translation of the screen texts */
   locales?: PreviewLocale[]
   /** Longest text that fits, per field */
   limits?: Record<ScreenText, number>
+  /** Edited texts by language code, shown instead of the translation; pass it with onEditsChange */
+  edits?: Record<string, Record<ScreenText, string>>
+  /** Edits the block starts with when it manages them itself */
+  defaultEdits?: Record<string, Record<ScreenText, string>>
+  /** Called with the next edits when a text is typed or a language is restored */
+  onEditsChange?: (
+    edits: Record<string, Record<ScreenText, string>>,
+    eventDetails: WorkspaceLocalePreviewBlockChangeEventDetails,
+  ) => void
   /** Called with a language's texts after an edit */
   onTextsChange?: (locale: string, texts: Record<ScreenText, string>) => void
 }
 
+export type WorkspaceLocalePreviewBlockChangeEventDetails = ChangeEventDetails<'input-change' | 'item-press'>
+
 export type ScreenText = 'title' | 'status' | 'eta' | 'tip' | 'support' | 'action'
 
 export interface PreviewLocale {
+  /** Language tag, set as `lang` on the preview */
   code: string
   /** Name in its own language */
   name: string
+  /** Writing direction of the preview and the inputs */
   direction: 'ltr' | 'rtl'
+  /** Translation of each screen text */
   texts: Record<ScreenText, string>
 }
 
@@ -96,21 +113,27 @@ export function WorkspaceLocalePreviewBlock({
   source = DEFAULT_SOURCE,
   locales = DEFAULT_LOCALES,
   limits = DEFAULT_LIMITS,
+  edits: editsProp,
+  defaultEdits = {},
+  onEditsChange,
   onTextsChange,
   className,
   ...props
 }: WorkspaceLocalePreviewBlockProps) {
   const [code, setCode] = React.useState(locales[0]?.code ?? '')
-  const [edits, setEdits] = React.useState<Record<string, Record<ScreenText, string>>>({})
+  const [edits, setEdits] = useControllableState<
+    Record<string, Record<ScreenText, string>>,
+    WorkspaceLocalePreviewBlockChangeEventDetails
+  >(editsProp, defaultEdits, onEditsChange)
   const [focused, setFocused] = React.useState<ScreenText | null>(null)
   const [large, setLarge] = React.useState(false)
   const locale = locales.find((item) => item.code === code) ?? locales[0]!
   const texts = edits[locale.code] ?? locale.texts
   const tooLong = FIELDS.filter(({ key }) => texts[key].length > limits[key]).length
 
-  const change = (key: ScreenText, value: string) => {
-    const next = { ...texts, [key]: value }
-    setEdits((all) => ({ ...all, [locale.code]: next }))
+  const change = (key: ScreenText, event: React.ChangeEvent<HTMLInputElement>) => {
+    const next = { ...texts, [key]: event.target.value }
+    if (!setEdits({ ...edits, [locale.code]: next }, createChangeEventDetails('input-change', event))) return
     onTextsChange?.(locale.code, next)
   }
 
@@ -152,7 +175,7 @@ export function WorkspaceLocalePreviewBlock({
             </span>
             {tooLong > 0 && (
               <span className="flex items-center gap-1.5 text-sm font-medium text-glaze-coral-700">
-                <Warning size={16} weight="fill" />
+                <WarningIcon size={16} weight="fill" />
                 {tooLong} 处过长
               </span>
             )}
@@ -176,7 +199,7 @@ export function WorkspaceLocalePreviewBlock({
                   lang={locale.code}
                   value={texts[key]}
                   aria-invalid={over || undefined}
-                  onChange={(event) => change(key, event.target.value)}
+                  onChange={(event) => change(key, event)}
                   onFocus={() => setFocused(key)}
                   onBlur={() => setFocused(null)}
                 />
@@ -192,7 +215,10 @@ export function WorkspaceLocalePreviewBlock({
               size="sm"
               variant="secondary"
               disabled={!edits[locale.code]}
-              onClick={() => setEdits(({ [locale.code]: _, ...rest }) => rest)}
+              onClick={(event) => {
+                const { [locale.code]: _, ...rest } = edits
+                setEdits(rest, createChangeEventDetails('item-press', event))
+              }}
             >
               还原译文
             </Button>
@@ -230,7 +256,7 @@ function Screen({ texts, large, focused, ...props }: ScreenProps) {
   return (
     <div className="flex min-h-128 flex-1 flex-col" style={{ zoom: large ? 1.2 : 1 }} {...props}>
       <header className="flex h-14 shrink-0 items-center gap-2 px-4">
-        <CaretRight size={18} weight="bold" className="rotate-180 rtl:rotate-0" aria-hidden />
+        <CaretRightIcon size={18} weight="bold" className="rotate-180 rtl:rotate-0" aria-hidden />
         <span className={cn('min-w-0 flex-1 truncate text-base font-semibold', mark('title'))}>{texts.title}</span>
       </header>
       <div className="mx-3 flex flex-col gap-4 rounded-inner bg-glaze-lemon-300 p-4 text-glaze-lemon-900">
@@ -239,9 +265,9 @@ function Screen({ texts, large, focused, ...props }: ScreenProps) {
           <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-glaze-lemon-900/15" />
           <span className="absolute start-0 top-1/2 h-1 w-3/5 -translate-y-1/2 rounded-full bg-glaze-lemon-900" />
           <span className="absolute start-1/2 flex size-8 items-center justify-center rounded-full bg-glaze-lemon-900 text-glaze-lemon-100">
-            <Scooter size={18} weight="fill" className="rtl:-scale-x-100" />
+            <ScooterIcon size={18} weight="fill" className="rtl:-scale-x-100" />
           </span>
-          <House size={18} weight="fill" className="absolute end-0 -top-1" />
+          <HouseIcon size={18} weight="fill" className="absolute end-0 -top-1" />
         </div>
         <span className={cn('text-sm', mark('eta'))}>{texts.eta}</span>
       </div>
@@ -256,18 +282,18 @@ function Screen({ texts, large, focused, ...props }: ScreenProps) {
       </div>
       <div className="mx-3 mt-3 flex items-center gap-3 rounded-inner bg-glaze-n0 p-4 text-sm font-medium">
         <span className={cn('min-w-0 flex-1 truncate', mark('support'))}>{texts.support}</span>
-        <CaretRight size={16} className="shrink-0 text-glaze-n500 rtl:rotate-180" aria-hidden />
+        <CaretRightIcon size={16} className="shrink-0 text-glaze-n500 rtl:rotate-180" aria-hidden />
       </div>
       <div className="mt-auto px-3 pb-3">
         <span className={cn('flex h-11 items-center justify-center gap-2 rounded-full! bg-glaze-inverse px-4 text-sm font-medium text-glaze-on-inverse', mark('action'))}>
-          <Check size={16} weight="bold" className="shrink-0" aria-hidden />
+          <CheckIcon size={16} weight="bold" className="shrink-0" aria-hidden />
           <span className="truncate">{texts.action}</span>
         </span>
       </div>
       <nav className="flex h-12 shrink-0 items-center justify-around bg-glaze-n0 text-glaze-n500" aria-hidden>
-        <House size={20} />
-        <Package size={20} weight="fill" className="text-glaze-accent-500" />
-        <User size={20} />
+        <HouseIcon size={20} />
+        <PackageIcon size={20} weight="fill" className="text-glaze-accent-500" />
+        <UserIcon size={20} />
       </nav>
     </div>
   )

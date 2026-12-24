@@ -1,0 +1,95 @@
+{
+  "title": "Popover",
+  "cnTitle": "气泡卡片",
+  "category": "overlays",
+  "kind": "base-ui",
+  "baseUiSlug": "popover",
+  "baseUiPackage": "@base-ui/react/popover",
+  "description": {
+    "zh": "点击后弹出的小面板，可以放表单和操作。",
+    "en": "Floating panel triggered on click for forms and quick actions."
+  },
+  "parts": [
+    "Popover",
+    "PopoverTrigger",
+    "PopoverContent",
+    "PopoverHeader",
+    "PopoverTitle",
+    "PopoverDescription",
+    "PopoverClose"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-open",
+      "zh": "气泡处于打开态",
+      "en": "Present when the popover is open"
+    },
+    {
+      "attr": "data-side",
+      "zh": "实际弹出方向（top | bottom | left | right）",
+      "en": "Resolved placement side (top | bottom | left | right)"
+    },
+    {
+      "attr": "data-starting-style",
+      "zh": "进场起点",
+      "en": "Initial state of the enter animation"
+    },
+    {
+      "attr": "data-ending-style",
+      "zh": "退场终点",
+      "en": "Final state of the exit animation"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin"
+  ],
+  "whenToUse": [
+    {
+      "zh": "点击触发器后在就近位置展开表单、筛选器、快捷设置或复杂交互内容",
+      "en": "Click-triggered floating card anchored near its trigger for forms, filters, quick settings, or interactive content"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "tooltip",
+      "zh": "仅展示简短纯文字提示，里面没有任何可点击控件",
+      "en": "Short read-only text hints with no interactive controls"
+    },
+    {
+      "slug": "preview-card",
+      "zh": "鼠标悬停在链接/用户名上预览卡片信息",
+      "en": "Hover previews over links or usernames"
+    },
+    {
+      "slug": "menu",
+      "zh": "弹层里只是垂直排列的命令项",
+      "en": "Vertical list of command items only"
+    },
+    {
+      "slug": "floating-panel",
+      "zh": "要一直开着，还能拖到别处",
+      "en": "Staying open and moving to another spot on the page"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter / Space",
+      "zh": "聚焦触发按钮时打开或关闭气泡卡片",
+      "en": "Open or close the popover from its trigger button"
+    },
+    {
+      "key": "Tab / Shift + Tab",
+      "zh": "按顺序移动焦点。默认情况下，焦点移出时关闭气泡卡片",
+      "en": "Move through controls. By default the popover closes when focus leaves"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭并将焦点归还触发器",
+      "en": "Close and return focus to the trigger"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

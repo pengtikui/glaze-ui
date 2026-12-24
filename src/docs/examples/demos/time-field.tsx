@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Clock } from '@phosphor-icons/react'
+import { ClockIcon } from '@phosphor-icons/react'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
 import { InputGroupAddon } from '@/components/ui/input'
 import { TimeField, TimeFieldClear, TimeFieldSegments } from '@/components/ui/time-field'
@@ -37,14 +37,14 @@ const demo: ComponentDemoGroup = {
         <FieldLabel>提醒时间</FieldLabel>
         <TimeField defaultValue="09:30">
           <InputGroupAddon>
-            <Clock size={15} />
+            <ClockIcon size={15} />
           </InputGroupAddon>
           <TimeFieldSegments />
           <TimeFieldClear />
         </TimeField>
       </Field>
     ),
-    code: `import { Clock } from '@phosphor-icons/react'
+    code: `import { ClockIcon } from '@phosphor-icons/react'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { InputGroupAddon } from '@/components/ui/input'
 import { TimeField, TimeFieldClear, TimeFieldSegments } from '@/components/ui/time-field'
@@ -55,7 +55,7 @@ export function Example() {
       <FieldLabel>提醒时间</FieldLabel>
       <TimeField defaultValue="09:30">
         <InputGroupAddon>
-          <Clock size={15} />
+          <ClockIcon size={15} />
         </InputGroupAddon>
         <TimeFieldSegments />
         <TimeFieldClear />

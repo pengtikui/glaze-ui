@@ -1,0 +1,13 @@
+{
+  "code": "T15",
+  "componentName": "AiSourcesCard",
+  "name": {
+    "zh": "参考来源",
+    "en": "Reference Sources"
+  },
+  "slots": {
+    "zh": "语义命中文档 · 相关度 · 摘要跳转",
+    "en": "Matched documents · relevance scores · snippet links"
+  },
+  "domain": "ai"
+}

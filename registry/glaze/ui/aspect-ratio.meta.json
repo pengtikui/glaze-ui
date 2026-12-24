@@ -1,0 +1,39 @@
+{
+  "title": "AspectRatio",
+  "cnTitle": "宽高比",
+  "category": "layout",
+  "kind": "primitive",
+  "description": {
+    "zh": "宽高比固定的容器，放图片、视频或地图。",
+    "en": "Container with a fixed width-to-height ratio for images, video, or maps."
+  },
+  "parts": [
+    "AspectRatio"
+  ],
+  "dataAttributes": [],
+  "cssVars": [
+    "--aspect-ratio"
+  ],
+  "whenToUse": [
+    {
+      "zh": "封面图、视频、地图或嵌入页面，宽度随布局变化而比例不变",
+      "en": "Cover images, video, maps, or embeds that follow the layout width at a constant ratio"
+    },
+    {
+      "zh": "图片尺寸不一或还在加载时，保持卡片对齐、页面不跳动",
+      "en": "Keeps cards aligned and the page still while images load or come in different sizes"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "avatar",
+      "zh": "展示用户或组织头像",
+      "en": "User or organization avatars"
+    },
+    {
+      "slug": "skeleton",
+      "zh": "只需要加载占位，高度由内容决定",
+      "en": "Loading placeholders whose height comes from the content"
+    }
+  ]
+}

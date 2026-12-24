@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { PhoneDisconnect } from '@phosphor-icons/react'
+import { PhoneDisconnectIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -75,7 +75,7 @@ function FloatingPanelWindowDemo() {
           <span className="text-base font-semibold text-glaze-n900">周雨</span>
           <span className="text-sm text-glaze-n600 tabular-nums">02:14</span>
           <FloatingPanelClose render={<Button variant="danger" />}>
-            <PhoneDisconnect size={16} weight="fill" />
+            <PhoneDisconnectIcon size={16} weight="fill" />
             挂断
           </FloatingPanelClose>
         </FloatingPanelBody>
@@ -149,7 +149,7 @@ export function Example() {
       description: '不传 container 时可以拖到窗口任意位置，手机上改为贴在底部。',
       minHeight: 160,
       render: () => <FloatingPanelWindowDemo />,
-      code: `import { PhoneDisconnect } from '@phosphor-icons/react'
+      code: `import { PhoneDisconnectIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -185,7 +185,7 @@ export function Example() {
           <span className="text-base font-semibold text-glaze-n900">周雨</span>
           <span className="text-sm text-glaze-n600 tabular-nums">02:14</span>
           <FloatingPanelClose render={<Button variant="danger" />}>
-            <PhoneDisconnect size={16} weight="fill" />
+            <PhoneDisconnectIcon size={16} weight="fill" />
             挂断
           </FloatingPanelClose>
         </FloatingPanelBody>

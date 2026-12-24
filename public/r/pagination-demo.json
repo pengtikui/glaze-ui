@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination-demo",
+  "type": "registry:component",
+  "title": "Pagination examples",
+  "description": "Usage examples for Pagination: basic usage; Labeled prev/next; First/last buttons and link rendering.",
+  "registryDependencies": [
+    "@glaze/pagination"
+  ],
+  "categories": [
+    "examples",
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "examples/pagination/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pagination/usage.tsx",
+      "content": "import * as React from 'react'\nimport {\n  getPaginationRange,\n  Pagination,\n  PaginationContent,\n  PaginationEllipsis,\n  PaginationItem,\n  PaginationLink,\n  PaginationNext,\n  PaginationPrevious,\n} from '@/components/ui/pagination'\n\nexport function Example() {\n  const [page, setPage] = React.useState(4)\n  const totalPages = 12\n  return (\n    <Pagination>\n      <PaginationContent>\n        <PaginationItem>\n          <PaginationPrevious disabled={page <= 1} onClick={() => setPage(page - 1)} />\n        </PaginationItem>\n        {getPaginationRange(page, totalPages).map((item, i) => (\n          <PaginationItem key={item === 'ellipsis' ? `el-${i}` : item}>\n            {item === 'ellipsis' ? (\n              <PaginationEllipsis />\n            ) : (\n              <PaginationLink active={item === page} onClick={() => setPage(item)}>\n                {item}\n              </PaginationLink>\n            )}\n          </PaginationItem>\n        ))}\n        <PaginationItem>\n          <PaginationNext disabled={page >= totalPages} onClick={() => setPage(page + 1)} />\n        </PaginationItem>\n      </PaginationContent>\n    </Pagination>\n  )\n}\n"
+    },
+    {
+      "path": "examples/pagination/labeled-nav.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pagination/labeled-nav.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Pagination,\n  PaginationContent,\n  PaginationItem,\n  PaginationLink,\n  PaginationNext,\n  PaginationPrevious,\n} from '@/components/ui/pagination'\n\nexport function Example() {\n  const [page, setPage] = React.useState(2)\n  return (\n    <Pagination size=\"md\">\n      <PaginationContent>\n        <PaginationItem>\n          <PaginationPrevious disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>\n            Previous\n          </PaginationPrevious>\n        </PaginationItem>\n        {[1, 2, 3, 4].map((p) => (\n          <PaginationItem key={p}>\n            <PaginationLink active={p === page} onClick={() => setPage(p)}>{p}</PaginationLink>\n          </PaginationItem>\n        ))}\n        <PaginationItem>\n          <PaginationNext disabled={page >= 4} onClick={() => setPage((p) => p + 1)}>\n            Next\n          </PaginationNext>\n        </PaginationItem>\n      </PaginationContent>\n    </Pagination>\n  )\n}\n"
+    },
+    {
+      "path": "examples/pagination/first-last-and-links.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pagination/first-last-and-links.tsx",
+      "content": "import {\n  getPaginationRange,\n  Pagination,\n  PaginationContent,\n  PaginationEllipsis,\n  PaginationFirst,\n  PaginationItem,\n  PaginationLast,\n  PaginationLink,\n  PaginationNext,\n  PaginationPrevious,\n} from '@/components/ui/pagination'\n\nexport function Example() {\n  return (\n    <Pagination>\n      <PaginationContent>\n        <PaginationItem><PaginationFirst render={<a href=\"?page=1\" />} /></PaginationItem>\n        <PaginationItem><PaginationPrevious render={<a href=\"?page=5\" />} /></PaginationItem>\n        {getPaginationRange(6, 20, 2).map((item, i) => (\n          <PaginationItem key={item === 'ellipsis' ? `el-${i}` : item}>\n            {item === 'ellipsis' ? (\n              <PaginationEllipsis />\n            ) : (\n              <PaginationLink active={item === 6} render={<a href={`?page=${item}`} />}>\n                {item}\n              </PaginationLink>\n            )}\n          </PaginationItem>\n        ))}\n        <PaginationItem><PaginationNext render={<a href=\"?page=7\" />} /></PaginationItem>\n        <PaginationItem><PaginationLast render={<a href=\"?page=20\" />} /></PaginationItem>\n      </PaginationContent>\n    </Pagination>\n  )\n}\n"
+    }
+  ]
+}

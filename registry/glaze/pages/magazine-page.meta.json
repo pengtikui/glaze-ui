@@ -1,0 +1,33 @@
+{
+  "slug": "magazine",
+  "exportName": "MagazinePage",
+  "index": "33",
+  "title": {
+    "zh": "杂志",
+    "en": "Magazine"
+  },
+  "badge": "READ.ISSUE",
+  "tone": "peach",
+  "colorMode": "expressive",
+  "palette": "warm-editorial",
+  "category": "site",
+  "fullBleed": true,
+  "description": {
+    "zh": "报头、头条、专题色带与文章目录。",
+    "en": "Masthead, lead story, feature band, and an article index."
+  },
+  "highlights": [
+    {
+      "zh": "悬停作者名看简介",
+      "en": "Hover a byline to see the writer"
+    },
+    {
+      "zh": "按栏目筛选与翻页",
+      "en": "Filter by topic, then page through"
+    },
+    {
+      "zh": "侧边抽屉读摘要、收藏",
+      "en": "Read summaries and save them in a drawer"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch-demo",
+  "type": "registry:component",
+  "title": "Switch examples",
+  "description": "Usage examples for Switch: basic usage; Sizes and hues; Custom thumb and disabled states; Settings list.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/style",
+    "@glaze/switch"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/switch/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/switch/usage.tsx",
+      "content": "import * as React from 'react'\nimport { Switch } from '@/components/ui/switch'\n\nexport function Example() {\n  const [enabled, setEnabled] = React.useState(true)\n  return (\n    <label className=\"flex cursor-pointer items-center gap-2.5 text-sm font-medium\">\n      <Switch checked={enabled} onCheckedChange={setEnabled} hue=\"mint\" />\n      <span>Ad blocking</span>\n    </label>\n  )\n}\n"
+    },
+    {
+      "path": "examples/switch/hues-and-sizes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/switch/hues-and-sizes.tsx",
+      "content": "import { Switch } from '@/components/ui/switch'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <Switch defaultChecked size=\"sm\" hue=\"accent\" />\n      <Switch defaultChecked size=\"md\" hue=\"mint\" />\n      <Switch defaultChecked size=\"md\" hue=\"ink\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/switch/custom-thumb-and-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/switch/custom-thumb-and-disabled.tsx",
+      "content": "import { LockIcon } from '@phosphor-icons/react'\nimport { Switch, SwitchThumb } from '@/components/ui/switch'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-5\">\n      <Switch defaultChecked hue=\"accent\" aria-label=\"Lock\">\n        <SwitchThumb className=\"flex items-center justify-center text-glaze-accent-700\">\n          <LockIcon size={11} weight=\"bold\" />\n        </SwitchThumb>\n      </Switch>\n      <Switch disabled />\n      <Switch disabled defaultChecked hue=\"mint\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/switch/settings-list.tsx",
+      "type": "registry:component",
+      "target": "components/examples/switch/settings-list.tsx",
+      "content": "import * as React from 'react'\nimport { Switch } from '@/components/ui/switch'\n\nexport function Example() {\n  const [backup, setBackup] = React.useState(true)\n  return (\n    <label className=\"flex cursor-pointer items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3\">\n      <div>\n        <div className=\"text-sm font-semibold\">Daily snapshots</div>\n        <div className=\"text-xs text-glaze-n600\">Archived daily at 03:00</div>\n      </div>\n      <Switch checked={backup} onCheckedChange={setBackup} hue=\"mint\" />\n    </label>\n  )\n}\n"
+    }
+  ]
+}

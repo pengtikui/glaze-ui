@@ -1,0 +1,33 @@
+{
+  "slug": "dashboard-builder",
+  "exportName": "DashboardBuilderPage",
+  "index": "17",
+  "title": {
+    "zh": "自定义看板",
+    "en": "Drag-and-Drop Dashboard Builder"
+  },
+  "badge": "DASH.DND",
+  "tone": "aqua",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "dashboard",
+  "fullBleed": false,
+  "description": {
+    "zh": "卡片拼装器、自由拖拽编排与全局数据检索工作台。",
+    "en": "Card assembler, drag-and-drop grid editor, and global command search console."
+  },
+  "highlights": [
+    {
+      "zh": "21 张混合尺寸卡片素材库自由增删与拖拽重排",
+      "en": "Add, remove, and reorder 21 mixed-size cards from the widget library"
+    },
+    {
+      "zh": "支持切换自由编排网格与全局命令检索台",
+      "en": "Switch between editable grid mode and global command search view"
+    },
+    {
+      "zh": "布局本地持久化与一键恢复默认",
+      "en": "Persists layout locally with one-click reset to defaults"
+    }
+  ]
+}

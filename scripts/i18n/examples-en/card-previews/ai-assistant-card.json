@@ -1,0 +1,8 @@
+{
+  "帮我分析下今天集群 P99 延迟为什么升高了？": "Why did cluster P99 latency spike today?",
+  "检索过去 4 小时网关与数据库指标。\\n2. 发现 10:15 起 ap-east-1 节点缓存命中率由 94% 跌至 61%。\\n3. 关联发布记录，确认新版本批量索引任务触发了连接池排队。": "Checked gateway and database metrics for the past 4 hours.\\n2. Cache hit rate on ap-east-1 nodes fell from 94% to 61% after 10:15.\\n3. Matched against releases: the new batch indexing job is queuing up the connection pool.",
+  "延迟升高主要由 10:15 上线的批量重建索引任务导致 Redis 缓存命中率下降（94% → 61%），建议将重建任务限速至 200 req/s 并开启读副本分流。": "latency rose because the batch reindex job shipped at 10:15 cut the Redis cache hit rate (94% → 61%). Throttle reindexing to 200 req/s and route reads to replicas.",
+  "运维助手": "Ops assistant",
+  "查看与「${text}」相关的集群指标和最近的变更记录。": "Checking cluster metrics and recent changes related to “${text}”.",
+  "已根据「${text}」整理出处理建议和风险清单。": "Here are suggested fixes and risks for “${text}”."
+}

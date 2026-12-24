@@ -1,0 +1,13 @@
+{
+  "code": "T41",
+  "componentName": "FloorDirectoryCard",
+  "name": {
+    "zh": "楼层导览",
+    "en": "Floor Directory"
+  },
+  "slots": {
+    "zh": "楼层剖面 · 店铺 · 电梯位置",
+    "en": "Building section · shops · lift position"
+  },
+  "domain": "commerce"
+}

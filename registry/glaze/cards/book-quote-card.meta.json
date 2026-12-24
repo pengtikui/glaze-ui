@@ -1,0 +1,13 @@
+{
+  "code": "W69",
+  "componentName": "BookQuoteCard",
+  "name": {
+    "zh": "书摘",
+    "en": "Book Quote"
+  },
+  "slots": {
+    "zh": "引文与划线 · 书名与作者 · 复制和喜欢",
+    "en": "Quote with a highlight · book and author · copy and like"
+  },
+  "domain": "media"
+}

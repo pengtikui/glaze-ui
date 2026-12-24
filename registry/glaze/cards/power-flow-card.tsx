@@ -1,22 +1,24 @@
 import * as React from 'react'
 import { cn } from 'cn'
 import { motion, useReducedMotion } from 'motion/react'
-import { BatteryCharging, House, Lightning, Sun } from '@phosphor-icons/react'
+import { BatteryChargingIcon, HouseIcon, LightningIcon, SunIcon } from '@phosphor-icons/react'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface PowerFlowCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
   /** Solar output (kW) */
   solarKw: number
   /** Battery power (kW): positive is charging, negative is discharging */
   batteryKw: number
-  /** Battery charge percentage */
+  /** Battery charge percentage; omit to hide it */
   batteryPct?: number
   /** Grid power (kW): positive is drawing, negative is exporting */
   gridKw: number
   /** Home load (kW) */
   homeKw: number
+  /** Card background */
   tone?: TileTone
 }
 
@@ -67,7 +69,7 @@ export function PowerFlowCard({
   title = '能源流向',
   solarKw,
   batteryKw,
-  batteryPct = 78,
+  batteryPct,
   gridKw,
   homeKw,
   tone = 'white',
@@ -109,38 +111,38 @@ export function PowerFlowCard({
       label: '光伏',
       value: `${solarKw.toFixed(1)} kW`,
       hue: 'peach' as const,
-      icon: <Sun size={16} weight="duotone" />,
+      icon: <SunIcon size={16} weight="duotone" />,
     },
     {
       id: 'home',
       label: '家庭负载',
       value: `${homeKw.toFixed(1)} kW`,
       hue: 'periwinkle' as const,
-      icon: <House size={16} weight="duotone" />,
+      icon: <HouseIcon size={16} weight="duotone" />,
     },
     {
       id: 'battery',
-      label: `储能 ${batteryPct}%`,
+      label: batteryPct === undefined ? '储能' : `储能 ${batteryPct}%`,
       value: `${batteryKw >= 0 ? '充' : '放'} ${Math.abs(batteryKw).toFixed(1)} kW`,
       hue: 'mint' as const,
-      icon: <BatteryCharging size={16} weight="duotone" />,
+      icon: <BatteryChargingIcon size={16} weight="duotone" />,
     },
     {
       id: 'grid',
       label: gridKw >= 0 ? '电网取电' : '余电上网',
       value: `${Math.abs(gridKw).toFixed(1)} kW`,
       hue: 'sky' as const,
-      icon: <Lightning size={16} weight="duotone" />,
+      icon: <LightningIcon size={16} weight="duotone" />,
     },
   ]
 
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="power-flow-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-semibold" style={{ color: theme.ink }}>
+        <span className="font-glaze-display text-base font-semibold" style={{ color: theme.ink }}>
           {title}
         </span>
-        <span className="font-glaze-mono text-[12px] font-semibold tabular-nums" style={{ color: theme.soft }}>
+        <span className="font-glaze-mono text-xs font-medium tabular-nums" style={{ color: theme.soft }}>
           自给率 {Math.min(100, Math.round((solarKw / Math.max(homeKw, 0.1)) * 100))}%
         </span>
       </div>
@@ -184,11 +186,11 @@ export function PowerFlowCard({
                 {node.icon}
               </span>
               <div className="min-w-0">
-                <div className="truncate text-[11px] font-medium" style={{ color: theme.soft }}>
+                <div className="truncate text-2xs font-medium" style={{ color: theme.soft }}>
                   {node.label}
                 </div>
                 <div
-                  className="truncate font-glaze-mono text-[13px] font-bold tabular-nums"
+                  className="truncate font-glaze-mono text-sm font-semibold tabular-nums"
                   style={{ color: theme.ink }}
                 >
                   {node.value}

@@ -1,0 +1,75 @@
+{
+  "title": "OverflowList",
+  "cnTitle": "溢出折叠",
+  "category": "layout",
+  "kind": "primitive",
+  "description": {
+    "zh": "一行放不下的内容收进 +N 按钮。",
+    "en": "Single row that folds the items that do not fit into a +N button."
+  },
+  "parts": [
+    "OverflowList",
+    "OverflowListCount"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-hidden",
+      "zh": "已被折叠的项",
+      "en": "Present on folded items"
+    },
+    {
+      "attr": "data-shrink",
+      "zh": "空间不够时缩短的项",
+      "en": "Present on the item that shrinks when there is no room"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "标签、筛选条件、协作者等数量不定，要保持在一行内",
+      "en": "Tags, filters, or collaborators of varying number that have to stay on one row"
+    },
+    {
+      "zh": "路径或操作按钮随容器变窄，放不下的收进 +N 里查看",
+      "en": "Paths or action buttons in a narrowing container, with the rest available under +N"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "scroll-area",
+      "zh": "不折叠，让用户滚动查看全部内容",
+      "en": "Nothing folds and users scroll to see everything"
+    },
+    {
+      "slug": "carousel",
+      "zh": "逐张滑动浏览卡片或图片",
+      "en": "Swiping through cards or images one by one"
+    },
+    {
+      "slug": "tooltip",
+      "zh": "只有一段文字放不下，悬停看全文",
+      "en": "A single piece of text is cut off and shows in full on hover"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Tab / Shift + Tab",
+      "zh": "在显示的项和 +N 按钮间移动焦点，跳过折叠的项",
+      "en": "Move focus between visible items and the +N button, skipping folded items"
+    },
+    {
+      "key": "Enter / Space",
+      "zh": "聚焦 +N 按钮时打开折叠的项",
+      "en": "Open the folded items from the +N button"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭弹层并把焦点还给 +N 按钮",
+      "en": "Close the popup and return focus to the +N button"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

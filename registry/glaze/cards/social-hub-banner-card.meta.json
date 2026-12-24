@@ -1,0 +1,13 @@
+{
+  "code": "F17",
+  "componentName": "SocialHubBannerCard",
+  "name": {
+    "zh": "社交主页",
+    "en": "Social Hub Banner"
+  },
+  "slots": {
+    "zh": "创作者名片 · 全网粉丝汇总 · 4 列平台矩阵 · 精选条",
+    "en": "Creator profile · total followers · 4-column platform grid · featured bar"
+  },
+  "domain": "social"
+}

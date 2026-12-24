@@ -1,0 +1,13 @@
+{
+  "code": "L18",
+  "componentName": "ServiceMeshCard",
+  "name": {
+    "zh": "服务依赖",
+    "en": "Service Mesh"
+  },
+  "slots": {
+    "zh": "核心指标带 · 紧凑交互拓扑预览",
+    "en": "Core KPI strip · compact interactive topology preview"
+  },
+  "domain": "ops"
+}

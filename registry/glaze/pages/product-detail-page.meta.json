@@ -1,0 +1,33 @@
+{
+  "slug": "product-detail",
+  "exportName": "ProductDetailPage",
+  "index": "22",
+  "title": {
+    "zh": "商品详情",
+    "en": "Product Detail"
+  },
+  "badge": "SHOP.ITEM",
+  "tone": "sky",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "commerce",
+  "fullBleed": true,
+  "description": {
+    "zh": "商品图、规格、评价与搭配购买。",
+    "en": "Product pictures, variants, reviews, and related items."
+  },
+  "highlights": [
+    {
+      "zh": "颜色与尺寸联动库存",
+      "en": "Stock follows color and size"
+    },
+    {
+      "zh": "评价按星级筛选",
+      "en": "Reviews filtered by stars"
+    },
+    {
+      "zh": "侧边购物车实时计数",
+      "en": "Cart drawer with a live count"
+    }
+  ]
+}

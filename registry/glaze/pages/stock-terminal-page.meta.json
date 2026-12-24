@@ -1,0 +1,33 @@
+{
+  "slug": "stock-terminal",
+  "exportName": "StockTerminalPage",
+  "index": "18",
+  "title": {
+    "zh": "股票交易终端",
+    "en": "Stock Trading Terminal"
+  },
+  "badge": "TRADE.DESK",
+  "tone": "mint",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "finance",
+  "fullBleed": true,
+  "description": {
+    "zh": "交易、行情、选股与收益复盘四个联动视图。",
+    "en": "Linked trading desk, market overview, stock screener, and PnL journal."
+  },
+  "highlights": [
+    {
+      "zh": "交易 / 行情 / 选股 / 收益复盘四视图切换",
+      "en": "Four views: Trading, Market Overview, Screener, and PnL Journal"
+    },
+    {
+      "zh": "任意视图点击标的直达交易台下单",
+      "en": "Clicking any symbol jumps directly to the order ticket"
+    },
+    {
+      "zh": "复盘视图集成红绿收益日历、持仓与交易笔记",
+      "en": "Journal view combines PnL calendar, holdings, and trade notes"
+    }
+  ]
+}

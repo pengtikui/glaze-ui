@@ -1,0 +1,27 @@
+{
+  "exportName": "CommerceProductReviewsBlock",
+  "title": {
+    "zh": "商品评价",
+    "en": "Product Reviews"
+  },
+  "category": "commerce",
+  "tone": "lemon",
+  "description": {
+    "zh": "评分分布与评价列表。",
+    "en": "Rating distribution and a list of reviews."
+  },
+  "highlights": [
+    {
+      "zh": "点评分条筛选对应星级",
+      "en": "Click a rating bar to filter by stars"
+    },
+    {
+      "zh": "按有用数或评分排序",
+      "en": "Sort by helpfulness or score"
+    },
+    {
+      "zh": "弹窗打星并发布评价",
+      "en": "Rate and post a review in a dialog"
+    }
+  ]
+}

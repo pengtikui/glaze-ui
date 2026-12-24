@@ -1,0 +1,13 @@
+{
+  "code": "L35",
+  "componentName": "GlobeVisitorsCard",
+  "name": {
+    "zh": "实时访客",
+    "en": "Live Visitors"
+  },
+  "slots": {
+    "zh": "在线人数 · 城市列表 · 可拖动的地球",
+    "en": "People online · list of cities · draggable globe"
+  },
+  "domain": "charts"
+}

@@ -42,10 +42,22 @@ export interface SocialCreatorHubBlockProps
   availability?: CreatorHubAvailability
   /** Called when a platform card is clicked */
   onPlatformClick?: (item: SocialHubPlatformItem) => void
+  /** Called with the profile link when share is pressed */
+  onShare?: (url: string) => void
+  /** Called when the creator is followed or unfollowed */
+  onFollowChange?: (following: boolean) => void
+  /** Called with the work when a gallery item is opened */
+  onWorkSelect?: (item: GalleryShowcaseItem) => void
+  /** Called with the work ID when a gallery item is liked or unliked */
+  onWorkLikeChange?: (id: string, liked: boolean) => void
+  /** Called when the gallery is followed or unfollowed */
+  onGalleryFollowChange?: (following: boolean) => void
   /** Called when a newsletter email is submitted */
   onSubscribe?: (email: string) => void
   /** Called when Sponsor is clicked */
   onSupport?: (tier: string) => void
+  /** Called with the contact email when the availability card is pressed */
+  onContact?: (email?: string) => void
 }
 
 export interface CreatorHubProfile {
@@ -105,6 +117,8 @@ export interface CreatorHubNewsletter {
   cadence?: string
   /** Latest issue number */
   latestIssue?: string
+  /** Subscriber avatars */
+  readers?: { label: string; hue: Hue; src?: string }[]
 }
 
 export interface CreatorHubSupport {
@@ -115,11 +129,13 @@ export interface CreatorHubSupport {
   /** Secondary text */
   subtitle?: string
   /** Support tiers */
-  tiers?: string[]
+  tiers: string[]
   /** Total supporters */
   supporters?: number
   /** Goal completion rate */
   goalPercent?: number
+  /** Recent supporter avatars */
+  recentSupporters?: { label: string; hue: Hue; src?: string }[]
 }
 
 export interface CreatorHubAvailability {
@@ -131,6 +147,8 @@ export interface CreatorHubAvailability {
   description: string
   /** Status semantics */
   status?: Status
+  /** Contact email shown after the card is pressed */
+  email?: string
 }
 
 const DEFAULT_PROFILE: CreatorHubProfile = {
@@ -295,6 +313,11 @@ const DEFAULT_NEWSLETTER: CreatorHubNewsletter = {
   subscribers: '19.6K 读者',
   cadence: '每周五发送',
   latestIssue: '第 64 期',
+  readers: [
+    { label: '林', hue: 'periwinkle' },
+    { label: '周', hue: 'rose' },
+    { label: '陈', hue: 'mint' },
+  ],
 }
 
 const DEFAULT_SUPPORT: CreatorHubSupport = {
@@ -304,6 +327,11 @@ const DEFAULT_SUPPORT: CreatorHubSupport = {
   tiers: ['1 杯', '3 杯', '5 杯'],
   supporters: 248,
   goalPercent: 78,
+  recentSupporters: [
+    { label: '苏', hue: 'rose' },
+    { label: '陆', hue: 'sky' },
+    { label: '沈', hue: 'mint' },
+  ],
 }
 
 const DEFAULT_AVAILABILITY: CreatorHubAvailability = {
@@ -311,6 +339,7 @@ const DEFAULT_AVAILABILITY: CreatorHubAvailability = {
   statusText: '可预约',
   description: 'Q1 余 2 个设计咨询名额',
   status: 'normal',
+  email: 'hello@linqi.design',
 }
 
 export function SocialCreatorHubBlock({
@@ -323,8 +352,14 @@ export function SocialCreatorHubBlock({
   support = DEFAULT_SUPPORT,
   availability = DEFAULT_AVAILABILITY,
   onPlatformClick,
+  onShare,
+  onFollowChange,
+  onWorkSelect,
+  onWorkLikeChange,
+  onGalleryFollowChange,
   onSubscribe,
   onSupport,
+  onContact,
   className,
   ...props
 }: SocialCreatorHubBlockProps) {
@@ -341,7 +376,7 @@ export function SocialCreatorHubBlock({
           <div className="min-w-0">
             {title && (
               <div className="flex flex-wrap items-center gap-2.5">
-                <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+                <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-n900">
                   {title}
                 </h2>
                 <HueTag hue="periwinkle" size="sm">
@@ -350,7 +385,7 @@ export function SocialCreatorHubBlock({
               </div>
             )}
             {subtitle && (
-              <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+              <p className="m-0 mt-1 text-sm leading-5 text-glaze-n600">{subtitle}</p>
             )}
           </div>
         </div>
@@ -383,13 +418,17 @@ export function SocialCreatorHubBlock({
               status: 'info',
             })
           }}
-          onShare={() => toast({ title: '创作者主页链接已复制', status: 'normal' })}
-          onFollowChange={(following) =>
+          onShare={(url) => {
+            onShare?.(url)
+            toast({ title: '创作者主页链接已复制', status: 'normal' })
+          }}
+          onFollowChange={(following) => {
+            onFollowChange?.(following)
             toast({
               title: following ? `已关注 ${profile.name} 全平台账号` : '已取消全部关注',
               status: following ? 'normal' : 'info',
             })
-          }
+          }}
         />
 
         <GalleryShowcaseCard
@@ -399,18 +438,21 @@ export function SocialCreatorHubBlock({
           subtitle={gallery.subtitle}
           platform={gallery.platform}
           items={gallery.items}
-          onSelect={(item) =>
+          onSelect={(item) => {
+            onWorkSelect?.(item)
             toast({ title: `已打开作品「${item.title}」`, status: 'info' })
-          }
-          onLikeChange={(_, liked) =>
+          }}
+          onLikeChange={(id, liked) => {
+            onWorkLikeChange?.(id, liked)
             toast({ title: liked ? '已点赞该作品' : '已取消点赞', status: 'info' })
-          }
-          onFollowChange={(following) =>
+          }}
+          onFollowChange={(following) => {
+            onGalleryFollowChange?.(following)
             toast({
               title: following ? '已关注作品集更新' : '已取消关注作品集',
               status: following ? 'normal' : 'info',
             })
-          }
+          }}
         />
 
         <SocialAudienceTrendCard
@@ -429,6 +471,7 @@ export function SocialCreatorHubBlock({
           subscribers={newsletter.subscribers}
           cadence={newsletter.cadence}
           latestIssue={newsletter.latestIssue}
+          readerAvatars={newsletter.readers}
           onSubscribe={(email) => {
             onSubscribe?.(email)
             toast({
@@ -448,6 +491,7 @@ export function SocialCreatorHubBlock({
           tiers={support.tiers}
           supporters={support.supporters}
           goalPercent={support.goalPercent}
+          recentSupporters={support.recentSupporters}
           onSupport={(tier) => {
             onSupport?.(tier)
             toast({
@@ -465,13 +509,14 @@ export function SocialCreatorHubBlock({
           statusText={availability.statusText}
           description={availability.description}
           status={availability.status}
-          onClick={() =>
+          onClick={() => {
+            onContact?.(availability.email)
             toast({
               title: '已复制合作联系邮箱',
-              description: 'hello@linqi.design',
+              description: availability.email,
               status: 'info',
             })
-          }
+          }}
         />
       </Grid>
     </section>

@@ -32,15 +32,15 @@ import {
   type TableOptions,
 } from '@tanstack/react-table'
 import {
-  CaretDown,
-  CaretRight,
-  CaretUp,
-  CaretUpDown,
-  Columns,
-  FadersHorizontal,
-  MagnifyingGlass,
-  Rows,
-  X,
+  CaretDownIcon,
+  CaretRightIcon,
+  CaretUpIcon,
+  CaretUpDownIcon,
+  ColumnsIcon,
+  FadersHorizontalIcon,
+  MagnifyingGlassIcon,
+  RowsIcon,
+  XIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
@@ -253,7 +253,7 @@ export function createDataTableExpandColumn<TData extends RowData>(): DataTableC
             isOpen && 'bg-glaze-accent-50 text-glaze-accent-700',
           )}
         >
-          <CaretRight
+          <CaretRightIcon
             size={14}
             weight="bold"
             className={cn(
@@ -361,7 +361,7 @@ export function DataTable<TData extends RowData>({
               {empty ?? (
                 <EmptyState size="sm">
                   <EmptyStateIcon hue="accent">
-                    <FadersHorizontal weight="duotone" />
+                    <FadersHorizontalIcon weight="duotone" />
                   </EmptyStateIcon>
                   <EmptyStateTitle>没有匹配的数据</EmptyStateTitle>
                   <EmptyStateDescription>换个关键字或筛选条件试试</EmptyStateDescription>
@@ -445,6 +445,7 @@ export function DataTable<TData extends RowData>({
 
 export interface DataTableColumnHeaderProps<TData extends RowData>
   extends React.ComponentProps<'button'> {
+  /** Table column this header sorts */
   column: Column<GlazeTableFeatures, TData, any>
 }
 
@@ -490,11 +491,11 @@ export function DataTableColumnHeader<TData extends RowData>({
         )}
       >
         {sorted === 'asc' ? (
-          <CaretUp size={14} weight="bold" />
+          <CaretUpIcon size={14} weight="bold" />
         ) : sorted === 'desc' ? (
-          <CaretDown size={14} weight="bold" />
+          <CaretDownIcon size={14} weight="bold" />
         ) : (
-          <CaretUpDown size={14} weight="bold" />
+          <CaretUpDownIcon size={14} weight="bold" />
         )}
       </span>
     </button>
@@ -570,7 +571,9 @@ export function DataTableToolbar({ className, ...props }: React.ComponentProps<'
 }
 
 export interface DataTableSearchProps<TData extends RowData> extends React.ComponentProps<'div'> {
+  /** Table instance from useDataTable */
   table: DataTableInstance<TData>
+  /** Placeholder of the search input */
   placeholder?: string
 }
 
@@ -588,7 +591,7 @@ export function DataTableSearch<TData extends RowData>({
       className={cn('relative w-full sm:w-64', className)}
       {...props}
     >
-      <MagnifyingGlass
+      <MagnifyingGlassIcon
         size={14}
         weight="bold"
         className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-glaze-n500"
@@ -611,7 +614,7 @@ export function DataTableSearch<TData extends RowData>({
           aria-label="清空搜索"
           className="glaze-hit-area absolute top-1/2 right-2.5 inline-flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
         >
-          <X size={14} weight="bold" />
+          <XIcon size={14} weight="bold" />
         </button>
       )}
     </div>
@@ -623,9 +626,11 @@ export interface DataTableFacetFilterProps<TData extends RowData>
     SegmentedControlProps<string>,
     'value' | 'defaultValue' | 'onValueChange' | 'options'
   > {
+  /** Table instance from useDataTable */
   table: DataTableInstance<TData>
   /** Column to filter */
   columnId: string
+  /** Filter choices, listed after the "All" option */
   options: SegmentedOption<string>[]
   /** Label of the "All" option (Chinese by default) */
   allLabel?: React.ReactNode
@@ -664,6 +669,7 @@ export function DataTableFacetFilter<TData extends RowData>({
 }
 
 export interface DataTableResetFiltersProps<TData extends RowData> extends React.ComponentProps<'button'> {
+  /** Table instance from useDataTable */
   table: DataTableInstance<TData>
 }
 
@@ -680,14 +686,14 @@ export function DataTableResetFilters<TData extends RowData>({
       type="button"
       data-slot="data-table-reset-filters"
       className={cn(
-        'inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-glaze-n50 px-3 text-xs font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900',
+        'glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-glaze-n50 px-3 text-xs font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900',
         className,
       )}
       {...mergeProps<'button'>({ onClick: () => resetFilters(table) }, props)}
     >
       {children ?? (
         <>
-          <X size={14} weight="bold" />
+          <XIcon size={14} weight="bold" />
           <span>重置筛选</span>
         </>
       )}
@@ -705,7 +711,9 @@ const DENSITY_LABEL: Record<TableDensity, string> = {
 export type DataTableDensityChangeEventDetails = ChangeEventDetails<'trigger-press'>
 
 export interface DataTableDensityToggleProps extends Omit<ButtonProps, 'value'> {
+  /** Current row density */
   value: TableDensity
+  /** Called on click with the next density */
   onValueChange: (density: TableDensity, eventDetails: DataTableDensityChangeEventDetails) => void
 }
 
@@ -733,13 +741,14 @@ export function DataTableDensityToggle({
         props,
       )}
     >
-      <Rows size={14} weight="duotone" />
+      <RowsIcon size={14} weight="duotone" />
       <span>密度：{DENSITY_LABEL[value]}</span>
     </Button>
   )
 }
 
 export interface DataTableColumnToggleProps<TData extends RowData> extends ButtonProps {
+  /** Table instance from useDataTable */
   table: DataTableInstance<TData>
 }
 
@@ -767,7 +776,7 @@ export function DataTableColumnToggle<TData extends RowData>({
           />
         }
       >
-        <Columns size={14} weight="duotone" />
+        <ColumnsIcon size={14} weight="duotone" />
         <span>列设置</span>
         {hiddenCount > 0 && (
           <span className="rounded-full bg-glaze-accent-100 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-accent-700">
@@ -815,6 +824,7 @@ export function DataTableColumnToggle<TData extends RowData>({
 // ============================================================================
 
 export interface DataTablePaginationProps<TData extends RowData> extends React.ComponentProps<'div'> {
+  /** Table instance from useDataTable */
   table: DataTableInstance<TData>
   /** Page size options */
   pageSizeOptions?: number[]
@@ -846,7 +856,7 @@ export function DataTablePagination<TData extends RowData>({
       <div className="flex flex-wrap items-center gap-2">
         <span>
           共 <strong className="font-bold text-glaze-n900">{filtered}</strong> 条
-          {filtered !== total && <span className="text-glaze-n500">（总计 {total} 条）</span>}
+          {filtered !== total && <span className="text-glaze-n600">（总计 {total} 条）</span>}
         </span>
         <span className="text-glaze-n300">·</span>
         <span>
@@ -899,7 +909,7 @@ export function DataTablePagination<TData extends RowData>({
                   <PaginationEllipsis />
                 ) : (
                   <PaginationLink
-                    isActive={p === currentPage}
+                    active={p === currentPage}
                     onClick={() => table.setPageIndex(p - 1)}
                   >
                     {p}

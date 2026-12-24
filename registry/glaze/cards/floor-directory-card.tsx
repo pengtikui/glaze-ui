@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Elevator } from '@phosphor-icons/react'
+import { ElevatorIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
@@ -69,7 +69,7 @@ export function FloorDirectoryCard({
                   className="flex h-9 w-7 shrink-0 items-center justify-center rounded-thumb"
                   style={active ? { backgroundColor: palette[900], color: palette[100] } : { boxShadow: `inset 0 0 0 1.5px ${palette[300]}` }}
                 >
-                  {active && <Elevator size={16} weight="fill" />}
+                  {active && <ElevatorIcon size={16} weight="fill" />}
                 </span>
               </button>
             </li>

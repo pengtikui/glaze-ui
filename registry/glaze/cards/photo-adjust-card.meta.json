@@ -1,0 +1,13 @@
+{
+  "code": "T24",
+  "componentName": "PhotoAdjustCard",
+  "name": {
+    "zh": "照片调整",
+    "en": "Photo Adjustments"
+  },
+  "slots": {
+    "zh": "照片预览 · 曝光、对比度、饱和度 · 恢复原图",
+    "en": "Photo preview · exposure, contrast, and saturation · reset"
+  },
+  "domain": "controls"
+}

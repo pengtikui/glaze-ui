@@ -1,0 +1,27 @@
+{
+  "exportName": "SocialCreatorHubBlock",
+  "title": {
+    "zh": "创作者主页与聚合",
+    "en": "Creator Bio & Social Hub"
+  },
+  "category": "social",
+  "tone": "rose",
+  "description": {
+    "zh": "创作者名片、多平台粉丝矩阵、作品画廊、涨粉趋势与赞赏。",
+    "en": "Creator bio card, multi-platform follower grid, portfolio gallery, audience trend, and tipping."
+  },
+  "highlights": [
+    {
+      "zh": "全网多平台粉丝矩阵与分类筛选",
+      "en": "Cross-platform follower grid with category filtering"
+    },
+    {
+      "zh": "2×2 交互式设计作品画廊与趋势图",
+      "en": "2×2 interactive design gallery paired with growth chart"
+    },
+    {
+      "zh": "集成邮件订阅与多档位赞赏支持",
+      "en": "Includes newsletter signup and tiered creator support"
+    }
+  ]
+}

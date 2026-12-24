@@ -76,3 +76,13 @@ npx shadcn@latest add @glaze/auth-login-block @glaze/data-management-block @glaz
 # Install a complete application Page (41 available)
 npx shadcn@latest add @glaze/page-mail-desk
 ```
+
+Every item has its own page with the install command, a working example and every prop: `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/<slug>.md`, `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/<slug>.md`, `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks/<slug>.md`, `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/<slug>.md`.
+
+## 4. Give Your Coding Agent the Rules
+
+```bash
+npx shadcn@latest add @glaze/agent-rules
+```
+
+This adds `GLAZE.md` (lookup order, rules, links) and `scripts/glaze-check.mjs` (a checker with no dependencies) to the project. Point your agent at it from `AGENTS.md` or `CLAUDE.md` with one line, such as `Read GLAZE.md before writing UI.`, and have it run `node scripts/glaze-check.mjs` after it writes code. The checked rules are listed in [/llms/rules.md](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/rules.md).

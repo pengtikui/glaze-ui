@@ -2,29 +2,148 @@
 
 > Tabbed interface for switching between content views.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/tabs`
+- Import from: `@/components/ui/tabs`
+- Exports: `Tabs`, `TabsList`, `TabsIndicator`, `TabsTrigger`, `TabsContent`
+- Built on: `@base-ui/react/tabs` ([Base UI docs](https://base-ui.com/react/components/tabs.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/tabs.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/tabs-demo.json
 
-```bash
-npx shadcn@latest add @glaze/tabs
+## Usage
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+export function Example() {
+  return (
+    <Tabs defaultValue="overview">
+      <TabsList>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="metrics">Metrics</TabsTrigger>
+        <TabsTrigger value="logs">Logs</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">Overview content</TabsContent>
+      <TabsContent value="metrics">Metrics content</TabsContent>
+      <TabsContent value="logs">Logs content</TabsContent>
+    </Tabs>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/tabs.json`
-- **Import Path**: `@/components/ui/tabs`
-- **Exports**: `Tabs`, `TabsList`, `TabsIndicator`, `TabsTrigger`, `TabsContent`
-- **Base UI Primitive**: `@base-ui/react/tabs` ([Base UI Docs](https://base-ui.com/react/components/tabs))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`
+## Examples
+
+### Icons and badges
+
+```tsx
+import { ChartLineUpIcon, PulseIcon } from '@phosphor-icons/react'
+import { CountBadge } from '@/components/ui/count-badge'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+export function Example() {
+  return (
+    <Tabs defaultValue="activity">
+      <TabsList>
+        <TabsTrigger value="activity">
+          <PulseIcon size={15} weight="bold" />
+          <span>Live monitoring</span>
+        </TabsTrigger>
+        <TabsTrigger value="alerts">
+          <ChartLineUpIcon size={15} weight="bold" />
+          <span>Alerts</span>
+          <CountBadge count={3} hue="coral" />
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="activity">Live monitoring panel</TabsContent>
+      <TabsContent value="alerts">Alerts panel</TabsContent>
+    </Tabs>
+  )
+}
+```
+
+### Controlled
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+export function Example() {
+  const [tab, setTab] = React.useState('overview')
+  return (
+    <div className="flex flex-col gap-3">
+      <Button size="sm" onClick={() => setTab('logs')}>View logs</Button>
+      <Tabs value={tab} onValueChange={(v) => setTab(String(v))}>
+        <TabsList>
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="logs">Logs</TabsTrigger>
+        </TabsList>
+        <TabsContent value="overview">Overview panel</TabsContent>
+        <TabsContent value="logs">Logs panel</TabsContent>
+      </Tabs>
+    </div>
+  )
+}
+```
+
+### Disabled tab
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+export function Example() {
+  return (
+    <Tabs defaultValue="code">
+      <TabsList>
+        <TabsTrigger value="code">Code</TabsTrigger>
+        <TabsTrigger value="docs">Docs</TabsTrigger>
+        <TabsTrigger value="billing" disabled>Billing (no access)</TabsTrigger>
+      </TabsList>
+      <TabsContent value="code">Code content</TabsContent>
+      <TabsContent value="docs">Docs content</TabsContent>
+    </Tabs>
+  )
+}
+```
+
+### Vertical tabs and preserved state
+
+Set orientation="vertical" for vertical tabs; add keepMounted to TabsContent to preserve input state when switching.
+
+```tsx
+import { Input } from '@/components/ui/input'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+export function Example() {
+  return (
+    <Tabs defaultValue="general" orientation="vertical" className="flex-row gap-4">
+      <TabsList className="flex-col items-stretch rounded-inner">
+        <TabsTrigger value="general">General</TabsTrigger>
+        <TabsTrigger value="network">Network</TabsTrigger>
+      </TabsList>
+      <div className="flex-1">
+        <TabsContent value="general" keepMounted className="mt-0">
+          <Input placeholder="Kept when you switch tabs" />
+        </TabsContent>
+        <TabsContent value="network" keepMounted className="mt-0">
+          HTTP/3 enabled.
+        </TabsContent>
+      </div>
+    </Tabs>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
-- Switch between mutually exclusive content panels (TabPanel) within the same page
+- Switch between mutually exclusive content panels (TabsContent) within the same page
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [SegmentedControl](/llms/components/segmented-control.md) | Switching filters or chart timeframes without dedicated TabPanels |
-| [Accordion](/llms/components/accordion.md) | Vertically stacked sections that can be expanded together for comparison |
-| [Sidebar](/llms/components/sidebar.md) | App-level multi-page route navigation |
-| [Carousel](/llms/components/carousel.md) | Swiping through a set of similar items |
+| [SegmentedControl](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/segmented-control.md) | Switching filters or chart timeframes without a TabsContent of their own |
+| [Accordion](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/accordion.md) | Vertically stacked sections that can be expanded together for comparison |
+| [Sidebar](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/sidebar.md) | App-level multi-page route navigation |
+| [Carousel](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/carousel.md) | Swiping through a set of similar items |
 
 ## Keyboard & Reduced Motion
 
@@ -40,35 +159,25 @@ npx shadcn@latest add @glaze/tabs
 
 ### Tabs
 
-Extends: `React.ComponentProps<typeof BaseTabs.Root>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Tabs.Root](https://base-ui.com/react/components/tabs.md).
 
 ### TabsList
 
-Extends: `React.ComponentProps<typeof BaseTabs.List>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Tabs.List](https://base-ui.com/react/components/tabs.md).
 
 ### TabsIndicator
 
-Extends: `React.ComponentProps<typeof BaseTabs.Indicator>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Tabs.Indicator](https://base-ui.com/react/components/tabs.md).
 
 ### TabsTrigger
 
-Extends: `React.ComponentProps<typeof BaseTabs.Tab>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Tabs.Tab](https://base-ui.com/react/components/tabs.md).
 
 ### TabsContent
 
-Extends: `React.ComponentProps<typeof BaseTabs.Panel>`
+Also takes the props of [Base UI Tabs.Panel](https://base-ui.com/react/components/tabs.md).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -80,83 +189,3 @@ Inherits standard Base UI / HTML element props.
 - `--active-tab-left`
 - `--active-tab-width`
 - `--glaze-dur-base`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Tabs as BaseTabs } from '@base-ui/react/tabs'
-import { cn } from 'cn'
-
-export function Tabs({ className, ...props }: React.ComponentProps<typeof BaseTabs.Root>) {
-  return (
-    <BaseTabs.Root data-slot="tabs" className={cn('flex flex-col gap-4', className)} {...props} />
-  )
-}
-
-/** Pill-shaped tab bar; a raised block under the selected tab slides with the selection. */
-export function TabsList({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseTabs.List>) {
-  return (
-    <BaseTabs.List
-      data-slot="tabs-list"
-      className={cn(
-        'relative isolate inline-flex w-fit items-center gap-1 rounded-full bg-glaze-n50 p-1',
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      <TabsIndicator />
-    </BaseTabs.List>
-  )
-}
-
-export function TabsIndicator({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseTabs.Indicator>) {
-  return (
-    <BaseTabs.Indicator
-      data-slot="tabs-indicator"
-      className={cn(
-        'pointer-events-none absolute top-0 left-0 z-0 rounded-full bg-glaze-raised shadow-glaze-subtle',
-        'h-(--active-tab-height) w-(--active-tab-width)',
-        '[transform:translate3d(var(--active-tab-left),var(--active-tab-top),0)]',
-        'will-change-[transform,width] transition-[transform,width,height] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof BaseTabs.Tab>) {
-  return (
-    <BaseTabs.Tab
-      data-slot="tabs-trigger"
-      className={cn(
-        'relative z-10 inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium whitespace-nowrap select-none outline-none',
-        'transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        'text-glaze-n700 hover:text-glaze-n900 data-active:text-glaze-n900',
-        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function TabsContent({ className, ...props }: React.ComponentProps<typeof BaseTabs.Panel>) {
-  return (
-    <BaseTabs.Panel
-      data-slot="tabs-content"
-      className={cn('outline-none', className)}
-      {...props}
-    />
-  )
-}
-```

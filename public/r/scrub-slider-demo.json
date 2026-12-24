@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scrub-slider-demo",
+  "type": "registry:component",
+  "title": "ScrubSlider examples",
+  "description": "Usage examples for ScrubSlider: basic usage; Live preview; Ticks; Disabled.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/scrub-slider",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "examples/scrub-slider/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scrub-slider/usage.tsx",
+      "content": "import {\n  ScrubSlider,\n  ScrubSliderGroup,\n  ScrubSliderInput,\n  ScrubSliderLabel,\n} from '@/components/ui/scrub-slider'\n\nexport function Example() {\n  return (\n    <ScrubSliderGroup className=\"max-w-xs\">\n      <ScrubSlider defaultValue={0.7} min={0} max={2} step={0.1}>\n        <ScrubSliderLabel>Temperature</ScrubSliderLabel>\n        <ScrubSliderInput />\n      </ScrubSlider>\n      <ScrubSlider defaultValue={0.95} min={0} max={1} step={0.05} format={{ style: 'percent' }}>\n        <ScrubSliderLabel>Top P</ScrubSliderLabel>\n        <ScrubSliderInput />\n      </ScrubSlider>\n      <ScrubSlider defaultValue={2048} min={256} max={8192} step={256}>\n        <ScrubSliderLabel>Max length</ScrubSliderLabel>\n        <ScrubSliderInput />\n      </ScrubSlider>\n    </ScrubSliderGroup>\n  )\n}\n"
+    },
+    {
+      "path": "examples/scrub-slider/preview.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scrub-slider/preview.tsx",
+      "content": "import * as React from 'react'\nimport { CornersOutIcon, CubeIcon, DropIcon } from '@phosphor-icons/react'\nimport { ScrubSlider, ScrubSliderGroup, ScrubSliderInput, ScrubSliderLabel } from '@/components/ui/scrub-slider'\n\nexport function Example() {\n  const [radius, setRadius] = React.useState(24)\n  const [rotation, setRotation] = React.useState(-6)\n  const [opacity, setOpacity] = React.useState(0.9)\n\n  return (\n    <div className=\"flex w-full max-w-xs flex-col items-center gap-6\">\n      <div\n        className=\"size-32 bg-glaze-aqua-300\"\n        style={{ borderRadius: radius, rotate: `${rotation}deg`, opacity }}\n      />\n      <ScrubSliderGroup hue=\"aqua\" size=\"sm\">\n        <ScrubSlider value={radius} onValueChange={setRadius} min={0} max={64}>\n          <ScrubSliderLabel>\n            <CornersOutIcon size={14} />\n            Radius\n          </ScrubSliderLabel>\n          <ScrubSliderInput />\n        </ScrubSlider>\n        <ScrubSlider\n          value={rotation}\n          onValueChange={setRotation}\n          min={-45}\n          max={45}\n          format={{ style: 'unit', unit: 'degree' }}\n        >\n          <ScrubSliderLabel>\n            <CubeIcon size={14} />\n            Rotation\n          </ScrubSliderLabel>\n          <ScrubSliderInput />\n        </ScrubSlider>\n        <ScrubSlider value={opacity} onValueChange={setOpacity} min={0} max={1} step={0.01} format={{ style: 'percent' }}>\n          <ScrubSliderLabel>\n            <DropIcon size={14} />\n            Opacity\n          </ScrubSliderLabel>\n          <ScrubSliderInput />\n        </ScrubSlider>\n      </ScrubSliderGroup>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/scrub-slider/ticks.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scrub-slider/ticks.tsx",
+      "content": "import { ScrubSlider, ScrubSliderInput, ScrubSliderLabel, ScrubSliderTicks } from '@/components/ui/scrub-slider'\n\nexport function Example() {\n  return (\n    <ScrubSlider\n      defaultValue={45}\n      min={0}\n      max={120}\n      step={15}\n      locale=\"en-US\"\n      format={{ style: 'unit', unit: 'minute', unitDisplay: 'long' }}\n      className=\"max-w-xs\"\n    >\n      <ScrubSliderLabel>Focus time</ScrubSliderLabel>\n      <ScrubSliderInput />\n      <ScrubSliderTicks count={8} />\n    </ScrubSlider>\n  )\n}\n"
+    },
+    {
+      "path": "examples/scrub-slider/disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scrub-slider/disabled.tsx",
+      "content": "import { ScrubSlider, ScrubSliderLabel, ScrubSliderValue } from '@/components/ui/scrub-slider'\n\nexport function Example() {\n  return (\n    <ScrubSlider disabled defaultValue={60} className=\"max-w-xs\">\n      <ScrubSliderLabel>Volume</ScrubSliderLabel>\n      <ScrubSliderValue />\n    </ScrubSlider>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "qr-code-demo",
+  "type": "registry:component",
+  "title": "QrCode examples",
+  "description": "Usage examples for QrCode: basic usage; Logo in the middle; Shapes and colors; Refresh after it expires; Download the image.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/code-image",
+    "@glaze/qr-code",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "data"
+  ],
+  "files": [
+    {
+      "path": "examples/qr-code/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/qr-code/usage.tsx",
+      "content": "import { QrCode } from '@/components/ui/qr-code'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <QrCode value=\"https://example.com/t/8f3k2\" aria-label=\"QR code to join the group\" />\n      <span className=\"text-sm text-glaze-n600\">Scan to join Weekend Hikes</span>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/qr-code/logo.tsx",
+      "type": "registry:component",
+      "target": "components/examples/qr-code/logo.tsx",
+      "content": "import { MountainsIcon } from '@phosphor-icons/react'\nimport { QrCode, QrCodeLogo } from '@/components/ui/qr-code'\n\nexport function Example() {\n  return (\n    <QrCode value=\"https://example.com/t/8f3k2\" aria-label=\"QR code to join the group\" className=\"size-48\">\n      <QrCodeLogo>\n        <MountainsIcon size={24} weight=\"fill\" className=\"text-glaze-mint-700\" />\n      </QrCodeLogo>\n    </QrCode>\n  )\n}\n"
+    },
+    {
+      "path": "examples/qr-code/shape.tsx",
+      "type": "registry:component",
+      "target": "components/examples/qr-code/shape.tsx",
+      "content": "import { QrCode } from '@/components/ui/qr-code'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-5\">\n      <QrCode value=\"https://example.com/a\" shape=\"square\" aria-label=\"QR code with squares\" />\n      <QrCode value=\"https://example.com/b\" shape=\"rounded\" hue=\"periwinkle\" aria-label=\"QR code with rounded corners\" />\n      <QrCode value=\"https://example.com/c\" shape=\"dots\" hue=\"aqua\" aria-label=\"QR code with dots\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/qr-code/expired.tsx",
+      "type": "registry:component",
+      "target": "components/examples/qr-code/expired.tsx",
+      "content": "import * as React from 'react'\nimport { ArrowClockwiseIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { QrCode, QrCodeOverlay } from '@/components/ui/qr-code'\n\nexport function Example() {\n  const [round, setRound] = React.useState(1)\n  const [expired, setExpired] = React.useState(true)\n\n  return (\n    <QrCode value={`https://example.com/login/${round}`} aria-label=\"Sign-in QR code\" className=\"size-48\">\n      {expired && (\n        <QrCodeOverlay>\n          <span className=\"text-sm font-medium text-glaze-n900\">This code has expired</span>\n          <Button\n            size=\"sm\"\n            onClick={() => {\n              setRound(round + 1)\n              setExpired(false)\n            }}\n          >\n            <ArrowClockwiseIcon size={14} weight=\"bold\" />\n            Refresh\n          </Button>\n        </QrCodeOverlay>\n      )}\n    </QrCode>\n  )\n}\n"
+    },
+    {
+      "path": "examples/qr-code/download.tsx",
+      "type": "registry:component",
+      "target": "components/examples/qr-code/download.tsx",
+      "content": "import * as React from 'react'\nimport { DownloadSimpleIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { QrCode } from '@/components/ui/qr-code'\nimport { downloadCodeImage } from '@/lib/code-image'\n\nexport function Example() {\n  const ref = React.useRef<HTMLDivElement>(null)\n\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <QrCode ref={ref} value=\"WIFI:T:WPA;S:Cafe-Guest;P:latte2026;;\" aria-label=\"QR code for the café Wi-Fi\" />\n      <div className=\"flex gap-2\">\n        <Button\n          size=\"sm\"\n          variant=\"secondary\"\n          onClick={() => ref.current && downloadCodeImage(ref.current, 'wifi', { type: 'png' })}\n        >\n          <DownloadSimpleIcon size={14} weight=\"bold\" />\n          PNG\n        </Button>\n        <Button\n          size=\"sm\"\n          variant=\"secondary\"\n          onClick={() => ref.current && downloadCodeImage(ref.current, 'wifi', { type: 'svg' })}\n        >\n          <DownloadSimpleIcon size={14} weight=\"bold\" />\n          SVG\n        </Button>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

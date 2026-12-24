@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Microphone, MicrophoneSlash } from '@phosphor-icons/react'
+import { MicrophoneIcon, MicrophoneSlashIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   AiVoiceBar,
@@ -58,7 +58,7 @@ export function AiVoiceCard({
   defaultState = 'idle',
   onStateChange,
   duration,
-  hue = 'periwinkle',
+  hue = 'accent',
   size = 'w',
   tone = 'white',
   className,
@@ -103,10 +103,10 @@ export function AiVoiceCard({
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
+          <span className="truncate font-glaze-display text-base font-semibold">{title}</span>
           {modelLabel && (
             <span
-              className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-medium"
+              className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium"
               style={{ backgroundColor: pillBg, color: theme.soft }}
             >
               {modelLabel}
@@ -120,7 +120,7 @@ export function AiVoiceCard({
           aria-pressed={isMuted}
           onClick={handleMuteToggle}
           className={cn(
-            'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+            'glaze-hit-area inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
             PRESS_CLASS,
           )}
           style={{
@@ -129,9 +129,9 @@ export function AiVoiceCard({
           }}
         >
           {isMuted ? (
-            <MicrophoneSlash size={15} weight="duotone" />
+            <MicrophoneSlashIcon size={15} weight="duotone" />
           ) : (
-            <Microphone size={15} weight="fill" />
+            <MicrophoneIcon size={15} weight="fill" />
           )}
         </button>
       </div>

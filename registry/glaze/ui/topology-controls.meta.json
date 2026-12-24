@@ -1,0 +1,57 @@
+{
+  "title": "TopologyControls",
+  "cnTitle": "拓扑工具栏",
+  "category": "topology",
+  "kind": "topology",
+  "description": {
+    "zh": "拓扑图的工具栏、图例和缩略图。",
+    "en": "Toolbar, legend, and minimap controls for the topology canvas."
+  },
+  "parts": [
+    "TopologyToolbar",
+    "TopologyToolbarGroup",
+    "TopologyToolbarSeparator",
+    "TopologyToolbarButton",
+    "TopologyToolbarSearch",
+    "TopologyToolbarStatusFilter",
+    "TopologyToolbarDirectionToggle",
+    "TopologyToolbarFlowToggle",
+    "TopologyToolbarDensityToggle",
+    "TopologyToolbarCollapseToggle",
+    "TopologyToolbarZoom",
+    "TopologyLegend",
+    "TopologyLegendItem",
+    "TopologyMinimap"
+  ],
+  "dataAttributes": [],
+  "cssVars": [
+    "--glaze-shadow-overlay"
+  ],
+  "whenToUse": [
+    {
+      "zh": "在拓扑图中搜索节点、筛选状态或调整视图",
+      "en": "Find nodes, filter by status, or adjust the topology view"
+    },
+    {
+      "zh": "将同一个搜索词传给 TopologyToolbarSearch 的 value 和 TopologyCanvas 的 searchQuery",
+      "en": "Pass the same query to the value prop of TopologyToolbarSearch and the searchQuery prop of TopologyCanvas"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter",
+      "zh": "在搜索框中跳到下一个匹配节点",
+      "en": "In the search field, jump to the next matching node"
+    },
+    {
+      "key": "Shift + Enter",
+      "zh": "在搜索框中跳到上一个匹配节点",
+      "en": "In the search field, jump to the previous matching node"
+    },
+    {
+      "key": "Esc",
+      "zh": "取消选中。焦点在有内容的搜索框内时，先清空搜索词",
+      "en": "Clear the selection. In a nonempty search field, clear the query first"
+    }
+  ]
+}

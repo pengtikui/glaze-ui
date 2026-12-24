@@ -1,0 +1,13 @@
+{
+  "code": "T6",
+  "componentName": "FileListCard",
+  "name": {
+    "zh": "最近文件",
+    "en": "Recent Files"
+  },
+  "slots": {
+    "zh": "文件类型图标 · 体积时间",
+    "en": "File type icons · file sizes and timestamps"
+  },
+  "domain": "workspace"
+}

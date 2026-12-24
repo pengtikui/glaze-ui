@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Check } from '@phosphor-icons/react'
+import { CheckIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { useTileTheme } from '@/components/ui/tile'
 import { alpha, HUE_PALETTES, type Hue } from '@/lib/tokens'
@@ -176,7 +176,7 @@ export function StepperIndicator({
       }}
       {...props}
     >
-      {children ?? (status === 'complete' ? <Check size={13} weight="bold" /> : value + 1)}
+      {children ?? (status === 'complete' ? <CheckIcon size={13} weight="bold" /> : value + 1)}
     </span>
   )
 }

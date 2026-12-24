@@ -1,0 +1,13 @@
+{
+  "code": "W26",
+  "componentName": "AiApprovalCard",
+  "name": {
+    "zh": "操作审批",
+    "en": "Agent Approval"
+  },
+  "slots": {
+    "zh": "风险等级 · 命令预览 · 批准/拒绝",
+    "en": "Risk level · command preview · approve/reject buttons"
+  },
+  "domain": "ai"
+}

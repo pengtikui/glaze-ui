@@ -1,0 +1,13 @@
+{
+  "code": "F23",
+  "componentName": "DepartureBoardCard",
+  "name": {
+    "zh": "航班翻牌屏",
+    "en": "Departure Board"
+  },
+  "slots": {
+    "zh": "时间与航班 · 目的地 · 登机口 · 状态",
+    "en": "Time and flight · destination · gate · remark"
+  },
+  "domain": "travel"
+}

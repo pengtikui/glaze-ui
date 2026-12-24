@@ -1,0 +1,33 @@
+{
+  "slug": "support-inbox",
+  "exportName": "SupportInboxPage",
+  "index": "26",
+  "title": {
+    "zh": "客服会话",
+    "en": "Support Inbox"
+  },
+  "badge": "CHAT.CARE",
+  "tone": "sky",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "app",
+  "fullBleed": true,
+  "description": {
+    "zh": "会话队列、聊天与客户资料三栏。",
+    "en": "Queue, conversation, and customer details side by side."
+  },
+  "highlights": [
+    {
+      "zh": "待接入会话显示等待时长",
+      "en": "Waiting time on every queued chat"
+    },
+    {
+      "zh": "快捷回复与内部备注",
+      "en": "Quick replies and internal notes"
+    },
+    {
+      "zh": "客户资料和订单同屏",
+      "en": "Profile and orders on the same screen"
+    }
+  ]
+}

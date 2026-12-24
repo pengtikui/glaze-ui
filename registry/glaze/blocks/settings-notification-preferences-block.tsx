@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ChatText, DeviceMobile, EnvelopeSimple, Moon, type Icon } from '@phosphor-icons/react'
+import { ChatTextIcon, DeviceMobileIcon, EnvelopeSimpleIcon, MoonIcon, type Icon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -10,11 +10,20 @@ import { useToast } from '@/components/ui/toast'
 
 export interface SettingsNotificationPreferencesBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'defaultValue' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Heading above the topic rows */
   title?: string
+  /** Delivery channels, one checkbox column each */
   channels?: NotificationChannel[]
+  /** Topic groups, one row per topic */
   groups?: NotificationTopicGroup[]
   /** Channel IDs turned on for each topic ID */
   defaultValue?: Record<string, string[]>
+  /** Whether quiet hours start switched on */
+  defaultQuietHours?: boolean
+  /** Hour quiet hours begin at to start with, as `HH:00` */
+  defaultQuietFrom?: string
+  /** Hour quiet hours end at to start with, as `HH:00` */
+  defaultQuietTo?: string
   /** Called with all settings when saved */
   onSave?: (preferences: NotificationPreferences) => void
 }
@@ -22,10 +31,12 @@ export interface SettingsNotificationPreferencesBlockProps
 export interface NotificationChannel {
   id: string
   label: string
+  /** Phosphor icon shown above the column */
   icon: Icon
 }
 
 export interface NotificationTopicGroup {
+  /** Group name; also the key of the group, so it has to be unique */
   label: string
   topics: {
     id: string
@@ -36,17 +47,20 @@ export interface NotificationTopicGroup {
 }
 
 export interface NotificationPreferences {
+  /** Channel IDs turned on for each topic ID */
   topics: Record<string, string[]>
   /** Whether notifications are held during quiet hours */
   quietHours: boolean
+  /** Hour quiet hours begin, as `HH:00` */
   quietFrom: string
+  /** Hour quiet hours end, as `HH:00` */
   quietTo: string
 }
 
 const DEFAULT_CHANNELS: NotificationChannel[] = [
-  { id: 'app', label: '应用', icon: DeviceMobile },
-  { id: 'email', label: '邮件', icon: EnvelopeSimple },
-  { id: 'sms', label: '短信', icon: ChatText },
+  { id: 'app', label: '应用', icon: DeviceMobileIcon },
+  { id: 'email', label: '邮件', icon: EnvelopeSimpleIcon },
+  { id: 'sms', label: '短信', icon: ChatTextIcon },
 ]
 
 const DEFAULT_GROUPS: NotificationTopicGroup[] = [
@@ -87,6 +101,9 @@ export function SettingsNotificationPreferencesBlock({
   channels = DEFAULT_CHANNELS,
   groups = DEFAULT_GROUPS,
   defaultValue = DEFAULT_VALUE,
+  defaultQuietHours = true,
+  defaultQuietFrom = '22:00',
+  defaultQuietTo = '08:00',
   onSave,
   className,
   ...props
@@ -94,9 +111,9 @@ export function SettingsNotificationPreferencesBlock({
   const toast = useToast()
   const initial: NotificationPreferences = {
     topics: defaultValue,
-    quietHours: true,
-    quietFrom: '22:00',
-    quietTo: '08:00',
+    quietHours: defaultQuietHours,
+    quietFrom: defaultQuietFrom,
+    quietTo: defaultQuietTo,
   }
   const [saved, setSaved] = React.useState(initial)
   const [draft, setDraft] = React.useState(initial)
@@ -172,7 +189,7 @@ export function SettingsNotificationPreferencesBlock({
 
       <Tile className="min-h-0 flex-row flex-wrap items-center gap-4 p-6">
         <label className="flex flex-1 cursor-pointer items-center gap-3 whitespace-nowrap">
-          <Moon size={20} weight="duotone" aria-hidden />
+          <MoonIcon size={20} weight="duotone" aria-hidden />
           <span className="text-base font-medium">免打扰</span>
           <Switch
             checked={draft.quietHours}

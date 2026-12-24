@@ -2,18 +2,140 @@
 
 > Segmented verification code input with paste support.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/otp-field`
+- Import from: `@/components/ui/otp-field`
+- Exports: `OTPField`, `OTPFieldInput`, `OTPFieldSeparator`
+- Built on: `@base-ui/react/otp-field` ([Base UI docs](https://base-ui.com/react/components/otp-field.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/otp-field.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/otp-field-demo.json
 
-```bash
-npx shadcn@latest add @glaze/otp-field
+## Usage
+
+```tsx
+import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
+
+export function Example() {
+  return (
+    <OTPField length={6} defaultValue="482">
+      <OTPFieldInput />
+      <OTPFieldInput />
+      <OTPFieldInput />
+      <OTPFieldSeparator />
+      <OTPFieldInput />
+      <OTPFieldInput />
+      <OTPFieldInput />
+    </OTPField>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/otp-field.json`
-- **Import Path**: `@/components/ui/otp-field`
-- **Exports**: `OTPField`, `OTPFieldInput`, `OTPFieldSeparator`
-- **Base UI Primitive**: `@base-ui/react/otp-field` ([Base UI Docs](https://base-ui.com/react/components/otp-field))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`
+## Examples
+
+### Verification state
+
+```tsx
+import * as React from 'react'
+import { HueTag } from '@/components/ui/hue-tag'
+import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
+
+export function Example() {
+  const [code, setCode] = React.useState('')
+  const valid = code === '123456'
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <OTPField length={6} value={code} onValueChange={setCode}>
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldSeparator />
+        <OTPFieldInput />
+        <OTPFieldInput />
+        <OTPFieldInput />
+      </OTPField>
+      {code.length === 6 && (
+        <HueTag hue={valid ? 'mint' : 'coral'} size="sm">
+          {valid ? 'Verified' : 'Incorrect code'}
+        </HueTag>
+      )}
+    </div>
+  )
+}
+```
+
+### Length and separators
+
+Match length to the number of OTPFieldInput slots and insert OTPFieldSeparator wherever needed.
+
+```tsx
+import * as React from 'react'
+import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <OTPField length={4}>
+        {Array.from({ length: 4 }, (_, i) => (
+          <OTPFieldInput key={i} />
+        ))}
+      </OTPField>
+      <OTPField length={8}>
+        {Array.from({ length: 8 }, (_, i) => (
+          <React.Fragment key={i}>
+            {i === 4 && <OTPFieldSeparator />}
+            <OTPFieldInput />
+          </React.Fragment>
+        ))}
+      </OTPField>
+    </div>
+  )
+}
+```
+
+### Masked and disabled
+
+```tsx
+import { OTPField, OTPFieldInput } from '@/components/ui/otp-field'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <OTPField length={4} mask defaultValue="7391">
+        {Array.from({ length: 4 }, (_, i) => (
+          <OTPFieldInput key={i} />
+        ))}
+      </OTPField>
+      <OTPField length={6} disabled defaultValue="604218">
+        {Array.from({ length: 6 }, (_, i) => (
+          <OTPFieldInput key={i} />
+        ))}
+      </OTPField>
+    </div>
+  )
+}
+```
+
+### White surface and custom separator
+
+Set surface="white" on OTPField over the page background or pastel tiles; OTPFieldSeparator supports custom characters.
+
+```tsx
+import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
+
+export function Example() {
+  return (
+    <OTPField length={6} surface="white" defaultValue="518">
+      <OTPFieldInput />
+      <OTPFieldInput />
+      <OTPFieldInput />
+      <OTPFieldSeparator>-</OTPFieldSeparator>
+      <OTPFieldInput />
+      <OTPFieldInput />
+      <OTPFieldInput />
+    </OTPField>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,8 +143,8 @@ npx shadcn@latest add @glaze/otp-field
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [PasswordField](/llms/components/password-field.md) | Sign-in passwords and other variable-length secrets |
-| [Input](/llms/components/input.md) | Plain variable-length text |
+| [PasswordField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/password-field.md) | Sign-in passwords and other variable-length secrets |
+| [Input](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/input.md) | Plain variable-length text |
 
 ## Keyboard & Reduced Motion
 
@@ -36,7 +158,7 @@ npx shadcn@latest add @glaze/otp-field
 
 ### OTPField
 
-Extends: `React.ComponentProps<typeof BaseOTPField.Root>`
+Also takes the props of [Base UI OTPField.Root](https://base-ui.com/react/components/otp-field.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -44,87 +166,15 @@ Extends: `React.ComponentProps<typeof BaseOTPField.Root>`
 
 ### OTPFieldInput
 
-Extends: `React.ComponentProps<typeof BaseOTPField.Input>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI OTPField.Input](https://base-ui.com/react/components/otp-field.md).
 
 ### OTPFieldSeparator
 
-Extends: `React.ComponentProps<typeof BaseOTPField.Separator>`
+Also takes the props of [Base UI OTPField.Separator](https://base-ui.com/react/components/otp-field.md).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-filled` | Present when the slot contains a character |
 | `data-focused` | Present when the slot is focused |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { OTPField as BaseOTPField } from '@base-ui/react/otp-field'
-import { cn } from 'cn'
-
-export interface OTPFieldProps extends React.ComponentProps<typeof BaseOTPField.Root> {
-  /** Slot background: soft on white cards, white on the page background */
-  surface?: 'soft' | 'white'
-}
-
-const OTPFieldSurfaceContext = React.createContext<'soft' | 'white'>('soft')
-
-/** One-time code input root; put one OTPFieldInput per digit inside, and OTPFieldSeparator where a separator is needed. */
-export function OTPField({ surface = 'soft', className, ...props }: OTPFieldProps) {
-  return (
-    <OTPFieldSurfaceContext.Provider value={surface}>
-      <BaseOTPField.Root
-        data-slot="otp-field"
-        className={cn('inline-flex max-w-full items-center gap-2', className)}
-        {...props}
-      />
-    </OTPFieldSurfaceContext.Provider>
-  )
-}
-
-export function OTPFieldInput({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseOTPField.Input>) {
-  const surface = React.useContext(OTPFieldSurfaceContext)
-  return (
-    <BaseOTPField.Input
-      data-slot="otp-field-input"
-      className={cn(
-        'h-12 w-11 min-w-0 rounded-inner border-0 text-center font-glaze-display text-base font-semibold text-glaze-n900 tabular-nums outline-none',
-        surface === 'white'
-          ? 'bg-glaze-n0 shadow-glaze-subtle hover:bg-glaze-n25'
-          : 'bg-glaze-n25 hover:bg-glaze-n150',
-        'transition-[background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        'focus:bg-glaze-n0 focus:ring-2 focus:ring-inset focus:ring-glaze-accent-500',
-        'data-filled:bg-glaze-accent-100/60 data-filled:text-glaze-accent-900',
-        'data-disabled:opacity-45',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function OTPFieldSeparator({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseOTPField.Separator>) {
-  return (
-    <BaseOTPField.Separator
-      data-slot="otp-field-separator"
-      className={cn('px-0.5 text-base font-semibold text-glaze-n300', className)}
-      {...props}
-    >
-      {children ?? '·'}
-    </BaseOTPField.Separator>
-  )
-}
-```

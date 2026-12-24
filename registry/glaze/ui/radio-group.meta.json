@@ -1,0 +1,63 @@
+{
+  "title": "RadioGroup",
+  "cnTitle": "单选框组",
+  "category": "selection",
+  "kind": "base-ui",
+  "baseUiSlug": "radio-group",
+  "baseUiPackage": "@base-ui/react/radio-group",
+  "description": {
+    "zh": "一组单选项。",
+    "en": "Group of mutually exclusive radio options."
+  },
+  "parts": [
+    "RadioGroup"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-disabled",
+      "zh": "整组禁用状态",
+      "en": "Present when the entire group is disabled"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "2–6 个互斥表单选项，希望全部平铺可见并可附带说明",
+      "en": "2–6 mutually exclusive form options that should remain visible with optional descriptions"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "select",
+      "zh": "选项超过 6 个，需要收进下拉列表节省空间",
+      "en": "More than 6 options that should collapse into a dropdown"
+    },
+    {
+      "slug": "segmented-control",
+      "zh": "工具栏或卡片头部的紧凑即时切换",
+      "en": "Compact instant switching in toolbars or card headers"
+    },
+    {
+      "slug": "checkbox-group",
+      "zh": "允许同时勾选多项",
+      "en": "Allowing multiple options to be checked at once"
+    },
+    {
+      "slug": "questionnaire",
+      "zh": "连续问几道题，一次只显示一题",
+      "en": "Several questions in a row, shown one at a time"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "↑ / ↓ / ← / →",
+      "zh": "在组内切换单选项",
+      "en": "Move between radio options in the group"
+    },
+    {
+      "key": "Space",
+      "zh": "选中当前聚焦项",
+      "en": "Select the focused option"
+    }
+  ]
+}

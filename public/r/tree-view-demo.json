@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree-view-demo",
+  "type": "registry:component",
+  "title": "TreeView examples",
+  "description": "Usage examples for TreeView: basic usage; Checkbox selection; Controlled expansion and custom icons.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/hue-tag",
+    "@glaze/tree-view"
+  ],
+  "categories": [
+    "examples",
+    "data"
+  ],
+  "files": [
+    {
+      "path": "examples/tree-view/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tree-view/usage.tsx",
+      "content": "import {\n  TreeView,\n  TreeViewItem,\n  TreeViewItemContent,\n  TreeViewItemTrigger,\n} from '@/components/ui/tree-view'\n\nexport function Example() {\n  return (\n    <TreeView defaultValue=\"src/button.tsx\" defaultExpanded={['src']}>\n      <TreeViewItem value=\"src\" branch>\n        <TreeViewItemTrigger>src</TreeViewItemTrigger>\n        <TreeViewItemContent>\n          <TreeViewItem value=\"src/button.tsx\">\n            <TreeViewItemTrigger>button.tsx</TreeViewItemTrigger>\n          </TreeViewItem>\n        </TreeViewItemContent>\n      </TreeViewItem>\n    </TreeView>\n  )\n}\n"
+    },
+    {
+      "path": "examples/tree-view/with-checkboxes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tree-view/with-checkboxes.tsx",
+      "content": "import * as React from 'react'\nimport {\n  TreeView,\n  TreeViewCheckbox,\n  TreeViewItem,\n  TreeViewItemContent,\n  TreeViewItemTrigger,\n} from '@/components/ui/tree-view'\n\nexport function Example() {\n  const [checked, setChecked] = React.useState<Record<string, boolean>>({\n    'perm/read': true,\n    'perm/write': true,\n  })\n  return (\n    <TreeView defaultExpanded={['perm']}>\n      <TreeViewItem value=\"perm\" branch>\n        <TreeViewItemTrigger>Project permissions</TreeViewItemTrigger>\n        <TreeViewItemContent>\n          <TreeViewItem value=\"perm/read\">\n            <TreeViewItemTrigger hideIcon>\n              <TreeViewCheckbox\n                checked={Boolean(checked['perm/read'])}\n                onCheckedChange={(v) => setChecked((p) => ({ ...p, 'perm/read': Boolean(v) }))}\n              />\n              <span>View only</span>\n            </TreeViewItemTrigger>\n          </TreeViewItem>\n          <TreeViewItem value=\"perm/write\">\n            <TreeViewItemTrigger hideIcon>\n              <TreeViewCheckbox\n                checked={Boolean(checked['perm/write'])}\n                onCheckedChange={(v) => setChecked((p) => ({ ...p, 'perm/write': Boolean(v) }))}\n              />\n              <span>Edit settings</span>\n            </TreeViewItemTrigger>\n          </TreeViewItem>\n        </TreeViewItemContent>\n      </TreeViewItem>\n    </TreeView>\n  )\n}\n"
+    },
+    {
+      "path": "examples/tree-view/controlled-and-custom-icons.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tree-view/controlled-and-custom-icons.tsx",
+      "content": "import * as React from 'react'\nimport { FolderSimpleIcon, PulseIcon, ShieldCheckIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport {\n  TreeView,\n  TreeViewItem,\n  TreeViewItemContent,\n  TreeViewItemTrigger,\n} from '@/components/ui/tree-view'\n\nexport function Example() {\n  const [selectedId, setSelectedId] = React.useState('svc/gateway')\n  const [expandedIds, setExpandedIds] = React.useState(['svc', 'svc/edge'])\n\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <div className=\"flex gap-2\">\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => setExpandedIds(['svc', 'svc/edge'])}>Expand all</Button>\n        <Button size=\"sm\" variant=\"ghost\" onClick={() => setExpandedIds([])}>Collapse all</Button>\n      </div>\n      <TreeView\n        value={selectedId}\n        onValueChange={setSelectedId}\n        expanded={expandedIds}\n        onExpandedChange={setExpandedIds}\n      >\n        <TreeViewItem value=\"svc\" branch>\n          <TreeViewItemTrigger icon={<FolderSimpleIcon size={15} />}>Cluster services</TreeViewItemTrigger>\n          <TreeViewItemContent>\n            <TreeViewItem value=\"svc/edge\" branch>\n              <TreeViewItemTrigger icon={<PulseIcon size={15} />}>Edge layer</TreeViewItemTrigger>\n              <TreeViewItemContent>\n                <TreeViewItem value=\"svc/gateway\">\n                  <TreeViewItemTrigger icon={<ShieldCheckIcon size={15} />}>\n                    <span>api-gateway</span>\n                    <HueTag hue=\"mint\" size=\"xs\" className=\"ml-auto\">Healthy</HueTag>\n                  </TreeViewItemTrigger>\n                </TreeViewItem>\n              </TreeViewItemContent>\n            </TreeViewItem>\n          </TreeViewItemContent>\n        </TreeViewItem>\n      </TreeView>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

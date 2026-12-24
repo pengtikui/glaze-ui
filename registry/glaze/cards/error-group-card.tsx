@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Check } from '@phosphor-icons/react'
+import { CheckIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { SparkChart } from '@/components/ui/spark-chart'
@@ -7,9 +7,11 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
 export interface ErrorGroupCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
-  /** Time range of the counts */
+  /** Time range of the counts, e.g. 24 hours; omit to hide it */
   range?: string
+  /** Error groups; those marked as resolved are removed from the list */
   groups: ErrorGroup[]
   /** Called when a group is marked as resolved */
   onResolve?: (group: ErrorGroup) => void
@@ -32,7 +34,7 @@ export interface ErrorGroup {
 
 export function ErrorGroupCard({
   title = '未解决的错误',
-  range = '24 小时',
+  range,
   groups,
   onResolve,
   size = 'l',
@@ -51,7 +53,7 @@ export function ErrorGroupCard({
           <span className="text-lg font-semibold">{title}</span>
           <span className="text-sm text-(--tile-soft)">{open.length}</span>
         </span>
-        <span className="text-sm text-(--tile-soft)">{range}</span>
+        {range && <span className="text-sm text-(--tile-soft)">{range}</span>}
       </div>
 
       {open.length === 0 ? (
@@ -81,7 +83,7 @@ export function ErrorGroupCard({
                   onResolve?.(group)
                 }}
               >
-                <Check size={14} weight="bold" />
+                <CheckIcon size={14} weight="bold" />
               </Button>
             </li>
           ))}

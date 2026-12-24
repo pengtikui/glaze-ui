@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Fan, Lamp, LockKey, Television } from '@phosphor-icons/react'
+import { FanIcon, LampIcon, LockKeyIcon, TelevisionIcon } from '@phosphor-icons/react'
 import MoonIcon from 'kubai-icons-react/icons/moon'
 import ShieldIcon from 'kubai-icons-react/icons/shield'
 import SunIcon from 'kubai-icons-react/icons/sun'
@@ -282,10 +282,10 @@ export function SmartHomeDemoPage() {
           tone="aqua"
           label="快捷操作"
           actions={[
-            { id: 'a1', label: '全屋关灯', icon: <Lamp size={16} />, hue: 'accent', onClick: () => { setLightLevel(0); toast({ title: '已关闭全屋灯光', status: 'info' }) } },
-            { id: 'a2', label: '新风强排', icon: <Fan size={16} />, hue: 'accent', onClick: () => toast({ title: '新风强排已开启，15 分钟后关闭', status: 'normal' }) },
-            { id: 'a3', label: '影院模式', icon: <Television size={16} />, hue: 'accent', onClick: () => handleScene('movie') },
-            { id: 'a4', label: '锁门', icon: <LockKey size={16} />, hue: 'accent', onClick: () => toast({ title: '入户门已反锁', status: 'normal' }) },
+            { id: 'a1', label: '全屋关灯', icon: <LampIcon size={16} />, hue: 'accent', onClick: () => { setLightLevel(0); toast({ title: '已关闭全屋灯光', status: 'info' }) } },
+            { id: 'a2', label: '新风强排', icon: <FanIcon size={16} />, hue: 'accent', onClick: () => toast({ title: '新风强排已开启，15 分钟后关闭', status: 'normal' }) },
+            { id: 'a3', label: '影院模式', icon: <TelevisionIcon size={16} />, hue: 'accent', onClick: () => handleScene('movie') },
+            { id: 'a4', label: '锁门', icon: <LockKeyIcon size={16} />, hue: 'accent', onClick: () => toast({ title: '入户门已反锁', status: 'normal' }) },
           ]}
         />
 

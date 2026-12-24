@@ -1,12 +1,12 @@
 import * as React from 'react'
 import {
-  ArrowRight,
-  BookOpen,
-  Cube,
-  House,
-  Layout,
-  Robot,
-  Stack,
+  ArrowRightIcon,
+  BookOpenIcon,
+  CubeIcon,
+  HouseIcon,
+  LayoutIcon,
+  RobotIcon,
+  StackIcon,
 } from '@phosphor-icons/react'
 import {
   Command,
@@ -78,12 +78,12 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
   }
 
   const iconFor = (group: SearchGroupKey, id: string) => {
-    if (id === 'doc-ai') return <Robot size={15} className="text-glaze-n600" />
-    if (group === 'docs') return <BookOpen size={15} className="text-glaze-n600" />
-    if (group === 'components') return <Cube size={15} className="text-glaze-n600" />
-    if (group === 'cards') return <Stack size={15} className="text-glaze-n600" />
-    if (group === 'blocks') return <Layout size={15} className="text-glaze-n600" />
-    return <House size={15} className="text-glaze-n600" />
+    if (id === 'doc-ai') return <RobotIcon size={15} className="text-glaze-n600" />
+    if (group === 'docs') return <BookOpenIcon size={15} className="text-glaze-n600" />
+    if (group === 'components') return <CubeIcon size={15} className="text-glaze-n600" />
+    if (group === 'cards') return <StackIcon size={15} className="text-glaze-n600" />
+    if (group === 'blocks') return <LayoutIcon size={15} className="text-glaze-n600" />
+    return <HouseIcon size={15} className="text-glaze-n600" />
   }
 
   const hasQuery = query.trim().length > 0
@@ -113,7 +113,7 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
         <HueTag tone="neutral" size="xs" className="text-2xs">
           {ui.search.groups[item.group]}
         </HueTag>
-        <ArrowRight size={13} className="text-glaze-n500" />
+        <ArrowRightIcon size={13} className="text-glaze-n500" />
       </div>
     </CommandItem>
   )

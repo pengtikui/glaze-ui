@@ -2,17 +2,55 @@
 
 > One-dimensional barcode in Code 128, EAN-13, and other formats.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/barcode`
+- Import from: `@/components/ui/barcode`
+- Exports: `Barcode`, `BarcodeBars`, `BarcodeValue`
+- npm dependencies: `cn`, `etiket`
+- Registry dependencies: `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/barcode.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/barcode-demo.json
 
-```bash
-npx shadcn@latest add @glaze/barcode
+## Usage
+
+```tsx
+import { Barcode } from '@/components/ui/barcode'
+
+export function Example() {
+  return <Barcode value="SF1428865309217" aria-label="Tracking number SF1428865309217" />
+}
 ```
 
-- **Registry JSON**: `/r/barcode.json`
-- **Import Path**: `@/components/ui/barcode`
-- **Exports**: `Barcode`, `BarcodeBars`, `BarcodeValue`
-- **NPM Dependencies**: `cn`, `etiket`
-- **Registry Dependencies**: `@glaze/style`
+## Examples
+
+### Product barcode
+
+EAN-13 Pass 12 or 13 digits; the check digit is filled in for you.
+
+```tsx
+import { Barcode } from '@/components/ui/barcode'
+
+export function Example() {
+  return <Barcode format="ean13" value="690123456789" aria-label="Product barcode" />
+}
+```
+
+### Size
+
+Set the size with className; use BarcodeBars alone to leave out the text below.
+
+```tsx
+import { Barcode, BarcodeBars } from '@/components/ui/barcode'
+
+export function Example() {
+  return (
+    <div className="flex flex-col items-center gap-5">
+      <Barcode value="A-2041" className="w-72" />
+      <Barcode value="A-2041" className="w-40">
+        <BarcodeBars />
+      </Barcode>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,14 +59,14 @@ npx shadcn@latest add @glaze/barcode
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [QrCode](/llms/components/qr-code.md) | People scan it with a phone, or it holds a link |
-| [MatrixCode](/llms/components/matrix-code.md) | There is little room for a lot of content |
+| [QrCode](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/qr-code.md) | People scan it with a phone, or it holds a link |
+| [MatrixCode](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/matrix-code.md) | There is little room for a lot of content |
 
 ## API Reference
 
 ### Barcode
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -37,172 +75,28 @@ Extends: `React.ComponentProps<'div'>`
 
 ### BarcodeBars
 
-Extends: `React.ComponentProps<'svg'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<svg>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg).
 
 ### BarcodeValue
 
-Extends: `React.ComponentProps<'span'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
-Inherits standard Base UI / HTML element props.
+### Types
 
-### Supporting Types
+**`BarcodeContextValue`**
 
-#### `BarcodeContextValue`
-
-| Property | Type | Required |
+| Field | Type | Required |
 | --- | --- | --- |
 | `value` | `string` | Yes |
 | `format` | `BarcodeFormat` | Yes |
 | `code` | `{ width: number; path: string }` | Yes |
 | `label` | `string` | Yes |
 
-### Data Attributes (Base UI State)
+- `BarcodeFormat` = `BarcodeType`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-format` | Barcode format |
 | `data-invalid` | Present when the content does not fit the format |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { encodeBars, type BarcodeType } from 'etiket/barcode'
-import { cn } from 'cn'
-
-export type BarcodeFormat = BarcodeType
-
-export interface BarcodeProps extends React.ComponentProps<'div'> {
-  /** Content of the barcode; each format accepts its own characters and length */
-  value: string
-  /** Barcode standard: code128 for any text, ean13 / upca for retail goods, itf14 for cartons, gs1-128 for logistics */
-  format?: BarcodeFormat
-}
-
-interface BarcodeContextValue {
-  value: string
-  format: BarcodeFormat
-  code: { width: number; path: string }
-  label: string
-}
-
-const BarcodeContext = React.createContext<BarcodeContextValue | null>(null)
-
-function useBarcode() {
-  const context = React.useContext(BarcodeContext)
-  if (!context) throw new Error('Barcode parts must be used inside <Barcode>.')
-  return context
-}
-
-/** Retail codes accept the number without its last digit; print the complete one. */
-function getPrintedValue(value: string, format: BarcodeFormat) {
-  const length = format === 'ean13' ? 13 : format === 'ean8' ? 8 : format === 'upca' ? 12 : null
-  if (length === null) return value
-  let digits = value
-  if (digits.length === length - 1) {
-    const sum = [...digits].reduceRight(
-      (total, digit, index) => total + Number(digit) * ((digits.length - index) % 2 ? 3 : 1),
-      0,
-    )
-    digits += String((10 - (sum % 10)) % 10)
-  }
-  if (format === 'ean8') return `${digits.slice(0, 4)} ${digits.slice(4)}`
-  if (format === 'upca') {
-    return `${digits.slice(0, 1)} ${digits.slice(1, 6)} ${digits.slice(6, 11)} ${digits.slice(11)}`
-  }
-  return `${digits.slice(0, 1)} ${digits.slice(1, 7)} ${digits.slice(7)}`
-}
-
-/**
- * Linear barcode on a white plate, which scanners need in dark mode too. Set the size with `className`.
- * Shows the bars with their content below when children is omitted.
- */
-export function Barcode({
-  value,
-  format = 'code128',
-  className,
-  children,
-  'aria-label': ariaLabel = `条形码 ${value}`,
-  ...props
-}: BarcodeProps) {
-  const code = React.useMemo(() => {
-    try {
-      const widths = encodeBars(value, { type: format })
-      let x = 0
-      let path = ''
-      widths.forEach((width, index) => {
-        // Bars and spaces alternate, starting with a bar
-        if (index % 2 === 0) path += `M${x} 0h${width}v1h${-width}z`
-        x += width
-      })
-      return { width: x, path }
-    } catch {
-      return null
-    }
-  }, [value, format])
-
-  return (
-    <div
-      data-slot="barcode"
-      data-format={format}
-      data-invalid={code ? undefined : ''}
-      className={cn(
-        'light inline-flex h-24 w-60 max-w-full flex-col items-center justify-center gap-1.5 rounded-inner bg-glaze-n0 px-5 py-3 text-glaze-n900',
-        className,
-      )}
-      {...props}
-    >
-      {code ? (
-        <BarcodeContext.Provider value={{ value, format, code, label: ariaLabel }}>
-          {children ?? (
-            <>
-              <BarcodeBars />
-              <BarcodeValue />
-            </>
-          )}
-        </BarcodeContext.Provider>
-      ) : (
-        <span className="text-center text-xs text-glaze-n600">内容不符合这种条形码的格式</span>
-      )}
-    </div>
-  )
-}
-
-/** The bars. */
-export function BarcodeBars({ className, ...props }: React.ComponentProps<'svg'>) {
-  const { code, label } = useBarcode()
-  return (
-    <svg
-      data-slot="barcode-bars"
-      data-code="barcode"
-      role="img"
-      aria-label={label}
-      viewBox={`0 0 ${code.width} 1`}
-      preserveAspectRatio="none"
-      shapeRendering="crispEdges"
-      className={cn('min-h-0 w-full flex-1', className)}
-      {...props}
-    >
-      <path d={code.path} fill="currentColor" />
-    </svg>
-  )
-}
-
-/** Content of the barcode as text, grouped the way it is printed on goods. */
-export function BarcodeValue({ className, children, ...props }: React.ComponentProps<'span'>) {
-  const { value, format } = useBarcode()
-  return (
-    <span
-      data-slot="barcode-value"
-      // Already read out with the bars
-      aria-hidden="true"
-      className={cn('max-w-full shrink-0 truncate font-glaze-mono text-xs tracking-wide', className)}
-      {...props}
-    >
-      {children ?? getPrintedValue(value, format)}
-    </span>
-  )
-}
-```

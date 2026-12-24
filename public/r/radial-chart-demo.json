@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radial-chart-demo",
+  "type": "registry:component",
+  "title": "RadialChart examples",
+  "description": "Usage examples for RadialChart: basic usage; Gauge variants; Dark background; Custom range, arc angles, and gauge tooltip; Single stacked ring; Names on the rings.",
+  "registryDependencies": [
+    "@glaze/radial-chart"
+  ],
+  "categories": [
+    "examples",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "examples/radial-chart/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radial-chart/usage.tsx",
+      "content": "import { GaugeChart, RadialChart } from '@/components/ui/radial-chart'\n\nexport function Example() {\n  return <GaugeChart value={78} label=\"Bandwidth\" />\n}\n"
+    },
+    {
+      "path": "examples/radial-chart/gauge-variants.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radial-chart/gauge-variants.tsx",
+      "content": "import { GaugeChart } from '@/components/ui/radial-chart'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-3 gap-4\">\n      <GaugeChart value={92} variant=\"ring\" hue=\"mint\" label=\"Health\" unit=\"%\" subLabel=\"Excellent\" />\n      <GaugeChart value={68} variant=\"ring\" label=\"CPU load\" unit=\"%\" />\n      <GaugeChart value={88} variant=\"semicircle\" hue=\"coral\" label=\"Storage\" unit=\"%\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/radial-chart/dark-radial.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radial-chart/dark-radial.tsx",
+      "content": "import { RadialChart } from '@/components/ui/radial-chart'\n\nexport function Example() {\n  return (\n    <RadialChart\n      tone=\"ink\"\n      centerValue=\"91%\"\n      centerLabel=\"Q4 OKRs\"\n      showLegend\n      data={[\n        { name: 'Revenue', value: 96 },\n        { name: 'New customers', value: 92 },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/radial-chart/custom-arc-and-gauge.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radial-chart/custom-arc-and-gauge.tsx",
+      "content": "import { GaugeChart, RadialChart } from '@/components/ui/radial-chart'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-2 gap-6\">\n      <RadialChart\n        startAngle={225}\n        endAngle={-45}\n        max={500}\n        barSize={10}\n        centerValue=\"384 GB\"\n        centerLabel=\"Object storage\"\n        valueFormatter={(v) => `${v} / 500 GB`}\n        data={[\n          { name: 'US East', value: 410 },\n          { name: 'US West', value: 360 },\n        ]}\n      />\n      <GaugeChart\n        value={742}\n        max={850}\n        valueText=\"742\"\n        subLabel=\"Excellent\"\n        label=\"Security score\"\n        barSize={14}\n        showTooltip\n      />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/radial-chart/stacked.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radial-chart/stacked.tsx",
+      "content": "import { RadialChart } from '@/components/ui/radial-chart'\n\nexport function Example() {\n  return (\n    <RadialChart\n      stacked\n      showLegend\n      innerRadius=\"70%\"\n      barSize={18}\n      centerValue=\"68%\"\n      centerLabel=\"Used\"\n      data={[\n        { name: 'Photos', value: 34 },\n        { name: 'Apps', value: 22, hue: 'aqua' },\n        { name: 'System', value: 12, hue: 'peach' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/radial-chart/labels.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radial-chart/labels.tsx",
+      "content": "import { RadialChart } from '@/components/ui/radial-chart'\n\nexport function Example() {\n  return (\n    <RadialChart\n      className=\"h-64\"\n      showLabels\n      barSize={20}\n      startAngle={90}\n      endAngle={-180}\n      data={[\n        { name: 'Stand', value: 62, hue: 'aqua' },\n        { name: 'Exercise', value: 78, hue: 'mint' },\n        { name: 'Events', value: 91, hue: 'coral' },\n      ]}\n    />\n  )\n}\n"
+    }
+  ]
+}

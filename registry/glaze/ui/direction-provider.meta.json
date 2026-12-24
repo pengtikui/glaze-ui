@@ -1,0 +1,17 @@
+{
+  "title": "DirectionProvider",
+  "cnTitle": "文字方向",
+  "category": "layout",
+  "kind": "base-ui",
+  "baseUiSlug": "direction-provider",
+  "baseUiPackage": "@base-ui/react/direction-provider",
+  "description": {
+    "zh": "设置从左到右或从右到左（RTL）。",
+    "en": "Sets left-to-right (LTR) or right-to-left (RTL) reading direction."
+  },
+  "parts": [
+    "DirectionProvider"
+  ],
+  "dataAttributes": [],
+  "cssVars": []
+}

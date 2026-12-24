@@ -2,18 +2,59 @@
 
 > Picks a quarter or a range of quarters.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/quarter-picker`
+- Import from: `@/components/ui/quarter-picker`
+- Exports: `QuarterPicker`, `QuarterRangePicker`, `QuarterPickerTrigger`, `QuarterPickerValue`, `QuarterPickerContent`, `QuarterPickerPresets`, `QuarterPickerPreset`, `QuarterPickerClear`, `QuarterPickerCalendar`, `QuarterPickerHeader`, `QuarterPickerPrevious`, `QuarterPickerTitle`, `QuarterPickerNext`, `QuarterPickerGrid`, `QuarterPickerCell`
+- Built on: `@base-ui/react/popover` ([Base UI docs](https://base-ui.com/react/components/popover.md))
+- npm dependencies: `date-fns`
+- Registry dependencies: `@glaze/calendar`, `@glaze/date-picker`, `@glaze/date-picker-grid`, `@glaze/date-picker-root`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/quarter-picker.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/quarter-picker-demo.json
 
-```bash
-npx shadcn@latest add @glaze/quarter-picker
+## Usage
+
+```tsx
+import {
+  QuarterPicker,
+  QuarterPickerCalendar,
+  QuarterPickerContent,
+  QuarterPickerTrigger,
+} from '@/components/ui/quarter-picker'
+
+export function Example() {
+  return (
+    <QuarterPicker defaultValue={new Date(2026, 9, 1)}>
+      <QuarterPickerTrigger className="w-52" />
+      <QuarterPickerContent>
+        <QuarterPickerCalendar />
+      </QuarterPickerContent>
+    </QuarterPicker>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/quarter-picker.json`
-- **Import Path**: `@/components/ui/quarter-picker`
-- **Exports**: `QuarterPicker`, `QuarterRangePicker`, `QuarterPickerTrigger`, `QuarterPickerValue`, `QuarterPickerContent`, `QuarterPickerPresets`, `QuarterPickerPreset`, `QuarterPickerClear`, `QuarterPickerCalendar`, `QuarterPickerHeader`, `QuarterPickerPrevious`, `QuarterPickerTitle`, `QuarterPickerNext`, `QuarterPickerGrid`, `QuarterPickerCell`
-- **Base UI Primitive**: `@base-ui/react/popover` ([Base UI Docs](https://base-ui.com/react/components/popover))
-- **NPM Dependencies**: `date-fns`
-- **Registry Dependencies**: `@glaze/calendar`, `@glaze/date-picker`, `@glaze/date-picker-grid`, `@glaze/date-picker-root`
+## Examples
+
+### A range of quarters
+
+Click twice in QuarterRangePicker for the start and end.
+
+```tsx
+import * as React from 'react'
+import { type DateRange, QuarterPickerCalendar, QuarterRangePicker } from '@/components/ui/quarter-picker'
+
+export function Example() {
+  const [range, setRange] = React.useState<DateRange | null>({
+    from: new Date(2026, 3, 1),
+    to: new Date(2026, 8, 30),
+  })
+
+  return (
+    <QuarterRangePicker value={range} onValueChange={setRange} accent="aqua">
+      <QuarterPickerCalendar surface="card" size="md" />
+    </QuarterRangePicker>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,8 +62,8 @@ npx shadcn@latest add @glaze/quarter-picker
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [MonthPicker](/llms/components/month-picker.md) | Whole months |
-| [YearPicker](/llms/components/year-picker.md) | Years |
+| [MonthPicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/month-picker.md) | Whole months |
+| [YearPicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/year-picker.md) | Years |
 
 ## Keyboard & Reduced Motion
 
@@ -38,7 +79,7 @@ npx shadcn@latest add @glaze/quarter-picker
 
 ### QuarterPicker
 
-Extends: `React.ComponentProps<typeof Popover.Root>`
+Also takes the props of [Base UI Popover.Root](https://base-ui.com/react/components/popover.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -54,7 +95,7 @@ Extends: `React.ComponentProps<typeof Popover.Root>`
 
 ### QuarterRangePicker
 
-Extends: `React.ComponentProps<typeof Popover.Root>`
+Also takes the props of [Base UI Popover.Root](https://base-ui.com/react/components/popover.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -69,17 +110,17 @@ Extends: `React.ComponentProps<typeof Popover.Root>`
 
 ### QuarterPickerTrigger
 
-Extends: `Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'>`
+Also takes the props of [PopoverTrigger](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/popover.md). Narrowed as `Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `surface?` | `DatePickerSurface` | `'soft'` | Background: soft on white cards, white on the page background |
 | `size?` | `DatePickerSize` | `'md'` | Height: sm 36px, md 40px |
-| `className?` | `string` | — | — |
+| `className?` | `string` | — | Classes of the trigger button |
 
 ### QuarterPickerValue
 
-Extends: `Omit<React.ComponentProps<'span'>, 'children'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span). Narrowed as `Omit<React.ComponentProps<'span'>, 'children'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -88,17 +129,15 @@ Extends: `Omit<React.ComponentProps<'span'>, 'children'>`
 
 ### QuarterPickerContent
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### QuarterPickerPresets
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### QuarterPickerPreset
 
-Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button). Narrowed as `Omit<React.ComponentProps<'button'>, 'value'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -107,13 +146,11 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
 
 ### QuarterPickerClear
 
-Extends: `React.ComponentProps<'button'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
 ### QuarterPickerCalendar
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -125,31 +162,23 @@ Extends: `React.ComponentProps<'div'>`
 
 ### QuarterPickerHeader
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### QuarterPickerPrevious
 
-Extends: `React.ComponentProps<typeof Button>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Button](https://base-ui.com/react/components/button.md).
 
 ### QuarterPickerTitle
 
-Extends: `React.ComponentProps<typeof Button>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Button](https://base-ui.com/react/components/button.md).
 
 ### QuarterPickerNext
 
-Extends: `React.ComponentProps<typeof Button>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Button](https://base-ui.com/react/components/button.md).
 
 ### QuarterPickerGrid
 
-Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div). Narrowed as `Omit<React.ComponentProps<'div'>, 'children'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -158,13 +187,13 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
 ### QuarterPickerCell
 
-Extends: `Omit<React.ComponentProps<typeof Button>, 'value'>`
+Also takes the props of [Base UI Button](https://base-ui.com/react/components/button.md). Narrowed as `Omit<React.ComponentProps<typeof Button>, 'value'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `Date` | — | Date handed over by the grid |
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -185,87 +214,3 @@ Extends: `Omit<React.ComponentProps<typeof Button>, 'value'>`
 - `--cal-range-ink`
 - `--cal-today-bg`
 - `--cal-today-ink`
-
-## Source Code
-
-```tsx
-import { addQuarters, endOfQuarter, format, startOfQuarter, startOfYear } from 'date-fns'
-import {
-  DatePickerRoot,
-  DateRangePickerRoot,
-  isChineseLocale,
-  type DatePickerRootProps,
-  type DateRangePickerRootProps,
-  type DateUnit,
-} from '@/lib/date-picker-root'
-
-const QUARTER: DateUnit = {
-  slot: 'quarter-picker',
-  start: (date) => startOfQuarter(date),
-  end: (date) => endOfQuarter(date),
-  format: (date, locale) =>
-    format(date, isChineseLocale(locale) ? 'yyyy 年QQQQ' : 'QQQ yyyy', { locale }),
-  serialize: (date) => format(date, 'yyyy-QQQ'),
-  placeholder: '选择季度',
-  rangePlaceholder: '选择起止季度',
-  grid: {
-    count: 4,
-    columns: 2,
-    years: 1,
-    pageStart: startOfYear,
-    add: addQuarters,
-    label(date, locale) {
-      const chinese = isChineseLocale(locale)
-      const last = endOfQuarter(date)
-      return (
-        <span className="flex flex-col items-center gap-0.5 py-2">
-          {format(date, chinese ? 'QQQQ' : 'QQQ', { locale })}
-          <span className="text-xs font-normal opacity-70">
-            {chinese
-              ? `${date.getMonth() + 1} – ${last.getMonth() + 1} 月`
-              : `${format(date, 'LLL', { locale })} – ${format(last, 'LLL', { locale })}`}
-          </span>
-        </span>
-      )
-    },
-  },
-}
-
-export interface QuarterPickerProps extends DatePickerRootProps {}
-
-/**
- * Picks a quarter. Renders no DOM itself: put QuarterPickerCalendar in QuarterPickerContent to open it from a trigger,
- * or straight inside to keep it on the page.
- */
-export function QuarterPicker(props: QuarterPickerProps) {
-  return <DatePickerRoot unit={QUARTER} {...props} />
-}
-
-export interface QuarterRangePickerProps extends DateRangePickerRootProps {}
-
-/** Picks the first and last quarter of a period with the same parts as QuarterPicker. */
-export function QuarterRangePicker(props: QuarterRangePickerProps) {
-  return <DateRangePickerRoot unit={QUARTER} {...props} />
-}
-
-export {
-  DatePickerTrigger as QuarterPickerTrigger,
-  DatePickerValue as QuarterPickerValue,
-  DatePickerContent as QuarterPickerContent,
-  DatePickerPresets as QuarterPickerPresets,
-  DatePickerPreset as QuarterPickerPreset,
-  DatePickerClear as QuarterPickerClear,
-} from '@/components/ui/date-picker'
-
-export {
-  DateGridCalendar as QuarterPickerCalendar,
-  DateGridHeader as QuarterPickerHeader,
-  DateGridPrevious as QuarterPickerPrevious,
-  DateGridTitle as QuarterPickerTitle,
-  DateGridNext as QuarterPickerNext,
-  DateGrid as QuarterPickerGrid,
-  DateGridCell as QuarterPickerCell,
-} from '@/lib/date-picker-grid'
-
-export type { DateRange } from '@/components/ui/calendar'
-```

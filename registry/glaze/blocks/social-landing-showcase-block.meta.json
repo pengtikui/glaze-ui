@@ -1,0 +1,27 @@
+{
+  "exportName": "SocialLandingShowcaseBlock",
+  "title": {
+    "zh": "产品特性与用户评价",
+    "en": "Product Bento Showcase & Reviews"
+  },
+  "category": "social",
+  "tone": "ink",
+  "description": {
+    "zh": "首屏、四张特性卡、用户评价墙和底部行动横幅。",
+    "en": "Bento hero header, four feature tiles, customer review wall, and bottom CTA banner."
+  },
+  "highlights": [
+    {
+      "zh": "深色主卡配柔和特性格的视觉节奏",
+      "en": "High-contrast dark hero paired with soft pastel feature cards"
+    },
+    {
+      "zh": "展示图标与客户评价墙组合",
+      "en": "Combines Glaze feature icons with a customer testimonial wall"
+    },
+    {
+      "zh": "主副操作按钮与转化回调完整",
+      "en": "Primary and secondary action buttons with conversion callbacks"
+    }
+  ]
+}

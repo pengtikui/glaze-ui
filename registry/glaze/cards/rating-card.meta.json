@@ -1,0 +1,13 @@
+{
+  "code": "S18",
+  "componentName": "RatingCard",
+  "name": {
+    "zh": "评分",
+    "en": "Star Rating"
+  },
+  "slots": {
+    "zh": "大数字评分 · 五星 · 评价数",
+    "en": "Large score · 5-star display · review count"
+  },
+  "domain": "metrics"
+}

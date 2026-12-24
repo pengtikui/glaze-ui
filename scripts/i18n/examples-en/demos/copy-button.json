@@ -1,7 +1,7 @@
 {
   "搭配 InputGroup 做复制框": "Copy field with InputGroup",
   "自定义反馈与 useCopyToClipboard": "Custom feedback and useCopyToClipboard",
-  "copiedLabel、timeout 与 onCopied 定制复制反馈；自定义元素可直接调用 useCopyToClipboard。": "Customize feedback with copiedLabel, timeout, and onCopied; call useCopyToClipboard directly in custom elements.",
+  "children 传函数，按状态返回内容，返回 undefined 用默认；自定义元素可直接调用 useCopyToClipboard。": "Pass a function as children to return the content for each status; undefined keeps the default. Custom elements can call useCopyToClipboard directly.",
   "复制邀请链接": "Copy invite link",
   "链接已就绪": "Link copied",
   "已复制集群 ID": "Copied cluster ID",
@@ -15,5 +15,5 @@
   "令牌签发失败": "Token request failed",
   "没能复制令牌": "Couldn’t copy the token",
   "异步取值与复制失败": "Async value and copy failure",
-  "value 传函数时点击才取值，等待期间显示加载；取值或写入剪贴板失败时显示 failedLabel 并调用 onCopyError。": "Pass a function as value to fetch the text on click, with a spinner while it waits. If fetching or writing to the clipboard fails, failedLabel shows and onCopyError is called."
+  "value 传函数时点击才取值，等得久了显示加载；取值或写入剪贴板失败时显示复制失败，并调用 onCopyError。": "Pass a function as value to fetch the text on click, with a spinner when it takes a while. If fetching or writing to the clipboard fails, the button shows the failure and onCopyError is called."
 }

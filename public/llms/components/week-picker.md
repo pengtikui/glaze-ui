@@ -2,18 +2,93 @@
 
 > Picks a whole week or several in a row.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/week-picker`
+- Import from: `@/components/ui/week-picker`
+- Exports: `WeekPicker`, `WeekRangePicker`, `WeekPickerCalendar`, `WeekPickerTrigger`, `WeekPickerValue`, `WeekPickerContent`, `WeekPickerPresets`, `WeekPickerPreset`, `WeekPickerClear`
+- Built on: `@base-ui/react/popover` ([Base UI docs](https://base-ui.com/react/components/popover.md))
+- npm dependencies: `date-fns`, `react-day-picker`
+- Registry dependencies: `@glaze/calendar`, `@glaze/date-picker`, `@glaze/date-picker-root`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/week-picker.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/week-picker-demo.json
 
-```bash
-npx shadcn@latest add @glaze/week-picker
+## Usage
+
+```tsx
+import {
+  WeekPicker,
+  WeekPickerCalendar,
+  WeekPickerContent,
+  WeekPickerTrigger,
+} from '@/components/ui/week-picker'
+
+export function Example() {
+  return (
+    <WeekPicker defaultValue={new Date(2026, 11, 21)}>
+      <WeekPickerTrigger className="w-52" />
+      <WeekPickerContent>
+        <WeekPickerCalendar />
+      </WeekPickerContent>
+    </WeekPicker>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/week-picker.json`
-- **Import Path**: `@/components/ui/week-picker`
-- **Exports**: `WeekPicker`, `WeekRangePicker`, `WeekPickerCalendar`, `WeekPickerTrigger`, `WeekPickerValue`, `WeekPickerContent`, `WeekPickerPresets`, `WeekPickerPreset`, `WeekPickerClear`
-- **Base UI Primitive**: `@base-ui/react/popover` ([Base UI Docs](https://base-ui.com/react/components/popover))
-- **NPM Dependencies**: `date-fns`, `react-day-picker`
-- **Registry Dependencies**: `@glaze/calendar`, `@glaze/date-picker`, `@glaze/date-picker-root`, `@glaze/style`
+## Examples
+
+### On the page
+
+```tsx
+import * as React from 'react'
+import { WeekPicker, WeekPickerCalendar, WeekPickerValue } from '@/components/ui/week-picker'
+
+export function Example() {
+  const [week, setWeek] = React.useState<Date | null>(new Date(2026, 11, 21))
+
+  return (
+    <WeekPicker value={week} onValueChange={setWeek}>
+      <div className="flex flex-col items-center gap-3">
+        <WeekPickerCalendar surface="card" size="md" />
+        <WeekPickerValue className="text-sm" />
+      </div>
+    </WeekPicker>
+  )
+}
+```
+
+### A range of weeks
+
+Use WeekRangePicker as the root; the other parts stay the same.
+
+```tsx
+import {
+  WeekPickerCalendar,
+  WeekPickerClear,
+  WeekPickerContent,
+  WeekPickerPreset,
+  WeekPickerPresets,
+  WeekPickerTrigger,
+  WeekRangePicker,
+} from '@/components/ui/week-picker'
+
+export function Example() {
+  return (
+    <WeekRangePicker defaultValue={{ from: new Date(2026, 10, 30), to: new Date(2026, 11, 27) }}>
+      <WeekPickerTrigger className="w-80" />
+      <WeekPickerContent>
+        <WeekPickerCalendar />
+        <WeekPickerPresets>
+          <WeekPickerPreset value={{ from: new Date(2026, 11, 14), to: new Date(2026, 11, 27) }}>
+            Last 2 weeks
+          </WeekPickerPreset>
+          <WeekPickerPreset value={{ from: new Date(2026, 10, 30), to: new Date(2026, 11, 27) }}>
+            Last 4 weeks
+          </WeekPickerPreset>
+          <WeekPickerClear className="ml-auto" />
+        </WeekPickerPresets>
+      </WeekPickerContent>
+    </WeekRangePicker>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,8 +96,8 @@ npx shadcn@latest add @glaze/week-picker
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [DatePicker](/llms/components/date-picker.md) | One day, or a range with any start and end |
-| [MonthPicker](/llms/components/month-picker.md) | Whole months |
+| [DatePicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/date-picker.md) | One day, or a range with any start and end |
+| [MonthPicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/month-picker.md) | Whole months |
 
 ## Keyboard & Reduced Motion
 
@@ -36,7 +111,7 @@ npx shadcn@latest add @glaze/week-picker
 
 ### WeekPicker
 
-Extends: `React.ComponentProps<typeof Popover.Root>`
+Also takes the props of [Base UI Popover.Root](https://base-ui.com/react/components/popover.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -53,7 +128,7 @@ Extends: `React.ComponentProps<typeof Popover.Root>`
 
 ### WeekRangePicker
 
-Extends: `React.ComponentProps<typeof Popover.Root>`
+Also takes the props of [Base UI Popover.Root](https://base-ui.com/react/components/popover.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -69,23 +144,21 @@ Extends: `React.ComponentProps<typeof Popover.Root>`
 
 ### WeekPickerCalendar
 
-Extends: `DatePickerCalendarProps`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [DatePickerCalendar](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/date-picker.md).
 
 ### WeekPickerTrigger
 
-Extends: `Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'>`
+Also takes the props of [PopoverTrigger](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/popover.md). Narrowed as `Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `surface?` | `DatePickerSurface` | `'soft'` | Background: soft on white cards, white on the page background |
 | `size?` | `DatePickerSize` | `'md'` | Height: sm 36px, md 40px |
-| `className?` | `string` | — | — |
+| `className?` | `string` | — | Classes of the trigger button |
 
 ### WeekPickerValue
 
-Extends: `Omit<React.ComponentProps<'span'>, 'children'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span). Narrowed as `Omit<React.ComponentProps<'span'>, 'children'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -94,17 +167,15 @@ Extends: `Omit<React.ComponentProps<'span'>, 'children'>`
 
 ### WeekPickerContent
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### WeekPickerPresets
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### WeekPickerPreset
 
-Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button). Narrowed as `Omit<React.ComponentProps<'button'>, 'value'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -113,11 +184,9 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
 
 ### WeekPickerClear
 
-Extends: `React.ComponentProps<'button'>`
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -134,128 +203,3 @@ Inherits standard Base UI / HTML element props.
 - `--cal-range-ink`
 - `--cal-today-bg`
 - `--cal-today-ink`
-
-## Source Code
-
-```tsx
-import {
-  addDays,
-  endOfWeek,
-  format,
-  getISOWeek,
-  getISOWeekYear,
-  getWeek,
-  getWeekYear,
-  startOfDay,
-  startOfWeek,
-} from 'date-fns'
-import { dateMatchModifiers } from 'react-day-picker'
-import { Calendar } from '@/components/ui/calendar'
-import type { DatePickerCalendarProps } from '@/components/ui/date-picker'
-import {
-  DatePickerRoot,
-  DateRangePickerRoot,
-  isChineseLocale,
-  useDatePicker,
-  type DatePickerRootProps,
-  type DateRangePickerRootProps,
-  type DateUnit,
-  type WeekStart,
-} from '@/lib/date-picker-root'
-
-const WEEK: DateUnit = {
-  slot: 'week-picker',
-  start: (date, weekStartsOn) => startOfWeek(date, { weekStartsOn }),
-  end: (date, weekStartsOn) => endOfWeek(date, { weekStartsOn }),
-  format(date, locale, weekStartsOn) {
-    const options = { locale, weekStartsOn }
-    const week = weekStartsOn === 1 ? getISOWeek(date) : getWeek(date, options)
-    const year = weekStartsOn === 1 ? getISOWeekYear(date) : getWeekYear(date, options)
-    return isChineseLocale(locale) ? `${year} 年第 ${week} 周` : `Week ${week}, ${year}`
-  },
-  // Same text as `<input type="week">`; the middle of the week counts when it starts on Sunday
-  serialize: (date) => format(addDays(date, 3), "RRRR-'W'II"),
-  placeholder: '选择周',
-  rangePlaceholder: '选择起止周',
-}
-
-export interface WeekPickerProps extends DatePickerRootProps {
-  /** First day of the week, 0 for Sunday */
-  weekStartsOn?: WeekStart
-}
-
-/**
- * Picks a week. Renders no DOM itself: put WeekPickerCalendar in WeekPickerContent to open it from a trigger,
- * or straight inside to keep it on the page.
- */
-export function WeekPicker({ weekStartsOn = 1, ...props }: WeekPickerProps) {
-  return <DatePickerRoot unit={WEEK} weekStartsOn={weekStartsOn} {...props} />
-}
-
-export interface WeekRangePickerProps extends DateRangePickerRootProps {
-  /** First day of the week, 0 for Sunday */
-  weekStartsOn?: WeekStart
-}
-
-/** Picks the first and last week of a period with the same parts as WeekPicker. */
-export function WeekRangePicker({ weekStartsOn = 1, ...props }: WeekRangePickerProps) {
-  return <DateRangePickerRoot unit={WEEK} weekStartsOn={weekStartsOn} {...props} />
-}
-
-export interface WeekPickerCalendarProps extends DatePickerCalendarProps {}
-
-/** Calendar that selects whole rows. Takes the same props as Calendar, apart from the selection. */
-export function WeekPickerCalendar({
-  size = 'sm',
-  surface = 'embedded',
-  accent,
-  defaultMonth,
-  disabled,
-  showWeekNumber = true,
-  classNames,
-  ...props
-}: WeekPickerCalendarProps) {
-  const { range, pick, locale, weekStartsOn, ...picker } = useDatePicker()
-
-  /** A week is off when both its first and last day match. */
-  function isDisabled(date: Date) {
-    const start = WEEK.start(date, weekStartsOn)
-    const end = startOfDay(WEEK.end(date, weekStartsOn))
-    return !!disabled && dateMatchModifiers(start, disabled) && dateMatchModifiers(end, disabled)
-  }
-
-  return (
-    <Calendar
-      data-slot="week-picker-calendar"
-      {...props}
-      mode="range"
-      selected={range ?? undefined}
-      onSelect={(_, date, __, event) => pick(date, event)}
-      disabled={isDisabled}
-      size={size}
-      surface={surface}
-      accent={accent ?? picker.accent}
-      locale={locale}
-      weekStartsOn={weekStartsOn}
-      showWeekNumber={showWeekNumber}
-      defaultMonth={defaultMonth ?? range?.from}
-      classNames={{
-        ...classNames,
-        week: `rounded-full hover:bg-glaze-n25 ${classNames?.week ?? ''}`,
-        day_button: `hover:bg-transparent ${classNames?.day_button ?? ''}`,
-      }}
-    />
-  )
-}
-
-export {
-  DatePickerTrigger as WeekPickerTrigger,
-  DatePickerValue as WeekPickerValue,
-  DatePickerContent as WeekPickerContent,
-  DatePickerPresets as WeekPickerPresets,
-  DatePickerPreset as WeekPickerPreset,
-  DatePickerClear as WeekPickerClear,
-} from '@/components/ui/date-picker'
-
-export type { DateRange } from '@/components/ui/calendar'
-```

@@ -4,7 +4,7 @@
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **41 Pages**, **90 Blocks**, **242 Cards**, and **144 UI Components**. Always check [/llms/catalog-compact.md](/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **41 Pages**, **90 Blocks**, **242 Cards**, and **144 UI Components**. Always check [/llms/catalog-compact.md](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md) in this order before writing custom markup:
 
 1. **Full Page?** Check the 41 Pages first for reference layouts, navigation shells, and palette recipes.
 2. **Business Section / Workflow?** Check the 90 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
@@ -81,151 +81,200 @@ Glaze ships **41 Pages**, **90 Blocks**, **242 Cards**, and **144 UI Components*
 
 | Component | Best For | Avoid / Pick Instead |
 | --- | --- | --- |
-| [Select](/llms/components/select.md) | Fixed form options, with optional search inside the dropdown (SelectFilterProvider) | Typing is the main way to find an option, or multi-select tags (use Combobox) |
-| [Listbox](/llms/components/listbox.md) | Single- or multi-select lists that stay visible on the page, with range selection | The value is submitted with a form (use Select, RadioGroup, or CheckboxGroup) |
-| [Combobox](/llms/components/combobox.md) | Searchable single-select on large lists, or chip multi-select (ComboboxTagInput) | Users can keep arbitrary text outside the list (use Autocomplete) |
-| [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions | Value must be constrained to predefined options (use Combobox / Select) |
-| [TriggerMenu](/llms/components/trigger-menu.md) | Mentions, item links, and commands typed inside longer text with @, #, or / | Suggestions are for the whole input (use Autocomplete) |
-| [EmojiPicker](/llms/components/emoji-picker.md) | Adding emoji to chat and comments, or reacting to messages | Only a few fixed reactions are offered (use ToggleGroup) |
-| [Menu](/llms/components/menu.md) | Button-triggered action commands and nested submenus, searchable when long (MenuFilterProvider) | Selecting a form value displayed on the trigger (use Select) |
-| [ContextMenu](/llms/components/context-menu.md) | Right-click actions on table rows, nodes, or canvas items | Needs an always-visible button for touch devices (use Menu) |
-| [Command](/llms/components/command.md) | Global search, navigation, and command execution palette | Dropdown filter for a single form field (use Combobox) |
-| [Menubar](/llms/components/menubar.md) | Horizontal desktop command bar with multiple menus | Multi-column marketing or docs site navigation (use NavigationMenu) |
-| [NavigationMenu](/llms/components/navigation-menu.md) | Top horizontal site navigation with multi-column dropdown panels | Persistent left-side app directory (use Sidebar) |
+| [Select](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/select.md) | Fixed form options, with optional search inside the dropdown (SelectFilterProvider) | Typing is the main way to find an option, or multi-select tags (use Combobox) |
+| [Listbox](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/listbox.md) | Single- or multi-select lists that stay visible on the page, with range selection | The value is submitted with a form (use Select, RadioGroup, or CheckboxGroup) |
+| [Combobox](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/combobox.md) | Searchable single-select on large lists, or chip multi-select (ComboboxTagInput) | Users can keep arbitrary text outside the list (use Autocomplete) |
+| [Autocomplete](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions | Value must be constrained to predefined options (use Combobox / Select) |
+| [TriggerMenu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/trigger-menu.md) | Mentions, item links, and commands typed inside longer text with @, #, or / | Suggestions are for the whole input (use Autocomplete) |
+| [EmojiPicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/emoji-picker.md) | Adding emoji to chat and comments, or reacting to messages | Only a few fixed reactions are offered (use ToggleGroup) |
+| [Menu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md) | Button-triggered action commands and nested submenus, searchable when long (MenuFilterProvider) | Selecting a form value displayed on the trigger (use Select) |
+| [ContextMenu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/context-menu.md) | Right-click actions on table rows, nodes, or canvas items | Needs an always-visible button for touch devices (use Menu) |
+| [Command](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/command.md) | Global search, navigation, and command execution palette | Dropdown filter for a single form field (use Combobox) |
+| [Menubar](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menubar.md) | Horizontal desktop command bar with multiple menus | Multi-column marketing or docs site navigation (use NavigationMenu) |
+| [NavigationMenu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/navigation-menu.md) | Top horizontal site navigation with multi-column dropdown panels | Persistent left-side app directory (use Sidebar) |
 
 ## Overlays & Popups
 
 | Component | Best For | Avoid / Pick Instead |
 | --- | --- | --- |
-| [Dialog](/llms/components/dialog.md) | Centered form or focused task dismissible via backdrop or Esc | High-risk irreversible delete confirmation (use AlertDialog) |
-| [AlertDialog](/llms/components/alert-dialog.md) | Destructive confirmation that cannot be dismissed via backdrop click | Regular dismissible form modal (use Dialog) |
-| [Drawer](/llms/components/drawer.md) | Detail side panels, long filter panels, or mobile bottom sheets | Persistent left navigation that does not overlay the canvas (use Sidebar) |
-| [Popover](/llms/components/popover.md) | Anchored floating card with forms, sliders, or interactive buttons | Single-line read-only text hint (use Tooltip) |
-| [FloatingPanel](/llms/components/floating-panel.md) | Window people move and resize while using the page | It must be dealt with before going on (use Dialog) |
-| [PreviewCard](/llms/components/preview-card.md) | Read-only summary card on hovering links or usernames | Overlay contains interactive buttons or inputs (use Popover) |
-| [Lightbox](/llms/components/lightbox.md) | Full-screen viewing of an image from its thumbnail, with zoom and gallery navigation | The image comes with a form or a task flow (use Dialog) |
-| [Tooltip](/llms/components/tooltip.md) | One-line plain text hint for icon buttons or truncated text | Contains links, buttons, or multi-line rich content (use Popover / PreviewCard) |
+| [Dialog](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/dialog.md) | Centered form or focused task dismissible via backdrop or Esc | High-risk irreversible delete confirmation (use AlertDialog) |
+| [AlertDialog](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/alert-dialog.md) | Destructive confirmation that cannot be dismissed via backdrop click | Regular dismissible form modal (use Dialog) |
+| [Drawer](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/drawer.md) | Detail side panels, long filter panels, or mobile bottom sheets | Persistent left navigation that does not overlay the canvas (use Sidebar) |
+| [Popover](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/popover.md) | Anchored floating card with forms, sliders, or interactive buttons | Single-line read-only text hint (use Tooltip) |
+| [FloatingPanel](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/floating-panel.md) | Window people move and resize while using the page | It must be dealt with before going on (use Dialog) |
+| [PreviewCard](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/preview-card.md) | Read-only summary card on hovering links or usernames | Overlay contains interactive buttons or inputs (use Popover) |
+| [Lightbox](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/lightbox.md) | Full-screen viewing of an image from its thumbnail, with zoom and gallery navigation | The image comes with a form or a task flow (use Dialog) |
+| [Tooltip](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tooltip.md) | One-line plain text hint for icon buttons or truncated text | Contains links, buttons, or multi-line rich content (use Popover / PreviewCard) |
 
 ## Feedback, Status & Bulk Actions
 
 | Component | Best For | Avoid / Pick Instead |
 | --- | --- | --- |
-| [Alert](/llms/components/alert.md) | Persistent in-page system notices, warnings, and validation summaries | Transient action feedback that auto-dismisses (use Toast) |
-| [Toast](/llms/components/toast.md) | Lightweight post-action notification with optional undo | Must remain visible in page layout until addressed (use Alert) |
-| [ActionBar](/llms/components/action-bar.md) | Floating bottom bulk-action bar after multi-selecting rows (page- or container-scoped) | Persistent top-anchored toolbar (use Toolbar) |
-| [EmptyState](/llms/components/empty-state.md) | Consistent empty placeholder and next action for lists, searches, or chats | Data is still loading (use Skeleton) |
-| [Skeleton](/llms/components/skeleton.md) | Layout-matched placeholder during async loading | Measurable percentage task progress (use Progress) |
-| [Progress](/llms/components/progress.md) | In-flight task progress with a clear start and end (upload, build, sync) | Static quota, capacity usage, or score (use Meter) |
-| [Meter](/llms/components/meter.md) | Static utilization ratio or level within a range (disk, quota, CPU) | Active task advancing toward 100% (use Progress) |
-| [StatusPill](/llms/components/status-pill.md) | 5 semantic status pills (normal / warning / error / info / inactive) | Non-status category tags (use HueTag) |
-| [HueTag](/llms/components/hue-tag.md) | 9-hue category, department, or content labels | Warning, success, or error state (use StatusPill) |
+| [Alert](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/alert.md) | Persistent in-page system notices, warnings, and validation summaries | Transient action feedback that auto-dismisses (use Toast) |
+| [Toast](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toast.md) | Lightweight post-action notification with optional undo | Must remain visible in page layout until addressed (use Alert) |
+| [ActionBar](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/action-bar.md) | Floating bottom bulk-action bar after multi-selecting rows (page- or container-scoped) | Persistent top-anchored toolbar (use Toolbar) |
+| [EmptyState](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/empty-state.md) | Consistent empty placeholder and next action for lists, searches, or chats | Data is still loading (use Skeleton) |
+| [Skeleton](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/skeleton.md) | Layout-matched placeholder during async loading | Measurable percentage task progress (use Progress) |
+| [Progress](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/progress.md) | In-flight task progress with a clear start and end (upload, build, sync) | Static quota, capacity usage, or score (use Meter) |
+| [Meter](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/meter.md) | Static utilization ratio or level within a range (disk, quota, CPU) | Active task advancing toward 100% (use Progress) |
+| [StatusPill](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-pill.md) | 5 semantic status pills (normal / warning / error / info / inactive) | Non-status category tags (use HueTag) |
+| [HueTag](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/hue-tag.md) | 9-hue category, department, or content labels | Warning, success, or error state (use StatusPill) |
 
 ## Buttons, Booleans & Pickers
 
 | Component | Best For | Avoid / Pick Instead |
 | --- | --- | --- |
-| [Button](/llms/components/button.md) | Standard action triggers and ButtonGroup compositions | High-risk accidental-click guard (use HoldButton) or pure copy (use CopyButton) |
-| [HoldButton](/llms/components/hold-button.md) | In-place press-and-hold confirmation for destructive actions | Needs detailed consequence copy or typed confirmation (use AlertDialog) |
-| [SwipeToConfirm](/llms/components/swipe-to-confirm.md) | Payments and transfers on phones that run only after a full swipe | On desktop, or where only a button fits (use HoldButton) |
-| [CopyButton](/llms/components/copy-button.md) | One-click text copy with automatic copied feedback | Standard submit or navigation actions (use Button) |
-| [Switch](/llms/components/switch.md) | Immediate two-state settings that apply on toggle | Requires form submit or table multi-select (use Checkbox) |
-| [Checkbox](/llms/components/checkbox.md) | Form opt-ins, multi-row selection, and parent-child indeterminate states | Immediate system setting toggle (use Switch) |
-| [RadioGroup](/llms/components/radio-group.md) | 2–6 visible mutually exclusive form options | Compact card-header switch (use SegmentedControl) or many options (use Select) |
-| [SegmentedControl](/llms/components/segmented-control.md) | 2–5 short pill options for instant view or timeframe switching | Each option owns a separate content panel (use Tabs) |
-| [ToggleGroup](/llms/components/toggle-group.md) | Compact toolbar group of icon or short-text toggles | Multi-select text list in a form (use CheckboxGroup) |
+| [Button](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/button.md) | Standard action triggers and ButtonGroup compositions | High-risk accidental-click guard (use HoldButton) or pure copy (use CopyButton) |
+| [HoldButton](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/hold-button.md) | In-place press-and-hold confirmation for destructive actions | Needs detailed consequence copy or typed confirmation (use AlertDialog) |
+| [SwipeToConfirm](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/swipe-to-confirm.md) | Payments and transfers on phones that run only after a full swipe | On desktop, or where only a button fits (use HoldButton) |
+| [CopyButton](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/copy-button.md) | One-click text copy with automatic copied feedback | Standard submit or navigation actions (use Button) |
+| [Switch](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/switch.md) | Immediate two-state settings that apply on toggle | Requires form submit or table multi-select (use Checkbox) |
+| [Checkbox](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/checkbox.md) | Form opt-ins, multi-row selection, and parent-child indeterminate states | Immediate system setting toggle (use Switch) |
+| [RadioGroup](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/radio-group.md) | 2–6 visible mutually exclusive form options | Compact card-header switch (use SegmentedControl) or many options (use Select) |
+| [SegmentedControl](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/segmented-control.md) | 2–5 short pill options for instant view or timeframe switching | Each option owns a separate content panel (use Tabs) |
+| [ToggleGroup](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toggle-group.md) | Compact toolbar group of icon or short-text toggles | Multi-select text list in a form (use CheckboxGroup) |
 
 ## Inputs & Form Controls
 
 | Component | Best For | Avoid / Pick Instead |
 | --- | --- | --- |
-| [Input](/llms/components/input.md) | Single-line text, search inputs, and prefix/suffix groups (InputGroup) | Multi-line text (use Textarea) or bounded stepped numbers (use NumberField) |
-| [Textarea](/llms/components/textarea.md) | Multi-line notes and long-text form fields | Composite AI chat composer (use AiPromptInput) |
-| [NumberField](/llms/components/number-field.md) | Exact numbers with step, min/max bounds, and stepper buttons | Visual range dragging (use Slider) or digit strings like phone numbers (use Input) |
-| [OTPField](/llms/components/otp-field.md) | Fixed-length segmented entry for verification or TOTP codes | Variable-length text (use Input) or passwords (use PasswordField) |
-| [PasswordField](/llms/components/password-field.md) | Password and token entry with a show / hide button | Fixed-length verification codes (use OTPField) |
-| [PhoneField](/llms/components/phone-field.md) | Phone numbers from any country, stored as +86… | Entering the code from a text message (use OTPField) |
-| [CreditCardField](/llms/components/credit-card-field.md) | Number, expiry, and security code of the card that pays | Entering the bank account that receives money (use IbanField) |
-| [IbanField](/llms/components/iban-field.md) | Accounts that receive money in Europe, the Middle East, and other IBAN regions | Entering the credit card that pays (use CreditCardField) |
-| [InlineEdit](/llms/components/inline-edit.md) | Read-first titles or notes edited in place on click | Always-editable standard form fields (use Input) |
-| [Slider](/llms/components/slider.md) | Single or range dragging along a continuous or marked scale (SliderMarks) | Exact digit entry over a wide span (use NumberField) |
-| [ScrubSlider](/llms/components/scrub-slider.md) | Rows of numbers in a settings panel, dragged or typed | You need tick labels or a two-ended range (use Slider) |
-| [TimeField](/llms/components/time-field.md) | Typing a time of day part by part, with optional limits | Only fixed time slots are allowed (use Select) |
-| [DatePicker](/llms/components/date-picker.md) | A day or a range of days, with clearing and shortcuts | Only whole weeks, months, quarters, or years count (use WeekPicker and the like) |
-| [WeekPicker](/llms/components/week-picker.md) | Whole weeks, such as weekly reports and shift plans | The range starts or ends mid-week (use DateRangePicker) |
-| [MonthPicker](/llms/components/month-picker.md) | Whole months, such as bills and budgets | A specific day matters (use DatePicker) |
-| [QuarterPicker](/llms/components/quarter-picker.md) | Quarters, such as financial reports and OKRs | A specific day matters (use DatePicker) |
-| [YearPicker](/llms/components/year-picker.md) | Years alone, such as annual reports and graduation years | The span of years is very wide (type it in a NumberField) |
-| [Calendar](/llms/components/calendar.md) | Inline month grid for booking pages or schedule sidebars | It is a form field, or needs clearing and shortcuts (use DatePicker) |
-| [Questionnaire](/llms/components/questionnaire.md) | Onboarding, requirement gathering, and surveys that ask one question at a time | All fields should be visible at once (use Form) or a chat needs one follow-up (use AiClarifyingQuestion) |
-| [FileUpload](/llms/components/file-upload.md) | Drag-and-drop uploads with type/size validation and file queue | Attaching files inside an AI chat composer (use AiPromptInput) |
-| [ColorPicker](/llms/components/color-picker.md) | Any color, by eye, by value, or from the screen | Only a few fixed colors are allowed (use ColorSwatch) |
+| [Input](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/input.md) | Single-line text, search inputs, and prefix/suffix groups (InputGroup) | Multi-line text (use Textarea) or bounded stepped numbers (use NumberField) |
+| [Textarea](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/textarea.md) | Multi-line notes and long-text form fields | Composite AI chat composer (use AiPromptInput) |
+| [NumberField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/number-field.md) | Exact numbers with step, min/max bounds, and stepper buttons | Visual range dragging (use Slider) or digit strings like phone numbers (use Input) |
+| [OTPField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/otp-field.md) | Fixed-length segmented entry for verification or TOTP codes | Variable-length text (use Input) or passwords (use PasswordField) |
+| [PasswordField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/password-field.md) | Password and token entry with a show / hide button | Fixed-length verification codes (use OTPField) |
+| [PhoneField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/phone-field.md) | Phone numbers from any country, stored as +86… | Entering the code from a text message (use OTPField) |
+| [CreditCardField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/credit-card-field.md) | Number, expiry, and security code of the card that pays | Entering the bank account that receives money (use IbanField) |
+| [IbanField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/iban-field.md) | Accounts that receive money in Europe, the Middle East, and other IBAN regions | Entering the credit card that pays (use CreditCardField) |
+| [InlineEdit](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/inline-edit.md) | Read-first titles or notes edited in place on click | Always-editable standard form fields (use Input) |
+| [Slider](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/slider.md) | Single or range dragging along a continuous or marked scale (SliderMarks) | Exact digit entry over a wide span (use NumberField) |
+| [ScrubSlider](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/scrub-slider.md) | Rows of numbers in a settings panel, dragged or typed | You need tick labels or a two-ended range (use Slider) |
+| [TimeField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/time-field.md) | Typing a time of day part by part, with optional limits | Only fixed time slots are allowed (use Select) |
+| [DatePicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/date-picker.md) | A day or a range of days, with clearing and shortcuts | Only whole weeks, months, quarters, or years count (use WeekPicker and the like) |
+| [WeekPicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/week-picker.md) | Whole weeks, such as weekly reports and shift plans | The range starts or ends mid-week (use DateRangePicker) |
+| [MonthPicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/month-picker.md) | Whole months, such as bills and budgets | A specific day matters (use DatePicker) |
+| [QuarterPicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/quarter-picker.md) | Quarters, such as financial reports and OKRs | A specific day matters (use DatePicker) |
+| [YearPicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/year-picker.md) | Years alone, such as annual reports and graduation years | The span of years is very wide (type it in a NumberField) |
+| [Calendar](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/calendar.md) | Inline month grid for booking pages or schedule sidebars | It is a form field, or needs clearing and shortcuts (use DatePicker) |
+| [Questionnaire](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/questionnaire.md) | Onboarding, requirement gathering, and surveys that ask one question at a time | All fields should be visible at once (use Form) or a chat needs one follow-up (use AiClarifyingQuestion) |
+| [FileUpload](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/file-upload.md) | Drag-and-drop uploads with type/size validation and file queue | Attaching files inside an AI chat composer (use AiPromptInput) |
+| [ColorPicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/color-picker.md) | Any color, by eye, by value, or from the screen | Only a few fixed colors are allowed (use ColorSwatch) |
 
 ## Navigation, Flows & Structured Data
 
 | Component | Best For | Avoid / Pick Instead |
 | --- | --- | --- |
-| [Tabs](/llms/components/tabs.md) | Switch mutually exclusive content panels within one page | Parent-child path trail (use Breadcrumb) or multi-expand sections (use Accordion) |
-| [Accordion](/llms/components/accordion.md) | Multiple peer expandable/collapsible sections | Single standalone disclosure area (use Collapsible) |
-| [Collapsible](/llms/components/collapsible.md) | Single "Advanced options / Show more" disclosure | Multiple coordinated collapsible sections (use Accordion) |
-| [Carousel](/llms/components/carousel.md) | Swiping through similar items such as recommendations, promotions, or reviews in limited space | Every card should be visible at once (use Grid) or panels have their own names (use Tabs) |
-| [OverflowList](/llms/components/overflow-list.md) | Keeping tags, paths, or actions on one row, with the rest folded under +N | Users should scroll through everything (use ScrollArea) |
-| [Stepper](/llms/components/stepper.md) | Ordered steps in wizards, imports, or approval workflows | Chronological log of past events (use Timeline) |
-| [Timeline](/llms/components/timeline.md) | Chronological release history, shipment tracking, or audit feeds | Guided sequential workflow steps (use Stepper) |
-| [Table](/llms/components/table.md) | Lightweight static 2D tabular data | Needs sorting, filtering, pagination, and bulk actions (use DataTable) |
-| [DataTable](/llms/components/data-table.md) | Full admin tables (sort / filter / paginate / column toggle / ActionBar) | Simple non-interactive table (use Table) |
-| [SortableList](/llms/components/sortable-list.md) | Reordering items by dragging or from the keyboard | Rows are sorted by a column (use DataTable) |
-| [KeyValueList](/llms/components/key-value-list.md) | Single-object property list with copy and secret masking | Debugging nested arbitrary JSON payloads (use JsonViewer) |
-| [JsonViewer](/llms/components/json-viewer.md) | Payload debugging with type coloring, fold counts, and JSONPath copy | Flat user-facing object properties (use KeyValueList) |
-| [TreeView](/llms/components/tree-view.md) | Irregular multi-level hierarchies like file trees or org charts | Fixed 1–2 level app navigation (use Sidebar) |
+| [Tabs](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tabs.md) | Switch mutually exclusive content panels within one page | Parent-child path trail (use Breadcrumb) or multi-expand sections (use Accordion) |
+| [Accordion](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/accordion.md) | Multiple peer expandable/collapsible sections | Single standalone disclosure area (use Collapsible) |
+| [Collapsible](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/collapsible.md) | Single "Advanced options / Show more" disclosure | Multiple coordinated collapsible sections (use Accordion) |
+| [Carousel](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/carousel.md) | Swiping through similar items such as recommendations, promotions, or reviews in limited space | Every card should be visible at once (use Grid) or panels have their own names (use Tabs) |
+| [OverflowList](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/overflow-list.md) | Keeping tags, paths, or actions on one row, with the rest folded under +N | Users should scroll through everything (use ScrollArea) |
+| [Stepper](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/stepper.md) | Ordered steps in wizards, imports, or approval workflows | Chronological log of past events (use Timeline) |
+| [Timeline](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/timeline.md) | Chronological release history, shipment tracking, or audit feeds | Guided sequential workflow steps (use Stepper) |
+| [Table](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/table.md) | Lightweight static 2D tabular data | Needs sorting, filtering, pagination, and bulk actions (use DataTable) |
+| [DataTable](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/data-table.md) | Full admin tables (sort / filter / paginate / column toggle / ActionBar) | Simple non-interactive table (use Table) |
+| [SortableList](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/sortable-list.md) | Reordering items by dragging or from the keyboard | Rows are sorted by a column (use DataTable) |
+| [KeyValueList](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/key-value-list.md) | Single-object property list with copy and secret masking | Debugging nested arbitrary JSON payloads (use JsonViewer) |
+| [JsonViewer](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/json-viewer.md) | Payload debugging with type coloring, fold counts, and JSONPath copy | Flat user-facing object properties (use KeyValueList) |
+| [TreeView](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tree-view.md) | Irregular multi-level hierarchies like file trees or org charts | Fixed 1–2 level app navigation (use Sidebar) |
 
 ## Charts & DataViz
 
 | Component | Best For | Avoid / Pick Instead |
 | --- | --- | --- |
-| [LineChart](/llms/components/line-chart.md) | Continuous time trends, multi-line comparison, and event annotations | Discrete category comparison (use BarChart) or minimal card sparkline (use SparkChart) |
-| [AreaChart](/llms/components/area-chart.md) | Cumulative scale, traffic volume, or stacked area trends | Multiple frequently crossing lines that obscure each other (use LineChart) |
-| [BarChart](/llms/components/bar-chart.md) | Discrete categories, grouped/stacked bars, and horizontal rankings | Positive/negative bridge from opening to closing total (use WaterfallChart) |
-| [ComposedChart](/llms/components/composed-chart.md) | Mixed series types (bar + line) or dual-axis metrics in one chart | All series share the same type and unit (use BarChart / LineChart) |
-| [PieChart](/llms/components/pie-chart.md) | Part-to-whole proportions across 2–6 categories (donut recommended) | More than 6 categories (use BarChart / TreemapChart) |
-| [RadialChart](/llms/components/radial-chart.md) | Circular goal completion rings or semi-circular gauges | Compact single-row target marker with threshold bands (use BulletChart) |
-| [BulletChart](/llms/components/bullet-chart.md) | Compact single-row actual vs. target line and threshold bands | Simple utilization without a target line (use Meter / Progress) |
-| [WaterfallChart](/llms/components/waterfall-chart.md) | Profit bridges, ARR movements, and positive/negative budget breakdowns | Independent categories without cumulative bridging (use BarChart) |
-| [FunnelChart](/llms/components/funnel-chart.md) | Single-path monotonic stage conversion and step rates | Multiple converging sources and branching paths (use SankeyChart) |
-| [SankeyChart](/llms/components/sankey-chart.md) | Multi-stage, multi-branch proportional traffic, funds, or energy flows | Interactive system architecture node graph (use TopologyCanvas) |
-| [TreemapChart](/llms/components/treemap-chart.md) | Many categories or hierarchical proportions packed into a rectangle | Very few categories (use PieChart) or exact rankings (use BarChart) |
-| [SunburstChart](/llms/components/sunburst-chart.md) | Two or three levels of categories, showing the whole and each breakdown | A single level (use PieChart) or many categories (use TreemapChart) |
-| [CandlestickChart](/llms/components/candlestick-chart.md) | Open-high-low-close market data with volume and moving averages | Closing prices only (use LineChart) |
-| [HeatmapChart](/llms/components/heatmap-chart.md) | Activity calendars, day × hour load matrices, or correlation grids | Continuous numeric X/Y scatter plots (use ScatterChart) |
-| [ScatterChart](/llms/components/scatter-chart.md) | Correlation, clustering, and 3D bubble sizing for two continuous variables | Discrete grid density hotspots (use HeatmapChart) |
-| [RadarChart](/llms/components/radar-chart.md) | 3–8 dimensional capability profiles and multi-entity comparisons | More than 8 dimensions (use BarChart) |
-| [SparkChart](/llms/components/spark-chart.md) | Minimal axis-free trend sparkline in KPI cards or table rows | Needs axes and interactive tooltips (use LineChart / AreaChart) |
+| [LineChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/line-chart.md) | Continuous time trends, multi-line comparison, and event annotations | Discrete category comparison (use BarChart) or minimal card sparkline (use SparkChart) |
+| [AreaChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/area-chart.md) | Cumulative scale, traffic volume, or stacked area trends | Multiple frequently crossing lines that obscure each other (use LineChart) |
+| [BarChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/bar-chart.md) | Discrete categories, grouped/stacked bars, and horizontal rankings | Positive/negative bridge from opening to closing total (use WaterfallChart) |
+| [ComposedChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/composed-chart.md) | Mixed series types (bar + line) or dual-axis metrics in one chart | All series share the same type and unit (use BarChart / LineChart) |
+| [PieChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/pie-chart.md) | Part-to-whole proportions across 2–6 categories (donut recommended) | More than 6 categories (use BarChart / TreemapChart) |
+| [RadialChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/radial-chart.md) | Circular goal completion rings or semi-circular gauges | Compact single-row target marker with threshold bands (use BulletChart) |
+| [BulletChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/bullet-chart.md) | Compact single-row actual vs. target line and threshold bands | Simple utilization without a target line (use Meter / Progress) |
+| [WaterfallChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/waterfall-chart.md) | Profit bridges, ARR movements, and positive/negative budget breakdowns | Independent categories without cumulative bridging (use BarChart) |
+| [FunnelChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/funnel-chart.md) | Single-path monotonic stage conversion and step rates | Multiple converging sources and branching paths (use SankeyChart) |
+| [SankeyChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/sankey-chart.md) | Multi-stage, multi-branch proportional traffic, funds, or energy flows | Interactive system architecture node graph (use TopologyCanvas) |
+| [TreemapChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/treemap-chart.md) | Many categories or hierarchical proportions packed into a rectangle | Very few categories (use PieChart) or exact rankings (use BarChart) |
+| [SunburstChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/sunburst-chart.md) | Two or three levels of categories, showing the whole and each breakdown | A single level (use PieChart) or many categories (use TreemapChart) |
+| [CandlestickChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/candlestick-chart.md) | Open-high-low-close market data with volume and moving averages | Closing prices only (use LineChart) |
+| [HeatmapChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/heatmap-chart.md) | Activity calendars, day × hour load matrices, or correlation grids | Continuous numeric X/Y scatter plots (use ScatterChart) |
+| [ScatterChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/scatter-chart.md) | Correlation, clustering, and 3D bubble sizing for two continuous variables | Discrete grid density hotspots (use HeatmapChart) |
+| [RadarChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/radar-chart.md) | 3–8 dimensional capability profiles and multi-entity comparisons | More than 8 dimensions (use BarChart) |
+| [SparkChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/spark-chart.md) | Minimal axis-free trend sparkline in KPI cards or table rows | Needs axes and interactive tooltips (use LineChart / AreaChart) |
 
 ## AI Conversation, Reasoning & Observability
 
 | Component | Best For | Avoid / Pick Instead |
 | --- | --- | --- |
-| [AiConversation](/llms/components/ai-conversation.md) | AI chat stream with auto-stick scrolling and response branch switching | Engineering latency analysis of nested calls (use AiTraceWaterfall) |
-| [AiPromptInput](/llms/components/ai-prompt-input.md) | Composite chat input (multi-line, attachments, mode, send/stop) | Regular multi-line form input (use Textarea) |
-| [AiReasoning](/llms/components/ai-reasoning.md) | Single streaming thought block that auto-collapses when complete | Structured multi-stage reasoning steps (use AiChainOfThought) |
-| [AiChainOfThought](/llms/components/ai-chain-of-thought.md) | User-facing ordered checklist of thinking and retrieval steps | Millisecond parent-child span latency waterfall (use AiTraceWaterfall) |
-| [AiTraceWaterfall](/llms/components/ai-trace-waterfall.md) | Agent debug waterfall with nested spans, offset timing bars, and statuses | Single tool call input/output inside chat (use AiToolCall) |
-| [AiToolCall](/llms/components/ai-tool-call.md) | Status, arguments, and output for a single tool call in chat | Requires human approval before execution (use AiConfirmation) |
-| [AiPlan](/llms/components/ai-plan.md) | Upfront step-by-step plan updated as the agent checks off tasks | Post-hoc replay of reasoning trail (use AiChainOfThought) |
-| [AiSources](/llms/components/ai-sources.md) | Inline citation badges and source lists for RAG or search answers | General external link hover card (use PreviewCard) |
-| [AiSuggestions](/llms/components/ai-suggestions.md) | Starter prompts, quick follow-up chips, and queued task strips | Blocking multi-choice clarification form (use AiClarifyingQuestion) |
-| [AiContextMeter](/llms/components/ai-context-meter.md) | Context-window token breakdown and model selector | Generic utilization bar (use Meter) |
-| [AiVoice](/llms/components/ai-voice.md) | Real-time voice waveform, recording status, and microphone controls | Text-only chat input (use AiPromptInput) |
+| [AiConversation](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-conversation.md) | AI chat stream with auto-stick scrolling and response branch switching | Engineering latency analysis of nested calls (use AiTraceWaterfall) |
+| [AiPromptInput](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-prompt-input.md) | Composite chat input (multi-line, attachments, mode, send/stop) | Regular multi-line form input (use Textarea) |
+| [AiReasoning](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-reasoning.md) | Single streaming thought block that auto-collapses when complete | Structured multi-stage reasoning steps (use AiChainOfThought) |
+| [AiChainOfThought](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-chain-of-thought.md) | User-facing ordered checklist of thinking and retrieval steps | Millisecond parent-child span latency waterfall (use AiTraceWaterfall) |
+| [AiTraceWaterfall](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-trace-waterfall.md) | Agent debug waterfall with nested spans, offset timing bars, and statuses | Single tool call input/output inside chat (use AiToolCall) |
+| [AiToolCall](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-tool-call.md) | Status, arguments, and output for a single tool call in chat | Requires human approval before execution (use AiConfirmation) |
+| [AiPlan](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-plan.md) | Upfront step-by-step plan updated as the agent checks off tasks | Post-hoc replay of reasoning trail (use AiChainOfThought) |
+| [AiSources](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-sources.md) | Inline citation badges and source lists for RAG or search answers | General external link hover card (use PreviewCard) |
+| [AiSuggestions](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-suggestions.md) | Starter prompts, quick follow-up chips, and queued task strips | Blocking multi-choice clarification form (use AiClarifyingQuestion) |
+| [AiContextMeter](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-context-meter.md) | Context-window token breakdown and model selector | Generic utilization bar (use Meter) |
+| [AiVoice](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-voice.md) | Real-time voice waveform, recording status, and microphone controls | Text-only chat input (use AiPromptInput) |
 
 ## AI Approval, Artifacts & Guardrails
 
 | Component | Best For | Avoid / Pick Instead |
 | --- | --- | --- |
-| [AiConfirmation](/llms/components/ai-confirmation.md) | In-chat approve/reject gate for high-risk commands or external actions | Line-by-line review of multi-file code patches (use AiDiffReview) |
-| [AiClarifyingQuestion](/llms/components/ai-clarifying-question.md) | Structured single-select, multi-select, or text prompts to resolve ambiguity | Action is fixed and only needs approve or reject (use AiConfirmation) |
-| [AiDiffReview](/llms/components/ai-diff-review.md) | Line-level additions/deletions with per-file accept/reject for code patches | Single read-only code snippet or terminal output (use AiCodeBlock) |
-| [AiArtifact](/llms/components/ai-artifact.md) | Deliverable panel with dedicated header, preview/source toggle, and copy | Short inline code snippet inside a message (use AiCodeBlock) |
-| [AiCodeBlock](/llms/components/ai-code-block.md) | Code snippets and CLI terminal output blocks | Inspecting folded JSON payloads (use JsonViewer) |
-| [AiGuardrail](/llms/components/ai-guardrail.md) | Content safety, PII redaction, permission blocks, and compliance badges | Standard system notice banner (use Alert) |
+| [AiConfirmation](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-confirmation.md) | In-chat approve/reject gate for high-risk commands or external actions | Line-by-line review of multi-file code patches (use AiDiffReview) |
+| [AiClarifyingQuestion](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-clarifying-question.md) | Structured single-select, multi-select, or text prompts to resolve ambiguity | Action is fixed and only needs approve or reject (use AiConfirmation) |
+| [AiDiffReview](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-diff-review.md) | Line-level additions/deletions with per-file accept/reject for code patches | Single read-only code snippet or terminal output (use AiCodeBlock) |
+| [AiArtifact](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-artifact.md) | Deliverable panel with dedicated header, preview/source toggle, and copy | Short inline code snippet inside a message (use AiCodeBlock) |
+| [AiCodeBlock](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-code-block.md) | Code snippets and CLI terminal output blocks | Inspecting folded JSON payloads (use JsonViewer) |
+| [AiGuardrail](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-guardrail.md) | Content safety, PII redaction, permission blocks, and compliance badges | Standard system notice banner (use Alert) |
+
+## Coming From shadcn/ui or Another Library
+
+Names that exist elsewhere but are called something else in Glaze. Anything not listed keeps its shadcn/ui name (`dialog`, `select`, `tabs`, `tooltip` …).
+
+| You are looking for | Use in Glaze | Note |
+| --- | --- | --- |
+| `card` | [`tile`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md) | A card is a `<Tile>`; ready-made ones are the Cards layer |
+| `badge` | [`hue-tag`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/hue-tag.md), [`status-pill`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-pill.md), [`count-badge`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/count-badge.md), [`status-dot`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-dot.md) | `HueTag` for categories, `StatusPill` for the 5 statuses, `CountBadge` for counts, `StatusDot` for a bare dot |
+| `sheet` | [`drawer`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/drawer.md) | `swipeDirection` picks the edge: `right` (default), `left`, `down`, `up` |
+| `dropdown-menu` | [`menu`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md) |  |
+| `sonner` | [`toast`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toast.md) | `useToast()` under `<ToastProvider>` |
+| `hover-card` | [`preview-card`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/preview-card.md) |  |
+| `input-otp` | [`otp-field`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/otp-field.md) |  |
+| `label` | [`field`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/field.md) | `<FieldLabel>` inside `<Field>` |
+| `button-group` | [`button`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/button.md) | `ButtonGroup` is exported from the button file |
+| `input-group` | [`input`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/input.md) | `InputGroup`, `InputGroupAddon`, `InputGroupInput`, `InputGroupText`, `InputGroupButton` are exported from the input file |
+| `empty` | [`empty-state`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/empty-state.md) |  |
+| `native-select` | [`select`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/select.md) |  |
+| `spinner` | [`button`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/button.md), [`skeleton`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/skeleton.md), [`progress`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/progress.md) | No standalone spinner: `<Button loading>`, `Skeleton` while content loads, `ProgressRing` for a known amount |
+| `typography` | `@glaze/typeset` | Wrap rendered Markdown in `<div className="typeset">` |
+| `direction` | [`direction-provider`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/direction-provider.md) |  |
+| `segmented` | [`segmented-control`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/segmented-control.md) |  |
+| `tag` | [`hue-tag`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/hue-tag.md) |  |
+| `chip` | [`hue-tag`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/hue-tag.md), [`toggle-group`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toggle-group.md) | `HueTag` to label, `ToggleGroup` to filter |
+| `modal` | [`dialog`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/dialog.md), [`alert-dialog`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/alert-dialog.md) |  |
+| `snackbar` | [`toast`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toast.md) |  |
+| `notification` | [`toast`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toast.md), [`alert`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/alert.md) |  |
+| `banner` | [`alert`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/alert.md) |  |
+| `dropdown` | [`select`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/select.md), [`menu`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md) | `Select` to pick a value, `Menu` for actions |
+| `multi-select` | [`combobox`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/combobox.md) |  |
+| `tags-input` | [`combobox`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/combobox.md) |  |
+| `time-picker` | [`time-field`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/time-field.md) |  |
+| `date-range-picker` | [`date-picker`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/date-picker.md) |  |
+| `stat` | [`tile`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md), [`rolling-number`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/rolling-number.md), `@glaze/metric-card`, `@glaze/spark-metric-card` | Use a metric card before composing one |
+| `steps` | [`stepper`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/stepper.md) |  |
+| `tree` | [`tree-view`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tree-view.md) |  |
+| `dropzone` | [`file-upload`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/file-upload.md) |  |
+| `code-block` | [`ai-code-block`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-code-block.md) |  |
+| `markdown` | `@glaze/typeset` |  |
+| `pin-input` | [`otp-field`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/otp-field.md) |  |
+| `switch-group` | [`segmented-control`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/segmented-control.md), [`toggle-group`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toggle-group.md) |  |
+| `sparkline` | [`spark-chart`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/spark-chart.md) |  |
+| `donut-chart` | [`pie-chart`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/pie-chart.md), [`radial-chart`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/radial-chart.md) |  |
+| `gauge` | [`radial-chart`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/radial-chart.md), [`meter`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/meter.md), `@glaze/gauge-card` |  |
+| `kanban` | [`sortable-list`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/sortable-list.md), `@glaze/kanban-board-block` |  |
+| `gantt` | `@glaze/gantt-block` |  |
+| `diagram` | [`topology-canvas`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/topology-canvas.md) |  |
+| `flow` | [`topology-canvas`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/topology-canvas.md) |  |
 
 ## Keyboard & Reduced-Motion Runtime Contract
 

@@ -1,4 +1,4 @@
-import { Database, TerminalWindow, Wrench } from '@phosphor-icons/react'
+import { DatabaseIcon, TerminalWindowIcon, WrenchIcon } from '@phosphor-icons/react'
 import {
   AiToolCall,
   AiToolCallContent,
@@ -75,7 +75,7 @@ export function Example() {
               name="stream_log_tail"
               title="流式接收查询参数"
               state="input-streaming"
-              icon={<TerminalWindow size={14} weight="bold" />}
+              icon={<TerminalWindowIcon size={14} weight="bold" />}
             />
             <AiToolCallContent>
               <AiToolCallInput input="SELECT count(*) FROM ..." label="SQL 片段" />
@@ -86,7 +86,7 @@ export function Example() {
               name="scale_replicas"
               title="等待人工批准扩容"
               state="approval-requested"
-              icon={<Wrench size={14} weight="bold" />}
+              icon={<WrenchIcon size={14} weight="bold" />}
             />
             <AiToolCallContent>
               <AiToolCallInput input={{ deployment: 'order-api', replicas: 8 }} />
@@ -98,7 +98,7 @@ export function Example() {
               title="分析执行计划"
               state="input-available"
               duration="92ms"
-              icon={<Database size={14} weight="bold" />}
+              icon={<DatabaseIcon size={14} weight="bold" />}
             />
             <AiToolCallContent>
               <AiToolCallInput
@@ -113,7 +113,7 @@ export function Example() {
           </AiToolCall>
         </div>
       ),
-      code: `import { Database, TerminalWindow } from '@phosphor-icons/react'
+      code: `import { DatabaseIcon, TerminalWindowIcon } from '@phosphor-icons/react'
 import {
   AiToolCall,
   AiToolCallContent,
@@ -126,13 +126,13 @@ export function Example() {
   return (
     <div className="flex flex-col gap-3">
       <AiToolCall>
-        <AiToolCallHeader name="stream_log_tail" state="input-streaming" icon={<TerminalWindow size={14} />} />
+        <AiToolCallHeader name="stream_log_tail" state="input-streaming" icon={<TerminalWindowIcon size={14} />} />
       </AiToolCall>
       <AiToolCall>
         <AiToolCallHeader name="scale_replicas" state="approval-requested" />
       </AiToolCall>
       <AiToolCall defaultOpen>
-        <AiToolCallHeader name="explain_sql" state="input-available" icon={<Database size={14} />} />
+        <AiToolCallHeader name="explain_sql" state="input-available" icon={<DatabaseIcon size={14} />} />
         <AiToolCallContent>
           <AiToolCallInput label="执行 SQL" input="EXPLAIN ANALYZE SELECT * FROM orders LIMIT 20;" />
           <AiToolCallOutput label="执行计划" output="Index Scan using idx_orders_tenant_created (0.18ms)" />

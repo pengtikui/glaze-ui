@@ -2,18 +2,137 @@
 
 > Picks a year or a range of years.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/year-picker`
+- Import from: `@/components/ui/year-picker`
+- Exports: `YearPicker`, `YearRangePicker`, `YearPickerTrigger`, `YearPickerValue`, `YearPickerContent`, `YearPickerPresets`, `YearPickerPreset`, `YearPickerClear`, `YearPickerCalendar`, `YearPickerHeader`, `YearPickerPrevious`, `YearPickerTitle`, `YearPickerNext`, `YearPickerGrid`, `YearPickerCell`
+- Built on: `@base-ui/react/popover` ([Base UI docs](https://base-ui.com/react/components/popover.md))
+- npm dependencies: `date-fns`
+- Registry dependencies: `@glaze/calendar`, `@glaze/date-picker`, `@glaze/date-picker-grid`, `@glaze/date-picker-root`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/year-picker.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/year-picker-demo.json
 
-```bash
-npx shadcn@latest add @glaze/year-picker
+## Usage
+
+```tsx
+import {
+  YearPicker,
+  YearPickerCalendar,
+  YearPickerContent,
+  YearPickerTrigger,
+} from '@/components/ui/year-picker'
+
+export function Example() {
+  return (
+    <YearPicker defaultValue={new Date(2026, 0, 1)}>
+      <YearPickerTrigger className="w-40" />
+      <YearPickerContent>
+        <YearPickerCalendar />
+      </YearPickerContent>
+    </YearPicker>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/year-picker.json`
-- **Import Path**: `@/components/ui/year-picker`
-- **Exports**: `YearPicker`, `YearRangePicker`, `YearPickerTrigger`, `YearPickerValue`, `YearPickerContent`, `YearPickerPresets`, `YearPickerPreset`, `YearPickerClear`, `YearPickerCalendar`, `YearPickerHeader`, `YearPickerPrevious`, `YearPickerTitle`, `YearPickerNext`, `YearPickerGrid`, `YearPickerCell`
-- **Base UI Primitive**: `@base-ui/react/popover` ([Base UI Docs](https://base-ui.com/react/components/popover))
-- **NPM Dependencies**: `date-fns`
-- **Registry Dependencies**: `@glaze/calendar`, `@glaze/date-picker`, `@glaze/date-picker-grid`, `@glaze/date-picker-root`
+## Examples
+
+### Years that can’t be picked
+
+disabled takes dates, ranges or a function; here it stops at this year.
+
+```tsx
+import { YearPicker, YearPickerCalendar } from '@/components/ui/year-picker'
+
+export function Example() {
+  return (
+    <YearPicker defaultValue={new Date(2024, 0, 1)}>
+      <YearPickerCalendar surface="card" size="md" disabled={{ after: new Date(2026, 11, 31) }} />
+    </YearPicker>
+  )
+}
+```
+
+### Switch between weeks, months, quarters and years
+
+The pickers share one date, so switching stays at the same point in time.
+
+```tsx
+import * as React from 'react'
+import {
+  MonthPicker,
+  MonthPickerCalendar,
+  MonthPickerContent,
+  MonthPickerTrigger,
+} from '@/components/ui/month-picker'
+import {
+  QuarterPicker,
+  QuarterPickerCalendar,
+  QuarterPickerContent,
+  QuarterPickerTrigger,
+} from '@/components/ui/quarter-picker'
+import { SegmentedControl } from '@/components/ui/segmented-control'
+import {
+  WeekPicker,
+  WeekPickerCalendar,
+  WeekPickerContent,
+  WeekPickerTrigger,
+} from '@/components/ui/week-picker'
+import {
+  YearPicker,
+  YearPickerCalendar,
+  YearPickerContent,
+  YearPickerTrigger,
+} from '@/components/ui/year-picker'
+
+const UNITS = [
+  { value: 'week', label: 'Week' },
+  { value: 'month', label: 'Month' },
+  { value: 'quarter', label: 'Quarter' },
+  { value: 'year', label: 'Year' },
+]
+
+export function Example() {
+  const [unit, setUnit] = React.useState('month')
+  const [date, setDate] = React.useState<Date | null>(new Date(2026, 11, 24))
+  const picker = { value: date, onValueChange: setDate }
+
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <SegmentedControl aria-label="Unit" options={UNITS} value={unit} onValueChange={setUnit} />
+      {unit === 'week' && (
+        <WeekPicker {...picker}>
+          <WeekPickerTrigger className="w-56" />
+          <WeekPickerContent>
+            <WeekPickerCalendar />
+          </WeekPickerContent>
+        </WeekPicker>
+      )}
+      {unit === 'month' && (
+        <MonthPicker {...picker}>
+          <MonthPickerTrigger className="w-56" />
+          <MonthPickerContent>
+            <MonthPickerCalendar />
+          </MonthPickerContent>
+        </MonthPicker>
+      )}
+      {unit === 'quarter' && (
+        <QuarterPicker {...picker}>
+          <QuarterPickerTrigger className="w-56" />
+          <QuarterPickerContent>
+            <QuarterPickerCalendar />
+          </QuarterPickerContent>
+        </QuarterPicker>
+      )}
+      {unit === 'year' && (
+        <YearPicker {...picker}>
+          <YearPickerTrigger className="w-56" />
+          <YearPickerContent>
+            <YearPickerCalendar />
+          </YearPickerContent>
+        </YearPicker>
+      )}
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -22,8 +141,8 @@ npx shadcn@latest add @glaze/year-picker
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [QuarterPicker](/llms/components/quarter-picker.md) | Quarters |
-| [NumberField](/llms/components/number-field.md) | The span of years is so wide that typing is faster |
+| [QuarterPicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/quarter-picker.md) | Quarters |
+| [NumberField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/number-field.md) | The span of years is so wide that typing is faster |
 
 ## Keyboard & Reduced Motion
 
@@ -39,7 +158,7 @@ npx shadcn@latest add @glaze/year-picker
 
 ### YearPicker
 
-Extends: `React.ComponentProps<typeof Popover.Root>`
+Also takes the props of [Base UI Popover.Root](https://base-ui.com/react/components/popover.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -55,7 +174,7 @@ Extends: `React.ComponentProps<typeof Popover.Root>`
 
 ### YearRangePicker
 
-Extends: `React.ComponentProps<typeof Popover.Root>`
+Also takes the props of [Base UI Popover.Root](https://base-ui.com/react/components/popover.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -70,17 +189,17 @@ Extends: `React.ComponentProps<typeof Popover.Root>`
 
 ### YearPickerTrigger
 
-Extends: `Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'>`
+Also takes the props of [PopoverTrigger](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/popover.md). Narrowed as `Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `surface?` | `DatePickerSurface` | `'soft'` | Background: soft on white cards, white on the page background |
 | `size?` | `DatePickerSize` | `'md'` | Height: sm 36px, md 40px |
-| `className?` | `string` | — | — |
+| `className?` | `string` | — | Classes of the trigger button |
 
 ### YearPickerValue
 
-Extends: `Omit<React.ComponentProps<'span'>, 'children'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span). Narrowed as `Omit<React.ComponentProps<'span'>, 'children'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -89,17 +208,15 @@ Extends: `Omit<React.ComponentProps<'span'>, 'children'>`
 
 ### YearPickerContent
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### YearPickerPresets
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### YearPickerPreset
 
-Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button). Narrowed as `Omit<React.ComponentProps<'button'>, 'value'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -108,13 +225,11 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
 
 ### YearPickerClear
 
-Extends: `React.ComponentProps<'button'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
 ### YearPickerCalendar
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -126,31 +241,23 @@ Extends: `React.ComponentProps<'div'>`
 
 ### YearPickerHeader
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### YearPickerPrevious
 
-Extends: `React.ComponentProps<typeof Button>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Button](https://base-ui.com/react/components/button.md).
 
 ### YearPickerTitle
 
-Extends: `React.ComponentProps<'span'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 ### YearPickerNext
 
-Extends: `React.ComponentProps<typeof Button>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Button](https://base-ui.com/react/components/button.md).
 
 ### YearPickerGrid
 
-Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div). Narrowed as `Omit<React.ComponentProps<'div'>, 'children'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -159,13 +266,13 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
 ### YearPickerCell
 
-Extends: `Omit<React.ComponentProps<typeof Button>, 'value'>`
+Also takes the props of [Base UI Button](https://base-ui.com/react/components/button.md). Narrowed as `Omit<React.ComponentProps<typeof Button>, 'value'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `Date` | — | Date handed over by the grid |
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -186,67 +293,3 @@ Extends: `Omit<React.ComponentProps<typeof Button>, 'value'>`
 - `--cal-range-ink`
 - `--cal-today-bg`
 - `--cal-today-ink`
-
-## Source Code
-
-```tsx
-import { endOfYear, format, startOfYear } from 'date-fns'
-import { YEAR_GRID } from '@/lib/date-picker-grid'
-import {
-  DatePickerRoot,
-  DateRangePickerRoot,
-  isChineseLocale,
-  type DatePickerRootProps,
-  type DateRangePickerRootProps,
-  type DateUnit,
-} from '@/lib/date-picker-root'
-
-const YEAR: DateUnit = {
-  slot: 'year-picker',
-  start: (date) => startOfYear(date),
-  end: (date) => endOfYear(date),
-  format: (date, locale) => format(date, isChineseLocale(locale) ? 'yyyy 年' : 'yyyy', { locale }),
-  serialize: (date) => format(date, 'yyyy'),
-  placeholder: '选择年份',
-  rangePlaceholder: '选择起止年份',
-  grid: YEAR_GRID,
-}
-
-export interface YearPickerProps extends DatePickerRootProps {}
-
-/**
- * Picks a year. Renders no DOM itself: put YearPickerCalendar in YearPickerContent to open it from a trigger,
- * or straight inside to keep it on the page.
- */
-export function YearPicker(props: YearPickerProps) {
-  return <DatePickerRoot unit={YEAR} {...props} />
-}
-
-export interface YearRangePickerProps extends DateRangePickerRootProps {}
-
-/** Picks the first and last year of a period with the same parts as YearPicker. */
-export function YearRangePicker(props: YearRangePickerProps) {
-  return <DateRangePickerRoot unit={YEAR} {...props} />
-}
-
-export {
-  DatePickerTrigger as YearPickerTrigger,
-  DatePickerValue as YearPickerValue,
-  DatePickerContent as YearPickerContent,
-  DatePickerPresets as YearPickerPresets,
-  DatePickerPreset as YearPickerPreset,
-  DatePickerClear as YearPickerClear,
-} from '@/components/ui/date-picker'
-
-export {
-  DateGridCalendar as YearPickerCalendar,
-  DateGridHeader as YearPickerHeader,
-  DateGridPrevious as YearPickerPrevious,
-  DateGridPageTitle as YearPickerTitle,
-  DateGridNext as YearPickerNext,
-  DateGrid as YearPickerGrid,
-  DateGridCell as YearPickerCell,
-} from '@/lib/date-picker-grid'
-
-export type { DateRange } from '@/components/ui/calendar'
-```

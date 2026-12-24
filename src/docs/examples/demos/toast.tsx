@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Bell, Copy, Lightning, Trash } from '@phosphor-icons/react'
+import { BellIcon, CopyIcon, LightningIcon, TrashIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   createToaster,
@@ -124,7 +124,7 @@ function ToastAnchoredDemo() {
           })
         }}
       >
-        <Copy size={15} />
+        <CopyIcon size={15} />
         <span>复制链接</span>
       </Button>
       <Button
@@ -171,7 +171,7 @@ function ToastDurationDemo() {
         variant="secondary"
         onClick={() => toast({ title: '链接已复制', status: 'normal', timeout: 1500 })}
       >
-        <Copy size={15} />
+        <CopyIcon size={15} />
         <span>1.5 秒</span>
       </Button>
       <Button
@@ -408,7 +408,7 @@ function ToastGlobalManagerDemo() {
             })
           }
         >
-          <Bell size={15} />
+          <BellIcon size={15} />
           <span>发起请求</span>
         </Button>
         <Button variant="secondary" onClick={() => void checkUpdateOutsideReact()}>
@@ -441,7 +441,7 @@ function ToastUndoActionDemo() {
           })
         }}
       >
-        <Trash size={15} />
+        <TrashIcon size={15} />
         <span>{deleted ? '已归档' : '归档快照'}</span>
       </Button>
       {deleted && (
@@ -462,7 +462,7 @@ function ToastStackingDemo() {
   }
   return (
     <Button variant="secondary" onClick={fireBatch}>
-      <Lightning size={16} weight="bold" />
+      <LightningIcon size={16} weight="bold" />
       <span>开始备份</span>
     </Button>
   )

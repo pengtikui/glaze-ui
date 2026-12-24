@@ -1,11 +1,11 @@
 import * as React from 'react'
 import { useRender } from '@base-ui/react/use-render'
 import {
-  CaretDoubleLeft,
-  CaretDoubleRight,
-  CaretLeft,
-  CaretRight,
-  DotsThree,
+  CaretDoubleLeftIcon,
+  CaretDoubleRightIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  DotsThreeIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
@@ -55,7 +55,7 @@ export function PaginationItem({ className, ...props }: React.ComponentProps<'li
 
 export interface PaginationLinkProps extends useRender.ComponentProps<'button'> {
   /** Whether this is the current page */
-  isActive?: boolean
+  active?: boolean
   /** Overrides the size of the parent Pagination */
   size?: PaginationSize
 }
@@ -67,7 +67,7 @@ const LINK_SIZE_CLASSES: Record<PaginationSize, string> = {
 
 /** Page button; for links pass `render={<a href="…" />}`. */
 export function PaginationLink({
-  isActive = false,
+  active = false,
   size: sizeProp,
   render,
   className,
@@ -82,15 +82,15 @@ export function PaginationLink({
     props: {
       type: render ? undefined : 'button',
       'data-slot': 'pagination-link',
-      'data-active': isActive ? '' : undefined,
-      'aria-current': isActive ? 'page' : undefined,
+      'data-active': active ? '' : undefined,
+      'aria-current': active ? 'page' : undefined,
       className: cn(
         'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full font-sans font-medium tabular-nums no-underline select-none outline-none',
         PRESS_CLASS,
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         'disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40',
         LINK_SIZE_CLASSES[size],
-        isActive
+        active
           ? 'bg-glaze-inverse text-glaze-on-inverse'
           : 'bg-transparent text-glaze-n700 hover:bg-glaze-n50 hover:text-glaze-n900',
         className,
@@ -108,6 +108,7 @@ const NAV_BUTTON_BASE = cn(
 )
 
 export interface PaginationNavButtonProps extends useRender.ComponentProps<'button'> {
+  /** Button size; follows Pagination's size when omitted */
   size?: PaginationSize
 }
 
@@ -156,7 +157,7 @@ export function PaginationPrevious(props: PaginationNavButtonProps) {
   return renderNavButton(
     'pagination-previous',
     '上一页',
-    <CaretLeft size={14} weight="bold" />,
+    <CaretLeftIcon size={14} weight="bold" />,
     props,
   )
 }
@@ -165,7 +166,7 @@ export function PaginationNext(props: PaginationNavButtonProps) {
   return renderNavButton(
     'pagination-next',
     '下一页',
-    <CaretRight size={14} weight="bold" />,
+    <CaretRightIcon size={14} weight="bold" />,
     props,
     true,
   )
@@ -175,7 +176,7 @@ export function PaginationFirst(props: PaginationNavButtonProps) {
   return renderNavButton(
     'pagination-first',
     '首页',
-    <CaretDoubleLeft size={14} weight="bold" />,
+    <CaretDoubleLeftIcon size={14} weight="bold" />,
     props,
   )
 }
@@ -184,7 +185,7 @@ export function PaginationLast(props: PaginationNavButtonProps) {
   return renderNavButton(
     'pagination-last',
     '末页',
-    <CaretDoubleRight size={14} weight="bold" />,
+    <CaretDoubleRightIcon size={14} weight="bold" />,
     props,
     true,
   )
@@ -201,7 +202,7 @@ export function PaginationEllipsis({ className, ...props }: React.ComponentProps
       )}
       {...props}
     >
-      <DotsThree size={16} weight="bold" />
+      <DotsThreeIcon size={16} weight="bold" />
       <span className="sr-only">更多页码</span>
     </span>
   )

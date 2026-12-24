@@ -3,7 +3,6 @@ import { cn } from 'cn'
 import InboxIcon from 'kubai-icons-react/icons/inbox'
 import { FeatureIcon, type FeatureIconProps, type FeatureIconSize } from '@/components/ui/feature-icon'
 import { useTileTheme } from '@/components/ui/tile'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export type EmptyStateSize = 'sm' | 'md' | 'lg'
 export type EmptyStateSurface = 'transparent' | 'soft'

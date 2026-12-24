@@ -1,4 +1,4 @@
-import { House } from '@phosphor-icons/react'
+import { HouseIcon } from '@phosphor-icons/react'
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -67,7 +67,7 @@ export function Example() {
           <BreadcrumbList>
             <BreadcrumbItem>
               <BreadcrumbLink href="#root">
-                <House size={14} weight="bold" />
+                <HouseIcon size={14} weight="bold" />
                 <span>首页</span>
               </BreadcrumbLink>
             </BreadcrumbItem>
@@ -86,7 +86,7 @@ export function Example() {
           </BreadcrumbList>
         </Breadcrumb>
       ),
-      code: `import { House } from '@phosphor-icons/react'
+      code: `import { HouseIcon } from '@phosphor-icons/react'
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -102,7 +102,7 @@ export function Example() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="#root"><House size={14} /><span>首页</span></BreadcrumbLink>
+          <BreadcrumbLink href="#root"><HouseIcon size={14} /><span>首页</span></BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem><BreadcrumbEllipsis /></BreadcrumbItem>

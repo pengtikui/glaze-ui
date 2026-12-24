@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Heart } from '@phosphor-icons/react'
+import { HeartIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -7,6 +7,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 export interface DestinationCardProps extends Omit<CardTileProps, 'tone'> {
   /** Picture that fills the card */
   picture: string
+  /** Name of the destination */
   name: string
   /** Country or region */
   region?: string
@@ -14,7 +15,9 @@ export interface DestinationCardProps extends Omit<CardTileProps, 'tone'> {
   price?: string
   /** Label of the main button */
   action?: string
+  /** Whether the destination is saved at first */
   defaultSaved?: boolean
+  /** Called with the new state when the heart button is toggled */
   onSavedChange?: (saved: boolean) => void
   /** Called when the main button is clicked */
   onOpen?: () => void
@@ -51,7 +54,7 @@ export function DestinationCard({
           onSavedChange?.(!saved)
         }}
       >
-        <Heart size={18} weight={saved ? 'fill' : 'bold'} />
+        <HeartIcon size={18} weight={saved ? 'fill' : 'bold'} />
       </Button>
       <div className="relative flex flex-col gap-4">
         <div className="flex flex-col">

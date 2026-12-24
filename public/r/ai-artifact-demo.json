@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-artifact-demo",
+  "type": "registry:component",
+  "title": "AiArtifact examples",
+  "description": "Usage examples for AiArtifact: basic usage; With file tree; Controlled view switching, custom hues, and checkpoints.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/ai-artifact",
+    "@glaze/ai-code-block",
+    "@glaze/copy-button",
+    "@glaze/hue-tag",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tree-view"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-artifact/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-artifact/usage.tsx",
+      "content": "import { SparkleIcon } from '@phosphor-icons/react'\nimport {\n  AiArtifact,\n  AiArtifactActions,\n  AiArtifactContent,\n  AiArtifactDescription,\n  AiArtifactHeader,\n  AiArtifactHeading,\n  AiArtifactTitle,\n  AiArtifactViewToggle,\n  AiCheckpoint,\n  AiCheckpointLabel,\n  AiCheckpointRestore,\n  AiCheckpointTime,\n} from '@/components/ui/ai-artifact'\nimport {\n  AiCodeBlock,\n  AiCodeBlockActions,\n  AiCodeBlockContent,\n  AiCodeBlockCopyButton,\n  AiCodeBlockHeader,\n  AiCodeBlockTitle,\n} from '@/components/ui/ai-code-block'\nimport { CopyButton } from '@/components/ui/copy-button'\nimport { Tile } from '@/components/ui/tile'\n\nconst source = `<Tile tone=\"accent\" className=\"p-5\">\n  <span>Live inference throughput</span>\n  <strong>118 tok/s</strong>\n</Tile>`\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <AiArtifact defaultView=\"preview\">\n        <AiArtifactHeader>\n          <AiArtifactHeading>\n            <AiArtifactTitle badge=\"TSX\">Throughput card</AiArtifactTitle>\n            <AiArtifactDescription>Generated 2 min ago</AiArtifactDescription>\n          </AiArtifactHeading>\n          <AiArtifactActions>\n            <AiArtifactViewToggle />\n            <CopyButton value={source} />\n          </AiArtifactActions>\n        </AiArtifactHeader>\n        <AiArtifactContent view=\"preview\">\n          <Tile tone=\"accent\" className=\"min-h-28 p-5\">\n            <div className=\"flex items-center gap-1.5 text-xs font-medium\">\n              <SparkleIcon size={14} weight=\"duotone\" />\n              <span>Live inference throughput</span>\n            </div>\n            <span className=\"mt-2 font-glaze-display text-3xl font-bold\">118 tok/s</span>\n          </Tile>\n        </AiArtifactContent>\n        <AiArtifactContent view=\"code\">\n          <AiCodeBlock language=\"tsx\" code={source}>\n            <AiCodeBlockHeader>\n              <AiCodeBlockTitle />\n              <AiCodeBlockActions>\n                <AiCodeBlockCopyButton />\n              </AiCodeBlockActions>\n            </AiCodeBlockHeader>\n            <AiCodeBlockContent />\n          </AiCodeBlock>\n        </AiArtifactContent>\n      </AiArtifact>\n      <AiCheckpoint>\n        <AiCheckpointLabel>Checkpoint #2 · Card generated</AiCheckpointLabel>\n        <AiCheckpointTime>11:32</AiCheckpointTime>\n        <AiCheckpointRestore />\n      </AiCheckpoint>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-artifact/file-tree.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-artifact/file-tree.tsx",
+      "content": "import * as React from 'react'\nimport { FileCodeIcon } from '@phosphor-icons/react'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport {\n  TreeView,\n  TreeViewItem,\n  TreeViewItemContent,\n  TreeViewItemTrigger,\n} from '@/components/ui/tree-view'\n\nexport function Example() {\n  const [selected, setSelected] = React.useState('src/services/auth/token.ts')\n  return (\n    <TreeView value={selected} onValueChange={setSelected} defaultExpanded={['src']}>\n      <TreeViewItem value=\"src\" branch>\n        <TreeViewItemTrigger>src/services/auth</TreeViewItemTrigger>\n        <TreeViewItemContent>\n          <TreeViewItem value=\"src/services/auth/token.ts\">\n            <TreeViewItemTrigger icon={<FileCodeIcon size={14} weight=\"duotone\" />}>\n              <span className=\"font-glaze-mono\">token.ts</span>\n              <HueTag hue=\"mint\" size=\"xs\" className=\"ml-auto\">A</HueTag>\n            </TreeViewItemTrigger>\n          </TreeViewItem>\n        </TreeViewItemContent>\n      </TreeViewItem>\n    </TreeView>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-artifact/controlled-and-checkpoints.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-artifact/controlled-and-checkpoints.tsx",
+      "content": "import * as React from 'react'\nimport { FileCodeIcon } from '@phosphor-icons/react'\nimport {\n  AiArtifact,\n  AiArtifactActions,\n  AiArtifactContent,\n  AiArtifactDescription,\n  AiArtifactHeader,\n  AiArtifactHeading,\n  AiArtifactTitle,\n  AiArtifactViewToggle,\n  AiCheckpoint,\n  AiCheckpointLabel,\n  AiCheckpointRestore,\n  AiCheckpointTime,\n} from '@/components/ui/ai-artifact'\n\nexport function Example() {\n  const [view, setView] = React.useState<'preview' | 'code'>('preview')\n  const [version, setVersion] = React.useState<'v1' | 'v2'>('v2')\n\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <AiArtifact view={view} onViewChange={setView}>\n        <AiArtifactHeader>\n          <AiArtifactHeading icon={<FileCodeIcon size={16} />}>\n            <AiArtifactTitle badge={version.toUpperCase()}>Order timeout monitor card</AiArtifactTitle>\n            <AiArtifactDescription>Current view: {view}</AiArtifactDescription>\n          </AiArtifactHeading>\n          <AiArtifactActions>\n            <AiArtifactViewToggle />\n          </AiArtifactActions>\n        </AiArtifactHeader>\n        <AiArtifactContent view=\"preview\">Preview ({version})</AiArtifactContent>\n        <AiArtifactContent view=\"code\">Code ({version})</AiArtifactContent>\n      </AiArtifact>\n      <AiCheckpoint>\n        <AiCheckpointLabel>Checkpoint #1 · Initial version</AiCheckpointLabel>\n        <AiCheckpointTime>11:20</AiCheckpointTime>\n        <AiCheckpointRestore onClick={() => setVersion('v1')}>Restore v1</AiCheckpointRestore>\n      </AiCheckpoint>\n      <AiCheckpoint>\n        <AiCheckpointLabel>Checkpoint #2 · Current version (read-only)</AiCheckpointLabel>\n        <AiCheckpointTime>11:32</AiCheckpointTime>\n      </AiCheckpoint>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

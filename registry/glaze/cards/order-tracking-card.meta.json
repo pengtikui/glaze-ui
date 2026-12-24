@@ -1,0 +1,13 @@
+{
+  "code": "W50",
+  "componentName": "OrderTrackingCard",
+  "name": {
+    "zh": "订单物流",
+    "en": "Order Tracking"
+  },
+  "slots": {
+    "zh": "订单号 · 承运商 · 横向节点进度 · 预计送达",
+    "en": "Order ID · carrier · horizontal milestone track · ETA"
+  },
+  "domain": "commerce"
+}

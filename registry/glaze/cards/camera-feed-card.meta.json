@@ -1,0 +1,13 @@
+{
+  "code": "L42",
+  "componentName": "CameraFeedCard",
+  "name": {
+    "zh": "摄像头画面",
+    "en": "Camera Feed"
+  },
+  "slots": {
+    "zh": "实时画面 · 云台方向盘 · 缩放",
+    "en": "Live picture · pan and tilt pad · zoom"
+  },
+  "domain": "life"
+}

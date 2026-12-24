@@ -1,0 +1,27 @@
+{
+  "exportName": "LifeEventRegistrationBlock",
+  "title": {
+    "zh": "活动报名",
+    "en": "Event Registration"
+  },
+  "category": "life",
+  "tone": "peach",
+  "description": {
+    "zh": "活动信息、议程与选票。",
+    "en": "Event details, agenda, and tickets."
+  },
+  "highlights": [
+    {
+      "zh": "按票种选数量并合计",
+      "en": "Choose quantities by ticket type with a total"
+    },
+    {
+      "zh": "余票紧张与售罄提示",
+      "en": "Low-stock and sold-out states"
+    },
+    {
+      "zh": "报名后加到日历",
+      "en": "Add to calendar after registering"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "code": "L9",
+  "componentName": "FloorPlanSensorCard",
+  "name": {
+    "zh": "房间传感器",
+    "en": "Room Sensors"
+  },
+  "slots": {
+    "zh": "4 房间温湿度与灯光状态",
+    "en": "4-room temperature, humidity, and lighting status"
+  },
+  "domain": "life"
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Brain, Database, Globe, Paperclip, PlugsConnected } from '@phosphor-icons/react'
+import { BrainIcon, DatabaseIcon, GlobeIcon, PaperclipIcon, PlugsConnectedIcon } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
 import {
   AiPromptInput,
@@ -56,7 +56,7 @@ function PromptInputInteractiveDemo() {
         <AiPromptInputToolbar>
           <AiPromptInputTools>
             <AiPromptInputAction
-              icon={<Paperclip size={14} weight="bold" />}
+              icon={<PaperclipIcon size={14} weight="bold" />}
               onClick={() =>
                 setAttachments((prev) => [
                   ...prev,
@@ -68,14 +68,14 @@ function PromptInputInteractiveDemo() {
             </AiPromptInputAction>
             <AiPromptInputAction
               active={deepThink}
-              icon={<Brain size={14} weight="duotone" />}
+              icon={<BrainIcon size={14} weight="duotone" />}
               onClick={() => setDeepThink((v) => !v)}
             >
               深度思考
             </AiPromptInputAction>
             <AiPromptInputAction
               active={webSearch}
-              icon={<Globe size={14} weight="bold" />}
+              icon={<GlobeIcon size={14} weight="bold" />}
               onClick={() => setWebSearch((v) => !v)}
             >
               联网搜索
@@ -160,7 +160,7 @@ export function Example() {
             <AiPromptInputToolbar>
               <AiPromptInputTools>
                 <AiPromptInputAction active>
-                  <Brain size={14} weight="duotone" />
+                  <BrainIcon size={14} weight="duotone" />
                   <span>深度思考</span>
                 </AiPromptInputAction>
               </AiPromptInputTools>
@@ -169,15 +169,15 @@ export function Example() {
             <AiPromptInputFooter>
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 text-glaze-n600">
-                  <PlugsConnected size={13} weight="bold" />
+                  <PlugsConnectedIcon size={13} weight="bold" />
                   <span>已连接</span>
                 </span>
                 <HueTag size="xs">
-                  <Database size={11} weight="bold" />
+                  <DatabaseIcon size={11} weight="bold" />
                   <span>Postgres 只读</span>
                 </HueTag>
                 <HueTag size="xs">
-                  <Globe size={11} weight="bold" />
+                  <GlobeIcon size={11} weight="bold" />
                   <span>运维知识库</span>
                 </HueTag>
               </div>

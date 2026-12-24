@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { Heart, Pause, Play, SkipBack, SkipForward } from '@phosphor-icons/react'
+import { HeartIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon } from '@phosphor-icons/react'
 import MusicIcon from 'kubai-icons-react/icons/music'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Progress } from '@/components/ui/progress'
@@ -22,7 +22,7 @@ export interface MediaPlayerCardProps extends CardTileProps {
   coverHue?: Hue
   /** Elapsed time text (shown in wide mode; estimated from progress and duration by default) */
   elapsed?: string
-  /** Total duration text, e.g. `03:42` */
+  /** Total duration text, e.g. `03:42`; omit to hide it */
   duration?: string
   /** Playback progress (0–100, shown in wide mode) */
   progress?: number
@@ -63,8 +63,8 @@ export function MediaPlayerCard({
   coverSrc,
   coverHue,
   elapsed,
-  duration = '03:42',
-  progress = 64,
+  duration,
+  progress = 0,
   playing: controlledPlaying,
   defaultPlaying = true,
   onPlayingChange,
@@ -149,10 +149,10 @@ export function MediaPlayerCard({
         </div>
 
         <div className="flex min-w-0 flex-col gap-0.5">
-          <span className="truncate font-glaze-display text-[17px] leading-snug font-semibold">
+          <span className="truncate font-glaze-display text-base leading-snug font-semibold">
             {title}
           </span>
-          <span className="truncate text-[12px]" style={{ color: theme.soft }}>
+          <span className="truncate text-xs" style={{ color: theme.soft }}>
             {preset ? `${artist} · ${preset.label}` : artist}
           </span>
         </div>
@@ -161,10 +161,10 @@ export function MediaPlayerCard({
           <button
             type="button"
             onClick={togglePlay}
-            className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            className={`glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{ backgroundColor: theme.ink, color: theme.onInk }}
           >
-            {isPlaying ? <Pause size={14} weight="fill" /> : <Play size={14} weight="fill" />}
+            {isPlaying ? <PauseIcon size={14} weight="fill" /> : <PlayIcon size={14} weight="fill" />}
             <span>{isPlaying ? '暂停' : '播放'}</span>
           </button>
 
@@ -173,20 +173,20 @@ export function MediaPlayerCard({
             onClick={toggleLike}
             aria-pressed={isLiked}
             aria-label={isLiked ? '取消收藏' : '收藏曲目'}
-            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
+            className={`glaze-hit-area inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: isLiked ? HUE_PALETTES.rose[500] : ctrlBg,
               color: isLiked ? 'var(--glaze-on-accent)' : theme.ink,
             }}
           >
-            <Heart size={14} weight={isLiked ? 'fill' : 'bold'} />
+            <HeartIcon size={14} weight={isLiked ? 'fill' : 'bold'} />
           </button>
         </div>
       </Tile>
     )
   }
 
-  const elapsedLabel = elapsed ?? formatElapsed(duration, progress)
+  const elapsedLabel = elapsed ?? (duration ? formatElapsed(duration, progress) : undefined)
 
   return (
     <Tile
@@ -209,10 +209,10 @@ export function MediaPlayerCard({
           )}
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
+              <span className="truncate font-glaze-display text-base font-semibold">{title}</span>
               {platform && <SocialPlatformBadge platform={platform} size="xs" />}
             </div>
-            <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+            <div className="truncate text-xs" style={{ color: theme.soft }}>
               {preset ? `${artist} · ${preset.label}` : artist}
             </div>
           </div>
@@ -222,28 +222,28 @@ export function MediaPlayerCard({
             type="button"
             aria-label="上一首"
             onClick={onPrev}
-            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 glaze-focus ${PRESS_CLASS}`}
+            className={`glaze-hit-area inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 glaze-focus ${PRESS_CLASS}`}
             style={{ backgroundColor: ctrlBg, color: theme.ink }}
           >
-            <SkipBack size={14} weight="fill" />
+            <SkipBackIcon size={14} weight="fill" />
           </button>
           <button
             type="button"
             aria-label={isPlaying ? '暂停' : '播放'}
             onClick={togglePlay}
-            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full hover:opacity-90 glaze-focus ${PRESS_CLASS}`}
+            className={`glaze-hit-area inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full hover:opacity-90 glaze-focus ${PRESS_CLASS}`}
             style={{ backgroundColor: theme.ink, color: theme.onInk }}
           >
-            {isPlaying ? <Pause size={15} weight="fill" /> : <Play size={15} weight="fill" />}
+            {isPlaying ? <PauseIcon size={15} weight="fill" /> : <PlayIcon size={15} weight="fill" />}
           </button>
           <button
             type="button"
             aria-label="下一首"
             onClick={onNext}
-            className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 glaze-focus ${PRESS_CLASS}`}
+            className={`glaze-hit-area inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 glaze-focus ${PRESS_CLASS}`}
             style={{ backgroundColor: ctrlBg, color: theme.ink }}
           >
-            <SkipForward size={14} weight="fill" />
+            <SkipForwardIcon size={14} weight="fill" />
           </button>
           {onLikeChange && (
             <button
@@ -251,23 +251,25 @@ export function MediaPlayerCard({
               aria-pressed={isLiked}
               aria-label={isLiked ? '取消收藏' : '收藏'}
               onClick={toggleLike}
-              className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
+              className={`glaze-hit-area inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
               style={{
                 backgroundColor: isLiked ? HUE_PALETTES.rose[500] : ctrlBg,
                 color: isLiked ? 'var(--glaze-on-accent)' : theme.ink,
               }}
             >
-              <Heart size={14} weight={isLiked ? 'fill' : 'bold'} />
+              <HeartIcon size={14} weight={isLiked ? 'fill' : 'bold'} />
             </button>
           )}
         </div>
       </div>
       <div className="flex flex-col gap-1.5">
         <Progress value={progress} />
-        <div className="flex justify-between font-glaze-mono text-[12px] tabular-nums" style={{ color: theme.soft }}>
-          <span>{elapsedLabel}</span>
-          <span>{duration}</span>
-        </div>
+        {(elapsedLabel || duration) && (
+          <div className="flex justify-between font-glaze-mono text-xs tabular-nums" style={{ color: theme.soft }}>
+            <span>{elapsedLabel}</span>
+            <span>{duration}</span>
+          </div>
+        )}
       </div>
     </Tile>
   )

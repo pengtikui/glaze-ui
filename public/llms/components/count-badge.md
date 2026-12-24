@@ -2,17 +2,65 @@
 
 > Compact badge for displaying numeric counts.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/count-badge`
+- Import from: `@/components/ui/count-badge`
+- Exports: `CountBadge`
+- npm dependencies: `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/count-badge.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/count-badge-demo.json
 
-```bash
-npx shadcn@latest add @glaze/count-badge
+## Usage
+
+```tsx
+import { CountBadge } from '@/components/ui/count-badge'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <CountBadge count={3} hue="coral" />
+      <CountBadge count="99+" hue="sky" />
+      <CountBadge count={12} hue="ink" />
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/count-badge.json`
-- **Import Path**: `@/components/ui/count-badge`
-- **Exports**: `CountBadge`
-- **NPM Dependencies**: `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Dynamic counter
+
+Pass a string like "99+" when capping values above 99.
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { CountBadge } from '@/components/ui/count-badge'
+
+export function Example() {
+  const [count, setCount] = React.useState(7)
+  return (
+    <div className="flex items-center gap-3">
+      <CountBadge count={count > 99 ? '99+' : count} hue="coral" />
+      <Button size="sm" variant="secondary" onClick={() => setCount((c) => c + 1)}>+1</Button>
+    </div>
+  )
+}
+```
+
+### In navigation lists
+
+```tsx
+import { CountBadge } from '@/components/ui/count-badge'
+
+export function Example() {
+  return (
+    <div className="flex items-center justify-between rounded-control bg-glaze-n25 px-4 py-2.5">
+      <span className="text-sm font-medium">Pending approvals</span>
+      <CountBadge count={16} hue="accent" />
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,62 +68,16 @@ npx shadcn@latest add @glaze/count-badge
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [StatusPill](/llms/components/status-pill.md) | Text-based status labels rather than bare numbers |
-| [RollingNumber](/llms/components/rolling-number.md) | Smooth animated transitions for large KPI values |
+| [StatusPill](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-pill.md) | Text-based status labels rather than bare numbers |
+| [RollingNumber](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/rolling-number.md) | Smooth animated transitions for large KPI values |
 
 ## API Reference
 
 ### CountBadge
 
-Extends: `React.ComponentProps<'span'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `count` | `number \| string` | — | — |
+| `count` | `number \| string` | — | Number or short text in the badge |
 | `hue?` | `Hue \| 'ink' \| 'neutral'` | `'coral'` | Color; ink is inverse, neutral is a gray background |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { cn } from 'cn'
-import type { Hue } from '@/lib/tokens'
-
-export interface CountBadgeProps extends React.ComponentProps<'span'> {
-  count: number | string
-  /** Color; ink is inverse, neutral is a gray background */
-  hue?: Hue | 'ink' | 'neutral'
-}
-
-const HUE_CLASSES: Record<Hue | 'ink' | 'neutral', string> = {
-  ink: 'bg-glaze-inverse text-glaze-on-inverse',
-  neutral: 'bg-glaze-n50 text-glaze-n700',
-  // Text on solid fills is white in both color modes
-  sky: 'glaze-on-dark bg-glaze-sky-500 text-glaze-n0',
-  mint: 'glaze-on-dark bg-glaze-mint-500 text-glaze-n0',
-  peach: 'glaze-on-dark bg-glaze-peach-500 text-glaze-n0',
-  lilac: 'glaze-on-dark bg-glaze-lilac-500 text-glaze-n0',
-  rose: 'glaze-on-dark bg-glaze-rose-500 text-glaze-n0',
-  lemon: 'glaze-on-dark bg-glaze-lemon-500 text-glaze-n0',
-  aqua: 'glaze-on-dark bg-glaze-aqua-500 text-glaze-n0',
-  periwinkle: 'glaze-on-dark bg-glaze-periwinkle-500 text-glaze-n0',
-  accent: 'glaze-on-dark bg-glaze-accent-500 text-glaze-n0',
-  coral: 'glaze-on-dark bg-glaze-coral-500 text-glaze-n0',
-}
-
-export function CountBadge({ count, hue = 'coral', className, ...props }: CountBadgeProps) {
-  return (
-    <span
-      data-slot="count-badge"
-      className={cn(
-        'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-medium tabular-nums',
-        HUE_CLASSES[hue],
-        className,
-      )}
-      {...props}
-    >
-      {count}
-    </span>
-  )
-}
-```

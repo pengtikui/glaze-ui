@@ -2,34 +2,94 @@
 
 > Grouped form fields with a shared legend.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/fieldset`
+- Import from: `@/components/ui/fieldset`
+- Exports: `FieldSet`, `FieldLegend`
+- Built on: `@base-ui/react/fieldset` ([Base UI docs](https://base-ui.com/react/components/fieldset.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/fieldset.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/fieldset-demo.json
 
-```bash
-npx shadcn@latest add @glaze/fieldset
+## Usage
+
+```tsx
+import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
+import { Switch } from '@/components/ui/switch'
+
+export function Example() {
+  return (
+    <FieldSet>
+      <FieldLegend>Notifications</FieldLegend>
+      <label className="flex items-center justify-between">
+        <span>Webhook alerts</span>
+        <Switch defaultChecked hue="accent" />
+      </label>
+      <label className="flex items-center justify-between">
+        <span>Daily email digest</span>
+        <Switch hue="accent" />
+      </label>
+    </FieldSet>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/fieldset.json`
-- **Import Path**: `@/components/ui/fieldset`
-- **Exports**: `FieldSet`, `FieldLegend`
-- **Base UI Primitive**: `@base-ui/react/fieldset` ([Base UI Docs](https://base-ui.com/react/components/fieldset))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`
+## Examples
+
+### Field group
+
+```tsx
+import { Field, FieldLabel } from '@/components/ui/field'
+import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
+import { Input } from '@/components/ui/input'
+
+export function Example() {
+  return (
+    <FieldSet>
+      <FieldLegend>TLS certificate</FieldLegend>
+      <Field name="cn">
+        <FieldLabel>Primary domain</FieldLabel>
+        <Input surface="white" defaultValue="shop.example.com" />
+      </Field>
+      <Field name="email">
+        <FieldLabel>Renewal reminder email</FieldLabel>
+        <Input surface="white" type="email" defaultValue="ops@example.com" />
+      </Field>
+    </FieldSet>
+  )
+}
+```
+
+### Disabled group
+
+```tsx
+import { Field, FieldLabel } from '@/components/ui/field'
+import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
+import { Input } from '@/components/ui/input'
+
+export function Example() {
+  return (
+    <FieldSet disabled>
+      <FieldLegend>Enterprise features (not enabled)</FieldLegend>
+      <Field name="ip">
+        <FieldLabel>Static egress IP</FieldLabel>
+        <Input surface="white" defaultValue="103.24.18.9" />
+      </Field>
+    </FieldSet>
+  )
+}
+```
 
 ## API Reference
 
 ### FieldSet
 
-Extends: `React.ComponentProps<typeof BaseFieldset.Root>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Fieldset.Root](https://base-ui.com/react/components/fieldset.md).
 
 ### FieldLegend
 
-Extends: `React.ComponentProps<typeof BaseFieldset.Legend>`
+Also takes the props of [Base UI Fieldset.Legend](https://base-ui.com/react/components/fieldset.md).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -38,34 +98,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--radius-inner`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Fieldset as BaseFieldset } from '@base-ui/react/fieldset'
-import { cn } from 'cn'
-
-export function FieldSet({ className, ...props }: React.ComponentProps<typeof BaseFieldset.Root>) {
-  return (
-    <BaseFieldset.Root
-      data-slot="field-set"
-      className={cn('flex w-full flex-col gap-4 rounded-inner bg-glaze-n25 p-5', className)}
-      {...props}
-    />
-  )
-}
-
-export function FieldLegend({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseFieldset.Legend>) {
-  return (
-    <BaseFieldset.Legend
-      data-slot="field-legend"
-      className={cn('text-base font-semibold text-glaze-n900', className)}
-      {...props}
-    />
-  )
-}
-```

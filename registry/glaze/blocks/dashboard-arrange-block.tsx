@@ -3,11 +3,11 @@ import { move } from '@dnd-kit/helpers'
 import { DragDropProvider } from '@dnd-kit/react'
 import { useSortable } from '@dnd-kit/react/sortable'
 import {
-  ArrowsHorizontal,
-  ArrowsOutCardinal,
-  EyeSlash,
-  PencilSimple,
-  Plus,
+  ArrowsHorizontalIcon,
+  ArrowsOutCardinalIcon,
+  EyeSlashIcon,
+  PencilSimpleIcon,
+  PlusIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
@@ -16,7 +16,10 @@ import { Progress } from '@/components/ui/progress'
 import { SparkChart } from '@/components/ui/spark-chart'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import { TILE_THEMES, alpha, type Hue, type TileTone } from '@/lib/tokens'
+
+export type DashboardArrangeBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'drag'>
 
 export type DashboardWidgetKind = 'metric' | 'spark' | 'progress' | 'bars'
 
@@ -44,15 +47,23 @@ export interface DashboardWidget {
 }
 
 export interface DashboardArrangeBlockProps
-  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange' | 'hidden'> {
   /** Block title */
   title?: string
   /** Subtitle */
   subtitle?: string
-  /** Initial dashboard cards */
+  /** Dashboard cards in order; pass it together with onWidgetsChange to control the list */
   widgets?: DashboardWidget[]
+  /** Dashboard cards the block starts with when it manages the list itself */
+  defaultWidgets?: DashboardWidget[]
+  /** Called with the next list when a card is dragged to a new place or resized */
+  onWidgetsChange?: (widgets: DashboardWidget[], eventDetails: DashboardArrangeBlockChangeEventDetails) => void
+  /** IDs of cards in the hidden tray; pass it together with onHiddenChange to control them */
+  hidden?: string[]
   /** IDs of cards moved to the hidden tray on first render */
   defaultHidden?: string[]
+  /** Called with the next IDs when a card is hidden or put back */
+  onHiddenChange?: (hidden: string[], eventDetails: DashboardArrangeBlockChangeEventDetails) => void
   /** Called when edit mode exits, with the order and width of the visible cards */
   onLayoutChange?: (layout: { id: string; size: 's' | 'w' }[]) => void
 }
@@ -78,15 +89,15 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
 
   return (
     <>
-      <span className="truncate pr-16 text-[14px] leading-[20px] font-medium" style={{ color: theme.soft }}>
+      <span className="truncate pr-16 text-sm leading-5 font-medium" style={{ color: theme.soft }}>
         {widget.title}
       </span>
       <div className="flex items-baseline gap-2">
-        <span className="font-glaze-display text-[32px] leading-9 font-bold tracking-[-0.02em] tabular-nums">
+        <span className="font-glaze-display text-3xl leading-9 font-bold tracking-tight tabular-nums">
           {widget.value}
         </span>
         {widget.kind !== 'bars' && widget.caption && (
-          <span className="truncate text-[12px] font-medium" style={{ color: theme.soft }}>
+          <span className="truncate text-xs font-medium" style={{ color: theme.soft }}>
             {widget.caption}
           </span>
         )}
@@ -107,7 +118,7 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
       {widget.kind === 'bars' && (
         <div className="flex flex-col gap-2">
           {widget.bars?.map((bar) => (
-            <div key={bar.label} className="flex items-center gap-2.5 text-[12px]">
+            <div key={bar.label} className="flex items-center gap-2.5 text-xs">
               <span className="w-16 shrink-0 truncate" style={{ color: theme.soft }}>
                 {bar.label}
               </span>
@@ -136,8 +147,8 @@ function SortableWidget({
   widget: DashboardWidget
   index: number
   editing: boolean
-  onHide: () => void
-  onResize: () => void
+  onHide: (event: React.MouseEvent) => void
+  onResize: (event: React.MouseEvent) => void
 }) {
   const { ref, handleRef, isDragging } = useSortable({ id: widget.id, index, disabled: !editing })
   const tone = widget.tone ?? 'white'
@@ -147,7 +158,7 @@ function SortableWidget({
     color: theme.ink,
   }
   const chipClass =
-    'inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500'
+    'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500'
 
   return (
     <Tile
@@ -158,7 +169,7 @@ function SortableWidget({
       className={cn(
         'min-h-42 gap-3 p-5 transition-shadow duration-150',
         'data-dragging:z-10 data-dragging:shadow-glaze-overlay',
-        editing && 'outline-2 outline-offset-[-2px] outline-glaze-periwinkle-300 outline-dashed',
+        editing && 'outline-2 outline-offset-[-2px] outline-glaze-accent-300 outline-dashed',
       )}
     >
       {editing && (
@@ -170,7 +181,7 @@ function SortableWidget({
             className={chipClass}
             style={chip}
           >
-            <ArrowsHorizontal size={14} weight="bold" />
+            <ArrowsHorizontalIcon size={14} weight="bold" />
           </button>
           <button
             type="button"
@@ -179,7 +190,7 @@ function SortableWidget({
             className={chipClass}
             style={chip}
           >
-            <EyeSlash size={14} weight="bold" />
+            <EyeSlashIcon size={14} weight="bold" />
           </button>
           <button
             ref={handleRef}
@@ -188,7 +199,7 @@ function SortableWidget({
             className={cn(chipClass, 'cursor-grab touch-none active:cursor-grabbing')}
             style={chip}
           >
-            <ArrowsOutCardinal size={14} weight="bold" />
+            <ArrowsOutCardinalIcon size={14} weight="bold" />
           </button>
         </div>
       )}
@@ -200,15 +211,27 @@ function SortableWidget({
 export function DashboardArrangeBlock({
   title = '经营概览',
   subtitle,
-  widgets: initialWidgets = DEFAULT_WIDGETS,
+  widgets: widgetsProp,
+  defaultWidgets = DEFAULT_WIDGETS,
+  onWidgetsChange,
+  hidden: hiddenProp,
   defaultHidden = ['churn'],
+  onHiddenChange,
   onLayoutChange,
   className,
   ...props
 }: DashboardArrangeBlockProps) {
   const toast = useToast()
-  const [widgets, setWidgets] = React.useState(initialWidgets)
-  const [hidden, setHidden] = React.useState<string[]>(defaultHidden)
+  const [widgets, setWidgets] = useControllableState<DashboardWidget[], DashboardArrangeBlockChangeEventDetails>(
+    widgetsProp,
+    defaultWidgets,
+    onWidgetsChange,
+  )
+  const [hidden, setHidden] = useControllableState<string[], DashboardArrangeBlockChangeEventDetails>(
+    hiddenProp,
+    defaultHidden,
+    onHiddenChange,
+  )
   const [editing, setEditing] = React.useState(false)
 
   const visible = widgets.filter((w) => !hidden.includes(w.id))
@@ -230,11 +253,11 @@ export function DashboardArrangeBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
-          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
+          <span className="font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">{title}</span>
+          {subtitle && <span className="text-sm leading-5 text-glaze-n600">{subtitle}</span>}
         </div>
         <Button size="sm" variant={editing ? 'primary' : 'secondary'} onClick={toggleEditing}>
-          <PencilSimple size={14} weight="bold" />
+          <PencilSimpleIcon size={14} weight="bold" />
           <span>{editing ? '完成' : '编辑布局'}</span>
         </Button>
       </div>
@@ -243,11 +266,7 @@ export function DashboardArrangeBlock({
         onDragEnd={(event) => {
           if (event.canceled) return
           // Reorder within the visible subset, then keep hidden widgets at the end.
-          setWidgets((prev) => {
-            const shown = prev.filter((w) => !hidden.includes(w.id))
-            const rest = prev.filter((w) => hidden.includes(w.id))
-            return [...move(shown, event), ...rest]
-          })
+          setWidgets([...move(visible, event), ...tray], createChangeEventDetails('drag', event.nativeEvent))
         }}
       >
         <Grid>
@@ -257,10 +276,11 @@ export function DashboardArrangeBlock({
               widget={widget}
               index={index}
               editing={editing}
-              onHide={() => setHidden((prev) => [...prev, widget.id])}
-              onResize={() =>
-                setWidgets((prev) =>
-                  prev.map((w) => (w.id === widget.id ? { ...w, size: w.size === 's' ? 'w' : 's' } : w)),
+              onHide={(event) => setHidden([...hidden, widget.id], createChangeEventDetails('item-press', event))}
+              onResize={(event) =>
+                setWidgets(
+                  widgets.map((w) => (w.id === widget.id ? { ...w, size: w.size === 's' ? 'w' : 's' } : w)),
+                  createChangeEventDetails('item-press', event),
                 )
               }
             />
@@ -270,16 +290,21 @@ export function DashboardArrangeBlock({
 
       {editing && (
         <div className="flex flex-wrap items-center gap-2 rounded-inner bg-glaze-n0 p-3">
-          <span className="px-1.5 text-[12px] font-semibold text-glaze-n600">已隐藏</span>
-          {tray.length === 0 && <span className="text-[12px] text-glaze-n600">无</span>}
+          <span className="px-1.5 text-xs font-medium text-glaze-n600">已隐藏</span>
+          {tray.length === 0 && <span className="text-xs text-glaze-n600">无</span>}
           {tray.map((widget) => (
             <button
               key={widget.id}
               type="button"
-              onClick={() => setHidden((prev) => prev.filter((id) => id !== widget.id))}
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n25 px-3 text-[12px] font-semibold text-glaze-n900 outline-none transition-colors hover:bg-glaze-periwinkle-100 hover:text-glaze-periwinkle-900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+              onClick={(event) =>
+                setHidden(
+                  hidden.filter((id) => id !== widget.id),
+                  createChangeEventDetails('item-press', event),
+                )
+              }
+              className="glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n25 px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors hover:bg-glaze-accent-100 hover:text-glaze-accent-900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
             >
-              <Plus size={14} weight="bold" />
+              <PlusIcon size={14} weight="bold" />
               <span>{widget.title}</span>
             </button>
           ))}

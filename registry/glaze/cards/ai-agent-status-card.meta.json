@@ -1,0 +1,13 @@
+{
+  "code": "S28",
+  "componentName": "AiAgentStatusCard",
+  "name": {
+    "zh": "AI 运行状态",
+    "en": "Agent Status"
+  },
+  "slots": {
+    "zh": "模型标识 · 状态点 · 子智能体数",
+    "en": "Model badge · status dot · active subagent count"
+  },
+  "domain": "ai"
+}

@@ -1,0 +1,27 @@
+{
+  "exportName": "SiteSurveyBlock",
+  "title": {
+    "zh": "问卷",
+    "en": "Survey"
+  },
+  "category": "site",
+  "tone": "sky",
+  "description": {
+    "zh": "一屏一题的满意度问卷。",
+    "en": "A satisfaction survey with one question per screen."
+  },
+  "highlights": [
+    {
+      "zh": "每题换一种底色",
+      "en": "Background changes with each question"
+    },
+    {
+      "zh": "图片多选与 0–10 打分",
+      "en": "Picture answers and a 0–10 scale"
+    },
+    {
+      "zh": "键盘可完成作答",
+      "en": "Works from the keyboard"
+    }
+  ]
+}

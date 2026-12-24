@@ -1,0 +1,13 @@
+{
+  "code": "F22",
+  "componentName": "ShiftRosterCard",
+  "name": {
+    "zh": "排班表",
+    "en": "Shift Roster"
+  },
+  "slots": {
+    "zh": "员工与头像 · 一周班次 · 班次颜色与时间",
+    "en": "Staff · shifts of the week · color and hours per shift"
+  },
+  "domain": "workspace"
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "wealth-dashboard",
+  "exportName": "WealthDashboardPage",
+  "index": "19",
+  "title": {
+    "zh": "个人理财",
+    "en": "Personal Wealth Dashboard"
+  },
+  "badge": "WEALTH.HOME",
+  "tone": "periwinkle",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "finance",
+  "fullBleed": false,
+  "description": {
+    "zh": "多账户资产、储蓄目标、收益日历与跨境汇兑转账。",
+    "en": "Multi-account net worth, savings goals, PnL calendar, and cross-border FX transfers."
+  },
+  "highlights": [
+    {
+      "zh": "资产总览 / 收益日历 / 转账与汇兑三视图",
+      "en": "Three views: Portfolio Overview, PnL Calendar, and Transfer & FX"
+    },
+    {
+      "zh": "多目标储蓄进度卡、持仓明细与定投管理",
+      "en": "Goal progress cards, holdings breakdown, and recurring contribution plans"
+    },
+    {
+      "zh": "跨境转账与多币种汇率实时试算并生成回执",
+      "en": "Live multi-currency FX estimate and transfer receipt generation"
+    }
+  ]
+}

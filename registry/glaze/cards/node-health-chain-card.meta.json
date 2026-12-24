@@ -1,0 +1,13 @@
+{
+  "code": "W29",
+  "componentName": "NodeHealthChainCard",
+  "name": {
+    "zh": "服务链路",
+    "en": "Service Chain"
+  },
+  "slots": {
+    "zh": "上游依赖延迟链条",
+    "en": "Upstream dependency chain with hop latency"
+  },
+  "domain": "ops"
+}

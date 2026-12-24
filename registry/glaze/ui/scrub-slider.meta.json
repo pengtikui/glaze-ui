@@ -1,0 +1,89 @@
+{
+  "title": "ScrubSlider",
+  "cnTitle": "数值滑块",
+  "category": "inputs",
+  "kind": "base-ui",
+  "baseUiSlug": "slider",
+  "baseUiPackage": "@base-ui/react/slider",
+  "description": {
+    "zh": "整行都能拖的数值滑块，数字也能直接输入。",
+    "en": "Row that is a slider end to end, with a number you can also type."
+  },
+  "parts": [
+    "ScrubSlider",
+    "ScrubSliderLabel",
+    "ScrubSliderValue",
+    "ScrubSliderInput",
+    "ScrubSliderTicks",
+    "ScrubSliderGroup"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-dragging",
+      "zh": "正在拖动",
+      "en": "Present while dragging"
+    },
+    {
+      "attr": "data-editing",
+      "zh": "正在输入数值，在 ScrubSliderInput 上",
+      "en": "Present on ScrubSliderInput while the number is being typed"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用状态",
+      "en": "Present when disabled"
+    }
+  ],
+  "cssVars": [
+    "--scrub-fill",
+    "--scrub-handle"
+  ],
+  "whenToUse": [
+    {
+      "zh": "参数面板里成排的数值，名称、数值和滑块要挤在一行",
+      "en": "Rows of numbers in a settings panel, with the name, value, and slider on one line"
+    },
+    {
+      "zh": "需要边拖边看结果，偶尔也要输入精确数字",
+      "en": "Values tuned by watching the result, with an exact number typed now and then"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "slider",
+      "zh": "需要刻度文字、区间两端，或标签单独占一行",
+      "en": "You need tick labels, a two-ended range, or a label on its own line"
+    },
+    {
+      "slug": "number-field",
+      "zh": "以输入精确数字为主",
+      "en": "Exact numbers are typed most of the time"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / →",
+      "zh": "减少或增加一步",
+      "en": "Lower or raise the value by one step"
+    },
+    {
+      "key": "Shift + ← / →",
+      "zh": "每次十步",
+      "en": "Move ten steps at a time"
+    },
+    {
+      "key": "Home / End",
+      "zh": "到最小值或最大值",
+      "en": "Go to the lowest or highest value"
+    },
+    {
+      "key": "Enter",
+      "zh": "用 ScrubSliderInput 时开始输入；再按一次保存，Esc 取消",
+      "en": "Start typing in ScrubSliderInput; Enter again saves and Esc cancels"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "拖过两端时不再拉伸",
+    "en": "The row no longer stretches when dragged past its ends"
+  }
+}

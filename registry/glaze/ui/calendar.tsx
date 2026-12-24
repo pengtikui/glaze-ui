@@ -9,7 +9,7 @@ import {
   type DayPickerProps,
   type Matcher,
 } from 'react-day-picker'
-import { CaretDown, CaretLeft, CaretRight, CaretUp } from '@phosphor-icons/react'
+import { CaretDownIcon, CaretLeftIcon, CaretRightIcon, CaretUpIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { useMergedRefs } from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
@@ -86,13 +86,14 @@ export const CALENDAR_SURFACE_CLASS: Record<CalendarSurface, string> = {
 
 /** Round previous / next buttons, shared by the calendars. */
 export const CALENDAR_NAV_BUTTON = cn(
-  'pointer-events-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-glaze-n25 text-glaze-n900',
+  'glaze-hit-area pointer-events-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-glaze-n25 text-glaze-n900',
   'hover:bg-glaze-n150 glaze-focus',
   'disabled:pointer-events-none disabled:opacity-35 aria-disabled:pointer-events-none aria-disabled:opacity-35',
   PRESS_CLASS,
 )
 
 export interface CalendarDayButtonProps extends DayButtonProps {
+  /** Ref to the day button element */
   ref?: React.Ref<HTMLButtonElement>
   /** Whether to show a dot under today when it isn't selected */
   showTodayDot?: boolean
@@ -316,16 +317,16 @@ export function Calendar({
       components={{
         Chevron: ({ orientation, className: iconClassName }) => {
           if (orientation === 'left') {
-            return <CaretLeft size={15} weight="bold" className={iconClassName} />
+            return <CaretLeftIcon size={15} weight="bold" className={iconClassName} />
           }
           if (orientation === 'right') {
-            return <CaretRight size={15} weight="bold" className={iconClassName} />
+            return <CaretRightIcon size={15} weight="bold" className={iconClassName} />
           }
           if (orientation === 'up') {
-            return <CaretUp size={14} weight="bold" className={iconClassName} />
+            return <CaretUpIcon size={14} weight="bold" className={iconClassName} />
           }
           return (
-            <CaretDown
+            <CaretDownIcon
               size={14}
               weight="bold"
               className={cn('text-glaze-n700', iconClassName)}

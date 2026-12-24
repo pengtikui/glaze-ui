@@ -1,0 +1,27 @@
+{
+  "exportName": "AuditLogBlock",
+  "title": {
+    "zh": "审计日志",
+    "en": "Audit Log"
+  },
+  "category": "settings",
+  "tone": "white",
+  "description": {
+    "zh": "可搜索筛选的安全审计表格，点击行展开载荷抽屉。",
+    "en": "Searchable security audit table with row-click payload inspection drawer."
+  },
+  "highlights": [
+    {
+      "zh": "按分类与结果多维筛选",
+      "en": "Multi-facet filtering by category and outcome"
+    },
+    {
+      "zh": "点击行打开抽屉查看元数据与 JSON 载荷",
+      "en": "Row click opens a drawer with metadata and JSON payload"
+    },
+    {
+      "zh": "支持复制资源 ID 与来源 IP",
+      "en": "Quick copy for resource IDs and source IPs"
+    }
+  ]
+}

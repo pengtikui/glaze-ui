@@ -22,7 +22,6 @@
   ">席位</span>": ">Seats</span>",
   ">席<": ">seats<",
   "label: '月付'": "label: 'Monthly'",
-  "年付 8 折": "Yearly −20%",
   "'免费'": "'Free'",
   "prefix=\"¥\"": "prefix=\"$\"",
   "/ 席位 / 月": "/ seat / mo",
@@ -30,5 +29,7 @@
   "/月": "/mo",
   "已选择 ${plan.name}": "Selected ${plan.name}",
   "`${seatCount} 席位 · ${billing === 'yearly' ? '年付' : '月付'}`": "`${seatCount} seats · ${billing === 'yearly' ? 'Yearly' : 'Monthly'}`",
-  "常见问题": "FAQ"
+  "常见问题": "FAQ",
+  "`年付 ${Math.round(yearlyDiscount * 100) / 10} 折`": "`Yearly −${Math.round((1 - yearlyDiscount) * 100)}%`",
+  "年付": "Yearly"
 }

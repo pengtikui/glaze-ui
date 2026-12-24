@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-bar-demo",
+  "type": "registry:component",
+  "title": "ActionBar examples",
+  "description": "Usage examples for ActionBar: basic usage; Inline mode and custom labels.",
+  "registryDependencies": [
+    "@glaze/action-bar",
+    "@glaze/button"
+  ],
+  "categories": [
+    "examples",
+    "actions"
+  ],
+  "files": [
+    {
+      "path": "examples/action-bar/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/action-bar/usage.tsx",
+      "content": "import {\n  ActionBar,\n  ActionBarActions,\n  ActionBarCount,\n  ActionBarDismiss,\n} from '@/components/ui/action-bar'\nimport { Button } from '@/components/ui/button'\n\nexport function Example() {\n  return (\n    <div className=\"relative min-h-48\">\n      {/* scope=\"container\" floats at the bottom of the nearest relative container;scope=\"page\" floats at the bottom of the page */}\n      <ActionBar position=\"floating\" scope=\"container\" open>\n        <ActionBarCount count={3} />\n        <ActionBarActions>\n          <Button size=\"sm\" variant=\"dark-surface\">Archive</Button>\n          <Button size=\"sm\" variant=\"dark-on-coral\">Delete</Button>\n          <ActionBarDismiss onClick={() => {}} />\n        </ActionBarActions>\n      </ActionBar>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/action-bar/inline.tsx",
+      "type": "registry:component",
+      "target": "components/examples/action-bar/inline.tsx",
+      "content": "import {\n  ActionBar,\n  ActionBarActions,\n  ActionBarCount,\n  ActionBarDismiss,\n} from '@/components/ui/action-bar'\nimport { Button } from '@/components/ui/button'\n\nexport function Example() {\n  return (\n    <ActionBar position=\"inline\" open>\n      <ActionBarCount count={3}>3 edge nodes selected</ActionBarCount>\n      <ActionBarActions>\n        <Button size=\"sm\" variant=\"primary\">Upgrade</Button>\n        <Button size=\"sm\" variant=\"danger\">Decommission</Button>\n        <ActionBarDismiss>Deselect</ActionBarDismiss>\n      </ActionBarActions>\n    </ActionBar>\n  )\n}\n"
+    }
+  ]
+}

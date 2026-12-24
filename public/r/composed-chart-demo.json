@@ -1,0 +1,86 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composed-chart-demo",
+  "type": "registry:component",
+  "title": "ComposedChart examples",
+  "description": "Usage examples for ComposedChart: basic usage; Mixed series types; Dark background; Dual-axis formatting and right-axis reference line; Forecast range; Pareto chart; Horizontal; Range slider; Drag to zoom; Bands, markers, and axis titles; Error bars.",
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "@glaze/composed-chart",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "examples/composed-chart/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/composed-chart/usage.tsx",
+      "content": "import { ComposedChart } from '@/components/ui/composed-chart'\n\nexport function Example() {\n  return (\n    <ComposedChart\n      data={[{ quarter: 'Q1', enterprise: 240, selfServe: 120, margin: 64 }]}\n      xKey=\"quarter\"\n      series={[\n        { dataKey: 'enterprise', type: 'bar', label: 'Enterprise', unit: 'K' },\n        { dataKey: 'selfServe', type: 'bar', label: 'Self-serve', unit: 'K' },\n        { dataKey: 'margin', type: 'line', label: 'Gross margin', yAxisId: 'right', unit: '%' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/composed-chart/stacked-bar-area-line.tsx",
+      "type": "registry:component",
+      "target": "components/examples/composed-chart/stacked-bar-area-line.tsx",
+      "content": "import { ComposedChart } from '@/components/ui/composed-chart'\n\nconst data = [\n  { quarter: 'Q1', enterprise: 240, selfServe: 120, addon: 48, margin: 64, forecast: 380 },\n  { quarter: 'Q2', enterprise: 285, selfServe: 148, addon: 62, margin: 67, forecast: 460 },\n  { quarter: 'Q3', enterprise: 332, selfServe: 176, addon: 78, margin: 70, forecast: 550 },\n  { quarter: 'Q4', enterprise: 396, selfServe: 214, addon: 96, margin: 74, forecast: 680 },\n]\n\nexport function Example() {\n  return (\n    <ComposedChart\n      data={data}\n      xKey=\"quarter\"\n      series={[\n        { dataKey: 'enterprise', type: 'bar', stackId: 'rev', label: 'Enterprise' },\n        { dataKey: 'selfServe', type: 'bar', stackId: 'rev', label: 'Self-serve' },\n        { dataKey: 'forecast', type: 'line', label: 'Revenue target', dashed: true },\n        { dataKey: 'margin', type: 'area', label: 'Gross margin', yAxisId: 'right' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/composed-chart/dark-composed.tsx",
+      "type": "registry:component",
+      "target": "components/examples/composed-chart/dark-composed.tsx",
+      "content": "import { ComposedChart } from '@/components/ui/composed-chart'\n\nconst data = [\n  { quarter: 'Q1', enterprise: 240, selfServe: 120, addon: 48, margin: 64, forecast: 380 },\n  { quarter: 'Q2', enterprise: 285, selfServe: 148, addon: 62, margin: 67, forecast: 460 },\n  { quarter: 'Q3', enterprise: 332, selfServe: 176, addon: 78, margin: 70, forecast: 550 },\n  { quarter: 'Q4', enterprise: 396, selfServe: 214, addon: 96, margin: 74, forecast: 680 },\n]\n\nexport function Example() {\n  return (\n    <ComposedChart\n      data={data}\n      xKey=\"quarter\"\n      tone=\"ink\"\n      series={[\n        { dataKey: 'enterprise', type: 'bar', label: 'Enterprise revenue' },\n        { dataKey: 'margin', type: 'line', label: 'Gross margin', yAxisId: 'right' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/composed-chart/dual-axis-format-and-ref.tsx",
+      "type": "registry:component",
+      "target": "components/examples/composed-chart/dual-axis-format-and-ref.tsx",
+      "content": "import { ReferenceLine } from 'recharts'\nimport { ComposedChart } from '@/components/ui/composed-chart'\n\nconst data = [\n  { quarter: 'Q1', enterprise: 240, selfServe: 120, addon: 48, margin: 64, forecast: 380 },\n  { quarter: 'Q2', enterprise: 285, selfServe: 148, addon: 62, margin: 67, forecast: 460 },\n  { quarter: 'Q3', enterprise: 332, selfServe: 176, addon: 78, margin: 70, forecast: 550 },\n  { quarter: 'Q4', enterprise: 396, selfServe: 214, addon: 96, margin: 74, forecast: 680 },\n]\n\nexport function Example() {\n  return (\n    <ComposedChart\n      data={data}\n      xKey=\"quarter\"\n      curve=\"linear\"\n      leftYTickFormatter={(v) => `$${v}K`}\n      rightYTickFormatter={(v) => `${v}%`}\n      series={[\n        { dataKey: 'enterprise', type: 'bar', label: 'Enterprise revenue', barSize: 28 },\n        { dataKey: 'margin', type: 'line', label: 'Gross margin', yAxisId: 'right' },\n      ]}\n    >\n      <ReferenceLine yAxisId=\"right\" y={70} stroke=\"var(--glaze-mint-500)\" strokeDasharray=\"4 4\" />\n    </ComposedChart>\n  )\n}\n"
+    },
+    {
+      "path": "examples/composed-chart/forecast-band.tsx",
+      "type": "registry:component",
+      "target": "components/examples/composed-chart/forecast-band.tsx",
+      "content": "import { ComposedChart } from '@/components/ui/composed-chart'\n\nconst data = [\n  { month: 'Jan', actual: 32, sample: 34 },\n  { month: 'Feb', actual: 38, sample: 35 },\n  { month: 'Mar', actual: 41, sample: 44 },\n  { month: 'Apr', actual: 47, sample: 45, forecast: 47, range: [47, 47] },\n  { month: 'May', forecast: 52, range: [47, 58] },\n  { month: 'Jun', forecast: 57, range: [48, 66] },\n  { month: 'Jul', forecast: 61, range: [49, 74] },\n]\n\nexport function Example() {\n  return (\n    <ComposedChart\n      data={data}\n      xKey=\"month\"\n      annotations={[{ x: 'Apr', label: 'Forecast start' }]}\n      series={[\n        { type: 'area', dataKey: 'range', label: 'Forecast range', unit: 'K', strokeWidth: 0, pattern: 'diagonal', fillOpacity: 0.35 },\n        { type: 'line', dataKey: 'actual', label: 'Actual', unit: 'K', hue: 'accent' },\n        { type: 'line', dataKey: 'forecast', label: 'Forecast', unit: 'K', hue: 'accent', dashed: true, showDots: false },\n        { type: 'scatter', dataKey: 'sample', label: 'Sample', unit: 'K', hue: 'peach' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/composed-chart/pareto.tsx",
+      "type": "registry:component",
+      "target": "components/examples/composed-chart/pareto.tsx",
+      "content": "import { ComposedChart } from '@/components/ui/composed-chart'\n\nconst data = [\n  { reason: 'Late delivery', count: 86, prev: 74, share: 41 },\n  { reason: 'Damaged packaging', count: 52, prev: 58, share: 66 },\n  { reason: 'Wrong size', count: 34, prev: 30, share: 82 },\n  { reason: 'Not as described', count: 22, prev: 26, share: 93 },\n  { reason: 'Other', count: 15, prev: 12, share: 100 },\n]\n\nexport function Example() {\n  return (\n    <ComposedChart\n      data={data}\n      xKey=\"reason\"\n      rightYTickFormatter={(v) => `${v}%`}\n      rightYAxisProps={{ domain: [0, 100] }}\n      series={[\n        { type: 'bar', dataKey: 'count', label: 'Returns', barSize: 32, showLabels: true },\n        { type: 'line', dataKey: 'share', label: 'Cumulative share', unit: '%', yAxisId: 'right', hue: 'peach' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/composed-chart/horizontal.tsx",
+      "type": "registry:component",
+      "target": "components/examples/composed-chart/horizontal.tsx",
+      "content": "import { ComposedChart } from '@/components/ui/composed-chart'\n\nconst data = [\n  { reason: 'Late delivery', count: 86, prev: 74, share: 41 },\n  { reason: 'Damaged packaging', count: 52, prev: 58, share: 66 },\n  { reason: 'Wrong size', count: 34, prev: 30, share: 82 },\n  { reason: 'Not as described', count: 22, prev: 26, share: 93 },\n  { reason: 'Other', count: 15, prev: 12, share: 100 },\n]\n\nexport function Example() {\n  return (\n    <ComposedChart\n      data={data}\n      xKey=\"reason\"\n      orientation=\"horizontal\"\n      series={[\n        { type: 'bar', dataKey: 'count', label: 'This month', barSize: 14 },\n        { type: 'line', dataKey: 'prev', label: 'Last month', hue: 'peach' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/composed-chart/brush.tsx",
+      "type": "registry:component",
+      "target": "components/examples/composed-chart/brush.tsx",
+      "content": "import { ComposedChart } from '@/components/ui/composed-chart'\n\n// Half-hourly gateway load, long enough to need a range slider\nconst data = Array.from({ length: 48 }, (_, i) => {\n  const hour = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`\n  const wave = Math.sin(((i - 14) / 48) * Math.PI * 2)\n  return {\n    hour,\n    requests: Math.round(520 + wave * 310 + ((i * 37) % 11) * 14),\n    latency: Math.round(46 + wave * 18 + ((i * 37) % 11) * 1.1),\n  }\n})\n\nexport function Example() {\n  return (\n    <ComposedChart\n      data={data}\n      xKey=\"hour\"\n      className=\"h-76\"\n      brush={{ startIndex: 12, endIndex: 36 }}\n      series={[\n        { type: 'bar', dataKey: 'requests', label: 'Requests', unit: 'req/s' },\n        { type: 'line', dataKey: 'latency', label: 'P95 latency', unit: 'ms', yAxisId: 'right', hue: 'peach', showDots: false },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/composed-chart/drag-zoom.tsx",
+      "type": "registry:component",
+      "target": "components/examples/composed-chart/drag-zoom.tsx",
+      "content": "import { ComposedChart } from '@/components/ui/composed-chart'\n\n// Half-hourly gateway load, long enough to need a range slider\nconst data = Array.from({ length: 48 }, (_, i) => {\n  const hour = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`\n  const wave = Math.sin(((i - 14) / 48) * Math.PI * 2)\n  return {\n    hour,\n    requests: Math.round(520 + wave * 310 + ((i * 37) % 11) * 14),\n    latency: Math.round(46 + wave * 18 + ((i * 37) % 11) * 1.1),\n  }\n})\n\nexport function Example() {\n  return (\n    <ComposedChart\n      data={data}\n      xKey=\"hour\"\n      zoomable\n      series={[\n        { type: 'bar', dataKey: 'requests', label: 'Requests', unit: 'req/s' },\n        { type: 'line', dataKey: 'latency', label: 'P95 latency', unit: 'ms', yAxisId: 'right', hue: 'peach', showDots: false },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/composed-chart/bands-and-titles.tsx",
+      "type": "registry:component",
+      "target": "components/examples/composed-chart/bands-and-titles.tsx",
+      "content": "import { ComposedChart } from '@/components/ui/composed-chart'\n\nconst data = [\n  { quarter: 'Q1', enterprise: 240, selfServe: 120, addon: 48, margin: 64, forecast: 380 },\n  { quarter: 'Q2', enterprise: 285, selfServe: 148, addon: 62, margin: 67, forecast: 460 },\n  { quarter: 'Q3', enterprise: 332, selfServe: 176, addon: 78, margin: 70, forecast: 550 },\n  { quarter: 'Q4', enterprise: 396, selfServe: 214, addon: 96, margin: 74, forecast: 680 },\n]\n\nexport function Example() {\n  return (\n    <ComposedChart\n      data={data}\n      xKey=\"quarter\"\n      className=\"h-76\"\n      xTitle=\"Quarter\"\n      yTitle=\"Revenue (K)\"\n      rightYTitle=\"Gross margin (%)\"\n      bands={[{ x1: 'Q3', x2: 'Q4', label: 'Peak season', hue: 'peach' }]}\n      markers={[{ x: 'Q4', y: 396, label: 'Year high', hue: 'coral' }]}\n      yAxisProps={{ domain: [0, 500] }}\n      rightYAxisProps={{ domain: [40, 80] }}\n      series={[\n        { type: 'bar', dataKey: 'enterprise', label: 'Enterprise', unit: 'K', barSize: 32 },\n        { type: 'line', dataKey: 'margin', label: 'Gross margin', unit: '%', yAxisId: 'right', hue: 'aqua' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/composed-chart/error-bars.tsx",
+      "type": "registry:component",
+      "target": "components/examples/composed-chart/error-bars.tsx",
+      "content": "import { ComposedChart } from '@/components/ui/composed-chart'\n\nconst data = [\n  { day: 'Day 1', score: 42, control: 40, error: 6 },\n  { day: 'Day 3', score: 51, control: 44, error: 5 },\n  { day: 'Day 7', score: 63, control: 49, error: [4, 7] },\n  { day: 'Day 14', score: 70, control: 52, error: 4 },\n  { day: 'Day 28', score: 74, control: 53, error: 3 },\n]\n\nexport function Example() {\n  return (\n    <ComposedChart\n      data={data}\n      xKey=\"day\"\n      series={[\n        { type: 'bar', dataKey: 'score', label: 'Treatment', unit: 'pts', errorKey: 'error', barSize: 28 },\n        { type: 'line', dataKey: 'control', label: 'Control', unit: 'pts', hue: 'peach' },\n      ]}\n    />\n  )\n}\n"
+    }
+  ]
+}

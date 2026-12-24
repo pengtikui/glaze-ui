@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-picker-demo",
+  "type": "registry:component",
+  "title": "ColorPicker examples",
+  "description": "Usage examples for ColorPicker: basic usage; Open from a button; Transparency; Check contrast.",
+  "registryDependencies": [
+    "@glaze/color",
+    "@glaze/color-picker",
+    "@glaze/field",
+    "@glaze/status-pill",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/color-picker/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/color-picker/usage.tsx",
+      "content": "import * as React from 'react'\nimport { ColorPicker, ColorPickerPanel } from '@/components/ui/color-picker'\n\nexport function Example() {\n  const [color, setColor] = React.useState('#7E84EB')\n\n  return (\n    <ColorPicker value={color} onValueChange={setColor}>\n      <ColorPickerPanel className=\"w-72\" />\n    </ColorPicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/color-picker/popover.tsx",
+      "type": "registry:component",
+      "target": "components/examples/color-picker/popover.tsx",
+      "content": "import {\n  ColorPicker,\n  ColorPickerArea,\n  ColorPickerContent,\n  ColorPickerHue,\n  ColorPickerInput,\n  ColorPickerSwatches,\n  ColorPickerTrigger,\n} from '@/components/ui/color-picker'\nimport { Field, FieldLabel } from '@/components/ui/field'\n\nexport function Example() {\n  return (\n    <Field className=\"max-w-44\">\n      <FieldLabel>Brand color</FieldLabel>\n      <ColorPicker name=\"brand\" defaultValue=\"#04A69D\">\n        <ColorPickerTrigger />\n        <ColorPickerContent>\n          <ColorPickerArea />\n          <ColorPickerHue />\n          <ColorPickerInput />\n          <ColorPickerSwatches />\n        </ColorPickerContent>\n      </ColorPicker>\n    </Field>\n  )\n}\n"
+    },
+    {
+      "path": "examples/color-picker/alpha.tsx",
+      "type": "registry:component",
+      "target": "components/examples/color-picker/alpha.tsx",
+      "content": "import * as React from 'react'\nimport { ColorPicker, ColorPickerPanel } from '@/components/ui/color-picker'\n\nexport function Example() {\n  const [color, setColor] = React.useState('rgb(212 113 82 / 0.6)')\n\n  return (\n    <div className=\"flex w-72 flex-col gap-3\">\n      <ColorPicker alpha format=\"rgb\" value={color} onValueChange={setColor}>\n        <ColorPickerPanel />\n      </ColorPicker>\n      <code className=\"font-glaze-mono text-xs text-glaze-n600\">{color}</code>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/color-picker/contrast.tsx",
+      "type": "registry:component",
+      "target": "components/examples/color-picker/contrast.tsx",
+      "content": "import * as React from 'react'\nimport { ColorPicker, ColorPickerContent, ColorPickerTrigger } from '@/components/ui/color-picker'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { getContrastRatio } from '@/lib/color'\n\nexport function Example() {\n  const [text, setText] = React.useState('#FFFFFF')\n  const [background, setBackground] = React.useState('#4949A1')\n  const ratio = getContrastRatio(text, background)\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col items-center gap-4\">\n      <div\n        className=\"flex w-full items-center justify-between rounded-inner px-5 py-4 text-base font-medium\"\n        style={{ color: text, backgroundColor: background }}\n      >\n        Book\n        <StatusPill status={ratio >= 4.5 ? 'normal' : 'warning'} size=\"sm\">\n          {ratio.toFixed(1)}\n        </StatusPill>\n      </div>\n      <div className=\"flex gap-2\">\n        <ColorPicker value={text} onValueChange={setText}>\n          <ColorPickerTrigger aria-label=\"Text color\" />\n          <ColorPickerContent />\n        </ColorPicker>\n        <ColorPicker value={background} onValueChange={setBackground}>\n          <ColorPickerTrigger aria-label=\"Background\" />\n          <ColorPickerContent align=\"end\" />\n        </ColorPicker>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "title": "Menu",
+  "cnTitle": "下拉菜单",
+  "category": "navigation",
+  "kind": "base-ui",
+  "baseUiSlug": "menu",
+  "baseUiPackage": "@base-ui/react/menu",
+  "description": {
+    "zh": "点击按钮弹出的菜单，可带搜索框。",
+    "en": "Dropdown menu triggered by a button, with optional search."
+  },
+  "parts": [
+    "Menu",
+    "MenuTrigger",
+    "MenuContent",
+    "MenuItem",
+    "MenuLinkItem",
+    "MenuCheckboxItem",
+    "MenuRadioGroup",
+    "MenuRadioItem",
+    "MenuGroup",
+    "MenuLabel",
+    "MenuSeparator",
+    "MenuShortcut",
+    "MenuSub",
+    "MenuSubTrigger",
+    "MenuSubContent",
+    "MenuPortal",
+    "MenuFilterProvider",
+    "MenuInput",
+    "MenuClear",
+    "MenuEmpty",
+    "MenuList",
+    "useMenuFilter"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "菜单展开态",
+      "en": "Present when the menu is open"
+    },
+    {
+      "attr": "data-highlighted",
+      "zh": "当前焦点菜单项",
+      "en": "Present on the focused menu item"
+    },
+    {
+      "attr": "data-variant",
+      "zh": "菜单项变体（default | danger）",
+      "en": "Menu item variant (default | danger)"
+    },
+    {
+      "attr": "data-starting-style",
+      "zh": "浮层进场帧",
+      "en": "Present on the enter animation frame"
+    },
+    {
+      "attr": "data-ending-style",
+      "zh": "浮层退场帧",
+      "en": "Present on the exit animation frame"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin"
+  ],
+  "whenToUse": [
+    {
+      "zh": "点击按钮展开一组操作命令（编辑、复制、导出、删除）或子菜单",
+      "en": "Button-triggered dropdown of actions (edit, duplicate, export, delete) and submenus"
+    },
+    {
+      "zh": "菜单项触发动作或勾选设置，不充当表单取值控件",
+      "en": "Items run commands or toggle settings rather than acting as a form value picker"
+    },
+    {
+      "zh": "菜单项较多时套一层 MenuFilterProvider，在菜单顶部加搜索框",
+      "en": "Longer menus: wrap it in MenuFilterProvider to add a search box at the top"
+    },
+    {
+      "zh": "MenuShortcut 只显示按键，快捷键由应用绑定",
+      "en": "MenuShortcut displays the key combination. Bind the shortcut in your app"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "select",
+      "zh": "需要选定一个值并回显在触发按钮上",
+      "en": "Picking a value and displaying it on the trigger button"
+    },
+    {
+      "slug": "context-menu",
+      "zh": "在画布、行或卡片上右键唤起操作菜单",
+      "en": "Right-click menu on canvas items, rows, or cards"
+    },
+    {
+      "slug": "command",
+      "zh": "在整个应用里搜索页面和命令",
+      "en": "Searching pages and commands across the whole app"
+    },
+    {
+      "slug": "popover",
+      "zh": "弹层内放表单、滑块或自定义图文内容而非纯命令列表",
+      "en": "Floating panel containing forms, sliders, or custom rich content"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter / Space / ↓",
+      "zh": "打开菜单",
+      "en": "Open the menu"
+    },
+    {
+      "key": "↑ / ↓",
+      "zh": "在菜单项间移动",
+      "en": "Move between menu items"
+    },
+    {
+      "key": "→ / ←",
+      "zh": "展开或收起子菜单",
+      "en": "Open or close a submenu"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭菜单并归还焦点",
+      "en": "Close menu and restore focus"
+    },
+    {
+      "key": "A–Z",
+      "zh": "在 MenuFilterProvider 内打开菜单后筛选菜单项",
+      "en": "Filter the open menu inside MenuFilterProvider"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

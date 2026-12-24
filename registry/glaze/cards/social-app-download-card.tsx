@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { Check, CloudArrowDown, Sparkle, Star } from '@phosphor-icons/react'
+import { CheckIcon, CloudArrowDownIcon, SparkleIcon, StarIcon } from '@phosphor-icons/react'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge } from '@/lib/social'
@@ -13,15 +13,15 @@ export interface SocialAppDownloadCardProps extends CardTileProps {
   appName: string
   /** Developer or app subtitle */
   tagline?: string
-  /** App category tag, e.g. Productivity · Free */
+  /** App category tag, e.g. Productivity · Free; omit to hide it */
   category?: string
-  /** Star rating, e.g. 4.9 */
+  /** Star rating, e.g. 4.9; omit to hide it */
   rating?: string
-  /** Rating count text, e.g. 3.2K ratings */
+  /** Rating count text, e.g. 3.2K ratings; omit to hide it */
   reviewCount?: string
-  /** Version and size info, e.g. v2.4 · 42 MB */
+  /** Version and size info, e.g. v2.4 · 42 MB; omit to hide it */
   versionInfo?: string
-  /** Supported platform tags, e.g. ['iOS', 'macOS', 'iPadOS'] */
+  /** Supported platform tags, e.g. ['iOS', 'macOS', 'iPadOS']; omit to hide them */
   devices?: string[]
   /** App icon URL (renders a pastel rounded app icon when not passed) */
   appIconSrc?: string
@@ -39,11 +39,11 @@ export function SocialAppDownloadCard({
   store = 'appstore',
   appName,
   tagline,
-  category = '效率工具 · 免费',
-  rating = '4.9',
-  reviewCount = '3.2K 评分',
-  versionInfo = 'v2.4 · 42 MB',
-  devices = ['iOS', 'macOS'],
+  category,
+  rating,
+  reviewCount,
+  versionInfo,
+  devices = [],
   appIconSrc,
   appIconHue = 'sky',
   href,
@@ -90,38 +90,47 @@ export function SocialAppDownloadCard({
             {appIconSrc ? (
               <img src={appIconSrc} alt={appName} className="h-full w-full object-cover" />
             ) : (
-              <Sparkle size={26} weight="fill" />
+              <SparkleIcon size={26} weight="fill" />
             )}
           </div>
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate font-glaze-display text-[22px] leading-tight font-semibold">
+              <span className="truncate font-glaze-display text-xl leading-tight font-semibold">
                 {appName}
               </span>
               <SocialPlatformBadge platform={store} size="xs" />
             </div>
             {tagline && (
-              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+              <div className="truncate text-xs" style={{ color: theme.soft }}>
                 {tagline}
               </div>
             )}
-            <div className="mt-1 flex items-center gap-2 font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
-              <span className="inline-flex items-center gap-0.5 font-bold" style={{ color: theme.ink }}>
-                <Star size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
-                <span>{rating}</span>
-              </span>
-              <span>·</span>
-              <span>{reviewCount}</span>
-              <span className="hidden sm:inline">· {versionInfo}</span>
-            </div>
+            {(rating || reviewCount || versionInfo) && (
+              <div className="mt-1 flex items-center gap-2 font-glaze-mono text-xs" style={{ color: theme.soft }}>
+                {rating && (
+                  <span className="inline-flex items-center gap-0.5 font-bold" style={{ color: theme.ink }}>
+                    <StarIcon size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
+                    <span>{rating}</span>
+                  </span>
+                )}
+                {rating && reviewCount && <span>·</span>}
+                {reviewCount && <span>{reviewCount}</span>}
+                {versionInfo && (
+                  <span className="hidden sm:inline">
+                    {rating || reviewCount ? '· ' : null}
+                    {versionInfo}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         </div>
 
         <button
           type="button"
           onClick={handleGet}
-          className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          className={`glaze-hit-area inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
           style={{
             backgroundColor:
               phase === 'done'
@@ -141,40 +150,46 @@ export function SocialAppDownloadCard({
         >
           {phase === 'done' ? (
             <>
-              <Check size={14} weight="bold" />
+              <CheckIcon size={14} weight="bold" />
               <span>打开</span>
             </>
           ) : phase === 'loading' ? (
             <span>获取中...</span>
           ) : (
             <>
-              <CloudArrowDown size={15} weight="bold" />
+              <CloudArrowDownIcon size={15} weight="bold" />
               <span>{store === 'appstore' ? '获取' : '安装'}</span>
             </>
           )}
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span
-          className="rounded-full px-3 py-1 text-[12px] font-semibold"
-          style={{ backgroundColor: chipBg, color: theme.soft }}
-        >
-          {category}
-        </span>
-
-        <div className="flex items-center gap-1.5">
-          {devices.map((dev) => (
+      {(category || devices.length > 0) && (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {category && (
             <span
-              key={dev}
-              className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
-              style={{ backgroundColor: chipBg, color: theme.ink }}
+              className="rounded-full px-3 py-1 text-xs font-medium"
+              style={{ backgroundColor: chipBg, color: theme.soft }}
             >
-              {dev}
+              {category}
             </span>
-          ))}
+          )}
+
+          {devices.length > 0 && (
+            <div className="ml-auto flex items-center gap-1.5">
+              {devices.map((dev) => (
+                <span
+                  key={dev}
+                  className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium"
+                  style={{ backgroundColor: chipBg, color: theme.ink }}
+                >
+                  {dev}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
-      </div>
+      )}
     </Tile>
   )
 }

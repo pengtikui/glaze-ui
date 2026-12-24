@@ -1,0 +1,41 @@
+{
+  "title": "TopologyInspector",
+  "cnTitle": "拓扑详情面板",
+  "category": "topology",
+  "kind": "topology",
+  "description": {
+    "zh": "点击节点或连线后显示的详情面板。",
+    "en": "Detail panel opened when inspecting a selected node, group, or edge."
+  },
+  "parts": [
+    "TopologyInspector",
+    "TopologyInspectorContent",
+    "TopologyInspectorHeader",
+    "TopologyInspectorTitle",
+    "TopologyInspectorDescription",
+    "TopologyInspectorClose",
+    "TopologyInspectorBody",
+    "TopologyInspectorSection",
+    "TopologyInspectorLabel",
+    "TopologyInspectorMetrics",
+    "TopologyInspectorMetric",
+    "TopologyInspectorItem",
+    "TopologyInspectorFooter"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-kind",
+      "zh": "当前检查对象类型（edge | group | 节点类型）",
+      "en": "Inspected element type (edge | group | node kind)"
+    },
+    {
+      "attr": "data-status",
+      "zh": "当前对象健康状态",
+      "en": "Current health status of the inspected element"
+    }
+  ],
+  "cssVars": [
+    "--radius-tile",
+    "--radius-inner"
+  ]
+}

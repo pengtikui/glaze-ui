@@ -1,0 +1,68 @@
+{
+  "title": "AiConversation",
+  "cnTitle": "AI 对话",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "AI 对话的消息列表、气泡、引用与排队续问。",
+    "en": "Chat message list, bubbles, citations, and queued follow-up prompts."
+  },
+  "parts": [
+    "AiConversation",
+    "AiConversationContent",
+    "AiConversationDivider",
+    "AiConversationScrollButton",
+    "AiMessage",
+    "AiMessageAvatar",
+    "AiMessageContent",
+    "AiMessageQuote",
+    "AiMessageActions",
+    "AiMessageAction",
+    "AiMessageQuickToolbar",
+    "AiMessageBranch",
+    "AiMessageBranchPrevious",
+    "AiMessageBranchLabel",
+    "AiMessageBranchNext",
+    "AiQueuedMessages",
+    "AiQueuedMessage",
+    "useAiConversation"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-at-bottom",
+      "zh": "对话流滚动区当前处于底部",
+      "en": "Present when the conversation scroll view is at the bottom"
+    },
+    {
+      "attr": "data-role",
+      "zh": "消息发送者角色（user | assistant | system）",
+      "en": "Message sender role (user | assistant | system)"
+    },
+    {
+      "attr": "data-variant",
+      "zh": "消息内容样式（flat | bubble | tinted）",
+      "en": "Message surface style (flat | bubble | tinted)"
+    },
+    {
+      "attr": "data-active",
+      "zh": "消息快捷操作按钮处于激活态",
+      "en": "Present when a quick message action button is active"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "AI 问答或 Agent 工作台的主消息流，内置自动贴底滚动、回到底部按钮与分支切换",
+      "en": "Primary message stream for AI chat or agent workspaces with auto-stick scrolling, scroll-to-bottom button, and branch switching"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "ai-trace-waterfall",
+      "zh": "排查多 Agent / 工具调用的毫秒级耗时瀑布流",
+      "en": "Inspecting millisecond latency across multi-agent and tool-call spans"
+    }
+  ]
+}

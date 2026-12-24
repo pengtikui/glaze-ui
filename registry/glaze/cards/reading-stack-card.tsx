@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowCounterClockwise, BookmarkSimple, X } from '@phosphor-icons/react'
+import { ArrowCounterClockwiseIcon, BookmarkSimpleIcon, XIcon } from '@phosphor-icons/react'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
@@ -7,6 +7,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface ReadingStackCardProps extends CardTileProps {
+  /** Articles in the pile, the first one is on top */
   articles: StackArticle[]
   /** Called when an article is kept (swiped right) or skipped (swiped left) */
   onDecide?: (article: StackArticle, keep: boolean) => void
@@ -99,19 +100,19 @@ export function ReadingStackCard({ articles, onDecide, size = 't', tone = 'white
               setKept(0)
             }}
           >
-            <ArrowCounterClockwise size={16} />
+            <ArrowCounterClockwiseIcon size={16} />
             再看一遍
           </Button>
         ) : (
           <>
             <Button size="icon" variant="secondary" className="size-12" aria-label="跳过" onClick={() => decide(false)}>
-              <X size={20} weight="bold" />
+              <XIcon size={20} weight="bold" />
             </Button>
             <span className="w-12 text-center text-sm text-(--tile-soft) tabular-nums">
               {index + 1}/{articles.length}
             </span>
             <Button size="icon" className="size-12" aria-label="留着读" onClick={() => decide(true)}>
-              <BookmarkSimple size={20} weight="fill" />
+              <BookmarkSimpleIcon size={20} weight="fill" />
             </Button>
           </>
         )}

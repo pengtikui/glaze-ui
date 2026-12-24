@@ -2,17 +2,183 @@
 
 > Preview pane and checkpoints for AI-generated artifacts.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/ai-artifact`
+- Import from: `@/components/ui/ai-artifact`
+- Exports: `AiArtifact`, `AiArtifactHeader`, `AiArtifactHeading`, `AiArtifactTitle`, `AiArtifactDescription`, `AiArtifactActions`, `AiArtifactViewToggle`, `AiArtifactContent`, `AiCheckpoint`, `AiCheckpointLabel`, `AiCheckpointTime`, `AiCheckpointRestore`
+- npm dependencies: `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/controllable`, `@glaze/motion`, `@glaze/segmented-control`, `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ai-artifact.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ai-artifact-demo.json
 
-```bash
-npx shadcn@latest add @glaze/ai-artifact
+## Usage
+
+```tsx
+import { SparkleIcon } from '@phosphor-icons/react'
+import {
+  AiArtifact,
+  AiArtifactActions,
+  AiArtifactContent,
+  AiArtifactDescription,
+  AiArtifactHeader,
+  AiArtifactHeading,
+  AiArtifactTitle,
+  AiArtifactViewToggle,
+  AiCheckpoint,
+  AiCheckpointLabel,
+  AiCheckpointRestore,
+  AiCheckpointTime,
+} from '@/components/ui/ai-artifact'
+import {
+  AiCodeBlock,
+  AiCodeBlockActions,
+  AiCodeBlockContent,
+  AiCodeBlockCopyButton,
+  AiCodeBlockHeader,
+  AiCodeBlockTitle,
+} from '@/components/ui/ai-code-block'
+import { CopyButton } from '@/components/ui/copy-button'
+import { Tile } from '@/components/ui/tile'
+
+const source = `<Tile tone="accent" className="p-5">
+  <span>Live inference throughput</span>
+  <strong>118 tok/s</strong>
+</Tile>`
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <AiArtifact defaultView="preview">
+        <AiArtifactHeader>
+          <AiArtifactHeading>
+            <AiArtifactTitle badge="TSX">Throughput card</AiArtifactTitle>
+            <AiArtifactDescription>Generated 2 min ago</AiArtifactDescription>
+          </AiArtifactHeading>
+          <AiArtifactActions>
+            <AiArtifactViewToggle />
+            <CopyButton value={source} />
+          </AiArtifactActions>
+        </AiArtifactHeader>
+        <AiArtifactContent view="preview">
+          <Tile tone="accent" className="min-h-28 p-5">
+            <div className="flex items-center gap-1.5 text-xs font-medium">
+              <SparkleIcon size={14} weight="duotone" />
+              <span>Live inference throughput</span>
+            </div>
+            <span className="mt-2 font-glaze-display text-3xl font-bold">118 tok/s</span>
+          </Tile>
+        </AiArtifactContent>
+        <AiArtifactContent view="code">
+          <AiCodeBlock language="tsx" code={source}>
+            <AiCodeBlockHeader>
+              <AiCodeBlockTitle />
+              <AiCodeBlockActions>
+                <AiCodeBlockCopyButton />
+              </AiCodeBlockActions>
+            </AiCodeBlockHeader>
+            <AiCodeBlockContent />
+          </AiCodeBlock>
+        </AiArtifactContent>
+      </AiArtifact>
+      <AiCheckpoint>
+        <AiCheckpointLabel>Checkpoint #2 · Card generated</AiCheckpointLabel>
+        <AiCheckpointTime>11:32</AiCheckpointTime>
+        <AiCheckpointRestore />
+      </AiCheckpoint>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/ai-artifact.json`
-- **Import Path**: `@/components/ui/ai-artifact`
-- **Exports**: `AiArtifact`, `AiArtifactHeader`, `AiArtifactHeading`, `AiArtifactTitle`, `AiArtifactDescription`, `AiArtifactActions`, `AiArtifactViewToggle`, `AiArtifactContent`, `AiCheckpoint`, `AiCheckpointLabel`, `AiCheckpointTime`, `AiCheckpointRestore`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/controllable`, `@glaze/motion`, `@glaze/segmented-control`, `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### With file tree
+
+Compose with TreeView to list changed files associated with the artifact.
+
+```tsx
+import * as React from 'react'
+import { FileCodeIcon } from '@phosphor-icons/react'
+import { HueTag } from '@/components/ui/hue-tag'
+import {
+  TreeView,
+  TreeViewItem,
+  TreeViewItemContent,
+  TreeViewItemTrigger,
+} from '@/components/ui/tree-view'
+
+export function Example() {
+  const [selected, setSelected] = React.useState('src/services/auth/token.ts')
+  return (
+    <TreeView value={selected} onValueChange={setSelected} defaultExpanded={['src']}>
+      <TreeViewItem value="src" branch>
+        <TreeViewItemTrigger>src/services/auth</TreeViewItemTrigger>
+        <TreeViewItemContent>
+          <TreeViewItem value="src/services/auth/token.ts">
+            <TreeViewItemTrigger icon={<FileCodeIcon size={14} weight="duotone" />}>
+              <span className="font-glaze-mono">token.ts</span>
+              <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
+            </TreeViewItemTrigger>
+          </TreeViewItem>
+        </TreeViewItemContent>
+      </TreeViewItem>
+    </TreeView>
+  )
+}
+```
+
+### Controlled view switching, custom hues, and checkpoints
+
+Switch between preview and code with view and onViewChange; an AiCheckpoint without AiCheckpointRestore is read-only.
+
+```tsx
+import * as React from 'react'
+import { FileCodeIcon } from '@phosphor-icons/react'
+import {
+  AiArtifact,
+  AiArtifactActions,
+  AiArtifactContent,
+  AiArtifactDescription,
+  AiArtifactHeader,
+  AiArtifactHeading,
+  AiArtifactTitle,
+  AiArtifactViewToggle,
+  AiCheckpoint,
+  AiCheckpointLabel,
+  AiCheckpointRestore,
+  AiCheckpointTime,
+} from '@/components/ui/ai-artifact'
+
+export function Example() {
+  const [view, setView] = React.useState<'preview' | 'code'>('preview')
+  const [version, setVersion] = React.useState<'v1' | 'v2'>('v2')
+
+  return (
+    <div className="flex flex-col gap-3">
+      <AiArtifact view={view} onViewChange={setView}>
+        <AiArtifactHeader>
+          <AiArtifactHeading icon={<FileCodeIcon size={16} />}>
+            <AiArtifactTitle badge={version.toUpperCase()}>Order timeout monitor card</AiArtifactTitle>
+            <AiArtifactDescription>Current view: {view}</AiArtifactDescription>
+          </AiArtifactHeading>
+          <AiArtifactActions>
+            <AiArtifactViewToggle />
+          </AiArtifactActions>
+        </AiArtifactHeader>
+        <AiArtifactContent view="preview">Preview ({version})</AiArtifactContent>
+        <AiArtifactContent view="code">Code ({version})</AiArtifactContent>
+      </AiArtifact>
+      <AiCheckpoint>
+        <AiCheckpointLabel>Checkpoint #1 · Initial version</AiCheckpointLabel>
+        <AiCheckpointTime>11:20</AiCheckpointTime>
+        <AiCheckpointRestore onClick={() => setVersion('v1')}>Restore v1</AiCheckpointRestore>
+      </AiCheckpoint>
+      <AiCheckpoint>
+        <AiCheckpointLabel>Checkpoint #2 · Current version (read-only)</AiCheckpointLabel>
+        <AiCheckpointTime>11:32</AiCheckpointTime>
+      </AiCheckpoint>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,30 +186,28 @@ npx shadcn@latest add @glaze/ai-artifact
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiCodeBlock](/llms/components/ai-code-block.md) | Short inline code block in chat without a separate artifact header or live preview |
+| [AiCodeBlock](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-code-block.md) | Short inline code block in chat without a separate artifact header or live preview |
 
 ## API Reference
 
 ### AiArtifact
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue` | `'accent'` | — |
+| `hue?` | `Hue` | `'accent'` | Color of the file icon and the title badge |
 | `view?` | `AiArtifactView` | — | Current view (controlled) |
-| `defaultView?` | `AiArtifactView` | `'preview'` | — |
-| `onViewChange?` | `(view: AiArtifactView, eventDetails: SegmentedControlChangeEventDetails) => void` | — | — |
+| `defaultView?` | `AiArtifactView` | `'preview'` | Initial view when uncontrolled |
+| `onViewChange?` | `(view: AiArtifactView, eventDetails: SegmentedControlChangeEventDetails) => void` | — | Called with the new view when the preview / source toggle changes |
 
 ### AiArtifactHeader
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AiArtifactHeading
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -51,7 +215,7 @@ Extends: `React.ComponentProps<'div'>`
 
 ### AiArtifactTitle
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -59,25 +223,19 @@ Extends: `React.ComponentProps<'div'>`
 
 ### AiArtifactDescription
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AiArtifactActions
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AiArtifactViewToggle
 
-Extends: `Omit<SegmentedControlProps<AiArtifactView>, 'value' | 'defaultValue' | 'onValueChange'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [SegmentedControl](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/segmented-control.md), `AiArtifactView` (this page). Narrowed as `Omit<SegmentedControlProps<AiArtifactView>, 'value' \| 'defaultValue' \| 'onValueChange'>`.
 
 ### AiArtifactContent
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -85,39 +243,33 @@ Extends: `React.ComponentProps<'div'>`
 
 ### AiCheckpoint
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AiCheckpointLabel
 
-Extends: `React.ComponentProps<'span'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 ### AiCheckpointTime
 
-Extends: `React.ComponentProps<'time'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<time>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/time).
 
 ### AiCheckpointRestore
 
-Extends: `React.ComponentProps<'button'>`
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
-Inherits standard Base UI / HTML element props.
+### Types
 
-### Supporting Types
+**`AiArtifactContextValue`**
 
-#### `AiArtifactContextValue`
-
-| Property | Type | Required |
+| Field | Type | Required |
 | --- | --- | --- |
 | `hue` | `Hue` | Yes |
 | `view` | `AiArtifactView` | Yes |
 | `setView` | `(view: AiArtifactView, eventDetails: SegmentedControlChangeEventDetails) => void` | Yes |
 
-### Data Attributes (Base UI State)
+- `AiArtifactView` = `'preview' \| 'code'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -127,283 +279,3 @@ Inherits standard Base UI / HTML element props.
 
 - `--radius-tile`
 - `--radius-inner`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { ArrowCounterClockwise, FileCode, FlagBanner } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import {
-  SegmentedControl,
-  type SegmentedControlChangeEventDetails,
-  type SegmentedControlProps,
-} from '@/components/ui/segmented-control'
-import { useControllableState } from '@/lib/controllable'
-import type { Hue } from '@/lib/tokens'
-import { PRESS_CLASS } from '@/lib/motion'
-
-export type AiArtifactView = 'preview' | 'code'
-
-export interface AiArtifactProps extends React.ComponentProps<'div'> {
-  hue?: Hue
-  /** Current view (controlled) */
-  view?: AiArtifactView
-  defaultView?: AiArtifactView
-  onViewChange?: (view: AiArtifactView, eventDetails: SegmentedControlChangeEventDetails) => void
-}
-
-interface AiArtifactContextValue {
-  hue: Hue
-  view: AiArtifactView
-  setView: (view: AiArtifactView, eventDetails: SegmentedControlChangeEventDetails) => void
-}
-
-const AiArtifactContext = React.createContext<AiArtifactContextValue>({
-  hue: 'accent',
-  view: 'preview',
-  setView: () => {},
-})
-
-const ICON_HUE: Record<Hue, string> = {
-  sky: 'bg-glaze-sky-100 text-glaze-sky-700',
-  mint: 'bg-glaze-mint-100 text-glaze-mint-700',
-  peach: 'bg-glaze-peach-100 text-glaze-peach-700',
-  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',
-  rose: 'bg-glaze-rose-100 text-glaze-rose-700',
-  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
-  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
-  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
-  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
-  coral: 'bg-glaze-coral-100 text-glaze-coral-700',
-}
-
-const BADGE_HUE: Record<Hue, string> = {
-  sky: 'bg-glaze-sky-50 text-glaze-sky-700',
-  mint: 'bg-glaze-mint-50 text-glaze-mint-700',
-  peach: 'bg-glaze-peach-50 text-glaze-peach-700',
-  lilac: 'bg-glaze-lilac-50 text-glaze-lilac-700',
-  rose: 'bg-glaze-rose-50 text-glaze-rose-700',
-  lemon: 'bg-glaze-lemon-50 text-glaze-lemon-700',
-  aqua: 'bg-glaze-aqua-50 text-glaze-aqua-700',
-  periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-700',
-  accent: 'bg-glaze-accent-50 text-glaze-accent-700',
-  coral: 'bg-glaze-coral-50 text-glaze-coral-700',
-}
-
-export function AiArtifact({
-  hue = 'accent',
-  view: controlledView,
-  defaultView = 'preview',
-  onViewChange,
-  className,
-  ...props
-}: AiArtifactProps) {
-  const [view, setView] = useControllableState(controlledView, defaultView, onViewChange)
-  const value = React.useMemo(() => ({ hue, view, setView }), [hue, view, setView])
-
-  return (
-    <AiArtifactContext.Provider value={value}>
-      <div
-        data-slot="ai-artifact"
-        data-view={view}
-        className={cn('flex w-full flex-col overflow-hidden rounded-tile bg-glaze-n0', className)}
-        {...props}
-      />
-    </AiArtifactContext.Provider>
-  )
-}
-
-export function AiArtifactHeader({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="ai-artifact-header"
-      className={cn(
-        'flex flex-wrap items-center justify-between gap-2 border-b border-glaze-n150 px-4 py-3',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export interface AiArtifactHeadingProps extends React.ComponentProps<'div'> {
-  /** Replaces the file icon on the left */
-  icon?: React.ReactNode
-}
-
-/** Icon and title area; put AiArtifactTitle and AiArtifactDescription in children. */
-export function AiArtifactHeading({ icon, className, children, ...props }: AiArtifactHeadingProps) {
-  const { hue } = React.useContext(AiArtifactContext)
-  return (
-    <div
-      data-slot="ai-artifact-heading"
-      className={cn('flex min-w-0 items-center gap-2.5', className)}
-      {...props}
-    >
-      <span
-        className={cn(
-          'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon',
-          ICON_HUE[hue],
-        )}
-      >
-        {icon ?? <FileCode size={16} weight="duotone" />}
-      </span>
-      <div className="min-w-0">{children}</div>
-    </div>
-  )
-}
-
-export interface AiArtifactTitleProps extends React.ComponentProps<'div'> {
-  /** Small tag after the title, e.g. the file type */
-  badge?: React.ReactNode
-}
-
-export function AiArtifactTitle({ badge, className, children, ...props }: AiArtifactTitleProps) {
-  const { hue } = React.useContext(AiArtifactContext)
-  return (
-    <div
-      data-slot="ai-artifact-title"
-      className={cn('flex items-center gap-2', className)}
-      {...props}
-    >
-      <span className="truncate font-glaze-display text-sm font-semibold text-glaze-n900">
-        {children}
-      </span>
-      {badge && (
-        <span
-          className={cn(
-            'shrink-0 rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium',
-            BADGE_HUE[hue],
-          )}
-        >
-          {badge}
-        </span>
-      )}
-    </div>
-  )
-}
-
-export function AiArtifactDescription({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="ai-artifact-description"
-      className={cn('truncate text-xs text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-
-export function AiArtifactActions({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="ai-artifact-actions"
-      className={cn('flex flex-wrap items-center gap-1.5', className)}
-      {...props}
-    />
-  )
-}
-
-export interface AiArtifactViewToggleProps
-  extends Omit<SegmentedControlProps<AiArtifactView>, 'value' | 'defaultValue' | 'onValueChange'> {}
-
-/** Preview / source toggle. `options` replaces the labels. */
-export function AiArtifactViewToggle(props: AiArtifactViewToggleProps) {
-  const { view, setView } = React.useContext(AiArtifactContext)
-  return (
-    <SegmentedControl
-      size="sm"
-      aria-label="视图"
-      options={[
-        { value: 'preview', label: '预览' },
-        { value: 'code', label: '源码' },
-      ]}
-      {...props}
-      value={view}
-      onValueChange={setView}
-    />
-  )
-}
-
-export interface AiArtifactContentProps extends React.ComponentProps<'div'> {
-  /** Shown only in the matching view; always shown when omitted */
-  view?: AiArtifactView
-}
-
-export function AiArtifactContent({ view, className, ...props }: AiArtifactContentProps) {
-  const ctx = React.useContext(AiArtifactContext)
-  if (view && view !== ctx.view) return null
-  return (
-    <div
-      data-slot="ai-artifact-content"
-      className={cn('min-h-0 flex-1 p-4', className)}
-      {...props}
-    />
-  )
-}
-
-/** Divider that marks a saved state. Put the label, the time and the restore button inside. */
-export function AiCheckpoint({ className, children, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="ai-checkpoint"
-      className={cn('flex w-full items-center gap-3 py-1', className)}
-      {...props}
-    >
-      <span className="h-px flex-1 bg-glaze-n100" />
-      <div className="flex items-center gap-2 rounded-full bg-glaze-n25 px-3 py-1 text-xs font-medium text-glaze-n700 has-[>[data-slot=ai-checkpoint-restore]]:pr-2">
-        <FlagBanner size={14} weight="duotone" className="text-glaze-accent-700" />
-        {children ?? <AiCheckpointLabel />}
-      </div>
-      <span className="h-px flex-1 bg-glaze-n100" />
-    </div>
-  )
-}
-
-export function AiCheckpointLabel({
-  children = '检查点已保存',
-  ...props
-}: React.ComponentProps<'span'>) {
-  return (
-    <span data-slot="ai-checkpoint-label" {...props}>
-      {children}
-    </span>
-  )
-}
-
-export function AiCheckpointTime({ className, ...props }: React.ComponentProps<'time'>) {
-  return (
-    <time
-      data-slot="ai-checkpoint-time"
-      className={cn('font-normal text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-
-export function AiCheckpointRestore({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<'button'>) {
-  return (
-    <button
-      type="button"
-      data-slot="ai-checkpoint-restore"
-      className={cn(
-        'glaze-focus glaze-hit-area ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-xs font-medium text-glaze-n900 hover:bg-glaze-accent-100 hover:text-glaze-accent-900',
-        PRESS_CLASS,
-        className,
-      )}
-      {...props}
-    >
-      {children ?? (
-        <>
-          <ArrowCounterClockwise size={14} weight="bold" />
-          恢复到这里
-        </>
-      )}
-    </button>
-  )
-}
-```

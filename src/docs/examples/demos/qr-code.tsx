@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowClockwise, DownloadSimple, Mountains } from '@phosphor-icons/react'
+import { ArrowClockwiseIcon, DownloadSimpleIcon, MountainsIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { QrCode, QrCodeLogo, QrCodeOverlay } from '@/components/ui/qr-code'
 import { downloadCodeImage } from '@/lib/code-image'
@@ -18,7 +18,7 @@ function QrCodeLogoDemo() {
   return (
     <QrCode value="https://example.com/t/8f3k2" aria-label="加入群聊的二维码" className="size-48">
       <QrCodeLogo>
-        <Mountains size={24} weight="fill" className="text-glaze-mint-700" />
+        <MountainsIcon size={24} weight="fill" className="text-glaze-mint-700" />
       </QrCodeLogo>
     </QrCode>
   )
@@ -50,7 +50,7 @@ function QrCodeExpiredDemo() {
               setExpired(false)
             }}
           >
-            <ArrowClockwise size={14} weight="bold" />
+            <ArrowClockwiseIcon size={14} weight="bold" />
             刷新
           </Button>
         </QrCodeOverlay>
@@ -71,7 +71,7 @@ function QrCodeDownloadDemo() {
           variant="secondary"
           onClick={() => ref.current && downloadCodeImage(ref.current, 'wifi', { type: 'png' })}
         >
-          <DownloadSimple size={14} weight="bold" />
+          <DownloadSimpleIcon size={14} weight="bold" />
           PNG
         </Button>
         <Button
@@ -79,7 +79,7 @@ function QrCodeDownloadDemo() {
           variant="secondary"
           onClick={() => ref.current && downloadCodeImage(ref.current, 'wifi', { type: 'svg' })}
         >
-          <DownloadSimple size={14} weight="bold" />
+          <DownloadSimpleIcon size={14} weight="bold" />
           SVG
         </Button>
       </div>
@@ -109,14 +109,14 @@ export function Example() {
       description: '有标志时自动提高容错，遮住一部分仍能扫出来。',
       minHeight: 280,
       render: () => <QrCodeLogoDemo />,
-      code: `import { Mountains } from '@phosphor-icons/react'
+      code: `import { MountainsIcon } from '@phosphor-icons/react'
 import { QrCode, QrCodeLogo } from '@/components/ui/qr-code'
 
 export function Example() {
   return (
     <QrCode value="https://example.com/t/8f3k2" aria-label="加入群聊的二维码" className="size-48">
       <QrCodeLogo>
-        <Mountains size={24} weight="fill" className="text-glaze-mint-700" />
+        <MountainsIcon size={24} weight="fill" className="text-glaze-mint-700" />
       </QrCodeLogo>
     </QrCode>
   )
@@ -146,7 +146,7 @@ export function Example() {
       minHeight: 280,
       render: () => <QrCodeExpiredDemo />,
       code: `import * as React from 'react'
-import { ArrowClockwise } from '@phosphor-icons/react'
+import { ArrowClockwiseIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { QrCode, QrCodeOverlay } from '@/components/ui/qr-code'
 
@@ -166,7 +166,7 @@ export function Example() {
               setExpired(false)
             }}
           >
-            <ArrowClockwise size={14} weight="bold" />
+            <ArrowClockwiseIcon size={14} weight="bold" />
             刷新
           </Button>
         </QrCodeOverlay>
@@ -182,7 +182,7 @@ export function Example() {
       minHeight: 320,
       render: () => <QrCodeDownloadDemo />,
       code: `import * as React from 'react'
-import { DownloadSimple } from '@phosphor-icons/react'
+import { DownloadSimpleIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { QrCode } from '@/components/ui/qr-code'
 import { downloadCodeImage } from '@/lib/code-image'
@@ -199,7 +199,7 @@ export function Example() {
           variant="secondary"
           onClick={() => ref.current && downloadCodeImage(ref.current, 'wifi', { type: 'png' })}
         >
-          <DownloadSimple size={14} weight="bold" />
+          <DownloadSimpleIcon size={14} weight="bold" />
           PNG
         </Button>
         <Button
@@ -207,7 +207,7 @@ export function Example() {
           variant="secondary"
           onClick={() => ref.current && downloadCodeImage(ref.current, 'wifi', { type: 'svg' })}
         >
-          <DownloadSimple size={14} weight="bold" />
+          <DownloadSimpleIcon size={14} weight="bold" />
           SVG
         </Button>
       </div>

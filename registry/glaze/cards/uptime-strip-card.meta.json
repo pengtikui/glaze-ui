@@ -1,0 +1,13 @@
+{
+  "code": "W11",
+  "componentName": "UptimeStripCard",
+  "name": {
+    "zh": "30 天可用性",
+    "en": "30-Day Uptime"
+  },
+  "slots": {
+    "zh": "30 根可用性绿条 · Tooltip",
+    "en": "30 daily availability bars · hover tooltip"
+  },
+  "domain": "ops"
+}

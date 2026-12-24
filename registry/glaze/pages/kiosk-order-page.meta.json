@@ -1,0 +1,33 @@
+{
+  "slug": "kiosk-order",
+  "exportName": "KioskOrderPage",
+  "index": "37",
+  "title": {
+    "zh": "自助点餐",
+    "en": "Self-Order Kiosk"
+  },
+  "badge": "KIOSK.FOOD",
+  "tone": "peach",
+  "colorMode": "expressive",
+  "palette": "warm-editorial",
+  "category": "commerce",
+  "fullBleed": true,
+  "description": {
+    "zh": "门店触屏点餐，从选餐到取餐号。",
+    "en": "Touchscreen ordering in a restaurant, from menu to pickup number."
+  },
+  "highlights": [
+    {
+      "zh": "分类各有颜色，招牌菜用大图",
+      "en": "A color per category, photos for signature dishes"
+    },
+    {
+      "zh": "份量与加料大按钮",
+      "en": "Large buttons for size and extras"
+    },
+    {
+      "zh": "取餐号页倒计时后回到首屏",
+      "en": "Pickup number that counts down to the next guest"
+    }
+  ]
+}

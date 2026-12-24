@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CaretRight, Check, Copy, WarningCircle } from '@phosphor-icons/react'
+import { CaretRightIcon, CheckIcon, CopyIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { useCopyToClipboard } from '@/components/ui/copy-button'
 
@@ -55,7 +55,7 @@ function JsonNode({
 
     return (
       <div
-        className="group flex items-start gap-1.5 rounded-[6px] px-1.5 py-0.5 hover:bg-glaze-n50/80"
+        className="group flex items-start gap-1.5 rounded-thumb px-1.5 py-0.5 hover:bg-glaze-n50/80"
         style={{ paddingLeft: 6 + depth * 14 }}
       >
         <span className="w-3 shrink-0" />
@@ -71,14 +71,14 @@ function JsonNode({
           title={`复制路径 ${path}`}
           aria-label={`复制路径 ${path}`}
           onClick={copyPath}
-          className="ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100"
+          className="glaze-hit-area [--glaze-hit-size:32px] ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100"
         >
           {copied ? (
-            <Check size={11} weight="bold" />
+            <CheckIcon size={11} weight="bold" />
           ) : failed ? (
-            <WarningCircle size={11} weight="bold" />
+            <WarningCircleIcon size={11} weight="bold" />
           ) : (
-            <Copy size={11} />
+            <CopyIcon size={11} />
           )}
         </button>
       </div>
@@ -106,9 +106,9 @@ function JsonNode({
           }
         }}
         style={{ paddingLeft: 6 + depth * 14 }}
-        className="group flex cursor-pointer items-center gap-1.5 rounded-[6px] px-1.5 py-0.5 select-none outline-none hover:bg-glaze-n50/80 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500"
+        className="group flex cursor-pointer items-center gap-1.5 rounded-thumb px-1.5 py-0.5 select-none outline-none hover:bg-glaze-n50/80 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500"
       >
-        <CaretRight
+        <CaretRightIcon
           size={12}
           weight="bold"
           className={cn(
@@ -134,14 +134,14 @@ function JsonNode({
           title={`复制路径 ${path}`}
           aria-label={`复制路径 ${path}`}
           onClick={copyPath}
-          className="ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100"
+          className="glaze-hit-area [--glaze-hit-size:32px] ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100"
         >
           {copied ? (
-            <Check size={11} weight="bold" />
+            <CheckIcon size={11} weight="bold" />
           ) : failed ? (
-            <WarningCircle size={11} weight="bold" />
+            <WarningCircleIcon size={11} weight="bold" />
           ) : (
-            <Copy size={11} />
+            <CopyIcon size={11} />
           )}
         </button>
       </div>

@@ -5,7 +5,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
 export interface CouponCardProps extends CardTileProps {
-  /** Amount or discount, such as `¥50` or `8 折` */
+  /** Amount or discount, such as `¥50` or `20% off` */
   amount: string
   /** Condition under the amount */
   condition: string
@@ -17,6 +17,7 @@ export interface CouponCardProps extends CardTileProps {
   expires: string
   /** Whether it is already claimed */
   claimed?: boolean
+  /** Called when the claim button is clicked */
   onClaim?: () => void
 }
 

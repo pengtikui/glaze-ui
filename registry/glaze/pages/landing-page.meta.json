@@ -1,0 +1,33 @@
+{
+  "slug": "landing",
+  "exportName": "LandingPage",
+  "index": "20",
+  "title": {
+    "zh": "产品官网",
+    "en": "Product Landing Page"
+  },
+  "badge": "SITE.HOME",
+  "tone": "peach",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "site",
+  "fullBleed": true,
+  "description": {
+    "zh": "首屏、功能、价格与常见问题的单页官网。",
+    "en": "Single-page product site with hero, features, pricing, and FAQ."
+  },
+  "highlights": [
+    {
+      "zh": "首屏直接展示产品界面",
+      "en": "Hero shows the product interface"
+    },
+    {
+      "zh": "按月 / 按年切换价格",
+      "en": "Monthly and yearly prices"
+    },
+    {
+      "zh": "手机号开通试用",
+      "en": "Trial sign-up by phone number"
+    }
+  ]
+}

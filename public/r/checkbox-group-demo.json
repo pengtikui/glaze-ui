@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-group-demo",
+  "type": "registry:component",
+  "title": "CheckboxGroup examples",
+  "description": "Usage examples for CheckboxGroup: basic usage; Select all; Disabled group.",
+  "registryDependencies": [
+    "@glaze/checkbox",
+    "@glaze/checkbox-group",
+    "@glaze/fieldset"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/checkbox-group/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/checkbox-group/usage.tsx",
+      "content": "import * as React from 'react'\nimport { Checkbox } from '@/components/ui/checkbox'\nimport { CheckboxGroup } from '@/components/ui/checkbox-group'\n\nexport function Example() {\n  const [value, setValue] = React.useState(['auto', 'alerts'])\n  return (\n    <CheckboxGroup value={value} onValueChange={setValue}>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Checkbox value=\"auto\" />\n        Automatic security updates\n      </label>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Checkbox value=\"alerts\" />\n        Anomaly alerts\n      </label>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Checkbox value=\"digest\" />\n        Weekly summary email\n      </label>\n    </CheckboxGroup>\n  )\n}\n"
+    },
+    {
+      "path": "examples/checkbox-group/parent-select-all.tsx",
+      "type": "registry:component",
+      "target": "components/examples/checkbox-group/parent-select-all.tsx",
+      "content": "import * as React from 'react'\nimport { Checkbox } from '@/components/ui/checkbox'\nimport { CheckboxGroup } from '@/components/ui/checkbox-group'\n\nconst ALL = ['read', 'write', 'deploy', 'audit']\n\nexport function Example() {\n  const [selected, setSelected] = React.useState(['read', 'write'])\n  return (\n    <CheckboxGroup value={selected} onValueChange={setSelected} allValues={ALL}>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Checkbox parent />\n        All permissions\n      </label>\n      <div className=\"ml-6 flex flex-col gap-2\">\n        {[\n          { value: 'read', label: 'View only' },\n          { value: 'write', label: 'Edit config' },\n          { value: 'deploy', label: 'Deploy to production' },\n          { value: 'audit', label: 'Audit logs' },\n        ].map((item) => (\n          <label key={item.value} className=\"flex items-center gap-2.5 text-sm font-medium\">\n            <Checkbox value={item.value} />\n            {item.label}\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  )\n}\n"
+    },
+    {
+      "path": "examples/checkbox-group/disabled-group.tsx",
+      "type": "registry:component",
+      "target": "components/examples/checkbox-group/disabled-group.tsx",
+      "content": "import { Checkbox } from '@/components/ui/checkbox'\nimport { CheckboxGroup } from '@/components/ui/checkbox-group'\nimport { FieldLegend, FieldSet } from '@/components/ui/fieldset'\n\nexport function Example() {\n  return (\n    <FieldSet>\n      <FieldLegend>Compliance</FieldLegend>\n      <CheckboxGroup defaultValue={['tls']} disabled>\n        <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n          <Checkbox value=\"tls\" />\n          Enforce TLS 1.3\n        </label>\n        <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n          <Checkbox value=\"public\" />\n          Allow anonymous access\n        </label>\n      </CheckboxGroup>\n    </FieldSet>\n  )\n}\n"
+    }
+  ]
+}

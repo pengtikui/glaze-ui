@@ -1,0 +1,13 @@
+{
+  "code": "T19",
+  "componentName": "MarketMoversCard",
+  "name": {
+    "zh": "涨跌幅榜",
+    "en": "Market Movers"
+  },
+  "slots": {
+    "zh": "榜单分段切换 · 排名行（代码/现价/涨跌幅）",
+    "en": "List switcher · ranked rows with ticker, price, and percent change"
+  },
+  "domain": "finance"
+}

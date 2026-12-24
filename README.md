@@ -15,8 +15,8 @@
 - **暗色模式**：所有颜色都是 CSS 变量，在 `<html>` 上切换 `.dark` 即可；自带 `useTheme` 和 `<ThemeToggle />`。
 - **Typeset**：给 Markdown、富文本和 AI 回答用的排版样式，外层加一个 `typeset` 类名就生效。
 - **拖拽**：任务看板、甘特图、可编辑仪表盘和排班，单独的列表用 `<SortableList />`。支持鼠标、触屏和键盘。
-- **金融**：21 张卡片、8 个区块、2 个页面。默认红涨绿跌，改 `@/lib/tokens` 里的 `TREND_HUES` / `TREND_STATUS` 可以对调。
-- **给 AI 用的文档与 Skill**：提供可本地安装的 Agent Skill（`npx skills add pengtikui/glaze-ui`，位于 [`skills/glaze-ui/`](./skills/glaze-ui/SKILL.md)），以及构建时同步生成的 `catalog-compact.md`、`color-recipes.md`、`catalog-index.json`、`llms.txt`、`llms-full.txt` 和每个组件的 Markdown；可直接粘贴的 Agent 规则见文档站 `/docs/ai-agent`。仓库根目录的 [`AGENTS.md`](./AGENTS.md) 是给开发本仓库的 Agent 看的。
+- **金融**：行情、持仓、交易、转账和记账的卡片、区块与页面。默认红涨绿跌，改 `@/lib/tokens` 里的 `TREND_HUES` / `TREND_STATUS` 可以对调。
+- **给 AI 用的文档与 Skill**：Agent Skill（`npx skills add pengtikui/glaze-ui`，位于 [`skills/glaze-ui/`](./skills/glaze-ui/SKILL.md)）、可装进项目的规则文件和检查脚本（`npx shadcn@latest add @glaze/agent-rules @glaze/check`），以及 `llms.txt`、`llms-full.txt`、`catalog-index.json` 和每个组件、卡片、区块、页面各一份的 Markdown，全部是英文，由构建生成；说明见文档站 `/docs/ai-agent`。仓库根目录的 [`AGENTS.md`](./AGENTS.md) 是给开发本仓库的 Agent 看的。
 - **文档站**：Astro 预渲染，部署在 Cloudflare Workers；卡片、区块、页面都有不带文档站外框的预览地址（`/view/{cards,blocks,pages}/:slug`）。
 
 ---
@@ -46,10 +46,12 @@ npx shadcn@latest add @glaze/page-mail-desk
 
 ```bash
 pnpm install
-pnpm run build:registry   # 编译 registry.json、public/r/*.json、API 元数据与 llms*.txt
 pnpm dev                  # 启动 Astro 文档站点（默认 http://localhost:4321）
+pnpm run new block <slug> --category <分类>   # 新建条目（ui / card / block / page），源码、元数据、示例一次生成
+pnpm run build:registry   # 编译 registry.json、public/r/*.json、API 元数据、llms 文档与 Skill
+pnpm run check            # build:registry + 规则检查 + 翻译覆盖 + 示例类型检查
 pnpm run typecheck        # TypeScript 与 Astro 严格类型检查
-pnpm run build            # 完整构建（自动先执行 build:registry），产物在 dist/client
+pnpm run build            # 完整构建（先跑 check），产物在 dist/client
 pnpm preview              # 用 workerd 本地预览生产构建
 pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 ```

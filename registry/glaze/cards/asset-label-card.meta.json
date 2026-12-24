@@ -1,0 +1,13 @@
+{
+  "code": "W76",
+  "componentName": "AssetLabelCard",
+  "name": {
+    "zh": "物料标签",
+    "en": "Asset Label"
+  },
+  "slots": {
+    "zh": "编号 · DataMatrix 码 · 规格字段 · 警示条",
+    "en": "Part number · Data Matrix code · fields · warning stripe"
+  },
+  "domain": "industry"
+}

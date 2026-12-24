@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { MagnifyingGlass, ThumbsDown, ThumbsUp } from '@phosphor-icons/react'
+import { MagnifyingGlassIcon, ThumbsDownIcon, ThumbsUpIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import CreditCardIcon from 'kubai-icons-react/icons/credit-card'
 import LifebuoyIcon from 'kubai-icons-react/icons/lifebuoy'
@@ -11,13 +11,25 @@ import { EmptyState, EmptyStateActions, EmptyStateIcon, EmptyStateTitle } from '
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { Tile } from '@/components/ui/tile'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
+
+export type SocialHelpCenterBlockChangeEventDetails = ChangeEventDetails<'item-press'>
 
 export interface SocialHelpCenterBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Heading above the search field */
   title?: string
+  /** Topics that filter the questions */
   topics?: HelpTopic[]
+  /** Questions with their answers */
   questions?: HelpQuestion[]
+  /** Ratings by question ID, true for helpful; pass with onFeedbackChange to control them */
+  feedback?: Record<string, boolean>
+  /** Ratings the block starts with when it manages them itself */
+  defaultFeedback?: Record<string, boolean>
+  /** Called with the next ratings when a question is rated */
+  onFeedbackChange?: (feedback: Record<string, boolean>, eventDetails: SocialHelpCenterBlockChangeEventDetails) => void
   /** Called when a question is rated */
   onFeedback?: (questionId: string, helpful: boolean) => void
   /** Called when the contact button is clicked */
@@ -25,17 +37,24 @@ export interface SocialHelpCenterBlockProps
 }
 
 export interface HelpTopic {
+  /** ID that questions point to */
   id: string
+  /** Topic name */
   label: string
+  /** Icon shown before the name */
   icon: React.ReactNode
+  /** Color of the icon and of the card while the topic is selected */
   hue: Hue
 }
 
 export interface HelpQuestion {
+  /** Unique ID of the question */
   id: string
   /** Topic ID */
   topic: string
+  /** The question as the user would ask it */
   question: string
+  /** Answer shown when the question is opened */
   answer: string
 }
 
@@ -58,6 +77,9 @@ export function SocialHelpCenterBlock({
   title = '需要什么帮助？',
   topics = DEFAULT_TOPICS,
   questions = DEFAULT_QUESTIONS,
+  feedback: feedbackProp,
+  defaultFeedback = {},
+  onFeedbackChange,
   onFeedback,
   onContact,
   className,
@@ -65,7 +87,11 @@ export function SocialHelpCenterBlock({
 }: SocialHelpCenterBlockProps) {
   const [query, setQuery] = React.useState('')
   const [topic, setTopic] = React.useState<string | null>(null)
-  const [feedback, setFeedback] = React.useState<Record<string, boolean>>({})
+  const [feedback, setFeedback] = useControllableState<Record<string, boolean>, SocialHelpCenterBlockChangeEventDetails>(
+    feedbackProp,
+    defaultFeedback,
+    onFeedbackChange,
+  )
 
   const keyword = query.trim().toLowerCase()
   const visible = questions.filter(
@@ -84,7 +110,7 @@ export function SocialHelpCenterBlock({
         <h3 className="m-0 text-center font-glaze-display text-3xl font-semibold">{title}</h3>
         <InputGroup surface="white" className="w-full max-w-lg">
           <InputGroupAddon>
-            <MagnifyingGlass size={18} />
+            <MagnifyingGlassIcon size={18} />
           </InputGroupAddon>
           <InputGroupInput
             aria-label="搜索问题"
@@ -132,15 +158,16 @@ export function SocialHelpCenterBlock({
                     <div className="flex items-center gap-1">
                       {[true, false].map((helpful) => {
                         const active = feedback[item.id] === helpful
-                        const ThumbIcon = helpful ? ThumbsUp : ThumbsDown
+                        const ThumbIcon = helpful ? ThumbsUpIcon : ThumbsDownIcon
                         return (
                           <Button
                             key={String(helpful)}
                             size="sm"
                             variant={active ? 'soft' : 'ghost'}
                             aria-pressed={active}
-                            onClick={() => {
-                              setFeedback({ ...feedback, [item.id]: helpful })
+                            onClick={(event) => {
+                              const next = { ...feedback, [item.id]: helpful }
+                              if (!setFeedback(next, createChangeEventDetails('item-press', event))) return
                               onFeedback?.(item.id, helpful)
                             }}
                           >

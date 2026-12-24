@@ -1,0 +1,100 @@
+{
+  "title": "ContextMenu",
+  "cnTitle": "右键菜单",
+  "category": "navigation",
+  "kind": "base-ui",
+  "baseUiSlug": "context-menu",
+  "baseUiPackage": "@base-ui/react/context-menu",
+  "description": {
+    "zh": "右键弹出的菜单。",
+    "en": "Menu opened by right-clicking a target area."
+  },
+  "parts": [
+    "ContextMenu",
+    "ContextMenuTrigger",
+    "ContextMenuContent",
+    "ContextMenuItem",
+    "ContextMenuCheckboxItem",
+    "ContextMenuRadioGroup",
+    "ContextMenuRadioItem",
+    "ContextMenuGroup",
+    "ContextMenuLabel",
+    "ContextMenuSeparator",
+    "ContextMenuShortcut",
+    "ContextMenuSub",
+    "ContextMenuSubTrigger",
+    "ContextMenuSubContent"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "上下文菜单展开态",
+      "en": "Present when the context menu is open"
+    },
+    {
+      "attr": "data-highlighted",
+      "zh": "高亮菜单项",
+      "en": "Present on the highlighted menu item"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin"
+  ],
+  "whenToUse": [
+    {
+      "zh": "表格行、文件树节点、画布元素或聊天消息的右键快捷操作",
+      "en": "Right-click shortcuts on table rows, file tree nodes, canvas elements, or chat messages"
+    },
+    {
+      "zh": "把高频次级操作藏进右键，避免每个节点堆满图标按钮",
+      "en": "Tucks frequent secondary actions into right-click to avoid cluttering every row with icon buttons"
+    },
+    {
+      "zh": "子菜单选项较多时，在 ContextMenuSub 外套一层 MenuFilterProvider 加搜索框。右键菜单本身不支持搜索",
+      "en": "Long submenus: wrap ContextMenuSub in MenuFilterProvider to add a search box. The context menu itself is not searchable"
+    },
+    {
+      "zh": "ContextMenuShortcut 只显示按键，快捷键由应用绑定",
+      "en": "ContextMenuShortcut displays the key combination. Bind the shortcut in your app"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "menu",
+      "zh": "需要页面上可见的「更多」触发按钮（对触屏用户更友好）",
+      "en": "Visible \"More\" trigger button on the page (better for touch devices)"
+    },
+    {
+      "slug": "action-bar",
+      "zh": "同时勾选多条记录进行批量操作",
+      "en": "Bulk actions across multiple selected records"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Tab",
+      "zh": "聚焦触发区。默认的 div 需设置 tabIndex={0}",
+      "en": "Focus the trigger. Set tabIndex={0} on the default div"
+    },
+    {
+      "key": "Menu / Shift + F10",
+      "zh": "打开聚焦区域的右键菜单。可用按键取决于系统和浏览器",
+      "en": "Open the context menu for the focused trigger. Key support varies by system and browser"
+    },
+    {
+      "key": "↑ / ↓",
+      "zh": "在菜单项间移动",
+      "en": "Move between menu items"
+    },
+    {
+      "key": "Enter",
+      "zh": "执行当前菜单项",
+      "en": "Activate the focused item"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭右键菜单",
+      "en": "Close the context menu"
+    }
+  ]
+}

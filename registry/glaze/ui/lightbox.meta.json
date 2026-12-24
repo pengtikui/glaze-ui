@@ -1,0 +1,77 @@
+{
+  "title": "Lightbox",
+  "cnTitle": "图片预览",
+  "category": "overlays",
+  "kind": "primitive",
+  "description": {
+    "zh": "点缩略图全屏看大图，可以缩放和左右切换。",
+    "en": "Full-screen image viewer opened from thumbnails, with zoom and gallery navigation."
+  },
+  "parts": [
+    "Lightbox",
+    "LightboxTrigger",
+    "LightboxActions"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-width",
+      "zh": "写在 LightboxTrigger 上：大图的原始宽度",
+      "en": "Set on LightboxTrigger: the full image's natural width"
+    },
+    {
+      "attr": "data-height",
+      "zh": "写在 LightboxTrigger 上：大图的原始高度",
+      "en": "Set on LightboxTrigger: the full image's natural height"
+    }
+  ],
+  "cssVars": [
+    "--lb-backdrop-color",
+    "--lb-image-padding",
+    "--lb-image-border-radius",
+    "--lb-z-index"
+  ],
+  "whenToUse": [
+    {
+      "zh": "相册、商品图、聊天图片、签收照片等，点开看大图",
+      "en": "Enlarging photos from albums, product galleries, chat messages, or delivery records"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "dialog",
+      "zh": "大图旁边还有表单或较长的说明",
+      "en": "The image sits next to a form or longer text"
+    },
+    {
+      "slug": "preview-card",
+      "zh": "悬停时看一眼小图即可",
+      "en": "A small preview on hover is enough"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter",
+      "zh": "聚焦缩略图时打开大图",
+      "en": "Open the image from a focused thumbnail"
+    },
+    {
+      "key": "← / →",
+      "zh": "上一张、下一张",
+      "en": "Previous or next image"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭图片并把焦点还给触发器",
+      "en": "Close the image and return focus to the trigger"
+    },
+    {
+      "key": "Tab / Shift + Tab",
+      "zh": "在关闭、切换和附加按钮之间循环",
+      "en": "Cycle through the close, navigation, and extra buttons"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时直接显示和关闭，不播放展开动画",
+    "en": "Opens and closes without the expanding animation when reduced motion is on"
+  }
+}

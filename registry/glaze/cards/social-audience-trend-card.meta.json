@@ -1,0 +1,13 @@
+{
+  "code": "L20",
+  "componentName": "SocialAudienceTrendCard",
+  "name": {
+    "zh": "涨粉趋势",
+    "en": "Audience Trend"
+  },
+  "slots": {
+    "zh": "多平台分段切换 · 面积趋势图 · 互动率与日均净增",
+    "en": "Platform segmented switcher · area trend · engagement rate and daily net gain"
+  },
+  "domain": "social"
+}

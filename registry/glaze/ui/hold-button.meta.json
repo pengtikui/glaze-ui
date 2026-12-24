@@ -1,0 +1,66 @@
+{
+  "title": "HoldButton",
+  "cnTitle": "长按确认按钮",
+  "category": "actions",
+  "kind": "primitive",
+  "description": {
+    "zh": "需要按住一段时间的确认按钮，防误触高危操作。",
+    "en": "Press-and-hold confirmation button to guard destructive actions."
+  },
+  "parts": [
+    "HoldButton"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-holding",
+      "zh": "正在长按充能",
+      "en": "Present while holding to charge confirmation"
+    },
+    {
+      "attr": "data-confirmed",
+      "zh": "已触发确认",
+      "en": "Present once confirmation triggers"
+    }
+  ],
+  "cssVars": [
+    "--glaze-dur-fast"
+  ],
+  "whenToUse": [
+    {
+      "zh": "高风险或不可逆操作（清空环境、回滚生产、撤销密钥），用按住进度防误触",
+      "en": "High-risk or irreversible actions (purge environment, rollback production, revoke keys) with press-and-hold confirmation"
+    },
+    {
+      "zh": "无需额外弹窗打断时替代二次确认",
+      "en": "Replaces a confirmation modal when you want to avoid interrupting flow"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "alert-dialog",
+      "zh": "需要详细说明后果或让用户输入确认词",
+      "en": "When consequences require explanation or typing a confirmation phrase"
+    },
+    {
+      "slug": "swipe-to-confirm",
+      "zh": "手机上的付款、转账等操作",
+      "en": "Payments, transfers, and similar actions on phones"
+    },
+    {
+      "slug": "button",
+      "zh": "普通可撤销操作",
+      "en": "Standard reversible actions"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Space / Enter",
+      "zh": "按住直至确认，提前松开取消",
+      "en": "Hold to confirm. Release early to cancel"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

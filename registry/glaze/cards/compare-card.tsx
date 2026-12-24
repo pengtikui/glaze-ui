@@ -1,12 +1,16 @@
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import { cn } from 'cn'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface CompareCardProps extends CardTileProps {
+  /** Heading of the comparison */
   label: string
+  /** Formatted change shown at the right of the heading, e.g. +12% */
   delta: string
+  /** Highlighted bar; display replaces the formatted value */
   primary: { label: string; value: number; display?: string }
+  /** Muted bar to compare against; display replaces the formatted value */
   secondary: { label: string; value: number; display?: string }
+  /** Card background */
   tone?: TileTone
 }
 
@@ -34,7 +38,7 @@ export function CompareCard({
   return (
     <Tile size={size} tone={tone} data-slot="compare-card" className={className} {...props}>
       <span
-        className="flex items-center justify-between gap-2 text-[14px] font-medium"
+        className="flex items-center justify-between gap-2 text-sm font-medium"
         style={{ color: theme.soft }}
       >
         <span className="truncate">{label}</span>
@@ -42,7 +46,7 @@ export function CompareCard({
       </span>
       <span className="flex flex-col gap-3">
         <span className="flex flex-col gap-1.5">
-          <span className="flex justify-between gap-2 text-[14px]">
+          <span className="flex justify-between gap-2 text-sm">
             <span className="truncate" style={{ color: theme.soft }}>{primary.label}</span>
             <span className="shrink-0 font-bold whitespace-nowrap">
               {primary.display ?? primary.value.toLocaleString('en-US')}
@@ -60,7 +64,7 @@ export function CompareCard({
           </span>
         </span>
         <span className="flex flex-col gap-1.5">
-          <span className="flex justify-between gap-2 text-[14px]">
+          <span className="flex justify-between gap-2 text-sm">
             <span className="truncate" style={{ color: theme.soft }}>{secondary.label}</span>
             <span className="shrink-0 font-bold whitespace-nowrap">
               {secondary.display ?? secondary.value.toLocaleString('en-US')}

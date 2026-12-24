@@ -63,7 +63,8 @@ function ContextAndModelDemo() {
 const demo: ComponentDemoGroup = {
   hero: {
     render: () => <ContextAndModelDemo />,
-    code: `import {
+    code: `import * as React from 'react'
+import {
   AiContextMeter,
   AiContextMeterBreakdown,
   AiContextMeterContent,

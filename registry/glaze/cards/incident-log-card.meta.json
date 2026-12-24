@@ -1,0 +1,13 @@
+{
+  "code": "L12",
+  "componentName": "IncidentLogCard",
+  "name": {
+    "zh": "告警日志",
+    "en": "Incident Log"
+  },
+  "slots": {
+    "zh": "事件编号 · 影响服务 · 状态",
+    "en": "Incident IDs · affected services · status badges"
+  },
+  "domain": "ops"
+}

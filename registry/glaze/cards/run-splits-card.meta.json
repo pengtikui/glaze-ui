@@ -1,0 +1,13 @@
+{
+  "code": "L36",
+  "componentName": "RunSplitsCard",
+  "name": {
+    "zh": "跑步分段",
+    "en": "Run Splits"
+  },
+  "slots": {
+    "zh": "距离、用时、配速、心率 · 每公里配速条",
+    "en": "Distance, time, pace, and heart rate · pace bar per kilometer"
+  },
+  "domain": "health"
+}

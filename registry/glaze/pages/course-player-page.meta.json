@@ -1,0 +1,33 @@
+{
+  "slug": "course-player",
+  "exportName": "CoursePlayerPage",
+  "index": "28",
+  "title": {
+    "zh": "课程学习",
+    "en": "Course Player"
+  },
+  "badge": "LEARN.PLAY",
+  "tone": "periwinkle",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "life",
+  "fullBleed": false,
+  "description": {
+    "zh": "课程目录、笔记、问答与随堂测验。",
+    "en": "Course outline, notes, questions, and a quiz."
+  },
+  "highlights": [
+    {
+      "zh": "学完自动进入下一节",
+      "en": "Moves on when a lesson is finished"
+    },
+    {
+      "zh": "笔记关联课时与时间点",
+      "en": "Notes linked to lesson and time"
+    },
+    {
+      "zh": "资料下载与测验",
+      "en": "Downloads and a quiz"
+    }
+  ]
+}

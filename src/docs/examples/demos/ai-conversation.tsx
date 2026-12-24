@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { BookmarkSimple, Database } from '@phosphor-icons/react'
+import { BookmarkSimpleIcon, DatabaseIcon } from '@phosphor-icons/react'
 import SparklesIcon from 'kubai-icons-react/icons/sparkles'
 import { AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'
 import { Button } from '@/components/ui/button'
@@ -108,7 +108,7 @@ function ConversationRolesActionsDemo() {
         <AiMessageContent>会话已切换为只读审计模式，所有工具调用需人工确认。</AiMessageContent>
       </AiMessage>
       <AiMessage from="assistant">
-        <AiMessageAvatar icon={<Database size={16} weight="duotone" />} />
+        <AiMessageAvatar icon={<DatabaseIcon size={16} weight="duotone" />} />
         <AiMessageContent variant="tinted">
           <AiMessageQuote>SELECT * FROM orders WHERE tenant_id = $1 ORDER BY created_at DESC</AiMessageQuote>
           <p className="m-0">建议建立 (tenant_id, created_at DESC) 联合索引，预计扫描行数从 120 万降至 20。</p>
@@ -122,7 +122,7 @@ function ConversationRolesActionsDemo() {
                 active={pinned}
                 onClick={() => setPinned((p) => !p)}
               >
-                <BookmarkSimple size={14} weight={pinned ? 'fill' : 'bold'} />
+                <BookmarkSimpleIcon size={14} weight={pinned ? 'fill' : 'bold'} />
               </AiMessageAction>
             </AiMessageQuickToolbar>
             {feedback && (
@@ -309,7 +309,7 @@ export function Example() {
       description: 'from="system" 渲染系统提示；AiMessageContent 支持 variant="tinted" 与 hue，AiMessageAction 扩展自定义按钮并配合 onFeedback。',
       render: () => <ConversationRolesActionsDemo />,
       code: `import * as React from 'react'
-import { BookmarkSimple, Database } from '@phosphor-icons/react'
+import { BookmarkSimpleIcon, DatabaseIcon } from '@phosphor-icons/react'
 import {
   AiMessage,
   AiMessageAction,
@@ -327,13 +327,13 @@ export function Example() {
         <AiMessageContent>会话已切换为只读审计模式，所有工具调用需人工确认。</AiMessageContent>
       </AiMessage>
       <AiMessage from="assistant">
-        <AiMessageAvatar icon={<Database size={16} weight="duotone" />} />
+        <AiMessageAvatar icon={<DatabaseIcon size={16} weight="duotone" />} />
         <AiMessageContent variant="tinted">
           <AiMessageQuote>SELECT * FROM orders WHERE tenant_id = $1</AiMessageQuote>
           <p className="m-0">建议建立 (tenant_id, created_at DESC) 联合索引。</p>
           <AiMessageQuickToolbar textToCopy="CREATE INDEX ..." onFeedback={(v) => console.log(v)}>
             <AiMessageAction label="收藏回复" active={pinned} onClick={() => setPinned((p) => !p)}>
-              <BookmarkSimple size={14} weight={pinned ? 'fill' : 'bold'} />
+              <BookmarkSimpleIcon size={14} weight={pinned ? 'fill' : 'bold'} />
             </AiMessageAction>
           </AiMessageQuickToolbar>
         </AiMessageContent>

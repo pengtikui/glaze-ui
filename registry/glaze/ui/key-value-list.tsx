@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowClockwise, CircleNotch, Eye, EyeSlash } from '@phosphor-icons/react'
+import { ArrowClockwiseIcon, CircleNotchIcon, EyeIcon, EyeSlashIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CopyButton } from '@/components/ui/copy-button'
 import { useTileTheme } from '@/components/ui/tile'
@@ -129,8 +129,8 @@ export interface KeyValueSecretProps extends Omit<React.ComponentProps<'dd'>, 'c
   onRevealedChange?: (revealed: boolean, eventDetails: KeyValueSecretChangeEventDetails) => void
   /** Called when `loadValue` rejects */
   onLoadError?: (error: unknown) => void
-  /** Text shown when loading fails */
-  errorLabel?: React.ReactNode
+  /** Shown in place of the value when loading fails; a `KeyValueSecretError` when omitted */
+  children?: React.ReactNode
 }
 
 type SecretLoad = { status: 'idle' | 'loading' | 'error' } | { status: 'done'; value: string }
@@ -149,8 +149,8 @@ export function KeyValueSecret({
   defaultRevealed = false,
   onRevealedChange,
   onLoadError,
-  errorLabel = '加载失败',
   className,
+  children,
   ...props
 }: KeyValueSecretProps) {
   const [revealed, setRevealed] = useControllableState(revealedProp, defaultRevealed, onRevealedChange)
@@ -232,9 +232,7 @@ export function KeyValueSecret({
       {...props}
     >
       {failed ? (
-        <span role="alert" className="truncate text-sm font-medium text-glaze-coral-700">
-          {errorLabel}
-        </span>
+        (children ?? <KeyValueSecretError />)
       ) : (
         <span className="truncate font-glaze-mono text-sm font-medium">
           {shown ? plaintext : masked}
@@ -250,13 +248,13 @@ export function KeyValueSecret({
           className={cn(SECRET_ICON_BUTTON, !loading && PRESS_CLASS)}
         >
           {loading ? (
-            <CircleNotch size={14} weight="bold" className="animate-spin" />
+            <CircleNotchIcon size={14} weight="bold" className="animate-spin" />
           ) : failed ? (
-            <ArrowClockwise size={14} weight="bold" />
+            <ArrowClockwiseIcon size={14} weight="bold" />
           ) : shown ? (
-            <EyeSlash size={14} weight="bold" />
+            <EyeSlashIcon size={14} weight="bold" />
           ) : (
-            <Eye size={14} weight="bold" />
+            <EyeIcon size={14} weight="bold" />
           )}
         </button>
       )}
@@ -269,5 +267,23 @@ export function KeyValueSecret({
         />
       )}
     </dd>
+  )
+}
+
+/** Message a `KeyValueSecret` shows when its value could not be loaded. */
+export function KeyValueSecretError({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'span'>) {
+  return (
+    <span
+      data-slot="key-value-secret-error"
+      role="alert"
+      className={cn('truncate text-sm font-medium text-glaze-coral-700', className)}
+      {...props}
+    >
+      {children ?? '加载失败'}
+    </span>
   )
 }

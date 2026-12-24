@@ -1,10 +1,11 @@
-import { Star } from '@phosphor-icons/react'
+import { StarIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Rating } from '@/components/ui/rating'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
 export interface ReviewSummaryCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
   /** Average score out of 5 */
   score: number
@@ -44,7 +45,7 @@ export function ReviewSummaryCard({
             <li key={i} className="flex items-center gap-2.5 text-xs">
               <span className="flex w-6 shrink-0 items-center gap-0.5 text-(--tile-soft)">
                 {5 - i}
-                <Star size={10} weight="fill" aria-label="星" />
+                <StarIcon size={10} weight="fill" aria-label="星" />
               </span>
               <span className="h-2 flex-1 overflow-hidden rounded-full bg-(--tile-track)">
                 <span className="block h-full rounded-full bg-(--tile-accent)" style={{ width: `${pct}%` }} />

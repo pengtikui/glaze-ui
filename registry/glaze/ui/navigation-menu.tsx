@@ -1,12 +1,12 @@
 import * as React from 'react'
 import { NavigationMenu as BaseNav } from '@base-ui/react/navigation-menu'
-import { CaretDown } from '@phosphor-icons/react'
+import { CaretDownIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
 
 /** Style of top-level triggers; also usable on a top-level `NavigationMenuLink`. */
 export function navigationMenuTriggerStyle() {
-  return 'group inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-0 text-sm font-medium text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle'
+  return 'glaze-hit-area group inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-0 text-sm font-medium text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle'
 }
 
 /** Navigation root; includes the popup for dropdown panels. */
@@ -57,7 +57,7 @@ export function NavigationMenuTrigger({
     >
       {children}
       <BaseNav.Icon className="transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-popup-open:rotate-180">
-        <CaretDown size={14} weight="bold" />
+        <CaretDownIcon size={14} weight="bold" />
       </BaseNav.Icon>
     </BaseNav.Trigger>
   )

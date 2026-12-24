@@ -3,11 +3,11 @@ import { move } from '@dnd-kit/helpers'
 import { DragDropProvider } from '@dnd-kit/react'
 import { useSortable } from '@dnd-kit/react/sortable'
 import {
-  ArrowCounterClockwise,
-  ArrowsOutCardinal,
-  EyeSlash,
-  PencilSimple,
-  SquaresFour,
+  ArrowCounterClockwiseIcon,
+  ArrowsOutCardinalIcon,
+  EyeSlashIcon,
+  PencilSimpleIcon,
+  SquaresFourIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { DashboardArrangeBlock } from '@/components/blocks/dashboard-arrange-block'
@@ -492,16 +492,16 @@ function SortableSlot({
           />
           <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2">
             <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-inverse px-3 text-xs font-medium text-glaze-on-inverse">
-              <ArrowsOutCardinal size={14} weight="bold" />
+              <ArrowsOutCardinalIcon size={14} weight="bold" />
               {widget.title}
             </span>
             <button
               type="button"
               aria-label={`隐藏「${widget.title}」`}
               onClick={onHide}
-              className="pointer-events-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-inverse text-glaze-on-inverse outline-none hover:bg-glaze-inverse-hover focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+              className="glaze-hit-area pointer-events-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-inverse text-glaze-on-inverse outline-none hover:bg-glaze-inverse-hover focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
             >
-              <EyeSlash size={14} weight="bold" />
+              <EyeSlashIcon size={14} weight="bold" />
             </button>
           </div>
         </>
@@ -550,7 +550,7 @@ export function DashboardBuilderPage() {
                 {editing ? '编辑中' : `已显示 ${visible.length} / ${WIDGETS.length}`}
               </StatusPill>
               <Button variant="secondary" onClick={() => setLibraryOpen(true)}>
-                <SquaresFour size={16} weight="bold" />
+                <SquaresFourIcon size={16} weight="bold" />
                 <span>选择卡片</span>
               </Button>
               <Button
@@ -560,7 +560,7 @@ export function DashboardBuilderPage() {
                   toast({ title: '已恢复默认布局', status: 'info' })
                 }}
               >
-                <ArrowCounterClockwise size={16} weight="bold" />
+                <ArrowCounterClockwiseIcon size={16} weight="bold" />
                 <span>重置</span>
               </Button>
               <Button
@@ -570,7 +570,7 @@ export function DashboardBuilderPage() {
                   setEditing(!editing)
                 }}
               >
-                <PencilSimple size={16} weight="bold" />
+                <PencilSimpleIcon size={16} weight="bold" />
                 <span>{editing ? '完成' : '编辑布局'}</span>
               </Button>
             </div>

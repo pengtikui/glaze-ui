@@ -1,0 +1,13 @@
+{
+  "code": "S13",
+  "componentName": "ClockCard",
+  "name": {
+    "zh": "时钟",
+    "en": "World Clock"
+  },
+  "slots": {
+    "zh": "城市 · 实时时间 · 日期",
+    "en": "City · live time · date"
+  },
+  "domain": "life"
+}

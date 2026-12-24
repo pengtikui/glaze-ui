@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { CheckCircle, Circle, CircleNotch, Sparkle } from '@phosphor-icons/react'
+import { CheckCircleIcon, CircleIcon, CircleNotchIcon, SparkleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
@@ -39,11 +39,15 @@ export function AiSuggestions({ layout = 'wrap', className, ...props }: AiSugges
 }
 
 export interface AiSuggestionProps extends Omit<React.ComponentProps<'button'>, 'onSelect'> {
+  /** Suggestion text, also the label when there are no children */
   suggestion: string
   /** Receives the suggestion text on click */
   onSelect?: (suggestion: string) => void
+  /** Leading icon; a sparkle when omitted */
   icon?: React.ReactNode
+  /** Color of the icon, and of the background when tinted */
   hue?: Hue
+  /** neutral has a gray background, tinted uses the hue */
   variant?: 'neutral' | 'tinted'
 }
 
@@ -64,7 +68,7 @@ export function AiSuggestion({
       data-variant={variant}
       type="button"
       className={cn(
-        'inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-medium outline-none',
+        'glaze-hit-area inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-medium outline-none',
         PRESS_CLASS,
         variant === 'neutral' && 'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n100',
         variant === 'tinted' && cn('hover:brightness-[0.96]', TINTED[hue]),
@@ -76,7 +80,7 @@ export function AiSuggestion({
         className="shrink-0"
         style={{ color: variant === 'tinted' ? palette[700] : palette[500] }}
       >
-        {icon ?? <Sparkle size={14} weight="duotone" />}
+        {icon ?? <SparkleIcon size={14} weight="duotone" />}
       </span>
       <span>{children ?? suggestion}</span>
     </button>
@@ -91,8 +95,11 @@ export interface AiQueueTask {
 }
 
 export interface AiQueueProps extends Omit<React.ComponentProps<'div'>, 'title' | 'children'> {
+  /** Tasks in the queue, grouped by whether they are completed */
   items: AiQueueTask[]
+  /** Heading of the queue */
   title?: React.ReactNode
+  /** Shows the list of completed tasks */
   showCompleted?: boolean
 }
 
@@ -138,13 +145,13 @@ export function AiQueue({
             >
               <div className="flex min-w-0 items-center gap-2">
                 {item.status === 'running' ? (
-                  <CircleNotch
+                  <CircleNotchIcon
                     size={14}
                     weight="bold"
                     className="shrink-0 animate-spin text-glaze-accent-500"
                   />
                 ) : (
-                  <Circle size={14} weight="bold" className="shrink-0 text-glaze-n300" />
+                  <CircleIcon size={14} weight="bold" className="shrink-0 text-glaze-n300" />
                 )}
                 <span className="truncate">{item.title}</span>
               </div>
@@ -171,7 +178,7 @@ export function AiQueue({
               className="flex items-center justify-between gap-2 rounded-icon px-2.5 py-1 text-xs text-glaze-n600"
             >
               <div className="flex min-w-0 items-center gap-2">
-                <CheckCircle
+                <CheckCircleIcon
                   size={14}
                   weight="fill"
                   className="shrink-0"

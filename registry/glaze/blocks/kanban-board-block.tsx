@@ -4,13 +4,13 @@ import { move } from '@dnd-kit/helpers'
 import { DragDropProvider, PointerSensor } from '@dnd-kit/react'
 import { isSortable, useSortable } from '@dnd-kit/react/sortable'
 import {
-  ArrowUpRight,
-  CalendarBlank,
-  ChatCircle,
-  DotsSixVertical,
-  Flag,
-  MagnifyingGlass,
-  Plus,
+  ArrowUpRightIcon,
+  CalendarBlankIcon,
+  ChatCircleIcon,
+  DotsSixVerticalIcon,
+  FlagIcon,
+  MagnifyingGlassIcon,
+  PlusIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -20,6 +20,7 @@ import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/component
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
 
 export type KanbanPriority = 'high' | 'medium' | 'low'
@@ -61,6 +62,8 @@ export interface KanbanColumn {
 /** Task lists keyed by column ID (in display order) */
 export type KanbanBoardState = Record<string, KanbanTask[]>
 
+export type KanbanBoardBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'keyboard' | 'drag' | 'none'>
+
 export interface KanbanBoardBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
   /** Block title */
@@ -69,14 +72,22 @@ export interface KanbanBoardBlockProps
   subtitle?: string
   /** Board column definitions */
   columns?: KanbanColumn[]
-  /** Initial task groups */
+  /** Column IDs in display order; pass it together with onColumnOrderChange to control the order */
+  columnOrder?: string[]
+  /** Column order the board starts with; columns left out follow in the order of columns */
+  defaultColumnOrder?: string[]
+  /** Called with the next column IDs when a column is dropped in a new place */
+  onColumnOrderChange?: (columnOrder: string[], eventDetails: KanbanBoardBlockChangeEventDetails) => void
+  /** Task lists by column ID; pass it together with onTasksChange to control the board */
+  tasks?: KanbanBoardState
+  /** Task lists the board starts with when it manages them itself */
   defaultTasks?: KanbanBoardState
   /** What a card is called in the create button, column buttons and placeholders */
   itemName?: string
   /** Unit after the column totals */
   pointsUnit?: string
-  /** Called after a task is dropped or quick-created */
-  onTasksChange?: (tasks: KanbanBoardState) => void
+  /** Called with the next task lists after a task is dropped or quick-created */
+  onTasksChange?: (tasks: KanbanBoardState, eventDetails: KanbanBoardBlockChangeEventDetails) => void
   /** Called when a task card or its open button is clicked */
   onTaskOpen?: (task: KanbanTask, columnId: string) => void
 }
@@ -174,8 +185,8 @@ function TaskCard({
       }}
       className={cn(
         'group/task flex cursor-grab flex-col gap-2.5 rounded-control bg-glaze-n0 p-3.5 outline-none select-none',
-        'transition-[opacity,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-        'data-dragging:cursor-grabbing data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-periwinkle-300',
+        'transition-[opacity,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        'data-dragging:cursor-grabbing data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-accent-300',
         dimmed && 'opacity-35',
       )}
     >
@@ -184,7 +195,7 @@ function TaskCard({
           <HueTag hue={task.tagHue} size="xs">
             {task.tag}
           </HueTag>
-          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{task.id}</span>
+          <span className="font-glaze-mono text-xs leading-4 font-medium text-glaze-n600">{task.id}</span>
         </div>
         {onOpen && (
           <button
@@ -194,28 +205,28 @@ function TaskCard({
               e.stopPropagation()
               onOpen()
             }}
-            className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 outline-none transition-opacity group-hover/task:opacity-100 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+            className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 outline-none transition-opacity group-hover/task:opacity-100 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           >
-            <ArrowUpRight size={14} weight="bold" />
+            <ArrowUpRightIcon size={14} weight="bold" />
           </button>
         )}
       </div>
 
-      <div className="text-[14px] leading-[20px] font-bold text-glaze-n900">{task.title}</div>
+      <div className="text-sm leading-5 font-semibold text-glaze-n900">{task.title}</div>
 
-      <div className="flex items-center justify-between gap-2 text-[12px] leading-[16px] text-glaze-n600">
+      <div className="flex items-center justify-between gap-2 text-xs leading-4 text-glaze-n600">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1">
-            <Flag size={14} weight="fill" className={priority.className} />
+            <FlagIcon size={14} weight="fill" className={priority.className} />
             {priority.label}
           </span>
           <span className="inline-flex items-center gap-1">
-            <CalendarBlank size={14} />
+            <CalendarBlankIcon size={14} />
             {task.due}
           </span>
           {task.comments > 0 && (
             <span className="inline-flex items-center gap-1">
-              <ChatCircle size={14} />
+              <ChatCircleIcon size={14} />
               {task.comments}
             </span>
           )}
@@ -245,7 +256,7 @@ function BoardColumn({
   tasks: KanbanTask[]
   grabbedTaskId: string | null
   isDimmed: (task: KanbanTask) => boolean
-  onAdd: (columnId: string, title: string) => void
+  onAdd: (columnId: string, title: string, event: React.SyntheticEvent) => void
   onOpen?: (task: KanbanTask, columnId: string) => void
   onKeyboardMove: (e: React.KeyboardEvent<HTMLDivElement>, task: KanbanTask, columnId: string, index: number) => void
 }) {
@@ -261,9 +272,9 @@ function BoardColumn({
   const points = tasks.reduce((sum, t) => sum + t.points, 0)
   const overLimit = column.limit !== undefined && tasks.length > column.limit
 
-  const commit = () => {
+  const commit = (event: React.SyntheticEvent) => {
     const title = draft.trim()
-    if (title) onAdd(column.id, title)
+    if (title) onAdd(column.id, title, event)
     setDraft('')
     setAdding(false)
   }
@@ -273,7 +284,7 @@ function BoardColumn({
       ref={ref}
       data-dragging={isDragging || undefined}
       aria-label={column.title}
-      className="flex min-w-0 flex-col gap-2.5 rounded-inner bg-glaze-n25 p-3 transition-shadow duration-150 data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-periwinkle-300"
+      className="flex min-w-0 flex-col gap-2.5 rounded-inner bg-glaze-n25 p-3 transition-shadow duration-150 data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-accent-300"
     >
       <header className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
@@ -282,16 +293,16 @@ function BoardColumn({
             type="button"
             aria-pressed={isDragging}
             aria-label={`调整「${column.title}」列顺序，空格抓起或放下，左右键移动，Esc 取消`}
-            className="inline-flex h-7 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing"
+            className="inline-flex h-7 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-glaze-n500 outline-none hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 active:cursor-grabbing"
           >
-            <DotsSixVertical size={16} weight="bold" />
+            <DotsSixVerticalIcon size={16} weight="bold" />
           </button>
           <HueTag hue={column.hue} size="sm">
             {column.title}
           </HueTag>
           <span
             className={cn(
-              'rounded-full px-2 py-0.5 font-glaze-mono text-[12px] leading-[16px] font-semibold',
+              'rounded-full px-2 py-0.5 font-glaze-mono text-xs leading-4 font-medium',
               overLimit ? 'bg-glaze-peach-100 text-glaze-peach-700' : 'text-glaze-n600',
             )}
           >
@@ -299,14 +310,14 @@ function BoardColumn({
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{points} {pointsUnit}</span>
+          <span className="font-glaze-mono text-xs leading-4 font-medium text-glaze-n600">{points} {pointsUnit}</span>
           <button
             type="button"
             aria-label={`在「${column.title}」添加${itemName}`}
             onClick={() => setAdding(true)}
-            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+            className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n600 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           >
-            <Plus size={14} weight="bold" />
+            <PlusIcon size={14} weight="bold" />
           </button>
         </div>
       </header>
@@ -321,7 +332,7 @@ function BoardColumn({
           onChange={(e) => setDraft(e.target.value)}
           onBlur={commit}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') commit()
+            if (e.key === 'Enter') commit(e)
             if (e.key === 'Escape') {
               setDraft('')
               setAdding(false)
@@ -344,7 +355,7 @@ function BoardColumn({
           />
         ))}
         {tasks.length === 0 && (
-          <div className="flex flex-1 items-center justify-center rounded-control border border-dashed border-glaze-n300 text-[12px] text-glaze-n600">
+          <div className="flex flex-1 items-center justify-center rounded-control border border-dashed border-glaze-n300 text-xs text-glaze-n600">
             拖到这里
           </div>
         )}
@@ -357,6 +368,10 @@ export function KanbanBoardBlock({
   title = '迭代看板',
   subtitle,
   columns = DEFAULT_COLUMNS,
+  columnOrder: columnOrderProp,
+  defaultColumnOrder = [],
+  onColumnOrderChange,
+  tasks: tasksProp,
   defaultTasks = DEFAULT_TASKS,
   itemName = '任务',
   pointsUnit = 'pt',
@@ -366,8 +381,19 @@ export function KanbanBoardBlock({
   ...props
 }: KanbanBoardBlockProps) {
   const toast = useToast()
-  const [tasks, setTasks] = React.useState<KanbanBoardState>(defaultTasks)
-  const [columnOrder, setColumnOrder] = React.useState(() => columns.map((c) => c.id))
+  const [committedTasks, commitTasks] = useControllableState<KanbanBoardState, KanbanBoardBlockChangeEventDetails>(
+    tasksProp,
+    defaultTasks,
+    onTasksChange,
+  )
+  // Arrangement while a card is on the move; the task lists change once it is dropped
+  const [movingTasks, setMovingTasks] = React.useState<KanbanBoardState | null>(null)
+  const tasks = movingTasks ?? committedTasks
+  const [columnOrder, setColumnOrder] = useControllableState<string[], KanbanBoardBlockChangeEventDetails>(
+    columnOrderProp,
+    defaultColumnOrder,
+    onColumnOrderChange,
+  )
   const [grabbedTaskId, setGrabbedTaskId] = React.useState<string | null>(null)
   const [liveMessage, setLiveMessage] = React.useState('')
   const [query, setQuery] = React.useState('')
@@ -388,6 +414,13 @@ export function KanbanBoardBlock({
   }, [tasks, grabbedTaskId])
 
   const columnMap = React.useMemo(() => new Map(columns.map((c) => [c.id, c])), [columns])
+  const orderedColumnIds = React.useMemo(
+    () => [
+      ...columnOrder.filter((id) => columnMap.has(id)),
+      ...columns.filter((c) => !columnOrder.includes(c.id)).map((c) => c.id),
+    ],
+    [columnOrder, columns, columnMap],
+  )
   const total = Object.values(tasks).reduce((sum, list) => sum + list.length, 0)
 
   const isDimmed = React.useCallback(
@@ -399,7 +432,7 @@ export function KanbanBoardBlock({
     [query, priority],
   )
 
-  const addTask = (columnId: string, taskTitle: string) => {
+  const addTask = (columnId: string, taskTitle: string, event: React.SyntheticEvent) => {
     nextId.current += 1
     const task: KanbanTask = {
       id: `YF-${nextId.current}`,
@@ -414,26 +447,31 @@ export function KanbanBoardBlock({
       points: 1,
     }
     const next = { ...tasks, [columnId]: [task, ...(tasks[columnId] ?? [])] }
-    setTasks(next)
-    onTasksChange?.(next)
+    const reason = event.type === 'click' ? 'item-press' : event.type === 'keydown' ? 'keyboard' : 'none'
+    commitTasks(next, createChangeEventDetails(reason, event))
   }
 
-  const finishTaskMove = React.useCallback((id: string, canceled = false) => {
-    const current = latest.current
-    const columnId = findColumn(current, id)
-    setGrabbedTaskId(null)
-    if (canceled) setTasks(snapshot.current)
-    if (columnId === undefined) return
-    const index = current[columnId].findIndex((task) => task.id === id)
-    const task = current[columnId][index]
-    const colTitle = columnMap.get(columnId)?.title ?? columnId
-    setLiveMessage(
-      canceled
-        ? `已取消移动「${task.title}」`
-        : `已放置「${task.title}」在「${colTitle}」第 ${index + 1} 位`,
-    )
-    if (!canceled) onTasksChange?.(current)
-  }, [columnMap, onTasksChange])
+  /** Ends a move: drops the card where it is now, or puts the lists back when the move was canceled. */
+  const finishTaskMove = React.useCallback(
+    (id: string, canceled: boolean, reason: 'keyboard' | 'drag' | 'none', event?: Event | React.SyntheticEvent) => {
+      const current = latest.current
+      const columnId = findColumn(current, id)
+      setGrabbedTaskId(null)
+      setMovingTasks(null)
+      if (columnId === undefined) return false
+      const index = current[columnId].findIndex((task) => task.id === id)
+      const task = current[columnId][index]
+      const colTitle = columnMap.get(columnId)?.title ?? columnId
+      const dropped = !canceled && commitTasks(current, createChangeEventDetails(reason, event))
+      setLiveMessage(
+        dropped
+          ? `已放置「${task.title}」在「${colTitle}」第 ${index + 1} 位`
+          : `已取消移动「${task.title}」`,
+      )
+      return dropped
+    },
+    [columnMap, commitTasks],
+  )
 
   const handleKeyboardMove = React.useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>, task: KanbanTask, columnId: string, index: number) => {
@@ -442,7 +480,7 @@ export function KanbanBoardBlock({
         e.preventDefault()
         if (e.repeat) return
         if (grabbedTaskId === task.id) {
-          finishTaskMove(task.id)
+          finishTaskMove(task.id, false, 'keyboard', e)
         } else {
           snapshot.current = latest.current
           setGrabbedTaskId(task.id)
@@ -454,7 +492,7 @@ export function KanbanBoardBlock({
       if (e.key === 'Escape') {
         e.preventDefault()
         pendingFocus.current = task.id
-        finishTaskMove(task.id, true)
+        finishTaskMove(task.id, true, 'keyboard', e)
         return
       }
       if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
@@ -468,26 +506,26 @@ export function KanbanBoardBlock({
         copy.splice(nextIndex, 0, moved)
         const next = { ...latest.current, [columnId]: copy }
         pendingFocus.current = task.id
-        setTasks(next)
+        setMovingTasks(next)
         const colTitle = columnMap.get(columnId)?.title ?? columnId
         setLiveMessage(`「${task.title}」已移至「${colTitle}」第 ${nextIndex + 1} 位`)
         return
       }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault()
-        const colIdx = columnOrder.indexOf(columnId)
-        const nextColId = columnOrder[colIdx + (e.key === 'ArrowLeft' ? -1 : 1)]
+        const colIdx = orderedColumnIds.indexOf(columnId)
+        const nextColId = orderedColumnIds[colIdx + (e.key === 'ArrowLeft' ? -1 : 1)]
         if (!nextColId) return
         const srcList = (latest.current[columnId] ?? []).filter((t) => t.id !== task.id)
         const dstList = [task, ...(latest.current[nextColId] ?? [])]
         const next = { ...latest.current, [columnId]: srcList, [nextColId]: dstList }
         pendingFocus.current = task.id
-        setTasks(next)
+        setMovingTasks(next)
         const colTitle = columnMap.get(nextColId)?.title ?? nextColId
         setLiveMessage(`「${task.title}」已移至「${colTitle}」第 1 位`)
       }
     },
-    [grabbedTaskId, columnOrder, columnMap, finishTaskMove],
+    [grabbedTaskId, orderedColumnIds, columnMap, finishTaskMove],
   )
 
   return (
@@ -503,16 +541,16 @@ export function KanbanBoardBlock({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <div className="flex items-baseline gap-2">
-            <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
-            <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">{total} 项</span>
+            <span className="font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">{title}</span>
+            <span className="font-glaze-mono text-xs leading-4 font-medium text-glaze-n600">{total} 项</span>
           </div>
-          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
+          {subtitle && <span className="text-sm leading-5 text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="w-52">
             <InputGroup size="sm">
               <InputGroupAddon>
-                <MagnifyingGlass size={14} />
+                <MagnifyingGlassIcon size={14} />
               </InputGroupAddon>
               <InputGroupInput
                 value={query}
@@ -539,8 +577,8 @@ export function KanbanBoardBlock({
               </SelectContent>
             </Select>
           </div>
-          <Button size="sm" variant="primary" onClick={() => addTask(columnOrder[0], `未命名${itemName}`)}>
-            <Plus size={14} weight="bold" />
+          <Button size="sm" variant="primary" onClick={(event) => addTask(orderedColumnIds[0], `未命名${itemName}`, event)}>
+            <PlusIcon size={14} weight="bold" />
             <span>{`新建${itemName}`}</span>
           </Button>
         </div>
@@ -565,25 +603,29 @@ export function KanbanBoardBlock({
             }
             return
           }
-          setTasks((prev) => move(prev, event))
+          // Kept in the ref as well, so the drop reads the last arrangement even before it has rendered
+          const next = move(latest.current, event)
+          latest.current = next
+          setMovingTasks(next)
         }}
         onDragEnd={(event) => {
           const { source } = event.operation
           if (!source) return
           const id = String(source.id)
+          // The keyboard sensor ends a move with a key press, the pointer sensor with a pointer event
+          const reason = event.nativeEvent?.type.startsWith('key') ? 'keyboard' : 'drag'
           if (source.type === 'column') {
             const label = columnMap.get(id)?.title ?? id
             if (event.canceled) {
               setLiveMessage(`已取消移动「${label}」列`)
               return
             }
-            const next = move(columnOrder, event)
-            setColumnOrder(next)
+            const next = move(orderedColumnIds, event)
+            if (!setColumnOrder(next, createChangeEventDetails(reason, event.nativeEvent))) return
             setLiveMessage(`已将「${label}」列放在第 ${next.indexOf(id) + 1} 位`)
             return
           }
-          finishTaskMove(id, event.canceled)
-          if (event.canceled) return
+          if (!finishTaskMove(id, event.canceled, reason, event.nativeEvent)) return
           const from = findColumn(snapshot.current, id)
           const to = findColumn(latest.current, id)
           if (to && from !== to) {
@@ -594,15 +636,15 @@ export function KanbanBoardBlock({
         <div
           ref={boardRef}
           className="overflow-x-auto"
-          onBlur={() => {
-            if (grabbedTaskId !== null && pendingFocus.current === null) finishTaskMove(grabbedTaskId)
+          onBlur={(event) => {
+            if (grabbedTaskId !== null && pendingFocus.current === null) finishTaskMove(grabbedTaskId, false, 'none', event)
           }}
         >
           <div
             className="grid min-w-[880px] items-start gap-3"
-            style={{ gridTemplateColumns: `repeat(${columnOrder.length}, minmax(0, 1fr))` }}
+            style={{ gridTemplateColumns: `repeat(${orderedColumnIds.length}, minmax(0, 1fr))` }}
           >
-            {columnOrder.map((columnId, columnIndex) => {
+            {orderedColumnIds.map((columnId, columnIndex) => {
               const column = columnMap.get(columnId)
               if (!column) return null
               return (

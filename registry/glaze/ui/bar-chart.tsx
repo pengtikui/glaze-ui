@@ -45,27 +45,41 @@ import {
 } from '@/components/ui/chart'
 
 export interface BarChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Rows of the chart, one per category */
   data: readonly object[]
+  /** Field of each row that names the category */
   xKey: string
+  /** Bars to draw, one per field */
   series: BarSeries[]
+  /** Label, color and unit of each series, keyed by `dataKey` */
   config?: ChartConfig
+  /** Tone of the card the chart sits on; picks matching axis, grid and text colors */
   tone?: TileTone
   /** 'vertical' renders upright columns; 'horizontal' renders left-to-right bars */
   orientation?: 'vertical' | 'horizontal'
   /** Stacks the series; `percent` fills the length with shares, `sign` stacks negative values to the other side of zero */
   stacked?: boolean | 'percent' | 'sign'
+  /** Thickness of each bar in px, at most 32 */
   barSize?: number
+  /** Gap between bars of the same category in px */
   barGap?: number
+  /** Gap between categories, in px or as a percentage */
   barCategoryGap?: number | string
+  /** Corner radius of the bars; by default only the free end is rounded */
   radius?: number | [number, number, number, number]
   /** Boolean property on each data item to highlight that bar (other bars use mutedColor) */
   highlightKey?: string
   /** Index of a single bar to highlight (other bars use mutedColor) */
   highlightIndex?: number
+  /** Shows the grid lines */
   showGrid?: boolean
+  /** Shows the X axis */
   showXAxis?: boolean
+  /** Shows the Y axis */
   showYAxis?: boolean
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
+  /** Shows the legend */
   showLegend?: boolean
   /** Click legend items to show / hide series */
   interactiveLegend?: boolean
@@ -75,14 +89,21 @@ export interface BarChartProps extends Omit<React.ComponentProps<'div'>, 'childr
   minPointSize?: number
   /** Range of the value axis */
   valueDomain?: [number | 'auto' | 'dataMin' | 'dataMax', number | 'auto' | 'dataMin' | 'dataMax']
+  /** Dashed line at `value` on the value axis, e.g. a target or limit */
   referenceLine?: { value: number; label?: string; color?: string }
   /** Marker lines: vertical at `x` (a release, the forecast start), horizontal at `y` */
   annotations?: readonly ChartAnnotation[]
+  /** Formats X axis tick labels */
   xTickFormatter?: (value: unknown) => string
+  /** Formats Y axis tick labels */
   yTickFormatter?: (value: unknown) => string
+  /** Formats values in the tooltip and bar labels; receives the value and the series name */
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+  /** Formats the title of the tooltip */
   labelFormatter?: (label: React.ReactNode) => React.ReactNode
+  /** Width of the Y axis in px; `auto` fits the tick labels */
   yAxisWidth?: number | 'auto'
+  /** Space around the plot in px; sides left out keep their automatic value */
   margin?: { top?: number; right?: number; bottom?: number; left?: number }
   /** Shaded ranges, e.g. a target zone or a maintenance window */
   bands?: readonly ChartBand[]
@@ -104,6 +125,7 @@ export interface BarChartProps extends Omit<React.ComponentProps<'div'>, 'childr
   yAxisProps?: Partial<YAxisProps>
   /** Called with the data row and its index when a position is clicked */
   onPointClick?: (row: object, index: number) => void
+  /** Animates the chart when it draws and updates */
   animate?: boolean
   /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode

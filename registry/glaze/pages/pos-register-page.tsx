@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Backspace, Barcode, Minus, PauseCircle, Plus, Trash, UserCircle } from '@phosphor-icons/react'
+import { BackspaceIcon, BarcodeIcon, MinusIcon, PauseCircleIcon, PlusIcon, TrashIcon, UserCircleIcon } from '@phosphor-icons/react'
 import BagelIcon from 'kubai-icons-react/icons/bagel'
 import BreadIcon from 'kubai-icons-react/icons/bread'
 import CakeIcon from 'kubai-icons-react/icons/cake'
@@ -100,7 +100,7 @@ export function PosRegisterPage() {
   }
 
   // A scanner types the code and presses Enter
-  const scan = (event: React.FormEvent) => {
+  const scan = (event: React.SubmitEvent) => {
     event.preventDefault()
     const product = PRODUCTS.find((item) => item.code === query.trim()) ?? visible[0]
     if (!product || !query.trim()) return
@@ -134,7 +134,7 @@ export function PosRegisterPage() {
           <form onSubmit={scan} className="w-full sm:w-64">
             <InputGroup surface="white">
               <InputGroupAddon>
-                <Barcode size={18} />
+                <BarcodeIcon size={18} />
               </InputGroupAddon>
               <InputGroupInput
                 value={query}
@@ -199,11 +199,11 @@ export function PosRegisterPage() {
           <h2 className="m-0 text-xl font-semibold">A{orderNo}</h2>
           <span className="flex gap-1">
             <Button size="sm" variant="ghost" disabled={!count && !held} onClick={swapHeld}>
-              <PauseCircle size={16} />
+              <PauseCircleIcon size={16} />
               {held ? '取单' : '挂单'}
             </Button>
             <Button size="sm" variant="ghost" disabled={!count} onClick={() => setTicket({})}>
-              <Trash size={16} />
+              <TrashIcon size={16} />
               清空
             </Button>
           </span>
@@ -226,7 +226,7 @@ export function PosRegisterPage() {
                     aria-label={`减少${product.name}`}
                     onClick={() => setQuantity(product, quantity - 1)}
                   >
-                    <Minus size={14} weight="bold" />
+                    <MinusIcon size={14} weight="bold" />
                   </Button>
                   <span className="w-8 text-center text-base font-medium tabular-nums">{quantity}</span>
                   <Button
@@ -236,7 +236,7 @@ export function PosRegisterPage() {
                     aria-label={`增加${product.name}`}
                     onClick={() => setQuantity(product, quantity + 1)}
                   >
-                    <Plus size={14} weight="bold" />
+                    <PlusIcon size={14} weight="bold" />
                   </Button>
                 </span>
               </li>
@@ -252,7 +252,7 @@ export function PosRegisterPage() {
           onClick={() => setMember(!member)}
         >
           <span className="flex items-center gap-2">
-            <UserCircle size={18} />
+            <UserCircleIcon size={18} />
             {member ? '林小暖 · 会员' : '会员'}
           </span>
           {member && <span>95 折</span>}
@@ -302,7 +302,7 @@ export function PosRegisterPage() {
                   aria-label={key === 'back' ? '退格' : undefined}
                   onClick={() => press(key)}
                 >
-                  {key === 'back' ? <Backspace size={22} /> : key}
+                  {key === 'back' ? <BackspaceIcon size={22} /> : key}
                 </Button>
               ))}
             </div>

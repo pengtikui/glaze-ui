@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd-demo",
+  "type": "registry:component",
+  "title": "Kbd examples",
+  "description": "Usage examples for Kbd: basic usage; Variants and sizes; Tile adaptation.",
+  "registryDependencies": [
+    "@glaze/kbd",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "examples",
+    "labels"
+  ],
+  "files": [
+    {
+      "path": "examples/kbd/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/kbd/usage.tsx",
+      "content": "import { Kbd, KbdGroup } from '@/components/ui/kbd'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <KbdGroup>\n        <Kbd>⌘</Kbd>\n        <Kbd>K</Kbd>\n      </KbdGroup>\n      <KbdGroup>\n        <Kbd variant=\"raised\">Shift</Kbd>\n        <Kbd variant=\"raised\">P</Kbd>\n      </KbdGroup>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/kbd/variants-and-sizes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/kbd/variants-and-sizes.tsx",
+      "content": "import { Kbd, KbdGroup } from '@/components/ui/kbd'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-4\">\n      <KbdGroup>\n        <Kbd variant=\"soft\" size=\"sm\">⌘</Kbd>\n        <Kbd variant=\"soft\" size=\"sm\">S</Kbd>\n      </KbdGroup>\n      <KbdGroup>\n        <Kbd variant=\"raised\" size=\"md\">⌘</Kbd>\n        <Kbd variant=\"raised\" size=\"md\">Enter</Kbd>\n      </KbdGroup>\n      <Kbd variant=\"ghost\">Esc</Kbd>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/kbd/in-tile.tsx",
+      "type": "registry:component",
+      "target": "components/examples/kbd/in-tile.tsx",
+      "content": "import { Kbd, KbdGroup } from '@/components/ui/kbd'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <Tile tone=\"ink\" className=\"min-h-0 flex-row items-center justify-between py-4\">\n      <span>Command palette</span>\n      <KbdGroup>\n        <Kbd size=\"md\">⌘</Kbd>\n        <Kbd size=\"md\">K</Kbd>\n      </KbdGroup>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

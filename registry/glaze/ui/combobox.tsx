@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { CaretDown, Check, MagnifyingGlass, X } from '@phosphor-icons/react'
+import { CaretDownIcon, CheckIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   InputGroup,
@@ -61,7 +61,7 @@ export function ComboboxInput({
     >
       {showIcon && (
         <InputGroupAddon>
-          <MagnifyingGlass size={15} />
+          <MagnifyingGlassIcon size={15} />
         </InputGroupAddon>
       )}
       <BaseCombobox.Input render={<InputGroupInput />} disabled={disabled} {...props} />
@@ -91,7 +91,7 @@ export function ComboboxTrigger({
       className={cn(ICON_BUTTON, className)}
       {...props}
     >
-      {children ?? <CaretDown size={14} weight="bold" />}
+      {children ?? <CaretDownIcon size={14} weight="bold" />}
     </BaseCombobox.Trigger>
   )
 }
@@ -108,7 +108,7 @@ export function ComboboxClear({
       className={cn(ICON_BUTTON, 'hover:bg-glaze-n100', className)}
       {...props}
     >
-      {children ?? <X size={14} weight="bold" />}
+      {children ?? <XIcon size={14} weight="bold" />}
     </BaseCombobox.Clear>
   )
 }
@@ -175,7 +175,7 @@ export function ComboboxEmpty({
   return (
     <BaseCombobox.Empty
       data-slot="combobox-empty"
-      className={cn('px-3 py-5 text-center text-sm text-glaze-n500 empty:hidden', className)}
+      className={cn('px-3 py-5 text-center text-sm text-glaze-n600 empty:hidden', className)}
       {...props}
     />
   )
@@ -204,7 +204,7 @@ export function ComboboxItem({
         data-slot="combobox-item-indicator"
         className="shrink-0 text-glaze-accent-700"
       >
-        <Check size={15} weight="bold" />
+        <CheckIcon size={15} weight="bold" />
       </BaseCombobox.ItemIndicator>
     </BaseCombobox.Item>
   )
@@ -301,7 +301,7 @@ export function ComboboxChip({
           aria-label="移除"
           className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-accent-300/60"
         >
-          <X size={14} weight="bold" />
+          <XIcon size={14} weight="bold" />
         </BaseCombobox.ChipRemove>
       )}
     </BaseCombobox.Chip>
@@ -360,6 +360,7 @@ export interface ComboboxTagInputProps
   allowDuplicates?: boolean
   /** Identifies the field when a form is submitted; every chip is a value of its own */
   name?: string
+  /** Blocks typing, adding and removing chips */
   disabled?: boolean
 }
 
@@ -473,7 +474,7 @@ export function ComboboxTagInput({
               }}
               className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10"
             >
-              <X size={13} weight="bold" />
+              <XIcon size={13} weight="bold" />
             </button>
           </span>
         )

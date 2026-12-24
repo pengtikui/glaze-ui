@@ -1,0 +1,13 @@
+{
+  "code": "W22",
+  "componentName": "CodeDeployCard",
+  "name": {
+    "zh": "部署状态",
+    "en": "Deployment Status"
+  },
+  "slots": {
+    "zh": "仓库 · 分支 · SHA · 构建耗时",
+    "en": "Repository · branch · commit SHA · build duration"
+  },
+  "domain": "ops"
+}

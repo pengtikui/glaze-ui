@@ -1,0 +1,13 @@
+{
+  "code": "T23",
+  "componentName": "EventTicketCard",
+  "name": {
+    "zh": "活动票",
+    "en": "Event Ticket"
+  },
+  "slots": {
+    "zh": "活动与场馆 · 日期座位 · 入场二维码",
+    "en": "Event and venue · date and seat · entry QR code"
+  },
+  "domain": "life"
+}

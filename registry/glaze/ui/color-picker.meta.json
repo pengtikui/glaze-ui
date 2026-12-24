@@ -1,0 +1,84 @@
+{
+  "title": "ColorPicker",
+  "cnTitle": "取色器",
+  "category": "selection",
+  "kind": "base-ui",
+  "baseUiSlug": "slider",
+  "baseUiPackage": "@base-ui/react/slider",
+  "description": {
+    "zh": "选任意颜色，可输入 HEX、RGB、HSL、OKLCH。",
+    "en": "Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH."
+  },
+  "parts": [
+    "ColorPicker",
+    "ColorPickerTrigger",
+    "ColorPickerValue",
+    "ColorPickerSwatch",
+    "ColorPickerContent",
+    "ColorPickerPanel",
+    "ColorPickerArea",
+    "ColorPickerHue",
+    "ColorPickerAlpha",
+    "ColorPickerFormat",
+    "ColorPickerInput",
+    "ColorPickerEyeDropper",
+    "ColorPickerSwatches"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "弹层已打开",
+      "en": "Present while the popup is open"
+    },
+    {
+      "attr": "data-invalid",
+      "zh": "输入的内容不是颜色",
+      "en": "Present when the typed text is not a color"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用状态",
+      "en": "Present when disabled"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "主题色、品牌色、标注颜色等要选任意颜色的地方",
+      "en": "Theme, brand, or annotation colors where any color is allowed"
+    },
+    {
+      "zh": "需要粘贴色值，或从屏幕上吸取颜色",
+      "en": "Pasting a color value or picking one from the screen"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "color-swatch",
+      "zh": "只能从固定几种颜色里选",
+      "en": "Only a few fixed colors are allowed"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / →",
+      "zh": "在色板上调饱和度，在滑杆上调色相或不透明度",
+      "en": "Change saturation on the area, or hue and opacity on the sliders"
+    },
+    {
+      "key": "↑ / ↓",
+      "zh": "在色板上调亮度",
+      "en": "Change brightness on the area"
+    },
+    {
+      "key": "Shift + ← → ↑ ↓",
+      "zh": "每次十步",
+      "en": "Move ten steps at a time"
+    },
+    {
+      "key": "Enter",
+      "zh": "应用输入的颜色",
+      "en": "Apply the typed color"
+    }
+  ]
+}

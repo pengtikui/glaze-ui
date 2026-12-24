@@ -4,6 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { HUE_PALETTES } from '@/lib/tokens'
 
 export interface SleepStagesCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
   /** Time of falling asleep, such as `23:24` */
   start: string

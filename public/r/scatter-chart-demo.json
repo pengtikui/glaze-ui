@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scatter-chart-demo",
+  "type": "registry:component",
+  "title": "ScatterChart examples",
+  "description": "Usage examples for ScatterChart: basic usage; 2D scatter; Dark background; Quadrant reference lines and axis labels; Shapes and fitted lines; Point names and error bars; Log axis; Click a point.",
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "@glaze/scatter-chart",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "examples/scatter-chart/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scatter-chart/usage.tsx",
+      "content": "import { ScatterChart } from '@/components/ui/scatter-chart'\n\nexport function Example() {\n  return (\n    <ScatterChart\n      xKey=\"latency\"\n      yKey=\"qps\"\n      zKey=\"size\"\n      xUnit=\"ms\"\n      yUnit=\"QPS\"\n      series={[{ name: 'Primary cluster', data: [{ latency: 14, qps: 1200, size: 180 }] }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/scatter-chart/2d-correlation.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scatter-chart/2d-correlation.tsx",
+      "content": "import { ScatterChart } from '@/components/ui/scatter-chart'\n\nexport function Example() {\n  return (\n    <ScatterChart\n      xKey=\"cpu\"\n      yKey=\"temp\"\n      xUnit=\"%\"\n      yUnit=\"°C\"\n      series={[\n        { name: 'Liquid-cooled racks', data: [{ cpu: 25, temp: 34 }, { cpu: 85, temp: 54 }] },\n        { name: 'Air-cooled racks', data: [{ cpu: 25, temp: 42 }, { cpu: 85, temp: 78 }] },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/scatter-chart/dark-scatter.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scatter-chart/dark-scatter.tsx",
+      "content": "import { ScatterChart } from '@/components/ui/scatter-chart'\n\nexport function Example() {\n  return (\n    <ScatterChart\n      tone=\"ink\"\n      xKey=\"latency\"\n      yKey=\"qps\"\n      xUnit=\"ms\"\n      yUnit=\"QPS\"\n      series={[{ name: 'US East edge', data: [{ latency: 10, qps: 2400 }] }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/scatter-chart/quadrant-and-format.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scatter-chart/quadrant-and-format.tsx",
+      "content": "import { ReferenceLine } from 'recharts'\nimport { ScatterChart } from '@/components/ui/scatter-chart'\n\nexport function Example() {\n  return (\n    <ScatterChart\n      xKey=\"latency\"\n      yKey=\"qps\"\n      zKey=\"size\"\n      xLabel=\"Avg latency\"\n      yLabel=\"Throughput\"\n      xUnit=\"ms\"\n      yUnit=\"QPS\"\n      zRange={[60, 400]}\n      yTickFormatter={(v) => `${(Number(v) / 1000).toFixed(1)}k`}\n      showLegend\n      series={[\n        {\n          name: 'Core cluster',\n          data: [\n            { latency: 12, qps: 3800, size: 320 },\n            { latency: 18, qps: 3100, size: 240 },\n            { latency: 29, qps: 1900, size: 180 },\n          ],\n        },\n        {\n          name: 'Edge nodes',\n          data: [\n            { latency: 15, qps: 2200, size: 160 },\n            { latency: 24, qps: 3500, size: 280 },\n          ],\n        },\n      ]}\n    >\n      <ReferenceLine x={20} stroke=\"var(--glaze-n300)\" strokeDasharray=\"4 4\" />\n      <ReferenceLine y={2800} stroke=\"var(--glaze-n300)\" strokeDasharray=\"4 4\" />\n    </ScatterChart>\n  )\n}\n"
+    },
+    {
+      "path": "examples/scatter-chart/shapes-and-fit.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scatter-chart/shapes-and-fit.tsx",
+      "content": "import { ScatterChart } from '@/components/ui/scatter-chart'\n\nconst men = [\n  { height: 158, weight: 52 },\n  { height: 165, weight: 61 },\n  { height: 170, weight: 63 },\n  { height: 173, weight: 70 },\n  { height: 178, weight: 72 },\n  { height: 183, weight: 81 },\n]\n\nconst women = [\n  { height: 155, weight: 48 },\n  { height: 160, weight: 50 },\n  { height: 163, weight: 57 },\n  { height: 168, weight: 58 },\n  { height: 171, weight: 62 },\n  { height: 175, weight: 68 },\n]\n\nexport function Example() {\n  return (\n    <ScatterChart\n      xKey=\"height\"\n      yKey=\"weight\"\n      xLabel=\"Height\"\n      yLabel=\"Weight\"\n      xUnit=\"cm\"\n      yUnit=\"kg\"\n      xDomain={[150, 190]}\n      yDomain={[40, 90]}\n      series={[\n        { name: 'Male', data: men, shape: 'triangle', line: 'fit' },\n        { name: 'Female', data: women, shape: 'diamond', line: 'fit', hue: 'peach' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/scatter-chart/labels-and-errors.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scatter-chart/labels-and-errors.tsx",
+      "content": "import { ScatterChart } from '@/components/ui/scatter-chart'\n\nconst products = [\n  { name: 'Thermos', price: 89, sales: 820, pe: 6, se: 70 },\n  { name: 'Camp lantern', price: 169, sales: 640, pe: 12, se: 60 },\n  { name: 'Folding chair', price: 219, sales: 310, pe: 16, se: 45 },\n  { name: 'Backpack', price: 399, sales: 420, pe: 24, se: 50 },\n  { name: 'Sleeping bag', price: 329, sales: 160, pe: 20, se: 30 },\n]\n\nexport function Example() {\n  return (\n    <ScatterChart\n      className=\"h-68\"\n      xKey=\"price\"\n      yKey=\"sales\"\n      xLabel=\"Unit price\"\n      yLabel=\"Monthly sales\"\n      labelKey=\"name\"\n      errorXKey=\"pe\"\n      errorYKey=\"se\"\n      showLegend={false}\n      xDomain={[0, 480]}\n      yDomain={[0, 1000]}\n      annotations={[{ x: 240 }, { y: 500 }]}\n      bands={[{ x1: 0, x2: 240, y1: 500, y2: 1000, label: 'Focus', hue: 'mint' }]}\n      xTitle=\"Unit price ($)\"\n      yTitle=\"Monthly sales (units)\"\n      series={[{ name: 'Products', data: products }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/scatter-chart/log-axis.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scatter-chart/log-axis.tsx",
+      "content": "import { ScatterChart } from '@/components/ui/scatter-chart'\n\n// Feature adoption spans four orders of magnitude, which only a log scale spreads out\nconst data = [\n  { name: 'Scheduled reports', users: 320, retention: 62 },\n  { name: 'Bulk import', users: 1800, retention: 48 },\n  { name: 'Automations', users: 5200, retention: 71 },\n  { name: 'Mobile app', users: 46000, retention: 39 },\n  { name: 'Search', users: 380000, retention: 66 },\n]\n\nexport function Example() {\n  return (\n    <ScatterChart\n      className=\"h-68\"\n      xKey=\"users\"\n      yKey=\"retention\"\n      xLabel=\"Users\"\n      yLabel=\"Next-month retention\"\n      yUnit=\"%\"\n      labelKey=\"name\"\n      showLegend={false}\n      xDomain={[100, 1000000]}\n      yDomain={[0, 80]}\n      xAxisProps={{ scale: 'log', ticks: [100, 1000, 10000, 100000, 1000000] }}\n      xTickFormatter={(v) => Number(v).toLocaleString('en-US')}\n      xTitle=\"Users\"\n      yTitle=\"Next-month retention (%)\"\n      series={[{ name: 'Features', data }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/scatter-chart/selectable.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scatter-chart/selectable.tsx",
+      "content": "import * as React from 'react'\nimport { ScatterChart } from '@/components/ui/scatter-chart'\n\nconst products = [\n  { name: 'Thermos', price: 89, sales: 820, pe: 6, se: 70 },\n  { name: 'Camp lantern', price: 169, sales: 640, pe: 12, se: 60 },\n  { name: 'Folding chair', price: 219, sales: 310, pe: 16, se: 45 },\n  { name: 'Backpack', price: 399, sales: 420, pe: 24, se: 50 },\n  { name: 'Sleeping bag', price: 329, sales: 160, pe: 20, se: 30 },\n]\n\nexport function Example() {\n  const [picked, setPicked] = React.useState(products[3]!)\n  return (\n    <ScatterChart\n      className=\"h-60\"\n      xKey=\"price\"\n      yKey=\"sales\"\n      xLabel=\"Unit price\"\n      yLabel=\"Monthly sales\"\n      xUnit=\"USD\"\n      yUnit=\"units\"\n      showLegend={false}\n      xDomain={[0, 500]}\n      xAxisProps={{ ticks: [0, 100, 200, 300, 400, 500] }}\n      yDomain={[0, 1000]}\n      markers={[{ x: picked.price, y: picked.sales, label: picked.name, hue: 'coral' }]}\n      onPointClick={(row) => setPicked(row as typeof picked)}\n      series={[{ name: 'Products', data: products }]}\n    />\n  )\n}\n"
+    }
+  ]
+}

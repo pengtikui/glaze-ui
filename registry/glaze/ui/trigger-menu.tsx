@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { cn } from 'cn'
 import {
   AutocompleteCollection,
@@ -13,6 +14,7 @@ import {
   type AutocompleteContentProps,
 } from '@/components/ui/autocomplete'
 import { Textarea } from '@/components/ui/textarea'
+import { createChangeEventDetails } from '@/lib/controllable'
 
 export type TriggerMenuChangeEventDetails = BaseAutocomplete.Root.ChangeEventDetails
 
@@ -41,8 +43,8 @@ export interface TriggerMenuProps<Item> {
   defaultValue?: string
   /** Called when the text changes, by typing or by a pick */
   onValueChange?: (value: string, eventDetails: TriggerMenuChangeEventDetails) => void
-  /** Called when the menu opens or closes */
-  onOpenChange?: (open: boolean) => void
+  /** Called when the menu opens or closes; a close cannot be canceled once the caret has left the trigger */
+  onOpenChange?: (open: boolean, eventDetails: TriggerMenuChangeEventDetails) => void
   /** Called with the text after the trigger, and `null` when the menu closes; use it to load suggestions */
   onQueryChange?: (query: TriggerMenuQuery | null) => void
   /** Called after a suggestion is picked, such as to run a command */
@@ -55,9 +57,13 @@ export interface TriggerMenuProps<Item> {
   filter?: ((item: Item, query: string) => boolean) | null
   /** Identifies the input when a form is submitted */
   name?: string
+  /** Disables the menu and its input */
   disabled?: boolean
+  /** Keeps the text from being edited and the menu closed */
   readOnly?: boolean
+  /** Requires text before a form can be submitted */
   required?: boolean
+  /** TriggerMenuInput and TriggerMenuContent */
   children?: React.ReactNode
 }
 
@@ -71,7 +77,7 @@ interface TriggerMenuContextValue {
   inputRef: React.RefObject<HTMLTextAreaElement | null>
   pressedItemRef: React.RefObject<unknown>
   anchor: AutocompleteContentProps['anchor']
-  onCaretMove: () => void
+  onCaretMove: (event: React.SyntheticEvent) => void
 }
 
 const TriggerMenuContext = React.createContext<TriggerMenuContextValue | null>(null)
@@ -230,32 +236,45 @@ export function TriggerMenu<Item>({
     return String(item)
   }
 
-  function updateMatch(next: TriggerMatch | null) {
+  function updateMatch(next: TriggerMatch | null, eventDetails: TriggerMenuChangeEventDetails) {
     if (next?.start !== dismissedStartRef.current) dismissedStartRef.current = null
-    const active = dismissedStartRef.current === null ? next : null
+    let active = dismissedStartRef.current === null ? next : null
     const previous = queryRef.current
+    if ((previous === null) !== (active === null)) {
+      onOpenChange?.(active !== null, eventDetails)
+      if (eventDetails.isCanceled) {
+        if (active) {
+          // Stays closed until the caret leaves this trigger
+          dismissedStartRef.current = active.start
+          active = null
+        } else if (next) {
+          // Dismissed with the trigger still before the caret, so the menu can stay
+          dismissedStartRef.current = null
+          active = next
+        }
+      }
+    }
     queryRef.current = active
     if (active) setMatch(active)
     setIsOpen(active !== null)
     if (previous?.trigger !== active?.trigger || previous?.query !== active?.query) {
       onQueryChange?.(active && { trigger: active.trigger, query: active.query })
     }
-    if ((previous === null) !== (active === null)) onOpenChange?.(active !== null)
   }
 
-  function close() {
+  function close(eventDetails: TriggerMenuChangeEventDetails) {
     dismissedStartRef.current = queryRef.current?.start ?? null
-    updateMatch(queryRef.current)
+    updateMatch(queryRef.current, eventDetails)
   }
 
-  function pickItem(item: Item) {
+  function pickItem(item: Item, event: Event) {
     const input = inputRef.current
     const active = queryRef.current
     if (!input || !active) return
     const end = active.start + active.trigger.length + active.query.length
     const text =
       itemToInsertText?.(item, active.trigger) ?? `${active.trigger}${getItemText(item)} `
-    close()
+    close(createChangeEventDetails('item-press', event))
     replaceText(input, active.start, end, text)
     onItemSelect?.(item, active.trigger)
   }
@@ -275,7 +294,7 @@ export function TriggerMenu<Item>({
     inputRef,
     pressedItemRef,
     anchor,
-    onCaretMove() {
+    onCaretMove(event) {
       const input = inputRef.current
       // Moving the caret can leave a trigger but never opens one; only typing does
       if (!input || !queryRef.current) return
@@ -283,7 +302,10 @@ export function TriggerMenu<Item>({
         input.selectionStart === input.selectionEnd
           ? findMatch(input.value, input.selectionStart, triggers)
           : null
-      updateMatch(next?.start === queryRef.current.start ? next : null)
+      updateMatch(
+        next?.start === queryRef.current.start ? next : null,
+        createChangeEventDetails('none', event),
+      )
     },
   }
 
@@ -305,13 +327,17 @@ export function TriggerMenu<Item>({
           if (eventDetails.reason === 'item-press') {
             const item = (pressedItemRef.current ?? highlightedItemRef.current) as Item | undefined
             pressedItemRef.current = undefined
-            if (item !== undefined) pickItem(item)
+            if (item !== undefined) pickItem(item, eventDetails.event)
             return
           }
           onValueChange?.(next, eventDetails)
           if (eventDetails.isCanceled) return
           setUncontrolledValue(next)
-          updateMatch(findMatch(next, inputRef.current?.selectionStart ?? next.length, triggers))
+          updateMatch(
+            findMatch(next, inputRef.current?.selectionStart ?? next.length, triggers),
+            // Its own details: canceling the menu must not cancel the text change that is already done
+            createChangeEventDetails(eventDetails.reason, eventDetails.event),
+          )
         }}
         open={open}
         onOpenChange={(nextOpen, eventDetails) => {
@@ -319,7 +345,7 @@ export function TriggerMenu<Item>({
           if (nextOpen) {
             if (!queryRef.current) eventDetails.cancel()
           } else {
-            close()
+            close(eventDetails)
           }
         }}
         onItemHighlighted={(item) => {
@@ -336,8 +362,6 @@ export function TriggerMenu<Item>({
 export function TriggerMenuInput({
   render = <Textarea />,
   ref,
-  onKeyDown,
-  onSelect,
   ...props
 }: React.ComponentProps<typeof BaseAutocomplete.Input>) {
   const { open, inputRef, onCaretMove } = useTriggerMenuContext()
@@ -350,30 +374,30 @@ export function TriggerMenuInput({
         if (typeof ref === 'function') return ref(node)
         if (ref) ref.current = node
       }}
-      onSelect={(event) => {
-        onSelect?.(event)
-        onCaretMove()
-      }}
-      onKeyDown={(event) => {
-        onKeyDown?.(event)
-        const { key, nativeEvent, currentTarget } = event
-        // Without a menu this is a plain text field, where Escape must not clear the text and
-        // Home and End go to the ends of the line. An IME also uses these keys itself.
-        if (!open || nativeEvent.isComposing || key === 'Home' || key === 'End') {
-          event.preventBaseUIHandler()
-          return
-        }
-        if (key === 'Tab' && !event.shiftKey) {
-          const highlighted = currentTarget.getAttribute('aria-activedescendant')
-          const item = highlighted && document.getElementById(highlighted)
-          if (item) {
-            event.preventDefault()
-            event.preventBaseUIHandler()
-            item.click()
-          }
-        }
-      }}
-      {...props}
+      {...mergeProps<typeof BaseAutocomplete.Input>(
+        {
+          onSelect: onCaretMove,
+          onKeyDown(event) {
+            const { key, nativeEvent, currentTarget } = event
+            // Without a menu this is a plain text field, where Escape must not clear the text and
+            // Home and End go to the ends of the line. An IME also uses these keys itself.
+            if (!open || nativeEvent.isComposing || key === 'Home' || key === 'End') {
+              event.preventBaseUIHandler()
+              return
+            }
+            if (key === 'Tab' && !event.shiftKey) {
+              const highlighted = currentTarget.getAttribute('aria-activedescendant')
+              const item = highlighted && document.getElementById(highlighted)
+              if (item) {
+                event.preventDefault()
+                event.preventBaseUIHandler()
+                item.click()
+              }
+            }
+          },
+        },
+        props,
+      )}
     />
   )
 }
@@ -398,7 +422,6 @@ export function TriggerMenuList(props: React.ComponentProps<typeof AutocompleteL
 
 export function TriggerMenuItem({
   value,
-  onClick,
   className,
   ...props
 }: React.ComponentProps<typeof AutocompleteItem>) {
@@ -407,12 +430,15 @@ export function TriggerMenuItem({
     <AutocompleteItem
       data-slot="trigger-menu-item"
       value={value}
-      onClick={(event) => {
-        onClick?.(event)
-        pressedItemRef.current = value
-      }}
       className={cn('flex items-center gap-2 [&>svg]:shrink-0 [&>svg]:opacity-75', className)}
-      {...props}
+      {...mergeProps<typeof AutocompleteItem>(
+        {
+          onClick() {
+            pressedItemRef.current = value
+          },
+        },
+        props,
+      )}
     />
   )
 }

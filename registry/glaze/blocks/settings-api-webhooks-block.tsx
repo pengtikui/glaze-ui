@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Plus, WebhooksLogo } from '@phosphor-icons/react'
+import { PlusIcon, WebhooksLogoIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { ApiKeyCard } from '@/components/cards/api-key-card'
 import { JsonInspectorCard } from '@/components/cards/json-inspector-card'
@@ -21,7 +21,10 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Status } from '@/lib/tokens'
+
+export type SettingsApiWebhooksBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface SettingsApiWebhooksBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -29,8 +32,14 @@ export interface SettingsApiWebhooksBlockProps
   title?: string
   /** Optional subtitle (data or status) */
   subtitle?: string
-  /** API keys */
+  /** API keys in the list; pass it together with onApiKeysChange to control the list */
   apiKeys?: ApiKeyRecord[]
+  /** API keys the block starts with when it manages the list itself */
+  defaultApiKeys?: ApiKeyRecord[]
+  /** Called with the next list when a key is created or rotated */
+  onApiKeysChange?: (apiKeys: ApiKeyRecord[], eventDetails: SettingsApiWebhooksBlockChangeEventDetails) => void
+  /** Permission scopes offered in the create dialog */
+  scopes?: ApiKeyScopeOption[]
   /** Webhook backoff retry status */
   webhook?: WebhookRetryConfig
   /** Recent delivery records and payloads */
@@ -62,6 +71,15 @@ export interface ApiKeyRecord {
   statusLabel?: string
 }
 
+export interface ApiKeyScopeOption {
+  /** Scope value stored on the key */
+  id: string
+  /** Scope name shown in the dialog */
+  label: string
+  /** What the scope allows */
+  desc: string
+}
+
 export interface WebhookRetryConfig {
   /** Card title */
   title?: string
@@ -90,7 +108,7 @@ export interface WebhookDeliveryRecord {
   payload: Record<string, unknown>
 }
 
-const AVAILABLE_SCOPES = [
+const AVAILABLE_SCOPES: ApiKeyScopeOption[] = [
   { id: 'orders:read', label: 'orders:read', desc: '读取订单与结算单' },
   { id: 'orders:write', label: 'orders:write', desc: '创建与更新订单' },
   { id: 'billing:read', label: 'billing:read', desc: '查看账单与用量' },
@@ -98,6 +116,9 @@ const AVAILABLE_SCOPES = [
   { id: 'members:read', label: 'members:read', desc: '读取团队成员' },
   { id: 'analytics:read', label: 'analytics:read', desc: '导出指标报表' },
 ]
+
+/** Checked when the create dialog opens, as far as the offered scopes include them */
+const PRESELECTED_SCOPES = ['orders:read', 'billing:read']
 
 const DEFAULT_API_KEYS: ApiKeyRecord[] = [
   {
@@ -224,7 +245,10 @@ function generateSecret(prefix: string): string {
 export function SettingsApiWebhooksBlock({
   title = 'API 密钥与 Webhook',
   subtitle,
-  apiKeys: initialKeys = DEFAULT_API_KEYS,
+  apiKeys: apiKeysProp,
+  defaultApiKeys = DEFAULT_API_KEYS,
+  onApiKeysChange,
+  scopes = AVAILABLE_SCOPES,
   webhook = DEFAULT_WEBHOOK,
   deliveries = DEFAULT_DELIVERIES,
   onCreateKey,
@@ -234,15 +258,17 @@ export function SettingsApiWebhooksBlock({
   ...props
 }: SettingsApiWebhooksBlockProps) {
   const toast = useToast()
-  const [keys, setKeys] = React.useState<ApiKeyRecord[]>(initialKeys)
+  const [keys, setKeys] = useControllableState<ApiKeyRecord[], SettingsApiWebhooksBlockChangeEventDetails>(
+    apiKeysProp,
+    defaultApiKeys,
+    onApiKeysChange,
+  )
   const [selectedDeliveryId, setSelectedDeliveryId] = React.useState(deliveries[0]?.id ?? '')
   const [createOpen, setCreateOpen] = React.useState(false)
   const [newName, setNewName] = React.useState('')
   const [newEnv, setNewEnv] = React.useState<'live' | 'test'>('live')
-  const [selectedScopes, setSelectedScopes] = React.useState<string[]>([
-    'orders:read',
-    'billing:read',
-  ])
+  const preselectScopes = () => PRESELECTED_SCOPES.filter((id) => scopes.some((scope) => scope.id === id))
+  const [selectedScopes, setSelectedScopes] = React.useState<string[]>(preselectScopes)
 
   const activeDelivery = React.useMemo(
     () => deliveries.find((d) => d.id === selectedDeliveryId) ?? deliveries[0],
@@ -255,7 +281,7 @@ export function SettingsApiWebhooksBlock({
     )
   }
 
-  const handleCreateKey = (e: React.FormEvent) => {
+  const handleCreateKey = (e: React.SubmitEvent) => {
     e.preventDefault()
     const trimmed = newName.trim()
     if (!trimmed || selectedScopes.length === 0) return
@@ -272,11 +298,11 @@ export function SettingsApiWebhooksBlock({
       status: newEnv === 'live' ? 'normal' : 'info',
       statusLabel: newEnv === 'live' ? '启用中' : '测试环境',
     }
-    setKeys((prev) => [created, ...prev])
+    if (!setKeys([created, ...keys], createChangeEventDetails('none', e))) return
     onCreateKey?.(created)
     setCreateOpen(false)
     setNewName('')
-    setSelectedScopes(['orders:read', 'billing:read'])
+    setSelectedScopes(preselectScopes())
     toast({
       title: '新密钥已创建',
       description: `${created.name} · ${created.scopes.length} 项权限`,
@@ -286,11 +312,13 @@ export function SettingsApiWebhooksBlock({
 
   const handleRotate = (item: ApiKeyRecord) => {
     const nextSecret = generateSecret(item.keyPrefix)
-    setKeys((prev) =>
-      prev.map((k) =>
+    const rotated = setKeys(
+      keys.map((k) =>
         k.id === item.id ? { ...k, secretKey: nextSecret, lastUsed: '刚刚轮换' } : k,
       ),
+      createChangeEventDetails('item-press'),
     )
+    if (!rotated) return
     onRotateKey?.(item.id, nextSecret)
     toast({
       title: `已轮换「${item.name}」`,
@@ -308,7 +336,7 @@ export function SettingsApiWebhooksBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status="normal" size="sm">
@@ -316,12 +344,12 @@ export function SettingsApiWebhooksBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
         <Button size="sm" variant="primary" onClick={() => setCreateOpen(true)}>
-          <Plus size={15} weight="bold" />
+          <PlusIcon size={15} weight="bold" />
           <span>新建密钥</span>
         </Button>
       </div>
@@ -366,10 +394,10 @@ export function SettingsApiWebhooksBlock({
           <Tile size="f" tone="sky" className="min-h-0 justify-start gap-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <WebhooksLogo size={17} weight="bold" className="text-(--tile-accent)" />
-                <span className="font-glaze-display text-[17px] font-semibold">最近投递记录</span>
+                <WebhooksLogoIcon size={17} weight="bold" className="text-(--tile-accent)" />
+                <span className="font-glaze-display text-base font-semibold">最近投递记录</span>
               </div>
-              <span className="text-[12px] text-(--tile-soft)">{deliveries.length} 条</span>
+              <span className="text-xs text-(--tile-soft)">{deliveries.length} 条</span>
             </div>
 
             <div className="flex flex-col gap-2">
@@ -382,17 +410,17 @@ export function SettingsApiWebhooksBlock({
                     onClick={() => setSelectedDeliveryId(rec.id)}
                     className={cn(
                       'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner border-0 px-3.5 py-2.5 text-left transition-colors duration-150 outline-none',
-                      'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                      'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                       isSelected
                         ? 'bg-glaze-n0 text-glaze-n900 shadow-glaze-subtle'
                         : 'glaze-glass-60 text-(--tile-ink) hover:bg-glaze-n0/80',
                     )}
                   >
                     <div className="min-w-0">
-                      <div className="truncate font-glaze-mono text-[13px] font-semibold">
+                      <div className="truncate font-glaze-mono text-sm font-semibold">
                         {rec.event}
                       </div>
-                      <div className="mt-0.5 font-glaze-mono text-[11px] opacity-75 tabular-nums">
+                      <div className="mt-0.5 font-glaze-mono text-2xs opacity-75 tabular-nums">
                         {rec.timestamp} · {rec.durationMs}ms
                       </div>
                     </div>
@@ -432,7 +460,7 @@ export function SettingsApiWebhooksBlock({
           <form onSubmit={handleCreateKey}>
             <DialogBody className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-semibold text-glaze-n700" htmlFor="new-api-key-name">
+                <label className="text-sm font-semibold text-glaze-n700" htmlFor="new-api-key-name">
                   密钥名称
                 </label>
                 <Input
@@ -445,7 +473,7 @@ export function SettingsApiWebhooksBlock({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-semibold text-glaze-n700">所属环境</span>
+                <span className="text-sm font-semibold text-glaze-n700">所属环境</span>
                 <SegmentedControl
                   size="sm"
                   value={newEnv}
@@ -458,11 +486,11 @@ export function SettingsApiWebhooksBlock({
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="text-[13px] font-semibold text-glaze-n700">
+                <span className="text-sm font-semibold text-glaze-n700">
                   权限范围（已选 {selectedScopes.length} 项）
                 </span>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {AVAILABLE_SCOPES.map((scope) => {
+                  {scopes.map((scope) => {
                     const checked = selectedScopes.includes(scope.id)
                     return (
                       <label
@@ -475,10 +503,10 @@ export function SettingsApiWebhooksBlock({
                           className="mt-0.5"
                         />
                         <span className="min-w-0">
-                          <span className="block truncate font-glaze-mono text-[12px] font-semibold text-glaze-n900">
+                          <span className="block truncate font-glaze-mono text-xs font-medium text-glaze-n900">
                             {scope.label}
                           </span>
-                          <span className="block truncate text-[12px] text-glaze-n600">
+                          <span className="block truncate text-xs text-glaze-n600">
                             {scope.desc}
                           </span>
                         </span>

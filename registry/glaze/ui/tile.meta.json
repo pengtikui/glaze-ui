@@ -1,0 +1,61 @@
+{
+  "title": "Tile",
+  "cnTitle": "卡片",
+  "category": "layout",
+  "kind": "primitive",
+  "description": {
+    "zh": "所有卡片的容器：15 种底色、5 种尺寸，自带细边框。",
+    "en": "Container for all cards with 15 tones and 5 grid sizes and a hairline border."
+  },
+  "parts": [
+    "Tile",
+    "useTileTheme"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-tone",
+      "zh": "当前卡片色调（white | sky | mint | ... | ink）",
+      "en": "Current card tone (white | sky | mint | ... | ink)"
+    },
+    {
+      "attr": "data-size",
+      "zh": "当前卡片栅格尺寸（s | w | t | l | f）",
+      "en": "Current card grid size (s | w | t | l | f)"
+    }
+  ],
+  "cssVars": [
+    "--radius-tile",
+    "--tile-bg",
+    "--tile-ink",
+    "--tile-soft",
+    "--tile-accent",
+    "--tile-track"
+  ],
+  "whenToUse": [
+    {
+      "zh": "作为仪表盘或业务页面的卡片容器，靠底色与页面背景区分层级",
+      "en": "Surface container for dashboard and application cards, separated from the page canvas by background color"
+    },
+    {
+      "zh": "需要随底色自动适配内部文字与玻璃层对比度（useTileTheme）",
+      "en": "Automatically adapts inner text and glass-layer contrast to the card tone (useTileTheme)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "grid",
+      "zh": "需要 4 列自适应密排栅格来摆放多张 Tile",
+      "en": "4-column responsive dense grid for arranging multiple Tile cards"
+    },
+    {
+      "slug": "dialog",
+      "zh": "需要中断当前流程的居中浮层",
+      "en": "Centered modal overlay that interrupts the current flow"
+    },
+    {
+      "slug": "popover",
+      "zh": "需要贴着触发按钮弹出的局部浮层",
+      "en": "Local floating panel anchored next to a trigger button"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Coffee, Gift } from '@phosphor-icons/react'
+import { CoffeeIcon, GiftIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -28,7 +28,7 @@ export function StampRewardCard({
   reward,
   total = 10,
   defaultStamps = 0,
-  icon = <Coffee weight="fill" />,
+  icon = <CoffeeIcon weight="fill" />,
   onRedeem,
   size = 'w',
   tone = 'peach',
@@ -78,7 +78,7 @@ export function StampRewardCard({
                   : { boxShadow: `inset 0 0 0 2px ${last ? theme.accent : theme.mutedBar}`, color: last ? theme.accent : theme.soft }
               }
             >
-              {stamped ? icon : last ? <Gift weight="fill" aria-label={reward} /> : i + 1}
+              {stamped ? icon : last ? <GiftIcon weight="fill" aria-label={reward} /> : i + 1}
             </li>
           )
         })}

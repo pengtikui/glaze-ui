@@ -1,0 +1,13 @@
+{
+  "code": "W24",
+  "componentName": "HorizontalBarRankCard",
+  "name": {
+    "zh": "条形排行",
+    "en": "Horizontal Bar Rank"
+  },
+  "slots": {
+    "zh": "横向圆角条形图 · 悬停提示",
+    "en": "Rounded horizontal bar chart · hover tooltips"
+  },
+  "domain": "charts"
+}

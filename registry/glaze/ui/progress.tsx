@@ -148,6 +148,7 @@ export function ProgressValue({ className, children, ...props }: ProgressValuePr
 
 export interface ProgressRingProps
   extends Omit<React.ComponentProps<typeof BaseProgress.Root>, 'children' | 'style'> {
+  /** Inline styles of the ring, merged over its size variable */
   style?: React.CSSProperties
   /** Ring color; follows the enclosing card's main color when omitted */
   hue?: ProgressHue
@@ -241,6 +242,7 @@ export interface SegmentedProgressSegment {
 }
 
 export interface SegmentedProgressProps extends React.ComponentProps<'div'> {
+  /** Segments from left to right, sized by their share of the total */
   segments: SegmentedProgressSegment[]
   /** Thickness: sm 6px, md 10px, lg 14px */
   size?: ProgressSize

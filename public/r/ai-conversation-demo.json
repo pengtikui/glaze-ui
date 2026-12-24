@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-conversation-demo",
+  "type": "registry:component",
+  "title": "AiConversation examples",
+  "description": "Usage examples for AiConversation: basic usage; Response branches; Empty state; Context compaction, quotes, and queued messages; System messages, tinted bubbles, and custom actions.",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "kubai-icons-react"
+  ],
+  "registryDependencies": [
+    "@glaze/ai-conversation",
+    "@glaze/ai-suggestions",
+    "@glaze/empty-state",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-conversation/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-conversation/usage.tsx",
+      "content": "import {\n  AiConversation,\n  AiConversationContent,\n  AiMessage,\n  AiMessageAvatar,\n  AiMessageContent,\n  AiMessageQuickToolbar,\n} from '@/components/ui/ai-conversation'\n\nexport function Example() {\n  return (\n    <AiConversation className=\"h-[320px] rounded-tile bg-glaze-n0\">\n      <AiConversationContent>\n        <AiMessage from=\"user\">\n          <AiMessageAvatar label=\"PT\" />\n          <AiMessageContent>Summarize last week’s alerts for the orders service.</AiMessageContent>\n        </AiMessage>\n        <AiMessage from=\"assistant\">\n          <AiMessageAvatar />\n          <AiMessageContent>\n            <p className=\"m-0\">There were 12 alerts last week. 9 were high latency after Wednesday’s release and cleared after the rollback.</p>\n            <AiMessageQuickToolbar textToCopy=\"There were 12 alerts last week. 9 were high latency after Wednesday’s release and cleared after the rollback.\" />\n          </AiMessageContent>\n        </AiMessage>\n      </AiConversationContent>\n    </AiConversation>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-conversation/branch-and-actions.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-conversation/branch-and-actions.tsx",
+      "content": "import * as React from 'react'\nimport {\n  AiMessage,\n  AiMessageAvatar,\n  AiMessageBranch,\n  AiMessageContent,\n  AiMessageQuickToolbar,\n} from '@/components/ui/ai-conversation'\n\nconst VARIANTS = [\n  'Put the high-traffic read endpoints behind an edge cache and set a 60s SWR policy at the gateway.',\n  'You could also fix it in the database: add a composite covering index on tenant_id and created_at.',\n]\n\nexport function Example() {\n  const [branch, setBranch] = React.useState(1)\n  return (\n    <AiMessage from=\"assistant\">\n      <AiMessageAvatar />\n      <AiMessageContent>\n        <p className=\"m-0\">{VARIANTS[branch - 1]}</p>\n        <div className=\"flex items-center gap-2\">\n          <AiMessageBranch value={branch} count={VARIANTS.length} onValueChange={setBranch} />\n          <AiMessageQuickToolbar\n            textToCopy={VARIANTS[branch - 1]}\n            onRegenerate={() => setBranch((b) => (b === 1 ? 2 : 1))}\n          />\n        </div>\n      </AiMessageContent>\n    </AiMessage>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-conversation/empty-state.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-conversation/empty-state.tsx",
+      "content": "import SparklesIcon from 'kubai-icons-react/icons/sparkles'\nimport { AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'\nimport {\n  EmptyState,\n  EmptyStateActions,\n  EmptyStateIcon,\n  EmptyStateTitle,\n} from '@/components/ui/empty-state'\n\nexport function Example() {\n  return (\n    <EmptyState size=\"lg\">\n      <EmptyStateIcon><SparklesIcon /></EmptyStateIcon>\n      <EmptyStateTitle>What can I help with?</EmptyStateTitle>\n      <EmptyStateActions>\n        <AiSuggestions>\n          <AiSuggestion suggestion=\"Summarize today’s alerts\" variant=\"tinted\" />\n          <AiSuggestion suggestion=\"Debug slow orders API\" variant=\"tinted\" />\n        </AiSuggestions>\n      </EmptyStateActions>\n    </EmptyState>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-conversation/quote-divider-queue.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-conversation/quote-divider-queue.tsx",
+      "content": "import {\n  AiConversationDivider,\n  AiMessage,\n  AiMessageAvatar,\n  AiMessageContent,\n  AiMessageQuote,\n  AiQueuedMessage,\n  AiQueuedMessages,\n} from '@/components/ui/ai-conversation'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <AiConversationDivider>Compacted first 18 turns · saved 42k tokens</AiConversationDivider>\n      <AiMessage from=\"user\">\n        <AiMessageAvatar label=\"PT\" />\n        <AiMessageContent>\n          <AiMessageQuote>The new filter on the orders table doesn’t hit an index.</AiMessageQuote>\n          <span>Will building it concurrently affect writes?</span>\n        </AiMessageContent>\n      </AiMessage>\n      <AiQueuedMessages>\n        <AiQueuedMessage onRemove={() => {}}>Queued: Apply the fix SQL to staging</AiQueuedMessage>\n      </AiQueuedMessages>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-conversation/roles-and-custom-actions.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-conversation/roles-and-custom-actions.tsx",
+      "content": "import * as React from 'react'\nimport { BookmarkSimpleIcon, DatabaseIcon } from '@phosphor-icons/react'\nimport {\n  AiMessage,\n  AiMessageAction,\n  AiMessageAvatar,\n  AiMessageContent,\n  AiMessageQuickToolbar,\n  AiMessageQuote,\n} from '@/components/ui/ai-conversation'\n\nexport function Example() {\n  const [pinned, setPinned] = React.useState(false)\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <AiMessage from=\"system\">\n        <AiMessageContent>This chat is now in read-only audit mode. All tool calls need manual approval.</AiMessageContent>\n      </AiMessage>\n      <AiMessage from=\"assistant\">\n        <AiMessageAvatar icon={<DatabaseIcon size={16} weight=\"duotone\" />} />\n        <AiMessageContent variant=\"tinted\">\n          <AiMessageQuote>SELECT * FROM orders WHERE tenant_id = $1</AiMessageQuote>\n          <p className=\"m-0\">Add a composite index on (tenant_id, created_at DESC).</p>\n          <AiMessageQuickToolbar textToCopy=\"CREATE INDEX ...\" onFeedback={(v) => console.log(v)}>\n            <AiMessageAction label=\"Save response\" active={pinned} onClick={() => setPinned((p) => !p)}>\n              <BookmarkSimpleIcon size={14} weight={pinned ? 'fill' : 'bold'} />\n            </AiMessageAction>\n          </AiMessageQuickToolbar>\n        </AiMessageContent>\n      </AiMessage>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

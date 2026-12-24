@@ -3,7 +3,7 @@ import { mergeProps } from '@base-ui/react/merge-props'
 import { Button } from '@base-ui/react/button'
 import { addYears, endOfYear, format, isSameDay, startOfDay, startOfYear } from 'date-fns'
 import { dateMatchModifiers } from 'react-day-picker'
-import { CaretDown, CaretLeft, CaretRight } from '@phosphor-icons/react'
+import { CaretDownIcon, CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   CALENDAR_NAV_BUTTON,
@@ -175,7 +175,7 @@ export function DateGridPrevious({
       }}
       {...props}
     >
-      {children ?? <CaretLeft size={15} weight="bold" aria-hidden />}
+      {children ?? <CaretLeftIcon size={15} weight="bold" aria-hidden />}
     </Button>
   )
 }
@@ -200,7 +200,7 @@ export function DateGridNext({
       }}
       {...props}
     >
-      {children ?? <CaretRight size={15} weight="bold" aria-hidden />}
+      {children ?? <CaretRightIcon size={15} weight="bold" aria-hidden />}
     </Button>
   )
 }
@@ -241,7 +241,7 @@ export function DateGridTitle({
       aria-expanded={choosingYear}
       className={cn(
         TITLE,
-        'inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 transition-colors duration-150 glaze-focus hover:bg-glaze-n50',
+        'glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 transition-colors duration-150 glaze-focus hover:bg-glaze-n50',
         className,
       )}
       onClick={(event) => {
@@ -253,7 +253,7 @@ export function DateGridTitle({
       {children ?? (
         <>
           {title}
-          <CaretDown
+          <CaretDownIcon
             size={13}
             weight="bold"
             aria-hidden

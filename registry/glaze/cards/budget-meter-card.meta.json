@@ -1,0 +1,13 @@
+{
+  "code": "W17",
+  "componentName": "BudgetMeterCard",
+  "name": {
+    "zh": "预算",
+    "en": "Budget Meter"
+  },
+  "slots": {
+    "zh": "自动语义 Meter · 分类标签",
+    "en": "Threshold-aware semantic Meter · category tags"
+  },
+  "domain": "commerce"
+}

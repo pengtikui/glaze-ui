@@ -1,4 +1,4 @@
-import { ArrowRight } from '@phosphor-icons/react'
+import { ArrowRightIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -18,17 +18,22 @@ export interface HealthChainNode {
 }
 
 export interface NodeHealthChainCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
+  /** Status color of the summary pill */
   summaryStatus?: Status
+  /** Text of the summary pill, e.g. the end-to-end latency; omit to hide the pill */
   summaryLabel?: string
+  /** Services of the chain in call order, left to right */
   nodes: HealthChainNode[]
+  /** Card background */
   tone?: TileTone
 }
 
 export function NodeHealthChainCard({
   title = '调用链路',
   summaryStatus = 'normal',
-  summaryLabel = '端到端 14ms',
+  summaryLabel,
   nodes,
   tone = 'white',
   size = 'w',
@@ -40,8 +45,8 @@ export function NodeHealthChainCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="node-health-chain-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
-        <StatusPill status={summaryStatus} size="sm">{summaryLabel}</StatusPill>
+        <span className="font-glaze-display text-base font-semibold">{title}</span>
+        {summaryLabel && <StatusPill status={summaryStatus} size="sm">{summaryLabel}</StatusPill>}
       </div>
 
       <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
@@ -61,12 +66,12 @@ export function NodeHealthChainCard({
                 <TopologyKindIcon kind={node.kind} />
               </ItemIcon>
               <div className="flex flex-col">
-                <span className="flex items-center gap-1.5 text-[12px] font-semibold whitespace-nowrap">
+                <span className="flex items-center gap-1.5 text-xs font-medium whitespace-nowrap">
                   <span>{node.label}</span>
                   <StatusDot status={node.status} className="size-1.5" />
                 </span>
                 <span
-                  className="font-glaze-mono text-[12px] tabular-nums"
+                  className="font-glaze-mono text-xs tabular-nums"
                   style={{ color: theme.soft }}
                 >
                   {node.latency}
@@ -74,7 +79,7 @@ export function NodeHealthChainCard({
               </div>
             </div>
             {idx < nodes.length - 1 && (
-              <ArrowRight size={14} weight="bold" style={{ color: theme.soft }} />
+              <ArrowRightIcon size={14} weight="bold" style={{ color: theme.soft }} />
             )}
           </div>
         ))}

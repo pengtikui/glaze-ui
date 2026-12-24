@@ -1,0 +1,60 @@
+{
+  "title": "ActionBar",
+  "cnTitle": "批量操作栏",
+  "category": "actions",
+  "kind": "primitive",
+  "description": {
+    "zh": "多选后浮起或行内呈现的批量操作条。",
+    "en": "Floating or inline bulk-action bar shown on multi-selection."
+  },
+  "parts": [
+    "ActionBar",
+    "ActionBarCount",
+    "ActionBarActions",
+    "ActionBarDismiss"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-position",
+      "zh": "位置形态（floating | inline）",
+      "en": "Position mode (floating | inline)"
+    },
+    {
+      "attr": "data-scope",
+      "zh": "悬浮范围（page | container，仅 floating 生效）",
+      "en": "Floating boundary scope (page | container, applies only when floating)"
+    }
+  ],
+  "cssVars": [
+    "--glaze-shadow-overlay"
+  ],
+  "whenToUse": [
+    {
+      "zh": "表格、文件列表或卡片墙多选后的底部悬浮批量操作栏（支持页面底部和容器内底部两种定位）",
+      "en": "Floating bottom bulk-action bar after multi-selecting table rows, files, or cards (page- or container-scoped)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "toolbar",
+      "zh": "固定在区域顶部常驻的工具栏",
+      "en": "Fixed persistent toolbar at the top of a region"
+    },
+    {
+      "slug": "context-menu",
+      "zh": "针对单条记录的右键快捷操作",
+      "en": "Right-click shortcuts for a single record"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Esc",
+      "zh": "由业务绑定清空已选并收起操作栏",
+      "en": "Bind to clear selection and dismiss the action bar"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启「减少动态效果」时直接显隐，不做位移",
+    "en": "Shows and hides without the slide when the system asks for reduced motion"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "code": "W60",
+  "componentName": "HotelStayCard",
+  "name": {
+    "zh": "酒店入住",
+    "en": "Hotel Stay"
+  },
+  "slots": {
+    "zh": "酒店与地址 · 入住和退房时间 · 房型 · 导航与电话",
+    "en": "Hotel and address · check-in and check-out · room type · directions and call"
+  },
+  "domain": "travel"
+}

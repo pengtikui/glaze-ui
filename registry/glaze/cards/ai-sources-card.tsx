@@ -1,4 +1,4 @@
-import { BookOpen } from '@phosphor-icons/react'
+import { BookOpenIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { AiSourceItem, type AiSourceEntry } from '@/components/ui/ai-sources'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -6,9 +6,13 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface AiSourcesCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
+  /** Line under the heading, e.g. the query that was searched; omit to hide it */
   queryLabel?: string
+  /** Sources listed in the card; their count is shown in the header */
   sources: AiSourceEntry[]
+  /** Card background */
   tone?: TileTone
 }
 
@@ -27,8 +31,8 @@ export function AiSourcesCard({
     <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="ai-sources-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <BookOpen size={17} weight="duotone" style={{ color: theme.accent }} />
-          <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+          <BookOpenIcon size={17} weight="duotone" style={{ color: theme.accent }} />
+          <span className="font-glaze-display text-base font-semibold">{title}</span>
         </div>
         <HueTag hue="sky" size="xs">
           {sources.length} 篇
@@ -36,7 +40,7 @@ export function AiSourcesCard({
       </div>
 
       {queryLabel && (
-        <span className="-mt-1 text-[12px]" style={{ color: theme.soft }}>
+        <span className="-mt-1 text-xs" style={{ color: theme.soft }}>
           {queryLabel}
         </span>
       )}

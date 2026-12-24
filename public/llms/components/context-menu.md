@@ -2,18 +2,203 @@
 
 > Menu opened by right-clicking a target area.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/context-menu`
+- Import from: `@/components/ui/context-menu`
+- Exports: `ContextMenu`, `ContextMenuTrigger`, `ContextMenuContent`, `ContextMenuItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioGroup`, `ContextMenuRadioItem`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`, `ContextMenuShortcut`, `ContextMenuSub`, `ContextMenuSubTrigger`, `ContextMenuSubContent`
+- Built on: `@base-ui/react/context-menu` ([Base UI docs](https://base-ui.com/react/components/context-menu.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/menu`, `@glaze/motion`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/context-menu.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/context-menu-demo.json
 
-```bash
-npx shadcn@latest add @glaze/context-menu
+## Usage
+
+```tsx
+import { CopyIcon, ShareNetworkIcon, TrashIcon } from '@phosphor-icons/react'
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuTrigger,
+} from '@/components/ui/context-menu'
+
+export function Example() {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger
+        tabIndex={0}
+        className="rounded-inner bg-glaze-n25 p-8 text-center focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+      >
+        Right-click here
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>
+          <CopyIcon size={15} />
+          Copy link
+          <ContextMenuShortcut>⌘C</ContextMenuShortcut>
+        </ContextMenuItem>
+        <ContextMenuItem>
+          <ShareNetworkIcon size={15} />
+          Share
+          <ContextMenuShortcut>⌘S</ContextMenuShortcut>
+        </ContextMenuItem>
+        <ContextMenuSeparator />
+        <ContextMenuItem variant="danger">
+          <TrashIcon size={15} />
+          Delete
+        </ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/context-menu.json`
-- **Import Path**: `@/components/ui/context-menu`
-- **Exports**: `ContextMenu`, `ContextMenuTrigger`, `ContextMenuContent`, `ContextMenuItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioGroup`, `ContextMenuRadioItem`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`, `ContextMenuShortcut`, `ContextMenuSub`, `ContextMenuSubTrigger`, `ContextMenuSubContent`
-- **Base UI Primitive**: `@base-ui/react/context-menu` ([Base UI Docs](https://base-ui.com/react/components/context-menu))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/menu`, `@glaze/motion`
+## Examples
+
+### Checkable items
+
+```tsx
+import * as React from 'react'
+import {
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuContent,
+  ContextMenuTrigger,
+} from '@/components/ui/context-menu'
+
+export function Example() {
+  const [showGrid, setShowGrid] = React.useState(true)
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger
+        tabIndex={0}
+        className="rounded-inner bg-glaze-n25 p-8 text-center focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+      >
+        Right-click here
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuCheckboxItem checked={showGrid} onCheckedChange={setShowGrid}>
+          Show grid
+        </ContextMenuCheckboxItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}
+```
+
+### Card context menu
+
+```tsx
+import { CopyIcon, EyeIcon, TrashIcon } from '@phosphor-icons/react'
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuTrigger,
+} from '@/components/ui/context-menu'
+
+export function Example() {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger
+        tabIndex={0}
+        className="rounded-tile bg-glaze-n0 p-4 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+      >
+        US East edge #1
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>
+          <EyeIcon size={15} />
+          View node logs
+        </ContextMenuItem>
+        <ContextMenuItem>
+          <CopyIcon size={15} />
+          Copy node ID
+          <ContextMenuShortcut>⌘C</ContextMenuShortcut>
+        </ContextMenuItem>
+        <ContextMenuSeparator />
+        <ContextMenuItem variant="danger">
+          <TrashIcon size={15} />
+          Restart node
+        </ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}
+```
+
+### Groups, radio items, and submenus
+
+Compose radio groups with ContextMenuGroup, ContextMenuLabel, and ContextMenuRadioGroup, and nest menus with ContextMenuSub; wrap it in MenuFilterProvider to make it searchable.
+
+```tsx
+import * as React from 'react'
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuGroup,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuRadioGroup,
+  ContextMenuRadioItem,
+  ContextMenuSeparator,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  ContextMenuTrigger,
+} from '@/components/ui/context-menu'
+import {
+  MenuEmpty,
+  MenuFilterProvider,
+  MenuInput,
+  MenuList,
+} from '@/components/ui/menu'
+
+const FOLDERS = ['Product docs', 'Contracts', 'Finance reports', 'Hiring', 'Marketing assets', 'Design files', 'Customer files', 'Archive']
+
+export function Example() {
+  const [sortBy, setSortBy] = React.useState('updated')
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger
+        tabIndex={0}
+        className="rounded-inner bg-glaze-n25 p-8 text-center focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+      >
+        Right-click for radio items and submenus
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuGroup>
+          <ContextMenuLabel>Sort by</ContextMenuLabel>
+          <ContextMenuRadioGroup value={sortBy} onValueChange={setSortBy}>
+            <ContextMenuRadioItem value="updated">Last updated</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="name">Name</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="size">Size</ContextMenuRadioItem>
+          </ContextMenuRadioGroup>
+        </ContextMenuGroup>
+        <ContextMenuSeparator />
+        <MenuFilterProvider autoHighlight>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger>Move to folder</ContextMenuSubTrigger>
+            <ContextMenuSubContent>
+              <MenuInput aria-label="Search folders" placeholder="Search folders" />
+              <MenuEmpty>No matching folder</MenuEmpty>
+              <MenuList>
+                {FOLDERS.map((folder) => (
+                  <ContextMenuItem key={folder}>{folder}</ContextMenuItem>
+                ))}
+              </MenuList>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
+        </MenuFilterProvider>
+        <ContextMenuItem disabled>Restore previous version</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -24,8 +209,8 @@ npx shadcn@latest add @glaze/context-menu
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Menu](/llms/components/menu.md) | Visible "More" trigger button on the page (better for touch devices) |
-| [ActionBar](/llms/components/action-bar.md) | Bulk actions across multiple selected records |
+| [Menu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md) | Visible "More" trigger button on the page (better for touch devices) |
+| [ActionBar](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/action-bar.md) | Bulk actions across multiple selected records |
 
 ## Keyboard & Reduced Motion
 
@@ -41,88 +226,61 @@ npx shadcn@latest add @glaze/context-menu
 
 ### ContextMenu
 
-Extends: `React.ComponentProps<typeof BaseContextMenu.Root>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI ContextMenu.Root](https://base-ui.com/react/components/context-menu.md).
 
 ### ContextMenuTrigger
 
-Extends: `React.ComponentProps<typeof BaseContextMenu.Trigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI ContextMenu.Trigger](https://base-ui.com/react/components/context-menu.md).
 
 ### ContextMenuContent
 
-Extends: `React.ComponentProps<typeof BaseContextMenu.Popup>, Pick<
-      ContextMenuPositionerProps,
-      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'collisionPadding' | 'sticky'
-    >`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI ContextMenu.Popup](https://base-ui.com/react/components/context-menu.md), `ContextMenuPositioner` (this page). Narrowed as `React.ComponentProps<typeof BaseContextMenu.Popup>, Pick< ContextMenuPositionerProps, 'side' \| 'sideOffset' \| 'align' \| 'alignOffset' \| 'collisionPadding' \| 'sticky' >`.
 
 ### ContextMenuItem
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### ContextMenuCheckboxItem
 
-Extends: `React.ComponentProps<typeof MenuCheckboxItem>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuCheckboxItem](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### ContextMenuRadioGroup
 
-Extends: `BaseMenu.RadioGroup.Props<Value>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.RadioGroup](https://base-ui.com/react/components/menu.md).
 
 ### ContextMenuRadioItem
 
-Extends: `React.ComponentProps<typeof MenuRadioItem>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuRadioItem](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### ContextMenuGroup
 
-Extends: `React.ComponentProps<typeof MenuGroup>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuGroup](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### ContextMenuLabel
 
-Extends: `React.ComponentProps<typeof MenuLabel>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuLabel](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### ContextMenuSeparator
 
-Extends: `React.ComponentProps<typeof MenuSeparator>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuSeparator](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### ContextMenuShortcut
 
-Extends: `React.ComponentProps<typeof MenuShortcut>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuShortcut](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### ContextMenuSub
 
-Extends: `React.ComponentProps<typeof MenuSub>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuSub](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### ContextMenuSubTrigger
 
-Extends: `React.ComponentProps<typeof MenuSubTrigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuSubTrigger](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### ContextMenuSubContent
 
-Inherits standard Base UI / HTML element props.
+No props.
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -132,130 +290,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--transform-origin`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'
-import type { Menu as BaseMenu } from '@base-ui/react/menu'
-import { cn } from 'cn'
-import { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
-import {
-  MenuCheckboxItem,
-  MenuGroup,
-  MenuItem,
-  MenuLabel,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuSeparator,
-  MenuShortcut,
-  MenuSub,
-  MenuSubContent,
-  MenuSubTrigger,
-  type MenuContentProps,
-  type MenuItemProps,
-} from '@/components/ui/menu'
-
-type ContextMenuPositionerProps = React.ComponentProps<typeof BaseContextMenu.Positioner>
-
-export interface ContextMenuContentProps
-  extends React.ComponentProps<typeof BaseContextMenu.Popup>,
-    Pick<
-      ContextMenuPositionerProps,
-      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'collisionPadding' | 'sticky'
-    > {}
-
-export function ContextMenu(props: React.ComponentProps<typeof BaseContextMenu.Root>) {
-  return <BaseContextMenu.Root {...props} />
-}
-
-/** Area that responds to right-click; renders a `div` by default. */
-export function ContextMenuTrigger({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseContextMenu.Trigger>) {
-  return (
-    <BaseContextMenu.Trigger
-      data-slot="context-menu-trigger"
-      className={cn('outline-none', className)}
-      {...props}
-    />
-  )
-}
-
-export function ContextMenuContent({
-  className,
-  side,
-  sideOffset,
-  align,
-  alignOffset,
-  collisionPadding,
-  sticky,
-  ...props
-}: ContextMenuContentProps) {
-  return (
-    <BaseContextMenu.Portal>
-      <BaseContextMenu.Positioner
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        collisionPadding={collisionPadding}
-        sticky={sticky}
-        className="z-50"
-      >
-        <BaseContextMenu.Popup
-          data-slot="context-menu-content"
-          className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'min-w-52 p-1.5', className)}
-          {...props}
-        />
-      </BaseContextMenu.Positioner>
-    </BaseContextMenu.Portal>
-  )
-}
-
-export function ContextMenuItem(props: MenuItemProps) {
-  return <MenuItem data-slot="context-menu-item" {...props} />
-}
-
-export function ContextMenuCheckboxItem(props: React.ComponentProps<typeof MenuCheckboxItem>) {
-  return <MenuCheckboxItem data-slot="context-menu-checkbox-item" {...props} />
-}
-
-export function ContextMenuRadioGroup<Value = any>(props: BaseMenu.RadioGroup.Props<Value>) {
-  return <MenuRadioGroup data-slot="context-menu-radio-group" {...props} />
-}
-
-export function ContextMenuRadioItem(props: React.ComponentProps<typeof MenuRadioItem>) {
-  return <MenuRadioItem data-slot="context-menu-radio-item" {...props} />
-}
-
-export function ContextMenuGroup(props: React.ComponentProps<typeof MenuGroup>) {
-  return <MenuGroup data-slot="context-menu-group" {...props} />
-}
-
-export function ContextMenuLabel(props: React.ComponentProps<typeof MenuLabel>) {
-  return <MenuLabel data-slot="context-menu-label" {...props} />
-}
-
-export function ContextMenuSeparator(props: React.ComponentProps<typeof MenuSeparator>) {
-  return <MenuSeparator data-slot="context-menu-separator" {...props} />
-}
-
-export function ContextMenuShortcut(props: React.ComponentProps<typeof MenuShortcut>) {
-  return <MenuShortcut data-slot="context-menu-shortcut" {...props} />
-}
-
-export function ContextMenuSub(props: React.ComponentProps<typeof MenuSub>) {
-  return <MenuSub {...props} />
-}
-
-export function ContextMenuSubTrigger(props: React.ComponentProps<typeof MenuSubTrigger>) {
-  return <MenuSubTrigger data-slot="context-menu-sub-trigger" {...props} />
-}
-
-export function ContextMenuSubContent(props: MenuContentProps) {
-  return <MenuSubContent data-slot="context-menu-sub-content" {...props} />
-}
-```

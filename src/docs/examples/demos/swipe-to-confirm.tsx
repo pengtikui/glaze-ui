@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Power } from '@phosphor-icons/react'
+import { PowerIcon } from '@phosphor-icons/react'
 import {
   SwipeToConfirm,
   SwipeToConfirmLabel,
@@ -49,7 +49,7 @@ function SwipeToConfirmDangerDemo() {
     <SwipeToConfirm variant="danger" size="lg" resetAfter={2000} className="max-w-sm">
       <SwipeToConfirmLabel>滑动关闭服务器</SwipeToConfirmLabel>
       <SwipeToConfirmThumb>
-        <Power size={20} weight="bold" />
+        <PowerIcon size={20} weight="bold" />
       </SwipeToConfirmThumb>
     </SwipeToConfirm>
   )
@@ -123,7 +123,7 @@ export function Example() {
       description: 'SwipeToConfirmThumb 里放静止时的图标。',
       minHeight: 180,
       render: () => <SwipeToConfirmDangerDemo />,
-      code: `import { Power } from '@phosphor-icons/react'
+      code: `import { PowerIcon } from '@phosphor-icons/react'
 import { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'
 
 export function Example() {
@@ -131,7 +131,7 @@ export function Example() {
     <SwipeToConfirm variant="danger" size="lg" resetAfter={2000} className="max-w-sm">
       <SwipeToConfirmLabel>滑动关闭服务器</SwipeToConfirmLabel>
       <SwipeToConfirmThumb>
-        <Power size={20} weight="bold" />
+        <PowerIcon size={20} weight="bold" />
       </SwipeToConfirmThumb>
     </SwipeToConfirm>
   )

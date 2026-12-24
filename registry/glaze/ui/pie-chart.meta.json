@@ -1,0 +1,64 @@
+{
+  "title": "PieChart",
+  "cnTitle": "饼图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "饼图和环形图，支持双层环形、半圆、扇区标签和点击选中。",
+    "en": "Pie and donut chart with two rings, half circles, slice labels, and click to select."
+  },
+  "parts": [
+    "PieChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "2–6 个部分占整体的比例构成（推荐使用环形 Donut + 中心总数）",
+      "en": "Part-to-whole proportions across 2–6 categories (donut style with centered total recommended)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "bar-chart",
+      "zh": "分类超过 6 个或需要精确比较相近数值大小",
+      "en": "More than 6 categories or precise comparison of close values"
+    },
+    {
+      "slug": "treemap-chart",
+      "zh": "分类数量多或存在分层占比结构",
+      "en": "Many categories or hierarchical part-to-whole proportions"
+    },
+    {
+      "slug": "radial-chart",
+      "zh": "表达单一目标的完成百分比而非多分类拆分",
+      "en": "Completion percentage toward a single goal rather than a full category split"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / ↑",
+      "zh": "读取并播报上一个数据点",
+      "en": "Move to and announce the previous data point"
+    },
+    {
+      "key": "→ / ↓",
+      "zh": "读取并播报下一个数据点",
+      "en": "Move to and announce the next data point"
+    },
+    {
+      "key": "Home / End",
+      "zh": "跳到首尾数据点",
+      "en": "Jump to the first or last data point"
+    },
+    {
+      "key": "Esc",
+      "zh": "清除当前读取的数据点，焦点留在图表上",
+      "en": "Clear the active data point and keep focus on the chart"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+    "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
+  }
+}

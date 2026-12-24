@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hold-button-demo",
+  "type": "registry:component",
+  "title": "HoldButton examples",
+  "description": "Usage examples for HoldButton: basic usage; Variants and sizes; Duration, progress labels, and disabled.",
+  "registryDependencies": [
+    "@glaze/hold-button"
+  ],
+  "categories": [
+    "examples",
+    "actions"
+  ],
+  "files": [
+    {
+      "path": "examples/hold-button/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/hold-button/usage.tsx",
+      "content": "import { HoldButton } from '@/components/ui/hold-button'\n\nexport function Example() {\n  return (\n    <HoldButton variant=\"danger\" duration={900} onConfirm={() => console.log('confirmed')}>\n      Hold to destroy node\n    </HoldButton>\n  )\n}\n"
+    },
+    {
+      "path": "examples/hold-button/variants-and-sizes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/hold-button/variants-and-sizes.tsx",
+      "content": "import { HoldButton } from '@/components/ui/hold-button'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-3\">\n      <HoldButton variant=\"primary\" size=\"sm\">Hold to publish</HoldButton>\n      <HoldButton variant=\"danger\" size=\"md\">Hold to clear cache</HoldButton>\n      <HoldButton variant=\"secondary\" size=\"lg\">Hold to fail over</HoldButton>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/hold-button/labels-and-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/hold-button/labels-and-disabled.tsx",
+      "content": "import { HoldButton } from '@/components/ui/hold-button'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-3\">\n      <HoldButton variant=\"danger\" duration={1500}>\n        {(status) =>\n          status === 'holding' ? 'Hold for 1.5 s…' : status === 'confirmed' ? 'Node released' : 'Hold to release instance'\n        }\n      </HoldButton>\n      <HoldButton variant=\"primary\" disabled>\n        No permission\n      </HoldButton>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { CheckIcon, CopyIcon, LinkSimpleIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { CopyButton, useCopyToClipboard } from '@/components/ui/copy-button'
 import { useToast } from '@/components/ui/toast'
@@ -13,11 +14,23 @@ function CopyButtonFeedbackDemo() {
       <div className="flex flex-wrap items-center gap-3">
         <CopyButton
           value="https://docs.example.com/invite/9f2a"
-          label="复制邀请链接"
-          copiedLabel="链接已就绪"
           timeout={2400}
           onCopied={(v) => setLastCopied(v)}
-        />
+        >
+          {(status) =>
+            status === 'idle' ? (
+              <>
+                <LinkSimpleIcon size={14} weight="bold" />
+                复制邀请链接
+              </>
+            ) : status === 'copied' ? (
+              <>
+                <CheckIcon size={14} weight="bold" />
+                链接已就绪
+              </>
+            ) : undefined
+          }
+        </CopyButton>
         <Button
           size="sm"
           variant="soft"
@@ -41,14 +54,15 @@ function CopyButtonAsyncDemo() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <CopyButton
-        label="复制分享链接"
         value={async () => {
           await new Promise((resolve) => setTimeout(resolve, 600))
           return 'https://share.example.com/r/7Hq2'
         }}
-      />
+      >
+        <CopyIcon size={14} weight="bold" />
+        复制分享链接
+      </CopyButton>
       <CopyButton
-        label="复制临时令牌"
         value={async () => {
           setAttempt((n) => n + 1)
           await new Promise((resolve) => setTimeout(resolve, 600))
@@ -62,7 +76,10 @@ function CopyButtonAsyncDemo() {
             status: 'error',
           })
         }
-      />
+      >
+        <CopyIcon size={14} weight="bold" />
+        复制临时令牌
+      </CopyButton>
     </div>
   )
 }
@@ -72,17 +89,24 @@ const demo: ComponentDemoGroup = {
     render: () => (
       <div className="flex flex-wrap items-center gap-3">
         <CopyButton value="pnpm dlx shadcn@latest add @glaze/copy-button" />
-        <CopyButton value="glaze_live_9f2a8c" variant="primary" label="复制密钥" />
+        <CopyButton value="glaze_live_9f2a8c" variant="primary">
+          <CopyIcon size={14} weight="bold" />
+          复制密钥
+        </CopyButton>
         <CopyButton value="https://glaze.dev" size="icon" variant="soft" />
       </div>
     ),
-    code: `import { CopyButton } from '@/components/ui/copy-button'
+    code: `import { CopyIcon } from '@phosphor-icons/react'
+import { CopyButton } from '@/components/ui/copy-button'
 
 export function Example() {
   return (
     <div className="flex items-center gap-3">
       <CopyButton value="pnpm dlx shadcn@latest add @glaze/copy-button" />
-      <CopyButton value="glaze_live_9f2a8c" variant="primary" label="复制密钥" />
+      <CopyButton value="glaze_live_9f2a8c" variant="primary">
+        <CopyIcon size={14} weight="bold" />
+        复制密钥
+      </CopyButton>
       <CopyButton value="https://glaze.dev" size="icon" variant="soft" />
     </div>
   )
@@ -117,9 +141,10 @@ export function Example() {
     {
       id: 'feedback-and-hook',
       title: '自定义反馈与 useCopyToClipboard',
-      description: 'copiedLabel、timeout 与 onCopied 定制复制反馈；自定义元素可直接调用 useCopyToClipboard。',
+      description: 'children 传函数，按状态返回内容，返回 undefined 用默认；自定义元素可直接调用 useCopyToClipboard。',
       render: () => <CopyButtonFeedbackDemo />,
       code: `import * as React from 'react'
+import { CheckIcon, LinkSimpleIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { CopyButton, useCopyToClipboard } from '@/components/ui/copy-button'
 
@@ -129,13 +154,21 @@ export function Example() {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <CopyButton
-        value="https://docs.example.com/invite/9f2a"
-        label="复制邀请链接"
-        copiedLabel="链接已就绪"
-        timeout={2400}
-        onCopied={setLastCopied}
-      />
+      <CopyButton value="https://docs.example.com/invite/9f2a" timeout={2400} onCopied={setLastCopied}>
+        {(status) =>
+          status === 'idle' ? (
+            <>
+              <LinkSimpleIcon size={14} weight="bold" />
+              复制邀请链接
+            </>
+          ) : status === 'copied' ? (
+            <>
+              <CheckIcon size={14} weight="bold" />
+              链接已就绪
+            </>
+          ) : undefined
+        }
+      </CopyButton>
       <Button size="sm" variant="soft" onClick={() => void copy('cn-sh-cluster-01')}>
         {copied ? '已复制集群 ID' : '用 Hook 复制集群 ID'}
       </Button>
@@ -147,16 +180,16 @@ export function Example() {
     {
       id: 'async-and-error',
       title: '异步取值与复制失败',
-      description: 'value 传函数时点击才取值，等待期间显示加载；取值或写入剪贴板失败时显示 failedLabel 并调用 onCopyError。',
+      description: 'value 传函数时点击才取值，等得久了显示加载；取值或写入剪贴板失败时显示复制失败，并调用 onCopyError。',
       render: () => <CopyButtonAsyncDemo />,
-      code: `import { CopyButton } from '@/components/ui/copy-button'
+      code: `import { CopyIcon } from '@phosphor-icons/react'
+import { CopyButton } from '@/components/ui/copy-button'
 import { useToast } from '@/components/ui/toast'
 
 export function Example() {
   const toast = useToast()
   return (
     <CopyButton
-      label="复制临时令牌"
       value={async () => {
         const res = await fetch('/api/tokens', { method: 'POST' })
         if (!res.ok) throw new Error('令牌签发失败')
@@ -169,7 +202,10 @@ export function Example() {
           status: 'error',
         })
       }
-    />
+    >
+      <CopyIcon size={14} weight="bold" />
+      复制临时令牌
+    </CopyButton>
   )
 }`,
     },

@@ -23,14 +23,21 @@ import {
 } from '@/components/ui/chart'
 
 export interface RadialChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** One ring per item, or one segment each when stacked */
   data: RadialChartItem[]
   /** Value of a full ring */
   max?: number
+  /** Card tone behind the chart, for matching text and grid colors */
   tone?: TileTone
+  /** Start of the arc in degrees; 0 is at 3 o’clock, counterclockwise */
   startAngle?: number
+  /** End of the arc in degrees; below startAngle it runs clockwise */
   endAngle?: number
+  /** Inner radius in px or as a percentage string */
   innerRadius?: number | string
+  /** Outer radius in px or as a percentage string */
   outerRadius?: number | string
+  /** Thickness of each ring in px */
   barSize?: number
   /** Joins all items into one ring instead of one ring per item */
   stacked?: boolean
@@ -40,9 +47,13 @@ export interface RadialChartProps extends Omit<React.ComponentProps<'div'>, 'chi
   centerValue?: React.ReactNode
   /** Caption below the center value */
   centerLabel?: React.ReactNode
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
+  /** Shows the legend below the chart */
   showLegend?: boolean
+  /** Formats the values in the tooltip */
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+  /** Plays the entrance animation */
   animate?: boolean
   /** Elements appended inside the Recharts chart, e.g. a custom ChartTooltip */
   children?: React.ReactNode
@@ -197,11 +208,15 @@ export function RadialChart({
 }
 
 export interface GaugeChartProps extends Omit<React.ComponentProps<'div'>, 'children' | 'color'> {
+  /** Current value, clamped between 0 and max */
   value: number
+  /** Value that fills the gauge */
   max?: number
+  /** Name of the gauge, used by screen readers and the tooltip */
   label?: string
   /** Replaces the value text shown in the center */
   valueText?: React.ReactNode
+  /** Unit after the center value; omit to show the value as a percentage of max */
   unit?: string
   /** Caption below the value */
   subLabel?: React.ReactNode
@@ -209,13 +224,17 @@ export interface GaugeChartProps extends Omit<React.ComponentProps<'div'>, 'chil
   variant?: 'semicircle' | 'ring'
   /** Progress color; takes precedence over hue */
   color?: string
+  /** Progress color when color is not set */
   hue?: Hue
   /** Track color */
   trackColor?: string
+  /** Card tone behind the chart, for matching text and grid colors */
   tone?: TileTone
   /** Ring thickness (px) */
   barSize?: number
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
+  /** Plays the entrance animation */
   animate?: boolean
 }
 

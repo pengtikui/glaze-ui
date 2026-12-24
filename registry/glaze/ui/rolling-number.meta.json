@@ -1,0 +1,42 @@
+{
+  "title": "RollingNumber",
+  "cnTitle": "滚动数字",
+  "category": "data",
+  "kind": "primitive",
+  "description": {
+    "zh": "数值变化时平滑过渡的等宽数字显示。",
+    "en": "Tabular numeric display that smoothly animates value transitions."
+  },
+  "parts": [
+    "RollingNumber"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-trend",
+      "zh": "变化方向（up | down | flat）",
+      "en": "Direction of change (up | down | flat)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "实时看板、价格、计数器或 KPI 数值变化时的平滑数字过渡",
+      "en": "Smooth rolling digit transitions for live dashboards, prices, counters, and KPI values"
+    },
+    {
+      "zh": "自动按当前值推断小数位数并保持等宽不抖动",
+      "en": "Infers decimal precision automatically with tabular numerals to avoid jitter"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "count-badge",
+      "zh": "导航或标签旁的小号静态角标数",
+      "en": "Small static numeric badges next to nav items or tabs"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启「减少动态效果」时直接跳到目标数值",
+    "en": "Jumps straight to the target value when the system asks for reduced motion"
+  }
+}

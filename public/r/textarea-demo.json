@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-demo",
+  "type": "registry:component",
+  "title": "Textarea examples",
+  "description": "Usage examples for Textarea: basic usage; White surface; Auto-grow; Character counter; Disabled and read-only.",
+  "registryDependencies": [
+    "@glaze/style",
+    "@glaze/textarea"
+  ],
+  "categories": [
+    "examples",
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "examples/textarea/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/textarea/usage.tsx",
+      "content": "import { Textarea } from '@/components/ui/textarea'\n\nexport function Example() {\n  return <Textarea rows={4} placeholder=\"Add a note\" />\n}\n"
+    },
+    {
+      "path": "examples/textarea/white-surface.tsx",
+      "type": "registry:component",
+      "target": "components/examples/textarea/white-surface.tsx",
+      "content": "import { Textarea } from '@/components/ui/textarea'\n\nexport function Example() {\n  return <Textarea surface=\"white\" rows={3} placeholder=\"Add a note\" />\n}\n"
+    },
+    {
+      "path": "examples/textarea/auto-grow.tsx",
+      "type": "registry:component",
+      "target": "components/examples/textarea/auto-grow.tsx",
+      "content": "import { Textarea } from '@/components/ui/textarea'\n\nexport function Example() {\n  return <Textarea className=\"max-h-40\" placeholder=\"Add meeting notes\" />\n}\n"
+    },
+    {
+      "path": "examples/textarea/controlled-counter.tsx",
+      "type": "registry:component",
+      "target": "components/examples/textarea/controlled-counter.tsx",
+      "content": "import * as React from 'react'\nimport { Textarea } from '@/components/ui/textarea'\n\nexport function Example() {\n  const [text, setText] = React.useState('')\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <Textarea rows={3} maxLength={140} value={text} onChange={(e) => setText(e.target.value)} />\n      <span className=\"text-right text-xs text-glaze-n600\">{text.length} / 140</span>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/textarea/disabled-readonly.tsx",
+      "type": "registry:component",
+      "target": "components/examples/textarea/disabled-readonly.tsx",
+      "content": "import { Textarea } from '@/components/ui/textarea'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-2 gap-3\">\n      <Textarea rows={3} disabled defaultValue=\"This record is archived.\" />\n      <Textarea rows={3} readOnly defaultValue=\"cn-sh-edge-01 / 4C8G / TLS 1.3\" />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

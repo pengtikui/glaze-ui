@@ -1,0 +1,13 @@
+{
+  "code": "F15",
+  "componentName": "TopologyMapCard",
+  "name": {
+    "zh": "网络拓扑",
+    "en": "Network Topology"
+  },
+  "slots": {
+    "zh": "实时流量连线 · 上下游路径追踪 · 缩放工具栏",
+    "en": "Live traffic edges · upstream/downstream path trace · zoom toolbar"
+  },
+  "domain": "ops"
+}

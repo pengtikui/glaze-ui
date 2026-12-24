@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-tool-call-demo",
+  "type": "registry:component",
+  "title": "AiToolCall examples",
+  "description": "Usage examples for AiToolCall: basic usage; Execution states, custom icons, and text payloads.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/ai-tool-call"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-tool-call/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-tool-call/usage.tsx",
+      "content": "import {\n  AiToolCall,\n  AiToolCallContent,\n  AiToolCallHeader,\n  AiToolCallInput,\n  AiToolCallOutput,\n} from '@/components/ui/ai-tool-call'\n\nexport function Example() {\n  return (\n    <AiToolCall defaultOpen>\n      <AiToolCallHeader\n        name=\"query_cluster_metrics\"\n        title=\"Query cluster latency metrics\"\n        state=\"output-available\"\n        duration=\"184ms\"\n      />\n      <AiToolCallContent>\n        <AiToolCallInput input={{ region: 'ap-east-1', metric: 'p99_ms', window: '1h' }} />\n        <AiToolCallOutput output={{ p99_ms: 42.6, error_rate: 0.001, healthy: true }} />\n      </AiToolCallContent>\n    </AiToolCall>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-tool-call/states-and-text-payload.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-tool-call/states-and-text-payload.tsx",
+      "content": "import { DatabaseIcon, TerminalWindowIcon } from '@phosphor-icons/react'\nimport {\n  AiToolCall,\n  AiToolCallContent,\n  AiToolCallHeader,\n  AiToolCallInput,\n  AiToolCallOutput,\n} from '@/components/ui/ai-tool-call'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <AiToolCall>\n        <AiToolCallHeader name=\"stream_log_tail\" state=\"input-streaming\" icon={<TerminalWindowIcon size={14} />} />\n      </AiToolCall>\n      <AiToolCall>\n        <AiToolCallHeader name=\"scale_replicas\" state=\"approval-requested\" />\n      </AiToolCall>\n      <AiToolCall defaultOpen>\n        <AiToolCallHeader name=\"explain_sql\" state=\"input-available\" icon={<DatabaseIcon size={14} />} />\n        <AiToolCallContent>\n          <AiToolCallInput label=\"Run SQL\" input=\"EXPLAIN ANALYZE SELECT * FROM orders LIMIT 20;\" />\n          <AiToolCallOutput label=\"Query plan\" output=\"Index Scan using idx_orders_tenant_created (0.18ms)\" />\n        </AiToolCallContent>\n      </AiToolCall>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

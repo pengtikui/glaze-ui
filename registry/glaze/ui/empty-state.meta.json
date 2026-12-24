@@ -1,0 +1,54 @@
+{
+  "title": "EmptyState",
+  "cnTitle": "空状态",
+  "category": "feedback",
+  "kind": "primitive",
+  "description": {
+    "zh": "列表、表格或对话无内容时的占位提示与操作入口。",
+    "en": "Placeholder view with prompt and actions for empty lists, tables, or chats."
+  },
+  "parts": [
+    "EmptyState",
+    "EmptyStateIcon",
+    "EmptyStateTitle",
+    "EmptyStateDescription",
+    "EmptyStateActions"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-size",
+      "zh": "尺寸（sm | md | lg）",
+      "en": "Size preset (sm | md | lg)"
+    },
+    {
+      "attr": "data-surface",
+      "zh": "底面（transparent | soft）",
+      "en": "Surface background (transparent | soft)"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "列表、表格、搜索结果或对话无内容时的占位提示与下一步操作",
+      "en": "Placeholder message and next-step actions when lists, tables, searches, or chats are empty"
+    },
+    {
+      "zh": "统一替代手写的居中空态块",
+      "en": "Consistent replacement for ad-hoc centered empty blocks"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "alert",
+      "zh": "页面已有主内容，只需顶部提示警告或错误信息",
+      "en": "Top-level warning or error notice when primary page content is still present"
+    },
+    {
+      "slug": "skeleton",
+      "zh": "数据仍在加载中，尚未确定为空",
+      "en": "Data is still loading and not yet confirmed empty"
+    }
+  ]
+}

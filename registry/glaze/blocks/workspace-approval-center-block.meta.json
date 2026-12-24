@@ -1,0 +1,27 @@
+{
+  "exportName": "WorkspaceApprovalCenterBlock",
+  "title": {
+    "zh": "审批工作中心",
+    "en": "Approval Request Center"
+  },
+  "category": "workspace",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "待我审批队列、分类筛选、右侧详情抽屉与批量同意处理。",
+    "en": "Pending approval queue with category filters, detail drawer, and batch approval."
+  },
+  "highlights": [
+    {
+      "zh": "待处理 / 已处理 / 全部视图切换",
+      "en": "Switch between Pending, Processed, and All views"
+    },
+    {
+      "zh": "卡片内直接同意/驳回或展开详情",
+      "en": "Approve or reject directly on cards or open details"
+    },
+    {
+      "zh": "一键批量通过当前待办队列",
+      "en": "One-click batch approval for the current pending queue"
+    }
+  ]
+}

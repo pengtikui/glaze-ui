@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { AirplaneTilt, ArrowsLeftRight, Backpack, Suitcase } from '@phosphor-icons/react'
+import { AirplaneTiltIcon, ArrowsLeftRightIcon, BackpackIcon, SuitcaseIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -10,10 +10,15 @@ import { Tile } from '@/components/ui/tile'
 
 export interface LifeFlightSearchBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Cities offered in the origin and destination selects */
   cities?: FlightCity[]
+  /** Flights in the result list */
   flights?: FlightOption[]
+  /** City code the origin select starts with */
   defaultFrom?: string
+  /** City code the destination select starts with */
   defaultTo?: string
+  /** Departure date the date picker starts with */
   defaultDate?: Date
   /** Currency symbol before every price */
   currency?: string
@@ -50,8 +55,11 @@ export interface FlightOption {
 }
 
 export interface FlightQuery {
+  /** Origin city code */
   from: string
+  /** Destination city code */
   to: string
+  /** Departure date */
   date: Date | null
 }
 
@@ -132,7 +140,7 @@ export function LifeFlightSearchBlock({
             setTo(from)
           }}
         >
-          <ArrowsLeftRight size={18} />
+          <ArrowsLeftRightIcon size={18} />
         </Button>
         {citySelect('到达', to, setTo)}
         <DatePicker value={date} onValueChange={setDate}>
@@ -175,7 +183,7 @@ export function LifeFlightSearchBlock({
                 {flight.stop ? (
                   <span className="absolute left-1/2 size-2.5 -translate-x-1/2 rounded-full border-2 border-glaze-peach-500 bg-glaze-n0" />
                 ) : (
-                  <AirplaneTilt
+                  <AirplaneTiltIcon
                     size={16}
                     weight="fill"
                     className="absolute left-1/2 -translate-x-1/2 rotate-45 bg-glaze-n0 text-glaze-n400"
@@ -190,8 +198,8 @@ export function LifeFlightSearchBlock({
             </span>
           </div>
           <span className="flex shrink-0 gap-1.5 text-glaze-n600">
-            <Backpack size={18} aria-label="含手提行李" />
-            <Suitcase
+            <BackpackIcon size={18} aria-label="含手提行李" />
+            <SuitcaseIcon
               size={18}
               aria-label={flight.checkedBag ? '含托运行李' : '不含托运行李'}
               className={cn(!flight.checkedBag && 'opacity-25')}

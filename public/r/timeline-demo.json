@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline-demo",
+  "type": "registry:component",
+  "title": "Timeline examples",
+  "description": "Usage examples for Timeline: basic usage; Icon dots, statuses, and custom colors; Dark tile adaptation.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/tile",
+    "@glaze/timeline"
+  ],
+  "categories": [
+    "examples",
+    "data"
+  ],
+  "files": [
+    {
+      "path": "examples/timeline/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/timeline/usage.tsx",
+      "content": "import {\n  Timeline,\n  TimelineConnector,\n  TimelineContent,\n  TimelineDescription,\n  TimelineDot,\n  TimelineItem,\n  TimelineTime,\n  TimelineTitle,\n} from '@/components/ui/timeline'\n\nexport function Example() {\n  return (\n    <Timeline>\n      <TimelineItem status=\"normal\">\n        <TimelineConnector />\n        <TimelineDot />\n        <TimelineContent>\n          <TimelineTitle>Production release complete</TimelineTitle>\n          <TimelineDescription>14 edge nodes switched to v2.5.0</TimelineDescription>\n          <TimelineTime>10:24</TimelineTime>\n        </TimelineContent>\n      </TimelineItem>\n    </Timeline>\n  )\n}\n"
+    },
+    {
+      "path": "examples/timeline/icon-dots-and-statuses.tsx",
+      "type": "registry:component",
+      "target": "components/examples/timeline/icon-dots-and-statuses.tsx",
+      "content": "import { PulseIcon, ShieldCheckIcon, WarningCircleIcon } from '@phosphor-icons/react'\nimport {\n  Timeline,\n  TimelineConnector,\n  TimelineContent,\n  TimelineDescription,\n  TimelineDot,\n  TimelineItem,\n  TimelineTime,\n  TimelineTitle,\n} from '@/components/ui/timeline'\n\nexport function Example() {\n  return (\n    <Timeline>\n      <TimelineItem status=\"normal\">\n        <TimelineConnector />\n        <TimelineDot><ShieldCheckIcon size={12} weight=\"bold\" /></TimelineDot>\n        <TimelineContent>\n          <TimelineTitle>Security scan passed</TimelineTitle>\n          <TimelineDescription>No high-severity vulnerabilities, image signed</TimelineDescription>\n          <TimelineTime>11:05</TimelineTime>\n        </TimelineContent>\n      </TimelineItem>\n      <TimelineItem status=\"error\">\n        <TimelineConnector />\n        <TimelineDot><WarningCircleIcon size={12} weight=\"bold\" /></TimelineDot>\n        <TimelineContent>\n          <TimelineTitle>Load test node over limit</TimelineTitle>\n          <TimelineTime>10:42</TimelineTime>\n        </TimelineContent>\n      </TimelineItem>\n      <TimelineItem status=\"info\">\n        <TimelineConnector />\n        <TimelineDot><PulseIcon size={12} weight=\"bold\" /></TimelineDot>\n        <TimelineContent>\n          <TimelineTitle>Switch traffic mirror</TimelineTitle>\n          <TimelineTime>10:15</TimelineTime>\n        </TimelineContent>\n      </TimelineItem>\n      <TimelineItem status=\"disabled\">\n        <TimelineConnector />\n        <TimelineDot />\n        <TimelineContent>\n          <TimelineTitle>Old version retired</TimelineTitle>\n          <TimelineTime>Yesterday</TimelineTime>\n        </TimelineContent>\n      </TimelineItem>\n    </Timeline>\n  )\n}\n"
+    },
+    {
+      "path": "examples/timeline/on-tinted-tile.tsx",
+      "type": "registry:component",
+      "target": "components/examples/timeline/on-tinted-tile.tsx",
+      "content": "import { Tile } from '@/components/ui/tile'\nimport {\n  Timeline,\n  TimelineConnector,\n  TimelineContent,\n  TimelineDescription,\n  TimelineDot,\n  TimelineItem,\n  TimelineTime,\n  TimelineTitle,\n} from '@/components/ui/timeline'\n\nexport function Example() {\n  return (\n    <Tile tone=\"ink\" className=\"p-5\">\n      <Timeline>\n        <TimelineItem status=\"normal\">\n          <TimelineConnector />\n          <TimelineDot />\n          <TimelineContent>\n            <TimelineTitle>Certificate auto-renewed</TimelineTitle>\n            <TimelineDescription>New certificate valid until 2027-12-20</TimelineDescription>\n            <TimelineTime>03:00</TimelineTime>\n          </TimelineContent>\n        </TimelineItem>\n      </Timeline>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Toolbar",
+  "cnTitle": "工具栏",
+  "category": "actions",
+  "kind": "base-ui",
+  "baseUiSlug": "toolbar",
+  "baseUiPackage": "@base-ui/react/toolbar",
+  "description": {
+    "zh": "一排按钮、分组和分隔线。",
+    "en": "Horizontal bar of buttons, groups, and separators."
+  },
+  "parts": [
+    "Toolbar",
+    "ToolbarButton",
+    "ToolbarGroup",
+    "ToolbarSeparator",
+    "ToolbarLink",
+    "ToolbarInput"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-orientation",
+      "zh": "排列方向",
+      "en": "Layout orientation"
+    }
+  ],
+  "cssVars": []
+}

@@ -1,0 +1,13 @@
+{
+  "code": "W41",
+  "componentName": "SinceLastVisitCard",
+  "name": {
+    "zh": "上次访问至今",
+    "en": "Since Last Visit"
+  },
+  "slots": {
+    "zh": "增量事件胶囊 · 带上次访问标注线的趋势面积图",
+    "en": "Delta event pill · trend area chart with last-visit reference line"
+  },
+  "domain": "charts"
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { TerminalWindow } from '@phosphor-icons/react'
+import { TerminalWindowIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { SiteCopyButton } from '@/docs/components/SiteCopyButton'
@@ -39,7 +39,7 @@ export function CliCommand({ command, className, compact = false }: CliCommandPr
       {!compact && (
         <div className="flex items-center justify-between border-b border-glaze-n0/10 px-3.5 py-2">
           <div className="flex items-center gap-1">
-            <TerminalWindow size={14} className="mr-1.5 text-glaze-n500" />
+            <TerminalWindowIcon size={14} className="mr-1.5 text-glaze-n500" />
             <ToggleGroup
               value={[pm]}
               onValueChange={([next]) => next && setPm(next as Pm)}
@@ -75,7 +75,7 @@ export function CliCommand({ command, className, compact = false }: CliCommandPr
           <SiteCopyButton
             value={fullCommand}
             toastTitle={ui.common.copiedCommandToast}
-            label={ui.common.copyCommandAria}
+            aria-label={ui.common.copyCommandAria}
             variant="dark-surface"
             size="icon"
             className="size-7"

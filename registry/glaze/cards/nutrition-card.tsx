@@ -4,6 +4,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue } from '@/lib/tokens'
 
 export interface NutritionCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
   /** Calories eaten today */
   calories: number

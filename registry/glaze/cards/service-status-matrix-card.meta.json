@@ -1,0 +1,13 @@
+{
+  "code": "F6",
+  "componentName": "ServiceStatusMatrixCard",
+  "name": {
+    "zh": "服务状态",
+    "en": "Service Status Matrix"
+  },
+  "slots": {
+    "zh": "多服务可用性条与状态胶囊",
+    "en": "Per-service uptime strips and status pills"
+  },
+  "domain": "ops"
+}

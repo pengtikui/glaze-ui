@@ -1,0 +1,13 @@
+{
+  "code": "F2",
+  "componentName": "HierarchyCard",
+  "name": {
+    "zh": "层级结构",
+    "en": "Hierarchy Tree"
+  },
+  "slots": {
+    "zh": "根节点 · 多分支节点树",
+    "en": "Root node · branching child node tree"
+  },
+  "domain": "ops"
+}

@@ -1,0 +1,89 @@
+{
+  "title": "NumberField",
+  "cnTitle": "数字输入框",
+  "category": "inputs",
+  "kind": "base-ui",
+  "baseUiSlug": "number-field",
+  "baseUiPackage": "@base-ui/react/number-field",
+  "description": {
+    "zh": "带加减按钮的数字输入框，可设范围和单位。",
+    "en": "Numeric input with increment/decrement controls, bounds, and unit labels."
+  },
+  "parts": [
+    "NumberField",
+    "NumberFieldScrubArea",
+    "NumberFieldLabel",
+    "NumberFieldGroup",
+    "NumberFieldDecrement",
+    "NumberFieldInput",
+    "NumberFieldUnit",
+    "NumberFieldIncrement"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-disabled",
+      "zh": "禁用态",
+      "en": "Present when disabled"
+    },
+    {
+      "attr": "data-scrubbing",
+      "zh": "正在通过指针拖动调节数值",
+      "en": "Present while dragging the scrub area to adjust the value"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "数量、配额、阈值或金额等有步长与边界约束的数值输入",
+      "en": "Numeric inputs with step and boundary constraints such as quantities, quotas, thresholds, or amounts"
+    },
+    {
+      "zh": "需要键盘上下键微调、加减按钮或指针拖动调值（NumberFieldScrubArea）",
+      "en": "Supports arrow-key stepping, +/- buttons, and pointer scrubbing (NumberFieldScrubArea)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "slider",
+      "zh": "关注相对区间拖动，不要求逐位精确输入",
+      "en": "Dragging within a relative range without digit-by-digit precision"
+    },
+    {
+      "slug": "input",
+      "zh": "邮编、编号等只是数字字符的文本",
+      "en": "Digit strings like postal codes or reference numbers"
+    },
+    {
+      "slug": "phone-field",
+      "zh": "手机号",
+      "en": "Phone numbers"
+    },
+    {
+      "slug": "credit-card-field",
+      "zh": "信用卡号、有效期和安全码",
+      "en": "Card number, expiry date, and security code"
+    },
+    {
+      "slug": "time-field",
+      "zh": "填写几点几分，而不是数量",
+      "en": "Entering a time of day instead of an amount"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "↑ / ↓",
+      "zh": "按步长增减数值",
+      "en": "Increment or decrement by one step"
+    },
+    {
+      "key": "Shift + ↑ / Shift + ↓",
+      "zh": "按大步长增减数值",
+      "en": "Increment or decrement by the large step"
+    },
+    {
+      "key": "Home / End",
+      "zh": "分别跳到 min 或 max，需先设置对应的边界",
+      "en": "Jump to min or max if the corresponding bound is set"
+    }
+  ]
+}

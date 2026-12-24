@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { EnvelopeSimple, MagnifyingGlass, MapPin, Minus, Phone, Plus } from '@phosphor-icons/react'
+import { EnvelopeSimpleIcon, MagnifyingGlassIcon, MapPinIcon, MinusIcon, PhoneIcon, PlusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -8,6 +8,7 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/component
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface WorkspaceOrgChartBlockProps extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect'> {
+  /** Heading above the chart, followed by the headcount */
   title?: string
   /** Person at the top; everyone else hangs off `reports` */
   root?: OrgPerson
@@ -26,8 +27,10 @@ export interface OrgPerson {
   /** Department color, inherited by everyone below */
   hue?: Hue
   email?: string
+  /** Extension or phone number */
   phone?: string
   city?: string
+  /** People who report to this person */
   reports?: OrgPerson[]
 }
 
@@ -184,7 +187,7 @@ export function WorkspaceOrgChartBlock({
         </h3>
         <InputGroup surface="white" className="w-full sm:w-56">
           <InputGroupAddon>
-            <MagnifyingGlass size={16} />
+            <MagnifyingGlassIcon size={16} />
           </InputGroupAddon>
           <InputGroupInput
             aria-label="找人"
@@ -240,11 +243,11 @@ export function WorkspaceOrgChartBlock({
         </nav>
         <span className="flex items-center gap-1 rounded-full bg-glaze-n0 p-1 text-glaze-n900">
           <Button size="icon" variant="ghost" className="size-8" aria-label="缩小" disabled={zoom === 0} onClick={() => setZoom(zoom - 1)}>
-            <Minus size={14} />
+            <MinusIcon size={14} />
           </Button>
           <span className="w-11 text-center text-xs tabular-nums">{Math.round(ZOOMS[zoom]! * 100)}%</span>
           <Button size="icon" variant="ghost" className="size-8" aria-label="放大" disabled={zoom === ZOOMS.length - 1} onClick={() => setZoom(zoom + 1)}>
-            <Plus size={14} />
+            <PlusIcon size={14} />
           </Button>
         </span>
       </footer>
@@ -290,7 +293,7 @@ function Branch({ person, depth, hue: inherited }: { person: OrgPerson; depth: n
             onClick={() => onToggle(person.id)}
             className="glaze-hit-area absolute bottom-0 left-1/2 flex h-6 min-w-6 -translate-x-1/2 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 px-1.5 text-xs font-medium text-glaze-n700 shadow-glaze-subtle outline-none [--glaze-hit-size:32px] hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           >
-            {open ? <Minus size={12} weight="bold" /> : `+${headcount(person)}`}
+            {open ? <MinusIcon size={12} weight="bold" /> : `+${headcount(person)}`}
           </button>
         )}
       </div>
@@ -348,19 +351,19 @@ function PersonCard({ person, depth, hue }: { person: OrgPerson; depth: number; 
           <span className="flex flex-col gap-1.5 text-glaze-n700">
             {person.phone && (
               <span className="flex items-center gap-2">
-                <Phone size={16} aria-label="分机" />
+                <PhoneIcon size={16} aria-label="分机" />
                 {person.phone}
               </span>
             )}
             {person.email && (
               <span className="flex items-center gap-2">
-                <EnvelopeSimple size={16} aria-label="邮箱" />
+                <EnvelopeSimpleIcon size={16} aria-label="邮箱" />
                 {person.email}
               </span>
             )}
             {person.city && (
               <span className="flex items-center gap-2">
-                <MapPin size={16} aria-label="城市" />
+                <MapPinIcon size={16} aria-label="城市" />
                 {person.city}
               </span>
             )}

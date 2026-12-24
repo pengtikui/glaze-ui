@@ -1,0 +1,80 @@
+{
+  "title": "SwipeToConfirm",
+  "cnTitle": "滑动确认",
+  "category": "actions",
+  "kind": "base-ui",
+  "baseUiSlug": "button",
+  "baseUiPackage": "@base-ui/react/button",
+  "description": {
+    "zh": "把滑块拖到底才执行，适合付款等操作。",
+    "en": "Track whose thumb must be dragged to the end to run an action."
+  },
+  "parts": [
+    "SwipeToConfirm",
+    "SwipeToConfirmLabel",
+    "SwipeToConfirmThumb"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-status",
+      "zh": "idle、pending、confirmed 或 error",
+      "en": "idle, pending, confirmed, or error"
+    },
+    {
+      "attr": "data-dragging",
+      "zh": "正在拖动",
+      "en": "Present while dragging"
+    },
+    {
+      "attr": "data-variant",
+      "zh": "primary、danger 或 secondary",
+      "en": "primary, danger, or secondary"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用状态",
+      "en": "Present when disabled"
+    }
+  ],
+  "cssVars": [
+    "--swipe-thumb"
+  ],
+  "whenToUse": [
+    {
+      "zh": "手机上的付款、转账、下单等要避免误触的操作",
+      "en": "Payments, transfers, and orders on phones that must not happen by accident"
+    },
+    {
+      "zh": "操作要等服务器返回，需要在原地显示进行中、成功或失败",
+      "en": "Actions that wait for a server and show pending, done, or failed in place"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "hold-button",
+      "zh": "桌面端，或空间只够放一个按钮",
+      "en": "On desktop, or where only a button fits"
+    },
+    {
+      "slug": "alert-dialog",
+      "zh": "要先说明后果再确认",
+      "en": "The consequences need explaining first"
+    },
+    {
+      "slug": "button",
+      "zh": "可以撤销的普通操作",
+      "en": "The action can be undone"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter / Space",
+      "zh": "直接确认",
+      "en": "Confirm"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "滑块直接到位，不播放滑动过程",
+    "en": "The knob jumps into place instead of gliding"
+  }
+}

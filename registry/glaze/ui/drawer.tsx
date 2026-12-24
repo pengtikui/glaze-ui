@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer'
-import { X } from '@phosphor-icons/react'
+import { XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
 
@@ -74,7 +74,7 @@ export function DrawerContent({
                 PRESS_CLASS,
               )}
             >
-              <X size={16} weight="bold" />
+              <XIcon size={16} weight="bold" />
             </DrawerClose>
           )}
         </BaseDrawer.Popup>

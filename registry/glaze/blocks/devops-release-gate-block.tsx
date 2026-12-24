@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { RocketLaunch } from '@phosphor-icons/react'
+import { RocketLaunchIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { BulletTargetCard } from '@/components/cards/bullet-target-card'
 import { MetricCard } from '@/components/cards/metric-card'
@@ -13,6 +13,9 @@ import { HoldButton } from '@/components/ui/hold-button'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
+
+export type DevOpsReleaseGateBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface DevOpsReleaseGateBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -30,17 +33,27 @@ export interface DevOpsReleaseGateBlockProps
   sloBudgetRemaining?: string | number
   /** Canary rollout stage percentages */
   stages?: readonly number[]
+  /** Current canary stage index; pass it together with onStageIndexChange to control it */
+  stageIndex?: number
   /** Canary stage index selected by default */
   defaultStageIndex?: number
+  /** Called with the next stage index when the canary is promoted or restarted */
+  onStageIndexChange?: (stageIndex: number, eventDetails: DevOpsReleaseGateBlockChangeEventDetails) => void
+  /** Rolled-back state; pass it together with onRolledBackChange to control it */
+  rolledBack?: boolean
+  /** Whether the block starts rolled back when it keeps that state itself */
+  defaultRolledBack?: boolean
+  /** Called with the next state when the release is rolled back or the canary restarts */
+  onRolledBackChange?: (rolledBack: boolean, eventDetails: DevOpsReleaseGateBlockChangeEventDetails) => void
   /** SLO gate bullet chart metrics */
   gateMetrics?: readonly BulletItem[]
   /** Release hook delivery and retry config */
   webhook?: ReleaseWebhookConfig
-  /** Called when canary traffic is promoted */
+  /** Called with the new traffic percentage when the canary is promoted */
   onPromote?: (trafficPct: number) => void
-  /** Called when rollback is confirmed with a long press */
+  /** Called with the stable version when rollback is confirmed with a long press */
   onRollback?: (stableVersion: string) => void
-  /** Called when the canary restarts after a rollback */
+  /** Called with the first stage percentage when the canary restarts after a rollback */
   onRestartRollout?: (trafficPct: number) => void
   /** Called when the retry hook now button is clicked */
   onWebhookRetry?: () => void
@@ -86,7 +99,12 @@ export function DevOpsReleaseGateBlock({
   deployFrequency = 14,
   sloBudgetRemaining = 86.4,
   stages = DEFAULT_STAGES,
+  stageIndex: stageIndexProp,
   defaultStageIndex = 1,
+  onStageIndexChange,
+  rolledBack: rolledBackProp,
+  defaultRolledBack = false,
+  onRolledBackChange,
   gateMetrics = DEFAULT_GATE_METRICS,
   webhook = DEFAULT_WEBHOOK,
   onPromote,
@@ -98,10 +116,16 @@ export function DevOpsReleaseGateBlock({
 }: DevOpsReleaseGateBlockProps) {
   const toast = useToast()
   const safeStages = stages.length > 0 ? stages : DEFAULT_STAGES
-  const [stageIdx, setStageIdx] = React.useState(() =>
+  const [stageIdx, setStageIdx] = useControllableState<number, DevOpsReleaseGateBlockChangeEventDetails>(
+    stageIndexProp,
     Math.min(Math.max(0, defaultStageIndex), safeStages.length - 1),
+    onStageIndexChange,
   )
-  const [rolledBack, setRolledBack] = React.useState(false)
+  const [rolledBack, setRolledBack] = useControllableState<boolean, DevOpsReleaseGateBlockChangeEventDetails>(
+    rolledBackProp,
+    defaultRolledBack,
+    onRolledBackChange,
+  )
   const trafficPct = rolledBack ? 0 : (safeStages[stageIdx] ?? safeStages[0])
 
   return (
@@ -113,12 +137,12 @@ export function DevOpsReleaseGateBlock({
       {(title || subtitle) && (
         <div>
           {title && (
-            <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">{subtitle}</p>
           )}
         </div>
       )}
@@ -142,7 +166,7 @@ export function DevOpsReleaseGateBlock({
           label="当前灰度流量"
           value={trafficPct}
           unit="%"
-          icon={<RocketLaunch size={18} weight="duotone" />}
+          icon={<RocketLaunchIcon size={18} weight="duotone" />}
           tone="periwinkle"
           className="min-h-36"
         />
@@ -170,7 +194,7 @@ export function DevOpsReleaseGateBlock({
                 duration={1100}
                 disabled={rolledBack}
                 onConfirm={() => {
-                  setRolledBack(true)
+                  if (!setRolledBack(true, createChangeEventDetails('none'))) return
                   if (onRollback) {
                     onRollback(stableVersion)
                   } else {
@@ -193,10 +217,10 @@ export function DevOpsReleaseGateBlock({
                 <Button
                   size="sm"
                   variant="primary"
-                  onClick={() => {
+                  onClick={(event) => {
                     const initialPct = safeStages[0]
-                    setRolledBack(false)
-                    setStageIdx(0)
+                    if (!setRolledBack(false, createChangeEventDetails('item-press', event))) return
+                    setStageIdx(0, createChangeEventDetails('item-press', event))
                     if (onRestartRollout) {
                       onRestartRollout(initialPct)
                     } else {
@@ -211,10 +235,10 @@ export function DevOpsReleaseGateBlock({
                   size="sm"
                   variant="primary"
                   disabled={stageIdx >= safeStages.length - 1}
-                  onClick={() => {
+                  onClick={(event) => {
                     const next = Math.min(safeStages.length - 1, stageIdx + 1)
                     const nextPct = safeStages[next]
-                    setStageIdx(next)
+                    if (!setStageIdx(next, createChangeEventDetails('item-press', event))) return
                     if (onPromote) {
                       onPromote(nextPct)
                     } else {

@@ -62,13 +62,10 @@ export function TimelineConnector({ className, style, ...props }: React.Componen
 export interface TimelineDotProps extends React.ComponentProps<'span'> {
   /** Overrides the semantic status of the parent TimelineItem */
   status?: Status
-  /** Overrides the dot color (CSS color or variable) */
-  color?: string
 }
 
 export function TimelineDot({
   status: statusProp,
-  color,
   className,
   style,
   children,
@@ -76,7 +73,6 @@ export function TimelineDot({
 }: TimelineDotProps) {
   const ctxStatus = React.useContext(TimelineItemContext)
   const status = statusProp ?? ctxStatus
-  const dotColor = color ?? SEMANTIC_TOKENS[status].dot
 
   if (children) {
     return (
@@ -100,7 +96,7 @@ export function TimelineDot({
       data-slot="timeline-dot"
       size="md"
       className={cn('relative z-10 mt-1 shrink-0', className)}
-      style={{ color: dotColor, ...style }}
+      style={{ color: SEMANTIC_TOKENS[status].dot, ...style }}
       {...props}
     />
   )

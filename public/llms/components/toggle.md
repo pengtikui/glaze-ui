@@ -2,18 +2,85 @@
 
 > Two-state pressable button for actions like bold, favorite, or pin.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/toggle`
+- Import from: `@/components/ui/toggle`
+- Exports: `Toggle`
+- Built on: `@base-ui/react/toggle` ([Base UI docs](https://base-ui.com/react/components/toggle.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/toggle.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/toggle-demo.json
 
-```bash
-npx shadcn@latest add @glaze/toggle
+## Usage
+
+```tsx
+import { TextBIcon, TextItalicIcon } from '@phosphor-icons/react'
+import { Toggle } from '@/components/ui/toggle'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-2.5">
+      <Toggle defaultPressed aria-label="Bold"><TextBIcon size={16} weight="bold" /><span>Bold</span></Toggle>
+      <Toggle aria-label="Italic"><TextItalicIcon size={16} weight="bold" /><span>Italic</span></Toggle>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/toggle.json`
-- **Import Path**: `@/components/ui/toggle`
-- **Exports**: `Toggle`
-- **Base UI Primitive**: `@base-ui/react/toggle` ([Base UI Docs](https://base-ui.com/react/components/toggle))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Controlled
+
+```tsx
+import * as React from 'react'
+import { BookmarkSimpleIcon } from '@phosphor-icons/react'
+import { Toggle } from '@/components/ui/toggle'
+
+export function Example() {
+  const [saved, setSaved] = React.useState(false)
+  return (
+    <Toggle pressed={saved} onPressedChange={setSaved} aria-label="Save">
+      <BookmarkSimpleIcon size={16} weight={saved ? 'fill' : 'regular'} />
+      <span>{saved ? 'Saved' : 'Save'}</span>
+    </Toggle>
+  )
+}
+```
+
+### Disabled states
+
+```tsx
+import { Toggle } from '@/components/ui/toggle'
+
+export function Example() {
+  return (
+    <div className="flex gap-3">
+      <Toggle disabled>Bold</Toggle>
+      <Toggle disabled defaultPressed>Locked</Toggle>
+    </div>
+  )
+}
+```
+
+### Sizes, icon-only, and press scale
+
+size accepts sm or md; pass pressScale={false} to disable press scaling.
+
+```tsx
+import { BookmarkSimpleIcon, SpeakerSlashIcon } from '@phosphor-icons/react'
+import { Toggle } from '@/components/ui/toggle'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <Toggle size="sm" defaultPressed><BookmarkSimpleIcon size={14} /><span>Small</span></Toggle>
+      <Toggle size="md"><BookmarkSimpleIcon size={16} /><span>Default</span></Toggle>
+      <Toggle size="sm" pressScale={false} aria-label="Mute" className="w-9 px-0">
+        <SpeakerSlashIcon size={15} />
+      </Toggle>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,9 +88,9 @@ npx shadcn@latest add @glaze/toggle
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Switch](/llms/components/switch.md) | On/off sliders in settings pages |
-| [ToggleGroup](/llms/components/toggle-group.md) | Multiple related toggle buttons grouped together (alignment, text formatting) |
-| [Button](/llms/components/button.md) | One-shot actions without a persistent pressed state |
+| [Switch](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/switch.md) | On/off sliders in settings pages |
+| [ToggleGroup](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toggle-group.md) | Multiple related toggle buttons grouped together (alignment, text formatting) |
+| [Button](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/button.md) | One-shot actions without a persistent pressed state |
 
 ## Keyboard & Reduced Motion
 
@@ -35,63 +102,16 @@ npx shadcn@latest add @glaze/toggle
 
 ### Toggle
 
-Extends: `React.ComponentProps<typeof BaseToggle>`
+Also takes the props of [Base UI Toggle](https://base-ui.com/react/components/toggle.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size?` | `'sm' \| 'md'` | `'md'` | — |
+| `size?` | `'sm' \| 'md'` | `'md'` | Height: sm 32px, md 40px |
 | `pressScale?` | `boolean` | `true` | Scales down slightly when pressed |
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-pressed` | Present when the toggle is pressed |
 | `data-disabled` | Present when disabled |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Toggle as BaseToggle } from '@base-ui/react/toggle'
-import { cn } from 'cn'
-import { PRESS_CLASS, useIsPopupTrigger } from '@/lib/motion'
-
-export interface ToggleProps extends React.ComponentProps<typeof BaseToggle> {
-  size?: 'sm' | 'md'
-  /** Scales down slightly when pressed */
-  pressScale?: boolean
-}
-
-export function Toggle({
-  size = 'md',
-  pressScale = true,
-  className,
-  disabled,
-  ...props
-}: ToggleProps) {
-  const isPopupTrigger = useIsPopupTrigger()
-  const enablePressScale = !disabled && pressScale && !isPopupTrigger
-
-  return (
-    <BaseToggle
-      data-slot="toggle"
-      data-size={size}
-      disabled={disabled}
-      className={cn(
-        'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full font-medium whitespace-nowrap select-none outline-none',
-        enablePressScale
-          ? PRESS_CLASS
-          : 'transition-[background-color,color] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-        'bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
-        'data-pressed:bg-glaze-inverse data-pressed:text-glaze-on-inverse',
-        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
-        'data-disabled:pointer-events-none data-disabled:opacity-45',
-        size === 'sm' ? 'h-8 px-3 text-xs' : 'h-10 px-4 text-sm',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-```

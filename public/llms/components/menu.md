@@ -2,18 +2,322 @@
 
 > Dropdown menu triggered by a button, with optional search.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/menu`
+- Import from: `@/components/ui/menu`
+- Exports: `Menu`, `MenuFilterProvider`, `useMenuFilter`, `MenuTrigger`, `MenuPortal`, `MenuContent`, `MenuList`, `MenuInput`, `MenuClear`, `MenuEmpty`, `MenuItem`, `MenuLinkItem`, `MenuCheckboxItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuGroup`, `MenuLabel`, `MenuSeparator`, `MenuShortcut`, `MenuSub`, `MenuSubTrigger`, `MenuSubContent`
+- Built on: `@base-ui/react/menu` ([Base UI docs](https://base-ui.com/react/components/menu.md))
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/input`, `@glaze/kbd`, `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/menu.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/menu-demo.json
 
-```bash
-npx shadcn@latest add @glaze/menu
+## Usage
+
+```tsx
+import { CopyIcon, DownloadSimpleIcon, TrashIcon } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuTrigger,
+} from '@/components/ui/menu'
+
+export function Example() {
+  return (
+    <Menu>
+      <MenuTrigger render={<Button variant="secondary">More actions</Button>} />
+      <MenuContent align="end">
+        <MenuItem>
+          <CopyIcon size={15} />
+          Copy config
+          <MenuShortcut>⌘C</MenuShortcut>
+        </MenuItem>
+        <MenuItem>
+          <DownloadSimpleIcon size={15} />
+          Export JSON
+          <MenuShortcut>⌘E</MenuShortcut>
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem variant="danger">
+          <TrashIcon size={15} />
+          Destroy instance
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/menu.json`
-- **Import Path**: `@/components/ui/menu`
-- **Exports**: `Menu`, `MenuFilterProvider`, `useMenuFilter`, `MenuTrigger`, `MenuPortal`, `MenuContent`, `MenuList`, `MenuInput`, `MenuClear`, `MenuEmpty`, `MenuItem`, `MenuLinkItem`, `MenuCheckboxItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuGroup`, `MenuLabel`, `MenuSeparator`, `MenuShortcut`, `MenuSub`, `MenuSubTrigger`, `MenuSubContent`
-- **Base UI Primitive**: `@base-ui/react/menu` ([Base UI Docs](https://base-ui.com/react/components/menu))
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/input`, `@glaze/kbd`, `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Callbacks and disabled items
+
+```tsx
+import { CopyIcon, SparkleIcon, TrashIcon } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
+import { useToast } from '@/components/ui/toast'
+
+export function Example() {
+  const toast = useToast()
+  return (
+    <Menu>
+      <MenuTrigger render={<Button>Deploy</Button>} />
+      <MenuContent align="end">
+        <MenuItem onClick={() => toast({ title: 'URL copied', status: 'normal' })}>
+          <CopyIcon size={15} />
+          Copy URL
+        </MenuItem>
+        <MenuItem disabled>
+          <SparkleIcon size={15} />
+          Roll back to previous version
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem variant="danger" onClick={() => toast({ title: 'Instance destroyed', status: 'error' })}>
+          <TrashIcon size={15} />
+          Destroy instance
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  )
+}
+```
+
+### Placement
+
+Set side and align on MenuContent.
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
+
+export function Example() {
+  return (
+    <div className="flex gap-3">
+      <Menu>
+        <MenuTrigger render={<Button size="sm">Bottom start</Button>} />
+        <MenuContent side="bottom" align="start">
+          <MenuItem>New folder</MenuItem>
+        </MenuContent>
+      </Menu>
+      <Menu>
+        <MenuTrigger render={<Button size="sm">Top center</Button>} />
+        <MenuContent side="top" align="center">
+          <MenuItem>Copy config</MenuItem>
+        </MenuContent>
+      </Menu>
+      <Menu>
+        <MenuTrigger render={<Button size="sm">Right side</Button>} />
+        <MenuContent side="right" align="start">
+          <MenuItem>View details</MenuItem>
+        </MenuContent>
+      </Menu>
+    </div>
+  )
+}
+```
+
+### Groups, checkboxes, and radio items
+
+Organize options using MenuGroup, MenuLabel, MenuCheckboxItem, MenuRadioGroup, and MenuRadioItem; onValueChange receives the same type as value.
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+} from '@/components/ui/menu'
+
+type RefreshInterval = '10s' | '30s' | '5m'
+
+export function Example() {
+  const [showMetric, setShowMetric] = React.useState(true)
+  const [interval, setInterval] = React.useState<RefreshInterval>('30s')
+
+  return (
+    <Menu>
+      <MenuTrigger render={<Button variant="secondary">Dashboard options</Button>} />
+      <MenuContent align="start">
+        <MenuGroup>
+          <MenuLabel>Show</MenuLabel>
+          <MenuCheckboxItem checked={showMetric} onCheckedChange={setShowMetric}>
+            Year-over-year trend
+          </MenuCheckboxItem>
+        </MenuGroup>
+        <MenuSeparator />
+        <MenuGroup>
+          <MenuLabel>Refresh interval</MenuLabel>
+          <MenuRadioGroup value={interval} onValueChange={setInterval}>
+            <MenuRadioItem value="10s">Every 10 sec</MenuRadioItem>
+            <MenuRadioItem value="30s">Every 30 sec</MenuRadioItem>
+            <MenuRadioItem value="5m">Every 5 min</MenuRadioItem>
+          </MenuRadioGroup>
+        </MenuGroup>
+      </MenuContent>
+    </Menu>
+  )
+}
+```
+
+### Nested submenus and links
+
+Build nested menus with MenuSub, MenuSubTrigger, and MenuSubContent; render navigation links with MenuLinkItem.
+
+```tsx
+import { EyeIcon, FolderPlusIcon, ShareNetworkIcon } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuLinkItem,
+  MenuSeparator,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+} from '@/components/ui/menu'
+
+export function Example() {
+  return (
+    <Menu>
+      <MenuTrigger render={<Button variant="secondary">Workspace</Button>} />
+      <MenuContent align="start">
+        <MenuItem><FolderPlusIcon size={15} />New project</MenuItem>
+        <MenuSub>
+          <MenuSubTrigger><ShareNetworkIcon size={15} />Export format</MenuSubTrigger>
+          <MenuSubContent>
+            <MenuItem>Export as CSV</MenuItem>
+            <MenuItem>Export as JSON</MenuItem>
+            <MenuItem>Export as PDF</MenuItem>
+          </MenuSubContent>
+        </MenuSub>
+        <MenuSeparator />
+        <MenuLinkItem href="#examples"><EyeIcon size={15} />View full example</MenuLinkItem>
+      </MenuContent>
+    </Menu>
+  )
+}
+```
+
+### Search menu items
+
+Wrap the Menu in MenuFilterProvider and put items in MenuList; use label on MenuItem to add searchable text such as synonyms.
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  Menu,
+  MenuContent,
+  MenuEmpty,
+  MenuFilterProvider,
+  MenuGroup,
+  MenuInput,
+  MenuItem,
+  MenuLabel,
+  MenuList,
+  MenuSeparator,
+  MenuTrigger,
+} from '@/components/ui/menu'
+
+export function Example() {
+  return (
+    <MenuFilterProvider autoHighlight>
+      <Menu>
+        <MenuTrigger render={<Button variant="secondary">Instance actions</Button>} />
+        <MenuContent align="start" className="min-w-60">
+          <MenuInput aria-label="Search actions" placeholder="Search actions" />
+          <MenuEmpty>No matching action</MenuEmpty>
+          <MenuList>
+            <MenuGroup>
+              <MenuLabel>Run</MenuLabel>
+              <MenuItem>Restart instance</MenuItem>
+              <MenuItem>View metrics</MenuItem>
+              <MenuItem>Open terminal</MenuItem>
+            </MenuGroup>
+            <MenuSeparator />
+            <MenuGroup>
+              <MenuLabel>Configure</MenuLabel>
+              <MenuItem label="Resize scale upgrade">Resize</MenuItem>
+              <MenuItem>Replace system disk</MenuItem>
+              <MenuItem>Create backup</MenuItem>
+              <MenuItem>Connect domain</MenuItem>
+            </MenuGroup>
+            <MenuSeparator />
+            <MenuGroup>
+              <MenuLabel>Billing</MenuLabel>
+              <MenuItem>Renew</MenuItem>
+              <MenuItem variant="danger">Release instance</MenuItem>
+            </MenuGroup>
+          </MenuList>
+        </MenuContent>
+      </Menu>
+    </MenuFilterProvider>
+  )
+}
+```
+
+### Search a submenu only
+
+Wrap MenuSub in MenuFilterProvider; the parent menu stays as it is.
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  Menu,
+  MenuContent,
+  MenuEmpty,
+  MenuFilterProvider,
+  MenuInput,
+  MenuItem,
+  MenuList,
+  MenuSeparator,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+} from '@/components/ui/menu'
+
+const FOLDERS = ['Product docs', 'Contracts', 'Finance reports', 'Hiring', 'Marketing assets', 'Design files', 'Customer files', 'Archive']
+
+export function Example() {
+  return (
+    <Menu>
+      <MenuTrigger render={<Button variant="secondary">File actions</Button>} />
+      <MenuContent align="start">
+        <MenuItem>Rename</MenuItem>
+        <MenuItem>Duplicate</MenuItem>
+        <MenuFilterProvider autoHighlight>
+          <MenuSub>
+            <MenuSubTrigger>Move to folder</MenuSubTrigger>
+            <MenuSubContent>
+              <MenuInput aria-label="Search folders" placeholder="Search folders" />
+              <MenuEmpty>No matching folder</MenuEmpty>
+              <MenuList>
+                {FOLDERS.map((folder) => (
+                  <MenuItem key={folder}>{folder}</MenuItem>
+                ))}
+              </MenuList>
+            </MenuSubContent>
+          </MenuSub>
+        </MenuFilterProvider>
+        <MenuSeparator />
+        <MenuItem variant="danger">Move to trash</MenuItem>
+      </MenuContent>
+    </Menu>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -24,10 +328,10 @@ npx shadcn@latest add @glaze/menu
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Select](/llms/components/select.md) | Picking a value and displaying it on the trigger button |
-| [ContextMenu](/llms/components/context-menu.md) | Right-click menu on canvas items, rows, or cards |
-| [Command](/llms/components/command.md) | Searching pages and commands across the whole app |
-| [Popover](/llms/components/popover.md) | Floating panel containing forms, sliders, or custom rich content |
+| [Select](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/select.md) | Picking a value and displaying it on the trigger button |
+| [ContextMenu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/context-menu.md) | Right-click menu on canvas items, rows, or cards |
+| [Command](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/command.md) | Searching pages and commands across the whole app |
+| [Popover](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/popover.md) | Floating panel containing forms, sliders, or custom rich content |
 
 ## Keyboard & Reduced Motion
 
@@ -45,58 +349,35 @@ npx shadcn@latest add @glaze/menu
 
 ### Menu
 
-Extends: `React.ComponentProps<typeof BaseMenu.Root>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.Root](https://base-ui.com/react/components/menu.md).
 
 ### MenuFilterProvider
 
-Extends: `React.ComponentProps<typeof BaseMenu.FilterProvider>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.FilterProvider](https://base-ui.com/react/components/menu.md).
 
 ### useMenuFilter
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### MenuTrigger
 
-Extends: `React.ComponentProps<typeof BaseMenu.Trigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.Trigger](https://base-ui.com/react/components/menu.md).
 
 ### MenuPortal
 
-Extends: `React.ComponentProps<typeof BaseMenu.Portal>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.Portal](https://base-ui.com/react/components/menu.md).
 
 ### MenuContent
 
-Extends: `React.ComponentProps<typeof BaseMenu.Popup>, Pick<
-      MenuPositionerProps,
-      | 'side'
-      | 'sideOffset'
-      | 'align'
-      | 'alignOffset'
-      | 'anchor'
-      | 'collisionPadding'
-      | 'collisionAvoidance'
-      | 'sticky'
-      | 'positionMethod'
-    >`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.Popup](https://base-ui.com/react/components/menu.md), `MenuPositioner` (this page). Narrowed as `React.ComponentProps<typeof BaseMenu.Popup>, Pick< MenuPositionerProps, \| 'side' \| 'sideOffset' \| 'align' \| 'alignOffset' \| 'anchor' \| 'collisionPadding' \| 'collisionAvoidance' \| 'sticky' \| 'positionMethod' >`.
 
 ### MenuList
 
-Extends: `React.ComponentProps<typeof BaseMenu.List>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.List](https://base-ui.com/react/components/menu.md).
 
 ### MenuInput
 
-Extends: `Omit<React.ComponentProps<typeof BaseMenu.Input>, 'className'>`
+Also takes the props of [Base UI Menu.Input](https://base-ui.com/react/components/menu.md). Narrowed as `Omit<React.ComponentProps<typeof BaseMenu.Input>, 'className'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -104,19 +385,15 @@ Extends: `Omit<React.ComponentProps<typeof BaseMenu.Input>, 'className'>`
 
 ### MenuClear
 
-Extends: `React.ComponentProps<typeof BaseMenu.Clear>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.Clear](https://base-ui.com/react/components/menu.md).
 
 ### MenuEmpty
 
-Extends: `React.ComponentProps<typeof BaseMenu.Empty>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.Empty](https://base-ui.com/react/components/menu.md).
 
 ### MenuItem
 
-Extends: `React.ComponentProps<typeof BaseMenu.Item>`
+Also takes the props of [Base UI Menu.Item](https://base-ui.com/react/components/menu.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -124,80 +401,49 @@ Extends: `React.ComponentProps<typeof BaseMenu.Item>`
 
 ### MenuLinkItem
 
-Extends: `React.ComponentProps<typeof BaseMenu.LinkItem>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.LinkItem](https://base-ui.com/react/components/menu.md).
 
 ### MenuCheckboxItem
 
-Extends: `React.ComponentProps<typeof BaseMenu.CheckboxItem>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.CheckboxItem](https://base-ui.com/react/components/menu.md).
 
 ### MenuRadioGroup
 
-Extends: `BaseMenu.RadioGroup.Props<Value>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.RadioGroup](https://base-ui.com/react/components/menu.md).
 
 ### MenuRadioItem
 
-Extends: `React.ComponentProps<typeof BaseMenu.RadioItem>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.RadioItem](https://base-ui.com/react/components/menu.md).
 
 ### MenuGroup
 
-Extends: `React.ComponentProps<typeof BaseMenu.Group>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.Group](https://base-ui.com/react/components/menu.md).
 
 ### MenuLabel
 
-Extends: `React.ComponentProps<typeof BaseMenu.GroupLabel>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.GroupLabel](https://base-ui.com/react/components/menu.md).
 
 ### MenuSeparator
 
-Extends: `React.ComponentProps<typeof BaseMenu.Separator>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.Separator](https://base-ui.com/react/components/menu.md).
 
 ### MenuShortcut
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### MenuSub
 
-Extends: `React.ComponentProps<typeof BaseMenu.SubmenuRoot>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.SubmenuRoot](https://base-ui.com/react/components/menu.md).
 
 ### MenuSubTrigger
 
-Extends: `React.ComponentProps<typeof BaseMenu.SubmenuTrigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.SubmenuTrigger](https://base-ui.com/react/components/menu.md).
 
 ### MenuSubContent
 
-Extends: `React.ComponentProps<typeof BaseMenu.Popup>, Pick<
-      MenuPositionerProps,
-      | 'side'
-      | 'sideOffset'
-      | 'align'
-      | 'alignOffset'
-      | 'anchor'
-      | 'collisionPadding'
-      | 'collisionAvoidance'
-      | 'sticky'
-      | 'positionMethod'
-    >`
+Also takes the props of [Base UI Menu.Popup](https://base-ui.com/react/components/menu.md), `MenuPositioner` (this page). Narrowed as `React.ComponentProps<typeof BaseMenu.Popup>, Pick< MenuPositionerProps, \| 'side' \| 'sideOffset' \| 'align' \| 'alignOffset' \| 'anchor' \| 'collisionPadding' \| 'collisionAvoidance' \| 'sticky' \| 'positionMethod' >`.
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -210,328 +456,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--transform-origin`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Menu as BaseMenu } from '@base-ui/react/menu'
-import { CaretRight, Check, MagnifyingGlass, X } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { InputGroup, InputGroupAddon } from '@/components/ui/input'
-import { Kbd, type KbdProps } from '@/components/ui/kbd'
-import { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
-
-type MenuPositionerProps = React.ComponentProps<typeof BaseMenu.Positioner>
-
-export interface MenuContentProps
-  extends React.ComponentProps<typeof BaseMenu.Popup>,
-    Pick<
-      MenuPositionerProps,
-      | 'side'
-      | 'sideOffset'
-      | 'align'
-      | 'alignOffset'
-      | 'anchor'
-      | 'collisionPadding'
-      | 'collisionAvoidance'
-      | 'sticky'
-      | 'positionMethod'
-    > {}
-
-export interface MenuItemProps extends React.ComponentProps<typeof BaseMenu.Item> {
-  /** `danger` for destructive actions such as delete */
-  variant?: 'default' | 'danger'
-}
-
-const ITEM_BASE =
-  'flex cursor-pointer items-center gap-2 rounded-item px-3 py-2 text-sm font-medium text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50 data-disabled:pointer-events-none data-disabled:opacity-40 [&>svg]:shrink-0 [&>svg]:opacity-75'
-
-const ITEM_DANGER = 'text-glaze-coral-700 data-highlighted:bg-glaze-coral-100'
-
-const INDICATOR_BOX =
-  'inline-flex h-4 w-4 shrink-0 items-center justify-center text-glaze-accent-700'
-
-export function Menu(props: React.ComponentProps<typeof BaseMenu.Root>) {
-  return <BaseMenu.Root {...props} />
-}
-
-/**
- * Makes the wrapped Menu, MenuSub, MenubarMenu or ContextMenuSub searchable. Inside it, the content
- * holds a MenuInput, a MenuEmpty and a MenuList with the items. Submenus stay plain unless they get
- * their own provider. Base UI marks filtering as preview, so its API may still change.
- */
-export function MenuFilterProvider(props: React.ComponentProps<typeof BaseMenu.FilterProvider>) {
-  return <BaseMenu.FilterProvider {...props} />
-}
-
-/** Locale-aware `contains`, `startsWith` and `endsWith` for a custom `filter`. */
-export const useMenuFilter = BaseMenu.useFilter
-
-export function MenuTrigger(props: React.ComponentProps<typeof BaseMenu.Trigger>) {
-  return (
-    <PopupTriggerScope>
-      <BaseMenu.Trigger data-slot="menu-trigger" {...props} />
-    </PopupTriggerScope>
-  )
-}
-
-export function MenuPortal(props: React.ComponentProps<typeof BaseMenu.Portal>) {
-  return <BaseMenu.Portal data-slot="menu-portal" {...props} />
-}
-
-/** Menu panel; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */
-export function MenuContent({
-  className,
-  side = 'bottom',
-  sideOffset = 8,
-  align = 'start',
-  alignOffset,
-  anchor,
-  collisionPadding,
-  collisionAvoidance,
-  sticky,
-  positionMethod,
-  ...props
-}: MenuContentProps) {
-  return (
-    <BaseMenu.Portal>
-      <BaseMenu.Positioner
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        anchor={anchor}
-        collisionPadding={collisionPadding}
-        collisionAvoidance={collisionAvoidance}
-        sticky={sticky}
-        positionMethod={positionMethod}
-        className="z-50"
-      >
-        <BaseMenu.Popup
-          data-slot="menu-content"
-          className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'min-w-50 p-1.5', className)}
-          {...props}
-        />
-      </BaseMenu.Positioner>
-    </BaseMenu.Portal>
-  )
-}
-
-/** Holds the items of a searchable menu and scrolls when they do not fit. */
-export function MenuList({ className, ...props }: React.ComponentProps<typeof BaseMenu.List>) {
-  return (
-    <BaseMenu.List
-      data-slot="menu-list"
-      className={cn(
-        'max-h-70 overflow-y-auto outline-none',
-        // Separators would dangle once the items or groups around them have no matches
-        '[&:has(>[role=group][hidden])>[role=separator]]:hidden',
-        '[&>[role=separator]:first-child]:hidden [&>[role=separator]:last-child]:hidden [&>[role=separator]+[role=separator]]:hidden',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export interface MenuInputProps
-  extends Omit<React.ComponentProps<typeof BaseMenu.Input>, 'className'> {
-  /** Goes on the input shell */
-  className?: string
-}
-
-/** Search box at the top of the menu, with a clear button. Give it an `aria-label`. */
-export function MenuInput({ className, ...props }: MenuInputProps) {
-  return (
-    <InputGroup data-slot="menu-input" size="sm" className={cn('mb-1.5 px-3', className)}>
-      <InputGroupAddon>
-        <MagnifyingGlass size={15} />
-      </InputGroupAddon>
-      <BaseMenu.Input
-        data-slot="menu-input-control"
-        className="h-full w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500"
-        {...props}
-      />
-      <InputGroupAddon align="inline-end">
-        <MenuClear />
-      </InputGroupAddon>
-    </InputGroup>
-  )
-}
-
-/** Clears the search text; shown only while there is text. */
-export function MenuClear({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseMenu.Clear>) {
-  return (
-    <BaseMenu.Clear
-      data-slot="menu-clear"
-      className={cn(
-        'glaze-hit-area inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900',
-        className,
-      )}
-      {...props}
-    >
-      {children ?? <X size={14} weight="bold" />}
-    </BaseMenu.Clear>
-  )
-}
-
-/** Message shown when no item matches the search text. */
-export function MenuEmpty({ className, ...props }: React.ComponentProps<typeof BaseMenu.Empty>) {
-  return (
-    <BaseMenu.Empty
-      data-slot="menu-empty"
-      className={cn('px-3 py-5 text-center text-sm text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-
-export function MenuItem({ className, variant = 'default', ...props }: MenuItemProps) {
-  return (
-    <BaseMenu.Item
-      data-slot="menu-item"
-      data-variant={variant}
-      className={cn(ITEM_BASE, variant === 'danger' && ITEM_DANGER, className)}
-      {...props}
-    />
-  )
-}
-
-export function MenuLinkItem({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseMenu.LinkItem>) {
-  return (
-    <BaseMenu.LinkItem data-slot="menu-link-item" className={cn(ITEM_BASE, className)} {...props} />
-  )
-}
-
-export function MenuCheckboxItem({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseMenu.CheckboxItem>) {
-  return (
-    <BaseMenu.CheckboxItem
-      data-slot="menu-checkbox-item"
-      className={cn(ITEM_BASE, className)}
-      {...props}
-    >
-      <span className={INDICATOR_BOX}>
-        <BaseMenu.CheckboxItemIndicator>
-          <Check size={14} weight="bold" />
-        </BaseMenu.CheckboxItemIndicator>
-      </span>
-      {children}
-    </BaseMenu.CheckboxItem>
-  )
-}
-
-/** Single-choice group; `onValueChange` receives the same type as `value`. */
-export function MenuRadioGroup<Value = any>(props: BaseMenu.RadioGroup.Props<Value>) {
-  return <BaseMenu.RadioGroup data-slot="menu-radio-group" {...props} />
-}
-
-export function MenuRadioItem({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseMenu.RadioItem>) {
-  return (
-    <BaseMenu.RadioItem data-slot="menu-radio-item" className={cn(ITEM_BASE, className)} {...props}>
-      <span className={INDICATOR_BOX}>
-        <BaseMenu.RadioItemIndicator>
-          <span className="block h-2 w-2 rounded-full bg-current" />
-        </BaseMenu.RadioItemIndicator>
-      </span>
-      {children}
-    </BaseMenu.RadioItem>
-  )
-}
-
-export function MenuGroup(props: React.ComponentProps<typeof BaseMenu.Group>) {
-  return <BaseMenu.Group data-slot="menu-group" {...props} />
-}
-
-export function MenuLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseMenu.GroupLabel>) {
-  return (
-    <BaseMenu.GroupLabel
-      data-slot="menu-label"
-      className={cn('px-3 pt-2 pb-1 text-xs font-medium text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-
-export function MenuSeparator({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseMenu.Separator>) {
-  return (
-    <BaseMenu.Separator
-      data-slot="menu-separator"
-      className={cn('my-1 h-px bg-glaze-n150', className)}
-      {...props}
-    />
-  )
-}
-
-export function MenuShortcut({ className, ...props }: KbdProps) {
-  return (
-    <Kbd
-      data-slot="menu-shortcut"
-      variant="ghost"
-      className={cn('ml-auto pl-1 font-medium', className)}
-      {...props}
-    />
-  )
-}
-
-export function MenuSub(props: React.ComponentProps<typeof BaseMenu.SubmenuRoot>) {
-  return <BaseMenu.SubmenuRoot {...props} />
-}
-
-export function MenuSubTrigger({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseMenu.SubmenuTrigger>) {
-  return (
-    <BaseMenu.SubmenuTrigger
-      data-slot="menu-sub-trigger"
-      className={cn(ITEM_BASE, 'data-popup-open:bg-glaze-n50', className)}
-      {...props}
-    >
-      {children}
-      <CaretRight size={14} weight="bold" className="ml-auto text-glaze-n500" />
-    </BaseMenu.SubmenuTrigger>
-  )
-}
-
-export function MenuSubContent({
-  side = 'right',
-  align = 'start',
-  sideOffset = 4,
-  alignOffset = -6,
-  ...props
-}: MenuContentProps) {
-  return (
-    <MenuContent
-      data-slot="menu-sub-content"
-      side={side}
-      align={align}
-      sideOffset={sideOffset}
-      alignOffset={alignOffset}
-      {...props}
-    />
-  )
-}
-```

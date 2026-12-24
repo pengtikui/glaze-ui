@@ -1,0 +1,48 @@
+{
+  "title": "Pagination",
+  "cnTitle": "分页",
+  "category": "navigation",
+  "kind": "primitive",
+  "description": {
+    "zh": "独立的胶囊页码导航，支持首页、末页与省略折叠。",
+    "en": "Standalone pill pagination with first, last, and ellipsis truncation."
+  },
+  "parts": [
+    "Pagination",
+    "PaginationContent",
+    "PaginationItem",
+    "PaginationLink",
+    "PaginationPrevious",
+    "PaginationNext",
+    "PaginationFirst",
+    "PaginationLast",
+    "PaginationEllipsis",
+    "getPaginationRange"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-size",
+      "zh": "页码尺寸（sm | md）",
+      "en": "Page item size (sm | md)"
+    },
+    {
+      "attr": "data-active",
+      "zh": "当前激活页码",
+      "en": "Present on the active page item"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "后端分页的列表、搜索结果或商品卡片墙，明确展示页码与跳转",
+      "en": "Server-paginated lists, search results, or card grids with explicit page numbers and navigation"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "data-table",
+      "zh": "内置排序、筛选、分页和批量操作的完整数据表格",
+      "en": "Full-featured data table with built-in sorting, filtering, pagination, and bulk actions"
+    }
+  ]
+}

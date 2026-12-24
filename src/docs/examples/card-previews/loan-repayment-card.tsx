@@ -1,4 +1,4 @@
-import { House } from '@phosphor-icons/react'
+import { HouseIcon } from '@phosphor-icons/react'
 import { LoanRepaymentCard } from '@/components/cards/loan-repayment-card'
 import { ItemIcon } from '@/components/ui/item-icon'
 import type { CardPreview } from '@/docs/examples/types'
@@ -8,7 +8,7 @@ const preview: CardPreview = () => (
     title="公寓贷款"
     icon={
       <ItemIcon>
-        <House weight="fill" />
+        <HouseIcon weight="fill" />
       </ItemIcon>
     }
     terms="等额本息 · 年利率 3.25%"

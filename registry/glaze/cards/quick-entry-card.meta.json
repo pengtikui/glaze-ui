@@ -1,0 +1,13 @@
+{
+  "code": "S8",
+  "componentName": "QuickEntryCard",
+  "name": {
+    "zh": "快捷入口",
+    "en": "Quick Entry"
+  },
+  "slots": {
+    "zh": "图标或平台徽章 · 标题 · 角标 · 跳转箭头",
+    "en": "Icon or platform badge · title · count badge · arrow"
+  },
+  "domain": "controls"
+}

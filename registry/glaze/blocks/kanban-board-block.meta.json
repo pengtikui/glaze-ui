@@ -1,0 +1,27 @@
+{
+  "exportName": "KanbanBoardBlock",
+  "title": {
+    "zh": "任务看板",
+    "en": "Drag-and-Drop Kanban Board"
+  },
+  "category": "workspace",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "可拖拽的多列任务看板。",
+    "en": "Drag-and-drop multi-column task board."
+  },
+  "highlights": [
+    {
+      "zh": "卡片跨列拖拽 + 泳道整列重排",
+      "en": "Cross-column card dragging and whole-lane reordering"
+    },
+    {
+      "zh": "WIP 上限预警与故事点汇总",
+      "en": "WIP limit warnings and story point totals"
+    },
+    {
+      "zh": "键盘可达的拖拽与取消回滚",
+      "en": "Keyboard-accessible drag with cancel and rollback"
+    }
+  ]
+}

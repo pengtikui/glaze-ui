@@ -1,0 +1,13 @@
+{
+  "code": "T30",
+  "componentName": "ReviewSummaryCard",
+  "name": {
+    "zh": "评价汇总",
+    "en": "Review Summary"
+  },
+  "slots": {
+    "zh": "平均分 · 五档评分分布 · 高频关键词",
+    "en": "Average score · distribution of five ratings · frequent keywords"
+  },
+  "domain": "commerce"
+}

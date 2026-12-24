@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { DownloadSimple } from '@phosphor-icons/react'
+import { DownloadSimpleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { AssetAllocationCard, type AllocationAsset } from '@/components/cards/asset-allocation-card'
 import { BankCardCard, type BankCardCardProps } from '@/components/cards/bank-card-card'
@@ -183,13 +183,13 @@ function HoldingsTile({
   return (
     <Tile tone="white" size="l" className="justify-start gap-3">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[17px] leading-[24px] font-bold">持仓明细</span>
-        <span className="shrink-0 text-[12px] leading-[16px] text-glaze-n600">
+        <span className="text-base leading-6 font-semibold">持仓明细</span>
+        <span className="shrink-0 text-xs leading-4 text-glaze-n600">
           {holdings.length} 只 · 单位 {currency}
         </span>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_86px_86px] gap-x-2 sm:gap-x-3 px-2.5 text-[12px] leading-[16px] font-semibold text-glaze-n600 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]">
+      <div className="grid grid-cols-[minmax(0,1fr)_86px_86px] gap-x-2 sm:gap-x-3 px-2.5 text-xs leading-4 font-medium text-glaze-n600 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]">
         <span>标的 / 持仓</span>
         <span className="text-right">市值</span>
         <span className="text-right">浮动盈亏</span>
@@ -205,7 +205,7 @@ function HoldingsTile({
               <button
                 type="button"
                 onClick={() => onSelect(holding)}
-                className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_86px_86px] items-center gap-x-2 sm:gap-x-3 rounded-control px-2.5 py-2 text-left outline-none transition-colors hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]"
+                className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_86px_86px] items-center gap-x-2 sm:gap-x-3 rounded-control px-2.5 py-2 text-left outline-none transition-colors hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <span
@@ -214,25 +214,25 @@ function HoldingsTile({
                     style={{ backgroundColor: `var(--glaze-${holding.hue}-500)` }}
                   />
                   <span className="flex min-w-0 flex-col">
-                    <span className="truncate text-[14px] leading-[20px] font-bold text-glaze-n900">{holding.name}</span>
-                    <span className="truncate font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">
+                    <span className="truncate text-sm leading-5 font-semibold text-glaze-n900">{holding.name}</span>
+                    <span className="truncate font-glaze-mono text-xs leading-4 text-glaze-n600">
                       {holding.symbol}
                       <span className="max-sm:hidden"> · {holding.quantity}</span>
                     </span>
                   </span>
                 </span>
-                <span className="truncate text-right font-glaze-mono text-[14px] leading-[20px] font-bold text-glaze-n900 tabular-nums">
+                <span className="truncate text-right font-glaze-mono text-sm leading-5 font-semibold text-glaze-n900 tabular-nums">
                   {holding.marketValue}
                 </span>
                 <span className="flex min-w-0 flex-col items-end" style={{ color: ink }}>
-                  <span className="truncate font-glaze-mono text-[14px] leading-[20px] font-bold tabular-nums">{holding.pnl}</span>
-                  <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold tabular-nums">
+                  <span className="truncate font-glaze-mono text-sm leading-5 font-semibold tabular-nums">{holding.pnl}</span>
+                  <span className="font-glaze-mono text-xs leading-4 font-medium tabular-nums">
                     {rising ? '+' : ''}
                     {holding.pnlPct.toFixed(2)}%
                   </span>
                 </span>
                 <span className="hidden flex-col items-end gap-1 sm:flex">
-                  <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n900 tabular-nums">
+                  <span className="font-glaze-mono text-xs leading-4 font-medium text-glaze-n900 tabular-nums">
                     {holding.weight.toFixed(1)}%
                   </span>
                   <span className="h-1.5 w-full overflow-hidden rounded-full bg-glaze-n50">
@@ -278,8 +278,8 @@ export function PortfolioOverviewBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
-          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
+          <span className="font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">{title}</span>
+          {subtitle && <span className="text-sm leading-5 text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <SegmentedControl
@@ -299,7 +299,7 @@ export function PortfolioOverviewBlock({
               else toast({ title: '对账单已生成', description: `${account.label} · 近 30 日`, status: 'normal' })
             }}
           >
-            <DownloadSimple size={14} weight="bold" />
+            <DownloadSimpleIcon size={14} weight="bold" />
             <span>导出对账单</span>
           </Button>
         </div>

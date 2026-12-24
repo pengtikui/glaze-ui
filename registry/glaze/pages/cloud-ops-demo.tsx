@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ChartBar, GitBranch, Graph, Siren } from '@phosphor-icons/react'
+import { ChartBarIcon, GitBranchIcon, GraphIcon, SirenIcon } from '@phosphor-icons/react'
 import { DevOpsReleaseGateBlock } from '@/components/blocks/devops-release-gate-block'
 import { OpsCicdConsoleBlock } from '@/components/blocks/ops-cicd-console-block'
 import { OpsIncidentCommandBlock } from '@/components/blocks/ops-incident-command-block'
@@ -109,10 +109,10 @@ export function CloudOpsDemoPage() {
             value={view}
             onValueChange={setView}
             options={[
-              { value: 'overview', label: '集群总览', icon: <ChartBar size={14} weight="bold" /> },
-              { value: 'incidents', label: '故障指挥', icon: <Siren size={14} weight="bold" /> },
-              { value: 'release', label: '发布与流水线', icon: <GitBranch size={14} weight="bold" /> },
-              { value: 'topology', label: '服务拓扑', icon: <Graph size={14} weight="bold" /> },
+              { value: 'overview', label: '集群总览', icon: <ChartBarIcon size={14} weight="bold" /> },
+              { value: 'incidents', label: '故障指挥', icon: <SirenIcon size={14} weight="bold" /> },
+              { value: 'release', label: '发布与流水线', icon: <GitBranchIcon size={14} weight="bold" /> },
+              { value: 'topology', label: '服务拓扑', icon: <GraphIcon size={14} weight="bold" /> },
             ]}
           />
         </div>
@@ -205,6 +205,7 @@ export function CloudOpsDemoPage() {
           <IncidentLogCard
             tone="white"
             title="告警记录"
+            range="近 24 小时"
             incidents={[
               { id: 'INC-409', title: '亚太边缘缓存命中率短暂下降', service: 'CDN Edge', status: 'warning', statusLabel: '已自愈', time: '28 分钟前' },
               { id: 'INC-408', title: 'Worker-04 CPU 触发弹性扩容', service: 'Queue Pool', status: 'info', statusLabel: '扩容完成', time: '2 小时前' },

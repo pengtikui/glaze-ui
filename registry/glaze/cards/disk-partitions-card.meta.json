@@ -1,0 +1,13 @@
+{
+  "code": "T8",
+  "componentName": "DiskPartitionsCard",
+  "name": {
+    "zh": "磁盘分区",
+    "en": "Disk Partitions"
+  },
+  "slots": {
+    "zh": "多卷 Meter · 挂载路径",
+    "en": "Per-volume Meters · mount paths"
+  },
+  "domain": "ops"
+}

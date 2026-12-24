@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "matrix-code-demo",
+  "type": "registry:component",
+  "title": "MatrixCode examples",
+  "description": "Usage examples for MatrixCode: basic usage; Three formats.",
+  "registryDependencies": [
+    "@glaze/matrix-code",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "data"
+  ],
+  "files": [
+    {
+      "path": "examples/matrix-code/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/matrix-code/usage.tsx",
+      "content": "import { MatrixCode } from '@/components/ui/matrix-code'\n\nexport function Example() {\n  return <MatrixCode value=\"LOT 2612-A07 EXP 2028-06\" aria-label=\"Medicine batch number\" />\n}\n"
+    },
+    {
+      "path": "examples/matrix-code/formats.tsx",
+      "type": "registry:component",
+      "target": "components/examples/matrix-code/formats.tsx",
+      "content": "import { MatrixCode, type MatrixCodeFormat } from '@/components/ui/matrix-code'\n\nconst FORMATS: { format: MatrixCodeFormat; label: string; value: string }[] = [\n  { format: 'data-matrix', label: 'Part label', value: 'PN 48210-B SN 0093417' },\n  { format: 'aztec', label: 'Train ticket', value: 'G1024 SHH BJN 1224 06C' },\n  { format: 'pdf417', label: 'Boarding pass', value: 'MU5105 PVG PEK 24DEC 12A' },\n]\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-end justify-center gap-8\">\n      {FORMATS.map(({ format, label, value }) => (\n        <div key={format} className=\"flex flex-col items-center gap-2\">\n          <MatrixCode\n            format={format}\n            value={value}\n            aria-label={label}\n            className={format === 'pdf417' ? 'w-60' : 'size-28'}\n          />\n          <span className=\"text-xs text-glaze-n600\">{label}</span>\n        </div>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "code": "S44",
+  "componentName": "ReadingProgressCard",
+  "name": {
+    "zh": "在读书籍",
+    "en": "Reading Progress"
+  },
+  "slots": {
+    "zh": "封面 · 书名与作者 · 页数进度 · 剩余时间",
+    "en": "Cover · title and author · page progress · time left"
+  },
+  "domain": "learning"
+}

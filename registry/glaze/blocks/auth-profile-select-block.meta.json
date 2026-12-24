@@ -1,0 +1,27 @@
+{
+  "exportName": "AuthProfileSelectBlock",
+  "title": {
+    "zh": "选择账号",
+    "en": "Profile Picker"
+  },
+  "category": "auth",
+  "tone": "sky-dark",
+  "description": {
+    "zh": "家庭共用设备的账号选择与密码。",
+    "en": "Choose a profile on a shared device and enter its PIN."
+  },
+  "highlights": [
+    {
+      "zh": "四位密码，填满自动核对",
+      "en": "Four-digit PIN checked when complete"
+    },
+    {
+      "zh": "试错三次锁定 30 秒",
+      "en": "Locks for 30 seconds after three wrong tries"
+    },
+    {
+      "zh": "访客模式",
+      "en": "Guest mode"
+    }
+  ]
+}

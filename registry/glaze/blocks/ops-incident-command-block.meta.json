@@ -1,0 +1,27 @@
+{
+  "exportName": "OpsIncidentCommandBlock",
+  "title": {
+    "zh": "故障响应与值班中心",
+    "en": "Incident Command & On-Call Hub"
+  },
+  "category": "ops",
+  "tone": "coral",
+  "description": {
+    "zh": "主备值班呼出、告警记录、实时过滤日志流与证书到期监控。",
+    "en": "On-call paging, incident log, live filtered log stream, and SSL expiry monitoring."
+  },
+  "highlights": [
+    {
+      "zh": "主备值班交班倒计时与一键呼出",
+      "en": "Primary/backup rotation countdown with one-click paging"
+    },
+    {
+      "zh": "深色实时日志流按级别筛选暂停",
+      "en": "Dark live log stream with level filters and pause toggle"
+    },
+    {
+      "zh": "告警确认/恢复状态即时联动",
+      "en": "Instant incident acknowledge and resolve state sync"
+    }
+  ]
+}

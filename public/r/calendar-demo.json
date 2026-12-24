@@ -1,0 +1,96 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-demo",
+  "type": "registry:component",
+  "title": "Calendar examples",
+  "description": "Usage examples for Calendar: basic usage; Date range; Presets; Multiple dates; Month and year dropdowns; Date picker; Disabled dates; Colors and sizes; Week numbers and locales; Custom day cells; Form integration; Navigation layout and display options.",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "date-fns"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/calendar",
+    "@glaze/form",
+    "@glaze/popover",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "datetime"
+  ],
+  "files": [
+    {
+      "path": "examples/calendar/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/calendar/usage.tsx",
+      "content": "import * as React from 'react'\nimport { format, startOfToday } from 'date-fns'\n\nimport { Button } from '@/components/ui/button'\nimport { Calendar } from '@/components/ui/calendar'\n\nexport function CalendarExample() {\n  const today = startOfToday()\n  const [date, setDate] = React.useState<Date | undefined>(today)\n  const [month, setMonth] = React.useState<Date>(today)\n\n  return (\n    <Calendar\n      mode=\"single\"\n      selected={date}\n      onSelect={setDate}\n      month={month}\n      onMonthChange={setMonth}\n      footer={\n        <div className=\"flex items-center justify-between gap-3\">\n          <span>{date ? format(date, 'EEEE, MMM d, yyyy') : 'None'}</span>\n          <Button size=\"sm\" variant=\"secondary\" onClick={() => { setDate(today); setMonth(today) }}>\n            Today\n          </Button>\n        </div>\n      }\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/calendar/date-range.tsx",
+      "type": "registry:component",
+      "target": "components/examples/calendar/date-range.tsx",
+      "content": "import * as React from 'react'\nimport { addDays, differenceInCalendarDays, format, startOfToday } from 'date-fns'\nimport { Calendar, type DateRange } from '@/components/ui/calendar'\n\nexport function DateRangeExample() {\n  const today = startOfToday()\n  const [range, setRange] = React.useState<DateRange | undefined>({\n    from: addDays(today, 2),\n    to: addDays(today, 11),\n  })\n\n  const days =\n    range?.from && range?.to ? differenceInCalendarDays(range.to, range.from) + 1 : 0\n\n  return (\n    <Calendar\n      mode=\"range\"\n      numberOfMonths={2}\n      accent=\"accent\"\n      selected={range}\n      onSelect={setRange}\n      footer={\n        range?.from && range?.to\n          ? `${format(range.from, 'yyyy/MM/dd')} → ${format(range.to, 'yyyy/MM/dd')} (${days} days)`\n          : 'Select dates'\n      }\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/calendar/presets-range.tsx",
+      "type": "registry:component",
+      "target": "components/examples/calendar/presets-range.tsx",
+      "content": "import * as React from 'react'\nimport { endOfMonth, startOfMonth, startOfToday, subDays } from 'date-fns'\nimport { Calendar, type DateRange } from '@/components/ui/calendar'\n\nexport function PresetsCalendarExample() {\n  const today = startOfToday()\n  const [range, setRange] = React.useState<DateRange | undefined>({\n    from: subDays(today, 6),\n    to: today,\n  })\n  const [month, setMonth] = React.useState(today)\n\n  const applyPreset = (from: Date, to: Date) => {\n    setRange({ from, to })\n    setMonth(from)\n  }\n\n  return (\n    <div className=\"flex rounded-tile bg-glaze-n0 p-4 gap-4\">\n      <div className=\"flex flex-col gap-1.5\">\n        <button onClick={() => applyPreset(subDays(today, 6), today)}>Last 7 days</button>\n        <button onClick={() => applyPreset(subDays(today, 29), today)}>Last 30 days</button>\n        <button onClick={() => applyPreset(startOfMonth(today), endOfMonth(today))}>This month</button>\n      </div>\n      <Calendar\n        surface=\"embedded\"\n        accent=\"accent\"\n        mode=\"range\"\n        numberOfMonths={2}\n        month={month}\n        onMonthChange={setMonth}\n        selected={range}\n        onSelect={setRange}\n      />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/calendar/multiple-dates.tsx",
+      "type": "registry:component",
+      "target": "components/examples/calendar/multiple-dates.tsx",
+      "content": "import * as React from 'react'\nimport { addDays, format, startOfToday } from 'date-fns'\nimport { Calendar } from '@/components/ui/calendar'\n\nexport function MultipleDatesExample() {\n  const today = startOfToday()\n  const [dates, setDates] = React.useState<Date[] | undefined>([\n    today,\n    addDays(today, 2),\n    addDays(today, 5),\n  ])\n\n  return (\n    <Calendar\n      mode=\"multiple\"\n      max={5}\n      accent=\"accent\"\n      selected={dates}\n      onSelect={setDates}\n      footer={`${dates?.length ?? 0} / 5 selected: ${(dates ?? []).map((d) => format(d, 'MM/dd')).join(', ')}`}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/calendar/dropdown-navigation.tsx",
+      "type": "registry:component",
+      "target": "components/examples/calendar/dropdown-navigation.tsx",
+      "content": "import * as React from 'react'\nimport { Calendar } from '@/components/ui/calendar'\n\nexport function DropdownCaptionExample() {\n  const [date, setDate] = React.useState<Date | undefined>(new Date(1998, 7, 18))\n\n  return (\n    <Calendar\n      mode=\"single\"\n      captionLayout=\"dropdown\"\n      accent=\"accent\"\n      selected={date}\n      onSelect={setDate}\n      defaultMonth={date}\n      startMonth={new Date(1980, 0)}\n      endMonth={new Date(2035, 11)}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/calendar/date-picker-popover.tsx",
+      "type": "registry:component",
+      "target": "components/examples/calendar/date-picker-popover.tsx",
+      "content": "import * as React from 'react'\nimport { format } from 'date-fns'\n\nimport { CalendarBlankIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { Calendar } from '@/components/ui/calendar'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\n\nexport function DatePickerExample() {\n  const [date, setDate] = React.useState<Date | undefined>(new Date())\n\n  return (\n    <Popover>\n      <PopoverTrigger\n        render={\n          <Button variant=\"secondary\">\n            <CalendarBlankIcon size={16} />\n            <span>{date ? format(date, 'MMM d, yyyy') : 'Pick a date'}</span>\n          </Button>\n        }\n      />\n      <PopoverContent align=\"start\" className=\"w-auto p-3.5\">\n        <Calendar\n          surface=\"embedded\"\n          size=\"sm\"\n          mode=\"single\"\n          selected={date}\n          onSelect={setDate}\n        />\n      </PopoverContent>\n    </Popover>\n  )\n}\n"
+    },
+    {
+      "path": "examples/calendar/disabled-and-constraints.tsx",
+      "type": "registry:component",
+      "target": "components/examples/calendar/disabled-and-constraints.tsx",
+      "content": "import * as React from 'react'\nimport { addDays, startOfToday } from 'date-fns'\nimport { Calendar, type DateRange } from '@/components/ui/calendar'\n\nexport function DisabledDatesExample() {\n  const today = startOfToday()\n  const [range, setRange] = React.useState<DateRange | undefined>()\n\n  return (\n    <Calendar\n      mode=\"range\"\n      accent=\"accent\"\n      min={2}\n      max={7}\n      excludeDisabled\n      disabled={[\n        { before: today },\n        { dayOfWeek: [0, 6] },\n        addDays(today, 4),\n      ]}\n      selected={range}\n      onSelect={setRange}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/calendar/accents-and-sizes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/calendar/accents-and-sizes.tsx",
+      "content": "import { Calendar } from '@/components/ui/calendar'\n\nexport function AccentAndSizeExample() {\n  return (\n    <Calendar\n      mode=\"range\"\n      accent=\"sky\"\n      size=\"lg\"\n      surface=\"soft\"\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/calendar/week-numbers-and-locale.tsx",
+      "type": "registry:component",
+      "target": "components/examples/calendar/week-numbers-and-locale.tsx",
+      "content": "import * as React from 'react'\nimport { enUS } from 'date-fns/locale'\nimport { Calendar } from '@/components/ui/calendar'\n\nexport function LocaleWeekExample() {\n  const [date, setDate] = React.useState<Date | undefined>(new Date())\n\n  return (\n    <Calendar\n      mode=\"single\"\n      accent=\"accent\"\n      locale={enUS}\n      showWeekNumber\n      ISOWeek\n      selected={date}\n      onSelect={setDate}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/calendar/custom-day-button.tsx",
+      "type": "registry:component",
+      "target": "components/examples/calendar/custom-day-button.tsx",
+      "content": "import { Calendar, CalendarDayButton } from '@/components/ui/calendar'\n\nexport function PriceCalendarExample() {\n  return (\n    <Calendar\n      mode=\"range\"\n      size=\"lg\"\n      accent=\"accent\"\n      showTodayDot={false}\n      components={{\n        DayButton: ({ day, modifiers, children, ...props }) => (\n          <CalendarDayButton\n            day={day}\n            modifiers={modifiers}\n            showTodayDot={false}\n            className=\"gap-0.5 rounded-inner\"\n            {...props}\n          >\n            <span>{children}</span>\n            {!modifiers.outside && (\n              <span className=\"font-glaze-mono text-2xs font-medium\">¥580</span>\n            )}\n          </CalendarDayButton>\n        ),\n      }}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/calendar/form-integration.tsx",
+      "type": "registry:component",
+      "target": "components/examples/calendar/form-integration.tsx",
+      "content": "import { differenceInCalendarDays, format, startOfToday } from 'date-fns'\nimport { Button } from '@/components/ui/button'\nimport { Calendar, type DateRange } from '@/components/ui/calendar'\nimport { Form, FormItem, FormLabel, FormMessage, FormSubmit, useForm } from '@/components/ui/form'\nimport { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'\n\nexport function TripFormExample() {\n  const form = useForm({\n    defaultValues: { tripRange: undefined as DateRange | undefined },\n    onSubmit: ({ value }) => console.log(value),\n  })\n\n  return (\n    <Form form={form}>\n      <form.Field\n        name=\"tripRange\"\n        validators={{\n          onChange: ({ value }) => {\n            if (!value?.from || !value?.to) return 'Select departure and return dates'\n            if (differenceInCalendarDays(value.to, value.from) > 14) return 'Trips can’t exceed 15 days'\n            return undefined\n          },\n        }}\n      >\n        {(field) => (\n          <FormItem field={field}>\n            <FormLabel required>Travel dates</FormLabel>\n            <Popover>\n              <PopoverTrigger\n                render={\n                  <Button type=\"button\" variant=\"secondary\">\n                    {field.state.value?.from && field.state.value?.to\n                      ? `${format(field.state.value.from, 'yyyy/MM/dd')} → ${format(field.state.value.to, 'yyyy/MM/dd')}`\n                      : 'Select travel dates'}\n                  </Button>\n                }\n              />\n              <PopoverContent align=\"start\" className=\"w-auto p-3.5\">\n                <Calendar\n                  surface=\"embedded\"\n                  size=\"sm\"\n                  mode=\"range\"\n                  disabled={{ before: startOfToday() }}\n                  selected={field.state.value}\n                  onSelect={(next) => {\n                    field.handleChange(next)\n                    field.handleBlur()\n                  }}\n                />\n              </PopoverContent>\n            </Popover>\n            <FormMessage />\n          </FormItem>\n        )}\n      </form.Field>\n      <FormSubmit>Submit</FormSubmit>\n    </Form>\n  )\n}\n"
+    },
+    {
+      "path": "examples/calendar/nav-and-display-options.tsx",
+      "type": "registry:component",
+      "target": "components/examples/calendar/nav-and-display-options.tsx",
+      "content": "import { Calendar } from '@/components/ui/calendar'\n\nexport function NavOptionsExample() {\n  return (\n    <Calendar\n      mode=\"single\"\n      accent=\"accent\"\n      navLayout=\"around\"\n      showOutsideDays={false}\n      weekStartsOn={0}\n    />\n  )\n}\n"
+    }
+  ]
+}

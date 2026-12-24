@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
-import { MagnifyingGlass, X } from '@phosphor-icons/react'
+import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   InputGroup,
@@ -52,7 +52,7 @@ export function AutocompleteInput({
     >
       {showIcon && (
         <InputGroupAddon>
-          <MagnifyingGlass size={15} />
+          <MagnifyingGlassIcon size={15} />
         </InputGroupAddon>
       )}
       <BaseAutocomplete.Input render={<InputGroupInput />} disabled={disabled} {...props} />
@@ -81,7 +81,7 @@ export function AutocompleteClear({
       )}
       {...props}
     >
-      {children ?? <X size={14} weight="bold" />}
+      {children ?? <XIcon size={14} weight="bold" />}
     </BaseAutocomplete.Clear>
   )
 }
@@ -148,7 +148,7 @@ export function AutocompleteEmpty({
   return (
     <BaseAutocomplete.Empty
       data-slot="autocomplete-empty"
-      className={cn('px-3 py-4 text-center text-sm text-glaze-n500 empty:hidden', className)}
+      className={cn('px-3 py-4 text-center text-sm text-glaze-n600 empty:hidden', className)}
       {...props}
     />
   )

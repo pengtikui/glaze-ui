@@ -1,0 +1,48 @@
+{
+  "title": "StatusPill",
+  "cnTitle": "状态标签",
+  "category": "labels",
+  "kind": "primitive",
+  "description": {
+    "zh": "正常、注意、异常、信息、停用 5 种状态的胶囊标签。",
+    "en": "Pill badge for 5 semantic states: normal, warning, error, info, and disabled."
+  },
+  "parts": [
+    "StatusPill"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-status",
+      "zh": "当前状态（normal | warning | error | info | disabled）",
+      "en": "Current status (normal | warning | error | info | disabled)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "表达 5 种固定业务状态：正常、注意、异常、信息、停用",
+      "en": "Represent 5 fixed semantic states: normal, warning, error, info, and inactive"
+    },
+    {
+      "zh": "列表行、表格状态列或卡片标题旁的语义状态标记",
+      "en": "Inline semantic status badge for list rows, table status columns, or card headers"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "hue-tag",
+      "zh": "分类、标签或品牌主题，不带告警/成功语义",
+      "en": "Categories, tags, or brand themes without alert/success semantics"
+    },
+    {
+      "slug": "status-dot",
+      "zh": "空间紧凑，仅用圆点表示在线或告警状态",
+      "en": "Compact spaces where a single dot indicates online or alert state"
+    },
+    {
+      "slug": "count-badge",
+      "zh": "只需展示数字角标或未读数",
+      "en": "Displaying numeric counters or unread counts only"
+    }
+  ]
+}

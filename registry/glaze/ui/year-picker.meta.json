@@ -1,0 +1,120 @@
+{
+  "title": "YearPicker",
+  "cnTitle": "年份选择",
+  "category": "datetime",
+  "kind": "base-ui",
+  "baseUiSlug": "popover",
+  "baseUiPackage": "@base-ui/react/popover",
+  "description": {
+    "zh": "选一年，或起止年份。",
+    "en": "Picks a year or a range of years."
+  },
+  "parts": [
+    "YearPicker",
+    "YearRangePicker",
+    "YearPickerTrigger",
+    "YearPickerValue",
+    "YearPickerContent",
+    "YearPickerCalendar",
+    "YearPickerHeader",
+    "YearPickerPrevious",
+    "YearPickerTitle",
+    "YearPickerNext",
+    "YearPickerGrid",
+    "YearPickerCell",
+    "YearPickerPresets",
+    "YearPickerPreset",
+    "YearPickerClear"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "日历弹层已打开，在 Trigger 上",
+      "en": "Present on the trigger while the popup is open"
+    },
+    {
+      "attr": "data-placeholder",
+      "zh": "还没有选择，在 Value 上",
+      "en": "Present on the value while nothing is selected"
+    },
+    {
+      "attr": "data-selected",
+      "zh": "选中的一项，或区间的两端，在 Cell 上",
+      "en": "Present on the selected cell or both ends of a range"
+    },
+    {
+      "attr": "data-in-range",
+      "zh": "区间内的每一项，在 Cell 上",
+      "en": "Present on every cell in the range"
+    },
+    {
+      "attr": "data-today",
+      "zh": "今天所在的一项，在 Cell 上",
+      "en": "Present on the current year"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "不能选的一项，在 Cell 上",
+      "en": "Present on cells that can’t be picked"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin",
+    "--cal-cell",
+    "--cal-accent",
+    "--cal-accent-ink",
+    "--cal-range-bg",
+    "--cal-range-ink",
+    "--cal-today-bg",
+    "--cal-today-ink"
+  ],
+  "whenToUse": [
+    {
+      "zh": "年报、年度目标按年查看",
+      "en": "Annual reports and yearly goals"
+    },
+    {
+      "zh": "毕业年份、出厂年份等只填年份的字段",
+      "en": "Fields that take only a year, such as graduation or manufacture"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "quarter-picker",
+      "zh": "按季度选择",
+      "en": "Quarters"
+    },
+    {
+      "slug": "number-field",
+      "zh": "年份跨度很大，直接输入更快",
+      "en": "The span of years is so wide that typing is faster"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← → ↑ ↓",
+      "zh": "移到相邻的一项",
+      "en": "Move to the next cell in that direction"
+    },
+    {
+      "key": "Home / End",
+      "zh": "到这一行的开头或结尾",
+      "en": "Go to the start or end of the row"
+    },
+    {
+      "key": "PageUp / PageDown",
+      "zh": "往前或往后翻一页",
+      "en": "Go back or forward one page"
+    },
+    {
+      "key": "Enter / Space",
+      "zh": "选中",
+      "en": "Select"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭弹层",
+      "en": "Close the popup"
+    }
+  ]
+}

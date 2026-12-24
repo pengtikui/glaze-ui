@@ -1,0 +1,13 @@
+{
+  "code": "L39",
+  "componentName": "SeatMapCard",
+  "name": {
+    "zh": "选座",
+    "en": "Seat Map"
+  },
+  "slots": {
+    "zh": "场次 · 座位图 · 已选座位 · 确认价格",
+    "en": "Show and time · seat map · selected seats · confirm with price"
+  },
+  "domain": "travel"
+}

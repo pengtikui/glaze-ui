@@ -19,7 +19,7 @@ import {
   type SeparatorOverlayProps,
   type SeparatorProps,
 } from 'react-resizable-panels'
-import { DotsSix, DotsSixVertical } from '@phosphor-icons/react'
+import { DotsSixIcon, DotsSixVerticalIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
@@ -153,9 +153,9 @@ export function ResizableHandle({
           )}
         >
           {isVerticalGroup ? (
-            <DotsSix size={12} weight="bold" />
+            <DotsSixIcon size={12} weight="bold" />
           ) : (
-            <DotsSixVertical size={12} weight="bold" />
+            <DotsSixVerticalIcon size={12} weight="bold" />
           )}
         </div>
       ) : variant === 'pill' || variant === 'gap' ? (

@@ -43,7 +43,7 @@
   "+8613822186042": "+14155550142",
   "请填写完整的手机号": "Enter the full phone number",
   "<FormLabel>手机号</FormLabel>": "<FormLabel>Phone number</FormLabel>",
-  "issuer=Yunfan": "issuer=Cloudsail",
+  "mfaIssuer = 'Yunfan'": "mfaIssuer = 'Cloudsail'",
   "验证器 App 绑定码": "Authenticator app setup code",
   "用验证器 App 扫码，再填写 6 位验证码": "Scan with an authenticator app, then enter the 6-digit code",
   "复制密钥": "Copy secret",

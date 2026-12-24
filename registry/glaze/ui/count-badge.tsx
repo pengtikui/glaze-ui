@@ -3,6 +3,7 @@ import { cn } from 'cn'
 import type { Hue } from '@/lib/tokens'
 
 export interface CountBadgeProps extends React.ComponentProps<'span'> {
+  /** Number or short text in the badge */
   count: number | string
   /** Color; ink is inverse, neutral is a gray background */
   hue?: Hue | 'ink' | 'neutral'

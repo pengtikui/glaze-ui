@@ -1,15 +1,18 @@
 import * as React from 'react'
-import { X } from '@phosphor-icons/react'
+import { XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
 export interface AiMemoryCardProps extends CardTileProps {
+  /** Heading of the card, also the accessible name of the switch */
   title?: string
   /** Facts the assistant keeps between chats */
   memories: AiMemoryItem[]
+  /** Whether memory is switched on at first */
   defaultEnabled?: boolean
+  /** Called with the new state when the memory switch is toggled */
   onEnabledChange?: (enabled: boolean) => void
   /** Called with the memory that was deleted */
   onForget?: (memory: AiMemoryItem) => void
@@ -74,7 +77,7 @@ export function AiMemoryCard({
                   onForget?.(memory)
                 }}
               >
-                <X size={14} />
+                <XIcon size={14} />
               </Button>
             </li>
           ))}

@@ -1,0 +1,13 @@
+{
+  "code": "L28",
+  "componentName": "AiTraceWaterfallCard",
+  "name": {
+    "zh": "AI 链路瀑布",
+    "en": "AI Trace Waterfall"
+  },
+  "slots": {
+    "zh": "多阶段 Span 耗时瀑布 · 点击检视详情",
+    "en": "Multi-stage span latency waterfall · click to inspect details"
+  },
+  "domain": "ai"
+}

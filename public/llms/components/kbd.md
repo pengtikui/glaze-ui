@@ -2,23 +2,84 @@
 
 > A label for keys and key combinations. Bind shortcuts in your app.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/kbd`
+- Import from: `@/components/ui/kbd`
+- Exports: `Kbd`, `KbdGroup`
+- npm dependencies: `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/kbd.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/kbd-demo.json
 
-```bash
-npx shadcn@latest add @glaze/kbd
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from '@/components/ui/kbd'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <KbdGroup>
+        <Kbd>⌘</Kbd>
+        <Kbd>K</Kbd>
+      </KbdGroup>
+      <KbdGroup>
+        <Kbd variant="raised">Shift</Kbd>
+        <Kbd variant="raised">P</Kbd>
+      </KbdGroup>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/kbd.json`
-- **Import Path**: `@/components/ui/kbd`
-- **Exports**: `Kbd`, `KbdGroup`
-- **NPM Dependencies**: `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
+## Examples
+
+### Variants and sizes
+
+variant accepts soft, raised, or ghost; size accepts sm or md.
+
+```tsx
+import { Kbd, KbdGroup } from '@/components/ui/kbd'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <KbdGroup>
+        <Kbd variant="soft" size="sm">⌘</Kbd>
+        <Kbd variant="soft" size="sm">S</Kbd>
+      </KbdGroup>
+      <KbdGroup>
+        <Kbd variant="raised" size="md">⌘</Kbd>
+        <Kbd variant="raised" size="md">Enter</Kbd>
+      </KbdGroup>
+      <Kbd variant="ghost">Esc</Kbd>
+    </div>
+  )
+}
+```
+
+### Tile adaptation
+
+```tsx
+import { Kbd, KbdGroup } from '@/components/ui/kbd'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <Tile tone="ink" className="min-h-0 flex-row items-center justify-between py-4">
+      <span>Command palette</span>
+      <KbdGroup>
+        <Kbd size="md">⌘</Kbd>
+        <Kbd size="md">K</Kbd>
+      </KbdGroup>
+    </Tile>
+  )
+}
+```
 
 ## API Reference
 
 ### Kbd
 
-Extends: `React.ComponentProps<'kbd'>`
+Also takes the props of [`<kbd>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/kbd).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -27,11 +88,14 @@ Extends: `React.ComponentProps<'kbd'>`
 
 ### KbdGroup
 
-Extends: `React.ComponentProps<'span'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
-Inherits standard Base UI / HTML element props.
+### Types
 
-### Data Attributes (Base UI State)
+- `KbdVariant` = `'soft' \| 'raised' \| 'ghost'`
+- `KbdSize` = `'sm' \| 'md'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -41,78 +105,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--glaze-shadow-subtle`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { cn } from 'cn'
-import { useTileTheme } from '@/components/ui/tile'
-import { alpha } from '@/lib/tokens'
-
-export type KbdVariant = 'soft' | 'raised' | 'ghost'
-export type KbdSize = 'sm' | 'md'
-
-export interface KbdProps extends React.ComponentProps<'kbd'> {
-  /** Appearance: soft soft background, raised slightly raised key, ghost no background */
-  variant?: KbdVariant
-  /** Size */
-  size?: KbdSize
-}
-
-const SIZE_CLASSES: Record<KbdSize, string> = {
-  sm: 'h-5 min-w-5 px-1.5 text-2xs',
-  md: 'h-6 min-w-6 px-2 text-xs',
-}
-
-const VARIANT_CLASSES: Record<KbdVariant, string> = {
-  soft: 'bg-glaze-n50 text-glaze-n700',
-  raised: 'bg-glaze-raised text-glaze-n700 shadow-glaze-subtle',
-  ghost: 'bg-transparent text-glaze-n600',
-}
-
-export function Kbd({
-  variant = 'soft',
-  size = 'sm',
-  className,
-  style,
-  ...props
-}: KbdProps) {
-  const theme = useTileTheme()
-  const isTinted = theme.id !== 'white' && variant !== 'ghost'
-
-  return (
-    <kbd
-      data-slot="kbd"
-      data-variant={variant}
-      data-size={size}
-      className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-thumb font-glaze-mono font-medium leading-none tracking-wide whitespace-nowrap select-none',
-        SIZE_CLASSES[size],
-        !isTinted && VARIANT_CLASSES[variant],
-        className,
-      )}
-      style={
-        isTinted
-          ? {
-              backgroundColor: alpha(theme.ink, theme.dark ? 16 : 10),
-              color: theme.ink,
-              ...style,
-            }
-          : style
-      }
-      {...props}
-    />
-  )
-}
-
-export function KbdGroup({ className, ...props }: React.ComponentProps<'span'>) {
-  return (
-    <span
-      data-slot="kbd-group"
-      className={cn('inline-flex items-center gap-1', className)}
-      {...props}
-    />
-  )
-}
-```

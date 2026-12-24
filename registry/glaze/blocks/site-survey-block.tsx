@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowRight } from '@phosphor-icons/react'
+import { ArrowRightIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import SmileIcon from 'kubai-icons-react/icons/smile'
 import { Button } from '@/components/ui/button'
@@ -28,26 +28,34 @@ export interface SiteSurveyBlockProps
   extends Omit<TileProps, 'title' | 'onSubmit' | 'size' | 'tone' | 'render'> {
   /** Who is asking, shown at the top */
   brand?: string
+  /** Questions asked one screen at a time */
   questions?: SiteSurveyQuestion[]
   /** Heading of the last screen */
   thanksTitle?: string
+  /** Sentence under the heading of the last screen */
   thanksText?: string
   /** Called with the answers by question name; skipped questions are empty */
   onComplete?: (answers: Record<string, string[]>) => void
 }
 
 export interface SiteSurveyQuestion {
+  /** Form field name, also the key of its answers in onComplete */
   name: string
+  /** The question itself */
   title: string
   /** Background color while this question is shown */
   tone: Hue
   /** `text` list of answers, `picture` image grid, `scale` 0 to 10, `open` free text */
   type: 'text' | 'picture' | 'scale' | 'open'
+  /** Needs an answer and cannot be skipped */
   required?: boolean
+  /** Lets several choices be picked */
   multiple?: boolean
+  /** Answers of a `text` or `picture` question; `picture` is the image URL */
   choices?: { value: string; label: string; picture?: string }[]
   /** Words at both ends of a scale */
   scaleLabels?: [string, string]
+  /** Hint inside the text box of an `open` question */
   placeholder?: string
 }
 
@@ -115,7 +123,7 @@ export function SiteSurveyBlock({
   const [finished, setFinished] = React.useState(false)
   const tone = finished ? 'mint' : (questions.find((question) => question.name === current)?.tone ?? 'accent')
 
-  const submit = (event: React.FormEvent<HTMLFormElement>) => {
+  const submit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     onComplete?.(
@@ -248,7 +256,7 @@ export function SiteSurveyBlock({
             <QuestionnaireSkip size="lg" className="text-(--tile-ink)" />
             <QuestionnaireNext size="lg">
               下一题
-              <ArrowRight size={18} weight="bold" />
+              <ArrowRightIcon size={18} weight="bold" />
             </QuestionnaireNext>
             <QuestionnaireSubmit size="lg" />
           </QuestionnaireActions>

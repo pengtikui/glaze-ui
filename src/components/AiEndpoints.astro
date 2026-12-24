@@ -1,5 +1,5 @@
 ---
-import { ArrowSquareOut, FileText } from '@phosphor-icons/react'
+import { ArrowSquareOutIcon, FileTextIcon } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
 import { DEFAULT_LOCALE, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
@@ -16,6 +16,7 @@ const endpoints = [
   { title: '/llms/catalog-compact.md', tag: ui.aiEndpoints.compactCatalog, href: '/llms/catalog-compact.md' },
   { title: '/llms/color-recipes.md', tag: ui.aiEndpoints.colorRecipes, href: '/llms/color-recipes.md' },
   { title: '/llms/selection-guide.md', tag: ui.aiEndpoints.selectionGuide, href: '/llms/selection-guide.md' },
+  { title: '/llms/rules.md', tag: ui.aiEndpoints.rules, href: '/llms/rules.md' },
   { title: '/llms/foundations.md', tag: ui.aiEndpoints.foundations, href: '/llms/foundations.md' },
   { title: '/llms/catalog-index.json', tag: ui.aiEndpoints.catalogIndex, href: '/llms/catalog-index.json' },
   { title: '/llms.txt', tag: ui.aiEndpoints.directory, href: '/llms.txt' },
@@ -37,12 +38,12 @@ const endpoints = [
         class="glaze-focus flex items-center justify-between gap-2 rounded-inner bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
       >
         <span class="inline-flex min-w-0 items-center gap-2 font-glaze-mono text-sm font-medium text-glaze-n900">
-          <FileText size={15} className="shrink-0 text-glaze-accent-500" />
+          <FileTextIcon size={15} className="shrink-0 text-glaze-accent-500" />
           <span class="min-w-0 break-words">{ep.title}</span>
         </span>
         <HueTag size="sm" className="shrink-0 bg-glaze-accent-50 text-2xs">
           {ep.tag}
-          <ArrowSquareOut size={12} />
+          <ArrowSquareOutIcon size={12} />
         </HueTag>
       </a>
     ))

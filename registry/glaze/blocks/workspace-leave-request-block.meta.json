@@ -1,0 +1,27 @@
+{
+  "exportName": "WorkspaceLeaveRequestBlock",
+  "title": {
+    "zh": "请假申请",
+    "en": "Leave Request"
+  },
+  "category": "workspace",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "选类型和日期提交请假。",
+    "en": "Pick a type and dates to request leave."
+  },
+  "highlights": [
+    {
+      "zh": "自动扣除周末计算天数",
+      "en": "Counts working days only"
+    },
+    {
+      "zh": "余额不足时不可提交",
+      "en": "Blocks requests over the balance"
+    },
+    {
+      "zh": "列出同期休假的同事",
+      "en": "Lists teammates away at the same time"
+    }
+  ]
+}

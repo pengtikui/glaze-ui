@@ -1,5 +1,4 @@
-import * as React from 'react'
-import { AirplaneTakeoff } from '@phosphor-icons/react'
+import { AirplaneTakeoffIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES } from '@/lib/tokens'
@@ -9,6 +8,7 @@ export interface DepartureBoardCardProps extends Omit<CardTileProps, 'tone'> {
   title: string
   /** Current time on the board */
   time: string
+  /** Rows of the board, top to bottom */
   departures: Departure[]
   /** Letters per destination; shorter names are padded with empty flaps */
   destinationLength?: number
@@ -63,7 +63,7 @@ export function DepartureBoardCard({
     <Tile size={size} tone="ink" data-slot="departure-board-card" className={cn('gap-5', className)} {...props}>
       <div className="flex items-center justify-between gap-3 text-glaze-lemon-300">
         <span className="flex items-center gap-3 text-2xl font-semibold tracking-tight">
-          <AirplaneTakeoff size={28} weight="fill" aria-hidden />
+          <AirplaneTakeoffIcon size={28} weight="fill" aria-hidden />
           {title}
         </span>
         <span className="text-3xl font-bold tracking-tight tabular-nums">{time}</span>

@@ -2,18 +2,220 @@
 
 > Centered modal dialog.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/dialog`
+- Import from: `@/components/ui/dialog`
+- Exports: `Dialog`, `DialogTrigger`, `DialogClose`, `DialogPortal`, `DialogOverlay`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogBody`, `DialogFooter`
+- Built on: `@base-ui/react/dialog` ([Base UI docs](https://base-ui.com/react/components/dialog.md))
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/dialog.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/dialog-demo.json
 
-```bash
-npx shadcn@latest add @glaze/dialog
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+
+export function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button variant="primary">Add service</Button>} />
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Add service link</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <Input placeholder="Service name, e.g. Grafana" />
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button variant="secondary">Cancel</Button>} />
+          <DialogClose render={<Button variant="primary">Save</Button>} />
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/dialog.json`
-- **Import Path**: `@/components/ui/dialog`
-- **Exports**: `Dialog`, `DialogTrigger`, `DialogClose`, `DialogPortal`, `DialogOverlay`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogBody`, `DialogFooter`
-- **Base UI Primitive**: `@base-ui/react/dialog` ([Base UI Docs](https://base-ui.com/react/components/dialog))
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Controlled form
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+
+export function Example() {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button>Edit</Button>} />
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Edit monitoring link</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <Input defaultValue="Grafana" />
+        </DialogBody>
+        <DialogFooter>
+          <Button onClick={() => setOpen(false)}>Save</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+```
+
+### Nested dialogs
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+
+export function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button variant="secondary">Release settings</Button>} />
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Cluster release settings</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <Dialog>
+            <DialogTrigger render={<Button size="sm" variant="danger">Purge</Button>} />
+            <DialogContent className="max-w-[400px]">
+              <DialogHeader>
+                <DialogTitle>Purge cache?</DialogTitle>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose render={<Button size="sm" variant="danger">Purge</Button>} />
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button variant="secondary">Done</Button>} />
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+```
+
+### Width and scrolling
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+
+const notes = [
+  { title: 'Order export', body: 'Filter exports by date range, up to 100K rows per export.' },
+  { title: 'Alert rules', body: 'Added per-service quiet hours.' },
+  { title: 'Member permissions', body: 'Read-only members can no longer see the billing page.' },
+]
+
+export function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button variant="soft">release notes</Button>} />
+      <DialogContent className="max-w-[620px]">
+        <DialogHeader>
+          <DialogTitle>v2.0 release notes</DialogTitle>
+          <DialogDescription>3 updates</DialogDescription>
+        </DialogHeader>
+        <DialogBody>
+          <div className="flex flex-col gap-3">
+            {notes.map((note) => (
+              <div key={note.title} className="rounded-inner bg-glaze-n25 p-3.5">
+                <strong>{note.title}</strong>
+                <p className="m-0 mt-1">{note.body}</p>
+              </div>
+            ))}
+          </div>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button>Got it</Button>} />
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+```
+
+### Hidden close button and backdrop lock
+
+showCloseButton={false} hides the close button. disablePointerDismissal blocks backdrop clicks. Esc still closes the dialog.
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+
+export function Example() {
+  return (
+    <Dialog disablePointerDismissal>
+      <DialogTrigger render={<Button variant="secondary">Required terms</Button>} />
+      <DialogContent showCloseButton={false}>
+        <DialogHeader>
+          <DialogTitle>Data compliance update</DialogTitle>
+          <DialogDescription>Review and accept the updated data processing terms to continue.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose render={<Button variant="secondary">Decline</Button>} />
+          <DialogClose render={<Button variant="primary">Accept and continue</Button>} />
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -22,11 +224,11 @@ npx shadcn@latest add @glaze/dialog
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AlertDialog](/llms/components/alert-dialog.md) | Irreversible deletions or critical confirmations that must not close on backdrop click |
-| [Drawer](/llms/components/drawer.md) | Longer content (logs, approval details, filters) or keeping main page context visible |
-| [Popover](/llms/components/popover.md) | Lightweight inline settings without a full-page backdrop |
-| [FloatingPanel](/llms/components/floating-panel.md) | A window people drag and resize while they keep working on the page |
-| [Lightbox](/llms/components/lightbox.md) | Only enlarging an image |
+| [AlertDialog](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/alert-dialog.md) | Irreversible deletions or critical confirmations that must not close on backdrop click |
+| [Drawer](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/drawer.md) | Longer content (logs, approval details, filters) or keeping main page context visible |
+| [Popover](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/popover.md) | Lightweight inline settings without a full-page backdrop |
+| [FloatingPanel](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/floating-panel.md) | A window people drag and resize while they keep working on the page |
+| [Lightbox](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/lightbox.md) | Only enlarging an image |
 
 ## Keyboard & Reduced Motion
 
@@ -41,37 +243,27 @@ npx shadcn@latest add @glaze/dialog
 
 ### Dialog
 
-Extends: `React.ComponentProps<typeof BaseDialog.Root>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Dialog.Root](https://base-ui.com/react/components/dialog.md).
 
 ### DialogTrigger
 
-Extends: `React.ComponentProps<typeof BaseDialog.Trigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Dialog.Trigger](https://base-ui.com/react/components/dialog.md).
 
 ### DialogClose
 
-Extends: `React.ComponentProps<typeof BaseDialog.Close>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Dialog.Close](https://base-ui.com/react/components/dialog.md).
 
 ### DialogPortal
 
-Extends: `React.ComponentProps<typeof BaseDialog.Portal>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Dialog.Portal](https://base-ui.com/react/components/dialog.md).
 
 ### DialogOverlay
 
-Extends: `React.ComponentProps<typeof BaseDialog.Backdrop>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Dialog.Backdrop](https://base-ui.com/react/components/dialog.md).
 
 ### DialogContent
 
-Extends: `React.ComponentProps<typeof BaseDialog.Popup>`
+Also takes the props of [Base UI Dialog.Popup](https://base-ui.com/react/components/dialog.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -79,35 +271,25 @@ Extends: `React.ComponentProps<typeof BaseDialog.Popup>`
 
 ### DialogHeader
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### DialogTitle
 
-Extends: `React.ComponentProps<typeof BaseDialog.Title>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Dialog.Title](https://base-ui.com/react/components/dialog.md).
 
 ### DialogDescription
 
-Extends: `React.ComponentProps<typeof BaseDialog.Description>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Dialog.Description](https://base-ui.com/react/components/dialog.md).
 
 ### DialogBody
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### DialogFooter
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -120,134 +302,3 @@ Inherits standard Base UI / HTML element props.
 - `--glaze-dur-base`
 - `--glaze-dur-modal-exit`
 - `--radius-tile`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Dialog as BaseDialog } from '@base-ui/react/dialog'
-import { X } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { PRESS_CLASS } from '@/lib/motion'
-
-export interface DialogContentProps extends React.ComponentProps<typeof BaseDialog.Popup> {
-  /** Close button in the top-right corner */
-  showCloseButton?: boolean
-}
-
-export function Dialog(props: React.ComponentProps<typeof BaseDialog.Root>) {
-  return <BaseDialog.Root {...props} />
-}
-
-export function DialogTrigger(props: React.ComponentProps<typeof BaseDialog.Trigger>) {
-  return <BaseDialog.Trigger data-slot="dialog-trigger" {...props} />
-}
-
-export function DialogClose(props: React.ComponentProps<typeof BaseDialog.Close>) {
-  return <BaseDialog.Close data-slot="dialog-close" {...props} />
-}
-
-export function DialogPortal(props: React.ComponentProps<typeof BaseDialog.Portal>) {
-  return <BaseDialog.Portal data-slot="dialog-portal" {...props} />
-}
-
-export function DialogOverlay({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseDialog.Backdrop>) {
-  return (
-    <BaseDialog.Backdrop
-      data-slot="dialog-overlay"
-      className={cn('glaze-dialog-backdrop fixed inset-0 z-50 bg-glaze-scrim', className)}
-      {...props}
-    />
-  )
-}
-
-/** Dialog panel, 480px max width by default; `className` can override width, padding and background directly. */
-export function DialogContent({
-  className,
-  children,
-  showCloseButton = true,
-  ...props
-}: DialogContentProps) {
-  return (
-    <DialogPortal>
-      <DialogOverlay />
-      <BaseDialog.Viewport
-        data-slot="dialog-viewport"
-        className="fixed inset-0 z-50 flex flex-col overflow-y-auto p-4"
-      >
-        <BaseDialog.Popup
-          data-slot="dialog-content"
-          className={cn(
-            'glaze-dialog-popup relative m-auto w-full max-w-[480px] shrink-0 rounded-tile bg-glaze-n0 p-6 shadow-glaze-modal outline-none',
-            className,
-          )}
-          {...props}
-        >
-          {children}
-          {showCloseButton && (
-            <DialogClose
-              aria-label="关闭"
-              className={cn(
-                'glaze-hit-area absolute top-6 right-6 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
-                PRESS_CLASS,
-              )}
-            >
-              <X size={16} weight="bold" />
-            </DialogClose>
-          )}
-        </BaseDialog.Popup>
-      </BaseDialog.Viewport>
-    </DialogPortal>
-  )
-}
-
-export function DialogHeader({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="dialog-header"
-      className={cn('flex min-h-8 flex-col gap-1 pr-12', className)}
-      {...props}
-    />
-  )
-}
-
-export function DialogTitle({ className, ...props }: React.ComponentProps<typeof BaseDialog.Title>) {
-  return (
-    <BaseDialog.Title
-      data-slot="dialog-title"
-      className={cn('font-glaze-display text-xl font-semibold text-glaze-n900', className)}
-      {...props}
-    />
-  )
-}
-
-export function DialogDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseDialog.Description>) {
-  return (
-    <BaseDialog.Description
-      data-slot="dialog-description"
-      className={cn('text-sm text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-
-export function DialogBody({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div data-slot="dialog-body" className={cn('mt-4', className)} {...props} />
-}
-
-export function DialogFooter({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="dialog-footer"
-      className={cn('mt-6 flex items-center justify-end gap-2', className)}
-      {...props}
-    />
-  )
-}
-```

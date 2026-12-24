@@ -25,21 +25,35 @@ import {
 } from '@/components/ui/chart'
 
 export interface RadarChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Rows of the chart, one per spoke */
   data: readonly object[]
+  /** Field of each row that names the spoke */
   angleKey: string
+  /** Shapes to draw, one per field */
   series: RadarSeries[]
+  /** Label, color and unit of each series, keyed by `dataKey` */
   config?: ChartConfig
+  /** Tone of the card the chart sits on; picks matching axis, grid and text colors */
   tone?: TileTone
+  /** Range of the radius axis as `[min, max]` */
   domain?: [number, number]
+  /** Shape of the grid */
   gridType?: 'polygon' | 'circle'
+  /** Radius of the chart, in px or as a percentage */
   outerRadius?: number | string
+  /** Shows the grid lines */
   showGrid?: boolean
+  /** Shows the values along the radius axis */
   showRadiusAxis?: boolean
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
+  /** Shows the legend */
   showLegend?: boolean
   /** Click legend items to show / hide series */
   interactiveLegend?: boolean
+  /** Formats a value in the tooltip; receives the value and the series name */
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+  /** Animates the chart when it draws and updates */
   animate?: boolean
   /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode

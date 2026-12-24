@@ -1,0 +1,13 @@
+{
+  "code": "F7",
+  "componentName": "GanttScheduleCard",
+  "name": {
+    "zh": "甘特图",
+    "en": "Gantt Schedule"
+  },
+  "slots": {
+    "zh": "多泳道时间条 · 负责人",
+    "en": "Multi-lane timeline bars · assignees"
+  },
+  "domain": "workspace"
+}

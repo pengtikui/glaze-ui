@@ -1,0 +1,33 @@
+{
+  "slug": "auth-onboarding",
+  "exportName": "AuthOnboardingPage",
+  "index": "05",
+  "title": {
+    "zh": "登录与新用户引导",
+    "en": "Auth & Onboarding Portal"
+  },
+  "badge": "AUTH.FLOW",
+  "tone": "peach",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "app",
+  "fullBleed": true,
+  "description": {
+    "zh": "登录、四步空间引导向导与安全会话恢复。",
+    "en": "Sign-in screen, four-step workspace onboarding wizard, and session recovery."
+  },
+  "highlights": [
+    {
+      "zh": "登录 / 四步入驻向导 / 安全恢复三流程串联",
+      "en": "Connects Sign In, 4-step Onboarding, and Security Recovery flows"
+    },
+    {
+      "zh": "密码 / 6 位 OTP / Passkey 多种认证方式",
+      "en": "Supports password, 6-digit OTP, and Passkey authentication"
+    },
+    {
+      "zh": "活跃设备会话与恢复码管理",
+      "en": "Active device session management and recovery codes"
+    }
+  ]
+}

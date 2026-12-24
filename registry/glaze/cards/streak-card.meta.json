@@ -1,0 +1,13 @@
+{
+  "code": "S17",
+  "componentName": "StreakCard",
+  "name": {
+    "zh": "连续打卡",
+    "en": "Daily Streak"
+  },
+  "slots": {
+    "zh": "天数 · 7 天完成点阵",
+    "en": "Day count · 7-day completion dots"
+  },
+  "domain": "life"
+}

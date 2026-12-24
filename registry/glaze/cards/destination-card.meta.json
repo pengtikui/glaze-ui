@@ -1,0 +1,13 @@
+{
+  "code": "T34",
+  "componentName": "DestinationCard",
+  "name": {
+    "zh": "目的地",
+    "en": "Destination"
+  },
+  "slots": {
+    "zh": "整图背景 · 地名与地区 · 价格 · 收藏",
+    "en": "Full-bleed picture · place and region · price · save"
+  },
+  "domain": "travel"
+}

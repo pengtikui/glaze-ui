@@ -2,17 +2,73 @@
 
 > Bullet chart with three qualitative ranges and a target marker for SLOs and quotas.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/bullet-chart`
+- Import from: `@/components/ui/bullet-chart`
+- Exports: `BulletChart`
+- npm dependencies: `cn`
+- Registry dependencies: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/bullet-chart.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/bullet-chart-demo.json
 
-```bash
-npx shadcn@latest add @glaze/bullet-chart
+## Usage
+
+```tsx
+import { BulletChart } from '@/components/ui/bullet-chart'
+import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
+
+export function Example() {
+  return (
+    <BulletChart
+      items={[
+        { label: 'API uptime', value: 99.94, target: 99.9, max: 100, unit: '%' },
+        { label: 'Cache hit rate', value: 76, target: 80, max: 100, unit: '%' },
+      ]}
+    />
+  )
+}
 ```
 
-- **Registry JSON**: `/r/bullet-chart.json`
-- **Import Path**: `@/components/ui/bullet-chart`
-- **Exports**: `BulletChart`
-- **NPM Dependencies**: `cn`
-- **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Uniform hue, auto ranges, and over-target values
+
+Set hue at the chart level for uniform bar colors; ranges and max are inferred when omitted, supporting over-target values and items without targets.
+
+```tsx
+import { BulletChart } from '@/components/ui/bullet-chart'
+import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
+
+export function Example() {
+  return (
+    <BulletChart
+      hue="sky"
+      items={[
+        { label: 'New bookings', value: 118, target: 100, unit: 'K' },
+        { label: 'First-contact resolution', value: 84, target: 88, unit: '%' },
+        { label: 'Monthly active teams', value: 640, max: 800, unit: '' },
+      ]}
+    />
+  )
+}
+```
+
+### Dark background
+
+```tsx
+import { BulletChart } from '@/components/ui/bullet-chart'
+import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
+
+export function Example() {
+  return (
+    <BulletChart
+      tone="ink"
+      items={[
+        { label: 'Edge node uptime', subtitle: 'SLA 99.9%', value: 99.95, target: 99.9, max: 100, unit: '%' },
+        { label: 'Cache hit rate', subtitle: 'Static assets', value: 91, target: 95, max: 100, unit: '%' },
+      ]}
+    />
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,8 +76,8 @@ npx shadcn@latest add @glaze/bullet-chart
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Meter](/llms/components/meter.md) | Simple single utilization bar without target markers or background bands |
-| [RadialChart](/llms/components/radial-chart.md) | Standalone large gauge visual occupying its own tile |
+| [Meter](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/meter.md) | Simple single utilization bar without target markers or background bands |
+| [RadialChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/radial-chart.md) | Standalone large gauge visual occupying its own tile |
 
 ## Keyboard & Reduced Motion
 
@@ -31,164 +87,25 @@ npx shadcn@latest add @glaze/bullet-chart
 
 ### BulletChart
 
-Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div). Narrowed as `Omit<React.ComponentProps<'div'>, 'children'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `items` | `readonly BulletItem[]` | — | — |
-| `hue?` | `Hue` | `'accent'` | — |
-| `tone?` | `TileTone` | — | — |
+| `items` | `readonly BulletItem[]` | — | One row per metric, in display order |
+| `hue?` | `Hue` | `'accent'` | Bar color for items without their own hue |
+| `tone?` | `TileTone` | — | Card tone behind the chart, for matching text and grid colors |
 
-### Supporting Types
+### Types
 
-#### `BulletItem`
+**`BulletItem`**
 
-| Property | Type | Required |
-| --- | --- | --- |
-| `label` | `string` | Yes |
-| `value` | `number` | Yes |
-| `target` | `number` | No |
-| `max` | `number` | No |
-| `ranges` | `readonly [number, number, number]` | No |
-| `unit` | `string` | No |
-| `hue` | `Hue` | No |
-| `subtitle` | `string` | No |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { cn } from 'cn'
-import { useChartTheme } from '@/components/ui/chart'
-import { alpha, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
-
-export interface BulletItem {
-  label: string
-  /** Current actual value */
-  value: number
-  /** Target value (rendered as a vertical tick) */
-  target?: number
-  /** Scale maximum, defaults to max(ranges, value, target) */
-  max?: number
-  /** Thresholds of the three background bands [low, mid, high], e.g. [60, 85, 100] */
-  ranges?: readonly [number, number, number]
-  /** Unit or suffix, e.g. "%" / "ms" */
-  unit?: string
-  hue?: Hue
-  /** Subtitle or extra note */
-  subtitle?: string
-}
-
-export interface BulletChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
-  items: readonly BulletItem[]
-  hue?: Hue
-  tone?: TileTone
-}
-
-export function BulletChart({
-  items,
-  hue = 'accent',
-  tone,
-  className,
-  ...props
-}: BulletChartProps) {
-  const theme = useChartTheme(tone)
-
-  return (
-    <div
-      data-slot="bullet-chart"
-      className={cn('mx-auto flex w-full flex-col gap-3.5', className)}
-      {...props}
-    >
-      {items.map((item) => {
-        const itemHue = item.hue ?? hue
-        const palette = HUE_PALETTES[itemHue]
-        const rangeMax = item.ranges ? item.ranges[2] : 0
-        const max = Math.max(item.max ?? 0, rangeMax, item.value, item.target ?? 0, 1)
-        const toPct = (v: number) => `${Math.max(0, Math.min(100, (v / max) * 100))}%`
-        const ranges = item.ranges ?? [max * 0.5, max * 0.8, max]
-
-        return (
-          <div key={item.label} data-slot="bullet-item" className="flex flex-col gap-1.5">
-            <div className="flex items-baseline justify-between gap-2">
-              <div className="flex min-w-0 items-baseline gap-2">
-                <span className="truncate text-sm font-medium" style={{ color: theme.tile.ink }}>
-                  {item.label}
-                </span>
-                {item.subtitle && (
-                  <span className="truncate text-xs" style={{ color: theme.axisColor }}>
-                    {item.subtitle}
-                  </span>
-                )}
-              </div>
-              <div className="flex shrink-0 items-baseline gap-2 font-glaze-mono text-xs tabular-nums">
-                <span className="font-bold" style={{ color: theme.tile.ink }}>
-                  {item.value.toLocaleString()}
-                  {item.unit ?? ''}
-                </span>
-                {item.target !== undefined && (
-                  <span style={{ color: theme.axisColor }}>
-                    目标 {item.target.toLocaleString()}
-                    {item.unit ?? ''}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <div className="relative h-5 w-full overflow-hidden rounded-full p-[3px]">
-              {/* Three background bands */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0"
-                style={{
-                  width: toPct(ranges[2]),
-                  backgroundColor: theme.isDark ? alpha(theme.tile.ink, 10) : 'var(--glaze-n50)',
-                }}
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0"
-                style={{
-                  width: toPct(ranges[1]),
-                  backgroundColor: theme.isDark ? alpha(theme.tile.ink, 16) : 'var(--glaze-n100)',
-                }}
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0"
-                style={{
-                  width: toPct(ranges[0]),
-                  backgroundColor: theme.isDark ? alpha(theme.tile.ink, 22) : 'var(--glaze-n150)',
-                }}
-              />
-
-              {/* Progress track with equal padding on all sides */}
-              <div className="relative h-full w-full">
-                <span
-                  className="block h-full rounded-full transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{
-                    width: toPct(item.value),
-                    backgroundColor: palette[500],
-                  }}
-                />
-
-                {/* Target tick */}
-                {item.target !== undefined && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-0.5 -bottom-0.5 w-[2.5px] -translate-x-1/2 rounded-full"
-                    style={{
-                      left: toPct(item.target),
-                      backgroundColor: theme.tile.ink,
-                    }}
-                  />
-                )}
-              </div>
-            </div>
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-```
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | Yes | — |
+| `value` | `number` | Yes | Current actual value |
+| `target` | `number` | No | Target value (rendered as a vertical tick) |
+| `max` | `number` | No | Scale maximum, defaults to max(ranges, value, target) |
+| `ranges` | `readonly [number, number, number]` | No | Thresholds of the three background bands [low, mid, high], e.g. [60, 85, 100] |
+| `unit` | `string` | No | Unit or suffix, e.g. "%" / "ms" |
+| `hue` | `Hue` | No | — |
+| `subtitle` | `string` | No | Subtitle or extra note |

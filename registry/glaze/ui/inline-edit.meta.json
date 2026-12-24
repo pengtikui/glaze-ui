@@ -1,0 +1,56 @@
+{
+  "title": "InlineEdit",
+  "cnTitle": "行内编辑",
+  "category": "inputs",
+  "kind": "primitive",
+  "description": {
+    "zh": "点击或回车原地编辑文本，保存不引起布局跳动。",
+    "en": "Click or press Enter to edit text in place without layout shift."
+  },
+  "parts": [
+    "InlineEdit",
+    "InlineEditPreview",
+    "InlineEditInput",
+    "InlineEditControls",
+    "InlineEditSubmit",
+    "InlineEditCancel"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-editing",
+      "zh": "处于编辑态",
+      "en": "Present while in edit mode"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用状态",
+      "en": "Present when disabled"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "标题、标签、备注等以阅读为主、偶尔就地修改的字段",
+      "en": "Titles, labels, or notes that are primarily read and edited in place occasionally"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "input",
+      "zh": "始终处于表单填写态，直接展示输入框",
+      "en": "Always-editable form fields where an input box should stay visible"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter",
+      "zh": "进入编辑或提交当前修改",
+      "en": "Start editing or commit changes"
+    },
+    {
+      "key": "Esc",
+      "zh": "放弃修改并恢复原值",
+      "en": "Discard changes and restore the previous value"
+    }
+  ]
+}

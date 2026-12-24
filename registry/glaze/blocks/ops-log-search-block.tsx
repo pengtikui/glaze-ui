@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CaretRight, MagnifyingGlass, Pause, Play } from '@phosphor-icons/react'
+import { CaretRightIcon, MagnifyingGlassIcon, PauseIcon, PlayIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { BarChart } from '@/components/ui/bar-chart'
 import { Button } from '@/components/ui/button'
@@ -7,34 +7,51 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tile } from '@/components/ui/tile'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 
 export interface OpsLogSearchBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Heading above the log list */
   title?: string
+  /** Log lines in display order; the service filter is built from them */
   entries?: LogEntry[]
   /** Number of entries per time slot, shown above the list */
   histogram?: LogHistogramSlot[]
-  /** Called when live tail is turned on or off */
-  onLiveChange?: (live: boolean) => void
+  /** Whether live tail is on; pass it together with onLiveChange to control it */
+  live?: boolean
+  /** Whether live tail starts on when the block manages the state itself */
+  defaultLive?: boolean
+  /** Called with the next state when live tail is turned on or off */
+  onLiveChange?: (live: boolean, eventDetails: OpsLogSearchBlockChangeEventDetails) => void
 }
+
+export type OpsLogSearchBlockChangeEventDetails = ChangeEventDetails<'item-press'>
 
 export type LogSeverity = 'info' | 'warn' | 'error'
 
 export interface LogEntry {
+  /** Unique entry id */
   id: string
   /** Formatted time with milliseconds */
   time: string
+  /** Severity, matched against the level filter */
   level: LogSeverity
+  /** Name of the service that wrote the line */
   service: string
+  /** Log line */
   message: string
   /** Fields shown when the row is expanded */
   fields?: Record<string, string>
 }
 
 export interface LogHistogramSlot {
+  /** Label of the time slot on the axis */
   time: string
+  /** Number of info entries in the slot */
   info: number
+  /** Number of warnings in the slot */
   warn: number
+  /** Number of errors in the slot */
   error: number
 }
 
@@ -66,6 +83,8 @@ export function OpsLogSearchBlock({
   title = '日志',
   entries = DEFAULT_ENTRIES,
   histogram = DEFAULT_HISTOGRAM,
+  live: liveProp,
+  defaultLive = true,
   onLiveChange,
   className,
   ...props
@@ -74,7 +93,11 @@ export function OpsLogSearchBlock({
   const [service, setService] = React.useState('all')
   const [levels, setLevels] = React.useState<LogSeverity[]>(['info', 'warn', 'error'])
   const [expanded, setExpanded] = React.useState<string | null>(entries[1]?.id ?? null)
-  const [live, setLive] = React.useState(true)
+  const [live, setLive] = useControllableState<boolean, OpsLogSearchBlockChangeEventDetails>(
+    liveProp,
+    defaultLive,
+    onLiveChange,
+  )
 
   const services = [
     { value: 'all', label: '全部服务' },
@@ -96,7 +119,7 @@ export function OpsLogSearchBlock({
           <h3 className="m-0 mr-auto text-lg font-semibold">{title}</h3>
           <InputGroup size="sm" className="w-full sm:w-64">
             <InputGroupAddon>
-              <MagnifyingGlass size={16} />
+              <MagnifyingGlassIcon size={16} />
             </InputGroupAddon>
             <InputGroupInput
               aria-label="搜索日志"
@@ -134,12 +157,9 @@ export function OpsLogSearchBlock({
             size="sm"
             variant={live ? 'primary' : 'secondary'}
             aria-pressed={live}
-            onClick={() => {
-              setLive(!live)
-              onLiveChange?.(!live)
-            }}
+            onClick={(event) => setLive(!live, createChangeEventDetails('item-press', event))}
           >
-            {live ? <Pause size={14} weight="fill" /> : <Play size={14} weight="fill" />}
+            {live ? <PauseIcon size={14} weight="fill" /> : <PlayIcon size={14} weight="fill" />}
             {live ? '暂停' : '实时'}
           </Button>
         </div>
@@ -172,7 +192,7 @@ export function OpsLogSearchBlock({
                   onClick={() => setExpanded(open ? null : entry.id)}
                   className="flex w-full cursor-pointer flex-wrap items-center gap-x-3 gap-y-0.5 rounded-item px-3 py-2 text-left outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 md:flex-nowrap"
                 >
-                  <CaretRight
+                  <CaretRightIcon
                     size={12}
                     weight="bold"
                     className={cn('shrink-0 text-glaze-n500 transition-transform', open && 'rotate-90')}

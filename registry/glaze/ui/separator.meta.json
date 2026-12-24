@@ -1,0 +1,23 @@
+{
+  "title": "Separator",
+  "cnTitle": "分隔线",
+  "category": "layout",
+  "kind": "base-ui",
+  "baseUiSlug": "separator",
+  "baseUiPackage": "@base-ui/react/separator",
+  "description": {
+    "zh": "水平或垂直分隔线。",
+    "en": "Horizontal or vertical dividing line."
+  },
+  "parts": [
+    "Separator"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-orientation",
+      "zh": "horizontal | vertical",
+      "en": "horizontal | vertical"
+    }
+  ],
+  "cssVars": []
+}

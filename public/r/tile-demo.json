@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tile-demo",
+  "type": "registry:component",
+  "title": "Tile examples",
+  "description": "Usage examples for Tile: basic usage; Pastel tones; Dark tones; Links and theme context.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "examples",
+    "layout"
+  ],
+  "files": [
+    {
+      "path": "examples/tile/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tile/usage.tsx",
+      "content": "import { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <Tile tone=\"accent\" size=\"s\" interactive>\n      <span>Active nodes</span>\n      <strong className=\"font-glaze-display text-5xl font-bold\">14</strong>\n    </Tile>\n  )\n}\n"
+    },
+    {
+      "path": "examples/tile/pastel-hues.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tile/pastel-hues.tsx",
+      "content": "import { Tile } from '@/components/ui/tile'\n\nconst HUES = ['accent', 'sky', 'mint', 'peach', 'lilac', 'rose', 'lemon', 'aqua', 'periwinkle', 'coral'] as const\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-5 gap-3\">\n      {HUES.map((hue) => (\n        <Tile key={hue} tone={hue} className=\"p-5\">\n          <span>{hue}</span>\n        </Tile>\n      ))}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/tile/dark-tones.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tile/dark-tones.tsx",
+      "content": "import { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-2 gap-3 sm:grid-cols-4\">\n      <Tile tone=\"sky-dark\" className=\"p-5\">sky-dark</Tile>\n      <Tile tone=\"lilac-dark\" className=\"p-5\">lilac-dark</Tile>\n      <Tile tone=\"aqua-dark\" className=\"p-5\">aqua-dark</Tile>\n      <Tile tone=\"ink\" className=\"p-5\">ink</Tile>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/tile/interactive-and-context.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tile/interactive-and-context.tsx",
+      "content": "import { ArrowUpRightIcon } from '@phosphor-icons/react'\nimport { Tile, useTileTheme } from '@/components/ui/tile'\n\nfunction ThemeBadge() {\n  const theme = useTileTheme()\n  return (\n    <div className=\"mt-2 flex items-center justify-between text-xs\" style={{ color: theme.soft }}>\n      <span>dark: {String(Boolean(theme.dark))}</span>\n      <span className=\"font-glaze-mono\" style={{ color: theme.accent }}>\n        {theme.accent}\n      </span>\n    </div>\n  )\n}\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-1 gap-3 sm:grid-cols-3\">\n      <Tile tone=\"white\" interactive render={<a href=\"#details\" />} className=\"min-h-32\">\n        <div className=\"flex items-center justify-between\">\n          <span className=\"text-sm font-semibold\">Link card</span>\n          <ArrowUpRightIcon size={16} weight=\"bold\" />\n        </div>\n        <ThemeBadge />\n      </Tile>\n      <Tile tone=\"accent\" className=\"min-h-32 p-5\">\n        <span className=\"text-sm font-semibold\">className=&quot;p-5&quot;</span>\n        <ThemeBadge />\n      </Tile>\n      <Tile tone=\"ink\" className=\"min-h-32 p-5\">\n        <span className=\"text-sm font-semibold\">Dark tile</span>\n        <ThemeBadge />\n      </Tile>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

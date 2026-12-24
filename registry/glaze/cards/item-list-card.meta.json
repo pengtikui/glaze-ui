@@ -1,0 +1,13 @@
+{
+  "code": "L3",
+  "componentName": "ItemListCard",
+  "name": {
+    "zh": "明细列表",
+    "en": "Item List"
+  },
+  "slots": {
+    "zh": "图标 · 标题 · 状态胶囊列表",
+    "en": "Icons · titles · status pill rows"
+  },
+  "domain": "workspace"
+}

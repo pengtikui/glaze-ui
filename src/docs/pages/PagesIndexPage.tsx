@@ -1,11 +1,11 @@
 import * as React from 'react'
 import {
-  ArrowSquareOut,
-  Check,
-  Copy,
-  Info,
-  MagnifyingGlass,
-  TerminalWindow,
+  ArrowSquareOutIcon,
+  CheckIcon,
+  CopyIcon,
+  InfoIcon,
+  MagnifyingGlassIcon,
+  TerminalWindowIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
@@ -54,7 +54,7 @@ function CopyCommandRow({ command }: { command: string }) {
       className="w-full justify-between bg-glaze-n25 px-3.5 hover:bg-glaze-n50"
     >
       <span className="flex min-w-0 items-center gap-2">
-        <TerminalWindow size={14} className="shrink-0 text-glaze-n500" />
+        <TerminalWindowIcon size={14} className="shrink-0 text-glaze-n500" />
         <code className="truncate font-glaze-mono text-xs font-medium text-glaze-n900">{command}</code>
       </span>
       <HueTag
@@ -64,7 +64,7 @@ function CopyCommandRow({ command }: { command: string }) {
         size="xs"
         className={cn('shrink-0 text-2xs', !copied && !failed && 'bg-glaze-n0')}
       >
-        {copied ? <Check size={12} weight="bold" /> : <Copy size={12} />}
+        {copied ? <CheckIcon size={12} weight="bold" /> : <CopyIcon size={12} />}
         {copied ? ui.common.copied : failed ? ui.common.copyFailed : ui.common.copy}
       </HueTag>
     </Button>
@@ -118,7 +118,7 @@ export function PagesIndexPage({ pages }: PagesIndexPageProps) {
             <div className="w-full sm:w-72">
               <InputGroup surface="white">
                 <InputGroupAddon>
-                  <MagnifyingGlass size={16} />
+                  <MagnifyingGlassIcon size={16} />
                 </InputGroupAddon>
                 <InputGroupInput
                   value={query}
@@ -194,7 +194,7 @@ export function PagesIndexPage({ pages }: PagesIndexPageProps) {
                       aria-label={ui.pagesIndex.detailsAria(displayTitle)}
                       className="size-8 bg-glaze-n25 text-glaze-n700"
                     >
-                      <Info size={15} weight="bold" />
+                      <InfoIcon size={15} weight="bold" />
                     </Button>
                   </div>
 
@@ -203,7 +203,7 @@ export function PagesIndexPage({ pages }: PagesIndexPageProps) {
 
                     <LinkButton href={standaloneUrl} external className="w-full gap-1.5">
                       {ui.common.preview}
-                      <ArrowSquareOut size={14} weight="bold" />
+                      <ArrowSquareOutIcon size={14} weight="bold" />
                     </LinkButton>
                   </div>
                 </article>
@@ -266,7 +266,7 @@ export function PagesIndexPage({ pages }: PagesIndexPageProps) {
                     className="-ml-3 text-glaze-accent-700"
                   >
                     Registry JSON
-                    <ArrowSquareOut size={13} weight="bold" />
+                    <ArrowSquareOutIcon size={13} weight="bold" />
                   </LinkButton>
 
                   <LinkButton
@@ -275,7 +275,7 @@ export function PagesIndexPage({ pages }: PagesIndexPageProps) {
                     size="sm"
                   >
                     {ui.common.preview}
-                    <ArrowSquareOut size={14} weight="bold" />
+                    <ArrowSquareOutIcon size={14} weight="bold" />
                   </LinkButton>
                 </div>
               </div>

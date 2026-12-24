@@ -1,0 +1,58 @@
+{
+  "title": "HueTag",
+  "cnTitle": "彩色标签",
+  "category": "labels",
+  "kind": "primitive",
+  "description": {
+    "zh": "9 种颜色的小标签。",
+    "en": "Compact tag in 9 pastel hues."
+  },
+  "parts": [
+    "HueTag"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-hue",
+      "zh": "当前颜色",
+      "en": "Current hue"
+    },
+    {
+      "attr": "data-tone",
+      "zh": "当前样式（soft | solid | neutral）",
+      "en": "Current surface style (soft | solid | neutral)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "按 9 种柔彩色区分分类、部门、环境或内容标签",
+      "en": "Distinguish categories, departments, environments, or content labels across the 9 pastel hues"
+    },
+    {
+      "zh": "展示非状态语义的只读元信息",
+      "en": "Display read-only metadata without status semantics"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "status-pill",
+      "zh": "表达正常/警告/错误/信息/停用语义",
+      "en": "Semantic states (normal, warning, error, info, inactive)"
+    },
+    {
+      "slug": "toggle",
+      "zh": "标签需要点击切换筛选选中态",
+      "en": "Interactive filter chips that toggle selected state on click"
+    },
+    {
+      "slug": "combobox",
+      "zh": "需要输入并增删多个标签（ComboboxTagInput）",
+      "en": "Typing to add or remove multiple tags (ComboboxTagInput)"
+    },
+    {
+      "slug": "overflow-list",
+      "zh": "标签太多，一行放不下",
+      "en": "There are too many tags for one row"
+    }
+  ]
+}

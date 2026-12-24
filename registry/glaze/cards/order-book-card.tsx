@@ -17,6 +17,7 @@ export interface OrderBookLevel {
 export interface OrderBookCardProps extends CardTileProps {
   /** Ticker / stock code shown in the header (e.g. `600519`). */
   symbol: string
+  /** Latest traded price, shown between the sell and buy sides */
   lastPrice: number
   /** Signed percentage change of the last price (e.g. `1.24` → `+1.24%`). */
   changePct: number
@@ -32,6 +33,7 @@ export interface OrderBookCardProps extends CardTileProps {
   title?: string
   /** Unit appended to the size column heading (defaults to "lots" in Chinese). */
   sizeUnit?: string
+  /** Card background */
   tone?: TileTone
 }
 
@@ -86,17 +88,17 @@ export function OrderBookCard({
       return (
         <div
           key={`${side}-${i}-${row.price}`}
-          className="relative flex min-h-5.5 flex-1 items-center gap-2 overflow-hidden rounded-[6px] px-1.5 text-[12px]"
+          className="relative flex min-h-5.5 flex-1 items-center gap-2 overflow-hidden rounded-thumb px-1.5 text-xs"
         >
           <span
             aria-hidden="true"
-            className="absolute inset-y-0 right-0 rounded-[6px] transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            className="absolute inset-y-0 right-0 rounded-thumb transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
             style={{
               width: `${Math.max(2, (row.size / maxSize) * 100)}%`,
               backgroundColor: alpha(color, barPct),
             }}
           />
-          <span className="relative w-6 shrink-0 text-[12px]" style={{ color: theme.soft }}>
+          <span className="relative w-6 shrink-0 text-xs" style={{ color: theme.soft }}>
             {side === 'ask' ? '卖' : '买'}
             {level}
           </span>
@@ -116,9 +118,9 @@ export function OrderBookCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-2.5', className)} data-slot="order-book-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="truncate text-[17px] font-bold">{title}</span>
+        <span className="truncate text-base font-semibold">{title}</span>
         <span
-          className="shrink-0 font-glaze-mono text-[12px] font-semibold"
+          className="shrink-0 font-glaze-mono text-xs font-medium"
           style={{ color: theme.soft }}
         >
           {symbol}
@@ -126,7 +128,7 @@ export function OrderBookCard({
       </div>
 
       <div
-        className="flex items-center justify-between px-1.5 text-[12px]"
+        className="flex items-center justify-between px-1.5 text-xs"
         style={{ color: theme.soft }}
       >
         <span>档位 · 价格</span>
@@ -149,13 +151,13 @@ export function OrderBookCard({
       >
         <div className="flex items-baseline gap-2">
           <span
-            className="font-glaze-display text-[22px] leading-7 font-semibold tracking-[-0.02em] tabular-nums"
+            className="font-glaze-display text-xl leading-7 font-semibold tracking-tight tabular-nums"
             style={{ color: lastInk }}
           >
             {lastPrice.toFixed(precision)}
           </span>
           <span
-            className="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap tabular-nums"
+            className="shrink-0 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap tabular-nums"
             style={{
               backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
               color: theme.dark ? lastInk : token.ink,
@@ -166,7 +168,7 @@ export function OrderBookCard({
           </span>
         </div>
         {spread !== undefined && (
-          <div className="shrink-0 text-right text-[12px] leading-4" style={{ color: theme.soft }}>
+          <div className="shrink-0 text-right text-xs leading-4" style={{ color: theme.soft }}>
             <div>价差</div>
             <div className="font-glaze-mono font-semibold tabular-nums" style={{ color: theme.ink }}>
               {spread.toFixed(precision)}

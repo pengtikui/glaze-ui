@@ -1,0 +1,13 @@
+{
+  "code": "F1",
+  "componentName": "DataTableCard",
+  "name": {
+    "zh": "数据表格",
+    "en": "Data Table"
+  },
+  "slots": {
+    "zh": "排序、搜索、筛选与列显隐通栏表",
+    "en": "Full-width table with sorting, search, filters, and column visibility"
+  },
+  "domain": "workspace"
+}

@@ -1,0 +1,13 @@
+{
+  "code": "T2",
+  "componentName": "EventTimelineCard",
+  "name": {
+    "zh": "事件时间线",
+    "en": "Event Timeline"
+  },
+  "slots": {
+    "zh": "时间戳 · 状态点 · 事件描述",
+    "en": "Timestamps · status dots · event descriptions"
+  },
+  "domain": "workspace"
+}

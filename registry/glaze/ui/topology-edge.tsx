@@ -146,6 +146,7 @@ const ARROW_ANGLE_BY_SIDE: Record<Position, number> = {
 export interface TopologyEdgeArrowProps extends Omit<React.ComponentProps<'path'>, 'd'> {
   /** Canvas coordinates of the arrow tip */
   x: number
+  /** Vertical canvas coordinate of the arrow tip */
   y: number
   /** Orientation in degrees: 0 points right, 90 points down */
   angle: number

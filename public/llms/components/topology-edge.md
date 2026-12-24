@@ -2,23 +2,162 @@
 
 > Connection line between nodes with directional arrows, status styling, and animated traffic flow.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/topology-edge`
+- Import from: `@/components/ui/topology-edge`
+- Exports: `TopologyEdgeLabel`, `useTopologyEdgeState`, `TopologyEdgeArrow`, `TopologyEdge`
+- npm dependencies: `@xyflow/react`, `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tokens`, `@glaze/topology`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/topology-edge.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/topology-edge-demo.json
 
-```bash
-npx shadcn@latest add @glaze/topology-edge
+## Usage
+
+```tsx
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'
+
+const nodes: TopologyFlowNode[] = [
+  { id: 's1', type: 'topologyNode', position: { x: 20, y: 20 }, data: { label: 'Core router', subtitle: '192.168.1.1', kind: 'router', hue: 'sky' } },
+  { id: 't1', type: 'topologyNode', position: { x: 330, y: 20 }, data: { label: 'Aggregation switch', subtitle: 'SFP+ OK', kind: 'switch', hue: 'aqua' } },
+  { id: 's2', type: 'topologyNode', position: { x: 20, y: 120 }, data: { label: 'Order service', subtitle: 'AZ-A', kind: 'service', hue: 'accent' } },
+  { id: 't2', type: 'topologyNode', position: { x: 330, y: 120 }, data: { label: 'Primary database', subtitle: 'High write latency', kind: 'database', hue: 'peach', status: 'warning' } },
+  { id: 's3', type: 'topologyNode', position: { x: 20, y: 220 }, data: { label: 'Backup ISP WAN2', subtitle: 'Hot standby', kind: 'internet', hue: 'mint' } },
+  { id: 't3', type: 'topologyNode', position: { x: 330, y: 220 }, data: { label: 'Edge firewall', subtitle: 'Down', kind: 'firewall', hue: 'coral', status: 'error' } },
+]
+
+const edges: TopologyFlowEdge[] = [
+  { id: 'ed-1', source: 's1', target: 't1', type: 'topologyEdge', data: { label: '10GbE · 0.2ms', status: 'normal', animated: true } },
+  { id: 'ed-2', source: 's2', target: 't2', type: 'topologyEdge', data: { label: 'SQL · 68ms', status: 'warning', curve: 'bezier', animated: true } },
+  { id: 'ed-3', source: 's3', target: 't3', type: 'topologyEdge', data: { label: 'Packet loss 100%', status: 'error', dashed: true, animated: true } },
+]
+
+export function Example() {
+  return (
+    <div className="h-[320px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas nodes={nodes} edges={edges} density="compact" />
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/topology-edge.json`
-- **Import Path**: `@/components/ui/topology-edge`
-- **Exports**: `TopologyEdgeLabel`, `useTopologyEdgeState`, `TopologyEdgeArrow`, `TopologyEdge`
-- **NPM Dependencies**: `@xyflow/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`, `@glaze/topology`
+## Examples
+
+### Direction and line styles
+
+```tsx
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'
+
+const nodes: TopologyFlowNode[] = [
+  { id: 'l-gw', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'API Gateway', kind: 'gateway', hue: 'sky' } },
+  { id: 'l-pg', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Primary DB', kind: 'database' } },
+  { id: 'l-replica', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Read replica', kind: 'database', hue: 'aqua' } },
+  { id: 'l-sw', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Core switch', kind: 'switch' } },
+  { id: 'l-nas', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Storage', kind: 'nas' } },
+  { id: 'l-ap', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: '2F AP', kind: 'ap' } },
+  { id: 'l-cam', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Entrance camera', kind: 'camera' } },
+]
+
+const edges: TopologyFlowEdge[] = [
+  // Arrow at the target end by default
+  { id: 'le-1', source: 'l-gw', target: 'l-pg', type: 'topologyEdge', data: { label: 'One-way' } },
+  { id: 'le-2', source: 'l-pg', target: 'l-replica', type: 'topologyEdge', data: { label: 'Two-way sync', bidirectional: true } },
+  // Remove arrows for undirected links like cables
+  { id: 'le-3', source: 'l-sw', target: 'l-nas', type: 'topologyEdge', data: { label: '10GbE', arrow: false, curve: 'straight' } },
+  { id: 'le-4', source: 'l-sw', target: 'l-ap', type: 'topologyEdge', data: { label: '2.5GbE', arrow: false, curve: 'straight' } },
+  { id: 'le-5', source: 'l-sw', target: 'l-cam', type: 'topologyEdge', data: { label: 'PoE', arrow: false, curve: 'straight', animated: false } },
+]
+
+export function Example() {
+  return (
+    <div className="h-[340px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas nodes={nodes} edges={edges} density="compact" />
+    </div>
+  )
+}
+```
+
+### Custom edge parts and disabled state
+
+Compose useTopologyEdgeState, TopologyEdgeArrow, and TopologyEdgeLabel to register custom edges via edgeTypes; omitting label formats bandwidth and latency automatically.
+
+```tsx
+import { BaseEdge, getSmoothStepPath } from '@xyflow/react'
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import {
+  TopologyEdgeArrow,
+  TopologyEdgeLabel,
+  useTopologyEdgeState,
+  type TopologyEdgeProps,
+} from '@/components/ui/topology-edge'
+import type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'
+
+function CustomBandwidthEdge(props: TopologyEdgeProps) {
+  const { id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data, selected } = props
+  const state = useTopologyEdgeState(id, { selected, status: data?.status })
+  const [edgePath, labelX, labelY] = getSmoothStepPath({
+    sourceX,
+    sourceY,
+    sourcePosition,
+    targetX,
+    targetY,
+    targetPosition,
+    borderRadius: 16,
+  })
+  const angle = Math.atan2(targetY - sourceY, targetX - sourceX) * (180 / Math.PI)
+
+  return (
+    <>
+      <BaseEdge
+        id={id}
+        path={edgePath}
+        style={{
+          stroke: state.stroke,
+          strokeWidth: state.selected ? 2.5 : 1.75,
+          opacity: state.dimmed ? 0.2 : 1,
+          strokeDasharray: state.status === 'disabled' ? '5 5' : undefined,
+        }}
+      />
+      <TopologyEdgeArrow x={targetX} y={targetY} angle={angle} stroke={state.stroke} />
+      <TopologyEdgeLabel
+        x={labelX}
+        y={labelY}
+        status={state.status}
+        selected={state.selected}
+        dimmed={state.dimmed}
+      >
+        {data?.label ?? data?.bandwidth ?? data?.protocol ?? 'link'}
+      </TopologyEdgeLabel>
+    </>
+  )
+}
+
+const edgeTypes = { customBandwidth: CustomBandwidthEdge }
+
+const nodes: TopologyFlowNode[] = [
+  { id: 'ce-a', type: 'topologyNode', position: { x: 20, y: 40 }, data: { label: 'Ingress load balancer', kind: 'load-balancer', hue: 'sky' } },
+  { id: 'ce-b', type: 'topologyNode', position: { x: 340, y: 20 }, data: { label: 'Primary cluster service', kind: 'service', hue: 'accent' } },
+  { id: 'ce-c', type: 'topologyNode', position: { x: 340, y: 150 }, data: { label: 'Retired standby DB', kind: 'database', status: 'disabled' } },
+]
+
+const edges: TopologyFlowEdge[] = [
+  { id: 'ce-1', source: 'ce-a', target: 'ce-b', type: 'customBandwidth', data: { label: 'Custom edge · 20GbE', status: 'info' } },
+  { id: 'ce-2', source: 'ce-a', target: 'ce-c', type: 'topologyEdge', data: { bandwidth: '10GbE', latency: '4ms', status: 'disabled' } },
+]
+
+export function Example() {
+  return (
+    <div className="h-[280px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas nodes={nodes} edges={edges} edgeTypes={edgeTypes} density="compact" />
+    </div>
+  )
+}
+```
 
 ## API Reference
 
 ### TopologyEdgeLabel
 
-Extends: `React.ComponentProps<'button'>`
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -30,355 +169,29 @@ Extends: `React.ComponentProps<'button'>`
 
 ### useTopologyEdgeState
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### TopologyEdgeArrow
 
-Extends: `Omit<React.ComponentProps<'path'>, 'd'>`
+Also takes the props of [`<path>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path). Narrowed as `Omit<React.ComponentProps<'path'>, 'd'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `x` | `number` | — | Canvas coordinates of the arrow tip |
-| `y` | `number` | — | — |
+| `y` | `number` | — | Vertical canvas coordinate of the arrow tip |
 | `angle` | `number` | — | Orientation in degrees: 0 points right, 90 points down |
 
 ### TopologyEdge
 
-Inherits standard Base UI / HTML element props.
+No props.
 
-### Data Attributes (Base UI State)
+### Types
+
+- `TopologyEdgeProps` = `EdgeProps<TopologyFlowEdge>`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-status` | Link health status (normal | warning | error | disabled) |
 | `data-selected` | Present when the link is selected |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import {
-  BaseEdge,
-  EdgeLabelRenderer,
-  getBezierPath,
-  getSmoothStepPath,
-  getStraightPath,
-  Position,
-  type EdgeProps,
-} from '@xyflow/react'
-import { cn } from 'cn'
-import { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
-import { useTopologyView, type TopologyFlowEdge } from '@/lib/topology'
-
-export interface TopologyEdgeLabelProps extends React.ComponentProps<'button'> {
-  /** Canvas x of the label center, the labelX returned by `getSmoothStepPath` etc. */
-  x: number
-  /** Canvas y of the label center, the labelY */
-  y: number
-  /** Link status */
-  status?: Status
-  /** Selected */
-  selected?: boolean
-  /** Dimmed during path tracing or filtering */
-  dimmed?: boolean
-}
-
-type CSSVars = React.CSSProperties & Record<`--${string}`, string | undefined>
-
-const EDGE_STROKE_BY_STATUS: Record<Status, string> = {
-  normal: 'var(--glaze-n500)',
-  info: 'var(--glaze-sky-500)',
-  warning: 'var(--glaze-peach-500)',
-  error: 'var(--glaze-coral-500)',
-  disabled: 'var(--glaze-n300)',
-}
-
-const EDGE_ACTIVE_STROKE_BY_STATUS: Record<Status, string> = {
-  normal: 'var(--glaze-accent-500)',
-  info: 'var(--glaze-sky-500)',
-  warning: 'var(--glaze-peach-500)',
-  error: 'var(--glaze-coral-500)',
-  disabled: 'var(--glaze-n500)',
-}
-
-/**
- * Pill label at the edge midpoint, already wrapped in `EdgeLabelRenderer`.
- * Background and text color use the `--topology-edge-label-*` variables; `className` overrides them directly.
- */
-export function TopologyEdgeLabel({
-  x,
-  y,
-  status = 'normal',
-  selected = false,
-  dimmed = false,
-  className,
-  style,
-  children,
-  ...props
-}: TopologyEdgeLabelProps) {
-  const isFault = status === 'error'
-  const isWarn = status === 'warning'
-
-  return (
-    <EdgeLabelRenderer>
-      <button
-        type="button"
-        data-slot="topology-edge-label"
-        data-status={status}
-        data-selected={selected ? '' : undefined}
-        className={cn(
-          'nodrag nopan pointer-events-auto absolute inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-(--topology-edge-label-bg) px-2.5 py-0.5 font-glaze-mono text-xs font-medium text-(--topology-edge-label-ink) outline-none transition-[opacity,transform,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
-          selected
-            ? 'z-20 shadow-[0_0_0_1.5px_var(--topology-edge-label-ring)]'
-            : 'z-10 shadow-glaze-subtle',
-          dimmed ? 'opacity-20' : 'opacity-100',
-          className,
-        )}
-        style={
-          {
-            transform: `translate(-50%, -50%) translate(${x}px, ${y}px)`,
-            '--topology-edge-label-bg': isFault
-              ? 'var(--glaze-coral-100)'
-              : isWarn
-                ? 'var(--glaze-peach-100)'
-                : selected
-                  ? 'var(--glaze-accent-100)'
-                  : 'var(--glaze-n0)',
-            '--topology-edge-label-ink': isFault
-              ? 'var(--glaze-coral-700)'
-              : isWarn
-                ? 'var(--glaze-peach-700)'
-                : selected
-                  ? 'var(--glaze-accent-900)'
-                  : 'var(--glaze-n700)',
-            '--topology-edge-label-ring': EDGE_ACTIVE_STROKE_BY_STATUS[status],
-            ...style,
-          } as CSSVars
-        }
-        {...props}
-      >
-        <span
-          className="h-1.5 w-1.5 shrink-0 rounded-full"
-          style={{ backgroundColor: SEMANTIC_TOKENS[status].dot }}
-        />
-        <span>{children}</span>
-      </button>
-    </EdgeLabelRenderer>
-  )
-}
-
-/**
- * Reads canvas state inside a custom edge: status with failure simulation applied, selected, highlighted or dimmed, and stroke color.
- */
-export function useTopologyEdgeState(
-  id: string,
-  { selected, status }: { selected?: boolean; status?: Status } = {},
-) {
-  const { hasActiveHighlight, highlightedEdgeIds, edgeStatusOverrides, selection } =
-    useTopologyView()
-  const effectiveStatus: Status = edgeStatusOverrides.get(id) ?? status ?? 'normal'
-  const isSelected = Boolean(selected || (selection?.type === 'edge' && selection.id === id))
-  const highlighted = highlightedEdgeIds.has(id)
-  return {
-    status: effectiveStatus,
-    selected: isSelected,
-    highlighted,
-    dimmed: hasActiveHighlight && !highlighted && !isSelected,
-    stroke:
-      isSelected || highlighted
-        ? EDGE_ACTIVE_STROKE_BY_STATUS[effectiveStatus]
-        : EDGE_STROKE_BY_STATUS[effectiveStatus],
-  }
-}
-
-export type TopologyEdgeProps = EdgeProps<TopologyFlowEdge>
-
-/** Arrow direction: the arrow points opposite to the side where the edge enters the node */
-const ARROW_ANGLE_BY_SIDE: Record<Position, number> = {
-  [Position.Left]: 0,
-  [Position.Top]: 90,
-  [Position.Right]: 180,
-  [Position.Bottom]: 270,
-}
-
-export interface TopologyEdgeArrowProps extends Omit<React.ComponentProps<'path'>, 'd'> {
-  /** Canvas coordinates of the arrow tip */
-  x: number
-  y: number
-  /** Orientation in degrees: 0 points right, 90 points down */
-  angle: number
-}
-
-/** Arrowhead at an edge endpoint; pass its color via `stroke` to match the edge. */
-export function TopologyEdgeArrow({ x, y, angle, stroke, className, ...props }: TopologyEdgeArrowProps) {
-  return (
-    <path
-      data-slot="topology-edge-arrow"
-      d="M -7.5 -4 L 0 0 L -7.5 4 Z"
-      transform={`translate(${x} ${y}) rotate(${angle})`}
-      fill={stroke}
-      stroke={stroke}
-      strokeWidth={1.5}
-      strokeLinejoin="round"
-      className={cn('pointer-events-none', className)}
-      {...props}
-    />
-  )
-}
-
-/**
- * React Flow edge registered as `topologyEdge`: step, bezier or straight path, direction arrows, traffic animation, status coloring, pill label.
- * `style`, `markerStart`, `markerEnd` and `interactionWidth` on the edge object pass through to the path.
- */
-export const TopologyEdge = React.memo(function TopologyEdge({
-  id,
-  sourceX,
-  sourceY,
-  targetX,
-  targetY,
-  sourcePosition,
-  targetPosition,
-  data,
-  selected,
-  style,
-  markerStart,
-  markerEnd,
-  interactionWidth,
-}: TopologyEdgeProps) {
-  const { animateFlow, selectItem } = useTopologyView()
-  const state = useTopologyEdgeState(id, { selected, status: data?.status })
-  const { status, dimmed } = state
-  const active = state.selected || state.highlighted
-  const curve = data?.curve ?? 'smoothstep'
-
-  const [edgePath, labelX, labelY] =
-    curve === 'straight'
-      ? getStraightPath({ sourceX, sourceY, targetX, targetY })
-      : curve === 'bezier'
-        ? getBezierPath({
-            sourceX,
-            sourceY,
-            targetX,
-            targetY,
-            sourcePosition,
-            targetPosition,
-            curvature: 0.28,
-          })
-        : getSmoothStepPath({
-            sourceX,
-            sourceY,
-            targetX,
-            targetY,
-            sourcePosition,
-            targetPosition,
-            borderRadius: 16,
-          })
-
-  const isFault = status === 'error'
-  const isWarn = status === 'warning'
-  const isDisabled = status === 'disabled'
-  const bidirectional = Boolean(data?.bidirectional)
-  const showArrow = (data?.arrow ?? true) && !markerEnd
-  const showAnimatedOverlay = animateFlow && (data?.animated ?? true) && !isDisabled && !dimmed
-  const strokeWidth = state.selected ? 2.75 : state.highlighted || isFault || isWarn ? 2.25 : 1.75
-
-  const straightAngle =
-    curve === 'straight'
-      ? (Math.atan2(targetY - sourceY, targetX - sourceX) * 180) / Math.PI
-      : undefined
-  const targetAngle = straightAngle ?? ARROW_ANGLE_BY_SIDE[targetPosition]
-  const sourceAngle =
-    straightAngle !== undefined ? straightAngle + 180 : ARROW_ANGLE_BY_SIDE[sourcePosition]
-
-  const flowStroke = isFault
-    ? 'var(--glaze-coral-500)'
-    : isWarn
-      ? 'var(--glaze-peach-500)'
-      : active
-        ? 'var(--glaze-accent-500)'
-        : 'var(--glaze-sky-500)'
-  const flowClassName = cn(
-    'pointer-events-none',
-    isFault ? 'animate-glaze-flow-slow' : 'animate-glaze-flow',
-  )
-  const flowOpacity = active || isFault || isWarn ? 0.95 : 0.65
-
-  const labelText =
-    data?.label || [data?.bandwidth, data?.latency].filter(Boolean).join(' · ') || data?.protocol
-
-  return (
-    <>
-      <g
-        data-slot="topology-edge"
-        data-status={status}
-        data-selected={state.selected ? '' : undefined}
-        className="transition-opacity duration-150"
-        style={{ opacity: dimmed ? 0.2 : 1 }}
-      >
-        {/* No DOM id: two canvases showing the same edge would repeat it */}
-        <BaseEdge
-          path={edgePath}
-          markerStart={markerStart}
-          markerEnd={markerEnd}
-          interactionWidth={interactionWidth}
-          style={{
-            stroke: state.stroke,
-            strokeWidth,
-            strokeDasharray: data?.dashed || isDisabled ? '5 5' : undefined,
-            ...style,
-          }}
-        />
-
-        {showAnimatedOverlay && (
-          <path
-            d={edgePath}
-            fill="none"
-            stroke={flowStroke}
-            strokeWidth={strokeWidth}
-            strokeDasharray="6 18"
-            strokeLinecap="round"
-            className={flowClassName}
-            style={{ opacity: flowOpacity }}
-          />
-        )}
-        {showAnimatedOverlay && bidirectional && (
-          <path
-            d={edgePath}
-            fill="none"
-            stroke={flowStroke}
-            strokeWidth={strokeWidth}
-            strokeDasharray="6 18"
-            strokeDashoffset={12}
-            strokeLinecap="round"
-            className={flowClassName}
-            style={{ opacity: flowOpacity * 0.6, animationDirection: 'reverse' }}
-          />
-        )}
-
-        {showArrow && (
-          <TopologyEdgeArrow x={targetX} y={targetY} angle={targetAngle} stroke={state.stroke} />
-        )}
-        {showArrow && bidirectional && !markerStart && (
-          <TopologyEdgeArrow x={sourceX} y={sourceY} angle={sourceAngle} stroke={state.stroke} />
-        )}
-      </g>
-
-      {labelText && (
-        <TopologyEdgeLabel
-          x={labelX}
-          y={labelY}
-          status={status}
-          selected={state.selected}
-          dimmed={dimmed}
-          onClick={(e) => {
-            e.stopPropagation()
-            selectItem(state.selected ? null : { type: 'edge', id })
-          }}
-        >
-          {labelText}
-        </TopologyEdgeLabel>
-      )}
-    </>
-  )
-})
-```

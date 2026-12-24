@@ -1,0 +1,13 @@
+{
+  "code": "L17",
+  "componentName": "AiTraceInspectorCard",
+  "name": {
+    "zh": "AI 执行过程",
+    "en": "AI Trace Inspector"
+  },
+  "slots": {
+    "zh": "思维链步骤 · 检索胶囊 · 工具入参输出",
+    "en": "Chain-of-thought steps · retrieval chips · tool inputs and outputs"
+  },
+  "domain": "ai"
+}

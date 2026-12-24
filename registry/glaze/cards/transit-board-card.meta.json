@@ -1,0 +1,13 @@
+{
+  "code": "T27",
+  "componentName": "TransitBoardCard",
+  "name": {
+    "zh": "公交到站",
+    "en": "Transit Board"
+  },
+  "slots": {
+    "zh": "站名 · 线路与方向 · 到站分钟数 · 下一班",
+    "en": "Stop · lines and directions · minutes to arrival · next departure"
+  },
+  "domain": "travel"
+}

@@ -1,0 +1,13 @@
+{
+  "code": "W48",
+  "componentName": "AiClarifyCard",
+  "name": {
+    "zh": "AI 澄清追问",
+    "en": "AI Clarify"
+  },
+  "slots": {
+    "zh": "快捷键多选项确认 · 自定义补充输入",
+    "en": "Shortcut-enabled option picker · custom follow-up input"
+  },
+  "domain": "ai"
+}

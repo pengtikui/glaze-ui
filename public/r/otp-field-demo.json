@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-field-demo",
+  "type": "registry:component",
+  "title": "OTPField examples",
+  "description": "Usage examples for OTPField: basic usage; Verification state; Length and separators; Masked and disabled; White surface and custom separator.",
+  "registryDependencies": [
+    "@glaze/hue-tag",
+    "@glaze/otp-field"
+  ],
+  "categories": [
+    "examples",
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "examples/otp-field/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/otp-field/usage.tsx",
+      "content": "import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'\n\nexport function Example() {\n  return (\n    <OTPField length={6} defaultValue=\"482\">\n      <OTPFieldInput />\n      <OTPFieldInput />\n      <OTPFieldInput />\n      <OTPFieldSeparator />\n      <OTPFieldInput />\n      <OTPFieldInput />\n      <OTPFieldInput />\n    </OTPField>\n  )\n}\n"
+    },
+    {
+      "path": "examples/otp-field/controlled-verify.tsx",
+      "type": "registry:component",
+      "target": "components/examples/otp-field/controlled-verify.tsx",
+      "content": "import * as React from 'react'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'\n\nexport function Example() {\n  const [code, setCode] = React.useState('')\n  const valid = code === '123456'\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <OTPField length={6} value={code} onValueChange={setCode}>\n        <OTPFieldInput />\n        <OTPFieldInput />\n        <OTPFieldInput />\n        <OTPFieldSeparator />\n        <OTPFieldInput />\n        <OTPFieldInput />\n        <OTPFieldInput />\n      </OTPField>\n      {code.length === 6 && (\n        <HueTag hue={valid ? 'mint' : 'coral'} size=\"sm\">\n          {valid ? 'Verified' : 'Incorrect code'}\n        </HueTag>\n      )}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/otp-field/length-and-separator.tsx",
+      "type": "registry:component",
+      "target": "components/examples/otp-field/length-and-separator.tsx",
+      "content": "import * as React from 'react'\nimport { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <OTPField length={4}>\n        {Array.from({ length: 4 }, (_, i) => (\n          <OTPFieldInput key={i} />\n        ))}\n      </OTPField>\n      <OTPField length={8}>\n        {Array.from({ length: 8 }, (_, i) => (\n          <React.Fragment key={i}>\n            {i === 4 && <OTPFieldSeparator />}\n            <OTPFieldInput />\n          </React.Fragment>\n        ))}\n      </OTPField>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/otp-field/mask-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/otp-field/mask-disabled.tsx",
+      "content": "import { OTPField, OTPFieldInput } from '@/components/ui/otp-field'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <OTPField length={4} mask defaultValue=\"7391\">\n        {Array.from({ length: 4 }, (_, i) => (\n          <OTPFieldInput key={i} />\n        ))}\n      </OTPField>\n      <OTPField length={6} disabled defaultValue=\"604218\">\n        {Array.from({ length: 6 }, (_, i) => (\n          <OTPFieldInput key={i} />\n        ))}\n      </OTPField>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/otp-field/white-surface.tsx",
+      "type": "registry:component",
+      "target": "components/examples/otp-field/white-surface.tsx",
+      "content": "import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'\n\nexport function Example() {\n  return (\n    <OTPField length={6} surface=\"white\" defaultValue=\"518\">\n      <OTPFieldInput />\n      <OTPFieldInput />\n      <OTPFieldInput />\n      <OTPFieldSeparator>-</OTPFieldSeparator>\n      <OTPFieldInput />\n      <OTPFieldInput />\n      <OTPFieldInput />\n    </OTPField>\n  )\n}\n"
+    }
+  ]
+}

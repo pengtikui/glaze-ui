@@ -1,0 +1,13 @@
+{
+  "code": "T36",
+  "componentName": "LyricsCard",
+  "name": {
+    "zh": "滚动歌词",
+    "en": "Lyrics"
+  },
+  "slots": {
+    "zh": "逐行高亮歌词 · 曲名 · 播放按钮",
+    "en": "Lyrics lit line by line · track · play button"
+  },
+  "domain": "media"
+}

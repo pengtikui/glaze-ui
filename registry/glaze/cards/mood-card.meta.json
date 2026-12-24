@@ -1,0 +1,13 @@
+{
+  "code": "S51",
+  "componentName": "MoodCard",
+  "name": {
+    "zh": "心情",
+    "en": "Mood"
+  },
+  "slots": {
+    "zh": "表情 · 心情滑块 · 随心情变色",
+    "en": "Face · mood slider · color that follows the mood"
+  },
+  "domain": "health"
+}

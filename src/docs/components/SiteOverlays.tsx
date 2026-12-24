@@ -1,4 +1,3 @@
-import * as React from 'react'
 import { DialogContent, type DialogContentProps } from '@/components/ui/dialog'
 import { DialogContent as DialogContentEn } from '@/components/ui/dialog.en'
 import { DrawerContent, type DrawerContentProps } from '@/components/ui/drawer'

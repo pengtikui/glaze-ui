@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowDown, MapPin, Minus, Plus } from '@phosphor-icons/react'
+import { ArrowDownIcon, CopyIcon, MapPinIcon, MinusIcon, PlusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import CocktailIcon from 'kubai-icons-react/icons/cocktail'
 import DressIcon from 'kubai-icons-react/icons/dress'
@@ -85,7 +85,7 @@ export function EventInvitePage() {
   const confetti = React.useRef<ConfettiActions>(null)
   const dress = DRESS_COLORS.find((item) => item.value === color)!
 
-  const reply = (event: React.FormEvent<HTMLFormElement>) => {
+  const reply = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     setSent(true)
     if (answer === 'yes') confetti.current?.fire({ preset: 'cannons' })
@@ -113,7 +113,7 @@ export function EventInvitePage() {
             </span>
             <Button size="lg" className="bg-glaze-n0 text-glaze-n900 hover:bg-glaze-rose-100" render={<a href="#invite-reply" />} nativeButton={false}>
               回复
-              <ArrowDown size={18} />
+              <ArrowDownIcon size={18} />
             </Button>
           </div>
         </header>
@@ -179,10 +179,13 @@ export function EventInvitePage() {
           <div className={cn(PANEL, 'gap-5 py-12')}>
             <h2 className={HEADING}>半亩花园</h2>
             <span className="flex items-start gap-2 text-base">
-              <MapPin size={20} className="mt-0.5 shrink-0" aria-hidden />
+              <MapPinIcon size={20} className="mt-0.5 shrink-0" aria-hidden />
               {ADDRESS}
             </span>
-            <CopyButton value={ADDRESS} label="复制地址" />
+            <CopyButton value={ADDRESS}>
+              <CopyIcon size={14} weight="bold" />
+              复制地址
+            </CopyButton>
             <span className="text-sm">15:00 有接驳车从苏州站南广场出发</span>
           </div>
         </section>
@@ -231,13 +234,13 @@ export function EventInvitePage() {
                       <span className="text-sm font-medium">几位</span>
                       <span className="flex items-center gap-2">
                         <Button size="icon" variant="dark-surface" aria-label="减少一位" disabled={guests === 1} onClick={() => setGuests(guests - 1)}>
-                          <Minus size={16} />
+                          <MinusIcon size={16} />
                         </Button>
                         <span className="w-8 text-center text-xl font-semibold tabular-nums" aria-live="polite">
                           {guests}
                         </span>
                         <Button size="icon" variant="dark-surface" aria-label="增加一位" disabled={guests === 5} onClick={() => setGuests(guests + 1)}>
-                          <Plus size={16} />
+                          <PlusIcon size={16} />
                         </Button>
                       </span>
                     </div>

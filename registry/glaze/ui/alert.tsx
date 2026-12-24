@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CheckCircle, Info, MinusCircle, Warning, X, XCircle } from '@phosphor-icons/react'
+import { CheckCircleIcon, InfoIcon, MinusCircleIcon, WarningIcon, XIcon, XCircleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
 import { HUE_PALETTES, type Hue, type Status } from '@/lib/tokens'
@@ -95,15 +95,15 @@ export function Alert({
 function defaultStatusIcon(status: Status) {
   switch (status) {
     case 'normal':
-      return <CheckCircle size={18} weight="duotone" />
+      return <CheckCircleIcon size={18} weight="duotone" />
     case 'warning':
-      return <Warning size={18} weight="duotone" />
+      return <WarningIcon size={18} weight="duotone" />
     case 'error':
-      return <XCircle size={18} weight="duotone" />
+      return <XCircleIcon size={18} weight="duotone" />
     case 'disabled':
-      return <MinusCircle size={18} weight="duotone" />
+      return <MinusCircleIcon size={18} weight="duotone" />
     default:
-      return <Info size={18} weight="duotone" />
+      return <InfoIcon size={18} weight="duotone" />
   }
 }
 
@@ -188,7 +188,7 @@ export function AlertClose({
       style={{ ...(hue && { color: HUE_PALETTES[hue][700] }), ...style }}
       {...props}
     >
-      {children ?? <X size={15} weight="bold" />}
+      {children ?? <XIcon size={15} weight="bold" />}
     </button>
   )
 }

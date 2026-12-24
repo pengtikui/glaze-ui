@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hue-tag-demo",
+  "type": "registry:component",
+  "title": "HueTag examples",
+  "description": "Usage examples for HueTag: basic usage; Fill tones; Tile sizes.",
+  "registryDependencies": [
+    "@glaze/hue-tag"
+  ],
+  "categories": [
+    "examples",
+    "labels"
+  ],
+  "files": [
+    {
+      "path": "examples/hue-tag/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/hue-tag/usage.tsx",
+      "content": "import { HueTag } from '@/components/ui/hue-tag'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <HueTag hue=\"accent\">New feature</HueTag>\n      <HueTag hue=\"mint\">Production</HueTag>\n      <HueTag hue=\"coral\">High priority</HueTag>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/hue-tag/tones.tsx",
+      "type": "registry:component",
+      "target": "components/examples/hue-tag/tones.tsx",
+      "content": "import { HueTag } from '@/components/ui/hue-tag'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <HueTag hue=\"sky\" tone=\"soft\">In progress</HueTag>\n      <HueTag hue=\"lilac\" tone=\"solid\">Recommended</HueTag>\n      <HueTag tone=\"neutral\">Draft</HueTag>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/hue-tag/sizes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/hue-tag/sizes.tsx",
+      "content": "import { HueTag } from '@/components/ui/hue-tag'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-2\">\n      <HueTag size=\"xs\">XS</HueTag>\n      <HueTag size=\"sm\">SM</HueTag>\n      <HueTag size=\"md\">MD</HueTag>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

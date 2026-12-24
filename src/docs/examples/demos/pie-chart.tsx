@@ -1,6 +1,9 @@
 import * as React from 'react'
 import { PieChart } from '@/components/ui/pie-chart'
-import { PIE_DATA } from './shared-charts'
+import {
+  PIE_DATA,
+  PIE_DATA_CODE,
+} from './shared-charts'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 function SelectableDonut() {
@@ -60,6 +63,8 @@ export function Example() {
       ),
       code: `import { PieChart } from '@/components/ui/pie-chart'
 
+${PIE_DATA_CODE}
+
 export function Example() {
   return (
     <PieChart
@@ -90,6 +95,8 @@ export function Example() {
         />
       ),
       code: `import { PieChart } from '@/components/ui/pie-chart'
+
+${PIE_DATA_CODE}
 
 export function Example() {
   return <PieChart tone="ink" centerValue="1,120万" centerLabel="年度 ARR" showLegend data={data} />
@@ -146,6 +153,8 @@ export function Example() {
         <PieChart className="h-64" data={PIE_DATA} variant="pie" labels="outside" />
       ),
       code: `import { PieChart } from '@/components/ui/pie-chart'
+
+${PIE_DATA_CODE}
 
 export function Example() {
   return (
@@ -245,6 +254,8 @@ export function Example() {
       ),
       code: `import { PieChart } from '@/components/ui/pie-chart'
 
+${PIE_DATA_CODE}
+
 export function Example() {
   return (
     <PieChart
@@ -268,6 +279,8 @@ export function Example() {
       ),
       code: `import * as React from 'react'
 import { PieChart } from '@/components/ui/pie-chart'
+
+${PIE_DATA_CODE}
 
 export function Example() {
   const [active, setActive] = React.useState(1)

@@ -1,14 +1,14 @@
 import * as React from 'react'
 import {
-  ChartLineUp,
-  DotsThree,
-  FolderSimple,
-  GearSix,
-  House,
-  Plus,
-  ShieldCheck,
-  Terminal,
-  Tray,
+  ChartLineUpIcon,
+  DotsThreeIcon,
+  FolderSimpleIcon,
+  GearSixIcon,
+  HouseIcon,
+  PlusIcon,
+  ShieldCheckIcon,
+  TerminalIcon,
+  TrayIcon,
 } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -84,21 +84,21 @@ function SidebarHeroDemo() {
                 <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      isActive={active === 'overview'}
+                      active={active === 'overview'}
                       tooltip="总览"
                       onClick={() => setActive('overview')}
                     >
-                      <House size={16} weight={active === 'overview' ? 'fill' : 'duotone'} />
+                      <HouseIcon size={16} weight={active === 'overview' ? 'fill' : 'duotone'} />
                       <span>总览</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      isActive={active === 'inbox'}
+                      active={active === 'inbox'}
                       tooltip="收件箱"
                       onClick={() => setActive('inbox')}
                     >
-                      <Tray size={16} weight={active === 'inbox' ? 'fill' : 'duotone'} />
+                      <TrayIcon size={16} weight={active === 'inbox' ? 'fill' : 'duotone'} />
                       <span>收件箱</span>
                       <SidebarMenuBadge>
                         <CountBadge count={4} hue="coral" />
@@ -107,15 +107,15 @@ function SidebarHeroDemo() {
                   </SidebarMenuItem>
                   <SidebarMenuItem>
                     <SidebarMenuCollapsible open={analyticsOpen} onOpenChange={setAnalyticsOpen}>
-                      <SidebarMenuCollapsibleTrigger isActive={active.startsWith('analytics/')}>
-                        <ChartLineUp size={16} weight="duotone" />
+                      <SidebarMenuCollapsibleTrigger active={active.startsWith('analytics/')}>
+                        <ChartLineUpIcon size={16} weight="duotone" />
                         <span>数据中心</span>
                       </SidebarMenuCollapsibleTrigger>
                       <SidebarMenuCollapsibleContent>
                         <SidebarMenuSub>
                           <SidebarMenuSubItem>
                             <SidebarMenuSubButton
-                              isActive={active === 'analytics/traffic'}
+                              active={active === 'analytics/traffic'}
                               onClick={() => setActive('analytics/traffic')}
                             >
                               实时流量
@@ -123,7 +123,7 @@ function SidebarHeroDemo() {
                           </SidebarMenuSubItem>
                           <SidebarMenuSubItem>
                             <SidebarMenuSubButton
-                              isActive={active === 'analytics/funnel'}
+                              active={active === 'analytics/funnel'}
                               onClick={() => setActive('analytics/funnel')}
                             >
                               转化漏斗
@@ -211,31 +211,31 @@ function SidebarVariantsDemo() {
                   <SidebarMenu>
                     <SidebarMenuItem>
                       <SidebarMenuButton
-                        isActive={active === 'projects'}
+                        active={active === 'projects'}
                         tooltip="项目空间"
                         onClick={() => setActive('projects')}
                       >
-                        <FolderSimple size={16} weight="duotone" />
+                        <FolderSimpleIcon size={16} weight="duotone" />
                         <span>项目空间</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton
-                        isActive={active === 'security'}
+                        active={active === 'security'}
                         tooltip="访问控制"
                         onClick={() => setActive('security')}
                       >
-                        <ShieldCheck size={16} weight="duotone" />
+                        <ShieldCheckIcon size={16} weight="duotone" />
                         <span>访问控制</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton
-                        isActive={active === 'settings'}
+                        active={active === 'settings'}
                         tooltip="系统设置"
                         onClick={() => setActive('settings')}
                       >
-                        <GearSix size={16} weight="duotone" />
+                        <GearSixIcon size={16} weight="duotone" />
                         <span>系统设置</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -282,24 +282,24 @@ function SidebarActionsDemo() {
             <SidebarGroup>
               <SidebarGroupLabel>工作空间</SidebarGroupLabel>
               <SidebarGroupAction aria-label="新建分组">
-                <Plus size={14} weight="bold" />
+                <PlusIcon size={14} weight="bold" />
               </SidebarGroupAction>
               <SidebarGroupContent>
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <SidebarMenuButton isActive={active === 'overview'} onClick={() => setActive('overview')} tooltip="总览">
-                      <House size={16} />
+                    <SidebarMenuButton active={active === 'overview'} onClick={() => setActive('overview')} tooltip="总览">
+                      <HouseIcon size={16} />
                       <span>总览</span>
                     </SidebarMenuButton>
                     <SidebarMenuBadge>4</SidebarMenuBadge>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
-                    <SidebarMenuButton isActive={active === 'logs'} onClick={() => setActive('logs')} tooltip="日志">
-                      <Terminal size={16} />
+                    <SidebarMenuButton active={active === 'logs'} onClick={() => setActive('logs')} tooltip="日志">
+                      <TerminalIcon size={16} />
                       <span>日志流</span>
                     </SidebarMenuButton>
                     <SidebarMenuAction showOnHover aria-label="更多操作">
-                      <DotsThree size={16} weight="bold" />
+                      <DotsThreeIcon size={16} weight="bold" />
                     </SidebarMenuAction>
                   </SidebarMenuItem>
                 </SidebarMenu>
@@ -334,7 +334,7 @@ const demo: ComponentDemoGroup = {
     minHeight: 460,
     surface: 'canvas',
     render: () => <SidebarHeroDemo />,
-    code: `import { House, Tray, ChartLineUp } from '@phosphor-icons/react'
+    code: `import { ChartLineUpIcon, HouseIcon } from '@phosphor-icons/react'
 import {
   Sidebar,
   SidebarContent,
@@ -358,7 +358,7 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar'
 
-export function AppShell() {
+export function Example() {
   return (
     <SidebarProvider className="[--sidebar-width:240px]">
       <Sidebar variant="floating" collapsible="icon">
@@ -369,15 +369,15 @@ export function AppShell() {
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton isActive tooltip="总览">
-                    <House size={16} weight="fill" />
+                  <SidebarMenuButton active tooltip="总览">
+                    <HouseIcon size={16} weight="fill" />
                     <span>总览</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuCollapsible defaultOpen>
                     <SidebarMenuCollapsibleTrigger>
-                      <ChartLineUp size={16} />
+                      <ChartLineUpIcon size={16} />
                       <span>数据中心</span>
                     </SidebarMenuCollapsibleTrigger>
                     <SidebarMenuCollapsibleContent>
@@ -412,10 +412,114 @@ export function AppShell() {
       align: 'start',
       surface: 'canvas',
       render: () => <SidebarVariantsDemo />,
-      code: `<SidebarProvider variant="inset">
-  <Sidebar collapsible="offcanvas">...</Sidebar>
-  <SidebarInset>...</SidebarInset>
-</SidebarProvider>`,
+      code: `import * as React from 'react'
+import { FolderSimpleIcon, GearSixIcon, ShieldCheckIcon } from '@phosphor-icons/react'
+import { SegmentedControl } from '@/components/ui/segmented-control'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+  type SidebarCollapsible,
+  type SidebarVariant,
+} from '@/components/ui/sidebar'
+
+export function Example() {
+  const [variant, setVariant] = React.useState<SidebarVariant>('floating')
+  const [collapsible, setCollapsible] = React.useState<SidebarCollapsible>('icon')
+  const [active, setActive] = React.useState('projects')
+
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <SegmentedControl
+          size="sm"
+          value={variant}
+          onValueChange={setVariant}
+          options={[
+            { value: 'floating', label: '悬浮' },
+            { value: 'sidebar', label: '贴边' },
+            { value: 'inset', label: '内嵌' },
+          ]}
+        />
+        <SegmentedControl
+          size="sm"
+          value={collapsible}
+          onValueChange={setCollapsible}
+          options={[
+            { value: 'icon', label: '收成图标' },
+            { value: 'offcanvas', label: '完全隐藏' },
+          ]}
+        />
+      </div>
+
+      <div className="h-84 w-full">
+        <SidebarProvider contained variant={variant}>
+          <Sidebar collapsible={collapsible}>
+            <SidebarContent className="pt-3">
+              <SidebarGroup>
+                <SidebarGroupLabel>工作区</SidebarGroupLabel>
+                <SidebarGroupContent>
+                  <SidebarMenu>
+                    <SidebarMenuItem>
+                      <SidebarMenuButton
+                        active={active === 'projects'}
+                        tooltip="项目空间"
+                        onClick={() => setActive('projects')}
+                      >
+                        <FolderSimpleIcon size={16} weight="duotone" />
+                        <span>项目空间</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                      <SidebarMenuButton
+                        active={active === 'security'}
+                        tooltip="访问控制"
+                        onClick={() => setActive('security')}
+                      >
+                        <ShieldCheckIcon size={16} weight="duotone" />
+                        <span>访问控制</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                      <SidebarMenuButton
+                        active={active === 'settings'}
+                        tooltip="系统设置"
+                        onClick={() => setActive('settings')}
+                      >
+                        <GearSixIcon size={16} weight="duotone" />
+                        <span>系统设置</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  </SidebarMenu>
+                </SidebarGroupContent>
+              </SidebarGroup>
+            </SidebarContent>
+          </Sidebar>
+
+          <SidebarInset className={variant === 'sidebar' ? 'p-3' : undefined}>
+            <div className="flex h-full flex-col gap-3 p-4">
+              <div className="flex items-center gap-2">
+                <SidebarTrigger />
+                <span className="font-glaze-display text-sm font-semibold text-glaze-n900">
+                  variant=&quot;{variant}&quot; · collapsible=&quot;{collapsible}&quot;
+                </span>
+              </div>
+              <div className="flex-1 rounded-inner bg-glaze-n25" />
+            </div>
+          </SidebarInset>
+        </SidebarProvider>
+      </div>
+    </div>
+  )
+}`,
     },
     {
       id: 'actions-separator-skeleton',
@@ -424,7 +528,7 @@ export function AppShell() {
       align: 'start',
       surface: 'canvas',
       render: () => <SidebarActionsDemo />,
-      code: `import { DotsThree, House, Plus, Terminal } from '@phosphor-icons/react'
+      code: `import { DotsThreeIcon, HouseIcon, PlusIcon, TerminalIcon } from '@phosphor-icons/react'
 import {
   Sidebar,
   SidebarContent,
@@ -457,16 +561,16 @@ export function Example() {
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>工作空间</SidebarGroupLabel>
-            <SidebarGroupAction aria-label="新建分组"><Plus size={14} /></SidebarGroupAction>
+            <SidebarGroupAction aria-label="新建分组"><PlusIcon size={14} /></SidebarGroupAction>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton isActive tooltip="总览"><House size={16} /><span>总览</span></SidebarMenuButton>
+                  <SidebarMenuButton active tooltip="总览"><HouseIcon size={16} /><span>总览</span></SidebarMenuButton>
                   <SidebarMenuBadge>4</SidebarMenuBadge>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="日志"><Terminal size={16} /><span>日志流</span></SidebarMenuButton>
-                  <SidebarMenuAction showOnHover aria-label="更多"><DotsThree size={16} /></SidebarMenuAction>
+                  <SidebarMenuButton tooltip="日志"><TerminalIcon size={16} /><span>日志流</span></SidebarMenuButton>
+                  <SidebarMenuAction showOnHover aria-label="更多"><DotsThreeIcon size={16} /></SidebarMenuAction>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroupContent>

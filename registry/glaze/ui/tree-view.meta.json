@@ -1,0 +1,67 @@
+{
+  "title": "TreeView",
+  "cnTitle": "树形视图",
+  "category": "data",
+  "kind": "primitive",
+  "description": {
+    "zh": "支持折叠展开、缩进引导线与复选框的层级树。",
+    "en": "Hierarchical tree with expand/collapse, indent guides, and checkboxes."
+  },
+  "parts": [
+    "TreeView",
+    "TreeViewItem",
+    "TreeViewItemTrigger",
+    "TreeViewItemContent",
+    "TreeViewCheckbox"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-open",
+      "zh": "分支节点已展开",
+      "en": "Present when a branch node is expanded"
+    },
+    {
+      "attr": "data-selected",
+      "zh": "当前选中节点",
+      "en": "Present on the selected node"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "文件目录、组织架构、多级分类或代码仓库结构的展开与选中",
+      "en": "Browsing and selecting hierarchical structures such as file directories, org charts, nested categories, or code repos"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "sidebar",
+      "zh": "一级或两级固定的应用侧栏导航",
+      "en": "Fixed 1–2 level app navigation"
+    },
+    {
+      "slug": "json-viewer",
+      "zh": "展示带数据类型着色的只读 JSON 对象",
+      "en": "Read-only JSON objects with value-type syntax highlighting"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Tab / Shift + Tab",
+      "zh": "在可见控件间移动焦点",
+      "en": "Move focus between visible controls"
+    },
+    {
+      "key": "→ / ←",
+      "zh": "→ 展开当前目录，← 收起当前目录",
+      "en": "Press → to expand the focused branch or ← to collapse it"
+    },
+    {
+      "key": "Enter / Space",
+      "zh": "展开或收起目录，或选中叶节点",
+      "en": "Toggle a branch or select a leaf"
+    }
+  ]
+}

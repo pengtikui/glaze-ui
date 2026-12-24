@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowLeft, CircleNotch, UserPlus } from '@phosphor-icons/react'
+import { ArrowLeftIcon, CircleNotchIcon, UserPlusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Button } from '@/components/ui/button'
@@ -10,7 +10,9 @@ import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface AuthProfileSelectBlockProps
   extends Omit<TileProps, 'title' | 'size' | 'tone' | 'render'> {
+  /** Heading shown while no profile is picked */
   title?: string
+  /** Profiles to choose from */
   profiles?: AuthProfile[]
   /** Fills the background */
   picture?: string
@@ -22,12 +24,15 @@ export interface AuthProfileSelectBlockProps
   onVerify?: (profileId: string, pin: string) => boolean | Promise<boolean>
   /** Called after the right PIN, or right away for a profile without one */
   onSignIn?: (profileId: string) => void
+  /** Called when the guest button is pressed */
   onGuest?: () => void
 }
 
 export interface AuthProfile {
+  /** Identifier passed to onVerify and onSignIn */
   id: string
   name: string
+  /** Avatar color when there is no picture */
   hue: Hue
   /** Picture instead of the first letter */
   picture?: string
@@ -134,7 +139,7 @@ export function AuthProfileSelectBlock({
 
       {profile && !done && (
         <Button size="icon" variant="dark-surface" aria-label="返回" onClick={back} className="absolute top-6 left-6 z-10">
-          <ArrowLeft size={18} weight="bold" />
+          <ArrowLeftIcon size={18} weight="bold" />
         </Button>
       )}
 
@@ -210,7 +215,7 @@ export function AuthProfileSelectBlock({
               </OTPField>
             </motion.div>
             <span role="status" className={cn('flex h-6 items-center gap-2 text-base', state === 'wrong' || lockLeft > 0 ? 'text-glaze-coral-300' : 'text-(--tile-soft)')}>
-              {state === 'checking' ? <CircleNotch size={18} weight="bold" className="animate-spin" aria-label="正在核对" /> : message}
+              {state === 'checking' ? <CircleNotchIcon size={18} weight="bold" className="animate-spin" aria-label="正在核对" /> : message}
             </span>
           </div>
         ) : (
@@ -222,7 +227,7 @@ export function AuthProfileSelectBlock({
               onGuest?.()
             }}
           >
-            <UserPlus size={18} weight="bold" />
+            <UserPlusIcon size={18} weight="bold" />
             以访客身份进入
           </Button>
         )}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { EnvelopeSimple, NotePencil, Phone, UsersThree, type Icon } from '@phosphor-icons/react'
+import { EnvelopeSimpleIcon, NotePencilIcon, PhoneIcon, UsersThreeIcon, type Icon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -18,14 +18,26 @@ import {
   TimelineTime,
   TimelineTitle,
 } from '@/components/ui/timeline'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
+
+export type WorkspaceCustomerProfileBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface WorkspaceCustomerProfileBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Person shown in the profile card, with tags and contact fields */
   customer?: CustomerProfile
   /** Open deals of this customer */
   deals?: CustomerDeal[]
+  /** Activities, newest first; pass it together with onActivitiesChange to control the list */
   activities?: CustomerActivity[]
+  /** Activities the timeline starts with when it manages the list itself */
+  defaultActivities?: CustomerActivity[]
+  /** Called with the next timeline when a note is saved */
+  onActivitiesChange?: (
+    activities: CustomerActivity[],
+    eventDetails: WorkspaceCustomerProfileBlockChangeEventDetails,
+  ) => void
   /** Called when a note is saved */
   onNoteCreate?: (note: string) => void
   /** Called when the call or mail button is clicked */
@@ -34,6 +46,7 @@ export interface WorkspaceCustomerProfileBlockProps
 
 export interface CustomerProfile {
   name: string
+  /** Avatar color */
   hue: Hue
   /** Job title */
   role: string
@@ -52,6 +65,7 @@ export interface CustomerDeal {
   stage: string
   /** Finished stages */
   step: number
+  /** Stages in the pipeline */
   steps: number
   /** Expected closing date */
   closesAt: string
@@ -69,10 +83,10 @@ export interface CustomerActivity {
 }
 
 const ACTIVITY_META: Record<CustomerActivityType, { icon: Icon; hue: Hue }> = {
-  call: { icon: Phone, hue: 'mint' },
-  email: { icon: EnvelopeSimple, hue: 'sky' },
-  meeting: { icon: UsersThree, hue: 'lilac' },
-  note: { icon: NotePencil, hue: 'lemon' },
+  call: { icon: PhoneIcon, hue: 'mint' },
+  email: { icon: EnvelopeSimpleIcon, hue: 'sky' },
+  meeting: { icon: UsersThreeIcon, hue: 'lilac' },
+  note: { icon: NotePencilIcon, hue: 'lemon' },
 }
 
 const DEFAULT_CUSTOMER: CustomerProfile = {
@@ -107,19 +121,28 @@ const DEFAULT_ACTIVITIES: CustomerActivity[] = [
 export function WorkspaceCustomerProfileBlock({
   customer = DEFAULT_CUSTOMER,
   deals = DEFAULT_DEALS,
-  activities = DEFAULT_ACTIVITIES,
+  activities: activitiesProp,
+  defaultActivities = DEFAULT_ACTIVITIES,
+  onActivitiesChange,
   onNoteCreate,
   onContact,
   className,
   ...props
 }: WorkspaceCustomerProfileBlockProps) {
-  const [items, setItems] = React.useState(activities)
+  const [items, setItems] = useControllableState<
+    CustomerActivity[],
+    WorkspaceCustomerProfileBlockChangeEventDetails
+  >(activitiesProp, defaultActivities, onActivitiesChange)
   const [note, setNote] = React.useState('')
 
-  const saveNote = () => {
+  const saveNote = (event: React.MouseEvent) => {
     const detail = note.trim()
     if (!detail) return
-    setItems([{ id: `note-${items.length}`, type: 'note', title: '跟进记录', detail, time: '刚刚' }, ...items])
+    const saved = setItems(
+      [{ id: `note-${items.length}`, type: 'note', title: '跟进记录', detail, time: '刚刚' }, ...items],
+      createChangeEventDetails('item-press', event),
+    )
+    if (!saved) return
     onNoteCreate?.(detail)
     setNote('')
   }
@@ -151,11 +174,11 @@ export function WorkspaceCustomerProfileBlock({
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           <Button onClick={() => onContact?.('phone')}>
-            <Phone size={16} />
+            <PhoneIcon size={16} />
             呼叫
           </Button>
           <Button variant="secondary" onClick={() => onContact?.('email')}>
-            <EnvelopeSimple size={16} />
+            <EnvelopeSimpleIcon size={16} />
             邮件
           </Button>
         </div>
@@ -216,7 +239,7 @@ export function WorkspaceCustomerProfileBlock({
               return (
                 <TimelineItem key={activity.id}>
                   <TimelineConnector />
-                  <TimelineDot color={HUE_PALETTES[meta.hue][500]} />
+                  <TimelineDot style={{ color: HUE_PALETTES[meta.hue][500] }} />
                   <TimelineContent>
                     <TimelineTitle className="flex items-center gap-1.5">
                       <meta.icon size={14} aria-hidden />

@@ -1,13 +1,13 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
 import {
-  ArrowUp,
-  FileText,
-  Image as ImageIcon,
-  Paperclip,
-  Stop,
-  WarningCircle,
-  X,
+  ArrowUpIcon,
+  FileTextIcon,
+  ImageIcon,
+  PaperclipIcon,
+  StopIcon,
+  WarningCircleIcon,
+  XIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { useMergedRefs } from '@/lib/controllable'
@@ -87,10 +87,13 @@ export function AiPromptInputAttachments({ className, ...props }: React.Componen
 
 export interface AiPromptInputAttachmentProps
   extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** File name, also used in the label of the remove button */
   name: string
   /** File size text, e.g. `14 KB` */
   size?: string
+  /** Picks the file or image icon */
   kind?: AiPromptAttachmentItem['kind']
+  /** Chip color; lilac for images and sky for files when omitted */
   hue?: Hue
   /** Remove button is shown only when passed */
   onRemove?: () => void
@@ -122,7 +125,7 @@ export function AiPromptInputAttachment({
         {kind === 'image' ? (
           <ImageIcon size={14} weight="duotone" />
         ) : (
-          <FileText size={14} weight="duotone" />
+          <FileTextIcon size={14} weight="duotone" />
         )}
       </span>
       <span className="truncate">{name}</span>
@@ -134,7 +137,7 @@ export function AiPromptInputAttachment({
           onClick={onRemove}
           className="glaze-hit-area [--glaze-hit-size:32px] ml-0.5 inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10"
         >
-          <X size={14} weight="bold" />
+          <XIcon size={14} weight="bold" />
         </button>
       )}
     </div>
@@ -223,8 +226,11 @@ export function AiPromptInputTools({ className, ...props }: React.ComponentProps
 }
 
 export interface AiPromptInputActionProps extends React.ComponentProps<'button'> {
+  /** Highlights the button as switched on */
   active?: boolean
+  /** Color of the highlight when active */
   hue?: Hue
+  /** Icon before the label; a paperclip when both icon and children are omitted */
   icon?: React.ReactNode
 }
 
@@ -242,7 +248,7 @@ export function AiPromptInputAction({
       type="button"
       data-active={active ? '' : undefined}
       className={cn(
-        'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium outline-none',
+        'glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium outline-none',
         PRESS_CLASS,
         active
           ? ACTIVE_HUE[hue]
@@ -251,13 +257,14 @@ export function AiPromptInputAction({
       )}
       {...props}
     >
-      {icon ?? (children ? null : <Paperclip size={14} weight="bold" />)}
+      {icon ?? (children ? null : <PaperclipIcon size={14} weight="bold" />)}
       {children}
     </button>
   )
 }
 
 export interface AiPromptInputSubmitProps extends React.ComponentProps<'button'> {
+  /** `submitted` and `streaming` turn it into a stop button, `error` shows a warning */
   status?: AiPromptInputStatus
   /** Called when the button is clicked while generating */
   onStop?: () => void
@@ -282,7 +289,7 @@ export function AiPromptInputSubmit({
       disabled={!isRunning && disabled}
       aria-label={isRunning ? '停止生成' : '发送消息'}
       className={cn(
-        'inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none disabled:pointer-events-none disabled:opacity-40',
+        'glaze-hit-area inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none disabled:pointer-events-none disabled:opacity-40',
         PRESS_CLASS,
         isRunning && 'bg-glaze-sky-900 text-glaze-on-inverse hover:brightness-110',
         isError && 'bg-glaze-coral-100 text-glaze-coral-700 hover:bg-glaze-coral-300/70',
@@ -295,11 +302,11 @@ export function AiPromptInputSubmit({
     >
       {children ??
         (isRunning ? (
-          <Stop size={15} weight="fill" />
+          <StopIcon size={15} weight="fill" />
         ) : isError ? (
-          <WarningCircle size={16} weight="bold" />
+          <WarningCircleIcon size={16} weight="bold" />
         ) : (
-          <ArrowUp size={16} weight="bold" />
+          <ArrowUpIcon size={16} weight="bold" />
         ))}
     </button>
   )

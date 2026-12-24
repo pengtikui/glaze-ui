@@ -1,0 +1,27 @@
+{
+  "exportName": "NotificationsInboxBlock",
+  "title": {
+    "zh": "通知中心",
+    "en": "Notifications Inbox"
+  },
+  "category": "workspace",
+  "tone": "lilac",
+  "description": {
+    "zh": "全部、提及与未读筛选，含行内审批与免打扰开关。",
+    "en": "All, mentions, and unread inbox filter with inline approvals and do-not-disturb toggle."
+  },
+  "highlights": [
+    {
+      "zh": "全部 / 提及我 / 未读分段切换",
+      "en": "Segmented filter for All, Mentions, and Unread"
+    },
+    {
+      "zh": "审批消息直接批准或拒绝",
+      "en": "Approve or reject workflow items directly inline"
+    },
+    {
+      "zh": "免打扰开关与一键全部已读",
+      "en": "Do-not-disturb switch and mark-all-read action"
+    }
+  ]
+}

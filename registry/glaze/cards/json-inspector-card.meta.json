@@ -1,0 +1,13 @@
+{
+  "code": "L29",
+  "componentName": "JsonInspectorCard",
+  "name": {
+    "zh": "JSON 检视",
+    "en": "JSON Inspector"
+  },
+  "slots": {
+    "zh": "结构化可折叠 JSON 树 · 一键复制载荷",
+    "en": "Collapsible structured JSON tree · one-click payload copy"
+  },
+  "domain": "ops"
+}

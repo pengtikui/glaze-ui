@@ -1,0 +1,13 @@
+{
+  "code": "T3",
+  "componentName": "BarTrendCard",
+  "name": {
+    "zh": "柱状趋势",
+    "en": "Bar Trend"
+  },
+  "slots": {
+    "zh": "大数字 · 单序列或堆叠多序列竖柱",
+    "en": "Headline number · single or stacked vertical bar chart"
+  },
+  "domain": "charts"
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ChatCircleDots, SunHorizon, UserCircle } from '@phosphor-icons/react'
+import { ChatCircleDotsIcon, SunHorizonIcon, UserCircleIcon } from '@phosphor-icons/react'
 import { SocialCreatorHubBlock } from '@/components/blocks/social-creator-hub-block'
 import { SocialFeedComposerBlock } from '@/components/blocks/social-feed-composer-block'
 import { ChatPreviewCard } from '@/components/cards/chat-preview-card'
@@ -71,9 +71,9 @@ export function PersonalOsDemoPage() {
             value={view}
             onValueChange={setView}
             options={[
-              { value: 'today', label: '今日生活', icon: <SunHorizon size={14} weight="duotone" /> },
-              { value: 'creator', label: '创作者主页', icon: <UserCircle size={14} weight="duotone" /> },
-              { value: 'community', label: '社区动态', icon: <ChatCircleDots size={14} weight="duotone" /> },
+              { value: 'today', label: '今日生活', icon: <SunHorizonIcon size={14} weight="duotone" /> },
+              { value: 'creator', label: '创作者主页', icon: <UserCircleIcon size={14} weight="duotone" /> },
+              { value: 'community', label: '社区动态', icon: <ChatCircleDotsIcon size={14} weight="duotone" /> },
             ]}
           />
         </div>
@@ -90,7 +90,12 @@ export function PersonalOsDemoPage() {
           />
           <ClockCard tone="white" weekday="上海 · 周五" time="08:24" dateText="2026 年 11 月 27 日" />
           <WaterIntakeCard tone="sky" defaultValue={5} goal={8} />
-          <HealthPulseCard tone="mint" bpm={64} zone="恢复良好" />
+          <HealthPulseCard
+            tone="mint"
+            bpm={64}
+            points={[58, 58, 60, 74, 48, 62, 60, 60, 78, 50, 61, 59, 59]}
+            zone="恢复良好"
+          />
 
           <PomodoroCard
             tone="lilac"
@@ -162,6 +167,7 @@ export function PersonalOsDemoPage() {
           <QuickNoteCard
             tone="lemon"
             title="便签"
+            tag="工作台"
             defaultValue="周末去宜家看书架和台灯，顺路取干洗的大衣。"
           />
 
@@ -207,6 +213,7 @@ export function PersonalOsDemoPage() {
           <ChatPreviewCard
             tone="white"
             channel="家庭群 · 周末聚餐"
+            onlineLabel="3 人在线"
             messages={[
               { sender: '妈妈', text: '这周六晚上回家吃火锅吗？买了新鲜牛羊肉', time: '10:12' },
               { sender: '妹妹', text: '我带一盒刚烤好的焦糖布丁回去！', time: '10:15' },

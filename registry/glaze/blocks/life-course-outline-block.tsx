@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CheckCircle, FileText, LockSimple, Play, PlayCircle, Question, type Icon } from '@phosphor-icons/react'
+import { CheckCircleIcon, FileTextIcon, LockSimpleIcon, PlayIcon, PlayCircleIcon, QuestionIcon, type Icon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import CameraIcon from 'kubai-icons-react/icons/camera'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
@@ -7,16 +7,26 @@ import { Button } from '@/components/ui/button'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { ProgressRing } from '@/components/ui/progress'
 import { Tile } from '@/components/ui/tile'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
+
+export type LifeCourseOutlineBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface LifeCourseOutlineBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Course name */
   title?: string
   /** Teacher, length, or other facts */
   subtitle?: string
+  /** Kubai icon shown in the player area */
   icon?: React.ReactNode
+  /** Chapters with their lessons, in course order */
   chapters?: CourseChapter[]
+  /** Ids of the finished lessons; pass it together with onCompletedChange to control progress */
+  completed?: string[]
   /** Lessons finished at first */
   defaultCompleted?: string[]
+  /** Called with the next finished lesson ids when a lesson is marked as finished */
+  onCompletedChange?: (completed: string[], eventDetails: LifeCourseOutlineBlockChangeEventDetails) => void
   /** Called when a lesson is opened */
   onLessonSelect?: (lessonId: string) => void
   /** Called when a lesson is marked as finished */
@@ -42,9 +52,9 @@ export interface CourseLesson {
 }
 
 const LESSON_META: Record<CourseLessonType, { label: string; icon: Icon }> = {
-  video: { label: '视频', icon: PlayCircle },
-  reading: { label: '阅读', icon: FileText },
-  quiz: { label: '测验', icon: Question },
+  video: { label: '视频', icon: PlayCircleIcon },
+  reading: { label: '阅读', icon: FileTextIcon },
+  quiz: { label: '测验', icon: QuestionIcon },
 }
 
 const DEFAULT_CHAPTERS: CourseChapter[] = [
@@ -82,14 +92,20 @@ export function LifeCourseOutlineBlock({
   subtitle = '程野 · 9 节课',
   icon = <CameraIcon />,
   chapters = DEFAULT_CHAPTERS,
+  completed: completedProp,
   defaultCompleted = ['c1-1', 'c1-2', 'c1-3', 'c2-1'],
+  onCompletedChange,
   onLessonSelect,
   onLessonComplete,
   className,
   ...props
 }: LifeCourseOutlineBlockProps) {
   const lessons = chapters.flatMap((chapter) => chapter.lessons)
-  const [completed, setCompleted] = React.useState(defaultCompleted)
+  const [completed, setCompleted] = useControllableState<string[], LifeCourseOutlineBlockChangeEventDetails>(
+    completedProp,
+    defaultCompleted,
+    onCompletedChange,
+  )
   const next = lessons.find((lesson) => !completed.includes(lesson.id) && !lesson.locked)
   const [activeId, setActiveId] = React.useState(next?.id ?? lessons[0]?.id)
   const active = lessons.find((lesson) => lesson.id === activeId)
@@ -105,10 +121,10 @@ export function LifeCourseOutlineBlock({
     onLessonSelect?.(lesson.id)
   }
 
-  const finish = () => {
+  const finish = (event: React.MouseEvent) => {
     if (!active) return
     const done = [...new Set([...completed, active.id])]
-    setCompleted(done)
+    if (!setCompleted(done, createChangeEventDetails('item-press', event))) return
     onLessonComplete?.(active.id)
     const following = lessons.find((lesson) => !done.includes(lesson.id) && !lesson.locked)
     if (following) open(following)
@@ -139,7 +155,7 @@ export function LifeCourseOutlineBlock({
                 {completed.includes(active.id) ? '已学完' : '标记学完'}
               </Button>
               <Button onClick={() => onLessonSelect?.(active.id)}>
-                <Play size={14} weight="fill" />
+                <PlayIcon size={14} weight="fill" />
                 开始
               </Button>
             </span>
@@ -154,7 +170,7 @@ export function LifeCourseOutlineBlock({
             <span className="text-sm text-glaze-n600">{subtitle}</span>
           </span>
           <ProgressRing value={progress} size={56} strokeWidth={6} aria-label="进度">
-            <span className="text-xs font-semibold tabular-nums">{progress}%</span>
+            <span className="text-xs font-medium tabular-nums">{progress}%</span>
           </ProgressRing>
         </div>
         <Accordion multiple value={openChapters} onValueChange={(value) => setOpenChapters(value as string[])}>
@@ -164,7 +180,7 @@ export function LifeCourseOutlineBlock({
               <AccordionItem key={item.id} value={item.id} className="data-open:bg-glaze-n25">
                 <AccordionTrigger>
                   <span className="flex min-w-0 flex-1 items-center gap-3">
-                    <span className="text-glaze-n500 tabular-nums">{index + 1}</span>
+                    <span className="text-glaze-n600 tabular-nums">{index + 1}</span>
                     <span className="min-w-0 flex-1 truncate">{item.title}</span>
                     <span className="mr-2 text-sm font-normal text-glaze-n600 tabular-nums">
                       {done}/{item.lessons.length}
@@ -175,7 +191,7 @@ export function LifeCourseOutlineBlock({
                   <ul className="m-0 -mx-2 flex list-none flex-col gap-0.5 p-0">
                     {item.lessons.map((lesson) => {
                       const finished = completed.includes(lesson.id)
-                      const LessonIcon = lesson.locked ? LockSimple : LESSON_META[lesson.type].icon
+                      const LessonIcon = lesson.locked ? LockSimpleIcon : LESSON_META[lesson.type].icon
                       return (
                         <li key={lesson.id}>
                           <button
@@ -189,7 +205,7 @@ export function LifeCourseOutlineBlock({
                             )}
                           >
                             {finished ? (
-                              <CheckCircle size={18} weight="fill" className="shrink-0 text-glaze-mint-500" aria-label="已学完" />
+                              <CheckCircleIcon size={18} weight="fill" className="shrink-0 text-glaze-mint-500" aria-label="已学完" />
                             ) : (
                               <LessonIcon size={18} className="shrink-0 text-glaze-n600" aria-hidden />
                             )}

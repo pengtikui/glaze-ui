@@ -1,0 +1,52 @@
+{
+  "title": "AiDiffReview",
+  "cnTitle": "AI 补丁审查",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "按变更区块逐条采纳或拒绝 AI 生成的代码补丁。",
+    "en": "Review and accept or reject AI-generated code patches hunk by hunk."
+  },
+  "parts": [
+    "AiDiffReview",
+    "AiDiffReviewHeader",
+    "AiDiffReviewHunk",
+    "AiDiffReviewHunkHeader",
+    "AiDiffReviewHunkTitle",
+    "AiDiffReviewHunkActions",
+    "AiDiffReviewReject",
+    "AiDiffReviewAccept",
+    "AiDiffReviewDecision",
+    "AiDiffReviewUndo",
+    "AiDiffReviewCode",
+    "AiDiffReviewActions"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-decision",
+      "zh": "区块审批态（pending | accepted | rejected）",
+      "en": "Hunk review decision (pending | accepted | rejected)"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "AI 编程助手生成多文件修改时，展示行级增删差异并支持按文件或全局接受/拒绝",
+      "en": "Line-by-line additions/deletions across multi-file coding agent edits with per-file or global accept/reject"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "ai-code-block",
+      "zh": "展示完整代码片段或终端日志，不涉及前后对比审批",
+      "en": "Read-only code snippets or terminal output without before/after diff review"
+    },
+    {
+      "slug": "ai-confirmation",
+      "zh": "审批命令行或 API 调用而非代码文件补丁",
+      "en": "Approving shell commands or API calls rather than file patches"
+    }
+  ]
+}

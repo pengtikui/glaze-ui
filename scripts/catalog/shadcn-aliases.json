@@ -1,0 +1,250 @@
+{
+  "card": {
+    "use": [
+      "tile"
+    ],
+    "note": "A card is a `<Tile>`; ready-made ones are the Cards layer"
+  },
+  "badge": {
+    "use": [
+      "hue-tag",
+      "status-pill",
+      "count-badge",
+      "status-dot"
+    ],
+    "note": "`HueTag` for categories, `StatusPill` for the 5 statuses, `CountBadge` for counts, `StatusDot` for a bare dot"
+  },
+  "sheet": {
+    "use": [
+      "drawer"
+    ],
+    "note": "`swipeDirection` picks the edge: `right` (default), `left`, `down`, `up`"
+  },
+  "dropdown-menu": {
+    "use": [
+      "menu"
+    ]
+  },
+  "sonner": {
+    "use": [
+      "toast"
+    ],
+    "note": "`useToast()` under `<ToastProvider>`"
+  },
+  "hover-card": {
+    "use": [
+      "preview-card"
+    ]
+  },
+  "input-otp": {
+    "use": [
+      "otp-field"
+    ]
+  },
+  "label": {
+    "use": [
+      "field"
+    ],
+    "note": "`<FieldLabel>` inside `<Field>`"
+  },
+  "button-group": {
+    "use": [
+      "button"
+    ],
+    "note": "`ButtonGroup` is exported from the button file"
+  },
+  "input-group": {
+    "use": [
+      "input"
+    ],
+    "note": "`InputGroup`, `InputGroupAddon`, `InputGroupInput`, `InputGroupText`, `InputGroupButton` are exported from the input file"
+  },
+  "empty": {
+    "use": [
+      "empty-state"
+    ]
+  },
+  "native-select": {
+    "use": [
+      "select"
+    ]
+  },
+  "spinner": {
+    "use": [
+      "button",
+      "skeleton",
+      "progress"
+    ],
+    "note": "No standalone spinner: `<Button loading>`, `Skeleton` while content loads, `ProgressRing` for a known amount"
+  },
+  "typography": {
+    "use": [],
+    "registry": [
+      "typeset"
+    ],
+    "note": "Wrap rendered Markdown in `<div className=\"typeset\">`"
+  },
+  "direction": {
+    "use": [
+      "direction-provider"
+    ]
+  },
+  "segmented": {
+    "use": [
+      "segmented-control"
+    ]
+  },
+  "tag": {
+    "use": [
+      "hue-tag"
+    ]
+  },
+  "chip": {
+    "use": [
+      "hue-tag",
+      "toggle-group"
+    ],
+    "note": "`HueTag` to label, `ToggleGroup` to filter"
+  },
+  "modal": {
+    "use": [
+      "dialog",
+      "alert-dialog"
+    ]
+  },
+  "snackbar": {
+    "use": [
+      "toast"
+    ]
+  },
+  "notification": {
+    "use": [
+      "toast",
+      "alert"
+    ]
+  },
+  "banner": {
+    "use": [
+      "alert"
+    ]
+  },
+  "dropdown": {
+    "use": [
+      "select",
+      "menu"
+    ],
+    "note": "`Select` to pick a value, `Menu` for actions"
+  },
+  "multi-select": {
+    "use": [
+      "combobox"
+    ]
+  },
+  "tags-input": {
+    "use": [
+      "combobox"
+    ]
+  },
+  "time-picker": {
+    "use": [
+      "time-field"
+    ]
+  },
+  "date-range-picker": {
+    "use": [
+      "date-picker"
+    ]
+  },
+  "stat": {
+    "use": [
+      "tile",
+      "rolling-number"
+    ],
+    "registry": [
+      "metric-card",
+      "spark-metric-card"
+    ],
+    "note": "Use a metric card before composing one"
+  },
+  "steps": {
+    "use": [
+      "stepper"
+    ]
+  },
+  "tree": {
+    "use": [
+      "tree-view"
+    ]
+  },
+  "dropzone": {
+    "use": [
+      "file-upload"
+    ]
+  },
+  "code-block": {
+    "use": [
+      "ai-code-block"
+    ]
+  },
+  "markdown": {
+    "use": [],
+    "registry": [
+      "typeset"
+    ]
+  },
+  "pin-input": {
+    "use": [
+      "otp-field"
+    ]
+  },
+  "switch-group": {
+    "use": [
+      "segmented-control",
+      "toggle-group"
+    ]
+  },
+  "sparkline": {
+    "use": [
+      "spark-chart"
+    ]
+  },
+  "donut-chart": {
+    "use": [
+      "pie-chart",
+      "radial-chart"
+    ]
+  },
+  "gauge": {
+    "use": [
+      "radial-chart",
+      "meter"
+    ],
+    "registry": [
+      "gauge-card"
+    ]
+  },
+  "kanban": {
+    "use": [
+      "sortable-list"
+    ],
+    "registry": [
+      "kanban-board-block"
+    ]
+  },
+  "gantt": {
+    "use": [],
+    "registry": [
+      "gantt-block"
+    ]
+  },
+  "diagram": {
+    "use": [
+      "topology-canvas"
+    ]
+  },
+  "flow": {
+    "use": [
+      "topology-canvas"
+    ]
+  }
+}

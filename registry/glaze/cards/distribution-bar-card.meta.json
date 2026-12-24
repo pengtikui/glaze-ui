@@ -1,0 +1,13 @@
+{
+  "code": "W9",
+  "componentName": "DistributionBarCard",
+  "name": {
+    "zh": "分布条",
+    "en": "Distribution Bar"
+  },
+  "slots": {
+    "zh": "堆叠彩色比例条 · 横向图例或纵向明细",
+    "en": "Stacked proportional color bar · horizontal legend or vertical breakdown"
+  },
+  "domain": "metrics"
+}

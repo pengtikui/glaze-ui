@@ -1,0 +1,117 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "area-chart-demo",
+  "type": "registry:component",
+  "title": "AreaChart examples",
+  "description": "Usage examples for AreaChart: basic usage; Stacked area; Linear curve and reference line; Event annotations; Solid fill, dashed comparison, and axis formatting; Dark surface and highlighted range; Stacked to 100%; Streamgraph; Value range; Colors by sign; Range slider; Drag to zoom; Synced charts; Bands, markers, and axis titles; Pattern fills and value labels; Missing values.",
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "@glaze/area-chart",
+    "@glaze/bar-chart",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "examples/area-chart/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/usage.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={[\n        { month: 'Jan', inbound: 420, outbound: 260 },\n        { month: 'Feb', inbound: 495, outbound: 310 },\n        { month: 'Mar', inbound: 612, outbound: 380 },\n      ]}\n      xKey=\"month\"\n      showLegend\n      series={[\n        { dataKey: 'inbound', label: 'Inbound', unit: 'MB/s' },\n        { dataKey: 'outbound', label: 'Outbound', unit: 'MB/s' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/stacked-area.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/stacked-area.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\nconst data = [\n  { month: 'Jan', inbound: 420, outbound: 260, cache: 140, p95: 32, target: 28 },\n  { month: 'Feb', inbound: 495, outbound: 310, cache: 165, p95: 29, target: 28 },\n  { month: 'Mar', inbound: 468, outbound: 295, cache: 158, p95: 34, target: 26 },\n  { month: 'Apr', inbound: 612, outbound: 380, cache: 210, p95: 27, target: 26 },\n  { month: 'May', inbound: 735, outbound: 448, cache: 256, p95: 24, target: 24 },\n  { month: 'Jun', inbound: 820, outbound: 512, cache: 290, p95: 21, target: 24 },\n]\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"month\"\n      stacked\n      showYAxis\n      showLegend\n      series={[\n        { dataKey: 'inbound', label: 'Public ingress' },\n        { dataKey: 'outbound', label: 'Origin fetch' },\n        { dataKey: 'cache', label: 'Edge cache' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/curve-and-reference.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/curve-and-reference.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\nconst data = [\n  { month: 'Jan', inbound: 420, outbound: 260, cache: 140, p95: 32, target: 28 },\n  { month: 'Feb', inbound: 495, outbound: 310, cache: 165, p95: 29, target: 28 },\n  { month: 'Mar', inbound: 468, outbound: 295, cache: 158, p95: 34, target: 26 },\n  { month: 'Apr', inbound: 612, outbound: 380, cache: 210, p95: 27, target: 26 },\n  { month: 'May', inbound: 735, outbound: 448, cache: 256, p95: 24, target: 24 },\n  { month: 'Jun', inbound: 820, outbound: 512, cache: 290, p95: 21, target: 24 },\n]\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"month\"\n      curve=\"linear\"\n      showDots\n      showYAxis\n      referenceLine={{ y: 700, label: 'Scale-up threshold 700', color: 'var(--glaze-coral-500)' }}\n      series={[{ dataKey: 'inbound', label: 'Peak bandwidth', unit: 'MB/s' }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/annotations.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/annotations.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\nconst data = [\n  { month: 'Jan', inbound: 420, outbound: 260, cache: 140, p95: 32, target: 28 },\n  { month: 'Feb', inbound: 495, outbound: 310, cache: 165, p95: 29, target: 28 },\n  { month: 'Mar', inbound: 468, outbound: 295, cache: 158, p95: 34, target: 26 },\n  { month: 'Apr', inbound: 612, outbound: 380, cache: 210, p95: 27, target: 26 },\n  { month: 'May', inbound: 735, outbound: 448, cache: 256, p95: 24, target: 24 },\n  { month: 'Jun', inbound: 820, outbound: 512, cache: 290, p95: 21, target: 24 },\n]\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"month\"\n      series={[{ dataKey: 'inbound', label: 'Inbound' }]}\n      annotations={[{ x: 'Apr', label: 'v4.0 launch' }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/format-and-domain.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/format-and-domain.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\nconst data = [\n  { month: 'Jan', inbound: 420, outbound: 260, cache: 140, p95: 32, target: 28 },\n  { month: 'Feb', inbound: 495, outbound: 310, cache: 165, p95: 29, target: 28 },\n  { month: 'Mar', inbound: 468, outbound: 295, cache: 158, p95: 34, target: 26 },\n  { month: 'Apr', inbound: 612, outbound: 380, cache: 210, p95: 27, target: 26 },\n  { month: 'May', inbound: 735, outbound: 448, cache: 256, p95: 24, target: 24 },\n  { month: 'Jun', inbound: 820, outbound: 512, cache: 290, p95: 21, target: 24 },\n]\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"month\"\n      gradient={false}\n      showYAxis\n      showLegend\n      yDomain={[0, 1000]}\n      yTickFormatter={(v) => `${v}M`}\n      valueFormatter={(v) => `${v} MB/s`}\n      labelFormatter={(label) => `${label} 2026`}\n      series={[\n        { dataKey: 'inbound', label: 'Inbound peak', fillOpacity: 0.14 },\n        { dataKey: 'outbound', label: 'Historical avg', dashed: true, fillOpacity: 0.06 },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/dark-and-reference-area.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/dark-and-reference-area.tsx",
+      "content": "import { ReferenceArea } from 'recharts'\nimport { AreaChart } from '@/components/ui/area-chart'\n\nconst data = [\n  { month: 'Jan', inbound: 420, outbound: 260, cache: 140, p95: 32, target: 28 },\n  { month: 'Feb', inbound: 495, outbound: 310, cache: 165, p95: 29, target: 28 },\n  { month: 'Mar', inbound: 468, outbound: 295, cache: 158, p95: 34, target: 26 },\n  { month: 'Apr', inbound: 612, outbound: 380, cache: 210, p95: 27, target: 26 },\n  { month: 'May', inbound: 735, outbound: 448, cache: 256, p95: 24, target: 24 },\n  { month: 'Jun', inbound: 820, outbound: 512, cache: 290, p95: 21, target: 24 },\n]\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"month\"\n      tone=\"ink\"\n      showYAxis\n      series={[{ dataKey: 'inbound', label: 'Inbound', unit: 'MB/s' }]}\n    >\n      <ReferenceArea x1=\"Apr\" x2=\"Jun\" fill=\"var(--glaze-accent-500)\" fillOpacity={0.14} />\n    </AreaChart>\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/percent.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/percent.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\nconst data = [\n  { week: 'W1', search: 40, social: 24, direct: 30, ads: 12 },\n  { week: 'W2', search: 46, social: 38, direct: 28, ads: 18 },\n  { week: 'W3', search: 52, social: 60, direct: 31, ads: 34 },\n  { week: 'W4', search: 49, social: 48, direct: 36, ads: 46 },\n  { week: 'W5', search: 58, social: 30, direct: 40, ads: 30 },\n  { week: 'W6', search: 64, social: 26, direct: 38, ads: 16 },\n]\n\nconst series = [\n  { dataKey: 'search', label: 'Search' },\n  { dataKey: 'social', label: 'Social' },\n  { dataKey: 'direct', label: 'Direct' },\n  { dataKey: 'ads', label: 'Ads' },\n]\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"week\"\n      stacked=\"percent\"\n      gradient={false}\n      showYAxis\n      showLegend\n      series={series.map((s) => ({ ...s, fillOpacity: 0.7 }))}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/stream.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/stream.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\nconst data = [\n  { week: 'W1', search: 40, social: 24, direct: 30, ads: 12 },\n  { week: 'W2', search: 46, social: 38, direct: 28, ads: 18 },\n  { week: 'W3', search: 52, social: 60, direct: 31, ads: 34 },\n  { week: 'W4', search: 49, social: 48, direct: 36, ads: 46 },\n  { week: 'W5', search: 58, social: 30, direct: 40, ads: 30 },\n  { week: 'W6', search: 64, social: 26, direct: 38, ads: 16 },\n]\n\nconst series = [\n  { dataKey: 'search', label: 'Search' },\n  { dataKey: 'social', label: 'Social' },\n  { dataKey: 'direct', label: 'Direct' },\n  { dataKey: 'ads', label: 'Ads' },\n]\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"week\"\n      stacked=\"stream\"\n      gradient={false}\n      curve=\"natural\"\n      showGrid={false}\n      showLegend\n      series={series.map((s) => ({ ...s, fillOpacity: 0.72, strokeWidth: 0 }))}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/range.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/range.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\nconst data = [\n  { day: 'Mon', range: [18, 26], median: 22 },\n  { day: 'Tue', range: [17, 27], median: 23 },\n  { day: 'Wed', range: [19, 30], median: 25 },\n  { day: 'Thu', range: [21, 31], median: 27 },\n  { day: 'Fri', range: [20, 28], median: 24 },\n]\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"day\"\n      gradient={false}\n      showYAxis\n      showLegend\n      yDomain={[10, 35]}\n      series={[\n        { dataKey: 'range', label: 'Low to high', unit: '°C', strokeWidth: 0 },\n        { dataKey: 'median', label: 'Average', unit: '°C', fillOpacity: 0, hue: 'peach' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/positive-negative.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/positive-negative.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\nconst data = [\n  { month: 'Jan', net: 42 },\n  { month: 'Feb', net: 18 },\n  { month: 'Mar', net: -26 },\n  { month: 'Apr', net: -38 },\n  { month: 'May', net: 12 },\n  { month: 'Jun', net: 55 },\n  { month: 'Jul', net: 31 },\n]\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"month\"\n      showYAxis\n      annotations={[{ y: 0 }]}\n      series={[{ dataKey: 'net', label: 'Net cash flow', unit: 'K', hue: 'mint', negativeHue: 'coral' }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/brush.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/brush.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\n// Half-hourly gateway load, long enough to need a range slider\nconst data = Array.from({ length: 48 }, (_, i) => {\n  const hour = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`\n  const wave = Math.sin(((i - 14) / 48) * Math.PI * 2)\n  return {\n    hour,\n    requests: Math.round(520 + wave * 310 + ((i * 37) % 11) * 14),\n    latency: Math.round(46 + wave * 18 + ((i * 37) % 11) * 1.1),\n  }\n})\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"hour\"\n      className=\"h-68\"\n      showYAxis\n      brush={{ startIndex: 12, endIndex: 36 }}\n      series={[{ dataKey: 'requests', label: 'Requests', unit: 'req/s' }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/drag-zoom.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/drag-zoom.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\n// Half-hourly gateway load, long enough to need a range slider\nconst data = Array.from({ length: 48 }, (_, i) => {\n  const hour = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`\n  const wave = Math.sin(((i - 14) / 48) * Math.PI * 2)\n  return {\n    hour,\n    requests: Math.round(520 + wave * 310 + ((i * 37) % 11) * 14),\n    latency: Math.round(46 + wave * 18 + ((i * 37) % 11) * 1.1),\n  }\n})\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"hour\"\n      showYAxis\n      zoomable\n      series={[{ dataKey: 'latency', label: 'P95 latency', unit: 'ms' }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/sync.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/sync.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\nimport { BarChart } from '@/components/ui/bar-chart'\n\n// Half-hourly gateway load, long enough to need a range slider\nconst data = Array.from({ length: 48 }, (_, i) => {\n  const hour = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`\n  const wave = Math.sin(((i - 14) / 48) * Math.PI * 2)\n  return {\n    hour,\n    requests: Math.round(520 + wave * 310 + ((i * 37) % 11) * 14),\n    latency: Math.round(46 + wave * 18 + ((i * 37) % 11) * 1.1),\n  }\n})\n\nexport function Example() {\n  return (\n    <div className=\"flex w-full flex-col gap-3\">\n      <AreaChart\n        data={data}\n        xKey=\"hour\"\n        className=\"h-40\"\n        syncId=\"traffic\"\n        showXAxis={false}\n        showYAxis\n        yAxisWidth={44}\n        series={[{ dataKey: 'requests', label: 'Requests', unit: 'req/s' }]}\n      />\n      <BarChart\n        data={data}\n        xKey=\"hour\"\n        className=\"h-48\"\n        syncId=\"traffic\"\n        showYAxis\n        yAxisWidth={44}\n        brush\n        series={[{ dataKey: 'latency', label: 'P95 latency', unit: 'ms', hue: 'aqua' }]}\n      />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/bands-and-markers.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/bands-and-markers.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\nconst data = [\n  { month: 'Jan', inbound: 420, outbound: 260, cache: 140, p95: 32, target: 28 },\n  { month: 'Feb', inbound: 495, outbound: 310, cache: 165, p95: 29, target: 28 },\n  { month: 'Mar', inbound: 468, outbound: 295, cache: 158, p95: 34, target: 26 },\n  { month: 'Apr', inbound: 612, outbound: 380, cache: 210, p95: 27, target: 26 },\n  { month: 'May', inbound: 735, outbound: 448, cache: 256, p95: 24, target: 24 },\n  { month: 'Jun', inbound: 820, outbound: 512, cache: 290, p95: 21, target: 24 },\n]\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"month\"\n      className=\"h-68\"\n      showYAxis\n      yDomain={[0, 1000]}\n      xTitle=\"Month\"\n      yTitle=\"Traffic (MB/s)\"\n      bands={[\n        { y1: 800, y2: 1000, label: 'Over capacity', hue: 'coral' },\n        { x1: 'Mar', x2: 'Apr', label: 'Sale', hue: 'peach' },\n      ]}\n      markers={[{ x: 'May', y: 735, label: 'New site live' }]}\n      series={[{ dataKey: 'inbound', label: 'Inbound', unit: 'MB/s' }]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/patterns-and-labels.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/patterns-and-labels.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\nconst data = [\n  { month: 'Jan', inbound: 420, outbound: 260, cache: 140, p95: 32, target: 28 },\n  { month: 'Feb', inbound: 495, outbound: 310, cache: 165, p95: 29, target: 28 },\n  { month: 'Mar', inbound: 468, outbound: 295, cache: 158, p95: 34, target: 26 },\n  { month: 'Apr', inbound: 612, outbound: 380, cache: 210, p95: 27, target: 26 },\n  { month: 'May', inbound: 735, outbound: 448, cache: 256, p95: 24, target: 24 },\n  { month: 'Jun', inbound: 820, outbound: 512, cache: 290, p95: 21, target: 24 },\n]\n\nexport function Example() {\n  return (\n    <AreaChart\n      data={data}\n      xKey=\"month\"\n      showLegend\n      margin={{ top: 24, left: 20, right: 20 }}\n      series={[\n        { dataKey: 'inbound', label: 'Inbound', unit: 'MB/s', pattern: 'diagonal', showLabels: true },\n        { dataKey: 'outbound', label: 'Outbound', unit: 'MB/s', pattern: 'dots', hue: 'aqua' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/area-chart/missing-values.tsx",
+      "type": "registry:component",
+      "target": "components/examples/area-chart/missing-values.tsx",
+      "content": "import { AreaChart } from '@/components/ui/area-chart'\n\nconst data = [\n  { hour: '08:00', p95: 22 },\n  { hour: '10:00', p95: 26 },\n  { hour: '12:00', p95: null },\n  { hour: '14:00', p95: 34 },\n  { hour: '16:00', p95: 29 },\n  { hour: '18:00', p95: 24 },\n]\n\nexport function Example() {\n  return (\n    <div className=\"grid w-full gap-6 sm:grid-cols-2\">\n      <AreaChart data={data} xKey=\"hour\" className=\"h-44\" showDots series={[{ dataKey: 'p95', label: 'Gap', unit: 'ms' }]} showLegend />\n      <AreaChart\n        data={data}\n        xKey=\"hour\"\n        className=\"h-44\"\n        showDots\n        connectNulls\n        showLegend\n        series={[{ dataKey: 'p95', label: 'Connected', unit: 'ms' }]}\n      />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

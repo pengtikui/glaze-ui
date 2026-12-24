@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "treemap-chart-demo",
+  "type": "registry:component",
+  "title": "TreemapChart examples",
+  "description": "Usage examples for TreemapChart: basic usage; Nested groups and custom dataKey; Dark background and highlighted cells; Drill down.",
+  "registryDependencies": [
+    "@glaze/style",
+    "@glaze/treemap-chart"
+  ],
+  "categories": [
+    "examples",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "examples/treemap-chart/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/treemap-chart/usage.tsx",
+      "content": "import { TreemapChart } from '@/components/ui/treemap-chart'\n\nexport function Example() {\n  return (\n    <TreemapChart\n      data={[\n        { name: 'GPU inference', size: 420 },\n        { name: 'Object storage', size: 260 },\n        { name: 'Edge bandwidth', size: 190 },\n      ]}\n      valueFormatter={(v) => `$${v}`}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/treemap-chart/nested-and-datakey.tsx",
+      "type": "registry:component",
+      "target": "components/examples/treemap-chart/nested-and-datakey.tsx",
+      "content": "import { TreemapChart } from '@/components/ui/treemap-chart'\n\nexport function Example() {\n  return (\n    <TreemapChart\n      dataKey=\"gb\"\n      valueFormatter={(v) => `${v} GB`}\n      data={[\n        {\n          name: 'Databases',\n          children: [\n            { name: 'Orders primary', gb: 320 },\n            { name: 'Analytics replica', gb: 210 },\n          ],\n        },\n        {\n          name: 'Object storage',\n          children: [\n            { name: 'Media', gb: 280 },\n            { name: 'Cold backups', gb: 160 },\n          ],\n        },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/treemap-chart/dark-treemap.tsx",
+      "type": "registry:component",
+      "target": "components/examples/treemap-chart/dark-treemap.tsx",
+      "content": "import { TreemapChart } from '@/components/ui/treemap-chart'\n\nexport function Example() {\n  return (\n    <TreemapChart\n      tone=\"ink\"\n      data={[\n        { name: 'Inference compute', size: 480, color: 'var(--glaze-accent-500)' },\n        { name: 'Vector search', size: 220 },\n        { name: 'Bandwidth', size: 170 },\n      ]}\n      valueFormatter={(v) => `$${v}K`}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/treemap-chart/drilldown.tsx",
+      "type": "registry:component",
+      "target": "components/examples/treemap-chart/drilldown.tsx",
+      "content": "import { TreemapChart, type TreemapNode } from '@/components/ui/treemap-chart'\n\nconst data: TreemapNode[] = [\n  {\n    name: 'Engineering',\n    hue: 'accent',\n    children: [\n      { name: 'People', size: 420 },\n      { name: 'Cloud', size: 180 },\n      { name: 'Tools', size: 60 },\n    ],\n  },\n  {\n    name: 'Marketing',\n    hue: 'aqua',\n    children: [\n      { name: 'Paid ads', size: 260 },\n      { name: 'Events', size: 90 },\n    ],\n  },\n  { name: 'Admin', hue: 'peach', children: [{ name: 'Rent', size: 150 }, { name: 'Travel', size: 50 }] },\n]\n\nexport function Example() {\n  return (\n    <TreemapChart drilldown data={data} valueFormatter={(v) => `$${v}K`} />\n  )\n}\n"
+    }
+  ]
+}

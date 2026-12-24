@@ -1,0 +1,33 @@
+{
+  "slug": "cloud-ops",
+  "exportName": "CloudOpsDemoPage",
+  "index": "15",
+  "title": {
+    "zh": "运维监控",
+    "en": "Cloud Native Observability"
+  },
+  "badge": "K8S.PROD",
+  "tone": "aqua",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "ops",
+  "fullBleed": false,
+  "description": {
+    "zh": "集群监控、故障值班指挥、发布流水线与服务拓扑。",
+    "en": "Cluster observability, incident on-call command, release pipelines, and service topology."
+  },
+  "highlights": [
+    {
+      "zh": "集群总览 / 故障指挥 / 发布流水线 / 服务拓扑四视图",
+      "en": "Four views: Cluster Overview, Incident Command, Release Pipeline, and Topology"
+    },
+    {
+      "zh": "总览新增值班排班、TLS 证书与深色实时日志流",
+      "en": "Overview includes on-call rotation, TLS certs, and dark live log stream"
+    },
+    {
+      "zh": "集成 SLO 错误预算、长按回滚与 CI/CD 控制台",
+      "en": "Integrates SLO error budgets, hold-to-rollback, and CI/CD console"
+    }
+  ]
+}

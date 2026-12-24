@@ -16,10 +16,13 @@ export interface SunburstNode {
 export interface SunburstChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
   /** Items of the innermost ring; `children` form the next ring outward */
   data: readonly SunburstNode[]
+  /** Tone of the card the chart sits on; picks matching axis, grid and text colors */
   tone?: TileTone
   /** Radius of the hole in px */
   innerRadius?: number
+  /** Where the first segment starts, in degrees; 90 is the top */
   startAngle?: number
+  /** Where the rings end, in degrees; `startAngle` plus 360 is a full circle */
   endAngle?: number
   /** Main value in the center */
   centerValue?: React.ReactNode
@@ -27,7 +30,9 @@ export interface SunburstChartProps extends Omit<React.ComponentProps<'div'>, 'c
   centerLabel?: React.ReactNode
   /** Names on the segments that have room for them */
   showLabels?: boolean
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
+  /** Formats a value in the tooltip; receives the value and the item name */
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
   /** Called with the item when a segment is clicked */
   onNodeClick?: (node: SunburstNode) => void
@@ -212,7 +217,7 @@ export function SunburstChart({
           >
             <div className="flex h-full flex-col items-center justify-center text-center">
               {centerValue !== undefined && (
-                <span className="font-glaze-display text-xl font-bold" style={{ color: theme.tile.ink }}>
+                <span className="font-glaze-display text-xl font-semibold" style={{ color: theme.tile.ink }}>
                   {centerValue}
                 </span>
               )}

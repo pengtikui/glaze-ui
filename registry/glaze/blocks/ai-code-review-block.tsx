@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowRight, CheckCircle, CircleDashed, GitMerge, Sparkle, XCircle } from '@phosphor-icons/react'
+import { ArrowRightIcon, CheckCircleIcon, CircleDashedIcon, GitMergeIcon, SparkleIcon, XCircleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   AiDiffReview,
@@ -13,6 +13,9 @@ import {
 } from '@/components/ui/ai-diff-review'
 import { Button } from '@/components/ui/button'
 import { TreeView, TreeViewItem, TreeViewItemContent, TreeViewItemTrigger } from '@/components/ui/tree-view'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
+
+export type AiCodeReviewBlockChangeEventDetails = ChangeEventDetails<'item-press'>
 
 export interface AiCodeReviewBlockProps extends Omit<React.ComponentProps<'section'>, 'title'> {
   /** Pull request title */
@@ -21,7 +24,14 @@ export interface AiCodeReviewBlockProps extends Omit<React.ComponentProps<'secti
   branch?: string
   /** Branch it goes into */
   base?: string
+  /** Changed files with the hunks to review */
   files?: ReviewFile[]
+  /** Decision per hunk id; pass it together with onDecisionsChange to control the review */
+  decisions?: Record<string, AiDiffDecision>
+  /** Decisions the review starts with when it keeps them itself */
+  defaultDecisions?: Record<string, AiDiffDecision>
+  /** Called with the next decisions when a hunk is accepted or rejected, or all are accepted */
+  onDecisionsChange?: (decisions: Record<string, AiDiffDecision>, eventDetails: AiCodeReviewBlockChangeEventDetails) => void
   /** Called with the decision on every change when merging */
   onMerge?: (decisions: Record<string, AiDiffDecision>) => void
 }
@@ -29,10 +39,12 @@ export interface AiCodeReviewBlockProps extends Omit<React.ComponentProps<'secti
 export interface ReviewFile {
   /** Path from the repository root */
   path: string
+  /** Changes in this file, top to bottom */
   hunks: ReviewHunk[]
 }
 
 export interface ReviewHunk {
+  /** Key of the hunk in `decisions`, unique across all files */
   id: string
   /** Line range, such as `@@ -12,4 +12,6 @@` */
   range: string
@@ -115,12 +127,19 @@ export function AiCodeReviewBlock({
   branch = 'fix/cart-total',
   base = 'main',
   files = DEFAULT_FILES,
+  decisions: decisionsProp,
+  defaultDecisions = {},
+  onDecisionsChange,
   onMerge,
   className,
   ...props
 }: AiCodeReviewBlockProps) {
   const listRef = React.useRef<HTMLDivElement>(null)
-  const [decisions, setDecisions] = React.useState<Record<string, AiDiffDecision>>({})
+  const [decisions, setDecisions] = useControllableState<Record<string, AiDiffDecision>, AiCodeReviewBlockChangeEventDetails>(
+    decisionsProp,
+    defaultDecisions,
+    onDecisionsChange,
+  )
   const [current, setCurrent] = React.useState(files[0]?.path ?? '')
   const [merged, setMerged] = React.useState(false)
 
@@ -131,8 +150,11 @@ export function AiCodeReviewBlock({
   const next = hunks.find((hunk) => decisionOf(hunk.id) === 'pending')
 
   const folders = [...new Set(files.map((file) => file.path.slice(0, file.path.lastIndexOf('/'))))]
-  const decideAll = (decision: AiDiffDecision) =>
-    setDecisions(Object.fromEntries(hunks.map((hunk) => [hunk.id, decisionOf(hunk.id) === 'pending' ? decision : decisionOf(hunk.id)])))
+  const decideAll = (decision: AiDiffDecision, event: React.SyntheticEvent) =>
+    setDecisions(
+      Object.fromEntries(hunks.map((hunk) => [hunk.id, decisionOf(hunk.id) === 'pending' ? decision : decisionOf(hunk.id)])),
+      createChangeEventDetails('item-press', event),
+    )
 
   const goTo = (path: string, hunkId?: string) => {
     setCurrent(path)
@@ -178,7 +200,7 @@ export function AiCodeReviewBlock({
                               {left}
                             </span>
                           ) : (
-                            <CheckCircle size={16} weight="fill" className="text-glaze-mint-500" aria-label="看完了" />
+                            <CheckCircleIcon size={16} weight="fill" className="text-glaze-mint-500" aria-label="看完了" />
                           )}
                         </TreeViewItemTrigger>
                       </TreeViewItem>
@@ -195,7 +217,7 @@ export function AiCodeReviewBlock({
           <h3 className="m-0 text-2xl font-semibold tracking-tight">{title}</h3>
           <span className="flex flex-wrap items-center gap-2 font-glaze-mono text-xs text-glaze-n600">
             {branch}
-            <ArrowRight size={12} />
+            <ArrowRightIcon size={12} />
             {base}
           </span>
         </header>
@@ -207,10 +229,10 @@ export function AiCodeReviewBlock({
                 <div key={hunk.id} data-hunk={hunk.id}>
                   <AiDiffReviewHunk
                     decision={decisionOf(hunk.id)}
-                    onDecisionChange={(decision) => {
+                    onDecisionChange={(decision, eventDetails) => {
                       if (merged) return
                       setCurrent(file.path)
-                      setDecisions((all) => ({ ...all, [hunk.id]: decision }))
+                      setDecisions({ ...decisions, [hunk.id]: decision }, createChangeEventDetails('item-press', eventDetails.event))
                     }}
                   >
                     <AiDiffReviewHunkHeader>
@@ -225,7 +247,7 @@ export function AiCodeReviewBlock({
                           hunk.risky ? 'bg-glaze-peach-100 text-glaze-peach-900' : 'bg-glaze-accent-50 text-glaze-accent-900',
                         )}
                       >
-                        <Sparkle size={16} weight="fill" className="mt-0.5 shrink-0" aria-hidden />
+                        <SparkleIcon size={16} weight="fill" className="mt-0.5 shrink-0" aria-hidden />
                         {hunk.note}
                       </p>
                     )}
@@ -268,11 +290,11 @@ export function AiCodeReviewBlock({
                   className="flex w-full cursor-pointer items-center gap-2.5 rounded-control px-2 py-2 text-left text-sm outline-none hover:bg-glaze-n0/10 focus-visible:ring-2 focus-visible:ring-glaze-accent-300"
                 >
                   {decision === 'accepted' ? (
-                    <CheckCircle size={18} weight="fill" className="shrink-0 text-glaze-mint-500" aria-label="已采纳" />
+                    <CheckCircleIcon size={18} weight="fill" className="shrink-0 text-glaze-mint-500" aria-label="已采纳" />
                   ) : decision === 'rejected' ? (
-                    <XCircle size={18} weight="fill" className="shrink-0 text-glaze-coral-500" aria-label="已拒绝" />
+                    <XCircleIcon size={18} weight="fill" className="shrink-0 text-glaze-coral-500" aria-label="已拒绝" />
                   ) : (
-                    <CircleDashed size={18} className="shrink-0 text-glaze-n0/45" aria-label="待处理" />
+                    <CircleDashedIcon size={18} className="shrink-0 text-glaze-n0/45" aria-label="待处理" />
                   )}
                   <span className="min-w-0 flex-1 truncate">{hunk.path.split('/').at(-1)}</span>
                   <span className="font-glaze-mono text-xs text-glaze-n0/55">{hunk.range.match(/\+\d+/)?.[0]}</span>
@@ -285,14 +307,14 @@ export function AiCodeReviewBlock({
         <div className="mt-auto flex flex-col gap-2.5">
           {merged ? (
             <span className="flex items-center gap-2.5 rounded-inner bg-glaze-mint-500 px-4 py-3.5 text-sm font-medium text-glaze-on-accent">
-              <GitMerge size={18} weight="bold" />
+              <GitMergeIcon size={18} weight="bold" />
               已合并 {accepted} 处改动
             </span>
           ) : (
             <>
               {next && (
                 <div className="grid grid-cols-2 gap-2.5">
-                  <Button variant="dark-surface" onClick={() => decideAll('accepted')}>
+                  <Button variant="dark-surface" onClick={(event) => decideAll('accepted', event)}>
                     全部采纳
                   </Button>
                   <Button variant="dark-surface" onClick={() => goTo(next.path, next.id)}>
@@ -309,7 +331,7 @@ export function AiCodeReviewBlock({
                   onMerge?.(decisions)
                 }}
               >
-                <GitMerge size={18} weight="bold" />
+                <GitMergeIcon size={18} weight="bold" />
                 合并
               </Button>
             </>

@@ -10,7 +10,7 @@ import {
   subDays,
 } from 'date-fns'
 import { enUS, ja, zhCN } from 'date-fns/locale'
-import { AirplaneTilt, CalendarBlank, CalendarDots, Clock, Sparkle, X } from '@phosphor-icons/react'
+import { AirplaneTiltIcon, CalendarBlankIcon, CalendarDotsIcon, ClockIcon, SparkleIcon, XIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Calendar,
@@ -174,7 +174,7 @@ function CalendarPresetsDemo() {
       <div className="flex flex-col justify-between gap-3 bg-glaze-n25 p-4 md:w-48">
         <div>
           <div className="mb-2.5 flex items-center gap-1.5 px-2 text-xs font-medium text-glaze-n600">
-            <Clock size={14} weight="bold" />
+            <ClockIcon size={14} weight="bold" />
             <span>快捷选择</span>
           </div>
           <div className="flex flex-row flex-wrap gap-1.5 md:flex-col">
@@ -273,7 +273,7 @@ function CalendarMultipleDemo() {
                     className="inline-flex cursor-pointer items-center gap-1 rounded-full border-0 bg-glaze-accent-100 px-2.5 py-1 font-glaze-mono text-xs font-medium text-glaze-accent-900 transition-opacity hover:opacity-80"
                   >
                     <span>{format(d, 'MM/dd')}</span>
-                    <X size={11} weight="bold" />
+                    <XIcon size={11} weight="bold" />
                   </button>
                 ))
               )}
@@ -350,7 +350,7 @@ function CalendarPopoverPickerDemo() {
             render={
               <Button variant="secondary" className="min-w-56 justify-between bg-glaze-n0 hover:bg-glaze-n25">
                 <span className="flex items-center gap-2">
-                  <CalendarBlank size={16} weight="duotone" className="text-glaze-accent-700" />
+                  <CalendarBlankIcon size={16} weight="duotone" className="text-glaze-accent-700" />
                   <span className={singleDate ? 'text-glaze-n900' : 'text-glaze-n500'}>
                     {singleDate
                       ? format(singleDate, 'yyyy 年 M 月 d 日', { locale: zhCN })
@@ -384,7 +384,7 @@ function CalendarPopoverPickerDemo() {
             render={
               <Button variant="secondary" className="min-w-72 justify-between bg-glaze-n0 hover:bg-glaze-n25">
                 <span className="flex items-center gap-2">
-                  <CalendarDots size={16} weight="duotone" className="text-glaze-accent-700" />
+                  <CalendarDotsIcon size={16} weight="duotone" className="text-glaze-accent-700" />
                   <span className="font-glaze-mono text-sm text-glaze-n900">
                     {range?.from
                       ? range.to
@@ -707,7 +707,7 @@ function CalendarCustomCellsDemo() {
       <div className="flex flex-col items-center justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
         <div className="flex w-full items-center justify-between">
           <span className="flex items-center gap-1.5 font-glaze-display text-base font-semibold text-glaze-n900">
-            <Sparkle size={16} weight="duotone" className="text-glaze-accent-700" />
+            <SparkleIcon size={16} weight="duotone" className="text-glaze-accent-700" />
             <span>酒店价格</span>
           </span>
         </div>
@@ -853,7 +853,7 @@ function CalendarFormDemo() {
                         className="w-full justify-between"
                       >
                         <span className="flex items-center gap-2">
-                          <AirplaneTilt size={16} weight="duotone" className="text-glaze-accent-700" />
+                          <AirplaneTiltIcon size={16} weight="duotone" className="text-glaze-accent-700" />
                           <span className={val?.from ? 'text-glaze-n900' : 'text-glaze-n500'}>
                             {val?.from
                               ? val.to
@@ -862,7 +862,7 @@ function CalendarFormDemo() {
                               : '选择行程日期'}
                           </span>
                         </span>
-                        <CalendarBlank size={15} className="text-glaze-n600" />
+                        <CalendarBlankIcon size={15} className="text-glaze-n600" />
                       </Button>
                     }
                   />
@@ -1091,7 +1091,7 @@ export function DropdownCaptionExample() {
       code: `import * as React from 'react'
 import { format } from 'date-fns'
 import { zhCN } from 'date-fns/locale'
-import { CalendarBlank } from '@phosphor-icons/react'
+import { CalendarBlankIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -1104,7 +1104,7 @@ export function DatePickerExample() {
       <PopoverTrigger
         render={
           <Button variant="secondary">
-            <CalendarBlank size={16} />
+            <CalendarBlankIcon size={16} />
             <span>{date ? format(date, 'yyyy 年 M 月 d 日', { locale: zhCN }) : '选择日期'}</span>
           </Button>
         }

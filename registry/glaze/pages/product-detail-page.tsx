@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { MagnifyingGlass, ShoppingCartSimple } from '@phosphor-icons/react'
+import { MagnifyingGlassIcon, ShoppingCartSimpleIcon } from '@phosphor-icons/react'
 import CupSodaIcon from 'kubai-icons-react/icons/cup-soda'
 import LaptopIcon from 'kubai-icons-react/icons/laptop'
 import PencilCaseIcon from 'kubai-icons-react/icons/pencil-case'
@@ -100,10 +100,10 @@ export function ProductDetailPage() {
           <span className="font-glaze-display text-xl font-semibold tracking-tight">山行杂货</span>
           <div className="flex items-center gap-1">
             <Button size="icon" variant="ghost" aria-label="搜索">
-              <MagnifyingGlass size={20} />
+              <MagnifyingGlassIcon size={20} />
             </Button>
             <Button variant="ghost" onClick={() => setCartOpen(true)}>
-              <ShoppingCartSimple size={20} />
+              <ShoppingCartSimpleIcon size={20} />
               购物车
               {count > 0 && <CountBadge count={count} hue="ink" />}
             </Button>

@@ -1,32 +1,33 @@
 import * as React from 'react'
 import { Handle, NodeToolbar, Position, useNodeId, type NodeProps } from '@xyflow/react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import {
-  Archive,
-  ArrowsSplit,
-  Brain,
-  Broadcast,
-  CirclesThreePlus,
-  Cloud,
-  Cpu,
-  Cube,
-  Database,
-  Desktop,
-  Devices,
-  Function as FunctionIcon,
-  GitFork,
-  Globe,
-  HardDrives,
-  Lightning,
-  LockKey,
-  Network,
-  Package,
-  Plugs,
-  Queue,
-  SecurityCamera,
-  ShieldCheck,
-  Signpost,
-  Users,
-  WifiHigh,
+  ArchiveIcon,
+  ArrowsSplitIcon,
+  BrainIcon,
+  BroadcastIcon,
+  CirclesThreePlusIcon,
+  CloudIcon,
+  CpuIcon,
+  CubeIcon,
+  DatabaseIcon,
+  DesktopIcon,
+  DevicesIcon,
+  FunctionIcon,
+  GitForkIcon,
+  GlobeIcon,
+  HardDrivesIcon,
+  LightningIcon,
+  LockKeyIcon,
+  NetworkIcon,
+  PackageIcon,
+  PlugsIcon,
+  QueueIcon,
+  SecurityCameraIcon,
+  ShieldCheckIcon,
+  SignpostIcon,
+  UsersIcon,
+  WifiHighIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CountBadge } from '@/components/ui/count-badge'
@@ -73,63 +74,65 @@ export function TopologyKindIcon({
   kind = 'service',
   size = 18,
 }: {
+  /** Node kind that picks the icon */
   kind?: TopologyNodeKind
+  /** Icon size in px */
   size?: number
 }) {
   switch (kind) {
     case 'internet':
-      return <Globe size={size} weight="duotone" />
+      return <GlobeIcon size={size} weight="duotone" />
     case 'cdn':
-      return <Cloud size={size} weight="duotone" />
+      return <CloudIcon size={size} weight="duotone" />
     case 'firewall':
-      return <ShieldCheck size={size} weight="duotone" />
+      return <ShieldCheckIcon size={size} weight="duotone" />
     case 'gateway':
-      return <GitFork size={size} weight="duotone" />
+      return <GitForkIcon size={size} weight="duotone" />
     case 'load-balancer':
-      return <ArrowsSplit size={size} weight="duotone" />
+      return <ArrowsSplitIcon size={size} weight="duotone" />
     case 'router':
-      return <Network size={size} weight="duotone" />
+      return <NetworkIcon size={size} weight="duotone" />
     case 'switch':
-      return <Broadcast size={size} weight="duotone" />
+      return <BroadcastIcon size={size} weight="duotone" />
     case 'ap':
-      return <WifiHigh size={size} weight="duotone" />
+      return <WifiHighIcon size={size} weight="duotone" />
     case 'cluster':
-      return <CirclesThreePlus size={size} weight="duotone" />
+      return <CirclesThreePlusIcon size={size} weight="duotone" />
     case 'database':
-      return <Database size={size} weight="duotone" />
+      return <DatabaseIcon size={size} weight="duotone" />
     case 'cache':
-      return <Lightning size={size} weight="duotone" />
+      return <LightningIcon size={size} weight="duotone" />
     case 'queue':
-      return <Queue size={size} weight="duotone" />
+      return <QueueIcon size={size} weight="duotone" />
     case 'storage':
-      return <Archive size={size} weight="duotone" />
+      return <ArchiveIcon size={size} weight="duotone" />
     case 'server':
-      return <Cpu size={size} weight="duotone" />
+      return <CpuIcon size={size} weight="duotone" />
     case 'nas':
-      return <HardDrives size={size} weight="duotone" />
+      return <HardDrivesIcon size={size} weight="duotone" />
     case 'client':
-      return <Desktop size={size} weight="duotone" />
+      return <DesktopIcon size={size} weight="duotone" />
     case 'iot':
-      return <Devices size={size} weight="duotone" />
+      return <DevicesIcon size={size} weight="duotone" />
     case 'dns':
-      return <Signpost size={size} weight="duotone" />
+      return <SignpostIcon size={size} weight="duotone" />
     case 'vpn':
-      return <LockKey size={size} weight="duotone" />
+      return <LockKeyIcon size={size} weight="duotone" />
     case 'function':
       return <FunctionIcon size={size} weight="duotone" />
     case 'container':
-      return <Package size={size} weight="duotone" />
+      return <PackageIcon size={size} weight="duotone" />
     case 'model':
-      return <Brain size={size} weight="duotone" />
+      return <BrainIcon size={size} weight="duotone" />
     case 'user':
-      return <Users size={size} weight="duotone" />
+      return <UsersIcon size={size} weight="duotone" />
     case 'external':
-      return <Plugs size={size} weight="duotone" />
+      return <PlugsIcon size={size} weight="duotone" />
     case 'camera':
-      return <SecurityCamera size={size} weight="duotone" />
+      return <SecurityCameraIcon size={size} weight="duotone" />
     case 'service':
     default:
-      return <Cube size={size} weight="duotone" />
+      return <CubeIcon size={size} weight="duotone" />
   }
 }
 
@@ -321,7 +324,9 @@ export function TopologyNodeMetrics({ className, ...props }: React.ComponentProp
 }
 
 export interface TopologyNodeMetricProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Name of the metric */
   label: React.ReactNode
+  /** Current reading of the metric */
   value: React.ReactNode
   /** Colors the value by status */
   status?: Status
@@ -418,7 +423,6 @@ export function TopologyNodeToolbar({
   nodeId,
   isVisible,
   className,
-  onClick,
   ...props
 }: TopologyNodeToolbarProps) {
   const ownerId = useNodeId()
@@ -434,15 +438,11 @@ export function TopologyNodeToolbar({
       data-slot="topology-node-toolbar"
       nodeId={targetId}
       isVisible={isVisible ?? (ownerId === null ? true : selected)}
-      onClick={(e) => {
-        e.stopPropagation()
-        onClick?.(e)
-      }}
       className={cn(
         'flex items-center gap-0.5 rounded-full border border-glaze-n100 bg-glaze-n0 p-1 shadow-glaze-overlay',
         className,
       )}
-      {...props}
+      {...mergeProps<typeof NodeToolbar>({ onClick: (event) => event.stopPropagation() }, props)}
     />
   )
 }

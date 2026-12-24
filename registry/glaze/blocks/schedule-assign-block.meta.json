@@ -1,0 +1,27 @@
+{
+  "exportName": "ScheduleAssignBlock",
+  "title": {
+    "zh": "排班",
+    "en": "Drag-to-Assign Shift Schedule"
+  },
+  "category": "workspace",
+  "tone": "mint",
+  "description": {
+    "zh": "把成员拖进班次的排班表。",
+    "en": "Drag-to-assign shift roster mapping team members to time slots."
+  },
+  "highlights": [
+    {
+      "zh": "成员池 → 班次的拖放分配",
+      "en": "Drag members from the pool directly onto shift slots"
+    },
+    {
+      "zh": "满员与重复分配即时拦截提示",
+      "en": "Immediate validation against full shifts and duplicate assignments"
+    },
+    {
+      "zh": "自动轮转排班与覆盖率统计",
+      "en": "Auto-rotation fill and shift coverage stats"
+    }
+  ]
+}

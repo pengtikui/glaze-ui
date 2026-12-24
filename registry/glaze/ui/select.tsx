@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Select as BaseSelect } from '@base-ui/react/select'
-import { CaretUpDown, Check, MagnifyingGlass, X } from '@phosphor-icons/react'
+import { CaretUpDownIcon, CheckIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { InputGroup, InputGroupAddon } from '@/components/ui/input'
 import {
@@ -64,7 +64,7 @@ export function SelectTrigger({
     >
       {children}
       <BaseSelect.Icon data-slot="select-icon" className="shrink-0 text-glaze-n500">
-        <CaretUpDown size={15} weight="bold" />
+        <CaretUpDownIcon size={15} weight="bold" />
       </BaseSelect.Icon>
     </BaseSelect.Trigger>
   )
@@ -159,7 +159,7 @@ export function SelectInput({ className, ...props }: SelectInputProps) {
   return (
     <InputGroup data-slot="select-input" size="sm" className={cn('mb-1.5 px-3', className)}>
       <InputGroupAddon>
-        <MagnifyingGlass size={15} />
+        <MagnifyingGlassIcon size={15} />
       </InputGroupAddon>
       <BaseSelect.Input
         data-slot="select-input-control"
@@ -188,7 +188,7 @@ export function SelectClear({
       )}
       {...props}
     >
-      {children ?? <X size={14} weight="bold" />}
+      {children ?? <XIcon size={14} weight="bold" />}
     </BaseSelect.Clear>
   )
 }
@@ -243,7 +243,7 @@ export function SelectItem({ className, children, description, ...props }: Selec
         data-slot="select-item-indicator"
         className="shrink-0 text-glaze-accent-700"
       >
-        <Check size={15} weight="bold" />
+        <CheckIcon size={15} weight="bold" />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
   )

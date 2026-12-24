@@ -1,0 +1,37 @@
+{
+  "title": "ItemIcon",
+  "cnTitle": "小图标",
+  "category": "labels",
+  "kind": "primitive",
+  "description": {
+    "zh": "列表行和标题旁带底色的小图标。",
+    "en": "Tinted icon badge for list rows and inline headings."
+  },
+  "parts": [
+    "ItemIcon"
+  ],
+  "dataAttributes": [],
+  "cssVars": [
+    "--radius-control",
+    "--item-icon-bg",
+    "--item-icon-fg"
+  ],
+  "whenToUse": [
+    {
+      "zh": "列表行、设置项或卡片次级标题旁的 14–20px 小图标容器（配 Phosphor 图标）",
+      "en": "14–20px icon container for list rows, settings items, or secondary card titles (with Phosphor icons)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "feature-icon",
+      "zh": "24px 以上卡片主图标、功能入口或空状态（配 Kubai 图标）",
+      "en": "24px+ primary card icons, feature entries, or empty states (with Kubai icons)"
+    },
+    {
+      "slug": "avatar",
+      "zh": "展示人物头像或团队徽标",
+      "en": "User portraits or team logos"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button-demo",
+  "type": "registry:component",
+  "title": "CopyButton examples",
+  "description": "Usage examples for CopyButton: basic usage; Copy field with InputGroup; Custom feedback and useCopyToClipboard; Async value and copy failure.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/copy-button",
+    "@glaze/input",
+    "@glaze/style",
+    "@glaze/toast"
+  ],
+  "categories": [
+    "examples",
+    "actions"
+  ],
+  "files": [
+    {
+      "path": "examples/copy-button/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/copy-button/usage.tsx",
+      "content": "import { CopyIcon } from '@phosphor-icons/react'\nimport { CopyButton } from '@/components/ui/copy-button'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <CopyButton value=\"pnpm dlx shadcn@latest add @glaze/copy-button\" />\n      <CopyButton value=\"glaze_live_9f2a8c\" variant=\"primary\">\n        <CopyIcon size={14} weight=\"bold\" />\n        Copy key\n      </CopyButton>\n      <CopyButton value=\"https://glaze.dev\" size=\"icon\" variant=\"soft\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/copy-button/copy-field.tsx",
+      "type": "registry:component",
+      "target": "components/examples/copy-button/copy-field.tsx",
+      "content": "import { CopyButton } from '@/components/ui/copy-button'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <InputGroup className=\"max-w-md pr-1.5\">\n      <InputGroupInput readOnly value=\"https://api.example.com/webhooks/v1/orders\" />\n      <InputGroupAddon align=\"inline-end\">\n        <CopyButton value=\"https://api.example.com/webhooks/v1/orders\" size=\"sm\" />\n      </InputGroupAddon>\n    </InputGroup>\n  )\n}\n"
+    },
+    {
+      "path": "examples/copy-button/feedback-and-hook.tsx",
+      "type": "registry:component",
+      "target": "components/examples/copy-button/feedback-and-hook.tsx",
+      "content": "import * as React from 'react'\nimport { CheckIcon, LinkSimpleIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { CopyButton, useCopyToClipboard } from '@/components/ui/copy-button'\n\nexport function Example() {\n  const [lastCopied, setLastCopied] = React.useState<string | null>(null)\n  const { copied, copy } = useCopyToClipboard({ timeout: 2400 })\n\n  return (\n    <div className=\"flex flex-wrap items-center gap-3\">\n      <CopyButton value=\"https://docs.example.com/invite/9f2a\" timeout={2400} onCopied={setLastCopied}>\n        {(status) =>\n          status === 'idle' ? (\n            <>\n              <LinkSimpleIcon size={14} weight=\"bold\" />\n              Copy invite link\n            </>\n          ) : status === 'copied' ? (\n            <>\n              <CheckIcon size={14} weight=\"bold\" />\n              Link copied\n            </>\n          ) : undefined\n        }\n      </CopyButton>\n      <Button size=\"sm\" variant=\"soft\" onClick={() => void copy('cn-sh-cluster-01')}>\n        {copied ? 'Copied cluster ID' : 'Copy cluster ID with hook'}\n      </Button>\n      {lastCopied && <span className=\"text-xs text-glaze-n600\">{lastCopied}</span>}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/copy-button/async-and-error.tsx",
+      "type": "registry:component",
+      "target": "components/examples/copy-button/async-and-error.tsx",
+      "content": "import { CopyIcon } from '@phosphor-icons/react'\nimport { CopyButton } from '@/components/ui/copy-button'\nimport { useToast } from '@/components/ui/toast'\n\nexport function Example() {\n  const toast = useToast()\n  return (\n    <CopyButton\n      value={async () => {\n        const res = await fetch('/api/tokens', { method: 'POST' })\n        if (!res.ok) throw new Error('Token request failed')\n        return (await res.json()).token\n      }}\n      onCopyError={(error) =>\n        toast({\n          title: 'Couldn’t copy the token',\n          description: error instanceof Error ? error.message : undefined,\n          status: 'error',\n        })\n      }\n    >\n      <CopyIcon size={14} weight=\"bold\" />\n      Copy temp token\n    </CopyButton>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "FeatureIcon",
+  "cnTitle": "大图标",
+  "category": "labels",
+  "kind": "primitive",
+  "description": {
+    "zh": "卡片主图标和功能入口用的大图标。",
+    "en": "Glaze icon container for primary card visuals and feature entries."
+  },
+  "parts": [
+    "FeatureIcon"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-hue",
+      "zh": "当前颜色（accent | sky | mint | ... | coral | neutral）",
+      "en": "Current hue (accent | sky | mint | ... | coral | neutral)"
+    },
+    {
+      "attr": "data-surface",
+      "zh": "当前底托样式（none | soft | tinted | solid）",
+      "en": "Current surface backdrop (none | soft | tinted | solid)"
+    }
+  ],
+  "cssVars": [
+    "--feature-icon-bg",
+    "--feature-icon-accent",
+    "--feature-icon-layered"
+  ],
+  "whenToUse": [
+    {
+      "zh": "卡片主视觉、功能入口、应用图标或空状态 / 结果页（24px 以上）",
+      "en": "Primary card visuals, feature entries, app icons, empty states, and result pages (24px+)"
+    },
+    {
+      "zh": "配 Kubai 图标，有立体、双色、线性三种样式，颜色跟随 9 种柔彩色，悬停时播放动效",
+      "en": "Takes Kubai icons in layered, duotone, or line style, follows the 9 pastel hues, and plays their motion on hover"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "item-icon",
+      "zh": "控件内或列表行的 14–20px 小图标",
+      "en": "14–20px inline icons inside controls or list rows"
+    },
+    {
+      "slug": "avatar",
+      "zh": "展示真实用户或组织头像",
+      "en": "Real user or organization avatars"
+    }
+  ]
+}

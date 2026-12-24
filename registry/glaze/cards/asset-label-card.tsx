@@ -1,4 +1,3 @@
-import * as React from 'react'
 import { cn } from 'cn'
 import { MatrixCode } from '@/components/ui/matrix-code'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -7,6 +6,7 @@ import { TILE_THEMES } from '@/lib/tokens'
 export interface AssetLabelCardProps extends CardTileProps {
   /** Asset or part number, also the content of the code */
   code: string
+  /** Name of the asset or part, shown under the code */
   name: string
   /** Short rows printed on the label */
   fields: { label: string; value: string }[]

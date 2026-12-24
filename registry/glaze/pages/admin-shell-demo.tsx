@@ -1,51 +1,48 @@
 import * as React from 'react'
 import {
-  ArrowsClockwise,
-  ArrowsInLineHorizontal,
-  ArrowsOutLineHorizontal,
-  ArrowUpRight,
-  Bell,
-  BellSlash,
-  Broadcast,
-  Buildings,
-  CaretRight,
-  CaretUpDown,
-  ChartBar,
-  ChartLineUp,
-  Check,
-  CheckCircle,
-  Command,
-  Copy,
-  CreditCard,
-  Crown,
-  DotsThree,
-  Export,
-  FileText,
-  FolderSimple,
-  GearSix,
-  House,
-  Key,
-  Layout,
-  Link as LinkIcon,
-  LockSimple,
-  MagnifyingGlass,
-  Plugs,
-  Plus,
-  PushPin,
-  Receipt,
-  ShieldCheck,
-  SidebarSimple,
-  SignOut,
-  SlidersHorizontal,
-  Sparkle,
-  Tag,
-  Terminal,
-  Trash,
-  Tray,
-  UserCircle,
-  UserPlus,
-  UsersThree,
-  X,
+  ArrowsClockwiseIcon,
+  ArrowsInLineHorizontalIcon,
+  ArrowsOutLineHorizontalIcon,
+  ArrowUpRightIcon,
+  BellIcon,
+  BellSlashIcon,
+  BroadcastIcon,
+  BuildingsIcon,
+  CaretRightIcon,
+  CaretUpDownIcon,
+  ChartLineUpIcon,
+  CheckIcon,
+  CheckCircleIcon,
+  CommandIcon,
+  CopyIcon,
+  CreditCardIcon,
+  CrownIcon,
+  DotsThreeIcon,
+  ExportIcon,
+  FileTextIcon,
+  FolderSimpleIcon,
+  GearSixIcon,
+  HouseIcon,
+  LayoutIcon,
+  LinkIcon,
+  LockSimpleIcon,
+  MagnifyingGlassIcon,
+  PlugsIcon,
+  PlusIcon,
+  PushPinIcon,
+  ShieldCheckIcon,
+  SidebarSimpleIcon,
+  SignOutIcon,
+  SlidersHorizontalIcon,
+  SparkleIcon,
+  TagIcon,
+  TerminalIcon,
+  TrashIcon,
+  TrayIcon,
+  UserCircleIcon,
+  UserPlusIcon,
+  UsersThreeIcon,
+  XIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { AnalyticsGrowthBlock } from '@/components/blocks/analytics-growth-block'
@@ -930,7 +927,7 @@ function AdminShellWorkspace({
     toast({ title: `已归档项目「${target.name}」`, status: 'warning' })
   }
 
-  const handleAddProject = (e: React.FormEvent) => {
+  const handleAddProject = (e: React.SubmitEvent) => {
     e.preventDefault()
     const trimmed = newProjectName.trim()
     if (!trimmed) return
@@ -1096,9 +1093,9 @@ function AdminShellWorkspace({
                   <button
                     type="button"
                     aria-label={`${row.original.name} 更多操作`}
-                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900"
+                    className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900"
                   >
-                    <DotsThree size={16} weight="bold" />
+                    <DotsThreeIcon size={16} weight="bold" />
                   </button>
                 }
               />
@@ -1107,11 +1104,11 @@ function AdminShellWorkspace({
                   disabled={row.original.stateKey === 'done'}
                   onClick={() => handleMarkDeliveriesDone([row.original.id])}
                 >
-                  <CheckCircle size={14} />
+                  <CheckCircleIcon size={14} />
                   标为完成
                 </MenuItem>
                 <MenuItem onClick={() => toast({ title: `已复制 ${row.original.id}`, status: 'info' })}>
-                  <Copy size={14} />
+                  <CopyIcon size={14} />
                   复制编号 {row.original.id}
                 </MenuItem>
                 <MenuSeparator />
@@ -1122,7 +1119,7 @@ function AdminShellWorkspace({
                     toast({ title: `已移除「${row.original.name}」`, status: 'warning' })
                   }}
                 >
-                  <Trash size={14} />
+                  <TrashIcon size={14} />
                   移除
                 </MenuItem>
               </MenuContent>
@@ -1289,9 +1286,9 @@ function AdminShellWorkspace({
                   <button
                     type="button"
                     aria-label={`${row.original.name} 操作菜单`}
-                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900"
+                    className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900"
                   >
-                    <DotsThree size={16} weight="bold" />
+                    <DotsThreeIcon size={16} weight="bold" />
                   </button>
                 }
               />
@@ -1300,13 +1297,13 @@ function AdminShellWorkspace({
                   disabled={row.original.statusKey === 'revoked'}
                   onClick={() => handleRotateApiKey(row.original.id)}
                 >
-                  <ArrowsClockwise size={14} />
+                  <ArrowsClockwiseIcon size={14} />
                   轮换密钥
                 </MenuItem>
                 <MenuItem
                   onClick={() => toast({ title: `已复制 ${row.original.prefix}`, status: 'info' })}
                 >
-                  <Copy size={14} />
+                  <CopyIcon size={14} />
                   复制前缀
                 </MenuItem>
                 <MenuSeparator />
@@ -1315,7 +1312,7 @@ function AdminShellWorkspace({
                   disabled={row.original.statusKey === 'revoked'}
                   onClick={() => handleRevokeApiKeys([row.original.id])}
                 >
-                  <Trash size={14} />
+                  <TrashIcon size={14} />
                   吊销密钥
                 </MenuItem>
               </MenuContent>
@@ -1449,16 +1446,16 @@ function AdminShellWorkspace({
           }}
         >
           {ws.id === workspaceId ? (
-            <Check size={14} weight="bold" className="text-glaze-accent-700" />
+            <CheckIcon size={14} weight="bold" className="text-glaze-accent-700" />
           ) : (
-            <Buildings size={14} weight="duotone" />
+            <BuildingsIcon size={14} weight="duotone" />
           )}
           {ws.name} · {ws.plan}
         </MenuItem>
       ))}
       <MenuSeparator />
       <MenuItem onClick={() => toast({ title: '已提交新建工作区申请', status: 'info' })}>
-        <Plus size={14} weight="bold" />
+        <PlusIcon size={14} weight="bold" />
         新建工作区
       </MenuItem>
     </>
@@ -1496,13 +1493,13 @@ function AdminShellWorkspace({
       </MenuItem>
       <MenuSeparator />
       <MenuItem onClick={() => navigate('platform/access/roles')}>
-        <UserCircle size={15} />
+        <UserCircleIcon size={15} />
         个人设置
         <MenuShortcut>⌘,</MenuShortcut>
       </MenuItem>
       <MenuSeparator />
       <MenuItem variant="danger" onClick={() => toast({ title: '已退出登录', status: 'info' })}>
-        <SignOut size={15} />
+        <SignOutIcon size={15} />
         退出登录
       </MenuItem>
     </>
@@ -1607,7 +1604,7 @@ function AdminShellWorkspace({
                         {activeWorkspace.plan}
                       </span>
                     </span>
-                    <CaretUpDown size={15} weight="bold" className="shrink-0 text-glaze-n500" />
+                    <CaretUpDownIcon size={15} weight="bold" className="shrink-0 text-glaze-n500" />
                   </>
                 )}
               </button>
@@ -1621,7 +1618,7 @@ function AdminShellWorkspace({
         {!isCollapsed && (
           <InputGroup size="sm" surface="soft">
             <InputGroupAddon>
-              <MagnifyingGlass size={14} weight="bold" />
+              <MagnifyingGlassIcon size={14} weight="bold" />
             </InputGroupAddon>
             <InputGroupInput
               value={sidebarFilter}
@@ -1635,7 +1632,7 @@ function AdminShellWorkspace({
                   aria-label="清空筛选"
                   className="h-5 min-w-5"
                 >
-                  <X size={14} weight="bold" />
+                  <XIcon size={14} weight="bold" />
                 </InputGroupButton>
               ) : (
                 <span className="rounded-thumb bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n600">
@@ -1671,11 +1668,11 @@ function AdminShellWorkspace({
                 {showOverview && (
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      isActive={activeRoute === 'overview'}
+                      active={activeRoute === 'overview'}
                       tooltip="总览"
                       onClick={() => navigate('overview')}
                     >
-                      <House size={17} weight={activeRoute === 'overview' ? 'fill' : 'duotone'} />
+                      <HouseIcon size={17} weight={activeRoute === 'overview' ? 'fill' : 'duotone'} />
                       <span>总览</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -1683,11 +1680,11 @@ function AdminShellWorkspace({
                 {showLive && (
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      isActive={activeRoute === 'live-monitor'}
+                      active={activeRoute === 'live-monitor'}
                       tooltip="实时监控"
                       onClick={() => navigate('live-monitor')}
                     >
-                      <Broadcast size={17} weight={activeRoute === 'live-monitor' ? 'fill' : 'duotone'} />
+                      <BroadcastIcon size={17} weight={activeRoute === 'live-monitor' ? 'fill' : 'duotone'} />
                       <span>实时监控</span>
                       <span className="ml-auto flex shrink-0 items-center gap-1.5">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-mint-100 px-2 py-0.5 text-xs font-medium text-glaze-mint-700">
@@ -1701,17 +1698,17 @@ function AdminShellWorkspace({
                 {showInbox && (
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      isActive={activeRoute === 'inbox'}
+                      active={activeRoute === 'inbox'}
                       tooltip="收件箱"
                       onClick={() => navigate('inbox')}
                     >
-                      <Tray size={17} weight={activeRoute === 'inbox' ? 'fill' : 'duotone'} />
+                      <TrayIcon size={17} weight={activeRoute === 'inbox' ? 'fill' : 'duotone'} />
                       <span>收件箱</span>
                       <span className="ml-auto flex shrink-0 items-center gap-1.5">
                         {unreadCount > 0 ? (
                           <CountBadge count={unreadCount} hue="coral" />
                         ) : (
-                          <CheckCircle size={14} weight="fill" className="text-glaze-mint-500" />
+                          <CheckCircleIcon size={14} weight="fill" className="text-glaze-mint-500" />
                         )}
                       </span>
                     </SidebarMenuButton>
@@ -1720,11 +1717,11 @@ function AdminShellWorkspace({
                 {showAi && (
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      isActive={activeRoute === 'ai-assistant'}
+                      active={activeRoute === 'ai-assistant'}
                       tooltip="AI 助手"
                       onClick={() => navigate('ai-assistant')}
                     >
-                      <Sparkle size={17} weight={activeRoute === 'ai-assistant' ? 'fill' : 'duotone'} />
+                      <SparkleIcon size={17} weight={activeRoute === 'ai-assistant' ? 'fill' : 'duotone'} />
                       <span>AI 助手</span>
                       <span className="ml-auto flex shrink-0 items-center gap-1.5"><HueTag hue="accent" size="xs">NEW</HueTag></span>
                     </SidebarMenuButton>
@@ -1733,11 +1730,11 @@ function AdminShellWorkspace({
                 {showGlobalSearch && (
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      isActive={activeRoute === 'global-search'}
+                      active={activeRoute === 'global-search'}
                       tooltip="全局检索"
                       onClick={() => navigate('global-search')}
                     >
-                      <MagnifyingGlass size={17} weight={activeRoute === 'global-search' ? 'fill' : 'duotone'} />
+                      <MagnifyingGlassIcon size={17} weight={activeRoute === 'global-search' ? 'fill' : 'duotone'} />
                       <span>全局检索</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -1759,8 +1756,8 @@ function AdminShellWorkspace({
                       open={Boolean(filterKeyword) || analyticsOpen}
                       onOpenChange={setAnalyticsOpen}
                     >
-                      <SidebarMenuCollapsibleTrigger isActive={activeRoute.startsWith('analytics/')}>
-                        <ChartLineUp size={17} weight={activeRoute.startsWith('analytics/') ? 'fill' : 'duotone'} />
+                      <SidebarMenuCollapsibleTrigger active={activeRoute.startsWith('analytics/')}>
+                        <ChartLineUpIcon size={17} weight={activeRoute.startsWith('analytics/') ? 'fill' : 'duotone'} />
                         <span>数据中心</span>
                       </SidebarMenuCollapsibleTrigger>
                       <SidebarMenuCollapsibleContent>
@@ -1768,7 +1765,7 @@ function AdminShellWorkspace({
                           {analyticsChildren.map((child) => (
                             <SidebarMenuSubItem key={child.id}>
                               <SidebarMenuSubButton
-                                isActive={activeRoute === child.id}
+                                active={activeRoute === child.id}
                                 onClick={() => navigate(child.id)}
                               >
                                 <span>{child.label}</span>
@@ -1790,8 +1787,8 @@ function AdminShellWorkspace({
                       open={Boolean(filterKeyword) || platformOpen}
                       onOpenChange={setPlatformOpen}
                     >
-                      <SidebarMenuCollapsibleTrigger isActive={activeRoute.startsWith('platform/')}>
-                        <ShieldCheck size={17} weight={activeRoute.startsWith('platform/') ? 'fill' : 'duotone'} />
+                      <SidebarMenuCollapsibleTrigger active={activeRoute.startsWith('platform/')}>
+                        <ShieldCheckIcon size={17} weight={activeRoute.startsWith('platform/') ? 'fill' : 'duotone'} />
                         <span>平台管理</span>
                       </SidebarMenuCollapsibleTrigger>
                       <SidebarMenuCollapsibleContent>
@@ -1804,9 +1801,9 @@ function AdminShellWorkspace({
                               >
                                 <SidebarMenuCollapsibleTrigger
                                   size="sm"
-                                  isActive={activeRoute.startsWith('platform/access/')}
+                                  active={activeRoute.startsWith('platform/access/')}
                                 >
-                                  <UsersThree size={15} weight="duotone" />
+                                  <UsersThreeIcon size={15} weight="duotone" />
                                   <span>访问控制</span>
                                 </SidebarMenuCollapsibleTrigger>
                                 <SidebarMenuCollapsibleContent>
@@ -1815,7 +1812,7 @@ function AdminShellWorkspace({
                                       <SidebarMenuSubItem key={c.id}>
                                         <SidebarMenuSubButton
                                           size="sm"
-                                          isActive={activeRoute === c.id}
+                                          active={activeRoute === c.id}
                                           onClick={() => navigate(c.id)}
                                         >
                                           <span>{c.label}</span>
@@ -1839,9 +1836,9 @@ function AdminShellWorkspace({
                               >
                                 <SidebarMenuCollapsibleTrigger
                                   size="sm"
-                                  isActive={activeRoute.startsWith('platform/billing/')}
+                                  active={activeRoute.startsWith('platform/billing/')}
                                 >
-                                  <CreditCard size={15} weight="duotone" />
+                                  <CreditCardIcon size={15} weight="duotone" />
                                   <span>计费与账单</span>
                                 </SidebarMenuCollapsibleTrigger>
                                 <SidebarMenuCollapsibleContent>
@@ -1850,7 +1847,7 @@ function AdminShellWorkspace({
                                       <SidebarMenuSubItem key={c.id}>
                                         <SidebarMenuSubButton
                                           size="sm"
-                                          isActive={activeRoute === c.id}
+                                          active={activeRoute === c.id}
                                           onClick={() => navigate(c.id)}
                                         >
                                           <span>{c.label}</span>
@@ -1866,10 +1863,10 @@ function AdminShellWorkspace({
                           {showAudit && (
                             <SidebarMenuSubItem>
                               <SidebarMenuSubButton
-                                isActive={activeRoute === 'platform/audit'}
+                                active={activeRoute === 'platform/audit'}
                                 onClick={() => navigate('platform/audit')}
                               >
-                                <FileText size={15} weight="duotone" />
+                                <FileTextIcon size={15} weight="duotone" />
                                 <span>审计日志</span>
                               </SidebarMenuSubButton>
                             </SidebarMenuSubItem>
@@ -1878,10 +1875,10 @@ function AdminShellWorkspace({
                           {showIntegrations && (
                             <SidebarMenuSubItem>
                               <SidebarMenuSubButton
-                                isActive={activeRoute === 'platform/integrations'}
+                                active={activeRoute === 'platform/integrations'}
                                 onClick={() => navigate('platform/integrations')}
                               >
-                                <Plugs size={15} weight="duotone" />
+                                <PlugsIcon size={15} weight="duotone" />
                                 <span>应用集成</span>
                               </SidebarMenuSubButton>
                             </SidebarMenuSubItem>
@@ -1902,7 +1899,7 @@ function AdminShellWorkspace({
             <SidebarGroupLabel
               render={<button type="button" onClick={() => setProjectsSectionOpen((o) => !o)} />}
             >
-              <CaretRight
+              <CaretRightIcon
                 size={14}
                 weight="bold"
                 className={cn(
@@ -1918,7 +1915,7 @@ function AdminShellWorkspace({
                   <SidebarGroupAction aria-label="新建项目" onClick={() => setNewProjectOpen(true)} />
                 }
               >
-                <Plus size={14} weight="bold" />
+                <PlusIcon size={14} weight="bold" />
               </TooltipTrigger>
               <TooltipContent>新建项目</TooltipContent>
             </Tooltip>
@@ -1932,7 +1929,7 @@ function AdminShellWorkspace({
                     const projMenuItems = (
                       <>
                         <MenuItem onClick={() => handleTogglePinProject(proj.id)}>
-                          <PushPin size={14} weight={proj.pinned ? 'fill' : 'regular'} />
+                          <PushPinIcon size={14} weight={proj.pinned ? 'fill' : 'regular'} />
                           {proj.pinned ? '取消置顶' : '置顶'}
                         </MenuItem>
                         <MenuItem
@@ -1949,7 +1946,7 @@ function AdminShellWorkspace({
                         </MenuItem>
                         <MenuSeparator />
                         <MenuItem variant="danger" onClick={() => handleArchiveProject(proj.id)}>
-                          <Trash size={14} />
+                          <TrashIcon size={14} />
                           归档
                         </MenuItem>
                       </>
@@ -1959,7 +1956,7 @@ function AdminShellWorkspace({
                       return (
                         <SidebarMenuItem key={proj.id}>
                           <SidebarMenuButton
-                            isActive={isActive}
+                            active={isActive}
                             tooltip={`${proj.name}${proj.pinned ? '（已置顶）' : ''}`}
                             onClick={() => navigate(`project:${proj.id}`)}
                           >
@@ -1998,7 +1995,7 @@ function AdminShellWorkspace({
                               </button>
 
                               {proj.pinned && (
-                                <PushPin
+                                <PushPinIcon
                                   size={14}
                                   weight="fill"
                                   className="shrink-0 text-glaze-accent-500 transition-opacity group-hover/menu-item:hidden"
@@ -2012,7 +2009,7 @@ function AdminShellWorkspace({
                                       showOnHover
                                       aria-label={`${proj.name} 更多操作`}
                                     >
-                                      <DotsThree size={16} weight="bold" />
+                                      <DotsThreeIcon size={16} weight="bold" />
                                     </SidebarMenuAction>
                                   }
                                 />
@@ -2031,18 +2028,18 @@ function AdminShellWorkspace({
                             </ContextMenuCheckboxItem>
                             <ContextMenuSeparator />
                             <ContextMenuItem onClick={() => navigate(`project:${proj.id}`)}>
-                              <FolderSimple size={14} />
+                              <FolderSimpleIcon size={14} />
                               打开
                             </ContextMenuItem>
                             <ContextMenuItem
                               onClick={() => toast({ title: `已复制 ${proj.id}`, status: 'info' })}
                             >
-                              <Copy size={14} />
+                              <CopyIcon size={14} />
                               复制 ID
                             </ContextMenuItem>
                             <ContextMenuSeparator />
                             <ContextMenuItem variant="danger" onClick={() => handleArchiveProject(proj.id)}>
-                              <Trash size={14} />
+                              <TrashIcon size={14} />
                               归档
                             </ContextMenuItem>
                           </ContextMenuContent>
@@ -2062,7 +2059,7 @@ function AdminShellWorkspace({
             <SidebarGroupLabel
               render={<button type="button" onClick={() => setTagsSectionOpen((o) => !o)} />}
             >
-              <CaretRight
+              <CaretRightIcon
                 size={14}
                 weight="bold"
                 className={cn(
@@ -2081,11 +2078,11 @@ function AdminShellWorkspace({
                     return (
                       <SidebarMenuItem key={tag.id}>
                         <SidebarMenuButton
-                          isActive={isActive}
+                          active={isActive}
                           tooltip={tag.label}
                           onClick={() => navigate(`tag:${tag.id}`)}
                         >
-                          <Tag size={15} weight="fill" style={{ color: palette[500] }} />
+                          <TagIcon size={15} weight="fill" style={{ color: palette[500] }} />
                           <span>{tag.label}</span>
                           <SidebarMenuBadge>{tag.count}</SidebarMenuBadge>
                         </SidebarMenuButton>
@@ -2108,7 +2105,7 @@ function AdminShellWorkspace({
                   <SidebarMenuItem>
                     <div className="flex h-9.5 items-center justify-between gap-2 rounded-control px-3 text-sm font-medium text-glaze-n700 hover:bg-glaze-n25">
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <BellSlash
+                        <BellSlashIcon
                           size={17}
                           weight={dndMode ? 'fill' : 'duotone'}
                           className={dndMode ? 'text-glaze-accent-700' : 'text-glaze-n600'}
@@ -2133,11 +2130,11 @@ function AdminShellWorkspace({
                 {showDnd && isCollapsed && (
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      isActive={dndMode}
+                      active={dndMode}
                       tooltip={dndMode ? '免打扰：已开启' : '免打扰：已关闭'}
                       onClick={() => setDndMode((v) => !v)}
                     >
-                      <BellSlash size={17} weight={dndMode ? 'fill' : 'duotone'} />
+                      <BellSlashIcon size={17} weight={dndMode ? 'fill' : 'duotone'} />
                       <span>{dndMode ? '免打扰：已开启' : '免打扰：已关闭'}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -2147,7 +2144,7 @@ function AdminShellWorkspace({
                   <SidebarMenuItem>
                     <div className="flex h-9.5 items-center justify-between gap-2 rounded-control px-3 text-sm font-medium text-glaze-n700 hover:bg-glaze-n25">
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <SlidersHorizontal
+                        <SlidersHorizontalIcon
                           size={17}
                           weight={compactDensity ? 'fill' : 'duotone'}
                           className={compactDensity ? 'text-glaze-accent-700' : 'text-glaze-n600'}
@@ -2174,7 +2171,7 @@ function AdminShellWorkspace({
                   <SidebarMenuItem>
                     <div className="flex h-9.5 items-center justify-between gap-2 rounded-control px-3 text-sm font-medium text-glaze-n700 hover:bg-glaze-n25">
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <ArrowsOutLineHorizontal
+                        <ArrowsOutLineHorizontalIcon
                           size={17}
                           weight={isFullWidth ? 'fill' : 'duotone'}
                           className={isFullWidth ? 'text-glaze-accent-700' : 'text-glaze-n600'}
@@ -2193,14 +2190,14 @@ function AdminShellWorkspace({
                 {showFullWidth && isCollapsed && (
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      isActive={isFullWidth}
+                      active={isFullWidth}
                       tooltip={isFullWidth ? '布局：全宽' : '布局：居中'}
                       onClick={() => handleSetFullWidth(!isFullWidth)}
                     >
                       {isFullWidth ? (
-                        <ArrowsInLineHorizontal size={17} weight="fill" />
+                        <ArrowsInLineHorizontalIcon size={17} weight="fill" />
                       ) : (
-                        <ArrowsOutLineHorizontal size={17} weight="duotone" />
+                        <ArrowsOutLineHorizontalIcon size={17} weight="duotone" />
                       )}
                       <span>{isFullWidth ? '布局：全宽' : '布局：居中'}</span>
                     </SidebarMenuButton>
@@ -2211,7 +2208,7 @@ function AdminShellWorkspace({
                   <SidebarMenuItem>
                     <div className="flex h-9.5 items-center justify-between gap-2 rounded-control px-3 text-sm font-medium text-glaze-n700 hover:bg-glaze-n25">
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <Layout
+                        <LayoutIcon
                           size={17}
                           weight={isEdgeSidebar ? 'fill' : 'duotone'}
                           className={isEdgeSidebar ? 'text-glaze-accent-700' : 'text-glaze-n600'}
@@ -2230,11 +2227,11 @@ function AdminShellWorkspace({
                 {showEdgeSidebar && isCollapsed && (
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      isActive={isEdgeSidebar}
+                      active={isEdgeSidebar}
                       tooltip={isEdgeSidebar ? '侧栏：贴边' : '侧栏：悬浮'}
                       onClick={() => handleSetEdgeSidebar(!isEdgeSidebar)}
                     >
-                      <Layout size={17} weight={isEdgeSidebar ? 'fill' : 'duotone'} />
+                      <LayoutIcon size={17} weight={isEdgeSidebar ? 'fill' : 'duotone'} />
                       <span>{isEdgeSidebar ? '侧栏：贴边' : '侧栏：悬浮'}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -2246,7 +2243,7 @@ function AdminShellWorkspace({
                       onClick={() => setCmdOpen(true)}
                       tooltip="命令面板"
                     >
-                      <Command size={17} weight="duotone" />
+                      <CommandIcon size={17} weight="duotone" />
                       <span>命令面板</span>
                       <span className="ml-auto flex shrink-0 items-center gap-1.5">
                         <span className="rounded-thumb bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n600">
@@ -2263,9 +2260,9 @@ function AdminShellWorkspace({
                       tooltip="开发者文档"
                       render={<a href="/docs/components" target="_blank" rel="noopener noreferrer" />}
                     >
-                      <Terminal size={17} weight="duotone" />
+                      <TerminalIcon size={17} weight="duotone" />
                       <span>开发者文档</span>
-                      <span className="ml-auto flex shrink-0 items-center gap-1.5"><ArrowUpRight size={14} weight="bold" className="text-glaze-n500" /></span>
+                      <span className="ml-auto flex shrink-0 items-center gap-1.5"><ArrowUpRightIcon size={14} weight="bold" className="text-glaze-n500" /></span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -2276,11 +2273,11 @@ function AdminShellWorkspace({
                       disabled
                       tooltip="仅企业版可用"
                     >
-                      <LockSimple size={17} weight="duotone" />
+                      <LockSimpleIcon size={17} weight="duotone" />
                       <span>合规存档</span>
                       <span className="ml-auto flex shrink-0 items-center gap-1.5">
                         <HueTag hue="accent" size="sm">
-                          <Crown size={14} weight="fill" />
+                          <CrownIcon size={14} weight="fill" />
                           PRO
                         </HueTag>
                       </span>
@@ -2306,9 +2303,9 @@ function AdminShellWorkspace({
                 type="button"
                 onClick={() => setShowQuotaCard(false)}
                 aria-label="关闭配额提示"
-                className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-glaze-accent-700 hover:bg-glaze-accent-100"
+                className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-glaze-accent-700 hover:bg-glaze-accent-100"
               >
-                <X size={14} weight="bold" />
+                <XIcon size={14} weight="bold" />
               </button>
             </div>
             <Progress
@@ -2358,7 +2355,7 @@ function AdminShellWorkspace({
                         {PRESENCE_META[presence].label} · 管理员
                       </span>
                     </span>
-                    <GearSix size={16} weight="duotone" className="shrink-0 text-glaze-n500" />
+                    <GearSixIcon size={16} weight="duotone" className="shrink-0 text-glaze-n500" />
                   </>
                 )}
               </button>
@@ -2833,7 +2830,7 @@ function AdminShellWorkspace({
                         toast({ title: `已创建密钥「${created.name}」`, status: 'normal' })
                       }}
                     >
-                      <Plus size={14} weight="bold" />
+                      <PlusIcon size={14} weight="bold" />
                       新建密钥
                     </Button>
                   </DataTableActions>
@@ -2999,6 +2996,7 @@ function AdminShellWorkspace({
         <EventTimelineCard
           tone="white"
           title="最近动态"
+          subtitle="今天"
           events={[
             { time: '5 分钟前', text: '华东可用区 A 扩容完成', status: 'normal' },
             { time: '24 分钟前', text: '周舟 提交了结算页改版方案', status: 'info' },
@@ -3031,7 +3029,7 @@ function AdminShellWorkspace({
                   })
                 }
               >
-                <Export size={14} weight="bold" />
+                <ExportIcon size={14} weight="bold" />
                 导出 CSV
               </Button>
             </DataTableActions>
@@ -3185,7 +3183,7 @@ function AdminShellWorkspace({
 
               {dndMode && (
                 <HueTag hue="accent" size="sm" className="hidden sm:inline-flex">
-                  <BellSlash size={14} weight="fill" />
+                  <BellSlashIcon size={14} weight="fill" />
                   免打扰
                 </HueTag>
               )}
@@ -3197,9 +3195,9 @@ function AdminShellWorkspace({
               <button
                 type="button"
                 onClick={() => setCmdOpen(true)}
-                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-glaze-n25 px-3.5 text-sm text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+                className="glaze-hit-area inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-glaze-n25 px-3.5 text-sm text-glaze-n600 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
               >
-                <MagnifyingGlass size={16} weight="bold" className="text-glaze-n500" />
+                <MagnifyingGlassIcon size={16} weight="bold" className="text-glaze-n500" />
                 <span className="hidden md:inline">搜索页面或命令…</span>
                 <Kbd variant="raised" className="hidden sm:inline-flex">
                   ⌘K
@@ -3226,19 +3224,19 @@ function AdminShellWorkspace({
                 <MenuTrigger
                   render={
                     <Button variant="primary" size="sm">
-                      <Plus size={14} weight="bold" />
+                      <PlusIcon size={14} weight="bold" />
                       <span className="hidden sm:inline">新建</span>
                     </Button>
                   }
                 />
                 <MenuContent align="end">
                   <MenuItem onClick={() => setNewProjectOpen(true)}>
-                    <FolderSimple size={15} />
+                    <FolderSimpleIcon size={15} />
                     新建项目
                     <MenuShortcut>N</MenuShortcut>
                   </MenuItem>
                   <MenuItem onClick={() => navigate('platform/access/roles')}>
-                    <UserPlus size={15} />
+                    <UserPlusIcon size={15} />
                     邀请成员
                   </MenuItem>
                   <MenuSeparator />
@@ -3251,7 +3249,7 @@ function AdminShellWorkspace({
                       })
                     }
                   >
-                    <Export size={15} />
+                    <ExportIcon size={15} />
                     导出报表
                   </MenuItem>
                 </MenuContent>
@@ -3264,9 +3262,9 @@ function AdminShellWorkspace({
                     <button
                       type="button"
                       aria-label="通知"
-                      className="relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 data-popup-open:bg-glaze-n150"
+                      className="glaze-hit-area relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-glaze-n25 text-glaze-n700 transition-colors hover:bg-glaze-n150 hover:text-glaze-n900 data-popup-open:bg-glaze-n150"
                     >
-                      {dndMode ? <BellSlash size={17} weight="duotone" /> : <Bell size={17} weight="duotone" />}
+                      {dndMode ? <BellSlashIcon size={17} weight="duotone" /> : <BellIcon size={17} weight="duotone" />}
                       {unreadCount > 0 && !dndMode && (
                         <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-glaze-coral-500" />
                       )}
@@ -3400,9 +3398,9 @@ function AdminShellWorkspace({
                   className="hidden lg:inline-flex"
                 >
                   {isFullWidth ? (
-                    <ArrowsInLineHorizontal size={14} weight="bold" />
+                    <ArrowsInLineHorizontalIcon size={14} weight="bold" />
                   ) : (
-                    <ArrowsOutLineHorizontal size={14} weight="bold" />
+                    <ArrowsOutLineHorizontalIcon size={14} weight="bold" />
                   )}
                   <span>全宽布局</span>
                 </Button>
@@ -3412,7 +3410,7 @@ function AdminShellWorkspace({
                   onClick={toggleSidebar}
                   className="hidden lg:inline-flex"
                 >
-                  <SidebarSimple size={14} weight="bold" />
+                  <SidebarSimpleIcon size={14} weight="bold" />
                   <span>{isCollapsed ? '展开侧栏' : '收起侧栏'}</span>
                 </Button>
               </div>

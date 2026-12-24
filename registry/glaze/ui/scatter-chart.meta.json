@@ -1,0 +1,37 @@
+{
+  "title": "ScatterChart",
+  "cnTitle": "散点图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "散点图和气泡图，支持拟合线、点名称、误差线、象限和对数轴。",
+    "en": "Scatter plot and bubble chart with fitted lines, point names, error bars, quadrants, and log axes."
+  },
+  "parts": [
+    "ScatterChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "分析两个连续变量之间的相关性、聚类分布或气泡大小（第三维 zKey）",
+      "en": "Correlation, clustering, or bubble sizing (third dimension zKey) across two continuous variables"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "heatmap-chart",
+      "zh": "两个维度是离散网格（星期 × 小时）且重点看密度热点",
+      "en": "Discrete grids (day × hour) focused on density hotspots"
+    },
+    {
+      "slug": "line-chart",
+      "zh": "数据按时间严格递增并需要连线表达变化过程",
+      "en": "Strictly ordered time data connected to show progression"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+    "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
+  }
+}

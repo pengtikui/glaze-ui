@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "week-picker-demo",
+  "type": "registry:component",
+  "title": "WeekPicker examples",
+  "description": "Usage examples for WeekPicker: basic usage; On the page; A range of weeks.",
+  "registryDependencies": [
+    "@glaze/week-picker"
+  ],
+  "categories": [
+    "examples",
+    "datetime"
+  ],
+  "files": [
+    {
+      "path": "examples/week-picker/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/week-picker/usage.tsx",
+      "content": "import {\n  WeekPicker,\n  WeekPickerCalendar,\n  WeekPickerContent,\n  WeekPickerTrigger,\n} from '@/components/ui/week-picker'\n\nexport function Example() {\n  return (\n    <WeekPicker defaultValue={new Date(2026, 11, 21)}>\n      <WeekPickerTrigger className=\"w-52\" />\n      <WeekPickerContent>\n        <WeekPickerCalendar />\n      </WeekPickerContent>\n    </WeekPicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/week-picker/inline.tsx",
+      "type": "registry:component",
+      "target": "components/examples/week-picker/inline.tsx",
+      "content": "import * as React from 'react'\nimport { WeekPicker, WeekPickerCalendar, WeekPickerValue } from '@/components/ui/week-picker'\n\nexport function Example() {\n  const [week, setWeek] = React.useState<Date | null>(new Date(2026, 11, 21))\n\n  return (\n    <WeekPicker value={week} onValueChange={setWeek}>\n      <div className=\"flex flex-col items-center gap-3\">\n        <WeekPickerCalendar surface=\"card\" size=\"md\" />\n        <WeekPickerValue className=\"text-sm\" />\n      </div>\n    </WeekPicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/week-picker/range.tsx",
+      "type": "registry:component",
+      "target": "components/examples/week-picker/range.tsx",
+      "content": "import {\n  WeekPickerCalendar,\n  WeekPickerClear,\n  WeekPickerContent,\n  WeekPickerPreset,\n  WeekPickerPresets,\n  WeekPickerTrigger,\n  WeekRangePicker,\n} from '@/components/ui/week-picker'\n\nexport function Example() {\n  return (\n    <WeekRangePicker defaultValue={{ from: new Date(2026, 10, 30), to: new Date(2026, 11, 27) }}>\n      <WeekPickerTrigger className=\"w-80\" />\n      <WeekPickerContent>\n        <WeekPickerCalendar />\n        <WeekPickerPresets>\n          <WeekPickerPreset value={{ from: new Date(2026, 11, 14), to: new Date(2026, 11, 27) }}>\n            Last 2 weeks\n          </WeekPickerPreset>\n          <WeekPickerPreset value={{ from: new Date(2026, 10, 30), to: new Date(2026, 11, 27) }}>\n            Last 4 weeks\n          </WeekPickerPreset>\n          <WeekPickerClear className=\"ml-auto\" />\n        </WeekPickerPresets>\n      </WeekPickerContent>\n    </WeekRangePicker>\n  )\n}\n"
+    }
+  ]
+}

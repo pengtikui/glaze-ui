@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Heart, MagnifyingGlass, Minus, Plus, Star } from '@phosphor-icons/react'
+import { HeartIcon, MagnifyingGlassIcon, MinusIcon, PlusIcon, StarIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   Autocomplete,
@@ -30,43 +30,65 @@ import {
 } from '@/components/ui/pagination'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Slider } from '@/components/ui/slider'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import { SCENES } from '@/lib/scenes'
 
 export interface LifeStaySearchBlockProps
   extends Omit<React.ComponentProps<'section'>, 'onSelect'> {
+  /** Stays to search through; the list and the map show the ones that match */
   stays?: LifeStay[]
   /** Places suggested while typing */
   places?: string[]
   /** Amenities offered as filters, matched against each stay */
   amenities?: string[]
+  /** Ids of the favorite stays; pass it together with onFavoriteIdsChange to control the list */
+  favoriteIds?: string[]
+  /** Ids of the favorite stays at the start when the block manages the list itself */
+  defaultFavoriteIds?: string[]
+  /** Called with the next ids when the heart of a stay is pressed */
+  onFavoriteIdsChange?: (ids: string[], eventDetails: LifeStaySearchBlockChangeEventDetails) => void
+  /** Destination the search field starts with */
   defaultPlace?: string
+  /** Check-in and check-out dates the picker starts with */
   defaultDates?: DateRange
   /** Currency symbol before every price */
   currency?: string
   /** Lowest and highest price of the slider */
   priceRange?: [number, number]
+  /** Stays per page of the list */
   pageSize?: number
-  /** Called when a stay is clicked in the list or on the map */
+  /** Called with the stay when it is pressed in the list or on the map */
   onStaySelect?: (stay: LifeStay) => void
+  /** Called with the destination, dates and guest count when the search form is submitted */
   onSearch?: (query: { place: string; dates: DateRange | null; guests: number }) => void
 }
 
+export type LifeStaySearchBlockChangeEventDetails = ChangeEventDetails<'item-press'>
+
 export interface LifeStay {
+  /** Unique stay id */
   id: string
+  /** Name of the stay */
   name: string
+  /** Area the stay is in, matched against the destination searched for */
   place: string
   /** Rooms, beds and similar facts */
   meta: string
   /** Price per night */
   price: number
+  /** Average rating */
   rating: number
+  /** Number of reviews */
   reviews: number
   /** Most guests allowed */
   guests: number
+  /** Amenities of the stay, matched against the amenity filters */
   amenities: string[]
+  /** Picture URL */
   picture: string
-  /** Position on the map, in percent from the left and top */
+  /** Position on the map, in percent from the left */
   x: number
+  /** Position on the map, in percent from the top */
   y: number
 }
 
@@ -84,11 +106,15 @@ const DEFAULT_STAYS: LifeStay[] = [
 const DEFAULT_PLACES = ['莫干山', '太湖南岸', '安吉', '湖州']
 const DEFAULT_AMENITIES = ['可带宠物', '厨房', '壁炉', '浴缸', '湖景']
 const DEFAULT_DATES: DateRange = { from: new Date(2027, 0, 8), to: new Date(2027, 0, 10) }
+const DEFAULT_FAVORITE_IDS = ['lake']
 
 export function LifeStaySearchBlock({
   stays = DEFAULT_STAYS,
   places = DEFAULT_PLACES,
   amenities = DEFAULT_AMENITIES,
+  favoriteIds,
+  defaultFavoriteIds = DEFAULT_FAVORITE_IDS,
+  onFavoriteIdsChange,
   defaultPlace = '',
   defaultDates = DEFAULT_DATES,
   currency = '¥',
@@ -109,7 +135,11 @@ export function LifeStaySearchBlock({
   const [prices, setPrices] = React.useState<number[]>([...priceRange])
   const [page, setPage] = React.useState(1)
   const [active, setActive] = React.useState<string | null>(null)
-  const [liked, setLiked] = React.useState<string[]>(['lake'])
+  const [liked, setLiked] = useControllableState<string[], LifeStaySearchBlockChangeEventDetails>(
+    favoriteIds,
+    defaultFavoriteIds,
+    onFavoriteIdsChange,
+  )
   const timer = React.useRef<number>(undefined)
 
   React.useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -127,7 +157,7 @@ export function LifeStaySearchBlock({
   const pages = Math.max(1, Math.ceil(matching.length / pageSize))
   const shown = matching.slice((page - 1) * pageSize, page * pageSize)
 
-  const search = (event: React.FormEvent) => {
+  const search = (event: React.SubmitEvent) => {
     event.preventDefault()
     onSearch?.({ place, dates, guests })
     setLoading(true)
@@ -181,14 +211,14 @@ export function LifeStaySearchBlock({
             {guests} 人
           </span>
           <Button size="icon" variant="ghost" className="size-8" aria-label="减少人数" disabled={guests === 1} onClick={() => setGuests(guests - 1)}>
-            <Minus size={14} weight="bold" />
+            <MinusIcon size={14} weight="bold" />
           </Button>
           <Button size="icon" variant="ghost" className="size-8" aria-label="增加人数" disabled={guests === 8} onClick={() => setGuests(guests + 1)}>
-            <Plus size={14} weight="bold" />
+            <PlusIcon size={14} weight="bold" />
           </Button>
         </div>
         <Button type="submit" loading={loading} className="bg-glaze-coral-500 text-glaze-on-accent hover:bg-glaze-coral-500 hover:brightness-95">
-          <MagnifyingGlass size={16} weight="bold" />
+          <MagnifyingGlassIcon size={16} weight="bold" />
           搜索
         </Button>
       </form>
@@ -272,7 +302,7 @@ export function LifeStaySearchBlock({
                     <span className="flex items-center justify-between gap-2 text-sm text-glaze-n600">
                       {stay.place}
                       <span className="flex items-center gap-1 font-medium text-glaze-n900">
-                        <Star size={14} weight="fill" className="text-glaze-coral-500" aria-hidden />
+                        <StarIcon size={14} weight="fill" className="text-glaze-coral-500" aria-hidden />
                         {stay.rating}
                         <span className="hidden font-normal text-glaze-n600 sm:inline">（{stay.reviews}）</span>
                       </span>
@@ -309,9 +339,14 @@ export function LifeStaySearchBlock({
                         className="relative z-10 size-9"
                         aria-label={like ? `取消收藏${stay.name}` : `收藏${stay.name}`}
                         aria-pressed={like}
-                        onClick={() => setLiked((ids) => (like ? ids.filter((id) => id !== stay.id) : [...ids, stay.id]))}
+                        onClick={(event) =>
+                          setLiked(
+                            like ? liked.filter((id) => id !== stay.id) : [...liked, stay.id],
+                            createChangeEventDetails('item-press', event),
+                          )
+                        }
                       >
-                        <Heart size={20} weight={like ? 'fill' : 'regular'} className={like ? 'text-glaze-coral-500' : undefined} />
+                        <HeartIcon size={20} weight={like ? 'fill' : 'regular'} className={like ? 'text-glaze-coral-500' : undefined} />
                       </Button>
                     </span>
                   </div>
@@ -327,7 +362,7 @@ export function LifeStaySearchBlock({
                 </PaginationItem>
                 {Array.from({ length: pages }, (_, index) => (
                   <PaginationItem key={index}>
-                    <PaginationLink isActive={page === index + 1} onClick={() => setPage(index + 1)}>
+                    <PaginationLink active={page === index + 1} onClick={() => setPage(index + 1)}>
                       {index + 1}
                     </PaginationLink>
                   </PaginationItem>

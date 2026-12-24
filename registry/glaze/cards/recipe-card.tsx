@@ -1,17 +1,20 @@
 import * as React from 'react'
-import { Minus, Plus, Timer } from '@phosphor-icons/react'
+import { MinusIcon, PlusIcon, TimerIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
 export interface RecipeCardProps extends CardTileProps {
+  /** URL of the dish photo */
   picture: string
+  /** Name of the dish */
   name: string
   /** Cooking time in minutes */
   minutes: number
   /** Servings the amounts are written for */
   servings: number
+  /** Ingredients to tick off, with amounts for the base servings */
   ingredients: RecipeIngredient[]
   /** Called with the new number of servings */
   onServingsChange?: (servings: number) => void
@@ -51,20 +54,20 @@ export function RecipeCard({
     <Tile size={size} tone={tone} data-slot="recipe-card" className={cn('justify-start p-0', className)} {...props}>
       <img src={picture} alt="" className="h-44 w-full rounded-b-[50%_28%] object-cover" />
       <span className="absolute top-4 left-4 flex items-center gap-1 rounded-full bg-(--tile-bg) px-2.5 py-1 text-xs font-medium tabular-nums">
-        <Timer size={14} weight="bold" aria-hidden />
+        <TimerIcon size={14} weight="bold" aria-hidden />
         {minutes} 分钟
       </span>
       <div className="flex flex-1 flex-col gap-3 px-6 pt-3 pb-5">
         <span className="text-center font-glaze-display text-xl font-semibold">{name}</span>
         <div className="flex items-center justify-center gap-2">
           <Button size="icon" variant={button} className="size-8 text-inherit" aria-label="少一人" disabled={people <= 1} onClick={() => change(people - 1)}>
-            <Minus size={14} weight="bold" />
+            <MinusIcon size={14} weight="bold" />
           </Button>
           <span className="w-14 text-center text-sm font-medium tabular-nums" aria-live="polite">
             {people} 人份
           </span>
           <Button size="icon" variant={button} className="size-8 text-inherit" aria-label="多一人" disabled={people >= 12} onClick={() => change(people + 1)}>
-            <Plus size={14} weight="bold" />
+            <PlusIcon size={14} weight="bold" />
           </Button>
         </div>
         <ul className="m-0 flex list-none flex-col p-0">

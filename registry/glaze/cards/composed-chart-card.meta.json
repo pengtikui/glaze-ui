@@ -1,0 +1,13 @@
+{
+  "code": "L13",
+  "componentName": "ComposedChartCard",
+  "name": {
+    "zh": "双轴组合图",
+    "en": "Dual-Axis Composed Chart"
+  },
+  "slots": {
+    "zh": "柱状 + 面积 + 折线双 Y 轴 · 支持 L/F 尺寸",
+    "en": "Bar, area, and line series with dual Y-axes · supports L/F sizes"
+  },
+  "domain": "charts"
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowUp, DownloadSimple, Trash } from '@phosphor-icons/react'
+import { ArrowUpIcon, DownloadSimpleIcon, TrashIcon } from '@phosphor-icons/react'
 import CameraIcon from 'kubai-icons-react/icons/camera'
 import FilePdfIcon from 'kubai-icons-react/icons/file-pdf'
 import ImagesIcon from 'kubai-icons-react/icons/images'
@@ -165,7 +165,7 @@ export function CoursePlayerPage() {
                       aria-label="删除笔记"
                       onClick={() => setNotes((prev) => prev.filter((item) => item.id !== note.id))}
                     >
-                      <Trash size={16} />
+                      <TrashIcon size={16} />
                     </Button>
                   </li>
                 ))}
@@ -200,7 +200,7 @@ export function CoursePlayerPage() {
                           setLiked(active ? liked.filter((id) => id !== item.id) : [...liked, item.id])
                         }
                       >
-                        <ArrowUp size={14} weight="bold" />
+                        <ArrowUpIcon size={14} weight="bold" />
                         {item.likes + (active ? 1 : 0)}
                       </Button>
                     </li>
@@ -224,7 +224,7 @@ export function CoursePlayerPage() {
                       aria-label={`下载${file.name}`}
                       onClick={() => toast({ title: '开始下载', description: file.name, status: 'info' })}
                     >
-                      <DownloadSimple size={18} />
+                      <DownloadSimpleIcon size={18} />
                     </Button>
                   </li>
                 ))}

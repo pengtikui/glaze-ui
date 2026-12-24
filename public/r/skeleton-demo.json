@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-demo",
+  "type": "registry:component",
+  "title": "Skeleton examples",
+  "description": "Usage examples for Skeleton: basic usage; Shapes and multi-line text; Shimmer and tile adaptation.",
+  "registryDependencies": [
+    "@glaze/skeleton",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "examples",
+    "feedback"
+  ],
+  "files": [
+    {
+      "path": "examples/skeleton/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/skeleton/usage.tsx",
+      "content": "import { Skeleton } from '@/components/ui/skeleton'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-3.5\">\n      <Skeleton shape=\"circle\" className=\"h-10 w-10 shrink-0\" />\n      <div className=\"flex flex-1 flex-col gap-2\">\n        <Skeleton className=\"h-4 w-2/3\" />\n        <Skeleton className=\"h-3.5 w-full\" />\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/skeleton/shapes-and-text.tsx",
+      "type": "registry:component",
+      "target": "components/examples/skeleton/shapes-and-text.tsx",
+      "content": "import { Skeleton, SkeletonText } from '@/components/ui/skeleton'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-5\">\n      <div className=\"flex items-center gap-4\">\n        <Skeleton shape=\"pill\" className=\"h-6 w-20\" />\n        <Skeleton shape=\"box\" className=\"h-12 w-24\" />\n        <Skeleton shape=\"circle\" className=\"h-12 w-12\" />\n        <Skeleton shape=\"tile\" className=\"h-14 w-28\" />\n      </div>\n      <SkeletonText lines={3} />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/skeleton/shimmer-and-tiles.tsx",
+      "type": "registry:component",
+      "target": "components/examples/skeleton/shimmer-and-tiles.tsx",
+      "content": "import { Skeleton, SkeletonText } from '@/components/ui/skeleton'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <Tile size=\"s\" tone=\"accent\" className=\"gap-3\">\n      <Skeleton variant=\"shimmer\" className=\"h-4 w-20\" />\n      <SkeletonText variant=\"shimmer\" lines={2} />\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

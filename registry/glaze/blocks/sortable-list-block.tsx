@@ -1,14 +1,23 @@
 import * as React from 'react'
-import { ArrowCounterClockwise, FloppyDisk, SortAscending } from '@phosphor-icons/react'
+import { ArrowCounterClockwiseIcon, FloppyDiskIcon, SortAscendingIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Progress } from '@/components/ui/progress'
-import { SortableList, SortableListHandle, SortableListItem } from '@/components/ui/sortable-list'
+import {
+  SortableList,
+  SortableListHandle,
+  SortableListItem,
+  type SortableListChangeEventDetails,
+} from '@/components/ui/sortable-list'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
+
+/** `item-press` from the sort and reset buttons; the rest comes from moving a row */
+export type SortableListBlockChangeEventDetails = ChangeEventDetails<'item-press'> | SortableListChangeEventDetails
 
 export interface PriorityItem {
   /** Unique item ID */
@@ -31,8 +40,12 @@ export interface SortableListBlockProps
   title?: string
   /** Subtitle */
   subtitle?: string
-  /** Initial items to sort */
+  /** Items in priority order; pass it together with onItemsChange to control the list */
   items?: PriorityItem[]
+  /** Items the block starts with when it manages the list itself */
+  defaultItems?: PriorityItem[]
+  /** Called with the next list when items are dragged, sorted by impact or reset */
+  onItemsChange?: (items: PriorityItem[], eventDetails: SortableListBlockChangeEventDetails) => void
   /** Total available capacity (person-days); items beyond it are marked as backlog */
   capacity?: number
   /** Called on save with the sorted item IDs */
@@ -92,14 +105,22 @@ function PriorityRow({ item, index, committed }: { item: PriorityItem; index: nu
 export function SortableListBlock({
   title = '季度路线图',
   subtitle,
-  items: initialItems = DEFAULT_ITEMS,
+  items: itemsProp,
+  defaultItems = DEFAULT_ITEMS,
+  onItemsChange,
   capacity = 48,
   onSave,
   className,
   ...props
 }: SortableListBlockProps) {
   const toast = useToast()
-  const [items, setItems] = React.useState(initialItems)
+  const [items, setItems] = useControllableState<PriorityItem[], SortableListBlockChangeEventDetails>(
+    itemsProp,
+    defaultItems,
+    onItemsChange,
+  )
+  // The order the block first rendered with; "restore default" goes back to it
+  const [initialItems] = React.useState(items)
 
   // Walk the ranking top-down: an item is committed while the running total still fits.
   let used = 0
@@ -120,20 +141,30 @@ export function SortableListBlock({
       <Tile tone="white" size="f" className="justify-start gap-4 p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
-          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
+          <span className="font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">{title}</span>
+          {subtitle && <span className="text-sm leading-5 text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button
             size="sm"
             variant="secondary"
-            onClick={() => setItems((prev) => [...prev].sort((a, b) => b.impact - a.impact))}
+            onClick={(event) =>
+              setItems(
+                [...items].sort((a, b) => b.impact - a.impact),
+                createChangeEventDetails('item-press', event),
+              )
+            }
           >
-            <SortAscending size={14} weight="bold" />
+            <SortAscendingIcon size={14} weight="bold" />
             <span>按影响力排序</span>
           </Button>
-          <Button size="sm" variant="secondary" disabled={!dirty} onClick={() => setItems(initialItems)}>
-            <ArrowCounterClockwise size={14} weight="bold" />
+          <Button
+            size="sm"
+            variant="secondary"
+            disabled={!dirty}
+            onClick={(event) => setItems(initialItems, createChangeEventDetails('item-press', event))}
+          >
+            <ArrowCounterClockwiseIcon size={14} weight="bold" />
             <span>恢复默认</span>
           </Button>
           <Button
@@ -144,14 +175,18 @@ export function SortableListBlock({
               toast({ title: '优先级已保存', description: `已排期 ${committedIds.size} 项，共 ${used} 人日`, status: 'normal' })
             }}
           >
-            <FloppyDisk size={14} weight="bold" />
+            <FloppyDiskIcon size={14} weight="bold" />
             <span>保存</span>
           </Button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
-        <SortableList items={items} onItemsChange={setItems} itemToStringLabel={(item) => item.title}>
+        <SortableList
+          items={items}
+          onItemsChange={setItems}
+          itemToStringLabel={(item) => item.title}
+        >
           {items.map((item, index) => (
             <PriorityRow key={item.id} item={item} index={index} committed={committedIds.has(item.id)} />
           ))}
@@ -159,25 +194,25 @@ export function SortableListBlock({
 
         <aside className="flex flex-col gap-4 rounded-inner bg-glaze-periwinkle-50 p-4">
           <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold text-glaze-periwinkle-700">季度研发容量</span>
+            <span className="text-xs font-medium text-glaze-periwinkle-700">季度研发容量</span>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] text-glaze-periwinkle-900 tabular-nums">
+              <span className="font-glaze-display text-3xl leading-9 font-bold tracking-tight text-glaze-periwinkle-900 tabular-nums">
                 {used}
               </span>
-              <span className="text-[14px] leading-[20px] font-semibold text-glaze-periwinkle-700">/ {capacity} 人日</span>
+              <span className="text-sm leading-5 font-semibold text-glaze-periwinkle-700">/ {capacity} 人日</span>
             </div>
           </div>
           <Progress value={used} max={capacity} hue="periwinkle" size="md" />
-          <dl className="m-0 grid grid-cols-2 gap-2 text-[12px] leading-[16px]">
+          <dl className="m-0 grid grid-cols-2 gap-2 text-xs leading-4">
             <div className="rounded-control bg-glaze-n0 p-3">
               <dt className="text-glaze-n600">已排期</dt>
-              <dd className="m-0 mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-n900">
+              <dd className="m-0 mt-1 font-glaze-display text-xl leading-7 font-semibold text-glaze-n900">
                 {committedIds.size} 项
               </dd>
             </div>
             <div className="rounded-control bg-glaze-n0 p-3">
               <dt className="text-glaze-n600">候补</dt>
-              <dd className="m-0 mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-n900">
+              <dd className="m-0 mt-1 font-glaze-display text-xl leading-7 font-semibold text-glaze-n900">
                 {items.length - committedIds.size} 项
               </dd>
             </div>

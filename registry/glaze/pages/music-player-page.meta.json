@@ -1,0 +1,33 @@
+{
+  "slug": "music-player",
+  "exportName": "MusicPlayerPage",
+  "index": "32",
+  "title": {
+    "zh": "音乐播放器",
+    "en": "Music Player"
+  },
+  "badge": "PLAY.NOW",
+  "tone": "lilac-dark",
+  "colorMode": "harmonious",
+  "palette": "glaze-studio",
+  "category": "life",
+  "fullBleed": true,
+  "description": {
+    "zh": "旋转唱片、同步歌词与专辑架。",
+    "en": "A spinning record, synced lyrics, and an album shelf."
+  },
+  "highlights": [
+    {
+      "zh": "歌词跟随播放，点一句跳到那里",
+      "en": "Lyrics follow the song; click a line to jump there"
+    },
+    {
+      "zh": "随机、循环与音量",
+      "en": "Shuffle, repeat, and volume"
+    },
+    {
+      "zh": "歌词和播放列表切换",
+      "en": "Switch between lyrics and queue"
+    }
+  ]
+}

@@ -26,6 +26,7 @@ export interface FunnelStep {
 }
 
 export interface FunnelChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Stages of the funnel, from first to last */
   steps: readonly FunnelStep[]
   /** Default single hue; falls back to the card's main color or the categorical palette when omitted */
   hue?: Hue
@@ -33,6 +34,7 @@ export interface FunnelChartProps extends Omit<React.ComponentProps<'div'>, 'chi
   variant?: 'bars' | 'centered' | 'trapezoid'
   /** Shows step-to-step conversion rates between steps */
   showConversion?: boolean
+  /** Card tone behind the chart, for matching text and grid colors */
   tone?: TileTone
   /** Entrance animation of the `trapezoid` variant */
   animate?: boolean

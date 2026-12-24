@@ -2,6 +2,5 @@
   "`《${book}》`": "book",
   "`第 ${page} 页`": "`p. ${page}`",
   "`${quote}\\n——《${book}》`": "`${quote}\\n— ${book}`",
-  "复制": "Copy",
   "喜欢": "Like"
 }

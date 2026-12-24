@@ -1,0 +1,13 @@
+{
+  "code": "W73",
+  "componentName": "PostcardCard",
+  "name": {
+    "zh": "明信片",
+    "en": "Postcard"
+  },
+  "slots": {
+    "zh": "图片 · 邮票与邮戳 · 留言 · 收件地址",
+    "en": "Picture · stamp and postmark · message · address"
+  },
+  "domain": "travel"
+}

@@ -1,14 +1,17 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { Code, TerminalWindow, TextAlignLeft } from '@phosphor-icons/react'
+import { CodeIcon, TerminalWindowIcon, TextAlignLeftIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CopyButton, type CopyButtonProps } from '@/components/ui/copy-button'
 import { StatusPill } from '@/components/ui/status-pill'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface AiCodeBlockProps extends React.ComponentProps<'div'> {
+  /** Source code that is shown and copied */
   code: string
+  /** Language name shown in the header */
   language?: string
+  /** Shows line numbers beside the code */
   showLineNumbers?: boolean
   /** Colors +/- lines as a unified diff */
   diff?: boolean
@@ -92,7 +95,7 @@ export function AiCodeBlockTitle({ className, children, ...props }: React.Compon
       className={cn('flex min-w-0 items-center gap-2', className)}
       {...props}
     >
-      <Code
+      <CodeIcon
         size={14}
         weight="bold"
         className={isDark ? 'text-glaze-accent-300' : 'text-glaze-accent-700'}
@@ -142,7 +145,7 @@ export function AiCodeBlockWrapButton({
       aria-label="切换自动换行"
       aria-pressed={wrap}
       className={cn(
-        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-medium outline-none',
+        'glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-medium outline-none',
         PRESS_CLASS,
         isDark
           ? wrap
@@ -155,7 +158,7 @@ export function AiCodeBlockWrapButton({
       )}
       {...mergeProps<'button'>({ onClick: () => setWrap((w) => !w) }, props)}
     >
-      <TextAlignLeft size={14} weight="bold" />
+      <TextAlignLeftIcon size={14} weight="bold" />
       <span className="hidden sm:inline">{wrap ? '不换行' : '换行'}</span>
     </button>
   )
@@ -194,7 +197,7 @@ export function AiCodeBlockContent({
     <div
       data-slot="ai-code-block-content"
       className={cn(
-        'max-h-90 min-h-0 flex-1 overflow-auto px-3 py-3 font-glaze-mono text-xs leading-[1.6]',
+        'max-h-90 min-h-0 flex-1 overflow-auto px-3 py-3 font-glaze-mono text-xs leading-relaxed',
         className,
       )}
       {...props}
@@ -207,7 +210,7 @@ export function AiCodeBlockContent({
             <div
               key={i}
               className={cn(
-                'flex rounded-[6px] px-1.5',
+                'flex rounded-thumb px-1.5',
                 wrap ? 'break-all whitespace-pre-wrap' : 'whitespace-pre',
                 isAdd &&
                   (isDark
@@ -239,9 +242,13 @@ export function AiCodeBlockContent({
 }
 
 export interface AiTerminalProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Command shown after the $ prompt, also copied with the output */
   command?: string
+  /** Text printed by the command */
   output: string
+  /** Run state, shown as a pill in the title bar */
   status?: 'running' | 'success' | 'error'
+  /** Exit code shown in the status pill after the command ends */
   exitCode?: number
   /** Working directory shown in the title bar */
   cwd?: string
@@ -272,7 +279,7 @@ export function AiTerminal({
     >
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-glaze-n0/10 px-3.5 py-2">
         <div className="flex min-w-0 items-center gap-2">
-          <TerminalWindow size={14} weight="duotone" className="shrink-0 text-glaze-aqua-300" />
+          <TerminalWindowIcon size={14} weight="duotone" className="shrink-0 text-glaze-aqua-300" />
           <span className="truncate font-glaze-mono text-xs font-medium text-glaze-n300">
             {cwd}
           </span>

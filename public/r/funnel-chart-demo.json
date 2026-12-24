@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "funnel-chart-demo",
+  "type": "registry:component",
+  "title": "FunnelChart examples",
+  "description": "Usage examples for FunnelChart: basic usage; Centered layout; Custom display text and dark background; Trapezoid funnel.",
+  "registryDependencies": [
+    "@glaze/funnel-chart"
+  ],
+  "categories": [
+    "examples",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "examples/funnel-chart/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/funnel-chart/usage.tsx",
+      "content": "import { FunnelChart } from '@/components/ui/funnel-chart'\n\nexport function Example() {\n  return (\n    <FunnelChart\n      showConversion\n      hue=\"accent\"\n      steps={[\n        { label: 'Visited landing page', value: 12480 },\n        { label: 'Started trial', value: 4860 },\n        { label: 'First deploy', value: 2180 },\n        { label: 'Subscribed', value: 740 },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/funnel-chart/centered.tsx",
+      "type": "registry:component",
+      "target": "components/examples/funnel-chart/centered.tsx",
+      "content": "import { FunnelChart } from '@/components/ui/funnel-chart'\n\nexport function Example() {\n  return (\n    <FunnelChart\n      variant=\"centered\"\n      steps={[\n        { label: 'Leads', value: 820 },\n        { label: 'Demo', value: 490 },\n        { label: 'Proposal', value: 240 },\n        { label: 'Closed won', value: 128 },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/funnel-chart/display-value-and-dark.tsx",
+      "type": "registry:component",
+      "target": "components/examples/funnel-chart/display-value-and-dark.tsx",
+      "content": "import { FunnelChart } from '@/components/ui/funnel-chart'\n\nexport function Example() {\n  return (\n    <FunnelChart\n      tone=\"ink\"\n      variant=\"centered\"\n      showConversion\n      hue=\"accent\"\n      steps={[\n        { label: 'Pipeline', displayValue: '$480K', pct: 100 },\n        { label: 'In POC', displayValue: '$290K', pct: 60 },\n        { label: 'Legal review', displayValue: '$165K', pct: 34 },\n        { label: 'Paid', displayValue: '$128K', pct: 27 },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/funnel-chart/trapezoid.tsx",
+      "type": "registry:component",
+      "target": "components/examples/funnel-chart/trapezoid.tsx",
+      "content": "import { FunnelChart } from '@/components/ui/funnel-chart'\n\nexport function Example() {\n  return (\n    <FunnelChart\n      variant=\"trapezoid\"\n      steps={[\n        { label: 'Viewed product', value: 12480, displayValue: '12,480' },\n        { label: 'Added to cart', value: 5210, displayValue: '5,210' },\n        { label: 'Placed order', value: 2860, displayValue: '2,860' },\n        { label: 'Paid', value: 2390, displayValue: '2,390' },\n      ]}\n    />\n  )\n}\n"
+    }
+  ]
+}

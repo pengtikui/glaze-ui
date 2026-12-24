@@ -1,0 +1,13 @@
+{
+  "code": "F20",
+  "componentName": "CohortRetentionCard",
+  "name": {
+    "zh": "留存矩阵",
+    "en": "Cohort Retention"
+  },
+  "slots": {
+    "zh": "按周/月分组的留存热力表",
+    "en": "Weekly/monthly cohort retention heatmap table"
+  },
+  "domain": "charts"
+}

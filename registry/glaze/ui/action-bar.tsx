@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { X } from '@phosphor-icons/react'
+import { XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
 
@@ -150,7 +150,7 @@ export function ActionBarDismiss({
       data-slot="action-bar-dismiss"
       aria-label="取消选择"
       className={cn(
-        'inline-flex h-8 cursor-pointer items-center justify-center gap-1 rounded-full px-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        'glaze-hit-area inline-flex h-8 cursor-pointer items-center justify-center gap-1 rounded-full px-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         position === 'floating'
           ? 'text-glaze-n300 hover:bg-glaze-n0/15 hover:text-glaze-n0'
@@ -161,7 +161,7 @@ export function ActionBarDismiss({
     >
       {children ?? (
         <>
-          <X size={14} weight="bold" />
+          <XIcon size={14} weight="bold" />
           <span>取消</span>
         </>
       )}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowCounterClockwise } from '@phosphor-icons/react'
+import { ArrowCounterClockwiseIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import {
@@ -72,7 +72,7 @@ export function PhotoAdjustCard({
           onClick={() => apply(ORIGINAL)}
           className="-my-1 size-8"
         >
-          <ArrowCounterClockwise size={16} weight="bold" />
+          <ArrowCounterClockwiseIcon size={16} weight="bold" />
         </Button>
       </div>
 

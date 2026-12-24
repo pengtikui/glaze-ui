@@ -1,0 +1,27 @@
+{
+  "exportName": "FinanceInvoiceBlock",
+  "title": {
+    "zh": "发票",
+    "en": "Invoice"
+  },
+  "category": "finance",
+  "tone": "white",
+  "description": {
+    "zh": "发票正文与收款操作。",
+    "en": "An invoice with its payment actions."
+  },
+  "highlights": [
+    {
+      "zh": "按明细自动算税额与合计",
+      "en": "Tax and total computed from the lines"
+    },
+    {
+      "zh": "收款账号一键复制",
+      "en": "Copy the payment account in one click"
+    },
+    {
+      "zh": "确认收款、提醒付款与打印",
+      "en": "Record payment, send a reminder, or print"
+    }
+  ]
+}

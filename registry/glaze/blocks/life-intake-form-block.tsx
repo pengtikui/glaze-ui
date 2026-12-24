@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Check, CheckCircle, Clock } from '@phosphor-icons/react'
+import { CheckIcon, CheckCircleIcon, ClockIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import StethoscopeIcon from 'kubai-icons-react/icons/stethoscope'
 import { Button } from '@/components/ui/button'
@@ -29,11 +29,17 @@ import { Textarea } from '@/components/ui/textarea'
 import { TimeField, TimeFieldSegments } from '@/components/ui/time-field'
 
 export interface LifeIntakeFormBlockProps extends Omit<React.ComponentProps<'form'>, 'title' | 'onSubmit'> {
+  /** Form title */
   title?: string
+  /** Clinic name shown under the title */
   clinic?: string
+  /** Symptom options to tick */
   symptoms?: string[]
+  /** Allergy options offered in the combobox */
   allergies?: string[]
+  /** Chronic condition options; the last one means none of the others */
   conditions?: string[]
+  /** Called with the answers when the form is submitted with every required field filled */
   onSubmit?: (answers: IntakeAnswers) => void
 }
 
@@ -44,14 +50,19 @@ export interface IntakeAnswers {
   phone: string
   birthday: Date | null
   gender: string | null
+  /** Body part picked on the figure */
   area: BodyArea | null
+  /** Ticked entries of the `symptoms` options */
   symptoms: string[]
   /** 0 is no pain, 10 the worst */
   pain: number | null
   /** Time the symptoms started, `HH:mm` */
   since: string | null
+  /** Picked entries of the `allergies` options */
   allergies: string[]
+  /** Ticked entries of the `conditions` options */
   conditions: string[]
+  /** Medication the patient is taking, free text */
   notes: string
 }
 
@@ -169,7 +180,7 @@ export function LifeIntakeFormBlock({
                       left === 0 ? 'bg-glaze-aqua-900 text-glaze-on-inverse' : 'bg-glaze-n0/70',
                     )}
                   >
-                    {left === 0 ? <Check size={16} weight="bold" aria-label="已填完" /> : i + 1}
+                    {left === 0 ? <CheckIcon size={16} weight="bold" aria-label="已填完" /> : i + 1}
                   </span>
                   <span className="hidden truncate sm:block">{section.title}</span>
                 </button>
@@ -185,7 +196,7 @@ export function LifeIntakeFormBlock({
 
       {submitted ? (
         <div className="flex min-h-150 flex-col items-center justify-center gap-4 rounded-b-tile bg-glaze-n0 p-8 text-center lg:rounded-tile lg:rounded-l-none">
-          <CheckCircle size={64} weight="duotone" className="text-glaze-accent-500" aria-hidden />
+          <CheckCircleIcon size={64} weight="duotone" className="text-glaze-accent-500" aria-hidden />
           <span className="text-2xl font-semibold">登记好了，{answers.name}</span>
           <span className="text-base text-glaze-n600">请到二楼候诊区等候叫号</span>
           <Button variant="secondary" onClick={() => setSubmitted(false)}>
@@ -339,7 +350,7 @@ export function LifeIntakeFormBlock({
               <FieldLabel>{label('今天几点开始的', 'since')}</FieldLabel>
               <TimeField value={answers.since} onValueChange={(value) => set('since', value)}>
                 <InputGroupAddon>
-                  <Clock size={16} />
+                  <ClockIcon size={16} />
                 </InputGroupAddon>
                 <TimeFieldSegments />
               </TimeField>

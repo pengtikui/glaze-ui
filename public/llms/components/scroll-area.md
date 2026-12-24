@@ -2,94 +2,90 @@
 
 > Scrollable container with custom-styled scrollbars.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/scroll-area`
+- Import from: `@/components/ui/scroll-area`
+- Exports: `ScrollArea`, `ScrollBar`
+- Built on: `@base-ui/react/scroll-area` ([Base UI docs](https://base-ui.com/react/components/scroll-area.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/scroll-area.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/scroll-area-demo.json
 
-```bash
-npx shadcn@latest add @glaze/scroll-area
+## Usage
+
+```tsx
+import { ScrollArea } from '@/components/ui/scroll-area'
+
+export function Example() {
+  return (
+    <ScrollArea className="h-44 rounded-inner bg-glaze-n25 p-4">
+      <div className="flex flex-col gap-2.5">
+        {Array.from({ length: 10 }, (_, i) => (
+          <div key={i} className="rounded-control bg-glaze-n0 px-3.5 py-2.5 text-sm">
+            Cluster event #{i + 1}
+          </div>
+        ))}
+      </div>
+    </ScrollArea>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/scroll-area.json`
-- **Import Path**: `@/components/ui/scroll-area`
-- **Exports**: `ScrollArea`, `ScrollBar`
-- **Base UI Primitive**: `@base-ui/react/scroll-area` ([Base UI Docs](https://base-ui.com/react/components/scroll-area))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`
+## Examples
+
+### Horizontal scrolling
+
+Set w-max on the inner container and include a horizontal ScrollBar in children.
+
+```tsx
+import { HueTag } from '@/components/ui/hue-tag'
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
+
+export function Example() {
+  return (
+    <ScrollArea className="w-full max-w-lg rounded-inner bg-glaze-n25 p-4">
+      <div className="flex w-max gap-3">
+        {(['sky', 'mint', 'peach', 'lilac', 'rose'] as const).map((hue) => (
+          <div key={hue} className="h-24 w-32 shrink-0 rounded-inner bg-glaze-n0 p-3">
+            <HueTag hue={hue} size="xs">{hue}</HueTag>
+          </div>
+        ))}
+      </div>
+      <ScrollBar orientation="horizontal" />
+    </ScrollArea>
+  )
+}
+```
+
+### Both axes
+
+```tsx
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
+
+export function Example() {
+  return (
+    <ScrollArea className="h-44 w-full max-w-lg rounded-inner bg-glaze-n25 p-3">
+      <div className="w-[640px] rounded-inner bg-glaze-n0 p-4">
+        {/* wide table content */}
+      </div>
+      <ScrollBar orientation="horizontal" />
+    </ScrollArea>
+  )
+}
+```
 
 ## API Reference
 
 ### ScrollArea
 
-Extends: `React.ComponentProps<typeof BaseScrollArea.Root>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI ScrollArea.Root](https://base-ui.com/react/components/scroll-area.md).
 
 ### ScrollBar
 
-Extends: `React.ComponentProps<typeof BaseScrollArea.Scrollbar>`
+Also takes the props of [Base UI ScrollArea.Scrollbar](https://base-ui.com/react/components/scroll-area.md).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-hovering` | Present while the pointer hovers over the scroll area |
 | `data-scrolling` | Present while actively scrolling |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area'
-import { cn } from 'cn'
-
-/** Scroll container with a vertical scrollbar by default; for horizontal scrolling add `<ScrollBar orientation="horizontal" />` in children. */
-export function ScrollArea({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseScrollArea.Root>) {
-  return (
-    <BaseScrollArea.Root
-      data-slot="scroll-area"
-      className={cn('relative overflow-hidden', className)}
-      {...props}
-    >
-      <BaseScrollArea.Viewport
-        data-slot="scroll-area-viewport"
-        className="h-full w-full overscroll-contain rounded-[inherit] outline-none"
-      >
-        <BaseScrollArea.Content data-slot="scroll-area-content">{children}</BaseScrollArea.Content>
-      </BaseScrollArea.Viewport>
-      <ScrollBar />
-    </BaseScrollArea.Root>
-  )
-}
-
-export function ScrollBar({
-  orientation = 'vertical',
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseScrollArea.Scrollbar>) {
-  return (
-    <BaseScrollArea.Scrollbar
-      data-slot="scroll-area-scrollbar"
-      orientation={orientation}
-      className={cn(
-        'm-1 flex justify-center rounded-full bg-transparent opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-hovering:opacity-100 data-scrolling:opacity-100',
-        orientation === 'vertical' ? 'w-1.5' : 'h-1.5 flex-col',
-        className,
-      )}
-      {...props}
-    >
-      <BaseScrollArea.Thumb
-        data-slot="scroll-area-thumb"
-        className={cn(
-          'rounded-full bg-glaze-n300',
-          orientation === 'vertical' ? 'w-full' : 'h-full',
-        )}
-      />
-    </BaseScrollArea.Scrollbar>
-  )
-}
-```

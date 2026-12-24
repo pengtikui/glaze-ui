@@ -1,0 +1,51 @@
+{
+  "title": "IbanField",
+  "cnTitle": "IBAN 输入框",
+  "category": "inputs",
+  "kind": "base-ui",
+  "baseUiSlug": "input",
+  "baseUiPackage": "@base-ui/react/input",
+  "description": {
+    "zh": "国际银行账号，四位一组，自动核对校验位。",
+    "en": "International bank account number in groups of four, checked for typos."
+  },
+  "parts": [
+    "IbanField",
+    "IbanFieldCountry",
+    "IbanFieldInput",
+    "getIbanCountry",
+    "isValidIban",
+    "formatIban",
+    "IBAN_LENGTHS"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-invalid",
+      "zh": "账号不对或没填完，焦点已离开，在 Input 上",
+      "en": "Present on the input when the number is wrong or unfinished and focus has left"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "向欧洲、中东等地区的银行账户付款",
+      "en": "Paying bank accounts in Europe, the Middle East, and other IBAN regions"
+    },
+    {
+      "zh": "录入供应商或员工的海外收款账户",
+      "en": "Saving payout accounts for suppliers or staff abroad"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "credit-card-field",
+      "zh": "填写付款用的信用卡",
+      "en": "Entering the credit card that pays"
+    },
+    {
+      "slug": "input",
+      "zh": "不使用 IBAN 的账号",
+      "en": "Account numbers that are not IBANs"
+    }
+  ]
+}

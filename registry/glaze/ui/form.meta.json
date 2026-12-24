@@ -1,0 +1,78 @@
+{
+  "title": "Form",
+  "cnTitle": "表单",
+  "category": "inputs",
+  "kind": "primitive",
+  "description": {
+    "zh": "基于 TanStack Form 的表单，带校验和错误提示。",
+    "en": "Form wrapper built on TanStack Form with validation and error feedback."
+  },
+  "parts": [
+    "Form",
+    "FormItem",
+    "FormLabel",
+    "FormControl",
+    "FormDescription",
+    "FormMessage",
+    "FormErrors",
+    "FormSubscribe",
+    "FormSubmit",
+    "FormReset",
+    "useForm",
+    "useField",
+    "useStore",
+    "useFormContext",
+    "useFormField"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-invalid",
+      "zh": "字段校验未通过（自动同步至 FormItem、FormLabel 与 FormControl 子控件）",
+      "en": "Present when validation fails (synced to FormItem, FormLabel, and FormControl children)"
+    },
+    {
+      "attr": "data-valid",
+      "zh": "字段已触碰且校验通过",
+      "en": "Present when the field is touched and valid"
+    },
+    {
+      "attr": "data-dirty",
+      "zh": "字段值相对默认值已发生变更",
+      "en": "Present when the field value differs from its default"
+    },
+    {
+      "attr": "data-touched",
+      "zh": "字段已被触碰或失焦",
+      "en": "Present when the field has been touched or blurred"
+    },
+    {
+      "attr": "data-validating",
+      "zh": "异步校验器正在执行",
+      "en": "Present while an async validator is running"
+    },
+    {
+      "attr": "data-submitting",
+      "zh": "FormSubmit 处于异步提交进行中",
+      "en": "Present on FormSubmit during async submission"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "配合 Field / FieldSet 统一处理表单提交、字段级错误汇总与校验状态",
+      "en": "Coordinate form submission, field-level error aggregation, and validation state alongside Field and FieldSet"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "field",
+      "zh": "只需单个带标签与错误提示的控件包装",
+      "en": "Wrapping a single control with a label and error message"
+    },
+    {
+      "slug": "questionnaire",
+      "zh": "一次只显示一题，答完再到下一题",
+      "en": "Showing one question at a time, each answered before the next"
+    }
+  ]
+}

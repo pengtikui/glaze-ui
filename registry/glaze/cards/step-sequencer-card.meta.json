@@ -1,0 +1,13 @@
+{
+  "code": "F25",
+  "componentName": "StepSequencerCard",
+  "name": {
+    "zh": "节拍机",
+    "en": "Step Sequencer"
+  },
+  "slots": {
+    "zh": "音轨 · 16 步按钮 · 速度 · 播放",
+    "en": "Tracks · 16 steps · tempo · playback"
+  },
+  "domain": "media"
+}

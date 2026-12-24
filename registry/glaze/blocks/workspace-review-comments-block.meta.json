@@ -1,0 +1,27 @@
+{
+  "exportName": "WorkspaceReviewCommentsBlock",
+  "title": {
+    "zh": "文档评审与讨论",
+    "en": "Document Review & Comments"
+  },
+  "category": "workspace",
+  "tone": "lilac",
+  "description": {
+    "zh": "多级评审评论线程、待解决筛选、点赞与行内快捷回复。",
+    "en": "Threaded document review comments with open/resolved filter, likes, and inline replies."
+  },
+  "highlights": [
+    {
+      "zh": "待解决 / 已解决状态即时切换",
+      "en": "Toggle between Open and Resolved comment threads"
+    },
+    {
+      "zh": "支持楼层回复、@提及标签与点赞",
+      "en": "Supports nested replies, @mention tags, and likes"
+    },
+    {
+      "zh": "顶部快捷发表新评审意见",
+      "en": "Top composer for posting new review comments"
+    }
+  ]
+}

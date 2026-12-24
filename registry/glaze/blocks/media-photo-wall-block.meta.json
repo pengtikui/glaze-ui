@@ -1,0 +1,27 @@
+{
+  "exportName": "MediaPhotoWallBlock",
+  "title": {
+    "zh": "图片墙",
+    "en": "Photo Wall"
+  },
+  "category": "media",
+  "tone": "white",
+  "description": {
+    "zh": "高低错落的照片墙，点开看大图。",
+    "en": "Photos of mixed heights that open full size."
+  },
+  "highlights": [
+    {
+      "zh": "按相册和收藏筛选",
+      "en": "Filter by album or favorites"
+    },
+    {
+      "zh": "多选后收藏、下载或删除",
+      "en": "Select several to favorite, download, or delete"
+    },
+    {
+      "zh": "大图左右翻看",
+      "en": "Browse full-size photos"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "code": "S35",
+  "componentName": "MarketSentimentCard",
+  "name": {
+    "zh": "市场情绪",
+    "en": "Market Sentiment"
+  },
+  "slots": {
+    "zh": "情绪标签胶囊 · 四段半圆仪表 + 指针 · 昨日/上周对比",
+    "en": "Sentiment pill · 4-segment arc gauge with needle · prior day/week delta"
+  },
+  "domain": "finance"
+}

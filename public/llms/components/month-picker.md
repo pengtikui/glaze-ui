@@ -2,18 +2,146 @@
 
 > Picks a month or a range of months.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/month-picker`
+- Import from: `@/components/ui/month-picker`
+- Exports: `MonthPicker`, `MonthRangePicker`, `MonthPickerTrigger`, `MonthPickerValue`, `MonthPickerContent`, `MonthPickerPresets`, `MonthPickerPreset`, `MonthPickerClear`, `MonthPickerCalendar`, `MonthPickerHeader`, `MonthPickerPrevious`, `MonthPickerTitle`, `MonthPickerNext`, `MonthPickerGrid`, `MonthPickerCell`
+- Built on: `@base-ui/react/popover` ([Base UI docs](https://base-ui.com/react/components/popover.md))
+- npm dependencies: `date-fns`
+- Registry dependencies: `@glaze/calendar`, `@glaze/date-picker`, `@glaze/date-picker-grid`, `@glaze/date-picker-root`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/month-picker.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/month-picker-demo.json
 
-```bash
-npx shadcn@latest add @glaze/month-picker
+## Usage
+
+```tsx
+import {
+  MonthPicker,
+  MonthPickerCalendar,
+  MonthPickerContent,
+  MonthPickerTrigger,
+} from '@/components/ui/month-picker'
+
+export function Example() {
+  return (
+    <MonthPicker defaultValue={new Date(2026, 11, 1)}>
+      <MonthPickerTrigger className="w-48" />
+      <MonthPickerContent>
+        <MonthPickerCalendar />
+      </MonthPickerContent>
+    </MonthPicker>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/month-picker.json`
-- **Import Path**: `@/components/ui/month-picker`
-- **Exports**: `MonthPicker`, `MonthRangePicker`, `MonthPickerTrigger`, `MonthPickerValue`, `MonthPickerContent`, `MonthPickerPresets`, `MonthPickerPreset`, `MonthPickerClear`, `MonthPickerCalendar`, `MonthPickerHeader`, `MonthPickerPrevious`, `MonthPickerTitle`, `MonthPickerNext`, `MonthPickerGrid`, `MonthPickerCell`
-- **Base UI Primitive**: `@base-ui/react/popover` ([Base UI Docs](https://base-ui.com/react/components/popover))
-- **NPM Dependencies**: `date-fns`
-- **Registry Dependencies**: `@glaze/calendar`, `@glaze/date-picker`, `@glaze/date-picker-grid`, `@glaze/date-picker-root`
+## Examples
+
+### On the page
+
+Leave out MonthPickerContent and the calendar stays visible.
+
+```tsx
+import * as React from 'react'
+import { MonthPicker, MonthPickerCalendar } from '@/components/ui/month-picker'
+
+export function Example() {
+  const [month, setMonth] = React.useState<Date | null>(new Date(2026, 11, 1))
+
+  return (
+    <MonthPicker value={month} onValueChange={setMonth}>
+      <MonthPickerCalendar surface="card" size="md" />
+    </MonthPicker>
+  )
+}
+```
+
+### A range of months
+
+Use MonthRangePicker as the root; the other parts stay the same.
+
+```tsx
+import * as React from 'react'
+import {
+  type DateRange,
+  MonthPickerCalendar,
+  MonthPickerClear,
+  MonthPickerContent,
+  MonthPickerPreset,
+  MonthPickerPresets,
+  MonthPickerTrigger,
+  MonthPickerValue,
+  MonthRangePicker,
+} from '@/components/ui/month-picker'
+
+export function Example() {
+  const [range, setRange] = React.useState<DateRange | null>({
+    from: new Date(2026, 6, 1),
+    to: new Date(2026, 11, 31),
+  })
+
+  return (
+    <MonthRangePicker value={range} onValueChange={setRange}>
+      <MonthPickerTrigger className="w-72">
+        <MonthPickerValue placeholder="Pick a period" />
+      </MonthPickerTrigger>
+      <MonthPickerContent>
+        <MonthPickerCalendar />
+        <MonthPickerPresets>
+          <MonthPickerPreset value={{ from: new Date(2026, 9, 1), to: new Date(2026, 11, 31) }}>
+            Last 3 months
+          </MonthPickerPreset>
+          <MonthPickerPreset value={{ from: new Date(2026, 0, 1), to: new Date(2026, 11, 31) }}>
+            This year
+          </MonthPickerPreset>
+          <MonthPickerClear className="ml-auto" />
+        </MonthPickerPresets>
+      </MonthPickerContent>
+    </MonthRangePicker>
+  )
+}
+```
+
+### Your own layout and cells
+
+Put your own parts in MonthPickerCalendar; MonthPickerGrid takes a function that returns the cell of each month.
+
+```tsx
+import {
+  MonthPicker,
+  MonthPickerCalendar,
+  MonthPickerCell,
+  MonthPickerGrid,
+  MonthPickerHeader,
+  MonthPickerNext,
+  MonthPickerPrevious,
+  MonthPickerTitle,
+} from '@/components/ui/month-picker'
+
+const BILLS = [286, 241, 263, 198, 204, 231, 342, 358, 276, 219, 247, 305]
+
+export function Example() {
+  return (
+    <MonthPicker defaultValue={new Date(2026, 11, 1)}>
+      <MonthPickerCalendar surface="card" className="w-full max-w-md">
+        <MonthPickerHeader>
+          <span className="text-base font-semibold">Electricity bills</span>
+          <div className="flex items-center">
+            <MonthPickerPrevious />
+            <MonthPickerTitle />
+            <MonthPickerNext />
+          </div>
+        </MonthPickerHeader>
+        <MonthPickerGrid columns={4}>
+          {(month) => (
+            <MonthPickerCell value={month} className="h-14 gap-0.5">
+              {month.toLocaleString('en', { month: 'short' })}
+              <span className="text-xs font-normal opacity-70">€{BILLS[month.getMonth()]}</span>
+            </MonthPickerCell>
+          )}
+        </MonthPickerGrid>
+      </MonthPickerCalendar>
+    </MonthPicker>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -22,9 +150,9 @@ npx shadcn@latest add @glaze/month-picker
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [DatePicker](/llms/components/date-picker.md) | One day |
-| [QuarterPicker](/llms/components/quarter-picker.md) | Quarters |
-| [CreditCardField](/llms/components/credit-card-field.md) | The expiry date of a credit card |
+| [DatePicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/date-picker.md) | One day |
+| [QuarterPicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/quarter-picker.md) | Quarters |
+| [CreditCardField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/credit-card-field.md) | The expiry date of a credit card |
 
 ## Keyboard & Reduced Motion
 
@@ -40,7 +168,7 @@ npx shadcn@latest add @glaze/month-picker
 
 ### MonthPicker
 
-Extends: `React.ComponentProps<typeof Popover.Root>`
+Also takes the props of [Base UI Popover.Root](https://base-ui.com/react/components/popover.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -56,7 +184,7 @@ Extends: `React.ComponentProps<typeof Popover.Root>`
 
 ### MonthRangePicker
 
-Extends: `React.ComponentProps<typeof Popover.Root>`
+Also takes the props of [Base UI Popover.Root](https://base-ui.com/react/components/popover.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -71,17 +199,17 @@ Extends: `React.ComponentProps<typeof Popover.Root>`
 
 ### MonthPickerTrigger
 
-Extends: `Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'>`
+Also takes the props of [PopoverTrigger](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/popover.md). Narrowed as `Omit<React.ComponentProps<typeof PopoverTrigger>, 'className'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `surface?` | `DatePickerSurface` | `'soft'` | Background: soft on white cards, white on the page background |
 | `size?` | `DatePickerSize` | `'md'` | Height: sm 36px, md 40px |
-| `className?` | `string` | — | — |
+| `className?` | `string` | — | Classes of the trigger button |
 
 ### MonthPickerValue
 
-Extends: `Omit<React.ComponentProps<'span'>, 'children'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span). Narrowed as `Omit<React.ComponentProps<'span'>, 'children'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -90,17 +218,15 @@ Extends: `Omit<React.ComponentProps<'span'>, 'children'>`
 
 ### MonthPickerContent
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### MonthPickerPresets
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### MonthPickerPreset
 
-Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button). Narrowed as `Omit<React.ComponentProps<'button'>, 'value'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -109,13 +235,11 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
 
 ### MonthPickerClear
 
-Extends: `React.ComponentProps<'button'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
 ### MonthPickerCalendar
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -127,31 +251,23 @@ Extends: `React.ComponentProps<'div'>`
 
 ### MonthPickerHeader
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### MonthPickerPrevious
 
-Extends: `React.ComponentProps<typeof Button>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Button](https://base-ui.com/react/components/button.md).
 
 ### MonthPickerTitle
 
-Extends: `React.ComponentProps<typeof Button>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Button](https://base-ui.com/react/components/button.md).
 
 ### MonthPickerNext
 
-Extends: `React.ComponentProps<typeof Button>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Button](https://base-ui.com/react/components/button.md).
 
 ### MonthPickerGrid
 
-Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div). Narrowed as `Omit<React.ComponentProps<'div'>, 'children'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -160,13 +276,13 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
 ### MonthPickerCell
 
-Extends: `Omit<React.ComponentProps<typeof Button>, 'value'>`
+Also takes the props of [Base UI Button](https://base-ui.com/react/components/button.md). Narrowed as `Omit<React.ComponentProps<typeof Button>, 'value'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `Date` | — | Date handed over by the grid |
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -187,74 +303,3 @@ Extends: `Omit<React.ComponentProps<typeof Button>, 'value'>`
 - `--cal-range-ink`
 - `--cal-today-bg`
 - `--cal-today-ink`
-
-## Source Code
-
-```tsx
-import { addMonths, endOfMonth, format, startOfMonth, startOfYear } from 'date-fns'
-import {
-  DatePickerRoot,
-  DateRangePickerRoot,
-  isChineseLocale,
-  type DatePickerRootProps,
-  type DateRangePickerRootProps,
-  type DateUnit,
-} from '@/lib/date-picker-root'
-
-const MONTH: DateUnit = {
-  slot: 'month-picker',
-  start: (date) => startOfMonth(date),
-  end: (date) => endOfMonth(date),
-  format: (date, locale) =>
-    format(date, isChineseLocale(locale) ? 'yyyy 年 M 月' : 'MMM yyyy', { locale }),
-  serialize: (date) => format(date, 'yyyy-MM'),
-  placeholder: '选择月份',
-  rangePlaceholder: '选择起止月份',
-  grid: {
-    count: 12,
-    columns: 3,
-    years: 1,
-    pageStart: startOfYear,
-    add: addMonths,
-    label: (date, locale) => format(date, 'LLL', { locale }),
-  },
-}
-
-export interface MonthPickerProps extends DatePickerRootProps {}
-
-/**
- * Picks a month. Renders no DOM itself: put MonthPickerCalendar in MonthPickerContent to open it from a trigger,
- * or straight inside to keep it on the page.
- */
-export function MonthPicker(props: MonthPickerProps) {
-  return <DatePickerRoot unit={MONTH} {...props} />
-}
-
-export interface MonthRangePickerProps extends DateRangePickerRootProps {}
-
-/** Picks the first and last month of a period with the same parts as MonthPicker. */
-export function MonthRangePicker(props: MonthRangePickerProps) {
-  return <DateRangePickerRoot unit={MONTH} {...props} />
-}
-
-export {
-  DatePickerTrigger as MonthPickerTrigger,
-  DatePickerValue as MonthPickerValue,
-  DatePickerContent as MonthPickerContent,
-  DatePickerPresets as MonthPickerPresets,
-  DatePickerPreset as MonthPickerPreset,
-  DatePickerClear as MonthPickerClear,
-} from '@/components/ui/date-picker'
-
-export {
-  DateGridCalendar as MonthPickerCalendar,
-  DateGridHeader as MonthPickerHeader,
-  DateGridPrevious as MonthPickerPrevious,
-  DateGridTitle as MonthPickerTitle,
-  DateGridNext as MonthPickerNext,
-  DateGrid as MonthPickerGrid,
-  DateGridCell as MonthPickerCell,
-} from '@/lib/date-picker-grid'
-
-export type { DateRange } from '@/components/ui/calendar'
-```

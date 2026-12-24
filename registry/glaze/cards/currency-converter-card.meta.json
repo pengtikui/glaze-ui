@@ -1,0 +1,13 @@
+{
+  "code": "W38",
+  "componentName": "CurrencyConverterCard",
+  "name": {
+    "zh": "汇率换算",
+    "en": "Currency Converter"
+  },
+  "slots": {
+    "zh": "金额输入 · 源/目标币种下拉 · 交换按钮 · 换算结果",
+    "en": "Amount input · source/target currency selects · swap button · converted output"
+  },
+  "domain": "finance"
+}

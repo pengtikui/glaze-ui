@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { LockSimple } from '@phosphor-icons/react'
+import { LockSimpleIcon } from '@phosphor-icons/react'
 import { SortableList, SortableListHandle, SortableListItem } from '@/components/ui/sortable-list'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
@@ -87,14 +87,14 @@ function SortableListLockedDemo() {
   return (
     <SortableList
       items={steps}
-      onItemsChange={(next) => next[0].locked && setSteps(next)}
+      onItemsChange={(next, eventDetails) => (next[0].locked ? setSteps(next) : eventDetails.cancel())}
       itemToStringLabel={(step) => step.name}
       className="w-full max-w-sm"
     >
       {steps.map((step) => (
         <SortableListItem key={step.id} value={step.id} disabled={step.locked}>
           {step.locked ? (
-            <LockSimple size={16} className="mx-1 text-glaze-n500" />
+            <LockSimpleIcon size={16} className="mx-1 text-glaze-n500" />
           ) : (
             <SortableListHandle />
           )}
@@ -208,7 +208,7 @@ export function Example() {
       minHeight: 280,
       render: () => <SortableListLockedDemo />,
       code: `import * as React from 'react'
-import { LockSimple } from '@phosphor-icons/react'
+import { LockSimpleIcon } from '@phosphor-icons/react'
 import { SortableList, SortableListHandle, SortableListItem } from '@/components/ui/sortable-list'
 
 const STEPS = [
@@ -224,14 +224,14 @@ export function Example() {
   return (
     <SortableList
       items={steps}
-      onItemsChange={(next) => next[0].locked && setSteps(next)}
+      onItemsChange={(next, eventDetails) => (next[0].locked ? setSteps(next) : eventDetails.cancel())}
       itemToStringLabel={(step) => step.name}
       className="w-full max-w-sm"
     >
       {steps.map((step) => (
         <SortableListItem key={step.id} value={step.id} disabled={step.locked}>
           {step.locked ? (
-            <LockSimple size={16} className="mx-1 text-glaze-n500" />
+            <LockSimpleIcon size={16} className="mx-1 text-glaze-n500" />
           ) : (
             <SortableListHandle />
           )}

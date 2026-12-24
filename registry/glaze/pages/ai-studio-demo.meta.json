@@ -1,0 +1,33 @@
+{
+  "slug": "ai-studio",
+  "exportName": "AiStudioDemoPage",
+  "index": "07",
+  "title": {
+    "zh": "AI 工作台",
+    "en": "AI Agent Studio"
+  },
+  "badge": "AI.STUDIO",
+  "tone": "periwinkle",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "workspace",
+  "fullBleed": true,
+  "description": {
+    "zh": "AI 对话、代理运营、知识库 RAG、评测护栏与操场。",
+    "en": "AI chat, agent operations, RAG knowledge base, evaluation guardrails, and prompt playground."
+  },
+  "highlights": [
+    {
+      "zh": "对话 / 代理运营 / RAG / 评测护栏 / 提示词操场五视图",
+      "en": "Five views: Chat, Agent Ops, RAG, Guardrails, and Prompt Playground"
+    },
+    {
+      "zh": "集成语音对话、澄清追问、安全护栏与耗时瀑布",
+      "en": "Integrates voice mode, clarifying prompts, guardrails, and trace waterfall"
+    },
+    {
+      "zh": "流式推理、产物预览与实时终端联动",
+      "en": "Streaming reasoning synced with artifact preview and live terminal"
+    }
+  ]
+}

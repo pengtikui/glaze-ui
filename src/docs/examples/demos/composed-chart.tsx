@@ -1,6 +1,13 @@
 import { ReferenceLine } from 'recharts'
 import { ComposedChart } from '@/components/ui/composed-chart'
-import { REVENUE_DATA, LOAD_DATA, TRIAL_DATA } from './shared-charts'
+import {
+  REVENUE_DATA,
+  REVENUE_DATA_CODE,
+  LOAD_DATA,
+  LOAD_DATA_CODE,
+  TRIAL_DATA,
+  TRIAL_DATA_CODE,
+} from './shared-charts'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 const PARETO_DATA = [
@@ -20,6 +27,24 @@ const FORECAST_DATA = [
   { month: '6月', forecast: 57, range: [48, 66] },
   { month: '7月', forecast: 61, range: [49, 74] },
 ]
+
+const PARETO_DATA_CODE = `const data = [
+  { reason: '物流延误', count: 86, prev: 74, share: 41 },
+  { reason: '包装破损', count: 52, prev: 58, share: 66 },
+  { reason: '尺码不符', count: 34, prev: 30, share: 82 },
+  { reason: '描述不符', count: 22, prev: 26, share: 93 },
+  { reason: '其他', count: 15, prev: 12, share: 100 },
+]`
+
+const FORECAST_DATA_CODE = `const data = [
+  { month: '1月', actual: 32, sample: 34 },
+  { month: '2月', actual: 38, sample: 35 },
+  { month: '3月', actual: 41, sample: 44 },
+  { month: '4月', actual: 47, sample: 45, forecast: 47, range: [47, 47] },
+  { month: '5月', forecast: 52, range: [47, 58] },
+  { month: '6月', forecast: 57, range: [48, 66] },
+  { month: '7月', forecast: 61, range: [49, 74] },
+]`
 
 const demo: ComponentDemoGroup = {
   hero: {
@@ -75,6 +100,8 @@ export function Example() {
       ),
       code: `import { ComposedChart } from '@/components/ui/composed-chart'
 
+${REVENUE_DATA_CODE}
+
 export function Example() {
   return (
     <ComposedChart
@@ -109,6 +136,8 @@ export function Example() {
         />
       ),
       code: `import { ComposedChart } from '@/components/ui/composed-chart'
+
+${REVENUE_DATA_CODE}
 
 export function Example() {
   return (
@@ -150,6 +179,8 @@ export function Example() {
       code: `import { ReferenceLine } from 'recharts'
 import { ComposedChart } from '@/components/ui/composed-chart'
 
+${REVENUE_DATA_CODE}
+
 export function Example() {
   return (
     <ComposedChart
@@ -188,6 +219,8 @@ export function Example() {
       ),
       code: `import { ComposedChart } from '@/components/ui/composed-chart'
 
+${FORECAST_DATA_CODE}
+
 export function Example() {
   return (
     <ComposedChart
@@ -222,6 +255,8 @@ export function Example() {
       ),
       code: `import { ComposedChart } from '@/components/ui/composed-chart'
 
+${PARETO_DATA_CODE}
+
 export function Example() {
   return (
     <ComposedChart
@@ -253,6 +288,8 @@ export function Example() {
         />
       ),
       code: `import { ComposedChart } from '@/components/ui/composed-chart'
+
+${PARETO_DATA_CODE}
 
 export function Example() {
   return (
@@ -287,6 +324,8 @@ export function Example() {
       ),
       code: `import { ComposedChart } from '@/components/ui/composed-chart'
 
+${LOAD_DATA_CODE}
+
 export function Example() {
   return (
     <ComposedChart
@@ -319,6 +358,8 @@ export function Example() {
         />
       ),
       code: `import { ComposedChart } from '@/components/ui/composed-chart'
+
+${LOAD_DATA_CODE}
 
 export function Example() {
   return (
@@ -359,6 +400,8 @@ export function Example() {
       ),
       code: `import { ComposedChart } from '@/components/ui/composed-chart'
 
+${REVENUE_DATA_CODE}
+
 export function Example() {
   return (
     <ComposedChart
@@ -396,6 +439,8 @@ export function Example() {
         />
       ),
       code: `import { ComposedChart } from '@/components/ui/composed-chart'
+
+${TRIAL_DATA_CODE}
 
 export function Example() {
   return (

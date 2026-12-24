@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog-demo",
+  "type": "registry:component",
+  "title": "AlertDialog examples",
+  "description": "Usage examples for AlertDialog: basic usage; Standard confirmation; Shared dialog; Input-gated confirmation.",
+  "registryDependencies": [
+    "@glaze/alert-dialog",
+    "@glaze/button",
+    "@glaze/input"
+  ],
+  "categories": [
+    "examples",
+    "overlays"
+  ],
+  "files": [
+    {
+      "path": "examples/alert-dialog/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/alert-dialog/usage.tsx",
+      "content": "import {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from '@/components/ui/alert-dialog'\nimport { Button } from '@/components/ui/button'\n\nexport function Example() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"danger\">Destroy node</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Destroy this node?</AlertDialogTitle>\n          <AlertDialogDescription>This can’t be undone. Temporary cache volumes on this node will be permanently erased.</AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"danger\">Destroy</AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  )\n}\n"
+    },
+    {
+      "path": "examples/alert-dialog/non-destructive.tsx",
+      "type": "registry:component",
+      "target": "components/examples/alert-dialog/non-destructive.tsx",
+      "content": "import {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from '@/components/ui/alert-dialog'\nimport { Button } from '@/components/ui/button'\n\nexport function Example() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"soft\">Release</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Release v2.4.0 to production?</AlertDialogTitle>\n          <AlertDialogDescription>14 edge nodes will be updated in batches. This takes about 2 minutes.</AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Not now</AlertDialogCancel>\n          <AlertDialogAction onClick={() => console.log('deploy started')}>Release</AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  )\n}\n"
+    },
+    {
+      "path": "examples/alert-dialog/programmatic-shared.tsx",
+      "type": "registry:component",
+      "target": "components/examples/alert-dialog/programmatic-shared.tsx",
+      "content": "import * as React from 'react'\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n} from '@/components/ui/alert-dialog'\nimport { Button } from '@/components/ui/button'\n\nexport function Example() {\n  const [target, setTarget] = React.useState<string | null>(null)\n  return (\n    <>\n      <Button size=\"sm\" variant=\"danger\" onClick={() => setTarget('nas-volume-01')}>Unmount</Button>\n      <AlertDialog open={Boolean(target)} onOpenChange={(open) => !open && setTarget(null)}>\n        <AlertDialogContent>\n          <AlertDialogHeader>\n            <AlertDialogTitle>{`Unmount volume ${target ?? ''}?`}</AlertDialogTitle>\n            <AlertDialogDescription>Containers writing to this volume will lose access until it is remounted.</AlertDialogDescription>\n          </AlertDialogHeader>\n          <AlertDialogFooter>\n            <AlertDialogCancel>Cancel</AlertDialogCancel>\n            <AlertDialogAction variant=\"danger\" onClick={() => setTarget(null)}>\n              Unmount\n            </AlertDialogAction>\n          </AlertDialogFooter>\n        </AlertDialogContent>\n      </AlertDialog>\n    </>\n  )\n}\n"
+    },
+    {
+      "path": "examples/alert-dialog/gated-confirm.tsx",
+      "type": "registry:component",
+      "target": "components/examples/alert-dialog/gated-confirm.tsx",
+      "content": "import * as React from 'react'\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from '@/components/ui/alert-dialog'\nimport { Button } from '@/components/ui/button'\nimport { Input } from '@/components/ui/input'\n\nexport function Example() {\n  const [confirmText, setConfirmText] = React.useState('')\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"soft\" hue=\"peach\">Reset staging</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Type the environment name to reset</AlertDialogTitle>\n          <AlertDialogDescription>Type staging to enable the reset button.</AlertDialogDescription>\n        </AlertDialogHeader>\n        <Input value={confirmText} onChange={(e) => setConfirmText(e.target.value)} placeholder=\"staging\" />\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"danger\" disabled={confirmText !== 'staging'}>\n            Reset\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  )\n}\n"
+    }
+  ]
+}

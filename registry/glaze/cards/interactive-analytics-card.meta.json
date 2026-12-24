@@ -1,0 +1,13 @@
+{
+  "code": "F12",
+  "componentName": "InteractiveAnalyticsCard",
+  "name": {
+    "zh": "多视图趋势",
+    "en": "Multi-View Analytics"
+  },
+  "slots": {
+    "zh": "面积/折线/柱状即时切换 · 3 KPI 摘要带",
+    "en": "Instant area/line/bar switcher · 3-KPI summary strip"
+  },
+  "domain": "charts"
+}

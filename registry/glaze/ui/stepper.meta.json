@@ -1,0 +1,56 @@
+{
+  "title": "Stepper",
+  "cnTitle": "步骤条",
+  "category": "navigation",
+  "kind": "primitive",
+  "description": {
+    "zh": "横向或纵向步骤流程，已完成步骤可展示摘要。",
+    "en": "Horizontal or vertical step flow with summaries for completed steps."
+  },
+  "parts": [
+    "Stepper",
+    "StepperItem",
+    "StepperSeparator",
+    "StepperIndicator",
+    "StepperContent",
+    "StepperTitle",
+    "StepperDescription",
+    "StepperSummary"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-orientation",
+      "zh": "排列方向（horizontal | vertical）",
+      "en": "Layout orientation (horizontal | vertical)"
+    },
+    {
+      "attr": "data-status",
+      "zh": "步骤状态（complete | active | pending）",
+      "en": "Step status (complete | active | pending)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "多步骤向导、审批节点或导入流程，明确当前所处步骤与完成状态",
+      "en": "Multi-step wizards, approval pipelines, or import flows showing current step and completion status"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "timeline",
+      "zh": "展示已发生的日志事件流而非流程进度",
+      "en": "Historical event logs rather than workflow progress"
+    },
+    {
+      "slug": "tabs",
+      "zh": "各个面板无先后依赖，可任意自由跳转",
+      "en": "Independent panels that can be visited in any order"
+    },
+    {
+      "slug": "questionnaire",
+      "zh": "每一步是一道题，要收集答案",
+      "en": "Each step is a question that collects an answer"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { Users } from '@phosphor-icons/react'
+import { UsersIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -19,6 +19,7 @@ export interface MeetingRoomCardProps extends CardTileProps {
   now: number
   /** Opening hours shown on the timeline */
   hours?: [start: number, end: number]
+  /** Called when the book button is pressed */
   onBook?: () => void
 }
 
@@ -59,7 +60,7 @@ export function MeetingRoomCard({
         <div className="flex min-w-0 flex-col">
           <span className="truncate text-lg font-semibold">{room}</span>
           <span className="flex items-center gap-1 text-sm text-(--tile-soft)">
-            {location} · <Users size={14} aria-hidden /> {capacity}
+            {location} · <UsersIcon size={14} aria-hidden /> {capacity}
           </span>
         </div>
         <StatusPill status={current ? 'error' : 'normal'}>

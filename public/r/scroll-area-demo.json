@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area-demo",
+  "type": "registry:component",
+  "title": "ScrollArea examples",
+  "description": "Usage examples for ScrollArea: basic usage; Horizontal scrolling; Both axes.",
+  "registryDependencies": [
+    "@glaze/hue-tag",
+    "@glaze/scroll-area",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "layout"
+  ],
+  "files": [
+    {
+      "path": "examples/scroll-area/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scroll-area/usage.tsx",
+      "content": "import { ScrollArea } from '@/components/ui/scroll-area'\n\nexport function Example() {\n  return (\n    <ScrollArea className=\"h-44 rounded-inner bg-glaze-n25 p-4\">\n      <div className=\"flex flex-col gap-2.5\">\n        {Array.from({ length: 10 }, (_, i) => (\n          <div key={i} className=\"rounded-control bg-glaze-n0 px-3.5 py-2.5 text-sm\">\n            Cluster event #{i + 1}\n          </div>\n        ))}\n      </div>\n    </ScrollArea>\n  )\n}\n"
+    },
+    {
+      "path": "examples/scroll-area/horizontal-gallery.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scroll-area/horizontal-gallery.tsx",
+      "content": "import { HueTag } from '@/components/ui/hue-tag'\nimport { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'\n\nexport function Example() {\n  return (\n    <ScrollArea className=\"w-full max-w-lg rounded-inner bg-glaze-n25 p-4\">\n      <div className=\"flex w-max gap-3\">\n        {(['sky', 'mint', 'peach', 'lilac', 'rose'] as const).map((hue) => (\n          <div key={hue} className=\"h-24 w-32 shrink-0 rounded-inner bg-glaze-n0 p-3\">\n            <HueTag hue={hue} size=\"xs\">{hue}</HueTag>\n          </div>\n        ))}\n      </div>\n      <ScrollBar orientation=\"horizontal\" />\n    </ScrollArea>\n  )\n}\n"
+    },
+    {
+      "path": "examples/scroll-area/both-axes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/scroll-area/both-axes.tsx",
+      "content": "import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'\n\nexport function Example() {\n  return (\n    <ScrollArea className=\"h-44 w-full max-w-lg rounded-inner bg-glaze-n25 p-3\">\n      <div className=\"w-[640px] rounded-inner bg-glaze-n0 p-4\">\n        {/* wide table content */}\n      </div>\n      <ScrollBar orientation=\"horizontal\" />\n    </ScrollArea>\n  )\n}\n"
+    }
+  ]
+}

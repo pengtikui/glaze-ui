@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { MagnifyingGlass } from '@phosphor-icons/react'
+import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import FlagOffIcon from 'kubai-icons-react/icons/flag-off'
 import { EmptyState, EmptyStateIcon, EmptyStateTitle } from '@/components/ui/empty-state'
@@ -9,12 +9,23 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
 import { Tile } from '@/components/ui/tile'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
+
+export type OpsFeatureFlagsBlockChangeEventDetails = ChangeEventDetails<
+  'input-change' | 'track-press' | 'drag' | 'keyboard' | 'none'
+>
 
 export interface OpsFeatureFlagsBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Heading above the list */
   title?: string
+  /** Flags in the list; pass it together with onFlagsChange to control the list */
   flags?: FeatureFlagItem[]
+  /** Flags the block starts with when it manages the list itself */
+  defaultFlags?: FeatureFlagItem[]
+  /** Called with the next list when a flag is turned on or off, or its rollout changes */
+  onFlagsChange?: (flags: FeatureFlagItem[], eventDetails: OpsFeatureFlagsBlockChangeEventDetails) => void
   /** Environments the flags are set for */
   environments?: { value: string; label: string }[]
   /** Called when a flag is turned on or off, or its rollout changes */
@@ -62,26 +73,35 @@ const DEFAULT_FLAGS: FeatureFlagItem[] = [
 
 export function OpsFeatureFlagsBlock({
   title = '功能开关',
-  flags = DEFAULT_FLAGS,
+  flags: flagsProp,
+  defaultFlags = DEFAULT_FLAGS,
   environments = DEFAULT_ENVIRONMENTS,
+  onFlagsChange,
   onFlagChange,
   className,
   ...props
 }: OpsFeatureFlagsBlockProps) {
-  const [items, setItems] = React.useState(flags)
+  const [items, setItems] = useControllableState<FeatureFlagItem[], OpsFeatureFlagsBlockChangeEventDetails>(
+    flagsProp,
+    defaultFlags,
+    onFlagsChange,
+  )
   const [environment, setEnvironment] = React.useState(environments[0]?.value ?? '')
   const [query, setQuery] = React.useState('')
 
   const keyword = query.trim().toLowerCase()
   const visible = items.filter((item) => `${item.name} ${item.flagKey}`.toLowerCase().includes(keyword))
 
-  const change = (flag: FeatureFlagItem, patch: Partial<FeatureFlagSetting>) => {
+  const change = (
+    flag: FeatureFlagItem,
+    patch: Partial<FeatureFlagSetting>,
+    source: Pick<OpsFeatureFlagsBlockChangeEventDetails, 'reason' | 'event'>,
+  ) => {
     const setting = { ...flag.settings[environment]!, ...patch }
-    setItems((current) =>
-      current.map((item) =>
-        item.id === flag.id ? { ...item, settings: { ...item.settings, [environment]: setting } } : item,
-      ),
+    const next = items.map((item) =>
+      item.id === flag.id ? { ...item, settings: { ...item.settings, [environment]: setting } } : item,
     )
+    if (!setItems(next, createChangeEventDetails(source.reason, source.event))) return
     onFlagChange?.(flag.id, environment, setting)
   }
 
@@ -99,7 +119,7 @@ export function OpsFeatureFlagsBlock({
           />
           <InputGroup size="sm" className="w-full sm:w-52">
             <InputGroupAddon>
-              <MagnifyingGlass size={16} />
+              <MagnifyingGlassIcon size={16} />
             </InputGroupAddon>
             <InputGroupInput
               aria-label="搜索开关"
@@ -134,7 +154,9 @@ export function OpsFeatureFlagsBlock({
                 <Slider
                   aria-label={`${flag.name} 放量`}
                   value={setting.rollout}
-                  onValueChange={(value) => change(flag, { rollout: Array.isArray(value) ? value[0]! : (value as number) })}
+                  onValueChange={(value, eventDetails) =>
+                    change(flag, { rollout: Array.isArray(value) ? value[0]! : (value as number) }, eventDetails)
+                  }
                   step={5}
                   disabled={!setting.enabled}
                   className="order-last col-span-2 flex-row items-center gap-3 md:order-none md:col-span-1"
@@ -150,7 +172,7 @@ export function OpsFeatureFlagsBlock({
                 <Switch
                   aria-label={flag.name}
                   checked={setting.enabled}
-                  onCheckedChange={(enabled) => change(flag, { enabled })}
+                  onCheckedChange={(enabled, eventDetails) => change(flag, { enabled }, eventDetails)}
                 />
               </li>
             )

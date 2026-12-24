@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
-import { CaretDown } from '@phosphor-icons/react'
+import { CaretDownIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 
 export function Collapsible({
@@ -32,7 +32,7 @@ export function CollapsibleTrigger({
       {...props}
     >
       {children}
-      <CaretDown
+      <CaretDownIcon
         size={16}
         weight="bold"
         className="shrink-0 text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"

@@ -6,11 +6,17 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface MultiRadarCompareCardProps extends CardTileProps {
+  /** Heading of the card */
   title: string
+  /** Line under the heading; omit to hide it */
   subtitle?: string
+  /** Chart rows, one per axis of the radar */
   data: readonly object[]
+  /** Field of `data` that names each axis */
   angleKey: string
+  /** Shapes drawn on the radar, one per compared item */
   series: RadarSeries[]
+  /** Card background */
   tone?: TileTone
 }
 
@@ -32,9 +38,9 @@ export function MultiRadarCompareCard({
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="multi-radar-compare-card" {...props}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
+          <div className="font-glaze-display text-xl font-semibold">{title}</div>
           {subtitle && (
-            <div className="mt-0.5 text-[14px]" style={{ color: theme.soft }}>
+            <div className="mt-0.5 text-sm" style={{ color: theme.soft }}>
               {subtitle}
             </div>
           )}

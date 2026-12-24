@@ -1,0 +1,33 @@
+{
+  "slug": "dispatch-map",
+  "exportName": "DispatchMapPage",
+  "index": "41",
+  "title": {
+    "zh": "配送调度",
+    "en": "Delivery Dispatch"
+  },
+  "badge": "CITY.DISPATCH",
+  "tone": "aqua",
+  "colorMode": "harmonious",
+  "palette": "mineral-cool",
+  "category": "ops",
+  "fullBleed": true,
+  "description": {
+    "zh": "全屏地图上看骑手位置并派单。",
+    "en": "A full-screen map for tracking couriers and assigning orders."
+  },
+  "highlights": [
+    {
+      "zh": "骑手沿街道实时移动",
+      "en": "Couriers moving along the streets"
+    },
+    {
+      "zh": "按距离推荐骑手，一键派单",
+      "en": "Nearest couriers first, assigned in one press"
+    },
+    {
+      "zh": "地图可拖动缩放，面板浮在上方",
+      "en": "Pan and zoom under floating panels"
+    }
+  ]
+}

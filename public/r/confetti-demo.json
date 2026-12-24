@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confetti-demo",
+  "type": "registry:component",
+  "title": "Confetti examples",
+  "description": "Usage examples for Confetti: basic usage; Four styles; From a button.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/confetti",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "feedback"
+  ],
+  "files": [
+    {
+      "path": "examples/confetti/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/confetti/usage.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { Confetti, type ConfettiActions } from '@/components/ui/confetti'\n\nexport function Example() {\n  const actionsRef = React.useRef<ConfettiActions>(null)\n\n  return (\n    <div className=\"relative flex w-full max-w-sm flex-col items-center gap-4 overflow-hidden rounded-inner bg-glaze-mint-50 px-6 py-10\">\n      <Confetti actionsRef={actionsRef} autoFire />\n      <span className=\"text-xl font-semibold text-glaze-n900\">30-day streak</span>\n      <Button size=\"sm\" onClick={() => actionsRef.current?.fire()}>\n        Again\n      </Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/confetti/presets.tsx",
+      "type": "registry:component",
+      "target": "components/examples/confetti/presets.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { useConfetti } from '@/components/ui/confetti'\n\nexport function Example() {\n  const fire = useConfetti()\n\n  return (\n    <div className=\"flex flex-wrap justify-center gap-2\">\n      <Button variant=\"secondary\" onClick={(event) => fire({ preset: 'burst', from: event.currentTarget })}>\n        Burst\n      </Button>\n      <Button variant=\"secondary\" onClick={() => fire({ preset: 'cannons' })}>\n        From both sides\n      </Button>\n      <Button variant=\"secondary\" onClick={() => fire({ preset: 'fireworks' })}>\n        Fireworks\n      </Button>\n      <Button variant=\"secondary\" onClick={() => fire({ preset: 'rain' })}>\n        Falling\n      </Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/confetti/button.tsx",
+      "type": "registry:component",
+      "target": "components/examples/confetti/button.tsx",
+      "content": "import { ConfettiButton } from '@/components/ui/confetti'\n\nexport function Example() {\n  return <ConfettiButton options={{ particleCount: 60, spread: 70 }}>Finish onboarding</ConfettiButton>\n}\n"
+    }
+  ]
+}

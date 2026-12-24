@@ -1,4 +1,4 @@
-import { Copy, Gear, Info, Trash } from '@phosphor-icons/react'
+import { CopyIcon, GearIcon, InfoIcon, TrashIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
@@ -8,16 +8,16 @@ const demo: ComponentDemoGroup = {
     render: () => (
       <div className="flex items-center gap-3">
         <Tooltip>
-          <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="复制"><Copy size={16} /></Button>} />
+          <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="复制"><CopyIcon size={16} /></Button>} />
           <TooltipContent>复制</TooltipContent>
         </Tooltip>
         <Tooltip>
-          <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="设置"><Gear size={16} /></Button>} />
+          <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="设置"><GearIcon size={16} /></Button>} />
           <TooltipContent side="bottom">设置</TooltipContent>
         </Tooltip>
       </div>
     ),
-    code: `import { Copy, Gear } from '@phosphor-icons/react'
+    code: `import { CopyIcon, GearIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
@@ -25,11 +25,11 @@ export function Example() {
   return (
     <div className="flex items-center gap-3">
       <Tooltip>
-        <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="复制"><Copy size={16} /></Button>} />
+        <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="复制"><CopyIcon size={16} /></Button>} />
         <TooltipContent>复制</TooltipContent>
       </Tooltip>
       <Tooltip>
-        <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="设置"><Gear size={16} /></Button>} />
+        <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="设置"><GearIcon size={16} /></Button>} />
         <TooltipContent side="bottom">设置</TooltipContent>
       </Tooltip>
     </div>
@@ -63,7 +63,7 @@ export function Example() {
             <TooltipTrigger
               render={
                 <Button size="sm" variant="soft">
-                  <Info size={14} weight="bold" />
+                  <InfoIcon size={14} weight="bold" />
                   <span>无延迟</span>
                 </Button>
               }
@@ -145,21 +145,21 @@ export function Example() {
         <TooltipProvider delay={300}>
           <div className="flex items-center gap-2">
             <Tooltip>
-              <TooltipTrigger render={<Button size="icon" variant="secondary" aria-label="复制"><Copy size={16} /></Button>} />
+              <TooltipTrigger render={<Button size="icon" variant="secondary" aria-label="复制"><CopyIcon size={16} /></Button>} />
               <TooltipContent align="start" sideOffset={10}>复制链接</TooltipContent>
             </Tooltip>
             <Tooltip>
-              <TooltipTrigger render={<Button size="icon" variant="secondary" aria-label="设置"><Gear size={16} /></Button>} />
+              <TooltipTrigger render={<Button size="icon" variant="secondary" aria-label="设置"><GearIcon size={16} /></Button>} />
               <TooltipContent sideOffset={10}>偏好设置</TooltipContent>
             </Tooltip>
             <Tooltip>
-              <TooltipTrigger render={<Button size="icon" variant="secondary" aria-label="删除"><Trash size={16} /></Button>} />
+              <TooltipTrigger render={<Button size="icon" variant="secondary" aria-label="删除"><TrashIcon size={16} /></Button>} />
               <TooltipContent align="end" sideOffset={10}>删除记录</TooltipContent>
             </Tooltip>
           </div>
         </TooltipProvider>
       ),
-      code: `import { Copy, Gear, Trash } from '@phosphor-icons/react'
+      code: `import { CopyIcon, GearIcon, TrashIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
@@ -168,15 +168,15 @@ export function Example() {
     <TooltipProvider delay={300}>
       <div className="flex items-center gap-2">
         <Tooltip>
-          <TooltipTrigger render={<Button size="icon" variant="secondary"><Copy size={16} /></Button>} />
+          <TooltipTrigger render={<Button size="icon" variant="secondary"><CopyIcon size={16} /></Button>} />
           <TooltipContent align="start" sideOffset={10}>复制链接</TooltipContent>
         </Tooltip>
         <Tooltip>
-          <TooltipTrigger render={<Button size="icon" variant="secondary"><Gear size={16} /></Button>} />
+          <TooltipTrigger render={<Button size="icon" variant="secondary"><GearIcon size={16} /></Button>} />
           <TooltipContent sideOffset={10}>偏好设置</TooltipContent>
         </Tooltip>
         <Tooltip>
-          <TooltipTrigger render={<Button size="icon" variant="secondary"><Trash size={16} /></Button>} />
+          <TooltipTrigger render={<Button size="icon" variant="secondary"><TrashIcon size={16} /></Button>} />
           <TooltipContent align="end" sideOffset={10}>删除记录</TooltipContent>
         </Tooltip>
       </div>

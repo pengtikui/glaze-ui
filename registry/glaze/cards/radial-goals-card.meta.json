@@ -1,0 +1,13 @@
+{
+  "code": "T13",
+  "componentName": "RadialGoalsCard",
+  "name": {
+    "zh": "多环目标",
+    "en": "Radial Goals"
+  },
+  "slots": {
+    "zh": "3 环径向进度 · 目标明细行",
+    "en": "3-ring radial progress · goal breakdown rows"
+  },
+  "domain": "charts"
+}

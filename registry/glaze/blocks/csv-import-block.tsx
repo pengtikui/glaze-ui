@@ -16,6 +16,9 @@ import {
 } from '@/components/ui/stepper'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
+
+export type CsvImportBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface CsvSourceColumn {
   /** Source header column name */
@@ -75,6 +78,12 @@ export interface CsvImportBlockProps
   targetFields?: CsvTargetField[]
   /** Validation preview rows */
   previewRows?: CsvPreviewRow[]
+  /** Target field per source column; pass it together with onMappingChange to control the mapping */
+  mapping?: Record<string, string>
+  /** Mapping the block starts with; without it each column uses its defaultTarget */
+  defaultMapping?: Record<string, string>
+  /** Called with the next mapping when a column is pointed at another target field */
+  onMappingChange?: (mapping: Record<string, string>, eventDetails: CsvImportBlockChangeEventDetails) => void
   /** Called when a new CSV file is selected */
   onFileSelect?: (file: File) => void
   /** Called when the confirm import button is clicked */
@@ -108,6 +117,9 @@ export function CsvImportBlock({
   sourceColumns = DEFAULT_SOURCE_COLUMNS,
   targetFields = DEFAULT_TARGET_FIELDS,
   previewRows = DEFAULT_PREVIEW_ROWS,
+  mapping: mappingProp,
+  defaultMapping,
+  onMappingChange,
   onFileSelect,
   onImport,
   className,
@@ -116,8 +128,10 @@ export function CsvImportBlock({
   const toast = useToast()
   const [step, setStep] = React.useState<number>(defaultStep)
   const [fileName, setFileName] = React.useState(defaultFileName)
-  const [mapping, setMapping] = React.useState<Record<string, string>>(() =>
-    Object.fromEntries(sourceColumns.map((col) => [col.source, col.defaultTarget])),
+  const [mapping, setMapping] = useControllableState<Record<string, string>, CsvImportBlockChangeEventDetails>(
+    mappingProp,
+    defaultMapping ?? Object.fromEntries(sourceColumns.map((col) => [col.source, col.defaultTarget])),
+    onMappingChange,
   )
 
   const validCount = previewRows.filter((r) => r.ok).length
@@ -132,8 +146,8 @@ export function CsvImportBlock({
       <Tile size="f" tone="white" className="justify-start gap-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="m-0 font-glaze-display text-[19px] font-semibold">{title}</h3>
-            <p className="m-0 text-[12px] text-glaze-n600">
+            <h3 className="m-0 font-glaze-display text-xl font-semibold">{title}</h3>
+            <p className="m-0 text-xs text-glaze-n600">
               {subtitle ?? `${fileName} · ${previewRows.length} 行样本`}
             </p>
           </div>
@@ -191,14 +205,19 @@ export function CsvImportBlock({
                 key={col.source}
                 className="grid grid-cols-1 items-center gap-3 rounded-control bg-glaze-n0 px-3.5 py-2.5 sm:grid-cols-3"
               >
-                <span className="font-glaze-mono text-[13px] font-semibold text-glaze-n900">
+                <span className="font-glaze-mono text-sm font-semibold text-glaze-n900">
                   {col.source}
                 </span>
-                <span className="truncate text-[12px] text-glaze-n600">示例：{col.sample}</span>
+                <span className="truncate text-xs text-glaze-n600">示例：{col.sample}</span>
                 <Select
                   items={targetFields}
                   value={mapping[col.source] ?? col.defaultTarget}
-                  onValueChange={(v) => setMapping((prev) => ({ ...prev, [col.source]: v ?? 'ignore' }))}
+                  onValueChange={(v, eventDetails) =>
+                    setMapping(
+                      { ...mapping, [col.source]: v ?? 'ignore' },
+                      createChangeEventDetails('item-press', eventDetails.event),
+                    )
+                  }
                 >
                   <SelectTrigger size="sm">
                     <SelectValue />
@@ -239,12 +258,12 @@ export function CsvImportBlock({
               {previewRows.map((r) => (
                 <div
                   key={r.row}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 py-2.5 text-[13px]"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 py-2.5 text-sm"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="font-glaze-mono text-[12px] text-glaze-n500">#{r.row}</span>
+                    <span className="font-glaze-mono text-xs text-glaze-n600">#{r.row}</span>
                     <span className="font-semibold text-glaze-n900">{r.name}</span>
-                    <span className="font-glaze-mono text-[12px] text-glaze-n600">{r.email}</span>
+                    <span className="font-glaze-mono text-xs text-glaze-n600">{r.email}</span>
                   </div>
                   <StatusPill status={r.ok ? 'normal' : 'error'} size="sm">
                     {r.note}

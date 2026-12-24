@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Eye } from '@phosphor-icons/react'
+import { EyeIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import {
@@ -69,7 +69,7 @@ export interface AuditLogBlockProps
   events?: AuditEvent[]
   /** Default rows per page */
   pageSize?: number
-  /** Called when an event's details are viewed or selected */
+  /** Called with the event when its row or details button is clicked */
   onSelectEvent?: (event: AuditEvent) => void
 }
 
@@ -197,7 +197,7 @@ export function AuditLogBlock({
         }),
         helper.accessor('action', {
           header: '动作',
-          cell: (info) => <code className="font-glaze-mono text-[12px] text-glaze-n800">{info.getValue()}</code>,
+          cell: (info) => <code className="font-glaze-mono text-xs text-glaze-n800">{info.getValue()}</code>,
         }),
         helper.accessor('category', {
           header: '分类',
@@ -229,7 +229,7 @@ export function AuditLogBlock({
                 openDetail(row.original)
               }}
             >
-              <Eye size={14} weight="bold" />
+              <EyeIcon size={14} weight="bold" />
               <span>详情</span>
             </Button>
           ),
@@ -301,7 +301,7 @@ export function AuditLogBlock({
                   </KeyValueItem>
                 </KeyValueList>
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[12px] font-semibold text-glaze-n600">请求载荷</span>
+                  <span className="text-xs font-medium text-glaze-n600">请求载荷</span>
                   <JsonViewer data={inspect.payload} />
                 </div>
               </div>

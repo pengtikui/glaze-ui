@@ -3,7 +3,9 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface ScoreboardCardProps extends Omit<CardTileProps, 'tone'> {
+  /** Team shown on the left */
   home: ScoreboardTeam
+  /** Team shown on the right */
   away: ScoreboardTeam
   /** Shown between the two sides, such as the match clock */
   clock: string

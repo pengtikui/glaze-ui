@@ -1,0 +1,100 @@
+{
+  "title": "Sidebar",
+  "cnTitle": "侧边栏",
+  "category": "navigation",
+  "kind": "primitive",
+  "description": {
+    "zh": "应用侧边栏，可收起成图标栏，手机上变成抽屉。",
+    "en": "Application sidebar that collapses to an icon rail on desktop and a drawer on mobile."
+  },
+  "parts": [
+    "SidebarProvider",
+    "useSidebar",
+    "Sidebar",
+    "SidebarInset",
+    "SidebarTrigger",
+    "SidebarRail",
+    "SidebarHeader",
+    "SidebarFooter",
+    "SidebarContent",
+    "SidebarSeparator",
+    "SidebarGroup",
+    "SidebarGroupLabel",
+    "SidebarGroupAction",
+    "SidebarGroupContent",
+    "SidebarMenu",
+    "SidebarMenuItem",
+    "SidebarMenuButton",
+    "SidebarMenuAction",
+    "SidebarMenuBadge",
+    "SidebarMenuSub",
+    "SidebarMenuSubItem",
+    "SidebarMenuSubButton",
+    "SidebarMenuCollapsible",
+    "SidebarMenuCollapsibleTrigger",
+    "SidebarMenuCollapsibleContent",
+    "SidebarMenuSkeleton"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-state",
+      "zh": "桌面展开或收起态（expanded | collapsed）",
+      "en": "Desktop sidebar state (expanded | collapsed)"
+    },
+    {
+      "attr": "data-collapsible",
+      "zh": "收起模式（icon | offcanvas | \"\"）",
+      "en": "Collapse mode (icon | offcanvas | \"\")"
+    },
+    {
+      "attr": "data-variant",
+      "zh": "外观变体（floating | sidebar | inset）",
+      "en": "Appearance variant (floating | sidebar | inset)"
+    },
+    {
+      "attr": "data-side",
+      "zh": "停靠方向（left | right）",
+      "en": "Anchored side (left | right)"
+    },
+    {
+      "attr": "data-active",
+      "zh": "当前菜单项处于激活路由态",
+      "en": "Present on the active route menu item"
+    }
+  ],
+  "cssVars": [
+    "--sidebar-width",
+    "--sidebar-width-icon",
+    "--sidebar-width-mobile"
+  ],
+  "whenToUse": [
+    {
+      "zh": "应用级持久左侧导航栏，支持折叠收起与移动端自动切换为抽屉",
+      "en": "Persistent app-level left navigation with desktop collapse and automatic mobile drawer behavior"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "drawer",
+      "zh": "临时打开、用完即关的详情或筛选侧栏",
+      "en": "Temporary detail or filter panels dismissed after use"
+    },
+    {
+      "slug": "navigation-menu",
+      "zh": "页面顶部的横向站点导航",
+      "en": "Horizontal top-level site navigation"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter / Space",
+      "zh": "聚焦切换按钮后展开或收起侧边栏",
+      "en": "Toggle the sidebar when its trigger has focus"
+    },
+    {
+      "key": "⌘B / Ctrl+B",
+      "zh": "默认切换侧边栏。用 shortcut 更换按键，设为 false 或启用 contained 时停用",
+      "en": "Toggle the sidebar. Use shortcut to change the key. Set it to false or enable contained to disable the shortcut"
+    }
+  ]
+}

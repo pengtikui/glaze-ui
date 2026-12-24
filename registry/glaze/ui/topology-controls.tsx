@@ -9,18 +9,18 @@ import {
   type PanelProps,
 } from '@xyflow/react'
 import {
-  ArrowsDownUp,
-  ArrowsInLineVertical,
-  ArrowsLeftRight,
-  ArrowsOutLineVertical,
-  CornersOut,
-  MagnifyingGlass,
-  MagnifyingGlassMinus,
-  MagnifyingGlassPlus,
-  Pulse,
-  Rows,
-  SquaresFour,
-  X,
+  ArrowsDownUpIcon,
+  ArrowsInLineVerticalIcon,
+  ArrowsLeftRightIcon,
+  ArrowsOutLineVerticalIcon,
+  CornersOutIcon,
+  MagnifyingGlassIcon,
+  MagnifyingGlassMinusIcon,
+  MagnifyingGlassPlusIcon,
+  PulseIcon,
+  RowsIcon,
+  SquaresFourIcon,
+  XIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
@@ -119,7 +119,9 @@ export function TopologyToolbarButton({
 
 export interface TopologyToolbarSearchProps
   extends Omit<React.ComponentProps<'input'>, 'value' | 'onChange'> {
+  /** Search text (controlled) */
   value?: string
+  /** Called with the new text when the user types or clears it */
   onValueChange?: (value: string) => void
 }
 
@@ -153,7 +155,7 @@ export function TopologyToolbarSearch({
       data-slot="topology-toolbar-search"
       className="relative flex h-8 shrink-0 items-center rounded-full bg-glaze-n25 pr-1.5 pl-2.5"
     >
-      <MagnifyingGlass size={14} className="shrink-0 text-glaze-n500" />
+      <MagnifyingGlassIcon size={14} className="shrink-0 text-glaze-n500" />
       <input
         type="text"
         value={value}
@@ -197,9 +199,9 @@ export function TopologyToolbarSearch({
           type="button"
           onClick={() => onValueChange?.('')}
           aria-label="清空搜索"
-          className="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
+          className="glaze-hit-area [--glaze-hit-size:32px] flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
         >
-          <X size={14} weight="bold" />
+          <XIcon size={14} weight="bold" />
         </button>
       )}
     </div>
@@ -215,7 +217,9 @@ const STATUS_FILTER_OPTIONS: Array<{ value: 'all' | Status; label: string }> = [
 
 export interface TopologyToolbarStatusFilterProps
   extends Omit<React.ComponentProps<'div'>, 'onChange'> {
+  /** Selected health status (controlled) */
   value?: 'all' | Status
+  /** Called with the status when a filter is clicked */
   onValueChange?: (value: 'all' | Status) => void
 }
 
@@ -241,7 +245,7 @@ export function TopologyToolbarStatusFilter({
             aria-pressed={active}
             onClick={() => onValueChange?.(opt.value)}
             className={cn(
-              'inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium whitespace-nowrap transition-colors',
+              'glaze-hit-area inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium whitespace-nowrap transition-colors',
               active
                 ? 'bg-glaze-raised text-glaze-n900 shadow-glaze-subtle'
                 : 'text-glaze-n700 hover:text-glaze-n900',
@@ -263,6 +267,7 @@ export function TopologyToolbarStatusFilter({
 
 export interface TopologyToolbarDirectionToggleProps
   extends Omit<TopologyToolbarButtonProps, 'children' | 'size'> {
+  /** Called on click with the direction to switch to */
   onDirectionChange?: (direction: TopologyDirection) => void
   /** sm shows text (from medium screens up), icon shows only the icon */
   size?: 'sm' | 'icon'
@@ -286,7 +291,7 @@ export function TopologyToolbarDirectionToggle({
         props,
       )}
     >
-      {direction === 'LR' ? <ArrowsLeftRight size={15} /> : <ArrowsDownUp size={15} />}
+      {direction === 'LR' ? <ArrowsLeftRightIcon size={15} /> : <ArrowsDownUpIcon size={15} />}
       {size !== 'icon' && (
         <span className="hidden md:inline">{direction === 'LR' ? '横向' : '纵向'}</span>
       )}
@@ -296,6 +301,7 @@ export function TopologyToolbarDirectionToggle({
 
 export interface TopologyToolbarFlowToggleProps
   extends Omit<TopologyToolbarButtonProps, 'children' | 'size'> {
+  /** Called on click with whether the flow animation should play */
   onAnimateFlowChange?: (animated: boolean) => void
   /** sm shows text (from medium screens up), icon shows only the icon */
   size?: 'sm' | 'icon'
@@ -321,7 +327,7 @@ export function TopologyToolbarFlowToggle({
         props,
       )}
     >
-      <Pulse size={15} weight={animateFlow ? 'bold' : 'regular'} />
+      <PulseIcon size={15} weight={animateFlow ? 'bold' : 'regular'} />
       {size !== 'icon' && <span className="hidden md:inline">流量</span>}
     </TopologyToolbarButton>
   )
@@ -329,6 +335,7 @@ export function TopologyToolbarFlowToggle({
 
 export interface TopologyToolbarDensityToggleProps
   extends Omit<TopologyToolbarButtonProps, 'children'> {
+  /** Called on click with the density to switch to */
   onDensityChange?: (density: 'compact' | 'detailed') => void
 }
 
@@ -348,7 +355,7 @@ export function TopologyToolbarDensityToggle({
         props,
       )}
     >
-      {density === 'detailed' ? <SquaresFour size={15} /> : <Rows size={15} />}
+      {density === 'detailed' ? <SquaresFourIcon size={15} /> : <RowsIcon size={15} />}
     </TopologyToolbarButton>
   )
 }
@@ -372,7 +379,7 @@ export function TopologyToolbarCollapseToggle({
         props,
       )}
     >
-      {allCollapsed ? <ArrowsOutLineVertical size={15} /> : <ArrowsInLineVertical size={15} />}
+      {allCollapsed ? <ArrowsOutLineVerticalIcon size={15} /> : <ArrowsInLineVerticalIcon size={15} />}
     </TopologyToolbarButton>
   )
 }
@@ -393,7 +400,7 @@ export function TopologyToolbarZoom({ className, ...props }: React.ComponentProp
         aria-label="缩小画布"
         onClick={() => void zoomOut({ duration: 180 })}
       >
-        <MagnifyingGlassMinus size={15} />
+        <MagnifyingGlassMinusIcon size={15} />
       </TopologyToolbarButton>
       <TopologyToolbarButton
         size="sm"
@@ -409,10 +416,10 @@ export function TopologyToolbarZoom({ className, ...props }: React.ComponentProp
         aria-label="放大画布"
         onClick={() => void zoomIn({ duration: 180 })}
       >
-        <MagnifyingGlassPlus size={15} />
+        <MagnifyingGlassPlusIcon size={15} />
       </TopologyToolbarButton>
       <TopologyToolbarButton tooltip="适应窗口" aria-label="适应窗口" onClick={fitView}>
-        <CornersOut size={15} />
+        <CornersOutIcon size={15} />
       </TopologyToolbarButton>
     </div>
   )

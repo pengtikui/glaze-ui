@@ -1,16 +1,17 @@
 import * as React from 'react'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Bell,
-  CalendarBlank,
-  CaretDown,
-  GearSix,
-  MagnifyingGlass,
-  SlidersHorizontal,
-  Wallet,
-  X,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  BellIcon,
+  CalendarBlankIcon,
+  CaretDownIcon,
+  CopyIcon,
+  GearSixIcon,
+  MagnifyingGlassIcon,
+  SlidersHorizontalIcon,
+  WalletIcon,
+  XIcon,
   type IconWeight,
 } from '@phosphor-icons/react'
 import {
@@ -161,7 +162,7 @@ const ICONS_COPY: Record<Locale, IconsCopy> = {
 
 /** The same concepts in every library, so the difference in style shows at a glance; Kubai shows two in each of its styles */
 const SAMPLES: Record<IconSetId, React.ReactNode[]> = {
-  phosphor: [Wallet, Bell, CalendarBlank, MagnifyingGlass, GearSix].map((I, i) => <I key={i} size={20} />),
+  phosphor: [WalletIcon, BellIcon, CalendarBlankIcon, MagnifyingGlassIcon, GearSixIcon].map((I, i) => <I key={i} size={20} />),
   lucide: [WalletLucide, BellLucide, CalendarLucide, SearchLucide, SettingsLucide].map((I, i) => (
     <I key={i} size={20} strokeWidth={1.75} />
   )),
@@ -503,7 +504,7 @@ function LookControls({
     )
   }
   const stylePreview = (style: string) => {
-    if (setId === 'phosphor') return <Bell size={18} weight={style as IconWeight} />
+    if (setId === 'phosphor') return <BellIcon size={18} weight={style as IconWeight} />
     if (setId === 'remix') return style === 'fill' ? <RiNotification3Fill size={18} /> : <RiNotification3Line size={18} />
     return kubaiPreview(style as KubaiStyle, 20)
   }
@@ -542,7 +543,7 @@ function LookControls({
           >
             <span className="hidden font-normal text-glaze-n600 xl:inline">{copy.hue}</span>
             <span className="size-4 rounded-full" style={{ backgroundColor: `var(--glaze-${look.hue}-500)` }} />
-            <CaretDown size={12} weight="bold" className="text-glaze-n500" />
+            <CaretDownIcon size={12} weight="bold" className="text-glaze-n500" />
           </PopoverTrigger>
           <PopoverContent align="end" className="w-64 p-4">
             {swatches}
@@ -576,7 +577,7 @@ function LookControls({
             />
           }
         >
-          <SlidersHorizontal size={16} weight="bold" />
+          <SlidersHorizontalIcon size={16} weight="bold" />
           <span className="max-md:hidden">{copy.settings}</span>
         </PopoverTrigger>
         <PopoverContent align="end" collisionPadding={16} className="flex max-h-(--available-height) w-68 flex-col gap-3.5 overflow-y-auto p-4">
@@ -835,7 +836,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
         <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight">{copy.title}</h1>
         <LinkButton href={localizePath('/docs/icons', locale)} size="sm" variant="secondary">
           {copy.usage}
-          <ArrowRight size={14} weight="bold" />
+          <ArrowRightIcon size={14} weight="bold" />
         </LinkButton>
       </header>
 
@@ -876,7 +877,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
             <div className="flex items-center gap-2.5 rounded-tile bg-glaze-n0 p-3">
               <InputGroup className="min-w-0 flex-1">
                 <InputGroupAddon>
-                  <MagnifyingGlass size={16} />
+                  <MagnifyingGlassIcon size={16} />
                 </InputGroupAddon>
                 <InputGroupInput
                   ref={searchRef}
@@ -889,7 +890,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
                 <InputGroupAddon align="inline-end">
                   {query ? (
                     <InputGroupButton aria-label={copy.clearSearch} onClick={() => setQuery('')}>
-                      <X size={14} />
+                      <XIcon size={14} />
                     </InputGroupButton>
                   ) : (
                     <Kbd className="hidden sm:inline-flex">/</Kbd>
@@ -1062,15 +1063,20 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
             <DrawerFooter>
               <LinkButton href={meta.url} external variant="ghost" size="sm">
                 {copy.website}
-                <ArrowUpRight size={14} weight="bold" />
+                <ArrowUpRightIcon size={14} weight="bold" />
               </LinkButton>
               <SiteCopyButton
                 size="sm"
                 variant="secondary"
-                label={copy.install}
                 value={setId === 'kubai' ? 'npx shadcn@latest add @glaze/feature-icon' : `npm i ${meta.pkg}`}
-              />
-              <SiteCopyButton size="sm" variant="primary" label={copy.copyCode} value={snippet(setId, selected, look)} />
+              >
+                <CopyIcon size={14} weight="bold" />
+                {copy.install}
+              </SiteCopyButton>
+              <SiteCopyButton size="sm" variant="primary" value={snippet(setId, selected, look)}>
+                <CopyIcon size={14} weight="bold" />
+                {copy.copyCode}
+              </SiteCopyButton>
             </DrawerFooter>
           )}
         </SiteDrawerContent>

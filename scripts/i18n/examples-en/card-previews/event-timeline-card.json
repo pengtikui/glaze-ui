@@ -4,5 +4,6 @@
   "自动快照备份完成": "Snapshot backup done",
   "发布 v2.0 候选版本": "Released v2.0 RC",
   "节点 04 温度短时升高": "Node 04 briefly ran hot",
-  "SSL 证书自动续期": "SSL cert auto-renewed"
+  "SSL 证书自动续期": "SSL cert auto-renewed",
+  "今天": "Today"
 }

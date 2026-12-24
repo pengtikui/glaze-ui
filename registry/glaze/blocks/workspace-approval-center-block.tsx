@@ -1,11 +1,11 @@
 import * as React from 'react'
 import {
-  Check,
-  CheckCircle,
-  ClockCounterClockwise,
-  Eye,
-  Paperclip,
-  X,
+  CheckIcon,
+  CheckCircleIcon,
+  ClockCounterClockwiseIcon,
+  EyeIcon,
+  PaperclipIcon,
+  XIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
@@ -13,7 +13,7 @@ import {
   type ApprovalRequester,
   type ApprovalState,
 } from '@/components/cards/approval-request-card'
-import CheckIcon from 'kubai-icons-react/icons/circle-check'
+import CircleCheckIcon from 'kubai-icons-react/icons/circle-check'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -41,6 +41,9 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
+
+export type WorkspaceApprovalCenterBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface WorkspaceApprovalCenterBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -48,8 +51,12 @@ export interface WorkspaceApprovalCenterBlockProps
   title?: string
   /** Block subtitle */
   subtitle?: string
-  /** Approval requests */
+  /** Approval requests; pass it together with onItemsChange to control the list */
   items?: ApprovalCenterItem[]
+  /** Approval requests the block starts with when it manages the list itself */
+  defaultItems?: ApprovalCenterItem[]
+  /** Called with the next list when requests are approved or rejected */
+  onItemsChange?: (items: ApprovalCenterItem[], eventDetails: WorkspaceApprovalCenterBlockChangeEventDetails) => void
   /** Called when a request is approved or rejected */
   onDecision?: (id: string, decision: 'approved' | 'rejected') => void
 }
@@ -175,13 +182,18 @@ const DEFAULT_ITEMS: ApprovalCenterItem[] = [
 export function WorkspaceApprovalCenterBlock({
   title = '审批中心',
   subtitle,
-  items: initialItems = DEFAULT_ITEMS,
+  items: itemsProp,
+  defaultItems = DEFAULT_ITEMS,
+  onItemsChange,
   onDecision,
   className,
   ...props
 }: WorkspaceApprovalCenterBlockProps) {
   const toast = useToast()
-  const [items, setItems] = React.useState<ApprovalCenterItem[]>(initialItems)
+  const [items, setItems] = useControllableState<
+    ApprovalCenterItem[],
+    WorkspaceApprovalCenterBlockChangeEventDetails
+  >(itemsProp, defaultItems, onItemsChange)
   const [tab, setTab] = React.useState<ApprovalFilterTab>('pending')
   const [category, setCategory] = React.useState<string>('全部')
   const [selectedIds, setSelectedIds] = React.useState<Set<string>>(() => new Set())
@@ -233,31 +245,31 @@ export function WorkspaceApprovalCenterBlock({
   const applyDecision = (
     ids: string[],
     decision: 'approved' | 'rejected',
+    event?: React.SyntheticEvent,
     comment?: string,
   ) => {
     if (ids.length === 0) return
     const idSet = new Set(ids)
-    setItems((prev) =>
-      prev.map((item) =>
-        idSet.has(item.id)
-          ? {
-              ...item,
-              state: decision,
-              comment: comment?.trim() || item.comment,
-              chain: item.chain.map((step) =>
-                step.status === 'current'
-                  ? {
-                      ...step,
-                      status: 'done',
-                      role: decision === 'approved' ? '已通过' : '已驳回',
-                      time: '刚刚',
-                    }
-                  : step,
-              ),
-            }
-          : item,
-      ),
+    const next: ApprovalCenterItem[] = items.map((item) =>
+      idSet.has(item.id)
+        ? {
+            ...item,
+            state: decision,
+            comment: comment?.trim() || item.comment,
+            chain: item.chain.map((step) =>
+              step.status === 'current'
+                ? {
+                    ...step,
+                    status: 'done',
+                    role: decision === 'approved' ? '已通过' : '已驳回',
+                    time: '刚刚',
+                  }
+                : step,
+            ),
+          }
+        : item,
     )
+    if (!setItems(next, createChangeEventDetails(event ? 'item-press' : 'none', event))) return
     setSelectedIds((prev) => {
       const next = new Set(prev)
       for (const id of ids) next.delete(id)
@@ -321,7 +333,7 @@ export function WorkspaceApprovalCenterBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status={counts.pending > 0 ? 'warning' : 'normal'} size="sm">
@@ -329,7 +341,7 @@ export function WorkspaceApprovalCenterBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -357,7 +369,7 @@ export function WorkspaceApprovalCenterBlock({
                 aria-pressed={active}
                 onClick={() => setCategory(cat)}
                 className={cn(
-                  'cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                  'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                   active
                     ? 'bg-glaze-inverse text-glaze-on-inverse'
                     : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n50',
@@ -370,7 +382,7 @@ export function WorkspaceApprovalCenterBlock({
         </div>
 
         {visiblePendingIds.length > 0 && (
-          <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-medium text-glaze-n700 select-none">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-glaze-n700 select-none">
             <Checkbox
               checked={allPendingSelected}
               indeterminate={somePendingSelected}
@@ -388,8 +400,8 @@ export function WorkspaceApprovalCenterBlock({
           className="flex-row flex-wrap items-center justify-between gap-3 py-4"
         >
           <div className="flex items-center gap-2.5">
-            <CheckCircle size={18} weight="fill" className="text-glaze-periwinkle-700" />
-            <span className="text-[14px] font-semibold">
+            <CheckCircleIcon size={18} weight="fill" className="text-glaze-periwinkle-700" />
+            <span className="text-sm font-semibold">
               已选择 {selectedPendingIds.length} 项待审批单据
             </span>
           </div>
@@ -404,17 +416,17 @@ export function WorkspaceApprovalCenterBlock({
             <Button
               size="sm"
               variant="danger"
-              onClick={() => applyDecision(selectedPendingIds, 'rejected')}
+              onClick={(event) => applyDecision(selectedPendingIds, 'rejected', event)}
             >
-              <X size={14} weight="bold" />
+              <XIcon size={14} weight="bold" />
               <span>批量驳回</span>
             </Button>
             <Button
               size="sm"
               variant="primary"
-              onClick={() => applyDecision(selectedPendingIds, 'approved')}
+              onClick={(event) => applyDecision(selectedPendingIds, 'approved', event)}
             >
-              <Check size={14} weight="bold" />
+              <CheckIcon size={14} weight="bold" />
               <span>批量通过</span>
             </Button>
           </div>
@@ -424,7 +436,7 @@ export function WorkspaceApprovalCenterBlock({
       {visibleItems.length === 0 ? (
         <Tile size="f" tone="white">
           <EmptyState size="md">
-            <EmptyStateIcon hue="mint"><CheckIcon /></EmptyStateIcon>
+            <EmptyStateIcon hue="mint"><CircleCheckIcon /></EmptyStateIcon>
             <EmptyStateTitle>当前列表为空</EmptyStateTitle>
             <EmptyStateDescription>所有待办已处理完成，或可切换上方筛选查看历史单据</EmptyStateDescription>
           </EmptyState>
@@ -444,13 +456,13 @@ export function WorkspaceApprovalCenterBlock({
                         onCheckedChange={(checked) => toggleSelect(item.id, Boolean(checked))}
                       />
                     )}
-                    <span className="font-glaze-mono text-[12px] font-semibold text-glaze-n600">
+                    <span className="font-glaze-mono text-xs font-medium text-glaze-n600">
                       {item.code}
                     </span>
-                    <span className="text-[12px] text-glaze-n500">· {item.project}</span>
+                    <span className="text-xs text-glaze-n600">· {item.project}</span>
                   </div>
                   <Button size="sm" variant="ghost" onClick={() => openInspector(item)}>
-                    <Eye size={14} weight="bold" />
+                    <EyeIcon size={14} weight="bold" />
                     <span>查看详情</span>
                   </Button>
                 </div>
@@ -487,7 +499,7 @@ export function WorkspaceApprovalCenterBlock({
                   <HueTag hue={inspectedItem.requester.hue} size="xs">
                     {inspectedItem.category}
                   </HueTag>
-                  <span className="font-glaze-mono text-[12px] text-glaze-n600">
+                  <span className="font-glaze-mono text-xs text-glaze-n600">
                     {inspectedItem.code}
                   </span>
                 </div>
@@ -504,40 +516,40 @@ export function WorkspaceApprovalCenterBlock({
                       <AvatarFallback>{inspectedItem.requester.initials}</AvatarFallback>
                     </Avatar>
                     <div>
-                      <div className="text-[14px] font-semibold text-glaze-n900">
+                      <div className="text-sm font-semibold text-glaze-n900">
                         {inspectedItem.requester.name}
                       </div>
                       {inspectedItem.requester.role && (
-                        <div className="text-[12px] text-glaze-n600">
+                        <div className="text-xs text-glaze-n600">
                           {inspectedItem.requester.role}
                         </div>
                       )}
                     </div>
                   </div>
-                  <span className="font-glaze-display text-[22px] font-bold tabular-nums text-glaze-n900">
+                  <span className="font-glaze-display text-xl font-semibold tabular-nums text-glaze-n900">
                     {inspectedItem.amountOrMeta}
                   </span>
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <div className="text-[13px] font-semibold text-glaze-n900">申请说明</div>
-                  <p className="m-0 text-[14px] leading-relaxed text-glaze-n700">
+                  <div className="text-sm font-semibold text-glaze-n900">申请说明</div>
+                  <p className="m-0 text-sm leading-relaxed text-glaze-n700">
                     {inspectedItem.summary}
                   </p>
                 </div>
 
                 {inspectedItem.attachments && inspectedItem.attachments.length > 0 && (
                   <div className="flex flex-col gap-2">
-                    <div className="text-[13px] font-semibold text-glaze-n900">
+                    <div className="text-sm font-semibold text-glaze-n900">
                       附件（{inspectedItem.attachments.length}）
                     </div>
                     <div className="flex flex-col gap-1.5">
                       {inspectedItem.attachments.map((file) => (
                         <div
                           key={file}
-                          className="flex items-center gap-2 rounded-control bg-glaze-n25 px-3.5 py-2 text-[13px] font-medium text-glaze-n800"
+                          className="flex items-center gap-2 rounded-control bg-glaze-n25 px-3.5 py-2 text-sm font-medium text-glaze-n800"
                         >
-                          <Paperclip size={14} weight="bold" className="shrink-0 text-glaze-n500" />
+                          <PaperclipIcon size={14} weight="bold" className="shrink-0 text-glaze-n500" />
                           <span className="truncate">{file}</span>
                         </div>
                       ))}
@@ -548,15 +560,15 @@ export function WorkspaceApprovalCenterBlock({
                 <Separator />
 
                 <div className="flex flex-col gap-2.5">
-                  <div className="flex items-center gap-1.5 text-[13px] font-semibold text-glaze-n900">
-                    <ClockCounterClockwise size={15} weight="bold" className="text-glaze-periwinkle-700" />
+                  <div className="flex items-center gap-1.5 text-sm font-semibold text-glaze-n900">
+                    <ClockCounterClockwiseIcon size={15} weight="bold" className="text-glaze-periwinkle-700" />
                     <span>审批进度</span>
                   </div>
                   <div className="flex flex-col gap-2">
                     {inspectedItem.chain.map((step, idx) => (
                       <div
                         key={`${step.approver}-${idx}`}
-                        className="flex items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 py-2.5 text-[13px]"
+                        className="flex items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 py-2.5 text-sm"
                       >
                         <div className="flex items-center gap-2">
                           <StatusPill
@@ -574,7 +586,7 @@ export function WorkspaceApprovalCenterBlock({
                           <span className="text-glaze-n700">{step.role}</span>
                         </div>
                         {step.time && (
-                          <span className="font-glaze-mono text-[12px] tabular-nums text-glaze-n500">
+                          <span className="font-glaze-mono text-xs tabular-nums text-glaze-n600">
                             {step.time}
                           </span>
                         )}
@@ -594,7 +606,7 @@ export function WorkspaceApprovalCenterBlock({
                     />
                   </Field>
                 ) : inspectedItem.comment ? (
-                  <div className="rounded-inner bg-glaze-n25 px-4 py-3 text-[13px] text-glaze-n700">
+                  <div className="rounded-inner bg-glaze-n25 px-4 py-3 text-sm text-glaze-n700">
                     审批意见：{inspectedItem.comment}
                   </div>
                 ) : null}
@@ -607,23 +619,23 @@ export function WorkspaceApprovalCenterBlock({
                     <Button
                       size="sm"
                       variant="danger"
-                      onClick={() => {
-                        applyDecision([inspectedItem.id], 'rejected', commentDraft)
+                      onClick={(event) => {
+                        applyDecision([inspectedItem.id], 'rejected', event, commentDraft)
                         setInspectId(null)
                       }}
                     >
-                      <X size={14} weight="bold" />
+                      <XIcon size={14} weight="bold" />
                       <span>驳回</span>
                     </Button>
                     <Button
                       size="sm"
                       variant="primary"
-                      onClick={() => {
-                        applyDecision([inspectedItem.id], 'approved', commentDraft)
+                      onClick={(event) => {
+                        applyDecision([inspectedItem.id], 'approved', event, commentDraft)
                         setInspectId(null)
                       }}
                     >
-                      <Check size={14} weight="bold" />
+                      <CheckIcon size={14} weight="bold" />
                       <span>通过</span>
                     </Button>
                   </>

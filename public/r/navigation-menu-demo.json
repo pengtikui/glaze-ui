@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu-demo",
+  "type": "registry:component",
+  "title": "NavigationMenu examples",
+  "description": "Usage examples for NavigationMenu: basic usage; Dropdowns and links; Site navbar; Two-column panel and active link.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/navigation-menu",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "examples/navigation-menu/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/navigation-menu/usage.tsx",
+      "content": "import {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n} from '@/components/ui/navigation-menu'\n\nexport function Example() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem value=\"product\">\n          <NavigationMenuTrigger>Product</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <NavigationMenuLink href=\"/dashboard\">\n              <span className=\"text-sm font-semibold\">Dashboards</span>\n              <span className=\"text-xs text-glaze-n600\">Key metrics in real time</span>\n            </NavigationMenuLink>\n            <NavigationMenuLink href=\"/alerts\">\n              <span className=\"text-sm font-semibold\">Alerts</span>\n              <span className=\"text-xs text-glaze-n600\">Rule-based chat and phone alerts</span>\n            </NavigationMenuLink>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem value=\"resources\">\n          <NavigationMenuTrigger>Resources</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <NavigationMenuLink href=\"/docs\">\n              <span className=\"text-sm font-semibold\">Help center</span>\n              <span className=\"text-xs text-glaze-n600\">Setup guides and FAQ</span>\n            </NavigationMenuLink>\n            <NavigationMenuLink href=\"/changelog\">\n              <span className=\"text-sm font-semibold\">Changelog</span>\n              <span className=\"text-xs text-glaze-n600\">Every two weeks</span>\n            </NavigationMenuLink>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  )\n}\n"
+    },
+    {
+      "path": "examples/navigation-menu/mixed-links-and-callbacks.tsx",
+      "type": "registry:component",
+      "target": "components/examples/navigation-menu/mixed-links-and-callbacks.tsx",
+      "content": "import {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  navigationMenuTriggerStyle,\n} from '@/components/ui/navigation-menu'\n\nexport function Example() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem value=\"products\">\n          <NavigationMenuTrigger>Product</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <NavigationMenuLink href=\"/dashboard\">\n              <span className=\"text-sm font-semibold\">Dashboards</span>\n              <span className=\"text-xs text-glaze-n600\">Key metrics in real time</span>\n            </NavigationMenuLink>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem value=\"changelog\">\n          <NavigationMenuLink href=\"/changelog\" className={navigationMenuTriggerStyle()}>\n            Changelog\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  )\n}\n"
+    },
+    {
+      "path": "examples/navigation-menu/canvas-navbar.tsx",
+      "type": "registry:component",
+      "target": "components/examples/navigation-menu/canvas-navbar.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  navigationMenuTriggerStyle,\n} from '@/components/ui/navigation-menu'\n\nexport function Example() {\n  return (\n    <header className=\"flex items-center justify-between rounded-tile bg-glaze-n0 px-5 py-3\">\n      <span className=\"font-semibold\">Acme</span>\n      <NavigationMenu>\n        <NavigationMenuList>\n          <NavigationMenuItem value=\"guides\">\n            <NavigationMenuTrigger>Guides</NavigationMenuTrigger>\n            <NavigationMenuContent>\n              <NavigationMenuLink href=\"/guides/quick-start\">\n                <span className=\"text-sm font-semibold\">Quick start</span>\n                <span className=\"text-xs text-glaze-n600\">5-minute setup</span>\n              </NavigationMenuLink>\n            </NavigationMenuContent>\n          </NavigationMenuItem>\n          <NavigationMenuItem value=\"demos\">\n            <NavigationMenuLink href=\"/demos\" className={navigationMenuTriggerStyle()}>\n              Customers\n            </NavigationMenuLink>\n          </NavigationMenuItem>\n        </NavigationMenuList>\n      </NavigationMenu>\n      <Button size=\"sm\">Get started</Button>\n    </header>\n  )\n}\n"
+    },
+    {
+      "path": "examples/navigation-menu/multi-column-active.tsx",
+      "type": "registry:component",
+      "target": "components/examples/navigation-menu/multi-column-active.tsx",
+      "content": "import {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  navigationMenuTriggerStyle,\n} from '@/components/ui/navigation-menu'\n\nexport function Example() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem value=\"platform\">\n          <NavigationMenuTrigger>Platform</NavigationMenuTrigger>\n          <NavigationMenuContent className=\"grid w-110 grid-cols-2 gap-1.5\">\n            <NavigationMenuLink href=\"/edge\">Edge compute</NavigationMenuLink>\n            <NavigationMenuLink href=\"/routing\">Traffic routing</NavigationMenuLink>\n            <NavigationMenuLink href=\"/logs\">Live logs</NavigationMenuLink>\n            <NavigationMenuLink href=\"/security\">Security</NavigationMenuLink>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem value=\"pricing\">\n          <NavigationMenuLink\n            href=\"/pricing\"\n            active\n            className={`${navigationMenuTriggerStyle()} data-active:bg-glaze-accent-100 data-active:text-glaze-accent-900`}\n          >\n            Pricing\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  )\n}\n"
+    }
+  ]
+}

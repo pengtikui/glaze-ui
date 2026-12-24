@@ -2,7 +2,7 @@ import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { format, startOfDay } from 'date-fns'
 import type { PropsBase } from 'react-day-picker'
-import { CalendarBlank, CaretDown, X } from '@phosphor-icons/react'
+import { CalendarBlankIcon, CaretDownIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   Calendar,
@@ -61,6 +61,7 @@ export interface DatePickerTriggerProps
   surface?: DatePickerSurface
   /** Height: sm 36px, md 40px */
   size?: DatePickerSize
+  /** Classes of the trigger button */
   className?: string
 }
 
@@ -109,10 +110,10 @@ export function DatePickerTrigger({
       {...props}
     >
       <span className="flex min-w-0 items-center gap-2">
-        <CalendarBlank size={15} weight="bold" className="shrink-0 text-glaze-n500" />
+        <CalendarBlankIcon size={15} weight="bold" className="shrink-0 text-glaze-n500" />
         {children ?? <DatePickerValue />}
       </span>
-      <CaretDown size={14} weight="bold" className="shrink-0 text-glaze-n500" />
+      <CaretDownIcon size={14} weight="bold" className="shrink-0 text-glaze-n500" />
     </PopoverTrigger>
   )
 }
@@ -189,6 +190,7 @@ export interface DatePickerCalendarProps
   showOutsideDays?: boolean
   /** Cell density */
   size?: CalendarSize
+  /** Classes of the calendar */
   className?: string
 }
 
@@ -264,7 +266,7 @@ export function DatePickerPreset({
       type="button"
       data-slot={`${unit.slot}-preset`}
       className={cn(
-        'inline-flex h-7 cursor-pointer items-center rounded-full bg-glaze-n50 px-3 text-xs font-medium text-glaze-n700 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        'glaze-hit-area inline-flex h-7 cursor-pointer items-center rounded-full bg-glaze-n50 px-3 text-xs font-medium text-glaze-n700 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}
@@ -295,7 +297,7 @@ export function DatePickerClear({
       data-slot={`${unit.slot}-clear`}
       aria-label="清除日期"
       className={cn(
-        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium text-glaze-n600 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        'glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium text-glaze-n600 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}
@@ -311,7 +313,7 @@ export function DatePickerClear({
     >
       {children ?? (
         <>
-          <X size={13} weight="bold" />
+          <XIcon size={13} weight="bold" />
           <span>清除</span>
         </>
       )}

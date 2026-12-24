@@ -1,0 +1,73 @@
+{
+  "title": "Checkbox",
+  "cnTitle": "复选框",
+  "category": "selection",
+  "kind": "base-ui",
+  "baseUiSlug": "checkbox",
+  "baseUiPackage": "@base-ui/react/checkbox",
+  "description": {
+    "zh": "复选框，支持半选状态。",
+    "en": "Checkbox control with indeterminate state support."
+  },
+  "parts": [
+    "Checkbox",
+    "CheckboxIndicator"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-checked",
+      "zh": "已选中状态",
+      "en": "Present when checked"
+    },
+    {
+      "attr": "data-unchecked",
+      "zh": "未选中状态",
+      "en": "Present when unchecked"
+    },
+    {
+      "attr": "data-indeterminate",
+      "zh": "半选状态",
+      "en": "Present when indeterminate"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用状态",
+      "en": "Present when disabled"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "表单里的单条勾选（同意条款）或表格/列表的多选行",
+      "en": "Single form opt-ins (accept terms) or multi-row selection in tables and lists"
+    },
+    {
+      "zh": "父子级联需要半选（indeterminate）状态",
+      "en": "Parent-child hierarchies requiring an indeterminate state"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "switch",
+      "zh": "拨动后立即生效的系统设置开关",
+      "en": "System settings that take effect immediately"
+    },
+    {
+      "slug": "checkbox-group",
+      "zh": "一组关联多选项需要统一状态与全选联动",
+      "en": "Related multi-select options with shared state and select-all syncing"
+    },
+    {
+      "slug": "radio-group",
+      "zh": "只能从多个选项里选一个",
+      "en": "Choosing exactly one option from a set"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Space",
+      "zh": "切换选中 / 未选中状态",
+      "en": "Toggle checked / unchecked state"
+    }
+  ]
+}

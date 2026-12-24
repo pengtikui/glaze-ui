@@ -1,0 +1,13 @@
+{
+  "code": "L15",
+  "componentName": "MultiRadarCompareCard",
+  "name": {
+    "zh": "雷达对比",
+    "en": "Radar Compare"
+  },
+  "slots": {
+    "zh": "单/双序列对比 · 多边形/同心圆切换",
+    "en": "Single/dual series radar · polygon or circular grid toggle"
+  },
+  "domain": "charts"
+}

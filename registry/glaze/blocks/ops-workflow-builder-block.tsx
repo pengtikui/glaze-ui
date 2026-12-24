@@ -1,16 +1,16 @@
 import * as React from 'react'
 import {
-  ArrowsSplit,
-  Bell,
-  CheckCircle,
-  CircleNotch,
-  Database,
-  EnvelopeSimple,
-  Lightning,
-  Play,
-  Sparkle,
-  Timer,
-  Trash,
+  ArrowsSplitIcon,
+  BellIcon,
+  CheckCircleIcon,
+  CircleNotchIcon,
+  DatabaseIcon,
+  EnvelopeSimpleIcon,
+  LightningIcon,
+  PlayIcon,
+  SparkleIcon,
+  TimerIcon,
+  TrashIcon,
 } from '@phosphor-icons/react'
 import { BaseEdge, getSmoothStepPath, Position } from '@xyflow/react'
 import { cn } from 'cn'
@@ -38,16 +38,31 @@ import {
   type TopologyGroupProps,
 } from '@/components/ui/topology-group'
 import { TopologyNodeCard, TopologyNodeHandle, useTopologyNodeState, type TopologyNodeProps } from '@/components/ui/topology-node'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
 import type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'
 
+export type OpsWorkflowBuilderBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'input-change' | 'none'>
+
 export interface OpsWorkflowBuilderBlockProps extends Omit<React.ComponentProps<'section'>, 'title'> {
+  /** Workflow name in the header */
   title?: string
+  /** Stages that group the steps on the canvas */
   stages?: WorkflowStage[]
-  defaultSteps?: WorkflowStep[]
-  defaultLinks?: WorkflowLink[]
-  /** Called after a step is added, edited, or deleted */
-  onWorkflowChange?: (steps: WorkflowStep[], links: WorkflowLink[]) => void
+  /** Steps and links on the canvas; pass it together with onWorkflowChange to control them */
+  workflow?: Workflow
+  /** Steps and links the builder starts with when it manages the workflow itself */
+  defaultWorkflow?: Workflow
+  /** Called with the next steps and links when a step is added, edited, or deleted */
+  onWorkflowChange?: (workflow: Workflow, eventDetails: OpsWorkflowBuilderBlockChangeEventDetails) => void
+}
+
+/** Steps and the links between them. They change together, so they are one value. */
+export interface Workflow {
+  /** Steps on the canvas */
+  steps: WorkflowStep[]
+  /** Links between the steps */
+  links: WorkflowLink[]
 }
 
 export type WorkflowStepKind = 'trigger' | 'condition' | 'ai' | 'data' | 'wait' | 'notify' | 'mail'
@@ -55,12 +70,15 @@ export type WorkflowStepKind = 'trigger' | 'condition' | 'ai' | 'data' | 'wait' 
 export interface WorkflowStage {
   id: string
   title: string
+  /** Color of the group around its steps */
   hue: Hue
 }
 
 export interface WorkflowStep {
   id: string
+  /** Id of the stage the step sits in */
   stage: string
+  /** Decides the icon, the color and which settings the step has */
   kind: WorkflowStepKind
   name: string
   /** Second line of the card */
@@ -72,20 +90,22 @@ export interface WorkflowStep {
 }
 
 export interface WorkflowLink {
+  /** Id of the step the link leaves */
   from: string
+  /** Id of the step the link enters */
   to: string
   /** Branch of a `condition` step */
   when?: 'yes' | 'no'
 }
 
 const KINDS: Record<WorkflowStepKind, { label: string; hue: Hue; icon: React.ReactNode }> = {
-  trigger: { label: '触发', hue: 'coral', icon: <Lightning weight="fill" /> },
-  condition: { label: '判断', hue: 'lemon', icon: <ArrowsSplit /> },
-  ai: { label: 'AI 处理', hue: 'lilac', icon: <Sparkle /> },
-  data: { label: '写入数据', hue: 'sky', icon: <Database /> },
-  wait: { label: '等待', hue: 'peach', icon: <Timer /> },
-  notify: { label: '发通知', hue: 'mint', icon: <Bell /> },
-  mail: { label: '发邮件', hue: 'aqua', icon: <EnvelopeSimple /> },
+  trigger: { label: '触发', hue: 'coral', icon: <LightningIcon weight="fill" /> },
+  condition: { label: '判断', hue: 'lemon', icon: <ArrowsSplitIcon /> },
+  ai: { label: 'AI 处理', hue: 'lilac', icon: <SparkleIcon /> },
+  data: { label: '写入数据', hue: 'sky', icon: <DatabaseIcon /> },
+  wait: { label: '等待', hue: 'peach', icon: <TimerIcon /> },
+  notify: { label: '发通知', hue: 'mint', icon: <BellIcon /> },
+  mail: { label: '发邮件', hue: 'aqua', icon: <EnvelopeSimpleIcon /> },
 }
 const PALETTE: WorkflowStepKind[] = ['ai', 'data', 'wait', 'notify', 'mail']
 
@@ -113,6 +133,8 @@ const DEFAULT_LINKS: WorkflowLink[] = [
   { from: 'refund', to: 'mail' },
 ]
 
+const DEFAULT_WORKFLOW: Workflow = { steps: DEFAULT_STEPS, links: DEFAULT_LINKS }
+
 const STEP_MS = 800
 
 /** Steps already passed in the test run, in order; the last one is running until `finished` */
@@ -125,15 +147,18 @@ const RunContext = React.createContext<Run | null>(null)
 export function OpsWorkflowBuilderBlock({
   title = '退款流程',
   stages = DEFAULT_STAGES,
-  defaultSteps = DEFAULT_STEPS,
-  defaultLinks = DEFAULT_LINKS,
+  workflow: workflowProp,
+  defaultWorkflow = DEFAULT_WORKFLOW,
   onWorkflowChange,
   className,
   ...props
 }: OpsWorkflowBuilderBlockProps) {
   const nextId = React.useRef(1)
-  const [flow, setFlow] = React.useState({ steps: defaultSteps, links: defaultLinks })
-  const { steps, links } = flow
+  const [{ steps, links }, setFlow] = useControllableState<Workflow, OpsWorkflowBuilderBlockChangeEventDetails>(
+    workflowProp,
+    defaultWorkflow,
+    onWorkflowChange,
+  )
   const [selected, setSelected] = React.useState<string | null>('check')
   const [amount, setAmount] = React.useState(680)
   const [run, setRun] = React.useState<Run | null>(null)
@@ -163,38 +188,47 @@ export function OpsWorkflowBuilderBlock({
     return () => window.clearTimeout(timer)
   }, [run, steps, links, amount])
 
-  const update = (nextSteps: WorkflowStep[], nextLinks = links) => {
+  const update = (
+    eventDetails: OpsWorkflowBuilderBlockChangeEventDetails,
+    nextSteps: WorkflowStep[],
+    nextLinks = links,
+  ) => {
+    if (!setFlow({ steps: nextSteps, links: nextLinks }, eventDetails)) return false
     setRun(null)
-    setFlow({ steps: nextSteps, links: nextLinks })
-    onWorkflowChange?.(nextSteps, nextLinks)
+    return true
   }
-  const edit = (change: Partial<WorkflowStep>) =>
-    update(steps.map((item) => (item.id === selected ? { ...item, ...change } : item)))
+  const edit: StepSettingsProps['onEdit'] = (change, event) =>
+    update(
+      createChangeEventDetails('input-change', event),
+      steps.map((item) => (item.id === selected ? { ...item, ...change } : item)),
+    )
 
   /** Puts the new step right after the selected one, or at the end */
-  const add = (kind: WorkflowStepKind) => {
+  const add = (kind: WorkflowStepKind, event: React.MouseEvent) => {
     const after = step ?? steps.at(-1)!
     const id = `step-${nextId.current++}`
     const outgoing = links.find((link) => link.from === after.id)
-    update(
+    const added = update(
+      createChangeEventDetails('item-press', event),
       [...steps, { id, stage: after.stage, kind, name: KINDS[kind].label, retries: 0 }],
       [
         ...links.map((link) => (link === outgoing ? { ...link, to: id } : link)),
         outgoing ? { from: id, to: outgoing.to } : { from: after.id, to: id },
       ],
     )
-    setSelected(id)
+    if (added) setSelected(id)
   }
 
-  const remove = (id: string) => {
+  const remove = (id: string, event: React.MouseEvent) => {
     const next = links.find((link) => link.from === id)
-    update(
+    const removed = update(
+      createChangeEventDetails('item-press', event),
       steps.filter((item) => item.id !== id),
       links
         .filter((link) => link.from !== id)
         .flatMap((link) => (link.to !== id ? [link] : next ? [{ ...link, to: next.to }] : [])),
     )
-    setSelected(null)
+    if (removed) setSelected(null)
   }
 
   const nodes = React.useMemo<TopologyFlowNode[]>(
@@ -252,7 +286,7 @@ export function OpsWorkflowBuilderBlock({
           </NumberFieldGroup>
         </NumberField>
         <Button loading={running} onClick={() => setRun({ passed: [steps[0]!.id], finished: false })}>
-          <Play size={16} weight="fill" />
+          <PlayIcon size={16} weight="fill" />
           试运行
         </Button>
       </header>
@@ -281,7 +315,7 @@ export function OpsWorkflowBuilderBlock({
             aria-label="步骤设置"
             className="absolute top-4 right-4 hidden w-68 flex-col gap-4 rounded-overlay bg-glaze-n0 p-4 shadow-glaze-overlay lg:flex"
           >
-            <StepSettings key={step.id} step={step} onEdit={edit} onRemove={() => remove(step.id)} />
+            <StepSettings key={step.id} step={step} onEdit={edit} onRemove={(event) => remove(step.id, event)} />
           </aside>
         )}
 
@@ -295,7 +329,7 @@ export function OpsWorkflowBuilderBlock({
               key={kind}
               type="button"
               disabled={running}
-              onClick={() => add(kind)}
+              onClick={(event) => add(kind, event)}
               className="flex w-18 shrink-0 cursor-pointer flex-col items-center gap-1.5 rounded-control py-2 text-xs font-medium outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-default disabled:opacity-45"
             >
               <ItemIcon size="sm" hue={KINDS[kind].hue}>
@@ -309,7 +343,7 @@ export function OpsWorkflowBuilderBlock({
 
       {step && (
         <div className="flex flex-col gap-4 bg-glaze-n0 p-5 lg:hidden">
-          <StepSettings key={step.id} step={step} onEdit={edit} onRemove={() => remove(step.id)} />
+          <StepSettings key={step.id} step={step} onEdit={edit} onRemove={(event) => remove(step.id, event)} />
         </div>
       )}
     </section>
@@ -318,8 +352,8 @@ export function OpsWorkflowBuilderBlock({
 
 interface StepSettingsProps {
   step: WorkflowStep
-  onEdit: (change: Partial<WorkflowStep>) => void
-  onRemove: () => void
+  onEdit: (change: Partial<WorkflowStep>, event: Event | React.SyntheticEvent) => void
+  onRemove: (event: React.MouseEvent) => void
 }
 
 function StepSettings({ step, onEdit, onRemove }: StepSettingsProps) {
@@ -332,18 +366,18 @@ function StepSettings({ step, onEdit, onRemove }: StepSettingsProps) {
         <span className="flex-1 text-base font-semibold">{kind.label}</span>
         {step.kind !== 'trigger' && step.kind !== 'condition' && (
           <Button size="icon" variant="ghost" aria-label="删除步骤" className="size-8" onClick={onRemove}>
-            <Trash size={16} />
+            <TrashIcon size={16} />
           </Button>
         )}
       </div>
       <Field>
         <FieldLabel>名称</FieldLabel>
-        <Input value={step.name} onChange={(event) => onEdit({ name: event.target.value })} />
+        <Input value={step.name} onChange={(event) => onEdit({ name: event.target.value }, event)} />
       </Field>
       {step.kind === 'condition' ? (
         <Field>
           <FieldLabel>金额</FieldLabel>
-          <NumberField min={0} step={50} value={step.threshold ?? 0} onValueChange={(value) => onEdit({ threshold: value ?? 0 })}>
+          <NumberField min={0} step={50} value={step.threshold ?? 0} onValueChange={(value, eventDetails) => onEdit({ threshold: value ?? 0 }, eventDetails.event)}>
             <NumberFieldGroup>
               <NumberFieldDecrement />
               <NumberFieldInput />
@@ -358,7 +392,7 @@ function StepSettings({ step, onEdit, onRemove }: StepSettingsProps) {
             <CollapsibleContent className="flex flex-col gap-3 pt-3">
               <label className="flex cursor-pointer items-center justify-between text-sm">
                 自动重试
-                <Switch checked={retries > 0} onCheckedChange={(on) => onEdit({ retries: on ? 1 : 0 })} />
+                <Switch checked={retries > 0} onCheckedChange={(on, eventDetails) => onEdit({ retries: on ? 1 : 0 }, eventDetails.event)} />
               </label>
               {retries > 0 && (
                 <SegmentedControl
@@ -366,7 +400,7 @@ function StepSettings({ step, onEdit, onRemove }: StepSettingsProps) {
                   size="sm"
                   options={['1', '2', '3'].map((value) => ({ value, label: `${value} 次` }))}
                   value={String(retries)}
-                  onValueChange={(value) => onEdit({ retries: Number(value) })}
+                  onValueChange={(value, eventDetails) => onEdit({ retries: Number(value) }, eventDetails.event)}
                 />
               )}
             </CollapsibleContent>
@@ -396,9 +430,9 @@ function StepNode({ id, data, selected }: TopologyNodeProps) {
         {data.subtitle && <span className="truncate text-xs text-glaze-n600">{data.subtitle}</span>}
       </span>
       {current ? (
-        <CircleNotch size={18} weight="bold" className="shrink-0 animate-spin text-glaze-accent-500" aria-label="运行中" />
+        <CircleNotchIcon size={18} weight="bold" className="shrink-0 animate-spin text-glaze-accent-500" aria-label="运行中" />
       ) : (
-        passed && <CheckCircle size={18} weight="fill" className="shrink-0 text-glaze-mint-500" aria-label="已完成" />
+        passed && <CheckCircleIcon size={18} weight="fill" className="shrink-0 text-glaze-mint-500" aria-label="已完成" />
       )}
       <TopologyNodeHandle type="source" />
     </TopologyNodeCard>

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { At, MagnifyingGlass, X } from '@phosphor-icons/react'
+import { AtIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import {
   Input,
   InputGroup,
@@ -16,7 +16,7 @@ function InputDecoratorsDemo() {
     <div className="flex w-full max-w-sm flex-col gap-3">
       <InputGroup>
         <InputGroupAddon>
-          <MagnifyingGlass size={16} />
+          <MagnifyingGlassIcon size={16} />
         </InputGroupAddon>
         <InputGroupInput
           value={keyword}
@@ -26,14 +26,14 @@ function InputDecoratorsDemo() {
         {keyword && (
           <InputGroupAddon align="inline-end">
             <InputGroupButton onClick={() => setKeyword('')} aria-label="清空">
-              <X size={13} weight="bold" />
+              <XIcon size={13} weight="bold" />
             </InputGroupButton>
           </InputGroupAddon>
         )}
       </InputGroup>
       <InputGroup>
         <InputGroupAddon>
-          <At size={15} />
+          <AtIcon size={15} />
         </InputGroupAddon>
         <InputGroupInput defaultValue="ops-team" />
         <InputGroupAddon align="inline-end">
@@ -50,14 +50,14 @@ const demo: ComponentDemoGroup = {
       <div className="flex w-full max-w-sm flex-col gap-3">
         <InputGroup>
           <InputGroupAddon>
-            <MagnifyingGlass size={16} />
+            <MagnifyingGlassIcon size={16} />
           </InputGroupAddon>
           <InputGroupInput placeholder="搜索节点" />
         </InputGroup>
         <Input defaultValue="web-prod-01" />
       </div>
     ),
-    code: `import { MagnifyingGlass } from '@phosphor-icons/react'
+    code: `import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 
 export function Example() {
@@ -65,7 +65,7 @@ export function Example() {
     <div className="flex flex-col gap-3">
       <InputGroup>
         <InputGroupAddon>
-          <MagnifyingGlass size={16} />
+          <MagnifyingGlassIcon size={16} />
         </InputGroupAddon>
         <InputGroupInput placeholder="搜索节点" />
       </InputGroup>
@@ -80,7 +80,7 @@ export function Example() {
       title: '图标与后缀',
       render: () => <InputDecoratorsDemo />,
       code: `import * as React from 'react'
-import { At, MagnifyingGlass, X } from '@phosphor-icons/react'
+import { AtIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import {
   InputGroup,
   InputGroupAddon,
@@ -95,20 +95,20 @@ export function Example() {
     <div className="flex flex-col gap-3">
       <InputGroup>
         <InputGroupAddon>
-          <MagnifyingGlass size={16} />
+          <MagnifyingGlassIcon size={16} />
         </InputGroupAddon>
         <InputGroupInput value={value} onChange={(e) => setValue(e.target.value)} />
         {value && (
           <InputGroupAddon align="inline-end">
             <InputGroupButton onClick={() => setValue('')} aria-label="清空">
-              <X size={13} weight="bold" />
+              <XIcon size={13} weight="bold" />
             </InputGroupButton>
           </InputGroupAddon>
         )}
       </InputGroup>
       <InputGroup>
         <InputGroupAddon>
-          <At size={15} />
+          <AtIcon size={15} />
         </InputGroupAddon>
         <InputGroupInput defaultValue="ops-team" />
         <InputGroupAddon align="inline-end">

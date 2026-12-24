@@ -1,0 +1,33 @@
+{
+  "slug": "portfolio",
+  "exportName": "PortfolioPage",
+  "index": "35",
+  "title": {
+    "zh": "作品集",
+    "en": "Portfolio"
+  },
+  "badge": "WORK.SHOW",
+  "tone": "periwinkle",
+  "colorMode": "expressive",
+  "palette": "pastel-bento",
+  "category": "site",
+  "fullBleed": true,
+  "description": {
+    "zh": "大字首屏、整屏项目叠放与约稿表单。",
+    "en": "Poster-size opener, stacked full-screen projects, and a contact form."
+  },
+  "highlights": [
+    {
+      "zh": "滚动时项目一屏盖一屏",
+      "en": "Each project slides over the last as you scroll"
+    },
+    {
+      "zh": "四个项目四种图片排法",
+      "en": "Four projects, four picture layouts"
+    },
+    {
+      "zh": "约稿表单可选预算",
+      "en": "Contact form with a budget"
+    }
+  ]
+}

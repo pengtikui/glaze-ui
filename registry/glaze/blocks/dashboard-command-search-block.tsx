@@ -1,12 +1,13 @@
 import * as React from 'react'
 import {
-  ArrowSquareOut,
-  Browsers,
-  FileText,
-  MagnifyingGlass,
-  Ticket,
-  User,
-  X,
+  ArrowSquareOutIcon,
+  BrowsersIcon,
+  CopyIcon,
+  FileTextIcon,
+  MagnifyingGlassIcon,
+  TicketIcon,
+  UserIcon,
+  XIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CommandPaletteBarCard } from '@/components/cards/command-palette-bar-card'
@@ -43,8 +44,10 @@ export interface DashboardCommandSearchBlockProps
   quickActions?: { label: string; shortcut: string }[]
   /** Initial resource type filter */
   defaultCategory?: SearchResourceCategory
-  /** Called when a search result is selected or opened */
+  /** Called with the result when it is opened by a click or Enter */
   onSelectResult?: (item: SearchResultItem) => void
+  /** Called with the label of the quick action pressed in the command bar */
+  onQuickAction?: (label: string) => void
 }
 
 export type SearchResourceType = 'page' | 'ticket' | 'member' | 'doc'
@@ -255,10 +258,10 @@ const RESOURCE_META: Record<
   SearchResourceType,
   { label: string; icon: React.ComponentType<{ size?: number; weight?: 'duotone' | 'bold' }> }
 > = {
-  page: { label: '页面', icon: Browsers },
-  ticket: { label: '工单', icon: Ticket },
-  member: { label: '成员', icon: User },
-  doc: { label: '文档', icon: FileText },
+  page: { label: '页面', icon: BrowsersIcon },
+  ticket: { label: '工单', icon: TicketIcon },
+  member: { label: '成员', icon: UserIcon },
+  doc: { label: '文档', icon: FileTextIcon },
 }
 
 const RESOURCE_ORDER: SearchResourceType[] = ['page', 'ticket', 'member', 'doc']
@@ -270,6 +273,7 @@ export function DashboardCommandSearchBlock({
   quickActions = DEFAULT_QUICK_ACTIONS,
   defaultCategory = 'all',
   onSelectResult,
+  onQuickAction,
   className,
   ...props
 }: DashboardCommandSearchBlockProps) {
@@ -362,10 +366,10 @@ export function DashboardCommandSearchBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold tracking-tight text-glaze-n900">
             {title}
           </h2>
-          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
+          <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
         <div className="max-w-full overflow-x-auto pb-0.5">
@@ -390,6 +394,7 @@ export function DashboardCommandSearchBlock({
         quickActions={quickActions}
         onAction={(label) => {
           toast({ title: `已执行「${label}」`, status: 'info' })
+          onQuickAction?.(label)
         }}
         tone="ink"
         size="f"
@@ -400,7 +405,7 @@ export function DashboardCommandSearchBlock({
           <div className="flex items-center gap-2">
             <InputGroup size="md" className="flex-1">
               <InputGroupAddon>
-                <MagnifyingGlass size={16} weight="bold" />
+                <MagnifyingGlassIcon size={16} weight="bold" />
               </InputGroupAddon>
               <InputGroupInput
                 value={query}
@@ -415,9 +420,9 @@ export function DashboardCommandSearchBlock({
                     type="button"
                     aria-label="清空搜索"
                     onClick={() => setQuery('')}
-                    className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n50 hover:text-glaze-n900"
+                    className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n50 hover:text-glaze-n900"
                   >
-                    <X size={13} weight="bold" />
+                    <XIcon size={13} weight="bold" />
                   </button>
                 </InputGroupAddon>
               )}
@@ -453,7 +458,7 @@ export function DashboardCommandSearchBlock({
             <div className="flex flex-col gap-4">
               {groupedResults.map((group) => (
                 <div key={group.type} className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between px-2 text-[12px] font-semibold text-glaze-n600">
+                  <div className="flex items-center justify-between px-2 text-xs font-medium text-glaze-n600">
                     <span>{group.label}</span>
                     <span className="font-glaze-mono tabular-nums">{group.entries.length}</span>
                   </div>
@@ -469,8 +474,8 @@ export function DashboardCommandSearchBlock({
                           onMouseEnter={() => setActiveId(item.id)}
                           onClick={() => handleOpenResult(item)}
                           className={cn(
-                            'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
-                            selected ? 'bg-glaze-periwinkle-50' : 'hover:bg-glaze-n25',
+                            'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                            selected ? 'bg-glaze-accent-50' : 'hover:bg-glaze-n25',
                           )}
                         >
                           <div className="flex min-w-0 items-center gap-3">
@@ -484,10 +489,10 @@ export function DashboardCommandSearchBlock({
                               </ItemIcon>
                             )}
                             <div className="min-w-0">
-                              <div className="truncate text-[14px] font-semibold text-glaze-n900">
+                              <div className="truncate text-sm font-semibold text-glaze-n900">
                                 {item.title}
                               </div>
-                              <div className="truncate text-[12px] text-glaze-n600">
+                              <div className="truncate text-xs text-glaze-n600">
                                 {item.subtitle} · {item.updatedAt}
                               </div>
                             </div>
@@ -539,7 +544,7 @@ export function DashboardCommandSearchBlock({
                           </StatusPill>
                         )}
                       </div>
-                      <h3 className="mt-1.5 mb-0 font-glaze-display text-[19px] leading-snug font-bold text-glaze-n900">
+                      <h3 className="mt-1.5 mb-0 font-glaze-display text-xl leading-snug font-semibold text-glaze-n900">
                         {activeItem.title}
                       </h3>
                     </div>
@@ -548,7 +553,7 @@ export function DashboardCommandSearchBlock({
                   <Kbd size="md">{activeItem.shortcut}</Kbd>
                 </div>
 
-                <div className="rounded-inner bg-glaze-n25 p-4 text-[14px] leading-relaxed text-glaze-n800">
+                <div className="rounded-inner bg-glaze-n25 p-4 text-sm leading-relaxed text-glaze-n800">
                   {activeItem.summary}
                 </div>
 
@@ -556,7 +561,7 @@ export function DashboardCommandSearchBlock({
                   {activeItem.meta.map((entry) => (
                     <div
                       key={entry.label}
-                      className="flex items-center justify-between gap-2 rounded-item bg-glaze-n25/70 px-3.5 py-2 text-[13px]"
+                      className="flex items-center justify-between gap-2 rounded-item bg-glaze-n25/70 px-3.5 py-2 text-sm"
                     >
                       <span className="text-glaze-n600">{entry.label}</span>
                       <span className="font-semibold text-glaze-n900">{entry.value}</span>
@@ -574,22 +579,24 @@ export function DashboardCommandSearchBlock({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n100 pt-4">
-                <div className="min-w-0 font-glaze-mono text-[12px] text-glaze-n600 truncate">
+                <div className="min-w-0 font-glaze-mono text-xs text-glaze-n600 truncate">
                   {activeItem.path}
                 </div>
                 <div className="flex items-center gap-2">
                   <CopyButton
                     value={activeItem.path}
-                    label="复制路径"
                     size="sm"
                     variant="secondary"
                     onCopied={() =>
                       toast({ title: '已复制路径', description: activeItem.path, status: 'normal' })
                     }
-                  />
+                  >
+                    <CopyIcon size={14} weight="bold" />
+                    复制路径
+                  </CopyButton>
                   <Button size="sm" onClick={() => handleOpenResult(activeItem)}>
                     <span>打开</span>
-                    <ArrowSquareOut size={14} weight="bold" />
+                    <ArrowSquareOutIcon size={14} weight="bold" />
                   </Button>
                 </div>
               </div>

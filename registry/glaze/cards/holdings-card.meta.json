@@ -1,0 +1,13 @@
+{
+  "code": "L32",
+  "componentName": "HoldingsCard",
+  "name": {
+    "zh": "持仓明细",
+    "en": "Holdings"
+  },
+  "slots": {
+    "zh": "持仓数量 · 成本/现价 · 浮动盈亏 · 仓位权重条",
+    "en": "Share quantity · cost vs market price · unrealized PnL · weight bars"
+  },
+  "domain": "finance"
+}

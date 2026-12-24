@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowRight, BookmarkSimple } from '@phosphor-icons/react'
+import { ArrowRightIcon, BookmarkSimpleIcon, CopyIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -159,7 +159,7 @@ export function MagazinePage() {
     toast({ title: isSaved ? '已取消收藏' : '已收藏', description: story.title, status: 'normal' })
   }
 
-  const subscribe = (event: React.FormEvent<HTMLFormElement>) => {
+  const subscribe = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     event.currentTarget.reset()
     toast({ title: '订阅成功', description: '下一期 1 月 5 日寄出', status: 'normal' })
@@ -271,7 +271,7 @@ export function MagazinePage() {
               <div className="flex flex-wrap items-center gap-4">
                 <Button size="lg" onClick={() => read(STORIES[9]!)}>
                   读访谈
-                  <ArrowRight size={18} />
+                  <ArrowRightIcon size={18} />
                 </Button>
                 <span className="text-sm">花农 · 陶阿姨，种了二十六年郁金香</span>
               </div>
@@ -309,7 +309,7 @@ export function MagazinePage() {
                   </div>
                   <img src={story.cover} alt="" className="col-start-1 row-start-2 aspect-3/2 w-full object-cover sm:col-start-3 sm:row-start-1" />
                   <Button size="icon" variant="ghost" aria-label={`收藏《${story.title}》`} aria-pressed={isSaved} onClick={() => toggleSaved(story)}>
-                    <BookmarkSimple size={20} weight={isSaved ? 'fill' : 'regular'} />
+                    <BookmarkSimpleIcon size={20} weight={isSaved ? 'fill' : 'regular'} />
                   </Button>
                 </li>
               )
@@ -324,7 +324,7 @@ export function MagazinePage() {
                 </PaginationItem>
                 {Array.from({ length: totalPages }, (_, position) => (
                   <PaginationItem key={position}>
-                    <PaginationLink isActive={page === position + 1} onClick={() => setPage(position + 1)}>
+                    <PaginationLink active={page === position + 1} onClick={() => setPage(position + 1)}>
                       {position + 1}
                     </PaginationLink>
                   </PaginationItem>
@@ -361,7 +361,10 @@ export function MagazinePage() {
             <p className="mt-5 mb-0 text-lg">{reading.summary}</p>
           </DrawerBody>
           <DrawerFooter>
-            <CopyButton variant="secondary" value={`https://example.com/stories/${reading.id}`} label="复制链接" />
+            <CopyButton variant="secondary" value={`https://example.com/stories/${reading.id}`}>
+              <CopyIcon size={14} weight="bold" />
+              复制链接
+            </CopyButton>
             <Button onClick={() => toggleSaved(reading)}>{saved.includes(reading.id) ? '取消收藏' : '收藏'}</Button>
           </DrawerFooter>
         </DrawerContent>

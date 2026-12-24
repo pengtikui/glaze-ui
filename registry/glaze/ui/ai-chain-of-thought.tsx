@@ -1,13 +1,13 @@
 import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import {
-  CaretDown,
-  CheckCircle,
-  Circle,
-  CircleNotch,
-  Globe,
-  Path,
-  WarningCircle,
+  CaretDownIcon,
+  CheckCircleIcon,
+  CircleIcon,
+  CircleNotchIcon,
+  GlobeIcon,
+  PathIcon,
+  WarningCircleIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
@@ -70,12 +70,12 @@ export function AiChainOfThoughtHeader({
     >
       <div className="flex min-w-0 items-center gap-2">
         <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-glaze-accent-100 text-glaze-accent-700">
-          <Path size={14} weight="bold" />
+          <PathIcon size={14} weight="bold" />
         </span>
         <span className="truncate text-sm font-semibold text-glaze-n900">{children}</span>
         {badge}
       </div>
-      <CaretDown
+      <CaretDownIcon
         size={14}
         weight="bold"
         className="shrink-0 text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
@@ -98,10 +98,15 @@ export function AiChainOfThoughtContent({
 }
 
 export interface AiChainOfThoughtStepProps extends React.ComponentProps<'div'> {
+  /** Title of the step */
   label: React.ReactNode
+  /** Detail text under the title */
   description?: React.ReactNode
+  /** Progress of the step; sets the status icon, pending steps are dimmed */
   status?: AiChainStepStatus
+  /** Replaces the status icon */
   icon?: React.ReactNode
+  /** Time taken, shown as given, e.g. `1.2s` */
   duration?: string
 }
 
@@ -118,18 +123,18 @@ export function AiChainOfThoughtStep({
   const statusIcon =
     icon ??
     (status === 'complete' ? (
-      <CheckCircle size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.normal.dot }} />
+      <CheckCircleIcon size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.normal.dot }} />
     ) : status === 'active' ? (
-      <CircleNotch
+      <CircleNotchIcon
         size={15}
         weight="bold"
         className="animate-spin"
         style={{ color: HUE_PALETTES.accent[500] }}
       />
     ) : status === 'error' ? (
-      <WarningCircle size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.error.dot }} />
+      <WarningCircleIcon size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.error.dot }} />
     ) : (
-      <Circle size={14} weight="bold" className="text-glaze-n300" />
+      <CircleIcon size={14} weight="bold" className="text-glaze-n300" />
     ))
 
   return (
@@ -189,6 +194,7 @@ export function AiChainOfThoughtSearchResults({
 }
 
 export interface AiChainOfThoughtSearchResultProps extends React.ComponentProps<'a'> {
+  /** Color of the result chip */
   hue?: Hue
 }
 
@@ -210,7 +216,7 @@ export function AiChainOfThoughtSearchResult({
       )}
       {...props}
     >
-      <Globe size={14} weight="bold" />
+      <GlobeIcon size={14} weight="bold" />
       <span>{children}</span>
     </a>
   )

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-sources-demo",
+  "type": "registry:component",
+  "title": "AiSources examples",
+  "description": "Usage examples for AiSources: basic usage; Collapsed by default, auto domain, and string badges.",
+  "registryDependencies": [
+    "@glaze/ai-sources"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-sources/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-sources/usage.tsx",
+      "content": "import {\n  AiInlineCitation,\n  AiSourceItem,\n  AiSources,\n  AiSourcesContent,\n  AiSourcesTrigger,\n} from '@/components/ui/ai-sources'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <p className=\"m-0 text-sm\">\n        Using CONCURRENTLY to create an index doesn’t block writes to the table\n        <AiInlineCitation\n          index={1}\n          title=\"PostgreSQL docs: CREATE INDEX\"\n          href=\"https://www.postgresql.org/docs/current/sql-createindex.html\"\n          domain=\"postgresql.org\"\n          snippet=\"Building an index concurrently does not block inserts, updates, or deletes on the table.\"\n        />.\n      </p>\n      <AiSources defaultOpen>\n        <AiSourcesTrigger count={1} />\n        <AiSourcesContent>\n          <AiSourceItem\n            title=\"PostgreSQL docs: CREATE INDEX\"\n            href=\"https://www.postgresql.org/docs/current/sql-createindex.html\"\n            domain=\"postgresql.org\"\n            score={0.97}\n          />\n        </AiSourcesContent>\n      </AiSources>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-sources/collapsed-and-string-index.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-sources/collapsed-and-string-index.tsx",
+      "content": "import {\n  AiInlineCitation,\n  AiSourceItem,\n  AiSources,\n  AiSourcesContent,\n  AiSourcesTrigger,\n} from '@/components/ui/ai-sources'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p>\n        HTTP/3 uses QUIC for zero round-trip handshakes\n        <AiInlineCitation index=\"RFC\" title=\"RFC 9114: HTTP/3\" href=\"https://datatracker.ietf.org/doc/html/rfc9114\" />.\n      </p>\n      <AiSources defaultOpen={false}>\n        <AiSourcesTrigger>Show references (2)</AiSourcesTrigger>\n        <AiSourcesContent>\n          <AiSourceItem title=\"RFC 9114: HTTP/3\" href=\"https://datatracker.ietf.org/doc/html/rfc9114\" />\n        </AiSourcesContent>\n      </AiSources>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

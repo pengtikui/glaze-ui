@@ -1,0 +1,27 @@
+{
+  "exportName": "RolesPermissionsBlock",
+  "title": {
+    "zh": "角色权限矩阵",
+    "en": "Roles & Permissions"
+  },
+  "category": "settings",
+  "tone": "sky",
+  "description": {
+    "zh": "多角色切换、分组权限开关与容器底部悬浮保存条。",
+    "en": "Role switcher, grouped permission toggles, and floating container save bar."
+  },
+  "highlights": [
+    {
+      "zh": "按业务域分组的权限开关矩阵",
+      "en": "Permission toggle matrix grouped by business domain"
+    },
+    {
+      "zh": "实时统计修改项并浮起 ActionBar",
+      "en": "Tracks pending edits and floats an ActionBar automatically"
+    },
+    {
+      "zh": "一键保存或撤销未提交改动",
+      "en": "One-click save or discard for uncommitted changes"
+    }
+  ]
+}

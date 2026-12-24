@@ -25,13 +25,39 @@ const FLOW_DATA = CANDLES.map((c, i) => ({
   flow: Math.round((c.close - c.open) * 320 + (((i * 31) % 9) - 4) * 40),
 }))
 
+const CANDLES_CODE = `// Deterministic random walk: each candle opens where the previous one closed
+const data: CandlestickPoint[] = []
+let open = 182
+for (let i = 0; i < 44; i++) {
+  const drift = Math.sin(i / 5) * 2.6 + (((i * 29) % 13) - 6) * 0.62
+  const close = Number((open + drift).toFixed(2))
+  const date = new Date(Date.UTC(2026, 8, 1 + i))
+  data.push({
+    time: \`\${date.getUTCMonth() + 1}/\${date.getUTCDate()}\`,
+    open,
+    close,
+    high: Number((Math.max(open, close) + 0.8 + ((i * 17) % 7) * 0.4).toFixed(2)),
+    low: Number((Math.min(open, close) - 0.8 - ((i * 23) % 7) * 0.4).toFixed(2)),
+    volume: 42_000 + ((i * 7919) % 23) * 3100 + Math.round(Math.abs(drift) * 6000),
+  })
+  open = close
+}`
+
+const FLOWS_CODE = `// Net money flow of each candle, following the direction of its price
+const flows = data.map((c, i) => ({
+  time: c.time,
+  flow: Math.round((c.close - c.open) * 320 + (((i * 31) % 9) - 4) * 40),
+}))`
+
 const demo: ComponentDemoGroup = {
   hero: {
     align: 'start',
     render: () => (
       <CandlestickChart data={CANDLES} averages={[{ period: 5 }, { period: 10 }]} />
     ),
-    code: `import { CandlestickChart } from '@/components/ui/candlestick-chart'
+    code: `import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
+
+${CANDLES_CODE}
 
 export function Example() {
   return (
@@ -52,7 +78,9 @@ export function Example() {
           annotations={[{ y: 196, label: '成本价', hue: 'accent' }]}
         />
       ),
-      code: `import { CandlestickChart } from '@/components/ui/candlestick-chart'
+      code: `import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
+
+${CANDLES_CODE}
 
 export function Example() {
   return (
@@ -73,7 +101,9 @@ export function Example() {
       render: () => (
         <CandlestickChart data={CANDLES} upHue="mint" downHue="coral" showVolume={false} zoomable />
       ),
-      code: `import { CandlestickChart } from '@/components/ui/candlestick-chart'
+      code: `import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
+
+${CANDLES_CODE}
 
 export function Example() {
   return (
@@ -89,7 +119,9 @@ export function Example() {
       render: () => (
         <CandlestickChart tone="ink" data={CANDLES} averages={[{ period: 10, hue: 'lemon' }]} />
       ),
-      code: `import { CandlestickChart } from '@/components/ui/candlestick-chart'
+      code: `import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
+
+${CANDLES_CODE}
 
 export function Example() {
   return (
@@ -120,12 +152,16 @@ export function Example() {
         </div>
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
-import { CandlestickChart } from '@/components/ui/candlestick-chart'
+import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
+
+${CANDLES_CODE}
+
+${FLOWS_CODE}
 
 export function Example() {
   return (
     <div className="flex w-full flex-col gap-3">
-      <CandlestickChart data={candles} className="h-60" syncId="stock" showVolume={false} showXAxis={false} yAxisWidth={56} />
+      <CandlestickChart data={data} className="h-60" syncId="stock" showVolume={false} showXAxis={false} yAxisWidth={56} />
       <BarChart
         data={flows}
         xKey="time"

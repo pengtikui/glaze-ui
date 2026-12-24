@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Lock } from '@phosphor-icons/react'
+import { LockIcon } from '@phosphor-icons/react'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { InputGroupAddon } from '@/components/ui/input'
 import {
@@ -131,7 +131,7 @@ export function Example() {
           <PasswordField>
             <PasswordFieldGroup surface="white">
               <InputGroupAddon>
-                <Lock size={16} />
+                <LockIcon size={16} />
               </InputGroupAddon>
               <PasswordFieldInput aria-label="密码" placeholder="默认" />
               <PasswordFieldToggle />
@@ -139,7 +139,7 @@ export function Example() {
           </PasswordField>
         </div>
       ),
-      code: `import { Lock } from '@phosphor-icons/react'
+      code: `import { LockIcon } from '@phosphor-icons/react'
 import { InputGroupAddon } from '@/components/ui/input'
 import {
   PasswordField,
@@ -160,7 +160,7 @@ export function Example() {
       <PasswordField>
         <PasswordFieldGroup surface="white">
           <InputGroupAddon>
-            <Lock size={16} />
+            <LockIcon size={16} />
           </InputGroupAddon>
           <PasswordFieldInput aria-label="密码" placeholder="默认" />
           <PasswordFieldToggle />

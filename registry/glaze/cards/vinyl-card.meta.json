@@ -1,0 +1,13 @@
+{
+  "code": "S48",
+  "componentName": "VinylCard",
+  "name": {
+    "zh": "黑胶唱片",
+    "en": "Vinyl Record"
+  },
+  "slots": {
+    "zh": "唱片封面 · 曲名与歌手 · 播放时旋转",
+    "en": "Record label cover · track and artist · spins while playing"
+  },
+  "domain": "media"
+}

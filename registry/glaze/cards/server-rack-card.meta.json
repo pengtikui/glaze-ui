@@ -1,0 +1,13 @@
+{
+  "code": "L8",
+  "componentName": "ServerRackCard",
+  "name": {
+    "zh": "机架监控",
+    "en": "Server Rack"
+  },
+  "slots": {
+    "zh": "深色机柜 · 状态灯 · 负载条",
+    "en": "Dark rack bay · status LEDs · load bars"
+  },
+  "domain": "ops"
+}

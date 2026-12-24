@@ -1,0 +1,13 @@
+{
+  "code": "W12",
+  "componentName": "ProfileCard",
+  "name": {
+    "zh": "个人名片",
+    "en": "Profile Bio"
+  },
+  "slots": {
+    "zh": "头像认证 · 简介/职位 · 关注分享或 3 栏数据指标",
+    "en": "Verified avatar · bio/role · follow/share actions or 3-column stats"
+  },
+  "domain": "social"
+}

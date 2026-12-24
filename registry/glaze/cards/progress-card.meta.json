@@ -1,0 +1,13 @@
+{
+  "code": "S3",
+  "componentName": "ProgressCard",
+  "name": {
+    "zh": "进度与配额",
+    "en": "Progress & Quota"
+  },
+  "slots": {
+    "zh": "标签 · 百分比或用量/总量 · 线性进度条 · 说明",
+    "en": "Label · percentage or used/total · linear progress bar · caption"
+  },
+  "domain": "metrics"
+}

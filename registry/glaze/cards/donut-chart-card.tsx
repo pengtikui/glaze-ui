@@ -11,11 +11,17 @@ export interface DonutSegment {
 }
 
 export interface DonutChartCardProps extends CardTileProps {
+  /** Heading of the card */
   title: string
+  /** Text opposite the heading; the number of segments is shown without it */
   subtitle?: string
+  /** Caption in the center of the donut */
   totalLabel?: string
+  /** Text in the center of the donut; the sum of the segments is shown without it */
   totalValue?: string
+  /** Slices of the donut, also listed in the legend */
   segments: DonutSegment[]
+  /** Card background */
   tone?: TileTone
 }
 
@@ -43,8 +49,8 @@ export function DonutChartCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-5', className)} data-slot="donut-chart-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[17px] font-bold">{title}</span>
-        <span className="text-[14px]" style={{ color: theme.soft }}>
+        <span className="text-base font-semibold">{title}</span>
+        <span className="text-sm" style={{ color: theme.soft }}>
           {subtitle ?? `${segments.length} 类`}
         </span>
       </div>
@@ -72,7 +78,7 @@ export function DonutChartCard({
           {arcs.map((g, i) => (
             <div
               key={i}
-              className="flex items-center gap-2.5 min-h-11 text-[14px]"
+              className="flex items-center gap-2.5 min-h-11 text-sm"
               style={{ borderTop: i === 0 ? 'none' : `1px solid ${theme.divider}` }}
             >
               <span

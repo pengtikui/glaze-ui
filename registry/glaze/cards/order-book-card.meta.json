@@ -1,0 +1,13 @@
+{
+  "code": "T20",
+  "componentName": "OrderBookCard",
+  "name": {
+    "zh": "买卖盘口",
+    "en": "Order Book"
+  },
+  "slots": {
+    "zh": "五档卖盘深度条 · 最新价 + 价差 · 五档买盘深度条",
+    "en": "5 ask depth levels · last price and spread · 5 bid depth levels"
+  },
+  "domain": "finance"
+}

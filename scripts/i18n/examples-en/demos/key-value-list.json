@@ -24,7 +24,7 @@
   "构建版本": "Build",
   "镜像摘要": "Image digest",
   "点开时再取明文": "Fetch the plaintext on reveal",
-  "只传 maskedValue 与 loadValue：首次显示或复制时才请求明文，失败后可重试。": "Pass only maskedValue and loadValue: the plaintext is requested on the first reveal or copy, and can be retried after a failure.",
+  "只传 maskedValue 与 loadValue：首次显示或复制时才请求明文，失败后可重试；失败提示写在 KeyValueSecretError 里。": "Pass only maskedValue and loadValue: the plaintext is requested on the first reveal or copy, and can be retried after a failure. The failure message goes in KeyValueSecretError.",
   "API 密钥": "API key",
   "数据库密码": "Database password",
   "没有查看权限": "Access denied"

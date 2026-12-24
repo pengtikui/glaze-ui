@@ -51,7 +51,7 @@ export function SocialQrCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <SocialPlatformBadge platform={platform} size="sm" />
-          <span className="truncate text-[14px] font-bold">
+          <span className="truncate text-sm font-semibold">
             {title ?? `${preset.label}名片`}
           </span>
         </div>
@@ -60,7 +60,7 @@ export function SocialQrCard({
           value={handle}
           onCopied={onCopy}
           aria-label="复制账号"
-          className="h-7 gap-1 px-2.5 text-[12px]"
+          className="h-7 gap-1 px-2.5 text-xs"
           style={{ backgroundColor: btnBg, color: theme.ink }}
         />
       </div>
@@ -77,11 +77,11 @@ export function SocialQrCard({
         )}
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="truncate font-glaze-mono text-[14px] font-bold" style={{ color: theme.ink }}>
+          <span className="truncate font-glaze-mono text-sm font-semibold" style={{ color: theme.ink }}>
             {handle}
           </span>
           {hint && (
-            <span className="line-clamp-2 text-[12px] leading-snug" style={{ color: theme.soft }}>
+            <span className="line-clamp-2 text-xs leading-snug" style={{ color: theme.soft }}>
               {hint}
             </span>
           )}

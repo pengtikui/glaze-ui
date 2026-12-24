@@ -1,0 +1,54 @@
+{
+  "title": "WaterfallChart",
+  "cnTitle": "瀑布图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "增减桥接与累计汇总的瀑布图，按涨跌色系着色。",
+    "en": "Waterfall bridge chart with cumulative totals colored by trend direction."
+  },
+  "parts": [
+    "WaterfallChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "财务利润桥、ARR 变动或预算拆解：清晰展示期初、各项正负增减与期末合计",
+      "en": "Profit bridges, ARR movements, or budget breakdowns showing opening balance, positive/negative deltas, and closing total"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "bar-chart",
+      "zh": "各项独立并行，不存在累计桥接关系",
+      "en": "Independent categories without cumulative bridging"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / ↑",
+      "zh": "读取并播报上一个数据点",
+      "en": "Move to and announce the previous data point"
+    },
+    {
+      "key": "→ / ↓",
+      "zh": "读取并播报下一个数据点",
+      "en": "Move to and announce the next data point"
+    },
+    {
+      "key": "Home / End",
+      "zh": "跳到首尾数据点",
+      "en": "Jump to the first or last data point"
+    },
+    {
+      "key": "Esc",
+      "zh": "清除当前读取的数据点，焦点留在图表上",
+      "en": "Clear the active data point and keep focus on the chart"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+    "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "code": "L38",
+  "componentName": "StockLevelCard",
+  "name": {
+    "zh": "库存预警",
+    "en": "Stock Levels"
+  },
+  "slots": {
+    "zh": "商品与库存 · 安全库存标记 · 可卖天数 · 补货按钮",
+    "en": "Products and stock · safety stock marker · days of cover · reorder button"
+  },
+  "domain": "commerce"
+}

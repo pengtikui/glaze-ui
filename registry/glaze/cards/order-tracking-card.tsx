@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Check, Package, Truck } from '@phosphor-icons/react'
+import { CheckIcon, PackageIcon, TruckIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -62,12 +62,12 @@ export function OrderTrackingCard({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <Package size={18} weight="bold" className="shrink-0" style={{ color: theme.accent }} />
-            <span className="truncate font-glaze-display text-[17px] font-semibold text-(--tile-ink)">
+            <PackageIcon size={18} weight="bold" className="shrink-0" style={{ color: theme.accent }} />
+            <span className="truncate font-glaze-display text-base font-semibold text-(--tile-ink)">
               {carrier}
             </span>
           </div>
-          <div className="mt-0.5 truncate font-glaze-mono text-[12px] text-(--tile-soft)">
+          <div className="mt-0.5 truncate font-glaze-mono text-xs text-(--tile-soft)">
             {orderNo}
           </div>
         </div>
@@ -105,7 +105,7 @@ export function OrderTrackingCard({
                   }}
                 >
                   {isCompleted ? (
-                    <Check size={12} weight="bold" className="text-glaze-on-accent" />
+                    <CheckIcon size={12} weight="bold" className="text-glaze-on-accent" />
                   ) : isCurrent ? (
                     <span
                       className="h-2.5 w-2.5 rounded-full"
@@ -119,13 +119,13 @@ export function OrderTrackingCard({
                   )}
                 </span>
                 <span
-                  className="text-[12px] leading-tight font-medium whitespace-nowrap"
+                  className="text-xs leading-tight font-medium whitespace-nowrap"
                   style={{ color: isReached ? theme.ink : theme.soft }}
                 >
                   {step.label}
                 </span>
                 {step.time && (
-                  <span className="font-glaze-mono text-[11px] leading-none whitespace-nowrap tabular-nums text-(--tile-soft)">
+                  <span className="font-glaze-mono text-2xs leading-none whitespace-nowrap tabular-nums text-(--tile-soft)">
                     {step.time}
                   </span>
                 )}
@@ -136,11 +136,11 @@ export function OrderTrackingCard({
       </div>
 
       <div
-        className="flex items-center justify-between gap-2 rounded-control px-3 py-1.5 text-[12px]"
+        className="flex items-center justify-between gap-2 rounded-control px-3 py-1.5 text-xs"
         style={{ backgroundColor: footerBg }}
       >
         <span className="inline-flex items-center gap-1.5 text-(--tile-soft)">
-          <Truck size={14} weight="bold" style={{ color: theme.accent }} />
+          <TruckIcon size={14} weight="bold" style={{ color: theme.accent }} />
           <span>预计送达</span>
         </span>
         <span className="font-semibold tabular-nums text-(--tile-ink)">{eta}</span>

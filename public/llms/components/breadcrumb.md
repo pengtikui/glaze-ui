@@ -2,17 +2,115 @@
 
 > Navigation trail showing the current page hierarchy.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/breadcrumb`
+- Import from: `@/components/ui/breadcrumb`
+- Exports: `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis`
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/breadcrumb.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/breadcrumb-demo.json
 
-```bash
-npx shadcn@latest add @glaze/breadcrumb
+## Usage
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
+
+export function Example() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#home">Workspace</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#clusters">Clusters</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Shanghai primary node</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/breadcrumb.json`
-- **Import Path**: `@/components/ui/breadcrumb`
-- **Exports**: `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis`
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`
+## Examples
+
+### Collapsed middle items
+
+```tsx
+import { HouseIcon } from '@phosphor-icons/react'
+import {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
+
+export function Example() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#root"><HouseIcon size={14} /><span>Home</span></BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbEllipsis /></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbLink href="#settings">Settings</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbPage>Access keys</BreadcrumbPage></BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}
+```
+
+### Custom separator and link rendering
+
+BreadcrumbSeparator accepts custom children; BreadcrumbLink supports render for router links or buttons.
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
+
+export function Example() {
+  return (
+    <Breadcrumb aria-label="Docs path">
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink render={<button type="button" />}>All projects</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator>/</BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbLink render={<button type="button" />}>Payment gateway</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator>/</BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbPage>Webhook logs</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,15 +118,15 @@ npx shadcn@latest add @glaze/breadcrumb
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Tabs](/llms/components/tabs.md) | Sibling views at the same hierarchy level |
-| [Stepper](/llms/components/stepper.md) | Sequential multi-step workflows |
-| [OverflowList](/llms/components/overflow-list.md) | The path is too long and its middle levels should fold |
+| [Tabs](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tabs.md) | Sibling views at the same hierarchy level |
+| [Stepper](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/stepper.md) | Sequential multi-step workflows |
+| [OverflowList](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/overflow-list.md) | The path is too long and its middle levels should fold |
 
 ## API Reference
 
 ### Breadcrumb
 
-Extends: `React.ComponentProps<'nav'>`
+Also takes the props of [`<nav>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -36,147 +134,24 @@ Extends: `React.ComponentProps<'nav'>`
 
 ### BreadcrumbList
 
-Extends: `React.ComponentProps<'ol'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<ol>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol).
 
 ### BreadcrumbItem
 
-Extends: `React.ComponentProps<'li'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<li>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/li).
 
 ### BreadcrumbLink
 
-Extends: `useRender.ComponentProps<'a'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [useRender (`render` prop)](https://base-ui.com/react/utils/use-render.md), [`<a>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a).
 
 ### BreadcrumbPage
 
-Extends: `React.ComponentProps<'span'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 ### BreadcrumbSeparator
 
-Extends: `React.ComponentProps<'li'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<li>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/li).
 
 ### BreadcrumbEllipsis
 
-Extends: `React.ComponentProps<'span'>`
-
-Inherits standard Base UI / HTML element props.
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { useRender } from '@base-ui/react/use-render'
-import { CaretRight, DotsThree } from '@phosphor-icons/react'
-import { cn } from 'cn'
-
-export interface BreadcrumbProps extends React.ComponentProps<'nav'> {
-  /** Screen reader label */
-  'aria-label'?: string
-}
-
-export function Breadcrumb({ 'aria-label': ariaLabel = '面包屑导航', ...props }: BreadcrumbProps) {
-  return <nav data-slot="breadcrumb" aria-label={ariaLabel} {...props} />
-}
-
-export function BreadcrumbList({ className, ...props }: React.ComponentProps<'ol'>) {
-  return (
-    <ol
-      data-slot="breadcrumb-list"
-      className={cn(
-        'm-0 flex flex-wrap items-center gap-1.5 p-0 text-sm text-glaze-n600 list-none',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function BreadcrumbItem({ className, ...props }: React.ComponentProps<'li'>) {
-  return (
-    <li
-      data-slot="breadcrumb-item"
-      className={cn('inline-flex min-w-0 items-center gap-1.5', className)}
-      {...props}
-    />
-  )
-}
-
-export interface BreadcrumbLinkProps extends useRender.ComponentProps<'a'> {}
-
-/** Clickable breadcrumb item; with a router or button use `render={<button onClick={…} />}`. */
-export function BreadcrumbLink({ render, className, ...props }: BreadcrumbLinkProps) {
-  return useRender({
-    defaultTagName: 'a',
-    render,
-    props: {
-      'data-slot': 'breadcrumb-link',
-      className: cn(
-        'inline-flex cursor-pointer items-center gap-1.5 truncate font-medium text-glaze-n600 no-underline transition-colors duration-150 outline-none hover:text-glaze-n900 focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-        className,
-      ),
-      ...props,
-    },
-  })
-}
-
-export function BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>) {
-  return (
-    <span
-      data-slot="breadcrumb-page"
-      role="link"
-      aria-disabled="true"
-      aria-current="page"
-      className={cn(
-        'inline-flex min-w-0 items-center gap-1.5 truncate font-glaze-display font-semibold text-glaze-n900',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function BreadcrumbSeparator({
-  children,
-  className,
-  ...props
-}: React.ComponentProps<'li'>) {
-  return (
-    <li
-      data-slot="breadcrumb-separator"
-      role="presentation"
-      aria-hidden="true"
-      className={cn('inline-flex shrink-0 items-center text-glaze-n300', className)}
-      {...props}
-    >
-      {children ?? <CaretRight size={14} weight="bold" />}
-    </li>
-  )
-}
-
-export function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<'span'>) {
-  return (
-    <span
-      data-slot="breadcrumb-ellipsis"
-      role="presentation"
-      aria-hidden="true"
-      className={cn(
-        'inline-flex h-6 w-6 items-center justify-center rounded-full text-glaze-n500',
-        className,
-      )}
-      {...props}
-    >
-      <DotsThree size={16} weight="bold" />
-      <span className="sr-only">更多层级</span>
-    </span>
-  )
-}
-```
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).

@@ -1,0 +1,33 @@
+{
+  "slug": "learning-path",
+  "exportName": "LearningPathPage",
+  "index": "40",
+  "title": {
+    "zh": "学习路径",
+    "en": "Learning Path"
+  },
+  "badge": "LEARN.PATH",
+  "tone": "mint",
+  "colorMode": "expressive",
+  "palette": "pastel-bento",
+  "category": "life",
+  "fullBleed": true,
+  "description": {
+    "zh": "沿小路一课课往前走的语言课程。",
+    "en": "A language course you follow lesson by lesson along a trail."
+  },
+  "highlights": [
+    {
+      "zh": "每个单元一片不同颜色的地形",
+      "en": "Every unit is terrain in its own color"
+    },
+    {
+      "zh": "选择与组句练习，错题回到末尾",
+      "en": "Choice and sentence exercises, with missed ones repeated"
+    },
+    {
+      "zh": "连续天数、经验与红心",
+      "en": "Streak, XP, and hearts"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CaretDown, MagnifyingGlass, Translate } from '@phosphor-icons/react'
+import { CaretDownIcon, MagnifyingGlassIcon, TranslateIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from '@/components/ui/menu'
@@ -104,7 +104,7 @@ function HeaderActions() {
         aria-haspopup="dialog"
         className="bg-glaze-n0 px-3 text-glaze-n600 hover:text-glaze-n900 sm:px-3.5"
       >
-        <MagnifyingGlass size={15} weight="bold" />
+        <MagnifyingGlassIcon size={15} weight="bold" />
         <span className="max-sm:sr-only">{ui.nav.search}</span>
         <Kbd className="hidden bg-glaze-canvas px-2 sm:inline-flex lg:max-xl:hidden">{searchShortcut}</Kbd>
       </Button>
@@ -113,11 +113,11 @@ function HeaderActions() {
         <MenuTrigger
           aria-label={ui.nav.languageAriaLabel}
           title={ui.nav.languageAriaLabel}
-          className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-xs font-medium text-glaze-n800 transition-colors outline-none glaze-focus hover:bg-glaze-n100/80 hover:text-glaze-n900 data-popup-open:bg-glaze-n100/80"
+          className="glaze-hit-area inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-xs font-medium text-glaze-n800 transition-colors outline-none glaze-focus hover:bg-glaze-n100/80 hover:text-glaze-n900 data-popup-open:bg-glaze-n100/80"
         >
-          <Translate size={15} weight="bold" className="text-glaze-n600" />
+          <TranslateIcon size={15} weight="bold" className="text-glaze-n600" />
           <span className="max-sm:hidden">{LOCALE_LABELS[locale].short}</span>
-          <CaretDown size={12} weight="bold" className="text-glaze-n600 max-sm:hidden" />
+          <CaretDownIcon size={12} weight="bold" className="text-glaze-n600 max-sm:hidden" />
         </MenuTrigger>
         <MenuContent align="end" className="min-w-36">
           <MenuRadioGroup value={locale} onValueChange={handleSwitchLocale}>

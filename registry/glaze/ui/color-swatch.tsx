@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
-import { Check } from '@phosphor-icons/react'
+import { CheckIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { useControllableState } from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
@@ -85,6 +85,7 @@ export function ColorSwatchGroup({
 /** One swatch; use it inside ColorSwatchGroup, which handles selection and arrow keys. */
 export interface ColorSwatchProps
   extends Omit<React.ComponentProps<typeof BaseRadio.Root>, 'value' | 'style'> {
+  /** Inline styles, merged over the swatch background */
   style?: React.CSSProperties
   /** Option value (e.g. a Hue name or CSS color) */
   value: string
@@ -127,7 +128,7 @@ export function ColorSwatch({
       style={{ backgroundColor: resolvedColor, ...style }}
       {...props}
     >
-      {checked && <Check size={ctx.size === 'sm' ? 12 : 15} weight="bold" />}
+      {checked && <CheckIcon size={ctx.size === 'sm' ? 12 : 15} weight="bold" />}
     </BaseRadio.Root>
   )
 }

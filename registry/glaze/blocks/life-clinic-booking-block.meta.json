@@ -1,0 +1,27 @@
+{
+  "exportName": "LifeClinicBookingBlock",
+  "title": {
+    "zh": "预约挂号",
+    "en": "Clinic Booking"
+  },
+  "category": "life",
+  "tone": "aqua",
+  "description": {
+    "zh": "按科室、日期和时段挂号。",
+    "en": "Book a doctor by department, day, and time."
+  },
+  "highlights": [
+    {
+      "zh": "一张表看全部余号",
+      "en": "Every opening in one table"
+    },
+    {
+      "zh": "按姓名直接找医生",
+      "en": "Find a doctor by name"
+    },
+    {
+      "zh": "确认后显示就诊号",
+      "en": "Visit number after booking"
+    }
+  ]
+}

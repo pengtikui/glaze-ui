@@ -1,0 +1,13 @@
+{
+  "code": "W70",
+  "componentName": "VoiceMemoCard",
+  "name": {
+    "zh": "语音备忘",
+    "en": "Voice Memo"
+  },
+  "slots": {
+    "zh": "可拖动波形 · 播放进度 · 时长",
+    "en": "Draggable waveform · playback position · length"
+  },
+  "domain": "media"
+}

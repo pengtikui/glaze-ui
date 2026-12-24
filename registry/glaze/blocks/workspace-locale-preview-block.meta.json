@@ -1,0 +1,27 @@
+{
+  "exportName": "WorkspaceLocalePreviewBlock",
+  "title": {
+    "zh": "多语言预览",
+    "en": "Translation Preview"
+  },
+  "category": "workspace",
+  "tone": "coral",
+  "description": {
+    "zh": "两台手机并排对照原文和译文。",
+    "en": "Source and translation side by side on two phones."
+  },
+  "highlights": [
+    {
+      "zh": "从右到左排版",
+      "en": "Right-to-left layout"
+    },
+    {
+      "zh": "超长提示",
+      "en": "Length warnings"
+    },
+    {
+      "zh": "大字号",
+      "en": "Large text"
+    }
+  ]
+}

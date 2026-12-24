@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker-demo",
+  "type": "registry:component",
+  "title": "DatePicker examples",
+  "description": "Usage examples for DatePicker: basic usage; Date range and presets; On the page; Two-month view, custom format, and disabled dates; Surfaces, sizes, and disabled.",
+  "dependencies": [
+    "date-fns"
+  ],
+  "registryDependencies": [
+    "@glaze/date-picker"
+  ],
+  "categories": [
+    "examples",
+    "datetime"
+  ],
+  "files": [
+    {
+      "path": "examples/date-picker/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/date-picker/usage.tsx",
+      "content": "import * as React from 'react'\nimport {\n  DatePicker,\n  DatePickerCalendar,\n  DatePickerClear,\n  DatePickerContent,\n  DatePickerPreset,\n  DatePickerPresets,\n  DatePickerTrigger,\n  DatePickerValue,\n} from '@/components/ui/date-picker'\n\nexport function Example() {\n  const [date, setDate] = React.useState<Date | null>(new Date())\n  return (\n    <DatePicker value={date} onValueChange={setDate}>\n      <DatePickerTrigger className=\"w-56\">\n        <DatePickerValue placeholder=\"Pick a release date\" />\n      </DatePickerTrigger>\n      <DatePickerContent>\n        <DatePickerCalendar />\n        <DatePickerPresets>\n          <DatePickerPreset value={new Date()}>Today</DatePickerPreset>\n          <DatePickerClear className=\"ml-auto\" />\n        </DatePickerPresets>\n      </DatePickerContent>\n    </DatePicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/date-picker/date-range.tsx",
+      "type": "registry:component",
+      "target": "components/examples/date-picker/date-range.tsx",
+      "content": "import * as React from 'react'\nimport { addDays } from 'date-fns'\nimport {\n  DatePickerCalendar,\n  DatePickerClear,\n  DatePickerContent,\n  DatePickerPreset,\n  DatePickerPresets,\n  DatePickerTrigger,\n  DatePickerValue,\n  DateRangePicker,\n  type DateRange,\n} from '@/components/ui/date-picker'\n\nexport function Example() {\n  const [range, setRange] = React.useState<DateRange | null>(null)\n  const today = new Date()\n  return (\n    <DateRangePicker value={range} onValueChange={setRange}>\n      <DatePickerTrigger className=\"w-72\">\n        <DatePickerValue placeholder=\"Pick a date range\" />\n      </DatePickerTrigger>\n      <DatePickerContent>\n        <DatePickerCalendar />\n        <DatePickerPresets>\n          <DatePickerPreset value={{ from: addDays(today, -6), to: today }}>Last 7 days</DatePickerPreset>\n          <DatePickerPreset value={{ from: addDays(today, -29), to: today }}>Last 30 days</DatePickerPreset>\n          <DatePickerClear className=\"ml-auto\" />\n        </DatePickerPresets>\n      </DatePickerContent>\n    </DateRangePicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/date-picker/inline.tsx",
+      "type": "registry:component",
+      "target": "components/examples/date-picker/inline.tsx",
+      "content": "import * as React from 'react'\nimport {\n  DatePicker,\n  DatePickerCalendar,\n  DatePickerClear,\n  DatePickerValue,\n} from '@/components/ui/date-picker'\n\nexport function Example() {\n  const [date, setDate] = React.useState<Date | null>(new Date(2026, 10, 18))\n  return (\n    <DatePicker value={date} onValueChange={setDate}>\n      <div className=\"flex flex-col items-center gap-3\">\n        <DatePickerCalendar surface=\"card\" size=\"md\" />\n        <div className=\"flex h-7 items-center gap-1 text-sm\">\n          <DatePickerValue />\n          <DatePickerClear />\n        </div>\n      </div>\n    </DatePicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/date-picker/format-and-constraints.tsx",
+      "type": "registry:component",
+      "target": "components/examples/date-picker/format-and-constraints.tsx",
+      "content": "import * as React from 'react'\nimport { addDays } from 'date-fns'\nimport {\n  DatePicker,\n  DatePickerCalendar,\n  DatePickerClear,\n  DatePickerContent,\n  DatePickerPreset,\n  DatePickerPresets,\n  DatePickerTrigger,\n  DatePickerValue,\n} from '@/components/ui/date-picker'\n\nexport function Example() {\n  const [date, setDate] = React.useState<Date | null>(new Date(2026, 10, 20))\n  return (\n    <DatePicker\n      value={date}\n      onValueChange={setDate}\n      format=\"MM/dd/yyyy\"\n      closeOnSelect={false}\n    >\n      <DatePickerTrigger className=\"w-60\">\n        <DatePickerValue placeholder=\"Pick a date\" />\n      </DatePickerTrigger>\n      <DatePickerContent>\n        <DatePickerCalendar\n          numberOfMonths={2}\n          showOutsideDays={false}\n          disabled={{ before: new Date(2026, 10, 15) }}\n        />\n        <DatePickerPresets>\n          <DatePickerPreset value={new Date(2026, 10, 18)}>Today</DatePickerPreset>\n          <DatePickerPreset value={addDays(new Date(2026, 10, 18), 14)}>In 2 weeks</DatePickerPreset>\n          <DatePickerClear className=\"ml-auto\" />\n        </DatePickerPresets>\n      </DatePickerContent>\n    </DatePicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/date-picker/surfaces-sizes-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/date-picker/surfaces-sizes-disabled.tsx",
+      "content": "import {\n  DatePicker,\n  DatePickerCalendar,\n  DatePickerContent,\n  DatePickerTrigger,\n  DatePickerValue,\n} from '@/components/ui/date-picker'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-3\">\n      <DatePicker defaultValue={new Date(2026, 10, 18)}>\n        <DatePickerTrigger surface=\"white\" size=\"sm\" className=\"w-48\">\n          <DatePickerValue />\n        </DatePickerTrigger>\n        <DatePickerContent>\n          <DatePickerCalendar />\n        </DatePickerContent>\n      </DatePicker>\n      <DatePicker defaultValue={new Date(2026, 10, 18)} disabled>\n        <DatePickerTrigger surface=\"white\" size=\"md\" className=\"w-52\">\n          <DatePickerValue />\n        </DatePickerTrigger>\n        <DatePickerContent>\n          <DatePickerCalendar />\n        </DatePickerContent>\n      </DatePicker>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

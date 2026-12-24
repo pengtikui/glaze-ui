@@ -2,17 +2,65 @@
 
 > Pill badge for 5 semantic states: normal, warning, error, info, and disabled.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/status-pill`
+- Import from: `@/components/ui/status-pill`
+- Exports: `StatusPill`
+- npm dependencies: `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/status-pill.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/status-pill-demo.json
 
-```bash
-npx shadcn@latest add @glaze/status-pill
+## Usage
+
+```tsx
+import { StatusPill } from '@/components/ui/status-pill'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <StatusPill status="normal">Healthy</StatusPill>
+      <StatusPill status="warning">High usage</StatusPill>
+      <StatusPill status="error">Node offline</StatusPill>
+      <StatusPill status="info">Deploying</StatusPill>
+      <StatusPill status="disabled">Disabled</StatusPill>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/status-pill.json`
-- **Import Path**: `@/components/ui/status-pill`
-- **Exports**: `StatusPill`
-- **NPM Dependencies**: `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Tile sizes
+
+```tsx
+import { StatusPill } from '@/components/ui/status-pill'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-2">
+      <StatusPill size="sm" status="normal">Online</StatusPill>
+      <StatusPill size="md" status="normal">Online</StatusPill>
+    </div>
+  )
+}
+```
+
+### Dot and default label
+
+showDot={false} hides the dot; omitting label shows the default status text.
+
+```tsx
+import { StatusPill } from '@/components/ui/status-pill'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <StatusPill status="normal" showDot={false}>SLA 99.99%</StatusPill>
+      <StatusPill status="info" showDot={false}>v2.4.0-rc1</StatusPill>
+      <StatusPill status="normal" />
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,80 +69,24 @@ npx shadcn@latest add @glaze/status-pill
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [HueTag](/llms/components/hue-tag.md) | Categories, tags, or brand themes without alert/success semantics |
-| [StatusDot](/llms/components/status-dot.md) | Compact spaces where a single dot indicates online or alert state |
-| [CountBadge](/llms/components/count-badge.md) | Displaying numeric counters or unread counts only |
+| [HueTag](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/hue-tag.md) | Categories, tags, or brand themes without alert/success semantics |
+| [StatusDot](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-dot.md) | Compact spaces where a single dot indicates online or alert state |
+| [CountBadge](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/count-badge.md) | Displaying numeric counters or unread counts only |
 
 ## API Reference
 
 ### StatusPill
 
-Extends: `React.ComponentProps<'span'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `status` | `Status` | — | — |
+| `status` | `Status` | — | Status, which sets the color and the default label |
 | `showDot?` | `boolean` | `true` | Dot before the text |
-| `size?` | `'sm' \| 'md'` | `'md'` | — |
+| `size?` | `'sm' \| 'md'` | `'md'` | Padding of the pill; sm is narrower |
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-status` | Current status (normal | warning | error | info | disabled) |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { cn } from 'cn'
-import { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
-
-export interface StatusPillProps extends React.ComponentProps<'span'> {
-  status: Status
-  /** Dot before the text */
-  showDot?: boolean
-  size?: 'sm' | 'md'
-}
-
-const STATUS_CLASSES: Record<Status, { pill: string; dot: string }> = {
-  normal: { pill: 'bg-glaze-mint-100 text-glaze-mint-700', dot: 'bg-glaze-mint-500' },
-  warning: { pill: 'bg-glaze-peach-100 text-glaze-peach-700', dot: 'bg-glaze-peach-500' },
-  error: { pill: 'bg-glaze-coral-100 text-glaze-coral-700', dot: 'bg-glaze-coral-500' },
-  info: { pill: 'bg-glaze-sky-100 text-glaze-sky-700', dot: 'bg-glaze-sky-500' },
-  disabled: { pill: 'bg-glaze-n50 text-glaze-n700', dot: 'bg-glaze-n300' },
-}
-
-/** Status pill. Shows the status's default label when children is omitted (Chinese labels for normal, warning, error, in progress, disabled). */
-export function StatusPill({
-  status,
-  showDot = true,
-  size = 'md',
-  className,
-  children,
-  ...props
-}: StatusPillProps) {
-  const classes = STATUS_CLASSES[status]
-  return (
-    <span
-      data-slot="status-pill"
-      data-status={status}
-      className={cn(
-        'inline-flex shrink-0 items-center gap-1.5 rounded-full font-medium whitespace-nowrap select-none',
-        size === 'sm' ? 'px-2.5 py-0.5 text-xs' : 'px-3 py-1 text-xs',
-        classes.pill,
-        className,
-      )}
-      {...props}
-    >
-      {showDot && (
-        <span
-          data-slot="status-pill-dot"
-          className={cn('h-1.5 w-1.5 shrink-0 rounded-full', classes.dot)}
-        />
-      )}
-      {children ?? SEMANTIC_TOKENS[status].label}
-    </span>
-  )
-}
-```

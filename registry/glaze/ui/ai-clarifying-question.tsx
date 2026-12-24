@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { CheckCircle, PencilSimple, Question } from '@phosphor-icons/react'
+import { CheckCircleIcon, PencilSimpleIcon, QuestionIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { Input, type InputProps } from '@/components/ui/input'
@@ -21,6 +21,7 @@ export interface AiClarifyingQuestionProps
   extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
   /** Selected or typed answer (controlled) */
   value?: string
+  /** Initial answer when uncontrolled; a collapsible question starts collapsed */
   defaultValue?: string
   /** Called with the answer; cancel it to keep asking */
   onValueChange?: (answer: string, eventDetails: AiClarifyingQuestionChangeEventDetails) => void
@@ -138,7 +139,7 @@ export function AiClarifyingQuestionHeader({ className, children, ...props }: Re
             : 'bg-glaze-accent-100 text-glaze-accent-700',
         )}
       >
-        {answered ? <CheckCircle size={16} weight="fill" /> : <Question size={16} weight="duotone" />}
+        {answered ? <CheckCircleIcon size={16} weight="fill" /> : <QuestionIcon size={16} weight="duotone" />}
       </span>
       {children}
     </div>
@@ -208,7 +209,7 @@ export function AiClarifyingQuestionEdit({
     >
       {children ?? (
         <>
-          <PencilSimple size={13} weight="bold" />
+          <PencilSimpleIcon size={13} weight="bold" />
           修改
         </>
       )}
@@ -238,6 +239,7 @@ export interface AiClarifyingQuestionOptionProps
   value: string
   /** Number key for this option, active when focus is inside the expanded question but outside text fields */
   shortcut?: string
+  /** Secondary text under the option */
   description?: React.ReactNode
 }
 

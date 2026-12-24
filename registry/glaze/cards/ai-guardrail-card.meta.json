@@ -1,0 +1,13 @@
+{
+  "code": "W47",
+  "componentName": "AiGuardrailCard",
+  "name": {
+    "zh": "AI 安全护栏",
+    "en": "AI Guardrail"
+  },
+  "slots": {
+    "zh": "策略命中类型 · 敏感文本脱敏摘录 · 放行/拦截",
+    "en": "Matched policy type · redacted excerpt · allow/block controls"
+  },
+  "domain": "ai"
+}

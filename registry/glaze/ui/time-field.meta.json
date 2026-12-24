@@ -1,0 +1,116 @@
+{
+  "title": "TimeField",
+  "cnTitle": "时间输入框",
+  "category": "datetime",
+  "kind": "base-ui",
+  "baseUiSlug": "input",
+  "baseUiPackage": "@base-ui/react/input",
+  "description": {
+    "zh": "按时、分、秒分段输入的时间框。",
+    "en": "Time of day typed one part at a time: hour, minute, and optional seconds."
+  },
+  "parts": [
+    "TimeField",
+    "TimeFieldSegments",
+    "TimeFieldSegment",
+    "TimeFieldSeparator",
+    "TimeFieldClear"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-focused",
+      "zh": "焦点在任一段内",
+      "en": "Present while any part has focus"
+    },
+    {
+      "attr": "data-filled",
+      "zh": "时间已填写完整",
+      "en": "Present when the time is complete"
+    },
+    {
+      "attr": "data-invalid",
+      "zh": "超出范围、未填完整或 Field 校验失败",
+      "en": "Present when out of range, incomplete, or invalid in a Field"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用态",
+      "en": "Present when disabled"
+    },
+    {
+      "attr": "data-readonly",
+      "zh": "只读态",
+      "en": "Present when read-only"
+    },
+    {
+      "attr": "data-placeholder",
+      "zh": "还没有填写的段",
+      "en": "Present on parts that are still empty"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "营业时间、提醒、排班等用键盘直接输入的具体时刻",
+      "en": "Opening hours, reminders, shifts, and other times of day typed on the keyboard"
+    },
+    {
+      "zh": "值是 24 小时制的 HH:mm 字符串，没填完整时为 null",
+      "en": "The value is a 24-hour HH:mm string, and null until every part is filled"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "date-picker",
+      "zh": "选择日期或日期区间",
+      "en": "Picking a date or a date range"
+    },
+    {
+      "slug": "select",
+      "zh": "只能从固定时段里选一个",
+      "en": "Choosing from fixed time slots"
+    },
+    {
+      "slug": "number-field",
+      "zh": "填写时长，而不是几点几分",
+      "en": "Entering a duration instead of a time of day"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "0–9",
+      "zh": "填写当前段，填满后跳到下一段",
+      "en": "Fill the current part, then move to the next one"
+    },
+    {
+      "key": "← / →",
+      "zh": "移到上一段或下一段",
+      "en": "Move to the previous or next part"
+    },
+    {
+      "key": "↑ / ↓",
+      "zh": "当前段加一或减一",
+      "en": "Raise or lower the current part by one"
+    },
+    {
+      "key": "PageUp / PageDown",
+      "zh": "小时加减 2，分钟和秒加减 15",
+      "en": "Change the hour by 2, or minutes and seconds by 15"
+    },
+    {
+      "key": "Home / End",
+      "zh": "设为当前段的最小值或最大值",
+      "en": "Set the lowest or highest value of the part"
+    },
+    {
+      "key": "A / P",
+      "zh": "焦点在上午、下午段时直接切换",
+      "en": "Set AM or PM while that part has focus"
+    },
+    {
+      "key": "Backspace",
+      "zh": "清空当前段，已为空时退回上一段",
+      "en": "Clear the current part, or move back when it is already empty"
+    }
+  ]
+}

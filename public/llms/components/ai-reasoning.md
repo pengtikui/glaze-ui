@@ -2,17 +2,95 @@
 
 > Collapsible AI reasoning panel with live timer and skip-to-answer action.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/ai-reasoning`
+- Import from: `@/components/ui/ai-reasoning`
+- Exports: `AiReasoning`, `AiReasoningTrigger`, `AiReasoningAction`, `AiReasoningContent`
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/controllable`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ai-reasoning.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ai-reasoning-demo.json
 
-```bash
-npx shadcn@latest add @glaze/ai-reasoning
+## Usage
+
+```tsx
+import * as React from 'react'
+import {
+  AiReasoning,
+  AiReasoningAction,
+  AiReasoningContent,
+  AiReasoningTrigger,
+} from '@/components/ui/ai-reasoning'
+
+export function Example() {
+  const [streaming, setStreaming] = React.useState(true)
+  return (
+    <AiReasoning streaming={streaming} defaultOpen>
+      <AiReasoningTrigger />
+      <AiReasoningContent>
+        {streaming ? 'Comparing slow query logs from the last 7 days…' : 'The orders table is missing a composite index.'}
+        <AiReasoningAction onClick={() => setStreaming(false)} />
+      </AiReasoningContent>
+    </AiReasoning>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/ai-reasoning.json`
-- **Import Path**: `@/components/ui/ai-reasoning`
-- **Exports**: `AiReasoning`, `AiReasoningTrigger`, `AiReasoningAction`, `AiReasoningContent`
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/controllable`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Hues
+
+Set hue to change the background color and distinguish between models.
+
+```tsx
+import { AiReasoning, AiReasoningContent, AiReasoningTrigger } from '@/components/ui/ai-reasoning'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-2.5">
+      <AiReasoning hue="accent" duration={1.9} defaultOpen={false}>
+        <AiReasoningTrigger>Architecture planning · 1.9s</AiReasoningTrigger>
+        <AiReasoningContent>Split into 4 independent modules and checked for circular dependencies.</AiReasoningContent>
+      </AiReasoning>
+      <AiReasoning hue="aqua" duration={0.8} defaultOpen={false}>
+        <AiReasoningTrigger>SQL optimization · 0.8s</AiReasoningTrigger>
+        <AiReasoningContent>Rewrote the full table scan as a paginated query on a covering index.</AiReasoningContent>
+      </AiReasoning>
+    </div>
+  )
+}
+```
+
+### Auto-collapse when done
+
+autoCollapse expands while streaming and collapses once finished; AiReasoningAction supports custom button labels.
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  AiReasoning,
+  AiReasoningAction,
+  AiReasoningContent,
+  AiReasoningTrigger,
+} from '@/components/ui/ai-reasoning'
+
+export function Example() {
+  const [streaming, setStreaming] = React.useState(false)
+  return (
+    <div className="flex flex-col gap-3">
+      <Button size="sm" variant="secondary" onClick={() => setStreaming((s) => !s)}>
+        {streaming ? 'Stop thinking' : 'Start thinking'}
+      </Button>
+      <AiReasoning streaming={streaming} autoCollapse>
+        <AiReasoningTrigger />
+        <AiReasoningContent>
+          Checking error logs and gateway timeouts from the last 24 hours.
+          <AiReasoningAction onClick={() => setStreaming(false)}>Skip thinking</AiReasoningAction>
+        </AiReasoningContent>
+      </AiReasoning>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,8 +98,8 @@ npx shadcn@latest add @glaze/ai-reasoning
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiChainOfThought](/llms/components/ai-chain-of-thought.md) | Structured multi-step stages (search, analyze, conclude) |
-| [AiTraceWaterfall](/llms/components/ai-trace-waterfall.md) | Exact timelines and parent-child span latency breakdowns |
+| [AiChainOfThought](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-chain-of-thought.md) | Structured multi-step stages (search, analyze, conclude) |
+| [AiTraceWaterfall](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-trace-waterfall.md) | Exact timelines and parent-child span latency breakdowns |
 
 ## Keyboard & Reduced Motion
 
@@ -35,45 +113,39 @@ npx shadcn@latest add @glaze/ai-reasoning
 
 ### AiReasoning
 
-Extends: `React.ComponentProps<typeof BaseCollapsible.Root>`
+Also takes the props of [Base UI Collapsible.Root](https://base-ui.com/react/components/collapsible.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `streaming?` | `boolean` | `false` | The model is streaming its reasoning |
 | `duration?` | `number` | — | Thinking time (seconds); counted live during streaming when omitted |
 | `autoCollapse?` | `boolean` | `false` | Opens when output starts, closes when it ends |
-| `hue?` | `Hue` | `'accent'` | — |
+| `hue?` | `Hue` | `'accent'` | Color of the panel, icon and text |
 
 ### AiReasoningTrigger
 
-Extends: `React.ComponentProps<typeof BaseCollapsible.Trigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Collapsible.Trigger](https://base-ui.com/react/components/collapsible.md).
 
 ### AiReasoningAction
 
-Extends: `React.ComponentProps<'button'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
 ### AiReasoningContent
 
-Extends: `React.ComponentProps<typeof BaseCollapsible.Panel>`
+Also takes the props of [Base UI Collapsible.Panel](https://base-ui.com/react/components/collapsible.md).
 
-Inherits standard Base UI / HTML element props.
+### Types
 
-### Supporting Types
+**`AiReasoningContextValue`**
 
-#### `AiReasoningContextValue`
-
-| Property | Type | Required |
+| Field | Type | Required |
 | --- | --- | --- |
 | `streaming` | `boolean` | Yes |
 | `duration` | `number` | No |
 | `elapsed` | `number` | No |
 | `hue` | `Hue` | Yes |
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -84,234 +156,3 @@ Inherits standard Base UI / HTML element props.
 
 - `--collapsible-panel-height`
 - `--radius-inner`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
-import { Brain, CaretDown } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { createChangeEventDetails, useControllableState } from '@/lib/controllable'
-import { PRESS_CLASS } from '@/lib/motion'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
-
-export interface AiReasoningProps extends React.ComponentProps<typeof BaseCollapsible.Root> {
-  /** The model is streaming its reasoning */
-  streaming?: boolean
-  /** Thinking time (seconds); counted live during streaming when omitted */
-  duration?: number
-  /** Opens when output starts, closes when it ends */
-  autoCollapse?: boolean
-  hue?: Hue
-}
-
-const REASONING_SURFACE: Record<Hue, string> = {
-  sky: 'bg-glaze-sky-50',
-  mint: 'bg-glaze-mint-50',
-  peach: 'bg-glaze-peach-50',
-  lilac: 'bg-glaze-lilac-50',
-  rose: 'bg-glaze-rose-50',
-  lemon: 'bg-glaze-lemon-50',
-  aqua: 'bg-glaze-aqua-50',
-  periwinkle: 'bg-glaze-periwinkle-50',
-  accent: 'bg-glaze-accent-50',
-  coral: 'bg-glaze-coral-50',
-}
-
-const REASONING_TEXT: Record<Hue, string> = {
-  sky: 'border-glaze-sky-300 text-glaze-sky-700',
-  mint: 'border-glaze-mint-300 text-glaze-mint-700',
-  peach: 'border-glaze-peach-300 text-glaze-peach-700',
-  lilac: 'border-glaze-lilac-300 text-glaze-lilac-700',
-  rose: 'border-glaze-rose-300 text-glaze-rose-700',
-  lemon: 'border-glaze-lemon-300 text-glaze-lemon-700',
-  aqua: 'border-glaze-aqua-300 text-glaze-aqua-700',
-  periwinkle: 'border-glaze-periwinkle-300 text-glaze-periwinkle-700',
-  accent: 'border-glaze-accent-300 text-glaze-accent-700',
-  coral: 'border-glaze-coral-300 text-glaze-coral-700',
-}
-
-const PANEL_MOTION =
-  'h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:mt-0 data-starting-style:h-0 data-starting-style:opacity-0'
-
-interface AiReasoningContextValue {
-  streaming: boolean
-  duration?: number
-  elapsed?: number
-  hue: Hue
-}
-
-const AiReasoningContext = React.createContext<AiReasoningContextValue>({
-  streaming: false,
-  hue: 'lilac',
-})
-
-export function AiReasoning({
-  streaming = false,
-  duration,
-  open: controlledOpen,
-  defaultOpen = false,
-  onOpenChange,
-  autoCollapse = false,
-  hue = 'accent',
-  className,
-  ...props
-}: AiReasoningProps) {
-  const [open, setOpen] = useControllableState(controlledOpen, defaultOpen || streaming, onOpenChange)
-  const [elapsed, setElapsed] = React.useState<number | undefined>(undefined)
-  const prevStreaming = React.useRef(streaming)
-  React.useEffect(() => {
-    if (streaming && !prevStreaming.current) {
-      setOpen(true, createChangeEventDetails('none'))
-    } else if (!streaming && prevStreaming.current && autoCollapse) {
-      setOpen(false, createChangeEventDetails('none'))
-    }
-    prevStreaming.current = streaming
-  }, [streaming, autoCollapse, setOpen])
-
-  React.useEffect(() => {
-    if (!streaming || duration !== undefined) return
-    const started = Date.now()
-    setElapsed(0)
-    const id = window.setInterval(() => {
-      setElapsed(Number(((Date.now() - started) / 1000).toFixed(1)))
-    }, 100)
-    return () => window.clearInterval(id)
-  }, [streaming, duration])
-
-  const value = React.useMemo(
-    () => ({ streaming, duration, elapsed, hue }),
-    [streaming, duration, elapsed, hue],
-  )
-
-  return (
-    <AiReasoningContext.Provider value={value}>
-      <BaseCollapsible.Root
-        data-slot="ai-reasoning"
-        data-streaming={streaming ? '' : undefined}
-        open={open}
-        onOpenChange={setOpen}
-        className={cn('w-full rounded-inner px-3.5 py-2.5', REASONING_SURFACE[hue], className)}
-        {...props}
-      />
-    </AiReasoningContext.Provider>
-  )
-}
-
-/** Shows a Chinese "Thinking…" label or the elapsed time by default; pass children to use your own text. */
-export function AiReasoningTrigger({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseCollapsible.Trigger>) {
-  const { streaming, duration, elapsed, hue } = React.useContext(AiReasoningContext)
-  const palette = HUE_PALETTES[hue]
-  const resolvedDuration = duration ?? elapsed
-
-  const defaultLabel = streaming
-    ? resolvedDuration !== undefined && resolvedDuration > 0
-      ? `思考中 ${resolvedDuration.toFixed(1)}s`
-      : '思考中…'
-    : resolvedDuration !== undefined
-      ? `已思考 ${resolvedDuration.toFixed(resolvedDuration % 1 === 0 ? 0 : 1)} 秒`
-      : '推理过程'
-
-  return (
-    <BaseCollapsible.Trigger
-      data-slot="ai-reasoning-trigger"
-      className={cn(
-        'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
-        className,
-      )}
-      {...props}
-    >
-      <div className="flex min-w-0 items-center gap-2">
-        <span
-          className={cn(
-            'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
-            streaming && 'animate-glaze-blink',
-          )}
-          style={{ backgroundColor: palette[100], color: palette[700] }}
-        >
-          <Brain size={14} weight="duotone" />
-        </span>
-        <span
-          className={cn(
-            'truncate text-sm font-semibold tabular-nums',
-            streaming && 'animate-glaze-shimmer',
-          )}
-          style={streaming ? undefined : { color: palette[900] }}
-        >
-          {children ?? defaultLabel}
-        </span>
-      </div>
-      <CaretDown
-        size={14}
-        weight="bold"
-        className="shrink-0 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
-        style={{ color: palette[700] }}
-      />
-    </BaseCollapsible.Trigger>
-  )
-}
-
-/** Action buttons during streamed reasoning (e.g. "Answer now" to cut deep thinking short). */
-export function AiReasoningAction({
-  className,
-  style,
-  children = '立即回答',
-  ...props
-}: React.ComponentProps<'button'>) {
-  const { streaming, hue } = React.useContext(AiReasoningContext)
-  if (!streaming) return null
-  const palette = HUE_PALETTES[hue]
-
-  return (
-    <button
-      type="button"
-      data-slot="ai-reasoning-action"
-      className={cn(
-        'mt-2 inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium outline-none hover:brightness-95 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-        PRESS_CLASS,
-        className,
-      )}
-      style={{ backgroundColor: palette[100], color: palette[900], ...style }}
-      {...props}
-    >
-      {children}
-    </button>
-  )
-}
-
-export function AiReasoningContent({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseCollapsible.Panel>) {
-  const { streaming, hue } = React.useContext(AiReasoningContext)
-
-  return (
-    <BaseCollapsible.Panel
-      data-slot="ai-reasoning-content"
-      className={cn(PANEL_MOTION, 'mt-2.5', className)}
-      {...props}
-    >
-      <div
-        className={cn(
-          'border-l-2 pl-3 text-xs leading-relaxed whitespace-pre-wrap',
-          REASONING_TEXT[hue],
-        )}
-      >
-        {children}
-        {streaming && (
-          <span
-            aria-hidden="true"
-            className="animate-glaze-caret ml-0.5 inline-block h-3.5 w-1.5 rounded-[1px] bg-current align-middle"
-          />
-        )}
-      </div>
-    </BaseCollapsible.Panel>
-  )
-}
-```

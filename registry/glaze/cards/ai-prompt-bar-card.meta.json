@@ -1,0 +1,13 @@
+{
+  "code": "W25",
+  "componentName": "AiPromptBarCard",
+  "name": {
+    "zh": "AI 提问栏",
+    "en": "AI Prompt Bar"
+  },
+  "slots": {
+    "zh": "模型选择 · 思考联网开关 · 快捷建议",
+    "en": "Model selector · reasoning and web-search toggles · quick suggestions"
+  },
+  "domain": "ai"
+}

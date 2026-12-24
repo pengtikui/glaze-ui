@@ -10,15 +10,21 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue, Status } from '@/lib/tokens'
 
 export interface WorkspaceLeaveRequestBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Heading of the request form */
   title?: string
   /** Leave types with the days left in each */
   types?: LeaveType[]
-  /** Earlier requests */
+  /** Earlier requests, newest first; pass it together with onHistoryChange to control the list */
   history?: LeaveRecord[]
+  /** Requests the list starts with when it manages them itself */
+  defaultHistory?: LeaveRecord[]
+  /** Called with the next list when a submitted request is added on top */
+  onHistoryChange?: (history: LeaveRecord[], eventDetails: WorkspaceLeaveRequestBlockChangeEventDetails) => void
   /** Teammates who are away; those overlapping the chosen dates are listed */
   teamLeaves?: TeamLeave[]
   /** Dates chosen at first */
@@ -27,32 +33,43 @@ export interface WorkspaceLeaveRequestBlockProps
   onRequestSubmit?: (request: LeaveRequest) => void
 }
 
+export type WorkspaceLeaveRequestBlockChangeEventDetails = ChangeEventDetails<'item-press'>
+
 export interface LeaveType {
   id: string
   label: string
+  /** Color of the balance bar */
   hue: Hue
   /** Days left */
   remaining: number
+  /** Days granted for the year */
   total: number
 }
 
 export interface LeaveRecord {
   id: string
+  /** Leave type and length as shown in the list */
   label: string
   /** Formatted dates */
   dates: string
+  /** Color of the approval pill */
   status: Status
+  /** Text of the approval pill */
   statusLabel: string
 }
 
 export interface TeamLeave {
   name: string
+  /** Avatar color */
   hue: Hue
+  /** First day away */
   from: Date
+  /** Last day away */
   to: Date
 }
 
 export interface LeaveRequest {
+  /** ID of the chosen leave type */
   type: string
   from: Date
   to: Date
@@ -83,7 +100,9 @@ const DEFAULT_HISTORY: LeaveRecord[] = [
 export function WorkspaceLeaveRequestBlock({
   title = '请假',
   types = DEFAULT_TYPES,
-  history = DEFAULT_HISTORY,
+  history,
+  defaultHistory = DEFAULT_HISTORY,
+  onHistoryChange,
   teamLeaves = DEFAULT_TEAM,
   defaultRange = DEFAULT_RANGE,
   onRequestSubmit,
@@ -94,7 +113,11 @@ export function WorkspaceLeaveRequestBlock({
   const [typeId, setTypeId] = React.useState(types[0]?.id)
   const [range, setRange] = React.useState<DateRange | undefined>(defaultRange)
   const [reason, setReason] = React.useState('')
-  const [records, setRecords] = React.useState(history)
+  const [records, setRecords] = useControllableState<LeaveRecord[], WorkspaceLeaveRequestBlockChangeEventDetails>(
+    history,
+    defaultHistory,
+    onHistoryChange,
+  )
 
   const type = types.find((item) => item.id === typeId) ?? types[0]!
   const from = range?.from
@@ -103,16 +126,20 @@ export function WorkspaceLeaveRequestBlock({
   const enough = days <= type.remaining
   const overlapping = from && to ? teamLeaves.filter((leave) => leave.from <= to && leave.to >= from) : []
 
-  const submit = () => {
+  const submit = (event: React.MouseEvent) => {
     if (!from || !to || days === 0) return
     const dates =
       differenceInCalendarDays(to, from) === 0
         ? format(from, 'M/d')
         : `${format(from, 'M/d')} – ${format(to, 'M/d')}`
-    setRecords([
-      { id: `new-${records.length}`, label: `${type.label} ${days} 天`, dates, status: 'info', statusLabel: '审批中' },
-      ...records,
-    ])
+    const added = setRecords(
+      [
+        { id: `new-${records.length}`, label: `${type.label} ${days} 天`, dates, status: 'info', statusLabel: '审批中' },
+        ...records,
+      ],
+      createChangeEventDetails('item-press', event),
+    )
+    if (!added) return
     onRequestSubmit?.({ type: type.id, from, to, days, reason: reason.trim() })
     if (!onRequestSubmit) toast({ title: '已提交', description: `${type.label} · ${dates}`, status: 'normal' })
     setRange(undefined)

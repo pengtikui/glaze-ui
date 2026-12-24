@@ -1,0 +1,13 @@
+{
+  "code": "L21",
+  "componentName": "CandlestickChartCard",
+  "name": {
+    "zh": "K 线",
+    "en": "Candlestick Chart"
+  },
+  "slots": {
+    "zh": "周期分段切换 · 蜡烛图 + MA5 + 成交量条 · 悬停十字线",
+    "en": "Timeframe switcher · OHLC candles + MA5 + volume bars · hover crosshair"
+  },
+  "domain": "finance"
+}

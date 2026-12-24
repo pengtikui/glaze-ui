@@ -2,18 +2,175 @@
 
 > Single-value or range slider control.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/slider`
+- Import from: `@/components/ui/slider`
+- Exports: `Slider`, `SliderLabel`, `SliderValue`, `SliderControl`, `SliderTrack`, `SliderIndicator`, `SliderThumb`, `SliderMarks`, `SliderMark`
+- Built on: `@base-ui/react/slider` ([Base UI docs](https://base-ui.com/react/components/slider.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/slider.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/slider-demo.json
 
-```bash
-npx shadcn@latest add @glaze/slider
+## Usage
+
+```tsx
+import * as React from 'react'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
+
+export function Example() {
+  const [val, setVal] = React.useState(68)
+  const [range, setRange] = React.useState<[number, number]>([25, 78])
+  return (
+    <div className="flex flex-col gap-5">
+      <Slider value={val} onValueChange={(v) => setVal(Number(v))}>
+        <div className="flex items-center justify-between">
+          <SliderLabel>Brightness</SliderLabel>
+          <SliderValue>{([value]) => `${value}%`}</SliderValue>
+        </div>
+        <SliderControl />
+      </Slider>
+      <Slider value={range} onValueChange={(v) => Array.isArray(v) && setRange([v[0], v[1]])}>
+        <div className="flex items-center justify-between">
+          <SliderLabel>Alert threshold</SliderLabel>
+          <SliderValue>{(values) => values.map((v) => `${v}%`).join(' – ')}</SliderValue>
+        </div>
+        <SliderControl />
+      </Slider>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/slider.json`
-- **Import Path**: `@/components/ui/slider`
-- **Exports**: `Slider`, `SliderLabel`, `SliderValue`, `SliderControl`, `SliderTrack`, `SliderIndicator`, `SliderThumb`, `SliderMarks`, `SliderMark`
-- **Base UI Primitive**: `@base-ui/react/slider` ([Base UI Docs](https://base-ui.com/react/components/slider))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Live preview
+
+```tsx
+import * as React from 'react'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
+
+export function Example() {
+  const [radius, setRadius] = React.useState(24)
+  return (
+    <Slider
+      value={radius}
+      onValueChange={(v) => setRadius(Number(v))}
+      min={4}
+      max={36}
+      step={2}
+    >
+      <div className="flex items-center justify-between">
+        <SliderLabel>Radius</SliderLabel>
+        <SliderValue>{([value]) => `${value}px`}</SliderValue>
+      </div>
+      <SliderControl />
+    </Slider>
+  )
+}
+```
+
+### Hues and disabled
+
+```tsx
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Slider defaultValue={82} hue="mint">
+        <div className="flex items-center justify-between">
+          <SliderLabel>Volume</SliderLabel>
+          <SliderValue>{([value]) => `${value}%`}</SliderValue>
+        </div>
+        <SliderControl />
+      </Slider>
+      <Slider defaultValue={54} hue="coral">
+        <SliderLabel>Contrast</SliderLabel>
+        <SliderControl />
+      </Slider>
+      <Slider defaultValue={40} disabled>
+        <SliderLabel>Quota limit</SliderLabel>
+        <SliderControl />
+      </Slider>
+    </div>
+  )
+}
+```
+
+### Custom track and thumb
+
+Pass children to SliderControl and style individual parts with className.
+
+```tsx
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderLabel,
+  SliderThumb,
+  SliderTrack,
+  SliderValue,
+} from '@/components/ui/slider'
+
+export function Example() {
+  return (
+    <Slider defaultValue={[20, 65]}>
+      <div className="flex items-center justify-between">
+        <SliderLabel>Price range</SliderLabel>
+        <SliderValue>{(values) => values.map((v) => `¥${v}`).join(' – ')}</SliderValue>
+      </div>
+      <SliderControl className="h-8">
+        <SliderTrack className="h-3">
+          <SliderIndicator />
+          <SliderThumb index={0} className="h-6 w-6 bg-glaze-n0 border-glaze-accent-500" />
+          <SliderThumb index={1} className="h-6 w-6 bg-glaze-n0 border-glaze-accent-500" />
+        </SliderTrack>
+      </SliderControl>
+    </Slider>
+  )
+}
+```
+
+### Discrete marks
+
+Place SliderMarks and SliderMark beneath the track for clickable discrete stops.
+
+```tsx
+import * as React from 'react'
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderLabel,
+  SliderMark,
+  SliderMarks,
+  SliderThumb,
+  SliderTrack,
+} from '@/components/ui/slider'
+
+const MARKS = ['Fast', 'Balanced', 'Deep', 'Max']
+
+export function Example() {
+  const [level, setLevel] = React.useState(1)
+  return (
+    <Slider value={level} onValueChange={(v) => setLevel(Number(v))} min={0} max={3} step={1}>
+      <SliderLabel>Reasoning effort</SliderLabel>
+      <SliderControl>
+        <SliderTrack>
+          <SliderIndicator />
+          <SliderThumb />
+        </SliderTrack>
+      </SliderControl>
+      <SliderMarks>
+        {MARKS.map((label, i) => (
+          <SliderMark key={label} active={level === i} onClick={() => setLevel(i)}>
+            {label}
+          </SliderMark>
+        ))}
+      </SliderMarks>
+    </Slider>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -22,9 +179,9 @@ npx shadcn@latest add @glaze/slider
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [NumberField](/llms/components/number-field.md) | Exact numeric entry or very wide numeric ranges |
-| [ScrubSlider](/llms/components/scrub-slider.md) | Rows of values in a parameter panel, with the label and value inside the track |
-| [Rating](/llms/components/rating.md) | Discrete 1–5 star ratings |
+| [NumberField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/number-field.md) | Exact numeric entry or very wide numeric ranges |
+| [ScrubSlider](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/scrub-slider.md) | Rows of values in a parameter panel, with the label and value inside the track |
+| [Rating](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/rating.md) | Discrete 1–5 star ratings |
 
 ## Keyboard & Reduced Motion
 
@@ -38,7 +195,7 @@ npx shadcn@latest add @glaze/slider
 
 ### Slider
 
-Extends: `React.ComponentProps<typeof BaseSlider.Root>`
+Also takes the props of [Base UI Slider.Root](https://base-ui.com/react/components/slider.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -46,55 +203,41 @@ Extends: `React.ComponentProps<typeof BaseSlider.Root>`
 
 ### SliderLabel
 
-Extends: `React.ComponentProps<typeof BaseSlider.Label>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Slider.Label](https://base-ui.com/react/components/slider.md).
 
 ### SliderValue
 
-Extends: `React.ComponentProps<typeof BaseSlider.Value>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Slider.Value](https://base-ui.com/react/components/slider.md).
 
 ### SliderControl
 
-Extends: `React.ComponentProps<typeof BaseSlider.Control>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Slider.Control](https://base-ui.com/react/components/slider.md).
 
 ### SliderTrack
 
-Extends: `React.ComponentProps<typeof BaseSlider.Track>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Slider.Track](https://base-ui.com/react/components/slider.md).
 
 ### SliderIndicator
 
-Extends: `React.ComponentProps<typeof BaseSlider.Indicator>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Slider.Indicator](https://base-ui.com/react/components/slider.md).
 
 ### SliderThumb
 
-Extends: `React.ComponentProps<typeof BaseSlider.Thumb>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Slider.Thumb](https://base-ui.com/react/components/slider.md).
 
 ### SliderMarks
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### SliderMark
 
-Extends: `React.ComponentProps<'button'>`
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `active?` | `boolean` | `false` | Whether this is the active tick |
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -104,192 +247,3 @@ Extends: `React.ComponentProps<'button'>`
 ### CSS Variables
 
 - `--slider-accent`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Slider as BaseSlider } from '@base-ui/react/slider'
-import { cn } from 'cn'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
-
-export interface SliderProps extends React.ComponentProps<typeof BaseSlider.Root> {
-  /** Color of the filled range */
-  hue?: Hue | 'ink'
-}
-
-/** Number of thumbs, determined by whether value / defaultValue is an array */
-const SliderThumbCountContext = React.createContext(1)
-
-/**
- * Slider root. Renders only SliderControl when children is omitted;
- * to add a label or value, put SliderLabel, SliderValue and SliderControl inside together.
- */
-export function Slider({
-  hue = 'accent',
-  className,
-  style,
-  children,
-  ...props
-}: SliderProps) {
-  const current = props.value ?? props.defaultValue
-  const thumbCount = Array.isArray(current) ? current.length : 1
-  const vars = {
-    '--slider-accent': hue === 'ink' ? 'var(--glaze-inverse)' : HUE_PALETTES[hue][500],
-  } as React.CSSProperties
-
-  return (
-    <SliderThumbCountContext.Provider value={thumbCount}>
-      <BaseSlider.Root
-        data-slot="slider"
-        className={cn('flex w-full flex-col gap-2', className)}
-        style={
-          typeof style === 'function'
-            ? (state) => ({ ...vars, ...style(state) })
-            : { ...vars, ...style }
-        }
-        {...props}
-      >
-        {children ?? <SliderControl />}
-      </BaseSlider.Root>
-    </SliderThumbCountContext.Provider>
-  )
-}
-
-export function SliderLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseSlider.Label>) {
-  return (
-    <BaseSlider.Label
-      data-slot="slider-label"
-      className={cn('text-sm font-semibold text-glaze-n900', className)}
-      {...props}
-    />
-  )
-}
-
-/** Current value; pass a function as children to customize formatting, e.g. add a unit. */
-export function SliderValue({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseSlider.Value>) {
-  return (
-    <BaseSlider.Value
-      data-slot="slider-value"
-      className={cn(
-        'font-glaze-display text-sm font-semibold text-glaze-n900 tabular-nums',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-/** Draggable area. Renders the track, filled range and thumbs when children is omitted. */
-export function SliderControl({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseSlider.Control>) {
-  const thumbCount = React.useContext(SliderThumbCountContext)
-  return (
-    <BaseSlider.Control
-      data-slot="slider-control"
-      className={cn('glaze-hit-area relative flex h-6 w-full touch-none items-center select-none', className)}
-      {...props}
-    >
-      {children ?? (
-        <SliderTrack>
-          <SliderIndicator />
-          {thumbCount > 1 ? (
-            Array.from({ length: thumbCount }, (_, index) => (
-              <SliderThumb key={index} index={index} />
-            ))
-          ) : (
-            <SliderThumb />
-          )}
-        </SliderTrack>
-      )}
-    </BaseSlider.Control>
-  )
-}
-
-export function SliderTrack({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseSlider.Track>) {
-  return (
-    <BaseSlider.Track
-      data-slot="slider-track"
-      className={cn('relative h-2 w-full rounded-full bg-glaze-n100', className)}
-      {...props}
-    />
-  )
-}
-
-/** Filled range; color comes from the Slider's `hue`. */
-export function SliderIndicator({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseSlider.Indicator>) {
-  return (
-    <BaseSlider.Indicator
-      data-slot="slider-indicator"
-      className={cn('h-full rounded-full bg-(--slider-accent)', className)}
-      {...props}
-    />
-  )
-}
-
-export function SliderThumb({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseSlider.Thumb>) {
-  return (
-    <BaseSlider.Thumb
-      data-slot="slider-thumb"
-      className={cn(
-        'h-5 w-5 cursor-grab rounded-full border-2 border-glaze-n0 bg-glaze-inverse shadow-glaze-knob outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function SliderMarks({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="slider-marks"
-      className={cn(
-        'flex items-center justify-between gap-2 pt-0.5 text-xs text-glaze-n600',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export interface SliderMarkProps extends React.ComponentProps<'button'> {
-  /** Whether this is the active tick */
-  active?: boolean
-}
-
-/** Discrete step labels below the slider (e.g. thinking depth: fast / balanced / deep). */
-export function SliderMark({ active = false, className, ...props }: SliderMarkProps) {
-  return (
-    <button
-      type="button"
-      data-slot="slider-mark"
-      data-active={active ? '' : undefined}
-      className={cn(
-        'cursor-pointer rounded-full px-1.5 py-0.5 text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-        active ? 'font-bold text-glaze-n900' : 'font-medium text-glaze-n600 hover:text-glaze-n900',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-```

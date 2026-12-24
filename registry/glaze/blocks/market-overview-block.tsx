@@ -319,8 +319,8 @@ function BreadthTile({ buckets }: { buckets: MarketBreadthBucket[] }) {
   return (
     <Tile tone="white" size="w" className="justify-between gap-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <span className="text-[17px] font-bold">涨跌分布</span>
-        <div className="flex items-center gap-3 text-[12px] text-glaze-n700">
+        <span className="text-base font-semibold">涨跌分布</span>
+        <div className="flex items-center gap-3 text-xs text-glaze-n700">
           {legend.map((item) => (
             <span key={item.label} className="inline-flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
@@ -340,17 +340,17 @@ function BreadthTile({ buckets }: { buckets: MarketBreadthBucket[] }) {
       >
         {buckets.map((bucket) => (
           <div key={bucket.label} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
-            <span className="font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n700 tabular-nums">
+            <span className="font-glaze-mono text-xs leading-4 font-medium text-glaze-n700 tabular-nums">
               {bucket.count}
             </span>
             <span
-              className="w-full rounded-t-[6px] rounded-b-[2px]"
+              className="w-full rounded-t-thumb rounded-b-[2px]"
               style={{
                 height: `${Math.max((bucket.count / peak) * 68, 3)}px`,
                 backgroundColor: TREND_COLOR[bucket.trend],
               }}
             />
-            <span className="w-full truncate text-center text-[12px] leading-[16px] text-glaze-n600">{bucket.label}</span>
+            <span className="w-full truncate text-center text-xs leading-4 text-glaze-n600">{bucket.label}</span>
           </div>
         ))}
       </div>
@@ -366,8 +366,8 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
   return (
     <Tile tone="white" size="t" className="justify-start gap-3.5">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[17px] font-bold">资金流向</span>
-        <span className="shrink-0 text-[12px] text-glaze-n600">{unit}</span>
+        <span className="text-base font-semibold">资金流向</span>
+        <span className="shrink-0 text-xs text-glaze-n600">{unit}</span>
       </div>
 
       <ul className="m-0 flex flex-1 list-none flex-col gap-3 p-0">
@@ -376,7 +376,7 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
           const width = `${(Math.abs(flow.net) / peak) * 50}%`
           return (
             <li key={flow.name} className="flex flex-col gap-1">
-              <div className="flex items-baseline justify-between gap-2 text-[14px] leading-[20px]">
+              <div className="flex items-baseline justify-between gap-2 text-sm leading-5">
                 <span className="truncate font-semibold">{flow.name}</span>
                 <span
                   className="shrink-0 font-glaze-mono font-bold tabular-nums"
@@ -402,9 +402,9 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
       </ul>
 
       <div className="flex items-baseline justify-between gap-2 rounded-control bg-glaze-n25 px-3 py-2.5">
-        <span className="text-[12px] leading-[16px] text-glaze-n700">主力净流入</span>
+        <span className="text-xs leading-4 text-glaze-n700">主力净流入</span>
         <span
-          className="font-glaze-display text-[17px] leading-[24px] font-semibold tabular-nums"
+          className="font-glaze-display text-base leading-6 font-semibold tabular-nums"
           style={{ color: net >= 0 ? TREND_HUES.up[700] : TREND_HUES.down[700] }}
         >
           {signed(net)}
@@ -443,8 +443,8 @@ export function MarketOverviewBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
-          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
+          <span className="font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">{title}</span>
+          {subtitle && <span className="text-sm leading-5 text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <StatusPill status={market.sessionStatus}>{market.session}</StatusPill>

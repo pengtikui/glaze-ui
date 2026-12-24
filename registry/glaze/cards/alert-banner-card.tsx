@@ -7,11 +7,17 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface AlertBannerCardProps extends CardTileProps {
+  /** Headline of the alert */
   title: string
+  /** Detail line under the headline */
   description?: string
+  /** Text of the action button */
   actionLabel: string
+  /** Called when the action button is pressed */
   onAction?: () => void
+  /** Icon at the start of the card; a warning triangle when omitted */
   icon?: React.ReactNode
+  /** Card background, also used to color the icon */
   tone?: TileTone
 }
 
@@ -36,11 +42,11 @@ export function AlertBannerCard({
      data-slot="alert-banner-card" {...props}>
       <FeatureIcon hue={iconHue} surface="solid" size="2xl">{icon ?? <TriangleAlertIcon />}</FeatureIcon>
       <span className="flex-1 min-w-0 flex flex-col gap-1.5">
-        <span className="font-glaze-display text-[22px] leading-7 font-semibold">
+        <span className="font-glaze-display text-xl leading-7 font-semibold">
           {title}
         </span>
         {description && (
-          <span className="text-[14px] leading-5.5" style={{ color: theme.soft }}>
+          <span className="text-sm leading-5.5" style={{ color: theme.soft }}>
             {description}
           </span>
         )}

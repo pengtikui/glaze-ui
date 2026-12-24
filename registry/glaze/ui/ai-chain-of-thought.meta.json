@@ -1,0 +1,52 @@
+{
+  "title": "AiChainOfThought",
+  "cnTitle": "AI 思考步骤",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "把 AI 的多步检索和分析显示成时间线。",
+    "en": "Timeline view for multi-step AI retrieval and analysis."
+  },
+  "parts": [
+    "AiChainOfThought",
+    "AiChainOfThoughtHeader",
+    "AiChainOfThoughtContent",
+    "AiChainOfThoughtStep",
+    "AiChainOfThoughtSearchResults",
+    "AiChainOfThoughtSearchResult"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-status",
+      "zh": "步骤状态（complete | active | pending | error）",
+      "en": "Step status (complete | active | pending | error)"
+    }
+  ],
+  "cssVars": [
+    "--collapsible-panel-height",
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "以有序步骤清单展示 Agent 的检索、工具与总结阶段及每步状态",
+      "en": "Ordered step list presenting an agent’s retrieval, tool, and synthesis stages with per-step status"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "ai-reasoning",
+      "zh": "模型输出的是单段连续思考文本",
+      "en": "Single continuous stream of model thinking text"
+    },
+    {
+      "slug": "ai-plan",
+      "zh": "执行前先向用户展示待办计划清单并逐项勾选完成",
+      "en": "Upfront checklist of planned tasks updated as each step completes"
+    },
+    {
+      "slug": "ai-trace-waterfall",
+      "zh": "面向工程调试的完整 Span 耗时瀑布流",
+      "en": "Engineering-grade span waterfall with full timing data"
+    }
+  ]
+}

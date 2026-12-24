@@ -6,9 +6,11 @@ import { HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'
 export interface WarehouseMapCardProps extends CardTileProps {
   /** Warehouse name */
   name: string
+  /** Aisles shown side by side, left to right */
   aisles: WarehouseAisle[]
   /** Bin selected at first, e.g. `B-04` */
   defaultBin?: string
+  /** Called with the bin id and fill when a bin is clicked, including to deselect it */
   onBinChange?: (bin: string, fill: number) => void
 }
 

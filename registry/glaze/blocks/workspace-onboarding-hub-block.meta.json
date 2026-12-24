@@ -1,0 +1,27 @@
+{
+  "exportName": "WorkspaceOnboardingHubBlock",
+  "title": {
+    "zh": "团队入门与满意度",
+    "en": "Team Onboarding & NPS Hub"
+  },
+  "category": "workspace",
+  "tone": "mint",
+  "description": {
+    "zh": "新手激活任务清单、快速投票、NPS 满意度与常用入口。",
+    "en": "Activation checklist, quick team poll, NPS sentiment score, and key workspace links."
+  },
+  "highlights": [
+    {
+      "zh": "任务勾选实时更新总体激活进度",
+      "en": "Checking off tasks updates overall activation progress live"
+    },
+    {
+      "zh": "团队投票与 NPS 分布同屏展示",
+      "en": "Displays team poll alongside NPS score distribution"
+    },
+    {
+      "zh": "集成成员概览与快捷文档入口",
+      "en": "Pairs member overview with quick documentation shortcuts"
+    }
+  ]
+}

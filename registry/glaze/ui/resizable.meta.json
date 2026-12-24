@@ -1,0 +1,84 @@
+{
+  "title": "Resizable",
+  "cnTitle": "可调分栏",
+  "category": "layout",
+  "kind": "primitive",
+  "description": {
+    "zh": "可以拖动调整大小的分栏布局。",
+    "en": "Split-pane layout with draggable resize handles."
+  },
+  "parts": [
+    "ResizablePanelGroup",
+    "ResizablePanel",
+    "ResizableHandle",
+    "ResizableSeparatorOverlay",
+    "usePanelRef",
+    "useGroupRef",
+    "useDefaultLayout",
+    "useParentGroup",
+    "useParentPanel"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-orientation",
+      "zh": "面板分组排列方向（horizontal | vertical）",
+      "en": "Panel group orientation (horizontal | vertical)"
+    },
+    {
+      "attr": "data-variant",
+      "zh": "分隔把手外观变体（line | pill | gap）",
+      "en": "Resize handle visual variant (line | pill | gap)"
+    },
+    {
+      "attr": "data-separator",
+      "zh": "分隔把手交互状态（inactive | hover | focus | active | disabled）",
+      "en": "Handle interaction state (inactive | hover | focus | active | disabled)"
+    },
+    {
+      "attr": "data-separator-overlay",
+      "zh": "延迟预览线激活状态（active | inactive）",
+      "en": "Deferred preview line state (active | inactive)"
+    }
+  ],
+  "cssVars": [
+    "--glaze-resize-soft",
+    "--glaze-resize-hover",
+    "--glaze-resize-active",
+    "--glaze-resize-ink"
+  ],
+  "whenToUse": [
+    {
+      "zh": "工作台、IDE、邮件双栏或日志查看器，需要用户拖动分隔手柄调节面板比例",
+      "en": "Workbenches, IDEs, split mail views, or log viewers where users drag handles to resize panes"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "grid",
+      "zh": "响应式 Bento 卡片网格，无需手动拖拽改宽",
+      "en": "Responsive Bento card layouts without manual drag resizing"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / →",
+      "zh": "聚焦分隔手柄后调整左右面板的宽度",
+      "en": "Resize side-by-side panels with the handle focused"
+    },
+    {
+      "key": "↑ / ↓",
+      "zh": "聚焦分隔手柄后调整上下两块面板的高度",
+      "en": "Resize stacked panels with the handle focused"
+    },
+    {
+      "key": "Home / End",
+      "zh": "将分隔手柄移到允许范围的两端",
+      "en": "Move the handle to its minimum or maximum position"
+    },
+    {
+      "key": "Enter",
+      "zh": "手柄前的面板可折叠时，折叠或恢复该面板",
+      "en": "Collapse or restore the panel before the handle if it is collapsible"
+    }
+  ]
+}

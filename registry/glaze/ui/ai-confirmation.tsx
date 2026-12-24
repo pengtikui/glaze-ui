@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Check, ShieldCheck, ShieldWarning, X } from '@phosphor-icons/react'
+import { CheckIcon, ShieldCheckIcon, ShieldWarningIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -9,7 +9,9 @@ export type AiConfirmationState = 'requested' | 'approved' | 'rejected'
 export type AiConfirmationRisk = 'low' | 'medium' | 'high'
 
 export interface AiConfirmationProps extends React.ComponentProps<'div'> {
+  /** Approval status; sets the colors, status tag and which parts show */
   state?: AiConfirmationState
+  /** Risk level; high risk hides the always-allow button */
   risk?: AiConfirmationRisk
   /** Approval expiry hint, e.g. `Times out in 5 min` */
   expiresIn?: string
@@ -104,9 +106,9 @@ export function AiConfirmationHeader({
         >
           {icon ??
             (state === 'approved' ? (
-              <ShieldCheck size={17} weight="duotone" />
+              <ShieldCheckIcon size={17} weight="duotone" />
             ) : (
-              <ShieldWarning size={17} weight="duotone" />
+              <ShieldWarningIcon size={17} weight="duotone" />
             ))}
         </span>
         <div className="min-w-0">{children}</div>
@@ -202,7 +204,9 @@ export function AiConfirmationDetails({ className, ...props }: React.ComponentPr
 }
 
 export interface AiConfirmationDetailProps extends React.ComponentProps<'div'> {
+  /** Name of the parameter, shown on the left */
   label: React.ReactNode
+  /** Shows the value in a monospace font */
   mono?: boolean
 }
 
@@ -254,7 +258,7 @@ export function AiConfirmationApprove({ children = '批准', ...props }: ButtonP
       variant={risk === 'high' ? 'dark-on-coral' : 'primary'}
       {...props}
     >
-      <Check size={14} weight="bold" />
+      <CheckIcon size={14} weight="bold" />
       <span>{children}</span>
     </Button>
   )
@@ -277,7 +281,7 @@ export function AiConfirmationApproveAlways({
 export function AiConfirmationReject({ children = '拒绝', ...props }: ButtonProps) {
   return (
     <Button data-slot="ai-confirmation-reject" size="sm" variant="secondary" {...props}>
-      <X size={14} weight="bold" />
+      <XIcon size={14} weight="bold" />
       <span>{children}</span>
     </Button>
   )

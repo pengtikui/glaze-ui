@@ -1,0 +1,33 @@
+{
+  "slug": "personal-os",
+  "exportName": "PersonalOsDemoPage",
+  "index": "14",
+  "title": {
+    "zh": "个人看板",
+    "en": "Personal Life OS"
+  },
+  "badge": "DAILY.ME",
+  "tone": "periwinkle",
+  "colorMode": "expressive",
+  "palette": "pastel-bento",
+  "category": "workspace",
+  "fullBleed": false,
+  "description": {
+    "zh": "日常专注待办、创作者多平台主页与社区动态流。",
+    "en": "Daily focus dashboard, multi-platform creator profile, and community feed."
+  },
+  "highlights": [
+    {
+      "zh": "今日生活 / 创作者主页 / 社区动态三视图切换",
+      "en": "Three views: Today, Creator Hub, and Community Feed"
+    },
+    {
+      "zh": "日常看板新增储蓄目标、周末投票与歌单切歌",
+      "en": "Daily dashboard includes savings goal, weekend poll, and playlist switcher"
+    },
+    {
+      "zh": "创作者视图聚合多平台粉丝、作品画廊与赞赏",
+      "en": "Creator view aggregates platform followers, portfolio gallery, and tipping"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "code": "L14",
+  "componentName": "ScatterBubbleCard",
+  "name": {
+    "zh": "散点气泡图",
+    "en": "Scatter & Bubble Chart"
+  },
+  "slots": {
+    "zh": "多组 X/Y 散点 · Z 轴气泡映射",
+    "en": "Multi-series X/Y points · Z-axis bubble sizing"
+  },
+  "domain": "charts"
+}

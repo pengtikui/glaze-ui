@@ -1,4 +1,4 @@
-import { GitBranch } from '@phosphor-icons/react'
+import { GitBranchIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -6,12 +6,19 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
 export interface CodeDeployCardProps extends CardTileProps {
+  /** Repository name */
   repo: string
+  /** Deployed branch */
   branch: string
+  /** Commit hash or message, truncated to one line */
   commit: string
+  /** Formatted build time, e.g. 1m 24s */
   duration: string
+  /** Status color of the pill */
   status?: Status
+  /** Text of the status pill */
   statusLabel?: string
+  /** Card background */
   tone?: TileTone
 }
 
@@ -32,13 +39,13 @@ export function CodeDeployCard({
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="code-deploy-card" {...props}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
-          <GitBranch size={18} weight="bold" className="shrink-0" style={{ color: theme.accent }} />
-          <span className="truncate font-glaze-display text-[17px] font-semibold">{repo}</span>
+          <GitBranchIcon size={18} weight="bold" className="shrink-0" style={{ color: theme.accent }} />
+          <span className="truncate font-glaze-display text-base font-semibold">{repo}</span>
         </div>
         <StatusPill status={status} size="sm">{statusLabel}</StatusPill>
       </div>
       <div
-        className="flex items-center justify-between gap-2 rounded-inner px-4 py-3 text-[12px]"
+        className="flex items-center justify-between gap-2 rounded-inner px-4 py-3 text-xs"
         style={{
           backgroundColor: theme.dark
             ? alpha(theme.ink, 10)

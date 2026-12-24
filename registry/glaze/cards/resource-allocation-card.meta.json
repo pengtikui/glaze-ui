@@ -1,0 +1,13 @@
+{
+  "code": "F9",
+  "componentName": "ResourceAllocationCard",
+  "name": {
+    "zh": "资源分配",
+    "en": "Resource Allocation"
+  },
+  "slots": {
+    "zh": "堆叠占比条 · 4 部门配额与头像",
+    "en": "Stacked share bar · 4 department quotas and avatars"
+  },
+  "domain": "metrics"
+}

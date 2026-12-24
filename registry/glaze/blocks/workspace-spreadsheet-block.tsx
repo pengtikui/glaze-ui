@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ClipboardText, Copy, Eraser, PaintBucket } from '@phosphor-icons/react'
+import { ClipboardTextIcon, CopyIcon, EraserIcon, PaintBucketIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   ContextMenu,
@@ -15,21 +15,48 @@ import {
   ContextMenuTrigger,
 } from '@/components/ui/context-menu'
 import { MonthPicker, MonthPickerCalendar, MonthPickerContent, MonthPickerTrigger } from '@/components/ui/month-picker'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface WorkspaceSpreadsheetBlockProps extends Omit<React.ComponentProps<'section'>, 'title'> {
+  /** Sheet name in the header, also the label of the grid */
   title?: string
   /** Column headings in row 1; the first one is the item name */
   columns?: string[]
+  /** Budget lines by group: a row per item with its weekly spend, totals are formulas */
   groups?: BudgetGroup[]
+  /** Month on screen; pass it together with onMonthChange to control it */
+  month?: Date
+  /** Month the sheet opens on */
   defaultMonth?: Date
+  /** Called with the next month when one is picked */
+  onMonthChange?: (month: Date, eventDetails: WorkspaceSpreadsheetBlockChangeEventDetails) => void
+  /** Edited cells by month (`2026-11`) and address; a month in here replaces its generated sheet */
+  sheets?: Record<string, Record<string, string>>
+  /** Edited sheets the block starts with when it manages them itself */
+  defaultSheets?: Record<string, Record<string, string>>
+  /** Called with the next sheets when cells are typed in, pasted or cleared */
+  onSheetsChange?: (
+    sheets: Record<string, Record<string, string>>,
+    eventDetails: WorkspaceSpreadsheetBlockChangeEventDetails,
+  ) => void
+  /** Cell background by address; pass it together with onMarksChange to control it */
+  marks?: Record<string, Hue>
+  /** Cell backgrounds the block starts with when it manages them itself */
+  defaultMarks?: Record<string, Hue>
+  /** Called with the next backgrounds when a fill is picked for the selected cells */
+  onMarksChange?: (marks: Record<string, Hue>, eventDetails: WorkspaceSpreadsheetBlockChangeEventDetails) => void
   /** Called with every filled cell of the month, keyed by address such as `B3`, after an edit */
   onCellsChange?: (cells: Record<string, string>, month: Date) => void
 }
 
+export type WorkspaceSpreadsheetBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'keyboard' | 'none'>
+
 export interface BudgetGroup {
   name: string
+  /** Background color of the group row */
   hue: Hue
+  /** Budget lines: the planned amount and what was spent in each of the four weeks */
   items: { name: string; budget: number; weeks: [number, number, number, number] }[]
 }
 
@@ -75,8 +102,11 @@ type Cells = Record<string, string>
 type Address = { col: number; row: number }
 const addressOf = ({ col, row }: Address) => `${COLS[col]}${row}`
 
-/** Lays the groups out as sheet cells: a row per item, a subtotal on each group row, and a grand total. */
-function buildSheet(columns: string[], groups: BudgetGroup[], factor: number) {
+/**
+ * Lays the groups out as sheet cells: a row per item, a subtotal on each group row, and a grand total.
+ * `factor` scales the weekly numbers of the sample data; `null` keeps them as given.
+ */
+function buildSheet(columns: string[], groups: BudgetGroup[], factor: number | null) {
   const cells: Cells = {}
   const rowHues: Record<number, Hue> = {}
   columns.slice(0, COLS.length).forEach((name, i) => (cells[`${COLS[i]}1`] = name))
@@ -90,7 +120,10 @@ function buildSheet(columns: string[], groups: BudgetGroup[], factor: number) {
     group.items.forEach((item) => {
       cells[`A${row}`] = item.name
       cells[`B${row}`] = String(item.budget)
-      item.weeks.forEach((value, i) => (cells[`${COLS[i + 2]}${row}`] = String(Math.round((value * factor) / 10) * 10)))
+      item.weeks.forEach(
+        (value, i) =>
+          (cells[`${COLS[i + 2]}${row}`] = String(factor === null ? value : Math.round((value * factor) / 10) * 10)),
+      )
       cells[`G${row}`] = `=SUM(C${row}:F${row})`
       cells[`H${row}`] = `=B${row}-G${row}`
       row++
@@ -151,16 +184,36 @@ export function WorkspaceSpreadsheetBlock({
   title = '静安店月度预算',
   columns = DEFAULT_COLUMNS,
   groups = DEFAULT_GROUPS,
+  month: monthProp,
   defaultMonth = new Date(2026, 10, 1),
+  onMonthChange,
+  sheets: sheetsProp,
+  defaultSheets = {},
+  onSheetsChange,
+  marks: marksProp,
+  defaultMarks = {},
+  onMarksChange,
   onCellsChange,
   className,
   ...props
 }: WorkspaceSpreadsheetBlockProps) {
   const id = React.useId()
   const gridRef = React.useRef<HTMLDivElement>(null)
-  const [month, setMonth] = React.useState(defaultMonth)
-  const [sheets, setSheets] = React.useState<Record<string, Cells>>({})
-  const [marks, setMarks] = React.useState<Record<string, Hue>>({})
+  const [month, setMonth] = useControllableState<Date, WorkspaceSpreadsheetBlockChangeEventDetails>(
+    monthProp,
+    defaultMonth,
+    onMonthChange,
+  )
+  const [sheets, setSheets] = useControllableState<Record<string, Cells>, WorkspaceSpreadsheetBlockChangeEventDetails>(
+    sheetsProp,
+    defaultSheets,
+    onSheetsChange,
+  )
+  const [marks, setMarks] = useControllableState<Record<string, Hue>, WorkspaceSpreadsheetBlockChangeEventDetails>(
+    marksProp,
+    defaultMarks,
+    onMarksChange,
+  )
   const [active, setActive] = React.useState<Address>({ col: 2, row: 3 })
   const [anchor, setAnchor] = React.useState<Address>({ col: 2, row: 3 })
   const [draft, setDraft] = React.useState<string | null>(null)
@@ -168,7 +221,8 @@ export function WorkspaceSpreadsheetBlock({
 
   const monthKey = `${month.getFullYear()}-${month.getMonth() + 1}`
   const base = React.useMemo(
-    () => buildSheet(columns, groups, 0.92 + ((month.getMonth() * 5 + 1) % 7) * 0.02),
+    // The sample budget differs a little from month to month; groups passed in are shown as they are
+    () => buildSheet(columns, groups, groups === DEFAULT_GROUPS ? 0.92 + ((month.getMonth() * 5 + 1) % 7) * 0.02 : null),
     [columns, groups, month],
   )
   const cells = sheets[monthKey] ?? base.cells
@@ -184,9 +238,11 @@ export function WorkspaceSpreadsheetBlock({
   const numbers = selected.map((address) => evaluate(cells, address)).filter((v): v is number => typeof v === 'number')
   const total = numbers.reduce((sum, value) => sum + value, 0)
 
-  const write = (changes: Cells) => {
+  const detailsOf = (event: React.SyntheticEvent) =>
+    createChangeEventDetails(event.type === 'keydown' ? 'keyboard' : event.type === 'blur' ? 'none' : 'item-press', event)
+  const write = (changes: Cells, event: React.SyntheticEvent) => {
     const next = { ...cells, ...changes }
-    setSheets((all) => ({ ...all, [monthKey]: next }))
+    if (!setSheets({ ...sheets, [monthKey]: next }, detailsOf(event))) return
     onCellsChange?.(next, month)
   }
   const select = (next: Address, extend = false) => {
@@ -198,18 +254,19 @@ export function WorkspaceSpreadsheetBlock({
     if (!extend) setAnchor(clamped)
     document.getElementById(`${id}-${addressOf(clamped)}`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
-  const finish = (colStep: number, rowStep: number) => {
-    if (draft !== null) write({ [activeAddress]: draft.trim() })
+  const finish = (colStep: number, rowStep: number, event: React.KeyboardEvent) => {
+    if (draft !== null) write({ [activeAddress]: draft.trim() }, event)
     setDraft(null)
     select({ col: active.col + colStep, row: active.row + rowStep })
     gridRef.current?.focus({ preventScroll: true })
   }
-  const clear = () => write(Object.fromEntries(selected.map((address) => [address, ''])))
+  const clear = (event: React.SyntheticEvent) => write(Object.fromEntries(selected.map((address) => [address, ''])), event)
   const copy = () => {
     clipboard.current = cells[activeAddress] ?? ''
     void navigator.clipboard?.writeText(show(evaluate(cells, activeAddress))).catch(() => {})
   }
-  const paste = () => write(Object.fromEntries(selected.map((address) => [address, clipboard.current])))
+  const paste = (event: React.SyntheticEvent) =>
+    write(Object.fromEntries(selected.map((address) => [address, clipboard.current])), event)
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (event.target !== event.currentTarget) return
@@ -223,17 +280,17 @@ export function WorkspaceSpreadsheetBlock({
     const command = event.metaKey || event.ctrlKey
     if (arrow) select({ col: active.col + arrow[0], row: active.row + arrow[1] }, event.shiftKey)
     else if (event.key === 'Enter' || event.key === 'F2') setDraft(cells[activeAddress] ?? '')
-    else if (event.key === 'Backspace' || event.key === 'Delete') clear()
+    else if (event.key === 'Backspace' || event.key === 'Delete') clear(event)
     else if (command && event.key === 'c') copy()
-    else if (command && event.key === 'v') paste()
+    else if (command && event.key === 'v') paste(event)
     else if (!command && !event.altKey && event.key.length === 1) setDraft(event.key)
     else return
     event.preventDefault()
   }
   const handleEditKeyDown = (event: React.KeyboardEvent) => {
     if (event.nativeEvent.isComposing) return
-    if (event.key === 'Enter') finish(0, 1)
-    else if (event.key === 'Tab') finish(event.shiftKey ? -1 : 1, 0)
+    if (event.key === 'Enter') finish(0, 1, event)
+    else if (event.key === 'Tab') finish(event.shiftKey ? -1 : 1, 0, event)
     else if (event.key === 'Escape') {
       setDraft(null)
       gridRef.current?.focus({ preventScroll: true })
@@ -251,10 +308,9 @@ export function WorkspaceSpreadsheetBlock({
         <h3 className="m-0 text-xl font-semibold">{title}</h3>
         <MonthPicker
           value={month}
-          onValueChange={(value) => {
-            if (!value) return
+          onValueChange={(value, eventDetails) => {
+            if (!value || !setMonth(value, createChangeEventDetails('item-press', eventDetails.event))) return
             setDraft(null)
-            setMonth(value)
           }}
         >
           <MonthPickerTrigger surface="white" className="w-44" />
@@ -266,7 +322,7 @@ export function WorkspaceSpreadsheetBlock({
 
       <div className="flex items-center gap-3 border-b border-glaze-n100 px-3 py-2">
         <span className="w-11 shrink-0 text-center font-glaze-mono text-sm font-medium text-glaze-n700">{activeAddress}</span>
-        <span className="font-glaze-mono text-sm text-glaze-n500 italic" aria-hidden>
+        <span className="font-glaze-mono text-sm text-glaze-n600 italic" aria-hidden>
           fx
         </span>
         <input
@@ -274,9 +330,9 @@ export function WorkspaceSpreadsheetBlock({
           value={draft ?? cells[activeAddress] ?? ''}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={handleEditKeyDown}
-          onBlur={() => {
+          onBlur={(event) => {
             if (draft === null) return
-            write({ [activeAddress]: draft.trim() })
+            write({ [activeAddress]: draft.trim() }, event)
             setDraft(null)
           }}
           className="h-8 min-w-0 flex-1 rounded-item bg-glaze-n25 px-3 font-glaze-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
@@ -338,7 +394,7 @@ export function WorkspaceSpreadsheetBlock({
                         onPointerDown={(event) => {
                           if (event.button !== 0 || (isActive && draft !== null)) return
                           if (draft !== null) {
-                            write({ [activeAddress]: draft.trim() })
+                            write({ [activeAddress]: draft.trim() }, event)
                             setDraft(null)
                           }
                           select({ col, row }, event.shiftKey)
@@ -387,33 +443,31 @@ export function WorkspaceSpreadsheetBlock({
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuItem onClick={copy}>
-            <Copy size={16} />
+            <CopyIcon size={16} />
             复制
             <ContextMenuShortcut>⌘C</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem onClick={paste}>
-            <ClipboardText size={16} />
+            <ClipboardTextIcon size={16} />
             粘贴
             <ContextMenuShortcut>⌘V</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuSub>
             <ContextMenuSubTrigger>
-              <PaintBucket size={16} />
+              <PaintBucketIcon size={16} />
               底色
             </ContextMenuSubTrigger>
             <ContextMenuSubContent>
               <ContextMenuRadioGroup
                 value={marks[activeAddress] ?? 'none'}
-                onValueChange={(value: Hue | 'none') =>
-                  setMarks((current) => {
-                    const next = { ...current }
-                    selected.forEach((address) => {
-                      if (value === 'none') delete next[address]
-                      else next[address] = value
-                    })
-                    return next
+                onValueChange={(value: Hue | 'none', eventDetails) => {
+                  const next = { ...marks }
+                  selected.forEach((address) => {
+                    if (value === 'none') delete next[address]
+                    else next[address] = value
                   })
-                }
+                  setMarks(next, createChangeEventDetails('item-press', eventDetails.event))
+                }}
               >
                 <ContextMenuRadioItem value="none">无</ContextMenuRadioItem>
                 {MARKS.map((mark) => (
@@ -427,7 +481,7 @@ export function WorkspaceSpreadsheetBlock({
           </ContextMenuSub>
           <ContextMenuSeparator />
           <ContextMenuItem onClick={clear}>
-            <Eraser size={16} />
+            <EraserIcon size={16} />
             清空
           </ContextMenuItem>
         </ContextMenuContent>

@@ -1,0 +1,13 @@
+{
+  "code": "W58",
+  "componentName": "SleepStagesCard",
+  "name": {
+    "zh": "睡眠分期",
+    "en": "Sleep Stages"
+  },
+  "slots": {
+    "zh": "睡眠时长 · 清醒、快速眼动、浅睡、深睡的时间分布",
+    "en": "Time asleep · awake, REM, light, and deep stages over the night"
+  },
+  "domain": "health"
+}

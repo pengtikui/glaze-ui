@@ -1,10 +1,10 @@
 import * as React from 'react'
 import {
-  ArrowSquareOut,
-  Desktop,
-  DeviceMobile,
-  DeviceTablet,
-  MagnifyingGlass,
+  ArrowSquareOutIcon,
+  DesktopIcon,
+  DeviceMobileIcon,
+  DeviceTabletIcon,
+  MagnifyingGlassIcon,
 } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
@@ -104,9 +104,9 @@ function BlockShowcaseItem({
               >
                 {(
                   [
-                    { id: 'desktop', icon: Desktop, label: ui.blocksIndex.viewportDesktop },
-                    { id: 'tablet', icon: DeviceTablet, label: ui.blocksIndex.viewportTablet },
-                    { id: 'mobile', icon: DeviceMobile, label: ui.blocksIndex.viewportMobile },
+                    { id: 'desktop', icon: DesktopIcon, label: ui.blocksIndex.viewportDesktop },
+                    { id: 'tablet', icon: DeviceTabletIcon, label: ui.blocksIndex.viewportTablet },
+                    { id: 'mobile', icon: DeviceMobileIcon, label: ui.blocksIndex.viewportMobile },
                   ] as const
                 ).map((item) => {
                   const Icon = item.icon
@@ -127,7 +127,7 @@ function BlockShowcaseItem({
 
             <LinkButton href={standaloneUrl} external size="sm" className="gap-1.5">
               {ui.common.openInNewTab}
-              <ArrowSquareOut size={13} weight="bold" />
+              <ArrowSquareOutIcon size={13} weight="bold" />
             </LinkButton>
           </div>
         )}
@@ -227,7 +227,7 @@ export function BlocksIndexPage({ blocks, previews }: BlocksIndexPageProps) {
             <div className="w-full sm:w-68">
               <InputGroup surface="white">
                 <InputGroupAddon>
-                  <MagnifyingGlass size={16} />
+                  <MagnifyingGlassIcon size={16} />
                 </InputGroupAddon>
                 <InputGroupInput
                   value={query}

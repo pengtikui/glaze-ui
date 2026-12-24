@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { MagnifyingGlass, UserPlus } from '@phosphor-icons/react'
+import { MagnifyingGlassIcon, UserPlusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { MembersCard } from '@/components/cards/members-card'
 import { ProgressCard } from '@/components/cards/progress-card'
@@ -35,7 +35,10 @@ import {
 } from '@/components/ui/table'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue, Status } from '@/lib/tokens'
+
+export type TeamMembersBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface TeamMembersBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -43,15 +46,19 @@ export interface TeamMembersBlockProps
   title?: string
   /** Subtitle (member breakdown or permission summary) */
   subtitle?: string
-  /** Initial team members */
+  /** Team members; pass it together with onMembersChange to control the list */
+  members?: TeamMember[]
+  /** Members the block starts with when it manages the list itself */
   defaultMembers?: TeamMember[]
+  /** Called with the next list when a member is invited or a role changes */
+  onMembersChange?: (members: TeamMember[], eventDetails: TeamMembersBlockChangeEventDetails) => void
   /** Seat quota */
   seatLimit?: number
   /** Seat expiry text */
   seatExpiryLabel?: string
-  /** Called when a member invite is submitted */
+  /** Called with the new member when an invite is submitted */
   onInvite?: (member: TeamMember) => void
-  /** Called when a member's role changes */
+  /** Called with the member id and the new role when a role is picked */
   onRoleChange?: (memberId: string, role: TeamMember['role']) => void
 }
 
@@ -93,7 +100,9 @@ const DEFAULT_MEMBERS: TeamMember[] = [
 export function TeamMembersBlock({
   title = '成员',
   subtitle,
+  members: membersProp,
   defaultMembers = DEFAULT_MEMBERS,
+  onMembersChange,
   seatLimit = 20,
   seatExpiryLabel = '2026-12-31 到期',
   onInvite,
@@ -102,7 +111,11 @@ export function TeamMembersBlock({
   ...props
 }: TeamMembersBlockProps) {
   const toast = useToast()
-  const [members, setMembers] = React.useState<TeamMember[]>(defaultMembers)
+  const [members, setMembers] = useControllableState<TeamMember[], TeamMembersBlockChangeEventDetails>(
+    membersProp,
+    defaultMembers,
+    onMembersChange,
+  )
   const [query, setQuery] = React.useState('')
   const [inviteOpen, setInviteOpen] = React.useState(false)
 
@@ -120,7 +133,7 @@ export function TeamMembersBlock({
         statusLabel: '已邀请',
         lastActive: '待接受',
       }
-      setMembers((prev) => [next, ...prev])
+      if (!setMembers([next, ...members], createChangeEventDetails('none'))) return
       setInviteOpen(false)
       inviteForm.reset()
       if (onInvite) onInvite(next)
@@ -166,18 +179,18 @@ export function TeamMembersBlock({
       <Tile tone="white" className="gap-4 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <h3 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
               {title}
             </h3>
             {subtitle && (
-              <p className="m-0 mt-0.5 text-[14px] leading-[20px] text-glaze-n600">{subtitle}</p>
+              <p className="m-0 mt-0.5 text-sm leading-5 text-glaze-n600">{subtitle}</p>
             )}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <div className="w-56">
               <InputGroup size="sm">
                 <InputGroupAddon>
-                  <MagnifyingGlass size={14} />
+                  <MagnifyingGlassIcon size={14} />
                 </InputGroupAddon>
                 <InputGroupInput
                   value={query}
@@ -187,7 +200,7 @@ export function TeamMembersBlock({
               </InputGroup>
             </div>
             <Button variant="primary" size="sm" onClick={() => setInviteOpen(true)}>
-              <UserPlus size={14} weight="bold" />
+              <UserPlusIcon size={14} weight="bold" />
               <span>邀请成员</span>
             </Button>
           </div>
@@ -211,7 +224,7 @@ export function TeamMembersBlock({
                       <Avatar hue={m.hue} size="sm"><AvatarFallback>{m.initials}</AvatarFallback></Avatar>
                       <div className="flex flex-col">
                         <span className="font-semibold text-glaze-n900">{m.name}</span>
-                        <span className="text-[12px] text-glaze-n600">{m.email}</span>
+                        <span className="text-xs text-glaze-n600">{m.email}</span>
                       </div>
                     </div>
                   </TableCell>
@@ -223,14 +236,13 @@ export function TeamMembersBlock({
                         <Select
                           items={ROLE_OPTIONS}
                           value={m.role}
-                          onValueChange={(nextRole) => {
+                          onValueChange={(nextRole, eventDetails) => {
                             if (!nextRole) return
                             const typedRole = nextRole as TeamMember['role']
-                            setMembers((prev) =>
-                              prev.map((item) =>
-                                item.id === m.id ? { ...item, role: typedRole } : item,
-                              ),
+                            const next = members.map((item) =>
+                              item.id === m.id ? { ...item, role: typedRole } : item,
                             )
+                            if (!setMembers(next, createChangeEventDetails('item-press', eventDetails.event))) return
                             if (onRoleChange) {
                               onRoleChange(m.id, typedRole)
                             } else {
@@ -257,7 +269,7 @@ export function TeamMembersBlock({
                   <TableCell>
                     <StatusPill status={m.status} size="sm">{m.statusLabel}</StatusPill>
                   </TableCell>
-                  <TableCell className="text-right text-[14px] leading-[20px] text-glaze-n600">
+                  <TableCell className="text-right text-sm leading-5 text-glaze-n600">
                     {m.lastActive}
                   </TableCell>
                 </TableRow>

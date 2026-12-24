@@ -1,0 +1,13 @@
+{
+  "code": "S12",
+  "componentName": "MembersCard",
+  "name": {
+    "zh": "成员",
+    "en": "Team Members"
+  },
+  "slots": {
+    "zh": "人数 · 头像组 · 活跃说明",
+    "en": "Headcount · avatar group · activity note"
+  },
+  "domain": "workspace"
+}

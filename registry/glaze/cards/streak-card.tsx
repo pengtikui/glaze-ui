@@ -1,12 +1,16 @@
-import { Fire } from '@phosphor-icons/react'
+import { FireIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface StreakCardProps extends CardTileProps {
+  /** Name of the habit or activity */
   label: string
+  /** Length of the current streak in days */
   days: number
+  /** Whether each day was done, Monday to Sunday */
   week: boolean[]
+  /** Card background */
   tone?: TileTone
 }
 
@@ -24,16 +28,16 @@ export function StreakCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="streak-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+        <span className="text-sm font-medium" style={{ color: theme.soft }}>
           {label}
         </span>
-        <Fire size={20} weight="fill" style={{ color: theme.accent }} />
+        <FireIcon size={20} weight="fill" style={{ color: theme.accent }} />
       </div>
       <div className="flex items-baseline gap-1.5">
-        <span className="font-glaze-display text-[48px] leading-none font-bold">
+        <span className="font-glaze-display text-5xl leading-none font-bold">
           {days}
         </span>
-        <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
+        <span className="text-sm font-semibold" style={{ color: theme.soft }}>
           天连续
         </span>
       </div>
@@ -44,7 +48,7 @@ export function StreakCard({
               className="h-3.5 w-3.5 rounded-full"
               style={{ backgroundColor: done ? theme.accent : theme.track }}
             />
-            <span className="text-[12px]" style={{ color: theme.soft }}>
+            <span className="text-xs" style={{ color: theme.soft }}>
               {dayNames[i]}
             </span>
           </div>

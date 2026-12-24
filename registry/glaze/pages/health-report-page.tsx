@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowDownRight, ArrowUpRight, CaretLeft, CaretRight } from '@phosphor-icons/react'
+import { ArrowDownRightIcon, ArrowUpRightIcon, CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { BloodPressureCard } from '@/components/cards/blood-pressure-card'
 import { HabitTrackerCard } from '@/components/cards/habit-tracker-card'
 import { NutritionCard } from '@/components/cards/nutrition-card'
@@ -104,7 +104,7 @@ function Change({ value, better = 'up', children }: { value: number | undefined;
   if (value === undefined) return null
   if (value === 0) return <span className="text-sm text-glaze-n600">与上周持平</span>
   const good = value > 0 === (better === 'up')
-  const Icon = value > 0 ? ArrowUpRight : ArrowDownRight
+  const Icon = value > 0 ? ArrowUpRightIcon : ArrowDownRightIcon
   return (
     <span className={cn('flex items-center gap-1 text-sm', good ? 'text-glaze-mint-700' : 'text-glaze-peach-700')}>
       <Icon size={14} weight="bold" aria-hidden />
@@ -131,7 +131,7 @@ export function HealthReportPage() {
         <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight">健康周报</h1>
         <div className="flex items-center gap-1 rounded-full bg-glaze-n0 p-1">
           <Button size="icon" variant="ghost" className="size-9" aria-label="上一周" disabled={index === 0} onClick={() => setIndex(index - 1)}>
-            <CaretLeft size={16} weight="bold" />
+            <CaretLeftIcon size={16} weight="bold" />
           </Button>
           <span className="min-w-40 text-center text-sm font-medium tabular-nums">{week.label}</span>
           <Button
@@ -142,7 +142,7 @@ export function HealthReportPage() {
             disabled={index === WEEKS.length - 1}
             onClick={() => setIndex(index + 1)}
           >
-            <CaretRight size={16} weight="bold" />
+            <CaretRightIcon size={16} weight="bold" />
           </Button>
         </div>
       </header>

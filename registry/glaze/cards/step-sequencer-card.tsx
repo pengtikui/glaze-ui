@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Pause, Play, Trash } from '@phosphor-icons/react'
+import { PauseIcon, PlayIcon, TrashIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { ScrubSlider, ScrubSliderInput, ScrubSliderLabel } from '@/components/ui/scrub-slider'
@@ -7,7 +7,9 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface StepSequencerCardProps extends Omit<CardTileProps, 'tone'> {
+  /** Name of the pattern, shown next to the play button */
   title: string
+  /** Instrument rows of the sequencer; `name` must be unique */
   tracks: SequencerTrack[]
   /** Beats per minute at first */
   defaultTempo?: number
@@ -113,7 +115,7 @@ export function StepSequencerCard({
             setStep(playing ? null : 0)
           }}
         >
-          {playing ? <Pause size={20} weight="fill" /> : <Play size={20} weight="fill" />}
+          {playing ? <PauseIcon size={20} weight="fill" /> : <PlayIcon size={20} weight="fill" />}
         </Button>
         <span className="mr-auto text-xl font-semibold">{title}</span>
         <ScrubSlider min={60} max={180} value={tempo} onValueChange={setTempo} className="w-44">
@@ -121,7 +123,7 @@ export function StepSequencerCard({
           <ScrubSliderInput />
         </ScrubSlider>
         <Button size="icon" variant="dark-surface" aria-label="清空" onClick={() => change({})}>
-          <Trash size={18} />
+          <TrashIcon size={18} />
         </Button>
       </div>
       <div className="-mx-6 overflow-x-auto px-6 pb-1">

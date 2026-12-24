@@ -1,0 +1,13 @@
+{
+  "code": "W31",
+  "componentName": "SocialPostHighlightCard",
+  "name": {
+    "zh": "置顶动态",
+    "en": "Pinned Post"
+  },
+  "slots": {
+    "zh": "平台账号 · 置顶推文正文 · 交互点赞与互动数",
+    "en": "Account handle · pinned post body · interactive like and engagement counts"
+  },
+  "domain": "social"
+}

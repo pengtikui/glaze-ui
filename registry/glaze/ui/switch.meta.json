@@ -1,0 +1,66 @@
+{
+  "title": "Switch",
+  "cnTitle": "开关",
+  "category": "selection",
+  "kind": "base-ui",
+  "baseUiSlug": "switch",
+  "baseUiPackage": "@base-ui/react/switch",
+  "description": {
+    "zh": "开关，可换颜色。",
+    "en": "Toggle switch with customizable accent hues."
+  },
+  "parts": [
+    "Switch",
+    "SwitchThumb"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-checked",
+      "zh": "开启状态",
+      "en": "Present when turned on"
+    },
+    {
+      "attr": "data-unchecked",
+      "zh": "关闭状态",
+      "en": "Present when turned off"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用状态",
+      "en": "Present when disabled"
+    }
+  ],
+  "cssVars": [
+    "--switch-active-bg",
+    "--switch-thumb-on"
+  ],
+  "whenToUse": [
+    {
+      "zh": "即时生效的二态设置（通知开关、暗色模式、功能启用）",
+      "en": "Immediate binary settings (notifications, dark mode, feature toggles)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "checkbox",
+      "zh": "需点击「保存/提交」才生效，或用于列表多选",
+      "en": "Changes that require clicking Save/Submit, or multi-selecting list rows"
+    },
+    {
+      "slug": "toggle",
+      "zh": "工具栏里的图标/文字状态按钮（加粗、置顶）",
+      "en": "Toolbar icon or label toggle buttons (bold, pin)"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Space / Enter",
+      "zh": "切换开关状态",
+      "en": "Toggle switch state"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

@@ -3,6 +3,7 @@ import type { CardPreview } from '@/docs/examples/types'
 
 const preview: CardPreview = () => (
   <ErrorGroupCard
+    range="24 小时"
     groups={[
       {
         message: "TypeError: Cannot read properties of null (reading 'id')",

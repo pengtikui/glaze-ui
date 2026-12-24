@@ -1,0 +1,13 @@
+{
+  "code": "W23",
+  "componentName": "NotificationDigestCard",
+  "name": {
+    "zh": "消息摘要",
+    "en": "Notification Digest"
+  },
+  "slots": {
+    "zh": "未读数 · 分类标签 · 最新预览",
+    "en": "Unread count · category tags · latest preview"
+  },
+  "domain": "workspace"
+}

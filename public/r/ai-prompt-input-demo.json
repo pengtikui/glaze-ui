@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-prompt-input-demo",
+  "type": "registry:component",
+  "title": "AiPromptInput examples",
+  "description": "Usage examples for AiPromptInput: basic usage; Submit states; Footer connector bar; Soft surface, read-only attachments, and Enter for newline.",
+  "registryDependencies": [
+    "@glaze/ai-prompt-input",
+    "@glaze/hue-tag"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-prompt-input/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-prompt-input/usage.tsx",
+      "content": "import {\n  AiPromptInput,\n  AiPromptInputAttachments,\n  AiPromptInputTextarea,\n  AiPromptInputToolbar,\n  AiPromptInputTools,\n  AiPromptInputAction,\n  AiPromptInputSubmit,\n} from '@/components/ui/ai-prompt-input'\n\nexport function Example() {\n  return (\n    <AiPromptInput onSubmit={() => {}}>\n      <AiPromptInputTextarea placeholder=\"Message the assistant…\" />\n      <AiPromptInputToolbar>\n        <AiPromptInputTools>\n          <AiPromptInputAction active>Deep think</AiPromptInputAction>\n        </AiPromptInputTools>\n        <AiPromptInputSubmit status=\"ready\" />\n      </AiPromptInputToolbar>\n    </AiPromptInput>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-prompt-input/submit-states.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-prompt-input/submit-states.tsx",
+      "content": "import { AiPromptInputSubmit } from '@/components/ui/ai-prompt-input'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <AiPromptInputSubmit status=\"ready\" />\n      <AiPromptInputSubmit status=\"submitted\" />\n      <AiPromptInputSubmit status=\"streaming\" onStop={() => {}} />\n      <AiPromptInputSubmit status=\"error\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-prompt-input/footer-connectors.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-prompt-input/footer-connectors.tsx",
+      "content": "import {\n  AiPromptInput,\n  AiPromptInputFooter,\n  AiPromptInputSubmit,\n  AiPromptInputTextarea,\n  AiPromptInputToolbar,\n  AiPromptInputTools,\n} from '@/components/ui/ai-prompt-input'\nimport { HueTag } from '@/components/ui/hue-tag'\n\nexport function Example() {\n  return (\n    <AiPromptInput onSubmit={() => {}}>\n      <AiPromptInputTextarea placeholder=\"Enter a service or slow query SQL…\" />\n      <AiPromptInputToolbar>\n        <AiPromptInputTools />\n        <AiPromptInputSubmit status=\"ready\" />\n      </AiPromptInputToolbar>\n      <AiPromptInputFooter>\n        <div className=\"flex items-center gap-1.5\">\n          <span>Connected</span>\n          <HueTag size=\"xs\">Postgres read-only</HueTag>\n          <HueTag size=\"xs\">Ops runbooks</HueTag>\n        </div>\n        <span>Enter to submit</span>\n      </AiPromptInputFooter>\n    </AiPromptInput>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-prompt-input/soft-surface-and-attachments.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-prompt-input/soft-surface-and-attachments.tsx",
+      "content": "import {\n  AiPromptInput,\n  AiPromptInputAction,\n  AiPromptInputAttachment,\n  AiPromptInputAttachments,\n  AiPromptInputSubmit,\n  AiPromptInputTextarea,\n  AiPromptInputToolbar,\n  AiPromptInputTools,\n} from '@/components/ui/ai-prompt-input'\n\nexport function Example() {\n  return (\n    <AiPromptInput surface=\"soft\" onSubmit={() => {}}>\n      <AiPromptInputAttachments>\n        <AiPromptInputAttachment name=\"schema.sql\" size=\"8 KB\" kind=\"code\" />\n      </AiPromptInputAttachments>\n      <AiPromptInputTextarea submitOnEnter={false} maxRows={4} placeholder=\"Enter for new line, button to send…\" />\n      <AiPromptInputToolbar>\n        <AiPromptInputTools>\n          <AiPromptInputAction aria-label=\"Add attachment\" />\n        </AiPromptInputTools>\n        <AiPromptInputSubmit status=\"ready\" />\n      </AiPromptInputToolbar>\n    </AiPromptInput>\n  )\n}\n"
+    }
+  ]
+}

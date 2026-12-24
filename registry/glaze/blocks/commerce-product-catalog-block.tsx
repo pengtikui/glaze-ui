@@ -1,15 +1,15 @@
 import * as React from 'react'
 import {
-  ArrowCounterClockwise,
-  CheckCircle,
-  MagnifyingGlass,
-  Package,
-  Prohibit,
-  SquaresFour,
-  Table as TableIcon,
+  ArrowCounterClockwiseIcon,
+  CheckCircleIcon,
+  MagnifyingGlassIcon,
+  PackageIcon,
+  ProhibitIcon,
+  SquaresFourIcon,
+  TableIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import PackageIcon from 'kubai-icons-react/icons/package'
+import PackageFeatureIcon from 'kubai-icons-react/icons/package'
 import {
   ActionBar,
   ActionBarActions,
@@ -31,6 +31,7 @@ import {
   InlineEditControls,
   InlineEditInput,
   InlineEditPreview,
+  type InlineEditCommitEventDetails,
 } from '@/components/ui/inline-edit'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { ItemIcon } from '@/components/ui/item-icon'
@@ -54,6 +55,11 @@ import {
 } from '@/components/ui/table'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import type { Hue, Status } from '@/lib/tokens'
 
 export interface CommerceProductCatalogBlockProps
@@ -62,8 +68,15 @@ export interface CommerceProductCatalogBlockProps
   title?: string
   /** Block subtitle (shows product and on-sale counts when omitted) */
   subtitle?: string
-  /** Product data */
+  /** Products in the catalog; pass it together with onProductsChange to control the list */
   products?: CatalogProduct[]
+  /** Products the catalog starts with when it manages the list itself */
+  defaultProducts?: CatalogProduct[]
+  /** Called with the next list when a price is edited or products are listed or unlisted */
+  onProductsChange?: (
+    products: CatalogProduct[],
+    eventDetails: CommerceProductCatalogBlockChangeEventDetails,
+  ) => void
   /** Initial view mode */
   defaultView?: 'grid' | 'table'
   /** Called after a product's unit price changes */
@@ -71,6 +84,11 @@ export interface CommerceProductCatalogBlockProps
   /** Called when one or more products are listed or unlisted */
   onStatusChange?: (productIds: string[], active: boolean) => void
 }
+
+/** `item-press` from switches and batch buttons; the other reasons come from the price editor */
+export type CommerceProductCatalogBlockChangeEventDetails = ChangeEventDetails<
+  'item-press' | 'trigger-press' | 'keyboard' | 'input-blur'
+>
 
 export type ProductStockStatus = 'in_stock' | 'low_stock' | 'out_of_stock'
 
@@ -207,15 +225,20 @@ function formatPrice(price: number): string {
 export function CommerceProductCatalogBlock({
   title = '商品目录',
   subtitle,
-  products: initialProducts = DEFAULT_PRODUCTS,
+  products: productsProp,
+  defaultProducts = DEFAULT_PRODUCTS,
   defaultView = 'grid',
+  onProductsChange,
   onPriceChange,
   onStatusChange,
   className,
   ...props
 }: CommerceProductCatalogBlockProps) {
   const toast = useToast()
-  const [products, setProducts] = React.useState<CatalogProduct[]>(initialProducts)
+  const [products, setProducts] = useControllableState<
+    CatalogProduct[],
+    CommerceProductCatalogBlockChangeEventDetails
+  >(productsProp, defaultProducts, onProductsChange)
   const [view, setView] = React.useState<'grid' | 'table'>(defaultView)
   const [query, setQuery] = React.useState('')
   const [category, setCategory] = React.useState('all')
@@ -268,18 +291,22 @@ export function CommerceProductCatalogBlock({
     )
   }
 
-  const handlePriceCommit = (product: CatalogProduct, raw: string) => {
+  const handlePriceCommit = (
+    product: CatalogProduct,
+    raw: string,
+    commitDetails: InlineEditCommitEventDetails,
+  ) => {
     const nextPrice = parsePriceInput(raw)
     if (nextPrice === null) {
       toast({ title: '价格格式无效', description: '请输入大于或等于 0 的数字', status: 'error' })
       return
     }
     if (nextPrice === product.price) return
-    setProducts((prev) =>
-      prev.map((item) =>
-        item.id === product.id ? { ...item, price: nextPrice, updatedAt: '刚刚' } : item,
-      ),
+    const next = products.map((item) =>
+      item.id === product.id ? { ...item, price: nextPrice, updatedAt: '刚刚' } : item,
     )
+    const eventDetails = createChangeEventDetails(commitDetails.reason, commitDetails.event)
+    if (!setProducts(next, eventDetails)) return
     onPriceChange?.(product.id, nextPrice)
     toast({
       title: `已更新「${product.name}」售价`,
@@ -288,12 +315,11 @@ export function CommerceProductCatalogBlock({
     })
   }
 
-  const handleSingleStatusToggle = (product: CatalogProduct, nextActive: boolean) => {
-    setProducts((prev) =>
-      prev.map((item) =>
-        item.id === product.id ? { ...item, active: nextActive, updatedAt: '刚刚' } : item,
-      ),
+  const handleSingleStatusToggle = (product: CatalogProduct, nextActive: boolean, event: Event) => {
+    const next = products.map((item) =>
+      item.id === product.id ? { ...item, active: nextActive, updatedAt: '刚刚' } : item,
     )
+    if (!setProducts(next, createChangeEventDetails('item-press', event))) return
     onStatusChange?.([product.id], nextActive)
     toast({
       title: nextActive ? `已上架「${product.name}」` : `已下架「${product.name}」`,
@@ -301,16 +327,15 @@ export function CommerceProductCatalogBlock({
     })
   }
 
-  const handleBatchStatus = (nextActive: boolean) => {
+  const handleBatchStatus = (nextActive: boolean, event: React.MouseEvent) => {
     if (selectedIds.length === 0) return
     const targetIds = [...selectedIds]
-    setProducts((prev) =>
-      prev.map((item) =>
-        targetIds.includes(item.id)
-          ? { ...item, active: nextActive, updatedAt: '刚刚' }
-          : item,
-      ),
+    const next = products.map((item) =>
+      targetIds.includes(item.id)
+        ? { ...item, active: nextActive, updatedAt: '刚刚' }
+        : item,
     )
+    if (!setProducts(next, createChangeEventDetails('item-press', event))) return
     onStatusChange?.(targetIds, nextActive)
     toast({
       title: nextActive
@@ -340,10 +365,10 @@ export function CommerceProductCatalogBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold tracking-tight text-glaze-n900">
             {title}
           </h2>
-          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
+          <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
         <SegmentedControl
@@ -352,7 +377,7 @@ export function CommerceProductCatalogBlock({
           value={view}
           onValueChange={setView}
           options={[
-            { value: 'grid', label: '网格', icon: <SquaresFour size={14} weight="bold" /> },
+            { value: 'grid', label: '网格', icon: <SquaresFourIcon size={14} weight="bold" /> },
             { value: 'table', label: '表格', icon: <TableIcon size={14} weight="bold" /> },
           ]}
         />
@@ -362,7 +387,7 @@ export function CommerceProductCatalogBlock({
         <div className="flex flex-wrap items-center gap-3">
           <InputGroup size="sm" className="min-w-56 flex-1">
             <InputGroupAddon>
-              <MagnifyingGlass size={15} weight="bold" />
+              <MagnifyingGlassIcon size={15} weight="bold" />
             </InputGroupAddon>
             <InputGroupInput
               value={query}
@@ -391,7 +416,7 @@ export function CommerceProductCatalogBlock({
 
           {hasFilters && (
             <Button variant="ghost" size="sm" onClick={resetFilters}>
-              <ArrowCounterClockwise size={14} weight="bold" />
+              <ArrowCounterClockwiseIcon size={14} weight="bold" />
               <span>重置</span>
             </Button>
           )}
@@ -406,7 +431,7 @@ export function CommerceProductCatalogBlock({
             options={categories}
           />
 
-          <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] font-medium text-glaze-n700 select-none">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-glaze-n700 select-none">
             <Checkbox
               checked={allVisibleSelected}
               indeterminate={someVisibleSelected}
@@ -422,12 +447,12 @@ export function CommerceProductCatalogBlock({
           已选 {selectedIds.length} 件商品
         </ActionBarCount>
         <ActionBarActions>
-          <Button size="sm" onClick={() => handleBatchStatus(true)}>
-            <CheckCircle size={14} weight="bold" />
+          <Button size="sm" onClick={(event) => handleBatchStatus(true, event)}>
+            <CheckCircleIcon size={14} weight="bold" />
             <span>批量上架</span>
           </Button>
-          <Button variant="secondary" size="sm" onClick={() => handleBatchStatus(false)}>
-            <Prohibit size={14} weight="bold" />
+          <Button variant="secondary" size="sm" onClick={(event) => handleBatchStatus(false, event)}>
+            <ProhibitIcon size={14} weight="bold" />
             <span>批量下架</span>
           </Button>
           <ActionBarDismiss onClick={() => setSelectedIds([])} />
@@ -437,7 +462,7 @@ export function CommerceProductCatalogBlock({
       {filteredProducts.length === 0 ? (
         <Tile tone="white" size="f" className="p-6">
           <EmptyState size="md">
-            <EmptyStateIcon hue="periwinkle"><PackageIcon /></EmptyStateIcon>
+            <EmptyStateIcon hue="periwinkle"><PackageFeatureIcon /></EmptyStateIcon>
             <EmptyStateTitle>没有匹配的商品</EmptyStateTitle>
             <EmptyStateDescription>调整关键词或库存筛选条件后再查看。</EmptyStateDescription>
             <EmptyStateActions>
@@ -458,7 +483,7 @@ export function CommerceProductCatalogBlock({
                 tone="white"
                 className={cn(
                   'min-h-0 justify-between gap-4 p-5 transition-colors',
-                  isSelected && 'ring-2 ring-inset ring-glaze-periwinkle-500',
+                  isSelected && 'ring-2 ring-inset ring-glaze-accent-500',
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -479,13 +504,13 @@ export function CommerceProductCatalogBlock({
 
                 <div className="flex items-start gap-3">
                   <ItemIcon hue={product.categoryHue} size="md">
-                    <Package weight="duotone" />
+                    <PackageIcon weight="duotone" />
                   </ItemIcon>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[15px] font-bold text-glaze-n900">
+                    <div className="truncate text-base font-semibold text-glaze-n900">
                       {product.name}
                     </div>
-                    <div className="mt-0.5 flex items-center gap-2 font-glaze-mono text-[12px] text-glaze-n600">
+                    <div className="mt-0.5 flex items-center gap-2 font-glaze-mono text-xs text-glaze-n600">
                       <span>{product.sku}</span>
                       <span>·</span>
                       <span>{product.updatedAt}</span>
@@ -495,33 +520,33 @@ export function CommerceProductCatalogBlock({
 
                 <div className="flex items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-3.5 py-2.5">
                   <div>
-                    <div className="text-[11px] font-medium text-glaze-n600">售价（点击修改）</div>
+                    <div className="text-2xs font-medium text-glaze-n600">售价（点击修改）</div>
                     <InlineEdit
                       value={String(product.price)}
-                      onValueCommitted={(val) => handlePriceCommit(product, val)}
+                      onValueCommitted={(val, eventDetails) => handlePriceCommit(product, val, eventDetails)}
                       className="mt-0.5"
                     >
-                      <InlineEditPreview className="px-1.5 py-0.5 font-glaze-display text-[20px] font-bold text-glaze-n900 tabular-nums">
+                      <InlineEditPreview className="px-1.5 py-0.5 font-glaze-display text-xl font-semibold text-glaze-n900 tabular-nums">
                         {formatPrice(product.price)}
                       </InlineEditPreview>
                       <InlineEditInput
                         aria-label={`${product.name} 售价`}
-                        className="w-24 font-glaze-mono text-[15px] font-bold tabular-nums"
+                        className="w-24 font-glaze-mono text-base font-semibold tabular-nums"
                       />
                       <InlineEditControls />
                     </InlineEdit>
                   </div>
 
                   <div className="text-right tabular-nums">
-                    <div className="text-[11px] font-medium text-glaze-n600">库存 / 30日销量</div>
-                    <div className="mt-1 font-glaze-mono text-[13px] font-semibold text-glaze-n900">
+                    <div className="text-2xs font-medium text-glaze-n600">库存 / 30日销量</div>
+                    <div className="mt-1 font-glaze-mono text-sm font-semibold text-glaze-n900">
                       {product.stock} 件 · {product.sales30d}
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[12px] font-semibold text-glaze-n600">
+                  <span className="text-xs font-medium text-glaze-n600">
                     {product.active ? '在售中' : '草稿 / 已下架'}
                   </span>
                   <Switch
@@ -529,7 +554,9 @@ export function CommerceProductCatalogBlock({
                     hue="mint"
                     checked={product.active}
                     aria-label={`切换 ${product.name} 上下架`}
-                    onCheckedChange={(checked) => handleSingleStatusToggle(product, checked)}
+                    onCheckedChange={(checked, eventDetails) =>
+                      handleSingleStatusToggle(product, checked, eventDetails.event)
+                    }
                   />
                 </div>
               </Tile>
@@ -573,13 +600,13 @@ export function CommerceProductCatalogBlock({
                     <TableCell>
                       <div className="flex items-center gap-2.5">
                         <ItemIcon hue={product.categoryHue} size="sm">
-                          <Package weight="duotone" />
+                          <PackageIcon weight="duotone" />
                         </ItemIcon>
                         <div className="min-w-0">
                           <div className="truncate font-semibold text-glaze-n900">
                             {product.name}
                           </div>
-                          <div className="font-glaze-mono text-[12px] text-glaze-n600">
+                          <div className="font-glaze-mono text-xs text-glaze-n600">
                             {product.sku}
                           </div>
                         </div>
@@ -593,14 +620,14 @@ export function CommerceProductCatalogBlock({
                     <TableCell>
                       <InlineEdit
                         value={String(product.price)}
-                        onValueCommitted={(val) => handlePriceCommit(product, val)}
+                        onValueCommitted={(val, eventDetails) => handlePriceCommit(product, val, eventDetails)}
                       >
                         <InlineEditPreview className="font-glaze-mono font-bold tabular-nums">
                           {formatPrice(product.price)}
                         </InlineEditPreview>
                         <InlineEditInput
                           aria-label={`${product.name} 售价`}
-                          className="w-24 font-glaze-mono text-[13px] font-semibold"
+                          className="w-24 font-glaze-mono text-sm font-semibold"
                         />
                         <InlineEditControls />
                       </InlineEdit>
@@ -610,7 +637,7 @@ export function CommerceProductCatalogBlock({
                         <StatusPill status={stockMeta.status} size="sm">
                           {stockMeta.label}
                         </StatusPill>
-                        <span className="font-glaze-mono text-[12px] text-glaze-n600">
+                        <span className="font-glaze-mono text-xs text-glaze-n600">
                           {product.stock}
                         </span>
                       </div>
@@ -620,7 +647,7 @@ export function CommerceProductCatalogBlock({
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="inline-flex items-center gap-2">
-                        <span className="text-[12px] text-glaze-n600">
+                        <span className="text-xs text-glaze-n600">
                           {product.active ? '在售' : '草稿'}
                         </span>
                         <Switch
@@ -628,7 +655,9 @@ export function CommerceProductCatalogBlock({
                           hue="mint"
                           checked={product.active}
                           aria-label={`切换 ${product.name} 上下架`}
-                          onCheckedChange={(checked) => handleSingleStatusToggle(product, checked)}
+                          onCheckedChange={(checked, eventDetails) =>
+                            handleSingleStatusToggle(product, checked, eventDetails.event)
+                          }
                         />
                       </div>
                     </TableCell>

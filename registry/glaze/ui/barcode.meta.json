@@ -1,0 +1,50 @@
+{
+  "title": "Barcode",
+  "cnTitle": "条形码",
+  "category": "data",
+  "kind": "primitive",
+  "description": {
+    "zh": "一维条形码，支持 Code 128、EAN-13 等格式。",
+    "en": "One-dimensional barcode in Code 128, EAN-13, and other formats."
+  },
+  "parts": [
+    "Barcode",
+    "BarcodeBars",
+    "BarcodeValue"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-format",
+      "zh": "条形码格式",
+      "en": "Barcode format"
+    },
+    {
+      "attr": "data-invalid",
+      "zh": "内容不符合这种格式",
+      "en": "Present when the content does not fit the format"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "运单、库存标签、会员卡等给扫码枪读取的编号",
+      "en": "Shipping labels, stock tags, and member cards read by a scanner"
+    },
+    {
+      "zh": "商品包装上的 EAN、UPC 条码",
+      "en": "EAN and UPC codes on product packaging"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "qr-code",
+      "zh": "给手机扫，或内容是链接",
+      "en": "People scan it with a phone, or it holds a link"
+    },
+    {
+      "slug": "matrix-code",
+      "zh": "空间很小但内容较长",
+      "en": "There is little room for a lot of content"
+    }
+  ]
+}

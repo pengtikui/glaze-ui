@@ -1,0 +1,27 @@
+{
+  "exportName": "CommerceCheckoutFlowBlock",
+  "title": {
+    "zh": "结账与支付流程",
+    "en": "Checkout & Payment Flow"
+  },
+  "category": "commerce",
+  "tone": "peach",
+  "description": {
+    "zh": "购物车数量步进、优惠码核销、开票信息与多方式支付结算。",
+    "en": "Cart quantity steppers, promo code redemption, invoicing, and multi-method payment."
+  },
+  "highlights": [
+    {
+      "zh": "商品数量增减与优惠码实时算价",
+      "en": "Live total calculation on item quantity and promo code changes"
+    },
+    {
+      "zh": "支持银行卡 / 扫码 / 对公转账切换",
+      "en": "Supports card, QR code, and bank transfer payment methods"
+    },
+    {
+      "zh": "下单提交生成订单确认回执",
+      "en": "Generates an order confirmation receipt on submission"
+    }
+  ]
+}

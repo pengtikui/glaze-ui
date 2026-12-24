@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { Sparkle } from '@phosphor-icons/react'
+import { SparkleIcon } from '@phosphor-icons/react'
 import {
   AiConversation,
   AiConversationContent,
@@ -19,47 +19,35 @@ import {
 import { AiReasoning, AiReasoningContent, AiReasoningTrigger } from '@/components/ui/ai-reasoning'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import type { TileTone } from '@/lib/tokens'
 
 export interface AiAssistantTurn {
+  /** Unique key of the turn */
   id: string
+  /** Who wrote the message */
   role: 'user' | 'assistant'
+  /** Message text */
   text: string
+  /** Reasoning shown in a collapsed block above an assistant message */
   reasoning?: string
+  /** Seconds the reasoning took */
   duration?: number
 }
 
 export interface AiAssistantCardProps extends CardTileProps {
-  /** Assistant card title */
-  title?: string
-  /** Current model label */
+  /** Assistant name shown in the header */
+  title: string
+  /** Model name shown in the header pill; omit to hide it */
   modelLabel?: string
-  /** Default conversation turns */
+  /** Conversation shown at first */
   defaultTurns?: AiAssistantTurn[]
-  /** Called when a message is sent */
-  onSend?: (text: string) => void
+  /** Called when a message is sent; return or resolve with the reply to append it */
+  onSend?: (text: string) => AiAssistantTurn | void | Promise<AiAssistantTurn | void>
 }
 
-const DEFAULT_TURNS: AiAssistantTurn[] = [
-  {
-    id: 'm1',
-    role: 'user',
-    text: '帮我分析下今天集群 P99 延迟为什么升高了？',
-  },
-  {
-    id: 'm2',
-    role: 'assistant',
-    reasoning:
-      '1. 检索过去 4 小时网关与数据库指标。\n2. 发现 10:15 起 ap-east-1 节点缓存命中率由 94% 跌至 61%。\n3. 关联发布记录，确认新版本批量索引任务触发了连接池排队。',
-    duration: 2.4,
-    text: 'P99 延迟升高主要由 10:15 上线的批量重建索引任务导致 Redis 缓存命中率下降（94% → 61%），建议将重建任务限速至 200 req/s 并开启读副本分流。',
-  },
-]
-
 export function AiAssistantCard({
-  title = '运维助手',
-  modelLabel = 'Gemini 3 Pro',
-  defaultTurns = DEFAULT_TURNS,
+  title,
+  modelLabel,
+  defaultTurns = [],
   onSend,
   tone = 'white',
   size = 'l',
@@ -69,36 +57,28 @@ export function AiAssistantCard({
   const [turns, setTurns] = React.useState<AiAssistantTurn[]>(defaultTurns)
   const [draft, setDraft] = React.useState('')
   const [status, setStatus] = React.useState<AiPromptInputStatus>('ready')
-  const timerRef = React.useRef<number | null>(null)
+  // Bumped on every send, on stop and on unmount, so a reply that arrives late is dropped.
+  const requestRef = React.useRef(0)
 
   React.useEffect(() => {
     return () => {
-      if (timerRef.current) window.clearTimeout(timerRef.current)
+      requestRef.current += 1
     }
   }, [])
 
-  const handleSend = () => {
+  const handleSend = async () => {
     const text = draft.trim()
     if (!text || status === 'streaming') return
-    const userId = `u-${Date.now()}`
-    setTurns((prev) => [...prev, { id: userId, role: 'user', text }])
+    const request = ++requestRef.current
+    setTurns((prev) => [...prev, { id: `u-${Date.now()}`, role: 'user', text }])
     setDraft('')
     setStatus('streaming')
-    onSend?.(text)
-
-    timerRef.current = window.setTimeout(() => {
-      setTurns((prev) => [
-        ...prev,
-        {
-          id: `a-${Date.now()}`,
-          role: 'assistant',
-          reasoning: `查看与「${text}」相关的集群指标和最近的变更记录。`,
-          duration: 1.3,
-          text: `已根据「${text}」整理出处理建议和风险清单。`,
-        },
-      ])
-      setStatus('ready')
-    }, 850)
+    try {
+      const reply = await onSend?.(text)
+      if (reply && request === requestRef.current) setTurns((prev) => [...prev, reply])
+    } finally {
+      if (request === requestRef.current) setStatus('ready')
+    }
   }
 
   return (
@@ -106,11 +86,15 @@ export function AiAssistantCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-icon bg-glaze-periwinkle-100 text-glaze-periwinkle-700">
-            <Sparkle size={15} weight="duotone" />
+            <SparkleIcon size={15} weight="duotone" />
           </span>
-          <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+          <span className="font-glaze-display text-base font-semibold">{title}</span>
         </div>
-        <StatusPill status={status === 'streaming' ? 'info' : 'normal'} size="sm">{status === 'streaming' ? '思考中' : modelLabel}</StatusPill>
+        {(status === 'streaming' || modelLabel) && (
+          <StatusPill status={status === 'streaming' ? 'info' : 'normal'} size="sm">
+            {status === 'streaming' ? '思考中' : modelLabel}
+          </StatusPill>
+        )}
       </div>
 
       <AiConversation className="max-h-[260px] min-h-[200px] rounded-inner bg-glaze-n25/60">
@@ -125,7 +109,7 @@ export function AiAssistantCard({
                     <AiReasoningContent>{turn.reasoning}</AiReasoningContent>
                   </AiReasoning>
                 )}
-                <p className="m-0 text-[14px] leading-relaxed">{turn.text}</p>
+                <p className="m-0 text-sm leading-relaxed">{turn.text}</p>
                 {turn.role === 'assistant' && <AiMessageQuickToolbar textToCopy={turn.text} />}
               </AiMessageContent>
             </AiMessage>
@@ -145,7 +129,7 @@ export function AiAssistantCard({
             status={status}
             disabled={!draft.trim()}
             onStop={() => {
-              if (timerRef.current) window.clearTimeout(timerRef.current)
+              requestRef.current += 1
               setStatus('ready')
             }}
           />

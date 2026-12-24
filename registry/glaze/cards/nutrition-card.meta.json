@@ -1,0 +1,13 @@
+{
+  "code": "T25",
+  "componentName": "NutritionCard",
+  "name": {
+    "zh": "营养摄入",
+    "en": "Nutrition"
+  },
+  "slots": {
+    "zh": "剩余热量环 · 蛋白质、碳水、脂肪 · 三餐明细",
+    "en": "Calories left · protein, carbs, and fat · meals of the day"
+  },
+  "domain": "health"
+}

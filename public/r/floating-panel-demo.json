@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-panel-demo",
+  "type": "registry:component",
+  "title": "FloatingPanel examples",
+  "description": "Usage examples for FloatingPanel: basic usage; Over the whole page.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/avatar",
+    "@glaze/button",
+    "@glaze/floating-panel",
+    "@glaze/style",
+    "@glaze/textarea"
+  ],
+  "categories": [
+    "examples",
+    "overlays"
+  ],
+  "files": [
+    {
+      "path": "examples/floating-panel/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/floating-panel/usage.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport {\n  FloatingPanel,\n  FloatingPanelActions,\n  FloatingPanelBody,\n  FloatingPanelClose,\n  FloatingPanelCollapse,\n  FloatingPanelContent,\n  FloatingPanelHandle,\n  FloatingPanelHeader,\n  FloatingPanelMaximize,\n  FloatingPanelTitle,\n  FloatingPanelTrigger,\n} from '@/components/ui/floating-panel'\nimport { Textarea } from '@/components/ui/textarea'\n\nexport function Example() {\n  const boundsRef = React.useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      ref={boundsRef}\n      className=\"relative flex h-100 w-full items-center justify-center overflow-hidden rounded-inner bg-glaze-n25\"\n    >\n      <FloatingPanel defaultOpen defaultSize={{ width: 280, height: 220 }}>\n        <FloatingPanelTrigger render={<Button variant=\"secondary\" />}>Open note</FloatingPanelTrigger>\n        <FloatingPanelContent\n          container={boundsRef}\n          placement=\"top-right\"\n          minSize={{ width: 220, height: 160 }}\n        >\n          <FloatingPanelHeader>\n            <FloatingPanelHandle />\n            <FloatingPanelTitle>Meeting note</FloatingPanelTitle>\n            <FloatingPanelActions>\n              <FloatingPanelCollapse />\n              <FloatingPanelMaximize />\n              <FloatingPanelClose />\n            </FloatingPanelActions>\n          </FloatingPanelHeader>\n          <FloatingPanelBody>\n            <Textarea\n              aria-label=\"Note\"\n              defaultValue={'Confirm the venue by Friday\\nAsk the office for a projector'}\n              className=\"h-full max-h-none min-h-24 resize-none\"\n            />\n          </FloatingPanelBody>\n        </FloatingPanelContent>\n      </FloatingPanel>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/floating-panel/window.tsx",
+      "type": "registry:component",
+      "target": "components/examples/floating-panel/window.tsx",
+      "content": "import { PhoneDisconnectIcon } from '@phosphor-icons/react'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport {\n  FloatingPanel,\n  FloatingPanelActions,\n  FloatingPanelBody,\n  FloatingPanelClose,\n  FloatingPanelCollapse,\n  FloatingPanelContent,\n  FloatingPanelHandle,\n  FloatingPanelHeader,\n  FloatingPanelTitle,\n  FloatingPanelTrigger,\n} from '@/components/ui/floating-panel'\n\nexport function Example() {\n  return (\n    <FloatingPanel defaultSize={{ width: 300, height: 260 }}>\n      <FloatingPanelTrigger render={<Button />}>Answer call</FloatingPanelTrigger>\n      <FloatingPanelContent placement=\"bottom-right\" resizable={false}>\n        <FloatingPanelHeader>\n          <FloatingPanelHandle />\n          <FloatingPanelTitle>On a call</FloatingPanelTitle>\n          <FloatingPanelActions>\n            <FloatingPanelCollapse />\n            <FloatingPanelClose />\n          </FloatingPanelActions>\n        </FloatingPanelHeader>\n        <FloatingPanelBody className=\"flex flex-col items-center justify-center gap-3\">\n          <Avatar size=\"lg\">\n            <AvatarFallback>EC</AvatarFallback>\n          </Avatar>\n          <span className=\"text-base font-semibold text-glaze-n900\">Emma Clark</span>\n          <span className=\"text-sm text-glaze-n600 tabular-nums\">02:14</span>\n          <FloatingPanelClose render={<Button variant=\"danger\" />}>\n            <PhoneDisconnectIcon size={16} weight=\"fill\" />\n            Hang up\n          </FloatingPanelClose>\n        </FloatingPanelBody>\n      </FloatingPanelContent>\n    </FloatingPanel>\n  )\n}\n"
+    }
+  ]
+}

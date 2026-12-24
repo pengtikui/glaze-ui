@@ -1,0 +1,86 @@
+{
+  "title": "Carousel",
+  "cnTitle": "轮播",
+  "category": "data",
+  "kind": "primitive",
+  "description": {
+    "zh": "横向或纵向滑动切换的一组内容，基于 Embla。",
+    "en": "Horizontal or vertical set of slides to swipe through, built on Embla."
+  },
+  "parts": [
+    "Carousel",
+    "CarouselContent",
+    "CarouselItem",
+    "CarouselControls",
+    "CarouselPrevious",
+    "CarouselNext",
+    "CarouselIndicators",
+    "CarouselIndicator",
+    "useCarousel"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-orientation",
+      "zh": "滚动方向（horizontal | vertical）",
+      "en": "Scroll direction (horizontal | vertical)"
+    },
+    {
+      "attr": "data-active",
+      "zh": "当前位置的指示点",
+      "en": "Present on the indicator of the current position"
+    }
+  ],
+  "cssVars": [
+    "--tile-accent",
+    "--tile-track"
+  ],
+  "whenToUse": [
+    {
+      "zh": "空间有限，要横向或纵向滑动浏览一组同类内容：推荐商品、活动、评价、新手引导",
+      "en": "Browsing a set of similar items in limited space: recommended products, promotions, reviews, or onboarding screens"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "grid",
+      "zh": "空间足够，所有卡片应该一眼看全",
+      "en": "There is room to show every card at once"
+    },
+    {
+      "slug": "tabs",
+      "zh": "面板各有名称，用户要直接跳到其中一个",
+      "en": "Panels have names and users jump straight to one of them"
+    },
+    {
+      "slug": "scroll-area",
+      "zh": "内容自由滚动，不需要逐张对齐和翻页按钮",
+      "en": "Content scrolls freely, without snapping or paging buttons"
+    },
+    {
+      "slug": "stepper",
+      "zh": "有先后顺序的流程，需要显示每一步的完成状态",
+      "en": "Ordered steps that need to show completion status"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Tab / Shift + Tab",
+      "zh": "在按钮、指示点和内容间移动焦点，焦点进入屏外的内容时自动滚到那一张",
+      "en": "Move focus between buttons, indicators, and slide content; focusing an off-screen slide scrolls to it"
+    },
+    {
+      "key": "← / →",
+      "zh": "焦点在轮播内时切换到上一张、下一张；从右到左排版时方向相反",
+      "en": "Go to the previous or next slide while focus is inside the carousel; swapped in right-to-left layouts"
+    },
+    {
+      "key": "↑ / ↓",
+      "zh": "纵向轮播中切换到上一张、下一张",
+      "en": "Go to the previous or next slide in a vertical carousel"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时，翻页直接跳到目标位置，不再滑动",
+    "en": "Paging jumps straight to the target slide when the system prefers reduced motion"
+  }
+}

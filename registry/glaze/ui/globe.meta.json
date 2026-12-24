@@ -1,0 +1,44 @@
+{
+  "title": "Globe",
+  "cnTitle": "地球",
+  "category": "charts",
+  "kind": "primitive",
+  "description": {
+    "zh": "可拖动旋转的点阵地球，标出地点和航线。",
+    "en": "Dotted globe to spin, with places and routes marked on it."
+  },
+  "parts": [
+    "Globe",
+    "GlobeMarker",
+    "GlobeArc",
+    "GlobeLabel"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "展示办公室、机房、用户分布等全球性的地点",
+      "en": "Showing offices, data centers, or users around the world"
+    },
+    {
+      "zh": "用航线表示两地之间的往来",
+      "en": "Drawing routes between two places"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "bar-chart",
+      "zh": "比较各地区的具体数值",
+      "en": "Comparing exact numbers by region"
+    },
+    {
+      "slug": "topology-canvas",
+      "zh": "表达系统之间的连接关系",
+      "en": "Showing how systems connect"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "不自动旋转，切换地点时直接转到",
+    "en": "It does not spin by itself and jumps to a new place"
+  }
+}

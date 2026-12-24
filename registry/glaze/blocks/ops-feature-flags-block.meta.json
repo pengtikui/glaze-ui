@@ -1,0 +1,27 @@
+{
+  "exportName": "OpsFeatureFlagsBlock",
+  "title": {
+    "zh": "功能开关",
+    "en": "Feature Flags"
+  },
+  "category": "ops",
+  "tone": "lilac",
+  "description": {
+    "zh": "分环境管理开关与放量比例。",
+    "en": "Flags and rollout by environment."
+  },
+  "highlights": [
+    {
+      "zh": "生产、预发、开发分别设置",
+      "en": "Separate settings for production, staging, and development"
+    },
+    {
+      "zh": "滑块调整放量",
+      "en": "Adjust the rollout with a slider"
+    },
+    {
+      "zh": "按名称或键名搜索",
+      "en": "Search by name or key"
+    }
+  ]
+}

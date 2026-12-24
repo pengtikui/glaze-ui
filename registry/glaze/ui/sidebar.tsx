@@ -3,7 +3,7 @@ import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
-import { CaretDown, List, SidebarSimple } from '@phosphor-icons/react'
+import { CaretDownIcon, ListIcon, SidebarSimpleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -27,9 +27,11 @@ export interface SidebarProviderProps extends React.ComponentProps<'div'> {
   defaultOpen?: boolean
   /** Whether it is expanded on desktop */
   open?: boolean
+  /** Called when the desktop sidebar is about to expand or collapse */
   onOpenChange?: (open: boolean, eventDetails: SidebarOpenChangeEventDetails) => void
   /** Whether the mobile drawer is open */
   openMobile?: boolean
+  /** Called when the mobile drawer is about to open or close */
   onOpenMobileChange?: (open: boolean, eventDetails: SidebarOpenChangeEventDetails) => void
   /** Appearance, shared by Sidebar and SidebarInset */
   variant?: SidebarVariant
@@ -338,9 +340,9 @@ export function SidebarTrigger({
     >
       {children ??
         (isMobile ? (
-          <List size={18} weight="bold" />
+          <ListIcon size={18} weight="bold" />
         ) : (
-          <SidebarSimple size={18} weight={isCollapsed ? 'fill' : 'duotone'} />
+          <SidebarSimpleIcon size={18} weight={isCollapsed ? 'fill' : 'duotone'} />
         ))}
     </Button>
   )
@@ -500,7 +502,7 @@ export function SidebarGroupAction({ className, ...props }: React.ComponentProps
       type="button"
       data-slot="sidebar-group-action"
       className={cn(
-        'absolute top-3 right-3 inline-flex h-5.5 w-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none group-first/sidebar-group:top-1 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        'glaze-hit-area [--glaze-hit-size:32px] absolute top-3 right-3 inline-flex h-5.5 w-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none group-first/sidebar-group:top-1 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}
@@ -551,7 +553,7 @@ const MENU_BUTTON_SIZE: Record<SidebarMenuButtonSize, string> = {
   lg: 'h-11 text-sm',
 }
 
-function menuButtonClass(isActive: boolean, iconRail: boolean, size: SidebarMenuButtonSize) {
+function menuButtonClass(active: boolean, iconRail: boolean, size: SidebarMenuButtonSize) {
   return cn(
     'relative flex w-full items-center rounded-control text-left font-medium transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] select-none outline-none no-underline',
     'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
@@ -560,7 +562,7 @@ function menuButtonClass(isActive: boolean, iconRail: boolean, size: SidebarMenu
     iconRail
       ? 'mx-auto h-10 w-10 justify-center p-0 [&>:not(:first-child)]:sr-only'
       : cn('gap-2.5 px-3', MENU_BUTTON_SIZE[size]),
-    isActive
+    active
       ? 'cursor-pointer bg-glaze-accent-50 text-glaze-accent-900 [&>svg:first-child]:text-glaze-accent-700'
       : 'cursor-pointer text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900 [&>svg:first-child]:text-glaze-n600 hover:[&>svg:first-child]:text-glaze-n900',
   )
@@ -568,7 +570,8 @@ function menuButtonClass(isActive: boolean, iconRail: boolean, size: SidebarMenu
 
 export interface SidebarMenuButtonProps extends useRender.ComponentProps<'button'> {
   /** Current page */
-  isActive?: boolean
+  active?: boolean
+  /** Height of the menu button */
   size?: SidebarMenuButtonSize
   /** Tooltip shown on hover when collapsed to the icon rail, usually the menu name */
   tooltip?: React.ReactNode
@@ -579,7 +582,7 @@ export interface SidebarMenuButtonProps extends useRender.ComponentProps<'button
  * For links use `render={<a href="…" />}`.
  */
 export function SidebarMenuButton({
-  isActive = false,
+  active = false,
   size = 'default',
   tooltip,
   render,
@@ -594,9 +597,9 @@ export function SidebarMenuButton({
       type: render ? undefined : 'button',
       'data-slot': 'sidebar-menu-button',
       'data-size': size,
-      'data-active': isActive ? 'true' : undefined,
-      'aria-current': isActive ? 'page' : undefined,
-      className: cn(menuButtonClass(isActive, iconRail, size), className),
+      'data-active': active ? 'true' : undefined,
+      'aria-current': active ? 'page' : undefined,
+      className: cn(menuButtonClass(active, iconRail, size), className),
       ...props,
     },
   })
@@ -625,7 +628,7 @@ export function SidebarMenuAction({ showOnHover = false, className, ...props }: 
       type="button"
       data-slot="sidebar-menu-action"
       className={cn(
-        'inline-flex h-6.5 w-6.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-opacity outline-none',
+        'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-6.5 w-6.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-opacity outline-none',
         'hover:bg-glaze-n100 hover:text-glaze-n900 data-popup-open:bg-glaze-n100 data-popup-open:text-glaze-n900 data-popup-open:opacity-100',
         showOnHover && 'opacity-0 group-hover/menu-item:opacity-100 focus-visible:opacity-100',
         className,
@@ -673,13 +676,15 @@ export function SidebarMenuSubItem({ className, ...props }: React.ComponentProps
 }
 
 export interface SidebarMenuSubButtonProps extends useRender.ComponentProps<'button'> {
-  isActive?: boolean
+  /** Current page */
+  active?: boolean
+  /** Height of the submenu item */
   size?: 'sm' | 'md'
 }
 
 /** Submenu item. Shows a small dot in front when children has no icon. */
 export function SidebarMenuSubButton({
-  isActive = false,
+  active = false,
   size = 'md',
   render,
   className,
@@ -692,15 +697,15 @@ export function SidebarMenuSubButton({
       type: render ? undefined : 'button',
       'data-slot': 'sidebar-menu-sub-button',
       'data-size': size,
-      'data-active': isActive ? 'true' : undefined,
-      'aria-current': isActive ? 'page' : undefined,
+      'data-active': active ? 'true' : undefined,
+      'aria-current': active ? 'page' : undefined,
       className: cn(
         'flex w-full cursor-pointer items-center gap-2.5 rounded-control pr-2.5 pl-3 text-left font-medium transition-colors duration-150 select-none outline-none no-underline',
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         '[&>span]:min-w-0 [&>span]:truncate [&>svg]:shrink-0',
         'before:size-1.5 before:shrink-0 before:rounded-full before:transition-colors has-[>svg:first-child]:before:hidden',
         size === 'sm' ? 'h-8 text-xs' : 'h-8.5 text-xs',
-        isActive
+        active
           ? 'bg-glaze-accent-50 text-glaze-accent-900 before:bg-glaze-accent-700 [&>svg:first-child]:text-glaze-accent-700'
           : 'text-glaze-n700 before:bg-glaze-n300 hover:bg-glaze-n25 hover:text-glaze-n900 hover:before:bg-glaze-n500 [&>svg:first-child]:text-glaze-n600 hover:[&>svg:first-child]:text-glaze-n900',
         className,
@@ -720,6 +725,7 @@ const SidebarMenuCollapsibleContext = React.createContext(false)
 /** Collapsible menu group, placed inside SidebarMenuItem. */
 export interface SidebarMenuCollapsibleProps
   extends Omit<React.ComponentProps<typeof BaseCollapsible.Root>, 'className'> {
+  /** Classes of the collapsible group */
   className?: string
 }
 
@@ -762,13 +768,14 @@ export function SidebarMenuCollapsible({
 export interface SidebarMenuCollapsibleTriggerProps
   extends React.ComponentProps<typeof BaseCollapsible.Trigger> {
   /** The submenu contains the current page */
-  isActive?: boolean
+  active?: boolean
+  /** Height of the trigger row; ignored in the icon rail */
   size?: 'default' | 'sm'
 }
 
 /** Header row of the collapsible menu. children follow the SidebarMenuButton pattern; a chevron is added on the right. */
 export function SidebarMenuCollapsibleTrigger({
-  isActive = false,
+  active = false,
   size = 'default',
   className,
   children,
@@ -780,10 +787,10 @@ export function SidebarMenuCollapsibleTrigger({
     return (
       <PopoverTrigger
         data-slot="sidebar-menu-collapsible-trigger"
-        data-active={isActive ? 'true' : undefined}
+        data-active={active ? 'true' : undefined}
         className={cn(
-          menuButtonClass(isActive, true, 'default'),
-          !isActive && 'data-popup-open:bg-glaze-n50 data-popup-open:text-glaze-n900',
+          menuButtonClass(active, true, 'default'),
+          !active && 'data-popup-open:bg-glaze-n50 data-popup-open:text-glaze-n900',
           className,
         )}
         {...(props as React.ComponentProps<typeof PopoverTrigger>)}
@@ -796,11 +803,11 @@ export function SidebarMenuCollapsibleTrigger({
   return (
     <BaseCollapsible.Trigger
       data-slot="sidebar-menu-collapsible-trigger"
-      data-active={isActive ? 'true' : undefined}
+      data-active={active ? 'true' : undefined}
       className={cn(
         'group/collapsible',
         menuButtonClass(false, false, size === 'sm' ? 'sm' : 'default'),
-        isActive &&
+        active &&
           'text-glaze-accent-900 hover:bg-glaze-accent-50/70 hover:text-glaze-accent-900 [&>svg:first-child]:text-glaze-accent-700 hover:[&>svg:first-child]:text-glaze-accent-700',
         '[&>[data-slot=sidebar-menu-badge]~[data-slot=sidebar-menu-collapsible-caret]]:ml-0',
         className,
@@ -808,7 +815,7 @@ export function SidebarMenuCollapsibleTrigger({
       {...props}
     >
       {children}
-      <CaretDown
+      <CaretDownIcon
         data-slot="sidebar-menu-collapsible-caret"
         size={14}
         weight="bold"

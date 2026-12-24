@@ -1,0 +1,61 @@
+{
+  "title": "Rating",
+  "cnTitle": "星级评分",
+  "category": "selection",
+  "kind": "primitive",
+  "description": {
+    "zh": "支持整星、半星、只读与键盘调节的评分控件。",
+    "en": "Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation."
+  },
+  "parts": [
+    "Rating"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-readonly",
+      "zh": "只读展示模式",
+      "en": "Present in read-only display mode"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用状态",
+      "en": "Present when disabled"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "评价、满意度或优先级打分（支持半星与只读展示）",
+      "en": "Reviews, satisfaction, or priority scoring with half-star and read-only support"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "slider",
+      "zh": "连续数值或大刻度打分（如 0–100）",
+      "en": "Continuous values or fine-grained scales (e.g. 0–100)"
+    },
+    {
+      "slug": "radio-group",
+      "zh": "每个档位需要独立文字标签",
+      "en": "When each level needs an explicit text label"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / ↓",
+      "zh": "降低评分",
+      "en": "Decrease the rating"
+    },
+    {
+      "key": "→ / ↑",
+      "zh": "提高评分",
+      "en": "Increase the rating"
+    },
+    {
+      "key": "Home / End",
+      "zh": "跳到最低分或最高分",
+      "en": "Set the lowest or highest rating"
+    }
+  ]
+}

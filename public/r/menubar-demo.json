@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menubar-demo",
+  "type": "registry:component",
+  "title": "Menubar examples",
+  "description": "Usage examples for Menubar: basic usage; Shortcut labels and callbacks; Workspace header; Checkboxes, radio items, and nested submenus.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/menubar",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "examples/menubar/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/menubar/usage.tsx",
+      "content": "import {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarShortcut,\n  MenubarTrigger,\n} from '@/components/ui/menubar'\n\nexport function Example() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New artboard<MenubarShortcut>⌘N</MenubarShortcut></MenubarItem>\n          <MenubarItem>Export PDF<MenubarShortcut>⌘E</MenubarShortcut></MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Desktop</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  )\n}\n"
+    },
+    {
+      "path": "examples/menubar/shortcuts-and-actions.tsx",
+      "type": "registry:component",
+      "target": "components/examples/menubar/shortcuts-and-actions.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarShortcut,\n  MenubarTrigger,\n} from '@/components/ui/menubar'\n\nexport function Example() {\n  const [cols, setCols] = React.useState('Desktop')\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem onClick={() => setCols('Desktop')}>Desktop<MenubarShortcut>⌘4</MenubarShortcut></MenubarItem>\n          <MenubarItem onClick={() => setCols('Tablet')}>Tablet<MenubarShortcut>⌘2</MenubarShortcut></MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  )\n}\n"
+    },
+    {
+      "path": "examples/menubar/workspace-header.tsx",
+      "type": "registry:component",
+      "target": "components/examples/menubar/workspace-header.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarShortcut,\n  MenubarTrigger,\n} from '@/components/ui/menubar'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center justify-between rounded-tile bg-glaze-n0 px-4 py-2.5\">\n      <Menubar className=\"bg-transparent p-0\">\n        <MenubarMenu>\n          <MenubarTrigger>Project</MenubarTrigger>\n          <MenubarContent>\n            <MenubarItem>Switch workspace<MenubarShortcut>⌘O</MenubarShortcut></MenubarItem>\n          </MenubarContent>\n        </MenubarMenu>\n      </Menubar>\n      <Button size=\"sm\">Release</Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/menubar/checkbox-radio-submenu.tsx",
+      "type": "registry:component",
+      "target": "components/examples/menubar/checkbox-radio-submenu.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Menubar,\n  MenubarCheckboxItem,\n  MenubarContent,\n  MenubarGroup,\n  MenubarItem,\n  MenubarLabel,\n  MenubarMenu,\n  MenubarRadioGroup,\n  MenubarRadioItem,\n  MenubarSeparator,\n  MenubarShortcut,\n  MenubarSub,\n  MenubarSubContent,\n  MenubarSubTrigger,\n  MenubarTrigger,\n} from '@/components/ui/menubar'\n\nexport function Example() {\n  const [showRuler, setShowRuler] = React.useState(true)\n  const [zoom, setZoom] = React.useState('100%')\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Save<MenubarShortcut>⌘S</MenubarShortcut></MenubarItem>\n          <MenubarSub>\n            <MenubarSubTrigger>Export</MenubarSubTrigger>\n            <MenubarSubContent>\n              <MenubarItem>PNG image</MenubarItem>\n              <MenubarItem>SVG vector</MenubarItem>\n            </MenubarSubContent>\n          </MenubarSub>\n          <MenubarSeparator />\n          <MenubarItem disabled>Revert to snapshot</MenubarItem>\n          <MenubarItem variant=\"danger\">Delete document</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Guides</MenubarLabel>\n            <MenubarCheckboxItem checked={showRuler} onCheckedChange={setShowRuler}>\n              Show ruler\n            </MenubarCheckboxItem>\n          </MenubarGroup>\n          <MenubarSeparator />\n          <MenubarGroup>\n            <MenubarLabel>Zoom</MenubarLabel>\n            <MenubarRadioGroup value={zoom} onValueChange={setZoom}>\n              <MenubarRadioItem value=\"75%\">75%</MenubarRadioItem>\n              <MenubarRadioItem value=\"100%\">100%</MenubarRadioItem>\n              <MenubarRadioItem value=\"125%\">125%</MenubarRadioItem>\n            </MenubarRadioGroup>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  )\n}\n"
+    }
+  ]
+}

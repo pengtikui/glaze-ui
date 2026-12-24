@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Menu as BaseMenu } from '@base-ui/react/menu'
-import { CaretRight, Check, MagnifyingGlass, X } from '@phosphor-icons/react'
+import { CaretRightIcon, CheckIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { InputGroup, InputGroupAddon } from '@/components/ui/input'
 import { Kbd, type KbdProps } from '@/components/ui/kbd'
@@ -130,7 +130,7 @@ export function MenuInput({ className, ...props }: MenuInputProps) {
   return (
     <InputGroup data-slot="menu-input" size="sm" className={cn('mb-1.5 px-3', className)}>
       <InputGroupAddon>
-        <MagnifyingGlass size={15} />
+        <MagnifyingGlassIcon size={15} />
       </InputGroupAddon>
       <BaseMenu.Input
         data-slot="menu-input-control"
@@ -159,7 +159,7 @@ export function MenuClear({
       )}
       {...props}
     >
-      {children ?? <X size={14} weight="bold" />}
+      {children ?? <XIcon size={14} weight="bold" />}
     </BaseMenu.Clear>
   )
 }
@@ -208,7 +208,7 @@ export function MenuCheckboxItem({
     >
       <span className={INDICATOR_BOX}>
         <BaseMenu.CheckboxItemIndicator>
-          <Check size={14} weight="bold" />
+          <CheckIcon size={14} weight="bold" />
         </BaseMenu.CheckboxItemIndicator>
       </span>
       {children}
@@ -295,7 +295,7 @@ export function MenuSubTrigger({
       {...props}
     >
       {children}
-      <CaretRight size={14} weight="bold" className="ml-auto text-glaze-n500" />
+      <CaretRightIcon size={14} weight="bold" className="ml-auto text-glaze-n500" />
     </BaseMenu.SubmenuTrigger>
   )
 }

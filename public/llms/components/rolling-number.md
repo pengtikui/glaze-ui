@@ -2,17 +2,104 @@
 
 > Tabular numeric display that smoothly animates value transitions.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/rolling-number`
+- Import from: `@/components/ui/rolling-number`
+- Exports: `RollingNumber`
+- npm dependencies: `cn`, `motion`
+- Registry dependencies: `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/rolling-number.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/rolling-number-demo.json
 
-```bash
-npx shadcn@latest add @glaze/rolling-number
+## Usage
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { RollingNumber } from '@/components/ui/rolling-number'
+
+export function Example() {
+  const [amount, setAmount] = React.useState(12840)
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <RollingNumber value={amount} prefix="$" className="font-glaze-display text-4xl font-bold" />
+      <Button size="sm" variant="secondary" onClick={() => setAmount((v) => v + 2400)}>
+        +2,400
+      </Button>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/rolling-number.json`
-- **Import Path**: `@/components/ui/rolling-number`
-- **Exports**: `RollingNumber`
-- **NPM Dependencies**: `cn`, `motion`
-- **Registry Dependencies**: `@glaze/tokens`
+## Examples
+
+### Decimals and trend colors
+
+Control decimals with format and automatically apply trend colors with colorByTrend.
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { RollingNumber } from '@/components/ui/rolling-number'
+
+export function Example() {
+  const [rate, setRate] = React.useState(99.82)
+  return (
+    <div className="flex items-center gap-4">
+      <RollingNumber
+        value={rate}
+        suffix="%"
+        colorByTrend
+        format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
+        className="font-glaze-display text-3xl font-bold"
+      />
+      <Button size="sm" variant="secondary" onClick={() => setRate((v) => Number((v + 0.12).toFixed(2)))}>
+        +0.12%
+      </Button>
+      <Button size="sm" variant="secondary" onClick={() => setRate((v) => Number((v - 0.18).toFixed(2)))}>
+        -0.18%
+      </Button>
+    </div>
+  )
+}
+```
+
+### Mount animation and locale
+
+animateOnMount rolls from 0 on initial mount; locale configures grouping and currency formatting.
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { RollingNumber } from '@/components/ui/rolling-number'
+
+export function Example() {
+  const [runKey, setRunKey] = React.useState(0)
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="flex items-baseline gap-8">
+        <RollingNumber key={`cn-${runKey}`} value={48290} animateOnMount prefix="¥" />
+        <RollingNumber
+          key={`us-${runKey}`}
+          value={1248500}
+          animateOnMount
+          locale="en-US"
+          format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
+        />
+        <RollingNumber
+          key={`de-${runKey}`}
+          value={3640.5}
+          animateOnMount
+          locale="de-DE"
+          format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
+          suffix=" €"
+        />
+      </div>
+      <Button size="sm" variant="secondary" onClick={() => setRunKey((k) => k + 1)}>
+        Replay animation
+      </Button>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,142 +108,34 @@ npx shadcn@latest add @glaze/rolling-number
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [CountBadge](/llms/components/count-badge.md) | Small static numeric badges next to nav items or tabs |
+| [CountBadge](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/count-badge.md) | Small static numeric badges next to nav items or tabs |
 
 ## Keyboard & Reduced Motion
 
-- **Reduced Motion**: Jumps directly to the target value without interpolation when useReducedMotion is active
+- **Reduced Motion**: Jumps straight to the target value when the system asks for reduced motion
 
 ## API Reference
 
 ### RollingNumber
 
-Extends: `Omit<React.ComponentProps<'span'>, 'children' | 'prefix'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span). Narrowed as `Omit<React.ComponentProps<'span'>, 'children' \| 'prefix'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `number` | — | Value to display; rolls smoothly when it changes |
 | `format?` | `Intl.NumberFormatOptions` | — | Intl.NumberFormat options |
-| `locale?` | `string` | `'zh-CN'` | Locale, defaults to zh-CN |
+| `locale?` | `string` | `'en-US'` | Locale, defaults to zh-CN |
 | `prefix?` | `React.ReactNode` | — | Value prefix, e.g. ¥, + |
 | `suffix?` | `React.ReactNode` | — | Value suffix, e.g. %, ms |
 | `colorByTrend?` | `boolean` | `false` | Colors by trend direction (red-up/green-down via TREND_HUES) |
 | `animateOnMount?` | `boolean` | `false` | Rolls from 0 to the target value on first mount |
 
-### Data Attributes (Base UI State)
+### Types
+
+- `RollingNumberTrend` = `'up' \| 'down' \| 'flat'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-trend` | Direction of change (up | down | flat) |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { useMotionValue, useReducedMotion, useSpring } from 'motion/react'
-import { cn } from 'cn'
-import { TREND_HUES } from '@/lib/tokens'
-
-export type RollingNumberTrend = 'up' | 'down' | 'flat'
-
-export interface RollingNumberProps
-  extends Omit<React.ComponentProps<'span'>, 'children' | 'prefix'> {
-  /** Value to display; rolls smoothly when it changes */
-  value: number
-  /** Intl.NumberFormat options */
-  format?: Intl.NumberFormatOptions
-  /** Locale, defaults to zh-CN */
-  locale?: string
-  /** Value prefix, e.g. ¥, + */
-  prefix?: React.ReactNode
-  /** Value suffix, e.g. %, ms */
-  suffix?: React.ReactNode
-  /** Colors by trend direction (red-up/green-down via TREND_HUES) */
-  colorByTrend?: boolean
-  /** Rolls from 0 to the target value on first mount */
-  animateOnMount?: boolean
-}
-
-export function RollingNumber({
-  value,
-  format,
-  locale = 'zh-CN',
-  prefix,
-  suffix,
-  colorByTrend = false,
-  animateOnMount = false,
-  className,
-  style,
-  ...props
-}: RollingNumberProps) {
-  const reducedMotion = useReducedMotion()
-  const numberRef = React.useRef<HTMLSpanElement>(null)
-  const prevValueRef = React.useRef(value)
-  const [trend, setTrend] = React.useState<RollingNumberTrend>('flat')
-
-  const inferredDecimals = React.useMemo(() => {
-    if (Number.isInteger(value)) return 0
-    return String(value).split('.')[1]?.length ?? 0
-  }, [value])
-
-  const formatKey = format ? JSON.stringify(format) : ''
-  const formatter = React.useMemo(() => {
-    const userOptions = formatKey ? (JSON.parse(formatKey) as Intl.NumberFormatOptions) : undefined
-    const options: Intl.NumberFormatOptions = {
-      minimumFractionDigits: inferredDecimals,
-      maximumFractionDigits: inferredDecimals,
-      ...userOptions,
-    }
-    return new Intl.NumberFormat(locale, options)
-  }, [locale, formatKey, inferredDecimals])
-
-  const motionValue = useMotionValue(animateOnMount && !reducedMotion ? 0 : value)
-  const spring = useSpring(motionValue, { stiffness: 180, damping: 28, mass: 0.8 })
-
-  React.useEffect(() => {
-    const prev = prevValueRef.current
-    if (value > prev) setTrend('up')
-    else if (value < prev) setTrend('down')
-    prevValueRef.current = value
-
-    if (reducedMotion) {
-      motionValue.jump(value)
-      if (numberRef.current) {
-        numberRef.current.textContent = formatter.format(value)
-      }
-      return
-    }
-    motionValue.set(value)
-  }, [value, reducedMotion, motionValue, formatter])
-
-  React.useEffect(() => {
-    if (reducedMotion) return
-    const unsubscribe = spring.on('change', (latest) => {
-      if (numberRef.current) {
-        const clean = Math.abs(latest) < 1e-9 ? 0 : latest
-        numberRef.current.textContent = formatter.format(clean)
-      }
-    })
-    return unsubscribe
-  }, [spring, formatter, reducedMotion])
-
-  const trendColor =
-    colorByTrend && trend !== 'flat'
-      ? (trend === 'up' ? TREND_HUES.up : TREND_HUES.down)[700]
-      : undefined
-
-  return (
-    <span
-      data-slot="rolling-number"
-      data-trend={trend}
-      className={cn('inline-flex items-baseline tabular-nums', className)}
-      style={trendColor ? { color: trendColor, ...style } : style}
-      {...props}
-    >
-      {prefix}
-      <span ref={numberRef}>{formatter.format(value)}</span>
-      {suffix}
-    </span>
-  )
-}
-```

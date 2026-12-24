@@ -1,0 +1,13 @@
+{
+  "code": "W44",
+  "componentName": "FileDropzoneCard",
+  "name": {
+    "zh": "文件上传",
+    "en": "File Dropzone"
+  },
+  "slots": {
+    "zh": "拖拽上传区 · 格式限制提示 · 已选文件队列",
+    "en": "Drag-and-drop area · format limit note · queued file list"
+  },
+  "domain": "controls"
+}

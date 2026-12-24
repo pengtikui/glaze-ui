@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
-import { CaretDown, Wrench } from '@phosphor-icons/react'
+import { CaretDownIcon, WrenchIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { JsonViewer } from '@/components/ui/json-viewer'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -42,8 +42,11 @@ export interface AiToolCallHeaderProps
   name: string
   /** Display name of the tool */
   title?: string
+  /** Stage of the call, shown as a status tag */
   state: AiToolCallState
+  /** How long the call took, e.g. `1.2s` */
   duration?: string
+  /** Replaces the wrench icon on the left */
   icon?: React.ReactNode
 }
 
@@ -69,7 +72,7 @@ export function AiToolCallHeader({
     >
       <div className="flex min-w-0 items-center gap-2">
         <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-icon bg-glaze-n0 text-glaze-accent-700">
-          {icon ?? <Wrench size={14} weight="duotone" />}
+          {icon ?? <WrenchIcon size={14} weight="duotone" />}
         </span>
         <span className="truncate font-glaze-mono text-xs font-medium text-glaze-n900">
           {name}
@@ -85,7 +88,7 @@ export function AiToolCallHeader({
         <StatusPill status={mapped.status} size="sm">
           {mapped.label}
         </StatusPill>
-        <CaretDown
+        <CaretDownIcon
           size={14}
           weight="bold"
           className="text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
@@ -109,7 +112,9 @@ export function AiToolCallContent({
 }
 
 export interface AiToolCallInputProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Arguments of the call; a string shows as is, other values as a JSON tree */
   input: unknown
+  /** Heading above the arguments */
   label?: React.ReactNode
 }
 
@@ -136,8 +141,11 @@ export function AiToolCallInput({
 }
 
 export interface AiToolCallOutputProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Result of the call; a string shows as is, other values as a JSON tree */
   output?: unknown
+  /** Error message; shown instead of the output */
   errorText?: string
+  /** Heading above the result; not used when there is an error */
   label?: React.ReactNode
 }
 

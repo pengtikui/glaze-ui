@@ -12,11 +12,13 @@ export interface SectorHeatmapItem {
 }
 
 export interface SectorHeatmapCardProps extends CardTileProps {
+  /** Heading of the card */
   title: string
   /** Cells flow into a 6-column grid; 12 column units (two rows) fit the default height. */
   sectors: SectorHeatmapItem[]
   /** |changePct| at which the cell colour is fully saturated. */
   maxPct?: number
+  /** Card background */
   tone?: TileTone
 }
 
@@ -46,9 +48,9 @@ export function SectorHeatmapCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="sector-heatmap-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
+        <span className="truncate font-glaze-display text-base font-semibold">{title}</span>
         <span
-          className="flex shrink-0 items-center gap-1 text-[12px] font-medium whitespace-nowrap"
+          className="flex shrink-0 items-center gap-1 text-xs font-medium whitespace-nowrap"
           style={{ color: theme.soft }}
           aria-hidden
         >
@@ -74,8 +76,8 @@ export function SectorHeatmapCard({
             )}
             style={{ backgroundColor: cellColor(s.changePct, maxPct, theme) }}
           >
-            <span className="truncate text-[12px] leading-4 font-semibold">{s.name}</span>
-            <span className="truncate font-glaze-mono text-[12px] leading-4 font-semibold tabular-nums">
+            <span className="truncate text-xs leading-4 font-medium">{s.name}</span>
+            <span className="truncate font-glaze-mono text-xs leading-4 font-medium tabular-nums">
               {formatSignedPct(s.changePct)}
             </span>
           </div>

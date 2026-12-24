@@ -1,0 +1,13 @@
+{
+  "code": "W21",
+  "componentName": "MilestoneBannerCard",
+  "name": {
+    "zh": "里程碑",
+    "en": "Milestone"
+  },
+  "slots": {
+    "zh": "版本号 · 进度条 · 负责人头像",
+    "en": "Version tag · progress bar · owner avatars"
+  },
+  "domain": "workspace"
+}

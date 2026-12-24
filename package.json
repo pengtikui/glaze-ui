@@ -13,8 +13,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "pnpm run build:registry && astro build",
+    "build": "pnpm run check && astro build",
     "build:registry": "node scripts/build-registry.mjs",
+    "check": "pnpm run build:registry && node scripts/check.mjs && node scripts/i18n/examples-en.mjs check && node scripts/check-examples.mjs",
+    "new": "node scripts/new.mjs",
     "preview": "astro preview",
     "deploy": "pnpm run build && wrangler deploy",
     "typecheck": "astro sync && astro check && tsc --noEmit",

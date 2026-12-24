@@ -1,4 +1,4 @@
-import { Check, Copy, WarningCircle } from '@phosphor-icons/react'
+import { CheckIcon, CopyIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { DEFAULT_LOCALE, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
@@ -30,13 +30,13 @@ export function StaticCopyButton({
       className={`group ${className ?? 'h-7'}`}
       {...props}
     >
-      <Copy
+      <CopyIcon
         size={14}
         weight="bold"
         className="group-data-[copy-status=copied]:hidden group-data-[copy-status=failed]:hidden"
       />
-      <Check size={14} weight="bold" className="hidden group-data-[copy-status=copied]:block" />
-      <WarningCircle size={14} weight="bold" className="hidden group-data-[copy-status=failed]:block" />
+      <CheckIcon size={14} weight="bold" className="hidden group-data-[copy-status=copied]:block" />
+      <WarningCircleIcon size={14} weight="bold" className="hidden group-data-[copy-status=failed]:block" />
       <span
         aria-live="polite"
         data-copy-label

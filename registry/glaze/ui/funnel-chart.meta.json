@@ -1,0 +1,43 @@
+{
+  "title": "FunnelChart",
+  "cnTitle": "漏斗图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "阶段转化漏斗图，可展示相邻步骤转化率。",
+    "en": "Stage conversion funnel with step-to-step conversion rates."
+  },
+  "parts": [
+    "FunnelChart"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-variant",
+      "zh": "布局形态（bars | centered）",
+      "en": "Layout style (bars | centered)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "严格单向递减的阶段转化分析（访问 → 注册 → 试用 → 付费），自动计算步进转化率",
+      "en": "Strictly monotonic stage conversion analysis (Visit → Sign up → Trial → Paid) with automatic step conversion rates"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "sankey-chart",
+      "zh": "路径存在多分支分流、回流或多来源汇聚",
+      "en": "Flows with branching, loops, or multiple converging sources"
+    },
+    {
+      "slug": "bar-chart",
+      "zh": "各阶段无先后转化关系，只是普通分类对比",
+      "en": "Independent categories without sequential drop-off"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

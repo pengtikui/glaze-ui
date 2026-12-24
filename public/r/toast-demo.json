@@ -1,0 +1,89 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-demo",
+  "type": "registry:component",
+  "title": "Toast examples",
+  "description": "Usage examples for Toast: basic usage; Position; Anchored to trigger; Promise states; Updating toast; Undo action; Duration; Deduplicate and update; Multiple toasts; Close and callbacks; Priority and custom content; Trigger outside components.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/toast"
+  ],
+  "categories": [
+    "examples",
+    "feedback"
+  ],
+  "files": [
+    {
+      "path": "examples/toast/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toast/usage.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { useToast } from '@/components/ui/toast'\n\nexport function Example() {\n  const toast = useToast()\n  return (\n    <div className=\"flex flex-wrap gap-2.5\">\n      <Button onClick={() => toast({ title: 'Deployed', description: 'Live on all nodes', status: 'normal' })}>\n        Success\n      </Button>\n      <Button variant=\"secondary\" onClick={() => toast({ title: 'Maintenance mode on', status: 'info' })}>\n        Info\n      </Button>\n      <Button variant=\"soft\" hue=\"peach\" onClick={() => toast({ title: 'Storage running high', status: 'warning' })}>\n        Warning\n      </Button>\n      <Button variant=\"danger\" onClick={() => toast({ title: 'Node connection timed out', status: 'error' })}>\n        Error\n      </Button>\n      <Button variant=\"ghost\" onClick={() => toast({ title: 'Autoscaling paused', status: 'disabled' })}>\n        Disabled\n      </Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toast/position.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toast/position.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { ToastProvider, useToast, type ToastPosition } from '@/components/ui/toast'\n\nexport function Example() {\n  const [position, setPosition] = React.useState<ToastPosition>('top-center')\n  return (\n    <ToastProvider position={position}>\n      <PositionButtons position={position} onChange={setPosition} />\n    </ToastProvider>\n  )\n}\n\nfunction PositionButtons({\n  position,\n  onChange,\n}: {\n  position: ToastPosition\n  onChange: (pos: ToastPosition) => void\n}) {\n  const toast = useToast()\n  return (\n    <Button\n      variant={position === 'top-center' ? 'primary' : 'secondary'}\n      onClick={() => {\n        onChange('top-center')\n        toast({ title: 'Position: Top center', status: 'info' })\n      }}\n    >\n      Top center\n    </Button>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toast/anchored.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toast/anchored.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { useAnchoredToast } from '@/components/ui/toast'\n\nexport function Example() {\n  const anchored = useAnchoredToast()\n  const btnRef = React.useRef<HTMLButtonElement>(null)\n\n  return (\n    <Button\n      ref={btnRef}\n      onClick={() =>\n        anchored({\n          id: 'copy-link',\n          anchor: btnRef.current,\n          side: 'top',\n          title: 'Link copied',\n          status: 'normal',\n        })\n      }\n    >\n      Copy link\n    </Button>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toast/promise.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toast/promise.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { useToast } from '@/components/ui/toast'\n\nexport function Example() {\n  const toast = useToast()\n  const sync = () => {\n    toast.promise(fetch('/api/sync'), {\n      loading: { title: 'Syncing config…', description: 'Pushing to all edge nodes' },\n      success: { title: 'Config synced', description: '14 nodes updated' },\n      error: (err) => ({\n        title: 'Config sync failed',\n        description: err instanceof Error ? err.message : 'Unknown error',\n        actionLabel: 'Retry',\n        onAction: () => sync(),\n      }),\n    })\n  }\n  return <Button onClick={sync}>Sync config</Button>\n}\n"
+    },
+    {
+      "path": "examples/toast/update-progress.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toast/update-progress.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { useToast } from '@/components/ui/toast'\n\nexport function Example() {\n  const toast = useToast()\n  const upload = () => {\n    const id = toast({ title: 'Uploading backup.tar.gz', description: 'Uploaded 0%', status: 'loading' })\n    setTimeout(() => toast.update(id, { description: 'Uploaded 50%' }), 700)\n    setTimeout(() => {\n      toast.update(id, { title: 'Upload complete', description: '2.4 GB saved to object storage', status: 'normal' })\n    }, 1400)\n  }\n  return <Button onClick={upload}>Upload</Button>\n}\n"
+    },
+    {
+      "path": "examples/toast/undo-action.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toast/undo-action.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { useToast } from '@/components/ui/toast'\n\nexport function Example() {\n  const toast = useToast()\n  return (\n    <Button\n      variant=\"danger\"\n      onClick={() =>\n        toast({\n          title: 'Archived snapshot snap-2026-11',\n          description: 'Restore from trash within 30 days',\n          status: 'warning',\n          actionLabel: 'Undo',\n          onAction: () => toast({ title: 'Archive undone', status: 'normal' }),\n        })\n      }\n    >\n      Archive snapshot\n    </Button>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toast/duration.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toast/duration.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { useToast } from '@/components/ui/toast'\n\nexport function Example() {\n  const toast = useToast()\n  return (\n    <div className=\"flex gap-2.5\">\n      <Button variant=\"secondary\" onClick={() => toast({ title: 'Link copied', status: 'normal', timeout: 1500 })}>\n        1.5s\n      </Button>\n      <Button variant=\"danger\" onClick={() => toast({ title: 'Disk array degraded', status: 'error', timeout: 0 })}>\n        Persistent\n      </Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toast/dedupe-upsert.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toast/dedupe-upsert.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { useToast } from '@/components/ui/toast'\n\nexport function Example() {\n  const toast = useToast()\n  return (\n    <Button\n      variant=\"soft\"\n      hue=\"peach\"\n      onClick={() =>\n        toast({\n          id: 'network-unstable',\n          title: 'Unstable network connection',\n          description: 'Reconnecting',\n          status: 'warning',\n        })\n      }\n    >\n      Retry\n    </Button>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toast/stacked-batch.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toast/stacked-batch.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { useToast } from '@/components/ui/toast'\n\nexport function Example() {\n  const toast = useToast()\n  const fireBatch = () => {\n    toast({ title: '1/3 Backing up database', status: 'info' })\n    setTimeout(() => toast({ title: '2/3 Backup uploaded', status: 'normal' }), 260)\n    setTimeout(() => toast({ title: '3/3 Removed backups older than 7 days', status: 'normal' }), 520)\n  }\n  return <Button variant=\"secondary\" onClick={fireBatch}>Back up</Button>\n}\n"
+    },
+    {
+      "path": "examples/toast/programmatic-close.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toast/programmatic-close.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { useToast } from '@/components/ui/toast'\n\nexport function Example() {\n  const toast = useToast()\n  const open = () => {\n    const id = toast({\n      title: 'Job running',\n      timeout: 0,\n      onClose: () => console.log('closing', id),\n      onRemove: () => console.log('removed after animation', id),\n    })\n    return id\n  }\n  return (\n    <div className=\"flex gap-2.5\">\n      <Button onClick={open}>Add toast</Button>\n      <Button variant=\"danger\" onClick={() => toast.close()}>Close all</Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toast/priority-custom-content.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toast/priority-custom-content.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { useToast } from '@/components/ui/toast'\n\nexport function Example() {\n  const toast = useToast()\n  return (\n    <Button\n      variant=\"danger\"\n      onClick={() =>\n        toast({\n          title: 'Payment gateway unavailable',\n          description: (\n            <span>\n              <code>POST /v2/charge</code> returned 503. Switched to the backup route\n            </span>\n          ),\n          status: 'error',\n          priority: 'high',\n        })\n      }\n    >\n      Urgent\n    </Button>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toast/global-manager.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toast/global-manager.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { createToaster, ToastProvider } from '@/components/ui/toast'\n\n// Export from any module so non-component code, like request interceptors, can call it\nexport const toaster = createToaster()\n\nexport function Example() {\n  return (\n    <ToastProvider toastManager={toaster} position=\"top-right\">\n      <Button\n        onClick={() =>\n          toaster({\n            title: 'Session expired',\n            description: 'Sign in again and retry',\n            status: 'info',\n          })\n        }\n      >\n        Send request\n      </Button>\n    </ToastProvider>\n  )\n}\n"
+    }
+  ]
+}

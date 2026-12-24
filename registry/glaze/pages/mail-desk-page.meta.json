@@ -1,0 +1,33 @@
+{
+  "slug": "mail-desk",
+  "exportName": "MailDeskPage",
+  "index": "01",
+  "title": {
+    "zh": "邮件",
+    "en": "Mail & Support Desk"
+  },
+  "badge": "MAIL.DESK",
+  "tone": "periwinkle",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "app",
+  "fullBleed": true,
+  "description": {
+    "zh": "三栏邮件界面，内置通知中心和审批待办。",
+    "en": "Three-pane mail interface with built-in notification center and approval queue."
+  },
+  "highlights": [
+    {
+      "zh": "Sidebar 图标折叠 + Resizable 双栏拖拽",
+      "en": "Collapsible icon Sidebar with Resizable dual-pane layout"
+    },
+    {
+      "zh": "融合通知中心与审批待办视图及角标联动",
+      "en": "Unifies notifications and approvals with synchronized unread badges"
+    },
+    {
+      "zh": "内置撰写邮件弹窗与快捷回复",
+      "en": "Built-in compose modal and inline quick reply"
+    }
+  ]
+}

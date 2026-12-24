@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Robot, ShieldWarning } from '@phosphor-icons/react'
+import { RobotIcon, ShieldWarningIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { AiTokenBudgetCard } from '@/components/cards/ai-token-budget-card'
 import {
@@ -29,7 +29,10 @@ import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Status } from '@/lib/tokens'
+
+export type AiAgentOpsBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface AiAgentOpsBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -41,8 +44,12 @@ export interface AiAgentOpsBlockProps
   activeAgentCount?: number
   /** Running agent instances */
   agents?: AgentOpsInstance[]
-  /** Initial pending approval actions */
+  /** Approval queue; pass it together with onApprovalsChange to control the list */
+  approvals?: AgentApprovalItem[]
+  /** Approval queue the block starts with when it manages the list itself */
   defaultApprovals?: AgentApprovalItem[]
+  /** Called with the next queue when an approval is approved or rejected */
+  onApprovalsChange?: (approvals: AgentApprovalItem[], eventDetails: AiAgentOpsBlockChangeEventDetails) => void
   /** Today's token budget context usage */
   tokenUsage?: AiContextUsage
   /** Prompt cache hit rate text */
@@ -154,7 +161,9 @@ export function AiAgentOpsBlock({
   subtitle,
   activeAgentCount = 12,
   agents = DEFAULT_AGENTS,
+  approvals: approvalsProp,
   defaultApprovals = DEFAULT_APPROVALS,
+  onApprovalsChange,
   tokenUsage = DEFAULT_TOKEN_USAGE,
   cacheHitRate = '74%',
   traceTitle = '最近一次诊断链路',
@@ -168,14 +177,24 @@ export function AiAgentOpsBlock({
   ...props
 }: AiAgentOpsBlockProps) {
   const toast = useToast()
-  const [approvals, setApprovals] = React.useState<AgentApprovalItem[]>(defaultApprovals)
+  const [approvals, setApprovals] = useControllableState<AgentApprovalItem[], AiAgentOpsBlockChangeEventDetails>(
+    approvalsProp,
+    defaultApprovals,
+    onApprovalsChange,
+  )
   const [selectedSpan, setSelectedSpan] = React.useState<string>(traceSpans[1]?.id ?? traceSpans[0]?.id ?? '')
 
   const pendingCount = approvals.filter((a) => a.state === 'requested').length
 
-  const handleDecision = (item: AgentApprovalItem, state: 'approved' | 'rejected', always = false) => {
+  const handleDecision = (
+    event: React.MouseEvent,
+    item: AgentApprovalItem,
+    state: 'approved' | 'rejected',
+    always = false,
+  ) => {
     const updated: AgentApprovalItem = { ...item, state }
-    setApprovals((prev) => prev.map((a) => (a.id === item.id ? updated : a)))
+    const next = approvals.map((a) => (a.id === item.id ? updated : a))
+    if (!setApprovals(next, createChangeEventDetails('item-press', event))) return
     if (state === 'approved') {
       if (onApprove) onApprove(updated, always)
       else toast({ title: `已批准：${item.title}`, status: 'normal' })
@@ -194,12 +213,12 @@ export function AiAgentOpsBlock({
       {(title || subtitle) && (
         <div>
           {title && (
-            <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">{subtitle}</p>
           )}
         </div>
       )}
@@ -209,7 +228,7 @@ export function AiAgentOpsBlock({
           label="活跃代理"
           value={activeAgentCount}
           unit="个"
-          icon={<Robot size={18} weight="duotone" />}
+          icon={<RobotIcon size={18} weight="duotone" />}
           tone="periwinkle"
           className="min-h-40"
         />
@@ -217,7 +236,7 @@ export function AiAgentOpsBlock({
           label="待审批操作"
           value={pendingCount}
           unit="项"
-          icon={<ShieldWarning size={18} weight="duotone" />}
+          icon={<ShieldWarningIcon size={18} weight="duotone" />}
           tone="peach"
           className="min-h-40"
         />
@@ -234,7 +253,7 @@ export function AiAgentOpsBlock({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <Tile size="f" tone="white" className="justify-start gap-4 lg:col-span-5">
           <div className="flex items-center justify-between">
-            <span className="font-glaze-display text-[17px] font-semibold">待审批队列</span>
+            <span className="font-glaze-display text-base font-semibold">待审批队列</span>
             <HueTag hue="peach" size="xs">{pendingCount} 待处理</HueTag>
           </div>
           <div className="flex flex-col gap-3">
@@ -254,9 +273,9 @@ export function AiAgentOpsBlock({
                   <AiConfirmationDetail label="范围">{item.scope}</AiConfirmationDetail>
                 </AiConfirmationDetails>
                 <AiConfirmationActions>
-                  <AiConfirmationReject onClick={() => handleDecision(item, 'rejected')} />
-                  <AiConfirmationApproveAlways onClick={() => handleDecision(item, 'approved', true)} />
-                  <AiConfirmationApprove onClick={() => handleDecision(item, 'approved', false)} />
+                  <AiConfirmationReject onClick={(event) => handleDecision(event, item, 'rejected')} />
+                  <AiConfirmationApproveAlways onClick={(event) => handleDecision(event, item, 'approved', true)} />
+                  <AiConfirmationApprove onClick={(event) => handleDecision(event, item, 'approved', false)} />
                 </AiConfirmationActions>
                 <AiConfirmationResult />
               </AiConfirmation>
@@ -267,8 +286,8 @@ export function AiAgentOpsBlock({
         <div className="flex flex-col gap-4 lg:col-span-7">
           <Tile size="f" tone="white" className="justify-start gap-3">
             <div className="flex items-center justify-between">
-              <span className="font-glaze-display text-[17px] font-semibold">运行中代理</span>
-              <span className="text-[12px] text-glaze-n600">{agents.length} 个实例</span>
+              <span className="font-glaze-display text-base font-semibold">运行中代理</span>
+              <span className="text-xs text-glaze-n600">{agents.length} 个实例</span>
             </div>
             <div className="flex flex-col gap-2">
               {agents.map((agent) => (
@@ -277,10 +296,10 @@ export function AiAgentOpsBlock({
                   className="flex flex-wrap items-center justify-between gap-2 rounded-control bg-glaze-n25 px-3.5 py-2.5"
                 >
                   <div className="min-w-0">
-                    <div className="text-[13px] font-semibold text-glaze-n900">{agent.name}</div>
-                    <div className="truncate text-[12px] text-glaze-n600">{agent.task}</div>
+                    <div className="text-sm font-semibold text-glaze-n900">{agent.name}</div>
+                    <div className="truncate text-xs text-glaze-n600">{agent.task}</div>
                   </div>
-                  <div className="flex items-center gap-3 font-glaze-mono text-[12px] text-glaze-n600 tabular-nums">
+                  <div className="flex items-center gap-3 font-glaze-mono text-xs text-glaze-n600 tabular-nums">
                     <span>{agent.tokens} tok</span>
                     <span>{agent.latency}</span>
                     <StatusPill status={agent.status} size="sm">{agent.statusLabel}</StatusPill>

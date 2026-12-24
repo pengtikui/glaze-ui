@@ -1,0 +1,27 @@
+{
+  "exportName": "AuthOnboardingWizardBlock",
+  "title": {
+    "zh": "注册与引导向导",
+    "en": "Auth & Workspace Onboarding Wizard"
+  },
+  "category": "auth",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "四步注册建空间向导：账号、团队规模、邀请成员与激活凭证。",
+    "en": "Four-step workspace setup wizard: account, team size, member invites, and activation pass."
+  },
+  "highlights": [
+    {
+      "zh": "Stepper 四步状态流转与表单校验",
+      "en": "Four-step Stepper flow with form validation"
+    },
+    {
+      "zh": "团队规模与角色偏好快捷选择",
+      "en": "Quick presets for team size and role preferences"
+    },
+    {
+      "zh": "支持邀请多名成员并生成工作区凭证",
+      "en": "Multi-member invitations and workspace activation summary"
+    }
+  ]
+}

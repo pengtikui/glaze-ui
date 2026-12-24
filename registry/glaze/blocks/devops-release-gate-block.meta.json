@@ -1,0 +1,27 @@
+{
+  "exportName": "DevOpsReleaseGateBlock",
+  "title": {
+    "zh": "发布卡点与错误预算",
+    "en": "DevOps Release Gate"
+  },
+  "category": "ops",
+  "tone": "aqua",
+  "description": {
+    "zh": "DORA 指标、错误预算、灰度推进、回滚和钩子重试。",
+    "en": "DORA metrics, SLO error budget, canary rollout, hold-to-rollback, and webhook retries."
+  },
+  "highlights": [
+    {
+      "zh": "SLO 错误预算子弹图监控",
+      "en": "SLO error budget monitoring with bullet charts"
+    },
+    {
+      "zh": "灰度放量与 HoldButton 长按防误触回滚",
+      "en": "Canary traffic ramp and HoldButton rollback safeguard"
+    },
+    {
+      "zh": "集成 Webhook 指数退避重试卡",
+      "en": "Integrated Webhook exponential backoff retry card"
+    }
+  ]
+}

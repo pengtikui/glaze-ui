@@ -2,17 +2,102 @@
 
 > Inline status banner supporting 5 semantic states and action buttons.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/alert`
+- Import from: `@/components/ui/alert`
+- Exports: `Alert`, `AlertIcon`, `AlertContent`, `AlertTitle`, `AlertDescription`, `AlertAction`, `AlertClose`
+- npm dependencies: `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/alert.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/alert-demo.json
 
-```bash
-npx shadcn@latest add @glaze/alert
+## Usage
+
+```tsx
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
+} from '@/components/ui/alert'
+
+export function Example() {
+  return (
+    <Alert status="info">
+      <AlertIcon />
+      <AlertContent>
+        <AlertTitle>New version ready</AlertTitle>
+        <AlertDescription>Refresh the page to use the v2.4 incremental sync engine.</AlertDescription>
+      </AlertContent>
+    </Alert>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/alert.json`
-- **Import Path**: `@/components/ui/alert`
-- **Exports**: `Alert`, `AlertIcon`, `AlertContent`, `AlertTitle`, `AlertDescription`, `AlertAction`, `AlertClose`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### With actions and close
+
+```tsx
+import { Alert, AlertAction, AlertClose, AlertContent, AlertDescription, AlertIcon, AlertTitle } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+
+export function Example() {
+  return (
+    <Alert status="warning">
+      <AlertIcon />
+      <AlertContent>
+        <AlertTitle>SSL certificate expires in 7 days</AlertTitle>
+        <AlertDescription>Check auto-renewal soon.</AlertDescription>
+      </AlertContent>
+      <AlertAction>
+        <Button size="sm" variant="soft" hue="peach">Renew</Button>
+      </AlertAction>
+      <AlertClose onClick={() => {}} />
+    </Alert>
+  )
+}
+```
+
+### Tinted fill, disabled status, and custom hue
+
+variant="tinted" strengthens the background; supports status="disabled", hue overrides, and custom AlertIcon.
+
+```tsx
+import { LightningIcon } from '@phosphor-icons/react'
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
+} from '@/components/ui/alert'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Alert status="normal" variant="tinted">
+        <AlertIcon />
+        <AlertContent>
+          <AlertTitle>Canary traffic at 100%</AlertTitle>
+          <AlertDescription>0% error rate over the last 30 min.</AlertDescription>
+        </AlertContent>
+      </Alert>
+      <Alert status="disabled">
+        <AlertIcon />
+        <AlertContent>
+          <AlertTitle>Scheduled archive job paused</AlertTitle>
+        </AlertContent>
+      </Alert>
+      <Alert hue="accent" variant="tinted">
+        <AlertIcon><LightningIcon size={16} weight="duotone" /></AlertIcon>
+        <AlertContent>
+          <AlertTitle>Edge acceleration enabled</AlertTitle>
+        </AlertContent>
+      </Alert>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,15 +105,15 @@ npx shadcn@latest add @glaze/alert
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Toast](/llms/components/toast.md) | Brief floating action feedback that does not occupy layout space |
-| [StatusPill](/llms/components/status-pill.md) | Compact inline one-word status badge |
-| [EmptyState](/llms/components/empty-state.md) | Full-area placeholder when no data exists |
+| [Toast](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toast.md) | Brief floating action feedback that does not occupy layout space |
+| [StatusPill](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-pill.md) | Compact inline one-word status badge |
+| [EmptyState](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/empty-state.md) | Full-area placeholder when no data exists |
 
 ## API Reference
 
 ### Alert
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -38,50 +123,40 @@ Extends: `React.ComponentProps<'div'>`
 
 ### AlertIcon
 
-Extends: `React.ComponentProps<'span'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 ### AlertContent
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AlertTitle
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AlertDescription
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AlertAction
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AlertClose
 
-Extends: `React.ComponentProps<'button'>`
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
-Inherits standard Base UI / HTML element props.
+### Types
 
-### Supporting Types
+**`AlertContextValue`**
 
-#### `AlertContextValue`
-
-| Property | Type | Required |
+| Field | Type | Required |
 | --- | --- | --- |
 | `status` | `Status` | Yes |
 | `hue` | `Hue` | No |
 
-### Data Attributes (Base UI State)
+- `AlertVariant` = `'soft' \| 'tinted'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -91,202 +166,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--radius-inner`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { CheckCircle, Info, MinusCircle, Warning, X, XCircle } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { PRESS_CLASS } from '@/lib/motion'
-import { HUE_PALETTES, type Hue, type Status } from '@/lib/tokens'
-
-export type AlertVariant = 'soft' | 'tinted'
-
-export interface AlertProps extends React.ComponentProps<'div'> {
-  /** Semantic status; sets the default color and icon */
-  status?: Status
-  /** Overrides the default color */
-  hue?: Hue
-  /** Surface strength: soft light pastel background, tinted slightly deeper pastel background */
-  variant?: AlertVariant
-}
-
-const STATUS_TO_HUE: Record<Exclude<Status, 'disabled'>, Hue> = {
-  normal: 'mint',
-  warning: 'peach',
-  error: 'coral',
-  info: 'sky',
-}
-
-const SOFT_SURFACE: Record<Hue, string> = {
-  sky: 'bg-glaze-sky-50 text-glaze-sky-900',
-  mint: 'bg-glaze-mint-50 text-glaze-mint-900',
-  peach: 'bg-glaze-peach-50 text-glaze-peach-900',
-  lilac: 'bg-glaze-lilac-50 text-glaze-lilac-900',
-  rose: 'bg-glaze-rose-50 text-glaze-rose-900',
-  lemon: 'bg-glaze-lemon-50 text-glaze-lemon-900',
-  aqua: 'bg-glaze-aqua-50 text-glaze-aqua-900',
-  periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900',
-  accent: 'bg-glaze-accent-50 text-glaze-accent-900',
-  coral: 'bg-glaze-coral-50 text-glaze-coral-900',
-}
-
-const TINTED_SURFACE: Record<Hue, string> = {
-  sky: 'bg-glaze-sky-100 text-glaze-sky-900',
-  mint: 'bg-glaze-mint-100 text-glaze-mint-900',
-  peach: 'bg-glaze-peach-100 text-glaze-peach-900',
-  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-900',
-  rose: 'bg-glaze-rose-100 text-glaze-rose-900',
-  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-900',
-  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-900',
-  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-900',
-  accent: 'bg-glaze-accent-100 text-glaze-accent-900',
-  coral: 'bg-glaze-coral-100 text-glaze-coral-900',
-}
-
-interface AlertContextValue {
-  status: Status
-  hue?: Hue
-}
-
-const AlertContext = React.createContext<AlertContextValue>({
-  status: 'info',
-  hue: 'sky',
-})
-
-export function Alert({
-  status = 'info',
-  hue,
-  variant = 'soft',
-  className,
-  ...props
-}: AlertProps) {
-  const resolvedHue = hue ?? (status === 'disabled' ? undefined : STATUS_TO_HUE[status])
-  const value = React.useMemo(() => ({ status, hue: resolvedHue }), [status, resolvedHue])
-
-  return (
-    <AlertContext.Provider value={value}>
-      <div
-        data-slot="alert"
-        data-status={status}
-        data-variant={variant}
-        role="alert"
-        className={cn(
-          'flex w-full items-start gap-3 rounded-inner px-4 py-3.5 text-sm',
-          resolvedHue
-            ? variant === 'tinted'
-              ? TINTED_SURFACE[resolvedHue]
-              : SOFT_SURFACE[resolvedHue]
-            : variant === 'tinted'
-              ? 'bg-glaze-n100 text-glaze-n900'
-              : 'bg-glaze-n50 text-glaze-n900',
-          className,
-        )}
-        {...props}
-      />
-    </AlertContext.Provider>
-  )
-}
-
-function defaultStatusIcon(status: Status) {
-  switch (status) {
-    case 'normal':
-      return <CheckCircle size={18} weight="duotone" />
-    case 'warning':
-      return <Warning size={18} weight="duotone" />
-    case 'error':
-      return <XCircle size={18} weight="duotone" />
-    case 'disabled':
-      return <MinusCircle size={18} weight="duotone" />
-    default:
-      return <Info size={18} weight="duotone" />
-  }
-}
-
-export function AlertIcon({ className, style, children, ...props }: React.ComponentProps<'span'>) {
-  const { status, hue } = React.useContext(AlertContext)
-  return (
-    <span
-      data-slot="alert-icon"
-      aria-hidden="true"
-      className={cn(
-        'mt-0.5 inline-flex shrink-0 items-center justify-center',
-        !hue && 'text-glaze-n600',
-        className,
-      )}
-      style={hue ? { color: HUE_PALETTES[hue][700], ...style } : style}
-      {...props}
-    >
-      {children ?? defaultStatusIcon(status)}
-    </span>
-  )
-}
-
-export function AlertContent({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="alert-content"
-      className={cn('flex min-w-0 flex-1 flex-col gap-0.5', className)}
-      {...props}
-    />
-  )
-}
-
-export function AlertTitle({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="alert-title"
-      className={cn('font-glaze-display text-sm font-semibold', className)}
-      {...props}
-    />
-  )
-}
-
-export function AlertDescription({ className, style, ...props }: React.ComponentProps<'div'>) {
-  const { hue } = React.useContext(AlertContext)
-  return (
-    <div
-      data-slot="alert-description"
-      className={cn('text-sm leading-relaxed', !hue && 'text-glaze-n700', className)}
-      style={hue ? { color: HUE_PALETTES[hue][700], ...style } : style}
-      {...props}
-    />
-  )
-}
-
-export function AlertAction({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="alert-action"
-      className={cn('ml-auto flex shrink-0 items-center gap-1.5 self-center', className)}
-      {...props}
-    />
-  )
-}
-
-export function AlertClose({
-  className,
-  style,
-  children,
-  ...props
-}: React.ComponentProps<'button'>) {
-  const { hue } = React.useContext(AlertContext)
-  return (
-    <button
-      type="button"
-      data-slot="alert-close"
-      aria-label="关闭提示"
-      className={cn(
-        'glaze-hit-area ml-auto inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full opacity-70 outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-        PRESS_CLASS,
-        className,
-      )}
-      style={{ ...(hue && { color: HUE_PALETTES[hue][700] }), ...style }}
-      {...props}
-    >
-      {children ?? <X size={15} weight="bold" />}
-    </button>
-  )
-}
-```

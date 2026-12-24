@@ -2,18 +2,257 @@
 
 > Suggestions at the caret, opened by typing a character such as @ or /.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/trigger-menu`
+- Import from: `@/components/ui/trigger-menu`
+- Exports: `TriggerMenu`, `TriggerMenuInput`, `TriggerMenuContent`, `TriggerMenuList`, `TriggerMenuItem`, `TriggerMenuEmpty`, `TriggerMenuStatus`, `TriggerMenuGroup`, `TriggerMenuLabel`, `TriggerMenuSeparator`, `TriggerMenuCollection`
+- Built on: `@base-ui/react/autocomplete` ([Base UI docs](https://base-ui.com/react/components/autocomplete.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/autocomplete`, `@glaze/controllable`, `@glaze/style`, `@glaze/textarea`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/trigger-menu.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/trigger-menu-demo.json
 
-```bash
-npx shadcn@latest add @glaze/trigger-menu
+## Usage
+
+```tsx
+import {
+  TriggerMenu,
+  TriggerMenuContent,
+  TriggerMenuEmpty,
+  TriggerMenuInput,
+  TriggerMenuItem,
+  TriggerMenuList,
+} from '@/components/ui/trigger-menu'
+
+const MEMBERS = [
+  { value: 'lin', label: 'Lena', role: 'Product' },
+  { value: 'chen', label: 'Joe', role: 'Design' },
+  { value: 'zhou', label: 'Sam Zhou', role: 'Backend' },
+  { value: 'xu', label: 'Ryan', role: 'QA' },
+]
+
+const ISSUES = [
+  { value: '1042', label: '1042', role: 'Report export times out' },
+  { value: '1038', label: '1038', role: 'Wrong refund amount' },
+  { value: '1025', label: '1025', role: 'Duplicate search results' },
+]
+
+export function Example() {
+  return (
+    <TriggerMenu
+      triggers={[
+        { char: '@', items: MEMBERS },
+        { char: '#', items: ISSUES },
+      ]}
+    >
+      <TriggerMenuInput aria-label="Comment" placeholder="Type @ to mention someone, # to link a ticket" />
+      <TriggerMenuContent>
+        <TriggerMenuEmpty>No matching results</TriggerMenuEmpty>
+        <TriggerMenuList>
+          {(item: (typeof MEMBERS)[number]) => (
+            <TriggerMenuItem key={item.value} value={item}>
+              <span className="font-medium">{item.label}</span>
+              <span className="ml-auto truncate text-glaze-n600">{item.role}</span>
+            </TriggerMenuItem>
+          )}
+        </TriggerMenuList>
+      </TriggerMenuContent>
+    </TriggerMenu>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/trigger-menu.json`
-- **Import Path**: `@/components/ui/trigger-menu`
-- **Exports**: `TriggerMenu`, `TriggerMenuInput`, `TriggerMenuContent`, `TriggerMenuList`, `TriggerMenuItem`, `TriggerMenuEmpty`, `TriggerMenuStatus`, `TriggerMenuGroup`, `TriggerMenuLabel`, `TriggerMenuSeparator`, `TriggerMenuCollection`
-- **Base UI Primitive**: `@base-ui/react/autocomplete` ([Base UI Docs](https://base-ui.com/react/components/autocomplete))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/autocomplete`, `@glaze/style`, `@glaze/textarea`
+## Examples
+
+### Pick a command
+
+position: "line" only counts at the start of a line. Return an empty string from itemToInsertText to leave no text.
+
+```tsx
+import * as React from 'react'
+import { ListBulletsIcon, TranslateIcon, TrashIcon } from '@phosphor-icons/react'
+import {
+  AiPromptInput,
+  AiPromptInputSubmit,
+  AiPromptInputTextarea,
+  AiPromptInputToolbar,
+  AiPromptInputTools,
+} from '@/components/ui/ai-prompt-input'
+import { HueTag } from '@/components/ui/hue-tag'
+import {
+  TriggerMenu,
+  TriggerMenuContent,
+  TriggerMenuEmpty,
+  TriggerMenuInput,
+  TriggerMenuItem,
+  TriggerMenuList,
+} from '@/components/ui/trigger-menu'
+
+const COMMANDS = [
+  { value: 'summary', label: 'Summarize', icon: <ListBulletsIcon size={16} /> },
+  { value: 'translate', label: 'Translate', icon: <TranslateIcon size={16} /> },
+  { value: 'clear', label: 'Clear chat', icon: <TrashIcon size={16} /> },
+]
+
+export function Example() {
+  const [text, setText] = React.useState('')
+  const [command, setCommand] = React.useState<string | null>(null)
+
+  return (
+    <AiPromptInput
+      surface="soft"
+      className="max-w-md"
+      onSubmit={() => {
+        setText('')
+        setCommand(null)
+      }}
+    >
+      <TriggerMenu
+        triggers={[{ char: '/', items: COMMANDS, position: 'line' }]}
+        value={text}
+        onValueChange={setText}
+        itemToInsertText={() => ''}
+        onItemSelect={(item) => setCommand(item.label)}
+      >
+        <TriggerMenuInput
+          aria-label="Message"
+          placeholder="Type / to pick a command"
+          render={<AiPromptInputTextarea />}
+        />
+        <TriggerMenuContent>
+          <TriggerMenuEmpty>No such command</TriggerMenuEmpty>
+          <TriggerMenuList>
+            {(item: (typeof COMMANDS)[number]) => (
+              <TriggerMenuItem key={item.value} value={item}>
+                {item.icon}
+                {item.label}
+              </TriggerMenuItem>
+            )}
+          </TriggerMenuList>
+        </TriggerMenuContent>
+      </TriggerMenu>
+      <AiPromptInputToolbar>
+        <AiPromptInputTools>
+          {command && <HueTag size="sm">{command}</HueTag>}
+        </AiPromptInputTools>
+        <AiPromptInputSubmit disabled={!text.trim() && !command} />
+      </AiPromptInputToolbar>
+    </AiPromptInput>
+  )
+}
+```
+
+### Grouped
+
+```tsx
+import {
+  TriggerMenu,
+  TriggerMenuCollection,
+  TriggerMenuContent,
+  TriggerMenuEmpty,
+  TriggerMenuGroup,
+  TriggerMenuInput,
+  TriggerMenuItem,
+  TriggerMenuLabel,
+  TriggerMenuList,
+} from '@/components/ui/trigger-menu'
+
+const TEAMS = [
+  { value: 'Design', items: ['Joe', 'Sue'] },
+  { value: 'Engineering', items: ['Sam Zhou', 'Ryan', 'Henry'] },
+]
+
+export function Example() {
+  return (
+    <TriggerMenu triggers={[{ char: '@', items: TEAMS }]}>
+      <TriggerMenuInput aria-label="Note" placeholder="Type @ to pick a member" />
+      <TriggerMenuContent>
+        <TriggerMenuEmpty>No matching members</TriggerMenuEmpty>
+        <TriggerMenuList>
+          {(team: (typeof TEAMS)[number]) => (
+            <TriggerMenuGroup key={team.value} items={team.items}>
+              <TriggerMenuLabel>{team.value}</TriggerMenuLabel>
+              <TriggerMenuCollection>
+                {(name: string) => (
+                  <TriggerMenuItem key={name} value={name}>
+                    {name}
+                  </TriggerMenuItem>
+                )}
+              </TriggerMenuCollection>
+            </TriggerMenuGroup>
+          )}
+        </TriggerMenuList>
+      </TriggerMenuContent>
+    </TriggerMenu>
+  )
+}
+```
+
+### Search on the server
+
+onQueryChange gives the text after the trigger. filter={null} turns off local matching.
+
+```tsx
+import * as React from 'react'
+import {
+  TriggerMenu,
+  TriggerMenuContent,
+  TriggerMenuEmpty,
+  TriggerMenuInput,
+  TriggerMenuItem,
+  TriggerMenuList,
+  TriggerMenuStatus,
+} from '@/components/ui/trigger-menu'
+
+const CUSTOMERS = ['Greenfield Market', 'Hillside Books', 'South Wind Coffee', 'South Lane Noodles', 'North Shore Flowers']
+
+/** Stands in for a request to the server. */
+function searchCustomers(query: string): Promise<string[]> {
+  return new Promise((resolve) => {
+    const matches = CUSTOMERS.filter((name) => name.toLowerCase().includes(query.toLowerCase()))
+    setTimeout(() => resolve(matches), 500)
+  })
+}
+
+export function Example() {
+  const [query, setQuery] = React.useState<string | null>(null)
+  const [items, setItems] = React.useState<string[]>([])
+  const [isLoading, setIsLoading] = React.useState(false)
+
+  React.useEffect(() => {
+    if (query === null) return
+    let isCurrent = true
+    setIsLoading(true)
+    searchCustomers(query).then((result) => {
+      if (!isCurrent) return
+      setItems(result)
+      setIsLoading(false)
+    })
+    return () => {
+      isCurrent = false
+    }
+  }, [query])
+
+  return (
+    <TriggerMenu
+      triggers={[{ char: '@', items: isLoading ? [] : items }]}
+      filter={null}
+      onQueryChange={(next) => setQuery(next && next.query)}
+    >
+      <TriggerMenuInput aria-label="Follow-up notes" placeholder="Type @ to find a customer" />
+      <TriggerMenuContent>
+        <TriggerMenuStatus>{isLoading && 'Searching…'}</TriggerMenuStatus>
+        <TriggerMenuEmpty>{!isLoading && 'No such customer'}</TriggerMenuEmpty>
+        <TriggerMenuList>
+          {(name: string) => (
+            <TriggerMenuItem key={name} value={name}>
+              {name}
+            </TriggerMenuItem>
+          )}
+        </TriggerMenuList>
+      </TriggerMenuContent>
+    </TriggerMenu>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -22,9 +261,9 @@ npx shadcn@latest add @glaze/trigger-menu
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Autocomplete](/llms/components/autocomplete.md) | Suggestions for the whole input instead of a part of its text |
-| [Command](/llms/components/command.md) | Global search, page navigation, or running commands |
-| [Menu](/llms/components/menu.md) | A list of actions opened from a button |
+| [Autocomplete](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/autocomplete.md) | Suggestions for the whole input instead of a part of its text |
+| [Command](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/command.md) | Global search, page navigation, or running commands |
+| [Menu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md) | A list of actions opened from a button |
 
 ## Keyboard & Reduced Motion
 
@@ -40,7 +279,7 @@ npx shadcn@latest add @glaze/trigger-menu
 
 ### TriggerMenu
 
-Extends: `TriggerMenuProps<Item>`
+Also takes the props of `TriggerMenu` (this page).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -48,110 +287,94 @@ Extends: `TriggerMenuProps<Item>`
 | `value?` | `string` | — | Text of the input |
 | `defaultValue?` | `string` | `''` | Initial text when uncontrolled |
 | `onValueChange?` | `(value: string, eventDetails: TriggerMenuChangeEventDetails) => void` | — | Called when the text changes, by typing or by a pick |
-| `onOpenChange?` | `(open: boolean) => void` | — | Called when the menu opens or closes |
+| `onOpenChange?` | `(open: boolean, eventDetails: TriggerMenuChangeEventDetails) => void` | — | Called when the menu opens or closes; a close cannot be canceled once the caret has left the trigger |
 | `onQueryChange?` | `(query: TriggerMenuQuery \| null) => void` | — | Called with the text after the trigger, and `null` when the menu closes; use it to load suggestions |
 | `onItemSelect?` | `(item: Item, trigger: string) => void` | — | Called after a suggestion is picked, such as to run a command |
 | `itemToStringValue?` | `(item: Item) => string` | — | Text used to match and insert an item; not needed for strings or `{ value, label }` items |
 | `itemToInsertText?` | `(item: Item, trigger: string) => string` | — | Text that replaces the trigger and the query; the trigger, the item text and a space by default |
 | `filter?` | `((item: Item, query: string) => boolean) \| null` | — | Custom match; `null` shows every item, for suggestions filtered on the server |
 | `name?` | `string` | — | Identifies the input when a form is submitted |
-| `disabled?` | `boolean` | — | — |
-| `readOnly?` | `boolean` | — | — |
-| `required?` | `boolean` | — | — |
-| `children?` | `React.ReactNode` | — | — |
+| `disabled?` | `boolean` | — | Disables the menu and its input |
+| `readOnly?` | `boolean` | — | Keeps the text from being edited and the menu closed |
+| `required?` | `boolean` | — | Requires text before a form can be submitted |
+| `children?` | `React.ReactNode` | — | TriggerMenuInput and TriggerMenuContent |
 
 ### TriggerMenuInput
 
-Extends: `React.ComponentProps<typeof BaseAutocomplete.Input>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Autocomplete.Input](https://base-ui.com/react/components/autocomplete.md).
 
 ### TriggerMenuContent
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### TriggerMenuList
 
-Extends: `React.ComponentProps<typeof AutocompleteList>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [AutocompleteList](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/autocomplete.md).
 
 ### TriggerMenuItem
 
-Extends: `React.ComponentProps<typeof AutocompleteItem>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [AutocompleteItem](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/autocomplete.md).
 
 ### TriggerMenuEmpty
 
-Extends: `React.ComponentProps<typeof AutocompleteEmpty>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [AutocompleteEmpty](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/autocomplete.md).
 
 ### TriggerMenuStatus
 
-Extends: `React.ComponentProps<typeof BaseAutocomplete.Status>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Autocomplete.Status](https://base-ui.com/react/components/autocomplete.md).
 
 ### TriggerMenuGroup
 
-Extends: `React.ComponentProps<typeof AutocompleteGroup>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [AutocompleteGroup](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/autocomplete.md).
 
 ### TriggerMenuLabel
 
-Extends: `React.ComponentProps<typeof AutocompleteLabel>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [AutocompleteLabel](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/autocomplete.md).
 
 ### TriggerMenuSeparator
 
-Extends: `React.ComponentProps<typeof AutocompleteSeparator>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [AutocompleteSeparator](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/autocomplete.md).
 
 ### TriggerMenuCollection
 
-Extends: `React.ComponentProps<typeof AutocompleteCollection>`
+Also takes the props of [AutocompleteCollection](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/autocomplete.md).
 
-Inherits standard Base UI / HTML element props.
+### Types
 
-### Supporting Types
+**`TriggerMenuTrigger`**
 
-#### `TriggerMenuTrigger`
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `char` | `string` | Yes | Character that opens the menu, such as `@` |
+| `items` | `readonly Item[] \| readonly { items: readonly Item[] }[]` | Yes | Suggestions, or groups shaped `{ value, items }`. With `{ value, label }` items, `label` is matched and inserted |
+| `position` | `'word' \| 'line'` | No | Where the character counts: at the start of a `word`, or only at the start of a `line` |
 
-| Property | Type | Required |
-| --- | --- | --- |
-| `char` | `string` | Yes |
-| `items` | `readonly Item[] \| readonly { items: readonly Item[] }[]` | Yes |
-| `position` | `'word' \| 'line'` | No |
+**`TriggerMenuQuery`**
 
-#### `TriggerMenuQuery`
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `trigger` | `string` | Yes | Character that opened the menu |
+| `query` | `string` | Yes | Text typed after it |
 
-| Property | Type | Required |
-| --- | --- | --- |
-| `trigger` | `string` | Yes |
-| `query` | `string` | Yes |
+**`TriggerMatch`**
 
-#### `TriggerMatch`
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `start` | `number` | Yes | Index of the trigger character in the text |
 
-| Property | Type | Required |
-| --- | --- | --- |
-| `start` | `number` | Yes |
+**`TriggerMenuContextValue`**
 
-#### `TriggerMenuContextValue`
-
-| Property | Type | Required |
+| Field | Type | Required |
 | --- | --- | --- |
 | `open` | `boolean` | Yes |
 | `inputRef` | `React.RefObject<HTMLTextAreaElement \| null>` | Yes |
 | `pressedItemRef` | `React.RefObject<unknown>` | Yes |
 | `anchor` | `AutocompleteContentProps['anchor']` | Yes |
-| `onCaretMove` | `() => void` | Yes |
+| `onCaretMove` | `(event: React.SyntheticEvent) => void` | Yes |
 
-### Data Attributes (Base UI State)
+- `TriggerMenuChangeEventDetails` = `BaseAutocomplete.Root.ChangeEventDetails`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -162,462 +385,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--glaze-shadow-overlay`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
-import { cn } from 'cn'
-import {
-  AutocompleteCollection,
-  AutocompleteContent,
-  AutocompleteEmpty,
-  AutocompleteGroup,
-  AutocompleteItem,
-  AutocompleteLabel,
-  AutocompleteList,
-  AutocompleteSeparator,
-  type AutocompleteContentProps,
-} from '@/components/ui/autocomplete'
-import { Textarea } from '@/components/ui/textarea'
-
-export type TriggerMenuChangeEventDetails = BaseAutocomplete.Root.ChangeEventDetails
-
-export interface TriggerMenuTrigger<Item> {
-  /** Character that opens the menu, such as `@` */
-  char: string
-  /** Suggestions, or groups shaped `{ value, items }`. With `{ value, label }` items, `label` is matched and inserted */
-  items: readonly Item[] | readonly { items: readonly Item[] }[]
-  /** Where the character counts: at the start of a `word`, or only at the start of a `line` */
-  position?: 'word' | 'line'
-}
-
-export interface TriggerMenuQuery {
-  /** Character that opened the menu */
-  trigger: string
-  /** Text typed after it */
-  query: string
-}
-
-export interface TriggerMenuProps<Item> {
-  /** Characters to watch for, each with its own suggestions */
-  triggers: readonly TriggerMenuTrigger<Item>[]
-  /** Text of the input */
-  value?: string
-  /** Initial text when uncontrolled */
-  defaultValue?: string
-  /** Called when the text changes, by typing or by a pick */
-  onValueChange?: (value: string, eventDetails: TriggerMenuChangeEventDetails) => void
-  /** Called when the menu opens or closes */
-  onOpenChange?: (open: boolean) => void
-  /** Called with the text after the trigger, and `null` when the menu closes; use it to load suggestions */
-  onQueryChange?: (query: TriggerMenuQuery | null) => void
-  /** Called after a suggestion is picked, such as to run a command */
-  onItemSelect?: (item: Item, trigger: string) => void
-  /** Text used to match and insert an item; not needed for strings or `{ value, label }` items */
-  itemToStringValue?: (item: Item) => string
-  /** Text that replaces the trigger and the query; the trigger, the item text and a space by default */
-  itemToInsertText?: (item: Item, trigger: string) => string
-  /** Custom match; `null` shows every item, for suggestions filtered on the server */
-  filter?: ((item: Item, query: string) => boolean) | null
-  /** Identifies the input when a form is submitted */
-  name?: string
-  disabled?: boolean
-  readOnly?: boolean
-  required?: boolean
-  children?: React.ReactNode
-}
-
-interface TriggerMatch extends TriggerMenuQuery {
-  /** Index of the trigger character in the text */
-  start: number
-}
-
-interface TriggerMenuContextValue {
-  open: boolean
-  inputRef: React.RefObject<HTMLTextAreaElement | null>
-  pressedItemRef: React.RefObject<unknown>
-  anchor: AutocompleteContentProps['anchor']
-  onCaretMove: () => void
-}
-
-const TriggerMenuContext = React.createContext<TriggerMenuContextValue | null>(null)
-
-function useTriggerMenuContext() {
-  const context = React.useContext(TriggerMenuContext)
-  if (!context) throw new Error('TriggerMenu parts must be used inside <TriggerMenu>.')
-  return context
-}
-
-// Not after a Latin letter, digit or symbol, so `a@b.com` and `https://` stay plain text.
-// Chinese and Japanese put no space before a mention, so any other script counts as a word start.
-const WORD_START = /^$|[\s([{"'<]$|[^\x00-\x7f]$/
-
-/** The trigger the caret is in, if any. */
-function findMatch(
-  text: string,
-  caret: number,
-  triggers: readonly TriggerMenuTrigger<unknown>[],
-): TriggerMatch | null {
-  const before = text.slice(0, caret)
-  let match: TriggerMatch | null = null
-  for (const { char, position = 'word' } of triggers) {
-    const start = before.lastIndexOf(char)
-    if (start < 0 || (match && start < match.start)) continue
-    const query = before.slice(start + char.length)
-    if (/\s/.test(query)) continue
-    const lead = before.slice(0, start)
-    const line = lead.slice(lead.lastIndexOf('\n') + 1)
-    if (position === 'line' ? line.trim() !== '' : !WORD_START.test(line)) continue
-    match = { trigger: char, query, start }
-  }
-  return match
-}
-
-const MIRRORED_STYLES = [
-  'direction',
-  'boxSizing',
-  'borderTopWidth',
-  'borderRightWidth',
-  'borderBottomWidth',
-  'borderLeftWidth',
-  'borderStyle',
-  'paddingTop',
-  'paddingRight',
-  'paddingBottom',
-  'paddingLeft',
-  'fontStyle',
-  'fontVariant',
-  'fontWeight',
-  'fontStretch',
-  'fontSize',
-  'fontFamily',
-  'lineHeight',
-  'letterSpacing',
-  'wordSpacing',
-  'tabSize',
-  'textAlign',
-  'textIndent',
-  'textTransform',
-] as const
-
-/** A textarea does not expose character positions, so lay the same text out in a hidden copy. */
-function getCharacterRect(input: HTMLTextAreaElement | HTMLInputElement, index: number) {
-  const computed = getComputedStyle(input)
-  const isSingleLine = input.tagName === 'INPUT'
-  const mirror = document.createElement('div')
-  for (const property of MIRRORED_STYLES) mirror.style[property] = computed[property]
-  Object.assign(mirror.style, {
-    position: 'fixed',
-    top: '0',
-    left: '0',
-    visibility: 'hidden',
-    // Leaves out the scrollbar, which also narrows the lines of the textarea
-    width: `${input.clientWidth + parseFloat(computed.borderLeftWidth) + parseFloat(computed.borderRightWidth)}px`,
-    boxSizing: 'border-box',
-    whiteSpace: isSingleLine ? 'pre' : 'pre-wrap',
-    overflowWrap: isSingleLine ? 'normal' : 'break-word',
-  })
-  mirror.textContent = input.value.slice(0, index)
-  const marker = document.createElement('span')
-  // The rest of the word decides where the line wraps
-  marker.textContent = input.value.slice(index) || '.'
-  mirror.append(marker)
-  document.body.append(mirror)
-  const left = marker.offsetLeft - input.scrollLeft
-  const top = marker.offsetTop - input.scrollTop
-  const height = parseFloat(computed.lineHeight) || parseFloat(computed.fontSize) * 1.4
-  mirror.remove()
-
-  const rect = input.getBoundingClientRect()
-  return isSingleLine
-    ? new DOMRect(rect.left + left, rect.top, 0, rect.height)
-    : new DOMRect(rect.left + left, rect.top + top, 0, height)
-}
-
-/** Replaces a range the way typing does, which keeps undo working and fires a normal input event. */
-function replaceText(input: HTMLTextAreaElement, start: number, end: number, text: string) {
-  input.focus()
-  input.setSelectionRange(start, end)
-  const isReplaced = text
-    ? document.execCommand('insertText', false, text)
-    : document.execCommand('delete')
-  if (isReplaced) return
-  input.setRangeText(text, start, end, 'end')
-  input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: text }))
-}
-
-/**
- * Suggestions that open while typing after a character such as `@` or `/`, next to the text.
- * Renders no DOM. Built on Base UI Autocomplete, so focus stays in the input.
- */
-export function TriggerMenu<Item>({
-  triggers,
-  value: valueProp,
-  defaultValue = '',
-  onValueChange,
-  onOpenChange,
-  onQueryChange,
-  onItemSelect,
-  itemToStringValue,
-  itemToInsertText,
-  filter,
-  children,
-  ...props
-}: TriggerMenuProps<Item>) {
-  const inputRef = React.useRef<HTMLTextAreaElement | null>(null)
-  const pressedItemRef = React.useRef<unknown>(undefined)
-  const highlightedItemRef = React.useRef<Item | undefined>(undefined)
-  const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
-  const value = valueProp ?? uncontrolledValue
-
-  // Kept after closing, so the list doesn't change while it fades out
-  const [match, setMatch] = React.useState<TriggerMatch | null>(null)
-  const [isOpen, setIsOpen] = React.useState(false)
-  // Start of a trigger the user closed; it stays closed until they leave it
-  const dismissedStartRef = React.useRef<number | null>(null)
-  const queryRef = React.useRef<TriggerMatch | null>(null)
-
-  // The text can change from outside, such as when a form is sent
-  const isMatchInText =
-    match !== null &&
-    value.startsWith(match.trigger + match.query, match.start)
-  const open = isOpen && isMatchInText && !props.disabled && !props.readOnly
-
-  const { contains } = BaseAutocomplete.useFilter()
-  const activeTrigger = triggers.find((trigger) => trigger.char === match?.trigger)
-  const query = match?.query ?? ''
-
-  function getItemText(item: Item): string {
-    if (itemToStringValue) return itemToStringValue(item)
-    if (item !== null && typeof item === 'object') {
-      const { label, value: itemValue } = item as { label?: unknown; value?: unknown }
-      return String(label ?? itemValue ?? '')
-    }
-    return String(item)
-  }
-
-  function updateMatch(next: TriggerMatch | null) {
-    if (next?.start !== dismissedStartRef.current) dismissedStartRef.current = null
-    const active = dismissedStartRef.current === null ? next : null
-    const previous = queryRef.current
-    queryRef.current = active
-    if (active) setMatch(active)
-    setIsOpen(active !== null)
-    if (previous?.trigger !== active?.trigger || previous?.query !== active?.query) {
-      onQueryChange?.(active && { trigger: active.trigger, query: active.query })
-    }
-    if ((previous === null) !== (active === null)) onOpenChange?.(active !== null)
-  }
-
-  function close() {
-    dismissedStartRef.current = queryRef.current?.start ?? null
-    updateMatch(queryRef.current)
-  }
-
-  function pickItem(item: Item) {
-    const input = inputRef.current
-    const active = queryRef.current
-    if (!input || !active) return
-    const end = active.start + active.trigger.length + active.query.length
-    const text =
-      itemToInsertText?.(item, active.trigger) ?? `${active.trigger}${getItemText(item)} `
-    close()
-    replaceText(input, active.start, end, text)
-    onItemSelect?.(item, active.trigger)
-  }
-
-  const start = match?.start ?? 0
-  const anchor = React.useCallback(() => {
-    const input = inputRef.current
-    if (!input) return null
-    return {
-      contextElement: input,
-      getBoundingClientRect: () => getCharacterRect(input, start),
-    }
-  }, [start])
-
-  const context: TriggerMenuContextValue = {
-    open,
-    inputRef,
-    pressedItemRef,
-    anchor,
-    onCaretMove() {
-      const input = inputRef.current
-      // Moving the caret can leave a trigger but never opens one; only typing does
-      if (!input || !queryRef.current) return
-      const next =
-        input.selectionStart === input.selectionEnd
-          ? findMatch(input.value, input.selectionStart, triggers)
-          : null
-      updateMatch(next?.start === queryRef.current.start ? next : null)
-    },
-  }
-
-  return (
-    <TriggerMenuContext.Provider value={context}>
-      <BaseAutocomplete.Root<Item>
-        {...props}
-        items={(activeTrigger?.items ?? []) as readonly Item[]}
-        itemToStringValue={getItemText}
-        filter={
-          filter === null
-            ? null
-            : (item) => (filter ? filter(item, query) : contains(item, query, getItemText))
-        }
-        autoHighlight="always"
-        value={value}
-        onValueChange={(next, eventDetails) => {
-          // Base UI would fill the whole input with the item; only the trigger is replaced here
-          if (eventDetails.reason === 'item-press') {
-            const item = (pressedItemRef.current ?? highlightedItemRef.current) as Item | undefined
-            pressedItemRef.current = undefined
-            if (item !== undefined) pickItem(item)
-            return
-          }
-          onValueChange?.(next, eventDetails)
-          if (eventDetails.isCanceled) return
-          setUncontrolledValue(next)
-          updateMatch(findMatch(next, inputRef.current?.selectionStart ?? next.length, triggers))
-        }}
-        open={open}
-        onOpenChange={(nextOpen, eventDetails) => {
-          // Base UI asks to open on any typing; the text before the caret decides instead
-          if (nextOpen) {
-            if (!queryRef.current) eventDetails.cancel()
-          } else {
-            close()
-          }
-        }}
-        onItemHighlighted={(item) => {
-          highlightedItemRef.current = item
-        }}
-      >
-        {children}
-      </BaseAutocomplete.Root>
-    </TriggerMenuContext.Provider>
-  )
-}
-
-/** The text field, a Textarea by default. Use another one with `render={<AiPromptInputTextarea />}`. */
-export function TriggerMenuInput({
-  render = <Textarea />,
-  ref,
-  onKeyDown,
-  onSelect,
-  ...props
-}: React.ComponentProps<typeof BaseAutocomplete.Input>) {
-  const { open, inputRef, onCaretMove } = useTriggerMenuContext()
-  return (
-    <BaseAutocomplete.Input
-      data-slot="trigger-menu-input"
-      render={render}
-      ref={(node) => {
-        inputRef.current = node as HTMLTextAreaElement | null
-        if (typeof ref === 'function') return ref(node)
-        if (ref) ref.current = node
-      }}
-      onSelect={(event) => {
-        onSelect?.(event)
-        onCaretMove()
-      }}
-      onKeyDown={(event) => {
-        onKeyDown?.(event)
-        const { key, nativeEvent, currentTarget } = event
-        // Without a menu this is a plain text field, where Escape must not clear the text and
-        // Home and End go to the ends of the line. An IME also uses these keys itself.
-        if (!open || nativeEvent.isComposing || key === 'Home' || key === 'End') {
-          event.preventBaseUIHandler()
-          return
-        }
-        if (key === 'Tab' && !event.shiftKey) {
-          const highlighted = currentTarget.getAttribute('aria-activedescendant')
-          const item = highlighted && document.getElementById(highlighted)
-          if (item) {
-            event.preventDefault()
-            event.preventBaseUIHandler()
-            item.click()
-          }
-        }
-      }}
-      {...props}
-    />
-  )
-}
-
-/** Suggestion panel at the trigger character; positioning props (`side`, `align`, ...) go here directly. */
-export function TriggerMenuContent({ className, ...props }: AutocompleteContentProps) {
-  const { anchor } = useTriggerMenuContext()
-  return (
-    <AutocompleteContent
-      data-slot="trigger-menu-content"
-      align="start"
-      anchor={anchor}
-      className={cn('w-64', className)}
-      {...props}
-    />
-  )
-}
-
-export function TriggerMenuList(props: React.ComponentProps<typeof AutocompleteList>) {
-  return <AutocompleteList data-slot="trigger-menu-list" {...props} />
-}
-
-export function TriggerMenuItem({
-  value,
-  onClick,
-  className,
-  ...props
-}: React.ComponentProps<typeof AutocompleteItem>) {
-  const { pressedItemRef } = useTriggerMenuContext()
-  return (
-    <AutocompleteItem
-      data-slot="trigger-menu-item"
-      value={value}
-      onClick={(event) => {
-        onClick?.(event)
-        pressedItemRef.current = value
-      }}
-      className={cn('flex items-center gap-2 [&>svg]:shrink-0 [&>svg]:opacity-75', className)}
-      {...props}
-    />
-  )
-}
-
-/** Message shown when nothing matches. */
-export function TriggerMenuEmpty(props: React.ComponentProps<typeof AutocompleteEmpty>) {
-  return <AutocompleteEmpty data-slot="trigger-menu-empty" {...props} />
-}
-
-/** Message announced to screen readers, such as while suggestions load. */
-export function TriggerMenuStatus({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAutocomplete.Status>) {
-  return (
-    <BaseAutocomplete.Status
-      data-slot="trigger-menu-status"
-      className={cn('px-3 py-2 text-sm text-glaze-n600 empty:hidden', className)}
-      {...props}
-    />
-  )
-}
-
-export function TriggerMenuGroup(props: React.ComponentProps<typeof AutocompleteGroup>) {
-  return <AutocompleteGroup data-slot="trigger-menu-group" {...props} />
-}
-
-export function TriggerMenuLabel(props: React.ComponentProps<typeof AutocompleteLabel>) {
-  return <AutocompleteLabel data-slot="trigger-menu-label" {...props} />
-}
-
-export function TriggerMenuSeparator(props: React.ComponentProps<typeof AutocompleteSeparator>) {
-  return <AutocompleteSeparator data-slot="trigger-menu-separator" {...props} />
-}
-
-/** Renders the items of a group. */
-export function TriggerMenuCollection(props: React.ComponentProps<typeof AutocompleteCollection>) {
-  return <AutocompleteCollection {...props} />
-}
-```

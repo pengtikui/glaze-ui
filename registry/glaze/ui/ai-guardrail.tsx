@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Eye, EyeSlash, ShieldSlash, ShieldWarning } from '@phosphor-icons/react'
+import { EyeIcon, EyeSlashIcon, ShieldSlashIcon, ShieldWarningIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { StatusPill } from '@/components/ui/status-pill'
 import {
@@ -73,9 +73,9 @@ export function AiGuardrailHeader({
           style={{ backgroundColor: palette[100], color: palette[700] }}
         >
           {kind === 'policy' ? (
-            <ShieldSlash size={17} weight="duotone" />
+            <ShieldSlashIcon size={17} weight="duotone" />
           ) : (
-            <ShieldWarning size={17} weight="duotone" />
+            <ShieldWarningIcon size={17} weight="duotone" />
           )}
         </span>
         <div className="min-w-0">{children}</div>
@@ -175,7 +175,7 @@ export function AiRedactedText({
       data-slot="ai-redacted-text"
       data-revealed={revealed ? '' : undefined}
       className={cn(
-        'relative inline-flex items-center gap-1 rounded-[6px] px-1.5 py-0.5 align-baseline font-glaze-mono text-xs font-medium',
+        'relative inline-flex items-center gap-1 rounded-thumb px-1.5 py-0.5 align-baseline font-glaze-mono text-xs font-medium',
         revealed
           ? 'bg-glaze-peach-100 text-glaze-peach-900'
           : 'bg-glaze-n100 text-glaze-n700',
@@ -187,7 +187,7 @@ export function AiRedactedText({
       {!revealed && (
         <span
           aria-label={`已脱敏：${label}`}
-          className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[6px] bg-glaze-n100/90 text-2xs font-medium text-glaze-n700"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-thumb bg-glaze-n100/90 text-2xs font-medium text-glaze-n700"
         >
           [{label}]
         </span>
@@ -199,9 +199,9 @@ export function AiRedactedText({
           onClick={(event) =>
             setRevealed(!revealed, createChangeEventDetails('trigger-press', event))
           }
-          className="relative z-10 inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-full text-glaze-n600 hover:text-glaze-n900"
+          className="glaze-hit-area [--glaze-hit-size:32px] relative z-10 inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-full text-glaze-n600 hover:text-glaze-n900"
         >
-          {revealed ? <EyeSlash size={11} weight="bold" /> : <Eye size={11} weight="bold" />}
+          {revealed ? <EyeSlashIcon size={11} weight="bold" /> : <EyeIcon size={11} weight="bold" />}
         </button>
       )}
     </span>

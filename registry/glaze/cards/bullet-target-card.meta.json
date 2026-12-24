@@ -1,0 +1,13 @@
+{
+  "code": "W45",
+  "componentName": "BulletTargetCard",
+  "name": {
+    "zh": "目标子弹图",
+    "en": "Target Bullet Chart"
+  },
+  "slots": {
+    "zh": "多指标实绩 vs 目标线 · 优/良/差区间带",
+    "en": "Actual vs target markers across multiple metrics with range bands"
+  },
+  "domain": "charts"
+}

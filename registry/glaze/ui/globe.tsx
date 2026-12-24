@@ -381,7 +381,9 @@ export function GlobeMarker({ location, size = 0.03, hue, className, ...props }:
 }
 
 export interface GlobeArcProps {
+  /** Start of the line as `[latitude, longitude]` */
   from: GlobeLocation
+  /** End of the line as `[latitude, longitude]` */
   to: GlobeLocation
   /** Color of the line; the globe's `hue` when omitted */
   hue?: Hue

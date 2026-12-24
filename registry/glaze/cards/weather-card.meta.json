@@ -1,0 +1,13 @@
+{
+  "code": "S14",
+  "componentName": "WeatherCard",
+  "name": {
+    "zh": "天气",
+    "en": "Weather"
+  },
+  "slots": {
+    "zh": "城市 · 温度 · 体感湿度",
+    "en": "City · temperature · feels-like and humidity"
+  },
+  "domain": "life"
+}

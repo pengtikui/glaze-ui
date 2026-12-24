@@ -1,0 +1,13 @@
+{
+  "code": "W43",
+  "componentName": "WebhookRetryCard",
+  "name": {
+    "zh": "Webhook 重试",
+    "en": "Webhook Retry"
+  },
+  "slots": {
+    "zh": "端点地址 · 退避重试轴 · 失败码与重试按钮",
+    "en": "Endpoint URL · backoff retry timeline · error code and retry button"
+  },
+  "domain": "ops"
+}

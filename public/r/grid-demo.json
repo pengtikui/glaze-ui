@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grid-demo",
+  "type": "registry:component",
+  "title": "Grid examples",
+  "description": "Usage examples for Grid: basic usage; Tile sizes; Fixed columns.",
+  "registryDependencies": [
+    "@glaze/grid",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "examples",
+    "layout"
+  ],
+  "files": [
+    {
+      "path": "examples/grid/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/grid/usage.tsx",
+      "content": "import { Grid } from '@/components/ui/grid'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <Grid>\n      <Tile size=\"s\" tone=\"accent\">Devices online</Tile>\n      <Tile size=\"s\" tone=\"white\">Uptime</Tile>\n      <Tile size=\"w\" tone=\"white\">Orders this week</Tile>\n    </Grid>\n  )\n}\n"
+    },
+    {
+      "path": "examples/grid/tile-sizes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/grid/tile-sizes.tsx",
+      "content": "import { Grid } from '@/components/ui/grid'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <Grid>\n      <Tile size=\"l\" tone=\"ink\">2×2</Tile>\n      <Tile size=\"t\" tone=\"white\">1×2</Tile>\n      <Tile size=\"s\" tone=\"accent\">1×1</Tile>\n      <Tile size=\"s\" tone=\"white\">1×1</Tile>\n      <Tile size=\"f\" tone=\"white\">full width</Tile>\n    </Grid>\n  )\n}\n"
+    },
+    {
+      "path": "examples/grid/force-cols.tsx",
+      "type": "registry:component",
+      "target": "components/examples/grid/force-cols.tsx",
+      "content": "import { Grid } from '@/components/ui/grid'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <Grid className=\"glaze-grid-cols-2\">\n      <Tile tone=\"white\" className=\"p-5\">Used 68%</Tile>\n      <Tile tone=\"accent\" className=\"p-5\">Left 32%</Tile>\n    </Grid>\n  )\n}\n"
+    }
+  ]
+}

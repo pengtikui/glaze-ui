@@ -43,5 +43,6 @@
   "健康": "Healthy",
   "告警": "Alerts",
   "重置": "Reset",
-  "触发自动扩容": "Autoscaling triggered"
+  "触发自动扩容": "Autoscaling triggered",
+  "service}（\\${row.region}）": "service} (\\${row.region})"
 }

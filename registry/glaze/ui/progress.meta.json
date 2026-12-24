@@ -1,0 +1,64 @@
+{
+  "title": "Progress",
+  "cnTitle": "进度条",
+  "category": "feedback",
+  "kind": "base-ui",
+  "baseUiSlug": "progress",
+  "baseUiPackage": "@base-ui/react/progress",
+  "description": {
+    "zh": "线形、环形和多段进度条。",
+    "en": "Linear, circular, and segmented progress indicators."
+  },
+  "parts": [
+    "Progress",
+    "ProgressTrack",
+    "ProgressIndicator",
+    "ProgressLabel",
+    "ProgressValue",
+    "ProgressRing",
+    "SegmentedProgress"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-complete",
+      "zh": "进度达到 100%",
+      "en": "Present when progress reaches 100%"
+    },
+    {
+      "attr": "data-indeterminate",
+      "zh": "不确定进度态",
+      "en": "Present in indeterminate progress state"
+    }
+  ],
+  "cssVars": [
+    "--tile-track",
+    "--tile-accent"
+  ],
+  "whenToUse": [
+    {
+      "zh": "展示有明确起点和终点的任务进度（上传、构建、同步、导出），支持不确定加载态",
+      "en": "In-flight task progress with a clear start and end (upload, build, sync, export), including indeterminate mode"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "meter",
+      "zh": "展示静态配额、容量占用或健康评分而非进行中任务",
+      "en": "Static quota, capacity usage, or health score rather than an active task"
+    },
+    {
+      "slug": "radial-chart",
+      "zh": "需要环形进度或仪表盘视觉表现",
+      "en": "Circular progress rings or gauge visuals"
+    },
+    {
+      "slug": "skeleton",
+      "zh": "页面内容首次加载占位，不强调百分比",
+      "en": "Initial page loading placeholders where percentages are not emphasized"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { BowlFood, Bus, Export, House, MagnifyingGlass, Money, ShoppingBag, type Icon } from '@phosphor-icons/react'
+import { BowlFoodIcon, BusIcon, ExportIcon, HouseIcon, MagnifyingGlassIcon, MoneyIcon, ShoppingBagIcon, type Icon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
@@ -10,18 +10,22 @@ import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface FinanceTransactionListBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Heading above the list */
   title?: string
+  /** Transactions in display order; rows with the same day share a group heading */
   transactions?: AccountTransaction[]
+  /** Label, icon and color of each category, keyed by the category of a transaction */
   categories?: Record<string, TransactionCategory>
   /** Currency symbol before every amount */
   currency?: string
-  /** Called when a row is clicked */
+  /** Called with the transaction when its row is pressed */
   onTransactionSelect?: (transaction: AccountTransaction) => void
   /** Called with the visible rows; without it the export button is hidden */
   onExport?: (transactions: AccountTransaction[]) => void
 }
 
 export interface AccountTransaction {
+  /** Unique transaction id */
   id: string
   /** Group heading, such as a formatted date */
   day: string
@@ -38,8 +42,11 @@ export interface AccountTransaction {
 }
 
 export interface TransactionCategory {
+  /** Category name in the spending breakdown */
   label: string
+  /** Icon in front of the rows of this category */
   icon: Icon
+  /** Color of the icon and of the share in the breakdown */
   hue: Hue
 }
 
@@ -52,11 +59,11 @@ const DIRECTIONS: { value: Direction; label: string }[] = [
 ]
 
 const DEFAULT_CATEGORIES: Record<string, TransactionCategory> = {
-  food: { label: '餐饮', icon: BowlFood, hue: 'peach' },
-  shopping: { label: '购物', icon: ShoppingBag, hue: 'lilac' },
-  transport: { label: '交通', icon: Bus, hue: 'sky' },
-  home: { label: '居住', icon: House, hue: 'aqua' },
-  salary: { label: '工资', icon: Money, hue: 'mint' },
+  food: { label: '餐饮', icon: BowlFoodIcon, hue: 'peach' },
+  shopping: { label: '购物', icon: ShoppingBagIcon, hue: 'lilac' },
+  transport: { label: '交通', icon: BusIcon, hue: 'sky' },
+  home: { label: '居住', icon: HouseIcon, hue: 'aqua' },
+  salary: { label: '工资', icon: MoneyIcon, hue: 'mint' },
 }
 
 const DEFAULT_TRANSACTIONS: AccountTransaction[] = [
@@ -119,7 +126,7 @@ export function FinanceTransactionListBlock({
           <SegmentedControl size="sm" options={DIRECTIONS} value={direction} onValueChange={setDirection} aria-label="收支" />
           <InputGroup size="sm" className="w-full sm:w-44">
             <InputGroupAddon>
-              <MagnifyingGlass size={16} />
+              <MagnifyingGlassIcon size={16} />
             </InputGroupAddon>
             <InputGroupInput
               aria-label="搜索账单"
@@ -130,7 +137,7 @@ export function FinanceTransactionListBlock({
           </InputGroup>
           {onExport && (
             <Button size="sm" variant="secondary" onClick={() => onExport(visible)}>
-              <Export size={14} />
+              <ExportIcon size={14} />
               导出
             </Button>
           )}
@@ -143,7 +150,7 @@ export function FinanceTransactionListBlock({
               .filter((item) => item.day === day)
               .map((item) => {
                 const meta = categories[item.category]
-                const CategoryIcon = meta?.icon ?? Money
+                const CategoryIcon = meta?.icon ?? MoneyIcon
                 return (
                   <button
                     key={item.id}
@@ -210,7 +217,7 @@ export function FinanceTransactionListBlock({
               aria-pressed={category === item.id}
               onClick={() => setCategory(category === item.id ? null : item.id)}
               className={cn(
-                '-mx-2 flex h-10 cursor-pointer items-center gap-2.5 rounded-full px-2 text-sm outline-none transition-opacity hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                'glaze-hit-area -mx-2 flex h-10 cursor-pointer items-center gap-2.5 rounded-full px-2 text-sm outline-none transition-opacity hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                 category && category !== item.id && 'opacity-45',
               )}
             >

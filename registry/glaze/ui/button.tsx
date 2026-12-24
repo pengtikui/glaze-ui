@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Button as BaseButton } from '@base-ui/react/button'
-import { CircleNotch } from '@phosphor-icons/react'
+import { CircleNotchIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import type { Hue } from '@/lib/tokens'
 import { PRESS_CLASS, useIsPopupTrigger } from '@/lib/motion'
@@ -17,7 +17,9 @@ export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon'
 
 export interface ButtonProps
   extends Omit<React.ComponentProps<typeof BaseButton>, 'className'> {
+  /** Visual style of the button */
   variant?: ButtonVariant
+  /** Height: sm 32px, md 40px, lg 44px; icon is a 40px square */
   size?: ButtonSize
   /** Color of the `soft` variant */
   hue?: Hue
@@ -25,6 +27,7 @@ export interface ButtonProps
   pressScale?: boolean
   /** Shows a spinner in place of the content; keeps the width and focus, and ignores presses */
   loading?: boolean
+  /** Class names added to the root element */
   className?: string
 }
 
@@ -137,7 +140,7 @@ export function Button({
             aria-hidden="true"
             className="absolute inset-0 flex items-center justify-center"
           >
-            <CircleNotch size={SPINNER_SIZE[size]} weight="bold" className="animate-spin" />
+            <CircleNotchIcon size={SPINNER_SIZE[size]} weight="bold" className="animate-spin" />
           </span>
         </>
       ) : (

@@ -6,6 +6,7 @@ import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 export interface SwitchProps extends React.ComponentProps<typeof BaseSwitch.Root> {
   /** Background when on */
   hue?: Hue | 'ink'
+  /** Track size: sm 40×24px, md 48×28px */
   size?: 'sm' | 'md'
 }
 

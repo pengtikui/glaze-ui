@@ -1,0 +1,13 @@
+{
+  "code": "W20",
+  "componentName": "DeviceControlStripCard",
+  "name": {
+    "zh": "设备开关",
+    "en": "Device Switches"
+  },
+  "slots": {
+    "zh": "3 组可切换智能设备开关",
+    "en": "3 toggleable smart device switches"
+  },
+  "domain": "life"
+}

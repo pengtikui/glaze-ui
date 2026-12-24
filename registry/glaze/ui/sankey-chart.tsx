@@ -23,10 +23,15 @@ export interface SankeyLinkData {
 }
 
 export interface SankeyChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Nodes of the diagram */
   nodes: readonly SankeyNodeData[]
+  /** Flows between nodes; source and target are indexes into nodes */
   links: readonly SankeyLinkData[]
+  /** Card tone behind the chart, for matching text and grid colors */
   tone?: TileTone
+  /** Width of each node in px */
   nodeWidth?: number
+  /** Vertical gap between nodes of a column in px */
   nodePadding?: number
   /** `justify` moves end nodes to the right edge, `left` keeps each node at its own depth */
   align?: 'justify' | 'left'
@@ -34,9 +39,11 @@ export interface SankeyChartProps extends Omit<React.ComponentProps<'div'>, 'chi
   sort?: boolean
   /** Curvature of the links, from 0 (straight) to 1 */
   linkCurvature?: number
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
   /** Called with the node when it is clicked */
   onNodeClick?: (node: SankeyNodeData, index: number) => void
+  /** Formats the values next to nodes and in the tooltip */
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
 }
 

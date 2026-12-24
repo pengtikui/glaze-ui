@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { Check, FileCode, X } from '@phosphor-icons/react'
+import { CheckIcon, FileCodeIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { StatusPill, type StatusPillProps } from '@/components/ui/status-pill'
@@ -72,7 +72,7 @@ export function AiDiffReviewHeader({
       {...props}
     >
       <div className="flex min-w-0 items-center gap-2">
-        <FileCode size={15} weight="duotone" className="shrink-0 text-glaze-accent-700" />
+        <FileCodeIcon size={15} weight="duotone" className="shrink-0 text-glaze-accent-700" />
         <span className="truncate font-glaze-mono text-sm font-medium">{filePath}</span>
         {(additions !== undefined || deletions !== undefined) && (
           <span className="inline-flex items-center gap-1.5 font-glaze-mono text-xs font-medium tabular-nums">
@@ -201,7 +201,7 @@ export function AiDiffReviewReject({ className, children, ...props }: ButtonProp
     >
       {children ?? (
         <>
-          <X size={13} weight="bold" />
+          <XIcon size={13} weight="bold" />
           拒绝
         </>
       )}
@@ -222,7 +222,7 @@ export function AiDiffReviewAccept({ className, children, ...props }: ButtonProp
     >
       {children ?? (
         <>
-          <Check size={13} weight="bold" />
+          <CheckIcon size={13} weight="bold" />
           采纳
         </>
       )}

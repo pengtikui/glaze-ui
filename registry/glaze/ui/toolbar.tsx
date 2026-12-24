@@ -28,7 +28,7 @@ export function ToolbarButton({
     <BaseToolbar.Button
       data-slot="toolbar-button"
       className={cn(
-        'inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium outline-none',
+        'glaze-hit-area inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium outline-none',
         PRESS_CLASS,
         'text-glaze-n700 hover:bg-glaze-raised hover:text-glaze-n900',
         'aria-pressed:bg-glaze-inverse aria-pressed:text-glaze-on-inverse data-pressed:bg-glaze-inverse data-pressed:text-glaze-on-inverse',

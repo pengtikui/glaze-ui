@@ -1,0 +1,27 @@
+{
+  "exportName": "CommerceOrderFulfillmentBlock",
+  "title": {
+    "zh": "订单与物流履约",
+    "en": "Order & Shipment Fulfillment"
+  },
+  "category": "commerce",
+  "tone": "aqua",
+  "description": {
+    "zh": "多状态订单列表联动横向物流进度与右侧售后详情抽屉。",
+    "en": "Multi-status order list synced with horizontal shipment tracking and a refund detail drawer."
+  },
+  "highlights": [
+    {
+      "zh": "按发货/运输/签收/售后分段筛选",
+      "en": "Segmented filter for shipping, transit, delivered, and after-sales"
+    },
+    {
+      "zh": "选中订单实时同步物流节点进度",
+      "en": "Selecting an order syncs the shipment milestone tracker"
+    },
+    {
+      "zh": "抽屉内查看详情并处理退款申请",
+      "en": "Drawer for order inspection and refund processing"
+    }
+  ]
+}

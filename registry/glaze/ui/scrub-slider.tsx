@@ -19,8 +19,11 @@ export interface ScrubSliderProps
   size?: ScrubSliderSize
   /** Background: soft on white cards, white on the page background */
   surface?: ScrubSliderSurface
+  /** Class names added to the root element */
   className?: string
+  /** Inline styles merged into the root element */
   style?: React.CSSProperties
+  /** Ref to the root element */
   ref?: React.Ref<HTMLDivElement>
 }
 

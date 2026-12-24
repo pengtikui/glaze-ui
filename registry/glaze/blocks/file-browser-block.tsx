@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FilePdf, FileText, Image, MagnifyingGlass, UploadSimple } from '@phosphor-icons/react'
+import { FilePdfIcon, FileTextIcon, ImageIcon, MagnifyingGlassIcon, UploadSimpleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import FolderIcon from 'kubai-icons-react/icons/folder'
 import {
@@ -39,6 +39,9 @@ import {
   TreeViewItemContent,
   TreeViewItemTrigger,
 } from '@/components/ui/tree-view'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
+
+export type FileBrowserBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'input-change' | 'drop' | 'none'>
 
 export interface BrowserFile {
   /** Unique file ID */
@@ -68,14 +71,22 @@ export interface FileBrowserBlockProps
   title?: string
   /** Subtitle */
   subtitle?: string
-  /** Initial files */
+  /** Files in the browser; pass it together with onFilesChange to control the list */
   files?: BrowserFile[]
+  /** Files the browser starts with when it manages the list itself */
+  defaultFiles?: BrowserFile[]
+  /** Called with the next list when files are uploaded or deleted */
+  onFilesChange?: (files: BrowserFile[], eventDetails: FileBrowserBlockChangeEventDetails) => void
   /** Subfolders */
   folders?: BrowserFolder[]
   /** Default view mode */
   defaultView?: 'grid' | 'list'
+  /** Selected file IDs; pass it together with onSelectedIdsChange to control the selection */
+  selectedIds?: string[]
   /** File IDs selected by default */
   defaultSelectedIds?: string[]
+  /** Called with the next selection when a file is checked or unchecked, or the selection is cleared */
+  onSelectedIdsChange?: (selectedIds: string[], eventDetails: FileBrowserBlockChangeEventDetails) => void
   /** Called when a file upload completes */
   onUpload?: (added: BrowserFile[], rawFiles: File[]) => void
   /** Called when bulk download is clicked */
@@ -100,10 +111,14 @@ const DEFAULT_FILES: BrowserFile[] = [
 export function FileBrowserBlock({
   title = '全部文件',
   subtitle,
-  files: initialFiles = DEFAULT_FILES,
+  files: filesProp,
+  defaultFiles = DEFAULT_FILES,
   folders = DEFAULT_FOLDERS,
   defaultView = 'grid',
+  onFilesChange,
+  selectedIds,
   defaultSelectedIds,
+  onSelectedIdsChange,
   onUpload,
   onDownload,
   onDelete,
@@ -114,9 +129,15 @@ export function FileBrowserBlock({
   const [folder, setFolder] = React.useState('all')
   const [view, setView] = React.useState<'grid' | 'list'>(defaultView)
   const [query, setQuery] = React.useState('')
-  const [files, setFiles] = React.useState<BrowserFile[]>(initialFiles)
-  const [selected, setSelected] = React.useState<string[]>(
-    () => defaultSelectedIds ?? (initialFiles === DEFAULT_FILES ? ['f1'] : []),
+  const [files, setFiles] = useControllableState<BrowserFile[], FileBrowserBlockChangeEventDetails>(
+    filesProp,
+    defaultFiles,
+    onFilesChange,
+  )
+  const [selected, setSelected] = useControllableState<string[], FileBrowserBlockChangeEventDetails>(
+    selectedIds,
+    defaultSelectedIds ?? (files === DEFAULT_FILES ? ['f1'] : []),
+    onSelectedIdsChange,
   )
   const [showUpload, setShowUpload] = React.useState(false)
 
@@ -131,14 +152,19 @@ export function FileBrowserBlock({
     return true
   })
 
-  const toggleSelect = (id: string) => {
-    setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+  const toggleSelect = (id: string, event: Event | React.SyntheticEvent) => {
+    setSelected(
+      selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id],
+      createChangeEventDetails('item-press', event),
+    )
   }
 
+  const clearSelection = (event: React.MouseEvent) => setSelected([], createChangeEventDetails('item-press', event))
+
   const renderIcon = (kind: BrowserFile['kind']) => {
-    if (kind === 'pdf') return <FilePdf size={18} weight="duotone" className="text-glaze-coral-700" />
-    if (kind === 'image') return <Image size={18} weight="duotone" className="text-glaze-sky-700" />
-    return <FileText size={18} weight="duotone" className="text-glaze-periwinkle-700" />
+    if (kind === 'pdf') return <FilePdfIcon size={18} weight="duotone" className="text-glaze-coral-700" />
+    if (kind === 'image') return <ImageIcon size={18} weight="duotone" className="text-glaze-sky-700" />
+    return <FileTextIcon size={18} weight="duotone" className="text-glaze-periwinkle-700" />
   }
 
   return (
@@ -167,13 +193,13 @@ export function FileBrowserBlock({
                 )}
               </BreadcrumbList>
             </Breadcrumb>
-            {subtitle && <span className="text-[12px] text-glaze-n600">{subtitle}</span>}
+            {subtitle && <span className="text-xs text-glaze-n600">{subtitle}</span>}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <InputGroup className="w-48">
               <InputGroupAddon>
-                <MagnifyingGlass size={15} />
+                <MagnifyingGlassIcon size={15} />
               </InputGroupAddon>
               <InputGroupInput
                 value={query}
@@ -191,7 +217,7 @@ export function FileBrowserBlock({
               ]}
             />
             <Button size="sm" variant="primary" onClick={() => setShowUpload((s) => !s)}>
-              <UploadSimple size={14} weight="bold" />
+              <UploadSimpleIcon size={14} weight="bold" />
               <span>上传</span>
             </Button>
           </div>
@@ -200,7 +226,7 @@ export function FileBrowserBlock({
         {showUpload && (
           <FileUpload
             multiple
-            onValueChange={(uploaded) => {
+            onValueChange={(uploaded, eventDetails) => {
               if (uploaded.length === 0) return
               const targetFolder = folder === 'all' ? (folders[0]?.id ?? 'design') : folder
               const added: BrowserFile[] = uploaded.map((file, i) => ({
@@ -215,7 +241,8 @@ export function FileBrowserBlock({
                 size: `${Math.max(1, Math.round(file.size / 1024))} KB`,
                 updatedAt: '刚刚',
               }))
-              setFiles((prev) => [...added, ...prev])
+              const reason = eventDetails.reason === 'drop' ? 'drop' : 'input-change'
+              if (!setFiles([...added, ...files], createChangeEventDetails(reason, eventDetails.event))) return
               setShowUpload(false)
               onUpload?.(added, uploaded)
               toast({ title: `已添加 ${added.length} 个文件`, status: 'normal' })
@@ -261,7 +288,7 @@ export function FileBrowserBlock({
                   return (
                     <div
                       key={file.id}
-                      onClick={() => toggleSelect(file.id)}
+                      onClick={(event) => toggleSelect(file.id, event)}
                       className="flex cursor-pointer flex-col gap-3 rounded-inner bg-glaze-n25 p-3.5 transition-colors hover:bg-glaze-n50"
                     >
                       <div className="flex items-center justify-between">
@@ -270,16 +297,16 @@ export function FileBrowserBlock({
                         </span>
                         <Checkbox
                           checked={checked}
-                          onCheckedChange={() => toggleSelect(file.id)}
+                          onCheckedChange={(_, eventDetails) => toggleSelect(file.id, eventDetails.event)}
                           onClick={(e) => e.stopPropagation()}
                           aria-label={`选择 ${file.name}`}
                         />
                       </div>
                       <div className="min-w-0">
-                        <div className="truncate text-[13px] font-semibold text-glaze-n900">
+                        <div className="truncate text-sm font-semibold text-glaze-n900">
                           {file.name}
                         </div>
-                        <div className="mt-0.5 text-[12px] text-glaze-n600">
+                        <div className="mt-0.5 text-xs text-glaze-n600">
                           {file.size} · {file.updatedAt}
                         </div>
                       </div>
@@ -294,22 +321,22 @@ export function FileBrowserBlock({
                   return (
                     <div
                       key={file.id}
-                      onClick={() => toggleSelect(file.id)}
+                      onClick={(event) => toggleSelect(file.id, event)}
                       className="flex cursor-pointer items-center justify-between gap-3 rounded-control bg-glaze-n25 px-3.5 py-2.5 transition-colors hover:bg-glaze-n50"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <Checkbox
                           checked={checked}
-                          onCheckedChange={() => toggleSelect(file.id)}
+                          onCheckedChange={(_, eventDetails) => toggleSelect(file.id, eventDetails.event)}
                           onClick={(e) => e.stopPropagation()}
                           aria-label={`选择 ${file.name}`}
                         />
                         {renderIcon(file.kind)}
-                        <span className="truncate text-[13px] font-semibold text-glaze-n900">
+                        <span className="truncate text-sm font-semibold text-glaze-n900">
                           {file.name}
                         </span>
                       </div>
-                      <div className="flex shrink-0 items-center gap-3 font-glaze-mono text-[12px] text-glaze-n600">
+                      <div className="flex shrink-0 items-center gap-3 font-glaze-mono text-xs text-glaze-n600">
                         <span>{file.size}</span>
                         <span>{file.updatedAt}</span>
                       </div>
@@ -327,11 +354,11 @@ export function FileBrowserBlock({
             <Button
               size="sm"
               variant="dark-surface"
-              onClick={() => {
+              onClick={(event) => {
                 const selectedSet = new Set(selected)
                 onDownload?.(files.filter((f) => selectedSet.has(f.id)))
                 toast({ title: `正在打包下载 ${selected.length} 个文件`, status: 'info' })
-                setSelected([])
+                clearSelection(event)
               }}
             >
               下载
@@ -339,18 +366,19 @@ export function FileBrowserBlock({
             <Button
               size="sm"
               variant="dark-on-coral"
-              onClick={() => {
+              onClick={(event) => {
                 const del = new Set(selected)
                 const deletedIds = [...del]
-                setFiles((prev) => prev.filter((f) => !del.has(f.id)))
-                setSelected([])
+                const kept = files.filter((f) => !del.has(f.id))
+                if (!setFiles(kept, createChangeEventDetails('item-press', event))) return
+                clearSelection(event)
                 onDelete?.(deletedIds)
                 toast({ title: `已删除 ${del.size} 个文件`, status: 'warning' })
               }}
             >
               删除
             </Button>
-            <ActionBarDismiss onClick={() => setSelected([])}>取消</ActionBarDismiss>
+            <ActionBarDismiss onClick={clearSelection}>取消</ActionBarDismiss>
           </ActionBarActions>
         </ActionBar>
       </Tile>

@@ -1,0 +1,44 @@
+{
+  "title": "AiVoice",
+  "cnTitle": "AI 语音交互",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "五态形变语音球体、实时声波条与语音字幕。",
+    "en": "Five-state voice orb, live audio level bars, and speech captions."
+  },
+  "parts": [
+    "AiVoiceOrb",
+    "AiVoiceBar",
+    "AiVoiceBarLabel",
+    "AiVoiceBarWaveform",
+    "AiVoiceBarDuration",
+    "AiVoiceBarStop",
+    "AiVoiceCaption"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-state",
+      "zh": "语音状态（idle | connecting | listening | thinking | speaking）",
+      "en": "Voice state (idle | connecting | listening | thinking | speaking)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "语音输入/实时语音对话的录音波形条、状态徽章与麦克风控制",
+      "en": "Recording waveform bars, live status badge, and mic controls for voice input or real-time voice chat"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "ai-prompt-input",
+      "zh": "以键盘文字与附件输入为主的对话框",
+      "en": "Keyboard text and file-attachment chat composer"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启「减少动态效果」时停止波形跳动与脉冲环，保持静态电平条",
+    "en": "Stops the waveform and pulse rings and shows static level bars when the system asks for reduced motion"
+  }
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Check, LockSimple, LockSimpleOpen, Shuffle } from '@phosphor-icons/react'
+import { CheckIcon, LockSimpleIcon, LockSimpleOpenIcon, ShuffleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -83,7 +83,7 @@ export function PaletteStripCard({
               onClick={() => setLocked(lock ? locked.filter((item) => item !== i) : [...locked, i])}
               className="flex h-12 cursor-pointer items-center justify-center opacity-50 outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-inset aria-pressed:opacity-100"
             >
-              {lock ? <LockSimple size={16} weight="fill" /> : <LockSimpleOpen size={16} />}
+              {lock ? <LockSimpleIcon size={16} weight="fill" /> : <LockSimpleOpenIcon size={16} />}
             </button>
             <button
               type="button"
@@ -92,14 +92,14 @@ export function PaletteStripCard({
               className="flex flex-1 cursor-pointer items-end justify-center pb-5 outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-inset"
             >
               <span className="flex h-5 items-center font-glaze-mono text-xs font-medium [writing-mode:vertical-rl] sm:h-auto sm:[writing-mode:horizontal-tb]">
-                {copied === i ? <Check size={16} weight="bold" aria-label="已复制" /> : color.replace('#', '')}
+                {copied === i ? <CheckIcon size={16} weight="bold" aria-label="已复制" /> : color.replace('#', '')}
               </span>
             </button>
           </div>
         )
       })}
       <Button size="icon" aria-label="换一组" onClick={shuffle} className="absolute inset-0 m-auto">
-        <Shuffle size={18} />
+        <ShuffleIcon size={18} />
       </Button>
     </Tile>
   )

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable-demo",
+  "type": "registry:component",
+  "title": "Resizable examples",
+  "description": "Usage examples for Resizable: basic usage; Handle styles; Vertical split; Collapsible panel; Snap points; Drag preview line; Persisted layout; Inbox; Locked handle and pixel sizes.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/resizable",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "examples",
+    "layout"
+  ],
+  "files": [
+    {
+      "path": "examples/resizable/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/resizable/usage.tsx",
+      "content": "import {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n} from '@/components/ui/resizable'\n\nexport function WorkspaceExample() {\n  return (\n    <div className=\"h-[340px] w-full overflow-hidden rounded-tile bg-glaze-n0\">\n      <ResizablePanelGroup orientation=\"horizontal\">\n        <ResizablePanel defaultSize=\"26%\" minSize=\"18%\" maxSize=\"42%\">\n          {/* File tree */}\n        </ResizablePanel>\n        <ResizableHandle withHandle />\n        <ResizablePanel defaultSize=\"74%\" minSize=\"40%\">\n          <ResizablePanelGroup orientation=\"vertical\">\n            <ResizablePanel defaultSize=\"66%\" minSize=\"35%\">\n              {/* Editor */}\n            </ResizablePanel>\n            <ResizableHandle withHandle />\n            <ResizablePanel defaultSize=\"34%\" minSize=\"22%\">\n              {/* Terminal output */}\n            </ResizablePanel>\n          </ResizablePanelGroup>\n        </ResizablePanel>\n      </ResizablePanelGroup>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/resizable/handle-variants.tsx",
+      "type": "registry:component",
+      "target": "components/examples/resizable/handle-variants.tsx",
+      "content": "import {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n} from '@/components/ui/resizable'\nimport { Tile } from '@/components/ui/tile'\n\nexport function GapTilesExample() {\n  return (\n    <div className=\"h-[210px] w-full\">\n      <ResizablePanelGroup orientation=\"horizontal\">\n        <ResizablePanel defaultSize=\"38%\" minSize=\"22%\">\n          <Tile tone=\"accent\" className=\"h-full min-h-0\">Orders</Tile>\n        </ResizablePanel>\n        <ResizableHandle variant=\"gap\" />\n        <ResizablePanel defaultSize=\"62%\" minSize=\"30%\">\n          <Tile tone=\"white\" className=\"h-full min-h-0\">Revenue</Tile>\n        </ResizablePanel>\n      </ResizablePanelGroup>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/resizable/vertical-split.tsx",
+      "type": "registry:component",
+      "target": "components/examples/resizable/vertical-split.tsx",
+      "content": "import {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n} from '@/components/ui/resizable'\n\nexport function VerticalSplitExample() {\n  return (\n    <div className=\"h-[310px] w-full overflow-hidden rounded-tile bg-glaze-n0\">\n      <ResizablePanelGroup orientation=\"vertical\">\n        <ResizablePanel defaultSize=\"48%\" minSize=\"26%\">\n          {/* SQL editor */}\n        </ResizablePanel>\n        <ResizableHandle withHandle />\n        <ResizablePanel defaultSize=\"52%\" minSize=\"26%\">\n          {/* Results table */}\n        </ResizablePanel>\n      </ResizablePanelGroup>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/resizable/collapsible-sidebar.tsx",
+      "type": "registry:component",
+      "target": "components/examples/resizable/collapsible-sidebar.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n  useGroupRef,\n  usePanelRef,\n} from '@/components/ui/resizable'\n\nexport function CollapsibleExample() {\n  const groupRef = useGroupRef()\n  const sidebarRef = usePanelRef()\n\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <div className=\"flex gap-2\">\n        <Button\n          size=\"sm\"\n          variant=\"secondary\"\n          onClick={() =>\n            sidebarRef.current?.isCollapsed()\n              ? sidebarRef.current.expand()\n              : sidebarRef.current?.collapse()\n          }\n        >\n          Hide sidebar\n        </Button>\n        <Button\n          size=\"sm\"\n          variant=\"ghost\"\n          onClick={() => groupRef.current?.setLayout({ nav: 28, content: 72 })}\n        >\n          Reset\n        </Button>\n      </div>\n      <div className=\"h-[240px] overflow-hidden rounded-tile bg-glaze-n0\">\n        <ResizablePanelGroup groupRef={groupRef} orientation=\"horizontal\">\n          <ResizablePanel\n            id=\"nav\"\n            panelRef={sidebarRef}\n            defaultSize=\"28%\"\n            minSize=\"18%\"\n            maxSize=\"45%\"\n            collapsible\n            collapsedSize=\"7%\"\n          >\n            {/* Nav items */}\n          </ResizablePanel>\n          <ResizableHandle withHandle />\n          <ResizablePanel id=\"content\" defaultSize=\"72%\" minSize=\"40%\">\n            {/* Main content */}\n          </ResizablePanel>\n        </ResizablePanelGroup>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/resizable/snap-sizes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/resizable/snap-sizes.tsx",
+      "content": "import {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n} from '@/components/ui/resizable'\n\nexport function SnapViewportExample() {\n  return (\n    <div className=\"h-[210px] overflow-hidden rounded-tile bg-glaze-n0\">\n      <ResizablePanelGroup orientation=\"horizontal\" snapBehavior=\"on-drag\">\n        <ResizablePanel\n          id=\"stage\"\n          defaultSize=\"55%\"\n          minSize=\"35%\"\n          maxSize=\"90%\"\n          snapSizes={['35%', '55%', '75%', '90%']}\n        >\n          {/* Preview */}\n        </ResizablePanel>\n        <ResizableHandle withHandle />\n        <ResizablePanel id=\"backdrop\" defaultSize=\"45%\" minSize=\"10%\">\n          {/* Empty space */}\n        </ResizablePanel>\n      </ResizablePanelGroup>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/resizable/deferred-preview.tsx",
+      "type": "registry:component",
+      "target": "components/examples/resizable/deferred-preview.tsx",
+      "content": "import {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n  ResizableSeparatorOverlay,\n} from '@/components/ui/resizable'\n\nexport function DeferredPreviewExample() {\n  return (\n    <div className=\"h-[200px] overflow-hidden rounded-tile bg-glaze-n0\">\n      <ResizablePanelGroup\n        orientation=\"horizontal\"\n        resizePreviewMode=\"separator\"\n        onLayoutChanged={(layout, meta) => {\n          if (meta.isUserInteraction) console.log('Committed:', layout)\n        }}\n      >\n        <ResizableSeparatorOverlay className=\"w-1\" />\n        <ResizablePanel id=\"left\" defaultSize=\"45%\" minSize=\"25%\">\n          {/* Chart */}\n        </ResizablePanel>\n        <ResizableHandle withHandle />\n        <ResizablePanel id=\"right\" defaultSize=\"55%\" minSize=\"25%\">\n          {/* Table */}\n        </ResizablePanel>\n      </ResizablePanelGroup>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/resizable/layout-persistence.tsx",
+      "type": "registry:component",
+      "target": "components/examples/resizable/layout-persistence.tsx",
+      "content": "import {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n  useDefaultLayout,\n} from '@/components/ui/resizable'\n\nexport function PersistedLayoutExample() {\n  const { defaultLayout, onLayoutChanged } = useDefaultLayout({\n    id: 'my-dashboard-split',\n    storage: typeof window !== 'undefined' ? window.localStorage : undefined,\n  })\n\n  return (\n    <div className=\"h-[190px] overflow-hidden rounded-tile bg-glaze-n0\">\n      <ResizablePanelGroup\n        orientation=\"horizontal\"\n        defaultLayout={defaultLayout}\n        onLayoutChanged={onLayoutChanged}\n      >\n        <ResizablePanel id=\"colA\" defaultSize=\"25%\" minSize=\"15%\" />\n        <ResizableHandle variant=\"pill\" />\n        <ResizablePanel id=\"colB\" defaultSize=\"50%\" minSize=\"25%\" />\n        <ResizableHandle variant=\"pill\" />\n        <ResizablePanel id=\"colC\" defaultSize=\"25%\" minSize=\"15%\" />\n      </ResizablePanelGroup>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/resizable/mail-workbench.tsx",
+      "type": "registry:component",
+      "target": "components/examples/resizable/mail-workbench.tsx",
+      "content": "import {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n} from '@/components/ui/resizable'\n\nexport function MailWorkbench() {\n  return (\n    <div className=\"h-[290px] overflow-hidden rounded-tile bg-glaze-n0\">\n      <ResizablePanelGroup orientation=\"horizontal\">\n        <ResizablePanel id=\"mail-list\" defaultSize=\"38%\" minSize=\"28%\" maxSize=\"52%\">\n          {/* Message list */}\n        </ResizablePanel>\n        <ResizableHandle withHandle />\n        <ResizablePanel id=\"mail-detail\" defaultSize=\"62%\" minSize=\"42%\">\n          {/* Message preview */}\n        </ResizablePanel>\n      </ResizablePanelGroup>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/resizable/disabled-and-pixel-size.tsx",
+      "type": "registry:component",
+      "target": "components/examples/resizable/disabled-and-pixel-size.tsx",
+      "content": "import {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n} from '@/components/ui/resizable'\n\nexport function DisabledAndPixelExample() {\n  return (\n    <div className=\"h-44 overflow-hidden rounded-tile bg-glaze-n0\">\n      <ResizablePanelGroup orientation=\"horizontal\">\n        <ResizablePanel id=\"fixed-nav\" defaultSize={180} minSize={140} maxSize={240}>\n          Locked\n        </ResizablePanel>\n        <ResizableHandle withHandle disabled />\n        <ResizablePanel id=\"flex-main\" minSize=\"30%\">\n          Workspace\n        </ResizablePanel>\n        <ResizableHandle withHandle />\n        <ResizablePanel id=\"flex-side\" defaultSize=\"30%\" minSize=\"20%\">\n          Properties\n        </ResizablePanel>\n      </ResizablePanelGroup>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

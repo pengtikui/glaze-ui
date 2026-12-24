@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Backspace, LockKey, LockKeyOpen } from '@phosphor-icons/react'
+import { BackspaceIcon, LockKeyIcon, LockKeyOpenIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
@@ -66,7 +66,7 @@ export function KeypadCard({
     >
       <div className="flex flex-col items-center gap-4">
         <span className="flex items-center gap-2 text-base font-semibold" aria-live="polite">
-          {state === 'open' ? <LockKeyOpen size={18} weight="fill" /> : <LockKey size={18} weight="fill" />}
+          {state === 'open' ? <LockKeyOpenIcon size={18} weight="fill" /> : <LockKeyIcon size={18} weight="fill" />}
           {state === 'open' ? '已开门' : state === 'wrong' ? '密码不对' : name}
         </span>
         <span
@@ -90,7 +90,7 @@ export function KeypadCard({
           0
         </button>
         <button type="button" aria-label="删除" className={cn(key, 'bg-transparent')} onClick={() => setCode(code.slice(0, -1))}>
-          <Backspace size={24} />
+          <BackspaceIcon size={24} />
         </button>
       </div>
     </Tile>

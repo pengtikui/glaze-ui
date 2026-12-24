@@ -1,70 +1,155 @@
 ---
 title: Using Glaze with AI
 navLabel: AI Agent
-description: Documentation endpoints, agent rules, and MCP setup for Codex, Claude Code, and other coding agents.
+description: The skill, rules file, checker, and documentation endpoints for Codex, Claude Code, and other coding agents.
 order: 4
 interactiveWidget: ai-endpoints
 ---
 
-## Install the Agent Skill (Recommended)
+Everything an agent reads is English and comes out of the build: the skill, the rules file, one page per item, and the source and examples in the registry.
 
-Install the official Glaze Agent Skill so your coding agent has the compact full catalog, top-down routing protocol, and multi-tone Bento color recipes locally — no external URL fetches required:
+## Install the Agent Skill (Recommended)
 
 ```bash
 npx skills add pengtikui/glaze-ui
 ```
 
-This bundles `SKILL.md` together with auto-synced `references/{catalog-compact,selection-guide,color-recipes,foundations}.md`.
+Once installed, the catalog is searchable without a network request:
+
+| File | Contents |
+| --- | --- |
+| `SKILL.md` | Lookup order, how data is passed, colors, rules |
+| `scripts/search.mjs` | Keyword search over every item; knows shadcn/ui names (`sheet` → `drawer`) |
+| `references/catalog-index.json` | Layer, category, summary, keywords, and docs URL of every item |
+| `references/catalog-compact.md` | Every item, one line each |
+| `references/selection-guide.md` | Choosing between similar components, shadcn/ui name mapping, keyboard behavior |
+| `references/color-recipes.md` | Color modes, palettes, and placement rules |
+| `references/foundations.md` | Typography, dark mode, motion, copy |
+| `references/rules.md` | The rules a script checks |
+
+## Add the Rules to a Project
+
+```bash
+npx shadcn@latest add @glaze/agent-rules
+```
+
+This adds two files:
+
+- `GLAZE.md`: lookup order, rules, and docs URLs. Add one line to `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/glaze.mdc`: `Read GLAZE.md before writing UI.`
+- `scripts/glaze-check.mjs`: a checker with no dependencies. Have the agent run `node scripts/glaze-check.mjs` after it writes UI; it lists each problem as `file:line`.
+
+What `GLAZE.md` says:
+
+<!-- generated:agent-rules -->
+````markdown
+# Glaze UI — rules for coding agents
+
+This project builds its interface with Glaze: React components on Base UI 1.10 and Tailwind CSS v4, installed with the shadcn CLI as `@glaze/<name>`.
+
+## Look before you build
+
+Glaze has 41 pages, 90 blocks, 242 cards and 144 UI components. Check them in that order and install what fits instead of writing it by hand:
+
+1. Read the catalog: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md (one line per item), or search https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-index.json by keyword.
+2. Read the item's own page before using it: `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/{components|cards|blocks|pages}/<slug>.md` has the install command, a working example and every prop.
+3. Install: `npx shadcn@latest add @glaze/<slug>` (pages are `@glaze/page-<slug>`). Import from the single file: `@/components/ui/<slug>`, `@/components/cards/<slug>`, `@/components/blocks/<slug>`, `@/components/pages/<file>`.
+4. Coming from shadcn/ui names (`Card`, `Badge`, `Sheet`, `DropdownMenu` …)? The mapping is in https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/selection-guide.md.
+
+## Rules
+
+- Base UI, not Radix: no `asChild`; compose with `render={<Button />}`.
+- Composite components are assembled from parts (`<Drawer>`, `<DrawerTrigger>`, `<DrawerContent>` …). There are no `title` / `footer` / `items` shortcut props and no style props (`width`, `xxxClassName`): pass `className`.
+- Blocks and cards take their data through props. A block shows sample data until you pass yours; data it changes comes as `x` / `defaultX` / `onXChange`. A card shows what you pass: its page lists the required props and has a working example. Do not edit an installed file to feed it data.
+- Pages are templates: install, then edit the file.
+- Colors come from tokens: `bg-glaze-*`, `text-glaze-*`, `var(--glaze-*)`. No hex, no `bg-white`, no Tailwind palette colors. The page background is `bg-glaze-canvas`; a card is `<Tile>` and gets no extra border or shadow.
+- One accent color per app: put `glaze-accent-<hue>` on `<html>`. Pick card tones from one `BENTO_PALETTES` entry; dense cards stay `tone="white"`.
+- Type scale `text-2xs` … `text-6xl` only; sentences are `text-sm`; `font-bold` only from `text-3xl` up.
+- UI icons: `@phosphor-icons/react` with the `Icon` suffix (`PlusIcon`). Feature icons (24px and up): Kubai inside `<FeatureIcon>`, imported one by one (`kubai-icons-react/icons/wallet`).
+- The app root needs `<TooltipProvider>` and `<ToastProvider>`.
+- UI copy: no sentence that explains the interface; subtitles hold data or state only; buttons are short verbs.
+
+## Check your work
+
+```bash
+npx shadcn@latest add @glaze/check   # once
+node scripts/glaze-check.mjs
+```
+
+| Rule | Do not write | Write | Why |
+| --- | --- | --- | --- |
+| `no-as-child` | `<DialogTrigger asChild><Button /></DialogTrigger>` | `<DialogTrigger render={<Button />} />` | Base UI has no `asChild`. Compose with the `render` prop. |
+| `no-radix` | `import * as Dialog from '@radix-ui/react-dialog'` | `import { Dialog, DialogContent } from '@/components/ui/dialog'` | Glaze is built on Base UI. Do not import Radix primitives. |
+| `cn-from-cn` | `import { cn } from '@/lib/utils'` | `import { cn } from 'cn'` | Import `cn` from the `cn` package. |
+| `no-barrel-import` | `import { Button } from '@/components/ui'` | `import { Button } from '@/components/ui/button'` | Import each component from its own file. |
+| `no-hardcoded-color` | `bg-white text-[#1B1F27]` | `bg-glaze-n0 text-glaze-n900` | Use `bg-glaze-*` / `text-glaze-*` utilities or `var(--glaze-*)` so the color follows light and dark mode. |
+| `type-scale` | `text-[13px] leading-[18px]` | `text-sm leading-5` | Use the type scale (`text-2xs` … `text-6xl`), scale line heights (`leading-5`), and `tracking-tight` / `tracking-wide` only. Font weights are 400, `font-medium`, `font-semibold`, `font-bold`. |
+| `font-weight-by-size` | `text-xs font-semibold` | `text-xs font-medium` | Weight follows size: no `font-semibold` or `font-bold` at `text-xs` and below, no `font-bold` below `text-3xl`. |
+| `muted-text` | `text-xs text-glaze-n500` | `text-xs text-glaze-n600` | `text-glaze-n500` is for placeholders and decorative icons. Text is `text-glaze-n600` (notes), `n700` (labels) or `n900`. |
+| `accent-ring` | `focus-visible:ring-glaze-periwinkle-500` | `focus-visible:ring-glaze-accent-500` | Focus rings, selection rings and outlines read the accent (`ring-glaze-accent-500`). `periwinkle` is only what the accent defaults to. |
+| `hue-default` | `function Meter({ hue = 'periwinkle' }) {}` | `function Meter({ hue = 'accent' }) {}` | A `hue` prop defaults to `'accent'`, so the component follows the app's accent color. |
+| `radius-scale` | `rounded-lg rounded-[10px]` | `rounded-control` | Radii come from the scale: `rounded-tile` 24, `rounded-overlay` 16, `rounded-inner` 14, `rounded-control` 10, `rounded-item` / `rounded-icon` 8, `rounded-thumb` 6, `rounded-full`. Arbitrary values are only for corners under 6px. |
+| `hit-area` | `inline-flex h-7 w-7 cursor-pointer` | `glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer` | A clickable control under 44px adds `glaze-hit-area`: touch gets a 44px target, the look stays. Tightly packed ones add `[--glaze-hit-size:32px]`. |
+| `no-arbitrary-shadow` | `shadow-[0_1px_2px_rgba(0,0,0,0.08)]` | `shadow-glaze-subtle` | Use `shadow-glaze-subtle`, `shadow-glaze-knob`, `shadow-glaze-overlay` or `shadow-glaze-modal`. |
+| `no-overlay-blur` | `bg-black/40 backdrop-blur-md` | `bg-glaze-scrim` | Dialog and drawer backdrops are a plain scrim: `bg-glaze-scrim`, no `backdrop-blur`. |
+| `tile-chrome` | `<div className="rounded-xl border shadow-sm bg-white">` | `<Tile tone="white" size="s">` | `<Tile>` draws its own hairline border and has no shadow. Do not add `border` or `shadow-*`. |
+| `phosphor-icon-names` | `import { Plus } from '@phosphor-icons/react'` | `import { PlusIcon } from '@phosphor-icons/react'` | Phosphor exports end in `Icon` (`PlusIcon`). The unsuffixed names are deprecated. |
+| `kubai-deep-import` | `import { WalletIcon } from 'kubai-icons-react'` | `import WalletIcon from 'kubai-icons-react/icons/wallet'` | Import Kubai icons one by one: `import WalletIcon from 'kubai-icons-react/icons/wallet'`. |
+
+Full rules: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/foundations.md · Colors: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/color-recipes.md · All docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt
+````
+<!-- /generated:agent-rules -->
+
+## Rules the Script Checks
+
+<!-- generated:checked-rules -->
+| Rule | Do not write | Write | Why |
+| --- | --- | --- | --- |
+| `no-as-child` | `<DialogTrigger asChild><Button /></DialogTrigger>` | `<DialogTrigger render={<Button />} />` | Base UI has no `asChild`. Compose with the `render` prop. |
+| `no-radix` | `import * as Dialog from '@radix-ui/react-dialog'` | `import { Dialog, DialogContent } from '@/components/ui/dialog'` | Glaze is built on Base UI. Do not import Radix primitives. |
+| `cn-from-cn` | `import { cn } from '@/lib/utils'` | `import { cn } from 'cn'` | Import `cn` from the `cn` package. |
+| `no-barrel-import` | `import { Button } from '@/components/ui'` | `import { Button } from '@/components/ui/button'` | Import each component from its own file. |
+| `no-hardcoded-color` | `bg-white text-[#1B1F27]` | `bg-glaze-n0 text-glaze-n900` | Use `bg-glaze-*` / `text-glaze-*` utilities or `var(--glaze-*)` so the color follows light and dark mode. |
+| `type-scale` | `text-[13px] leading-[18px]` | `text-sm leading-5` | Use the type scale (`text-2xs` … `text-6xl`), scale line heights (`leading-5`), and `tracking-tight` / `tracking-wide` only. Font weights are 400, `font-medium`, `font-semibold`, `font-bold`. |
+| `font-weight-by-size` | `text-xs font-semibold` | `text-xs font-medium` | Weight follows size: no `font-semibold` or `font-bold` at `text-xs` and below, no `font-bold` below `text-3xl`. |
+| `muted-text` | `text-xs text-glaze-n500` | `text-xs text-glaze-n600` | `text-glaze-n500` is for placeholders and decorative icons. Text is `text-glaze-n600` (notes), `n700` (labels) or `n900`. |
+| `accent-ring` | `focus-visible:ring-glaze-periwinkle-500` | `focus-visible:ring-glaze-accent-500` | Focus rings, selection rings and outlines read the accent (`ring-glaze-accent-500`). `periwinkle` is only what the accent defaults to. |
+| `hue-default` | `function Meter({ hue = 'periwinkle' }) {}` | `function Meter({ hue = 'accent' }) {}` | A `hue` prop defaults to `'accent'`, so the component follows the app's accent color. |
+| `radius-scale` | `rounded-lg rounded-[10px]` | `rounded-control` | Radii come from the scale: `rounded-tile` 24, `rounded-overlay` 16, `rounded-inner` 14, `rounded-control` 10, `rounded-item` / `rounded-icon` 8, `rounded-thumb` 6, `rounded-full`. Arbitrary values are only for corners under 6px. |
+| `hit-area` | `inline-flex h-7 w-7 cursor-pointer` | `glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer` | A clickable control under 44px adds `glaze-hit-area`: touch gets a 44px target, the look stays. Tightly packed ones add `[--glaze-hit-size:32px]`. |
+| `no-arbitrary-shadow` | `shadow-[0_1px_2px_rgba(0,0,0,0.08)]` | `shadow-glaze-subtle` | Use `shadow-glaze-subtle`, `shadow-glaze-knob`, `shadow-glaze-overlay` or `shadow-glaze-modal`. |
+| `no-overlay-blur` | `bg-black/40 backdrop-blur-md` | `bg-glaze-scrim` | Dialog and drawer backdrops are a plain scrim: `bg-glaze-scrim`, no `backdrop-blur`. |
+| `tile-chrome` | `<div className="rounded-xl border shadow-sm bg-white">` | `<Tile tone="white" size="s">` | `<Tile>` draws its own hairline border and has no shadow. Do not add `border` or `shadow-*`. |
+| `phosphor-icon-names` | `import { Plus } from '@phosphor-icons/react'` | `import { PlusIcon } from '@phosphor-icons/react'` | Phosphor exports end in `Icon` (`PlusIcon`). The unsuffixed names are deprecated. |
+| `kubai-deep-import` | `import { WalletIcon } from 'kubai-icons-react'` | `import WalletIcon from 'kubai-icons-react/icons/wallet'` | Import Kubai icons one by one: `import WalletIcon from 'kubai-icons-react/icons/wallet'`. |
+<!-- /generated:checked-rules -->
 
 ## Endpoints
 
-| File | URL (GitHub Raw) | Contents |
-| --- | --- | --- |
-| `catalog-compact.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md` | **Start here**: single-file index of all 31 Pages, 70 Blocks, 210 Cards, and 144 UI Components |
-| `color-recipes.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/color-recipes.md` | 3 Color Modes, 6 curated `BENTO_PALETTES`, role mapping, and spatial rules |
-| `selection-guide.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/selection-guide.md` | Top-down lookup protocol, intent routing, anti-reinvention list, component comparisons, and keyboard contracts |
-| `foundations.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/foundations.md` | Visual tokens, dark mode, motion, and accessibility |
-| `catalog-index.json` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-index.json` | Lightweight structured index with layers, sizes, keywords, and curated palettes |
-| `llms.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms.txt` | Index |
-| `llms-full.txt` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms-full.txt` | Foundations, color recipes, selection guide, and full component APIs |
-| `registry.json` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/registry.json` | All installable registry items |
-| `cards.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards.md` | 242 cards |
-| `blocks.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks.md` | 90 blocks |
-| `pages.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages.md` | 41 pages (annotated with color mode & palette) |
+All URLs start with `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public`.
 
-## Agent Rules
+| URL | Contents |
+| --- | --- |
+| `/llms/catalog-compact.md` | Start here: every page, block, card, and component, one line each |
+| `/llms/catalog-index.json` | The same catalog as JSON, with keywords and the docs URL of every item |
+| `/llms/components/<slug>.md` | One component: install command, examples, the props each part adds |
+| `/llms/cards/<slug>.md` | One card: install command, example, props |
+| `/llms/blocks/<slug>.md` | One block: usage, props, data types, the cards and components it uses |
+| `/llms/pages/<slug>.md` | One page: palette, the blocks and cards it uses |
+| `/llms/rules.md` | The rules a script checks |
+| `/llms/selection-guide.md` | Choosing between similar components, shadcn/ui name mapping, keyboard behavior |
+| `/llms/color-recipes.md` | Color modes, palettes, and placement rules |
+| `/llms/foundations.md` | Typography, dark mode, motion, copy |
+| `/llms/icons.md` | Which icons to use where, and every Kubai icon name |
+| `/llms.txt`, `/llms-full.txt` | The index, and the full docs in one file |
+| `/r/registry.json` | Every installable item |
+| `/r/<name>.json` | The source of one item |
+| `/r/<component>-demo.json` | Every example of a component, one file each |
 
-Add this block to your project's `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/glaze.mdc`:
+Three things differ from most component libraries:
 
-```markdown
-# Glaze Design System (Base UI 1.10 + Tailwind v4 + Recharts v3)
-- Registry: "@glaze": "https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/{name}.json"
-- Init: npx shadcn@latest add @glaze/style
-- Add: npx shadcn@latest add @glaze/<slug>
-- Docs: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/{catalog-compact.md,color-recipes.md,selection-guide.md,foundations.md,components/<slug>.md}
-- Lookup Protocol (BEFORE coding any UI):
-  1. Check `/llms/catalog-compact.md` (or local `glaze-ui` skill) top-down: **Pages (41) → Blocks (90) → Cards (242) → UI (144)**.
-  2. Never hand-roll an existing Block or Card (KPI metrics, rings, gauges, weather, power flow, API keys, order tracking, approvals, polls, Gantt charts, AI chat/reasoning/tool calls/diffs, hold-to-confirm, JSON viewer, etc.) — install with `npx shadcn@latest add @glaze/<slug>`.
-  3. Same for specialized UI: week/month/quarter/year pickers, color and emoji pickers, phone/card/IBAN inputs, QR codes and barcodes, sortable lists, floating panels, swipe-to-confirm.
-- Visual:
-  1. Canvas `bg-glaze-canvas`. <Tile> cards: built-in hairline border, NO shadow; do not add border or shadow classes.
-  2. Single-line controls (Button, Input, Select, Tabs, SegmentedControl…): rounded-full, h-10, `bg-glaze-n25`, no border.
-  3. Radii: Tile/Dialog/Drawer 24px, popups 16px, inset/multiline 14px, list rows 10px, menu items and icon boxes 8px.
-  4. Accent & Multi-Tone Bento Cards (`BENTO_PALETTES` + `pickBentoTone` from `@/lib/tokens`, see `/llms/color-recipes.md`):
-     - UI controls/focus/links/first chart series always read one `accent` (`glaze-accent-<hue>` on `<html>` or page root).
-     - Pick 1 of 3 card color modes + curated palette: `restrained` (`monochrome-pro`: ~70% white, `accent`, ≤2 deep — finance/admin/ops), `harmonious` (`mineral-cool` / `glaze-studio`: ~55% white, 2–3 analogous pastels + matching `*-dark` — AI/workspace/analytics), or `expressive` (`botanical` / `warm-editorial` / `pastel-bento`: ~35–45% white, 4–5 coordinated pastels + 1–2 deep — personal OS/smart home/creator/showcase).
-     - Keep dense/large cards (`L`/`F` tables, forms, long lists, complex charts) on `tone="white"`; put pastels on `S`/`W` highlights; never place identical pastel tones or two deep cards adjacent; keep ≥35% white cards.
-  5. Type: `text-2xs`…`text-6xl` only; sentences `text-sm`, meta `text-xs`; `font-medium` labels, `font-semibold` titles, `font-bold` only for figures ≥ `text-3xl`; titles `text-glaze-n900`; mono only for code and IDs.
-  6. Tokens from @/lib/tokens. NEVER hard-code hex / `bg-white`: use `bg-glaze-*` / `text-glaze-*` utilities or `var(--glaze-*)`.
-  7. Dark mode: `.dark` on <html> (`@/lib/theme`, `<ThemeToggle />`). Filled-dark = `bg-glaze-inverse text-glaze-on-inverse`; on `500` fills = `text-glaze-on-accent`; always-dark surfaces add `glaze-on-dark` and use `text-glaze-n0` inside; glass on pastel tiles = `glass()` / `glaze-glass-NN`.
-- Code:
-  1. Base UI 1.10: use `render={<Button />}`. NEVER `asChild`.
-  2. Direct imports: `@/components/ui/<slug>`, `@/components/cards/<slug>`, `@/components/blocks/<slug>`.
-  3. Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use `@phosphor-icons/react`, boxed with `<ItemIcon>` when tinted; a project already on `lucide-react` (`strokeWidth={1.75}`) or `@remixicon/react` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside `<FeatureIcon>`: `import WalletIcon from 'kubai-icons-react/icons/wallet'`, `<FeatureIcon><WalletIcon /></FeatureIcon>` (the wrapper sets color and size); names in `/llms/icons.md`. The import path picks the style: `/icons/*` is layered (default), `/duotone/icons/*` duotone, `/line/icons/*` line (`variant`, `strokeWidth`); keep one style per page. Never put Kubai icons in controls or rows. Class merge: `import { cn } from 'cn'`.
-  4. No `backdrop-blur` on backdrops. Root providers: `<TooltipProvider>` + `<ToastProvider>`.
-  5. Composition API like shadcn: `<Drawer>` + `DrawerTrigger` / `DrawerContent` / `DrawerHeader` …; no `title` / `footer` / `items` / `options` shortcut props. Customize with `className` on the part (merged last); there are no style props like `maxWidth` or `xxxClassName`.
-  6. Selection & A11y: check `/llms/selection-guide.md` before picking between similar controls (Select vs Combobox vs Menu, Dialog vs AlertDialog vs Drawer, etc.). Charts respect `prefers-reduced-motion` via `useChartAnimate`. A nonempty `a11ySummary` enables keyboard reading in `ChartContainer`. Arrow keys step through points, Home and End jump to the first and last, and Esc clears the active point. For list items and Kanban tasks, Space or Enter picks up or drops, arrow keys move the item, Esc cancels, and Tab drops the item and moves focus to the next control.
-```
+- Props inherited from Base UI, an HTML element, or another library are not copied into Glaze's tables. Each part links to the upstream page.
+- Cards and blocks take their data through props. A block shows sample data until you pass yours; data it changes itself comes as `x` / `defaultX` / `onXChange`.
+- Pages are templates: install one, then edit the file.
 
 ## shadcn MCP
 
@@ -79,22 +164,4 @@ Add this block to your project's `AGENTS.md`, `CLAUDE.md`, or `.cursor/rules/gla
 }
 ```
 
-## Common AI Mistakes
-
-| Avoid | Use Instead |
-| --- | --- |
-| `<DialogTrigger asChild><Button /></DialogTrigger>` | `<DialogTrigger render={<Button />} />` |
-| `className="rounded-xl border shadow-sm bg-white"` | `<Tile tone="white" size="s">` |
-| `<Drawer width={640} title="…">` | `<DrawerContent className="w-160">` |
-| `import { Plus } from 'lucide-react'` | `import { Plus } from '@phosphor-icons/react'` |
-| `import { cn } from '@/lib/utils'` | `import { cn } from 'cn'` |
-| `import { Button } from '@/components/ui'` | `import { Button } from '@/components/ui/button'` |
-| `bg-black/40 backdrop-blur-md` | `bg-glaze-scrim` |
-| `bg-white text-[#1B1F27]` | `bg-glaze-n0 text-glaze-n900` |
-| `bg-[#1B1F27] text-white` | `bg-glaze-inverse text-glaze-on-inverse` |
-| `bg-white/60` (on pastel cards) | `glaze-glass-60` or `glass(0.6)` |
-| `bg-sky-500 text-white` | `bg-glaze-sky-500 text-glaze-on-accent` |
-| `text-white` (on dark cards) | `text-glaze-n0` with `glaze-on-dark` on container |
-| `shadow-[0_1px_2px_rgba(…)]` | `shadow-glaze-subtle` |
-| Hand-rolling KPI / approval / tracking / API key / JSON cards | Check `/llms/catalog-compact.md` first and install the matching Block or Card |
-| Random rainbow pastel cards or colored backgrounds on dense tables | Pick a `BENTO_PALETTES` recipe: `white` for dense/large tiles, coordinated pastels on `S`/`W`, no adjacent identical tones |
+With `@glaze` set up in `components.json`, the MCP server can search and install every item. Component examples are published as `<component>-demo`, where the server looks for examples.

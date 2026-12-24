@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-demo",
+  "type": "registry:component",
+  "title": "Progress examples",
+  "description": "Usage examples for Progress: basic usage; Progress ring; Indeterminate; Custom center content and tile adaptation.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/progress",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "examples",
+    "feedback"
+  ],
+  "files": [
+    {
+      "path": "examples/progress/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/progress/usage.tsx",
+      "content": "import { Progress, ProgressLabel, ProgressValue, SegmentedProgress } from '@/components/ui/progress'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-5\">\n      <Progress value={72}>\n        <ProgressLabel>Mirror sync progress</ProgressLabel>\n        <ProgressValue />\n      </Progress>\n      <SegmentedProgress\n        segments={[\n          { value: 42, color: 'var(--glaze-accent-700)', label: 'Compute' },\n          { value: 26, color: 'var(--glaze-accent-500)', label: 'Storage' },\n          { value: 18, color: 'var(--glaze-accent-300)', label: 'Cache' },\n        ]}\n      />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/progress/ring-variant.tsx",
+      "type": "registry:component",
+      "target": "components/examples/progress/ring-variant.tsx",
+      "content": "import { ProgressRing } from '@/components/ui/progress'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <ProgressRing value={88} size={72} strokeWidth={7} showValue />\n      <ProgressRing value={64} size={72} strokeWidth={7} hue=\"mint\" showValue />\n      <ProgressRing value={95} size={72} strokeWidth={7} hue=\"coral\" showValue />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/progress/dynamic-and-indeterminate.tsx",
+      "type": "registry:component",
+      "target": "components/examples/progress/dynamic-and-indeterminate.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress'\n\nexport function Example() {\n  const [val, setVal] = React.useState(64)\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <Progress value={val} size=\"lg\">\n        <ProgressLabel>Upload progress</ProgressLabel>\n        <ProgressValue />\n      </Progress>\n      <Progress value={null} size=\"sm\">\n        <ProgressLabel>Connecting to remote node…</ProgressLabel>\n      </Progress>\n      <Button size=\"sm\" onClick={() => setVal((v) => Math.min(100, v + 15))}>+15%</Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/progress/ring-custom-and-tile.tsx",
+      "type": "registry:component",
+      "target": "components/examples/progress/ring-custom-and-tile.tsx",
+      "content": "import { Progress, ProgressLabel, ProgressRing, ProgressValue } from '@/components/ui/progress'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-2 gap-3\">\n      <Tile tone=\"white\" className=\"flex-row items-center gap-4 p-5\">\n        <ProgressRing value={360} max={500} size={88} strokeWidth={8} hue=\"ink\">\n          <div className=\"flex flex-col items-center leading-tight\">\n            <span className=\"font-glaze-display text-lg font-semibold\">360</span>\n            <span className=\"text-2xs text-glaze-n600\">/ 500 GB</span>\n          </div>\n        </ProgressRing>\n      </Tile>\n      <Tile tone=\"ink\" className=\"gap-3 p-5\">\n        <Progress value={84}>\n          <ProgressLabel>Nightly backup</ProgressLabel>\n          <ProgressValue />\n        </Progress>\n        <Progress value={null} size=\"sm\">\n          <ProgressLabel>Verifying sync</ProgressLabel>\n          <ProgressValue />\n        </Progress>\n      </Tile>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

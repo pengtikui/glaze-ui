@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { DownloadSimple, Printer } from '@phosphor-icons/react'
+import { CopyIcon, DownloadSimpleIcon, PrinterIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
@@ -7,11 +7,19 @@ import { KeyValueItem, KeyValueLabel, KeyValueList, KeyValueValue } from '@/comp
 import { StatusPill } from '@/components/ui/status-pill'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tile } from '@/components/ui/tile'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Status } from '@/lib/tokens'
+
+export type FinanceInvoiceBlockChangeEventDetails = ChangeEventDetails<'item-press'>
 
 export interface FinanceInvoiceBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Invoice shown; pass it together with onInvoiceChange to control it */
   invoice?: Invoice
+  /** Invoice the block starts with when it manages it itself */
+  defaultInvoice?: Invoice
+  /** Called with the next invoice when payment is recorded */
+  onInvoiceChange?: (invoice: Invoice, eventDetails: FinanceInvoiceBlockChangeEventDetails) => void
   /** Currency symbol before every amount */
   currency?: string
   /** Called when the reminder button is clicked */
@@ -20,19 +28,26 @@ export interface FinanceInvoiceBlockProps
   onMarkPaid?: () => void
   /** Called when the PDF is requested; without it the button is hidden */
   onDownload?: () => void
+  /** Called when the print button is clicked; without it the browser print dialog opens */
+  onPrint?: () => void
 }
 
 export interface Invoice {
   /** Invoice number */
   number: string
-  /** Formatted dates */
+  /** Formatted issue date */
   issuedAt: string
+  /** Formatted due date */
   dueAt: string
+  /** Whether payment is recorded */
   paid?: boolean
   /** Text on the status pill while unpaid */
   dueLabel?: string
+  /** Seller */
   from: InvoiceParty
+  /** Buyer */
   to: InvoiceParty
+  /** Billed items */
   lines: InvoiceLine[]
   /** Tax rate, 0–1 */
   taxRate: number
@@ -41,14 +56,18 @@ export interface Invoice {
 }
 
 export interface InvoiceParty {
+  /** Company or person name */
   name: string
   /** Address, tax number and similar lines */
   details: string[]
 }
 
 export interface InvoiceLine {
+  /** Unique ID of the line */
   id: string
+  /** What is billed */
   name: string
+  /** Number of units */
   quantity: number
   /** Unit after the quantity */
   unit: string
@@ -80,15 +99,23 @@ const formatMoney = (value: number) =>
   value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 export function FinanceInvoiceBlock({
-  invoice = DEFAULT_INVOICE,
+  invoice: invoiceProp,
+  defaultInvoice = DEFAULT_INVOICE,
+  onInvoiceChange,
   currency = '¥',
   onRemind,
   onMarkPaid,
   onDownload,
+  onPrint,
   className,
   ...props
 }: FinanceInvoiceBlockProps) {
-  const [paid, setPaid] = React.useState(invoice.paid ?? false)
+  const [invoice, setInvoice] = useControllableState<Invoice, FinanceInvoiceBlockChangeEventDetails>(
+    invoiceProp,
+    defaultInvoice,
+    onInvoiceChange,
+  )
+  const paid = invoice.paid ?? false
   const [reminded, setReminded] = React.useState(false)
   const subtotal = invoice.lines.reduce((sum, line) => sum + line.quantity * line.price, 0)
   const tax = subtotal * invoice.taxRate
@@ -193,8 +220,8 @@ export function FinanceInvoiceBlock({
           {!paid && (
             <>
               <Button
-                onClick={() => {
-                  setPaid(true)
+                onClick={(event) => {
+                  if (!setInvoice({ ...invoice, paid: true }, createChangeEventDetails('item-press', event))) return
                   onMarkPaid?.()
                 }}
               >
@@ -215,14 +242,17 @@ export function FinanceInvoiceBlock({
           <div className="flex gap-2.5">
             {onDownload ? (
               <Button variant="secondary" className="flex-1" onClick={onDownload}>
-                <DownloadSimple size={16} />
+                <DownloadSimpleIcon size={16} />
                 PDF
               </Button>
             ) : (
-              <CopyButton value={invoice.number} label="复制编号" size="md" variant="secondary" className="flex-1" />
+              <CopyButton value={invoice.number} size="md" variant="secondary" className="flex-1">
+                <CopyIcon size={14} weight="bold" />
+                复制编号
+              </CopyButton>
             )}
-            <Button variant="secondary" className="flex-1" onClick={() => window.print()}>
-              <Printer size={16} />
+            <Button variant="secondary" className="flex-1" onClick={() => (onPrint ? onPrint() : window.print())}>
+              <PrinterIcon size={16} />
               打印
             </Button>
           </div>

@@ -42,35 +42,57 @@ import {
 } from '@/components/ui/chart'
 
 export interface AreaChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Rows of the chart, in X axis order */
   data: readonly object[]
+  /** Field of each row shown along the X axis */
   xKey: string
+  /** Areas to draw, one per field */
   series: AreaSeries[]
+  /** Label, color and unit of each series, keyed by `dataKey` */
   config?: ChartConfig
+  /** Tone of the card the chart sits on; picks matching axis, grid and text colors */
   tone?: TileTone
+  /** Shape of the line between points */
   curve?: 'monotone' | 'natural' | 'linear' | 'step' | 'stepAfter'
   /** Stacks the series; `percent` fills the height with shares, `stream` centers them around the middle */
   stacked?: boolean | 'percent' | 'stream'
+  /** Fades the fill toward the bottom */
   gradient?: boolean
+  /** Shows the grid lines */
   showGrid?: boolean
+  /** Shows the X axis */
   showXAxis?: boolean
+  /** Shows the Y axis */
   showYAxis?: boolean
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
+  /** Shows the legend */
   showLegend?: boolean
   /** Click legend items to show / hide series */
   interactiveLegend?: boolean
+  /** Shows a dot at every point */
   showDots?: boolean
   /** Draws across missing values instead of leaving a gap */
   connectNulls?: boolean
+  /** Dashed horizontal line at `y`, e.g. a target or limit */
   referenceLine?: { y: number; label?: string; color?: string }
   /** Marker lines: vertical at `x` (a release, the forecast start), horizontal at `y` */
   annotations?: readonly ChartAnnotation[]
+  /** Values on the X axis that get a tick */
   xAxisTicks?: (string | number)[]
+  /** Formats X axis tick labels */
   xTickFormatter?: (value: unknown) => string
+  /** Formats Y axis tick labels */
   yTickFormatter?: (value: unknown) => string
+  /** Formats values in the tooltip and point labels; receives the value and the series name */
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+  /** Formats the title of the tooltip */
   labelFormatter?: (label: React.ReactNode) => React.ReactNode
+  /** Range of the Y axis as `[min, max]` */
   yDomain?: [number | 'auto' | 'dataMin' | 'dataMax', number | 'auto' | 'dataMin' | 'dataMax']
+  /** Width of the Y axis in px; `auto` fits the tick labels */
   yAxisWidth?: number | 'auto'
+  /** Space around the plot in px; sides left out keep their automatic value */
   margin?: { top?: number; right?: number; bottom?: number; left?: number }
   /** Shaded ranges, e.g. a target zone or a maintenance window */
   bands?: readonly ChartBand[]
@@ -92,6 +114,7 @@ export interface AreaChartProps extends Omit<React.ComponentProps<'div'>, 'child
   yAxisProps?: Partial<YAxisProps>
   /** Called with the data row and its index when a position is clicked */
   onPointClick?: (row: object, index: number) => void
+  /** Animates the chart when it draws and updates */
   animate?: boolean
   /** Elements appended inside the Recharts chart, e.g. ReferenceArea or a custom ChartTooltip */
   children?: React.ReactNode

@@ -8,9 +8,13 @@ export interface SegmentedControlProps<T extends string = string>
   extends Omit<React.ComponentProps<typeof BaseTabs.List>, 'defaultValue' | 'className'> {
   /** Option data; or write SegmentedControlItem directly as children */
   options?: SegmentedOption<T>[]
+  /** Selected option (controlled) */
   value?: T
+  /** Initially selected option (uncontrolled) */
   defaultValue?: T
+  /** Called with the value of the option the user picks */
   onValueChange?: (value: T, eventDetails: SegmentedControlChangeEventDetails) => void
+  /** Item height: sm 28px, md 32px */
   size?: 'sm' | 'md'
   /** On a dark background */
   dark?: boolean

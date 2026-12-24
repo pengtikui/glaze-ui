@@ -2,7 +2,7 @@ import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
-import { Monitor, Moon, Sun } from '@phosphor-icons/react'
+import { MonitorIcon, MoonIcon, SunIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { createChangeEventDetails, type ChangeEventDetails } from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
@@ -14,18 +14,20 @@ export interface ThemeToggleProps
   extends Omit<React.HTMLAttributes<HTMLElement>, 'onChange' | 'defaultValue'> {
   /** icon is a single button switching between light and dark; segmented picks light, dark or system */
   variant?: 'icon' | 'segmented'
+  /** Height of the control */
   size?: 'sm' | 'md'
   /** Shows text next to the icons in the segmented style */
   showLabels?: boolean
   /** Called on every switch; cancel it to keep the current theme */
   onThemeChange?: (theme: ThemePreference, eventDetails: ThemeToggleChangeEventDetails) => void
+  /** Ref of the root: the button, or the radio group when segmented */
   ref?: React.Ref<HTMLElement>
 }
 
-const OPTIONS: { value: ThemePreference; label: string; Icon: typeof Sun }[] = [
-  { value: 'light', label: '浅色', Icon: Sun },
-  { value: 'dark', label: '深色', Icon: Moon },
-  { value: 'system', label: '跟随系统', Icon: Monitor },
+const OPTIONS: { value: ThemePreference; label: string; Icon: typeof SunIcon }[] = [
+  { value: 'light', label: '浅色', Icon: SunIcon },
+  { value: 'dark', label: '深色', Icon: MoonIcon },
+  { value: 'system', label: '跟随系统', Icon: MonitorIcon },
 ]
 
 /**
@@ -127,12 +129,12 @@ export function ThemeToggle({
         props as React.ComponentProps<'button'>,
       )}
     >
-      <Sun
+      <SunIcon
         size={size === 'sm' ? 15 : 17}
         weight="bold"
         className="transition-[opacity,rotate,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] dark:scale-50 dark:-rotate-90 dark:opacity-0"
       />
-      <Moon
+      <MoonIcon
         size={size === 'sm' ? 15 : 17}
         weight="bold"
         className="absolute scale-50 rotate-90 opacity-0 transition-[opacity,rotate,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] dark:scale-100 dark:rotate-0 dark:opacity-100"

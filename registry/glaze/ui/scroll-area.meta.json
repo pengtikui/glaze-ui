@@ -1,0 +1,29 @@
+{
+  "title": "ScrollArea",
+  "cnTitle": "滚动区",
+  "category": "layout",
+  "kind": "base-ui",
+  "baseUiSlug": "scroll-area",
+  "baseUiPackage": "@base-ui/react/scroll-area",
+  "description": {
+    "zh": "带自定义滚动条的滚动容器。",
+    "en": "Scrollable container with custom-styled scrollbars."
+  },
+  "parts": [
+    "ScrollArea",
+    "ScrollBar"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-hovering",
+      "zh": "指针悬停在滚动区上方",
+      "en": "Present while the pointer hovers over the scroll area"
+    },
+    {
+      "attr": "data-scrolling",
+      "zh": "正在发生滚动",
+      "en": "Present while actively scrolling"
+    }
+  ],
+  "cssVars": []
+}

@@ -1,0 +1,13 @@
+{
+  "code": "T14",
+  "componentName": "AiPlanQueueCard",
+  "name": {
+    "zh": "AI 计划与队列",
+    "en": "AI Plan & Queue"
+  },
+  "slots": {
+    "zh": "阶段进度条 · 执行步骤 · 待办队列",
+    "en": "Stage progress bar · execution steps · pending task queue"
+  },
+  "domain": "ai"
+}

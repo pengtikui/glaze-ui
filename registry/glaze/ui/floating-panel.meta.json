@@ -1,0 +1,108 @@
+{
+  "title": "FloatingPanel",
+  "cnTitle": "浮动面板",
+  "category": "overlays",
+  "kind": "base-ui",
+  "baseUiSlug": "dialog",
+  "baseUiPackage": "@base-ui/react/dialog",
+  "description": {
+    "zh": "可拖动、缩放、折叠的小窗，不挡住页面操作。",
+    "en": "Window that can be dragged, resized, and folded while the page stays usable."
+  },
+  "parts": [
+    "FloatingPanel",
+    "FloatingPanelTrigger",
+    "FloatingPanelContent",
+    "FloatingPanelHeader",
+    "FloatingPanelHandle",
+    "FloatingPanelTitle",
+    "FloatingPanelDescription",
+    "FloatingPanelActions",
+    "FloatingPanelCollapse",
+    "FloatingPanelMaximize",
+    "FloatingPanelClose",
+    "FloatingPanelBody",
+    "FloatingPanelFooter"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-collapsed",
+      "zh": "只显示标题栏",
+      "en": "Present while folded to the header"
+    },
+    {
+      "attr": "data-maximized",
+      "zh": "占满可用区域",
+      "en": "Present while filling its bounds"
+    },
+    {
+      "attr": "data-gesture",
+      "zh": "正在拖动或缩放",
+      "en": "Present while moving or resizing"
+    },
+    {
+      "attr": "data-open",
+      "zh": "面板已打开",
+      "en": "Present while open"
+    }
+  ],
+  "cssVars": [
+    "--panel-x",
+    "--panel-y",
+    "--panel-width",
+    "--panel-height"
+  ],
+  "whenToUse": [
+    {
+      "zh": "便签、通话、助手、属性面板等要边看页面边用的内容",
+      "en": "Notes, calls, assistants, and inspectors used next to the page"
+    },
+    {
+      "zh": "用户需要自己决定窗口放在哪里、多大",
+      "en": "People choose where the window sits and how big it is"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "dialog",
+      "zh": "需要先处理完才能继续",
+      "en": "It must be dealt with before going on"
+    },
+    {
+      "slug": "drawer",
+      "zh": "固定停在屏幕一侧",
+      "en": "It stays docked to one side of the screen"
+    },
+    {
+      "slug": "popover",
+      "zh": "跟着某个按钮出现，用完就关",
+      "en": "It belongs to a button and closes after use"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← → ↑ ↓",
+      "zh": "焦点在移动按钮上时移动面板，按住 Shift 移动更多",
+      "en": "Move the panel while the handle has focus; hold Shift for bigger steps"
+    },
+    {
+      "key": "Home / End",
+      "zh": "贴到左边或右边",
+      "en": "Dock to the left or right edge"
+    },
+    {
+      "key": "PageUp / PageDown",
+      "zh": "贴到顶部或底部",
+      "en": "Dock to the top or bottom edge"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭面板",
+      "en": "Close the panel"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "exportName": "WorkspaceRoadmapBlock",
+  "title": {
+    "zh": "项目路线图与动态",
+    "en": "Project Roadmap & Milestones"
+  },
+  "category": "workspace",
+  "tone": "sky",
+  "description": {
+    "zh": "按季度筛选的阶段时间轴、甘特排期、里程碑与最新动态。",
+    "en": "Quarter-filtered phase timeline, Gantt schedule, milestone banner, and activity feed."
+  },
+  "highlights": [
+    {
+      "zh": "季度切换同步更新里程碑与排期",
+      "en": "Quarter switcher updates milestones and schedule bars together"
+    },
+    {
+      "zh": "PhaseTimeline 与甘特泳道双视图",
+      "en": "Dual PhaseTimeline and Gantt lane views"
+    },
+    {
+      "zh": "配套实时团队动态流",
+      "en": "Accompanied by a live team activity feed"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowCounterClockwise, Pause, Play } from '@phosphor-icons/react'
+import { ArrowCounterClockwiseIcon, PauseIcon, PlayIcon } from '@phosphor-icons/react'
 import { useReducedMotionPreference } from '@/lib/motion'
 import {
   AiTraceAxis,
@@ -154,17 +154,17 @@ function AiTraceWaterfallDemo() {
         <Button size="sm" variant="secondary" onClick={handleTogglePlay}>
           {isDone ? (
             <>
-              <ArrowCounterClockwise size={13} weight="bold" />
+              <ArrowCounterClockwiseIcon size={13} weight="bold" />
               <span>重播</span>
             </>
           ) : playing ? (
             <>
-              <Pause size={13} weight="fill" />
+              <PauseIcon size={13} weight="fill" />
               <span>暂停</span>
             </>
           ) : (
             <>
-              <Play size={13} weight="fill" />
+              <PlayIcon size={13} weight="fill" />
               <span>继续</span>
             </>
           )}

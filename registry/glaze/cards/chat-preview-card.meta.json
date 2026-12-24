@@ -1,0 +1,13 @@
+{
+  "code": "L10",
+  "componentName": "ChatPreviewCard",
+  "name": {
+    "zh": "会话预览",
+    "en": "Chat Preview"
+  },
+  "slots": {
+    "zh": "团队会话 · 快捷回复",
+    "en": "Team message thread · quick reply input"
+  },
+  "domain": "workspace"
+}

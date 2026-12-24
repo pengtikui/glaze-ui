@@ -1,0 +1,27 @@
+{
+  "exportName": "SocialFeedComposerBlock",
+  "title": {
+    "zh": "动态发布与社区流",
+    "en": "Community Feed & Post Composer"
+  },
+  "category": "social",
+  "tone": "peach",
+  "description": {
+    "zh": "带话题标签与可见范围的发布器，实时同步互动动态流与榜单。",
+    "en": "Post composer with topic tags and visibility selector synced to a live community feed."
+  },
+  "highlights": [
+    {
+      "zh": "选择话题与可见范围即时发布置顶",
+      "en": "Pick topics and audience visibility to publish immediately"
+    },
+    {
+      "zh": "动态卡片支持点赞与互动计数",
+      "en": "Interactive like and engagement counters on feed cards"
+    },
+    {
+      "zh": "侧栏展示活跃创作者榜与社区邀请",
+      "en": "Sidebar with top creators leaderboard and community invite"
+    }
+  ]
+}

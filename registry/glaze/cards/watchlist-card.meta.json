@@ -1,0 +1,13 @@
+{
+  "code": "L23",
+  "componentName": "WatchlistCard",
+  "name": {
+    "zh": "自选股",
+    "en": "Watchlist"
+  },
+  "slots": {
+    "zh": "分组分段切换 · 走势微线 · 现价 · 涨跌幅 · 星标",
+    "en": "Group switcher · sparklines · last price · percent change · star toggle"
+  },
+  "domain": "finance"
+}

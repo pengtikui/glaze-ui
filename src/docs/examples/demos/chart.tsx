@@ -34,7 +34,16 @@ import {
   type ChartPattern,
 } from '@/components/ui/chart'
 import { Tile } from '@/components/ui/tile'
-import { TRAFFIC_DATA, PIE_DATA, LOAD_DATA, TRIAL_DATA } from './shared-charts'
+import {
+  TRAFFIC_DATA,
+  TRAFFIC_DATA_CODE,
+  PIE_DATA,
+  PIE_DATA_CODE,
+  LOAD_DATA,
+  LOAD_DATA_CODE,
+  TRIAL_DATA,
+  TRIAL_DATA_CODE,
+} from './shared-charts'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 const PATTERNS: ChartPattern[] = ['diagonal', 'crosshatch', 'horizontal', 'vertical', 'grid', 'dots', 'zigzag']
@@ -134,6 +143,14 @@ function ChartZoomDemo() {
   )
 }
 
+const TRAFFIC_CONFIG_CODE = `const config = {
+  inbound: { label: '入站流量', unit: 'MB/s' },
+  outbound: { label: '出站流量', unit: 'MB/s' },
+  cache: { label: '边缘缓存', unit: 'MB/s' },
+} satisfies ChartConfig`
+
+const LOAD_CONFIG_CODE = `const config = { requests: { label: '请求数', unit: '次/秒' } } satisfies ChartConfig`
+
 const demo: ComponentDemoGroup = {
   hero: {
     align: 'start',
@@ -216,6 +233,8 @@ import {
   type ChartConfig,
 } from '@/components/ui/chart'
 
+${TRAFFIC_DATA_CODE}
+
 const config = {
   inbound: { label: '入站流量' },
   outbound: { label: '出站流量' },
@@ -278,15 +297,24 @@ export function Example() {
       code: `import { AreaChart } from '@/components/ui/area-chart'
 import { Tile } from '@/components/ui/tile'
 
+${TRAFFIC_DATA_CODE}
+
 export function Example() {
   return (
-    <Tile tone="ink">
+    <Tile tone="ink" className="w-full">
+      <div className="mb-3 flex items-baseline justify-between">
+        <span className="font-glaze-display text-base font-semibold">流量趋势</span>
+        <span className="text-xs opacity-75">近 6 个月</span>
+      </div>
       <AreaChart
         data={data}
         xKey="month"
         className="h-53"
         showLegend
-        series={[{ dataKey: 'inbound', label: '入站流量' }]}
+        series={[
+          { dataKey: 'inbound', label: '入站流量', unit: 'MB/s' },
+          { dataKey: 'outbound', label: '出站流量', unit: 'MB/s' },
+        ]}
       />
     </Tile>
   )
@@ -322,7 +350,11 @@ export function Example() {
         </ChartContainer>
       ),
       code: `import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts'
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart'
+
+${TRAFFIC_DATA_CODE}
+
+${TRAFFIC_CONFIG_CODE}
 
 export function Example() {
   return (
@@ -396,7 +428,25 @@ export function Example() {
         </ChartContainer>
       ),
       code: `import { Cell, Pie, PieChart } from 'recharts'
-import { ChartCenter, ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
+import {
+  ChartCenter,
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from '@/components/ui/chart'
+
+${PIE_DATA_CODE}
+
+// One entry per slice, keyed by its name
+const config = {
+  企业订阅: { label: '企业订阅', color: 'var(--glaze-accent-700)' },
+  自助专业版: { label: '自助专业版', color: 'var(--glaze-accent-500)' },
+  私有化授权: { label: '私有化授权', color: 'var(--glaze-accent-300)' },
+  'API 用量': { label: 'API 用量', color: 'var(--glaze-n300)' },
+} satisfies ChartConfig
 
 export function Example() {
   return (
@@ -439,6 +489,8 @@ export function Example() {
       code: `import { AreaChart } from '@/components/ui/area-chart'
 import { ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
 
+${TRAFFIC_DATA_CODE}
+
 export function Example() {
   return (
     <AreaChart
@@ -475,9 +527,21 @@ export function Example() {
         </ChartContainer>
       ),
       code: `import { Bar, BarChart } from 'recharts'
-import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartValueLabels, chartFill, type ChartPattern } from '@/components/ui/chart'
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartValueLabels,
+  chartFill,
+  type ChartConfig,
+  type ChartPattern,
+} from '@/components/ui/chart'
 
 const patterns: ChartPattern[] = ['diagonal', 'crosshatch', 'horizontal', 'vertical', 'grid', 'dots', 'zigzag']
+
+const data = [{ diagonal: 92, crosshatch: 84, horizontal: 77, vertical: 70, grid: 62, dots: 55, zigzag: 48 }]
+
+const config = Object.fromEntries(patterns.map((name) => [name, { label: name }])) satisfies ChartConfig
 
 export function Example() {
   return (
@@ -529,7 +593,11 @@ export function Example() {
         </ChartContainer>
       ),
       code: `import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts'
-import { ChartContainer, ChartMarks, ChartTooltip, chartAxisTitle } from '@/components/ui/chart'
+import { ChartContainer, ChartMarks, ChartTooltip, chartAxisTitle, type ChartConfig } from '@/components/ui/chart'
+
+${TRAFFIC_DATA_CODE}
+
+const config = { p95: { label: 'P95 延迟', unit: 'ms' } } satisfies ChartConfig
 
 export function Example() {
   return (
@@ -571,7 +639,11 @@ export function Example() {
       render: () => <ChartBrushDemo />,
       code: `import * as React from 'react'
 import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts'
-import { ChartBrush, ChartContainer, ChartTooltip } from '@/components/ui/chart'
+import { ChartBrush, ChartContainer, ChartTooltip, type ChartConfig } from '@/components/ui/chart'
+
+${LOAD_DATA_CODE}
+
+${LOAD_CONFIG_CODE}
 
 export function Example() {
   const [range, setRange] = React.useState({ startIndex: 12, endIndex: 36 })
@@ -608,11 +680,15 @@ export function Example() {
       render: () => <ChartZoomDemo />,
       code: `import * as React from 'react'
 import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts'
-import { ChartContainer, ChartTooltip, ChartZoom, useChartInteraction } from '@/components/ui/chart'
+import { ChartContainer, ChartTooltip, ChartZoom, useChartInteraction, type ChartConfig } from '@/components/ui/chart'
+
+${LOAD_DATA_CODE}
+
+${LOAD_CONFIG_CODE}
 
 export function Example() {
   const [picked, setPicked] = React.useState(data[20]!)
-  const interaction = useChartInteraction({ data: data, zoomable: true, onPointClick: setPicked })
+  const interaction = useChartInteraction({ data, zoomable: true, onPointClick: setPicked })
   return (
     <div className="flex w-full flex-col gap-3">
       <span className="text-sm font-medium text-glaze-n700 tabular-nums">
@@ -650,7 +726,11 @@ export function Example() {
         </ChartContainer>
       ),
       code: `import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts'
-import { ChartContainer, ChartErrorBar, ChartTooltip, ChartValueLabels } from '@/components/ui/chart'
+import { ChartContainer, ChartErrorBar, ChartTooltip, ChartValueLabels, type ChartConfig } from '@/components/ui/chart'
+
+${TRIAL_DATA_CODE}
+
+const config = { score: { label: '记忆得分', unit: '分' } } satisfies ChartConfig
 
 export function Example() {
   return (

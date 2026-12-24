@@ -2,6 +2,7 @@
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
+> Before using an item, read its page (example and every prop): `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/<slug>.md` (the slug without `page-`) | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks/<slug>.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/<slug>.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/<slug>.md`.
 
 ## 1. Pages (41)
 

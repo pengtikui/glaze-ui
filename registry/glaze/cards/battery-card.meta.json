@@ -1,0 +1,13 @@
+{
+  "code": "S15",
+  "componentName": "BatteryCard",
+  "name": {
+    "zh": "电量",
+    "en": "Battery Level"
+  },
+  "slots": {
+    "zh": "设备 · 5 段电芯 · 剩余时长",
+    "en": "Device · 5-cell charge bar · remaining runtime"
+  },
+  "domain": "life"
+}

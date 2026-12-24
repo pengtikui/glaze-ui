@@ -1,17 +1,26 @@
 import * as React from 'react'
-import { Check, Minus, Plus, Timer } from '@phosphor-icons/react'
+import { CheckIcon, MinusIcon, PlusIcon, TimerIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { ProgressRing } from '@/components/ui/progress'
 import { Tile } from '@/components/ui/tile'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
+
+export type LifeWorkoutSessionBlockChangeEventDetails = ChangeEventDetails<'item-press'>
 
 export interface LifeWorkoutSessionBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Workout name */
   title?: string
+  /** Exercises and their sets; pass it together with onExercisesChange to control the list */
   exercises?: WorkoutExercise[]
+  /** Exercises the session starts with when it manages the list itself */
+  defaultExercises?: WorkoutExercise[]
+  /** Called with the next exercises when a set is checked off, edited or added */
+  onExercisesChange?: (exercises: WorkoutExercise[], eventDetails: LifeWorkoutSessionBlockChangeEventDetails) => void
   /** Rest after each set, in seconds */
   restSeconds?: number
-  /** Called when a set is checked or unchecked */
+  /** Called with the exercise id, set index and new state when a set is checked or unchecked */
   onSetToggle?: (exerciseId: string, setIndex: number, done: boolean) => void
   /** Called with the lifted volume in kg when the workout ends */
   onFinish?: (volume: number) => void
@@ -22,6 +31,7 @@ export interface WorkoutExercise {
   name: string
   /** Muscle group */
   target: string
+  /** Planned sets, in the order they are done */
   sets: WorkoutSet[]
 }
 
@@ -29,6 +39,7 @@ export interface WorkoutSet {
   reps: number
   /** Weight in kg */
   weight: number
+  /** Whether the set is checked off */
   done?: boolean
 }
 
@@ -68,15 +79,21 @@ const DEFAULT_EXERCISES: WorkoutExercise[] = [
 
 export function LifeWorkoutSessionBlock({
   title = '腿部训练',
-  exercises = DEFAULT_EXERCISES,
+  exercises: exercisesProp,
+  defaultExercises = DEFAULT_EXERCISES,
+  onExercisesChange,
   restSeconds = 90,
   onSetToggle,
   onFinish,
   className,
   ...props
 }: LifeWorkoutSessionBlockProps) {
-  const [items, setItems] = React.useState(exercises)
-  const [activeId, setActiveId] = React.useState(exercises[0]?.id)
+  const [items, setItems] = useControllableState<WorkoutExercise[], LifeWorkoutSessionBlockChangeEventDetails>(
+    exercisesProp,
+    defaultExercises,
+    onExercisesChange,
+  )
+  const [activeId, setActiveId] = React.useState(items[0]?.id)
   const [rest, setRest] = React.useState(0)
 
   React.useEffect(() => {
@@ -90,32 +107,39 @@ export function LifeWorkoutSessionBlock({
   const doneSets = sets.filter((set) => set.done)
   const volume = doneSets.reduce((sum, set) => sum + set.reps * set.weight, 0)
 
-  const updateSet = (index: number, patch: Partial<WorkoutSet>) =>
-    setItems((current) =>
-      current.map((item) =>
+  const updateSet = (index: number, patch: Partial<WorkoutSet>, event: React.SyntheticEvent) =>
+    setItems(
+      items.map((item) =>
         item.id === active.id
           ? { ...item, sets: item.sets.map((set, i) => (i === index ? { ...set, ...patch } : set)) }
           : item,
       ),
+      createChangeEventDetails('item-press', event),
     )
 
-  const toggleSet = (index: number) => {
+  const toggleSet = (index: number, event: React.SyntheticEvent) => {
     const done = !active.sets[index]!.done
-    updateSet(index, { done })
+    if (!updateSet(index, { done }, event)) return
     setRest(done ? restSeconds : 0)
     onSetToggle?.(active.id, index, done)
   }
 
-  const adjuster = (label: string, value: number, unit: string, onChange: (value: number) => void, step: number) => (
+  const adjuster = (
+    label: string,
+    value: number,
+    unit: string,
+    onChange: (value: number, event: React.SyntheticEvent) => void,
+    step: number,
+  ) => (
     <span className="flex items-center justify-center sm:gap-1">
-      <Button size="icon" variant="ghost" className="size-7 sm:size-8" aria-label={`减少${label}`} onClick={() => onChange(Math.max(0, value - step))}>
-        <Minus size={14} />
+      <Button size="icon" variant="ghost" className="size-7 sm:size-8" aria-label={`减少${label}`} onClick={(event) => onChange(Math.max(0, value - step), event)}>
+        <MinusIcon size={14} />
       </Button>
       <span className="text-center sm:min-w-12 text-base font-semibold whitespace-nowrap tabular-nums">
         {value} <span className="text-sm font-normal text-glaze-n600">{unit}</span>
       </span>
-      <Button size="icon" variant="ghost" className="size-7 sm:size-8" aria-label={`增加${label}`} onClick={() => onChange(value + step)}>
-        <Plus size={14} />
+      <Button size="icon" variant="ghost" className="size-7 sm:size-8" aria-label={`增加${label}`} onClick={(event) => onChange(value + step, event)}>
+        <PlusIcon size={14} />
       </Button>
     </span>
   )
@@ -161,9 +185,9 @@ export function LifeWorkoutSessionBlock({
                   aria-label={item.name}
                 >
                   {complete ? (
-                    <Check size={16} weight="bold" className="text-glaze-mint-700" />
+                    <CheckIcon size={16} weight="bold" className="text-glaze-mint-700" />
                   ) : (
-                    <span className="text-xs font-semibold tabular-nums">{done}</span>
+                    <span className="text-xs font-medium tabular-nums">{done}</span>
                   )}
                 </ProgressRing>
                 <span className="flex min-w-0 flex-1 flex-col">
@@ -183,7 +207,7 @@ export function LifeWorkoutSessionBlock({
           <span className="text-lg font-semibold">{active.name}</span>
           {rest > 0 && (
             <span className="flex items-center gap-2 text-sm">
-              <Timer size={18} className="text-glaze-accent-700" aria-hidden />
+              <TimerIcon size={18} className="text-glaze-accent-700" aria-hidden />
               休息{' '}
               <span className="text-lg font-semibold tabular-nums">
                 {Math.floor(rest / 60)}:{String(rest % 60).padStart(2, '0')}
@@ -204,17 +228,17 @@ export function LifeWorkoutSessionBlock({
               )}
             >
               <span className="text-sm text-glaze-n600 tabular-nums">{index + 1}</span>
-              {adjuster('重量', set.weight, 'kg', (weight) => updateSet(index, { weight }), 2.5)}
-              {adjuster('次数', set.reps, '次', (reps) => updateSet(index, { reps }), 1)}
+              {adjuster('重量', set.weight, 'kg', (weight, event) => updateSet(index, { weight }, event), 2.5)}
+              {adjuster('次数', set.reps, '次', (reps, event) => updateSet(index, { reps }, event), 1)}
               <Button
                 size="icon"
                 variant={set.done ? 'soft' : 'secondary'}
                 hue="mint"
                 aria-label={`第 ${index + 1} 组完成`}
                 aria-pressed={Boolean(set.done)}
-                onClick={() => toggleSet(index)}
+                onClick={(event) => toggleSet(index, event)}
               >
-                <Check size={18} weight="bold" />
+                <CheckIcon size={18} weight="bold" />
               </Button>
             </li>
           ))}
@@ -223,17 +247,18 @@ export function LifeWorkoutSessionBlock({
           variant="secondary"
           size="sm"
           className="self-start"
-          onClick={() =>
-            setItems((current) =>
-              current.map((item) =>
+          onClick={(event) =>
+            setItems(
+              items.map((item) =>
                 item.id === active.id
                   ? { ...item, sets: [...item.sets, { ...(item.sets.at(-1) ?? { reps: 8, weight: 20 }), done: false }] }
                   : item,
               ),
+              createChangeEventDetails('item-press', event),
             )
           }
         >
-          <Plus size={14} />
+          <PlusIcon size={14} />
           加一组
         </Button>
       </Tile>

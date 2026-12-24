@@ -1,0 +1,27 @@
+{
+  "exportName": "PortfolioOverviewBlock",
+  "title": {
+    "zh": "投资组合",
+    "en": "Portfolio Overview"
+  },
+  "category": "finance",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "多账户的资产走势、配置、持仓和流水。",
+    "en": "Multi-account equity trend, allocation breakdown, holdings, and transaction history."
+  },
+  "highlights": [
+    {
+      "zh": "人民币 / 港美股账户切换",
+      "en": "Switch between CNY and HK/US brokerage accounts"
+    },
+    {
+      "zh": "持仓明细带仓位占比条与盈亏着色",
+      "en": "Holdings table with position weight bars and PnL coloring"
+    },
+    {
+      "zh": "对账单导出与持仓点击回调",
+      "en": "Statement export and holding row click callbacks"
+    }
+  ]
+}

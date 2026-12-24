@@ -10,6 +10,15 @@ const RADAR_DATA = [
   { skill: '合规', current: 95, benchmark: 68 },
 ]
 
+const RADAR_DATA_CODE = `const data = [
+  { skill: '响应速度', current: 92, benchmark: 76 },
+  { skill: '解决率', current: 96, benchmark: 70 },
+  { skill: '满意度', current: 88, benchmark: 72 },
+  { skill: '专业度', current: 94, benchmark: 78 },
+  { skill: '沟通', current: 90, benchmark: 80 },
+  { skill: '合规', current: 95, benchmark: 68 },
+]`
+
 const demo: ComponentDemoGroup = {
   hero: {
     align: 'start',
@@ -26,12 +35,14 @@ const demo: ComponentDemoGroup = {
     ),
     code: `import { RadarChart } from '@/components/ui/radar-chart'
 
+${RADAR_DATA_CODE}
+
 export function Example() {
   return (
     <RadarChart
       angleKey="skill"
       showLegend
-      data={[{ skill: '响应速度', current: 92, benchmark: 76 }]}
+      data={data}
       series={[
         { dataKey: 'current', label: '本季度' },
         { dataKey: 'benchmark', label: '上季度' },
@@ -55,6 +66,8 @@ export function Example() {
         />
       ),
       code: `import { RadarChart } from '@/components/ui/radar-chart'
+
+${RADAR_DATA_CODE}
 
 export function Example() {
   return (
@@ -87,6 +100,8 @@ export function Example() {
         />
       ),
       code: `import { RadarChart } from '@/components/ui/radar-chart'
+
+${RADAR_DATA_CODE}
 
 export function Example() {
   return (
@@ -158,6 +173,8 @@ export function Example() {
         />
       ),
       code: `import { RadarChart } from '@/components/ui/radar-chart'
+
+${RADAR_DATA_CODE}
 
 export function Example() {
   return (

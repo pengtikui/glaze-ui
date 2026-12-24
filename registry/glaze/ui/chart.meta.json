@@ -1,0 +1,77 @@
+{
+  "title": "Chart",
+  "cnTitle": "图表基础",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "自己搭图表用的基础件：容器、提示框、图例和标注。",
+    "en": "Building blocks for your own Recharts charts: container, tooltip, legend, bands and markers, range slider, drag to zoom, and pattern fills."
+  },
+  "parts": [
+    "ChartContainer",
+    "ChartTooltip",
+    "ChartTooltipContent",
+    "ChartLegend",
+    "ChartLegendContent",
+    "ChartCenter",
+    "useChart",
+    "useChartTheme",
+    "useChartHiddenKeys"
+  ],
+  "dataAttributes": [],
+  "cssVars": [
+    "--color-<key>",
+    "--chart-grid",
+    "--chart-axis",
+    "--chart-cursor",
+    "--chart-cursor-fill"
+  ],
+  "whenToUse": [
+    {
+      "zh": "所有 Recharts 图表的统一容器（ChartContainer）、色板映射、图例与浮层 Tooltip",
+      "en": "Shared wrapper (ChartContainer), palette mapping, legends, and tooltips for all Recharts visualizations"
+    },
+    {
+      "zh": "给 ChartContainer 传入非空的 a11ySummary 数组后，可聚焦图表并用方向键逐点读取",
+      "en": "Pass a nonempty a11ySummary array to ChartContainer to focus the chart and read each point with the arrow keys"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "line-chart",
+      "zh": "直接绘制时间序列折线图，无需手写 Recharts 容器",
+      "en": "Ready-to-use time-series line chart without wiring Recharts manually"
+    },
+    {
+      "slug": "bar-chart",
+      "zh": "直接绘制分类对比柱状图",
+      "en": "Ready-to-use categorical comparison bar chart"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / ↑",
+      "zh": "读取并播报上一个数据点",
+      "en": "Move to and announce the previous data point"
+    },
+    {
+      "key": "→ / ↓",
+      "zh": "读取并播报下一个数据点",
+      "en": "Move to and announce the next data point"
+    },
+    {
+      "key": "Home / End",
+      "zh": "跳到首尾数据点",
+      "en": "Jump to the first or last data point"
+    },
+    {
+      "key": "Esc",
+      "zh": "清除当前读取的数据点，焦点留在图表上",
+      "en": "Clear the active data point and keep focus on the chart"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+    "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
+  }
+}

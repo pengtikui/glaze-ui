@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "credit-card-field-demo",
+  "type": "registry:component",
+  "title": "CreditCardField examples",
+  "description": "Usage examples for CreditCardField: basic usage; Separate fields; Card number only; Card brands.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/credit-card-field",
+    "@glaze/field"
+  ],
+  "categories": [
+    "examples",
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "examples/credit-card-field/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/credit-card-field/usage.tsx",
+      "content": "import { CreditCardField } from '@/components/ui/credit-card-field'\n\nexport function Example() {\n  return (\n    <CreditCardField className=\"max-w-md\" defaultValue={{ number: '4242424242424242' }} />\n  )\n}\n"
+    },
+    {
+      "path": "examples/credit-card-field/fields.tsx",
+      "type": "registry:component",
+      "target": "components/examples/credit-card-field/fields.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport {\n  CreditCardField,\n  CreditCardFieldBrand,\n  CreditCardFieldCvc,\n  CreditCardFieldExpiry,\n  CreditCardFieldGroup,\n  CreditCardFieldNumber,\n  isValidCreditCard,\n} from '@/components/ui/credit-card-field'\nimport { Field, FieldError, FieldLabel } from '@/components/ui/field'\n\nexport function Example() {\n  const [valid, setValid] = React.useState(false)\n\n  return (\n    <CreditCardField\n      onValueChange={(card) => setValid(isValidCreditCard(card))}\n      className=\"grid max-w-sm grid-cols-2 gap-4\"\n    >\n      <Field validationMode=\"onBlur\" className=\"col-span-2\">\n        <FieldLabel>Card number</FieldLabel>\n        <CreditCardFieldGroup>\n          <CreditCardFieldNumber placeholder=\"1234 5678 9012 3456\" />\n          <CreditCardFieldBrand />\n        </CreditCardFieldGroup>\n        <FieldError match=\"customError\" />\n      </Field>\n      <Field validationMode=\"onBlur\">\n        <FieldLabel>Expiry date</FieldLabel>\n        <CreditCardFieldGroup>\n          <CreditCardFieldExpiry />\n        </CreditCardFieldGroup>\n        <FieldError match=\"customError\" />\n      </Field>\n      <Field validationMode=\"onBlur\">\n        <FieldLabel>Security code</FieldLabel>\n        <CreditCardFieldGroup>\n          <CreditCardFieldCvc placeholder=\"3 digits on the back\" />\n        </CreditCardFieldGroup>\n        <FieldError match=\"customError\" />\n      </Field>\n      <Button disabled={!valid} className=\"col-span-2\">\n        Add card\n      </Button>\n    </CreditCardField>\n  )\n}\n"
+    },
+    {
+      "path": "examples/credit-card-field/number-only.tsx",
+      "type": "registry:component",
+      "target": "components/examples/credit-card-field/number-only.tsx",
+      "content": "import {\n  CreditCardField,\n  CreditCardFieldBrand,\n  CreditCardFieldGroup,\n  CreditCardFieldNumber,\n} from '@/components/ui/credit-card-field'\nimport { Field, FieldLabel } from '@/components/ui/field'\n\nexport function Example() {\n  return (\n    <CreditCardField className=\"max-w-xs\" defaultValue={{ number: '6222021234567890123' }}>\n      <Field>\n        <FieldLabel>Payout account</FieldLabel>\n        <CreditCardFieldGroup>\n          <CreditCardFieldBrand />\n          <CreditCardFieldNumber placeholder=\"Bank card number\" name=\"account\" />\n        </CreditCardFieldGroup>\n      </Field>\n    </CreditCardField>\n  )\n}\n"
+    },
+    {
+      "path": "examples/credit-card-field/brands.tsx",
+      "type": "registry:component",
+      "target": "components/examples/credit-card-field/brands.tsx",
+      "content": "import { CreditCardBrandMark, type CreditCardBrand } from '@/components/ui/credit-card-field'\n\nconst BRANDS: CreditCardBrand[] = ['unionpay', 'visa', 'mastercard', 'amex', 'jcb', 'discover', 'diners']\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      {BRANDS.map((brand) => (\n        <CreditCardBrandMark key={brand} brand={brand} />\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

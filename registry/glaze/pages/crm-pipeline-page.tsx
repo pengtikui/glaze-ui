@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { UploadSimple } from '@phosphor-icons/react'
+import { UploadSimpleIcon } from '@phosphor-icons/react'
 import { CommerceOrderFulfillmentBlock } from '@/components/blocks/commerce-order-fulfillment-block'
 import {
   CsvImportBlock,
@@ -192,7 +192,7 @@ export function CrmPipelinePage() {
               ]}
             />
             <Button variant="secondary" size="sm" onClick={() => setImportOpen(true)}>
-              <UploadSimple size={15} weight="bold" />
+              <UploadSimpleIcon size={15} weight="bold" />
               <span>导入线索</span>
             </Button>
           </div>

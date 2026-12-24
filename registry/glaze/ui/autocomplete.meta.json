@@ -1,0 +1,85 @@
+{
+  "title": "Autocomplete",
+  "cnTitle": "自动补全",
+  "category": "selection",
+  "kind": "base-ui",
+  "baseUiSlug": "autocomplete",
+  "baseUiPackage": "@base-ui/react/autocomplete",
+  "description": {
+    "zh": "输入时给出建议的输入框。",
+    "en": "Text input that shows matching suggestions as you type."
+  },
+  "parts": [
+    "Autocomplete",
+    "AutocompleteInput",
+    "AutocompleteClear",
+    "AutocompleteContent",
+    "AutocompleteList",
+    "AutocompleteEmpty",
+    "AutocompleteItem",
+    "AutocompleteGroup",
+    "AutocompleteLabel",
+    "AutocompleteSeparator",
+    "AutocompleteCollection"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "建议列表展开态",
+      "en": "Present when the suggestion list is open"
+    },
+    {
+      "attr": "data-highlighted",
+      "zh": "高亮建议项",
+      "en": "Present on the highlighted suggestion"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin",
+    "--anchor-width"
+  ],
+  "whenToUse": [
+    {
+      "zh": "搜索框、邮箱地址或自定义标签，允许用户保留自己输入的任意文本",
+      "en": "Search boxes, email inputs, or custom tags where users can keep any typed text"
+    },
+    {
+      "zh": "下拉建议只是输入辅助，不强制限制在列表范围内",
+      "en": "Dropdown suggestions assist typing without restricting the final value"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "combobox",
+      "zh": "必须从给定集合里选值，不允许任意文本",
+      "en": "Values must come from a predefined set, disallowing arbitrary text"
+    },
+    {
+      "slug": "select",
+      "zh": "选项少且不需要键盘打字过滤",
+      "en": "Few options where keyboard filtering is unnecessary"
+    },
+    {
+      "slug": "trigger-menu",
+      "zh": "只针对文本里 @、/ 后面的那一段给建议",
+      "en": "Suggestions only for the part typed after @ or / inside longer text"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "↑ / ↓",
+      "zh": "在建议项间移动高亮",
+      "en": "Move the highlight through suggestions"
+    },
+    {
+      "key": "Enter",
+      "zh": "将高亮的建议填入输入框",
+      "en": "Fill the input with the highlighted suggestion"
+    },
+    {
+      "key": "Esc",
+      "zh": "收起建议列表",
+      "en": "Dismiss the suggestion list"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion-demo",
+  "type": "registry:component",
+  "title": "Accordion examples",
+  "description": "Usage examples for Accordion: basic usage; Multiple expanded; Subtitles; Disabled item.",
+  "registryDependencies": [
+    "@glaze/accordion",
+    "@glaze/button",
+    "@glaze/status-pill",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "data"
+  ],
+  "files": [
+    {
+      "path": "examples/accordion/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/accordion/usage.tsx",
+      "content": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'\n\nexport function Example() {\n  return (\n    <Accordion defaultValue={['a']}>\n      <AccordionItem value=\"a\">\n        <AccordionTrigger>How do I get an invoice?</AccordionTrigger>\n        <AccordionContent>\n          Request one from Order details after you pay. We email it within 1 business day.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"b\">\n        <AccordionTrigger>Which payment methods do you accept?</AccordionTrigger>\n        <AccordionContent>\n          Credit card, PayPal, and Apple Pay. Business customers can pay by bank transfer.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  )\n}\n"
+    },
+    {
+      "path": "examples/accordion/multiple-controlled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/accordion/multiple-controlled.tsx",
+      "content": "import * as React from 'react'\nimport { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'\nimport { Button } from '@/components/ui/button'\n\nexport function Example() {\n  const [openItems, setOpenItems] = React.useState<string[]>(['network'])\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Button size=\"sm\" variant=\"secondary\" onClick={() => setOpenItems(['network', 'storage'])}>\n        Expand all\n      </Button>\n      <Accordion multiple value={openItems} onValueChange={(v) => setOpenItems(v as string[])}>\n        <AccordionItem value=\"network\">\n          <AccordionTrigger>\n            <span className=\"flex min-w-0 flex-col\">\n              Network and edge acceleration\n              <span className=\"text-xs font-normal text-glaze-n600\">Anycast BGP · TLS 1.3</span>\n            </span>\n          </AccordionTrigger>\n          <AccordionContent>\n            HTTP/3 acceleration is on for all 42 edge PoPs worldwide.\n          </AccordionContent>\n        </AccordionItem>\n        <AccordionItem value=\"storage\">\n          <AccordionTrigger>\n            <span className=\"flex min-w-0 flex-col\">\n              Snapshot policy\n              <span className=\"text-xs font-normal text-glaze-n600\">Incremental every 6 hours</span>\n            </span>\n          </AccordionTrigger>\n          <AccordionContent>\n            Cross-region backups; restore in seconds.\n          </AccordionContent>\n        </AccordionItem>\n      </Accordion>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/accordion/rich-subtitle.tsx",
+      "type": "registry:component",
+      "target": "components/examples/accordion/rich-subtitle.tsx",
+      "content": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'\nimport { StatusPill } from '@/components/ui/status-pill'\n\nexport function Example() {\n  return (\n    <Accordion defaultValue={['node-1']}>\n      <AccordionItem value=\"node-1\">\n        <AccordionTrigger>\n          <span className=\"flex min-w-0 flex-col\">\n            Shanghai primary cluster\n            <span className=\"text-xs font-normal text-glaze-n600\">14 nodes online · 11ms latency</span>\n          </span>\n        </AccordionTrigger>\n        <AccordionContent>\n          <StatusPill status=\"normal\" size=\"sm\">Health check passed</StatusPill>\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  )\n}\n"
+    },
+    {
+      "path": "examples/accordion/disabled-item.tsx",
+      "type": "registry:component",
+      "target": "components/examples/accordion/disabled-item.tsx",
+      "content": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'\n\nexport function Example() {\n  return (\n    <Accordion defaultValue={['basic']}>\n      <AccordionItem value=\"basic\">\n        <AccordionTrigger>Basic settings</AccordionTrigger>\n        <AccordionContent>Change the instance size and backup schedule anytime.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"enterprise\" disabled>\n        <AccordionTrigger>Compliance audit (Enterprise)</AccordionTrigger>\n        <AccordionContent>Not enabled</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  )\n}\n"
+    }
+  ]
+}

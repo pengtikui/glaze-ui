@@ -1,0 +1,81 @@
+{
+  "title": "NavigationMenu",
+  "cnTitle": "导航菜单",
+  "category": "navigation",
+  "kind": "base-ui",
+  "baseUiSlug": "navigation-menu",
+  "baseUiPackage": "@base-ui/react/navigation-menu",
+  "description": {
+    "zh": "带下拉面板的网站导航。",
+    "en": "Site navigation bar with expandable dropdown panels."
+  },
+  "parts": [
+    "NavigationMenu",
+    "NavigationMenuList",
+    "NavigationMenuItem",
+    "NavigationMenuTrigger",
+    "NavigationMenuContent",
+    "NavigationMenuLink",
+    "navigationMenuTriggerStyle"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "导航面板展开态",
+      "en": "Present when the navigation panel is open"
+    },
+    {
+      "attr": "data-active",
+      "zh": "当前激活导航链接",
+      "en": "Present on the active navigation link"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin"
+  ],
+  "whenToUse": [
+    {
+      "zh": "站点顶部导航栏，悬停或点击展开多列分组链接与产品入口",
+      "en": "Site header navigation with hover or click multi-column link panels and product entries"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "sidebar",
+      "zh": "应用左侧持久展开的多级导航目录",
+      "en": "Persistent multi-level app navigation on the left edge"
+    },
+    {
+      "slug": "tabs",
+      "zh": "同一页面内的内容视图切换",
+      "en": "Switching views within the same page"
+    },
+    {
+      "slug": "menubar",
+      "zh": "应用内命令式下拉菜单栏",
+      "en": "Desktop-style command dropdown bar"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Tab / ← / →",
+      "zh": "在顶级导航项间移动",
+      "en": "Move between top-level navigation items"
+    },
+    {
+      "key": "Enter / Space",
+      "zh": "聚焦触发按钮时展开导航面板",
+      "en": "Open the panel when its trigger button has focus"
+    },
+    {
+      "key": "Enter",
+      "zh": "打开聚焦的链接",
+      "en": "Follow the focused link"
+    },
+    {
+      "key": "Esc",
+      "zh": "收起导航面板",
+      "en": "Collapse the navigation panel"
+    }
+  ]
+}

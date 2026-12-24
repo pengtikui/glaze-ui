@@ -1,4 +1,4 @@
-import { Database } from '@phosphor-icons/react'
+import { DatabaseIcon } from '@phosphor-icons/react'
 import {
   AiChainOfThought,
   AiChainOfThoughtContent,
@@ -94,7 +94,7 @@ export function Example() {
                 label="拉取最新容器镜像"
                 duration="0.8s"
                 status="complete"
-                icon={<Database size={13} weight="bold" />}
+                icon={<DatabaseIcon size={13} weight="bold" />}
               />
               <AiChainOfThoughtStep
                 label="执行连接池健康检查"
@@ -108,7 +108,7 @@ export function Example() {
           </AiChainOfThought>
         </div>
       ),
-      code: `import { Database } from '@phosphor-icons/react'
+      code: `import { DatabaseIcon } from '@phosphor-icons/react'
 import {
   AiChainOfThought,
   AiChainOfThoughtContent,
@@ -121,7 +121,7 @@ export function Example() {
     <AiChainOfThought defaultOpen>
       <AiChainOfThoughtHeader>预发环境回归巡检</AiChainOfThoughtHeader>
       <AiChainOfThoughtContent>
-        <AiChainOfThoughtStep label="拉取最新容器镜像" status="complete" icon={<Database size={13} />} />
+        <AiChainOfThoughtStep label="拉取最新容器镜像" status="complete" icon={<DatabaseIcon size={13} />} />
         <AiChainOfThoughtStep label="执行连接池健康检查" description="连接超时" status="error" />
         <AiChainOfThoughtStep label="重试备用只读副本" status="active" />
         <AiChainOfThoughtStep label="汇总巡检报告" status="pending" />

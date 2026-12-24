@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CornersOut, Cube, Drop } from '@phosphor-icons/react'
+import { CornersOutIcon, CubeIcon, DropIcon } from '@phosphor-icons/react'
 import {
   ScrubSlider,
   ScrubSliderGroup,
@@ -43,7 +43,7 @@ function ScrubSliderPreviewDemo() {
       <ScrubSliderGroup hue="aqua" size="sm">
         <ScrubSlider value={radius} onValueChange={setRadius} min={0} max={64}>
           <ScrubSliderLabel>
-            <CornersOut size={14} />
+            <CornersOutIcon size={14} />
             圆角
           </ScrubSliderLabel>
           <ScrubSliderInput />
@@ -56,14 +56,14 @@ function ScrubSliderPreviewDemo() {
           format={{ style: 'unit', unit: 'degree' }}
         >
           <ScrubSliderLabel>
-            <Cube size={14} />
+            <CubeIcon size={14} />
             旋转
           </ScrubSliderLabel>
           <ScrubSliderInput />
         </ScrubSlider>
         <ScrubSlider value={opacity} onValueChange={setOpacity} min={0} max={1} step={0.01} format={{ style: 'percent' }}>
           <ScrubSliderLabel>
-            <Drop size={14} />
+            <DropIcon size={14} />
             不透明度
           </ScrubSliderLabel>
           <ScrubSliderInput />
@@ -137,7 +137,7 @@ export function Example() {
       minHeight: 340,
       render: () => <ScrubSliderPreviewDemo />,
       code: `import * as React from 'react'
-import { CornersOut, Cube, Drop } from '@phosphor-icons/react'
+import { CornersOutIcon, CubeIcon, DropIcon } from '@phosphor-icons/react'
 import { ScrubSlider, ScrubSliderGroup, ScrubSliderInput, ScrubSliderLabel } from '@/components/ui/scrub-slider'
 
 export function Example() {
@@ -154,7 +154,7 @@ export function Example() {
       <ScrubSliderGroup hue="aqua" size="sm">
         <ScrubSlider value={radius} onValueChange={setRadius} min={0} max={64}>
           <ScrubSliderLabel>
-            <CornersOut size={14} />
+            <CornersOutIcon size={14} />
             圆角
           </ScrubSliderLabel>
           <ScrubSliderInput />
@@ -167,14 +167,14 @@ export function Example() {
           format={{ style: 'unit', unit: 'degree' }}
         >
           <ScrubSliderLabel>
-            <Cube size={14} />
+            <CubeIcon size={14} />
             旋转
           </ScrubSliderLabel>
           <ScrubSliderInput />
         </ScrubSlider>
         <ScrubSlider value={opacity} onValueChange={setOpacity} min={0} max={1} step={0.01} format={{ style: 'percent' }}>
           <ScrubSliderLabel>
-            <Drop size={14} />
+            <DropIcon size={14} />
             不透明度
           </ScrubSliderLabel>
           <ScrubSliderInput />

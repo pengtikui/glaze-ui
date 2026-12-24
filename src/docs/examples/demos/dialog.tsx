@@ -31,7 +31,7 @@ function DialogControlledFormDemo() {
   const [name, setName] = React.useState('Grafana')
   const [url, setUrl] = React.useState('https://metrics.internal')
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = (e: React.SubmitEvent) => {
     e.preventDefault()
     setOpen(false)
     toast({ title: `已保存服务「${name}」`, description: url, status: 'normal' })

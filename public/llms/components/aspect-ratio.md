@@ -2,16 +2,98 @@
 
 > Container with a fixed width-to-height ratio for images, video, or maps.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/aspect-ratio`
+- Import from: `@/components/ui/aspect-ratio`
+- Exports: `AspectRatio`
+- npm dependencies: `cn`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/aspect-ratio.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/aspect-ratio-demo.json
 
-```bash
-npx shadcn@latest add @glaze/aspect-ratio
+## Usage
+
+```tsx
+import { AspectRatio } from '@/components/ui/aspect-ratio'
+
+export function Example() {
+  return (
+    <AspectRatio ratio={16 / 9} className="max-w-md">
+      <img src="/photos/lake.jpg" alt="Sunset over a lake" className="size-full rounded-inner object-cover" />
+    </AspectRatio>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/aspect-ratio.json`
-- **Import Path**: `@/components/ui/aspect-ratio`
-- **Exports**: `AspectRatio`
-- **NPM Dependencies**: `cn`
+## Examples
+
+### Common ratios
+
+```tsx
+import { AspectRatio } from '@/components/ui/aspect-ratio'
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-4 items-end gap-4">
+      {[4 / 3, 1, 3 / 4, 9 / 16].map((ratio) => (
+        <AspectRatio key={ratio} ratio={ratio}>
+          <img src="/photos/lake.jpg" alt="Sunset over a lake" className="size-full rounded-inner object-cover" />
+        </AspectRatio>
+      ))}
+    </div>
+  )
+}
+```
+
+### Card covers
+
+One photo is landscape and one is portrait; both covers are the same height.
+
+```tsx
+import { AspectRatio } from '@/components/ui/aspect-ratio'
+import { Tile } from '@/components/ui/tile'
+
+const STAYS = [
+  { name: 'Lakeside cabin', price: '¥680 / night', photo: '/photos/lake.jpg' },
+  { name: 'Forest cottage', price: '¥920 / night', photo: '/photos/forest.jpg' },
+]
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      {STAYS.map((stay) => (
+        <Tile key={stay.name} tone="white" className="gap-3 p-3">
+          <AspectRatio ratio={4 / 3}>
+            <img src={stay.photo} alt={stay.name} className="size-full rounded-inner object-cover" />
+          </AspectRatio>
+          <div className="flex justify-between px-1 pb-1 text-sm">
+            <span className="font-semibold">{stay.name}</span>
+            <span className="font-medium">{stay.price}</span>
+          </div>
+        </Tile>
+      ))}
+    </div>
+  )
+}
+```
+
+### Loading placeholder
+
+Show a Skeleton until the image loads; the height stays the same.
+
+```tsx
+import { AspectRatio } from '@/components/ui/aspect-ratio'
+import { Skeleton } from '@/components/ui/skeleton'
+
+export function Cover({ src, alt }: { src?: string; alt: string }) {
+  return (
+    <AspectRatio ratio={16 / 9}>
+      {src ? (
+        <img src={src} alt={alt} className="size-full rounded-inner object-cover" />
+      ) : (
+        <Skeleton shape="box" className="size-full" />
+      )}
+    </AspectRatio>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,14 +102,14 @@ npx shadcn@latest add @glaze/aspect-ratio
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Avatar](/llms/components/avatar.md) | User or organization avatars |
-| [Skeleton](/llms/components/skeleton.md) | Loading placeholders whose height comes from the content |
+| [Avatar](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/avatar.md) | User or organization avatars |
+| [Skeleton](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/skeleton.md) | Loading placeholders whose height comes from the content |
 
 ## API Reference
 
 ### AspectRatio
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -36,27 +118,3 @@ Extends: `React.ComponentProps<'div'>`
 ### CSS Variables
 
 - `--aspect-ratio`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { cn } from 'cn'
-
-export interface AspectRatioProps extends React.ComponentProps<'div'> {
-  /** Width divided by height, such as 16 / 9 */
-  ratio: number
-}
-
-/** Box that keeps its ratio at any width. Fill it with `size-full` content, plus `object-cover` for images; taller content overflows. */
-export function AspectRatio({ ratio, className, style, ...props }: AspectRatioProps) {
-  return (
-    <div
-      data-slot="aspect-ratio"
-      style={{ '--aspect-ratio': ratio, ...style } as React.CSSProperties}
-      className={cn('relative aspect-(--aspect-ratio) min-h-0 w-full', className)}
-      {...props}
-    />
-  )
-}
-```

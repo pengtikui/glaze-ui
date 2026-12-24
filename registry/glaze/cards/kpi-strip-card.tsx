@@ -1,10 +1,11 @@
 import { StatusPill } from '@/components/ui/status-pill'
-import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Status, TileTone } from '@/lib/tokens'
 
 export interface KpiStripCardProps extends CardTileProps {
+  /** Metrics shown side by side; only the first 4 are shown */
   metrics: { label: string; value: string; delta: string; status: Status; sub?: string }[]
+  /** Card background */
   tone?: TileTone
 }
 
@@ -24,13 +25,13 @@ export function KpiStripCard({
             className={i > 0 ? 'lg:border-l lg:border-glaze-n150 lg:pl-6' : ''}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[14px] font-medium text-(--tile-soft)">{m.label}</span>
+              <span className="text-sm font-medium text-(--tile-soft)">{m.label}</span>
               <StatusPill status={m.status} showDot={false} size="sm">{m.delta}</StatusPill>
             </div>
-            <div className="mt-2 font-glaze-display text-[32px] leading-none font-bold tracking-[-0.03em] text-(--tile-ink)">
+            <div className="mt-2 font-glaze-display text-3xl leading-none font-bold tracking-tight text-(--tile-ink)">
               {m.value}
             </div>
-            {m.sub && <div className="mt-1.5 text-[12px] text-(--tile-soft)">{m.sub}</div>}
+            {m.sub && <div className="mt-1.5 text-xs text-(--tile-soft)">{m.sub}</div>}
           </div>
         ))}
       </div>

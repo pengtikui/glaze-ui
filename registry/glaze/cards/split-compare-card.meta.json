@@ -1,0 +1,13 @@
+{
+  "code": "F16",
+  "componentName": "SplitCompareCard",
+  "name": {
+    "zh": "分栏对比",
+    "en": "Split Compare"
+  },
+  "slots": {
+    "zh": "双版本灰度配置与指标拖拽对照",
+    "en": "Side-by-side canary configuration and metric comparison with draggable divider"
+  },
+  "domain": "ops"
+}

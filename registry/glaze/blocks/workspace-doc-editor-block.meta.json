@@ -1,0 +1,27 @@
+{
+  "exportName": "WorkspaceDocEditorBlock",
+  "title": {
+    "zh": "文档编辑器",
+    "en": "Document Editor"
+  },
+  "category": "workspace",
+  "tone": "lilac",
+  "description": {
+    "zh": "纸张样式的文档编辑器，带菜单栏、格式工具栏和批注。",
+    "en": "A paper-style document editor with a menu bar, formatting toolbar and comments."
+  },
+  "highlights": [
+    {
+      "zh": "斜杠选样式",
+      "en": "Slash menu for styles"
+    },
+    {
+      "zh": "@ 提到同事",
+      "en": "@ mentions"
+    },
+    {
+      "zh": "悬浮批注",
+      "en": "Floating comments"
+    }
+  ]
+}

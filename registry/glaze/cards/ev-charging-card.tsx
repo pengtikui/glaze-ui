@@ -1,4 +1,4 @@
-import { Lightning } from '@phosphor-icons/react'
+import { LightningIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -15,6 +15,7 @@ export interface EvChargingCardProps extends CardTileProps {
   timeLeft: string
   /** Values in the bottom row, such as power, energy and cost */
   stats: { label: string; value: string }[]
+  /** Called when the stop charging button is clicked */
   onStop?: () => void
 }
 
@@ -38,7 +39,7 @@ export function EvChargingCard({
           <span className="truncate text-sm text-(--tile-soft)">{station}</span>
           <span className="flex items-center gap-1.5">
             <span className="text-3xl font-bold tracking-tight">{level}%</span>
-            <Lightning size={18} weight="fill" className="animate-pulse text-(--tile-accent) motion-reduce:animate-none" />
+            <LightningIcon size={18} weight="fill" className="animate-pulse text-(--tile-accent) motion-reduce:animate-none" />
             <span className="text-sm text-(--tile-soft)">{timeLeft}</span>
           </span>
         </div>

@@ -1,0 +1,13 @@
+{
+  "code": "S32",
+  "componentName": "SocialSupportCard",
+  "name": {
+    "zh": "赞赏",
+    "en": "Creator Support"
+  },
+  "slots": {
+    "zh": "支持者头像组 · 目标进度条 · 多档位打赏支持",
+    "en": "Supporter avatars · goal progress bar · tiered tip options"
+  },
+  "domain": "social"
+}

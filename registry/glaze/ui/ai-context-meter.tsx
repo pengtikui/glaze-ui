@@ -1,12 +1,13 @@
 import * as React from 'react'
 import { Popover as BasePopover } from '@base-ui/react/popover'
 import { Select as BaseSelect } from '@base-ui/react/select'
-import { CaretDown, Check, Cpu, Lightning, Sparkle } from '@phosphor-icons/react'
+import { CaretDownIcon, CheckIcon, CpuIcon, LightningIcon, SparkleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
 import { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
 
 export interface AiContextMeterProps extends React.ComponentProps<typeof BasePopover.Root> {
+  /** Token counts and estimated cost of the current context */
   usage: AiContextUsage
 }
 
@@ -82,7 +83,7 @@ export function AiContextMeterTrigger({
       <BasePopover.Trigger
         data-slot="ai-context-meter-trigger"
         className={cn(
-          'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors',
+          'glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors',
           SURFACE_CLASS[surface],
           className,
         )}
@@ -268,6 +269,7 @@ export interface AiModelSelectorTriggerProps
   extends React.ComponentProps<typeof BaseSelect.Trigger> {
   /** Color of the current model */
   hue?: Hue
+  /** Background: soft on white, white on gray or pastel backgrounds */
   surface?: 'soft' | 'white'
 }
 
@@ -285,7 +287,7 @@ export function AiModelSelectorTrigger({
       <BaseSelect.Trigger
         data-slot="ai-model-selector-trigger"
         className={cn(
-          'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors data-popup-open:ring-2 data-popup-open:ring-glaze-accent-500',
+          'glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors data-popup-open:ring-2 data-popup-open:ring-glaze-accent-500',
           SURFACE_CLASS[surface],
           className,
         )}
@@ -295,11 +297,11 @@ export function AiModelSelectorTrigger({
           className="inline-flex h-4 w-4 items-center justify-center rounded-full"
           style={{ backgroundColor: palette[100], color: palette[700] }}
         >
-          <Sparkle size={14} weight="fill" />
+          <SparkleIcon size={14} weight="fill" />
         </span>
         <span className="max-w-[140px] truncate">{children}</span>
         <BaseSelect.Icon className="text-glaze-n500">
-          <CaretDown size={14} weight="bold" />
+          <CaretDownIcon size={14} weight="bold" />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
     </PopupTriggerScope>
@@ -377,6 +379,7 @@ export function AiModelSelectorLabel({
 
 export interface AiModelSelectorItemProps
   extends Omit<React.ComponentProps<typeof BaseSelect.Item>, 'value' | 'children'> {
+  /** Model shown by the item; its id is the select value */
   model: AiModelOption
 }
 
@@ -406,9 +409,9 @@ export function AiModelSelectorItem({
           style={{ backgroundColor: palette[100], color: palette[700] }}
         >
           {model.tag === '极速' ? (
-            <Lightning size={14} weight="fill" />
+            <LightningIcon size={14} weight="fill" />
           ) : (
-            <Cpu size={14} weight="duotone" />
+            <CpuIcon size={14} weight="duotone" />
           )}
         </span>
         <div className="min-w-0">
@@ -437,7 +440,7 @@ export function AiModelSelectorItem({
         </div>
       </div>
       <BaseSelect.ItemIndicator className="mt-1 shrink-0 text-glaze-accent-700">
-        <Check size={15} weight="bold" />
+        <CheckIcon size={15} weight="bold" />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
   )

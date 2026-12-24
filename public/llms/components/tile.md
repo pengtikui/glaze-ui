@@ -2,17 +2,109 @@
 
 > Container for all cards with 15 tones and 5 grid sizes and a hairline border.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/tile`
+- Import from: `@/components/ui/tile`
+- Exports: `useTileTheme`, `Tile`
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/tile.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/tile-demo.json
 
-```bash
-npx shadcn@latest add @glaze/tile
+## Usage
+
+```tsx
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <Tile tone="accent" size="s" interactive>
+      <span>Active nodes</span>
+      <strong className="font-glaze-display text-5xl font-bold">14</strong>
+    </Tile>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/tile.json`
-- **Import Path**: `@/components/ui/tile`
-- **Exports**: `useTileTheme`, `Tile`
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Pastel tones
+
+```tsx
+import { Tile } from '@/components/ui/tile'
+
+const HUES = ['accent', 'sky', 'mint', 'peach', 'lilac', 'rose', 'lemon', 'aqua', 'periwinkle', 'coral'] as const
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-5 gap-3">
+      {HUES.map((hue) => (
+        <Tile key={hue} tone={hue} className="p-5">
+          <span>{hue}</span>
+        </Tile>
+      ))}
+    </div>
+  )
+}
+```
+
+### Dark tones
+
+```tsx
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <Tile tone="sky-dark" className="p-5">sky-dark</Tile>
+      <Tile tone="lilac-dark" className="p-5">lilac-dark</Tile>
+      <Tile tone="aqua-dark" className="p-5">aqua-dark</Tile>
+      <Tile tone="ink" className="p-5">ink</Tile>
+    </div>
+  )
+}
+```
+
+### Links and theme context
+
+Turn the card into a link with render; child components read its colors with useTileTheme().
+
+```tsx
+import { ArrowUpRightIcon } from '@phosphor-icons/react'
+import { Tile, useTileTheme } from '@/components/ui/tile'
+
+function ThemeBadge() {
+  const theme = useTileTheme()
+  return (
+    <div className="mt-2 flex items-center justify-between text-xs" style={{ color: theme.soft }}>
+      <span>dark: {String(Boolean(theme.dark))}</span>
+      <span className="font-glaze-mono" style={{ color: theme.accent }}>
+        {theme.accent}
+      </span>
+    </div>
+  )
+}
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <Tile tone="white" interactive render={<a href="#details" />} className="min-h-32">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-semibold">Link card</span>
+          <ArrowUpRightIcon size={16} weight="bold" />
+        </div>
+        <ThemeBadge />
+      </Tile>
+      <Tile tone="accent" className="min-h-32 p-5">
+        <span className="text-sm font-semibold">className=&quot;p-5&quot;</span>
+        <ThemeBadge />
+      </Tile>
+      <Tile tone="ink" className="min-h-32 p-5">
+        <span className="text-sm font-semibold">Dark tile</span>
+        <ThemeBadge />
+      </Tile>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,19 +113,19 @@ npx shadcn@latest add @glaze/tile
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Grid](/llms/components/grid.md) | 4-column responsive dense grid for arranging multiple Tile cards |
-| [Dialog](/llms/components/dialog.md) | Centered modal overlay that interrupts the current flow |
-| [Popover](/llms/components/popover.md) | Local floating panel anchored next to a trigger button |
+| [Grid](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/grid.md) | 4-column responsive dense grid for arranging multiple Tile cards |
+| [Dialog](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/dialog.md) | Centered modal overlay that interrupts the current flow |
+| [Popover](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/popover.md) | Local floating panel anchored next to a trigger button |
 
 ## API Reference
 
 ### useTileTheme
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### Tile
 
-Extends: `useRender.ComponentProps<'div'>`
+Also takes the props of [useRender (`render` prop)](https://base-ui.com/react/utils/use-render.md), [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -41,7 +133,11 @@ Extends: `useRender.ComponentProps<'div'>`
 | `size?` | `TileSize` | `'s'` | Grid size: s 1×1, w 2×1, t 1×2, l 2×2, f full width |
 | `interactive?` | `boolean` | `false` | Lifts slightly on hover. For a card that is a link or a button, together with `render` |
 
-### Data Attributes (Base UI State)
+### Types
+
+- `CardTileProps` = `Omit< TileProps, \| 'children' \| 'title' \| 'color' \| 'defaultValue' \| 'onChange' \| 'onSelect' \| 'onSubmit' \| 'onCopy' \| 'onPlay' \| 'onToggle' >` — Base Tile props for all cards; omits native events and attributes that often clash with card props.
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -56,109 +152,3 @@ Extends: `useRender.ComponentProps<'div'>`
 - `--tile-soft`
 - `--tile-accent`
 - `--tile-track`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { useRender } from '@base-ui/react/use-render'
-import { cn } from 'cn'
-import {
-  TILE_THEMES,
-  type TileSize,
-  type TileTheme,
-  type TileTone,
-} from '@/lib/tokens'
-
-export interface TileProps extends useRender.ComponentProps<'div'> {
-  /** Background */
-  tone?: TileTone
-  /** Grid size: s 1×1, w 2×1, t 1×2, l 2×2, f full width */
-  size?: TileSize
-  /** Lifts slightly on hover. For a card that is a link or a button, together with `render` */
-  interactive?: boolean
-}
-
-/** Base Tile props for all cards; omits native events and attributes that often clash with card props. */
-export type CardTileProps = Omit<
-  TileProps,
-  | 'children'
-  | 'title'
-  | 'color'
-  | 'defaultValue'
-  | 'onChange'
-  | 'onSelect'
-  | 'onSubmit'
-  | 'onCopy'
-  | 'onPlay'
-  | 'onToggle'
->
-
-const TileContext = React.createContext<TileTheme>(TILE_THEMES.white)
-
-/** Colors of the outer `<Tile>`; returns the white card colors outside a card. */
-export function useTileTheme() {
-  return React.useContext(TileContext)
-}
-
-const SIZE_CLASSES: Record<TileSize, string> = {
-  s: 'glaze-size-s',
-  w: 'glaze-size-w',
-  t: 'glaze-size-t',
-  l: 'glaze-size-l',
-  f: 'glaze-size-f',
-}
-
-/**
- * Card container. Background, text and hairline border colors are set via `--tile-bg` / `--tile-ink` / `--tile-border`;
- * `bg-*`, `text-*` and `border-*` in `className` override them directly.
- * Children can follow the card colors with `--tile-bg`, `--tile-ink`, `--tile-soft`, `--tile-accent`, `--tile-track`.
- */
-export function Tile({
-  tone = 'white',
-  size = 's',
-  interactive = false,
-  render,
-  className,
-  style,
-  ...props
-}: TileProps) {
-  const theme = TILE_THEMES[tone]
-
-  const tile = useRender({
-    defaultTagName: 'div',
-    render,
-    props: {
-      'data-slot': 'tile',
-      'data-tone': tone,
-      'data-size': size,
-      className: cn(
-        'relative flex flex-col justify-between overflow-hidden rounded-tile border border-(--tile-border) bg-(--tile-bg) p-6 text-(--tile-ink) contain-[layout_style]',
-        SIZE_CLASSES[size],
-        // Dark cards stay dark in both color modes; their content uses the light-on-dark variable set
-        theme.dark && 'glaze-on-dark',
-        interactive &&
-          'glaze-focus cursor-pointer transition-[translate,filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:brightness-[0.985]',
-        className,
-      ),
-      style: {
-        '--tile-bg': theme.bg,
-        '--tile-ink': theme.ink,
-        '--tile-soft': theme.soft,
-        '--tile-accent': theme.accent,
-        '--tile-track': theme.track,
-        // A hairline one step off the card background: light gray on white cards,
-        // a slightly deeper shade of the tone on tinted ones
-        '--tile-border':
-          tone === 'white'
-            ? 'var(--glaze-n50)'
-            : 'color-mix(in oklab, var(--tile-bg) 97.5%, var(--glaze-n900))',
-        ...style,
-      } as React.CSSProperties,
-      ...props,
-    },
-  })
-
-  return <TileContext.Provider value={theme}>{tile}</TileContext.Provider>
-}
-```

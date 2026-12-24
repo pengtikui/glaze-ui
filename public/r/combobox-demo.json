@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-demo",
+  "type": "registry:component",
+  "title": "Combobox examples",
+  "description": "Usage examples for Combobox: basic usage; Multiple selection; Empty state; Free-form tag input; Grouped items; Sizes, icon toggles, and tag limits.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/combobox",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/combobox/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/combobox/usage.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n} from '@/components/ui/combobox'\n\ninterface Team {\n  value: string\n  label: string\n  meta: string\n}\n\nconst TEAMS: Team[] = [\n  { value: 'frontend', label: 'Frontend', meta: '12 people' },\n  { value: 'backend', label: 'Backend', meta: '18 people' },\n  { value: 'design', label: 'Design', meta: '5 people' },\n]\n\nexport function Example() {\n  const [team, setTeam] = React.useState<Team | null>(TEAMS[0])\n  return (\n    <Combobox items={TEAMS} value={team} onValueChange={setTeam}>\n      <ComboboxInput placeholder=\"Select team\" />\n      <ComboboxContent>\n        <ComboboxEmpty>No matching teams</ComboboxEmpty>\n        <ComboboxList>\n          {(item: Team) => (\n            <ComboboxItem key={item.value} value={item}>\n              <span className=\"truncate\">{item.label}</span>\n              <span className=\"text-xs font-normal text-glaze-n600\">{item.meta}</span>\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  )\n}\n"
+    },
+    {
+      "path": "examples/combobox/multi-presets.tsx",
+      "type": "registry:component",
+      "target": "components/examples/combobox/multi-presets.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport {\n  Combobox,\n  ComboboxChip,\n  ComboboxChips,\n  ComboboxChipsInput,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxValue,\n  useComboboxAnchor,\n} from '@/components/ui/combobox'\n\ninterface Team {\n  value: string\n  label: string\n}\n\nconst TEAMS: Team[] = [\n  { value: 'frontend', label: 'Frontend' },\n  { value: 'backend', label: 'Backend' },\n  { value: 'qa', label: 'QA' },\n]\n\nexport function Example() {\n  const anchor = useComboboxAnchor()\n  const [teams, setTeams] = React.useState<Team[]>([TEAMS[0]])\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Combobox multiple items={TEAMS} value={teams} onValueChange={setTeams}>\n        <ComboboxChips ref={anchor}>\n          <ComboboxValue>\n            {(selected: Team[]) => (\n              <>\n                {selected.map((item) => (\n                  <ComboboxChip key={item.value}>{item.label}</ComboboxChip>\n                ))}\n                <ComboboxChipsInput placeholder={selected.length === 0 ? 'Add teams' : ''} />\n              </>\n            )}\n          </ComboboxValue>\n        </ComboboxChips>\n        <ComboboxContent anchor={anchor}>\n          <ComboboxEmpty>No matching teams</ComboboxEmpty>\n          <ComboboxList>\n            {(item: Team) => (\n              <ComboboxItem key={item.value} value={item}>\n                {item.label}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n      <Button size=\"sm\" variant=\"ghost\" onClick={() => setTeams([])}>\n        Clear\n      </Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/combobox/empty-and-surface.tsx",
+      "type": "registry:component",
+      "target": "components/examples/combobox/empty-and-surface.tsx",
+      "content": "import {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n} from '@/components/ui/combobox'\n\nconst TEAMS = [{ value: 'frontend', label: 'Frontend' }]\n\nexport function Example() {\n  return (\n    <Combobox items={TEAMS}>\n      <ComboboxInput surface=\"white\" placeholder=\"Search teams\" />\n      <ComboboxContent>\n        <ComboboxEmpty>No matching teams</ComboboxEmpty>\n        <ComboboxList>\n          {(item: (typeof TEAMS)[number]) => (\n            <ComboboxItem key={item.value} value={item}>\n              {item.label}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  )\n}\n"
+    },
+    {
+      "path": "examples/combobox/tag-input.tsx",
+      "type": "registry:component",
+      "target": "components/examples/combobox/tag-input.tsx",
+      "content": "import * as React from 'react'\nimport { ComboboxTagInput } from '@/components/ui/combobox'\n\nexport function Example() {\n  const [emails, setEmails] = React.useState(['lin@acme.dev', 'ops@acme.dev'])\n  const [error, setError] = React.useState('')\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <ComboboxTagInput\n        value={emails}\n        onValueChange={setEmails}\n        validate={(tag) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(tag)}\n        onInput={() => setError('')}\n        onReject={(rejections) => {\n          const invalid = rejections.filter((r) => r.reason === 'invalid')\n          setError(invalid.length > 0 ? `Invalid email addresses: ${invalid.length}` : '')\n        }}\n        placeholder=\"Type an email and press Enter, or paste a comma-separated list…\"\n      />\n      <p role=\"alert\" className=\"m-0 text-sm text-glaze-coral-700 empty:hidden\">\n        {error}\n      </p>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/combobox/grouped-items.tsx",
+      "type": "registry:component",
+      "target": "components/examples/combobox/grouped-items.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Combobox,\n  ComboboxCollection,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxGroup,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxLabel,\n  ComboboxList,\n  ComboboxSeparator,\n} from '@/components/ui/combobox'\n\nconst GROUPS = [\n  { value: 'Engineering', items: [{ value: 'frontend', label: 'Frontend' }, { value: 'backend', label: 'Backend' }] },\n  { value: 'Design and operations', items: [{ value: 'design', label: 'Design' }, { value: 'ops', label: 'Ops' }] },\n]\n\nexport function Example() {\n  return (\n    <Combobox items={GROUPS}>\n      <ComboboxInput placeholder=\"Search teams by group\" />\n      <ComboboxContent>\n        <ComboboxEmpty>No matching teams</ComboboxEmpty>\n        <ComboboxList>\n          {(group: (typeof GROUPS)[number], index: number) => (\n            <React.Fragment key={group.value}>\n              {index > 0 && <ComboboxSeparator />}\n              <ComboboxGroup items={group.items}>\n                <ComboboxLabel>{group.value}</ComboboxLabel>\n                <ComboboxCollection>\n                  {(item: (typeof GROUPS)[number]['items'][number]) => (\n                    <ComboboxItem key={item.value} value={item}>{item.label}</ComboboxItem>\n                  )}\n                </ComboboxCollection>\n              </ComboboxGroup>\n            </React.Fragment>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  )\n}\n"
+    },
+    {
+      "path": "examples/combobox/input-options.tsx",
+      "type": "registry:component",
+      "target": "components/examples/combobox/input-options.tsx",
+      "content": "import {\n  Combobox,\n  ComboboxContent,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTagInput,\n} from '@/components/ui/combobox'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Combobox items={[{ value: 'frontend', label: 'Frontend' }]}>\n        <ComboboxInput size=\"sm\" surface=\"white\" showIcon={false} showClear={false} />\n        <ComboboxContent>\n          <ComboboxList>\n            {(item: { value: string; label: string }) => (\n              <ComboboxItem key={item.value} value={item}>{item.label}</ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n      <ComboboxTagInput surface=\"white\" defaultValue={['prod', 'edge']} maxTags={4} />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "exportName": "SocialChangelogBlock",
+  "title": {
+    "zh": "更新日志",
+    "en": "Changelog"
+  },
+  "category": "social",
+  "tone": "mint",
+  "description": {
+    "zh": "按版本列出产品更新。",
+    "en": "Product updates by version."
+  },
+  "highlights": [
+    {
+      "zh": "按新增、优化、修复筛选",
+      "en": "Filter by added, improved, or fixed"
+    },
+    {
+      "zh": "版本号随滚动停在左侧",
+      "en": "Version numbers stay in view while scrolling"
+    },
+    {
+      "zh": "更早版本按需展开",
+      "en": "Older releases expand on demand"
+    }
+  ]
+}

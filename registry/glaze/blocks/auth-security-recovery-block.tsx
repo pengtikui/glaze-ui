@@ -1,15 +1,16 @@
 import * as React from 'react'
 import {
-  Desktop,
-  DeviceMobile,
-  Fingerprint,
-  Key,
-  Laptop,
-  LockKey,
-  Plus,
-  ShieldCheck,
-  SignOut,
-  Trash,
+  CopyIcon,
+  DesktopIcon,
+  DeviceMobileIcon,
+  FingerprintIcon,
+  KeyIcon,
+  LaptopIcon,
+  LockKeyIcon,
+  PlusIcon,
+  ShieldCheckIcon,
+  SignOutIcon,
+  TrashIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { OtpVerifyCard } from '@/components/cards/otp-verify-card'
@@ -37,6 +38,9 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
+
+export type AuthSecurityRecoveryBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'keyboard'>
 
 export interface AuthSecurityRecoveryBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -50,13 +54,31 @@ export interface AuthSecurityRecoveryBlockProps
   expectedOtp?: string
   /** Security tab active by default */
   defaultTab?: 'password' | 'passkeys'
-  /** Default passkeys */
+  /** Bound passkeys; pass it together with onPasskeysChange to control the list */
+  passkeys?: SecurityPasskeyItem[]
+  /** Passkeys the block starts with when it manages the list itself */
   defaultPasskeys?: SecurityPasskeyItem[]
-  /** Default active device sessions */
+  /** Called with the next list when a passkey is added or removed */
+  onPasskeysChange?: (passkeys: SecurityPasskeyItem[], eventDetails: AuthSecurityRecoveryBlockChangeEventDetails) => void
+  /** Signed-in devices; pass it together with onSessionsChange to control the list */
+  sessions?: SecuritySessionItem[]
+  /** Device sessions the block starts with when it manages the list itself */
   defaultSessions?: SecuritySessionItem[]
-  /** Called when the verification code check completes */
+  /** Called with the next list when one session or all other sessions are signed out */
+  onSessionsChange?: (sessions: SecuritySessionItem[], eventDetails: AuthSecurityRecoveryBlockChangeEventDetails) => void
+  /** Recovery codes; pass it together with onRecoveryCodesChange to control them */
+  recoveryCodes?: string[]
+  /** Recovery codes the block starts with when it manages them itself */
+  defaultRecoveryCodes?: string[]
+  /** Called with the new codes when they are regenerated */
+  onRecoveryCodesChange?: (recoveryCodes: string[], eventDetails: AuthSecurityRecoveryBlockChangeEventDetails) => void
+  /** Called with the code and whether it matched when the verification check completes */
   onVerify?: (code: string, ok: boolean) => void
-  /** Called when a single session is signed out */
+  /** Called with the new password when the reset form passes its checks */
+  onResetPassword?: (password: string) => void
+  /** Called with the account email when a reset link is requested */
+  onSendResetLink?: (email: string) => void
+  /** Called with the session id for each session that is signed out */
   onRevokeSession?: (sessionId: string) => void
 }
 
@@ -158,9 +180,18 @@ export function AuthSecurityRecoveryBlock({
   accountEmail = 'lin.zhixia@xinglan.io',
   expectedOtp = '248910',
   defaultTab = 'password',
+  passkeys: passkeysProp,
   defaultPasskeys = DEFAULT_PASSKEYS,
+  onPasskeysChange,
+  sessions: sessionsProp,
   defaultSessions = DEFAULT_SESSIONS,
+  onSessionsChange,
+  recoveryCodes: recoveryCodesProp,
+  defaultRecoveryCodes = DEFAULT_RECOVERY_CODES,
+  onRecoveryCodesChange,
   onVerify,
+  onResetPassword,
+  onSendResetLink,
   onRevokeSession,
   className,
   ...props
@@ -170,15 +201,27 @@ export function AuthSecurityRecoveryBlock({
   const [otpVerified, setOtpVerified] = React.useState(false)
   const [newPassword, setNewPassword] = React.useState('')
   const [confirmPassword, setConfirmPassword] = React.useState('')
-  const [passkeys, setPasskeys] = React.useState<SecurityPasskeyItem[]>(defaultPasskeys)
+  const [passkeys, setPasskeys] = useControllableState<SecurityPasskeyItem[], AuthSecurityRecoveryBlockChangeEventDetails>(
+    passkeysProp,
+    defaultPasskeys,
+    onPasskeysChange,
+  )
   const [newPasskeyName, setNewPasskeyName] = React.useState('')
-  const [sessions, setSessions] = React.useState<SecuritySessionItem[]>(defaultSessions)
-  const [recoveryCodes, setRecoveryCodes] = React.useState<string[]>(DEFAULT_RECOVERY_CODES)
+  const [sessions, setSessions] = useControllableState<SecuritySessionItem[], AuthSecurityRecoveryBlockChangeEventDetails>(
+    sessionsProp,
+    defaultSessions,
+    onSessionsChange,
+  )
+  const [recoveryCodes, setRecoveryCodes] = useControllableState<string[], AuthSecurityRecoveryBlockChangeEventDetails>(
+    recoveryCodesProp,
+    defaultRecoveryCodes,
+    onRecoveryCodesChange,
+  )
 
   const otherSessionsCount = sessions.filter((s) => !s.current).length
   const securityScore = Math.min(100, 62 + passkeys.length * 10 + (otpVerified ? 8 : 0))
 
-  const handleResetPassword = (e: React.FormEvent) => {
+  const handleResetPassword = (e: React.SubmitEvent) => {
     e.preventDefault()
     if (newPassword.length < 8) {
       toast({ title: '新密码至少 8 位', status: 'warning' })
@@ -188,6 +231,7 @@ export function AuthSecurityRecoveryBlock({
       toast({ title: '两次输入的密码不一致', status: 'error' })
       return
     }
+    onResetPassword?.(newPassword)
     setNewPassword('')
     setConfirmPassword('')
     toast({
@@ -207,7 +251,7 @@ export function AuthSecurityRecoveryBlock({
     onVerify?.(code, ok)
   }
 
-  const handleAddPasskey = () => {
+  const handleAddPasskey = (reason: 'item-press' | 'keyboard', event: React.SyntheticEvent) => {
     const label = newPasskeyName.trim() || `通行密钥 #${passkeys.length + 1}`
     const item: SecurityPasskeyItem = {
       id: `pk-${Date.now()}`,
@@ -216,45 +260,48 @@ export function AuthSecurityRecoveryBlock({
       lastUsed: '刚刚',
       createdAt: '2026-12-20',
     }
-    setPasskeys((prev) => [item, ...prev])
+    if (!setPasskeys([item, ...passkeys], createChangeEventDetails(reason, event))) return
     setNewPasskeyName('')
     toast({ title: '通行密钥已绑定', description: label, status: 'normal' })
   }
 
-  const handleRemovePasskey = (id: string, name: string) => {
-    setPasskeys((prev) => prev.filter((item) => item.id !== id))
+  const handleRemovePasskey = (id: string, name: string, event: React.SyntheticEvent) => {
+    const next = passkeys.filter((item) => item.id !== id)
+    if (!setPasskeys(next, createChangeEventDetails('item-press', event))) return
     toast({ title: '已移除通行密钥', description: name, status: 'warning' })
   }
 
-  const handleRevokeSession = (session: SecuritySessionItem) => {
-    setSessions((prev) => prev.filter((s) => s.id !== session.id))
+  const handleRevokeSession = (session: SecuritySessionItem, event: React.SyntheticEvent) => {
+    const next = sessions.filter((s) => s.id !== session.id)
+    if (!setSessions(next, createChangeEventDetails('item-press', event))) return
     toast({ title: '会话已下线', description: session.device, status: 'warning' })
     onRevokeSession?.(session.id)
   }
 
-  const handleRevokeAllOthers = () => {
+  const handleRevokeAllOthers = (event: React.SyntheticEvent) => {
     const others = sessions.filter((s) => !s.current)
     if (others.length === 0) return
-    setSessions((prev) => prev.filter((s) => s.current))
+    const next = sessions.filter((s) => s.current)
+    if (!setSessions(next, createChangeEventDetails('item-press', event))) return
     for (const s of others) {
       onRevokeSession?.(s.id)
     }
     toast({ title: `已下线 ${others.length} 台其他设备`, status: 'warning' })
   }
 
-  const handleRegenerateCodes = () => {
+  const handleRegenerateCodes = (event: React.SyntheticEvent) => {
     const next = Array.from({ length: 4 }, (_, idx) => {
       const n = ((Date.now() + idx * 7919) % 8999) + 1000
       return `XL${idx + 2}R-${n}`
     })
-    setRecoveryCodes(next)
+    if (!setRecoveryCodes(next, createChangeEventDetails('item-press', event))) return
     toast({ title: '恢复码已重新生成', status: 'info' })
   }
 
   const renderDeviceIcon = (type: SecuritySessionItem['deviceType']) => {
-    if (type === 'mobile') return <DeviceMobile size={16} weight="duotone" />
-    if (type === 'laptop') return <Laptop size={16} weight="duotone" />
-    return <Desktop size={16} weight="duotone" />
+    if (type === 'mobile') return <DeviceMobileIcon size={16} weight="duotone" />
+    if (type === 'laptop') return <LaptopIcon size={16} weight="duotone" />
+    return <DesktopIcon size={16} weight="duotone" />
   }
 
   return (
@@ -265,11 +312,11 @@ export function AuthSecurityRecoveryBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">{subtitle}</p>
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -282,7 +329,7 @@ export function AuthSecurityRecoveryBlock({
             disabled={otherSessionsCount === 0}
             onClick={handleRevokeAllOthers}
           >
-            <SignOut size={14} weight="bold" />
+            <SignOutIcon size={14} weight="bold" />
             <span>下线其他设备</span>
           </Button>
         </div>
@@ -290,43 +337,43 @@ export function AuthSecurityRecoveryBlock({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Tile size="s" tone="mint" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-[13px] font-semibold">
+          <div className="flex items-center justify-between text-sm font-semibold">
             <span>安全评分</span>
-            <ShieldCheck size={18} weight="duotone" />
+            <ShieldCheckIcon size={18} weight="duotone" />
           </div>
           <div>
             <div className="flex items-baseline gap-1">
-              <RollingNumber value={securityScore} className="font-glaze-display text-[34px] font-bold" />
-              <span className="text-[14px] font-semibold opacity-75">/ 100</span>
+              <RollingNumber value={securityScore} className="font-glaze-display text-4xl font-bold" />
+              <span className="text-sm font-semibold opacity-75">/ 100</span>
             </div>
-            <div className="mt-1 text-[12px] opacity-75">
+            <div className="mt-1 text-xs opacity-75">
               {otpVerified ? '二次核验已通过' : '建议完成验证码核验'}
             </div>
           </div>
         </Tile>
 
         <Tile size="s" tone="periwinkle" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-[13px] font-semibold">
+          <div className="flex items-center justify-between text-sm font-semibold">
             <span>通行密钥</span>
-            <Fingerprint size={18} weight="duotone" />
+            <FingerprintIcon size={18} weight="duotone" />
           </div>
           <div>
-            <RollingNumber value={passkeys.length} className="font-glaze-display text-[34px] font-bold" />
-            <div className="mt-1 text-[12px] opacity-75">已绑定硬件与生物凭证</div>
+            <RollingNumber value={passkeys.length} className="font-glaze-display text-4xl font-bold" />
+            <div className="mt-1 text-xs opacity-75">已绑定硬件与生物凭证</div>
           </div>
         </Tile>
 
         <Tile size="s" tone="sky-dark" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-[13px] font-semibold text-glaze-n0">
+          <div className="flex items-center justify-between text-sm font-semibold text-glaze-n0">
             <span>活跃设备</span>
-            <Desktop size={18} weight="duotone" />
+            <DesktopIcon size={18} weight="duotone" />
           </div>
           <div>
             <RollingNumber
               value={sessions.length}
-              className="font-glaze-display text-[34px] font-bold text-glaze-n0"
+              className="font-glaze-display text-4xl font-bold text-glaze-n0"
             />
-            <div className="mt-1 text-[12px] text-glaze-n0/75">
+            <div className="mt-1 text-xs text-glaze-n0/75">
               {otherSessionsCount > 0 ? `${otherSessionsCount} 台其他终端在线` : '仅当前设备在线'}
             </div>
           </div>
@@ -344,7 +391,7 @@ export function AuthSecurityRecoveryBlock({
             <TabsContent value="password" className="pt-4">
               <form onSubmit={handleResetPassword} className="flex flex-col gap-4">
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-[13px] font-semibold text-glaze-n900">绑定邮箱</span>
+                  <span className="text-sm font-semibold text-glaze-n900">绑定邮箱</span>
                   <Input value={accountEmail} readOnly className="text-glaze-n600" />
                 </label>
 
@@ -352,14 +399,14 @@ export function AuthSecurityRecoveryBlock({
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor={`${fieldId}-new-password`}
-                      className="text-[13px] font-semibold text-glaze-n900"
+                      className="text-sm font-semibold text-glaze-n900"
                     >
                       新密码
                     </label>
                     <PasswordField id={`${fieldId}-new-password`}>
                       <PasswordFieldGroup>
                         <InputGroupAddon>
-                          <LockKey size={16} />
+                          <LockKeyIcon size={16} />
                         </InputGroupAddon>
                         <PasswordFieldInput
                           autoComplete="new-password"
@@ -376,14 +423,14 @@ export function AuthSecurityRecoveryBlock({
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor={`${fieldId}-confirm-password`}
-                      className="text-[13px] font-semibold text-glaze-n900"
+                      className="text-sm font-semibold text-glaze-n900"
                     >
                       确认新密码
                     </label>
                     <PasswordField id={`${fieldId}-confirm-password`}>
                       <PasswordFieldGroup>
                         <InputGroupAddon>
-                          <LockKey size={16} />
+                          <LockKeyIcon size={16} />
                         </InputGroupAddon>
                         <PasswordFieldInput
                           autoComplete="new-password"
@@ -403,9 +450,10 @@ export function AuthSecurityRecoveryBlock({
                     type="button"
                     variant="secondary"
                     size="sm"
-                    onClick={() =>
+                    onClick={() => {
                       toast({ title: '重置邮件已发送', description: accountEmail, status: 'info' })
-                    }
+                      onSendResetLink?.(accountEmail)
+                    }}
                   >
                     发送重置链接
                   </Button>
@@ -424,15 +472,15 @@ export function AuthSecurityRecoveryBlock({
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault()
-                      handleAddPasskey()
+                      handleAddPasskey('keyboard', e)
                     }
                   }}
                   placeholder="新设备名称，如 iPad Pro · 面容 ID"
                   size="sm"
                   className="flex-1"
                 />
-                <Button variant="primary" size="sm" onClick={handleAddPasskey}>
-                  <Plus size={14} weight="bold" />
+                <Button variant="primary" size="sm" onClick={(e) => handleAddPasskey('item-press', e)}>
+                  <PlusIcon size={14} weight="bold" />
                   <span>绑定密钥</span>
                 </Button>
               </div>
@@ -445,20 +493,20 @@ export function AuthSecurityRecoveryBlock({
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon bg-glaze-periwinkle-100 text-glaze-periwinkle-700">
-                        <Key size={15} weight="duotone" />
+                        <KeyIcon size={15} weight="duotone" />
                       </span>
                       <div className="min-w-0">
-                        <div className="truncate text-[14px] font-semibold text-glaze-n900">
+                        <div className="truncate text-sm font-semibold text-glaze-n900">
                           {pk.name}
                         </div>
-                        <div className="text-[12px] text-glaze-n600">
+                        <div className="text-xs text-glaze-n600">
                           {pk.platform} · 最近使用 {pk.lastUsed}
                         </div>
                       </div>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2">
-                      <span className="font-glaze-mono text-[12px] text-glaze-n500 tabular-nums">
+                      <span className="font-glaze-mono text-xs text-glaze-n600 tabular-nums">
                         {pk.createdAt}
                       </span>
                       <Button
@@ -466,15 +514,15 @@ export function AuthSecurityRecoveryBlock({
                         size="icon"
                         aria-label={`移除 ${pk.name}`}
                         className="h-8 w-8"
-                        onClick={() => handleRemovePasskey(pk.id, pk.name)}
+                        onClick={(e) => handleRemovePasskey(pk.id, pk.name, e)}
                       >
-                        <Trash size={14} />
+                        <TrashIcon size={14} />
                       </Button>
                     </div>
                   </div>
                 ))}
                 {passkeys.length === 0 && (
-                  <div className="rounded-control bg-glaze-n25 px-4 py-6 text-center text-[13px] text-glaze-n600">
+                  <div className="rounded-control bg-glaze-n25 px-4 py-6 text-center text-sm text-glaze-n600">
                     尚未绑定通行密钥
                   </div>
                 )}
@@ -496,16 +544,18 @@ export function AuthSecurityRecoveryBlock({
 
           <Tile size="f" tone="white" className="min-h-0 justify-between gap-3 p-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-glaze-display text-[16px] font-semibold text-glaze-n900">
+              <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                 应急恢复码
               </span>
               <div className="flex items-center gap-1.5">
                 <CopyButton
                   value={recoveryCodes.join('\n')}
                   size="sm"
-                  label="复制全部"
                   onCopied={() => toast({ title: '已复制 4 组恢复码', status: 'normal' })}
-                />
+                >
+                  <CopyIcon size={14} weight="bold" />
+                  复制全部
+                </CopyButton>
                 <Button variant="ghost" size="sm" onClick={handleRegenerateCodes}>
                   刷新
                 </Button>
@@ -515,7 +565,7 @@ export function AuthSecurityRecoveryBlock({
               {recoveryCodes.map((code) => (
                 <div
                   key={code}
-                  className="rounded-control bg-glaze-n25 px-3 py-2 text-center font-glaze-mono text-[13px] font-semibold text-glaze-n800 tabular-nums"
+                  className="rounded-control bg-glaze-n25 px-3 py-2 text-center font-glaze-mono text-sm font-semibold text-glaze-n800 tabular-nums"
                 >
                   {code}
                 </div>
@@ -528,14 +578,14 @@ export function AuthSecurityRecoveryBlock({
       <Tile size="f" tone="white" className="min-h-0 gap-3 p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="font-glaze-display text-[17px] font-semibold text-glaze-n900">
+            <span className="font-glaze-display text-base font-semibold text-glaze-n900">
               活跃设备会话
             </span>
             <HueTag hue="sky" size="xs">
               {sessions.length} 台设备
             </HueTag>
           </div>
-          <span className="text-[12px] text-glaze-n600">
+          <span className="text-xs text-glaze-n600">
             异常终端可一键强制下线
           </span>
         </div>
@@ -569,7 +619,7 @@ export function AuthSecurityRecoveryBlock({
                   </div>
                 </TableCell>
                 <TableCell className="text-glaze-n700">{session.client}</TableCell>
-                <TableCell className="font-glaze-mono text-[12px] text-glaze-n600">
+                <TableCell className="font-glaze-mono text-xs text-glaze-n600">
                   {session.location}
                 </TableCell>
                 <TableCell>
@@ -579,12 +629,12 @@ export function AuthSecurityRecoveryBlock({
                 </TableCell>
                 <TableCell className="text-right">
                   {session.current ? (
-                    <span className="text-[12px] text-glaze-n500">本机</span>
+                    <span className="text-xs text-glaze-n600">本机</span>
                   ) : (
                     <Button
                       variant="ghost"
                       size="sm"
-                      onClick={() => handleRevokeSession(session)}
+                      onClick={(e) => handleRevokeSession(session, e)}
                     >
                       下线
                     </Button>

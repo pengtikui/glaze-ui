@@ -1,0 +1,13 @@
+{
+  "code": "T40",
+  "componentName": "ReadingStackCard",
+  "name": {
+    "zh": "待读卡堆",
+    "en": "Reading Stack"
+  },
+  "slots": {
+    "zh": "层叠文章卡 · 左右滑动取舍 · 进度",
+    "en": "Pile of articles · swipe to keep or skip · progress"
+  },
+  "domain": "media"
+}

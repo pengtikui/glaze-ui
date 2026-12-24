@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Smiley, SmileySticker } from '@phosphor-icons/react'
+import { SmileyIcon, SmileyStickerIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   EmojiPicker,
@@ -55,7 +55,7 @@ function EmojiPickerPopoverDemo() {
       <InputGroupAddon align="inline-end">
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger render={<InputGroupButton aria-label="选择表情" />}>
-            <Smiley size={18} />
+            <SmileyIcon size={18} />
           </PopoverTrigger>
           <PopoverContent align="end" finalFocus={inputRef} className="w-auto gap-0 p-0">
             <EmojiPicker
@@ -105,7 +105,7 @@ function EmojiPickerReactionsDemo() {
         ))}
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger render={<Button variant="ghost" size="icon" aria-label="添加回应" className="size-8" />}>
-            <SmileySticker size={18} />
+            <SmileyStickerIcon size={18} />
           </PopoverTrigger>
           <PopoverContent align="start" className="w-auto gap-0 p-0">
             <EmojiPicker
@@ -174,7 +174,7 @@ export function Example() {
       minHeight: 200,
       render: () => <EmojiPickerPopoverDemo />,
       code: `import * as React from 'react'
-import { Smiley } from '@phosphor-icons/react'
+import { SmileyIcon } from '@phosphor-icons/react'
 import { EmojiPicker, EmojiPickerCategories, EmojiPickerList, EmojiPickerSearch } from '@/components/ui/emoji-picker'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -190,7 +190,7 @@ export function Example() {
       <InputGroupAddon align="inline-end">
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger render={<InputGroupButton aria-label="选择表情" />}>
-            <Smiley size={18} />
+            <SmileyIcon size={18} />
           </PopoverTrigger>
           <PopoverContent align="end" finalFocus={inputRef} className="w-auto gap-0 p-0">
             <EmojiPicker
@@ -218,7 +218,7 @@ export function Example() {
       minHeight: 180,
       render: () => <EmojiPickerReactionsDemo />,
       code: `import * as React from 'react'
-import { SmileySticker } from '@phosphor-icons/react'
+import { SmileyStickerIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { EmojiPicker, EmojiPickerList, EmojiPickerSearch } from '@/components/ui/emoji-picker'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -252,7 +252,7 @@ export function Example() {
         ))}
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger render={<Button variant="ghost" size="icon" aria-label="添加回应" className="size-8" />}>
-            <SmileySticker size={18} />
+            <SmileyStickerIcon size={18} />
           </PopoverTrigger>
           <PopoverContent align="start" className="w-auto gap-0 p-0">
             <EmojiPicker

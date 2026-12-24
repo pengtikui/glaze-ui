@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowDown, ArrowUpRight, PaperPlaneTilt } from '@phosphor-icons/react'
+import { ArrowDownIcon, ArrowUpRightIcon, PaperPlaneTiltIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import PaletteIcon from 'kubai-icons-react/icons/palette'
 import { Button } from '@/components/ui/button'
@@ -142,7 +142,7 @@ export function PortfolioPage() {
     setOpenId(project.id)
   }
 
-  const send = (event: React.FormEvent<HTMLFormElement>) => {
+  const send = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     setSentTo(String(new FormData(event.currentTarget).get('email')))
   }
@@ -179,7 +179,7 @@ export function PortfolioPage() {
           <span className="text-lg">上海 · 2027 年 3 月起接新项目</span>
           <Button size="lg" render={<a href="#portfolio-work" />} nativeButton={false}>
             看作品
-            <ArrowDown size={18} />
+            <ArrowDownIcon size={18} />
           </Button>
         </div>
       </section>
@@ -216,7 +216,7 @@ export function PortfolioPage() {
                   </span>
                   <Button onClick={() => openProject(project)}>
                     项目经过
-                    <ArrowUpRight size={16} />
+                    <ArrowUpRightIcon size={16} />
                   </Button>
                 </div>
               </div>
@@ -249,13 +249,13 @@ export function PortfolioPage() {
           </FeatureIcon>
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-2xl font-semibold tracking-tight">hi@shenye.example</span>
-            <CopyButton size="icon" variant="ghost" value="hi@shenye.example" label="复制邮箱" className="text-current hover:bg-glaze-n0/40" />
+            <CopyButton size="icon" variant="ghost" value="hi@shenye.example" aria-label="复制邮箱" className="text-current hover:bg-glaze-n0/40" />
           </div>
         </div>
 
         {sentTo ? (
           <div className="flex flex-col items-start justify-center gap-5" role="status">
-            <PaperPlaneTilt size={56} weight="duotone" aria-hidden />
+            <PaperPlaneTiltIcon size={56} weight="duotone" aria-hidden />
             <p className="m-0 text-3xl font-semibold tracking-tight text-balance">已收到，三天内回信到 {sentTo}</p>
             <Button variant="secondary" onClick={() => setSentTo(null)}>
               再写一封

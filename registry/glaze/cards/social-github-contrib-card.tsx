@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { Check, Fire, GitCommit, Plus, Star } from '@phosphor-icons/react'
+import { CheckIcon, FireIcon, GitCommitIcon, PlusIcon, StarIcon } from '@phosphor-icons/react'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge } from '@/lib/social'
@@ -19,13 +19,13 @@ export interface SocialGithubContribCardProps extends CardTileProps {
   subtitle?: string
   /** Total commits this year, e.g. 1,428 */
   totalCommits: string
-  /** Commit streak in days, e.g. 42 days */
+  /** Commit streak text, e.g. 42 days; omit to hide it */
   streak?: string
-  /** Total stars */
+  /** Total stars; omit to hide the pill */
   stars?: string
-  /** 18 × 7 contribution level matrix (0–4); generated from the username when not passed */
-  weeks?: number[][]
-  /** Top language share bar */
+  /** Contribution levels 0–4, one array of 7 days per week, oldest week first */
+  weeks: number[][]
+  /** Top language share bar; omit to hide it */
   languages?: GithubLanguageStat[]
   /** GitHub profile link */
   href?: string
@@ -35,43 +35,14 @@ export interface SocialGithubContribCardProps extends CardTileProps {
   tone?: TileTone
 }
 
-function generateContribWeeks(seed: string, cols = 18): number[][] {
-  let h = 2166136261
-  for (let i = 0; i < seed.length; i++) {
-    h ^= seed.charCodeAt(i)
-    h = Math.imul(h, 16777619)
-  }
-  const result: number[][] = []
-  for (let w = 0; w < cols; w++) {
-    const col: number[] = []
-    for (let d = 0; d < 7; d++) {
-      h = Math.imul(h ^ (w * 29 + d * 13 + 7), 16777619)
-      const r = (h >>> 0) % 100
-      // Simulate weekday bursts and occasional quiet weekends
-      const weekendBias = d === 0 || d === 6 ? 18 : 0
-      if (r < 24 + weekendBias) col.push(0)
-      else if (r < 54 + weekendBias / 2) col.push(1)
-      else if (r < 78) col.push(2)
-      else if (r < 92) col.push(3)
-      else col.push(4)
-    }
-    result.push(col)
-  }
-  return result
-}
-
 export function SocialGithubContribCard({
   username,
   subtitle,
   totalCommits,
-  streak = '连续 42 天',
-  stars = '4.6K',
+  streak,
+  stars,
   weeks,
-  languages = [
-    { name: 'TypeScript', percent: 68, hue: 'sky' },
-    { name: 'CSS', percent: 20, hue: 'lilac' },
-    { name: 'Rust', percent: 12, hue: 'peach' },
-  ],
+  languages = [],
   href,
   onFollowChange,
   tone = 'white',
@@ -81,7 +52,6 @@ export function SocialGithubContribCard({
 }: SocialGithubContribCardProps) {
   const [following, setFollowing] = React.useState(false)
   const theme = TILE_THEMES[tone]
-  const grid = React.useMemo(() => weeks ?? generateContribWeeks(username), [weeks, username])
 
   const levelColors = theme.dark
     ? [
@@ -122,14 +92,14 @@ export function SocialGithubContribCard({
                 href={href ?? `https://github.com/${username}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="truncate font-glaze-mono text-[14px] font-semibold no-underline hover:underline"
+                className="truncate font-glaze-mono text-sm font-semibold no-underline hover:underline"
                 style={{ color: theme.ink }}
               >
                 github.com/{username}
               </a>
             </div>
             {subtitle && (
-              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+              <div className="truncate text-xs" style={{ color: theme.soft }}>
                 {subtitle}
               </div>
             )}
@@ -137,25 +107,27 @@ export function SocialGithubContribCard({
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <span
-            className="hidden items-center gap-1 rounded-full px-2.5 py-1 font-glaze-mono text-[12px] font-semibold sm:inline-flex"
-            style={{ backgroundColor: chipBg, color: theme.ink }}
-          >
-            <Star size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
-            <span>{stars}</span>
-          </span>
+          {stars && (
+            <span
+              className="hidden items-center gap-1 rounded-full px-2.5 py-1 font-glaze-mono text-xs font-medium sm:inline-flex"
+              style={{ backgroundColor: chipBg, color: theme.ink }}
+            >
+              <StarIcon size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
+              <span>{stars}</span>
+            </span>
+          )}
 
           <button
             type="button"
             onClick={handleFollow}
             aria-pressed={following}
-            className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            className={`glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: following ? chipBg : theme.ink,
               color: following ? theme.ink : theme.onInk,
             }}
           >
-            {following ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
+            {following ? <CheckIcon size={14} weight="bold" /> : <PlusIcon size={14} weight="bold" />}
             <span>{following ? 'Following' : 'Follow'}</span>
           </button>
         </div>
@@ -163,7 +135,7 @@ export function SocialGithubContribCard({
 
       {/* Contribution 7×18 heatmap */}
       <div className="grid grid-flow-col grid-rows-7 gap-1" aria-label="GitHub 贡献热力图">
-        {grid.map((col, wIdx) =>
+        {weeks.map((col, wIdx) =>
           col.map((lvl, dIdx) => (
             <span
               key={`${wIdx}-${dIdx}`}
@@ -176,14 +148,14 @@ export function SocialGithubContribCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3 font-glaze-mono text-[12px] font-semibold">
+        <div className="flex items-center gap-3 font-glaze-mono text-xs font-medium">
           <span className="inline-flex items-center gap-1" style={{ color: theme.ink }}>
-            <GitCommit size={14} weight="bold" style={{ color: HUE_PALETTES.mint[500] }} />
+            <GitCommitIcon size={14} weight="bold" style={{ color: HUE_PALETTES.mint[500] }} />
             <span>{totalCommits} 次提交</span>
           </span>
           {streak && (
             <span className="inline-flex items-center gap-1" style={{ color: theme.soft }}>
-              <Fire size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
+              <FireIcon size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
               <span>{streak}</span>
             </span>
           )}
@@ -202,7 +174,7 @@ export function SocialGithubContribCard({
                 />
               ))}
             </div>
-            <span className="font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
+            <span className="font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
               {languages[0].name} {languages[0].percent}%
             </span>
           </div>

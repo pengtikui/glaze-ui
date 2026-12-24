@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowRight, Check, Fire, Heart, LockSimple, Star, X } from '@phosphor-icons/react'
+import { ArrowRightIcon, CheckIcon, FireIcon, HeartIcon, LockSimpleIcon, StarIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { useReducedMotion } from 'motion/react'
 import BedIcon from 'kubai-icons-react/icons/bed'
@@ -153,7 +153,7 @@ function LessonPlayer({ lesson, hue, hearts, onMiss, onRefill, onFinish }: Lesso
   if (hearts === 0) {
     return (
       <div className="flex min-h-110 flex-col items-center justify-center gap-6 rounded-tile bg-glaze-rose-100 p-8 text-center text-glaze-rose-900">
-        <Heart weight="fill" className="size-28 text-glaze-rose-500" aria-hidden />
+        <HeartIcon weight="fill" className="size-28 text-glaze-rose-500" aria-hidden />
         <DialogTitle className="text-3xl tracking-tight text-current">红心用完了</DialogTitle>
         <Button size="lg" className="h-14 px-12" onClick={onRefill}>
           补满
@@ -187,7 +187,7 @@ function LessonPlayer({ lesson, hue, hearts, onMiss, onRefill, onFinish }: Lesso
       <div className="flex items-center gap-4 p-6 pr-16">
         <Progress value={(position / queue.length) * 100} size="lg" hue={hue} aria-label="本课进度" className="flex-1" />
         <span className="flex items-center gap-1 text-lg font-semibold text-glaze-rose-700" aria-label={`剩 ${hearts} 颗红心`}>
-          <Heart size={22} weight="fill" aria-hidden />
+          <HeartIcon size={22} weight="fill" aria-hidden />
           {hearts}
         </span>
       </div>
@@ -257,7 +257,7 @@ function LessonPlayer({ lesson, hue, hearts, onMiss, onRefill, onFinish }: Lesso
       >
         {result && (
           <span className="flex items-center gap-3">
-            {result === 'right' ? <Check size={28} weight="bold" aria-hidden /> : <X size={28} weight="bold" aria-hidden />}
+            {result === 'right' ? <CheckIcon size={28} weight="bold" aria-hidden /> : <XIcon size={28} weight="bold" aria-hidden />}
             <span className="flex flex-col">
               <span className="text-lg font-semibold">{result === 'right' ? '答对了' : '正确答案'}</span>
               {result === 'wrong' && <span className="text-base">{question.answer}</span>}
@@ -319,16 +319,16 @@ export function LearningPathPage() {
           </Button>
           <div className="flex items-center gap-5 text-lg font-semibold max-sm:flex-1 max-sm:justify-between">
             <span className="flex items-center gap-1.5 text-glaze-peach-700" aria-label={`连续 ${streak} 天`}>
-              <Fire size={24} weight="fill" className="text-glaze-peach-500" aria-hidden />
+              <FireIcon size={24} weight="fill" className="text-glaze-peach-500" aria-hidden />
               {streak}
             </span>
             <span className="flex items-center gap-1.5 text-glaze-lemon-700" aria-label={`${points} 经验`}>
-              <Star size={24} weight="fill" className="text-glaze-lemon-500" aria-hidden />
+              <StarIcon size={24} weight="fill" className="text-glaze-lemon-500" aria-hidden />
               {points}
             </span>
             <span className="flex items-center gap-0.5 text-glaze-rose-500" role="img" aria-label={`剩 ${hearts} 颗红心`}>
               {Array.from({ length: MAX_HEARTS }, (_, index) => (
-                <Heart key={index} size={22} weight={index < hearts ? 'fill' : 'regular'} aria-hidden />
+                <HeartIcon key={index} size={22} weight={index < hearts ? 'fill' : 'regular'} aria-hidden />
               ))}
             </span>
           </div>
@@ -394,7 +394,7 @@ export function LearningPathPage() {
                   const finished = lessonIndex < done
                   const current = lessonIndex === done
                   const final = index === LESSONS_PER_UNIT - 1
-                  const Icon = finished ? Check : current ? Star : LockSimple
+                  const Icon = finished ? CheckIcon : current ? StarIcon : LockSimpleIcon
                   return (
                     <li key={index} className="absolute -translate-1/2" style={{ left: point.x, top: point.y }}>
                       {current && (
@@ -451,7 +451,7 @@ export function LearningPathPage() {
           {done < TOTAL && (
             <Button size="lg" onClick={() => start(done)}>
               学下一课
-              <ArrowRight size={18} weight="bold" />
+              <ArrowRightIcon size={18} weight="bold" />
             </Button>
           )}
         </div>

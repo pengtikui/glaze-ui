@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowLeft, Clock, Minus, Moped, Plus, Storefront, UsersThree, X } from '@phosphor-icons/react'
+import { ArrowLeftIcon, ClockIcon, MinusIcon, MopedIcon, PlusIcon, StorefrontIcon, UsersThreeIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { useReducedMotion } from 'motion/react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -357,7 +357,7 @@ export function DispatchMapPage() {
             {order && (
               <g aria-hidden transform={`translate(${item.pickup.x} ${item.pickup.y})`}>
                 <circle r={22} className="fill-glaze-n900" />
-                <Storefront x={-12} y={-12} width={24} height={24} weight="fill" className="text-glaze-n0" />
+                <StorefrontIcon x={-12} y={-12} width={24} height={24} weight="fill" className="text-glaze-n0" />
               </g>
             )}
             <g
@@ -397,7 +397,7 @@ export function DispatchMapPage() {
             }}
           >
             <circle r={courierId === courier.id ? 32 : 26} fill={HUE_PALETTES[courier.hue][500]} stroke="var(--glaze-n0)" strokeWidth={5} className="group-focus-visible:stroke-glaze-n900" />
-            <Moped x={-15} y={-15} width={30} height={30} weight="fill" className="text-glaze-on-accent" />
+            <MopedIcon x={-15} y={-15} width={30} height={30} weight="fill" className="text-glaze-on-accent" />
             {courierId === courier.id && (
               <text y={56} textAnchor="middle" fontSize={20} fontWeight={600} strokeWidth={5} paintOrder="stroke" className="fill-glaze-n900 stroke-glaze-n0">
                 {courier.name}
@@ -424,7 +424,7 @@ export function DispatchMapPage() {
         </div>
         {!couriersOpen && (
           <Button size="icon" variant="secondary" aria-label="骑手" className="pointer-events-auto size-12 bg-glaze-n0/85 shadow-glaze-overlay backdrop-blur" onClick={() => setCouriersOpen(true)}>
-            <UsersThree size={20} />
+            <UsersThreeIcon size={20} />
           </Button>
         )}
       </div>
@@ -473,10 +473,10 @@ export function DispatchMapPage() {
 
       <div className="absolute right-3 bottom-60 z-20 flex flex-col gap-2">
         <Button size="icon" variant="secondary" aria-label="放大" className="size-11 bg-glaze-n0/85 shadow-glaze-overlay backdrop-blur" onClick={() => zoomBy(1.25)}>
-          <Plus size={18} weight="bold" />
+          <PlusIcon size={18} weight="bold" />
         </Button>
         <Button size="icon" variant="secondary" aria-label="缩小" className="size-11 bg-glaze-n0/85 shadow-glaze-overlay backdrop-blur" onClick={() => zoomBy(0.8)}>
-          <Minus size={18} weight="bold" />
+          <MinusIcon size={18} weight="bold" />
         </Button>
       </div>
 
@@ -485,7 +485,7 @@ export function DispatchMapPage() {
           <div className="flex min-h-44 flex-col gap-3">
             <div className="flex items-center gap-3 px-4 sm:px-6">
               <Button size="icon" variant="secondary" aria-label="返回订单" onClick={() => setOrderId(null)}>
-                <ArrowLeft size={18} />
+                <ArrowLeftIcon size={18} />
               </Button>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-lg font-semibold">{order.shop} → {order.address}</span>
@@ -535,7 +535,7 @@ export function DispatchMapPage() {
                     <span className="text-sm">{item.id} · {item.items}</span>
                     {item.status !== 'done' && (
                       <span className="flex items-center gap-1 text-xl font-semibold tracking-tight">
-                        <Clock size={18} weight="bold" aria-hidden />
+                        <ClockIcon size={18} weight="bold" aria-hidden />
                         {item.minutes} 分
                       </span>
                     )}
@@ -552,7 +552,7 @@ export function DispatchMapPage() {
             })}
             {order && (
               <Button size="icon" variant="secondary" aria-label="取消选择" className="my-auto" onClick={() => { setOrderId(null); setCourierId(null) }}>
-                <X size={16} />
+                <XIcon size={16} />
               </Button>
             )}
           </div>

@@ -21,8 +21,11 @@ export interface BulletItem {
 }
 
 export interface BulletChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** One row per metric, in display order */
   items: readonly BulletItem[]
+  /** Bar color for items without their own hue */
   hue?: Hue
+  /** Card tone behind the chart, for matching text and grid colors */
   tone?: TileTone
 }
 

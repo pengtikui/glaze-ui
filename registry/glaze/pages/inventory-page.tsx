@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowDown, ArrowUp, MagnifyingGlass, Plus } from '@phosphor-icons/react'
+import { ArrowDownIcon, ArrowUpIcon, MagnifyingGlassIcon, PlusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { KpiStripCard } from '@/components/cards/kpi-strip-card'
 import { Button } from '@/components/ui/button'
@@ -192,7 +192,7 @@ export function InventoryPage() {
     setOrderOpen(true)
   }
 
-  const submitOrder = (event: React.FormEvent) => {
+  const submitOrder = (event: React.SubmitEvent) => {
     event.preventDefault()
     if (!quantity) return
     setItems((prev) =>
@@ -209,7 +209,7 @@ export function InventoryPage() {
         <div className="flex w-full flex-wrap gap-2.5 sm:w-auto">
           <InputGroup surface="white" className="flex-1 sm:w-56">
             <InputGroupAddon>
-              <MagnifyingGlass size={16} />
+              <MagnifyingGlassIcon size={16} />
             </InputGroupAddon>
             <InputGroupInput
               value={query}
@@ -330,7 +330,7 @@ export function InventoryPage() {
               </span>
             </div>
             <Button size="sm" onClick={openOrder}>
-              <Plus size={14} weight="bold" />
+              <PlusIcon size={14} weight="bold" />
               补货
             </Button>
           </div>
@@ -363,7 +363,7 @@ export function InventoryPage() {
           <ul className="m-0 flex list-none flex-col gap-4 p-0">
             {active.movements.map((move) => {
               const inbound = move.type === '入库'
-              const Icon = inbound ? ArrowDown : ArrowUp
+              const Icon = inbound ? ArrowDownIcon : ArrowUpIcon
               return (
                 <li key={move.id} className="flex items-center gap-3">
                   <span

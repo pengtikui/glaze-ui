@@ -1,6 +1,13 @@
 import * as React from 'react'
 import { LineChart } from '@/components/ui/line-chart'
-import { TRAFFIC_DATA, LOAD_DATA, TRIAL_DATA } from './shared-charts'
+import {
+  TRAFFIC_DATA,
+  TRAFFIC_DATA_CODE,
+  LOAD_DATA,
+  LOAD_DATA_CODE,
+  TRIAL_DATA,
+  TRIAL_DATA_CODE,
+} from './shared-charts'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 /** Uneven sampling: a time scale keeps the real distances */
@@ -28,6 +35,16 @@ function SelectablePointDemo() {
     />
   )
 }
+
+const GROWTH_DATA_CODE = `// Uneven sampling: a time scale keeps the real distances
+const data = [
+  { at: Date.UTC(2026, 0, 5), users: 120 },
+  { at: Date.UTC(2026, 0, 12), users: 310 },
+  { at: Date.UTC(2026, 1, 2), users: 940 },
+  { at: Date.UTC(2026, 2, 16), users: 4200 },
+  { at: Date.UTC(2026, 3, 1), users: 9800 },
+  { at: Date.UTC(2026, 5, 20), users: 68000 },
+]`
 
 const demo: ComponentDemoGroup = {
   hero: {
@@ -72,6 +89,8 @@ export function Example() {
         />
       ),
       code: `import { LineChart } from '@/components/ui/line-chart'
+
+${TRAFFIC_DATA_CODE}
 
 export function Example() {
   return (
@@ -154,6 +173,8 @@ export function Example() {
       ),
       code: `import { LineChart } from '@/components/ui/line-chart'
 
+${TRAFFIC_DATA_CODE}
+
 export function Example() {
   return (
     <LineChart
@@ -232,6 +253,8 @@ export function Example() {
       ),
       code: `import { LineChart } from '@/components/ui/line-chart'
 
+${LOAD_DATA_CODE}
+
 export function Example() {
   return (
     <LineChart
@@ -260,6 +283,8 @@ export function Example() {
         />
       ),
       code: `import { LineChart } from '@/components/ui/line-chart'
+
+${LOAD_DATA_CODE}
 
 export function Example() {
   return (
@@ -303,6 +328,8 @@ export function Example() {
         </div>
       ),
       code: `import { LineChart } from '@/components/ui/line-chart'
+
+${LOAD_DATA_CODE}
 
 export function Example() {
   return (
@@ -352,6 +379,8 @@ export function Example() {
       ),
       code: `import { LineChart } from '@/components/ui/line-chart'
 
+${TRAFFIC_DATA_CODE}
+
 export function Example() {
   return (
     <LineChart
@@ -384,6 +413,8 @@ export function Example() {
       ),
       code: `import { LineChart } from '@/components/ui/line-chart'
 
+${TRAFFIC_DATA_CODE}
+
 export function Example() {
   return (
     <LineChart
@@ -412,6 +443,8 @@ export function Example() {
         />
       ),
       code: `import { LineChart } from '@/components/ui/line-chart'
+
+${TRIAL_DATA_CODE}
 
 export function Example() {
   return (
@@ -450,6 +483,8 @@ export function Example() {
       ),
       code: `import { LineChart } from '@/components/ui/line-chart'
 
+${GROWTH_DATA_CODE}
+
 export function Example() {
   return (
     <LineChart
@@ -478,6 +513,8 @@ export function Example() {
       render: () => <SelectablePointDemo />,
       code: `import * as React from 'react'
 import { LineChart } from '@/components/ui/line-chart'
+
+${TRAFFIC_DATA_CODE}
 
 export function Example() {
   const [index, setIndex] = React.useState(2)

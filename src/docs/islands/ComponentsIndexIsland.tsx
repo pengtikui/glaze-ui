@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowRight, MagnifyingGlass } from '@phosphor-icons/react'
+import { ArrowRightIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
 import { NoResults } from '@/docs/components/NoResults'
@@ -35,7 +35,7 @@ export function ComponentsIndexIsland({
           <div className="w-full sm:w-68">
             <InputGroup surface="white">
               <InputGroupAddon>
-                <MagnifyingGlass size={16} />
+                <MagnifyingGlassIcon size={16} />
               </InputGroupAddon>
               <InputGroupInput
                 value={query}
@@ -82,7 +82,7 @@ export function ComponentsIndexIsland({
                       <code className="hidden rounded-thumb bg-glaze-n25 px-1.5 py-0.5 font-glaze-mono text-2xs text-glaze-n600 sm:inline">
                         @{c.slug}
                       </code>
-                      <ArrowRight
+                      <ArrowRightIcon
                         size={14}
                         className="text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:text-glaze-accent-700"
                       />

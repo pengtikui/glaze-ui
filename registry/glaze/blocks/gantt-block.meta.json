@@ -1,0 +1,27 @@
+{
+  "exportName": "GanttBlock",
+  "title": {
+    "zh": "甘特图",
+    "en": "Gantt Chart"
+  },
+  "category": "workspace",
+  "tone": "white",
+  "description": {
+    "zh": "带任务树、依赖线和里程碑的项目排期。",
+    "en": "Project schedule with a task tree, dependency lines and milestones."
+  },
+  "highlights": [
+    {
+      "zh": "拖动任务条改时间，方向键也能操作",
+      "en": "Move and resize bars by dragging or with the arrow keys"
+    },
+    {
+      "zh": "日、周、月、季度四种刻度",
+      "en": "Day, week, month and quarter scales"
+    },
+    {
+      "zh": "前后任务冲突时标红，一键顺延",
+      "en": "Conflicts between linked tasks turn red and can be pushed back in one click"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "FileUpload",
+  "cnTitle": "文件上传",
+  "category": "inputs",
+  "kind": "primitive",
+  "description": {
+    "zh": "支持拖拽、类型体积校验与进度列表的文件上传。",
+    "en": "File uploader with drag-and-drop, type/size validation, and progress list."
+  },
+  "parts": [
+    "FileUpload",
+    "FileUploadDropzone",
+    "FileUploadTrigger",
+    "FileUploadList",
+    "FileUploadItem",
+    "FileUploadItemPreview",
+    "FileUploadItemMetadata",
+    "FileUploadItemProgress",
+    "FileUploadItemDelete",
+    "FileUploadClear",
+    "formatFileSize"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-dragging",
+      "zh": "文件拖到投放区上方时添加",
+      "en": "Present while dragging files over the dropzone"
+    },
+    {
+      "attr": "data-status",
+      "zh": "上传项状态（idle | uploading | done | error）",
+      "en": "Upload item status (idle | uploading | done | error)"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "上传被禁用",
+      "en": "Present when uploading is disabled"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "表单或导入流程中的文件拖拽上传、类型大小校验与队列展示",
+      "en": "Drag-and-drop file upload with type/size validation and queue management in forms or import flows"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "ai-prompt-input",
+      "zh": "AI 对话里随消息附带上下文附件",
+      "en": "Attaching context files directly to AI chat messages"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter / Space",
+      "zh": "打开系统文件选择器",
+      "en": "Open the system file picker"
+    }
+  ]
+}

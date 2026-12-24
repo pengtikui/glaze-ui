@@ -1,0 +1,13 @@
+{
+  "code": "L26",
+  "componentName": "SankeyFlowCard",
+  "name": {
+    "zh": "桑基流向",
+    "en": "Sankey Flow"
+  },
+  "slots": {
+    "zh": "多级节点与流向宽带 · 路径转化与成本分摊",
+    "en": "Multi-level nodes and proportional flow bands for funnels and cost allocation"
+  },
+  "domain": "charts"
+}

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { ShieldCheck } from '@phosphor-icons/react'
+import { ShieldCheckIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
@@ -9,19 +9,25 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface OtpVerifyCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
+  /** Instruction under the heading */
   subtitle?: string
+  /** Code accepted as correct, also shown on the card as a hint; any 6 digits pass when omitted */
   expectedCode?: string
+  /** Color of the shield icon */
   iconHue?: Hue
+  /** Card background */
   tone?: TileTone
+  /** Called on submit with the entered code and whether it matched */
   onVerify?: (code: string, ok: boolean) => void
 }
 
 export function OtpVerifyCard({
   title = '两步验证',
   subtitle = '输入验证器中的 6 位验证码',
-  expectedCode = '248910',
-  iconHue = 'periwinkle',
+  expectedCode,
+  iconHue = 'accent',
   tone = 'white',
   onVerify,
   size = 'w',
@@ -43,11 +49,11 @@ export function OtpVerifyCard({
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <ItemIcon hue={iconHue} size="sm">
-            <ShieldCheck weight="fill" />
+            <ShieldCheckIcon weight="fill" />
           </ItemIcon>
           <div className="flex flex-col">
-            <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
-            <span className="text-[12px]" style={{ color: theme.soft }}>
+            <span className="font-glaze-display text-base font-semibold">{title}</span>
+            <span className="text-xs" style={{ color: theme.soft }}>
               {subtitle}
             </span>
           </div>
@@ -56,9 +62,9 @@ export function OtpVerifyCard({
           <StatusPill status="normal" size="sm">验证通过</StatusPill>
         ) : state === 'error' ? (
           <StatusPill status="error" size="sm">验证码错误</StatusPill>
-        ) : (
+        ) : expectedCode ? (
           <StatusPill status="info" size="sm">{`示例 ${expectedCode}`}</StatusPill>
-        )}
+        ) : null}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">

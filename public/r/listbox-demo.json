@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "listbox-demo",
+  "type": "registry:component",
+  "title": "Listbox examples",
+  "description": "Usage examples for Listbox: basic usage; Multiple selection; File-list selection; Grouped; Horizontal and disabled.",
+  "registryDependencies": [
+    "@glaze/listbox",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/listbox/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/listbox/usage.tsx",
+      "content": "import {\n  Listbox,\n  ListboxItem,\n  ListboxLabel,\n  ListboxList,\n} from '@/components/ui/listbox'\n\nconst ROOMS = [\n  { value: '301', label: 'Room 301', description: '8 seats · Display' },\n  { value: '302', label: 'Room 302', description: '4 seats · Whiteboard' },\n  { value: '501', label: 'Room 501', description: '20 seats · Video' },\n  { value: '502', label: 'Room 502', description: 'Under repair', disabled: true },\n]\n\nexport function Example() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-2\">\n      <Listbox defaultValue=\"301\">\n        <ListboxLabel>Meeting room</ListboxLabel>\n        <ListboxList>\n          {ROOMS.map((room) => (\n            <ListboxItem\n              key={room.value}\n              value={room.value}\n              description={room.description}\n              disabled={room.disabled}\n            >\n              {room.label}\n            </ListboxItem>\n          ))}\n        </ListboxList>\n      </Listbox>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/listbox/multiple.tsx",
+      "type": "registry:component",
+      "target": "components/examples/listbox/multiple.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Listbox,\n  ListboxItem,\n  ListboxLabel,\n  ListboxList,\n} from '@/components/ui/listbox'\n\nconst ISSUE_LABELS = ['Bug', 'Design', 'Docs', 'Feature', 'Performance', 'Security', 'Tests']\n\nexport function Example() {\n  const [labels, setLabels] = React.useState(['Bug', 'Performance'])\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-2\">\n      <Listbox multiple value={labels} onValueChange={setLabels}>\n        <div className=\"flex items-center justify-between\">\n          <ListboxLabel>Labels</ListboxLabel>\n          <span className=\"text-xs text-glaze-n600\">{labels.length} selected</span>\n        </div>\n        <ListboxList className=\"max-h-56\">\n          {ISSUE_LABELS.map((label) => (\n            <ListboxItem key={label} value={label}>\n              {label}\n            </ListboxItem>\n          ))}\n        </ListboxList>\n      </Listbox>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/listbox/opt-in.tsx",
+      "type": "registry:component",
+      "target": "components/examples/listbox/opt-in.tsx",
+      "content": "import * as React from 'react'\nimport { Listbox, ListboxItem, ListboxList } from '@/components/ui/listbox'\n\nconst FILES = ['Final contract.pdf', 'Quote.xlsx', 'Product photos.zip', 'Meeting notes.docx', 'Invoice.pdf']\n\nexport function Example() {\n  const [files, setFiles] = React.useState(['Final contract.pdf'])\n  return (\n    <div className=\"w-full max-w-xs\">\n      <Listbox multiple=\"opt-in\" activateOnFocus value={files} onValueChange={setFiles}>\n        <ListboxList aria-label=\"Files\">\n          {FILES.map((file) => (\n            <ListboxItem key={file} value={file}>\n              {file}\n            </ListboxItem>\n          ))}\n        </ListboxList>\n      </Listbox>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/listbox/grouped.tsx",
+      "type": "registry:component",
+      "target": "components/examples/listbox/grouped.tsx",
+      "content": "import {\n  Listbox,\n  ListboxGroup,\n  ListboxGroupLabel,\n  ListboxItem,\n  ListboxLabel,\n  ListboxList,\n} from '@/components/ui/listbox'\n\nconst ASSIGNEES = [\n  {\n    team: 'Engineering',\n    members: [\n      { id: 'chen', name: 'Alex Chen' },\n      { id: 'zhou', name: 'Sam Zhou' },\n    ],\n  },\n  {\n    team: 'Design',\n    members: [\n      { id: 'lin', name: 'Robin Lin' },\n      { id: 'xu', name: 'Casey Xu' },\n    ],\n  },\n]\n\nexport function Example() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-2\">\n      <Listbox defaultValue=\"zhou\">\n        <ListboxLabel>Assignee</ListboxLabel>\n        <ListboxList>\n          {ASSIGNEES.map((group) => (\n            <ListboxGroup key={group.team}>\n              <ListboxGroupLabel>{group.team}</ListboxGroupLabel>\n              {group.members.map((member) => (\n                <ListboxItem key={member.id} value={member.id}>\n                  {member.name}\n                </ListboxItem>\n              ))}\n            </ListboxGroup>\n          ))}\n        </ListboxList>\n      </Listbox>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/listbox/horizontal.tsx",
+      "type": "registry:component",
+      "target": "components/examples/listbox/horizontal.tsx",
+      "content": "import {\n  Listbox,\n  ListboxItem,\n  ListboxLabel,\n  ListboxList,\n} from '@/components/ui/listbox'\n\nconst TIME_SLOTS = ['09:00', '10:30', '14:00', '15:30']\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <Listbox orientation=\"horizontal\" defaultValue=\"10:30\">\n        <ListboxLabel>Time slot</ListboxLabel>\n        <ListboxList>\n          {TIME_SLOTS.map((time) => (\n            <ListboxItem key={time} value={time} disabled={time === '14:00'}>\n              {time}\n            </ListboxItem>\n          ))}\n        </ListboxList>\n      </Listbox>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

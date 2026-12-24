@@ -1,0 +1,93 @@
+{
+  "title": "TriggerMenu",
+  "cnTitle": "触发菜单",
+  "category": "navigation",
+  "kind": "base-ui",
+  "baseUiSlug": "autocomplete",
+  "baseUiPackage": "@base-ui/react/autocomplete",
+  "description": {
+    "zh": "输入 @、/ 等字符时，在光标处弹出建议。",
+    "en": "Suggestions at the caret, opened by typing a character such as @ or /."
+  },
+  "parts": [
+    "TriggerMenu",
+    "TriggerMenuInput",
+    "TriggerMenuContent",
+    "TriggerMenuStatus",
+    "TriggerMenuEmpty",
+    "TriggerMenuList",
+    "TriggerMenuItem",
+    "TriggerMenuGroup",
+    "TriggerMenuLabel",
+    "TriggerMenuCollection",
+    "TriggerMenuSeparator"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "建议列表已打开",
+      "en": "Present while the suggestions are open"
+    },
+    {
+      "attr": "data-highlighted",
+      "zh": "当前高亮的建议",
+      "en": "Present on the highlighted suggestion"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用的建议或输入框",
+      "en": "Present on disabled suggestions or a disabled input"
+    }
+  ],
+  "cssVars": [
+    "--glaze-shadow-overlay"
+  ],
+  "whenToUse": [
+    {
+      "zh": "评论、聊天等多行文本里用 @ 提到人、用 # 引用条目、用 / 选择命令",
+      "en": "Comments and chat where @ mentions people, # links an item, or / picks a command"
+    },
+    {
+      "zh": "一个输入框里有多种触发字符，各自对应不同的建议",
+      "en": "One input with several trigger characters, each with its own suggestions"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "autocomplete",
+      "zh": "建议针对整个输入框的内容，而不是其中一段",
+      "en": "Suggestions for the whole input instead of a part of its text"
+    },
+    {
+      "slug": "command",
+      "zh": "全局搜索、跳转页面或执行命令",
+      "en": "Global search, page navigation, or running commands"
+    },
+    {
+      "slug": "menu",
+      "zh": "点按钮打开操作列表",
+      "en": "A list of actions opened from a button"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "↑ / ↓",
+      "zh": "在建议间移动高亮，焦点留在输入框",
+      "en": "Move the highlight while focus stays in the input"
+    },
+    {
+      "key": "Enter / Tab",
+      "zh": "用高亮的建议替换触发字符和后面的文字",
+      "en": "Replace the trigger and the text after it with the highlighted suggestion"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭建议，保留已输入的文字",
+      "en": "Close the suggestions and keep the typed text"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

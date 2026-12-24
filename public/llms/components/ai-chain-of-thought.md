@@ -2,17 +2,77 @@
 
 > Timeline view for multi-step AI retrieval and analysis.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/ai-chain-of-thought`
+- Import from: `@/components/ui/ai-chain-of-thought`
+- Exports: `AiChainOfThought`, `AiChainOfThoughtHeader`, `AiChainOfThoughtContent`, `AiChainOfThoughtStep`, `AiChainOfThoughtSearchResults`, `AiChainOfThoughtSearchResult`
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ai-chain-of-thought.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ai-chain-of-thought-demo.json
 
-```bash
-npx shadcn@latest add @glaze/ai-chain-of-thought
+## Usage
+
+```tsx
+import {
+  AiChainOfThought,
+  AiChainOfThoughtContent,
+  AiChainOfThoughtHeader,
+  AiChainOfThoughtSearchResult,
+  AiChainOfThoughtSearchResults,
+  AiChainOfThoughtStep,
+} from '@/components/ui/ai-chain-of-thought'
+import { HueTag } from '@/components/ui/hue-tag'
+
+export function Example() {
+  return (
+    <AiChainOfThought defaultOpen>
+      <AiChainOfThoughtHeader badge={<HueTag size="xs">3 steps</HueTag>}>
+        Debug slow orders API
+      </AiChainOfThoughtHeader>
+      <AiChainOfThoughtContent>
+        <AiChainOfThoughtStep label="Query latency metrics for the last 7 days" duration="120ms" status="complete" />
+        <AiChainOfThoughtStep label="Read composite index docs" duration="340ms" status="complete">
+          <AiChainOfThoughtSearchResults>
+            <AiChainOfThoughtSearchResult href="https://www.postgresql.org/docs/current/indexes-multicolumn.html">
+              postgresql.org/docs/indexes-multicolumn
+            </AiChainOfThoughtSearchResult>
+          </AiChainOfThoughtSearchResults>
+        </AiChainOfThoughtStep>
+        <AiChainOfThoughtStep label="Verify the new index on staging" status="active" />
+      </AiChainOfThoughtContent>
+    </AiChainOfThought>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/ai-chain-of-thought.json`
-- **Import Path**: `@/components/ui/ai-chain-of-thought`
-- **Exports**: `AiChainOfThought`, `AiChainOfThoughtHeader`, `AiChainOfThoughtContent`, `AiChainOfThoughtStep`, `AiChainOfThoughtSearchResults`, `AiChainOfThoughtSearchResult`
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Step statuses and custom icons
+
+AiChainOfThoughtStep supports complete, active, pending, and error statuses, with an optional icon prop to override the node icon.
+
+```tsx
+import { DatabaseIcon } from '@phosphor-icons/react'
+import {
+  AiChainOfThought,
+  AiChainOfThoughtContent,
+  AiChainOfThoughtHeader,
+  AiChainOfThoughtStep,
+} from '@/components/ui/ai-chain-of-thought'
+
+export function Example() {
+  return (
+    <AiChainOfThought defaultOpen>
+      <AiChainOfThoughtHeader>Staging regression check</AiChainOfThoughtHeader>
+      <AiChainOfThoughtContent>
+        <AiChainOfThoughtStep label="Pull latest container image" status="complete" icon={<DatabaseIcon size={13} />} />
+        <AiChainOfThoughtStep label="Run connection pool health check" description="Connection timed out" status="error" />
+        <AiChainOfThoughtStep label="Retry on backup read replica" status="active" />
+        <AiChainOfThoughtStep label="Summarize check report" status="pending" />
+      </AiChainOfThoughtContent>
+    </AiChainOfThought>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,21 +80,19 @@ npx shadcn@latest add @glaze/ai-chain-of-thought
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiReasoning](/llms/components/ai-reasoning.md) | Single continuous stream of model thinking text |
-| [AiPlan](/llms/components/ai-plan.md) | Upfront checklist of planned tasks updated as each step completes |
-| [AiTraceWaterfall](/llms/components/ai-trace-waterfall.md) | Engineering-grade span waterfall with full timing data |
+| [AiReasoning](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-reasoning.md) | Single continuous stream of model thinking text |
+| [AiPlan](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-plan.md) | Upfront checklist of planned tasks updated as each step completes |
+| [AiTraceWaterfall](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-trace-waterfall.md) | Engineering-grade span waterfall with full timing data |
 
 ## API Reference
 
 ### AiChainOfThought
 
-Extends: `React.ComponentProps<typeof BaseCollapsible.Root>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Collapsible.Root](https://base-ui.com/react/components/collapsible.md).
 
 ### AiChainOfThoughtHeader
 
-Extends: `React.ComponentProps<typeof BaseCollapsible.Trigger>`
+Also takes the props of [Base UI Collapsible.Trigger](https://base-ui.com/react/components/collapsible.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -42,37 +100,37 @@ Extends: `React.ComponentProps<typeof BaseCollapsible.Trigger>`
 
 ### AiChainOfThoughtContent
 
-Extends: `React.ComponentProps<typeof BaseCollapsible.Panel>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Collapsible.Panel](https://base-ui.com/react/components/collapsible.md).
 
 ### AiChainOfThoughtStep
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `label` | `React.ReactNode` | — | — |
-| `description?` | `React.ReactNode` | — | — |
-| `status?` | `AiChainStepStatus` | `'complete'` | — |
-| `icon?` | `React.ReactNode` | — | — |
-| `duration?` | `string` | — | — |
+| `label` | `React.ReactNode` | — | Title of the step |
+| `description?` | `React.ReactNode` | — | Detail text under the title |
+| `status?` | `AiChainStepStatus` | `'complete'` | Progress of the step; sets the status icon, pending steps are dimmed |
+| `icon?` | `React.ReactNode` | — | Replaces the status icon |
+| `duration?` | `string` | — | Time taken, shown as given, e.g. `1.2s` |
 
 ### AiChainOfThoughtSearchResults
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AiChainOfThoughtSearchResult
 
-Extends: `React.ComponentProps<'a'>`
+Also takes the props of [`<a>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue` | `'accent'` | — |
+| `hue?` | `Hue` | `'accent'` | Color of the result chip |
 
-### Data Attributes (Base UI State)
+### Types
+
+- `AiChainStepStatus` = `'complete' \| 'active' \| 'pending' \| 'error'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -82,225 +140,3 @@ Extends: `React.ComponentProps<'a'>`
 
 - `--collapsible-panel-height`
 - `--radius-inner`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
-import {
-  CaretDown,
-  CheckCircle,
-  Circle,
-  CircleNotch,
-  Globe,
-  Path,
-  WarningCircle,
-} from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
-
-export type AiChainStepStatus = 'complete' | 'active' | 'pending' | 'error'
-
-export interface AiChainOfThoughtProps extends React.ComponentProps<typeof BaseCollapsible.Root> {}
-
-const PANEL_MOTION =
-  'h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:mt-0 data-starting-style:h-0 data-starting-style:opacity-0'
-
-const SEARCH_RESULT_HUE: Record<Hue, string> = {
-  sky: 'bg-glaze-sky-100 text-glaze-sky-700',
-  mint: 'bg-glaze-mint-100 text-glaze-mint-700',
-  peach: 'bg-glaze-peach-100 text-glaze-peach-700',
-  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',
-  rose: 'bg-glaze-rose-100 text-glaze-rose-700',
-  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
-  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
-  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
-  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
-  coral: 'bg-glaze-coral-100 text-glaze-coral-700',
-}
-
-export function AiChainOfThought({
-  defaultOpen = true,
-  className,
-  ...props
-}: AiChainOfThoughtProps) {
-  return (
-    <BaseCollapsible.Root
-      data-slot="ai-chain-of-thought"
-      defaultOpen={defaultOpen}
-      className={cn('w-full rounded-inner bg-glaze-n25 px-4 py-3', className)}
-      {...props}
-    />
-  )
-}
-
-export interface AiChainOfThoughtHeaderProps
-  extends React.ComponentProps<typeof BaseCollapsible.Trigger> {
-  /** Tag to the right of the title, e.g. the step count */
-  badge?: React.ReactNode
-}
-
-export function AiChainOfThoughtHeader({
-  children = '思考步骤',
-  badge,
-  className,
-  ...props
-}: AiChainOfThoughtHeaderProps) {
-  return (
-    <BaseCollapsible.Trigger
-      data-slot="ai-chain-of-thought-header"
-      className={cn(
-        'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
-        className,
-      )}
-      {...props}
-    >
-      <div className="flex min-w-0 items-center gap-2">
-        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-glaze-accent-100 text-glaze-accent-700">
-          <Path size={14} weight="bold" />
-        </span>
-        <span className="truncate text-sm font-semibold text-glaze-n900">{children}</span>
-        {badge}
-      </div>
-      <CaretDown
-        size={14}
-        weight="bold"
-        className="shrink-0 text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
-      />
-    </BaseCollapsible.Trigger>
-  )
-}
-
-export function AiChainOfThoughtContent({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseCollapsible.Panel>) {
-  return (
-    <BaseCollapsible.Panel
-      data-slot="ai-chain-of-thought-content"
-      className={cn(PANEL_MOTION, 'mt-3 flex flex-col gap-3', className)}
-      {...props}
-    />
-  )
-}
-
-export interface AiChainOfThoughtStepProps extends React.ComponentProps<'div'> {
-  label: React.ReactNode
-  description?: React.ReactNode
-  status?: AiChainStepStatus
-  icon?: React.ReactNode
-  duration?: string
-}
-
-export function AiChainOfThoughtStep({
-  label,
-  description,
-  status = 'complete',
-  icon,
-  duration,
-  className,
-  children,
-  ...props
-}: AiChainOfThoughtStepProps) {
-  const statusIcon =
-    icon ??
-    (status === 'complete' ? (
-      <CheckCircle size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.normal.dot }} />
-    ) : status === 'active' ? (
-      <CircleNotch
-        size={15}
-        weight="bold"
-        className="animate-spin"
-        style={{ color: HUE_PALETTES.accent[500] }}
-      />
-    ) : status === 'error' ? (
-      <WarningCircle size={15} weight="fill" style={{ color: SEMANTIC_TOKENS.error.dot }} />
-    ) : (
-      <Circle size={14} weight="bold" className="text-glaze-n300" />
-    ))
-
-  return (
-    <div
-      data-slot="ai-chain-of-thought-step"
-      data-status={status}
-      className={cn(
-        'relative flex gap-2.5 pl-0.5',
-        status === 'pending' && 'opacity-60',
-        className,
-      )}
-      {...props}
-    >
-      <div className="relative flex flex-col items-center">
-        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-glaze-n0">
-          {statusIcon}
-        </span>
-        <span
-          aria-hidden="true"
-          className="mt-1 w-[1.5px] flex-1 rounded-full bg-glaze-n100 last:hidden"
-        />
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-1 pb-1">
-        <div className="flex items-center justify-between gap-2">
-          <span
-            className={cn(
-              'text-sm font-semibold text-glaze-n900',
-              status === 'active' && 'animate-glaze-shimmer',
-            )}
-          >
-            {label}
-          </span>
-          {duration && (
-            <span className="shrink-0 font-glaze-mono text-xs text-glaze-n600">{duration}</span>
-          )}
-        </div>
-        {description && (
-          <p className="m-0 text-xs leading-relaxed text-glaze-n600">{description}</p>
-        )}
-        {children && <div className="mt-1">{children}</div>}
-      </div>
-    </div>
-  )
-}
-
-export function AiChainOfThoughtSearchResults({
-  className,
-  ...props
-}: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="ai-chain-of-thought-search-results"
-      className={cn('flex flex-wrap items-center gap-1.5', className)}
-      {...props}
-    />
-  )
-}
-
-export interface AiChainOfThoughtSearchResultProps extends React.ComponentProps<'a'> {
-  hue?: Hue
-}
-
-export function AiChainOfThoughtSearchResult({
-  hue = 'accent',
-  className,
-  children,
-  ...props
-}: AiChainOfThoughtSearchResultProps) {
-  return (
-    <a
-      data-slot="ai-chain-of-thought-search-result"
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium no-underline transition-opacity hover:opacity-80',
-        SEARCH_RESULT_HUE[hue],
-        className,
-      )}
-      {...props}
-    >
-      <Globe size={14} weight="bold" />
-      <span>{children}</span>
-    </a>
-  )
-}
-```

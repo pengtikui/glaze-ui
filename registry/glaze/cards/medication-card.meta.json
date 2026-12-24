@@ -1,0 +1,13 @@
+{
+  "code": "S42",
+  "componentName": "MedicationCard",
+  "name": {
+    "zh": "服药提醒",
+    "en": "Medication Reminder"
+  },
+  "slots": {
+    "zh": "药名与剂量 · 当天各次时间 · 服用按钮",
+    "en": "Medicine and dosage · doses of the day · take button"
+  },
+  "domain": "health"
+}

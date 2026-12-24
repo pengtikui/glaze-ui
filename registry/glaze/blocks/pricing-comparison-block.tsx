@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CheckCircle } from '@phosphor-icons/react'
+import { CheckCircleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
@@ -140,17 +140,17 @@ export function PricingComparisonBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">{subtitle}</p>
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="shrink-0 text-[14px] leading-[20px] font-medium text-glaze-n700">席位</span>
+            <span className="shrink-0 text-sm leading-5 font-medium text-glaze-n700">席位</span>
             <NumberField
               value={seatCount}
               onValueChange={setSeats}
@@ -175,7 +175,10 @@ export function PricingComparisonBlock({
             className="bg-glaze-n0"
             options={[
               { value: 'monthly', label: '月付' },
-              { value: 'yearly', label: '年付 8 折' },
+              {
+                value: 'yearly',
+                label: yearlyDiscount < 1 ? `年付 ${Math.round(yearlyDiscount * 100) / 10} 折` : '年付',
+              },
             ]}
           />
         </div>
@@ -193,7 +196,7 @@ export function PricingComparisonBlock({
             <Tile key={plan.id} tone={plan.tone} size="s" className="justify-between gap-6 p-7">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-glaze-display text-[22px] leading-[28px] font-semibold">
+                  <span className="font-glaze-display text-xl leading-7 font-semibold">
                     {plan.name}
                   </span>
                   {plan.badge && (
@@ -204,7 +207,7 @@ export function PricingComparisonBlock({
                 </div>
 
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-glaze-display text-[32px] leading-[36px] font-bold tracking-[-0.02em] tabular-nums">
+                  <span className="font-glaze-display text-3xl leading-9 font-bold tracking-tight tabular-nums">
                     {unitPrice === 0 ? (
                       '免费'
                     ) : (
@@ -212,13 +215,13 @@ export function PricingComparisonBlock({
                     )}
                   </span>
                   {unitPrice > 0 && (
-                    <span className="text-[14px] leading-[20px]" style={{ color: theme.soft }}>
+                    <span className="text-sm leading-5" style={{ color: theme.soft }}>
                       / 席位 / 月
                     </span>
                   )}
                 </div>
 
-                <p className="m-0 text-[14px] leading-[20px]" style={{ color: theme.soft }}>
+                <p className="m-0 text-sm leading-5" style={{ color: theme.soft }}>
                   {plan.desc}
                   {unitPrice > 0 && (
                     <>
@@ -229,10 +232,10 @@ export function PricingComparisonBlock({
                   )}
                 </p>
 
-                <ul className="m-0 mt-2 flex list-none flex-col gap-2.5 p-0 text-[14px] leading-[20px]">
+                <ul className="m-0 mt-2 flex list-none flex-col gap-2.5 p-0 text-sm leading-5">
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-center gap-2">
-                      <CheckCircle
+                      <CheckCircleIcon
                         size={16}
                         weight="fill"
                         style={{ color: isDark ? 'var(--glaze-sky-300)' : theme.accent }}
@@ -268,7 +271,7 @@ export function PricingComparisonBlock({
 
       {faqs.length > 0 && (
         <Tile tone="white" size="s" className="gap-3 p-6">
-          <span className="text-[17px] leading-[24px] font-bold text-glaze-sky-900">
+          <span className="text-base leading-6 font-semibold text-glaze-sky-900">
             常见问题
           </span>
           <Accordion defaultValue={faqs[0] ? [faqs[0].id] : []}>

@@ -1,0 +1,73 @@
+{
+  "title": "TopologyCanvas",
+  "cnTitle": "拓扑画布",
+  "category": "topology",
+  "kind": "topology",
+  "description": {
+    "zh": "可缩放拖动的拓扑图，自动布局，点击高亮上下游。",
+    "en": "Zoomable, pannable topology canvas with automatic layout and upstream/downstream highlighting."
+  },
+  "parts": [
+    "TopologyCanvas"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-surface",
+      "zh": "画布底面模式（canvas | transparent）",
+      "en": "Canvas background mode (canvas | transparent)"
+    },
+    {
+      "attr": "data-direction",
+      "zh": "当前布局方向（LR | TB）",
+      "en": "Current layout direction (LR | TB)"
+    }
+  ],
+  "cssVars": [
+    "--glaze-canvas"
+  ],
+  "whenToUse": [
+    {
+      "zh": "微服务依赖、云架构、数据管道等可平移缩放的交互式节点拓扑画布（配合 elkjs 自动布局）",
+      "en": "Pannable, zoomable node-and-edge topology canvas for microservice dependencies, cloud architecture, or data pipelines (with elkjs auto-layout)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "sankey-chart",
+      "zh": "重点表达阶段之间的流量大小占比而非节点拓扑结构",
+      "en": "Proportional flow volumes between stages rather than interactive node graphs"
+    },
+    {
+      "slug": "tree-view",
+      "zh": "纯树状层级列表，无需二维连线画布",
+      "en": "Pure hierarchical lists without a 2D connected canvas"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Tab / Shift + Tab",
+      "zh": "在节点、连线和工具栏控件间移动焦点",
+      "en": "Move focus between nodes, edges, and toolbar controls"
+    },
+    {
+      "key": "Enter / Space",
+      "zh": "选中或取消选中聚焦的节点或连线",
+      "en": "Select or deselect the focused node or edge"
+    },
+    {
+      "key": "Enter",
+      "zh": "在搜索框中跳到下一个匹配节点",
+      "en": "In the search field, jump to the next matching node"
+    },
+    {
+      "key": "Shift + Enter",
+      "zh": "在搜索框中跳到上一个匹配节点",
+      "en": "In the search field, jump to the previous matching node"
+    },
+    {
+      "key": "Esc",
+      "zh": "取消选中。焦点在有内容的搜索框内时，先清空搜索词",
+      "en": "Clear the selection. In a nonempty search field, clear the query first"
+    }
+  ]
+}

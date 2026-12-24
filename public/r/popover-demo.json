@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover-demo",
+  "type": "registry:component",
+  "title": "Popover examples",
+  "description": "Usage examples for Popover: basic usage; Quick controls; Placements; Close button and alignment.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/checkbox",
+    "@glaze/input",
+    "@glaze/popover",
+    "@glaze/slider"
+  ],
+  "categories": [
+    "examples",
+    "overlays"
+  ],
+  "files": [
+    {
+      "path": "examples/popover/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/popover/usage.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Checkbox } from '@/components/ui/checkbox'\nimport {\n  Popover,\n  PopoverContent,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/components/ui/popover'\n\nexport function Example() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"secondary\">Filters</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Filter by region</PopoverTitle>\n        </PopoverHeader>\n        <div className=\"flex flex-col gap-2 pt-2\">\n          <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n            <Checkbox defaultChecked />\n            US East cluster\n          </label>\n          <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n            <Checkbox defaultChecked />\n            APAC edge\n          </label>\n        </div>\n      </PopoverContent>\n    </Popover>\n  )\n}\n"
+    },
+    {
+      "path": "examples/popover/quick-controls.tsx",
+      "type": "registry:component",
+      "target": "components/examples/popover/quick-controls.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/components/ui/popover'\nimport { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'\n\nexport function Example() {\n  const [rate, setRate] = React.useState(60)\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"soft\">Sample rate {rate}%</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Trace sampling</PopoverTitle>\n          <PopoverDescription>Changes apply immediately</PopoverDescription>\n        </PopoverHeader>\n        <div className=\"w-60 pt-2\">\n          <Slider value={rate} onValueChange={(v) => setRate(Number(v))}>\n            <div className=\"flex items-center justify-between\">\n              <SliderLabel>Sample ratio</SliderLabel>\n              <SliderValue>{([value]) => `${value}%`}</SliderValue>\n            </div>\n            <SliderControl />\n          </Slider>\n        </div>\n      </PopoverContent>\n    </Popover>\n  )\n}\n"
+    },
+    {
+      "path": "examples/popover/placements.tsx",
+      "type": "registry:component",
+      "target": "components/examples/popover/placements.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  Popover,\n  PopoverContent,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/components/ui/popover'\n\nexport function Example() {\n  return (\n    <div className=\"flex gap-2\">\n      <Popover>\n        <PopoverTrigger render={<Button size=\"sm\">Top</Button>} />\n        <PopoverContent side=\"top\">\n          <PopoverHeader>\n            <PopoverTitle>Top</PopoverTitle>\n          </PopoverHeader>\n        </PopoverContent>\n      </Popover>\n      <Popover>\n        <PopoverTrigger render={<Button size=\"sm\">Right</Button>} />\n        <PopoverContent side=\"right\">\n          <PopoverHeader>\n            <PopoverTitle>Right</PopoverTitle>\n          </PopoverHeader>\n        </PopoverContent>\n      </Popover>\n      <Popover>\n        <PopoverTrigger render={<Button size=\"sm\">Bottom</Button>} />\n        <PopoverContent side=\"bottom\">\n          <PopoverHeader>\n            <PopoverTitle>Bottom</PopoverTitle>\n          </PopoverHeader>\n        </PopoverContent>\n      </Popover>\n      <Popover>\n        <PopoverTrigger render={<Button size=\"sm\">Left</Button>} />\n        <PopoverContent side=\"left\">\n          <PopoverHeader>\n            <PopoverTitle>Left</PopoverTitle>\n          </PopoverHeader>\n        </PopoverContent>\n      </Popover>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/popover/with-close-and-align.tsx",
+      "type": "registry:component",
+      "target": "components/examples/popover/with-close-and-align.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Input } from '@/components/ui/input'\nimport {\n  Popover,\n  PopoverClose,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/components/ui/popover'\n\nexport function Example() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"secondary\">Edit tags</Button>} />\n      <PopoverContent align=\"start\" sideOffset={12} className=\"w-72\">\n        <PopoverHeader>\n          <PopoverTitle>Add cluster tag</PopoverTitle>\n          <PopoverDescription>Used for billing and alert routing</PopoverDescription>\n        </PopoverHeader>\n        <Input placeholder=\"team=payments\" />\n        <div className=\"flex justify-end gap-2\">\n          <PopoverClose render={<Button size=\"sm\" variant=\"secondary\">Cancel</Button>} />\n          <PopoverClose render={<Button size=\"sm\" variant=\"primary\">Save</Button>} />\n        </div>\n      </PopoverContent>\n    </Popover>\n  )\n}\n"
+    }
+  ]
+}

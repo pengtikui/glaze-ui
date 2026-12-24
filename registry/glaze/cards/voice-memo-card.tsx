@@ -1,11 +1,12 @@
 import * as React from 'react'
-import { Pause, Play } from '@phosphor-icons/react'
+import { PauseIcon, PlayIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
 export interface VoiceMemoCardProps extends CardTileProps {
+  /** Name of the recording */
   title: string
   /** When it was recorded */
   recordedAt?: string
@@ -107,7 +108,7 @@ export function VoiceMemoCard({
               setPlaying(!playing)
             }}
           >
-            {playing ? <Pause size={18} weight="fill" /> : <Play size={18} weight="fill" />}
+            {playing ? <PauseIcon size={18} weight="fill" /> : <PlayIcon size={18} weight="fill" />}
           </Button>
         </span>
       </div>

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { Eye, EyeSlash } from '@phosphor-icons/react'
+import { EyeIcon, EyeSlashIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type TileTone, alpha, glass } from '@/lib/tokens'
@@ -24,6 +24,7 @@ export interface BankCardCardProps extends CardTileProps {
   defaultRevealed?: boolean
   /** Fired when the eye toggle shows / hides the full number. */
   onRevealChange?: (revealed: boolean) => void
+  /** Card background */
   tone?: TileTone
 }
 
@@ -67,10 +68,10 @@ export function BankCardCard({
       />
 
       <div className="relative flex items-center justify-between gap-3">
-        <span className="truncate font-glaze-display text-[17px] font-semibold">{bank}</span>
+        <span className="truncate font-glaze-display text-base font-semibold">{bank}</span>
         {network && (
           <span
-            className="shrink-0 font-glaze-display text-[14px] font-semibold tracking-[0.04em] whitespace-nowrap italic"
+            className="shrink-0 font-glaze-display text-sm font-semibold tracking-wide whitespace-nowrap italic"
             style={{ color: theme.soft }}
           >
             {network}
@@ -81,7 +82,7 @@ export function BankCardCard({
       <div className="relative flex items-center gap-3">
         <span
           aria-hidden
-          className="relative h-7 w-9.5 shrink-0 overflow-hidden rounded-[7px]"
+          className="relative h-7 w-9.5 shrink-0 overflow-hidden rounded-thumb"
           style={{
             backgroundImage: `linear-gradient(135deg, ${HUE_PALETTES.lemon[300]}, ${HUE_PALETTES.peach[300]})`,
           }}
@@ -96,7 +97,7 @@ export function BankCardCard({
             style={{ backgroundColor: chipLine }}
           />
         </span>
-        <span className="min-w-0 flex-1 truncate font-glaze-mono text-[22px] font-bold tracking-[0.08em] tabular-nums">
+        <span className="min-w-0 flex-1 truncate font-glaze-mono text-xl font-semibold tracking-wide tabular-nums">
           {display}
         </span>
         <Button
@@ -112,34 +113,34 @@ export function BankCardCard({
             onRevealChange?.(next)
           }}
         >
-          {revealed ? <EyeSlash size={16} weight="bold" /> : <Eye size={16} weight="bold" />}
+          {revealed ? <EyeSlashIcon size={16} weight="bold" /> : <EyeIcon size={16} weight="bold" />}
         </Button>
       </div>
 
       <div className="relative flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <div className="flex min-w-0 items-end gap-5">
           <div className="min-w-0">
-            <div className="text-[12px]" style={{ color: theme.soft }}>
+            <div className="text-xs" style={{ color: theme.soft }}>
               持卡人
             </div>
-            <div className="truncate text-[14px] font-bold">{holder}</div>
+            <div className="truncate text-sm font-semibold">{holder}</div>
           </div>
           <div className="shrink-0">
-            <div className="text-[12px]" style={{ color: theme.soft }}>
+            <div className="text-xs" style={{ color: theme.soft }}>
               有效期
             </div>
-            <div className="font-glaze-mono text-[14px] font-bold tabular-nums">{expiry}</div>
+            <div className="font-glaze-mono text-sm font-semibold tabular-nums">{expiry}</div>
           </div>
         </div>
         <div className="min-w-0 text-right">
-          <div className="text-[12px]" style={{ color: theme.soft }}>
+          <div className="text-xs" style={{ color: theme.soft }}>
             可用余额
           </div>
           <div className="flex min-w-0 items-baseline justify-end gap-1">
-            <span className="shrink-0 text-[14px] font-bold" style={{ color: theme.soft }}>
+            <span className="shrink-0 text-sm font-semibold" style={{ color: theme.soft }}>
               {currency}
             </span>
-            <span className="truncate font-glaze-display text-[32px] leading-8 font-bold tracking-[-0.02em] tabular-nums">
+            <span className="truncate font-glaze-display text-3xl leading-8 font-bold tracking-tight tabular-nums">
               {balance}
             </span>
           </div>

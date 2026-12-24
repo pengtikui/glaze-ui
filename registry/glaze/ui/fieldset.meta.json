@@ -1,0 +1,26 @@
+{
+  "title": "FieldSet",
+  "cnTitle": "表单分组",
+  "category": "inputs",
+  "kind": "base-ui",
+  "baseUiSlug": "fieldset",
+  "baseUiPackage": "@base-ui/react/fieldset",
+  "description": {
+    "zh": "带标题的一组表单字段。",
+    "en": "Grouped form fields with a shared legend."
+  },
+  "parts": [
+    "FieldSet",
+    "FieldLegend"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-disabled",
+      "zh": "整组禁用态",
+      "en": "Present when the fieldset is disabled"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ]
+}

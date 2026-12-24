@@ -1,0 +1,13 @@
+{
+  "code": "W14",
+  "componentName": "FlightRouteCard",
+  "name": {
+    "zh": "航班行程",
+    "en": "Flight Route"
+  },
+  "slots": {
+    "zh": "三字码 · 虚线航迹 · 登机口",
+    "en": "Airport codes · dashed flight path · gate info"
+  },
+  "domain": "travel"
+}

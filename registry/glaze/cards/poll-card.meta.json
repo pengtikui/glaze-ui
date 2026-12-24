@@ -1,0 +1,13 @@
+{
+  "code": "S39",
+  "componentName": "PollCard",
+  "name": {
+    "zh": "快速投票",
+    "en": "Quick Poll"
+  },
+  "slots": {
+    "zh": "问题 · 可投票选项条 · 实时占比与票数",
+    "en": "Question · votable option bars · live percentages and vote counts"
+  },
+  "domain": "workspace"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-trace-waterfall-demo",
+  "type": "registry:component",
+  "title": "AiTraceWaterfall examples",
+  "description": "Usage examples for AiTraceWaterfall: basic usage; Error spans and static replay.",
+  "registryDependencies": [
+    "@glaze/ai-trace-waterfall"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-trace-waterfall/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-trace-waterfall/usage.tsx",
+      "content": "import {\n  AiTraceAxis,\n  AiTraceDuration,\n  AiTraceHeader,\n  AiTraceInspector,\n  AiTraceLegend,\n  AiTraceSpan,\n  AiTraceSummary,\n  AiTraceTitle,\n  AiTraceWaterfall,\n} from '@/components/ui/ai-trace-waterfall'\n\nexport function Example() {\n  return (\n    <AiTraceWaterfall totalMs={2400} elapsedMs={1680} defaultValue=\"s5\">\n      <AiTraceHeader>\n        <AiTraceTitle>Order latency investigation</AiTraceTitle>\n        <AiTraceSummary>\n          1,160 tokens · $0.003\n          <AiTraceDuration />\n        </AiTraceSummary>\n      </AiTraceHeader>\n      <AiTraceAxis />\n      <AiTraceSpan value=\"s1\" label=\"orchestrator\" kind=\"agent\" startMs={0} durationMs={1680} status=\"running\" />\n      <AiTraceSpan value=\"s2\" label=\"plan_queries\" kind=\"llm\" depth={1} startMs={70} durationMs={490} meta=\"840 tok\" />\n      <AiTraceSpan value=\"s3\" label=\"query_slow_log\" kind=\"tool\" depth={1} startMs={590} durationMs={650} />\n      <AiTraceSpan value=\"s4\" label=\"search_runbooks\" kind=\"retrieval\" depth={1} startMs={620} durationMs={460} meta=\"3 docs\" />\n      <AiTraceSpan value=\"s5\" label=\"verify_index\" kind=\"tool\" depth={2} startMs={1360} durationMs={320} gapBeforeMs={120} status=\"running\" />\n      <AiTraceInspector>\n        <span>verify_index · EXPLAIN ANALYZE to verify index usage</span>\n        <span>+1360ms → 1720ms</span>\n      </AiTraceInspector>\n      <AiTraceLegend />\n    </AiTraceWaterfall>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-trace-waterfall/error-and-retry.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-trace-waterfall/error-and-retry.tsx",
+      "content": "import {\n  AiTraceAxis,\n  AiTraceDuration,\n  AiTraceHeader,\n  AiTraceInspector,\n  AiTraceLegend,\n  AiTraceSpan,\n  AiTraceSummary,\n  AiTraceTitle,\n  AiTraceWaterfall,\n} from '@/components/ui/ai-trace-waterfall'\n\nexport function Example() {\n  return (\n    <AiTraceWaterfall totalMs={1800} defaultValue=\"err\">\n      <AiTraceHeader>\n        <AiTraceTitle>Slow query diagnosis (with retry)</AiTraceTitle>\n        <AiTraceSummary>\n          1 retry\n          <AiTraceDuration>1.80s</AiTraceDuration>\n        </AiTraceSummary>\n      </AiTraceHeader>\n      <AiTraceAxis />\n      <AiTraceSpan value=\"root\" label=\"diag_agent\" kind=\"agent\" startMs={0} durationMs={1800} />\n      <AiTraceSpan value=\"err\" label=\"query_replica_01\" kind=\"tool\" depth={1} startMs={140} durationMs={520} status=\"error\" meta=\"Timeout\" />\n      <AiTraceSpan value=\"retry\" label=\"query_replica_02\" kind=\"tool\" depth={1} startMs={760} durationMs={480} gapBeforeMs={100} />\n      <AiTraceInspector>\n        <span>query_replica_01 · ETIMEDOUT</span>\n        <span>+140ms → 660ms</span>\n      </AiTraceInspector>\n      <AiTraceLegend />\n    </AiTraceWaterfall>\n  )\n}\n"
+    }
+  ]
+}

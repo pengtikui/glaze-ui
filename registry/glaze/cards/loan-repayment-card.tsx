@@ -20,7 +20,9 @@ export interface LoanRepaymentCardProps extends CardTileProps {
   totalPeriods: number
   /** Next installment */
   next: { date: string; amount: number }
+  /** Symbol placed before the amounts */
   currency?: string
+  /** Called when the early repayment button is clicked */
   onRepay?: () => void
 }
 

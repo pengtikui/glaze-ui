@@ -2,17 +2,96 @@
 
 > Tinted icon badge for list rows and inline headings.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/item-icon`
+- Import from: `@/components/ui/item-icon`
+- Exports: `ItemIcon`
+- npm dependencies: `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/item-icon.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/item-icon-demo.json
 
-```bash
-npx shadcn@latest add @glaze/item-icon
+## Usage
+
+```tsx
+import { HouseIcon } from '@phosphor-icons/react'
+import { ItemIcon } from '@/components/ui/item-icon'
+
+export function Example() {
+  return (
+    <ItemIcon hue="accent">
+      <HouseIcon weight="duotone" />
+    </ItemIcon>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/item-icon.json`
-- **Import Path**: `@/components/ui/item-icon`
-- **Exports**: `ItemIcon`
-- **NPM Dependencies**: `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
+## Examples
+
+### Sizes and radius
+
+```tsx
+import { CpuIcon } from '@phosphor-icons/react'
+import { ItemIcon } from '@/components/ui/item-icon'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <ItemIcon hue="accent" size="sm" className="rounded-icon"><CpuIcon /></ItemIcon>
+      <ItemIcon hue="accent" size="md"><CpuIcon /></ItemIcon>
+      <ItemIcon hue="accent" size="md" className="rounded-full"><CpuIcon /></ItemIcon>
+    </div>
+  )
+}
+```
+
+### In list rows
+
+```tsx
+import { ShieldCheckIcon } from '@phosphor-icons/react'
+import { ItemIcon } from '@/components/ui/item-icon'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <ItemIcon hue="accent" size="sm" className="rounded-icon">
+        <ShieldCheckIcon weight="duotone" />
+      </ItemIcon>
+      <div>
+        <div className="text-sm font-semibold">Firewall rules</div>
+        <div className="text-xs text-glaze-n600">12 rules · synced 2 min ago</div>
+      </div>
+    </div>
+  )
+}
+```
+
+### Tile surfaces and neutral hue
+
+Supports hue="neutral"; adapts automatically inside pastel and dark tiles, or override explicitly with onTone.
+
+```tsx
+import { CloudCheckIcon, GearIcon, SparkleIcon } from '@phosphor-icons/react'
+import { ItemIcon } from '@/components/ui/item-icon'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-3 gap-3">
+      <Tile tone="white" className="p-4 flex-row items-center gap-3">
+        <ItemIcon hue="neutral"><GearIcon weight="duotone" /></ItemIcon>
+        <span>Neutral base</span>
+      </Tile>
+      <Tile tone="accent" className="p-4 flex-row items-center gap-3">
+        <ItemIcon hue="accent"><CloudCheckIcon weight="duotone" /></ItemIcon>
+        <span>Matching pastel card</span>
+      </Tile>
+      <Tile tone="ink" className="p-4 flex-row items-center gap-3">
+        <ItemIcon hue="accent" onTone="ink"><SparkleIcon weight="duotone" /></ItemIcon>
+        <span>Dark tones</span>
+      </Tile>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,14 +99,14 @@ npx shadcn@latest add @glaze/item-icon
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [FeatureIcon](/llms/components/feature-icon.md) | 24px+ primary card icons, feature entries, or empty states (with Kubai icons) |
-| [Avatar](/llms/components/avatar.md) | User portraits or team logos |
+| [FeatureIcon](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/feature-icon.md) | 24px+ primary card icons, feature entries, or empty states (with Kubai icons) |
+| [Avatar](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/avatar.md) | User portraits or team logos |
 
 ## API Reference
 
 ### ItemIcon
 
-Extends: `React.ComponentProps<'span'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -40,60 +119,3 @@ Extends: `React.ComponentProps<'span'>`
 - `--radius-control`
 - `--item-icon-bg`
 - `--item-icon-fg`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { cn } from 'cn'
-import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
-import { useTileTheme } from '@/components/ui/tile'
-
-export interface ItemIconProps extends React.ComponentProps<'span'> {
-  /** Color; switches to a translucent white background on dark cards */
-  hue?: Hue | 'neutral'
-  /** Side length: sm 32px, md 40px; the icon takes half of it, also when `className` sets another `size-*` */
-  size?: 'sm' | 'md'
-  /** Background of the enclosing card; reads the tone of the outer <Tile> by default */
-  onTone?: TileTone
-}
-
-/**
- * Small icon backplate for list rows and next to titles; put a Phosphor icon or one or two characters in `children`.
- * 10px corner radius by default; change it with `rounded-icon`, `rounded-full` etc. in `className`.
- * Use FeatureIcon for large icons such as card header icons and feature entries.
- */
-export function ItemIcon({
-  hue = 'accent',
-  size = 'md',
-  onTone,
-  className,
-  style,
-  ...props
-}: ItemIconProps) {
-  const tileTheme = useTileTheme()
-  const theme = onTone ? TILE_THEMES[onTone] : tileTheme
-
-  const [bg, fg] = theme.dark
-    ? [theme.track, theme.ink]
-    : hue === 'neutral'
-      ? [theme.id === 'white' ? 'var(--glaze-n50)' : glass(0.68), theme.ink]
-      : [
-          HUE_PALETTES[hue][100] === theme.bg ? glass(0.68) : HUE_PALETTES[hue][100],
-          HUE_PALETTES[hue][700],
-        ]
-
-  return (
-    <span
-      data-slot="item-icon"
-      className={cn(
-        'relative inline-flex shrink-0 items-center justify-center rounded-control bg-(--item-icon-bg) text-base text-(--item-icon-fg) [&>svg]:size-1/2 [&>svg]:shrink-0',
-        size === 'sm' ? 'size-8' : 'size-10',
-        className,
-      )}
-      style={{ '--item-icon-bg': bg, '--item-icon-fg': fg, ...style } as React.CSSProperties}
-      {...props}
-    />
-  )
-}
-```

@@ -1,0 +1,13 @@
+{
+  "code": "T26",
+  "componentName": "QuizCard",
+  "name": {
+    "zh": "随堂测验",
+    "en": "Quiz"
+  },
+  "slots": {
+    "zh": "题目进度 · 选项与对错 · 成绩",
+    "en": "Question progress · options with right or wrong · score"
+  },
+  "domain": "learning"
+}

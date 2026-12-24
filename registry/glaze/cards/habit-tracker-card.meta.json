@@ -1,0 +1,13 @@
+{
+  "code": "T10",
+  "componentName": "HabitTrackerCard",
+  "name": {
+    "zh": "习惯打卡",
+    "en": "Habit Tracker"
+  },
+  "slots": {
+    "zh": "多习惯 × 7 日胶囊点阵",
+    "en": "Multiple habits × 7-day pill completion grid"
+  },
+  "domain": "life"
+}

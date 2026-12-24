@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "iban-field-demo",
+  "type": "registry:component",
+  "title": "IbanField examples",
+  "description": "Usage examples for IbanField: basic usage; Check the account; Limit the countries.",
+  "registryDependencies": [
+    "@glaze/field",
+    "@glaze/iban-field"
+  ],
+  "categories": [
+    "examples",
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "examples/iban-field/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/iban-field/usage.tsx",
+      "content": "import { Field, FieldLabel } from '@/components/ui/field'\nimport { IbanField } from '@/components/ui/iban-field'\n\nexport function Example() {\n  return (\n    <Field className=\"max-w-sm\">\n      <FieldLabel>Payout account (IBAN)</FieldLabel>\n      <IbanField defaultValue=\"DE89370400440532013000\" />\n    </Field>\n  )\n}\n"
+    },
+    {
+      "path": "examples/iban-field/validation.tsx",
+      "type": "registry:component",
+      "target": "components/examples/iban-field/validation.tsx",
+      "content": "import * as React from 'react'\nimport { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'\nimport { IbanField, IbanFieldCountry, IbanFieldInput, isValidIban } from '@/components/ui/iban-field'\n\nexport function Example() {\n  const [valid, setValid] = React.useState(false)\n\n  return (\n    <Field validationMode=\"onBlur\" className=\"max-w-sm\">\n      <FieldLabel>Supplier account</FieldLabel>\n      <IbanField name=\"iban\" onValueChange={(iban) => setValid(isValidIban(iban))}>\n        <IbanFieldInput placeholder=\"FR76 3000 6000 0112 3456 7890 189\" />\n        <IbanFieldCountry align=\"inline-end\" />\n      </IbanField>\n      {valid && <FieldDescription>The number checks out</FieldDescription>}\n      <FieldError match=\"customError\" />\n    </Field>\n  )\n}\n"
+    },
+    {
+      "path": "examples/iban-field/countries.tsx",
+      "type": "registry:component",
+      "target": "components/examples/iban-field/countries.tsx",
+      "content": "import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'\nimport { IbanField } from '@/components/ui/iban-field'\n\nexport function Example() {\n  return (\n    <Field validationMode=\"onBlur\" className=\"max-w-sm\">\n      <FieldLabel>Euro account</FieldLabel>\n      <IbanField countries={['DE', 'FR', 'NL']} defaultValue=\"GB29NWBK60161331926819\" />\n      <FieldDescription>Germany, France, Netherlands</FieldDescription>\n      <FieldError match=\"customError\" />\n    </Field>\n  )\n}\n"
+    }
+  ]
+}

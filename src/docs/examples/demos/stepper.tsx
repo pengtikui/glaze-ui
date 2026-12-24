@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Code, Pulse, ShieldCheck } from '@phosphor-icons/react'
+import { CodeIcon, PulseIcon, ShieldCheckIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Stepper,
@@ -176,21 +176,21 @@ export function Example() {
           <Tile tone="white" className="min-h-0 p-5">
             <Stepper value={1} orientation="horizontal" hue="mint">
               <StepperItem value={0}>
-                <StepperIndicator><Code size={14} weight="bold" /></StepperIndicator>
+                <StepperIndicator><CodeIcon size={14} weight="bold" /></StepperIndicator>
                 <StepperSeparator />
                 <StepperContent>
                   <StepperTitle>构建镜像</StepperTitle>
                 </StepperContent>
               </StepperItem>
               <StepperItem value={1}>
-                <StepperIndicator><ShieldCheck size={14} weight="bold" /></StepperIndicator>
+                <StepperIndicator><ShieldCheckIcon size={14} weight="bold" /></StepperIndicator>
                 <StepperSeparator />
                 <StepperContent>
                   <StepperTitle>安全检查</StepperTitle>
                 </StepperContent>
               </StepperItem>
               <StepperItem value={2}>
-                <StepperIndicator><Pulse size={14} weight="bold" /></StepperIndicator>
+                <StepperIndicator><PulseIcon size={14} weight="bold" /></StepperIndicator>
                 <StepperSeparator />
                 <StepperContent>
                   <StepperTitle>上线观测</StepperTitle>
@@ -219,7 +219,7 @@ export function Example() {
           </Tile>
         </div>
       ),
-      code: `import { Code, Pulse, ShieldCheck } from '@phosphor-icons/react'
+      code: `import { CodeIcon, PulseIcon, ShieldCheckIcon } from '@phosphor-icons/react'
 import {
   Stepper,
   StepperContent,
@@ -233,17 +233,17 @@ export function Example() {
   return (
     <Stepper value={1} orientation="horizontal" hue="mint">
       <StepperItem value={0}>
-        <StepperIndicator><Code size={14} weight="bold" /></StepperIndicator>
+        <StepperIndicator><CodeIcon size={14} weight="bold" /></StepperIndicator>
         <StepperSeparator />
         <StepperContent><StepperTitle>构建镜像</StepperTitle></StepperContent>
       </StepperItem>
       <StepperItem value={1}>
-        <StepperIndicator><ShieldCheck size={14} weight="bold" /></StepperIndicator>
+        <StepperIndicator><ShieldCheckIcon size={14} weight="bold" /></StepperIndicator>
         <StepperSeparator />
         <StepperContent><StepperTitle>安全检查</StepperTitle></StepperContent>
       </StepperItem>
       <StepperItem value={2}>
-        <StepperIndicator><Pulse size={14} weight="bold" /></StepperIndicator>
+        <StepperIndicator><PulseIcon size={14} weight="bold" /></StepperIndicator>
         <StepperSeparator />
         <StepperContent><StepperTitle>上线观测</StepperTitle></StepperContent>
       </StepperItem>

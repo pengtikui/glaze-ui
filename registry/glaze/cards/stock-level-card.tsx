@@ -5,7 +5,9 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'
 
 export interface StockLevelCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
+  /** Stock items listed top to bottom */
   items: StockLevelItem[]
   /** Called when an item is reordered */
   onReorder?: (item: StockLevelItem) => void

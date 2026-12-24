@@ -1,0 +1,44 @@
+{
+  "title": "Meter",
+  "cnTitle": "计量条",
+  "category": "feedback",
+  "kind": "base-ui",
+  "baseUiSlug": "meter",
+  "baseUiPackage": "@base-ui/react/meter",
+  "description": {
+    "zh": "显示用量或配额，超过阈值自动变色。",
+    "en": "Usage and quota gauge that shifts color automatically at thresholds."
+  },
+  "parts": [
+    "Meter",
+    "MeterTrack",
+    "MeterIndicator",
+    "MeterLabel",
+    "MeterValue"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "表达静态区间内的占用比例或读数（存储空间、CPU 水位、Token 配额、风险分）",
+      "en": "Static utilization or gauge readings within a known range (storage, CPU level, token quota, risk score)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "progress",
+      "zh": "表达正在推进并最终完成的异步任务进度",
+      "en": "Ongoing async tasks progressing toward completion"
+    },
+    {
+      "slug": "bullet-chart",
+      "zh": "需要同时对比目标线与多段阈值背景",
+      "en": "Comparing actuals against a target marker and qualitative range bands"
+    },
+    {
+      "slug": "ai-context-meter",
+      "zh": "AI 对话里带模型切换和分项明细的上下文窗口仪表",
+      "en": "AI chat context-window meter with model switching and token breakdown"
+    }
+  ]
+}

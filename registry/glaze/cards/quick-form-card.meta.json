@@ -1,0 +1,13 @@
+{
+  "code": "L19",
+  "componentName": "QuickFormCard",
+  "name": {
+    "zh": "快捷表单",
+    "en": "Quick Form"
+  },
+  "slots": {
+    "zh": "轻量工单提交与实时校验",
+    "en": "Lightweight ticket submission with live validation"
+  },
+  "domain": "controls"
+}

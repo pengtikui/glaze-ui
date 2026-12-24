@@ -1,0 +1,13 @@
+{
+  "code": "L4",
+  "componentName": "CalendarCard",
+  "name": {
+    "zh": "日历",
+    "en": "Calendar"
+  },
+  "slots": {
+    "zh": "月份切换 · 事件圆点 · 日期选择",
+    "en": "Month switcher · event dots · date selection"
+  },
+  "domain": "workspace"
+}

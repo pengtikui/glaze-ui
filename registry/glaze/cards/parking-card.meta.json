@@ -1,0 +1,13 @@
+{
+  "code": "S46",
+  "componentName": "ParkingCard",
+  "name": {
+    "zh": "停车缴费",
+    "en": "Parking"
+  },
+  "slots": {
+    "zh": "车位号与停车场 · 已停时长 · 费用 · 缴费按钮",
+    "en": "Space and car park · time parked · fee · pay button"
+  },
+  "domain": "travel"
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Textarea",
+  "cnTitle": "多行输入框",
+  "category": "inputs",
+  "kind": "primitive",
+  "description": {
+    "zh": "多行文本输入框。",
+    "en": "Multi-line text input field."
+  },
+  "parts": [
+    "Textarea"
+  ],
+  "dataAttributes": [],
+  "cssVars": [
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "多行说明、评论、原因填写或长文本表单字段",
+      "en": "Multi-line descriptions, comments, reasons, or long-form text fields"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "input",
+      "zh": "单行文本输入",
+      "en": "Single-line text entry"
+    },
+    {
+      "slug": "ai-prompt-input",
+      "zh": "AI 对话底部带附件、模式和发送键的复合输入框",
+      "en": "Composite AI chat composer with attachments, mode switches, and send button"
+    },
+    {
+      "slug": "trigger-menu",
+      "zh": "输入 @、# 或 / 时要弹出建议",
+      "en": "Suggestions should open when @, #, or / is typed"
+    }
+  ]
+}

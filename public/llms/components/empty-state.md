@@ -2,17 +2,124 @@
 
 > Placeholder view with prompt and actions for empty lists, tables, or chats.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/empty-state`
+- Import from: `@/components/ui/empty-state`
+- Exports: `EmptyState`, `EmptyStateIcon`, `EmptyStateTitle`, `EmptyStateDescription`, `EmptyStateActions`
+- npm dependencies: `cn`, `kubai-icons-react`
+- Registry dependencies: `@glaze/feature-icon`, `@glaze/style`, `@glaze/tile`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/empty-state.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/empty-state-demo.json
 
-```bash
-npx shadcn@latest add @glaze/empty-state
+## Usage
+
+```tsx
+import FolderIcon from 'kubai-icons-react/icons/folder'
+import { Button } from '@/components/ui/button'
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
+
+export function Example() {
+  return (
+    <EmptyState>
+      <EmptyStateIcon><FolderIcon /></EmptyStateIcon>
+      <EmptyStateTitle>No files yet</EmptyStateTitle>
+      <EmptyStateDescription>Upload designs or create a folder to get started</EmptyStateDescription>
+      <EmptyStateActions>
+        <Button size="sm">Upload</Button>
+        <Button size="sm" variant="secondary">New folder</Button>
+      </EmptyStateActions>
+    </EmptyState>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/empty-state.json`
-- **Import Path**: `@/components/ui/empty-state`
-- **Exports**: `EmptyState`, `EmptyStateIcon`, `EmptyStateTitle`, `EmptyStateDescription`, `EmptyStateActions`
-- **NPM Dependencies**: `cn`, `kubai-icons-react`
-- **Registry Dependencies**: `@glaze/feature-icon`, `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
+## Examples
+
+### Compact and soft surface
+
+size="sm" fits cards and tables; surface="soft" adds a subtle gray fill.
+
+```tsx
+import SparklesIcon from 'kubai-icons-react/icons/sparkles'
+import {
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
+
+export function Example() {
+  return (
+    <EmptyState size="sm" surface="soft">
+      <EmptyStateIcon><SparklesIcon /></EmptyStateIcon>
+      <EmptyStateTitle>No matching results</EmptyStateTitle>
+      <EmptyStateDescription>Try a different keyword</EmptyStateDescription>
+    </EmptyState>
+  )
+}
+```
+
+### Full-page size and custom icon
+
+Use size="lg" for full-page empty states; EmptyStateIcon shows an inbox when left empty.
+
+```tsx
+import { BellIcon } from '@phosphor-icons/react'
+import {
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      <EmptyState size="lg" surface="soft">
+        <EmptyStateIcon hue="mint" className="rounded-full" />
+        <EmptyStateTitle>Inbox zero</EmptyStateTitle>
+        <EmptyStateDescription>All pending approvals are done</EmptyStateDescription>
+      </EmptyState>
+      <EmptyState size="md" surface="soft">
+        <EmptyStateIcon>
+          <BellIcon weight="duotone" />
+        </EmptyStateIcon>
+        <EmptyStateTitle>No alerts</EmptyStateTitle>
+        <EmptyStateDescription>All nodes stable over the past 24 hours</EmptyStateDescription>
+      </EmptyState>
+    </div>
+  )
+}
+```
+
+### Dark tile adaptation
+
+```tsx
+import DatabaseIcon from 'kubai-icons-react/icons/database'
+import {
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from '@/components/ui/empty-state'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <Tile tone="ink" className="max-w-sm">
+      <EmptyState size="sm">
+        <EmptyStateIcon surface="soft"><DatabaseIcon /></EmptyStateIcon>
+        <EmptyStateTitle>No data source connected</EmptyStateTitle>
+        <EmptyStateDescription>Connect a cluster to see live metrics here</EmptyStateDescription>
+      </EmptyState>
+    </Tile>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,14 +128,14 @@ npx shadcn@latest add @glaze/empty-state
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Alert](/llms/components/alert.md) | Top-level warning or error notice when primary page content is still present |
-| [Skeleton](/llms/components/skeleton.md) | Data is still loading and not yet confirmed empty |
+| [Alert](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/alert.md) | Top-level warning or error notice when primary page content is still present |
+| [Skeleton](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/skeleton.md) | Data is still loading and not yet confirmed empty |
 
 ## API Reference
 
 ### EmptyState
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -37,27 +144,26 @@ Extends: `React.ComponentProps<'div'>`
 
 ### EmptyStateIcon
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### EmptyStateTitle
 
-Extends: `React.ComponentProps<'h3'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<h3>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements).
 
 ### EmptyStateDescription
 
-Extends: `React.ComponentProps<'p'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<p>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p).
 
 ### EmptyStateActions
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
-Inherits standard Base UI / HTML element props.
+### Types
 
-### Data Attributes (Base UI State)
+- `EmptyStateSize` = `'sm' \| 'md' \| 'lg'`
+- `EmptyStateSurface` = `'transparent' \| 'soft'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -67,134 +173,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--radius-inner`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { cn } from 'cn'
-import InboxIcon from 'kubai-icons-react/icons/inbox'
-import { FeatureIcon, type FeatureIconProps, type FeatureIconSize } from '@/components/ui/feature-icon'
-import { useTileTheme } from '@/components/ui/tile'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
-
-export type EmptyStateSize = 'sm' | 'md' | 'lg'
-export type EmptyStateSurface = 'transparent' | 'soft'
-
-export interface EmptyStateProps extends React.ComponentProps<'div'> {
-  /** Size: sm for tables or compact cards, md default, lg for full pages */
-  size?: EmptyStateSize
-  /** Surface: transparent blends into the container, soft has a light gray background */
-  surface?: EmptyStateSurface
-}
-
-const EmptyStateContext = React.createContext<EmptyStateSize>('md')
-
-const ROOT_SIZE_CLASSES: Record<EmptyStateSize, string> = {
-  sm: 'gap-2 px-4 py-6',
-  md: 'gap-3 px-6 py-10',
-  lg: 'gap-3.5 px-6 py-14',
-}
-
-export function EmptyState({
-  size = 'md',
-  surface = 'transparent',
-  className,
-  ...props
-}: EmptyStateProps) {
-  return (
-    <EmptyStateContext.Provider value={size}>
-      <div
-        data-slot="empty-state"
-        data-size={size}
-        data-surface={surface}
-        className={cn(
-          'mx-auto flex w-full flex-col items-center justify-center text-center',
-          ROOT_SIZE_CLASSES[size],
-          surface === 'soft' && 'rounded-inner bg-glaze-n25',
-          className,
-        )}
-        {...props}
-      />
-    </EmptyStateContext.Provider>
-  )
-}
-
-const ICON_SIZE: Record<EmptyStateSize, FeatureIconSize> = {
-  sm: 'lg',
-  md: 'xl',
-  lg: '2xl',
-}
-
-/** FeatureIcon sized by the empty state; shows an inbox when there are no children. */
-export function EmptyStateIcon({ surface = 'tinted', children, ...props }: FeatureIconProps) {
-  const size = React.useContext(EmptyStateContext)
-  return (
-    <FeatureIcon data-slot="empty-state-icon" surface={surface} size={ICON_SIZE[size]} {...props}>
-      {children ?? <InboxIcon />}
-    </FeatureIcon>
-  )
-}
-
-const TITLE_SIZE_CLASSES: Record<EmptyStateSize, string> = {
-  sm: 'text-base leading-5',
-  md: 'text-lg leading-6',
-  lg: 'text-xl',
-}
-
-export function EmptyStateTitle({ className, style, ...props }: React.ComponentProps<'h3'>) {
-  const size = React.useContext(EmptyStateContext)
-  const theme = useTileTheme()
-  const isTinted = theme.id !== 'white'
-
-  return (
-    <h3
-      data-slot="empty-state-title"
-      className={cn(
-        'm-0 max-w-md font-glaze-display font-semibold',
-        !isTinted && 'text-glaze-n900',
-        TITLE_SIZE_CLASSES[size],
-        className,
-      )}
-      style={isTinted ? { color: theme.ink, ...style } : style}
-      {...props}
-    />
-  )
-}
-
-const DESC_SIZE_CLASSES: Record<EmptyStateSize, string> = {
-  sm: 'text-xs leading-5',
-  md: 'text-sm leading-relaxed',
-  lg: 'text-sm leading-relaxed',
-}
-
-export function EmptyStateDescription({ className, style, ...props }: React.ComponentProps<'p'>) {
-  const size = React.useContext(EmptyStateContext)
-  const theme = useTileTheme()
-  const isTinted = theme.id !== 'white'
-
-  return (
-    <p
-      data-slot="empty-state-description"
-      className={cn(
-        'm-0 max-w-sm',
-        !isTinted && 'text-glaze-n600',
-        DESC_SIZE_CLASSES[size],
-        className,
-      )}
-      style={isTinted ? { color: theme.soft, ...style } : style}
-      {...props}
-    />
-  )
-}
-
-export function EmptyStateActions({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="empty-state-actions"
-      className={cn('mt-1 flex flex-wrap items-center justify-center gap-2 empty:hidden', className)}
-      {...props}
-    />
-  )
-}
-```

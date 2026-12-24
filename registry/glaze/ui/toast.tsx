@@ -8,12 +8,12 @@ import type {
   ToastObject,
 } from '@base-ui/react/toast'
 import {
-  CheckCircle,
-  CircleNotch,
-  Info,
-  Warning,
-  WarningCircle,
-  X,
+  CheckCircleIcon,
+  CircleNotchIcon,
+  InfoIcon,
+  WarningIcon,
+  WarningCircleIcon,
+  XIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
@@ -120,6 +120,7 @@ function useIsViewportOwner(manager?: ToastManager<any>) {
 }
 
 export interface ToastProviderProps {
+  /** App content that can show toasts */
   children?: React.ReactNode
   /**
    * Docking position of the toast viewport; also sets the enter direction, stacking direction and default swipe-to-close direction.
@@ -189,6 +190,7 @@ export function ToastProvider({
 }
 
 export interface AnchoredToastProviderProps {
+  /** Content that shows toasts through this provider */
   children?: React.ReactNode
   /**
    * Max number of visible anchored toasts.
@@ -243,11 +245,11 @@ function resolveBump(toast: ToastObject<ToastData>, status: ToastStatus): 'a' | 
 }
 
 const STATUS_ICON = {
-  normal: CheckCircle,
-  warning: Warning,
-  error: WarningCircle,
-  info: Info,
-  disabled: Info,
+  normal: CheckCircleIcon,
+  warning: WarningIcon,
+  error: WarningCircleIcon,
+  info: InfoIcon,
+  disabled: InfoIcon,
 } as const
 
 function ToastViewport({
@@ -285,7 +287,7 @@ function ToastViewport({
         {toasts.map((toast) => {
           const status = resolveStatus(toast)
           const token = SEMANTIC_TOKENS[status === 'loading' ? 'info' : status]
-          const Icon = status === 'loading' ? CircleNotch : STATUS_ICON[status]
+          const Icon = status === 'loading' ? CircleNotchIcon : STATUS_ICON[status]
           const bump = resolveBump(toast, status)
           const { onClick: onActionClick, ...actionProps } = toast.actionProps ?? {}
           const hasDetails = Boolean(toast.description || toast.actionProps)
@@ -364,7 +366,7 @@ function ToastViewport({
                     PRESS_CLASS,
                   )}
                 >
-                  <X size={14} weight="bold" />
+                  <XIcon size={14} weight="bold" />
                 </BaseToast.Close>
               </BaseToast.Content>
             </BaseToast.Root>
@@ -387,7 +389,7 @@ function AnchoredToastViewport({ className }: { className?: string }) {
         {toasts.map((toast) => {
           const status = resolveStatus(toast)
           const token = SEMANTIC_TOKENS[status === 'loading' ? 'info' : status]
-          const Icon = status === 'loading' ? CircleNotch : STATUS_ICON[status]
+          const Icon = status === 'loading' ? CircleNotchIcon : STATUS_ICON[status]
           const bump = resolveBump(toast, status)
           const { onClick: onActionClick, ...actionProps } = toast.actionProps ?? {}
           const sideOffset = toast.positionerProps?.sideOffset ?? 8

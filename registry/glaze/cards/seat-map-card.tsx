@@ -19,8 +19,11 @@ export interface SeatMapCardProps extends CardTileProps {
   maxSeats?: number
   /** Price per seat */
   price: number
+  /** Currency sign shown before the total */
   currency?: string
+  /** Seats selected at first, as `row-seat` counted from 1 */
   defaultSelected?: string[]
+  /** Called with the selected seats when the confirm button is clicked */
   onConfirm?: (seats: string[]) => void
 }
 
@@ -95,7 +98,7 @@ export function SeatMapCard({
                           aria-label={`${r + 1} 排 ${seatNo} 座`}
                           onClick={() => toggle(seat)}
                           className={cn(
-                            'size-6 cursor-pointer rounded-thumb outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-1',
+                            'glaze-hit-area [--glaze-hit-size:30px] size-6 cursor-pointer rounded-thumb outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-1',
                             sold.has(seat)
                               ? 'cursor-default bg-(--tile-track)'
                               : isSelected

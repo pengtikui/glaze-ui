@@ -2,175 +2,175 @@
 
 > User avatar and avatar group with text fallback on image load failure.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/avatar`
+- Import from: `@/components/ui/avatar`
+- Exports: `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarGroup`, `AvatarGroupCount`
+- Built on: `@base-ui/react/avatar` ([Base UI docs](https://base-ui.com/react/components/avatar.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/avatar.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/avatar-demo.json
 
-```bash
-npx shadcn@latest add @glaze/avatar
+## Usage
+
+```tsx
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from '@/components/ui/avatar'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-6">
+      <Avatar hue="sky">
+        <AvatarImage src="/avatars/zhou.png" alt="Zoe Zhou" />
+        <AvatarFallback>Z</AvatarFallback>
+      </Avatar>
+      <AvatarGroup>
+        <Avatar size="sm"><AvatarFallback>L</AvatarFallback></Avatar>
+        <Avatar hue="sky" size="sm"><AvatarFallback>Z</AvatarFallback></Avatar>
+        <Avatar hue="mint" size="sm"><AvatarFallback>C</AvatarFallback></Avatar>
+        <Avatar size="sm"><AvatarFallback>G</AvatarFallback></Avatar>
+        <AvatarGroupCount size="sm">+1</AvatarGroupCount>
+      </AvatarGroup>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/avatar.json`
-- **Import Path**: `@/components/ui/avatar`
-- **Exports**: `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarGroup`, `AvatarGroupCount`
-- **Base UI Primitive**: `@base-ui/react/avatar` ([Base UI Docs](https://base-ui.com/react/components/avatar))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Sizes and status
+
+size accepts xs, sm, md, or lg.
+
+```tsx
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { StatusDot } from '@/components/ui/status-dot'
+
+export function Example() {
+  return (
+    <div className="relative inline-flex">
+      <Avatar size="md" className="ring-2 ring-glaze-n0">
+        <AvatarFallback>C</AvatarFallback>
+      </Avatar>
+      <span className="absolute -right-0.5 -bottom-0.5 flex rounded-full bg-glaze-n0 p-0.5">
+        <StatusDot status="normal" mode="ripple" size="sm" />
+      </span>
+    </div>
+  )
+}
+```
+
+### Group overflow
+
+Ring borders match the containing tile by default; override with *:ring-... on other backgrounds.
+
+```tsx
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+} from '@/components/ui/avatar'
+import type { Hue } from '@/lib/tokens'
+
+const viewers: { name: string; hue: Hue }[] = [
+  { name: 'L', hue: 'accent' },
+  { name: 'Z', hue: 'sky' },
+  { name: 'C', hue: 'mint' },
+  { name: 'G', hue: 'accent' },
+  { name: 'K', hue: 'sky' },
+  { name: 'S', hue: 'mint' },
+]
+
+export function Example() {
+  return (
+    <AvatarGroup className="*:ring-glaze-canvas">
+      {viewers.slice(0, 3).map((v) => (
+        <Avatar key={v.name} hue={v.hue}>
+          <AvatarFallback>{v.name}</AvatarFallback>
+        </Avatar>
+      ))}
+      <AvatarGroupCount>+{viewers.length - 3}</AvatarGroupCount>
+    </AvatarGroup>
+  )
+}
+```
+
+### Image fallback and tile adaptation
+
+AvatarFallback displays automatically when AvatarImage fails to load; AvatarGroup inherits ring colors inside pastel tiles.
+
+```tsx
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from '@/components/ui/avatar'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-6">
+      <Avatar hue="sky" size="lg">
+        <AvatarImage src="/avatars/lin.png" alt="Leo Lin" />
+        <AvatarFallback>L</AvatarFallback>
+      </Avatar>
+      <Tile tone="accent" className="flex-row items-center gap-3 px-4 py-3">
+        <AvatarGroup>
+          <Avatar size="sm"><AvatarFallback>L</AvatarFallback></Avatar>
+          <Avatar hue="sky" size="sm"><AvatarFallback>Z</AvatarFallback></Avatar>
+          <AvatarGroupCount size="sm">+5</AvatarGroupCount>
+        </AvatarGroup>
+      </Tile>
+    </div>
+  )
+}
+```
 
 ## API Reference
 
 ### Avatar
 
-Extends: `Omit<React.ComponentProps<typeof BaseAvatar.Root>, 'className'>`
+Also takes the props of [Base UI Avatar.Root](https://base-ui.com/react/components/avatar.md). Narrowed as `Omit<React.ComponentProps<typeof BaseAvatar.Root>, 'className'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `hue?` | `Hue` | `'accent'` | Background color when there is no image |
 | `size?` | `AvatarSize` | `'md'` | Size: xs 24px, sm 32px, md 40px, lg 48px |
-| `className?` | `string` | — | — |
+| `className?` | `string` | — | Extra classes for the root element |
 
 ### AvatarImage
 
-Extends: `React.ComponentProps<typeof BaseAvatar.Image>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Avatar.Image](https://base-ui.com/react/components/avatar.md).
 
 ### AvatarFallback
 
-Extends: `React.ComponentProps<typeof BaseAvatar.Fallback>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Avatar.Fallback](https://base-ui.com/react/components/avatar.md).
 
 ### AvatarGroup
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AvatarGroupCount
 
-Extends: `React.ComponentProps<'span'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `size?` | `AvatarSize` | `'md'` | Same size as the avatars in the group |
 
-### Data Attributes (Base UI State)
+### Types
+
+- `AvatarSize` = `'xs' \| 'sm' \| 'md' \| 'lg'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-size` | Current size (xs | sm | md | lg) |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Avatar as BaseAvatar } from '@base-ui/react/avatar'
-import { cn } from 'cn'
-import type { Hue } from '@/lib/tokens'
-
-export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg'
-
-export interface AvatarProps
-  extends Omit<React.ComponentProps<typeof BaseAvatar.Root>, 'className'> {
-  /** Background color when there is no image */
-  hue?: Hue
-  /** Size: xs 24px, sm 32px, md 40px, lg 48px */
-  size?: AvatarSize
-  className?: string
-}
-
-const SIZE_CLASSES: Record<AvatarSize, string> = {
-  xs: 'h-6 w-6 text-xs',
-  sm: 'h-8 w-8 text-xs',
-  md: 'h-10 w-10 text-sm',
-  lg: 'h-12 w-12 text-base',
-}
-
-const HUE_CLASSES: Record<Hue, string> = {
-  sky: 'bg-glaze-sky-100 text-glaze-sky-700',
-  mint: 'bg-glaze-mint-100 text-glaze-mint-700',
-  peach: 'bg-glaze-peach-100 text-glaze-peach-700',
-  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',
-  rose: 'bg-glaze-rose-100 text-glaze-rose-700',
-  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
-  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
-  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
-  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
-  coral: 'bg-glaze-coral-100 text-glaze-coral-700',
-}
-
-export function Avatar({ hue = 'accent', size = 'md', className, ...props }: AvatarProps) {
-  return (
-    <BaseAvatar.Root
-      data-slot="avatar"
-      data-size={size}
-      className={cn(
-        'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold select-none',
-        SIZE_CLASSES[size],
-        HUE_CLASSES[hue],
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function AvatarImage({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAvatar.Image>) {
-  return (
-    <BaseAvatar.Image
-      data-slot="avatar-image"
-      className={cn('h-full w-full object-cover', className)}
-      {...props}
-    />
-  )
-}
-
-export function AvatarFallback({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAvatar.Fallback>) {
-  return (
-    <BaseAvatar.Fallback
-      data-slot="avatar-fallback"
-      className={cn('flex h-full w-full items-center justify-center', className)}
-      {...props}
-    />
-  )
-}
-
-/** Stacked group of avatars. Each avatar has a ring matching the card color; change it with `*:ring-…` in `className`. */
-export function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="avatar-group"
-      className={cn(
-        'flex items-center -space-x-2 *:ring-2 *:ring-[color:var(--tile-bg,var(--glaze-n0))]',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export interface AvatarGroupCountProps extends React.ComponentProps<'span'> {
-  /** Same size as the avatars in the group */
-  size?: AvatarSize
-}
-
-/** "+N" at the end of the avatar group. */
-export function AvatarGroupCount({ size = 'md', className, ...props }: AvatarGroupCountProps) {
-  return (
-    <span
-      data-slot="avatar-group-count"
-      className={cn(
-        'relative inline-flex shrink-0 items-center justify-center rounded-full bg-glaze-n50 font-bold text-glaze-n700',
-        SIZE_CLASSES[size],
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-```

@@ -1,0 +1,13 @@
+{
+  "code": "S4",
+  "componentName": "RingCard",
+  "name": {
+    "zh": "环形进度与评分",
+    "en": "Ring Progress & Score"
+  },
+  "slots": {
+    "zh": "单环进度或多环径向评分 · 中心指标 · 图例",
+    "en": "Single or multi-ring radial progress · center metric · legend"
+  },
+  "domain": "metrics"
+}

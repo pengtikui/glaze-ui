@@ -1,0 +1,13 @@
+{
+  "code": "S25",
+  "componentName": "TagCloudCard",
+  "name": {
+    "zh": "标签云",
+    "en": "Tag Cloud"
+  },
+  "slots": {
+    "zh": "标题 · 多色 HueTag 集合",
+    "en": "Title · multi-hue HueTag cluster"
+  },
+  "domain": "workspace"
+}

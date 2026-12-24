@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu-demo",
+  "type": "registry:component",
+  "title": "ContextMenu examples",
+  "description": "Usage examples for ContextMenu: basic usage; Checkable items; Card context menu; Groups, radio items, and submenus.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/context-menu",
+    "@glaze/menu",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "examples/context-menu/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/context-menu/usage.tsx",
+      "content": "import { CopyIcon, ShareNetworkIcon, TrashIcon } from '@phosphor-icons/react'\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuSeparator,\n  ContextMenuShortcut,\n  ContextMenuTrigger,\n} from '@/components/ui/context-menu'\n\nexport function Example() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger\n        tabIndex={0}\n        className=\"rounded-inner bg-glaze-n25 p-8 text-center focus-visible:ring-2 focus-visible:ring-glaze-accent-500\"\n      >\n        Right-click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>\n          <CopyIcon size={15} />\n          Copy link\n          <ContextMenuShortcut>⌘C</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          <ShareNetworkIcon size={15} />\n          Share\n          <ContextMenuShortcut>⌘S</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuSeparator />\n        <ContextMenuItem variant=\"danger\">\n          <TrashIcon size={15} />\n          Delete\n        </ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n"
+    },
+    {
+      "path": "examples/context-menu/checked-options.tsx",
+      "type": "registry:component",
+      "target": "components/examples/context-menu/checked-options.tsx",
+      "content": "import * as React from 'react'\nimport {\n  ContextMenu,\n  ContextMenuCheckboxItem,\n  ContextMenuContent,\n  ContextMenuTrigger,\n} from '@/components/ui/context-menu'\n\nexport function Example() {\n  const [showGrid, setShowGrid] = React.useState(true)\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger\n        tabIndex={0}\n        className=\"rounded-inner bg-glaze-n25 p-8 text-center focus-visible:ring-2 focus-visible:ring-glaze-accent-500\"\n      >\n        Right-click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuCheckboxItem checked={showGrid} onCheckedChange={setShowGrid}>\n          Show grid\n        </ContextMenuCheckboxItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n"
+    },
+    {
+      "path": "examples/context-menu/per-card-actions.tsx",
+      "type": "registry:component",
+      "target": "components/examples/context-menu/per-card-actions.tsx",
+      "content": "import { CopyIcon, EyeIcon, TrashIcon } from '@phosphor-icons/react'\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuSeparator,\n  ContextMenuShortcut,\n  ContextMenuTrigger,\n} from '@/components/ui/context-menu'\n\nexport function Example() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger\n        tabIndex={0}\n        className=\"rounded-tile bg-glaze-n0 p-4 focus-visible:ring-2 focus-visible:ring-glaze-accent-500\"\n      >\n        US East edge #1\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>\n          <EyeIcon size={15} />\n          View node logs\n        </ContextMenuItem>\n        <ContextMenuItem>\n          <CopyIcon size={15} />\n          Copy node ID\n          <ContextMenuShortcut>⌘C</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuSeparator />\n        <ContextMenuItem variant=\"danger\">\n          <TrashIcon size={15} />\n          Restart node\n        </ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n"
+    },
+    {
+      "path": "examples/context-menu/radio-and-submenu.tsx",
+      "type": "registry:component",
+      "target": "components/examples/context-menu/radio-and-submenu.tsx",
+      "content": "import * as React from 'react'\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuGroup,\n  ContextMenuItem,\n  ContextMenuLabel,\n  ContextMenuRadioGroup,\n  ContextMenuRadioItem,\n  ContextMenuSeparator,\n  ContextMenuSub,\n  ContextMenuSubContent,\n  ContextMenuSubTrigger,\n  ContextMenuTrigger,\n} from '@/components/ui/context-menu'\nimport {\n  MenuEmpty,\n  MenuFilterProvider,\n  MenuInput,\n  MenuList,\n} from '@/components/ui/menu'\n\nconst FOLDERS = ['Product docs', 'Contracts', 'Finance reports', 'Hiring', 'Marketing assets', 'Design files', 'Customer files', 'Archive']\n\nexport function Example() {\n  const [sortBy, setSortBy] = React.useState('updated')\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger\n        tabIndex={0}\n        className=\"rounded-inner bg-glaze-n25 p-8 text-center focus-visible:ring-2 focus-visible:ring-glaze-accent-500\"\n      >\n        Right-click for radio items and submenus\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuGroup>\n          <ContextMenuLabel>Sort by</ContextMenuLabel>\n          <ContextMenuRadioGroup value={sortBy} onValueChange={setSortBy}>\n            <ContextMenuRadioItem value=\"updated\">Last updated</ContextMenuRadioItem>\n            <ContextMenuRadioItem value=\"name\">Name</ContextMenuRadioItem>\n            <ContextMenuRadioItem value=\"size\">Size</ContextMenuRadioItem>\n          </ContextMenuRadioGroup>\n        </ContextMenuGroup>\n        <ContextMenuSeparator />\n        <MenuFilterProvider autoHighlight>\n          <ContextMenuSub>\n            <ContextMenuSubTrigger>Move to folder</ContextMenuSubTrigger>\n            <ContextMenuSubContent>\n              <MenuInput aria-label=\"Search folders\" placeholder=\"Search folders\" />\n              <MenuEmpty>No matching folder</MenuEmpty>\n              <MenuList>\n                {FOLDERS.map((folder) => (\n                  <ContextMenuItem key={folder}>{folder}</ContextMenuItem>\n                ))}\n              </MenuList>\n            </ContextMenuSubContent>\n          </ContextMenuSub>\n        </MenuFilterProvider>\n        <ContextMenuItem disabled>Restore previous version</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n"
+    }
+  ]
+}

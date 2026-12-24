@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { Check, CircleNotch, Copy, WarningCircle } from '@phosphor-icons/react'
+import { CheckIcon, CopyIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
 
@@ -9,19 +9,16 @@ export type CopySource = string | (() => string | Promise<string>)
 
 export type CopyStatus = 'idle' | 'copying' | 'copied' | 'failed'
 
+/** What the button shows: while copying it keeps the resting content, under a spinner if the copy is slow. */
+export type CopyButtonStatus = Exclude<CopyStatus, 'copying'>
+
 export interface CopyButtonProps extends Omit<ButtonProps, 'value' | 'children'> {
   /** Text to copy, or a function that returns it (sync or async) when clicked */
   value: CopySource
-  /** Default button label (with size="icon" it is only the accessible name) */
-  label?: React.ReactNode
-  /** Label after a successful copy */
-  copiedLabel?: React.ReactNode
-  /** Label after a failed copy */
-  failedLabel?: React.ReactNode
+  /** Content at rest, or a function that gets the status and returns the content; `undefined` keeps the default */
+  children?: React.ReactNode | ((status: CopyButtonStatus) => React.ReactNode)
   /** How long the copied or failed state lasts (ms) */
   timeout?: number
-  /** Custom icon in the idle state */
-  icon?: React.ReactNode
   /** Called after the text has been written to the clipboard */
   onCopied?: (text: string) => void
   /** Called when resolving `value` or writing to the clipboard fails */
@@ -175,46 +172,49 @@ export function useCopyToClipboard({ timeout = 1600 }: UseCopyToClipboardOptions
   }
 }
 
+const LABELS: Record<CopyButtonStatus, string> = {
+  idle: '复制',
+  copied: '已复制',
+  failed: '复制失败',
+}
+
+const ICONS: Record<CopyButtonStatus, typeof CopyIcon> = {
+  idle: CopyIcon,
+  copied: CheckIcon,
+  failed: WarningCircleIcon,
+}
+
+/** Copies that finish sooner than this show no spinner */
+const SPINNER_DELAY = 150
+
 export function CopyButton({
   value,
-  label = '复制',
-  copiedLabel = '已复制',
-  failedLabel = '复制失败',
   timeout = 1600,
-  icon,
   onCopied,
   onCopyError,
   variant = 'secondary',
   size = 'sm',
   className,
-  'aria-label': ariaLabel,
+  children,
   ...props
 }: CopyButtonProps) {
   const { status, copy } = useCopyToClipboard({ timeout })
-  const isIconOnly = size === 'icon'
-  const iconSize = size === 'lg' ? 16 : 14
+  const copying = status === 'copying'
+  const [slow, setSlow] = React.useState(false)
 
-  const statusIcon =
-    status === 'copying' ? (
-      <CircleNotch size={iconSize} weight="bold" className="animate-spin" />
-    ) : status === 'copied' ? (
-      <Check size={iconSize} weight="bold" />
-    ) : status === 'failed' ? (
-      <WarningCircle size={iconSize} weight="bold" />
-    ) : (
-      (icon ?? <Copy size={iconSize} weight="bold" />)
-    )
+  React.useEffect(() => {
+    if (!copying) return
+    const timer = window.setTimeout(() => setSlow(true), SPINNER_DELAY)
+    return () => {
+      window.clearTimeout(timer)
+      setSlow(false)
+    }
+  }, [copying])
 
-  const text = status === 'copied' ? copiedLabel : status === 'failed' ? failedLabel : label
-  // An icon button shows no text, so its label becomes the accessible name
-  const iconAriaLabel =
-    typeof text === 'string'
-      ? text
-      : status === 'copied'
-        ? '已复制'
-        : status === 'failed'
-          ? '复制失败'
-          : '复制'
+  const shown: CopyButtonStatus = copying ? 'idle' : status
+  const content =
+    typeof children === 'function' ? children(shown) : shown === 'idle' ? children : undefined
+  const Icon = ICONS[shown]
 
   return (
     <Button
@@ -222,13 +222,13 @@ export function CopyButton({
       data-status={status}
       variant={variant}
       size={size}
-      aria-label={ariaLabel ?? (isIconOnly ? iconAriaLabel : undefined)}
-      aria-busy={status === 'copying' || undefined}
+      loading={copying && slow}
+      aria-busy={copying || undefined}
       className={cn(className)}
       {...mergeProps<typeof Button>(
         {
           async onClick() {
-            if (status === 'copying') return
+            if (copying) return
             const result = await copy(value)
             if (result.ok) onCopied?.(result.text)
             else onCopyError?.(result.error)
@@ -237,8 +237,21 @@ export function CopyButton({
         props,
       )}
     >
-      {statusIcon}
-      {!isIconOnly && <span aria-live="polite">{text}</span>}
+      <span
+        data-slot="copy-button-content"
+        aria-live="polite"
+        className="inline-flex [flex-direction:inherit] items-center justify-center gap-[inherit]"
+      >
+        {content === undefined ? (
+          <>
+            <Icon size={size === 'lg' ? 16 : 14} weight="bold" />
+            {/* An icon button shows no text; the label is still its accessible name */}
+            <span className={size === 'icon' ? 'sr-only' : undefined}>{LABELS[shown]}</span>
+          </>
+        ) : (
+          content
+        )}
+      </span>
     </Button>
   )
 }

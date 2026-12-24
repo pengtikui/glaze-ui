@@ -1,6 +1,5 @@
 import * as React from 'react'
-import { cn } from 'cn'
-import { TreeStructure } from '@phosphor-icons/react'
+import { TreeStructureIcon } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -28,10 +27,15 @@ export interface HierarchyGroup {
 }
 
 export interface HierarchyCardProps extends CardTileProps {
+  /** Name of the root node */
   rootTitle: string
+  /** Line under the root name */
   rootSubtitle: string
+  /** Icon of the root node; a tree icon when omitted */
   rootIcon?: React.ReactNode
+  /** Branches under the root, each with its own child items */
   groups: HierarchyGroup[]
+  /** Card background */
   tone?: TileTone
 }
 
@@ -48,15 +52,15 @@ export function HierarchyCard({
   return (
     <Tile size={size} tone={tone} data-slot="hierarchy-card" className={className} {...props}>
       <div className="overflow-x-auto">
-        <div className="min-w-215 flex items-start text-[14px] leading-4.5">
+        <div className="min-w-215 flex items-start text-sm leading-4.5">
         {/* Root Node */}
         <div className="shrink-0 w-47 h-16 px-3 flex items-center gap-2.5 glaze-on-dark rounded-inner bg-glaze-sky-dark text-glaze-n0">
           <ItemIcon onTone="sky-dark" size="sm">
-            {rootIcon ?? <TreeStructure />}
+            {rootIcon ?? <TreeStructureIcon />}
           </ItemIcon>
           <span className="min-w-0">
             <b className="font-semibold block truncate">{rootTitle}</b>
-            <span className="text-[12px] text-glaze-n0/75 block truncate">
+            <span className="text-xs text-glaze-n0/75 block truncate">
               {rootSubtitle}
             </span>
           </span>
@@ -103,14 +107,14 @@ export function HierarchyCard({
 
                 {/* Group Header */}
                 <div className="flex items-center gap-3 min-h-9">
-                  <ItemIcon hue={group.hue} size="sm" className="text-[14px]">
+                  <ItemIcon hue={group.hue} size="sm" className="text-sm">
                     {group.mark}
                   </ItemIcon>
                   <span className="flex-1 min-w-0 flex flex-col gap-0.5">
-                    <b className="text-[15px] font-semibold text-(--tile-ink)">
+                    <b className="text-base font-semibold text-(--tile-ink)">
                       {group.name}
                     </b>
-                    <span className="text-[12px] text-(--tile-soft)">
+                    <span className="text-xs text-(--tile-soft)">
                       {group.meta}
                     </span>
                   </span>
@@ -135,7 +139,7 @@ export function HierarchyCard({
                           } mode={isWarn ? 'ripple' : 'static'} size="sm" className="mt-1.5" />
                         <span className="flex flex-col gap-0.75 min-w-0">
                           <span className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[14px] font-semibold text-(--tile-ink)">
+                            <span className="text-sm font-semibold text-(--tile-ink)">
                               {c.name}
                             </span>
                             <HueTag hue={c.tagHue} size="xs">
@@ -143,7 +147,7 @@ export function HierarchyCard({
                             </HueTag>
                           </span>
                           <span
-                            className="text-[12px]"
+                            className="text-xs"
                             style={{ color: isWarn ? 'var(--glaze-coral-700)' : 'var(--glaze-n600)' }}
                           >
                             {c.meta}

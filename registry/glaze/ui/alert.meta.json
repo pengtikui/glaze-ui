@@ -1,0 +1,57 @@
+{
+  "title": "Alert",
+  "cnTitle": "提示横幅",
+  "category": "feedback",
+  "kind": "primitive",
+  "description": {
+    "zh": "行内状态提示条，支持 5 种语义状态与操作按钮。",
+    "en": "Inline status banner supporting 5 semantic states and action buttons."
+  },
+  "parts": [
+    "Alert",
+    "AlertIcon",
+    "AlertContent",
+    "AlertTitle",
+    "AlertDescription",
+    "AlertAction",
+    "AlertClose"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-status",
+      "zh": "语义状态（normal | warning | error | info | disabled）",
+      "en": "Semantic status (normal | warning | error | info | disabled)"
+    },
+    {
+      "attr": "data-variant",
+      "zh": "表面浓度（soft | tinted）",
+      "en": "Surface intensity (soft | tinted)"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "页面顶部或区块内持久展示的系统通知、配额告警、校验摘要或升级提示",
+      "en": "Persistent banners for system notices, quota warnings, validation summaries, or upgrade prompts"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "toast",
+      "zh": "操作结果的短暂浮层提示，无需占页面版面",
+      "en": "Brief floating action feedback that does not occupy layout space"
+    },
+    {
+      "slug": "status-pill",
+      "zh": "行内紧凑的单词级状态标记",
+      "en": "Compact inline one-word status badge"
+    },
+    {
+      "slug": "empty-state",
+      "zh": "整个区域没有数据时的大面积占位提示",
+      "en": "Full-area placeholder when no data exists"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-context-meter-demo",
+  "type": "registry:component",
+  "title": "AiContextMeter examples",
+  "description": "Usage examples for AiContextMeter: basic usage; Threshold colors, white surface, and model groups.",
+  "registryDependencies": [
+    "@glaze/ai-context-meter"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-context-meter/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-context-meter/usage.tsx",
+      "content": "import * as React from 'react'\nimport {\n  AiContextMeter,\n  AiContextMeterBreakdown,\n  AiContextMeterContent,\n  AiContextMeterDetails,\n  AiContextMeterHeader,\n  AiContextMeterTrigger,\n  AiModelSelector,\n  AiModelSelectorContent,\n  AiModelSelectorGroup,\n  AiModelSelectorItem,\n  AiModelSelectorLabel,\n  AiModelSelectorTrigger,\n  type AiModelOption,\n} from '@/components/ui/ai-context-meter'\n\nconst MODELS: AiModelOption[] = [\n  { id: 'gemini-3-pro', name: 'Gemini 3 Pro', provider: 'Google', contextWindow: '1M', tag: 'Reasoning' },\n  { id: 'gpt-5-mini', name: 'GPT-5 Mini', provider: 'OpenAI', contextWindow: '128k', tag: 'Fast' },\n]\n\nexport function Example() {\n  const [model, setModel] = React.useState('gemini-3-pro')\n  const current = MODELS.find((m) => m.id === model)\n  return (\n    <>\n      <AiModelSelector value={model} onValueChange={setModel}>\n        <AiModelSelectorTrigger hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>\n        <AiModelSelectorContent side=\"bottom\">\n          <AiModelSelectorGroup>\n            <AiModelSelectorLabel>Select model</AiModelSelectorLabel>\n            {MODELS.map((m) => (\n              <AiModelSelectorItem key={m.id} model={m} />\n            ))}\n          </AiModelSelectorGroup>\n        </AiModelSelectorContent>\n      </AiModelSelector>\n      <AiContextMeter usage={{ usedTokens: 64_200, maxTokens: 200_000, inputTokens: 24_800, outputTokens: 4_200 }}>\n        <AiContextMeterTrigger />\n        <AiContextMeterContent>\n          <AiContextMeterHeader />\n          <AiContextMeterBreakdown />\n          <AiContextMeterDetails />\n        </AiContextMeterContent>\n      </AiContextMeter>\n    </>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-context-meter/thresholds-and-white-surface.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-context-meter/thresholds-and-white-surface.tsx",
+      "content": "import {\n  AiContextMeter,\n  AiContextMeterBreakdown,\n  AiContextMeterContent,\n  AiContextMeterDetails,\n  AiContextMeterHeader,\n  AiContextMeterTrigger,\n} from '@/components/ui/ai-context-meter'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-4\">\n      <AiContextMeter usage={{ usedTokens: 64_000, maxTokens: 200_000 }}>\n        <AiContextMeterTrigger surface=\"white\" />\n        <AiContextMeterContent side=\"bottom\">\n          <AiContextMeterHeader />\n          <AiContextMeterBreakdown />\n          <AiContextMeterDetails />\n        </AiContextMeterContent>\n      </AiContextMeter>\n      <AiContextMeter usage={{ usedTokens: 146_000, maxTokens: 200_000 }}>\n        <AiContextMeterTrigger surface=\"white\" />\n        <AiContextMeterContent side=\"bottom\">\n          <AiContextMeterHeader />\n          <AiContextMeterBreakdown />\n        </AiContextMeterContent>\n      </AiContextMeter>\n      <AiContextMeter usage={{ usedTokens: 184_000, maxTokens: 200_000, cachedTokens: 42_000 }}>\n        <AiContextMeterTrigger surface=\"white\" />\n        <AiContextMeterContent side=\"bottom\">\n          <AiContextMeterHeader />\n          <AiContextMeterBreakdown />\n        </AiContextMeterContent>\n      </AiContextMeter>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

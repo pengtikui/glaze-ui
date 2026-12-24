@@ -1,11 +1,11 @@
 import * as React from 'react'
 import {
-  Archive,
-  CaretRight,
-  Copy,
-  DownloadSimple,
-  FolderSimple,
-  ShareNetwork,
+  ArchiveIcon,
+  CaretRightIcon,
+  CopyIcon,
+  DownloadSimpleIcon,
+  FolderSimpleIcon,
+  ShareNetworkIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -37,11 +37,11 @@ function OverflowListHeroDemo() {
 const FOLDER_PATH = ['项目', '2026 年', '秋季新品', '包装设计', '第三版', '印刷文件']
 
 const EDIT_ACTIONS = [
-  { id: 'copy', label: '复制', icon: <Copy size={16} /> },
-  { id: 'move', label: '移动', icon: <FolderSimple size={16} /> },
-  { id: 'share', label: '分享', icon: <ShareNetwork size={16} /> },
-  { id: 'download', label: '下载', icon: <DownloadSimple size={16} /> },
-  { id: 'archive', label: '归档', icon: <Archive size={16} /> },
+  { id: 'copy', label: '复制', icon: <CopyIcon size={16} /> },
+  { id: 'move', label: '移动', icon: <FolderSimpleIcon size={16} /> },
+  { id: 'share', label: '分享', icon: <ShareNetworkIcon size={16} /> },
+  { id: 'download', label: '下载', icon: <DownloadSimpleIcon size={16} /> },
+  { id: 'archive', label: '归档', icon: <ArchiveIcon size={16} /> },
 ]
 
 const demo: ComponentDemoGroup = {
@@ -70,7 +70,7 @@ export function Example() {
           <OverflowList items={FOLDER_PATH} collapseFrom="middle" minVisible={2} className="gap-1">
             {(name, index) => (
               <span className="inline-flex items-center gap-1 text-sm">
-                {index > 0 && <CaretRight size={14} className="shrink-0 text-glaze-n500" />}
+                {index > 0 && <CaretRightIcon size={14} className="shrink-0 text-glaze-n500" />}
                 <a
                   href="#middle"
                   aria-current={index === FOLDER_PATH.length - 1 ? 'page' : undefined}
@@ -83,7 +83,7 @@ export function Example() {
           </OverflowList>
         </nav>
       ),
-      code: `import { CaretRight } from '@phosphor-icons/react'
+      code: `import { CaretRightIcon } from '@phosphor-icons/react'
 import { OverflowList } from '@/components/ui/overflow-list'
 
 const PATH = ['项目', '2026 年', '秋季新品', '包装设计', '第三版', '印刷文件']
@@ -94,7 +94,7 @@ export function Example() {
       <OverflowList items={PATH} collapseFrom="middle" minVisible={2} className="gap-1">
         {(name, index) => (
           <span className="inline-flex items-center gap-1 text-sm">
-            {index > 0 && <CaretRight size={14} className="shrink-0 text-glaze-n500" />}
+            {index > 0 && <CaretRightIcon size={14} className="shrink-0 text-glaze-n500" />}
             <a href="/files" className="truncate px-1 text-glaze-n600">
               {name}
             </a>
@@ -139,17 +139,17 @@ export function Example() {
           </OverflowList>
         </div>
       ),
-      code: `import { Archive, Copy, DownloadSimple, FolderSimple, ShareNetwork } from '@phosphor-icons/react'
+      code: `import { ArchiveIcon, CopyIcon, DownloadSimpleIcon, FolderSimpleIcon, ShareNetworkIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
 import { OverflowList, OverflowListCount } from '@/components/ui/overflow-list'
 
 const ACTIONS = [
-  { id: 'copy', label: '复制', icon: <Copy size={16} /> },
-  { id: 'move', label: '移动', icon: <FolderSimple size={16} /> },
-  { id: 'share', label: '分享', icon: <ShareNetwork size={16} /> },
-  { id: 'download', label: '下载', icon: <DownloadSimple size={16} /> },
-  { id: 'archive', label: '归档', icon: <Archive size={16} /> },
+  { id: 'copy', label: '复制', icon: <CopyIcon size={16} /> },
+  { id: 'move', label: '移动', icon: <FolderSimpleIcon size={16} /> },
+  { id: 'share', label: '分享', icon: <ShareNetworkIcon size={16} /> },
+  { id: 'download', label: '下载', icon: <DownloadSimpleIcon size={16} /> },
+  { id: 'archive', label: '归档', icon: <ArchiveIcon size={16} /> },
 ]
 
 export function Example() {

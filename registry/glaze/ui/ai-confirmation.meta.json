@@ -1,0 +1,62 @@
+{
+  "title": "AiConfirmation",
+  "cnTitle": "操作确认",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "AI 执行敏感操作前，请人批准或拒绝。",
+    "en": "Human-in-the-loop approval prompt before an agent runs sensitive actions."
+  },
+  "parts": [
+    "AiConfirmation",
+    "AiConfirmationHeader",
+    "AiConfirmationTitle",
+    "AiConfirmationDescription",
+    "AiConfirmationDetails",
+    "AiConfirmationDetail",
+    "AiConfirmationCommand",
+    "AiConfirmationActions",
+    "AiConfirmationApprove",
+    "AiConfirmationApproveAlways",
+    "AiConfirmationReject",
+    "AiConfirmationResult"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-state",
+      "zh": "审批状态（requested | approved | rejected）",
+      "en": "Approval state (requested | approved | rejected)"
+    },
+    {
+      "attr": "data-risk",
+      "zh": "操作风险等级（low | medium | high）",
+      "en": "Action risk level (low | medium | high)"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "Human-in-the-loop 审批卡：Agent 执行写操作、命令或外发前在对话流内请求批准或拒绝",
+      "en": "Human-in-the-loop approval card inside chat for approving or rejecting writes, commands, or external actions"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "ai-diff-review",
+      "zh": "审批对象是代码/文件补丁，需要逐行 diff 与按文件接受/拒绝",
+      "en": "Code or file patches requiring line-level diff inspection and per-file accept/reject"
+    },
+    {
+      "slug": "ai-clarifying-question",
+      "zh": "信息不足需要向用户收集选项或补充说明，而非批不批准",
+      "en": "Collecting missing choices or context rather than approve/reject"
+    },
+    {
+      "slug": "alert-dialog",
+      "zh": "非对话流里的常规页面删除确认弹窗",
+      "en": "Standard page-level delete confirmation modal outside chat"
+    }
+  ]
+}

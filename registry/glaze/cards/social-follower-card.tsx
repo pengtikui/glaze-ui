@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { ArrowUpRight, Bell, BellRinging, Check, Plus, SealCheck } from '@phosphor-icons/react'
+import { ArrowUpRightIcon, BellIcon, BellRingingIcon, CheckIcon, PlusIcon, SealCheckIcon } from '@phosphor-icons/react'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
@@ -99,13 +99,13 @@ export function SocialFollowerCard({
             type="button"
             onClick={toggleFollow}
             aria-pressed={following}
-            className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            className={`glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: following ? softBtnBg : theme.ink,
               color: following ? theme.ink : theme.onInk,
             }}
           >
-            {following ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
+            {following ? <CheckIcon size={14} weight="bold" /> : <PlusIcon size={14} weight="bold" />}
             <span>{actionText}</span>
           </button>
 
@@ -118,13 +118,13 @@ export function SocialFollowerCard({
               }}
               aria-pressed={bellOn}
               aria-label={bellOn ? '关闭更新提醒' : '开启更新提醒'}
-              className={`inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
+              className={`glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
               style={{
                 backgroundColor: bellOn ? HUE_PALETTES.peach[500] : softBtnBg,
                 color: bellOn ? 'var(--glaze-on-accent)' : theme.ink,
               }}
             >
-              {bellOn ? <BellRinging size={14} weight="fill" /> : <Bell size={14} weight="bold" />}
+              {bellOn ? <BellRingingIcon size={14} weight="fill" /> : <BellIcon size={14} weight="bold" />}
             </button>
           )}
 
@@ -137,7 +137,7 @@ export function SocialFollowerCard({
               className={`inline-flex h-7 w-7 items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
               style={{ backgroundColor: softBtnBg, color: theme.ink }}
             >
-              <ArrowUpRight size={14} weight="bold" />
+              <ArrowUpRightIcon size={14} weight="bold" />
             </a>
           )}
         </div>
@@ -146,12 +146,12 @@ export function SocialFollowerCard({
       <div className="flex items-end justify-between gap-2">
         <div className="flex min-w-0 flex-col gap-0.5">
           <div className="flex items-baseline gap-2">
-            <span className="font-glaze-display text-[32px] leading-10 font-bold tracking-[-0.03em] tabular-nums">
+            <span className="font-glaze-display text-3xl leading-10 font-bold tracking-tight tabular-nums">
               {followers}
             </span>
             {delta && (
               <span
-                className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold whitespace-nowrap"
+                className="rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap"
                 style={{
                   backgroundColor: theme.dark ? alpha(theme.ink, 16) : sem.pillBg,
                   color: theme.dark ? theme.ink : sem.ink,
@@ -161,7 +161,7 @@ export function SocialFollowerCard({
               </span>
             )}
           </div>
-          <span className="text-[12px] font-medium" style={{ color: theme.soft }}>
+          <span className="text-xs font-medium" style={{ color: theme.soft }}>
             {platformName ?? preset.label} · {metricLabel ?? preset.defaultMetricLabel}
           </span>
         </div>
@@ -188,11 +188,11 @@ export function SocialFollowerCard({
       </div>
 
       <div className="flex min-w-0 items-center gap-1">
-        <span className="truncate font-glaze-mono text-[12px] font-semibold" style={{ color: theme.ink }}>
+        <span className="truncate font-glaze-mono text-xs font-medium" style={{ color: theme.ink }}>
           {handle}
         </span>
         {verified && (
-          <SealCheck
+          <SealCheckIcon
             size={14}
             weight="fill"
             className="shrink-0"

@@ -1,0 +1,13 @@
+{
+  "code": "S23",
+  "componentName": "SignalStrengthCard",
+  "name": {
+    "zh": "信号强度",
+    "en": "Signal Strength"
+  },
+  "slots": {
+    "zh": "SSID · 4 格信号柱 · 延迟",
+    "en": "SSID · 4-bar signal indicator · latency"
+  },
+  "domain": "ops"
+}

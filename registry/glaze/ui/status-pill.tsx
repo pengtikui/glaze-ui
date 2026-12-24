@@ -3,9 +3,11 @@ import { cn } from 'cn'
 import { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
 
 export interface StatusPillProps extends React.ComponentProps<'span'> {
+  /** Status, which sets the color and the default label */
   status: Status
   /** Dot before the text */
   showDot?: boolean
+  /** Padding of the pill; sm is narrower */
   size?: 'sm' | 'md'
 }
 

@@ -1,0 +1,45 @@
+{
+  "title": "Field",
+  "cnTitle": "表单字段",
+  "category": "inputs",
+  "kind": "base-ui",
+  "baseUiSlug": "field",
+  "baseUiPackage": "@base-ui/react/field",
+  "description": {
+    "zh": "把标签、输入框、说明和错误提示组合在一起。",
+    "en": "Composes a label, control, description, and validation message."
+  },
+  "parts": [
+    "Field",
+    "FieldLabel",
+    "FieldDescription",
+    "FieldError",
+    "FieldControl",
+    "FieldGroup",
+    "FieldContent",
+    "FieldSeparator"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-invalid",
+      "zh": "字段校验未通过",
+      "en": "Present when field validation fails"
+    },
+    {
+      "attr": "data-valid",
+      "zh": "字段校验通过",
+      "en": "Present when field validation passes"
+    },
+    {
+      "attr": "data-dirty",
+      "zh": "字段值已变更",
+      "en": "Present when the field value has changed"
+    },
+    {
+      "attr": "data-touched",
+      "zh": "字段已失焦触碰",
+      "en": "Present when the field has been blurred"
+    }
+  ],
+  "cssVars": []
+}

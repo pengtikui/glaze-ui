@@ -2,17 +2,364 @@
 
 > Architecture node for servers, databases, and network devices.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/topology-node`
+- Import from: `@/components/ui/topology-node`
+- Exports: `TopologyKindIcon`, `TopologyNodeCard`, `TopologyNodeHeader`, `TopologyNodeIcon`, `TopologyNodeTitle`, `TopologyNodeDescription`, `TopologyNodeStatusDot`, `TopologyNodeMetrics`, `TopologyNodeMetric`, `TopologyNodeFooter`, `TopologyNodeBadge`, `TopologyNodeCount`, `TopologyNodeToolbar`, `TopologyNodeHandle`, `useTopologyNodeState`, `TopologyNode`
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `@xyflow/react`, `cn`
+- Registry dependencies: `@glaze/count-badge`, `@glaze/hue-tag`, `@glaze/item-icon`, `@glaze/status-dot`, `@glaze/status-pill`, `@glaze/style`, `@glaze/tokens`, `@glaze/topology`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/topology-node.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/topology-node-demo.json
 
-```bash
-npx shadcn@latest add @glaze/topology-node
+## Usage
+
+```tsx
+import { StatusPill } from '@/components/ui/status-pill'
+import {
+  TopologyNodeBadge,
+  TopologyNodeCard,
+  TopologyNodeDescription,
+  TopologyNodeFooter,
+  TopologyNodeHeader,
+  TopologyNodeIcon,
+  TopologyNodeMetric,
+  TopologyNodeMetrics,
+  TopologyNodeStatusDot,
+  TopologyNodeTitle,
+} from '@/components/ui/topology-node'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-start justify-center gap-4">
+      <TopologyNodeCard kind="gateway" tone="ink" hue="sky">
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>API Gateway</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>10.20.0.10 · TLS 1.3</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+        <TopologyNodeMetrics>
+          <TopologyNodeMetric label="QPS" value="12.4k" />
+          <TopologyNodeMetric label="P99" value="14ms" />
+        </TopologyNodeMetrics>
+        <TopologyNodeFooter>
+          <TopologyNodeBadge>HA ×2</TopologyNodeBadge>
+        </TopologyNodeFooter>
+      </TopologyNodeCard>
+
+      <TopologyNodeCard kind="service" hue="accent" status="warning" selected>
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>Order Service</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>k8s · 12 pods</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+        <TopologyNodeMetrics>
+          <TopologyNodeMetric label="CPU" value="76%" status="warning" />
+          <TopologyNodeMetric label="P95" value="68ms" status="warning" />
+        </TopologyNodeMetrics>
+        <TopologyNodeFooter>
+          <span />
+          <StatusPill status="warning" size="sm">
+            High latency
+          </StatusPill>
+        </TopologyNodeFooter>
+      </TopologyNodeCard>
+
+      <TopologyNodeCard kind="switch" hue="aqua">
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>Core 10GbE switch</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>192.168.10.2 · 8×SFP+</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+        <TopologyNodeMetrics>
+          <TopologyNodeMetric label="Throughput" value="11.8G" />
+          <TopologyNodeMetric label="Temp" value="43°C" />
+        </TopologyNodeMetrics>
+        <TopologyNodeFooter>
+          <TopologyNodeBadge>LACP 20G</TopologyNodeBadge>
+        </TopologyNodeFooter>
+      </TopologyNodeCard>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/topology-node.json`
-- **Import Path**: `@/components/ui/topology-node`
-- **Exports**: `TopologyKindIcon`, `TopologyNodeCard`, `TopologyNodeHeader`, `TopologyNodeIcon`, `TopologyNodeTitle`, `TopologyNodeDescription`, `TopologyNodeStatusDot`, `TopologyNodeMetrics`, `TopologyNodeMetric`, `TopologyNodeFooter`, `TopologyNodeBadge`, `TopologyNodeCount`, `TopologyNodeToolbar`, `TopologyNodeHandle`, `useTopologyNodeState`, `TopologyNode`
-- **NPM Dependencies**: `@phosphor-icons/react`, `@xyflow/react`, `cn`
-- **Registry Dependencies**: `@glaze/count-badge`, `@glaze/hue-tag`, `@glaze/item-icon`, `@glaze/status-dot`, `@glaze/status-pill`, `@glaze/style`, `@glaze/tokens`, `@glaze/topology`
+## Examples
+
+### Custom node
+
+Compose parts into a custom node, register it under a new key in nodeTypes, and mix it with built-in nodes.
+
+```tsx
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import {
+  TopologyNodeBadge,
+  TopologyNodeCard,
+  TopologyNodeDescription,
+  TopologyNodeFooter,
+  TopologyNodeHandle,
+  TopologyNodeHeader,
+  TopologyNodeIcon,
+  TopologyNodeStatusDot,
+  TopologyNodeTitle,
+  useTopologyNodeState,
+  type TopologyNodeProps,
+} from '@/components/ui/topology-node'
+import type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'
+
+function ServiceNode({ id, data, selected }: TopologyNodeProps) {
+  const state = useTopologyNodeState(id, { selected, status: data.status })
+  const metric = data.metrics?.[0]
+  return (
+    <TopologyNodeCard
+      kind={data.kind}
+      hue={data.hue}
+      status={state.status}
+      selected={state.selected}
+      dimmed={state.dimmed}
+      density="compact"
+      className="w-[176px] cursor-pointer"
+    >
+      <TopologyNodeHandle type="target" />
+      <TopologyNodeHeader className="items-center">
+        <TopologyNodeIcon />
+        <div className="min-w-0 flex-1">
+          <TopologyNodeTitle className="block">{data.label}</TopologyNodeTitle>
+          <TopologyNodeDescription>{data.subtitle}</TopologyNodeDescription>
+        </div>
+      </TopologyNodeHeader>
+      {metric && (
+        <TopologyNodeFooter>
+          <TopologyNodeBadge>
+            {metric.label} {metric.value}
+          </TopologyNodeBadge>
+          <TopologyNodeStatusDot />
+        </TopologyNodeFooter>
+      )}
+      <TopologyNodeHandle type="source" />
+    </TopologyNodeCard>
+  )
+}
+
+// Define outside the component so it isn’t recreated on every render
+const nodeTypes = { service: ServiceNode }
+
+const nodes: TopologyFlowNode[] = [
+  {
+    id: 'c-web',
+    type: 'topologyNode',
+    position: { x: 0, y: 0 },
+    data: { label: 'Storefront', subtitle: 'Next.js · 6 pods', kind: 'client', hue: 'sky', metrics: [{ label: 'P95', value: '180ms' }] },
+  },
+  // Size differs from the built-in card; set width / height so auto layout uses it
+  {
+    id: 'c-order',
+    type: 'service',
+    position: { x: 0, y: 0 },
+    width: 176,
+    height: 88,
+    data: { label: 'Order service', subtitle: 'k8s · 8 pods', kind: 'service', hue: 'accent', status: 'warning', metrics: [{ label: 'CPU', value: '74%', status: 'warning' }] },
+  },
+  {
+    id: 'c-pay',
+    type: 'service',
+    position: { x: 0, y: 0 },
+    width: 176,
+    height: 88,
+    data: { label: 'Payment service', subtitle: 'k8s · 4 pods', kind: 'service', hue: 'mint', metrics: [{ label: 'Success rate', value: '99.8%' }] },
+  },
+  {
+    id: 'c-pg',
+    type: 'topologyNode',
+    position: { x: 0, y: 0 },
+    data: { label: 'Orders DB', subtitle: 'PostgreSQL 16', kind: 'database', hue: 'peach', metrics: [{ label: 'Connections', value: '284/500' }] },
+  },
+]
+
+const edges: TopologyFlowEdge[] = [
+  { id: 'ce-1', source: 'c-web', target: 'c-order', type: 'topologyEdge', data: { label: '1.2k rps' } },
+  { id: 'ce-2', source: 'c-order', target: 'c-pay', type: 'topologyEdge', data: { label: 'gRPC', status: 'normal' } },
+  { id: 'ce-3', source: 'c-order', target: 'c-pg', type: 'topologyEdge', data: { label: '11ms', status: 'warning' } },
+]
+
+export function Example() {
+  return (
+    <div className="h-[300px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas nodes={nodes} edges={edges} nodeTypes={nodeTypes} />
+    </div>
+  )
+}
+```
+
+### Toolbar and alert badge
+
+```tsx
+import * as React from 'react'
+import { ArrowClockwiseIcon, PowerIcon, TerminalWindowIcon } from '@phosphor-icons/react'
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import { TopologyToolbarButton } from '@/components/ui/topology-controls'
+import { TopologyNodeToolbar } from '@/components/ui/topology-node'
+import type { TopologyFlowEdge, TopologyFlowNode, TopologySelection } from '@/lib/topology'
+
+// The count badge on the node comes from data.alerts
+// The canvas lays the graph out itself, so the positions are placeholders
+const nodes: TopologyFlowNode[] = [
+  { id: 'o-app', type: 'topologyGroup', position: { x: 0, y: 0 }, data: { label: 'App tier', subtitle: '10.20.1.0/24', kind: 'subnet', hue: 'accent' } },
+  { id: 'o-data', type: 'topologyGroup', position: { x: 0, y: 0 }, data: { label: 'Data tier', subtitle: '10.20.3.0/24', kind: 'subnet', hue: 'peach' } },
+  { id: 'o-gw', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'API Gateway', subtitle: '10.20.0.10', kind: 'gateway', hue: 'sky' } },
+  { id: 'o-order', type: 'topologyNode', parentId: 'o-app', position: { x: 0, y: 0 }, data: { label: 'Order service', subtitle: '8 instances', kind: 'service', status: 'warning', alerts: 3 } },
+  { id: 'o-stock', type: 'topologyNode', parentId: 'o-app', position: { x: 0, y: 0 }, data: { label: 'Inventory service', subtitle: '4 instances', kind: 'service', hue: 'mint' } },
+  { id: 'o-pg', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Orders DB', subtitle: 'PostgreSQL 16', kind: 'database' } },
+  { id: 'o-redis', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Inventory cache', subtitle: 'Redis · 6 shards', kind: 'cache' } },
+  { id: 'o-mq', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Order events', subtitle: 'Kafka · 24 partitions', kind: 'queue' } },
+  { id: 'o-pay', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Payment providers', subtitle: 'Stripe · PayPal', kind: 'external' } },
+]
+
+const edges: TopologyFlowEdge[] = [
+  { id: 'oe-1', source: 'o-gw', target: 'o-order', type: 'topologyEdge', data: { label: '62ms', status: 'warning' } },
+  { id: 'oe-2', source: 'o-gw', target: 'o-stock', type: 'topologyEdge', data: { label: '8ms' } },
+  { id: 'oe-3', source: 'o-order', target: 'o-pg', type: 'topologyEdge', data: { label: '11ms' } },
+  { id: 'oe-4', source: 'o-stock', target: 'o-redis', type: 'topologyEdge', data: { label: '0.4ms' } },
+  { id: 'oe-5', source: 'o-order', target: 'o-mq', type: 'topologyEdge', data: { label: '4.6k/s', dashed: true } },
+  { id: 'oe-6', source: 'o-order', target: 'o-pay', type: 'topologyEdge', data: { label: 'Callback', bidirectional: true } },
+]
+
+export function Example() {
+  const [selection, setSelection] = React.useState<TopologySelection | null>({
+    type: 'node',
+    id: 'o-order',
+  })
+  return (
+    <div className="h-[380px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas
+        nodes={nodes}
+        edges={edges}
+        density="compact"
+        selection={selection}
+        onSelectionChange={setSelection}
+      >
+        {/* Place it inside the canvas; it follows the selected node */}
+        <TopologyNodeToolbar>
+          <TopologyToolbarButton tooltip="Restart" aria-label="Restart">
+            <ArrowClockwiseIcon size={15} />
+          </TopologyToolbarButton>
+          <TopologyToolbarButton tooltip="View logs" aria-label="View logs">
+            <TerminalWindowIcon size={15} />
+          </TopologyToolbarButton>
+          <TopologyToolbarButton tooltip="Take offline" aria-label="Take offline">
+            <PowerIcon size={15} />
+          </TopologyToolbarButton>
+        </TopologyNodeToolbar>
+      </TopologyCanvas>
+    </div>
+  )
+}
+```
+
+### Node kinds
+
+```tsx
+import { ItemIcon } from '@/components/ui/item-icon'
+import { TopologyKindIcon } from '@/components/ui/topology-node'
+import { TOPOLOGY_KIND_META, type TopologyNodeKind } from '@/lib/topology'
+
+// kind sets the default icon and color; hue and icon override them
+const kinds = Object.keys(TOPOLOGY_KIND_META) as TopologyNodeKind[]
+
+export function Example() {
+  return (
+    <div className="grid w-full max-w-3xl grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      {kinds.map((kind) => (
+        <div key={kind} className="flex items-center gap-2.5 rounded-inner bg-glaze-n0 p-2.5">
+          {/* Use the icon on its own */}
+          <ItemIcon hue={TOPOLOGY_KIND_META[kind].defaultHue} size="sm" className="shrink-0">
+            <TopologyKindIcon kind={kind} />
+          </ItemIcon>
+          <div className="min-w-0">
+            <div className="truncate text-xs font-medium text-glaze-n900">{TOPOLOGY_KIND_META[kind].label}</div>
+            <div className="truncate font-glaze-mono text-xs text-glaze-n600">{kind}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+```
+
+### Error, dimmed, custom icons, and count badges
+
+Demonstrates error and disabled states, dimmed styling, pastel tones, TopologyNodeIcon, and TopologyNodeCount badges.
+
+```tsx
+import { LightningIcon } from '@phosphor-icons/react'
+import {
+  TopologyNodeCard,
+  TopologyNodeCount,
+  TopologyNodeDescription,
+  TopologyNodeHeader,
+  TopologyNodeIcon,
+  TopologyNodeStatusDot,
+  TopologyNodeTitle,
+} from '@/components/ui/topology-node'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-start justify-center gap-4">
+      <TopologyNodeCard kind="firewall" status="error" density="compact">
+        <TopologyNodeCount count={5} />
+        <TopologyNodeHeader>
+          <TopologyNodeIcon><LightningIcon size={16} weight="bold" /></TopologyNodeIcon>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>Edge firewall</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>Down · 5 alerts</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+      </TopologyNodeCard>
+
+      <TopologyNodeCard kind="service" tone="accent" hue="accent" density="compact">
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>Pastel accent node</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>tone=&quot;accent&quot;</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+      </TopologyNodeCard>
+
+      <TopologyNodeCard kind="database" status="disabled" dimmed density="compact">
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>Disabled dimmed node</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>status=&quot;disabled&quot; · dimmed</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+      </TopologyNodeCard>
+    </div>
+  )
+}
+```
 
 ## API Reference
 
@@ -20,12 +367,12 @@ npx shadcn@latest add @glaze/topology-node
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `kind?` | `TopologyNodeKind` | `'service'` | — |
-| `size?` | `number` | `18` | — |
+| `kind?` | `TopologyNodeKind` | `'service'` | Node kind that picks the icon |
+| `size?` | `number` | `18` | Icon size in px |
 
 ### TopologyNodeCard
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -39,75 +386,57 @@ Extends: `React.ComponentProps<'div'>`
 
 ### TopologyNodeHeader
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### TopologyNodeIcon
 
-Extends: `React.ComponentProps<typeof ItemIcon>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [ItemIcon](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/item-icon.md).
 
 ### TopologyNodeTitle
 
-Extends: `React.ComponentProps<'span'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 ### TopologyNodeDescription
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### TopologyNodeStatusDot
 
-Extends: `Partial<React.ComponentProps<typeof StatusDot>>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [StatusDot](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-dot.md).
 
 ### TopologyNodeMetrics
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### TopologyNodeMetric
 
-Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div). Narrowed as `Omit<React.ComponentProps<'div'>, 'children'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `label` | `React.ReactNode` | — | — |
-| `value` | `React.ReactNode` | — | — |
+| `label` | `React.ReactNode` | — | Name of the metric |
+| `value` | `React.ReactNode` | — | Current reading of the metric |
 | `status?` | `Status` | — | Colors the value by status |
 
 ### TopologyNodeFooter
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### TopologyNodeBadge
 
-Extends: `React.ComponentProps<'span'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 ### TopologyNodeCount
 
-Extends: `React.ComponentProps<typeof CountBadge>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [CountBadge](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/count-badge.md).
 
 ### TopologyNodeToolbar
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### TopologyNodeHandle
 
-Extends: `Omit<React.ComponentProps<typeof Handle>, 'position'>`
+Also takes the props of [React Flow Handle](https://reactflow.dev/api-reference). Narrowed as `Omit<React.ComponentProps<typeof Handle>, 'position'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -115,17 +444,17 @@ Extends: `Omit<React.ComponentProps<typeof Handle>, 'position'>`
 
 ### useTopologyNodeState
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### TopologyNode
 
-Inherits standard Base UI / HTML element props.
+No props.
 
-### Supporting Types
+### Types
 
-#### `TopologyNodeContextValue`
+**`TopologyNodeContextValue`**
 
-| Property | Type | Required |
+| Field | Type | Required |
 | --- | --- | --- |
 | `kind` | `TopologyNodeKind` | Yes |
 | `hue` | `Hue` | Yes |
@@ -135,7 +464,10 @@ Inherits standard Base UI / HTML element props.
 | `compact` | `boolean` | Yes |
 | `dark` | `boolean` | Yes |
 
-### Data Attributes (Base UI State)
+- `TopologyNodeToolbarProps` = `React.ComponentProps<typeof NodeToolbar>`
+- `TopologyNodeProps` = `NodeProps<TopologyNodeItem>`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -147,609 +479,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--radius-inner`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Handle, NodeToolbar, Position, useNodeId, type NodeProps } from '@xyflow/react'
-import {
-  Archive,
-  ArrowsSplit,
-  Brain,
-  Broadcast,
-  CirclesThreePlus,
-  Cloud,
-  Cpu,
-  Cube,
-  Database,
-  Desktop,
-  Devices,
-  Function as FunctionIcon,
-  GitFork,
-  Globe,
-  HardDrives,
-  Lightning,
-  LockKey,
-  Network,
-  Package,
-  Plugs,
-  Queue,
-  SecurityCamera,
-  ShieldCheck,
-  Signpost,
-  Users,
-  WifiHigh,
-} from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { CountBadge } from '@/components/ui/count-badge'
-import { HueTag } from '@/components/ui/hue-tag'
-import { ItemIcon } from '@/components/ui/item-icon'
-import { StatusDot } from '@/components/ui/status-dot'
-import { StatusPill } from '@/components/ui/status-pill'
-import {
-  HUE_PALETTES,
-  SEMANTIC_TOKENS,
-  TILE_THEMES,
-  type Hue,
-  type Status,
-  type TileTone,
-} from '@/lib/tokens'
-import {
-  TOPOLOGY_KIND_META,
-  useTopologyView,
-  type TopologyNodeData,
-  type TopologyNodeItem,
-  type TopologyNodeKind,
-} from '@/lib/topology'
-
-export interface TopologyNodeCardProps extends React.ComponentProps<'div'> {
-  /** Node type; sets the default icon and color */
-  kind?: TopologyNodeKind
-  /** Color of the icon and selection border; defaults to the node type's color */
-  hue?: Hue
-  /** Card background */
-  tone?: TileTone
-  /** Health status */
-  status?: Status
-  /** Selected */
-  selected?: boolean
-  /** Dimmed during path tracing or filtering */
-  dimmed?: boolean
-  /** Density: detailed shows metrics, compact shows only the title */
-  density?: 'compact' | 'detailed'
-}
-
-type CSSVars = React.CSSProperties & Record<`--${string}`, string | undefined>
-
-export function TopologyKindIcon({
-  kind = 'service',
-  size = 18,
-}: {
-  kind?: TopologyNodeKind
-  size?: number
-}) {
-  switch (kind) {
-    case 'internet':
-      return <Globe size={size} weight="duotone" />
-    case 'cdn':
-      return <Cloud size={size} weight="duotone" />
-    case 'firewall':
-      return <ShieldCheck size={size} weight="duotone" />
-    case 'gateway':
-      return <GitFork size={size} weight="duotone" />
-    case 'load-balancer':
-      return <ArrowsSplit size={size} weight="duotone" />
-    case 'router':
-      return <Network size={size} weight="duotone" />
-    case 'switch':
-      return <Broadcast size={size} weight="duotone" />
-    case 'ap':
-      return <WifiHigh size={size} weight="duotone" />
-    case 'cluster':
-      return <CirclesThreePlus size={size} weight="duotone" />
-    case 'database':
-      return <Database size={size} weight="duotone" />
-    case 'cache':
-      return <Lightning size={size} weight="duotone" />
-    case 'queue':
-      return <Queue size={size} weight="duotone" />
-    case 'storage':
-      return <Archive size={size} weight="duotone" />
-    case 'server':
-      return <Cpu size={size} weight="duotone" />
-    case 'nas':
-      return <HardDrives size={size} weight="duotone" />
-    case 'client':
-      return <Desktop size={size} weight="duotone" />
-    case 'iot':
-      return <Devices size={size} weight="duotone" />
-    case 'dns':
-      return <Signpost size={size} weight="duotone" />
-    case 'vpn':
-      return <LockKey size={size} weight="duotone" />
-    case 'function':
-      return <FunctionIcon size={size} weight="duotone" />
-    case 'container':
-      return <Package size={size} weight="duotone" />
-    case 'model':
-      return <Brain size={size} weight="duotone" />
-    case 'user':
-      return <Users size={size} weight="duotone" />
-    case 'external':
-      return <Plugs size={size} weight="duotone" />
-    case 'camera':
-      return <SecurityCamera size={size} weight="duotone" />
-    case 'service':
-    default:
-      return <Cube size={size} weight="duotone" />
-  }
-}
-
-interface TopologyNodeContextValue {
-  kind: TopologyNodeKind
-  hue: Hue
-  tone: TileTone
-  status: Status
-  selected: boolean
-  compact: boolean
-  dark: boolean
-}
-
-const TopologyNodeContext = React.createContext<TopologyNodeContextValue>({
-  kind: 'service',
-  hue: TOPOLOGY_KIND_META.service.defaultHue,
-  tone: 'white',
-  status: 'normal',
-  selected: false,
-  compact: false,
-  dark: false,
-})
-
-function useTopologyNodeContext() {
-  return React.useContext(TopologyNodeContext)
-}
-
-/**
- * Node card shell. Background, text color and border use the `--topology-node-*` variables; `className` overrides them directly.
- * In a React Flow custom node, add `TopologyNodeHandle` inside to enable connections.
- */
-export function TopologyNodeCard({
-  kind = 'service',
-  hue: hueProp,
-  tone = 'white',
-  status = 'normal',
-  selected = false,
-  dimmed = false,
-  density = 'detailed',
-  className,
-  style,
-  children,
-  ...props
-}: TopologyNodeCardProps) {
-  const hue: Hue = hueProp ?? TOPOLOGY_KIND_META[kind].defaultHue
-  const theme = TILE_THEMES[tone]
-  const isFault = status === 'error'
-  const isWarn = status === 'warning'
-  const compact = density === 'compact'
-
-  let ringColor: string | undefined
-  if (isFault) ringColor = 'var(--glaze-coral-500)'
-  else if (isWarn) ringColor = 'var(--glaze-peach-500)'
-  else if (selected) ringColor = HUE_PALETTES[hue][500]
-
-  const ctx = React.useMemo<TopologyNodeContextValue>(
-    () => ({ kind, hue, tone, status, selected, compact, dark: Boolean(theme.dark) }),
-    [kind, hue, tone, status, selected, compact, theme.dark],
-  )
-
-  return (
-    <TopologyNodeContext.Provider value={ctx}>
-      <div
-        data-slot="topology-node"
-        data-kind={kind}
-        data-status={status}
-        data-selected={selected ? '' : undefined}
-        data-dimmed={dimmed ? '' : undefined}
-        data-density={density}
-        className={cn(
-          'group/topology-node relative flex flex-col rounded-inner bg-(--topology-node-bg) text-(--topology-node-ink) transition-[opacity,transform,box-shadow] duration-150 select-none',
-          compact ? 'w-[196px] gap-2 p-3' : 'w-[228px] gap-2.5 p-3.5',
-          theme.dark && 'glaze-on-dark',
-          ringColor &&
-            (selected
-              ? 'shadow-[0_0_0_2.5px_var(--topology-node-ring)]'
-              : 'shadow-[inset_0_0_0_1.5px_var(--topology-node-ring)]'),
-          dimmed && 'opacity-30',
-          className,
-        )}
-        style={
-          {
-            '--topology-node-bg': theme.bg,
-            '--topology-node-ink': theme.ink,
-            '--topology-node-soft': theme.soft,
-            '--topology-node-ring': ringColor,
-            ...style,
-          } as CSSVars
-        }
-        {...props}
-      >
-        {children}
-      </div>
-    </TopologyNodeContext.Provider>
-  )
-}
-
-export function TopologyNodeHeader({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="topology-node-header"
-      className={cn('flex items-start gap-2.5', className)}
-      {...props}
-    />
-  )
-}
-
-/** Node icon backplate; shows the node type's default icon when children is omitted. */
-export function TopologyNodeIcon({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof ItemIcon>) {
-  const { kind, hue, tone, compact } = useTopologyNodeContext()
-  return (
-    <ItemIcon
-      data-slot="topology-node-icon"
-      hue={hue}
-      onTone={tone}
-      size={compact ? 'sm' : 'md'}
-      className={cn('shrink-0', className)}
-      {...props}
-    >
-      {children ?? <TopologyKindIcon kind={kind} />}
-    </ItemIcon>
-  )
-}
-
-export function TopologyNodeTitle({ className, ...props }: React.ComponentProps<'span'>) {
-  const { compact } = useTopologyNodeContext()
-  return (
-    <span
-      data-slot="topology-node-title"
-      className={cn(
-        'truncate font-semibold leading-tight',
-        compact ? 'text-xs' : 'text-sm',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function TopologyNodeDescription({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="topology-node-description"
-      className={cn(
-        'mt-0.5 truncate font-glaze-mono text-xs text-(--topology-node-soft)',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-/** Node status dot; reads the card's `status` by default. */
-export function TopologyNodeStatusDot({
-  className,
-  ...props
-}: Partial<React.ComponentProps<typeof StatusDot>>) {
-  const { status } = useTopologyNodeContext()
-  return (
-    <StatusDot
-      data-slot="topology-node-status-dot"
-      status={status}
-      size="sm"
-      mode={status === 'normal' || status === 'warning' || status === 'error' ? 'ripple' : 'static'}
-      className={cn('shrink-0', className)}
-      {...props}
-    />
-  )
-}
-
-/** Metrics area; items are laid out in one row with equal widths. */
-export function TopologyNodeMetrics({ className, ...props }: React.ComponentProps<'div'>) {
-  const { dark } = useTopologyNodeContext()
-  return (
-    <div
-      data-slot="topology-node-metrics"
-      className={cn(
-        'grid auto-cols-fr grid-flow-col gap-1 rounded-item px-2 py-2',
-        dark ? 'bg-glaze-n0/9' : 'bg-glaze-n25',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export interface TopologyNodeMetricProps extends Omit<React.ComponentProps<'div'>, 'children'> {
-  label: React.ReactNode
-  value: React.ReactNode
-  /** Colors the value by status */
-  status?: Status
-}
-
-export function TopologyNodeMetric({
-  label,
-  value,
-  status,
-  className,
-  style,
-  ...props
-}: TopologyNodeMetricProps) {
-  const { dark } = useTopologyNodeContext()
-  return (
-    <div
-      data-slot="topology-node-metric"
-      className={cn('flex min-w-0 flex-col', className)}
-      style={
-        status
-          ? ({ '--topology-node-metric-ink': SEMANTIC_TOKENS[status].ink, ...style } as CSSVars)
-          : style
-      }
-      {...props}
-    >
-      <span
-        className={cn(
-          'truncate text-xs font-medium',
-          dark ? 'text-(--topology-node-soft)' : 'text-glaze-n500',
-        )}
-      >
-        {label}
-      </span>
-      <span
-        className={cn(
-          'truncate font-glaze-mono text-xs leading-4.5 font-medium',
-          status
-            ? 'text-(--topology-node-metric-ink)'
-            : dark
-              ? 'text-(--topology-node-ink)'
-              : 'text-glaze-n900',
-        )}
-      >
-        {value}
-      </span>
-    </div>
-  )
-}
-
-export function TopologyNodeFooter({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="topology-node-footer"
-      className={cn('flex flex-wrap items-center justify-between gap-1.5', className)}
-      {...props}
-    />
-  )
-}
-
-/** Small monospace tag, e.g. a version or link spec. */
-export function TopologyNodeBadge({ className, ...props }: React.ComponentProps<'span'>) {
-  const { dark } = useTopologyNodeContext()
-  return (
-    <span
-      data-slot="topology-node-badge"
-      className={cn(
-        'inline-flex items-center rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium',
-        dark ? 'bg-glaze-n0/14 text-(--topology-node-ink)' : 'bg-glaze-n50 text-glaze-n700',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-/** Number badge in the card's top-right corner, for the count of unhandled alerts. */
-export function TopologyNodeCount({ className, ...props }: React.ComponentProps<typeof CountBadge>) {
-  return (
-    <CountBadge
-      data-slot="topology-node-count"
-      className={cn('absolute -top-2 -right-2 z-10 shadow-glaze-subtle', className)}
-      {...props}
-    />
-  )
-}
-
-export type TopologyNodeToolbarProps = React.ComponentProps<typeof NodeToolbar>
-
-/**
- * Action bar floating next to a node, unaffected by canvas zoom. Inside a custom node it follows that node and shows when selected;
- * placed directly in `TopologyCanvas` it follows the currently selected node.
- */
-export function TopologyNodeToolbar({
-  nodeId,
-  isVisible,
-  className,
-  onClick,
-  ...props
-}: TopologyNodeToolbarProps) {
-  const ownerId = useNodeId()
-  const { selection } = useTopologyView()
-  const { selected } = useTopologyNodeContext()
-  const selectedId = selection?.type === 'node' ? selection.id : undefined
-  const targetId = nodeId ?? (ownerId === null ? selectedId : undefined)
-
-  if (ownerId === null && !targetId) return null
-
-  return (
-    <NodeToolbar
-      data-slot="topology-node-toolbar"
-      nodeId={targetId}
-      isVisible={isVisible ?? (ownerId === null ? true : selected)}
-      onClick={(e) => {
-        e.stopPropagation()
-        onClick?.(e)
-      }}
-      className={cn(
-        'flex items-center gap-0.5 rounded-full border border-glaze-n100 bg-glaze-n0 p-1 shadow-glaze-overlay',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export interface TopologyNodeHandleProps
-  extends Omit<React.ComponentProps<typeof Handle>, 'position'> {
-  /** Placed left/right (LR) or top/bottom (TB) per canvas direction by default */
-  position?: Position
-}
-
-/** Connection handle, shown on hover or selection; color follows the card status. */
-export function TopologyNodeHandle({
-  type,
-  position,
-  className,
-  style,
-  ...props
-}: TopologyNodeHandleProps) {
-  const { direction } = useTopologyView()
-  const { status, selected } = useTopologyNodeContext()
-  const resolved =
-    position ??
-    (type === 'target'
-      ? direction === 'LR'
-        ? Position.Left
-        : Position.Top
-      : direction === 'LR'
-        ? Position.Right
-        : Position.Bottom)
-
-  return (
-    <Handle
-      data-slot="topology-node-handle"
-      data-selected={selected ? '' : undefined}
-      type={type}
-      position={resolved}
-      isConnectable={false}
-      className={cn(
-        '!h-2.5 !w-2.5 !rounded-full !bg-(--topology-node-handle) opacity-0 group-hover/topology-node:opacity-100 data-[selected]:opacity-100',
-        className,
-      )}
-      style={{ '--topology-node-handle': SEMANTIC_TOKENS[status].dot, ...style } as CSSVars}
-      {...props}
-    />
-  )
-}
-
-/**
- * Reads canvas state inside a custom node: status with failure simulation applied, selected, and dimmed by tracing or filtering.
- */
-export function useTopologyNodeState(
-  id: string,
-  { selected, status }: { selected?: boolean; status?: Status } = {},
-) {
-  const { hasActiveHighlight, highlightedNodeIds, nodeStatusOverrides, selection } =
-    useTopologyView()
-  const effectiveStatus: Status = nodeStatusOverrides.get(id) ?? status ?? 'normal'
-  const isSelected = Boolean(selected || (selection?.type === 'node' && selection.id === id))
-  const highlighted = highlightedNodeIds.has(id)
-  return {
-    status: effectiveStatus,
-    selected: isSelected,
-    highlighted,
-    dimmed: hasActiveHighlight && !highlighted && !isSelected,
-  }
-}
-
-export type TopologyNodeProps = NodeProps<TopologyNodeItem>
-
-function TopologyNodeBody({ data }: { data: TopologyNodeData }) {
-  const { status, compact, dark } = useTopologyNodeContext()
-  const isFault = status === 'error'
-  const isWarn = status === 'warning'
-  const subtitle = data.subtitle ?? data.address
-  const hasFooter =
-    data.badge || data.statusLabel || (data.tags && data.tags.length > 0) || isFault || isWarn
-
-  return (
-    <>
-      <TopologyNodeHeader>
-        <TopologyNodeIcon>{data.icon}</TopologyNodeIcon>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-1.5">
-            <TopologyNodeTitle title={data.label}>{data.label}</TopologyNodeTitle>
-            <TopologyNodeStatusDot />
-          </div>
-          {subtitle && <TopologyNodeDescription title={subtitle}>{subtitle}</TopologyNodeDescription>}
-        </div>
-      </TopologyNodeHeader>
-
-      {!compact && data.metrics && data.metrics.length > 0 && (
-        <TopologyNodeMetrics>
-          {data.metrics.slice(0, 3).map((m, idx) => (
-            <TopologyNodeMetric key={idx} label={m.label} value={m.value} status={m.status} />
-          ))}
-        </TopologyNodeMetrics>
-      )}
-
-      {hasFooter && (
-        <TopologyNodeFooter>
-          <div className="flex flex-wrap items-center gap-1">
-            {data.badge && <TopologyNodeBadge>{data.badge}</TopologyNodeBadge>}
-            {data.tags?.slice(0, compact ? 1 : 2).map((t, idx) => (
-              <HueTag key={idx} hue={t.hue} size="xs" tone={dark ? 'solid' : 'soft'}>
-                {t.label}
-              </HueTag>
-            ))}
-          </div>
-          {(isFault || isWarn || data.statusLabel) && (
-            <StatusPill status={status} size="sm">
-              {data.statusLabel ??
-                (isFault ? '故障' : isWarn ? '降级' : SEMANTIC_TOKENS[status].label)}
-            </StatusPill>
-          )}
-        </TopologyNodeFooter>
-      )}
-    </>
-  )
-}
-
-/**
- * React Flow node registered as `topologyNode`, rendered from `data`.
- * To change the structure, write your own node with `TopologyNodeCard` and other parts, then register it via `nodeTypes` on `TopologyCanvas`.
- */
-export const TopologyNode = React.memo(function TopologyNode({
-  id,
-  data,
-  selected,
-}: TopologyNodeProps) {
-  const { density } = useTopologyView()
-  const state = useTopologyNodeState(id, { selected, status: data.status })
-
-  return (
-    <TopologyNodeCard
-      kind={data.kind}
-      hue={data.hue}
-      tone={data.tone}
-      status={state.status}
-      selected={state.selected}
-      dimmed={state.dimmed}
-      density={data.density ?? density}
-      className="cursor-pointer"
-    >
-      <TopologyNodeHandle type="target" />
-      {data.alerts ? (
-        <TopologyNodeCount
-          count={data.alerts > 99 ? '99+' : data.alerts}
-          hue={state.status === 'warning' ? 'peach' : 'coral'}
-          aria-label={`${data.alerts} 条告警`}
-        />
-      ) : null}
-      <TopologyNodeBody data={data} />
-      <TopologyNodeHandle type="source" />
-    </TopologyNodeCard>
-  )
-})
-```

@@ -1,0 +1,47 @@
+{
+  "title": "AiGuardrail",
+  "cnTitle": "AI 安全护栏",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "策略拦截、提示词注入告警与等宽敏感信息脱敏。",
+    "en": "Policy block alert, prompt injection warning, and monospace PII redaction."
+  },
+  "parts": [
+    "AiGuardrail",
+    "AiGuardrailHeader",
+    "AiGuardrailTitle",
+    "AiGuardrailDescription",
+    "AiGuardrailExcerpt",
+    "AiGuardrailActions",
+    "AiRedactedText"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-kind",
+      "zh": "拦截类型（policy | injection | pii）",
+      "en": "Interception type (policy | injection | pii)"
+    },
+    {
+      "attr": "data-revealed",
+      "zh": "脱敏文本已临时显示",
+      "en": "Present when redacted text is temporarily revealed"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "标记输入/输出触发的内容安全、PII 脱敏、越权拦截或合规审查结果",
+      "en": "Surface content-safety, PII redaction, permission-block, or compliance check results on inputs and outputs"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "alert",
+      "zh": "普通业务提示或系统告警横幅",
+      "en": "General business notices or system warning banners"
+    }
+  ]
+}

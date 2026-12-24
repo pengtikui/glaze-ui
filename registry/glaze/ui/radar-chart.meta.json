@@ -1,0 +1,54 @@
+{
+  "title": "RadarChart",
+  "cnTitle": "雷达图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "雷达图，可以对比两组数据。",
+    "en": "Radar chart for comparing multi-dimensional series."
+  },
+  "parts": [
+    "RadarChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "3–8 个固定维度的综合能力画像或多对象能力对比（模型评测、岗位画像）",
+      "en": "Multi-dimensional profiles or comparisons across 3–8 fixed dimensions (model benchmarks, skill profiles)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "bar-chart",
+      "zh": "维度超过 8 个或需要精确读取每个维度数值",
+      "en": "More than 8 dimensions or when exact per-dimension readings matter"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / ↑",
+      "zh": "读取并播报上一个数据点",
+      "en": "Move to and announce the previous data point"
+    },
+    {
+      "key": "→ / ↓",
+      "zh": "读取并播报下一个数据点",
+      "en": "Move to and announce the next data point"
+    },
+    {
+      "key": "Home / End",
+      "zh": "跳到首尾数据点",
+      "en": "Jump to the first or last data point"
+    },
+    {
+      "key": "Esc",
+      "zh": "清除当前读取的数据点，焦点留在图表上",
+      "en": "Clear the active data point and keep focus on the chart"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+    "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
+  }
+}

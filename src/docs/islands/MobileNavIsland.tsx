@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { List } from '@phosphor-icons/react'
+import { ListIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Drawer, DrawerBody, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
@@ -46,7 +46,7 @@ function MobileNav() {
         render={<Button variant="secondary" size="icon" className="bg-glaze-n0 lg:hidden" />}
         aria-label={ui.nav.openMenuAriaLabel}
       >
-        <List size={18} weight="bold" />
+        <ListIcon size={18} weight="bold" />
       </DrawerTrigger>
       <SiteDrawerContent>
         <DrawerHeader>

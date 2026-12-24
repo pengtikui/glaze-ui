@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useDirection } from '@base-ui/react/direction-provider'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { CaretDown, CaretLeft, CaretRight, CaretUp } from '@phosphor-icons/react'
+import { CaretDownIcon, CaretLeftIcon, CaretRightIcon, CaretUpIcon } from '@phosphor-icons/react'
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
@@ -318,7 +318,7 @@ export function CarouselPrevious({
   const { orientation, canScrollPrev, scrollPrev } = useCarousel()
   const direction = useDirection()
   const Icon =
-    orientation === 'vertical' ? CaretUp : direction === 'rtl' ? CaretRight : CaretLeft
+    orientation === 'vertical' ? CaretUpIcon : direction === 'rtl' ? CaretRightIcon : CaretLeftIcon
 
   return (
     <Button
@@ -347,7 +347,7 @@ export function CarouselNext({
   const { orientation, canScrollNext, scrollNext } = useCarousel()
   const direction = useDirection()
   const Icon =
-    orientation === 'vertical' ? CaretDown : direction === 'rtl' ? CaretLeft : CaretRight
+    orientation === 'vertical' ? CaretDownIcon : direction === 'rtl' ? CaretLeftIcon : CaretRightIcon
 
   return (
     <Button

@@ -1,0 +1,13 @@
+{
+  "code": "W57",
+  "componentName": "SwipeTransferCard",
+  "name": {
+    "zh": "转账确认",
+    "en": "Transfer Confirmation"
+  },
+  "slots": {
+    "zh": "收款人与账号 · 金额 · 滑动确认",
+    "en": "Recipient and account · amount · slide to confirm"
+  },
+  "domain": "finance"
+}

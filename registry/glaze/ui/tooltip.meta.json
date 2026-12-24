@@ -1,0 +1,71 @@
+{
+  "title": "Tooltip",
+  "cnTitle": "文字提示",
+  "category": "overlays",
+  "kind": "base-ui",
+  "baseUiSlug": "tooltip",
+  "baseUiPackage": "@base-ui/react/tooltip",
+  "description": {
+    "zh": "鼠标悬停时显示的简短提示。",
+    "en": "Brief label displayed on hover or focus."
+  },
+  "parts": [
+    "TooltipProvider",
+    "Tooltip",
+    "TooltipTrigger",
+    "TooltipContent"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-open",
+      "zh": "提示可见",
+      "en": "Present when the tooltip is visible"
+    },
+    {
+      "attr": "data-instant",
+      "zh": "连续悬停切换时跳过延迟",
+      "en": "Skips open delay when moving continuously between tooltips"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin"
+  ],
+  "whenToUse": [
+    {
+      "zh": "为纯图标按钮、截断文本或快捷键补充一行简短说明",
+      "en": "One-line label or shortcut hint for icon-only buttons or truncated text"
+    },
+    {
+      "zh": "内容只读，绝不在内部放链接或按钮",
+      "en": "Strictly read-only; never place links or buttons inside"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "popover",
+      "zh": "需要包含按钮、链接或表单控件",
+      "en": "Interactive content with buttons, links, or form controls"
+    },
+    {
+      "slug": "preview-card",
+      "zh": "悬停展示富媒体预览卡片",
+      "en": "Rich hover preview cards"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Tab",
+      "zh": "聚焦触发器时自动显示提示",
+      "en": "Show tooltip when the trigger receives focus"
+    },
+    {
+      "key": "Esc",
+      "zh": "立即隐藏提示",
+      "en": "Hide tooltip immediately"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

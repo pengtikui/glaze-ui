@@ -49,6 +49,38 @@ function SelectableSunburstDemo() {
   )
 }
 
+const EXPENSE_RINGS_CODE = `const data: SunburstNode[] = [
+  {
+    name: '居住',
+    children: [
+      { name: '房租', value: 4200 },
+      { name: '水电', value: 460 },
+      { name: '物业', value: 320 },
+    ],
+  },
+  {
+    name: '餐饮',
+    children: [
+      { name: '买菜', value: 1500 },
+      { name: '外卖', value: 980 },
+    ],
+  },
+  {
+    name: '出行',
+    children: [
+      { name: '地铁', value: 360 },
+      { name: '打车', value: 520 },
+    ],
+  },
+  {
+    name: '娱乐',
+    children: [
+      { name: '电影', value: 240 },
+      { name: '健身', value: 600 },
+    ],
+  },
+]`
+
 const demo: ComponentDemoGroup = {
   hero: {
     align: 'start',
@@ -60,7 +92,9 @@ const demo: ComponentDemoGroup = {
         valueFormatter={(v) => `¥${Number(v).toLocaleString('en-US')}`}
       />
     ),
-    code: `import { SunburstChart } from '@/components/ui/sunburst-chart'
+    code: `import { SunburstChart, type SunburstNode } from '@/components/ui/sunburst-chart'
+
+${EXPENSE_RINGS_CODE}
 
 export function Example() {
   return (
@@ -146,7 +180,9 @@ export function Example() {
           endAngle={180}
         />
       ),
-      code: `import { SunburstChart } from '@/components/ui/sunburst-chart'
+      code: `import { SunburstChart, type SunburstNode } from '@/components/ui/sunburst-chart'
+
+${EXPENSE_RINGS_CODE}
 
 export function Example() {
   return (
@@ -167,7 +203,9 @@ export function Example() {
       render: () => (
         <SunburstChart tone="ink" data={EXPENSE_RINGS} centerLabel="支出" />
       ),
-      code: `import { SunburstChart } from '@/components/ui/sunburst-chart'
+      code: `import { SunburstChart, type SunburstNode } from '@/components/ui/sunburst-chart'
+
+${EXPENSE_RINGS_CODE}
 
 export function Example() {
   return (
@@ -183,6 +221,8 @@ export function Example() {
       render: () => <SelectableSunburstDemo />,
       code: `import * as React from 'react'
 import { SunburstChart, type SunburstNode } from '@/components/ui/sunburst-chart'
+
+${EXPENSE_RINGS_CODE}
 
 const total = (node: SunburstNode): number =>
   node.children?.reduce((sum, child) => sum + total(child), 0) ?? node.value ?? 0

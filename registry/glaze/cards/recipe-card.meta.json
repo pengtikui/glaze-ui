@@ -1,0 +1,13 @@
+{
+  "code": "T38",
+  "componentName": "RecipeCard",
+  "name": {
+    "zh": "菜谱",
+    "en": "Recipe"
+  },
+  "slots": {
+    "zh": "成品图 · 人数换算 · 食材清单",
+    "en": "Picture · servings that scale amounts · ingredients"
+  },
+  "domain": "life"
+}

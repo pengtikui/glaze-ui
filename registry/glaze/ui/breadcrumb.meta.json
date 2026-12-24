@@ -1,0 +1,44 @@
+{
+  "title": "Breadcrumb",
+  "cnTitle": "面包屑",
+  "category": "navigation",
+  "kind": "primitive",
+  "description": {
+    "zh": "展示当前页面层级路径的导航条。",
+    "en": "Navigation trail showing the current page hierarchy."
+  },
+  "parts": [
+    "Breadcrumb",
+    "BreadcrumbList",
+    "BreadcrumbItem",
+    "BreadcrumbLink",
+    "BreadcrumbPage",
+    "BreadcrumbSeparator",
+    "BreadcrumbEllipsis"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "3 层及以上的深层目录、文件浏览器或设置子页，标明当前位置并支持快速回溯",
+      "en": "Hierarchies 3+ levels deep (folders, file browsers, nested settings) to show location and jump back up"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "tabs",
+      "zh": "同层级视图切换，而非父子层级路径",
+      "en": "Sibling views at the same hierarchy level"
+    },
+    {
+      "slug": "stepper",
+      "zh": "有先后顺序的线性流程步骤",
+      "en": "Sequential multi-step workflows"
+    },
+    {
+      "slug": "overflow-list",
+      "zh": "路径太长，要把中间几层收起来",
+      "en": "The path is too long and its middle levels should fold"
+    }
+  ]
+}

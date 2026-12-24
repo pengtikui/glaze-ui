@@ -1,0 +1,13 @@
+{
+  "code": "S38",
+  "componentName": "SavingsGoalCard",
+  "name": {
+    "zh": "储蓄目标",
+    "en": "Savings Goal"
+  },
+  "slots": {
+    "zh": "已存金额 · 目标占比 · 进度条 · 每月定投计划",
+    "en": "Saved amount · target percentage · progress bar · monthly contribution"
+  },
+  "domain": "finance"
+}

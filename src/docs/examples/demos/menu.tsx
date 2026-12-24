@@ -1,14 +1,14 @@
 import * as React from 'react'
 import {
-  Copy,
-  DownloadSimple,
-  Eye,
-  FolderPlus,
-  Gear,
-  PencilSimple,
-  ShareNetwork,
-  Sparkle,
-  Trash,
+  CopyIcon,
+  DownloadSimpleIcon,
+  EyeIcon,
+  FolderPlusIcon,
+  GearIcon,
+  PencilSimpleIcon,
+  ShareNetworkIcon,
+  SparkleIcon,
+  TrashIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -44,22 +44,22 @@ function MenuToastDemo() {
       <MenuTrigger render={<Button variant="primary">部署操作</Button>} />
       <MenuContent align="end">
         <MenuItem onClick={() => toast({ title: '已打开环境变量面板', status: 'info' })}>
-          <PencilSimple size={15} />
+          <PencilSimpleIcon size={15} />
           编辑环境变量
           <MenuShortcut>⌘E</MenuShortcut>
         </MenuItem>
         <MenuItem onClick={() => toast({ title: '已复制地址', status: 'normal' })}>
-          <Copy size={15} />
+          <CopyIcon size={15} />
           复制访问地址
           <MenuShortcut>⌘C</MenuShortcut>
         </MenuItem>
         <MenuItem disabled>
-          <Sparkle size={15} />
+          <SparkleIcon size={15} />
           回滚到上一版本
         </MenuItem>
         <MenuSeparator />
         <MenuItem variant="danger" onClick={() => toast({ title: '实例已销毁', status: 'error' })}>
-          <Trash size={15} />
+          <TrashIcon size={15} />
           销毁实例
         </MenuItem>
       </MenuContent>
@@ -111,12 +111,12 @@ function MenuSubmenuLinkDemo() {
       <MenuTrigger render={<Button variant="secondary">工作区菜单</Button>} />
       <MenuContent align="start">
         <MenuItem onClick={() => toast({ title: '已新建项目', status: 'normal' })}>
-          <FolderPlus size={15} />
+          <FolderPlusIcon size={15} />
           新建项目
         </MenuItem>
         <MenuSub>
           <MenuSubTrigger>
-            <ShareNetwork size={15} />
+            <ShareNetworkIcon size={15} />
             导出格式
           </MenuSubTrigger>
           <MenuSubContent>
@@ -127,7 +127,7 @@ function MenuSubmenuLinkDemo() {
         </MenuSub>
         <MenuSeparator />
         <MenuLinkItem href="#examples">
-          <Eye size={15} />
+          <EyeIcon size={15} />
           查看完整示例
         </MenuLinkItem>
       </MenuContent>
@@ -211,24 +211,24 @@ const demo: ComponentDemoGroup = {
         <MenuTrigger render={<Button variant="secondary">更多操作</Button>} />
         <MenuContent align="end">
           <MenuItem>
-            <Copy size={15} />
+            <CopyIcon size={15} />
             复制配置
             <MenuShortcut>⌘C</MenuShortcut>
           </MenuItem>
           <MenuItem>
-            <DownloadSimple size={15} />
+            <DownloadSimpleIcon size={15} />
             导出 JSON
             <MenuShortcut>⌘E</MenuShortcut>
           </MenuItem>
           <MenuSeparator />
           <MenuItem variant="danger">
-            <Trash size={15} />
+            <TrashIcon size={15} />
             销毁实例
           </MenuItem>
         </MenuContent>
       </Menu>
     ),
-    code: `import { Copy, DownloadSimple, Trash } from '@phosphor-icons/react'
+    code: `import { CopyIcon, DownloadSimpleIcon, TrashIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Menu,
@@ -245,18 +245,18 @@ export function Example() {
       <MenuTrigger render={<Button variant="secondary">更多操作</Button>} />
       <MenuContent align="end">
         <MenuItem>
-          <Copy size={15} />
+          <CopyIcon size={15} />
           复制配置
           <MenuShortcut>⌘C</MenuShortcut>
         </MenuItem>
         <MenuItem>
-          <DownloadSimple size={15} />
+          <DownloadSimpleIcon size={15} />
           导出 JSON
           <MenuShortcut>⌘E</MenuShortcut>
         </MenuItem>
         <MenuSeparator />
         <MenuItem variant="danger">
-          <Trash size={15} />
+          <TrashIcon size={15} />
           销毁实例
         </MenuItem>
       </MenuContent>
@@ -270,7 +270,7 @@ export function Example() {
       title: '回调与禁用',
       minHeight: 160,
       render: () => <MenuToastDemo />,
-      code: `import { Copy, Sparkle, Trash } from '@phosphor-icons/react'
+      code: `import { CopyIcon, SparkleIcon, TrashIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { useToast } from '@/components/ui/toast'
@@ -282,16 +282,16 @@ export function Example() {
       <MenuTrigger render={<Button>部署操作</Button>} />
       <MenuContent align="end">
         <MenuItem onClick={() => toast({ title: '已复制地址', status: 'normal' })}>
-          <Copy size={15} />
+          <CopyIcon size={15} />
           复制访问地址
         </MenuItem>
         <MenuItem disabled>
-          <Sparkle size={15} />
+          <SparkleIcon size={15} />
           回滚到上一版本
         </MenuItem>
         <MenuSeparator />
         <MenuItem variant="danger" onClick={() => toast({ title: '实例已销毁', status: 'error' })}>
-          <Trash size={15} />
+          <TrashIcon size={15} />
           销毁实例
         </MenuItem>
       </MenuContent>
@@ -310,11 +310,11 @@ export function Example() {
             <MenuTrigger render={<Button variant="secondary" size="sm">下方左对齐</Button>} />
             <MenuContent side="bottom" align="start">
               <MenuItem>
-                <FolderPlus size={15} />
+                <FolderPlusIcon size={15} />
                 新建目录
               </MenuItem>
               <MenuItem>
-                <PencilSimple size={15} />
+                <PencilSimpleIcon size={15} />
                 重命名
               </MenuItem>
             </MenuContent>
@@ -323,11 +323,11 @@ export function Example() {
             <MenuTrigger render={<Button variant="secondary" size="sm">上方居中</Button>} />
             <MenuContent side="top" align="center">
               <MenuItem>
-                <Copy size={15} />
+                <CopyIcon size={15} />
                 复制配置
               </MenuItem>
               <MenuItem>
-                <ShareNetwork size={15} />
+                <ShareNetworkIcon size={15} />
                 分享链接
               </MenuItem>
             </MenuContent>
@@ -336,11 +336,11 @@ export function Example() {
             <MenuTrigger render={<Button variant="secondary" size="sm">右侧展开</Button>} />
             <MenuContent side="right" align="start">
               <MenuItem>
-                <Eye size={15} />
+                <EyeIcon size={15} />
                 查看详情
               </MenuItem>
               <MenuItem>
-                <Gear size={15} />
+                <GearIcon size={15} />
                 系统设置
               </MenuItem>
             </MenuContent>
@@ -431,7 +431,7 @@ export function Example() {
       description: 'MenuSub / MenuSubTrigger / MenuSubContent 构建嵌套菜单；MenuLinkItem 渲染链接导航项。',
       minHeight: 160,
       render: () => <MenuSubmenuLinkDemo />,
-      code: `import { Eye, FolderPlus, ShareNetwork } from '@phosphor-icons/react'
+      code: `import { EyeIcon, FolderPlusIcon, ShareNetworkIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Menu,
@@ -450,9 +450,9 @@ export function Example() {
     <Menu>
       <MenuTrigger render={<Button variant="secondary">工作区菜单</Button>} />
       <MenuContent align="start">
-        <MenuItem><FolderPlus size={15} />新建项目</MenuItem>
+        <MenuItem><FolderPlusIcon size={15} />新建项目</MenuItem>
         <MenuSub>
-          <MenuSubTrigger><ShareNetwork size={15} />导出格式</MenuSubTrigger>
+          <MenuSubTrigger><ShareNetworkIcon size={15} />导出格式</MenuSubTrigger>
           <MenuSubContent>
             <MenuItem>导出为 CSV</MenuItem>
             <MenuItem>导出为 JSON</MenuItem>
@@ -460,7 +460,7 @@ export function Example() {
           </MenuSubContent>
         </MenuSub>
         <MenuSeparator />
-        <MenuLinkItem href="#examples"><Eye size={15} />查看完整示例</MenuLinkItem>
+        <MenuLinkItem href="#examples"><EyeIcon size={15} />查看完整示例</MenuLinkItem>
       </MenuContent>
     </Menu>
   )

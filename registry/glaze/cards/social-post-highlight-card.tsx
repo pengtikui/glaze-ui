@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { ArrowUpRight, BookmarkSimple, ChatCircle, Eye, Heart, PushPin, Repeat } from '@phosphor-icons/react'
+import { ArrowUpRightIcon, BookmarkSimpleIcon, ChatCircleIcon, EyeIcon, HeartIcon, PushPinIcon, RepeatIcon } from '@phosphor-icons/react'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
@@ -21,9 +21,9 @@ export interface SocialPostHighlightCardProps extends Omit<CardTileProps, 'conte
   pinned?: boolean
   /** Initial like count */
   likes: number
-  /** Comment count text */
+  /** Comment count text; omit to hide it */
   replies?: string
-  /** Repost count text */
+  /** Repost count text; omit to hide it */
   reposts?: string
   /** View count text */
   views?: string
@@ -43,8 +43,8 @@ export function SocialPostHighlightCard({
   content,
   pinned = true,
   likes,
-  replies = '64',
-  reposts = '128',
+  replies,
+  reposts,
   views,
   href,
   onLikeChange,
@@ -77,8 +77,8 @@ export function SocialPostHighlightCard({
         <div className="flex min-w-0 items-center gap-2.5">
           <SocialPlatformBadge platform={platform} size="sm" />
           <div className="flex min-w-0 items-baseline gap-1.5">
-            <span className="truncate text-[14px] font-bold">{author}</span>
-            <span className="truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
+            <span className="truncate text-sm font-semibold">{author}</span>
+            <span className="truncate font-glaze-mono text-xs" style={{ color: theme.soft }}>
               {handle} · {timestamp}
             </span>
           </div>
@@ -87,10 +87,10 @@ export function SocialPostHighlightCard({
         <div className="flex shrink-0 items-center gap-1.5">
           {pinned && (
             <span
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium"
               style={{ backgroundColor: chipBg, color: theme.soft }}
             >
-              <PushPin size={14} weight="fill" />
+              <PushPinIcon size={14} weight="fill" />
               <span>置顶</span>
             </span>
           )}
@@ -103,13 +103,13 @@ export function SocialPostHighlightCard({
               className="inline-flex h-7 w-7 items-center justify-center rounded-full glaze-focus"
               style={{ backgroundColor: chipBg, color: theme.ink }}
             >
-              <ArrowUpRight size={14} weight="bold" />
+              <ArrowUpRightIcon size={14} weight="bold" />
             </a>
           )}
         </div>
       </div>
 
-      <p className="m-0 line-clamp-2 text-[14px] leading-relaxed font-medium" style={{ color: theme.ink }}>
+      <p className="m-0 line-clamp-2 text-sm leading-relaxed font-medium" style={{ color: theme.ink }}>
         {content}
       </p>
 
@@ -119,7 +119,7 @@ export function SocialPostHighlightCard({
             type="button"
             onClick={toggleLike}
             aria-pressed={liked}
-            className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-[12px] font-semibold glaze-focus ${PRESS_CLASS}`}
+            className={`glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-xs font-medium glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: liked
                 ? theme.dark
@@ -133,47 +133,51 @@ export function SocialPostHighlightCard({
                 : theme.soft,
             }}
           >
-            <Heart size={14} weight={liked ? 'fill' : 'bold'} />
+            <HeartIcon size={14} weight={liked ? 'fill' : 'bold'} />
             <span className="tabular-nums">{displayLikes.toLocaleString()}</span>
           </button>
 
-          <span
-            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-[12px] font-semibold"
-            style={{ backgroundColor: chipBg, color: theme.soft }}
-          >
-            <ChatCircle size={14} weight="bold" />
-            <span>{replies}</span>
-          </span>
+          {replies && (
+            <span
+              className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-xs font-medium"
+              style={{ backgroundColor: chipBg, color: theme.soft }}
+            >
+              <ChatCircleIcon size={14} weight="bold" />
+              <span>{replies}</span>
+            </span>
+          )}
 
-          <span
-            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-[12px] font-semibold"
-            style={{ backgroundColor: chipBg, color: theme.soft }}
-          >
-            <Repeat size={14} weight="bold" />
-            <span>{reposts}</span>
-          </span>
+          {reposts && (
+            <span
+              className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-xs font-medium"
+              style={{ backgroundColor: chipBg, color: theme.soft }}
+            >
+              <RepeatIcon size={14} weight="bold" />
+              <span>{reposts}</span>
+            </span>
+          )}
 
           <button
             type="button"
             onClick={() => setSaved((s) => !s)}
             aria-pressed={saved}
             aria-label={saved ? '取消收藏动态' : '收藏动态'}
-            className={`inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
+            className={`glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: saved ? HUE_PALETTES.peach[100] : chipBg,
               color: saved ? HUE_PALETTES.peach[700] : theme.soft,
             }}
           >
-            <BookmarkSimple size={14} weight={saved ? 'fill' : 'bold'} />
+            <BookmarkSimpleIcon size={14} weight={saved ? 'fill' : 'bold'} />
           </button>
         </div>
 
         {views && (
           <span
-            className="inline-flex items-center gap-1 font-glaze-mono text-[12px] font-semibold"
+            className="inline-flex items-center gap-1 font-glaze-mono text-xs font-medium"
             style={{ color: theme.soft }}
           >
-            <Eye size={14} weight="bold" />
+            <EyeIcon size={14} weight="bold" />
             <span>{views}</span>
           </span>
         )}

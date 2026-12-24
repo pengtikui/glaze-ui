@@ -1,0 +1,13 @@
+{
+  "code": "T7",
+  "componentName": "ScheduleAgendaCard",
+  "name": {
+    "zh": "今日日程",
+    "en": "Daily Agenda"
+  },
+  "slots": {
+    "zh": "色条 · 时间 · 会议地点",
+    "en": "Color markers · time slots · meeting locations"
+  },
+  "domain": "workspace"
+}

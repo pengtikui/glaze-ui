@@ -1,0 +1,59 @@
+{
+  "title": "AreaChart",
+  "cnTitle": "面积图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "面积图，含堆叠、河流图、数值区间和缩放联动。",
+    "en": "Area chart with stacking, streams, value ranges, colors by sign, a range slider, drag to zoom, and synced charts."
+  },
+  "parts": [
+    "AreaChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "展示随时间变化的累计量、流量规模或堆叠构成趋势，支持事件标注线（annotations）",
+      "en": "Cumulative totals, traffic volume, or stacked composition over time with optional event annotations"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "line-chart",
+      "zh": "多条指标线交叉频繁，填充面积会造成遮挡",
+      "en": "Frequently crossing series where filled areas would obscure values"
+    },
+    {
+      "slug": "bar-chart",
+      "zh": "强调每个离散周期的独立数值高低",
+      "en": "Comparing standalone values for each discrete period"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / ↑",
+      "zh": "读取并播报上一个数据点",
+      "en": "Move to and announce the previous data point"
+    },
+    {
+      "key": "→ / ↓",
+      "zh": "读取并播报下一个数据点",
+      "en": "Move to and announce the next data point"
+    },
+    {
+      "key": "Home / End",
+      "zh": "跳到首尾数据点",
+      "en": "Jump to the first or last data point"
+    },
+    {
+      "key": "Esc",
+      "zh": "清除当前读取的数据点，焦点留在图表上",
+      "en": "Clear the active data point and keep focus on the chart"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+    "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
+  }
+}

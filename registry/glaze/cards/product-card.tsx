@@ -1,11 +1,12 @@
 import * as React from 'react'
-import { Heart, Star } from '@phosphor-icons/react'
+import { HeartIcon, StarIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface ProductCardProps extends CardTileProps {
+  /** Name of the product */
   name: string
   /** Price with its currency */
   price: string
@@ -15,7 +16,9 @@ export interface ProductCardProps extends CardTileProps {
   rating?: { score: number; count: string }
   /** Picture per color; the area behind it follows the color */
   colors: ProductColor[]
+  /** Called with the selected color when the add to cart button is clicked */
   onAddToCart?: (color: ProductColor) => void
+  /** Called with the new state when the favorite button is toggled */
   onFavoriteChange?: (favorite: boolean) => void
 }
 
@@ -62,7 +65,7 @@ export function ProductCard({
             onFavoriteChange?.(!favorite)
           }}
         >
-          <Heart
+          <HeartIcon
             size={18}
             weight={favorite ? 'fill' : 'regular'}
             style={favorite ? { color: HUE_PALETTES.coral[500] } : undefined}
@@ -75,7 +78,7 @@ export function ProductCard({
           <span className="line-clamp-2 text-base font-semibold">{name}</span>
           {rating && (
             <span className="flex shrink-0 items-center gap-1 text-sm text-(--tile-soft)">
-              <Star size={14} weight="fill" style={{ color: HUE_PALETTES.lemon[500] }} aria-hidden />
+              <StarIcon size={14} weight="fill" style={{ color: HUE_PALETTES.lemon[500] }} aria-hidden />
               {rating.score} ({rating.count})
             </span>
           )}

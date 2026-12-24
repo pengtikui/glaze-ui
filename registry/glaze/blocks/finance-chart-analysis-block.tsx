@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { BellRinging, ChartBar, GridFour, MagnifyingGlassMinus, MagnifyingGlassPlus, X } from '@phosphor-icons/react'
+import { BellRingingIcon, ChartBarIcon, GridFourIcon, MagnifyingGlassMinusIcon, MagnifyingGlassPlusIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CandlestickChart, type CandlestickPoint } from '@/components/ui/candlestick-chart'
 import {
@@ -13,20 +13,33 @@ import {
 } from '@/components/ui/menubar'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Toolbar, ToolbarButton, ToolbarSeparator } from '@/components/ui/toolbar'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import { TREND_HUES, type Hue } from '@/lib/tokens'
 
+export type FinanceChartAnalysisBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'drag' | 'keyboard'>
+
 export interface FinanceChartAnalysisBlockProps extends React.ComponentProps<'section'> {
+  /** Symbols in the tab strip, each with its candles per interval */
   symbols?: ChartSymbol[]
   /** Symbol shown first */
   defaultSymbol?: string
-  /** Called with a symbol's alert prices when one is added, moved, or removed */
-  onAlertsChange?: (code: string, prices: number[]) => void
+  /** Alert prices keyed by symbol code; pass it together with onAlertsChange to control them */
+  alerts?: Record<string, number[]>
+  /** Alert prices the block starts with when it manages them itself */
+  defaultAlerts?: Record<string, number[]>
+  /** Called with the alert prices of every symbol when one is added, moved, or removed */
+  onAlertsChange?: (
+    alerts: Record<string, number[]>,
+    eventDetails: FinanceChartAnalysisBlockChangeEventDetails,
+  ) => void
 }
 
 export type ChartInterval = 'hour' | 'day' | 'week'
 
 export interface ChartSymbol {
+  /** Ticker code; identifies the symbol */
   code: string
+  /** Display name */
   name: string
   /** Candles per interval, oldest first; the last one is the current price */
   candles: Record<ChartInterval, CandlestickPoint[]>
@@ -104,6 +117,8 @@ const signed = (value: number) => `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`
 export function FinanceChartAnalysisBlock({
   symbols = DEFAULT_SYMBOLS,
   defaultSymbol = symbols[0]?.code,
+  alerts: alertsProp,
+  defaultAlerts,
   onAlertsChange,
   className,
   ...props
@@ -118,9 +133,12 @@ export function FinanceChartAnalysisBlock({
   const all = symbol.candles[interval]
   const last = all.at(-1)!
   const change = changeOf(all)
-  const [alerts, setAlerts] = React.useState<Record<string, number[]>>(() => ({
-    [symbol.code]: [Number((last.close * 1.04).toFixed(2))],
-  }))
+  // Without alerts from outside, the first symbol starts with one alert a little above its price
+  const [alerts, setAlerts] = useControllableState<Record<string, number[]>, FinanceChartAnalysisBlockChangeEventDetails>(
+    alertsProp,
+    defaultAlerts ?? { [symbol.code]: [Number((last.close * 1.04).toFixed(2))] },
+    onAlertsChange,
+  )
   const prices = alerts[symbol.code] ?? []
 
   const visible = React.useMemo(() => all.slice(-VISIBLE[zoom]!), [all, zoom])
@@ -133,11 +151,13 @@ export function FinanceChartAnalysisBlock({
   const bottom = low - span * (showVolume ? 0.34 : 0.06)
   const top = high + span * 0.06
 
-  const saveAlerts = (next: number[]) => {
-    setAlerts((current) => ({ ...current, [symbol.code]: next }))
-    onAlertsChange?.(symbol.code, next)
-  }
-  const addAlert = () => saveAlerts([...prices, Number((low + span * (0.8 - (prices.length % 4) * 0.16)).toFixed(2))])
+  const saveAlerts = (next: number[], eventDetails: FinanceChartAnalysisBlockChangeEventDetails) =>
+    setAlerts({ ...alerts, [symbol.code]: next }, eventDetails)
+  const addAlert = (event: React.MouseEvent) =>
+    saveAlerts(
+      [...prices, Number((low + span * (0.8 - (prices.length % 4) * 0.16)).toFixed(2))],
+      createChangeEventDetails('item-press', event),
+    )
   const toggleAverage = (period: number) =>
     setAverages((current) => (current.includes(period) ? current.filter((item) => item !== period) : [...current, period]))
 
@@ -219,7 +239,10 @@ export function FinanceChartAnalysisBlock({
               <MenubarContent>
                 <MenubarItem onClick={addAlert}>添加提醒</MenubarItem>
                 <MenubarSeparator />
-                <MenubarItem disabled={!prices.length} onClick={() => saveAlerts([])}>
+                <MenubarItem
+                  disabled={!prices.length}
+                  onClick={(event) => saveAlerts([], createChangeEventDetails('item-press', event))}
+                >
                   全部删除
                 </MenubarItem>
               </MenubarContent>
@@ -235,7 +258,7 @@ export function FinanceChartAnalysisBlock({
           className="ml-2 flex-col flex-nowrap self-start rounded-overlay p-1 sm:ml-3"
         >
           <ToolbarButton aria-label="添加提醒" className="w-8 px-0" onClick={addAlert}>
-            <BellRinging size={18} />
+            <BellRingingIcon size={18} />
           </ToolbarButton>
           <ToolbarSeparator className="mx-0 my-1 h-px w-4" />
           {AVERAGES.map(({ period }) => (
@@ -251,14 +274,14 @@ export function FinanceChartAnalysisBlock({
           ))}
           <ToolbarSeparator className="mx-0 my-1 h-px w-4" />
           <ToolbarButton aria-label="成交量" aria-pressed={showVolume} className="w-8 px-0" onClick={() => setShowVolume(!showVolume)}>
-            <ChartBar size={18} />
+            <ChartBarIcon size={18} />
           </ToolbarButton>
           <ToolbarButton aria-label="网格" aria-pressed={showGrid} className="w-8 px-0" onClick={() => setShowGrid(!showGrid)}>
-            <GridFour size={18} />
+            <GridFourIcon size={18} />
           </ToolbarButton>
           <ToolbarSeparator className="mx-0 my-1 h-px w-4" />
           <ToolbarButton aria-label="放大" disabled={zoom === 0} className="w-8 px-0" onClick={() => setZoom(zoom - 1)}>
-            <MagnifyingGlassPlus size={18} />
+            <MagnifyingGlassPlusIcon size={18} />
           </ToolbarButton>
           <ToolbarButton
             aria-label="缩小"
@@ -266,7 +289,7 @@ export function FinanceChartAnalysisBlock({
             className="w-8 px-0"
             onClick={() => setZoom(zoom + 1)}
           >
-            <MagnifyingGlassMinus size={18} />
+            <MagnifyingGlassMinusIcon size={18} />
           </ToolbarButton>
         </Toolbar>
 
@@ -286,8 +309,18 @@ export function FinanceChartAnalysisBlock({
                   key={i}
                   price={price}
                   range={[bottom, top]}
-                  onPriceChange={(next) => saveAlerts(prices.map((item, j) => (j === i ? next : item)))}
-                  onRemove={() => saveAlerts(prices.filter((_, j) => j !== i))}
+                  onPriceChange={(next, eventDetails) =>
+                    saveAlerts(
+                      prices.map((item, j) => (j === i ? next : item)),
+                      eventDetails,
+                    )
+                  }
+                  onRemove={(event) =>
+                    saveAlerts(
+                      prices.filter((_, j) => j !== i),
+                      createChangeEventDetails('item-press', event),
+                    )
+                  }
                 />
               ) : null,
             )}
@@ -311,30 +344,33 @@ interface AlertLineProps {
   price: number
   /** Prices at the bottom and top edge of the plot */
   range: [number, number]
-  onPriceChange: (price: number) => void
-  onRemove: () => void
+  onPriceChange: (price: number, eventDetails: FinanceChartAnalysisBlockChangeEventDetails) => void
+  onRemove: (event: React.MouseEvent) => void
 }
 
 /** Alert price drawn over the chart; drag the label or use the arrow keys to move it. */
 function AlertLine({ price, range: [bottom, top], onPriceChange, onRemove }: AlertLineProps) {
   const lineRef = React.useRef<HTMLDivElement>(null)
+  // While dragged the line follows the pointer on its own; the price is saved once, on release
+  const [draft, setDraft] = React.useState<number | null>(null)
+  const shown = draft ?? price
   const step = (top - bottom) / 200
-  const move = (value: number) => onPriceChange(Number(Math.min(top - step, Math.max(bottom + step, value)).toFixed(2)))
+  const clamp = (value: number) => Number(Math.min(top - step, Math.max(bottom + step, value)).toFixed(2))
 
   return (
     <div
       ref={lineRef}
       className="absolute inset-x-0 flex h-0 items-center justify-end border-t border-dashed border-glaze-lemon-500"
-      style={{ top: `${(((top - price) / (top - bottom)) * 100).toFixed(2)}%` }}
+      style={{ top: `${(((top - shown) / (top - bottom)) * 100).toFixed(2)}%` }}
     >
       <span className="pointer-events-auto flex items-center rounded-full bg-glaze-lemon-300 text-xs font-medium text-glaze-lemon-900">
         <button
           type="button"
           aria-label="删除提醒"
           onClick={onRemove}
-          className="flex size-7 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+          className="glaze-hit-area [--glaze-hit-size:32px] flex size-7 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
         >
-          <X size={12} weight="bold" />
+          <XIcon size={12} weight="bold" />
         </button>
         <span
           role="slider"
@@ -343,22 +379,28 @@ function AlertLine({ price, range: [bottom, top], onPriceChange, onRemove }: Ale
           aria-orientation="vertical"
           aria-valuemin={Number(bottom.toFixed(2))}
           aria-valuemax={Number(top.toFixed(2))}
-          aria-valuenow={price}
+          aria-valuenow={shown}
           className="cursor-ns-resize touch-none rounded-full py-1.5 pr-3 tabular-nums outline-none select-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
           onPointerMove={(event) => {
             const plot = lineRef.current?.parentElement?.getBoundingClientRect()
             if (!plot || !event.currentTarget.hasPointerCapture(event.pointerId)) return
-            move(top - ((event.clientY - plot.top) / plot.height) * (top - bottom))
+            setDraft(clamp(top - ((event.clientY - plot.top) / plot.height) * (top - bottom)))
           }}
+          onPointerUp={(event) => {
+            if (draft === null) return
+            setDraft(null)
+            onPriceChange(draft, createChangeEventDetails('drag', event))
+          }}
+          onPointerCancel={() => setDraft(null)}
           onKeyDown={(event) => {
             const by = { ArrowUp: step, ArrowDown: -step, PageUp: step * 10, PageDown: -step * 10 }[event.key]
             if (!by) return
             event.preventDefault()
-            move(price + by)
+            onPriceChange(clamp(price + by), createChangeEventDetails('keyboard', event))
           }}
         >
-          {price.toFixed(2)}
+          {shown.toFixed(2)}
         </span>
       </span>
     </div>

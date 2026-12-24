@@ -2,18 +2,18 @@ import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import {
-  CheckCircle,
-  CloudArrowUp,
-  File as FileIcon,
-  FileArchive,
-  FileAudio,
-  FileCode,
-  FileImage,
-  FilePdf,
-  FileText,
-  FileVideo,
-  WarningCircle,
-  X,
+  CheckCircleIcon,
+  CloudArrowUpIcon,
+  FileIcon,
+  FileArchiveIcon,
+  FileAudioIcon,
+  FileCodeIcon,
+  FileImageIcon,
+  FilePdfIcon,
+  FileTextIcon,
+  FileVideoIcon,
+  WarningCircleIcon,
+  XIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
@@ -310,7 +310,7 @@ export function FileUploadDropzone({
       {children ?? (
         <>
           <ItemIcon hue={isDragging ? 'accent' : 'sky'} size="md" className="h-10 w-10">
-            <CloudArrowUp weight="duotone" />
+            <CloudArrowUpIcon weight="duotone" />
           </ItemIcon>
           <div className="flex flex-col gap-0.5">
             <span className="font-glaze-display text-sm font-semibold text-glaze-n900">
@@ -412,20 +412,20 @@ export function FileUploadItem({
 function getFileVisual(file: File): { hue: Hue; icon: React.ReactNode } {
   const type = file.type.toLowerCase()
   const name = file.name.toLowerCase()
-  if (type.startsWith('image/')) return { hue: 'lilac', icon: <FileImage weight="duotone" /> }
-  if (type.startsWith('video/')) return { hue: 'rose', icon: <FileVideo weight="duotone" /> }
-  if (type.startsWith('audio/')) return { hue: 'aqua', icon: <FileAudio weight="duotone" /> }
+  if (type.startsWith('image/')) return { hue: 'lilac', icon: <FileImageIcon weight="duotone" /> }
+  if (type.startsWith('video/')) return { hue: 'rose', icon: <FileVideoIcon weight="duotone" /> }
+  if (type.startsWith('audio/')) return { hue: 'aqua', icon: <FileAudioIcon weight="duotone" /> }
   if (type === 'application/pdf' || name.endsWith('.pdf')) {
-    return { hue: 'coral', icon: <FilePdf weight="duotone" /> }
+    return { hue: 'coral', icon: <FilePdfIcon weight="duotone" /> }
   }
   if (/\.(zip|tar|gz|rar|7z)$/.test(name)) {
-    return { hue: 'peach', icon: <FileArchive weight="duotone" /> }
+    return { hue: 'peach', icon: <FileArchiveIcon weight="duotone" /> }
   }
   if (/\.(ts|tsx|js|jsx|json|css|html|py|go|rs|md)$/.test(name)) {
-    return { hue: 'periwinkle', icon: <FileCode weight="duotone" /> }
+    return { hue: 'periwinkle', icon: <FileCodeIcon weight="duotone" /> }
   }
   if (type.startsWith('text/') || /\.(txt|csv|doc|docx)$/.test(name)) {
-    return { hue: 'sky', icon: <FileText weight="duotone" /> }
+    return { hue: 'sky', icon: <FileTextIcon weight="duotone" /> }
   }
   return { hue: 'sky', icon: <FileIcon weight="duotone" /> }
 }
@@ -487,10 +487,10 @@ export function FileUploadItemMetadata({ className, ...props }: React.ComponentP
       <div className="flex items-center gap-1.5">
         <span className="truncate text-sm font-semibold text-glaze-n900">{file.name}</span>
         {status === 'done' && (
-          <CheckCircle size={15} weight="fill" className="shrink-0 text-glaze-mint-500" />
+          <CheckCircleIcon size={15} weight="fill" className="shrink-0 text-glaze-mint-500" />
         )}
         {status === 'error' && (
-          <WarningCircle size={15} weight="fill" className="shrink-0 text-glaze-coral-500" />
+          <WarningCircleIcon size={15} weight="fill" className="shrink-0 text-glaze-coral-500" />
         )}
       </div>
       <span
@@ -548,7 +548,7 @@ export function FileUploadItemDelete({
         props,
       )}
     >
-      {children ?? <X size={14} weight="bold" />}
+      {children ?? <XIcon size={14} weight="bold" />}
     </button>
   )
 }

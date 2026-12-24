@@ -1,0 +1,48 @@
+{
+  "title": "AiSuggestions",
+  "cnTitle": "建议与任务队列",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "快捷提问建议和任务队列。",
+    "en": "Quick prompt suggestion chips and pending task queue."
+  },
+  "parts": [
+    "AiSuggestions",
+    "AiSuggestion",
+    "AiQueue"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-layout",
+      "zh": "建议排列方式（wrap | scroll）",
+      "en": "Suggestion layout mode (wrap | scroll)"
+    },
+    {
+      "attr": "data-variant",
+      "zh": "建议样式（neutral | tinted）",
+      "en": "Suggestion style (neutral | tinted)"
+    },
+    {
+      "attr": "data-status",
+      "zh": "队列任务状态（pending | running | completed）",
+      "en": "Queued task status (pending | running | completed)"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "空对话开场引导、回答后的下一步快捷追问，或排队中的待执行任务条",
+      "en": "Empty-chat starter prompts, quick follow-up chips after a reply, or queued upcoming tasks"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "ai-clarifying-question",
+      "zh": "需要用户在多个明确约束项里做出选择后才能继续",
+      "en": "Blocking structured choices required before the agent can proceed"
+    }
+  ]
+}

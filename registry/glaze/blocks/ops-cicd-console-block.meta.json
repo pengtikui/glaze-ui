@@ -1,0 +1,27 @@
+{
+  "exportName": "OpsCicdConsoleBlock",
+  "title": {
+    "zh": "CI/CD 流水线控制台",
+    "en": "CI/CD Pipeline Console"
+  },
+  "category": "ops",
+  "tone": "sky",
+  "description": {
+    "zh": "多阶段构建部署链条联动 JSON 载荷检视与一键重跑。",
+    "en": "Multi-stage build and deploy pipeline synced with a JSON payload inspector and rerun trigger."
+  },
+  "highlights": [
+    {
+      "zh": "点击流水线阶段动态切换日志载荷",
+      "en": "Clicking a pipeline stage switches the inspected JSON payload"
+    },
+    {
+      "zh": "配套部署状态与构建耗时指标",
+      "en": "Paired with deployment status and build duration metrics"
+    },
+    {
+      "zh": "一键触发重跑流水线",
+      "en": "One-click pipeline rerun trigger"
+    }
+  ]
+}

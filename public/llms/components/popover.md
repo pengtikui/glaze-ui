@@ -2,18 +2,181 @@
 
 > Floating panel triggered on click for forms and quick actions.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/popover`
+- Import from: `@/components/ui/popover`
+- Exports: `Popover`, `PopoverTrigger`, `PopoverClose`, `PopoverContent`, `PopoverHeader`, `PopoverTitle`, `PopoverDescription`
+- Built on: `@base-ui/react/popover` ([Base UI docs](https://base-ui.com/react/components/popover.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/popover.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/popover-demo.json
 
-```bash
-npx shadcn@latest add @glaze/popover
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
+import {
+  Popover,
+  PopoverContent,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+
+export function Example() {
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button variant="secondary">Filters</Button>} />
+      <PopoverContent>
+        <PopoverHeader>
+          <PopoverTitle>Filter by region</PopoverTitle>
+        </PopoverHeader>
+        <div className="flex flex-col gap-2 pt-2">
+          <label className="flex items-center gap-2.5 text-sm font-medium">
+            <Checkbox defaultChecked />
+            US East cluster
+          </label>
+          <label className="flex items-center gap-2.5 text-sm font-medium">
+            <Checkbox defaultChecked />
+            APAC edge
+          </label>
+        </div>
+      </PopoverContent>
+    </Popover>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/popover.json`
-- **Import Path**: `@/components/ui/popover`
-- **Exports**: `Popover`, `PopoverTrigger`, `PopoverClose`, `PopoverContent`, `PopoverHeader`, `PopoverTitle`, `PopoverDescription`
-- **Base UI Primitive**: `@base-ui/react/popover` ([Base UI Docs](https://base-ui.com/react/components/popover))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Quick controls
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'
+
+export function Example() {
+  const [rate, setRate] = React.useState(60)
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button variant="soft">Sample rate {rate}%</Button>} />
+      <PopoverContent>
+        <PopoverHeader>
+          <PopoverTitle>Trace sampling</PopoverTitle>
+          <PopoverDescription>Changes apply immediately</PopoverDescription>
+        </PopoverHeader>
+        <div className="w-60 pt-2">
+          <Slider value={rate} onValueChange={(v) => setRate(Number(v))}>
+            <div className="flex items-center justify-between">
+              <SliderLabel>Sample ratio</SliderLabel>
+              <SliderValue>{([value]) => `${value}%`}</SliderValue>
+            </div>
+            <SliderControl />
+          </Slider>
+        </div>
+      </PopoverContent>
+    </Popover>
+  )
+}
+```
+
+### Placements
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  Popover,
+  PopoverContent,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+
+export function Example() {
+  return (
+    <div className="flex gap-2">
+      <Popover>
+        <PopoverTrigger render={<Button size="sm">Top</Button>} />
+        <PopoverContent side="top">
+          <PopoverHeader>
+            <PopoverTitle>Top</PopoverTitle>
+          </PopoverHeader>
+        </PopoverContent>
+      </Popover>
+      <Popover>
+        <PopoverTrigger render={<Button size="sm">Right</Button>} />
+        <PopoverContent side="right">
+          <PopoverHeader>
+            <PopoverTitle>Right</PopoverTitle>
+          </PopoverHeader>
+        </PopoverContent>
+      </Popover>
+      <Popover>
+        <PopoverTrigger render={<Button size="sm">Bottom</Button>} />
+        <PopoverContent side="bottom">
+          <PopoverHeader>
+            <PopoverTitle>Bottom</PopoverTitle>
+          </PopoverHeader>
+        </PopoverContent>
+      </Popover>
+      <Popover>
+        <PopoverTrigger render={<Button size="sm">Left</Button>} />
+        <PopoverContent side="left">
+          <PopoverHeader>
+            <PopoverTitle>Left</PopoverTitle>
+          </PopoverHeader>
+        </PopoverContent>
+      </Popover>
+    </div>
+  )
+}
+```
+
+### Close button and alignment
+
+Compose PopoverClose with a button to dismiss; align and sideOffset control alignment and spacing.
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+
+export function Example() {
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button variant="secondary">Edit tags</Button>} />
+      <PopoverContent align="start" sideOffset={12} className="w-72">
+        <PopoverHeader>
+          <PopoverTitle>Add cluster tag</PopoverTitle>
+          <PopoverDescription>Used for billing and alert routing</PopoverDescription>
+        </PopoverHeader>
+        <Input placeholder="team=payments" />
+        <div className="flex justify-end gap-2">
+          <PopoverClose render={<Button size="sm" variant="secondary">Cancel</Button>} />
+          <PopoverClose render={<Button size="sm" variant="primary">Save</Button>} />
+        </div>
+      </PopoverContent>
+    </Popover>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,10 +184,10 @@ npx shadcn@latest add @glaze/popover
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Tooltip](/llms/components/tooltip.md) | Short read-only text hints with no interactive controls |
-| [PreviewCard](/llms/components/preview-card.md) | Hover previews over links or usernames |
-| [Menu](/llms/components/menu.md) | Vertical list of command items only |
-| [FloatingPanel](/llms/components/floating-panel.md) | Staying open and moving to another spot on the page |
+| [Tooltip](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tooltip.md) | Short read-only text hints with no interactive controls |
+| [PreviewCard](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/preview-card.md) | Hover previews over links or usernames |
+| [Menu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md) | Vertical list of command items only |
+| [FloatingPanel](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/floating-panel.md) | Staying open and moving to another spot on the page |
 
 ## Keyboard & Reduced Motion
 
@@ -40,58 +203,33 @@ npx shadcn@latest add @glaze/popover
 
 ### Popover
 
-Extends: `React.ComponentProps<typeof BasePopover.Root>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Popover.Root](https://base-ui.com/react/components/popover.md).
 
 ### PopoverTrigger
 
-Extends: `React.ComponentProps<typeof BasePopover.Trigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Popover.Trigger](https://base-ui.com/react/components/popover.md).
 
 ### PopoverClose
 
-Extends: `React.ComponentProps<typeof BasePopover.Close>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Popover.Close](https://base-ui.com/react/components/popover.md).
 
 ### PopoverContent
 
-Extends: `React.ComponentProps<typeof BasePopover.Popup>, Pick<
-      PopoverPositionerProps,
-      | 'side'
-      | 'sideOffset'
-      | 'align'
-      | 'alignOffset'
-      | 'anchor'
-      | 'collisionPadding'
-      | 'collisionAvoidance'
-      | 'sticky'
-      | 'positionMethod'
-    >`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Popover.Popup](https://base-ui.com/react/components/popover.md), `PopoverPositioner` (this page). Narrowed as `React.ComponentProps<typeof BasePopover.Popup>, Pick< PopoverPositionerProps, \| 'side' \| 'sideOffset' \| 'align' \| 'alignOffset' \| 'anchor' \| 'collisionPadding' \| 'collisionAvoidance' \| 'sticky' \| 'positionMethod' >`.
 
 ### PopoverHeader
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### PopoverTitle
 
-Extends: `React.ComponentProps<typeof BasePopover.Title>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Popover.Title](https://base-ui.com/react/components/popover.md).
 
 ### PopoverDescription
 
-Extends: `React.ComponentProps<typeof BasePopover.Description>`
+Also takes the props of [Base UI Popover.Description](https://base-ui.com/react/components/popover.md).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -103,119 +241,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--transform-origin`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Popover as BasePopover } from '@base-ui/react/popover'
-import { cn } from 'cn'
-import { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
-
-type PopoverPositionerProps = React.ComponentProps<typeof BasePopover.Positioner>
-
-export interface PopoverContentProps
-  extends React.ComponentProps<typeof BasePopover.Popup>,
-    Pick<
-      PopoverPositionerProps,
-      | 'side'
-      | 'sideOffset'
-      | 'align'
-      | 'alignOffset'
-      | 'anchor'
-      | 'collisionPadding'
-      | 'collisionAvoidance'
-      | 'sticky'
-      | 'positionMethod'
-    > {}
-
-export function Popover(props: React.ComponentProps<typeof BasePopover.Root>) {
-  return <BasePopover.Root {...props} />
-}
-
-export function PopoverTrigger(props: React.ComponentProps<typeof BasePopover.Trigger>) {
-  return (
-    <PopupTriggerScope>
-      <BasePopover.Trigger data-slot="popover-trigger" {...props} />
-    </PopupTriggerScope>
-  )
-}
-
-export function PopoverClose(props: React.ComponentProps<typeof BasePopover.Close>) {
-  return <BasePopover.Close data-slot="popover-close" {...props} />
-}
-
-/** Popup panel; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */
-export function PopoverContent({
-  className,
-  side = 'bottom',
-  sideOffset = 8,
-  align = 'center',
-  alignOffset,
-  anchor,
-  collisionPadding,
-  collisionAvoidance,
-  sticky,
-  positionMethod,
-  ...props
-}: PopoverContentProps) {
-  return (
-    <BasePopover.Portal>
-      <BasePopover.Positioner
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        anchor={anchor}
-        collisionPadding={collisionPadding}
-        collisionAvoidance={collisionAvoidance}
-        sticky={sticky}
-        positionMethod={positionMethod}
-        className="z-50"
-      >
-        <BasePopover.Popup
-          data-slot="popover-content"
-          className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'flex w-75 flex-col gap-3.5 p-5', className)}
-          {...props}
-        />
-      </BasePopover.Positioner>
-    </BasePopover.Portal>
-  )
-}
-
-export function PopoverHeader({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="popover-header"
-      className={cn('flex flex-col gap-1', className)}
-      {...props}
-    />
-  )
-}
-
-export function PopoverTitle({
-  className,
-  ...props
-}: React.ComponentProps<typeof BasePopover.Title>) {
-  return (
-    <BasePopover.Title
-      data-slot="popover-title"
-      className={cn('font-glaze-display text-base font-semibold text-glaze-n900', className)}
-      {...props}
-    />
-  )
-}
-
-export function PopoverDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof BasePopover.Description>) {
-  return (
-    <BasePopover.Description
-      data-slot="popover-description"
-      className={cn('text-sm leading-relaxed text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-```

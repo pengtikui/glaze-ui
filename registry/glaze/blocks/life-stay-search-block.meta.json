@@ -1,0 +1,27 @@
+{
+  "exportName": "LifeStaySearchBlock",
+  "title": {
+    "zh": "民宿搜索",
+    "en": "Stay Search"
+  },
+  "category": "life",
+  "tone": "mint",
+  "description": {
+    "zh": "目的地、日期和人数搜索，列表配地图。",
+    "en": "Search by place, dates, and guests, with results on a map."
+  },
+  "highlights": [
+    {
+      "zh": "列表与地图价格联动",
+      "en": "List and map prices highlight together"
+    },
+    {
+      "zh": "按设施和价格筛选",
+      "en": "Filter by amenities and price"
+    },
+    {
+      "zh": "加载时显示骨架屏",
+      "en": "Placeholders while loading"
+    }
+  ]
+}

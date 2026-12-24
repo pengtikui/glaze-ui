@@ -8,6 +8,7 @@ export interface PostcardCardProps extends CardTileProps {
   picture: string
   /** Describes the picture */
   alt: string
+  /** Text written on the postcard */
   message: string
   /** Who signed it */
   from: string

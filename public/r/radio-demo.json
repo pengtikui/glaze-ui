@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-demo",
+  "type": "registry:component",
+  "title": "Radio examples",
+  "description": "Usage examples for Radio: basic usage; Card style; Horizontal and disabled; Custom indicator.",
+  "registryDependencies": [
+    "@glaze/radio",
+    "@glaze/radio-group",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/radio/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radio/usage.tsx",
+      "content": "import { Radio } from '@/components/ui/radio'\nimport { RadioGroup } from '@/components/ui/radio-group'\n\nexport function Example() {\n  return (\n    <RadioGroup defaultValue=\"balanced\">\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Radio value=\"eco\" />\n        Power saver\n      </label>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Radio value=\"balanced\" />\n        Balanced\n      </label>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Radio value=\"turbo\" />\n        Performance\n      </label>\n    </RadioGroup>\n  )\n}\n"
+    },
+    {
+      "path": "examples/radio/card-style.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radio/card-style.tsx",
+      "content": "import * as React from 'react'\nimport { Radio } from '@/components/ui/radio'\nimport { RadioGroup } from '@/components/ui/radio-group'\n\nexport function Example() {\n  const [plan, setPlan] = React.useState('pro')\n  return (\n    <RadioGroup value={plan} onValueChange={(v) => setPlan(String(v))}>\n      <label className=\"flex items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 hover:bg-glaze-n150 has-data-checked:bg-glaze-accent-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-accent-500 has-data-checked:ring-inset\">\n        <Radio value=\"starter\" />\n        <span className=\"flex flex-col gap-0.5\">\n          <span className=\"text-sm font-medium\">Starter · Free</span>\n          <span className=\"text-xs text-glaze-n600\">3 edge nodes</span>\n        </span>\n      </label>\n      <label className=\"flex items-start gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 hover:bg-glaze-n150 has-data-checked:bg-glaze-accent-100/65 has-data-checked:ring-2 has-data-checked:ring-glaze-accent-500 has-data-checked:ring-inset\">\n        <Radio value=\"pro\" />\n        <span className=\"flex flex-col gap-0.5\">\n          <span className=\"text-sm font-medium\">Pro · $99 / mo</span>\n          <span className=\"text-xs text-glaze-n600\">Unlimited nodes, off-site backup</span>\n        </span>\n      </label>\n    </RadioGroup>\n  )\n}\n"
+    },
+    {
+      "path": "examples/radio/horizontal-and-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radio/horizontal-and-disabled.tsx",
+      "content": "import { Radio } from '@/components/ui/radio'\nimport { RadioGroup } from '@/components/ui/radio-group'\n\nexport function Example() {\n  return (\n    <RadioGroup defaultValue=\"monthly\" className=\"flex-row gap-5\">\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Radio value=\"monthly\" />\n        Monthly\n      </label>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Radio value=\"yearly\" />\n        Yearly\n      </label>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Radio value=\"lifetime\" disabled />\n        Lifetime\n      </label>\n    </RadioGroup>\n  )\n}\n"
+    },
+    {
+      "path": "examples/radio/custom-indicator.tsx",
+      "type": "registry:component",
+      "target": "components/examples/radio/custom-indicator.tsx",
+      "content": "import { Radio, RadioIndicator } from '@/components/ui/radio'\nimport { RadioGroup } from '@/components/ui/radio-group'\n\nexport function Example() {\n  return (\n    <RadioGroup defaultValue=\"fast\" className=\"flex-row gap-5\">\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Radio value=\"fast\" className=\"data-checked:bg-glaze-accent-500\">\n          <RadioIndicator className=\"h-2 w-2 rounded-full bg-glaze-on-accent\" />\n        </Radio>\n        Performance\n      </label>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Radio value=\"safe\" className=\"data-checked:bg-glaze-accent-500\">\n          <RadioIndicator className=\"h-2 w-2 rounded-full bg-glaze-on-accent\" />\n        </Radio>\n        Conservative\n      </label>\n    </RadioGroup>\n  )\n}\n"
+    }
+  ]
+}

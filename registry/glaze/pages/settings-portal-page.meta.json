@@ -1,0 +1,33 @@
+{
+  "slug": "settings-portal",
+  "exportName": "SettingsPortalPage",
+  "index": "04",
+  "title": {
+    "zh": "设置",
+    "en": "Workspace Settings & Billing"
+  },
+  "badge": "SPACE.CFG",
+  "tone": "lilac",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "app",
+  "fullBleed": true,
+  "description": {
+    "zh": "账户安全、成员权限、账单定价、API、集成与审计。",
+    "en": "Account security, roles and permissions, billing, API keys, integrations, and audit log."
+  },
+  "highlights": [
+    {
+      "zh": "7 个设置分栏，集成 9 个区块",
+      "en": "7 settings sections composing 9 workspace blocks"
+    },
+    {
+      "zh": "覆盖账户安全、RBAC 权限矩阵与审计日志",
+      "en": "Covers account security, RBAC permission matrix, and audit logs"
+    },
+    {
+      "zh": "内置订阅账单、API/Webhook 与集成市场",
+      "en": "Includes subscription billing, API/Webhooks, and integrations directory"
+    }
+  ]
+}

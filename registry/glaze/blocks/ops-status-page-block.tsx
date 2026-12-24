@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { BellSimple, Check } from '@phosphor-icons/react'
+import { BellSimpleIcon, CheckIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { InputGroup, InputGroupInput } from '@/components/ui/input'
@@ -23,9 +23,11 @@ export interface OpsStatusPageBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
   /** Overall status line; written from the services when omitted */
   title?: string
+  /** Services with their current status and daily history */
   services?: StatusPageService[]
+  /** Recent incidents with their updates, newest first */
   incidents?: StatusPageIncident[]
-  /** Called with the email address that wants updates */
+  /** Called with the email address when the subscribe form is submitted */
   onSubscribe?: (email: string) => void
 }
 
@@ -33,6 +35,7 @@ export interface StatusPageService {
   id: string
   name: string
   status: Status
+  /** Text shown in the status pill */
   statusLabel: string
   /** Uptime over the shown days, in percent */
   uptime: number
@@ -54,6 +57,7 @@ export interface StatusPageIncident {
   /** Formatted date */
   date: string
   resolved: boolean
+  /** Progress notes, newest first; `time` is unique within an incident */
   updates: { status: Status; label: string; detail: string; time: string }[]
 }
 
@@ -140,7 +144,7 @@ export function OpsStatusPageBlock({
         </span>
         {subscribed ? (
           <span className="flex h-10 items-center gap-2 text-sm font-medium">
-            <Check size={16} weight="bold" />
+            <CheckIcon size={16} weight="bold" />
             已订阅 {email}
           </span>
         ) : (
@@ -163,7 +167,7 @@ export function OpsStatusPageBlock({
               />
             </InputGroup>
             <Button type="submit">
-              <BellSimple size={16} />
+              <BellSimpleIcon size={16} />
               订阅
             </Button>
           </form>

@@ -2,17 +2,54 @@
 
 > Data Matrix, Aztec, and PDF417 codes.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/matrix-code`
+- Import from: `@/components/ui/matrix-code`
+- Exports: `MatrixCode`
+- npm dependencies: `cn`, `etiket`
+- Registry dependencies: `@glaze/code-image`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/matrix-code.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/matrix-code-demo.json
 
-```bash
-npx shadcn@latest add @glaze/matrix-code
+## Usage
+
+```tsx
+import { MatrixCode } from '@/components/ui/matrix-code'
+
+export function Example() {
+  return <MatrixCode value="LOT 2612-A07 EXP 2028-06" aria-label="Medicine batch number" />
+}
 ```
 
-- **Registry JSON**: `/r/matrix-code.json`
-- **Import Path**: `@/components/ui/matrix-code`
-- **Exports**: `MatrixCode`
-- **NPM Dependencies**: `cn`, `etiket`
-- **Registry Dependencies**: `@glaze/code-image`, `@glaze/style`
+## Examples
+
+### Three formats
+
+```tsx
+import { MatrixCode, type MatrixCodeFormat } from '@/components/ui/matrix-code'
+
+const FORMATS: { format: MatrixCodeFormat; label: string; value: string }[] = [
+  { format: 'data-matrix', label: 'Part label', value: 'PN 48210-B SN 0093417' },
+  { format: 'aztec', label: 'Train ticket', value: 'G1024 SHH BJN 1224 06C' },
+  { format: 'pdf417', label: 'Boarding pass', value: 'MU5105 PVG PEK 24DEC 12A' },
+]
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-end justify-center gap-8">
+      {FORMATS.map(({ format, label, value }) => (
+        <div key={format} className="flex flex-col items-center gap-2">
+          <MatrixCode
+            format={format}
+            value={value}
+            aria-label={label}
+            className={format === 'pdf417' ? 'w-60' : 'size-28'}
+          />
+          <span className="text-xs text-glaze-n600">{label}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,129 +58,27 @@ npx shadcn@latest add @glaze/matrix-code
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [QrCode](/llms/components/qr-code.md) | No format is required and people scan it with a phone |
-| [Barcode](/llms/components/barcode.md) | Short numbers read by a scanner |
+| [QrCode](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/qr-code.md) | No format is required and people scan it with a phone |
+| [Barcode](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/barcode.md) | Short numbers read by a scanner |
 
 ## API Reference
 
 ### MatrixCode
 
-Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div). Narrowed as `Omit<React.ComponentProps<'div'>, 'children'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `string` | — | Content of the code |
 | `format?` | `MatrixCodeFormat` | `'data-matrix'` | Code standard: data-matrix for small parts and medicine, aztec for tickets, pdf417 for IDs and boarding passes |
 
-### Data Attributes (Base UI State)
+### Types
+
+- `MatrixCodeFormat` = `'data-matrix' \| 'aztec' \| 'pdf417'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-format` | data-matrix, aztec, or pdf417 |
 | `data-invalid` | Present when the content is too long or has unsupported characters |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { encodeAztec } from 'etiket/aztec'
-import { encodeDataMatrix } from 'etiket/datamatrix'
-import { encodePDF417 } from 'etiket/pdf417'
-import { cn } from 'cn'
-import { matrixToPath } from '@/lib/code-image'
-
-export type MatrixCodeFormat = 'data-matrix' | 'aztec' | 'pdf417'
-
-export interface MatrixCodeProps extends Omit<React.ComponentProps<'div'>, 'children'> {
-  /** Content of the code */
-  value: string
-  /** Code standard: data-matrix for small parts and medicine, aztec for tickets, pdf417 for IDs and boarding passes */
-  format?: MatrixCodeFormat
-}
-
-const FORMAT_LABELS: Record<MatrixCodeFormat, string> = {
-  'data-matrix': 'Data Matrix',
-  aztec: 'Aztec',
-  pdf417: 'PDF417',
-}
-
-/** Rows of a PDF417 are three modules tall */
-const PDF417_ROW_HEIGHT = 3
-
-/** Tries every column count and keeps the one closest to the 3:1 strip printed on tickets */
-function encodeStrip(value: string) {
-  let best: boolean[][] | undefined
-  let bestDistance = Infinity
-  for (let columns = 1; columns <= 12; columns++) {
-    try {
-      const { matrix } = encodePDF417(value, { columns })
-      const distance = Math.abs(matrix[0].length / (matrix.length * PDF417_ROW_HEIGHT) - 3)
-      if (distance < bestDistance) {
-        best = matrix
-        bestDistance = distance
-      }
-    } catch {
-      // Too much text for this few columns
-    }
-  }
-  if (!best) throw new Error('Too much text for a PDF417 code.')
-  return best
-}
-
-function encode(value: string, format: MatrixCodeFormat) {
-  if (format === 'pdf417') return encodeStrip(value)
-  return format === 'aztec' ? encodeAztec(value) : encodeDataMatrix(value)
-}
-
-/** Data Matrix, Aztec or PDF417 on a white plate. For links and text people scan with a phone, use QrCode. */
-export function MatrixCode({
-  value,
-  format = 'data-matrix',
-  className,
-  'aria-label': ariaLabel,
-  ...props
-}: MatrixCodeProps) {
-  const code = React.useMemo(() => {
-    try {
-      const matrix = encode(value, format)
-      const rowHeight = format === 'pdf417' ? PDF417_ROW_HEIGHT : 1
-      return { columns: matrix[0].length, rows: matrix.length, rowHeight, path: matrixToPath(matrix) }
-    } catch {
-      return null
-    }
-  }, [value, format])
-
-  return (
-    <div
-      data-slot="matrix-code"
-      data-format={format}
-      data-invalid={code ? undefined : ''}
-      className={cn(
-        'light inline-flex shrink-0 items-center justify-center rounded-inner bg-glaze-n0 p-3 text-glaze-n900',
-        format === 'pdf417' ? 'h-28 w-72 max-w-full' : 'size-32',
-        className,
-      )}
-      {...props}
-    >
-      {code ? (
-        <svg
-          data-code="matrix"
-          role="img"
-          aria-label={ariaLabel ?? `${FORMAT_LABELS[format]} 码`}
-          viewBox={`0 0 ${code.columns} ${code.rows * code.rowHeight}`}
-          shapeRendering="crispEdges"
-          className="size-full"
-        >
-          <path
-            d={code.path}
-            fill="currentColor"
-            transform={code.rowHeight > 1 ? `scale(1 ${code.rowHeight})` : undefined}
-          />
-        </svg>
-      ) : (
-        <span className="text-center text-xs text-glaze-n600">内容不符合这种码的格式</span>
-      )}
-    </div>
-  )
-}
-```

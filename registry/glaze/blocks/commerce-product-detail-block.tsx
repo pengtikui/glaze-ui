@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Heart, Star } from '@phosphor-icons/react'
+import { HeartIcon, StarIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import BackpackIcon from 'kubai-icons-react/icons/backpack'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
@@ -15,17 +15,24 @@ import {
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface CommerceProductDetailBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
   /** Product shown on the page */
   product?: ProductDetail
-  /** Called with the chosen variant and quantity */
+  /** Whether the product is a favorite; pass it together with onFavoriteChange to control it */
+  favorite?: boolean
+  /** Whether the product starts as a favorite when the block manages the state itself */
+  defaultFavorite?: boolean
+  /** Called with the next state when the favorite button is pressed */
+  onFavoriteChange?: (favorite: boolean, eventDetails: CommerceProductDetailBlockChangeEventDetails) => void
+  /** Called with the chosen color, size and quantity when the add to cart button is pressed */
   onAddToCart?: (selection: ProductSelection) => void
-  /** Called when the favorite button is toggled */
-  onFavoriteChange?: (favorite: boolean) => void
 }
+
+export type CommerceProductDetailBlockChangeEventDetails = ChangeEventDetails<'item-press'>
 
 export interface ProductDetail {
   name: string
@@ -90,8 +97,10 @@ const PLACEHOLDER_VIEWS = ['rotate-0', '-rotate-12', 'rotate-12 scale-125', 'sca
 
 export function CommerceProductDetailBlock({
   product = DEFAULT_PRODUCT,
-  onAddToCart,
+  favorite: favoriteProp,
+  defaultFavorite = false,
   onFavoriteChange,
+  onAddToCart,
   className,
   ...props
 }: CommerceProductDetailBlockProps) {
@@ -100,7 +109,11 @@ export function CommerceProductDetailBlock({
   const [sizeId, setSizeId] = React.useState(product.sizes.find((size) => size.stock > 0)?.id)
   const [quantity, setQuantity] = React.useState(1)
   const [view, setView] = React.useState(0)
-  const [favorite, setFavorite] = React.useState(false)
+  const [favorite, setFavorite] = useControllableState<boolean, CommerceProductDetailBlockChangeEventDetails>(
+    favoriteProp,
+    defaultFavorite,
+    onFavoriteChange,
+  )
 
   const color = product.colors.find((item) => item.id === colorId) ?? product.colors[0]!
   const size = product.sizes.find((item) => item.id === sizeId)
@@ -170,12 +183,9 @@ export function CommerceProductDetailBlock({
               variant="secondary"
               aria-label="收藏"
               aria-pressed={favorite}
-              onClick={() => {
-                setFavorite(!favorite)
-                onFavoriteChange?.(!favorite)
-              }}
+              onClick={(event) => setFavorite(!favorite, createChangeEventDetails('item-press', event))}
             >
-              <Heart
+              <HeartIcon
                 size={18}
                 weight={favorite ? 'fill' : 'regular'}
                 style={favorite ? { color: HUE_PALETTES.coral[500] } : undefined}
@@ -183,13 +193,13 @@ export function CommerceProductDetailBlock({
             </Button>
           </div>
           <div className="flex items-center gap-1.5 text-sm text-glaze-n600">
-            <Star size={14} weight="fill" style={{ color: HUE_PALETTES.lemon[500] }} aria-hidden />
+            <StarIcon size={14} weight="fill" style={{ color: HUE_PALETTES.lemon[500] }} aria-hidden />
             <span className="font-medium text-glaze-n900">{product.rating}</span>
             <span>{product.reviewCount.toLocaleString('en-US')} 条评价</span>
           </div>
           <div className="flex items-baseline gap-2">
             <span className="font-glaze-display text-3xl font-semibold tracking-tight">{product.price}</span>
-            {product.originalPrice && <s className="text-base text-glaze-n500">{product.originalPrice}</s>}
+            {product.originalPrice && <s className="text-base text-glaze-n600">{product.originalPrice}</s>}
           </div>
         </div>
 
@@ -207,7 +217,7 @@ export function CommerceProductDetailBlock({
                 aria-label={item.name}
                 onClick={() => setColorId(item.id)}
                 className={cn(
-                  'size-8 cursor-pointer rounded-full border-2 border-glaze-n0 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                  'glaze-hit-area size-8 cursor-pointer rounded-full border-2 border-glaze-n0 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                   item.id === color.id && 'ring-2 ring-glaze-n900',
                 )}
                 style={{ backgroundColor: HUE_PALETTES[item.hue][500] }}

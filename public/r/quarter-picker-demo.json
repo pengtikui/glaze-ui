@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quarter-picker-demo",
+  "type": "registry:component",
+  "title": "QuarterPicker examples",
+  "description": "Usage examples for QuarterPicker: basic usage; A range of quarters.",
+  "registryDependencies": [
+    "@glaze/quarter-picker"
+  ],
+  "categories": [
+    "examples",
+    "datetime"
+  ],
+  "files": [
+    {
+      "path": "examples/quarter-picker/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/quarter-picker/usage.tsx",
+      "content": "import {\n  QuarterPicker,\n  QuarterPickerCalendar,\n  QuarterPickerContent,\n  QuarterPickerTrigger,\n} from '@/components/ui/quarter-picker'\n\nexport function Example() {\n  return (\n    <QuarterPicker defaultValue={new Date(2026, 9, 1)}>\n      <QuarterPickerTrigger className=\"w-52\" />\n      <QuarterPickerContent>\n        <QuarterPickerCalendar />\n      </QuarterPickerContent>\n    </QuarterPicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/quarter-picker/range.tsx",
+      "type": "registry:component",
+      "target": "components/examples/quarter-picker/range.tsx",
+      "content": "import * as React from 'react'\nimport { type DateRange, QuarterPickerCalendar, QuarterRangePicker } from '@/components/ui/quarter-picker'\n\nexport function Example() {\n  const [range, setRange] = React.useState<DateRange | null>({\n    from: new Date(2026, 3, 1),\n    to: new Date(2026, 8, 30),\n  })\n\n  return (\n    <QuarterRangePicker value={range} onValueChange={setRange} accent=\"aqua\">\n      <QuarterPickerCalendar surface=\"card\" size=\"md\" />\n    </QuarterRangePicker>\n  )\n}\n"
+    }
+  ]
+}

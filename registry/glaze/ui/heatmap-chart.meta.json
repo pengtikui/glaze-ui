@@ -1,0 +1,43 @@
+{
+  "title": "HeatmapChart",
+  "cnTitle": "热力图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "二维网格密度与活跃度热力图，带单元格提示。",
+    "en": "2D grid density and activity heatmap with cell tooltips."
+  },
+  "parts": [
+    "HeatmapChart"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-level",
+      "zh": "单元格强度档位（0..4）",
+      "en": "Cell intensity level (0..4)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "活跃日历、时段负载矩阵或相关性矩阵，用颜色深浅直观暴露高峰与低谷",
+      "en": "Activity calendars, time-slot load matrices, or correlation matrices highlighting peaks and troughs by color intensity"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "scatter-chart",
+      "zh": "横纵轴是连续数值，不是离散的单元格",
+      "en": "Continuous numeric X/Y coordinates instead of discrete cells"
+    },
+    {
+      "slug": "bar-chart",
+      "zh": "只需对比一维分类大小",
+      "en": "Comparing a single dimension of categories"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

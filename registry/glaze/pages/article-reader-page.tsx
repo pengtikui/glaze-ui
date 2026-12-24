@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { BookmarkSimple, Heart, TextAa } from '@phosphor-icons/react'
+import { BookmarkSimpleIcon, CopyIcon, HeartIcon, TextAaIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { SocialNewsletterCard } from '@/components/cards/social-newsletter-card'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -81,19 +81,21 @@ export function ArticleReaderPage() {
   const actions = (
     <>
       <Button variant="secondary" aria-pressed={liked} onClick={() => setLiked(!liked)}>
-        <Heart size={18} weight={liked ? 'fill' : 'regular'} className={cn(liked && 'text-glaze-coral-500')} />
+        <HeartIcon size={18} weight={liked ? 'fill' : 'regular'} className={cn(liked && 'text-glaze-coral-500')} />
         {248 + (liked ? 1 : 0)}
       </Button>
       <Button variant="secondary" aria-pressed={saved} onClick={toggleSaved}>
-        <BookmarkSimple size={18} weight={saved ? 'fill' : 'regular'} className={cn(saved && 'text-glaze-accent-700')} />
+        <BookmarkSimpleIcon size={18} weight={saved ? 'fill' : 'regular'} className={cn(saved && 'text-glaze-accent-700')} />
         {saved ? '已收藏' : '收藏'}
       </Button>
       <CopyButton
         size="md"
         variant="secondary"
         value={() => window.location.href}
-        label="复制链接"
-      />
+      >
+        <CopyIcon size={14} weight="bold" />
+        复制链接
+      </CopyButton>
     </>
   )
 
@@ -107,7 +109,7 @@ export function ArticleReaderPage() {
               <MenuTrigger
                 render={
                   <Button size="icon" variant="ghost" aria-label="字号">
-                    <TextAa size={20} />
+                    <TextAaIcon size={20} />
                   </Button>
                 }
               />
@@ -120,7 +122,7 @@ export function ArticleReaderPage() {
               </MenuContent>
             </Menu>
             <Button size="icon" variant="ghost" aria-label="收藏" aria-pressed={saved} onClick={toggleSaved}>
-              <BookmarkSimple size={20} weight={saved ? 'fill' : 'regular'} />
+              <BookmarkSimpleIcon size={20} weight={saved ? 'fill' : 'regular'} />
             </Button>
           </div>
         </div>
@@ -285,6 +287,11 @@ export function ArticleReaderPage() {
           subscribers="1.8 万读者"
           cadence="每周四"
           latestIssue="第 64 期"
+          readerAvatars={[
+            { label: '林', hue: 'periwinkle' },
+            { label: '周', hue: 'rose' },
+            { label: '陈', hue: 'mint' },
+          ]}
           placeholder="邮箱"
           submitLabel="订阅"
           onSubscribe={(email) => toast({ title: '订阅成功', description: email, status: 'normal' })}

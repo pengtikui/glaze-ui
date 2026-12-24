@@ -1,0 +1,13 @@
+{
+  "code": "S26",
+  "componentName": "QuickActionGridCard",
+  "name": {
+    "zh": "快捷操作",
+    "en": "Quick Actions"
+  },
+  "slots": {
+    "zh": "4 个高密度快捷按钮",
+    "en": "4 high-density shortcut buttons"
+  },
+  "domain": "controls"
+}

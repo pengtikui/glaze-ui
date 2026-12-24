@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-demo",
+  "type": "registry:component",
+  "title": "Toggle examples",
+  "description": "Usage examples for Toggle: basic usage; Controlled; Disabled states; Sizes, icon-only, and press scale.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/toggle"
+  ],
+  "categories": [
+    "examples",
+    "actions"
+  ],
+  "files": [
+    {
+      "path": "examples/toggle/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toggle/usage.tsx",
+      "content": "import { TextBIcon, TextItalicIcon } from '@phosphor-icons/react'\nimport { Toggle } from '@/components/ui/toggle'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-2.5\">\n      <Toggle defaultPressed aria-label=\"Bold\"><TextBIcon size={16} weight=\"bold\" /><span>Bold</span></Toggle>\n      <Toggle aria-label=\"Italic\"><TextItalicIcon size={16} weight=\"bold\" /><span>Italic</span></Toggle>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toggle/controlled-states.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toggle/controlled-states.tsx",
+      "content": "import * as React from 'react'\nimport { BookmarkSimpleIcon } from '@phosphor-icons/react'\nimport { Toggle } from '@/components/ui/toggle'\n\nexport function Example() {\n  const [saved, setSaved] = React.useState(false)\n  return (\n    <Toggle pressed={saved} onPressedChange={setSaved} aria-label=\"Save\">\n      <BookmarkSimpleIcon size={16} weight={saved ? 'fill' : 'regular'} />\n      <span>{saved ? 'Saved' : 'Save'}</span>\n    </Toggle>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toggle/disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toggle/disabled.tsx",
+      "content": "import { Toggle } from '@/components/ui/toggle'\n\nexport function Example() {\n  return (\n    <div className=\"flex gap-3\">\n      <Toggle disabled>Bold</Toggle>\n      <Toggle disabled defaultPressed>Locked</Toggle>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/toggle/sizes-and-press.tsx",
+      "type": "registry:component",
+      "target": "components/examples/toggle/sizes-and-press.tsx",
+      "content": "import { BookmarkSimpleIcon, SpeakerSlashIcon } from '@phosphor-icons/react'\nimport { Toggle } from '@/components/ui/toggle'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <Toggle size=\"sm\" defaultPressed><BookmarkSimpleIcon size={14} /><span>Small</span></Toggle>\n      <Toggle size=\"md\"><BookmarkSimpleIcon size={16} /><span>Default</span></Toggle>\n      <Toggle size=\"sm\" pressScale={false} aria-label=\"Mute\" className=\"w-9 px-0\">\n        <SpeakerSlashIcon size={15} />\n      </Toggle>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

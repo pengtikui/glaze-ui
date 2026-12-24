@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter-demo",
+  "type": "registry:component",
+  "title": "Meter examples",
+  "description": "Usage examples for Meter: basic usage; Threshold colors; Custom range and hue; Auto percentage and non-zero minimum.",
+  "registryDependencies": [
+    "@glaze/meter",
+    "@glaze/slider"
+  ],
+  "categories": [
+    "examples",
+    "feedback"
+  ],
+  "files": [
+    {
+      "path": "examples/meter/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/meter/usage.tsx",
+      "content": "import { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <Meter value={42}>\n        <MeterLabel>Normal load</MeterLabel>\n        <MeterValue>42%</MeterValue>\n      </Meter>\n      <Meter value={78}>\n        <MeterLabel>Warning level</MeterLabel>\n        <MeterValue>78%</MeterValue>\n      </Meter>\n      <Meter value={94}>\n        <MeterLabel>Critical</MeterLabel>\n        <MeterValue>94%</MeterValue>\n      </Meter>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/meter/interactive-threshold.tsx",
+      "type": "registry:component",
+      "target": "components/examples/meter/interactive-threshold.tsx",
+      "content": "import * as React from 'react'\nimport { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'\nimport { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'\n\nexport function Example() {\n  const [load, setLoad] = React.useState(62)\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <Meter value={load}>\n        <MeterLabel>Memory usage</MeterLabel>\n        <MeterValue>{`${load}%`}</MeterValue>\n      </Meter>\n      <Slider value={load} onValueChange={(v) => setLoad(Number(v))}>\n        <div className=\"flex items-center justify-between\">\n          <SliderLabel>Simulated load</SliderLabel>\n          <SliderValue>{([value]) => `${value}%`}</SliderValue>\n        </div>\n        <SliderControl />\n      </Slider>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/meter/custom-range-and-hue.tsx",
+      "type": "registry:component",
+      "target": "components/examples/meter/custom-range-and-hue.tsx",
+      "content": "import { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <Meter value={680} min={0} max={1024} hue=\"accent\">\n        <MeterLabel>Object storage quota</MeterLabel>\n        <MeterValue>680 / 1,024 GB</MeterValue>\n      </Meter>\n      <Meter value={36} min={0} max={64} hue=\"aqua\">\n        <MeterLabel>Active threads</MeterLabel>\n        <MeterValue>36 / 64</MeterValue>\n      </Meter>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/meter/auto-value-and-min.tsx",
+      "type": "registry:component",
+      "target": "components/examples/meter/auto-value-and-min.tsx",
+      "content": "import { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <Meter value={58}>\n        <MeterLabel>Disk IOPS usage</MeterLabel>\n        <MeterValue />\n      </Meter>\n      <Meter value={74} min={30} max={95}>\n        <MeterLabel>GPU core temp</MeterLabel>\n        <MeterValue>{(_formatted, v) => `${v}°C (30–95°C)`}</MeterValue>\n      </Meter>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

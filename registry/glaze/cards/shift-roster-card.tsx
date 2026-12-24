@@ -4,6 +4,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface ShiftRosterCardProps extends CardTileProps {
+  /** Heading of the card */
   title: string
   /** Column heads of the week */
   days: { label: string; date: string }[]

@@ -1,0 +1,13 @@
+{
+  "code": "W61",
+  "componentName": "RideTripCard",
+  "name": {
+    "zh": "打车行程",
+    "en": "Ride Trip"
+  },
+  "slots": {
+    "zh": "行程状态与到达时间 · 车辆位置 · 司机与车牌 · 联系按钮",
+    "en": "Status and arrival · car position · driver and plate · contact buttons"
+  },
+  "domain": "travel"
+}

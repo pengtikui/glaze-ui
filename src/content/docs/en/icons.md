@@ -44,7 +44,7 @@ import { LucideProvider } from 'lucide-react'
 ## Basic Usage
 
 ```tsx
-import { Plus, ShieldCheck } from '@phosphor-icons/react'
+import { PlusIcon, ShieldCheckIcon } from '@phosphor-icons/react'
 import WalletIcon from 'kubai-icons-react/icons/wallet'
 import { Button } from '@/components/ui/button'
 import { FeatureIcon } from '@/components/ui/feature-icon'
@@ -58,11 +58,11 @@ export function Example() {
       </FeatureIcon>
 
       <ItemIcon hue="mint" size="sm">
-        <ShieldCheck weight="duotone" />
+        <ShieldCheckIcon weight="duotone" />
       </ItemIcon>
 
       <Button>
-        <Plus size={16} weight="bold" />
+        <PlusIcon size={16} weight="bold" />
         New
       </Button>
     </div>

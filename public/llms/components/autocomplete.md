@@ -2,18 +2,163 @@
 
 > Text input that shows matching suggestions as you type.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/autocomplete`
+- Import from: `@/components/ui/autocomplete`
+- Exports: `Autocomplete`, `AutocompleteInput`, `AutocompleteClear`, `AutocompleteContent`, `AutocompleteList`, `AutocompleteEmpty`, `AutocompleteItem`, `AutocompleteGroup`, `AutocompleteLabel`, `AutocompleteSeparator`, `AutocompleteCollection`
+- Built on: `@base-ui/react/autocomplete` ([Base UI docs](https://base-ui.com/react/components/autocomplete.md))
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/input`, `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/autocomplete.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/autocomplete-demo.json
 
-```bash
-npx shadcn@latest add @glaze/autocomplete
+## Usage
+
+```tsx
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from '@/components/ui/autocomplete'
+
+const COMMANDS = ['deploy --env=production', 'backup --target=nas-raid', 'restart --service=gateway']
+
+export function Example() {
+  return (
+    <Autocomplete items={COMMANDS}>
+      <AutocompleteInput placeholder="Enter a command" />
+      <AutocompleteContent>
+        <AutocompleteEmpty>No matching commands</AutocompleteEmpty>
+        <AutocompleteList>
+          {(item: string) => (
+            <AutocompleteItem key={item} value={item}>
+              {item}
+            </AutocompleteItem>
+          )}
+        </AutocompleteList>
+      </AutocompleteContent>
+    </Autocomplete>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/autocomplete.json`
-- **Import Path**: `@/components/ui/autocomplete`
-- **Exports**: `Autocomplete`, `AutocompleteInput`, `AutocompleteClear`, `AutocompleteContent`, `AutocompleteList`, `AutocompleteEmpty`, `AutocompleteItem`, `AutocompleteGroup`, `AutocompleteLabel`, `AutocompleteSeparator`, `AutocompleteCollection`
-- **Base UI Primitive**: `@base-ui/react/autocomplete` ([Base UI Docs](https://base-ui.com/react/components/autocomplete))
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/input`, `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Email autocomplete
+
+```tsx
+import * as React from 'react'
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from '@/components/ui/autocomplete'
+
+const EMAILS = ['ops@example.com', 'security@example.com', 'release@example.com']
+
+export function Example() {
+  const [val, setVal] = React.useState('ops@')
+  return (
+    <Autocomplete items={EMAILS} value={val} onValueChange={setVal}>
+      <AutocompleteInput placeholder="Recipient email" showClear />
+      <AutocompleteContent>
+        <AutocompleteEmpty>No matching emails</AutocompleteEmpty>
+        <AutocompleteList>
+          {(item: string) => (
+            <AutocompleteItem key={item} value={item}>
+              {item}
+            </AutocompleteItem>
+          )}
+        </AutocompleteList>
+      </AutocompleteContent>
+    </Autocomplete>
+  )
+}
+```
+
+### White surface
+
+```tsx
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from '@/components/ui/autocomplete'
+
+export function Example() {
+  return (
+    <Autocomplete items={['cn-shanghai-edge', 'ap-singapore-01']}>
+      <AutocompleteInput surface="white" placeholder="Search nodes" />
+      <AutocompleteContent>
+        <AutocompleteList>
+          {(item: string) => (
+            <AutocompleteItem key={item} value={item}>
+              {item}
+            </AutocompleteItem>
+          )}
+        </AutocompleteList>
+      </AutocompleteContent>
+    </Autocomplete>
+  )
+}
+```
+
+### Grouped suggestions, compact size, and disabled
+
+Group items with AutocompleteGroup, AutocompleteLabel, AutocompleteSeparator, and AutocompleteCollection; supports size="sm", showIcon={false}, and disabled.
+
+```tsx
+import * as React from 'react'
+import {
+  Autocomplete,
+  AutocompleteCollection,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteGroup,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteLabel,
+  AutocompleteList,
+  AutocompleteSeparator,
+} from '@/components/ui/autocomplete'
+
+const GROUPS = [
+  { value: 'Deploy and restart', items: ['deploy --env=production', 'restart --service=gateway'] },
+  { value: 'Checks and maintenance', items: ['backup --target=nas-raid', 'inspect --cluster=k3s-edge'] },
+]
+
+export function Example() {
+  return (
+    <Autocomplete items={GROUPS}>
+      <AutocompleteInput size="sm" showIcon={false} showClear placeholder="Enter an ops command…" />
+      <AutocompleteContent>
+        <AutocompleteEmpty>No matching commands</AutocompleteEmpty>
+        <AutocompleteList>
+          {(group: (typeof GROUPS)[number], index: number) => (
+            <React.Fragment key={group.value}>
+              {index > 0 && <AutocompleteSeparator />}
+              <AutocompleteGroup items={group.items}>
+                <AutocompleteLabel>{group.value}</AutocompleteLabel>
+                <AutocompleteCollection>
+                  {(item: string) => (
+                    <AutocompleteItem key={item} value={item}>{item}</AutocompleteItem>
+                  )}
+                </AutocompleteCollection>
+              </AutocompleteGroup>
+            </React.Fragment>
+          )}
+        </AutocompleteList>
+      </AutocompleteContent>
+    </Autocomplete>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -22,9 +167,9 @@ npx shadcn@latest add @glaze/autocomplete
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Combobox](/llms/components/combobox.md) | Values must come from a predefined set, disallowing arbitrary text |
-| [Select](/llms/components/select.md) | Few options where keyboard filtering is unnecessary |
-| [TriggerMenu](/llms/components/trigger-menu.md) | Suggestions only for the part typed after @ or / inside longer text |
+| [Combobox](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/combobox.md) | Values must come from a predefined set, disallowing arbitrary text |
+| [Select](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/select.md) | Few options where keyboard filtering is unnecessary |
+| [TriggerMenu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/trigger-menu.md) | Suggestions only for the part typed after @ or / inside longer text |
 
 ## Keyboard & Reduced Motion
 
@@ -38,11 +183,11 @@ npx shadcn@latest add @glaze/autocomplete
 
 ### Autocomplete
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### AutocompleteInput
 
-Extends: `Omit<React.ComponentProps<typeof BaseAutocomplete.Input>, 'className' | 'size'>`
+Also takes the props of [Base UI Autocomplete.Input](https://base-ui.com/react/components/autocomplete.md). Narrowed as `Omit<React.ComponentProps<typeof BaseAutocomplete.Input>, 'className' \| 'size'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -54,62 +199,41 @@ Extends: `Omit<React.ComponentProps<typeof BaseAutocomplete.Input>, 'className' 
 
 ### AutocompleteClear
 
-Extends: `React.ComponentProps<typeof BaseAutocomplete.Clear>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Autocomplete.Clear](https://base-ui.com/react/components/autocomplete.md).
 
 ### AutocompleteContent
 
-Extends: `React.ComponentProps<typeof BaseAutocomplete.Popup>, Pick<
-      React.ComponentProps<typeof BaseAutocomplete.Positioner>,
-      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor'
-    >`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Autocomplete.Popup](https://base-ui.com/react/components/autocomplete.md), [Base UI Autocomplete.Positioner](https://base-ui.com/react/components/autocomplete.md). Narrowed as `React.ComponentProps<typeof BaseAutocomplete.Popup>, Pick< React.ComponentProps<typeof BaseAutocomplete.Positioner>, 'side' \| 'sideOffset' \| 'align' \| 'alignOffset' \| 'anchor' >`.
 
 ### AutocompleteList
 
-Extends: `React.ComponentProps<typeof BaseAutocomplete.List>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Autocomplete.List](https://base-ui.com/react/components/autocomplete.md).
 
 ### AutocompleteEmpty
 
-Extends: `React.ComponentProps<typeof BaseAutocomplete.Empty>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Autocomplete.Empty](https://base-ui.com/react/components/autocomplete.md).
 
 ### AutocompleteItem
 
-Extends: `React.ComponentProps<typeof BaseAutocomplete.Item>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Autocomplete.Item](https://base-ui.com/react/components/autocomplete.md).
 
 ### AutocompleteGroup
 
-Extends: `React.ComponentProps<typeof BaseAutocomplete.Group>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Autocomplete.Group](https://base-ui.com/react/components/autocomplete.md).
 
 ### AutocompleteLabel
 
-Extends: `React.ComponentProps<typeof BaseAutocomplete.GroupLabel>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Autocomplete.GroupLabel](https://base-ui.com/react/components/autocomplete.md).
 
 ### AutocompleteSeparator
 
-Extends: `React.ComponentProps<typeof BaseAutocomplete.Separator>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Autocomplete.Separator](https://base-ui.com/react/components/autocomplete.md).
 
 ### AutocompleteCollection
 
-Extends: `React.ComponentProps<typeof BaseAutocomplete.Collection>`
+Also takes the props of [Base UI Autocomplete.Collection](https://base-ui.com/react/components/autocomplete.md).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -120,221 +244,3 @@ Inherits standard Base UI / HTML element props.
 
 - `--transform-origin`
 - `--anchor-width`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
-import { MagnifyingGlass, X } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  type InputSize,
-  type InputSurface,
-} from '@/components/ui/input'
-import { POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
-
-export interface AutocompleteInputProps
-  extends Omit<React.ComponentProps<typeof BaseAutocomplete.Input>, 'className' | 'size'> {
-  /** Goes on the input shell */
-  className?: string
-  /** Background: soft on white cards, white on the page background */
-  surface?: InputSurface
-  /** Height: sm 32px, md 40px */
-  size?: InputSize
-  /** Search icon on the left */
-  showIcon?: boolean
-  /** Clear button on the right when there is input */
-  showClear?: boolean
-}
-
-/** Autocomplete root; renders no DOM. */
-export const Autocomplete = BaseAutocomplete.Root
-
-/** Input with a search icon. `className` goes on the shell, other props go on the input. */
-export function AutocompleteInput({
-  className,
-  surface = 'soft',
-  size = 'md',
-  showIcon = true,
-  showClear = false,
-  children,
-  disabled,
-  ...props
-}: AutocompleteInputProps) {
-  return (
-    <BaseAutocomplete.InputGroup
-      render={
-        <InputGroup
-          data-slot="autocomplete-input"
-          surface={surface}
-          size={size}
-          className={className}
-        />
-      }
-    >
-      {showIcon && (
-        <InputGroupAddon>
-          <MagnifyingGlass size={15} />
-        </InputGroupAddon>
-      )}
-      <BaseAutocomplete.Input render={<InputGroupInput />} disabled={disabled} {...props} />
-      {showClear && (
-        <InputGroupAddon align="inline-end">
-          <AutocompleteClear disabled={disabled} />
-        </InputGroupAddon>
-      )}
-      {children}
-    </BaseAutocomplete.InputGroup>
-  )
-}
-
-export function AutocompleteClear({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseAutocomplete.Clear>) {
-  return (
-    <BaseAutocomplete.Clear
-      data-slot="autocomplete-clear"
-      aria-label="清空"
-      className={cn(
-        'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900 disabled:pointer-events-none disabled:opacity-50',
-        className,
-      )}
-      {...props}
-    >
-      {children ?? <X size={14} weight="bold" />}
-    </BaseAutocomplete.Clear>
-  )
-}
-
-export interface AutocompleteContentProps
-  extends React.ComponentProps<typeof BaseAutocomplete.Popup>,
-    Pick<
-      React.ComponentProps<typeof BaseAutocomplete.Positioner>,
-      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor'
-    > {}
-
-/** Suggestion panel. `className` goes on the panel. */
-export function AutocompleteContent({
-  side,
-  sideOffset = 8,
-  align,
-  alignOffset,
-  anchor,
-  className,
-  ...props
-}: AutocompleteContentProps) {
-  return (
-    <BaseAutocomplete.Portal>
-      <BaseAutocomplete.Positioner
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        anchor={anchor}
-        className="z-50"
-      >
-        <BaseAutocomplete.Popup
-          data-slot="autocomplete-content"
-          className={cn(
-            POPUP_SURFACE,
-            POPUP_TRANSITION_CLASS,
-            'w-(--anchor-width) overflow-hidden p-1.5',
-            className,
-          )}
-          {...props}
-        />
-      </BaseAutocomplete.Positioner>
-    </BaseAutocomplete.Portal>
-  )
-}
-
-export function AutocompleteList({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAutocomplete.List>) {
-  return (
-    <BaseAutocomplete.List
-      data-slot="autocomplete-list"
-      className={cn('max-h-55 overflow-y-auto', className)}
-      {...props}
-    />
-  )
-}
-
-export function AutocompleteEmpty({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAutocomplete.Empty>) {
-  return (
-    <BaseAutocomplete.Empty
-      data-slot="autocomplete-empty"
-      className={cn('px-3 py-4 text-center text-sm text-glaze-n500 empty:hidden', className)}
-      {...props}
-    />
-  )
-}
-
-export function AutocompleteItem({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAutocomplete.Item>) {
-  return (
-    <BaseAutocomplete.Item
-      data-slot="autocomplete-item"
-      className={cn(
-        'cursor-pointer rounded-item px-3 py-2 text-sm text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50 data-disabled:pointer-events-none data-disabled:opacity-40',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function AutocompleteGroup({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAutocomplete.Group>) {
-  return <BaseAutocomplete.Group data-slot="autocomplete-group" className={className} {...props} />
-}
-
-export function AutocompleteLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAutocomplete.GroupLabel>) {
-  return (
-    <BaseAutocomplete.GroupLabel
-      data-slot="autocomplete-label"
-      className={cn(
-        'px-3 py-1.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function AutocompleteSeparator({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseAutocomplete.Separator>) {
-  return (
-    <BaseAutocomplete.Separator
-      data-slot="autocomplete-separator"
-      className={cn('my-1 h-px bg-glaze-n150', className)}
-      {...props}
-    />
-  )
-}
-
-export function AutocompleteCollection(
-  props: React.ComponentProps<typeof BaseAutocomplete.Collection>,
-) {
-  return <BaseAutocomplete.Collection {...props} />
-}
-```

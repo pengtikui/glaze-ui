@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Check, CheckSquare, DownloadSimple, Heart, Trash } from '@phosphor-icons/react'
+import { CheckIcon, CheckSquareIcon, DownloadSimpleIcon, HeartIcon, TrashIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   ActionBar,
@@ -12,16 +12,27 @@ import { Button } from '@/components/ui/button'
 import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'
 import { useToast } from '@/components/ui/toast'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import { SCENES } from '@/lib/scenes'
 
 export interface MediaPhotoWallBlockProps extends Omit<React.ComponentProps<'section'>, 'title'> {
+  /** Heading above the wall */
   title?: string
+  /** Photos on the wall; pass it together with onPhotosChange to control the list */
   photos?: MediaPhoto[]
+  /** Photos the wall starts with when it manages the list itself */
+  defaultPhotos?: MediaPhoto[]
+  /** Called with the next list when the selected photos are favorited or removed */
+  onPhotosChange?: (photos: MediaPhoto[], eventDetails: MediaPhotoWallBlockChangeEventDetails) => void
+  /** Called with the photo IDs when the selected photos are favorited */
+  onFavorite?: (ids: string[]) => void
   /** Called with the photo IDs when Download is clicked in selection mode */
   onDownload?: (ids: string[]) => void
   /** Called with the photo IDs when photos are removed */
   onRemove?: (ids: string[]) => void
 }
+
+export type MediaPhotoWallBlockChangeEventDetails = ChangeEventDetails<'item-press'>
 
 export interface MediaPhoto {
   id: string
@@ -33,6 +44,7 @@ export interface MediaPhoto {
   caption: string
   /** Width divided by height in the wall */
   ratio: number
+  /** Marks the photo with a heart and lists it under the favorites filter */
   favorite?: boolean
 }
 
@@ -56,19 +68,26 @@ const FAVORITES = 'favorites'
 
 export function MediaPhotoWallBlock({
   title = '秋天，往南走',
-  photos: initialPhotos = DEFAULT_PHOTOS,
+  photos: photosProp,
+  defaultPhotos = DEFAULT_PHOTOS,
+  onPhotosChange,
+  onFavorite,
   onDownload,
   onRemove,
   className,
   ...props
 }: MediaPhotoWallBlockProps) {
   const toast = useToast()
-  const [photos, setPhotos] = React.useState(initialPhotos)
+  const [photos, setPhotos] = useControllableState<MediaPhoto[], MediaPhotoWallBlockChangeEventDetails>(
+    photosProp,
+    defaultPhotos,
+    onPhotosChange,
+  )
   const [filter, setFilter] = React.useState(ALL)
   const [selecting, setSelecting] = React.useState(false)
   const [selected, setSelected] = React.useState<string[]>([])
 
-  const albums = [...new Set(initialPhotos.map((photo) => photo.album))]
+  const albums = [...new Set((photosProp ?? defaultPhotos).map((photo) => photo.album))]
   const shown = photos.filter((photo) =>
     filter === ALL ? true : filter === FAVORITES ? photo.favorite : photo.album === filter,
   )
@@ -81,14 +100,23 @@ export function MediaPhotoWallBlock({
   const toggle = (id: string) =>
     setSelected((ids) => (ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id]))
 
-  const favorite = () => {
-    setPhotos((all) => all.map((photo) => (selected.includes(photo.id) ? { ...photo, favorite: true } : photo)))
+  const favorite = (event: React.MouseEvent) => {
+    const favorited = setPhotos(
+      photos.map((photo) => (selected.includes(photo.id) ? { ...photo, favorite: true } : photo)),
+      createChangeEventDetails('item-press', event),
+    )
+    if (!favorited) return
+    onFavorite?.(selected)
     toast({ title: `已收藏 ${selected.length} 张`, status: 'normal' })
     stopSelecting()
   }
 
-  const remove = () => {
-    setPhotos((all) => all.filter((photo) => !selected.includes(photo.id)))
+  const remove = (event: React.MouseEvent) => {
+    const removed = setPhotos(
+      photos.filter((photo) => !selected.includes(photo.id)),
+      createChangeEventDetails('item-press', event),
+    )
+    if (!removed) return
     onRemove?.(selected)
     toast({ title: `已删除 ${selected.length} 张`, status: 'normal' })
     stopSelecting()
@@ -114,7 +142,7 @@ export function MediaPhotoWallBlock({
             aria-pressed={selecting}
             onClick={() => (selecting ? stopSelecting() : setSelecting(true))}
           >
-            <CheckSquare size={16} weight="bold" />
+            <CheckSquareIcon size={16} weight="bold" />
             {selecting ? '完成' : '选择'}
           </Button>
         </div>
@@ -129,7 +157,7 @@ export function MediaPhotoWallBlock({
         >
           <ToggleGroupItem value={ALL}>全部 {photos.length}</ToggleGroupItem>
           <ToggleGroupItem value={FAVORITES} aria-label="收藏">
-            <Heart size={16} weight="fill" />
+            <HeartIcon size={16} weight="fill" />
           </ToggleGroupItem>
           {albums.map((album) => (
             <ToggleGroupItem key={album} value={album}>
@@ -174,7 +202,7 @@ export function MediaPhotoWallBlock({
                         checked ? 'bg-glaze-accent-500 text-glaze-on-accent' : 'bg-glaze-scrim ring-2 ring-glaze-on-accent ring-inset',
                       )}
                     >
-                      {checked && <Check size={16} weight="bold" />}
+                      {checked && <CheckIcon size={16} weight="bold" />}
                     </span>
                   </button>
                 ) : (
@@ -184,7 +212,7 @@ export function MediaPhotoWallBlock({
                 )}
                 {photo.favorite && (
                   <span className="glaze-on-dark pointer-events-none absolute top-3 right-3 flex size-7 items-center justify-center rounded-full bg-glaze-ink/60 text-glaze-n0">
-                    <Heart size={15} weight="fill" aria-label="已收藏" />
+                    <HeartIcon size={15} weight="fill" aria-label="已收藏" />
                   </span>
                 )}
                 <figcaption className="glaze-on-dark pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-glaze-ink/85 to-transparent px-4 pt-10 pb-3 text-sm font-medium text-glaze-n0 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-has-focus-visible:opacity-100">
@@ -200,13 +228,13 @@ export function MediaPhotoWallBlock({
         <ActionBarCount count={selected.length}>已选照片</ActionBarCount>
         <ActionBarActions>
           <Button size="icon" variant="dark-surface" aria-label="收藏" className="size-9" onClick={favorite}>
-            <Heart size={16} weight="bold" />
+            <HeartIcon size={16} weight="bold" />
           </Button>
           <Button size="icon" variant="dark-surface" aria-label="下载" className="size-9" onClick={download}>
-            <DownloadSimple size={16} weight="bold" />
+            <DownloadSimpleIcon size={16} weight="bold" />
           </Button>
           <Button size="icon" variant="dark-surface" aria-label="删除" className="size-9" onClick={remove}>
-            <Trash size={16} weight="bold" />
+            <TrashIcon size={16} weight="bold" />
           </Button>
           <ActionBarDismiss onClick={stopSelecting} />
         </ActionBarActions>

@@ -2,7 +2,7 @@ import * as React from 'react'
 import { Button as BaseButton } from '@base-ui/react/button'
 import { useDirection } from '@base-ui/react/direction-provider'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { CaretDoubleRight, Check, CircleNotch, X } from '@phosphor-icons/react'
+import { CaretDoubleRightIcon, CheckIcon, CircleNotchIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   createChangeEventDetails,
@@ -31,9 +31,11 @@ export interface SwipeToConfirmProps extends React.ComponentProps<'div'> {
   threshold?: number
   /** Milliseconds from confirmed back to idle, for actions that can repeat */
   resetAfter?: number
+  /** Color of the track and the fill */
   variant?: SwipeToConfirmVariant
   /** Height: md 48px, lg 56px */
   size?: SwipeToConfirmSize
+  /** Stops the thumb from being dragged or pressed */
   disabled?: boolean
 }
 
@@ -293,10 +295,10 @@ export function SwipeToConfirmLabel({ className, children, ...props }: SwipeToCo
 }
 
 const ICONS: Record<SwipeToConfirmStatus, React.ReactNode> = {
-  idle: <CaretDoubleRight size={18} weight="bold" className="rtl:-scale-x-100" />,
-  pending: <CircleNotch size={18} weight="bold" className="animate-spin" />,
-  confirmed: <Check size={18} weight="bold" />,
-  error: <X size={18} weight="bold" />,
+  idle: <CaretDoubleRightIcon size={18} weight="bold" className="rtl:-scale-x-100" />,
+  pending: <CircleNotchIcon size={18} weight="bold" className="animate-spin" />,
+  confirmed: <CheckIcon size={18} weight="bold" />,
+  error: <XIcon size={18} weight="bold" />,
 }
 
 export interface SwipeToConfirmThumbProps

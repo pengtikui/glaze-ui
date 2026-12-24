@@ -1,0 +1,13 @@
+{
+  "code": "T28",
+  "componentName": "ProductCard",
+  "name": {
+    "zh": "商品",
+    "en": "Product"
+  },
+  "slots": {
+    "zh": "商品图 · 颜色选择 · 价格与评分 · 收藏 · 加入购物车",
+    "en": "Picture · color options · price and rating · favorite · add to cart"
+  },
+  "domain": "commerce"
+}

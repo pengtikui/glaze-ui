@@ -1,0 +1,33 @@
+{
+  "slug": "design-editor",
+  "exportName": "DesignEditorPage",
+  "index": "38",
+  "title": {
+    "zh": "设计编辑器",
+    "en": "Design Editor"
+  },
+  "badge": "DRAW.POSTER",
+  "tone": "lilac",
+  "colorMode": "harmonious",
+  "palette": "glaze-studio",
+  "category": "app",
+  "fullBleed": true,
+  "description": {
+    "zh": "海报画板，图层和属性面板浮在上方。",
+    "en": "A poster artboard with floating layer and property panels."
+  },
+  "highlights": [
+    {
+      "zh": "图形可拖动、缩放、右键操作",
+      "en": "Drag, resize, and right-click shapes"
+    },
+    {
+      "zh": "图层与属性面板可移动、收起",
+      "en": "Panels that move and collapse"
+    },
+    {
+      "zh": "撤销重做，导出 SVG",
+      "en": "Undo, redo, and SVG export"
+    }
+  ]
+}

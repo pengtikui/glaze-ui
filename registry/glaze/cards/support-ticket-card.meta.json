@@ -1,0 +1,13 @@
+{
+  "code": "W64",
+  "componentName": "SupportTicketCard",
+  "name": {
+    "zh": "客服工单",
+    "en": "Support Ticket"
+  },
+  "slots": {
+    "zh": "工单号与主题 · 优先级 · 回复时限 · 客户 · 接单按钮",
+    "en": "Number and subject · priority · response deadline · customer · accept button"
+  },
+  "domain": "workspace"
+}

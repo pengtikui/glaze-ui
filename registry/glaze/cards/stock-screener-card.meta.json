@@ -1,0 +1,13 @@
+{
+  "code": "F18",
+  "componentName": "StockScreenerCard",
+  "name": {
+    "zh": "行情筛选",
+    "en": "Stock Screener"
+  },
+  "slots": {
+    "zh": "搜索 + 板块筛选 · 多维行情指标 · 近 7 日走势 · 分页",
+    "en": "Search + sector filter · multi-metric columns · 7-day sparklines · pagination"
+  },
+  "domain": "finance"
+}

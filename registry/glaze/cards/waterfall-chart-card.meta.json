@@ -1,0 +1,13 @@
+{
+  "code": "L25",
+  "componentName": "WaterfallChartCard",
+  "name": {
+    "zh": "瀑布图",
+    "en": "Waterfall Chart"
+  },
+  "slots": {
+    "zh": "正负增减阶梯与汇总柱 · 财务归因分析",
+    "en": "Positive/negative step bars and total columns for financial attribution"
+  },
+  "domain": "charts"
+}

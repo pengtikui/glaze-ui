@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Clock } from '@phosphor-icons/react'
+import { ClockIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -10,7 +10,9 @@ import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 export interface SupportTicketCardProps extends CardTileProps {
   /** Ticket number */
   ticketNo: string
+  /** Subject line of the ticket */
   subject: string
+  /** Customer who opened the ticket */
   customer: { name: string; initials: string; company?: string; hue?: Hue }
   /** Priority tag */
   priority?: { label: string; hue: Hue }
@@ -20,6 +22,7 @@ export interface SupportTicketCardProps extends CardTileProps {
   slaMinutes: number
   /** Person handling the ticket; shows an accept button without it */
   assignee?: string
+  /** Called when the accept button is clicked */
   onAccept?: () => void
 }
 
@@ -58,7 +61,7 @@ export function SupportTicketCard({
 
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center gap-1.5 text-xs text-(--tile-soft)">
-          <Clock size={14} aria-hidden />
+          <ClockIcon size={14} aria-hidden />
           <span>{minutesLeft > 0 ? `${minutesLeft} 分钟内首次回复` : '已超时'}</span>
         </div>
         <span className="h-1.5 overflow-hidden rounded-full bg-(--tile-track)">

@@ -24,22 +24,31 @@ export interface QuickFormValues {
 }
 
 export interface QuickFormCardProps extends CardTileProps {
+  /** Heading of the form */
   title?: string
+  /** Line under the heading, omit to hide */
   subtitle?: string
+  /** Choices of the category select; the first one is selected at first */
+  categories: QuickFormCategory[]
+  /** Text of the submit button */
   submitLabel?: string
+  /** Card background */
   tone?: TileTone
+  /** Called with the title, category and notes when a valid form is submitted */
   onSubmitValues?: (values: QuickFormValues) => void
 }
 
-const CATEGORY_OPTIONS = [
-  { value: 'incident', label: '线上告警' },
-  { value: 'feature', label: '需求变更' },
-  { value: 'access', label: '权限申请' },
-]
+export interface QuickFormCategory {
+  /** Value submitted with the form */
+  value: string
+  /** Text shown in the select */
+  label: string
+}
 
 export function QuickFormCard({
   title = '提交工单',
   subtitle,
+  categories,
   submitLabel = '提交',
   tone = 'white',
   onSubmitValues,
@@ -53,7 +62,7 @@ export function QuickFormCard({
   const form = useForm({
     defaultValues: {
       title: '',
-      category: 'incident',
+      category: categories[0]?.value ?? '',
       notes: '',
     },
     onSubmit: async ({ value }) => {
@@ -67,9 +76,9 @@ export function QuickFormCard({
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="quick-form-card" {...props}>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="font-glaze-display text-[22px] font-semibold">{title}</div>
+          <div className="font-glaze-display text-xl font-semibold">{title}</div>
           {subtitle && (
-            <div className="mt-0.5 text-[12px]" style={{ color: theme.soft }}>
+            <div className="mt-0.5 text-xs" style={{ color: theme.soft }}>
               {subtitle}
             </div>
           )}
@@ -109,9 +118,9 @@ export function QuickFormCard({
                 <FormItem field={field}>
                   <FormLabel>分类</FormLabel>
                   <Select
-                    items={CATEGORY_OPTIONS}
+                    items={categories}
                     value={field.state.value}
-                    onValueChange={(v) => field.handleChange(v ?? 'incident')}
+                    onValueChange={(v) => field.handleChange(v ?? categories[0]?.value ?? '')}
                   >
                     <FormControl>
                       <SelectTrigger size="sm">
@@ -119,7 +128,7 @@ export function QuickFormCard({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {CATEGORY_OPTIONS.map((o) => (
+                      {categories.map((o) => (
                         <SelectItem key={o.value} value={o.value}>
                           {o.label}
                         </SelectItem>

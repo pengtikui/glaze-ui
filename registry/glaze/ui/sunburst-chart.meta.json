@@ -1,0 +1,33 @@
+{
+  "title": "SunburstChart",
+  "cnTitle": "旭日图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "多层环形图，每往外一圈就把内圈的扇区再拆一层。",
+    "en": "Rings of nested categories; each ring outward splits the segments of the ring before it."
+  },
+  "parts": [
+    "SunburstChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "两到三层的分类占比，需要同时看整体和每一层的拆分（支出、组织、品类）",
+      "en": "Two or three levels of categories where the whole and each breakdown matter (expenses, organizations, product lines)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "pie-chart",
+      "zh": "只有一层，或只需要内外两圈",
+      "en": "A single level, or just an inner and an outer ring"
+    },
+    {
+      "slug": "treemap-chart",
+      "zh": "分类很多，或要点进下一级细看",
+      "en": "Many categories, or a need to open the next level"
+    }
+  ]
+}

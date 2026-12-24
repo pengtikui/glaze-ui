@@ -1,0 +1,33 @@
+{
+  "slug": "event-invite",
+  "exportName": "EventInvitePage",
+  "index": "36",
+  "title": {
+    "zh": "活动邀请",
+    "en": "Event Invitation"
+  },
+  "badge": "SAVE.DATE",
+  "tone": "rose",
+  "colorMode": "expressive",
+  "palette": "warm-editorial",
+  "category": "life",
+  "fullBleed": true,
+  "description": {
+    "zh": "封面、倒计时、流程、着装与回复。",
+    "en": "Cover, countdown, schedule, dress colors, and RSVP."
+  },
+  "highlights": [
+    {
+      "zh": "倒计时每秒更新",
+      "en": "Countdown updates every second"
+    },
+    {
+      "zh": "着装颜色点选参考",
+      "en": "Tap a color for outfit ideas"
+    },
+    {
+      "zh": "回复后撒花",
+      "en": "Confetti when you say yes"
+    }
+  ]
+}

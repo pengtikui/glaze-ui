@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
-import { MagnifyingGlass, X } from '@phosphor-icons/react'
+import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Command as CommandPrimitive } from 'cmdk'
 import { Kbd, type KbdProps } from '@/components/ui/kbd'
@@ -113,7 +113,7 @@ export function CommandDialogClose({
       )}
       {...props}
     >
-      {children ?? <X size={14} weight="bold" />}
+      {children ?? <XIcon size={14} weight="bold" />}
     </BaseDialog.Close>
   )
 }
@@ -129,7 +129,7 @@ export function CommandInput({
       cmdk-input-wrapper=""
       className="flex items-center gap-3 border-b border-glaze-n150 px-4 py-3.5"
     >
-      <MagnifyingGlass size={18} weight="bold" className="shrink-0 text-glaze-n500" />
+      <MagnifyingGlassIcon size={18} weight="bold" className="shrink-0 text-glaze-n500" />
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(
@@ -165,7 +165,7 @@ export function CommandEmpty({
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className={cn('py-10 text-center text-sm text-glaze-n500', className)}
+      className={cn('py-10 text-center text-sm text-glaze-n600', className)}
       {...props}
     />
   )
@@ -178,7 +178,7 @@ export function CommandLoading({
   return (
     <CommandPrimitive.Loading
       data-slot="command-loading"
-      className={cn('py-6 text-center text-sm text-glaze-n500', className)}
+      className={cn('py-6 text-center text-sm text-glaze-n600', className)}
       {...props}
     />
   )
@@ -222,7 +222,7 @@ export function CommandGroup({
         assignRef(ref, node)
       }}
       className={cn(
-        'overflow-hidden text-glaze-n900 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-glaze-n500 [&_[cmdk-group-heading]]:uppercase',
+        'overflow-hidden text-glaze-n900 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-glaze-n600 [&_[cmdk-group-heading]]:uppercase',
         className,
       )}
       {...props}

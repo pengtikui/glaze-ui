@@ -1,0 +1,13 @@
+{
+  "code": "S9",
+  "componentName": "CompareCard",
+  "name": {
+    "zh": "两项对比",
+    "en": "Two-Item Compare"
+  },
+  "slots": {
+    "zh": "两项数值对比条 · 差值",
+    "en": "Paired comparison bars · delta"
+  },
+  "domain": "metrics"
+}

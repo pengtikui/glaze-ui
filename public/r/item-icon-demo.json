@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "item-icon-demo",
+  "type": "registry:component",
+  "title": "ItemIcon examples",
+  "description": "Usage examples for ItemIcon: basic usage; Sizes and radius; In list rows; Tile surfaces and neutral hue.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/item-icon",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "examples",
+    "labels"
+  ],
+  "files": [
+    {
+      "path": "examples/item-icon/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/item-icon/usage.tsx",
+      "content": "import { HouseIcon } from '@phosphor-icons/react'\nimport { ItemIcon } from '@/components/ui/item-icon'\n\nexport function Example() {\n  return (\n    <ItemIcon hue=\"accent\">\n      <HouseIcon weight=\"duotone\" />\n    </ItemIcon>\n  )\n}\n"
+    },
+    {
+      "path": "examples/item-icon/sizes-and-radius.tsx",
+      "type": "registry:component",
+      "target": "components/examples/item-icon/sizes-and-radius.tsx",
+      "content": "import { CpuIcon } from '@phosphor-icons/react'\nimport { ItemIcon } from '@/components/ui/item-icon'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <ItemIcon hue=\"accent\" size=\"sm\" className=\"rounded-icon\"><CpuIcon /></ItemIcon>\n      <ItemIcon hue=\"accent\" size=\"md\"><CpuIcon /></ItemIcon>\n      <ItemIcon hue=\"accent\" size=\"md\" className=\"rounded-full\"><CpuIcon /></ItemIcon>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/item-icon/in-list.tsx",
+      "type": "registry:component",
+      "target": "components/examples/item-icon/in-list.tsx",
+      "content": "import { ShieldCheckIcon } from '@phosphor-icons/react'\nimport { ItemIcon } from '@/components/ui/item-icon'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <ItemIcon hue=\"accent\" size=\"sm\" className=\"rounded-icon\">\n        <ShieldCheckIcon weight=\"duotone\" />\n      </ItemIcon>\n      <div>\n        <div className=\"text-sm font-semibold\">Firewall rules</div>\n        <div className=\"text-xs text-glaze-n600\">12 rules · synced 2 min ago</div>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/item-icon/tile-adaptation.tsx",
+      "type": "registry:component",
+      "target": "components/examples/item-icon/tile-adaptation.tsx",
+      "content": "import { CloudCheckIcon, GearIcon, SparkleIcon } from '@phosphor-icons/react'\nimport { ItemIcon } from '@/components/ui/item-icon'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-3 gap-3\">\n      <Tile tone=\"white\" className=\"p-4 flex-row items-center gap-3\">\n        <ItemIcon hue=\"neutral\"><GearIcon weight=\"duotone\" /></ItemIcon>\n        <span>Neutral base</span>\n      </Tile>\n      <Tile tone=\"accent\" className=\"p-4 flex-row items-center gap-3\">\n        <ItemIcon hue=\"accent\"><CloudCheckIcon weight=\"duotone\" /></ItemIcon>\n        <span>Matching pastel card</span>\n      </Tile>\n      <Tile tone=\"ink\" className=\"p-4 flex-row items-center gap-3\">\n        <ItemIcon hue=\"accent\" onTone=\"ink\"><SparkleIcon weight=\"duotone\" /></ItemIcon>\n        <span>Dark tones</span>\n      </Tile>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

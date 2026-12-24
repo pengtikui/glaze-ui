@@ -1,0 +1,33 @@
+{
+  "slug": "recruiting",
+  "exportName": "RecruitingPage",
+  "index": "27",
+  "title": {
+    "zh": "招聘",
+    "en": "Recruiting"
+  },
+  "badge": "HR.HIRE",
+  "tone": "lilac",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "app",
+  "fullBleed": false,
+  "description": {
+    "zh": "按阶段查看候选人、评价与面试评分。",
+    "en": "Candidates by stage with feedback and interview scores."
+  },
+  "highlights": [
+    {
+      "zh": "各阶段人数一览",
+      "en": "Head count per stage"
+    },
+    {
+      "zh": "五维面试评分雷达图",
+      "en": "Radar chart of five interview scores"
+    },
+    {
+      "zh": "通过后进入下一阶段",
+      "en": "Advance to the next stage"
+    }
+  ]
+}

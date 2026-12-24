@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator-demo",
+  "type": "registry:component",
+  "title": "Separator examples",
+  "description": "Usage examples for Separator: basic usage; Inside cards; In action bars.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/separator",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "examples",
+    "layout"
+  ],
+  "files": [
+    {
+      "path": "examples/separator/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/separator/usage.tsx",
+      "content": "import { Separator } from '@/components/ui/separator'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div>Account settings</div>\n      <Separator />\n      <div className=\"flex h-6 items-center gap-3\">\n        <span>Profile</span>\n        <Separator orientation=\"vertical\" />\n        <span>Security</span>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/separator/card-sections.tsx",
+      "type": "registry:component",
+      "target": "components/examples/separator/card-sections.tsx",
+      "content": "import { Separator } from '@/components/ui/separator'\nimport { Tile } from '@/components/ui/tile'\n\nexport function Example() {\n  return (\n    <Tile tone=\"white\">\n      <div className=\"font-semibold\">Shanghai primary cluster</div>\n      <Separator className=\"my-4\" />\n      <div className=\"flex h-5 items-center gap-3 text-xs\">\n        <span>14 nodes</span>\n        <Separator orientation=\"vertical\" />\n        <span>326 containers</span>\n      </div>\n    </Tile>\n  )\n}\n"
+    },
+    {
+      "path": "examples/separator/action-bar.tsx",
+      "type": "registry:component",
+      "target": "components/examples/separator/action-bar.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Separator } from '@/components/ui/separator'\n\nexport function Example() {\n  return (\n    <div className=\"flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4\">\n      <span>14 online</span>\n      <Separator orientation=\"vertical\" className=\"h-4\" />\n      <span>P95 18ms</span>\n      <Separator orientation=\"vertical\" className=\"h-4\" />\n      <Button size=\"sm\" variant=\"soft\">Refresh</Button>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

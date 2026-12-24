@@ -1,0 +1,27 @@
+{
+  "exportName": "CalendarBookingBlock",
+  "title": {
+    "zh": "预约",
+    "en": "Calendar Slot Booking Block"
+  },
+  "category": "workspace",
+  "tone": "sky",
+  "description": {
+    "zh": "选日期、选时段、填信息的预约流程。",
+    "en": "End-to-end scheduling flow to pick a date, select a time slot, and confirm details."
+  },
+  "highlights": [
+    {
+      "zh": "基于 react-day-picker v10 的日期选择",
+      "en": "Date selection built on react-day-picker v10"
+    },
+    {
+      "zh": "可滚动时段胶囊与选中锁定状态",
+      "en": "Scrollable time-slot pills with locked selection state"
+    },
+    {
+      "zh": "提交后即时呈现预约确认凭证",
+      "en": "Instant booking receipt upon submission"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "code": "T1",
+  "componentName": "BarListCard",
+  "name": {
+    "zh": "排行列表",
+    "en": "Ranked Bar List"
+  },
+  "slots": {
+    "zh": "总指标 · 进度条排行列表",
+    "en": "Total metric · ranked horizontal progress rows"
+  },
+  "domain": "metrics"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-swatch-demo",
+  "type": "registry:component",
+  "title": "ColorSwatch examples",
+  "description": "Usage examples for ColorSwatch: basic usage; Sizes and hue subset; Custom color values.",
+  "registryDependencies": [
+    "@glaze/color-swatch"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/color-swatch/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/color-swatch/usage.tsx",
+      "content": "import * as React from 'react'\nimport { ColorSwatchGroup } from '@/components/ui/color-swatch'\n\nexport function Example() {\n  const [hue, setHue] = React.useState('periwinkle')\n  return <ColorSwatchGroup value={hue} onValueChange={setHue} />\n}\n"
+    },
+    {
+      "path": "examples/color-swatch/sizes-and-subset.tsx",
+      "type": "registry:component",
+      "target": "components/examples/color-swatch/sizes-and-subset.tsx",
+      "content": "import { ColorSwatchGroup } from '@/components/ui/color-swatch'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <ColorSwatchGroup size=\"sm\" defaultValue=\"sky\" hues={['sky', 'mint', 'peach', 'coral']} />\n      <ColorSwatchGroup size=\"md\" defaultValue=\"mint\" hues={['sky', 'mint', 'peach', 'coral']} />\n      <ColorSwatchGroup size=\"lg\" defaultValue=\"peach\" hues={['sky', 'mint', 'peach', 'coral']} />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/color-swatch/custom-swatches.tsx",
+      "type": "registry:component",
+      "target": "components/examples/color-swatch/custom-swatches.tsx",
+      "content": "import * as React from 'react'\nimport { ColorSwatch, ColorSwatchGroup } from '@/components/ui/color-swatch'\n\nconst PRESETS = [\n  { value: '#3B82F6', label: 'Brand blue' },\n  { value: '#10B981', label: 'Emerald' },\n  { value: '#F59E0B', label: 'Amber' },\n  { value: '#EC4899', label: 'Rose' },\n]\n\nexport function Example() {\n  const [selected, setSelected] = React.useState('#3B82F6')\n  return (\n    <ColorSwatchGroup value={selected} onValueChange={setSelected} size=\"lg\">\n      {PRESETS.map((item) => (\n        <ColorSwatch key={item.value} value={item.value} color={item.value} aria-label={item.label} />\n      ))}\n    </ColorSwatchGroup>\n  )\n}\n"
+    }
+  ]
+}

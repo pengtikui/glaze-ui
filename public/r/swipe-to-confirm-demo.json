@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swipe-to-confirm-demo",
+  "type": "registry:component",
+  "title": "SwipeToConfirm examples",
+  "description": "Usage examples for SwipeToConfirm: basic usage; Retry after a failure; Dangerous actions; Disabled.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/swipe-to-confirm"
+  ],
+  "categories": [
+    "examples",
+    "actions"
+  ],
+  "files": [
+    {
+      "path": "examples/swipe-to-confirm/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/swipe-to-confirm/usage.tsx",
+      "content": "import { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'\n\nconst pay = () => new Promise((resolve) => setTimeout(resolve, 1200))\n\nexport function Example() {\n  return (\n    <SwipeToConfirm onConfirm={pay} resetAfter={2400} className=\"max-w-xs\">\n      <SwipeToConfirmLabel>Swipe to pay ¥128.00</SwipeToConfirmLabel>\n      <SwipeToConfirmThumb />\n    </SwipeToConfirm>\n  )\n}\n"
+    },
+    {
+      "path": "examples/swipe-to-confirm/error.tsx",
+      "type": "registry:component",
+      "target": "components/examples/swipe-to-confirm/error.tsx",
+      "content": "import * as React from 'react'\nimport { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'\n\nexport function Example() {\n  const attempts = React.useRef(0)\n\n  async function transfer() {\n    await new Promise((resolve) => setTimeout(resolve, 900))\n    attempts.current += 1\n    if (attempts.current === 1) throw new Error('timeout')\n  }\n\n  return (\n    <SwipeToConfirm variant=\"secondary\" onConfirm={transfer} className=\"max-w-xs\">\n      <SwipeToConfirmLabel>\n        {(status) =>\n          ({\n            idle: 'Swipe to send ¥5,000',\n            pending: 'Sending',\n            confirmed: 'Sent',\n            error: 'Timed out, swipe again',\n          })[status]\n        }\n      </SwipeToConfirmLabel>\n      <SwipeToConfirmThumb />\n    </SwipeToConfirm>\n  )\n}\n"
+    },
+    {
+      "path": "examples/swipe-to-confirm/danger.tsx",
+      "type": "registry:component",
+      "target": "components/examples/swipe-to-confirm/danger.tsx",
+      "content": "import { PowerIcon } from '@phosphor-icons/react'\nimport { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'\n\nexport function Example() {\n  return (\n    <SwipeToConfirm variant=\"danger\" size=\"lg\" resetAfter={2000} className=\"max-w-sm\">\n      <SwipeToConfirmLabel>Swipe to shut down the server</SwipeToConfirmLabel>\n      <SwipeToConfirmThumb>\n        <PowerIcon size={20} weight=\"bold\" />\n      </SwipeToConfirmThumb>\n    </SwipeToConfirm>\n  )\n}\n"
+    },
+    {
+      "path": "examples/swipe-to-confirm/disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/swipe-to-confirm/disabled.tsx",
+      "content": "import { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'\n\nexport function Example() {\n  return (\n    <SwipeToConfirm disabled className=\"max-w-xs\">\n      <SwipeToConfirmLabel>Not enough balance</SwipeToConfirmLabel>\n      <SwipeToConfirmThumb />\n    </SwipeToConfirm>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "count-badge-demo",
+  "type": "registry:component",
+  "title": "CountBadge examples",
+  "description": "Usage examples for CountBadge: basic usage; Dynamic counter; In navigation lists.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/count-badge",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "labels"
+  ],
+  "files": [
+    {
+      "path": "examples/count-badge/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/count-badge/usage.tsx",
+      "content": "import { CountBadge } from '@/components/ui/count-badge'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <CountBadge count={3} hue=\"coral\" />\n      <CountBadge count=\"99+\" hue=\"sky\" />\n      <CountBadge count={12} hue=\"ink\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/count-badge/interactive-counter.tsx",
+      "type": "registry:component",
+      "target": "components/examples/count-badge/interactive-counter.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { CountBadge } from '@/components/ui/count-badge'\n\nexport function Example() {\n  const [count, setCount] = React.useState(7)\n  return (\n    <div className=\"flex items-center gap-3\">\n      <CountBadge count={count > 99 ? '99+' : count} hue=\"coral\" />\n      <Button size=\"sm\" variant=\"secondary\" onClick={() => setCount((c) => c + 1)}>+1</Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/count-badge/in-navigation.tsx",
+      "type": "registry:component",
+      "target": "components/examples/count-badge/in-navigation.tsx",
+      "content": "import { CountBadge } from '@/components/ui/count-badge'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center justify-between rounded-control bg-glaze-n25 px-4 py-2.5\">\n      <span className=\"text-sm font-medium\">Pending approvals</span>\n      <CountBadge count={16} hue=\"accent\" />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

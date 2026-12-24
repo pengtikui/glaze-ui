@@ -1,6 +1,5 @@
 import * as React from 'react'
 import { FeatureIcon } from '@/components/ui/feature-icon'
-import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
@@ -15,9 +14,13 @@ export interface AppLauncherItem {
 }
 
 export interface AppLauncherCardProps extends CardTileProps {
+  /** Heading of the card */
   title: string
+  /** Short text at the right of the heading */
   summary: string
+  /** Apps in the grid; only the first 8 are shown */
   apps: AppLauncherItem[]
+  /** Card background */
   tone?: TileTone
 }
 
@@ -34,8 +37,8 @@ export function AppLauncherCard({
   return (
     <Tile size={size} tone={tone} data-slot="app-launcher-card" className={className} {...props}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="truncate text-[17px] font-bold">{title}</span>
-        <span className="shrink-0 text-[14px] whitespace-nowrap" style={{ color: theme.soft }}>
+        <span className="truncate text-base font-semibold">{title}</span>
+        <span className="shrink-0 text-sm whitespace-nowrap" style={{ color: theme.soft }}>
           {summary}
         </span>
       </div>
@@ -49,7 +52,7 @@ export function AppLauncherCard({
           >
             <FeatureIcon hue={app.hue} surface="tinted" count={app.count}>{app.icon}</FeatureIcon>
             <span
-              className="max-w-full truncate text-[12px] font-medium whitespace-nowrap"
+              className="max-w-full truncate text-xs font-medium whitespace-nowrap"
               style={{ color: theme.soft }}
             >
               {app.name}

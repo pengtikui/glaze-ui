@@ -1,0 +1,13 @@
+{
+  "code": "W6",
+  "componentName": "MultiMetricCard",
+  "name": {
+    "zh": "多指标",
+    "en": "Multi-Metric"
+  },
+  "slots": {
+    "zh": "3 列并排指标 · 可选环比与迷你柱图",
+    "en": "3-column metrics · optional deltas and mini bars"
+  },
+  "domain": "metrics"
+}

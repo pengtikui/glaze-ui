@@ -7,11 +7,8 @@
     "resolveJsonModule": true,
     "baseUrl": ".",
     "paths": {
-      "@/components/ui": ["./registry/glaze/ui/index.ts"],
       "@/components/ui/*": ["./registry/glaze/ui/*"],
-      "@/components/cards": ["./registry/glaze/cards/index.ts"],
       "@/components/cards/*": ["./registry/glaze/cards/*"],
-      "@/components/blocks": ["./registry/glaze/blocks/index.ts"],
       "@/components/blocks/*": ["./registry/glaze/blocks/*"],
       "@/lib/*": ["./registry/glaze/lib/*"],
       "@/styles/*": ["./registry/glaze/styles/*"],

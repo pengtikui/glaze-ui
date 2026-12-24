@@ -10,11 +10,17 @@ export interface BarListItem {
 }
 
 export interface BarListCardProps extends CardTileProps {
+  /** Small caption at the top of the card */
   label: string
+  /** Headline figure */
   bigValue: string | number
+  /** Unit set smaller right after the figure, omit to hide */
   bigUnit?: string
+  /** Line under the headline figure */
   subtitle: string
+  /** Labelled bars at the bottom, percent is the bar length from 0 to 100 */
   items: BarListItem[]
+  /** Card background */
   tone?: TileTone
 }
 
@@ -32,21 +38,21 @@ export function BarListCard({
   const theme = TILE_THEMES[tone]
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="bar-list-card" {...props}>
-      <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+      <span className="text-sm font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
       <span className="flex flex-col gap-0.5">
-        <span className="font-glaze-display text-[48px] leading-[50px] font-bold tracking-[-0.03em]">
+        <span className="font-glaze-display text-5xl leading-12.5 font-bold tracking-tight">
           {bigValue}
-          {bigUnit && <span className="text-[32px]">{bigUnit}</span>}
+          {bigUnit && <span className="text-3xl">{bigUnit}</span>}
         </span>
-        <span className="text-[14px]" style={{ color: theme.soft }}>
+        <span className="text-sm" style={{ color: theme.soft }}>
           {subtitle}
         </span>
       </span>
       <div className="flex-1 flex flex-col justify-end gap-3.5">
         {items.map((item, i) => (
-          <div key={i} className="flex flex-col gap-1.5 text-[12px]">
+          <div key={i} className="flex flex-col gap-1.5 text-xs">
             <span className="flex justify-between gap-2">
               <span className="truncate font-semibold">{item.label}</span>
               <span className="shrink-0 whitespace-nowrap" style={{ color: theme.soft }}>{item.value}</span>

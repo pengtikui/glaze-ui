@@ -1,0 +1,51 @@
+{
+  "title": "AiToolCall",
+  "cnTitle": "AI 工具调用",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "显示一次工具调用的状态、结构化参数和结果。",
+    "en": "Displays a tool invocation’s status, structured arguments, and output."
+  },
+  "parts": [
+    "AiToolCall",
+    "AiToolCallHeader",
+    "AiToolCallContent",
+    "AiToolCallInput",
+    "AiToolCallOutput"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-panel-open",
+      "zh": "工具入参/输出详情已展开",
+      "en": "Present when tool input/output details are expanded"
+    },
+    {
+      "attr": "data-tool-state",
+      "zh": "调用状态（input-streaming | input-available | approval-requested | output-available | output-error）",
+      "en": "Invocation state (input-streaming | input-available | approval-requested | output-available | output-error)"
+    }
+  ],
+  "cssVars": [
+    "--collapsible-panel-height",
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "在对话气泡内展示单次工具/MCP 调用的状态、入参 JSON 与返回输出",
+      "en": "Display status, JSON arguments, and returned output for a single tool or MCP call inside a chat turn"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "ai-trace-waterfall",
+      "zh": "同时审视一整条嵌套调用链的时间轴与耗时分布",
+      "en": "Reviewing an entire nested call tree with timeline offsets"
+    },
+    {
+      "slug": "ai-confirmation",
+      "zh": "高风险工具执行前需要先暂停并请用户批准",
+      "en": "Pausing before a high-risk tool runs to request user approval"
+    }
+  ]
+}

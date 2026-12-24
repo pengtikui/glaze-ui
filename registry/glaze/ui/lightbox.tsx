@@ -1,9 +1,14 @@
 import * as React from 'react'
 import { createPortal } from 'react-dom'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import { cn } from 'cn'
 import { Lightbox as Viewer, type LightboxEventDetail } from 'lightbox3'
 import 'lightbox3/style.css'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
+
+/** `trigger-press` when a thumbnail opens it, `escape-key` for Escape; lightbox3 does not report other causes, so they are `none` */
+export type LightboxChangeEventDetails = ChangeEventDetails<'trigger-press' | 'escape-key' | 'none'>
 
 export interface LightboxProps {
   /** Whether the lightbox is open (controlled) */
@@ -11,17 +16,18 @@ export interface LightboxProps {
   /** Whether it starts open (uncontrolled) */
   defaultOpen?: boolean
   /** Called when it opens or starts closing */
-  onOpenChange?: (open: boolean) => void
+  onOpenChange?: (open: boolean, eventDetails: LightboxChangeEventDetails) => void
   /** Current image in trigger order, starting at 0 (controlled) */
   value?: number
   /** Image shown when opened without a trigger, starting at 0 (uncontrolled) */
   defaultValue?: number
   /** Called when another image is shown */
-  onValueChange?: (value: number) => void
+  onValueChange?: (value: number, eventDetails: LightboxChangeEventDetails) => void
   /** Wraps around at the first and last image */
   loop?: boolean
   /** Enlarges images smaller than the screen; a number caps the scale */
   upscale?: boolean | number
+  /** LightboxTrigger elements and LightboxActions */
   children?: React.ReactNode
 }
 
@@ -50,7 +56,7 @@ function getViewer() {
 }
 
 /** Labels the overlay lightbox3 just created and returns the place for LightboxActions. */
-function setUpOverlay() {
+function setUpOverlay(onEscape: (event: KeyboardEvent) => void) {
   const overlay = document.querySelector<HTMLElement>('.lightbox3-overlay')
   const close = overlay?.querySelector('.lightbox3-close')
   if (!overlay || !close) return null
@@ -73,7 +79,7 @@ function setUpOverlay() {
     if (event.key === 'Escape') {
       // Kept from `document`, where a Dialog or Drawer underneath would close as well
       event.stopPropagation()
-      getViewer().close()
+      onEscape(event)
     } else if (event.key === 'Tab') {
       // Replaces lightbox3's focus trap, which skips links and counts arrows hidden on phones
       event.stopPropagation()
@@ -109,55 +115,59 @@ export function Lightbox({
   children,
 }: LightboxProps) {
   const gallery = React.useId()
-  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
-  const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
+  const [open, setOpen] = useControllableState(controlledOpen, defaultOpen, onOpenChange)
+  const [value, setValue] = useControllableState(controlledValue, defaultValue, onValueChange)
   const [actionsSlot, setActionsSlot] = React.useState<HTMLElement | null>(null)
-  const open = controlledOpen ?? uncontrolledOpen
-  const value = controlledValue ?? uncontrolledValue
 
   // The image lightbox3 is showing; null while closed or closing
   const shown = React.useRef<number | null>(null)
-  // Bumped after every lightbox3 event, so the viewer returns when the owner keeps the old props
+  // Bumped after every lightbox3 event, so the viewer returns when the owner keeps the old state
   const [eventCount, countEvent] = React.useReducer((count: number) => count + 1, 0)
 
-  const latest = React.useRef({ open, value, loop, upscale, onOpenChange, onValueChange })
+  const latest = React.useRef({ open, value, loop, upscale, setOpen, setValue })
   React.useEffect(() => {
-    latest.current = { open, value, loop, upscale, onOpenChange, onValueChange }
+    latest.current = { open, value, loop, upscale, setOpen, setValue }
   })
 
   React.useEffect(() => {
     const viewer = getViewer()
+    // Escape press being handled; lightbox3 sends `close` before `close()` returns
+    let escapeEvent: KeyboardEvent | undefined
 
-    const report = (next: number | null) => {
+    const report = (next: number | null, reason: LightboxChangeEventDetails['reason'], event?: Event) => {
       shown.current = next
       const props = latest.current
       if (next !== null && next !== props.value) {
-        setUncontrolledValue(next)
-        props.onValueChange?.(next)
+        props.setValue(next, createChangeEventDetails(reason, event))
       }
       if ((next !== null) !== props.open) {
-        setUncontrolledOpen(next !== null)
-        props.onOpenChange?.(next !== null)
+        props.setOpen(next !== null, createChangeEventDetails(reason, event))
       }
       countEvent()
     }
     const own = (handler: (detail: LightboxEventDetail) => void) => (detail: LightboxEventDetail) => {
       if (detail.triggerEl?.getAttribute('data-lightbox') === gallery) handler(detail)
     }
+    const closeWithEscape = (event: KeyboardEvent) => {
+      escapeEvent = event
+      viewer.close()
+      escapeEvent = undefined
+    }
 
     const handleOpen = own(({ index }) => {
       // Read by lightbox3 right after this event
       viewer.configure({ loop: latest.current.loop, upscale: latest.current.upscale })
-      report(index)
+      // The effect below only opens it while `open` is set, so anything else is a press on a trigger
+      report(index, latest.current.open ? 'none' : 'trigger-press')
       // The overlay is created right after this event too, and is ready before the next paint
-      queueMicrotask(() => setActionsSlot(setUpOverlay()))
+      queueMicrotask(() => setActionsSlot(setUpOverlay(closeWithEscape)))
     })
-    const handleNavigate = own(({ index }) => report(index))
-    const handleClose = own(() => report(null))
+    const handleNavigate = own(({ index }) => report(index, 'none'))
+    const handleClose = own(() => report(null, escapeEvent ? 'escape-key' : 'none', escapeEvent))
     const handleClosed = own(() => {
       setActionsSlot(null)
       // Closed without a `close` event: another gallery took over
-      if (shown.current !== null) report(null)
+      if (shown.current !== null) report(null, 'none')
     })
 
     viewer
@@ -213,13 +223,7 @@ export interface LightboxTriggerProps extends useRender.ComponentProps<'a'> {
  * Link around a thumbnail; the image grows out of it. Without an `<img>` inside, it works as a text link.
  * When the thumbnail is cropped, pass the full image's size as `data-width` and `data-height` to keep the opening steady.
  */
-export function LightboxTrigger({
-  caption,
-  render,
-  className,
-  onClick,
-  ...props
-}: LightboxTriggerProps) {
+export function LightboxTrigger({ caption, render, className, ...props }: LightboxTriggerProps) {
   const { gallery } = useLightboxContext()
 
   return useRender({
@@ -236,14 +240,17 @@ export function LightboxTrigger({
             'block cursor-zoom-in overflow-hidden rounded-inner outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
             className,
           ),
-      onClick: (event: React.MouseEvent<HTMLAnchorElement>) => {
-        onClick?.(event)
-        // lightbox3 opens from a listener on `document`. Client-side routers listen there too and
-        // would follow the link first; ⌘-click and the like still open the image in a new tab.
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-        event.preventDefault()
-      },
-      ...props,
+      ...mergeProps<'a'>(
+        {
+          onClick(event) {
+            // lightbox3 opens from a listener on `document`. Client-side routers listen there too and
+            // would follow the link first; ⌘-click and the like still open the image in a new tab.
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+            event.preventDefault()
+          },
+        },
+        props,
+      ),
     },
   })
 }

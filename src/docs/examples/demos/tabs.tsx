@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ChartLineUp, Code, FileText, Pulse, Terminal } from '@phosphor-icons/react'
+import { ChartLineUpIcon, CodeIcon, FileTextIcon, PulseIcon, TerminalIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { CountBadge } from '@/components/ui/count-badge'
 import { Input } from '@/components/ui/input'
@@ -83,16 +83,16 @@ export function Example() {
         <Tabs defaultValue="activity" className="w-full max-w-lg">
           <TabsList>
             <TabsTrigger value="activity">
-              <Pulse size={15} weight="bold" />
+              <PulseIcon size={15} weight="bold" />
               <span>实时监控</span>
             </TabsTrigger>
             <TabsTrigger value="alerts">
-              <ChartLineUp size={15} weight="bold" />
+              <ChartLineUpIcon size={15} weight="bold" />
               <span>告警</span>
               <CountBadge count={3} hue="coral" />
             </TabsTrigger>
             <TabsTrigger value="terminal">
-              <Terminal size={15} weight="bold" />
+              <TerminalIcon size={15} weight="bold" />
               <span>终端</span>
             </TabsTrigger>
           </TabsList>
@@ -107,7 +107,7 @@ export function Example() {
           </TabsContent>
         </Tabs>
       ),
-      code: `import { ChartLineUp, Pulse } from '@phosphor-icons/react'
+      code: `import { ChartLineUpIcon, PulseIcon } from '@phosphor-icons/react'
 import { CountBadge } from '@/components/ui/count-badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
@@ -116,11 +116,11 @@ export function Example() {
     <Tabs defaultValue="activity">
       <TabsList>
         <TabsTrigger value="activity">
-          <Pulse size={15} weight="bold" />
+          <PulseIcon size={15} weight="bold" />
           <span>实时监控</span>
         </TabsTrigger>
         <TabsTrigger value="alerts">
-          <ChartLineUp size={15} weight="bold" />
+          <ChartLineUpIcon size={15} weight="bold" />
           <span>告警</span>
           <CountBadge count={3} hue="coral" />
         </TabsTrigger>
@@ -164,11 +164,11 @@ export function Example() {
         <Tabs defaultValue="code" className="w-full max-w-md">
           <TabsList>
             <TabsTrigger value="code">
-              <Code size={15} weight="bold" />
+              <CodeIcon size={15} weight="bold" />
               <span>源码</span>
             </TabsTrigger>
             <TabsTrigger value="docs">
-              <FileText size={15} weight="bold" />
+              <FileTextIcon size={15} weight="bold" />
               <span>文档</span>
             </TabsTrigger>
             <TabsTrigger value="billing" disabled className="opacity-45 cursor-not-allowed">

@@ -1,0 +1,27 @@
+{
+  "exportName": "AiEvalGuardrailBlock",
+  "title": {
+    "zh": "模型评测与安全护栏",
+    "en": "Model Evaluation & Guardrails"
+  },
+  "category": "ai",
+  "tone": "rose",
+  "description": {
+    "zh": "主路由评测对比、安全护栏脱敏处置、澄清追问与语音交互。",
+    "en": "Primary route benchmarks, PII/injection guardrails, clarifying prompts, and voice interaction."
+  },
+  "highlights": [
+    {
+      "zh": "一键切换生产主模型路由",
+      "en": "One-click primary production model route switch"
+    },
+    {
+      "zh": "PII / 提示词注入护栏放行或拦截",
+      "en": "Allow or block PII and prompt-injection guardrail hits"
+    },
+    {
+      "zh": "集成澄清追问与语音交互卡片",
+      "en": "Combines clarifying question and voice interaction cards"
+    }
+  ]
+}

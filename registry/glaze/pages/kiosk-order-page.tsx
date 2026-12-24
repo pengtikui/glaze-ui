@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowCounterClockwise, Bag, Check, ForkKnife, Minus, Plus, Trash } from '@phosphor-icons/react'
+import { ArrowCounterClockwiseIcon, BagIcon, CheckIcon, ForkKnifeIcon, MinusIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import AvocadoIcon from 'kubai-icons-react/icons/avocado'
 import CakeIcon from 'kubai-icons-react/icons/cake'
@@ -164,13 +164,13 @@ function Stepper({ value, label, onChange }: { value: number; label: string; onC
   return (
     <span className="flex shrink-0 items-center gap-1">
       <Button size="icon" variant="secondary" className="size-14" aria-label={`减少${label}`} onClick={() => onChange(value - 1)}>
-        <Minus size={22} weight="bold" />
+        <MinusIcon size={22} weight="bold" />
       </Button>
       <span className="w-10 text-center text-2xl font-semibold" aria-live="polite">
         {value}
       </span>
       <Button size="icon" variant="secondary" className="size-14" aria-label={`增加${label}`} onClick={() => onChange(value + 1)}>
-        <Plus size={22} weight="bold" />
+        <PlusIcon size={22} weight="bold" />
       </Button>
     </span>
   )
@@ -269,8 +269,8 @@ export function KioskOrderPage() {
           <div className="grid grid-cols-2 gap-4">
             {(
               [
-                { id: 'here', label: '堂食', icon: ForkKnife },
-                { id: 'togo', label: '外带', icon: Bag },
+                { id: 'here', label: '堂食', icon: ForkKnifeIcon },
+                { id: 'togo', label: '外带', icon: BagIcon },
               ] as const
             ).map(({ id, label, icon: Icon }) => (
               <Button
@@ -333,7 +333,7 @@ export function KioskOrderPage() {
             )
           })}
           <Button variant="dark-surface" className="mt-auto h-16 flex-col gap-1 rounded-inner px-2 text-xs" onClick={restart}>
-            <ArrowCounterClockwise size={20} />
+            <ArrowCounterClockwiseIcon size={20} />
             重来
           </Button>
         </nav>
@@ -346,7 +346,7 @@ export function KioskOrderPage() {
               className="h-14 px-6 text-lg"
               onClick={() => setService(service === 'here' ? 'togo' : 'here')}
             >
-              {service === 'here' ? <ForkKnife size={22} /> : <Bag size={22} />}
+              {service === 'here' ? <ForkKnifeIcon size={22} /> : <BagIcon size={22} />}
               {service === 'here' ? '堂食' : '外带'}
             </Button>
           </div>
@@ -436,7 +436,7 @@ export function KioskOrderPage() {
                       >
                         <span className="flex-1">{item.label}</span>
                         {item.price !== 0 && <span>{item.price > 0 ? `+${money(item.price)}` : `-${money(-item.price)}`}</span>}
-                        {on && <Check size={22} weight="bold" aria-hidden />}
+                        {on && <CheckIcon size={22} weight="bold" aria-hidden />}
                       </button>
                     )
                   })}
@@ -473,11 +473,11 @@ export function KioskOrderPage() {
                 ) : (
                   <span className="flex items-center gap-1">
                     <Button size="icon" variant="danger" className="size-14" aria-label={`删除${line.food.name}`} onClick={() => changeLine(line.key, 0)}>
-                      <Trash size={22} />
+                      <TrashIcon size={22} />
                     </Button>
                     <span className="w-10 text-center text-2xl font-semibold">1</span>
                     <Button size="icon" variant="secondary" className="size-14" aria-label={`增加${line.food.name}`} onClick={() => changeLine(line.key, 2)}>
-                      <Plus size={22} weight="bold" />
+                      <PlusIcon size={22} weight="bold" />
                     </Button>
                   </span>
                 )}

@@ -1,0 +1,13 @@
+{
+  "code": "S36",
+  "componentName": "HoldActionCard",
+  "name": {
+    "zh": "长按确认",
+    "en": "Hold to Confirm"
+  },
+  "slots": {
+    "zh": "危险操作说明 · 长按进度确认按钮",
+    "en": "Risky action note · press-and-hold confirmation button"
+  },
+  "domain": "controls"
+}

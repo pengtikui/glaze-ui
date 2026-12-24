@@ -1,0 +1,111 @@
+{
+  "title": "Combobox",
+  "cnTitle": "可搜索下拉",
+  "category": "selection",
+  "kind": "base-ui",
+  "baseUiSlug": "combobox",
+  "baseUiPackage": "@base-ui/react/combobox",
+  "description": {
+    "zh": "可以输入搜索的下拉选择，支持多选。",
+    "en": "Searchable dropdown select supporting single and multiple values."
+  },
+  "parts": [
+    "Combobox",
+    "ComboboxInput",
+    "ComboboxTrigger",
+    "ComboboxClear",
+    "ComboboxContent",
+    "ComboboxList",
+    "ComboboxEmpty",
+    "ComboboxItem",
+    "ComboboxGroup",
+    "ComboboxLabel",
+    "ComboboxSeparator",
+    "ComboboxCollection",
+    "ComboboxValue",
+    "ComboboxChips",
+    "ComboboxChip",
+    "ComboboxChipsInput",
+    "ComboboxTagInput",
+    "useComboboxAnchor"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "选项面板展开态",
+      "en": "Present when the options popup is open"
+    },
+    {
+      "attr": "data-highlighted",
+      "zh": "高亮选项",
+      "en": "Present on the highlighted option"
+    },
+    {
+      "attr": "data-selected",
+      "zh": "已选选项",
+      "en": "Present on a selected option"
+    },
+    {
+      "attr": "data-invalid",
+      "zh": "ComboboxTagInput 里有没通过校验的内容",
+      "en": "Present when ComboboxTagInput holds text that failed validation"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin",
+    "--anchor-width"
+  ],
+  "whenToUse": [
+    {
+      "zh": "主要靠打字查找，输入框本身就是入口，结果仍受限于候选项",
+      "en": "Finding an option mainly by typing, where the input itself is the entry point and values stay constrained to the list"
+    },
+    {
+      "zh": "需要芯片式多选标签输入（ComboboxTagInput）",
+      "en": "Multi-select chip input (ComboboxTagInput)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "select",
+      "zh": "先点开再选，搜索只是辅助（SelectFilterProvider）",
+      "en": "Opening a list first, with search only as an aid (SelectFilterProvider)"
+    },
+    {
+      "slug": "autocomplete",
+      "zh": "允许自由文本输入，候选仅作补全提示",
+      "en": "Free-text entry where suggestions are optional hints"
+    },
+    {
+      "slug": "command",
+      "zh": "全局搜索、跳转页面或执行命令",
+      "en": "Global search, page navigation, or command execution"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "↑ / ↓",
+      "zh": "在过滤结果中移动高亮项",
+      "en": "Move the highlight through filtered results"
+    },
+    {
+      "key": "Enter",
+      "zh": "选中高亮项，多选时切换选中状态。ComboboxTagInput 将输入内容添加为标签",
+      "en": "Select the highlighted item or toggle it in multiple mode. ComboboxTagInput adds the typed text as a tag"
+    },
+    {
+      "key": "Backspace",
+      "zh": "输入为空时删除最后一个标签。ComboboxTagInput 第一次按下标记标签，第二次删除",
+      "en": "When the input is empty, remove the last chip. In ComboboxTagInput, press once to mark the last tag and again to remove it"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭下拉列表",
+      "en": "Close the dropdown list"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

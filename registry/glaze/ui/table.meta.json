@@ -1,0 +1,51 @@
+{
+  "title": "Table",
+  "cnTitle": "表格",
+  "category": "data",
+  "kind": "primitive",
+  "description": {
+    "zh": "基础表格，有三种行高，表头可吸顶。",
+    "en": "Base table with three row densities and optional sticky header."
+  },
+  "parts": [
+    "Table",
+    "TableHeader",
+    "TableBody",
+    "TableFooter",
+    "TableRow",
+    "TableHead",
+    "TableCell",
+    "TableCaption"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-density",
+      "zh": "表格密度（compact | comfortable | spacious）",
+      "en": "Table row density (compact | comfortable | spacious)"
+    },
+    {
+      "attr": "data-state",
+      "zh": "行上传 selected 时显示选中底色",
+      "en": "Highlights row background when set to selected"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "轻量静态数据展示、键值对比或已由外部控制好数据的简单表格",
+      "en": "Lightweight static tables, structured comparisons, or externally managed tabular data"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "data-table",
+      "zh": "需要列排序、搜索过滤、列显隐、分页或勾选批量操作",
+      "en": "Column sorting, search filtering, column visibility, pagination, or bulk selection"
+    },
+    {
+      "slug": "key-value-list",
+      "zh": "只展示单条对象的属性名与值",
+      "en": "Attributes of a single object"
+    }
+  ]
+}

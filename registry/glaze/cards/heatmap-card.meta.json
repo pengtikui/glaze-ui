@@ -1,0 +1,13 @@
+{
+  "code": "W7",
+  "componentName": "HeatmapCard",
+  "name": {
+    "zh": "热力图",
+    "en": "Activity Heatmap"
+  },
+  "slots": {
+    "zh": "7×24 活跃度热力矩阵",
+    "en": "7×24 intensity matrix grid"
+  },
+  "domain": "charts"
+}

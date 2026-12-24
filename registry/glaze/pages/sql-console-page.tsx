@@ -1,13 +1,13 @@
 import * as React from 'react'
 import {
-  CalendarBlank,
-  ClockCounterClockwise,
-  DownloadSimple,
-  FloppyDisk,
-  Hash,
-  Play,
-  Table as TableIcon,
-  TextT,
+  CalendarBlankIcon,
+  ClockCounterClockwiseIcon,
+  DownloadSimpleIcon,
+  FloppyDiskIcon,
+  HashIcon,
+  PlayIcon,
+  TableIcon,
+  TextTIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Alert, AlertTitle } from '@/components/ui/alert'
@@ -86,10 +86,10 @@ const TABLES: DataTable[] = [
 ]
 
 const COLUMN_ICONS: Record<ColumnType, React.ReactNode> = {
-  text: <TextT size={14} />,
-  int: <Hash size={14} />,
-  numeric: <Hash size={14} />,
-  date: <CalendarBlank size={14} />,
+  text: <TextTIcon size={14} />,
+  int: <HashIcon size={14} />,
+  numeric: <HashIcon size={14} />,
+  date: <CalendarBlankIcon size={14} />,
 }
 
 const DATABASES = [
@@ -247,7 +247,7 @@ export function SqlConsolePage() {
             <div
               ref={gutterRef}
               aria-hidden
-              className="shrink-0 overflow-hidden py-4 pr-2 pl-5 text-right font-glaze-mono text-sm leading-6 text-glaze-n500 select-none"
+              className="shrink-0 overflow-hidden py-4 pr-2 pl-5 text-right font-glaze-mono text-sm leading-6 text-glaze-n600 select-none"
             >
               {Array.from({ length: lineCount }, (_, i) => (
                 <div key={i}>{i + 1}</div>
@@ -275,11 +275,11 @@ export function SqlConsolePage() {
           </div>
           <div className="flex items-center justify-between gap-3 border-t border-glaze-n100 px-4 py-3">
             <Button size="sm" variant="ghost" onClick={() => toast({ title: '查询已保存', status: 'normal' })}>
-              <FloppyDisk size={16} />
+              <FloppyDiskIcon size={16} />
               保存
             </Button>
             <Button size="sm" onClick={() => run(sql)}>
-              <Play size={14} weight="fill" />
+              <PlayIcon size={14} weight="fill" />
               运行
               <Kbd className="hidden sm:inline-flex">⌘↵</Kbd>
             </Button>
@@ -299,7 +299,7 @@ export function SqlConsolePage() {
                 <span className="flex items-center gap-3 text-sm text-glaze-n600 tabular-nums">
                   {result.rows.length} 行 · {result.ms} ms
                   <Button size="sm" variant="secondary" onClick={download}>
-                    <DownloadSimple size={16} />
+                    <DownloadSimpleIcon size={16} />
                     CSV
                   </Button>
                 </span>
@@ -362,7 +362,7 @@ export function SqlConsolePage() {
                       onClick={() => load(item.sql)}
                       className="flex w-full cursor-pointer items-center gap-3 rounded-control border-0 bg-transparent px-3 py-2.5 text-left text-glaze-n900 outline-none hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                     >
-                      <ClockCounterClockwise size={16} className="shrink-0 text-glaze-n600" aria-hidden />
+                      <ClockCounterClockwiseIcon size={16} className="shrink-0 text-glaze-n600" aria-hidden />
                       <span className="min-w-0 flex-1 truncate font-glaze-mono text-sm">{item.sql}</span>
                       <span className="shrink-0 text-xs text-glaze-n600 tabular-nums">
                         {item.time} · {item.ms} ms

@@ -12,11 +12,13 @@ export interface FeatureFlagCardProps extends CardTileProps {
   description: string
   /** Environment tag */
   environment?: string
+  /** Whether the flag is on at first */
   defaultEnabled?: boolean
   /** Share of users that get the feature, 0–100 */
   defaultRollout?: number
   /** Groups that always get it */
   segments?: string[]
+  /** Called when the switch is toggled or the rollout slider is released */
   onChange?: (state: { enabled: boolean; rollout: number }) => void
 }
 

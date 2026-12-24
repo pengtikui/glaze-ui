@@ -1,0 +1,290 @@
+{
+  "site": {
+    "name": "Glaze",
+    "cnName": "Glaze（釉）",
+    "tagline": "基于 Base UI 1.10、Tailwind CSS v4 与 Recharts v3 的 React 组件库，用 shadcn CLI 安装",
+    "taglineEn": "React components built on Base UI 1.10, Tailwind CSS v4 and Recharts v3, installed with the shadcn CLI",
+    "homepage": "https://github.com/pengtikui/glaze-ui",
+    "repository": "https://github.com/pengtikui/glaze-ui",
+    "registryNamespace": "@glaze",
+    "registryBaseUrl": "https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public",
+    "registryUrlTemplate": "https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/{name}.json",
+    "registryLanguage": "en"
+  },
+  "componentCategories": [
+    {
+      "id": "layout",
+      "title": "布局",
+      "en": "Layout",
+      "description": "卡片容器、栅格、分隔线、滚动区和分栏"
+    },
+    {
+      "id": "actions",
+      "title": "按钮与操作",
+      "en": "Buttons & Actions",
+      "description": "按钮、开关按钮、工具栏、批量操作栏和防误触确认"
+    },
+    {
+      "id": "labels",
+      "title": "标签与图标",
+      "en": "Labels & Icons",
+      "description": "头像、标签、状态、角标、按键提示和图标底托"
+    },
+    {
+      "id": "inputs",
+      "title": "输入与表单",
+      "en": "Inputs & Forms",
+      "description": "文本、数字、密码、验证码和支付信息输入，滑块、上传与表单校验"
+    },
+    {
+      "id": "selection",
+      "title": "选择",
+      "en": "Selection",
+      "description": "勾选、单选、开关、下拉选择、自动补全、评分、颜色和表情"
+    },
+    {
+      "id": "datetime",
+      "title": "日期与时间",
+      "en": "Date & Time",
+      "description": "日历，以及日、周、月、季度、年和时间的选择"
+    },
+    {
+      "id": "navigation",
+      "title": "导航与菜单",
+      "en": "Navigation & Menus",
+      "description": "标签页、面包屑、分页、步骤条、侧边栏、菜单和命令面板"
+    },
+    {
+      "id": "overlays",
+      "title": "浮层",
+      "en": "Overlays",
+      "description": "文字提示、气泡卡片、对话框、抽屉、浮动面板和灯箱"
+    },
+    {
+      "id": "feedback",
+      "title": "反馈",
+      "en": "Feedback",
+      "description": "提示条、通知、进度、用量、骨架屏和空状态"
+    },
+    {
+      "id": "data",
+      "title": "数据展示",
+      "en": "Data Display",
+      "description": "表格、键值、树、时间线、折叠、轮播、JSON 和各类码"
+    },
+    {
+      "id": "charts",
+      "title": "图表",
+      "en": "Charts & DataViz",
+      "description": "面积、折线、柱状、饼图、雷达、热力、漏斗、桑基与瀑布等图表"
+    },
+    {
+      "id": "ai",
+      "title": "AI 对话",
+      "en": "AI Elements",
+      "description": "对话、推理过程、工具调用、操作确认和产物预览"
+    },
+    {
+      "id": "topology",
+      "title": "拓扑图",
+      "en": "Topology & Architecture",
+      "description": "基于 @xyflow/react 的拓扑画布、节点、分组、连线和详情面板"
+    }
+  ],
+  "cardDomains": [
+    {
+      "id": "all",
+      "title": "全部",
+      "en": "All"
+    },
+    {
+      "id": "metrics",
+      "title": "指标",
+      "en": "Metrics & KPI"
+    },
+    {
+      "id": "charts",
+      "title": "图表",
+      "en": "Charts & Analytics"
+    },
+    {
+      "id": "workspace",
+      "title": "协作与项目",
+      "en": "Workspace & Projects"
+    },
+    {
+      "id": "controls",
+      "title": "控制与表单",
+      "en": "Controls & Forms"
+    },
+    {
+      "id": "ai",
+      "title": "AI",
+      "en": "AI & Agents"
+    },
+    {
+      "id": "ops",
+      "title": "运维与拓扑",
+      "en": "Ops & Topology"
+    },
+    {
+      "id": "finance",
+      "title": "金融",
+      "en": "Finance & Markets"
+    },
+    {
+      "id": "social",
+      "title": "社交与主页",
+      "en": "Social & Creator"
+    },
+    {
+      "id": "life",
+      "title": "生活与家居",
+      "en": "Life & Smart Home"
+    },
+    {
+      "id": "health",
+      "title": "健康与运动",
+      "en": "Health & Fitness"
+    },
+    {
+      "id": "learning",
+      "title": "学习",
+      "en": "Learning"
+    },
+    {
+      "id": "travel",
+      "title": "出行",
+      "en": "Travel & Transport"
+    },
+    {
+      "id": "commerce",
+      "title": "商业与账单",
+      "en": "Commerce & Billing"
+    },
+    {
+      "id": "media",
+      "title": "影音与阅读",
+      "en": "Media & Reading"
+    },
+    {
+      "id": "industry",
+      "title": "仓储与制造",
+      "en": "Warehousing & Manufacturing"
+    }
+  ],
+  "blockCategories": [
+    {
+      "id": "all",
+      "title": "全部",
+      "en": "All"
+    },
+    {
+      "id": "auth",
+      "title": "登录与引导",
+      "en": "Auth & Onboarding"
+    },
+    {
+      "id": "dashboard",
+      "title": "数据与分析",
+      "en": "Analytics & Data"
+    },
+    {
+      "id": "workspace",
+      "title": "协作与项目",
+      "en": "Workspace & Projects"
+    },
+    {
+      "id": "ai",
+      "title": "AI 工作台",
+      "en": "AI & Agents"
+    },
+    {
+      "id": "ops",
+      "title": "运维与工程",
+      "en": "Ops & Engineering"
+    },
+    {
+      "id": "settings",
+      "title": "设置与安全",
+      "en": "Settings & Admin"
+    },
+    {
+      "id": "commerce",
+      "title": "商业与交易",
+      "en": "Commerce & Billing"
+    },
+    {
+      "id": "finance",
+      "title": "金融与资产",
+      "en": "Finance & Markets"
+    },
+    {
+      "id": "social",
+      "title": "社交与内容",
+      "en": "Social & Marketing"
+    },
+    {
+      "id": "life",
+      "title": "生活与出行",
+      "en": "Life & Travel"
+    },
+    {
+      "id": "media",
+      "title": "影音与阅读",
+      "en": "Media & Reading"
+    },
+    {
+      "id": "site",
+      "title": "官网与营销",
+      "en": "Websites & Marketing"
+    }
+  ],
+  "pageCategories": [
+    {
+      "id": "all",
+      "title": "全部",
+      "en": "All"
+    },
+    {
+      "id": "app",
+      "title": "业务应用",
+      "en": "Applications & Flows"
+    },
+    {
+      "id": "workspace",
+      "title": "协作",
+      "en": "Workspace & Productivity"
+    },
+    {
+      "id": "dashboard",
+      "title": "看板",
+      "en": "Dashboards & Consoles"
+    },
+    {
+      "id": "ops",
+      "title": "运维",
+      "en": "Ops & Topology"
+    },
+    {
+      "id": "finance",
+      "title": "金融",
+      "en": "Finance & Trading"
+    },
+    {
+      "id": "commerce",
+      "title": "零售与电商",
+      "en": "Retail & Commerce"
+    },
+    {
+      "id": "life",
+      "title": "生活与学习",
+      "en": "Life & Learning"
+    },
+    {
+      "id": "site",
+      "title": "官网与内容",
+      "en": "Websites & Content"
+    }
+  ]
+}

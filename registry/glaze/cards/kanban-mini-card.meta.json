@@ -1,0 +1,13 @@
+{
+  "code": "L6",
+  "componentName": "KanbanMiniCard",
+  "name": {
+    "zh": "迷你看板",
+    "en": "Mini Kanban"
+  },
+  "slots": {
+    "zh": "泳道计数 · 任务卡片组",
+    "en": "Column counters · stacked task cards"
+  },
+  "domain": "workspace"
+}

@@ -1,0 +1,27 @@
+{
+  "exportName": "SettingsIntegrationsBlock",
+  "title": {
+    "zh": "第三方集成市场",
+    "en": "Integrations Marketplace"
+  },
+  "category": "settings",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "按分类检索的第三方应用集成列表，支持开关与参数配置弹窗。",
+    "en": "Searchable third-party integrations directory with enable toggles and config modal."
+  },
+  "highlights": [
+    {
+      "zh": "关键词搜索 + 业务分类实时过滤",
+      "en": "Live filtering by keyword and integration category"
+    },
+    {
+      "zh": "一键启停已连接应用与状态统计",
+      "en": "One-click connect/disconnect switches with active count"
+    },
+    {
+      "zh": "弹窗配置 Webhook 地址与事件范围",
+      "en": "Modal dialog to configure Webhook URLs and event scopes"
+    }
+  ]
+}

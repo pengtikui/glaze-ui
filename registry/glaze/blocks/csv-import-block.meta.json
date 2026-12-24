@@ -1,0 +1,27 @@
+{
+  "exportName": "CsvImportBlock",
+  "title": {
+    "zh": "CSV 批量导入",
+    "en": "CSV Import"
+  },
+  "category": "dashboard",
+  "tone": "peach",
+  "description": {
+    "zh": "上传、字段映射与异常行校验三步导入向导。",
+    "en": "Three-step CSV import wizard covering upload, column mapping, and row validation."
+  },
+  "highlights": [
+    {
+      "zh": "Stepper 分步引导上传与映射",
+      "en": "Stepper-guided upload and schema mapping flow"
+    },
+    {
+      "zh": "逐列下拉绑定目标字段",
+      "en": "Per-column dropdown mapping to target fields"
+    },
+    {
+      "zh": "异常行高亮提示与自动跳过",
+      "en": "Invalid row highlighting with automatic skip option"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "ThemeToggle",
+  "cnTitle": "主题切换",
+  "category": "actions",
+  "kind": "primitive",
+  "description": {
+    "zh": "切换浅色、深色或跟随系统。",
+    "en": "Control for switching between light, dark, and system themes."
+  },
+  "parts": [
+    "ThemeToggle"
+  ],
+  "dataAttributes": [],
+  "cssVars": [
+    "--glaze-raised",
+    "--glaze-shadow-subtle"
+  ]
+}

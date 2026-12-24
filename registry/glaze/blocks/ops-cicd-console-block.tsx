@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowClockwise, CheckCircle, GitCommit } from '@phosphor-icons/react'
+import { ArrowClockwiseIcon, CheckCircleIcon, GitCommitIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CodeDeployCard } from '@/components/cards/code-deploy-card'
 import { JsonInspectorCard } from '@/components/cards/json-inspector-card'
@@ -11,7 +11,10 @@ import { Grid } from '@/components/ui/grid'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Status } from '@/lib/tokens'
+
+export type OpsCicdConsoleBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface OpsCicdConsoleBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -29,8 +32,12 @@ export interface OpsCicdConsoleBlockProps
   runNumber?: string
   /** Total build duration */
   totalDuration?: string
-  /** Pipeline stages and their debug output */
+  /** Pipeline stages and their output; pass it together with onStagesChange to control the list */
   stages?: CicdStageDetail[]
+  /** Pipeline stages the console starts with when it manages the list itself */
+  defaultStages?: CicdStageDetail[]
+  /** Called with the next stages when a rerun starts (`item-press`) and when it finishes (`none`) */
+  onStagesChange?: (stages: CicdStageDetail[], eventDetails: OpsCicdConsoleBlockChangeEventDetails) => void
   /** Latest deployment card data */
   deployment?: CicdDeploymentSummary
   /** Build metrics summary */
@@ -182,9 +189,11 @@ export function OpsCicdConsoleBlock({
   commit = 'a8f31c9 · 优化结算页并发锁',
   runNumber: initialRunNumber = '#482',
   totalDuration = '4m 02s',
-  stages: initialStages = DEFAULT_STAGES,
+  stages: stagesProp,
+  defaultStages = DEFAULT_STAGES,
   deployment: initialDeployment = DEFAULT_DEPLOYMENT,
   metrics = DEFAULT_METRICS,
+  onStagesChange,
   onRerun,
   onSelectStage,
   className,
@@ -193,8 +202,14 @@ export function OpsCicdConsoleBlock({
   const toast = useToast()
   const [env, setEnv] = React.useState<CicdEnv>('prod')
   const [runNumber, setRunNumber] = React.useState(initialRunNumber)
-  const [stages, setStages] = React.useState<CicdStageDetail[]>(initialStages)
-  const [selectedStageId, setSelectedStageId] = React.useState<string>(initialStages[0]?.id ?? '')
+  const [stages, setStages] = useControllableState<CicdStageDetail[], OpsCicdConsoleBlockChangeEventDetails>(
+    stagesProp,
+    defaultStages,
+    onStagesChange,
+  )
+  // The stages as they were before the run in progress; a finished run restores their badges and output
+  const stagesBeforeRunRef = React.useRef(stages)
+  const [selectedStageId, setSelectedStageId] = React.useState<string>(stages[0]?.id ?? '')
   const [isRunning, setIsRunning] = React.useState(false)
   const [deployStatus, setDeployStatus] = React.useState<{ status: Status; label: string }>({
     status: initialDeployment.status ?? 'normal',
@@ -226,13 +241,14 @@ export function OpsCicdConsoleBlock({
     onSelectStage?.(stageId)
   }
 
-  const handleRerun = () => {
+  const handleRerun = (event?: React.MouseEvent) => {
+    if (timerRef.current === null) stagesBeforeRunRef.current = stages
     const nextRun = incrementRunNumber(runNumber)
     setRunNumber(nextRun)
     setIsRunning(true)
     setDeployStatus({ status: 'info', label: '发布中' })
-    setStages((prev) =>
-      prev.map((stage, idx) => ({
+    setStages(
+      stages.map((stage, idx) => ({
         ...stage,
         status: idx === 0 ? 'info' : 'disabled',
         badge: idx === 0 ? '执行中' : '排队中',
@@ -243,6 +259,7 @@ export function OpsCicdConsoleBlock({
           state: idx === 0 ? 'running' : 'queued',
         },
       })),
+      createChangeEventDetails('item-press', event),
     )
     if (stages[0]) setSelectedStageId(stages[0].id)
 
@@ -258,7 +275,7 @@ export function OpsCicdConsoleBlock({
       setIsRunning(false)
       setDeployStatus({ status: 'normal', label: '部署成功' })
       setStages(
-        initialStages.map((stage) => ({
+        stagesBeforeRunRef.current.map((stage) => ({
           ...stage,
           status: 'normal',
           badge: stage.id === 'deploy' ? '全量生效' : stage.badge,
@@ -269,6 +286,7 @@ export function OpsCicdConsoleBlock({
             state: 'passed',
           },
         })),
+        createChangeEventDetails('none'),
       )
       toast({ title: `流水线 ${nextRun} 已全部通过`, status: 'normal' })
       timerRef.current = null
@@ -284,7 +302,7 @@ export function OpsCicdConsoleBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status={overallStatus.status} size="sm">
@@ -292,7 +310,7 @@ export function OpsCicdConsoleBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -316,7 +334,7 @@ export function OpsCicdConsoleBlock({
             ]}
           />
           <Button size="sm" variant="primary" disabled={isRunning} onClick={handleRerun}>
-            <ArrowClockwise size={14} weight="bold" className={isRunning ? 'animate-spin' : undefined} />
+            <ArrowClockwiseIcon size={14} weight="bold" className={isRunning ? 'animate-spin' : undefined} />
             <span>{isRunning ? '构建中' : '触发重跑'}</span>
           </Button>
         </div>
@@ -373,7 +391,7 @@ export function OpsCicdConsoleBlock({
           label="7 日构建成功率"
           value={metrics.successRate}
           unit="%"
-          icon={<CheckCircle size={18} weight="bold" />}
+          icon={<CheckCircleIcon size={18} weight="bold" />}
         />
 
         <ProgressCard
@@ -385,9 +403,9 @@ export function OpsCicdConsoleBlock({
         />
       </Grid>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[12px] text-glaze-n600">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-glaze-n600">
         <span className="inline-flex items-center gap-1.5 font-glaze-mono">
-          <GitCommit size={14} weight="bold" />
+          <GitCommitIcon size={14} weight="bold" />
           <span>{commit}</span>
         </span>
         <span className="font-glaze-mono tabular-nums">

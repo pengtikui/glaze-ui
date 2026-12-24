@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "barcode-demo",
+  "type": "registry:component",
+  "title": "Barcode examples",
+  "description": "Usage examples for Barcode: basic usage; Product barcode; Size.",
+  "registryDependencies": [
+    "@glaze/barcode"
+  ],
+  "categories": [
+    "examples",
+    "data"
+  ],
+  "files": [
+    {
+      "path": "examples/barcode/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/barcode/usage.tsx",
+      "content": "import { Barcode } from '@/components/ui/barcode'\n\nexport function Example() {\n  return <Barcode value=\"SF1428865309217\" aria-label=\"Tracking number SF1428865309217\" />\n}\n"
+    },
+    {
+      "path": "examples/barcode/ean13.tsx",
+      "type": "registry:component",
+      "target": "components/examples/barcode/ean13.tsx",
+      "content": "import { Barcode } from '@/components/ui/barcode'\n\nexport function Example() {\n  return <Barcode format=\"ean13\" value=\"690123456789\" aria-label=\"Product barcode\" />\n}\n"
+    },
+    {
+      "path": "examples/barcode/sizes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/barcode/sizes.tsx",
+      "content": "import { Barcode, BarcodeBars } from '@/components/ui/barcode'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col items-center gap-5\">\n      <Barcode value=\"A-2041\" className=\"w-72\" />\n      <Barcode value=\"A-2041\" className=\"w-40\">\n        <BarcodeBars />\n      </Barcode>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

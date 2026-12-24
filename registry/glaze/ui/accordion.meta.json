@@ -1,0 +1,72 @@
+{
+  "title": "Accordion",
+  "cnTitle": "折叠面板",
+  "category": "data",
+  "kind": "base-ui",
+  "baseUiSlug": "accordion",
+  "baseUiPackage": "@base-ui/react/accordion",
+  "description": {
+    "zh": "一组可以展开收起的面板。",
+    "en": "Stack of collapsible content panels."
+  },
+  "parts": [
+    "Accordion",
+    "AccordionItem",
+    "AccordionTrigger",
+    "AccordionContent"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-open",
+      "zh": "面板处于展开态",
+      "en": "Present when the panel is expanded"
+    },
+    {
+      "attr": "data-panel-open",
+      "zh": "触发器对应面板已展开",
+      "en": "Present on the trigger when its panel is expanded"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "面板项被禁用",
+      "en": "Present when the item is disabled"
+    }
+  ],
+  "cssVars": [
+    "--accordion-panel-height"
+  ],
+  "whenToUse": [
+    {
+      "zh": "一组结构相同的 FAQ、配置分类或详情分段，支持单项或多项同时展开",
+      "en": "Uniform groups of FAQs, settings categories, or detail sections supporting single or multiple expansion"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "collapsible",
+      "zh": "只有一个独立的展开/收起区域",
+      "en": "A single standalone expand/collapse section"
+    },
+    {
+      "slug": "tabs",
+      "zh": "各区块地位平等且每次只看其中一个",
+      "en": "Peer sections viewed one at a time"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter / Space",
+      "zh": "展开或收起当前面板",
+      "en": "Expand or collapse the focused panel"
+    },
+    {
+      "key": "Tab / Shift + Tab",
+      "zh": "按页面顺序移动焦点，包括展开内容中的可聚焦控件",
+      "en": "Follow the page tab order, including controls in expanded panels"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

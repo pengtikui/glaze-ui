@@ -1,0 +1,13 @@
+{
+  "code": "S21",
+  "componentName": "HealthPulseCard",
+  "name": {
+    "zh": "心率",
+    "en": "Heart Rate"
+  },
+  "slots": {
+    "zh": "BPM 大数字 · 心电折线",
+    "en": "Large BPM value · ECG sparkline"
+  },
+  "domain": "health"
+}

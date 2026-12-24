@@ -1,0 +1,13 @@
+{
+  "code": "S29",
+  "componentName": "SocialFollowerCard",
+  "name": {
+    "zh": "粉丝数",
+    "en": "Followers"
+  },
+  "slots": {
+    "zh": "平台预设 · 粉丝大数 · 增长胶囊 · 关注按钮",
+    "en": "Platform preset · follower count · growth pill · follow button"
+  },
+  "domain": "social"
+}

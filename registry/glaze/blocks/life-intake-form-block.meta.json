@@ -1,0 +1,27 @@
+{
+  "exportName": "LifeIntakeFormBlock",
+  "title": {
+    "zh": "就诊登记表",
+    "en": "Patient Intake Form"
+  },
+  "category": "life",
+  "tone": "aqua",
+  "description": {
+    "zh": "分三部分填写的就诊登记表。",
+    "en": "A three-part check-in form for clinic visits."
+  },
+  "highlights": [
+    {
+      "zh": "人体部位图",
+      "en": "Body map"
+    },
+    {
+      "zh": "疼痛程度",
+      "en": "Pain scale"
+    },
+    {
+      "zh": "填写进度",
+      "en": "Progress by section"
+    }
+  ]
+}

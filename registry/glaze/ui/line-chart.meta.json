@@ -1,0 +1,64 @@
+{
+  "title": "LineChart",
+  "cnTitle": "折线图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "折线图，含预测虚线、区间标注、误差线和缩放联动。",
+    "en": "Line chart with forecast dashes, bands and markers, error bars, a range slider, drag to zoom, and synced charts."
+  },
+  "parts": [
+    "LineChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "展示连续时间序列的趋势走向、多条指标曲线对比，以及关键事件标注（annotations）",
+      "en": "Continuous time-series trends, multi-metric line comparisons, and event markers (annotations)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "area-chart",
+      "zh": "强调总量规模或需要堆叠面积展示占比构成",
+      "en": "Emphasizing cumulative volume or stacked part-to-whole trends"
+    },
+    {
+      "slug": "bar-chart",
+      "zh": "横轴是离散分类而非连续时间",
+      "en": "Discrete categories rather than continuous time"
+    },
+    {
+      "slug": "spark-chart",
+      "zh": "KPI 卡片内无坐标轴的极简趋势缩略线",
+      "en": "Minimal axis-free trend sparkline inside KPI cards"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / ↑",
+      "zh": "读取并播报上一个数据点",
+      "en": "Move to and announce the previous data point"
+    },
+    {
+      "key": "→ / ↓",
+      "zh": "读取并播报下一个数据点",
+      "en": "Move to and announce the next data point"
+    },
+    {
+      "key": "Home / End",
+      "zh": "跳到首尾数据点",
+      "en": "Jump to the first or last data point"
+    },
+    {
+      "key": "Esc",
+      "zh": "清除当前读取的数据点，焦点留在图表上",
+      "en": "Clear the active data point and keep focus on the chart"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+    "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
+  }
+}

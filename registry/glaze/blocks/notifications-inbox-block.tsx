@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { BellSlash, Check } from '@phosphor-icons/react'
+import { BellSlashIcon, CheckIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import BellIcon from 'kubai-icons-react/icons/bell'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -15,7 +15,10 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Switch } from '@/components/ui/switch'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
+
+export type NotificationsInboxBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface NoticeItem {
   /** Unique notification ID */
@@ -44,14 +47,20 @@ export interface NotificationsInboxBlockProps
   title?: string
   /** Subtitle */
   subtitle?: string
-  /** Initial notifications */
+  /** Notifications in the inbox; pass it together with onNoticesChange to control the list */
   notices?: NoticeItem[]
+  /** Notifications the inbox starts with when it manages the list itself */
+  defaultNotices?: NoticeItem[]
+  /** Called with the next list when an approval is handled or everything is marked as read */
+  onNoticesChange?: (notices: NoticeItem[], eventDetails: NotificationsInboxBlockChangeEventDetails) => void
   /** Initially selected filter tab */
   defaultTab?: 'all' | 'mention' | 'unread'
+  /** Do Not Disturb state; pass it together with onMutedChange to control the switch */
+  muted?: boolean
   /** Initial Do Not Disturb state */
   defaultMuted?: boolean
   /** Called when Do Not Disturb is toggled */
-  onMutedChange?: (muted: boolean) => void
+  onMutedChange?: (muted: boolean, eventDetails: NotificationsInboxBlockChangeEventDetails) => void
   /** Called when an inline approval is handled (approve or reject) */
   onApprove?: (id: string, decision: 'approved' | 'rejected') => void
   /** Called when Mark all as read is clicked */
@@ -94,8 +103,11 @@ const DEFAULT_NOTICES: NoticeItem[] = [
 export function NotificationsInboxBlock({
   title = '通知中心',
   subtitle,
-  notices = DEFAULT_NOTICES,
+  notices: noticesProp,
+  defaultNotices = DEFAULT_NOTICES,
+  onNoticesChange,
   defaultTab = 'all',
+  muted: mutedProp,
   defaultMuted = false,
   onMutedChange,
   onApprove,
@@ -105,8 +117,16 @@ export function NotificationsInboxBlock({
 }: NotificationsInboxBlockProps) {
   const toast = useToast()
   const [tab, setTab] = React.useState<'all' | 'mention' | 'unread'>(defaultTab)
-  const [muted, setMuted] = React.useState(defaultMuted)
-  const [items, setItems] = React.useState<NoticeItem[]>(notices)
+  const [muted, setMuted] = useControllableState<boolean, NotificationsInboxBlockChangeEventDetails>(
+    mutedProp,
+    defaultMuted,
+    onMutedChange,
+  )
+  const [items, setItems] = useControllableState<NoticeItem[], NotificationsInboxBlockChangeEventDetails>(
+    noticesProp,
+    defaultNotices,
+    onNoticesChange,
+  )
 
   const unreadCount = items.filter((i) => i.unread).length
   const visible = items.filter((i) => {
@@ -115,10 +135,12 @@ export function NotificationsInboxBlock({
     return true
   })
 
-  const resolveApproval = (id: string, next: 'approved' | 'rejected') => {
-    setItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, approval: next, unread: false } : item)),
+  const resolveApproval = (event: React.MouseEvent, id: string, next: 'approved' | 'rejected') => {
+    const resolved = setItems(
+      items.map((item) => (item.id === id ? { ...item, approval: next, unread: false } : item)),
+      createChangeEventDetails('item-press', event),
     )
+    if (!resolved) return
     onApprove?.(id, next)
     toast({
       title: next === 'approved' ? '已批准发布申请' : '已拒绝发布申请',
@@ -136,20 +158,19 @@ export function NotificationsInboxBlock({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-col gap-0.5">
             <div className="flex items-center gap-2.5">
-              <h3 className="m-0 font-glaze-display text-[19px] font-semibold">{title}</h3>
+              <h3 className="m-0 font-glaze-display text-xl font-semibold">{title}</h3>
               {unreadCount > 0 && <StatusPill status="info" size="sm">{unreadCount} 未读</StatusPill>}
             </div>
-            {subtitle && <span className="text-[12px] text-glaze-n600">{subtitle}</span>}
+            {subtitle && <span className="text-xs text-glaze-n600">{subtitle}</span>}
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <label className="flex cursor-pointer items-center gap-2 text-[12px] font-medium text-glaze-n600">
-              <BellSlash size={14} weight="bold" />
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-glaze-n600">
+              <BellSlashIcon size={14} weight="bold" />
               <span>免打扰</span>
               <Switch
                 checked={muted}
-                onCheckedChange={(next) => {
-                  setMuted(next)
-                  onMutedChange?.(next)
+                onCheckedChange={(next, eventDetails) => {
+                  setMuted(next, createChangeEventDetails('none', eventDetails.event))
                 }}
                 aria-label="开启免打扰"
               />
@@ -158,12 +179,15 @@ export function NotificationsInboxBlock({
               size="sm"
               variant="secondary"
               disabled={unreadCount === 0}
-              onClick={() => {
-                setItems((prev) => prev.map((i) => ({ ...i, unread: false })))
-                onReadAll?.()
+              onClick={(event) => {
+                const read = setItems(
+                  items.map((i) => ({ ...i, unread: false })),
+                  createChangeEventDetails('item-press', event),
+                )
+                if (read) onReadAll?.()
               }}
             >
-              <Check size={14} weight="bold" />
+              <CheckIcon size={14} weight="bold" />
               <span>全部已读</span>
             </Button>
           </div>
@@ -199,20 +223,20 @@ export function NotificationsInboxBlock({
                   </Avatar>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[13px] font-bold text-glaze-n900">{item.actor}</span>
-                      {item.unread && <span className="h-2 w-2 rounded-full bg-glaze-periwinkle-500" />}
-                      <span className="text-[12px] text-glaze-n500">{item.time}</span>
+                      <span className="text-sm font-semibold text-glaze-n900">{item.actor}</span>
+                      {item.unread && <span className="h-2 w-2 rounded-full bg-glaze-accent-500" />}
+                      <span className="text-xs text-glaze-n600">{item.time}</span>
                     </div>
-                    <p className="m-0 mt-0.5 truncate text-[13px] text-glaze-n700">{item.title}</p>
+                    <p className="m-0 mt-0.5 truncate text-sm text-glaze-n700">{item.title}</p>
                   </div>
                 </div>
 
                 {item.approval === 'pending' && (
                   <div className="flex shrink-0 items-center gap-1.5">
-                    <Button size="sm" variant="secondary" onClick={() => resolveApproval(item.id, 'rejected')}>
+                    <Button size="sm" variant="secondary" onClick={(event) => resolveApproval(event, item.id, 'rejected')}>
                       拒绝
                     </Button>
-                    <Button size="sm" variant="primary" onClick={() => resolveApproval(item.id, 'approved')}>
+                    <Button size="sm" variant="primary" onClick={(event) => resolveApproval(event, item.id, 'approved')}>
                       批准
                     </Button>
                   </div>

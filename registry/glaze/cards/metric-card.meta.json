@@ -1,0 +1,13 @@
+{
+  "code": "S2",
+  "componentName": "MetricCard",
+  "name": {
+    "zh": "指标",
+    "en": "KPI Metric"
+  },
+  "slots": {
+    "zh": "标签 · 主数字 · 单位 · 图标",
+    "en": "Label · primary figure · unit · icon"
+  },
+  "domain": "metrics"
+}

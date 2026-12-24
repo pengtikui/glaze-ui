@@ -1,16 +1,16 @@
 import * as React from 'react'
 import {
-  Brain,
-  ChatCircleDots,
-  Database,
-  Globe,
-  Paperclip,
-  Plus,
-  Robot,
-  ShieldCheck,
-  SidebarSimple,
-  SlidersHorizontal,
-  SquaresFour,
+  BrainIcon,
+  ChatCircleDotsIcon,
+  DatabaseIcon,
+  GlobeIcon,
+  PaperclipIcon,
+  PlusIcon,
+  RobotIcon,
+  ShieldCheckIcon,
+  SidebarSimpleIcon,
+  SlidersHorizontalIcon,
+  SquaresFourIcon,
 } from '@phosphor-icons/react'
 import { AiAgentOpsBlock } from '@/components/blocks/ai-agent-ops-block'
 import { AiEvalGuardrailBlock } from '@/components/blocks/ai-eval-guardrail-block'
@@ -19,7 +19,7 @@ import { AiPromptPlaygroundBlock } from '@/components/blocks/ai-prompt-playgroun
 import SparklesIcon from 'kubai-icons-react/icons/sparkles'
 import { AiAgentStatusCard } from '@/components/cards/ai-agent-status-card'
 import { AiApprovalCard } from '@/components/cards/ai-approval-card'
-import { AiAssistantCard } from '@/components/cards/ai-assistant-card'
+import { AiAssistantCard, type AiAssistantTurn } from '@/components/cards/ai-assistant-card'
 import { AiClarifyCard } from '@/components/cards/ai-clarify-card'
 import { AiGuardrailCard } from '@/components/cards/ai-guardrail-card'
 import { AiModelEvalCard, type AiModelEvalRow } from '@/components/cards/ai-model-eval-card'
@@ -409,6 +409,24 @@ const SESSIONS = [
   { id: 's-3', title: 'Q4 营收预测 SQL', model: 'GPT-5 Mini', time: '昨天', active: false },
 ]
 
+const ASSISTANT_TURNS: AiAssistantTurn[] = [
+  {
+    id: 'm1',
+    role: 'user',
+    text: '帮我分析下今天集群 P99 延迟为什么升高了？',
+  },
+  {
+    id: 'm2',
+    role: 'assistant',
+    reasoning:
+      '1. 检索过去 4 小时网关与数据库指标。\n2. 发现 10:15 起 ap-east-1 节点缓存命中率由 94% 跌至 61%。\n3. 关联发布记录，确认新版本批量索引任务触发了连接池排队。',
+    duration: 2.4,
+    text: 'P99 延迟升高主要由 10:15 上线的批量重建索引任务导致 Redis 缓存命中率下降（94% → 61%），建议将重建任务限速至 200 req/s 并开启读副本分流。',
+  },
+]
+
+const PROMPT_SUGGESTIONS = ['排查线上延迟毛刺', '生成本周营收摘要', '编写单元测试']
+
 interface DynamicTurn {
   id: string
   role: 'user' | 'assistant'
@@ -591,27 +609,27 @@ export function AiStudioDemoPage() {
                 {
                   value: 'studio',
                   label: '对话工作台',
-                  icon: <ChatCircleDots size={14} weight="duotone" />,
+                  icon: <ChatCircleDotsIcon size={14} weight="duotone" />,
                 },
                 {
                   value: 'ops',
                   label: '代理运营台',
-                  icon: <SquaresFour size={14} weight="duotone" />,
+                  icon: <SquaresFourIcon size={14} weight="duotone" />,
                 },
                 {
                   value: 'rag',
                   label: '知识库 RAG',
-                  icon: <Database size={14} weight="duotone" />,
+                  icon: <DatabaseIcon size={14} weight="duotone" />,
                 },
                 {
                   value: 'eval',
                   label: '模型评测与护栏',
-                  icon: <ShieldCheck size={14} weight="duotone" />,
+                  icon: <ShieldCheckIcon size={14} weight="duotone" />,
                 },
                 {
                   value: 'playground',
                   label: '提示词操场',
-                  icon: <SlidersHorizontal size={14} weight="duotone" />,
+                  icon: <SlidersHorizontalIcon size={14} weight="duotone" />,
                 },
               ]}
             />
@@ -646,7 +664,7 @@ export function AiStudioDemoPage() {
                 hue="accent"
                 onClick={() => setInspectorOpen((v) => !v)}
               >
-                <SidebarSimple size={14} weight="bold" />
+                <SidebarSimpleIcon size={14} weight="bold" />
                 <span className="hidden sm:inline">{inspectorOpen ? '收起侧栏' : '展开侧栏'}</span>
               </Button>
             )}
@@ -670,7 +688,7 @@ export function AiStudioDemoPage() {
                   toast({ title: '已新建会话', status: 'info' })
                 }}
               >
-                <Plus size={14} weight="bold" />
+                <PlusIcon size={14} weight="bold" />
                 <span>新建会话</span>
               </Button>
 
@@ -713,7 +731,7 @@ export function AiStudioDemoPage() {
             <div className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-3.5 text-glaze-n900">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-glaze-n700">
-                  <Robot size={14} weight="duotone" />
+                  <RobotIcon size={14} weight="duotone" />
                   <span>智能体</span>
                 </span>
                 <StatusDot status="normal" mode="ripple" size="sm" />
@@ -1023,21 +1041,21 @@ export function AiStudioDemoPage() {
                 <AiPromptInputToolbar>
                   <AiPromptInputTools>
                     <AiPromptInputAction
-                      icon={<Paperclip size={14} weight="bold" />}
+                      icon={<PaperclipIcon size={14} weight="bold" />}
                       onClick={handleAddMockAttachment}
                     >
                       附件
                     </AiPromptInputAction>
                     <AiPromptInputAction
                       active={deepThink}
-                      icon={<Brain size={14} weight="duotone" />}
+                      icon={<BrainIcon size={14} weight="duotone" />}
                       onClick={() => setDeepThink((v) => !v)}
                     >
                       深度思考
                     </AiPromptInputAction>
                     <AiPromptInputAction
                       active={webSearch}
-                      icon={<Globe size={14} weight="bold" />}
+                      icon={<GlobeIcon size={14} weight="bold" />}
                       onClick={() => setWebSearch((v) => !v)}
                     >
                       联网检索
@@ -1278,6 +1296,8 @@ export function AiStudioDemoPage() {
             />
             <AiPromptBarCard
               title="发送指令"
+              models={STUDIO_MODELS}
+              suggestions={PROMPT_SUGGESTIONS}
               onSubmitPrompt={(prompt) =>
                 toast({
                   title: '已发送',
@@ -1349,7 +1369,24 @@ export function AiStudioDemoPage() {
               }
             />
 
-            <AiAssistantCard title="运维助手" modelLabel="Gemini 3 Pro" />
+            <AiAssistantCard
+              title="运维助手"
+              modelLabel="Gemini 3 Pro"
+              defaultTurns={ASSISTANT_TURNS}
+              onSend={(text) =>
+                new Promise<AiAssistantTurn>((resolve) => {
+                  window.setTimeout(() => {
+                    resolve({
+                      id: `a-${Date.now()}`,
+                      role: 'assistant',
+                      reasoning: `查看与「${text}」相关的集群指标和最近的变更记录。`,
+                      duration: 1.3,
+                      text: `已根据「${text}」整理出处理建议和风险清单。`,
+                    })
+                  }, 850)
+                })
+              }
+            />
             <AiTraceInspectorCard
               title="根因排查"
               summary="已完成 3 步"
@@ -1375,6 +1412,7 @@ export function AiStudioDemoPage() {
             />
 
             <AiPlanQueueCard
+              planTitle="发布流程迁移"
               steps={planSteps}
               queueItems={queueTasks}
               tone="white"
@@ -1385,6 +1423,8 @@ export function AiStudioDemoPage() {
               tree={STUDIO_TREE}
               files={STUDIO_FILES}
               defaultPath="order-api/src/orders.repository.ts"
+              terminalCommand="pnpm run typecheck && pnpm test"
+              terminalOutput={'✓ 0 TypeScript diagnostics\n✓ 42/42 assertions passed in 1.18s'}
             />
 
             <AiModelEvalCard
@@ -1407,7 +1447,7 @@ export function AiStudioDemoPage() {
         <main className="mx-auto flex w-full max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
           <AiEvalGuardrailBlock
             title="模型评测与护栏"
-            defaultModels={EVAL_ROWS}
+            models={EVAL_ROWS}
             defaultModelId={model}
             onSelectModel={setModel}
           />

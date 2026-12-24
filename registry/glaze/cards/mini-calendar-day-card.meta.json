@@ -1,0 +1,13 @@
+{
+  "code": "S20",
+  "componentName": "MiniCalendarDayCard",
+  "name": {
+    "zh": "今日日期",
+    "en": "Today Date"
+  },
+  "slots": {
+    "zh": "月份胶囊 · 超大日期 · 日程数",
+    "en": "Month pill · oversized day number · event count"
+  },
+  "domain": "life"
+}

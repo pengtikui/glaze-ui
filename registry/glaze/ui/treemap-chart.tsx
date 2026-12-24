@@ -30,18 +30,23 @@ export interface TreemapNode {
 }
 
 export interface TreemapChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Top-level items; an item with children is a group */
   data: readonly TreemapNode[]
   /** Value key, defaults to size */
   dataKey?: string
+  /** Card tone that sets the gap color; follows the enclosing Tile when omitted */
   tone?: TileTone
   /** Shows one level at a time; clicking a group opens it, the breadcrumb leads back */
   drilldown?: boolean
   /** First breadcrumb, for the top level */
   rootLabel?: string
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
+  /** Formats values in the cells and tooltip */
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
   /** Called with the item when a cell is clicked */
   onNodeClick?: (node: TreemapNode) => void
+  /** Animates the cells; always off when the user prefers reduced motion */
   animate?: boolean
 }
 
@@ -230,7 +235,7 @@ function TreemapTooltipBox({
         <span className="font-bold text-glaze-n900">
           {valueFormatter ? valueFormatter(val, raw.name) : val.toLocaleString()}
         </span>
-        <span className="text-glaze-n500">{share}%</span>
+        <span className="text-glaze-n600">{share}%</span>
       </div>
     </div>
   )

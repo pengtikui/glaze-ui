@@ -2,18 +2,93 @@
 
 > Toggle switch with customizable accent hues.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/switch`
+- Import from: `@/components/ui/switch`
+- Exports: `Switch`, `SwitchThumb`
+- Built on: `@base-ui/react/switch` ([Base UI docs](https://base-ui.com/react/components/switch.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/switch.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/switch-demo.json
 
-```bash
-npx shadcn@latest add @glaze/switch
+## Usage
+
+```tsx
+import * as React from 'react'
+import { Switch } from '@/components/ui/switch'
+
+export function Example() {
+  const [enabled, setEnabled] = React.useState(true)
+  return (
+    <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium">
+      <Switch checked={enabled} onCheckedChange={setEnabled} hue="mint" />
+      <span>Ad blocking</span>
+    </label>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/switch.json`
-- **Import Path**: `@/components/ui/switch`
-- **Exports**: `Switch`, `SwitchThumb`
-- **Base UI Primitive**: `@base-ui/react/switch` ([Base UI Docs](https://base-ui.com/react/components/switch))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Sizes and hues
+
+```tsx
+import { Switch } from '@/components/ui/switch'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <Switch defaultChecked size="sm" hue="accent" />
+      <Switch defaultChecked size="md" hue="mint" />
+      <Switch defaultChecked size="md" hue="ink" />
+    </div>
+  )
+}
+```
+
+### Custom thumb and disabled states
+
+Pass SwitchThumb to render an icon inside the thumb; supports both checked and unchecked disabled states.
+
+```tsx
+import { LockIcon } from '@phosphor-icons/react'
+import { Switch, SwitchThumb } from '@/components/ui/switch'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-5">
+      <Switch defaultChecked hue="accent" aria-label="Lock">
+        <SwitchThumb className="flex items-center justify-center text-glaze-accent-700">
+          <LockIcon size={11} weight="bold" />
+        </SwitchThumb>
+      </Switch>
+      <Switch disabled />
+      <Switch disabled defaultChecked hue="mint" />
+    </div>
+  )
+}
+```
+
+### Settings list
+
+Wrap the entire row in a label so clicking anywhere toggles the switch.
+
+```tsx
+import * as React from 'react'
+import { Switch } from '@/components/ui/switch'
+
+export function Example() {
+  const [backup, setBackup] = React.useState(true)
+  return (
+    <label className="flex cursor-pointer items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3">
+      <div>
+        <div className="text-sm font-semibold">Daily snapshots</div>
+        <div className="text-xs text-glaze-n600">Archived daily at 03:00</div>
+      </div>
+      <Switch checked={backup} onCheckedChange={setBackup} hue="mint" />
+    </label>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,8 +96,8 @@ npx shadcn@latest add @glaze/switch
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Checkbox](/llms/components/checkbox.md) | Changes that require clicking Save/Submit, or multi-selecting list rows |
-| [Toggle](/llms/components/toggle.md) | Toolbar icon or label toggle buttons (bold, pin) |
+| [Checkbox](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/checkbox.md) | Changes that require clicking Save/Submit, or multi-selecting list rows |
+| [Toggle](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toggle.md) | Toolbar icon or label toggle buttons (bold, pin) |
 
 ## Keyboard & Reduced Motion
 
@@ -36,20 +111,18 @@ npx shadcn@latest add @glaze/switch
 
 ### Switch
 
-Extends: `React.ComponentProps<typeof BaseSwitch.Root>`
+Also takes the props of [Base UI Switch.Root](https://base-ui.com/react/components/switch.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `hue?` | `Hue \| 'ink'` | `'accent'` | Background when on |
-| `size?` | `'sm' \| 'md'` | `'md'` | — |
+| `size?` | `'sm' \| 'md'` | `'md'` | Track size: sm 40×24px, md 48×28px |
 
 ### SwitchThumb
 
-Extends: `React.ComponentProps<typeof BaseSwitch.Thumb>`
+Also takes the props of [Base UI Switch.Thumb](https://base-ui.com/react/components/switch.md).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -61,82 +134,3 @@ Inherits standard Base UI / HTML element props.
 
 - `--switch-active-bg`
 - `--switch-thumb-on`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Switch as BaseSwitch } from '@base-ui/react/switch'
-import { cn } from 'cn'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
-
-export interface SwitchProps extends React.ComponentProps<typeof BaseSwitch.Root> {
-  /** Background when on */
-  hue?: Hue | 'ink'
-  size?: 'sm' | 'md'
-}
-
-const SwitchSizeContext = React.createContext<'sm' | 'md'>('md')
-
-/** The switch itself; compose the text label with an outer `<label>` or Field. Renders the default SwitchThumb when children is omitted. */
-export function Switch({
-  hue = 'accent',
-  size = 'md',
-  className,
-  style,
-  children,
-  ...props
-}: SwitchProps) {
-  const vars = {
-    '--switch-active-bg': hue === 'ink' ? 'var(--glaze-inverse)' : HUE_PALETTES[hue][500],
-    '--switch-thumb-on': hue === 'ink' ? 'var(--glaze-on-inverse)' : 'var(--glaze-on-accent)',
-  } as React.CSSProperties
-
-  return (
-    <SwitchSizeContext.Provider value={size}>
-      <BaseSwitch.Root
-        data-slot="switch"
-        data-size={size}
-        className={cn(
-          'glaze-hit-area group relative inline-flex shrink-0 cursor-pointer items-center justify-start rounded-full bg-glaze-n100 p-0.75 outline-none data-checked:bg-(--switch-active-bg)',
-          'transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-          'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
-          'data-disabled:cursor-not-allowed data-disabled:opacity-45',
-          size === 'sm' ? 'h-6 w-10' : 'h-7 w-12',
-          className,
-        )}
-        style={
-          typeof style === 'function'
-            ? (state) => ({ ...vars, ...style(state) })
-            : { ...vars, ...style }
-        }
-        {...props}
-      >
-        {children ?? <SwitchThumb />}
-      </BaseSwitch.Root>
-    </SwitchSizeContext.Provider>
-  )
-}
-
-/** Round thumb inside the switch; its size follows the Switch's `size`. */
-export function SwitchThumb({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseSwitch.Thumb>) {
-  const size = React.useContext(SwitchSizeContext)
-  return (
-    <BaseSwitch.Thumb
-      data-slot="switch-thumb"
-      className={cn(
-        'block rounded-full bg-glaze-on-accent shadow-glaze-knob group-data-checked:bg-(--switch-thumb-on)',
-        'will-change-transform transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        size === 'sm'
-          ? 'h-4.5 w-4.5 group-data-checked:[transform:translate3d(16px,0,0)]'
-          : 'h-5.5 w-5.5 group-data-checked:[transform:translate3d(20px,0,0)]',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-```

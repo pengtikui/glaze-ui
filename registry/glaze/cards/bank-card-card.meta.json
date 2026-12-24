@@ -1,0 +1,13 @@
+{
+  "code": "W39",
+  "componentName": "BankCardCard",
+  "name": {
+    "zh": "银行卡",
+    "en": "Bank Card"
+  },
+  "slots": {
+    "zh": "银行名 + 卡组织 · 芯片 · 掩码卡号 + 显隐按钮 · 可用余额",
+    "en": "Bank and network · chip · masked number with reveal toggle · available balance"
+  },
+  "domain": "finance"
+}

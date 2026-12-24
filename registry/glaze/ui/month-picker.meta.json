@@ -1,0 +1,125 @@
+{
+  "title": "MonthPicker",
+  "cnTitle": "月份选择",
+  "category": "datetime",
+  "kind": "base-ui",
+  "baseUiSlug": "popover",
+  "baseUiPackage": "@base-ui/react/popover",
+  "description": {
+    "zh": "选一个月，或起止月份。",
+    "en": "Picks a month or a range of months."
+  },
+  "parts": [
+    "MonthPicker",
+    "MonthRangePicker",
+    "MonthPickerTrigger",
+    "MonthPickerValue",
+    "MonthPickerContent",
+    "MonthPickerCalendar",
+    "MonthPickerHeader",
+    "MonthPickerPrevious",
+    "MonthPickerTitle",
+    "MonthPickerNext",
+    "MonthPickerGrid",
+    "MonthPickerCell",
+    "MonthPickerPresets",
+    "MonthPickerPreset",
+    "MonthPickerClear"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "日历弹层已打开，在 Trigger 上",
+      "en": "Present on the trigger while the popup is open"
+    },
+    {
+      "attr": "data-placeholder",
+      "zh": "还没有选择，在 Value 上",
+      "en": "Present on the value while nothing is selected"
+    },
+    {
+      "attr": "data-selected",
+      "zh": "选中的一项，或区间的两端，在 Cell 上",
+      "en": "Present on the selected cell or both ends of a range"
+    },
+    {
+      "attr": "data-in-range",
+      "zh": "区间内的每一项，在 Cell 上",
+      "en": "Present on every cell in the range"
+    },
+    {
+      "attr": "data-today",
+      "zh": "今天所在的一项，在 Cell 上",
+      "en": "Present on the current month"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "不能选的一项，在 Cell 上",
+      "en": "Present on cells that can’t be picked"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin",
+    "--cal-cell",
+    "--cal-accent",
+    "--cal-accent-ink",
+    "--cal-range-bg",
+    "--cal-range-ink",
+    "--cal-today-bg",
+    "--cal-today-ink"
+  ],
+  "whenToUse": [
+    {
+      "zh": "账单、预算、工资条按月份查看",
+      "en": "Bills, budgets, and payslips by month"
+    },
+    {
+      "zh": "入职月份、保质期等只精确到月的日期",
+      "en": "Dates that stop at the month, such as a start month or best-before date"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "date-picker",
+      "zh": "选具体某一天",
+      "en": "One day"
+    },
+    {
+      "slug": "quarter-picker",
+      "zh": "按季度选择",
+      "en": "Quarters"
+    },
+    {
+      "slug": "credit-card-field",
+      "zh": "填写信用卡有效期",
+      "en": "The expiry date of a credit card"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← → ↑ ↓",
+      "zh": "移到相邻的一项",
+      "en": "Move to the next cell in that direction"
+    },
+    {
+      "key": "Home / End",
+      "zh": "到这一行的开头或结尾",
+      "en": "Go to the start or end of the row"
+    },
+    {
+      "key": "PageUp / PageDown",
+      "zh": "往前或往后翻一页",
+      "en": "Go back or forward one page"
+    },
+    {
+      "key": "Enter / Space",
+      "zh": "选中",
+      "en": "Select"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭弹层",
+      "en": "Close the popup"
+    }
+  ]
+}

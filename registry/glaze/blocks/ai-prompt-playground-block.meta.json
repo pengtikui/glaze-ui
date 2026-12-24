@@ -1,0 +1,27 @@
+{
+  "exportName": "AiPromptPlaygroundBlock",
+  "title": {
+    "zh": "多模型提示词操场",
+    "en": "Dual-Model Prompt Playground"
+  },
+  "category": "ai",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "双模型并行运行对比、系统提示词与温度调节、延迟与费用对照。",
+    "en": "Side-by-side dual-model prompt runner with system prompt, temperature, latency, and cost comparison."
+  },
+  "highlights": [
+    {
+      "zh": "左右双模型自由选型并行生成对比",
+      "en": "Run and compare any two selected models in parallel"
+    },
+    {
+      "zh": "System Prompt 与 Temperature 实时调节",
+      "en": "Adjust System Prompt and Temperature in real time"
+    },
+    {
+      "zh": "展示 TTFT 延迟、吞吐速度与估算费用",
+      "en": "Displays TTFT latency, throughput, and estimated cost"
+    }
+  ]
+}

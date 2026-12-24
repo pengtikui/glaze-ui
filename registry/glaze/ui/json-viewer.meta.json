@@ -1,0 +1,43 @@
+{
+  "title": "JsonViewer",
+  "cnTitle": "JSON 查看器",
+  "category": "data",
+  "kind": "primitive",
+  "description": {
+    "zh": "带类型着色、折叠计数与 JSONPath 复制的数据查看器。",
+    "en": "Structured JSON viewer with syntax coloring, collapse counts, and JSONPath copy."
+  },
+  "parts": [
+    "JsonViewer"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-surface",
+      "zh": "底面（soft | white）",
+      "en": "Surface background (soft | white)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "调试面板、Webhook 载荷、API 响应或工具调用原始参数查看",
+      "en": "Inspecting webhook payloads, API responses, debug panels, or raw tool-call arguments"
+    },
+    {
+      "zh": "需要按节点折叠与复制 JSONPath",
+      "en": "Collapsible tree nodes with one-click JSONPath copy"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "key-value-list",
+      "zh": "扁平、面向业务用户的属性列表",
+      "en": "Flat, user-facing property lists"
+    },
+    {
+      "slug": "ai-code-block",
+      "zh": "展示整段源码或命令行输出",
+      "en": "Full source code snippets or CLI output"
+    }
+  ]
+}

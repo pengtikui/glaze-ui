@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { BookmarkSimple, Check, Eye, Heart, Play, Plus } from '@phosphor-icons/react'
+import { BookmarkSimpleIcon, CheckIcon, EyeIcon, HeartIcon, PlayIcon, PlusIcon } from '@phosphor-icons/react'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
@@ -19,7 +19,7 @@ export interface SocialVideoDropCardProps extends CardTileProps {
   views: string
   /** Like count text (optional), e.g. 6.4K likes */
   likes?: string
-  /** Publish time, e.g. Updated yesterday */
+  /** Publish time, e.g. Updated yesterday; omit to hide it */
   publishedAt?: string
   /** Cover image URL (optional; uses a pastel gradient cover when not passed) */
   coverSrc?: string
@@ -42,7 +42,7 @@ export function SocialVideoDropCard({
   duration,
   views,
   likes,
-  publishedAt = '刚刚更新',
+  publishedAt,
   coverSrc,
   coverHue,
   href,
@@ -96,10 +96,10 @@ export function SocialVideoDropCard({
           <span
             className="glaze-on-dark relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-glaze-ink/78 text-glaze-n0 transition-transform duration-150 group-hover:scale-105"
           >
-            <Play size={18} weight="fill" className="translate-x-0.5" />
+            <PlayIcon size={18} weight="fill" className="translate-x-0.5" />
           </span>
           <span
-            className="glaze-on-dark absolute right-2 bottom-2 rounded-full bg-glaze-ink/72 px-2 py-0.5 font-glaze-mono text-[12px] font-semibold text-glaze-n0"
+            className="glaze-on-dark absolute right-2 bottom-2 rounded-full bg-glaze-ink/72 px-2 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n0"
           >
             {duration}
           </span>
@@ -109,8 +109,8 @@ export function SocialVideoDropCard({
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <SocialPlatformBadge platform={platform} size="xs" />
-              <span className="truncate text-[12px] font-semibold" style={{ color: theme.soft }}>
-                {preset.label} · {publishedAt}
+              <span className="truncate text-xs font-medium" style={{ color: theme.soft }}>
+                {publishedAt ? `${preset.label} · ${publishedAt}` : preset.label}
               </span>
             </div>
 
@@ -119,13 +119,13 @@ export function SocialVideoDropCard({
                 type="button"
                 onClick={toggleSubscribe}
                 aria-pressed={subscribed}
-                className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+                className={`glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
                 style={{
                   backgroundColor: subscribed ? chipBg : HUE_PALETTES[preset.hue][500],
                   color: subscribed ? theme.ink : 'var(--glaze-on-accent)',
                 }}
               >
-                {subscribed ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
+                {subscribed ? <CheckIcon size={14} weight="bold" /> : <PlusIcon size={14} weight="bold" />}
                 <span>{subscribed ? preset.defaultActiveActionLabel : preset.defaultActionLabel}</span>
               </button>
 
@@ -134,34 +134,34 @@ export function SocialVideoDropCard({
                 onClick={() => setWatchLater((w) => !w)}
                 aria-pressed={watchLater}
                 aria-label="稍后再看"
-                className={`inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
+                className={`glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
                 style={{
                   backgroundColor: watchLater ? HUE_PALETTES.peach[100] : chipBg,
                   color: watchLater ? HUE_PALETTES.peach[700] : theme.soft,
                 }}
               >
-                <BookmarkSimple size={14} weight={watchLater ? 'fill' : 'bold'} />
+                <BookmarkSimpleIcon size={14} weight={watchLater ? 'fill' : 'bold'} />
               </button>
             </div>
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
-            <div className="line-clamp-2 font-glaze-display text-[17px] leading-snug font-semibold">
+            <div className="line-clamp-2 font-glaze-display text-base leading-snug font-semibold">
               {title}
             </div>
-            <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+            <div className="truncate text-xs" style={{ color: theme.soft }}>
               {subtitle}
             </div>
           </div>
 
-          <div className="flex items-center gap-3 font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
+          <div className="flex items-center gap-3 font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
             <span className="inline-flex items-center gap-1">
-              <Eye size={14} weight="bold" />
+              <EyeIcon size={14} weight="bold" />
               <span>{views}</span>
             </span>
             {likes && (
               <span className="inline-flex items-center gap-1">
-                <Heart size={14} weight="fill" />
+                <HeartIcon size={14} weight="fill" />
                 <span>{likes}</span>
               </span>
             )}

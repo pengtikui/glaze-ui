@@ -1,0 +1,13 @@
+{
+  "code": "L33",
+  "componentName": "OnboardingChecklistCard",
+  "name": {
+    "zh": "入门引导",
+    "en": "Onboarding Checklist"
+  },
+  "slots": {
+    "zh": "总体激活进度条 · 交互式步骤清单与快捷动作",
+    "en": "Activation progress bar · interactive step checklist and quick actions"
+  },
+  "domain": "workspace"
+}

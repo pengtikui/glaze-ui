@@ -1,0 +1,37 @@
+{
+  "title": "TreemapChart",
+  "cnTitle": "矩形树图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "面积占比矩形树图，适合成本、存储与板块分布。",
+    "en": "Proportional area treemap for cost, storage, and sector breakdown."
+  },
+  "parts": [
+    "TreemapChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "在有限矩形区域内展示大量分类的体量占比（磁盘占用、预算分布、品类营收）",
+      "en": "Comparing proportional volume across many categories in a compact rectangle (disk usage, budget breakdown, category revenue)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "pie-chart",
+      "zh": "分类不超过 6 个，环形图更易读",
+      "en": "6 or fewer categories where a donut chart is easier to scan"
+    },
+    {
+      "slug": "bar-chart",
+      "zh": "需要按精确排名和数值长度对比",
+      "en": "Exact rankings and direct length comparisons"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+    "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
+  }
+}

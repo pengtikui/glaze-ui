@@ -1,0 +1,13 @@
+{
+  "code": "W40",
+  "componentName": "PowerFlowCard",
+  "name": {
+    "zh": "能源流向",
+    "en": "Energy Flow"
+  },
+  "slots": {
+    "zh": "光伏 / 储能 / 电网 / 负载四节点与动态功率流点",
+    "en": "Solar, battery, grid, and load nodes with animated power flow dots"
+  },
+  "domain": "life"
+}

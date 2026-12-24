@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowClockwise, Lightning, Power, TerminalWindow } from '@phosphor-icons/react'
+import { ArrowClockwiseIcon, LightningIcon, PowerIcon, TerminalWindowIcon } from '@phosphor-icons/react'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { TopologyCanvas } from '@/components/ui/topology-canvas'
 import { TopologyToolbarButton } from '@/components/ui/topology-controls'
@@ -29,7 +29,7 @@ import {
   type TopologyNodeKind,
   type TopologySelection,
 } from '@/lib/topology'
-import { ORDER_NODES, ORDER_EDGES } from './shared-topology'
+import { ORDER_NODES, ORDER_EDGES, ORDER_GRAPH_CODE } from './shared-topology'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 function NodeToolbarDemo() {
@@ -48,13 +48,13 @@ function NodeToolbarDemo() {
       >
         <TopologyNodeToolbar>
           <TopologyToolbarButton tooltip="重启" aria-label="重启">
-            <ArrowClockwise size={15} />
+            <ArrowClockwiseIcon size={15} />
           </TopologyToolbarButton>
           <TopologyToolbarButton tooltip="查看日志" aria-label="查看日志">
-            <TerminalWindow size={15} />
+            <TerminalWindowIcon size={15} />
           </TopologyToolbarButton>
           <TopologyToolbarButton tooltip="下线" aria-label="下线">
-            <Power size={15} />
+            <PowerIcon size={15} />
           </TopologyToolbarButton>
         </TopologyNodeToolbar>
       </TopologyCanvas>
@@ -62,23 +62,46 @@ function NodeToolbarDemo() {
   )
 }
 
-const NODE_TOOLBAR_CODE = `<TopologyCanvas nodes={nodes} edges={edges} selection={selection} onSelectionChange={setSelection}>
-  {/* 直接放在画布里，跟随当前选中的节点 */}
-  <TopologyNodeToolbar>
-    <TopologyToolbarButton tooltip="重启" aria-label="重启">
-      <ArrowClockwise size={15} />
-    </TopologyToolbarButton>
-    <TopologyToolbarButton tooltip="查看日志" aria-label="查看日志">
-      <TerminalWindow size={15} />
-    </TopologyToolbarButton>
-    <TopologyToolbarButton tooltip="下线" aria-label="下线">
-      <Power size={15} />
-    </TopologyToolbarButton>
-  </TopologyNodeToolbar>
-</TopologyCanvas>
+const NODE_TOOLBAR_CODE = `import * as React from 'react'
+import { ArrowClockwiseIcon, PowerIcon, TerminalWindowIcon } from '@phosphor-icons/react'
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import { TopologyToolbarButton } from '@/components/ui/topology-controls'
+import { TopologyNodeToolbar } from '@/components/ui/topology-node'
+import type { TopologyFlowEdge, TopologyFlowNode, TopologySelection } from '@/lib/topology'
 
 // 节点右上角的数字角标来自 data.alerts
-{ id: 'order', type: 'topologyNode', position, data: { label: '订单服务', status: 'warning', alerts: 3 } }`
+${ORDER_GRAPH_CODE}
+
+export function Example() {
+  const [selection, setSelection] = React.useState<TopologySelection | null>({
+    type: 'node',
+    id: 'o-order',
+  })
+  return (
+    <div className="h-[380px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas
+        nodes={nodes}
+        edges={edges}
+        density="compact"
+        selection={selection}
+        onSelectionChange={setSelection}
+      >
+        {/* 直接放在画布里，跟随当前选中的节点 */}
+        <TopologyNodeToolbar>
+          <TopologyToolbarButton tooltip="重启" aria-label="重启">
+            <ArrowClockwiseIcon size={15} />
+          </TopologyToolbarButton>
+          <TopologyToolbarButton tooltip="查看日志" aria-label="查看日志">
+            <TerminalWindowIcon size={15} />
+          </TopologyToolbarButton>
+          <TopologyToolbarButton tooltip="下线" aria-label="下线">
+            <PowerIcon size={15} />
+          </TopologyToolbarButton>
+        </TopologyNodeToolbar>
+      </TopologyCanvas>
+    </div>
+  )
+}`
 
 function KindsDemo() {
   return (
@@ -102,12 +125,31 @@ function KindsDemo() {
   )
 }
 
-const KINDS_CODE = `// kind 决定默认图标和颜色，hue 和 icon 可以单独覆盖
-{ id: 'notify', type: 'topologyNode', position, data: { label: '发货通知', kind: 'function' } }
-{ id: 'pay', type: 'topologyNode', position, data: { label: '支付渠道', kind: 'external', hue: 'mint' } }
+const KINDS_CODE = `import { ItemIcon } from '@/components/ui/item-icon'
+import { TopologyKindIcon } from '@/components/ui/topology-node'
+import { TOPOLOGY_KIND_META, type TopologyNodeKind } from '@/lib/topology'
 
-// 在别处单独用图标
-<TopologyKindIcon kind="model" size={18} />`
+// kind 决定默认图标和颜色，hue 和 icon 可以单独覆盖
+const kinds = Object.keys(TOPOLOGY_KIND_META) as TopologyNodeKind[]
+
+export function Example() {
+  return (
+    <div className="grid w-full max-w-3xl grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      {kinds.map((kind) => (
+        <div key={kind} className="flex items-center gap-2.5 rounded-inner bg-glaze-n0 p-2.5">
+          {/* 在别处单独用图标 */}
+          <ItemIcon hue={TOPOLOGY_KIND_META[kind].defaultHue} size="sm" className="shrink-0">
+            <TopologyKindIcon kind={kind} />
+          </ItemIcon>
+          <div className="min-w-0">
+            <div className="truncate text-xs font-medium text-glaze-n900">{TOPOLOGY_KIND_META[kind].label}</div>
+            <div className="truncate font-glaze-mono text-xs text-glaze-n600">{kind}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}`
 
 function NodeCardsDemo() {
   return (
@@ -178,46 +220,88 @@ function NodeCardsDemo() {
   )
 }
 
-const NODE_CARDS_CODE = `<TopologyNodeCard kind="gateway" tone="ink" hue="sky">
-  <TopologyNodeHeader>
-    <TopologyNodeIcon />
-    <div className="min-w-0 flex-1">
-      <div className="flex items-center justify-between gap-1.5">
-        <TopologyNodeTitle>API Gateway</TopologyNodeTitle>
-        <TopologyNodeStatusDot />
-      </div>
-      <TopologyNodeDescription>10.20.0.10 · TLS 1.3</TopologyNodeDescription>
-    </div>
-  </TopologyNodeHeader>
-  <TopologyNodeMetrics>
-    <TopologyNodeMetric label="QPS" value="12.4k" />
-    <TopologyNodeMetric label="P99" value="14ms" />
-  </TopologyNodeMetrics>
-  <TopologyNodeFooter>
-    <TopologyNodeBadge>HA ×2</TopologyNodeBadge>
-  </TopologyNodeFooter>
-</TopologyNodeCard>
+const NODE_CARDS_CODE = `import { StatusPill } from '@/components/ui/status-pill'
+import {
+  TopologyNodeBadge,
+  TopologyNodeCard,
+  TopologyNodeDescription,
+  TopologyNodeFooter,
+  TopologyNodeHeader,
+  TopologyNodeIcon,
+  TopologyNodeMetric,
+  TopologyNodeMetrics,
+  TopologyNodeStatusDot,
+  TopologyNodeTitle,
+} from '@/components/ui/topology-node'
 
-<TopologyNodeCard kind="service" hue="accent" status="warning" selected>
-  <TopologyNodeHeader>
-    <TopologyNodeIcon />
-    <div className="min-w-0 flex-1">
-      <div className="flex items-center justify-between gap-1.5">
-        <TopologyNodeTitle>Order Service</TopologyNodeTitle>
-        <TopologyNodeStatusDot />
-      </div>
-      <TopologyNodeDescription>k8s · 12 pods</TopologyNodeDescription>
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-start justify-center gap-4">
+      <TopologyNodeCard kind="gateway" tone="ink" hue="sky">
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>API Gateway</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>10.20.0.10 · TLS 1.3</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+        <TopologyNodeMetrics>
+          <TopologyNodeMetric label="QPS" value="12.4k" />
+          <TopologyNodeMetric label="P99" value="14ms" />
+        </TopologyNodeMetrics>
+        <TopologyNodeFooter>
+          <TopologyNodeBadge>HA ×2</TopologyNodeBadge>
+        </TopologyNodeFooter>
+      </TopologyNodeCard>
+
+      <TopologyNodeCard kind="service" hue="accent" status="warning" selected>
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>Order Service</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>k8s · 12 pods</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+        <TopologyNodeMetrics>
+          <TopologyNodeMetric label="CPU" value="76%" status="warning" />
+          <TopologyNodeMetric label="P95" value="68ms" status="warning" />
+        </TopologyNodeMetrics>
+        <TopologyNodeFooter>
+          <span />
+          <StatusPill status="warning" size="sm">
+            延迟偏高
+          </StatusPill>
+        </TopologyNodeFooter>
+      </TopologyNodeCard>
+
+      <TopologyNodeCard kind="switch" hue="aqua">
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>核心万兆交换机</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>192.168.10.2 · 8×SFP+</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+        <TopologyNodeMetrics>
+          <TopologyNodeMetric label="吞吐" value="11.8G" />
+          <TopologyNodeMetric label="温度" value="43°C" />
+        </TopologyNodeMetrics>
+        <TopologyNodeFooter>
+          <TopologyNodeBadge>LACP 20G</TopologyNodeBadge>
+        </TopologyNodeFooter>
+      </TopologyNodeCard>
     </div>
-  </TopologyNodeHeader>
-  <TopologyNodeMetrics>
-    <TopologyNodeMetric label="CPU" value="76%" status="warning" />
-    <TopologyNodeMetric label="P95" value="68ms" status="warning" />
-  </TopologyNodeMetrics>
-  <TopologyNodeFooter>
-    <span />
-    <StatusPill status="warning" size="sm">延迟偏高</StatusPill>
-  </TopologyNodeFooter>
-</TopologyNodeCard>`
+  )
+}`
 
 const CUSTOM_NODES: TopologyFlowNode[] = [
   {
@@ -300,7 +384,23 @@ function CustomNodeDemo() {
   )
 }
 
-const CUSTOM_NODE_CODE = `function ServiceNode({ id, data, selected }: TopologyNodeProps) {
+const CUSTOM_NODE_CODE = `import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import {
+  TopologyNodeBadge,
+  TopologyNodeCard,
+  TopologyNodeDescription,
+  TopologyNodeFooter,
+  TopologyNodeHandle,
+  TopologyNodeHeader,
+  TopologyNodeIcon,
+  TopologyNodeStatusDot,
+  TopologyNodeTitle,
+  useTopologyNodeState,
+  type TopologyNodeProps,
+} from '@/components/ui/topology-node'
+import type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'
+
+function ServiceNode({ id, data, selected }: TopologyNodeProps) {
   const state = useTopologyNodeState(id, { selected, status: data.status })
   const metric = data.metrics?.[0]
   return (
@@ -323,7 +423,9 @@ const CUSTOM_NODE_CODE = `function ServiceNode({ id, data, selected }: TopologyN
       </TopologyNodeHeader>
       {metric && (
         <TopologyNodeFooter>
-          <TopologyNodeBadge>{metric.label} {metric.value}</TopologyNodeBadge>
+          <TopologyNodeBadge>
+            {metric.label} {metric.value}
+          </TopologyNodeBadge>
           <TopologyNodeStatusDot />
         </TopologyNodeFooter>
       )}
@@ -336,12 +438,50 @@ const CUSTOM_NODE_CODE = `function ServiceNode({ id, data, selected }: TopologyN
 const nodeTypes = { service: ServiceNode }
 
 const nodes: TopologyFlowNode[] = [
-  { id: 'web', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: '商城前端', kind: 'client' } },
+  {
+    id: 'c-web',
+    type: 'topologyNode',
+    position: { x: 0, y: 0 },
+    data: { label: '商城前端', subtitle: 'Next.js · 6 pods', kind: 'client', hue: 'sky', metrics: [{ label: 'P95', value: '180ms' }] },
+  },
   // 尺寸和内置卡片不同，写上 width / height，自动布局按它排
-  { id: 'order', type: 'service', position: { x: 0, y: 0 }, width: 176, height: 88, data: { label: '订单服务', kind: 'service' } },
+  {
+    id: 'c-order',
+    type: 'service',
+    position: { x: 0, y: 0 },
+    width: 176,
+    height: 88,
+    data: { label: '订单服务', subtitle: 'k8s · 8 pods', kind: 'service', hue: 'accent', status: 'warning', metrics: [{ label: 'CPU', value: '74%', status: 'warning' }] },
+  },
+  {
+    id: 'c-pay',
+    type: 'service',
+    position: { x: 0, y: 0 },
+    width: 176,
+    height: 88,
+    data: { label: '支付服务', subtitle: 'k8s · 4 pods', kind: 'service', hue: 'mint', metrics: [{ label: '成功率', value: '99.8%' }] },
+  },
+  {
+    id: 'c-pg',
+    type: 'topologyNode',
+    position: { x: 0, y: 0 },
+    data: { label: '订单库', subtitle: 'PostgreSQL 16', kind: 'database', hue: 'peach', metrics: [{ label: '连接', value: '284/500' }] },
+  },
 ]
 
-<TopologyCanvas nodes={nodes} edges={edges} nodeTypes={nodeTypes} />`
+const edges: TopologyFlowEdge[] = [
+  { id: 'ce-1', source: 'c-web', target: 'c-order', type: 'topologyEdge', data: { label: '1.2k rps' } },
+  { id: 'ce-2', source: 'c-order', target: 'c-pay', type: 'topologyEdge', data: { label: 'gRPC', status: 'normal' } },
+  { id: 'ce-3', source: 'c-order', target: 'c-pg', type: 'topologyEdge', data: { label: '11ms', status: 'warning' } },
+]
+
+export function Example() {
+  return (
+    <div className="h-[300px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas nodes={nodes} edges={edges} nodeTypes={nodeTypes} />
+    </div>
+  )
+}`
 
 const demo: ComponentDemoGroup = {
   hero: {
@@ -392,7 +532,7 @@ const demo: ComponentDemoGroup = {
           <TopologyNodeCard kind="firewall" status="error" density="compact">
             <TopologyNodeCount count={5} />
             <TopologyNodeHeader>
-              <TopologyNodeIcon><Lightning size={16} weight="bold" /></TopologyNodeIcon>
+              <TopologyNodeIcon><LightningIcon size={16} weight="bold" /></TopologyNodeIcon>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-1.5">
                   <TopologyNodeTitle>边界防火墙</TopologyNodeTitle>
@@ -430,7 +570,7 @@ const demo: ComponentDemoGroup = {
           </TopologyNodeCard>
         </div>
       ),
-      code: `import { Lightning } from '@phosphor-icons/react'
+      code: `import { LightningIcon } from '@phosphor-icons/react'
 import {
   TopologyNodeCard,
   TopologyNodeCount,
@@ -443,19 +583,47 @@ import {
 
 export function Example() {
   return (
-    <TopologyNodeCard kind="firewall" status="error" density="compact">
-      <TopologyNodeCount count={5} />
-      <TopologyNodeHeader>
-        <TopologyNodeIcon><Lightning size={16} weight="bold" /></TopologyNodeIcon>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-1.5">
-            <TopologyNodeTitle>边界防火墙</TopologyNodeTitle>
-            <TopologyNodeStatusDot />
+    <div className="flex flex-wrap items-start justify-center gap-4">
+      <TopologyNodeCard kind="firewall" status="error" density="compact">
+        <TopologyNodeCount count={5} />
+        <TopologyNodeHeader>
+          <TopologyNodeIcon><LightningIcon size={16} weight="bold" /></TopologyNodeIcon>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>边界防火墙</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>异常中断 · 5 条告警</TopologyNodeDescription>
           </div>
-          <TopologyNodeDescription>异常中断 · 5 条告警</TopologyNodeDescription>
-        </div>
-      </TopologyNodeHeader>
-    </TopologyNodeCard>
+        </TopologyNodeHeader>
+      </TopologyNodeCard>
+
+      <TopologyNodeCard kind="service" tone="accent" hue="accent" density="compact">
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>柔彩强调节点</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>tone=&quot;accent&quot;</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+      </TopologyNodeCard>
+
+      <TopologyNodeCard kind="database" status="disabled" dimmed density="compact">
+        <TopologyNodeHeader>
+          <TopologyNodeIcon />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <TopologyNodeTitle>停用弱化节点</TopologyNodeTitle>
+              <TopologyNodeStatusDot />
+            </div>
+            <TopologyNodeDescription>status=&quot;disabled&quot; · dimmed</TopologyNodeDescription>
+          </div>
+        </TopologyNodeHeader>
+      </TopologyNodeCard>
+    </div>
   )
 }`,
     },

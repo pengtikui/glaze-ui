@@ -1,0 +1,10 @@
+{
+  "快 · 浮层与按压": "Fast · popups and press",
+  "Menu、Popover、Tooltip、Select、Combobox、列表高亮、按钮按压": "Menu, Popover, Tooltip, Select, Combobox, list highlight, button press",
+  "中 · 控件与对话框": "Base · controls and dialogs",
+  "Tabs、SegmentedControl、Switch、Accordion、Collapsible、Dialog、AlertDialog": "Tabs, SegmentedControl, Switch, Accordion, Collapsible, Dialog, AlertDialog",
+  "慢 · 抽屉与通知": "Slow · drawers and toasts",
+  "Drawer（进 300ms / 出 220ms）、Toast（360ms）": "Drawer (300ms in / 220ms out), Toast (360ms)",
+  "按压缩放": "Press scale",
+  "只用于 Button、Toggle、Checkbox、Radio、ToolbarButton；Select、Tabs、Switch、Tile 和浮层触发器不缩放": "Only Button, Toggle, Checkbox, Radio and ToolbarButton; Select, Tabs, Switch, Tile and popup triggers do not scale"
+}

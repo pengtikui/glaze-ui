@@ -1,12 +1,12 @@
 import * as React from 'react'
 import {
-  ArrowsClockwise,
-  Broadcast,
-  HardDrives,
-  House,
-  Plus,
-  TerminalWindow,
-  WifiHigh,
+  ArrowsClockwiseIcon,
+  BroadcastIcon,
+  HardDrivesIcon,
+  HouseIcon,
+  PlusIcon,
+  TerminalWindowIcon,
+  WifiHighIcon,
 } from '@phosphor-icons/react'
 import ActivityIcon from 'kubai-icons-react/icons/activity'
 import DatabaseIcon from 'kubai-icons-react/icons/database'
@@ -148,7 +148,7 @@ export function HomelabDemoPage() {
     { id: 'adg', name: 'AdGuard', icon: <ShieldIcon />, hue: 'accent', url: '10.10.10.1:3001' },
   ])
 
-  const handleAddService = (e: React.FormEvent) => {
+  const handleAddService = (e: React.SubmitEvent) => {
     e.preventDefault()
     if (!newName.trim()) return
     const item = {
@@ -186,7 +186,7 @@ export function HomelabDemoPage() {
             <DialogTrigger
               render={
                 <Button variant="primary">
-                  <Plus size={16} weight="bold" />
+                  <PlusIcon size={16} weight="bold" />
                   添加服务
                 </Button>
               }
@@ -246,13 +246,13 @@ export function HomelabDemoPage() {
               <MenuItem
                 onClick={() => toast({ title: '测速完成', description: '平均内网延迟 1.2ms', status: 'normal' })}
               >
-                <ArrowsClockwise size={14} />
+                <ArrowsClockwiseIcon size={14} />
                 重新测速
               </MenuItem>
               <MenuItem
                 onClick={() => toast({ title: '终端已连接', description: 'root@pve-node-01', status: 'info' })}
               >
-                <TerminalWindow size={14} />
+                <TerminalWindowIcon size={14} />
                 打开终端
               </MenuItem>
             </MenuContent>
@@ -274,7 +274,7 @@ export function HomelabDemoPage() {
           label="当前下行带宽"
           value="312"
           unit="Mbps"
-          icon={<WifiHigh size={18} weight="bold" />}
+          icon={<WifiHighIcon size={18} weight="bold" />}
         />
         <GaugeCard
           tone="accent"
@@ -462,10 +462,10 @@ export function HomelabDemoPage() {
           tone="white"
           rootTitle="HomeLab Core"
           rootSubtitle="10.10.0.0/16 · 3 台主机"
-          rootIcon={<House size={18} />}
+          rootIcon={<HouseIcon size={18} />}
           groups={[
             {
-              mark: <Broadcast size={16} />,
+              mark: <BroadcastIcon size={16} />,
               hue: 'accent',
               name: '基础设施',
               meta: 'VLAN 10',
@@ -477,7 +477,7 @@ export function HomelabDemoPage() {
               ],
             },
             {
-              mark: <HardDrives size={16} />,
+              mark: <HardDrivesIcon size={16} />,
               hue: 'lilac',
               name: '存储与影音',
               meta: 'VLAN 20',
@@ -489,7 +489,7 @@ export function HomelabDemoPage() {
               ],
             },
             {
-              mark: <House size={16} />,
+              mark: <HouseIcon size={16} />,
               hue: 'peach',
               name: '物联网',
               meta: 'VLAN 30',

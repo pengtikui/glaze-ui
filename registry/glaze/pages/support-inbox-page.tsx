@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowLeft, CheckCircle, NotePencil, PaperPlaneTilt } from '@phosphor-icons/react'
+import { ArrowLeftIcon, CheckCircleIcon, NotePencilIcon, PaperPlaneTiltIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -275,7 +275,7 @@ export function SupportInboxPage() {
             aria-label="返回列表"
             onClick={() => setThreadOpen(false)}
           >
-            <ArrowLeft size={20} />
+            <ArrowLeftIcon size={20} />
           </Button>
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-base font-semibold">{active.name}</span>
@@ -283,7 +283,7 @@ export function SupportInboxPage() {
           </span>
           {active.queue === 'mine' && (
             <Button size="sm" variant="secondary" onClick={close}>
-              <CheckCircle size={16} />
+              <CheckCircleIcon size={16} />
               结束
             </Button>
           )}
@@ -347,11 +347,11 @@ export function SupportInboxPage() {
             />
             <div className="flex items-center justify-between">
               <Button size="sm" variant={isNote ? 'soft' : 'ghost'} hue="lemon" aria-pressed={isNote} onClick={() => setIsNote(!isNote)}>
-                <NotePencil size={16} />
+                <NotePencilIcon size={16} />
                 备注
               </Button>
               <Button size="sm" disabled={!draft.trim()} onClick={send}>
-                <PaperPlaneTilt size={16} weight="fill" />
+                <PaperPlaneTiltIcon size={16} weight="fill" />
                 {isNote ? '保存' : '发送'}
               </Button>
             </div>

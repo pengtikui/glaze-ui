@@ -1,0 +1,27 @@
+{
+  "title": "Avatar",
+  "cnTitle": "头像",
+  "category": "labels",
+  "kind": "base-ui",
+  "baseUiSlug": "avatar",
+  "baseUiPackage": "@base-ui/react/avatar",
+  "description": {
+    "zh": "头像和头像组，图片加载失败时显示文字。",
+    "en": "User avatar and avatar group with text fallback on image load failure."
+  },
+  "parts": [
+    "Avatar",
+    "AvatarImage",
+    "AvatarFallback",
+    "AvatarGroup",
+    "AvatarGroupCount"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-size",
+      "zh": "当前尺寸（xs | sm | md | lg）",
+      "en": "Current size (xs | sm | md | lg)"
+    }
+  ],
+  "cssVars": []
+}

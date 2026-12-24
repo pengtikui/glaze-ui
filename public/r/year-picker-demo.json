@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "year-picker-demo",
+  "type": "registry:component",
+  "title": "YearPicker examples",
+  "description": "Usage examples for YearPicker: basic usage; Years that can’t be picked; Switch between weeks, months, quarters and years.",
+  "registryDependencies": [
+    "@glaze/month-picker",
+    "@glaze/quarter-picker",
+    "@glaze/segmented-control",
+    "@glaze/week-picker",
+    "@glaze/year-picker"
+  ],
+  "categories": [
+    "examples",
+    "datetime"
+  ],
+  "files": [
+    {
+      "path": "examples/year-picker/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/year-picker/usage.tsx",
+      "content": "import {\n  YearPicker,\n  YearPickerCalendar,\n  YearPickerContent,\n  YearPickerTrigger,\n} from '@/components/ui/year-picker'\n\nexport function Example() {\n  return (\n    <YearPicker defaultValue={new Date(2026, 0, 1)}>\n      <YearPickerTrigger className=\"w-40\" />\n      <YearPickerContent>\n        <YearPickerCalendar />\n      </YearPickerContent>\n    </YearPicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/year-picker/disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/year-picker/disabled.tsx",
+      "content": "import { YearPicker, YearPickerCalendar } from '@/components/ui/year-picker'\n\nexport function Example() {\n  return (\n    <YearPicker defaultValue={new Date(2024, 0, 1)}>\n      <YearPickerCalendar surface=\"card\" size=\"md\" disabled={{ after: new Date(2026, 11, 31) }} />\n    </YearPicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/year-picker/switch-unit.tsx",
+      "type": "registry:component",
+      "target": "components/examples/year-picker/switch-unit.tsx",
+      "content": "import * as React from 'react'\nimport {\n  MonthPicker,\n  MonthPickerCalendar,\n  MonthPickerContent,\n  MonthPickerTrigger,\n} from '@/components/ui/month-picker'\nimport {\n  QuarterPicker,\n  QuarterPickerCalendar,\n  QuarterPickerContent,\n  QuarterPickerTrigger,\n} from '@/components/ui/quarter-picker'\nimport { SegmentedControl } from '@/components/ui/segmented-control'\nimport {\n  WeekPicker,\n  WeekPickerCalendar,\n  WeekPickerContent,\n  WeekPickerTrigger,\n} from '@/components/ui/week-picker'\nimport {\n  YearPicker,\n  YearPickerCalendar,\n  YearPickerContent,\n  YearPickerTrigger,\n} from '@/components/ui/year-picker'\n\nconst UNITS = [\n  { value: 'week', label: 'Week' },\n  { value: 'month', label: 'Month' },\n  { value: 'quarter', label: 'Quarter' },\n  { value: 'year', label: 'Year' },\n]\n\nexport function Example() {\n  const [unit, setUnit] = React.useState('month')\n  const [date, setDate] = React.useState<Date | null>(new Date(2026, 11, 24))\n  const picker = { value: date, onValueChange: setDate }\n\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <SegmentedControl aria-label=\"Unit\" options={UNITS} value={unit} onValueChange={setUnit} />\n      {unit === 'week' && (\n        <WeekPicker {...picker}>\n          <WeekPickerTrigger className=\"w-56\" />\n          <WeekPickerContent>\n            <WeekPickerCalendar />\n          </WeekPickerContent>\n        </WeekPicker>\n      )}\n      {unit === 'month' && (\n        <MonthPicker {...picker}>\n          <MonthPickerTrigger className=\"w-56\" />\n          <MonthPickerContent>\n            <MonthPickerCalendar />\n          </MonthPickerContent>\n        </MonthPicker>\n      )}\n      {unit === 'quarter' && (\n        <QuarterPicker {...picker}>\n          <QuarterPickerTrigger className=\"w-56\" />\n          <QuarterPickerContent>\n            <QuarterPickerCalendar />\n          </QuarterPickerContent>\n        </QuarterPicker>\n      )}\n      {unit === 'year' && (\n        <YearPicker {...picker}>\n          <YearPickerTrigger className=\"w-56\" />\n          <YearPickerContent>\n            <YearPickerCalendar />\n          </YearPickerContent>\n        </YearPicker>\n      )}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

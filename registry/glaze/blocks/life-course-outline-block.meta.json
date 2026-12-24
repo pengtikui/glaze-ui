@@ -1,0 +1,27 @@
+{
+  "exportName": "LifeCourseOutlineBlock",
+  "title": {
+    "zh": "课程目录",
+    "en": "Course Outline"
+  },
+  "category": "life",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "章节列表与当前课时。",
+    "en": "Chapters beside the current lesson."
+  },
+  "highlights": [
+    {
+      "zh": "学完自动跳到下一节",
+      "en": "Finishing a lesson opens the next one"
+    },
+    {
+      "zh": "按章节统计进度",
+      "en": "Progress by chapter"
+    },
+    {
+      "zh": "未解锁课时不可打开",
+      "en": "Locked lessons cannot be opened"
+    }
+  ]
+}

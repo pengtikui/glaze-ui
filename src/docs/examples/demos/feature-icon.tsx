@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CloudCheck } from '@phosphor-icons/react'
+import { CloudCheckIcon } from '@phosphor-icons/react'
 import { RiWechatFill } from '@remixicon/react'
 import RocketDuotone from 'kubai-icons-react/duotone/icons/rocket'
 import WalletDuotone from 'kubai-icons-react/duotone/icons/wallet'
@@ -270,13 +270,13 @@ export function Example() {
       minHeight: 150,
       render: () => (
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <FeatureIcon surface="tinted" size="xl"><CloudCheck weight="duotone" /></FeatureIcon>
+          <FeatureIcon surface="tinted" size="xl"><CloudCheckIcon weight="duotone" /></FeatureIcon>
           <FeatureIcon surface="tinted" size="xl"><CloudUpload strokeWidth={1.75} /></FeatureIcon>
           <FeatureIcon hue="mint" surface="tinted" size="xl"><RiWechatFill /></FeatureIcon>
           <FeatureIcon hue="rose" surface="tinted" size="xl">林</FeatureIcon>
         </div>
       ),
-      code: `import { CloudCheck } from '@phosphor-icons/react'
+      code: `import { CloudCheckIcon } from '@phosphor-icons/react'
 import { RiWechatFill } from '@remixicon/react'
 import { CloudUpload } from 'lucide-react'
 import { FeatureIcon } from '@/components/ui/feature-icon'
@@ -284,7 +284,7 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 export function Example() {
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <FeatureIcon surface="tinted" size="xl"><CloudCheck weight="duotone" /></FeatureIcon>
+      <FeatureIcon surface="tinted" size="xl"><CloudCheckIcon weight="duotone" /></FeatureIcon>
       <FeatureIcon surface="tinted" size="xl"><CloudUpload strokeWidth={1.75} /></FeatureIcon>
       <FeatureIcon hue="mint" surface="tinted" size="xl"><RiWechatFill /></FeatureIcon>
       <FeatureIcon hue="rose" surface="tinted" size="xl">林</FeatureIcon>

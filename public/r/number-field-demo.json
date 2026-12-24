@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field-demo",
+  "type": "registry:component",
+  "title": "NumberField examples",
+  "description": "Usage examples for NumberField: basic usage; Scrub to adjust; Formatting and steps; Surfaces and disabled; Composable parts.",
+  "registryDependencies": [
+    "@glaze/number-field",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "examples/number-field/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/number-field/usage.tsx",
+      "content": "import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n  NumberFieldUnit,\n} from '@/components/ui/number-field'\n\nexport function Example() {\n  return (\n    <NumberField defaultValue={24} min={16} max={32}>\n      <NumberFieldGroup>\n        <NumberFieldDecrement />\n        <NumberFieldInput />\n        <NumberFieldUnit>°C</NumberFieldUnit>\n        <NumberFieldIncrement />\n      </NumberFieldGroup>\n    </NumberField>\n  )\n}\n"
+    },
+    {
+      "path": "examples/number-field/scrub-and-controlled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/number-field/scrub-and-controlled.tsx",
+      "content": "import * as React from 'react'\nimport {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n  NumberFieldLabel,\n  NumberFieldScrubArea,\n  NumberFieldUnit,\n} from '@/components/ui/number-field'\n\nexport function Example() {\n  const [replicas, setReplicas] = React.useState<number | null>(3)\n  return (\n    <NumberField\n      value={replicas}\n      onValueChange={setReplicas}\n      min={1}\n      max={16}\n    >\n      <NumberFieldScrubArea>\n        <NumberFieldLabel>Replicas</NumberFieldLabel>\n      </NumberFieldScrubArea>\n      <NumberFieldGroup>\n        <NumberFieldDecrement />\n        <NumberFieldInput />\n        <NumberFieldUnit>nodes</NumberFieldUnit>\n        <NumberFieldIncrement />\n      </NumberFieldGroup>\n    </NumberField>\n  )\n}\n"
+    },
+    {
+      "path": "examples/number-field/formatting-steps.tsx",
+      "type": "registry:component",
+      "target": "components/examples/number-field/formatting-steps.tsx",
+      "content": "import {\n  NumberField,\n  NumberFieldGroup,\n  NumberFieldLabel,\n  NumberFieldScrubArea,\n} from '@/components/ui/number-field'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap gap-4\">\n      <NumberField\n        defaultValue={1200}\n        step={100}\n        format={{ style: 'currency', currency: 'CNY', maximumFractionDigits: 0 }}\n      >\n        <NumberFieldScrubArea>\n          <NumberFieldLabel>Monthly budget</NumberFieldLabel>\n        </NumberFieldScrubArea>\n        <NumberFieldGroup />\n      </NumberField>\n      <NumberField\n        defaultValue={0.75}\n        min={0}\n        max={1}\n        step={0.05}\n        format={{ style: 'percent' }}\n      >\n        <NumberFieldScrubArea>\n          <NumberFieldLabel>Zoom</NumberFieldLabel>\n        </NumberFieldScrubArea>\n        <NumberFieldGroup />\n      </NumberField>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/number-field/surface-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/number-field/surface-disabled.tsx",
+      "content": "import {\n  NumberField,\n  NumberFieldGroup,\n  NumberFieldLabel,\n  NumberFieldScrubArea,\n} from '@/components/ui/number-field'\n\nexport function Example() {\n  return (\n    <div className=\"flex gap-4\">\n      <NumberField defaultValue={128} step={16}>\n        <NumberFieldScrubArea>\n          <NumberFieldLabel>Max connections</NumberFieldLabel>\n        </NumberFieldScrubArea>\n        <NumberFieldGroup surface=\"white\" />\n      </NumberField>\n      <NumberField defaultValue={64} disabled>\n        <NumberFieldScrubArea>\n          <NumberFieldLabel>Quota</NumberFieldLabel>\n        </NumberFieldScrubArea>\n        <NumberFieldGroup surface=\"white\" />\n      </NumberField>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/number-field/composition.tsx",
+      "type": "registry:component",
+      "target": "components/examples/number-field/composition.tsx",
+      "content": "import {\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n  NumberFieldLabel,\n  NumberField,\n  NumberFieldScrubArea,\n  NumberFieldUnit,\n} from '@/components/ui/number-field'\n\nexport function Example() {\n  return (\n    <NumberField defaultValue={512} min={64} max={4096} step={64} className=\"w-56\">\n      <div className=\"flex items-center justify-between\">\n        <NumberFieldScrubArea>\n          <NumberFieldLabel>Memory quota</NumberFieldLabel>\n        </NumberFieldScrubArea>\n        <span className=\"text-xs text-glaze-n600\">Drag the label</span>\n      </div>\n      <NumberFieldGroup>\n        <NumberFieldDecrement />\n        <div className=\"flex min-w-0 flex-1 items-center justify-center gap-1 px-2\">\n          <NumberFieldInput />\n          <NumberFieldUnit>MB</NumberFieldUnit>\n        </div>\n        <NumberFieldIncrement />\n      </NumberFieldGroup>\n    </NumberField>\n  )\n}\n"
+    }
+  ]
+}

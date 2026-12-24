@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-voice-demo",
+  "type": "registry:component",
+  "title": "AiVoice examples",
+  "description": "Usage examples for AiVoice: basic usage; Voice states, sizes, hues, and custom waveform.",
+  "registryDependencies": [
+    "@glaze/ai-voice"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-voice/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-voice/usage.tsx",
+      "content": "import {\n  AiVoiceBar,\n  AiVoiceBarDuration,\n  AiVoiceBarLabel,\n  AiVoiceBarStop,\n  AiVoiceBarWaveform,\n  AiVoiceCaption,\n  AiVoiceOrb,\n} from '@/components/ui/ai-voice'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <AiVoiceOrb state=\"listening\" level={0.65} />\n      <AiVoiceCaption>Analyzing today’s latency on the us-east cluster…</AiVoiceCaption>\n      <AiVoiceBar state=\"listening\">\n        <AiVoiceBarLabel />\n        <AiVoiceBarWaveform />\n        <AiVoiceBarDuration>00:12</AiVoiceBarDuration>\n        <AiVoiceBarStop onClick={stop} />\n      </AiVoiceBar>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-voice/states-hues-and-bars.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-voice/states-hues-and-bars.tsx",
+      "content": "import {\n  AiVoiceBar,\n  AiVoiceBarLabel,\n  AiVoiceBarWaveform,\n  AiVoiceOrb,\n} from '@/components/ui/ai-voice'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col items-center gap-6\">\n      <div className=\"flex items-center gap-6\">\n        <AiVoiceOrb state=\"idle\" hue=\"sky\" size={64} />\n        <AiVoiceOrb state=\"connecting\" hue=\"lilac\" size={64} />\n        <AiVoiceOrb state=\"listening\" hue=\"accent\" size={64} level={0.7} />\n        <AiVoiceOrb state=\"thinking\" hue=\"peach\" size={64} />\n        <AiVoiceOrb state=\"speaking\" hue=\"mint\" size={64} level={0.7} />\n      </div>\n      <AiVoiceBar state=\"speaking\" hue=\"mint\">\n        <AiVoiceBarLabel />\n        <AiVoiceBarWaveform bars={[0.3, 0.7, 0.95, 0.6, 0.85, 0.45]} />\n      </AiVoiceBar>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

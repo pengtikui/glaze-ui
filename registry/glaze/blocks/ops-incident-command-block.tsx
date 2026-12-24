@@ -1,9 +1,9 @@
 import * as React from 'react'
 import {
-  BellRinging,
-  CheckCircle,
-  ShieldWarning,
-  Siren,
+  BellRingingIcon,
+  CheckCircleIcon,
+  ShieldWarningIcon,
+  SirenIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { IncidentLogCard } from '@/components/cards/incident-log-card'
@@ -18,11 +18,14 @@ import { StatusCard } from '@/components/cards/status-card'
 import { Button } from '@/components/ui/button'
 import { Grid } from '@/components/ui/grid'
 import { HueTag } from '@/components/ui/hue-tag'
-import { SegmentedControl } from '@/components/ui/segmented-control'
+import { SegmentedControl, type SegmentedControlChangeEventDetails } from '@/components/ui/segmented-control'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue, Status, TileTone } from '@/lib/tokens'
+
+export type OpsIncidentCommandBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface OpsIncidentCommandBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -32,17 +35,25 @@ export interface OpsIncidentCommandBlockProps
   subtitle?: string
   /** Current primary on-call info */
   onCall?: IncidentOnCallConfig
-  /** Incident list */
+  /** Incidents in the queue; pass it together with onIncidentsChange to control the list */
   incidents?: IncidentCommandItem[]
-  /** Live log stream entries */
+  /** Incidents the block starts with when it manages the list itself */
+  defaultIncidents?: IncidentCommandItem[]
+  /** Called with the next list when an incident's severity or response stage changes */
+  onIncidentsChange?: (incidents: IncidentCommandItem[], eventDetails: OpsIncidentCommandBlockChangeEventDetails) => void
+  /** Log entries in the stream; pass it together with onLogsChange to control the list */
   logs?: LiveLogEntry[]
+  /** Log entries the stream starts with when it manages the list itself */
+  defaultLogs?: LiveLogEntry[]
+  /** Called with the next entries when the block adds a log line or the log is cleared */
+  onLogsChange?: (logs: LiveLogEntry[], eventDetails: OpsIncidentCommandBlockChangeEventDetails) => void
   /** SSL certificate expiry monitoring data */
   sslCert?: SslCertSummary
-  /** Called when Page on-call is clicked */
+  /** Called with the primary on-call's name when they are paged */
   onPageOnCall?: (engineerName: string) => void
-  /** Called when an incident is acknowledged */
+  /** Called with the incident id when it is acknowledged */
   onAcknowledge?: (incidentId: string) => void
-  /** Called when an incident is marked resolved */
+  /** Called with the incident id when it is marked resolved */
   onResolve?: (incidentId: string) => void
 }
 
@@ -214,8 +225,12 @@ export function OpsIncidentCommandBlock({
   title = '故障指挥中心',
   subtitle,
   onCall = DEFAULT_ON_CALL,
-  incidents: initialIncidents = DEFAULT_INCIDENTS,
-  logs: initialLogs = DEFAULT_LOGS,
+  incidents: incidentsProp,
+  defaultIncidents = DEFAULT_INCIDENTS,
+  onIncidentsChange,
+  logs: logsProp,
+  defaultLogs = DEFAULT_LOGS,
+  onLogsChange,
   sslCert = DEFAULT_SSL_CERT,
   onPageOnCall,
   onAcknowledge,
@@ -224,9 +239,17 @@ export function OpsIncidentCommandBlock({
   ...props
 }: OpsIncidentCommandBlockProps) {
   const toast = useToast()
-  const [incidents, setIncidents] = React.useState<IncidentCommandItem[]>(initialIncidents)
-  const [activeId, setActiveId] = React.useState<string>(initialIncidents[0]?.id ?? '')
-  const [logs, setLogs] = React.useState<LiveLogEntry[]>(initialLogs)
+  const [incidents, setIncidents] = useControllableState<IncidentCommandItem[], OpsIncidentCommandBlockChangeEventDetails>(
+    incidentsProp,
+    defaultIncidents,
+    onIncidentsChange,
+  )
+  const [activeId, setActiveId] = React.useState<string>(incidents[0]?.id ?? '')
+  const [logs, setLogs] = useControllableState<LiveLogEntry[], OpsIncidentCommandBlockChangeEventDetails>(
+    logsProp,
+    defaultLogs,
+    onLogsChange,
+  )
 
   const activeIncident = React.useMemo(
     () => incidents.find((item) => item.id === activeId) ?? incidents[0],
@@ -238,59 +261,60 @@ export function OpsIncidentCommandBlock({
     [incidents],
   )
 
-  const appendLog = React.useCallback((level: LiveLogEntry['level'], message: string) => {
-    setLogs((prev) => [
-      {
-        id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        time: formatNowTime(),
-        level,
-        source: 'incident-cmd',
-        message,
-      },
-      ...prev,
-    ])
-  }, [])
+  /** Details for a change made from a click, or without an event when a card reports none */
+  const detailsFor = (event?: Event | React.SyntheticEvent) =>
+    createChangeEventDetails<'item-press' | 'none'>(event ? 'item-press' : 'none', event)
 
-  const handleSeverityChange = (nextSeverity: IncidentSeverity) => {
-    if (!activeIncident || activeIncident.severity === nextSeverity) return
-    setIncidents((prev) =>
-      prev.map((item) =>
-        item.id === activeIncident.id ? { ...item, severity: nextSeverity } : item,
-      ),
+  const appendLog = (level: LiveLogEntry['level'], message: string, event?: Event | React.SyntheticEvent) => {
+    setLogs(
+      [
+        {
+          id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          time: formatNowTime(),
+          level,
+          source: 'incident-cmd',
+          message,
+        },
+        ...logs,
+      ],
+      detailsFor(event),
     )
-    appendLog('warn', `${activeIncident.id} 严重等级调整为 ${nextSeverity}`)
+  }
+
+  const updateActiveIncident = (patch: Partial<IncidentCommandItem>, event: Event | React.SyntheticEvent) =>
+    setIncidents(
+      incidents.map((item) => (item.id === activeIncident?.id ? { ...item, ...patch } : item)),
+      detailsFor(event),
+    )
+
+  const handleSeverityChange = (nextSeverity: IncidentSeverity, eventDetails: SegmentedControlChangeEventDetails) => {
+    if (!activeIncident || activeIncident.severity === nextSeverity) return
+    if (!updateActiveIncident({ severity: nextSeverity }, eventDetails.event)) return
+    appendLog('warn', `${activeIncident.id} 严重等级调整为 ${nextSeverity}`, eventDetails.event)
     toast({
       title: `${activeIncident.id} 已调整为 ${nextSeverity}`,
       status: nextSeverity === 'P0' ? 'error' : 'warning',
     })
   }
 
-  const handleAcknowledge = () => {
+  const handleAcknowledge = (event: React.SyntheticEvent) => {
     if (!activeIncident || activeIncident.lifecycle !== 'triggered') return
-    setIncidents((prev) =>
-      prev.map((item) =>
-        item.id === activeIncident.id ? { ...item, lifecycle: 'acknowledged' } : item,
-      ),
-    )
-    appendLog('info', `${onCall.primary.name} 已确认响应 ${activeIncident.id}`)
+    if (!updateActiveIncident({ lifecycle: 'acknowledged' }, event)) return
+    appendLog('info', `${onCall.primary.name} 已确认响应 ${activeIncident.id}`, event)
     onAcknowledge?.(activeIncident.id)
     toast({ title: `已确认响应 ${activeIncident.id}`, status: 'info' })
   }
 
-  const handleResolve = () => {
+  const handleResolve = (event: React.SyntheticEvent) => {
     if (!activeIncident || activeIncident.lifecycle === 'resolved') return
-    setIncidents((prev) =>
-      prev.map((item) =>
-        item.id === activeIncident.id ? { ...item, lifecycle: 'resolved' } : item,
-      ),
-    )
-    appendLog('info', `${activeIncident.id} 已标记恢复，告警解除`)
+    if (!updateActiveIncident({ lifecycle: 'resolved' }, event)) return
+    appendLog('info', `${activeIncident.id} 已标记恢复，告警解除`, event)
     onResolve?.(activeIncident.id)
     toast({ title: `${activeIncident.id} 已标记恢复`, status: 'normal' })
   }
 
-  const handlePage = () => {
-    appendLog('warn', `已向主值班 ${onCall.primary.name} 发送电话与短信告警`)
+  const handlePage = (event?: React.SyntheticEvent) => {
+    appendLog('warn', `已向主值班 ${onCall.primary.name} 发送电话与短信告警`, event)
     onPageOnCall?.(onCall.primary.name)
     toast({
       title: `已呼叫主值班 ${onCall.primary.name}`,
@@ -347,7 +371,7 @@ export function OpsIncidentCommandBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status={openCount > 0 ? 'warning' : 'normal'} size="sm">
@@ -355,7 +379,7 @@ export function OpsIncidentCommandBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
@@ -379,7 +403,7 @@ export function OpsIncidentCommandBlock({
             disabled={!activeIncident || activeIncident.lifecycle !== 'triggered'}
             onClick={handleAcknowledge}
           >
-            <ShieldWarning size={14} weight="bold" />
+            <ShieldWarningIcon size={14} weight="bold" />
             <span>确认响应</span>
           </Button>
           <Button
@@ -388,7 +412,7 @@ export function OpsIncidentCommandBlock({
             disabled={!activeIncident || activeIncident.lifecycle === 'resolved'}
             onClick={handleResolve}
           >
-            <CheckCircle size={14} weight="bold" />
+            <CheckCircleIcon size={14} weight="bold" />
             <span>标记恢复</span>
           </Button>
         </div>
@@ -398,14 +422,14 @@ export function OpsIncidentCommandBlock({
         <Tile size="f" tone="white" className="gap-3.5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
-              <Siren size={18} weight="duotone" className="shrink-0 text-glaze-coral-500" />
-              <span className="font-glaze-mono text-[13px] font-semibold text-glaze-n600">
+              <SirenIcon size={18} weight="duotone" className="shrink-0 text-glaze-coral-500" />
+              <span className="font-glaze-mono text-sm font-semibold text-glaze-n600">
                 {activeIncident.id}
               </span>
               <HueTag hue={SEVERITY_META[activeIncident.severity].hue} size="xs">
                 {SEVERITY_META[activeIncident.severity].label}
               </HueTag>
-              <span className="truncate font-glaze-display text-[17px] font-semibold text-glaze-n900">
+              <span className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
                 {activeIncident.title}
               </span>
             </div>
@@ -420,7 +444,7 @@ export function OpsIncidentCommandBlock({
                     aria-pressed={selected}
                     onClick={() => setActiveId(item.id)}
                     className={cn(
-                      'cursor-pointer rounded-full px-3 py-1 font-glaze-mono text-[12px] font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500',
+                      'cursor-pointer rounded-full px-3 py-1 font-glaze-mono text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                       selected
                         ? 'bg-glaze-inverse text-glaze-on-inverse'
                         : 'bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100',
@@ -435,14 +459,14 @@ export function OpsIncidentCommandBlock({
 
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
             <div className="min-w-0 flex-1">
-              <p className="m-0 text-[14px] leading-5 text-glaze-n800">{activeIncident.summary}</p>
-              <div className="mt-1 flex flex-wrap items-center gap-3 text-[12px] text-glaze-n600">
+              <p className="m-0 text-sm leading-5 text-glaze-n800">{activeIncident.summary}</p>
+              <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-glaze-n600">
                 <span>影响服务：{activeIncident.service}</span>
                 <span>触发时间：{activeIncident.time}</span>
               </div>
             </div>
             <Button size="sm" variant="danger" onClick={handlePage}>
-              <BellRinging size={14} weight="bold" />
+              <BellRingingIcon size={14} weight="bold" />
               <span>升级呼叫</span>
             </Button>
           </div>
@@ -470,7 +494,7 @@ export function OpsIncidentCommandBlock({
           }}
           secondary={onCall.secondary}
           handoffIn={onCall.handoffIn}
-          onPage={handlePage}
+          onPage={() => handlePage()}
         />
 
         <SslCertExpiryCard
@@ -488,6 +512,7 @@ export function OpsIncidentCommandBlock({
           size="l"
           tone="white"
           title="故障记录"
+          range="近 24 小时"
           incidents={logCardItems}
         />
 
@@ -498,7 +523,7 @@ export function OpsIncidentCommandBlock({
           service={activeIncident?.service ?? 'edge-gateway-cn'}
           entries={logs}
           onClear={() => {
-            setLogs([])
+            if (!setLogs([], detailsFor())) return
             toast({ title: '诊断日志已清空', status: 'info' })
           }}
         />

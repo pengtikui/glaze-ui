@@ -20,13 +20,19 @@ import {
 } from '@/components/ui/chart'
 
 export interface PieChartProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+  /** Slices of the pie, one per item */
   data: PieChartItem[]
   /** Donut or solid pie chart */
   variant?: 'donut' | 'pie'
+  /** Tone of the card the chart sits on; picks matching axis, grid and text colors */
   tone?: TileTone
+  /** Radius of the hole, in px or as a percentage */
   innerRadius?: number | string
+  /** Radius of the pie, in px or as a percentage */
   outerRadius?: number | string
+  /** Gap between slices in degrees */
   paddingAngle?: number
+  /** Corner radius of the slices in px */
   cornerRadius?: number
   /** Items of a second, thinner ring around the main one, e.g. the breakdown of each slice */
   outerData?: PieChartItem[]
@@ -34,6 +40,7 @@ export interface PieChartProps extends Omit<React.ComponentProps<'div'>, 'childr
   labels?: 'none' | 'outside' | 'inside'
   /** Where the first slice starts, in degrees; 90 is the top. Use 180 and 0 for a half circle */
   startAngle?: number
+  /** Where the last slice ends, in degrees; -270 closes a full circle from the top */
   endAngle?: number
   /** Smallest angle of a slice, so tiny values stay visible */
   minAngle?: number
@@ -45,9 +52,13 @@ export interface PieChartProps extends Omit<React.ComponentProps<'div'>, 'childr
   centerValue?: React.ReactNode
   /** Caption below the center value */
   centerLabel?: React.ReactNode
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
+  /** Shows the legend */
   showLegend?: boolean
+  /** Formats a value in the tooltip; receives the value and the item name */
   valueFormatter?: (value: number | string, name?: string) => React.ReactNode
+  /** Animates the chart when it draws and updates */
   animate?: boolean
   /** Elements appended inside the Recharts chart, e.g. a custom ChartTooltip */
   children?: React.ReactNode

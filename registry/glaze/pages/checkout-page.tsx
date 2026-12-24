@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CheckCircle, CreditCard, LockSimple, Wallet, WechatLogo } from '@phosphor-icons/react'
+import { CheckCircleIcon, CreditCardIcon, LockSimpleIcon, WalletIcon, WechatLogoIcon } from '@phosphor-icons/react'
 import CoffeeIcon from 'kubai-icons-react/icons/coffee'
 import KettleIcon from 'kubai-icons-react/icons/kettle'
 import MugIcon from 'kubai-icons-react/icons/mug'
@@ -45,9 +45,9 @@ const SHIPPING = [
 ]
 
 const PAYMENTS = [
-  { id: 'wechat', label: '微信支付', icon: WechatLogo },
-  { id: 'alipay', label: '支付宝', icon: Wallet },
-  { id: 'card', label: '银行卡', icon: CreditCard },
+  { id: 'wechat', label: '微信支付', icon: WechatLogoIcon },
+  { id: 'alipay', label: '支付宝', icon: WalletIcon },
+  { id: 'card', label: '银行卡', icon: CreditCardIcon },
 ]
 
 const COUPONS = [
@@ -164,7 +164,7 @@ export function CheckoutPage() {
       <header className="mx-auto flex h-16 max-w-248 items-center justify-between px-4 sm:px-6">
         <span className="font-glaze-display text-xl font-semibold tracking-tight">半山咖啡</span>
         <span className="flex items-center gap-1.5 text-sm text-glaze-n600">
-          <LockSimple size={16} aria-hidden />
+          <LockSimpleIcon size={16} aria-hidden />
           安全支付
         </span>
       </header>
@@ -172,7 +172,7 @@ export function CheckoutPage() {
       {paid ? (
         <main className="mx-auto flex max-w-160 flex-col gap-4 px-4 py-10 sm:px-6 sm:py-16">
           <div className="flex flex-col gap-4 pb-4">
-            <CheckCircle size={48} weight="fill" className="text-glaze-mint-500" aria-hidden />
+            <CheckCircleIcon size={48} weight="fill" className="text-glaze-mint-500" aria-hidden />
             <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight">已付款 {money(total)}</h1>
           </div>
           <OrderTrackingCard

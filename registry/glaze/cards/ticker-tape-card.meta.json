@@ -1,0 +1,13 @@
+{
+  "code": "F19",
+  "componentName": "TickerTapeCard",
+  "name": {
+    "zh": "行情跑马灯",
+    "en": "Ticker Tape"
+  },
+  "slots": {
+    "zh": "实时标签胶囊 + 状态点 · 无缝循环行情带",
+    "en": "Live label pill + status dot · continuous marquee quote strip"
+  },
+  "domain": "finance"
+}

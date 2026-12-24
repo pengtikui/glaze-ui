@@ -1,21 +1,21 @@
 import * as React from 'react'
 import {
-  ArrowsClockwise,
-  Code,
-  Database,
-  Desktop,
-  DeviceMobile,
-  DeviceTablet,
-  EnvelopeSimple,
-  FileCode,
-  FileTs,
-  FolderOpen,
-  Laptop,
-  PaperPlaneTilt,
-  SidebarSimple,
-  Star,
-  TerminalWindow,
-  Tray,
+  ArrowsClockwiseIcon,
+  CodeIcon,
+  DatabaseIcon,
+  DesktopIcon,
+  DeviceMobileIcon,
+  DeviceTabletIcon,
+  EnvelopeSimpleIcon,
+  FileCodeIcon,
+  FileTsIcon,
+  FolderOpenIcon,
+  LaptopIcon,
+  PaperPlaneTiltIcon,
+  SidebarSimpleIcon,
+  StarIcon,
+  TerminalWindowIcon,
+  TrayIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -58,7 +58,7 @@ function ResizableHeroDemo() {
       <div className="flex items-center justify-between border-b border-glaze-n150 px-5 py-3">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-icon bg-glaze-accent-100 text-glaze-accent-700">
-            <Code size={15} weight="bold" />
+            <CodeIcon size={15} weight="bold" />
           </span>
           <span className="font-glaze-display text-sm font-semibold text-glaze-n900">
             订单服务
@@ -82,7 +82,7 @@ function ResizableHeroDemo() {
             className="flex flex-col bg-glaze-n25 p-3.5"
           >
             <div className="mb-2.5 flex items-center gap-1.5 px-1.5 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
-              <FolderOpen size={14} weight="bold" />
+              <FolderOpenIcon size={14} weight="bold" />
               <span>src/orders</span>
             </div>
             <div className="flex flex-col gap-1">
@@ -100,7 +100,7 @@ function ResizableHeroDemo() {
                     }`}
                   >
                     <span className="flex min-w-0 items-center gap-2 truncate">
-                      <FileTs
+                      <FileTsIcon
                         size={14}
                         weight={active ? 'fill' : 'regular'}
                         className={active ? 'text-glaze-accent-700' : 'text-glaze-n500'}
@@ -128,7 +128,7 @@ function ResizableHeroDemo() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <FileCode size={15} weight="bold" className="text-glaze-accent-700" />
+                    <FileCodeIcon size={15} weight="bold" className="text-glaze-accent-700" />
                     <span className="font-glaze-mono text-sm font-semibold text-glaze-n900">
                       {activeFile}
                     </span>
@@ -162,7 +162,7 @@ export function OrderList({ orders }: Props) {
               >
                 <div className="flex items-center justify-between text-2xs font-medium text-glaze-n600">
                   <span className="flex items-center gap-1.5">
-                    <TerminalWindow size={14} weight="bold" className="text-glaze-accent-300" />
+                    <TerminalWindowIcon size={14} weight="bold" className="text-glaze-accent-300" />
                     <span className="text-glaze-n0">终端</span>
                   </span>
                   <span className="text-glaze-n300">0 个错误 · 1.8s</span>
@@ -331,7 +331,7 @@ function ResizableVerticalDemo() {
         >
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2 text-sm font-semibold text-glaze-n900">
-              <Database size={15} weight="bold" className="text-glaze-accent-700" />
+              <DatabaseIcon size={15} weight="bold" className="text-glaze-accent-700" />
               <span>SQL 编辑器</span>
             </span>
             <HueTag size="xs">
@@ -414,11 +414,11 @@ function ResizableCollapsibleDemo() {
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-tile bg-glaze-n0 px-4 py-2.5">
         <div className="flex items-center gap-2">
           <Button size="sm" variant="secondary" onClick={toggleSidebar}>
-            <SidebarSimple size={15} weight="bold" />
+            <SidebarSimpleIcon size={15} weight="bold" />
             <span>{collapsed ? '展开侧栏' : '折叠侧栏'}</span>
           </Button>
           <Button size="sm" variant="ghost" onClick={resetLayout}>
-            <ArrowsClockwise size={14} weight="bold" />
+            <ArrowsClockwiseIcon size={14} weight="bold" />
             <span>重置</span>
           </Button>
         </div>
@@ -449,9 +449,9 @@ function ResizableCollapsibleDemo() {
           >
             <div className="flex flex-col gap-1.5">
               {[
-                { icon: Tray, label: '收件箱', count: 12 },
-                { icon: Star, label: '星标', count: 4 },
-                { icon: PaperPlaneTilt, label: '已发送', count: 29 },
+                { icon: TrayIcon, label: '收件箱', count: 12 },
+                { icon: StarIcon, label: '星标', count: 4 },
+                { icon: PaperPlaneTiltIcon, label: '已发送', count: 29 },
               ].map((item) => (
                 <div
                   key={item.label}
@@ -494,10 +494,10 @@ function ResizableSnapDemo() {
   const [viewportPct, setViewportPct] = React.useState(55)
 
   const breakpoints = [
-    { label: '手机', pct: 35, icon: DeviceMobile },
-    { label: '平板', pct: 55, icon: DeviceTablet },
-    { label: '笔记本', pct: 75, icon: Laptop },
-    { label: '宽屏', pct: 90, icon: Desktop },
+    { label: '手机', pct: 35, icon: DeviceMobileIcon },
+    { label: '平板', pct: 55, icon: DeviceTabletIcon },
+    { label: '笔记本', pct: 75, icon: LaptopIcon },
+    { label: '宽屏', pct: 90, icon: DesktopIcon },
   ]
 
   const currentBp =
@@ -664,7 +664,7 @@ function ResizablePersistenceDemo() {
             onLayoutChanged(next, { isUserInteraction: false })
           }}
         >
-          <ArrowsClockwise size={14} weight="bold" />
+          <ArrowsClockwiseIcon size={14} weight="bold" />
           <span>恢复默认</span>
         </Button>
       </div>
@@ -773,7 +773,7 @@ function ResizableMailWorkbenchDemo() {
         >
           <div className="mb-2 flex items-center justify-between px-2">
             <span className="flex items-center gap-1.5 text-sm font-semibold text-glaze-n900">
-              <EnvelopeSimple size={15} weight="duotone" className="text-glaze-accent-700" />
+              <EnvelopeSimpleIcon size={15} weight="duotone" className="text-glaze-accent-700" />
               <span>收件箱</span>
             </span>
             <HueTag size="xs">

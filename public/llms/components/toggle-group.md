@@ -2,18 +2,91 @@
 
 > Group of toggle buttons supporting single or multiple selection.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/toggle-group`
+- Import from: `@/components/ui/toggle-group`
+- Exports: `ToggleGroup`, `ToggleGroupItem`
+- Built on: `@base-ui/react/toggle-group` ([Base UI docs](https://base-ui.com/react/components/toggle-group.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/toggle`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/toggle-group.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/toggle-group-demo.json
 
-```bash
-npx shadcn@latest add @glaze/toggle-group
+## Usage
+
+```tsx
+import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon } from '@phosphor-icons/react'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
+export function Example() {
+  return (
+    <ToggleGroup defaultValue={['left']}>
+      <ToggleGroupItem value="left" aria-label="Align left"><TextAlignLeftIcon size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="center" aria-label="Align center"><TextAlignCenterIcon size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="right" aria-label="Align right"><TextAlignRightIcon size={16} /></ToggleGroupItem>
+    </ToggleGroup>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/toggle-group.json`
-- **Import Path**: `@/components/ui/toggle-group`
-- **Exports**: `ToggleGroup`, `ToggleGroupItem`
-- **Base UI Primitive**: `@base-ui/react/toggle-group` ([Base UI Docs](https://base-ui.com/react/components/toggle-group))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/toggle`
+## Examples
+
+### Multiple selection
+
+```tsx
+import * as React from 'react'
+import { TextBIcon, TextItalicIcon, TextUnderlineIcon } from '@phosphor-icons/react'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
+export function Example() {
+  const [styles, setStyles] = React.useState(['bold', 'underline'])
+  return (
+    <ToggleGroup multiple value={styles} onValueChange={setStyles}>
+      <ToggleGroupItem value="bold" aria-label="Bold"><TextBIcon size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="italic" aria-label="Italic"><TextItalicIcon size={16} /></ToggleGroupItem>
+      <ToggleGroupItem value="underline" aria-label="Underline"><TextUnderlineIcon size={16} /></ToggleGroupItem>
+    </ToggleGroup>
+  )
+}
+```
+
+### Text and disabled items
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
+export function Example() {
+  return (
+    <ToggleGroup size="sm" defaultValue={['7d']}>
+      <ToggleGroupItem value="24h">24 hours</ToggleGroupItem>
+      <ToggleGroupItem value="7d">7 days</ToggleGroupItem>
+      <ToggleGroupItem value="30d">30 days</ToggleGroupItem>
+      <ToggleGroupItem value="all" disabled>All</ToggleGroupItem>
+    </ToggleGroup>
+  )
+}
+```
+
+### Disabled group and vertical layout
+
+```tsx
+import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon } from '@phosphor-icons/react'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-6">
+      <ToggleGroup disabled defaultValue={['7d']}>
+        <ToggleGroupItem value="24h">24 hours</ToggleGroupItem>
+        <ToggleGroupItem value="7d">7 days</ToggleGroupItem>
+      </ToggleGroup>
+      <ToggleGroup orientation="vertical" size="sm" defaultValue={['left']} className="flex-col rounded-inner">
+        <ToggleGroupItem value="left" aria-label="Align left"><TextAlignLeftIcon size={15} /></ToggleGroupItem>
+        <ToggleGroupItem value="center" aria-label="Align center"><TextAlignCenterIcon size={15} /></ToggleGroupItem>
+        <ToggleGroupItem value="right" aria-label="Align right"><TextAlignRightIcon size={15} /></ToggleGroupItem>
+      </ToggleGroup>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,8 +94,8 @@ npx shadcn@latest add @glaze/toggle-group
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [SegmentedControl](/llms/components/segmented-control.md) | Single-select view switcher with a sliding pill indicator |
-| [CheckboxGroup](/llms/components/checkbox-group.md) | Multi-select text list inside a form |
+| [SegmentedControl](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/segmented-control.md) | Single-select view switcher with a sliding pill indicator |
+| [CheckboxGroup](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/checkbox-group.md) | Multi-select text list inside a form |
 
 ## Keyboard & Reduced Motion
 
@@ -36,7 +109,7 @@ npx shadcn@latest add @glaze/toggle-group
 
 ### ToggleGroup
 
-Extends: `React.ComponentProps<typeof BaseToggleGroup>`
+Also takes the props of [Base UI ToggleGroup](https://base-ui.com/react/components/toggle-group.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -44,45 +117,10 @@ Extends: `React.ComponentProps<typeof BaseToggleGroup>`
 
 ### ToggleGroupItem
 
-Inherits standard Base UI / HTML element props.
+No props.
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-multiple` | Present when multiple items can be pressed simultaneously |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'
-import { cn } from 'cn'
-import { Toggle, type ToggleProps } from '@/components/ui/toggle'
-
-export interface ToggleGroupProps extends React.ComponentProps<typeof BaseToggleGroup> {
-  /** Default size of buttons in the group */
-  size?: 'sm' | 'md'
-}
-
-const ToggleGroupSizeContext = React.createContext<'sm' | 'md' | undefined>(undefined)
-
-export function ToggleGroup({ size, className, ...props }: ToggleGroupProps) {
-  return (
-    <ToggleGroupSizeContext.Provider value={size}>
-      <BaseToggleGroup
-        data-slot="toggle-group"
-        data-size={size}
-        className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}
-        {...props}
-      />
-    </ToggleGroupSizeContext.Provider>
-  )
-}
-
-/** A button in the group; `size` defaults to the ToggleGroup setting. */
-export function ToggleGroupItem({ size, ...props }: ToggleProps) {
-  const groupSize = React.useContext(ToggleGroupSizeContext)
-  return <Toggle data-slot="toggle-group-item" size={size ?? groupSize} {...props} />
-}
-```

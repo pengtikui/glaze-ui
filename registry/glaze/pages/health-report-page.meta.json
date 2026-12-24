@@ -1,0 +1,33 @@
+{
+  "slug": "health-report",
+  "exportName": "HealthReportPage",
+  "index": "30",
+  "title": {
+    "zh": "健康周报",
+    "en": "Weekly Health Report"
+  },
+  "badge": "BODY.WEEK",
+  "tone": "rose",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "life",
+  "fullBleed": false,
+  "description": {
+    "zh": "步数、睡眠、心率与运动的一周汇总。",
+    "en": "A week of steps, sleep, heart rate, and exercise."
+  },
+  "highlights": [
+    {
+      "zh": "与上周对比",
+      "en": "Compared with the week before"
+    },
+    {
+      "zh": "睡眠分期堆叠图",
+      "en": "Stacked sleep stages"
+    },
+    {
+      "zh": "跑步分段与习惯打卡",
+      "en": "Run splits and habits"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Button",
+  "cnTitle": "按钮",
+  "category": "actions",
+  "kind": "base-ui",
+  "baseUiSlug": "button",
+  "baseUiPackage": "@base-ui/react/button",
+  "description": {
+    "zh": "胶囊形按钮，7 种样式，支持 ButtonGroup 拼接。",
+    "en": "Pill-shaped button in 7 variants with ButtonGroup composition."
+  },
+  "parts": [
+    "Button",
+    "ButtonGroup"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-variant",
+      "zh": "当前样式",
+      "en": "Current button variant"
+    },
+    {
+      "attr": "data-size",
+      "zh": "当前尺寸（sm | md | lg | icon）",
+      "en": "Current button size (sm | md | lg | icon)"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "按钮处于禁用态时添加",
+      "en": "Present when the button is disabled"
+    },
+    {
+      "attr": "data-loading",
+      "zh": "按钮加载中",
+      "en": "Present while the button is loading"
+    },
+    {
+      "attr": "data-popup-open",
+      "zh": "当按钮作为浮层触发器且浮层打开时添加",
+      "en": "Present when the button triggers an open popup"
+    }
+  ],
+  "cssVars": [
+    "--glaze-dur-fast"
+  ],
+  "whenToUse": [
+    {
+      "zh": "触发页面动作、表单提交或打开浮层",
+      "en": "Trigger page actions, submit forms, or open overlays"
+    },
+    {
+      "zh": "相邻一组关联操作用 ButtonGroup 拼接",
+      "en": "Join adjacent related actions with ButtonGroup"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "hold-button",
+      "zh": "高风险不可逆操作（删除生产库、重置密钥），需长按防误触",
+      "en": "High-risk irreversible actions (drop prod DB, reset keys) requiring hold-to-confirm"
+    },
+    {
+      "slug": "copy-button",
+      "zh": "一键复制文本并带已复制反馈",
+      "en": "One-click text copy with built-in copied feedback"
+    },
+    {
+      "slug": "toggle",
+      "zh": "按钮需要保持按下/抬起两种切换状态",
+      "en": "Buttons that persist pressed/unpressed state"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter / Space",
+      "zh": "触发按钮点击",
+      "en": "Activate the button"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "code": "W16",
+  "componentName": "ServerResourceCard",
+  "name": {
+    "zh": "服务器资源",
+    "en": "Server Resources"
+  },
+  "slots": {
+    "zh": "节点名 · 状态 · 资源用量环图",
+    "en": "Node name · status · resource usage rings"
+  },
+  "domain": "ops"
+}

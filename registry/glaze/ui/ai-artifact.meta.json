@@ -1,0 +1,48 @@
+{
+  "title": "AiArtifact",
+  "cnTitle": "产物预览",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "AI 生成内容的预览面板与检查点。",
+    "en": "Preview pane and checkpoints for AI-generated artifacts."
+  },
+  "parts": [
+    "AiArtifact",
+    "AiArtifactHeader",
+    "AiArtifactHeading",
+    "AiArtifactTitle",
+    "AiArtifactDescription",
+    "AiArtifactActions",
+    "AiArtifactViewToggle",
+    "AiArtifactContent",
+    "AiCheckpoint",
+    "AiCheckpointLabel",
+    "AiCheckpointTime",
+    "AiCheckpointRestore"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-view",
+      "zh": "当前视图（preview | code）",
+      "en": "Active view mode (preview | code)"
+    }
+  ],
+  "cssVars": [
+    "--radius-tile",
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "在对话旁或卡片内承载可独立预览、复制与切换源码/渲染态的生成产物（文档、组件、HTML）",
+      "en": "Dedicated container for generated deliverables (documents, components, HTML) with copy and preview/source switching"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "ai-code-block",
+      "zh": "对话流里内联展示单段代码，无需独立产物头部和预览切换",
+      "en": "Short inline code block in chat without a separate artifact header or live preview"
+    }
+  ]
+}

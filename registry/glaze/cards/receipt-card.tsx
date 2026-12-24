@@ -3,11 +3,13 @@ import { Barcode, BarcodeBars } from '@/components/ui/barcode'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
 export interface ReceiptCardProps extends CardTileProps {
+  /** Store name at the top of the receipt */
   store: string
   /** Date and time of the purchase */
   time: string
   /** Receipt number, also the content of the barcode */
   number: string
+  /** Purchased items; their sum plus the adjustments makes the total */
   items: ReceiptItem[]
   /** Extra rows above the total, such as a discount */
   adjustments?: { label: string; amount: number }[]

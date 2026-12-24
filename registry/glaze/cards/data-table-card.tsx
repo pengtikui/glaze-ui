@@ -42,10 +42,15 @@ export interface DataTableRow {
 }
 
 export interface DataTableCardProps extends CardTileProps {
+  /** Table heading, also used in the search placeholder */
   title: string
+  /** Rows of the table, 6 per page */
   rows: DataTableRow[]
+  /** Choices of the state filter, the 'all' entry labels the unfiltered state */
   filterOptions?: { value: TaskFilterState; label: string }[]
+  /** Card background */
   tone?: TileTone
+  /** Content on the right side of the header, omit to hide */
   headerAction?: React.ReactNode
 }
 
@@ -101,7 +106,7 @@ export function DataTableCard({
                 size="sm"
                 className="flex-1"
               />
-              <span className="w-9 text-right text-[14px] tabular-nums text-(--tile-soft)">
+              <span className="w-9 text-right text-sm tabular-nums text-(--tile-soft)">
                 {ctx.getValue()}%
               </span>
             </span>

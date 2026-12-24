@@ -87,7 +87,7 @@ export function TruckLoadCard({
             type="button"
             aria-pressed={selected === stop.name}
             onClick={() => setSelected(selected === stop.name ? null : stop.name)}
-            className="flex h-8 min-w-0 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs outline-none hover:bg-(--tile-track) focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-(--tile-track)"
+            className="glaze-hit-area flex h-8 min-w-0 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs outline-none hover:bg-(--tile-track) focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-(--tile-track)"
           >
             <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: HUE_PALETTES[stop.hue][500] }} />
             <span className="truncate">{stop.name}</span>

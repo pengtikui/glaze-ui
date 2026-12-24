@@ -1,4 +1,4 @@
-import { Broadcast, HardDrives, House, Stack } from '@phosphor-icons/react'
+import { BroadcastIcon, HardDrivesIcon, HouseIcon, StackIcon } from '@phosphor-icons/react'
 import { HierarchyCard } from '@/components/cards/hierarchy-card'
 import type { CardPreview } from '@/docs/examples/types'
 
@@ -7,10 +7,10 @@ const preview: CardPreview = () => (
                   tone="white"
                   rootTitle="Platform Core"
                   rootSubtitle="4 区域多活 · 142 Pods"
-                  rootIcon={<House size={18} />}
+                  rootIcon={<HouseIcon size={18} />}
                   groups={[
                     {
-                      mark: <Broadcast size={16} />,
+                      mark: <BroadcastIcon size={16} />,
                       hue: 'aqua',
                       name: '接入层',
                       meta: 'Edge',
@@ -19,7 +19,7 @@ const preview: CardPreview = () => (
                       children: [{ name: 'HTTP/3 网关', tag: 'Edge', tagHue: 'aqua', meta: '18 节点', status: 'normal' }],
                     },
                     {
-                      mark: <Stack size={16} />,
+                      mark: <StackIcon size={16} />,
                       hue: 'periwinkle',
                       name: '服务层',
                       meta: 'Mesh',
@@ -28,7 +28,7 @@ const preview: CardPreview = () => (
                       children: [{ name: '业务集群', tag: 'K8s', tagHue: 'periwinkle', meta: '142 Pods', status: 'normal' }],
                     },
                     {
-                      mark: <HardDrives size={16} />,
+                      mark: <HardDrivesIcon size={16} />,
                       hue: 'mint',
                       name: '存储层',
                       meta: 'Data',

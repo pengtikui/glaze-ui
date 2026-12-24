@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper-demo",
+  "type": "registry:component",
+  "title": "Stepper examples",
+  "description": "Usage examples for Stepper: basic usage; Horizontal stepper; Hue, custom indicator, and tile adaptation.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/stepper"
+  ],
+  "categories": [
+    "examples",
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "examples/stepper/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/stepper/usage.tsx",
+      "content": "import {\n  Stepper,\n  StepperContent,\n  StepperIndicator,\n  StepperItem,\n  StepperSeparator,\n  StepperSummary,\n  StepperTitle,\n} from '@/components/ui/stepper'\n\nexport function Example() {\n  return (\n    <Stepper value={1} orientation=\"vertical\">\n      <StepperItem value={0}>\n        <StepperSeparator />\n        <StepperIndicator />\n        <StepperContent>\n          <StepperTitle>Choose region</StepperTitle>\n          <StepperSummary>Shanghai</StepperSummary>\n        </StepperContent>\n      </StepperItem>\n      <StepperItem value={1}>\n        <StepperSeparator />\n        <StepperIndicator />\n        <StepperContent>\n          <StepperTitle>Configure size</StepperTitle>\n        </StepperContent>\n      </StepperItem>\n    </Stepper>\n  )\n}\n"
+    },
+    {
+      "path": "examples/stepper/horizontal.tsx",
+      "type": "registry:component",
+      "target": "components/examples/stepper/horizontal.tsx",
+      "content": "import {\n  Stepper,\n  StepperContent,\n  StepperDescription,\n  StepperIndicator,\n  StepperItem,\n  StepperSeparator,\n  StepperTitle,\n} from '@/components/ui/stepper'\n\nexport function Example() {\n  return (\n    <Stepper value={1} orientation=\"horizontal\">\n      <StepperItem value={0}>\n        <StepperIndicator />\n        <StepperSeparator />\n        <StepperContent>\n          <StepperTitle>Upload data</StepperTitle>\n          <StepperDescription>Import a CSV file</StepperDescription>\n        </StepperContent>\n      </StepperItem>\n      <StepperItem value={1}>\n        <StepperIndicator />\n        <StepperSeparator />\n        <StepperContent>\n          <StepperTitle>Map fields</StepperTitle>\n          <StepperDescription>Match target columns</StepperDescription>\n        </StepperContent>\n      </StepperItem>\n      <StepperItem value={2}>\n        <StepperIndicator />\n        <StepperSeparator />\n        <StepperContent>\n          <StepperTitle>Validate</StepperTitle>\n          <StepperDescription>Confirm import</StepperDescription>\n        </StepperContent>\n      </StepperItem>\n    </Stepper>\n  )\n}\n"
+    },
+    {
+      "path": "examples/stepper/hue-and-custom-indicator.tsx",
+      "type": "registry:component",
+      "target": "components/examples/stepper/hue-and-custom-indicator.tsx",
+      "content": "import { CodeIcon, PulseIcon, ShieldCheckIcon } from '@phosphor-icons/react'\nimport {\n  Stepper,\n  StepperContent,\n  StepperIndicator,\n  StepperItem,\n  StepperSeparator,\n  StepperTitle,\n} from '@/components/ui/stepper'\n\nexport function Example() {\n  return (\n    <Stepper value={1} orientation=\"horizontal\" hue=\"mint\">\n      <StepperItem value={0}>\n        <StepperIndicator><CodeIcon size={14} weight=\"bold\" /></StepperIndicator>\n        <StepperSeparator />\n        <StepperContent><StepperTitle>Build image</StepperTitle></StepperContent>\n      </StepperItem>\n      <StepperItem value={1}>\n        <StepperIndicator><ShieldCheckIcon size={14} weight=\"bold\" /></StepperIndicator>\n        <StepperSeparator />\n        <StepperContent><StepperTitle>Security check</StepperTitle></StepperContent>\n      </StepperItem>\n      <StepperItem value={2}>\n        <StepperIndicator><PulseIcon size={14} weight=\"bold\" /></StepperIndicator>\n        <StepperSeparator />\n        <StepperContent><StepperTitle>Monitor rollout</StepperTitle></StepperContent>\n      </StepperItem>\n    </Stepper>\n  )\n}\n"
+    }
+  ]
+}

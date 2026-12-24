@@ -1,0 +1,27 @@
+{
+  "exportName": "MarketOverviewBlock",
+  "title": {
+    "zh": "市场行情",
+    "en": "Market Overview"
+  },
+  "category": "finance",
+  "tone": "sky",
+  "description": {
+    "zh": "指数、板块热力、涨跌榜和资金流向，可切换市场。",
+    "en": "Indices, sector heatmap, top movers, and capital flow with market switching."
+  },
+  "highlights": [
+    {
+      "zh": "三大市场数据整组切换",
+      "en": "Switch datasets across three markets in one click"
+    },
+    {
+      "zh": "板块热力 + 资金流向 + 涨跌分布",
+      "en": "Sector heatmap, capital flow, and advance/decline distribution"
+    },
+    {
+      "zh": "点击榜单或跑马灯回调选中标的",
+      "en": "Click callbacks on mover rows and ticker tape items"
+    }
+  ]
+}

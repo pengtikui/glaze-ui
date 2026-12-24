@@ -31,7 +31,7 @@ function PaginationInteractiveDemo() {
               {item === 'ellipsis' ? (
                 <PaginationEllipsis />
               ) : (
-                <PaginationLink isActive={item === page} onClick={() => setPage(item)}>
+                <PaginationLink active={item === page} onClick={() => setPage(item)}>
                   {item}
                 </PaginationLink>
               )}
@@ -67,7 +67,7 @@ function PaginationLabeledDemo() {
         </PaginationItem>
         {[1, 2, 3, 4].map((p) => (
           <PaginationItem key={p}>
-            <PaginationLink isActive={p === page} onClick={() => setPage(p)}>
+            <PaginationLink active={p === page} onClick={() => setPage(p)}>
               {p}
             </PaginationLink>
           </PaginationItem>
@@ -111,7 +111,7 @@ export function Example() {
             {item === 'ellipsis' ? (
               <PaginationEllipsis />
             ) : (
-              <PaginationLink isActive={item === page} onClick={() => setPage(item)}>
+              <PaginationLink active={item === page} onClick={() => setPage(item)}>
                 {item}
               </PaginationLink>
             )}
@@ -152,7 +152,7 @@ export function Example() {
         </PaginationItem>
         {[1, 2, 3, 4].map((p) => (
           <PaginationItem key={p}>
-            <PaginationLink isActive={p === page} onClick={() => setPage(p)}>{p}</PaginationLink>
+            <PaginationLink active={p === page} onClick={() => setPage(p)}>{p}</PaginationLink>
           </PaginationItem>
         ))}
         <PaginationItem>
@@ -184,7 +184,7 @@ export function Example() {
                   <PaginationEllipsis />
                 ) : (
                   <PaginationLink
-                    isActive={item === 6}
+                    active={item === 6}
                     render={<a href={`#page-${item}`} onClick={(e) => e.preventDefault()} />}
                   >
                     {item}
@@ -225,7 +225,7 @@ export function Example() {
             {item === 'ellipsis' ? (
               <PaginationEllipsis />
             ) : (
-              <PaginationLink isActive={item === 6} render={<a href={\`?page=\${item}\`} />}>
+              <PaginationLink active={item === 6} render={<a href={\`?page=\${item}\`} />}>
                 {item}
               </PaginationLink>
             )}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-field-demo",
+  "type": "registry:component",
+  "title": "PhoneField examples",
+  "description": "Usage examples for PhoneField: basic usage; Validation; Limit the countries; International format.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/field",
+    "@glaze/phone-field",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "examples/phone-field/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/phone-field/usage.tsx",
+      "content": "import { Field, FieldLabel } from '@/components/ui/field'\nimport { PhoneField } from '@/components/ui/phone-field'\n\nexport function Example() {\n  return (\n    <Field className=\"max-w-72\">\n      <FieldLabel>Phone number</FieldLabel>\n      <PhoneField defaultValue=\"+12025550143\" preferredCountries={['US', 'GB', 'SG', 'JP']} />\n    </Field>\n  )\n}\n"
+    },
+    {
+      "path": "examples/phone-field/validation.tsx",
+      "type": "registry:component",
+      "target": "components/examples/phone-field/validation.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Field, FieldError, FieldLabel } from '@/components/ui/field'\nimport { PhoneField } from '@/components/ui/phone-field'\n\nexport function Example() {\n  return (\n    <form\n      className=\"flex w-full max-w-72 flex-col gap-4\"\n      onSubmit={(event) => {\n        event.preventDefault()\n        console.log(new FormData(event.currentTarget).get('phone'))\n      }}\n    >\n      <Field name=\"phone\" validationMode=\"onBlur\">\n        <FieldLabel>Phone</FieldLabel>\n        <PhoneField defaultValue=\"+1202555\" required />\n        <FieldError match=\"valueMissing\">Enter a phone number</FieldError>\n        <FieldError match=\"customError\" />\n      </Field>\n      <Button type=\"submit\">Save</Button>\n    </form>\n  )\n}\n"
+    },
+    {
+      "path": "examples/phone-field/countries.tsx",
+      "type": "registry:component",
+      "target": "components/examples/phone-field/countries.tsx",
+      "content": "import { PhoneField, PhoneFieldCountry, PhoneFieldInput } from '@/components/ui/phone-field'\n\nexport function Example() {\n  return (\n    <PhoneField defaultCountry=\"SG\" countries={['SG', 'MY', 'TH', 'VN', 'ID', 'PH']} className=\"max-w-72\">\n      <PhoneFieldCountry />\n      <PhoneFieldInput aria-label=\"Delivery phone\" placeholder=\"Delivery phone\" />\n    </PhoneField>\n  )\n}\n"
+    },
+    {
+      "path": "examples/phone-field/international.tsx",
+      "type": "registry:component",
+      "target": "components/examples/phone-field/international.tsx",
+      "content": "import * as React from 'react'\nimport {\n  formatPhoneNumberIntl,\n  PhoneField,\n  PhoneFieldCountry,\n  PhoneFieldInput,\n} from '@/components/ui/phone-field'\n\nexport function Example() {\n  const [phone, setPhone] = React.useState('+4915123456789')\n\n  return (\n    <div className=\"flex w-full max-w-72 flex-col gap-2\">\n      <PhoneField international value={phone} onValueChange={(next) => setPhone(next)}>\n        <PhoneFieldCountry />\n        <PhoneFieldInput aria-label=\"Emergency contact\" />\n      </PhoneField>\n      <span className=\"px-4 text-sm text-glaze-n600 tabular-nums\">{formatPhoneNumberIntl(phone) || 'Empty'}</span>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

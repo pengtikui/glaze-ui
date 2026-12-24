@@ -1,0 +1,27 @@
+{
+  "exportName": "SettingsNotificationPreferencesBlock",
+  "title": {
+    "zh": "通知偏好",
+    "en": "Notification Preferences"
+  },
+  "category": "settings",
+  "tone": "lemon",
+  "description": {
+    "zh": "按事项和渠道勾选通知。",
+    "en": "Choose which notifications arrive through which channel."
+  },
+  "highlights": [
+    {
+      "zh": "事项与渠道的勾选矩阵",
+      "en": "Matrix of topics and channels"
+    },
+    {
+      "zh": "必收通知锁定不可关闭",
+      "en": "Required notifications stay on"
+    },
+    {
+      "zh": "免打扰时段",
+      "en": "Quiet hours"
+    }
+  ]
+}

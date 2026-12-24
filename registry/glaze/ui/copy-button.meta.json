@@ -1,0 +1,47 @@
+{
+  "title": "CopyButton",
+  "cnTitle": "复制按钮",
+  "category": "actions",
+  "kind": "primitive",
+  "description": {
+    "zh": "点击复制文本，显示复制成功或失败。",
+    "en": "Button that copies text and shows whether the copy worked."
+  },
+  "parts": [
+    "CopyButton",
+    "useCopyToClipboard",
+    "writeToClipboard"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-status",
+      "zh": "复制状态（idle | copying | copied | failed）",
+      "en": "Copy state (idle | copying | copied | failed)"
+    }
+  ],
+  "cssVars": [
+    "--glaze-dur-fast"
+  ],
+  "whenToUse": [
+    {
+      "zh": "复制代码、Token、邀请链接或单条 ID，自动切换已复制或复制失败状态",
+      "en": "Copy code, tokens, invite links, or IDs with automatic copied or failed feedback"
+    },
+    {
+      "zh": "要复制的内容需要点击时再向服务端请求（value 传异步函数）",
+      "en": "Text that has to be fetched from the server on click (pass an async function as value)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "button",
+      "zh": "非复制类动作",
+      "en": "General non-copy actions"
+    },
+    {
+      "slug": "key-value-list",
+      "zh": "多组属性都需要展示并复制",
+      "en": "Displaying and copying multiple key-value fields together"
+    }
+  ]
+}

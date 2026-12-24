@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CheckCircle, XCircle } from '@phosphor-icons/react'
+import { CheckCircleIcon, XCircleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -86,8 +86,8 @@ export function QuizCard({ questions, onFinish, size = 't', tone = 'white', clas
                   style={{ backgroundColor: palette?.[100] ?? idle, color: palette?.[900] }}
                 >
                   <span className="flex-1">{option}</span>
-                  {right && <CheckCircle size={18} weight="fill" aria-label="正确答案" />}
-                  {wrong && <XCircle size={18} weight="fill" aria-label="答错了" />}
+                  {right && <CheckCircleIcon size={18} weight="fill" aria-label="正确答案" />}
+                  {wrong && <XCircleIcon size={18} weight="fill" aria-label="答错了" />}
                 </button>
               )
             })}

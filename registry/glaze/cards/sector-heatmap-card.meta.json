@@ -1,0 +1,13 @@
+{
+  "code": "W37",
+  "componentName": "SectorHeatmapCard",
+  "name": {
+    "zh": "板块热力",
+    "en": "Sector Heatmap"
+  },
+  "slots": {
+    "zh": "涨跌图例条 · 板块热力网格 · 名称 + 涨跌幅",
+    "en": "Trend legend bar · sector grid tiles · name and percentage change"
+  },
+  "domain": "finance"
+}

@@ -1,0 +1,27 @@
+{
+  "exportName": "OpsLogSearchBlock",
+  "title": {
+    "zh": "日志检索",
+    "en": "Log Search"
+  },
+  "category": "ops",
+  "tone": "white",
+  "description": {
+    "zh": "带分布图的日志查询。",
+    "en": "Log search with a volume histogram."
+  },
+  "highlights": [
+    {
+      "zh": "关键词、服务与级别组合筛选",
+      "en": "Combine keyword, service, and level filters"
+    },
+    {
+      "zh": "堆叠柱图显示异常时段",
+      "en": "Stacked bars reveal the bad minutes"
+    },
+    {
+      "zh": "展开单行查看字段",
+      "en": "Expand a row to see its fields"
+    }
+  ]
+}

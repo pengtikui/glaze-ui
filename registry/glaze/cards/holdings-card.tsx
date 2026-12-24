@@ -91,23 +91,23 @@ export function HoldingsCard({
     >
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div className="min-w-0">
-          <div className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
+          <div className="truncate text-sm font-medium" style={{ color: theme.soft }}>
             {title}
           </div>
-          <div className="mt-1 truncate font-glaze-display text-[30px] leading-9 font-bold tracking-[-0.03em] tabular-nums">
+          <div className="mt-1 truncate font-glaze-display text-3xl leading-9 font-bold tracking-tight tabular-nums">
             {displayTotalValue}
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
           <span
-            className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold whitespace-nowrap tabular-nums"
+            className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
             style={{ backgroundColor: totalColors.pillBg, color: totalColors.ink }}
           >
             {totalPnl}
           </span>
           <span
-            className="font-glaze-mono text-[12px] font-semibold whitespace-nowrap tabular-nums"
+            className="font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
             style={{ color: totalColors.ink }}
           >
             {formatSignedPct(totalPnlPct)}
@@ -134,7 +134,7 @@ export function HoldingsCard({
               className={cn(
                 'flex w-full shrink-0 cursor-pointer flex-col gap-1.5 rounded-control border-0 bg-transparent px-2.5 py-2 text-left text-inherit outline-none',
                 'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-                'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-inset',
+                'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
                 !isSelected && 'hover:bg-(--holding-hover)',
               )}
               style={{ backgroundColor: isSelected ? selectedBg : undefined }}
@@ -142,24 +142,24 @@ export function HoldingsCard({
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="truncate font-glaze-mono text-[14px] font-bold">
+                    <span className="truncate font-glaze-mono text-sm font-semibold">
                       {pos.symbol}
                     </span>
                     <span
-                      className="shrink-0 font-glaze-mono text-[11px] tabular-nums"
+                      className="shrink-0 font-glaze-mono text-2xs tabular-nums"
                       style={{ color: theme.soft }}
                     >
                       {pos.qty.toLocaleString('zh-CN')} 股
                     </span>
                   </div>
-                  <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+                  <div className="truncate text-xs" style={{ color: theme.soft }}>
                     {pos.name}
                   </div>
                 </div>
 
                 <div className="hidden shrink-0 text-right sm:block">
                   <div
-                    className="font-glaze-mono text-[12px] tabular-nums"
+                    className="font-glaze-mono text-xs tabular-nums"
                     style={{ color: theme.soft }}
                   >
                     {currency}
@@ -180,7 +180,7 @@ export function HoldingsCard({
                       />
                     </div>
                     <span
-                      className="w-9 text-right font-glaze-mono text-[11px] tabular-nums"
+                      className="w-9 text-right font-glaze-mono text-2xs tabular-nums"
                       style={{ color: theme.soft }}
                     >
                       {pos.weight.toFixed(1)}%
@@ -189,11 +189,11 @@ export function HoldingsCard({
                 </div>
 
                 <div className="shrink-0 text-right">
-                  <div className="font-glaze-display text-[14px] font-semibold tabular-nums">
+                  <div className="font-glaze-display text-sm font-semibold tabular-nums">
                     {pos.marketValue}
                   </div>
                   <div
-                    className="flex items-center justify-end gap-1 font-glaze-mono text-[12px] font-semibold tabular-nums"
+                    className="flex items-center justify-end gap-1 font-glaze-mono text-xs font-medium tabular-nums"
                     style={{ color: colors.ink }}
                   >
                     <span>{pos.pnl}</span>

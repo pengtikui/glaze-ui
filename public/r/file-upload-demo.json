@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload-demo",
+  "type": "registry:component",
+  "title": "FileUpload examples",
+  "description": "Usage examples for FileUpload: basic usage; Type, size limits, and rejection callback; File icons, progress, and error states; Single file, custom trigger, and disabled.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/file-upload",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "examples/file-upload/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/file-upload/usage.tsx",
+      "content": "import * as React from 'react'\nimport {\n  FileUpload,\n  FileUploadClear,\n  FileUploadDropzone,\n  FileUploadItem,\n  FileUploadItemDelete,\n  FileUploadItemMetadata,\n  FileUploadItemPreview,\n  FileUploadItemProgress,\n  FileUploadList,\n  FileUploadTrigger,\n} from '@/components/ui/file-upload'\n\nexport function Example() {\n  const [files, setFiles] = React.useState<File[]>([])\n  return (\n    <FileUpload value={files} onValueChange={setFiles} maxFiles={5}>\n      <FileUploadDropzone />\n      <FileUploadList>\n        {files.map((file, i) => (\n          <FileUploadItem key={i} value={file} status=\"uploading\" progress={64}>\n            <FileUploadItemPreview />\n            <div className=\"flex min-w-0 flex-1 flex-col\">\n              <FileUploadItemMetadata />\n              <FileUploadItemProgress />\n            </div>\n            <FileUploadItemDelete />\n          </FileUploadItem>\n        ))}\n      </FileUploadList>\n      <div className=\"flex items-center justify-between\">\n        <FileUploadTrigger>Choose files</FileUploadTrigger>\n        <FileUploadClear />\n      </div>\n    </FileUpload>\n  )\n}\n"
+    },
+    {
+      "path": "examples/file-upload/validation-and-limits.tsx",
+      "type": "registry:component",
+      "target": "components/examples/file-upload/validation-and-limits.tsx",
+      "content": "import * as React from 'react'\nimport {\n  FileUpload,\n  FileUploadClear,\n  FileUploadDropzone,\n  FileUploadItem,\n  FileUploadItemDelete,\n  FileUploadItemMetadata,\n  FileUploadItemPreview,\n  FileUploadList,\n  FileUploadTrigger,\n  formatFileSize,\n  type FileRejection,\n} from '@/components/ui/file-upload'\n\nexport function Example() {\n  const [files, setFiles] = React.useState<File[]>([])\n  const [rejections, setRejections] = React.useState<FileRejection[]>([])\n\n  return (\n    <FileUpload\n      value={files}\n      onValueChange={setFiles}\n      accept=\"image/*,.pdf\"\n      maxFiles={3}\n      maxSize={2 * 1024 * 1024}\n      onFilesAccept={() => setRejections([])}\n      onFilesReject={setRejections}\n    >\n      <FileUploadDropzone>\n        <span className=\"font-semibold\">Images or PDF only</span>\n        <span className=\"text-xs text-glaze-n600\">\n          Up to {formatFileSize(2 * 1024 * 1024)} each, max 3 files\n        </span>\n      </FileUploadDropzone>\n      <FileUploadList>\n        {files.map((file, i) => (\n          <FileUploadItem key={i} value={file} status=\"done\">\n            <FileUploadItemPreview />\n            <FileUploadItemMetadata />\n            <FileUploadItemDelete />\n          </FileUploadItem>\n        ))}\n      </FileUploadList>\n      <div className=\"flex items-center justify-between\">\n        <FileUploadTrigger>Choose files</FileUploadTrigger>\n        <FileUploadClear />\n      </div>\n      {rejections.length > 0 && (\n        <span className=\"text-xs text-glaze-coral-700\">\n          {rejections.length} files rejected\n        </span>\n      )}\n    </FileUpload>\n  )\n}\n"
+    },
+    {
+      "path": "examples/file-upload/upload-states.tsx",
+      "type": "registry:component",
+      "target": "components/examples/file-upload/upload-states.tsx",
+      "content": "import {\n  FileUpload,\n  FileUploadItem,\n  FileUploadItemMetadata,\n  FileUploadItemPreview,\n  FileUploadItemProgress,\n  FileUploadList,\n} from '@/components/ui/file-upload'\n\nexport function Example({ files }: { files: File[] }) {\n  return (\n    <FileUpload value={files}>\n      <FileUploadList>\n        <FileUploadItem value={files[0]} status=\"done\">\n          <FileUploadItemPreview />\n          <FileUploadItemMetadata />\n        </FileUploadItem>\n        <FileUploadItem value={files[1]} status=\"uploading\" progress={58}>\n          <FileUploadItemPreview />\n          <div className=\"flex min-w-0 flex-1 flex-col\">\n            <FileUploadItemMetadata />\n            <FileUploadItemProgress />\n          </div>\n        </FileUploadItem>\n        <FileUploadItem value={files[2]} status=\"error\" error=\"Check failed: archive is corrupted\">\n          <FileUploadItemPreview />\n          <FileUploadItemMetadata />\n        </FileUploadItem>\n      </FileUploadList>\n    </FileUpload>\n  )\n}\n"
+    },
+    {
+      "path": "examples/file-upload/single-and-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/file-upload/single-and-disabled.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { FileUpload, FileUploadDropzone, FileUploadTrigger } from '@/components/ui/file-upload'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <FileUpload multiple={false} accept=\".csv,.xlsx\">\n        <FileUploadTrigger render={<Button variant=\"soft\" size=\"sm\" />}>\n          Import sheet (single file)\n        </FileUploadTrigger>\n      </FileUpload>\n      <FileUpload disabled>\n        <FileUploadDropzone />\n      </FileUpload>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

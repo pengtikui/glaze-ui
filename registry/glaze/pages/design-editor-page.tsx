@@ -1,22 +1,22 @@
 import * as React from 'react'
 import {
-  ArrowClockwise,
-  ArrowCounterClockwise,
-  Circle,
-  CopySimple,
-  DownloadSimple,
-  Eye,
-  EyeSlash,
-  ImageSquare,
-  Lock,
-  LockOpen,
-  Minus,
-  Plus,
-  SlidersHorizontal,
-  Square,
-  Stack,
-  TextT,
-  Trash,
+  ArrowClockwiseIcon,
+  ArrowCounterClockwiseIcon,
+  CircleIcon,
+  CopySimpleIcon,
+  DownloadSimpleIcon,
+  EyeIcon,
+  EyeSlashIcon,
+  ImageSquareIcon,
+  LockIcon,
+  LockOpenIcon,
+  MinusIcon,
+  PlusIcon,
+  SlidersHorizontalIcon,
+  SquareIcon,
+  StackIcon,
+  TextTIcon,
+  TrashIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback, AvatarGroup } from '@/components/ui/avatar'
@@ -109,7 +109,7 @@ const POSTER: Shape[] = [
   shape({ id: 'place', kind: 'text', name: '地点', x: 60, y: 563, width: 360, height: 32, fill: INK.lilac[100], text: '苏州河步道 · 昌化路桥下', fontSize: 22 }),
 ]
 
-const KIND_ICONS = { rect: Square, ellipse: Circle, text: TextT, picture: ImageSquare }
+const KIND_ICONS = { rect: SquareIcon, ellipse: CircleIcon, text: TextTIcon, picture: ImageSquareIcon }
 
 const NEW_SHAPES: Record<ShapeKind, { name: string; width: number; height: number; fill: string } & Partial<Shape>> = {
   rect: { name: '矩形', width: 160, height: 120, radius: 16, fill: INK.mint[300] },
@@ -375,7 +375,7 @@ export function DesignEditorPage() {
             <Avatar hue="sky" size="sm"><AvatarFallback>蔺</AvatarFallback></Avatar>
           </AvatarGroup>
           <Button variant="soft" aria-label="导出" onClick={download}>
-            <DownloadSimple size={16} weight="bold" />
+            <DownloadSimpleIcon size={16} weight="bold" />
             <span className="max-sm:hidden">导出</span>
           </Button>
         </div>
@@ -429,11 +429,11 @@ export function DesignEditorPage() {
                         {item.src && <img src={item.src} alt="" draggable={false} className="size-full object-cover" />}
                       </div>
                       {active && (
-                        <span aria-hidden className="pointer-events-none absolute inset-0 border-2 border-glaze-periwinkle-500">
+                        <span aria-hidden className="pointer-events-none absolute inset-0 border-2 border-glaze-accent-500">
                           {!item.locked && (
                             <span
                               onPointerDown={(event) => startGesture(event, item, 'resize')}
-                              className="pointer-events-auto absolute -right-2 -bottom-2 size-4 cursor-nwse-resize rounded-full border-2 border-glaze-periwinkle-500 bg-glaze-on-accent"
+                              className="pointer-events-auto absolute -right-2 -bottom-2 size-4 cursor-nwse-resize rounded-full border-2 border-glaze-accent-500 bg-glaze-on-accent"
                             />
                           )}
                         </span>
@@ -444,7 +444,7 @@ export function DesignEditorPage() {
                 {showGrid && (
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--glaze-periwinkle-500)_1px,transparent_1px),linear-gradient(to_bottom,var(--glaze-periwinkle-500)_1px,transparent_1px)] bg-size-[40px_40px] opacity-30"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--glaze-accent-500)_1px,transparent_1px),linear-gradient(to_bottom,var(--glaze-accent-500)_1px,transparent_1px)] bg-size-[40px_40px] opacity-30"
                   />
                 )}
               </div>
@@ -452,19 +452,19 @@ export function DesignEditorPage() {
           </ContextMenuTrigger>
           <ContextMenuContent>
             <ContextMenuItem disabled={!selected} onClick={() => selected && add(selected.kind, selected)}>
-              <CopySimple size={15} />
+              <CopySimpleIcon size={15} />
               复制一份
               <ContextMenuShortcut>⌘D</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem disabled={!selected} onClick={() => reorder('front')}>置于顶层</ContextMenuItem>
             <ContextMenuItem disabled={!selected} onClick={() => reorder('back')}>置于底层</ContextMenuItem>
             <ContextMenuItem disabled={!selected} onClick={() => selected && commit(patch(selected.id, { locked: !selected.locked }))}>
-              {selected?.locked ? <LockOpen size={15} /> : <Lock size={15} />}
+              {selected?.locked ? <LockOpenIcon size={15} /> : <LockIcon size={15} />}
               {selected?.locked ? '解锁' : '锁定'}
             </ContextMenuItem>
             <ContextMenuSeparator />
             <ContextMenuItem variant="danger" disabled={!selected || selected.locked} onClick={remove}>
-              <Trash size={15} />
+              <TrashIcon size={15} />
               删除
             </ContextMenuItem>
           </ContextMenuContent>
@@ -482,25 +482,25 @@ export function DesignEditorPage() {
             })}
             <ToolbarSeparator />
             <ToolbarButton aria-label="撤销" className="size-10 p-0" disabled={history.past.length === 0} onClick={undo}>
-              <ArrowCounterClockwise size={18} />
+              <ArrowCounterClockwiseIcon size={18} />
             </ToolbarButton>
             <ToolbarButton aria-label="重做" className="size-10 p-0" disabled={history.future.length === 0} onClick={redo}>
-              <ArrowClockwise size={18} />
+              <ArrowClockwiseIcon size={18} />
             </ToolbarButton>
             <ToolbarSeparator className="hidden sm:block" />
             <ToolbarButton aria-label="缩小" className="size-10 p-0" onClick={() => setZoom(clamp(zoom - 0.1, 0.35, 2))}>
-              <Minus size={16} />
+              <MinusIcon size={16} />
             </ToolbarButton>
             <ToolbarButton aria-label="适应窗口" className="h-10 w-14 px-0" onClick={fit}>{Math.round(zoom * 100)}%</ToolbarButton>
             <ToolbarButton aria-label="放大" className="size-10 p-0" onClick={() => setZoom(clamp(zoom + 0.1, 0.35, 2))}>
-              <Plus size={16} />
+              <PlusIcon size={16} />
             </ToolbarButton>
             <ToolbarSeparator />
             <ToolbarButton aria-label="图层" aria-pressed={layersOpen} className="size-10 p-0" onClick={() => setLayersOpen(!layersOpen)}>
-              <Stack size={18} />
+              <StackIcon size={18} />
             </ToolbarButton>
             <ToolbarButton aria-label="属性" aria-pressed={inspectorOpen} className="size-10 p-0" onClick={() => setInspectorOpen(!inspectorOpen)}>
-              <SlidersHorizontal size={18} />
+              <SlidersHorizontalIcon size={18} />
             </ToolbarButton>
           </Toolbar>
         </div>
@@ -534,7 +534,7 @@ export function DesignEditorPage() {
                             aria-label={item.hidden ? `显示${item.name}` : `隐藏${item.name}`}
                             onClick={() => commit(patch(item.id, { hidden: !item.hidden }))}
                           >
-                            {item.hidden ? <EyeSlash size={15} /> : <Eye size={15} />}
+                            {item.hidden ? <EyeSlashIcon size={15} /> : <EyeIcon size={15} />}
                           </Button>
                         </TreeViewItem>
                       )

@@ -460,5 +460,6 @@
   "取消": "Cancel",
   "创建": "Create",
   "yunfan": "cloudsail",
-  "yf_": "cs_"
+  "yf_": "cs_",
+  "subtitle=\"今天\"": "subtitle=\"Today\""
 }

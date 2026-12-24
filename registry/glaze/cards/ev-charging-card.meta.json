@@ -1,0 +1,13 @@
+{
+  "code": "W62",
+  "componentName": "EvChargingCard",
+  "name": {
+    "zh": "充电进度",
+    "en": "EV Charging"
+  },
+  "slots": {
+    "zh": "电量与剩余时间 · 目标电量 · 功率、电量与费用 · 停止充电",
+    "en": "Battery level and time left · target level · power, energy, and cost · stop button"
+  },
+  "domain": "travel"
+}

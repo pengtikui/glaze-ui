@@ -1,7 +1,7 @@
 import * as React from 'react'
-import { Eye, Plus, Trash } from '@phosphor-icons/react'
+import { EyeIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { KpiStripCard } from '@/components/cards/kpi-strip-card'
+import { KpiStripCard, type KpiStripCardProps } from '@/components/cards/kpi-strip-card'
 import {
   ActionBar,
   ActionBarActions,
@@ -67,6 +67,11 @@ import { StatusPill } from '@/components/ui/status-pill'
 import type { TableDensity } from '@/components/ui/table'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import type { Hue, Status } from '@/lib/tokens'
 
 export interface DataManagementBlockProps
@@ -75,8 +80,19 @@ export interface DataManagementBlockProps
   title?: string
   /** Table section subtitle (data stats or status) */
   subtitle?: string
-  /** Initial order records */
+  /** Orders shown in the table; pass it together with onRecordsChange to control the list */
+  records?: ManagedRecord[]
+  /** Orders the table starts with when it manages the list itself */
   defaultRecords?: ManagedRecord[]
+  /** Called with the next list when an order is created, approved or deleted */
+  onRecordsChange?: (
+    records: ManagedRecord[],
+    eventDetails: DataManagementBlockChangeEventDetails,
+  ) => void
+  /** Teams offered in the new order dialog */
+  teams?: ManagedTeam[]
+  /** Metrics in the top bar; when omitted, counted from the orders with sample trends */
+  metrics?: KpiStripCardProps['metrics']
   /** Total contract value text in the metrics bar at the top */
   totalAmountLabel?: string
   /** Called after an order is created */
@@ -87,6 +103,15 @@ export interface DataManagementBlockProps
   onDelete?: (record: ManagedRecord) => void
   /** Called when the order details drawer opens */
   onInspect?: (record: ManagedRecord) => void
+}
+
+export type DataManagementBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
+
+export interface ManagedTeam {
+  /** Team name, stored as `team` on new orders */
+  name: string
+  /** Team label hue, stored as `teamHue` on new orders */
+  hue: Hue
 }
 
 export interface ManagedRecord {
@@ -189,10 +214,10 @@ const DEFAULT_RECORDS: ManagedRecord[] = [
   },
 ]
 
-const TEAM_OPTIONS = [
-  { value: '基础设施', label: '基础设施' },
-  { value: 'AI 产品', label: 'AI 产品' },
-  { value: '金融客户', label: '金融客户' },
+const DEFAULT_TEAMS: ManagedTeam[] = [
+  { name: '基础设施', hue: 'sky' },
+  { name: 'AI 产品', hue: 'lilac' },
+  { name: '金融客户', hue: 'peach' },
 ]
 
 const col = createGlazeColumnHelper<ManagedRecord>()
@@ -200,7 +225,11 @@ const col = createGlazeColumnHelper<ManagedRecord>()
 export function DataManagementBlock({
   title = '订单',
   subtitle,
+  records: recordsProp,
   defaultRecords = DEFAULT_RECORDS,
+  onRecordsChange,
+  teams = DEFAULT_TEAMS,
+  metrics,
   totalAmountLabel = '¥69.2万',
   onCreate,
   onApprove,
@@ -210,7 +239,15 @@ export function DataManagementBlock({
   ...props
 }: DataManagementBlockProps) {
   const toast = useToast()
-  const [records, setRecords] = React.useState<ManagedRecord[]>(defaultRecords)
+  const [records, setRecords] = useControllableState<
+    ManagedRecord[],
+    DataManagementBlockChangeEventDetails
+  >(recordsProp, defaultRecords, onRecordsChange)
+  const teamItems = React.useMemo(
+    () => teams.map((team) => ({ value: team.name, label: team.name })),
+    [teams],
+  )
+  const firstTeam = teams[0]?.name ?? ''
   const [inspectRow, setInspectRow] = React.useState<ManagedRecord | null>(null)
   const [createOpen, setCreateOpen] = React.useState(false)
   const [deleteTarget, setDeleteTarget] = React.useState<ManagedRecord | null>(null)
@@ -226,7 +263,7 @@ export function DataManagementBlock({
   const form = useForm({
     defaultValues: {
       name: '',
-      team: '基础设施',
+      team: firstTeam,
       owner: '林知夏',
       amount: '¥ 60,000',
     },
@@ -235,7 +272,7 @@ export function DataManagementBlock({
         id: `ORD-${2046 + records.length}`,
         name: value.name,
         team: value.team,
-        teamHue: value.team === 'AI 产品' ? 'lilac' : value.team === '金融客户' ? 'peach' : 'sky',
+        teamHue: teams.find((team) => team.name === value.team)?.hue ?? 'sky',
         owner: value.owner,
         ownerInitials: value.owner.slice(0, 1),
         ownerHue: 'periwinkle',
@@ -245,7 +282,7 @@ export function DataManagementBlock({
         status: 'warning',
         updatedAt: '刚刚',
       }
-      setRecords((prev) => [next, ...prev])
+      if (!setRecords([next, ...records], createChangeEventDetails('none'))) return
       setCreateOpen(false)
       form.reset()
       if (onCreate) onCreate(next)
@@ -261,7 +298,7 @@ export function DataManagementBlock({
           header: '编号',
           meta: { label: '编号' },
           cell: (c) => (
-            <span className="font-glaze-mono text-[12px] font-semibold text-glaze-periwinkle-700">
+            <span className="font-glaze-mono text-xs font-medium text-glaze-periwinkle-700">
               {c.getValue()}
             </span>
           ),
@@ -312,7 +349,7 @@ export function DataManagementBlock({
                 variant="ghost"
                 onClick={() => handleInspect(c.row.original)}
               >
-                <Eye size={14} />
+                <EyeIcon size={14} />
                 <span>详情</span>
               </Button>
               <Button
@@ -321,7 +358,7 @@ export function DataManagementBlock({
                 aria-label="删除"
                 onClick={() => setDeleteTarget(c.row.original)}
               >
-                <Trash size={14} className="text-glaze-coral-700" />
+                <TrashIcon size={14} className="text-glaze-coral-700" />
               </Button>
             </div>
           ),
@@ -345,24 +382,26 @@ export function DataManagementBlock({
     >
       <KpiStripCard
         tone="white"
-        metrics={[
-          { label: '订单总数', value: String(records.length), delta: '+3', status: 'info', sub: '较上周' },
-          {
-            label: '履约中',
-            value: String(records.filter((r) => r.statusKey === 'active').length),
-            delta: '+14%',
-            status: 'normal',
-            sub: '较上季度',
-          },
-          {
-            label: '待审批',
-            value: String(records.filter((r) => r.statusKey === 'review').length),
-            delta: '需处理',
-            status: 'warning',
-            sub: '平均等待 42 分钟',
-          },
-          { label: '签约总额', value: totalAmountLabel, delta: '+22.5%', status: 'normal', sub: '本季度累计' },
-        ]}
+        metrics={
+          metrics ?? [
+            { label: '订单总数', value: String(records.length), delta: '+3', status: 'info', sub: '较上周' },
+            {
+              label: '履约中',
+              value: String(records.filter((r) => r.statusKey === 'active').length),
+              delta: '+14%',
+              status: 'normal',
+              sub: '较上季度',
+            },
+            {
+              label: '待审批',
+              value: String(records.filter((r) => r.statusKey === 'review').length),
+              delta: '需处理',
+              status: 'warning',
+              sub: '平均等待 42 分钟',
+            },
+            { label: '签约总额', value: totalAmountLabel, delta: '+22.5%', status: 'normal', sub: '本季度累计' },
+          ]
+        }
       />
 
       <Tile size="f" className="justify-start gap-4 sm:px-7">
@@ -370,12 +409,12 @@ export function DataManagementBlock({
           <div className="flex flex-col gap-0.5">
             <DataTableTitle>{title}</DataTableTitle>
             {subtitle && (
-              <span className="text-[13px] leading-[18px] text-glaze-n600">{subtitle}</span>
+              <span className="text-sm leading-4.5 text-glaze-n600">{subtitle}</span>
             )}
           </div>
           <DataTableActions>
             <Button variant="primary" size="sm" onClick={() => setCreateOpen(true)}>
-              <Plus size={14} weight="bold" />
+              <PlusIcon size={14} weight="bold" />
               <span>新建订单</span>
             </Button>
           </DataTableActions>
@@ -429,15 +468,15 @@ export function DataManagementBlock({
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between rounded-inner bg-glaze-n25 p-4">
                   <div>
-                    <div className="text-[12px] leading-[16px] text-glaze-n600">合同金额</div>
-                    <div className="mt-1 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+                    <div className="text-xs leading-4 text-glaze-n600">合同金额</div>
+                    <div className="mt-1 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
                       {inspectRow.amount}
                     </div>
                   </div>
                   <StatusPill status={inspectRow.status}>{inspectRow.statusLabel}</StatusPill>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 text-[14px] leading-[20px]">
+                <div className="grid grid-cols-2 gap-3 text-sm leading-5">
                   <div className="rounded-inner bg-glaze-n25 p-3.5">
                     <div className="text-glaze-n600">负责人</div>
                     <div className="mt-1 font-bold text-glaze-n900">{inspectRow.owner}</div>
@@ -450,7 +489,7 @@ export function DataManagementBlock({
 
                 <Button
                   variant="primary"
-                  onClick={() => {
+                  onClick={(event) => {
                     const approved: ManagedRecord = {
                       ...inspectRow,
                       statusKey: 'active',
@@ -458,9 +497,8 @@ export function DataManagementBlock({
                       status: 'normal',
                       updatedAt: '刚刚',
                     }
-                    setRecords((prev) =>
-                      prev.map((r) => (r.id === inspectRow.id ? approved : r)),
-                    )
+                    const next = records.map((r) => (r.id === inspectRow.id ? approved : r))
+                    if (!setRecords(next, createChangeEventDetails('item-press', event))) return
                     setInspectRow(null)
                     if (onApprove) onApprove(approved)
                     else toast({ title: '已批准', status: 'normal' })
@@ -509,9 +547,9 @@ export function DataManagementBlock({
                     <FormItem field={field}>
                       <FormLabel>归属团队</FormLabel>
                       <Select
-                        items={TEAM_OPTIONS}
+                        items={teamItems}
                         value={field.state.value}
-                        onValueChange={(v) => field.handleChange(v ?? '基础设施')}
+                        onValueChange={(v) => field.handleChange(v ?? firstTeam)}
                       >
                         <FormControl>
                           <SelectTrigger>
@@ -519,7 +557,7 @@ export function DataManagementBlock({
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {TEAM_OPTIONS.map((o) => (
+                          {teamItems.map((o) => (
                             <SelectItem key={o.value} value={o.value}>
                               {o.label}
                             </SelectItem>
@@ -571,10 +609,11 @@ export function DataManagementBlock({
             <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
-              onClick={() => {
+              onClick={(event) => {
                 if (!deleteTarget) return
                 const target = deleteTarget
-                setRecords((prev) => prev.filter((r) => r.id !== target.id))
+                const next = records.filter((r) => r.id !== target.id)
+                if (!setRecords(next, createChangeEventDetails('item-press', event))) return
                 setDeleteTarget(null)
                 if (onDelete) onDelete(target)
                 else toast({ title: `已删除 ${target.id}`, status: 'warning' })

@@ -3,6 +3,7 @@ import type { CardPreview } from '@/docs/examples/types'
 
 const preview: CardPreview = () => (
   <AiPlanQueueCard
+    planTitle="发布流程迁移"
     steps={[
       { id: '1', title: '读取订单表结构', status: 'done', duration: '0.4s' },
       { id: '2', title: '编写导出接口', status: 'done', duration: '2.1s' },

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "autocomplete-demo",
+  "type": "registry:component",
+  "title": "Autocomplete examples",
+  "description": "Usage examples for Autocomplete: basic usage; Email autocomplete; White surface; Grouped suggestions, compact size, and disabled.",
+  "registryDependencies": [
+    "@glaze/autocomplete"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/autocomplete/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/autocomplete/usage.tsx",
+      "content": "import {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/components/ui/autocomplete'\n\nconst COMMANDS = ['deploy --env=production', 'backup --target=nas-raid', 'restart --service=gateway']\n\nexport function Example() {\n  return (\n    <Autocomplete items={COMMANDS}>\n      <AutocompleteInput placeholder=\"Enter a command\" />\n      <AutocompleteContent>\n        <AutocompleteEmpty>No matching commands</AutocompleteEmpty>\n        <AutocompleteList>\n          {(item: string) => (\n            <AutocompleteItem key={item} value={item}>\n              {item}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  )\n}\n"
+    },
+    {
+      "path": "examples/autocomplete/controlled-email.tsx",
+      "type": "registry:component",
+      "target": "components/examples/autocomplete/controlled-email.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/components/ui/autocomplete'\n\nconst EMAILS = ['ops@example.com', 'security@example.com', 'release@example.com']\n\nexport function Example() {\n  const [val, setVal] = React.useState('ops@')\n  return (\n    <Autocomplete items={EMAILS} value={val} onValueChange={setVal}>\n      <AutocompleteInput placeholder=\"Recipient email\" showClear />\n      <AutocompleteContent>\n        <AutocompleteEmpty>No matching emails</AutocompleteEmpty>\n        <AutocompleteList>\n          {(item: string) => (\n            <AutocompleteItem key={item} value={item}>\n              {item}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  )\n}\n"
+    },
+    {
+      "path": "examples/autocomplete/white-surface.tsx",
+      "type": "registry:component",
+      "target": "components/examples/autocomplete/white-surface.tsx",
+      "content": "import {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteInput,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/components/ui/autocomplete'\n\nexport function Example() {\n  return (\n    <Autocomplete items={['cn-shanghai-edge', 'ap-singapore-01']}>\n      <AutocompleteInput surface=\"white\" placeholder=\"Search nodes\" />\n      <AutocompleteContent>\n        <AutocompleteList>\n          {(item: string) => (\n            <AutocompleteItem key={item} value={item}>\n              {item}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  )\n}\n"
+    },
+    {
+      "path": "examples/autocomplete/grouped-and-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/autocomplete/grouped-and-disabled.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Autocomplete,\n  AutocompleteCollection,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteGroup,\n  AutocompleteInput,\n  AutocompleteItem,\n  AutocompleteLabel,\n  AutocompleteList,\n  AutocompleteSeparator,\n} from '@/components/ui/autocomplete'\n\nconst GROUPS = [\n  { value: 'Deploy and restart', items: ['deploy --env=production', 'restart --service=gateway'] },\n  { value: 'Checks and maintenance', items: ['backup --target=nas-raid', 'inspect --cluster=k3s-edge'] },\n]\n\nexport function Example() {\n  return (\n    <Autocomplete items={GROUPS}>\n      <AutocompleteInput size=\"sm\" showIcon={false} showClear placeholder=\"Enter an ops command…\" />\n      <AutocompleteContent>\n        <AutocompleteEmpty>No matching commands</AutocompleteEmpty>\n        <AutocompleteList>\n          {(group: (typeof GROUPS)[number], index: number) => (\n            <React.Fragment key={group.value}>\n              {index > 0 && <AutocompleteSeparator />}\n              <AutocompleteGroup items={group.items}>\n                <AutocompleteLabel>{group.value}</AutocompleteLabel>\n                <AutocompleteCollection>\n                  {(item: string) => (\n                    <AutocompleteItem key={item} value={item}>{item}</AutocompleteItem>\n                  )}\n                </AutocompleteCollection>\n              </AutocompleteGroup>\n            </React.Fragment>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  )\n}\n"
+    }
+  ]
+}

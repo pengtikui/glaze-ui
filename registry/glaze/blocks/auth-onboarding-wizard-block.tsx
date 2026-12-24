@@ -1,18 +1,18 @@
 import * as React from 'react'
 import {
-  ArrowLeft,
-  ArrowRight,
-  Buildings,
-  CheckCircle,
-  EnvelopeSimple,
-  Key,
-  LockKey,
-  Plus,
-  RocketLaunch,
-  Sparkle,
-  Trash,
-  User,
-  UsersThree,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BuildingsIcon,
+  CheckCircleIcon,
+  EnvelopeSimpleIcon,
+  KeyIcon,
+  LockKeyIcon,
+  PlusIcon,
+  RocketLaunchIcon,
+  SparkleIcon,
+  TrashIcon,
+  UserIcon,
+  UsersThreeIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -41,6 +41,11 @@ import {
 } from '@/components/ui/stepper'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
 
 export interface AuthOnboardingWizardBlockProps
@@ -53,13 +58,32 @@ export interface AuthOnboardingWizardBlockProps
   brandName?: string
   /** Initial step index (0–3) */
   defaultStep?: number
-  /** Invited members prefilled by default */
+  /** Values the account and workspace fields start with */
+  defaultValues?: OnboardingValues
+  /** Data storage regions offered in the workspace step */
+  regions?: OnboardingRegion[]
+  /** Members to invite; pass it together with onInvitesChange to control the list */
+  invites?: OnboardingInvite[]
+  /** Members the invite list starts with when the block manages it itself */
   defaultInvites?: OnboardingInvite[]
+  /** Called with the next list when a member is added or removed */
+  onInvitesChange?: (
+    invites: OnboardingInvite[],
+    eventDetails: AuthOnboardingWizardBlockChangeEventDetails,
+  ) => void
+  /** Workspace ID shown in the last step; a sample ID is made up when omitted */
+  workspaceId?: string
+  /** Setup token shown masked in the last step and copied in full */
+  activationToken?: string
   /** Called when the step changes */
   onStepChange?: (step: number) => void
   /** Called when the wizard finishes and the workspace is activated */
   onComplete?: (payload: OnboardingCompletePayload) => void
 }
+
+export type AuthOnboardingWizardBlockChangeEventDetails = ChangeEventDetails<
+  'item-press' | 'keyboard'
+>
 
 export type OnboardingTeamSize = '1-10' | '11-50' | '51-200' | '200+'
 export type OnboardingRole = 'admin' | 'editor' | 'viewer'
@@ -77,11 +101,35 @@ export interface OnboardingInvite {
   hue: Hue
 }
 
+export interface OnboardingValues {
+  /** Account name */
+  fullName: string
+  /** Sign-up email */
+  email: string
+  /** Sign-in password */
+  password: string
+  /** Workspace name */
+  workspaceName: string
+  /** Team size */
+  teamSize: OnboardingTeamSize
+  /** `value` of the chosen data storage region */
+  region: string
+}
+
+export interface OnboardingRegion {
+  /** Identifier reported as `region` in the payload */
+  value: string
+  /** Name shown in the picker */
+  label: string
+}
+
 export interface OnboardingCompletePayload {
   /** Account name */
   fullName: string
   /** Sign-up email */
   email: string
+  /** Sign-in password */
+  password: string
   /** Workspace name */
   workspaceName: string
   /** Team size */
@@ -119,11 +167,22 @@ const TEAM_SIZE_LABELS: Record<OnboardingTeamSize, string> = {
   '200+': '200 人以上',
 }
 
-const REGION_OPTIONS = [
+const DEFAULT_REGIONS: OnboardingRegion[] = [
   { value: 'cn-east', label: '华东 · 上海' },
   { value: 'cn-north', label: '华北 · 北京' },
   { value: 'ap-sg', label: '新加坡' },
 ]
+
+const DEFAULT_VALUES: OnboardingValues = {
+  fullName: '陈星河',
+  email: 'chen.xh@xinglan.io',
+  password: 'Xinglan@2026',
+  workspaceName: '星澜产品研发中心',
+  teamSize: '11-50',
+  region: 'cn-east',
+}
+
+const DEFAULT_ACTIVATION_TOKEN = 'xl_live_9f3c7e2a4b81d056e2c4a9'
 
 const INVITE_HUES: Hue[] = ['periwinkle', 'mint', 'sky', 'peach', 'lilac', 'aqua']
 
@@ -132,7 +191,13 @@ export function AuthOnboardingWizardBlock({
   subtitle,
   brandName = '星澜协作',
   defaultStep = 0,
+  defaultValues = DEFAULT_VALUES,
+  regions = DEFAULT_REGIONS,
+  invites: invitesProp,
   defaultInvites = DEFAULT_INVITES,
+  onInvitesChange,
+  workspaceId: workspaceIdProp,
+  activationToken = DEFAULT_ACTIVATION_TOKEN,
   onStepChange,
   onComplete,
   className,
@@ -144,18 +209,21 @@ export function AuthOnboardingWizardBlock({
   const [completed, setCompleted] = React.useState(false)
 
   // Step 1: Account
-  const [fullName, setFullName] = React.useState('陈星河')
-  const [email, setEmail] = React.useState('chen.xh@xinglan.io')
-  const [password, setPassword] = React.useState('Xinglan@2026')
+  const [fullName, setFullName] = React.useState(defaultValues.fullName)
+  const [email, setEmail] = React.useState(defaultValues.email)
+  const [password, setPassword] = React.useState(defaultValues.password)
   const [agreeTerms, setAgreeTerms] = React.useState(true)
 
   // Step 2: Workspace
-  const [workspaceName, setWorkspaceName] = React.useState('星澜产品研发中心')
-  const [teamSize, setTeamSize] = React.useState<OnboardingTeamSize>('11-50')
-  const [region, setRegion] = React.useState('cn-east')
+  const [workspaceName, setWorkspaceName] = React.useState(defaultValues.workspaceName)
+  const [teamSize, setTeamSize] = React.useState<OnboardingTeamSize>(defaultValues.teamSize)
+  const [region, setRegion] = React.useState(defaultValues.region)
 
   // Step 3: Invites
-  const [invites, setInvites] = React.useState<OnboardingInvite[]>(defaultInvites)
+  const [invites, setInvites] = useControllableState<
+    OnboardingInvite[],
+    AuthOnboardingWizardBlockChangeEventDetails
+  >(invitesProp, defaultInvites, onInvitesChange)
   const [inviteEmail, setInviteEmail] = React.useState('')
   const [inviteRole, setInviteRole] = React.useState<OnboardingRole>('editor')
 
@@ -163,12 +231,11 @@ export function AuthOnboardingWizardBlock({
   const [enforceMfa, setEnforceMfa] = React.useState(true)
   const [seedSample, setSeedSample] = React.useState(true)
 
-  const workspaceId = React.useMemo(() => {
+  const sampleWorkspaceId = React.useMemo(() => {
     const slug = workspaceName.trim().slice(0, 2) || 'XL'
     return `ws_${slug.length}${teamSize.replace(/\D/g, '').slice(0, 2) || '10'}_89f2a4`
   }, [workspaceName, teamSize])
-
-  const activationToken = 'xl_live_9f3c7e2a4b81d056e2c4a9'
+  const workspaceId = workspaceIdProp ?? sampleWorkspaceId
 
   const goToStep = (next: number) => {
     const clamped = Math.min(3, Math.max(0, next))
@@ -198,7 +265,7 @@ export function AuthOnboardingWizardBlock({
     goToStep(step + 1)
   }
 
-  const handleAddInvite = () => {
+  const handleAddInvite = (eventDetails: AuthOnboardingWizardBlockChangeEventDetails) => {
     const cleaned = inviteEmail.trim().toLowerCase()
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) {
       toast({ title: '请输入有效的成员邮箱', status: 'warning' })
@@ -216,13 +283,16 @@ export function AuthOnboardingWizardBlock({
       role: inviteRole,
       hue: INVITE_HUES[invites.length % INVITE_HUES.length] ?? 'sky',
     }
-    setInvites((prev) => [...prev, nextItem])
+    if (!setInvites([...invites, nextItem], eventDetails)) return
     setInviteEmail('')
     toast({ title: '已加入待邀请列表', description: cleaned, status: 'normal' })
   }
 
-  const handleRemoveInvite = (id: string) => {
-    setInvites((prev) => prev.filter((item) => item.id !== id))
+  const handleRemoveInvite = (id: string, event: React.MouseEvent) => {
+    setInvites(
+      invites.filter((item) => item.id !== id),
+      createChangeEventDetails('item-press', event),
+    )
   }
 
   const handleComplete = () => {
@@ -230,6 +300,7 @@ export function AuthOnboardingWizardBlock({
     const payload: OnboardingCompletePayload = {
       fullName: fullName.trim(),
       email: email.trim(),
+      password,
       workspaceName: workspaceName.trim(),
       teamSize,
       region,
@@ -246,7 +317,7 @@ export function AuthOnboardingWizardBlock({
     onComplete?.(payload)
   }
 
-  const regionLabel = REGION_OPTIONS.find((r) => r.value === region)?.label ?? region
+  const regionLabel = regions.find((r) => r.value === region)?.label ?? region
 
   return (
     <section
@@ -256,11 +327,11 @@ export function AuthOnboardingWizardBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">{subtitle}</p>
           )}
         </div>
         <div className="flex items-center gap-2">
@@ -309,9 +380,9 @@ export function AuthOnboardingWizardBlock({
           className="min-h-0 justify-between gap-6 p-7 lg:col-span-4"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2 font-glaze-display text-[17px] font-semibold text-glaze-n0">
+            <span className="inline-flex items-center gap-2 font-glaze-display text-base font-semibold text-glaze-n0">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-icon bg-glaze-n0/15">
-                <Sparkle size={16} weight="fill" />
+                <SparkleIcon size={16} weight="fill" />
               </span>
               {brandName}
             </span>
@@ -321,11 +392,11 @@ export function AuthOnboardingWizardBlock({
           </div>
 
           <div className="flex flex-col gap-3">
-            <div className="text-[12px] font-medium text-glaze-n0/65">工作区预览</div>
-            <div className="font-glaze-display text-[24px] leading-tight font-bold text-glaze-n0">
+            <div className="text-xs font-medium text-glaze-n0/65">工作区预览</div>
+            <div className="font-glaze-display text-2xl leading-tight font-semibold text-glaze-n0">
               {workspaceName || '未命名工作区'}
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-[12px] text-glaze-n0/75">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-glaze-n0/75">
               <span>{fullName || '创建人'}</span>
               <span>·</span>
               <span>{TEAM_SIZE_LABELS[teamSize]}</span>
@@ -333,7 +404,7 @@ export function AuthOnboardingWizardBlock({
           </div>
 
           <div className="flex flex-col gap-3 rounded-inner bg-glaze-n0/10 p-4">
-            <div className="flex items-center justify-between text-[12px] text-glaze-n0/75">
+            <div className="flex items-center justify-between text-xs text-glaze-n0/75">
               <span>首批协作成员</span>
               <span className="font-glaze-mono font-semibold tabular-nums">
                 {invites.length} 人
@@ -346,7 +417,7 @@ export function AuthOnboardingWizardBlock({
                 </Avatar>
               ))}
               {invites.length === 0 && (
-                <span className="text-[12px] text-glaze-n0/60">暂未添加成员</span>
+                <span className="text-xs text-glaze-n0/60">暂未添加成员</span>
               )}
             </div>
           </div>
@@ -360,7 +431,7 @@ export function AuthOnboardingWizardBlock({
           {step === 0 && (
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
-                <h3 className="m-0 font-glaze-display text-[19px] font-semibold text-glaze-n900">
+                <h3 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
                   创建管理员账号
                 </h3>
                 <HueTag hue="periwinkle" size="xs">
@@ -370,10 +441,10 @@ export function AuthOnboardingWizardBlock({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-[13px] font-semibold text-glaze-n900">姓名</span>
+                  <span className="text-sm font-semibold text-glaze-n900">姓名</span>
                   <InputGroup>
                     <InputGroupAddon>
-                      <User size={16} />
+                      <UserIcon size={16} />
                     </InputGroupAddon>
                     <InputGroupInput
                       value={fullName}
@@ -384,10 +455,10 @@ export function AuthOnboardingWizardBlock({
                 </label>
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-[13px] font-semibold text-glaze-n900">企业邮箱</span>
+                  <span className="text-sm font-semibold text-glaze-n900">企业邮箱</span>
                   <InputGroup>
                     <InputGroupAddon>
-                      <EnvelopeSimple size={16} />
+                      <EnvelopeSimpleIcon size={16} />
                     </InputGroupAddon>
                     <InputGroupInput
                       type="email"
@@ -402,14 +473,14 @@ export function AuthOnboardingWizardBlock({
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor={`${fieldId}-password`}
-                  className="text-[13px] font-semibold text-glaze-n900"
+                  className="text-sm font-semibold text-glaze-n900"
                 >
                   登录密码
                 </label>
                 <PasswordField id={`${fieldId}-password`}>
                   <PasswordFieldGroup>
                     <InputGroupAddon>
-                      <LockKey size={16} />
+                      <LockKeyIcon size={16} />
                     </InputGroupAddon>
                     <PasswordFieldInput
                       autoComplete="new-password"
@@ -423,7 +494,7 @@ export function AuthOnboardingWizardBlock({
                 </PasswordField>
               </div>
 
-              <label className="inline-flex cursor-pointer items-center gap-2.5 pt-1 text-[13px] text-glaze-n700 select-none">
+              <label className="inline-flex cursor-pointer items-center gap-2.5 pt-1 text-sm text-glaze-n700 select-none">
                 <Checkbox checked={agreeTerms} onCheckedChange={setAgreeTerms} />
                 已阅读并同意服务条款与隐私政策
               </label>
@@ -433,7 +504,7 @@ export function AuthOnboardingWizardBlock({
           {step === 1 && (
             <div className="flex flex-col gap-5">
               <div className="flex items-center justify-between">
-                <h3 className="m-0 font-glaze-display text-[19px] font-semibold text-glaze-n900">
+                <h3 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
                   工作区与团队规模
                 </h3>
                 <HueTag hue="sky" size="xs">
@@ -442,10 +513,10 @@ export function AuthOnboardingWizardBlock({
               </div>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-semibold text-glaze-n900">工作区名称</span>
+                <span className="text-sm font-semibold text-glaze-n900">工作区名称</span>
                 <InputGroup>
                   <InputGroupAddon>
-                    <Buildings size={16} />
+                    <BuildingsIcon size={16} />
                   </InputGroupAddon>
                   <InputGroupInput
                     value={workspaceName}
@@ -456,7 +527,7 @@ export function AuthOnboardingWizardBlock({
               </label>
 
               <div className="flex flex-col gap-2">
-                <span className="text-[13px] font-semibold text-glaze-n900">团队规模</span>
+                <span className="text-sm font-semibold text-glaze-n900">团队规模</span>
                 <SegmentedControl<OnboardingTeamSize>
                   value={teamSize}
                   onValueChange={setTeamSize}
@@ -470,11 +541,11 @@ export function AuthOnboardingWizardBlock({
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="text-[13px] font-semibold text-glaze-n900">数据驻留区域</span>
+                <span className="text-sm font-semibold text-glaze-n900">数据驻留区域</span>
                 <SegmentedControl
                   value={region}
                   onValueChange={setRegion}
-                  options={REGION_OPTIONS}
+                  options={regions}
                 />
               </div>
             </div>
@@ -484,8 +555,8 @@ export function AuthOnboardingWizardBlock({
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <UsersThree size={18} weight="duotone" className="text-glaze-periwinkle-700" />
-                  <h3 className="m-0 font-glaze-display text-[19px] font-semibold text-glaze-n900">
+                  <UsersThreeIcon size={18} weight="duotone" className="text-glaze-periwinkle-700" />
+                  <h3 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
                     邀请协作成员
                   </h3>
                 </div>
@@ -502,7 +573,7 @@ export function AuthOnboardingWizardBlock({
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault()
-                      handleAddInvite()
+                      handleAddInvite(createChangeEventDetails('keyboard', e))
                     }
                   }}
                   placeholder="同事邮箱，如 wang@xinglan.io"
@@ -518,8 +589,12 @@ export function AuthOnboardingWizardBlock({
                     { value: 'viewer', label: '只读' },
                   ]}
                 />
-                <Button variant="secondary" size="md" onClick={handleAddInvite}>
-                  <Plus size={15} weight="bold" />
+                <Button
+                  variant="secondary"
+                  size="md"
+                  onClick={(event) => handleAddInvite(createChangeEventDetails('item-press', event))}
+                >
+                  <PlusIcon size={15} weight="bold" />
                   <span>添加</span>
                 </Button>
               </div>
@@ -537,10 +612,10 @@ export function AuthOnboardingWizardBlock({
                           <AvatarFallback>{member.name.slice(0, 1)}</AvatarFallback>
                         </Avatar>
                         <div className="min-w-0">
-                          <div className="truncate text-[14px] font-semibold text-glaze-n900">
+                          <div className="truncate text-sm font-semibold text-glaze-n900">
                             {member.name}
                           </div>
-                          <div className="truncate font-glaze-mono text-[12px] text-glaze-n600">
+                          <div className="truncate font-glaze-mono text-xs text-glaze-n600">
                             {member.email}
                           </div>
                         </div>
@@ -555,9 +630,9 @@ export function AuthOnboardingWizardBlock({
                           size="icon"
                           aria-label={`移除 ${member.name}`}
                           className="h-8 w-8"
-                          onClick={() => handleRemoveInvite(member.id)}
+                          onClick={(event) => handleRemoveInvite(member.id, event)}
                         >
-                          <Trash size={14} />
+                          <TrashIcon size={14} />
                         </Button>
                       </div>
                     </div>
@@ -571,8 +646,8 @@ export function AuthOnboardingWizardBlock({
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Key size={18} weight="duotone" className="text-glaze-mint-700" />
-                  <h3 className="m-0 font-glaze-display text-[19px] font-semibold text-glaze-n900">
+                  <KeyIcon size={18} weight="duotone" className="text-glaze-mint-700" />
+                  <h3 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
                     确认并激活凭证
                   </h3>
                 </div>
@@ -584,8 +659,8 @@ export function AuthOnboardingWizardBlock({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="flex items-center justify-between gap-2 rounded-inner bg-glaze-n25 px-4 py-3">
                   <div className="min-w-0">
-                    <div className="text-[12px] text-glaze-n600">工作区编号</div>
-                    <div className="truncate font-glaze-mono text-[14px] font-semibold text-glaze-n900">
+                    <div className="text-xs text-glaze-n600">工作区编号</div>
+                    <div className="truncate font-glaze-mono text-sm font-semibold text-glaze-n900">
                       {workspaceId}
                     </div>
                   </div>
@@ -598,8 +673,8 @@ export function AuthOnboardingWizardBlock({
 
                 <div className="flex items-center justify-between gap-2 rounded-inner bg-glaze-n25 px-4 py-3">
                   <div className="min-w-0">
-                    <div className="text-[12px] text-glaze-n600">初始化令牌</div>
-                    <div className="truncate font-glaze-mono text-[14px] font-semibold text-glaze-n900">
+                    <div className="text-xs text-glaze-n600">初始化令牌</div>
+                    <div className="truncate font-glaze-mono text-sm font-semibold text-glaze-n900">
                       {activationToken.slice(0, 14)}••••••
                     </div>
                   </div>
@@ -612,11 +687,11 @@ export function AuthOnboardingWizardBlock({
               </div>
 
               <div className="flex flex-col gap-2.5 rounded-inner bg-glaze-mint-50 p-4">
-                <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-mint-900 select-none">
+                <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-mint-900 select-none">
                   <Checkbox checked={enforceMfa} onCheckedChange={setEnforceMfa} />
                   强制管理员启用两步验证
                 </label>
-                <label className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-medium text-glaze-mint-900 select-none">
+                <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-mint-900 select-none">
                   <Checkbox checked={seedSample} onCheckedChange={setSeedSample} />
                   初始化示例看板与权限模板
                 </label>
@@ -631,7 +706,7 @@ export function AuthOnboardingWizardBlock({
               disabled={step === 0}
               onClick={() => goToStep(step - 1)}
             >
-              <ArrowLeft size={15} weight="bold" />
+              <ArrowLeftIcon size={15} weight="bold" />
               <span>上一步</span>
             </Button>
 
@@ -645,7 +720,7 @@ export function AuthOnboardingWizardBlock({
               {step < 3 ? (
                 <Button variant="primary" size="md" onClick={handleNext}>
                   <span>下一步</span>
-                  <ArrowRight size={15} weight="bold" />
+                  <ArrowRightIcon size={15} weight="bold" />
                 </Button>
               ) : (
                 <Button
@@ -656,12 +731,12 @@ export function AuthOnboardingWizardBlock({
                 >
                   {completed ? (
                     <>
-                      <CheckCircle size={16} weight="fill" />
+                      <CheckCircleIcon size={16} weight="fill" />
                       <span>已激活</span>
                     </>
                   ) : (
                     <>
-                      <RocketLaunch size={15} weight="bold" />
+                      <RocketLaunchIcon size={15} weight="bold" />
                       <span>激活工作区</span>
                     </>
                   )}

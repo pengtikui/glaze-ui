@@ -7,13 +7,13 @@ import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 export interface CalendarCardProps extends CardTileProps {
   /** Card title */
   title?: string
-  /** Default year */
+  /** Year of the month shown at first; the current year when omitted */
   defaultYear?: number
-  /** Default month (1–12) */
+  /** Month shown at first (1–12); the current month when omitted */
   defaultMonth?: number
-  /** Default highlighted date */
+  /** Day of that month selected at first; nothing is selected when omitted */
   todayDay?: number
-  /** Dates marked with an event dot */
+  /** Days of the month marked with an event dot */
   eventDays?: number[]
   /** Called when a date is selected */
   onSelectDate?: (year: number, month: number, day: number) => void
@@ -38,10 +38,10 @@ const TONE_TO_ACCENT: Partial<Record<TileTone, Hue | 'ink'>> = {
 
 export function CalendarCard({
   title = '日程',
-  defaultYear = 2026,
-  defaultMonth = 11,
-  todayDay = 24,
-  eventDays = [5, 12, 18, 27],
+  defaultYear,
+  defaultMonth,
+  todayDay,
+  eventDays,
   tone = 'lilac',
   onSelectDate,
   size = 'l',
@@ -49,9 +49,16 @@ export function CalendarCard({
   ...tileProps
 }: CalendarCardProps) {
   const theme = TILE_THEMES[tone]
-  const [month, setMonth] = React.useState(() => new Date(defaultYear, defaultMonth - 1, 1))
-  const [selected, setSelected] = React.useState<Date | undefined>(
-    () => new Date(defaultYear, defaultMonth - 1, todayDay),
+  const [month, setMonth] = React.useState(() => {
+    const today = new Date()
+    return new Date(
+      defaultYear ?? today.getFullYear(),
+      defaultMonth === undefined ? today.getMonth() : defaultMonth - 1,
+      1,
+    )
+  })
+  const [selected, setSelected] = React.useState<Date | undefined>(() =>
+    todayDay === undefined ? undefined : new Date(month.getFullYear(), month.getMonth(), todayDay),
   )
 
   const eventDaySet = React.useMemo(() => new Set(eventDays), [eventDays])
@@ -60,10 +67,10 @@ export function CalendarCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-2 py-5 px-6', className)} data-slot="calendar-card" {...tileProps}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-semibold">
+        <span className="font-glaze-display text-base font-semibold">
           {title}
         </span>
-        <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
+        <span className="text-xs font-medium" style={{ color: theme.soft }}>
           {selected
             ? `${selected.getFullYear()} 年 ${selected.getMonth() + 1} 月 ${selected.getDate()} 日`
             : `${month.getFullYear()} 年 ${month.getMonth() + 1} 月`}

@@ -1,0 +1,27 @@
+{
+  "exportName": "SiteTestimonialsBlock",
+  "title": {
+    "zh": "客户评价",
+    "en": "Testimonials"
+  },
+  "category": "site",
+  "tone": "peach",
+  "description": {
+    "zh": "一次一条的大字客户评价。",
+    "en": "Customer quotes in large type, one at a time."
+  },
+  "highlights": [
+    {
+      "zh": "每条评价一种底色",
+      "en": "A color for each quote"
+    },
+    {
+      "zh": "点品牌名直接切换",
+      "en": "Company names switch quotes"
+    },
+    {
+      "zh": "可配数字成果或图片",
+      "en": "A result or a picture beside the quote"
+    }
+  ]
+}

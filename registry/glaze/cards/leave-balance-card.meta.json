@@ -1,0 +1,13 @@
+{
+  "code": "S47",
+  "componentName": "LeaveBalanceCard",
+  "name": {
+    "zh": "假期余额",
+    "en": "Leave Balance"
+  },
+  "slots": {
+    "zh": "各类假期 · 剩余与总天数 · 进度条",
+    "en": "Kinds of leave · days left and granted · progress bars"
+  },
+  "domain": "workspace"
+}

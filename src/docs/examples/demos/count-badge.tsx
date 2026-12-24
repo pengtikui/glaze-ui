@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Bell } from '@phosphor-icons/react'
+import { BellIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { CountBadge } from '@/components/ui/count-badge'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
@@ -10,7 +10,7 @@ function CountBadgeInteractiveDemo() {
   return (
     <div className="flex flex-wrap items-center gap-4">
       <div className="flex items-center gap-2 rounded-control bg-glaze-n25 px-4 py-2">
-        <Bell size={16} weight="bold" className="text-glaze-n900" />
+        <BellIcon size={16} weight="bold" className="text-glaze-n900" />
         <span className="text-sm font-medium">未读消息</span>
         <CountBadge count={display} hue="coral" />
       </div>

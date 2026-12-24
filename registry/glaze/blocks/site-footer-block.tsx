@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowRight, ArrowUp, CheckCircle } from '@phosphor-icons/react'
+import { ArrowRightIcon, ArrowUpIcon, CheckCircleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import {
@@ -15,21 +15,27 @@ import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@
 export interface SiteFooterBlockProps extends Omit<TileProps, 'tone' | 'size' | 'render'> {
   /** Also drawn at full width along the bottom edge */
   brand?: string
+  /** Link columns of the site map */
   columns?: SiteFooterColumn[]
   /** Heading above the email field */
   newsletterTitle?: string
+  /** Languages offered in the select at the bottom */
   languages?: { value: string; label: string }[]
+  /** `value` of the language selected at first */
   defaultLanguage?: string
+  /** Social accounts linked below the email field */
   social?: { platform: SocialPlatformId; href: string }[]
   /** Copyright, registration number and other legal lines */
   legal?: string[]
   /** Called with a valid email address */
   onSubscribe?: (email: string) => void
+  /** Called with the `value` of the language picked in the select */
   onLanguageChange?: (language: string) => void
 }
 
 export interface SiteFooterColumn {
   title: string
+  /** Links under the title; `badge` is a short tag after the label, such as a count */
   links: { label: string; href: string; badge?: string }[]
 }
 
@@ -104,7 +110,7 @@ export function SiteFooterBlock({
   const [state, setState] = React.useState<'idle' | 'invalid' | 'done'>('idle')
   const errorId = React.useId()
 
-  const subscribe = (event: React.FormEvent) => {
+  const subscribe = (event: React.SubmitEvent) => {
     event.preventDefault()
     if (!/^\S+@\S+\.\S+$/.test(email)) {
       setState('invalid')
@@ -130,7 +136,7 @@ export function SiteFooterBlock({
           </h2>
           {state === 'done' ? (
             <p role="status" className="m-0 flex h-12 items-center gap-2 text-base">
-              <CheckCircle size={20} weight="fill" className="shrink-0" />
+              <CheckCircleIcon size={20} weight="fill" className="shrink-0" />
               <span className="truncate">已订阅 {email}</span>
             </p>
           ) : (
@@ -152,7 +158,7 @@ export function SiteFooterBlock({
                   className="h-12 min-w-0 flex-1 border-0 bg-transparent text-lg text-glaze-n0 outline-none placeholder:text-glaze-n400"
                 />
                 <Button type="submit" size="icon" variant="dark-surface" aria-label="订阅">
-                  <ArrowRight size={18} weight="bold" />
+                  <ArrowRightIcon size={18} weight="bold" />
                 </Button>
               </div>
               {state === 'invalid' && (
@@ -216,7 +222,7 @@ export function SiteFooterBlock({
             className="size-8"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
-            <ArrowUp size={16} weight="bold" />
+            <ArrowUpIcon size={16} weight="bold" />
           </Button>
         </div>
       </div>

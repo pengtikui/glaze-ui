@@ -1,11 +1,11 @@
 import * as React from 'react'
 import {
-  ArrowCounterClockwise,
-  Cloud,
-  Graph,
-  HardDrives,
-  Pulse,
-  WarningCircle,
+  ArrowCounterClockwiseIcon,
+  CloudIcon,
+  GraphIcon,
+  HardDrivesIcon,
+  PulseIcon,
+  WarningCircleIcon,
 } from '@phosphor-icons/react'
 import NetworkIcon from 'kubai-icons-react/icons/network'
 import { TopologyHealthPanelBlock } from '@/components/blocks/topology-health-panel-block'
@@ -915,8 +915,8 @@ export function NetworkTopologyDemoPage() {
             value={pageMode}
             onValueChange={setPageMode}
             options={[
-              { value: 'canvas', label: '拓扑画布', icon: <Graph size={14} weight="bold" /> },
-              { value: 'health', label: '健康与日志', icon: <Pulse size={14} weight="bold" /> },
+              { value: 'canvas', label: '拓扑画布', icon: <GraphIcon size={14} weight="bold" /> },
+              { value: 'health', label: '健康与日志', icon: <PulseIcon size={14} weight="bold" /> },
             ]}
           />
           <SegmentedControl
@@ -927,12 +927,12 @@ export function NetworkTopologyDemoPage() {
               {
                 value: 'cloud',
                 label: '云服务',
-                icon: <Cloud size={15} weight="duotone" />,
+                icon: <CloudIcon size={15} weight="duotone" />,
               },
               {
                 value: 'physical',
                 label: '物理网络',
-                icon: <HardDrives size={15} weight="duotone" />,
+                icon: <HardDrivesIcon size={15} weight="duotone" />,
               },
             ]}
           />
@@ -964,7 +964,7 @@ export function NetworkTopologyDemoPage() {
             variant={hasQuickFault ? 'danger' : 'secondary'}
             onClick={() => handleToggleFault(currentPreset.quickFaultNodeId)}
           >
-            <WarningCircle size={15} weight="bold" />
+            <WarningCircleIcon size={15} weight="bold" />
             <span>{hasQuickFault ? '结束演练' : currentPreset.quickFaultLabel}</span>
           </Button>
 
@@ -977,7 +977,7 @@ export function NetworkTopologyDemoPage() {
                 toast({ title: '已清除所有模拟故障', status: 'normal' })
               }}
             >
-              <ArrowCounterClockwise size={14} />
+              <ArrowCounterClockwiseIcon size={14} />
               <span>全部重置</span>
             </Button>
           )}
@@ -1015,7 +1015,7 @@ export function NetworkTopologyDemoPage() {
             {faultImpact.impactedCount > 0 && (
               <div className="pointer-events-none absolute top-4 left-1/2 z-10 -translate-x-1/2">
                 <StatusPill status="error">
-                  <Pulse size={14} weight="bold" />
+                  <PulseIcon size={14} weight="bold" />
                   <span>
                     {faultNodeIds.length} 个故障源 · 影响 {faultImpact.impactedCount} 个下游节点
                   </span>
@@ -1058,7 +1058,7 @@ export function NetworkTopologyDemoPage() {
                 onSelect={(next) => setSelection(next)}
                 nodeStatusOverrides={faultImpact.nodeStatuses}
                 edgeStatusOverrides={faultImpact.edgeStatuses}
-                isFaultInjected={
+                faultInjected={
                   selection.type === 'node' && faultNodeIds.includes(selection.id)
                 }
                 onToggleFault={handleToggleFault}
@@ -1079,7 +1079,7 @@ export function NetworkTopologyDemoPage() {
               faultTargetNodeId={currentPreset.quickFaultNodeId}
               faultTargetLabel={preset === 'cloud' ? 'API Gateway' : 'WAN1 主线'}
               defaultFaultInjected={hasQuickFault}
-              onFaultToggle={() => handleToggleFault(currentPreset.quickFaultNodeId)}
+              onFaultInjectedChange={() => handleToggleFault(currentPreset.quickFaultNodeId)}
             />
 
             <Grid>

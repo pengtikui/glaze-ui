@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Minus, Plus } from '@phosphor-icons/react'
+import { MinusIcon, PlusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import CoffeeIcon from 'kubai-icons-react/icons/coffee'
 import CupSodaIcon from 'kubai-icons-react/icons/cup-soda'
@@ -13,6 +13,7 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
 
 export interface CommerceFoodMenuBlockProps
@@ -21,17 +22,25 @@ export interface CommerceFoodMenuBlockProps
   title?: string
   /** Table number or pickup method */
   subtitle?: string
+  /** Menu categories, each with its dishes */
   categories?: FoodCategory[]
-  /** Quantity by dish ID */
+  /** Quantity by dish ID; pass it together with onCartChange to control the cart */
+  cart?: Record<string, number>
+  /** Quantity by dish ID the cart starts with when the block manages it itself */
   defaultCart?: Record<string, number>
+  /** Called with the next quantities when a dish is added or removed, or the order is placed */
+  onCartChange?: (cart: Record<string, number>, eventDetails: CommerceFoodMenuBlockChangeEventDetails) => void
   /** Currency symbol before every price */
   currency?: string
   /** Called with the quantities when the order is placed */
   onOrder?: (cart: Record<string, number>, total: number) => void
 }
 
+export type CommerceFoodMenuBlockChangeEventDetails = ChangeEventDetails<'item-press'>
+
 export interface FoodCategory {
   id: string
+  /** Name on the category tab */
   label: string
   dishes: FoodDish[]
 }
@@ -44,8 +53,11 @@ export interface FoodDish {
   price: number
   /** Short label such as a bestseller mark */
   tag?: string
+  /** Icon element drawn in the dish thumbnail */
   icon: React.ReactNode
+  /** Background color of the thumbnail */
   hue: Hue
+  /** Dims the dish and hides its stepper */
   soldOut?: boolean
 }
 
@@ -74,14 +86,20 @@ export function CommerceFoodMenuBlock({
   title = '江南小馆',
   subtitle = '堂食 · 12 号桌',
   categories = DEFAULT_CATEGORIES,
+  cart: cartProp,
   defaultCart = { 'beef-noodles': 1, soda: 2 },
+  onCartChange,
   currency = '¥',
   onOrder,
   className,
   ...props
 }: CommerceFoodMenuBlockProps) {
   const toast = useToast()
-  const [cart, setCart] = React.useState(defaultCart)
+  const [cart, setCart] = useControllableState<Record<string, number>, CommerceFoodMenuBlockChangeEventDetails>(
+    cartProp,
+    defaultCart,
+    onCartChange,
+  )
   const [active, setActive] = React.useState(categories[0]?.id)
 
   const dishes = categories.flatMap((category) => category.dishes)
@@ -89,8 +107,8 @@ export function CommerceFoodMenuBlock({
   const total = ordered.reduce((sum, dish) => sum + dish.price * cart[dish.id]!, 0)
   const category = categories.find((item) => item.id === active) ?? categories[0]!
 
-  const change = (id: string, step: number) =>
-    setCart((current) => ({ ...current, [id]: Math.max(0, (current[id] ?? 0) + step) }))
+  const change = (id: string, step: number, event: React.MouseEvent) =>
+    setCart({ ...cart, [id]: Math.max(0, (cart[id] ?? 0) + step) }, createChangeEventDetails('item-press', event))
 
   const stepper = (dish: FoodDish) => {
     const count = cart[dish.id] ?? 0
@@ -98,14 +116,14 @@ export function CommerceFoodMenuBlock({
       <div className="flex shrink-0 items-center gap-1">
         {count > 0 && (
           <>
-            <Button size="icon" variant="secondary" className="size-8" aria-label={`减少 ${dish.name}`} onClick={() => change(dish.id, -1)}>
-              <Minus size={14} />
+            <Button size="icon" variant="secondary" className="size-8" aria-label={`减少 ${dish.name}`} onClick={(event) => change(dish.id, -1, event)}>
+              <MinusIcon size={14} />
             </Button>
             <span className="w-6 text-center text-sm font-semibold tabular-nums">{count}</span>
           </>
         )}
-        <Button size="icon" className="size-8" aria-label={`增加 ${dish.name}`} onClick={() => change(dish.id, 1)}>
-          <Plus size={14} />
+        <Button size="icon" className="size-8" aria-label={`增加 ${dish.name}`} onClick={(event) => change(dish.id, 1, event)}>
+          <PlusIcon size={14} />
         </Button>
       </div>
     )
@@ -134,7 +152,7 @@ export function CommerceFoodMenuBlock({
                   aria-selected={item.id === category.id}
                   onClick={() => setActive(item.id)}
                   className={cn(
-                    'flex h-10 cursor-pointer items-center justify-between gap-2 rounded-control px-3.5 text-sm font-medium text-glaze-n600 outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                    'glaze-hit-area flex h-10 cursor-pointer items-center justify-between gap-2 rounded-control px-3.5 text-sm font-medium text-glaze-n600 outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                     item.id === category.id && 'bg-glaze-n25 text-glaze-n900',
                   )}
                 >
@@ -197,10 +215,10 @@ export function CommerceFoodMenuBlock({
           </span>
           <Button
             disabled={total === 0}
-            onClick={() => {
+            onClick={(event) => {
               onOrder?.(cart, total)
               if (!onOrder) toast({ title: '已下单', description: `${currency}${total}`, status: 'normal' })
-              setCart({})
+              setCart({}, createChangeEventDetails('item-press', event))
             }}
           >
             下单

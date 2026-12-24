@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Check, X } from '@phosphor-icons/react'
+import { CheckIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import BabyIcon from 'kubai-icons-react/icons/baby'
 import BoneIcon from 'kubai-icons-react/icons/bone'
@@ -24,7 +24,9 @@ import type { Hue } from '@/lib/tokens'
 
 export interface LifeClinicBookingBlockProps
   extends Omit<React.ComponentProps<'section'>, 'onSubmit'> {
+  /** Departments listed on the left */
   departments?: ClinicDepartment[]
+  /** Doctors with their openings by day and time */
   doctors?: ClinicDoctor[]
   /** Days offered, usually a week */
   days?: { label: string; date: string }[]
@@ -34,23 +36,33 @@ export interface LifeClinicBookingBlockProps
   currency?: string
   /** Called when a booking is confirmed */
   onBook?: (booking: { doctorId: string; day: number; time: string }) => void
+  /** Called when a confirmed booking is canceled */
+  onCancelBooking?: (booking: { doctorId: string; day: number; time: string }) => void
 }
 
 export interface ClinicDepartment {
+  /** ID that doctors point to */
   id: string
+  /** Department name */
   name: string
+  /** Icon shown before the name */
   icon: React.ReactNode
 }
 
 export interface ClinicDoctor {
+  /** Unique ID of the doctor */
   id: string
+  /** Display name; its first character is the avatar text */
   name: string
   /** Job title */
   title: string
   /** What the doctor treats most */
   focus: string
+  /** ID of the department the doctor belongs to */
   departmentId: string
+  /** Registration fee */
   fee: number
+  /** Avatar color */
   hue: Hue
   /** Places left by day, then by time; 0 is full, null is off duty */
   openings: (number | null)[][]
@@ -107,6 +119,7 @@ export function LifeClinicBookingBlock({
   times = DEFAULT_TIMES,
   currency = '¥',
   onBook,
+  onCancelBooking,
   className,
   ...props
 }: LifeClinicBookingBlockProps) {
@@ -127,6 +140,7 @@ export function LifeClinicBookingBlock({
   }
 
   const clear = () => {
+    if (booked && picked && pickedTime) onCancelBooking?.({ doctorId: picked.doctorId, day: picked.day, time: pickedTime })
     setPicked(null)
     setBooked(false)
   }
@@ -204,7 +218,7 @@ export function LifeClinicBookingBlock({
                   onClick={() => setDay(index)}
                   className={cn(
                     '-mb-px flex cursor-pointer flex-col items-center gap-1 border-0 border-b-3 border-solid bg-transparent pt-1 pb-3 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
-                    day === index ? 'border-glaze-aqua-500 text-glaze-n900' : 'border-transparent text-glaze-n500 hover:text-glaze-n900',
+                    day === index ? 'border-glaze-aqua-500 text-glaze-n900' : 'border-transparent text-glaze-n600 hover:text-glaze-n900',
                   )}
                 >
                   <span className="text-xs sm:text-sm">{item.label}</span>
@@ -268,7 +282,7 @@ export function LifeClinicBookingBlock({
                               booked && !selected && 'opacity-45',
                             )}
                           >
-                            {selected ? <Check size={18} weight="bold" className="mx-auto" /> : left == null ? '休' : left === 0 ? '满' : `余 ${left}`}
+                            {selected ? <CheckIcon size={18} weight="bold" className="mx-auto" /> : left == null ? '休' : left === 0 ? '满' : `余 ${left}`}
                           </button>
                         </td>
                       )
@@ -331,7 +345,7 @@ export function LifeClinicBookingBlock({
               </Button>
               {picked && (
                 <Button size="icon" variant="ghost" aria-label="清除" className="text-glaze-lemon-900" onClick={clear}>
-                  <X size={18} weight="bold" />
+                  <XIcon size={18} weight="bold" />
                 </Button>
               )}
             </>

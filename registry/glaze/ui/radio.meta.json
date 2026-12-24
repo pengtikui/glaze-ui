@@ -1,0 +1,34 @@
+{
+  "title": "Radio",
+  "cnTitle": "单选框",
+  "category": "selection",
+  "kind": "base-ui",
+  "baseUiSlug": "radio",
+  "baseUiPackage": "@base-ui/react/radio",
+  "description": {
+    "zh": "单选项，和 RadioGroup 一起用。",
+    "en": "Radio option used inside a RadioGroup."
+  },
+  "parts": [
+    "Radio",
+    "RadioIndicator"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-checked",
+      "zh": "选中状态",
+      "en": "Present when selected"
+    },
+    {
+      "attr": "data-unchecked",
+      "zh": "未选中状态",
+      "en": "Present when unselected"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用状态",
+      "en": "Present when disabled"
+    }
+  ],
+  "cssVars": []
+}

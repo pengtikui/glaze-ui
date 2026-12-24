@@ -1,0 +1,76 @@
+{
+  "title": "EmojiPicker",
+  "cnTitle": "表情选择",
+  "category": "selection",
+  "kind": "primitive",
+  "description": {
+    "zh": "可搜索、分类和换肤色的表情面板。",
+    "en": "Emoji panel with search, categories, and skin tones."
+  },
+  "parts": [
+    "EmojiPicker",
+    "EmojiPickerSearch",
+    "EmojiPickerCategories",
+    "EmojiPickerList",
+    "EmojiPickerFooter",
+    "EmojiPickerPreview",
+    "EmojiPickerSkinTone"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-epr-active",
+      "zh": "指向或聚焦的表情，当前的分类",
+      "en": "Present on the hovered or focused emoji and the current category"
+    },
+    {
+      "attr": "data-epr-part",
+      "zh": "内部元素的名称，可用来改样式",
+      "en": "Name of an inner element, for styling"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "聊天、评论里插入表情或回应消息",
+      "en": "Adding emoji to chat and comments, or reacting to messages"
+    },
+    {
+      "zh": "给页面、分组、状态选一个图标",
+      "en": "Choosing an icon for a page, group, or status"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "trigger-menu",
+      "zh": "输入 : 后在光标处提示表情",
+      "en": "Suggesting emoji at the caret after typing :"
+    },
+    {
+      "slug": "toggle-group",
+      "zh": "只有几个固定的回应",
+      "en": "Only a few fixed reactions are offered"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← → ↑ ↓",
+      "zh": "在表情间移动",
+      "en": "Move between emoji"
+    },
+    {
+      "key": "Enter",
+      "zh": "选中",
+      "en": "Pick the emoji"
+    },
+    {
+      "key": "Space",
+      "zh": "有肤色可选时打开肤色",
+      "en": "Open skin tones when the emoji has them"
+    },
+    {
+      "key": "A–Z",
+      "zh": "回到搜索框并筛选",
+      "en": "Return to the search box and filter"
+    }
+  ]
+}

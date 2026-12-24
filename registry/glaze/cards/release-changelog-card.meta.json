@@ -1,0 +1,13 @@
+{
+  "code": "F8",
+  "componentName": "ReleaseChangelogCard",
+  "name": {
+    "zh": "版本记录",
+    "en": "Release Changelog"
+  },
+  "slots": {
+    "zh": "3 列版本卡片 · 亮点列表",
+    "en": "3-column release cards · highlight lists"
+  },
+  "domain": "ops"
+}

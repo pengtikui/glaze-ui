@@ -1,0 +1,33 @@
+{
+  "slug": "admin-shell",
+  "exportName": "AdminShellDemoPage",
+  "index": "06",
+  "title": {
+    "zh": "后台框架",
+    "en": "Enterprise Admin Shell"
+  },
+  "badge": "CONSOLE.OS",
+  "tone": "rose",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "app",
+  "fullBleed": true,
+  "description": {
+    "zh": "带侧边栏、⌘K 搜索和完整业务模块的后台框架。",
+    "en": "Application shell with collapsible sidebar, ⌘K command search, and core workspace modules."
+  },
+  "highlights": [
+    {
+      "zh": "子路由直连账单、权限、审计、集成与增长区块",
+      "en": "Sub-routes wired to billing, permissions, audit, integrations, and growth blocks"
+    },
+    {
+      "zh": "全宽 / 居中布局与展开 / 图标栏切换",
+      "en": "Toggle full-width vs. centered layout and expanded vs. icon sidebar"
+    },
+    {
+      "zh": "⌘K 命令面板与全局检索工作台",
+      "en": "⌘K command palette paired with global search workbench"
+    }
+  ]
+}

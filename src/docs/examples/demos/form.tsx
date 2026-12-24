@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowDown, ArrowUp, Plus, Trash } from '@phosphor-icons/react'
+import { ArrowDownIcon, ArrowUpIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
@@ -529,7 +529,7 @@ function FormDynamicArrayDemo() {
                 size="sm"
                 onClick={() => arrayField.pushValue({ key: '', value: '' })}
               >
-                <Plus size={14} weight="bold" />
+                <PlusIcon size={14} weight="bold" />
                 新增变量
               </Button>
             </div>
@@ -615,7 +615,7 @@ function FormDynamicArrayDemo() {
                         aria-label="上移"
                         onClick={() => arrayField.swapValues(index, index - 1)}
                       >
-                        <ArrowUp size={14} weight="bold" />
+                        <ArrowUpIcon size={14} weight="bold" />
                       </Button>
                       <Button
                         type="button"
@@ -626,7 +626,7 @@ function FormDynamicArrayDemo() {
                         aria-label="下移"
                         onClick={() => arrayField.swapValues(index, index + 1)}
                       >
-                        <ArrowDown size={14} weight="bold" />
+                        <ArrowDownIcon size={14} weight="bold" />
                       </Button>
                       <Button
                         type="button"
@@ -636,7 +636,7 @@ function FormDynamicArrayDemo() {
                         aria-label="删除"
                         onClick={() => arrayField.removeValue(index)}
                       >
-                        <Trash size={14} weight="bold" />
+                        <TrashIcon size={14} weight="bold" />
                       </Button>
                     </div>
                   </div>
@@ -753,7 +753,7 @@ function FormNestedListenersDemo() {
 
           <form.Field name="compute.autoScale">
             {(field) => (
-              <label className="flex h-10 cursor-pointer items-center gap-3 text-sm font-medium text-glaze-n900">
+              <label className="glaze-hit-area flex h-10 cursor-pointer items-center gap-3 text-sm font-medium text-glaze-n900">
                 <span>弹性伸缩</span>
                 <Switch
                   hue="mint"
@@ -1352,7 +1352,7 @@ export function Example() {
       id: 'dynamic-array',
       title: '数组字段',
       render: () => <FormDynamicArrayDemo />,
-      code: `import { Plus, Trash } from '@phosphor-icons/react'
+      code: `import { PlusIcon, TrashIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -1383,7 +1383,7 @@ export function Example() {
               size="sm"
               onClick={() => arrayField.pushValue({ key: '', value: '' })}
             >
-              <Plus size={14} weight="bold" /> 新增变量
+              <PlusIcon size={14} weight="bold" /> 新增变量
             </Button>
             {arrayField.state.value.map((_, i) => (
               <div key={i} className="flex items-start gap-2">
@@ -1420,7 +1420,7 @@ export function Example() {
                   size="sm"
                   onClick={() => arrayField.removeValue(i)}
                 >
-                  <Trash size={14} weight="bold" />
+                  <TrashIcon size={14} weight="bold" />
                 </Button>
               </div>
             ))}

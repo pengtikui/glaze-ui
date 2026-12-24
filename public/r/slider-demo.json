@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider-demo",
+  "type": "registry:component",
+  "title": "Slider examples",
+  "description": "Usage examples for Slider: basic usage; Live preview; Hues and disabled; Custom track and thumb; Discrete marks.",
+  "registryDependencies": [
+    "@glaze/slider",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "examples/slider/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/slider/usage.tsx",
+      "content": "import * as React from 'react'\nimport { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'\n\nexport function Example() {\n  const [val, setVal] = React.useState(68)\n  const [range, setRange] = React.useState<[number, number]>([25, 78])\n  return (\n    <div className=\"flex flex-col gap-5\">\n      <Slider value={val} onValueChange={(v) => setVal(Number(v))}>\n        <div className=\"flex items-center justify-between\">\n          <SliderLabel>Brightness</SliderLabel>\n          <SliderValue>{([value]) => `${value}%`}</SliderValue>\n        </div>\n        <SliderControl />\n      </Slider>\n      <Slider value={range} onValueChange={(v) => Array.isArray(v) && setRange([v[0], v[1]])}>\n        <div className=\"flex items-center justify-between\">\n          <SliderLabel>Alert threshold</SliderLabel>\n          <SliderValue>{(values) => values.map((v) => `${v}%`).join(' – ')}</SliderValue>\n        </div>\n        <SliderControl />\n      </Slider>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/slider/live-preview.tsx",
+      "type": "registry:component",
+      "target": "components/examples/slider/live-preview.tsx",
+      "content": "import * as React from 'react'\nimport { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'\n\nexport function Example() {\n  const [radius, setRadius] = React.useState(24)\n  return (\n    <Slider\n      value={radius}\n      onValueChange={(v) => setRadius(Number(v))}\n      min={4}\n      max={36}\n      step={2}\n    >\n      <div className=\"flex items-center justify-between\">\n        <SliderLabel>Radius</SliderLabel>\n        <SliderValue>{([value]) => `${value}px`}</SliderValue>\n      </div>\n      <SliderControl />\n    </Slider>\n  )\n}\n"
+    },
+    {
+      "path": "examples/slider/hues-and-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/slider/hues-and-disabled.tsx",
+      "content": "import { Slider, SliderControl, SliderLabel, SliderValue } from '@/components/ui/slider'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <Slider defaultValue={82} hue=\"mint\">\n        <div className=\"flex items-center justify-between\">\n          <SliderLabel>Volume</SliderLabel>\n          <SliderValue>{([value]) => `${value}%`}</SliderValue>\n        </div>\n        <SliderControl />\n      </Slider>\n      <Slider defaultValue={54} hue=\"coral\">\n        <SliderLabel>Contrast</SliderLabel>\n        <SliderControl />\n      </Slider>\n      <Slider defaultValue={40} disabled>\n        <SliderLabel>Quota limit</SliderLabel>\n        <SliderControl />\n      </Slider>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/slider/custom-parts.tsx",
+      "type": "registry:component",
+      "target": "components/examples/slider/custom-parts.tsx",
+      "content": "import {\n  Slider,\n  SliderControl,\n  SliderIndicator,\n  SliderLabel,\n  SliderThumb,\n  SliderTrack,\n  SliderValue,\n} from '@/components/ui/slider'\n\nexport function Example() {\n  return (\n    <Slider defaultValue={[20, 65]}>\n      <div className=\"flex items-center justify-between\">\n        <SliderLabel>Price range</SliderLabel>\n        <SliderValue>{(values) => values.map((v) => `¥${v}`).join(' – ')}</SliderValue>\n      </div>\n      <SliderControl className=\"h-8\">\n        <SliderTrack className=\"h-3\">\n          <SliderIndicator />\n          <SliderThumb index={0} className=\"h-6 w-6 bg-glaze-n0 border-glaze-accent-500\" />\n          <SliderThumb index={1} className=\"h-6 w-6 bg-glaze-n0 border-glaze-accent-500\" />\n        </SliderTrack>\n      </SliderControl>\n    </Slider>\n  )\n}\n"
+    },
+    {
+      "path": "examples/slider/slider-marks.tsx",
+      "type": "registry:component",
+      "target": "components/examples/slider/slider-marks.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Slider,\n  SliderControl,\n  SliderIndicator,\n  SliderLabel,\n  SliderMark,\n  SliderMarks,\n  SliderThumb,\n  SliderTrack,\n} from '@/components/ui/slider'\n\nconst MARKS = ['Fast', 'Balanced', 'Deep', 'Max']\n\nexport function Example() {\n  const [level, setLevel] = React.useState(1)\n  return (\n    <Slider value={level} onValueChange={(v) => setLevel(Number(v))} min={0} max={3} step={1}>\n      <SliderLabel>Reasoning effort</SliderLabel>\n      <SliderControl>\n        <SliderTrack>\n          <SliderIndicator />\n          <SliderThumb />\n        </SliderTrack>\n      </SliderControl>\n      <SliderMarks>\n        {MARKS.map((label, i) => (\n          <SliderMark key={label} active={level === i} onClick={() => setLevel(i)}>\n            {label}\n          </SliderMark>\n        ))}\n      </SliderMarks>\n    </Slider>\n  )\n}\n"
+    }
+  ]
+}

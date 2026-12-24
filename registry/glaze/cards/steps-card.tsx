@@ -6,15 +6,17 @@ import {
   StepperSeparator,
   StepperTitle,
 } from '@/components/ui/stepper'
-import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface StepsCardProps extends CardTileProps {
+  /** Heading of the card */
   title: string
+  /** Step names in order */
   steps: string[]
   /** 0-based index of the current active step */
   currentStep: number
+  /** Card background */
   tone?: TileTone
 }
 
@@ -32,8 +34,8 @@ export function StepsCard({
   return (
     <Tile size={size} tone={tone} data-slot="steps-card" className={className} {...props}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[17px] font-bold">{title}</span>
-        <span className="text-[14px]" style={{ color: theme.soft }}>
+        <span className="text-base font-semibold">{title}</span>
+        <span className="text-sm" style={{ color: theme.soft }}>
           第 {currentStep + 1} 步 / 共 {steps.length} 步
         </span>
       </div>

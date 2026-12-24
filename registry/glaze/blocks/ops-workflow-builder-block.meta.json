@@ -1,0 +1,27 @@
+{
+  "exportName": "OpsWorkflowBuilderBlock",
+  "title": {
+    "zh": "流程编排",
+    "en": "Workflow Builder"
+  },
+  "category": "ops",
+  "tone": "lemon",
+  "description": {
+    "zh": "在画布上搭建自动化流程并试运行。",
+    "en": "Build an automated workflow on a canvas and test it."
+  },
+  "highlights": [
+    {
+      "zh": "添加步骤",
+      "en": "Add steps"
+    },
+    {
+      "zh": "条件分支",
+      "en": "Conditional branches"
+    },
+    {
+      "zh": "试运行",
+      "en": "Test runs"
+    }
+  ]
+}

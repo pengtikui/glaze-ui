@@ -1,7 +1,14 @@
 import { ReferenceArea } from 'recharts'
 import { AreaChart } from '@/components/ui/area-chart'
 import { BarChart } from '@/components/ui/bar-chart'
-import { TRAFFIC_DATA, LOAD_DATA, CASH_DATA } from './shared-charts'
+import {
+  TRAFFIC_DATA,
+  TRAFFIC_DATA_CODE,
+  LOAD_DATA,
+  LOAD_DATA_CODE,
+  CASH_DATA,
+  CASH_DATA_CODE,
+} from './shared-charts'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 const GAP_DATA = [
@@ -38,6 +45,39 @@ const STREAM_SERIES = [
   { dataKey: 'direct', label: '直接访问' },
   { dataKey: 'ads', label: '广告' },
 ]
+
+const GAP_DATA_CODE = `const data = [
+  { hour: '08:00', p95: 22 },
+  { hour: '10:00', p95: 26 },
+  { hour: '12:00', p95: null },
+  { hour: '14:00', p95: 34 },
+  { hour: '16:00', p95: 29 },
+  { hour: '18:00', p95: 24 },
+]`
+
+const TEMPERATURE_DATA_CODE = `const data = [
+  { day: '周一', range: [18, 26], median: 22 },
+  { day: '周二', range: [17, 27], median: 23 },
+  { day: '周三', range: [19, 30], median: 25 },
+  { day: '周四', range: [21, 31], median: 27 },
+  { day: '周五', range: [20, 28], median: 24 },
+]`
+
+const STREAM_DATA_CODE = `const data = [
+  { week: 'W1', search: 40, social: 24, direct: 30, ads: 12 },
+  { week: 'W2', search: 46, social: 38, direct: 28, ads: 18 },
+  { week: 'W3', search: 52, social: 60, direct: 31, ads: 34 },
+  { week: 'W4', search: 49, social: 48, direct: 36, ads: 46 },
+  { week: 'W5', search: 58, social: 30, direct: 40, ads: 30 },
+  { week: 'W6', search: 64, social: 26, direct: 38, ads: 16 },
+]
+
+const series = [
+  { dataKey: 'search', label: '搜索' },
+  { dataKey: 'social', label: '社交' },
+  { dataKey: 'direct', label: '直接访问' },
+  { dataKey: 'ads', label: '广告' },
+]`
 
 const demo: ComponentDemoGroup = {
   hero: {
@@ -94,6 +134,8 @@ export function Example() {
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
 
+${TRAFFIC_DATA_CODE}
+
 export function Example() {
   return (
     <AreaChart
@@ -129,6 +171,8 @@ export function Example() {
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
 
+${TRAFFIC_DATA_CODE}
+
 export function Example() {
   return (
     <AreaChart
@@ -157,6 +201,8 @@ export function Example() {
         />
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
+
+${TRAFFIC_DATA_CODE}
 
 export function Example() {
   return (
@@ -192,6 +238,8 @@ export function Example() {
         />
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
+
+${TRAFFIC_DATA_CODE}
 
 export function Example() {
   return (
@@ -233,6 +281,8 @@ export function Example() {
       code: `import { ReferenceArea } from 'recharts'
 import { AreaChart } from '@/components/ui/area-chart'
 
+${TRAFFIC_DATA_CODE}
+
 export function Example() {
   return (
     <AreaChart
@@ -264,6 +314,8 @@ export function Example() {
         />
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
+
+${STREAM_DATA_CODE}
 
 export function Example() {
   return (
@@ -297,6 +349,8 @@ export function Example() {
         />
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
+
+${STREAM_DATA_CODE}
 
 export function Example() {
   return (
@@ -334,6 +388,8 @@ export function Example() {
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
 
+${TEMPERATURE_DATA_CODE}
+
 export function Example() {
   return (
     <AreaChart
@@ -367,6 +423,8 @@ export function Example() {
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
 
+${CASH_DATA_CODE}
+
 export function Example() {
   return (
     <AreaChart
@@ -396,6 +454,8 @@ export function Example() {
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
 
+${LOAD_DATA_CODE}
+
 export function Example() {
   return (
     <AreaChart
@@ -424,6 +484,8 @@ export function Example() {
         />
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
+
+${LOAD_DATA_CODE}
 
 export function Example() {
   return (
@@ -468,6 +530,8 @@ export function Example() {
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
 import { BarChart } from '@/components/ui/bar-chart'
+
+${LOAD_DATA_CODE}
 
 export function Example() {
   return (
@@ -519,6 +583,8 @@ export function Example() {
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
 
+${TRAFFIC_DATA_CODE}
+
 export function Example() {
   return (
     <AreaChart
@@ -558,6 +624,8 @@ export function Example() {
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
 
+${TRAFFIC_DATA_CODE}
+
 export function Example() {
   return (
     <AreaChart
@@ -593,6 +661,8 @@ export function Example() {
         </div>
       ),
       code: `import { AreaChart } from '@/components/ui/area-chart'
+
+${GAP_DATA_CODE}
 
 export function Example() {
   return (

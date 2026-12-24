@@ -1,13 +1,13 @@
 import * as React from 'react'
 import {
-  Copy,
-  DownloadSimple,
-  FolderPlus,
-  Gear,
-  GridFour,
-  ShareNetwork,
-  Sparkle,
-  Trash,
+  CopyIcon,
+  DownloadSimpleIcon,
+  FolderPlusIcon,
+  GearIcon,
+  GridFourIcon,
+  ShareNetworkIcon,
+  SparkleIcon,
+  TrashIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
@@ -40,7 +40,7 @@ function CommandInlineDemo() {
             onSelect={() => toast({ title: '已新建项目', status: 'normal' })}
             keywords={['new', 'project', '创建']}
           >
-            <FolderPlus size={16} weight="duotone" className="text-glaze-n700" />
+            <FolderPlusIcon size={16} weight="duotone" className="text-glaze-n700" />
             <span>新建项目</span>
             <CommandShortcut>⌘N</CommandShortcut>
           </CommandItem>
@@ -48,7 +48,7 @@ function CommandInlineDemo() {
             onSelect={() => toast({ title: '已打开 AI 助手', status: 'info' })}
             keywords={['ai', 'agent', '智能体']}
           >
-            <Sparkle size={16} weight="duotone" className="text-glaze-n700" />
+            <SparkleIcon size={16} weight="duotone" className="text-glaze-n700" />
             <span>打开 AI 助手</span>
             <CommandShortcut>⌘J</CommandShortcut>
           </CommandItem>
@@ -56,7 +56,7 @@ function CommandInlineDemo() {
             onSelect={() => toast({ title: '报表已导出', status: 'normal' })}
             keywords={['export', 'download', '导出']}
           >
-            <DownloadSimple size={16} weight="duotone" className="text-glaze-n700" />
+            <DownloadSimpleIcon size={16} weight="duotone" className="text-glaze-n700" />
             <span>导出报表</span>
             <CommandShortcut>⌘E</CommandShortcut>
           </CommandItem>
@@ -67,12 +67,12 @@ function CommandInlineDemo() {
             onSelect={() => toast({ title: '已打开偏好设置', status: 'info' })}
             keywords={['settings', 'theme', '设置']}
           >
-            <Gear size={16} weight="duotone" className="text-glaze-n700" />
+            <GearIcon size={16} weight="duotone" className="text-glaze-n700" />
             <span>偏好设置</span>
             <CommandShortcut>⌘,</CommandShortcut>
           </CommandItem>
           <CommandItem disabled>
-            <Trash size={16} weight="duotone" className="text-glaze-coral-700" />
+            <TrashIcon size={16} weight="duotone" className="text-glaze-coral-700" />
             <span>清空生产缓存</span>
           </CommandItem>
         </CommandGroup>
@@ -108,7 +108,7 @@ function CommandDialogDemo() {
                     toast({ title: '已打开项目列表', status: 'info' })
                   }}
                 >
-                  <GridFour size={16} weight="duotone" className="text-glaze-n700" />
+                  <GridFourIcon size={16} weight="duotone" className="text-glaze-n700" />
                   <span>打开项目列表</span>
                   <CommandShortcut>G C</CommandShortcut>
                 </CommandItem>
@@ -118,7 +118,7 @@ function CommandDialogDemo() {
                     toast({ title: '已复制邀请链接', status: 'normal' })
                   }}
                 >
-                  <Copy size={16} weight="duotone" className="text-glaze-n700" />
+                  <CopyIcon size={16} weight="duotone" className="text-glaze-n700" />
                   <span>复制邀请链接</span>
                   <CommandShortcut>⌘⇧C</CommandShortcut>
                 </CommandItem>
@@ -131,7 +131,7 @@ function CommandDialogDemo() {
                     toast({ title: '已生成分享链接', status: 'normal' })
                   }}
                 >
-                  <ShareNetwork size={16} weight="duotone" className="text-glaze-n700" />
+                  <ShareNetworkIcon size={16} weight="duotone" className="text-glaze-n700" />
                   <span>分享工作区</span>
                   <CommandShortcut>⌘⇧S</CommandShortcut>
                 </CommandItem>
@@ -187,7 +187,7 @@ function CommandAsyncSoftDemo() {
           <CommandGroup heading="在线节点">
             {results.map((node) => (
               <CommandItem key={node} value={node}>
-                <GridFour size={15} weight="duotone" className="text-glaze-accent-700" />
+                <GridFourIcon size={15} weight="duotone" className="text-glaze-accent-700" />
                 <span className="font-glaze-mono">{node}</span>
               </CommandItem>
             ))}
@@ -202,7 +202,7 @@ const demo: ComponentDemoGroup = {
   hero: {
     surface: 'canvas',
     render: () => <CommandInlineDemo />,
-    code: `import { FolderPlus, Gear, Sparkle } from '@phosphor-icons/react'
+    code: `import { FolderPlusIcon, GearIcon, SparkleIcon } from '@phosphor-icons/react'
 import {
   Command,
   CommandEmpty,
@@ -223,12 +223,12 @@ export function Example() {
         <CommandEmpty>没有匹配的命令</CommandEmpty>
         <CommandGroup heading="快捷操作">
           <CommandItem onSelect={() => console.log('new')}>
-            <FolderPlus size={16} />
+            <FolderPlusIcon size={16} />
             <span>新建项目</span>
             <CommandShortcut>⌘N</CommandShortcut>
           </CommandItem>
           <CommandItem onSelect={() => console.log('ai')}>
-            <Sparkle size={16} />
+            <SparkleIcon size={16} />
             <span>打开 AI 助手</span>
             <CommandShortcut>⌘J</CommandShortcut>
           </CommandItem>
@@ -236,7 +236,7 @@ export function Example() {
         <CommandSeparator />
         <CommandGroup heading="系统设置">
           <CommandItem onSelect={() => console.log('settings')}>
-            <Gear size={16} />
+            <GearIcon size={16} />
             <span>偏好设置</span>
             <CommandShortcut>⌘,</CommandShortcut>
           </CommandItem>

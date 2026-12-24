@@ -1,0 +1,13 @@
+{
+  "code": "W66",
+  "componentName": "FeatureFlagCard",
+  "name": {
+    "zh": "功能开关",
+    "en": "Feature Flag"
+  },
+  "slots": {
+    "zh": "开关名称与环境 · 启用状态 · 放量比例 · 始终开启的人群",
+    "en": "Key and environment · on or off · rollout percentage · segments always on"
+  },
+  "domain": "ops"
+}

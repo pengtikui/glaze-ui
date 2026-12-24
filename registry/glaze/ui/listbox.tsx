@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { ListboxPreview as BaseListbox } from '@base-ui/react/listbox'
-import { Check } from '@phosphor-icons/react'
+import { CheckIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 
 export interface ListboxItemProps extends React.ComponentProps<typeof BaseListbox.Item> {
@@ -33,7 +33,10 @@ export function ListboxLabel({
 export function ListboxList({
   className,
   ...props
-}: Omit<React.ComponentProps<typeof BaseListbox.List>, 'className'> & { className?: string }) {
+}: Omit<React.ComponentProps<typeof BaseListbox.List>, 'className'> & {
+  /** Classes of the list */
+  className?: string
+}) {
   return (
     <BaseListbox.List
       data-slot="listbox-list"
@@ -80,7 +83,7 @@ export function ListboxItem({ className, children, description, ...props }: List
         data-slot="listbox-item-indicator"
         className="shrink-0 text-glaze-accent-700"
       >
-        <Check size={15} weight="bold" />
+        <CheckIcon size={15} weight="bold" />
       </BaseListbox.ItemIndicator>
     </BaseListbox.Item>
   )

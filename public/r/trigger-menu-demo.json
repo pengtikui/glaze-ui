@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trigger-menu-demo",
+  "type": "registry:component",
+  "title": "TriggerMenu examples",
+  "description": "Usage examples for TriggerMenu: basic usage; Pick a command; Grouped; Search on the server.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/ai-prompt-input",
+    "@glaze/hue-tag",
+    "@glaze/style",
+    "@glaze/trigger-menu"
+  ],
+  "categories": [
+    "examples",
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "examples/trigger-menu/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/trigger-menu/usage.tsx",
+      "content": "import {\n  TriggerMenu,\n  TriggerMenuContent,\n  TriggerMenuEmpty,\n  TriggerMenuInput,\n  TriggerMenuItem,\n  TriggerMenuList,\n} from '@/components/ui/trigger-menu'\n\nconst MEMBERS = [\n  { value: 'lin', label: 'Lena', role: 'Product' },\n  { value: 'chen', label: 'Joe', role: 'Design' },\n  { value: 'zhou', label: 'Sam Zhou', role: 'Backend' },\n  { value: 'xu', label: 'Ryan', role: 'QA' },\n]\n\nconst ISSUES = [\n  { value: '1042', label: '1042', role: 'Report export times out' },\n  { value: '1038', label: '1038', role: 'Wrong refund amount' },\n  { value: '1025', label: '1025', role: 'Duplicate search results' },\n]\n\nexport function Example() {\n  return (\n    <TriggerMenu\n      triggers={[\n        { char: '@', items: MEMBERS },\n        { char: '#', items: ISSUES },\n      ]}\n    >\n      <TriggerMenuInput aria-label=\"Comment\" placeholder=\"Type @ to mention someone, # to link a ticket\" />\n      <TriggerMenuContent>\n        <TriggerMenuEmpty>No matching results</TriggerMenuEmpty>\n        <TriggerMenuList>\n          {(item: (typeof MEMBERS)[number]) => (\n            <TriggerMenuItem key={item.value} value={item}>\n              <span className=\"font-medium\">{item.label}</span>\n              <span className=\"ml-auto truncate text-glaze-n600\">{item.role}</span>\n            </TriggerMenuItem>\n          )}\n        </TriggerMenuList>\n      </TriggerMenuContent>\n    </TriggerMenu>\n  )\n}\n"
+    },
+    {
+      "path": "examples/trigger-menu/commands.tsx",
+      "type": "registry:component",
+      "target": "components/examples/trigger-menu/commands.tsx",
+      "content": "import * as React from 'react'\nimport { ListBulletsIcon, TranslateIcon, TrashIcon } from '@phosphor-icons/react'\nimport {\n  AiPromptInput,\n  AiPromptInputSubmit,\n  AiPromptInputTextarea,\n  AiPromptInputToolbar,\n  AiPromptInputTools,\n} from '@/components/ui/ai-prompt-input'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport {\n  TriggerMenu,\n  TriggerMenuContent,\n  TriggerMenuEmpty,\n  TriggerMenuInput,\n  TriggerMenuItem,\n  TriggerMenuList,\n} from '@/components/ui/trigger-menu'\n\nconst COMMANDS = [\n  { value: 'summary', label: 'Summarize', icon: <ListBulletsIcon size={16} /> },\n  { value: 'translate', label: 'Translate', icon: <TranslateIcon size={16} /> },\n  { value: 'clear', label: 'Clear chat', icon: <TrashIcon size={16} /> },\n]\n\nexport function Example() {\n  const [text, setText] = React.useState('')\n  const [command, setCommand] = React.useState<string | null>(null)\n\n  return (\n    <AiPromptInput\n      surface=\"soft\"\n      className=\"max-w-md\"\n      onSubmit={() => {\n        setText('')\n        setCommand(null)\n      }}\n    >\n      <TriggerMenu\n        triggers={[{ char: '/', items: COMMANDS, position: 'line' }]}\n        value={text}\n        onValueChange={setText}\n        itemToInsertText={() => ''}\n        onItemSelect={(item) => setCommand(item.label)}\n      >\n        <TriggerMenuInput\n          aria-label=\"Message\"\n          placeholder=\"Type / to pick a command\"\n          render={<AiPromptInputTextarea />}\n        />\n        <TriggerMenuContent>\n          <TriggerMenuEmpty>No such command</TriggerMenuEmpty>\n          <TriggerMenuList>\n            {(item: (typeof COMMANDS)[number]) => (\n              <TriggerMenuItem key={item.value} value={item}>\n                {item.icon}\n                {item.label}\n              </TriggerMenuItem>\n            )}\n          </TriggerMenuList>\n        </TriggerMenuContent>\n      </TriggerMenu>\n      <AiPromptInputToolbar>\n        <AiPromptInputTools>\n          {command && <HueTag size=\"sm\">{command}</HueTag>}\n        </AiPromptInputTools>\n        <AiPromptInputSubmit disabled={!text.trim() && !command} />\n      </AiPromptInputToolbar>\n    </AiPromptInput>\n  )\n}\n"
+    },
+    {
+      "path": "examples/trigger-menu/groups.tsx",
+      "type": "registry:component",
+      "target": "components/examples/trigger-menu/groups.tsx",
+      "content": "import {\n  TriggerMenu,\n  TriggerMenuCollection,\n  TriggerMenuContent,\n  TriggerMenuEmpty,\n  TriggerMenuGroup,\n  TriggerMenuInput,\n  TriggerMenuItem,\n  TriggerMenuLabel,\n  TriggerMenuList,\n} from '@/components/ui/trigger-menu'\n\nconst TEAMS = [\n  { value: 'Design', items: ['Joe', 'Sue'] },\n  { value: 'Engineering', items: ['Sam Zhou', 'Ryan', 'Henry'] },\n]\n\nexport function Example() {\n  return (\n    <TriggerMenu triggers={[{ char: '@', items: TEAMS }]}>\n      <TriggerMenuInput aria-label=\"Note\" placeholder=\"Type @ to pick a member\" />\n      <TriggerMenuContent>\n        <TriggerMenuEmpty>No matching members</TriggerMenuEmpty>\n        <TriggerMenuList>\n          {(team: (typeof TEAMS)[number]) => (\n            <TriggerMenuGroup key={team.value} items={team.items}>\n              <TriggerMenuLabel>{team.value}</TriggerMenuLabel>\n              <TriggerMenuCollection>\n                {(name: string) => (\n                  <TriggerMenuItem key={name} value={name}>\n                    {name}\n                  </TriggerMenuItem>\n                )}\n              </TriggerMenuCollection>\n            </TriggerMenuGroup>\n          )}\n        </TriggerMenuList>\n      </TriggerMenuContent>\n    </TriggerMenu>\n  )\n}\n"
+    },
+    {
+      "path": "examples/trigger-menu/remote.tsx",
+      "type": "registry:component",
+      "target": "components/examples/trigger-menu/remote.tsx",
+      "content": "import * as React from 'react'\nimport {\n  TriggerMenu,\n  TriggerMenuContent,\n  TriggerMenuEmpty,\n  TriggerMenuInput,\n  TriggerMenuItem,\n  TriggerMenuList,\n  TriggerMenuStatus,\n} from '@/components/ui/trigger-menu'\n\nconst CUSTOMERS = ['Greenfield Market', 'Hillside Books', 'South Wind Coffee', 'South Lane Noodles', 'North Shore Flowers']\n\n/** Stands in for a request to the server. */\nfunction searchCustomers(query: string): Promise<string[]> {\n  return new Promise((resolve) => {\n    const matches = CUSTOMERS.filter((name) => name.toLowerCase().includes(query.toLowerCase()))\n    setTimeout(() => resolve(matches), 500)\n  })\n}\n\nexport function Example() {\n  const [query, setQuery] = React.useState<string | null>(null)\n  const [items, setItems] = React.useState<string[]>([])\n  const [isLoading, setIsLoading] = React.useState(false)\n\n  React.useEffect(() => {\n    if (query === null) return\n    let isCurrent = true\n    setIsLoading(true)\n    searchCustomers(query).then((result) => {\n      if (!isCurrent) return\n      setItems(result)\n      setIsLoading(false)\n    })\n    return () => {\n      isCurrent = false\n    }\n  }, [query])\n\n  return (\n    <TriggerMenu\n      triggers={[{ char: '@', items: isLoading ? [] : items }]}\n      filter={null}\n      onQueryChange={(next) => setQuery(next && next.query)}\n    >\n      <TriggerMenuInput aria-label=\"Follow-up notes\" placeholder=\"Type @ to find a customer\" />\n      <TriggerMenuContent>\n        <TriggerMenuStatus>{isLoading && 'Searching…'}</TriggerMenuStatus>\n        <TriggerMenuEmpty>{!isLoading && 'No such customer'}</TriggerMenuEmpty>\n        <TriggerMenuList>\n          {(name: string) => (\n            <TriggerMenuItem key={name} value={name}>\n              {name}\n            </TriggerMenuItem>\n          )}\n        </TriggerMenuList>\n      </TriggerMenuContent>\n    </TriggerMenu>\n  )\n}\n"
+    }
+  ]
+}

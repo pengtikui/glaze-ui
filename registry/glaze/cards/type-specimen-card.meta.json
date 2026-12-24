@@ -1,0 +1,13 @@
+{
+  "code": "S52",
+  "componentName": "TypeSpecimenCard",
+  "name": {
+    "zh": "字体样张",
+    "en": "Type Specimen"
+  },
+  "slots": {
+    "zh": "大字样 · 字体名 · 字重切换",
+    "en": "Large letters · typeface name · weights"
+  },
+  "domain": "media"
+}

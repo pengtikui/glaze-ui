@@ -1,0 +1,13 @@
+{
+  "code": "F5",
+  "componentName": "PricingPlansCard",
+  "name": {
+    "zh": "定价方案",
+    "en": "Pricing Plans"
+  },
+  "slots": {
+    "zh": "3 栏方案对比 · 推荐高亮",
+    "en": "3-column plan comparison · highlighted recommended tier"
+  },
+  "domain": "commerce"
+}

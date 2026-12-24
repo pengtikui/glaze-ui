@@ -1,11 +1,11 @@
 import * as React from 'react'
 import {
-  TextAlignCenter,
-  TextAlignLeft,
-  TextAlignRight,
-  TextB,
-  TextItalic,
-  TextUnderline,
+  TextAlignCenterIcon,
+  TextAlignLeftIcon,
+  TextAlignRightIcon,
+  TextBIcon,
+  TextItalicIcon,
+  TextUnderlineIcon,
 } from '@phosphor-icons/react'
 import {
   Select,
@@ -42,25 +42,25 @@ function ToolbarRichDemo() {
       <Toolbar className="flex-wrap">
         <ToggleGroup size="sm" multiple value={formats} onValueChange={setFormats} className="bg-transparent p-0">
           <ToggleGroupItem value="bold" aria-label="加粗">
-            <TextB size={15} weight="bold" />
+            <TextBIcon size={15} weight="bold" />
           </ToggleGroupItem>
           <ToggleGroupItem value="italic" aria-label="斜体">
-            <TextItalic size={15} weight="bold" />
+            <TextItalicIcon size={15} weight="bold" />
           </ToggleGroupItem>
           <ToggleGroupItem value="underline" aria-label="下划线">
-            <TextUnderline size={15} weight="bold" />
+            <TextUnderlineIcon size={15} weight="bold" />
           </ToggleGroupItem>
         </ToggleGroup>
         <ToolbarSeparator />
         <ToggleGroup size="sm" value={align} onValueChange={setAlign} className="bg-transparent p-0">
           <ToggleGroupItem value="left" aria-label="左对齐">
-            <TextAlignLeft size={15} />
+            <TextAlignLeftIcon size={15} />
           </ToggleGroupItem>
           <ToggleGroupItem value="center" aria-label="居中">
-            <TextAlignCenter size={15} />
+            <TextAlignCenterIcon size={15} />
           </ToggleGroupItem>
           <ToggleGroupItem value="right" aria-label="右对齐">
-            <TextAlignRight size={15} />
+            <TextAlignRightIcon size={15} />
           </ToggleGroupItem>
         </ToggleGroup>
         <ToolbarSeparator />
@@ -88,24 +88,24 @@ const demo: ComponentDemoGroup = {
     render: () => (
       <Toolbar>
         <ToolbarGroup>
-          <ToolbarButton aria-label="加粗"><TextB size={16} weight="bold" /></ToolbarButton>
-          <ToolbarButton aria-label="斜体"><TextItalic size={16} weight="bold" /></ToolbarButton>
-          <ToolbarButton aria-label="下划线"><TextUnderline size={16} weight="bold" /></ToolbarButton>
+          <ToolbarButton aria-label="加粗"><TextBIcon size={16} weight="bold" /></ToolbarButton>
+          <ToolbarButton aria-label="斜体"><TextItalicIcon size={16} weight="bold" /></ToolbarButton>
+          <ToolbarButton aria-label="下划线"><TextUnderlineIcon size={16} weight="bold" /></ToolbarButton>
         </ToolbarGroup>
         <ToolbarSeparator />
         <ToolbarLink href="#preview" onClick={(e) => e.preventDefault()}>帮助</ToolbarLink>
       </Toolbar>
     ),
-    code: `import { TextB, TextItalic, TextUnderline } from '@phosphor-icons/react'
+    code: `import { TextBIcon, TextItalicIcon, TextUnderlineIcon } from '@phosphor-icons/react'
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarLink, ToolbarSeparator } from '@/components/ui/toolbar'
 
 export function Example() {
   return (
     <Toolbar>
       <ToolbarGroup>
-        <ToolbarButton aria-label="加粗"><TextB size={16} weight="bold" /></ToolbarButton>
-        <ToolbarButton aria-label="斜体"><TextItalic size={16} weight="bold" /></ToolbarButton>
-        <ToolbarButton aria-label="下划线"><TextUnderline size={16} weight="bold" /></ToolbarButton>
+        <ToolbarButton aria-label="加粗"><TextBIcon size={16} weight="bold" /></ToolbarButton>
+        <ToolbarButton aria-label="斜体"><TextItalicIcon size={16} weight="bold" /></ToolbarButton>
+        <ToolbarButton aria-label="下划线"><TextUnderlineIcon size={16} weight="bold" /></ToolbarButton>
       </ToolbarGroup>
       <ToolbarSeparator />
       <ToolbarLink href="#docs">帮助</ToolbarLink>
@@ -119,7 +119,7 @@ export function Example() {
       title: '编辑器工具栏',
       render: () => <ToolbarRichDemo />,
       code: `import * as React from 'react'
-import { TextB, TextItalic } from '@phosphor-icons/react'
+import { TextBIcon, TextItalicIcon } from '@phosphor-icons/react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Toolbar, ToolbarSeparator } from '@/components/ui/toolbar'
@@ -135,8 +135,8 @@ export function Example() {
   return (
     <Toolbar>
       <ToggleGroup size="sm" multiple value={formats} onValueChange={setFormats} className="bg-transparent p-0">
-        <ToggleGroupItem value="bold" aria-label="加粗"><TextB size={15} /></ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="斜体"><TextItalic size={15} /></ToggleGroupItem>
+        <ToggleGroupItem value="bold" aria-label="加粗"><TextBIcon size={15} /></ToggleGroupItem>
+        <ToggleGroupItem value="italic" aria-label="斜体"><TextItalicIcon size={15} /></ToggleGroupItem>
       </ToggleGroup>
       <ToolbarSeparator />
       <Select items={FONT_SIZES} value={fontSize} onValueChange={(v) => v && setFontSize(v)}>
@@ -199,13 +199,13 @@ export function Example() {
             <ToolbarButton>刷新</ToolbarButton>
           </Toolbar>
           <Toolbar orientation="vertical" className="flex-col rounded-inner">
-            <ToolbarButton aria-label="加粗"><TextB size={15} weight="bold" /></ToolbarButton>
-            <ToolbarButton aria-label="斜体"><TextItalic size={15} weight="bold" /></ToolbarButton>
-            <ToolbarButton aria-label="下划线"><TextUnderline size={15} weight="bold" /></ToolbarButton>
+            <ToolbarButton aria-label="加粗"><TextBIcon size={15} weight="bold" /></ToolbarButton>
+            <ToolbarButton aria-label="斜体"><TextItalicIcon size={15} weight="bold" /></ToolbarButton>
+            <ToolbarButton aria-label="下划线"><TextUnderlineIcon size={15} weight="bold" /></ToolbarButton>
           </Toolbar>
         </div>
       ),
-      code: `import { TextB, TextItalic, TextUnderline } from '@phosphor-icons/react'
+      code: `import { TextBIcon, TextItalicIcon, TextUnderlineIcon } from '@phosphor-icons/react'
 import { Toolbar, ToolbarButton, ToolbarInput, ToolbarSeparator } from '@/components/ui/toolbar'
 
 export function Example() {
@@ -217,9 +217,9 @@ export function Example() {
         <ToolbarButton>刷新</ToolbarButton>
       </Toolbar>
       <Toolbar orientation="vertical" className="flex-col rounded-inner">
-        <ToolbarButton aria-label="加粗"><TextB size={15} /></ToolbarButton>
-        <ToolbarButton aria-label="斜体"><TextItalic size={15} /></ToolbarButton>
-        <ToolbarButton aria-label="下划线"><TextUnderline size={15} /></ToolbarButton>
+        <ToolbarButton aria-label="加粗"><TextBIcon size={15} /></ToolbarButton>
+        <ToolbarButton aria-label="斜体"><TextItalicIcon size={15} /></ToolbarButton>
+        <ToolbarButton aria-label="下划线"><TextUnderlineIcon size={15} /></ToolbarButton>
       </Toolbar>
     </div>
   )

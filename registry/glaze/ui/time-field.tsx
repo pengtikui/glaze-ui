@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Input as BaseInput } from '@base-ui/react/input'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { X } from '@phosphor-icons/react'
+import { XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { InputGroup, InputGroupButton, type InputSize, type InputSurface } from '@/components/ui/input'
 import { useMergedRefs } from '@/lib/controllable'
@@ -29,8 +29,11 @@ export interface TimeFieldProps
   locale?: string
   /** Identifies the field when a form is submitted */
   name?: string
+  /** Disables the field */
   disabled?: boolean
+  /** Makes the value read-only */
   readOnly?: boolean
+  /** Requires a value before the form can be submitted */
   required?: boolean
   /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
@@ -89,7 +92,7 @@ function parseTime(value: string | null | undefined): TimeParts {
   }
 }
 
-/** Reads pasted or dictated text such as `9:30`, `0930`, `09:30:15`, `3:30 PM` or `下午3:30`. */
+/** Reads pasted or dictated text such as `9:30`, `0930`, `09:30:15`, `3:30 PM`, or the Chinese am and pm forms. */
 function parsePastedTime(text: string): TimeParts | null {
   const normalized = text.normalize('NFKC').trim()
   const match =
@@ -689,7 +692,7 @@ export function TimeFieldClear({
         props,
       )}
     >
-      {children ?? <X size={14} weight="bold" />}
+      {children ?? <XIcon size={14} weight="bold" />}
     </InputGroupButton>
   )
 }

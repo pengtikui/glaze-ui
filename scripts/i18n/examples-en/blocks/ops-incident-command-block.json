@@ -48,5 +48,6 @@
   "故障记录": "Incidents",
   "实时诊断日志": "Live logs",
   "诊断日志已清空": "Logs cleared",
-  "yunfan": "cloudsail"
+  "yunfan": "cloudsail",
+  "近 24 小时": "Last 24h"
 }

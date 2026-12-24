@@ -1,0 +1,13 @@
+{
+  "code": "W8",
+  "componentName": "AlertBannerCard",
+  "name": {
+    "zh": "告警横幅",
+    "en": "Alert Banner"
+  },
+  "slots": {
+    "zh": "标题 · 说明 · 动作按钮",
+    "en": "Title · description · action button"
+  },
+  "domain": "ops"
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control-demo",
+  "type": "registry:component",
+  "title": "SegmentedControl examples",
+  "description": "Usage examples for SegmentedControl: basic usage; Icons and badges; Tile sizes; Dark background; Composable API; Uncontrolled and disabled items.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/segmented-control"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/segmented-control/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/segmented-control/usage.tsx",
+      "content": "import * as React from 'react'\nimport { SegmentedControl } from '@/components/ui/segmented-control'\n\nexport function Example() {\n  const [range, setRange] = React.useState<'day' | 'week' | 'month'>('week')\n  return (\n    <SegmentedControl\n      value={range}\n      onValueChange={setRange}\n      options={[\n        { value: 'day', label: 'Today' },\n        { value: 'week', label: 'Last 7 days' },\n        { value: 'month', label: 'This month' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/segmented-control/icons-and-badges.tsx",
+      "type": "registry:component",
+      "target": "components/examples/segmented-control/icons-and-badges.tsx",
+      "content": "import * as React from 'react'\nimport { ChartBarIcon, ListBulletsIcon, SquaresFourIcon } from '@phosphor-icons/react'\nimport { SegmentedControl } from '@/components/ui/segmented-control'\n\nexport function Example() {\n  const [view, setView] = React.useState<'bento' | 'list' | 'chart'>('bento')\n  return (\n    <SegmentedControl\n      value={view}\n      onValueChange={setView}\n      options={[\n        { value: 'bento', label: 'Grid', icon: <SquaresFourIcon size={15} weight=\"bold\" /> },\n        { value: 'list', label: 'List', icon: <ListBulletsIcon size={15} weight=\"bold\" />, badge: 12 },\n        { value: 'chart', label: 'Trends', icon: <ChartBarIcon size={15} weight=\"bold\" />, badge: 'New' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/segmented-control/sizes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/segmented-control/sizes.tsx",
+      "content": "import * as React from 'react'\nimport { SegmentedControl } from '@/components/ui/segmented-control'\n\nexport function Example() {\n  const [v, setV] = React.useState('all')\n  const options = [\n    { value: 'all', label: 'All nodes' },\n    { value: 'online', label: 'Online' },\n    { value: 'alert', label: 'Alerts' },\n  ]\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <SegmentedControl size=\"sm\" value={v} onValueChange={setV} options={options} />\n      <SegmentedControl size=\"md\" value={v} onValueChange={setV} options={options} />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/segmented-control/dark-mode.tsx",
+      "type": "registry:component",
+      "target": "components/examples/segmented-control/dark-mode.tsx",
+      "content": "import * as React from 'react'\nimport { SegmentedControl } from '@/components/ui/segmented-control'\n\nexport function Example() {\n  const [tab, setTab] = React.useState<'realtime' | 'history' | 'forecast'>('realtime')\n  return (\n    <SegmentedControl\n      dark\n      value={tab}\n      onValueChange={setTab}\n      options={[\n        { value: 'realtime', label: 'Live traffic' },\n        { value: 'history', label: 'Replay' },\n        { value: 'forecast', label: 'Forecast', badge: 'AI' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/segmented-control/composition.tsx",
+      "type": "registry:component",
+      "target": "components/examples/segmented-control/composition.tsx",
+      "content": "import * as React from 'react'\nimport {\n  SegmentedControl,\n  SegmentedControlBadge,\n  SegmentedControlItem,\n} from '@/components/ui/segmented-control'\n\nexport function Example() {\n  const [status, setStatus] = React.useState('open')\n  return (\n    <SegmentedControl\n      value={status}\n      onValueChange={setStatus}\n      aria-label=\"Ticket status\"\n      className=\"w-full max-w-96 [&_[data-slot=segmented-control-item]]:flex-1\"\n    >\n      <SegmentedControlItem value=\"open\">\n        Open\n        <SegmentedControlBadge>8</SegmentedControlBadge>\n      </SegmentedControlItem>\n      <SegmentedControlItem value=\"pending\">Awaiting reply</SegmentedControlItem>\n      <SegmentedControlItem value=\"closed\">Closed</SegmentedControlItem>\n    </SegmentedControl>\n  )\n}\n"
+    },
+    {
+      "path": "examples/segmented-control/uncontrolled-disabled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/segmented-control/uncontrolled-disabled.tsx",
+      "content": "import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control'\n\nexport function Example() {\n  return (\n    <SegmentedControl defaultValue=\"standard\" aria-label=\"Billing plan\">\n      <SegmentedControlItem value=\"standard\">Standard</SegmentedControlItem>\n      <SegmentedControlItem value=\"pro\">Pro</SegmentedControlItem>\n      <SegmentedControlItem value=\"dedicated\" disabled>Dedicated</SegmentedControlItem>\n    </SegmentedControl>\n  )\n}\n"
+    }
+  ]
+}

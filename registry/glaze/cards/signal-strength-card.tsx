@@ -1,20 +1,25 @@
-import { WifiHigh } from '@phosphor-icons/react'
+import { WifiHighIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
 export interface SignalStrengthCardProps extends CardTileProps {
+  /** Name of the wireless network */
   ssid: string
-  bars?: number
+  /** Number of lit signal bars, from 0 to 4 */
+  bars: number
+  /** Latency with its unit, e.g. 12 ms */
   latency: string
+  /** Line under the network name, such as the frequency band */
   band: string
+  /** Card background */
   tone?: TileTone
 }
 
 export function SignalStrengthCard({
   ssid,
-  bars = 4,
+  bars,
   latency,
   band,
   tone = 'white',
@@ -26,15 +31,15 @@ export function SignalStrengthCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="signal-strength-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+        <span className="text-sm font-medium" style={{ color: theme.soft }}>
           无线网络
         </span>
-        <WifiHigh size={18} weight="bold" style={{ color: theme.accent }} />
+        <WifiHighIcon size={18} weight="bold" style={{ color: theme.accent }} />
       </div>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <div className="truncate font-glaze-display text-[22px] font-semibold">{ssid}</div>
-          <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+          <div className="truncate font-glaze-display text-xl font-semibold">{ssid}</div>
+          <div className="truncate text-xs" style={{ color: theme.soft }}>
             {band}
           </div>
         </div>
@@ -51,7 +56,7 @@ export function SignalStrengthCard({
           ))}
         </div>
       </div>
-      <div className="flex items-center gap-1.5 text-[12px]" style={{ color: theme.soft }}>
+      <div className="flex items-center gap-1.5 text-xs" style={{ color: theme.soft }}>
         <StatusDot status="normal" size="sm" />
         <span>延迟 {latency}</span>
       </div>

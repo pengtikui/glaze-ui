@@ -1,0 +1,33 @@
+{
+  "slug": "factory-board",
+  "exportName": "FactoryBoardPage",
+  "index": "39",
+  "title": {
+    "zh": "车间大屏",
+    "en": "Factory Wall Board"
+  },
+  "badge": "LINE.LIVE",
+  "tone": "sky",
+  "colorMode": "harmonious",
+  "palette": "mineral-cool",
+  "category": "ops",
+  "fullBleed": true,
+  "description": {
+    "zh": "挂在产线旁的大屏：产量、工位与呼叫。",
+    "en": "A wall display beside the line: output, stations, and help calls."
+  },
+  "highlights": [
+    {
+      "zh": "大字号产量与差额，远处能看清",
+      "en": "Output and gap in type you can read from afar"
+    },
+    {
+      "zh": "点工位呼叫，传送带随之停下",
+      "en": "Touch a station to call for help and stop the belt"
+    },
+    {
+      "zh": "每小时产量对比目标线",
+      "en": "Hourly output against the target line"
+    }
+  ]
+}

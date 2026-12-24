@@ -1,19 +1,26 @@
 import * as React from 'react'
 import RotateCwIcon from 'kubai-icons-react/icons/rotate-cw'
-import { cn } from 'cn'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Switch } from '@/components/ui/switch'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface SwitchCardProps extends CardTileProps {
+  /** Name of the setting, also the accessible label of the switch */
   title: string
+  /** Line under the name */
   description: string
+  /** Whether the switch is on, for controlled use */
   checked?: boolean
+  /** Whether the switch is on at first, for uncontrolled use */
   defaultChecked?: boolean
+  /** Called with the new state when the switch is toggled */
   onCheckedChange?: (checked: boolean) => void
+  /** Icon above the text; a rotate icon when omitted */
   icon?: React.ReactNode
+  /** Color of the icon and the switch */
   iconHue?: Hue
+  /** Card background */
   tone?: TileTone
 }
 
@@ -44,8 +51,8 @@ export function SwitchCard({
         />
       </span>
       <span className="flex flex-col gap-0.5">
-        <span className="text-[17px] font-bold">{title}</span>
-        <span className="text-[14px]" style={{ color: theme.soft }}>
+        <span className="text-base font-semibold">{title}</span>
+        <span className="text-sm" style={{ color: theme.soft }}>
           {description}
         </span>
       </span>

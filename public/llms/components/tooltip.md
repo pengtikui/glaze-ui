@@ -2,18 +2,126 @@
 
 > Brief label displayed on hover or focus.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/tooltip`
+- Import from: `@/components/ui/tooltip`
+- Exports: `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`
+- Built on: `@base-ui/react/tooltip` ([Base UI docs](https://base-ui.com/react/components/tooltip.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/tooltip.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/tooltip-demo.json
 
-```bash
-npx shadcn@latest add @glaze/tooltip
+## Usage
+
+```tsx
+import { CopyIcon, GearIcon } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <Tooltip>
+        <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="Copy"><CopyIcon size={16} /></Button>} />
+        <TooltipContent>Copy</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="Settings"><GearIcon size={16} /></Button>} />
+        <TooltipContent side="bottom">Settings</TooltipContent>
+      </Tooltip>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/tooltip.json`
-- **Import Path**: `@/components/ui/tooltip`
-- **Exports**: `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`
-- **Base UI Primitive**: `@base-ui/react/tooltip` ([Base UI Docs](https://base-ui.com/react/components/tooltip))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Sides and delay
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+
+export function Example() {
+  return (
+    <div className="flex gap-2">
+      <Tooltip>
+        <TooltipTrigger render={<Button size="sm">Top</Button>} />
+        <TooltipContent side="top">Top tooltip</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger render={<Button size="sm">Right</Button>} />
+        <TooltipContent side="right">Right tooltip</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger render={<Button size="sm">Bottom</Button>} />
+        <TooltipContent side="bottom">Bottom tooltip</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger render={<Button size="sm">Left</Button>} />
+        <TooltipContent side="left">Left tooltip</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger render={<Button size="sm">No delay</Button>} delay={0} />
+        <TooltipContent>Data refreshes every 5 min</TooltipContent>
+      </Tooltip>
+    </div>
+  )
+}
+```
+
+### Keyboard shortcuts
+
+The tooltip only displays the keys. Bind the shortcut in your app.
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+
+export function Example() {
+  return (
+    <Tooltip>
+      <TooltipTrigger render={<Button>Search</Button>} />
+      <TooltipContent>
+        <span className="inline-flex items-center gap-2">
+          <span>Command palette</span>
+          <kbd className="rounded bg-glaze-on-inverse/20 px-1.5 py-0.5 text-2xs">⌘K</kbd>
+        </span>
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+```
+
+### TooltipProvider group delay
+
+Set a shared delay on TooltipProvider; moving between adjacent triggers after the first opens switches immediately.
+
+```tsx
+import { CopyIcon, GearIcon, TrashIcon } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+
+export function Example() {
+  return (
+    <TooltipProvider delay={300}>
+      <div className="flex items-center gap-2">
+        <Tooltip>
+          <TooltipTrigger render={<Button size="icon" variant="secondary"><CopyIcon size={16} /></Button>} />
+          <TooltipContent align="start" sideOffset={10}>Copy link</TooltipContent>
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger render={<Button size="icon" variant="secondary"><GearIcon size={16} /></Button>} />
+          <TooltipContent sideOffset={10}>Preferences</TooltipContent>
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger render={<Button size="icon" variant="secondary"><TrashIcon size={16} /></Button>} />
+          <TooltipContent align="end" sideOffset={10}>Delete record</TooltipContent>
+        </Tooltip>
+      </div>
+    </TooltipProvider>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -22,8 +130,8 @@ npx shadcn@latest add @glaze/tooltip
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Popover](/llms/components/popover.md) | Interactive content with buttons, links, or form controls |
-| [PreviewCard](/llms/components/preview-card.md) | Rich hover preview cards |
+| [Popover](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/popover.md) | Interactive content with buttons, links, or form controls |
+| [PreviewCard](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/preview-card.md) | Rich hover preview cards |
 
 ## Keyboard & Reduced Motion
 
@@ -38,32 +146,21 @@ npx shadcn@latest add @glaze/tooltip
 
 ### TooltipProvider
 
-Extends: `React.ComponentProps<typeof BaseTooltip.Provider>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Tooltip.Provider](https://base-ui.com/react/components/tooltip.md).
 
 ### Tooltip
 
-Extends: `React.ComponentProps<typeof BaseTooltip.Root>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Tooltip.Root](https://base-ui.com/react/components/tooltip.md).
 
 ### TooltipTrigger
 
-Extends: `React.ComponentProps<typeof BaseTooltip.Trigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Tooltip.Trigger](https://base-ui.com/react/components/tooltip.md).
 
 ### TooltipContent
 
-Extends: `React.ComponentProps<typeof BaseTooltip.Popup>, Pick<
-      TooltipPositionerProps,
-      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor' | 'collisionPadding' | 'sticky'
-    >`
+Also takes the props of [Base UI Tooltip.Popup](https://base-ui.com/react/components/tooltip.md), `TooltipPositioner` (this page). Narrowed as `React.ComponentProps<typeof BaseTooltip.Popup>, Pick< TooltipPositionerProps, 'side' \| 'sideOffset' \| 'align' \| 'alignOffset' \| 'anchor' \| 'collisionPadding' \| 'sticky' >`.
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -73,79 +170,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--transform-origin`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'
-import { cn } from 'cn'
-import { POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
-
-type TooltipPositionerProps = React.ComponentProps<typeof BaseTooltip.Positioner>
-
-export interface TooltipContentProps
-  extends React.ComponentProps<typeof BaseTooltip.Popup>,
-    Pick<
-      TooltipPositionerProps,
-      'side' | 'sideOffset' | 'align' | 'alignOffset' | 'anchor' | 'collisionPadding' | 'sticky'
-    > {}
-
-/** Place at the app root to share a hover delay (180ms by default). */
-export function TooltipProvider({
-  delay = 180,
-  ...props
-}: React.ComponentProps<typeof BaseTooltip.Provider>) {
-  return <BaseTooltip.Provider delay={delay} {...props} />
-}
-
-export function Tooltip(props: React.ComponentProps<typeof BaseTooltip.Root>) {
-  return <BaseTooltip.Root {...props} />
-}
-
-export function TooltipTrigger(props: React.ComponentProps<typeof BaseTooltip.Trigger>) {
-  return (
-    <PopupTriggerScope>
-      <BaseTooltip.Trigger data-slot="tooltip-trigger" {...props} />
-    </PopupTriggerScope>
-  )
-}
-
-/** Tooltip popup; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */
-export function TooltipContent({
-  className,
-  side = 'top',
-  sideOffset = 8,
-  align,
-  alignOffset,
-  anchor,
-  collisionPadding,
-  sticky,
-  ...props
-}: TooltipContentProps) {
-  return (
-    <BaseTooltip.Portal>
-      <BaseTooltip.Positioner
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        anchor={anchor}
-        collisionPadding={collisionPadding}
-        sticky={sticky}
-        className="z-50"
-      >
-        <BaseTooltip.Popup
-          data-slot="tooltip-content"
-          className={cn(
-            POPUP_TRANSITION_CLASS,
-            'rounded-item bg-glaze-inverse px-3 py-1.5 text-xs font-medium text-glaze-on-inverse shadow-glaze-overlay',
-            className,
-          )}
-          {...props}
-        />
-      </BaseTooltip.Positioner>
-    </BaseTooltip.Portal>
-  )
-}
-```

@@ -1,0 +1,33 @@
+{
+  "slug": "checkout",
+  "exportName": "CheckoutPage",
+  "index": "23",
+  "title": {
+    "zh": "结算",
+    "en": "Checkout"
+  },
+  "badge": "SHOP.PAY",
+  "tone": "peach",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "commerce",
+  "fullBleed": true,
+  "description": {
+    "zh": "地址、配送、支付与订单明细。",
+    "en": "Address, shipping, payment, and order summary."
+  },
+  "highlights": [
+    {
+      "zh": "配送与优惠券实时改变应付金额",
+      "en": "Shipping and coupons update the total"
+    },
+    {
+      "zh": "银行卡格式校验",
+      "en": "Bank card validation"
+    },
+    {
+      "zh": "付款后显示配送进度",
+      "en": "Delivery progress after payment"
+    }
+  ]
+}

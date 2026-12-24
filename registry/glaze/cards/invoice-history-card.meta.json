@@ -1,0 +1,13 @@
+{
+  "code": "T22",
+  "componentName": "InvoiceHistoryCard",
+  "name": {
+    "zh": "账单发票",
+    "en": "Invoice History"
+  },
+  "slots": {
+    "zh": "账期 · 金额 · 支付状态胶囊 · 下载发票",
+    "en": "Billing period · amount · payment status pill · invoice download"
+  },
+  "domain": "commerce"
+}

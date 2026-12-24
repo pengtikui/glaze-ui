@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-chain-of-thought-demo",
+  "type": "registry:component",
+  "title": "AiChainOfThought examples",
+  "description": "Usage examples for AiChainOfThought: basic usage; Step statuses and custom icons.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/ai-chain-of-thought",
+    "@glaze/hue-tag"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-chain-of-thought/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-chain-of-thought/usage.tsx",
+      "content": "import {\n  AiChainOfThought,\n  AiChainOfThoughtContent,\n  AiChainOfThoughtHeader,\n  AiChainOfThoughtSearchResult,\n  AiChainOfThoughtSearchResults,\n  AiChainOfThoughtStep,\n} from '@/components/ui/ai-chain-of-thought'\nimport { HueTag } from '@/components/ui/hue-tag'\n\nexport function Example() {\n  return (\n    <AiChainOfThought defaultOpen>\n      <AiChainOfThoughtHeader badge={<HueTag size=\"xs\">3 steps</HueTag>}>\n        Debug slow orders API\n      </AiChainOfThoughtHeader>\n      <AiChainOfThoughtContent>\n        <AiChainOfThoughtStep label=\"Query latency metrics for the last 7 days\" duration=\"120ms\" status=\"complete\" />\n        <AiChainOfThoughtStep label=\"Read composite index docs\" duration=\"340ms\" status=\"complete\">\n          <AiChainOfThoughtSearchResults>\n            <AiChainOfThoughtSearchResult href=\"https://www.postgresql.org/docs/current/indexes-multicolumn.html\">\n              postgresql.org/docs/indexes-multicolumn\n            </AiChainOfThoughtSearchResult>\n          </AiChainOfThoughtSearchResults>\n        </AiChainOfThoughtStep>\n        <AiChainOfThoughtStep label=\"Verify the new index on staging\" status=\"active\" />\n      </AiChainOfThoughtContent>\n    </AiChainOfThought>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-chain-of-thought/step-statuses-and-icon.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-chain-of-thought/step-statuses-and-icon.tsx",
+      "content": "import { DatabaseIcon } from '@phosphor-icons/react'\nimport {\n  AiChainOfThought,\n  AiChainOfThoughtContent,\n  AiChainOfThoughtHeader,\n  AiChainOfThoughtStep,\n} from '@/components/ui/ai-chain-of-thought'\n\nexport function Example() {\n  return (\n    <AiChainOfThought defaultOpen>\n      <AiChainOfThoughtHeader>Staging regression check</AiChainOfThoughtHeader>\n      <AiChainOfThoughtContent>\n        <AiChainOfThoughtStep label=\"Pull latest container image\" status=\"complete\" icon={<DatabaseIcon size={13} />} />\n        <AiChainOfThoughtStep label=\"Run connection pool health check\" description=\"Connection timed out\" status=\"error\" />\n        <AiChainOfThoughtStep label=\"Retry on backup read replica\" status=\"active\" />\n        <AiChainOfThoughtStep label=\"Summarize check report\" status=\"pending\" />\n      </AiChainOfThoughtContent>\n    </AiChainOfThought>\n  )\n}\n"
+    }
+  ]
+}

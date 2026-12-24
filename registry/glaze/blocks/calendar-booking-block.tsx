@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { format } from 'date-fns'
-import { Clock, VideoCamera } from '@phosphor-icons/react'
+import { ClockIcon, VideoCameraIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import CalendarCheckIcon from 'kubai-icons-react/icons/calendar-check'
 import { Button } from '@/components/ui/button'
@@ -158,15 +158,15 @@ export function CalendarBookingBlock({
             </HueTag>
             <StatusPill status="normal" size="sm">本周可约</StatusPill>
           </div>
-          <h3 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+          <h3 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
             {heading}
           </h3>
           {subtitle && (
-            <p className="m-0 text-[14px] leading-[20px] text-glaze-n600">{subtitle}</p>
+            <p className="m-0 text-sm leading-5 text-glaze-n600">{subtitle}</p>
           )}
-          <div className="flex flex-wrap items-center gap-3 text-[14px] leading-[20px] text-glaze-n700">
+          <div className="flex flex-wrap items-center gap-3 text-sm leading-5 text-glaze-n700">
             <span className="inline-flex items-center gap-1">
-              <VideoCamera size={14} weight="bold" />
+              <VideoCameraIcon size={14} weight="bold" />
               {durationLabel}
             </span>
             <span>主讲：{hostName}</span>
@@ -191,11 +191,11 @@ export function CalendarBookingBlock({
 
       <Tile tone="white" className="min-w-0 justify-start gap-4 p-6 lg:col-span-3">
         <div className="flex items-center justify-between">
-          <span className="text-[17px] leading-[24px] font-bold text-glaze-n900">
+          <span className="text-base leading-6 font-semibold text-glaze-n900">
             选择时段
           </span>
-          <span className="inline-flex items-center gap-1 text-[12px] leading-[16px] text-glaze-n600">
-            <Clock size={14} />
+          <span className="inline-flex items-center gap-1 text-xs leading-4 text-glaze-n600">
+            <ClockIcon size={14} />
             {timezoneLabel}
           </span>
         </div>
@@ -212,14 +212,14 @@ export function CalendarBookingBlock({
                     setSelectedSlot(slot)
                     setConfirmed(false)
                   }}
-                  className={`flex h-10 w-full cursor-pointer items-center justify-between rounded-full border-0 px-4 text-[14px] leading-[20px] font-bold tabular-nums transition-colors ${PRESS_CLASS}`}
+                  className={`glaze-hit-area flex h-10 w-full cursor-pointer items-center justify-between rounded-full border-0 px-4 text-sm leading-5 font-semibold tabular-nums transition-colors ${PRESS_CLASS}`}
                   style={{
                     backgroundColor: active ? 'var(--glaze-sky-900)' : 'var(--glaze-n25)',
                     color: active ? 'var(--glaze-on-inverse)' : 'var(--glaze-n900)',
                   }}
                 >
                   <span>{slot}</span>
-                  <span className="text-[12px] leading-[16px] font-medium opacity-75">
+                  <span className="text-xs leading-4 font-medium opacity-75">
                     {active ? '已选' : '可约'}
                   </span>
                 </button>
@@ -231,10 +231,10 @@ export function CalendarBookingBlock({
 
       <Tile tone="sky" className="min-w-0 justify-between gap-4 p-6 lg:col-span-4">
         <div>
-          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+          <span className="font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
             参会信息
           </span>
-          <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-sky-700">
+          <p className="m-0 mt-1 text-sm leading-5 text-glaze-sky-700">
             已选：{selectedDate ? format(selectedDate, 'yyyy 年 MM 月 dd 日') : '请选择日期'} ·{' '}
             {selectedSlot}
           </p>
@@ -243,10 +243,10 @@ export function CalendarBookingBlock({
         {confirmed ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-inner glaze-glass-60 p-6 text-center">
             <FeatureIcon hue="mint" surface="none" size="md"><CalendarCheckIcon /></FeatureIcon>
-            <div className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+            <div className="font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
               预约成功
             </div>
-            <p className="m-0 text-[14px] leading-[20px] text-glaze-n700">
+            <p className="m-0 text-sm leading-5 text-glaze-n700">
               会议链接已发到你的邮箱
             </p>
             <Button variant="secondary" size="sm" onClick={() => setConfirmed(false)}>

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Coin, Eye, Gift, Heart, PaperPlaneTilt, ShoppingBag, Smiley, X } from '@phosphor-icons/react'
+import { CoinIcon, EyeIcon, GiftIcon, HeartIcon, PaperPlaneTiltIcon, ShoppingBagIcon, SmileyIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -11,31 +11,65 @@ import {
   EmojiPickerSearch,
 } from '@/components/ui/emoji-picker'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import { SCENES } from '@/lib/scenes'
 import type { Hue } from '@/lib/tokens'
 
 export interface SocialLiveRoomBlockProps extends Omit<React.ComponentProps<'section'>, 'title'> {
+  /** Stream title over the video */
   title?: string
+  /** Streamer shown in the top bar: name, avatar color and follower count as text */
   host?: { name: string; hue: Hue; followers: string }
   /** Still or poster of the stream */
   cover?: string
   /** Video shown in place of the cover, such as a `<video>` */
   stream?: React.ReactNode
+  /** People watching now */
   viewers?: number
+  /** Product pinned over the stream; a new stock number replaces the count kept after purchases */
   product?: LiveProduct
+  /** Gifts in the bar under the stream */
   gifts?: LiveGift[]
+  /** Chat messages, oldest first; pass it together with onMessagesChange to control the chat */
+  messages?: LiveMessage[]
+  /** Messages the chat starts with when it manages the list itself */
   defaultMessages?: LiveMessage[]
+  /** Called with the next list when the viewer sends a message or an incoming one arrives */
+  onMessagesChange?: (messages: LiveMessage[], eventDetails: SocialLiveRoomBlockChangeEventDetails) => void
   /** Messages that keep coming in, one every few seconds; an empty list turns them off */
   incoming?: LiveMessage[]
+  /** Coins the viewer has; pass it together with onCoinsChange to control the balance */
+  coins?: number
   /** Coins the viewer has at first */
   defaultCoins?: number
+  /** Called with the balance left when a gift is sent */
+  onCoinsChange?: (coins: number, eventDetails: SocialLiveRoomBlockChangeEventDetails) => void
+  /** Like count; pass it together with onLikesChange to control it */
+  likes?: number
+  /** Like count the room starts with when it keeps the count itself */
+  defaultLikes?: number
+  /** Called with the next count when the viewer taps the like button */
+  onLikesChange?: (likes: number, eventDetails: SocialLiveRoomBlockChangeEventDetails) => void
+  /** Whether the viewer follows the host; pass it together with onFollowingChange to control it */
+  following?: boolean
+  /** Whether the viewer follows the host at first */
+  defaultFollowing?: boolean
+  /** Called with the next state when the follow button is pressed */
+  onFollowingChange?: (following: boolean, eventDetails: SocialLiveRoomBlockChangeEventDetails) => void
+  /** Called with the text when the viewer sends a chat message */
   onMessageSend?: (text: string) => void
+  /** Called with the gift when the viewer sends one */
   onGiftSend?: (gift: LiveGift) => void
+  /** Called with the pinned product when Buy is pressed */
   onProductBuy?: (product: LiveProduct) => void
 }
 
+export type SocialLiveRoomBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
+
 export interface LiveMessage {
+  /** Sender name */
   user: string
+  /** Color of the sender name */
   hue: Hue
   text: string
 }
@@ -44,13 +78,17 @@ export interface LiveGift {
   id: string
   name: string
   emoji: string
+  /** Price in coins */
   coins: number
 }
 
 export interface LiveProduct {
   name: string
+  /** Image URL */
   image: string
+  /** Price as shown, with its currency symbol */
   price: string
+  /** Units left; Buy is disabled at zero */
   stock: number
 }
 
@@ -89,9 +127,19 @@ export function SocialLiveRoomBlock({
   viewers = 2816,
   product = DEFAULT_PRODUCT,
   gifts = DEFAULT_GIFTS,
+  messages: messagesProp,
   defaultMessages = DEFAULT_MESSAGES,
+  onMessagesChange,
   incoming = DEFAULT_INCOMING,
+  coins: coinsProp,
   defaultCoins = 300,
+  onCoinsChange,
+  likes: likesProp,
+  defaultLikes = 12840,
+  onLikesChange,
+  following: followingProp,
+  defaultFollowing = false,
+  onFollowingChange,
   onMessageSend,
   onGiftSend,
   onProductBuy,
@@ -101,25 +149,63 @@ export function SocialLiveRoomBlock({
   const chatRef = React.useRef<HTMLDivElement>(null)
   const key = React.useRef(0)
   const reducedMotion = useReducedMotion()
-  const [messages, setMessages] = React.useState(() => defaultMessages.map((message) => ({ ...message, key: key.current++ })))
+  const [messages, setMessages] = useControllableState<LiveMessage[], SocialLiveRoomBlockChangeEventDetails>(
+    messagesProp,
+    defaultMessages,
+    onMessagesChange,
+  )
   const [draft, setDraft] = React.useState('')
-  const [following, setFollowing] = React.useState(false)
-  const [likes, setLikes] = React.useState(12840)
+  const [following, setFollowing] = useControllableState<boolean, SocialLiveRoomBlockChangeEventDetails>(
+    followingProp,
+    defaultFollowing,
+    onFollowingChange,
+  )
+  const [likes, setLikes] = useControllableState<number, SocialLiveRoomBlockChangeEventDetails>(
+    likesProp,
+    defaultLikes,
+    onLikesChange,
+  )
   const [floats, setFloats] = React.useState<{ key: number; emoji: string; drift: number }[]>([])
   const [banner, setBanner] = React.useState<{ gift: LiveGift; count: number; key: number } | null>(null)
-  const [coins, setCoins] = React.useState(defaultCoins)
+  const [coins, setCoins] = useControllableState<number, SocialLiveRoomBlockChangeEventDetails>(
+    coinsProp,
+    defaultCoins,
+    onCoinsChange,
+  )
   const [pinned, setPinned] = React.useState(true)
   const [stock, setStock] = React.useState(product.stock)
+  // The stock passed in is the real one: a new number replaces the count kept after purchases here
+  const [knownStock, setKnownStock] = React.useState(product.stock)
+  if (knownStock !== product.stock) {
+    setKnownStock(product.stock)
+    setStock(product.stock)
+  }
 
-  const push = React.useCallback((message: LiveMessage) => {
-    const id = key.current++
-    setMessages((current) => [...current.slice(-29), { ...message, key: id }])
+  // Messages carry no ID, so each object gets its list key the first time it is drawn
+  const [messageKeys] = React.useState(() => new WeakMap<LiveMessage, number>())
+  const keyOf = (message: LiveMessage) => {
+    const known = messageKeys.get(message)
+    if (known !== undefined) return known
+    const next = key.current++
+    messageKeys.set(message, next)
+    return next
+  }
+
+  // Read through a ref, so the timer below keeps its pace when the list or the callback changes
+  const latest = React.useRef({ messages, setMessages })
+  latest.current = { messages, setMessages }
+  const push = React.useCallback((message: LiveMessage, eventDetails: SocialLiveRoomBlockChangeEventDetails) => {
+    const next = [...latest.current.messages.slice(-29), { ...message }]
+    if (latest.current.setMessages(next, eventDetails)) latest.current.messages = next
   }, [])
 
   React.useEffect(() => {
     if (!incoming.length) return
     let index = 0
-    const timer = window.setInterval(() => push(incoming[index++ % incoming.length]!), 3600)
+    const timer = window.setInterval(
+      () => push(incoming[index++ % incoming.length]!, createChangeEventDetails('none')),
+      3600,
+    )
     return () => window.clearInterval(timer)
   }, [incoming, push])
 
@@ -140,17 +226,17 @@ export function SocialLiveRoomBlock({
     const id = key.current++
     setFloats((current) => [...current.slice(-14), { key: id, emoji, drift: ((id * 37) % 60) - 30 }])
   }
-  const send = (event: React.FormEvent) => {
+  const send = (event: React.SubmitEvent) => {
     event.preventDefault()
     const text = draft.trim()
     if (!text) return
-    push({ user: '我', hue: 'accent', text })
+    push({ user: '我', hue: 'accent', text }, createChangeEventDetails('item-press', event))
     onMessageSend?.(text)
     setDraft('')
     if (chatRef.current) chatRef.current.scrollTop = chatRef.current.scrollHeight
   }
-  const give = (gift: LiveGift) => {
-    setCoins((current) => current - gift.coins)
+  const give = (gift: LiveGift, event: React.MouseEvent) => {
+    if (!setCoins(coins - gift.coins, createChangeEventDetails('item-press', event))) return
     setBanner((current) => ({ gift, count: current?.gift.id === gift.id ? current.count + 1 : 1, key: key.current++ }))
     react(gift.emoji)
     onGiftSend?.(gift)
@@ -179,12 +265,12 @@ export function SocialLiveRoomBlock({
             size="sm"
             variant={following ? 'dark-surface' : 'secondary'}
             aria-pressed={following}
-            onClick={() => setFollowing(!following)}
+            onClick={(event) => setFollowing(!following, createChangeEventDetails('item-press', event))}
           >
             {following ? '已关注' : '关注'}
           </Button>
           <span className="ml-auto flex items-center gap-1.5 rounded-full bg-glaze-ink/60 px-3 py-1.5 text-sm font-medium tabular-nums">
-            <Eye size={16} weight="fill" aria-label="观看人数" />
+            <EyeIcon size={16} weight="fill" aria-label="观看人数" />
             {viewers.toLocaleString('en-US')}
           </span>
         </header>
@@ -219,7 +305,7 @@ export function SocialLiveRoomBlock({
               >
                 {messages.map((message) => (
                   <span
-                    key={message.key}
+                    key={keyOf(message)}
                     className="w-fit max-w-full rounded-inner bg-glaze-ink/55 px-3 py-1.5 text-sm wrap-anywhere"
                   >
                     <span className="mr-2 font-medium" style={{ color: `var(--glaze-${message.hue}-300)` }}>
@@ -240,7 +326,7 @@ export function SocialLiveRoomBlock({
                   onClick={() => setPinned(false)}
                   className="glaze-hit-area absolute top-3 right-3 flex size-6 cursor-pointer items-center justify-center rounded-full bg-glaze-ink/60 text-glaze-n0 outline-none [--glaze-hit-size:32px] focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                 >
-                  <X size={12} weight="bold" />
+                  <XIcon size={12} weight="bold" />
                 </button>
                 <span className="px-1 text-sm font-medium">{product.name}</span>
                 <span className="flex items-baseline justify-between px-1">
@@ -276,7 +362,7 @@ export function SocialLiveRoomBlock({
                 <PopoverTrigger
                   render={
                     <Button type="button" size="icon" variant="ghost" aria-label="表情" className="size-9 text-glaze-n0 hover:bg-glaze-n0/15 hover:text-glaze-n0">
-                      <Smiley size={20} />
+                      <SmileyIcon size={20} />
                     </Button>
                   }
                 />
@@ -289,12 +375,12 @@ export function SocialLiveRoomBlock({
                 </PopoverContent>
               </Popover>
               <Button type="submit" size="icon" variant="secondary" aria-label="发送" disabled={!draft.trim()} className="size-9">
-                <PaperPlaneTilt size={18} weight="fill" />
+                <PaperPlaneTiltIcon size={18} weight="fill" />
               </Button>
             </form>
             {!pinned && (
               <Button size="icon" variant="dark-surface" aria-label="查看商品" className="size-11" onClick={() => setPinned(true)}>
-                <ShoppingBag size={20} weight="fill" />
+                <ShoppingBagIcon size={20} weight="fill" />
               </Button>
             )}
             <div className="relative">
@@ -316,12 +402,12 @@ export function SocialLiveRoomBlock({
                 variant="dark-surface"
                 aria-label="点赞"
                 className="h-11 px-4 tabular-nums"
-                onClick={() => {
-                  setLikes(likes + 1)
+                onClick={(event) => {
+                  if (!setLikes(likes + 1, createChangeEventDetails('item-press', event))) return
                   react(HEARTS[likes % HEARTS.length]!)
                 }}
               >
-                <Heart size={20} weight="fill" className="text-glaze-accent-500" />
+                <HeartIcon size={20} weight="fill" className="text-glaze-accent-500" />
                 <span className="hidden sm:inline">{likes.toLocaleString('en-US')}</span>
               </Button>
             </div>
@@ -331,7 +417,7 @@ export function SocialLiveRoomBlock({
 
       <div className="flex items-center gap-4 px-4 py-3 sm:px-6">
         <span className="hidden items-center gap-2 text-sm font-medium sm:flex">
-          <Gift size={20} weight="fill" className="text-glaze-accent-500" />
+          <GiftIcon size={20} weight="fill" className="text-glaze-accent-500" />
           礼物
         </span>
         <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto [scrollbar-width:none]">
@@ -340,7 +426,7 @@ export function SocialLiveRoomBlock({
               key={gift.id}
               type="button"
               disabled={coins < gift.coins}
-              onClick={() => give(gift)}
+              onClick={(event) => give(gift, event)}
               className="flex w-20 shrink-0 cursor-pointer flex-col items-center gap-0.5 rounded-inner py-2 outline-none hover:bg-glaze-n0/10 focus-visible:ring-2 focus-visible:ring-glaze-accent-300 focus-visible:ring-inset disabled:cursor-default disabled:opacity-35"
             >
               <span className="text-2xl" aria-hidden>
@@ -352,7 +438,7 @@ export function SocialLiveRoomBlock({
           ))}
         </div>
         <span className="flex shrink-0 items-center gap-1.5 text-sm font-medium tabular-nums">
-          <Coin size={20} weight="fill" className="text-glaze-lemon-500" aria-label="余额" />
+          <CoinIcon size={20} weight="fill" className="text-glaze-lemon-500" aria-label="余额" />
           {coins}
         </span>
       </div>

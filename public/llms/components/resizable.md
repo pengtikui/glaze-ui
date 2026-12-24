@@ -2,17 +2,329 @@
 
 > Split-pane layout with draggable resize handles.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/resizable`
+- Import from: `@/components/ui/resizable`
+- Exports: `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle`, `ResizableSeparatorOverlay`, `useDefaultLayout`, `useGroupRef`, `usePanelRef`, `useParentGroup`, `useParentPanel`
+- npm dependencies: `@phosphor-icons/react`, `cn`, `react-resizable-panels`
+- Registry dependencies: `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/resizable.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/resizable-demo.json
 
-```bash
-npx shadcn@latest add @glaze/resizable
+## Usage
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from '@/components/ui/resizable'
+
+export function WorkspaceExample() {
+  return (
+    <div className="h-[340px] w-full overflow-hidden rounded-tile bg-glaze-n0">
+      <ResizablePanelGroup orientation="horizontal">
+        <ResizablePanel defaultSize="26%" minSize="18%" maxSize="42%">
+          {/* File tree */}
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel defaultSize="74%" minSize="40%">
+          <ResizablePanelGroup orientation="vertical">
+            <ResizablePanel defaultSize="66%" minSize="35%">
+              {/* Editor */}
+            </ResizablePanel>
+            <ResizableHandle withHandle />
+            <ResizablePanel defaultSize="34%" minSize="22%">
+              {/* Terminal output */}
+            </ResizablePanel>
+          </ResizablePanelGroup>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/resizable.json`
-- **Import Path**: `@/components/ui/resizable`
-- **Exports**: `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle`, `ResizableSeparatorOverlay`, `useDefaultLayout`, `useGroupRef`, `usePanelRef`, `useParentGroup`, `useParentPanel`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `react-resizable-panels`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Handle styles
+
+variant accepts line, pill, or gap; hue sets the highlight color while dragging.
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from '@/components/ui/resizable'
+import { Tile } from '@/components/ui/tile'
+
+export function GapTilesExample() {
+  return (
+    <div className="h-[210px] w-full">
+      <ResizablePanelGroup orientation="horizontal">
+        <ResizablePanel defaultSize="38%" minSize="22%">
+          <Tile tone="accent" className="h-full min-h-0">Orders</Tile>
+        </ResizablePanel>
+        <ResizableHandle variant="gap" />
+        <ResizablePanel defaultSize="62%" minSize="30%">
+          <Tile tone="white" className="h-full min-h-0">Revenue</Tile>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  )
+}
+```
+
+### Vertical split
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from '@/components/ui/resizable'
+
+export function VerticalSplitExample() {
+  return (
+    <div className="h-[310px] w-full overflow-hidden rounded-tile bg-glaze-n0">
+      <ResizablePanelGroup orientation="vertical">
+        <ResizablePanel defaultSize="48%" minSize="26%">
+          {/* SQL editor */}
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel defaultSize="52%" minSize="26%">
+          {/* Results table */}
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  )
+}
+```
+
+### Collapsible panel
+
+A collapsible panel dragged below minSize collapses to collapsedSize; use usePanelRef to collapse and expand it from code.
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+  useGroupRef,
+  usePanelRef,
+} from '@/components/ui/resizable'
+
+export function CollapsibleExample() {
+  const groupRef = useGroupRef()
+  const sidebarRef = usePanelRef()
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex gap-2">
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={() =>
+            sidebarRef.current?.isCollapsed()
+              ? sidebarRef.current.expand()
+              : sidebarRef.current?.collapse()
+          }
+        >
+          Hide sidebar
+        </Button>
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => groupRef.current?.setLayout({ nav: 28, content: 72 })}
+        >
+          Reset
+        </Button>
+      </div>
+      <div className="h-[240px] overflow-hidden rounded-tile bg-glaze-n0">
+        <ResizablePanelGroup groupRef={groupRef} orientation="horizontal">
+          <ResizablePanel
+            id="nav"
+            panelRef={sidebarRef}
+            defaultSize="28%"
+            minSize="18%"
+            maxSize="45%"
+            collapsible
+            collapsedSize="7%"
+          >
+            {/* Nav items */}
+          </ResizablePanel>
+          <ResizableHandle withHandle />
+          <ResizablePanel id="content" defaultSize="72%" minSize="40%">
+            {/* Main content */}
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      </div>
+    </div>
+  )
+}
+```
+
+### Snap points
+
+snapSizes sets the snap points; snapBehavior accepts on-drag or on-release.
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from '@/components/ui/resizable'
+
+export function SnapViewportExample() {
+  return (
+    <div className="h-[210px] overflow-hidden rounded-tile bg-glaze-n0">
+      <ResizablePanelGroup orientation="horizontal" snapBehavior="on-drag">
+        <ResizablePanel
+          id="stage"
+          defaultSize="55%"
+          minSize="35%"
+          maxSize="90%"
+          snapSizes={['35%', '55%', '75%', '90%']}
+        >
+          {/* Preview */}
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel id="backdrop" defaultSize="45%" minSize="10%">
+          {/* Empty space */}
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  )
+}
+```
+
+### Drag preview line
+
+With resizePreviewMode="separator" and ResizableSeparatorOverlay, dragging moves only a preview line and the layout updates on release.
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+  ResizableSeparatorOverlay,
+} from '@/components/ui/resizable'
+
+export function DeferredPreviewExample() {
+  return (
+    <div className="h-[200px] overflow-hidden rounded-tile bg-glaze-n0">
+      <ResizablePanelGroup
+        orientation="horizontal"
+        resizePreviewMode="separator"
+        onLayoutChanged={(layout, meta) => {
+          if (meta.isUserInteraction) console.log('Committed:', layout)
+        }}
+      >
+        <ResizableSeparatorOverlay className="w-1" />
+        <ResizablePanel id="left" defaultSize="45%" minSize="25%">
+          {/* Chart */}
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel id="right" defaultSize="55%" minSize="25%">
+          {/* Table */}
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  )
+}
+```
+
+### Persisted layout
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+  useDefaultLayout,
+} from '@/components/ui/resizable'
+
+export function PersistedLayoutExample() {
+  const { defaultLayout, onLayoutChanged } = useDefaultLayout({
+    id: 'my-dashboard-split',
+    storage: typeof window !== 'undefined' ? window.localStorage : undefined,
+  })
+
+  return (
+    <div className="h-[190px] overflow-hidden rounded-tile bg-glaze-n0">
+      <ResizablePanelGroup
+        orientation="horizontal"
+        defaultLayout={defaultLayout}
+        onLayoutChanged={onLayoutChanged}
+      >
+        <ResizablePanel id="colA" defaultSize="25%" minSize="15%" />
+        <ResizableHandle variant="pill" />
+        <ResizablePanel id="colB" defaultSize="50%" minSize="25%" />
+        <ResizableHandle variant="pill" />
+        <ResizablePanel id="colC" defaultSize="25%" minSize="15%" />
+      </ResizablePanelGroup>
+    </div>
+  )
+}
+```
+
+### Inbox
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from '@/components/ui/resizable'
+
+export function MailWorkbench() {
+  return (
+    <div className="h-[290px] overflow-hidden rounded-tile bg-glaze-n0">
+      <ResizablePanelGroup orientation="horizontal">
+        <ResizablePanel id="mail-list" defaultSize="38%" minSize="28%" maxSize="52%">
+          {/* Message list */}
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel id="mail-detail" defaultSize="62%" minSize="42%">
+          {/* Message preview */}
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  )
+}
+```
+
+### Locked handle and pixel sizes
+
+Set disabled on ResizableHandle to lock it; panels also accept pixel values (e.g. defaultSize={180}).
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from '@/components/ui/resizable'
+
+export function DisabledAndPixelExample() {
+  return (
+    <div className="h-44 overflow-hidden rounded-tile bg-glaze-n0">
+      <ResizablePanelGroup orientation="horizontal">
+        <ResizablePanel id="fixed-nav" defaultSize={180} minSize={140} maxSize={240}>
+          Locked
+        </ResizablePanel>
+        <ResizableHandle withHandle disabled />
+        <ResizablePanel id="flex-main" minSize="30%">
+          Workspace
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel id="flex-side" defaultSize="30%" minSize="20%">
+          Properties
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,7 +332,7 @@ npx shadcn@latest add @glaze/resizable
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Grid](/llms/components/grid.md) | Responsive Bento card layouts without manual drag resizing |
+| [Grid](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/grid.md) | Responsive Bento card layouts without manual drag resizing |
 
 ## Keyboard & Reduced Motion
 
@@ -35,7 +347,7 @@ npx shadcn@latest add @glaze/resizable
 
 ### ResizablePanelGroup
 
-Extends: `GroupProps`
+Also takes the props of [react-resizable-panels GroupProps](https://github.com/bvaughn/react-resizable-panels#readme).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -44,7 +356,7 @@ Extends: `GroupProps`
 
 ### ResizablePanel
 
-Extends: `PanelProps`
+Also takes the props of [react-resizable-panels PanelProps](https://github.com/bvaughn/react-resizable-panels#readme).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -52,7 +364,7 @@ Extends: `PanelProps`
 
 ### ResizableHandle
 
-Extends: `SeparatorProps`
+Also takes the props of [react-resizable-panels SeparatorProps](https://github.com/bvaughn/react-resizable-panels#readme).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -63,7 +375,7 @@ Extends: `SeparatorProps`
 
 ### ResizableSeparatorOverlay
 
-Extends: `SeparatorOverlayProps`
+Also takes the props of [react-resizable-panels SeparatorOverlayProps](https://github.com/bvaughn/react-resizable-panels#readme).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -72,25 +384,30 @@ Extends: `SeparatorOverlayProps`
 
 ### useDefaultLayout
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### useGroupRef
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### usePanelRef
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### useParentGroup
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### useParentPanel
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
-### Data Attributes (Base UI State)
+### Types
+
+- `ResizableOrientation` = `Orientation`
+- `ResizableHandleVariant` = `'line' \| 'pill' \| 'gap'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -105,229 +422,3 @@ Inherits standard Base UI / HTML element props.
 - `--glaze-resize-hover`
 - `--glaze-resize-active`
 - `--glaze-resize-ink`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import {
-  Group,
-  Panel,
-  Separator,
-  SeparatorOverlay,
-  useDefaultLayout,
-  useGroupRef,
-  usePanelRef,
-  useParentGroup,
-  useParentPanel,
-  type GroupImperativeHandle,
-  type GroupProps,
-  type Layout,
-  type Orientation,
-  type PanelImperativeHandle,
-  type PanelProps,
-  type PanelSize,
-  type SeparatorOverlayProps,
-  type SeparatorProps,
-} from 'react-resizable-panels'
-import { DotsSix, DotsSixVertical } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
-
-export type ResizableOrientation = Orientation
-export type ResizableHandleVariant = 'line' | 'pill' | 'gap'
-
-export interface ResizablePanelGroupProps extends GroupProps {
-  /** Panel direction: horizontal (side by side) or vertical (stacked) */
-  orientation?: ResizableOrientation
-  /** Custom class name for the outer container */
-  className?: string
-}
-
-/** A group of resizable panels (react-resizable-panels v4 Group); can be nested. */
-export function ResizablePanelGroup({
-  orientation = 'horizontal',
-  className,
-  ...props
-}: ResizablePanelGroupProps) {
-  return (
-    <Group
-      data-slot="resizable-panel-group"
-      data-orientation={orientation}
-      orientation={orientation}
-      className={cn(
-        'flex h-full w-full',
-        orientation === 'vertical' ? 'flex-col' : 'flex-row',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export interface ResizablePanelProps extends PanelProps {
-  /** Class name for the panel content (react-resizable-panels v4 applies it to the inner flex child) */
-  className?: string
-}
-
-/** A single panel. Numeric sizes are px, strings with "%" are percentages (e.g. defaultSize="30%"). */
-export function ResizablePanel({ className, ...props }: ResizablePanelProps) {
-  return (
-    <Panel
-      data-slot="resizable-panel"
-      className={cn('min-h-0 min-w-0', className)}
-      {...props}
-    />
-  )
-}
-
-export interface ResizableHandleProps extends SeparatorProps {
-  /** Whether to show a pill handle with a grip icon in the middle of the separator */
-  withHandle?: boolean
-  /** Separator style: line (thin line), pill (soft pill track), gap (transparent gap, for separating cards) */
-  variant?: ResizableHandleVariant
-  /** Accent color on hover, focus and drag */
-  hue?: Hue
-  /** Custom class name for the separator container */
-  className?: string
-}
-
-/** Drag handle between panels; direction follows the parent ResizablePanelGroup. */
-export function ResizableHandle({
-  withHandle = false,
-  variant = 'line',
-  hue = 'accent',
-  className,
-  style,
-  children,
-  ...props
-}: ResizableHandleProps) {
-  const parentGroup = useParentGroup()
-  const orientation = parentGroup?.orientation ?? 'horizontal'
-  const isVerticalGroup = orientation === 'vertical'
-  const palette = HUE_PALETTES[hue]
-
-  const cssVars = {
-    '--glaze-resize-soft': palette[100],
-    '--glaze-resize-hover': palette[300],
-    '--glaze-resize-active': palette[500],
-    '--glaze-resize-ink': palette[700],
-    ...style,
-  } as React.CSSProperties
-
-  return (
-    <Separator
-      data-slot="resizable-handle"
-      data-orientation={orientation}
-      data-variant={variant}
-      style={cssVars}
-      className={cn(
-        'group relative flex shrink-0 items-center justify-center select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-        'focus-visible:z-10',
-        'data-[separator=disabled]:cursor-not-allowed data-[separator=disabled]:opacity-45',
-        // Line variant: 1px hairline with expanded hit area
-        variant === 'line' && [
-          'bg-glaze-n100',
-          'data-[separator=hover]:bg-[var(--glaze-resize-hover)]',
-          'data-[separator=focus]:bg-[var(--glaze-resize-active)]',
-          'data-[separator=active]:bg-[var(--glaze-resize-active)]',
-          isVerticalGroup
-            ? 'h-px w-full after:absolute after:inset-x-0 after:-top-1.5 after:-bottom-1.5 after:content-[""]'
-            : 'h-full w-px after:absolute after:inset-y-0 after:-left-1.5 after:-right-1.5 after:content-[""]',
-        ],
-        // Pill variant: visible soft gutter with centered capsule bar
-        variant === 'pill' && [
-          'bg-transparent',
-          isVerticalGroup ? 'h-3.5 w-full' : 'h-full w-3.5',
-        ],
-        // Gap variant: invisible gutter between Glaze Tiles on var(--glaze-canvas) canvas
-        variant === 'gap' && [
-          'bg-transparent',
-          isVerticalGroup ? 'h-4 w-full' : 'h-full w-4',
-        ],
-        className,
-      )}
-      {...props}
-    >
-      {children ? (
-        children
-      ) : withHandle ? (
-        <div
-          data-slot="resizable-handle-grip"
-          aria-hidden="true"
-          className={cn(
-            'z-10 flex items-center justify-center rounded-full border border-glaze-n100 bg-glaze-n0 text-glaze-n500 shadow-glaze-subtle transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-            'group-data-[separator=hover]:border-[var(--glaze-resize-hover)] group-data-[separator=hover]:text-[var(--glaze-resize-ink)]',
-            'group-data-[separator=focus]:border-[var(--glaze-resize-active)] group-data-[separator=focus]:bg-[var(--glaze-resize-soft)] group-data-[separator=focus]:text-[var(--glaze-resize-ink)] group-data-[separator=focus]:ring-2 group-data-[separator=focus]:ring-[var(--glaze-resize-active)]/35',
-            'group-data-[separator=active]:scale-105 group-data-[separator=active]:border-[var(--glaze-resize-active)] group-data-[separator=active]:bg-[var(--glaze-resize-active)] group-data-[separator=active]:text-glaze-on-accent',
-            isVerticalGroup ? 'h-4 w-8' : 'h-8 w-4',
-          )}
-        >
-          {isVerticalGroup ? (
-            <DotsSix size={12} weight="bold" />
-          ) : (
-            <DotsSixVertical size={12} weight="bold" />
-          )}
-        </div>
-      ) : variant === 'pill' || variant === 'gap' ? (
-        <span
-          data-slot="resizable-handle-bar"
-          aria-hidden="true"
-          className={cn(
-            'rounded-full transition-[background-color,transform,opacity] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-            variant === 'pill'
-              ? 'bg-glaze-n300 opacity-85'
-              : 'bg-glaze-n300/70 opacity-0 group-data-[separator=hover]:opacity-100 group-data-[separator=focus]:opacity-100 group-data-[separator=active]:opacity-100',
-            'group-data-[separator=hover]:bg-[var(--glaze-resize-hover)]',
-            'group-data-[separator=focus]:bg-[var(--glaze-resize-active)] group-data-[separator=focus]:ring-2 group-data-[separator=focus]:ring-[var(--glaze-resize-active)]/35',
-            'group-data-[separator=active]:bg-[var(--glaze-resize-active)]',
-            isVerticalGroup
-              ? 'h-1 w-9 group-data-[separator=active]:scale-x-125'
-              : 'h-9 w-1 group-data-[separator=active]:scale-y-125',
-          )}
-        />
-      ) : null}
-    </Separator>
-  )
-}
-
-export interface ResizableSeparatorOverlayProps extends SeparatorOverlayProps {
-  /** Accent color of the preview line */
-  hue?: Hue
-  /** Custom class name for the preview line */
-  className?: string
-}
-
-/** Use with ResizablePanelGroup's resizePreviewMode="separator": only a preview line is drawn while dragging; the layout changes on release. */
-export function ResizableSeparatorOverlay({
-  hue = 'accent',
-  className,
-  style,
-  ...props
-}: ResizableSeparatorOverlayProps) {
-  const palette = HUE_PALETTES[hue]
-  return (
-    <SeparatorOverlay
-      data-slot="resizable-separator-overlay"
-      style={{ '--glaze-resize-active': palette[500], ...style } as React.CSSProperties}
-      className={cn(
-        'rounded-full bg-(--glaze-resize-active) opacity-90 data-[separator-overlay=inactive]:opacity-40',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export {
-  useDefaultLayout,
-  useGroupRef,
-  usePanelRef,
-  useParentGroup,
-  useParentPanel,
-  type GroupImperativeHandle,
-  type Layout,
-  type PanelImperativeHandle,
-  type PanelSize,
-}
-```

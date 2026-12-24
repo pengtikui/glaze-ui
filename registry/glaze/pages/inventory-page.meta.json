@@ -1,0 +1,33 @@
+{
+  "slug": "inventory",
+  "exportName": "InventoryPage",
+  "index": "25",
+  "title": {
+    "zh": "库存",
+    "en": "Inventory"
+  },
+  "badge": "STOCK.OPS",
+  "tone": "aqua",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "commerce",
+  "fullBleed": false,
+  "description": {
+    "zh": "多仓库存、出入库记录与补货。",
+    "en": "Stock across warehouses, movements, and restocking."
+  },
+  "highlights": [
+    {
+      "zh": "按仓库和库存状态筛选",
+      "en": "Filter by warehouse and stock level"
+    },
+    {
+      "zh": "安全库存线与可售天数",
+      "en": "Safety stock line and days left"
+    },
+    {
+      "zh": "补货单计入在途",
+      "en": "Orders count as incoming stock"
+    }
+  ]
+}

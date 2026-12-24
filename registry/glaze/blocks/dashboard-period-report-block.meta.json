@@ -1,0 +1,27 @@
+{
+  "exportName": "DashboardPeriodReportBlock",
+  "title": {
+    "zh": "周期报告",
+    "en": "Period Report"
+  },
+  "category": "dashboard",
+  "tone": "white",
+  "description": {
+    "zh": "印刷版式的营业报告，按周、月、季、年查看。",
+    "en": "A print-style revenue report by week, month, quarter or year."
+  },
+  "highlights": [
+    {
+      "zh": "四种周期",
+      "en": "Four period types"
+    },
+    {
+      "zh": "同期对比",
+      "en": "Compared with the previous period"
+    },
+    {
+      "zh": "打印",
+      "en": "Print"
+    }
+  ]
+}

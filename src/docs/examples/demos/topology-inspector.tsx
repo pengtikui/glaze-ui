@@ -18,7 +18,7 @@ import {
 } from '@/components/ui/topology-inspector'
 import { StatusPill } from '@/components/ui/status-pill'
 import { computeFaultImpact, type TopologySelection } from '@/lib/topology'
-import { SAMPLE_NODES, SAMPLE_EDGES } from './shared-topology'
+import { SAMPLE_NODES, SAMPLE_EDGES, SAMPLE_GRAPH_CODE } from './shared-topology'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 function InspectorInteractiveDemo() {
@@ -86,7 +86,7 @@ function InspectorViewsFaultDemo() {
         }}
         nodeStatusOverrides={impact.nodeStatuses}
         edgeStatusOverrides={impact.edgeStatuses}
-        isFaultInjected={faulted}
+        faultInjected={faulted}
         onToggleFault={() => setFaulted((v) => !v)}
         footerActions={
           <Button size="sm" variant="secondary">查看日志</Button>
@@ -101,12 +101,16 @@ const demo: ComponentDemoGroup = {
     surface: 'canvas',
     align: 'center',
     minHeight: 460,
-    code: `<TopologyInspector
-  nodes={nodes}
-  edges={edges}
-  selection={selection}
-  onSelect={setSelection}
-/>`,
+    code: `import * as React from 'react'
+import { TopologyInspector } from '@/components/ui/topology-inspector'
+import type { TopologyFlowEdge, TopologyFlowNode, TopologySelection } from '@/lib/topology'
+
+${SAMPLE_GRAPH_CODE}
+
+export function Example() {
+  const [selection, setSelection] = React.useState<TopologySelection>({ type: 'node', id: 'n-api' })
+  return <TopologyInspector nodes={nodes} edges={edges} selection={selection} onSelect={setSelection} />
+}`,
     render: () => <InspectorInteractiveDemo />,
   },
   examples: [
@@ -120,27 +124,75 @@ const demo: ComponentDemoGroup = {
       render: () => <InspectorViewsFaultDemo />,
       code: `import * as React from 'react'
 import { Button } from '@/components/ui/button'
+import { SegmentedControl } from '@/components/ui/segmented-control'
 import { TopologyInspector } from '@/components/ui/topology-inspector'
-import { computeFaultImpact, type TopologySelection } from '@/lib/topology'
+import {
+  computeFaultImpact,
+  type TopologyFlowEdge,
+  type TopologyFlowNode,
+  type TopologySelection,
+} from '@/lib/topology'
 
-export function Example({ nodes, edges }: { nodes: any[]; edges: any[] }) {
-  const [selection, setSelection] = React.useState<TopologySelection | null>({ type: 'node', id: 'n-api' })
+${SAMPLE_GRAPH_CODE}
+
+export function Example() {
+  const [tab, setTab] = React.useState<'node' | 'group' | 'edge'>('node')
   const [faulted, setFaulted] = React.useState(false)
-  const impact = computeFaultImpact(nodes, edges, faulted ? ['n-api'] : [])
+  const [closed, setClosed] = React.useState(false)
+
+  const selection: TopologySelection | null = closed
+    ? null
+    : tab === 'node'
+      ? { type: 'node', id: 'n-api' }
+      : tab === 'group'
+        ? { type: 'node', id: 'g-prod' }
+        : { type: 'edge', id: 'e-gw-api' }
+
+  const impact = React.useMemo(
+    () => computeFaultImpact(nodes, edges, faulted ? ['n-api'] : []),
+    [faulted],
+  )
 
   return (
-    <TopologyInspector
-      nodes={nodes}
-      edges={edges}
-      selection={selection}
-      onClose={() => setSelection(null)}
-      onSelect={setSelection}
-      nodeStatusOverrides={impact.nodeStatuses}
-      edgeStatusOverrides={impact.edgeStatuses}
-      isFaultInjected={faulted}
-      onToggleFault={() => setFaulted((v) => !v)}
-      footerActions={<Button size="sm" variant="secondary">查看日志</Button>}
-    />
+    <div className="flex w-full flex-col items-center gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <SegmentedControl
+          size="sm"
+          value={tab}
+          onValueChange={(next) => {
+            setClosed(false)
+            setTab(next)
+          }}
+          options={[
+            { value: 'node', label: '节点详情' },
+            { value: 'group', label: '分组详情' },
+            { value: 'edge', label: '连线详情' },
+          ]}
+        />
+        {closed && (
+          <Button size="sm" variant="secondary" onClick={() => setClosed(false)}>
+            重新打开面板
+          </Button>
+        )}
+      </div>
+      <TopologyInspector
+        nodes={nodes}
+        edges={edges}
+        selection={selection}
+        onClose={() => setClosed(true)}
+        onSelect={(next) => {
+          setClosed(false)
+          setTab(next.type === 'edge' ? 'edge' : next.id === 'g-prod' ? 'group' : 'node')
+        }}
+        nodeStatusOverrides={impact.nodeStatuses}
+        edgeStatusOverrides={impact.edgeStatuses}
+        faultInjected={faulted}
+        onToggleFault={() => setFaulted((v) => !v)}
+        footerActions={
+          <Button size="sm" variant="secondary">查看日志</Button>
+        }
+      />
+    </div>
   )
 }`,
     },

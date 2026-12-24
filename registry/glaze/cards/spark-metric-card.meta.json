@@ -1,0 +1,13 @@
+{
+  "code": "S5",
+  "componentName": "SparkMetricCard",
+  "name": {
+    "zh": "微图指标",
+    "en": "Sparkline Metric"
+  },
+  "slots": {
+    "zh": "KPI · 环比胶囊 · 面积/柱状/折线微图",
+    "en": "KPI · delta pill · area, bar, or line sparkline"
+  },
+  "domain": "metrics"
+}

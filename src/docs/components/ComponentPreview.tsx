@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowsClockwise, Code, Eye } from '@phosphor-icons/react'
+import { ArrowsClockwiseIcon, CodeIcon, EyeIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/segmented-control'
@@ -42,8 +42,8 @@ export function ComponentPreview({
           onValueChange={setTab}
           className="bg-glaze-n100"
           options={[
-            { value: 'preview', label: ui.common.preview, icon: <Eye size={14} weight="bold" /> },
-            { value: 'code', label: ui.common.code, icon: <Code size={14} weight="bold" /> },
+            { value: 'preview', label: ui.common.preview, icon: <EyeIcon size={14} weight="bold" /> },
+            { value: 'code', label: ui.common.code, icon: <CodeIcon size={14} weight="bold" /> },
           ]}
         />
 
@@ -54,7 +54,7 @@ export function ComponentPreview({
             onClick={() => setMountKey((k) => k + 1)}
             className="gap-1 bg-glaze-n0 text-glaze-n700 hover:text-glaze-n900"
           >
-            <ArrowsClockwise size={13} />
+            <ArrowsClockwiseIcon size={13} />
             {ui.common.reset}
           </Button>
         )}

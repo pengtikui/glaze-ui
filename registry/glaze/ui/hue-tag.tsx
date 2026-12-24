@@ -3,9 +3,11 @@ import { cn } from 'cn'
 import type { Hue } from '@/lib/tokens'
 
 export interface HueTagProps extends React.ComponentProps<'span'> {
+  /** Color of the tag, unused by the neutral tone */
   hue?: Hue
   /** soft light background with dark text, solid solid fill with white text, neutral gray background */
   tone?: 'soft' | 'solid' | 'neutral'
+  /** Padding and text size; md has larger text */
   size?: 'xs' | 'sm' | 'md'
 }
 

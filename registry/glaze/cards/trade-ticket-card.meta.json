@@ -1,0 +1,13 @@
+{
+  "code": "L24",
+  "componentName": "TradeTicketCard",
+  "name": {
+    "zh": "快捷下单",
+    "en": "Trade Ticket"
+  },
+  "slots": {
+    "zh": "买卖方向 · 委托类型 · 步进输入 · 仓位快捷 · 费用汇总",
+    "en": "Buy/sell toggle · order type · stepped quantity · position presets · fee summary"
+  },
+  "domain": "finance"
+}

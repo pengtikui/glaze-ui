@@ -1,0 +1,74 @@
+{
+  "title": "PhoneField",
+  "cnTitle": "电话输入框",
+  "category": "inputs",
+  "kind": "base-ui",
+  "baseUiSlug": "combobox",
+  "baseUiPackage": "@base-ui/react/combobox",
+  "description": {
+    "zh": "带国家和地区选择的电话输入框，自动分段。",
+    "en": "Phone number with a searchable country picker, grouped as you type."
+  },
+  "parts": [
+    "PhoneField",
+    "PhoneFieldCountry",
+    "PhoneFieldInput",
+    "isValidPhoneNumber",
+    "isPossiblePhoneNumber",
+    "formatPhoneNumber",
+    "formatPhoneNumberIntl",
+    "parsePhoneNumber"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-invalid",
+      "zh": "位数不对，或 Field 校验失败，在 Input 上",
+      "en": "Present on the input when the length is wrong or a Field marks it invalid"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "注册、收货、联系人等要填电话的表单",
+      "en": "Sign-up, delivery, and contact forms that ask for a phone number"
+    },
+    {
+      "zh": "用户来自多个国家，需要统一存成 +86… 的格式",
+      "en": "People from several countries, with every number stored as +86…"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "otp-field",
+      "zh": "填写短信验证码",
+      "en": "Entering the code from a text message"
+    },
+    {
+      "slug": "input",
+      "zh": "分机号等不按国家规则写的号码",
+      "en": "Extensions and other numbers without a country format"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter / ↓",
+      "zh": "焦点在国家按钮上时打开列表",
+      "en": "Open the list while the country button has focus"
+    },
+    {
+      "key": "↑ / ↓",
+      "zh": "在国家列表里移动",
+      "en": "Move through the country list"
+    },
+    {
+      "key": "Enter",
+      "zh": "选中国家并回到输入框",
+      "en": "Pick a country and return to the input"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭列表",
+      "en": "Close the list"
+    }
+  ]
+}

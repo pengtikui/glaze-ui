@@ -1,0 +1,13 @@
+{
+  "code": "W10",
+  "componentName": "MediaPlayerCard",
+  "name": {
+    "zh": "媒体播放器",
+    "en": "Media Player"
+  },
+  "slots": {
+    "zh": "封面 · 播停切歌 · 进度条 · 支持 S 紧凑模式",
+    "en": "Cover art · play/pause/skip · scrubber bar · compact S mode"
+  },
+  "domain": "life"
+}

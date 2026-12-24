@@ -1,0 +1,81 @@
+{
+  "title": "SegmentedControl",
+  "cnTitle": "分段选择",
+  "category": "selection",
+  "kind": "base-ui",
+  "baseUiSlug": "tabs",
+  "baseUiPackage": "@base-ui/react/tabs",
+  "description": {
+    "zh": "在几个选项里选一个的胶囊形切换器。",
+    "en": "Pill-shaped switcher for selecting one option from a small set."
+  },
+  "parts": [
+    "SegmentedControl",
+    "SegmentedControlItem",
+    "SegmentedControlBadge"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-active",
+      "zh": "当前选中的分段项",
+      "en": "Present on the active segment item"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "禁用状态的分段项",
+      "en": "Present when the segment item is disabled"
+    }
+  ],
+  "cssVars": [
+    "--active-tab-left",
+    "--active-tab-width"
+  ],
+  "whenToUse": [
+    {
+      "zh": "2–5 个互斥视图、周期或筛选条件的即时切换（如 日 / 周 / 月）",
+      "en": "Instant switching between 2–5 mutually exclusive views, ranges, or filters (e.g. Day / Week / Month)"
+    },
+    {
+      "zh": "作为工具栏或卡片头部的紧凑状态切换器",
+      "en": "Compact mode switcher for toolbars or card headers"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "tabs",
+      "zh": "每个选项对应一块独立的内容面板（TabsContent）",
+      "en": "When each option owns a dedicated content panel (TabsContent)"
+    },
+    {
+      "slug": "radio-group",
+      "zh": "表单内提交单选值，且选项带多行说明",
+      "en": "Form submission choices with multi-line descriptions"
+    },
+    {
+      "slug": "select",
+      "zh": "选项超过 5 个或文字较长，放不下横排胶囊",
+      "en": "More than 5 options or long labels that do not fit in a horizontal pill bar"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / →",
+      "zh": "将焦点移到相邻分段，保留当前选择",
+      "en": "Move focus to the adjacent segment without changing the selection"
+    },
+    {
+      "key": "Home / End",
+      "zh": "将焦点移到第一个或最后一个分段",
+      "en": "Focus the first or last segment"
+    },
+    {
+      "key": "Enter / Space",
+      "zh": "选中聚焦的分段",
+      "en": "Select the focused segment"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

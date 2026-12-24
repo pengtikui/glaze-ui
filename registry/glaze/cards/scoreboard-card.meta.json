@@ -1,0 +1,13 @@
+{
+  "code": "W72",
+  "componentName": "ScoreboardCard",
+  "name": {
+    "zh": "比分",
+    "en": "Scoreboard"
+  },
+  "slots": {
+    "zh": "双方比分 · 比赛时间 · 进球记录",
+    "en": "Score of both teams · match clock · goals"
+  },
+  "domain": "health"
+}

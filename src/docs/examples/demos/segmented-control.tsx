@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ChartBar, ListBullets, SquaresFour } from '@phosphor-icons/react'
+import { ChartBarIcon, ListBulletsIcon, SquaresFourIcon } from '@phosphor-icons/react'
 import {
   SegmentedControl,
   SegmentedControlBadge,
@@ -32,9 +32,9 @@ function SegmentedIconsDemo() {
         onValueChange={setView}
         aria-label="视图切换"
         options={[
-          { value: 'bento', label: '网格', icon: <SquaresFour size={15} weight="bold" /> },
-          { value: 'list', label: '列表', icon: <ListBullets size={15} weight="bold" />, badge: 12 },
-          { value: 'chart', label: '趋势', icon: <ChartBar size={15} weight="bold" />, badge: '新' },
+          { value: 'bento', label: '网格', icon: <SquaresFourIcon size={15} weight="bold" /> },
+          { value: 'list', label: '列表', icon: <ListBulletsIcon size={15} weight="bold" />, badge: 12 },
+          { value: 'chart', label: '趋势', icon: <ChartBarIcon size={15} weight="bold" />, badge: '新' },
         ]}
       />
     </div>
@@ -120,7 +120,7 @@ export function Example() {
       minHeight: 160,
       render: () => <SegmentedIconsDemo />,
       code: `import * as React from 'react'
-import { ChartBar, ListBullets, SquaresFour } from '@phosphor-icons/react'
+import { ChartBarIcon, ListBulletsIcon, SquaresFourIcon } from '@phosphor-icons/react'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 
 export function Example() {
@@ -130,9 +130,9 @@ export function Example() {
       value={view}
       onValueChange={setView}
       options={[
-        { value: 'bento', label: '网格', icon: <SquaresFour size={15} weight="bold" /> },
-        { value: 'list', label: '列表', icon: <ListBullets size={15} weight="bold" />, badge: 12 },
-        { value: 'chart', label: '趋势', icon: <ChartBar size={15} weight="bold" />, badge: '新' },
+        { value: 'bento', label: '网格', icon: <SquaresFourIcon size={15} weight="bold" /> },
+        { value: 'list', label: '列表', icon: <ListBulletsIcon size={15} weight="bold" />, badge: 12 },
+        { value: 'chart', label: '趋势', icon: <ChartBarIcon size={15} weight="bold" />, badge: '新' },
       ]}
     />
   )

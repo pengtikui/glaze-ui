@@ -2,17 +2,69 @@
 
 > Press-and-hold confirmation button to guard destructive actions.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/hold-button`
+- Import from: `@/components/ui/hold-button`
+- Exports: `HoldButton`
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/hold-button.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/hold-button-demo.json
 
-```bash
-npx shadcn@latest add @glaze/hold-button
+## Usage
+
+```tsx
+import { HoldButton } from '@/components/ui/hold-button'
+
+export function Example() {
+  return (
+    <HoldButton variant="danger" duration={900} onConfirm={() => console.log('confirmed')}>
+      Hold to destroy node
+    </HoldButton>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/hold-button.json`
-- **Import Path**: `@/components/ui/hold-button`
-- **Exports**: `HoldButton`
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Variants and sizes
+
+variant accepts primary, danger, or secondary; size accepts sm, md, or lg.
+
+```tsx
+import { HoldButton } from '@/components/ui/hold-button'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <HoldButton variant="primary" size="sm">Hold to publish</HoldButton>
+      <HoldButton variant="danger" size="md">Hold to clear cache</HoldButton>
+      <HoldButton variant="secondary" size="lg">Hold to fail over</HoldButton>
+    </div>
+  )
+}
+```
+
+### Duration, progress labels, and disabled
+
+Pass a function as children to return the text for each status; undefined keeps the default. duration sets the hold time in milliseconds.
+
+```tsx
+import { HoldButton } from '@/components/ui/hold-button'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <HoldButton variant="danger" duration={1500}>
+        {(status) =>
+          status === 'holding' ? 'Hold for 1.5 s…' : status === 'confirmed' ? 'Node released' : 'Hold to release instance'
+        }
+      </HoldButton>
+      <HoldButton variant="primary" disabled>
+        No permission
+      </HoldButton>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,9 +73,9 @@ npx shadcn@latest add @glaze/hold-button
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AlertDialog](/llms/components/alert-dialog.md) | When consequences require explanation or typing a confirmation phrase |
-| [SwipeToConfirm](/llms/components/swipe-to-confirm.md) | Payments, transfers, and similar actions on phones |
-| [Button](/llms/components/button.md) | Standard reversible actions |
+| [AlertDialog](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/alert-dialog.md) | When consequences require explanation or typing a confirmation phrase |
+| [SwipeToConfirm](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/swipe-to-confirm.md) | Payments, transfers, and similar actions on phones |
+| [Button](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/button.md) | Standard reversible actions |
 
 ## Keyboard & Reduced Motion
 
@@ -37,18 +89,23 @@ npx shadcn@latest add @glaze/hold-button
 
 ### HoldButton
 
-Extends: `Omit<React.ComponentProps<'button'>, 'onClick'>`
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button). Narrowed as `Omit<React.ComponentProps<'button'>, 'onClick' \| 'children'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `duration?` | `number` | `1000` | Hold duration (ms) |
 | `onConfirm?` | `() => void` | — | Fired when the hold completes |
-| `holdingLabel?` | `React.ReactNode` | — | Label shown while holding |
-| `confirmedLabel?` | `React.ReactNode` | `'已确认'` | Brief label shown after completion |
-| `variant?` | `HoldButtonVariant` | `'danger'` | — |
-| `size?` | `HoldButtonSize` | `'md'` | — |
+| `children?` | `React.ReactNode \| ((status: HoldButtonStatus) => React.ReactNode)` | — | Content at rest, or a function that gets the status and returns the content; `undefined` keeps the default |
+| `variant?` | `HoldButtonVariant` | `'danger'` | Color of the button and its hold fill |
+| `size?` | `HoldButtonSize` | `'md'` | Height and padding of the button |
 
-### Data Attributes (Base UI State)
+### Types
+
+- `HoldButtonVariant` = `'primary' \| 'danger' \| 'secondary'`
+- `HoldButtonSize` = `'sm' \| 'md' \| 'lg'`
+- `HoldButtonStatus` = `'idle' \| 'holding' \| 'confirmed'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -58,172 +115,3 @@ Extends: `Omit<React.ComponentProps<'button'>, 'onClick'>`
 ### CSS Variables
 
 - `--glaze-dur-fast`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { mergeProps } from '@base-ui/react/merge-props'
-import { Check } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { PRESS_CLASS } from '@/lib/motion'
-
-export type HoldButtonVariant = 'primary' | 'danger' | 'secondary'
-export type HoldButtonSize = 'sm' | 'md' | 'lg'
-
-export interface HoldButtonProps extends Omit<React.ComponentProps<'button'>, 'onClick'> {
-  /** Hold duration (ms) */
-  duration?: number
-  /** Fired when the hold completes */
-  onConfirm?: () => void
-  /** Label shown while holding */
-  holdingLabel?: React.ReactNode
-  /** Brief label shown after completion */
-  confirmedLabel?: React.ReactNode
-  variant?: HoldButtonVariant
-  size?: HoldButtonSize
-}
-
-const SIZE_CLASSES: Record<HoldButtonSize, string> = {
-  sm: 'h-8 px-3.5 text-xs',
-  md: 'h-10 px-4 text-sm',
-  lg: 'h-12 px-6 text-base',
-}
-
-const BASE_VARIANT: Record<HoldButtonVariant, string> = {
-  primary: 'bg-glaze-n50 text-glaze-n900 hover:bg-glaze-n100',
-  danger: 'bg-glaze-coral-100 text-glaze-coral-700 hover:bg-glaze-coral-100/90',
-  secondary: 'bg-glaze-accent-100 text-glaze-accent-900',
-}
-
-const FILL_VARIANT: Record<HoldButtonVariant, string> = {
-  primary: 'bg-glaze-inverse text-glaze-on-inverse',
-  danger: 'bg-glaze-coral-700 text-glaze-on-inverse',
-  secondary: 'bg-glaze-accent-700 text-glaze-on-inverse',
-}
-
-export function HoldButton({
-  duration = 1000,
-  onConfirm,
-  holdingLabel,
-  confirmedLabel = '已确认',
-  variant = 'danger',
-  size = 'md',
-  disabled,
-  className,
-  children = '长按确认',
-  ...props
-}: HoldButtonProps) {
-  const [holding, setHolding] = React.useState(false)
-  const [confirmed, setConfirmed] = React.useState(false)
-  const timerRef = React.useRef<number | null>(null)
-  const resetRef = React.useRef<number | null>(null)
-
-  const clearTimers = React.useCallback(() => {
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current)
-      timerRef.current = null
-    }
-  }, [])
-
-  React.useEffect(() => {
-    return () => {
-      clearTimers()
-      if (resetRef.current !== null) window.clearTimeout(resetRef.current)
-    }
-  }, [clearTimers])
-
-  const startHold = React.useCallback(() => {
-    if (disabled || holding) return
-    setConfirmed(false)
-    setHolding(true)
-    clearTimers()
-    timerRef.current = window.setTimeout(() => {
-      timerRef.current = null
-      setHolding(false)
-      setConfirmed(true)
-      onConfirm?.()
-      if (resetRef.current !== null) window.clearTimeout(resetRef.current)
-      resetRef.current = window.setTimeout(() => {
-        setConfirmed(false)
-        resetRef.current = null
-      }, 1500)
-    }, duration)
-  }, [disabled, holding, clearTimers, duration, onConfirm])
-
-  const cancelHold = React.useCallback(() => {
-    clearTimers()
-    setHolding(false)
-  }, [clearTimers])
-
-  const activeContent = confirmed ? (
-    <>
-      <Check size={15} weight="bold" />
-      <span>{confirmedLabel}</span>
-    </>
-  ) : holding && holdingLabel ? (
-    holdingLabel
-  ) : (
-    children
-  )
-
-  return (
-    <button
-      type="button"
-      data-slot="hold-button"
-      data-holding={holding ? '' : undefined}
-      data-confirmed={confirmed ? '' : undefined}
-      data-variant={variant}
-      disabled={disabled}
-      className={cn(
-        'relative inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full font-medium whitespace-nowrap select-none outline-none',
-        PRESS_CLASS,
-        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
-        'disabled:pointer-events-none disabled:opacity-45',
-        SIZE_CLASSES[size],
-        BASE_VARIANT[variant],
-        className,
-      )}
-      {...mergeProps<'button'>(
-        {
-          onPointerDown(event) {
-            if (event.button === 0) startHold()
-          },
-          onPointerUp: cancelHold,
-          onPointerLeave: cancelHold,
-          onPointerCancel: cancelHold,
-          onKeyDown(event) {
-            if ((event.key !== ' ' && event.key !== 'Enter') || event.repeat) return
-            event.preventDefault()
-            startHold()
-          },
-          onKeyUp(event) {
-            if (event.key === ' ' || event.key === 'Enter') cancelHold()
-          },
-        },
-        props,
-      )}
-    >
-      <span className="relative z-0 inline-flex items-center gap-1.5">{activeContent}</span>
-
-      <span
-        aria-hidden="true"
-        className={cn(
-          'pointer-events-none absolute inset-0 z-10 inline-flex items-center justify-center gap-1.5 rounded-full',
-          FILL_VARIANT[variant],
-        )}
-        style={{
-          clipPath: confirmed || holding ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)',
-          transition: confirmed
-            ? 'clip-path 150ms cubic-bezier(0.2, 0, 0, 1)'
-            : holding
-              ? `clip-path ${duration}ms linear`
-              : 'clip-path 180ms cubic-bezier(0.2, 0, 0, 1)',
-        }}
-      >
-        {activeContent}
-      </span>
-    </button>
-  )
-}
-```

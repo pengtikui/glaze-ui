@@ -1,0 +1,27 @@
+{
+  "exportName": "MediaMagazineBlock",
+  "title": {
+    "zh": "杂志首页",
+    "en": "Magazine Front Page"
+  },
+  "category": "media",
+  "tone": "coral",
+  "description": {
+    "zh": "报刊式分栏的头条、排行与文章。",
+    "en": "Lead story, ranking, and articles in newspaper columns."
+  },
+  "highlights": [
+    {
+      "zh": "按话题筛选文章",
+      "en": "Filter stories by topic"
+    },
+    {
+      "zh": "悬停作者看简介",
+      "en": "Author details on hover"
+    },
+    {
+      "zh": "分页浏览",
+      "en": "Pages of stories"
+    }
+  ]
+}

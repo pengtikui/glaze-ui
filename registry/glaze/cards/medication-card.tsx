@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Check } from '@phosphor-icons/react'
+import { CheckIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -61,7 +61,7 @@ export function MedicationCard({
                     : 'bg-(--tile-track)',
               )}
             >
-              {taken[i] && <Check size={14} weight="bold" aria-label="已服用" />}
+              {taken[i] && <CheckIcon size={14} weight="bold" aria-label="已服用" />}
             </span>
             {dose.time}
           </li>

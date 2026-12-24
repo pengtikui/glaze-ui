@@ -1,0 +1,58 @@
+{
+  "title": "Skeleton",
+  "cnTitle": "骨架屏",
+  "category": "feedback",
+  "kind": "primitive",
+  "description": {
+    "zh": "内容加载时的占位块，自动适配卡片底色。",
+    "en": "Loading placeholder block that adapts to the surrounding card tone."
+  },
+  "parts": [
+    "Skeleton",
+    "SkeletonText"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-variant",
+      "zh": "动效方式（pulse | shimmer）",
+      "en": "Animation style (pulse | shimmer)"
+    },
+    {
+      "attr": "data-shape",
+      "zh": "形状圆角（pill | box | circle | tile）",
+      "en": "Border radius shape (pill | box | circle | tile)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "已知目标布局结构的异步加载占位，减少内容到达后的抖动",
+      "en": "Async loading placeholder matching a known layout to prevent layout shift"
+    },
+    {
+      "zh": "放在任意柔彩或深色 Tile 内自动适配占位底色",
+      "en": "Automatically adapts placeholder tone inside any pastel or dark Tile"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "progress",
+      "zh": "可量化完成百分比的任务（上传、导入、导出）",
+      "en": "Tasks with measurable completion percentage (upload, import, export)"
+    },
+    {
+      "slug": "empty-state",
+      "zh": "加载已完成但结果为空",
+      "en": "Loading has finished and returned no results"
+    },
+    {
+      "slug": "aspect-ratio",
+      "zh": "图片或视频只需按固定比例留出位置",
+      "en": "Images or video only need space reserved at a fixed ratio"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "开启减动效时关闭 shimmer / pulse 闪烁，保持静态占位块",
+    "en": "Disables shimmer/pulse animations and renders static blocks when reduced motion is enabled"
+  }
+}

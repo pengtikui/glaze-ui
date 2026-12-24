@@ -2,17 +2,72 @@
 
 > Loading placeholder block that adapts to the surrounding card tone.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/skeleton`
+- Import from: `@/components/ui/skeleton`
+- Exports: `Skeleton`, `SkeletonText`
+- npm dependencies: `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/skeleton.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/skeleton-demo.json
 
-```bash
-npx shadcn@latest add @glaze/skeleton
+## Usage
+
+```tsx
+import { Skeleton } from '@/components/ui/skeleton'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3.5">
+      <Skeleton shape="circle" className="h-10 w-10 shrink-0" />
+      <div className="flex flex-1 flex-col gap-2">
+        <Skeleton className="h-4 w-2/3" />
+        <Skeleton className="h-3.5 w-full" />
+      </div>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/skeleton.json`
-- **Import Path**: `@/components/ui/skeleton`
-- **Exports**: `Skeleton`, `SkeletonText`
-- **NPM Dependencies**: `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tile`, `@glaze/tokens`
+## Examples
+
+### Shapes and multi-line text
+
+shape accepts pill, box, circle, or tile; SkeletonText automatically shortens the last line.
+
+```tsx
+import { Skeleton, SkeletonText } from '@/components/ui/skeleton'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex items-center gap-4">
+        <Skeleton shape="pill" className="h-6 w-20" />
+        <Skeleton shape="box" className="h-12 w-24" />
+        <Skeleton shape="circle" className="h-12 w-12" />
+        <Skeleton shape="tile" className="h-14 w-28" />
+      </div>
+      <SkeletonText lines={3} />
+    </div>
+  )
+}
+```
+
+### Shimmer and tile adaptation
+
+Enable shimmer with variant="shimmer"; adapts automatically inside pastel and dark tiles.
+
+```tsx
+import { Skeleton, SkeletonText } from '@/components/ui/skeleton'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <Tile size="s" tone="accent" className="gap-3">
+      <Skeleton variant="shimmer" className="h-4 w-20" />
+      <SkeletonText variant="shimmer" lines={2} />
+    </Tile>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,9 +76,9 @@ npx shadcn@latest add @glaze/skeleton
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Progress](/llms/components/progress.md) | Tasks with measurable completion percentage (upload, import, export) |
-| [EmptyState](/llms/components/empty-state.md) | Loading has finished and returned no results |
-| [AspectRatio](/llms/components/aspect-ratio.md) | Images or video only need space reserved at a fixed ratio |
+| [Progress](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/progress.md) | Tasks with measurable completion percentage (upload, import, export) |
+| [EmptyState](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/empty-state.md) | Loading has finished and returned no results |
+| [AspectRatio](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/aspect-ratio.md) | Images or video only need space reserved at a fixed ratio |
 
 ## Keyboard & Reduced Motion
 
@@ -33,7 +88,7 @@ npx shadcn@latest add @glaze/skeleton
 
 ### Skeleton
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -42,108 +97,21 @@ Extends: `React.ComponentProps<'div'>`
 
 ### SkeletonText
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `lines?` | `number` | `3` | Number of placeholder lines |
 | `variant?` | `SkeletonVariant` | `'pulse'` | Animation |
 
-### Data Attributes (Base UI State)
+### Types
+
+- `SkeletonVariant` = `'pulse' \| 'shimmer'`
+- `SkeletonShape` = `'pill' \| 'box' \| 'circle' \| 'tile'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-variant` | Animation style (pulse | shimmer) |
 | `data-shape` | Border radius shape (pill | box | circle | tile) |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { cn } from 'cn'
-import { useTileTheme } from '@/components/ui/tile'
-import { alpha } from '@/lib/tokens'
-
-export type SkeletonVariant = 'pulse' | 'shimmer'
-export type SkeletonShape = 'pill' | 'box' | 'circle' | 'tile'
-
-export interface SkeletonProps extends React.ComponentProps<'div'> {
-  /** Animation: pulse fades in and out, shimmer sweeps a highlight */
-  variant?: SkeletonVariant
-  /** Corner shape: pill, box inner radius, circle, tile card radius */
-  shape?: SkeletonShape
-}
-
-const SHAPE_CLASSES: Record<SkeletonShape, string> = {
-  pill: 'rounded-full',
-  box: 'rounded-inner',
-  circle: 'aspect-square rounded-full',
-  tile: 'rounded-tile',
-}
-
-export function Skeleton({
-  variant = 'pulse',
-  shape = 'pill',
-  className,
-  style,
-  ...props
-}: SkeletonProps) {
-  const theme = useTileTheme()
-  const isTintedTile = theme.id !== 'white'
-
-  return (
-    <div
-      data-slot="skeleton"
-      data-variant={variant}
-      data-shape={shape}
-      aria-hidden="true"
-      className={cn(
-        'relative overflow-hidden',
-        !isTintedTile && 'bg-glaze-n100',
-        variant === 'pulse' ? 'animate-pulse' : 'animate-glaze-skeleton',
-        SHAPE_CLASSES[shape],
-        className,
-      )}
-      style={
-        isTintedTile
-          ? { backgroundColor: alpha(theme.ink, theme.dark ? 14 : 10), ...style }
-          : style
-      }
-      {...props}
-    />
-  )
-}
-
-export interface SkeletonTextProps extends React.ComponentProps<'div'> {
-  /** Number of placeholder lines */
-  lines?: number
-  /** Animation */
-  variant?: SkeletonVariant
-}
-
-/** Multi-line text skeleton; the last line is shorter. */
-export function SkeletonText({
-  lines = 3,
-  variant = 'pulse',
-  className,
-  ...props
-}: SkeletonTextProps) {
-  const count = Math.max(1, lines)
-  return (
-    <div
-      data-slot="skeleton-text"
-      aria-hidden="true"
-      className={cn('flex w-full flex-col gap-2.5', className)}
-      {...props}
-    >
-      {Array.from({ length: count }).map((_, index) => (
-        <Skeleton
-          key={index}
-          variant={variant}
-          className={cn('h-3.5', count > 1 && index === count - 1 ? 'w-3/5' : 'w-full')}
-        />
-      ))}
-    </div>
-  )
-}
-```

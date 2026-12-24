@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { CopyIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CopyButton } from '@/components/ui/copy-button'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -54,7 +55,7 @@ export function JsonInspectorCard({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
+            <span className="truncate font-glaze-display text-base font-semibold">{title}</span>
             {badge && (
               <HueTag hue="sky" size="xs" tone={theme.dark ? 'solid' : 'soft'}>
                 {badge}
@@ -63,7 +64,7 @@ export function JsonInspectorCard({
           </div>
           {subtitle && (
             <div
-              className="mt-0.5 truncate font-glaze-mono text-[12px]"
+              className="mt-0.5 truncate font-glaze-mono text-xs"
               style={{ color: theme.soft }}
             >
               {subtitle}
@@ -73,11 +74,12 @@ export function JsonInspectorCard({
 
         <CopyButton
           value={serialized}
-          label="复制 JSON"
-          copiedLabel="已复制"
           size="sm"
           variant={theme.dark ? 'dark-surface' : 'secondary'}
-        />
+        >
+          <CopyIcon size={14} weight="bold" />
+          复制 JSON
+        </CopyButton>
       </div>
 
       <JsonViewer

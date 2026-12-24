@@ -1,0 +1,61 @@
+{
+  "title": "AiReasoning",
+  "cnTitle": "AI 推理过程",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "可折叠的 AI 思考过程，支持实时计时与立即回答。",
+    "en": "Collapsible AI reasoning panel with live timer and skip-to-answer action."
+  },
+  "parts": [
+    "AiReasoning",
+    "AiReasoningTrigger",
+    "AiReasoningAction",
+    "AiReasoningContent"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-streaming",
+      "zh": "推理内容正在流式输出",
+      "en": "Present while reasoning text is streaming"
+    },
+    {
+      "attr": "data-panel-open",
+      "zh": "推理明细面板已展开",
+      "en": "Present when the reasoning details panel is expanded"
+    }
+  ],
+  "cssVars": [
+    "--collapsible-panel-height",
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "展示模型单段流式思考过程（如 DeepSeek / Claude Thinking），完成后自动折叠并显示耗时",
+      "en": "Single streaming thought block (e.g. DeepSeek / Claude Thinking) that auto-collapses with elapsed time once finished"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "ai-chain-of-thought",
+      "zh": "思考过程是结构化的多步阶段（搜索、分析、结论）",
+      "en": "Structured multi-step stages (search, analyze, conclude)"
+    },
+    {
+      "slug": "ai-trace-waterfall",
+      "zh": "需要精确时间轴与父子 Span 耗时对比",
+      "en": "Exact timelines and parent-child span latency breakdowns"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter / Space",
+      "zh": "展开或折叠推理详情",
+      "en": "Expand or collapse reasoning details"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

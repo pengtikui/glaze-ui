@@ -1,0 +1,13 @@
+{
+  "code": "S16",
+  "componentName": "TemperatureCard",
+  "name": {
+    "zh": "温度调节",
+    "en": "Thermostat"
+  },
+  "slots": {
+    "zh": "房间 · 可交互 ± 调温",
+    "en": "Room · interactive +/- temperature controls"
+  },
+  "domain": "life"
+}

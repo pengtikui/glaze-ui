@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { NumberField as BaseNumberField } from '@base-ui/react/number-field'
-import { Minus, Plus } from '@phosphor-icons/react'
+import { MinusIcon, PlusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL, PRESS_CLASS } from '@/lib/motion'
 
@@ -127,7 +127,7 @@ export function NumberFieldDecrement({
       className={cn(STEP_BUTTON, PRESS_CLASS, 'mr-auto', className)}
       {...props}
     >
-      {children ?? <Minus size={14} weight="bold" />}
+      {children ?? <MinusIcon size={14} weight="bold" />}
     </BaseNumberField.Decrement>
   )
 }
@@ -143,7 +143,7 @@ export function NumberFieldIncrement({
       className={cn(STEP_BUTTON, PRESS_CLASS, 'ml-auto', className)}
       {...props}
     >
-      {children ?? <Plus size={14} weight="bold" />}
+      {children ?? <PlusIcon size={14} weight="bold" />}
     </BaseNumberField.Increment>
   )
 }

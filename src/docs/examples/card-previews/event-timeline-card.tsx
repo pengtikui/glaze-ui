@@ -5,6 +5,7 @@ const preview: CardPreview = () => (
   <EventTimelineCard
                   tone="white"
                   title="系统事件"
+                  subtitle="今天"
                   events={[
                     { time: '14:20', text: '自动快照备份完成', status: 'normal' },
                     { time: '12:05', text: '发布 v2.0 候选版本', status: 'info' },

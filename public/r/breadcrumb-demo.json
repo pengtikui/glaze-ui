@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-demo",
+  "type": "registry:component",
+  "title": "Breadcrumb examples",
+  "description": "Usage examples for Breadcrumb: basic usage; Collapsed middle items; Custom separator and link rendering.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/breadcrumb"
+  ],
+  "categories": [
+    "examples",
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "examples/breadcrumb/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/breadcrumb/usage.tsx",
+      "content": "import {\n  Breadcrumb,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from '@/components/ui/breadcrumb'\n\nexport function Example() {\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#home\">Workspace</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#clusters\">Clusters</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbPage>Shanghai primary node</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  )\n}\n"
+    },
+    {
+      "path": "examples/breadcrumb/collapsed.tsx",
+      "type": "registry:component",
+      "target": "components/examples/breadcrumb/collapsed.tsx",
+      "content": "import { HouseIcon } from '@phosphor-icons/react'\nimport {\n  Breadcrumb,\n  BreadcrumbEllipsis,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from '@/components/ui/breadcrumb'\n\nexport function Example() {\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#root\"><HouseIcon size={14} /><span>Home</span></BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem><BreadcrumbEllipsis /></BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem><BreadcrumbLink href=\"#settings\">Settings</BreadcrumbLink></BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem><BreadcrumbPage>Access keys</BreadcrumbPage></BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  )\n}\n"
+    },
+    {
+      "path": "examples/breadcrumb/custom-separator.tsx",
+      "type": "registry:component",
+      "target": "components/examples/breadcrumb/custom-separator.tsx",
+      "content": "import {\n  Breadcrumb,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from '@/components/ui/breadcrumb'\n\nexport function Example() {\n  return (\n    <Breadcrumb aria-label=\"Docs path\">\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink render={<button type=\"button\" />}>All projects</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator>/</BreadcrumbSeparator>\n        <BreadcrumbItem>\n          <BreadcrumbLink render={<button type=\"button\" />}>Payment gateway</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator>/</BreadcrumbSeparator>\n        <BreadcrumbItem>\n          <BreadcrumbPage>Webhook logs</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  )\n}\n"
+    }
+  ]
+}

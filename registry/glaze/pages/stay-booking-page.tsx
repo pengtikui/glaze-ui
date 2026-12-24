@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { differenceInCalendarDays } from 'date-fns'
-import { Heart, MapPin, Minus, Plus, Star } from '@phosphor-icons/react'
+import { HeartIcon, MapPinIcon, MinusIcon, PlusIcon, StarIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import BathIcon from 'kubai-icons-react/icons/bath'
 import BicycleIcon from 'kubai-icons-react/icons/bicycle'
@@ -140,16 +140,16 @@ export function StayBookingPage() {
                 toast({ title: saved ? '已取消收藏' : '已收藏', status: 'normal' })
               }}
             >
-              <Heart size={20} weight={saved ? 'fill' : 'regular'} />
+              <HeartIcon size={20} weight={saved ? 'fill' : 'regular'} />
             </Button>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-base text-glaze-n700">
             <span className="flex items-center gap-1.5">
-              <MapPin size={18} aria-hidden />
+              <MapPinIcon size={18} aria-hidden />
               安吉 · 山川乡
             </span>
             <span className="flex items-center gap-1.5">
-              <Star size={18} weight="fill" className="text-glaze-lemon-500" aria-hidden />
+              <StarIcon size={18} weight="fill" className="text-glaze-lemon-500" aria-hidden />
               4.9 · 128 条评价
             </span>
           </div>
@@ -188,13 +188,13 @@ export function StayBookingPage() {
               </span>
               <span className="flex items-center gap-2">
                 <Button size="icon" variant="dark-surface" aria-label="减少一人" disabled={guests === 1} onClick={() => setGuests(guests - 1)}>
-                  <Minus size={16} />
+                  <MinusIcon size={16} />
                 </Button>
                 <span className="w-8 text-center text-xl font-semibold tabular-nums" aria-live="polite">
                   {guests}
                 </span>
                 <Button size="icon" variant="dark-surface" aria-label="增加一人" disabled={guests === room.guests} onClick={() => setGuests(guests + 1)}>
-                  <Plus size={16} />
+                  <PlusIcon size={16} />
                 </Button>
               </span>
             </div>
@@ -306,7 +306,7 @@ export function StayBookingPage() {
                   item.id === placeId ? 'bg-glaze-coral-500 text-glaze-on-accent' : 'bg-glaze-n0 text-glaze-n900',
                 )}
               >
-                <MapPin size={18} weight="fill" aria-hidden />
+                <MapPinIcon size={18} weight="fill" aria-hidden />
               </button>
             ))}
             <span className="absolute bottom-4 left-4 rounded-full bg-glaze-n0 px-4 py-2 text-sm font-medium" aria-live="polite">

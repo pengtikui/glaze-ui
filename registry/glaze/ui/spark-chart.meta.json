@@ -1,0 +1,32 @@
+{
+  "title": "SparkChart",
+  "cnTitle": "迷你图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "放在卡片里的迷你趋势图，没有坐标轴。",
+    "en": "Axis-free sparkline chart designed to sit inside cards."
+  },
+  "parts": [
+    "SparkChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "指标卡片、表格行或列表里无坐标轴的极简趋势缩略图",
+      "en": "Minimal axis-free trend sparkline inside metric cards, table rows, or lists"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "line-chart",
+      "zh": "需要坐标轴刻度、图例与逐点交互 Tooltip",
+      "en": "Axis ticks, legends, and interactive point tooltips"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
+    "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"
+  }
+}

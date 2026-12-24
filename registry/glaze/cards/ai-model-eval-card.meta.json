@@ -1,0 +1,13 @@
+{
+  "code": "F14",
+  "componentName": "AiModelEvalCard",
+  "name": {
+    "zh": "模型评测",
+    "en": "Model Evaluation"
+  },
+  "slots": {
+    "zh": "延迟/吞吐/推理得分对比 · 一键切换主路由",
+    "en": "Latency, throughput, and reasoning score table · one-click primary route switch"
+  },
+  "domain": "ai"
+}

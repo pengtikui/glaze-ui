@@ -2,18 +2,112 @@
 
 > Single-line text input with optional leading and trailing addons.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/input`
+- Import from: `@/components/ui/input`
+- Exports: `Input`, `InputGroup`, `InputGroupAddon`, `INPUT_GROUP_CONTROL`, `InputGroupInput`, `InputGroupText`, `InputGroupButton`
+- Built on: `@base-ui/react/input` ([Base UI docs](https://base-ui.com/react/components/input.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/input.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/input-demo.json
 
-```bash
-npx shadcn@latest add @glaze/input
+## Usage
+
+```tsx
+import { MagnifyingGlassIcon } from '@phosphor-icons/react'
+import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <InputGroup>
+        <InputGroupAddon>
+          <MagnifyingGlassIcon size={16} />
+        </InputGroupAddon>
+        <InputGroupInput placeholder="Search nodes" />
+      </InputGroup>
+      <Input defaultValue="web-prod-01" />
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/input.json`
-- **Import Path**: `@/components/ui/input`
-- **Exports**: `Input`, `InputGroup`, `InputGroupAddon`, `INPUT_GROUP_CONTROL`, `InputGroupInput`, `InputGroupText`, `InputGroupButton`
-- **Base UI Primitive**: `@base-ui/react/input` ([Base UI Docs](https://base-ui.com/react/components/input))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Icons and addons
+
+```tsx
+import * as React from 'react'
+import { AtIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+} from '@/components/ui/input'
+
+export function Example() {
+  const [value, setValue] = React.useState('Quarterly report')
+  return (
+    <div className="flex flex-col gap-3">
+      <InputGroup>
+        <InputGroupAddon>
+          <MagnifyingGlassIcon size={16} />
+        </InputGroupAddon>
+        <InputGroupInput value={value} onChange={(e) => setValue(e.target.value)} />
+        {value && (
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton onClick={() => setValue('')} aria-label="Clear">
+              <XIcon size={13} weight="bold" />
+            </InputGroupButton>
+          </InputGroupAddon>
+        )}
+      </InputGroup>
+      <InputGroup>
+        <InputGroupAddon>
+          <AtIcon size={15} />
+        </InputGroupAddon>
+        <InputGroupInput defaultValue="ops-team" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupText>.example.com</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  )
+}
+```
+
+### Sizes and surfaces
+
+size accepts sm or md; use surface="white" on the gray page background.
+
+```tsx
+import { Input } from '@/components/ui/input'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Input size="sm" surface="white" placeholder="Small" />
+      <Input size="md" surface="white" placeholder="Default" />
+    </div>
+  )
+}
+```
+
+### Disabled and read-only
+
+```tsx
+import { Input } from '@/components/ui/input'
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Input disabled defaultValue="web-prod-01" />
+      <Input readOnly defaultValue="https://example.com/invite/8f3k2a" />
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,31 +115,31 @@ npx shadcn@latest add @glaze/input
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Textarea](/llms/components/textarea.md) | Multi-line notes, long descriptions, or text requiring line breaks |
-| [NumberField](/llms/components/number-field.md) | Numeric values with min/max bounds, steps, or increment/decrement buttons |
-| [InlineEdit](/llms/components/inline-edit.md) | Read-first text that switches to inline editing on click |
-| [Autocomplete](/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions |
-| [PasswordField](/llms/components/password-field.md) | Passwords or tokens that need a show / hide button |
-| [TimeField](/llms/components/time-field.md) | Entering a time of day |
-| [PhoneField](/llms/components/phone-field.md) | Phone numbers with a country or region select |
-| [CreditCardField](/llms/components/credit-card-field.md) | Card number, expiry date, and security code |
-| [IbanField](/llms/components/iban-field.md) | International bank account numbers |
+| [Textarea](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/textarea.md) | Multi-line notes, long descriptions, or text requiring line breaks |
+| [NumberField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/number-field.md) | Numeric values with min/max bounds, steps, or increment/decrement buttons |
+| [InlineEdit](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/inline-edit.md) | Read-first text that switches to inline editing on click |
+| [Autocomplete](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/autocomplete.md) | Free-text input with live dropdown suggestions |
+| [PasswordField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/password-field.md) | Passwords or tokens that need a show / hide button |
+| [TimeField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/time-field.md) | Entering a time of day |
+| [PhoneField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/phone-field.md) | Phone numbers with a country or region select |
+| [CreditCardField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/credit-card-field.md) | Card number, expiry date, and security code |
+| [IbanField](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/iban-field.md) | International bank account numbers |
 
 ## API Reference
 
 ### Input
 
-Extends: `Omit<React.ComponentProps<typeof BaseInput>, 'className' | 'size'>`
+Also takes the props of [Base UI Input](https://base-ui.com/react/components/input.md). Narrowed as `Omit<React.ComponentProps<typeof BaseInput>, 'className' \| 'size'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `surface?` | `InputSurface` | `'soft'` | Background: soft on white cards, white on the page background |
 | `size?` | `InputSize` | `'md'` | Height: sm 32px, md 40px |
-| `className?` | `string` | — | — |
+| `className?` | `string` | — | Class names added to the root element |
 
 ### InputGroup
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -54,7 +148,7 @@ Extends: `React.ComponentProps<'div'>`
 
 ### InputGroupAddon
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -62,29 +156,30 @@ Extends: `React.ComponentProps<'div'>`
 
 ### INPUT_GROUP_CONTROL
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### InputGroupInput
 
-Extends: `Omit<React.ComponentProps<typeof BaseInput>, 'className'>`
+Also takes the props of [Base UI Input](https://base-ui.com/react/components/input.md). Narrowed as `Omit<React.ComponentProps<typeof BaseInput>, 'className'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `className?` | `string` | — | — |
+| `className?` | `string` | — | Class names added to the input |
 
 ### InputGroupText
 
-Extends: `React.ComponentProps<'span'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 ### InputGroupButton
 
-Extends: `React.ComponentProps<'button'>`
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button).
 
-Inherits standard Base UI / HTML element props.
+### Types
 
-### Data Attributes (Base UI State)
+- `InputSize` = `'sm' \| 'md'`
+- `InputSurface` = `'soft' \| 'white'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -92,148 +187,3 @@ Inherits standard Base UI / HTML element props.
 | `data-focused` | Present when the input is focused |
 | `data-invalid` | Present when validation fails inside a Field |
 | `data-align` | Alignment of InputGroupAddon (inline-start | inline-end) |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Input as BaseInput } from '@base-ui/react/input'
-import { cn } from 'cn'
-import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL } from '@/lib/motion'
-
-export type InputSize = 'sm' | 'md'
-export type InputSurface = 'soft' | 'white'
-
-export interface InputProps
-  extends Omit<React.ComponentProps<typeof BaseInput>, 'className' | 'size'> {
-  /** Background: soft on white cards, white on the page background */
-  surface?: InputSurface
-  /** Height: sm 32px, md 40px */
-  size?: InputSize
-  className?: string
-}
-
-const SIZE_CLASS: Record<InputSize, string> = {
-  sm: 'h-8 text-sm',
-  md: 'h-10 text-sm',
-}
-
-const SURFACE_CLASS: Record<InputSurface, string> = {
-  soft: CONTROL_SOFT,
-  white: CONTROL_WHITE,
-}
-
-export function Input({ surface = 'soft', size = 'md', className, ...props }: InputProps) {
-  return (
-    <BaseInput
-      data-slot="input"
-      className={cn(
-        'w-full px-4 text-glaze-n900 placeholder:text-glaze-n500',
-        SIZE_CLASS[size],
-        PILL_CONTROL,
-        SURFACE_CLASS[surface],
-        'data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-glaze-coral-500',
-        'disabled:cursor-not-allowed disabled:opacity-50',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export interface InputGroupProps extends React.ComponentProps<'div'> {
-  /** Background: soft on white cards, white on the page background */
-  surface?: InputSurface
-  /** Height: sm 32px, md 40px */
-  size?: InputSize
-}
-
-/** Input shell with icons, buttons or text; put InputGroupInput and InputGroupAddon inside. */
-export function InputGroup({ surface = 'soft', size = 'md', className, ...props }: InputGroupProps) {
-  return (
-    <div
-      data-slot="input-group"
-      role="group"
-      className={cn(
-        'relative flex w-full items-center gap-2 px-4',
-        SIZE_CLASS[size],
-        PILL_CONTROL,
-        SURFACE_CLASS[surface],
-        'has-[[data-slot=input-group-control][data-invalid]]:ring-2 has-[[data-slot=input-group-control][data-invalid]]:ring-inset has-[[data-slot=input-group-control][data-invalid]]:ring-glaze-coral-500',
-        'has-[[data-slot=input-group-control]:disabled]:opacity-50',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export interface InputGroupAddonProps extends React.ComponentProps<'div'> {
-  /** Whether it goes before or after the input */
-  align?: 'inline-start' | 'inline-end'
-}
-
-export function InputGroupAddon({
-  align = 'inline-start',
-  className,
-  ...props
-}: InputGroupAddonProps) {
-  return (
-    <div
-      data-slot="input-group-addon"
-      data-align={align}
-      className={cn(
-        'flex shrink-0 items-center gap-1 text-glaze-n500',
-        align === 'inline-start' ? 'order-first' : 'order-last',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-/** Look of the input inside an InputGroup, for controls that bring their own element */
-export const INPUT_GROUP_CONTROL =
-  'h-full w-full min-w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed'
-
-export function InputGroupInput({
-  className,
-  ...props
-}: Omit<React.ComponentProps<typeof BaseInput>, 'className'> & { className?: string }) {
-  return (
-    <BaseInput
-      data-slot="input-group-control"
-      className={cn(INPUT_GROUP_CONTROL, className)}
-      {...props}
-    />
-  )
-}
-
-export function InputGroupText({ className, ...props }: React.ComponentProps<'span'>) {
-  return (
-    <span
-      data-slot="input-group-text"
-      className={cn('flex items-center gap-1 text-xs font-medium text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-
-export function InputGroupButton({
-  className,
-  type = 'button',
-  ...props
-}: React.ComponentProps<'button'>) {
-  return (
-    <button
-      data-slot="input-group-button"
-      type={type}
-      className={cn(
-        'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-6 min-w-6 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full px-1 text-glaze-n500 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:pointer-events-none disabled:opacity-50',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-```

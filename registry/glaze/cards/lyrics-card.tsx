@@ -1,13 +1,16 @@
 import * as React from 'react'
-import { Pause, Play } from '@phosphor-icons/react'
+import { PauseIcon, PlayIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
 export interface LyricsCardProps extends CardTileProps {
+  /** Song title */
   title: string
+  /** Artist name */
   artist: string
+  /** Lyric lines in singing order */
   lines: string[]
   /** Line sung at first, starting at 0 */
   defaultLine?: number
@@ -87,7 +90,7 @@ export function LyricsCard({
           aria-label={playing ? '暂停' : '播放'}
           onClick={() => setPlaying(!playing)}
         >
-          {playing ? <Pause size={18} weight="fill" /> : <Play size={18} weight="fill" />}
+          {playing ? <PauseIcon size={18} weight="fill" /> : <PlayIcon size={18} weight="fill" />}
         </Button>
       </div>
     </Tile>

@@ -1,17 +1,17 @@
 import * as React from 'react'
 import { motion } from 'motion/react'
 import {
-  Bell,
-  ChartBar,
-  Check,
-  Clock,
-  Copy,
-  Folder,
-  Heart,
-  House,
-  List,
-  Star,
-  Sun,
+  BellIcon,
+  ChartBarIcon,
+  CheckIcon,
+  ClockIcon,
+  CopyIcon,
+  FolderIcon,
+  HeartIcon,
+  HouseIcon,
+  ListIcon,
+  StarIcon,
+  SunIcon,
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Grid } from '@/components/ui/grid'
@@ -445,7 +445,7 @@ function useFoundationsLocale() {
   return { locale, isEn, copy: FOUNDATIONS_COPY[locale] }
 }
 
-const ICON_SAMPLES = [House, Star, Bell, ChartBar, Folder, Heart, Clock, List, Sun, Check]
+const ICON_SAMPLES = [HouseIcon, StarIcon, BellIcon, ChartBarIcon, FolderIcon, HeartIcon, ClockIcon, ListIcon, SunIcon, CheckIcon]
 
 /** The accent first, then the nine families. The docs site keeps the default accent (periwinkle). */
 const PALETTE_ROWS = [HUE_PALETTES.accent, ...HUE_LIST]
@@ -528,11 +528,13 @@ function BentoPaletteCard({ palette }: { palette: BentoPalette }) {
 
         <SiteCopyButton
           value={`BENTO_PALETTES['${palette.id}']`}
-          label={copy.bentoCopyHint}
           toastTitle={copy.bentoCopied(palette.id)}
           toastDescription={`${palette.accentClass} · ${palette.tones.join(' / ')} · ${palette.hero}`}
           className="bg-glaze-n25 text-glaze-n700 hover:bg-glaze-n50"
-        />
+        >
+          <CopyIcon size={14} weight="bold" />
+          {copy.bentoCopyHint}
+        </SiteCopyButton>
       </div>
 
       {/* Live 4-col mini Bento preview */}
@@ -670,7 +672,7 @@ export function FoundationsColorsSection() {
                       />
                       <span className="flex items-center gap-1 font-glaze-mono text-2xs text-glaze-n700 group-hover:text-glaze-n900">
                         {hex}
-                        <Copy size={11} className="opacity-0 transition-opacity group-hover:opacity-100" />
+                        <CopyIcon size={11} className="opacity-0 transition-opacity group-hover:opacity-100" />
                       </span>
                     </button>
                   )
@@ -969,7 +971,7 @@ export const FoundationsTypographySection = React.memo(function FoundationsTypog
             <div key={item.token} className="flex flex-col gap-1 rounded-item bg-glaze-n25 px-3.5 py-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-glaze-n900">{isEn ? TOKENS_EN.fontRoles[item.token]?.role ?? item.role : item.role}</span>
-                <span className="font-glaze-mono text-2xs text-glaze-n500">{item.token}</span>
+                <span className="font-glaze-mono text-2xs text-glaze-n600">{item.token}</span>
               </div>
               <span className="text-xs leading-relaxed text-glaze-n700">{item.family}</span>
               <span className="text-2xs text-glaze-n600">{isEn ? TOKENS_EN.fontRoles[item.token]?.weights ?? item.weights : item.weights}</span>

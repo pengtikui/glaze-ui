@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { Check, PencilSimple, X } from '@phosphor-icons/react'
+import { CheckIcon, PencilSimpleIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   createChangeEventDetails,
@@ -34,6 +34,7 @@ export interface InlineEditProps extends Omit<React.ComponentProps<'div'>, 'defa
   placeholder?: string
   /** Saves on blur; otherwise reverts */
   submitOnBlur?: boolean
+  /** Stops the text from being edited */
   disabled?: boolean
 }
 
@@ -164,7 +165,7 @@ export function InlineEditPreview({
         {children ?? (value || placeholder)}
       </span>
       {showIcon && (
-        <PencilSimple
+        <PencilSimpleIcon
           size={14}
           weight="bold"
           className="shrink-0 text-glaze-n500 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
@@ -178,7 +179,7 @@ export function InlineEditInput({
   className,
   ref,
   ...props
-}: Omit<React.ComponentProps<'input'>, 'value' | 'onChange'>) {
+}: Omit<React.ComponentProps<'input'>, 'value'>) {
   const { draft, setDraft, editing, placeholder, commit, cancel, submitOnBlur } =
     useInlineEditContext()
   const inputRef = React.useRef<HTMLInputElement>(null)
@@ -200,13 +201,13 @@ export function InlineEditInput({
       data-slot="inline-edit-input"
       value={draft}
       placeholder={placeholder}
-      onChange={(e) => setDraft(e.target.value)}
       className={cn(
         'min-w-28 rounded-item bg-glaze-n0 px-2 py-1 text-inherit font-inherit ring-2 ring-inset ring-glaze-accent-500 outline-none',
         className,
       )}
       {...mergeProps<'input'>(
         {
+          onChange: (event) => setDraft(event.target.value),
           onKeyDown(event) {
             if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
               event.preventDefault()
@@ -275,7 +276,7 @@ export function InlineEditSubmit({ className, children, ...props }: React.Compon
         props,
       )}
     >
-      {children ?? <Check size={13} weight="bold" />}
+      {children ?? <CheckIcon size={13} weight="bold" />}
     </button>
   )
 }
@@ -294,7 +295,7 @@ export function InlineEditCancel({ className, children, ...props }: React.Compon
         props,
       )}
     >
-      {children ?? <X size={13} weight="bold" />}
+      {children ?? <XIcon size={13} weight="bold" />}
     </button>
   )
 }

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "topology-group-demo",
+  "type": "registry:component",
+  "title": "TopologyGroup examples",
+  "description": "Usage examples for TopologyGroup: basic usage; Collapse; Faulted, selected, dimmed, and default summaries.",
+  "registryDependencies": [
+    "@glaze/topology",
+    "@glaze/topology-group",
+    "@glaze/topology-node"
+  ],
+  "categories": [
+    "examples",
+    "topology"
+  ],
+  "files": [
+    {
+      "path": "examples/topology-group/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/topology-group/usage.tsx",
+      "content": "import {\n  TopologyGroupBadge,\n  TopologyGroupContent,\n  TopologyGroupDescription,\n  TopologyGroupHeader,\n  TopologyGroupSummary,\n  TopologyGroupSurface,\n  TopologyGroupTitle,\n} from '@/components/ui/topology-group'\nimport {\n  TopologyNodeCard,\n  TopologyNodeDescription,\n  TopologyNodeHeader,\n  TopologyNodeIcon,\n  TopologyNodeStatusDot,\n  TopologyNodeTitle,\n} from '@/components/ui/topology-node'\n\nexport function Example() {\n  return (\n    <div className=\"grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2\">\n      <TopologyGroupSurface kind=\"az\" hue=\"accent\" className=\"min-h-[168px]\">\n        <TopologyGroupHeader>\n          <TopologyGroupBadge>AZ-A</TopologyGroupBadge>\n          <TopologyGroupTitle>Zone AZ-A · Core</TopologyGroupTitle>\n          <TopologyGroupDescription>10.20.1.0/24</TopologyGroupDescription>\n          <TopologyGroupSummary>4 nodes online</TopologyGroupSummary>\n        </TopologyGroupHeader>\n        <TopologyGroupContent>\n          <TopologyNodeCard kind=\"service\" hue=\"accent\" density=\"compact\" className=\"w-full\">\n            <TopologyNodeHeader>\n              <TopologyNodeIcon />\n              <div className=\"min-w-0 flex-1\">\n                <div className=\"flex items-center justify-between gap-1.5\">\n                  <TopologyNodeTitle>Auth Service</TopologyNodeTitle>\n                  <TopologyNodeStatusDot />\n                </div>\n                <TopologyNodeDescription>k8s · 6 pods</TopologyNodeDescription>\n              </div>\n            </TopologyNodeHeader>\n          </TopologyNodeCard>\n        </TopologyGroupContent>\n      </TopologyGroupSurface>\n\n      <TopologyGroupSurface kind=\"vlan\" hue=\"peach\" status=\"warning\" className=\"min-h-[168px]\">\n        <TopologyGroupHeader>\n          <TopologyGroupBadge>VLAN 20</TopologyGroupBadge>\n          <TopologyGroupTitle>Server subnet</TopologyGroupTitle>\n          <TopologyGroupDescription>192.168.20.0/24</TopologyGroupDescription>\n          <TopologyGroupSummary>1 node alerting</TopologyGroupSummary>\n        </TopologyGroupHeader>\n        <TopologyGroupContent>\n          <TopologyNodeCard kind=\"nas\" hue=\"peach\" status=\"warning\" density=\"compact\" className=\"w-full\">\n            <TopologyNodeHeader>\n              <TopologyNodeIcon />\n              <div className=\"min-w-0 flex-1\">\n                <div className=\"flex items-center justify-between gap-1.5\">\n                  <TopologyNodeTitle>Primary storage NAS</TopologyNodeTitle>\n                  <TopologyNodeStatusDot />\n                </div>\n                <TopologyNodeDescription>192.168.20.20 · 49°C</TopologyNodeDescription>\n              </div>\n            </TopologyNodeHeader>\n          </TopologyNodeCard>\n        </TopologyGroupContent>\n      </TopologyGroupSurface>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/topology-group/collapse.tsx",
+      "type": "registry:component",
+      "target": "components/examples/topology-group/collapse.tsx",
+      "content": "import * as React from 'react'\nimport {\n  TopologyGroupBadge,\n  TopologyGroupCollapseTrigger,\n  TopologyGroupContent,\n  TopologyGroupDescription,\n  TopologyGroupHeader,\n  TopologyGroupSummary,\n  TopologyGroupSurface,\n  TopologyGroupTitle,\n} from '@/components/ui/topology-group'\nimport {\n  TopologyNodeCard,\n  TopologyNodeDescription,\n  TopologyNodeHeader,\n  TopologyNodeIcon,\n  TopologyNodeStatusDot,\n  TopologyNodeTitle,\n} from '@/components/ui/topology-node'\nimport type { TopologyNodeKind } from '@/lib/topology'\n\nconst items: { label: string; subtitle: string; kind: TopologyNodeKind }[] = [\n  { label: 'Orders DB', subtitle: 'PostgreSQL 16', kind: 'database' },\n  { label: 'Inventory cache', subtitle: 'Redis · 6 shards', kind: 'cache' },\n  { label: 'Order events', subtitle: 'Kafka · 24 partitions', kind: 'queue' },\n]\n\nexport function Example() {\n  const [collapsed, setCollapsed] = React.useState(true)\n  return (\n    <TopologyGroupSurface kind=\"subnet\" hue=\"peach\" collapsed={collapsed} className=\"h-auto w-[264px]\">\n      <TopologyGroupHeader>\n        <TopologyGroupCollapseTrigger onClick={() => setCollapsed((v) => !v)} />\n        <TopologyGroupBadge />\n        <TopologyGroupTitle>Data tier</TopologyGroupTitle>\n        <TopologyGroupDescription>10.20.3.0/24</TopologyGroupDescription>\n        <TopologyGroupSummary>3 nodes</TopologyGroupSummary>\n      </TopologyGroupHeader>\n      {!collapsed && (\n        <TopologyGroupContent className=\"flex flex-col gap-2\">\n          {items.map((item) => (\n            <TopologyNodeCard key={item.label} kind={item.kind} density=\"compact\" className=\"w-full\">\n              <TopologyNodeHeader>\n                <TopologyNodeIcon />\n                <div className=\"min-w-0 flex-1\">\n                  <div className=\"flex items-center justify-between gap-1.5\">\n                    <TopologyNodeTitle>{item.label}</TopologyNodeTitle>\n                    <TopologyNodeStatusDot />\n                  </div>\n                  <TopologyNodeDescription>{item.subtitle}</TopologyNodeDescription>\n                </div>\n              </TopologyNodeHeader>\n            </TopologyNodeCard>\n          ))}\n        </TopologyGroupContent>\n      )}\n    </TopologyGroupSurface>\n  )\n}\n"
+    },
+    {
+      "path": "examples/topology-group/states-and-defaults.tsx",
+      "type": "registry:component",
+      "target": "components/examples/topology-group/states-and-defaults.tsx",
+      "content": "import {\n  TopologyGroupBadge,\n  TopologyGroupHeader,\n  TopologyGroupSummary,\n  TopologyGroupSurface,\n  TopologyGroupTitle,\n} from '@/components/ui/topology-group'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-2 gap-4\">\n      <TopologyGroupSurface kind=\"cluster\" status=\"error\" selected className=\"min-h-32\">\n        <TopologyGroupHeader>\n          <TopologyGroupBadge />\n          <TopologyGroupTitle>US West inference cluster</TopologyGroupTitle>\n          <TopologyGroupSummary />\n        </TopologyGroupHeader>\n      </TopologyGroupSurface>\n      <TopologyGroupSurface kind=\"rack\" hue=\"aqua\" dimmed className=\"min-h-32\">\n        <TopologyGroupHeader>\n          <TopologyGroupBadge />\n          <TopologyGroupTitle>A03 spare rack</TopologyGroupTitle>\n          <TopologyGroupSummary />\n        </TopologyGroupHeader>\n      </TopologyGroupSurface>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

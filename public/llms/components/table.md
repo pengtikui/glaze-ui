@@ -2,17 +2,129 @@
 
 > Base table with three row densities and optional sticky header.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/table`
+- Import from: `@/components/ui/table`
+- Exports: `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`
+- npm dependencies: `cn`
+- Registry dependencies: `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/table.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/table-demo.json
 
-```bash
-npx shadcn@latest add @glaze/table
+## Usage
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
+import { HueTag } from '@/components/ui/hue-tag'
+import { StatusPill } from '@/components/ui/status-pill'
+
+export function Example() {
+  return (
+    <Table>
+      <TableCaption>Core cluster node usage</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Node</TableHead>
+          <TableHead>Role</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead className="text-right">CPU</TableHead>
+          <TableHead className="text-right">Memory</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell className="font-medium">k8s-sh-01</TableCell>
+          <TableCell><HueTag size="sm">Ingress</HueTag></TableCell>
+          <TableCell><StatusPill status="normal">Online</StatusPill></TableCell>
+          <TableCell className="text-right font-glaze-mono">38%</TableCell>
+          <TableCell className="text-right font-glaze-mono">12.4 GB</TableCell>
+        </TableRow>
+        <TableRow data-state="selected">
+          <TableCell className="font-medium">k8s-sg-01</TableCell>
+          <TableCell><HueTag hue="aqua" size="sm">Worker</HueTag></TableCell>
+          <TableCell><StatusPill status="warning">High load</StatusPill></TableCell>
+          <TableCell className="text-right font-glaze-mono">72%</TableCell>
+          <TableCell className="text-right font-glaze-mono">29.8 GB</TableCell>
+        </TableRow>
+      </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableCell colSpan={3}>Cluster total</TableCell>
+          <TableCell className="text-right font-glaze-mono">Avg 58%</TableCell>
+          <TableCell className="text-right font-glaze-mono">90.4 GB</TableCell>
+        </TableRow>
+      </TableFooter>
+    </Table>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/table.json`
-- **Import Path**: `@/components/ui/table`
-- **Exports**: `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`
-- **NPM Dependencies**: `cn`
-- **Registry Dependencies**: `@glaze/style`
+## Examples
+
+### Density
+
+density accepts compact, comfortable, or spacious.
+
+```tsx
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+
+export function Example() {
+  return (
+    <Table density="compact">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Node</TableHead>
+          <TableHead className="text-right">CPU</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell className="font-medium">k8s-sh-01</TableCell>
+          <TableCell className="text-right font-glaze-mono">38%</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  )
+}
+```
+
+### Sticky header scroll
+
+Pass stickyHeader and constrain max-height on [data-slot=table-container] to pin the header while scrolling.
+
+```tsx
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+
+export function Example() {
+  return (
+    <Table stickyHeader density="compact" className="[&_[data-slot=table-container]]:max-h-56">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Node</TableHead>
+          <TableHead>Region</TableHead>
+          <TableHead className="text-right">CPU</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {Array.from({ length: 10 }, (_, i) => (
+          <TableRow key={i}>
+            <TableCell className="font-medium">edge-node-0{i + 1}</TableCell>
+            <TableCell>Shanghai</TableCell>
+            <TableCell className="text-right font-glaze-mono">{22 + i * 6}%</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,14 +132,14 @@ npx shadcn@latest add @glaze/table
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [DataTable](/llms/components/data-table.md) | Column sorting, search filtering, column visibility, pagination, or bulk selection |
-| [KeyValueList](/llms/components/key-value-list.md) | Attributes of a single object |
+| [DataTable](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/data-table.md) | Column sorting, search filtering, column visibility, pagination, or bulk selection |
+| [KeyValueList](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/key-value-list.md) | Attributes of a single object |
 
 ## API Reference
 
 ### Table
 
-Extends: `React.ComponentProps<'table'>`
+Also takes the props of [`<table>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -36,198 +148,39 @@ Extends: `React.ComponentProps<'table'>`
 
 ### TableHeader
 
-Extends: `React.ComponentProps<'thead'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<thead>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/thead).
 
 ### TableBody
 
-Extends: `React.ComponentProps<'tbody'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<tbody>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tbody).
 
 ### TableFooter
 
-Extends: `React.ComponentProps<'tfoot'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<tfoot>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tfoot).
 
 ### TableRow
 
-Extends: `React.ComponentProps<'tr'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<tr>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tr).
 
 ### TableHead
 
-Extends: `React.ComponentProps<'th'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<th>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th).
 
 ### TableCell
 
-Extends: `React.ComponentProps<'td'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<td>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/td).
 
 ### TableCaption
 
-Extends: `React.ComponentProps<'caption'>`
+Also takes the props of [`<caption>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/caption).
 
-Inherits standard Base UI / HTML element props.
+### Types
 
-### Data Attributes (Base UI State)
+- `TableDensity` = `'compact' \| 'comfortable' \| 'spacious'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-density` | Table row density (compact | comfortable | spacious) |
 | `data-state` | Highlights row background when set to selected |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { cn } from 'cn'
-
-export type TableDensity = 'compact' | 'comfortable' | 'spacious'
-
-export interface TableProps extends React.ComponentProps<'table'> {
-  /** Row height */
-  density?: TableDensity
-  /** Sticky header; the outer scroll container is 540px max height by default, change it with `[&_[data-slot=table-container]]:max-h-80` */
-  stickyHeader?: boolean
-}
-
-const DENSITY_CELL_PADDING: Record<TableDensity, string> = {
-  compact: 'py-2 px-3',
-  comfortable: 'py-3 px-3.5',
-  spacious: 'py-4 px-4',
-}
-
-const DENSITY_HEAD_PADDING: Record<TableDensity, string> = {
-  compact: 'py-2 px-3',
-  comfortable: 'py-2.5 px-3.5',
-  spacious: 'py-3 px-4',
-}
-
-const TableContext = React.createContext<{ density: TableDensity; stickyHeader: boolean }>({
-  density: 'comfortable',
-  stickyHeader: false,
-})
-
-/** The table itself, wrapped in a horizontal scroll container (`data-slot="table-container"`). */
-export function Table({
-  density = 'comfortable',
-  stickyHeader = false,
-  className,
-  ...props
-}: TableProps) {
-  const context = React.useMemo(() => ({ density, stickyHeader }), [density, stickyHeader])
-  return (
-    <TableContext.Provider value={context}>
-      <div
-        data-slot="table-container"
-        className={cn('w-full overflow-x-auto', stickyHeader && 'max-h-[540px] overflow-y-auto')}
-      >
-        <table
-          data-slot="table"
-          data-density={density}
-          className={cn(
-            'w-full border-collapse text-left text-sm text-glaze-n900 tabular-nums',
-            className,
-          )}
-          {...props}
-        />
-      </div>
-    </TableContext.Provider>
-  )
-}
-
-export function TableHeader({ className, ...props }: React.ComponentProps<'thead'>) {
-  return (
-    <thead
-      data-slot="table-header"
-      className={cn(
-        'text-xs font-medium text-glaze-n600 [&_tr]:hover:bg-transparent',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function TableBody({ className, ...props }: React.ComponentProps<'tbody'>) {
-  return (
-    <tbody
-      data-slot="table-body"
-      className={cn('divide-y divide-glaze-n50', className)}
-      {...props}
-    />
-  )
-}
-
-export function TableFooter({ className, ...props }: React.ComponentProps<'tfoot'>) {
-  return (
-    <tfoot
-      data-slot="table-footer"
-      className={cn(
-        'border-t border-glaze-n100 bg-glaze-n25/70 font-semibold text-glaze-n900 [&_tr]:hover:bg-transparent',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-/** Pass `data-state="selected"` for selected rows. */
-export function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
-  return (
-    <tr
-      data-slot="table-row"
-      className={cn(
-        'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n25/85',
-        'data-[state=selected]:bg-glaze-accent-50/85 data-[state=selected]:hover:bg-glaze-accent-50',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
-  const { density, stickyHeader } = React.useContext(TableContext)
-  return (
-    <th
-      data-slot="table-head"
-      className={cn(
-        'border-b border-glaze-n150 text-left font-medium whitespace-nowrap text-glaze-n600 select-none',
-        DENSITY_HEAD_PADDING[density],
-        stickyHeader && 'sticky top-0 z-10 bg-glaze-n0',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function TableCell({ className, ...props }: React.ComponentProps<'td'>) {
-  const { density } = React.useContext(TableContext)
-  return (
-    <td
-      data-slot="table-cell"
-      className={cn('align-middle text-glaze-n900', DENSITY_CELL_PADDING[density], className)}
-      {...props}
-    />
-  )
-}
-
-export function TableCaption({ className, ...props }: React.ComponentProps<'caption'>) {
-  return (
-    <caption
-      data-slot="table-caption"
-      className={cn('mt-3 text-xs text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-```

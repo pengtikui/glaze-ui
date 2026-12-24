@@ -1,0 +1,27 @@
+{
+  "exportName": "AnalyticsFinancialReportBlock",
+  "title": {
+    "zh": "经营利润与流向报表",
+    "en": "Financial P&L & Flow Report"
+  },
+  "category": "dashboard",
+  "tone": "peach",
+  "description": {
+    "zh": "按季度切换的利润瀑布图、收入桑基流向与成本矩形树图。",
+    "en": "Quarterly P&L waterfall, revenue Sankey flow, and cost treemap breakdown."
+  },
+  "highlights": [
+    {
+      "zh": "季度切换联动四大财务视图",
+      "en": "Quarter selector updates all four financial views"
+    },
+    {
+      "zh": "营收 → 净利瀑布桥接与桑基流向",
+      "en": "Revenue-to-net-income waterfall bridge and Sankey flow"
+    },
+    {
+      "zh": "成本结构矩形树图与一键导出",
+      "en": "Cost structure treemap with one-click export"
+    }
+  ]
+}

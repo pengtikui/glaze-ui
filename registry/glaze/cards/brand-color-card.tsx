@@ -19,7 +19,7 @@ export interface BrandColorCardProps extends CardTileProps {
 export function BrandColorCard({
   title = '品牌色',
   defaultValue = '#4F62D8',
-  sample = '立即预约',
+  sample = '预约',
   onValueCommitted,
   size = 's',
   tone = 'white',

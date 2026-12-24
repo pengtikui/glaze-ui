@@ -1,0 +1,13 @@
+{
+  "code": "W33",
+  "componentName": "SocialVideoDropCard",
+  "name": {
+    "zh": "最新视频",
+    "en": "Latest Video"
+  },
+  "slots": {
+    "zh": "柔彩封面 · 订阅追番与稍后再看 · 播放量互动",
+    "en": "Pastel thumbnail · subscribe and watch-later controls · view metrics"
+  },
+  "domain": "social"
+}

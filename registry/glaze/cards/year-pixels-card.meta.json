@@ -1,0 +1,13 @@
+{
+  "code": "L45",
+  "componentName": "YearPixelsCard",
+  "name": {
+    "zh": "年度像素",
+    "en": "Year in Pixels"
+  },
+  "slots": {
+    "zh": "每天一格 · 年份切换 · 按状态筛选",
+    "en": "One pixel per day · year picker · filter by level"
+  },
+  "domain": "health"
+}

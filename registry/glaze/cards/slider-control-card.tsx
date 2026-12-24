@@ -2,14 +2,14 @@ import * as React from 'react'
 import { cn } from 'cn'
 import { Slider } from '@/components/ui/slider'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface SliderControlCardProps extends CardTileProps {
   /** Control name */
   label: string
   /** Value (controlled) */
   value?: number
-  /** Default value */
+  /** Value at first; the minimum when omitted */
   defaultValue?: number
   /** Minimum value */
   min?: number
@@ -28,19 +28,19 @@ export interface SliderControlCardProps extends CardTileProps {
 export function SliderControlCard({
   label,
   value: controlledValue,
-  defaultValue = 68,
+  defaultValue,
   min = 0,
   max = 100,
   step = 1,
   onValueChange,
   unit = '%',
-  hue = 'periwinkle',
+  hue = 'accent',
   tone = 'white',
   size = 's',
   className,
   ...props
 }: SliderControlCardProps) {
-  const [innerVal, setInnerVal] = React.useState(defaultValue)
+  const [innerVal, setInnerVal] = React.useState(defaultValue ?? min)
   const val = controlledValue ?? innerVal
   const theme = TILE_THEMES[tone]
 
@@ -52,12 +52,12 @@ export function SliderControlCard({
 
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="slider-control-card" {...props}>
-      <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+      <span className="text-sm font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
-      <div className="font-glaze-display text-[48px] leading-none font-bold tabular-nums">
+      <div className="font-glaze-display text-5xl leading-none font-bold tabular-nums">
         {val}
-        <span className="ml-0.5 text-[17px] font-bold" style={{ color: theme.soft }}>
+        <span className="ml-0.5 text-base font-semibold" style={{ color: theme.soft }}>
           {unit}
         </span>
       </div>

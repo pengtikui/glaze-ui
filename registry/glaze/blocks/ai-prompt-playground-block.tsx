@@ -1,13 +1,13 @@
 import * as React from 'react'
 import {
-  Check,
-  Clock,
-  Coins,
-  Gauge,
-  Play,
-  SlidersHorizontal,
-  Sparkle,
-  Stop,
+  CheckIcon,
+  ClockIcon,
+  CoinsIcon,
+  GaugeIcon,
+  PlayIcon,
+  SlidersHorizontalIcon,
+  SparkleIcon,
+  StopIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
@@ -36,6 +36,8 @@ export interface AiPromptPlaygroundBlockProps
   subtitle?: string
   /** Models available for comparison */
   models?: PlaygroundModelOption[]
+  /** Prompt shortcuts above the user prompt; picking one fills the prompt */
+  presets?: PlaygroundPromptPreset[]
   /** Initial model ID on the left */
   defaultLeftModel?: string
   /** Initial model ID on the right */
@@ -46,8 +48,16 @@ export interface AiPromptPlaygroundBlockProps
   defaultPrompt?: string
   /** Initial temperature (0–1.5) */
   defaultTemperature?: number
+  /** Output of the left model; replaces the simulated stream, update it as tokens arrive */
+  leftOutput?: PlaygroundOutput
+  /** Output of the right model; replaces the simulated stream, update it as tokens arrive */
+  rightOutput?: PlaygroundOutput
   /** Called when the side-by-side comparison runs */
   onRun?: (payload: PlaygroundRunPayload) => void
+  /** Called when the stop button ends a running comparison */
+  onStop?: () => void
+  /** Called when an output is adopted; receives the side, its model ID and the text */
+  onAdopt?: (payload: PlaygroundAdoptPayload) => void
 }
 
 export interface PlaygroundModelOption extends AiModelOption {
@@ -74,13 +84,35 @@ export interface PlaygroundRunPayload {
   temperature: number
 }
 
-interface SideRunState {
+export interface PlaygroundPromptPreset {
+  /** Short name shown on the shortcut */
+  label: string
+  /** Prompt text the shortcut fills in */
+  prompt: string
+}
+
+export interface PlaygroundOutput {
+  /** Where the run stands: not started, receiving tokens, or finished */
   status: 'ready' | 'streaming' | 'done'
+  /** Text generated so far */
   text: string
+  /** Time to first token (ms) */
   ttftMs: number
+  /** Generation throughput (tokens/s) */
   tokensPerSec: number
+  /** Tokens generated so far */
   tokens: number
+  /** Cost of the run so far (USD) */
   costUsd: number
+}
+
+export interface PlaygroundAdoptPayload {
+  /** Side whose output was adopted */
+  side: 'left' | 'right'
+  /** Model ID on that side */
+  model: string
+  /** Adopted output text */
+  text: string
 }
 
 const DEFAULT_MODELS: PlaygroundModelOption[] = [
@@ -138,7 +170,7 @@ const DEFAULT_MODELS: PlaygroundModelOption[] = [
   },
 ]
 
-const PROMPT_PRESETS = [
+const DEFAULT_PRESETS: PlaygroundPromptPreset[] = [
   {
     label: '发版说明润色',
     prompt: '把「修复了账单导出超时、支持按部门筛选、暗色模式下表格边框太亮」改写成面向客户的发版公告，3 条要点。',
@@ -213,7 +245,7 @@ function makeInitialState(
   model: PlaygroundModelOption,
   prompt: string,
   temperature: number,
-): SideRunState {
+): PlaygroundOutput {
   const text = buildSimulatedOutput(model, prompt, temperature)
   const tokens = Math.max(96, Math.round(text.length * 1.35))
   return {
@@ -230,12 +262,17 @@ export function AiPromptPlaygroundBlock({
   title = '提示词对比',
   subtitle,
   models = DEFAULT_MODELS,
+  presets = DEFAULT_PRESETS,
   defaultLeftModel,
   defaultRightModel,
   defaultSystemPrompt = '你是资深产品与技术写作助手，回答直接、克制，避免空话和营销形容词。',
-  defaultPrompt = PROMPT_PRESETS[0].prompt,
+  defaultPrompt = presets[0]?.prompt ?? '',
   defaultTemperature = 0.5,
+  leftOutput,
+  rightOutput,
   onRun,
+  onStop,
+  onAdopt,
   className,
   ...props
 }: AiPromptPlaygroundBlockProps) {
@@ -252,12 +289,15 @@ export function AiPromptPlaygroundBlock({
   const leftModel = safeModels.find((m) => m.id === leftModelId) ?? safeModels[0]
   const rightModel = safeModels.find((m) => m.id === rightModelId) ?? safeModels[1]
 
-  const [leftState, setLeftState] = React.useState<SideRunState>(() =>
+  const [leftSimulated, setLeftState] = React.useState<PlaygroundOutput>(() =>
     makeInitialState(leftModel, defaultPrompt, defaultTemperature),
   )
-  const [rightState, setRightState] = React.useState<SideRunState>(() =>
+  const [rightSimulated, setRightState] = React.useState<PlaygroundOutput>(() =>
     makeInitialState(rightModel, defaultPrompt, defaultTemperature),
   )
+  // An output passed in comes from a real run, the simulated one only fills in when there is none
+  const leftState = leftOutput ?? leftSimulated
+  const rightState = rightOutput ?? rightSimulated
 
   const timersRef = React.useRef<number[]>([])
 
@@ -278,12 +318,13 @@ export function AiPromptPlaygroundBlock({
     setLeftState((prev) => (prev.status === 'streaming' ? { ...prev, status: 'done' } : prev))
     setRightState((prev) => (prev.status === 'streaming' ? { ...prev, status: 'done' } : prev))
     toast({ title: '已停止生成', status: 'info' })
+    onStop?.()
   }
 
   const startSideStream = (
     model: PlaygroundModelOption,
     fullText: string,
-    setter: React.Dispatch<React.SetStateAction<SideRunState>>,
+    setter: React.Dispatch<React.SetStateAction<PlaygroundOutput>>,
   ) => {
     const jitter = Math.round((temperature - 0.5) * 40)
     const ttftMs = Math.max(120, model.ttftMs + jitter)
@@ -334,8 +375,8 @@ export function AiPromptPlaygroundBlock({
     const leftFull = buildSimulatedOutput(leftModel, prompt, temperature)
     const rightFull = buildSimulatedOutput(rightModel, prompt, temperature)
 
-    startSideStream(leftModel, leftFull, setLeftState)
-    startSideStream(rightModel, rightFull, setRightState)
+    if (!leftOutput) startSideStream(leftModel, leftFull, setLeftState)
+    if (!rightOutput) startSideStream(rightModel, rightFull, setRightState)
 
     onRun?.({
       leftModel: leftModel.id,
@@ -371,7 +412,7 @@ export function AiPromptPlaygroundBlock({
     side: 'left' | 'right',
     model: PlaygroundModelOption,
     onSelectModel: (id: string) => void,
-    state: SideRunState,
+    state: PlaygroundOutput,
   ) => {
     const isFaster = fasterSide === side
     const isCheaper = cheaperSide === side
@@ -429,9 +470,10 @@ export function AiPromptPlaygroundBlock({
               onClick={() => {
                 setAdoptedSide(side)
                 toast({ title: `已采纳 ${model.name} 的输出`, status: 'normal' })
+                onAdopt?.({ side, model: model.id, text: state.text })
               }}
             >
-              <Check size={14} weight="bold" />
+              <CheckIcon size={14} weight="bold" />
               <span>{isAdopted ? '已采纳' : '采纳'}</span>
             </Button>
           </div>
@@ -439,32 +481,32 @@ export function AiPromptPlaygroundBlock({
 
         <div className="flex flex-wrap items-center gap-1.5">
           <HueTag hue={isFaster ? 'mint' : 'sky'} tone={isFaster ? 'soft' : 'neutral'} size="sm">
-            <Clock size={12} weight="bold" />
+            <ClockIcon size={12} weight="bold" />
             <span className="font-glaze-mono tabular-nums">TTFT {state.ttftMs}ms</span>
           </HueTag>
           <HueTag hue="periwinkle" tone="neutral" size="sm">
-            <Gauge size={12} weight="bold" />
+            <GaugeIcon size={12} weight="bold" />
             <span className="font-glaze-mono tabular-nums">{state.tokensPerSec} tok/s</span>
           </HueTag>
           <HueTag hue={isCheaper ? 'mint' : 'peach'} tone={isCheaper ? 'soft' : 'neutral'} size="sm">
-            <Coins size={12} weight="bold" />
+            <CoinsIcon size={12} weight="bold" />
             <span className="font-glaze-mono tabular-nums">${state.costUsd.toFixed(4)}</span>
           </HueTag>
         </div>
 
-        <div className="min-h-56 flex-1 rounded-inner bg-glaze-n25 p-4 text-[14px] leading-relaxed whitespace-pre-wrap text-glaze-n900">
+        <div className="min-h-56 flex-1 rounded-inner bg-glaze-n25 p-4 text-sm leading-relaxed whitespace-pre-wrap text-glaze-n900">
           {state.text || (
-            <span className="text-glaze-n500">等待首字响应…</span>
+            <span className="text-glaze-n600">等待首字响应…</span>
           )}
           {state.status === 'streaming' && (
             <span
               aria-hidden="true"
-              className="ml-0.5 inline-block h-4 w-1.5 animate-pulse rounded-full bg-glaze-periwinkle-500 align-middle"
+              className="ml-0.5 inline-block h-4 w-1.5 animate-pulse rounded-full bg-glaze-accent-500 align-middle"
             />
           )}
         </div>
 
-        <div className="flex items-center justify-between text-[12px] text-glaze-n600 tabular-nums">
+        <div className="flex items-center justify-between text-xs text-glaze-n600 tabular-nums">
           <span>{model.provider} · 上下文 {model.contextWindow ?? '128K'}</span>
           <span className="font-glaze-mono">{state.tokens} tokens</span>
         </div>
@@ -480,10 +522,10 @@ export function AiPromptPlaygroundBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold tracking-tight text-glaze-n900">
             {title}
           </h2>
-          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
+          <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -492,18 +534,18 @@ export function AiPromptPlaygroundBlock({
             size="sm"
             onClick={() => setShowSystemPrompt((prev) => !prev)}
           >
-            <SlidersHorizontal size={14} weight="bold" />
+            <SlidersHorizontalIcon size={14} weight="bold" />
             <span>{showSystemPrompt ? '隐藏系统提示词' : '系统提示词'}</span>
           </Button>
 
           {isRunning ? (
             <Button variant="danger" size="sm" onClick={stopRun}>
-              <Stop size={14} weight="fill" />
+              <StopIcon size={14} weight="fill" />
               <span>停止生成</span>
             </Button>
           ) : (
             <Button size="sm" onClick={handleRun}>
-              <Play size={14} weight="fill" />
+              <PlayIcon size={14} weight="fill" />
               <span>运行对比</span>
             </Button>
           )}
@@ -513,7 +555,7 @@ export function AiPromptPlaygroundBlock({
       <Tile tone="white" size="f" className="gap-4 p-5">
         {showSystemPrompt && (
           <div className="flex flex-col gap-1.5">
-            <span className="text-[12px] font-semibold text-glaze-n600">系统提示词</span>
+            <span className="text-xs font-medium text-glaze-n600">系统提示词</span>
             <Textarea
               value={systemPrompt}
               onChange={(e) => setSystemPrompt(e.target.value)}
@@ -525,17 +567,17 @@ export function AiPromptPlaygroundBlock({
 
         <div className="flex flex-col gap-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[12px] font-semibold text-glaze-n600">用户提示词</span>
+            <span className="text-xs font-medium text-glaze-n600">用户提示词</span>
             <div className="flex flex-wrap items-center gap-1.5">
-              {PROMPT_PRESETS.map((preset) => (
+              {presets.map((preset) => (
                 <button
                   key={preset.label}
                   type="button"
                   onClick={() => setPrompt(preset.prompt)}
-                  className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+                  className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                 >
                   <HueTag hue="periwinkle" tone="soft" size="xs">
-                    <Sparkle size={11} weight="fill" />
+                    <SparkleIcon size={11} weight="fill" />
                     <span>{preset.label}</span>
                   </HueTag>
                 </button>
@@ -572,7 +614,7 @@ export function AiPromptPlaygroundBlock({
           </ScrubSlider>
 
           <div className="flex items-center gap-2">
-            <span className="text-[12px] text-glaze-n600">
+            <span className="text-xs text-glaze-n600">
               {temperature <= 0.3
                 ? '偏确定性，适合抽取与代码'
                 : temperature >= 0.9
@@ -580,7 +622,7 @@ export function AiPromptPlaygroundBlock({
                   : '均衡输出'}
             </span>
             <Button size="md" onClick={handleRun} disabled={isRunning}>
-              <Play size={15} weight="fill" />
+              <PlayIcon size={15} weight="fill" />
               <span>并排运行</span>
             </Button>
           </div>

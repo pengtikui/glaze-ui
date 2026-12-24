@@ -1,0 +1,13 @@
+{
+  "code": "W53",
+  "componentName": "OnCallCard",
+  "name": {
+    "zh": "值班排班",
+    "en": "On-Call Rotation"
+  },
+  "slots": {
+    "zh": "主/备值班人头像 · 交班倒计时 · 呼出按钮",
+    "en": "Primary/backup responder avatars · handoff countdown · page button"
+  },
+  "domain": "ops"
+}

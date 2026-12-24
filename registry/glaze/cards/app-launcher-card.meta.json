@@ -1,0 +1,13 @@
+{
+  "code": "W3",
+  "componentName": "AppLauncherCard",
+  "name": {
+    "zh": "应用入口",
+    "en": "App Launcher"
+  },
+  "slots": {
+    "zh": "8 宫格彩色应用入口",
+    "en": "8-tile colorful app shortcut grid"
+  },
+  "domain": "controls"
+}

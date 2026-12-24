@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Handle, Position, type NodeProps } from '@xyflow/react'
-import { CaretDown, CaretRight } from '@phosphor-icons/react'
+import { CaretDownIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -136,13 +136,13 @@ export function TopologyGroupCollapseTrigger({
       aria-expanded={!collapsed}
       aria-label={collapsed ? '展开分组' : '收起分组'}
       className={cn(
-        'nodrag nopan -ml-1 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-(--topology-group-soft) outline-none transition-colors hover:bg-glaze-n0 hover:text-(--topology-group-ink) focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        'glaze-hit-area [--glaze-hit-size:32px] nodrag nopan -ml-1 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-(--topology-group-soft) outline-none transition-colors hover:bg-glaze-n0 hover:text-(--topology-group-ink) focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         className,
       )}
       {...props}
     >
       {children ??
-        (collapsed ? <CaretRight size={14} weight="bold" /> : <CaretDown size={14} weight="bold" />)}
+        (collapsed ? <CaretRightIcon size={14} weight="bold" /> : <CaretDownIcon size={14} weight="bold" />)}
     </button>
   )
 }

@@ -1,0 +1,50 @@
+{
+  "title": "QrCode",
+  "cnTitle": "二维码",
+  "category": "data",
+  "kind": "primitive",
+  "description": {
+    "zh": "矢量二维码，可换形状、颜色和中间的标志。",
+    "en": "Vector QR code with a choice of shape, color, and logo."
+  },
+  "parts": [
+    "QrCode",
+    "QrCodeLogo",
+    "QrCodeOverlay"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-invalid",
+      "zh": "内容太长，生成不了",
+      "en": "Present when the content is too long to encode"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "扫码登录、加群、付款、连接 Wi-Fi",
+      "en": "Scan to sign in, join, pay, or connect to Wi-Fi"
+    },
+    {
+      "zh": "要打印或下载的码，用 downloadCodeImage 存成图片",
+      "en": "Codes to print or download; save them with downloadCodeImage"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "barcode",
+      "zh": "扫码枪读取的运单、商品编号",
+      "en": "Shipping labels and product numbers read by a scanner"
+    },
+    {
+      "slug": "matrix-code",
+      "zh": "零件、药品、车票等指定了其他码制",
+      "en": "Parts, medicine, or tickets that require another format"
+    },
+    {
+      "slug": "copy-button",
+      "zh": "用户就在这台设备上打开链接",
+      "en": "People open the link on this device"
+    }
+  ]
+}

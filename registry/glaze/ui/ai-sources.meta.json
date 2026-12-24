@@ -1,0 +1,41 @@
+{
+  "title": "AiSources",
+  "cnTitle": "引用来源",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "AI 回答的参考来源列表和行内角标。",
+    "en": "Reference source list and inline citation badges for AI answers."
+  },
+  "parts": [
+    "AiSources",
+    "AiSourcesTrigger",
+    "AiSourcesContent",
+    "AiSourceItem",
+    "AiInlineCitation"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-panel-open",
+      "zh": "引用来源列表已展开",
+      "en": "Present when the sources list is expanded"
+    }
+  ],
+  "cssVars": [
+    "--collapsible-panel-height",
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "RAG 或联网搜索回答中的行内角标引用与底部来源列表",
+      "en": "Inline citation badges and footer source lists for RAG or web-search answers"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "preview-card",
+      "zh": "通用页面链接的悬停预览卡片",
+      "en": "General hover preview card for standard links"
+    }
+  ]
+}

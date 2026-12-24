@@ -1,0 +1,27 @@
+{
+  "exportName": "TopologyHealthPanelBlock",
+  "title": {
+    "zh": "服务拓扑与健康",
+    "en": "Topology & Health Panel Block"
+  },
+  "category": "ops",
+  "tone": "rose",
+  "description": {
+    "zh": "拓扑图加健康指标，可模拟故障查看影响范围。",
+    "en": "Service topology map paired with health metrics and fault simulation."
+  },
+  "highlights": [
+    {
+      "zh": "故障演练按钮实时联动拓扑与健康卡",
+      "en": "Fault drill toggle updates both topology and health cards live"
+    },
+    {
+      "zh": "ELK 自动布局 + 实时流量动效连线",
+      "en": "ELK auto-layout with animated traffic edges"
+    },
+    {
+      "zh": "配套 30 日 SLA 状态条",
+      "en": "Paired with a 30-day SLA uptime strip"
+    }
+  ]
+}

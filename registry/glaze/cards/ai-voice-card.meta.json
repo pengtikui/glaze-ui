@@ -1,0 +1,13 @@
+{
+  "code": "W46",
+  "componentName": "AiVoiceCard",
+  "name": {
+    "zh": "AI 语音对话",
+    "en": "AI Voice"
+  },
+  "slots": {
+    "zh": "动态声球与声波条 · 状态切换 · 实时字幕",
+    "en": "Animated voice orb and audio bars · state switcher · live captions"
+  },
+  "domain": "ai"
+}

@@ -1,0 +1,13 @@
+{
+  "code": "L43",
+  "componentName": "PrizeWheelCard",
+  "name": {
+    "zh": "抽奖转盘",
+    "en": "Prize Wheel"
+  },
+  "slots": {
+    "zh": "奖品转盘 · 剩余次数 · 中奖结果",
+    "en": "Wheel of prizes · spins left · result"
+  },
+  "domain": "commerce"
+}

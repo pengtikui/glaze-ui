@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { ArrowClockwise, Check, Clock, X } from '@phosphor-icons/react'
+import { ArrowClockwiseIcon, CheckIcon, ClockIcon, XIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -14,13 +14,17 @@ export interface WebhookAttempt {
 }
 
 export interface WebhookRetryCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
   /** Target callback URL */
   endpoint: string
   /** Last failure reason */
   errorMessage: string
+  /** Delivery attempts, oldest first; read only on first render */
   attempts: WebhookAttempt[]
+  /** Called when the retry button is pressed; the card then marks the last attempt succeeded */
   onRetry?: () => void
+  /** Card background */
   tone?: TileTone
 }
 
@@ -59,14 +63,14 @@ export function WebhookRetryCard({
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="font-glaze-display text-[17px] font-semibold" style={{ color: theme.ink }}>
+            <span className="font-glaze-display text-base font-semibold" style={{ color: theme.ink }}>
               {title}
             </span>
             <StatusPill status={allSucceeded ? 'normal' : 'error'} size="sm">
               {allSucceeded ? '已恢复' : '退避重试中'}
             </StatusPill>
           </div>
-          <div className="mt-0.5 truncate font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
+          <div className="mt-0.5 truncate font-glaze-mono text-xs" style={{ color: theme.soft }}>
             {endpoint}
           </div>
         </div>
@@ -76,8 +80,8 @@ export function WebhookRetryCard({
           disabled={retrying}
           onClick={handleRetry}
         >
-          <ArrowClockwise size={14} weight="bold" className={retrying ? 'animate-spin' : undefined} />
-          <span>{retrying ? '发送中' : '立即重试'}</span>
+          <ArrowClockwiseIcon size={14} weight="bold" className={retrying ? 'animate-spin' : undefined} />
+          <span>{retrying ? '发送中' : '重试'}</span>
         </Button>
       </div>
 
@@ -111,14 +115,14 @@ export function WebhookRetryCard({
                   style={{ backgroundColor: dotBg }}
                 >
                   {isOk ? (
-                    <Check size={12} weight="bold" />
+                    <CheckIcon size={12} weight="bold" />
                   ) : isFailed ? (
-                    <X size={12} weight="bold" />
+                    <XIcon size={12} weight="bold" />
                   ) : (
-                    <Clock size={12} weight="bold" style={{ color: isActive ? undefined : theme.soft }} />
+                    <ClockIcon size={12} weight="bold" style={{ color: isActive ? undefined : theme.soft }} />
                   )}
                 </span>
-                <span className="font-glaze-mono text-[11px] leading-none whitespace-nowrap tabular-nums" style={{ color: theme.soft }}>
+                <span className="font-glaze-mono text-2xs leading-none whitespace-nowrap tabular-nums" style={{ color: theme.soft }}>
                   {a.delay}
                 </span>
               </div>
@@ -128,7 +132,7 @@ export function WebhookRetryCard({
       </div>
 
       <div
-        className="truncate rounded-control px-3 py-1.5 font-glaze-mono text-[12px]"
+        className="truncate rounded-control px-3 py-1.5 font-glaze-mono text-xs"
         style={{
           backgroundColor: theme.dark
             ? alpha(theme.ink, 10)

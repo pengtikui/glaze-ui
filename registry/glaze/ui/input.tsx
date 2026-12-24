@@ -12,6 +12,7 @@ export interface InputProps
   surface?: InputSurface
   /** Height: sm 32px, md 40px */
   size?: InputSize
+  /** Class names added to the root element */
   className?: string
 }
 
@@ -101,7 +102,10 @@ export const INPUT_GROUP_CONTROL =
 export function InputGroupInput({
   className,
   ...props
-}: Omit<React.ComponentProps<typeof BaseInput>, 'className'> & { className?: string }) {
+}: Omit<React.ComponentProps<typeof BaseInput>, 'className'> & {
+  /** Class names added to the input */
+  className?: string
+}) {
   return (
     <BaseInput
       data-slot="input-group-control"

@@ -8,6 +8,11 @@ const preview: CardPreview = ({ toast }) => (
     tiers={['1 杯', '3 杯', '5 杯']}
     supporters={186}
     goalPercent={78}
+    recentSupporters={[
+      { label: '苏', hue: 'rose' },
+      { label: '陆', hue: 'sky' },
+      { label: '沈', hue: 'mint' },
+    ]}
     tone="peach"
     onSupport={(tier) => toast({ title: `感谢支持（${tier}）`, status: 'normal' })}
   />

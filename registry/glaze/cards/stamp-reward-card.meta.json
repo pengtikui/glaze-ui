@@ -1,0 +1,13 @@
+{
+  "code": "W71",
+  "componentName": "StampRewardCard",
+  "name": {
+    "zh": "集章卡",
+    "en": "Stamp Card"
+  },
+  "slots": {
+    "zh": "店名 · 印章格 · 差几个可兑换",
+    "en": "Shop · stamps · how many are left for the reward"
+  },
+  "domain": "commerce"
+}

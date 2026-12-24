@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Copy, Eye, Gear, ShareNetwork, Trash } from '@phosphor-icons/react'
+import { CopyIcon, EyeIcon, GearIcon, ShareNetworkIcon, TrashIcon } from '@phosphor-icons/react'
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -34,18 +34,18 @@ function ContextMenuHeroDemo() {
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem onClick={() => toast({ title: '已复制链接', status: 'info' })}>
-          <Copy size={15} />
+          <CopyIcon size={15} />
           复制链接
           <ContextMenuShortcut>⌘C</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem onClick={() => toast({ title: '已生成分享链接', status: 'normal' })}>
-          <ShareNetwork size={15} />
+          <ShareNetworkIcon size={15} />
           分享
           <ContextMenuShortcut>⌘S</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuSeparator />
         <ContextMenuItem variant="danger" onClick={() => toast({ title: '已移入回收站', status: 'warning' })}>
-          <Trash size={15} />
+          <TrashIcon size={15} />
           删除
         </ContextMenuItem>
       </ContextMenuContent>
@@ -86,7 +86,7 @@ function ContextMenuCheckedDemo() {
             setShowLabels(false)
           }}
         >
-          <Gear size={15} />
+          <GearIcon size={15} />
           恢复默认视图
         </ContextMenuItem>
       </ContextMenuContent>
@@ -141,7 +141,7 @@ function ContextMenuRichDemo() {
 const demo: ComponentDemoGroup = {
   hero: {
     render: () => <ContextMenuHeroDemo />,
-    code: `import { Copy, ShareNetwork, Trash } from '@phosphor-icons/react'
+    code: `import { CopyIcon, ShareNetworkIcon, TrashIcon } from '@phosphor-icons/react'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -162,18 +162,18 @@ export function Example() {
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem>
-          <Copy size={15} />
+          <CopyIcon size={15} />
           复制链接
           <ContextMenuShortcut>⌘C</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem>
-          <ShareNetwork size={15} />
+          <ShareNetworkIcon size={15} />
           分享
           <ContextMenuShortcut>⌘S</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuSeparator />
         <ContextMenuItem variant="danger">
-          <Trash size={15} />
+          <TrashIcon size={15} />
           删除
         </ContextMenuItem>
       </ContextMenuContent>
@@ -233,17 +233,17 @@ export function Example() {
               </ContextMenuTrigger>
               <ContextMenuContent>
                 <ContextMenuItem>
-                  <Eye size={15} />
+                  <EyeIcon size={15} />
                   查看 {node.id} 日志
                 </ContextMenuItem>
                 <ContextMenuItem>
-                  <Copy size={15} />
+                  <CopyIcon size={15} />
                   复制节点 ID
                   <ContextMenuShortcut>⌘C</ContextMenuShortcut>
                 </ContextMenuItem>
                 <ContextMenuSeparator />
                 <ContextMenuItem variant="danger">
-                  <Trash size={15} />
+                  <TrashIcon size={15} />
                   重启节点
                 </ContextMenuItem>
               </ContextMenuContent>
@@ -251,7 +251,7 @@ export function Example() {
           ))}
         </div>
       ),
-      code: `import { Copy, Eye, Trash } from '@phosphor-icons/react'
+      code: `import { CopyIcon, EyeIcon, TrashIcon } from '@phosphor-icons/react'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -272,17 +272,17 @@ export function Example() {
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem>
-          <Eye size={15} />
+          <EyeIcon size={15} />
           查看节点日志
         </ContextMenuItem>
         <ContextMenuItem>
-          <Copy size={15} />
+          <CopyIcon size={15} />
           复制节点 ID
           <ContextMenuShortcut>⌘C</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuSeparator />
         <ContextMenuItem variant="danger">
-          <Trash size={15} />
+          <TrashIcon size={15} />
           重启节点
         </ContextMenuItem>
       </ContextMenuContent>

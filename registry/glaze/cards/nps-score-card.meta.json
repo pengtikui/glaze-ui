@@ -1,0 +1,13 @@
+{
+  "code": "W55",
+  "componentName": "NpsScoreCard",
+  "name": {
+    "zh": "NPS 净推荐值",
+    "en": "NPS Score"
+  },
+  "slots": {
+    "zh": "NPS 得分 · 推荐/中立/贬损三段分布条",
+    "en": "NPS figure · promoter/passive/detractor 3-segment distribution bar"
+  },
+  "domain": "metrics"
+}

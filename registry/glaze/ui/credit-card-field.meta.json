@@ -1,0 +1,67 @@
+{
+  "title": "CreditCardField",
+  "cnTitle": "信用卡输入框",
+  "category": "inputs",
+  "kind": "base-ui",
+  "baseUiSlug": "input",
+  "baseUiPackage": "@base-ui/react/input",
+  "description": {
+    "zh": "卡号、有效期和安全码，识别卡组织并检查卡号。",
+    "en": "Card number, expiry, and security code, with the network detected."
+  },
+  "parts": [
+    "CreditCardField",
+    "CreditCardFieldGroup",
+    "CreditCardFieldNumber",
+    "CreditCardFieldExpiry",
+    "CreditCardFieldCvc",
+    "CreditCardFieldBrand",
+    "CreditCardBrandMark",
+    "getCreditCardBrand",
+    "isValidCreditCard",
+    "isValidCreditCardNumber",
+    "parseCreditCardExpiry"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-brand",
+      "zh": "识别出的卡组织，在 Brand 上",
+      "en": "Detected network, on the brand part"
+    },
+    {
+      "attr": "data-invalid",
+      "zh": "内容不对或没填完，焦点已离开，在各输入框上",
+      "en": "Present on an input that is wrong or unfinished and has lost focus"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "付款、绑卡时填写信用卡",
+      "en": "Paying with or saving a credit card"
+    },
+    {
+      "zh": "卡号、有效期、安全码各占一格，配上自己的标签",
+      "en": "Number, expiry, and security code in separate fields with their own labels"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "iban-field",
+      "zh": "填写收款的银行账户，而不是付款的卡",
+      "en": "The bank account that receives money, not the card that pays"
+    },
+    {
+      "slug": "otp-field",
+      "zh": "填写验证码或支付密码",
+      "en": "Entering a code or payment PIN"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Backspace",
+      "zh": "当前项为空时退回上一项",
+      "en": "Go back to the previous part when this one is empty"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "code": "W51",
+  "componentName": "ExperimentCard",
+  "name": {
+    "zh": "A/B 实验对照",
+    "en": "A/B Experiment"
+  },
+  "slots": {
+    "zh": "实验组与对照组转化率 · 置信度 · 推全按钮",
+    "en": "Variant vs control conversion rates · confidence · rollout button"
+  },
+  "domain": "charts"
+}

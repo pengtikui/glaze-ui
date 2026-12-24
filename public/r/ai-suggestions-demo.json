@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-suggestions-demo",
+  "type": "registry:component",
+  "title": "AiSuggestions examples",
+  "description": "Usage examples for AiSuggestions: basic usage; Horizontal scroll, icon callbacks, and queue filtering.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/ai-suggestions"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-suggestions/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-suggestions/usage.tsx",
+      "content": "import { AiQueue, AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <AiSuggestions>\n        <AiSuggestion suggestion=\"Summarize today’s cluster alerts\" variant=\"tinted\" />\n        <AiSuggestion suggestion=\"Diagnose SQL performance\" variant=\"tinted\" />\n        <AiSuggestion suggestion=\"Write component unit tests\" variant=\"neutral\" />\n      </AiSuggestions>\n      <AiQueue\n        items={[\n          { id: '1', title: 'Run type check', meta: 'Running', status: 'running' },\n          { id: '2', title: 'Deploy to staging', meta: 'Pending', status: 'pending' },\n          { id: '3', title: 'Install dependencies', meta: '1.1s', status: 'completed' },\n        ]}\n      />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-suggestions/scroll-and-queue-options.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-suggestions/scroll-and-queue-options.tsx",
+      "content": "import * as React from 'react'\nimport { DatabaseIcon, TerminalWindowIcon } from '@phosphor-icons/react'\nimport { AiQueue, AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'\n\nexport function Example() {\n  const [picked, setPicked] = React.useState<string | null>(null)\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <AiSuggestions layout=\"scroll\">\n        <AiSuggestion suggestion=\"Debug order timeouts\" variant=\"tinted\" icon={<TerminalWindowIcon size={14} />} onSelect={setPicked} />\n        <AiSuggestion suggestion=\"Write index migration script\" variant=\"tinted\" icon={<DatabaseIcon size={14} />} onSelect={setPicked} />\n      </AiSuggestions>\n      <AiQueue\n        title=\"Release pipeline\"\n        showCompleted={false}\n        items={[\n          { id: '1', title: 'Run regression tests', meta: 'Running', status: 'running' },\n          { id: '2', title: 'Type check passed', meta: '2.4s', status: 'completed' },\n        ]}\n      />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

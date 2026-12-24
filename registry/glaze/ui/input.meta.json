@@ -1,0 +1,96 @@
+{
+  "title": "Input",
+  "cnTitle": "输入框",
+  "category": "inputs",
+  "kind": "base-ui",
+  "baseUiSlug": "input",
+  "baseUiPackage": "@base-ui/react/input",
+  "description": {
+    "zh": "单行输入框，可带前后图标。",
+    "en": "Single-line text input with optional leading and trailing addons."
+  },
+  "parts": [
+    "Input",
+    "InputGroup",
+    "InputGroupAddon",
+    "InputGroupInput",
+    "InputGroupText",
+    "InputGroupButton"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-disabled",
+      "zh": "输入框禁用态",
+      "en": "Present when the input is disabled"
+    },
+    {
+      "attr": "data-focused",
+      "zh": "获得焦点时添加",
+      "en": "Present when the input is focused"
+    },
+    {
+      "attr": "data-invalid",
+      "zh": "在 Field 校验失败时添加",
+      "en": "Present when validation fails inside a Field"
+    },
+    {
+      "attr": "data-align",
+      "zh": "InputGroupAddon 的位置（inline-start | inline-end）",
+      "en": "Alignment of InputGroupAddon (inline-start | inline-end)"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "单行文本、邮箱、搜索词或带前后缀的输入（InputGroup）",
+      "en": "Single-line text, email, search queries, or prefix/suffix compositions (InputGroup)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "textarea",
+      "zh": "多行备注、长描述或需要换行",
+      "en": "Multi-line notes, long descriptions, or text requiring line breaks"
+    },
+    {
+      "slug": "number-field",
+      "zh": "带上下限、步长或加减步进的数值输入",
+      "en": "Numeric values with min/max bounds, steps, or increment/decrement buttons"
+    },
+    {
+      "slug": "inline-edit",
+      "zh": "阅读态展示文本，点击后原地进入编辑",
+      "en": "Read-first text that switches to inline editing on click"
+    },
+    {
+      "slug": "autocomplete",
+      "zh": "允许自由输入同时给出联想建议",
+      "en": "Free-text input with live dropdown suggestions"
+    },
+    {
+      "slug": "password-field",
+      "zh": "密码或令牌需要带显示、隐藏按钮",
+      "en": "Passwords or tokens that need a show / hide button"
+    },
+    {
+      "slug": "time-field",
+      "zh": "填写几点几分",
+      "en": "Entering a time of day"
+    },
+    {
+      "slug": "phone-field",
+      "zh": "手机号，需要选国家或地区",
+      "en": "Phone numbers with a country or region select"
+    },
+    {
+      "slug": "credit-card-field",
+      "zh": "信用卡号、有效期和安全码",
+      "en": "Card number, expiry date, and security code"
+    },
+    {
+      "slug": "iban-field",
+      "zh": "国际银行账号",
+      "en": "International bank account numbers"
+    }
+  ]
+}

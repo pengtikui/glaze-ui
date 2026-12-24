@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { PaperPlaneTilt } from '@phosphor-icons/react'
+import { PaperPlaneTiltIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   AiConversation,
@@ -11,7 +11,6 @@ import {
 import { Input } from '@/components/ui/input'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import type { TileTone } from '@/lib/tokens'
 
 export interface ChatPreviewMessage {
   sender: string
@@ -25,7 +24,7 @@ export interface ChatPreviewCardProps extends CardTileProps {
   channel: string
   /** Messages */
   messages: ChatPreviewMessage[]
-  /** Online count text in the top-right corner */
+  /** Online count text in the top-right corner; omit to hide it */
   onlineLabel?: string
   /** Called when a reply is sent */
   onSend?: (text: string) => void
@@ -34,7 +33,7 @@ export interface ChatPreviewCardProps extends CardTileProps {
 export function ChatPreviewCard({
   channel,
   messages,
-  onlineLabel = '3 人在线',
+  onlineLabel,
   onSend,
   tone = 'white',
   size = 'l',
@@ -55,8 +54,8 @@ export function ChatPreviewCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="chat-preview-card" {...props}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-glaze-display text-[17px] font-semibold">{channel}</span>
-        <StatusPill status="normal" size="sm">{onlineLabel}</StatusPill>
+        <span className="font-glaze-display text-base font-semibold">{channel}</span>
+        {onlineLabel && <StatusPill status="normal" size="sm">{onlineLabel}</StatusPill>}
       </div>
 
       <AiConversation className="min-h-0 flex-1 rounded-inner bg-glaze-n25/75">
@@ -64,14 +63,14 @@ export function ChatPreviewCard({
           {list.slice(-6).map((m, i) => (
             <AiMessage key={i} from={m.mine ? 'user' : 'assistant'}>
               <AiMessageContent
-                className="px-3.5 py-2 text-[14px] leading-snug"
+                className="px-3.5 py-2 text-sm leading-snug"
               >
                 <div>{m.text}</div>
                 <div
                   className={
                     m.mine
-                      ? 'mt-1 text-right text-[12px] text-glaze-n0/65'
-                      : 'mt-1 text-[12px] text-(--tile-soft)'
+                      ? 'mt-1 text-right text-xs text-glaze-n0/65'
+                      : 'mt-1 text-xs text-(--tile-soft)'
                   }
                 >
                   {m.sender} · {m.time}
@@ -91,7 +90,7 @@ export function ChatPreviewCard({
           placeholder="回复…"
         />
         <Button size="icon" variant="primary" onClick={handleSend} aria-label="发送">
-          <PaperPlaneTilt size={16} weight="fill" />
+          <PaperPlaneTiltIcon size={16} weight="fill" />
         </Button>
       </div>
     </Tile>

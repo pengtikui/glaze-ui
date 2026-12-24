@@ -1,0 +1,27 @@
+{
+  "exportName": "PricingComparisonBlock",
+  "title": {
+    "zh": "定价方案",
+    "en": "Pricing & Billing Comparison"
+  },
+  "category": "commerce",
+  "tone": "peach",
+  "description": {
+    "zh": "三档定价对比，可切换月付年付、调整席位数，附常见问题。",
+    "en": "Three-tier pricing comparison with billing cycle toggle, seat calculator, and FAQ."
+  },
+  "highlights": [
+    {
+      "zh": "月付/年付与席位联动动态算价",
+      "en": "Dynamic pricing synced to monthly/annual billing and seat count"
+    },
+    {
+      "zh": "深色推荐档位聚焦高亮",
+      "en": "Dark highlight treatment for the recommended tier"
+    },
+    {
+      "zh": "内嵌计费 FAQ 折叠问答",
+      "en": "Built-in collapsible billing FAQ accordion"
+    }
+  ]
+}

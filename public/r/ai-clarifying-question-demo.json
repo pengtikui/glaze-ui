@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-clarifying-question-demo",
+  "type": "registry:component",
+  "title": "AiClarifyingQuestion examples",
+  "description": "Usage examples for AiClarifyingQuestion: basic usage; Preset answers and always-expanded mode.",
+  "registryDependencies": [
+    "@glaze/ai-clarifying-question"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-clarifying-question/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-clarifying-question/usage.tsx",
+      "content": "import {\n  AiClarifyingQuestion,\n  AiClarifyingQuestionAnswer,\n  AiClarifyingQuestionEdit,\n  AiClarifyingQuestionForm,\n  AiClarifyingQuestionHeader,\n  AiClarifyingQuestionOption,\n  AiClarifyingQuestionOptions,\n  AiClarifyingQuestionTitle,\n} from '@/components/ui/ai-clarifying-question'\n\nexport function Example() {\n  return (\n    <AiClarifyingQuestion>\n      <AiClarifyingQuestionHeader>\n        <AiClarifyingQuestionTitle>When should the index migration run?</AiClarifyingQuestionTitle>\n        <AiClarifyingQuestionAnswer />\n        <AiClarifyingQuestionEdit />\n      </AiClarifyingQuestionHeader>\n      <AiClarifyingQuestionOptions>\n        <AiClarifyingQuestionOption value=\"Create online now\" shortcut=\"1\" />\n        <AiClarifyingQuestionOption value=\"Run tonight at 02:00\" shortcut=\"2\" />\n      </AiClarifyingQuestionOptions>\n      <AiClarifyingQuestionForm />\n    </AiClarifyingQuestion>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-clarifying-question/answered-and-non-collapsible.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-clarifying-question/answered-and-non-collapsible.tsx",
+      "content": "import * as React from 'react'\nimport {\n  AiClarifyingQuestion,\n  AiClarifyingQuestionAnswer,\n  AiClarifyingQuestionEdit,\n  AiClarifyingQuestionForm,\n  AiClarifyingQuestionHeader,\n  AiClarifyingQuestionInput,\n  AiClarifyingQuestionOption,\n  AiClarifyingQuestionOptions,\n  AiClarifyingQuestionSubmit,\n  AiClarifyingQuestionTitle,\n} from '@/components/ui/ai-clarifying-question'\n\nexport function Example() {\n  const [answer, setAnswer] = React.useState<string | undefined>()\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <AiClarifyingQuestion defaultValue=\"Tonight at 02:00 (off-peak)\">\n        <AiClarifyingQuestionHeader>\n          <AiClarifyingQuestionTitle>Collapses once answered</AiClarifyingQuestionTitle>\n          <AiClarifyingQuestionAnswer />\n          <AiClarifyingQuestionEdit />\n        </AiClarifyingQuestionHeader>\n        <AiClarifyingQuestionOptions>\n          <AiClarifyingQuestionOption value=\"Create online now\" shortcut=\"1\" />\n          <AiClarifyingQuestionOption value=\"Tonight at 02:00 (off-peak)\" shortcut=\"2\" />\n        </AiClarifyingQuestionOptions>\n      </AiClarifyingQuestion>\n\n      <AiClarifyingQuestion value={answer} onValueChange={setAnswer} collapsible={false}>\n        <AiClarifyingQuestionHeader>\n          <AiClarifyingQuestionTitle>Choose a canary rollout</AiClarifyingQuestionTitle>\n          <AiClarifyingQuestionAnswer />\n          <AiClarifyingQuestionEdit />\n        </AiClarifyingQuestionHeader>\n        <AiClarifyingQuestionOptions>\n          <AiClarifyingQuestionOption value=\"canary-5\" shortcut=\"1\" description=\"Route 5% internal traffic first\">\n            5% internal canary\n          </AiClarifyingQuestionOption>\n          <AiClarifyingQuestionOption value=\"canary-20\" shortcut=\"2\" description=\"Roll out to 20% of us-east traffic\">\n            20% regional canary\n          </AiClarifyingQuestionOption>\n        </AiClarifyingQuestionOptions>\n        <AiClarifyingQuestionForm>\n          <AiClarifyingQuestionInput placeholder=\"Enter a custom percentage…\" />\n          <AiClarifyingQuestionSubmit>Apply</AiClarifyingQuestionSubmit>\n        </AiClarifyingQuestionForm>\n      </AiClarifyingQuestion>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

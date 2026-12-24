@@ -107,6 +107,7 @@ export interface DocsUiMessages {
     examplesHeading: string
     sourceHeading: string
     apiExtendsFallback: string
+    apiInherits: string
     apiProp: string
     apiType: string
     apiDefault: string
@@ -162,6 +163,7 @@ export interface DocsUiMessages {
     fullDocs: string
     foundations: string
     selectionGuide: string
+    rules: string
     allItems: string
     cards: string
     blocks: string
@@ -279,7 +281,8 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       reducedMotion: '减动效',
       examplesHeading: '示例',
       sourceHeading: '源码',
-      apiExtendsFallback: '属性与 Base UI / HTML 一致',
+      apiExtendsFallback: '没有自己的属性',
+      apiInherits: '其余属性见',
       apiProp: 'Prop',
       apiType: 'Type',
       apiDefault: 'Default',
@@ -335,6 +338,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       fullDocs: '完整文档',
       foundations: '设计规范',
       selectionGuide: '选型指南',
+      rules: '检查规则',
       allItems: '全部条目',
       cards: '卡片',
       blocks: '区块',
@@ -453,7 +457,8 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       reducedMotion: 'Reduced motion',
       examplesHeading: 'Examples',
       sourceHeading: 'Source',
-      apiExtendsFallback: 'Props match Base UI / native HTML attributes',
+      apiExtendsFallback: 'No props of its own',
+      apiInherits: 'Also takes the props of',
       apiProp: 'Prop',
       apiType: 'Type',
       apiDefault: 'Default',
@@ -509,6 +514,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       fullDocs: 'Full Docs',
       foundations: 'Foundations',
       selectionGuide: 'Selection Guide',
+      rules: 'Checked Rules',
       allItems: 'All Items',
       cards: 'Cards',
       blocks: 'Blocks',

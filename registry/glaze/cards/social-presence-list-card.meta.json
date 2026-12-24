@@ -1,0 +1,13 @@
+{
+  "code": "T17",
+  "componentName": "SocialPresenceListCard",
+  "name": {
+    "zh": "多平台状态",
+    "en": "Multi-Platform Presence"
+  },
+  "slots": {
+    "zh": "总体可用状态 · 多平台实时动态与粉丝数列表",
+    "en": "Overall availability status · live platform activity and follower rows"
+  },
+  "domain": "social"
+}

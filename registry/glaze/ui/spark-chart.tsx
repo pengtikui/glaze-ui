@@ -24,23 +24,35 @@ import {
 } from '@/components/ui/chart'
 
 export interface SparkChartProps extends Omit<React.ComponentProps<'div'>, 'children' | 'color'> {
+  /** Values from oldest to newest, as numbers or labeled points */
   data: SparkChartDataItem[]
+  /** Chart type */
   variant?: 'line' | 'area' | 'bar'
   /** Main color; takes precedence over hue */
   color?: string
+  /** Color of the line or bars when color is not set */
   hue?: Hue
   /** Color of bars other than the last in a bar sparkline */
   mutedColor?: string
+  /** Draws only the last bar in the main color, for the bar variant */
   highlightLast?: boolean
+  /** Line interpolation of the line and area variants */
   curve?: 'monotone' | 'natural' | 'linear'
+  /** Line width in px */
   strokeWidth?: number
+  /** Name of the series in the tooltip */
   label?: string
+  /** Unit after the value in the tooltip */
   unit?: string
+  /** Shows a tooltip on hover */
   showTooltip?: boolean
   /** Start the value axis at 0 instead of fitting it to the data; bars always start at 0 */
   zeroBaseline?: boolean
+  /** Formats the value in the tooltip */
   valueFormatter?: (value: number | string) => React.ReactNode
+  /** Card tone behind the chart, for matching text and grid colors */
   tone?: TileTone
+  /** Plays the entrance animation */
   animate?: boolean
 }
 

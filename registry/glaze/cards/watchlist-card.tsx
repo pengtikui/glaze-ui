@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Star } from '@phosphor-icons/react'
+import { StarIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { EmptyState, EmptyStateDescription } from '@/components/ui/empty-state'
 import { SegmentedControl } from '@/components/ui/segmented-control'
@@ -36,20 +36,25 @@ export interface WatchlistGroup {
 }
 
 export interface WatchlistCardProps extends CardTileProps {
+  /** Heading of the card */
   title: string
+  /** Lists of instruments, shown as tabs when there is more than one */
   groups: WatchlistGroup[]
   /** Id of the initially visible group (defaults to the first one). */
   defaultGroup?: string
   /** Controlled visible group id; pair with `onGroupChange`. */
   group?: string
+  /** Called with the group id when another tab is picked */
   onGroupChange?: (id: string) => void
   /** Highlighted symbol. Clicks are tracked locally and re-synced whenever this prop changes. */
   selected?: string
+  /** Called with the symbol when a row is clicked */
   onSelect?: (symbol: string) => void
   /** Fired when the star of a row is toggled (favourite state itself is kept locally). */
   onFavoriteChange?: (symbol: string, favorite: boolean) => void
   /** Maximum rows rendered per group so the list never overflows the tile (default 6). */
   maxRows?: number
+  /** Card background */
   tone?: TileTone
 }
 
@@ -116,7 +121,7 @@ export function WatchlistCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-3.5', className)} data-slot="watchlist-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <span className="truncate font-glaze-display text-[22px] font-semibold">{title}</span>
+        <span className="truncate font-glaze-display text-xl font-semibold">{title}</span>
         {groups.length > 1 && (
           <SegmentedControl
             size="sm"
@@ -165,15 +170,15 @@ export function WatchlistCard({
                   className={cn(
                     'flex min-w-0 flex-1 cursor-pointer self-stretch items-center gap-3 rounded-control border-0 bg-transparent px-2.5 py-1.5 text-left text-inherit outline-none',
                     'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none',
-                    'focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 focus-visible:ring-inset',
+                    'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
                     !isSelected && 'hover:bg-(--watch-hover)',
                   )}
                 >
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate font-glaze-mono text-[14px] leading-5 font-bold">
+                    <span className="truncate font-glaze-mono text-sm leading-5 font-semibold">
                       {item.symbol}
                     </span>
-                    <span className="truncate text-[12px] leading-4" style={{ color: theme.soft }}>
+                    <span className="truncate text-xs leading-4" style={{ color: theme.soft }}>
                       {item.name}
                     </span>
                   </span>
@@ -188,11 +193,11 @@ export function WatchlistCard({
                       tone={tone}
                     />
                   </span>
-                  <span className="w-20 shrink-0 truncate text-right font-glaze-display text-[14px] font-semibold tabular-nums">
+                  <span className="w-20 shrink-0 truncate text-right font-glaze-display text-sm font-semibold tabular-nums">
                     {typeof item.price === 'number' ? item.price.toFixed(2) : item.price}
                   </span>
                   <span
-                    className="w-17 shrink-0 rounded-full py-0.5 text-center text-[12px] font-semibold whitespace-nowrap tabular-nums"
+                    className="w-17 shrink-0 rounded-full py-0.5 text-center text-xs font-medium whitespace-nowrap tabular-nums"
                     style={{
                       backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
                       color: theme.dark ? pctInk : token.ink,
@@ -210,7 +215,7 @@ export function WatchlistCard({
                   className="h-8 w-8 shrink-0 bg-transparent px-0 hover:bg-transparent hover:brightness-90 data-pressed:bg-transparent"
                   style={{ color: favorite ? 'var(--glaze-lemon-500)' : theme.soft }}
                 >
-                  <Star size={16} weight={favorite ? 'fill' : 'regular'} />
+                  <StarIcon size={16} weight={favorite ? 'fill' : 'regular'} />
                 </Toggle>
               </li>
             )

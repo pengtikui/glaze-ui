@@ -5,6 +5,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface SinceLastVisitCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
   /** Last visit time text, e.g. "Yesterday 18:40" */
   lastVisitTime: string
@@ -14,7 +15,9 @@ export interface SinceLastVisitCardProps extends CardTileProps {
   lastVisitPoint: string
   /** Summary tag of new events */
   highlights?: { label: string; hue?: Hue }[]
+  /** Color of the chart, the last-visit marker and tags without their own hue */
   hue?: Hue
+  /** Card background */
   tone?: TileTone
 }
 
@@ -24,7 +27,7 @@ export function SinceLastVisitCard({
   data,
   lastVisitPoint,
   highlights = [],
-  hue = 'periwinkle',
+  hue = 'accent',
   tone = 'white',
   size = 'w',
   className,
@@ -36,10 +39,10 @@ export function SinceLastVisitCard({
     <Tile size={size} tone={tone} className={cn('justify-between gap-2.5', className)} data-slot="since-last-visit-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-baseline gap-2">
-          <span className="font-glaze-display text-[17px] font-semibold" style={{ color: theme.ink }}>
+          <span className="font-glaze-display text-base font-semibold" style={{ color: theme.ink }}>
             {title}
           </span>
-          <span className="text-[12px]" style={{ color: theme.soft }}>
+          <span className="text-xs" style={{ color: theme.soft }}>
             上次 {lastVisitTime}
           </span>
         </div>

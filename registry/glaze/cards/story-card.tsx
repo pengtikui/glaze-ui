@@ -1,13 +1,16 @@
 import * as React from 'react'
-import { Pause, Play } from '@phosphor-icons/react'
+import { PauseIcon, PlayIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue } from '@/lib/tokens'
 
 export interface StoryCardProps extends Omit<CardTileProps, 'tone'> {
+  /** Name of the poster, its first character is the avatar text */
   author: string
+  /** Color of the avatar */
   authorHue?: Hue
+  /** Pictures of the story, in play order */
   frames: StoryFrame[]
   /** Seconds each picture stays */
   interval?: number
@@ -100,7 +103,7 @@ export function StoryCard({
             onClick={() => setPlaying(!playing)}
             className="glaze-hit-area pointer-events-auto flex size-8 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0"
           >
-            {playing ? <Pause size={18} weight="fill" /> : <Play size={18} weight="fill" />}
+            {playing ? <PauseIcon size={18} weight="fill" /> : <PlayIcon size={18} weight="fill" />}
           </button>
         </div>
       </div>

@@ -1,0 +1,27 @@
+{
+  "exportName": "LifeWorkoutSessionBlock",
+  "title": {
+    "zh": "训练记录",
+    "en": "Workout Session"
+  },
+  "category": "life",
+  "tone": "mint",
+  "description": {
+    "zh": "逐组记录重量和次数。",
+    "en": "Log weight and reps set by set."
+  },
+  "highlights": [
+    {
+      "zh": "完成一组自动开始休息倒计时",
+      "en": "Finishing a set starts the rest timer"
+    },
+    {
+      "zh": "实时累计组数与总重量",
+      "en": "Live count of sets and total weight"
+    },
+    {
+      "zh": "随时加组或改重量",
+      "en": "Add sets or change weights at any time"
+    }
+  ]
+}

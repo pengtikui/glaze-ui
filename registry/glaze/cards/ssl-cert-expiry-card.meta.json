@@ -1,0 +1,13 @@
+{
+  "code": "S37",
+  "componentName": "SslCertExpiryCard",
+  "name": {
+    "zh": "证书到期",
+    "en": "SSL Certificate"
+  },
+  "slots": {
+    "zh": "域名 · 剩余天数 · 自动续签状态 · 到期进度条",
+    "en": "Domain · days left · auto-renew status · expiry bar"
+  },
+  "domain": "ops"
+}

@@ -11,6 +11,7 @@ export interface AvatarProps
   hue?: Hue
   /** Size: xs 24px, sm 32px, md 40px, lg 48px */
   size?: AvatarSize
+  /** Extra classes for the root element */
   className?: string
 }
 

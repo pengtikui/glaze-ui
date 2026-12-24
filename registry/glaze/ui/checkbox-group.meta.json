@@ -1,0 +1,41 @@
+{
+  "title": "CheckboxGroup",
+  "cnTitle": "复选框组",
+  "category": "selection",
+  "kind": "base-ui",
+  "baseUiSlug": "checkbox-group",
+  "baseUiPackage": "@base-ui/react/checkbox-group",
+  "description": {
+    "zh": "一组复选框，支持全选。",
+    "en": "Group of checkboxes with select-all support."
+  },
+  "parts": [
+    "CheckboxGroup"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-disabled",
+      "zh": "整组禁用状态",
+      "en": "Present when the entire group is disabled"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "多个可同时勾选的偏好、权限或筛选项，含父级全选/半选联动",
+      "en": "Multiple simultaneously selectable preferences, permissions, or filters with select-all / indeterminate support"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "radio-group",
+      "zh": "选项之间互斥，仅能选一项",
+      "en": "Mutually exclusive choices where only one can be selected"
+    },
+    {
+      "slug": "combobox",
+      "zh": "多选项超过 8 个，需要搜索过滤或标签收纳",
+      "en": "More than 8 options needing search filtering or tag chips"
+    }
+  ]
+}

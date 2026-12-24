@@ -2,17 +2,516 @@
 
 > Form that asks one question at a time, with single choice, multiple choice, and free text answers.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/questionnaire`
+- Import from: `@/components/ui/questionnaire`
+- Exports: `Questionnaire`, `QuestionnaireProgress`, `QuestionnaireItem`, `QuestionnaireTitle`, `QuestionnaireDescription`, `QuestionnaireChoices`, `QuestionnaireChoice`, `QuestionnaireChoiceDescription`, `QuestionnaireInput`, `QuestionnaireError`, `QuestionnaireActions`, `QuestionnairePrevious`, `QuestionnaireSkip`, `QuestionnaireNext`, `QuestionnaireSubmit`
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `@shadcn/react`, `cn`
+- Registry dependencies: `@glaze/button`, `@glaze/input`, `@glaze/kbd`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/questionnaire.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/questionnaire-demo.json
 
-```bash
-npx shadcn@latest add @glaze/questionnaire
+## Usage
+
+```tsx
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoices,
+  QuestionnaireDescription,
+  QuestionnaireError,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireProgress,
+  QuestionnaireSkip,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from '@/components/ui/questionnaire'
+
+const questions = [
+  {
+    name: 'role',
+    title: 'What kind of work do you do?',
+    required: true,
+    choices: [
+      { value: 'product', label: 'Product and design' },
+      { value: 'engineering', label: 'Engineering and QA' },
+      { value: 'marketing', label: 'Marketing and operations' },
+    ],
+  },
+  {
+    name: 'goals',
+    title: 'What would you like to start with?',
+    description: 'Pick as many as you like',
+    multiple: true,
+    choices: [
+      { value: 'planning', label: 'Planning and progress' },
+      { value: 'review', label: 'Requirement reviews' },
+      { value: 'bugs', label: 'Bug tracking' },
+    ],
+  },
+]
+
+export function Example() {
+  return (
+    <Questionnaire
+      items={questions}
+      onSubmit={(event) => {
+        event.preventDefault()
+        const data = new FormData(event.currentTarget)
+        console.log(data.get('role'), data.getAll('goals'))
+      }}
+    >
+      <QuestionnaireProgress />
+      {questions.map((question) => (
+        <QuestionnaireItem
+          key={question.name}
+          name={question.name}
+          required={question.required}
+          multiple={question.multiple}
+        >
+          <QuestionnaireTitle>{question.title}</QuestionnaireTitle>
+          {question.description && (
+            <QuestionnaireDescription>{question.description}</QuestionnaireDescription>
+          )}
+          <QuestionnaireChoices>
+            {question.choices.map((choice) => (
+              <QuestionnaireChoice key={choice.value} value={choice.value}>
+                {choice.label}
+              </QuestionnaireChoice>
+            ))}
+          </QuestionnaireChoices>
+          <QuestionnaireError />
+        </QuestionnaireItem>
+      ))}
+      <QuestionnaireActions>
+        <QuestionnairePrevious />
+        <QuestionnaireSkip />
+        <QuestionnaireNext />
+        <QuestionnaireSubmit />
+      </QuestionnaireActions>
+    </Questionnaire>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/questionnaire.json`
-- **Import Path**: `@/components/ui/questionnaire`
-- **Exports**: `Questionnaire`, `QuestionnaireProgress`, `QuestionnaireItem`, `QuestionnaireTitle`, `QuestionnaireDescription`, `QuestionnaireChoices`, `QuestionnaireChoice`, `QuestionnaireChoiceDescription`, `QuestionnaireInput`, `QuestionnaireError`, `QuestionnaireActions`, `QuestionnairePrevious`, `QuestionnaireSkip`, `QuestionnaireNext`, `QuestionnaireSubmit`
-- **NPM Dependencies**: `@phosphor-icons/react`, `@shadcn/react`, `cn`
-- **Registry Dependencies**: `@glaze/button`, `@glaze/input`, `@glaze/kbd`, `@glaze/style`
+## Examples
+
+### Shortcut keys
+
+Set shortcuts to letters or numbers; the keys work while focus is inside the questionnaire.
+
+```tsx
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoiceDescription,
+  QuestionnaireChoices,
+  QuestionnaireError,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from '@/components/ui/questionnaire'
+
+const items = [
+  { name: 'environment', required: true, choices: [{ value: 'preview' }, { value: 'production' }] },
+  { name: 'strategy', required: true, choices: [{ value: 'canary' }, { value: 'full' }] },
+]
+
+export function Example() {
+  return (
+    <Questionnaire items={items} shortcuts="letters">
+      <QuestionnaireItem name="environment" required>
+        <QuestionnaireTitle>Where should this release go?</QuestionnaireTitle>
+        <QuestionnaireChoices>
+          <QuestionnaireChoice value="preview">
+            Preview
+            <QuestionnaireChoiceDescription>Only your team can open it</QuestionnaireChoiceDescription>
+          </QuestionnaireChoice>
+          <QuestionnaireChoice value="production">
+            Production
+            <QuestionnaireChoiceDescription>Everyone will see it</QuestionnaireChoiceDescription>
+          </QuestionnaireChoice>
+        </QuestionnaireChoices>
+        <QuestionnaireError />
+      </QuestionnaireItem>
+      <QuestionnaireItem name="strategy" required>
+        <QuestionnaireTitle>How should it roll out?</QuestionnaireTitle>
+        <QuestionnaireChoices>
+          <QuestionnaireChoice value="canary">Start with 5% and watch for 30 minutes</QuestionnaireChoice>
+          <QuestionnaireChoice value="full">Update everything at once</QuestionnaireChoice>
+        </QuestionnaireChoices>
+        <QuestionnaireError />
+      </QuestionnaireItem>
+      <QuestionnaireActions>
+        <QuestionnairePrevious />
+        <QuestionnaireNext />
+        <QuestionnaireSubmit>Release</QuestionnaireSubmit>
+      </QuestionnaireActions>
+    </Questionnaire>
+  )
+}
+```
+
+### Free text
+
+For longer answers pass render={<Textarea />}: Enter breaks the line, ⌘Enter or Ctrl+Enter continues.
+
+```tsx
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoices,
+  QuestionnaireError,
+  QuestionnaireInput,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireProgress,
+  QuestionnaireSkip,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from '@/components/ui/questionnaire'
+import { Textarea } from '@/components/ui/textarea'
+
+const items = [
+  { name: 'source', required: true, choices: [{ value: 'friend' }, { value: 'search' }] },
+  { name: 'suggestion' },
+]
+
+export function Example() {
+  return (
+    <Questionnaire items={items}>
+      <QuestionnaireProgress />
+      <QuestionnaireItem name="source" required>
+        <QuestionnaireTitle>How did you hear about us?</QuestionnaireTitle>
+        <QuestionnaireChoices>
+          <QuestionnaireChoice value="friend">A friend or colleague</QuestionnaireChoice>
+          <QuestionnaireChoice value="search">Search engine</QuestionnaireChoice>
+          <QuestionnaireInput aria-label="Somewhere else" placeholder="Somewhere else" />
+        </QuestionnaireChoices>
+        <QuestionnaireError />
+      </QuestionnaireItem>
+      <QuestionnaireItem name="suggestion">
+        <QuestionnaireTitle>Anything else you’d like to tell us?</QuestionnaireTitle>
+        <QuestionnaireInput
+          aria-label="Suggestions"
+          placeholder="Feature ideas, problems you ran into"
+          render={<Textarea />}
+        />
+        <QuestionnaireError />
+      </QuestionnaireItem>
+      <QuestionnaireActions>
+        <QuestionnairePrevious />
+        <QuestionnaireSkip />
+        <QuestionnaireNext />
+        <QuestionnaireSubmit />
+      </QuestionnaireActions>
+    </Questionnaire>
+  )
+}
+```
+
+### Questions that depend on answers
+
+Disabled questions don’t appear and aren’t counted.
+
+```tsx
+import * as React from 'react'
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoices,
+  QuestionnaireError,
+  QuestionnaireInput,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireProgress,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from '@/components/ui/questionnaire'
+
+export function Example() {
+  const [invoice, setInvoice] = React.useState('')
+  const needsInvoice = invoice === 'company'
+
+  return (
+    <Questionnaire
+      items={[
+        { name: 'invoice', required: true, choices: [{ value: 'none' }, { value: 'company' }] },
+        { name: 'company', required: true, disabled: !needsInvoice },
+        { name: 'delivery', required: true, choices: [{ value: 'door' }, { value: 'locker' }] },
+      ]}
+    >
+      <QuestionnaireProgress />
+      <QuestionnaireItem name="invoice" required>
+        <QuestionnaireTitle>Do you need an invoice?</QuestionnaireTitle>
+        <QuestionnaireChoices>
+          <QuestionnaireChoice value="none" onChange={() => setInvoice('none')}>
+            No
+          </QuestionnaireChoice>
+          <QuestionnaireChoice value="company" onChange={() => setInvoice('company')}>
+            Yes, for a company
+          </QuestionnaireChoice>
+        </QuestionnaireChoices>
+        <QuestionnaireError />
+      </QuestionnaireItem>
+      <QuestionnaireItem name="company" required disabled={!needsInvoice}>
+        <QuestionnaireTitle>Who should the invoice be made out to?</QuestionnaireTitle>
+        <QuestionnaireInput aria-label="Company name" placeholder="Full company name" />
+        <QuestionnaireError>Enter the full company name</QuestionnaireError>
+      </QuestionnaireItem>
+      <QuestionnaireItem name="delivery" required>
+        <QuestionnaireTitle>How would you like to receive it?</QuestionnaireTitle>
+        <QuestionnaireChoices>
+          <QuestionnaireChoice value="door">Deliver to my door</QuestionnaireChoice>
+          <QuestionnaireChoice value="locker">Leave it in a parcel locker</QuestionnaireChoice>
+        </QuestionnaireChoices>
+        <QuestionnaireError />
+      </QuestionnaireItem>
+      <QuestionnaireActions>
+        <QuestionnairePrevious />
+        <QuestionnaireNext />
+        <QuestionnaireSubmit />
+      </QuestionnaireActions>
+    </Questionnaire>
+  )
+}
+```
+
+### Custom validation
+
+On submit, item jumps back to the question at fault and invalid shows its error.
+
+```tsx
+import * as React from 'react'
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoices,
+  QuestionnaireError,
+  QuestionnaireInput,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from '@/components/ui/questionnaire'
+
+const items = [
+  { name: 'email', required: true },
+  { name: 'time', required: true, choices: [{ value: 'morning' }, { value: 'afternoon' }] },
+]
+
+export function Example() {
+  const [item, setItem] = React.useState('email')
+  const [emailError, setEmailError] = React.useState('')
+
+  return (
+    <Questionnaire
+      items={items}
+      item={item}
+      onItemChange={setItem}
+      onSubmit={(event) => {
+        event.preventDefault()
+        const email = String(new FormData(event.currentTarget).get('email'))
+        if (!/^\S+@\S+\.\S+$/.test(email)) {
+          setEmailError('That email doesn’t look right. Try name@company.com')
+          setItem('email')
+        }
+      }}
+    >
+      <QuestionnaireItem name="email" required invalid={emailError !== ''}>
+        <QuestionnaireTitle>Where should we send the demo details?</QuestionnaireTitle>
+        <QuestionnaireInput
+          type="email"
+          aria-label="Email"
+          placeholder="name@company.com"
+          onChange={() => setEmailError('')}
+        />
+        <QuestionnaireError>{emailError || 'Enter your email'}</QuestionnaireError>
+      </QuestionnaireItem>
+      <QuestionnaireItem name="time" required>
+        <QuestionnaireTitle>When would you like the demo?</QuestionnaireTitle>
+        <QuestionnaireChoices>
+          <QuestionnaireChoice value="morning">Morning, 10:00–12:00</QuestionnaireChoice>
+          <QuestionnaireChoice value="afternoon">Afternoon, 14:00–17:00</QuestionnaireChoice>
+        </QuestionnaireChoices>
+        <QuestionnaireError />
+      </QuestionnaireItem>
+      <QuestionnaireActions>
+        <QuestionnairePrevious />
+        <QuestionnaireNext />
+        <QuestionnaireSubmit>Book</QuestionnaireSubmit>
+      </QuestionnaireActions>
+    </Questionnaire>
+  )
+}
+```
+
+### Resuming, and submitting
+
+defaultItem and defaultChecked restore the position and answers; pressing Enter while loading doesn’t submit twice.
+
+```tsx
+import * as React from 'react'
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoices,
+  QuestionnaireError,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireProgress,
+  QuestionnaireSkip,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from '@/components/ui/questionnaire'
+
+const items = [
+  { name: 'rating', required: true, choices: [{ value: 'good' }, { value: 'poor' }] },
+  { name: 'topics', choices: [{ value: 'speed' }, { value: 'attitude' }] },
+]
+
+export function Example() {
+  const [saving, setSaving] = React.useState(false)
+
+  return (
+    <Questionnaire
+      items={items}
+      defaultItem="topics"
+      onSubmit={async (event) => {
+        event.preventDefault()
+        const body = new FormData(event.currentTarget)
+        setSaving(true)
+        await fetch('/api/reviews', { method: 'POST', body })
+        setSaving(false)
+      }}
+    >
+      <QuestionnaireProgress />
+      <QuestionnaireItem name="rating" required>
+        <QuestionnaireTitle>How was our support?</QuestionnaireTitle>
+        <QuestionnaireChoices>
+          <QuestionnaireChoice value="good" defaultChecked>
+            Good
+          </QuestionnaireChoice>
+          <QuestionnaireChoice value="poor">Poor</QuestionnaireChoice>
+        </QuestionnaireChoices>
+        <QuestionnaireError />
+      </QuestionnaireItem>
+      <QuestionnaireItem name="topics" multiple>
+        <QuestionnaireTitle>What went well?</QuestionnaireTitle>
+        <QuestionnaireChoices>
+          <QuestionnaireChoice value="speed" defaultChecked>
+            Fast replies
+          </QuestionnaireChoice>
+          <QuestionnaireChoice value="attitude">Friendly</QuestionnaireChoice>
+        </QuestionnaireChoices>
+        <QuestionnaireError />
+      </QuestionnaireItem>
+      <QuestionnaireActions>
+        <QuestionnairePrevious />
+        <QuestionnaireSkip />
+        <QuestionnaireNext />
+        <QuestionnaireSubmit loading={saving} />
+      </QuestionnaireActions>
+    </Questionnaire>
+  )
+}
+```
+
+### On the page background, with custom progress
+
+Use surface="white" directly on the page background; QuestionnaireProgress accepts a function as children.
+
+```tsx
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoices,
+  QuestionnaireError,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireProgress,
+  QuestionnaireSkip,
+  QuestionnaireSubmit,
+  QuestionnaireTitle,
+} from '@/components/ui/questionnaire'
+
+const questions = [
+  {
+    name: 'season',
+    title: 'When would you like to go?',
+    choices: [
+      { value: 'spring', label: 'Spring' },
+      { value: 'summer', label: 'Summer' },
+      { value: 'autumn', label: 'Autumn' },
+      { value: 'winter', label: 'Winter' },
+    ],
+  },
+  {
+    name: 'with',
+    title: 'Who’s coming along?',
+    choices: [
+      { value: 'alone', label: 'Just me' },
+      { value: 'family', label: 'My family' },
+    ],
+  },
+]
+
+export function Example() {
+  return (
+    <Questionnaire items={questions} surface="white" shortcuts="numbers">
+      <QuestionnaireProgress>
+        {({ current, total }) => (
+          <span className="flex gap-1.5">
+            {Array.from({ length: total }, (_, index) => (
+              <span
+                key={index}
+                className={
+                  index + 1 === current
+                    ? 'h-2 w-6 rounded-full bg-glaze-accent-500'
+                    : 'h-2 w-2 rounded-full bg-glaze-n300'
+                }
+              />
+            ))}
+          </span>
+        )}
+      </QuestionnaireProgress>
+      {questions.map((question) => (
+        <QuestionnaireItem key={question.name} name={question.name}>
+          <QuestionnaireTitle>{question.title}</QuestionnaireTitle>
+          <QuestionnaireChoices className="sm:grid-cols-2">
+            {question.choices.map((choice) => (
+              <QuestionnaireChoice key={choice.value} value={choice.value}>
+                {choice.label}
+              </QuestionnaireChoice>
+            ))}
+          </QuestionnaireChoices>
+          <QuestionnaireError />
+        </QuestionnaireItem>
+      ))}
+      <QuestionnaireActions>
+        <QuestionnairePrevious variant="ghost" />
+        <QuestionnaireSkip />
+        <QuestionnaireNext />
+        <QuestionnaireSubmit>Plan my trip</QuestionnaireSubmit>
+      </QuestionnaireActions>
+    </Questionnaire>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,10 +520,10 @@ npx shadcn@latest add @glaze/questionnaire
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Form](/llms/components/form.md) | All fields should be visible at once, or each field needs async validation |
-| [RadioGroup](/llms/components/radio-group.md) | A single one-choice question |
-| [Stepper](/llms/components/stepper.md) | Only showing which step a flow has reached, without collecting answers |
-| [AiClarifyingQuestion](/llms/components/ai-clarifying-question.md) | One follow-up question in an AI chat that collapses to a line once answered |
+| [Form](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/form.md) | All fields should be visible at once, or each field needs async validation |
+| [RadioGroup](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/radio-group.md) | A single one-choice question |
+| [Stepper](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/stepper.md) | Only showing which step a flow has reached, without collecting answers |
+| [AiClarifyingQuestion](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-clarifying-question.md) | One follow-up question in an AI chat that collapses to a line once answered |
 
 ## Keyboard & Reduced Motion
 
@@ -43,7 +542,7 @@ npx shadcn@latest add @glaze/questionnaire
 
 ### Questionnaire
 
-Extends: `React.ComponentProps<typeof QuestionnairePrimitive.Root>`
+Also takes the props of [shadcn primitives Questionnaire.Root](https://ui.shadcn.com/docs).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -56,7 +555,7 @@ Extends: `React.ComponentProps<typeof QuestionnairePrimitive.Root>`
 
 ### QuestionnaireProgress
 
-Extends: `Omit<React.ComponentProps<typeof QuestionnairePrimitive.Progress>, 'children' | 'render'>`
+Also takes the props of [shadcn primitives Questionnaire.Progress](https://ui.shadcn.com/docs). Narrowed as `Omit<React.ComponentProps<typeof QuestionnairePrimitive.Progress>, 'children' \| 'render'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -64,7 +563,7 @@ Extends: `Omit<React.ComponentProps<typeof QuestionnairePrimitive.Progress>, 'ch
 
 ### QuestionnaireItem
 
-Extends: `React.ComponentProps<typeof QuestionnairePrimitive.Item>`
+Also takes the props of [shadcn primitives Questionnaire.Item](https://ui.shadcn.com/docs).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -77,25 +576,19 @@ Extends: `React.ComponentProps<typeof QuestionnairePrimitive.Item>`
 
 ### QuestionnaireTitle
 
-Extends: `React.ComponentProps<typeof QuestionnairePrimitive.Title>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [shadcn primitives Questionnaire.Title](https://ui.shadcn.com/docs).
 
 ### QuestionnaireDescription
 
-Extends: `React.ComponentProps<typeof QuestionnairePrimitive.Description>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [shadcn primitives Questionnaire.Description](https://ui.shadcn.com/docs).
 
 ### QuestionnaireChoices
 
-Extends: `React.ComponentProps<typeof QuestionnairePrimitive.Choices>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [shadcn primitives Questionnaire.Choices](https://ui.shadcn.com/docs).
 
 ### QuestionnaireChoice
 
-Extends: `React.ComponentProps<typeof QuestionnairePrimitive.Choice>`
+Also takes the props of [shadcn primitives Questionnaire.Choice](https://ui.shadcn.com/docs).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -106,56 +599,50 @@ Extends: `React.ComponentProps<typeof QuestionnairePrimitive.Choice>`
 
 ### QuestionnaireChoiceDescription
 
-Extends: `React.ComponentProps<'span'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 ### QuestionnaireInput
 
-Extends: `React.ComponentProps<typeof QuestionnairePrimitive.Input>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [shadcn primitives Questionnaire.Input](https://ui.shadcn.com/docs).
 
 ### QuestionnaireError
 
-Extends: `React.ComponentProps<typeof QuestionnairePrimitive.Error>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [shadcn primitives Questionnaire.Error](https://ui.shadcn.com/docs).
 
 ### QuestionnaireActions
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### QuestionnairePrevious
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### QuestionnaireSkip
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### QuestionnaireNext
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### QuestionnaireSubmit
 
-Inherits standard Base UI / HTML element props.
+No props.
 
-### Supporting Types
+### Types
 
-#### `QuestionnaireProgressState`
+**`QuestionnaireProgressState`**
 
-| Property | Type | Required |
-| --- | --- | --- |
-| `current` | `number` | Yes |
-| `total` | `number` | Yes |
-| `first` | `boolean` | Yes |
-| `last` | `boolean` | Yes |
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `current` | `number` | Yes | Position of the current question, starting at 1 |
+| `total` | `number` | Yes | Number of enabled questions |
+| `first` | `boolean` | Yes | — |
+| `last` | `boolean` | Yes | — |
 
-### Data Attributes (Base UI State)
+- `QuestionnaireSurface` = `'soft' \| 'white'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -172,424 +659,3 @@ Inherits standard Base UI / HTML element props.
 
 - `--tile-accent`
 - `--tile-track`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import {
-  Questionnaire as QuestionnairePrimitive,
-  type QuestionnaireItemDefinition,
-  type QuestionnaireItemStatus,
-  type QuestionnaireShortcutMode,
-} from '@shadcn/react/questionnaire'
-import { Check } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { Button, type ButtonProps } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Kbd } from '@/components/ui/kbd'
-
-export type { QuestionnaireItemDefinition, QuestionnaireItemStatus, QuestionnaireShortcutMode }
-
-export type QuestionnaireSurface = 'soft' | 'white'
-
-export interface QuestionnaireProps
-  extends React.ComponentProps<typeof QuestionnairePrimitive.Root> {
-  /** Name of the current question (controlled) */
-  item?: string
-  /** Name of the first question to show (uncontrolled); the first enabled one when omitted */
-  defaultItem?: string
-  /** Called with the question's name when the current question changes */
-  onItemChange?: (item: string) => void
-  /** Questions in order, matching the rendered ones; lets the server render progress, buttons and shortcut keys */
-  items?: readonly QuestionnaireItemDefinition[]
-  /** Letter or number keys that pick an answer; the key shows on each choice */
-  shortcuts?: QuestionnaireShortcutMode
-  /** Background of choices and inputs: soft on white cards, white on the page background */
-  surface?: QuestionnaireSurface
-}
-
-const QuestionnaireContext = React.createContext<QuestionnaireSurface>('soft')
-const QuestionnaireItemContext = React.createContext({ required: false })
-
-/**
- * A form that asks one question at a time. Answers are submitted under each question's `name`:
- * read them in `onSubmit` with `new FormData(event.currentTarget)`.
- */
-export function Questionnaire({
-  surface = 'soft',
-  className,
-  onSubmit,
-  ...props
-}: QuestionnaireProps) {
-  return (
-    <QuestionnaireContext.Provider value={surface}>
-      <QuestionnairePrimitive.Root
-        data-slot="questionnaire"
-        className={cn('flex w-full min-w-0 flex-col gap-5', className)}
-        onSubmit={(event) => {
-          // Enter submits from the answers too, so a disabled or loading button has to block it here
-          if (event.currentTarget.querySelector('[data-slot=questionnaire-submit][data-disabled]')) {
-            event.preventDefault()
-            return
-          }
-          onSubmit?.(event)
-        }}
-        {...props}
-      />
-    </QuestionnaireContext.Provider>
-  )
-}
-
-export interface QuestionnaireProgressState {
-  /** Position of the current question, starting at 1 */
-  current: number
-  /** Number of enabled questions */
-  total: number
-  first: boolean
-  last: boolean
-}
-
-export interface QuestionnaireProgressProps
-  extends Omit<React.ComponentProps<typeof QuestionnairePrimitive.Progress>, 'children' | 'render'> {
-  /** Replaces the bar and the count; a function receives the current position */
-  children?: React.ReactNode | ((state: QuestionnaireProgressState) => React.ReactNode)
-}
-
-export function QuestionnaireProgress({
-  className,
-  children,
-  'aria-valuetext': valueText,
-  ...props
-}: QuestionnaireProgressProps) {
-  return (
-    <QuestionnairePrimitive.Progress
-      data-slot="questionnaire-progress"
-      aria-label="问卷进度"
-      className={cn('flex min-h-4 w-full items-center gap-3', className)}
-      {...props}
-      render={(progressProps, state) => (
-        <div
-          {...progressProps}
-          aria-valuetext={
-            valueText ?? (state.total ? `第 ${state.current} 题，共 ${state.total} 题` : undefined)
-          }
-        >
-          {typeof children === 'function'
-            ? children(state)
-            : (children ?? <QuestionnaireProgressBar {...state} />)}
-        </div>
-      )}
-    />
-  )
-}
-
-function QuestionnaireProgressBar({ current, total }: QuestionnaireProgressState) {
-  return (
-    <>
-      <span
-        data-slot="questionnaire-progress-track"
-        className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[color:var(--tile-track,var(--glaze-track))]"
-      >
-        <span
-          data-slot="questionnaire-progress-indicator"
-          className="block h-full rounded-full bg-[color:var(--tile-accent,var(--glaze-accent-500))] transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-          style={{ width: `${total ? (current / total) * 100 : 0}%` }}
-        />
-      </span>
-      {total > 0 && (
-        <span
-          data-slot="questionnaire-progress-value"
-          className="shrink-0 text-xs font-medium text-glaze-n600"
-        >
-          {current} / {total}
-        </span>
-      )}
-    </>
-  )
-}
-
-export interface QuestionnaireItemProps
-  extends React.ComponentProps<typeof QuestionnairePrimitive.Item> {
-  /** Unique name of the question; answers are submitted under it */
-  name: string
-  /** Must be answered; hides the Skip button */
-  required?: boolean
-  /** Allows several choices, shown as checkboxes */
-  multiple?: boolean
-  /** Shows the error and blocks moving on, for your own validation */
-  invalid?: boolean
-  /** Leaves the question out of the order and the count, such as when an earlier answer rules it out */
-  disabled?: boolean
-  /** Called when the question becomes answered, skipped or unanswered */
-  onStatusChange?: (status: QuestionnaireItemStatus) => void
-}
-
-/** One question. Only the current one is visible; the others keep their answers. */
-export function QuestionnaireItem({
-  required = false,
-  className,
-  ...props
-}: QuestionnaireItemProps) {
-  const ctx = React.useMemo(() => ({ required }), [required])
-  return (
-    <QuestionnaireItemContext.Provider value={ctx}>
-      <QuestionnairePrimitive.Item
-        data-slot="questionnaire-item"
-        required={required}
-        className={cn('m-0 flex min-w-0 flex-col gap-4 border-0 p-0 outline-none', className)}
-        {...props}
-      />
-    </QuestionnaireItemContext.Provider>
-  )
-}
-
-/** The question, read out as the name of the group. */
-export function QuestionnaireTitle({
-  className,
-  ...props
-}: React.ComponentProps<typeof QuestionnairePrimitive.Title>) {
-  return (
-    <QuestionnairePrimitive.Title
-      data-slot="questionnaire-title"
-      className={cn(
-        // Browsers lay out a legend outside the fieldset's flex box, where `gap` has no effect, unless it floats
-        'float-left w-full p-0 text-base font-semibold text-pretty text-glaze-n900',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function QuestionnaireDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof QuestionnairePrimitive.Description>) {
-  return (
-    <QuestionnairePrimitive.Description
-      data-slot="questionnaire-description"
-      className={cn('m-0 -mt-3 text-sm text-pretty text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-
-/** Stacks the choices; use `sm:grid-cols-2` in `className` to put short ones side by side. */
-export function QuestionnaireChoices({
-  className,
-  ...props
-}: React.ComponentProps<typeof QuestionnairePrimitive.Choices>) {
-  return (
-    <QuestionnairePrimitive.Choices
-      data-slot="questionnaire-choices"
-      className={cn('grid min-w-0 gap-2', className)}
-      {...props}
-    />
-  )
-}
-
-export interface QuestionnaireChoiceProps
-  extends React.ComponentProps<typeof QuestionnairePrimitive.Choice> {
-  /** Submitted when this choice is selected */
-  value: string
-  /** Selected state (controlled) */
-  checked?: boolean
-  /** Selected at first, and again after a form reset (uncontrolled) */
-  defaultChecked?: boolean
-  /** Called when this choice is selected or cleared */
-  onChange?: React.ChangeEventHandler<HTMLInputElement>
-}
-
-const CHOICE_SURFACE_CLASS: Record<QuestionnaireSurface, string> = {
-  soft: 'bg-glaze-n25 hover:bg-glaze-n150',
-  white: 'bg-glaze-n0 hover:bg-glaze-n25',
-}
-
-/** One answer: a radio, or a checkbox when the question is `multiple`. */
-export function QuestionnaireChoice({ className, children, ...props }: QuestionnaireChoiceProps) {
-  const surface = React.useContext(QuestionnaireContext)
-  return (
-    <QuestionnairePrimitive.Choice
-      data-slot="questionnaire-choice"
-      className={cn(
-        'group/questionnaire-choice relative flex min-w-0 cursor-pointer items-start gap-2.5 rounded-inner px-4 py-3 text-sm text-glaze-n900 select-none',
-        'transition-[background-color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-        CHOICE_SURFACE_CLASS[surface],
-        'data-checked:bg-glaze-accent-100',
-        'has-[>input:focus-visible]:ring-2 has-[>input:focus-visible]:ring-glaze-accent-500 has-[>input:focus-visible]:ring-inset',
-        'data-disabled:pointer-events-none data-disabled:opacity-45',
-        className,
-      )}
-      {...props}
-    >
-      {/* Invisible but full size, so screen readers and browser validation messages find the whole choice */}
-      <QuestionnairePrimitive.ChoiceInput
-        data-slot="questionnaire-choice-input"
-        className="pointer-events-none absolute inset-0 m-0 size-full opacity-0"
-      />
-      <span
-        data-slot="questionnaire-choice-indicator"
-        aria-hidden="true"
-        className={cn(
-          'inline-flex size-5 shrink-0 items-center justify-center rounded-md border-[1.5px] border-glaze-n400 bg-glaze-n0 text-glaze-on-inverse',
-          'transition-[background-color,border-color] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-          'group-data-[type=radio]/questionnaire-choice:rounded-full',
-          'group-data-invalid/questionnaire-choice:border-glaze-coral-500',
-          'group-data-checked/questionnaire-choice:border-glaze-n900 group-data-checked/questionnaire-choice:bg-glaze-inverse',
-        )}
-      >
-        <Check
-          size={12}
-          weight="bold"
-          className="opacity-0 transition-opacity duration-150 group-data-checked/questionnaire-choice:opacity-100 group-data-[type=radio]/questionnaire-choice:hidden"
-        />
-        <span className="size-2 rounded-full bg-current opacity-0 transition-opacity duration-150 group-data-checked/questionnaire-choice:opacity-100 group-data-[type=checkbox]/questionnaire-choice:hidden" />
-      </span>
-      <QuestionnairePrimitive.ChoiceLabel
-        data-slot="questionnaire-choice-label"
-        className="flex min-w-0 flex-1 flex-col gap-0.5 font-medium"
-      >
-        {children}
-      </QuestionnairePrimitive.ChoiceLabel>
-      <QuestionnairePrimitive.ChoiceShortcut
-        data-slot="questionnaire-choice-shortcut"
-        render={<Kbd variant={surface === 'white' ? 'soft' : 'raised'} />}
-      />
-    </QuestionnairePrimitive.Choice>
-  )
-}
-
-/** Second line inside a QuestionnaireChoice. */
-export function QuestionnaireChoiceDescription({
-  className,
-  ...props
-}: React.ComponentProps<'span'>) {
-  return (
-    <span
-      data-slot="questionnaire-choice-description"
-      className={cn('text-sm font-normal text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-
-/**
- * Free text answer, alone or below the choices; name it with `aria-label` or a label.
- * Renders an Input; pass `render={<Textarea />}` for longer answers, where Enter starts a new line.
- */
-export function QuestionnaireInput({
-  render,
-  onKeyDown,
-  ...props
-}: React.ComponentProps<typeof QuestionnairePrimitive.Input>) {
-  const surface = React.useContext(QuestionnaireContext)
-  return (
-    <QuestionnairePrimitive.Input
-      data-slot="questionnaire-input"
-      render={render ?? <Input surface={surface} />}
-      onKeyDown={(event) => {
-        onKeyDown?.(event)
-        // Plain Enter goes to the next question; in a textarea it should only break the line
-        const multiline = (event.target as HTMLElement).tagName === 'TEXTAREA'
-        if (multiline && event.key === 'Enter' && !event.metaKey && !event.ctrlKey) {
-          event.stopPropagation()
-        }
-      }}
-      {...props}
-    />
-  )
-}
-
-/** Shown when moving on without an answer, or while the question is `invalid`. */
-export function QuestionnaireError({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof QuestionnairePrimitive.Error>) {
-  const { required } = React.useContext(QuestionnaireItemContext)
-  return (
-    <QuestionnairePrimitive.Error
-      data-slot="questionnaire-error"
-      className={cn('m-0 text-xs font-medium text-glaze-coral-700', className)}
-      {...props}
-    >
-      {children ?? (required ? '请先回答这一题' : '请先回答，或跳过这一题')}
-    </QuestionnairePrimitive.Error>
-  )
-}
-
-/** Button row: Previous on one side, the rest on the other. */
-export function QuestionnaireActions({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="questionnaire-actions"
-      className={cn('flex min-h-10 flex-wrap items-center justify-end gap-2', className)}
-      {...props}
-    />
-  )
-}
-
-/** Goes back one question; hidden on the first. */
-export function QuestionnairePrevious({
-  variant = 'secondary',
-  disabled,
-  className,
-  children = '上一题',
-  ...props
-}: ButtonProps) {
-  return (
-    <QuestionnairePrimitive.Previous
-      data-slot="questionnaire-previous"
-      disabled={disabled}
-      render={<Button variant={variant} className={cn('me-auto', className)} {...props} />}
-    >
-      {children}
-    </QuestionnairePrimitive.Previous>
-  )
-}
-
-/** Clears the answer and moves on; hidden when the question is `required`. On the last question it submits. */
-export function QuestionnaireSkip({
-  variant = 'ghost',
-  disabled,
-  children = '跳过',
-  ...props
-}: ButtonProps) {
-  return (
-    <QuestionnairePrimitive.Skip
-      data-slot="questionnaire-skip"
-      disabled={disabled}
-      render={<Button variant={variant} {...props} />}
-    >
-      {children}
-    </QuestionnairePrimitive.Skip>
-  )
-}
-
-/** Goes to the next question once this one is answered; hidden on the last. */
-export function QuestionnaireNext({ disabled, children = '下一题', ...props }: ButtonProps) {
-  return (
-    <QuestionnairePrimitive.Next
-      data-slot="questionnaire-next"
-      disabled={disabled}
-      render={<Button {...props} />}
-    >
-      {children}
-    </QuestionnairePrimitive.Next>
-  )
-}
-
-/** Submits all answers; shown only on the last question. */
-export function QuestionnaireSubmit({ disabled, children = '提交', ...props }: ButtonProps) {
-  return (
-    <QuestionnairePrimitive.Submit
-      data-slot="questionnaire-submit"
-      disabled={disabled}
-      render={<Button {...props} />}
-    >
-      {children}
-    </QuestionnairePrimitive.Submit>
-  )
-}
-```

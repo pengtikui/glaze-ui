@@ -1,0 +1,87 @@
+{
+  "title": "Menubar",
+  "cnTitle": "菜单栏",
+  "category": "navigation",
+  "kind": "base-ui",
+  "baseUiSlug": "menubar",
+  "baseUiPackage": "@base-ui/react/menubar",
+  "description": {
+    "zh": "桌面应用那样的顶部菜单栏。",
+    "en": "Desktop-style top menu bar."
+  },
+  "parts": [
+    "Menubar",
+    "MenubarMenu",
+    "MenubarTrigger",
+    "MenubarContent",
+    "MenubarItem",
+    "MenubarCheckboxItem",
+    "MenubarRadioGroup",
+    "MenubarRadioItem",
+    "MenubarGroup",
+    "MenubarLabel",
+    "MenubarSeparator",
+    "MenubarShortcut",
+    "MenubarSub",
+    "MenubarSubTrigger",
+    "MenubarSubContent"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "当前激活菜单触发器",
+      "en": "Present on the active menu trigger"
+    },
+    {
+      "attr": "data-instant",
+      "zh": "菜单之间快速切换时消除过渡延迟",
+      "en": "Removes transition delay when switching quickly between menus"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin"
+  ],
+  "whenToUse": [
+    {
+      "zh": "桌面端编辑器、IDE 或工作台顶部的多组水平菜单栏（文件 / 编辑 / 视图）",
+      "en": "Horizontal top command bar with multiple menus (File / Edit / View) in desktop editors, IDEs, or workbenches"
+    },
+    {
+      "zh": "某个菜单选项较多时，在 MenubarMenu 或 MenubarSub 外套一层 MenuFilterProvider 加搜索框",
+      "en": "Long menus: wrap MenubarMenu or MenubarSub in MenuFilterProvider to add a search box"
+    },
+    {
+      "zh": "MenubarShortcut 只显示按键，快捷键由应用绑定",
+      "en": "MenubarShortcut displays the key combination. Bind the shortcut in your app"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "navigation-menu",
+      "zh": "营销站或文档站顶部带富内容下拉的站点导航",
+      "en": "Top-level site navigation with rich multi-column dropdowns"
+    },
+    {
+      "slug": "toolbar",
+      "zh": "以单点图标按钮、切换键为主的操作工具条",
+      "en": "Direct icon buttons and toggles for quick actions"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / →",
+      "zh": "在顶层菜单组间切换",
+      "en": "Switch between top-level menus"
+    },
+    {
+      "key": "↑ / ↓",
+      "zh": "在展开菜单项间移动",
+      "en": "Move between items in the open menu"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭当前菜单",
+      "en": "Close the active menu"
+    }
+  ]
+}

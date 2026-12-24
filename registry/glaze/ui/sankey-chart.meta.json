@@ -1,0 +1,37 @@
+{
+  "title": "SankeyChart",
+  "cnTitle": "桑基图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "节点与流向宽度的桑基图，展示流量或资金流转。",
+    "en": "Sankey diagram visualizing node flows and proportional band widths."
+  },
+  "parts": [
+    "SankeyChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "多阶段、多分支的流量来源去向、资金流转或能耗分配（节点流向守恒）",
+      "en": "Multi-stage, multi-branch traffic, funds, or energy flows where volume is conserved across nodes"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "funnel-chart",
+      "zh": "单链条线性转化，无需展示分流去向",
+      "en": "Single linear conversion pipeline without branching"
+    },
+    {
+      "slug": "topology-canvas",
+      "zh": "表达可缩放拖拽的系统架构拓扑而非流量占比",
+      "en": "Zoomable, draggable system architecture graph rather than proportional flows"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

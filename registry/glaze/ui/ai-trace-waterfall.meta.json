@@ -1,0 +1,70 @@
+{
+  "title": "AiTraceWaterfall",
+  "cnTitle": "AI 执行瀑布流",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "展示多智能体与工具并行调用的耗时跨度与费用。",
+    "en": "Waterfall timeline showing multi-agent and tool span durations and costs."
+  },
+  "parts": [
+    "AiTraceWaterfall",
+    "AiTraceHeader",
+    "AiTraceTitle",
+    "AiTraceSummary",
+    "AiTraceDuration",
+    "AiTraceAxis",
+    "AiTraceSpan",
+    "AiTraceInspector",
+    "AiTraceLegend"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-kind",
+      "zh": "跨度类型（agent | llm | tool | retrieval）",
+      "en": "Span type (agent | llm | tool | retrieval)"
+    },
+    {
+      "attr": "data-status",
+      "zh": "执行状态（running | complete | error）",
+      "en": "Execution status (running | complete | error)"
+    },
+    {
+      "attr": "data-selected",
+      "zh": "当前选中跨度",
+      "en": "Present on the selected span"
+    }
+  ],
+  "cssVars": [
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "Agent 可观测性与调试面板：按父子层级、时间偏移条和 Token/状态展示完整执行链路",
+      "en": "Agent observability and debugging panel showing nested spans, timing offset bars, token counts, and statuses"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "ai-chain-of-thought",
+      "zh": "面向终端用户的简化思考步骤展示",
+      "en": "Simplified user-facing reasoning steps"
+    },
+    {
+      "slug": "ai-tool-call",
+      "zh": "对话流中展示单次工具调用的入参和返回结果",
+      "en": "Single tool invocation inputs and outputs inline in chat"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter / Space",
+      "zh": "选中当前聚焦的 Span",
+      "en": "Select the focused span"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "开启减动效时，新行直接显示，示例默认展示完整链路",
+    "en": "With reduced motion, new rows appear immediately and the demo starts with the complete trace"
+  }
+}

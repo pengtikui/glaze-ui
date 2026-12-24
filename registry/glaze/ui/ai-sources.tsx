@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card'
-import { ArrowUpRight, BookOpen, CaretDown, Globe } from '@phosphor-icons/react'
+import { ArrowUpRightIcon, BookOpenIcon, CaretDownIcon, GlobeIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 import { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
@@ -71,13 +71,13 @@ export function AiSourcesTrigger({ count, className, children, ...props }: AiSou
     >
       <div className="flex items-center gap-2">
         <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-glaze-sky-100 text-glaze-sky-700">
-          <BookOpen size={14} weight="duotone" />
+          <BookOpenIcon size={14} weight="duotone" />
         </span>
         <span className="text-xs font-medium text-glaze-n900">
           {children ?? `${count ?? 0} 个来源`}
         </span>
       </div>
-      <CaretDown
+      <CaretDownIcon
         size={14}
         weight="bold"
         className="text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
@@ -100,12 +100,15 @@ export function AiSourcesContent({
 }
 
 export interface AiSourceItemProps extends Omit<React.ComponentProps<'a'>, 'title' | 'children'> {
+  /** Title of the source */
   title: React.ReactNode
   /** Defaults to the domain of href */
   domain?: string
+  /** Short excerpt from the source */
   snippet?: React.ReactNode
   /** Relevance, 0–1 */
   score?: number
+  /** Color of the source icon and score */
   hue?: Hue
 }
 
@@ -139,7 +142,7 @@ export function AiSourceItem({
             className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-thumb"
             style={{ backgroundColor: palette[100], color: palette[700] }}
           >
-            <Globe size={14} weight="bold" />
+            <GlobeIcon size={14} weight="bold" />
           </span>
           <span className="truncate font-glaze-mono text-xs font-medium text-glaze-n600">
             {domain ?? hostnameOf(href)}
@@ -154,7 +157,7 @@ export function AiSourceItem({
               {Math.round(score * 100)}%
             </span>
           )}
-          <ArrowUpRight
+          <ArrowUpRightIcon
             size={14}
             weight="bold"
             className="text-glaze-n500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-glaze-accent-700"
@@ -173,10 +176,13 @@ export interface AiInlineCitationProps
   extends Omit<React.ComponentProps<'a'>, 'title' | 'children'> {
   /** Badge text, e.g. `1` */
   index: number | string
+  /** Title of the source */
   title: React.ReactNode
   /** Defaults to the domain of href */
   domain?: string
+  /** Short excerpt from the source */
   snippet?: React.ReactNode
+  /** Color of the badge and the domain tag */
   hue?: Hue
 }
 
@@ -234,7 +240,7 @@ export function AiInlineCitation({
                   className="inline-flex items-center gap-0.5 text-xs font-medium text-glaze-accent-700 no-underline hover:underline"
                 >
                   <span>查看</span>
-                  <ArrowUpRight size={14} weight="bold" />
+                  <ArrowUpRightIcon size={14} weight="bold" />
                 </a>
               </div>
               <div className="text-sm font-semibold text-glaze-n900">{title}</div>

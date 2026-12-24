@@ -2,17 +2,62 @@
 
 > Compact tag in 9 pastel hues.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/hue-tag`
+- Import from: `@/components/ui/hue-tag`
+- Exports: `HueTag`
+- npm dependencies: `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/hue-tag.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/hue-tag-demo.json
 
-```bash
-npx shadcn@latest add @glaze/hue-tag
+## Usage
+
+```tsx
+import { HueTag } from '@/components/ui/hue-tag'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <HueTag hue="accent">New feature</HueTag>
+      <HueTag hue="mint">Production</HueTag>
+      <HueTag hue="coral">High priority</HueTag>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/hue-tag.json`
-- **Import Path**: `@/components/ui/hue-tag`
-- **Exports**: `HueTag`
-- **NPM Dependencies**: `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Fill tones
+
+```tsx
+import { HueTag } from '@/components/ui/hue-tag'
+
+export function Example() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <HueTag hue="sky" tone="soft">In progress</HueTag>
+      <HueTag hue="lilac" tone="solid">Recommended</HueTag>
+      <HueTag tone="neutral">Draft</HueTag>
+    </div>
+  )
+}
+```
+
+### Tile sizes
+
+```tsx
+import { HueTag } from '@/components/ui/hue-tag'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-2">
+      <HueTag size="xs">XS</HueTag>
+      <HueTag size="sm">SM</HueTag>
+      <HueTag size="md">MD</HueTag>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,99 +66,26 @@ npx shadcn@latest add @glaze/hue-tag
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [StatusPill](/llms/components/status-pill.md) | Semantic states (normal, warning, error, info, inactive) |
-| [Toggle](/llms/components/toggle.md) | Interactive filter chips that toggle selected state on click |
-| [Combobox](/llms/components/combobox.md) | Typing to add or remove multiple tags (ComboboxTagInput) |
-| [OverflowList](/llms/components/overflow-list.md) | There are too many tags for one row |
+| [StatusPill](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-pill.md) | Semantic states (normal, warning, error, info, inactive) |
+| [Toggle](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toggle.md) | Interactive filter chips that toggle selected state on click |
+| [Combobox](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/combobox.md) | Typing to add or remove multiple tags (ComboboxTagInput) |
+| [OverflowList](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/overflow-list.md) | There are too many tags for one row |
 
 ## API Reference
 
 ### HueTag
 
-Extends: `React.ComponentProps<'span'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hue?` | `Hue` | `'accent'` | — |
+| `hue?` | `Hue` | `'accent'` | Color of the tag, unused by the neutral tone |
 | `tone?` | `'soft' \| 'solid' \| 'neutral'` | `'soft'` | soft light background with dark text, solid solid fill with white text, neutral gray background |
-| `size?` | `'xs' \| 'sm' \| 'md'` | `'md'` | — |
+| `size?` | `'xs' \| 'sm' \| 'md'` | `'md'` | Padding and text size; md has larger text |
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-hue` | Current hue |
 | `data-tone` | Current surface style (soft | solid | neutral) |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { cn } from 'cn'
-import type { Hue } from '@/lib/tokens'
-
-export interface HueTagProps extends React.ComponentProps<'span'> {
-  hue?: Hue
-  /** soft light background with dark text, solid solid fill with white text, neutral gray background */
-  tone?: 'soft' | 'solid' | 'neutral'
-  size?: 'xs' | 'sm' | 'md'
-}
-
-const SOFT_CLASSES: Record<Hue, string> = {
-  sky: 'bg-glaze-sky-100 text-glaze-sky-700',
-  mint: 'bg-glaze-mint-100 text-glaze-mint-700',
-  peach: 'bg-glaze-peach-100 text-glaze-peach-700',
-  lilac: 'bg-glaze-lilac-100 text-glaze-lilac-700',
-  rose: 'bg-glaze-rose-100 text-glaze-rose-700',
-  lemon: 'bg-glaze-lemon-100 text-glaze-lemon-700',
-  aqua: 'bg-glaze-aqua-100 text-glaze-aqua-700',
-  periwinkle: 'bg-glaze-periwinkle-100 text-glaze-periwinkle-700',
-  accent: 'bg-glaze-accent-100 text-glaze-accent-700',
-  coral: 'bg-glaze-coral-100 text-glaze-coral-700',
-}
-
-const SOLID_CLASSES: Record<Hue, string> = {
-  sky: 'bg-glaze-sky-500',
-  mint: 'bg-glaze-mint-500',
-  peach: 'bg-glaze-peach-500',
-  lilac: 'bg-glaze-lilac-500',
-  rose: 'bg-glaze-rose-500',
-  lemon: 'bg-glaze-lemon-500',
-  aqua: 'bg-glaze-aqua-500',
-  periwinkle: 'bg-glaze-periwinkle-500',
-  accent: 'bg-glaze-accent-500',
-  coral: 'bg-glaze-coral-500',
-}
-
-const SIZE_CLASSES = {
-  xs: 'px-2 py-0.5 text-xs',
-  sm: 'px-2.5 py-0.5 text-xs',
-  md: 'px-3 py-1 text-sm',
-}
-
-export function HueTag({
-  hue = 'accent',
-  tone = 'soft',
-  size = 'md',
-  className,
-  ...props
-}: HueTagProps) {
-  return (
-    <span
-      data-slot="hue-tag"
-      data-hue={hue}
-      data-tone={tone}
-      className={cn(
-        'inline-flex items-center gap-1 rounded-full font-medium whitespace-nowrap select-none',
-        SIZE_CLASSES[size],
-        tone === 'neutral' && 'bg-glaze-n50 text-glaze-n700',
-        // Text on solid fills is white in both color modes
-        tone === 'solid' && cn('glaze-on-dark text-glaze-n0', SOLID_CLASSES[hue]),
-        tone === 'soft' && SOFT_CLASSES[hue],
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-```

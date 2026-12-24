@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lightbox-demo",
+  "type": "registry:component",
+  "title": "Lightbox examples",
+  "description": "Usage examples for Lightbox: basic usage; Open from a button, with looping; Download original; Text link.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/lightbox",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "overlays"
+  ],
+  "files": [
+    {
+      "path": "examples/lightbox/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/lightbox/usage.tsx",
+      "content": "import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'\n\nconst photos = [\n  { src: '/photos/sunrise.svg', alt: 'Sunrise over mountains', caption: 'Mount Mogan summit, 5:40 am', width: 2400, height: 1600 },\n  { src: '/photos/lake.svg', alt: 'Sailboat on a lake', caption: 'Sailing on Lake Tai, light breeze', width: 2400, height: 1600 },\n  { src: '/photos/forest.svg', alt: 'Pine forest', caption: 'Pine forest on the way down', width: 1600, height: 2400 },\n]\n\nexport function Example() {\n  return (\n    <Lightbox>\n      <div className=\"grid grid-cols-3 gap-3\">\n        {photos.map((photo) => (\n          <LightboxTrigger\n            key={photo.src}\n            href={photo.src}\n            caption={photo.caption}\n            data-width={photo.width}\n            data-height={photo.height}\n          >\n            <img src={photo.src} alt={photo.alt} className=\"aspect-4/3 w-full object-cover\" />\n          </LightboxTrigger>\n        ))}\n      </div>\n    </Lightbox>\n  )\n}\n"
+    },
+    {
+      "path": "examples/lightbox/controlled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/lightbox/controlled.tsx",
+      "content": "import * as React from 'react'\nimport { ImagesIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'\n\nconst photos = [\n  { src: '/photos/sunrise.svg', alt: 'Sunrise over mountains', caption: 'Mount Mogan summit, 5:40 am', width: 2400, height: 1600 },\n  { src: '/photos/lake.svg', alt: 'Sailboat on a lake', caption: 'Sailing on Lake Tai, light breeze', width: 2400, height: 1600 },\n  { src: '/photos/forest.svg', alt: 'Pine forest', caption: 'Pine forest on the way down', width: 1600, height: 2400 },\n]\n\nexport function Example() {\n  const [open, setOpen] = React.useState(false)\n  const [value, setValue] = React.useState(0)\n\n  return (\n    <Lightbox open={open} onOpenChange={setOpen} value={value} onValueChange={setValue} loop>\n      <div className=\"flex flex-col gap-3\">\n        <div className=\"grid grid-cols-3 gap-3\">\n          {photos.map((photo) => (\n            <LightboxTrigger key={photo.src} href={photo.src} caption={photo.caption}>\n              <img src={photo.src} alt={photo.alt} className=\"aspect-square w-full object-cover\" />\n            </LightboxTrigger>\n          ))}\n        </div>\n        <Button\n          variant=\"secondary\"\n          className=\"self-start\"\n          onClick={() => {\n            setValue(0)\n            setOpen(true)\n          }}\n        >\n          <ImagesIcon size={16} weight=\"bold\" />\n          View from start\n        </Button>\n      </div>\n    </Lightbox>\n  )\n}\n"
+    },
+    {
+      "path": "examples/lightbox/actions.tsx",
+      "type": "registry:component",
+      "target": "components/examples/lightbox/actions.tsx",
+      "content": "import * as React from 'react'\nimport { DownloadSimpleIcon } from '@phosphor-icons/react'\nimport { Button } from '@/components/ui/button'\nimport { Lightbox, LightboxActions, LightboxTrigger } from '@/components/ui/lightbox'\n\nconst photos = [\n  { src: '/photos/camp.svg', alt: 'Tent under the stars', caption: 'Camp on the first night' },\n  { src: '/photos/coast.svg', alt: 'Lighthouse by the sea', caption: 'Dongji Island lighthouse' },\n]\n\nexport function Example() {\n  const [value, setValue] = React.useState(0)\n\n  return (\n    <Lightbox value={value} onValueChange={setValue}>\n      <div className=\"grid grid-cols-2 gap-3\">\n        {photos.map((photo) => (\n          <LightboxTrigger key={photo.src} href={photo.src} caption={photo.caption}>\n            <img src={photo.src} alt={photo.alt} className=\"aspect-4/3 w-full object-cover\" />\n          </LightboxTrigger>\n        ))}\n      </div>\n      <LightboxActions>\n        <Button\n          variant=\"dark-surface\"\n          size=\"icon\"\n          aria-label=\"Download original\"\n          nativeButton={false}\n          render={<a href={photos[value]?.src} download />}\n        >\n          <DownloadSimpleIcon size={18} weight=\"bold\" />\n        </Button>\n      </LightboxActions>\n    </Lightbox>\n  )\n}\n"
+    },
+    {
+      "path": "examples/lightbox/text-link.tsx",
+      "type": "registry:component",
+      "target": "components/examples/lightbox/text-link.tsx",
+      "content": "import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'\n\nexport function Example() {\n  return (\n    <Lightbox>\n      <p className=\"text-sm text-glaze-n700\">\n        Your parcel is at the front desk. \n        <LightboxTrigger\n          href=\"/photos/coast.svg\"\n          caption=\"Signed for on Dec 23, 3:20 pm\"\n          className=\"inline cursor-pointer rounded-thumb font-medium text-glaze-accent-700 underline underline-offset-4\"\n        >\n          View delivery photo\n        </LightboxTrigger>\n      </p>\n    </Lightbox>\n  )\n}\n"
+    }
+  ]
+}

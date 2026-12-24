@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
-import { Brain, CaretDown } from '@phosphor-icons/react'
+import { BrainIcon, CaretDownIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { createChangeEventDetails, useControllableState } from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
@@ -13,6 +13,7 @@ export interface AiReasoningProps extends React.ComponentProps<typeof BaseCollap
   duration?: number
   /** Opens when output starts, closes when it ends */
   autoCollapse?: boolean
+  /** Color of the panel, icon and text */
   hue?: Hue
 }
 
@@ -144,7 +145,7 @@ export function AiReasoningTrigger({
           )}
           style={{ backgroundColor: palette[100], color: palette[700] }}
         >
-          <Brain size={14} weight="duotone" />
+          <BrainIcon size={14} weight="duotone" />
         </span>
         <span
           className={cn(
@@ -156,7 +157,7 @@ export function AiReasoningTrigger({
           {children ?? defaultLabel}
         </span>
       </div>
-      <CaretDown
+      <CaretDownIcon
         size={14}
         weight="bold"
         className="shrink-0 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"
@@ -182,7 +183,7 @@ export function AiReasoningAction({
       type="button"
       data-slot="ai-reasoning-action"
       className={cn(
-        'mt-2 inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium outline-none hover:brightness-95 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        'glaze-hit-area mt-2 inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium outline-none hover:brightness-95 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}

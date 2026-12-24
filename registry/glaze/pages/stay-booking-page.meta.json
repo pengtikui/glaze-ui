@@ -1,0 +1,33 @@
+{
+  "slug": "stay-booking",
+  "exportName": "StayBookingPage",
+  "index": "34",
+  "title": {
+    "zh": "民宿详情",
+    "en": "Stay Booking"
+  },
+  "badge": "STAY.BOOK",
+  "tone": "aqua",
+  "colorMode": "expressive",
+  "palette": "botanical",
+  "category": "life",
+  "fullBleed": true,
+  "description": {
+    "zh": "照片墙、房型、周边地图与预订栏。",
+    "en": "Photo mosaic, rooms, a map of the area, and booking."
+  },
+  "highlights": [
+    {
+      "zh": "五张照片拼接，点开看大图",
+      "en": "Five-photo mosaic that opens full screen"
+    },
+    {
+      "zh": "日期、人数、房型实时算价",
+      "en": "Dates, guests, and room update the total"
+    },
+    {
+      "zh": "连住五晚打九折",
+      "en": "10% off from five nights"
+    }
+  ]
+}

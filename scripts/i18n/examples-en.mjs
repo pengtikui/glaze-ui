@@ -44,15 +44,17 @@ const GROUPS = [
   // UI components carry built-in copy (labels, aria text, date-fns `zhCN`). The whole tree is
   // twinned so a component and the parts that read its React context always come from the same
   // copy. Toast and Tooltip stay shared: their providers live in GlazeProviders.
-  { dir: 'registry/glaze/ui', dict: 'ui', exclude: ['toast.tsx', 'tooltip.tsx'] },
+  { dir: 'registry/glaze/ui', dict: 'ui', twinExclude: ['toast.tsx', 'tooltip.tsx'] },
   // Data modules with Chinese labels (status names, social platforms, topology kinds), and the
   // shared parts of the date pickers with their copy and date-fns `zhCN`.
   {
     dir: 'registry/glaze/lib',
     dict: 'lib',
-    only: ['social.ts', 'tokens.ts', 'topology.ts', 'date-picker-root.tsx', 'date-picker-grid.tsx'],
+    twinOnly: ['social.ts', 'tokens.ts', 'topology.ts', 'date-picker-root.tsx', 'date-picker-grid.tsx'],
   },
 ]
+// `twinOnly` / `twinExclude` decide which files get an English module on the docs site. Every file
+// of a registry tree still has a dictionary: the registry publishes the English text of all of them.
 
 const CJK = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]/
 const CJK_RUN =
@@ -60,7 +62,7 @@ const CJK_RUN =
 
 /** Imports inside an English module that are rewritten to their `.en` twin. */
 const TWIN_SPEC =
-  /^(?:@\/components\/(?:cards|blocks|ui)(?:\/[\w-]+)?|@\/registry\/glaze\/pages\/[\w-]+|@\/lib\/[\w-]+|@\/docs\/examples\/(?:(?:demos|card-previews)\/)?[\w-]+|\.{1,2}\/(?:(?:demos|card-previews)\/)?[\w-]+)$/
+  /^(?:@\/components\/(?:cards|blocks|ui)\/[\w-]+|@\/registry\/glaze\/pages\/[\w-]+|@\/lib\/[\w-]+|@\/docs\/examples\/(?:(?:demos|card-previews)\/)?[\w-]+|\.{1,2}\/(?:(?:demos|card-previews)\/)?[\w-]+)$/
 const TWIN_SKIP = new Set(['types'])
 
 let ts
@@ -75,16 +77,15 @@ function groupFor(absFile) {
     const prefix = `${g.dir}/`
     const name = rel.slice(prefix.length)
     if (!rel.startsWith(prefix) || name.includes('/')) continue
-    if (g.only && !g.only.includes(name)) return null
-    if (g.exclude?.includes(name)) return null
-    return { ...g, rel }
+    const twin = !(g.twinOnly && !g.twinOnly.includes(name)) && !g.twinExclude?.includes(name)
+    return { ...g, rel, twin }
   }
   return null
 }
 
-/** Whether `absFile` belongs to a tree that has English twins. */
+/** Whether `absFile` gets an English module on the docs site. */
 export function hasTwin(absFile) {
-  return groupFor(absFile) !== null
+  return groupFor(absFile)?.twin === true
 }
 
 export function dictPathFor(absFile) {
@@ -134,8 +135,8 @@ export function applyDict(code, dict) {
 function resolveTwinTarget(spec, importerFile) {
   if (!TWIN_SPEC.test(spec) || TWIN_SKIP.has(spec.split('/').pop())) return null
   let base
-  const reg = spec.match(/^@\/components\/(cards|blocks|ui)(?:\/([\w-]+))?$/)
-  if (reg) base = path.join(ROOT, 'registry/glaze', reg[1], reg[2] ?? 'index')
+  const reg = spec.match(/^@\/components\/(cards|blocks|ui)\/([\w-]+)$/)
+  if (reg) base = path.join(ROOT, 'registry/glaze', reg[1], reg[2])
   else if (spec.startsWith('@/lib/')) base = path.join(ROOT, 'registry/glaze/lib', spec.slice(6))
   else if (spec.startsWith('@/registry/')) base = path.join(ROOT, spec.slice(2))
   else if (spec.startsWith('@/docs/examples/')) base = path.join(ROOT, 'src', spec.slice(2))
@@ -217,6 +218,17 @@ export function findLeftovers(code, fileName = 'file.tsx', dict = {}) {
   return { leftovers, syntaxErrors }
 }
 
+/**
+ * English text of a registry source file, as it is published: the dictionary applied, imports
+ * untouched. `leftovers` lists Chinese still in strings or JSX text (regular expressions and
+ * dictionary values that keep Chinese on purpose, such as language names, do not count).
+ */
+export function englishSource(absFile, code = fs.readFileSync(absFile, 'utf8')) {
+  const dict = loadDict(absFile)
+  const translated = applyDict(code, dict)
+  return { code: translated, ...findLeftovers(translated, absFile, dict) }
+}
+
 export function reportFile(absFile) {
   const src = fs.readFileSync(absFile, 'utf8')
   const dict = loadDict(absFile)
@@ -232,9 +244,7 @@ export function listTranslatableFiles() {
     if (g.dict === null) continue
     const dir = path.join(ROOT, g.dir)
     for (const name of fs.readdirSync(dir)) {
-      if (!/\.tsx?$/.test(name) || name === 'index.ts') continue
-      if (g.only && !g.only.includes(name)) continue
-      if (g.exclude?.includes(name)) continue
+      if (!/\.tsx?$/.test(name)) continue
       const abs = path.join(dir, name)
       if (!fs.statSync(abs).isFile()) continue
       const src = fs.readFileSync(abs, 'utf8')

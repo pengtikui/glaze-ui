@@ -1,0 +1,13 @@
+{
+  "code": "L1",
+  "componentName": "HeroMetricCard",
+  "name": {
+    "zh": "主指标",
+    "en": "Hero Metric"
+  },
+  "slots": {
+    "zh": "深色底 · 趋势线 · 3 副指标",
+    "en": "Dark surface · trend line · 3 secondary metrics"
+  },
+  "domain": "metrics"
+}

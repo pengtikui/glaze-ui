@@ -1,0 +1,27 @@
+{
+  "exportName": "AiChatWorkbenchBlock",
+  "title": {
+    "zh": "AI 对话工作台",
+    "en": "AI Chat & Artifact Workbench"
+  },
+  "category": "ai",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "左边对话、右边预览生成结果，中间可拖动调宽。",
+    "en": "Split AI chat and artifact preview workbench with a draggable divider."
+  },
+  "highlights": [
+    {
+      "zh": "左右面板可自由拖拽调宽",
+      "en": "Resizable left chat pane and right preview pane"
+    },
+    {
+      "zh": "推理过程折叠 + 快捷提示胶囊",
+      "en": "Collapsible reasoning panel and quick prompt pills"
+    },
+    {
+      "zh": "右侧产物预览与深色源码一键切换",
+      "en": "Toggle between live artifact preview and dark source code"
+    }
+  ]
+}

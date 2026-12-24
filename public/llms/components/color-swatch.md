@@ -2,17 +2,71 @@
 
 > Compact circular color picker preconfigured with 9 pastel hues.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/color-swatch`
+- Import from: `@/components/ui/color-swatch`
+- Exports: `ColorSwatchGroup`, `ColorSwatch`
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/controllable`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/color-swatch.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/color-swatch-demo.json
 
-```bash
-npx shadcn@latest add @glaze/color-swatch
+## Usage
+
+```tsx
+import * as React from 'react'
+import { ColorSwatchGroup } from '@/components/ui/color-swatch'
+
+export function Example() {
+  const [hue, setHue] = React.useState('periwinkle')
+  return <ColorSwatchGroup value={hue} onValueChange={setHue} />
+}
 ```
 
-- **Registry JSON**: `/r/color-swatch.json`
-- **Import Path**: `@/components/ui/color-swatch`
-- **Exports**: `ColorSwatchGroup`, `ColorSwatch`
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/controllable`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Sizes and hue subset
+
+size accepts sm, md, or lg; pass hues to restrict available hues and defaultValue for uncontrolled selection.
+
+```tsx
+import { ColorSwatchGroup } from '@/components/ui/color-swatch'
+
+export function Example() {
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <ColorSwatchGroup size="sm" defaultValue="sky" hues={['sky', 'mint', 'peach', 'coral']} />
+      <ColorSwatchGroup size="md" defaultValue="mint" hues={['sky', 'mint', 'peach', 'coral']} />
+      <ColorSwatchGroup size="lg" defaultValue="peach" hues={['sky', 'mint', 'peach', 'coral']} />
+    </div>
+  )
+}
+```
+
+### Custom color values
+
+Compose ColorSwatch items inside ColorSwatchGroup with any CSS color values.
+
+```tsx
+import * as React from 'react'
+import { ColorSwatch, ColorSwatchGroup } from '@/components/ui/color-swatch'
+
+const PRESETS = [
+  { value: '#3B82F6', label: 'Brand blue' },
+  { value: '#10B981', label: 'Emerald' },
+  { value: '#F59E0B', label: 'Amber' },
+  { value: '#EC4899', label: 'Rose' },
+]
+
+export function Example() {
+  const [selected, setSelected] = React.useState('#3B82F6')
+  return (
+    <ColorSwatchGroup value={selected} onValueChange={setSelected} size="lg">
+      {PRESETS.map((item) => (
+        <ColorSwatch key={item.value} value={item.value} color={item.value} aria-label={item.label} />
+      ))}
+    </ColorSwatchGroup>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,8 +74,8 @@ npx shadcn@latest add @glaze/color-swatch
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [ColorPicker](/llms/components/color-picker.md) | Any color is allowed |
-| [RadioGroup](/llms/components/radio-group.md) | When options are text descriptions rather than visual color swatches |
+| [ColorPicker](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/color-picker.md) | Any color is allowed |
+| [RadioGroup](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/radio-group.md) | When options are text descriptions rather than visual color swatches |
 
 ## Keyboard & Reduced Motion
 
@@ -35,10 +89,7 @@ npx shadcn@latest add @glaze/color-swatch
 
 ### ColorSwatchGroup
 
-Extends: `Omit<
-    React.ComponentProps<typeof BaseRadioGroup>,
-    'value' | 'defaultValue' | 'onValueChange' | 'onChange'
-  >`
+Also takes the props of [Base UI RadioGroup](https://base-ui.com/react/components/radio-group.md). Narrowed as `Omit< React.ComponentProps<typeof BaseRadioGroup>, 'value' \| 'defaultValue' \| 'onValueChange' \| 'onChange' >`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -50,163 +101,28 @@ Extends: `Omit<
 
 ### ColorSwatch
 
-Extends: `Omit<React.ComponentProps<typeof BaseRadio.Root>, 'value' | 'style'>`
+Also takes the props of [Base UI Radio.Root](https://base-ui.com/react/components/radio-group.md). Narrowed as `Omit<React.ComponentProps<typeof BaseRadio.Root>, 'value' \| 'style'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `style?` | `React.CSSProperties` | — | — |
+| `style?` | `React.CSSProperties` | — | Inline styles, merged over the swatch background |
 | `value` | `string` | — | Option value (e.g. a Hue name or CSS color) |
 | `color?` | `string` | — | Swatch background; defaults to the Glaze 500 accent for value |
 
-### Supporting Types
+### Types
 
-#### `ColorSwatchContextValue`
+**`ColorSwatchContextValue`**
 
-| Property | Type | Required |
+| Field | Type | Required |
 | --- | --- | --- |
 | `value` | `string` | No |
 | `size` | `ColorSwatchSize` | Yes |
 
-### Data Attributes (Base UI State)
+- `ColorSwatchSize` = `'sm' \| 'md' \| 'lg'`
+- `ColorSwatchChangeEventDetails` = `BaseRadioGroup.ChangeEventDetails`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-checked` | Present on the selected swatch |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Radio as BaseRadio } from '@base-ui/react/radio'
-import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
-import { Check } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { useControllableState } from '@/lib/controllable'
-import { PRESS_CLASS } from '@/lib/motion'
-import { HUE_LIST, HUE_PALETTES, type Hue } from '@/lib/tokens'
-
-export type ColorSwatchSize = 'sm' | 'md' | 'lg'
-
-export type ColorSwatchChangeEventDetails = BaseRadioGroup.ChangeEventDetails
-
-export interface ColorSwatchGroupProps
-  extends Omit<
-    React.ComponentProps<typeof BaseRadioGroup>,
-    'value' | 'defaultValue' | 'onValueChange' | 'onChange'
-  > {
-  /** Selected color value or hue name (controlled) */
-  value?: string
-  /** Default selected value (uncontrolled) */
-  defaultValue?: string
-  /** Change callback */
-  onValueChange?: (value: string, eventDetails: ColorSwatchChangeEventDetails) => void
-  /** Swatch size */
-  size?: ColorSwatchSize
-  /** Renders the 9 Glaze preset pastel hues when children is omitted */
-  hues?: readonly Hue[]
-}
-
-interface ColorSwatchContextValue {
-  value?: string
-  size: ColorSwatchSize
-}
-
-const ColorSwatchContext = React.createContext<ColorSwatchContextValue>({
-  size: 'md',
-})
-
-const DEFAULT_HUES: readonly Hue[] = HUE_LIST.map((p) => p.id)
-
-export function ColorSwatchGroup({
-  value: controlledValue,
-  defaultValue,
-  onValueChange,
-  size = 'md',
-  hues = DEFAULT_HUES,
-  className,
-  children,
-  ...props
-}: ColorSwatchGroupProps) {
-  const [value, setValue] = useControllableState(
-    controlledValue,
-    defaultValue,
-    onValueChange as (value: string | undefined, eventDetails: ColorSwatchChangeEventDetails) => void,
-  )
-
-  const ctx = React.useMemo(() => ({ value, size }), [value, size])
-
-  return (
-    <ColorSwatchContext.Provider value={ctx}>
-      <BaseRadioGroup
-        data-slot="color-swatch-group"
-        value={value ?? null}
-        onValueChange={(next, eventDetails) => {
-          if (next != null) setValue(next, eventDetails)
-        }}
-        className={cn('inline-flex flex-wrap items-center gap-2', className)}
-        {...props}
-      >
-        {children ??
-          hues.map((hue) => (
-            <ColorSwatch
-              key={hue}
-              value={hue}
-              color={HUE_PALETTES[hue][500]}
-              aria-label={HUE_PALETTES[hue].cn}
-            />
-          ))}
-      </BaseRadioGroup>
-    </ColorSwatchContext.Provider>
-  )
-}
-
-/** One swatch; use it inside ColorSwatchGroup, which handles selection and arrow keys. */
-export interface ColorSwatchProps
-  extends Omit<React.ComponentProps<typeof BaseRadio.Root>, 'value' | 'style'> {
-  style?: React.CSSProperties
-  /** Option value (e.g. a Hue name or CSS color) */
-  value: string
-  /** Swatch background; defaults to the Glaze 500 accent for value */
-  color?: string
-}
-
-const SWATCH_SIZE: Record<ColorSwatchSize, string> = {
-  sm: 'h-6 w-6',
-  md: 'h-8 w-8',
-  lg: 'h-10 w-10',
-}
-
-export function ColorSwatch({
-  value,
-  color,
-  className,
-  style,
-  ...props
-}: ColorSwatchProps) {
-  const ctx = React.useContext(ColorSwatchContext)
-  const checked = ctx.value === value
-  const resolvedColor =
-    color ?? (value in HUE_PALETTES ? HUE_PALETTES[value as Hue][500] : value)
-
-  return (
-    <BaseRadio.Root
-      data-slot="color-swatch"
-      value={value}
-      nativeButton
-      render={<button type="button" />}
-      className={cn(
-        'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-on-accent outline-none',
-        PRESS_CLASS,
-        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
-        checked && 'ring-2 ring-glaze-n900 ring-offset-2 ring-offset-glaze-n0',
-        SWATCH_SIZE[ctx.size],
-        className,
-      )}
-      style={{ backgroundColor: resolvedColor, ...style }}
-      {...props}
-    >
-      {checked && <Check size={ctx.size === 'sm' ? 12 : 15} weight="bold" />}
-    </BaseRadio.Root>
-  )
-}
-```

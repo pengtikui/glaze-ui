@@ -1,0 +1,27 @@
+{
+  "exportName": "DashboardKpiOverviewBlock",
+  "title": {
+    "zh": "指标总览",
+    "en": "Dashboard KPI Overview"
+  },
+  "category": "dashboard",
+  "tone": "mint",
+  "description": {
+    "zh": "仪表盘顶部的一组指标卡，带时间范围切换。",
+    "en": "Top-of-dashboard KPI card row with synchronized date range switching."
+  },
+  "highlights": [
+    {
+      "zh": "7/30/90 天窗口一键联动刷新",
+      "en": "One-click 7/30/90-day window refresh across all cards"
+    },
+    {
+      "zh": "Popover 嵌入式日期区间选择",
+      "en": "Embedded date range picker inside a Popover"
+    },
+    {
+      "zh": "可直接嵌入任意数据看板顶部",
+      "en": "Drops cleanly into the top of any analytics dashboard"
+    }
+  ]
+}

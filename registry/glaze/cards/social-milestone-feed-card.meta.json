@@ -1,0 +1,13 @@
+{
+  "code": "T18",
+  "componentName": "SocialMilestoneFeedCard",
+  "name": {
+    "zh": "涨粉里程碑",
+    "en": "Follower Milestones"
+  },
+  "slots": {
+    "zh": "跨平台成就时间轴 · 平台图标与高亮数据胶囊",
+    "en": "Cross-platform achievement timeline · platform icons and stat pills"
+  },
+  "domain": "social"
+}

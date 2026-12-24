@@ -1,0 +1,69 @@
+{
+  "title": "AiContextMeter",
+  "cnTitle": "上下文用量与模型选择",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "Token 用量指示和模型选择器。",
+    "en": "Context window token meter and model selector."
+  },
+  "parts": [
+    "AiContextMeter",
+    "AiContextMeterTrigger",
+    "AiContextMeterContent",
+    "AiContextMeterHeader",
+    "AiContextMeterBreakdown",
+    "AiContextMeterDetails",
+    "AiModelSelector",
+    "AiModelSelectorTrigger",
+    "AiModelSelectorContent",
+    "AiModelSelectorGroup",
+    "AiModelSelectorLabel",
+    "AiModelSelectorItem"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "用量明细或模型选择浮层处于打开态",
+      "en": "Present when the usage breakdown or model selector popover is open"
+    },
+    {
+      "attr": "data-highlighted",
+      "zh": "键盘或鼠标当前停在的模型",
+      "en": "Present on the model under the pointer or keyboard highlight"
+    },
+    {
+      "attr": "data-selected",
+      "zh": "已选中的模型",
+      "en": "Present on the chosen model"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin"
+  ],
+  "whenToUse": [
+    {
+      "zh": "展示当前对话的上下文 Token 占用明细、费用估算与模型切换器",
+      "en": "Context-window token breakdown, cost estimate, and model switcher for an active conversation"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "meter",
+      "zh": "普通存储或资源占用条，不涉及 Token 分项与模型选择",
+      "en": "Generic storage or resource meter without token breakdown or model selection"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "↑ / ↓",
+      "zh": "打开模型列表，或在模型间移动",
+      "en": "Open the model list, or move between models"
+    },
+    {
+      "key": "Enter",
+      "zh": "选中当前高亮的模型",
+      "en": "Choose the highlighted model"
+    }
+  ]
+}

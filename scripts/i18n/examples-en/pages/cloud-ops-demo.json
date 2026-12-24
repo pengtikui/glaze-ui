@@ -124,5 +124,6 @@
   "主干构建与容器发布记录": "Main branch builds and container releases",
   "服务调用拓扑": "Service topology",
   "边缘网关、鉴权、核心 API 与数据层状态": "Status of the edge gateway, auth, core API and data layer",
-  "yunfan": "cloudsail"
+  "yunfan": "cloudsail",
+  "近 24 小时": "Last 24h"
 }

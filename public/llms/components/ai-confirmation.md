@@ -2,17 +2,110 @@
 
 > Human-in-the-loop approval prompt before an agent runs sensitive actions.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/ai-confirmation`
+- Import from: `@/components/ui/ai-confirmation`
+- Exports: `AiConfirmation`, `AiConfirmationHeader`, `AiConfirmationTitle`, `AiConfirmationDescription`, `AiConfirmationCommand`, `AiConfirmationDetails`, `AiConfirmationDetail`, `AiConfirmationActions`, `AiConfirmationApprove`, `AiConfirmationApproveAlways`, `AiConfirmationReject`, `AiConfirmationResult`
+- npm dependencies: `@phosphor-icons/react`, `cn`
+- Registry dependencies: `@glaze/button`, `@glaze/status-pill`, `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ai-confirmation.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ai-confirmation-demo.json
 
-```bash
-npx shadcn@latest add @glaze/ai-confirmation
+## Usage
+
+```tsx
+import {
+  AiConfirmation,
+  AiConfirmationActions,
+  AiConfirmationApprove,
+  AiConfirmationCommand,
+  AiConfirmationDescription,
+  AiConfirmationHeader,
+  AiConfirmationReject,
+  AiConfirmationTitle,
+} from '@/components/ui/ai-confirmation'
+
+export function Example() {
+  return (
+    <AiConfirmation state="requested" risk="high">
+      <AiConfirmationHeader>
+        <AiConfirmationTitle>Run database index migration</AiConfirmationTitle>
+        <AiConfirmationDescription>Creates an index concurrently on the primary orders table.</AiConfirmationDescription>
+      </AiConfirmationHeader>
+      <AiConfirmationCommand>
+        CREATE INDEX CONCURRENTLY idx_orders_tenant ON orders (tenant_id);
+      </AiConfirmationCommand>
+      <AiConfirmationActions>
+        <AiConfirmationReject onClick={() => {}} />
+        <AiConfirmationApprove onClick={() => {}} />
+      </AiConfirmationActions>
+    </AiConfirmation>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/ai-confirmation.json`
-- **Import Path**: `@/components/ui/ai-confirmation`
-- **Exports**: `AiConfirmation`, `AiConfirmationHeader`, `AiConfirmationTitle`, `AiConfirmationDescription`, `AiConfirmationCommand`, `AiConfirmationDetails`, `AiConfirmationDetail`, `AiConfirmationActions`, `AiConfirmationApprove`, `AiConfirmationApproveAlways`, `AiConfirmationReject`, `AiConfirmationResult`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/button`, `@glaze/status-pill`, `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Risk levels
+
+risk accepts low, medium, or high.
+
+```tsx
+import {
+  AiConfirmation,
+  AiConfirmationDescription,
+  AiConfirmationHeader,
+  AiConfirmationTitle,
+} from '@/components/ui/ai-confirmation'
+
+export function Example() {
+  return (
+    <AiConfirmation risk="medium" state="requested">
+      <AiConfirmationHeader>
+        <AiConfirmationTitle>Update staging environment variables</AiConfirmationTitle>
+        <AiConfirmationDescription>Adds FEATURE_AI_TRACE=true.</AiConfirmationDescription>
+      </AiConfirmationHeader>
+    </AiConfirmation>
+  )
+}
+```
+
+### Parameter details, always allow, and result
+
+AiConfirmationApproveAlways hides automatically when risk="high"; AiConfirmationResult displays the outcome inline after approval or rejection.
+
+```tsx
+import {
+  AiConfirmation,
+  AiConfirmationActions,
+  AiConfirmationApprove,
+  AiConfirmationApproveAlways,
+  AiConfirmationDetail,
+  AiConfirmationDetails,
+  AiConfirmationHeader,
+  AiConfirmationReject,
+  AiConfirmationResult,
+  AiConfirmationTitle,
+} from '@/components/ui/ai-confirmation'
+
+export function Example() {
+  return (
+    <AiConfirmation risk="low" state="requested" expiresIn="Expires in 4m 30s">
+      <AiConfirmationHeader>
+        <AiConfirmationTitle>Sync staging environment variables</AiConfirmationTitle>
+      </AiConfirmationHeader>
+      <AiConfirmationDetails>
+        <AiConfirmationDetail label="Tool" mono>env.patch</AiConfirmationDetail>
+        <AiConfirmationDetail label="Environment">Staging · us-east</AiConfirmationDetail>
+      </AiConfirmationDetails>
+      <AiConfirmationActions>
+        <AiConfirmationReject />
+        <AiConfirmationApproveAlways />
+        <AiConfirmationApprove />
+      </AiConfirmationActions>
+      <AiConfirmationResult />
+    </AiConfirmation>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,25 +113,25 @@ npx shadcn@latest add @glaze/ai-confirmation
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [AiDiffReview](/llms/components/ai-diff-review.md) | Code or file patches requiring line-level diff inspection and per-file accept/reject |
-| [AiClarifyingQuestion](/llms/components/ai-clarifying-question.md) | Collecting missing choices or context rather than approve/reject |
-| [AlertDialog](/llms/components/alert-dialog.md) | Standard page-level delete confirmation modal outside chat |
+| [AiDiffReview](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-diff-review.md) | Code or file patches requiring line-level diff inspection and per-file accept/reject |
+| [AiClarifyingQuestion](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/ai-clarifying-question.md) | Collecting missing choices or context rather than approve/reject |
+| [AlertDialog](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/alert-dialog.md) | Standard page-level delete confirmation modal outside chat |
 
 ## API Reference
 
 ### AiConfirmation
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `state?` | `AiConfirmationState` | `'requested'` | — |
-| `risk?` | `AiConfirmationRisk` | `'medium'` | — |
+| `state?` | `AiConfirmationState` | `'requested'` | Approval status; sets the colors, status tag and which parts show |
+| `risk?` | `AiConfirmationRisk` | `'medium'` | Risk level; high risk hides the always-allow button |
 | `expiresIn?` | `string` | — | Approval expiry hint, e.g. `Times out in 5 min` |
 
 ### AiConfirmationHeader
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -46,73 +139,64 @@ Extends: `React.ComponentProps<'div'>`
 
 ### AiConfirmationTitle
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AiConfirmationDescription
 
-Extends: `React.ComponentProps<'p'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<p>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p).
 
 ### AiConfirmationCommand
 
-Extends: `React.ComponentProps<'pre'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<pre>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre).
 
 ### AiConfirmationDetails
 
-Extends: `React.ComponentProps<'dl'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<dl>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl).
 
 ### AiConfirmationDetail
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `label` | `React.ReactNode` | — | — |
-| `mono?` | `boolean` | `false` | — |
+| `label` | `React.ReactNode` | — | Name of the parameter, shown on the left |
+| `mono?` | `boolean` | `false` | Shows the value in a monospace font |
 
 ### AiConfirmationActions
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### AiConfirmationApprove
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### AiConfirmationApproveAlways
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### AiConfirmationReject
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### AiConfirmationResult
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
-Inherits standard Base UI / HTML element props.
+### Types
 
-### Supporting Types
+**`AiConfirmationContextValue`**
 
-#### `AiConfirmationContextValue`
-
-| Property | Type | Required |
+| Field | Type | Required |
 | --- | --- | --- |
 | `state` | `AiConfirmationState` | Yes |
 | `risk` | `AiConfirmationRisk` | Yes |
 | `hue` | `Hue` | Yes |
 | `expiresIn` | `string` | No |
 
-### Data Attributes (Base UI State)
+- `AiConfirmationState` = `'requested' \| 'approved' \| 'rejected'`
+- `AiConfirmationRisk` = `'low' \| 'medium' \| 'high'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -122,316 +206,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--radius-inner`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Check, ShieldCheck, ShieldWarning, X } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { Button, type ButtonProps } from '@/components/ui/button'
-import { StatusPill } from '@/components/ui/status-pill'
-import { HUE_PALETTES, type Hue } from '@/lib/tokens'
-
-export type AiConfirmationState = 'requested' | 'approved' | 'rejected'
-export type AiConfirmationRisk = 'low' | 'medium' | 'high'
-
-export interface AiConfirmationProps extends React.ComponentProps<'div'> {
-  state?: AiConfirmationState
-  risk?: AiConfirmationRisk
-  /** Approval expiry hint, e.g. `Times out in 5 min` */
-  expiresIn?: string
-}
-
-const RISK_HUE: Record<AiConfirmationRisk, Hue> = {
-  low: 'sky',
-  medium: 'peach',
-  high: 'coral',
-}
-
-const RISK_LABEL: Record<AiConfirmationRisk, string> = {
-  low: '低风险',
-  medium: '中风险',
-  high: '高风险',
-}
-
-const SURFACE: Record<Hue, string> = {
-  sky: 'bg-glaze-sky-50 text-glaze-sky-900',
-  mint: 'bg-glaze-mint-50 text-glaze-mint-900',
-  peach: 'bg-glaze-peach-50 text-glaze-peach-900',
-  lilac: 'bg-glaze-lilac-50 text-glaze-lilac-900',
-  rose: 'bg-glaze-rose-50 text-glaze-rose-900',
-  lemon: 'bg-glaze-lemon-50 text-glaze-lemon-900',
-  aqua: 'bg-glaze-aqua-50 text-glaze-aqua-900',
-  periwinkle: 'bg-glaze-periwinkle-50 text-glaze-periwinkle-900',
-  accent: 'bg-glaze-accent-50 text-glaze-accent-900',
-  coral: 'bg-glaze-coral-50 text-glaze-coral-900',
-}
-
-interface AiConfirmationContextValue {
-  state: AiConfirmationState
-  risk: AiConfirmationRisk
-  hue: Hue
-  expiresIn?: string
-}
-
-const AiConfirmationContext = React.createContext<AiConfirmationContextValue>({
-  state: 'requested',
-  risk: 'medium',
-  hue: 'peach',
-})
-
-export function AiConfirmation({
-  state = 'requested',
-  risk = 'medium',
-  expiresIn,
-  className,
-  ...props
-}: AiConfirmationProps) {
-  const hue: Hue = state === 'approved' ? 'mint' : state === 'rejected' ? 'rose' : RISK_HUE[risk]
-  const value = React.useMemo(() => ({ state, risk, hue, expiresIn }), [state, risk, hue, expiresIn])
-
-  return (
-    <AiConfirmationContext.Provider value={value}>
-      <div
-        data-slot="ai-confirmation"
-        data-state={state}
-        data-risk={risk}
-        className={cn('flex w-full flex-col gap-3 rounded-inner p-4', SURFACE[hue], className)}
-        {...props}
-      />
-    </AiConfirmationContext.Provider>
-  )
-}
-
-export interface AiConfirmationHeaderProps extends React.ComponentProps<'div'> {
-  /** Replaces the shield icon on the left */
-  icon?: React.ReactNode
-}
-
-/** Icon, title area and status tag on the right; put AiConfirmationTitle and AiConfirmationDescription in children. */
-export function AiConfirmationHeader({
-  icon,
-  className,
-  children,
-  ...props
-}: AiConfirmationHeaderProps) {
-  const { state, hue, expiresIn } = React.useContext(AiConfirmationContext)
-  const palette = HUE_PALETTES[hue]
-
-  return (
-    <div
-      data-slot="ai-confirmation-header"
-      className={cn('flex flex-wrap items-start justify-between gap-2', className)}
-      {...props}
-    >
-      <div className="flex min-w-0 items-start gap-2.5">
-        <span
-          className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon"
-          style={{ backgroundColor: palette[100], color: palette[700] }}
-        >
-          {icon ??
-            (state === 'approved' ? (
-              <ShieldCheck size={17} weight="duotone" />
-            ) : (
-              <ShieldWarning size={17} weight="duotone" />
-            ))}
-        </span>
-        <div className="min-w-0">{children}</div>
-      </div>
-
-      <div className="flex shrink-0 items-center gap-2">
-        {state === 'requested' && expiresIn && (
-          <span
-            className="font-glaze-mono text-xs font-medium tabular-nums"
-            style={{ color: palette[700] }}
-          >
-            {expiresIn}
-          </span>
-        )}
-        {state === 'approved' && <StatusPill status="normal" size="sm">已批准</StatusPill>}
-        {state === 'rejected' && <StatusPill status="error" size="sm">已拒绝</StatusPill>}
-        {state === 'requested' && <StatusPill status="warning" size="sm">等待确认</StatusPill>}
-      </div>
-    </div>
-  )
-}
-
-/** Title, followed by the risk level tag. */
-export function AiConfirmationTitle({ className, children, ...props }: React.ComponentProps<'div'>) {
-  const { risk, hue } = React.useContext(AiConfirmationContext)
-  const palette = HUE_PALETTES[hue]
-
-  return (
-    <div
-      data-slot="ai-confirmation-title"
-      className={cn('flex flex-wrap items-center gap-2', className)}
-      {...props}
-    >
-      <span className="font-glaze-display text-sm font-semibold">{children}</span>
-      <span
-        className="rounded-full px-2 py-0.5 text-xs font-medium"
-        style={{ backgroundColor: palette[100], color: palette[700] }}
-      >
-        {RISK_LABEL[risk]}
-      </span>
-    </div>
-  )
-}
-
-export function AiConfirmationDescription({
-  className,
-  style,
-  ...props
-}: React.ComponentProps<'p'>) {
-  const { hue } = React.useContext(AiConfirmationContext)
-  return (
-    <p
-      data-slot="ai-confirmation-description"
-      className={cn('m-0 mt-0.5 text-xs leading-relaxed', className)}
-      style={{ color: HUE_PALETTES[hue][700], ...style }}
-      {...props}
-    />
-  )
-}
-
-/** Preview of the command or tool call to run. */
-export function AiConfirmationCommand({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<'pre'>) {
-  return (
-    <pre
-      data-slot="ai-confirmation-command"
-      className={cn(
-        'm-0 overflow-x-auto whitespace-pre-wrap break-words rounded-item glaze-glass-85 px-3 py-2 font-glaze-mono text-xs leading-relaxed text-glaze-n900',
-        className,
-      )}
-      {...props}
-    >
-      <code>{children}</code>
-    </pre>
-  )
-}
-
-/** Semantic key-value parameter list (e.g. tool name, scope, amount). */
-export function AiConfirmationDetails({ className, ...props }: React.ComponentProps<'dl'>) {
-  return (
-    <dl
-      data-slot="ai-confirmation-details"
-      className={cn(
-        'm-0 grid grid-cols-1 gap-x-4 gap-y-1.5 rounded-item glaze-glass-85 px-3 py-2.5 text-xs sm:grid-cols-2',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export interface AiConfirmationDetailProps extends React.ComponentProps<'div'> {
-  label: React.ReactNode
-  mono?: boolean
-}
-
-export function AiConfirmationDetail({
-  label,
-  mono = false,
-  className,
-  children,
-  ...props
-}: AiConfirmationDetailProps) {
-  return (
-    <div
-      data-slot="ai-confirmation-detail"
-      className={cn('flex min-w-0 items-baseline justify-between gap-2', className)}
-      {...props}
-    >
-      <dt className="shrink-0 font-medium text-glaze-n600">{label}</dt>
-      <dd
-        className={cn(
-          'm-0 truncate text-right font-semibold text-glaze-n900',
-          mono && 'font-glaze-mono',
-        )}
-      >
-        {children}
-      </dd>
-    </div>
-  )
-}
-
-/** Approve / reject button area, shown only when state is requested. */
-export function AiConfirmationActions({ className, ...props }: React.ComponentProps<'div'>) {
-  const { state } = React.useContext(AiConfirmationContext)
-  if (state !== 'requested') return null
-  return (
-    <div
-      data-slot="ai-confirmation-actions"
-      className={cn('flex flex-wrap items-center justify-end gap-2', className)}
-      {...props}
-    />
-  )
-}
-
-export function AiConfirmationApprove({ children = '批准', ...props }: ButtonProps) {
-  const { risk } = React.useContext(AiConfirmationContext)
-  return (
-    <Button
-      data-slot="ai-confirmation-approve"
-      size="sm"
-      variant={risk === 'high' ? 'dark-on-coral' : 'primary'}
-      {...props}
-    >
-      <Check size={14} weight="bold" />
-      <span>{children}</span>
-    </Button>
-  )
-}
-
-/** "Always allow" button (Chinese label by default); hidden automatically when risk="high" so high-risk actions can't be silently allowed. */
-export function AiConfirmationApproveAlways({
-  children = '始终允许',
-  ...props
-}: ButtonProps) {
-  const { risk } = React.useContext(AiConfirmationContext)
-  if (risk === 'high') return null
-  return (
-    <Button data-slot="ai-confirmation-approve-always" size="sm" variant="secondary" {...props}>
-      <span>{children}</span>
-    </Button>
-  )
-}
-
-export function AiConfirmationReject({ children = '拒绝', ...props }: ButtonProps) {
-  return (
-    <Button data-slot="ai-confirmation-reject" size="sm" variant="secondary" {...props}>
-      <X size={14} weight="bold" />
-      <span>{children}</span>
-    </Button>
-  )
-}
-
-/** Static result row shown in place after approval or rejection. */
-export function AiConfirmationResult({
-  className,
-  style,
-  children,
-  ...props
-}: React.ComponentProps<'div'>) {
-  const { state, hue } = React.useContext(AiConfirmationContext)
-  if (state === 'requested') return null
-  const palette = HUE_PALETTES[hue]
-
-  return (
-    <div
-      data-slot="ai-confirmation-result"
-      role="status"
-      className={cn('flex items-center gap-2 text-xs font-medium', className)}
-      style={{ color: palette[700], ...style }}
-      {...props}
-    >
-      {children ?? (state === 'approved' ? '已批准执行' : '已拒绝此操作')}
-    </div>
-  )
-}
-```

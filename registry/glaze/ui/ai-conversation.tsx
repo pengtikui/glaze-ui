@@ -1,16 +1,16 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
 import {
-  ArrowDown,
-  ArrowsClockwise,
-  CaretLeft,
-  CaretRight,
-  Quotes,
-  Robot,
-  ThumbsDown,
-  ThumbsUp,
-  User,
-  X,
+  ArrowDownIcon,
+  ArrowsClockwiseIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  QuotesIcon,
+  RobotIcon,
+  ThumbsDownIcon,
+  ThumbsUpIcon,
+  UserIcon,
+  XIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CopyButton } from '@/components/ui/copy-button'
@@ -174,7 +174,7 @@ export function AiConversationScrollButton({
       type="button"
       aria-label="回到底部"
       className={cn(
-        'absolute bottom-4 left-1/2 z-20 inline-flex h-9 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full border border-glaze-n100 bg-glaze-n0 px-3.5 text-xs font-medium text-glaze-n900 shadow-glaze-overlay outline-none hover:bg-glaze-n25',
+        'glaze-hit-area absolute bottom-4 left-1/2 z-20 inline-flex h-9 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full border border-glaze-n100 bg-glaze-n0 px-3.5 text-xs font-medium text-glaze-n900 shadow-glaze-overlay outline-none hover:bg-glaze-n25',
         PRESS_CLASS,
         className,
       )}
@@ -182,7 +182,7 @@ export function AiConversationScrollButton({
     >
       {children ?? (
         <>
-          <ArrowDown size={14} weight="bold" />
+          <ArrowDownIcon size={14} weight="bold" />
           <span>回到底部</span>
         </>
       )}
@@ -218,9 +218,11 @@ export function AiMessage({ from, className, ...props }: AiMessageProps) {
 }
 
 export interface AiMessageAvatarProps extends React.ComponentProps<'div'> {
+  /** Avatar color; user avatars are dark sky and others use the accent when omitted */
   hue?: Hue
   /** Shows the first two characters; also used as the accessible name */
   label?: string
+  /** Replaces the initials and the default icon */
   icon?: React.ReactNode
 }
 
@@ -243,9 +245,9 @@ export function AiMessageAvatar({ hue, label, icon, className, ...props }: AiMes
         (label ? (
           <span>{label.slice(0, 2)}</span>
         ) : isUser ? (
-          <User size={15} weight="bold" />
+          <UserIcon size={15} weight="bold" />
         ) : (
-          <Robot size={16} weight="duotone" />
+          <RobotIcon size={16} weight="duotone" />
         ))}
     </div>
   )
@@ -254,6 +256,7 @@ export function AiMessageAvatar({ hue, label, icon, className, ...props }: AiMes
 export interface AiMessageContentProps extends React.ComponentProps<'div'> {
   /** bubble for user messages by default, flat for the rest */
   variant?: 'flat' | 'bubble' | 'tinted'
+  /** Background color of the `tinted` variant */
   hue?: Hue
 }
 
@@ -299,7 +302,7 @@ export function AiMessageQuote({ className, children, ...props }: React.Componen
       )}
       {...props}
     >
-      <Quotes size={13} weight="fill" className="mt-0.5 shrink-0 opacity-65" />
+      <QuotesIcon size={13} weight="fill" className="mt-0.5 shrink-0 opacity-65" />
       <span className="line-clamp-2 min-w-0">{children}</span>
     </blockquote>
   )
@@ -331,6 +334,7 @@ export function AiMessageActions({
 export interface AiMessageActionProps extends React.ComponentProps<'button'> {
   /** Tooltip and accessible name */
   label: string
+  /** Highlights the button, e.g. for feedback already given */
   active?: boolean
 }
 
@@ -348,7 +352,7 @@ export function AiMessageAction({
       aria-label={label}
       data-active={active ? '' : undefined}
       className={cn(
-        'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-medium outline-none',
+        'glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-medium outline-none',
         PRESS_CLASS,
         active
           ? 'bg-glaze-accent-100 text-glaze-accent-900'
@@ -363,7 +367,9 @@ export function AiMessageAction({
 export interface AiMessageQuickToolbarProps extends AiMessageActionsProps {
   /** Copy button is shown only when passed */
   textToCopy?: string
+  /** Called when retry is clicked; omit to hide the button */
   onRegenerate?: () => void
+  /** Called with `up`, `down` or `null` when a thumb is toggled; omit to hide both thumbs */
   onFeedback?: (value: 'up' | 'down' | null) => void
 }
 
@@ -395,7 +401,7 @@ export function AiMessageQuickToolbar({
       )}
       {onRegenerate && (
         <AiMessageAction label="重新生成" onClick={onRegenerate}>
-          <ArrowsClockwise size={14} />
+          <ArrowsClockwiseIcon size={14} />
           <span>重试</span>
         </AiMessageAction>
       )}
@@ -404,14 +410,14 @@ export function AiMessageQuickToolbar({
         active={feedback === 'up'}
         onClick={() => toggleFeedback('up')}
       >
-        <ThumbsUp size={14} weight={feedback === 'up' ? 'fill' : 'regular'} />
+        <ThumbsUpIcon size={14} weight={feedback === 'up' ? 'fill' : 'regular'} />
       </AiMessageAction>
       <AiMessageAction
         label="没帮助"
         active={feedback === 'down'}
         onClick={() => toggleFeedback('down')}
       >
-        <ThumbsDown size={14} weight={feedback === 'down' ? 'fill' : 'regular'} />
+        <ThumbsDownIcon size={14} weight={feedback === 'down' ? 'fill' : 'regular'} />
       </AiMessageAction>
       {children}
     </AiMessageActions>
@@ -504,7 +510,7 @@ export function AiMessageBranchPrevious({
       className={cn(BRANCH_BUTTON, className)}
       {...mergeProps<'button'>({ onClick: (event) => go(value - 1, event) }, props)}
     >
-      {children ?? <CaretLeft size={14} weight="bold" />}
+      {children ?? <CaretLeftIcon size={14} weight="bold" />}
     </button>
   )
 }
@@ -534,7 +540,7 @@ export function AiMessageBranchNext({
       className={cn(BRANCH_BUTTON, className)}
       {...mergeProps<'button'>({ onClick: (event) => go(value + 1, event) }, props)}
     >
-      {children ?? <CaretRight size={14} weight="bold" />}
+      {children ?? <CaretRightIcon size={14} weight="bold" />}
     </button>
   )
 }
@@ -551,6 +557,7 @@ export function AiQueuedMessages({ className, ...props }: React.ComponentProps<'
 }
 
 export interface AiQueuedMessageProps extends React.ComponentProps<'div'> {
+  /** Called when the remove button is clicked; omit to hide the button */
   onRemove?: () => void
 }
 
@@ -577,7 +584,7 @@ export function AiQueuedMessage({
           onClick={onRemove}
           className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-accent-700 hover:bg-glaze-accent-100"
         >
-          <X size={12} weight="bold" />
+          <XIcon size={12} weight="bold" />
         </button>
       )}
     </div>

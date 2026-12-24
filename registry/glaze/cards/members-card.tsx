@@ -1,13 +1,17 @@
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'
-import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface MembersCardProps extends CardTileProps {
+  /** Small caption at the top of the card */
   label: string
+  /** People as avatars: three are drawn, the rest counted; label is the fallback text */
   members: { label: string; hue: Hue; src?: string }[]
+  /** Large text under the avatars, e.g. the number of members */
   countLabel: string
+  /** Note beside the count, omit to hide */
   description?: string
+  /** Card background */
   tone?: TileTone
 }
 
@@ -24,7 +28,7 @@ export function MembersCard({
   const theme = TILE_THEMES[tone]
   return (
     <Tile size={size} tone={tone} data-slot="members-card" className={className} {...props}>
-      <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+      <span className="text-sm font-medium" style={{ color: theme.soft }}>
         {label}
       </span>
       <AvatarGroup>
@@ -41,11 +45,11 @@ export function MembersCard({
         )}
       </AvatarGroup>
       <span className="flex min-w-0 items-baseline gap-1.5">
-        <span className="shrink-0 font-glaze-display text-[32px] leading-7.5 font-bold whitespace-nowrap">
+        <span className="shrink-0 font-glaze-display text-3xl leading-7.5 font-bold whitespace-nowrap">
           {countLabel}
         </span>
         {description && (
-          <span className="truncate text-[14px]" style={{ color: theme.soft }}>
+          <span className="truncate text-sm" style={{ color: theme.soft }}>
             {description}
           </span>
         )}

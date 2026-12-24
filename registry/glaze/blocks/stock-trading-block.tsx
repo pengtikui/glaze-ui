@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Wallet } from '@phosphor-icons/react'
+import { WalletIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   CandlestickChartCard,
@@ -13,6 +13,9 @@ import { WatchlistCard } from '@/components/cards/watchlist-card'
 import { Grid } from '@/components/ui/grid'
 import { StatusPill } from '@/components/ui/status-pill'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
+
+export type StockTradingBlockChangeEventDetails = ChangeEventDetails<'none'>
 
 export interface TradingInstrument {
   /** Security code */
@@ -27,6 +30,14 @@ export interface TradingInstrument {
   groups: string[]
   /** Shares currently held */
   holding?: number
+  /** Chart periods with their candles; sample candles are generated when omitted */
+  periods?: CandlestickPeriod[]
+  /** Recent closes for the watchlist sparkline; taken from the first period when omitted */
+  points?: number[]
+  /** Sell side of the order book; sample levels are generated when omitted */
+  asks?: OrderBookLevel[]
+  /** Buy side of the order book; sample levels are generated when omitted */
+  bids?: OrderBookLevel[]
 }
 
 export interface TradingGroup {
@@ -55,8 +66,24 @@ export interface StockTradingBlockProps
   instruments?: TradingInstrument[]
   /** Initially selected symbol; defaults to the first in the list */
   defaultSymbol?: string
+  /** Available cash; pass it together with onCashChange to control the balance */
+  cash?: number
   /** Initial available cash */
   defaultCash?: number
+  /** Called with the next balance after an order is submitted */
+  onCashChange?: (cash: number, eventDetails: StockTradingBlockChangeEventDetails) => void
+  /** Shares held per symbol; pass it together with onHoldingsChange to control positions */
+  holdings?: Record<string, number>
+  /** Shares held per symbol at the start; without it each instrument's holding is used */
+  defaultHoldings?: Record<string, number>
+  /** Called with the next positions after an order is submitted */
+  onHoldingsChange?: (holdings: Record<string, number>, eventDetails: StockTradingBlockChangeEventDetails) => void
+  /** Rows of today's order list; pass it together with onOrdersChange to control the list */
+  orders?: TransactionItem[]
+  /** Rows the order list starts with when it manages the list itself */
+  defaultOrders?: TransactionItem[]
+  /** Called with the next rows after an order is submitted */
+  onOrdersChange?: (orders: TransactionItem[], eventDetails: StockTradingBlockChangeEventDetails) => void
   /** Trading fee rate */
   feeRate?: number
   /** Shares per lot */
@@ -208,11 +235,14 @@ function buildSeries(instrument: TradingInstrument): InstrumentSeries {
     price: Math.round((instrument.price + offset * tick) * 100) / 100,
     size: Math.round(12 + rand() * 320),
   })
+  const asks = [1, 2, 3, 4, 5].map((i) => level(i))
+  const bids = [0, 1, 2, 3, 4].map((i) => level(-i))
+  const shown = instrument.periods ?? periods
   return {
-    periods,
-    points: periods[0].candles.slice(-9).map((c) => c.c),
-    asks: [1, 2, 3, 4, 5].map((i) => level(i)),
-    bids: [0, 1, 2, 3, 4].map((i) => level(-i)),
+    periods: shown,
+    points: instrument.points ?? shown[0]?.candles.slice(-9).map((c) => c.c) ?? [],
+    asks: instrument.asks ?? asks,
+    bids: instrument.bids ?? bids,
   }
 }
 
@@ -222,7 +252,15 @@ export function StockTradingBlock({
   groups = DEFAULT_GROUPS,
   instruments = DEFAULT_INSTRUMENTS,
   defaultSymbol,
+  cash: cashProp,
   defaultCash = 286500,
+  onCashChange,
+  holdings: holdingsProp,
+  defaultHoldings,
+  onHoldingsChange,
+  orders: ordersProp,
+  defaultOrders = DEFAULT_ORDERS,
+  onOrdersChange,
   feeRate = 0.0003,
   lotSize = 100,
   onSymbolChange,
@@ -235,11 +273,21 @@ export function StockTradingBlock({
   const [listGroup, setListGroup] = React.useState(
     () => instruments.find((item) => item.symbol === symbol)?.groups[0] ?? groups[0]?.id ?? '',
   )
-  const [cash, setCash] = React.useState(defaultCash)
-  const [holdings, setHoldings] = React.useState<Record<string, number>>(() =>
-    Object.fromEntries(instruments.map((item) => [item.symbol, item.holding ?? 0])),
+  const [cash, setCash] = useControllableState<number, StockTradingBlockChangeEventDetails>(
+    cashProp,
+    defaultCash,
+    onCashChange,
   )
-  const [orders, setOrders] = React.useState<TransactionItem[]>(DEFAULT_ORDERS)
+  const [holdings, setHoldings] = useControllableState<Record<string, number>, StockTradingBlockChangeEventDetails>(
+    holdingsProp,
+    defaultHoldings ?? Object.fromEntries(instruments.map((item) => [item.symbol, item.holding ?? 0])),
+    onHoldingsChange,
+  )
+  const [orders, setOrders] = useControllableState<TransactionItem[], StockTradingBlockChangeEventDetails>(
+    ordersProp,
+    defaultOrders,
+    onOrdersChange,
+  )
 
   // A symbol picked outside the block (search, screener, movers) also brings its list into view.
   React.useEffect(() => {
@@ -284,22 +332,28 @@ export function StockTradingBlock({
   const submit = (order: TradeOrder) => {
     const fee = Math.round(order.amount * feeRate * 100) / 100
     const buying = order.side === 'buy'
-    setCash((prev) => (buying ? prev - order.amount - fee : prev + order.amount - fee))
-    setHoldings((prev) => ({
-      ...prev,
-      [active.symbol]: (prev[active.symbol] ?? 0) + (buying ? order.quantity : -order.quantity),
-    }))
-    setOrders((prev) => [
+    setCash(buying ? cash - order.amount - fee : cash + order.amount - fee, createChangeEventDetails('none'))
+    setHoldings(
       {
-        id: `order-${prev.length + 1}`,
-        type: order.side,
-        title: `${buying ? '买入' : '卖出'} ${active.name}`,
-        sub: `${active.symbol} · ${order.quantity.toLocaleString('zh-CN')} 股 @ ${order.price.toFixed(2)}`,
-        amount: `${buying ? '-' : '+'}¥${money(order.amount)}`,
-        time: '刚刚',
+        ...holdings,
+        [active.symbol]: (holdings[active.symbol] ?? 0) + (buying ? order.quantity : -order.quantity),
       },
-      ...prev,
-    ])
+      createChangeEventDetails('none'),
+    )
+    setOrders(
+      [
+        {
+          id: `order-${orders.length + 1}`,
+          type: order.side,
+          title: `${buying ? '买入' : '卖出'} ${active.name}`,
+          sub: `${active.symbol} · ${order.quantity.toLocaleString('zh-CN')} 股 @ ${order.price.toFixed(2)}`,
+          amount: `${buying ? '-' : '+'}¥${money(order.amount)}`,
+          time: '刚刚',
+        },
+        ...orders,
+      ],
+      createChangeEventDetails('none'),
+    )
     toast({
       title: `${buying ? '买入' : '卖出'}委托已提交`,
       description: `${active.name} ${order.quantity.toLocaleString('zh-CN')} 股 · 成交额 ¥${money(order.amount)} · 手续费 ¥${money(fee)}`,
@@ -316,13 +370,13 @@ export function StockTradingBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
-          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
+          <span className="font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">{title}</span>
+          {subtitle && <span className="text-sm leading-5 text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <StatusPill status="normal">沪深 · 交易中</StatusPill>
-          <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-[14px] leading-[20px] text-glaze-n700">
-            <Wallet size={14} weight="bold" />
+          <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-sm leading-5 text-glaze-n700">
+            <WalletIcon size={14} weight="bold" />
             可用资金
             <span className="font-glaze-mono font-bold text-glaze-n900 tabular-nums">¥{money(cash)}</span>
           </span>

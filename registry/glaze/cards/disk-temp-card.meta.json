@@ -1,0 +1,13 @@
+{
+  "code": "S24",
+  "componentName": "DiskTempCard",
+  "name": {
+    "zh": "硬件温度",
+    "en": "Hardware Temp"
+  },
+  "slots": {
+    "zh": "温度 · 竖条温度计 · 设备",
+    "en": "Temperature · vertical thermometer bar · device name"
+  },
+  "domain": "ops"
+}

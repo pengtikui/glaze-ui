@@ -1,12 +1,13 @@
 import * as React from 'react'
 import { DragDropProvider, DragOverlay, useDraggable, useDroppable } from '@dnd-kit/react'
-import { Broom, MagicWand, X } from '@phosphor-icons/react'
+import { BroomIcon, MagicWandIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
 
 export interface ScheduleMember {
@@ -34,6 +35,8 @@ export interface ScheduleShift {
 /** Member ID lists keyed by slot ID (`<day index>-<shift ID>`) */
 export type ScheduleAssignments = Record<string, string[]>
 
+export type ScheduleAssignBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'drag'>
+
 export interface ScheduleAssignBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
   /** Block title */
@@ -46,12 +49,14 @@ export interface ScheduleAssignBlockProps
   days?: string[]
   /** Daily shift definitions */
   shifts?: ScheduleShift[]
-  /** Initial assignments */
+  /** Members by slot; pass it together with onAssignmentsChange to control the schedule */
+  assignments?: ScheduleAssignments
+  /** Assignments the schedule starts with when it manages them itself */
   defaultAssignments?: ScheduleAssignments
   /** Maximum members per shift */
   slotCapacity?: number
-  /** Called when the schedule changes */
-  onAssignmentsChange?: (assignments: ScheduleAssignments) => void
+  /** Called with the next assignments after a drop, a removal, auto-fill or clear */
+  onAssignmentsChange?: (assignments: ScheduleAssignments, eventDetails: ScheduleAssignBlockChangeEventDetails) => void
 }
 
 interface DragData {
@@ -101,11 +106,11 @@ function MemberChip({
       className={cn(
         'flex items-center gap-2 rounded-full bg-glaze-n0 select-none',
         compact ? 'py-1 pr-2 pl-1' : 'py-1.5 pr-3 pl-1.5',
-        floating && 'shadow-glaze-overlay ring-2 ring-glaze-periwinkle-300',
+        floating && 'shadow-glaze-overlay ring-2 ring-glaze-accent-300',
       )}
     >
       <Avatar hue={member.hue} size="xs"><AvatarFallback>{member.initials}</AvatarFallback></Avatar>
-      <span className="min-w-0 flex-1 truncate text-[14px] leading-[20px] font-semibold text-glaze-n900">{member.name}</span>
+      <span className="min-w-0 flex-1 truncate text-sm leading-5 font-semibold text-glaze-n900">{member.name}</span>
       {trailing}
     </div>
   )
@@ -121,14 +126,14 @@ function PoolMember({ member, count }: { member: ScheduleMember; count: number }
     <div
       ref={ref}
       className={cn(
-        'cursor-grab touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing',
+        'cursor-grab touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 active:cursor-grabbing',
         isDragSource && 'opacity-50',
       )}
     >
       <MemberChip
         member={member}
         trailing={
-          <span className="shrink-0 font-glaze-mono text-[12px] leading-[16px] font-semibold text-glaze-n600">
+          <span className="shrink-0 font-glaze-mono text-xs leading-4 font-medium text-glaze-n600">
             {member.role} · {count} 班
           </span>
         }
@@ -144,7 +149,7 @@ function AssignedMember({
 }: {
   member: ScheduleMember
   slotId: string
-  onRemove: () => void
+  onRemove: (event: React.MouseEvent) => void
 }) {
   const { ref, isDragSource } = useDraggable<DragData>({
     id: `${slotId}:${member.id}`,
@@ -155,7 +160,7 @@ function AssignedMember({
     <div
       ref={ref}
       className={cn(
-        'cursor-grab touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500 active:cursor-grabbing',
+        'cursor-grab touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 active:cursor-grabbing',
         isDragSource && 'opacity-40',
       )}
     >
@@ -167,9 +172,9 @@ function AssignedMember({
             type="button"
             aria-label={`移除 ${member.name}`}
             onClick={onRemove}
-            className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-periwinkle-500"
+            className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           >
-            <X size={14} weight="bold" />
+            <XIcon size={14} weight="bold" />
           </button>
         }
       />
@@ -197,7 +202,7 @@ function SlotCell({
       aria-label={label}
       className={cn(
         'flex min-h-[92px] flex-col gap-1.5 rounded-control bg-glaze-n25 p-2 transition-colors duration-150',
-        isDropTarget && !full && 'bg-glaze-periwinkle-100 ring-2 ring-glaze-periwinkle-300',
+        isDropTarget && !full && 'bg-glaze-accent-100 ring-2 ring-glaze-accent-300',
         isDropTarget && full && 'bg-glaze-peach-100 ring-2 ring-glaze-peach-300',
       )}
     >
@@ -228,6 +233,7 @@ export function ScheduleAssignBlock({
   members = DEFAULT_MEMBERS,
   days = DEFAULT_DAYS,
   shifts = DEFAULT_SHIFTS,
+  assignments: assignmentsProp,
   defaultAssignments = DEFAULT_ASSIGNMENTS,
   slotCapacity = 2,
   onAssignmentsChange,
@@ -235,7 +241,11 @@ export function ScheduleAssignBlock({
   ...props
 }: ScheduleAssignBlockProps) {
   const toast = useToast()
-  const [assignments, setAssignments] = React.useState<ScheduleAssignments>(defaultAssignments)
+  const [assignments, setAssignments] = useControllableState<ScheduleAssignments, ScheduleAssignBlockChangeEventDetails>(
+    assignmentsProp,
+    defaultAssignments,
+    onAssignmentsChange,
+  )
   const memberMap = React.useMemo(() => new Map(members.map((m) => [m.id, m])), [members])
 
   const slotIds = days.flatMap((_, dayIndex) => shifts.map((shift) => `${dayIndex}-${shift.id}`))
@@ -243,20 +253,18 @@ export function ScheduleAssignBlock({
   const countOf = (memberId: string) =>
     Object.values(assignments).filter((ids) => ids.includes(memberId)).length
 
-  const commit = (next: ScheduleAssignments) => {
-    setAssignments(next)
-    onAssignmentsChange?.(next)
-  }
+  const remove = (slotId: string, memberId: string, eventDetails: ScheduleAssignBlockChangeEventDetails) =>
+    setAssignments(
+      { ...assignments, [slotId]: (assignments[slotId] ?? []).filter((id) => id !== memberId) },
+      eventDetails,
+    )
 
-  const remove = (slotId: string, memberId: string) =>
-    commit({ ...assignments, [slotId]: (assignments[slotId] ?? []).filter((id) => id !== memberId) })
-
-  const autoFill = () => {
+  const autoFill = (event: React.MouseEvent) => {
     const next: ScheduleAssignments = {}
     slotIds.forEach((slotId, idx) => {
       next[slotId] = [members[idx % members.length].id]
     })
-    commit(next)
+    if (!setAssignments(next, createChangeEventDetails('item-press', event))) return
     toast({ title: '已自动排班', status: 'info' })
   }
 
@@ -269,17 +277,17 @@ export function ScheduleAssignBlock({
       <Tile tone="white" size="f" className="justify-start gap-4 p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <span className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">{title}</span>
-          {subtitle && <span className="text-[14px] leading-[20px] text-glaze-n600">{subtitle}</span>}
+          <span className="font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">{title}</span>
+          {subtitle && <span className="text-sm leading-5 text-glaze-n600">{subtitle}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <StatusPill status={staffed === slotIds.length ? 'normal' : 'warning'}>{`已排 ${staffed}/${slotIds.length} 个班次`}</StatusPill>
           <Button size="sm" variant="secondary" onClick={autoFill}>
-            <MagicWand size={14} weight="bold" />
+            <MagicWandIcon size={14} weight="bold" />
             <span>自动排班</span>
           </Button>
-          <Button size="sm" variant="secondary" onClick={() => commit({})}>
-            <Broom size={14} weight="bold" />
+          <Button size="sm" variant="secondary" onClick={(event) => setAssignments({}, createChangeEventDetails('item-press', event))}>
+            <BroomIcon size={14} weight="bold" />
             <span>清空</span>
           </Button>
         </div>
@@ -291,9 +299,10 @@ export function ScheduleAssignBlock({
           if (event.canceled || !source || !target) return
           const { memberId, from } = source.data
           const to = String(target.id)
+          const eventDetails = createChangeEventDetails('drag', event.nativeEvent)
 
           if (to === POOL_ID) {
-            if (from) remove(from, memberId)
+            if (from) remove(from, memberId, eventDetails)
             return
           }
           if (to === from) return
@@ -311,12 +320,12 @@ export function ScheduleAssignBlock({
 
           const next = { ...assignments, [to]: [...current, memberId] }
           if (from) next[from] = (next[from] ?? []).filter((id) => id !== memberId)
-          commit(next)
+          setAssignments(next, eventDetails)
         }}
       >
         <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
           <MemberPool>
-            <span className="px-1 text-[12px] font-semibold text-glaze-n600">成员（{members.length}）</span>
+            <span className="px-1 text-xs font-medium text-glaze-n600">成员（{members.length}）</span>
             {members.map((member) => (
               <PoolMember key={member.id} member={member} count={countOf(member.id)} />
             ))}
@@ -329,7 +338,7 @@ export function ScheduleAssignBlock({
             >
               <span />
               {days.map((day) => (
-                <span key={day} className="px-1 text-center text-[12px] font-semibold text-glaze-n700">
+                <span key={day} className="px-1 text-center text-xs font-medium text-glaze-n700">
                   {day}
                 </span>
               ))}
@@ -337,8 +346,8 @@ export function ScheduleAssignBlock({
               {shifts.map((shift) => (
                 <React.Fragment key={shift.id}>
                   <div className="flex flex-col justify-center gap-0.5 px-1">
-                    <span className="text-[14px] leading-[20px] font-bold text-glaze-n900">{shift.label}</span>
-                    <span className="font-glaze-mono text-[12px] leading-[16px] text-glaze-n600">{shift.time}</span>
+                    <span className="text-sm leading-5 font-semibold text-glaze-n900">{shift.label}</span>
+                    <span className="font-glaze-mono text-xs leading-4 text-glaze-n600">{shift.time}</span>
                   </div>
                   {days.map((day, dayIndex) => {
                     const slotId = `${dayIndex}-${shift.id}`
@@ -357,12 +366,12 @@ export function ScheduleAssignBlock({
                               key={id}
                               member={member}
                               slotId={slotId}
-                              onRemove={() => remove(slotId, id)}
+                              onRemove={(event) => remove(slotId, id, createChangeEventDetails('item-press', event))}
                             />
                           ) : null
                         })}
                         {ids.length === 0 && (
-                          <span className="m-auto text-[12px] leading-[16px] text-glaze-n600">拖入成员</span>
+                          <span className="m-auto text-xs leading-4 text-glaze-n600">拖入成员</span>
                         )}
                       </SlotCell>
                     )

@@ -1,0 +1,66 @@
+{
+  "title": "AiPromptInput",
+  "cnTitle": "AI 输入框",
+  "category": "ai",
+  "kind": "ai",
+  "description": {
+    "zh": "AI 对话输入框，支持附件、连接器状态栏、发送和停止。",
+    "en": "AI prompt composer with attachments, connector bar, send, and stop controls."
+  },
+  "parts": [
+    "AiPromptInput",
+    "AiPromptInputAttachments",
+    "AiPromptInputAttachment",
+    "AiPromptInputTextarea",
+    "AiPromptInputToolbar",
+    "AiPromptInputTools",
+    "AiPromptInputAction",
+    "AiPromptInputSubmit",
+    "AiPromptInputFooter"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-surface",
+      "zh": "输入框底色（white | soft）",
+      "en": "Composer background (white | soft)"
+    },
+    {
+      "attr": "data-active",
+      "zh": "工具栏能力开关处于激活态",
+      "en": "Present when a toolbar capability toggle is active"
+    },
+    {
+      "attr": "data-status",
+      "zh": "发送按钮状态（ready | submitted | streaming | error）",
+      "en": "Submit button state (ready | submitted | streaming | error)"
+    }
+  ],
+  "cssVars": [
+    "--radius-tile"
+  ],
+  "whenToUse": [
+    {
+      "zh": "AI 对话底部的复合输入区，集合多行输入、附件、模式切换和发送/停止按钮",
+      "en": "Composite chat composer combining multi-line input, attachments, mode switches, and send/stop controls"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "textarea",
+      "zh": "普通表单里的纯多行文本输入框",
+      "en": "Plain multi-line text field inside a regular form"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter",
+      "zh": "默认提交所在表单，输入法组字时不提交。submitOnEnter 为 false 时换行",
+      "en": "Submit the form by default, except during IME composition. When submitOnEnter is false, insert a line break"
+    },
+    {
+      "key": "Shift + Enter",
+      "zh": "换行",
+      "en": "Insert a line break"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-demo",
+  "type": "registry:component",
+  "title": "Table examples",
+  "description": "Usage examples for Table: basic usage; Density; Sticky header scroll.",
+  "registryDependencies": [
+    "@glaze/hue-tag",
+    "@glaze/status-pill",
+    "@glaze/style",
+    "@glaze/table"
+  ],
+  "categories": [
+    "examples",
+    "data"
+  ],
+  "files": [
+    {
+      "path": "examples/table/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/table/usage.tsx",
+      "content": "import {\n  Table,\n  TableBody,\n  TableCaption,\n  TableCell,\n  TableFooter,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from '@/components/ui/table'\nimport { HueTag } from '@/components/ui/hue-tag'\nimport { StatusPill } from '@/components/ui/status-pill'\n\nexport function Example() {\n  return (\n    <Table>\n      <TableCaption>Core cluster node usage</TableCaption>\n      <TableHeader>\n        <TableRow>\n          <TableHead>Node</TableHead>\n          <TableHead>Role</TableHead>\n          <TableHead>Status</TableHead>\n          <TableHead className=\"text-right\">CPU</TableHead>\n          <TableHead className=\"text-right\">Memory</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <TableRow>\n          <TableCell className=\"font-medium\">k8s-sh-01</TableCell>\n          <TableCell><HueTag size=\"sm\">Ingress</HueTag></TableCell>\n          <TableCell><StatusPill status=\"normal\">Online</StatusPill></TableCell>\n          <TableCell className=\"text-right font-glaze-mono\">38%</TableCell>\n          <TableCell className=\"text-right font-glaze-mono\">12.4 GB</TableCell>\n        </TableRow>\n        <TableRow data-state=\"selected\">\n          <TableCell className=\"font-medium\">k8s-sg-01</TableCell>\n          <TableCell><HueTag hue=\"aqua\" size=\"sm\">Worker</HueTag></TableCell>\n          <TableCell><StatusPill status=\"warning\">High load</StatusPill></TableCell>\n          <TableCell className=\"text-right font-glaze-mono\">72%</TableCell>\n          <TableCell className=\"text-right font-glaze-mono\">29.8 GB</TableCell>\n        </TableRow>\n      </TableBody>\n      <TableFooter>\n        <TableRow>\n          <TableCell colSpan={3}>Cluster total</TableCell>\n          <TableCell className=\"text-right font-glaze-mono\">Avg 58%</TableCell>\n          <TableCell className=\"text-right font-glaze-mono\">90.4 GB</TableCell>\n        </TableRow>\n      </TableFooter>\n    </Table>\n  )\n}\n"
+    },
+    {
+      "path": "examples/table/density-variants.tsx",
+      "type": "registry:component",
+      "target": "components/examples/table/density-variants.tsx",
+      "content": "import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'\n\nexport function Example() {\n  return (\n    <Table density=\"compact\">\n      <TableHeader>\n        <TableRow>\n          <TableHead>Node</TableHead>\n          <TableHead className=\"text-right\">CPU</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <TableRow>\n          <TableCell className=\"font-medium\">k8s-sh-01</TableCell>\n          <TableCell className=\"text-right font-glaze-mono\">38%</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  )\n}\n"
+    },
+    {
+      "path": "examples/table/sticky-header.tsx",
+      "type": "registry:component",
+      "target": "components/examples/table/sticky-header.tsx",
+      "content": "import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'\n\nexport function Example() {\n  return (\n    <Table stickyHeader density=\"compact\" className=\"[&_[data-slot=table-container]]:max-h-56\">\n      <TableHeader>\n        <TableRow>\n          <TableHead>Node</TableHead>\n          <TableHead>Region</TableHead>\n          <TableHead className=\"text-right\">CPU</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        {Array.from({ length: 10 }, (_, i) => (\n          <TableRow key={i}>\n            <TableCell className=\"font-medium\">edge-node-0{i + 1}</TableCell>\n            <TableCell>Shanghai</TableCell>\n            <TableCell className=\"text-right font-glaze-mono\">{22 + i * 6}%</TableCell>\n          </TableRow>\n        ))}\n      </TableBody>\n    </Table>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,23 +1,30 @@
-import { NavigationArrow, Phone } from '@phosphor-icons/react'
+import { NavigationArrowIcon, PhoneIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, TILE_THEMES } from '@/lib/tokens'
 
 export interface HotelStayCardProps extends CardTileProps {
+  /** Hotel name */
   hotel: string
+  /** Street address of the hotel */
   address: string
   /** Room type */
   room: string
+  /** Arrival date and earliest check-in time */
   checkIn: HotelStayTime
+  /** Departure date and latest check-out time */
   checkOut: HotelStayTime
+  /** Number of nights */
   nights: number
+  /** Called when the directions button is clicked */
   onNavigate?: () => void
+  /** Called when the phone button is clicked */
   onCall?: () => void
 }
 
 export interface HotelStayTime {
-  /** Date such as `6 月 12 日 周五` */
+  /** Date such as `Fri, Jun 12` */
   date: string
   /** Earliest check-in or latest check-out */
   time: string
@@ -50,10 +57,10 @@ export function HotelStayCard({
         </div>
         <div className="flex shrink-0 gap-2">
           <Button size="icon" variant={button} aria-label="导航" onClick={onNavigate}>
-            <NavigationArrow size={16} weight="fill" />
+            <NavigationArrowIcon size={16} weight="fill" />
           </Button>
           <Button size="icon" variant={button} aria-label="打电话" onClick={onCall}>
-            <Phone size={16} weight="fill" />
+            <PhoneIcon size={16} weight="fill" />
           </Button>
         </div>
       </div>

@@ -1,0 +1,27 @@
+{
+  "exportName": "StockTradingBlock",
+  "title": {
+    "zh": "股票交易",
+    "en": "Stock Trading Desk"
+  },
+  "category": "finance",
+  "tone": "mint",
+  "description": {
+    "zh": "自选股、K 线、盘口和下单联动的交易界面。",
+    "en": "Linked trading workspace combining watchlist, candlestick chart, order book, and order ticket."
+  },
+  "highlights": [
+    {
+      "zh": "自选 → K 线 / 盘口 / 下单四卡联动",
+      "en": "Watchlist selection syncs chart, order book, and trade ticket"
+    },
+    {
+      "zh": "买卖委托实时更新可用资金与持仓",
+      "en": "Order placement updates buying power and positions immediately"
+    },
+    {
+      "zh": "确定性模拟行情，SSR 与客户端一致",
+      "en": "Deterministic simulated quotes matching across SSR and client"
+    }
+  ]
+}

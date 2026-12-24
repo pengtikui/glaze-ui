@@ -1,0 +1,13 @@
+{
+  "code": "S40",
+  "componentName": "BrandColorCard",
+  "name": {
+    "zh": "品牌色",
+    "en": "Brand Color"
+  },
+  "slots": {
+    "zh": "色块 · 对比度 · 取色器",
+    "en": "Color sample · contrast ratio · color picker"
+  },
+  "domain": "controls"
+}

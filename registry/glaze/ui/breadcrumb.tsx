@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useRender } from '@base-ui/react/use-render'
-import { CaretRight, DotsThree } from '@phosphor-icons/react'
+import { CaretRightIcon, DotsThreeIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 
 export interface BreadcrumbProps extends React.ComponentProps<'nav'> {
@@ -82,7 +82,7 @@ export function BreadcrumbSeparator({
       className={cn('inline-flex shrink-0 items-center text-glaze-n300', className)}
       {...props}
     >
-      {children ?? <CaretRight size={14} weight="bold" />}
+      {children ?? <CaretRightIcon size={14} weight="bold" />}
     </li>
   )
 }
@@ -99,7 +99,7 @@ export function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps
       )}
       {...props}
     >
-      <DotsThree size={16} weight="bold" />
+      <DotsThreeIcon size={16} weight="bold" />
       <span className="sr-only">更多层级</span>
     </span>
   )

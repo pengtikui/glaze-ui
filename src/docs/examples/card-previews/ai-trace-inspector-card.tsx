@@ -3,6 +3,7 @@ import type { CardPreview } from '@/docs/examples/types'
 
 const preview: CardPreview = () => (
   <AiTraceInspectorCard
+    summary="已完成 3 步调研"
     steps={[
       { id: '1', label: '检索近 4 小时网关 P99 指标', status: 'complete', duration: '140ms' },
       {

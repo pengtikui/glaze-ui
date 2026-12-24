@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Lock } from '@phosphor-icons/react'
+import { LockIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox, CheckboxIndicator } from '@/components/ui/checkbox'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
@@ -146,7 +146,7 @@ export function Example() {
           <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-n900">
             <Checkbox defaultChecked className="data-checked:bg-glaze-accent-500">
               <CheckboxIndicator>
-                <Lock size={12} weight="bold" />
+                <LockIcon size={12} weight="bold" />
               </CheckboxIndicator>
             </Checkbox>
             锁定配置
@@ -157,7 +157,7 @@ export function Example() {
           </label>
         </div>
       ),
-      code: `import { Lock } from '@phosphor-icons/react'
+      code: `import { LockIcon } from '@phosphor-icons/react'
 import { Checkbox, CheckboxIndicator } from '@/components/ui/checkbox'
 
 export function Example() {
@@ -166,7 +166,7 @@ export function Example() {
       <label className="flex items-center gap-2.5 text-sm font-medium">
         <Checkbox defaultChecked className="data-checked:bg-glaze-accent-500">
           <CheckboxIndicator>
-            <Lock size={12} weight="bold" />
+            <LockIcon size={12} weight="bold" />
           </CheckboxIndicator>
         </Checkbox>
         锁定配置

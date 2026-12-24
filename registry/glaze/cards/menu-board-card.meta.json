@@ -1,0 +1,13 @@
+{
+  "code": "F26",
+  "componentName": "MenuBoardCard",
+  "name": {
+    "zh": "菜单板",
+    "en": "Menu Board"
+  },
+  "slots": {
+    "zh": "店名 · 分类菜品 · 价格 · 辣与素标记",
+    "en": "Restaurant · dishes by section · prices · spicy and vegetarian marks"
+  },
+  "domain": "commerce"
+}

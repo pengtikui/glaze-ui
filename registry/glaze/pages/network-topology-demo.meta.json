@@ -1,0 +1,33 @@
+{
+  "slug": "network-topology",
+  "exportName": "NetworkTopologyDemoPage",
+  "index": "08",
+  "title": {
+    "zh": "网络拓扑",
+    "en": "Network & Architecture Topology"
+  },
+  "badge": "NET.TOPO",
+  "tone": "sky",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "ops",
+  "fullBleed": true,
+  "description": {
+    "zh": "云架构和机房拓扑图，带健康诊断与实时日志视图。",
+    "en": "Cloud architecture and datacenter topology paired with health diagnostics and live logs."
+  },
+  "highlights": [
+    {
+      "zh": "云架构与物理 VLAN 交互画布 + 健康日志双视图",
+      "en": "Cloud and physical VLAN canvases plus health and log views"
+    },
+    {
+      "zh": "点击节点自动高亮上下游并滑出检查器",
+      "en": "Clicking a node highlights upstream/downstream paths and opens the inspector"
+    },
+    {
+      "zh": "故障演练联动健康面板、实时日志与 JSON 载荷",
+      "en": "Fault simulation syncs health cards, live logs, and JSON payloads"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CaretDown } from '@phosphor-icons/react'
+import { CaretDownIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -9,7 +9,9 @@ import type { Hue } from '@/lib/tokens'
 
 export interface SocialChangelogBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Heading above the releases */
   title?: string
+  /** Releases, newest first */
   releases?: ChangelogRelease[]
   /** Releases shown before the "show more" button */
   initialCount?: number
@@ -18,6 +20,7 @@ export interface SocialChangelogBlockProps
 export type ChangeType = 'added' | 'improved' | 'fixed'
 
 export interface ChangelogRelease {
+  /** Version number; identifies the release */
   version: string
   /** Formatted date */
   date: string
@@ -25,6 +28,7 @@ export interface ChangelogRelease {
   title: string
   /** Picture or preview of the main change */
   media?: React.ReactNode
+  /** Single changes, each tagged as added, improved or fixed */
   changes: { type: ChangeType; text: string }[]
 }
 
@@ -137,7 +141,7 @@ export function SocialChangelogBlock({
       {matching.length > initialCount && !expanded && (
         <Button variant="secondary" className="self-center" onClick={() => setExpanded(true)}>
           更早版本
-          <CaretDown size={14} />
+          <CaretDownIcon size={14} />
         </Button>
       )}
     </section>

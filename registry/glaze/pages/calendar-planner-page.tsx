@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { format } from 'date-fns'
-import { CalendarPlus, Clock, MapPin, Users } from '@phosphor-icons/react'
+import { CalendarPlusIcon, ClockIcon, MapPinIcon, UsersIcon } from '@phosphor-icons/react'
 import {
   CalendarBookingBlock,
   type CalendarBookingPayload,
@@ -163,7 +163,7 @@ export function CalendarPlannerPage() {
             />
             {mode === 'schedule' && (
               <Button variant="primary" size="sm" onClick={() => setDrawerOpen(true)}>
-                <CalendarPlus size={16} weight="bold" />
+                <CalendarPlusIcon size={16} weight="bold" />
                 <span>新建日程</span>
               </Button>
             )}
@@ -284,7 +284,7 @@ export function CalendarPlannerPage() {
                               >
                                 <div className="flex items-center justify-between text-xs font-medium">
                                   <span className="inline-flex items-center gap-1 tabular-nums">
-                                    <Clock size={14} weight="bold" />
+                                    <ClockIcon size={14} weight="bold" />
                                     {ev.time}
                                   </span>
                                   <span>{ev.duration}</span>
@@ -293,7 +293,7 @@ export function CalendarPlannerPage() {
                                   {ev.title}
                                 </div>
                                 <div className="flex items-center gap-1 text-xs opacity-80">
-                                  <MapPin size={14} />
+                                  <MapPinIcon size={14} />
                                   <span className="truncate">{ev.location}</span>
                                 </div>
                                 <div className="flex items-center justify-between pt-1">
@@ -303,7 +303,7 @@ export function CalendarPlannerPage() {
                                     ))}
                                   </div>
                                   <span className="inline-flex items-center gap-1 text-xs font-medium tabular-nums">
-                                    <Users size={14} />
+                                    <UsersIcon size={14} />
                                     {ev.attendees.length}
                                   </span>
                                 </div>

@@ -1,0 +1,13 @@
+{
+  "code": "S41",
+  "componentName": "AirQualityCard",
+  "name": {
+    "zh": "空气质量",
+    "en": "Air Quality"
+  },
+  "slots": {
+    "zh": "地点 · AQI 与等级 · 六级色带 · 污染物读数",
+    "en": "Location · AQI and level · six-level scale · pollutant readings"
+  },
+  "domain": "life"
+}

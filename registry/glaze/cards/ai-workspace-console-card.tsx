@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { FileCode } from '@phosphor-icons/react'
+import { FileCodeIcon } from '@phosphor-icons/react'
 import {
   AiArtifact,
   AiArtifactActions,
@@ -48,14 +48,40 @@ export interface AiWorkspaceFileEntry {
 }
 
 export interface AiWorkspaceConsoleCardProps extends CardTileProps {
+  /** Heading of the card */
   title?: string
+  /** Line under the heading; omit to hide it */
   subtitle?: string
+  /** Root nodes of the file tree */
   tree: AiWorkspaceTreeNode[]
+  /** File contents keyed by the `path` of their tree node */
   files: Record<string, AiWorkspaceFileEntry>
+  /** Key in `files` of the file opened at first */
   defaultPath: string
+  /** Command shown in the terminal block; omit to hide the terminal and the tests-passed pill */
   terminalCommand?: string
+  /** Output shown under the command, lines separated by `\n` */
   terminalOutput?: string
+  /** Card background */
   tone?: TileTone
+}
+
+/** Number of files with the given status anywhere in the tree. */
+function countByStatus(nodes: AiWorkspaceTreeNode[], status: AiWorkspaceTreeNode['status']): number {
+  return nodes.reduce(
+    (sum, node) => sum + (node.status === status ? 1 : 0) + countByStatus(node.children ?? [], status),
+    0,
+  )
+}
+
+/** Paths of the folders that lead to `path`, outermost first; `null` when the tree does not hold it. */
+function foldersTo(nodes: AiWorkspaceTreeNode[], path: string): string[] | null {
+  for (const node of nodes) {
+    if (node.path === path) return []
+    const rest = node.children ? foldersTo(node.children, path) : null
+    if (rest) return [node.path, ...rest]
+  }
+  return null
 }
 
 export function AiWorkspaceConsoleCard({
@@ -64,8 +90,8 @@ export function AiWorkspaceConsoleCard({
   tree,
   files,
   defaultPath,
-  terminalCommand = 'pnpm run typecheck && pnpm test',
-  terminalOutput = '✓ 0 TypeScript diagnostics\n✓ 42/42 assertions passed in 1.18s',
+  terminalCommand,
+  terminalOutput,
   tone = 'white',
   size = 'f',
   className,
@@ -73,6 +99,8 @@ export function AiWorkspaceConsoleCard({
 }: AiWorkspaceConsoleCardProps) {
   const [selectedPath, setSelectedPath] = React.useState(defaultPath)
   const activeFile = files[selectedPath] ?? Object.values(files)[0]
+  const added = countByStatus(tree, 'added')
+  const modified = countByStatus(tree, 'modified')
 
   const renderTreeNode = (node: AiWorkspaceTreeNode) => {
     const isFolder = node.type === 'folder'
@@ -90,15 +118,15 @@ export function AiWorkspaceConsoleCard({
         <TreeViewItemTrigger
           icon={
             isFolder ? undefined : (
-              <FileCode size={14} weight="duotone" className="shrink-0 text-glaze-periwinkle-500" />
+              <FileCodeIcon size={14} weight="duotone" className="shrink-0 text-glaze-periwinkle-500" />
             )
           }
-          className="text-[12px]"
+          className="text-xs"
         >
           <span className="truncate font-glaze-mono">{node.name}</span>
           {badge && (
             <span
-              className="ml-auto shrink-0 rounded-full px-1.5 py-0.5 font-glaze-mono text-[12px] font-semibold"
+              className="ml-auto shrink-0 rounded-full px-1.5 py-0.5 font-glaze-mono text-xs font-medium"
               style={{ backgroundColor: badge.bg, color: badge.color }}
             >
               {badge.label}
@@ -116,17 +144,21 @@ export function AiWorkspaceConsoleCard({
     <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="ai-workspace-console-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
-          {subtitle && <p className="m-0 mt-0.5 text-[14px] text-(--tile-soft)">{subtitle}</p>}
+          <span className="font-glaze-display text-xl font-semibold">{title}</span>
+          {subtitle && <p className="m-0 mt-0.5 text-sm text-(--tile-soft)">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-2">
-          <HueTag hue="mint" size="sm">
-            +3 新增
-          </HueTag>
-          <HueTag hue="peach" size="sm">
-            1 修改
-          </HueTag>
-          <StatusPill status="normal" size="sm">测试通过</StatusPill>
+          {added > 0 && (
+            <HueTag hue="mint" size="sm">
+              +{added} 新增
+            </HueTag>
+          )}
+          {modified > 0 && (
+            <HueTag hue="peach" size="sm">
+              {modified} 修改
+            </HueTag>
+          )}
+          {terminalCommand && <StatusPill status="normal" size="sm">测试通过</StatusPill>}
         </div>
       </div>
 
@@ -137,17 +169,19 @@ export function AiWorkspaceConsoleCard({
             onValueChange={(p) => {
               if (files[p]) setSelectedPath(p)
             }}
-            defaultExpanded={['registry', 'registry/ai']}
+            defaultExpanded={foldersTo(tree, defaultPath) ?? []}
           >
             {tree.map(renderTreeNode)}
           </TreeView>
-          <AiTerminal
-            command={terminalCommand}
-            output={terminalOutput}
-            status="success"
-            exitCode={0}
-            className="max-h-[201px]"
-          />
+          {terminalCommand && (
+            <AiTerminal
+              command={terminalCommand}
+              output={terminalOutput ?? ''}
+              status="success"
+              exitCode={0}
+              className="max-h-[201px]"
+            />
+          )}
         </div>
 
         <div className="lg:col-span-8">

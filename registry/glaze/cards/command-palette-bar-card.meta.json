@@ -1,0 +1,13 @@
+{
+  "code": "F10",
+  "componentName": "CommandPaletteBarCard",
+  "name": {
+    "zh": "命令栏",
+    "en": "Command Bar"
+  },
+  "slots": {
+    "zh": "深色命令输入 · ⌘K 弹窗",
+    "en": "Dark command trigger bar · ⌘K palette dialog"
+  },
+  "domain": "controls"
+}

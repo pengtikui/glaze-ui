@@ -1,0 +1,27 @@
+{
+  "exportName": "SocialHelpCenterBlock",
+  "title": {
+    "zh": "帮助中心",
+    "en": "Help Center"
+  },
+  "category": "social",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "可搜索的常见问题。",
+    "en": "Searchable frequently asked questions."
+  },
+  "highlights": [
+    {
+      "zh": "按主题与关键词筛选",
+      "en": "Filter by topic and keyword"
+    },
+    {
+      "zh": "答案有用或没用的反馈",
+      "en": "Rate each answer"
+    },
+    {
+      "zh": "没有结果时联系客服",
+      "en": "Contact support when nothing matches"
+    }
+  ]
+}

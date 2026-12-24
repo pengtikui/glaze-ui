@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowRight, List } from '@phosphor-icons/react'
+import { ArrowRightIcon, ListIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import BackpackIcon from 'kubai-icons-react/icons/backpack'
 import CampStoveIcon from 'kubai-icons-react/icons/camp-stove'
@@ -39,6 +39,7 @@ export interface SiteHeaderBlockProps extends Omit<TileProps, 'title' | 'size' |
   menu?: SiteHeaderMenu[]
   /** Headline; each string is a line of its own */
   title?: string[]
+  /** Sentence under the headline */
   description?: string
   /** Main call to action */
   action?: { label: string; href: string }
@@ -48,13 +49,16 @@ export interface SiteHeaderBlockProps extends Omit<TileProps, 'title' | 'size' |
   picture?: { src: string; alt: string }
   /** Facts along the bottom of the hero */
   facts?: { value: string; label: string }[]
-  /** Called when the sign-in button is clicked */
+  /** Called when the sign-in button is pressed, in the header or in the mobile drawer */
   onSignIn?: () => void
 }
 
 export interface SiteHeaderMenu {
+  /** Text of the menu entry; also its key, so keep it unique */
   label: string
+  /** Link of an entry without a panel */
   href?: string
+  /** Links inside the panel, each with a Kubai icon and a line of detail */
   links?: { label: string; meta: string; href: string; icon: React.ReactNode; hue: Hue }[]
   /** Picture link beside the panel's links */
   feature?: { title: string; meta: string; href: string; picture: string }
@@ -172,7 +176,7 @@ export function SiteHeaderBlock({
             <DrawerTrigger
               render={
                 <Button size="icon" variant="ghost" aria-label="打开菜单" className="lg:hidden">
-                  <List size={20} weight="bold" />
+                  <ListIcon size={20} weight="bold" />
                 </Button>
               }
             />
@@ -229,7 +233,7 @@ export function SiteHeaderBlock({
             <div className="flex flex-wrap gap-2">
               <Button size="lg" nativeButton={false} render={<a href={action.href} className="no-underline" />}>
                 {action.label}
-                <ArrowRight size={18} weight="bold" />
+                <ArrowRightIcon size={18} weight="bold" />
               </Button>
               <Button size="lg" variant="ghost" nativeButton={false} render={<a href={secondaryAction.href} className="no-underline" />} className="text-(--tile-ink)">
                 {secondaryAction.label}

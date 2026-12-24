@@ -28,8 +28,11 @@ export interface TradeOrder {
 }
 
 export interface TradeTicketCardProps extends CardTileProps {
+  /** Ticker or security code */
   symbol: string
+  /** Name of the security, also shown on the submit button */
   name: string
+  /** Latest price; the initial limit price and the price of market orders */
   lastPrice: number
   /** Available cash, the limit for buy orders. */
   available: number
@@ -43,11 +46,13 @@ export interface TradeTicketCardProps extends CardTileProps {
   precision?: number
   /** Currency prefix of the summary figures (default `¥`). */
   currency?: string
+  /** Side selected at first */
   defaultSide?: TradeSide
   /** Initial quantity (default 0, which keeps the submit button disabled). */
   defaultQuantity?: number
   /** Called with the order draft; the card performs no side effect itself. */
   onSubmit?: (order: TradeOrder) => void
+  /** Card background */
   tone?: TileTone
 }
 
@@ -149,7 +154,7 @@ export function TradeTicketCard({
       : { label: '可卖数量', value: `${holding.toLocaleString('en-US')} 股` },
   ]
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!canSubmit) return
     onSubmit?.({ side, type, price: orderPrice, quantity, amount })
@@ -159,18 +164,18 @@ export function TradeTicketCard({
     <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="trade-ticket-card" {...props}>
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <div className="truncate font-glaze-display text-[22px] leading-6 font-semibold">
+          <div className="truncate font-glaze-display text-xl leading-6 font-semibold">
             {name}
           </div>
-          <div className="font-glaze-mono text-[12px] font-semibold" style={{ color: theme.soft }}>
+          <div className="font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
             {symbol}
           </div>
         </div>
         <div className="shrink-0 text-right">
-          <div className="text-[12px]" style={{ color: theme.soft }}>
+          <div className="text-xs" style={{ color: theme.soft }}>
             最新价
           </div>
-          <div className="font-glaze-display text-[22px] leading-7 font-semibold tracking-[-0.02em] tabular-nums">
+          <div className="font-glaze-display text-xl leading-7 font-semibold tracking-tight tabular-nums">
             {lastPrice.toFixed(precision)}
           </div>
         </div>
@@ -208,7 +213,7 @@ export function TradeTicketCard({
           <div className="flex min-w-0 flex-col gap-1.5">
             <label
               htmlFor={priceId}
-              className="text-[12px] font-semibold"
+              className="text-xs font-medium"
               style={{ color: theme.soft }}
             >
               委托价格
@@ -234,7 +239,7 @@ export function TradeTicketCard({
           <div className="flex min-w-0 flex-col gap-1.5">
             <label
               htmlFor={quantityId}
-              className="text-[12px] font-semibold"
+              className="text-xs font-medium"
               style={{ color: theme.soft }}
             >
               委托数量
@@ -295,10 +300,10 @@ export function TradeTicketCard({
               key={s.label}
               className="flex min-w-0 items-baseline justify-between gap-2 sm:flex-col sm:items-start sm:gap-0"
             >
-              <dt className="text-[12px] leading-4 whitespace-nowrap" style={{ color: theme.soft }}>
+              <dt className="text-xs leading-4 whitespace-nowrap" style={{ color: theme.soft }}>
                 {s.label}
               </dt>
-              <dd className="m-0 max-w-full truncate font-glaze-display text-[14px] leading-5 font-semibold tabular-nums">
+              <dd className="m-0 max-w-full truncate font-glaze-display text-sm leading-5 font-semibold tabular-nums">
                 {s.value}
               </dd>
             </div>

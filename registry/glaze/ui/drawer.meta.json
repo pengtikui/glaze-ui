@@ -1,0 +1,90 @@
+{
+  "title": "Drawer",
+  "cnTitle": "抽屉",
+  "category": "overlays",
+  "kind": "base-ui",
+  "baseUiSlug": "drawer",
+  "baseUiPackage": "@base-ui/react/drawer",
+  "description": {
+    "zh": "从侧边或底部滑出的面板。",
+    "en": "Slide-out panel anchored to a viewport edge."
+  },
+  "parts": [
+    "Drawer",
+    "DrawerTrigger",
+    "DrawerContent",
+    "DrawerHeader",
+    "DrawerTitle",
+    "DrawerDescription",
+    "DrawerBody",
+    "DrawerFooter",
+    "DrawerClose",
+    "DrawerOverlay",
+    "DrawerPortal"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-swipe-direction",
+      "zh": "滑出方向（right | left | down | up）",
+      "en": "Dismiss swipe direction (right | left | down | up)"
+    },
+    {
+      "attr": "data-swiping",
+      "zh": "用户正在拖动关闭抽屉",
+      "en": "Present while dragging to dismiss the drawer"
+    },
+    {
+      "attr": "data-starting-style",
+      "zh": "进场初始位置",
+      "en": "Initial position for enter animation"
+    },
+    {
+      "attr": "data-ending-style",
+      "zh": "退场目标位置",
+      "en": "Target position for exit animation"
+    }
+  ],
+  "cssVars": [
+    "--drawer-swipe-movement-x",
+    "--drawer-swipe-movement-y",
+    "--glaze-dur-drawer-in"
+  ],
+  "whenToUse": [
+    {
+      "zh": "承载详情侧栏、多条件筛选面板、配置表单或移动端底部操作面板",
+      "en": "Detail side panels, multi-filter drawers, configuration forms, or mobile bottom sheets"
+    },
+    {
+      "zh": "用 swipeDirection（right / left / down / up）选滑出的方向，用 DrawerContent 的 className 改尺寸",
+      "en": "Pick the edge with swipeDirection (right / left / down / up) and size it with className on DrawerContent"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "dialog",
+      "zh": "短平快的居中焦点任务",
+      "en": "Short centered tasks requiring full attention"
+    },
+    {
+      "slug": "sidebar",
+      "zh": "需要常驻页面一侧、不遮挡主画布的导航栏",
+      "en": "Persistent side navigation that does not cover the main canvas"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Tab / Shift + Tab",
+      "zh": "焦点保持在抽屉内部",
+      "en": "Keep focus trapped inside the drawer"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭抽屉并归还焦点",
+      "en": "Close the drawer and restore focus"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

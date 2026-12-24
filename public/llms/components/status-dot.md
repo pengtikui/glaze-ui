@@ -2,17 +2,59 @@
 
 > Indicator dot for online or alert states, with optional pulse animation.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/status-dot`
+- Import from: `@/components/ui/status-dot`
+- Exports: `StatusDot`
+- npm dependencies: `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tokens`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/status-dot.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/status-dot-demo.json
 
-```bash
-npx shadcn@latest add @glaze/status-dot
+## Usage
+
+```tsx
+import { StatusDot } from '@/components/ui/status-dot'
+
+export function Example() {
+  return <StatusDot status="normal" mode="ripple" size="lg" />
+}
 ```
 
-- **Registry JSON**: `/r/status-dot.json`
-- **Import Path**: `@/components/ui/status-dot`
-- **Exports**: `StatusDot`
-- **NPM Dependencies**: `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`
+## Examples
+
+### Animations
+
+```tsx
+import { StatusDot } from '@/components/ui/status-dot'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-6">
+      <StatusDot status="normal" mode="static" size="lg" />
+      <StatusDot status="normal" mode="ripple" size="lg" />
+      <StatusDot status="error" mode="blink" size="lg" />
+    </div>
+  )
+}
+```
+
+### Sizes and colors
+
+Use size-* in className to change diameter and text-* to change color.
+
+```tsx
+import { StatusDot } from '@/components/ui/status-dot'
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <StatusDot status="info" size="sm" />
+      <StatusDot status="info" size="md" />
+      <StatusDot status="info" size="lg" />
+      <StatusDot mode="ripple" className="text-glaze-accent-500 size-3.5" />
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,8 +63,8 @@ npx shadcn@latest add @glaze/status-dot
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [StatusPill](/llms/components/status-pill.md) | When text is needed to state the status explicitly |
-| [CountBadge](/llms/components/count-badge.md) | When displaying an exact numeric count |
+| [StatusPill](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-pill.md) | When text is needed to state the status explicitly |
+| [CountBadge](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/count-badge.md) | When displaying an exact numeric count |
 
 ## Keyboard & Reduced Motion
 
@@ -32,79 +74,16 @@ npx shadcn@latest add @glaze/status-dot
 
 ### StatusDot
 
-Extends: `React.ComponentProps<'span'>`
+Also takes the props of [`<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `status?` | `Status` | `'normal'` | — |
+| `status?` | `Status` | `'normal'` | Status that sets the color of the dot |
 | `mode?` | `'static' \| 'ripple' \| 'blink'` | `'static'` | Animation: static, ripple spreads outward, blink |
 | `size?` | `'sm' \| 'md' \| 'lg'` | — | Diameter: sm 7px, md 9px, lg 12px; 8px when omitted |
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-status` | Current status (normal | warning | error | info | disabled) |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { cn } from 'cn'
-import type { Status } from '@/lib/tokens'
-
-export interface StatusDotProps extends React.ComponentProps<'span'> {
-  status?: Status
-  /** Animation: static, ripple spreads outward, blink */
-  mode?: 'static' | 'ripple' | 'blink'
-  /** Diameter: sm 7px, md 9px, lg 12px; 8px when omitted */
-  size?: 'sm' | 'md' | 'lg'
-}
-
-const STATUS_CLASSES: Record<Status, string> = {
-  normal: 'text-glaze-mint-500',
-  warning: 'text-glaze-peach-500',
-  error: 'text-glaze-coral-500',
-  info: 'text-glaze-sky-500',
-  disabled: 'text-glaze-n300',
-}
-
-const SIZE_CLASSES = {
-  sm: 'size-[7px]',
-  md: 'size-[9px]',
-  lg: 'size-3',
-}
-
-/** Status dot. Color comes from the text color: set `text-*` in `className` to change it, `size-*` to change the diameter. */
-export function StatusDot({
-  status = 'normal',
-  mode = 'static',
-  size,
-  className,
-  ...props
-}: StatusDotProps) {
-  return (
-    <span
-      data-slot="status-dot"
-      data-status={status}
-      className={cn(
-        'relative inline-flex size-2 shrink-0',
-        size && SIZE_CLASSES[size],
-        STATUS_CLASSES[status],
-        className,
-      )}
-      {...props}
-    >
-      {mode === 'ripple' && (
-        <span className="animate-glaze-ripple absolute inset-0 rounded-full bg-current" />
-      )}
-      <span
-        className={cn(
-          'relative size-full rounded-full bg-current',
-          mode === 'blink' && 'animate-glaze-blink',
-        )}
-      />
-    </span>
-  )
-}
-```

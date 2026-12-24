@@ -1,0 +1,27 @@
+{
+  "exportName": "DashboardArrangeBlock",
+  "title": {
+    "zh": "可编辑仪表盘",
+    "en": "Arrangeable Dashboard Grid"
+  },
+  "category": "dashboard",
+  "tone": "aqua",
+  "description": {
+    "zh": "可以拖拽调整卡片顺序和宽度的仪表盘。",
+    "en": "Editable dashboard grid supporting card drag-reordering and width resizing."
+  },
+  "highlights": [
+    {
+      "zh": "栅格内不同宽度组件自由重排",
+      "en": "Freely reorder mixed-width cards inside the grid"
+    },
+    {
+      "zh": "编辑模式切换宽度与显隐",
+      "en": "Edit mode for toggling card width and visibility"
+    },
+    {
+      "zh": "组件库托盘一键恢复",
+      "en": "One-click card restoration from the widget tray"
+    }
+  ]
+}

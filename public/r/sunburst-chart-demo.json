@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sunburst-chart-demo",
+  "type": "registry:component",
+  "title": "SunburstChart examples",
+  "description": "Usage examples for SunburstChart: basic usage; Three levels; Half circle; Dark background; Click to select.",
+  "registryDependencies": [
+    "@glaze/sunburst-chart"
+  ],
+  "categories": [
+    "examples",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "examples/sunburst-chart/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sunburst-chart/usage.tsx",
+      "content": "import { SunburstChart, type SunburstNode } from '@/components/ui/sunburst-chart'\n\nconst data: SunburstNode[] = [\n  {\n    name: 'Housing',\n    children: [\n      { name: 'Rent', value: 4200 },\n      { name: 'Utilities', value: 460 },\n      { name: 'Building fees', value: 320 },\n    ],\n  },\n  {\n    name: 'Food',\n    children: [\n      { name: 'Groceries', value: 1500 },\n      { name: 'Takeout', value: 980 },\n    ],\n  },\n  {\n    name: 'Transport',\n    children: [\n      { name: 'Subway', value: 360 },\n      { name: 'Taxi', value: 520 },\n    ],\n  },\n  {\n    name: 'Leisure',\n    children: [\n      { name: 'Movies', value: 240 },\n      { name: 'Gym', value: 600 },\n    ],\n  },\n]\n\nexport function Example() {\n  return (\n    <SunburstChart\n      data={data}\n      centerValue=\"¥9,180\"\n      centerLabel=\"Spent this month\"\n      valueFormatter={(v) => `¥${Number(v).toLocaleString('en-US')}`}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/sunburst-chart/three-levels.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sunburst-chart/three-levels.tsx",
+      "content": "import { SunburstChart } from '@/components/ui/sunburst-chart'\n\nexport function Example() {\n  return (\n    <SunburstChart\n      className=\"h-88\"\n      innerRadius={34}\n      data={[\n        {\n          name: 'East',\n          hue: 'accent',\n          children: [\n            { name: 'Shanghai', children: [{ name: 'Xuhui', value: 42 }, { name: 'Pudong', value: 58 }] },\n            { name: 'Hangzhou', children: [{ name: 'Xihu', value: 36 }, { name: 'Binjiang', value: 28 }] },\n          ],\n        },\n        {\n          name: 'South',\n          hue: 'aqua',\n          children: [\n            { name: 'Shenzhen', children: [{ name: 'Nanshan', value: 46 }, { name: 'Futian', value: 30 }] },\n            { name: 'Guangzhou', value: 40 },\n          ],\n        },\n        { name: 'North', hue: 'peach', children: [{ name: 'Beijing', value: 62 }, { name: 'Tianjin', value: 24 }] },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/sunburst-chart/half-circle.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sunburst-chart/half-circle.tsx",
+      "content": "import { SunburstChart, type SunburstNode } from '@/components/ui/sunburst-chart'\n\nconst data: SunburstNode[] = [\n  {\n    name: 'Housing',\n    children: [\n      { name: 'Rent', value: 4200 },\n      { name: 'Utilities', value: 460 },\n      { name: 'Building fees', value: 320 },\n    ],\n  },\n  {\n    name: 'Food',\n    children: [\n      { name: 'Groceries', value: 1500 },\n      { name: 'Takeout', value: 980 },\n    ],\n  },\n  {\n    name: 'Transport',\n    children: [\n      { name: 'Subway', value: 360 },\n      { name: 'Taxi', value: 520 },\n    ],\n  },\n  {\n    name: 'Leisure',\n    children: [\n      { name: 'Movies', value: 240 },\n      { name: 'Gym', value: 600 },\n    ],\n  },\n]\n\nexport function Example() {\n  return (\n    <SunburstChart\n      className=\"aspect-auto h-64 w-full\"\n      data={data}\n      startAngle={0}\n      endAngle={180}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/sunburst-chart/dark-sunburst.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sunburst-chart/dark-sunburst.tsx",
+      "content": "import { SunburstChart, type SunburstNode } from '@/components/ui/sunburst-chart'\n\nconst data: SunburstNode[] = [\n  {\n    name: 'Housing',\n    children: [\n      { name: 'Rent', value: 4200 },\n      { name: 'Utilities', value: 460 },\n      { name: 'Building fees', value: 320 },\n    ],\n  },\n  {\n    name: 'Food',\n    children: [\n      { name: 'Groceries', value: 1500 },\n      { name: 'Takeout', value: 980 },\n    ],\n  },\n  {\n    name: 'Transport',\n    children: [\n      { name: 'Subway', value: 360 },\n      { name: 'Taxi', value: 520 },\n    ],\n  },\n  {\n    name: 'Leisure',\n    children: [\n      { name: 'Movies', value: 240 },\n      { name: 'Gym', value: 600 },\n    ],\n  },\n]\n\nexport function Example() {\n  return (\n    <SunburstChart tone=\"ink\" data={data} centerLabel=\"Spending\" />\n  )\n}\n"
+    },
+    {
+      "path": "examples/sunburst-chart/selectable.tsx",
+      "type": "registry:component",
+      "target": "components/examples/sunburst-chart/selectable.tsx",
+      "content": "import * as React from 'react'\nimport { SunburstChart, type SunburstNode } from '@/components/ui/sunburst-chart'\n\nconst data: SunburstNode[] = [\n  {\n    name: 'Housing',\n    children: [\n      { name: 'Rent', value: 4200 },\n      { name: 'Utilities', value: 460 },\n      { name: 'Building fees', value: 320 },\n    ],\n  },\n  {\n    name: 'Food',\n    children: [\n      { name: 'Groceries', value: 1500 },\n      { name: 'Takeout', value: 980 },\n    ],\n  },\n  {\n    name: 'Transport',\n    children: [\n      { name: 'Subway', value: 360 },\n      { name: 'Taxi', value: 520 },\n    ],\n  },\n  {\n    name: 'Leisure',\n    children: [\n      { name: 'Movies', value: 240 },\n      { name: 'Gym', value: 600 },\n    ],\n  },\n]\n\nconst total = (node: SunburstNode): number =>\n  node.children?.reduce((sum, child) => sum + total(child), 0) ?? node.value ?? 0\n\nexport function Example() {\n  const [node, setNode] = React.useState<SunburstNode>(data[0]!)\n  return (\n    <SunburstChart\n      data={data}\n      centerValue={`¥${total(node).toLocaleString('en-US')}`}\n      centerLabel={node.name}\n      onNodeClick={setNode}\n    />\n  )\n}\n"
+    }
+  ]
+}

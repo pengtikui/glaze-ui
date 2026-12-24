@@ -1,0 +1,13 @@
+{
+  "code": "S31",
+  "componentName": "SocialQrCard",
+  "name": {
+    "zh": "二维码名片",
+    "en": "QR Contact"
+  },
+  "slots": {
+    "zh": "品牌徽章 · 自适应点阵码 · 账号一键复制",
+    "en": "Brand badge · adaptive dot QR code · one-click handle copy"
+  },
+  "domain": "social"
+}

@@ -68,7 +68,7 @@ export function GlobeVisitorsCard({
                   setPicked(next)
                   onPlaceChange?.(next)
                 }}
-                className="flex h-9 cursor-pointer items-center justify-between gap-2 rounded-control px-3 text-sm outline-none transition-colors duration-150 hover:bg-(--tile-track)/40 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-(--tile-track)/70"
+                className="glaze-hit-area flex h-9 cursor-pointer items-center justify-between gap-2 rounded-control px-3 text-sm outline-none transition-colors duration-150 hover:bg-(--tile-track)/40 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-(--tile-track)/70"
               >
                 <span className="truncate font-medium">{item.name}</span>
                 <span className="text-(--tile-soft)">{item.visitors.toLocaleString()}</span>

@@ -1,0 +1,13 @@
+{
+  "code": "W77",
+  "componentName": "PaletteStripCard",
+  "name": {
+    "zh": "配色方案",
+    "en": "Color Palette"
+  },
+  "slots": {
+    "zh": "五色色条 · 锁定与换一组 · 点击复制",
+    "en": "Five color strips · lock and shuffle · click to copy"
+  },
+  "domain": "controls"
+}

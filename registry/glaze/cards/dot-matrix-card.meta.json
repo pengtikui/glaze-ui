@@ -1,0 +1,13 @@
+{
+  "code": "S6",
+  "componentName": "DotMatrixCard",
+  "name": {
+    "zh": "点阵占比",
+    "en": "Dot Matrix"
+  },
+  "slots": {
+    "zh": "标签 · 24 点阵 · 统计",
+    "en": "Label · 24-dot matrix · summary stat"
+  },
+  "domain": "metrics"
+}

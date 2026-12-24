@@ -37,8 +37,8 @@ export function GroupedBarChartCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="grouped-bar-chart-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-glaze-display text-[22px] font-semibold">{title}</span>
-        <div className="flex items-center gap-4 text-[12px]" style={{ color: theme.soft }}>
+        <span className="font-glaze-display text-xl font-semibold">{title}</span>
+        <div className="flex items-center gap-4 text-xs" style={{ color: theme.soft }}>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: colorA }} />
             {legendA}

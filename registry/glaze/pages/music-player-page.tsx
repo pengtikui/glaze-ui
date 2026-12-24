@@ -1,14 +1,14 @@
 import * as React from 'react'
 import {
-  Heart,
-  Pause,
-  Play,
-  Repeat,
-  Shuffle,
-  SkipBack,
-  SkipForward,
-  SpeakerHigh,
-  SpeakerX,
+  HeartIcon,
+  PauseIcon,
+  PlayIcon,
+  RepeatIcon,
+  ShuffleIcon,
+  SkipBackIcon,
+  SkipForwardIcon,
+  SpeakerHighIcon,
+  SpeakerXIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
@@ -220,7 +220,7 @@ export function MusicPlayerPage() {
                 onClick={toggleLike}
                 className={ICON_BUTTON}
               >
-                <Heart size={24} weight={isLiked ? 'fill' : 'regular'} />
+                <HeartIcon size={24} weight={isLiked ? 'fill' : 'regular'} />
               </Button>
             </div>
           </div>
@@ -297,7 +297,7 @@ export function MusicPlayerPage() {
                   <span className="relative block w-full overflow-hidden rounded-inner">
                     <img src={album.cover} alt="" draggable={false} className="aspect-square w-full object-cover" />
                     <span className="absolute inset-0 flex items-center justify-center bg-glaze-ink/50 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                      <Play size={36} weight="fill" aria-hidden />
+                      <PlayIcon size={36} weight="fill" aria-hidden />
                     </span>
                   </span>
                   <span className="flex min-w-0 flex-col">
@@ -323,10 +323,10 @@ export function MusicPlayerPage() {
         <div className="contents lg:flex lg:flex-col lg:items-center lg:gap-1">
           <div className="flex items-center gap-1 sm:gap-2">
             <Toggle size="sm" aria-label="随机播放" pressed={shuffle} onPressedChange={setShuffle} className={cn(ICON_TOGGLE, 'hidden sm:inline-flex')}>
-              <Shuffle size={18} />
+              <ShuffleIcon size={18} />
             </Toggle>
             <Button size="icon" variant="ghost" aria-label="上一首" onClick={() => step(-1)} className={ICON_BUTTON}>
-              <SkipBack size={20} weight="fill" />
+              <SkipBackIcon size={20} weight="fill" />
             </Button>
             <Button
               size="icon"
@@ -334,13 +334,13 @@ export function MusicPlayerPage() {
               onClick={() => setPlaying(!playing)}
               className="size-12 bg-glaze-accent-300 text-glaze-accent-900 hover:bg-glaze-accent-100"
             >
-              {playing ? <Pause size={22} weight="fill" /> : <Play size={22} weight="fill" />}
+              {playing ? <PauseIcon size={22} weight="fill" /> : <PlayIcon size={22} weight="fill" />}
             </Button>
             <Button size="icon" variant="ghost" aria-label="下一首" onClick={() => step(1)} className={ICON_BUTTON}>
-              <SkipForward size={20} weight="fill" />
+              <SkipForwardIcon size={20} weight="fill" />
             </Button>
             <Toggle size="sm" aria-label="单曲循环" pressed={loop} onPressedChange={setLoop} className={cn(ICON_TOGGLE, 'hidden sm:inline-flex')}>
-              <Repeat size={18} />
+              <RepeatIcon size={18} />
             </Toggle>
           </div>
           <div className="col-span-2 flex w-full items-center gap-3 text-xs text-glaze-n0/70 tabular-nums">
@@ -361,7 +361,7 @@ export function MusicPlayerPage() {
 
         <div className="hidden items-center justify-end gap-2 lg:flex">
           <Button size="icon" variant="ghost" aria-label={muted ? '取消静音' : '静音'} aria-pressed={muted} onClick={() => setMuted(!muted)} className={ICON_BUTTON}>
-            {muted || volume === 0 ? <SpeakerX size={20} /> : <SpeakerHigh size={20} />}
+            {muted || volume === 0 ? <SpeakerXIcon size={20} /> : <SpeakerHighIcon size={20} />}
           </Button>
           <Slider
             aria-label="音量"

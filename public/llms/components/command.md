@@ -2,17 +2,162 @@
 
 > A palette for finding pages and running commands.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/command`
+- Import from: `@/components/ui/command`
+- Exports: `Command`, `CommandDialog`, `CommandDialogTrigger`, `CommandDialogContent`, `CommandDialogTitle`, `CommandDialogDescription`, `CommandDialogClose`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandLoading`, `CommandGroup`, `CommandSeparator`, `CommandItem`, `CommandShortcut`, `CommandFooter`
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cmdk`, `cn`
+- Registry dependencies: `@glaze/kbd`, `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/command.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/command-demo.json
 
-```bash
-npx shadcn@latest add @glaze/command
+## Usage
+
+```tsx
+import { FolderPlusIcon, GearIcon, SparkleIcon } from '@phosphor-icons/react'
+import {
+  Command,
+  CommandEmpty,
+  CommandFooter,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+} from '@/components/ui/command'
+
+export function Example() {
+  return (
+    <Command className="max-w-md">
+      <CommandInput placeholder="Search commands or pages" />
+      <CommandList>
+        <CommandEmpty>No matching commands</CommandEmpty>
+        <CommandGroup heading="Quick actions">
+          <CommandItem onSelect={() => console.log('new')}>
+            <FolderPlusIcon size={16} />
+            <span>New project</span>
+            <CommandShortcut>⌘N</CommandShortcut>
+          </CommandItem>
+          <CommandItem onSelect={() => console.log('ai')}>
+            <SparkleIcon size={16} />
+            <span>Open AI assistant</span>
+            <CommandShortcut>⌘J</CommandShortcut>
+          </CommandItem>
+        </CommandGroup>
+        <CommandSeparator />
+        <CommandGroup heading="Settings">
+          <CommandItem onSelect={() => console.log('settings')}>
+            <GearIcon size={16} />
+            <span>Preferences</span>
+            <CommandShortcut>⌘,</CommandShortcut>
+          </CommandItem>
+        </CommandGroup>
+      </CommandList>
+      <CommandFooter>
+        <span>↑↓ Select · Enter to run</span>
+      </CommandFooter>
+    </Command>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/command.json`
-- **Import Path**: `@/components/ui/command`
-- **Exports**: `Command`, `CommandDialog`, `CommandDialogTrigger`, `CommandDialogContent`, `CommandDialogTitle`, `CommandDialogDescription`, `CommandDialogClose`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandLoading`, `CommandGroup`, `CommandSeparator`, `CommandItem`, `CommandShortcut`, `CommandFooter`
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cmdk`, `cn`
-- **Registry Dependencies**: `@glaze/kbd`, `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Command dialog
+
+Use the button to open this dialog. On this site, ⌘K / Ctrl+K opens site search.
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  Command,
+  CommandDialog,
+  CommandDialogContent,
+  CommandDialogTitle,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandShortcut,
+} from '@/components/ui/command'
+
+export function Example() {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Command palette</Button>
+      <CommandDialog open={open} onOpenChange={setOpen}>
+        <CommandDialogContent>
+          <CommandDialogTitle>Command palette</CommandDialogTitle>
+          <Command loop>
+            <CommandInput autoFocus placeholder="Search pages or actions" />
+            <CommandList>
+              <CommandEmpty>No matching results</CommandEmpty>
+              <CommandGroup heading="Go to">
+                <CommandItem onSelect={() => setOpen(false)}>
+                  <span>Open projects</span>
+                  <CommandShortcut>G C</CommandShortcut>
+                </CommandItem>
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </CommandDialogContent>
+      </CommandDialog>
+    </>
+  )
+}
+```
+
+### Async loading and soft surface
+
+Use surface="soft" inside white tiles; set shouldFilter={false} for remote search alongside CommandLoading.
+
+```tsx
+import * as React from 'react'
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandLoading,
+} from '@/components/ui/command'
+
+export function Example() {
+  const [query, setQuery] = React.useState('')
+  const [loading, setLoading] = React.useState(false)
+  const [results, setResults] = React.useState(['cn-sh-gateway-01', 'cn-bj-worker-04'])
+
+  React.useEffect(() => {
+    setLoading(true)
+    const timer = window.setTimeout(() => {
+      const all = ['cn-sh-gateway-01', 'cn-bj-worker-04', 'ap-sg-edge-02']
+      setResults(query ? all.filter((n) => n.includes(query)) : all)
+      setLoading(false)
+    }, 300)
+    return () => window.clearTimeout(timer)
+  }, [query])
+
+  return (
+    <Command surface="soft" shouldFilter={false} className="max-w-md">
+      <CommandInput value={query} onValueChange={setQuery} placeholder="Search nodes remotely…" />
+      <CommandList>
+        {loading && <CommandLoading>Querying cluster nodes…</CommandLoading>}
+        {!loading && results.length === 0 && <CommandEmpty>No matching nodes</CommandEmpty>}
+        {!loading && results.length > 0 && (
+          <CommandGroup heading="Online nodes">
+            {results.map((node) => (
+              <CommandItem key={node} value={node}>{node}</CommandItem>
+            ))}
+          </CommandGroup>
+        )}
+      </CommandList>
+    </Command>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -21,9 +166,9 @@ npx shadcn@latest add @glaze/command
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Combobox](/llms/components/combobox.md) | Dropdown search for a single form field |
-| [Menu](/llms/components/menu.md) | One group of actions behind a single button, not a search across pages |
-| [TriggerMenu](/llms/components/trigger-menu.md) | Picking a command by typing / inside a text field |
+| [Combobox](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/combobox.md) | Dropdown search for a single form field |
+| [Menu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md) | One group of actions behind a single button, not a search across pages |
+| [TriggerMenu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/trigger-menu.md) | Picking a command by typing / inside a text field |
 
 ## Keyboard & Reduced Motion
 
@@ -38,7 +183,7 @@ npx shadcn@latest add @glaze/command
 
 ### Command
 
-Extends: `React.ComponentProps<typeof CommandPrimitive>`
+Also takes the props of [cmdk Command](https://github.com/pacocoursey/cmdk#readme).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -46,17 +191,15 @@ Extends: `React.ComponentProps<typeof CommandPrimitive>`
 
 ### CommandDialog
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### CommandDialogTrigger
 
-Extends: `React.ComponentProps<typeof BaseDialog.Trigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Dialog.Trigger](https://base-ui.com/react/components/dialog.md).
 
 ### CommandDialogContent
 
-Extends: `React.ComponentProps<typeof BaseDialog.Popup>`
+Also takes the props of [Base UI Dialog.Popup](https://base-ui.com/react/components/dialog.md).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -64,75 +207,53 @@ Extends: `React.ComponentProps<typeof BaseDialog.Popup>`
 
 ### CommandDialogTitle
 
-Extends: `React.ComponentProps<typeof BaseDialog.Title>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Dialog.Title](https://base-ui.com/react/components/dialog.md).
 
 ### CommandDialogDescription
 
-Extends: `React.ComponentProps<typeof BaseDialog.Description>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Dialog.Description](https://base-ui.com/react/components/dialog.md).
 
 ### CommandDialogClose
 
-Extends: `React.ComponentProps<typeof BaseDialog.Close>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Dialog.Close](https://base-ui.com/react/components/dialog.md).
 
 ### CommandInput
 
-Extends: `React.ComponentProps<typeof CommandPrimitive.Input>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [cmdk Command.Input](https://github.com/pacocoursey/cmdk#readme).
 
 ### CommandList
 
-Extends: `React.ComponentProps<typeof CommandPrimitive.List>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [cmdk Command.List](https://github.com/pacocoursey/cmdk#readme).
 
 ### CommandEmpty
 
-Extends: `React.ComponentProps<typeof CommandPrimitive.Empty>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [cmdk Command.Empty](https://github.com/pacocoursey/cmdk#readme).
 
 ### CommandLoading
 
-Extends: `React.ComponentProps<typeof CommandPrimitive.Loading>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [cmdk Command.Loading](https://github.com/pacocoursey/cmdk#readme).
 
 ### CommandGroup
 
-Extends: `React.ComponentProps<typeof CommandPrimitive.Group>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [cmdk Command.Group](https://github.com/pacocoursey/cmdk#readme).
 
 ### CommandSeparator
 
-Extends: `React.ComponentProps<typeof CommandPrimitive.Separator>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [cmdk Command.Separator](https://github.com/pacocoursey/cmdk#readme).
 
 ### CommandItem
 
-Extends: `React.ComponentProps<typeof CommandPrimitive.Item>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [cmdk Command.Item](https://github.com/pacocoursey/cmdk#readme).
 
 ### CommandShortcut
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### CommandFooter
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
-Inherits standard Base UI / HTML element props.
-
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -145,307 +266,3 @@ Inherits standard Base UI / HTML element props.
 - `--radius-tile`
 - `--glaze-dur-base`
 - `--glaze-dur-modal-exit`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Dialog as BaseDialog } from '@base-ui/react/dialog'
-import { MagnifyingGlass, X } from '@phosphor-icons/react'
-import { cn } from 'cn'
-import { Command as CommandPrimitive } from 'cmdk'
-import { Kbd, type KbdProps } from '@/components/ui/kbd'
-import { PRESS_CLASS } from '@/lib/motion'
-
-export interface CommandProps extends React.ComponentProps<typeof CommandPrimitive> {
-  /** Background: white on the page background, soft inside a white card */
-  surface?: 'white' | 'soft'
-}
-
-export function Command({ surface = 'white', className, ...props }: CommandProps) {
-  return (
-    <CommandPrimitive
-      data-slot="command"
-      className={cn(
-        'flex h-full w-full flex-col overflow-hidden rounded-tile text-glaze-n900 outline-none',
-        surface === 'white' ? 'bg-glaze-n0' : 'bg-glaze-n25',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-/** Command palette in a dialog; renders no DOM. Put `<Command>` inside CommandDialogContent. */
-export const CommandDialog = BaseDialog.Root
-
-export function CommandDialogTrigger(props: React.ComponentProps<typeof BaseDialog.Trigger>) {
-  return <BaseDialog.Trigger data-slot="command-dialog-trigger" {...props} />
-}
-
-export interface CommandDialogContentProps extends React.ComponentProps<typeof BaseDialog.Popup> {
-  /** Close button in the top-right corner */
-  showCloseButton?: boolean
-}
-
-/** The panel near the top of the window. Name it with a CommandDialogTitle. */
-export function CommandDialogContent({
-  showCloseButton = true,
-  className,
-  children,
-  ...props
-}: CommandDialogContentProps) {
-  return (
-    <BaseDialog.Portal>
-      <BaseDialog.Backdrop
-        data-slot="command-dialog-overlay"
-        className="glaze-dialog-backdrop fixed inset-0 z-50 bg-glaze-scrim"
-      />
-      <BaseDialog.Viewport className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto px-4 pt-[12vh] pb-6">
-        <BaseDialog.Popup
-          data-slot="command-dialog-content"
-          className={cn(
-            'glaze-dialog-popup relative w-full max-w-[600px] overflow-hidden rounded-tile bg-glaze-n0 shadow-glaze-modal outline-none',
-            '[&_[data-slot=command]]:rounded-none [&_[data-slot=command]]:bg-transparent',
-            className,
-          )}
-          {...props}
-        >
-          {showCloseButton && <CommandDialogClose />}
-          {children}
-        </BaseDialog.Popup>
-      </BaseDialog.Viewport>
-    </BaseDialog.Portal>
-  )
-}
-
-/** Name of the dialog for screen readers, not displayed. */
-export function CommandDialogTitle({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseDialog.Title>) {
-  return (
-    <BaseDialog.Title
-      data-slot="command-dialog-title"
-      className={cn('sr-only', className)}
-      {...props}
-    />
-  )
-}
-
-/** Description for screen readers, not displayed. */
-export function CommandDialogDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseDialog.Description>) {
-  return (
-    <BaseDialog.Description
-      data-slot="command-dialog-description"
-      className={cn('sr-only', className)}
-      {...props}
-    />
-  )
-}
-
-/** The X in the corner. */
-export function CommandDialogClose({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof BaseDialog.Close>) {
-  return (
-    <BaseDialog.Close
-      data-slot="command-dialog-close"
-      aria-label="关闭"
-      className={cn(
-        'glaze-hit-area absolute top-3 right-3.5 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
-        PRESS_CLASS,
-        className,
-      )}
-      {...props}
-    >
-      {children ?? <X size={14} weight="bold" />}
-    </BaseDialog.Close>
-  )
-}
-
-/** Search input. `className` goes on the input; target the outer frame with `[&_[data-slot=command-input-wrapper]]:…`. */
-export function CommandInput({
-  className,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive.Input>) {
-  return (
-    <div
-      data-slot="command-input-wrapper"
-      cmdk-input-wrapper=""
-      className="flex items-center gap-3 border-b border-glaze-n150 px-4 py-3.5"
-    >
-      <MagnifyingGlass size={18} weight="bold" className="shrink-0 text-glaze-n500" />
-      <CommandPrimitive.Input
-        data-slot="command-input"
-        className={cn(
-          'flex h-6 w-full border-0 bg-transparent pr-8 text-base text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed disabled:opacity-50',
-          className,
-        )}
-        {...props}
-      />
-    </div>
-  )
-}
-
-export function CommandList({
-  className,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive.List>) {
-  return (
-    <CommandPrimitive.List
-      data-slot="command-list"
-      className={cn(
-        'max-h-[400px] scroll-py-2 overflow-x-hidden overflow-y-auto p-2',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function CommandEmpty({
-  className,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive.Empty>) {
-  return (
-    <CommandPrimitive.Empty
-      data-slot="command-empty"
-      className={cn('py-10 text-center text-sm text-glaze-n500', className)}
-      {...props}
-    />
-  )
-}
-
-export function CommandLoading({
-  className,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive.Loading>) {
-  return (
-    <CommandPrimitive.Loading
-      data-slot="command-loading"
-      className={cn('py-6 text-center text-sm text-glaze-n500', className)}
-      {...props}
-    />
-  )
-}
-
-function scrollElementWithinCommandList(el: HTMLElement) {
-  const list = el.closest('[cmdk-list]') as HTMLElement | null
-  if (!list) return
-  const listRect = list.getBoundingClientRect()
-  const elRect = el.getBoundingClientRect()
-  if (elRect.top < listRect.top) {
-    list.scrollTop -= listRect.top - elRect.top + 4
-  } else if (elRect.bottom > listRect.bottom) {
-    list.scrollTop += elRect.bottom - listRect.bottom + 4
-  }
-}
-
-function assignRef<T>(ref: React.Ref<T> | undefined, node: T | null) {
-  if (typeof ref === 'function') ref(node)
-  else if (ref) ref.current = node
-}
-
-export function CommandGroup({
-  className,
-  ref,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive.Group>) {
-  const innerRef = React.useRef<HTMLDivElement | null>(null)
-
-  React.useLayoutEffect(() => {
-    const heading = innerRef.current?.querySelector<HTMLElement>('[cmdk-group-heading]')
-    if (!heading) return
-    heading.scrollIntoView = () => scrollElementWithinCommandList(heading)
-  }, [])
-
-  return (
-    <CommandPrimitive.Group
-      data-slot="command-group"
-      ref={(node) => {
-        innerRef.current = node
-        assignRef(ref, node)
-      }}
-      className={cn(
-        'overflow-hidden text-glaze-n900 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-glaze-n500 [&_[cmdk-group-heading]]:uppercase',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function CommandSeparator({
-  className,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive.Separator>) {
-  return (
-    <CommandPrimitive.Separator
-      data-slot="command-separator"
-      className={cn('mx-2 my-1.5 h-px bg-glaze-n150', className)}
-      {...props}
-    />
-  )
-}
-
-export function CommandItem({
-  className,
-  ref,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive.Item>) {
-  const innerRef = React.useRef<HTMLDivElement | null>(null)
-
-  React.useLayoutEffect(() => {
-    const el = innerRef.current
-    if (!el) return
-    el.scrollIntoView = () => scrollElementWithinCommandList(el)
-  }, [])
-
-  return (
-    <CommandPrimitive.Item
-      data-slot="command-item"
-      ref={(node) => {
-        innerRef.current = node
-        assignRef(ref, node)
-      }}
-      className={cn(
-        'relative flex cursor-pointer items-center gap-2.5 rounded-control px-3 py-2.5 text-sm font-medium text-glaze-n900 outline-none select-none transition-colors duration-150',
-        'data-[selected=true]:bg-glaze-accent-50 data-[selected=true]:text-glaze-accent-900',
-        'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-45',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function CommandShortcut({ className, ...props }: KbdProps) {
-  return (
-    <Kbd
-      data-slot="command-shortcut"
-      size="md"
-      className={cn('ml-auto', className)}
-      {...props}
-    />
-  )
-}
-
-export function CommandFooter({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="command-footer"
-      className={cn(
-        'flex items-center justify-between gap-2 border-t border-glaze-n150 bg-glaze-n25 px-4 py-2 text-xs text-glaze-n600',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-```

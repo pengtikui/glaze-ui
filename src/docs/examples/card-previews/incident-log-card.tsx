@@ -5,6 +5,7 @@ const preview: CardPreview = () => (
   <IncidentLogCard
                   tone="white"
                   title="近期告警"
+                  range="近 24 小时"
                   incidents={[
                     { id: 'INC-21', title: '缓存节点短暂抖动', service: 'Edge CDN', status: 'warning', statusLabel: '已恢复', time: '20 分钟前' },
                     { id: 'INC-20', title: '弹性扩容 2 实例', service: 'API Pool', status: 'info', statusLabel: '已完成', time: '2 小时前' },

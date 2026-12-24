@@ -6,7 +6,9 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface PrizeWheelCardProps extends CardTileProps {
+  /** Heading beside the wheel */
   title: string
+  /** Slices of the wheel, clockwise from the top */
   prizes: WheelPrize[]
   /** Free spins */
   spins?: number

@@ -10,8 +10,8 @@ function HoldButtonDemo() {
       <HoldButton variant="danger" duration={900} onConfirm={() => setCount((c) => c + 1)}>
         长按销毁节点
       </HoldButton>
-      <HoldButton variant="primary" duration={800} holdingLabel="继续按住…" onConfirm={() => setCount((c) => c + 1)}>
-        长按提交发布
+      <HoldButton variant="primary" duration={800} onConfirm={() => setCount((c) => c + 1)}>
+        {(status) => (status === 'holding' ? '继续按住…' : status === 'idle' ? '长按提交发布' : undefined)}
       </HoldButton>
       {count > 0 && <HueTag hue="mint" size="sm">已确认 {count} 次</HueTag>}
     </div>
@@ -65,16 +65,13 @@ export function Example() {
     {
       id: 'labels-and-disabled',
       title: '时长、过程文案与禁用',
-      description: 'holdingLabel 在按住期间替换文案，confirmedLabel 定制确认后提示，duration 设置所需毫秒数。',
+      description: 'children 传函数，按状态返回文字，返回 undefined 用默认；duration 设置所需毫秒数。',
       render: () => (
         <div className="flex flex-wrap items-center gap-3">
-          <HoldButton
-            variant="danger"
-            duration={1500}
-            holdingLabel="保持按住 1.5 秒…"
-            confirmedLabel="节点已释放"
-          >
-            长按释放实例
+          <HoldButton variant="danger" duration={1500}>
+            {(status) =>
+              status === 'holding' ? '保持按住 1.5 秒…' : status === 'confirmed' ? '节点已释放' : '长按释放实例'
+            }
           </HoldButton>
           <HoldButton variant="primary" disabled>
             无操作权限
@@ -86,13 +83,10 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <HoldButton
-        variant="danger"
-        duration={1500}
-        holdingLabel="保持按住 1.5 秒…"
-        confirmedLabel="节点已释放"
-      >
-        长按释放实例
+      <HoldButton variant="danger" duration={1500}>
+        {(status) =>
+          status === 'holding' ? '保持按住 1.5 秒…' : status === 'confirmed' ? '节点已释放' : '长按释放实例'
+        }
       </HoldButton>
       <HoldButton variant="primary" disabled>
         无操作权限

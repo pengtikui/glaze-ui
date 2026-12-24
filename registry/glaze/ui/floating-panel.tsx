@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { ArrowsIn, ArrowsOut, CaretDown, DotsSixVertical, X } from '@phosphor-icons/react'
+import { ArrowsInIcon, ArrowsOutIcon, CaretDownIcon, DotsSixVerticalIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   createChangeEventDetails,
@@ -59,12 +59,17 @@ export interface FloatingPanelProps
   onSizeChange?: (size: FloatingPanelSize, eventDetails: FloatingPanelSizeChangeEventDetails) => void
   /** Folded to the header (controlled) */
   collapsed?: boolean
+  /** Whether it starts folded to the header (uncontrolled) */
   defaultCollapsed?: boolean
+  /** Called when the panel is folded or unfolded, with the new state */
   onCollapsedChange?: (collapsed: boolean, eventDetails: FloatingPanelStateChangeEventDetails) => void
   /** Filling the bounds (controlled) */
   maximized?: boolean
+  /** Whether it starts filling the bounds (uncontrolled) */
   defaultMaximized?: boolean
+  /** Called when the panel is maximized or restored, with the new state */
   onMaximizedChange?: (maximized: boolean, eventDetails: FloatingPanelStateChangeEventDetails) => void
+  /** FloatingPanelTrigger and FloatingPanelContent */
   children?: React.ReactNode
 }
 
@@ -238,7 +243,9 @@ export interface FloatingPanelContentProps
   minSize?: FloatingPanelSize
   /** Largest size when resizing; the bounds always apply too */
   maxSize?: FloatingPanelSize
+  /** Class names added to the panel window */
   className?: string
+  /** Inline styles merged into the panel window */
   style?: React.CSSProperties
 }
 
@@ -657,7 +664,7 @@ export function FloatingPanelHandle({
         props,
       )}
     >
-      {children ?? <DotsSixVertical size={16} weight="bold" />}
+      {children ?? <DotsSixVerticalIcon size={16} weight="bold" />}
     </button>
   )
 }
@@ -732,7 +739,7 @@ export function FloatingPanelCollapse({
       )}
     >
       {children ?? (
-        <CaretDown
+        <CaretDownIcon
           size={14}
           weight="bold"
           className={cn('transition-transform duration-200', collapsed && 'rotate-180')}
@@ -767,7 +774,7 @@ export function FloatingPanelMaximize({
       )}
     >
       {children ??
-        (maximized ? <ArrowsIn size={14} weight="bold" /> : <ArrowsOut size={14} weight="bold" />)}
+        (maximized ? <ArrowsInIcon size={14} weight="bold" /> : <ArrowsOutIcon size={14} weight="bold" />)}
     </button>
   )
 }
@@ -784,7 +791,7 @@ export function FloatingPanelClose(props: React.ComponentProps<typeof BaseDialog
       className={cn(HEADER_BUTTON, className)}
       {...rest}
     >
-      {children ?? <X size={14} weight="bold" />}
+      {children ?? <XIcon size={14} weight="bold" />}
     </BaseDialog.Close>
   )
 }

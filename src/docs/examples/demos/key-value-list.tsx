@@ -3,6 +3,7 @@ import {
   KeyValueLabel,
   KeyValueList,
   KeyValueSecret,
+  KeyValueSecretError,
   KeyValueValue,
 } from '@/components/ui/key-value-list'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -151,7 +152,7 @@ export function Example() {
     {
       id: 'async-secret',
       title: '点开时再取明文',
-      description: '只传 maskedValue 与 loadValue：首次显示或复制时才请求明文，失败后可重试。',
+      description: '只传 maskedValue 与 loadValue：首次显示或复制时才请求明文，失败后可重试；失败提示写在 KeyValueSecretError 里。',
       render: () => (
         <KeyValueList className="max-w-md">
           <KeyValueItem>
@@ -170,9 +171,11 @@ export function Example() {
               maskedValue="••••••••••••"
               loadValue={async () => {
                 await new Promise((resolve) => setTimeout(resolve, 800))
-                throw new Error('没有查看权限')
+                throw new Error('403')
               }}
-            />
+            >
+              <KeyValueSecretError>没有查看权限</KeyValueSecretError>
+            </KeyValueSecret>
           </KeyValueItem>
         </KeyValueList>
       ),
@@ -181,6 +184,7 @@ export function Example() {
   KeyValueLabel,
   KeyValueList,
   KeyValueSecret,
+  KeyValueSecretError,
 } from '@/components/ui/key-value-list'
 
 export function Example({ keyId, prefix }: { keyId: string; prefix: string }) {
@@ -192,10 +196,12 @@ export function Example({ keyId, prefix }: { keyId: string; prefix: string }) {
           maskedValue={\`\${prefix}••••••••\`}
           loadValue={async () => {
             const res = await fetch(\`/api/keys/\${keyId}/secret\`)
-            if (!res.ok) throw new Error('没有查看权限')
+            if (!res.ok) throw new Error(String(res.status))
             return (await res.json()).secret
           }}
-        />
+        >
+          <KeyValueSecretError>没有查看权限</KeyValueSecretError>
+        </KeyValueSecret>
       </KeyValueItem>
     </KeyValueList>
   )

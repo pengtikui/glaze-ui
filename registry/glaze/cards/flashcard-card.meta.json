@@ -1,0 +1,13 @@
+{
+  "code": "S45",
+  "componentName": "FlashcardCard",
+  "name": {
+    "zh": "单词卡",
+    "en": "Flashcard"
+  },
+  "slots": {
+    "zh": "单词与音标 · 翻看释义 · 认识或不认识",
+    "en": "Word and pronunciation · reveal meaning · known or not"
+  },
+  "domain": "learning"
+}

@@ -1,17 +1,17 @@
 import * as React from 'react'
 import {
-  Archive,
-  Bell,
-  CaretLeft,
-  CheckSquareOffset,
-  EnvelopeSimple,
-  MagnifyingGlass,
-  PaperPlaneTilt,
-  PencilSimpleLine,
-  Star,
-  Tag,
-  Trash,
-  Tray,
+  ArchiveIcon,
+  BellIcon,
+  CaretLeftIcon,
+  CheckSquareOffsetIcon,
+  EnvelopeSimpleIcon,
+  MagnifyingGlassIcon,
+  PaperPlaneTiltIcon,
+  PencilSimpleLineIcon,
+  StarIcon,
+  TagIcon,
+  TrashIcon,
+  TrayIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { NotificationsInboxBlock } from '@/components/blocks/notifications-inbox-block'
@@ -238,7 +238,7 @@ export function MailDeskPage() {
           <SidebarHeader className="gap-3 p-3.5">
             <div className="flex items-center gap-2.5 px-1 group-data-[collapsible=icon]/sidebar:justify-center group-data-[collapsible=icon]/sidebar:px-0">
               <ItemIcon hue="accent" size="sm" className="rounded-icon">
-                <EnvelopeSimple weight="duotone" />
+                <EnvelopeSimpleIcon weight="duotone" />
               </ItemIcon>
               <div className="min-w-0 group-data-[collapsible=icon]/sidebar:hidden">
                 <div className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
@@ -254,7 +254,7 @@ export function MailDeskPage() {
               className="w-full group-data-[collapsible=icon]/sidebar:mx-auto group-data-[collapsible=icon]/sidebar:h-10 group-data-[collapsible=icon]/sidebar:w-10 group-data-[collapsible=icon]/sidebar:px-0"
               onClick={() => setComposeOpen(true)}
             >
-              <PencilSimpleLine size={16} weight="bold" />
+              <PencilSimpleLineIcon size={16} weight="bold" />
               <span className="group-data-[collapsible=icon]/sidebar:hidden">写邮件</span>
             </Button>
           </SidebarHeader>
@@ -266,10 +266,10 @@ export function MailDeskPage() {
                 <SidebarMenu>
                   {(
                     [
-                      { id: 'inbox', label: '收件箱', icon: Tray, badge: unreadInboxCount },
-                      { id: 'starred', label: '已标星', icon: Star, badge: starredCount },
-                      { id: 'sent', label: '已发送', icon: PaperPlaneTilt, badge: 0 },
-                      { id: 'archive', label: '已归档', icon: Archive, badge: 0 },
+                      { id: 'inbox', label: '收件箱', icon: TrayIcon, badge: unreadInboxCount },
+                      { id: 'starred', label: '已标星', icon: StarIcon, badge: starredCount },
+                      { id: 'sent', label: '已发送', icon: PaperPlaneTiltIcon, badge: 0 },
+                      { id: 'archive', label: '已归档', icon: ArchiveIcon, badge: 0 },
                     ] as const
                   ).map((item) => {
                     const Icon = item.icon
@@ -277,7 +277,7 @@ export function MailDeskPage() {
                     return (
                       <SidebarMenuItem key={item.id}>
                         <SidebarMenuButton
-                          isActive={active}
+                          active={active}
                           tooltip={item.label}
                           onClick={() => {
                             setDeskView('mail')
@@ -302,22 +302,22 @@ export function MailDeskPage() {
                 <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      isActive={deskView === 'notifications'}
+                      active={deskView === 'notifications'}
                       tooltip="通知中心"
                       onClick={() => setDeskView('notifications')}
                     >
-                      <Bell size={17} weight={deskView === 'notifications' ? 'fill' : 'regular'} />
+                      <BellIcon size={17} weight={deskView === 'notifications' ? 'fill' : 'regular'} />
                       <span>通知中心</span>
                       {unreadNotices > 0 && <SidebarMenuBadge>{unreadNotices}</SidebarMenuBadge>}
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
                     <SidebarMenuButton
-                      isActive={deskView === 'approvals'}
+                      active={deskView === 'approvals'}
                       tooltip="审批待办"
                       onClick={() => setDeskView('approvals')}
                     >
-                      <CheckSquareOffset
+                      <CheckSquareOffsetIcon
                         size={17}
                         weight={deskView === 'approvals' ? 'fill' : 'regular'}
                       />
@@ -347,7 +347,7 @@ export function MailDeskPage() {
                           setReading(false)
                         }}
                       >
-                        <Tag size={16} style={{ color: tag.color }} weight="fill" />
+                        <TagIcon size={16} style={{ color: tag.color }} weight="fill" />
                         <span>{tag.name}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -382,7 +382,7 @@ export function MailDeskPage() {
               <div className="min-w-0 flex-1 sm:max-w-80">
                 <InputGroup surface="white" size="sm">
                   <InputGroupAddon>
-                    <MagnifyingGlass size={16} />
+                    <MagnifyingGlassIcon size={16} />
                   </InputGroupAddon>
                   <InputGroupInput
                     value={query}
@@ -485,7 +485,7 @@ export function MailDeskPage() {
                           className="self-start md:hidden"
                           onClick={() => setReading(false)}
                         >
-                          <CaretLeft size={14} weight="bold" />
+                          <CaretLeftIcon size={14} weight="bold" />
                           <span>返回</span>
                         </Button>
                         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-glaze-n150 pb-4">
@@ -524,7 +524,7 @@ export function MailDeskPage() {
                                 )
                               }
                             >
-                              <Star
+                              <StarIcon
                                 size={16}
                                 weight={activeMail.starred ? 'fill' : 'regular'}
                                 className={activeMail.starred ? 'text-glaze-accent-500' : ''}
@@ -544,7 +544,7 @@ export function MailDeskPage() {
                                 toast({ title: '已归档', status: 'info' })
                               }}
                             >
-                              <Archive size={16} />
+                              <ArchiveIcon size={16} />
                             </Button>
                             <Button
                               size="icon"
@@ -556,7 +556,7 @@ export function MailDeskPage() {
                                 toast({ title: '已删除', status: 'warning' })
                               }}
                             >
-                              <Trash size={16} />
+                              <TrashIcon size={16} />
                             </Button>
                           </div>
                         </div>
@@ -589,7 +589,7 @@ export function MailDeskPage() {
                               setReplyText('')
                             }}
                           >
-                            <PaperPlaneTilt size={14} weight="fill" />
+                            <PaperPlaneTiltIcon size={14} weight="fill" />
                             <span>发送</span>
                           </Button>
                         </div>

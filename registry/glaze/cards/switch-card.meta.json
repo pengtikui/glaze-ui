@@ -1,0 +1,13 @@
+{
+  "code": "S11",
+  "componentName": "SwitchCard",
+  "name": {
+    "zh": "开关",
+    "en": "Quick Switch"
+  },
+  "slots": {
+    "zh": "图标 · 实时 Switch 开关",
+    "en": "Icon · live Switch toggle"
+  },
+  "domain": "controls"
+}

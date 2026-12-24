@@ -1,0 +1,85 @@
+{
+  "title": "Tabs",
+  "cnTitle": "标签页",
+  "category": "navigation",
+  "kind": "base-ui",
+  "baseUiSlug": "tabs",
+  "baseUiPackage": "@base-ui/react/tabs",
+  "description": {
+    "zh": "在几块内容之间切换的标签页。",
+    "en": "Tabbed interface for switching between content views."
+  },
+  "parts": [
+    "Tabs",
+    "TabsList",
+    "TabsTrigger",
+    "TabsContent",
+    "TabsIndicator"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-active",
+      "zh": "当前激活的标签触发器",
+      "en": "Present on the active tab trigger"
+    },
+    {
+      "attr": "data-orientation",
+      "zh": "排列方向（horizontal | vertical）",
+      "en": "Layout orientation (horizontal | vertical)"
+    }
+  ],
+  "cssVars": [
+    "--active-tab-left",
+    "--active-tab-width",
+    "--glaze-dur-base"
+  ],
+  "whenToUse": [
+    {
+      "zh": "同一页面内切换多块互斥的内容面板（TabsContent）",
+      "en": "Switch between mutually exclusive content panels (TabsContent) within the same page"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "segmented-control",
+      "zh": "只需切换筛选条件或图表周期，没有独立的 TabsContent",
+      "en": "Switching filters or chart timeframes without a TabsContent of their own"
+    },
+    {
+      "slug": "accordion",
+      "zh": "内容块需要垂直依次展开对比，不互斥隐藏",
+      "en": "Vertically stacked sections that can be expanded together for comparison"
+    },
+    {
+      "slug": "sidebar",
+      "zh": "应用级多页面路由导航",
+      "en": "App-level multi-page route navigation"
+    },
+    {
+      "slug": "carousel",
+      "zh": "左右滑动浏览一组同类内容",
+      "en": "Swiping through a set of similar items"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / →",
+      "zh": "水平标签页间移动焦点",
+      "en": "Move focus between horizontal tabs"
+    },
+    {
+      "key": "Home / End",
+      "zh": "跳到首尾标签页",
+      "en": "Jump to the first or last tab"
+    },
+    {
+      "key": "Enter / Space",
+      "zh": "激活标签页（手动激活模式下）",
+      "en": "Activate the focused tab (in manual activation mode)"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

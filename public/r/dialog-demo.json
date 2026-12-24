@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog-demo",
+  "type": "registry:component",
+  "title": "Dialog examples",
+  "description": "Usage examples for Dialog: basic usage; Controlled form; Nested dialogs; Width and scrolling; Hidden close button and backdrop lock.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/dialog",
+    "@glaze/input",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "overlays"
+  ],
+  "files": [
+    {
+      "path": "examples/dialog/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/dialog/usage.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  Dialog,\n  DialogBody,\n  DialogClose,\n  DialogContent,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from '@/components/ui/dialog'\nimport { Input } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"primary\">Add service</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Add service link</DialogTitle>\n        </DialogHeader>\n        <DialogBody>\n          <Input placeholder=\"Service name, e.g. Grafana\" />\n        </DialogBody>\n        <DialogFooter>\n          <DialogClose render={<Button variant=\"secondary\">Cancel</Button>} />\n          <DialogClose render={<Button variant=\"primary\">Save</Button>} />\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n"
+    },
+    {
+      "path": "examples/dialog/controlled-form.tsx",
+      "type": "registry:component",
+      "target": "components/examples/dialog/controlled-form.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport {\n  Dialog,\n  DialogBody,\n  DialogContent,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from '@/components/ui/dialog'\nimport { Input } from '@/components/ui/input'\n\nexport function Example() {\n  const [open, setOpen] = React.useState(false)\n  return (\n    <Dialog open={open} onOpenChange={setOpen}>\n      <DialogTrigger render={<Button>Edit</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Edit monitoring link</DialogTitle>\n        </DialogHeader>\n        <DialogBody>\n          <Input defaultValue=\"Grafana\" />\n        </DialogBody>\n        <DialogFooter>\n          <Button onClick={() => setOpen(false)}>Save</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n"
+    },
+    {
+      "path": "examples/dialog/nested-dialogs.tsx",
+      "type": "registry:component",
+      "target": "components/examples/dialog/nested-dialogs.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  Dialog,\n  DialogBody,\n  DialogClose,\n  DialogContent,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from '@/components/ui/dialog'\n\nexport function Example() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"secondary\">Release settings</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Cluster release settings</DialogTitle>\n        </DialogHeader>\n        <DialogBody>\n          <Dialog>\n            <DialogTrigger render={<Button size=\"sm\" variant=\"danger\">Purge</Button>} />\n            <DialogContent className=\"max-w-[400px]\">\n              <DialogHeader>\n                <DialogTitle>Purge cache?</DialogTitle>\n              </DialogHeader>\n              <DialogFooter>\n                <DialogClose render={<Button size=\"sm\" variant=\"danger\">Purge</Button>} />\n              </DialogFooter>\n            </DialogContent>\n          </Dialog>\n        </DialogBody>\n        <DialogFooter>\n          <DialogClose render={<Button variant=\"secondary\">Done</Button>} />\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n"
+    },
+    {
+      "path": "examples/dialog/wide-scrollable.tsx",
+      "type": "registry:component",
+      "target": "components/examples/dialog/wide-scrollable.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  Dialog,\n  DialogBody,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from '@/components/ui/dialog'\n\nconst notes = [\n  { title: 'Order export', body: 'Filter exports by date range, up to 100K rows per export.' },\n  { title: 'Alert rules', body: 'Added per-service quiet hours.' },\n  { title: 'Member permissions', body: 'Read-only members can no longer see the billing page.' },\n]\n\nexport function Example() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"soft\">release notes</Button>} />\n      <DialogContent className=\"max-w-[620px]\">\n        <DialogHeader>\n          <DialogTitle>v2.0 release notes</DialogTitle>\n          <DialogDescription>3 updates</DialogDescription>\n        </DialogHeader>\n        <DialogBody>\n          <div className=\"flex flex-col gap-3\">\n            {notes.map((note) => (\n              <div key={note.title} className=\"rounded-inner bg-glaze-n25 p-3.5\">\n                <strong>{note.title}</strong>\n                <p className=\"m-0 mt-1\">{note.body}</p>\n              </div>\n            ))}\n          </div>\n        </DialogBody>\n        <DialogFooter>\n          <DialogClose render={<Button>Got it</Button>} />\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n"
+    },
+    {
+      "path": "examples/dialog/no-close-button.tsx",
+      "type": "registry:component",
+      "target": "components/examples/dialog/no-close-button.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from '@/components/ui/dialog'\n\nexport function Example() {\n  return (\n    <Dialog disablePointerDismissal>\n      <DialogTrigger render={<Button variant=\"secondary\">Required terms</Button>} />\n      <DialogContent showCloseButton={false}>\n        <DialogHeader>\n          <DialogTitle>Data compliance update</DialogTitle>\n          <DialogDescription>Review and accept the updated data processing terms to continue.</DialogDescription>\n        </DialogHeader>\n        <DialogFooter>\n          <DialogClose render={<Button variant=\"secondary\">Decline</Button>} />\n          <DialogClose render={<Button variant=\"primary\">Accept and continue</Button>} />\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n"
+    }
+  ]
+}

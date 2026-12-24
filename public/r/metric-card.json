@@ -5,8 +5,7 @@
   "title": "S2 KPI Metric (MetricCard)",
   "description": "KPI Metric (S2 · size S) — Label · primary figure · unit · icon",
   "dependencies": [
-    "@phosphor-icons/react",
-    "cn"
+    "@phosphor-icons/react"
   ],
   "registryDependencies": [
     "@glaze/style",
@@ -23,7 +22,7 @@
       "path": "registry/glaze/cards/metric-card.tsx",
       "type": "registry:component",
       "target": "components/cards/metric-card.tsx",
-      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { TrendUp } from '@phosphor-icons/react'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type TileTone } from '@/lib/tokens'\n\nexport interface MetricCardProps extends CardTileProps {\n  label: string\n  value: string | number\n  unit?: string\n  icon?: React.ReactNode\n  tone?: TileTone\n  onClick?: () => void\n}\n\nexport function MetricCard({\n  label,\n  value,\n  unit,\n  icon,\n  tone = 'sky',\n  onClick,\n  size = 's',\n  className,\n  ...props\n}: MetricCardProps) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size={size} tone={tone} onClick={onClick} interactive={Boolean(onClick)} data-slot=\"metric-card\" className={className} {...props}>\n      <span\n        className=\"flex items-center justify-between gap-2 text-[14px] font-medium\"\n        style={{ color: theme.soft }}\n      >\n        <span className=\"truncate\">{label}</span>\n        <span className=\"shrink-0\">{icon ?? <TrendUp size={18} weight=\"bold\" />}</span>\n      </span>\n      <span className=\"flex items-baseline gap-1.5 whitespace-nowrap\">\n        <span className=\"font-glaze-display text-[48px] leading-[50px] font-bold tracking-[-0.03em]\">\n          {value}\n        </span>\n        {unit && (\n          <span className=\"text-[15px] font-semibold\" style={{ color: theme.soft }}>\n            {unit}\n          </span>\n        )}\n      </span>\n    </Tile>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { TrendUpIcon } from '@phosphor-icons/react'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type TileTone } from '@/lib/tokens'\n\nexport interface MetricCardProps extends CardTileProps {\n  /** Name of the metric */\n  label: string\n  /** Current value of the metric */\n  value: string | number\n  /** Unit after the value, omit to hide */\n  unit?: string\n  /** Icon in the top right corner, a rising trend icon if omitted */\n  icon?: React.ReactNode\n  /** Card background */\n  tone?: TileTone\n  /** Called when the card is clicked, also makes the card interactive */\n  onClick?: () => void\n}\n\nexport function MetricCard({\n  label,\n  value,\n  unit,\n  icon,\n  tone = 'sky',\n  onClick,\n  size = 's',\n  className,\n  ...props\n}: MetricCardProps) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size={size} tone={tone} onClick={onClick} interactive={Boolean(onClick)} data-slot=\"metric-card\" className={className} {...props}>\n      <span\n        className=\"flex items-center justify-between gap-2 text-sm font-medium\"\n        style={{ color: theme.soft }}\n      >\n        <span className=\"truncate\">{label}</span>\n        <span className=\"shrink-0\">{icon ?? <TrendUpIcon size={18} weight=\"bold\" />}</span>\n      </span>\n      <span className=\"flex items-baseline gap-1.5 whitespace-nowrap\">\n        <span className=\"font-glaze-display text-5xl leading-12.5 font-bold tracking-tight\">\n          {value}\n        </span>\n        {unit && (\n          <span className=\"text-base font-semibold\" style={{ color: theme.soft }}>\n            {unit}\n          </span>\n        )}\n      </span>\n    </Tile>\n  )\n}\n"
     }
   ]
 }

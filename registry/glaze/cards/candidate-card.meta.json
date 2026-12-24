@@ -1,0 +1,13 @@
+{
+  "code": "T32",
+  "componentName": "CandidateCard",
+  "name": {
+    "zh": "候选人",
+    "en": "Candidate"
+  },
+  "slots": {
+    "zh": "姓名与应聘职位 · 招聘阶段 · 履历要点 · 技能 · 通过或淘汰",
+    "en": "Name and position · hiring stage · key facts · skills · advance or reject"
+  },
+  "domain": "workspace"
+}

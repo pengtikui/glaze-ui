@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ListBullets, Translate, Trash } from '@phosphor-icons/react'
+import { ListBulletsIcon, TranslateIcon, TrashIcon } from '@phosphor-icons/react'
 import {
   AiPromptInput,
   AiPromptInputSubmit,
@@ -36,9 +36,9 @@ const ISSUES = [
 ]
 
 const COMMANDS = [
-  { value: 'summary', label: '总结', icon: <ListBullets size={16} /> },
-  { value: 'translate', label: '翻译', icon: <Translate size={16} /> },
-  { value: 'clear', label: '清空对话', icon: <Trash size={16} /> },
+  { value: 'summary', label: '总结', icon: <ListBulletsIcon size={16} /> },
+  { value: 'translate', label: '翻译', icon: <TranslateIcon size={16} /> },
+  { value: 'clear', label: '清空对话', icon: <TrashIcon size={16} /> },
 ]
 
 function TriggerMenuCommandDemo() {
@@ -224,7 +224,7 @@ export function Example() {
       minHeight: 230,
       render: () => <TriggerMenuCommandDemo />,
       code: `import * as React from 'react'
-import { ListBullets, Translate, Trash } from '@phosphor-icons/react'
+import { ListBulletsIcon, TranslateIcon, TrashIcon } from '@phosphor-icons/react'
 import {
   AiPromptInput,
   AiPromptInputSubmit,
@@ -243,9 +243,9 @@ import {
 } from '@/components/ui/trigger-menu'
 
 const COMMANDS = [
-  { value: 'summary', label: '总结', icon: <ListBullets size={16} /> },
-  { value: 'translate', label: '翻译', icon: <Translate size={16} /> },
-  { value: 'clear', label: '清空对话', icon: <Trash size={16} /> },
+  { value: 'summary', label: '总结', icon: <ListBulletsIcon size={16} /> },
+  { value: 'translate', label: '翻译', icon: <TranslateIcon size={16} /> },
+  { value: 'clear', label: '清空对话', icon: <TrashIcon size={16} /> },
 ]
 
 export function Example() {

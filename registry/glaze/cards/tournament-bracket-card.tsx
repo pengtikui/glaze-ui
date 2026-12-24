@@ -1,9 +1,10 @@
-import { Trophy } from '@phosphor-icons/react'
+import { TrophyIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
 export interface TournamentBracketCardProps extends CardTileProps {
+  /** Name of the tournament */
   title: string
   /** Rounds from first to final; each has half as many matches as the one before */
   rounds: BracketRound[]
@@ -94,7 +95,7 @@ export function TournamentBracketCard({
             </div>
           ))}
           <div className="flex w-36 shrink-0 flex-col items-center justify-center gap-2 text-center">
-            <Trophy size={72} weight="duotone" color={theme.accent} aria-hidden />
+            <TrophyIcon size={72} weight="duotone" color={theme.accent} aria-hidden />
             <span className="text-base font-semibold">{champion?.name ?? '冠军'}</span>
           </div>
         </div>

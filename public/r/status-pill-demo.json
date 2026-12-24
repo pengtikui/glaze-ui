@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-pill-demo",
+  "type": "registry:component",
+  "title": "StatusPill examples",
+  "description": "Usage examples for StatusPill: basic usage; Tile sizes; Dot and default label.",
+  "registryDependencies": [
+    "@glaze/status-pill"
+  ],
+  "categories": [
+    "examples",
+    "labels"
+  ],
+  "files": [
+    {
+      "path": "examples/status-pill/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/status-pill/usage.tsx",
+      "content": "import { StatusPill } from '@/components/ui/status-pill'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <StatusPill status=\"normal\">Healthy</StatusPill>\n      <StatusPill status=\"warning\">High usage</StatusPill>\n      <StatusPill status=\"error\">Node offline</StatusPill>\n      <StatusPill status=\"info\">Deploying</StatusPill>\n      <StatusPill status=\"disabled\">Disabled</StatusPill>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/status-pill/sizes.tsx",
+      "type": "registry:component",
+      "target": "components/examples/status-pill/sizes.tsx",
+      "content": "import { StatusPill } from '@/components/ui/status-pill'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-2\">\n      <StatusPill size=\"sm\" status=\"normal\">Online</StatusPill>\n      <StatusPill size=\"md\" status=\"normal\">Online</StatusPill>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/status-pill/without-dot.tsx",
+      "type": "registry:component",
+      "target": "components/examples/status-pill/without-dot.tsx",
+      "content": "import { StatusPill } from '@/components/ui/status-pill'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <StatusPill status=\"normal\" showDot={false}>SLA 99.99%</StatusPill>\n      <StatusPill status=\"info\" showDot={false}>v2.4.0-rc1</StatusPill>\n      <StatusPill status=\"normal\" />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

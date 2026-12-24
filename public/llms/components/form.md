@@ -2,17 +2,848 @@
 
 > Form wrapper built on TanStack Form with validation and error feedback.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/form`
+- Import from: `@/components/ui/form`
+- Exports: `createFormHook`, `createFormHookContexts`, `formOptions`, `revalidateLogic`, `useField`, `useForm`, `useStore`, `formatFormError`, `getFieldErrors`, `isFieldInvalid`, `useFormContext`, `useFormField`, `Form`, `FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage`, `FormErrors`, `FormSubscribe`, `FormSubmit`, `FormReset`
+- npm dependencies: `@base-ui/react`, `@tanstack/react-form`, `cn`
+- Registry dependencies: `@glaze/alert`, `@glaze/button`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/form.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/form-demo.json
 
-```bash
-npx shadcn@latest add @glaze/form
+## Usage
+
+```tsx
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  FormSubmit,
+  useForm,
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+
+export function Example() {
+  const form = useForm({
+    defaultValues: { project: '' },
+    onSubmit: ({ value }) => console.log(value),
+  })
+
+  return (
+    <Form form={form}>
+      <form.Field
+        name="project"
+        validators={{
+          onBlur: ({ value }) =>
+            !value.trim()
+              ? 'Enter a project slug'
+              : !/^[a-z0-9-]+$/.test(value)
+                ? 'Use only lowercase letters, numbers, and hyphens'
+                : undefined,
+        }}
+      >
+        {(field) => (
+          <FormItem field={field}>
+            <FormLabel required>Project slug</FormLabel>
+            <FormControl>
+              <Input
+                name={field.name}
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(e) => field.handleChange(e.target.value)}
+                placeholder="e.g. order-console"
+              />
+            </FormControl>
+            <FormDescription>Lowercase letters, numbers, and hyphens</FormDescription>
+            <FormMessage />
+          </FormItem>
+        )}
+      </form.Field>
+      <FormSubmit>Create</FormSubmit>
+    </Form>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/form.json`
-- **Import Path**: `@/components/ui/form`
-- **Exports**: `createFormHook`, `createFormHookContexts`, `formOptions`, `revalidateLogic`, `useField`, `useForm`, `useStore`, `formatFormError`, `getFieldErrors`, `isFieldInvalid`, `useFormContext`, `useFormField`, `Form`, `FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage`, `FormErrors`, `FormSubscribe`, `FormSubmit`, `FormReset`
-- **NPM Dependencies**: `@base-ui/react`, `@tanstack/react-form`, `cn`
-- **Registry Dependencies**: `@glaze/alert`, `@glaze/button`, `@glaze/style`
+## Examples
+
+### Async validation
+
+Use onChangeAsync for remote validation, onChangeAsyncDebounceMs to debounce, and signal to abort stale requests.
+
+```tsx
+import {
+  Form,
+  FormControl,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  FormSubmit,
+  useForm,
+} from '@/components/ui/form'
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@/components/ui/input'
+
+const RESERVED = new Set(['api', 'app', 'admin', 'www'])
+
+export function Example() {
+  const form = useForm({
+    defaultValues: { subdomain: '' },
+    onSubmit: ({ value }) => console.log(value),
+  })
+
+  return (
+    <Form form={form}>
+      <form.Field
+        name="subdomain"
+        validators={{
+          onChange: ({ value }) =>
+            value.length < 3 ? 'At least 3 characters' : undefined,
+          onChangeAsyncDebounceMs: 400,
+          onChangeAsync: async ({ value, signal }) => {
+            await new Promise((r) => setTimeout(r, 450))
+            if (signal.aborted) return undefined
+            return RESERVED.has(value) ? `“${value}” is taken` : undefined
+          },
+        }}
+      >
+        {(field) => (
+          <FormItem field={field}>
+            <FormLabel required>Subdomain</FormLabel>
+            <InputGroup>
+              <FormControl>
+                <InputGroupInput
+                  name={field.name}
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={(e) => field.handleChange(e.target.value)}
+                />
+              </FormControl>
+              <InputGroupAddon align="inline-end">
+                <InputGroupText>.example.com</InputGroupText>
+              </InputGroupAddon>
+            </InputGroup>
+            <FormMessage validatingText="Checking..." />
+          </FormItem>
+        )}
+      </form.Field>
+      <FormSubmit disableWhenInvalid>Connect</FormSubmit>
+    </Form>
+  )
+}
+```
+
+### Linked fields
+
+Specify dependent fields with onChangeListenTo to revalidate whenever they change.
+
+```tsx
+import {
+  Form,
+  FormControl,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  FormSubmit,
+  useForm,
+} from '@/components/ui/form'
+import {
+  PasswordField,
+  PasswordFieldGroup,
+  PasswordFieldInput,
+  PasswordFieldToggle,
+} from '@/components/ui/password-field'
+
+export function Example() {
+  const form = useForm({
+    defaultValues: { password: '', confirmPassword: '' },
+    onSubmit: ({ value }) => console.log(value),
+  })
+
+  return (
+    <Form form={form}>
+      <form.Field
+        name="password"
+        validators={{
+          onChange: ({ value }) => (value.length < 8 ? 'Password must be at least 8 characters' : undefined),
+        }}
+      >
+        {(field) => (
+          <FormItem field={field}>
+            <FormLabel required>New password</FormLabel>
+            <PasswordField>
+              <PasswordFieldGroup>
+                <FormControl>
+                  <PasswordFieldInput
+                    autoComplete="new-password"
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                  />
+                </FormControl>
+                <PasswordFieldToggle />
+              </PasswordFieldGroup>
+            </PasswordField>
+            <FormMessage />
+          </FormItem>
+        )}
+      </form.Field>
+
+      <form.Field
+        name="confirmPassword"
+        validators={{
+          onChangeListenTo: ['password'],
+          onChange: ({ value, fieldApi }) =>
+            value !== fieldApi.form.getFieldValue('password')
+              ? 'Passwords don’t match'
+              : undefined,
+        }}
+      >
+        {(field) => (
+          <FormItem field={field}>
+            <FormLabel required>Confirm password</FormLabel>
+            <PasswordField>
+              <PasswordFieldGroup>
+                <FormControl>
+                  <PasswordFieldInput
+                    autoComplete="new-password"
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                  />
+                </FormControl>
+                <PasswordFieldToggle />
+              </PasswordFieldGroup>
+            </PasswordField>
+            <FormMessage />
+          </FormItem>
+        )}
+      </form.Field>
+
+      <FormSubmit disableWhenInvalid>Update password</FormSubmit>
+    </Form>
+  )
+}
+```
+
+### Array fields
+
+```tsx
+import { PlusIcon, TrashIcon } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import {
+  Form,
+  FormControl,
+  FormItem,
+  FormMessage,
+  FormSubmit,
+  useForm,
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+
+export function Example() {
+  const form = useForm({
+    defaultValues: {
+      env: [{ key: 'NODE_ENV', value: 'production' }],
+    },
+    onSubmit: ({ value }) => console.log(value.env),
+  })
+
+  return (
+    <Form form={form}>
+      <form.Field name="env" mode="array">
+        {(arrayField) => (
+          <div className="flex flex-col gap-2.5">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => arrayField.pushValue({ key: '', value: '' })}
+            >
+              <PlusIcon size={14} weight="bold" /> Add variable
+            </Button>
+            {arrayField.state.value.map((_, i) => (
+              <div key={i} className="flex items-start gap-2">
+                <form.Field
+                  name={`env[${i}].key`}
+                  validators={{ onBlur: ({ value }) => (!value ? 'Required' : undefined) }}
+                >
+                  {(subField) => (
+                    <FormItem field={subField}>
+                      <FormControl>
+                        <Input
+                          value={subField.state.value}
+                          onBlur={subField.handleBlur}
+                          onChange={(e) => subField.handleChange(e.target.value)}
+                          placeholder="KEY"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                </form.Field>
+                <form.Field name={`env[${i}].value`}>
+                  {(subField) => (
+                    <Input
+                      value={subField.state.value}
+                      onChange={(e) => subField.handleChange(e.target.value)}
+                      placeholder="VALUE"
+                    />
+                  )}
+                </form.Field>
+                <Button
+                  type="button"
+                  variant="danger"
+                  size="sm"
+                  onClick={() => arrayField.removeValue(i)}
+                >
+                  <TrashIcon size={14} weight="bold" />
+                </Button>
+              </div>
+            ))}
+          </div>
+        )}
+      </form.Field>
+      <FormSubmit>Save</FormSubmit>
+    </Form>
+  )
+}
+```
+
+### Nested fields and listeners
+
+name supports nested paths such as compute.preset; use listeners.onChange to sync related fields.
+
+```tsx
+import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
+import { Form, FormControl, FormItem, FormLabel, FormSubmit, useForm } from '@/components/ui/form'
+import {
+  NumberField,
+  NumberFieldGroup,
+  NumberFieldLabel,
+  NumberFieldScrubArea,
+} from '@/components/ui/number-field'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Switch } from '@/components/ui/switch'
+
+const PRESETS = {
+  starter: { replicas: 1, autoScale: false },
+  pro: { replicas: 3, autoScale: true },
+  enterprise: { replicas: 8, autoScale: true },
+}
+
+const TEMPLATES = [
+  { value: 'starter', label: 'Starter · 1 replica' },
+  { value: 'pro', label: 'Pro · 3 replicas' },
+  { value: 'enterprise', label: 'Enterprise · 8 replicas' },
+]
+
+export function Example() {
+  const form = useForm({
+    defaultValues: {
+      compute: { preset: 'starter', replicas: 1, autoScale: false },
+    },
+    onSubmit: ({ value }) => console.log(value),
+  })
+
+  return (
+    <Form form={form}>
+      <FieldSet>
+        <FieldLegend>Compute</FieldLegend>
+        <form.Field
+          name="compute.preset"
+          listeners={{
+            onChange: ({ value, fieldApi }) => {
+              const p = PRESETS[value as keyof typeof PRESETS]
+              if (!p) return
+              fieldApi.form.setFieldValue('compute.replicas', p.replicas)
+              fieldApi.form.setFieldValue('compute.autoScale', p.autoScale)
+            },
+          }}
+        >
+          {(field) => (
+            <FormItem field={field}>
+              <FormLabel>Preset</FormLabel>
+              <Select
+                items={TEMPLATES}
+                value={field.state.value}
+                onValueChange={(val) => val && field.handleChange(val)}
+              >
+                <FormControl>
+                  <SelectTrigger surface="white">
+                    <SelectValue />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {TEMPLATES.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </FormItem>
+          )}
+        </form.Field>
+        <form.Field name="compute.replicas">
+          {(field) => (
+            <NumberField
+              min={1}
+              max={32}
+              value={field.state.value}
+              onValueChange={(v) => v !== null && field.handleChange(v)}
+            >
+              <NumberFieldScrubArea>
+                <NumberFieldLabel>Replicas</NumberFieldLabel>
+              </NumberFieldScrubArea>
+              <NumberFieldGroup surface="white" />
+            </NumberField>
+          )}
+        </form.Field>
+        <form.Field name="compute.autoScale">
+          {(field) => (
+            <Switch checked={field.state.value} onCheckedChange={field.handleChange} />
+          )}
+        </form.Field>
+      </FieldSet>
+      <FormSubmit>Apply</FormSubmit>
+    </Form>
+  )
+}
+```
+
+### Revalidation timing
+
+revalidateLogic switches validation to trigger on change after the first submit attempt.
+
+```tsx
+import {
+  Form,
+  FormControl,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  FormSubmit,
+  FormSubscribe,
+  revalidateLogic,
+  useForm,
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+import { Radio } from '@/components/ui/radio'
+import { RadioGroup } from '@/components/ui/radio-group'
+
+export function Example() {
+  const form = useForm({
+    defaultValues: { channel: 'webhook' as 'webhook' | 'email', webhookUrl: '', email: '' },
+    validationLogic: revalidateLogic({ mode: 'submit', modeAfterSubmission: 'change' }),
+    validators: {
+      onDynamic: ({ value }) => {
+        if (value.channel === 'webhook' && !value.webhookUrl.startsWith('https://')) {
+          return { fields: { webhookUrl: 'URL must start with https://' } }
+        }
+        if (value.channel === 'email' && !value.email.includes('@')) {
+          return { fields: { email: 'Invalid email address' } }
+        }
+        return undefined
+      },
+    },
+    onSubmit: ({ value }) => console.log(value),
+  })
+
+  return (
+    <Form form={form}>
+      <form.Field name="channel">
+        {(field) => (
+          <RadioGroup
+            value={field.state.value}
+            onValueChange={(v) => field.handleChange(v as 'webhook' | 'email')}
+          >
+            <label className="flex items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-sm font-medium has-data-checked:ring-2 has-data-checked:ring-glaze-accent-500">
+              <Radio value="webhook" />
+              Webhook
+            </label>
+            <label className="flex items-center gap-2.5 rounded-inner bg-glaze-n25 px-4 py-3 text-sm font-medium has-data-checked:ring-2 has-data-checked:ring-glaze-accent-500">
+              <Radio value="email" />
+              Email
+            </label>
+          </RadioGroup>
+        )}
+      </form.Field>
+      <FormSubscribe selector={(s) => s.values.channel}>
+        {(channel) =>
+          channel === 'webhook' ? (
+            <form.Field name="webhookUrl">
+              {(field) => (
+                <FormItem field={field}>
+                  <FormLabel required>Webhook URL</FormLabel>
+                  <FormControl>
+                    <Input
+                      value={field.state.value}
+                      onBlur={field.handleBlur}
+                      onChange={(e) => field.handleChange(e.target.value)}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            </form.Field>
+          ) : (
+            <form.Field name="email">
+              {(field) => (
+                <FormItem field={field}>
+                  <FormLabel required>On-call email</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="email"
+                      value={field.state.value}
+                      onBlur={field.handleBlur}
+                      onChange={(e) => field.handleChange(e.target.value)}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            </form.Field>
+          )
+        }
+      </FormSubscribe>
+      <FormSubmit>Save</FormSubmit>
+    </Form>
+  )
+}
+```
+
+### Server errors
+
+Return { form, fields } from onSubmitAsync to display errors in FormErrors and each field FormMessage.
+
+```tsx
+import {
+  Form,
+  FormControl,
+  FormErrors,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  FormSubmit,
+  useForm,
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+
+export function Example() {
+  const form = useForm({
+    defaultValues: { username: 'admin' },
+    validators: {
+      onSubmitAsync: async ({ value }) => {
+        if (value.username.toLowerCase() === 'admin') {
+          return {
+            form: 'Submission failed. Change the username and try again.',
+            fields: { username: '“admin” is taken. Try another one.' },
+          }
+        }
+        return undefined
+      },
+    },
+    onSubmit: ({ value }) => console.log(value),
+  })
+
+  return (
+    <Form form={form}>
+      <FormErrors />
+      <form.Field name="username">
+        {(field) => (
+          <FormItem field={field}>
+            <FormLabel required>Admin username</FormLabel>
+            <FormControl>
+              <Input
+                name={field.name}
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(e) => field.handleChange(e.target.value)}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      </form.Field>
+      <FormSubmit>Submit</FormSubmit>
+    </Form>
+  )
+}
+```
+
+### Multiple submit buttons
+
+Use onSubmitMeta to identify which submit button triggered the submission.
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  Form,
+  FormControl,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  FormSubmit,
+  formOptions,
+  useForm,
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+
+const releaseFormOpts = formOptions({
+  defaultValues: { version: 'v2.4.0', changelog: '' },
+  onSubmitMeta: { action: 'publish' as 'draft' | 'publish' },
+})
+
+export function Example() {
+  const form = useForm({
+    ...releaseFormOpts,
+    onSubmit: ({ value, meta }) => {
+      console.log(meta.action, value)
+    },
+  })
+
+  return (
+    <Form form={form}>
+      <form.Field name="version">
+        {(field) => (
+          <FormItem field={field}>
+            <FormLabel required>Version</FormLabel>
+            <FormControl>
+              <Input
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(e) => field.handleChange(e.target.value)}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      </form.Field>
+      <form.Field name="changelog">
+        {(field) => (
+          <FormItem field={field}>
+            <FormLabel>Changelog</FormLabel>
+            <FormControl>
+              <Textarea
+                rows={2}
+                value={field.state.value}
+                onChange={(e) => field.handleChange(e.target.value)}
+              />
+            </FormControl>
+          </FormItem>
+        )}
+      </form.Field>
+      <div className="flex items-center gap-2">
+        <FormSubmit>Publish</FormSubmit>
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={() => void form.handleSubmit({ action: 'draft' })}
+        >
+          Save draft
+        </Button>
+      </div>
+    </Form>
+  )
+}
+```
+
+### Complete example
+
+```tsx
+import { Checkbox } from '@/components/ui/checkbox'
+import {
+  Form,
+  FormControl,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  FormReset,
+  FormSubmit,
+  FormSubscribe,
+  useForm,
+} from '@/components/ui/form'
+import { HueTag } from '@/components/ui/hue-tag'
+import { Input } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
+
+const REGIONS = [{ value: 'cn-sh', label: 'China East · Shanghai' }]
+
+export function Example() {
+  const form = useForm({
+    defaultValues: {
+      service: 'edge-gateway',
+      region: 'cn-sh',
+      notes: '',
+      tls: true,
+    },
+    onSubmit: ({ value }) => console.log(value),
+  })
+
+  return (
+    <Form form={form}>
+      <form.Field
+        name="service"
+        validators={{ onChange: ({ value }) => (!value.trim() ? 'Enter a service name' : undefined) }}
+      >
+        {(field) => (
+          <FormItem field={field}>
+            <FormLabel required>Service name</FormLabel>
+            <FormControl>
+              <Input
+                name={field.name}
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(e) => field.handleChange(e.target.value)}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      </form.Field>
+      <form.Field name="region">
+        {(field) => (
+          <FormItem field={field}>
+            <FormLabel>Region</FormLabel>
+            <Select
+              items={REGIONS}
+              value={field.state.value}
+              onValueChange={(val) => val && field.handleChange(val)}
+            >
+              <FormControl>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+              </FormControl>
+              <SelectContent>
+                {REGIONS.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </FormItem>
+        )}
+      </form.Field>
+      <form.Field name="notes">
+        {(field) => (
+          <FormItem field={field}>
+            <FormLabel>Notes</FormLabel>
+            <FormControl>
+              <Textarea
+                rows={2}
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(e) => field.handleChange(e.target.value)}
+                placeholder="Optional"
+              />
+            </FormControl>
+          </FormItem>
+        )}
+      </form.Field>
+      <form.Field name="tls">
+        {(field) => (
+          <label className="flex items-center gap-2.5 text-sm font-medium">
+            <Checkbox
+              checked={field.state.value}
+              onCheckedChange={(checked) => field.handleChange(Boolean(checked))}
+            />
+            Force HTTPS
+          </label>
+        )}
+      </form.Field>
+      <div className="flex items-center gap-2">
+        <FormSubmit>Create service</FormSubmit>
+        <FormReset>Reset</FormReset>
+        <FormSubscribe selector={(state) => state.isDirty}>
+          {(isDirty) => (isDirty ? <HueTag hue="sky" size="xs">Unsaved changes</HueTag> : null)}
+        </FormSubscribe>
+      </div>
+    </Form>
+  )
+}
+```
+
+### Context hooks and error visibility
+
+Read state with useFormField and useFormContext; control when errors appear with errorVisibility, and disable reset when unchanged using FormReset disableWhenPristine.
+
+```tsx
+import {
+  Form,
+  FormControl,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  FormReset,
+  FormSubmit,
+  FormSubscribe,
+  useForm,
+  useFormContext,
+  useFormField,
+} from '@/components/ui/form'
+import { HueTag } from '@/components/ui/hue-tag'
+import { Input } from '@/components/ui/input'
+
+function FieldStatusBadge() {
+  const { invalid } = useFormField()
+  const form = useFormContext()
+  return (
+    <FormSubscribe selector={(s) => s.isDirty}>
+      {(isDirty) => (
+        <HueTag hue={invalid ? 'coral' : isDirty ? 'sky' : 'mint'} size="xs">
+          {invalid ? 'Invalid' : isDirty && form ? 'Modified' : 'Unchanged'}
+        </HueTag>
+      )}
+    </FormSubscribe>
+  )
+}
+
+export function Example() {
+  const form = useForm({
+    defaultValues: { apiKey: '' },
+    onSubmit: ({ value }) => console.log(value),
+  })
+
+  return (
+    <Form form={form}>
+      <form.Field
+        name="apiKey"
+        validators={{
+          onChange: ({ value }) =>
+            value.length < 8 || !value.startsWith('sk_') ? 'Must start with sk_ and be 8+ characters' : undefined,
+        }}
+      >
+        {(field) => (
+          <FormItem field={field} errorVisibility="always">
+            <div className="flex items-center justify-between">
+              <FormLabel required>API key</FormLabel>
+              <FieldStatusBadge />
+            </div>
+            <FormControl>
+              <Input
+                value={field.state.value}
+                onBlur={field.handleBlur}
+                onChange={(e) => field.handleChange(e.target.value)}
+                placeholder="sk_live_..."
+              />
+            </FormControl>
+            <FormMessage showAll />
+          </FormItem>
+        )}
+      </form.Field>
+      <div className="flex items-center gap-2">
+        <FormSubmit disableWhenInvalid>Save key</FormSubmit>
+        <FormReset disableWhenPristine>Reset</FormReset>
+      </div>
+    </Form>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,72 +851,72 @@ npx shadcn@latest add @glaze/form
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Field](/llms/components/field.md) | Wrapping a single control with a label and error message |
-| [Questionnaire](/llms/components/questionnaire.md) | Showing one question at a time, each answered before the next |
+| [Field](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/field.md) | Wrapping a single control with a label and error message |
+| [Questionnaire](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/questionnaire.md) | Showing one question at a time, each answered before the next |
 
 ## API Reference
 
 ### createFormHook
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### createFormHookContexts
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### formOptions
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### revalidateLogic
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### useField
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### useForm
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### useStore
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### formatFormError
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### getFieldErrors
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### isFieldInvalid
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### useFormContext
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### useFormField
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### Form
 
-Extends: `Omit<React.ComponentProps<'form'>, 'onSubmit'>`
+Also takes the props of [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form). Narrowed as `Omit<React.ComponentProps<'form'>, 'onSubmit'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `form?` | `AnyFormApi` | — | TanStack Form instance created with `useForm()` |
-| `onSubmit?` | `React.FormEventHandler<HTMLFormElement>` | — | Optional submit event handler invoked alongside `form.handleSubmit()` |
+| `onSubmit?` | `React.SubmitEventHandler<HTMLFormElement>` | — | Optional submit event handler invoked alongside `form.handleSubmit()` |
 | `noValidate?` | `boolean` | — | Disable native browser validation popups (defaults to `true` when `form` is provided) |
 
 ### FormItem
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -96,7 +927,7 @@ Extends: `React.ComponentProps<'div'>`
 
 ### FormLabel
 
-Extends: `React.ComponentProps<'label'>`
+Also takes the props of [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -110,13 +941,11 @@ Extends: `React.ComponentProps<'label'>`
 
 ### FormDescription
 
-Extends: `React.ComponentProps<'p'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<p>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p).
 
 ### FormMessage
 
-Extends: `React.ComponentProps<'p'>`
+Also takes the props of [`<p>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -127,7 +956,7 @@ Extends: `React.ComponentProps<'p'>`
 
 ### FormErrors
 
-Extends: `React.ComponentProps<'div'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -135,7 +964,7 @@ Extends: `React.ComponentProps<'div'>`
 
 ### FormSubscribe
 
-Extends: `FormSubscribeProps<TSelected>`
+Also takes the props of `FormSubscribe` (this page).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -145,7 +974,7 @@ Extends: `FormSubscribeProps<TSelected>`
 
 ### FormSubmit
 
-Extends: `Omit<ButtonProps, 'form'>`
+Also takes the props of [Button](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/button.md). Narrowed as `Omit<ButtonProps, 'form'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -155,31 +984,33 @@ Extends: `Omit<ButtonProps, 'form'>`
 
 ### FormReset
 
-Extends: `Omit<ButtonProps, 'form'>`
+Also takes the props of [Button](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/button.md). Narrowed as `Omit<ButtonProps, 'form'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `form?` | `AnyFormApi` | — | Optional TanStack Form instance (defaults to nearest `<Form form={form}>`) |
 | `disableWhenPristine?` | `boolean` | `false` | Disable the reset button when the form has no unsaved changes (`!isDirty`) |
 
-### Supporting Types
+### Types
 
-#### `FormFieldContextValue`
+**`FormFieldContextValue`**
 
-| Property | Type | Required |
-| --- | --- | --- |
-| `id` | `string` | Yes |
-| `controlId` | `string` | Yes |
-| `descriptionId` | `string` | Yes |
-| `messageId` | `string` | Yes |
-| `name` | `string` | Yes |
-| `field` | `AnyFieldApi` | No |
-| `invalid` | `boolean` | Yes |
-| `isValidating` | `boolean` | Yes |
-| `errors` | `string[]` | Yes |
-| `disabled` | `boolean` | Yes |
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Base DOM id shared by label, control, description and error message |
+| `controlId` | `string` | Yes | Control element id bound to FormLabel htmlFor |
+| `descriptionId` | `string` | Yes | Description element id for aria-describedby |
+| `messageId` | `string` | Yes | Error message element id for aria-describedby |
+| `name` | `string` | Yes | TanStack Form field name |
+| `field` | `AnyFieldApi` | No | Bound TanStack Form field API instance |
+| `invalid` | `boolean` | Yes | Whether the field should display its invalid state |
+| `isValidating` | `boolean` | Yes | Whether an async field validator is currently running |
+| `errors` | `string[]` | Yes | Normalized error messages from the field's validation meta |
+| `disabled` | `boolean` | Yes | Whether the field item is marked disabled |
 
-### Data Attributes (Base UI State)
+- `FormErrorVisibility` = `'touched' \| 'blurred' \| 'submitted' \| 'always'`
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -189,666 +1020,3 @@ Extends: `Omit<ButtonProps, 'form'>`
 | `data-touched` | Present when the field has been touched or blurred |
 | `data-validating` | Present while an async validator is running |
 | `data-submitting` | Present on FormSubmit during async submission |
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { mergeProps } from '@base-ui/react/merge-props'
-import {
-  createFormHook,
-  createFormHookContexts,
-  formOptions,
-  revalidateLogic,
-  useField,
-  useForm,
-  useStore,
-  type AnyFieldApi,
-  type AnyFormApi,
-  type DeepKeys,
-  type DeepValue,
-  type FieldApi,
-  type FormOptions,
-  type ReactFormExtendedApi,
-} from '@tanstack/react-form'
-import { cn } from 'cn'
-import { Alert } from '@/components/ui/alert'
-import { Button, type ButtonProps } from '@/components/ui/button'
-
-export {
-  createFormHook,
-  createFormHookContexts,
-  formOptions,
-  revalidateLogic,
-  useField,
-  useForm,
-  useStore,
-}
-
-export type {
-  AnyFieldApi,
-  AnyFormApi,
-  DeepKeys,
-  DeepValue,
-  FieldApi,
-  FormOptions,
-  ReactFormExtendedApi,
-}
-
-// ============================================================================
-// Contexts & Utilities
-// ============================================================================
-
-export type FormErrorVisibility = 'touched' | 'blurred' | 'submitted' | 'always'
-
-const FormContext = React.createContext<AnyFormApi | null>(null)
-
-export interface FormFieldContextValue {
-  /** Base DOM id shared by label, control, description and error message */
-  id: string
-  /** Control element id bound to FormLabel htmlFor */
-  controlId: string
-  /** Description element id for aria-describedby */
-  descriptionId: string
-  /** Error message element id for aria-describedby */
-  messageId: string
-  /** TanStack Form field name */
-  name: string
-  /** Bound TanStack Form field API instance */
-  field?: AnyFieldApi
-  /** Whether the field should display its invalid state */
-  invalid: boolean
-  /** Whether an async field validator is currently running */
-  isValidating: boolean
-  /** Normalized error messages from the field's validation meta */
-  errors: string[]
-  /** Whether the field item is marked disabled */
-  disabled: boolean
-}
-
-const FormItemContext = React.createContext<FormFieldContextValue | null>(null)
-
-/**
- * Normalize a TanStack Form error entry (string, Standard Schema issue object, or Error)
- * into a displayable message string.
- */
-export function formatFormError(error: unknown): string | null {
-  if (error == null || error === false) return null
-  if (typeof error === 'string') {
-    const trimmed = error.trim()
-    return trimmed.length > 0 ? trimmed : null
-  }
-  if (typeof error === 'object' && 'message' in error) {
-    const message = (error as { message?: unknown }).message
-    if (typeof message === 'string' && message.trim().length > 0) {
-      return message.trim()
-    }
-  }
-  if (error instanceof Error && error.message.trim().length > 0) {
-    return error.message.trim()
-  }
-  return String(error)
-}
-
-/**
- * Extract deduplicated, human-readable error strings from a TanStack Form field.
- */
-export function getFieldErrors(field?: AnyFieldApi): string[] {
-  if (!field) return []
-  const rawErrors = field.state.meta.errors ?? []
-  const messages: string[] = []
-  const seen = new Set<string>()
-
-  for (const entry of rawErrors) {
-    const items = Array.isArray(entry) ? entry : [entry]
-    for (const item of items) {
-      const formatted = formatFormError(item)
-      if (formatted && !seen.has(formatted)) {
-        seen.add(formatted)
-        messages.push(formatted)
-      }
-    }
-  }
-
-  return messages
-}
-
-/**
- * Determine whether a TanStack Form field should currently display invalid styling & errors.
- */
-export function isFieldInvalid(
-  field?: AnyFieldApi,
-  visibility: FormErrorVisibility = 'touched',
-): boolean {
-  if (!field) return false
-  const errors = getFieldErrors(field)
-  if (errors.length === 0) return false
-
-  const meta = field.state.meta
-  const hasSubmitted = (field.form?.state?.submissionAttempts ?? 0) > 0
-  const hasServerError = Boolean(meta.errorMap?.onServer)
-
-  if (hasServerError) return true
-
-  switch (visibility) {
-    case 'always':
-      return true
-    case 'submitted':
-      return hasSubmitted
-    case 'blurred':
-      return meta.isBlurred || hasSubmitted
-    case 'touched':
-    default:
-      return meta.isTouched || hasSubmitted
-  }
-}
-
-/**
- * Access the TanStack Form instance provided by the nearest `<Form form={form}>`.
- */
-export function useFormContext(): AnyFormApi {
-  const form = React.useContext(FormContext)
-  if (!form) {
-    throw new Error('useFormContext must be used within a <Form form={form}> component.')
-  }
-  return form
-}
-
-/**
- * Access the current field metadata & accessibility ids inside `<FormItem>`.
- */
-export function useFormField(): FormFieldContextValue {
-  const ctx = React.useContext(FormItemContext)
-  if (!ctx) {
-    throw new Error('useFormField must be used within a <FormItem> component.')
-  }
-  return ctx
-}
-
-// ============================================================================
-// Form Container
-// ============================================================================
-
-export interface FormProps extends Omit<React.ComponentProps<'form'>, 'onSubmit'> {
-  /** TanStack Form instance created with `useForm()` */
-  form?: AnyFormApi
-  /** Optional submit event handler invoked alongside `form.handleSubmit()` */
-  onSubmit?: React.FormEventHandler<HTMLFormElement>
-  /** Disable native browser validation popups (defaults to `true` when `form` is provided) */
-  noValidate?: boolean
-}
-
-export function Form({
-  form,
-  noValidate,
-  onSubmit,
-  onReset,
-  className,
-  children,
-  ...props
-}: FormProps) {
-  const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
-    if (form) {
-      event.preventDefault()
-      event.stopPropagation()
-      onSubmit?.(event)
-      void form.handleSubmit()
-      return
-    }
-    onSubmit?.(event)
-  }
-
-  const handleReset: React.FormEventHandler<HTMLFormElement> = (event) => {
-    if (form) {
-      event.preventDefault()
-      form.reset()
-      onReset?.(event)
-      return
-    }
-    onReset?.(event)
-  }
-
-  const element = (
-    <form
-      data-slot="form"
-      noValidate={noValidate ?? Boolean(form)}
-      onSubmit={handleSubmit}
-      onReset={handleReset}
-      className={cn('flex w-full flex-col gap-4', className)}
-      {...props}
-    >
-      {children}
-    </form>
-  )
-
-  if (!form) return element
-
-  return <FormContext.Provider value={form}>{element}</FormContext.Provider>
-}
-
-// ============================================================================
-// Field Layout & Accessibility Primitives
-// ============================================================================
-
-export interface FormItemProps extends React.ComponentProps<'div'> {
-  /** TanStack Form field API from `<form.Field>` or `useField()` */
-  field?: AnyFieldApi
-  /** Manually override invalid state */
-  invalid?: boolean
-  /** Mark the field group as disabled */
-  disabled?: boolean
-  /** Control when validation errors become visible */
-  errorVisibility?: FormErrorVisibility
-}
-
-export function FormItem({
-  field,
-  invalid,
-  disabled = false,
-  errorVisibility = 'touched',
-  className,
-  ...props
-}: FormItemProps) {
-  const reactId = React.useId()
-  const name = field ? String(field.name) : ''
-  const id = name ? `glaze-form-${name}-${reactId}` : `glaze-form-${reactId}`
-  const errors = getFieldErrors(field)
-  const computedInvalid = invalid ?? isFieldInvalid(field, errorVisibility)
-  const isValidating = Boolean(field?.state.meta.isValidating)
-  const isTouched = Boolean(field?.state.meta.isTouched)
-  const isDirty = Boolean(field?.state.meta.isDirty)
-  const isValid = Boolean(field && !computedInvalid && isTouched && errors.length === 0)
-
-  const contextValue = React.useMemo<FormFieldContextValue>(
-    () => ({
-      id,
-      controlId: id,
-      descriptionId: `${id}-description`,
-      messageId: `${id}-message`,
-      name,
-      field,
-      invalid: computedInvalid,
-      isValidating,
-      errors,
-      disabled,
-    }),
-    [id, name, field, computedInvalid, isValidating, errors, disabled],
-  )
-
-  return (
-    <FormItemContext.Provider value={contextValue}>
-      <div
-        data-slot="form-item"
-        data-invalid={computedInvalid ? '' : undefined}
-        data-valid={isValid ? '' : undefined}
-        data-dirty={isDirty ? '' : undefined}
-        data-touched={isTouched ? '' : undefined}
-        data-validating={isValidating ? '' : undefined}
-        data-disabled={disabled ? '' : undefined}
-        className={cn('flex w-full flex-col gap-1.5', className)}
-        {...props}
-      />
-    </FormItemContext.Provider>
-  )
-}
-
-export interface FormLabelProps extends React.ComponentProps<'label'> {
-  /** Render a visual required indicator next to the label text */
-  required?: boolean
-}
-
-export function FormLabel({
-  required = false,
-  htmlFor,
-  className,
-  children,
-  ...props
-}: FormLabelProps) {
-  const item = React.useContext(FormItemContext)
-
-  return (
-    <label
-      data-slot="form-label"
-      htmlFor={htmlFor ?? item?.controlId}
-      data-invalid={item?.invalid ? '' : undefined}
-      className={cn(
-        'inline-flex items-center gap-1 text-sm font-semibold text-glaze-n900',
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      {required && (
-        <span data-slot="form-label-required" aria-hidden="true" className="text-glaze-coral-500">
-          *
-        </span>
-      )}
-    </label>
-  )
-}
-
-export interface FormControlProps {
-  /** Single Glaze input/control element (e.g. Input, Textarea, Select) */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  children: React.ReactElement<any>
-}
-
-export function FormControl({ children }: FormControlProps) {
-  const item = React.useContext(FormItemContext)
-
-  if (!item || !React.isValidElement(children)) {
-    return children
-  }
-
-  const existingProps = children.props as Record<string, unknown>
-  const existingDescribedBy =
-    typeof existingProps['aria-describedby'] === 'string'
-      ? existingProps['aria-describedby']
-      : undefined
-  const describedBy = [
-    existingDescribedBy,
-    item.descriptionId,
-    item.invalid ? item.messageId : undefined,
-  ]
-    .filter(Boolean)
-    .join(' ')
-
-  return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
-    id: existingProps.id ?? item.controlId,
-    'aria-invalid': existingProps['aria-invalid'] ?? (item.invalid || undefined),
-    'aria-describedby': describedBy || undefined,
-    'data-invalid': existingProps['data-invalid'] ?? (item.invalid ? '' : undefined),
-  })
-}
-
-export interface FormDescriptionProps extends React.ComponentProps<'p'> {}
-
-export function FormDescription({ className, id, ...props }: FormDescriptionProps) {
-  const item = React.useContext(FormItemContext)
-
-  return (
-    <p
-      data-slot="form-description"
-      id={id ?? item?.descriptionId}
-      className={cn('m-0 text-xs text-glaze-n600', className)}
-      {...props}
-    />
-  )
-}
-
-export interface FormMessageProps extends React.ComponentProps<'p'> {
-  /** Optional TanStack Form field override when rendered outside `<FormItem>` */
-  field?: AnyFieldApi
-  /** Control when validation errors become visible (used when `field` prop is passed directly) */
-  errorVisibility?: FormErrorVisibility
-  /** Join all error messages instead of showing only the first */
-  showAll?: boolean
-  /** Optional hint shown while an async field validator is pending */
-  validatingText?: React.ReactNode
-}
-
-export function FormMessage({
-  field: fieldProp,
-  errorVisibility = 'touched',
-  showAll = false,
-  validatingText,
-  id,
-  className,
-  children,
-  ...props
-}: FormMessageProps) {
-  const item = React.useContext(FormItemContext)
-  const errors = fieldProp ? getFieldErrors(fieldProp) : (item?.errors ?? [])
-  const invalid = fieldProp
-    ? isFieldInvalid(fieldProp, errorVisibility)
-    : (item?.invalid ?? false)
-  const isValidating = fieldProp
-    ? Boolean(fieldProp.state.meta.isValidating)
-    : (item?.isValidating ?? false)
-
-  if (children != null) {
-    return (
-      <p
-        data-slot="form-message"
-        role="alert"
-        id={id ?? item?.messageId}
-        className={cn('m-0 text-xs font-medium text-glaze-coral-700', className)}
-        {...props}
-      >
-        {children}
-      </p>
-    )
-  }
-
-  if (isValidating && validatingText) {
-    return (
-      <p
-        data-slot="form-message"
-        data-validating=""
-        id={id ?? item?.messageId}
-        className={cn('m-0 text-xs text-glaze-n600', className)}
-        {...props}
-      >
-        {validatingText}
-      </p>
-    )
-  }
-
-  if (!invalid || errors.length === 0) {
-    return null
-  }
-
-  const text = showAll ? errors.join('；') : errors[0]
-
-  return (
-    <p
-      data-slot="form-message"
-      role="alert"
-      id={id ?? item?.messageId}
-      className={cn('m-0 text-xs font-medium text-glaze-coral-700', className)}
-      {...props}
-    >
-      {text}
-    </p>
-  )
-}
-
-// ============================================================================
-// Form-Level Reactive Components (Errors, Subscribe, Submit, Reset)
-// ============================================================================
-
-export interface FormErrorsProps extends React.ComponentProps<'div'> {
-  /** Optional TanStack Form instance (defaults to nearest `<Form form={form}>`) */
-  form?: AnyFormApi
-}
-
-function FormErrorsBound({
-  form,
-  className,
-  children,
-  ...props
-}: FormErrorsProps & { form: AnyFormApi }) {
-  const rawErrors = useStore(form.store, (state) => state.errors)
-
-  const messages = React.useMemo(() => {
-    const list: string[] = []
-    const seen = new Set<string>()
-    for (const entry of rawErrors ?? []) {
-      const items = Array.isArray(entry) ? entry : [entry]
-      for (const item of items) {
-        const formatted = formatFormError(item)
-        if (formatted && !seen.has(formatted)) {
-          seen.add(formatted)
-          list.push(formatted)
-        }
-      }
-    }
-    return list
-  }, [rawErrors])
-
-  if (children == null && messages.length === 0) return null
-
-  return (
-    <Alert
-      data-slot="form-errors"
-      status="error"
-      variant="tinted"
-      className={cn('flex-col gap-1 rounded-control px-3.5 py-2.5 text-sm font-medium text-glaze-coral-700', className)}
-      {...props}
-    >
-      {children ??
-        messages.map((msg) => (
-          <p key={msg} className="m-0">
-            {msg}
-          </p>
-        ))}
-    </Alert>
-  )
-}
-
-export function FormErrors({ form: formProp, ...props }: FormErrorsProps) {
-  const contextForm = React.useContext(FormContext)
-  const resolvedForm = formProp ?? contextForm
-  if (!resolvedForm) return null
-  return <FormErrorsBound form={resolvedForm} {...props} />
-}
-
-export interface FormSubscribeProps<TSelected = unknown> {
-  /** Optional TanStack Form instance (defaults to nearest `<Form form={form}>`) */
-  form?: AnyFormApi
-  /** Selector deriving the subscribed slice from `form.state` */
-  selector: (state: AnyFormApi['state']) => TSelected
-  /** Render callback receiving the selected form state slice */
-  children: (state: TSelected) => React.ReactNode
-}
-
-export function FormSubscribe<TSelected = unknown>({
-  form: formProp,
-  selector,
-  children,
-}: FormSubscribeProps<TSelected>) {
-  const contextForm = React.useContext(FormContext)
-  const resolvedForm = formProp ?? contextForm
-  if (!resolvedForm) {
-    throw new Error('FormSubscribe must be used inside <Form form={form}> or receive a `form` prop.')
-  }
-  const selected = useStore(resolvedForm.store, selector)
-  return <>{children(selected)}</>
-}
-
-export interface FormSubmitProps extends Omit<ButtonProps, 'form'> {
-  /** Optional TanStack Form instance (defaults to nearest `<Form form={form}>`) */
-  form?: AnyFormApi
-  /** Text shown while submitting; omit it to show a spinner that keeps the button width */
-  pendingText?: React.ReactNode
-  /** Also disable the submit button whenever `form.state.canSubmit` is false */
-  disableWhenInvalid?: boolean
-}
-
-function FormSubmitBound({
-  form,
-  pendingText,
-  disableWhenInvalid = false,
-  disabled,
-  loading = false,
-  focusableWhenDisabled = true,
-  children,
-  ...props
-}: FormSubmitProps & { form: AnyFormApi }) {
-  const canSubmit = useStore(form.store, (state) => state.canSubmit)
-  const isSubmitting = useStore(form.store, (state) => state.isSubmitting)
-
-  const showsPendingText = isSubmitting && pendingText != null
-  const isDisabled = Boolean(
-    disabled || showsPendingText || (disableWhenInvalid && !canSubmit),
-  )
-
-  return (
-    <Button
-      data-slot="form-submit"
-      type="submit"
-      loading={loading || (isSubmitting && !showsPendingText)}
-      disabled={isDisabled}
-      focusableWhenDisabled={focusableWhenDisabled}
-      data-submitting={isSubmitting ? '' : undefined}
-      {...props}
-    >
-      {showsPendingText ? pendingText : children}
-    </Button>
-  )
-}
-
-export function FormSubmit({
-  form: formProp,
-  pendingText,
-  disableWhenInvalid = false,
-  ...props
-}: FormSubmitProps) {
-  const contextForm = React.useContext(FormContext)
-  const resolvedForm = formProp ?? contextForm
-
-  if (!resolvedForm) {
-    return <Button data-slot="form-submit" type="submit" {...props} />
-  }
-
-  return (
-    <FormSubmitBound
-      form={resolvedForm}
-      pendingText={pendingText}
-      disableWhenInvalid={disableWhenInvalid}
-      {...props}
-    />
-  )
-}
-
-export interface FormResetProps extends Omit<ButtonProps, 'form'> {
-  /** Optional TanStack Form instance (defaults to nearest `<Form form={form}>`) */
-  form?: AnyFormApi
-  /** Disable the reset button when the form has no unsaved changes (`!isDirty`) */
-  disableWhenPristine?: boolean
-}
-
-function FormResetBound({
-  form,
-  disableWhenPristine = false,
-  variant = 'secondary',
-  disabled,
-  ...props
-}: FormResetProps & { form: AnyFormApi }) {
-  const isDirty = useStore(form.store, (state) => state.isDirty)
-  const isDisabled = Boolean(disabled || (disableWhenPristine && !isDirty))
-
-  return (
-    <Button
-      data-slot="form-reset"
-      type="button"
-      variant={variant}
-      disabled={isDisabled}
-      {...mergeProps<typeof Button>({ onClick: () => form.reset() }, props)}
-    />
-  )
-}
-
-export function FormReset({
-  form: formProp,
-  disableWhenPristine = false,
-  variant = 'secondary',
-  ...props
-}: FormResetProps) {
-  const contextForm = React.useContext(FormContext)
-  const resolvedForm = formProp ?? contextForm
-
-  if (!resolvedForm) {
-    return <Button data-slot="form-reset" type="reset" variant={variant} {...props} />
-  }
-
-  return (
-    <FormResetBound
-      form={resolvedForm}
-      disableWhenPristine={disableWhenPristine}
-      variant={variant}
-      {...props}
-    />
-  )
-}
-```

@@ -11,13 +11,40 @@ import {
   BLOCKS_CATALOG,
   PAGE_CATEGORIES,
   PAGES_CATALOG,
-} from './catalog-meta.mjs'
-import { COMPONENT_GUIDANCE, SELECTION_GROUPS, RUNTIME_CONTRACTS } from './component-guidance.mjs'
-import { COMPONENTS_EN, CARDS_EN, BLOCKS_EN, PAGES_EN } from './i18n/catalog-en.mjs'
-import { COMPONENT_GUIDANCE_EN, SELECTION_GROUPS_EN, RUNTIME_CONTRACTS_EN } from './i18n/guidance-en.mjs'
+  COMPONENT_GUIDANCE,
+  SELECTION_GROUPS,
+  RUNTIME_CONTRACTS,
+  COMPONENTS_EN,
+  CARDS_EN,
+  BLOCKS_EN,
+  PAGES_EN,
+  COMPONENT_GUIDANCE_EN,
+  SELECTION_GROUPS_EN,
+  RUNTIME_CONTRACTS_EN,
+} from './catalog/load.mjs'
+import { baseUiUrl, resolveInherits } from './build/upstream.mjs'
+import { readCardExample, readDemoExamples } from './build/examples.mjs'
+import {
+  inheritLink,
+  rulesTable,
+  renderAgentRules,
+  renderApi,
+  renderBlockDoc,
+  renderCardDoc,
+  renderCheckScript,
+  renderPageDoc,
+  renderRulesDoc,
+  renderSkill,
+  SKILL_SEARCH_SCRIPT,
+} from './build/agent-docs.mjs'
+import { writeLoaders } from './build/loaders.mjs'
+import { findStaleCounts, syncCounts, syncRegions, TS_MARKERS } from './build/sync-docs.mjs'
+import { englishSource } from './i18n/examples-en.mjs'
+import { PHOSPHOR_NON_ICONS, RULES } from './rules/rules.mjs'
 
 const require = createRequire(import.meta.url)
 const ts = require('../node_modules/typescript')
+const SHADCN_ALIASES = require('./catalog/shadcn-aliases.json')
 
 // Everything AI agents read (registry.json, public/r/*.json, llms*) is English. Chinese copy only
 // feeds the docs site; English comes from scripts/i18n/*.mjs and the (English) source comments.
@@ -43,6 +70,30 @@ const withZh = (prop) => (prop.description && API_ZH[prop.description] ? { ...pr
 
 const REGISTRY_HOMEPAGE = SITE_META.homepage.replace(/\/$/, '')
 const REGISTRY_BASE_URL = SITE_META.registryBaseUrl.replace(/\/$/, '')
+
+// What the registry ships. `en` (the default): each source file with its dictionary from
+// scripts/i18n/examples-en applied, so default copy and sample data are English like every other
+// AI-facing output. `zh-CN`: the source files as written.
+const REGISTRY_LANGUAGE = SITE_META.registryLanguage ?? 'en'
+const untranslated = []
+const publishedCache = new Map()
+
+/** Text of a registry source file as it is published (and as its API is read). */
+function publishedSource(absPath) {
+  if (!publishedCache.has(absPath)) {
+    const raw = fs.readFileSync(absPath, 'utf8')
+    let code = raw
+    if (REGISTRY_LANGUAGE === 'en' && /\.tsx?$/.test(absPath)) {
+      const result = englishSource(absPath, raw)
+      const rel = path.relative(ROOT, absPath)
+      code = result.code
+      for (const l of result.leftovers) untranslated.push(`${rel}:${l.line}  ${l.run}`)
+      for (const e of result.syntaxErrors) untranslated.push(`${rel}:${e.line}  syntax error after translation: ${e.message}`)
+    }
+    publishedCache.set(absPath, code)
+  }
+  return publishedCache.get(absPath)
+}
 
 function toKebab(name) {
   return name
@@ -207,7 +258,7 @@ function readApiInfo(filePath) {
 }
 
 function parseApiInfo(filePath) {
-  const code = fs.readFileSync(filePath, 'utf8')
+  const code = publishedSource(filePath)
   const sf = ts.createSourceFile(path.basename(filePath), code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
 
   const interfaces = new Map() // name -> { extends, props: [{name, type, optional, defaultValue, description}] }
@@ -245,9 +296,42 @@ function parseApiInfo(filePath) {
       ? readApiInfo(target.file).interfaces.get(target.name)
       : isLib && interfaces.get(name)
     if (!source) return null
-    return { extends: source.extends, props: source.props.filter((p) => !omitted.includes(p.name)) }
+    return {
+      extends: source.extends,
+      inherits: () => source.inherits ?? [],
+      props: source.props.filter((p) => !omitted.includes(p.name)),
+    }
   }
   const isLibFile = filePath.includes(`${path.sep}lib${path.sep}`)
+
+  // Where each `extends` comes from: every import, every name declared here, generic parameters
+  const allImports = new Map() // local name -> { spec, name }
+  const localNames = new Set()
+  const typeParams = new Set()
+  for (const stmt of sf.statements) {
+    if (ts.isImportDeclaration(stmt) && stmt.importClause) {
+      const spec = stmt.moduleSpecifier.text
+      const clause = stmt.importClause
+      if (clause.name) allImports.set(clause.name.text, { spec, name: 'default' })
+      if (clause.namedBindings && ts.isNamespaceImport(clause.namedBindings)) {
+        allImports.set(clause.namedBindings.name.text, { spec, name: '*' })
+      } else if (clause.namedBindings) {
+        for (const el of clause.namedBindings.elements) {
+          allImports.set(el.name.text, { spec, name: (el.propertyName ?? el.name).text })
+        }
+      }
+      continue
+    }
+    if ((ts.isInterfaceDeclaration(stmt) || ts.isTypeAliasDeclaration(stmt) || ts.isFunctionDeclaration(stmt)) && stmt.name) {
+      localNames.add(stmt.name.text)
+      for (const tp of stmt.typeParameters ?? []) typeParams.add(tp.name.text)
+    } else if (ts.isVariableStatement(stmt)) {
+      for (const decl of stmt.declarationList.declarations) if (ts.isIdentifier(decl.name)) localNames.add(decl.name.text)
+    }
+  }
+  const relFile = path.relative(ROOT, filePath)
+  const inheritsOf = (text) =>
+    resolveInherits(text, { imports: allImports, locals: localNames, typeParams, where: relFile })
 
   // Pass 1: collect interfaces, type aliases, and component functions/forwardRefs
   for (const stmt of sf.statements) {
@@ -255,14 +339,17 @@ function parseApiInfo(filePath) {
 
     if (ts.isInterfaceDeclaration(stmt)) {
       const extendsParts = []
+      const inheritsParts = []
       const inherited = []
       for (const type of (stmt.heritageClauses ?? []).flatMap((h) => [...h.types])) {
         const base = inheritProps(type, isLibFile)
         if (base) {
           inherited.push(...base.props)
           if (base.extends) extendsParts.push(base.extends)
+          inheritsParts.push(base.inherits)
         } else {
           extendsParts.push(type.getText(sf))
+          inheritsParts.push(type.getText(sf))
         }
       }
       const ext = extendsParts.join(', ')
@@ -282,7 +369,14 @@ function parseApiInfo(filePath) {
       }
       const own = new Set(props.map((p) => p.name))
       props.push(...inherited.filter((p) => !own.has(p.name)))
-      interfaces.set(stmt.name.text, { name: stmt.name.text, extends: ext, props })
+      // Links are resolved on first use: only interfaces that end up as props need them
+      const iface = { name: stmt.name.text, extends: ext, props }
+      let resolved
+      Object.defineProperty(iface, 'inherits', {
+        enumerable: false,
+        get: () => (resolved ??= inheritsParts.flatMap((part) => (typeof part === 'string' ? inheritsOf(part) : part()))),
+      })
+      interfaces.set(stmt.name.text, iface)
     } else if (isExported && ts.isTypeAliasDeclaration(stmt)) {
       typeAliases.push({
         name: stmt.name.text,
@@ -398,11 +492,13 @@ function parseApiInfo(filePath) {
     const mapped = componentPropsMap.get(compName)
     let props = []
     let extendsText = ''
+    let inherits = []
 
     if (typeof mapped === 'string' && interfaces.has(mapped)) {
       consumedInterfaces.add(mapped)
       const iface = interfaces.get(mapped)
       extendsText = iface.extends
+      inherits = iface.inherits
       props = iface.props.map((p) => ({
         ...p,
         defaultValue: defaults.get(p.name) ?? p.defaultValue,
@@ -416,6 +512,7 @@ function parseApiInfo(filePath) {
           consumedInterfaces.add(refName)
           const iface = interfaces.get(refName)
           if (iface.extends) extParts.push(iface.extends)
+          inherits.push(...iface.inherits)
           for (const p of iface.props) {
             mergedProps.push({
               ...p,
@@ -424,6 +521,7 @@ function parseApiInfo(filePath) {
           }
         } else {
           extParts.push(refName)
+          inherits.push(...inheritsOf(refName))
         }
       }
       extendsText = extParts.join(', ')
@@ -437,6 +535,7 @@ function parseApiInfo(filePath) {
       consumedInterfaces.add(`${compName}Props`)
       const iface = interfaces.get(`${compName}Props`)
       extendsText = iface.extends
+      inherits = iface.inherits
       props = iface.props.map((p) => ({
         ...p,
         defaultValue: defaults.get(p.name) ?? p.defaultValue,
@@ -445,11 +544,20 @@ function parseApiInfo(filePath) {
 
     if (!extendsText && componentExtendsMap.has(compName)) {
       extendsText = componentExtendsMap.get(compName)
+      inherits = inheritsOf(extendsText)
     }
+
+    // One entry per target, in source order
+    const seenLinks = new Set()
+    inherits = inherits.filter((link) => {
+      const key = `${link.kind}:${link.label}:${link.url ?? link.slug ?? ''}`
+      return seenLinks.has(key) ? false : seenLinks.add(key)
+    })
 
     sections.push({
       name: compName,
       extends: extendsText,
+      inherits,
       props,
     })
   }
@@ -560,8 +668,22 @@ function buildStylePayload(glazeCss) {
 // ============================================================================
 cleanDir(PUBLIC_R_DIR)
 cleanDir(PUBLIC_LLMS_DIR)
-ensureDir(path.join(PUBLIC_LLMS_DIR, 'components'))
+for (const dir of ['components', 'cards', 'blocks', 'pages']) ensureDir(path.join(PUBLIC_LLMS_DIR, dir))
 ensureDir(GENERATED_DIR)
+
+// Which layer a registry name belongs to, for the "Built from" lists
+const layerOfName = new Map([
+  ...COMPONENTS_CATALOG.map((c) => [c.slug, 'ui']),
+  ...CARDS_CATALOG_RAW.map(([, componentName]) => [toKebab(componentName), 'cards']),
+  ...BLOCKS_CATALOG.map((b) => [b.slug, 'blocks']),
+])
+const depLayersOf = (registryDependencies) =>
+  Object.fromEntries(
+    registryDependencies
+      .map((dep) => dep.replace(`${SITE_META.registryNamespace}/`, ''))
+      .filter((name) => layerOfName.has(name))
+      .map((name) => [name, layerOfName.get(name)]),
+  )
 
 const registryItems = [] // Full definitions for registry.json (without content)
 const builtItems = [] // Full definitions for public/r/<name>.json (with content)
@@ -638,7 +760,7 @@ addRegistryItem(
 )
 
 const tokensPath = 'registry/glaze/lib/tokens.ts'
-const tokensContent = fs.readFileSync(path.join(ROOT, tokensPath), 'utf8')
+const tokensContent = publishedSource(path.join(ROOT, tokensPath))
 addRegistryItem(
   {
     name: 'tokens',
@@ -652,7 +774,7 @@ addRegistryItem(
 )
 
 const motionPath = 'registry/glaze/lib/motion.ts'
-const motionContent = fs.readFileSync(path.join(ROOT, motionPath), 'utf8')
+const motionContent = publishedSource(path.join(ROOT, motionPath))
 addRegistryItem(
   {
     name: 'motion',
@@ -667,7 +789,7 @@ addRegistryItem(
 )
 
 const themeLibPath = 'registry/glaze/lib/theme.ts'
-const themeLibContent = fs.readFileSync(path.join(ROOT, themeLibPath), 'utf8')
+const themeLibContent = publishedSource(path.join(ROOT, themeLibPath))
 addRegistryItem(
   {
     name: 'theme',
@@ -683,7 +805,7 @@ addRegistryItem(
 )
 
 const topologyLibPath = 'registry/glaze/lib/topology.ts'
-const topologyLibContent = fs.readFileSync(path.join(ROOT, topologyLibPath), 'utf8')
+const topologyLibContent = publishedSource(path.join(ROOT, topologyLibPath))
 addRegistryItem(
   {
     name: 'topology',
@@ -699,7 +821,7 @@ addRegistryItem(
 )
 
 const socialIconsLibPath = 'registry/glaze/lib/social-icons.ts'
-const socialIconsLibContent = fs.readFileSync(path.join(ROOT, socialIconsLibPath), 'utf8')
+const socialIconsLibContent = publishedSource(path.join(ROOT, socialIconsLibPath))
 addRegistryItem(
   {
     name: 'social-icons',
@@ -713,7 +835,7 @@ addRegistryItem(
 )
 
 const socialLibPath = 'registry/glaze/lib/social.ts'
-const socialLibContent = fs.readFileSync(path.join(ROOT, socialLibPath), 'utf8')
+const socialLibContent = publishedSource(path.join(ROOT, socialLibPath))
 addRegistryItem(
   {
     name: 'social',
@@ -729,7 +851,7 @@ addRegistryItem(
 )
 
 const financeLibPath = 'registry/glaze/lib/finance.ts'
-const financeLibContent = fs.readFileSync(path.join(ROOT, financeLibPath), 'utf8')
+const financeLibContent = publishedSource(path.join(ROOT, financeLibPath))
 addRegistryItem(
   {
     name: 'finance',
@@ -789,7 +911,7 @@ for (const lib of [
   },
 ]) {
   const libPath = `registry/glaze/lib/${lib.file}`
-  const libContent = fs.readFileSync(path.join(ROOT, libPath), 'utf8')
+  const libContent = publishedSource(path.join(ROOT, libPath))
   addRegistryItem(
     {
       name: lib.name,
@@ -881,11 +1003,14 @@ function resolveGuidance(slug) {
 }
 
 const componentsApiMap = {}
+const componentExamples = {}
+// Full API and example per card / block / page, for their llms pages (not shipped to the docs site)
+const itemDocData = { cards: {}, blocks: {}, pages: {} }
 
 for (const meta of COMPONENTS_CATALOG) {
   const relPath = `registry/glaze/ui/${meta.slug}.tsx`
   const absPath = path.join(ROOT, relPath)
-  const content = fs.readFileSync(absPath, 'utf8')
+  const content = publishedSource(absPath)
   const deps = analyzeFileDependencies(content, meta.slug)
   const rawApi = extractApiInfo(absPath)
   const api = { ...rawApi, sections: rawApi.sections.map((sec) => ({ ...sec, props: sec.props.map(withZh) })) }
@@ -906,6 +1031,30 @@ for (const meta of COMPONENTS_CATALOG) {
     new Map([[relPath, content]]),
   )
 
+  // Examples: the docs site's demos, in English. Published as `<slug>-demo` so registry tools
+  // that look for example items find them, and printed in the component's llms page.
+  const examples = readDemoExamples(meta.slug)
+  componentExamples[meta.slug] = examples
+  const demoFiles = examples.map((ex, i) => ({
+    path: `examples/${meta.slug}/${i === 0 ? 'usage' : ex.id}.tsx`,
+    type: 'registry:component',
+    target: `components/examples/${meta.slug}/${i === 0 ? 'usage' : ex.id}.tsx`,
+  }))
+  const demoDeps = examples.map((ex) => analyzeFileDependencies(ex.code, `${meta.slug}-demo`))
+  addRegistryItem(
+    {
+      name: `${meta.slug}-demo`,
+      type: 'registry:component',
+      title: `${meta.title} examples`,
+      description: `Usage examples for ${meta.title}: ${examples.map((ex) => ex.title ?? 'basic usage').join('; ')}.`,
+      dependencies: [...new Set(demoDeps.flatMap((d) => d.dependencies))].sort(),
+      registryDependencies: [...new Set([depRef(meta.slug), ...demoDeps.flatMap((d) => d.registryDependencies)])].sort(),
+      categories: ['examples', meta.category],
+      files: demoFiles,
+    },
+    new Map(demoFiles.map((f, i) => [f.path, `${examples[i].code}\n`])),
+  )
+
   componentsApiMap[meta.slug] = {
     ...meta,
     ...(compEn?.description ? { descriptionEn: compEn.description } : {}),
@@ -913,7 +1062,7 @@ for (const meta of COMPONENTS_CATALOG) {
       const descEn = compEn?.dataAttributes?.[da.attr]
       return descEn ? { ...da, descEn } : da
     }),
-    baseUiUrl: meta.baseUiSlug ? `${SITE_META.baseUiDocsBase}/${meta.baseUiSlug}` : null,
+    baseUiUrl: meta.baseUiSlug ? baseUiUrl(meta.baseUiSlug) : null,
     dependencies: deps.dependencies,
     registryDependencies: deps.registryDependencies,
     guidance: resolveGuidance(meta.slug),
@@ -933,7 +1082,7 @@ for (const [code, componentName, cnName, slots, domain] of CARDS_CATALOG_RAW) {
   if (!fs.existsSync(absPath)) {
     throw new Error(`Missing card file for ${componentName}: ${absPath}`)
   }
-  const content = fs.readFileSync(absPath, 'utf8')
+  const content = publishedSource(absPath)
   const deps = analyzeFileDependencies(content, slug)
   const api = extractApiInfo(absPath)
   const cardEn = CARDS_EN[componentName]
@@ -967,8 +1116,10 @@ for (const [code, componentName, cnName, slots, domain] of CARDS_CATALOG_RAW) {
     dependencies: deps.dependencies,
     registryDependencies: deps.registryDependencies,
     props: api.sections[0]?.props || [],
+    inherits: api.sections[0]?.inherits ?? [],
     sourceCode: content,
   })
+  itemDocData.cards[slug] = { api, example: readCardExample(slug), depLayers: depLayersOf(deps.registryDependencies) }
 }
 
 // 4. All Reusable Business Blocks
@@ -980,7 +1131,7 @@ for (const block of BLOCKS_CATALOG) {
   if (!fs.existsSync(absPath)) {
     throw new Error(`Missing block file for ${block.slug}: ${absPath}`)
   }
-  const content = fs.readFileSync(absPath, 'utf8')
+  const content = publishedSource(absPath)
   const deps = analyzeFileDependencies(content, block.slug)
   const api = extractApiInfo(absPath)
 
@@ -1006,20 +1157,30 @@ for (const block of BLOCKS_CATALOG) {
     dependencies: deps.dependencies,
     registryDependencies: deps.registryDependencies,
     props: api.sections[0]?.props || [],
+    inherits: api.sections[0]?.inherits ?? [],
     sourceCode: content,
   })
+  itemDocData.blocks[block.slug] = { api, depLayers: depLayersOf(deps.registryDependencies) }
 }
 
 // 5. All Full Application Pages
 const pagesApiList = []
 
+// The pages index draws each page as a small wireframe; a page without one falls back to a generic grid
+{
+  const thumbs = fs.readFileSync(path.join(ROOT, 'src/docs/components/MiniThumb.tsx'), 'utf8')
+  const missing = PAGES_CATALOG.filter((page) => !thumbs.includes(`case '${page.slug}':`)).map((page) => page.slug)
+  if (missing.length) {
+    throw new Error(`src/docs/components/MiniThumb.tsx has no thumbnail for: ${missing.join(', ')}. Add a \`case '<slug>':\` for each.`)
+  }
+}
 for (const page of PAGES_CATALOG) {
   const relPath = `registry/glaze/pages/${page.file}`
   const absPath = path.join(ROOT, relPath)
   if (!fs.existsSync(absPath)) {
     throw new Error(`Missing page file for ${page.slug}: ${absPath}`)
   }
-  const content = fs.readFileSync(absPath, 'utf8')
+  const content = publishedSource(absPath)
   const deps = analyzeFileDependencies(content, page.registryName)
 
   addRegistryItem(
@@ -1045,7 +1206,75 @@ for (const page of PAGES_CATALOG) {
     dependencies: deps.dependencies,
     registryDependencies: deps.registryDependencies,
   })
+  itemDocData.pages[page.slug] = { api: extractApiInfo(absPath), depLayers: depLayersOf(deps.registryDependencies) }
 }
+
+if (untranslated.length) {
+  throw new Error(
+    `The registry publishes English source, but ${untranslated.length} pieces of Chinese have no translation.\n` +
+      `Add them to the file's dictionary under scripts/i18n/examples-en/ (\`node scripts/i18n/examples-en.mjs todo <file>\` prints the missing keys):\n` +
+      untranslated.slice(0, 40).join('\n'),
+  )
+}
+
+// Docs-site loader maps follow the catalog
+writeLoaders(path.join(ROOT, 'src/docs/examples'), {
+  components: COMPONENTS_CATALOG,
+  cards: cardsApiList,
+  blocks: BLOCKS_CATALOG,
+  pages: PAGES_CATALOG,
+})
+
+// 6. Tools for projects that use Glaze: the rule checker and the rules file for coding agents
+const COUNTS = {
+  pages: PAGES_CATALOG.length,
+  blocks: BLOCKS_CATALOG.length,
+  cards: cardsApiList.length,
+  ui: COMPONENTS_CATALOG.length,
+}
+const TOOLS_DIR = path.join(REG_ROOT, 'tools')
+ensureDir(TOOLS_DIR)
+const GLAZE_LIB_NAMES = fs
+  .readdirSync(path.join(REG_ROOT, 'lib'))
+  .filter((f) => /\.tsx?$/.test(f))
+  .map((f) => f.replace(/\.tsx?$/, ''))
+  .sort()
+const checkScript = renderCheckScript({
+  engineSource: fs.readFileSync(path.join(ROOT, 'scripts/rules/engine.mjs'), 'utf8'),
+  rules: RULES,
+  phosphorNonIcons: PHOSPHOR_NON_ICONS,
+  glazeLibs: GLAZE_LIB_NAMES,
+}).replaceAll('__RULES_URL__', `${REGISTRY_BASE_URL}/llms/rules.md`)
+const agentRulesMd = renderAgentRules({ counts: COUNTS, base: REGISTRY_BASE_URL, rules: RULES })
+const checkScriptPath = 'registry/glaze/tools/glaze-check.mjs'
+const agentRulesPath = 'registry/glaze/tools/GLAZE.md'
+fs.writeFileSync(path.join(ROOT, checkScriptPath), checkScript, 'utf8')
+fs.writeFileSync(path.join(ROOT, agentRulesPath), agentRulesMd, 'utf8')
+addRegistryItem(
+  {
+    name: 'check',
+    type: 'registry:file',
+    title: 'Glaze Code Check',
+    description:
+      'Script that checks code written with Glaze for the common mistakes (Radix API, hard-coded colors, off-scale type, wrong icon imports). No dependencies; run `node scripts/glaze-check.mjs`.',
+    categories: ['core', 'tools'],
+    files: [{ path: checkScriptPath, type: 'registry:file', target: '~/scripts/glaze-check.mjs' }],
+  },
+  new Map([[checkScriptPath, checkScript]]),
+)
+addRegistryItem(
+  {
+    name: 'agent-rules',
+    type: 'registry:file',
+    title: 'Glaze Rules for Coding Agents',
+    description:
+      'GLAZE.md for the project root: how to look up and install Glaze items, the rules to follow and how to check the result. Reference it from AGENTS.md or CLAUDE.md.',
+    registryDependencies: [depRef('check')],
+    categories: ['core', 'tools'],
+    files: [{ path: agentRulesPath, type: 'registry:file', target: '~/GLAZE.md' }],
+  },
+  new Map([[agentRulesPath, agentRulesMd]]),
+)
 
 // Write root registry.json and public/r/registry.json
 const masterRegistry = {
@@ -1112,30 +1341,39 @@ function propDescEn(p, where) {
 
 function renderComponentMarkdown(comp) {
   const E = componentEn(comp)
+  const examples = componentExamples[comp.slug]
   const lines = []
   lines.push(`# ${comp.title}`)
   lines.push('')
   lines.push(`> ${E.description}`)
   lines.push('')
-  lines.push('## Installation (shadcn CLI)')
-  lines.push('')
-  lines.push('```bash')
-  lines.push(`npx shadcn@latest add @glaze/${comp.slug}`)
-  lines.push('```')
-  lines.push('')
-  lines.push(`- **Registry JSON**: \`/r/${comp.slug}.json\``)
-  lines.push(`- **Import Path**: \`@/components/ui/${comp.slug}\``)
-  lines.push(`- **Exports**: ${comp.api.exportedComponents.map((c) => `\`${c}\``).join(', ') || `\`${comp.title}\``}`)
+  lines.push(`- Install: \`npx shadcn@latest add @glaze/${comp.slug}\``)
+  lines.push(`- Import from: \`@/components/ui/${comp.slug}\``)
+  lines.push(`- Exports: ${comp.api.exportedComponents.map((c) => `\`${c}\``).join(', ') || `\`${comp.title}\``}`)
   if (comp.baseUiUrl) {
-    lines.push(`- **Base UI Primitive**: \`${comp.baseUiPackage}\` ([Base UI Docs](${comp.baseUiUrl}))`)
+    lines.push(`- Built on: \`${comp.baseUiPackage}\` ([Base UI docs](${comp.baseUiUrl}.md))`)
   }
   if (comp.dependencies.length) {
-    lines.push(`- **NPM Dependencies**: ${comp.dependencies.map((d) => `\`${d}\``).join(', ')}`)
+    lines.push(`- npm dependencies: ${comp.dependencies.map((d) => `\`${d}\``).join(', ')}`)
   }
   if (comp.registryDependencies.length) {
-    lines.push(`- **Registry Dependencies**: ${comp.registryDependencies.map((d) => `\`${d}\``).join(', ')}`)
+    lines.push(`- Registry dependencies: ${comp.registryDependencies.map((d) => `\`${d}\``).join(', ')}`)
   }
+  lines.push(`- Source: /r/${comp.slug}.json · examples as files: /r/${comp.slug}-demo.json`)
   lines.push('')
+
+  lines.push('## Usage')
+  lines.push('')
+  lines.push('```tsx', examples[0].code, '```', '')
+  if (examples.length > 1) {
+    lines.push('## Examples')
+    lines.push('')
+    for (const ex of examples.slice(1)) {
+      lines.push(`### ${ex.title ?? ex.id}`, '')
+      if (ex.description) lines.push(ex.description, '')
+      lines.push('```tsx', ex.code, '```', '')
+    }
+  }
 
   if (E.whenToUse.length || E.alternatives.length) {
     lines.push('## When to Use & Alternatives')
@@ -1173,49 +1411,13 @@ function renderComponentMarkdown(comp) {
     }
   }
 
-  // API Reference (Base UI style)
+  // Own props per part; inherited props are linked, not copied
   lines.push('## API Reference')
   lines.push('')
-  for (const sec of comp.api.sections) {
-    lines.push(`### ${sec.name}`)
-    if (sec.extends) {
-      lines.push('')
-      lines.push(`Extends: \`${sec.extends}\``)
-    }
-    lines.push('')
-    if (sec.props.length > 0) {
-      lines.push('| Prop | Type | Default | Description |')
-      lines.push('| --- | --- | --- | --- |')
-      for (const p of sec.props) {
-        const nameCell = `\`${p.name}${p.required ? '' : '?'}\``
-        const typeCell = `\`${p.type.replace(/\|/g, '\\|')}\``
-        const defCell = p.defaultValue ? `\`${p.defaultValue.replace(/\|/g, '\\|')}\`` : '—'
-        const descCell = propDescEn(p, `${comp.slug}/${sec.name}`) || '—'
-        lines.push(`| ${nameCell} | ${typeCell} | ${defCell} | ${descCell} |`)
-      }
-    } else {
-      lines.push('Inherits standard Base UI / HTML element props.')
-    }
-    lines.push('')
-  }
-
-  if (comp.api.helperInterfaces.length > 0) {
-    lines.push('### Supporting Types')
-    lines.push('')
-    for (const hi of comp.api.helperInterfaces) {
-      lines.push(`#### \`${hi.name}\``)
-      lines.push('')
-      lines.push('| Property | Type | Required |')
-      lines.push('| --- | --- | --- |')
-      for (const p of hi.props) {
-        lines.push(`| \`${p.name}\` | \`${p.type.replace(/\|/g, '\\|')}\` | ${p.required ? 'Yes' : 'No'} |`)
-      }
-      lines.push('')
-    }
-  }
+  lines.push(...renderApi(comp.api, { slug: comp.slug, base: REGISTRY_BASE_URL, propDesc: propDescEn }))
 
   if (E.dataAttributes.length > 0) {
-    lines.push('### Data Attributes (Base UI State)')
+    lines.push('### Data Attributes')
     lines.push('')
     lines.push('| Attribute | Description |')
     lines.push('| --- | --- |')
@@ -1233,13 +1435,6 @@ function renderComponentMarkdown(comp) {
     }
     lines.push('')
   }
-
-  lines.push('## Source Code')
-  lines.push('')
-  lines.push('```tsx')
-  lines.push(comp.sourceCode.trim())
-  lines.push('```')
-  lines.push('')
 
   return lines.join('\n')
 }
@@ -1333,6 +1528,16 @@ npx shadcn@latest add @glaze/auth-login-block @glaze/data-management-block @glaz
 # Install a complete application Page (${pagesApiList.length} available)
 npx shadcn@latest add @glaze/page-mail-desk
 \`\`\`
+
+Every item has its own page with the install command, a working example and every prop: \`/llms/components/<slug>.md\`, \`/llms/cards/<slug>.md\`, \`/llms/blocks/<slug>.md\`, \`/llms/pages/<slug>.md\`.
+
+## 4. Give Your Coding Agent the Rules
+
+\`\`\`bash
+npx shadcn@latest add @glaze/agent-rules
+\`\`\`
+
+This adds \`GLAZE.md\` (lookup order, rules, links) and \`scripts/glaze-check.mjs\` (a checker with no dependencies) to the project. Point your agent at it from \`AGENTS.md\` or \`CLAUDE.md\` with one line, such as \`Read GLAZE.md before writing UI.\`, and have it run \`node scripts/glaze-check.mjs\` after it writes code. The checked rules are listed in [/llms/rules.md](/llms/rules.md).
 `
 fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'getting-started.md'), gettingStartedMd, 'utf8')
 
@@ -1410,6 +1615,17 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - Composite components are composition-only, with shadcn names: the root keeps the plain name (\`Drawer\`, \`Select\`, \`Tooltip\`) and parts are \`DrawerTrigger\`, \`DrawerContent\`, \`DrawerHeader\`, \`DrawerTitle\`, \`DrawerFooter\`, \`SelectTrigger\`, \`SelectItem\`… There are no \`title\` / \`footer\` / \`items\` / \`options\` shortcut props. Glaze-only components (charts, AI, topology, \`SegmentedControl\`, \`StatusPill\`) take data props and also export composable parts.
 - Every part carries \`data-slot="<component>-<part>"\`; style descendants from a parent with \`[&_[data-slot=drawer-footer]]:justify-between\`.
 - Root state props (\`open\`, \`defaultOpen\`, \`onOpenChange\`, \`value\`, \`onValueChange\`, \`disabled\`…) pass straight through to Base UI.
+- Glaze's prop tables list only the props Glaze adds. Each part names what it inherits (a Base UI part, an HTML element, a Recharts or TanStack type) with a link to that library's own page; read it there.
+
+## Data in Cards, Blocks and Pages
+- Blocks and cards take their data through props; do not edit an installed file to change its data. A block renders sample content when given no props. A card renders what you pass: required props are marked in its table, and its page has a working example.
+- Data a block changes itself (rows added or deleted, items reordered, requests approved) comes as three props: \`x\` (controlled), \`defaultX\` (initial value) and \`onXChange(next, eventDetails)\`. Keep it in your own state or store by passing \`x\` and \`onXChange\`; \`eventDetails.cancel()\` rejects a change.
+- Actions that leave a block (submit, send, pay, approve, export) call an \`onXxx\` prop.
+- Pages are templates, not components with a data API: install one, then edit the file. Their sample data sits in constants near the top.
+- The installed source is English. Pass your own copy through props or children for another language.
+
+## Check Your Code
+- \`npx shadcn@latest add @glaze/check\` adds \`scripts/glaze-check.mjs\`. Run \`node scripts/glaze-check.mjs\` after writing UI code; it reports \`file:line\` for Radix API, hard-coded colors, off-scale type, wrong icon imports and the other rules in [/llms/rules.md](/llms/rules.md).
 
 ## 4-Column Dense Bento Grid
 - Use \`<Grid>\` (\`.glaze-grid\`: 4 cols desktop, 2 cols tablet, 1 col mobile, 16px gap, \`grid-auto-flow: row dense\`).
@@ -1595,6 +1811,22 @@ for (const group of SELECTION_GROUPS) {
   selectionGuideLines.push('')
 }
 selectionGuideLines.push(
+  '## Coming From shadcn/ui or Another Library',
+  '',
+  'Names that exist elsewhere but are called something else in Glaze. Anything not listed keeps its shadcn/ui name (`dialog`, `select`, `tabs`, `tooltip` …).',
+  '',
+  '| You are looking for | Use in Glaze | Note |',
+  '| --- | --- | --- |',
+  ...Object.entries(SHADCN_ALIASES).map(([name, entry]) => {
+    const targets = [
+      ...entry.use.map((slug) => `[\`${slug}\`](/llms/components/${slug}.md)`),
+      ...(entry.registry ?? []).map((slug) => `\`@glaze/${slug}\``),
+    ]
+    return `| \`${name}\` | ${targets.join(', ')} | ${entry.note ?? ''} |`
+  }),
+  '',
+)
+selectionGuideLines.push(
   '## Keyboard & Reduced-Motion Runtime Contract',
   '',
   '| Surface | Keyboard Interaction | Reduced Motion & Live Region |',
@@ -1613,14 +1845,14 @@ fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'selection-guide.md'), selectionGuid
 const cardsMdLines = [
   `# Glaze ${cardsApiList.length} Specialized Cards Catalog`,
   '',
-  'Cards are specialized Bento components on the same dimension as UI components. Install any card via `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`.',
+  'One card of the Bento grid each. Install with `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`. The component name links to the card\'s page: a working example and every prop.',
   '',
   '| Code | Component | Registry Name | Size | Domain | Slots / Structure |',
   '| --- | --- | --- | --- | --- | --- |',
 ]
 for (const c of cardsApiList) {
   cardsMdLines.push(
-    `| ${c.code} | \`${c.componentName}\` | \`@glaze/${c.slug}\` | ${c.size.toUpperCase()} | ${c.domain} | ${c.enName} — ${c.slotsEn} |`,
+    `| ${c.code} | [\`${c.componentName}\`](/llms/cards/${c.slug}.md) | \`@glaze/${c.slug}\` | ${c.size.toUpperCase()} | ${c.domain} | ${c.enName} — ${c.slotsEn} |`,
   )
 }
 cardsMdLines.push('')
@@ -1630,14 +1862,14 @@ fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'cards.md'), cardsMdLines.join('\n')
 const blocksMdLines = [
   `# Glaze ${blocksApiList.length} Reusable Business Blocks`,
   '',
-  'Blocks are multi-component composite business sections built on top of Glaze UI primitives and Cards (inspired by shadcn Blocks). View standalone at `/view/blocks/<slug>` or install via `npx shadcn@latest add @glaze/<slug>`.',
+  'A business section each, built from Glaze UI components and cards. Install with `npx shadcn@latest add @glaze/<slug>`; data goes in through props. The export name links to the block\'s page: usage, every prop and the data types.',
   '',
   '| Block | Export | Category | Registry CLI | Description |',
   '| --- | --- | --- | --- | --- |',
 ]
 for (const b of blocksApiList) {
   blocksMdLines.push(
-    `| ${b.enTitle} | \`${b.exportName}\` | ${b.category} | \`npx shadcn@latest add @glaze/${b.slug}\` | ${b.descriptionEn} |`,
+    `| ${b.enTitle} | [\`${b.exportName}\`](/llms/blocks/${b.slug}.md) | ${b.category} | \`npx shadcn@latest add @glaze/${b.slug}\` | ${b.descriptionEn} |`,
   )
 }
 blocksMdLines.push('')
@@ -1720,7 +1952,7 @@ fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'icons.md'), iconsMdLines.join('\n')
 const pagesMdLines = [
   `# Glaze ${pagesApiList.length} Full Application Pages`,
   '',
-  'Each page can be viewed standalone at `/view/pages/<slug>` (outside the docs frame) or installed via shadcn CLI.',
+  'Whole screens. A page is a template: install it, then edit the file. The export name links to the page\'s own page: what it is built from and how to use it.',
   '',
   '| # | Title | Category | Color Mode / Palette | Standalone Route | Registry CLI | Description |',
   '| --- | --- | --- | --- | --- | --- | --- |',
@@ -1728,11 +1960,39 @@ const pagesMdLines = [
 for (const p of pagesApiList) {
   const paletteLabel = `${p.colorMode ?? 'restrained'} / \`${p.palette ?? 'monochrome-pro'}\``
   pagesMdLines.push(
-    `| ${p.index} | ${p.enTitle} (\`${p.exportName}\`) | ${p.category} | ${paletteLabel} | \`/view/pages/${p.slug}\` | \`npx shadcn@latest add @glaze/${p.registryName}\` | ${p.descriptionEn} |`,
+    `| ${p.index} | ${p.enTitle} ([\`${p.exportName}\`](/llms/pages/${p.slug}.md)) | ${p.category} | ${paletteLabel} | \`/view/pages/${p.slug}\` | \`npx shadcn@latest add @glaze/${p.registryName}\` | ${p.descriptionEn} |`,
   )
 }
 pagesMdLines.push('')
 fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'pages.md'), pagesMdLines.join('\n'), 'utf8')
+
+// One page per card, block and page: install, usage, props, what it is built from
+const itemDocCtx = { base: REGISTRY_BASE_URL, propDesc: propDescEn }
+for (const card of cardsApiList) {
+  fs.writeFileSync(
+    path.join(PUBLIC_LLMS_DIR, 'cards', `${card.slug}.md`),
+    renderCardDoc({ ...card, ...itemDocData.cards[card.slug] }, itemDocCtx),
+    'utf8',
+  )
+}
+for (const block of blocksApiList) {
+  fs.writeFileSync(
+    path.join(PUBLIC_LLMS_DIR, 'blocks', `${block.slug}.md`),
+    renderBlockDoc({ ...block, ...itemDocData.blocks[block.slug] }, itemDocCtx),
+    'utf8',
+  )
+}
+for (const page of pagesApiList) {
+  fs.writeFileSync(
+    path.join(PUBLIC_LLMS_DIR, 'pages', `${page.slug}.md`),
+    renderPageDoc({ ...page, ...itemDocData.pages[page.slug] }, itemDocCtx),
+    'utf8',
+  )
+}
+
+// Write rules.md: the rules a script checks, from scripts/rules/rules.mjs
+const rulesMd = renderRulesDoc({ rules: RULES, base: REGISTRY_BASE_URL })
+fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'rules.md'), rulesMd, 'utf8')
 
 // Write color-recipes.md (Multi-tone Bento palette system for AI Agents)
 const colorRecipesMd = `# Glaze Multi-Tone Bento Color Recipes for AI Agents
@@ -1820,6 +2080,7 @@ const compactLines = [
   '',
   '> Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.',
   '> Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.',
+  '> Before using an item, read its page (example and every prop): `/llms/pages/<slug>.md` (the slug without `page-`) | `/llms/blocks/<slug>.md` | `/llms/cards/<slug>.md` | `/llms/components/<slug>.md`.',
   '',
   `## 1. Pages (${pagesApiList.length})`,
   '',
@@ -1890,18 +2151,35 @@ const DOMAIN_SYNONYMS = {
   data: ['table', 'datatable', 'list', 'tree', 'timeline', 'accordion', 'json', 'code'],
   topology: ['graph', 'architecture', 'network', 'node', 'edge', 'diagram'],
 }
-function buildKeywords(slug, category, text) {
-  const tokens = new Set()
-  for (const t of slug.split('-')) if (t.length > 1) tokens.add(t)
+// Every name the alias table points at has to exist: a UI component under `use`, any registry item under `registry`
+{
+  const itemNames = new Set(registryItems.map((item) => item.name))
+  const problems = []
+  for (const [name, entry] of Object.entries(SHADCN_ALIASES)) {
+    if (!Array.isArray(entry.use)) problems.push(`"${name}": "use" must be a list of UI component slugs (may be empty)`)
+    for (const slug of entry.use ?? []) if (!componentCatalogBySlug.has(slug)) problems.push(`"${name}": "${slug}" is not a UI component`)
+    for (const slug of entry.registry ?? []) if (!itemNames.has(slug)) problems.push(`"${name}": "@glaze/${slug}" is not a registry item`)
+    if (!(entry.use ?? []).length && !(entry.registry ?? []).length) problems.push(`"${name}": points at nothing`)
+    if (componentCatalogBySlug.has(name)) problems.push(`"${name}": Glaze has a component with this name, so it needs no alias`)
+  }
+  if (problems.length) throw new Error(`scripts/catalog/shadcn-aliases.json:\n  ${problems.join('\n  ')}`)
+}
+// Words an agent may search by that are not already in the slug or summary: the category, its
+// synonyms, and other libraries' names for the same thing
+const aliasNamesBySlug = new Map()
+for (const [name, entry] of Object.entries(SHADCN_ALIASES)) {
+  for (const slug of [...entry.use, ...(entry.registry ?? [])]) {
+    aliasNamesBySlug.set(slug, [...(aliasNamesBySlug.get(slug) ?? []), name])
+  }
+}
+function buildKeywords(slug, category) {
+  const tokens = new Set(slug.split('-').filter((t) => t.length > 1))
   if (category) tokens.add(category)
   for (const syn of DOMAIN_SYNONYMS[category] ?? []) tokens.add(syn)
-  for (const w of text.toLowerCase().replace(/[^a-z0-9-]+/g, ' ').split(/\s+/)) {
-    if (w.length > 2 && !['the', 'and', 'for', 'with', 'from', 'that', 'this', 'into'].includes(w)) {
-      tokens.add(w)
-    }
-  }
-  return [...tokens].slice(0, 18)
+  for (const name of aliasNamesBySlug.get(slug) ?? []) tokens.add(name)
+  return [...tokens]
 }
+const docUrl = (layer, slug) => `${REGISTRY_BASE_URL}/llms/${layer}/${slug}.md`
 
 const catalogIndexJson = {
   name: SITE_META.name,
@@ -1913,6 +2191,15 @@ const catalogIndexJson = {
     ui: COMPONENTS_CATALOG.length,
   },
   lookupOrder: ['page', 'block', 'card', 'ui'],
+  docs: {
+    page: docUrl('pages', '{slug}'),
+    block: docUrl('blocks', '{slug}'),
+    card: docUrl('cards', '{slug}'),
+    ui: docUrl('components', '{slug}'),
+    rules: `${REGISTRY_BASE_URL}/llms/rules.md`,
+  },
+  // Names from shadcn/ui and other libraries → what to use in Glaze
+  aliases: SHADCN_ALIASES,
   palettes: [
     { id: 'monochrome-pro', mode: 'restrained', accent: 'periwinkle', hero: 'ink', tones: ['accent'], whiteShare: 70 },
     { id: 'mineral-cool', mode: 'harmonious', accent: 'sky', hero: 'sky-dark', tones: ['sky', 'aqua', 'periwinkle'], whiteShare: 55 },
@@ -1931,7 +2218,8 @@ const catalogIndexJson = {
       colorMode: p.colorMode ?? 'restrained',
       palette: p.palette ?? 'monochrome-pro',
       summary: `${p.enTitle} — ${p.descriptionEn}`,
-      keywords: buildKeywords(p.slug, p.category, `${p.enTitle} ${p.descriptionEn}`),
+      keywords: buildKeywords(p.slug, p.category),
+      doc: docUrl('pages', p.slug),
     })),
     ...blocksApiList.map((b) => ({
       layer: 'block',
@@ -1940,7 +2228,8 @@ const catalogIndexJson = {
       exportName: b.exportName,
       category: b.category,
       summary: `${b.enTitle} — ${b.descriptionEn}`,
-      keywords: buildKeywords(b.slug, b.category, `${b.enTitle} ${b.descriptionEn}`),
+      keywords: buildKeywords(b.slug, b.category),
+      doc: docUrl('blocks', b.slug),
     })),
     ...cardsApiList.map((c) => ({
       layer: 'card',
@@ -1951,7 +2240,8 @@ const catalogIndexJson = {
       size: c.size,
       category: c.domain,
       summary: `${c.enName} — ${c.slotsEn}`,
-      keywords: buildKeywords(c.slug, c.domain, `${c.enName} ${c.slotsEn}`),
+      keywords: buildKeywords(c.slug, c.domain),
+      doc: docUrl('cards', c.slug),
     })),
     ...COMPONENTS_CATALOG.map((c) => {
       const desc = componentEn(componentsApiMap[c.slug]).description
@@ -1962,7 +2252,8 @@ const catalogIndexJson = {
         exportName: c.title,
         category: c.category,
         summary: desc,
-        keywords: buildKeywords(c.slug, c.category, `${c.title} ${desc}`),
+        keywords: buildKeywords(c.slug, c.category),
+        doc: docUrl('components', c.slug),
       }
     }),
   ],
@@ -1973,12 +2264,30 @@ fs.writeFileSync(
   'utf8',
 )
 
-// Keep the local Glaze Agent Skill references automatically synchronized with public/llms
-ensureDir(SKILL_REFS_DIR)
+// The Agent Skill is generated too: SKILL.md, its search script and the bundled references
+const SKILL_DIR = path.join(ROOT, 'skills/glaze-ui')
+cleanDir(SKILL_REFS_DIR)
+ensureDir(path.join(SKILL_DIR, 'scripts'))
+const countCategory = (id) => COMPONENTS_CATALOG.filter((c) => c.category === id).length
+fs.writeFileSync(
+  path.join(SKILL_DIR, 'SKILL.md'),
+  renderSkill({
+    counts: COUNTS,
+    base: REGISTRY_BASE_URL,
+    rules: RULES,
+    charts: countCategory('charts'),
+    ai: countCategory('ai'),
+    topology: countCategory('topology'),
+  }),
+  'utf8',
+)
+fs.writeFileSync(path.join(SKILL_DIR, 'scripts/search.mjs'), SKILL_SEARCH_SCRIPT, 'utf8')
+fs.writeFileSync(path.join(SKILL_REFS_DIR, 'catalog-index.json'), JSON.stringify(catalogIndexJson, null, 2) + '\n', 'utf8')
 fs.writeFileSync(path.join(SKILL_REFS_DIR, 'catalog-compact.md'), catalogCompactMd, 'utf8')
 fs.writeFileSync(path.join(SKILL_REFS_DIR, 'selection-guide.md'), selectionGuideMd, 'utf8')
 fs.writeFileSync(path.join(SKILL_REFS_DIR, 'color-recipes.md'), colorRecipesMd, 'utf8')
 fs.writeFileSync(path.join(SKILL_REFS_DIR, 'foundations.md'), foundationsMd, 'utf8')
+fs.writeFileSync(path.join(SKILL_REFS_DIR, 'rules.md'), rulesMd, 'utf8')
 
 // Write public/llms.txt (llmstxt.org standard)
 const llmsTxtLines = [
@@ -1997,6 +2306,8 @@ const llmsTxtLines = [
   `- Full Consolidated AI Reference: \`${REGISTRY_BASE_URL}/llms-full.txt\``,
   '- Install Base Theme & Tokens: `npx shadcn@latest add @glaze/style`',
   '- Install Any Component, Card, Block, or Page: `npx shadcn@latest add @glaze/<name>`',
+  '- Rules File and Checker for Coding Agents: `npx shadcn@latest add @glaze/agent-rules` (adds `GLAZE.md` and `scripts/glaze-check.mjs`)',
+  `- One Page per Item (example + every prop): \`${REGISTRY_BASE_URL}/llms/{components|cards|blocks|pages}/<slug>.md\``,
   '',
   '## Core Documentation',
   '',
@@ -2006,10 +2317,11 @@ const llmsTxtLines = [
   '- [Getting Started & Registry Setup](/llms/getting-started.md): Configure `components.json`, install `@glaze/style`, and wrap providers.',
   '- [Design Foundations & Strict Rules](/llms/foundations.md): Canvas, shadowless cards, radius tiers and pill controls, type scale, accent & Bento color modes, class-driven dark mode, 4-col dense grid, Base UI v1.10 conventions, Typeset for rendered Markdown / AI output, CSS-first motion & accessibility rules.',
   '- [Component Selection Guide & Keyboard Contract](/llms/selection-guide.md): Top-down lookup protocol, intent-to-asset routing, anti-reinvention table, similar component comparisons, plus keyboard & reduced-motion guarantees.',
-  `- [${cardsApiList.length} Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards (\`/cards\`).`,
-  `- [${blocksApiList.length} Reusable Business Blocks](/llms/blocks.md): Composite multi-component business modules (\`/blocks\`).`,
+  `- [${cardsApiList.length} Specialized Cards Catalog](/llms/cards.md): Complete index of S/W/T/L/F Bento cards, each linked to its own page.`,
+  `- [${blocksApiList.length} Reusable Business Blocks](/llms/blocks.md): Business sections that take data through props, each linked to its own page.`,
   '- [Icons](/llms/icons.md): Which icon library to use where, and every Kubai icon name for `<FeatureIcon>` (`/icons`).',
-  `- [${pagesApiList.length} Full Application Pages](/llms/pages.md): End-to-end pages, color modes/palettes, and standalone preview routes (\`/pages\`).`,
+  '- [Rules a Script Checks](/llms/rules.md): The common mistakes as checkable rules, each with a wrong and a right line, and the command that checks them.',
+  `- [${pagesApiList.length} Full Application Pages](/llms/pages.md): Whole-screen templates with their color mode and palette, each linked to its own page.`,
   '',
 ]
 
@@ -2037,6 +2349,9 @@ const llmsFullParts = [
   '---',
   '',
   selectionGuideMd,
+  '---',
+  '',
+  rulesMd,
   '---',
   '',
   pagesMdLines.join('\n'),
@@ -2073,9 +2388,14 @@ for (const meta of COMPONENTS_CATALOG) {
   if (E.keys.length) {
     lines.push(`- Keys: ${E.keys.map((k) => `\`${k.key}\` ${k.desc}`).join(' · ')}`)
   }
+  lines.push('', '```tsx', componentExamples[comp.slug][0].code, '```')
   for (const sec of comp.api.sections) {
+    const links = (sec.inherits ?? []).map((link) => inheritLink(link, REGISTRY_BASE_URL))
+    if (sec.props.length === 0 && links.length) {
+      lines.push(`\n**${sec.name}** takes the props of ${links.join(', ')}.`)
+    }
     if (sec.props.length > 0) {
-      lines.push(`\n**${sec.name} Props:**`)
+      lines.push(`\n**${sec.name} Props**${links.length ? ` (plus those of ${links.join(', ')})` : ''}**:**`)
       for (const p of sec.props) {
         const req = p.required ? ' (required)' : ''
         const def = p.defaultValue ? ` = \`${p.defaultValue.replace(/\s+/g, ' ')}\`` : ''
@@ -2093,30 +2413,100 @@ for (const meta of COMPONENTS_CATALOG) {
 }
 fs.writeFileSync(path.join(ROOT, 'public/llms-full.txt'), llmsFullParts.join('\n'), 'utf8')
 
-// Guard: AI-facing text must be English. Code (fenced blocks, inline code) may quote Chinese UI copy.
+// Links: the docs are read from the registry host (GitHub Raw), where a root-relative `/llms/…`
+// would point at the wrong place. Make every link and quoted path to /llms and /r absolute.
+const walkFiles = (dir) =>
+  fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory() ? walkFiles(path.join(dir, entry.name)) : [path.join(dir, entry.name)],
+  )
+const agentTextFiles = [
+  path.join(ROOT, 'public/llms.txt'),
+  path.join(ROOT, 'public/llms-full.txt'),
+  ...walkFiles(PUBLIC_LLMS_DIR).filter((f) => f.endsWith('.md')),
+  ...walkFiles(path.join(ROOT, 'skills/glaze-ui')).filter((f) => f.endsWith('.md')),
+  path.join(ROOT, agentRulesPath),
+]
+for (const file of agentTextFiles) {
+  const text = fs.readFileSync(file, 'utf8')
+  const fixed = text.replace(/(\]\(|`|: )\/(llms|r)\//g, `$1${REGISTRY_BASE_URL}/$2/`)
+  if (fixed !== text) fs.writeFileSync(file, fixed, 'utf8')
+}
+
+// Guard: everything agents read is English, code included. Chinese may only appear where a
+// dictionary keeps it on purpose (language names) or inside a regular expression.
 {
-  const proseOf = (md) => md.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '')
   const offenders = []
   for (const item of registryItems) {
     for (const field of ['title', 'description']) {
       if (CJK.test(item[field] ?? '')) offenders.push(`registry item ${item.name}.${field}: ${item[field]}`)
     }
   }
-  const llmsFiles = [
-    path.join(ROOT, 'public/llms.txt'),
-    path.join(ROOT, 'public/llms-full.txt'),
-    ...fs.readdirSync(PUBLIC_LLMS_DIR).filter((f) => f.endsWith('.md')).map((f) => path.join(PUBLIC_LLMS_DIR, f)),
-    ...fs.readdirSync(path.join(PUBLIC_LLMS_DIR, 'components')).map((f) => path.join(PUBLIC_LLMS_DIR, 'components', f)),
-  ]
-  for (const file of llmsFiles) {
+  const proseOf = (md) => md.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '')
+  for (const file of agentTextFiles) {
     proseOf(fs.readFileSync(file, 'utf8'))
       .split('\n')
       .forEach((line, i) => {
         if (CJK.test(line)) offenders.push(`${path.relative(ROOT, file)}:${i + 1}: ${line.trim().slice(0, 120)}`)
       })
   }
+  // Links between the docs must resolve to a file this build wrote
+  const known = new Set([
+    ...agentTextFiles.map((f) => path.relative(path.join(ROOT, 'public'), f)),
+    'llms/catalog-index.json',
+    ...registryItems.map((item) => `r/${item.name}.json`),
+    'r/registry.json',
+  ])
+  const linkRe = new RegExp(`${REGISTRY_BASE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/((?:llms|r)/[\\w./-]+?\\.(?:md|json|txt))`, 'g')
+  for (const file of agentTextFiles) {
+    for (const m of fs.readFileSync(file, 'utf8').matchAll(linkRe)) {
+      if (!known.has(m[1])) offenders.push(`${path.relative(ROOT, file)}: link to missing ${m[1]}`)
+    }
+  }
   if (offenders.length) {
-    throw new Error(`Chinese text in AI-facing output (${offenders.length}):\n${offenders.slice(0, 40).join('\n')}`)
+    throw new Error(`Problems in AI-facing output (${offenders.length}):\n${offenders.slice(0, 40).join('\n')}`)
+  }
+}
+
+// Hand-written files that quote the counts, the agent rules or the rule table
+syncCounts(ROOT, COUNTS)
+// The category lists the docs site ships to the browser are the ones in scripts/catalog/site.json
+{
+  const list = (name, items) =>
+    `export const ${name} = [\n${items.map((c) => `  { id: '${c.id}', title: '${c.title}', en: '${c.en}' },`).join('\n')}\n] as const`
+  syncRegions(
+    path.join(ROOT, 'src/docs/data/site.ts'),
+    {
+      categories: [
+        list('COMPONENT_CATEGORIES', COMPONENT_CATEGORIES),
+        list('CARD_DOMAIN_CATEGORIES', CARD_DOMAIN_CATEGORIES),
+        list('BLOCK_CATEGORIES', BLOCK_CATEGORIES),
+        list('PAGE_CATEGORIES', PAGE_CATEGORIES),
+      ].join('\n\n'),
+    },
+    TS_MARKERS,
+  )
+}
+for (const locale of ['zh-CN', 'en']) {
+  syncRegions(path.join(ROOT, 'src/content/docs', locale, 'ai-agent.md'), {
+    'agent-rules': ['````markdown', agentRulesMd.trim(), '````'].join('\n'),
+    'checked-rules': rulesTable(RULES).join('\n'),
+  })
+}
+{
+  const handWritten = [
+    'README.md',
+    'AGENTS.md',
+    'package.json',
+    ...['docs', 'src/content/docs/zh-CN', 'src/content/docs/en'].flatMap((dir) =>
+      fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.md')).map((f) => `${dir}/${f}`),
+    ),
+    'src/docs/i18n/ui.ts',
+  ]
+  const stale = findStaleCounts(ROOT, COUNTS, handWritten)
+  if (stale.length) {
+    throw new Error(
+      `Item counts written by hand are out of date (${stale.length}). Fix the text, or register the place in COUNT_SITES (scripts/build/sync-docs.mjs) so the build keeps it current:\n${stale.join('\n')}`,
+    )
   }
 }
 
@@ -2127,5 +2517,5 @@ console.log(
   `Generated API metadata -> src/docs/generated/{components,cards,blocks,pages}-api.json`,
 )
 console.log(
-  `Generated AI Agent docs -> public/llms.txt, public/llms-full.txt, public/llms/catalog-index.json & ${COMPONENTS_CATALOG.length + 9} markdown files under public/llms/ (+ synced skills/glaze-ui/references/)`,
+  `Generated AI Agent docs -> public/llms.txt, public/llms-full.txt, public/llms/catalog-index.json & ${agentTextFiles.length - 2} markdown files under public/llms/ and skills/glaze-ui/`,
 )

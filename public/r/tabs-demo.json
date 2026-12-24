@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs-demo",
+  "type": "registry:component",
+  "title": "Tabs examples",
+  "description": "Usage examples for Tabs: basic usage; Icons and badges; Controlled; Disabled tab; Vertical tabs and preserved state.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/count-badge",
+    "@glaze/input",
+    "@glaze/style",
+    "@glaze/tabs"
+  ],
+  "categories": [
+    "examples",
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "examples/tabs/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tabs/usage.tsx",
+      "content": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'\n\nexport function Example() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList>\n        <TabsTrigger value=\"overview\">Overview</TabsTrigger>\n        <TabsTrigger value=\"metrics\">Metrics</TabsTrigger>\n        <TabsTrigger value=\"logs\">Logs</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"overview\">Overview content</TabsContent>\n      <TabsContent value=\"metrics\">Metrics content</TabsContent>\n      <TabsContent value=\"logs\">Logs content</TabsContent>\n    </Tabs>\n  )\n}\n"
+    },
+    {
+      "path": "examples/tabs/icons-and-badges.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tabs/icons-and-badges.tsx",
+      "content": "import { ChartLineUpIcon, PulseIcon } from '@phosphor-icons/react'\nimport { CountBadge } from '@/components/ui/count-badge'\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'\n\nexport function Example() {\n  return (\n    <Tabs defaultValue=\"activity\">\n      <TabsList>\n        <TabsTrigger value=\"activity\">\n          <PulseIcon size={15} weight=\"bold\" />\n          <span>Live monitoring</span>\n        </TabsTrigger>\n        <TabsTrigger value=\"alerts\">\n          <ChartLineUpIcon size={15} weight=\"bold\" />\n          <span>Alerts</span>\n          <CountBadge count={3} hue=\"coral\" />\n        </TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"activity\">Live monitoring panel</TabsContent>\n      <TabsContent value=\"alerts\">Alerts panel</TabsContent>\n    </Tabs>\n  )\n}\n"
+    },
+    {
+      "path": "examples/tabs/controlled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tabs/controlled.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'\n\nexport function Example() {\n  const [tab, setTab] = React.useState('overview')\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Button size=\"sm\" onClick={() => setTab('logs')}>View logs</Button>\n      <Tabs value={tab} onValueChange={(v) => setTab(String(v))}>\n        <TabsList>\n          <TabsTrigger value=\"overview\">Overview</TabsTrigger>\n          <TabsTrigger value=\"logs\">Logs</TabsTrigger>\n        </TabsList>\n        <TabsContent value=\"overview\">Overview panel</TabsContent>\n        <TabsContent value=\"logs\">Logs panel</TabsContent>\n      </Tabs>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/tabs/disabled-tab.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tabs/disabled-tab.tsx",
+      "content": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'\n\nexport function Example() {\n  return (\n    <Tabs defaultValue=\"code\">\n      <TabsList>\n        <TabsTrigger value=\"code\">Code</TabsTrigger>\n        <TabsTrigger value=\"docs\">Docs</TabsTrigger>\n        <TabsTrigger value=\"billing\" disabled>Billing (no access)</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"code\">Code content</TabsContent>\n      <TabsContent value=\"docs\">Docs content</TabsContent>\n    </Tabs>\n  )\n}\n"
+    },
+    {
+      "path": "examples/tabs/vertical-and-keep-mounted.tsx",
+      "type": "registry:component",
+      "target": "components/examples/tabs/vertical-and-keep-mounted.tsx",
+      "content": "import { Input } from '@/components/ui/input'\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'\n\nexport function Example() {\n  return (\n    <Tabs defaultValue=\"general\" orientation=\"vertical\" className=\"flex-row gap-4\">\n      <TabsList className=\"flex-col items-stretch rounded-inner\">\n        <TabsTrigger value=\"general\">General</TabsTrigger>\n        <TabsTrigger value=\"network\">Network</TabsTrigger>\n      </TabsList>\n      <div className=\"flex-1\">\n        <TabsContent value=\"general\" keepMounted className=\"mt-0\">\n          <Input placeholder=\"Kept when you switch tabs\" />\n        </TabsContent>\n        <TabsContent value=\"network\" keepMounted className=\"mt-0\">\n          HTTP/3 enabled.\n        </TabsContent>\n      </div>\n    </Tabs>\n  )\n}\n"
+    }
+  ]
+}

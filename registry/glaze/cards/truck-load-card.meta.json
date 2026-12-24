@@ -1,0 +1,13 @@
+{
+  "code": "W75",
+  "componentName": "TruckLoadCard",
+  "name": {
+    "zh": "装车图",
+    "en": "Truck Load"
+  },
+  "slots": {
+    "zh": "车牌与月台 · 车厢托盘位 · 各站托数",
+    "en": "Plate and dock · pallet spaces · pallets per stop"
+  },
+  "domain": "industry"
+}

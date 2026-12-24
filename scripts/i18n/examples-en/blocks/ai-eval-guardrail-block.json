@@ -40,7 +40,7 @@
   "人工复核放行": "Allowed on review",
   "误报率 0.34% · 符合阈值": "0.34% false positives · Within threshold",
   "基准模型评测对比": "Model benchmark",
-  "`${defaultModels.length} 个候选模型 · 安全对齐与推理综合评分`": "`${defaultModels.length} models · Safety and reasoning scores`",
+  "`${models.length} 个候选模型 · 安全对齐与推理综合评分`": "`${models.length} models · Safety and reasoning scores`",
   "高风险触发后的兜底策略": "High-risk fallback",
   "选择命中护栏规则时的线上默认动作": "Default action when a guardrail rule matches",
   "或输入自定义策略说明": "Or describe a custom policy",

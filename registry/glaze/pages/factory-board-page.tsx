@@ -1,11 +1,11 @@
 import * as React from 'react'
-import { BellRinging, CheckCircle, Package } from '@phosphor-icons/react'
+import { BellRingingIcon, CheckCircleIcon, PackageIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { motion, useReducedMotion } from 'motion/react'
 import CpuIcon from 'kubai-icons-react/icons/cpu'
 import EyeIcon from 'kubai-icons-react/icons/eye'
 import ForkliftIcon from 'kubai-icons-react/icons/forklift'
-import PackageIcon from 'kubai-icons-react/icons/package'
+import PackageFeatureIcon from 'kubai-icons-react/icons/package'
 import PrinterIcon from 'kubai-icons-react/icons/printer'
 import RobotArmIcon from 'kubai-icons-react/icons/robot-arm'
 import ScrewdriverIcon from 'kubai-icons-react/icons/screwdriver'
@@ -36,7 +36,7 @@ const STATIONS: Station[] = [
   { id: 'screw', name: '锁附', worker: '柏松', cycle: 28, icon: <ScrewdriverIcon /> },
   { id: 'test', name: '检测', worker: '叶之秋', cycle: 31, icon: <EyeIcon /> },
   { id: 'label', name: '贴标', worker: '乔麦', cycle: 22, icon: <PrinterIcon /> },
-  { id: 'pack', name: '装箱', worker: '龚年', cycle: 25, icon: <PackageIcon /> },
+  { id: 'pack', name: '装箱', worker: '龚年', cycle: 25, icon: <PackageFeatureIcon /> },
 ]
 
 const REASONS = ['缺料', '设备报警', '质量异常']
@@ -67,7 +67,7 @@ function BeltBox({ start, moving }: { start: number; moving: boolean }) {
         moving ? { duration: 32, ease: 'linear', times: [0, 1 - start, 1 - start, 1], repeat: Infinity } : { duration: 0 }
       }
     >
-      <Package weight="fill" className="size-8 sm:size-10" />
+      <PackageIcon weight="fill" className="size-8 sm:size-10" />
     </motion.span>
   )
 }
@@ -170,7 +170,7 @@ export function FactoryBoardPage() {
             const index = STATIONS.findIndex((station) => station.id === call.station)
             return (
               <div key={call.station} className="flex flex-wrap items-center gap-x-5 gap-y-2 bg-glaze-coral-700 px-5 py-3 sm:px-10">
-                <BellRinging weight="fill" className="size-10 shrink-0 animate-pulse motion-reduce:animate-none" aria-hidden />
+                <BellRingingIcon weight="fill" className="size-10 shrink-0 animate-pulse motion-reduce:animate-none" aria-hidden />
                 <span className="text-3xl font-semibold tracking-tight sm:text-4xl">
                   {index + 1} 号 {STATIONS[index]!.name} {call.reason}
                 </span>
@@ -187,7 +187,7 @@ export function FactoryBoardPage() {
           })}
           {!stopped && (
             <div className="flex items-center gap-5 bg-glaze-mint-700 px-5 py-4 text-3xl font-semibold tracking-tight sm:px-10 sm:text-4xl">
-              <CheckCircle weight="fill" className="size-10 shrink-0" aria-hidden />
+              <CheckCircleIcon weight="fill" className="size-10 shrink-0" aria-hidden />
               正常生产
             </div>
           )}
@@ -221,7 +221,7 @@ export function FactoryBoardPage() {
                       <FeatureIcon hue={hue} surface="none" onTone={hue} className="size-20">
                         {station.icon}
                       </FeatureIcon>
-                      <span className="absolute -top-1 -left-1 flex size-11 items-center justify-center rounded-full bg-glaze-n0 text-xl font-bold text-glaze-n900">
+                      <span className="absolute -top-1 -left-1 flex size-11 items-center justify-center rounded-full bg-glaze-n0 text-xl font-semibold text-glaze-n900">
                         {index + 1}
                       </span>
                     </span>

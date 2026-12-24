@@ -7,5 +7,6 @@
   "提交合并请求": "Open pull request",
   "更新接口文档": "Update API docs",
   "部署到预发环境": "Deploy to staging",
-  "部署": "Deploy"
+  "部署": "Deploy",
+  "发布流程迁移": "CI migration"
 }

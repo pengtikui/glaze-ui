@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { ArrowUpRight, Check, LinkSimple, MapPin, Plus, SealCheck } from '@phosphor-icons/react'
+import { ArrowUpRightIcon, CheckIcon, LinkSimpleIcon, MapPinIcon, PlusIcon, SealCheckIcon } from '@phosphor-icons/react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { CopyButton } from '@/components/ui/copy-button'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -66,7 +66,7 @@ export interface SocialHubBannerCardProps extends CardTileProps {
   totalAudience: string
   /** Net growth over the last 30 days */
   audienceDelta?: string
-  /** Share link */
+  /** Link copied by the share button; omit to hide the button */
   profileUrl?: string
   /** 4–8 platform tiles (65 platform presets available) */
   platforms: SocialHubPlatformItem[]
@@ -97,8 +97,8 @@ export function SocialHubBannerCard({
   bio,
   avatarSrc,
   initials,
-  avatarHue = 'periwinkle',
-  verified = true,
+  avatarHue = 'accent',
+  verified = false,
   location,
   tags = [],
   status = 'normal',
@@ -121,7 +121,6 @@ export function SocialHubBannerCard({
   const [followedMap, setFollowedMap] = React.useState<Record<string, boolean>>({})
   const [activeCategory, setActiveCategory] = React.useState<'all' | SocialPlatformCategory>('all')
   const theme = TILE_THEMES[tone]
-  const shareUrl = profileUrl ?? `https://example.com/${handle.replace(/^@/, '')}`
 
   const availableCategories = React.useMemo(() => {
     const set = new Set<SocialPlatformCategory>()
@@ -164,38 +163,38 @@ export function SocialHubBannerCard({
           <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
           <div className="flex min-w-0 flex-col gap-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-glaze-display text-[22px] leading-tight font-semibold">{name}</span>
+              <span className="font-glaze-display text-xl leading-tight font-semibold">{name}</span>
               {verified && (
-                <SealCheck
+                <SealCheckIcon
                   size={18}
                   weight="fill"
                   style={{ color: theme.dark ? theme.ink : HUE_PALETTES.sky[500] }}
                 />
               )}
-              <span className="font-glaze-mono text-[12px]" style={{ color: theme.soft }}>
+              <span className="font-glaze-mono text-xs" style={{ color: theme.soft }}>
                 {handle}
               </span>
               <StatusPill status={status} size="sm">{statusLabel}</StatusPill>
             </div>
 
-            <p className="m-0 max-w-2xl text-[14px] leading-relaxed" style={{ color: theme.soft }}>
+            <p className="m-0 max-w-2xl text-sm leading-relaxed" style={{ color: theme.soft }}>
               {bio}
             </p>
 
             <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
               {location && (
                 <span
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-medium"
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium"
                   style={{ backgroundColor: surfaceBg, color: theme.soft }}
                 >
-                  <MapPin size={14} weight="fill" />
+                  <MapPinIcon size={14} weight="fill" />
                   <span>{location}</span>
                 </span>
               )}
               {tags.slice(0, 4).map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
+                  className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
                   style={{ backgroundColor: surfaceBg, color: theme.ink }}
                 >
                   {tag}
@@ -210,15 +209,15 @@ export function SocialHubBannerCard({
             className="flex items-baseline gap-2 rounded-inner px-4 py-2.5"
             style={{ backgroundColor: surfaceBg }}
           >
-            <span className="text-[12px] font-semibold" style={{ color: theme.soft }}>
+            <span className="text-xs font-medium" style={{ color: theme.soft }}>
               全网粉丝
             </span>
-            <span className="font-glaze-display text-[22px] leading-none font-semibold tabular-nums">
+            <span className="font-glaze-display text-xl leading-none font-semibold tabular-nums">
               {totalAudience}
             </span>
             {audienceDelta && (
               <span
-                className="rounded-full px-2 py-0.5 font-glaze-mono text-[12px] font-semibold"
+                className="rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium"
                 style={{
                   backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
                   color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
@@ -234,25 +233,28 @@ export function SocialHubBannerCard({
               type="button"
               onClick={handleFollowAll}
               aria-pressed={followingAll}
-              className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+              className={`glaze-hit-area inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-4 text-sm font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
               style={{
                 backgroundColor: followingAll ? surfaceBg : theme.ink,
                 color: followingAll ? theme.ink : theme.onInk,
               }}
             >
-              {followingAll ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
+              {followingAll ? <CheckIcon size={14} weight="bold" /> : <PlusIcon size={14} weight="bold" />}
               <span>{followingAll ? '已关注' : '全部关注'}</span>
             </button>
 
-            <CopyButton
-              value={shareUrl}
-              label="分享"
-              icon={<LinkSimple size={14} weight="bold" />}
-              onCopied={onShare}
-              size="md"
-              className="h-10 gap-1.5 px-4 text-[14px]"
-              style={{ backgroundColor: surfaceBg, color: theme.ink }}
-            />
+            {profileUrl && (
+              <CopyButton
+                value={profileUrl}
+                onCopied={onShare}
+                size="md"
+                className="h-10 gap-1.5 px-4 text-sm"
+                style={{ backgroundColor: surfaceBg, color: theme.ink }}
+              >
+                <LinkSimpleIcon size={14} weight="bold" />
+                分享
+              </CopyButton>
+            )}
           </div>
         </div>
       </div>
@@ -266,7 +268,7 @@ export function SocialHubBannerCard({
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className="cursor-pointer rounded-full px-3 py-1 text-[12px] font-semibold transition-colors glaze-focus"
+                className="cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors glaze-focus"
                 style={{
                   backgroundColor: active
                     ? theme.ink
@@ -320,9 +322,9 @@ export function SocialHubBannerCard({
                 <div className="flex min-w-0 items-center gap-2.5">
                   <SocialPlatformBadge platform={item.platform} size="md" />
                   <div className="min-w-0">
-                    <div className="truncate text-[14px] font-bold">{displayName}</div>
+                    <div className="truncate text-sm font-semibold">{displayName}</div>
                     <div
-                      className="truncate font-glaze-mono text-[12px]"
+                      className="truncate font-glaze-mono text-xs"
                       style={{ color: theme.dark ? alpha(theme.ink, 68) : palette[700] }}
                     >
                       {item.handle}
@@ -337,7 +339,7 @@ export function SocialHubBannerCard({
                     setFollowedMap((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
                   }}
                   aria-pressed={isFollowed}
-                  className={`inline-flex h-6.5 shrink-0 cursor-pointer items-center gap-0.5 rounded-full px-2.5 text-[12px] font-semibold whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+                  className={`glaze-hit-area inline-flex h-6.5 shrink-0 cursor-pointer items-center gap-0.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
                   style={{
                     backgroundColor: isFollowed
                       ? theme.dark
@@ -353,19 +355,19 @@ export function SocialHubBannerCard({
                       : theme.onInk,
                   }}
                 >
-                  {isFollowed ? <Check size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
+                  {isFollowed ? <CheckIcon size={14} weight="bold" /> : <PlusIcon size={14} weight="bold" />}
                   <span>{isFollowed ? preset.defaultActiveActionLabel : preset.defaultActionLabel}</span>
                 </button>
               </div>
 
               <div className="flex items-end justify-between gap-2">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-glaze-display text-[32px] leading-none font-bold tracking-[-0.02em] tabular-nums">
+                  <span className="font-glaze-display text-3xl leading-none font-bold tracking-tight tabular-nums">
                     {item.followers}
                   </span>
                   {item.delta && (
                     <span
-                      className="font-glaze-mono text-[12px] font-semibold"
+                      className="font-glaze-mono text-xs font-medium"
                       style={{ color: theme.dark ? alpha(theme.ink, 82) : SEMANTIC_TOKENS.normal.ink }}
                     >
                       {item.delta}
@@ -375,7 +377,7 @@ export function SocialHubBannerCard({
 
                 {item.status && item.statusText && (
                   <span
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-semibold"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium"
                     style={{
                       backgroundColor: theme.dark ? alpha(theme.ink, 14) : glass(0.82),
                       color: theme.dark ? theme.ink : (statusObj?.ink ?? palette[700]),
@@ -411,19 +413,19 @@ export function SocialHubBannerCard({
         >
           <div className="flex min-w-0 items-center gap-3">
             <span
-              className="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+              className="shrink-0 rounded-full px-2.5 py-0.5 text-2xs font-medium"
               style={{ backgroundColor: theme.ink, color: theme.onInk }}
             >
               {featured.badge}
             </span>
             <div className="min-w-0">
-              <div className="truncate text-[14px] font-semibold">{featured.title}</div>
-              <div className="truncate text-[12px]" style={{ color: theme.soft }}>
+              <div className="truncate text-sm font-semibold">{featured.title}</div>
+              <div className="truncate text-xs" style={{ color: theme.soft }}>
                 {featured.subtitle}
               </div>
             </div>
           </div>
-          <ArrowUpRight size={16} weight="bold" className="shrink-0" style={{ color: theme.soft }} />
+          <ArrowUpRightIcon size={16} weight="bold" className="shrink-0" style={{ color: theme.soft }} />
         </a>
       )}
     </Tile>

@@ -1,0 +1,13 @@
+{
+  "code": "W68",
+  "componentName": "LiveStreamCard",
+  "name": {
+    "zh": "直播数据",
+    "en": "Live Stream"
+  },
+  "slots": {
+    "zh": "直播时长 · 当前观看人数 · 人数走势 · 点赞与成交",
+    "en": "Time on air · current viewers · viewer trend · likes and sales"
+  },
+  "domain": "social"
+}

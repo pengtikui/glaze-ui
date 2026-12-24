@@ -1,0 +1,33 @@
+{
+  "title": "CountBadge",
+  "cnTitle": "数字角标",
+  "category": "labels",
+  "kind": "primitive",
+  "description": {
+    "zh": "显示数量的小徽标。",
+    "en": "Compact badge for displaying numeric counts."
+  },
+  "parts": [
+    "CountBadge"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "菜单项、标签页或消息入口旁展示未读数与条目数",
+      "en": "Display unread counts or item totals next to menu items, tabs, or inbox triggers"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "status-pill",
+      "zh": "表达状态文字而非纯数字",
+      "en": "Text-based status labels rather than bare numbers"
+    },
+    {
+      "slug": "rolling-number",
+      "zh": "大号 KPI 数字变化时需要平滑滚动过渡",
+      "en": "Smooth animated transitions for large KPI values"
+    }
+  ]
+}

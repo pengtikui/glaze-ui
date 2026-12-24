@@ -1,0 +1,13 @@
+{
+  "code": "T5",
+  "componentName": "LeaderboardCard",
+  "name": {
+    "zh": "排行榜",
+    "en": "Leaderboard"
+  },
+  "slots": {
+    "zh": "名次徽章 · 头像 · 得分",
+    "en": "Rank badges · avatars · scores"
+  },
+  "domain": "workspace"
+}

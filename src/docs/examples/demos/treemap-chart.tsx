@@ -151,7 +151,28 @@ export function Example() {
       render: () => (
         <TreemapChart drilldown data={BUDGET_TREE} valueFormatter={(v) => `¥${v} 万`} />
       ),
-      code: `import { TreemapChart } from '@/components/ui/treemap-chart'
+      code: `import { TreemapChart, type TreemapNode } from '@/components/ui/treemap-chart'
+
+const data: TreemapNode[] = [
+  {
+    name: '研发',
+    hue: 'accent',
+    children: [
+      { name: '人力', size: 420 },
+      { name: '云资源', size: 180 },
+      { name: '工具', size: 60 },
+    ],
+  },
+  {
+    name: '市场',
+    hue: 'aqua',
+    children: [
+      { name: '投放', size: 260 },
+      { name: '活动', size: 90 },
+    ],
+  },
+  { name: '行政', hue: 'peach', children: [{ name: '房租', size: 150 }, { name: '差旅', size: 50 }] },
+]
 
 export function Example() {
   return (

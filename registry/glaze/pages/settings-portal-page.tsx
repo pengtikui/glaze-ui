@@ -1,12 +1,12 @@
 import * as React from 'react'
 import {
-  ClockCounterClockwise,
-  CreditCard,
-  Key,
-  Plugs,
-  ShieldCheck,
-  SlidersHorizontal,
-  UsersThree,
+  ClockCounterClockwiseIcon,
+  CreditCardIcon,
+  KeyIcon,
+  PlugsIcon,
+  ShieldCheckIcon,
+  SlidersHorizontalIcon,
+  UsersThreeIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { AuditLogBlock } from '@/components/blocks/audit-log-block'
@@ -28,13 +28,13 @@ const NAV_ITEMS: {
   label: string
   icon: React.ComponentType<{ size?: number; weight?: 'regular' | 'fill' }>
 }[] = [
-  { id: 'account', label: '账户与安全', icon: SlidersHorizontal },
-  { id: 'team', label: '团队成员', icon: UsersThree },
-  { id: 'roles', label: '角色权限', icon: ShieldCheck },
-  { id: 'billing', label: '订阅与账单', icon: CreditCard },
-  { id: 'api', label: 'API 与 Webhook', icon: Key },
-  { id: 'integrations', label: '第三方集成', icon: Plugs },
-  { id: 'audit', label: '审计日志', icon: ClockCounterClockwise },
+  { id: 'account', label: '账户与安全', icon: SlidersHorizontalIcon },
+  { id: 'team', label: '团队成员', icon: UsersThreeIcon },
+  { id: 'roles', label: '角色权限', icon: ShieldCheckIcon },
+  { id: 'billing', label: '订阅与账单', icon: CreditCardIcon },
+  { id: 'api', label: 'API 与 Webhook', icon: KeyIcon },
+  { id: 'integrations', label: '第三方集成', icon: PlugsIcon },
+  { id: 'audit', label: '审计日志', icon: ClockCounterClockwiseIcon },
 ]
 
 export function SettingsPortalPage() {
@@ -67,7 +67,7 @@ export function SettingsPortalPage() {
                     type="button"
                     onClick={() => setSection(item.id)}
                     className={cn(
-                      'flex h-10 w-full cursor-pointer items-center gap-3 rounded-control border-0 px-3 text-left transition-colors',
+                      'glaze-hit-area flex h-10 w-full cursor-pointer items-center gap-3 rounded-control border-0 px-3 text-left transition-colors',
                       active
                         ? 'bg-glaze-accent-100 text-glaze-accent-900'
                         : 'bg-transparent text-glaze-n900 hover:bg-glaze-n25',

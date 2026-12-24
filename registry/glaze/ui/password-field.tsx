@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { PasswordFieldPreview as BasePasswordField } from '@base-ui/react/password-field'
-import { ArrowFatLineUp, Eye, EyeSlash } from '@phosphor-icons/react'
+import { ArrowFatLineUpIcon, EyeIcon, EyeSlashIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL } from '@/lib/motion'
 
@@ -113,7 +113,7 @@ export function PasswordFieldCapsLock({
       {capsLock &&
         (children ?? (
           <>
-            <ArrowFatLineUp size={14} weight="bold" className="shrink-0" />
+            <ArrowFatLineUpIcon size={14} weight="bold" className="shrink-0" />
             大写锁定已开启
           </>
         ))}
@@ -142,10 +142,10 @@ export function PasswordFieldToggle({
       {children ?? (
         <>
           <PasswordFieldToggleIndicator match="off">
-            <Eye size={15} />
+            <EyeIcon size={15} />
           </PasswordFieldToggleIndicator>
           <PasswordFieldToggleIndicator match="on">
-            <EyeSlash size={15} />
+            <EyeSlashIcon size={15} />
           </PasswordFieldToggleIndicator>
         </>
       )}

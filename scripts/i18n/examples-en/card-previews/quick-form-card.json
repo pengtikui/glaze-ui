@@ -1,3 +1,6 @@
 {
-  "工单已提交": "Ticket submitted"
+  "工单已提交": "Ticket submitted",
+  "线上告警": "Production alert",
+  "需求变更": "Change request",
+  "权限申请": "Access request"
 }

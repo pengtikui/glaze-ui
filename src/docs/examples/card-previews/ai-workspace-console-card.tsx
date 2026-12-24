@@ -16,6 +16,8 @@ const preview: CardPreview = () => (
       },
     ]}
     defaultPath="src/api/rate-limit.ts"
+    terminalCommand="pnpm run typecheck && pnpm test"
+    terminalOutput={'✓ 0 TypeScript diagnostics\n✓ 42/42 assertions passed in 1.18s'}
     files={{
       'src/api/orders.ts': {
         path: 'src/api/orders.ts',

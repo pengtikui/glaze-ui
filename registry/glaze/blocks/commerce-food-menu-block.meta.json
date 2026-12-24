@@ -1,0 +1,27 @@
+{
+  "exportName": "CommerceFoodMenuBlock",
+  "title": {
+    "zh": "点餐",
+    "en": "Food Menu"
+  },
+  "category": "commerce",
+  "tone": "coral",
+  "description": {
+    "zh": "分类菜单与已点清单。",
+    "en": "Dishes by category with a running order."
+  },
+  "highlights": [
+    {
+      "zh": "分类上显示已点数量",
+      "en": "Item counts on each category"
+    },
+    {
+      "zh": "菜单与清单共用加减器",
+      "en": "Steppers shared by the menu and the order"
+    },
+    {
+      "zh": "售罄菜品不可加入",
+      "en": "Sold-out dishes cannot be added"
+    }
+  ]
+}

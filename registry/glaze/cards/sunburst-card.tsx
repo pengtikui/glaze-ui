@@ -5,11 +5,13 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES } from '@/lib/tokens'
 
 export interface SunburstCardProps extends CardTileProps {
+  /** Heading above the group list */
   title: string
   /** Groups on the inner ring; `children` go on the ring around it */
   data: SunburstNode[]
   /** Caption below the total */
   totalLabel?: string
+  /** Formats the total in the center, the listed child values and chart values */
   valueFormatter?: (value: number) => string
 }
 

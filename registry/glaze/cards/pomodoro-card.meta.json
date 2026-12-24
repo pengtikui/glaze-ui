@@ -1,0 +1,13 @@
+{
+  "code": "W18",
+  "componentName": "PomodoroCard",
+  "name": {
+    "zh": "番茄钟",
+    "en": "Pomodoro Timer"
+  },
+  "slots": {
+    "zh": "可运行倒计时 · 开始/重置",
+    "en": "Live countdown timer · start/reset controls"
+  },
+  "domain": "life"
+}

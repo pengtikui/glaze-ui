@@ -13,20 +13,26 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
 export interface AiPlanQueueCardProps extends CardTileProps {
-  planTitle?: string
+  /** Title of the plan */
+  planTitle: string
+  /** Line under the plan title; omit to hide it */
   planDescription?: string
+  /** Steps of the plan in order, each with its status */
   steps: AiPlanStepItem[]
+  /** Tasks waiting in the queue below the plan; hidden when empty */
   queueItems?: AiQueueTask[]
+  /** Color of the plan progress */
   hue?: Hue
+  /** Card background */
   tone?: TileTone
 }
 
 export function AiPlanQueueCard({
-  planTitle = '发布流程迁移',
+  planTitle,
   planDescription,
   steps,
   queueItems = [],
-  hue = 'periwinkle',
+  hue = 'accent',
   tone = 'white',
   size = 't',
   className,

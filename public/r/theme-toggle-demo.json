@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle-demo",
+  "type": "registry:component",
+  "title": "ThemeToggle examples",
+  "description": "Usage examples for ThemeToggle: basic usage; Segmented style; Custom control; Scoped theme; Compact size and change callback.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/status-pill",
+    "@glaze/style",
+    "@glaze/theme",
+    "@glaze/theme-toggle"
+  ],
+  "categories": [
+    "examples",
+    "actions"
+  ],
+  "files": [
+    {
+      "path": "examples/theme-toggle/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/theme-toggle/usage.tsx",
+      "content": "import { ThemeToggle } from '@/components/ui/theme-toggle'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-5\">\n      <ThemeToggle />\n      <ThemeToggle variant=\"segmented\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/theme-toggle/segmented-labels.tsx",
+      "type": "registry:component",
+      "target": "components/examples/theme-toggle/segmented-labels.tsx",
+      "content": "import { ThemeToggle } from '@/components/ui/theme-toggle'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <ThemeToggle variant=\"segmented\" showLabels />\n      <ThemeToggle variant=\"segmented\" size=\"sm\" showLabels />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/theme-toggle/use-theme.tsx",
+      "type": "registry:component",
+      "target": "components/examples/theme-toggle/use-theme.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { useTheme } from '@/lib/theme'\n\nexport function Example() {\n  const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme()\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <StatusPill status=\"info\">{`Preference ${theme} · resolved ${resolvedTheme}`}</StatusPill>\n      <div className=\"flex items-center gap-2\">\n        <Button size=\"sm\" onClick={toggleTheme}>Toggle theme</Button>\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => setTheme('system')}>\n          Use system\n        </Button>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/theme-toggle/scoped.tsx",
+      "type": "registry:component",
+      "target": "components/examples/theme-toggle/scoped.tsx",
+      "content": "import { Button } from '@/components/ui/button'\n\nexport function Example() {\n  return (\n    <div className=\"grid grid-cols-2 gap-3\">\n      {(['light', 'dark'] as const).map((mode) => (\n        <div key={mode} className={`${mode} rounded-tile bg-glaze-canvas p-4 text-glaze-n900`}>\n          <div className=\"rounded-inner bg-glaze-n0 p-3.5\">\n            <Button size=\"sm\">Pay</Button>\n            <Button size=\"sm\" variant=\"soft\">View</Button>\n          </div>\n        </div>\n      ))}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/theme-toggle/sizes-and-callback.tsx",
+      "type": "registry:component",
+      "target": "components/examples/theme-toggle/sizes-and-callback.tsx",
+      "content": "import * as React from 'react'\nimport { ThemeToggle } from '@/components/ui/theme-toggle'\n\nexport function Example() {\n  const [lastPicked, setLastPicked] = React.useState<string | null>(null)\n  return (\n    <div className=\"flex items-center gap-4\">\n      <ThemeToggle size=\"sm\" onThemeChange={setLastPicked} />\n      <ThemeToggle variant=\"segmented\" size=\"sm\" onThemeChange={setLastPicked} />\n      {lastPicked && <span className=\"text-xs text-glaze-n600\">{lastPicked}</span>}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

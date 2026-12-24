@@ -1,0 +1,13 @@
+{
+  "code": "L11",
+  "componentName": "GalleryShowcaseCard",
+  "name": {
+    "zh": "相册与作品集",
+    "en": "Gallery Showcase"
+  },
+  "slots": {
+    "zh": "2×2 相册色块或交互式设计作品画廊",
+    "en": "2×2 media tiles or interactive portfolio gallery"
+  },
+  "domain": "social"
+}

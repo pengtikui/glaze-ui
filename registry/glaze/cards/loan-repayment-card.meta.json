@@ -1,0 +1,13 @@
+{
+  "code": "W67",
+  "componentName": "LoanRepaymentCard",
+  "name": {
+    "zh": "贷款还款",
+    "en": "Loan Repayment"
+  },
+  "slots": {
+    "zh": "剩余本金 · 已还期数 · 下期应还 · 提前还款",
+    "en": "Principal left · installments paid · next payment · repay early"
+  },
+  "domain": "finance"
+}

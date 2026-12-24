@@ -1,0 +1,27 @@
+{
+  "exportName": "SiteFooterBlock",
+  "title": {
+    "zh": "网站页脚",
+    "en": "Site Footer"
+  },
+  "category": "site",
+  "tone": "ink",
+  "description": {
+    "zh": "深色页脚，底部是通栏品牌字。",
+    "en": "Dark footer with the brand name across the bottom."
+  },
+  "highlights": [
+    {
+      "zh": "邮件订阅与格式校验",
+      "en": "Newsletter sign-up with validation"
+    },
+    {
+      "zh": "语言切换",
+      "en": "Language picker"
+    },
+    {
+      "zh": "社交账号入口",
+      "en": "Links to social accounts"
+    }
+  ]
+}

@@ -2,17 +2,535 @@
 
 > Zoomable, pannable topology canvas with automatic layout and upstream/downstream highlighting.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/topology-canvas`
+- Import from: `@/components/ui/topology-canvas`
+- Exports: `TopologyCanvas`
+- npm dependencies: `@xyflow/react`, `cn`
+- Registry dependencies: `@glaze/style`, `@glaze/tokens`, `@glaze/topology`, `@glaze/topology-edge`, `@glaze/topology-group`, `@glaze/topology-node`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/topology-canvas.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/topology-canvas-demo.json
 
-```bash
-npx shadcn@latest add @glaze/topology-canvas
+## Usage
+
+```tsx
+import * as React from 'react'
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import { TopologyLegend } from '@/components/ui/topology-controls'
+import type { TopologyFlowEdge, TopologyFlowNode, TopologySelection } from '@/lib/topology'
+
+const nodes: TopologyFlowNode[] = [
+  {
+    id: 'g-prod',
+    type: 'topologyGroup',
+    position: { x: 290, y: 20 },
+    style: { width: 516, height: 274 },
+    data: { label: 'VPC Production · AZ-A', subtitle: '10.20.1.0/24', kind: 'vpc', badge: 'VPC', hue: 'accent', summary: '3 nodes online' },
+  },
+  {
+    id: 'n-gw',
+    type: 'topologyNode',
+    position: { x: 20, y: 112 },
+    data: {
+      label: 'API Gateway',
+      subtitle: '10.20.0.10 · TLS 1.3',
+      kind: 'gateway',
+      tone: 'ink',
+      hue: 'sky',
+      status: 'normal',
+      badge: 'HA ×2',
+      metrics: [{ label: 'QPS', value: '12.4k' }, { label: 'P99', value: '14ms' }],
+      series: [11, 12, 13, 14, 15, 13, 14, 15, 14, 13, 14, 14],
+      seriesLabel: 'Gateway P99 latency',
+      seriesUnit: 'ms',
+    },
+  },
+  {
+    id: 'n-api',
+    type: 'topologyNode',
+    parentId: 'g-prod',
+    extent: 'parent',
+    position: { x: 20, y: 92 },
+    data: {
+      label: 'Order Service',
+      subtitle: 'k8s · 8 pods',
+      kind: 'service',
+      hue: 'accent',
+      status: 'warning',
+      statusLabel: 'High latency',
+      badge: 'v4.2',
+      metrics: [{ label: 'CPU', value: '74%', status: 'warning' }, { label: 'P95', value: '62ms', status: 'warning' }],
+      series: [42, 46, 51, 54, 59, 61, 65, 62, 63, 60, 61, 62],
+      seriesLabel: 'P95 latency',
+      seriesUnit: 'ms',
+      events: [{ id: 'ev1', time: '14:22:10', message: 'Connection pool above 80%, auto-scaling started', status: 'warning' }],
+    },
+  },
+  {
+    id: 'n-redis',
+    type: 'topologyNode',
+    parentId: 'g-prod',
+    extent: 'parent',
+    position: { x: 274, y: 54 },
+    data: {
+      label: 'Redis Cluster',
+      subtitle: '6 shards · 0.4ms',
+      kind: 'cache',
+      hue: 'rose',
+      status: 'normal',
+      metrics: [{ label: 'Hit rate', value: '98.4%' }, { label: 'Memory', value: '52%' }],
+    },
+  },
+  {
+    id: 'n-pg',
+    type: 'topologyNode',
+    parentId: 'g-prod',
+    extent: 'parent',
+    position: { x: 274, y: 164 },
+    data: {
+      label: 'PostgreSQL Primary',
+      subtitle: '16vCPU · NVMe',
+      kind: 'database',
+      hue: 'peach',
+      status: 'normal',
+      metrics: [{ label: 'IOPS', value: '12.1k' }, { label: 'Connections', value: '284/500' }],
+    },
+  },
+]
+
+const edges: TopologyFlowEdge[] = [
+  {
+    id: 'e-gw-api',
+    source: 'n-gw',
+    target: 'n-api',
+    type: 'topologyEdge',
+    data: { label: 'gRPC · 62ms', protocol: 'gRPC mTLS', bandwidth: '4.8k rps', latency: '62ms', status: 'warning' },
+  },
+  {
+    id: 'e-api-redis',
+    source: 'n-api',
+    target: 'n-redis',
+    type: 'topologyEdge',
+    data: { label: '0.4ms', protocol: 'RESP TLS', bandwidth: '16k ops/s', latency: '0.4ms', status: 'normal' },
+  },
+  {
+    id: 'e-api-pg',
+    source: 'n-api',
+    target: 'n-pg',
+    type: 'topologyEdge',
+    data: { label: 'SQL · 11ms', protocol: 'PG SSL', bandwidth: '2.4k qps', latency: '11ms', status: 'normal' },
+  },
+]
+
+export function Example() {
+  const [selection, setSelection] = React.useState<TopologySelection | null>({
+    type: 'node',
+    id: 'n-api',
+  })
+  return (
+    <div className="h-[340px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas
+        nodes={nodes}
+        edges={edges}
+        density="compact"
+        selection={selection}
+        onSelectionChange={setSelection}
+      >
+        <TopologyLegend position="top-left" />
+      </TopologyCanvas>
+    </div>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/topology-canvas.json`
-- **Import Path**: `@/components/ui/topology-canvas`
-- **Exports**: `TopologyCanvas`
-- **NPM Dependencies**: `@xyflow/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`, `@glaze/tokens`, `@glaze/topology`, `@glaze/topology-edge`, `@glaze/topology-group`, `@glaze/topology-node`
+## Examples
+
+### Collapsible groups
+
+```tsx
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import {
+  TopologyToolbar,
+  TopologyToolbarCollapseToggle,
+  TopologyToolbarSeparator,
+  TopologyToolbarZoom,
+} from '@/components/ui/topology-controls'
+import type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'
+
+// The canvas lays the graph out itself, so the positions are placeholders
+const nodes: TopologyFlowNode[] = [
+  { id: 'o-app', type: 'topologyGroup', position: { x: 0, y: 0 }, data: { label: 'App tier', subtitle: '10.20.1.0/24', kind: 'subnet', hue: 'accent' } },
+  { id: 'o-data', type: 'topologyGroup', position: { x: 0, y: 0 }, data: { label: 'Data tier', subtitle: '10.20.3.0/24', kind: 'subnet', hue: 'peach' } },
+  { id: 'o-gw', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'API Gateway', subtitle: '10.20.0.10', kind: 'gateway', hue: 'sky' } },
+  { id: 'o-order', type: 'topologyNode', parentId: 'o-app', position: { x: 0, y: 0 }, data: { label: 'Order service', subtitle: '8 instances', kind: 'service', status: 'warning', alerts: 3 } },
+  { id: 'o-stock', type: 'topologyNode', parentId: 'o-app', position: { x: 0, y: 0 }, data: { label: 'Inventory service', subtitle: '4 instances', kind: 'service', hue: 'mint' } },
+  { id: 'o-pg', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Orders DB', subtitle: 'PostgreSQL 16', kind: 'database' } },
+  { id: 'o-redis', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Inventory cache', subtitle: 'Redis · 6 shards', kind: 'cache' } },
+  { id: 'o-mq', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Order events', subtitle: 'Kafka · 24 partitions', kind: 'queue' } },
+  { id: 'o-pay', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Payment providers', subtitle: 'Stripe · PayPal', kind: 'external' } },
+]
+
+const edges: TopologyFlowEdge[] = [
+  { id: 'oe-1', source: 'o-gw', target: 'o-order', type: 'topologyEdge', data: { label: '62ms', status: 'warning' } },
+  { id: 'oe-2', source: 'o-gw', target: 'o-stock', type: 'topologyEdge', data: { label: '8ms' } },
+  { id: 'oe-3', source: 'o-order', target: 'o-pg', type: 'topologyEdge', data: { label: '11ms' } },
+  { id: 'oe-4', source: 'o-stock', target: 'o-redis', type: 'topologyEdge', data: { label: '0.4ms' } },
+  { id: 'oe-5', source: 'o-order', target: 'o-mq', type: 'topologyEdge', data: { label: '4.6k/s', dashed: true } },
+  { id: 'oe-6', source: 'o-order', target: 'o-pay', type: 'topologyEdge', data: { label: 'Callback', bidirectional: true } },
+]
+
+export function Example() {
+  return (
+    <div className="h-[380px] w-full overflow-hidden rounded-inner">
+      <TopologyCanvas
+        nodes={nodes}
+        edges={edges}
+        density="compact"
+        defaultCollapsedGroupIds={['o-data']}
+      >
+        <TopologyToolbar position="bottom-right">
+          <TopologyToolbarCollapseToggle />
+          <TopologyToolbarSeparator />
+          <TopologyToolbarZoom />
+        </TopologyToolbar>
+      </TopologyCanvas>
+    </div>
+  )
+}
+```
+
+### Highlight path between nodes
+
+```tsx
+import * as React from 'react'
+import { SegmentedControl } from '@/components/ui/segmented-control'
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import { findTopologyPath, type TopologyFlowEdge, type TopologyFlowNode } from '@/lib/topology'
+
+// The canvas lays the graph out itself, so the positions are placeholders
+const nodes: TopologyFlowNode[] = [
+  { id: 'o-app', type: 'topologyGroup', position: { x: 0, y: 0 }, data: { label: 'App tier', subtitle: '10.20.1.0/24', kind: 'subnet', hue: 'accent' } },
+  { id: 'o-data', type: 'topologyGroup', position: { x: 0, y: 0 }, data: { label: 'Data tier', subtitle: '10.20.3.0/24', kind: 'subnet', hue: 'peach' } },
+  { id: 'o-gw', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'API Gateway', subtitle: '10.20.0.10', kind: 'gateway', hue: 'sky' } },
+  { id: 'o-order', type: 'topologyNode', parentId: 'o-app', position: { x: 0, y: 0 }, data: { label: 'Order service', subtitle: '8 instances', kind: 'service', status: 'warning', alerts: 3 } },
+  { id: 'o-stock', type: 'topologyNode', parentId: 'o-app', position: { x: 0, y: 0 }, data: { label: 'Inventory service', subtitle: '4 instances', kind: 'service', hue: 'mint' } },
+  { id: 'o-pg', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Orders DB', subtitle: 'PostgreSQL 16', kind: 'database' } },
+  { id: 'o-redis', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Inventory cache', subtitle: 'Redis · 6 shards', kind: 'cache' } },
+  { id: 'o-mq', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Order events', subtitle: 'Kafka · 24 partitions', kind: 'queue' } },
+  { id: 'o-pay', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Payment providers', subtitle: 'Stripe · PayPal', kind: 'external' } },
+]
+
+const edges: TopologyFlowEdge[] = [
+  { id: 'oe-1', source: 'o-gw', target: 'o-order', type: 'topologyEdge', data: { label: '62ms', status: 'warning' } },
+  { id: 'oe-2', source: 'o-gw', target: 'o-stock', type: 'topologyEdge', data: { label: '8ms' } },
+  { id: 'oe-3', source: 'o-order', target: 'o-pg', type: 'topologyEdge', data: { label: '11ms' } },
+  { id: 'oe-4', source: 'o-stock', target: 'o-redis', type: 'topologyEdge', data: { label: '0.4ms' } },
+  { id: 'oe-5', source: 'o-order', target: 'o-mq', type: 'topologyEdge', data: { label: '4.6k/s', dashed: true } },
+  { id: 'oe-6', source: 'o-order', target: 'o-pay', type: 'topologyEdge', data: { label: 'Callback', bidirectional: true } },
+]
+
+const targets = [
+  { value: 'o-redis', label: 'Inventory cache' },
+  { value: 'o-mq', label: 'Order events' },
+  { value: 'o-pay', label: 'Payment providers' },
+]
+
+export function Example() {
+  const [target, setTarget] = React.useState('o-redis')
+  // Path with the fewest hops; returns null when unreachable and nothing is highlighted
+  const path = React.useMemo(() => findTopologyPath(edges, 'o-gw', target), [target])
+
+  return (
+    <div className="flex w-full flex-col items-start gap-3">
+      <SegmentedControl size="sm" value={target} onValueChange={setTarget} options={targets} />
+      <div className="h-[360px] w-full overflow-hidden rounded-inner">
+        <TopologyCanvas
+          nodes={nodes}
+          edges={edges}
+          density="compact"
+          highlight={path}
+          traceOnSelect={false}
+        />
+      </div>
+    </div>
+  )
+}
+```
+
+### Fault impact radius
+
+Downstream nodes are marked as faulted when all upstreams fail, or degraded when alternate upstreams remain healthy.
+
+```tsx
+import * as React from 'react'
+import { Button } from '@/components/ui/button'
+import { StatusPill } from '@/components/ui/status-pill'
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import { computeFaultImpact, type TopologyFlowEdge, type TopologyFlowNode } from '@/lib/topology'
+
+// The canvas lays the graph out itself, so the positions are placeholders
+const nodes: TopologyFlowNode[] = [
+  { id: 'o-app', type: 'topologyGroup', position: { x: 0, y: 0 }, data: { label: 'App tier', subtitle: '10.20.1.0/24', kind: 'subnet', hue: 'accent' } },
+  { id: 'o-data', type: 'topologyGroup', position: { x: 0, y: 0 }, data: { label: 'Data tier', subtitle: '10.20.3.0/24', kind: 'subnet', hue: 'peach' } },
+  { id: 'o-gw', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'API Gateway', subtitle: '10.20.0.10', kind: 'gateway', hue: 'sky' } },
+  { id: 'o-order', type: 'topologyNode', parentId: 'o-app', position: { x: 0, y: 0 }, data: { label: 'Order service', subtitle: '8 instances', kind: 'service', status: 'warning', alerts: 3 } },
+  { id: 'o-stock', type: 'topologyNode', parentId: 'o-app', position: { x: 0, y: 0 }, data: { label: 'Inventory service', subtitle: '4 instances', kind: 'service', hue: 'mint' } },
+  { id: 'o-pg', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Orders DB', subtitle: 'PostgreSQL 16', kind: 'database' } },
+  { id: 'o-redis', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Inventory cache', subtitle: 'Redis · 6 shards', kind: 'cache' } },
+  { id: 'o-mq', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Order events', subtitle: 'Kafka · 24 partitions', kind: 'queue' } },
+  { id: 'o-pay', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Payment providers', subtitle: 'Stripe · PayPal', kind: 'external' } },
+]
+
+const edges: TopologyFlowEdge[] = [
+  { id: 'oe-1', source: 'o-gw', target: 'o-order', type: 'topologyEdge', data: { label: '62ms', status: 'warning' } },
+  { id: 'oe-2', source: 'o-gw', target: 'o-stock', type: 'topologyEdge', data: { label: '8ms' } },
+  { id: 'oe-3', source: 'o-order', target: 'o-pg', type: 'topologyEdge', data: { label: '11ms' } },
+  { id: 'oe-4', source: 'o-stock', target: 'o-redis', type: 'topologyEdge', data: { label: '0.4ms' } },
+  { id: 'oe-5', source: 'o-order', target: 'o-mq', type: 'topologyEdge', data: { label: '4.6k/s', dashed: true } },
+  { id: 'oe-6', source: 'o-order', target: 'o-pay', type: 'topologyEdge', data: { label: 'Callback', bidirectional: true } },
+]
+
+export function Example() {
+  const [failed, setFailed] = React.useState(false)
+  const impact = React.useMemo(
+    () => computeFaultImpact(nodes, edges, failed ? ['o-order'] : []),
+    [failed],
+  )
+
+  return (
+    <div className="flex w-full flex-col items-start gap-3">
+      <div className="flex items-center gap-3">
+        <Button
+          size="sm"
+          variant={failed ? 'secondary' : 'danger'}
+          onClick={() => setFailed((v) => !v)}
+        >
+          {failed ? 'Restore' : 'Fail order service'}
+        </Button>
+        {failed && (
+          <StatusPill status="error" size="sm">
+            Affects {impact.impactedCount} downstream nodes
+          </StatusPill>
+        )}
+      </div>
+      <div className="h-[360px] w-full overflow-hidden rounded-inner">
+        <TopologyCanvas
+          nodes={nodes}
+          edges={edges}
+          density="compact"
+          nodeStatusOverrides={impact.nodeStatuses}
+          edgeStatusOverrides={impact.edgeStatuses}
+        />
+      </div>
+    </div>
+  )
+}
+```
+
+### Trace direction
+
+traceDirection controls whether clicking a node highlights upstream, downstream, or both directions.
+
+```tsx
+import * as React from 'react'
+import { SegmentedControl } from '@/components/ui/segmented-control'
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import type { TopologyFlowEdge, TopologyFlowNode, TopologySelection } from '@/lib/topology'
+
+// The canvas lays the graph out itself, so the positions are placeholders
+const nodes: TopologyFlowNode[] = [
+  { id: 'o-app', type: 'topologyGroup', position: { x: 0, y: 0 }, data: { label: 'App tier', subtitle: '10.20.1.0/24', kind: 'subnet', hue: 'accent' } },
+  { id: 'o-data', type: 'topologyGroup', position: { x: 0, y: 0 }, data: { label: 'Data tier', subtitle: '10.20.3.0/24', kind: 'subnet', hue: 'peach' } },
+  { id: 'o-gw', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'API Gateway', subtitle: '10.20.0.10', kind: 'gateway', hue: 'sky' } },
+  { id: 'o-order', type: 'topologyNode', parentId: 'o-app', position: { x: 0, y: 0 }, data: { label: 'Order service', subtitle: '8 instances', kind: 'service', status: 'warning', alerts: 3 } },
+  { id: 'o-stock', type: 'topologyNode', parentId: 'o-app', position: { x: 0, y: 0 }, data: { label: 'Inventory service', subtitle: '4 instances', kind: 'service', hue: 'mint' } },
+  { id: 'o-pg', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Orders DB', subtitle: 'PostgreSQL 16', kind: 'database' } },
+  { id: 'o-redis', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Inventory cache', subtitle: 'Redis · 6 shards', kind: 'cache' } },
+  { id: 'o-mq', type: 'topologyNode', parentId: 'o-data', position: { x: 0, y: 0 }, data: { label: 'Order events', subtitle: 'Kafka · 24 partitions', kind: 'queue' } },
+  { id: 'o-pay', type: 'topologyNode', position: { x: 0, y: 0 }, data: { label: 'Payment providers', subtitle: 'Stripe · PayPal', kind: 'external' } },
+]
+
+const edges: TopologyFlowEdge[] = [
+  { id: 'oe-1', source: 'o-gw', target: 'o-order', type: 'topologyEdge', data: { label: '62ms', status: 'warning' } },
+  { id: 'oe-2', source: 'o-gw', target: 'o-stock', type: 'topologyEdge', data: { label: '8ms' } },
+  { id: 'oe-3', source: 'o-order', target: 'o-pg', type: 'topologyEdge', data: { label: '11ms' } },
+  { id: 'oe-4', source: 'o-stock', target: 'o-redis', type: 'topologyEdge', data: { label: '0.4ms' } },
+  { id: 'oe-5', source: 'o-order', target: 'o-mq', type: 'topologyEdge', data: { label: '4.6k/s', dashed: true } },
+  { id: 'oe-6', source: 'o-order', target: 'o-pay', type: 'topologyEdge', data: { label: 'Callback', bidirectional: true } },
+]
+
+export function Example() {
+  const [traceDirection, setTraceDirection] = React.useState<'both' | 'upstream' | 'downstream'>('downstream')
+  const [selection, setSelection] = React.useState<TopologySelection | null>({ type: 'node', id: 'o-order' })
+
+  return (
+    <div className="flex w-full flex-col items-start gap-3">
+      <SegmentedControl
+        size="sm"
+        value={traceDirection}
+        onValueChange={setTraceDirection}
+        options={[
+          { value: 'both', label: 'Both ways' },
+          { value: 'upstream', label: 'Upstream' },
+          { value: 'downstream', label: 'Downstream' },
+        ]}
+      />
+      <div className="h-[340px] w-full overflow-hidden rounded-inner">
+        <TopologyCanvas
+          nodes={nodes}
+          edges={edges}
+          density="compact"
+          traceDirection={traceDirection}
+          selection={selection}
+          onSelectionChange={setSelection}
+        />
+      </div>
+    </div>
+  )
+}
+```
+
+### Layout algorithm, gridless transparent surface, and dragging
+
+Switch layout via layoutOptions.algorithm; use surface="transparent" and showGrid={false} inside a white Tile, and enable node dragging with draggable.
+
+```tsx
+import * as React from 'react'
+import { SegmentedControl } from '@/components/ui/segmented-control'
+import { Tile } from '@/components/ui/tile'
+import { TopologyCanvas } from '@/components/ui/topology-canvas'
+import type { TopologyFlowEdge, TopologyFlowNode } from '@/lib/topology'
+
+const nodes: TopologyFlowNode[] = [
+  {
+    id: 'g-prod',
+    type: 'topologyGroup',
+    position: { x: 290, y: 20 },
+    style: { width: 516, height: 274 },
+    data: { label: 'VPC Production · AZ-A', subtitle: '10.20.1.0/24', kind: 'vpc', badge: 'VPC', hue: 'accent', summary: '3 nodes online' },
+  },
+  {
+    id: 'n-gw',
+    type: 'topologyNode',
+    position: { x: 20, y: 112 },
+    data: {
+      label: 'API Gateway',
+      subtitle: '10.20.0.10 · TLS 1.3',
+      kind: 'gateway',
+      tone: 'ink',
+      hue: 'sky',
+      status: 'normal',
+      badge: 'HA ×2',
+      metrics: [{ label: 'QPS', value: '12.4k' }, { label: 'P99', value: '14ms' }],
+      series: [11, 12, 13, 14, 15, 13, 14, 15, 14, 13, 14, 14],
+      seriesLabel: 'Gateway P99 latency',
+      seriesUnit: 'ms',
+    },
+  },
+  {
+    id: 'n-api',
+    type: 'topologyNode',
+    parentId: 'g-prod',
+    extent: 'parent',
+    position: { x: 20, y: 92 },
+    data: {
+      label: 'Order Service',
+      subtitle: 'k8s · 8 pods',
+      kind: 'service',
+      hue: 'accent',
+      status: 'warning',
+      statusLabel: 'High latency',
+      badge: 'v4.2',
+      metrics: [{ label: 'CPU', value: '74%', status: 'warning' }, { label: 'P95', value: '62ms', status: 'warning' }],
+      series: [42, 46, 51, 54, 59, 61, 65, 62, 63, 60, 61, 62],
+      seriesLabel: 'P95 latency',
+      seriesUnit: 'ms',
+      events: [{ id: 'ev1', time: '14:22:10', message: 'Connection pool above 80%, auto-scaling started', status: 'warning' }],
+    },
+  },
+  {
+    id: 'n-redis',
+    type: 'topologyNode',
+    parentId: 'g-prod',
+    extent: 'parent',
+    position: { x: 274, y: 54 },
+    data: {
+      label: 'Redis Cluster',
+      subtitle: '6 shards · 0.4ms',
+      kind: 'cache',
+      hue: 'rose',
+      status: 'normal',
+      metrics: [{ label: 'Hit rate', value: '98.4%' }, { label: 'Memory', value: '52%' }],
+    },
+  },
+  {
+    id: 'n-pg',
+    type: 'topologyNode',
+    parentId: 'g-prod',
+    extent: 'parent',
+    position: { x: 274, y: 164 },
+    data: {
+      label: 'PostgreSQL Primary',
+      subtitle: '16vCPU · NVMe',
+      kind: 'database',
+      hue: 'peach',
+      status: 'normal',
+      metrics: [{ label: 'IOPS', value: '12.1k' }, { label: 'Connections', value: '284/500' }],
+    },
+  },
+]
+
+const edges: TopologyFlowEdge[] = [
+  {
+    id: 'e-gw-api',
+    source: 'n-gw',
+    target: 'n-api',
+    type: 'topologyEdge',
+    data: { label: 'gRPC · 62ms', protocol: 'gRPC mTLS', bandwidth: '4.8k rps', latency: '62ms', status: 'warning' },
+  },
+  {
+    id: 'e-api-redis',
+    source: 'n-api',
+    target: 'n-redis',
+    type: 'topologyEdge',
+    data: { label: '0.4ms', protocol: 'RESP TLS', bandwidth: '16k ops/s', latency: '0.4ms', status: 'normal' },
+  },
+  {
+    id: 'e-api-pg',
+    source: 'n-api',
+    target: 'n-pg',
+    type: 'topologyEdge',
+    data: { label: 'SQL · 11ms', protocol: 'PG SSL', bandwidth: '2.4k qps', latency: '11ms', status: 'normal' },
+  },
+]
+
+export function Example() {
+  const [algorithm, setAlgorithm] = React.useState<'layered' | 'mrtree'>('layered')
+  return (
+    <div className="flex w-full flex-col items-start gap-3">
+      <SegmentedControl
+        size="sm"
+        value={algorithm}
+        onValueChange={setAlgorithm}
+        options={[
+          { value: 'layered', label: 'Layered' },
+          { value: 'mrtree', label: 'Tree (mrtree)' },
+        ]}
+      />
+      <Tile tone="white" className="h-[340px] w-full overflow-hidden p-0">
+        <TopologyCanvas
+          nodes={nodes}
+          edges={edges}
+          density="compact"
+          surface="transparent"
+          showGrid={false}
+          draggable
+          layoutOptions={{ algorithm, rankGap: 72 }}
+          fitViewKey={algorithm}
+        />
+      </Tile>
+    </div>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,8 +538,8 @@ npx shadcn@latest add @glaze/topology-canvas
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [SankeyChart](/llms/components/sankey-chart.md) | Proportional flow volumes between stages rather than interactive node graphs |
-| [TreeView](/llms/components/tree-view.md) | Pure hierarchical lists without a 2D connected canvas |
+| [SankeyChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/sankey-chart.md) | Proportional flow volumes between stages rather than interactive node graphs |
+| [TreeView](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tree-view.md) | Pure hierarchical lists without a 2D connected canvas |
 
 ## Keyboard & Reduced Motion
 
@@ -37,10 +555,7 @@ npx shadcn@latest add @glaze/topology-canvas
 
 ### TopologyCanvas
 
-Extends: `Omit<
-    ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>,
-    'nodes' | 'edges' | 'onSelectionChange'
-  >`
+Also takes the props of [React Flow ReactFlowProps](https://reactflow.dev/api-reference), [TopologyFlowNode](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/topology.json), [TopologyFlowEdge](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/topology.json). Narrowed as `Omit< ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>, 'nodes' \| 'edges' \| 'onSelectionChange' >`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -74,7 +589,7 @@ Extends: `Omit<
 | `edgeTypes?` | `ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['edgeTypes']` | — | Custom edge types, merged with the built-in `topologyEdge`; same names replace the built-in edge |
 | `children?` | `React.ReactNode` | — | Floating overlay children (`TopologyToolbar`, `TopologyLegend`, `TopologyMinimap`, etc.) |
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -84,789 +599,3 @@ Extends: `Omit<
 ### CSS Variables
 
 - `--glaze-canvas`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import {
-  Background,
-  BackgroundVariant,
-  ReactFlow,
-  ReactFlowProvider,
-  useReactFlow,
-  useReactFlowStoreApi,
-  useUpdateNodeInternals,
-  type FitViewOptions,
-  type NodeMouseHandler,
-  type EdgeMouseHandler,
-  type OnNodesChange,
-  type ReactFlowProps,
-} from '@xyflow/react'
-import '@xyflow/react/dist/style.css'
-import { cn } from 'cn'
-import { TopologyEdge } from '@/components/ui/topology-edge'
-import { TopologyGroup } from '@/components/ui/topology-group'
-import { TopologyNode } from '@/components/ui/topology-node'
-import type { Status } from '@/lib/tokens'
-import {
-  TopologyViewContext,
-  collapseTopologyGroups,
-  collectTopologyAncestorIds,
-  collectTopologyDescendantNodes,
-  isTopologyGroupNode,
-  matchTopologyNodes,
-  sortTopologyNodesParentFirst,
-  summarizeTopologyStatus,
-  traceTopologyPath,
-  useTopologyLayout,
-  type TopologyDirection,
-  type TopologyFlowEdge,
-  type TopologyFlowNode,
-  type TopologyHighlight,
-  type TopologyLayoutOptions,
-  type TopologyMeasuredSize,
-  type TopologySelection,
-  type TopologyStatusSummary,
-  type TopologyViewContextValue,
-} from '@/lib/topology'
-
-const GLAZE_NODE_TYPES = {
-  topologyNode: TopologyNode,
-  topologyGroup: TopologyGroup,
-} as const
-
-const GLAZE_EDGE_TYPES = {
-  topologyEdge: TopologyEdge,
-} as const
-
-// In xyflow 13 numeric padding is in pixels; write percentages for proportional padding
-const DEFAULT_FIT_VIEW_OPTIONS: FitViewOptions = {
-  padding: '7%',
-  duration: 280,
-}
-
-export interface TopologyCanvasProps
-  extends Omit<
-    ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>,
-    'nodes' | 'edges' | 'onSelectionChange'
-  > {
-  /** Topology nodes (including optional `topologyGroup` parent containers) */
-  nodes: TopologyFlowNode[]
-  /** Topology links connecting nodes */
-  edges: TopologyFlowEdge[]
-  /** Active layout direction controlling port handle placement */
-  direction?: TopologyDirection
-  /** Toggle animated directional traffic flow on edges */
-  animateFlow?: boolean
-  /** Default visual density for device/service nodes */
-  density?: 'compact' | 'detailed'
-  /** Controlled selection (node or edge) */
-  selection?: TopologySelection | null
-  /** Callback fired when selection changes */
-  onSelectionChange?: (selection: TopologySelection | null) => void
-  /** Automatically trace and highlight upstream/downstream paths on selection */
-  traceOnSelect?: boolean
-  /** Direction of path tracing when an item is selected */
-  traceDirection?: 'both' | 'upstream' | 'downstream'
-  /** Highlights the given nodes and edges and dims the rest; takes precedence over upstream/downstream tracing after selection; accepts the result of `findTopologyPath` directly */
-  highlight?: TopologyHighlight | null
-  /** Pans the viewport to the selected node when it is out of view */
-  focusOnSelect?: boolean
-  /** Shows a collapse button on group headers */
-  collapsibleGroups?: boolean
-  /** Collapsed groups (controlled) */
-  collapsedGroupIds?: string[]
-  /** Groups collapsed initially */
-  defaultCollapsedGroupIds?: string[]
-  /** Fired when a group is collapsed or expanded */
-  onCollapsedGroupIdsChange?: (groupIds: string[]) => void
-  /** Optional search keyword dimming non-matching nodes */
-  searchQuery?: string
-  /** Optional status filter ('all' | Status) dimming non-matching nodes */
-  statusFilter?: 'all' | Status
-  /** External status overrides for nodes (e.g. fault impact simulation) */
-  nodeStatusOverrides?: Map<string, Status>
-  /** External status overrides for edges */
-  edgeStatusOverrides?: Map<string, Status>
-  /** Show subtle Glaze dot grid background */
-  showGrid?: boolean
-  /** Canvas surface mode ('canvas' uses var(--glaze-canvas), 'transparent' blends inside a Tile) */
-  surface?: 'canvas' | 'transparent'
-  /** Allow dragging nodes to adjust layout temporarily */
-  draggable?: boolean
-  /** Automatically compute collision-free compound layout with Eclipse Layout Kernel (`elkjs`) */
-  autoLayout?: boolean
-  /** Fine-grained ELK layout spacing & algorithm options when `autoLayout` is enabled */
-  layoutOptions?: Omit<TopologyLayoutOptions, 'direction' | 'density'>
-  /** Automatically re-fit viewport when `fitViewKey` changes */
-  fitViewKey?: string | number
-  /** Goes on the canvas container; change size, corner radius and background here; the container fills its parent by default */
-  className?: string
-  /** Custom node types, merged with the built-in `topologyNode` and `topologyGroup`; same names replace the built-ins. Auto layout reads each node's rendered size; `width` / `height` can be set as a first-frame estimate */
-  nodeTypes?: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['nodeTypes']
-  /** Custom edge types, merged with the built-in `topologyEdge`; same names replace the built-in edge */
-  edgeTypes?: ReactFlowProps<TopologyFlowNode, TopologyFlowEdge>['edgeTypes']
-  /** Floating overlay children (`TopologyToolbar`, `TopologyLegend`, `TopologyMinimap`, etc.) */
-  children?: React.ReactNode
-}
-
-const EMPTY_IDS: string[] = []
-
-function TopologyCanvasInner({
-  nodes: allNodes,
-  edges: allEdges,
-  direction = 'LR',
-  animateFlow = true,
-  density = 'detailed',
-  selection: controlledSelection,
-  onSelectionChange,
-  traceOnSelect = true,
-  traceDirection = 'both',
-  highlight,
-  focusOnSelect = true,
-  collapsibleGroups = true,
-  collapsedGroupIds: controlledCollapsedIds,
-  defaultCollapsedGroupIds,
-  onCollapsedGroupIdsChange,
-  searchQuery = '',
-  statusFilter = 'all',
-  nodeStatusOverrides,
-  edgeStatusOverrides,
-  showGrid = true,
-  surface = 'canvas',
-  draggable = false,
-  autoLayout = true,
-  layoutOptions,
-  fitViewKey,
-  fitViewOptions,
-  className,
-  nodeTypes,
-  edgeTypes,
-  onNodesChange: externalOnNodesChange,
-  onNodeClick,
-  onEdgeClick,
-  onPaneClick,
-  onKeyDown,
-  children,
-  ...rest
-}: TopologyCanvasProps) {
-  const mergedNodeTypes = React.useMemo(
-    () => (nodeTypes ? { ...GLAZE_NODE_TYPES, ...nodeTypes } : GLAZE_NODE_TYPES),
-    [nodeTypes],
-  )
-  const mergedEdgeTypes = React.useMemo(
-    () => (edgeTypes ? { ...GLAZE_EDGE_TYPES, ...edgeTypes } : GLAZE_EDGE_TYPES),
-    [edgeTypes],
-  )
-  const { fitView, getInternalNode, setCenter } = useReactFlow()
-  const storeApi = useReactFlowStoreApi()
-  const updateNodeInternals = useUpdateNodeInternals()
-
-  const [uncontrolledCollapsedIds, setUncontrolledCollapsedIds] = React.useState<string[]>(
-    defaultCollapsedGroupIds ?? EMPTY_IDS,
-  )
-  const collapsedIds = controlledCollapsedIds ?? uncontrolledCollapsedIds
-  const collapsedKey = collapsibleGroups ? collapsedIds.join('|') : ''
-  const collapsedSet = React.useMemo(
-    () => new Set(collapsedKey ? collapsedKey.split('|') : []),
-    [collapsedKey],
-  )
-
-  // The graph actually shown after collapsing groups: layout, tracing and rendering below are all based on it
-  const {
-    nodes,
-    edges,
-    collapsedInto,
-  } = React.useMemo(
-    () => collapseTopologyGroups(allNodes, allEdges, collapsedSet),
-    [allNodes, allEdges, collapsedSet],
-  )
-
-  const setCollapsedGroupIds = React.useCallback(
-    (next: string[]) => {
-      if (controlledCollapsedIds === undefined) setUncontrolledCollapsedIds(next)
-      onCollapsedGroupIdsChange?.(next)
-    },
-    [controlledCollapsedIds, onCollapsedGroupIdsChange],
-  )
-
-  const leafIds = React.useMemo(
-    () => nodes.filter((n) => !isTopologyGroupNode(n)).map((n) => n.id),
-    [nodes],
-  )
-  const leafIdSet = React.useMemo(() => new Set(leafIds), [leafIds])
-  const allNodeIdSet = React.useMemo(() => new Set(nodes.map((n) => n.id)), [nodes])
-  const leafIdsKey = React.useMemo(() => leafIds.join('|'), [leafIds])
-
-  // Real DOM sizes reported by React Flow's ResizeObserver (all nodes for RF reconciliation,
-  // leaf nodes only fed back into ELK auto-layout).
-  const [measuredById, setMeasuredById] = React.useState<Map<string, TopologyMeasuredSize>>(
-    () => new Map(),
-  )
-  const [leafMeasuredSizes, setLeafMeasuredSizes] = React.useState<
-    Map<string, TopologyMeasuredSize>
-  >(() => new Map())
-  const [dragPositions, setDragPositions] = React.useState<
-    Map<string, { x: number; y: number }>
-  >(() => new Map())
-
-  // Prune stale measurements & drag offsets when the node set changes
-  React.useEffect(() => {
-    setMeasuredById((prev) => {
-      let changed = false
-      for (const id of prev.keys()) {
-        if (!allNodeIdSet.has(id)) {
-          changed = true
-          break
-        }
-      }
-      if (!changed) return prev
-      const next = new Map<string, TopologyMeasuredSize>()
-      for (const [id, size] of prev) {
-        if (allNodeIdSet.has(id)) next.set(id, size)
-      }
-      return next
-    })
-    setLeafMeasuredSizes((prev) => {
-      let changed = false
-      for (const id of prev.keys()) {
-        if (!leafIdSet.has(id)) {
-          changed = true
-          break
-        }
-      }
-      if (!changed) return prev
-      const next = new Map<string, TopologyMeasuredSize>()
-      for (const [id, size] of prev) {
-        if (leafIdSet.has(id)) next.set(id, size)
-      }
-      return next
-    })
-  }, [allNodeIdSet, leafIdSet])
-
-  const {
-    nodes: resolvedNodes,
-    isLayouting,
-    layoutVersion,
-  } = useTopologyLayout(nodes, edges, {
-    enabled: autoLayout,
-    direction,
-    density,
-    measuredSizes: leafMeasuredSizes,
-    ...layoutOptions,
-  })
-
-  // Clear temporary drag offsets whenever a new auto-layout pass completes
-  React.useEffect(() => {
-    if (!autoLayout || layoutVersion === 0) return
-    setDragPositions((prev) => (prev.size === 0 ? prev : new Map()))
-  }, [autoLayout, layoutVersion])
-
-  const allLeafNodesMeasured = React.useMemo(
-    () => leafIds.length === 0 || leafIds.every((id) => leafMeasuredSizes.has(id)),
-    [leafIds, leafMeasuredSizes],
-  )
-
-  // Safety fallback for hidden/0x0/test containers where ResizeObserver may not fire
-  const [measureFallbackReady, setMeasureFallbackReady] = React.useState(false)
-  React.useEffect(() => {
-    if (!autoLayout || allLeafNodesMeasured) {
-      setMeasureFallbackReady(false)
-      return
-    }
-    const timer = window.setTimeout(() => setMeasureFallbackReady(true), 160)
-    return () => window.clearTimeout(timer)
-  }, [autoLayout, allLeafNodesMeasured, leafIdsKey])
-
-  const isLayoutReady =
-    !autoLayout || (layoutVersion > 0 && !isLayouting && (allLeafNodesMeasured || measureFallbackReady))
-
-  const [isRevealed, setIsRevealed] = React.useState(!autoLayout)
-
-  // Controlled node list sent to React Flow: preserves real `measured` boxes + user drag overrides
-  const renderedNodes = React.useMemo(() => {
-    const base = autoLayout ? resolvedNodes : sortTopologyNodesParentFirst(nodes)
-    return base.map((n): TopologyFlowNode => {
-      const measured = measuredById.get(n.id)
-      const dragged = draggable ? dragPositions.get(n.id) : undefined
-      if (!measured && !dragged) return n
-      return {
-        ...n,
-        ...(dragged ? { position: dragged } : {}),
-        ...(measured ? { measured } : {}),
-      }
-    })
-  }, [autoLayout, resolvedNodes, nodes, measuredById, dragPositions, draggable])
-
-  const handleNodesChange: OnNodesChange<TopologyFlowNode> = React.useCallback(
-    (changes) => {
-      const dimChanges = changes.getByType('dimensions')
-      if (dimChanges.length > 0) {
-        setMeasuredById((prev) => {
-          let next: Map<string, TopologyMeasuredSize> | null = null
-          for (const ch of dimChanges) {
-            const w = ch.dimensions?.width
-            const h = ch.dimensions?.height
-            if (!w || !h || w <= 0 || h <= 0) continue
-            const width = Math.ceil(w)
-            const height = Math.ceil(h)
-            const existing = prev.get(ch.id)
-            if (existing && existing.width === width && existing.height === height) continue
-            next ??= new Map(prev)
-            next.set(ch.id, { width, height })
-          }
-          return next ?? prev
-        })
-
-        setLeafMeasuredSizes((prev) => {
-          let next: Map<string, TopologyMeasuredSize> | null = null
-          for (const ch of dimChanges) {
-            if (!leafIdSet.has(ch.id)) continue
-            const w = ch.dimensions?.width
-            const h = ch.dimensions?.height
-            if (!w || !h || w <= 0 || h <= 0) continue
-            const width = Math.ceil(w)
-            const height = Math.ceil(h)
-            const existing = prev.get(ch.id)
-            if (existing && existing.width === width && existing.height === height) continue
-            next ??= new Map(prev)
-            next.set(ch.id, { width, height })
-          }
-          return next ?? prev
-        })
-      }
-
-      if (draggable) {
-        const posChanges = changes.getByType('position')
-        if (posChanges.length > 0) {
-          setDragPositions((prev) => {
-            let next: Map<string, { x: number; y: number }> | null = null
-            for (const ch of posChanges) {
-              if (!ch.position) continue
-              const existing = prev.get(ch.id)
-              if (existing && existing.x === ch.position.x && existing.y === ch.position.y) continue
-              next ??= new Map(prev)
-              next.set(ch.id, ch.position)
-            }
-            return next ?? prev
-          })
-        }
-      }
-
-      externalOnNodesChange?.(changes)
-    },
-    [leafIdSet, draggable, externalOnNodesChange],
-  )
-
-  const [uncontrolledSelection, setUncontrolledSelection] =
-    React.useState<TopologySelection | null>(null)
-
-  const selection =
-    controlledSelection !== undefined ? controlledSelection : uncontrolledSelection
-
-  // Guard against mobile WebKit/Chrome delayed ghost-clicks landing on a node
-  // directly behind a floating TopologyInspector right after it unmounts.
-  const prevSelectionRef = React.useRef<TopologySelection | null>(selection)
-  const lastDismissedAtRef = React.useRef(0)
-  React.useEffect(() => {
-    if (prevSelectionRef.current !== null && selection === null) {
-      lastDismissedAtRef.current = performance.now()
-    }
-    prevSelectionRef.current = selection
-  }, [selection])
-
-  const selectItem = React.useCallback(
-    (next: TopologySelection | null) => {
-      if (next === null && selection !== null) {
-        lastDismissedAtRef.current = performance.now()
-      }
-      if (controlledSelection === undefined) {
-        setUncontrolledSelection(next)
-      }
-      onSelectionChange?.(next)
-    },
-    [controlledSelection, onSelectionChange, selection],
-  )
-
-  const effectiveNodeOverrides = React.useMemo(
-    () => nodeStatusOverrides ?? new Map<string, Status>(),
-    [nodeStatusOverrides],
-  )
-  const effectiveEdgeOverrides = React.useMemo(
-    () => edgeStatusOverrides ?? new Map<string, Status>(),
-    [edgeStatusOverrides],
-  )
-
-  const groupSummaries = React.useMemo(() => {
-    const summaries = new Map<string, TopologyStatusSummary>()
-    for (const n of allNodes) {
-      if (!isTopologyGroupNode(n)) continue
-      summaries.set(
-        n.id,
-        summarizeTopologyStatus(collectTopologyDescendantNodes(n.id, allNodes), effectiveNodeOverrides),
-      )
-    }
-    return summaries
-  }, [allNodes, effectiveNodeOverrides])
-
-  // Highlight priority: search and status filter > externally passed highlight > upstream/downstream tracing after selection
-  const { hasActiveHighlight, highlightedNodeIds, highlightedEdgeIds, matchedNodeIds } =
-    React.useMemo(() => {
-      const hasFilter = searchQuery.trim().length > 0 || statusFilter !== 'all'
-      const allNodeMap = new Map<string, TopologyFlowNode>(allNodes.map((n) => [n.id, n]))
-      // When a node is inside a collapsed group, light up the group standing in for it, and keep all enclosing groups
-      const withContainers = (ids: Iterable<string>) => {
-        const result = new Set<string>()
-        for (const id of ids) {
-          result.add(collapsedInto.get(id) ?? id)
-          for (const ancestorId of collectTopologyAncestorIds(id, allNodeMap)) {
-            result.add(ancestorId)
-          }
-        }
-        return result
-      }
-
-      if (hasFilter) {
-        const matched = matchTopologyNodes(allNodes, {
-          query: searchQuery,
-          status: statusFilter,
-          statusOverrides: effectiveNodeOverrides,
-        })
-        const matchedNodes = withContainers(matched)
-        const matchedEdges = new Set<string>()
-        for (const e of edges) {
-          if (matchedNodes.has(e.source) && matchedNodes.has(e.target)) matchedEdges.add(e.id)
-        }
-        return {
-          hasActiveHighlight: true,
-          highlightedNodeIds: matchedNodes,
-          highlightedEdgeIds: matchedEdges,
-          matchedNodeIds: matched,
-        }
-      }
-
-      if (highlight) {
-        return {
-          hasActiveHighlight: true,
-          highlightedNodeIds: withContainers(highlight.nodeIds),
-          highlightedEdgeIds: new Set(highlight.edgeIds),
-          matchedNodeIds: null,
-        }
-      }
-
-      if (selection && traceOnSelect) {
-        const focus =
-          selection.type === 'node'
-            ? { type: 'node' as const, id: collapsedInto.get(selection.id) ?? selection.id }
-            : selection
-        const traced = traceTopologyPath(nodes, edges, focus, traceDirection)
-        return {
-          hasActiveHighlight: traced.nodeIds.size > 0 || traced.edgeIds.size > 0,
-          highlightedNodeIds: traced.nodeIds,
-          highlightedEdgeIds: traced.edgeIds,
-          matchedNodeIds: null,
-        }
-      }
-
-      return {
-        hasActiveHighlight: false,
-        highlightedNodeIds: new Set<string>(),
-        highlightedEdgeIds: new Set<string>(),
-        matchedNodeIds: null,
-      }
-    }, [
-      allNodes,
-      nodes,
-      edges,
-      collapsedInto,
-      selection,
-      traceOnSelect,
-      traceDirection,
-      highlight,
-      searchQuery,
-      statusFilter,
-      effectiveNodeOverrides,
-    ])
-
-  // Keep React Flow's cached handle coordinates synchronized when layout direction, density,
-  // or ELK positions change (required whenever <Handle position={...} /> switches LR <-> TB).
-  React.useEffect(() => {
-    if (allNodeIdSet.size === 0) return
-    const raf = window.requestAnimationFrame(() => {
-      updateNodeInternals([...allNodeIdSet])
-    })
-    return () => window.cancelAnimationFrame(raf)
-  }, [direction, density, layoutVersion, allNodeIdSet, updateNodeInternals])
-
-  const fitOptionsRef = React.useRef<FitViewOptions>(DEFAULT_FIT_VIEW_OPTIONS)
-  fitOptionsRef.current = fitViewOptions
-    ? { ...DEFAULT_FIT_VIEW_OPTIONS, ...fitViewOptions }
-    : DEFAULT_FIT_VIEW_OPTIONS
-
-  const fitToView = React.useCallback(() => {
-    void fitView(fitOptionsRef.current)
-  }, [fitView])
-
-  // Fit viewport cleanly once measured layout completes (instant on initial reveal, animated later)
-  const hasFittedOnceRef = React.useRef(false)
-  React.useEffect(() => {
-    if (!isLayoutReady) return
-    let raf2 = 0
-    const raf1 = window.requestAnimationFrame(() => {
-      raf2 = window.requestAnimationFrame(() => {
-        const isFirstFit = !hasFittedOnceRef.current
-        hasFittedOnceRef.current = true
-        void fitView(
-          isFirstFit ? { ...fitOptionsRef.current, duration: 0 } : fitOptionsRef.current,
-        )
-        setIsRevealed(true)
-      })
-    })
-    return () => {
-      window.cancelAnimationFrame(raf1)
-      window.cancelAnimationFrame(raf2)
-    }
-  }, [fitViewKey, direction, layoutVersion, isLayoutReady, fitView])
-
-  const collapsedIntoRef = React.useRef(collapsedInto)
-  collapsedIntoRef.current = collapsedInto
-
-  const focusNode = React.useCallback(
-    (nodeId: string) => {
-      const target = getInternalNode(collapsedIntoRef.current.get(nodeId) ?? nodeId)
-      if (!target) return
-      const nodeWidth = target.measured.width ?? target.width ?? 0
-      const nodeHeight = target.measured.height ?? target.height ?? 0
-      const { x, y } = target.internals.positionAbsolute
-      const {
-        transform: [offsetX, offsetY, zoom],
-        width,
-        height,
-      } = storeApi.viewportStore.getState()
-
-      const left = x * zoom + offsetX
-      const top = y * zoom + offsetY
-      const right = left + nodeWidth * zoom
-      const bottom = top + nodeHeight * zoom
-      const margin = 16
-      const fits = nodeWidth * zoom <= width - margin * 2 && nodeHeight * zoom <= height - margin * 2
-      const visible = fits
-        ? left >= margin && top >= margin && right <= width - margin && bottom <= height - margin
-        : right > 0 && bottom > 0 && left < width && top < height
-      if (visible) return
-
-      void setCenter(x + nodeWidth / 2, y + nodeHeight / 2, { zoom, duration: 280 })
-    },
-    [getInternalNode, setCenter, storeApi],
-  )
-
-  const revealRef = React.useRef({ allNodes, collapsedIds, setCollapsedGroupIds })
-  revealRef.current = { allNodes, collapsedIds, setCollapsedGroupIds }
-
-  // A node appears on the canvas only after its group expands; auto layout refits the view, with manual layout the viewport must be moved there explicitly
-  const pendingFocusRef = React.useRef<string | null>(null)
-  React.useEffect(() => {
-    const id = pendingFocusRef.current
-    if (!id || collapsedInto.has(id)) return
-    pendingFocusRef.current = null
-    if (autoLayout) return
-    const raf = window.requestAnimationFrame(() => focusNode(id))
-    return () => window.cancelAnimationFrame(raf)
-  }, [collapsedInto, autoLayout, focusNode])
-
-  // When the selection changes (jump from the details panel, search focus): expand the group if the node is in a collapsed one, and pan to it if it's out of view
-  const focusedSelectionRef = React.useRef(selection)
-  React.useEffect(() => {
-    const prev = focusedSelectionRef.current
-    focusedSelectionRef.current = selection
-    if (!selection || selection.type !== 'node') return
-    if (prev?.type === 'node' && prev.id === selection.id) return
-
-    if (collapsedIntoRef.current.has(selection.id)) {
-      const reveal = revealRef.current
-      const ancestors = new Set(
-        collectTopologyAncestorIds(
-          selection.id,
-          new Map(reveal.allNodes.map((n) => [n.id, n])),
-        ),
-      )
-      pendingFocusRef.current = selection.id
-      reveal.setCollapsedGroupIds(reveal.collapsedIds.filter((id) => !ancestors.has(id)))
-      return
-    }
-
-    if (!focusOnSelect || !isRevealed) return
-    const raf = window.requestAnimationFrame(() => focusNode(selection.id))
-    return () => window.cancelAnimationFrame(raf)
-  }, [selection, focusOnSelect, isRevealed, focusNode])
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    onKeyDown?.(event)
-    if (event.defaultPrevented) return
-
-    if (event.key === 'Escape') {
-      if (selection) selectItem(null)
-      return
-    }
-    if (event.key !== 'Enter' && event.key !== ' ') return
-
-    // Only handle focus on the node or edge itself; buttons inside respond as usual
-    const target = event.target as HTMLElement
-    const id = target.dataset.id
-    if (!id) return
-    const type = target.classList.contains('react-flow__node')
-      ? 'node'
-      : target.classList.contains('react-flow__edge')
-        ? 'edge'
-        : null
-    if (!type) return
-    event.preventDefault()
-    selectItem(selection?.type === type && selection.id === id ? null : { type, id })
-  }
-
-  const handleNodeClick: NodeMouseHandler<TopologyFlowNode> = React.useCallback(
-    (event, node) => {
-      onNodeClick?.(event, node)
-      if (performance.now() - lastDismissedAtRef.current < 360) return
-      selectItem(
-        selection?.type === 'node' && selection.id === node.id
-          ? null
-          : { type: 'node', id: node.id },
-      )
-    },
-    [selectItem, selection, onNodeClick],
-  )
-
-  const handleEdgeClick: EdgeMouseHandler<TopologyFlowEdge> = React.useCallback(
-    (event, edge) => {
-      onEdgeClick?.(event, edge)
-      if (performance.now() - lastDismissedAtRef.current < 360) return
-      selectItem(
-        selection?.type === 'edge' && selection.id === edge.id
-          ? null
-          : { type: 'edge', id: edge.id },
-      )
-    },
-    [selectItem, selection, onEdgeClick],
-  )
-
-  const handlePaneClick = React.useCallback(
-    (event: React.MouseEvent) => {
-      onPaneClick?.(event)
-      if (selection) selectItem(null)
-    },
-    [selection, selectItem, onPaneClick],
-  )
-
-  const ctxValue = React.useMemo<TopologyViewContextValue>(
-    () => ({
-      direction,
-      animateFlow,
-      density,
-      selection,
-      hasActiveHighlight,
-      highlightedNodeIds,
-      highlightedEdgeIds,
-      nodeStatusOverrides: effectiveNodeOverrides,
-      edgeStatusOverrides: effectiveEdgeOverrides,
-      selectItem,
-      matchedNodeIds,
-      collapsedGroupIds: collapsedSet,
-      groupSummaries,
-      collapsibleGroups,
-      setCollapsedGroupIds,
-      focusNode,
-      fitView: fitToView,
-    }),
-    [
-      direction,
-      animateFlow,
-      density,
-      selection,
-      hasActiveHighlight,
-      highlightedNodeIds,
-      highlightedEdgeIds,
-      effectiveNodeOverrides,
-      effectiveEdgeOverrides,
-      selectItem,
-      matchedNodeIds,
-      collapsedSet,
-      groupSummaries,
-      collapsibleGroups,
-      setCollapsedGroupIds,
-      focusNode,
-      fitToView,
-    ],
-  )
-
-  // React Flow derives SVG pattern and description ids from this; the default repeats on every canvas
-  const flowId = React.useId()
-
-  return (
-    <TopologyViewContext.Provider value={ctxValue}>
-      <div
-        data-slot="topology-canvas"
-        data-surface={surface}
-        data-direction={direction}
-        className={cn(
-          'glaze-topology relative h-full w-full overflow-hidden',
-          surface === 'canvas' ? 'bg-glaze-canvas' : 'bg-transparent',
-          className,
-        )}
-      >
-        <ReactFlow<TopologyFlowNode, TopologyFlowEdge>
-          id={flowId}
-          nodes={renderedNodes}
-          edges={edges}
-          nodeTypes={mergedNodeTypes}
-          edgeTypes={mergedEdgeTypes}
-          onNodesChange={handleNodesChange}
-          onNodeClick={handleNodeClick}
-          onEdgeClick={handleEdgeClick}
-          onPaneClick={handlePaneClick}
-          onKeyDown={handleKeyDown}
-          nodesDraggable={draggable}
-          nodesConnectable={false}
-          elementsSelectable
-          deleteKeyCode={null}
-          fitView
-          fitViewOptions={fitOptionsRef.current}
-          minZoom={0.2}
-          maxZoom={1.75}
-          proOptions={{ hideAttribution: true }}
-          className={cn(
-            'transition-opacity duration-150',
-            autoLayout && !isRevealed ? 'opacity-0' : 'opacity-100',
-          )}
-          {...rest}
-        >
-          {showGrid && (
-            <Background
-              id={flowId}
-              variant={BackgroundVariant.Dots}
-              gap={22}
-              size={1.4}
-              color="var(--glaze-n300)"
-            />
-          )}
-          {children}
-        </ReactFlow>
-      </div>
-    </TopologyViewContext.Provider>
-  )
-}
-
-/**
- * Glaze Topology & Architecture Canvas powered by `@xyflow/react`.
- * Wraps `ReactFlowProvider`, Glaze custom node/group/edge types, path-trace highlighting,
- * search/status filtering, and fault-impact overrides.
- */
-export function TopologyCanvas(props: TopologyCanvasProps) {
-  return (
-    <ReactFlowProvider>
-      <TopologyCanvasInner {...props} />
-    </ReactFlowProvider>
-  )
-}
-```

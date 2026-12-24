@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { Drop } from '@phosphor-icons/react'
+import { DropIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
-import { TILE_THEMES, type TileTone } from '@/lib/tokens'
+import { TILE_THEMES } from '@/lib/tokens'
 
 export interface WaterIntakeCardProps extends CardTileProps {
   /** Cups (controlled) */
@@ -18,7 +18,7 @@ export interface WaterIntakeCardProps extends CardTileProps {
 
 export function WaterIntakeCard({
   value: controlledValue,
-  defaultValue = 5,
+  defaultValue = 0,
   goal = 8,
   onValueChange,
   tone = 'sky',
@@ -39,21 +39,21 @@ export function WaterIntakeCard({
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="water-intake-card" {...props}>
       <div className="flex items-center justify-between">
-        <span className="text-[14px] font-medium" style={{ color: theme.soft }}>
+        <span className="text-sm font-medium" style={{ color: theme.soft }}>
           今日饮水
         </span>
-        <Drop size={18} weight="fill" style={{ color: theme.accent }} />
+        <DropIcon size={18} weight="fill" style={{ color: theme.accent }} />
       </div>
       <div className="flex items-baseline gap-1">
-        <span className="font-glaze-display text-[48px] leading-none font-bold tabular-nums">
+        <span className="font-glaze-display text-5xl leading-none font-bold tabular-nums">
           {cups}
         </span>
-        <span className="text-[15px] font-semibold" style={{ color: theme.soft }}>
+        <span className="text-base font-semibold" style={{ color: theme.soft }}>
           / {goal} 杯
         </span>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[12px] whitespace-nowrap tabular-nums" style={{ color: theme.soft }}>
+        <span className="text-xs whitespace-nowrap tabular-nums" style={{ color: theme.soft }}>
           {cups * 250} ml
         </span>
         <Button

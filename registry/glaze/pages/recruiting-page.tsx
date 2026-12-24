@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CalendarPlus } from '@phosphor-icons/react'
+import { CalendarPlusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -285,7 +285,7 @@ export function RecruitingPage() {
                   variant="secondary"
                   onClick={() => toast({ title: '面试已安排', description: `${active.name} · 周四 15:00`, status: 'normal' })}
                 >
-                  <CalendarPlus size={16} />
+                  <CalendarPlusIcon size={16} />
                   约面试
                 </Button>
                 <Button onClick={() => advance(active)}>

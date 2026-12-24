@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CheckCircle, ShieldCheck, ShieldWarning } from '@phosphor-icons/react'
+import { CheckCircleIcon, ShieldCheckIcon, ShieldWarningIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { AiClarifyCard, type AiClarifyOption } from '@/components/cards/ai-clarify-card'
 import { AiGuardrailCard } from '@/components/cards/ai-guardrail-card'
@@ -12,6 +12,7 @@ import { RollingNumber } from '@/components/ui/rolling-number'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 
 export interface AiEvalGuardrailBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -20,18 +21,26 @@ export interface AiEvalGuardrailBlockProps
   /** Optional subtitle (eval run or policy status) */
   subtitle?: string
   /** Eval metric rows for the models under evaluation */
-  defaultModels?: AiModelEvalRow[]
+  models?: AiModelEvalRow[]
   /** Production routing model ID selected by default */
   defaultModelId?: string
   /** Guardrail events awaiting review */
-  defaultGuardrails?: EvalGuardrailItem[]
+  guardrails?: EvalGuardrailItem[]
   /** Clarification options for the eval fallback policy */
   clarifyOptions?: AiClarifyOption[]
+  /** Fallback policy in effect; pass it together with onFallbackPolicyChange to control it */
+  fallbackPolicy?: string
+  /** Fallback policy the block starts with when it manages the choice itself */
+  defaultFallbackPolicy?: string
+  /** Called with the next fallback policy when an option is picked or a custom one is entered */
+  onFallbackPolicyChange?: (policy: string, eventDetails: AiEvalGuardrailBlockChangeEventDetails) => void
   /** Called when the default eval model changes */
   onSelectModel?: (modelId: string) => void
   /** Called when a guardrail event is allowed or blocked */
   onGuardrailDecision?: (payload: { id: string; decision: 'allowed' | 'blocked' }) => void
 }
+
+export type AiEvalGuardrailBlockChangeEventDetails = ChangeEventDetails<'none'>
 
 export interface EvalGuardrailItem {
   /** Unique event ID */
@@ -167,10 +176,13 @@ const VOICE_CAPTIONS: Record<AiVoiceState, string> = {
 export function AiEvalGuardrailBlock({
   title = '模型评测与安全护栏',
   subtitle,
-  defaultModels = DEFAULT_MODELS,
+  models = DEFAULT_MODELS,
   defaultModelId = DEFAULT_MODELS[0].id,
-  defaultGuardrails = DEFAULT_GUARDRAILS,
+  guardrails = DEFAULT_GUARDRAILS,
   clarifyOptions = DEFAULT_CLARIFY_OPTIONS,
+  fallbackPolicy: fallbackPolicyProp,
+  defaultFallbackPolicy = clarifyOptions[0]?.value ?? '',
+  onFallbackPolicyChange,
   onSelectModel,
   onGuardrailDecision,
   className,
@@ -180,14 +192,16 @@ export function AiEvalGuardrailBlock({
   const [selectedModelId, setSelectedModelId] = React.useState(defaultModelId)
   const [decisions, setDecisions] = React.useState<
     Record<string, 'pending' | 'allowed' | 'blocked'>
-  >(() => Object.fromEntries(defaultGuardrails.map((g) => [g.id, 'pending'])))
-  const [fallbackPolicy, setFallbackPolicy] = React.useState<string>(
-    clarifyOptions[0]?.value ?? '',
+  >(() => Object.fromEntries(guardrails.map((g) => [g.id, 'pending'])))
+  const [fallbackPolicy, setFallbackPolicy] = useControllableState<string, AiEvalGuardrailBlockChangeEventDetails>(
+    fallbackPolicyProp,
+    defaultFallbackPolicy,
+    onFallbackPolicyChange,
   )
   const [voiceState, setVoiceState] = React.useState<AiVoiceState>('idle')
 
   const activeModel =
-    defaultModels.find((m) => m.id === selectedModelId) ?? defaultModels[0]
+    models.find((m) => m.id === selectedModelId) ?? models[0]
 
   const pendingCount = Object.values(decisions).filter((v) => v === 'pending').length
   const blockedCount = 18 + Object.values(decisions).filter((v) => v === 'blocked').length
@@ -195,7 +209,7 @@ export function AiEvalGuardrailBlock({
 
   const handleSelectModel = (modelId: string) => {
     setSelectedModelId(modelId)
-    const model = defaultModels.find((m) => m.id === modelId)
+    const model = models.find((m) => m.id === modelId)
     toast({
       title: '默认路由模型已切换',
       description: model ? `${model.name} · 首字 ${model.ttft}` : modelId,
@@ -222,11 +236,11 @@ export function AiEvalGuardrailBlock({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="m-0 font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
             {title}
           </h2>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-[20px] text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">{subtitle}</p>
           )}
         </div>
 
@@ -244,44 +258,44 @@ export function AiEvalGuardrailBlock({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Tile size="s" tone="peach" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-[13px] font-semibold">
+          <div className="flex items-center justify-between text-sm font-semibold">
             <span>待复核告警</span>
-            <ShieldWarning size={18} weight="duotone" />
+            <ShieldWarningIcon size={18} weight="duotone" />
           </div>
           <div>
             <RollingNumber
               value={pendingCount}
-              className="font-glaze-display text-[34px] font-bold"
+              className="font-glaze-display text-4xl font-bold"
             />
-            <div className="mt-1 text-[12px] opacity-75">需确认拦截或放行</div>
+            <div className="mt-1 text-xs opacity-75">需确认拦截或放行</div>
           </div>
         </Tile>
 
         <Tile size="s" tone="coral" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-[13px] font-semibold">
+          <div className="flex items-center justify-between text-sm font-semibold">
             <span>今日拦截风险</span>
-            <ShieldCheck size={18} weight="duotone" />
+            <ShieldCheckIcon size={18} weight="duotone" />
           </div>
           <div>
             <RollingNumber
               value={blockedCount}
-              className="font-glaze-display text-[34px] font-bold"
+              className="font-glaze-display text-4xl font-bold"
             />
-            <div className="mt-1 text-[12px] opacity-75">PII 脱敏与注入阻断累计</div>
+            <div className="mt-1 text-xs opacity-75">PII 脱敏与注入阻断累计</div>
           </div>
         </Tile>
 
         <Tile size="s" tone="mint" className="min-h-34 justify-between">
-          <div className="flex items-center justify-between text-[13px] font-semibold">
+          <div className="flex items-center justify-between text-sm font-semibold">
             <span>人工复核放行</span>
-            <CheckCircle size={18} weight="duotone" />
+            <CheckCircleIcon size={18} weight="duotone" />
           </div>
           <div>
             <RollingNumber
               value={allowedCount}
-              className="font-glaze-display text-[34px] font-bold"
+              className="font-glaze-display text-4xl font-bold"
             />
-            <div className="mt-1 text-[12px] opacity-75">误报率 0.34% · 符合阈值</div>
+            <div className="mt-1 text-xs opacity-75">误报率 0.34% · 符合阈值</div>
           </div>
         </Tile>
       </div>
@@ -290,15 +304,15 @@ export function AiEvalGuardrailBlock({
         size="f"
         tone="white"
         title="基准模型评测对比"
-        subtitle={`${defaultModels.length} 个候选模型 · 安全对齐与推理综合评分`}
-        rows={defaultModels}
+        subtitle={`${models.length} 个候选模型 · 安全对齐与推理综合评分`}
+        rows={models}
         defaultModelId={selectedModelId}
         onSelectDefault={handleSelectModel}
       />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="flex flex-col gap-4 lg:col-span-7">
-          {defaultGuardrails.map((item) => (
+          {guardrails.map((item) => (
             <AiGuardrailCard
               key={item.id}
               size="f"
@@ -328,7 +342,7 @@ export function AiEvalGuardrailBlock({
             value={fallbackPolicy}
             placeholder="或输入自定义策略说明…"
             onValueChange={(next) => {
-              setFallbackPolicy(next)
+              if (!setFallbackPolicy(next, createChangeEventDetails('none'))) return
               toast({ title: '兜底策略已更新', description: next, status: 'normal' })
             }}
             className="min-h-0"

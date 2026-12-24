@@ -1,0 +1,13 @@
+{
+  "code": "W1",
+  "componentName": "AreaTrendCard",
+  "name": {
+    "zh": "面积趋势",
+    "en": "Area Trend"
+  },
+  "slots": {
+    "zh": "单序列或堆叠多序列面积图 · 现值 · 图例",
+    "en": "Single or stacked area chart · current value · legend"
+  },
+  "domain": "charts"
+}

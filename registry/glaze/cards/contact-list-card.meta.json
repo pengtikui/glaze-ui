@@ -1,0 +1,13 @@
+{
+  "code": "T9",
+  "componentName": "ContactListCard",
+  "name": {
+    "zh": "联系人",
+    "en": "Contacts"
+  },
+  "slots": {
+    "zh": "头像 · 角色 · 在线状态点",
+    "en": "Avatars · roles · online status dots"
+  },
+  "domain": "workspace"
+}

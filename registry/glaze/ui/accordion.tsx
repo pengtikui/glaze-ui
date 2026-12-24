@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion'
-import { CaretDown } from '@phosphor-icons/react'
+import { CaretDownIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 
 export function Accordion({ className, ...props }: React.ComponentProps<typeof BaseAccordion.Root>) {
@@ -46,7 +46,7 @@ export function AccordionTrigger({
         {...props}
       >
         {children}
-        <CaretDown
+        <CaretDownIcon
           size={16}
           weight="bold"
           className="shrink-0 text-glaze-n500 transition-[rotate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open:rotate-180"

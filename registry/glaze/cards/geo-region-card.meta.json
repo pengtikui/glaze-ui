@@ -1,0 +1,13 @@
+{
+  "code": "L34",
+  "componentName": "GeoRegionCard",
+  "name": {
+    "zh": "区域分布",
+    "en": "Regional Distribution"
+  },
+  "slots": {
+    "zh": "区域代码徽章 · 比例进度条 · 数值与同比变化",
+    "en": "Region code badges · proportional bars · values and YoY change"
+  },
+  "domain": "charts"
+}

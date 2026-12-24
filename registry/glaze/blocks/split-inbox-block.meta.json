@@ -1,0 +1,27 @@
+{
+  "exportName": "SplitInboxBlock",
+  "title": {
+    "zh": "收件箱",
+    "en": "Resizable Split Inbox Block"
+  },
+  "category": "workspace",
+  "tone": "aqua",
+  "description": {
+    "zh": "左侧邮件列表、右侧正文和回复，宽度可调。",
+    "en": "Resizable split inbox with thread list on the left and message viewer/reply on the right."
+  },
+  "highlights": [
+    {
+      "zh": "可拖拽调整列表与阅读区宽度",
+      "en": "Draggable divider between message list and reading pane"
+    },
+    {
+      "zh": "未读状态即时消红与星标过滤",
+      "en": "Instant unread clearing and starred filtering"
+    },
+    {
+      "zh": "直接嵌入任意协作或客服页面",
+      "en": "Embeds directly into collaboration or support pages"
+    }
+  ]
+}

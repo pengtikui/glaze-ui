@@ -178,7 +178,7 @@ export interface FormProps extends Omit<React.ComponentProps<'form'>, 'onSubmit'
   /** TanStack Form instance created with `useForm()` */
   form?: AnyFormApi
   /** Optional submit event handler invoked alongside `form.handleSubmit()` */
-  onSubmit?: React.FormEventHandler<HTMLFormElement>
+  onSubmit?: React.SubmitEventHandler<HTMLFormElement>
   /** Disable native browser validation popups (defaults to `true` when `form` is provided) */
   noValidate?: boolean
 }
@@ -192,7 +192,7 @@ export function Form({
   children,
   ...props
 }: FormProps) {
-  const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
+  const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = (event) => {
     if (form) {
       event.preventDefault()
       event.stopPropagation()
@@ -203,7 +203,7 @@ export function Form({
     onSubmit?.(event)
   }
 
-  const handleReset: React.FormEventHandler<HTMLFormElement> = (event) => {
+  const handleReset: React.SubmitEventHandler<HTMLFormElement> = (event) => {
     if (form) {
       event.preventDefault()
       form.reset()

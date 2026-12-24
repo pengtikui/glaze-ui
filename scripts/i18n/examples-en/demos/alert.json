@@ -10,7 +10,7 @@
   "重新显示提示": "Show alert again",
   "证书将在 7 天后到期": "certificate expires in 7 days",
   "请尽快完成自动续签检查，避免边缘节点中断。": "Check auto-renewal soon to avoid edge node outages.",
-  "立即续签": "Renew",
+  ">续签</Button>": ">Renew</Button>",
   "归档": "Archive",
   "新版本已就绪": "New version ready",
   "刷新页面即可启用 v2.4 的增量同步引擎。": "Refresh the page to use the v2.4 incremental sync engine.",

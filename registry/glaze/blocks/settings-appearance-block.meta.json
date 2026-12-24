@@ -1,0 +1,27 @@
+{
+  "exportName": "SettingsAppearanceBlock",
+  "title": {
+    "zh": "外观设置",
+    "en": "Appearance Settings"
+  },
+  "category": "settings",
+  "tone": "lilac",
+  "description": {
+    "zh": "主题、主色、密度与字号。",
+    "en": "Theme, accent color, density, and font size."
+  },
+  "highlights": [
+    {
+      "zh": "主题缩略图随主色和密度变化",
+      "en": "Theme thumbnails follow the accent and density"
+    },
+    {
+      "zh": "九种主色",
+      "en": "Nine accent colors"
+    },
+    {
+      "zh": "每次改动都有回调，便于即时生效",
+      "en": "Fires on every change so settings apply at once"
+    }
+  ]
+}

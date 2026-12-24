@@ -1,0 +1,13 @@
+{
+  "code": "T29",
+  "componentName": "CartSummaryCard",
+  "name": {
+    "zh": "购物车",
+    "en": "Cart Summary"
+  },
+  "slots": {
+    "zh": "商品与数量 · 运费 · 合计 · 去结算",
+    "en": "Products and quantities · shipping · total · checkout button"
+  },
+  "domain": "commerce"
+}

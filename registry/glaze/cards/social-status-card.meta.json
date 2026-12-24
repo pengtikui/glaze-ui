@@ -1,0 +1,13 @@
+{
+  "code": "S30",
+  "componentName": "SocialStatusCard",
+  "name": {
+    "zh": "社交状态",
+    "en": "Social Status"
+  },
+  "slots": {
+    "zh": "平台标识 · 状态点 · 正在进行的动态",
+    "en": "Platform badge · status dot · current activity"
+  },
+  "domain": "social"
+}

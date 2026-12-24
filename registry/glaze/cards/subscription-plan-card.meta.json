@@ -1,0 +1,13 @@
+{
+  "code": "W49",
+  "componentName": "SubscriptionPlanCard",
+  "name": {
+    "zh": "当前套餐",
+    "en": "Current Plan"
+  },
+  "slots": {
+    "zh": "套餐版本 · 续费日期 · 席位进度条 · 升级入口",
+    "en": "Plan tier · renewal date · seat usage bar · upgrade action"
+  },
+  "domain": "commerce"
+}

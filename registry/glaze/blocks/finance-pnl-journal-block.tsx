@@ -1,12 +1,12 @@
 import * as React from 'react'
 import {
-  CaretLeft,
-  CaretRight,
-  ChartLineUp,
-  Check,
-  Notebook,
-  Scales,
-  TrendDown,
+  CaretLeftIcon,
+  CaretRightIcon,
+  ChartLineUpIcon,
+  CheckIcon,
+  NotebookIcon,
+  ScalesIcon,
+  TrendDownIcon,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HoldingsCard, type HoldingPosition } from '@/components/cards/holdings-card'
@@ -36,6 +36,8 @@ export interface FinancePnlJournalBlockProps
   onSelectDay?: (day: PnlCalendarDay, monthId: string) => void
   /** Called when a holding is clicked */
   onSelectSymbol?: (symbol: string) => void
+  /** Called with the trimmed note, its day and the month ID when the review note is saved */
+  onSaveNote?: (note: string, day: PnlCalendarDay, monthId: string) => void
 }
 
 export interface PnlJournalMonth {
@@ -79,10 +81,15 @@ export interface PnlJournalMonth {
   positions: HoldingPosition[]
   /** Progress toward the annual return goal */
   goal: {
+    /** Goal name */
     title: string
+    /** Return earned so far */
     saved: number
+    /** Return to reach by the end of the year */
     target: number
+    /** Text for the return needed per month */
     monthlyPlan: string
+    /** Text for the time left */
     eta: string
   }
 }
@@ -301,6 +308,7 @@ export function FinancePnlJournalBlock({
   defaultMonthId,
   onSelectDay,
   onSelectSymbol,
+  onSaveNote,
   className,
   ...props
 }: FinancePnlJournalBlockProps) {
@@ -359,8 +367,10 @@ export function FinancePnlJournalBlock({
   }
 
   const handleSaveNote = () => {
-    if (!noteKey) return
-    setSavedNotes((prev) => ({ ...prev, [noteKey]: draftNote.trim() }))
+    if (!noteKey || !selectedDay) return
+    const note = draftNote.trim()
+    setSavedNotes((prev) => ({ ...prev, [noteKey]: note }))
+    onSaveNote?.(note, selectedDay, activeMonth.id)
     toast({
       title: '复盘笔记已保存',
       description: `${activeMonth.label} ${selectedDay?.day ?? ''} 日`,
@@ -387,10 +397,10 @@ export function FinancePnlJournalBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-bold tracking-[-0.02em] text-glaze-n900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold tracking-tight text-glaze-n900">
             {title}
           </h2>
-          <p className="mt-0.5 mb-0 text-[13px] text-glaze-n600">{resolvedSubtitle}</p>
+          <p className="mt-0.5 mb-0 text-sm text-glaze-n600">{resolvedSubtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -403,7 +413,7 @@ export function FinancePnlJournalBlock({
               onClick={() => switchMonthByOffset(1)}
               className="h-9 w-9"
             >
-              <CaretLeft size={15} weight="bold" />
+              <CaretLeftIcon size={15} weight="bold" />
             </Button>
             <Button
               variant="secondary"
@@ -413,7 +423,7 @@ export function FinancePnlJournalBlock({
               onClick={() => switchMonthByOffset(-1)}
               className="h-9 w-9"
             >
-              <CaretRight size={15} weight="bold" />
+              <CaretRightIcon size={15} weight="bold" />
             </Button>
           </div>
 
@@ -430,13 +440,13 @@ export function FinancePnlJournalBlock({
       <Grid>
         <Tile tone="white" size="s" className="justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[14px] font-medium text-glaze-n600">月度胜率</span>
-            <ChartLineUp size={18} weight="bold" style={{ color: monthTrendColors.ink }} />
+            <span className="text-sm font-medium text-glaze-n600">月度胜率</span>
+            <ChartLineUpIcon size={18} weight="bold" style={{ color: monthTrendColors.ink }} />
           </div>
-          <div className="font-glaze-display text-[42px] leading-none font-bold tracking-[-0.03em] tabular-nums">
+          <div className="font-glaze-display text-4xl leading-none font-bold tracking-tight tabular-nums">
             {activeMonth.winRate}
           </div>
-          <div className="flex items-center justify-between gap-2 text-[12px] font-semibold tabular-nums">
+          <div className="flex items-center justify-between gap-2 text-xs font-medium tabular-nums">
             <span style={{ color: TREND_HUES.up[700] }}>盈 {activeMonth.winDays} 天</span>
             <span style={{ color: TREND_HUES.down[700] }}>亏 {activeMonth.lossDays} 天</span>
           </div>
@@ -444,29 +454,29 @@ export function FinancePnlJournalBlock({
 
         <Tile tone="white" size="s" className="justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[14px] font-medium text-glaze-n600">最大回撤</span>
-            <TrendDown size={18} weight="bold" style={{ color: drawdownColors.ink }} />
+            <span className="text-sm font-medium text-glaze-n600">最大回撤</span>
+            <TrendDownIcon size={18} weight="bold" style={{ color: drawdownColors.ink }} />
           </div>
           <div
-            className="font-glaze-display text-[42px] leading-none font-bold tracking-[-0.03em] tabular-nums"
+            className="font-glaze-display text-4xl leading-none font-bold tracking-tight tabular-nums"
             style={{ color: drawdownColors.ink }}
           >
             {activeMonth.maxDrawdown}
           </div>
-          <span className="truncate text-[12px] text-glaze-n600">
+          <span className="truncate text-xs text-glaze-n600">
             {activeMonth.maxDrawdownNote}
           </span>
         </Tile>
 
         <Tile tone="periwinkle" size="s" className="justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[14px] font-medium text-(--tile-soft)">夏普比率</span>
-            <Scales size={18} weight="duotone" className="text-(--tile-accent)" />
+            <span className="text-sm font-medium text-(--tile-soft)">夏普比率</span>
+            <ScalesIcon size={18} weight="duotone" className="text-(--tile-accent)" />
           </div>
-          <div className="font-glaze-display text-[42px] leading-none font-bold tracking-[-0.03em] tabular-nums">
+          <div className="font-glaze-display text-4xl leading-none font-bold tracking-tight tabular-nums">
             {activeMonth.sharpeRatio}
           </div>
-          <div className="flex items-center justify-between gap-2 text-[12px] font-semibold text-(--tile-soft) tabular-nums">
+          <div className="flex items-center justify-between gap-2 text-xs font-medium text-(--tile-soft) tabular-nums">
             <span>盈亏比 {activeMonth.profitFactor}</span>
             <span>{activeMonth.tradeCount} 笔</span>
           </div>
@@ -511,8 +521,8 @@ export function FinancePnlJournalBlock({
         <Tile tone="white" size="f" className="gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 font-glaze-display text-[17px] font-semibold text-glaze-n900">
-                <Notebook size={18} weight="duotone" className="text-glaze-periwinkle-500" />
+              <span className="inline-flex items-center gap-2 font-glaze-display text-base font-semibold text-glaze-n900">
+                <NotebookIcon size={18} weight="duotone" className="text-glaze-periwinkle-500" />
                 <span>
                   {selectedDay
                     ? `${activeMonth.shortLabel} ${selectedDay.day} 日复盘笔记`
@@ -521,7 +531,7 @@ export function FinancePnlJournalBlock({
               </span>
               {selectedDay && (
                 <span
-                  className="rounded-full px-2.5 py-0.5 font-glaze-mono text-[12px] font-semibold tabular-nums"
+                  className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium tabular-nums"
                   style={{
                     backgroundColor: selectedDayColors.pillBg,
                     color: selectedDayColors.ink,
@@ -531,7 +541,7 @@ export function FinancePnlJournalBlock({
                 </span>
               )}
               {selectedDay?.label && (
-                <span className="text-[12px] text-glaze-n600">{selectedDay.label}</span>
+                <span className="text-xs text-glaze-n600">{selectedDay.label}</span>
               )}
             </div>
 
@@ -542,7 +552,7 @@ export function FinancePnlJournalBlock({
                 </HueTag>
               ))}
               <Button size="sm" onClick={handleSaveNote}>
-                <Check size={14} weight="bold" />
+                <CheckIcon size={14} weight="bold" />
                 <span>保存笔记</span>
               </Button>
             </div>

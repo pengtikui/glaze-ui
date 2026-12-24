@@ -1,0 +1,13 @@
+{
+  "code": "W56",
+  "componentName": "MemberCodeCard",
+  "name": {
+    "zh": "会员码",
+    "en": "Membership Barcode"
+  },
+  "slots": {
+    "zh": "品牌与等级 · 积分 · 条形码",
+    "en": "Brand and level · points · barcode"
+  },
+  "domain": "commerce"
+}

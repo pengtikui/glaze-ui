@@ -1,0 +1,27 @@
+{
+  "exportName": "SettingsAccountBlock",
+  "title": {
+    "zh": "账户设置",
+    "en": "Account & Security Settings"
+  },
+  "category": "settings",
+  "tone": "lilac",
+  "description": {
+    "zh": "个人资料、两步验证和通知设置。",
+    "en": "Account profile, two-factor authentication, and notification preferences."
+  },
+  "highlights": [
+    {
+      "zh": "Tabs 分模块清晰承载设置项",
+      "en": "Tabbed layout separating profile, security, and alerts"
+    },
+    {
+      "zh": "OTPField 交互式绑定 MFA",
+      "en": "Interactive MFA binding powered by OTPField"
+    },
+    {
+      "zh": "集成 QuickSettingsCard 与 AlertDialog",
+      "en": "Integrates QuickSettingsCard and destructive AlertDialog"
+    }
+  ]
+}

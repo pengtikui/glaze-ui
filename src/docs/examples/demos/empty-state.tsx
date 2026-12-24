@@ -1,4 +1,4 @@
-import { Bell } from '@phosphor-icons/react'
+import { BellIcon } from '@phosphor-icons/react'
 import DatabaseIcon from 'kubai-icons-react/icons/database'
 import FolderIcon from 'kubai-icons-react/icons/folder'
 import SparklesIcon from 'kubai-icons-react/icons/sparkles'
@@ -93,14 +93,14 @@ export function Example() {
           </EmptyState>
           <EmptyState size="md" surface="soft">
             <EmptyStateIcon>
-              <Bell weight="duotone" />
+              <BellIcon weight="duotone" />
             </EmptyStateIcon>
             <EmptyStateTitle>暂无告警记录</EmptyStateTitle>
             <EmptyStateDescription>过去 24 小时内各节点运行平稳</EmptyStateDescription>
           </EmptyState>
         </div>
       ),
-      code: `import { Bell } from '@phosphor-icons/react'
+      code: `import { BellIcon } from '@phosphor-icons/react'
 import {
   EmptyState,
   EmptyStateDescription,
@@ -118,7 +118,7 @@ export function Example() {
       </EmptyState>
       <EmptyState size="md" surface="soft">
         <EmptyStateIcon>
-          <Bell weight="duotone" />
+          <BellIcon weight="duotone" />
         </EmptyStateIcon>
         <EmptyStateTitle>暂无告警记录</EmptyStateTitle>
         <EmptyStateDescription>过去 24 小时内各节点运行平稳</EmptyStateDescription>

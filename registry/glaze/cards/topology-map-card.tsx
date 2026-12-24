@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { ArrowsOutSimple, Pulse } from '@phosphor-icons/react'
+import { ArrowsOutSimpleIcon, PulseIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -85,7 +85,7 @@ export function TopologyMapCard({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="m-0 font-glaze-display text-[22px] leading-6.5 font-semibold text-(--tile-ink)">
+            <h3 className="m-0 font-glaze-display text-xl leading-6.5 font-semibold text-(--tile-ink)">
               {title}
             </h3>
             {tag && (
@@ -97,19 +97,19 @@ export function TopologyMapCard({
               {statusLabel}
             </StatusPill>
           </div>
-          {subtitle && <p className="m-0 text-[14px] text-(--tile-soft)">{subtitle}</p>}
+          {subtitle && <p className="m-0 text-sm text-(--tile-soft)">{subtitle}</p>}
         </div>
 
         <div className="flex items-center gap-2">
           {selectedLabel && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-periwinkle-50 px-3 py-1 text-[12px] font-semibold text-glaze-periwinkle-700">
-              <Pulse size={14} weight="bold" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-periwinkle-50 px-3 py-1 text-xs font-medium text-glaze-periwinkle-700">
+              <PulseIcon size={14} weight="bold" />
               <span>已追踪：{selectedLabel}</span>
             </span>
           )}
           {onExpand && (
             <Button size="sm" variant="secondary" onClick={onExpand}>
-              <ArrowsOutSimple size={14} />
+              <ArrowsOutSimpleIcon size={14} />
               <span>全屏</span>
             </Button>
           )}

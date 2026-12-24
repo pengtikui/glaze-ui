@@ -1,0 +1,13 @@
+{
+  "code": "T31",
+  "componentName": "SplitBillCard",
+  "name": {
+    "zh": "分摊账单",
+    "en": "Split Bill"
+  },
+  "slots": {
+    "zh": "总额与已收 · 每人金额 · 付款状态 · 提醒按钮",
+    "en": "Total and received · amount per person · payment status · remind button"
+  },
+  "domain": "finance"
+}

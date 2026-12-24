@@ -1,12 +1,12 @@
 import * as React from 'react'
 import {
-  ArrowCounterClockwise,
-  Graph,
-  Lightning,
-  PlugsConnected,
-  Pulse,
-  ShareNetwork,
-  WarningCircle,
+  ArrowCounterClockwiseIcon,
+  GraphIcon,
+  LightningIcon,
+  PlugsConnectedIcon,
+  PulseIcon,
+  ShareNetworkIcon,
+  WarningCircleIcon,
 } from '@phosphor-icons/react'
 import HomeIcon from 'kubai-icons-react/icons/home'
 import { DeviceControlStripCard } from '@/components/cards/device-control-strip-card'
@@ -876,8 +876,8 @@ export function HomeNetworkDemoPage() {
             value={pageMode}
             onValueChange={setPageMode}
             options={[
-              { value: 'topology', label: '网络拓扑', icon: <Graph size={14} weight="bold" /> },
-              { value: 'infra', label: '能源与设备', icon: <Lightning size={14} weight="bold" /> },
+              { value: 'topology', label: '网络拓扑', icon: <GraphIcon size={14} weight="bold" /> },
+              { value: 'infra', label: '能源与设备', icon: <LightningIcon size={14} weight="bold" /> },
             ]}
           />
           {pageMode === 'topology' && (
@@ -889,12 +889,12 @@ export function HomeNetworkDemoPage() {
                 {
                   value: 'physical',
                   label: '设备与布线',
-                  icon: <PlugsConnected size={15} weight="duotone" />,
+                  icon: <PlugsConnectedIcon size={15} weight="duotone" />,
                 },
                 {
                   value: 'services',
                   label: '服务与远程访问',
-                  icon: <ShareNetwork size={15} weight="duotone" />,
+                  icon: <ShareNetworkIcon size={15} weight="duotone" />,
                 },
               ]}
             />
@@ -927,7 +927,7 @@ export function HomeNetworkDemoPage() {
             variant={hasQuickFault ? 'danger' : 'secondary'}
             onClick={() => handleToggleFault(currentView.quickFaultNodeId)}
           >
-            <WarningCircle size={15} weight="bold" />
+            <WarningCircleIcon size={15} weight="bold" />
             <span>{hasQuickFault ? '结束演练' : currentView.quickFaultLabel}</span>
           </Button>
 
@@ -940,7 +940,7 @@ export function HomeNetworkDemoPage() {
                 toast({ title: '已全部恢复', status: 'normal' })
               }}
             >
-              <ArrowCounterClockwise size={14} />
+              <ArrowCounterClockwiseIcon size={14} />
               <span>重置</span>
             </Button>
           )}
@@ -980,7 +980,7 @@ export function HomeNetworkDemoPage() {
             {faultImpact.impactedCount > 0 && (
               <div className="pointer-events-none absolute top-4 left-1/2 z-10 -translate-x-1/2">
                 <StatusPill status="error">
-                  <Pulse size={14} weight="bold" />
+                  <PulseIcon size={14} weight="bold" />
                   <span>
                     {faultNodeIds.length} 处故障 · 影响 {faultImpact.impactedCount} 个下游设备或服务
                   </span>
@@ -1023,7 +1023,7 @@ export function HomeNetworkDemoPage() {
                 onSelect={setSelection}
                 nodeStatusOverrides={faultImpact.nodeStatuses}
                 edgeStatusOverrides={faultImpact.edgeStatuses}
-                isFaultInjected={
+                faultInjected={
                   selection.type === 'node' && faultNodeIds.includes(selection.id)
                 }
                 onToggleFault={handleToggleFault}

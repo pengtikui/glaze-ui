@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Lightning } from '@phosphor-icons/react'
+import { LightningIcon } from '@phosphor-icons/react'
 import {
   Alert,
   AlertAction,
@@ -29,7 +29,7 @@ function AlertDismissibleDemo() {
         <AlertDescription>请尽快完成自动续签检查，避免边缘节点中断。</AlertDescription>
       </AlertContent>
       <AlertAction>
-        <Button size="sm" variant="soft" hue="peach">立即续签</Button>
+        <Button size="sm" variant="soft" hue="peach">续签</Button>
       </AlertAction>
       <AlertClose onClick={() => setVisible(false)} />
     </Alert>
@@ -100,7 +100,7 @@ export function Example() {
         <AlertDescription>请尽快完成自动续签检查。</AlertDescription>
       </AlertContent>
       <AlertAction>
-        <Button size="sm" variant="soft" hue="peach">立即续签</Button>
+        <Button size="sm" variant="soft" hue="peach">续签</Button>
       </AlertAction>
       <AlertClose onClick={() => {}} />
     </Alert>
@@ -128,7 +128,7 @@ export function Example() {
           </Alert>
           <Alert hue="accent" variant="tinted">
             <AlertIcon>
-              <Lightning size={16} weight="duotone" />
+              <LightningIcon size={16} weight="duotone" />
             </AlertIcon>
             <AlertContent>
               <AlertTitle>已启用边缘加速引擎</AlertTitle>
@@ -137,7 +137,7 @@ export function Example() {
           </Alert>
         </div>
       ),
-      code: `import { Lightning } from '@phosphor-icons/react'
+      code: `import { LightningIcon } from '@phosphor-icons/react'
 import {
   Alert,
   AlertContent,
@@ -163,7 +163,7 @@ export function Example() {
         </AlertContent>
       </Alert>
       <Alert hue="accent" variant="tinted">
-        <AlertIcon><Lightning size={16} weight="duotone" /></AlertIcon>
+        <AlertIcon><LightningIcon size={16} weight="duotone" /></AlertIcon>
         <AlertContent>
           <AlertTitle>已启用边缘加速引擎</AlertTitle>
         </AlertContent>

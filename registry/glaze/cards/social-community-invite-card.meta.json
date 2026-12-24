@@ -1,0 +1,13 @@
+{
+  "code": "S33",
+  "componentName": "SocialCommunityInviteCard",
+  "name": {
+    "zh": "社区邀请",
+    "en": "Community Invite"
+  },
+  "slots": {
+    "zh": "在线状态点 · 成员头像组 · 一键加入社区",
+    "en": "Online status dot · member avatars · one-click join button"
+  },
+  "domain": "social"
+}

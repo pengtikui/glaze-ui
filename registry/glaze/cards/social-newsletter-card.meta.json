@@ -1,0 +1,13 @@
+{
+  "code": "W32",
+  "componentName": "SocialNewsletterCard",
+  "name": {
+    "zh": "邮件订阅",
+    "en": "Newsletter Signup"
+  },
+  "slots": {
+    "zh": "读者头像组 · 最新期数 · 胶囊邮箱输入与一键订阅",
+    "en": "Reader avatars · latest issue · pill email input and subscribe button"
+  },
+  "domain": "social"
+}

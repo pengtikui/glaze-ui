@@ -1,0 +1,13 @@
+{
+  "code": "W27",
+  "componentName": "DateRangeCard",
+  "name": {
+    "zh": "日期区间",
+    "en": "Date Range"
+  },
+  "slots": {
+    "zh": "跨月区间选择与预设切换",
+    "en": "Cross-month range selection and quick preset switcher"
+  },
+  "domain": "workspace"
+}

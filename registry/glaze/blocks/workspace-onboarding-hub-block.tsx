@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowCounterClockwise, BellRinging } from '@phosphor-icons/react'
+import { ArrowCounterClockwiseIcon, BellRingingIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { MembersCard } from '@/components/cards/members-card'
 import { NpsScoreCard } from '@/components/cards/nps-score-card'
@@ -18,7 +18,10 @@ import { useConfetti } from '@/components/ui/confetti'
 import { Grid } from '@/components/ui/grid'
 import { StatusPill } from '@/components/ui/status-pill'
 import { useToast } from '@/components/ui/toast'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import type { Hue, Status, TileTone } from '@/lib/tokens'
+
+export type WorkspaceOnboardingHubBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface WorkspaceOnboardingHubBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'onSelect' | 'onSubmit' | 'onChange'> {
@@ -26,8 +29,12 @@ export interface WorkspaceOnboardingHubBlockProps
   title?: string
   /** Optional subtitle (data or status) */
   subtitle?: string
-  /** Onboarding steps */
+  /** Onboarding steps in the checklist; pass it together with onStepsChange to control the list */
   steps?: OnboardingStep[]
+  /** Onboarding steps the checklist starts with when it manages the list itself */
+  defaultSteps?: OnboardingStep[]
+  /** Called with the next steps when one is checked or unchecked, or the checklist is reset */
+  onStepsChange?: (steps: OnboardingStep[], eventDetails: WorkspaceOnboardingHubBlockChangeEventDetails) => void
   /** Team survey poll question */
   pollQuestion?: string
   /** Team survey poll options */
@@ -38,10 +45,16 @@ export interface WorkspaceOnboardingHubBlockProps
   shortcuts?: OnboardingShortcutItem[]
   /** New member overview data */
   members?: OnboardingMemberSummary
-  /** Called when an onboarding step's completion is toggled */
+  /** Called with the step id and its new state when a step is checked or unchecked */
   onStepToggle?: (id: string, completed: boolean) => void
-  /** Called when a poll option is submitted or changed */
+  /** Called with the step id when its action button is clicked */
+  onStepAction?: (id: string) => void
+  /** Called with the option id when a poll option is picked or changed */
   onVote?: (optionId: string) => void
+  /** Called with the unfinished steps when the reminder button is clicked */
+  onSendReminder?: (pendingSteps: OnboardingStep[]) => void
+  /** Called with the shortcut when its card is clicked */
+  onShortcutSelect?: (shortcut: OnboardingShortcutItem) => void
 }
 
 export interface OnboardingNpsSummary {
@@ -198,20 +211,31 @@ const DEFAULT_MEMBERS: OnboardingMemberSummary = {
 export function WorkspaceOnboardingHubBlock({
   title = '入职与团队满意度',
   subtitle,
-  steps: initialSteps = DEFAULT_STEPS,
+  steps: stepsProp,
+  defaultSteps = DEFAULT_STEPS,
+  onStepsChange,
   pollQuestion = DEFAULT_POLL_QUESTION,
   pollOptions: initialPollOptions = DEFAULT_POLL_OPTIONS,
   nps = DEFAULT_NPS,
   shortcuts = DEFAULT_SHORTCUTS,
   members = DEFAULT_MEMBERS,
   onStepToggle,
+  onStepAction,
   onVote,
+  onSendReminder,
+  onShortcutSelect,
   className,
   ...props
 }: WorkspaceOnboardingHubBlockProps) {
   const toast = useToast()
   const fireConfetti = useConfetti()
-  const [steps, setSteps] = React.useState<OnboardingStep[]>(initialSteps)
+  const [steps, setSteps] = useControllableState<OnboardingStep[], WorkspaceOnboardingHubBlockChangeEventDetails>(
+    stepsProp,
+    defaultSteps,
+    onStepsChange,
+  )
+  // The checklist as first rendered, which the reset button goes back to
+  const [initialSteps] = React.useState(steps)
   const [selectedVote, setSelectedVote] = React.useState<string | undefined>(undefined)
 
   const doneCount = steps.filter((s) => Boolean(s.completed)).length
@@ -220,7 +244,8 @@ export function WorkspaceOnboardingHubBlock({
 
   const handleStepToggle = (id: string, completed: boolean) => {
     const target = steps.find((s) => s.id === id)
-    setSteps((prev) => prev.map((s) => (s.id === id ? { ...s, completed } : s)))
+    const next = steps.map((s) => (s.id === id ? { ...s, completed } : s))
+    if (!setSteps(next, createChangeEventDetails('none'))) return
     onStepToggle?.(id, completed)
     if (completed && steps.every((s) => s.id === id || s.completed)) fireConfetti({ preset: 'cannons' })
     if (target) {
@@ -234,6 +259,7 @@ export function WorkspaceOnboardingHubBlock({
   const handleStepAction = (id: string) => {
     const target = steps.find((s) => s.id === id)
     if (!target) return
+    onStepAction?.(id)
     toast({
       title: `已打开「${target.title}」`,
       description: target.description,
@@ -254,8 +280,8 @@ export function WorkspaceOnboardingHubBlock({
     }
   }
 
-  const handleResetChecklist = () => {
-    setSteps(initialSteps)
+  const handleResetChecklist = (event: React.SyntheticEvent) => {
+    if (!setSteps(initialSteps, createChangeEventDetails('item-press', event))) return
     toast({ title: '清单进度已重置', status: 'info' })
   }
 
@@ -277,7 +303,7 @@ export function WorkspaceOnboardingHubBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status={allDone ? 'normal' : 'info'} size="sm">
@@ -285,27 +311,28 @@ export function WorkspaceOnboardingHubBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button size="sm" variant="secondary" onClick={handleResetChecklist}>
-            <ArrowCounterClockwise size={14} weight="bold" />
+            <ArrowCounterClockwiseIcon size={14} weight="bold" />
             <span>重置清单</span>
           </Button>
           <Button
             size="sm"
             variant="primary"
-            onClick={() =>
+            onClick={() => {
+              onSendReminder?.(steps.filter((s) => !s.completed))
               toast({
                 title: '已向未完成成员发送提醒',
                 description: `剩余 ${Math.max(0, totalCount - doneCount)} 项待办`,
                 status: 'normal',
               })
-            }
+            }}
           >
-            <BellRinging size={14} weight="bold" />
+            <BellRingingIcon size={14} weight="bold" />
             <span>发送提醒</span>
           </Button>
         </div>
@@ -362,13 +389,14 @@ export function WorkspaceOnboardingHubBlock({
             subtitle={item.subtitle}
             badge={item.badge}
             icon={item.icon}
-            onClick={() =>
+            onClick={() => {
+              onShortcutSelect?.(item)
               toast({
                 title: `正在进入${item.title}`,
                 description: item.subtitle,
                 status: 'info',
               })
-            }
+            }}
           />
         ))}
       </Grid>

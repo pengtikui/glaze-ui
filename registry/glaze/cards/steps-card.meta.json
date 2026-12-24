@@ -1,0 +1,13 @@
+{
+  "code": "W4",
+  "componentName": "StepsCard",
+  "name": {
+    "zh": "步骤流程",
+    "en": "Step Flow"
+  },
+  "slots": {
+    "zh": "编号进度 · 当前激活步骤",
+    "en": "Numbered progress steps · active step indicator"
+  },
+  "domain": "workspace"
+}

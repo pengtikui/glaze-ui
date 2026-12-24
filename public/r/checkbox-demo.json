@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-demo",
+  "type": "registry:component",
+  "title": "Checkbox examples",
+  "description": "Usage examples for Checkbox: basic usage; Controlled; Disabled states; Custom indicator and read-only.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/checkbox",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "selection"
+  ],
+  "files": [
+    {
+      "path": "examples/checkbox/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/checkbox/usage.tsx",
+      "content": "import { Checkbox } from '@/components/ui/checkbox'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <label className=\"flex items-start gap-2.5\">\n        <Checkbox defaultChecked />\n        <span className=\"flex flex-col gap-0.5\">\n          <span className=\"text-sm font-medium\">Automatic snapshots</span>\n          <span className=\"text-xs text-glaze-n600\">Daily at 03:00</span>\n        </span>\n      </label>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Checkbox indeterminate />\n        All nodes\n      </label>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Checkbox disabled />\n        Off-site backup\n      </label>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/checkbox/controlled.tsx",
+      "type": "registry:component",
+      "target": "components/examples/checkbox/controlled.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { Checkbox } from '@/components/ui/checkbox'\n\nexport function Example() {\n  const [agreed, setAgreed] = React.useState(false)\n  return (\n    <div className=\"flex flex-col items-start gap-3\">\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Checkbox checked={agreed} onCheckedChange={setAgreed} />\n        I agree to the Terms of Service\n      </label>\n      <Button size=\"sm\" disabled={!agreed}>Deploy</Button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/checkbox/disabled-states.tsx",
+      "type": "registry:component",
+      "target": "components/examples/checkbox/disabled-states.tsx",
+      "content": "import { Checkbox } from '@/components/ui/checkbox'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-2.5\">\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Checkbox disabled />\n        SMS\n      </label>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Checkbox disabled defaultChecked />\n        Email\n      </label>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Checkbox disabled indeterminate />\n        All channels\n      </label>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/checkbox/custom-indicator.tsx",
+      "type": "registry:component",
+      "target": "components/examples/checkbox/custom-indicator.tsx",
+      "content": "import { LockIcon } from '@phosphor-icons/react'\nimport { Checkbox, CheckboxIndicator } from '@/components/ui/checkbox'\n\nexport function Example() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Checkbox defaultChecked className=\"data-checked:bg-glaze-accent-500\">\n          <CheckboxIndicator>\n            <LockIcon size={12} weight=\"bold\" />\n          </CheckboxIndicator>\n        </Checkbox>\n        Locked setting\n      </label>\n      <label className=\"flex items-center gap-2.5 text-sm font-medium\">\n        <Checkbox defaultChecked readOnly />\n        Read-only, checked\n      </label>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

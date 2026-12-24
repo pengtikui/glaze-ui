@@ -1,0 +1,59 @@
+{
+  "title": "ToggleGroup",
+  "cnTitle": "切换按钮组",
+  "category": "actions",
+  "kind": "base-ui",
+  "baseUiSlug": "toggle-group",
+  "baseUiPackage": "@base-ui/react/toggle-group",
+  "description": {
+    "zh": "一组切换按钮，单选或多选。",
+    "en": "Group of toggle buttons supporting single or multiple selection."
+  },
+  "parts": [
+    "ToggleGroup",
+    "ToggleGroupItem"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-multiple",
+      "zh": "允许同时选中多项",
+      "en": "Present when multiple items can be pressed simultaneously"
+    }
+  ],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "工具栏里一组紧密排列的图标或短文字切换（左/中/右对齐、粗体/斜体/下划线）",
+      "en": "Closely grouped toolbar icon or short-label toggles (left/center/right align, bold/italic/underline)"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "segmented-control",
+      "zh": "带胶囊滑块的单选视图切换",
+      "en": "Single-select view switcher with a sliding pill indicator"
+    },
+    {
+      "slug": "checkbox-group",
+      "zh": "表单里的文字多选列表",
+      "en": "Multi-select text list inside a form"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← / →",
+      "zh": "横排时在按钮间移动焦点",
+      "en": "Move focus between buttons in a horizontal group"
+    },
+    {
+      "key": "↑ / ↓",
+      "zh": "竖排时在按钮间移动焦点",
+      "en": "Move focus between buttons in a vertical group"
+    },
+    {
+      "key": "Space / Enter",
+      "zh": "切换当前项状态",
+      "en": "Toggle the focused item"
+    }
+  ]
+}

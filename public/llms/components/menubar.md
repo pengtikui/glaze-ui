@@ -2,18 +2,177 @@
 
 > Desktop-style top menu bar.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/menubar`
+- Import from: `@/components/ui/menubar`
+- Exports: `Menubar`, `MenubarMenu`, `MenubarTrigger`, `MenubarContent`, `MenubarItem`, `MenubarCheckboxItem`, `MenubarRadioGroup`, `MenubarRadioItem`, `MenubarGroup`, `MenubarLabel`, `MenubarSeparator`, `MenubarShortcut`, `MenubarSub`, `MenubarSubTrigger`, `MenubarSubContent`
+- Built on: `@base-ui/react/menubar` ([Base UI docs](https://base-ui.com/react/components/menubar.md))
+- npm dependencies: `@base-ui/react`, `cn`
+- Registry dependencies: `@glaze/menu`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/menubar.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/menubar-demo.json
 
-```bash
-npx shadcn@latest add @glaze/menubar
+## Usage
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarShortcut,
+  MenubarTrigger,
+} from '@/components/ui/menubar'
+
+export function Example() {
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>New artboard<MenubarShortcut>⌘N</MenubarShortcut></MenubarItem>
+          <MenubarItem>Export PDF<MenubarShortcut>⌘E</MenubarShortcut></MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>View</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Desktop</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/menubar.json`
-- **Import Path**: `@/components/ui/menubar`
-- **Exports**: `Menubar`, `MenubarMenu`, `MenubarTrigger`, `MenubarContent`, `MenubarItem`, `MenubarCheckboxItem`, `MenubarRadioGroup`, `MenubarRadioItem`, `MenubarGroup`, `MenubarLabel`, `MenubarSeparator`, `MenubarShortcut`, `MenubarSub`, `MenubarSubTrigger`, `MenubarSubContent`
-- **Base UI Primitive**: `@base-ui/react/menubar` ([Base UI Docs](https://base-ui.com/react/components/menubar))
-- **NPM Dependencies**: `@base-ui/react`, `cn`
-- **Registry Dependencies**: `@glaze/menu`, `@glaze/style`
+## Examples
+
+### Shortcut labels and callbacks
+
+```tsx
+import * as React from 'react'
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarShortcut,
+  MenubarTrigger,
+} from '@/components/ui/menubar'
+
+export function Example() {
+  const [cols, setCols] = React.useState('Desktop')
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>View</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem onClick={() => setCols('Desktop')}>Desktop<MenubarShortcut>⌘4</MenubarShortcut></MenubarItem>
+          <MenubarItem onClick={() => setCols('Tablet')}>Tablet<MenubarShortcut>⌘2</MenubarShortcut></MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  )
+}
+```
+
+### Workspace header
+
+```tsx
+import { Button } from '@/components/ui/button'
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarShortcut,
+  MenubarTrigger,
+} from '@/components/ui/menubar'
+
+export function Example() {
+  return (
+    <div className="flex items-center justify-between rounded-tile bg-glaze-n0 px-4 py-2.5">
+      <Menubar className="bg-transparent p-0">
+        <MenubarMenu>
+          <MenubarTrigger>Project</MenubarTrigger>
+          <MenubarContent>
+            <MenubarItem>Switch workspace<MenubarShortcut>⌘O</MenubarShortcut></MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+      </Menubar>
+      <Button size="sm">Release</Button>
+    </div>
+  )
+}
+```
+
+### Checkboxes, radio items, and nested submenus
+
+Covers MenubarCheckboxItem, MenubarRadioGroup, MenubarGroup, MenubarLabel, MenubarSub, MenubarSeparator, and destructive items.
+
+```tsx
+import * as React from 'react'
+import {
+  Menubar,
+  MenubarCheckboxItem,
+  MenubarContent,
+  MenubarGroup,
+  MenubarItem,
+  MenubarLabel,
+  MenubarMenu,
+  MenubarRadioGroup,
+  MenubarRadioItem,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarSub,
+  MenubarSubContent,
+  MenubarSubTrigger,
+  MenubarTrigger,
+} from '@/components/ui/menubar'
+
+export function Example() {
+  const [showRuler, setShowRuler] = React.useState(true)
+  const [zoom, setZoom] = React.useState('100%')
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Save<MenubarShortcut>⌘S</MenubarShortcut></MenubarItem>
+          <MenubarSub>
+            <MenubarSubTrigger>Export</MenubarSubTrigger>
+            <MenubarSubContent>
+              <MenubarItem>PNG image</MenubarItem>
+              <MenubarItem>SVG vector</MenubarItem>
+            </MenubarSubContent>
+          </MenubarSub>
+          <MenubarSeparator />
+          <MenubarItem disabled>Revert to snapshot</MenubarItem>
+          <MenubarItem variant="danger">Delete document</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>View</MenubarTrigger>
+        <MenubarContent>
+          <MenubarGroup>
+            <MenubarLabel>Guides</MenubarLabel>
+            <MenubarCheckboxItem checked={showRuler} onCheckedChange={setShowRuler}>
+              Show ruler
+            </MenubarCheckboxItem>
+          </MenubarGroup>
+          <MenubarSeparator />
+          <MenubarGroup>
+            <MenubarLabel>Zoom</MenubarLabel>
+            <MenubarRadioGroup value={zoom} onValueChange={setZoom}>
+              <MenubarRadioItem value="75%">75%</MenubarRadioItem>
+              <MenubarRadioItem value="100%">100%</MenubarRadioItem>
+              <MenubarRadioItem value="125%">125%</MenubarRadioItem>
+            </MenubarRadioGroup>
+          </MenubarGroup>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -23,8 +182,8 @@ npx shadcn@latest add @glaze/menubar
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [NavigationMenu](/llms/components/navigation-menu.md) | Top-level site navigation with rich multi-column dropdowns |
-| [Toolbar](/llms/components/toolbar.md) | Direct icon buttons and toggles for quick actions |
+| [NavigationMenu](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/navigation-menu.md) | Top-level site navigation with rich multi-column dropdowns |
+| [Toolbar](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/toolbar.md) | Direct icon buttons and toggles for quick actions |
 
 ## Keyboard & Reduced Motion
 
@@ -38,89 +197,65 @@ npx shadcn@latest add @glaze/menubar
 
 ### Menubar
 
-Extends: `React.ComponentProps<typeof BaseMenubar>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menubar](https://base-ui.com/react/components/menubar.md).
 
 ### MenubarMenu
 
-Extends: `React.ComponentProps<typeof BaseMenu.Root>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.Root](https://base-ui.com/react/components/menu.md).
 
 ### MenubarTrigger
 
-Extends: `React.ComponentProps<typeof BaseMenu.Trigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.Trigger](https://base-ui.com/react/components/menu.md).
 
 ### MenubarContent
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### MenubarItem
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### MenubarCheckboxItem
 
-Extends: `React.ComponentProps<typeof MenuCheckboxItem>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuCheckboxItem](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### MenubarRadioGroup
 
-Extends: `BaseMenu.RadioGroup.Props<Value>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [Base UI Menu.RadioGroup](https://base-ui.com/react/components/menu.md).
 
 ### MenubarRadioItem
 
-Extends: `React.ComponentProps<typeof MenuRadioItem>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuRadioItem](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### MenubarGroup
 
-Extends: `React.ComponentProps<typeof MenuGroup>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuGroup](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### MenubarLabel
 
-Extends: `React.ComponentProps<typeof MenuLabel>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuLabel](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### MenubarSeparator
 
-Extends: `React.ComponentProps<typeof MenuSeparator>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuSeparator](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### MenubarShortcut
 
-Extends: `React.ComponentProps<typeof MenuShortcut>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuShortcut](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### MenubarSub
 
-Extends: `React.ComponentProps<typeof MenuSub>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuSub](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### MenubarSubTrigger
 
-Extends: `React.ComponentProps<typeof MenuSubTrigger>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [MenuSubTrigger](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/menu.md).
 
 ### MenubarSubContent
 
-Inherits standard Base UI / HTML element props.
+No props.
 
-### Data Attributes (Base UI State)
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -130,113 +265,3 @@ Inherits standard Base UI / HTML element props.
 ### CSS Variables
 
 - `--transform-origin`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { Menubar as BaseMenubar } from '@base-ui/react/menubar'
-import { Menu as BaseMenu } from '@base-ui/react/menu'
-import { cn } from 'cn'
-import {
-  MenuCheckboxItem,
-  MenuContent,
-  MenuGroup,
-  MenuItem,
-  MenuLabel,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuSeparator,
-  MenuShortcut,
-  MenuSub,
-  MenuSubContent,
-  MenuSubTrigger,
-  type MenuContentProps,
-  type MenuItemProps,
-} from '@/components/ui/menu'
-
-export function Menubar({ className, ...props }: React.ComponentProps<typeof BaseMenubar>) {
-  return (
-    <BaseMenubar
-      data-slot="menubar"
-      className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}
-      {...props}
-    />
-  )
-}
-
-export function MenubarMenu(props: React.ComponentProps<typeof BaseMenu.Root>) {
-  return <BaseMenu.Root {...props} />
-}
-
-export function MenubarTrigger({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseMenu.Trigger>) {
-  return (
-    <BaseMenu.Trigger
-      data-slot="menubar-trigger"
-      className={cn(
-        'inline-flex h-8 cursor-pointer items-center rounded-full px-3.5 text-sm font-medium text-glaze-n900 select-none outline-none transition-[background-color,color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-raised data-popup-open:bg-glaze-raised data-popup-open:shadow-glaze-subtle',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-export function MenubarContent({ align = 'start', className, ...props }: MenuContentProps) {
-  return (
-    <MenuContent
-      data-slot="menubar-content"
-      align={align}
-      className={cn('min-w-45', className)}
-      {...props}
-    />
-  )
-}
-
-export function MenubarItem(props: MenuItemProps) {
-  return <MenuItem data-slot="menubar-item" {...props} />
-}
-
-export function MenubarCheckboxItem(props: React.ComponentProps<typeof MenuCheckboxItem>) {
-  return <MenuCheckboxItem data-slot="menubar-checkbox-item" {...props} />
-}
-
-export function MenubarRadioGroup<Value = any>(props: BaseMenu.RadioGroup.Props<Value>) {
-  return <MenuRadioGroup data-slot="menubar-radio-group" {...props} />
-}
-
-export function MenubarRadioItem(props: React.ComponentProps<typeof MenuRadioItem>) {
-  return <MenuRadioItem data-slot="menubar-radio-item" {...props} />
-}
-
-export function MenubarGroup(props: React.ComponentProps<typeof MenuGroup>) {
-  return <MenuGroup data-slot="menubar-group" {...props} />
-}
-
-export function MenubarLabel(props: React.ComponentProps<typeof MenuLabel>) {
-  return <MenuLabel data-slot="menubar-label" {...props} />
-}
-
-export function MenubarSeparator(props: React.ComponentProps<typeof MenuSeparator>) {
-  return <MenuSeparator data-slot="menubar-separator" {...props} />
-}
-
-export function MenubarShortcut(props: React.ComponentProps<typeof MenuShortcut>) {
-  return <MenuShortcut data-slot="menubar-shortcut" {...props} />
-}
-
-export function MenubarSub(props: React.ComponentProps<typeof MenuSub>) {
-  return <MenuSub {...props} />
-}
-
-export function MenubarSubTrigger(props: React.ComponentProps<typeof MenuSubTrigger>) {
-  return <MenuSubTrigger data-slot="menubar-sub-trigger" {...props} />
-}
-
-export function MenubarSubContent(props: MenuContentProps) {
-  return <MenuSubContent data-slot="menubar-sub-content" {...props} />
-}
-```

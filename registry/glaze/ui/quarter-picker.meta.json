@@ -1,0 +1,116 @@
+{
+  "title": "QuarterPicker",
+  "cnTitle": "季度选择",
+  "category": "datetime",
+  "kind": "base-ui",
+  "baseUiSlug": "popover",
+  "baseUiPackage": "@base-ui/react/popover",
+  "description": {
+    "zh": "选一个季度，或起止季度。",
+    "en": "Picks a quarter or a range of quarters."
+  },
+  "parts": [
+    "QuarterPicker",
+    "QuarterRangePicker",
+    "QuarterPickerTrigger",
+    "QuarterPickerValue",
+    "QuarterPickerContent",
+    "QuarterPickerCalendar",
+    "QuarterPickerHeader",
+    "QuarterPickerPrevious",
+    "QuarterPickerTitle",
+    "QuarterPickerNext",
+    "QuarterPickerGrid",
+    "QuarterPickerCell",
+    "QuarterPickerPresets",
+    "QuarterPickerPreset",
+    "QuarterPickerClear"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "日历弹层已打开，在 Trigger 上",
+      "en": "Present on the trigger while the popup is open"
+    },
+    {
+      "attr": "data-placeholder",
+      "zh": "还没有选择，在 Value 上",
+      "en": "Present on the value while nothing is selected"
+    },
+    {
+      "attr": "data-selected",
+      "zh": "选中的一项，或区间的两端，在 Cell 上",
+      "en": "Present on the selected cell or both ends of a range"
+    },
+    {
+      "attr": "data-in-range",
+      "zh": "区间内的每一项，在 Cell 上",
+      "en": "Present on every cell in the range"
+    },
+    {
+      "attr": "data-today",
+      "zh": "今天所在的一项，在 Cell 上",
+      "en": "Present on the current quarter"
+    },
+    {
+      "attr": "data-disabled",
+      "zh": "不能选的一项，在 Cell 上",
+      "en": "Present on cells that can’t be picked"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin",
+    "--cal-cell",
+    "--cal-accent",
+    "--cal-accent-ink",
+    "--cal-range-bg",
+    "--cal-range-ink",
+    "--cal-today-bg",
+    "--cal-today-ink"
+  ],
+  "whenToUse": [
+    {
+      "zh": "财报、OKR 按季度查看",
+      "en": "Financial reports and OKRs by quarter"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "month-picker",
+      "zh": "按整月选择",
+      "en": "Whole months"
+    },
+    {
+      "slug": "year-picker",
+      "zh": "按年选择",
+      "en": "Years"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "← → ↑ ↓",
+      "zh": "移到相邻的一项",
+      "en": "Move to the next cell in that direction"
+    },
+    {
+      "key": "Home / End",
+      "zh": "到这一行的开头或结尾",
+      "en": "Go to the start or end of the row"
+    },
+    {
+      "key": "PageUp / PageDown",
+      "zh": "往前或往后翻一页",
+      "en": "Go back or forward one page"
+    },
+    {
+      "key": "Enter / Space",
+      "zh": "选中",
+      "en": "Select"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭弹层",
+      "en": "Close the popup"
+    }
+  ]
+}

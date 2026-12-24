@@ -1,4 +1,4 @@
-import { Sparkle } from '@phosphor-icons/react'
+import { SparkleIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   AiContextMeter,
@@ -14,18 +14,23 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface AiTokenBudgetCardProps extends CardTileProps {
+  /** Caption in the card header */
   label?: string
+  /** Token counts of the context window, with an optional estimated cost */
   usage: AiContextUsage
+  /** Cache hit rate, pre-formatted, e.g. 64%; omit to hide it */
   cacheHitRate?: string
+  /** Color of the usage progress bar */
   hue?: Hue
+  /** Card background */
   tone?: TileTone
 }
 
 export function AiTokenBudgetCard({
   label = '上下文窗口',
   usage,
-  cacheHitRate = '64%',
-  hue = 'periwinkle',
+  cacheHitRate,
+  hue = 'accent',
   tone = 'white',
   size = 's',
   className,
@@ -38,8 +43,8 @@ export function AiTokenBudgetCard({
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="ai-token-budget-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <Sparkle size={14} weight="duotone" style={{ color: theme.accent }} />
-          <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
+          <SparkleIcon size={14} weight="duotone" style={{ color: theme.accent }} />
+          <span className="text-sm font-semibold" style={{ color: theme.soft }}>
             {label}
           </span>
         </div>
@@ -55,16 +60,18 @@ export function AiTokenBudgetCard({
 
       <div className="flex flex-col gap-1">
         <div className="flex items-baseline gap-1.5">
-          <span className="font-glaze-display text-[32px] leading-none font-bold tracking-[-0.03em]">
+          <span className="font-glaze-display text-3xl leading-none font-bold tracking-tight">
             {(usage.usedTokens / 1000).toFixed(1)}k
           </span>
-          <span className="text-[14px] font-semibold" style={{ color: theme.soft }}>
+          <span className="text-sm font-semibold" style={{ color: theme.soft }}>
             / {Math.round(usage.maxTokens / 1000)}k
           </span>
         </div>
-        <span className="text-[12px]" style={{ color: theme.soft }}>
-          缓存命中 {cacheHitRate} · {usage.estimatedCost ?? '$0.18'}
-        </span>
+        {(cacheHitRate || usage.estimatedCost) && (
+          <span className="text-xs" style={{ color: theme.soft }}>
+            {[cacheHitRate && `缓存命中 ${cacheHitRate}`, usage.estimatedCost].filter(Boolean).join(' · ')}
+          </span>
+        )}
       </div>
 
       <Progress value={pct} hue={hue} size="sm" />

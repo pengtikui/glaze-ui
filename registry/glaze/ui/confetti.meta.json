@@ -1,0 +1,37 @@
+{
+  "title": "Confetti",
+  "cnTitle": "彩纸",
+  "category": "feedback",
+  "kind": "primitive",
+  "description": {
+    "zh": "完成目标时撒一把彩纸。",
+    "en": "Throws confetti when something is worth celebrating."
+  },
+  "parts": [
+    "Confetti",
+    "useConfetti",
+    "ConfettiButton"
+  ],
+  "devDependencies": [
+    "@types/canvas-confetti"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "完成引导、达成目标、付款成功等值得庆祝的时刻",
+      "en": "Finishing onboarding, reaching a goal, or completing a purchase"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "toast",
+      "zh": "只需告诉用户操作成功了",
+      "en": "People only need to know that it worked"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "不播放",
+    "en": "Nothing is played"
+  }
+}

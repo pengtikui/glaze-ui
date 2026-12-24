@@ -1,0 +1,13 @@
+{
+  "code": "S19",
+  "componentName": "SliderControlCard",
+  "name": {
+    "zh": "滑块",
+    "en": "Slider Control"
+  },
+  "slots": {
+    "zh": "实时数值 · 嵌入式 Slider",
+    "en": "Live value · embedded Slider"
+  },
+  "domain": "controls"
+}

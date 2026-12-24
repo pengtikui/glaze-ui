@@ -1,0 +1,13 @@
+{
+  "code": "W5",
+  "componentName": "ObjectDetailCard",
+  "name": {
+    "zh": "对象详情",
+    "en": "Object Details"
+  },
+  "slots": {
+    "zh": "图标 · 标题 · 属性键值",
+    "en": "Icon · title · key-value attributes"
+  },
+  "domain": "ops"
+}

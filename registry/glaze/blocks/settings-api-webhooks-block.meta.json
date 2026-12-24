@@ -1,0 +1,27 @@
+{
+  "exportName": "SettingsApiWebhooksBlock",
+  "title": {
+    "zh": "API 密钥与 Webhook",
+    "en": "Developer API Keys & Webhooks"
+  },
+  "category": "settings",
+  "tone": "aqua",
+  "description": {
+    "zh": "密钥显隐轮换、新建密钥弹窗、退避重试轴与投递载荷检视。",
+    "en": "API key reveal and rotation, key creation modal, backoff retry track, and delivery payloads."
+  },
+  "highlights": [
+    {
+      "zh": "弹窗按权限作用域签发新密钥",
+      "en": "Issue scoped API keys from a creation dialog"
+    },
+    {
+      "zh": "密钥显隐复制与一键轮换失效旧键",
+      "en": "Reveal, copy, and rotate keys while invalidating old ones"
+    },
+    {
+      "zh": "Webhook 重试状态联动 JSON 日志",
+      "en": "Webhook retry states synced with JSON delivery logs"
+    }
+  ]
+}

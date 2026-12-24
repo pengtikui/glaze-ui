@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowRight, CaretDown, Plus } from '@phosphor-icons/react'
+import { ArrowRightIcon, CaretDownIcon, PlusIcon } from '@phosphor-icons/react'
 import { Button, ButtonGroup } from '@/components/ui/button'
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
 import { ALL_HUES } from './shared-inputs'
@@ -25,7 +25,7 @@ function ButtonLoadingDemo() {
         nativeButton={false}
       >
         <span>查看文档</span>
-        <ArrowRight size={15} weight="bold" />
+        <ArrowRightIcon size={15} weight="bold" />
       </Button>
     </div>
   )
@@ -41,7 +41,7 @@ function ButtonGroupDemo() {
           <MenuTrigger
             render={
               <Button size="icon" aria-label="更多发布方式">
-                <CaretDown size={15} weight="bold" />
+                <CaretDownIcon size={15} weight="bold" />
               </Button>
             }
           />
@@ -75,10 +75,10 @@ const demo: ComponentDemoGroup = {
         <Button variant="soft" hue="mint">通过</Button>
         <Button variant="danger">删除</Button>
         <Button variant="ghost">跳过</Button>
-        <Button variant="primary" size="icon" aria-label="新增"><Plus size={18} weight="bold" /></Button>
+        <Button variant="primary" size="icon" aria-label="新增"><PlusIcon size={18} weight="bold" /></Button>
       </div>
     ),
-    code: `import { Plus } from '@phosphor-icons/react'
+    code: `import { PlusIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 
 export function Example() {
@@ -89,7 +89,7 @@ export function Example() {
       <Button variant="soft">预览</Button>
       <Button variant="danger">删除</Button>
       <Button variant="ghost">跳过</Button>
-      <Button variant="primary" size="icon" aria-label="新增"><Plus size={18} weight="bold" /></Button>
+      <Button variant="primary" size="icon" aria-label="新增"><PlusIcon size={18} weight="bold" /></Button>
     </div>
   )
 }`,
@@ -104,10 +104,10 @@ export function Example() {
           <Button size="sm">小号</Button>
           <Button size="md">默认</Button>
           <Button size="lg">大号</Button>
-          <Button size="icon" aria-label="添加"><Plus size={18} weight="bold" /></Button>
+          <Button size="icon" aria-label="添加"><PlusIcon size={18} weight="bold" /></Button>
         </div>
       ),
-      code: `import { Plus } from '@phosphor-icons/react'
+      code: `import { PlusIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 
 export function Example() {
@@ -116,7 +116,7 @@ export function Example() {
       <Button size="sm">小号</Button>
       <Button size="md">默认</Button>
       <Button size="lg">大号</Button>
-      <Button size="icon" aria-label="添加"><Plus size={18} /></Button>
+      <Button size="icon" aria-label="添加"><PlusIcon size={18} /></Button>
     </div>
   )
 }`,
@@ -157,9 +157,9 @@ export function Example() {
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="dark-surface">查看详情</Button>
           <Button variant="dark-surface" size="icon" aria-label="新增">
-            <Plus size={18} weight="bold" />
+            <PlusIcon size={18} weight="bold" />
           </Button>
-          <Button variant="dark-on-coral">立即处理</Button>
+          <Button variant="dark-on-coral">处理</Button>
         </div>
       ),
       code: `import { Button } from '@/components/ui/button'
@@ -168,7 +168,7 @@ export function Example() {
   return (
     <div className="flex gap-3">
       <Button variant="dark-surface">查看详情</Button>
-      <Button variant="dark-on-coral">立即处理</Button>
+      <Button variant="dark-on-coral">处理</Button>
     </div>
   )
 }`,
@@ -180,7 +180,7 @@ export function Example() {
       minHeight: 150,
       render: () => <ButtonLoadingDemo />,
       code: `import * as React from 'react'
-import { ArrowRight } from '@phosphor-icons/react'
+import { ArrowRightIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 
 export function Example() {
@@ -192,7 +192,7 @@ export function Example() {
       </Button>
       <Button variant="soft" render={<a href="#examples" />} nativeButton={false}>
         <span>查看文档</span>
-        <ArrowRight size={15} />
+        <ArrowRightIcon size={15} />
       </Button>
     </div>
   )
@@ -204,7 +204,7 @@ export function Example() {
       description: 'ButtonGroup 拼接相邻按钮，搭配 MenuTrigger 构成主按钮加下拉菜单。',
       minHeight: 160,
       render: () => <ButtonGroupDemo />,
-      code: `import { CaretDown } from '@phosphor-icons/react'
+      code: `import { CaretDownIcon } from '@phosphor-icons/react'
 import { Button, ButtonGroup } from '@/components/ui/button'
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
 
@@ -217,7 +217,7 @@ export function Example() {
           <MenuTrigger
             render={
               <Button size="icon" aria-label="更多发布方式">
-                <CaretDown size={15} weight="bold" />
+                <CaretDownIcon size={15} weight="bold" />
               </Button>
             }
           />

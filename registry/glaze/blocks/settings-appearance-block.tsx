@@ -6,25 +6,37 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
 import { Tile } from '@/components/ui/tile'
+import { createChangeEventDetails, useControllableState, type ChangeEventDetails } from '@/lib/controllable'
 import { HUE_HEX, NEUTRAL_HEX, type PastelHue } from '@/lib/tokens'
 
 export interface SettingsAppearanceBlockProps
   extends Omit<React.ComponentProps<'section'>, 'title' | 'defaultValue' | 'onSelect' | 'onSubmit' | 'onChange'> {
+  /** Heading of the card */
   title?: string
-  /** Settings at first */
+  /** Current settings; pass it together with onValueChange to control them */
+  value?: AppearanceSettings
+  /** Settings at first when the block manages them itself */
   defaultValue?: AppearanceSettings
+  /** Languages offered in the language select */
   languages?: { value: string; label: string }[]
-  /** Called on every change; apply the settings to the app here */
-  onSettingsChange?: (settings: AppearanceSettings) => void
+  /** Called with the next settings on every change; apply them to the app here */
+  onValueChange?: (value: AppearanceSettings, eventDetails: SettingsAppearanceBlockChangeEventDetails) => void
 }
 
+export type SettingsAppearanceBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'drag' | 'keyboard'>
+
 export interface AppearanceSettings {
+  /** Light, dark, or whatever the system uses */
   theme: AppearanceTheme
+  /** Accent color of controls */
   accent: PastelHue
+  /** Spacing between rows and controls */
   density: 'compact' | 'default' | 'relaxed'
   /** Body font size in px */
   fontSize: number
+  /** `value` of an entry in `languages` */
   language: string
+  /** Whether animations are kept to a minimum */
   reduceMotion: boolean
 }
 
@@ -102,17 +114,24 @@ function ThemePreview({
 
 export function SettingsAppearanceBlock({
   title = '外观',
+  value,
   defaultValue = DEFAULT_SETTINGS,
   languages = DEFAULT_LANGUAGES,
-  onSettingsChange,
+  onValueChange,
   className,
   ...props
 }: SettingsAppearanceBlockProps) {
-  const [settings, setSettings] = React.useState(defaultValue)
-  const update = (patch: Partial<AppearanceSettings>) => {
-    const next = { ...settings, ...patch }
-    setSettings(next)
-    onSettingsChange?.(next)
+  const [settings, setSettings] = useControllableState<AppearanceSettings, SettingsAppearanceBlockChangeEventDetails>(
+    value,
+    defaultValue,
+    onValueChange,
+  )
+  const update = (
+    patch: Partial<AppearanceSettings>,
+    event: Event | React.SyntheticEvent,
+    reason: 'item-press' | 'drag' | 'keyboard' = 'item-press',
+  ) => {
+    setSettings({ ...settings, ...patch }, createChangeEventDetails(reason, event))
   }
 
   const row = 'flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3'
@@ -132,7 +151,7 @@ export function SettingsAppearanceBlock({
               type="button"
               role="radio"
               aria-checked={settings.theme === theme.value}
-              onClick={() => update({ theme: theme.value })}
+              onClick={(event) => update({ theme: theme.value }, event)}
               className="group flex cursor-pointer flex-col gap-2 text-left outline-none"
             >
               <span
@@ -163,7 +182,7 @@ export function SettingsAppearanceBlock({
             <ColorSwatchGroup
               aria-label="主色"
               value={settings.accent}
-              onValueChange={(accent) => update({ accent: accent as PastelHue })}
+              onValueChange={(accent, eventDetails) => update({ accent: accent as PastelHue }, eventDetails.event)}
             />
           </div>
           <div className={row}>
@@ -173,7 +192,7 @@ export function SettingsAppearanceBlock({
               aria-label="密度"
               options={DENSITIES}
               value={settings.density}
-              onValueChange={(density) => update({ density })}
+              onValueChange={(density, eventDetails) => update({ density }, eventDetails.event)}
             />
           </div>
           <div className={row}>
@@ -183,7 +202,13 @@ export function SettingsAppearanceBlock({
               min={13}
               max={19}
               value={settings.fontSize}
-              onValueChange={(value) => update({ fontSize: Array.isArray(value) ? value[0]! : (value as number) })}
+              onValueChange={(next, eventDetails) =>
+                update(
+                  { fontSize: Array.isArray(next) ? next[0]! : (next as number) },
+                  eventDetails.event,
+                  eventDetails.reason === 'keyboard' ? 'keyboard' : 'drag',
+                )
+              }
               className="w-64 flex-row items-center gap-3"
             >
               <span className="text-xs" aria-hidden>
@@ -206,7 +231,7 @@ export function SettingsAppearanceBlock({
             <Select
               items={languages}
               value={settings.language}
-              onValueChange={(language) => language && update({ language })}
+              onValueChange={(language, eventDetails) => language && update({ language }, eventDetails.event)}
             >
               <SelectTrigger size="sm" className="w-36" aria-label="语言">
                 <SelectValue />
@@ -224,7 +249,7 @@ export function SettingsAppearanceBlock({
             <span className="text-base font-medium">减少动效</span>
             <Switch
               checked={settings.reduceMotion}
-              onCheckedChange={(reduceMotion) => update({ reduceMotion })}
+              onCheckedChange={(reduceMotion, eventDetails) => update({ reduceMotion }, eventDetails.event)}
             />
           </label>
         </div>

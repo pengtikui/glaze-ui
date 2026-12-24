@@ -16,9 +16,22 @@ export interface PropDoc {
   descriptionZh?: string
 }
 
+/** Where the props a part inherits are documented (scripts/build/upstream.mjs). */
+export interface InheritLinkDoc {
+  kind: 'html' | 'base-ui' | 'glaze' | 'package' | 'local'
+  label: string
+  /** Upstream page; absent for `glaze` and `local` */
+  url?: string
+  /** For `glaze`: which folder the file is in, and its slug */
+  layer?: 'ui' | 'cards' | 'blocks' | 'lib'
+  slug?: string
+  package?: string
+}
+
 export interface ApiSectionDoc {
   name: string
   extends: string
+  inherits?: InheritLinkDoc[]
   props: PropDoc[]
 }
 
@@ -184,6 +197,8 @@ export const SITE_CONFIG = {
   baseUiDocs: 'https://base-ui.com/react/components',
 }
 
+// Written by `pnpm run build:registry` from scripts/catalog/site.json. Add or rename a category there.
+// <generated:categories>
 export const COMPONENT_CATEGORIES = [
   { id: 'layout', title: '布局', en: 'Layout' },
   { id: 'actions', title: '按钮与操作', en: 'Buttons & Actions' },
@@ -246,7 +261,7 @@ export const PAGE_CATEGORIES = [
   { id: 'life', title: '生活与学习', en: 'Life & Learning' },
   { id: 'site', title: '官网与内容', en: 'Websites & Content' },
 ] as const
-
+// </generated:categories>
 
 /** Catalog rows as shipped to the browser (source code and prop tables are fetched on demand). */
 export type ComponentSummary = Pick<ComponentDocMeta, 'slug' | 'title' | 'cnTitle' | 'category'>

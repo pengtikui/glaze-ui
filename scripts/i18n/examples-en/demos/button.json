@@ -35,7 +35,7 @@
   "大号": "Large",
   "添加": "Add",
   "查看详情": "View details",
-  "立即处理": "Resolve",
+  ">处理</Button>": ">Resolve</Button>",
   "放大": "Zoom in",
   "缩小": "Zoom out",
   "无按压缩放": "No press scale",

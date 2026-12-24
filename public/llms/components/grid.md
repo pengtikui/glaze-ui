@@ -2,43 +2,75 @@
 
 > 4-column card grid (2 columns on tablet, 1 on mobile) with automatic dense packing.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/grid`
+- Import from: `@/components/ui/grid`
+- Exports: `Grid`
+- npm dependencies: `cn`
+- Registry dependencies: `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/grid.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/grid-demo.json
 
-```bash
-npx shadcn@latest add @glaze/grid
+## Usage
+
+```tsx
+import { Grid } from '@/components/ui/grid'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <Grid>
+      <Tile size="s" tone="accent">Devices online</Tile>
+      <Tile size="s" tone="white">Uptime</Tile>
+      <Tile size="w" tone="white">Orders this week</Tile>
+    </Grid>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/grid.json`
-- **Import Path**: `@/components/ui/grid`
-- **Exports**: `Grid`
-- **NPM Dependencies**: `cn`
-- **Registry Dependencies**: `@glaze/style`
+## Examples
+
+### Tile sizes
+
+size accepts s, w, t, l, or f for 1x1, 2x1, 1x2, 2x2, and full-width spans.
+
+```tsx
+import { Grid } from '@/components/ui/grid'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <Grid>
+      <Tile size="l" tone="ink">2×2</Tile>
+      <Tile size="t" tone="white">1×2</Tile>
+      <Tile size="s" tone="accent">1×1</Tile>
+      <Tile size="s" tone="white">1×1</Tile>
+      <Tile size="f" tone="white">full width</Tile>
+    </Grid>
+  )
+}
+```
+
+### Fixed columns
+
+```tsx
+import { Grid } from '@/components/ui/grid'
+import { Tile } from '@/components/ui/tile'
+
+export function Example() {
+  return (
+    <Grid className="glaze-grid-cols-2">
+      <Tile tone="white" className="p-5">Used 68%</Tile>
+      <Tile tone="accent" className="p-5">Left 32%</Tile>
+    </Grid>
+  )
+}
+```
 
 ## API Reference
 
 ### Grid
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### CSS Variables
 
 - `--glaze-canvas`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { cn } from 'cn'
-
-export interface GridProps extends React.ComponentProps<'div'> {}
-
-/**
- * 4-column card grid; 2 columns on tablets, 1 on phones.
- * Fix the column count with `glaze-grid-cols-2` or `glaze-grid-cols-1`.
- */
-export function Grid({ className, ...props }: GridProps) {
-  return <div data-slot="grid" className={cn('glaze-grid', className)} {...props} />
-}
-```

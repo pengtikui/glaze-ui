@@ -32,7 +32,7 @@ const RADIUS_CLASSES: Record<FeatureIconSize, string> = {
   md: 'rounded-control',
   lg: 'rounded-control',
   xl: 'rounded-inner',
-  '2xl': 'rounded-[22px]',
+  '2xl': 'rounded-tile',
 }
 
 // The svg covers the whole backplate and is inset with padding, so a Kubai icon plays its hover motion

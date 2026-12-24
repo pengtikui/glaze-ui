@@ -1,0 +1,33 @@
+{
+  "title": "CandlestickChart",
+  "cnTitle": "K 线图",
+  "category": "charts",
+  "kind": "chart",
+  "description": {
+    "zh": "开高低收 K 线，可加成交量、均线、价格线和范围滑块。",
+    "en": "Open-high-low-close candles with optional volume, moving averages, price lines, and a range slider."
+  },
+  "parts": [
+    "CandlestickChart"
+  ],
+  "dataAttributes": [],
+  "cssVars": [],
+  "whenToUse": [
+    {
+      "zh": "股票、基金、外汇等有开高低收四个价格的行情",
+      "en": "Market data with open, high, low, and close prices, such as stocks, funds, or currencies"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "line-chart",
+      "zh": "只有收盘价，或只看走势",
+      "en": "Closing prices only, or the overall trend"
+    },
+    {
+      "slug": "bar-chart",
+      "zh": "只有起止两个值，用 [起, 止] 画浮动条形",
+      "en": "Just a start and an end value; draw floating bars with [start, end]"
+    }
+  ]
+}

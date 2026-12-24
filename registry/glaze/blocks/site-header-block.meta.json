@@ -1,0 +1,27 @@
+{
+  "exportName": "SiteHeaderBlock",
+  "title": {
+    "zh": "网站顶栏",
+    "en": "Site Header & Hero"
+  },
+  "category": "site",
+  "tone": "lemon",
+  "description": {
+    "zh": "带下拉面板的导航，下接首屏大标题。",
+    "en": "Navigation with dropdown panels above a large headline."
+  },
+  "highlights": [
+    {
+      "zh": "带图片的下拉面板",
+      "en": "Dropdown panels with a picture"
+    },
+    {
+      "zh": "手机上收进抽屉菜单",
+      "en": "Menu moves into a drawer on phones"
+    },
+    {
+      "zh": "明暗切换",
+      "en": "Light and dark switch"
+    }
+  ]
+}

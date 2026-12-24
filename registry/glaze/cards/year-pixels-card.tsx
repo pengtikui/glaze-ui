@@ -5,6 +5,7 @@ import { YearPicker, YearPickerCalendar, YearPickerContent, YearPickerTrigger } 
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export interface YearPixelsCardProps extends CardTileProps {
+  /** Heading of the card */
   title: string
   /** What the colors stand for */
   levels: YearPixelLevel[]
@@ -88,7 +89,7 @@ export function YearPixelsCard({
             type="button"
             aria-pressed={filter === i}
             onClick={() => setFilter(filter === i ? null : i)}
-            className="flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs outline-none hover:bg-(--tile-track) focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-(--tile-track)"
+            className="glaze-hit-area flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs outline-none hover:bg-(--tile-track) focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-(--tile-track)"
           >
             <span className="size-3 rounded-xs" style={{ backgroundColor: HUE_PALETTES[level.hue][500] }} />
             {level.label}

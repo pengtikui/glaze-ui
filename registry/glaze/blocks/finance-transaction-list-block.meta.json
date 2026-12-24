@@ -1,0 +1,27 @@
+{
+  "exportName": "FinanceTransactionListBlock",
+  "title": {
+    "zh": "账单明细",
+    "en": "Transaction List"
+  },
+  "category": "finance",
+  "tone": "white",
+  "description": {
+    "zh": "按天分组的收支明细与分类占比。",
+    "en": "Income and spending by day with a category breakdown."
+  },
+  "highlights": [
+    {
+      "zh": "收支、关键词与分类组合筛选",
+      "en": "Combine direction, keyword, and category filters"
+    },
+    {
+      "zh": "汇总金额随筛选变化",
+      "en": "Totals follow the filters"
+    },
+    {
+      "zh": "点分类只看该类支出",
+      "en": "Click a category to see only its spending"
+    }
+  ]
+}

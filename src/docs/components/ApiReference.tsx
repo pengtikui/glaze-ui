@@ -1,4 +1,4 @@
-import { ArrowSquareOut, Cube, Link as LinkIcon, Package } from '@phosphor-icons/react'
+import { ArrowSquareOutIcon, CubeIcon, LinkIcon, PackageIcon } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
 import {
   Table,
@@ -11,7 +11,7 @@ import {
 import { LinkButton } from '@/docs/components/LinkButton'
 import { DEFAULT_LOCALE, localizePath, pickLocale, type Locale } from '@/docs/i18n'
 import { getUi } from '@/docs/i18n/ui'
-import type { ComponentDocMeta } from '@/docs/data/site'
+import type { ComponentDocMeta, InheritLinkDoc } from '@/docs/data/site'
 
 export interface ApiReferenceProps {
   component: ComponentDocMeta
@@ -20,12 +20,28 @@ export interface ApiReferenceProps {
   locale?: Locale
 }
 
+/** Where a link to inherited props goes: the upstream page, another component page, or a part on this page. */
+function inheritHref(
+  link: InheritLinkDoc,
+  sectionNames: ReadonlySet<string>,
+  componentSlugs: ReadonlySet<string>,
+  locale: Locale,
+) {
+  if (link.url) return link.url
+  if (link.kind === 'glaze' && link.layer === 'ui' && link.slug && componentSlugs.has(link.slug)) {
+    return localizePath(`/docs/components/${link.slug}`, locale)
+  }
+  if (link.kind === 'local' && sectionNames.has(link.label)) return `#api-${link.label.toLowerCase()}`
+  return null
+}
+
 export function ApiReference({
   component,
   componentSlugs,
   locale = DEFAULT_LOCALE,
 }: ApiReferenceProps) {
   const ui = getUi(locale)
+  const sectionNames = new Set(component.api.sections.map((sec) => sec.name))
   const { api, dataAttributes, cssVars, baseUiUrl, baseUiPackage, dependencies, registryDependencies } =
     component
 
@@ -38,7 +54,7 @@ export function ApiReference({
         {baseUiUrl && (
           <LinkButton href={baseUiUrl} external variant="soft" size="sm" className="h-7 gap-1.5">
             {baseUiPackage}
-            <ArrowSquareOut size={13} weight="bold" />
+            <ArrowSquareOutIcon size={13} weight="bold" />
           </LinkButton>
         )}
       </div>
@@ -51,7 +67,7 @@ export function ApiReference({
               tone="neutral"
               className="gap-1.5 bg-glaze-n0 font-glaze-mono text-xs text-glaze-n800 select-text"
             >
-              <Cube size={13} className="text-glaze-n500" />
+              <CubeIcon size={13} className="text-glaze-n500" />
               {part}
             </HueTag>
           ))}
@@ -73,6 +89,29 @@ export function ApiReference({
               </span>
             )}
           </div>
+
+          {sec.inherits && sec.inherits.length > 0 && (
+            <p className="m-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-sm text-glaze-n600">
+              <span>{ui.componentPage.apiInherits}</span>
+              {sec.inherits.map((link) => {
+                const href = inheritHref(link, sectionNames, componentSlugs, locale)
+                return href ? (
+                  <a
+                    key={`${link.kind}-${link.label}`}
+                    href={href}
+                    {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="font-glaze-mono text-xs font-medium text-glaze-accent-700 no-underline hover:underline"
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <span key={`${link.kind}-${link.label}`} className="font-glaze-mono text-xs text-glaze-n700">
+                    {link.label}
+                  </span>
+                )
+              })}
+            </p>
+          )}
 
           {sec.props.length > 0 ? (
             <div className="overflow-hidden rounded-tile bg-glaze-n0">
@@ -118,22 +157,9 @@ export function ApiReference({
                 </TableBody>
               </Table>
             </div>
-          ) : (
+          ) : sec.inherits && sec.inherits.length > 0 ? null : (
             <div className="rounded-tile bg-glaze-n0 px-5 py-4 text-sm text-glaze-n600">
               {ui.componentPage.apiExtendsFallback}
-              {baseUiUrl && (
-                <>
-                  {' · '}
-                  <a
-                    href={baseUiUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-glaze-accent-700 no-underline hover:underline"
-                  >
-                    Base UI API →
-                  </a>
-                </>
-              )}
             </div>
           )}
         </div>
@@ -224,7 +250,7 @@ export function ApiReference({
       <div id="registry-dependencies" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-5">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-glaze-n600">
-            <Package size={14} /> NPM
+            <PackageIcon size={14} /> NPM
           </span>
           <div className="flex flex-wrap gap-1.5">
             {dependencies.length > 0 ? (

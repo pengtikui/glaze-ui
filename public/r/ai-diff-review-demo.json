@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-diff-review-demo",
+  "type": "registry:component",
+  "title": "AiDiffReview examples",
+  "description": "Usage examples for AiDiffReview: basic usage; Multi-hunk review and batch actions.",
+  "registryDependencies": [
+    "@glaze/ai-diff-review",
+    "@glaze/button",
+    "@glaze/hue-tag"
+  ],
+  "categories": [
+    "examples",
+    "ai"
+  ],
+  "files": [
+    {
+      "path": "examples/ai-diff-review/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-diff-review/usage.tsx",
+      "content": "import {\n  AiDiffReview,\n  AiDiffReviewCode,\n  AiDiffReviewHeader,\n  AiDiffReviewHunk,\n  AiDiffReviewHunkActions,\n  AiDiffReviewHunkHeader,\n  AiDiffReviewHunkTitle,\n} from '@/components/ui/ai-diff-review'\n\nconst patch = `  const rows = await db.orders.findMany({\n-   where: { userId },\n+   where: { userId, createdAt: { gte: since } },\n+   orderBy: { createdAt: 'desc' },\n    take: 20,\n  })`\n\nexport function Example() {\n  return (\n    <AiDiffReview filePath=\"src/services/orders.ts\" additions={2} deletions={1}>\n      <AiDiffReviewHeader />\n      <AiDiffReviewHunk>\n        <AiDiffReviewHunkHeader>\n          <AiDiffReviewHunkTitle>@@ -42,4 +42,6 @@</AiDiffReviewHunkTitle>\n          <AiDiffReviewHunkActions />\n        </AiDiffReviewHunkHeader>\n        <AiDiffReviewCode diff={patch} />\n      </AiDiffReviewHunk>\n    </AiDiffReview>\n  )\n}\n"
+    },
+    {
+      "path": "examples/ai-diff-review/multi-hunk-actions.tsx",
+      "type": "registry:component",
+      "target": "components/examples/ai-diff-review/multi-hunk-actions.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport {\n  AiDiffReview,\n  AiDiffReviewActions,\n  AiDiffReviewCode,\n  AiDiffReviewHeader,\n  AiDiffReviewHunk,\n  AiDiffReviewHunkActions,\n  AiDiffReviewHunkHeader,\n  AiDiffReviewHunkTitle,\n  type AiDiffDecision,\n} from '@/components/ui/ai-diff-review'\nimport { HueTag } from '@/components/ui/hue-tag'\n\nconst hunk1 = `- const burstLimit = 40\n+ const burstLimit = 120\n+ const windowMs = 60_000`\n\nconst hunk2 = `  if (exceeded) {\n-   return new Response('Too Many Requests', { status: 429 })\n+   return new Response('Too Many Requests', {\n+     status: 429,\n+     headers: { 'Retry-After': '30' },\n+   })\n  }`\n\nexport function Example() {\n  const [d1, setD1] = React.useState<AiDiffDecision>('accepted')\n  const [d2, setD2] = React.useState<AiDiffDecision>('pending')\n\n  return (\n    <AiDiffReview filePath=\"src/api/rate-limit.ts\" additions={5} deletions={2}>\n      <AiDiffReviewHeader>\n        <HueTag size=\"xs\">2 changes</HueTag>\n      </AiDiffReviewHeader>\n      <AiDiffReviewHunk decision={d1} onDecisionChange={setD1}>\n        <AiDiffReviewHunkHeader>\n          <AiDiffReviewHunkTitle>@@ -12,4 +12,5 @@</AiDiffReviewHunkTitle>\n          <AiDiffReviewHunkActions />\n        </AiDiffReviewHunkHeader>\n        <AiDiffReviewCode diff={hunk1} />\n      </AiDiffReviewHunk>\n      <AiDiffReviewHunk decision={d2} onDecisionChange={setD2}>\n        <AiDiffReviewHunkHeader>\n          <AiDiffReviewHunkTitle>@@ -38,3 +39,5 @@</AiDiffReviewHunkTitle>\n          <AiDiffReviewHunkActions />\n        </AiDiffReviewHunkHeader>\n        <AiDiffReviewCode diff={hunk2} />\n      </AiDiffReviewHunk>\n      <AiDiffReviewActions>\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => { setD1('rejected'); setD2('rejected') }}>Reject all</Button>\n        <Button size=\"sm\" variant=\"primary\" onClick={() => { setD1('accepted'); setD2('accepted') }}>Accept all</Button>\n      </AiDiffReviewActions>\n    </AiDiffReview>\n  )\n}\n"
+    }
+  ]
+}

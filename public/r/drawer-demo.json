@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-demo",
+  "type": "registry:component",
+  "title": "Drawer examples",
+  "description": "Usage examples for Drawer: basic usage; With footer actions; Left side; List detail; Top drawer without close button.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/drawer",
+    "@glaze/input",
+    "@glaze/meter",
+    "@glaze/status-pill",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "overlays"
+  ],
+  "files": [
+    {
+      "path": "examples/drawer/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/drawer/usage.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  Drawer,\n  DrawerBody,\n  DrawerContent,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from '@/components/ui/drawer'\nimport { StatusPill } from '@/components/ui/status-pill'\n\nexport function Example() {\n  return (\n    <div className=\"flex gap-2.5\">\n      <Drawer>\n        <DrawerTrigger render={<Button>Right drawer</Button>} />\n        <DrawerContent>\n          <DrawerHeader>\n            <DrawerTitle>Node config check</DrawerTitle>\n          </DrawerHeader>\n          <DrawerBody>\n            <StatusPill status=\"normal\">All checks passed</StatusPill>\n          </DrawerBody>\n        </DrawerContent>\n      </Drawer>\n      <Drawer swipeDirection=\"down\">\n        <DrawerTrigger render={<Button variant=\"secondary\">Bottom drawer</Button>} />\n        <DrawerContent>\n          <DrawerHeader>\n            <DrawerTitle>Quick actions</DrawerTitle>\n          </DrawerHeader>\n          <DrawerBody>\n            <div className=\"flex flex-wrap gap-2.5\">\n              <Button variant=\"secondary\">Restart node</Button>\n              <Button variant=\"secondary\">Export logs</Button>\n            </div>\n          </DrawerBody>\n        </DrawerContent>\n      </Drawer>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/drawer/form-with-footer.tsx",
+      "type": "registry:component",
+      "target": "components/examples/drawer/form-with-footer.tsx",
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport {\n  Drawer,\n  DrawerBody,\n  DrawerContent,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from '@/components/ui/drawer'\nimport { Input } from '@/components/ui/input'\n\nexport function Example() {\n  const [open, setOpen] = React.useState(false)\n  return (\n    <Drawer\n      open={open}\n      onOpenChange={setOpen}\n    >\n      <DrawerTrigger render={<Button variant=\"soft\">New rule</Button>} />\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>New alert rule</DrawerTitle>\n        </DrawerHeader>\n        <DrawerBody>\n          <Input defaultValue=\"CPU overload alert\" />\n        </DrawerBody>\n        <DrawerFooter>\n          <Button variant=\"secondary\" onClick={() => setOpen(false)}>Cancel</Button>\n          <Button onClick={() => setOpen(false)}>Save</Button>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  )\n}\n"
+    },
+    {
+      "path": "examples/drawer/left-custom-width.tsx",
+      "type": "registry:component",
+      "target": "components/examples/drawer/left-custom-width.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  Drawer,\n  DrawerBody,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from '@/components/ui/drawer'\nimport { Input } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <Drawer swipeDirection=\"left\">\n      <DrawerTrigger render={<Button variant=\"secondary\">Filter</Button>} />\n      <DrawerContent className=\"w-[min(560px,calc(100vw-24px))]\">\n        <DrawerHeader>\n          <DrawerTitle>Filter orders</DrawerTitle>\n          <DrawerDescription>3 selected</DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody className=\"flex flex-col gap-3\">\n          <Input placeholder=\"Order ID\" />\n          <Input placeholder=\"Shipping city\" />\n        </DrawerBody>\n        <DrawerFooter className=\"justify-between\">\n          <Button variant=\"ghost\">Reset</Button>\n          <DrawerClose render={<Button>Apply</Button>} />\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  )\n}\n"
+    },
+    {
+      "path": "examples/drawer/list-detail-drawer.tsx",
+      "type": "registry:component",
+      "target": "components/examples/drawer/list-detail-drawer.tsx",
+      "content": "import * as React from 'react'\nimport {\n  Drawer,\n  DrawerBody,\n  DrawerContent,\n  DrawerHeader,\n  DrawerTitle,\n} from '@/components/ui/drawer'\nimport { Meter, MeterLabel, MeterValue } from '@/components/ui/meter'\n\nexport function Example() {\n  const [active, setActive] = React.useState<{ id: string; cpu: number } | null>(null)\n  return (\n    <>\n      <button type=\"button\" onClick={() => setActive({ id: 'cn-sh-01', cpu: 42 })}>View node</button>\n      <Drawer\n        open={Boolean(active)}\n        onOpenChange={(o) => !o && setActive(null)}\n      >\n        <DrawerContent>\n          <DrawerHeader>\n            <DrawerTitle>{active?.id ?? ''}</DrawerTitle>\n          </DrawerHeader>\n          <DrawerBody>\n            {active && <Meter value={active.cpu}><MeterLabel>CPU load</MeterLabel><MeterValue>{`${active.cpu}%`}</MeterValue></Meter>}\n          </DrawerBody>\n        </DrawerContent>\n      </Drawer>\n    </>\n  )\n}\n"
+    },
+    {
+      "path": "examples/drawer/top-and-no-close.tsx",
+      "type": "registry:component",
+      "target": "components/examples/drawer/top-and-no-close.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport {\n  Drawer,\n  DrawerBody,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from '@/components/ui/drawer'\n\nexport function Example() {\n  return (\n    <Drawer swipeDirection=\"up\">\n      <DrawerTrigger render={<Button variant=\"secondary\">Top announcement</Button>} />\n      <DrawerContent showCloseButton={false}>\n        <DrawerHeader>\n          <DrawerTitle>Scheduled maintenance</DrawerTitle>\n          <DrawerDescription>Gateway certificates will be rotated this Sunday, 02:00 – 04:00.</DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <p className=\"m-0 text-sm text-glaze-n700\">Traffic fails over automatically.</p>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose render={<Button size=\"sm\">Got it</Button>} />\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  )\n}\n"
+    }
+  ]
+}

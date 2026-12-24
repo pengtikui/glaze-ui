@@ -1,0 +1,13 @@
+{
+  "code": "W65",
+  "componentName": "MeetingRoomCard",
+  "name": {
+    "zh": "会议室",
+    "en": "Meeting Room"
+  },
+  "slots": {
+    "zh": "会议室与人数 · 当前状态 · 当天占用时段 · 预订按钮",
+    "en": "Room and capacity · current status · bookings of the day · book button"
+  },
+  "domain": "workspace"
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-demo",
+  "type": "registry:component",
+  "title": "Field examples",
+  "description": "Usage examples for Field: basic usage; Validation errors; Disabled and invalid; Horizontal layout, groups, and native controls.",
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/field",
+    "@glaze/input",
+    "@glaze/style",
+    "@glaze/switch"
+  ],
+  "categories": [
+    "examples",
+    "inputs"
+  ],
+  "files": [
+    {
+      "path": "examples/field/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/field/usage.tsx",
+      "content": "import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'\nimport { Input } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <Field name=\"domain\">\n      <FieldLabel>Custom domain</FieldLabel>\n      <Input placeholder=\"https://example.com\" />\n      <FieldDescription>Takes about 10 minutes to apply</FieldDescription>\n    </Field>\n  )\n}\n"
+    },
+    {
+      "path": "examples/field/validation-errors.tsx",
+      "type": "registry:component",
+      "target": "components/examples/field/validation-errors.tsx",
+      "content": "import { Button } from '@/components/ui/button'\nimport { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'\nimport { Input } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <form className=\"flex flex-col gap-4\" onSubmit={(e) => e.preventDefault()}>\n      <Field name=\"slug\" validationMode=\"onBlur\">\n        <FieldLabel>Repository name</FieldLabel>\n        <Input required pattern=\"^[a-z0-9-]+$\" placeholder=\"e.g. order-service\" />\n        <FieldDescription>Lowercase letters, numbers, and hyphens only</FieldDescription>\n        <FieldError match=\"valueMissing\">Repository name is required</FieldError>\n        <FieldError match=\"patternMismatch\">Use only lowercase letters, numbers, and hyphens (-)</FieldError>\n      </Field>\n      <Button type=\"submit\" size=\"sm\">Submit</Button>\n    </form>\n  )\n}\n"
+    },
+    {
+      "path": "examples/field/disabled-and-invalid.tsx",
+      "type": "registry:component",
+      "target": "components/examples/field/disabled-and-invalid.tsx",
+      "content": "import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'\nimport { Input } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <Field name=\"org\" disabled>\n        <FieldLabel>Organization</FieldLabel>\n        <Input defaultValue=\"acme-core\" />\n      </Field>\n      <Field name=\"token\" invalid>\n        <FieldLabel>Access token</FieldLabel>\n        <Input defaultValue=\"tok_expired_920\" />\n        <FieldError match={true}>This token has expired</FieldError>\n      </Field>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "examples/field/horizontal-and-group.tsx",
+      "type": "registry:component",
+      "target": "components/examples/field/horizontal-and-group.tsx",
+      "content": "import {\n  Field,\n  FieldContent,\n  FieldControl,\n  FieldDescription,\n  FieldGroup,\n  FieldLabel,\n  FieldSeparator,\n} from '@/components/ui/field'\nimport { Switch } from '@/components/ui/switch'\n\nexport function Example() {\n  return (\n    <FieldGroup className=\"max-w-md\">\n      <Field name=\"alerts\" orientation=\"horizontal\" className=\"justify-between\">\n        <FieldContent>\n          <FieldLabel>Anomaly alerts</FieldLabel>\n          <FieldDescription>Notify when error rate exceeds 1%</FieldDescription>\n        </FieldContent>\n        <Switch defaultChecked hue=\"accent\" />\n      </Field>\n      <FieldSeparator />\n      <Field name=\"webhook-port\">\n        <FieldLabel>Listen port</FieldLabel>\n        <FieldControl\n          type=\"number\"\n          defaultValue={8080}\n          className=\"h-10 rounded-full bg-glaze-n25 px-4 text-sm outline-none\"\n        />\n      </Field>\n    </FieldGroup>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,6 +1,15 @@
 import * as React from 'react'
 import { BarChart } from '@/components/ui/bar-chart'
-import { REVENUE_DATA, LOAD_DATA, TRIAL_DATA, CASH_DATA } from './shared-charts'
+import {
+  REVENUE_DATA,
+  REVENUE_DATA_CODE,
+  LOAD_DATA,
+  LOAD_DATA_CODE,
+  TRIAL_DATA,
+  TRIAL_DATA_CODE,
+  CASH_DATA,
+  CASH_DATA_CODE,
+} from './shared-charts'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 const RANKING_DATA = [
@@ -46,6 +55,29 @@ function SelectableBarDemo() {
     </div>
   )
 }
+
+const RANKING_DATA_CODE = `const data = [
+  { region: '华东上海', qps: 4820 },
+  { region: '华北北京', qps: 3960 },
+  { region: '华南深圳', qps: 3410 },
+  { region: '亚太新加坡', qps: 2780 },
+  { region: '美西硅谷', qps: 2150 },
+]`
+
+const POPULATION_DATA_CODE = `const data = [
+  { age: '65+', male: -6, female: 8 },
+  { age: '50–64', male: -11, female: 12 },
+  { age: '35–49', male: -15, female: 14 },
+  { age: '20–34', male: -13, female: 12 },
+  { age: '0–19', male: -9, female: 8 },
+]`
+
+const SCHEDULE_DATA_CODE = `const data = [
+  { task: '需求评审', span: [0, 2] },
+  { task: '接口开发', span: [2, 7] },
+  { task: '前端联调', span: [5, 10] },
+  { task: '灰度发布', span: [10, 12] },
+]`
 
 const demo: ComponentDemoGroup = {
   hero: {
@@ -97,6 +129,8 @@ export function Example() {
         />
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
+
+${REVENUE_DATA_CODE}
 
 export function Example() {
   return (
@@ -216,6 +250,8 @@ export function Example() {
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
 
+${REVENUE_DATA_CODE}
+
 export function Example() {
   return (
     <BarChart
@@ -257,6 +293,8 @@ export function Example() {
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
 
+${RANKING_DATA_CODE}
+
 export function Example() {
   return (
     <BarChart
@@ -294,6 +332,8 @@ export function Example() {
         />
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
+
+${REVENUE_DATA_CODE}
 
 export function Example() {
   return (
@@ -333,6 +373,8 @@ export function Example() {
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
 
+${REVENUE_DATA_CODE}
+
 export function Example() {
   return (
     <BarChart
@@ -363,6 +405,8 @@ export function Example() {
         />
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
+
+${CASH_DATA_CODE}
 
 export function Example() {
   return (
@@ -399,6 +443,8 @@ export function Example() {
         />
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
+
+${POPULATION_DATA_CODE}
 
 export function Example() {
   return (
@@ -439,6 +485,8 @@ export function Example() {
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
 
+${SCHEDULE_DATA_CODE}
+
 export function Example() {
   return (
     <BarChart
@@ -468,6 +516,8 @@ export function Example() {
         />
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
+
+${TRIAL_DATA_CODE}
 
 export function Example() {
   return (
@@ -501,6 +551,8 @@ export function Example() {
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
 
+${REVENUE_DATA_CODE}
+
 export function Example() {
   return (
     <BarChart
@@ -525,6 +577,8 @@ export function Example() {
       render: () => <SelectableBarDemo />,
       code: `import * as React from 'react'
 import { BarChart } from '@/components/ui/bar-chart'
+
+${REVENUE_DATA_CODE}
 
 export function Example() {
   const [index, setIndex] = React.useState(2)
@@ -568,6 +622,8 @@ export function Example() {
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
 
+${REVENUE_DATA_CODE}
+
 export function Example() {
   return (
     <BarChart
@@ -603,6 +659,8 @@ export function Example() {
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
 
+${LOAD_DATA_CODE}
+
 export function Example() {
   return (
     <BarChart
@@ -631,6 +689,8 @@ export function Example() {
         />
       ),
       code: `import { BarChart } from '@/components/ui/bar-chart'
+
+${LOAD_DATA_CODE}
 
 export function Example() {
   return (

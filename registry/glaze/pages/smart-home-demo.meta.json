@@ -1,0 +1,33 @@
+{
+  "slug": "smart-home",
+  "exportName": "SmartHomeDemoPage",
+  "index": "12",
+  "title": {
+    "zh": "智能家居",
+    "en": "Smart Home Console"
+  },
+  "badge": "LIVING.OS",
+  "tone": "aqua",
+  "colorMode": "expressive",
+  "palette": "botanical",
+  "category": "dashboard",
+  "fullBleed": false,
+  "description": {
+    "zh": "房间传感器、空调灯光、光伏能源流向与场景控制。",
+    "en": "Room sensors, climate and lighting controls, solar power flow, and home scenes."
+  },
+  "highlights": [
+    {
+      "zh": "回家 / 影院 / 睡眠 / 离家场景实时联动设备与功耗",
+      "en": "Home, Cinema, Sleep, and Away scenes sync devices and power draw live"
+    },
+    {
+      "zh": "新增家庭光伏/储能/电网动态能源流向卡",
+      "en": "Animated solar, battery, and grid power flow card"
+    },
+    {
+      "zh": "长按离家断电防误触确认与多曲目播放控制",
+      "en": "Hold-to-confirm away power-off guard and multi-track media player"
+    }
+  ]
+}

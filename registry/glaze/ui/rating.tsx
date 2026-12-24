@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { Star, StarHalf } from '@phosphor-icons/react'
+import { StarIcon, StarHalfIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { useTileTheme } from '@/components/ui/tile'
 import {
@@ -33,6 +33,7 @@ export interface RatingProps extends Omit<React.ComponentProps<'div'>, 'defaultV
   name?: string
   /** Star color */
   hue?: Hue
+  /** Star size: sm 15px, md 20px, lg 26px */
   size?: RatingSize
 }
 
@@ -120,9 +121,9 @@ export function Rating({
               style={{ color: isFull || isHalf ? activeColor : 'var(--glaze-n300)' }}
             >
               {isHalf ? (
-                <StarHalf size={px} weight="fill" />
+                <StarHalfIcon size={px} weight="fill" />
               ) : (
-                <Star size={px} weight={isFull ? 'fill' : 'regular'} />
+                <StarIcon size={px} weight={isFull ? 'fill' : 'regular'} />
               )}
             </span>
           )
@@ -140,9 +141,9 @@ export function Rating({
             style={{ color: isFull || isHalf ? activeColor : 'var(--glaze-n300)' }}
           >
             {isHalf ? (
-              <StarHalf size={px} weight="fill" />
+              <StarHalfIcon size={px} weight="fill" />
             ) : (
-              <Star size={px} weight={isFull ? 'fill' : 'regular'} />
+              <StarIcon size={px} weight={isFull ? 'fill' : 'regular'} />
             )}
           </button>
         )

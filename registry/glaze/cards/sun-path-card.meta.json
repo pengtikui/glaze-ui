@@ -1,0 +1,13 @@
+{
+  "code": "W74",
+  "componentName": "SunPathCard",
+  "name": {
+    "zh": "日出日落",
+    "en": "Sunrise and Sunset"
+  },
+  "slots": {
+    "zh": "白昼时长 · 太阳轨迹 · 日出与日落时间",
+    "en": "Day length · path of the sun · sunrise and sunset times"
+  },
+  "domain": "life"
+}

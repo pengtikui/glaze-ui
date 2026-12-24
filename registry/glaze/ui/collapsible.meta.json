@@ -1,0 +1,56 @@
+{
+  "title": "Collapsible",
+  "cnTitle": "折叠区",
+  "category": "data",
+  "kind": "base-ui",
+  "baseUiSlug": "collapsible",
+  "baseUiPackage": "@base-ui/react/collapsible",
+  "description": {
+    "zh": "单个可以展开收起的区域。",
+    "en": "Single expandable and collapsible content section."
+  },
+  "parts": [
+    "Collapsible",
+    "CollapsibleTrigger",
+    "CollapsibleContent"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-open",
+      "zh": "处于展开态",
+      "en": "Present when expanded"
+    },
+    {
+      "attr": "data-panel-open",
+      "zh": "触发器关联面板已展开",
+      "en": "Present on the trigger when the panel is expanded"
+    }
+  ],
+  "cssVars": [
+    "--collapsible-panel-height"
+  ],
+  "whenToUse": [
+    {
+      "zh": "单个「高级设置」「更多筛选」「展开详情」的局部显隐控制",
+      "en": "Single show/hide disclosure such as \"Advanced settings\", \"More filters\", or \"Show details\""
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "accordion",
+      "zh": "多组平级折叠项需要统一编排或手风琴互斥",
+      "en": "Multiple peer collapsible sections coordinated together"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Enter / Space",
+      "zh": "切换展开 / 收起状态",
+      "en": "Toggle expanded / collapsed state"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

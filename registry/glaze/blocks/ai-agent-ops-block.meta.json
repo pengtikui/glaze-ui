@@ -1,0 +1,27 @@
+{
+  "exportName": "AiAgentOpsBlock",
+  "title": {
+    "zh": "代理运营台",
+    "en": "AI Agent Ops"
+  },
+  "category": "ai",
+  "tone": "periwinkle",
+  "description": {
+    "zh": "运行中代理、审批队列、执行瀑布流与缓存命中指标。",
+    "en": "Operations console for active agents, approval queue, trace waterfall, and cache metrics."
+  },
+  "highlights": [
+    {
+      "zh": "待审批风险分级与高危拦截",
+      "en": "Risk-tiered approval queue with high-risk safeguards"
+    },
+    {
+      "zh": "运行中代理与 Token 预算概览",
+      "en": "Running agent status and token budget summary"
+    },
+    {
+      "zh": "执行追踪瀑布流与 SLO 子弹图",
+      "en": "Execution trace waterfall and SLO bullet chart"
+    }
+  ]
+}

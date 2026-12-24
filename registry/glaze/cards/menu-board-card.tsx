@@ -1,4 +1,4 @@
-import { Fire, Leaf } from '@phosphor-icons/react'
+import { FireIcon, LeafIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
@@ -9,6 +9,7 @@ export interface MenuBoardCardProps extends CardTileProps {
   meta?: string
   /** Picture beside the menu */
   picture?: string
+  /** Menu sections, each with a heading and its dishes */
   sections: MenuBoardSection[]
   /** Currency symbol; leave empty to show numbers alone */
   currency?: string
@@ -57,8 +58,8 @@ export function MenuBoardCard({
                 <li key={item.name} className={cn('flex items-baseline gap-2 text-base', item.soldOut && 'opacity-45')}>
                   <span className={cn('flex items-center gap-1.5', item.soldOut && 'line-through')}>
                     {item.name}
-                    {item.spicy && <Fire size={16} weight="fill" className="text-glaze-coral-300" aria-label="辣" />}
-                    {item.vegetarian && <Leaf size={16} weight="fill" className="text-glaze-mint-300" aria-label="素" />}
+                    {item.spicy && <FireIcon size={16} weight="fill" className="text-glaze-coral-300" aria-label="辣" />}
+                    {item.vegetarian && <LeafIcon size={16} weight="fill" className="text-glaze-mint-300" aria-label="素" />}
                   </span>
                   <span aria-hidden className="flex-1 border-b-2 border-dotted border-(--tile-ink)/25" />
                   <span className="font-semibold tabular-nums">{item.soldOut ? '售罄' : `${currency}${item.price}`}</span>

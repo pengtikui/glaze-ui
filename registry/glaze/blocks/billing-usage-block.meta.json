@@ -1,0 +1,27 @@
+{
+  "exportName": "BillingUsageBlock",
+  "title": {
+    "zh": "订阅与用量账单",
+    "en": "Billing & Usage"
+  },
+  "category": "commerce",
+  "tone": "mint",
+  "description": {
+    "zh": "当前套餐、配额预测告警、资源子弹图与历史发票。",
+    "en": "Active plan card, quota forecast alert, resource bullet charts, and invoice history."
+  },
+  "highlights": [
+    {
+      "zh": "滚动数字展示月费与续费周期",
+      "en": "RollingNumber display for monthly spend and billing cycle"
+    },
+    {
+      "zh": "虚线预测配额触顶告警卡",
+      "en": "Dashed forecast alert warning before quota exhaustion"
+    },
+    {
+      "zh": "资源用量对比与发票下载",
+      "en": "Resource utilization comparison with invoice downloads"
+    }
+  ]
+}

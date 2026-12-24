@@ -1,0 +1,131 @@
+{
+  "title": "Select",
+  "cnTitle": "下拉选择",
+  "category": "selection",
+  "kind": "base-ui",
+  "baseUiSlug": "select",
+  "baseUiPackage": "@base-ui/react/select",
+  "description": {
+    "zh": "下拉选择框，支持分组和搜索。",
+    "en": "Dropdown select control with option groups and search."
+  },
+  "parts": [
+    "Select",
+    "SelectTrigger",
+    "SelectValue",
+    "SelectContent",
+    "SelectItem",
+    "SelectGroup",
+    "SelectLabel",
+    "SelectSeparator",
+    "SelectFilterProvider",
+    "SelectInput",
+    "SelectClear",
+    "SelectEmpty",
+    "SelectList",
+    "useSelectFilter"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-popup-open",
+      "zh": "下拉列表处于展开状态",
+      "en": "Present when the dropdown list is open"
+    },
+    {
+      "attr": "data-highlighted",
+      "zh": "当前键盘/悬停高亮选项",
+      "en": "Present on the keyboard- or pointer-highlighted item"
+    },
+    {
+      "attr": "data-selected",
+      "zh": "当前已选中选项",
+      "en": "Present on the currently selected item"
+    },
+    {
+      "attr": "data-starting-style",
+      "zh": "浮层进场初始帧",
+      "en": "Present on the initial enter animation frame"
+    },
+    {
+      "attr": "data-ending-style",
+      "zh": "浮层退场结束帧",
+      "en": "Present on the final exit animation frame"
+    }
+  ],
+  "cssVars": [
+    "--transform-origin",
+    "--anchor-width"
+  ],
+  "whenToUse": [
+    {
+      "zh": "从固定选项中单选或多选，选完收起，触发按钮上显示结果",
+      "en": "Single or multiple selection from fixed options, collapsed afterward with the result shown on the trigger"
+    },
+    {
+      "zh": "表单提交字段（状态、国家、角色、排序方式）",
+      "en": "Form fields such as status, country, role, or sort order"
+    },
+    {
+      "zh": "选项较多时套一层 SelectFilterProvider，在下拉列表顶部加搜索框",
+      "en": "Longer lists: wrap it in SelectFilterProvider to add a search box at the top of the dropdown"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "combobox",
+      "zh": "希望直接在输入框里打字查找，或需要多选标签（ComboboxTagInput）",
+      "en": "Typing directly into the field to find an option, or multi-select tags (ComboboxTagInput)"
+    },
+    {
+      "slug": "listbox",
+      "zh": "选项要一直展开在页面里，且不随表单提交",
+      "en": "Options that stay visible on the page and are not submitted with a form"
+    },
+    {
+      "slug": "autocomplete",
+      "zh": "允许用户输入列表里不存在的自由值，仅提供联想",
+      "en": "Allowing arbitrary user text outside the suggestion list"
+    },
+    {
+      "slug": "segmented-control",
+      "zh": "只有 2–4 个短选项，直接平铺点击更高效",
+      "en": "2–4 short options that are faster to click inline"
+    },
+    {
+      "slug": "menu",
+      "zh": "点击列表项执行的是动作/命令，而不是选中并保留一个表单值",
+      "en": "Items execute actions or commands instead of selecting a form value"
+    }
+  ],
+  "keyboard": [
+    {
+      "key": "Space / Enter / ↓",
+      "zh": "展开选项列表",
+      "en": "Open the option list"
+    },
+    {
+      "key": "↑ / ↓",
+      "zh": "高亮上一项或下一项",
+      "en": "Highlight the previous or next option"
+    },
+    {
+      "key": "Enter",
+      "zh": "单选时选中高亮项并关闭列表。多选时切换该项的选中状态，列表保持打开",
+      "en": "Select the highlighted option and close the list. In multiple mode, toggle the option and keep the list open"
+    },
+    {
+      "key": "Esc",
+      "zh": "关闭列表，保留已做的选择",
+      "en": "Close the list and keep the current selection"
+    },
+    {
+      "key": "A–Z",
+      "zh": "在 SelectFilterProvider 内打开列表后筛选选项",
+      "en": "Filter the open list inside SelectFilterProvider"
+    }
+  ],
+  "reducedMotion": {
+    "zh": "系统开启减动效时自动取消过渡与脉冲动画",
+    "en": "Automatically disables transitions and pulse animations when reduced motion is enabled"
+  }
+}

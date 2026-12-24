@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Check, Play, Plus } from '@phosphor-icons/react'
+import { CheckIcon, PlayIcon, PlusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { AspectRatio } from '@/components/ui/aspect-ratio'
 import { Button } from '@/components/ui/button'
@@ -11,10 +11,16 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel'
 import { Tile, type TileProps } from '@/components/ui/tile'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import { SCENES } from '@/lib/scenes'
 
 export interface MediaStreamShelfBlockProps
   extends Omit<TileProps, 'title' | 'defaultValue' | 'onPlay' | 'size' | 'tone' | 'render'> {
+  /** Every title the shelves can show; the first one fills the large picture */
   titles?: MediaStreamTitle[]
   /** Title IDs from rank 1 down */
   ranking?: string[]
@@ -22,11 +28,17 @@ export interface MediaStreamShelfBlockProps
   watching?: { id: string; episode: string; progress: number }[]
   /** Title ID in the large picture at first */
   defaultValue?: string
+  /** Title IDs on the watchlist; pass it with onWatchlistChange to control the list */
+  watchlist?: string[]
   /** Title IDs on the watchlist at first */
   defaultWatchlist?: string[]
+  /** Called with the title ID when play is pressed, in the large picture or on a shelf */
   onPlay?: (id: string) => void
-  onWatchlistChange?: (ids: string[]) => void
+  /** Called with the next title IDs when a title is added to or removed from the watchlist */
+  onWatchlistChange?: (ids: string[], eventDetails: MediaStreamShelfBlockChangeEventDetails) => void
 }
+
+export type MediaStreamShelfBlockChangeEventDetails = ChangeEventDetails<'item-press'>
 
 export interface MediaStreamTitle {
   id: string
@@ -65,6 +77,7 @@ export function MediaStreamShelfBlock({
   ranking = DEFAULT_RANKING,
   watching = DEFAULT_WATCHING,
   defaultValue,
+  watchlist: watchlistProp,
   defaultWatchlist = ['mist', 'harbor', 'cabin'],
   onPlay,
   onWatchlistChange,
@@ -72,17 +85,19 @@ export function MediaStreamShelfBlock({
   ...props
 }: MediaStreamShelfBlockProps) {
   const [current, setCurrent] = React.useState(defaultValue ?? titles[0]?.id)
-  const [watchlist, setWatchlist] = React.useState(defaultWatchlist)
+  const [watchlist, setWatchlist] = useControllableState<
+    string[],
+    MediaStreamShelfBlockChangeEventDetails
+  >(watchlistProp, defaultWatchlist, onWatchlistChange)
   const heroRef = React.useRef<HTMLDivElement>(null)
   const find = (id: string) => titles.find((item) => item.id === id)
   const hero = find(current ?? '') ?? titles[0]
   if (!hero) return null
 
   const saved = watchlist.includes(hero.id)
-  const toggleSaved = () => {
+  const toggleSaved = (event: React.MouseEvent) => {
     const next = saved ? watchlist.filter((id) => id !== hero.id) : [hero.id, ...watchlist]
-    setWatchlist(next)
-    onWatchlistChange?.(next)
+    setWatchlist(next, createChangeEventDetails('item-press', event))
   }
 
   const show = (id: string) => {
@@ -136,11 +151,11 @@ export function MediaStreamShelfBlock({
           <p className="m-0 max-w-lg text-base text-pretty sm:text-lg">{hero.summary}</p>
           <div className="flex flex-wrap gap-2">
             <Button size="lg" onClick={() => onPlay?.(hero.id)} className="bg-glaze-n0 text-glaze-n900 hover:bg-glaze-n100">
-              <Play size={18} weight="fill" />
+              <PlayIcon size={18} weight="fill" />
               播放
             </Button>
             <Button size="lg" variant="dark-surface" aria-pressed={saved} onClick={toggleSaved}>
-              {saved ? <Check size={18} weight="bold" /> : <Plus size={18} weight="bold" />}
+              {saved ? <CheckIcon size={18} weight="bold" /> : <PlusIcon size={18} weight="bold" />}
               {saved ? '已在片单' : '加入片单'}
             </Button>
           </div>
@@ -187,7 +202,7 @@ export function MediaStreamShelfBlock({
                       </AspectRatio>
                       <span className="absolute inset-0 flex items-center justify-center bg-glaze-ink/25 transition-colors group-hover:bg-glaze-ink/50">
                         <span className="flex size-12 items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900">
-                          <Play size={20} weight="fill" />
+                          <PlayIcon size={20} weight="fill" />
                         </span>
                       </span>
                       <span className="absolute inset-x-0 bottom-0 h-1.5 bg-glaze-n0/30">

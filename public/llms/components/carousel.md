@@ -2,17 +2,343 @@
 
 > Horizontal or vertical set of slides to swipe through, built on Embla.
 
-## Installation (shadcn CLI)
+- Install: `npx shadcn@latest add @glaze/carousel`
+- Import from: `@/components/ui/carousel`
+- Exports: `useCarousel`, `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselControls`, `CarouselPrevious`, `CarouselNext`, `CarouselIndicators`, `CarouselIndicator`
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`, `embla-carousel-react`
+- Registry dependencies: `@glaze/button`, `@glaze/controllable`, `@glaze/motion`, `@glaze/style`
+- Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/carousel.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/carousel-demo.json
 
-```bash
-npx shadcn@latest add @glaze/carousel
+## Usage
+
+```tsx
+import BicycleIcon from 'kubai-icons-react/icons/bicycle'
+import LeafIcon from 'kubai-icons-react/icons/leaf'
+import MountainIcon from 'kubai-icons-react/icons/mountain'
+import SailboatIcon from 'kubai-icons-react/icons/sailboat'
+import TentIcon from 'kubai-icons-react/icons/tent'
+import {
+  Carousel,
+  CarouselContent,
+  CarouselControls,
+  CarouselIndicators,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel'
+import { FeatureIcon } from '@/components/ui/feature-icon'
+import { Tile } from '@/components/ui/tile'
+
+const TRIPS = [
+  { name: 'Bamboo forest hike', days: '2 days, 1 night', price: '¥680', tone: 'mint', icon: <MountainIcon /> },
+  { name: 'Island camping', days: '3 days, 2 nights', price: '¥1,280', tone: 'sky', icon: <TentIcon /> },
+  { name: 'Lakeside bike tour', days: '2 days, 1 night', price: '¥760', tone: 'peach', icon: <BicycleIcon /> },
+  { name: 'Tea garden visit', days: '1 day', price: '¥320', tone: 'lemon', icon: <LeafIcon /> },
+  { name: 'Sailing lesson', days: '1 day', price: '¥450', tone: 'aqua', icon: <SailboatIcon /> },
+] as const
+
+export function Example() {
+  return (
+    <Carousel aria-label="Weekend trips" opts={{ align: 'start' }} className="max-w-2xl">
+      <CarouselContent>
+        {TRIPS.map((trip) => (
+          <CarouselItem key={trip.name} className="basis-4/5 sm:basis-1/2">
+            <Tile tone={trip.tone} className="h-full">
+              <FeatureIcon hue={trip.tone}>{trip.icon}</FeatureIcon>
+              <div>
+                <div className="text-xl font-semibold tracking-tight">{trip.name}</div>
+                <div className="mt-1 flex justify-between text-sm text-(--tile-soft)">
+                  <span>{trip.days}</span>
+                  <span className="font-medium">from {trip.price}</span>
+                </div>
+              </div>
+            </Tile>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselControls>
+        <CarouselPrevious />
+        <CarouselIndicators />
+        <CarouselNext />
+      </CarouselControls>
+    </Carousel>
+  )
+}
 ```
 
-- **Registry JSON**: `/r/carousel.json`
-- **Import Path**: `@/components/ui/carousel`
-- **Exports**: `useCarousel`, `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselControls`, `CarouselPrevious`, `CarouselNext`, `CarouselIndicators`, `CarouselIndicator`
-- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`, `embla-carousel-react`
-- **Registry Dependencies**: `@glaze/button`, `@glaze/controllable`, `@glaze/motion`, `@glaze/style`
+## Examples
+
+### Several at once
+
+basis-* sets how many fit; slidesToScroll: "auto" pages by a full view.
+
+```tsx
+import CameraIcon from 'kubai-icons-react/icons/camera'
+import CoffeeMachineIcon from 'kubai-icons-react/icons/coffee-machine'
+import HeadphonesIcon from 'kubai-icons-react/icons/headphones'
+import KeyboardIcon from 'kubai-icons-react/icons/keyboard'
+import LampIcon from 'kubai-icons-react/icons/lamp'
+import TentIcon from 'kubai-icons-react/icons/tent'
+import {
+  Carousel,
+  CarouselContent,
+  CarouselControls,
+  CarouselIndicators,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel'
+import { FeatureIcon } from '@/components/ui/feature-icon'
+import { Tile } from '@/components/ui/tile'
+
+const PRODUCTS = [
+  { name: 'Headphones', price: '¥1,299', icon: <HeadphonesIcon /> },
+  { name: 'Keyboard', price: '¥599', icon: <KeyboardIcon /> },
+  { name: 'Desk lamp', price: '¥239', icon: <LampIcon /> },
+  { name: 'Instant camera', price: '¥749', icon: <CameraIcon /> },
+  { name: 'Coffee machine', price: '¥899', icon: <CoffeeMachineIcon /> },
+  { name: 'Two-person tent', price: '¥469', icon: <TentIcon /> },
+]
+
+export function Example() {
+  return (
+    <Carousel aria-label="You may also like" opts={{ align: 'start', slidesToScroll: 'auto' }}>
+      <CarouselContent>
+        {PRODUCTS.map((product) => (
+          <CarouselItem key={product.name} className="basis-1/2 sm:basis-1/3">
+            <Tile className="h-full">
+              <FeatureIcon>{product.icon}</FeatureIcon>
+              <div>
+                <div className="text-sm text-glaze-n700">{product.name}</div>
+                <div className="text-xl font-semibold tracking-tight">{product.price}</div>
+              </div>
+            </Tile>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselControls>
+        <CarouselPrevious />
+        <CarouselIndicators />
+        <CarouselNext />
+      </CarouselControls>
+    </Carousel>
+  )
+}
+```
+
+### Buttons in the header
+
+useCarousel reads the current position and the total.
+
+```tsx
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  useCarousel,
+} from '@/components/ui/carousel'
+import { Tile } from '@/components/ui/tile'
+
+const REVIEWS = [
+  { name: 'Mia Zhou', room: 'Lake view king', text: 'The lake is right outside the window and breakfast was great. I’d book the same room again.' },
+  { name: 'Leo Chen', room: 'Family suite', text: 'The front desk booked a boat tour for us. The kids loved it, and checkout was quick.' },
+  { name: 'Lena Lin', room: 'Garden twin', text: 'Five minutes on foot from the station, quiet at night, and you can swap the pillows.' },
+]
+
+function CarouselCount() {
+  const { value, count } = useCarousel()
+  return (
+    <span className="mr-1 text-xs text-glaze-n600">{count > 0 && `${value + 1} / ${count}`}</span>
+  )
+}
+
+export function Example() {
+  return (
+    <Tile className="min-h-0 w-full max-w-md">
+      <Carousel aria-labelledby="reviews-title">
+        <div className="flex items-center gap-2">
+          <h3 id="reviews-title" className="m-0 flex-1 text-xl font-semibold tracking-tight">
+            Guest reviews
+          </h3>
+          <CarouselCount />
+          <CarouselPrevious className="h-8 w-8" />
+          <CarouselNext className="h-8 w-8" />
+        </div>
+        <CarouselContent>
+          {REVIEWS.map((review) => (
+            <CarouselItem key={review.name}>
+              <p className="m-0 text-base text-glaze-n900">{review.text}</p>
+              <p className="m-0 mt-3 text-sm text-glaze-n600">
+                {review.name} · {review.room}
+              </p>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </Carousel>
+    </Tile>
+  )
+}
+```
+
+### Controlled
+
+```tsx
+import * as React from 'react'
+import BellRingIcon from 'kubai-icons-react/icons/bell-ring'
+import CalendarCheckIcon from 'kubai-icons-react/icons/calendar-check'
+import UsersIcon from 'kubai-icons-react/icons/users'
+import { Button } from '@/components/ui/button'
+import {
+  Carousel,
+  CarouselContent,
+  CarouselControls,
+  CarouselIndicators,
+  CarouselItem,
+} from '@/components/ui/carousel'
+import { FeatureIcon } from '@/components/ui/feature-icon'
+import { Tile } from '@/components/ui/tile'
+
+const TOUR = [
+  { title: 'Create an event', text: 'Drag on the calendar to set the start and end.', icon: <CalendarCheckIcon /> },
+  { title: 'Invite people', text: 'Type a name to see when everyone is free.', icon: <UsersIcon /> },
+  { title: 'Turn on reminders', text: 'Get notified 10 minutes before a meeting.', icon: <BellRingIcon /> },
+]
+
+export function Example() {
+  const [step, setStep] = React.useState(0)
+  const last = step === TOUR.length - 1
+
+  return (
+    <Tile className="w-full max-w-sm gap-5">
+      <Carousel aria-label="Getting started" value={step} onValueChange={setStep}>
+        <CarouselContent>
+          {TOUR.map((item) => (
+            <CarouselItem key={item.title} className="flex flex-col items-center text-center">
+              <FeatureIcon size="xl">{item.icon}</FeatureIcon>
+              <h3 className="m-0 mt-4 text-xl font-semibold tracking-tight">{item.title}</h3>
+              <p className="m-0 mt-1 text-sm text-glaze-n600">{item.text}</p>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselControls>
+          <CarouselIndicators />
+        </CarouselControls>
+      </Carousel>
+      <div className="flex justify-between">
+        <Button variant="ghost" disabled={step === 0} onClick={() => setStep(step - 1)}>
+          Back
+        </Button>
+        <Button onClick={() => setStep(last ? 0 : step + 1)}>{last ? 'Start over' : 'Next'}</Button>
+      </div>
+    </Tile>
+  )
+}
+```
+
+### Loop
+
+```tsx
+import {
+  Carousel,
+  CarouselContent,
+  CarouselIndicators,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel'
+import { Tile } from '@/components/ui/tile'
+
+const BANNERS = [
+  { title: '$50 off orders over $300', text: 'Jan 5 – Jan 12', tone: 'ink' },
+  { title: 'Free shipping on your first order', text: 'Within 7 days of signing up', tone: 'lilac-dark' },
+  { title: 'Up to $800 for your old device', text: 'Phones, tablets, and laptops', tone: 'aqua-dark' },
+] as const
+
+export function Example() {
+  return (
+    <Carousel aria-label="Promotions" opts={{ loop: true }} className="glaze-on-dark max-w-2xl">
+      <CarouselContent>
+        {BANNERS.map((banner) => (
+          <CarouselItem key={banner.title}>
+            <Tile
+              tone={banner.tone}
+              className="h-full items-center justify-center px-16 text-center"
+            >
+              <div className="text-2xl font-semibold tracking-tight">{banner.title}</div>
+              <div className="mt-2 text-sm text-(--tile-soft)">{banner.text}</div>
+            </Tile>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselPrevious
+        variant="dark-surface"
+        className="absolute top-1/2 left-4 -translate-y-1/2"
+      />
+      <CarouselNext
+        variant="dark-surface"
+        className="absolute top-1/2 right-4 -translate-y-1/2"
+      />
+      <CarouselIndicators className="absolute inset-x-0 bottom-3" />
+    </Carousel>
+  )
+}
+```
+
+### Vertical
+
+CarouselContent needs a fixed height.
+
+```tsx
+import {
+  Carousel,
+  CarouselContent,
+  CarouselControls,
+  CarouselIndicators,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel'
+import { Tile } from '@/components/ui/tile'
+
+const NOTICES = [
+  { title: 'Elevator maintenance', text: 'Dec 26, 9:00 – 12:00, Building 2', time: 'Today' },
+  { title: 'Water shutoff', text: 'Dec 27, 14:00 – 17:00, all buildings', time: 'Yesterday' },
+  { title: 'Parcel lockers moved', text: 'Now next to the south gate', time: 'Dec 21' },
+  { title: 'New Year’s Day hours', text: 'Front desk open 8:00 – 20:00', time: 'Dec 20' },
+]
+
+export function Example() {
+  return (
+    <Carousel
+      aria-label="Building notices"
+      orientation="vertical"
+      opts={{ align: 'start' }}
+      className="max-w-lg"
+    >
+      <CarouselContent className="h-64">
+        {NOTICES.map((notice) => (
+          <CarouselItem key={notice.title} className="basis-1/2">
+            <Tile className="h-full min-h-0 justify-center gap-1 px-5 py-4">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-base font-semibold">{notice.title}</span>
+                <span className="text-xs text-glaze-n600">{notice.time}</span>
+              </div>
+              <div className="text-sm text-glaze-n600">{notice.text}</div>
+            </Tile>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselControls>
+        <CarouselPrevious />
+        <CarouselIndicators />
+        <CarouselNext />
+      </CarouselControls>
+    </Carousel>
+  )
+}
+```
 
 ## When to Use & Alternatives
 
@@ -20,10 +346,10 @@ npx shadcn@latest add @glaze/carousel
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
-| [Grid](/llms/components/grid.md) | There is room to show every card at once |
-| [Tabs](/llms/components/tabs.md) | Panels have names and users jump straight to one of them |
-| [ScrollArea](/llms/components/scroll-area.md) | Content scrolls freely, without snapping or paging buttons |
-| [Stepper](/llms/components/stepper.md) | Ordered steps that need to show completion status |
+| [Grid](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/grid.md) | There is room to show every card at once |
+| [Tabs](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tabs.md) | Panels have names and users jump straight to one of them |
+| [ScrollArea](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/scroll-area.md) | Content scrolls freely, without snapping or paging buttons |
+| [Stepper](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/stepper.md) | Ordered steps that need to show completion status |
 
 ## Keyboard & Reduced Motion
 
@@ -39,11 +365,11 @@ npx shadcn@latest add @glaze/carousel
 
 ### useCarousel
 
-Inherits standard Base UI / HTML element props.
+Hook; see the examples above.
 
 ### Carousel
 
-Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue'>`
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div). Narrowed as `Omit<React.ComponentProps<'div'>, 'defaultValue'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -57,66 +383,64 @@ Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue'>`
 
 ### CarouselContent
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### CarouselItem
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### CarouselControls
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### CarouselPrevious
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### CarouselNext
 
-Inherits standard Base UI / HTML element props.
+No props.
 
 ### CarouselIndicators
 
-Extends: `React.ComponentProps<'div'>`
-
-Inherits standard Base UI / HTML element props.
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
 ### CarouselIndicator
 
-Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
+Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button). Narrowed as `Omit<React.ComponentProps<'button'>, 'value'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `number` | — | Position to go to, starting at 0 |
 
-### Supporting Types
+### Types
 
-#### `CarouselState`
+**`CarouselState`**
 
-| Property | Type | Required |
-| --- | --- | --- |
-| `value` | `number` | Yes |
-| `count` | `number` | Yes |
-| `canScrollPrev` | `boolean` | Yes |
-| `canScrollNext` | `boolean` | Yes |
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | Yes | Current position, starting at 0 |
+| `count` | `number` | Yes | Number of positions; fewer than the slides when several show at once |
+| `canScrollPrev` | `boolean` | Yes | — |
+| `canScrollNext` | `boolean` | Yes | — |
 
-#### `CarouselContextValue`
+**`CarouselContextValue`**
 
-| Property | Type | Required |
-| --- | --- | --- |
-| `api` | `CarouselApi \| undefined` | Yes |
-| `orientation` | `CarouselOrientation` | Yes |
-| `scrollPrev` | `(event?: Event \| React.SyntheticEvent) => void` | Yes |
-| `scrollNext` | `(event?: Event \| React.SyntheticEvent) => void` | Yes |
-| `scrollTo` | `(value: number, event?: Event \| React.SyntheticEvent) => void` | Yes |
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `api` | `CarouselApi \| undefined` | Yes | Embla API; undefined until mounted |
+| `orientation` | `CarouselOrientation` | Yes | — |
+| `scrollPrev` | `(event?: Event \| React.SyntheticEvent) => void` | Yes | Pass the event behind the move, and `onValueChange` reports it |
+| `scrollNext` | `(event?: Event \| React.SyntheticEvent) => void` | Yes | — |
+| `scrollTo` | `(value: number, event?: Event \| React.SyntheticEvent) => void` | Yes | — |
 
-### Data Attributes (Base UI State)
+- `CarouselApi` = `NonNullable<UseEmblaCarouselType[1]>`
+- `CarouselOptions` = `Omit< NonNullable<EmblaParameters[0]>, 'axis' \| 'direction' \| 'startIndex' >` — Embla options. Set the axis with `orientation`, the start with `defaultValue`, and RTL with `<DirectionProvider>`.
+- `CarouselPlugins` = `NonNullable<EmblaParameters[1]>`
+- `CarouselOrientation` = `'horizontal' \| 'vertical'`
+- `CarouselChangeEventDetails` = `ChangeEventDetails<'drag' \| 'trigger-press' \| 'keyboard' \| 'none'>` — `none` when code moved it, such as an autoplay plugin
+
+### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
@@ -127,440 +451,3 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value'>`
 
 - `--tile-accent`
 - `--tile-track`
-
-## Source Code
-
-```tsx
-import * as React from 'react'
-import { useDirection } from '@base-ui/react/direction-provider'
-import { mergeProps } from '@base-ui/react/merge-props'
-import { CaretDown, CaretLeft, CaretRight, CaretUp } from '@phosphor-icons/react'
-import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react'
-import { cn } from 'cn'
-import { Button, type ButtonProps } from '@/components/ui/button'
-import {
-  createChangeEventDetails,
-  createPressEventDetails,
-  type ChangeEventDetails,
-} from '@/lib/controllable'
-import { useReducedMotionPreference } from '@/lib/motion'
-
-type EmblaParameters = Parameters<typeof useEmblaCarousel>
-
-export type CarouselApi = NonNullable<UseEmblaCarouselType[1]>
-/** Embla options. Set the axis with `orientation`, the start with `defaultValue`, and RTL with `<DirectionProvider>`. */
-export type CarouselOptions = Omit<
-  NonNullable<EmblaParameters[0]>,
-  'axis' | 'direction' | 'startIndex'
->
-export type CarouselPlugins = NonNullable<EmblaParameters[1]>
-export type CarouselOrientation = 'horizontal' | 'vertical'
-
-/** `none` when code moved it, such as an autoplay plugin */
-export type CarouselChangeEventDetails = ChangeEventDetails<'drag' | 'trigger-press' | 'keyboard' | 'none'>
-
-export interface CarouselProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
-  /** Current position, starting at 0 (controlled) */
-  value?: number
-  /** Initial position, starting at 0 (uncontrolled) */
-  defaultValue?: number
-  /** Called when the position changes; cancel it to go back */
-  onValueChange?: (value: number, eventDetails: CarouselChangeEventDetails) => void
-  /** Scroll direction; vertical needs a fixed height on CarouselContent */
-  orientation?: CarouselOrientation
-  /** Embla options, e.g. `loop`, `align`, `slidesToScroll`, `dragFree` */
-  opts?: CarouselOptions
-  /** Embla plugins, e.g. autoplay */
-  plugins?: CarouselPlugins
-  /** Receives the Embla API once it is ready */
-  setApi?: (api: CarouselApi) => void
-}
-
-interface CarouselState {
-  /** Current position, starting at 0 */
-  value: number
-  /** Number of positions; fewer than the slides when several show at once */
-  count: number
-  canScrollPrev: boolean
-  canScrollNext: boolean
-}
-
-export interface CarouselContextValue extends CarouselState {
-  /** Embla API; undefined until mounted */
-  api: CarouselApi | undefined
-  orientation: CarouselOrientation
-  /** Pass the event behind the move, and `onValueChange` reports it */
-  scrollPrev: (event?: Event | React.SyntheticEvent) => void
-  scrollNext: (event?: Event | React.SyntheticEvent) => void
-  scrollTo: (value: number, event?: Event | React.SyntheticEvent) => void
-}
-
-const CarouselContext = React.createContext<CarouselContextValue | null>(null)
-const CarouselViewportContext = React.createContext<UseEmblaCarouselType[0] | undefined>(undefined)
-
-/** State and actions of the surrounding `<Carousel>`. */
-export function useCarousel() {
-  const ctx = React.useContext(CarouselContext)
-  if (!ctx) throw new Error('Carousel parts must be used inside <Carousel>.')
-  return ctx
-}
-
-/** These use the arrow keys themselves */
-const TEXT_ENTRY = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])'
-/** At either end one of the buttons is disabled but keeps focus */
-const END_BUTTON =
-  '[data-slot=carousel-previous][data-disabled], [data-slot=carousel-next][data-disabled]'
-
-/** Slides that move by dragging, buttons or arrow keys. Name it with `aria-label` or `aria-labelledby`. */
-export function Carousel({
-  value: controlledValue,
-  defaultValue = 0,
-  onValueChange,
-  orientation = 'horizontal',
-  opts,
-  plugins,
-  setApi,
-  className,
-  ...props
-}: CarouselProps) {
-  const direction = useDirection()
-  const reducedMotion = useReducedMotionPreference()
-  const [viewportRef, api] = useEmblaCarousel(
-    {
-      ...opts,
-      ...(reducedMotion && { duration: 0 }),
-      axis: orientation === 'vertical' ? 'y' : 'x',
-      direction,
-    },
-    plugins,
-  )
-
-  const [state, setState] = React.useState<CarouselState>({
-    value: controlledValue ?? defaultValue,
-    count: 0,
-    canScrollPrev: false,
-    canScrollNext: false,
-  })
-  // The position the owner knows about: the last one passed in or reported
-  const knownValue = React.useRef(state.value)
-  // What is moving the slides right now; Embla's own events don't say
-  const cause = React.useRef<Event | React.SyntheticEvent | 'drag' | undefined>(undefined)
-  const onValueChangeRef = React.useRef(onValueChange)
-  React.useEffect(() => {
-    onValueChangeRef.current = onValueChange
-  }, [onValueChange])
-
-  React.useEffect(() => {
-    if (!api) return
-
-    const update = () => {
-      // Hidden, e.g. in an inactive tab: nothing can be measured, so keep the position for later
-      if (!api.rootNode().offsetWidth) return
-      const next = api.selectedScrollSnap()
-      if (next !== knownValue.current) {
-        const eventDetails: CarouselChangeEventDetails =
-          cause.current === 'drag'
-            ? createChangeEventDetails('drag')
-            : createPressEventDetails(cause.current)
-        onValueChangeRef.current?.(next, eventDetails)
-        if (eventDetails.isCanceled) {
-          // Selecting the old position again runs this function once more
-          api.scrollTo(knownValue.current)
-          return
-        }
-        knownValue.current = next
-      }
-      setState({
-        value: next,
-        count: api.scrollSnapList().length,
-        canScrollPrev: api.canScrollPrev(),
-        canScrollNext: api.canScrollNext(),
-      })
-    }
-    const restore = () => {
-      if (api.selectedScrollSnap() !== knownValue.current) api.scrollTo(knownValue.current, true)
-      update()
-    }
-
-    const startDrag = () => {
-      cause.current = 'drag'
-    }
-    const settle = () => {
-      cause.current = undefined
-    }
-
-    restore()
-    api
-      .on('select', update)
-      .on('reInit', restore)
-      .on('pointerDown', startDrag)
-      .on('settle', settle)
-    return () => {
-      api
-        .off('select', update)
-        .off('reInit', restore)
-        .off('pointerDown', startDrag)
-        .off('settle', settle)
-    }
-  }, [api])
-
-  // Depends on state.value too, so the slides return when the owner keeps the old value
-  React.useEffect(() => {
-    if (!api || controlledValue === undefined) return
-    knownValue.current = controlledValue
-    if (api.selectedScrollSnap() !== controlledValue) api.scrollTo(controlledValue)
-  }, [api, controlledValue, state.value])
-
-  React.useEffect(() => {
-    if (api) setApi?.(api)
-  }, [api, setApi])
-
-  const ctx = React.useMemo<CarouselContextValue>(
-    () => ({
-      ...state,
-      api,
-      orientation,
-      scrollPrev(event) {
-        cause.current = event
-        api?.scrollPrev()
-      },
-      scrollNext(event) {
-        cause.current = event
-        api?.scrollNext()
-      },
-      scrollTo(value, event) {
-        cause.current = event
-        api?.scrollTo(value)
-      },
-    }),
-    [state, api, orientation],
-  )
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-    const target = event.target as HTMLElement
-    // Events from popups opened inside a slide bubble here through React, but not through the DOM
-    if (!event.currentTarget.contains(target) || target.closest(TEXT_ENTRY)) return
-    // Something inside already used the key; Base UI also cancels every key on a disabled button
-    if (event.defaultPrevented && !target.closest(END_BUTTON)) return
-
-    const [prevKey, nextKey] =
-      orientation === 'vertical'
-        ? ['ArrowUp', 'ArrowDown']
-        : direction === 'rtl'
-          ? ['ArrowRight', 'ArrowLeft']
-          : ['ArrowLeft', 'ArrowRight']
-    if (event.key !== prevKey && event.key !== nextKey) return
-    event.preventDefault()
-    if (event.key === prevKey) ctx.scrollPrev(event)
-    else ctx.scrollNext(event)
-  }
-
-  return (
-    <CarouselContext.Provider value={ctx}>
-      <CarouselViewportContext.Provider value={viewportRef}>
-        <div
-          data-slot="carousel"
-          data-orientation={orientation}
-          role="region"
-          aria-roledescription="轮播"
-          className={cn(
-            'relative flex w-full min-w-0 gap-4',
-            orientation === 'vertical' ? 'flex-row items-center' : 'flex-col',
-            className,
-          )}
-          {...mergeProps<'div'>({ onKeyDown: handleKeyDown }, props)}
-        />
-      </CarouselViewportContext.Provider>
-    </CarouselContext.Provider>
-  )
-}
-
-/**
- * The row (or column) of slides; `className` goes on the row itself, inside the clipping viewport.
- * Slides are 16px apart: for another gap, change `-ml-4` here and `pl-4` on CarouselItem together (`-mt-4` / `pt-4` when vertical).
- */
-export function CarouselContent({ className, ...props }: React.ComponentProps<'div'>) {
-  const { orientation } = useCarousel()
-  const viewportRef = React.useContext(CarouselViewportContext)
-  const vertical = orientation === 'vertical'
-
-  return (
-    <div
-      ref={viewportRef}
-      data-slot="carousel-viewport"
-      className={cn('min-w-0 overflow-hidden', vertical ? 'flex-1' : 'w-full')}
-    >
-      <div
-        data-slot="carousel-content"
-        className={cn(
-          // No text selection: with a mouse it would start on every drag
-          'flex select-none',
-          // Leave the other axis and pinch zoom to the browser on touch screens
-          vertical ? '-mt-4 touch-pan-x touch-pinch-zoom flex-col' : '-ml-4 touch-pan-y touch-pinch-zoom',
-          className,
-        )}
-        {...props}
-      />
-    </div>
-  )
-}
-
-/** One slide, full width by default; use `basis-1/2`, `basis-1/3`… to show several at once. */
-export function CarouselItem({ className, ...props }: React.ComponentProps<'div'>) {
-  const { orientation } = useCarousel()
-  return (
-    <div
-      data-slot="carousel-item"
-      role="group"
-      aria-roledescription="幻灯片"
-      className={cn(
-        'min-w-0 shrink-0 grow-0 basis-full',
-        orientation === 'vertical' ? 'pt-4' : 'pl-4',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-/** Holds the buttons and indicators: below the slides, or beside them when vertical. */
-export function CarouselControls({ className, ...props }: React.ComponentProps<'div'>) {
-  const { orientation } = useCarousel()
-  return (
-    <div
-      data-slot="carousel-controls"
-      className={cn(
-        'flex shrink-0 items-center justify-center gap-3',
-        orientation === 'vertical' && 'flex-col',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
-
-/** Goes back one position; disabled at the start unless `opts.loop` is on. */
-export function CarouselPrevious({
-  variant = 'secondary',
-  size = 'icon',
-  disabled,
-  children,
-  ...props
-}: ButtonProps) {
-  const { orientation, canScrollPrev, scrollPrev } = useCarousel()
-  const direction = useDirection()
-  const Icon =
-    orientation === 'vertical' ? CaretUp : direction === 'rtl' ? CaretRight : CaretLeft
-
-  return (
-    <Button
-      data-slot="carousel-previous"
-      variant={variant}
-      size={size}
-      aria-label={children == null ? '上一张' : undefined}
-      disabled={disabled ?? !canScrollPrev}
-      // Keep focus at the first slide, so the arrow keys still work
-      focusableWhenDisabled
-      {...mergeProps<typeof Button>({ onClick: scrollPrev }, props)}
-    >
-      {children ?? <Icon size={16} weight="bold" />}
-    </Button>
-  )
-}
-
-/** Goes forward one position; disabled at the end unless `opts.loop` is on. */
-export function CarouselNext({
-  variant = 'secondary',
-  size = 'icon',
-  disabled,
-  children,
-  ...props
-}: ButtonProps) {
-  const { orientation, canScrollNext, scrollNext } = useCarousel()
-  const direction = useDirection()
-  const Icon =
-    orientation === 'vertical' ? CaretDown : direction === 'rtl' ? CaretLeft : CaretRight
-
-  return (
-    <Button
-      data-slot="carousel-next"
-      variant={variant}
-      size={size}
-      aria-label={children == null ? '下一张' : undefined}
-      disabled={disabled ?? !canScrollNext}
-      // Keep focus at the last slide, so the arrow keys still work
-      focusableWhenDisabled
-      {...mergeProps<typeof Button>({ onClick: scrollNext }, props)}
-    >
-      {children ?? <Icon size={16} weight="bold" />}
-    </Button>
-  )
-}
-
-/** One dot per position, or your own CarouselIndicator items in children. */
-export function CarouselIndicators({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<'div'>) {
-  const { orientation, count } = useCarousel()
-  return (
-    <div
-      data-slot="carousel-indicators"
-      role="group"
-      aria-label="选择位置"
-      className={cn(
-        'flex items-center justify-center',
-        // Hold the space: the number of dots is only known once the slides are measured
-        orientation === 'vertical' ? 'min-w-5 flex-col' : 'min-h-5',
-        className,
-      )}
-      {...props}
-    >
-      {children ??
-        (count > 1 &&
-          Array.from({ length: count }, (_, index) => (
-            <CarouselIndicator key={index} value={index} />
-          )))}
-    </div>
-  )
-}
-
-export interface CarouselIndicatorProps extends Omit<React.ComponentProps<'button'>, 'value'> {
-  /** Position to go to, starting at 0 */
-  value: number
-}
-
-/** Goes to one position. The background fills only the dot; the padding around it is clickable too. */
-export function CarouselIndicator({
-  value,
-  className,
-  ...props
-}: CarouselIndicatorProps) {
-  const { orientation, value: current, scrollTo } = useCarousel()
-  const active = value === current
-
-  return (
-    <button
-      type="button"
-      data-slot="carousel-indicator"
-      data-active={active ? '' : undefined}
-      aria-label={`第 ${value + 1} 张`}
-      aria-current={active ? 'true' : undefined}
-      className={cn(
-        'glaze-hit-area shrink-0 cursor-pointer rounded-full bg-clip-content p-1.5 outline-none [--glaze-hit-size:32px]',
-        'transition-[width,height,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
-        'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-        active && orientation === 'horizontal' ? 'w-8' : 'w-5',
-        active && orientation === 'vertical' ? 'h-8' : 'h-5',
-        active
-          ? 'bg-[color:var(--tile-accent,var(--glaze-accent-500))]'
-          : 'bg-[color:var(--tile-track,var(--glaze-n300))]',
-        className,
-      )}
-      {...mergeProps<'button'>({ onClick: (event) => scrollTo(value, event) }, props)}
-    />
-  )
-}
-```

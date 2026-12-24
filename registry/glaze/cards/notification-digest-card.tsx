@@ -1,4 +1,4 @@
-import { Bell } from '@phosphor-icons/react'
+import { BellIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CountBadge } from '@/components/ui/count-badge'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -6,10 +6,15 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
 export interface NotificationDigestCardProps extends CardTileProps {
+  /** Heading of the digest */
   title?: string
+  /** Number of unread notifications, shown as a badge */
   unreadCount: number
+  /** Tags with a count for each kind of notification */
   categories: { label: string; count: number; hue: Hue }[]
+  /** Text of the most recent notification */
   latest: string
+  /** Card background */
   tone?: TileTone
 }
 
@@ -27,8 +32,8 @@ export function NotificationDigestCard({
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="notification-digest-card" {...props}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Bell size={18} weight="duotone" className="text-glaze-periwinkle-500" />
-          <span className="font-glaze-display text-[17px] font-semibold">{title}</span>
+          <BellIcon size={18} weight="duotone" className="text-glaze-periwinkle-500" />
+          <span className="font-glaze-display text-base font-semibold">{title}</span>
         </div>
         <CountBadge count={unreadCount} hue="coral" />
       </div>
@@ -39,7 +44,7 @@ export function NotificationDigestCard({
           </HueTag>
         ))}
       </div>
-      <p className="truncate rounded-item bg-glaze-n25 px-3 py-2 text-[12px] text-(--tile-soft)">
+      <p className="truncate rounded-item bg-glaze-n25 px-3 py-2 text-xs text-(--tile-soft)">
         最新：{latest}
       </p>
     </Tile>

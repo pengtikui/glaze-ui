@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { MagnifyingGlass, SlidersHorizontal } from '@phosphor-icons/react'
+import { MagnifyingGlassIcon, SlidersHorizontalIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import ChartBarIcon from 'kubai-icons-react/icons/chart-bar'
 import CloudServerIcon from 'kubai-icons-react/icons/server'
@@ -32,6 +32,11 @@ import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import type { Hue } from '@/lib/tokens'
 
@@ -43,8 +48,15 @@ export interface SettingsIntegrationsBlockProps
   title?: string
   /** Optional subtitle (data or status) */
   subtitle?: string
-  /** Third-party integrations */
+  /** Third-party integrations; pass it together with onIntegrationsChange to control the list */
   integrations?: IntegrationItem[]
+  /** Third-party integrations the block starts with when it manages the list itself */
+  defaultIntegrations?: IntegrationItem[]
+  /** Called with the next list when an integration is toggled or its settings are saved */
+  onIntegrationsChange?: (
+    integrations: IntegrationItem[],
+    eventDetails: SettingsIntegrationsBlockChangeEventDetails,
+  ) => void
   /** Initially selected category tab */
   defaultCategory?: IntegrationCategory
   /** Called when an integration is toggled */
@@ -52,6 +64,9 @@ export interface SettingsIntegrationsBlockProps
   /** Called when integration settings are saved */
   onConfigure?: (id: string, config: IntegrationConfigValues) => void
 }
+
+/** `item-press` from the switches, `none` when the settings form is submitted */
+export type SettingsIntegrationsBlockChangeEventDetails = ChangeEventDetails<'item-press' | 'none'>
 
 export interface IntegrationConfigValues {
   /** Callback or workspace URL */
@@ -241,15 +256,20 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
 export function SettingsIntegrationsBlock({
   title = '第三方集成',
   subtitle,
-  integrations: initialIntegrations = DEFAULT_INTEGRATIONS,
+  integrations: integrationsProp,
+  defaultIntegrations = DEFAULT_INTEGRATIONS,
   defaultCategory = 'all',
+  onIntegrationsChange,
   onToggleIntegration,
   onConfigure,
   className,
   ...props
 }: SettingsIntegrationsBlockProps) {
   const toast = useToast()
-  const [items, setItems] = React.useState<IntegrationItem[]>(initialIntegrations)
+  const [items, setItems] = useControllableState<
+    IntegrationItem[],
+    SettingsIntegrationsBlockChangeEventDetails
+  >(integrationsProp, defaultIntegrations, onIntegrationsChange)
   const [category, setCategory] = React.useState<IntegrationCategory>(defaultCategory)
   const [query, setQuery] = React.useState('')
   const [editingId, setEditingId] = React.useState<string | null>(null)
@@ -279,14 +299,13 @@ export function SettingsIntegrationsBlock({
     })
   }, [items, category, query])
 
-  const handleToggle = (item: IntegrationItem, nextEnabled: boolean) => {
-    setItems((prev) =>
-      prev.map((it) =>
-        it.id === item.id
-          ? { ...it, enabled: nextEnabled, lastSynced: nextEnabled ? '刚刚' : '已停用' }
-          : it,
-      ),
+  const handleToggle = (item: IntegrationItem, nextEnabled: boolean, event: Event) => {
+    const next = items.map((it) =>
+      it.id === item.id
+        ? { ...it, enabled: nextEnabled, lastSynced: nextEnabled ? '刚刚' : '已停用' }
+        : it,
     )
+    if (!setItems(next, createChangeEventDetails('item-press', event))) return
     onToggleIntegration?.(item.id, nextEnabled)
     toast({
       title: nextEnabled ? `已启用 ${item.name}` : `已停用 ${item.name}`,
@@ -299,21 +318,20 @@ export function SettingsIntegrationsBlock({
     setDraftConfig({ ...item.config })
   }
 
-  const handleSaveConfig = (e: React.FormEvent) => {
+  const handleSaveConfig = (e: React.SubmitEvent) => {
     e.preventDefault()
     if (!editingItem) return
-    setItems((prev) =>
-      prev.map((it) =>
-        it.id === editingItem.id
-          ? {
-              ...it,
-              enabled: true,
-              lastSynced: '刚刚',
-              config: { ...draftConfig },
-            }
-          : it,
-      ),
+    const next = items.map((it) =>
+      it.id === editingItem.id
+        ? {
+            ...it,
+            enabled: true,
+            lastSynced: '刚刚',
+            config: { ...draftConfig },
+          }
+        : it,
     )
+    if (!setItems(next, createChangeEventDetails('none', e))) return
     onConfigure?.(editingItem.id, { ...draftConfig })
     toast({
       title: `${editingItem.name} 配置已保存`,
@@ -332,7 +350,7 @@ export function SettingsIntegrationsBlock({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="m-0 font-glaze-display text-[22px] leading-7 font-semibold text-glaze-n900">
+            <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-n900">
               {title}
             </h2>
             <StatusPill status="normal" size="sm">
@@ -340,14 +358,14 @@ export function SettingsIntegrationsBlock({
             </StatusPill>
           </div>
           {subtitle && (
-            <p className="m-0 mt-1 text-[14px] leading-5 text-glaze-n600">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
 
         <div className="w-full sm:w-64">
           <InputGroup size="sm" surface="white">
             <InputGroupAddon align="inline-start">
-              <MagnifyingGlass size={15} weight="bold" />
+              <MagnifyingGlassIcon size={15} weight="bold" />
             </InputGroupAddon>
             <InputGroupInput
               aria-label="搜索集成"
@@ -374,7 +392,7 @@ export function SettingsIntegrationsBlock({
 
         {filteredItems.length === 0 ? (
           <Tile size="f" tone="white" className="items-center justify-center gap-3 py-12 text-center">
-            <div className="text-[14px] text-glaze-n600">未找到匹配的集成应用</div>
+            <div className="text-sm text-glaze-n600">未找到匹配的集成应用</div>
             <Button
               size="sm"
               variant="secondary"
@@ -409,20 +427,22 @@ export function SettingsIntegrationsBlock({
                         hue="mint"
                         checked={item.enabled}
                         aria-label={`启用 ${item.name}`}
-                        onCheckedChange={(checked) => handleToggle(item, checked)}
+                        onCheckedChange={(checked, eventDetails) =>
+                          handleToggle(item, checked, eventDetails.event)
+                        }
                       />
                     </div>
 
                     <div className="flex min-w-0 flex-col gap-1.5">
                       <div className="flex items-center gap-2">
-                        <span className="truncate font-glaze-display text-[17px] font-semibold text-glaze-n900">
+                        <span className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
                           {item.name}
                         </span>
                         <HueTag hue={catMeta.hue} size="xs">
                           {catMeta.label}
                         </HueTag>
                       </div>
-                      <p className="m-0 line-clamp-2 text-[13px] leading-5 text-glaze-n600">
+                      <p className="m-0 line-clamp-2 text-sm leading-5 text-glaze-n600">
                         {item.summary}
                       </p>
                     </div>
@@ -432,7 +452,7 @@ export function SettingsIntegrationsBlock({
                         <StatusPill status={item.enabled ? 'normal' : 'disabled'} size="sm">
                           {item.enabled ? '已连接' : '未连接'}
                         </StatusPill>
-                        <span className="truncate text-[12px] text-glaze-n500">
+                        <span className="truncate text-xs text-glaze-n600">
                           {item.lastSynced}
                         </span>
                       </div>
@@ -441,7 +461,7 @@ export function SettingsIntegrationsBlock({
                         variant="secondary"
                         onClick={() => handleOpenConfig(item)}
                       >
-                        <SlidersHorizontal size={13} weight="bold" />
+                        <SlidersHorizontalIcon size={13} weight="bold" />
                         <span>配置</span>
                       </Button>
                     </div>
@@ -467,7 +487,7 @@ export function SettingsIntegrationsBlock({
           <form onSubmit={handleSaveConfig}>
             <DialogBody className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-semibold text-glaze-n700" htmlFor="integration-endpoint">
+                <label className="text-sm font-semibold text-glaze-n700" htmlFor="integration-endpoint">
                   接口地址
                 </label>
                 <Input
@@ -482,7 +502,7 @@ export function SettingsIntegrationsBlock({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-semibold text-glaze-n700" htmlFor="integration-token">
+                <label className="text-sm font-semibold text-glaze-n700" htmlFor="integration-token">
                   访问凭证
                 </label>
                 <PasswordField id="integration-token">
@@ -499,7 +519,7 @@ export function SettingsIntegrationsBlock({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-semibold text-glaze-n700">目标环境</span>
+                <span className="text-sm font-semibold text-glaze-n700">目标环境</span>
                 <Select
                   items={ENV_OPTIONS}
                   value={draftConfig.environment}
@@ -530,7 +550,7 @@ export function SettingsIntegrationsBlock({
                     setDraftConfig((prev) => ({ ...prev, realtimeSync: Boolean(checked) }))
                   }
                 />
-                <span className="text-[13px] font-medium text-glaze-n900">
+                <span className="text-sm font-medium text-glaze-n900">
                   开启实时事件同步与失败自动告警
                 </span>
               </label>

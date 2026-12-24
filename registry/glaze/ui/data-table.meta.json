@@ -1,0 +1,64 @@
+{
+  "title": "DataTable",
+  "cnTitle": "数据表格",
+  "category": "data",
+  "kind": "primitive",
+  "description": {
+    "zh": "带排序、搜索、筛选、多选和分页的表格。",
+    "en": "Data table built on TanStack Table with sorting, search, filters, selection, and pagination."
+  },
+  "parts": [
+    "DataTable",
+    "DataTableHeader",
+    "DataTableTitle",
+    "DataTableDescription",
+    "DataTableActions",
+    "DataTableToolbar",
+    "DataTableSearch",
+    "DataTableFacetFilter",
+    "DataTableResetFilters",
+    "DataTableDensityToggle",
+    "DataTableColumnToggle",
+    "DataTableColumnHeader",
+    "DataTablePagination",
+    "useDataTable",
+    "createGlazeColumnHelper",
+    "createDataTableSelectColumn",
+    "createDataTableExpandColumn",
+    "glazeTableFeatures"
+  ],
+  "dataAttributes": [
+    {
+      "attr": "data-density",
+      "zh": "表格密度（compact | comfortable | spacious）",
+      "en": "Table row density (compact | comfortable | spacious)"
+    },
+    {
+      "attr": "data-state",
+      "zh": "勾选的行为 selected",
+      "en": "Set to selected on checked rows"
+    }
+  ],
+  "cssVars": [
+    "--radius-tile",
+    "--radius-inner"
+  ],
+  "whenToUse": [
+    {
+      "zh": "中后台管理列表：内置 TanStack Table 排序、搜索过滤、列显示切换、分页与多选 ActionBar",
+      "en": "Admin and operational tables powered by TanStack Table with sorting, search, column visibility, pagination, and ActionBar"
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "table",
+      "zh": "无交互的简单静态表格，不需要引入 TanStack Table",
+      "en": "Simple static tables without TanStack Table overhead"
+    },
+    {
+      "slug": "tree-view",
+      "zh": "数据为不规则深度的父子层级树",
+      "en": "Parent-child hierarchies of irregular depth"
+    }
+  ]
+}

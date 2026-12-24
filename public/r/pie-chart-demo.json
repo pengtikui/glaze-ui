@@ -1,0 +1,77 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pie-chart-demo",
+  "type": "registry:component",
+  "title": "PieChart examples",
+  "description": "Usage examples for PieChart: basic usage; Legend and value formatting; Dark background; Thin ring and auto colors; Outside labels; Inside shares; Two rings; Half circle; Click to select; Pattern fills and minimum slice.",
+  "registryDependencies": [
+    "@glaze/pie-chart",
+    "@glaze/style"
+  ],
+  "categories": [
+    "examples",
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "examples/pie-chart/usage.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pie-chart/usage.tsx",
+      "content": "import { PieChart } from '@/components/ui/pie-chart'\n\nexport function Example() {\n  return (\n    <PieChart\n      centerValue=\"$1.12M\"\n      centerLabel=\"Total revenue\"\n      data={[\n        { name: 'Enterprise', value: 540, color: 'var(--glaze-accent-700)' },\n        { name: 'Self-serve', value: 280, color: 'var(--glaze-accent-500)' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/pie-chart/legend-and-format.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pie-chart/legend-and-format.tsx",
+      "content": "import { PieChart } from '@/components/ui/pie-chart'\n\nconst data = [\n  { name: 'Enterprise', value: 540, color: 'var(--glaze-accent-700)' },\n  { name: 'Self-serve Pro', value: 280, color: 'var(--glaze-accent-500)' },\n  { name: 'On-prem licenses', value: 190, color: 'var(--glaze-accent-300)' },\n  { name: 'API usage', value: 110, color: 'var(--glaze-n300)' },\n]\n\nexport function Example() {\n  return (\n    <PieChart\n      centerValue=\"100%\"\n      centerLabel=\"Allocation\"\n      paddingAngle={4}\n      cornerRadius={8}\n      showLegend\n      valueFormatter={(v) => `$${v}K`}\n      data={data}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/pie-chart/dark-donut.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pie-chart/dark-donut.tsx",
+      "content": "import { PieChart } from '@/components/ui/pie-chart'\n\nconst data = [\n  { name: 'Enterprise', value: 540, color: 'var(--glaze-accent-700)' },\n  { name: 'Self-serve Pro', value: 280, color: 'var(--glaze-accent-500)' },\n  { name: 'On-prem licenses', value: 190, color: 'var(--glaze-accent-300)' },\n  { name: 'API usage', value: 110, color: 'var(--glaze-n300)' },\n]\n\nexport function Example() {\n  return <PieChart tone=\"ink\" centerValue=\"$1.12M\" centerLabel=\"ARR\" showLegend data={data} />\n}\n"
+    },
+    {
+      "path": "examples/pie-chart/ring-thickness.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pie-chart/ring-thickness.tsx",
+      "content": "import { PieChart } from '@/components/ui/pie-chart'\n\nexport function Example() {\n  return (\n    <PieChart\n      innerRadius=\"78%\"\n      outerRadius=\"92%\"\n      paddingAngle={2}\n      centerValue=\"4 tiers\"\n      centerLabel=\"Storage\"\n      showLegend\n      data={[\n        { name: 'Cold archive', value: 420 },\n        { name: 'Hot objects', value: 310 },\n        { name: 'DB snapshots', value: 185 },\n        { name: 'Log index', value: 95 },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/pie-chart/outside-labels.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pie-chart/outside-labels.tsx",
+      "content": "import { PieChart } from '@/components/ui/pie-chart'\n\nconst data = [\n  { name: 'Enterprise', value: 540, color: 'var(--glaze-accent-700)' },\n  { name: 'Self-serve Pro', value: 280, color: 'var(--glaze-accent-500)' },\n  { name: 'On-prem licenses', value: 190, color: 'var(--glaze-accent-300)' },\n  { name: 'API usage', value: 110, color: 'var(--glaze-n300)' },\n]\n\nexport function Example() {\n  return (\n    <PieChart className=\"h-64\" data={data} variant=\"pie\" labels=\"outside\" />\n  )\n}\n"
+    },
+    {
+      "path": "examples/pie-chart/inside-labels.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pie-chart/inside-labels.tsx",
+      "content": "import { PieChart } from '@/components/ui/pie-chart'\n\nexport function Example() {\n  return (\n    <PieChart\n      data={[\n        { name: 'WeChat Pay', value: 46, hue: 'mint' },\n        { name: 'Alipay', value: 34, hue: 'sky' },\n        { name: 'Card', value: 15, hue: 'accent' },\n        { name: 'Other', value: 5, hue: 'rose' },\n      ]}\n      labels=\"inside\"\n      showLegend\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/pie-chart/two-rings.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pie-chart/two-rings.tsx",
+      "content": "import { PieChart } from '@/components/ui/pie-chart'\n\nexport function Example() {\n  return (\n    <PieChart\n      className=\"h-64\"\n      data={[\n        { name: 'Domestic', value: 640, hue: 'accent' },\n        { name: 'APAC', value: 360, hue: 'aqua' },\n      ]}\n      outerData={[\n        { name: 'US East', value: 310, hue: 'accent' },\n        { name: 'Europe', value: 200, hue: 'accent' },\n        { name: 'Other regions', value: 130, hue: 'accent' },\n        { name: 'Southeast Asia', value: 220, hue: 'aqua' },\n        { name: 'US and Europe', value: 140, hue: 'aqua' },\n      ]}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/pie-chart/half-circle.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pie-chart/half-circle.tsx",
+      "content": "import { PieChart } from '@/components/ui/pie-chart'\n\nconst data = [\n  { name: 'Enterprise', value: 540, color: 'var(--glaze-accent-700)' },\n  { name: 'Self-serve Pro', value: 280, color: 'var(--glaze-accent-500)' },\n  { name: 'On-prem licenses', value: 190, color: 'var(--glaze-accent-300)' },\n  { name: 'API usage', value: 110, color: 'var(--glaze-n300)' },\n]\n\nexport function Example() {\n  return (\n    <PieChart\n      className=\"h-44\"\n      data={data}\n      startAngle={180}\n      endAngle={0}\n      centerValue=\"1,120\"\n      centerLabel=\"Revenue (K)\"\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/pie-chart/selectable.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pie-chart/selectable.tsx",
+      "content": "import * as React from 'react'\nimport { PieChart } from '@/components/ui/pie-chart'\n\nconst data = [\n  { name: 'Enterprise', value: 540, color: 'var(--glaze-accent-700)' },\n  { name: 'Self-serve Pro', value: 280, color: 'var(--glaze-accent-500)' },\n  { name: 'On-prem licenses', value: 190, color: 'var(--glaze-accent-300)' },\n  { name: 'API usage', value: 110, color: 'var(--glaze-n300)' },\n]\n\nexport function Example() {\n  const [active, setActive] = React.useState(1)\n  return (\n    <PieChart\n      data={data}\n      activeIndex={active}\n      onSliceClick={(_, index) => setActive(index)}\n      centerValue={data[active].value}\n      centerLabel={data[active].name}\n    />\n  )\n}\n"
+    },
+    {
+      "path": "examples/pie-chart/patterns.tsx",
+      "type": "registry:component",
+      "target": "components/examples/pie-chart/patterns.tsx",
+      "content": "import { PieChart } from '@/components/ui/pie-chart'\n\nexport function Example() {\n  return (\n    <PieChart\n      data={[\n        { name: 'Domestic stores', value: 640, hue: 'accent', pattern: 'diagonal' },\n        { name: 'Online', value: 420, hue: 'aqua', pattern: 'dots' },\n        { name: 'Overseas stores', value: 160, hue: 'peach', pattern: 'crosshatch' },\n        { name: 'Staff sales', value: 6, hue: 'coral' },\n      ]}\n      variant=\"pie\"\n      minAngle={6}\n      showLegend\n    />\n  )\n}\n"
+    }
+  ]
+}
