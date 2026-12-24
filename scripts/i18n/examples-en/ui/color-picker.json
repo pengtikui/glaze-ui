@@ -6,5 +6,11 @@
   "颜色值": "Color value",
   "颜色格式": "Color format",
   "从屏幕取色": "Pick from the screen",
-  "常用颜色": "Saved colors"
+  "常用颜色": "Saved colors",
+  "红色": "Red",
+  "绿色": "Green",
+  "蓝色": "Blue",
+  "饱和度": "Saturation",
+  "亮度": "Lightness",
+  "色度": "Chroma"
 }

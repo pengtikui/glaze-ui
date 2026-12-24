@@ -3,7 +3,7 @@
   "name": "color-picker-demo",
   "type": "registry:component",
   "title": "ColorPicker examples",
-  "description": "Usage examples for ColorPicker: basic usage; Open from a button; Transparency; Check contrast.",
+  "description": "Usage examples for ColorPicker: basic usage; Open from a button; One field per number; Both kinds of field; Transparency; Check contrast.",
   "registryDependencies": [
     "@glaze/color",
     "@glaze/color-picker",
@@ -29,10 +29,22 @@
       "content": "import {\n  ColorPicker,\n  ColorPickerArea,\n  ColorPickerContent,\n  ColorPickerHue,\n  ColorPickerInput,\n  ColorPickerSwatches,\n  ColorPickerTrigger,\n} from '@/components/ui/color-picker'\nimport { Field, FieldLabel } from '@/components/ui/field'\n\nexport function Example() {\n  return (\n    <Field className=\"max-w-44\">\n      <FieldLabel>Brand color</FieldLabel>\n      <ColorPicker name=\"brand\" defaultValue=\"#04A69D\">\n        <ColorPickerTrigger />\n        <ColorPickerContent>\n          <ColorPickerArea />\n          <ColorPickerHue />\n          <ColorPickerInput />\n          <ColorPickerSwatches />\n        </ColorPickerContent>\n      </ColorPicker>\n    </Field>\n  )\n}\n"
     },
     {
+      "path": "examples/color-picker/channels.tsx",
+      "type": "registry:component",
+      "target": "components/examples/color-picker/channels.tsx",
+      "content": "import {\n  ColorPicker,\n  ColorPickerArea,\n  ColorPickerChannels,\n  ColorPickerEyeDropper,\n  ColorPickerFormat,\n  ColorPickerHue,\n  ColorPickerPanel,\n  ColorPickerSwatch,\n} from '@/components/ui/color-picker'\n\nexport function Example() {\n  return (\n    <ColorPicker defaultFormat=\"rgb\" defaultValue=\"#45994C\">\n      <ColorPickerPanel className=\"w-72\">\n        <ColorPickerArea />\n        <div className=\"flex items-center gap-3\">\n          <ColorPickerEyeDropper />\n          <ColorPickerSwatch className=\"size-8\" />\n          <ColorPickerHue />\n        </div>\n        <div className=\"flex items-start gap-1.5\">\n          <ColorPickerFormat formats={['rgb', 'hsl', 'oklch', 'hex']} />\n          <ColorPickerChannels />\n        </div>\n      </ColorPickerPanel>\n    </ColorPicker>\n  )\n}\n"
+    },
+    {
+      "path": "examples/color-picker/mixed-inputs.tsx",
+      "type": "registry:component",
+      "target": "components/examples/color-picker/mixed-inputs.tsx",
+      "content": "import {\n  ColorPicker,\n  ColorPickerArea,\n  ColorPickerChannels,\n  ColorPickerHue,\n  ColorPickerInput,\n  ColorPickerPanel,\n} from '@/components/ui/color-picker'\n\nexport function Example() {\n  return (\n    <ColorPicker defaultValue=\"#7E84EB\">\n      <ColorPickerPanel className=\"w-72\">\n        <ColorPickerArea />\n        <ColorPickerHue />\n        <ColorPickerInput />\n        <ColorPickerChannels format=\"rgb\" />\n      </ColorPickerPanel>\n    </ColorPicker>\n  )\n}\n"
+    },
+    {
       "path": "examples/color-picker/alpha.tsx",
       "type": "registry:component",
       "target": "components/examples/color-picker/alpha.tsx",
-      "content": "import * as React from 'react'\nimport { ColorPicker, ColorPickerPanel } from '@/components/ui/color-picker'\n\nexport function Example() {\n  const [color, setColor] = React.useState('rgb(212 113 82 / 0.6)')\n\n  return (\n    <div className=\"flex w-72 flex-col gap-3\">\n      <ColorPicker alpha format=\"rgb\" value={color} onValueChange={setColor}>\n        <ColorPickerPanel />\n      </ColorPicker>\n      <code className=\"font-glaze-mono text-xs text-glaze-n600\">{color}</code>\n    </div>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { ColorPicker, ColorPickerPanel } from '@/components/ui/color-picker'\n\nexport function Example() {\n  const [color, setColor] = React.useState('rgb(212 113 82 / 0.6)')\n\n  return (\n    <div className=\"flex w-72 flex-col gap-3\">\n      <ColorPicker alpha valueFormat=\"rgb\" value={color} onValueChange={setColor}>\n        <ColorPickerPanel />\n      </ColorPicker>\n      <code className=\"font-glaze-mono text-xs text-glaze-n600\">{color}</code>\n    </div>\n  )\n}\n"
     },
     {
       "path": "examples/color-picker/contrast.tsx",

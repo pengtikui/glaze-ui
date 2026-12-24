@@ -2,10 +2,14 @@ import * as React from 'react'
 import {
   ColorPicker,
   ColorPickerArea,
+  ColorPickerChannels,
   ColorPickerContent,
+  ColorPickerEyeDropper,
+  ColorPickerFormat,
   ColorPickerHue,
   ColorPickerInput,
   ColorPickerPanel,
+  ColorPickerSwatch,
   ColorPickerSwatches,
   ColorPickerTrigger,
 } from '@/components/ui/color-picker'
@@ -41,12 +45,44 @@ function ColorPickerPopoverDemo() {
   )
 }
 
+function ColorPickerChannelsDemo() {
+  return (
+    <ColorPicker defaultFormat="rgb" defaultValue="#45994C">
+      <ColorPickerPanel className="w-72">
+        <ColorPickerArea />
+        <div className="flex items-center gap-3">
+          <ColorPickerEyeDropper />
+          <ColorPickerSwatch className="size-8" />
+          <ColorPickerHue />
+        </div>
+        <div className="flex items-start gap-1.5">
+          <ColorPickerFormat formats={['rgb', 'hsl', 'oklch', 'hex']} />
+          <ColorPickerChannels />
+        </div>
+      </ColorPickerPanel>
+    </ColorPicker>
+  )
+}
+
+function ColorPickerMixedInputsDemo() {
+  return (
+    <ColorPicker defaultValue="#7E84EB">
+      <ColorPickerPanel className="w-72">
+        <ColorPickerArea />
+        <ColorPickerHue />
+        <ColorPickerInput />
+        <ColorPickerChannels format="rgb" />
+      </ColorPickerPanel>
+    </ColorPicker>
+  )
+}
+
 function ColorPickerAlphaDemo() {
   const [color, setColor] = React.useState('rgb(212 113 82 / 0.6)')
 
   return (
     <div className="flex w-72 flex-col gap-3">
-      <ColorPicker alpha format="rgb" value={color} onValueChange={setColor}>
+      <ColorPicker alpha valueFormat="rgb" value={color} onValueChange={setColor}>
         <ColorPickerPanel />
       </ColorPicker>
       <code className="font-glaze-mono text-xs text-glaze-n600">{color}</code>
@@ -137,9 +173,73 @@ export function Example() {
 }`,
     },
     {
+      id: 'channels',
+      title: '分开输入',
+      description: 'ColorPickerChannels 按当前格式给每个数值一个输入框，defaultFormat 定最初显示的格式。',
+      minHeight: 400,
+      render: () => <ColorPickerChannelsDemo />,
+      code: `import {
+  ColorPicker,
+  ColorPickerArea,
+  ColorPickerChannels,
+  ColorPickerEyeDropper,
+  ColorPickerFormat,
+  ColorPickerHue,
+  ColorPickerPanel,
+  ColorPickerSwatch,
+} from '@/components/ui/color-picker'
+
+export function Example() {
+  return (
+    <ColorPicker defaultFormat="rgb" defaultValue="#45994C">
+      <ColorPickerPanel className="w-72">
+        <ColorPickerArea />
+        <div className="flex items-center gap-3">
+          <ColorPickerEyeDropper />
+          <ColorPickerSwatch className="size-8" />
+          <ColorPickerHue />
+        </div>
+        <div className="flex items-start gap-1.5">
+          <ColorPickerFormat formats={['rgb', 'hsl', 'oklch', 'hex']} />
+          <ColorPickerChannels />
+        </div>
+      </ColorPickerPanel>
+    </ColorPicker>
+  )
+}`,
+    },
+    {
+      id: 'mixed-inputs',
+      title: '两种输入框一起用',
+      description: 'ColorPickerInput 输入整段色值，ColorPickerChannels 加 format 固定成一种格式。',
+      minHeight: 400,
+      render: () => <ColorPickerMixedInputsDemo />,
+      code: `import {
+  ColorPicker,
+  ColorPickerArea,
+  ColorPickerChannels,
+  ColorPickerHue,
+  ColorPickerInput,
+  ColorPickerPanel,
+} from '@/components/ui/color-picker'
+
+export function Example() {
+  return (
+    <ColorPicker defaultValue="#7E84EB">
+      <ColorPickerPanel className="w-72">
+        <ColorPickerArea />
+        <ColorPickerHue />
+        <ColorPickerInput />
+        <ColorPickerChannels format="rgb" />
+      </ColorPickerPanel>
+    </ColorPicker>
+  )
+}`,
+    },
+    {
       id: 'alpha',
       title: '透明度',
-      description: '加上 alpha 可以选半透明颜色，format 决定值的写法。',
+      description: '加上 alpha 可以选半透明颜色，valueFormat 决定值的写法。',
       minHeight: 440,
       render: () => <ColorPickerAlphaDemo />,
       code: `import * as React from 'react'
@@ -150,7 +250,7 @@ export function Example() {
 
   return (
     <div className="flex w-72 flex-col gap-3">
-      <ColorPicker alpha format="rgb" value={color} onValueChange={setColor}>
+      <ColorPicker alpha valueFormat="rgb" value={color} onValueChange={setColor}>
         <ColorPickerPanel />
       </ColorPicker>
       <code className="font-glaze-mono text-xs text-glaze-n600">{color}</code>

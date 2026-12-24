@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/color-picker`
 - Import from: `@/components/ui/color-picker`
-- Exports: `ColorPicker`, `ColorPickerSwatch`, `ColorPickerValue`, `ColorPickerTrigger`, `ColorPickerContent`, `ColorPickerPanel`, `ColorPickerArea`, `ColorPickerHue`, `ColorPickerAlpha`, `ColorPickerInput`, `ColorPickerFormat`, `ColorPickerEyeDropper`, `ColorPickerSwatches`
+- Exports: `ColorPicker`, `ColorPickerSwatch`, `ColorPickerValue`, `ColorPickerTrigger`, `ColorPickerContent`, `ColorPickerPanel`, `ColorPickerArea`, `ColorPickerHue`, `ColorPickerAlpha`, `ColorPickerInput`, `ColorPickerChannelInput`, `ColorPickerChannels`, `ColorPickerFormat`, `ColorPickerEyeDropper`, `ColorPickerSwatches`
 - Built on: `@base-ui/react/slider` ([Base UI docs](https://base-ui.com/react/components/slider.md))
 - npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - Registry dependencies: `@glaze/button`, `@glaze/color`, `@glaze/color-swatch`, `@glaze/controllable`, `@glaze/input`, `@glaze/motion`, `@glaze/popover`, `@glaze/select`, `@glaze/slider`, `@glaze/style`, `@glaze/tokens`
@@ -63,9 +63,73 @@ export function Example() {
 }
 ```
 
+### One field per number
+
+ColorPickerChannels gives every number of the current notation its own field; defaultFormat sets the notation shown first.
+
+```tsx
+import {
+  ColorPicker,
+  ColorPickerArea,
+  ColorPickerChannels,
+  ColorPickerEyeDropper,
+  ColorPickerFormat,
+  ColorPickerHue,
+  ColorPickerPanel,
+  ColorPickerSwatch,
+} from '@/components/ui/color-picker'
+
+export function Example() {
+  return (
+    <ColorPicker defaultFormat="rgb" defaultValue="#45994C">
+      <ColorPickerPanel className="w-72">
+        <ColorPickerArea />
+        <div className="flex items-center gap-3">
+          <ColorPickerEyeDropper />
+          <ColorPickerSwatch className="size-8" />
+          <ColorPickerHue />
+        </div>
+        <div className="flex items-start gap-1.5">
+          <ColorPickerFormat formats={['rgb', 'hsl', 'oklch', 'hex']} />
+          <ColorPickerChannels />
+        </div>
+      </ColorPickerPanel>
+    </ColorPicker>
+  )
+}
+```
+
+### Both kinds of field
+
+ColorPickerInput takes the whole color; format pins ColorPickerChannels to one notation.
+
+```tsx
+import {
+  ColorPicker,
+  ColorPickerArea,
+  ColorPickerChannels,
+  ColorPickerHue,
+  ColorPickerInput,
+  ColorPickerPanel,
+} from '@/components/ui/color-picker'
+
+export function Example() {
+  return (
+    <ColorPicker defaultValue="#7E84EB">
+      <ColorPickerPanel className="w-72">
+        <ColorPickerArea />
+        <ColorPickerHue />
+        <ColorPickerInput />
+        <ColorPickerChannels format="rgb" />
+      </ColorPickerPanel>
+    </ColorPicker>
+  )
+}
+```
+
 ### Transparency
 
-alpha allows see-through colors; format sets the notation of the value.
+alpha allows see-through colors; valueFormat sets the notation of the value.
 
 ```tsx
 import * as React from 'react'
@@ -76,7 +140,7 @@ export function Example() {
 
   return (
     <div className="flex w-72 flex-col gap-3">
-      <ColorPicker alpha format="rgb" value={color} onValueChange={setColor}>
+      <ColorPicker alpha valueFormat="rgb" value={color} onValueChange={setColor}>
         <ColorPickerPanel />
       </ColorPicker>
       <code className="font-glaze-mono text-xs text-glaze-n600">{color}</code>
@@ -129,7 +193,7 @@ export function Example() {
 ## When to Use & Alternatives
 
 - Theme, brand, or annotation colors where any color is allowed
-- Pasting a color value or picking one from the screen
+- Pasting a color value, typing RGB or other numbers one by one, or picking a color from the screen
 
 | Alternative | When to Choose It Instead |
 | --- | --- |
@@ -140,9 +204,10 @@ export function Example() {
 | Key | Action |
 | --- | --- |
 | `← / →` | Change saturation on the area, or hue and opacity on the sliders |
-| `↑ / ↓` | Change brightness on the area |
+| `↑ / ↓` | Change brightness on the area, or step the number in a channel field |
 | `Shift + ← → ↑ ↓` | Move ten steps at a time |
-| `Enter` | Apply the typed color |
+| `Enter` | Apply the typed color or number |
+| `Esc` | Drop what is being typed |
 
 ## API Reference
 
@@ -156,7 +221,10 @@ Also takes the props of [Popover](https://raw.githubusercontent.com/pengtikui/gl
 | `defaultValue?` | `string` | `'#7E84EB'` | Initial color when uncontrolled |
 | `onValueChange?` | `(value: string, eventDetails: ColorPickerChangeEventDetails) => void` | — | Called while the color changes |
 | `onValueCommitted?` | `(value: string, eventDetails: ColorPickerCommitEventDetails) => void` | — | Called once a drag, key press or typed color is done |
-| `format?` | `ColorFormat` | `'hex'` | Notation of the value handed to the callbacks and the form |
+| `valueFormat?` | `ColorFormat` | `'hex'` | Notation of the value handed to the callbacks and the form |
+| `format?` | `ColorFormat` | — | Notation the fields show (controlled); ColorPickerFormat lets the person change it |
+| `defaultFormat?` | `ColorFormat` | `valueFormat` | Notation the fields show at first when uncontrolled; `valueFormat` when omitted |
+| `onFormatChange?` | `(format: ColorFormat, eventDetails: ColorPickerFormatChangeEventDetails) => void` | — | Called when the person picks another notation in ColorPickerFormat |
 | `alpha?` | `boolean` | `false` | Allows see-through colors |
 | `name?` | `string` | — | Identifies the field when a form is submitted |
 | `disabled?` | `boolean` | `false` | Disables the trigger, the controls and the form field |
@@ -207,6 +275,27 @@ No props.
 
 Also takes the props of [Input](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/input.md). Narrowed as `Omit<InputProps, 'value' \| 'defaultValue'>`.
 
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `format?` | `ColorFormat` | — | Notation the color is shown in; ColorPicker's `format` when omitted |
+
+### ColorPickerChannelInput
+
+Also takes the props of [Input](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/input.md). Narrowed as `Omit<InputProps, 'value' \| 'defaultValue'>`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `channel` | `ColorChannel` | — | Number of the color this field edits |
+| `format?` | `ColorFormat` | — | Notation the number is written in; that of the ColorPickerChannels around it, then ColorPicker's `format`, when omitted |
+
+### ColorPickerChannels
+
+Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `format?` | `ColorFormat` | — | Notation the fields are for; ColorPicker's `format` when omitted |
+
 ### ColorPickerFormat
 
 Also takes the props of [SelectTrigger](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/select.md).
@@ -229,6 +318,13 @@ Also takes the props of [ColorSwatchGroup](https://raw.githubusercontent.com/pen
 
 ### Types
 
+**`TypedChannels`**
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `format` | `ColorChannelSpec['format']` | Yes |
+| `values` | `readonly number[]` | Yes |
+
 **`ColorPickerContextValue`**
 
 | Field | Type | Required | Description |
@@ -238,11 +334,12 @@ Also takes the props of [ColorSwatchGroup](https://raw.githubusercontent.com/pen
 | `text` | `string` | Yes | — |
 | `alpha` | `boolean` | Yes | — |
 | `disabled` | `boolean` | Yes | — |
-| `notation` | `ColorFormat` | Yes | Notation shown in the input |
-| `setNotation` | `(notation: ColorFormat) => void` | Yes | — |
-| `change` | `(color: Hsva, eventDetails: ColorPickerChangeEventDetails) => boolean` | Yes | Returns false when the change was canceled |
+| `format` | `ColorFormat` | Yes | Notation shown in the fields |
+| `setFormat` | `(format: ColorFormat, eventDetails: ColorPickerFormatChangeEventDetails) => boolean` | Yes | — |
+| `channels` | `(format: ColorChannelSpec['format']) => readonly number[]` | Yes | The three numbers of the color in a notation: the typed ones while they still stand for it |
+| `change` | `(color: Hsva, eventDetails: ColorPickerChangeEventDetails, typed?: TypedChannels) => boolean` | Yes | Returns false when the change was canceled. `typed` are the channel numbers behind the color |
 | `commit` | `(color: Hsva, eventDetails: ColorPickerCommitEventDetails) => void` | Yes | — |
-| `apply` | `(color: Hsva, reason: ColorChangeReason, event: Event \| React.SyntheticEvent) => void` | Yes | Both at once, for changes made in one step |
+| `apply` | `(color: Hsva, reason: ColorChangeReason, event: Event \| React.SyntheticEvent, typed?: TypedChannels) => void` | Yes | Both at once, for changes made in one step |
 
 **`EyeDropperWindow`**
 
@@ -252,11 +349,12 @@ Also takes the props of [ColorSwatchGroup](https://raw.githubusercontent.com/pen
 
 - `ColorPickerChangeEventDetails` = `ChangeEventDetails<ColorChangeReason>` — `item-press` from the swatches, `trigger-press` from the eyedropper
 - `ColorPickerCommitEventDetails` = `CommitEventDetails<ColorChangeReason>`
+- `ColorPickerFormatChangeEventDetails` = `BaseSelect.Root.ChangeEventDetails` — `item-press` when a notation is picked in ColorPickerFormat
 
 ### Data Attributes
 
 | Attribute | Description |
 | --- | --- |
 | `data-popup-open` | Present while the popup is open |
-| `data-invalid` | Present when the typed text is not a color |
+| `data-invalid` | Present when the typed text is not a color or a number |
 | `data-disabled` | Present when disabled |

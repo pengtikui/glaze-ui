@@ -21,6 +21,8 @@
     "ColorPickerAlpha",
     "ColorPickerFormat",
     "ColorPickerInput",
+    "ColorPickerChannels",
+    "ColorPickerChannelInput",
     "ColorPickerEyeDropper",
     "ColorPickerSwatches"
   ],
@@ -32,8 +34,8 @@
     },
     {
       "attr": "data-invalid",
-      "zh": "输入的内容不是颜色",
-      "en": "Present when the typed text is not a color"
+      "zh": "输入的内容不是颜色或数字",
+      "en": "Present when the typed text is not a color or a number"
     },
     {
       "attr": "data-disabled",
@@ -48,8 +50,8 @@
       "en": "Theme, brand, or annotation colors where any color is allowed"
     },
     {
-      "zh": "需要粘贴色值，或从屏幕上吸取颜色",
-      "en": "Pasting a color value or picking one from the screen"
+      "zh": "需要粘贴色值、逐个输入 RGB 等数值，或从屏幕上吸取颜色",
+      "en": "Pasting a color value, typing RGB or other numbers one by one, or picking a color from the screen"
     }
   ],
   "alternatives": [
@@ -67,8 +69,8 @@
     },
     {
       "key": "↑ / ↓",
-      "zh": "在色板上调亮度",
-      "en": "Change brightness on the area"
+      "zh": "在色板上调亮度，在数值输入框里加减",
+      "en": "Change brightness on the area, or step the number in a channel field"
     },
     {
       "key": "Shift + ← → ↑ ↓",
@@ -77,8 +79,13 @@
     },
     {
       "key": "Enter",
-      "zh": "应用输入的颜色",
-      "en": "Apply the typed color"
+      "zh": "应用输入的颜色或数值",
+      "en": "Apply the typed color or number"
+    },
+    {
+      "key": "Esc",
+      "zh": "放弃正在输入的内容",
+      "en": "Drop what is being typed"
     }
   ]
 }

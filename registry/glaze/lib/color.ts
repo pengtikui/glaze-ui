@@ -1,6 +1,31 @@
 /** Notations a color can be written in */
 export type ColorFormat = 'hex' | 'rgb' | 'hsl' | 'oklch'
 
+/** One number of a color; `alpha` is the opacity and belongs to every notation */
+export type ColorChannel = 'red' | 'green' | 'blue' | 'hue' | 'saturation' | 'lightness' | 'chroma' | 'alpha'
+
+/** Channels of each notation in the order they are written; hex has none of its own */
+export const COLOR_CHANNELS: Record<ColorFormat, readonly ColorChannel[]> = {
+  hex: [],
+  rgb: ['red', 'green', 'blue'],
+  hsl: ['hue', 'saturation', 'lightness'],
+  oklch: ['lightness', 'chroma', 'hue'],
+}
+
+/** Where a channel sits in its notation and how it is written */
+export interface ColorChannelSpec {
+  /** Notation the channel is read in */
+  format: Exclude<ColorFormat, 'hex'>
+  /** Place among the three numbers of the notation; -1 for opacity */
+  index: number
+  /** Largest value: 255 in RGB, 360 for hues, 100 for percentages and opacity, 1 and 0.4 for OKLCH lightness and chroma */
+  max: number
+  /** Change made by one press of an arrow key */
+  step: number
+  /** Decimals kept when it is shown */
+  digits: number
+}
+
 /** Hue in degrees; saturation, brightness and opacity from 0 to 1 */
 export interface Hsva {
   h: number
@@ -114,6 +139,59 @@ export function parseColor(text: string): Hsva | null {
   return color.s === 0 && notation === 'hsl' ? { ...color, h: hue } : color
 }
 
+function hsvToHsl({ h, s, v }: Hsva): Channels {
+  const lightness = v * (1 - s / 2)
+  const room = Math.min(lightness, 1 - lightness)
+  return [h, room === 0 ? 0 : (v - lightness) / room, lightness]
+}
+
+/**
+ * Looks a channel up in `format`, or in the first notation that has it when `format` does not, so
+ * `red` works while hex is shown.
+ */
+export function getColorChannelSpec(channel: ColorChannel, format: ColorFormat = 'rgb'): ColorChannelSpec {
+  const spaces = ['rgb', 'hsl', 'oklch'] as const
+  const space = spaces.find((id) => id === format && COLOR_CHANNELS[id].includes(channel)) ??
+    spaces.find((id) => COLOR_CHANNELS[id].includes(channel)) ??
+    'rgb'
+  const spec = { format: space, index: COLOR_CHANNELS[space].indexOf(channel) }
+  if (channel === 'alpha' || space === 'hsl') return { ...spec, max: channel === 'hue' ? 360 : 100, step: 1, digits: 0 }
+  if (space === 'rgb') return { ...spec, max: 255, step: 1, digits: 0 }
+  if (channel === 'hue') return { ...spec, max: 360, step: 1, digits: 1 }
+  return { ...spec, max: channel === 'chroma' ? 0.4 : 1, step: 0.01, digits: 3 }
+}
+
+/** The three numbers of a color as `format` writes them, before rounding. Hex reads as RGB. */
+export function getColorChannels(color: Hsva, format: ColorFormat = 'rgb'): number[] {
+  if (format === 'hsl') {
+    const [hue, saturation, lightness] = hsvToHsl(color)
+    return [hue, saturation * 100, lightness * 100]
+  }
+  if (format === 'oklch') {
+    const { l, c, h } = rgbToOklch(hsvToRgb(color))
+    return [l, c, h]
+  }
+  return hsvToRgb(color).map((value) => value * 255)
+}
+
+/**
+ * The color three such numbers stand for. Opacity comes from `base`, and so do the hue of a grey
+ * and the saturation of black, which the numbers leave open.
+ */
+export function fromColorChannels(values: readonly number[], format: ColorFormat, base: Hsva): Hsva {
+  const [first, second, third] = values
+  if (format === 'hsl') {
+    const lightness = third / 100
+    const brightness = lightness + (second / 100) * Math.min(lightness, 1 - lightness)
+    return { h: first, s: brightness === 0 ? base.s : 2 * (1 - lightness / brightness), v: brightness, a: base.a }
+  }
+  const color = rgbToHsv(
+    format === 'oklch' ? oklchToRgb(first, second, third) : [first / 255, second / 255, third / 255],
+    base.a,
+  )
+  return { ...color, h: color.s === 0 ? base.h : color.h, s: color.v === 0 ? base.s : color.s }
+}
+
 /** Writes a color in the given notation; opacity is left out when it is 1. */
 export function formatColor(color: Hsva, format: ColorFormat = 'hex'): string {
   const channels = hsvToRgb(color)
@@ -129,10 +207,8 @@ export function formatColor(color: Hsva, format: ColorFormat = 'hex'): string {
     return `rgb(${channels.map((value) => Math.round(value * 255)).join(' ')}${suffix})`
   }
   if (format === 'hsl') {
-    const lightness = color.v * (1 - color.s / 2)
-    const room = Math.min(lightness, 1 - lightness)
-    const saturation = room === 0 ? 0 : (color.v - lightness) / room
-    return `hsl(${round(color.h) % 360} ${round(saturation * 100)}% ${round(lightness * 100)}%${suffix})`
+    const [hue, saturation, lightness] = hsvToHsl(color)
+    return `hsl(${round(hue) % 360} ${round(saturation * 100)}% ${round(lightness * 100)}%${suffix})`
   }
   const { l, c, h } = rgbToOklch(channels)
   return `oklch(${round(l, 3)} ${round(c, 3)} ${round(h, 1)}${suffix})`

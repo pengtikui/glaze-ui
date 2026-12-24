@@ -5,8 +5,12 @@
   "底色": "Background",
   "点击打开": "Open from a button",
   "换成 ColorPickerTrigger 和 ColorPickerContent，操作项放在弹层里。": "Use ColorPickerTrigger and ColorPickerContent to put the controls in a popup.",
+  "分开输入": "One field per number",
+  "按当前格式给每个数值一个输入框，defaultFormat 定最初显示的格式。": "gives every number of the current notation its own field; defaultFormat sets the notation shown first.",
+  "两种输入框一起用": "Both kinds of field",
+  "输入整段色值，ColorPickerChannels 加 format 固定成一种格式。": "takes the whole color; format pins ColorPickerChannels to one notation.",
   "透明度": "Transparency",
-  "加上 alpha 可以选半透明颜色，format 决定值的写法。": "alpha allows see-through colors; format sets the notation of the value.",
+  "加上 alpha 可以选半透明颜色，valueFormat 决定值的写法。": "alpha allows see-through colors; valueFormat sets the notation of the value.",
   "检查对比度": "Check contrast",
   "算出文字和底色的对比度，正文不低于 4.5。": "Measures text against its background; body text needs at least 4.5."
 }

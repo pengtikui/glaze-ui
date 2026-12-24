@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
+import type { Select as BaseSelect } from '@base-ui/react/select'
 import { CaretDownIcon, EyedropperIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
@@ -20,7 +21,18 @@ import {
   type SelectTriggerProps,
 } from '@/components/ui/select'
 import { Slider, SliderControl, SliderThumb, SliderTrack } from '@/components/ui/slider'
-import { formatColor, parseColor, type ColorFormat, type Hsva } from '@/lib/color'
+import {
+  COLOR_CHANNELS,
+  formatColor,
+  fromColorChannels,
+  getColorChannels,
+  getColorChannelSpec,
+  parseColor,
+  type ColorChannel,
+  type ColorChannelSpec,
+  type ColorFormat,
+  type Hsva,
+} from '@/lib/color'
 import {
   createChangeEventDetails,
   createCommitEventDetails,
@@ -31,7 +43,7 @@ import {
 import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL } from '@/lib/motion'
 import { HUE_HEX, HUE_LIST } from '@/lib/tokens'
 
-export type { ColorFormat }
+export type { ColorChannel, ColorFormat }
 
 type ColorChangeReason =
   | 'drag'
@@ -45,6 +57,8 @@ type ColorChangeReason =
 /** `item-press` from the swatches, `trigger-press` from the eyedropper */
 export type ColorPickerChangeEventDetails = ChangeEventDetails<ColorChangeReason>
 export type ColorPickerCommitEventDetails = CommitEventDetails<ColorChangeReason>
+/** `item-press` when a notation is picked in ColorPickerFormat */
+export type ColorPickerFormatChangeEventDetails = BaseSelect.Root.ChangeEventDetails
 
 export interface ColorPickerProps extends React.ComponentProps<typeof Popover> {
   /** Color (controlled). Reads hex, `rgb()`, `hsl()` and `oklch()` */
@@ -56,13 +70,25 @@ export interface ColorPickerProps extends React.ComponentProps<typeof Popover> {
   /** Called once a drag, key press or typed color is done */
   onValueCommitted?: (value: string, eventDetails: ColorPickerCommitEventDetails) => void
   /** Notation of the value handed to the callbacks and the form */
+  valueFormat?: ColorFormat
+  /** Notation the fields show (controlled); ColorPickerFormat lets the person change it */
   format?: ColorFormat
+  /** Notation the fields show at first when uncontrolled; `valueFormat` when omitted */
+  defaultFormat?: ColorFormat
+  /** Called when the person picks another notation in ColorPickerFormat */
+  onFormatChange?: (format: ColorFormat, eventDetails: ColorPickerFormatChangeEventDetails) => void
   /** Allows see-through colors */
   alpha?: boolean
   /** Identifies the field when a form is submitted */
   name?: string
   /** Disables the trigger, the controls and the form field */
   disabled?: boolean
+}
+
+/** Numbers typed into the channel fields of one notation */
+interface TypedChannels {
+  format: ColorChannelSpec['format']
+  values: readonly number[]
 }
 
 interface ColorPickerContextValue {
@@ -72,14 +98,16 @@ interface ColorPickerContextValue {
   text: string
   alpha: boolean
   disabled: boolean
-  /** Notation shown in the input */
-  notation: ColorFormat
-  setNotation: (notation: ColorFormat) => void
-  /** Returns false when the change was canceled */
-  change: (color: Hsva, eventDetails: ColorPickerChangeEventDetails) => boolean
+  /** Notation shown in the fields */
+  format: ColorFormat
+  setFormat: (format: ColorFormat, eventDetails: ColorPickerFormatChangeEventDetails) => boolean
+  /** The three numbers of the color in a notation: the typed ones while they still stand for it */
+  channels: (format: ColorChannelSpec['format']) => readonly number[]
+  /** Returns false when the change was canceled. `typed` are the channel numbers behind the color */
+  change: (color: Hsva, eventDetails: ColorPickerChangeEventDetails, typed?: TypedChannels) => boolean
   commit: (color: Hsva, eventDetails: ColorPickerCommitEventDetails) => void
   /** Both at once, for changes made in one step */
-  apply: (color: Hsva, reason: ColorChangeReason, event: Event | React.SyntheticEvent) => void
+  apply: (color: Hsva, reason: ColorChangeReason, event: Event | React.SyntheticEvent, typed?: TypedChannels) => void
 }
 
 const ColorPickerContext = React.createContext<ColorPickerContextValue | null>(null)
@@ -101,38 +129,46 @@ export function ColorPicker({
   defaultValue = '#7E84EB',
   onValueChange,
   onValueCommitted,
-  format = 'hex',
+  valueFormat = 'hex',
+  format: formatProp,
+  defaultFormat = valueFormat,
+  onFormatChange,
   alpha = false,
   name,
   disabled = false,
   ...props
 }: ColorPickerProps) {
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
-  const [notation, setNotation] = React.useState(format)
+  const [format, setFormat] = useControllableState(formatProp, defaultFormat, onFormatChange)
 
   // Text can't hold the hue of a grey or of black, so the full color is kept next to it
-  // and read again only when `value` changes from outside.
-  const [held, setHeld] = React.useState(() => ({ text: value, color: parseColor(value) ?? BLACK }))
+  // and read again only when `value` changes from outside. Numbers typed into the channel fields
+  // are kept the same way: white has no saturation left, and OKLCH can name colors a screen can't show.
+  const [held, setHeld] = React.useState<{ text: string; color: Hsva; typed?: TypedChannels }>(() => ({
+    text: value,
+    color: parseColor(value) ?? BLACK,
+  }))
   if (value !== held.text) setHeld({ text: value, color: parseColor(value) ?? held.color })
   const color = alpha ? held.color : { ...held.color, a: 1 }
 
   const context: ColorPickerContextValue = {
     color,
     css: formatColor(color, 'rgb'),
-    text: formatColor(color, format),
+    text: formatColor(color, valueFormat),
     alpha,
     disabled,
-    notation,
-    setNotation,
-    change(next, eventDetails) {
-      const text = formatColor(next, format)
+    format,
+    setFormat,
+    channels: (space) => (held.typed?.format === space ? held.typed.values : getColorChannels(color, space)),
+    change(next, eventDetails, typed) {
+      const text = formatColor(next, valueFormat)
       if (text !== value && !setValue(text, eventDetails)) return false
-      setHeld({ text, color: next })
+      setHeld({ text, color: next, typed })
       return true
     },
-    commit: (next, eventDetails) => onValueCommitted?.(formatColor(next, format), eventDetails),
-    apply(next, reason, event) {
-      if (context.change(next, createChangeEventDetails(reason, event))) {
+    commit: (next, eventDetails) => onValueCommitted?.(formatColor(next, valueFormat), eventDetails),
+    apply(next, reason, event, typed) {
+      if (context.change(next, createChangeEventDetails(reason, event), typed)) {
         context.commit(next, createCommitEventDetails(reason, event))
       }
     },
@@ -431,9 +467,14 @@ export function ColorPickerAlpha(props: ColorSliderProps) {
   )
 }
 
-/** Text field for the color. Takes any notation; Enter or leaving the field applies it. */
-export function ColorPickerInput({ size = 'sm', className, ...props }: Omit<InputProps, 'value' | 'defaultValue'>) {
-  const { color, notation, disabled, alpha, apply } = useColorPicker()
+export interface ColorPickerInputProps extends Omit<InputProps, 'value' | 'defaultValue'> {
+  /** Notation the color is shown in; ColorPicker's `format` when omitted */
+  format?: ColorFormat
+}
+
+/** Text field for the whole color. Takes any notation; Enter or leaving the field applies it. */
+export function ColorPickerInput({ format: formatProp, size = 'sm', className, ...props }: ColorPickerInputProps) {
+  const { color, format, disabled, alpha, apply } = useColorPicker()
   const [draft, setDraft] = React.useState<string | null>(null)
   const invalid = draft !== null && !parseColor(draft)
 
@@ -468,11 +509,186 @@ export function ColorPickerInput({ size = 'sm', className, ...props }: Omit<Inpu
         },
         props,
       )}
-      value={draft ?? formatColor(color, notation)}
+      value={draft ?? formatColor(color, formatProp ?? format)}
       data-invalid={invalid ? '' : undefined}
       aria-invalid={invalid || undefined}
-      className={cn('min-w-0 flex-1 px-3', className)}
+      className={cn('min-w-0 px-3', className)}
     />
+  )
+}
+
+const CHANNEL_NAMES: Record<ColorChannel, string> = {
+  red: '红色',
+  green: '绿色',
+  blue: '蓝色',
+  hue: '色相',
+  saturation: '饱和度',
+  lightness: '亮度',
+  chroma: '色度',
+  alpha: '不透明度',
+}
+
+const CHANNEL_LETTERS: Record<ColorChannel, string> = {
+  red: 'R',
+  green: 'G',
+  blue: 'B',
+  hue: 'H',
+  saturation: 'S',
+  lightness: 'L',
+  chroma: 'C',
+  alpha: 'A',
+}
+
+/** Notation of the ColorPickerChannels around a field */
+const ChannelFormatContext = React.createContext<ColorFormat | undefined>(undefined)
+
+export interface ColorPickerChannelInputProps extends Omit<InputProps, 'value' | 'defaultValue'> {
+  /** Number of the color this field edits */
+  channel: ColorChannel
+  /** Notation the number is written in; that of the ColorPickerChannels around it, then ColorPicker's `format`, when omitted */
+  format?: ColorFormat
+}
+
+/**
+ * Field for one number of the color, such as red or hue. Typing changes the color right away;
+ * the up and down arrows step it, with Shift in bigger steps. The opacity field needs `alpha` on ColorPicker.
+ */
+export function ColorPickerChannelInput({
+  channel,
+  format: formatProp,
+  size = 'sm',
+  className,
+  ...props
+}: ColorPickerChannelInputProps) {
+  const { color, format, alpha, disabled, channels, change, commit, apply } = useColorPicker()
+  const groupFormat = React.useContext(ChannelFormatContext)
+  const spec = getColorChannelSpec(channel, formatProp ?? groupFormat ?? format)
+  const numbers = channels(spec.format)
+  const rounded = Number((channel === 'alpha' ? color.a * 100 : numbers[spec.index]).toFixed(spec.digits))
+  const value = channel === 'hue' ? rounded % 360 : rounded
+  const [draft, setDraft] = React.useState<string | null>(null)
+  // Color from before typing started; Escape goes back to it
+  const origin = React.useRef<Hsva | null>(null)
+  const typed = draft === null ? value : Number.parseFloat(draft)
+  const invalid = Number.isNaN(typed)
+  const off = disabled || (channel === 'alpha' && !alpha)
+
+  /** The color with this field at `amount`, and the numbers that give it. Hues wrap around, the rest stops at its range. */
+  function at(amount: number): [Hsva, TypedChannels?] {
+    const next = channel === 'hue' ? ((amount % 360) + 360) % 360 : Math.min(Math.max(amount, 0), spec.max)
+    if (channel === 'alpha') return [{ ...color, a: next / 100 }]
+    const values = numbers.map((current, index) => (index === spec.index ? next : current))
+    return [fromColorChannels(values, spec.format, color), { format: spec.format, values }]
+  }
+
+  function finish(reason: 'keyboard' | 'input-blur', event: React.SyntheticEvent) {
+    if (origin.current) commit(color, createCommitEventDetails(reason, event))
+    origin.current = null
+    setDraft(null)
+  }
+
+  return (
+    <Input
+      data-slot="color-picker-channel-input"
+      role="spinbutton"
+      aria-label={CHANNEL_NAMES[channel]}
+      aria-valuemin={0}
+      aria-valuemax={spec.max}
+      aria-valuenow={value}
+      inputMode={spec.digits ? 'decimal' : 'numeric'}
+      size={size}
+      autoComplete="off"
+      disabled={off}
+      {...mergeProps<typeof Input>(
+        {
+          onValueChange(text, eventDetails) {
+            setDraft(text)
+            const amount = Number.parseFloat(text)
+            if (Number.isNaN(amount)) return
+            const start = origin.current ?? color
+            const [next, kept] = at(amount)
+            if (change(next, createChangeEventDetails('input-change' as const, eventDetails.event), kept)) {
+              origin.current = start
+            }
+          },
+          onFocus: (event) => event.currentTarget.select(),
+          onBlur: (event) => finish('input-blur', event),
+          onKeyDown(event) {
+            if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+              event.preventDefault()
+              const amount = spec.step * (event.shiftKey ? 10 : 1) * (event.key === 'ArrowUp' ? 1 : -1)
+              const [next, kept] = at((invalid ? value : typed) + amount)
+              apply(next, 'keyboard', event, kept)
+              origin.current = null
+              setDraft(null)
+            } else if (event.key === 'Enter') {
+              event.preventDefault()
+              finish('keyboard', event)
+            } else if (event.key === 'Escape' && draft !== null) {
+              event.stopPropagation()
+              if (origin.current) change(origin.current, createChangeEventDetails('keyboard' as const, event))
+              origin.current = null
+              setDraft(null)
+            }
+          },
+        },
+        props,
+      )}
+      value={draft ?? String(value)}
+      data-invalid={draft !== null && invalid ? '' : undefined}
+      aria-invalid={(draft !== null && invalid) || undefined}
+      className={cn('min-w-0 px-1 text-center', className)}
+    />
+  )
+}
+
+function ChannelField({ letters, children }: { letters: string; children: React.ReactNode }) {
+  return (
+    <label data-slot="color-picker-channel" className="flex min-w-0 flex-1 flex-col items-center gap-1">
+      {children}
+      <span data-slot="color-picker-channel-label" aria-hidden className="text-xs font-medium text-glaze-n600">
+        {letters}
+      </span>
+    </label>
+  )
+}
+
+export interface ColorPickerChannelsProps extends React.ComponentProps<'div'> {
+  /** Notation the fields are for; ColorPicker's `format` when omitted */
+  format?: ColorFormat
+}
+
+/**
+ * Row with one field per number of the color, in place of ColorPickerInput or next to it. Holds a
+ * labelled ColorPickerChannelInput for every channel of the notation when children is omitted;
+ * hex has no channels and gets one text field.
+ */
+export function ColorPickerChannels({ format: formatProp, className, children, ...props }: ColorPickerChannelsProps) {
+  const { format, alpha } = useColorPicker()
+  const space = formatProp ?? format
+  const channels = alpha ? [...COLOR_CHANNELS[space], 'alpha' as const] : COLOR_CHANNELS[space]
+
+  return (
+    <ChannelFormatContext.Provider value={space}>
+      <div
+        data-slot="color-picker-channels"
+        className={cn('flex w-full min-w-0 items-start gap-1.5', className)}
+        {...props}
+      >
+        {children ??
+          (space === 'hex' ? (
+            <ChannelField letters="HEX">
+              <ColorPickerInput format="hex" className="text-center" />
+            </ChannelField>
+          ) : (
+            channels.map((channel) => (
+              <ChannelField key={channel} letters={CHANNEL_LETTERS[channel]}>
+                <ColorPickerChannelInput channel={channel} />
+              </ChannelField>
+            ))
+          ))}
+      </div>
+    </ChannelFormatContext.Provider>
   )
 }
 
@@ -488,16 +704,21 @@ export interface ColorPickerFormatProps extends SelectTriggerProps {
   formats?: readonly ColorFormat[]
 }
 
-/** Picks the notation shown in ColorPickerInput; the value keeps ColorPicker's `format`. */
+/** Picks ColorPicker's `format`, the notation ColorPickerInput and ColorPickerChannels show; the value keeps `valueFormat`. */
 export function ColorPickerFormat({
   formats = ['hex', 'rgb', 'hsl', 'oklch'],
   size = 'sm',
   className,
   ...props
 }: ColorPickerFormatProps) {
-  const { notation, setNotation, disabled } = useColorPicker()
+  const { format, setFormat, disabled } = useColorPicker()
   return (
-    <Select items={FORMAT_LABELS} value={notation} onValueChange={(next) => next && setNotation(next)} disabled={disabled}>
+    <Select
+      items={FORMAT_LABELS}
+      value={format}
+      onValueChange={(next, eventDetails) => next && setFormat(next, eventDetails)}
+      disabled={disabled}
+    >
       <SelectTrigger
         data-slot="color-picker-format"
         aria-label="颜色格式"

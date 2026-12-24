@@ -3480,12 +3480,12 @@ export function Example() {
 
 Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.
 - Install: `npx shadcn@latest add @glaze/color-picker`
-- Import: `import { ColorPicker, ColorPickerSwatch, ColorPickerValue, ColorPickerTrigger, ColorPickerContent, ColorPickerPanel, ColorPickerArea, ColorPickerHue, ColorPickerAlpha, ColorPickerInput, ColorPickerFormat, ColorPickerEyeDropper, ColorPickerSwatches } from '@/components/ui/color-picker'`
+- Import: `import { ColorPicker, ColorPickerSwatch, ColorPickerValue, ColorPickerTrigger, ColorPickerContent, ColorPickerPanel, ColorPickerArea, ColorPickerHue, ColorPickerAlpha, ColorPickerInput, ColorPickerChannelInput, ColorPickerChannels, ColorPickerFormat, ColorPickerEyeDropper, ColorPickerSwatches } from '@/components/ui/color-picker'`
 - Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
 - Registry Deps: @glaze/button, @glaze/color, @glaze/color-swatch, @glaze/controllable, @glaze/input, @glaze/motion, @glaze/popover, @glaze/select, @glaze/slider, @glaze/style, @glaze/tokens
-- When to use: Theme, brand, or annotation colors where any color is allowed; Pasting a color value or picking one from the screen
+- When to use: Theme, brand, or annotation colors where any color is allowed; Pasting a color value, typing RGB or other numbers one by one, or picking a color from the screen
 - Alternatives: ColorSwatch (Only a few fixed colors are allowed)
-- Keys: `← / →` Change saturation on the area, or hue and opacity on the sliders · `↑ / ↓` Change brightness on the area · `Shift + ← → ↑ ↓` Move ten steps at a time · `Enter` Apply the typed color
+- Keys: `← / →` Change saturation on the area, or hue and opacity on the sliders · `↑ / ↓` Change brightness on the area, or step the number in a channel field · `Shift + ← → ↑ ↓` Move ten steps at a time · `Enter` Apply the typed color or number · `Esc` Drop what is being typed
 
 ```tsx
 import * as React from 'react'
@@ -3507,7 +3507,10 @@ export function Example() {
 - `defaultValue: string` = `'#7E84EB'` — Initial color when uncontrolled
 - `onValueChange: (value: string, eventDetails: ColorPickerChangeEventDetails) => void` — Called while the color changes
 - `onValueCommitted: (value: string, eventDetails: ColorPickerCommitEventDetails) => void` — Called once a drag, key press or typed color is done
-- `format: ColorFormat` = `'hex'` — Notation of the value handed to the callbacks and the form
+- `valueFormat: ColorFormat` = `'hex'` — Notation of the value handed to the callbacks and the form
+- `format: ColorFormat` — Notation the fields show (controlled); ColorPickerFormat lets the person change it
+- `defaultFormat: ColorFormat` = `valueFormat` — Notation the fields show at first when uncontrolled; `valueFormat` when omitted
+- `onFormatChange: (format: ColorFormat, eventDetails: ColorPickerFormatChangeEventDetails) => void` — Called when the person picks another notation in ColorPickerFormat
 - `alpha: boolean` = `false` — Allows see-through colors
 - `name: string` — Identifies the field when a form is submitted
 - `disabled: boolean` = `false` — Disables the trigger, the controls and the form field
@@ -3526,7 +3529,15 @@ export function Example() {
 
 **ColorPickerArea** takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
-**ColorPickerInput** takes the props of [Input](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/input.md).
+**ColorPickerInput Props** (plus those of [Input](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/input.md))**:**
+- `format: ColorFormat` — Notation the color is shown in; ColorPicker's `format` when omitted
+
+**ColorPickerChannelInput Props** (plus those of [Input](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/input.md))**:**
+- `channel: ColorChannel` (required) — Number of the color this field edits
+- `format: ColorFormat` — Notation the number is written in; that of the ColorPickerChannels around it, then ColorPicker's `format`, when omitted
+
+**ColorPickerChannels Props** (plus those of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div))**:**
+- `format: ColorFormat` — Notation the fields are for; ColorPicker's `format` when omitted
 
 **ColorPickerFormat Props** (plus those of [SelectTrigger](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/select.md))**:**
 - `formats: readonly ColorFormat[]` = `['hex', 'rgb', 'hsl', 'oklch']` — Notations to choose from
@@ -3536,7 +3547,7 @@ export function Example() {
 **ColorPickerSwatches Props** (plus those of [ColorSwatchGroup](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/color-swatch.md))**:**
 - `colors: readonly string[]` = `DEFAULT_COLORS` — Colors to offer; the nine Glaze hues by default
 
-**Data Attributes:** `data-popup-open` (Present while the popup is open), `data-invalid` (Present when the typed text is not a color), `data-disabled` (Present when disabled)
+**Data Attributes:** `data-popup-open` (Present while the popup is open), `data-invalid` (Present when the typed text is not a color or a number), `data-disabled` (Present when disabled)
 
 ## EmojiPicker — `@glaze/emoji-picker`
 

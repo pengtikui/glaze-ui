@@ -1033,5 +1033,12 @@
   "X values that get a tick; chosen automatically when omitted": "要显示刻度的 X 值；省略时自动选取",
   "Y axis the marks belong to, in charts with several axes": "多个 Y 轴时，标注所属的 Y 轴",
   "Y axis the selection belongs to, in charts with several axes": "多纵轴图表中选区所属的纵轴",
-  "Your own images, shown as an extra group": "自己的图片，单独成一组"
+  "Your own images, shown as an extra group": "自己的图片，单独成一组",
+  "Number of the color this field edits": "这个输入框编辑的数值",
+  "Notation the fields show (controlled); ColorPickerFormat lets the person change it": "输入框显示的格式（受控），用户可以在 ColorPickerFormat 里切换",
+  "Notation the fields show at first when uncontrolled; `valueFormat` when omitted": "非受控时输入框最初显示的格式，不传时和 `valueFormat` 相同",
+  "Called when the person picks another notation in ColorPickerFormat": "用户在 ColorPickerFormat 里换了格式时调用",
+  "Notation the color is shown in; ColorPicker's `format` when omitted": "显示颜色用的格式，不传时用 ColorPicker 的 `format`",
+  "Notation the number is written in; that of the ColorPickerChannels around it, then ColorPicker's `format`, when omitted": "数值所属的格式，不传时先用外层 ColorPickerChannels 的，再用 ColorPicker 的 `format`",
+  "Notation the fields are for; ColorPicker's `format` when omitted": "输入框对应的格式，不传时用 ColorPicker 的 `format`"
 }
