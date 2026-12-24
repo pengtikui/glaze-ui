@@ -4,7 +4,7 @@ import { cn } from 'cn'
 import CameraIcon from 'kubai-icons-react/icons/camera'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { ProgressRing } from '@/components/ui/progress'
 import { Tile } from '@/components/ui/tile'
 
@@ -13,7 +13,7 @@ export interface LifeCourseOutlineBlockProps
   title?: string
   /** Teacher, length, or other facts */
   subtitle?: string
-  icon?: FeatureIconProps['icon']
+  icon?: React.ReactNode
   chapters?: CourseChapter[]
   /** Lessons finished at first */
   defaultCompleted?: string[]
@@ -80,7 +80,7 @@ const DEFAULT_CHAPTERS: CourseChapter[] = [
 export function LifeCourseOutlineBlock({
   title = '摄影入门',
   subtitle = '程野 · 9 节课',
-  icon = CameraIcon,
+  icon = <CameraIcon />,
   chapters = DEFAULT_CHAPTERS,
   defaultCompleted = ['c1-1', 'c1-2', 'c1-3', 'c2-1'],
   onLessonSelect,
@@ -122,7 +122,7 @@ export function LifeCourseOutlineBlock({
     >
       <Tile className="min-w-0 gap-5 p-3 lg:col-span-3">
         <div className="grid aspect-video place-items-center rounded-inner bg-glaze-periwinkle-100">
-          <FeatureIcon icon={icon} hue="periwinkle" surface="none" size={120} />
+          <FeatureIcon hue="periwinkle" surface="none" className="size-30">{icon}</FeatureIcon>
         </div>
         {active && (
           <div className="flex flex-wrap items-center justify-between gap-4 px-3 pb-3">

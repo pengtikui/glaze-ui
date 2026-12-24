@@ -824,8 +824,8 @@ function StepperInteractiveDemo() {
   const [step, setStep] = React.useState(1)
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
-      <Stepper activeStep={step} orientation="vertical">
-        <StepperItem step={0}>
+      <Stepper value={step} orientation="vertical">
+        <StepperItem value={0}>
           <StepperSeparator />
           <StepperIndicator />
           <StepperContent>
@@ -833,7 +833,7 @@ function StepperInteractiveDemo() {
             <StepperSummary>华东 · 上海（cn-shanghai）</StepperSummary>
           </StepperContent>
         </StepperItem>
-        <StepperItem step={1}>
+        <StepperItem value={1}>
           <StepperSeparator />
           <StepperIndicator />
           <StepperContent>
@@ -842,7 +842,7 @@ function StepperInteractiveDemo() {
             <StepperSummary>4 节点 · 16 GB</StepperSummary>
           </StepperContent>
         </StepperItem>
-        <StepperItem step={2}>
+        <StepperItem value={2}>
           <StepperSeparator />
           <StepperIndicator />
           <StepperContent>
@@ -1079,8 +1079,8 @@ function TreeViewCheckboxesDemo() {
 
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
-      <TreeView defaultExpandedIds={['perm']}>
-        <TreeViewItem id="perm" branch>
+      <TreeView defaultExpanded={['perm']}>
+        <TreeViewItem value="perm" branch>
           <TreeViewItemTrigger>项目权限</TreeViewItemTrigger>
           <TreeViewItemContent>
             {[
@@ -1088,7 +1088,7 @@ function TreeViewCheckboxesDemo() {
               { id: 'perm/write', label: '修改配置' },
               { id: 'perm/deploy', label: '发布到生产' },
             ].map((item) => (
-              <TreeViewItem key={item.id} id={item.id}>
+              <TreeViewItem key={item.id} value={item.id}>
                 <TreeViewItemTrigger hideIcon>
                   <TreeViewCheckbox
                     checked={Boolean(checked[item.id])}
@@ -1121,22 +1121,22 @@ function TreeViewControlledDemo() {
         </Button>
       </div>
       <TreeView
-        selectedId={selectedId}
-        onSelectedChange={setSelectedId}
-        expandedIds={expandedIds}
+        value={selectedId}
+        onValueChange={setSelectedId}
+        expanded={expandedIds}
         onExpandedChange={setExpandedIds}
       >
-        <TreeViewItem id="svc" branch>
+        <TreeViewItem value="svc" branch>
           <TreeViewItemTrigger icon={<FolderSimple size={15} weight="duotone" className="text-glaze-n600" />}>
             集群服务
           </TreeViewItemTrigger>
           <TreeViewItemContent>
-            <TreeViewItem id="svc/edge" branch>
+            <TreeViewItem value="svc/edge" branch>
               <TreeViewItemTrigger icon={<Pulse size={15} weight="duotone" className="text-glaze-accent-700" />}>
                 边缘接入层
               </TreeViewItemTrigger>
               <TreeViewItemContent>
-                <TreeViewItem id="svc/gateway">
+                <TreeViewItem value="svc/gateway">
                   <TreeViewItemTrigger icon={<ShieldCheck size={15} weight="duotone" className="text-glaze-mint-700" />}>
                     <span>api-gateway</span>
                     <HueTag hue="mint" size="xs" className="ml-auto">健康</HueTag>
@@ -1153,11 +1153,11 @@ function TreeViewControlledDemo() {
 }
 
 const TRIPS = [
-  { name: '莫干山竹海徒步', days: '2 天 1 晚', price: '¥680', tone: 'mint', icon: MountainIcon },
-  { name: '舟山海岛露营', days: '3 天 2 晚', price: '¥1,280', tone: 'sky', icon: TentIcon },
-  { name: '千岛湖环湖骑行', days: '2 天 1 晚', price: '¥760', tone: 'peach', icon: BicycleIcon },
-  { name: '安吉茶园采茶', days: '1 天', price: '¥320', tone: 'lemon', icon: LeafIcon },
-  { name: '太湖帆船体验', days: '1 天', price: '¥450', tone: 'aqua', icon: SailboatIcon },
+  { name: '莫干山竹海徒步', days: '2 天 1 晚', price: '¥680', tone: 'mint', icon: <MountainIcon /> },
+  { name: '舟山海岛露营', days: '3 天 2 晚', price: '¥1,280', tone: 'sky', icon: <TentIcon /> },
+  { name: '千岛湖环湖骑行', days: '2 天 1 晚', price: '¥760', tone: 'peach', icon: <BicycleIcon /> },
+  { name: '安吉茶园采茶', days: '1 天', price: '¥320', tone: 'lemon', icon: <LeafIcon /> },
+  { name: '太湖帆船体验', days: '1 天', price: '¥450', tone: 'aqua', icon: <SailboatIcon /> },
 ] as const
 
 function CarouselHeroDemo() {
@@ -1167,7 +1167,7 @@ function CarouselHeroDemo() {
         {TRIPS.map((trip) => (
           <CarouselItem key={trip.name} className="basis-4/5 sm:basis-1/2">
             <Tile tone={trip.tone} className="h-full">
-              <FeatureIcon icon={trip.icon} hue={trip.tone} />
+              <FeatureIcon hue={trip.tone}>{trip.icon}</FeatureIcon>
               <div>
                 <div className="text-xl font-semibold tracking-tight">{trip.name}</div>
                 <div className="mt-1 flex justify-between text-sm text-(--tile-soft)">
@@ -1189,12 +1189,12 @@ function CarouselHeroDemo() {
 }
 
 const PRODUCTS = [
-  { name: '降噪耳机', price: '¥1,299', icon: HeadphonesIcon },
-  { name: '机械键盘', price: '¥599', icon: KeyboardIcon },
-  { name: '护眼台灯', price: '¥239', icon: LampIcon },
-  { name: '拍立得相机', price: '¥749', icon: CameraIcon },
-  { name: '胶囊咖啡机', price: '¥899', icon: CoffeeMachineIcon },
-  { name: '双人帐篷', price: '¥469', icon: TentIcon },
+  { name: '降噪耳机', price: '¥1,299', icon: <HeadphonesIcon /> },
+  { name: '机械键盘', price: '¥599', icon: <KeyboardIcon /> },
+  { name: '护眼台灯', price: '¥239', icon: <LampIcon /> },
+  { name: '拍立得相机', price: '¥749', icon: <CameraIcon /> },
+  { name: '胶囊咖啡机', price: '¥899', icon: <CoffeeMachineIcon /> },
+  { name: '双人帐篷', price: '¥469', icon: <TentIcon /> },
 ]
 
 function CarouselMultipleDemo() {
@@ -1204,7 +1204,7 @@ function CarouselMultipleDemo() {
         {PRODUCTS.map((product) => (
           <CarouselItem key={product.name} className="basis-1/2 sm:basis-1/3">
             <Tile className="h-full">
-              <FeatureIcon icon={product.icon} />
+              <FeatureIcon>{product.icon}</FeatureIcon>
               <div>
                 <div className="text-sm text-glaze-n700">{product.name}</div>
                 <div className="text-xl font-semibold tracking-tight">{product.price}</div>
@@ -1263,9 +1263,9 @@ function CarouselHeaderDemo() {
 }
 
 const TOUR = [
-  { title: '创建日程', text: '在日历上按住拖动，选好起止时间。', icon: CalendarCheckIcon },
-  { title: '邀请同事', text: '输入姓名，空闲时间会自动对齐。', icon: UsersIcon },
-  { title: '打开提醒', text: '会议开始前 10 分钟收到通知。', icon: BellRingIcon },
+  { title: '创建日程', text: '在日历上按住拖动，选好起止时间。', icon: <CalendarCheckIcon /> },
+  { title: '邀请同事', text: '输入姓名，空闲时间会自动对齐。', icon: <UsersIcon /> },
+  { title: '打开提醒', text: '会议开始前 10 分钟收到通知。', icon: <BellRingIcon /> },
 ]
 
 function CarouselControlledDemo() {
@@ -1278,7 +1278,7 @@ function CarouselControlledDemo() {
         <CarouselContent>
           {TOUR.map((item) => (
             <CarouselItem key={item.title} className="flex flex-col items-center text-center">
-              <FeatureIcon icon={item.icon} size="lg" />
+              <FeatureIcon size="xl">{item.icon}</FeatureIcon>
               <h3 className="m-0 mt-4 text-xl font-semibold tracking-tight">{item.title}</h3>
               <p className="m-0 mt-1 text-sm text-glaze-n600">{item.text}</p>
             </CarouselItem>
@@ -3298,11 +3298,11 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 
 const TRIPS = [
-  { name: '莫干山竹海徒步', days: '2 天 1 晚', price: '¥680', tone: 'mint', icon: MountainIcon },
-  { name: '舟山海岛露营', days: '3 天 2 晚', price: '¥1,280', tone: 'sky', icon: TentIcon },
-  { name: '千岛湖环湖骑行', days: '2 天 1 晚', price: '¥760', tone: 'peach', icon: BicycleIcon },
-  { name: '安吉茶园采茶', days: '1 天', price: '¥320', tone: 'lemon', icon: LeafIcon },
-  { name: '太湖帆船体验', days: '1 天', price: '¥450', tone: 'aqua', icon: SailboatIcon },
+  { name: '莫干山竹海徒步', days: '2 天 1 晚', price: '¥680', tone: 'mint', icon: <MountainIcon /> },
+  { name: '舟山海岛露营', days: '3 天 2 晚', price: '¥1,280', tone: 'sky', icon: <TentIcon /> },
+  { name: '千岛湖环湖骑行', days: '2 天 1 晚', price: '¥760', tone: 'peach', icon: <BicycleIcon /> },
+  { name: '安吉茶园采茶', days: '1 天', price: '¥320', tone: 'lemon', icon: <LeafIcon /> },
+  { name: '太湖帆船体验', days: '1 天', price: '¥450', tone: 'aqua', icon: <SailboatIcon /> },
 ] as const
 
 export function Example() {
@@ -3312,7 +3312,7 @@ export function Example() {
         {TRIPS.map((trip) => (
           <CarouselItem key={trip.name} className="basis-4/5 sm:basis-1/2">
             <Tile tone={trip.tone} className="h-full">
-              <FeatureIcon icon={trip.icon} hue={trip.tone} />
+              <FeatureIcon hue={trip.tone}>{trip.icon}</FeatureIcon>
               <div>
                 <div className="text-xl font-semibold tracking-tight">{trip.name}</div>
                 <div className="mt-1 flex justify-between text-sm text-(--tile-soft)">
@@ -3359,12 +3359,12 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 
 const PRODUCTS = [
-  { name: '降噪耳机', price: '¥1,299', icon: HeadphonesIcon },
-  { name: '机械键盘', price: '¥599', icon: KeyboardIcon },
-  { name: '护眼台灯', price: '¥239', icon: LampIcon },
-  { name: '拍立得相机', price: '¥749', icon: CameraIcon },
-  { name: '胶囊咖啡机', price: '¥899', icon: CoffeeMachineIcon },
-  { name: '双人帐篷', price: '¥469', icon: TentIcon },
+  { name: '降噪耳机', price: '¥1,299', icon: <HeadphonesIcon /> },
+  { name: '机械键盘', price: '¥599', icon: <KeyboardIcon /> },
+  { name: '护眼台灯', price: '¥239', icon: <LampIcon /> },
+  { name: '拍立得相机', price: '¥749', icon: <CameraIcon /> },
+  { name: '胶囊咖啡机', price: '¥899', icon: <CoffeeMachineIcon /> },
+  { name: '双人帐篷', price: '¥469', icon: <TentIcon /> },
 ]
 
 export function Example() {
@@ -3374,7 +3374,7 @@ export function Example() {
         {PRODUCTS.map((product) => (
           <CarouselItem key={product.name} className="basis-1/2 sm:basis-1/3">
             <Tile className="h-full">
-              <FeatureIcon icon={product.icon} />
+              <FeatureIcon>{product.icon}</FeatureIcon>
               <div>
                 <div className="text-sm text-glaze-n700">{product.name}</div>
                 <div className="text-xl font-semibold tracking-tight">{product.price}</div>
@@ -3469,9 +3469,9 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 
 const TOUR = [
-  { title: '创建日程', text: '在日历上按住拖动，选好起止时间。', icon: CalendarCheckIcon },
-  { title: '邀请同事', text: '输入姓名，空闲时间会自动对齐。', icon: UsersIcon },
-  { title: '打开提醒', text: '会议开始前 10 分钟收到通知。', icon: BellRingIcon },
+  { title: '创建日程', text: '在日历上按住拖动，选好起止时间。', icon: <CalendarCheckIcon /> },
+  { title: '邀请同事', text: '输入姓名，空闲时间会自动对齐。', icon: <UsersIcon /> },
+  { title: '打开提醒', text: '会议开始前 10 分钟收到通知。', icon: <BellRingIcon /> },
 ]
 
 export function Example() {
@@ -3484,7 +3484,7 @@ export function Example() {
         <CarouselContent>
           {TOUR.map((item) => (
             <CarouselItem key={item.title} className="flex flex-col items-center text-center">
-              <FeatureIcon icon={item.icon} size="lg" />
+              <FeatureIcon size="xl">{item.icon}</FeatureIcon>
               <h3 className="m-0 mt-4 text-xl font-semibold tracking-tight">{item.title}</h3>
               <p className="m-0 mt-1 text-sm text-glaze-n600">{item.text}</p>
             </CarouselItem>
@@ -3839,8 +3839,8 @@ export function Example() {
 
 export function Example() {
   return (
-    <Stepper activeStep={1} orientation="vertical">
-      <StepperItem step={0}>
+    <Stepper value={1} orientation="vertical">
+      <StepperItem value={0}>
         <StepperSeparator />
         <StepperIndicator />
         <StepperContent>
@@ -3848,7 +3848,7 @@ export function Example() {
           <StepperSummary>华东 · 上海</StepperSummary>
         </StepperContent>
       </StepperItem>
-      <StepperItem step={1}>
+      <StepperItem value={1}>
         <StepperSeparator />
         <StepperIndicator />
         <StepperContent>
@@ -3865,8 +3865,8 @@ export function Example() {
         title: '横向步骤条',
         align: 'start',
         render: () => (
-          <Stepper activeStep={1} orientation="horizontal">
-            <StepperItem step={0}>
+          <Stepper value={1} orientation="horizontal">
+            <StepperItem value={0}>
               <StepperIndicator />
               <StepperSeparator />
               <StepperContent>
@@ -3874,7 +3874,7 @@ export function Example() {
                 <StepperDescription>导入 CSV 文件</StepperDescription>
               </StepperContent>
             </StepperItem>
-            <StepperItem step={1}>
+            <StepperItem value={1}>
               <StepperIndicator />
               <StepperSeparator />
               <StepperContent>
@@ -3882,7 +3882,7 @@ export function Example() {
                 <StepperDescription>匹配目标列</StepperDescription>
               </StepperContent>
             </StepperItem>
-            <StepperItem step={2}>
+            <StepperItem value={2}>
               <StepperIndicator />
               <StepperSeparator />
               <StepperContent>
@@ -3904,8 +3904,8 @@ export function Example() {
 
 export function Example() {
   return (
-    <Stepper activeStep={1} orientation="horizontal">
-      <StepperItem step={0}>
+    <Stepper value={1} orientation="horizontal">
+      <StepperItem value={0}>
         <StepperIndicator />
         <StepperSeparator />
         <StepperContent>
@@ -3913,7 +3913,7 @@ export function Example() {
           <StepperDescription>导入 CSV 文件</StepperDescription>
         </StepperContent>
       </StepperItem>
-      <StepperItem step={1}>
+      <StepperItem value={1}>
         <StepperIndicator />
         <StepperSeparator />
         <StepperContent>
@@ -3921,7 +3921,7 @@ export function Example() {
           <StepperDescription>匹配目标列</StepperDescription>
         </StepperContent>
       </StepperItem>
-      <StepperItem step={2}>
+      <StepperItem value={2}>
         <StepperIndicator />
         <StepperSeparator />
         <StepperContent>
@@ -3941,22 +3941,22 @@ export function Example() {
         render: () => (
           <div className="flex w-full max-w-xl flex-col gap-4">
             <Tile tone="white" className="min-h-0 p-5">
-              <Stepper activeStep={1} orientation="horizontal" hue="mint">
-                <StepperItem step={0}>
+              <Stepper value={1} orientation="horizontal" hue="mint">
+                <StepperItem value={0}>
                   <StepperIndicator><Code size={14} weight="bold" /></StepperIndicator>
                   <StepperSeparator />
                   <StepperContent>
                     <StepperTitle>构建镜像</StepperTitle>
                   </StepperContent>
                 </StepperItem>
-                <StepperItem step={1}>
+                <StepperItem value={1}>
                   <StepperIndicator><ShieldCheck size={14} weight="bold" /></StepperIndicator>
                   <StepperSeparator />
                   <StepperContent>
                     <StepperTitle>安全检查</StepperTitle>
                   </StepperContent>
                 </StepperItem>
-                <StepperItem step={2}>
+                <StepperItem value={2}>
                   <StepperIndicator><Pulse size={14} weight="bold" /></StepperIndicator>
                   <StepperSeparator />
                   <StepperContent>
@@ -3966,18 +3966,18 @@ export function Example() {
               </Stepper>
             </Tile>
             <Tile tone="accent" className="min-h-0 p-5">
-              <Stepper activeStep={2} orientation="horizontal">
-                <StepperItem step={0}>
+              <Stepper value={2} orientation="horizontal">
+                <StepperItem value={0}>
                   <StepperIndicator />
                   <StepperSeparator />
                   <StepperContent><StepperTitle>提交工单</StepperTitle></StepperContent>
                 </StepperItem>
-                <StepperItem step={1}>
+                <StepperItem value={1}>
                   <StepperIndicator />
                   <StepperSeparator />
                   <StepperContent><StepperTitle>主管审批</StepperTitle></StepperContent>
                 </StepperItem>
-                <StepperItem step={2}>
+                <StepperItem value={2}>
                   <StepperIndicator />
                   <StepperSeparator />
                   <StepperContent><StepperTitle>已发放权限</StepperTitle></StepperContent>
@@ -3998,18 +3998,18 @@ import {
 
 export function Example() {
   return (
-    <Stepper activeStep={1} orientation="horizontal" hue="mint">
-      <StepperItem step={0}>
+    <Stepper value={1} orientation="horizontal" hue="mint">
+      <StepperItem value={0}>
         <StepperIndicator><Code size={14} weight="bold" /></StepperIndicator>
         <StepperSeparator />
         <StepperContent><StepperTitle>构建镜像</StepperTitle></StepperContent>
       </StepperItem>
-      <StepperItem step={1}>
+      <StepperItem value={1}>
         <StepperIndicator><ShieldCheck size={14} weight="bold" /></StepperIndicator>
         <StepperSeparator />
         <StepperContent><StepperTitle>安全检查</StepperTitle></StepperContent>
       </StepperItem>
-      <StepperItem step={2}>
+      <StepperItem value={2}>
         <StepperIndicator><Pulse size={14} weight="bold" /></StepperIndicator>
         <StepperSeparator />
         <StepperContent><StepperTitle>上线观测</StepperTitle></StepperContent>
@@ -4025,25 +4025,25 @@ export function Example() {
     hero: {
       render: () => (
         <TreeView
-          defaultSelectedId="src/button.tsx"
-          defaultExpandedIds={['src', 'src/ui']}
+          defaultValue="src/button.tsx"
+          defaultExpanded={['src', 'src/ui']}
           className="max-w-xs"
         >
-          <TreeViewItem id="src" branch>
+          <TreeViewItem value="src" branch>
             <TreeViewItemTrigger>src</TreeViewItemTrigger>
             <TreeViewItemContent>
-              <TreeViewItem id="src/ui" branch>
+              <TreeViewItem value="src/ui" branch>
                 <TreeViewItemTrigger>ui</TreeViewItemTrigger>
                 <TreeViewItemContent>
-                  <TreeViewItem id="src/button.tsx">
+                  <TreeViewItem value="src/button.tsx">
                     <TreeViewItemTrigger>button.tsx</TreeViewItemTrigger>
                   </TreeViewItem>
-                  <TreeViewItem id="src/tree-view.tsx">
+                  <TreeViewItem value="src/tree-view.tsx">
                     <TreeViewItemTrigger>tree-view.tsx</TreeViewItemTrigger>
                   </TreeViewItem>
                 </TreeViewItemContent>
               </TreeViewItem>
-              <TreeViewItem id="src/index.ts">
+              <TreeViewItem value="src/index.ts">
                 <TreeViewItemTrigger>index.ts</TreeViewItemTrigger>
               </TreeViewItem>
             </TreeViewItemContent>
@@ -4059,11 +4059,11 @@ export function Example() {
 
 export function Example() {
   return (
-    <TreeView defaultSelectedId="src/button.tsx" defaultExpandedIds={['src']}>
-      <TreeViewItem id="src" branch>
+    <TreeView defaultValue="src/button.tsx" defaultExpanded={['src']}>
+      <TreeViewItem value="src" branch>
         <TreeViewItemTrigger>src</TreeViewItemTrigger>
         <TreeViewItemContent>
-          <TreeViewItem id="src/button.tsx">
+          <TreeViewItem value="src/button.tsx">
             <TreeViewItemTrigger>button.tsx</TreeViewItemTrigger>
           </TreeViewItem>
         </TreeViewItemContent>
@@ -4093,11 +4093,11 @@ export function Example() {
     'perm/write': true,
   })
   return (
-    <TreeView defaultExpandedIds={['perm']}>
-      <TreeViewItem id="perm" branch>
+    <TreeView defaultExpanded={['perm']}>
+      <TreeViewItem value="perm" branch>
         <TreeViewItemTrigger>项目权限</TreeViewItemTrigger>
         <TreeViewItemContent>
-          <TreeViewItem id="perm/read">
+          <TreeViewItem value="perm/read">
             <TreeViewItemTrigger hideIcon>
               <TreeViewCheckbox
                 checked={Boolean(checked['perm/read'])}
@@ -4106,7 +4106,7 @@ export function Example() {
               <span>只读查看</span>
             </TreeViewItemTrigger>
           </TreeViewItem>
-          <TreeViewItem id="perm/write">
+          <TreeViewItem value="perm/write">
             <TreeViewItemTrigger hideIcon>
               <TreeViewCheckbox
                 checked={Boolean(checked['perm/write'])}
@@ -4124,7 +4124,7 @@ export function Example() {
       {
         id: 'controlled-and-custom-icons',
         title: '受控展开与自定义图标',
-        description: '通过 selectedId / expandedIds 受控管理选中与展开状态；icon 替换默认目录/文件图标。',
+        description: '通过 value / expanded 受控管理选中与展开状态；icon 替换默认目录/文件图标。',
         render: () => <TreeViewControlledDemo />,
         code: `import * as React from 'react'
 import { FolderSimple, Pulse, ShieldCheck } from '@phosphor-icons/react'
@@ -4148,18 +4148,18 @@ export function Example() {
         <Button size="sm" variant="ghost" onClick={() => setExpandedIds([])}>全部收起</Button>
       </div>
       <TreeView
-        selectedId={selectedId}
-        onSelectedChange={setSelectedId}
-        expandedIds={expandedIds}
+        value={selectedId}
+        onValueChange={setSelectedId}
+        expanded={expandedIds}
         onExpandedChange={setExpandedIds}
       >
-        <TreeViewItem id="svc" branch>
+        <TreeViewItem value="svc" branch>
           <TreeViewItemTrigger icon={<FolderSimple size={15} />}>集群服务</TreeViewItemTrigger>
           <TreeViewItemContent>
-            <TreeViewItem id="svc/edge" branch>
+            <TreeViewItem value="svc/edge" branch>
               <TreeViewItemTrigger icon={<Pulse size={15} />}>边缘接入层</TreeViewItemTrigger>
               <TreeViewItemContent>
-                <TreeViewItem id="svc/gateway">
+                <TreeViewItem value="svc/gateway">
                   <TreeViewItemTrigger icon={<ShieldCheck size={15} />}>
                     <span>api-gateway</span>
                     <HueTag hue="mint" size="xs" className="ml-auto">健康</HueTag>

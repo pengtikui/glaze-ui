@@ -39,7 +39,7 @@ export function QuickActionGridCard({
               color: theme.dark ? theme.ink : HUE_PALETTES[a.hue][700],
             }}
           >
-            <ItemIcon hue={a.hue} size="sm" className="h-6 w-6 text-[14px] rounded-icon">
+            <ItemIcon hue={a.hue} size="sm" className="size-6 rounded-icon text-sm [&>svg]:size-3.5">
               {a.icon}
             </ItemIcon>
             <span className="w-full truncate text-center">{a.label}</span>

@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { CaretDown, Check, MagnifyingGlass, X } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
@@ -9,6 +10,11 @@ import {
   type InputSize,
   type InputSurface,
 } from '@/components/ui/input'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import { CONTROL_SOFT, CONTROL_WHITE, POPUP_SURFACE, POPUP_TRANSITION_CLASS } from '@/lib/motion'
 
 export interface ComboboxInputProps
@@ -325,6 +331,11 @@ export interface TagRejection {
   reason: TagRejectReason
 }
 
+/** `input-change` when a separator is typed */
+export type ComboboxTagInputChangeEventDetails = ChangeEventDetails<
+  'keyboard' | 'input-change' | 'input-paste' | 'input-blur' | 'chip-remove-press'
+>
+
 export interface ComboboxTagInputProps
   extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
   /** Entered chips (controlled) */
@@ -332,7 +343,7 @@ export interface ComboboxTagInputProps
   /** Default chips (uncontrolled) */
   defaultValue?: string[]
   /** Chips change callback */
-  onValueChange?: (tags: string[]) => void
+  onValueChange?: (tags: string[], eventDetails: ComboboxTagInputChangeEventDetails) => void
   /** Background: soft on white cards, white on the page background */
   surface?: InputSurface
   /** Input placeholder */
@@ -347,6 +358,8 @@ export interface ComboboxTagInputProps
   maxTags?: number
   /** Allows duplicate values */
   allowDuplicates?: boolean
+  /** Identifies the field when a form is submitted; every chip is a value of its own */
+  name?: string
   disabled?: boolean
 }
 
@@ -362,28 +375,19 @@ export function ComboboxTagInput({
   onReject,
   maxTags,
   allowDuplicates = false,
+  name,
   disabled = false,
   className,
   ...props
 }: ComboboxTagInputProps) {
-  const [uncontrolled, setUncontrolled] = React.useState<string[]>(defaultValue)
+  const [tags, setTags] = useControllableState(controlledValue, defaultValue, onValueChange)
   const [draft, setDraft] = React.useState('')
   const [invalid, setInvalid] = React.useState(false)
   const [pendingDelete, setPendingDelete] = React.useState(false)
   const inputRef = React.useRef<HTMLInputElement>(null)
 
-  const tags = controlledValue ?? uncontrolled
-
-  const commitTags = React.useCallback(
-    (next: string[]) => {
-      if (controlledValue === undefined) setUncontrolled(next)
-      onValueChange?.(next)
-    },
-    [controlledValue, onValueChange],
-  )
-
   const addRaw = React.useCallback(
-    (raw: string) => {
+    (raw: string, eventDetails: ComboboxTagInputChangeEventDetails) => {
       const parts = raw
         .split(delimiters)
         .map((s) => s.trim())
@@ -403,9 +407,8 @@ export function ComboboxTagInput({
           next.push(item)
         }
       }
-      if (next.length !== tags.length) {
-        commitTags(next)
-      }
+      // Canceled: the text stays in the input
+      if (next.length !== tags.length && !setTags(next, eventDetails)) return
       // Keep what failed validation so it can be corrected instead of retyped.
       const failed = rejections.filter((r) => r.reason === 'invalid').map((r) => r.value)
       const separator = [',', ';', ' '].find((s) => delimiters.test(s)) ?? ','
@@ -414,12 +417,15 @@ export function ComboboxTagInput({
       setPendingDelete(false)
       if (rejections.length > 0) onReject?.(rejections)
     },
-    [delimiters, tags, maxTags, allowDuplicates, validate, onReject, commitTags],
+    [delimiters, tags, maxTags, allowDuplicates, validate, onReject, setTags],
   )
 
-  const removeAt = (index: number) => {
+  const removeAt = (index: number, eventDetails: ComboboxTagInputChangeEventDetails) => {
     if (disabled) return
-    commitTags(tags.filter((_, i) => i !== index))
+    setTags(
+      tags.filter((_, i) => i !== index),
+      eventDetails,
+    )
     setPendingDelete(false)
   }
 
@@ -428,7 +434,6 @@ export function ComboboxTagInput({
       data-slot="combobox-tag-input"
       data-disabled={disabled ? '' : undefined}
       data-invalid={invalid ? '' : undefined}
-      onClick={() => inputRef.current?.focus()}
       className={cn(
         'flex min-h-10 w-full cursor-text flex-wrap items-center gap-1.5 rounded-[20px] border-0 px-3 py-1.5 outline-none transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
@@ -437,8 +442,12 @@ export function ComboboxTagInput({
         disabled && 'pointer-events-none opacity-50',
         className,
       )}
-      {...props}
+      {...mergeProps<'div'>({ onClick: () => inputRef.current?.focus() }, props)}
     >
+      {name &&
+        tags.map((tag, index) => (
+          <input key={`${tag}-${index}`} type="hidden" name={name} value={tag} disabled={disabled} />
+        ))}
       {tags.map((tag, index) => {
         const isArmed = pendingDelete && index === tags.length - 1
         return (
@@ -460,7 +469,7 @@ export function ComboboxTagInput({
               disabled={disabled}
               onClick={(e) => {
                 e.stopPropagation()
-                removeAt(index)
+                removeAt(index, createChangeEventDetails('chip-remove-press', e))
               }}
               className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10"
             >
@@ -483,7 +492,7 @@ export function ComboboxTagInput({
           setPendingDelete(false)
           setInvalid(false)
           if (typed && delimiters.test(typed)) {
-            addRaw(val)
+            addRaw(val, createChangeEventDetails('input-change', e))
           } else {
             setDraft(val)
           }
@@ -492,12 +501,12 @@ export function ComboboxTagInput({
           if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
             if (draft.trim()) {
               e.preventDefault()
-              addRaw(draft)
+              addRaw(draft, createChangeEventDetails('keyboard', e))
             }
           } else if (e.key === 'Backspace' && draft === '' && tags.length > 0) {
             e.preventDefault()
             if (pendingDelete) {
-              removeAt(tags.length - 1)
+              removeAt(tags.length - 1, createChangeEventDetails('keyboard', e))
             } else {
               setPendingDelete(true)
             }
@@ -514,12 +523,13 @@ export function ComboboxTagInput({
               draft.slice(0, selectionStart ?? draft.length) +
                 pasted +
                 draft.slice(selectionEnd ?? draft.length),
+              createChangeEventDetails('input-paste', e),
             )
           }
         }}
-        onBlur={() => {
+        onBlur={(e) => {
           setPendingDelete(false)
-          if (draft.trim()) addRaw(draft)
+          if (draft.trim()) addRaw(draft, createChangeEventDetails('input-blur', e))
         }}
         className="min-w-20 flex-1 bg-transparent px-1 text-sm text-glaze-n900 outline-none placeholder:text-glaze-n500"
       />

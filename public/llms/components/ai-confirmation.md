@@ -414,6 +414,7 @@ export function AiConfirmationReject({ children = '拒绝', ...props }: ButtonPr
 /** Static result row shown in place after approval or rejection. */
 export function AiConfirmationResult({
   className,
+  style,
   children,
   ...props
 }: React.ComponentProps<'div'>) {
@@ -426,7 +427,7 @@ export function AiConfirmationResult({
       data-slot="ai-confirmation-result"
       role="status"
       className={cn('flex items-center gap-2 text-xs font-medium', className)}
-      style={{ color: palette[700] }}
+      style={{ color: palette[700], ...style }}
       {...props}
     >
       {children ?? (state === 'approved' ? '已批准执行' : '已拒绝此操作')}

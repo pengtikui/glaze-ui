@@ -16,7 +16,7 @@ import {
   isValidCreditCard,
   type CreditCardValue,
 } from '@/components/ui/credit-card-field'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Radio } from '@/components/ui/radio'
@@ -27,10 +27,10 @@ import { useToast } from '@/components/ui/toast'
 import { cn } from 'cn'
 import type { Hue } from '@/lib/tokens'
 
-const ITEMS: { id: string; name: string; variant: string; price: number; quantity: number; icon: FeatureIconProps['icon']; hue: Hue }[] = [
-  { id: 'kettle', name: '细口手冲壶', variant: '600ml · 磨砂白', price: 268, quantity: 1, icon: KettleIcon, hue: 'peach' },
-  { id: 'beans', name: '云南保山日晒豆', variant: '250g · 中浅烘', price: 78, quantity: 2, icon: CoffeeIcon, hue: 'lemon' },
-  { id: 'mug', name: '双层玻璃杯', variant: '350ml · 两只装', price: 96, quantity: 1, icon: MugIcon, hue: 'sky' },
+const ITEMS: { id: string; name: string; variant: string; price: number; quantity: number; icon: React.ReactNode; hue: Hue }[] = [
+  { id: 'kettle', name: '细口手冲壶', variant: '600ml · 磨砂白', price: 268, quantity: 1, icon: <KettleIcon />, hue: 'peach' },
+  { id: 'beans', name: '云南保山日晒豆', variant: '250g · 中浅烘', price: 78, quantity: 2, icon: <CoffeeIcon />, hue: 'lemon' },
+  { id: 'mug', name: '双层玻璃杯', variant: '350ml · 两只装', price: 96, quantity: 1, icon: <MugIcon />, hue: 'sky' },
 ]
 
 const ADDRESSES = [
@@ -114,7 +114,7 @@ export function CheckoutPage() {
       <ul className="m-0 flex list-none flex-col gap-4 p-0">
         {ITEMS.map((item) => (
           <li key={item.id} className="flex items-center gap-3.5">
-            <FeatureIcon icon={item.icon} hue={item.hue} surface="tinted" />
+            <FeatureIcon hue={item.hue} surface="tinted">{item.icon}</FeatureIcon>
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-sm font-medium">{item.name}</span>
               <span className="truncate text-xs text-glaze-n600">

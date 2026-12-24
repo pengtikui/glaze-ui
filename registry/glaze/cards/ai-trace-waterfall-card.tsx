@@ -2,10 +2,13 @@ import * as React from 'react'
 import { cn } from 'cn'
 import {
   AiTraceAxis,
+  AiTraceDuration,
   AiTraceHeader,
   AiTraceInspector,
   AiTraceLegend,
   AiTraceSpan,
+  AiTraceSummary,
+  AiTraceTitle,
   AiTraceWaterfall,
   type AiTraceSpanKind,
   type AiTraceSpanStatus,
@@ -93,18 +96,24 @@ export function AiTraceWaterfallCard({
     >
       <AiTraceWaterfall
         totalMs={totalMs}
-        selectedSpanId={selectedSpan?.id}
-        onSelectSpan={handleSelect}
+        value={selectedSpan?.id}
+        onValueChange={handleSelect}
         className="flex-1"
         style={!theme.dark && theme.id !== 'white' ? { backgroundColor: glass(0.6) } : undefined}
       >
-        <AiTraceHeader title={title} meta={`${spans.length} 个阶段`} />
+        <AiTraceHeader>
+          <AiTraceTitle>{title}</AiTraceTitle>
+          <AiTraceSummary>
+            {`${spans.length} 个阶段`}
+            <AiTraceDuration />
+          </AiTraceSummary>
+        </AiTraceHeader>
         <AiTraceAxis />
         <div className="flex flex-col">
           {spans.map((span) => (
             <AiTraceSpan
               key={span.id}
-              id={span.id}
+              value={span.id}
               label={span.label}
               kind={span.kind}
               depth={span.depth}

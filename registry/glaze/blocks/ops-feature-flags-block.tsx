@@ -158,7 +158,7 @@ export function OpsFeatureFlagsBlock({
         </ul>
         {visible.length === 0 && (
           <EmptyState size="sm">
-            <EmptyStateIcon icon={FlagOffIcon} />
+            <EmptyStateIcon><FlagOffIcon /></EmptyStateIcon>
             <EmptyStateTitle>没有匹配的开关</EmptyStateTitle>
           </EmptyState>
         )}

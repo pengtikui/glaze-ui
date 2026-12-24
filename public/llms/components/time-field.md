@@ -13,7 +13,7 @@ npx shadcn@latest add @glaze/time-field
 - **Exports**: `TimeField`, `TimeFieldSegments`, `TimeFieldSeparator`, `TimeFieldSegment`, `TimeFieldClear`
 - **Base UI Primitive**: `@base-ui/react/input` ([Base UI Docs](https://base-ui.com/react/components/input))
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/input`, `@glaze/style`
+- **Registry Dependencies**: `@glaze/controllable`, `@glaze/input`, `@glaze/style`
 
 ## When to Use & Alternatives
 
@@ -131,9 +131,11 @@ Inherits standard Base UI / HTML element props.
 ```tsx
 import * as React from 'react'
 import { Input as BaseInput } from '@base-ui/react/input'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { X } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { InputGroup, InputGroupButton, type InputSize, type InputSurface } from '@/components/ui/input'
+import { useMergedRefs } from '@/lib/controllable'
 
 export type TimeFieldPart = 'hour' | 'minute' | 'second' | 'period'
 export type TimeFieldChangeEventDetails = BaseInput.ChangeEventDetails
@@ -402,14 +404,10 @@ function TimeFieldShell({
   ref,
   className,
   children,
-  onFocus,
-  onBlur,
-  onKeyDown,
-  onMouseDown,
-  onPaste,
   ...props
 }: TimeFieldShellProps) {
-  const rootRef = React.useRef<HTMLDivElement | null>(null)
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const mergedRef = useMergedRefs(rootRef, ref)
   const generatedLabelId = React.useId()
   const [focused, setFocused] = React.useState(false)
   const [nativeLabelId, setNativeLabelId] = React.useState<string>()
@@ -484,50 +482,45 @@ function TimeFieldShell({
       <InputGroup
         data-slot="time-field"
         aria-describedby={inputProps['aria-describedby']}
-        {...props}
+        {...mergeProps<typeof InputGroup>(
+          {
+            onFocus(event) {
+              if (event.target === inputRef.current || staysInside(event)) return
+              setFocused(true)
+              inputProps.onFocus?.(asInputEvent(event))
+            },
+            onBlur(event) {
+              if (event.target === inputRef.current || staysInside(event)) return
+              setFocused(false)
+              inputProps.onBlur?.(asInputEvent(event))
+            },
+            onKeyDown(event) {
+              if (event.key === 'Enter') inputProps.onKeyDown?.(asInputEvent(event) as never)
+            },
+            onMouseDown(event) {
+              if (disabled || (event.target as Element).closest(`${SEGMENT_SELECTOR}, button`)) return
+              // Pressing the empty part of the pill goes to the first part still missing
+              event.preventDefault()
+              const segments = getSegments()
+              const next = segments.find((segment) => segment.hasAttribute('data-placeholder'))
+              ;(next ?? segments[0])?.focus()
+            },
+            onPaste(event) {
+              if (disabled || readOnly) return
+              const pasted = parsePastedTime(event.clipboardData.getData('text'))
+              event.preventDefault()
+              if (pasted) setParts(pasted)
+            },
+          },
+          props,
+        )}
         data-disabled={disabled ? '' : undefined}
         data-readonly={readOnly ? '' : undefined}
         data-invalid={invalid ? '' : undefined}
         data-filled={isFilled ? '' : undefined}
         data-focused={focused ? '' : undefined}
         aria-labelledby={labelledBy}
-        ref={(node) => {
-          rootRef.current = node
-          if (typeof ref === 'function') return ref(node)
-          if (ref) ref.current = node
-        }}
-        onFocus={(event) => {
-          onFocus?.(event)
-          if (event.target === inputRef.current || staysInside(event)) return
-          setFocused(true)
-          inputProps.onFocus?.(asInputEvent(event))
-        }}
-        onBlur={(event) => {
-          onBlur?.(event)
-          if (event.target === inputRef.current || staysInside(event)) return
-          setFocused(false)
-          inputProps.onBlur?.(asInputEvent(event))
-        }}
-        onKeyDown={(event) => {
-          onKeyDown?.(event)
-          if (event.key === 'Enter') inputProps.onKeyDown?.(asInputEvent(event) as never)
-        }}
-        onMouseDown={(event) => {
-          onMouseDown?.(event)
-          if (disabled || (event.target as Element).closest(`${SEGMENT_SELECTOR}, button`)) return
-          // Pressing the empty part of the pill goes to the first part still missing
-          event.preventDefault()
-          const segments = getSegments()
-          const next = segments.find((segment) => segment.hasAttribute('data-placeholder'))
-          ;(next ?? segments[0])?.focus()
-        }}
-        onPaste={(event) => {
-          onPaste?.(event)
-          if (disabled || readOnly || event.defaultPrevented) return
-          const pasted = parsePastedTime(event.clipboardData.getData('text'))
-          event.preventDefault()
-          if (pasted) setParts(pasted)
-        }}
+        ref={mergedRef}
         className={cn(
           'data-disabled:opacity-50 data-invalid:ring-2 data-invalid:ring-inset data-invalid:ring-glaze-coral-500',
           className,
@@ -615,15 +608,13 @@ export function TimeFieldSegment({ part, ...props }: TimeFieldSegmentProps) {
 function NumberSegment({
   part,
   className,
-  onKeyDown,
-  onFocus,
-  onBlur,
-  onClick,
+  ref,
   ...props
 }: React.ComponentProps<'input'> & { part: 'hour' | 'minute' | 'second' }) {
   const { parts, setParts, hourCycle, disabled, readOnly, required, invalid, moveFocus } =
     useTimeFieldContext()
   const inputRef = React.useRef<HTMLInputElement>(null)
+  const mergedRef = useMergedRefs(inputRef, ref)
   // First digit while a second one may still follow
   const [draft, setDraft] = React.useState<string | null>(null)
 
@@ -692,7 +683,7 @@ function NumberSegment({
 
   return (
     <input
-      ref={inputRef}
+      ref={mergedRef}
       data-slot="time-field-segment"
       data-part={part}
       data-placeholder={text === '' ? '' : undefined}
@@ -712,46 +703,38 @@ function NumberSegment({
       readOnly={readOnly}
       value={text}
       onChange={handleChange}
-      onFocus={(event) => {
-        event.currentTarget.select()
-        onFocus?.(event)
-      }}
-      onBlur={(event) => {
-        setDraft(null)
-        onBlur?.(event)
-      }}
-      onClick={(event) => {
-        event.currentTarget.select()
-        onClick?.(event)
-      }}
-      onKeyDown={(event) => {
-        onKeyDown?.(event)
-        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return
-        const { key, currentTarget } = event
-        if (key === 'ArrowLeft') moveFocus(currentTarget, -1)
-        else if (key === 'ArrowRight') moveFocus(currentTarget, 1)
-        else if (readOnly) return
-        else if (key === 'ArrowUp') step(1)
-        else if (key === 'ArrowDown') step(-1)
-        else if (key === 'PageUp') step(PAGE_STEP[part])
-        else if (key === 'PageDown') step(-PAGE_STEP[part])
-        else if (key === 'Home' || key === 'End') {
-          setDraft(null)
-          setCurrent(key === 'Home' ? min : max)
-        } else if (key === 'Backspace' && text === '') moveFocus(currentTarget, -1)
-        else return
-        event.preventDefault()
-      }}
       className={cn(SEGMENT_CLASS, 'w-[calc(2ch+0.5rem)] bg-transparent placeholder:text-glaze-n500', className)}
-      {...props}
+      {...mergeProps<'input'>(
+        {
+          onFocus: (event) => event.currentTarget.select(),
+          onBlur: () => setDraft(null),
+          onClick: (event) => event.currentTarget.select(),
+          onKeyDown(event) {
+            if (event.ctrlKey || event.metaKey || event.altKey) return
+            const { key, currentTarget } = event
+            if (key === 'ArrowLeft') moveFocus(currentTarget, -1)
+            else if (key === 'ArrowRight') moveFocus(currentTarget, 1)
+            else if (readOnly) return
+            else if (key === 'ArrowUp') step(1)
+            else if (key === 'ArrowDown') step(-1)
+            else if (key === 'PageUp') step(PAGE_STEP[part])
+            else if (key === 'PageDown') step(-PAGE_STEP[part])
+            else if (key === 'Home' || key === 'End') {
+              setDraft(null)
+              setCurrent(key === 'Home' ? min : max)
+            } else if (key === 'Backspace' && text === '') moveFocus(currentTarget, -1)
+            else return
+            event.preventDefault()
+          },
+        },
+        props,
+      )}
     />
   )
 }
 
 function PeriodSegment({
   className,
-  onKeyDown,
-  onClick,
   ...props
 }: React.ComponentProps<'span'>) {
   const { parts, setParts, locale, disabled, readOnly, required, invalid, moveFocus } =
@@ -781,33 +764,35 @@ function PeriodSegment({
       aria-required={required || undefined}
       aria-disabled={disabled || undefined}
       aria-readonly={readOnly || undefined}
-      onClick={(event) => {
-        onClick?.(event)
-        if (!disabled && !readOnly) toggle()
-      }}
-      onKeyDown={(event) => {
-        onKeyDown?.(event)
-        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return
-        const { key, currentTarget } = event
-        if (key === 'ArrowLeft') moveFocus(currentTarget, -1)
-        else if (key === 'ArrowRight') moveFocus(currentTarget, 1)
-        else if (readOnly) return
-        else if (key === 'ArrowUp' || key === 'ArrowDown' || key === ' ') toggle()
-        else if (key === 'Home' || key.toLowerCase() === 'a') setPeriod('am')
-        else if (key === 'End' || key.toLowerCase() === 'p') setPeriod('pm')
-        else if (key === 'Backspace' || key === 'Delete') {
-          if (period) setPeriod(null)
-          else moveFocus(currentTarget, -1)
-        } else return
-        event.preventDefault()
-      }}
       className={cn(
         SEGMENT_CLASS,
         'inline-flex min-w-[calc(2ch+0.5rem)] items-center justify-center whitespace-nowrap select-none',
         !period && 'text-glaze-n500',
         className,
       )}
-      {...props}
+      {...mergeProps<'span'>(
+        {
+          onClick() {
+            if (!disabled && !readOnly) toggle()
+          },
+          onKeyDown(event) {
+            if (event.ctrlKey || event.metaKey || event.altKey) return
+            const { key, currentTarget } = event
+            if (key === 'ArrowLeft') moveFocus(currentTarget, -1)
+            else if (key === 'ArrowRight') moveFocus(currentTarget, 1)
+            else if (readOnly) return
+            else if (key === 'ArrowUp' || key === 'ArrowDown' || key === ' ') toggle()
+            else if (key === 'Home' || key.toLowerCase() === 'a') setPeriod('am')
+            else if (key === 'End' || key.toLowerCase() === 'p') setPeriod('pm')
+            else if (key === 'Backspace' || key === 'Delete') {
+              if (period) setPeriod(null)
+              else moveFocus(currentTarget, -1)
+            } else return
+            event.preventDefault()
+          },
+        },
+        props,
+      )}
     >
       {text ?? '--'}
     </span>
@@ -816,7 +801,6 @@ function PeriodSegment({
 
 /** Clears every part; shown only while something is entered. */
 export function TimeFieldClear({
-  onClick,
   children,
   ...props
 }: React.ComponentProps<typeof InputGroupButton>) {
@@ -826,12 +810,15 @@ export function TimeFieldClear({
     <InputGroupButton
       data-slot="time-field-clear"
       aria-label="清空"
-      onClick={(event) => {
-        onClick?.(event)
-        setParts(EMPTY_PARTS)
-        focusFirst()
-      }}
-      {...props}
+      {...mergeProps<typeof InputGroupButton>(
+        {
+          onClick() {
+            setParts(EMPTY_PARTS)
+            focusFirst()
+          },
+        },
+        props,
+      )}
     >
       {children ?? <X size={14} weight="bold" />}
     </InputGroupButton>

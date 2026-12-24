@@ -4,7 +4,14 @@ import { cn } from 'cn'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
-import { NumberField } from '@/components/ui/number-field'
+import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldUnit,
+} from '@/components/ui/number-field'
 import { RollingNumber } from '@/components/ui/rolling-number'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile } from '@/components/ui/tile'
@@ -145,15 +152,20 @@ export function PricingComparisonBlock({
           <div className="flex items-center gap-2">
             <span className="shrink-0 text-[14px] leading-[20px] font-medium text-glaze-n700">席位</span>
             <NumberField
-              surface="white"
-              unit="席"
               value={seatCount}
               onValueChange={setSeats}
               min={1}
               max={200}
               step={1}
               className="w-40"
-            />
+            >
+              <NumberFieldGroup surface="white">
+                <NumberFieldDecrement />
+                <NumberFieldInput />
+                <NumberFieldUnit>席</NumberFieldUnit>
+                <NumberFieldIncrement />
+              </NumberFieldGroup>
+            </NumberField>
           </div>
 
           <SegmentedControl

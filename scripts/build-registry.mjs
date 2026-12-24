@@ -112,6 +112,8 @@ function analyzeFileDependencies(code, selfName) {
       regDeps.add(depRef('color'))
     } else if (spec === '@/lib/code-image') {
       regDeps.add(depRef('code-image'))
+    } else if (spec === '@/lib/controllable') {
+      regDeps.add(depRef('controllable'))
     } else if (spec === '@/lib/formatted-input') {
       regDeps.add(depRef('formatted-input'))
     } else if (spec === '@/lib/date-picker-root') {
@@ -754,6 +756,12 @@ for (const lib of [
     description: 'Draws QR code and barcode modules as SVG paths, and saves them as PNG or SVG.',
   },
   {
+    name: 'controllable',
+    file: 'controllable.ts',
+    title: 'Glaze Controllable State',
+    description: 'Controlled or uncontrolled state with Base UI change event details, and ref merging.',
+  },
+  {
     name: 'formatted-input',
     file: 'formatted-input.tsx',
     title: 'Glaze Formatted Input',
@@ -1385,10 +1393,12 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **NEVER** pass \`asChild\` (that is Radix UI). Base UI uses the \`render\` prop (e.g., \`<DialogTrigger render={<Button>Open</Button>} />\`).
 - Import directly from single component files: \`@/components/ui/button\`, \`@/components/cards/status-card\`, \`@/components/blocks/auth-login-block\`, \`@/lib/tokens\`, \`@/lib/motion\`.
 - Utility class merger is \`import { cn } from 'cn'\` (\`shadcn-ui/cn\`).
-- Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use \`@phosphor-icons/react\`, boxed with \`<ItemIcon>\` when tinted; a project already on \`lucide-react\` (\`strokeWidth={1.75}\`) or \`@remixicon/react\` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside \`<FeatureIcon>\`: \`import WalletIcon from 'kubai-icons-react/icons/wallet'\`, \`icon={WalletIcon}\`; names in \`/llms/icons.md\`. The import path picks the style: \`/icons/*\` is layered (default), \`/duotone/icons/*\` duotone, \`/line/icons/*\` line (\`variant\`, \`strokeWidth\`); keep one style per page. Never put Kubai icons in controls or rows.
+- Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use \`@phosphor-icons/react\`, boxed with \`<ItemIcon>\` when tinted; a project already on \`lucide-react\` (\`strokeWidth={1.75}\`) or \`@remixicon/react\` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside \`<FeatureIcon>\`: \`import WalletIcon from 'kubai-icons-react/icons/wallet'\`, \`<FeatureIcon><WalletIcon /></FeatureIcon>\` (the wrapper sets color and size); names in \`/llms/icons.md\`. The import path picks the style: \`/icons/*\` is layered (default), \`/duotone/icons/*\` duotone, \`/line/icons/*\` line (\`variant\`, \`strokeWidth\`); keep one style per page. Never put Kubai icons in controls or rows.
 
 ## Customizing Components (shadcn-style)
 - Every rendered part accepts \`className\` (merged last with \`cn\`, so it wins) and forwards the rest of its HTML / Base UI props. Do not look for style props like \`maxWidth\`, \`width\` or \`xxxClassName\`; they do not exist.
+- Your event handlers run before the built-in ones. Call \`event.preventBaseUIHandler()\` in a handler to skip what the component would do next.
+- Most change callbacks, such as \`onValueChange\` and \`onOpenChange\`, get \`eventDetails\` as the second argument: \`eventDetails.reason\` tells what caused the change and \`eventDetails.cancel()\` keeps the current state.
 - Composite components are composition-only, with shadcn names: the root keeps the plain name (\`Drawer\`, \`Select\`, \`Tooltip\`) and parts are \`DrawerTrigger\`, \`DrawerContent\`, \`DrawerHeader\`, \`DrawerTitle\`, \`DrawerFooter\`, \`SelectTrigger\`, \`SelectItem\`… There are no \`title\` / \`footer\` / \`items\` / \`options\` shortcut props. Glaze-only components (charts, AI, topology, \`SegmentedControl\`, \`StatusPill\`) take data props and also export composable parts.
 - Every part carries \`data-slot="<component>-<part>"\`; style descendants from a parent with \`[&_[data-slot=drawer-footer]]:justify-between\`.
 - Root state props (\`open\`, \`defaultOpen\`, \`onOpenChange\`, \`value\`, \`onValueChange\`, \`disabled\`…) pass straight through to Base UI.
@@ -1671,8 +1681,8 @@ const iconsMdLines = [
   "import WalletLine from 'kubai-icons-react/line/icons/wallet'",
   "import { FeatureIcon } from '@/components/ui/feature-icon'",
   '',
-  '<FeatureIcon icon={WalletIcon} hue="mint" />',
-  '<FeatureIcon icon={WalletLine} hue="mint" variant="line-duo" strokeWidth={1.5} />',
+  '<FeatureIcon hue="mint"><WalletIcon /></FeatureIcon>',
+  '<FeatureIcon hue="mint"><WalletLine variant="line-duo" strokeWidth={1.5} /></FeatureIcon>',
   '```',
   '',
   `## Kubai icon names (${kubaiIcons.size})`,

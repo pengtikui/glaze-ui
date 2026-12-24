@@ -1,31 +1,47 @@
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { motion } from 'motion/react'
 import { cn } from 'cn'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import { useReducedMotionPreference } from '@/lib/motion'
 import { alpha, HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export type AiTraceSpanKind = 'agent' | 'llm' | 'tool' | 'retrieval'
 export type AiTraceSpanStatus = 'running' | 'complete' | 'error'
 
-export interface AiTraceWaterfallProps extends React.ComponentProps<'div'> {
+export type AiTraceChangeEventDetails = ChangeEventDetails<'item-press'>
+
+export interface AiTraceWaterfallProps
+  extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
   /** Total duration scale for this run (ms) */
   totalMs: number
   /** Current cursor position during live replay or streaming (ms) */
   elapsedMs?: number
-  /** Currently selected span ID */
-  selectedSpanId?: string
-  onSelectSpan?: (id: string) => void
+  /** Value of the selected span (controlled) */
+  value?: string
+  /** Initially selected span (uncontrolled) */
+  defaultValue?: string
+  /** Called when a span is selected */
+  onValueChange?: (value: string, eventDetails: AiTraceChangeEventDetails) => void
 }
 
 interface AiTraceContextValue {
   totalMs: number
   animateRows: boolean
   elapsedMs?: number
-  selectedSpanId?: string
-  onSelectSpan?: (id: string) => void
+  value?: string
+  select: (value: string, eventDetails: AiTraceChangeEventDetails) => void
 }
 
-const AiTraceContext = React.createContext<AiTraceContextValue>({ totalMs: 1000, animateRows: false })
+const AiTraceContext = React.createContext<AiTraceContextValue>({
+  totalMs: 1000,
+  animateRows: false,
+  select: () => {},
+})
 
 const TRACE_ROW_GRID = 'grid-cols-[minmax(112px,30%)_minmax(0,1fr)_116px]'
 
@@ -56,17 +72,23 @@ function formatMs(ms: number) {
 export function AiTraceWaterfall({
   totalMs,
   elapsedMs,
-  selectedSpanId,
-  onSelectSpan,
+  value: controlledValue,
+  defaultValue,
+  onValueChange,
   className,
   children,
   ...props
 }: AiTraceWaterfallProps) {
+  const [value, select] = useControllableState(
+    controlledValue,
+    defaultValue,
+    onValueChange as (value: string | undefined, eventDetails: AiTraceChangeEventDetails) => void,
+  )
   const reducedMotion = useReducedMotionPreference()
   const animateRows = elapsedMs !== undefined && reducedMotion === false
   const ctx = React.useMemo(
-    () => ({ totalMs: Math.max(1, totalMs), elapsedMs, selectedSpanId, onSelectSpan, animateRows }),
-    [totalMs, elapsedMs, selectedSpanId, onSelectSpan, animateRows],
+    () => ({ totalMs: Math.max(1, totalMs), elapsedMs, value, select, animateRows }),
+    [totalMs, elapsedMs, value, select, animateRows],
   )
 
   return (
@@ -82,46 +104,63 @@ export function AiTraceWaterfall({
   )
 }
 
-export interface AiTraceHeaderProps extends Omit<React.ComponentProps<'div'>, 'title'> {
-  title?: React.ReactNode
-  /** Total duration text; formatted from elapsedMs / totalMs when omitted */
-  duration?: React.ReactNode
-  /** Total cost or token summary */
-  meta?: React.ReactNode
-  /** Extra actions on the right (e.g. a replay button) */
-  actions?: React.ReactNode
-}
-
-export function AiTraceHeader({
-  title = '执行追踪',
-  duration,
-  meta,
-  actions,
-  className,
-  ...props
-}: AiTraceHeaderProps) {
-  const { totalMs, elapsedMs } = React.useContext(AiTraceContext)
-  const formattedTotal = duration ?? formatMs(elapsedMs !== undefined ? elapsedMs : totalMs)
-
+/** Row above the timeline. Shows the title and the duration when children is omitted. */
+export function AiTraceHeader({ className, children, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="ai-trace-header"
-      className={cn('mb-2 flex flex-wrap items-center justify-between gap-2', className)}
+      className={cn('mb-2 flex flex-wrap items-center gap-2', className)}
       {...props}
     >
-      <div className="flex min-w-0 items-center gap-2">
-        <span className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
-          {title}
-        </span>
-        {actions}
-      </div>
-      <div className="flex items-center gap-2 font-glaze-mono text-xs text-glaze-n600 tabular-nums">
-        {meta && <span>{meta}</span>}
-        <span className="min-w-14 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-center font-semibold text-glaze-n900">
-          {formattedTotal}
-        </span>
-      </div>
+      {children ?? (
+        <>
+          <AiTraceTitle />
+          <AiTraceSummary />
+        </>
+      )}
     </div>
+  )
+}
+
+export function AiTraceTitle({ className, children = '执行追踪', ...props }: React.ComponentProps<'span'>) {
+  return (
+    <span
+      data-slot="ai-trace-title"
+      className={cn('truncate font-glaze-display text-base font-semibold text-glaze-n900', className)}
+      {...props}
+    >
+      {children}
+    </span>
+  )
+}
+
+/** Totals at the end of the header, such as cost and tokens. Holds the duration when children is omitted. */
+export function AiTraceSummary({ className, children, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="ai-trace-summary"
+      className={cn('ml-auto flex items-center gap-2 text-xs text-glaze-n600', className)}
+      {...props}
+    >
+      {children ?? <AiTraceDuration />}
+    </div>
+  )
+}
+
+/** Time spent so far, or the total; children replace it. */
+export function AiTraceDuration({ className, children, ...props }: React.ComponentProps<'span'>) {
+  const { totalMs, elapsedMs } = React.useContext(AiTraceContext)
+  return (
+    <span
+      data-slot="ai-trace-duration"
+      className={cn(
+        'min-w-14 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-center font-medium text-glaze-n900',
+        className,
+      )}
+      {...props}
+    >
+      {children ?? formatMs(elapsedMs ?? totalMs)}
+    </span>
   )
 }
 
@@ -152,8 +191,9 @@ export function AiTraceAxis({ className, ...props }: React.ComponentProps<'div'>
   )
 }
 
-export interface AiTraceSpanProps extends Omit<React.ComponentProps<'button'>, 'id'> {
-  id: string
+export interface AiTraceSpanProps extends Omit<React.ComponentProps<'button'>, 'value'> {
+  /** Identifies the span */
+  value: string
   /** Span name */
   label: React.ReactNode
   /** Span type; sets the bar color */
@@ -172,7 +212,7 @@ export interface AiTraceSpanProps extends Omit<React.ComponentProps<'button'>, '
 }
 
 export function AiTraceSpan({
-  id,
+  value,
   label,
   kind = 'tool',
   depth = 0,
@@ -182,11 +222,10 @@ export function AiTraceSpan({
   status = 'complete',
   meta,
   className,
-  onClick,
   ...props
 }: AiTraceSpanProps) {
-  const { totalMs, elapsedMs, selectedSpanId, onSelectSpan, animateRows } = React.useContext(AiTraceContext)
-  const selected = selectedSpanId === id
+  const { totalMs, elapsedMs, value: current, select, animateRows } = React.useContext(AiTraceContext)
+  const selected = current === value
   const hue = status === 'error' ? 'coral' : KIND_HUE[kind]
   const palette = HUE_PALETTES[hue]
 
@@ -218,10 +257,7 @@ export function AiTraceSpan({
           data-kind={kind}
           data-status={status}
           data-selected={selected ? '' : undefined}
-          onClick={(e) => {
-            onSelectSpan?.(id)
-            onClick?.(e)
-          }}
+          aria-pressed={selected}
           className={cn(
             'grid w-full cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 text-left transition-colors outline-none',
             TRACE_ROW_GRID,
@@ -231,7 +267,10 @@ export function AiTraceSpan({
               : 'hover:bg-glaze-n0/80',
             className,
           )}
-          {...props}
+          {...mergeProps<'button'>(
+            { onClick: (event) => select(value, createChangeEventDetails('item-press', event)) },
+            props,
+          )}
         >
           <div className="flex min-w-0 items-center gap-1.5" style={{ paddingLeft: depth * 14 }}>
             <span

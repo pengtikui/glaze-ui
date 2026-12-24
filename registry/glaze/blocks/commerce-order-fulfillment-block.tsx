@@ -384,7 +384,7 @@ export function CommerceOrderFulfillmentBlock({
 
           {filteredOrders.length === 0 ? (
             <EmptyState size="sm" surface="soft">
-              <EmptyStateIcon icon={PackageCheckIcon} hue="sky" />
+              <EmptyStateIcon hue="sky"><PackageCheckIcon /></EmptyStateIcon>
               <EmptyStateTitle>暂无匹配订单</EmptyStateTitle>
               <EmptyStateDescription>切换上方状态标签或清空搜索关键词</EmptyStateDescription>
             </EmptyState>

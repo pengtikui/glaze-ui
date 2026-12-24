@@ -43,6 +43,9 @@ import {
   AiArtifactTitle,
   AiArtifactViewToggle,
   AiCheckpoint,
+  AiCheckpointLabel,
+  AiCheckpointRestore,
+  AiCheckpointTime,
 } from '@/components/ui/ai-artifact'
 import {
   TreeView,
@@ -80,6 +83,7 @@ import {
   AiContextMeterTrigger,
   AiModelSelector,
   AiModelSelectorContent,
+  AiModelSelectorGroup,
   AiModelSelectorItem,
   AiModelSelectorLabel,
   AiModelSelectorTrigger,
@@ -572,7 +576,7 @@ export function AiStudioDemoPage() {
       <header className="sticky top-0 z-30 border-b border-glaze-n100/90 bg-glaze-canvas/95 px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <FeatureIcon icon={SparklesIcon} hue="accent" surface="tinted" size={22} className="size-10 rounded-control" />
+            <FeatureIcon hue="accent" surface="tinted" size="md"><SparklesIcon /></FeatureIcon>
             <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               AI 工作台
             </h1>
@@ -619,10 +623,12 @@ export function AiStudioDemoPage() {
                 {currentModel?.name}
               </AiModelSelectorTrigger>
               <AiModelSelectorContent side="bottom">
-                <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
-                {STUDIO_MODELS.map((m) => (
-                  <AiModelSelectorItem key={m.id} model={m} />
-                ))}
+                <AiModelSelectorGroup>
+                  <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+                  {STUDIO_MODELS.map((m) => (
+                    <AiModelSelectorItem key={m.id} model={m} />
+                  ))}
+                </AiModelSelectorGroup>
               </AiModelSelectorContent>
             </AiModelSelector>
             <AiContextMeter usage={usage}>
@@ -742,7 +748,7 @@ export function AiStudioDemoPage() {
               <AiConversationContent>
                 {activeSession !== 's-1' && dynamicTurns.length === 0 ? (
                   <EmptyState size="lg" className="flex-1">
-                    <EmptyStateIcon icon={SparklesIcon} />
+                    <EmptyStateIcon><SparklesIcon /></EmptyStateIcon>
                     <EmptyStateTitle>
                       {SESSIONS.find((s) => s.id === activeSession)?.title ?? '开始新对话'}
                     </EmptyStateTitle>
@@ -902,9 +908,9 @@ export function AiStudioDemoPage() {
 
                         <div className="flex flex-wrap items-center gap-2">
                           <AiMessageBranch
-                            current={branchIdx}
-                            total={branchReplies.length}
-                            onChange={setBranchIdx}
+                            value={branchIdx}
+                            count={branchReplies.length}
+                            onValueChange={setBranchIdx}
                           />
                           <AiMessageQuickToolbar
                             textToCopy={branchReplies[branchIdx - 1]}
@@ -923,16 +929,18 @@ export function AiStudioDemoPage() {
                       </AiMessageContent>
                     </AiMessage>
 
-                    <AiCheckpoint
-                      label="检查点 #1 · 代码已修改"
-                      timestamp="11:28"
-                      onRestore={() =>
-                        toast({
-                          title: '已回到检查点 #1',
-                          status: 'info',
-                        })
-                      }
-                    />
+                    <AiCheckpoint>
+                      <AiCheckpointLabel>检查点 #1 · 代码已修改</AiCheckpointLabel>
+                      <AiCheckpointTime>11:28</AiCheckpointTime>
+                      <AiCheckpointRestore
+                        onClick={() =>
+                          toast({
+                            title: '已回到检查点 #1',
+                            status: 'info',
+                          })
+                        }
+                      />
+                    </AiCheckpoint>
 
                     {/* Turn 3: Human-in-the-loop Confirmation */}
                     <AiMessage from="assistant">
@@ -961,7 +969,7 @@ export function AiStudioDemoPage() {
                         <AiMessageContent>
                           {turn.reasoning && (
                             <AiReasoning
-                              isStreaming={turn.streaming}
+                              streaming={turn.streaming}
                               duration={turn.duration}
                               defaultOpen={Boolean(turn.streaming)}
                             >
@@ -1174,41 +1182,41 @@ export function AiStudioDemoPage() {
               {inspectorTab === 'files' && (
                 <div className="flex flex-1 flex-col gap-3">
                   <TreeView
-                    selectedId={selectedFile}
-                    onSelectedChange={(p) => {
+                    value={selectedFile}
+                    onValueChange={(p) => {
                       if (STUDIO_FILES[p]) setSelectedFile(p)
                     }}
-                    defaultExpandedIds={['order-api', 'order-api/src']}
+                    defaultExpanded={['order-api', 'order-api/src']}
                   >
-                    <TreeViewItem id="order-api" branch>
+                    <TreeViewItem value="order-api" branch>
                       <TreeViewItemTrigger className="text-xs">
                         <span className="truncate font-glaze-mono">order-api</span>
                       </TreeViewItemTrigger>
                       <TreeViewItemContent>
-                        <TreeViewItem id="order-api/src" branch>
+                        <TreeViewItem value="order-api/src" branch>
                           <TreeViewItemTrigger className="text-xs">
                             <span className="truncate font-glaze-mono">src</span>
                           </TreeViewItemTrigger>
                           <TreeViewItemContent>
-                            <TreeViewItem id="order-api/src/orders.cache.ts">
+                            <TreeViewItem value="order-api/src/orders.cache.ts">
                               <TreeViewItemTrigger className="text-xs">
                                 <span className="truncate font-glaze-mono">orders.cache.ts</span>
                                 <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
                               </TreeViewItemTrigger>
                             </TreeViewItem>
-                            <TreeViewItem id="order-api/src/orders.repository.ts">
+                            <TreeViewItem value="order-api/src/orders.repository.ts">
                               <TreeViewItemTrigger className="text-xs">
                                 <span className="truncate font-glaze-mono">orders.repository.ts</span>
                                 <HueTag hue="peach" size="xs" className="ml-auto">M</HueTag>
                               </TreeViewItemTrigger>
                             </TreeViewItem>
-                            <TreeViewItem id="order-api/src/orders.service.ts">
+                            <TreeViewItem value="order-api/src/orders.service.ts">
                               <TreeViewItemTrigger className="text-xs">
                                 <span className="truncate font-glaze-mono">orders.service.ts</span>
                                 <HueTag hue="peach" size="xs" className="ml-auto">M</HueTag>
                               </TreeViewItemTrigger>
                             </TreeViewItem>
-                            <TreeViewItem id="order-api/src/orders.test.ts">
+                            <TreeViewItem value="order-api/src/orders.test.ts">
                               <TreeViewItemTrigger className="text-xs">
                                 <span className="truncate font-glaze-mono">orders.test.ts</span>
                                 <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
@@ -1216,7 +1224,7 @@ export function AiStudioDemoPage() {
                             </TreeViewItem>
                           </TreeViewItemContent>
                         </TreeViewItem>
-                        <TreeViewItem id="order-api/migrations/add_orders_index.sql">
+                        <TreeViewItem value="order-api/migrations/add_orders_index.sql">
                           <TreeViewItemTrigger className="text-xs">
                             <span className="truncate font-glaze-mono">add_orders_index.sql</span>
                             <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>

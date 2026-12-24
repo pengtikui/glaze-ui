@@ -205,7 +205,7 @@ export function MediaPlayerCard({
               className="h-12 w-12 shrink-0 rounded-control object-cover"
             />
           ) : (
-            <FeatureIcon icon={MusicIcon} hue={hue} surface="tinted" />
+            <FeatureIcon hue={hue} surface="tinted"><MusicIcon /></FeatureIcon>
           )}
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">

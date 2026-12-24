@@ -20,7 +20,7 @@
   "可以。付款后在「账单」里申请，3 个工作日内开出电子发票。": "Yes. Request one under Billing after payment and it arrives within 3 business days.",
   "订阅方案": "Plans",
   ">席位</span>": ">Seats</span>",
-  "unit=\"席\"": "unit=\"seats\"",
+  ">席<": ">seats<",
   "label: '月付'": "label: 'Monthly'",
   "年付 8 折": "Yearly −20%",
   "'免费'": "'Free'",

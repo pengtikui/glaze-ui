@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/sankey-chart
 - **Import Path**: `@/components/ui/sankey-chart`
 - **Exports**: `SankeyChart`
 - **NPM Dependencies**: `cn`, `recharts`
-- **Registry Dependencies**: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
+- **Registry Dependencies**: `@glaze/chart`, `@glaze/controllable`, `@glaze/style`, `@glaze/tokens`
 
 ## When to Use & Alternatives
 
@@ -77,6 +77,7 @@ import {
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
+import { useMergedRefs } from '@/lib/controllable'
 import { alpha, DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface SankeyNodeData {
@@ -272,10 +273,12 @@ export function SankeyChart({
   onNodeClick,
   valueFormatter,
   className,
+  ref,
   ...props
 }: SankeyChartProps) {
   const theme = useChartTheme(tone)
   const containerRef = React.useRef<HTMLDivElement>(null)
+  const mergedRef = useMergedRefs(containerRef, ref)
   const [width, setWidth] = React.useState(560)
 
   React.useEffect(() => {
@@ -307,7 +310,7 @@ export function SankeyChart({
 
   return (
     <ChartContainer
-      ref={containerRef}
+      ref={mergedRef}
       data-slot="sankey-chart"
       config={config}
       tone={tone}

@@ -10,9 +10,9 @@ npx shadcn@latest add @glaze/ai-conversation
 
 - **Registry JSON**: `/r/ai-conversation.json`
 - **Import Path**: `@/components/ui/ai-conversation`
-- **Exports**: `useAiConversation`, `AiConversation`, `AiConversationContent`, `AiConversationDivider`, `AiConversationScrollButton`, `AiMessage`, `AiMessageAvatar`, `AiMessageContent`, `AiMessageQuote`, `AiMessageActions`, `AiMessageAction`, `AiMessageQuickToolbar`, `AiMessageBranch`, `AiQueuedMessages`, `AiQueuedMessage`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/copy-button`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+- **Exports**: `useAiConversation`, `AiConversation`, `AiConversationContent`, `AiConversationDivider`, `AiConversationScrollButton`, `AiMessage`, `AiMessageAvatar`, `AiMessageContent`, `AiMessageQuote`, `AiMessageActions`, `AiMessageAction`, `AiMessageQuickToolbar`, `AiMessageBranch`, `AiMessageBranchPrevious`, `AiMessageBranchLabel`, `AiMessageBranchNext`, `AiQueuedMessages`, `AiQueuedMessage`
+- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- **Registry Dependencies**: `@glaze/controllable`, `@glaze/copy-button`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
 ## When to Use & Alternatives
 
@@ -118,13 +118,32 @@ Extends: `AiMessageActionsProps`
 
 ### AiMessageBranch
 
-Extends: `Omit<React.ComponentProps<'div'>, 'onChange'>`
+Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `current` | `number` | — | Current version, starting from 1 |
-| `total` | `number` | — | — |
-| `onChange` | `(nextIndex: number) => void` | — | — |
+| `value?` | `number` | — | Current version, starting from 1 (controlled) |
+| `defaultValue?` | `number` | `1` | Initial version (uncontrolled) |
+| `onValueChange?` | `(value: number, eventDetails: AiMessageBranchChangeEventDetails) => void` | — | Called when another version is shown |
+| `count` | `number` | — | Number of versions; nothing is shown for a single one |
+
+### AiMessageBranchPrevious
+
+Extends: `React.ComponentProps<'button'>`
+
+Inherits standard Base UI / HTML element props.
+
+### AiMessageBranchLabel
+
+Extends: `React.ComponentProps<'span'>`
+
+Inherits standard Base UI / HTML element props.
+
+### AiMessageBranchNext
+
+Extends: `React.ComponentProps<'button'>`
+
+Inherits standard Base UI / HTML element props.
 
 ### AiQueuedMessages
 
@@ -150,6 +169,14 @@ Extends: `React.ComponentProps<'div'>`
 | `isAtBottom` | `boolean` | Yes |
 | `scrollToBottom` | `(behavior?: ScrollBehavior) => void` | Yes |
 
+#### `AiMessageBranchContextValue`
+
+| Property | Type | Required |
+| --- | --- | --- |
+| `value` | `number` | Yes |
+| `count` | `number` | Yes |
+| `go` | `(value: number, event: React.SyntheticEvent) => void` | Yes |
+
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
@@ -167,6 +194,7 @@ Extends: `React.ComponentProps<'div'>`
 
 ```tsx
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import {
   ArrowDown,
   ArrowsClockwise,
@@ -181,6 +209,11 @@ import {
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CopyButton } from '@/components/ui/copy-button'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
 
@@ -323,7 +356,6 @@ export interface AiConversationScrollButtonProps extends React.ComponentProps<'b
 export function AiConversationScrollButton({
   forceVisible = false,
   className,
-  onClick,
   children,
   ...props
 }: AiConversationScrollButtonProps) {
@@ -336,16 +368,12 @@ export function AiConversationScrollButton({
       data-slot="ai-conversation-scroll-button"
       type="button"
       aria-label="回到底部"
-      onClick={(e) => {
-        ctx?.scrollToBottom('smooth')
-        onClick?.(e)
-      }}
       className={cn(
         'absolute bottom-4 left-1/2 z-20 inline-flex h-9 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full border border-glaze-n100 bg-glaze-n0 px-3.5 text-xs font-medium text-glaze-n900 shadow-glaze-overlay outline-none hover:bg-glaze-n25',
         PRESS_CLASS,
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>({ onClick: () => ctx?.scrollToBottom('smooth') }, props)}
     >
       {children ?? (
         <>
@@ -585,52 +613,124 @@ export function AiMessageQuickToolbar({
   )
 }
 
-export interface AiMessageBranchProps extends Omit<React.ComponentProps<'div'>, 'onChange'> {
-  /** Current version, starting from 1 */
-  current: number
-  total: number
-  onChange: (nextIndex: number) => void
+export type AiMessageBranchChangeEventDetails = ChangeEventDetails<'trigger-press'>
+
+export interface AiMessageBranchProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
+  /** Current version, starting from 1 (controlled) */
+  value?: number
+  /** Initial version (uncontrolled) */
+  defaultValue?: number
+  /** Called when another version is shown */
+  onValueChange?: (value: number, eventDetails: AiMessageBranchChangeEventDetails) => void
+  /** Number of versions; nothing is shown for a single one */
+  count: number
 }
 
+interface AiMessageBranchContextValue {
+  value: number
+  count: number
+  go: (value: number, event: React.SyntheticEvent) => void
+}
+
+const AiMessageBranchContext = React.createContext<AiMessageBranchContextValue>({
+  value: 1,
+  count: 1,
+  go: () => {},
+})
+
+/** Goes through the versions of an answer. Shows both buttons and the position when children is omitted. */
 export function AiMessageBranch({
-  current,
-  total,
-  onChange,
+  value: controlledValue,
+  defaultValue = 1,
+  onValueChange,
+  count,
   className,
+  children,
   ...props
 }: AiMessageBranchProps) {
-  if (total <= 1) return null
+  const [value, setValue] = useControllableState(controlledValue, defaultValue, onValueChange)
+  const context = React.useMemo<AiMessageBranchContextValue>(
+    () => ({
+      value,
+      count,
+      go: (next, event) => setValue(next, createChangeEventDetails('trigger-press', event)),
+    }),
+    [value, count, setValue],
+  )
+  if (count <= 1) return null
+
   return (
-    <div
-      data-slot="ai-message-branch"
-      className={cn(
-        'inline-flex items-center gap-0.5 rounded-full bg-glaze-n25 px-1 py-0.5 text-xs font-medium text-glaze-n700',
-        className,
-      )}
-      {...props}
+    <AiMessageBranchContext.Provider value={context}>
+      <div
+        data-slot="ai-message-branch"
+        className={cn(
+          'inline-flex items-center gap-0.5 rounded-full bg-glaze-n25 px-1 py-0.5 text-xs font-medium text-glaze-n700',
+          className,
+        )}
+        {...props}
+      >
+        {children ?? (
+          <>
+            <AiMessageBranchPrevious />
+            <AiMessageBranchLabel />
+            <AiMessageBranchNext />
+          </>
+        )}
+      </div>
+    </AiMessageBranchContext.Provider>
+  )
+}
+
+const BRANCH_BUTTON =
+  'glaze-focus glaze-hit-area [--glaze-hit-size:32px] inline-flex size-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-raised disabled:pointer-events-none disabled:opacity-40'
+
+export function AiMessageBranchPrevious({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'button'>) {
+  const { value, go } = React.useContext(AiMessageBranchContext)
+  return (
+    <button
+      type="button"
+      data-slot="ai-message-branch-previous"
+      aria-label="上一版本"
+      disabled={value <= 1}
+      className={cn(BRANCH_BUTTON, className)}
+      {...mergeProps<'button'>({ onClick: (event) => go(value - 1, event) }, props)}
     >
-      <button
-        type="button"
-        disabled={current <= 1}
-        onClick={() => onChange(Math.max(1, current - 1))}
-        aria-label="上一版本"
-        className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-raised disabled:pointer-events-none disabled:opacity-40"
-      >
-        <CaretLeft size={14} weight="bold" />
-      </button>
-      <span className="px-1 font-glaze-mono tabular-nums">
-        {current} / {total}
-      </span>
-      <button
-        type="button"
-        disabled={current >= total}
-        onClick={() => onChange(Math.min(total, current + 1))}
-        aria-label="下一版本"
-        className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-raised disabled:pointer-events-none disabled:opacity-40"
-      >
-        <CaretRight size={14} weight="bold" />
-      </button>
-    </div>
+      {children ?? <CaretLeft size={14} weight="bold" />}
+    </button>
+  )
+}
+
+/** Position, such as `2 / 3`. */
+export function AiMessageBranchLabel({ className, children, ...props }: React.ComponentProps<'span'>) {
+  const { value, count } = React.useContext(AiMessageBranchContext)
+  return (
+    <span data-slot="ai-message-branch-label" className={cn('px-1', className)} {...props}>
+      {children ?? `${value} / ${count}`}
+    </span>
+  )
+}
+
+export function AiMessageBranchNext({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'button'>) {
+  const { value, count, go } = React.useContext(AiMessageBranchContext)
+  return (
+    <button
+      type="button"
+      data-slot="ai-message-branch-next"
+      aria-label="下一版本"
+      disabled={value >= count}
+      className={cn(BRANCH_BUTTON, className)}
+      {...mergeProps<'button'>({ onClick: (event) => go(value + 1, event) }, props)}
+    >
+      {children ?? <CaretRight size={14} weight="bold" />}
+    </button>
   )
 }
 

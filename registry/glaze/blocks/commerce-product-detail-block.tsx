@@ -5,7 +5,13 @@ import BackpackIcon from 'kubai-icons-react/icons/backpack'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { FeatureIcon } from '@/components/ui/feature-icon'
-import { NumberField } from '@/components/ui/number-field'
+import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+} from '@/components/ui/number-field'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -101,17 +107,13 @@ export function CommerceProductDetailBlock({
   const palette = HUE_PALETTES[color.hue]
   const viewCount = color.images?.length ?? PLACEHOLDER_VIEWS.length
 
-  const renderView = (index: number, iconSize: number) =>
+  const renderView = (index: number, iconSize: string) =>
     color.images ? (
       <img src={color.images[index]} alt="" className="size-full object-cover" />
     ) : (
-      <FeatureIcon
-        icon={BackpackIcon}
-        hue={color.hue}
-        surface="none"
-        size={iconSize}
-        className={cn('transition-transform duration-300', PLACEHOLDER_VIEWS[index])}
-      />
+      <FeatureIcon hue={color.hue} surface="none" className={cn(iconSize, 'transition-transform duration-300', PLACEHOLDER_VIEWS[index])}>
+        <BackpackIcon />
+      </FeatureIcon>
     )
 
   const addToCart = () => {
@@ -137,7 +139,7 @@ export function CommerceProductDetailBlock({
           className="grid min-h-80 flex-1 place-items-center overflow-hidden rounded-inner transition-colors duration-200"
           style={{ backgroundColor: palette[100] }}
         >
-          {renderView(Math.min(view, viewCount - 1), 176)}
+          {renderView(Math.min(view, viewCount - 1), 'size-44')}
         </div>
         <div className="grid grid-cols-4 gap-3">
           {Array.from({ length: viewCount }, (_, index) => (
@@ -153,7 +155,7 @@ export function CommerceProductDetailBlock({
               )}
               style={{ backgroundColor: palette[100] }}
             >
-              {renderView(index, 48)}
+              {renderView(index, 'size-12')}
             </button>
           ))}
         </div>
@@ -235,13 +237,18 @@ export function CommerceProductDetailBlock({
 
         <div className="flex gap-3">
           <NumberField
-            aria-label="数量"
             value={quantity}
             onValueChange={(value) => setQuantity(value ?? 1)}
             min={1}
             max={size?.stock ?? 1}
             className="w-32"
-          />
+          >
+            <NumberFieldGroup>
+              <NumberFieldDecrement />
+              <NumberFieldInput aria-label="数量" />
+              <NumberFieldIncrement />
+            </NumberFieldGroup>
+          </NumberField>
           <Button className="flex-1" disabled={!size} onClick={addToCart}>
             加入购物车
           </Button>

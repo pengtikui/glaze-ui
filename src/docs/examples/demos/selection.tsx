@@ -54,6 +54,8 @@ import {
 import {
   Command,
   CommandDialog,
+  CommandDialogContent,
+  CommandDialogTitle,
   CommandEmpty,
   CommandFooter,
   CommandGroup,
@@ -780,50 +782,53 @@ function CommandDialogDemo() {
       </Button>
 
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <Command loop>
-          <CommandInput autoFocus placeholder="搜索页面或操作" />
-          <CommandList>
-            <CommandEmpty>没有匹配的结果</CommandEmpty>
-            <CommandGroup heading="常用跳转">
-              <CommandItem
-                onSelect={() => {
-                  setOpen(false)
-                  toast({ title: '已打开项目列表', status: 'info' })
-                }}
-              >
-                <GridFour size={16} weight="duotone" className="text-glaze-n700" />
-                <span>打开项目列表</span>
-                <CommandShortcut>G C</CommandShortcut>
-              </CommandItem>
-              <CommandItem
-                onSelect={() => {
-                  setOpen(false)
-                  toast({ title: '已复制邀请链接', status: 'normal' })
-                }}
-              >
-                <Copy size={16} weight="duotone" className="text-glaze-n700" />
-                <span>复制邀请链接</span>
-                <CommandShortcut>⌘⇧C</CommandShortcut>
-              </CommandItem>
-            </CommandGroup>
-            <CommandSeparator />
-            <CommandGroup heading="协作">
-              <CommandItem
-                onSelect={() => {
-                  setOpen(false)
-                  toast({ title: '已生成分享链接', status: 'normal' })
-                }}
-              >
-                <ShareNetwork size={16} weight="duotone" className="text-glaze-n700" />
-                <span>分享工作区</span>
-                <CommandShortcut>⌘⇧S</CommandShortcut>
-              </CommandItem>
-            </CommandGroup>
-          </CommandList>
-          <CommandFooter>
-            <span>↑↓ 切换 · Enter 确认 · Esc 关闭</span>
-          </CommandFooter>
-        </Command>
+        <CommandDialogContent>
+          <CommandDialogTitle>命令面板</CommandDialogTitle>
+          <Command loop>
+            <CommandInput autoFocus placeholder="搜索页面或操作" />
+            <CommandList>
+              <CommandEmpty>没有匹配的结果</CommandEmpty>
+              <CommandGroup heading="常用跳转">
+                <CommandItem
+                  onSelect={() => {
+                    setOpen(false)
+                    toast({ title: '已打开项目列表', status: 'info' })
+                  }}
+                >
+                  <GridFour size={16} weight="duotone" className="text-glaze-n700" />
+                  <span>打开项目列表</span>
+                  <CommandShortcut>G C</CommandShortcut>
+                </CommandItem>
+                <CommandItem
+                  onSelect={() => {
+                    setOpen(false)
+                    toast({ title: '已复制邀请链接', status: 'normal' })
+                  }}
+                >
+                  <Copy size={16} weight="duotone" className="text-glaze-n700" />
+                  <span>复制邀请链接</span>
+                  <CommandShortcut>⌘⇧C</CommandShortcut>
+                </CommandItem>
+              </CommandGroup>
+              <CommandSeparator />
+              <CommandGroup heading="协作">
+                <CommandItem
+                  onSelect={() => {
+                    setOpen(false)
+                    toast({ title: '已生成分享链接', status: 'normal' })
+                  }}
+                >
+                  <ShareNetwork size={16} weight="duotone" className="text-glaze-n700" />
+                  <span>分享工作区</span>
+                  <CommandShortcut>⌘⇧S</CommandShortcut>
+                </CommandItem>
+              </CommandGroup>
+            </CommandList>
+            <CommandFooter>
+              <span>↑↓ 切换 · Enter 确认 · Esc 关闭</span>
+            </CommandFooter>
+          </Command>
+        </CommandDialogContent>
       </CommandDialog>
     </div>
   )
@@ -4075,6 +4080,8 @@ import { Button } from '@/components/ui/button'
 import {
   Command,
   CommandDialog,
+  CommandDialogContent,
+  CommandDialogTitle,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -4089,18 +4096,21 @@ export function Example() {
     <>
       <Button onClick={() => setOpen(true)}>命令面板</Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <Command loop>
-          <CommandInput autoFocus placeholder="搜索页面或操作" />
-          <CommandList>
-            <CommandEmpty>没有匹配的结果</CommandEmpty>
-            <CommandGroup heading="常用跳转">
-              <CommandItem onSelect={() => setOpen(false)}>
-                <span>打开项目列表</span>
-                <CommandShortcut>G C</CommandShortcut>
-              </CommandItem>
-            </CommandGroup>
-          </CommandList>
-        </Command>
+        <CommandDialogContent>
+          <CommandDialogTitle>命令面板</CommandDialogTitle>
+          <Command loop>
+            <CommandInput autoFocus placeholder="搜索页面或操作" />
+            <CommandList>
+              <CommandEmpty>没有匹配的结果</CommandEmpty>
+              <CommandGroup heading="常用跳转">
+                <CommandItem onSelect={() => setOpen(false)}>
+                  <span>打开项目列表</span>
+                  <CommandShortcut>G C</CommandShortcut>
+                </CommandItem>
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </CommandDialogContent>
       </CommandDialog>
     </>
   )

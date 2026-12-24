@@ -1,12 +1,22 @@
 import * as React from 'react'
 import { Button as BaseButton } from '@base-ui/react/button'
 import { useDirection } from '@base-ui/react/direction-provider'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { CaretDoubleRight, Check, CircleNotch, X } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  useMergedRefs,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 
 export type SwipeToConfirmStatus = 'idle' | 'pending' | 'confirmed' | 'error'
 export type SwipeToConfirmVariant = 'primary' | 'danger' | 'secondary'
 export type SwipeToConfirmSize = 'md' | 'lg'
+
+/** `none` when the status goes back to idle by itself */
+export type SwipeToConfirmChangeEventDetails = ChangeEventDetails<'drag' | 'keyboard' | 'none'>
 
 export interface SwipeToConfirmProps extends React.ComponentProps<'div'> {
   /** Runs when the thumb reaches the end. Return a promise to stay pending until it settles; a rejection shows the error state */
@@ -16,7 +26,7 @@ export interface SwipeToConfirmProps extends React.ComponentProps<'div'> {
   /** Initial status (uncontrolled) */
   defaultStatus?: SwipeToConfirmStatus
   /** Called when the status changes */
-  onStatusChange?: (status: SwipeToConfirmStatus) => void
+  onStatusChange?: (status: SwipeToConfirmStatus, eventDetails: SwipeToConfirmChangeEventDetails) => void
   /** Share of the track (0.5 to 1) the thumb must pass before letting go confirms */
   threshold?: number
   /** Milliseconds from confirmed back to idle, for actions that can repeat */
@@ -67,8 +77,8 @@ interface SwipeToConfirmContextValue {
   position: number | 'end'
   startDrag: (clientX: number) => void
   drag: (clientX: number) => void
-  endDrag: (cancelled: boolean) => void
-  confirm: () => void
+  endDrag: (event: React.PointerEvent, cancelled: boolean) => void
+  confirm: (event: React.SyntheticEvent) => void
 }
 
 const SwipeToConfirmContext = React.createContext<SwipeToConfirmContextValue | null>(null)
@@ -98,10 +108,10 @@ export function SwipeToConfirm({
   ref,
   ...props
 }: SwipeToConfirmProps) {
-  const [uncontrolledStatus, setUncontrolledStatus] = React.useState(defaultStatus)
-  const status = statusProp ?? uncontrolledStatus
+  const [status, setStatus] = useControllableState(statusProp, defaultStatus, onStatusChange)
 
-  const trackRef = React.useRef<HTMLDivElement | null>(null)
+  const trackRef = React.useRef<HTMLDivElement>(null)
+  const mergedRef = useMergedRefs(trackRef, ref)
   const thumbRef = React.useRef<HTMLElement>(null)
   const labelId = React.useId()
   const rtl = useDirection() === 'rtl'
@@ -114,14 +124,6 @@ export function SwipeToConfirm({
   const finished = status === 'pending' || status === 'confirmed'
   const locked = disabled || finished
 
-  const setStatus = React.useCallback(
-    (next: SwipeToConfirmStatus) => {
-      setUncontrolledStatus(next)
-      onStatusChange?.(next)
-    },
-    [onStatusChange],
-  )
-
   // A pending result must not land after unmount
   React.useEffect(
     () => () => {
@@ -132,22 +134,26 @@ export function SwipeToConfirm({
 
   React.useEffect(() => {
     if (status !== 'confirmed' || resetAfter === undefined) return
-    const timer = window.setTimeout(() => setStatus('idle'), resetAfter)
+    const timer = window.setTimeout(
+      () => setStatus('idle', createChangeEventDetails('none')),
+      resetAfter,
+    )
     return () => window.clearTimeout(timer)
   }, [status, resetAfter, setStatus])
 
-  async function confirm() {
+  async function confirm(reason: 'drag' | 'keyboard', event: React.SyntheticEvent) {
     if (locked) return
+    const update = (next: SwipeToConfirmStatus) => setStatus(next, createChangeEventDetails(reason, event))
     const run = ++runRef.current
     try {
       const result = onConfirm?.()
       if (result instanceof Promise) {
-        setStatus('pending')
+        update('pending')
         await result
       }
-      if (runRef.current === run) setStatus('confirmed')
+      if (runRef.current === run) update('confirmed')
     } catch {
-      if (runRef.current === run) setStatus('error')
+      if (runRef.current === run) update('error')
     }
   }
 
@@ -174,7 +180,7 @@ export function SwipeToConfirm({
       const moved = (clientX - gesture.startX) * (rtl ? -1 : 1)
       setOffset(Math.min(Math.max(moved, 0), gesture.travel))
     },
-    endDrag(cancelled) {
+    endDrag(event, cancelled) {
       const gesture = gestureRef.current
       if (!gesture) return
       gestureRef.current = null
@@ -182,20 +188,16 @@ export function SwipeToConfirm({
       setOffset(0)
       if (!cancelled && gesture.travel > 0 && offset >= gesture.travel * threshold) {
         navigator.vibrate?.(10)
-        void confirm()
+        void confirm('drag', event)
       }
     },
-    confirm: () => void confirm(),
+    confirm: (event) => void confirm('keyboard', event),
   }
 
   return (
     <SwipeToConfirmContext.Provider value={context}>
       <div
-        ref={(node) => {
-          trackRef.current = node
-          if (typeof ref === 'function') ref(node)
-          else if (ref) ref.current = node
-        }}
+        ref={mergedRef}
         data-slot="swipe-to-confirm"
         data-status={status}
         data-variant={variant}
@@ -304,9 +306,10 @@ export interface SwipeToConfirmThumbProps
 }
 
 /** Round button to drag, or to press with Enter or Space. */
-export function SwipeToConfirmThumb({ className, children, ...props }: SwipeToConfirmThumbProps) {
+export function SwipeToConfirmThumb({ className, children, ref, ...props }: SwipeToConfirmThumbProps) {
   const { status, variant, disabled, locked, dragging, rtl, labelId, thumbRef, position, ...swipe } =
     useSwipeToConfirm()
+  const mergedRef = useMergedRefs(thumbRef, ref)
 
   return (
     <div
@@ -320,33 +323,37 @@ export function SwipeToConfirmThumb({ className, children, ...props }: SwipeToCo
       }}
     >
       <BaseButton
-        ref={thumbRef}
+        ref={mergedRef}
         data-slot="swipe-to-confirm-thumb"
         disabled={locked}
         // Keeps focus on the thumb while the action runs
         focusableWhenDisabled={!disabled}
         aria-labelledby={labelId}
         aria-busy={status === 'pending' || undefined}
-        onClick={(event) => {
-          // Pointer clicks have a detail of 1 or more: a tap must not confirm, the keyboard and screen readers may
-          if (event.detail === 0) swipe.confirm()
-        }}
-        onPointerDown={(event) => {
-          if (locked || event.button !== 0) return
-          event.currentTarget.setPointerCapture(event.pointerId)
-          swipe.startDrag(event.clientX)
-        }}
-        onPointerMove={(event) => swipe.drag(event.clientX)}
-        onPointerUp={() => swipe.endDrag(false)}
-        onPointerCancel={() => swipe.endDrag(true)}
-        onLostPointerCapture={() => swipe.endDrag(true)}
         className={cn(
           'pointer-events-auto flex size-(--swipe-thumb) cursor-grab touch-none items-center justify-center rounded-full bg-glaze-raised shadow-glaze-knob outline-none active:cursor-grabbing',
           'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2 data-disabled:cursor-default',
           THUMB_ICON_VARIANT[variant],
           className,
         )}
-        {...props}
+        {...mergeProps<typeof BaseButton>(
+          {
+            onClick(event) {
+              // Pointer clicks have a detail of 1 or more: a tap must not confirm, the keyboard and screen readers may
+              if (event.detail === 0) swipe.confirm(event)
+            },
+            onPointerDown(event) {
+              if (locked || event.button !== 0) return
+              event.currentTarget.setPointerCapture(event.pointerId)
+              swipe.startDrag(event.clientX)
+            },
+            onPointerMove: (event) => swipe.drag(event.clientX),
+            onPointerUp: (event) => swipe.endDrag(event, false),
+            onPointerCancel: (event) => swipe.endDrag(event, true),
+            onLostPointerCapture: (event) => swipe.endDrag(event, true),
+          },
+          props,
+        )}
       >
         {getContent(children, dragging ? 'idle' : status, ICONS)}
       </BaseButton>

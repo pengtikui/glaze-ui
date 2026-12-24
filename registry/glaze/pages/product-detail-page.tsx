@@ -19,17 +19,17 @@ import {
 import { Button } from '@/components/ui/button'
 import { CountBadge } from '@/components/ui/count-badge'
 import { Drawer, DrawerBody, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Grid } from '@/components/ui/grid'
 import { useToast } from '@/components/ui/toast'
 import type { Hue } from '@/lib/tokens'
 
 const BAG_PRICE = 459
 
-function colorsOf(icon: FeatureIconProps['icon'], colors: { name: string; hue: Hue }[]): ProductColor[] {
+function colorsOf(icon: React.ReactNode, colors: { name: string; hue: Hue }[]): ProductColor[] {
   return colors.map((color) => ({
     ...color,
-    media: <FeatureIcon icon={icon} hue={color.hue} surface="none" size={104} />,
+    media: <FeatureIcon hue={color.hue} surface="none" className="size-26">{icon}</FeatureIcon>,
   }))
 }
 
@@ -39,7 +39,7 @@ const RELATED = [
     name: '保温随行杯 500ml',
     price: 129,
     rating: { score: 4.8, count: '3,120' },
-    colors: colorsOf(CupSodaIcon, [
+    colors: colorsOf(<CupSodaIcon />, [
       { name: '雾蓝', hue: 'sky' },
       { name: '杏色', hue: 'peach' },
     ]),
@@ -50,7 +50,7 @@ const RELATED = [
     price: 159,
     originalPrice: '¥199',
     rating: { score: 4.6, count: '842' },
-    colors: colorsOf(LaptopIcon, [
+    colors: colorsOf(<LaptopIcon />, [
       { name: '丁香', hue: 'lilac' },
       { name: '苔绿', hue: 'mint' },
     ]),
@@ -60,7 +60,7 @@ const RELATED = [
     name: '三折防风晴雨伞',
     price: 89,
     rating: { score: 4.7, count: '5,407' },
-    colors: colorsOf(UmbrellaIcon, [
+    colors: colorsOf(<UmbrellaIcon />, [
       { name: '陶土', hue: 'peach' },
       { name: '雾蓝', hue: 'sky' },
       { name: '柠黄', hue: 'lemon' },
@@ -71,7 +71,7 @@ const RELATED = [
     name: '帆布收纳笔袋',
     price: 49,
     rating: { score: 4.9, count: '1,986' },
-    colors: colorsOf(PencilCaseIcon, [
+    colors: colorsOf(<PencilCaseIcon />, [
       { name: '苔绿', hue: 'mint' },
       { name: '玫瑰', hue: 'rose' },
     ]),

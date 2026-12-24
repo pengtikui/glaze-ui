@@ -437,7 +437,7 @@ export function CommerceProductCatalogBlock({
       {filteredProducts.length === 0 ? (
         <Tile tone="white" size="f" className="p-6">
           <EmptyState size="md">
-            <EmptyStateIcon icon={PackageIcon} hue="periwinkle" />
+            <EmptyStateIcon hue="periwinkle"><PackageIcon /></EmptyStateIcon>
             <EmptyStateTitle>没有匹配的商品</EmptyStateTitle>
             <EmptyStateDescription>调整关键词或库存筛选条件后再查看。</EmptyStateDescription>
             <EmptyStateActions>
@@ -479,7 +479,7 @@ export function CommerceProductCatalogBlock({
 
                 <div className="flex items-start gap-3">
                   <ItemIcon hue={product.categoryHue} size="md">
-                    <Package size={18} weight="duotone" />
+                    <Package weight="duotone" />
                   </ItemIcon>
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[15px] font-bold text-glaze-n900">
@@ -498,7 +498,7 @@ export function CommerceProductCatalogBlock({
                     <div className="text-[11px] font-medium text-glaze-n600">售价（点击修改）</div>
                     <InlineEdit
                       value={String(product.price)}
-                      onValueCommit={(val) => handlePriceCommit(product, val)}
+                      onValueCommitted={(val) => handlePriceCommit(product, val)}
                       className="mt-0.5"
                     >
                       <InlineEditPreview className="px-1.5 py-0.5 font-glaze-display text-[20px] font-bold text-glaze-n900 tabular-nums">
@@ -573,7 +573,7 @@ export function CommerceProductCatalogBlock({
                     <TableCell>
                       <div className="flex items-center gap-2.5">
                         <ItemIcon hue={product.categoryHue} size="sm">
-                          <Package size={15} weight="duotone" />
+                          <Package weight="duotone" />
                         </ItemIcon>
                         <div className="min-w-0">
                           <div className="truncate font-semibold text-glaze-n900">
@@ -593,7 +593,7 @@ export function CommerceProductCatalogBlock({
                     <TableCell>
                       <InlineEdit
                         value={String(product.price)}
-                        onValueCommit={(val) => handlePriceCommit(product, val)}
+                        onValueCommitted={(val) => handlePriceCommit(product, val)}
                       >
                         <InlineEditPreview className="font-glaze-mono font-bold tabular-nums">
                           {formatPrice(product.price)}

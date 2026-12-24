@@ -24,8 +24,8 @@ import WalletIcon from 'kubai-icons-react/icons/wallet'
 import WalletLine from 'kubai-icons-react/line/icons/wallet'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 
-<FeatureIcon icon={WalletIcon} hue="mint" />
-<FeatureIcon icon={WalletLine} hue="mint" variant="line-duo" strokeWidth={1.5} />
+<FeatureIcon hue="mint"><WalletIcon /></FeatureIcon>
+<FeatureIcon hue="mint"><WalletLine variant="line-duo" strokeWidth={1.5} /></FeatureIcon>
 ```
 
 ## Kubai icon names (1558)

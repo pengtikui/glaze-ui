@@ -9,7 +9,7 @@ import RiceBowlIcon from 'kubai-icons-react/icons/rice-bowl'
 import TeapotIcon from 'kubai-icons-react/icons/teapot'
 import { Button } from '@/components/ui/button'
 import { CountBadge } from '@/components/ui/count-badge'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
@@ -44,7 +44,7 @@ export interface FoodDish {
   price: number
   /** Short label such as a bestseller mark */
   tag?: string
-  icon: FeatureIconProps['icon']
+  icon: React.ReactNode
   hue: Hue
   soldOut?: boolean
 }
@@ -54,18 +54,18 @@ const DEFAULT_CATEGORIES: FoodCategory[] = [
     id: 'staple',
     label: '主食',
     dishes: [
-      { id: 'beef-noodles', name: '清汤牛肉面', note: '牛腱、白萝卜、香菜', price: 32, tag: '招牌', icon: NoodlesIcon, hue: 'peach' },
-      { id: 'rice', name: '菌菇拌饭', note: '杏鲍菇、溏心蛋', price: 28, icon: RiceBowlIcon, hue: 'lemon' },
-      { id: 'pancake', name: '葱油饼', note: '两张', price: 12, icon: PancakeIcon, hue: 'coral' },
+      { id: 'beef-noodles', name: '清汤牛肉面', note: '牛腱、白萝卜、香菜', price: 32, tag: '招牌', icon: <NoodlesIcon />, hue: 'peach' },
+      { id: 'rice', name: '菌菇拌饭', note: '杏鲍菇、溏心蛋', price: 28, icon: <RiceBowlIcon />, hue: 'lemon' },
+      { id: 'pancake', name: '葱油饼', note: '两张', price: 12, icon: <PancakeIcon />, hue: 'coral' },
     ],
   },
   {
     id: 'drink',
     label: '饮品',
     dishes: [
-      { id: 'tea', name: '桂花乌龙', note: '热，一壶', price: 26, icon: TeapotIcon, hue: 'mint' },
-      { id: 'soda', name: '青柠气泡水', note: '少冰', price: 16, icon: CupSodaIcon, hue: 'aqua' },
-      { id: 'coffee', name: '燕麦拿铁', note: '热', price: 24, icon: CoffeeIcon, hue: 'peach', soldOut: true },
+      { id: 'tea', name: '桂花乌龙', note: '热，一壶', price: 26, icon: <TeapotIcon />, hue: 'mint' },
+      { id: 'soda', name: '青柠气泡水', note: '少冰', price: 16, icon: <CupSodaIcon />, hue: 'aqua' },
+      { id: 'coffee', name: '燕麦拿铁', note: '热', price: 24, icon: <CoffeeIcon />, hue: 'peach', soldOut: true },
     ],
   },
 ]
@@ -147,7 +147,7 @@ export function CommerceFoodMenuBlock({
           <ul className="m-0 flex min-w-0 flex-1 list-none flex-col gap-4 p-0" role="tabpanel">
             {category.dishes.map((dish) => (
               <li key={dish.id} className={cn('flex items-center gap-3 sm:gap-4', dish.soldOut && 'opacity-55')}>
-                <FeatureIcon icon={dish.icon} hue={dish.hue} size={36} className="size-14 sm:size-18" />
+                <FeatureIcon hue={dish.hue} className="size-14 rounded-inner sm:size-18">{dish.icon}</FeatureIcon>
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className="flex flex-wrap items-center gap-x-2">
                     <span className="text-base font-semibold">{dish.name}</span>

@@ -4,7 +4,7 @@ import { cn } from 'cn'
 import MicVocalIcon from 'kubai-icons-react/icons/mic-vocal'
 import { Avatar, AvatarFallback, AvatarGroup } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile } from '@/components/ui/tile'
 import type { Hue } from '@/lib/tokens'
 
@@ -14,7 +14,7 @@ export interface LifeEventRegistrationBlockProps
   /** Formatted date and time */
   date?: string
   location?: string
-  icon?: FeatureIconProps['icon']
+  icon?: React.ReactNode
   agenda?: EventAgendaItem[]
   tickets?: EventTicketType[]
   /** People who are going */
@@ -70,7 +70,7 @@ export function LifeEventRegistrationBlock({
   title = '城市更新分享会',
   date = '10 月 25 日 周日 14:00–17:30',
   location = '上海 · 杨浦滨江 3 号仓库',
-  icon = MicVocalIcon,
+  icon = <MicVocalIcon />,
   agenda = DEFAULT_AGENDA,
   tickets = DEFAULT_TICKETS,
   attendees = DEFAULT_ATTENDEES,
@@ -116,7 +116,7 @@ export function LifeEventRegistrationBlock({
               </span>
             </span>
           </div>
-          <FeatureIcon icon={icon} hue="peach" surface="none" size={112} />
+          <FeatureIcon hue="peach" surface="none" className="size-28">{icon}</FeatureIcon>
         </div>
         <ol className="m-0 flex list-none flex-col px-3 pb-2">
           {agenda.map((item) => (

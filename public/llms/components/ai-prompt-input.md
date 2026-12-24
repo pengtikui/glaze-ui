@@ -11,8 +11,8 @@ npx shadcn@latest add @glaze/ai-prompt-input
 - **Registry JSON**: `/r/ai-prompt-input.json`
 - **Import Path**: `@/components/ui/ai-prompt-input`
 - **Exports**: `AiPromptInput`, `AiPromptInputAttachments`, `AiPromptInputAttachment`, `AiPromptInputTextarea`, `AiPromptInputToolbar`, `AiPromptInputTools`, `AiPromptInputAction`, `AiPromptInputSubmit`, `AiPromptInputFooter`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- **Registry Dependencies**: `@glaze/controllable`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
 ## When to Use & Alternatives
 
@@ -33,11 +33,10 @@ npx shadcn@latest add @glaze/ai-prompt-input
 
 ### AiPromptInput
 
-Extends: `Omit<React.ComponentProps<'form'>, 'onSubmit'>`
+Extends: `React.ComponentProps<'form'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `onSubmit?` | `(event: React.FormEvent<HTMLFormElement>) => void` | — | Default submission is already prevented, so the page won't reload |
 | `surface?` | `'white' \| 'soft'` | `'white'` | white for the page background, soft inside a white card |
 
 ### AiPromptInputAttachments
@@ -132,6 +131,7 @@ Inherits standard Base UI / HTML element props.
 
 ```tsx
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import {
   ArrowUp,
   FileText,
@@ -142,14 +142,14 @@ import {
   X,
 } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { useMergedRefs } from '@/lib/controllable'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export type AiPromptInputStatus = 'ready' | 'submitted' | 'streaming' | 'error'
 
-export interface AiPromptInputProps extends Omit<React.ComponentProps<'form'>, 'onSubmit'> {
-  /** Default submission is already prevented, so the page won't reload */
-  onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void
+/** The page never reloads on submit: the default submission is prevented for you. */
+export interface AiPromptInputProps extends React.ComponentProps<'form'> {
   /** white for the page background, soft inside a white card */
   surface?: 'white' | 'soft'
 }
@@ -189,7 +189,6 @@ const ATTACHMENT_HUE: Record<Hue, string> = {
 }
 
 export function AiPromptInput({
-  onSubmit,
   surface = 'white',
   className,
   ...props
@@ -198,16 +197,12 @@ export function AiPromptInput({
     <form
       data-slot="ai-prompt-input"
       data-surface={surface}
-      onSubmit={(e) => {
-        e.preventDefault()
-        onSubmit?.(e)
-      }}
       className={cn(
         'flex w-full flex-col gap-2 rounded-tile p-3 transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:ring-2 focus-within:ring-glaze-accent-500',
         surface === 'white' ? 'bg-glaze-n0' : 'bg-glaze-n25 focus-within:bg-glaze-n0',
         className,
       )}
-      {...props}
+      {...mergeProps<'form'>({ onSubmit: (event) => event.preventDefault() }, props)}
     />
   )
 }
@@ -291,21 +286,12 @@ export function AiPromptInputTextarea({
   maxRows = 6,
   rows = 1,
   className,
-  onKeyDown,
-  onChange,
   value,
   placeholder = '输入消息…',
   ...props
 }: AiPromptInputTextareaProps) {
-  const innerRef = React.useRef<HTMLTextAreaElement | null>(null)
-  const setRefs = React.useCallback(
-    (node: HTMLTextAreaElement | null) => {
-      innerRef.current = node
-      if (typeof ref === 'function') ref(node)
-      else if (ref) ref.current = node
-    },
-    [ref],
-  )
+  const innerRef = React.useRef<HTMLTextAreaElement>(null)
+  const mergedRef = useMergedRefs(innerRef, ref)
 
   const resize = React.useCallback(() => {
     const el = innerRef.current
@@ -323,28 +309,27 @@ export function AiPromptInputTextarea({
   return (
     <textarea
       data-slot="ai-prompt-input-textarea"
-      ref={setRefs}
+      ref={mergedRef}
       rows={rows}
       value={value}
       placeholder={placeholder}
-      onChange={(e) => {
-        resize()
-        onChange?.(e)
-      }}
-      onKeyDown={(e) => {
-        // First, so a menu can take Enter for its highlighted item
-        onKeyDown?.(e)
-        if (e.defaultPrevented) return
-        if (submitOnEnter && e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-          e.preventDefault()
-          e.currentTarget.form?.requestSubmit()
-        }
-      }}
       className={cn(
         'w-full resize-none border-0 bg-transparent px-2.5 py-1.5 text-sm leading-5.5 text-glaze-n900 outline-none placeholder:text-glaze-n500',
         className,
       )}
-      {...props}
+      {...mergeProps<'textarea'>(
+        {
+          onChange: resize,
+          onKeyDown(event) {
+            // A menu open over the textarea takes Enter for its highlighted item
+            if (event.defaultPrevented || !submitOnEnter) return
+            if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
+            event.preventDefault()
+            event.currentTarget.form?.requestSubmit()
+          },
+        },
+        props,
+      )}
     />
   )
 }
@@ -415,7 +400,6 @@ export function AiPromptInputSubmit({
   onStop,
   disabled,
   className,
-  onClick,
   children,
   ...props
 }: AiPromptInputSubmitProps) {
@@ -429,14 +413,6 @@ export function AiPromptInputSubmit({
       type={isRunning ? 'button' : 'submit'}
       disabled={!isRunning && disabled}
       aria-label={isRunning ? '停止生成' : '发送消息'}
-      onClick={(e) => {
-        if (isRunning && onStop) {
-          e.preventDefault()
-          onStop()
-          return
-        }
-        onClick?.(e)
-      }}
       className={cn(
         'inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none disabled:pointer-events-none disabled:opacity-40',
         PRESS_CLASS,
@@ -447,7 +423,7 @@ export function AiPromptInputSubmit({
           'bg-glaze-inverse text-glaze-on-inverse hover:bg-glaze-inverse-hover',
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>({ onClick: isRunning && onStop ? () => onStop() : undefined }, props)}
     >
       {children ??
         (isRunning ? (

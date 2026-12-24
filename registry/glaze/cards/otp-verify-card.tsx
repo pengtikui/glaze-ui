@@ -43,7 +43,7 @@ export function OtpVerifyCard({
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <ItemIcon hue={iconHue} size="sm">
-            <ShieldCheck size={18} weight="fill" />
+            <ShieldCheck weight="fill" />
           </ItemIcon>
           <div className="flex flex-col">
             <span className="font-glaze-display text-[17px] font-semibold">{title}</span>

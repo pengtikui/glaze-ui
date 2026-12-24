@@ -2,11 +2,11 @@ import * as React from 'react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import {
+  NumberField,
   NumberFieldDecrement,
   NumberFieldGroup,
   NumberFieldIncrement,
   NumberFieldInput,
-  NumberFieldRoot,
 } from '@/components/ui/number-field'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
@@ -79,13 +79,13 @@ export function CartSummaryCard({
                   {[item.variant, money(item.price)].filter(Boolean).join(' · ')}
                 </span>
               </span>
-              <NumberFieldRoot value={item.quantity} min={0} max={99} onValueChange={(v) => setQuantity(item.id, v ?? 1)}>
+              <NumberField value={item.quantity} min={0} max={99} onValueChange={(v) => setQuantity(item.id, v ?? 1)}>
                 <NumberFieldGroup className="h-8 p-0.5" surface={theme.id === 'white' ? 'soft' : 'white'}>
                   <NumberFieldDecrement className="size-7" aria-label={`减少 ${item.name}`} />
                   <NumberFieldInput className="w-8 min-w-8 text-sm" aria-label={`${item.name} 数量`} />
                   <NumberFieldIncrement className="size-7" aria-label={`增加 ${item.name}`} />
                 </NumberFieldGroup>
-              </NumberFieldRoot>
+              </NumberField>
             </li>
           ))}
         </ul>

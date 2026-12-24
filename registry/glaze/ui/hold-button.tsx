@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { Check } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { PRESS_CLASS } from '@/lib/motion'
@@ -47,12 +48,6 @@ export function HoldButton({
   disabled,
   className,
   children = '长按确认',
-  onPointerDown,
-  onPointerUp,
-  onPointerLeave,
-  onPointerCancel,
-  onKeyDown,
-  onKeyUp,
   ...props
 }: HoldButtonProps) {
   const [holding, setHolding] = React.useState(false)
@@ -116,35 +111,6 @@ export function HoldButton({
       data-confirmed={confirmed ? '' : undefined}
       data-variant={variant}
       disabled={disabled}
-      onPointerDown={(e) => {
-        if (e.button === 0) startHold()
-        onPointerDown?.(e)
-      }}
-      onPointerUp={(e) => {
-        cancelHold()
-        onPointerUp?.(e)
-      }}
-      onPointerLeave={(e) => {
-        cancelHold()
-        onPointerLeave?.(e)
-      }}
-      onPointerCancel={(e) => {
-        cancelHold()
-        onPointerCancel?.(e)
-      }}
-      onKeyDown={(e) => {
-        if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
-          e.preventDefault()
-          startHold()
-        }
-        onKeyDown?.(e)
-      }}
-      onKeyUp={(e) => {
-        if (e.key === ' ' || e.key === 'Enter') {
-          cancelHold()
-        }
-        onKeyUp?.(e)
-      }}
       className={cn(
         'relative inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full font-medium whitespace-nowrap select-none outline-none',
         PRESS_CLASS,
@@ -154,7 +120,25 @@ export function HoldButton({
         BASE_VARIANT[variant],
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>(
+        {
+          onPointerDown(event) {
+            if (event.button === 0) startHold()
+          },
+          onPointerUp: cancelHold,
+          onPointerLeave: cancelHold,
+          onPointerCancel: cancelHold,
+          onKeyDown(event) {
+            if ((event.key !== ' ' && event.key !== 'Enter') || event.repeat) return
+            event.preventDefault()
+            startHold()
+          },
+          onKeyUp(event) {
+            if (event.key === ' ' || event.key === 'Enter') cancelHold()
+          },
+        },
+        props,
+      )}
     >
       <span className="relative z-0 inline-flex items-center gap-1.5">{activeContent}</span>
 

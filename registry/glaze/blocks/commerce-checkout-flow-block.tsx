@@ -290,7 +290,7 @@ export function CommerceCheckoutFlowBlock({
         {...props}
       >
         <Tile size="f" tone="white" className="items-center gap-5 py-10 text-center">
-          <FeatureIcon icon={CheckIcon} hue="mint" surface="tinted" size="lg" />
+          <FeatureIcon hue="mint" surface="tinted" size="xl"><CheckIcon /></FeatureIcon>
           <div className="flex flex-col items-center gap-1.5">
             <StatusPill status="normal" size="sm">支付成功</StatusPill>
             <h2 className="m-0 font-glaze-display text-[24px] font-bold text-glaze-n900">
@@ -383,7 +383,7 @@ export function CommerceCheckoutFlowBlock({
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-3">
                       <ItemIcon hue={item.hue} size="md">
-                        <ShoppingBag size={18} weight="duotone" />
+                        <ShoppingBag weight="duotone" />
                       </ItemIcon>
                       <div className="min-w-0">
                         <div className="truncate text-[14px] font-semibold text-glaze-n900">

@@ -13,7 +13,7 @@ npx shadcn@latest add @glaze/phone-field
 - **Exports**: `formatPhoneNumber`, `formatPhoneNumberIntl`, `isPossiblePhoneNumber`, `isValidPhoneNumber`, `parsePhoneNumber`, `PhoneField`, `PhoneFieldCountry`, `PhoneFieldInput`
 - **Base UI Primitive**: `@base-ui/react/combobox` ([Base UI Docs](https://base-ui.com/react/components/combobox))
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`, `react-phone-number-input`
-- **Registry Dependencies**: `@glaze/combobox`, `@glaze/formatted-input`, `@glaze/input`, `@glaze/style`
+- **Registry Dependencies**: `@glaze/combobox`, `@glaze/controllable`, `@glaze/formatted-input`, `@glaze/input`, `@glaze/style`
 
 ## When to Use & Alternatives
 
@@ -146,7 +146,8 @@ import {
   type InputSize,
   type InputSurface,
 } from '@/components/ui/input'
-import { mergeRefs, ValueInput } from '@/lib/formatted-input'
+import { useMergedRefs } from '@/lib/controllable'
+import { ValueInput } from '@/lib/formatted-input'
 
 export {
   formatPhoneNumber,
@@ -241,9 +242,10 @@ interface PhoneShellProps extends InputGroupProps {
 /** Shows the parts instead of the two elements that react-phone-number-input puts in its container. */
 function PhoneShell({ children: [country, input], parts, carrier, size = 'md', ...props }: PhoneShellProps) {
   const shellRef = React.useRef<HTMLDivElement>(null)
+  const mergedRef = useMergedRefs(shellRef, props.ref)
   return (
     <PhoneFieldContext.Provider value={{ country: country.props, input, shellRef, size }}>
-      <InputGroup data-slot="phone-field" size={size} {...props} ref={mergeRefs(shellRef, props.ref)}>
+      <InputGroup data-slot="phone-field" size={size} {...props} ref={mergedRef}>
         {parts ?? (
           <>
             <PhoneFieldCountry />
@@ -356,14 +358,12 @@ export function PhoneFieldCountry({
       <ComboboxTrigger
         data-slot="phone-field-country"
         aria-label={selected ? `国家和地区：${selected.label}` : '选择国家和地区'}
-        onFocus={onFocus}
-        onBlur={onBlur}
         className={cn(
           'flex w-auto shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2 text-sm text-glaze-n700 transition-colors duration-150 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-not-allowed',
           size === 'sm' ? 'h-6' : 'h-7',
           className,
         )}
-        {...props}
+        {...mergeProps<typeof ComboboxTrigger>({ onFocus, onBlur }, props)}
       >
         {children ?? (
           <>
@@ -417,11 +417,12 @@ export interface PhoneFieldInputProps
 /** Text input for the number itself. */
 export function PhoneFieldInput({ className, ref, ...props }: PhoneFieldInputProps) {
   const { input } = usePhoneField()
+  const mergedRef = useMergedRefs(input.props.ref, ref)
   return React.cloneElement(input, {
     placeholder: '手机号',
     autoComplete: 'tel',
     ...mergeProps<'input'>(input.props, props),
-    ref: ref ? mergeRefs(input.props.ref, ref) : input.props.ref,
+    ref: mergedRef,
     'data-slot': 'input-group-control',
     className: cn(INPUT_GROUP_CONTROL, className),
   } as React.ComponentProps<'input'>)

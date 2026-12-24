@@ -283,9 +283,9 @@ export function AuthOnboardingWizardBlock({
       </div>
 
       <Tile size="f" tone="white" className="min-h-0 p-5">
-        <Stepper activeStep={completed ? STEP_LABELS.length : step} hue="periwinkle">
+        <Stepper value={completed ? STEP_LABELS.length : step} hue="periwinkle">
           {STEP_LABELS.map((label, idx) => (
-            <StepperItem key={label} step={idx}>
+            <StepperItem key={label} value={idx}>
               <StepperSeparator />
               <StepperIndicator />
               <StepperContent>

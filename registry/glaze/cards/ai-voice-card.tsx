@@ -3,6 +3,10 @@ import { Microphone, MicrophoneSlash } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
   AiVoiceBar,
+  AiVoiceBarDuration,
+  AiVoiceBarLabel,
+  AiVoiceBarStop,
+  AiVoiceBarWaveform,
   AiVoiceCaption,
   AiVoiceOrb,
   type AiVoiceState,
@@ -152,14 +156,17 @@ export function AiVoiceCard({
 
           <AiVoiceBar
             state={currentState}
-            duration={duration}
             hue={hue}
-            onStop={isMuted ? undefined : () => setVoiceState('idle')}
             className="w-fit max-w-full"
             style={
               !theme.dark && theme.id !== 'white' ? { backgroundColor: glass(0.65) } : undefined
             }
-          />
+          >
+            <AiVoiceBarLabel />
+            <AiVoiceBarWaveform />
+            {duration && <AiVoiceBarDuration>{duration}</AiVoiceBarDuration>}
+            {!isMuted && <AiVoiceBarStop onClick={() => setVoiceState('idle')} />}
+          </AiVoiceBar>
         </div>
       </div>
     </Tile>

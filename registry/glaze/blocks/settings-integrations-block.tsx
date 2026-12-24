@@ -17,7 +17,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import {
@@ -82,7 +82,7 @@ export interface IntegrationItem {
   /** Optional social/dev platform brand badge ID */
   platform?: SocialPlatformId
   /** Custom Glaze icon (used when platform is not set) */
-  icon?: FeatureIconProps['icon']
+  icon?: React.ReactNode
   /** Initial settings */
   config: IntegrationConfigValues
 }
@@ -180,7 +180,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     hue: 'mint',
     enabled: true,
     lastSynced: '6 分钟前',
-    icon: CreditCardIcon,
+    icon: <CreditCardIcon />,
     config: {
       endpoint: 'https://api.stripe.com/v1',
       token: 'rk_live_51Q9m20a',
@@ -196,7 +196,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     hue: 'lilac',
     enabled: true,
     lastSynced: '1 分钟前',
-    icon: ChartBarIcon,
+    icon: <ChartBarIcon />,
     config: {
       endpoint: 'https://api.datadoghq.com/api/v2',
       token: 'dd_app_82c91e30',
@@ -228,7 +228,7 @@ const DEFAULT_INTEGRATIONS: IntegrationItem[] = [
     hue: 'peach',
     enabled: false,
     lastSynced: '未同步',
-    icon: CloudServerIcon,
+    icon: <CloudServerIcon />,
     config: {
       endpoint: 'https://api.cloudflare.com/client/v4',
       token: '',
@@ -402,12 +402,7 @@ export function SettingsIntegrationsBlock({
                       {item.platform ? (
                         <SocialPlatformBadge platform={item.platform} size="lg" />
                       ) : (
-                        <FeatureIcon
-                          icon={item.icon ?? PlugIcon}
-                          hue={item.hue}
-                          surface="tinted"
-                          size="md"
-                        />
+                        <FeatureIcon hue={item.hue} surface="tinted">{item.icon ?? <PlugIcon />}</FeatureIcon>
                       )}
                       <Switch
                         size="sm"

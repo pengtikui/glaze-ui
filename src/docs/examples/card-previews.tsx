@@ -570,7 +570,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                     tone="lilac"
                     title="接口文档"
                     subtitle="42 个接口 · 昨天更新"
-                    icon={FileTextIcon}
+                    icon={<FileTextIcon />}
                     onClick={() => toast({ title: '已打开接口文档', status: 'info' })}
                   />
   ),
@@ -593,7 +593,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                     description={demoSwitch ? '已启用 · 03:00' : '已暂停'}
                     checked={demoSwitch}
                     onCheckedChange={setDemoSwitch}
-                    icon={DatabaseIcon}
+                    icon={<DatabaseIcon />}
                     iconHue="mint"
                   />
   ),
@@ -681,14 +681,14 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
                     title="常用应用"
                     summary="8 个"
                     apps={[
-                      { id: '1', name: '文档', icon: FileTextIcon, hue: 'sky' },
-                      { id: '2', name: '代码', icon: CodeIcon, hue: 'periwinkle' },
-                      { id: '3', name: '看板', icon: KanbanIcon, hue: 'mint' },
-                      { id: '4', name: '监控', icon: ActivityIcon, hue: 'peach', count: 2 },
-                      { id: '5', name: '设计', icon: PenToolIcon, hue: 'lilac' },
-                      { id: '6', name: '相册', icon: ImagesIcon, hue: 'rose' },
-                      { id: '7', name: '终端', icon: TerminalIcon, hue: 'aqua' },
-                      { id: '8', name: '安全', icon: ShieldIcon, hue: 'lemon' },
+                      { id: '1', name: '文档', icon: <FileTextIcon />, hue: 'sky' },
+                      { id: '2', name: '代码', icon: <CodeIcon />, hue: 'periwinkle' },
+                      { id: '3', name: '看板', icon: <KanbanIcon />, hue: 'mint' },
+                      { id: '4', name: '监控', icon: <ActivityIcon />, hue: 'peach', count: 2 },
+                      { id: '5', name: '设计', icon: <PenToolIcon />, hue: 'lilac' },
+                      { id: '6', name: '相册', icon: <ImagesIcon />, hue: 'rose' },
+                      { id: '7', name: '终端', icon: <TerminalIcon />, hue: 'aqua' },
+                      { id: '8', name: '安全', icon: <ShieldIcon />, hue: 'lemon' },
                     ]}
                   />
   ),
@@ -2929,7 +2929,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
   'course-progress-card': ({ toast }) => (
     <CourseProgressCard
       course="统计学入门"
-      icon={<FeatureIcon icon={ChartLineIcon} surface="soft" />}
+      icon={<FeatureIcon surface="soft"><ChartLineIcon /></FeatureIcon>}
       chapters={[
         { title: '数据的分布', progress: 100 },
         { title: '概率基础', progress: 100 },
@@ -3021,7 +3021,7 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       title="公寓贷款"
       icon={
         <ItemIcon>
-          <House size={20} weight="fill" />
+          <House weight="fill" />
         </ItemIcon>
       }
       terms="等额本息 · 年利率 3.25%"
@@ -3089,9 +3089,9 @@ export const CARD_PREVIEW_RENDERERS: CardPreviewRenderers = {
       originalPrice="¥1,099"
       rating={{ score: 4.8, count: '2,304' }}
       colors={[
-        { name: '雾蓝', hue: 'sky', media: <FeatureIcon icon={HeadphonesIcon} hue="sky" surface="none" size={104} /> },
-        { name: '杏色', hue: 'peach', media: <FeatureIcon icon={HeadphonesIcon} hue="peach" surface="none" size={104} /> },
-        { name: '豆绿', hue: 'mint', media: <FeatureIcon icon={HeadphonesIcon} hue="mint" surface="none" size={104} /> },
+        { name: '雾蓝', hue: 'sky', media: <FeatureIcon hue="sky" surface="none" className="size-26"><HeadphonesIcon /></FeatureIcon> },
+        { name: '杏色', hue: 'peach', media: <FeatureIcon hue="peach" surface="none" className="size-26"><HeadphonesIcon /></FeatureIcon> },
+        { name: '豆绿', hue: 'mint', media: <FeatureIcon hue="mint" surface="none" className="size-26"><HeadphonesIcon /></FeatureIcon> },
       ]}
       onAddToCart={(color) => toast({ title: `已加入购物车：${color.name}`, status: 'normal' })}
     />

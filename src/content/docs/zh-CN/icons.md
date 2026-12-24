@@ -53,10 +53,12 @@ import { ItemIcon } from '@/components/ui/item-icon'
 export function Example() {
   return (
     <div className="flex items-center gap-3">
-      <FeatureIcon icon={WalletIcon} hue="peach" size="lg" />
+      <FeatureIcon hue="peach" size="xl">
+        <WalletIcon />
+      </FeatureIcon>
 
       <ItemIcon hue="mint" size="sm">
-        <ShieldCheck size={16} weight="duotone" />
+        <ShieldCheck weight="duotone" />
       </ItemIcon>
 
       <Button>
@@ -70,7 +72,7 @@ export function Example() {
 
 ## 展示图标
 
-`FeatureIcon` 接收 Kubai 的图标组件，颜色、尺寸和动效都由它设置，明暗主题自动适配。每个图标单独导入：
+图标写在 `FeatureIcon` 里面，颜色和尺寸由外层决定，明暗主题自动适配；`variant`、`trigger` 这类设置写在图标自己身上。每个图标单独导入：
 
 ```tsx
 import BellIcon from 'kubai-icons-react/icons/bell'
@@ -79,7 +81,7 @@ import BellPlusIcon from 'kubai-icons-react/icons/bell-plus' // 带角标的版�
 
 ### 三种样式
 
-Kubai 的图标有三种样式，导入路径决定用哪一种，传给 `FeatureIcon` 的写法一样：
+Kubai 的图标有三种样式，导入路径决定用哪一种，放进 `FeatureIcon` 的写法一样：
 
 | | 立体 | 双色 | 线性 |
 | --- | --- | --- | --- |
@@ -94,42 +96,45 @@ import WalletIcon from 'kubai-icons-react/icons/wallet'
 import WalletDuotone from 'kubai-icons-react/duotone/icons/wallet'
 import WalletLine from 'kubai-icons-react/line/icons/wallet'
 
-<FeatureIcon icon={WalletIcon} hue="peach" />
-<FeatureIcon icon={WalletDuotone} hue="peach" />
-<FeatureIcon icon={WalletLine} hue="peach" variant="line-duo" strokeWidth={1.5} />
+<FeatureIcon hue="peach"><WalletIcon /></FeatureIcon>
+<FeatureIcon hue="peach"><WalletDuotone /></FeatureIcon>
+<FeatureIcon hue="peach"><WalletLine variant="line-duo" strokeWidth={1.5} /></FeatureIcon>
 ```
 
 **一个页面只用一种样式。** 不是每个图标都有三种样式，在[图标页](/zh-CN/icons?set=kubai)点开图标就能看到它有哪几种。
 
 ### 动作
 
-有底色时，鼠标移到底色上就会播放动作；没有底色时移到图标上播放。整张卡片悬停时播放，传受控的 `hover`：
+有底色时，鼠标移到底色上就会播放动作；没有底色时移到图标上播放。要在整张卡片悬停时播放，给卡片加 `data-kubai-trigger`，图标写 `trigger="parent"`：
 
 ```tsx
-const [hover, setHover] = React.useState(false)
-
-<Tile onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
-  <FeatureIcon icon={BellIcon} hue="lilac" hover={hover} />
+<Tile data-kubai-trigger="">
+  <FeatureIcon hue="lilac"><BellIcon trigger="parent" /></FeatureIcon>
 </Tile>
 
-<FeatureIcon icon={BellIcon} trigger="none" />   {/* 关闭动作 */}
+{/* 由状态控制 */}
+<FeatureIcon hue="lilac"><BellIcon hover={active} /></FeatureIcon>
+
+{/* 关闭动作 */}
+<FeatureIcon><BellIcon trigger="none" /></FeatureIcon>
 ```
 
 系统开启「减少动态效果」时直接切到停留姿态。
 
 ### 其他来源
 
-Kubai 里没有的图标，传单色图标元素或一两个字：
+Kubai 里没有的图标，放单色图标或一两个字：
 
 ```tsx
-<FeatureIcon icon={<CloudCheck weight="duotone" />} hue="aqua" />
-<FeatureIcon icon={<RiWechatFill />} hue="mint" />
-<FeatureIcon icon="林" hue="rose" />
+<FeatureIcon hue="aqua"><CloudCheck weight="duotone" /></FeatureIcon>
+<FeatureIcon hue="mint"><RiWechatFill /></FeatureIcon>
+<FeatureIcon hue="rose">林</FeatureIcon>
 ```
 
 ## 注意
 
 - 展示图标不放进按钮、菜单和表格，也不缩到 `24px` 以下。
 - 一张卡片最多一个展示图标，其余位置用界面图标。
+- 两个组件的 `size` 用同一套档位：`sm` 32px、`md` 40px，`FeatureIcon` 还有 `lg` 48px、`xl` 64px、`2xl` 80px。图标跟着变，不用另写 `size`。
 - 两个组件的颜色都跟随 `hue`，放进柔彩或深色 `<Tile>` 里会自动调整对比度。
 - Remix Icon 的许可证不允许拿它的图标另做图标库或当作商标。

@@ -406,7 +406,7 @@ export function TopologyNodeIcon({
       className={cn('shrink-0', className)}
       {...props}
     >
-      {children ?? <TopologyKindIcon kind={kind} size={compact ? 16 : 18} />}
+      {children ?? <TopologyKindIcon kind={kind} />}
     </ItemIcon>
   )
 }

@@ -39,7 +39,6 @@ import { StatusCard } from '@/components/cards/status-card'
 import { SwitchCard } from '@/components/cards/switch-card'
 import { TreemapCard } from '@/components/cards/treemap-card'
 import { Button } from '@/components/ui/button'
-import type { FeatureIconProps } from '@/components/ui/feature-icon'
 import {
   Dialog,
   DialogBody,
@@ -137,16 +136,16 @@ export function HomelabDemoPage() {
   const [newHue, setNewHue] = React.useState<Hue>('aqua')
 
   const [services, setServices] = React.useState<
-    { id: string; name: string; icon: FeatureIconProps['icon']; hue: Hue; count?: number; url: string }[]
+    { id: string; name: string; icon: React.ReactNode; hue: Hue; count?: number; url: string }[]
   >([
-    { id: 'dsm', name: '群晖 NAS', icon: HardDriveIcon, hue: 'accent', url: '10.10.10.20:5000' },
-    { id: 'owrt', name: 'OpenWrt', icon: RouterIcon, hue: 'accent', url: '10.10.10.1' },
-    { id: 'graf', name: 'Grafana', icon: ActivityIcon, hue: 'accent', count: 1, url: '10.10.10.32:3000' },
-    { id: 'ha', name: '智能家居', icon: HomeIcon, hue: 'accent', url: '10.10.10.35:8123' },
-    { id: 'immich', name: '家庭相册', icon: ImagesIcon, hue: 'accent', url: '10.10.10.20:2283' },
-    { id: 'jelly', name: '影音库', icon: FilmIcon, hue: 'accent', url: '10.10.10.20:8096' },
-    { id: 'pve', name: 'Proxmox', icon: ServerIcon, hue: 'accent', url: '10.10.10.10:8006' },
-    { id: 'adg', name: 'AdGuard', icon: ShieldIcon, hue: 'accent', url: '10.10.10.1:3001' },
+    { id: 'dsm', name: '群晖 NAS', icon: <HardDriveIcon />, hue: 'accent', url: '10.10.10.20:5000' },
+    { id: 'owrt', name: 'OpenWrt', icon: <RouterIcon />, hue: 'accent', url: '10.10.10.1' },
+    { id: 'graf', name: 'Grafana', icon: <ActivityIcon />, hue: 'accent', count: 1, url: '10.10.10.32:3000' },
+    { id: 'ha', name: '智能家居', icon: <HomeIcon />, hue: 'accent', url: '10.10.10.35:8123' },
+    { id: 'immich', name: '家庭相册', icon: <ImagesIcon />, hue: 'accent', url: '10.10.10.20:2283' },
+    { id: 'jelly', name: '影音库', icon: <FilmIcon />, hue: 'accent', url: '10.10.10.20:8096' },
+    { id: 'pve', name: 'Proxmox', icon: <ServerIcon />, hue: 'accent', url: '10.10.10.10:8006' },
+    { id: 'adg', name: 'AdGuard', icon: <ShieldIcon />, hue: 'accent', url: '10.10.10.1:3001' },
   ])
 
   const handleAddService = (e: React.FormEvent) => {
@@ -340,7 +339,7 @@ export function HomelabDemoPage() {
           description={autoBackup ? '每日 03:00 自动执行' : '已暂停'}
           checked={autoBackup}
           onCheckedChange={setAutoBackup}
-          icon={DatabaseIcon}
+          icon={<DatabaseIcon />}
           iconHue="accent"
         />
         <SwitchCard
@@ -349,7 +348,7 @@ export function HomelabDemoPage() {
           description={dnsGuard ? '拦截率 24.6%' : '已关闭'}
           checked={dnsGuard}
           onCheckedChange={setDnsGuard}
-          icon={ShieldIcon}
+          icon={<ShieldIcon />}
           iconHue="accent"
         />
 
@@ -379,7 +378,7 @@ export function HomelabDemoPage() {
           tone="accent"
           title="查看 VLAN 拓扑"
           subtitle="4 个子网"
-          icon={NetworkIcon}
+          icon={<NetworkIcon />}
           onClick={() => toast({ title: 'VLAN 拓扑正常', description: '4 个子网路由表无冲突', status: 'normal' })}
         />
         <SslCertExpiryCard

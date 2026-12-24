@@ -1,7 +1,8 @@
+import * as React from 'react'
 import TriangleAlertIcon from 'kubai-icons-react/icons/triangle-alert'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
@@ -10,7 +11,7 @@ export interface AlertBannerCardProps extends CardTileProps {
   description?: string
   actionLabel: string
   onAction?: () => void
-  icon?: FeatureIconProps['icon']
+  icon?: React.ReactNode
   tone?: TileTone
 }
 
@@ -33,7 +34,7 @@ export function AlertBannerCard({
       tone={tone}
       className={cn('flex-row items-center gap-5 sm:gap-6 px-7', className)}
      data-slot="alert-banner-card" {...props}>
-      <FeatureIcon icon={icon ?? TriangleAlertIcon} hue={iconHue} surface="solid" size="xl" />
+      <FeatureIcon hue={iconHue} surface="solid" size="2xl">{icon ?? <TriangleAlertIcon />}</FeatureIcon>
       <span className="flex-1 min-w-0 flex flex-col gap-1.5">
         <span className="font-glaze-display text-[22px] leading-7 font-semibold">
           {title}

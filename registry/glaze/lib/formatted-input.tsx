@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { Input as BaseInput } from '@base-ui/react/input'
 import { mergeProps } from '@base-ui/react/merge-props'
+import { useMergedRefs } from '@/lib/controllable'
 
 type BaseInputProps = React.ComponentProps<typeof BaseInput>
 
@@ -139,16 +140,6 @@ export function ValueInput({
   )
 }
 
-/** Points several refs at the same element. */
-export function mergeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
-  return (node: T | null) => {
-    for (const ref of refs) {
-      if (typeof ref === 'function') ref(node)
-      else if (ref) ref.current = node
-    }
-  }
-}
-
 interface TextFormat {
   /** Reduces what was typed or pasted to the characters that count */
   parse: (text: string) => string
@@ -168,6 +159,7 @@ export function FormattedControl({ control, parse, format, ref, ...props }: Form
   // An input method needs its own unfinished text left alone
   const [composition, setComposition] = React.useState<string | null>(null)
   const { inputProps, value, setValue, invalid } = control
+  const mergedRef = useMergedRefs(inputProps.ref, ref)
 
   function commit(input: HTMLInputElement, inputType?: string) {
     const caret = input.selectionStart ?? input.value.length
@@ -194,7 +186,7 @@ export function FormattedControl({ control, parse, format, ref, ...props }: Form
     <input
       {...mergeProps<'input'>(inputProps, props)}
       {...(invalid && { 'data-invalid': '', 'aria-invalid': true })}
-      ref={mergeRefs(inputProps.ref, ref)}
+      ref={mergedRef}
       value={composition ?? format(value)}
       onChange={(event) => {
         const native = event.nativeEvent as InputEvent

@@ -1,18 +1,35 @@
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { Check, PencilSimple, X } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import {
+  createChangeEventDetails,
+  createCommitEventDetails,
+  useControllableState,
+  useMergedRefs,
+  type ChangeEventDetails,
+  type CommitEventDetails,
+} from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
+
+type CommitReason = 'keyboard' | 'input-blur' | 'trigger-press'
+export type InlineEditCommitEventDetails = CommitEventDetails<CommitReason>
+/** `trigger-press` from the preview and the save button, `close-press` from the cancel button */
+export type InlineEditEditingChangeEventDetails = ChangeEventDetails<CommitReason | 'close-press' | 'escape-key'>
 
 export interface InlineEditProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
   /** Current text value (controlled) */
   value?: string
   /** Initial text value (uncontrolled) */
   defaultValue?: string
-  /** Called after saving is confirmed */
-  onValueCommit?: (value: string) => void
+  /** Called with the new text when it is saved */
+  onValueCommitted?: (value: string, eventDetails: InlineEditCommitEventDetails) => void
   /** Whether it is in edit mode (controlled) */
   editing?: boolean
-  onEditingChange?: (editing: boolean) => void
+  /** Whether it starts in edit mode (uncontrolled) */
+  defaultEditing?: boolean
+  /** Called when editing starts or ends */
+  onEditingChange?: (editing: boolean, eventDetails: InlineEditEditingChangeEventDetails) => void
   /** Placeholder text when empty */
   placeholder?: string
   /** Saves on blur; otherwise reverts */
@@ -27,9 +44,9 @@ interface InlineEditContextValue {
   editing: boolean
   disabled: boolean
   placeholder: string
-  startEditing: () => void
-  commit: () => void
-  cancel: () => void
+  startEditing: (event: React.SyntheticEvent) => void
+  commit: (reason: CommitReason, event: React.SyntheticEvent) => void
+  cancel: (reason: 'escape-key' | 'input-blur' | 'close-press', event: React.SyntheticEvent) => void
   submitOnBlur: boolean
 }
 
@@ -44,8 +61,9 @@ function useInlineEditContext() {
 export function InlineEdit({
   value: controlledValue,
   defaultValue = '',
-  onValueCommit,
+  onValueCommitted,
   editing: controlledEditing,
+  defaultEditing = false,
   onEditingChange,
   placeholder = '点击编辑…',
   submitOnBlur = true,
@@ -54,41 +72,39 @@ export function InlineEdit({
   ...props
 }: InlineEditProps) {
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
-  const [uncontrolledEditing, setUncontrolledEditing] = React.useState(false)
+  const [editing, setEditing] = useControllableState(controlledEditing, defaultEditing, onEditingChange)
   const value = controlledValue !== undefined ? controlledValue : uncontrolledValue
-  const editing = controlledEditing !== undefined ? controlledEditing : uncontrolledEditing
   const [draft, setDraft] = React.useState(value)
 
   React.useEffect(() => {
     if (!editing) setDraft(value)
   }, [value, editing])
 
-  const setEditing = React.useCallback(
-    (next: boolean) => {
-      if (controlledEditing === undefined) setUncontrolledEditing(next)
-      onEditingChange?.(next)
+  const startEditing = React.useCallback<InlineEditContextValue['startEditing']>(
+    (event) => {
+      if (disabled) return
+      setDraft(value)
+      setEditing(true, createChangeEventDetails('trigger-press', event))
     },
-    [controlledEditing, onEditingChange],
+    [disabled, value, setEditing],
   )
 
-  const startEditing = React.useCallback(() => {
-    if (disabled) return
-    setDraft(value)
-    setEditing(true)
-  }, [disabled, value, setEditing])
+  const commit = React.useCallback<InlineEditContextValue['commit']>(
+    (reason, event) => {
+      const next = draft.trim() || value
+      setUncontrolledValue(next)
+      if (next !== value) onValueCommitted?.(next, createCommitEventDetails(reason, event))
+      setEditing(false, createChangeEventDetails(reason, event))
+    },
+    [draft, value, onValueCommitted, setEditing],
+  )
 
-  const commit = React.useCallback(() => {
-    const trimmed = draft.trim()
-    const next = trimmed || value
-    if (controlledValue === undefined) setUncontrolledValue(next)
-    if (next !== value) onValueCommit?.(next)
-    setEditing(false)
-  }, [draft, value, controlledValue, onValueCommit, setEditing])
-
-  const cancel = React.useCallback(() => {
-    setDraft(value)
-    setEditing(false)
-  }, [value, setEditing])
+  const cancel = React.useCallback<InlineEditContextValue['cancel']>(
+    (reason, event) => {
+      if (setEditing(false, createChangeEventDetails(reason, event))) setDraft(value)
+    },
+    [value, setEditing],
+  )
 
   const ctx = React.useMemo(
     () => ({
@@ -128,7 +144,6 @@ export function InlineEditPreview({
   showIcon = true,
   className,
   children,
-  onClick,
   ...props
 }: InlineEditPreviewProps) {
   const { value, editing, disabled, placeholder, startEditing } = useInlineEditContext()
@@ -139,15 +154,11 @@ export function InlineEditPreview({
       type="button"
       data-slot="inline-edit-preview"
       disabled={disabled}
-      onClick={(e) => {
-        startEditing()
-        onClick?.(e)
-      }}
       className={cn(
         'group inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-item px-2 py-1 text-left transition-colors outline-none hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:pointer-events-none disabled:opacity-50',
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>({ onClick: startEditing }, props)}
     >
       <span className={cn('truncate', !value && 'text-glaze-n500')}>
         {children ?? (value || placeholder)}
@@ -165,18 +176,18 @@ export function InlineEditPreview({
 
 export function InlineEditInput({
   className,
-  onKeyDown,
-  onBlur,
+  ref,
   ...props
 }: Omit<React.ComponentProps<'input'>, 'value' | 'onChange'>) {
   const { draft, setDraft, editing, placeholder, commit, cancel, submitOnBlur } =
     useInlineEditContext()
-  const ref = React.useRef<HTMLInputElement>(null)
+  const inputRef = React.useRef<HTMLInputElement>(null)
+  const mergedRef = useMergedRefs(inputRef, ref)
 
   React.useEffect(() => {
     if (editing) {
-      ref.current?.focus()
-      ref.current?.select()
+      inputRef.current?.focus()
+      inputRef.current?.select()
     }
   }, [editing])
 
@@ -184,41 +195,42 @@ export function InlineEditInput({
 
   return (
     <input
-      ref={ref}
+      ref={mergedRef}
       type="text"
       data-slot="inline-edit-input"
       value={draft}
       placeholder={placeholder}
       onChange={(e) => setDraft(e.target.value)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
-          e.preventDefault()
-          commit()
-        } else if (e.key === 'Escape') {
-          e.preventDefault()
-          cancel()
-        }
-        onKeyDown?.(e)
-      }}
-      onBlur={(e) => {
-        const next = e.relatedTarget as HTMLElement | null
-        if (!next?.closest('[data-slot="inline-edit-controls"]')) {
-          if (submitOnBlur) commit()
-          else cancel()
-        }
-        onBlur?.(e)
-      }}
       className={cn(
         'min-w-28 rounded-item bg-glaze-n0 px-2 py-1 text-inherit font-inherit ring-2 ring-inset ring-glaze-accent-500 outline-none',
         className,
       )}
-      {...props}
+      {...mergeProps<'input'>(
+        {
+          onKeyDown(event) {
+            if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+              event.preventDefault()
+              commit('keyboard', event)
+            } else if (event.key === 'Escape') {
+              event.preventDefault()
+              cancel('escape-key', event)
+            }
+          },
+          onBlur(event) {
+            if (event.relatedTarget?.closest('[data-slot="inline-edit-controls"]')) return
+            if (submitOnBlur) commit('input-blur', event)
+            else cancel('input-blur', event)
+          },
+        },
+        props,
+      )}
     />
   )
 }
 
-export function InlineEditControls({ className, ...props }: React.ComponentProps<'div'>) {
-  const { editing, commit, cancel } = useInlineEditContext()
+/** Buttons shown while editing. Holds save and cancel when children is omitted. */
+export function InlineEditControls({ className, children, ...props }: React.ComponentProps<'div'>) {
+  const { editing } = useInlineEditContext()
   if (!editing) return null
 
   return (
@@ -227,30 +239,62 @@ export function InlineEditControls({ className, ...props }: React.ComponentProps
       className={cn('inline-flex shrink-0 items-center gap-1', className)}
       {...props}
     >
-      <button
-        type="button"
-        aria-label="保存"
-        onMouseDown={(e) => e.preventDefault()}
-        onClick={commit}
-        className={cn(
-          'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-inverse text-glaze-on-inverse outline-none hover:bg-glaze-inverse-hover',
-          PRESS_CLASS,
-        )}
-      >
-        <Check size={13} weight="bold" />
-      </button>
-      <button
-        type="button"
-        aria-label="取消"
-        onMouseDown={(e) => e.preventDefault()}
-        onClick={cancel}
-        className={cn(
-          'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 outline-none hover:bg-glaze-n100',
-          PRESS_CLASS,
-        )}
-      >
-        <X size={13} weight="bold" />
-      </button>
+      {children ?? (
+        <>
+          <InlineEditSubmit />
+          <InlineEditCancel />
+        </>
+      )}
     </div>
+  )
+}
+
+const CONTROL_CLASS = cn(
+  'glaze-hit-area [--glaze-hit-size:32px] inline-flex size-7 cursor-pointer items-center justify-center rounded-full glaze-focus',
+  PRESS_CLASS,
+)
+
+/** Keeps focus in the input, so a press does not save on blur first. */
+const keepFocus = (event: React.MouseEvent) => event.preventDefault()
+
+/** Saves the text. */
+export function InlineEditSubmit({ className, children, ...props }: React.ComponentProps<'button'>) {
+  const { commit } = useInlineEditContext()
+  return (
+    <button
+      type="button"
+      data-slot="inline-edit-submit"
+      aria-label="保存"
+      className={cn(
+        CONTROL_CLASS,
+        'bg-glaze-inverse text-glaze-on-inverse hover:bg-glaze-inverse-hover',
+        className,
+      )}
+      {...mergeProps<'button'>(
+        { onMouseDown: keepFocus, onClick: (event) => commit('trigger-press', event) },
+        props,
+      )}
+    >
+      {children ?? <Check size={13} weight="bold" />}
+    </button>
+  )
+}
+
+/** Puts the old text back. */
+export function InlineEditCancel({ className, children, ...props }: React.ComponentProps<'button'>) {
+  const { cancel } = useInlineEditContext()
+  return (
+    <button
+      type="button"
+      data-slot="inline-edit-cancel"
+      aria-label="取消"
+      className={cn(CONTROL_CLASS, 'bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100', className)}
+      {...mergeProps<'button'>(
+        { onMouseDown: keepFocus, onClick: (event) => cancel('close-press', event) },
+        props,
+      )}
+    >
+      {children ?? <X size={13} weight="bold" />}
+    </button>
   )
 }

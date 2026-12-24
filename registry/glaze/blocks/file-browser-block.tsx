@@ -230,15 +230,15 @@ export function FileBrowserBlock({
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <TreeView
-              selectedId={folder}
-              onSelectedChange={setFolder}
-              defaultExpandedIds={['all']}
+              value={folder}
+              onValueChange={setFolder}
+              defaultExpanded={['all']}
             >
-              <TreeViewItem id="all" branch>
+              <TreeViewItem value="all" branch>
                 <TreeViewItemTrigger>{title}</TreeViewItemTrigger>
                 <TreeViewItemContent>
                   {folders.map((item) => (
-                    <TreeViewItem key={item.id} id={item.id}>
+                    <TreeViewItem key={item.id} value={item.id}>
                       <TreeViewItemTrigger>{item.label}</TreeViewItemTrigger>
                     </TreeViewItem>
                   ))}
@@ -250,7 +250,7 @@ export function FileBrowserBlock({
           <div className="pb-12 lg:col-span-9">
             {filtered.length === 0 ? (
               <EmptyState size="sm" surface="soft">
-                <EmptyStateIcon icon={FolderIcon} hue="sky" />
+                <EmptyStateIcon hue="sky"><FolderIcon /></EmptyStateIcon>
                 <EmptyStateTitle>没有匹配的文件</EmptyStateTitle>
                 <EmptyStateDescription>换个关键词或切换目录查看</EmptyStateDescription>
               </EmptyState>

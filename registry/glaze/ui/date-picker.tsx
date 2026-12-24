@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { format, startOfDay } from 'date-fns'
 import type { PropsBase } from 'react-day-picker'
 import { CalendarBlank, CaretDown, X } from '@phosphor-icons/react'
@@ -11,10 +12,12 @@ import {
   type Matcher,
 } from '@/components/ui/calendar'
 import { PopoverContent, PopoverTrigger, type PopoverContentProps } from '@/components/ui/popover'
+import { createChangeEventDetails, useMergedRefs } from '@/lib/controllable'
 import {
   DatePickerRoot,
   DateRangePickerRoot,
   useDatePicker,
+  type DatePickerChangeEventDetails,
   type DatePickerRootProps,
   type DateRangePickerRootProps,
   type DateUnit,
@@ -157,13 +160,10 @@ export function DatePickerValue({
 export function DatePickerContent({ align = 'start', className, ref, ...props }: PopoverContentProps) {
   const { unit } = useDatePicker()
   const contentRef = React.useRef<HTMLDivElement>(null)
+  const mergedRef = useMergedRefs(contentRef, ref)
   return (
     <PopoverContent
-      ref={(node) => {
-        contentRef.current = node
-        if (typeof ref === 'function') ref(node)
-        else if (ref) ref.current = node
-      }}
+      ref={mergedRef}
       data-slot={`${unit.slot}-content`}
       align={align}
       // Arrow keys work right away: focus lands on the selected date, not on the month buttons
@@ -217,11 +217,19 @@ export function DatePickerCalendar({
         {...shared}
         mode="range"
         selected={range ?? undefined}
-        onSelect={(_, date) => pick(date)}
+        onSelect={(_, date, __, event) => pick(date, event)}
       />
     )
   }
-  return <Calendar {...shared} mode="single" required selected={range?.from} onSelect={pick} />
+  return (
+    <Calendar
+      {...shared}
+      mode="single"
+      required
+      selected={range?.from}
+      onSelect={(date, _, __, event) => pick(date, event)}
+    />
+  )
 }
 
 /** Row of shortcuts under the calendar. */
@@ -247,7 +255,6 @@ export function DatePickerPreset({
   value,
   closeOnClick = true,
   className,
-  onClick,
   ...props
 }: DatePickerPresetProps) {
   const { unit, setValue, close } = useDatePicker()
@@ -256,17 +263,19 @@ export function DatePickerPreset({
     <button
       type="button"
       data-slot={`${unit.slot}-preset`}
-      onClick={(event) => {
-        onClick?.(event)
-        setValue(value)
-        if (closeOnClick) close()
-      }}
       className={cn(
         'inline-flex h-7 cursor-pointer items-center rounded-full bg-glaze-n50 px-3 text-xs font-medium text-glaze-n700 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>(
+        {
+          onClick(event) {
+            if (setValue(value, createChangeEventDetails('item-press', event)) && closeOnClick) close()
+          },
+        },
+        props,
+      )}
     />
   )
 }
@@ -274,7 +283,6 @@ export function DatePickerPreset({
 /** Empties the picker. Only there while something is selected. */
 export function DatePickerClear({
   className,
-  onClick,
   children,
   ...props
 }: React.ComponentProps<'button'>) {
@@ -286,17 +294,20 @@ export function DatePickerClear({
       type="button"
       data-slot={`${unit.slot}-clear`}
       aria-label="清除日期"
-      onClick={(event) => {
-        event.stopPropagation()
-        onClick?.(event)
-        setValue(null)
-      }}
       className={cn(
         'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium text-glaze-n600 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>(
+        {
+          onClick(event) {
+            event.stopPropagation()
+            setValue(null, createChangeEventDetails('clear-press', event))
+          },
+        },
+        props,
+      )}
     >
       {children ?? (
         <>
@@ -308,4 +319,4 @@ export function DatePickerClear({
   )
 }
 
-export type { DateRange }
+export type { DatePickerChangeEventDetails, DateRange }

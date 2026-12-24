@@ -41,7 +41,7 @@ export function ObjectDetailCard({
     <Tile size={size} tone={tone} data-slot="object-detail-card" className={className} {...props}>
       <div className="flex items-center gap-3">
         <ItemIcon hue={iconHue} size="md" className="w-10 h-10 rounded-item">
-          {icon ?? <Cube size={20} />}
+          {icon ?? <Cube />}
         </ItemIcon>
         <span className="flex-1 min-w-0 flex flex-col gap-0.5">
           <span className="text-[17px] font-bold truncate">{name}</span>

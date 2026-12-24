@@ -8,7 +8,7 @@ import ShieldUserIcon from 'kubai-icons-react/icons/shield-user'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { EmptyState, EmptyStateActions, EmptyStateIcon, EmptyStateTitle } from '@/components/ui/empty-state'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { Tile } from '@/components/ui/tile'
 import type { Hue } from '@/lib/tokens'
@@ -27,7 +27,7 @@ export interface SocialHelpCenterBlockProps
 export interface HelpTopic {
   id: string
   label: string
-  icon: FeatureIconProps['icon']
+  icon: React.ReactNode
   hue: Hue
 }
 
@@ -40,9 +40,9 @@ export interface HelpQuestion {
 }
 
 const DEFAULT_TOPICS: HelpTopic[] = [
-  { id: 'order', label: '订单与配送', icon: PackageIcon, hue: 'sky' },
-  { id: 'payment', label: '付款与退款', icon: CreditCardIcon, hue: 'mint' },
-  { id: 'account', label: '账户与隐私', icon: ShieldUserIcon, hue: 'lilac' },
+  { id: 'order', label: '订单与配送', icon: <PackageIcon />, hue: 'sky' },
+  { id: 'payment', label: '付款与退款', icon: <CreditCardIcon />, hue: 'mint' },
+  { id: 'account', label: '账户与隐私', icon: <ShieldUserIcon />, hue: 'lilac' },
 ]
 
 const DEFAULT_QUESTIONS: HelpQuestion[] = [
@@ -107,7 +107,7 @@ export function SocialHelpCenterBlock({
               className="cursor-pointer rounded-tile text-left outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
             >
               <Tile tone={active ? item.hue : 'white'} interactive className="min-h-0 flex-row items-center justify-start gap-4 p-4">
-                <FeatureIcon icon={item.icon} hue={item.hue} />
+                <FeatureIcon hue={item.hue}>{item.icon}</FeatureIcon>
                 <span className="flex min-w-0 flex-col">
                   <span className="truncate text-base font-semibold">{item.label}</span>
                   <span className="text-sm text-(--tile-soft)">
@@ -157,7 +157,7 @@ export function SocialHelpCenterBlock({
           </Accordion>
         ) : (
           <EmptyState size="sm">
-            <EmptyStateIcon icon={LifebuoyIcon} hue="periwinkle" />
+            <EmptyStateIcon hue="periwinkle"><LifebuoyIcon /></EmptyStateIcon>
             <EmptyStateTitle>没有相关问题</EmptyStateTitle>
             <EmptyStateActions>
               <Button onClick={onContact}>联系客服</Button>

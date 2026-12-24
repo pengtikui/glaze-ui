@@ -192,7 +192,7 @@ export function LandingPage() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <Tile className="justify-start gap-6 lg:col-span-2 lg:flex-row lg:items-stretch">
               <div className="flex flex-col gap-4 lg:w-2/5">
-                <FeatureIcon icon={StoreIcon} surface="tinted" />
+                <FeatureIcon surface="tinted"><StoreIcon /></FeatureIcon>
                 <h3 className="m-0 text-xl font-semibold">跟着客流排人</h3>
                 <p className="m-0 text-base leading-relaxed text-glaze-n700">
                   读取收银流水，按小时预测客流，提示哪一段缺人、哪一段多人。
@@ -215,7 +215,7 @@ export function LandingPage() {
               />
             </Tile>
             <Tile tone="accent" className="gap-6">
-              <FeatureIcon icon={CalendarCheckIcon} surface="tinted" />
+              <FeatureIcon surface="tinted"><CalendarCheckIcon /></FeatureIcon>
               <div className="relative flex flex-col gap-2">
                 {SWAP.map((shift) => (
                   <span key={shift.name} className="flex items-center gap-3 rounded-inner bg-glaze-n0/70 px-4 py-3">
@@ -238,7 +238,7 @@ export function LandingPage() {
               </div>
             </Tile>
             <Tile className="gap-6">
-              <FeatureIcon icon={CoinsIcon} surface="tinted" />
+              <FeatureIcon surface="tinted"><CoinsIcon /></FeatureIcon>
               <div className="flex flex-col gap-3">
                 <h3 className="m-0 text-xl font-semibold">工时直接变工资表</h3>
                 <p className="m-0 text-base leading-relaxed text-glaze-n700">

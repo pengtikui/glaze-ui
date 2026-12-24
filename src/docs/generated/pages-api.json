@@ -541,7 +541,6 @@
       "@glaze/disk-temp-card",
       "@glaze/distribution-bar-card",
       "@glaze/dot-matrix-card",
-      "@glaze/feature-icon",
       "@glaze/field",
       "@glaze/gauge-card",
       "@glaze/grid",

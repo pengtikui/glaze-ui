@@ -109,7 +109,7 @@ export function FileDropzoneCard({
 
         <FileUploadDropzone className="py-5" style={innerSurfaceStyle}>
           <ItemIcon hue="sky" size="md" onTone={theme.dark ? 'white' : tone}>
-            <CloudArrowUp size={20} weight="duotone" />
+            <CloudArrowUp weight="duotone" />
           </ItemIcon>
           <div className="flex flex-col gap-0.5">
             <span

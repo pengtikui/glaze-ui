@@ -25,63 +25,96 @@ export function Command({ surface = 'white', className, ...props }: CommandProps
   )
 }
 
-export interface CommandDialogProps
-  extends Omit<React.ComponentProps<typeof BaseDialog.Root>, 'children'> {
-  /** Title for screen readers, not displayed */
-  title?: string
-  /** Description for screen readers, not displayed */
-  description?: string
-  /** Close button in the top-right corner */
-  showCloseButton?: boolean
-  /** Goes on the dialog panel; change width, corner radius and background here */
-  className?: string
-  children?: React.ReactNode
+/** Command palette in a dialog; renders no DOM. Put `<Command>` inside CommandDialogContent. */
+export const CommandDialog = BaseDialog.Root
+
+export function CommandDialogTrigger(props: React.ComponentProps<typeof BaseDialog.Trigger>) {
+  return <BaseDialog.Trigger data-slot="command-dialog-trigger" {...props} />
 }
 
-/** Command palette inside a dialog; put `<Command>` inside. */
-export function CommandDialog({
-  title = '命令面板',
-  description = '搜索命令、页面或操作',
+export interface CommandDialogContentProps extends React.ComponentProps<typeof BaseDialog.Popup> {
+  /** Close button in the top-right corner */
+  showCloseButton?: boolean
+}
+
+/** The panel near the top of the window. Name it with a CommandDialogTitle. */
+export function CommandDialogContent({
   showCloseButton = true,
   className,
   children,
   ...props
-}: CommandDialogProps) {
+}: CommandDialogContentProps) {
   return (
-    <BaseDialog.Root {...props}>
-      <BaseDialog.Portal>
-        <BaseDialog.Backdrop
-          data-slot="command-dialog-overlay"
-          className="glaze-dialog-backdrop fixed inset-0 z-50 bg-glaze-scrim"
-        />
-        <BaseDialog.Viewport className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto px-4 pt-[12vh] pb-6">
-          <BaseDialog.Popup
-            data-slot="command-dialog"
-            className={cn(
-              'glaze-dialog-popup relative w-full max-w-[600px] overflow-hidden rounded-tile bg-glaze-n0 shadow-glaze-modal outline-none',
-              '[&_[data-slot=command]]:rounded-none [&_[data-slot=command]]:bg-transparent',
-              className,
-            )}
-          >
-            <BaseDialog.Title className="sr-only">{title}</BaseDialog.Title>
-            <BaseDialog.Description className="sr-only">{description}</BaseDialog.Description>
-            {showCloseButton && (
-              <BaseDialog.Close
-                data-slot="command-dialog-close"
-                aria-label="关闭"
-                className={cn(
-                  'glaze-hit-area absolute top-3 right-3.5 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
-                  PRESS_CLASS,
-                )}
-              >
-                <X size={14} weight="bold" />
-              </BaseDialog.Close>
-            )}
-            {children}
-          </BaseDialog.Popup>
-        </BaseDialog.Viewport>
-      </BaseDialog.Portal>
-    </BaseDialog.Root>
+    <BaseDialog.Portal>
+      <BaseDialog.Backdrop
+        data-slot="command-dialog-overlay"
+        className="glaze-dialog-backdrop fixed inset-0 z-50 bg-glaze-scrim"
+      />
+      <BaseDialog.Viewport className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto px-4 pt-[12vh] pb-6">
+        <BaseDialog.Popup
+          data-slot="command-dialog-content"
+          className={cn(
+            'glaze-dialog-popup relative w-full max-w-[600px] overflow-hidden rounded-tile bg-glaze-n0 shadow-glaze-modal outline-none',
+            '[&_[data-slot=command]]:rounded-none [&_[data-slot=command]]:bg-transparent',
+            className,
+          )}
+          {...props}
+        >
+          {showCloseButton && <CommandDialogClose />}
+          {children}
+        </BaseDialog.Popup>
+      </BaseDialog.Viewport>
+    </BaseDialog.Portal>
+  )
+}
+
+/** Name of the dialog for screen readers, not displayed. */
+export function CommandDialogTitle({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseDialog.Title>) {
+  return (
+    <BaseDialog.Title
+      data-slot="command-dialog-title"
+      className={cn('sr-only', className)}
+      {...props}
+    />
+  )
+}
+
+/** Description for screen readers, not displayed. */
+export function CommandDialogDescription({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseDialog.Description>) {
+  return (
+    <BaseDialog.Description
+      data-slot="command-dialog-description"
+      className={cn('sr-only', className)}
+      {...props}
+    />
+  )
+}
+
+/** The X in the corner. */
+export function CommandDialogClose({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof BaseDialog.Close>) {
+  return (
+    <BaseDialog.Close
+      data-slot="command-dialog-close"
+      aria-label="关闭"
+      className={cn(
+        'glaze-hit-area absolute top-3 right-3.5 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
+        PRESS_CLASS,
+        className,
+      )}
+      {...props}
+    >
+      {children ?? <X size={14} weight="bold" />}
+    </BaseDialog.Close>
   )
 }
 

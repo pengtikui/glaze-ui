@@ -19,10 +19,10 @@ export function FileListCard({
   ...props
 }: FileListCardProps) {
   const iconMap = {
-    doc: { icon: <FileText size={16} weight="duotone" />, hue: 'sky' as Hue },
-    pdf: { icon: <FilePdf size={16} weight="duotone" />, hue: 'coral' as Hue },
-    img: { icon: <FileImage size={16} weight="duotone" />, hue: 'lilac' as Hue },
-    code: { icon: <FileCode size={16} weight="duotone" />, hue: 'aqua' as Hue },
+    doc: { icon: <FileText weight="duotone" />, hue: 'sky' as Hue },
+    pdf: { icon: <FilePdf weight="duotone" />, hue: 'coral' as Hue },
+    img: { icon: <FileImage weight="duotone" />, hue: 'lilac' as Hue },
+    code: { icon: <FileCode weight="duotone" />, hue: 'aqua' as Hue },
   }
   return (
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="file-list-card" {...props}>

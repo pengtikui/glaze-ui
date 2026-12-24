@@ -1,7 +1,14 @@
 import * as React from 'react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
-import { NumberField } from '@/components/ui/number-field'
+import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldUnit,
+} from '@/components/ui/number-field'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
@@ -208,7 +215,6 @@ export function TradeTicketCard({
             </label>
             <NumberField
               id={priceId}
-              unit="元"
               value={orderPrice}
               onValueChange={(v) => setPrice(v ?? 0)}
               min={0}
@@ -216,7 +222,14 @@ export function TradeTicketCard({
               format={{ minimumFractionDigits: precision, maximumFractionDigits: precision }}
               disabled={type === 'market'}
               className={cn(type === 'market' && 'opacity-60')}
-            />
+            >
+              <NumberFieldGroup>
+                <NumberFieldDecrement />
+                <NumberFieldInput />
+                <NumberFieldUnit>元</NumberFieldUnit>
+                <NumberFieldIncrement />
+              </NumberFieldGroup>
+            </NumberField>
           </div>
           <div className="flex min-w-0 flex-col gap-1.5">
             <label
@@ -228,13 +241,19 @@ export function TradeTicketCard({
             </label>
             <NumberField
               id={quantityId}
-              unit="股"
               value={quantity}
               onValueChange={(v) => setQuantity(Math.max(0, Math.floor(v ?? 0)))}
               min={0}
               step={lot}
               format={{ maximumFractionDigits: 0 }}
-            />
+            >
+              <NumberFieldGroup>
+                <NumberFieldDecrement />
+                <NumberFieldInput />
+                <NumberFieldUnit>股</NumberFieldUnit>
+                <NumberFieldIncrement />
+              </NumberFieldGroup>
+            </NumberField>
           </div>
         </div>
 

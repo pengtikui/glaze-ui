@@ -857,7 +857,7 @@ export function HomeNetworkDemoPage() {
       {/* Workbench Header */}
       <header className="z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-2">
         <div className="flex min-w-0 items-center gap-3">
-          <FeatureIcon icon={HomeIcon} hue="accent" surface="solid" size={24} className="size-10 rounded-control" />
+          <FeatureIcon hue="accent" surface="solid" size="md"><HomeIcon /></FeatureIcon>
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
               家庭网络

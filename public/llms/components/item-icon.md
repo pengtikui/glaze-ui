@@ -32,14 +32,8 @@ Extends: `React.ComponentProps<'span'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `hue?` | `Hue \| 'neutral'` | `'accent'` | Color; switches to a translucent white background on dark cards |
-| `size?` | `'sm' \| 'md'` | `'md'` | Size: sm 32px, md 40px (backplate side) |
+| `size?` | `'sm' \| 'md'` | `'md'` | Side length: sm 32px, md 40px; the icon takes half of it, also when `className` sets another `size-*` |
 | `onTone?` | `TileTone` | — | Background of the enclosing card; reads the tone of the outer <Tile> by default |
-
-### Data Attributes (Base UI State)
-
-| Attribute | Description |
-| --- | --- |
-| `data-item-icon` | Marks the ItemIcon root container |
 
 ### CSS Variables
 
@@ -58,15 +52,15 @@ import { useTileTheme } from '@/components/ui/tile'
 export interface ItemIconProps extends React.ComponentProps<'span'> {
   /** Color; switches to a translucent white background on dark cards */
   hue?: Hue | 'neutral'
-  /** Size: sm 32px, md 40px (backplate side) */
+  /** Side length: sm 32px, md 40px; the icon takes half of it, also when `className` sets another `size-*` */
   size?: 'sm' | 'md'
   /** Background of the enclosing card; reads the tone of the outer <Tile> by default */
   onTone?: TileTone
 }
 
 /**
- * Small icon backplate for list rows and next to titles; holds a 14–20px Phosphor icon or one or two characters.
- * 14px corner radius by default; change it with `rounded-icon`, `rounded-full` etc. in `className`.
+ * Small icon backplate for list rows and next to titles; put a Phosphor icon or one or two characters in `children`.
+ * 10px corner radius by default; change it with `rounded-icon`, `rounded-full` etc. in `className`.
  * Use FeatureIcon for large icons such as card header icons and feature entries.
  */
 export function ItemIcon({
@@ -92,11 +86,9 @@ export function ItemIcon({
   return (
     <span
       data-slot="item-icon"
-      data-item-icon=""
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center rounded-control bg-(--item-icon-bg) text-(--item-icon-fg)',
-        size === 'sm' && 'h-8 w-8 text-base',
-        size === 'md' && 'h-10 w-10 text-base',
+        'relative inline-flex shrink-0 items-center justify-center rounded-control bg-(--item-icon-bg) text-base text-(--item-icon-fg) [&>svg]:size-1/2 [&>svg]:shrink-0',
+        size === 'sm' ? 'size-8' : 'size-10',
         className,
       )}
       style={{ '--item-icon-bg': bg, '--item-icon-fg': fg, ...style } as React.CSSProperties}

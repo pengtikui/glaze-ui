@@ -53,10 +53,12 @@ import { ItemIcon } from '@/components/ui/item-icon'
 export function Example() {
   return (
     <div className="flex items-center gap-3">
-      <FeatureIcon icon={WalletIcon} hue="peach" size="lg" />
+      <FeatureIcon hue="peach" size="xl">
+        <WalletIcon />
+      </FeatureIcon>
 
       <ItemIcon hue="mint" size="sm">
-        <ShieldCheck size={16} weight="duotone" />
+        <ShieldCheck weight="duotone" />
       </ItemIcon>
 
       <Button>
@@ -70,7 +72,7 @@ export function Example() {
 
 ## Feature Icons
 
-`FeatureIcon` takes a Kubai icon component and sets its color, size, and motion in both themes. Import icons one by one:
+Put the icon inside `FeatureIcon`, which sets its color and size in both themes. Settings such as `variant` and `trigger` go on the icon itself. Import icons one by one:
 
 ```tsx
 import BellIcon from 'kubai-icons-react/icons/bell'
@@ -94,42 +96,45 @@ import WalletIcon from 'kubai-icons-react/icons/wallet'
 import WalletDuotone from 'kubai-icons-react/duotone/icons/wallet'
 import WalletLine from 'kubai-icons-react/line/icons/wallet'
 
-<FeatureIcon icon={WalletIcon} hue="peach" />
-<FeatureIcon icon={WalletDuotone} hue="peach" />
-<FeatureIcon icon={WalletLine} hue="peach" variant="line-duo" strokeWidth={1.5} />
+<FeatureIcon hue="peach"><WalletIcon /></FeatureIcon>
+<FeatureIcon hue="peach"><WalletDuotone /></FeatureIcon>
+<FeatureIcon hue="peach"><WalletLine variant="line-duo" strokeWidth={1.5} /></FeatureIcon>
 ```
 
 **Use one style per page.** Not every icon comes in all three: open an icon on the [icons page](/en/icons?set=kubai) to see its styles.
 
 ### Motion
 
-With a backplate, hovering the backplate plays the motion; without one, hovering the icon does. To play it while a whole card is hovered, pass a controlled `hover`:
+With a backplate, hovering the backplate plays the motion; without one, hovering the icon does. To play it while a whole card is hovered, add `data-kubai-trigger` to the card and `trigger="parent"` to the icon:
 
 ```tsx
-const [hover, setHover] = React.useState(false)
-
-<Tile onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
-  <FeatureIcon icon={BellIcon} hue="lilac" hover={hover} />
+<Tile data-kubai-trigger="">
+  <FeatureIcon hue="lilac"><BellIcon trigger="parent" /></FeatureIcon>
 </Tile>
 
-<FeatureIcon icon={BellIcon} trigger="none" />   {/* No motion */}
+{/* Controlled by state */}
+<FeatureIcon hue="lilac"><BellIcon hover={active} /></FeatureIcon>
+
+{/* No motion */}
+<FeatureIcon><BellIcon trigger="none" /></FeatureIcon>
 ```
 
 With "reduce motion" on, the icon jumps straight to its hold pose.
 
 ### Other Sources
 
-When Kubai doesn't have the icon, pass a single-color icon element or one or two characters:
+When Kubai doesn't have the icon, use a single-color icon or one or two characters:
 
 ```tsx
-<FeatureIcon icon={<CloudCheck weight="duotone" />} hue="aqua" />
-<FeatureIcon icon={<RiWechatFill />} hue="mint" />
-<FeatureIcon icon="GL" hue="rose" />
+<FeatureIcon hue="aqua"><CloudCheck weight="duotone" /></FeatureIcon>
+<FeatureIcon hue="mint"><RiWechatFill /></FeatureIcon>
+<FeatureIcon hue="rose">GL</FeatureIcon>
 ```
 
 ## Notes
 
 - Keep feature icons out of buttons, menus, and tables, and never below `24px`.
 - One feature icon per card at most; use UI icons everywhere else.
+- Both components share one `size` scale: `sm` 32px and `md` 40px, plus `lg` 48px, `xl` 64px, and `2xl` 80px on `FeatureIcon`. The icon scales along, so it needs no `size` of its own.
 - Both components follow `hue` and adapt contrast inside pastel or dark `<Tile>` surfaces.
 - Remix Icon's license does not allow using its icons in another icon library or as a trademark.

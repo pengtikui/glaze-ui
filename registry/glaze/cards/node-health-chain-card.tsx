@@ -58,7 +58,7 @@ export function NodeHealthChainCard({
               }}
             >
               <ItemIcon hue={node.hue} size="sm">
-                <TopologyKindIcon kind={node.kind} size={16} />
+                <TopologyKindIcon kind={node.kind} />
               </ItemIcon>
               <div className="flex flex-col">
                 <span className="flex items-center gap-1.5 text-[12px] font-semibold whitespace-nowrap">

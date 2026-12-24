@@ -1788,6 +1788,12 @@ export const COMPONENT_GUIDANCE = {
     alternatives: [
       { slug: 'meter', when: '普通存储或资源占用条，不涉及 Token 分项与模型选择' },
     ],
+    accessibility: {
+      keys: [
+        { key: '↑ / ↓', desc: '打开模型列表，或在模型间移动' },
+        { key: 'Enter', desc: '选中当前高亮的模型' },
+      ],
+    },
   },
   'ai-trace-waterfall': {
     whenToUse: [
@@ -1798,7 +1804,7 @@ export const COMPONENT_GUIDANCE = {
       { slug: 'ai-tool-call', when: '对话流中展示单次工具调用的入参和返回结果' },
     ],
     accessibility: {
-      keys: [{ key: 'Enter / Space', desc: '触发 onSelectSpan，由应用选中当前聚焦的 Span' }],
+      keys: [{ key: 'Enter / Space', desc: '选中当前聚焦的 Span' }],
       reducedMotion: '开启减动效时，新行直接显示，示例默认展示完整链路',
     },
   },

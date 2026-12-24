@@ -1804,6 +1804,12 @@ export const COMPONENT_GUIDANCE_EN = {
     alternatives: {
       meter: 'Generic storage or resource meter without token breakdown or model selection',
     },
+    accessibility: {
+      keys: {
+        '↑ / ↓': 'Open the model list, or move between models',
+        Enter: 'Choose the highlighted model',
+      },
+    },
   },
   'ai-trace-waterfall': {
     whenToUse: [
@@ -1815,7 +1821,7 @@ export const COMPONENT_GUIDANCE_EN = {
     },
     accessibility: {
       keys: {
-        'Enter / Space': 'Call onSelectSpan so the app can select the focused span',
+        'Enter / Space': 'Select the focused span',
       },
       reducedMotion: 'With reduced motion, new rows appear immediately and the demo starts with the complete trace',
     },

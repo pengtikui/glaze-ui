@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/color-swatch
 - **Import Path**: `@/components/ui/color-swatch`
 - **Exports**: `ColorSwatchGroup`, `ColorSwatch`
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+- **Registry Dependencies**: `@glaze/controllable`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
 ## When to Use & Alternatives
 
@@ -44,7 +44,7 @@ Extends: `Omit<
 | --- | --- | --- | --- |
 | `value?` | `string` | — | Selected color value or hue name (controlled) |
 | `defaultValue?` | `string` | — | Default selected value (uncontrolled) |
-| `onValueChange?` | `(value: string) => void` | — | Change callback |
+| `onValueChange?` | `(value: string, eventDetails: ColorSwatchChangeEventDetails) => void` | — | Change callback |
 | `size?` | `ColorSwatchSize` | `'md'` | Swatch size |
 | `hues?` | `readonly Hue[]` | `DEFAULT_HUES` | Renders the 9 Glaze preset pastel hues when children is omitted |
 
@@ -81,10 +81,13 @@ import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { Check } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { useControllableState } from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
 import { HUE_LIST, HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export type ColorSwatchSize = 'sm' | 'md' | 'lg'
+
+export type ColorSwatchChangeEventDetails = BaseRadioGroup.ChangeEventDetails
 
 export interface ColorSwatchGroupProps
   extends Omit<
@@ -96,7 +99,7 @@ export interface ColorSwatchGroupProps
   /** Default selected value (uncontrolled) */
   defaultValue?: string
   /** Change callback */
-  onValueChange?: (value: string) => void
+  onValueChange?: (value: string, eventDetails: ColorSwatchChangeEventDetails) => void
   /** Swatch size */
   size?: ColorSwatchSize
   /** Renders the 9 Glaze preset pastel hues when children is omitted */
@@ -124,15 +127,10 @@ export function ColorSwatchGroup({
   children,
   ...props
 }: ColorSwatchGroupProps) {
-  const [uncontrolled, setUncontrolled] = React.useState<string | undefined>(defaultValue)
-  const value = controlledValue !== undefined ? controlledValue : uncontrolled
-
-  const select = React.useCallback(
-    (next: string) => {
-      if (controlledValue === undefined) setUncontrolled(next)
-      onValueChange?.(next)
-    },
-    [controlledValue, onValueChange],
+  const [value, setValue] = useControllableState(
+    controlledValue,
+    defaultValue,
+    onValueChange as (value: string | undefined, eventDetails: ColorSwatchChangeEventDetails) => void,
   )
 
   const ctx = React.useMemo(() => ({ value, size }), [value, size])
@@ -142,8 +140,8 @@ export function ColorSwatchGroup({
       <BaseRadioGroup
         data-slot="color-swatch-group"
         value={value ?? null}
-        onValueChange={(next) => {
-          if (next != null) select(next)
+        onValueChange={(next, eventDetails) => {
+          if (next != null) setValue(next, eventDetails)
         }}
         className={cn('inline-flex flex-wrap items-center gap-2', className)}
         {...props}

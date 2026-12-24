@@ -10,6 +10,9 @@ import {
 } from '@phosphor-icons/react'
 import {
   Command,
+  CommandDialog,
+  CommandDialogDescription,
+  CommandDialogTitle,
   CommandEmpty,
   CommandFooter,
   CommandGroup,
@@ -19,7 +22,7 @@ import {
   CommandSeparator,
 } from '@/components/ui/command'
 import { HueTag } from '@/components/ui/hue-tag'
-import { SiteCommandDialog } from '@/docs/components/SiteOverlays'
+import { SiteCommandDialogContent } from '@/docs/components/SiteOverlays'
 import type { SearchGroupKey, SearchIndex, SearchIndexItem } from '@/docs/data/site'
 import { getUi } from '@/docs/i18n/ui'
 import { useRouter } from '@/docs/router'
@@ -113,47 +116,46 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
   )
 
   return (
-    <SiteCommandDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title={ui.search.title}
-      description={ui.search.description}
-    >
-      <Command loop>
-        <CommandInput
-          autoFocus
-          value={query}
-          onValueChange={setQuery}
-          placeholder={ui.search.placeholder}
-        />
-        <CommandList className="max-h-[420px]">
-          <CommandEmpty>
-            {index ? ui.search.empty(query) : ui.search.loading}
-          </CommandEmpty>
+    <CommandDialog open={open} onOpenChange={onOpenChange}>
+      <SiteCommandDialogContent>
+        <CommandDialogTitle>{ui.search.title}</CommandDialogTitle>
+        <CommandDialogDescription>{ui.search.description}</CommandDialogDescription>
+        <Command loop>
+          <CommandInput
+            autoFocus
+            value={query}
+            onValueChange={setQuery}
+            placeholder={ui.search.placeholder}
+          />
+          <CommandList className="max-h-[420px]">
+            <CommandEmpty>
+              {index ? ui.search.empty(query) : ui.search.loading}
+            </CommandEmpty>
 
-          <CommandGroup heading={ui.search.groups.docs}>{groups.docs.map(renderEntry)}</CommandGroup>
-          <CommandSeparator />
-          <CommandGroup heading={ui.search.groups.components}>
-            {visibleComponents.map(renderEntry)}
-          </CommandGroup>
-          <CommandSeparator />
-          <CommandGroup heading={ui.search.groups.blocks}>
-            {visibleBlocks.map(renderEntry)}
-          </CommandGroup>
-          <CommandSeparator />
-          <CommandGroup heading={ui.search.groups.pages}>
-            {visiblePages.map(renderEntry)}
-          </CommandGroup>
-          <CommandSeparator />
-          <CommandGroup heading={ui.search.groups.cards}>
-            {visibleCards.map(renderEntry)}
-          </CommandGroup>
-        </CommandList>
-        <CommandFooter>
-          <span>{ui.search.footerHint}</span>
-          {index && <span>{ui.search.footerCounts(index.counts)}</span>}
-        </CommandFooter>
-      </Command>
-    </SiteCommandDialog>
+            <CommandGroup heading={ui.search.groups.docs}>{groups.docs.map(renderEntry)}</CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading={ui.search.groups.components}>
+              {visibleComponents.map(renderEntry)}
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading={ui.search.groups.blocks}>
+              {visibleBlocks.map(renderEntry)}
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading={ui.search.groups.pages}>
+              {visiblePages.map(renderEntry)}
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading={ui.search.groups.cards}>
+              {visibleCards.map(renderEntry)}
+            </CommandGroup>
+          </CommandList>
+          <CommandFooter>
+            <span>{ui.search.footerHint}</span>
+            {index && <span>{ui.search.footerCounts(index.counts)}</span>}
+          </CommandFooter>
+        </Command>
+      </SiteCommandDialogContent>
+    </CommandDialog>
   )
 }

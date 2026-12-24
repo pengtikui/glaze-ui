@@ -37,9 +37,9 @@ export function StepsCard({
           第 {currentStep + 1} 步 / 共 {steps.length} 步
         </span>
       </div>
-      <Stepper activeStep={currentStep}>
+      <Stepper value={currentStep}>
         {steps.map((name, i) => (
-          <StepperItem key={i} step={i}>
+          <StepperItem key={i} value={i}>
             <StepperSeparator />
             <StepperIndicator />
             <StepperContent>

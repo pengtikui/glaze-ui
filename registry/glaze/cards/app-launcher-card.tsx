@@ -1,4 +1,5 @@
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import * as React from 'react'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
@@ -6,7 +7,7 @@ import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 export interface AppLauncherItem {
   id: string
   name: string
-  icon: FeatureIconProps['icon']
+  icon: React.ReactNode
   hue: Hue
   count?: number
   href?: string
@@ -46,7 +47,7 @@ export function AppLauncherCard({
             onClick={app.onClick}
             className="group flex flex-col items-center gap-2 border-0 bg-transparent p-0 cursor-pointer glaze-focus rounded-inner"
           >
-            <FeatureIcon icon={app.icon} hue={app.hue} surface="tinted" count={app.count} />
+            <FeatureIcon hue={app.hue} surface="tinted" count={app.count}>{app.icon}</FeatureIcon>
             <span
               className="max-w-full truncate text-[12px] font-medium whitespace-nowrap"
               style={{ color: theme.soft }}

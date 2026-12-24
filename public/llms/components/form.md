@@ -11,7 +11,7 @@ npx shadcn@latest add @glaze/form
 - **Registry JSON**: `/r/form.json`
 - **Import Path**: `@/components/ui/form`
 - **Exports**: `createFormHook`, `createFormHookContexts`, `formOptions`, `revalidateLogic`, `useField`, `useForm`, `useStore`, `formatFormError`, `getFieldErrors`, `isFieldInvalid`, `useFormContext`, `useFormField`, `Form`, `FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage`, `FormErrors`, `FormSubscribe`, `FormSubmit`, `FormReset`
-- **NPM Dependencies**: `@tanstack/react-form`, `cn`
+- **NPM Dependencies**: `@base-ui/react`, `@tanstack/react-form`, `cn`
 - **Registry Dependencies**: `@glaze/alert`, `@glaze/button`, `@glaze/style`
 
 ## When to Use & Alternatives
@@ -194,6 +194,7 @@ Extends: `Omit<ButtonProps, 'form'>`
 
 ```tsx
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import {
   createFormHook,
   createFormHookContexts,
@@ -812,7 +813,6 @@ function FormResetBound({
   disableWhenPristine = false,
   variant = 'secondary',
   disabled,
-  onClick,
   ...props
 }: FormResetProps & { form: AnyFormApi }) {
   const isDirty = useStore(form.store, (state) => state.isDirty)
@@ -824,11 +824,7 @@ function FormResetBound({
       type="button"
       variant={variant}
       disabled={isDisabled}
-      onClick={(event) => {
-        form.reset()
-        onClick?.(event)
-      }}
-      {...props}
+      {...mergeProps<typeof Button>({ onClick: () => form.reset() }, props)}
     />
   )
 }

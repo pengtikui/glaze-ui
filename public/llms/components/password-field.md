@@ -95,6 +95,7 @@ Inherits standard Base UI / HTML element props.
 
 ```tsx
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { PasswordFieldPreview as BasePasswordField } from '@base-ui/react/password-field'
 import { ArrowFatLineUp, Eye, EyeSlash } from '@phosphor-icons/react'
 import { cn } from 'cn'
@@ -160,38 +161,28 @@ export function PasswordFieldGroup({
 /** Password input. Set `autoComplete="new-password"` on sign-up and change-password forms. */
 export function PasswordFieldInput({
   className,
-  onKeyDown,
-  onKeyUp,
-  onMouseDown,
-  onBlur,
   ...props
 }: React.ComponentProps<typeof BasePasswordField.Input>) {
   const { setCapsLock } = React.useContext(CapsLockContext)
   // The browser only reports Caps Lock on key and mouse events, so read it from each of them.
+  const readCapsLock = (event: React.KeyboardEvent | React.MouseEvent) =>
+    setCapsLock(event.getModifierState('CapsLock'))
   return (
     <BasePasswordField.Input
       data-slot="password-field-input"
-      onKeyDown={(event) => {
-        setCapsLock(event.getModifierState('CapsLock'))
-        onKeyDown?.(event)
-      }}
-      onKeyUp={(event) => {
-        setCapsLock(event.getModifierState('CapsLock'))
-        onKeyUp?.(event)
-      }}
-      onMouseDown={(event) => {
-        setCapsLock(event.getModifierState('CapsLock'))
-        onMouseDown?.(event)
-      }}
-      onBlur={(event) => {
-        setCapsLock(false)
-        onBlur?.(event)
-      }}
       className={cn(
         'h-full w-full min-w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed',
         className,
       )}
-      {...props}
+      {...mergeProps<typeof BasePasswordField.Input>(
+        {
+          onKeyDown: readCapsLock,
+          onKeyUp: readCapsLock,
+          onMouseDown: readCapsLock,
+          onBlur: () => setCapsLock(false),
+        },
+        props,
+      )}
     />
   )
 }

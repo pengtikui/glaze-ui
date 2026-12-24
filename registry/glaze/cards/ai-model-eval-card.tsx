@@ -4,6 +4,7 @@ import { CheckCircle, Lightning } from '@phosphor-icons/react'
 import {
   AiModelSelector,
   AiModelSelectorContent,
+  AiModelSelectorGroup,
   AiModelSelectorItem,
   AiModelSelectorLabel,
   AiModelSelectorTrigger,
@@ -80,10 +81,12 @@ export function AiModelEvalCard({
           <AiModelSelector value={activeId} onValueChange={handleSelect}>
             <AiModelSelectorTrigger hue={activeModel?.hue}>{activeModel?.name}</AiModelSelectorTrigger>
             <AiModelSelectorContent side="bottom">
-              <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
-              {modelOptions.map((m) => (
-                <AiModelSelectorItem key={m.id} model={m} />
-              ))}
+              <AiModelSelectorGroup>
+                <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+                {modelOptions.map((m) => (
+                  <AiModelSelectorItem key={m.id} model={m} />
+                ))}
+              </AiModelSelectorGroup>
             </AiModelSelectorContent>
           </AiModelSelector>
         </div>

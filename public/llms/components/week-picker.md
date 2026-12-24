@@ -43,7 +43,7 @@ Extends: `React.ComponentProps<typeof Popover.Root>`
 | `weekStartsOn?` | `WeekStart` | `1` | First day of the week, 0 for Sunday |
 | `value?` | `Date \| null` | — | Selected date, always the first day of its week, month, quarter or year (controlled). `null` is empty |
 | `defaultValue?` | `Date \| null` | `null` | Initial date when uncontrolled |
-| `onValueChange?` | `(value: Date \| null) => void` | — | Called when the date changes, with `null` when it is cleared |
+| `onValueChange?` | `(value: Date \| null, eventDetails: DatePickerChangeEventDetails) => void` | — | Called when the date changes, with `null` when it is cleared |
 | `closeOnSelect?` | `boolean` | `true` | Closes the popup after a click in the calendar |
 | `format?` | `string` | — | date-fns format of the selected value, such as `yyyy-MM-dd` |
 | `locale?` | `Locale` | — | date-fns locale, Chinese by default |
@@ -60,7 +60,7 @@ Extends: `React.ComponentProps<typeof Popover.Root>`
 | `weekStartsOn?` | `WeekStart` | `1` | First day of the week, 0 for Sunday |
 | `value?` | `DateRange \| null` | — | Selected range, from the first day of the first unit to the last day of the last one (controlled). `null` is empty |
 | `defaultValue?` | `DateRange \| null` | `null` | Initial range when uncontrolled |
-| `onValueChange?` | `(value: DateRange \| null) => void` | — | Called when either end changes, with `null` when the range is cleared |
+| `onValueChange?` | `(value: DateRange \| null, eventDetails: DatePickerChangeEventDetails) => void` | — | Called when either end changes, with `null` when the range is cleared |
 | `name?` | `string` | — | Identifies the field when a form is submitted; both ends are sent under this name |
 | `format?` | `string` | — | date-fns format of the selected value, such as `yyyy-MM-dd` |
 | `locale?` | `Locale` | — | date-fns locale, Chinese by default |
@@ -230,7 +230,7 @@ export function WeekPickerCalendar({
       {...props}
       mode="range"
       selected={range ?? undefined}
-      onSelect={(_, date) => pick(date)}
+      onSelect={(_, date, __, event) => pick(date, event)}
       disabled={isDisabled}
       size={size}
       surface={surface}

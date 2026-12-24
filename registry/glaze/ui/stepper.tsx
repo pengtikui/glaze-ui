@@ -8,8 +8,8 @@ export type StepperOrientation = 'horizontal' | 'vertical'
 export type StepStatus = 'complete' | 'active' | 'pending'
 
 export interface StepperProps extends React.ComponentProps<'ol'> {
-  /** Current step index (0-based) */
-  activeStep: number
+  /** Current step, starting at 0 */
+  value: number
   /** Orientation */
   orientation?: StepperOrientation
   /** Accent color */
@@ -17,36 +17,36 @@ export interface StepperProps extends React.ComponentProps<'ol'> {
 }
 
 interface StepperContextValue {
-  activeStep: number
+  value: number
   orientation: StepperOrientation
   hue?: Hue
 }
 
 const StepperContext = React.createContext<StepperContextValue>({
-  activeStep: 0,
+  value: 0,
   orientation: 'horizontal',
 })
 
 interface StepItemContextValue {
-  step: number
+  value: number
   status: StepStatus
 }
 
 const StepItemContext = React.createContext<StepItemContextValue>({
-  step: 0,
+  value: 0,
   status: 'pending',
 })
 
 export function Stepper({
-  activeStep,
+  value,
   orientation = 'horizontal',
   hue,
   className,
   ...props
 }: StepperProps) {
   const ctx = React.useMemo(
-    () => ({ activeStep, orientation, hue }),
-    [activeStep, orientation, hue],
+    () => ({ value, orientation, hue }),
+    [value, orientation, hue],
   )
 
   return (
@@ -65,17 +65,17 @@ export function Stepper({
   )
 }
 
-export interface StepperItemProps extends React.ComponentProps<'li'> {
-  /** Step index (0-based) */
-  step: number
+export interface StepperItemProps extends Omit<React.ComponentProps<'li'>, 'value'> {
+  /** Position of the step, starting at 0 */
+  value: number
 }
 
-export function StepperItem({ step, className, ...props }: StepperItemProps) {
-  const { activeStep, orientation } = React.useContext(StepperContext)
+export function StepperItem({ value, className, ...props }: StepperItemProps) {
+  const { value: current, orientation } = React.useContext(StepperContext)
   const status: StepStatus =
-    step < activeStep ? 'complete' : step === activeStep ? 'active' : 'pending'
+    value < current ? 'complete' : value === current ? 'active' : 'pending'
 
-  const ctx = React.useMemo(() => ({ step, status }), [step, status])
+  const ctx = React.useMemo(() => ({ value, status }), [value, status])
 
   return (
     <StepItemContext.Provider value={ctx}>
@@ -134,7 +134,7 @@ export function StepperIndicator({
   ...props
 }: React.ComponentProps<'span'>) {
   const { hue } = React.useContext(StepperContext)
-  const { step, status } = React.useContext(StepItemContext)
+  const { value, status } = React.useContext(StepItemContext)
   const theme = useTileTheme()
 
   const activeHex = hue
@@ -176,7 +176,7 @@ export function StepperIndicator({
       }}
       {...props}
     >
-      {children ?? (status === 'complete' ? <Check size={13} weight="bold" /> : step + 1)}
+      {children ?? (status === 'complete' ? <Check size={13} weight="bold" /> : value + 1)}
     </span>
   )
 }

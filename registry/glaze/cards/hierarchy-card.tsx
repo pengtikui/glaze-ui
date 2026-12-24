@@ -52,7 +52,7 @@ export function HierarchyCard({
         {/* Root Node */}
         <div className="shrink-0 w-47 h-16 px-3 flex items-center gap-2.5 glaze-on-dark rounded-inner bg-glaze-sky-dark text-glaze-n0">
           <ItemIcon onTone="sky-dark" size="sm">
-            {rootIcon ?? <TreeStructure size={18} />}
+            {rootIcon ?? <TreeStructure />}
           </ItemIcon>
           <span className="min-w-0">
             <b className="font-semibold block truncate">{rootTitle}</b>

@@ -1,6 +1,7 @@
+import * as React from 'react'
 import RotateCwIcon from 'kubai-icons-react/icons/rotate-cw'
 import { cn } from 'cn'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Switch } from '@/components/ui/switch'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
@@ -11,7 +12,7 @@ export interface SwitchCardProps extends CardTileProps {
   checked?: boolean
   defaultChecked?: boolean
   onCheckedChange?: (checked: boolean) => void
-  icon?: FeatureIconProps['icon']
+  icon?: React.ReactNode
   iconHue?: Hue
   tone?: TileTone
 }
@@ -33,7 +34,7 @@ export function SwitchCard({
   return (
     <Tile size={size} tone={tone} data-slot="switch-card" className={className} {...props}>
       <span className="flex items-start justify-between">
-        <FeatureIcon icon={icon ?? RotateCwIcon} hue={iconHue} surface="tinted" />
+        <FeatureIcon hue={iconHue} surface="tinted">{icon ?? <RotateCwIcon />}</FeatureIcon>
         <Switch
           hue={iconHue}
           checked={checked}

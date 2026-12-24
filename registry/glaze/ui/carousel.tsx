@@ -1,9 +1,15 @@
 import * as React from 'react'
 import { useDirection } from '@base-ui/react/direction-provider'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { CaretDown, CaretLeft, CaretRight, CaretUp } from '@phosphor-icons/react'
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
+import {
+  createChangeEventDetails,
+  createPressEventDetails,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import { useReducedMotionPreference } from '@/lib/motion'
 
 type EmblaParameters = Parameters<typeof useEmblaCarousel>
@@ -17,13 +23,16 @@ export type CarouselOptions = Omit<
 export type CarouselPlugins = NonNullable<EmblaParameters[1]>
 export type CarouselOrientation = 'horizontal' | 'vertical'
 
+/** `none` when code moved it, such as an autoplay plugin */
+export type CarouselChangeEventDetails = ChangeEventDetails<'drag' | 'trigger-press' | 'keyboard' | 'none'>
+
 export interface CarouselProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
   /** Current position, starting at 0 (controlled) */
   value?: number
   /** Initial position, starting at 0 (uncontrolled) */
   defaultValue?: number
-  /** Called when the position changes by dragging, buttons or keyboard */
-  onValueChange?: (value: number) => void
+  /** Called when the position changes; cancel it to go back */
+  onValueChange?: (value: number, eventDetails: CarouselChangeEventDetails) => void
   /** Scroll direction; vertical needs a fixed height on CarouselContent */
   orientation?: CarouselOrientation
   /** Embla options, e.g. `loop`, `align`, `slidesToScroll`, `dragFree` */
@@ -47,9 +56,10 @@ export interface CarouselContextValue extends CarouselState {
   /** Embla API; undefined until mounted */
   api: CarouselApi | undefined
   orientation: CarouselOrientation
-  scrollPrev: () => void
-  scrollNext: () => void
-  scrollTo: (value: number) => void
+  /** Pass the event behind the move, and `onValueChange` reports it */
+  scrollPrev: (event?: Event | React.SyntheticEvent) => void
+  scrollNext: (event?: Event | React.SyntheticEvent) => void
+  scrollTo: (value: number, event?: Event | React.SyntheticEvent) => void
 }
 
 const CarouselContext = React.createContext<CarouselContextValue | null>(null)
@@ -78,7 +88,6 @@ export function Carousel({
   plugins,
   setApi,
   className,
-  onKeyDown,
   ...props
 }: CarouselProps) {
   const direction = useDirection()
@@ -101,6 +110,8 @@ export function Carousel({
   })
   // The position the owner knows about: the last one passed in or reported
   const knownValue = React.useRef(state.value)
+  // What is moving the slides right now; Embla's own events don't say
+  const cause = React.useRef<Event | React.SyntheticEvent | 'drag' | undefined>(undefined)
   const onValueChangeRef = React.useRef(onValueChange)
   React.useEffect(() => {
     onValueChangeRef.current = onValueChange
@@ -113,26 +124,50 @@ export function Carousel({
       // Hidden, e.g. in an inactive tab: nothing can be measured, so keep the position for later
       if (!api.rootNode().offsetWidth) return
       const next = api.selectedScrollSnap()
+      if (next !== knownValue.current) {
+        const eventDetails: CarouselChangeEventDetails =
+          cause.current === 'drag'
+            ? createChangeEventDetails('drag')
+            : createPressEventDetails(cause.current)
+        onValueChangeRef.current?.(next, eventDetails)
+        if (eventDetails.isCanceled) {
+          // Selecting the old position again runs this function once more
+          api.scrollTo(knownValue.current)
+          return
+        }
+        knownValue.current = next
+      }
       setState({
         value: next,
         count: api.scrollSnapList().length,
         canScrollPrev: api.canScrollPrev(),
         canScrollNext: api.canScrollNext(),
       })
-      if (next !== knownValue.current) {
-        knownValue.current = next
-        onValueChangeRef.current?.(next)
-      }
     }
     const restore = () => {
       if (api.selectedScrollSnap() !== knownValue.current) api.scrollTo(knownValue.current, true)
       update()
     }
 
+    const startDrag = () => {
+      cause.current = 'drag'
+    }
+    const settle = () => {
+      cause.current = undefined
+    }
+
     restore()
-    api.on('select', update).on('reInit', restore)
+    api
+      .on('select', update)
+      .on('reInit', restore)
+      .on('pointerDown', startDrag)
+      .on('settle', settle)
     return () => {
-      api.off('select', update).off('reInit', restore)
+      api
+        .off('select', update)
+        .off('reInit', restore)
+        .off('pointerDown', startDrag)
+        .off('settle', settle)
     }
   }, [api])
 
@@ -152,15 +187,23 @@ export function Carousel({
       ...state,
       api,
       orientation,
-      scrollPrev: () => api?.scrollPrev(),
-      scrollNext: () => api?.scrollNext(),
-      scrollTo: (value) => api?.scrollTo(value),
+      scrollPrev(event) {
+        cause.current = event
+        api?.scrollPrev()
+      },
+      scrollNext(event) {
+        cause.current = event
+        api?.scrollNext()
+      },
+      scrollTo(value, event) {
+        cause.current = event
+        api?.scrollTo(value)
+      },
     }),
     [state, api, orientation],
   )
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    onKeyDown?.(event)
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     const target = event.target as HTMLElement
     // Events from popups opened inside a slide bubble here through React, but not through the DOM
@@ -176,8 +219,8 @@ export function Carousel({
           : ['ArrowLeft', 'ArrowRight']
     if (event.key !== prevKey && event.key !== nextKey) return
     event.preventDefault()
-    if (event.key === prevKey) ctx.scrollPrev()
-    else ctx.scrollNext()
+    if (event.key === prevKey) ctx.scrollPrev(event)
+    else ctx.scrollNext(event)
   }
 
   return (
@@ -188,13 +231,12 @@ export function Carousel({
           data-orientation={orientation}
           role="region"
           aria-roledescription="轮播"
-          onKeyDown={handleKeyDown}
           className={cn(
             'relative flex w-full min-w-0 gap-4',
             orientation === 'vertical' ? 'flex-row items-center' : 'flex-col',
             className,
           )}
-          {...props}
+          {...mergeProps<'div'>({ onKeyDown: handleKeyDown }, props)}
         />
       </CarouselViewportContext.Provider>
     </CarouselContext.Provider>
@@ -270,7 +312,6 @@ export function CarouselPrevious({
   variant = 'secondary',
   size = 'icon',
   disabled,
-  onClick,
   children,
   ...props
 }: ButtonProps) {
@@ -288,11 +329,7 @@ export function CarouselPrevious({
       disabled={disabled ?? !canScrollPrev}
       // Keep focus at the first slide, so the arrow keys still work
       focusableWhenDisabled
-      onClick={(event) => {
-        onClick?.(event)
-        if (!event.defaultPrevented) scrollPrev()
-      }}
-      {...props}
+      {...mergeProps<typeof Button>({ onClick: scrollPrev }, props)}
     >
       {children ?? <Icon size={16} weight="bold" />}
     </Button>
@@ -304,7 +341,6 @@ export function CarouselNext({
   variant = 'secondary',
   size = 'icon',
   disabled,
-  onClick,
   children,
   ...props
 }: ButtonProps) {
@@ -322,11 +358,7 @@ export function CarouselNext({
       disabled={disabled ?? !canScrollNext}
       // Keep focus at the last slide, so the arrow keys still work
       focusableWhenDisabled
-      onClick={(event) => {
-        onClick?.(event)
-        if (!event.defaultPrevented) scrollNext()
-      }}
-      {...props}
+      {...mergeProps<typeof Button>({ onClick: scrollNext }, props)}
     >
       {children ?? <Icon size={16} weight="bold" />}
     </Button>
@@ -371,7 +403,6 @@ export interface CarouselIndicatorProps extends Omit<React.ComponentProps<'butto
 export function CarouselIndicator({
   value,
   className,
-  onClick,
   ...props
 }: CarouselIndicatorProps) {
   const { orientation, value: current, scrollTo } = useCarousel()
@@ -384,10 +415,6 @@ export function CarouselIndicator({
       data-active={active ? '' : undefined}
       aria-label={`第 ${value + 1} 张`}
       aria-current={active ? 'true' : undefined}
-      onClick={(event) => {
-        onClick?.(event)
-        if (!event.defaultPrevented) scrollTo(value)
-      }}
       className={cn(
         'glaze-hit-area shrink-0 cursor-pointer rounded-full bg-clip-content p-1.5 outline-none [--glaze-hit-size:32px]',
         'transition-[width,height,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
@@ -399,7 +426,7 @@ export function CarouselIndicator({
           : 'bg-[color:var(--tile-track,var(--glaze-n300))]',
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>({ onClick: (event) => scrollTo(value, event) }, props)}
     />
   )
 }

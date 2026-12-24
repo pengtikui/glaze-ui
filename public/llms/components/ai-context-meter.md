@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/ai-context-meter
 
 - **Registry JSON**: `/r/ai-context-meter.json`
 - **Import Path**: `@/components/ui/ai-context-meter`
-- **Exports**: `AiContextMeter`, `AiContextMeterTrigger`, `AiContextMeterContent`, `AiContextMeterHeader`, `AiContextMeterBreakdown`, `AiContextMeterDetails`, `AiModelSelector`, `AiModelSelectorTrigger`, `AiModelSelectorContent`, `AiModelSelectorLabel`, `AiModelSelectorItem`
+- **Exports**: `AiContextMeter`, `AiContextMeterTrigger`, `AiContextMeterContent`, `AiContextMeterHeader`, `AiContextMeterBreakdown`, `AiContextMeterDetails`, `AiModelSelector`, `AiModelSelectorTrigger`, `AiModelSelectorContent`, `AiModelSelectorGroup`, `AiModelSelectorLabel`, `AiModelSelectorItem`
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
@@ -21,6 +21,13 @@ npx shadcn@latest add @glaze/ai-context-meter
 | Alternative | When to Choose It Instead |
 | --- | --- |
 | [Meter](/llms/components/meter.md) | Generic storage or resource meter without token breakdown or model selection |
+
+## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `↑ / ↓` | Open the model list, or move between models |
+| `Enter` | Choose the highlighted model |
 
 ## API Reference
 
@@ -66,17 +73,20 @@ Inherits standard Base UI / HTML element props.
 
 ### AiModelSelector
 
-Extends: `Omit<React.ComponentProps<typeof BasePopover.Root>, 'onOpenChange'>`
+Extends: `Omit<
+    BaseSelect.Root.Props<string, false>,
+    'value' | 'defaultValue' | 'onValueChange' | 'multiple'
+  >`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `string` | — | — |
-| `onValueChange` | `(modelId: string) => void` | — | — |
-| `onOpenChange?` | `(open: boolean) => void` | — | — |
+| `value?` | `string` | — | The `id` of the chosen model (controlled) |
+| `defaultValue?` | `string` | — | Initially chosen model (uncontrolled) |
+| `onValueChange?` | `(value: string, eventDetails: AiModelSelectorChangeEventDetails) => void` | — | Called when another model is chosen |
 
 ### AiModelSelectorTrigger
 
-Extends: `React.ComponentProps<typeof BasePopover.Trigger>`
+Extends: `React.ComponentProps<typeof BaseSelect.Trigger>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -85,19 +95,25 @@ Extends: `React.ComponentProps<typeof BasePopover.Trigger>`
 
 ### AiModelSelectorContent
 
-Extends: `React.ComponentProps<typeof BasePopover.Popup>, Pick<React.ComponentProps<typeof BasePopover.Positioner>, 'side' | 'align' | 'sideOffset'>`
+Extends: `React.ComponentProps<typeof BaseSelect.Popup>, Pick<React.ComponentProps<typeof BaseSelect.Positioner>, 'side' | 'align' | 'sideOffset'>`
+
+Inherits standard Base UI / HTML element props.
+
+### AiModelSelectorGroup
+
+Extends: `React.ComponentProps<typeof BaseSelect.Group>`
 
 Inherits standard Base UI / HTML element props.
 
 ### AiModelSelectorLabel
 
-Extends: `React.ComponentProps<'div'>`
+Extends: `React.ComponentProps<typeof BaseSelect.GroupLabel>`
 
 Inherits standard Base UI / HTML element props.
 
 ### AiModelSelectorItem
 
-Extends: `Omit<React.ComponentProps<'button'>, 'value' | 'children'>`
+Extends: `Omit<React.ComponentProps<typeof BaseSelect.Item>, 'value' | 'children'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -137,18 +153,13 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value' | 'children'>`
 | `hue` | `Hue` | No |
 | `description` | `string` | No |
 
-#### `AiModelSelectorContextValue`
-
-| Property | Type | Required |
-| --- | --- | --- |
-| `value` | `string` | Yes |
-| `select` | `(modelId: string) => void` | Yes |
-
 ### Data Attributes (Base UI State)
 
 | Attribute | Description |
 | --- | --- |
 | `data-popup-open` | Present when the usage breakdown or model selector popover is open |
+| `data-highlighted` | Present on the model under the pointer or keyboard highlight |
+| `data-selected` | Present on the chosen model |
 
 ### CSS Variables
 
@@ -159,6 +170,7 @@ Extends: `Omit<React.ComponentProps<'button'>, 'value' | 'children'>`
 ```tsx
 import * as React from 'react'
 import { Popover as BasePopover } from '@base-ui/react/popover'
+import { Select as BaseSelect } from '@base-ui/react/select'
 import { CaretDown, Check, Cpu, Lightning, Sparkle } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
@@ -395,65 +407,35 @@ export interface AiModelOption {
   description?: string
 }
 
+export type AiModelSelectorChangeEventDetails = BaseSelect.Root.ChangeEventDetails
+
 export interface AiModelSelectorProps
-  extends Omit<React.ComponentProps<typeof BasePopover.Root>, 'onOpenChange'> {
-  value: string
-  onValueChange: (modelId: string) => void
-  onOpenChange?: (open: boolean) => void
+  extends Omit<
+    BaseSelect.Root.Props<string, false>,
+    'value' | 'defaultValue' | 'onValueChange' | 'multiple'
+  > {
+  /** The `id` of the chosen model (controlled) */
+  value?: string
+  /** Initially chosen model (uncontrolled) */
+  defaultValue?: string
+  /** Called when another model is chosen */
+  onValueChange?: (value: string, eventDetails: AiModelSelectorChangeEventDetails) => void
 }
 
-interface AiModelSelectorContextValue {
-  value: string
-  select: (modelId: string) => void
-}
-
-const AiModelSelectorContext = React.createContext<AiModelSelectorContextValue>({
-  value: '',
-  select: () => {},
-})
-
-/** Closes the popup after selection. */
-export function AiModelSelector({
-  value,
-  onValueChange,
-  open: controlledOpen,
-  defaultOpen = false,
-  onOpenChange,
-  ...props
-}: AiModelSelectorProps) {
-  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
-  const open = controlledOpen ?? uncontrolledOpen
-  const setOpen = React.useCallback(
-    (next: boolean) => {
-      if (controlledOpen === undefined) setUncontrolledOpen(next)
-      onOpenChange?.(next)
-    },
-    [controlledOpen, onOpenChange],
-  )
-  const ctx = React.useMemo(
-    () => ({
-      value,
-      select: (id: string) => {
-        onValueChange(id)
-        setOpen(false)
-      },
-    }),
-    [value, onValueChange, setOpen],
-  )
-
+/** Chooses a model from a list; renders no DOM. Takes the props of a Base UI Select. */
+export function AiModelSelector({ onValueChange, ...props }: AiModelSelectorProps) {
   return (
-    <AiModelSelectorContext.Provider value={ctx}>
-      <BasePopover.Root
-        open={open}
-        onOpenChange={(next) => setOpen(next)}
-        {...props}
-      />
-    </AiModelSelectorContext.Provider>
+    <BaseSelect.Root
+      onValueChange={(next, eventDetails) => {
+        if (next !== null) onValueChange?.(next, eventDetails)
+      }}
+      {...props}
+    />
   )
 }
 
 export interface AiModelSelectorTriggerProps
-  extends React.ComponentProps<typeof BasePopover.Trigger> {
+  extends React.ComponentProps<typeof BaseSelect.Trigger> {
   /** Color of the current model */
   hue?: Hue
   surface?: 'soft' | 'white'
@@ -470,7 +452,7 @@ export function AiModelSelectorTrigger({
   const palette = HUE_PALETTES[hue]
   return (
     <PopupTriggerScope>
-      <BasePopover.Trigger
+      <BaseSelect.Trigger
         data-slot="ai-model-selector-trigger"
         className={cn(
           'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors data-popup-open:ring-2 data-popup-open:ring-glaze-accent-500',
@@ -486,44 +468,73 @@ export function AiModelSelectorTrigger({
           <Sparkle size={14} weight="fill" />
         </span>
         <span className="max-w-[140px] truncate">{children}</span>
-        <CaretDown size={14} weight="bold" className="text-glaze-n500" />
-      </BasePopover.Trigger>
+        <BaseSelect.Icon className="text-glaze-n500">
+          <CaretDown size={14} weight="bold" />
+        </BaseSelect.Icon>
+      </BaseSelect.Trigger>
     </PopupTriggerScope>
   )
 }
 
 export interface AiModelSelectorContentProps
-  extends React.ComponentProps<typeof BasePopover.Popup>,
-    Pick<React.ComponentProps<typeof BasePopover.Positioner>, 'side' | 'align' | 'sideOffset'> {}
+  extends React.ComponentProps<typeof BaseSelect.Popup>,
+    Pick<React.ComponentProps<typeof BaseSelect.Positioner>, 'side' | 'align' | 'sideOffset'> {}
 
 export function AiModelSelectorContent({
   side = 'top',
   align = 'start',
   sideOffset = 8,
   className,
+  children,
   ...props
 }: AiModelSelectorContentProps) {
   return (
-    <BasePopover.Portal>
-      <BasePopover.Positioner side={side} align={align} sideOffset={sideOffset} className="z-50">
-        <BasePopover.Popup
+    <BaseSelect.Portal>
+      <BaseSelect.Positioner
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        alignItemWithTrigger={false}
+        className="z-50"
+      >
+        <BaseSelect.Popup
           data-slot="ai-model-selector-content"
-          className={cn(
-            POPUP_SURFACE,
-            POPUP_TRANSITION_CLASS,
-            'flex w-80 flex-col gap-1 p-2',
-            className,
-          )}
+          className={cn(POPUP_SURFACE, POPUP_TRANSITION_CLASS, 'w-80 overflow-hidden p-2', className)}
           {...props}
-        />
-      </BasePopover.Positioner>
-    </BasePopover.Portal>
+        >
+          <BaseSelect.List
+            data-slot="ai-model-selector-list"
+            className="flex max-h-80 flex-col gap-1 overflow-y-auto outline-none"
+          >
+            {children}
+          </BaseSelect.List>
+        </BaseSelect.Popup>
+      </BaseSelect.Positioner>
+    </BaseSelect.Portal>
   )
 }
 
-export function AiModelSelectorLabel({ className, ...props }: React.ComponentProps<'div'>) {
+/** Models that share an AiModelSelectorLabel. */
+export function AiModelSelectorGroup({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseSelect.Group>) {
   return (
-    <div
+    <BaseSelect.Group
+      data-slot="ai-model-selector-group"
+      className={cn('flex flex-col gap-1', className)}
+      {...props}
+    />
+  )
+}
+
+/** Name of an AiModelSelectorGroup. */
+export function AiModelSelectorLabel({
+  className,
+  ...props
+}: React.ComponentProps<typeof BaseSelect.GroupLabel>) {
+  return (
+    <BaseSelect.GroupLabel
       data-slot="ai-model-selector-label"
       className={cn(
         'px-2.5 pt-1 pb-0.5 text-xs font-medium tracking-wide text-glaze-n600 uppercase',
@@ -535,32 +546,26 @@ export function AiModelSelectorLabel({ className, ...props }: React.ComponentPro
 }
 
 export interface AiModelSelectorItemProps
-  extends Omit<React.ComponentProps<'button'>, 'value' | 'children'> {
+  extends Omit<React.ComponentProps<typeof BaseSelect.Item>, 'value' | 'children'> {
   model: AiModelOption
 }
 
 export function AiModelSelectorItem({
   model,
   className,
-  onClick,
   ...props
 }: AiModelSelectorItemProps) {
-  const { value, select } = React.useContext(AiModelSelectorContext)
-  const selected = model.id === value
   const palette = HUE_PALETTES[model.hue ?? 'accent']
 
   return (
-    <button
+    <BaseSelect.Item
       data-slot="ai-model-selector-item"
-      data-selected={selected ? '' : undefined}
-      type="button"
-      onClick={(e) => {
-        onClick?.(e)
-        select(model.id)
-      }}
+      value={model.id}
+      label={model.name}
       className={cn(
-        'flex w-full cursor-pointer items-start justify-between gap-2.5 rounded-item px-2.5 py-2 text-left transition-colors outline-none',
-        selected ? 'bg-glaze-accent-50' : 'hover:bg-glaze-n25',
+        'flex w-full cursor-pointer items-start justify-between gap-2.5 rounded-item px-2.5 py-2 text-left transition-colors select-none outline-none',
+        'data-highlighted:bg-glaze-n50 data-selected:bg-glaze-accent-50 data-selected:data-highlighted:bg-glaze-accent-100',
+        'data-disabled:pointer-events-none data-disabled:opacity-40',
         className,
       )}
       {...props}
@@ -578,7 +583,9 @@ export function AiModelSelectorItem({
         </span>
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="truncate text-sm font-semibold text-glaze-n900">{model.name}</span>
+            <BaseSelect.ItemText className="truncate text-sm font-semibold text-glaze-n900">
+              {model.name}
+            </BaseSelect.ItemText>
             {model.tag && (
               <span
                 className="rounded-full px-1.5 py-0.5 text-xs font-medium"
@@ -599,10 +606,10 @@ export function AiModelSelectorItem({
           )}
         </div>
       </div>
-      {selected && (
-        <Check size={15} weight="bold" className="mt-1 shrink-0 text-glaze-accent-700" />
-      )}
-    </button>
+      <BaseSelect.ItemIndicator className="mt-1 shrink-0 text-glaze-accent-700">
+        <Check size={15} weight="bold" />
+      </BaseSelect.ItemIndicator>
+    </BaseSelect.Item>
   )
 }
 ```

@@ -295,7 +295,7 @@ export function SmartHomeDemoPage() {
           description={securityArmed ? '已布防' : '已暂停'}
           checked={securityArmed}
           onCheckedChange={setSecurityArmed}
-          icon={ShieldIcon}
+          icon={<ShieldIcon />}
           iconHue="mint"
         />
 
@@ -312,7 +312,7 @@ export function SmartHomeDemoPage() {
           description={nightWarmth ? '18:00 起 3000K' : '已暂停'}
           checked={nightWarmth}
           onCheckedChange={setNightWarmth}
-          icon={scene === 'sleep' ? MoonIcon : SunIcon}
+          icon={scene === 'sleep' ? <MoonIcon /> : <SunIcon />}
           iconHue="peach"
         />
 

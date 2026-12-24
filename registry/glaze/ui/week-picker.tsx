@@ -90,7 +90,7 @@ export function WeekPickerCalendar({
       {...props}
       mode="range"
       selected={range ?? undefined}
-      onSelect={(_, date) => pick(date)}
+      onSelect={(_, date, __, event) => pick(date, event)}
       disabled={isDisabled}
       size={size}
       surface={surface}

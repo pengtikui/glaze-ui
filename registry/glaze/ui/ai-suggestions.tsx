@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { CheckCircle, Circle, CircleNotch, Sparkle } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HUE_PALETTES, SEMANTIC_TOKENS, type Hue } from '@/lib/tokens'
@@ -49,7 +50,6 @@ export interface AiSuggestionProps extends Omit<React.ComponentProps<'button'>, 
 export function AiSuggestion({
   suggestion,
   onSelect,
-  onClick,
   icon,
   hue = 'accent',
   variant = 'neutral',
@@ -63,10 +63,6 @@ export function AiSuggestion({
       data-slot="ai-suggestion"
       data-variant={variant}
       type="button"
-      onClick={(e) => {
-        onClick?.(e)
-        onSelect?.(suggestion)
-      }}
       className={cn(
         'inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-medium outline-none',
         PRESS_CLASS,
@@ -74,7 +70,7 @@ export function AiSuggestion({
         variant === 'tinted' && cn('hover:brightness-[0.96]', TINTED[hue]),
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>({ onClick: () => onSelect?.(suggestion) }, props)}
     >
       <span
         className="shrink-0"

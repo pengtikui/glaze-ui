@@ -37,6 +37,7 @@ registry/glaze/
   styles/typeset.css      Typeset 富文本排版
   lib/*.ts                tokens / motion / theme / topology / social / social-icons / finance /
                           color（取色换算）/ code-image（二维码与条形码的绘制和下载）
+  lib/controllable.ts     受控与非受控状态、变更回调的 eventDetails、合并 ref
   lib/formatted-input.tsx 边输边分组的输入框，卡号、IBAN 共用
   lib/date-picker-*.tsx   日期、周、月、季度、年选择器共用的选中状态与弹层（root）、月份等单元格（grid）
   ui/*.tsx                144 个基础组件（每个文件一个 registry:ui 条目）
@@ -164,8 +165,8 @@ src/
 - 底层是 Base UI 1.10，**不要用 Radix API**：没有 `asChild`，组合触发器用 `render={<Button />}`。
 - `cn` 从 `'cn'` 导入。
 - 图标分两类，不混用（完整说明见 `src/content/docs/zh-CN/icons.md`）：
-  - **界面图标**（按钮、输入框、菜单、列表行、跟在文字旁的状态，14–20px）：Registry 与文档站源码一律用 `@phosphor-icons/react`，需要底色时套 `<ItemIcon>`。`lucide-react` 与 `@remixicon/react` 只出现在图标页和演示它们的示例里。
-  - **展示图标**（卡片主图标、功能入口、应用图标、空状态、结果页，24px 以上）：用 Kubai 配 `<FeatureIcon>`，逐个导入 `import WalletIcon from 'kubai-icons-react/icons/wallet'`，传组件 `icon={WalletIcon}`。三种样式按导入路径区分：立体 `/icons/*`（默认）、双色 `/duotone/icons/*`、线性 `/line/icons/*`，一个页面只用一种。不要从包的入口整体导入，开发时会一次加载三千多个模块。
+  - **界面图标**（按钮、输入框、菜单、列表行、跟在文字旁的状态，14–20px）：Registry 与文档站源码一律用 `@phosphor-icons/react`，需要底色时套 `<ItemIcon>`（图标大小由它定，不写 `size`）。`lucide-react` 与 `@remixicon/react` 只出现在图标页和演示它们的示例里。
+  - **展示图标**（卡片主图标、功能入口、应用图标、空状态、结果页，24px 以上）：用 Kubai 配 `<FeatureIcon>`，逐个导入 `import WalletIcon from 'kubai-icons-react/icons/wallet'`，图标写在 `children` 里：`<FeatureIcon hue="peach"><WalletIcon /></FeatureIcon>`。三种样式按导入路径区分：立体 `/icons/*`（默认）、双色 `/duotone/icons/*`、线性 `/line/icons/*`，一个页面只用一种。不要从包的入口整体导入，开发时会一次加载三千多个模块。
 - 涨跌、盈亏、买卖、资金流向一律读 `TREND_HUES` / `TREND_STATUS`（红涨绿跌），不要直接写 `coral` / `mint` 或 `'error'` / `'normal'`。
 
 ### 组件接口
@@ -180,6 +181,17 @@ src/
 - **不加样式类 prop**：不要 `xxxClassName`、`classNames={{…}}`、`width`、`maxWidth`、`color`、`bodyStyle`。`variant`、`size`、`tone`、`hue`、`surface` 这类设计语义的变体保留。
 - **基础类要能被覆盖**：用户可能改的属性（宽高、内外边距、圆角、底色）不要写成带变体前缀的基础类，`data-[side=right]:w-105` 的优先级高于用户的 `w-160`，`className` 盖不住。按变体分支时在 JS 里选类名，或者写进 `glaze.css` 的 `@layer components`（见 `.glaze-drawer-popup`）。
 - **状态 props 直接用 Base UI 的**：`open` / `defaultOpen` / `onOpenChange`、`value` / `defaultValue` / `onValueChange` 等通过 `...props` 透传到 Root，不要再包一层只转发其中几个。
+
+没有 Base UI 对应物的组件也照它的行为写，公共函数在 `@/lib/controllable`：
+
+- **命名**：选中或当前的值叫 `value` / `defaultValue` / `onValueChange`，每一项用 `value` 标识（不用 `id` / `selectedId` / `activeStep`）；另一维状态用名词加 `defaultXxx` / `onXxxChange`（`expanded`、`revealed`、`editing`）；拖动结束或保存时的回调叫 `onValueCommitted`；布尔 prop 不加 `is` 前缀。受控与非受控都要支持，用 `useControllableState`。
+- **内部事件可以拦截**：组件自己要用的 `onClick`、`onKeyDown` 等不要解构出来手动转发，也不要写在 `{...props}` 前面让用户的覆盖掉，写成 `{...mergeProps<'button'>({ onClick: … }, props)}`（`@base-ui/react/merge-props`）。用户的处理函数先执行，调用 `event.preventBaseUIHandler()` 可以跳过组件的默认行为。`event.defaultPrevented` 只用来判断从里面别的组件冒泡上来的事件。
+- **`ref` 和 `style` 要合并**：`mergeProps` 不合并 `ref`，内部也要用元素时写 `useMergedRefs(innerRef, ref)`；内联样式写 `style={{ 内部样式, ...style }}`。
+- **变更回调的第二个参数是 `eventDetails`**：用 `createChangeEventDetails(reason, event)` 创建，`reason` 用 Base UI 已有的名字（`item-press`、`trigger-press`、`keyboard`、`drag`、`none`……），并导出 `XxxChangeEventDetails` 类型。先调用回调，`eventDetails.isCanceled` 时保持原状态。只是通知、没有状态可取消的回调（`onCopied`、`onComplete`）不需要。
+- **表单控件支持 `name`**：值能随原生表单提交；没有原生输入框时渲染隐藏的 `<input>`。
+- **按钮和文字都做成部件**：不要用 `onStop`、`submitLabel`、`title` 这类 prop 控制组件里写死的按钮和文字。省略 `children` 时可以给一套默认部件。
+- 换根元素用 `render`（`useRender`），不要加 `href`、`as`。
+- 图表、拓扑图、`Calendar`、`Resizable`、`DataTable`、`Form` 等沿用底层库的 API，不硬套上面几条。
 
 ### 颜色与暗色模式
 

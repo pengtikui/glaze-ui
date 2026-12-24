@@ -152,7 +152,7 @@ export function FinanceTransactionListBlock({
                     className="-mx-3 flex cursor-pointer items-center gap-3 rounded-item px-3 py-2.5 text-left outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                   >
                     <ItemIcon hue={meta?.hue}>
-                      <CategoryIcon size={20} weight="duotone" />
+                      <CategoryIcon weight="duotone" />
                     </ItemIcon>
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate text-sm font-semibold">{item.name}</span>

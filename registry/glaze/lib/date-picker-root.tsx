@@ -3,6 +3,14 @@ import { Popover } from '@base-ui/react/popover'
 import { format as formatDate, type Locale } from 'date-fns'
 import { zhCN } from 'date-fns/locale'
 import type { CalendarAccent, DateRange } from '@/components/ui/calendar'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
+
+/** `item-press` from the calendar and the presets */
+export type DatePickerChangeEventDetails = ChangeEventDetails<'item-press' | 'clear-press'>
 
 export type WeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6
 
@@ -47,9 +55,10 @@ interface DatePickerContextValue {
   value: Date | DateRange | null
   /** First day of the first selected unit to the end of the last one */
   range: { from: Date; to: Date } | null
-  setValue: (value: Date | DateRange | null) => void
+  /** Returns false when the change was canceled */
+  setValue: (value: Date | DateRange | null, eventDetails: DatePickerChangeEventDetails) => boolean
   /** Selects the unit a date falls in, or extends the range to it */
-  pick: (date: Date) => void
+  pick: (date: Date, event: React.SyntheticEvent) => void
   close: () => void
   format: (date: Date) => string
   locale: Locale
@@ -72,7 +81,7 @@ export interface DatePickerRootProps extends React.ComponentProps<typeof Popover
   /** Initial date when uncontrolled */
   defaultValue?: Date | null
   /** Called when the date changes, with `null` when it is cleared */
-  onValueChange?: (value: Date | null) => void
+  onValueChange?: (value: Date | null, eventDetails: DatePickerChangeEventDetails) => void
   /** Closes the popup after a click in the calendar */
   closeOnSelect?: boolean
   /** date-fns format of the selected value, such as `yyyy-MM-dd` */
@@ -94,7 +103,7 @@ export interface DateRangePickerRootProps
   /** Initial range when uncontrolled */
   defaultValue?: DateRange | null
   /** Called when either end changes, with `null` when the range is cleared */
-  onValueChange?: (value: DateRange | null) => void
+  onValueChange?: (value: DateRange | null, eventDetails: DatePickerChangeEventDetails) => void
   /** Identifies the field when a form is submitted; both ends are sent under this name */
   name?: string
 }
@@ -102,15 +111,6 @@ export interface DateRangePickerRootProps
 interface UnitProps {
   unit: DateUnit
   weekStartsOn?: WeekStart
-}
-
-function useControllable<T>(controlled: T | undefined, initial: T, onChange?: (value: T) => void) {
-  const [uncontrolled, setUncontrolled] = React.useState(initial)
-  function setValue(next: T) {
-    setUncontrolled(next)
-    onChange?.(next)
-  }
-  return [controlled === undefined ? uncontrolled : controlled, setValue] as const
 }
 
 /** Selection and popup state of a picker for one date; renders no DOM apart from the hidden form field. */
@@ -121,7 +121,7 @@ export function DatePickerRoot({
   closeOnSelect = true,
   ...props
 }: DatePickerRootProps & UnitProps) {
-  const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange)
+  const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
   const { unit, weekStartsOn = 1 } = props
   const range = value && { from: unit.start(value, weekStartsOn), to: unit.end(value, weekStartsOn) }
   return (
@@ -130,12 +130,12 @@ export function DatePickerRoot({
       mode="single"
       value={value}
       range={range}
-      onSet={(next) => {
-        if (next === null || next instanceof Date) setValue(next && unit.start(next, weekStartsOn))
-      }}
-      onPick={(date, close) => {
-        setValue(unit.start(date, weekStartsOn))
-        if (closeOnSelect) close()
+      onSet={(next, eventDetails) =>
+        (next === null || next instanceof Date) &&
+        setValue(next && unit.start(next, weekStartsOn), eventDetails)
+      }
+      onPick={(date, eventDetails, close) => {
+        if (setValue(unit.start(date, weekStartsOn), eventDetails) && closeOnSelect) close()
       }}
     />
   )
@@ -148,7 +148,7 @@ export function DateRangePickerRoot({
   onValueChange,
   ...props
 }: DateRangePickerRootProps & UnitProps) {
-  const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange)
+  const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
   const { unit, weekStartsOn = 1 } = props
   const start = (date: Date) => unit.start(date, weekStartsOn)
   const end = (date: Date) => unit.end(date, weekStartsOn)
@@ -160,19 +160,25 @@ export function DateRangePickerRoot({
       mode="range"
       value={value}
       range={range}
-      onSet={(next) => {
-        if (next instanceof Date) return
-        setValue(next?.from ? { from: start(next.from), to: end(next.to ?? next.from) } : null)
-      }}
-      onPick={(date) => {
+      onSet={(next, eventDetails) =>
+        !(next instanceof Date) &&
+        setValue(
+          next?.from ? { from: start(next.from), to: end(next.to ?? next.from) } : null,
+          eventDetails,
+        )
+      }
+      onPick={(date, eventDetails) => {
         const first = start(date)
         const last = end(date)
         // The second click closes the range, the next one starts over
         const open = range && +end(range.from) === +range.to
-        setValue({
-          from: open && range.from < first ? range.from : first,
-          to: open && range.to > last ? range.to : last,
-        })
+        setValue(
+          {
+            from: open && range.from < first ? range.from : first,
+            to: open && range.to > last ? range.to : last,
+          },
+          eventDetails,
+        )
       }}
     />
   )
@@ -183,7 +189,7 @@ interface RootProps
     Omit<DatePickerRootProps, 'value' | 'defaultValue' | 'onValueChange' | 'closeOnSelect'>,
     Pick<DatePickerContextValue, 'mode' | 'value' | 'range'> {
   onSet: DatePickerContextValue['setValue']
-  onPick: (date: Date, close: () => void) => void
+  onPick: (date: Date, eventDetails: DatePickerChangeEventDetails, close: () => void) => void
 }
 
 function Root({
@@ -219,7 +225,7 @@ function Root({
     value,
     range,
     setValue: onSet,
-    pick: (date) => onPick(date, close),
+    pick: (date, event) => onPick(date, createChangeEventDetails('item-press', event), close),
     close,
     format: (date) =>
       pattern ? formatDate(date, pattern, { locale }) : unit.format(date, locale, weekStartsOn),

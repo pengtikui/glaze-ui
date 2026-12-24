@@ -577,12 +577,34 @@
       ]
     },
     {
+      "name": "controllable",
+      "type": "registry:lib",
+      "title": "Glaze Controllable State",
+      "description": "Controlled or uncontrolled state with Base UI change event details, and ref merging.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "categories": [
+        "core"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/lib/controllable.ts",
+          "type": "registry:lib",
+          "target": "lib/controllable.ts"
+        }
+      ]
+    },
+    {
       "name": "formatted-input",
       "type": "registry:lib",
       "title": "Glaze Formatted Input",
       "description": "Input that shows grouped text while forms and Field get the clean value.",
       "dependencies": [
         "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@glaze/controllable"
       ],
       "categories": [
         "core"
@@ -605,7 +627,8 @@
         "date-fns"
       ],
       "registryDependencies": [
-        "@glaze/calendar"
+        "@glaze/calendar",
+        "@glaze/controllable"
       ],
       "categories": [
         "core"
@@ -652,6 +675,7 @@
       "title": "Tile",
       "description": "Container for all cards with 15 tones and 5 grid sizes and a hairline border.",
       "dependencies": [
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
@@ -846,6 +870,7 @@
       "title": "CopyButton",
       "description": "Button that copies text and shows whether the copy worked.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
@@ -873,6 +898,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/motion",
         "@glaze/style",
         "@glaze/theme"
@@ -986,6 +1012,7 @@
       "title": "HoldButton",
       "description": "Press-and-hold confirmation button to guard destructive actions.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
@@ -1014,6 +1041,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/style"
       ],
       "categories": [
@@ -1189,8 +1217,7 @@
       "title": "FeatureIcon",
       "description": "Glaze icon container for primary card visuals and feature entries.",
       "dependencies": [
-        "cn",
-        "kubai-icons-react"
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/style",
@@ -1302,6 +1329,7 @@
       "title": "Form",
       "description": "Form wrapper built on TanStack Form with validation and error feedback.",
       "dependencies": [
+        "@base-ui/react",
         "@tanstack/react-form",
         "cn"
       ],
@@ -1403,6 +1431,7 @@
       ],
       "registryDependencies": [
         "@glaze/combobox",
+        "@glaze/controllable",
         "@glaze/formatted-input",
         "@glaze/input",
         "@glaze/style"
@@ -1500,6 +1529,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/style",
         "@glaze/tokens"
       ],
@@ -1525,6 +1555,7 @@
       ],
       "registryDependencies": [
         "@glaze/button",
+        "@glaze/controllable",
         "@glaze/item-icon",
         "@glaze/motion",
         "@glaze/progress",
@@ -1547,10 +1578,12 @@
       "title": "InlineEdit",
       "description": "Click or press Enter to edit text in place without layout shift.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/motion",
         "@glaze/style"
       ],
@@ -1754,6 +1787,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/input",
         "@glaze/motion",
         "@glaze/style"
@@ -1822,10 +1856,12 @@
       "title": "Rating",
       "description": "Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens"
@@ -1851,6 +1887,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/motion",
         "@glaze/style",
         "@glaze/tokens"
@@ -1871,6 +1908,7 @@
       "title": "ColorPicker",
       "description": "Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
@@ -1878,6 +1916,7 @@
         "@glaze/button",
         "@glaze/color",
         "@glaze/color-swatch",
+        "@glaze/controllable",
         "@glaze/input",
         "@glaze/motion",
         "@glaze/popover",
@@ -1932,6 +1971,7 @@
         "react-day-picker"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/motion",
         "@glaze/style",
         "@glaze/tokens"
@@ -1952,6 +1992,7 @@
       "title": "DatePicker",
       "description": "Picks a day or a range of days, in a popup or on the page.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn",
         "date-fns",
@@ -1959,6 +2000,7 @@
       ],
       "registryDependencies": [
         "@glaze/calendar",
+        "@glaze/controllable",
         "@glaze/date-picker-root",
         "@glaze/motion",
         "@glaze/popover",
@@ -2082,6 +2124,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/input",
         "@glaze/style"
       ],
@@ -2224,6 +2267,7 @@
       ],
       "registryDependencies": [
         "@glaze/button",
+        "@glaze/controllable",
         "@glaze/motion",
         "@glaze/popover",
         "@glaze/skeleton",
@@ -2535,6 +2579,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/motion",
         "@glaze/style"
       ],
@@ -2697,6 +2742,7 @@
       "title": "Confetti",
       "description": "Throws confetti when something is worth celebrating.",
       "dependencies": [
+        "@base-ui/react",
         "canvas-confetti",
         "cn"
       ],
@@ -2744,6 +2790,7 @@
       "title": "DataTable",
       "description": "Data table built on TanStack Table with sorting, search, filters, selection, and pagination.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "@tanstack/react-table",
         "cn"
@@ -2751,6 +2798,7 @@
       "registryDependencies": [
         "@glaze/button",
         "@glaze/checkbox",
+        "@glaze/controllable",
         "@glaze/empty-state",
         "@glaze/input",
         "@glaze/pagination",
@@ -2781,6 +2829,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/copy-button",
         "@glaze/motion",
         "@glaze/style",
@@ -2802,11 +2851,13 @@
       "title": "TreeView",
       "description": "Hierarchical tree with expand/collapse, indent guides, and checkboxes.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
         "@glaze/checkbox",
+        "@glaze/controllable",
         "@glaze/style"
       ],
       "categories": [
@@ -2825,6 +2876,7 @@
       "title": "SortableList",
       "description": "List people reorder by dragging or from the keyboard.",
       "dependencies": [
+        "@base-ui/react",
         "@dnd-kit/dom",
         "@dnd-kit/helpers",
         "@dnd-kit/react",
@@ -2832,6 +2884,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/style"
       ],
       "categories": [
@@ -2927,6 +2980,7 @@
       ],
       "registryDependencies": [
         "@glaze/button",
+        "@glaze/controllable",
         "@glaze/motion",
         "@glaze/style"
       ],
@@ -3468,6 +3522,7 @@
       ],
       "registryDependencies": [
         "@glaze/chart",
+        "@glaze/controllable",
         "@glaze/style",
         "@glaze/tokens"
       ],
@@ -3511,10 +3566,12 @@
       "title": "AiConversation",
       "description": "Chat message list, bubbles, citations, and queued follow-up prompts.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/copy-button",
         "@glaze/motion",
         "@glaze/style",
@@ -3536,10 +3593,12 @@
       "title": "AiPromptInput",
       "description": "AI prompt composer with attachments, connector bar, send, and stop controls.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/motion",
         "@glaze/style",
         "@glaze/tokens"
@@ -3560,6 +3619,7 @@
       "title": "AiSuggestions",
       "description": "Quick prompt suggestion chips and pending task queue.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
@@ -3614,6 +3674,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/motion",
         "@glaze/style",
         "@glaze/tokens"
@@ -3733,11 +3794,13 @@
       "title": "AiClarifyingQuestion",
       "description": "Follow-up prompt with quick options and custom input that collapses to a summary after answering.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
+        "@glaze/controllable",
         "@glaze/input",
         "@glaze/kbd",
         "@glaze/motion",
@@ -3784,6 +3847,7 @@
       "title": "AiCodeBlock",
       "description": "Code block with diff highlighting and terminal output for AI responses.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
@@ -3813,6 +3877,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/motion",
         "@glaze/segmented-control",
         "@glaze/style",
@@ -3834,11 +3899,13 @@
       "title": "AiDiffReview",
       "description": "Review and accept or reject AI-generated code patches hunk by hunk.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
+        "@glaze/controllable",
         "@glaze/status-pill",
         "@glaze/style"
       ],
@@ -3883,10 +3950,12 @@
       "title": "AiTraceWaterfall",
       "description": "Waterfall timeline showing multi-agent and tool span durations and costs.",
       "dependencies": [
+        "@base-ui/react",
         "cn",
         "motion"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/motion",
         "@glaze/style",
         "@glaze/tokens"
@@ -3911,6 +3980,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tokens"
@@ -4039,6 +4109,7 @@
       "title": "TopologyControls",
       "description": "Toolbar, legend, and minimap controls for the topology canvas.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "@xyflow/react",
         "cn"
@@ -11328,7 +11399,6 @@
       "registryDependencies": [
         "@glaze/button",
         "@glaze/confetti",
-        "@glaze/feature-icon",
         "@glaze/grid",
         "@glaze/members-card",
         "@glaze/nps-score-card",
@@ -12803,7 +12873,6 @@
         "@glaze/disk-temp-card",
         "@glaze/distribution-bar-card",
         "@glaze/dot-matrix-card",
-        "@glaze/feature-icon",
         "@glaze/field",
         "@glaze/gauge-card",
         "@glaze/grid",

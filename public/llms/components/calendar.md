@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/calendar
 - **Import Path**: `@/components/ui/calendar`
 - **Exports**: `getCalendarVars`, `CALENDAR_SURFACE_CLASS`, `CALENDAR_NAV_BUTTON`, `CalendarDayButton`, `Calendar`
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `date-fns`, `react-day-picker`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+- **Registry Dependencies**: `@glaze/controllable`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
 ## When to Use & Alternatives
 
@@ -50,6 +50,7 @@ Extends: `DayButtonProps`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `ref?` | `React.Ref<HTMLButtonElement>` | — | — |
 | `showTodayDot?` | `boolean` | `true` | Whether to show a dot under today when it isn't selected |
 
 ### Calendar
@@ -105,6 +106,7 @@ import {
 } from 'react-day-picker'
 import { CaretDown, CaretLeft, CaretRight, CaretUp } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { useMergedRefs } from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
@@ -186,6 +188,7 @@ export const CALENDAR_NAV_BUTTON = cn(
 )
 
 export interface CalendarDayButtonProps extends DayButtonProps {
+  ref?: React.Ref<HTMLButtonElement>
   /** Whether to show a dot under today when it isn't selected */
   showTodayDot?: boolean
 }
@@ -199,9 +202,11 @@ export function CalendarDayButton({
   modifiers,
   children,
   showTodayDot = true,
+  ref: refProp,
   ...props
 }: CalendarDayButtonProps) {
   const ref = React.useRef<HTMLButtonElement>(null)
+  const mergedRef = useMergedRefs(ref, refProp)
 
   React.useEffect(() => {
     if (modifiers.focused) {
@@ -223,7 +228,7 @@ export function CalendarDayButton({
 
   return (
     <button
-      ref={ref}
+      ref={mergedRef}
       type="button"
       data-slot="calendar-day-button"
       data-day={format(day.date, 'yyyy-MM-dd')}

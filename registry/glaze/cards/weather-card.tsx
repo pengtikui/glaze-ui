@@ -29,12 +29,9 @@ export function WeatherCard({
         <span className="truncate text-[14px] font-medium" style={{ color: theme.soft }}>
           {city}
         </span>
-        <FeatureIcon
-          icon={CloudSunIcon}
-          hue={tone in HUE_PALETTES ? (tone as Hue) : 'sky'}
-          surface="none"
-          size={28}
-        />
+        <FeatureIcon hue={tone in HUE_PALETTES ? (tone as Hue) : 'sky'} surface="none" className="size-7">
+          <CloudSunIcon />
+        </FeatureIcon>
       </div>
       <div className="min-w-0">
         <div className="font-glaze-display text-[48px] leading-none font-bold tracking-[-0.03em]">

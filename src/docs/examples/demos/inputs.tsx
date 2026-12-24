@@ -107,7 +107,6 @@ import {
   NumberFieldIncrement,
   NumberFieldInput,
   NumberFieldLabel,
-  NumberFieldRoot,
   NumberFieldScrubArea,
   NumberFieldUnit,
 } from '@/components/ui/number-field'
@@ -319,14 +318,22 @@ function NumberFieldControlledDemo() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-3">
       <NumberField
-        label="副本数"
         value={replicas}
         onValueChange={setReplicas}
         min={1}
         max={16}
         step={1}
-        unit="台"
-      />
+      >
+        <NumberFieldScrubArea>
+          <NumberFieldLabel>副本数</NumberFieldLabel>
+        </NumberFieldScrubArea>
+        <NumberFieldGroup>
+          <NumberFieldDecrement />
+          <NumberFieldInput />
+          <NumberFieldUnit>台</NumberFieldUnit>
+          <NumberFieldIncrement />
+        </NumberFieldGroup>
+      </NumberField>
       <div className="flex items-center justify-between text-xs text-glaze-n600">
         <span>预估并发：{(replicas ?? 0) * 2500} req/s</span>
         <Button size="sm" variant="ghost" onClick={() => setReplicas(3)}>
@@ -1421,16 +1428,23 @@ function FormNestedListenersDemo() {
           <form.Field name="compute.replicas">
             {(field) => (
               <NumberField
-                surface="white"
-                label="副本数"
-                unit="个"
                 min={1}
                 max={32}
                 value={field.state.value}
                 onValueChange={(val) => {
                   if (val !== null) field.handleChange(val)
                 }}
-              />
+              >
+                <NumberFieldScrubArea>
+                  <NumberFieldLabel>副本数</NumberFieldLabel>
+                </NumberFieldScrubArea>
+                <NumberFieldGroup surface="white">
+                  <NumberFieldDecrement />
+                  <NumberFieldInput />
+                  <NumberFieldUnit>个</NumberFieldUnit>
+                  <NumberFieldIncrement />
+                </NumberFieldGroup>
+              </NumberField>
             )}
           </form.Field>
 
@@ -1872,7 +1886,7 @@ function InlineEditDemo() {
   const [title, setTitle] = React.useState('华东主集群 · 边缘网关')
   return (
     <div className="flex flex-col items-start gap-2">
-      <InlineEdit value={title} onValueCommit={setTitle} className="font-glaze-display text-xl font-semibold">
+      <InlineEdit value={title} onValueCommitted={setTitle} className="font-glaze-display text-xl font-semibold">
         <InlineEditPreview />
         <InlineEditInput />
         <InlineEditControls />
@@ -2106,7 +2120,7 @@ function InlineEditControlledDemo() {
       <div className="flex items-center gap-2">
         <InlineEdit
           value={name}
-          onValueCommit={setName}
+          onValueCommitted={setName}
           editing={editing}
           onEditingChange={setEditing}
           className="text-base font-semibold"
@@ -2753,35 +2767,75 @@ export function Example() {
     hero: {
       render: () => (
         <div className="w-full max-w-xs">
-          <NumberField defaultValue={24} min={16} max={32} unit="°C" />
+          <NumberField defaultValue={24} min={16} max={32}>
+            <NumberFieldGroup>
+              <NumberFieldDecrement />
+              <NumberFieldInput />
+              <NumberFieldUnit>°C</NumberFieldUnit>
+              <NumberFieldIncrement />
+            </NumberFieldGroup>
+          </NumberField>
         </div>
       ),
-      code: `import { NumberField } from '@/components/ui/number-field'
+      code: `import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldUnit,
+} from '@/components/ui/number-field'
 
 export function Example() {
-  return <NumberField defaultValue={24} min={16} max={32} unit="°C" />
+  return (
+    <NumberField defaultValue={24} min={16} max={32}>
+      <NumberFieldGroup>
+        <NumberFieldDecrement />
+        <NumberFieldInput />
+        <NumberFieldUnit>°C</NumberFieldUnit>
+        <NumberFieldIncrement />
+      </NumberFieldGroup>
+    </NumberField>
+  )
 }`,
     },
     examples: [
       {
         id: 'scrub-and-controlled',
         title: '拖拽微调',
-        description: '传 label 后，按住标签左右拖动可以调整数值。',
+        description: '标签放进 NumberFieldScrubArea，按住左右拖动就能调整数值。',
         render: () => <NumberFieldControlledDemo />,
         code: `import * as React from 'react'
-import { NumberField } from '@/components/ui/number-field'
+import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldLabel,
+  NumberFieldScrubArea,
+  NumberFieldUnit,
+} from '@/components/ui/number-field'
 
 export function Example() {
   const [replicas, setReplicas] = React.useState<number | null>(3)
   return (
     <NumberField
-      label="副本数"
       value={replicas}
       onValueChange={setReplicas}
       min={1}
       max={16}
-      unit="台"
-    />
+    >
+      <NumberFieldScrubArea>
+        <NumberFieldLabel>副本数</NumberFieldLabel>
+      </NumberFieldScrubArea>
+      <NumberFieldGroup>
+        <NumberFieldDecrement />
+        <NumberFieldInput />
+        <NumberFieldUnit>台</NumberFieldUnit>
+        <NumberFieldIncrement />
+      </NumberFieldGroup>
+    </NumberField>
   )
 }`,
       },
@@ -2792,42 +2846,63 @@ export function Example() {
         render: () => (
           <div className="flex w-full max-w-md flex-wrap items-end justify-center gap-4">
             <NumberField
-              label="月度预算"
               defaultValue={1200}
               min={0}
               step={100}
               format={{ style: 'currency', currency: 'CNY', maximumFractionDigits: 0 }}
-            />
+            >
+              <NumberFieldScrubArea>
+                <NumberFieldLabel>月度预算</NumberFieldLabel>
+              </NumberFieldScrubArea>
+              <NumberFieldGroup />
+            </NumberField>
             <NumberField
-              label="缩放比例"
               defaultValue={0.75}
               min={0}
               max={1}
               step={0.05}
               smallStep={0.01}
               format={{ style: 'percent' }}
-            />
+            >
+              <NumberFieldScrubArea>
+                <NumberFieldLabel>缩放比例</NumberFieldLabel>
+              </NumberFieldScrubArea>
+              <NumberFieldGroup />
+            </NumberField>
           </div>
         ),
-        code: `import { NumberField } from '@/components/ui/number-field'
+        code: `import {
+  NumberField,
+  NumberFieldGroup,
+  NumberFieldLabel,
+  NumberFieldScrubArea,
+} from '@/components/ui/number-field'
 
 export function Example() {
   return (
     <div className="flex flex-wrap gap-4">
       <NumberField
-        label="月度预算"
         defaultValue={1200}
         step={100}
         format={{ style: 'currency', currency: 'CNY', maximumFractionDigits: 0 }}
-      />
+      >
+        <NumberFieldScrubArea>
+          <NumberFieldLabel>月度预算</NumberFieldLabel>
+        </NumberFieldScrubArea>
+        <NumberFieldGroup />
+      </NumberField>
       <NumberField
-        label="缩放比例"
         defaultValue={0.75}
         min={0}
         max={1}
         step={0.05}
         format={{ style: 'percent' }}
-      />
+      >
+        <NumberFieldScrubArea>
+          <NumberFieldLabel>缩放比例</NumberFieldLabel>
+        </NumberFieldScrubArea>
+        <NumberFieldGroup />
+      </NumberField>
     </div>
   )
 }`,
@@ -2839,17 +2914,42 @@ export function Example() {
         minHeight: 160,
         render: () => (
           <div className="flex flex-wrap items-end justify-center gap-4">
-            <NumberField surface="white" label="最大连接数" defaultValue={128} step={16} />
-            <NumberField surface="white" label="配额" defaultValue={64} disabled />
+            <NumberField defaultValue={128} step={16}>
+              <NumberFieldScrubArea>
+                <NumberFieldLabel>最大连接数</NumberFieldLabel>
+              </NumberFieldScrubArea>
+              <NumberFieldGroup surface="white" />
+            </NumberField>
+            <NumberField defaultValue={64} disabled>
+              <NumberFieldScrubArea>
+                <NumberFieldLabel>配额</NumberFieldLabel>
+              </NumberFieldScrubArea>
+              <NumberFieldGroup surface="white" />
+            </NumberField>
           </div>
         ),
-        code: `import { NumberField } from '@/components/ui/number-field'
+        code: `import {
+  NumberField,
+  NumberFieldGroup,
+  NumberFieldLabel,
+  NumberFieldScrubArea,
+} from '@/components/ui/number-field'
 
 export function Example() {
   return (
     <div className="flex gap-4">
-      <NumberField surface="white" label="最大连接数" defaultValue={128} step={16} />
-      <NumberField surface="white" label="配额" defaultValue={64} disabled />
+      <NumberField defaultValue={128} step={16}>
+        <NumberFieldScrubArea>
+          <NumberFieldLabel>最大连接数</NumberFieldLabel>
+        </NumberFieldScrubArea>
+        <NumberFieldGroup surface="white" />
+      </NumberField>
+      <NumberField defaultValue={64} disabled>
+        <NumberFieldScrubArea>
+          <NumberFieldLabel>配额</NumberFieldLabel>
+        </NumberFieldScrubArea>
+        <NumberFieldGroup surface="white" />
+      </NumberField>
     </div>
   )
 }`,
@@ -2857,9 +2957,9 @@ export function Example() {
       {
         id: 'composition',
         title: '组合写法',
-        description: '用 NumberFieldRoot、NumberFieldScrubArea、NumberFieldGroup 等子部件自由排布标签与加减按钮。',
+        description: '用 NumberField、NumberFieldScrubArea、NumberFieldGroup 等子部件自由排布标签与加减按钮。',
         render: () => (
-          <NumberFieldRoot defaultValue={512} min={64} max={4096} step={64} className="w-56">
+          <NumberField defaultValue={512} min={64} max={4096} step={64} className="w-56">
             <div className="flex items-center justify-between">
               <NumberFieldScrubArea>
                 <NumberFieldLabel>内存配额</NumberFieldLabel>
@@ -2874,7 +2974,7 @@ export function Example() {
               </div>
               <NumberFieldIncrement />
             </NumberFieldGroup>
-          </NumberFieldRoot>
+          </NumberField>
         ),
         code: `import {
   NumberFieldDecrement,
@@ -2882,14 +2982,14 @@ export function Example() {
   NumberFieldIncrement,
   NumberFieldInput,
   NumberFieldLabel,
-  NumberFieldRoot,
+  NumberField,
   NumberFieldScrubArea,
   NumberFieldUnit,
 } from '@/components/ui/number-field'
 
 export function Example() {
   return (
-    <NumberFieldRoot defaultValue={512} min={64} max={4096} step={64} className="w-56">
+    <NumberField defaultValue={512} min={64} max={4096} step={64} className="w-56">
       <div className="flex items-center justify-between">
         <NumberFieldScrubArea>
           <NumberFieldLabel>内存配额</NumberFieldLabel>
@@ -2904,7 +3004,7 @@ export function Example() {
         </div>
         <NumberFieldIncrement />
       </NumberFieldGroup>
-    </NumberFieldRoot>
+    </NumberField>
   )
 }`,
       },
@@ -5022,7 +5122,12 @@ export function Example() {
         render: () => <FormNestedListenersDemo />,
         code: `import { FieldLegend, FieldSet } from '@/components/ui/fieldset'
 import { Form, FormControl, FormItem, FormLabel, FormSubmit, useForm } from '@/components/ui/form'
-import { NumberField } from '@/components/ui/number-field'
+import {
+  NumberField,
+  NumberFieldGroup,
+  NumberFieldLabel,
+  NumberFieldScrubArea,
+} from '@/components/ui/number-field'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 
@@ -5088,13 +5193,16 @@ export function Example() {
         <form.Field name="compute.replicas">
           {(field) => (
             <NumberField
-              surface="white"
-              label="副本数"
               min={1}
               max={32}
               value={field.state.value}
               onValueChange={(v) => v !== null && field.handleChange(v)}
-            />
+            >
+              <NumberFieldScrubArea>
+                <NumberFieldLabel>副本数</NumberFieldLabel>
+              </NumberFieldScrubArea>
+              <NumberFieldGroup surface="white" />
+            </NumberField>
           )}
         </form.Field>
         <form.Field name="compute.autoScale">
@@ -6140,7 +6248,7 @@ import {
 export function Example() {
   const [title, setTitle] = React.useState('华东主集群 · 边缘网关')
   return (
-    <InlineEdit value={title} onValueCommit={setTitle} className="font-glaze-display text-xl font-semibold">
+    <InlineEdit value={title} onValueCommitted={setTitle} className="font-glaze-display text-xl font-semibold">
       <InlineEditPreview />
       <InlineEditInput />
       <InlineEditControls />
@@ -6211,7 +6319,7 @@ export function Example() {
     <div className="flex items-center gap-2">
       <InlineEdit
         value={name}
-        onValueCommit={setName}
+        onValueCommitted={setName}
         editing={editing}
         onEditingChange={setEditing}
       >

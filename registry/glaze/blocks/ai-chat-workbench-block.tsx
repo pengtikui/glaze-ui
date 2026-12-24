@@ -28,6 +28,7 @@ import {
   AiContextMeterTrigger,
   AiModelSelector,
   AiModelSelectorContent,
+  AiModelSelectorGroup,
   AiModelSelectorItem,
   AiModelSelectorLabel,
   AiModelSelectorTrigger,
@@ -215,10 +216,12 @@ export function AiChatWorkbenchBlock({
                   {currentModel.name}
                 </AiModelSelectorTrigger>
                 <AiModelSelectorContent>
-                  <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
-                  {models.map((m) => (
-                    <AiModelSelectorItem key={m.id} model={m} />
-                  ))}
+                  <AiModelSelectorGroup>
+                    <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+                    {models.map((m) => (
+                      <AiModelSelectorItem key={m.id} model={m} />
+                    ))}
+                  </AiModelSelectorGroup>
                 </AiModelSelectorContent>
               </AiModelSelector>
             )}

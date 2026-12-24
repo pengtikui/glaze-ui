@@ -182,7 +182,7 @@ export function NotificationsInboxBlock({
 
         {visible.length === 0 ? (
           <EmptyState size="sm" surface="soft">
-            <EmptyStateIcon icon={BellIcon} hue="lilac" />
+            <EmptyStateIcon hue="lilac"><BellIcon /></EmptyStateIcon>
             <EmptyStateTitle>暂无未读通知</EmptyStateTitle>
             <EmptyStateDescription>所有消息均已处理完毕</EmptyStateDescription>
           </EmptyState>

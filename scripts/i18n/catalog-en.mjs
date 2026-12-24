@@ -150,16 +150,12 @@ export const COMPONENTS_EN = {
   },
   'item-icon': {
     description: 'Tinted icon badge for list rows and inline headings.',
-    dataAttributes: {
-      'data-item-icon': 'Marks the ItemIcon root container',
-    },
   },
   'feature-icon': {
     description: 'Glaze icon container for primary card visuals and feature entries.',
     dataAttributes: {
-      'data-feature-icon': 'Marks the FeatureIcon root container',
-      'data-hue': 'Current hue (sky | mint | peach | ... | coral)',
-      'data-surface': 'Current surface backdrop (none | soft | tinted | solid | circle)',
+      'data-hue': 'Current hue (accent | sky | mint | ... | coral | neutral)',
+      'data-surface': 'Current surface backdrop (none | soft | tinted | solid)',
     },
   },
   // 4. Inputs & Forms (16)
@@ -928,6 +924,8 @@ export const COMPONENTS_EN = {
     description: 'Context window token meter and model selector.',
     dataAttributes: {
       'data-popup-open': 'Present when the usage breakdown or model selector popover is open',
+      'data-highlighted': 'Present on the model under the pointer or keyboard highlight',
+      'data-selected': 'Present on the chosen model',
     },
   },
   'ai-trace-waterfall': {

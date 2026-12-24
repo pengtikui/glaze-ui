@@ -11,7 +11,7 @@ npx shadcn@latest add @glaze/topology-controls
 - **Registry JSON**: `/r/topology-controls.json`
 - **Import Path**: `@/components/ui/topology-controls`
 - **Exports**: `TopologyToolbar`, `TopologyToolbarGroup`, `TopologyToolbarSeparator`, `TopologyToolbarButton`, `TopologyToolbarSearch`, `TopologyToolbarStatusFilter`, `TopologyToolbarDirectionToggle`, `TopologyToolbarFlowToggle`, `TopologyToolbarDensityToggle`, `TopologyToolbarCollapseToggle`, `TopologyToolbarZoom`, `TopologyLegend`, `TopologyLegendItem`, `TopologyMinimap`
-- **NPM Dependencies**: `@phosphor-icons/react`, `@xyflow/react`, `cn`
+- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `@xyflow/react`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/status-dot`, `@glaze/style`, `@glaze/tokens`, `@glaze/tooltip`, `@glaze/topology`
 
 ## When to Use & Alternatives
@@ -135,6 +135,7 @@ Inherits standard Base UI / HTML element props.
 
 ```tsx
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import {
   MiniMap,
   Panel,
@@ -267,7 +268,6 @@ export function TopologyToolbarSearch({
   onValueChange,
   className,
   placeholder = '搜索节点或 IP…',
-  onKeyDown,
   ...props
 }: TopologyToolbarSearchProps) {
   const { matchedNodeIds, selection, selectItem, focusNode } = useTopologyView()
@@ -294,25 +294,27 @@ export function TopologyToolbarSearch({
         type="text"
         value={value}
         onChange={(e) => onValueChange?.(e.target.value)}
-        onKeyDown={(e) => {
-          onKeyDown?.(e)
-          if (e.defaultPrevented) return
-          if (e.key === 'Enter') {
-            e.preventDefault()
-            jump(e.shiftKey ? -1 : 1)
-          } else if (e.key === 'Escape' && value) {
-            // Clear the search first so the canvas doesn't deselect along with it
-            e.stopPropagation()
-            onValueChange?.('')
-          }
-        }}
         placeholder={placeholder}
         aria-label="搜索拓扑节点"
         className={cn(
           'w-28 bg-transparent px-1.5 text-xs text-glaze-n900 placeholder:text-glaze-n500 focus:outline-none sm:w-36',
           className,
         )}
-        {...props}
+        {...mergeProps<'input'>(
+          {
+            onKeyDown(event) {
+              if (event.key === 'Enter') {
+                event.preventDefault()
+                jump(event.shiftKey ? -1 : 1)
+              } else if (event.key === 'Escape' && value) {
+                // Clear the search first so the canvas doesn't deselect along with it
+                event.stopPropagation()
+                onValueChange?.('')
+              }
+            },
+          },
+          props,
+        )}
       />
       {matches && (
         <span
@@ -405,7 +407,6 @@ export interface TopologyToolbarDirectionToggleProps
 /** Switches between horizontal (LR) and vertical (TB) layout; the current direction is read from the canvas. */
 export function TopologyToolbarDirectionToggle({
   onDirectionChange,
-  onClick,
   size = 'sm',
   ...props
 }: TopologyToolbarDirectionToggleProps) {
@@ -416,11 +417,10 @@ export function TopologyToolbarDirectionToggle({
       size={size}
       tooltip={direction === 'LR' ? '改为纵向' : '改为横向'}
       aria-label="切换布局方向"
-      onClick={(e) => {
-        onClick?.(e)
-        onDirectionChange?.(direction === 'LR' ? 'TB' : 'LR')
-      }}
-      {...props}
+      {...mergeProps<typeof TopologyToolbarButton>(
+        { onClick: () => onDirectionChange?.(direction === 'LR' ? 'TB' : 'LR') },
+        props,
+      )}
     >
       {direction === 'LR' ? <ArrowsLeftRight size={15} /> : <ArrowsDownUp size={15} />}
       {size !== 'icon' && (
@@ -440,7 +440,6 @@ export interface TopologyToolbarFlowToggleProps
 /** Plays or pauses the traffic animation on edges; the current state is read from the canvas. */
 export function TopologyToolbarFlowToggle({
   onAnimateFlowChange,
-  onClick,
   size = 'sm',
   ...props
 }: TopologyToolbarFlowToggleProps) {
@@ -453,11 +452,10 @@ export function TopologyToolbarFlowToggle({
       tooltip={animateFlow ? '暂停流量动画' : '播放流量动画'}
       aria-label="切换流量动效"
       aria-pressed={animateFlow}
-      onClick={(e) => {
-        onClick?.(e)
-        onAnimateFlowChange?.(!animateFlow)
-      }}
-      {...props}
+      {...mergeProps<typeof TopologyToolbarButton>(
+        { onClick: () => onAnimateFlowChange?.(!animateFlow) },
+        props,
+      )}
     >
       <Pulse size={15} weight={animateFlow ? 'bold' : 'regular'} />
       {size !== 'icon' && <span className="hidden md:inline">流量</span>}
@@ -473,7 +471,6 @@ export interface TopologyToolbarDensityToggleProps
 /** Switches between detailed (with metrics) and compact node density; the current density is read from the canvas. */
 export function TopologyToolbarDensityToggle({
   onDensityChange,
-  onClick,
   ...props
 }: TopologyToolbarDensityToggleProps) {
   const { density } = useTopologyView()
@@ -482,11 +479,10 @@ export function TopologyToolbarDensityToggle({
       data-slot="topology-toolbar-density-toggle"
       tooltip={density === 'detailed' ? '改为紧凑' : '显示指标'}
       aria-label="切换节点密度"
-      onClick={(e) => {
-        onClick?.(e)
-        onDensityChange?.(density === 'detailed' ? 'compact' : 'detailed')
-      }}
-      {...props}
+      {...mergeProps<typeof TopologyToolbarButton>(
+        { onClick: () => onDensityChange?.(density === 'detailed' ? 'compact' : 'detailed') },
+        props,
+      )}
     >
       {density === 'detailed' ? <SquaresFour size={15} /> : <Rows size={15} />}
     </TopologyToolbarButton>
@@ -495,7 +491,6 @@ export function TopologyToolbarDensityToggle({
 
 /** Collapses or expands all groups at once; hidden when the canvas has no groups. */
 export function TopologyToolbarCollapseToggle({
-  onClick,
   ...props
 }: Omit<TopologyToolbarButtonProps, 'children'>) {
   const { groupSummaries, collapsedGroupIds, collapsibleGroups, setCollapsedGroupIds } =
@@ -508,11 +503,10 @@ export function TopologyToolbarCollapseToggle({
       data-slot="topology-toolbar-collapse-toggle"
       tooltip={allCollapsed ? '展开全部分组' : '收起全部分组'}
       aria-label={allCollapsed ? '展开全部分组' : '收起全部分组'}
-      onClick={(e) => {
-        onClick?.(e)
-        setCollapsedGroupIds(allCollapsed ? [] : [...groupSummaries.keys()])
-      }}
-      {...props}
+      {...mergeProps<typeof TopologyToolbarButton>(
+        { onClick: () => setCollapsedGroupIds(allCollapsed ? [] : [...groupSummaries.keys()]) },
+        props,
+      )}
     >
       {allCollapsed ? <ArrowsOutLineVertical size={15} /> : <ArrowsInLineVertical size={15} />}
     </TopologyToolbarButton>

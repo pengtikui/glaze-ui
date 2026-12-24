@@ -39,6 +39,7 @@ import {
   AiContextMeterTrigger,
   AiModelSelector,
   AiModelSelectorContent,
+  AiModelSelectorGroup,
   AiModelSelectorItem,
   AiModelSelectorLabel,
   AiModelSelectorTrigger,
@@ -157,13 +158,13 @@ const DARK_TONE_FOR_HUE: Partial<Record<PastelHue, DarkTone>> = {
   aqua: 'aqua-dark',
 }
 
-const HERO_ICONS: { icon: typeof SparklesIcon; label: keyof HomeCopy['heroIcons'] }[] = [
-  { icon: SparklesIcon, label: 'ai' },
-  { icon: ChartDonutIcon, label: 'charts' },
-  { icon: BotIcon, label: 'agents' },
-  { icon: NetworkIcon, label: 'topology' },
-  { icon: CalendarIcon, label: 'calendar' },
-  { icon: RocketIcon, label: 'pages' },
+const HERO_ICONS: { icon: React.ReactNode; label: keyof HomeCopy['heroIcons'] }[] = [
+  { icon: <SparklesIcon />, label: 'ai' },
+  { icon: <ChartDonutIcon />, label: 'charts' },
+  { icon: <BotIcon />, label: 'agents' },
+  { icon: <NetworkIcon />, label: 'topology' },
+  { icon: <CalendarIcon />, label: 'calendar' },
+  { icon: <RocketIcon />, label: 'pages' },
 ]
 
 const AI_MODELS: { id: string; key: keyof HomeCopy['modelTags']; name: string; provider: string; contextWindow: string }[] = [
@@ -789,13 +790,9 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     title={copy.heroIcons[item.label]}
                     className="flex items-center justify-center no-underline"
                   >
-                    <FeatureIcon
-                      icon={item.icon}
-                      hue="accent"
-                      surface="tinted"
-                      size={24}
-                      className="h-13 w-full rounded-inner"
-                    />
+                    <FeatureIcon hue="accent" surface="tinted" size="md" className="h-13 w-full rounded-inner">
+                      {item.icon}
+                    </FeatureIcon>
                   </a>
                 ))}
               </div>
@@ -1077,11 +1074,11 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             </div>
 
             <div className="flex items-center gap-2">
-              <FeatureIcon icon={BlocksIcon} hue="accent" surface="tinted" size={20} />
-              <FeatureIcon icon={ChartPieIcon} hue="accent" surface="tinted" size={20} />
-              <FeatureIcon icon={BotIcon} hue="accent" surface="tinted" size={20} />
-              <FeatureIcon icon={NetworkIcon} hue="accent" surface="tinted" size={20} />
-              <FeatureIcon icon={SlidersIcon} hue="accent" surface="tinted" size={20} />
+              <FeatureIcon hue="accent" surface="tinted" size="md"><BlocksIcon /></FeatureIcon>
+              <FeatureIcon hue="accent" surface="tinted" size="md"><ChartPieIcon /></FeatureIcon>
+              <FeatureIcon hue="accent" surface="tinted" size="md"><BotIcon /></FeatureIcon>
+              <FeatureIcon hue="accent" surface="tinted" size="md"><NetworkIcon /></FeatureIcon>
+              <FeatureIcon hue="accent" surface="tinted" size="md"><SlidersIcon /></FeatureIcon>
               <ArrowRight
                 size={16}
                 weight="bold"
@@ -1264,10 +1261,12 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     {currentDemoModel?.name}
                   </AiModelSelectorTrigger>
                   <AiModelSelectorContent side="bottom">
-                    <AiModelSelectorLabel>{copy.capabilities.selectModel}</AiModelSelectorLabel>
-                    {aiModels.map((m) => (
-                      <AiModelSelectorItem key={m.id} model={m} />
-                    ))}
+                    <AiModelSelectorGroup>
+                      <AiModelSelectorLabel>{copy.capabilities.selectModel}</AiModelSelectorLabel>
+                      {aiModels.map((m) => (
+                        <AiModelSelectorItem key={m.id} model={m} />
+                      ))}
+                    </AiModelSelectorGroup>
                   </AiModelSelectorContent>
                 </AiModelSelector>
                 <AiContextMeter

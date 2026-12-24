@@ -3,6 +3,11 @@ import { ArrowClockwise, CircleNotch, Eye, EyeSlash } from '@phosphor-icons/reac
 import { cn } from 'cn'
 import { CopyButton } from '@/components/ui/copy-button'
 import { useTileTheme } from '@/components/ui/tile'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export type KeyValueLayout = 'list' | 'grid'
@@ -103,6 +108,8 @@ export function KeyValueValue({
   )
 }
 
+export type KeyValueSecretChangeEventDetails = ChangeEventDetails<'trigger-press'>
+
 export interface KeyValueSecretProps extends Omit<React.ComponentProps<'dd'>, 'children'> {
   /** Plaintext secret, when it is already on the client */
   value?: string
@@ -119,7 +126,7 @@ export interface KeyValueSecretProps extends Omit<React.ComponentProps<'dd'>, 'c
   /** Initial shown state (uncontrolled) */
   defaultRevealed?: boolean
   /** Called when the shown state changes */
-  onRevealedChange?: (revealed: boolean) => void
+  onRevealedChange?: (revealed: boolean, eventDetails: KeyValueSecretChangeEventDetails) => void
   /** Called when `loadValue` rejects */
   onLoadError?: (error: unknown) => void
   /** Text shown when loading fails */
@@ -146,8 +153,7 @@ export function KeyValueSecret({
   className,
   ...props
 }: KeyValueSecretProps) {
-  const [revealedState, setRevealedState] = React.useState(defaultRevealed)
-  const revealed = revealedProp ?? revealedState
+  const [revealed, setRevealed] = useControllableState(revealedProp, defaultRevealed, onRevealedChange)
   const [load, setLoad] = React.useState<SecretLoad>({ status: 'idle' })
   const pendingRef = React.useRef<Promise<string> | null>(null)
   const loadValueRef = React.useRef(loadValue)
@@ -184,18 +190,16 @@ export function KeyValueSecret({
     return pendingRef.current
   }, [plaintext])
 
-  const setRevealed = (next: boolean) => {
-    if (revealedProp === undefined) setRevealedState(next)
-    onRevealedChange?.(next)
-  }
-
-  const toggle = () => {
-    if (revealed && plaintext !== undefined) return setRevealed(false)
-    if (plaintext !== undefined) return setRevealed(true)
+  const toggle = (event: React.MouseEvent) => {
+    const eventDetails: KeyValueSecretChangeEventDetails = createChangeEventDetails('trigger-press', event)
+    if (plaintext !== undefined) {
+      setRevealed(!revealed, eventDetails)
+      return
+    }
     // Load first (or retry after a failure), then show.
     resolveValue().then(
       () => {
-        if (!revealed) setRevealed(true)
+        if (!revealed) setRevealed(true, eventDetails)
       },
       () => {},
     )

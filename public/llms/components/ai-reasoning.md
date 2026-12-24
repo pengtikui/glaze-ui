@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/ai-reasoning
 - **Import Path**: `@/components/ui/ai-reasoning`
 - **Exports**: `AiReasoning`, `AiReasoningTrigger`, `AiReasoningAction`, `AiReasoningContent`
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
+- **Registry Dependencies**: `@glaze/controllable`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
 ## When to Use & Alternatives
 
@@ -35,13 +35,12 @@ npx shadcn@latest add @glaze/ai-reasoning
 
 ### AiReasoning
 
-Extends: `Omit<React.ComponentProps<typeof BaseCollapsible.Root>, 'onOpenChange'>`
+Extends: `React.ComponentProps<typeof BaseCollapsible.Root>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `isStreaming?` | `boolean` | `false` | The model is streaming its reasoning |
+| `streaming?` | `boolean` | `false` | The model is streaming its reasoning |
 | `duration?` | `number` | — | Thinking time (seconds); counted live during streaming when omitted |
-| `onOpenChange?` | `(open: boolean) => void` | — | — |
 | `autoCollapse?` | `boolean` | `false` | Opens when output starts, closes when it ends |
 | `hue?` | `Hue` | `'accent'` | — |
 
@@ -69,7 +68,7 @@ Inherits standard Base UI / HTML element props.
 
 | Property | Type | Required |
 | --- | --- | --- |
-| `isStreaming` | `boolean` | Yes |
+| `streaming` | `boolean` | Yes |
 | `duration` | `number` | No |
 | `elapsed` | `number` | No |
 | `hue` | `Hue` | Yes |
@@ -93,16 +92,15 @@ import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { Brain, CaretDown } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { createChangeEventDetails, useControllableState } from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-export interface AiReasoningProps
-  extends Omit<React.ComponentProps<typeof BaseCollapsible.Root>, 'onOpenChange'> {
+export interface AiReasoningProps extends React.ComponentProps<typeof BaseCollapsible.Root> {
   /** The model is streaming its reasoning */
-  isStreaming?: boolean
+  streaming?: boolean
   /** Thinking time (seconds); counted live during streaming when omitted */
   duration?: number
-  onOpenChange?: (open: boolean) => void
   /** Opens when output starts, closes when it ends */
   autoCollapse?: boolean
   hue?: Hue
@@ -138,19 +136,19 @@ const PANEL_MOTION =
   'h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity,margin] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:mt-0 data-starting-style:h-0 data-starting-style:opacity-0'
 
 interface AiReasoningContextValue {
-  isStreaming: boolean
+  streaming: boolean
   duration?: number
   elapsed?: number
   hue: Hue
 }
 
 const AiReasoningContext = React.createContext<AiReasoningContextValue>({
-  isStreaming: false,
+  streaming: false,
   hue: 'lilac',
 })
 
 export function AiReasoning({
-  isStreaming = false,
+  streaming = false,
   duration,
   open: controlledOpen,
   defaultOpen = false,
@@ -160,51 +158,40 @@ export function AiReasoning({
   className,
   ...props
 }: AiReasoningProps) {
-  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen || isStreaming)
+  const [open, setOpen] = useControllableState(controlledOpen, defaultOpen || streaming, onOpenChange)
   const [elapsed, setElapsed] = React.useState<number | undefined>(undefined)
-  const isControlled = controlledOpen !== undefined
-  const open = isControlled ? controlledOpen : uncontrolledOpen
-
-  const handleOpenChange = React.useCallback(
-    (next: boolean) => {
-      if (!isControlled) setUncontrolledOpen(next)
-      onOpenChange?.(next)
-    },
-    [isControlled, onOpenChange],
-  )
-
-  const prevStreaming = React.useRef(isStreaming)
+  const prevStreaming = React.useRef(streaming)
   React.useEffect(() => {
-    if (isStreaming && !prevStreaming.current) {
-      handleOpenChange(true)
-    } else if (!isStreaming && prevStreaming.current && autoCollapse) {
-      handleOpenChange(false)
+    if (streaming && !prevStreaming.current) {
+      setOpen(true, createChangeEventDetails('none'))
+    } else if (!streaming && prevStreaming.current && autoCollapse) {
+      setOpen(false, createChangeEventDetails('none'))
     }
-    prevStreaming.current = isStreaming
-  }, [isStreaming, autoCollapse, handleOpenChange])
+    prevStreaming.current = streaming
+  }, [streaming, autoCollapse, setOpen])
 
   React.useEffect(() => {
-    if (!isStreaming || duration !== undefined) return
+    if (!streaming || duration !== undefined) return
     const started = Date.now()
     setElapsed(0)
     const id = window.setInterval(() => {
       setElapsed(Number(((Date.now() - started) / 1000).toFixed(1)))
     }, 100)
     return () => window.clearInterval(id)
-  }, [isStreaming, duration])
+  }, [streaming, duration])
 
   const value = React.useMemo(
-    () => ({ isStreaming, duration, elapsed, hue }),
-    [isStreaming, duration, elapsed, hue],
+    () => ({ streaming, duration, elapsed, hue }),
+    [streaming, duration, elapsed, hue],
   )
 
   return (
     <AiReasoningContext.Provider value={value}>
       <BaseCollapsible.Root
         data-slot="ai-reasoning"
-        data-streaming={isStreaming ? '' : undefined}
+        data-streaming={streaming ? '' : undefined}
         open={open}
-        onOpenChange={(next) => handleOpenChange(next)}
+        onOpenChange={setOpen}
         className={cn('w-full rounded-inner px-3.5 py-2.5', REASONING_SURFACE[hue], className)}
         {...props}
       />
@@ -218,11 +205,11 @@ export function AiReasoningTrigger({
   children,
   ...props
 }: React.ComponentProps<typeof BaseCollapsible.Trigger>) {
-  const { isStreaming, duration, elapsed, hue } = React.useContext(AiReasoningContext)
+  const { streaming, duration, elapsed, hue } = React.useContext(AiReasoningContext)
   const palette = HUE_PALETTES[hue]
   const resolvedDuration = duration ?? elapsed
 
-  const defaultLabel = isStreaming
+  const defaultLabel = streaming
     ? resolvedDuration !== undefined && resolvedDuration > 0
       ? `思考中 ${resolvedDuration.toFixed(1)}s`
       : '思考中…'
@@ -243,7 +230,7 @@ export function AiReasoningTrigger({
         <span
           className={cn(
             'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
-            isStreaming && 'animate-glaze-blink',
+            streaming && 'animate-glaze-blink',
           )}
           style={{ backgroundColor: palette[100], color: palette[700] }}
         >
@@ -252,9 +239,9 @@ export function AiReasoningTrigger({
         <span
           className={cn(
             'truncate text-sm font-semibold tabular-nums',
-            isStreaming && 'animate-glaze-shimmer',
+            streaming && 'animate-glaze-shimmer',
           )}
-          style={isStreaming ? undefined : { color: palette[900] }}
+          style={streaming ? undefined : { color: palette[900] }}
         >
           {children ?? defaultLabel}
         </span>
@@ -272,11 +259,12 @@ export function AiReasoningTrigger({
 /** Action buttons during streamed reasoning (e.g. "Answer now" to cut deep thinking short). */
 export function AiReasoningAction({
   className,
+  style,
   children = '立即回答',
   ...props
 }: React.ComponentProps<'button'>) {
-  const { isStreaming, hue } = React.useContext(AiReasoningContext)
-  if (!isStreaming) return null
+  const { streaming, hue } = React.useContext(AiReasoningContext)
+  if (!streaming) return null
   const palette = HUE_PALETTES[hue]
 
   return (
@@ -288,7 +276,7 @@ export function AiReasoningAction({
         PRESS_CLASS,
         className,
       )}
-      style={{ backgroundColor: palette[100], color: palette[900] }}
+      style={{ backgroundColor: palette[100], color: palette[900], ...style }}
       {...props}
     >
       {children}
@@ -301,7 +289,7 @@ export function AiReasoningContent({
   children,
   ...props
 }: React.ComponentProps<typeof BaseCollapsible.Panel>) {
-  const { isStreaming, hue } = React.useContext(AiReasoningContext)
+  const { streaming, hue } = React.useContext(AiReasoningContext)
 
   return (
     <BaseCollapsible.Panel
@@ -316,7 +304,7 @@ export function AiReasoningContent({
         )}
       >
         {children}
-        {isStreaming && (
+        {streaming && (
           <span
             aria-hidden="true"
             className="animate-glaze-caret ml-0.5 inline-block h-3.5 w-1.5 rounded-[1px] bg-current align-middle"

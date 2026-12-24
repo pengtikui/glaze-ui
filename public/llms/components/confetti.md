@@ -11,7 +11,7 @@ npx shadcn@latest add @glaze/confetti
 - **Registry JSON**: `/r/confetti.json`
 - **Import Path**: `@/components/ui/confetti`
 - **Exports**: `Confetti`, `useConfetti`, `ConfettiButton`
-- **NPM Dependencies**: `canvas-confetti`, `cn`
+- **NPM Dependencies**: `@base-ui/react`, `canvas-confetti`, `cn`
 - **Registry Dependencies**: `@glaze/button`, `@glaze/tokens`
 
 ## When to Use & Alternatives
@@ -77,6 +77,7 @@ Extends: `ButtonProps`
 
 ```tsx
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import canvasConfetti from 'canvas-confetti'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
@@ -290,17 +291,18 @@ export interface ConfettiButtonProps extends ButtonProps {
 }
 
 /** A Button that throws confetti from where it stands when pressed. */
-export function ConfettiButton({ preset = 'burst', options, onClick, ...props }: ConfettiButtonProps) {
+export function ConfettiButton({ preset = 'burst', options, ...props }: ConfettiButtonProps) {
   const fire = useConfetti()
   return (
     <Button
       data-slot="confetti-button"
-      onClick={(event) => {
-        onClick?.(event)
-        if (event.defaultPrevented) return
-        fire({ preset, from: preset === 'burst' ? event.currentTarget : null, ...options })
-      }}
-      {...props}
+      {...mergeProps<typeof Button>(
+        {
+          onClick: (event) =>
+            fire({ preset, from: preset === 'burst' ? event.currentTarget : null, ...options }),
+        },
+        props,
+      )}
     />
   )
 }

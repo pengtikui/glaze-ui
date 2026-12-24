@@ -424,7 +424,7 @@ export function WorkspaceApprovalCenterBlock({
       {visibleItems.length === 0 ? (
         <Tile size="f" tone="white">
           <EmptyState size="md">
-            <EmptyStateIcon icon={CheckIcon} hue="mint" />
+            <EmptyStateIcon hue="mint"><CheckIcon /></EmptyStateIcon>
             <EmptyStateTitle>当前列表为空</EmptyStateTitle>
             <EmptyStateDescription>所有待办已处理完成，或可切换上方筛选查看历史单据</EmptyStateDescription>
           </EmptyState>

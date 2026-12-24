@@ -510,7 +510,7 @@ function KindsDemo() {
       {(Object.keys(TOPOLOGY_KIND_META) as TopologyNodeKind[]).map((kind) => (
         <div key={kind} className="flex items-center gap-2.5 rounded-inner bg-glaze-n0 p-2.5">
           <ItemIcon hue={TOPOLOGY_KIND_META[kind].defaultHue} size="sm" className="shrink-0">
-            <TopologyKindIcon kind={kind} size={16} />
+            <TopologyKindIcon kind={kind} />
           </ItemIcon>
           <div className="min-w-0">
             <div className="truncate text-xs font-medium text-glaze-n900">

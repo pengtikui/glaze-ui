@@ -23,7 +23,7 @@ export interface SocialStatusCardProps extends CardTileProps {
   elapsed?: string
   /** Custom icon override */
   icon?: React.ReactNode
-  /** Link to open on click */
+  /** Turns the card into a link that opens in a new tab */
   href?: string
   /** Card tone */
   tone?: TileTone
@@ -49,7 +49,15 @@ export function SocialStatusCard({
   const sem = SEMANTIC_TOKENS[status]
 
   return (
-    <Tile size={size} tone={tone} href={href} interactive={Boolean(href)} className={cn('justify-between gap-3', className)} data-slot="social-status-card" {...props}>
+    <Tile
+      size={size}
+      tone={tone}
+      interactive={Boolean(href)}
+      render={href ? <a href={href} target="_blank" rel="noreferrer" /> : undefined}
+      className={cn('justify-between gap-3', className)}
+      data-slot="social-status-card"
+      {...props}
+    >
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <SocialPlatformBadge platform={platform} size="sm" icon={icon} />

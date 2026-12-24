@@ -267,6 +267,7 @@ export function AlertAction({ className, ...props }: React.ComponentProps<'div'>
 
 export function AlertClose({
   className,
+  style,
   children,
   ...props
 }: React.ComponentProps<'button'>) {
@@ -281,7 +282,7 @@ export function AlertClose({
         PRESS_CLASS,
         className,
       )}
-      style={hue ? { color: HUE_PALETTES[hue][700] } : undefined}
+      style={{ ...(hue && { color: HUE_PALETTES[hue][700] }), ...style }}
       {...props}
     >
       {children ?? <X size={15} weight="bold" />}

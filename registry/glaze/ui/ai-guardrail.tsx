@@ -2,6 +2,11 @@ import * as React from 'react'
 import { Eye, EyeSlash, ShieldSlash, ShieldWarning } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { StatusPill } from '@/components/ui/status-pill'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export type AiGuardrailKind = 'policy' | 'injection' | 'pii'
@@ -133,22 +138,37 @@ export function AiGuardrailActions({ className, ...props }: React.ComponentProps
   )
 }
 
+export type AiRedactedTextChangeEventDetails = ChangeEventDetails<'trigger-press'>
+
 export interface AiRedactedTextProps extends React.ComponentProps<'span'> {
   /** Redaction category label, e.g. phone number, ID number, secret key */
   label?: string
   /** Allows clicking to reveal the original text temporarily */
   revealable?: boolean
+  /** Whether the original text is shown (controlled) */
+  revealed?: boolean
+  /** Whether it is shown at first (uncontrolled) */
+  defaultRevealed?: boolean
+  /** Called when the text is shown or covered again */
+  onRevealedChange?: (revealed: boolean, eventDetails: AiRedactedTextChangeEventDetails) => void
 }
 
 /** Monospace PII redaction mask; toggling visibility doesn't reflow the paragraph. */
 export function AiRedactedText({
   label = '敏感信息',
   revealable = false,
+  revealed: controlledRevealed,
+  defaultRevealed = false,
+  onRevealedChange,
   className,
   children,
   ...props
 }: AiRedactedTextProps) {
-  const [revealed, setRevealed] = React.useState(false)
+  const [revealed, setRevealed] = useControllableState(
+    controlledRevealed,
+    defaultRevealed,
+    onRevealedChange,
+  )
 
   return (
     <span
@@ -176,7 +196,9 @@ export function AiRedactedText({
         <button
           type="button"
           aria-label={revealed ? '重新遮蔽' : '临时查看'}
-          onClick={() => setRevealed((v) => !v)}
+          onClick={(event) =>
+            setRevealed(!revealed, createChangeEventDetails('trigger-press', event))
+          }
           className="relative z-10 inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-full text-glaze-n600 hover:text-glaze-n900"
         >
           {revealed ? <EyeSlash size={11} weight="bold" /> : <Eye size={11} weight="bold" />}

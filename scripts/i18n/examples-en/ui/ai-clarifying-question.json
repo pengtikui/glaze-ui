@@ -1,5 +1,6 @@
 {
-  "<span>修改</span>": "<span>Edit</span>",
+  "修改": "Edit",
   "输入其他要求…": "Something else…",
-  "submitLabel = '确认'": "submitLabel = 'Confirm'"
+  "'确认'": "'Confirm'",
+  "其他要求": "Something else"
 }

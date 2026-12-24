@@ -7,6 +7,7 @@ import {
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
+import { useMergedRefs } from '@/lib/controllable'
 import { alpha, DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface SankeyNodeData {
@@ -202,10 +203,12 @@ export function SankeyChart({
   onNodeClick,
   valueFormatter,
   className,
+  ref,
   ...props
 }: SankeyChartProps) {
   const theme = useChartTheme(tone)
   const containerRef = React.useRef<HTMLDivElement>(null)
+  const mergedRef = useMergedRefs(containerRef, ref)
   const [width, setWidth] = React.useState(560)
 
   React.useEffect(() => {
@@ -237,7 +240,7 @@ export function SankeyChart({
 
   return (
     <ChartContainer
-      ref={containerRef}
+      ref={mergedRef}
       data-slot="sankey-chart"
       config={config}
       tone={tone}

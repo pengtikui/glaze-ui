@@ -145,10 +145,12 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **NEVER** pass `asChild` (that is Radix UI). Base UI uses the `render` prop (e.g., `<DialogTrigger render={<Button>Open</Button>} />`).
 - Import directly from single component files: `@/components/ui/button`, `@/components/cards/status-card`, `@/components/blocks/auth-login-block`, `@/lib/tokens`, `@/lib/motion`.
 - Utility class merger is `import { cn } from 'cn'` (`shadcn-ui/cn`).
-- Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use `@phosphor-icons/react`, boxed with `<ItemIcon>` when tinted; a project already on `lucide-react` (`strokeWidth={1.75}`) or `@remixicon/react` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside `<FeatureIcon>`: `import WalletIcon from 'kubai-icons-react/icons/wallet'`, `icon={WalletIcon}`; names in `/llms/icons.md`. The import path picks the style: `/icons/*` is layered (default), `/duotone/icons/*` duotone, `/line/icons/*` line (`variant`, `strokeWidth`); keep one style per page. Never put Kubai icons in controls or rows.
+- Icons: two roles. UI icons (buttons, inputs, menus, list rows, inline status; 14–20px, single color) use `@phosphor-icons/react`, boxed with `<ItemIcon>` when tinted; a project already on `lucide-react` (`strokeWidth={1.75}`) or `@remixicon/react` may keep it, but use one UI library per app. Feature icons (card hero, app entry, empty and result states; 24px+) use Kubai inside `<FeatureIcon>`: `import WalletIcon from 'kubai-icons-react/icons/wallet'`, `<FeatureIcon><WalletIcon /></FeatureIcon>` (the wrapper sets color and size); names in `/llms/icons.md`. The import path picks the style: `/icons/*` is layered (default), `/duotone/icons/*` duotone, `/line/icons/*` line (`variant`, `strokeWidth`); keep one style per page. Never put Kubai icons in controls or rows.
 
 ## Customizing Components (shadcn-style)
 - Every rendered part accepts `className` (merged last with `cn`, so it wins) and forwards the rest of its HTML / Base UI props. Do not look for style props like `maxWidth`, `width` or `xxxClassName`; they do not exist.
+- Your event handlers run before the built-in ones. Call `event.preventBaseUIHandler()` in a handler to skip what the component would do next.
+- Most change callbacks, such as `onValueChange` and `onOpenChange`, get `eventDetails` as the second argument: `eventDetails.reason` tells what caused the change and `eventDetails.cancel()` keeps the current state.
 - Composite components are composition-only, with shadcn names: the root keeps the plain name (`Drawer`, `Select`, `Tooltip`) and parts are `DrawerTrigger`, `DrawerContent`, `DrawerHeader`, `DrawerTitle`, `DrawerFooter`, `SelectTrigger`, `SelectItem`… There are no `title` / `footer` / `items` / `options` shortcut props. Glaze-only components (charts, AI, topology, `SegmentedControl`, `StatusPill`) take data props and also export composable parts.
 - Every part carries `data-slot="<component>-<part>"`; style descendants from a parent with `[&_[data-slot=drawer-footer]]:justify-between`.
 - Root state props (`open`, `defaultOpen`, `onOpenChange`, `value`, `onValueChange`, `disabled`…) pass straight through to Base UI.
@@ -858,8 +860,7 @@ Container for all cards with 15 tones and 5 grid sizes and a hairline border.
 **Tile Props:**
 - `tone: TileTone` = `'white'` — Background
 - `size: TileSize` = `'s'` — Grid size: s 1×1, w 2×1, t 1×2, l 2×2, f full width
-- `interactive: boolean` = `false` — Lifts slightly on hover
-- `href: string` — Link opened in a new tab on click
+- `interactive: boolean` = `false` — Lifts slightly on hover. For a card that is a link or a button, together with `render`
 
 **Data Attributes:** `data-tone` (Current card tone (white | sky | mint | ... | ink)), `data-size` (Current card grid size (s | w | t | l | f))
 
@@ -1013,13 +1014,14 @@ Button that copies text and shows whether the copy worked.
 Control for switching between light, dark, and system themes.
 - Install: `npx shadcn@latest add @glaze/theme-toggle`
 - Import: `import { ThemeToggle } from '@/components/ui/theme-toggle'`
-- Registry Deps: @glaze/motion, @glaze/style, @glaze/theme
+- Registry Deps: @glaze/controllable, @glaze/motion, @glaze/style, @glaze/theme
 
 **ThemeToggle Props:**
 - `variant: 'icon' | 'segmented'` = `'icon'` — icon is a single button switching between light and dark; segmented picks light, dark or system
 - `size: 'sm' | 'md'` = `'md'`
 - `showLabels: boolean` = `false` — Shows text next to the icons in the segmented style
-- `onThemeChange: (theme: ThemePreference) => void` — Called after switching
+- `onThemeChange: (theme: ThemePreference, eventDetails: ThemeToggleChangeEventDetails) => void` — Called on every switch; cancel it to keep the current theme
+- `ref: React.Ref<HTMLElement>`
 
 ## Toggle — `@glaze/toggle`
 
@@ -1110,7 +1112,7 @@ Track whose thumb must be dragged to the end to run an action.
 - Install: `npx shadcn@latest add @glaze/swipe-to-confirm`
 - Import: `import { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'`
 - Base UI: `@base-ui/react/button` (https://base-ui.com/react/components/button)
-- Registry Deps: @glaze/style
+- Registry Deps: @glaze/controllable, @glaze/style
 - When to use: Payments, transfers, and orders on phones that must not happen by accident; Actions that wait for a server and show pending, done, or failed in place
 - Alternatives: HoldButton (On desktop, or where only a button fits); AlertDialog (The consequences need explaining first); Button (The action can be undone)
 - Keys: `Enter / Space` Confirm
@@ -1119,7 +1121,7 @@ Track whose thumb must be dragged to the end to run an action.
 - `onConfirm: () => void | Promise<unknown>` — Runs when the thumb reaches the end. Return a promise to stay pending until it settles; a rejection shows the error state
 - `status: SwipeToConfirmStatus` — Status (controlled)
 - `defaultStatus: SwipeToConfirmStatus` = `'idle'` — Initial status (uncontrolled)
-- `onStatusChange: (status: SwipeToConfirmStatus) => void` — Called when the status changes
+- `onStatusChange: (status: SwipeToConfirmStatus, eventDetails: SwipeToConfirmChangeEventDetails) => void` — Called when the status changes
 - `threshold: number` = `0.9` — Share of the track (0.5 to 1) the thumb must pass before letting go confirms
 - `resetAfter: number` — Milliseconds from confirmed back to idle, for actions that can repeat
 - `variant: SwipeToConfirmVariant` = `'primary'`
@@ -1237,10 +1239,8 @@ Tinted icon badge for list rows and inline headings.
 
 **ItemIcon Props:**
 - `hue: Hue | 'neutral'` = `'accent'` — Color; switches to a translucent white background on dark cards
-- `size: 'sm' | 'md'` = `'md'` — Size: sm 32px, md 40px (backplate side)
+- `size: 'sm' | 'md'` = `'md'` — Side length: sm 32px, md 40px; the icon takes half of it, also when `className` sets another `size-*`
 - `onTone: TileTone` — Background of the enclosing card; reads the tone of the outer <Tile> by default
-
-**Data Attributes:** `data-item-icon` (Marks the ItemIcon root container)
 
 ## FeatureIcon — `@glaze/feature-icon`
 
@@ -1252,19 +1252,13 @@ Glaze icon container for primary card visuals and feature entries.
 - Alternatives: ItemIcon (14–20px inline icons inside controls or list rows); Avatar (Real user or organization avatars)
 
 **FeatureIcon Props:**
-- `icon: KubaiIconComponent | React.ReactElement | string` (required) — Kubai icon component, e.g. `WalletIcon` from `kubai-icons-react/icons/wallet`; color, size and hover motion are set for you. The import path picks the style: `/icons/*` is layered, `/duotone/icons/*` duotone and `/line/icons/*` line. Also takes an element from any single-color library (Phosphor `weight="duotone"`, Lucide, Remix) or one or two characters.
-- `hue: Hue` = `'accent'` — One of the 9 hues
-- `surface: FeatureIconSurface` = `'soft'` — Backplate style: `solid` is a solid fill with a white icon, for alerts that need emphasis
-- `size: FeatureIconSize | number` = `'md'` — Size: md 48px, lg 64px, xl 80px (backplate side); a number sets the icon size itself
+- `hue: Hue | 'neutral'` = `'accent'` — Icon color
+- `surface: FeatureIconSurface` = `'soft'` — Backplate style: `solid` is a solid fill with a white icon, for alerts that need emphasis; `none` has no backplate and the icon fills the whole size
+- `size: FeatureIconSize` = `'lg'` — Side length: sm 32px, md 40px, lg 48px, xl 64px, 2xl 80px; the icon scales with it, also when `className` sets another `size-*`
 - `count: number` — Number in the top-right corner, e.g. unread count; hidden when 0 or omitted
-- `title: string` — Accessible title; the icon is aria-hidden when omitted
 - `onTone: TileTone` — Background of the enclosing card; reads the tone of the outer <Tile> by default
-- `trigger: 'hover' | 'parent' | 'none'` — What plays the hover motion of a Kubai icon: `parent` (default with a backplate), `hover` (default without one) or `none`
-- `hover: boolean` — Controlled hover motion, e.g. pass true while the whole card is hovered
-- `variant: KubaiIconProps['variant']` — Drawing of a Kubai icon: `color` (default) or `soft` for layered icons; `outline` (default), `line-duo`, `fill` or `solid-tint` for line icons
-- `strokeWidth: number` — Stroke width of a Kubai line icon, 2 by default
 
-**Data Attributes:** `data-feature-icon` (Marks the FeatureIcon root container), `data-hue` (Current hue (sky | mint | peach | ... | coral)), `data-surface` (Current surface backdrop (none | soft | tinted | solid | circle))
+**Data Attributes:** `data-hue` (Current hue (accent | sky | mint | ... | coral | neutral)), `data-surface` (Current surface backdrop (none | soft | tinted | solid))
 
 ## Input — `@glaze/input`
 
@@ -1383,18 +1377,12 @@ Form wrapper built on TanStack Form with validation and error feedback.
 
 Numeric input with increment/decrement controls, bounds, and unit labels.
 - Install: `npx shadcn@latest add @glaze/number-field`
-- Import: `import { NumberField, NumberFieldRoot, NumberFieldScrubArea, NumberFieldLabel, NumberFieldGroup, NumberFieldInput, NumberFieldUnit, NumberFieldDecrement, NumberFieldIncrement } from '@/components/ui/number-field'`
+- Import: `import { NumberField, NumberFieldScrubArea, NumberFieldLabel, NumberFieldGroup, NumberFieldInput, NumberFieldUnit, NumberFieldDecrement, NumberFieldIncrement } from '@/components/ui/number-field'`
 - Base UI: `@base-ui/react/number-field` (https://base-ui.com/react/components/number-field)
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: Numeric inputs with step and boundary constraints such as quantities, quotas, thresholds, or amounts; Supports arrow-key stepping, +/- buttons, and pointer scrubbing (ScrubArea)
 - Alternatives: Slider (Dragging within a relative range without digit-by-digit precision); Input (Digit strings like postal codes or reference numbers); PhoneField (Phone numbers); CreditCardField (Card number, expiry date, and security code); TimeField (Entering a time of day instead of an amount)
 - Keys: `↑ / ↓` Increment or decrement by one step · `Shift + ↑ / Shift + ↓` Increment or decrement by the large step · `Home / End` Jump to min or max if the corresponding bound is set
-
-**NumberField Props:**
-- `label: React.ReactNode` — Label above the input; drag left or right on it to scrub the value
-- `unit: React.ReactNode` — Unit after the value
-- `surface: 'soft' | 'white'` = `'soft'` — Background: soft on white cards, white on the page background
-- `className: string` — Goes on the pill holding the increment and decrement buttons
 
 **NumberFieldGroup Props:**
 - `surface: 'soft' | 'white'` = `'soft'` — Background: soft on white cards, white on the page background
@@ -1440,7 +1428,7 @@ Phone number with a searchable country picker, grouped as you type.
 - Install: `npx shadcn@latest add @glaze/phone-field`
 - Import: `import { formatPhoneNumber, formatPhoneNumberIntl, isPossiblePhoneNumber, isValidPhoneNumber, parsePhoneNumber, PhoneField, PhoneFieldCountry, PhoneFieldInput } from '@/components/ui/phone-field'`
 - Base UI: `@base-ui/react/combobox` (https://base-ui.com/react/components/combobox)
-- Registry Deps: @glaze/combobox, @glaze/formatted-input, @glaze/input, @glaze/style
+- Registry Deps: @glaze/combobox, @glaze/controllable, @glaze/formatted-input, @glaze/input, @glaze/style
 - When to use: Sign-up, delivery, and contact forms that ask for a phone number; People from several countries, with every number stored as +86…
 - Alternatives: OTPField (Entering the code from a text message); Input (Extensions and other numbers without a country format)
 - Keys: `Enter / ↓` Open the list while the country button has focus · `↑ / ↓` Move through the country list · `Enter` Pick a country and return to the input · `Esc` Close the list
@@ -1552,7 +1540,7 @@ Row that is a slider end to end, with a number you can also type.
 - Install: `npx shadcn@latest add @glaze/scrub-slider`
 - Import: `import { ScrubSlider, ScrubSliderLabel, ScrubSliderValue, ScrubSliderInput, ScrubSliderTicks, ScrubSliderGroup } from '@/components/ui/scrub-slider'`
 - Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
-- Registry Deps: @glaze/style, @glaze/tokens
+- Registry Deps: @glaze/controllable, @glaze/style, @glaze/tokens
 - When to use: Rows of numbers in a settings panel, with the name, value, and slider on one line; Values tuned by watching the result, with an exact number typed now and then
 - Alternatives: Slider (You need tick labels, a two-ended range, or a label on its own line); NumberField (Exact numbers are typed most of the time)
 - Keys: `← / →` Lower or raise the value by one step · `Shift + ← / →` Move ten steps at a time · `Home / End` Go to the lowest or highest value · `Enter` Start typing in ScrubSliderInput; Enter again saves and Esc cancels
@@ -1580,21 +1568,22 @@ Row that is a slider end to end, with a number you can also type.
 File uploader with drag-and-drop, type/size validation, and progress list.
 - Install: `npx shadcn@latest add @glaze/file-upload`
 - Import: `import { formatFileSize, FileUpload, FileUploadDropzone, FileUploadTrigger, FileUploadList, FileUploadItem, FileUploadItemPreview, FileUploadItemMetadata, FileUploadItemProgress, FileUploadItemDelete, FileUploadClear } from '@/components/ui/file-upload'`
-- Registry Deps: @glaze/button, @glaze/item-icon, @glaze/motion, @glaze/progress, @glaze/style, @glaze/tokens
+- Registry Deps: @glaze/button, @glaze/controllable, @glaze/item-icon, @glaze/motion, @glaze/progress, @glaze/style, @glaze/tokens
 - When to use: Drag-and-drop file upload with type/size validation and queue management in forms or import flows
 - Alternatives: AiPromptInput (Attaching context files directly to AI chat messages)
 - Keys: `Enter / Space` Open the system file picker
 
 **FileUpload Props:**
 - `value: File[]` — Selected files (controlled)
-- `defaultValue: File[]` = `[]` — Default selected files (uncontrolled)
-- `onValueChange: (files: File[]) => void` — Called when the file list changes
+- `defaultValue: File[]` = `NO_FILES` — Default selected files (uncontrolled)
+- `onValueChange: (files: File[], eventDetails: FileUploadChangeEventDetails) => void` — Called when the file list changes
 - `onFilesAccept: (files: File[]) => void` — Fired when a new file passes validation
 - `onFilesReject: (rejections: FileRejection[]) => void` — Fired when a file fails validation
 - `accept: string` — Accepted file types, same as input[accept]
 - `multiple: boolean` = `true` — Allows selecting multiple files
 - `maxFiles: number` — Max number of files
 - `maxSize: number` — Max bytes per file
+- `name: string` — Submits the files with a form under this name
 - `disabled: boolean` = `false` — Disables uploading
 
 **FileUploadItem Props:**
@@ -1609,8 +1598,8 @@ File uploader with drag-and-drop, type/size validation, and progress list.
 
 Click or press Enter to edit text in place without layout shift.
 - Install: `npx shadcn@latest add @glaze/inline-edit`
-- Import: `import { InlineEdit, InlineEditPreview, InlineEditInput, InlineEditControls } from '@/components/ui/inline-edit'`
-- Registry Deps: @glaze/motion, @glaze/style
+- Import: `import { InlineEdit, InlineEditPreview, InlineEditInput, InlineEditControls, InlineEditSubmit, InlineEditCancel } from '@/components/ui/inline-edit'`
+- Registry Deps: @glaze/controllable, @glaze/motion, @glaze/style
 - When to use: Titles, labels, or notes that are primarily read and edited in place occasionally
 - Alternatives: Input (Always-editable form fields where an input box should stay visible)
 - Keys: `Enter` Start editing or commit changes · `Esc` Discard changes and restore the previous value
@@ -1618,9 +1607,10 @@ Click or press Enter to edit text in place without layout shift.
 **InlineEdit Props:**
 - `value: string` — Current text value (controlled)
 - `defaultValue: string` = `''` — Initial text value (uncontrolled)
-- `onValueCommit: (value: string) => void` — Called after saving is confirmed
+- `onValueCommitted: (value: string, eventDetails: InlineEditCommitEventDetails) => void` — Called with the new text when it is saved
 - `editing: boolean` — Whether it is in edit mode (controlled)
-- `onEditingChange: (editing: boolean) => void`
+- `defaultEditing: boolean` = `false` — Whether it starts in edit mode (uncontrolled)
+- `onEditingChange: (editing: boolean, eventDetails: InlineEditEditingChangeEventDetails) => void` — Called when editing starts or ends
 - `placeholder: string` = `'点击编辑…'` — Placeholder text when empty
 - `submitOnBlur: boolean` = `true` — Saves on blur; otherwise reverts
 - `disabled: boolean` = `false`
@@ -1745,7 +1735,7 @@ Pill-shaped switcher for selecting one option from a small set.
 - `options: SegmentedOption<T>[]` — Option data; or write SegmentedControlItem directly as children
 - `value: T`
 - `defaultValue: T`
-- `onValueChange: (value: T) => void`
+- `onValueChange: (value: T, eventDetails: SegmentedControlChangeEventDetails) => void`
 - `size: 'sm' | 'md'` = `'md'`
 - `dark: boolean` = `false` — On a dark background
 - `className: string` — Goes on the pill track; change width, background and corner radius here
@@ -1781,7 +1771,7 @@ Searchable dropdown select supporting single and multiple values.
 - Install: `npx shadcn@latest add @glaze/combobox`
 - Import: `import { Combobox, ComboboxInput, ComboboxTrigger, ComboboxClear, ComboboxContent, ComboboxList, ComboboxEmpty, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxSeparator, ComboboxCollection, ComboboxValue, ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxTagInput, useComboboxAnchor } from '@/components/ui/combobox'`
 - Base UI: `@base-ui/react/combobox` (https://base-ui.com/react/components/combobox)
-- Registry Deps: @glaze/input, @glaze/motion, @glaze/style
+- Registry Deps: @glaze/controllable, @glaze/input, @glaze/motion, @glaze/style
 - When to use: Finding an option mainly by typing, where the input itself is the entry point and values stay constrained to the list; Multi-select chip input (ComboboxTagInput)
 - Alternatives: Select (Opening a list first, with search only as an aid (SelectFilterProvider)); Autocomplete (Free-text entry where suggestions are optional hints); Command (Global search, page navigation, or command execution)
 - Keys: `↑ / ↓` Move the highlight through filtered results · `Enter` Select the highlighted item or toggle it in multiple mode. ComboboxTagInput adds the typed text as a tag · `Backspace` When the input is empty, remove the last chip. In ComboboxTagInput, press once to mark the last tag and again to remove it · `Esc` Close the dropdown list
@@ -1803,7 +1793,7 @@ Searchable dropdown select supporting single and multiple values.
 **ComboboxTagInput Props:**
 - `value: string[]` — Entered chips (controlled)
 - `defaultValue: string[]` = `[]` — Default chips (uncontrolled)
-- `onValueChange: (tags: string[]) => void` — Chips change callback
+- `onValueChange: (tags: string[], eventDetails: ComboboxTagInputChangeEventDetails) => void` — Chips change callback
 - `surface: InputSurface` = `'soft'` — Background: soft on white cards, white on the page background
 - `placeholder: string` = `'输入后按回车添加…'` — Input placeholder
 - `delimiters: RegExp` = `/[,，;\n]+/` — Separators that split input on paste or typing; defaults to comma, semicolon and newline
@@ -1811,6 +1801,7 @@ Searchable dropdown select supporting single and multiple values.
 - `onReject: (rejections: TagRejection[]) => void` — Called with the items that were not added, and why
 - `maxTags: number` — Max number of chips
 - `allowDuplicates: boolean` = `false` — Allows duplicate values
+- `name: string` — Identifies the field when a form is submitted; every chip is a value of its own
 - `disabled: boolean` = `false`
 
 **Data Attributes:** `data-popup-open` (Present when the options popup is open), `data-highlighted` (Present on the highlighted option), `data-selected` (Present on a selected option), `data-invalid` (Present when ComboboxTagInput holds text that failed validation)
@@ -1859,7 +1850,7 @@ Always-visible option list for single or multiple selection.
 Star rating control supporting full stars, half stars, read-only mode, and keyboard navigation.
 - Install: `npx shadcn@latest add @glaze/rating`
 - Import: `import { Rating } from '@/components/ui/rating'`
-- Registry Deps: @glaze/style, @glaze/tile, @glaze/tokens
+- Registry Deps: @glaze/controllable, @glaze/style, @glaze/tile, @glaze/tokens
 - When to use: Reviews, satisfaction, or priority scoring with half-star and read-only support
 - Alternatives: Slider (Continuous values or fine-grained scales (e.g. 0–100)); RadioGroup (When each level needs an explicit text label)
 - Keys: `← / ↓` Decrease the rating · `→ / ↑` Increase the rating · `Home / End` Set the lowest or highest rating
@@ -1867,11 +1858,12 @@ Star rating control supporting full stars, half stars, read-only mode, and keybo
 **Rating Props:**
 - `value: number` — Current score (controlled)
 - `defaultValue: number` = `0` — Default score (uncontrolled)
-- `onValueChange: (value: number) => void` — Called when the score changes
+- `onValueChange: (value: number, eventDetails: RatingChangeEventDetails) => void` — Called when the score changes
 - `max: number` = `5` — Total number of stars
 - `allowHalf: boolean` = `false` — Allows half stars (0.5 step)
 - `readOnly: boolean` = `false` — Read-only display mode
 - `disabled: boolean` = `false` — Disables interaction
+- `name: string` — Identifies the score when a form is submitted
 - `hue: Hue` = `'lemon'` — Star color
 - `size: RatingSize` = `'md'`
 
@@ -1882,7 +1874,7 @@ Star rating control supporting full stars, half stars, read-only mode, and keybo
 Compact circular color picker preconfigured with 9 pastel hues.
 - Install: `npx shadcn@latest add @glaze/color-swatch`
 - Import: `import { ColorSwatchGroup, ColorSwatch } from '@/components/ui/color-swatch'`
-- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- Registry Deps: @glaze/controllable, @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Pick a theme or tag color from a preset palette (default 9 Glaze hues or custom colors)
 - Alternatives: ColorPicker (Any color is allowed); RadioGroup (When options are text descriptions rather than visual color swatches)
 - Keys: `Tab` Move focus to the selected color · `← / → / ↑ / ↓` Select the previous or next color · `Space` Select the focused color
@@ -1890,7 +1882,7 @@ Compact circular color picker preconfigured with 9 pastel hues.
 **ColorSwatchGroup Props:**
 - `value: string` — Selected color value or hue name (controlled)
 - `defaultValue: string` — Default selected value (uncontrolled)
-- `onValueChange: (value: string) => void` — Change callback
+- `onValueChange: (value: string, eventDetails: ColorSwatchChangeEventDetails) => void` — Change callback
 - `size: ColorSwatchSize` = `'md'` — Swatch size
 - `hues: readonly Hue[]` = `DEFAULT_HUES` — Renders the 9 Glaze preset pastel hues when children is omitted
 
@@ -1907,7 +1899,7 @@ Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.
 - Install: `npx shadcn@latest add @glaze/color-picker`
 - Import: `import { ColorPicker, ColorPickerSwatch, ColorPickerValue, ColorPickerTrigger, ColorPickerContent, ColorPickerPanel, ColorPickerArea, ColorPickerHue, ColorPickerAlpha, ColorPickerInput, ColorPickerFormat, ColorPickerEyeDropper, ColorPickerSwatches } from '@/components/ui/color-picker'`
 - Base UI: `@base-ui/react/slider` (https://base-ui.com/react/components/slider)
-- Registry Deps: @glaze/button, @glaze/color, @glaze/color-swatch, @glaze/input, @glaze/motion, @glaze/popover, @glaze/select, @glaze/slider, @glaze/style, @glaze/tokens
+- Registry Deps: @glaze/button, @glaze/color, @glaze/color-swatch, @glaze/controllable, @glaze/input, @glaze/motion, @glaze/popover, @glaze/select, @glaze/slider, @glaze/style, @glaze/tokens
 - When to use: Theme, brand, or annotation colors where any color is allowed; Pasting a color value or picking one from the screen
 - Alternatives: ColorSwatch (Only a few fixed colors are allowed)
 - Keys: `← / →` Change saturation on the area, or hue and opacity on the sliders · `↑ / ↓` Change brightness on the area · `Shift + ← → ↑ ↓` Move ten steps at a time · `Enter` Apply the typed color
@@ -1915,8 +1907,8 @@ Picks any color by eye or by typing HEX, RGB, HSL, or OKLCH.
 **ColorPicker Props:**
 - `value: string` — Color (controlled). Reads hex, `rgb()`, `hsl()` and `oklch()`
 - `defaultValue: string` = `'#7E84EB'` — Initial color when uncontrolled
-- `onValueChange: (value: string) => void` — Called while the color changes
-- `onValueCommitted: (value: string) => void` — Called once a drag, key press or typed color is done
+- `onValueChange: (value: string, eventDetails: ColorPickerChangeEventDetails) => void` — Called while the color changes
+- `onValueCommitted: (value: string, eventDetails: ColorPickerCommitEventDetails) => void` — Called once a drag, key press or typed color is done
 - `format: ColorFormat` = `'hex'` — Notation of the value handed to the callbacks and the form
 - `alpha: boolean` = `false` — Allows see-through colors
 - `name: string` — Identifies the field when a form is submitted
@@ -1968,12 +1960,13 @@ Emoji panel with search, categories, and skin tones.
 Date calendar supporting single, multiple, and range selection.
 - Install: `npx shadcn@latest add @glaze/calendar`
 - Import: `import { getCalendarVars, CALENDAR_SURFACE_CLASS, CALENDAR_NAV_BUTTON, CalendarDayButton, Calendar } from '@/components/ui/calendar'`
-- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- Registry Deps: @glaze/controllable, @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Always-visible month grid for booking pages, schedule panels, or sidebars
 - Alternatives: DatePicker (Form input that opens the calendar on demand)
 - Keys: `← / →` Move focus by one day · `↑ / ↓` Move focus by one week · `PageUp / PageDown` Go to the previous or next month
 
 **CalendarDayButton Props:**
+- `ref: React.Ref<HTMLButtonElement>`
 - `showTodayDot: boolean` = `true` — Whether to show a dot under today when it isn't selected
 
 **Calendar Props:**
@@ -1990,7 +1983,7 @@ Picks a day or a range of days, in a popup or on the page.
 - Install: `npx shadcn@latest add @glaze/date-picker`
 - Import: `import { DatePicker, DateRangePicker, DatePickerTrigger, DatePickerValue, DatePickerContent, DatePickerCalendar, DatePickerPresets, DatePickerPreset, DatePickerClear } from '@/components/ui/date-picker'`
 - Base UI: `@base-ui/react/popover` (https://base-ui.com/react/components/popover)
-- Registry Deps: @glaze/calendar, @glaze/date-picker-root, @glaze/motion, @glaze/popover, @glaze/style
+- Registry Deps: @glaze/calendar, @glaze/controllable, @glaze/date-picker-root, @glaze/motion, @glaze/popover, @glaze/style
 - When to use: Form field that opens a calendar for a day or a range of days; The calendar comes with shortcuts such as Today or Last 7 days
 - Alternatives: WeekPicker (Whole weeks); MonthPicker (Whole months); QuarterPicker (Quarters); YearPicker (Years); Calendar (Just the month grid, without a popup, clearing, or shortcuts); Select (Picking from fixed presets (Last 7 days / Last 30 days)); TimeField (Entering a time of day)
 - Keys: `↑ / ↓ / ← / →` Move between dates · `Enter / Space` Select · `Esc` Close the popup
@@ -1998,7 +1991,7 @@ Picks a day or a range of days, in a popup or on the page.
 **DatePicker Props:**
 - `value: Date | null` — Selected date, always the first day of its week, month, quarter or year (controlled). `null` is empty
 - `defaultValue: Date | null` = `null` — Initial date when uncontrolled
-- `onValueChange: (value: Date | null) => void` — Called when the date changes, with `null` when it is cleared
+- `onValueChange: (value: Date | null, eventDetails: DatePickerChangeEventDetails) => void` — Called when the date changes, with `null` when it is cleared
 - `closeOnSelect: boolean` = `true` — Closes the popup after a click in the calendar
 - `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
 - `locale: Locale` — date-fns locale, Chinese by default
@@ -2009,7 +2002,7 @@ Picks a day or a range of days, in a popup or on the page.
 **DateRangePicker Props:**
 - `value: DateRange | null` — Selected range, from the first day of the first unit to the last day of the last one (controlled). `null` is empty
 - `defaultValue: DateRange | null` = `null` — Initial range when uncontrolled
-- `onValueChange: (value: DateRange | null) => void` — Called when either end changes, with `null` when the range is cleared
+- `onValueChange: (value: DateRange | null, eventDetails: DatePickerChangeEventDetails) => void` — Called when either end changes, with `null` when the range is cleared
 - `name: string` — Identifies the field when a form is submitted; both ends are sent under this name
 - `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
 - `locale: Locale` — date-fns locale, Chinese by default
@@ -2054,7 +2047,7 @@ Picks a whole week or several in a row.
 - `weekStartsOn: WeekStart` = `1` — First day of the week, 0 for Sunday
 - `value: Date | null` — Selected date, always the first day of its week, month, quarter or year (controlled). `null` is empty
 - `defaultValue: Date | null` = `null` — Initial date when uncontrolled
-- `onValueChange: (value: Date | null) => void` — Called when the date changes, with `null` when it is cleared
+- `onValueChange: (value: Date | null, eventDetails: DatePickerChangeEventDetails) => void` — Called when the date changes, with `null` when it is cleared
 - `closeOnSelect: boolean` = `true` — Closes the popup after a click in the calendar
 - `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
 - `locale: Locale` — date-fns locale, Chinese by default
@@ -2066,7 +2059,7 @@ Picks a whole week or several in a row.
 - `weekStartsOn: WeekStart` = `1` — First day of the week, 0 for Sunday
 - `value: DateRange | null` — Selected range, from the first day of the first unit to the last day of the last one (controlled). `null` is empty
 - `defaultValue: DateRange | null` = `null` — Initial range when uncontrolled
-- `onValueChange: (value: DateRange | null) => void` — Called when either end changes, with `null` when the range is cleared
+- `onValueChange: (value: DateRange | null, eventDetails: DatePickerChangeEventDetails) => void` — Called when either end changes, with `null` when the range is cleared
 - `name: string` — Identifies the field when a form is submitted; both ends are sent under this name
 - `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
 - `locale: Locale` — date-fns locale, Chinese by default
@@ -2102,7 +2095,7 @@ Picks a month or a range of months.
 **MonthPicker Props:**
 - `value: Date | null` — Selected date, always the first day of its week, month, quarter or year (controlled). `null` is empty
 - `defaultValue: Date | null` = `null` — Initial date when uncontrolled
-- `onValueChange: (value: Date | null) => void` — Called when the date changes, with `null` when it is cleared
+- `onValueChange: (value: Date | null, eventDetails: DatePickerChangeEventDetails) => void` — Called when the date changes, with `null` when it is cleared
 - `closeOnSelect: boolean` = `true` — Closes the popup after a click in the calendar
 - `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
 - `locale: Locale` — date-fns locale, Chinese by default
@@ -2113,7 +2106,7 @@ Picks a month or a range of months.
 **MonthRangePicker Props:**
 - `value: DateRange | null` — Selected range, from the first day of the first unit to the last day of the last one (controlled). `null` is empty
 - `defaultValue: DateRange | null` = `null` — Initial range when uncontrolled
-- `onValueChange: (value: DateRange | null) => void` — Called when either end changes, with `null` when the range is cleared
+- `onValueChange: (value: DateRange | null, eventDetails: DatePickerChangeEventDetails) => void` — Called when either end changes, with `null` when the range is cleared
 - `name: string` — Identifies the field when a form is submitted; both ends are sent under this name
 - `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
 - `locale: Locale` — date-fns locale, Chinese by default
@@ -2163,7 +2156,7 @@ Picks a quarter or a range of quarters.
 **QuarterPicker Props:**
 - `value: Date | null` — Selected date, always the first day of its week, month, quarter or year (controlled). `null` is empty
 - `defaultValue: Date | null` = `null` — Initial date when uncontrolled
-- `onValueChange: (value: Date | null) => void` — Called when the date changes, with `null` when it is cleared
+- `onValueChange: (value: Date | null, eventDetails: DatePickerChangeEventDetails) => void` — Called when the date changes, with `null` when it is cleared
 - `closeOnSelect: boolean` = `true` — Closes the popup after a click in the calendar
 - `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
 - `locale: Locale` — date-fns locale, Chinese by default
@@ -2174,7 +2167,7 @@ Picks a quarter or a range of quarters.
 **QuarterRangePicker Props:**
 - `value: DateRange | null` — Selected range, from the first day of the first unit to the last day of the last one (controlled). `null` is empty
 - `defaultValue: DateRange | null` = `null` — Initial range when uncontrolled
-- `onValueChange: (value: DateRange | null) => void` — Called when either end changes, with `null` when the range is cleared
+- `onValueChange: (value: DateRange | null, eventDetails: DatePickerChangeEventDetails) => void` — Called when either end changes, with `null` when the range is cleared
 - `name: string` — Identifies the field when a form is submitted; both ends are sent under this name
 - `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
 - `locale: Locale` — date-fns locale, Chinese by default
@@ -2224,7 +2217,7 @@ Picks a year or a range of years.
 **YearPicker Props:**
 - `value: Date | null` — Selected date, always the first day of its week, month, quarter or year (controlled). `null` is empty
 - `defaultValue: Date | null` = `null` — Initial date when uncontrolled
-- `onValueChange: (value: Date | null) => void` — Called when the date changes, with `null` when it is cleared
+- `onValueChange: (value: Date | null, eventDetails: DatePickerChangeEventDetails) => void` — Called when the date changes, with `null` when it is cleared
 - `closeOnSelect: boolean` = `true` — Closes the popup after a click in the calendar
 - `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
 - `locale: Locale` — date-fns locale, Chinese by default
@@ -2235,7 +2228,7 @@ Picks a year or a range of years.
 **YearRangePicker Props:**
 - `value: DateRange | null` — Selected range, from the first day of the first unit to the last day of the last one (controlled). `null` is empty
 - `defaultValue: DateRange | null` = `null` — Initial range when uncontrolled
-- `onValueChange: (value: DateRange | null) => void` — Called when either end changes, with `null` when the range is cleared
+- `onValueChange: (value: DateRange | null, eventDetails: DatePickerChangeEventDetails) => void` — Called when either end changes, with `null` when the range is cleared
 - `name: string` — Identifies the field when a form is submitted; both ends are sent under this name
 - `format: string` — date-fns format of the selected value, such as `yyyy-MM-dd`
 - `locale: Locale` — date-fns locale, Chinese by default
@@ -2277,7 +2270,7 @@ Time of day typed one part at a time: hour, minute, and optional seconds.
 - Install: `npx shadcn@latest add @glaze/time-field`
 - Import: `import { TimeField, TimeFieldSegments, TimeFieldSeparator, TimeFieldSegment, TimeFieldClear } from '@/components/ui/time-field'`
 - Base UI: `@base-ui/react/input` (https://base-ui.com/react/components/input)
-- Registry Deps: @glaze/input, @glaze/style
+- Registry Deps: @glaze/controllable, @glaze/input, @glaze/style
 - When to use: Opening hours, reminders, shifts, and other times of day typed on the keyboard; The value is a 24-hour HH:mm string, and null until every part is filled
 - Alternatives: DatePicker (Picking a date or a date range); Select (Choosing from fixed time slots); NumberField (Entering a duration instead of a time of day)
 - Keys: `0–9` Fill the current part, then move to the next one · `← / →` Move to the previous or next part · `↑ / ↓` Raise or lower the current part by one · `PageUp / PageDown` Change the hour by 2, or minutes and seconds by 15 · `Home / End` Set the lowest or highest value of the part · `A / P` Set AM or PM while that part has focus · `Backspace` Clear the current part, or move back when it is already empty
@@ -2368,12 +2361,12 @@ Horizontal or vertical step flow with summaries for completed steps.
 - Alternatives: Timeline (Historical event logs rather than workflow progress); Tabs (Independent panels that can be visited in any order); Questionnaire (Each step is a question that collects an answer)
 
 **Stepper Props:**
-- `activeStep: number` (required) — Current step index (0-based)
+- `value: number` (required) — Current step, starting at 0
 - `orientation: StepperOrientation` = `'horizontal'` — Orientation
 - `hue: Hue` — Accent color
 
 **StepperItem Props:**
-- `step: number` (required) — Step index (0-based)
+- `value: number` (required) — Position of the step, starting at 0
 
 **Data Attributes:** `data-orientation` (Layout orientation (horizontal | vertical)), `data-status` (Step status (complete | active | pending))
 
@@ -2395,7 +2388,7 @@ Site navigation bar with expandable dropdown panels.
 Application sidebar that collapses to an icon rail on desktop and a drawer on mobile.
 - Install: `npx shadcn@latest add @glaze/sidebar`
 - Import: `import { useSidebar, SidebarProvider, Sidebar, SidebarInset, SidebarTrigger, SidebarRail, SidebarHeader, SidebarFooter, SidebarContent, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarGroupAction, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuAction, SidebarMenuBadge, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarMenuCollapsible, SidebarMenuCollapsibleTrigger, SidebarMenuCollapsibleContent, SidebarMenuSkeleton } from '@/components/ui/sidebar'`
-- Registry Deps: @glaze/button, @glaze/motion, @glaze/popover, @glaze/skeleton, @glaze/style, @glaze/tooltip
+- Registry Deps: @glaze/button, @glaze/controllable, @glaze/motion, @glaze/popover, @glaze/skeleton, @glaze/style, @glaze/tooltip
 - When to use: Persistent app-level left navigation with desktop collapse and automatic mobile drawer behavior
 - Alternatives: Drawer (Temporary detail or filter panels dismissed after use); NavigationMenu (Horizontal top-level site navigation)
 - Keys: `Enter / Space` Toggle the sidebar when its trigger has focus · `⌘B / Ctrl+B` Toggle the sidebar. Use shortcut to change the key. Set it to false or enable contained to disable the shortcut
@@ -2403,9 +2396,9 @@ Application sidebar that collapses to an icon rail on desktop and a drawer on mo
 **SidebarProvider Props:**
 - `defaultOpen: boolean` = `true` — Initial expanded state when uncontrolled
 - `open: boolean` — Whether it is expanded on desktop
-- `onOpenChange: (open: boolean) => void`
+- `onOpenChange: (open: boolean, eventDetails: SidebarOpenChangeEventDetails) => void`
 - `openMobile: boolean` — Whether the mobile drawer is open
-- `onOpenMobileChange: (open: boolean) => void`
+- `onOpenMobileChange: (open: boolean, eventDetails: SidebarOpenChangeEventDetails) => void`
 - `variant: SidebarVariant` = `'floating'` — Appearance, shared by Sidebar and SidebarInset
 - `shortcut: string | false` = `'b'` — Shortcut letter paired with ⌘ or Ctrl. Disabled when false or when contained is enabled
 - `contained: boolean` = `false` — Placed in a bounded container (e.g. a docs preview) instead of filling the viewport
@@ -2488,7 +2481,7 @@ Desktop-style top menu bar.
 
 A palette for finding pages and running commands.
 - Install: `npx shadcn@latest add @glaze/command`
-- Import: `import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandLoading, CommandGroup, CommandSeparator, CommandItem, CommandShortcut, CommandFooter } from '@/components/ui/command'`
+- Import: `import { Command, CommandDialog, CommandDialogTrigger, CommandDialogContent, CommandDialogTitle, CommandDialogDescription, CommandDialogClose, CommandInput, CommandList, CommandEmpty, CommandLoading, CommandGroup, CommandSeparator, CommandItem, CommandShortcut, CommandFooter } from '@/components/ui/command'`
 - Registry Deps: @glaze/kbd, @glaze/motion, @glaze/style
 - When to use: Search pages, navigate, and run commands from one palette; CommandShortcut displays the key combination. Bind the shortcut in your app
 - Alternatives: Combobox (Dropdown search for a single form field); Menu (One group of actions behind a single button, not a search across pages); TriggerMenu (Picking a command by typing / inside a text field)
@@ -2497,12 +2490,8 @@ A palette for finding pages and running commands.
 **Command Props:**
 - `surface: 'white' | 'soft'` = `'white'` — Background: white on the page background, soft inside a white card
 
-**CommandDialog Props:**
-- `title: string` = `'命令面板'` — Title for screen readers, not displayed
-- `description: string` = `'搜索命令、页面或操作'` — Description for screen readers, not displayed
+**CommandDialogContent Props:**
 - `showCloseButton: boolean` = `true` — Close button in the top-right corner
-- `className: string` — Goes on the dialog panel; change width, corner radius and background here
-- `children: React.ReactNode`
 
 **Data Attributes:** `data-selected` (Present on the highlighted command item (cmdk)), `data-disabled` (Present on disabled command items), `data-open` (Present when CommandDialog is open)
 
@@ -2653,7 +2642,7 @@ Window that can be dragged, resized, and folded while the page stays usable.
 - Install: `npx shadcn@latest add @glaze/floating-panel`
 - Import: `import { FloatingPanel, FloatingPanelTrigger, FloatingPanelContent, FloatingPanelHeader, FloatingPanelHandle, FloatingPanelTitle, FloatingPanelDescription, FloatingPanelActions, FloatingPanelCollapse, FloatingPanelMaximize, FloatingPanelClose, FloatingPanelBody, FloatingPanelFooter } from '@/components/ui/floating-panel'`
 - Base UI: `@base-ui/react/dialog` (https://base-ui.com/react/components/dialog)
-- Registry Deps: @glaze/motion, @glaze/style
+- Registry Deps: @glaze/controllable, @glaze/motion, @glaze/style
 - When to use: Notes, calls, assistants, and inspectors used next to the page; People choose where the window sits and how big it is
 - Alternatives: Dialog (It must be dealt with before going on); Drawer (It stays docked to one side of the screen); Popover (It belongs to a button and closes after use)
 - Keys: `← → ↑ ↓` Move the panel while the handle has focus; hold Shift for bigger steps · `Home / End` Dock to the left or right edge · `PageUp / PageDown` Dock to the top or bottom edge · `Esc` Close the panel
@@ -2661,16 +2650,16 @@ Window that can be dragged, resized, and folded while the page stays usable.
 **FloatingPanel Props:**
 - `position: FloatingPanelPosition` — Position (controlled)
 - `defaultPosition: FloatingPanelPosition` — Initial position; without it, FloatingPanelContent's `placement` decides
-- `onPositionChange: (position: FloatingPanelPosition) => void` — Called when a move or resize ends, not on every frame
+- `onPositionChange: ( position: FloatingPanelPosition, eventDetails: FloatingPanelPositionChangeEventDetails, ) => void` — Called when a move or resize ends, not on every frame
 - `size: FloatingPanelSize` — Size (controlled)
 - `defaultSize: FloatingPanelSize` = `DEFAULT_SIZE` — Initial size
-- `onSizeChange: (size: FloatingPanelSize) => void` — Called when a resize ends
+- `onSizeChange: (size: FloatingPanelSize, eventDetails: FloatingPanelSizeChangeEventDetails) => void` — Called when a resize ends
 - `collapsed: boolean` — Folded to the header (controlled)
 - `defaultCollapsed: boolean` = `false`
-- `onCollapsedChange: (collapsed: boolean) => void`
+- `onCollapsedChange: (collapsed: boolean, eventDetails: FloatingPanelStateChangeEventDetails) => void`
 - `maximized: boolean` — Filling the bounds (controlled)
 - `defaultMaximized: boolean` = `false`
-- `onMaximizedChange: (maximized: boolean) => void`
+- `onMaximizedChange: (maximized: boolean, eventDetails: FloatingPanelStateChangeEventDetails) => void`
 - `children: React.ReactNode`
 
 **FloatingPanelContent Props:**
@@ -2811,11 +2800,6 @@ Placeholder view with prompt and actions for empty lists, tables, or chats.
 - `size: EmptyStateSize` = `'md'` — Size: sm for tables or compact cards, md default, lg for full pages
 - `surface: EmptyStateSurface` = `'transparent'` — Surface: transparent blends into the container, soft has a light gray background
 
-**EmptyStateIcon Props:**
-- `icon: FeatureIconProps['icon']` — Kubai icon component or a single-color icon element; uses the default icon when omitted and there are no children
-- `hue: Hue` = `'accent'` — Icon color
-- `surface: FeatureIconProps['surface']` = `'tinted'` — Backplate style
-
 **Data Attributes:** `data-size` (Size preset (sm | md | lg)), `data-surface` (Surface background (transparent | soft))
 
 ## Confetti — `@glaze/confetti`
@@ -2857,7 +2841,7 @@ Base table with three row densities and optional sticky header.
 Data table built on TanStack Table with sorting, search, filters, selection, and pagination.
 - Install: `npx shadcn@latest add @glaze/data-table`
 - Import: `import { createGlazeColumnHelper, useDataTable, createDataTableSelectColumn, createDataTableExpandColumn, DataTable, DataTableColumnHeader, DataTableHeader, DataTableTitle, DataTableDescription, DataTableActions, DataTableToolbar, DataTableSearch, DataTableFacetFilter, DataTableResetFilters, DataTableDensityToggle, DataTableColumnToggle, DataTablePagination } from '@/components/ui/data-table'`
-- Registry Deps: @glaze/button, @glaze/checkbox, @glaze/empty-state, @glaze/input, @glaze/pagination, @glaze/popover, @glaze/segmented-control, @glaze/select, @glaze/skeleton, @glaze/style, @glaze/table
+- Registry Deps: @glaze/button, @glaze/checkbox, @glaze/controllable, @glaze/empty-state, @glaze/input, @glaze/pagination, @glaze/popover, @glaze/segmented-control, @glaze/select, @glaze/skeleton, @glaze/style, @glaze/table
 - When to use: Admin and operational tables powered by TanStack Table with sorting, search, column visibility, pagination, and ActionBar
 - Alternatives: Table (Simple static tables without TanStack Table overhead); TreeView (Parent-child hierarchies of irregular depth)
 
@@ -2889,7 +2873,7 @@ Data table built on TanStack Table with sorting, search, filters, selection, and
 
 **DataTableDensityToggle Props:**
 - `value: TableDensity` (required)
-- `onValueChange: (density: TableDensity) => void` (required)
+- `onValueChange: (density: TableDensity, eventDetails: DataTableDensityChangeEventDetails) => void` (required)
 
 **DataTableColumnToggle Props:**
 - `table: DataTableInstance<TData>` (required)
@@ -2905,7 +2889,7 @@ Data table built on TanStack Table with sorting, search, filters, selection, and
 Key-value property list with copy and masked secrets that can load on demand.
 - Install: `npx shadcn@latest add @glaze/key-value-list`
 - Import: `import { KeyValueList, KeyValueItem, KeyValueLabel, KeyValueValue, KeyValueSecret } from '@/components/ui/key-value-list'`
-- Registry Deps: @glaze/copy-button, @glaze/motion, @glaze/style, @glaze/tile
+- Registry Deps: @glaze/controllable, @glaze/copy-button, @glaze/motion, @glaze/style, @glaze/tile
 - When to use: Read-only property lists for object details, ticket metadata, environment configs, or secrets; Built-in copy action and masked secret reveal (KeyValueSecret), with the plaintext fetched only when revealed
 - Alternatives: Table (Comparing multiple homogeneous records across rows and columns); JsonViewer (Inspecting raw JSON payloads with arbitrary nesting depth)
 
@@ -2924,7 +2908,7 @@ Key-value property list with copy and masked secrets that can load on demand.
 - `copyable: boolean` = `true` — Allows copying
 - `revealed: boolean` — Controlled shown state
 - `defaultRevealed: boolean` = `false` — Initial shown state (uncontrolled)
-- `onRevealedChange: (revealed: boolean) => void` — Called when the shown state changes
+- `onRevealedChange: (revealed: boolean, eventDetails: KeyValueSecretChangeEventDetails) => void` — Called when the shown state changes
 - `onLoadError: (error: unknown) => void` — Called when `loadValue` rejects
 - `errorLabel: React.ReactNode` = `'加载失败'` — Text shown when loading fails
 
@@ -2935,21 +2919,21 @@ Key-value property list with copy and masked secrets that can load on demand.
 Hierarchical tree with expand/collapse, indent guides, and checkboxes.
 - Install: `npx shadcn@latest add @glaze/tree-view`
 - Import: `import { TreeView, TreeViewItem, TreeViewItemTrigger, TreeViewItemContent, TreeViewCheckbox } from '@/components/ui/tree-view'`
-- Registry Deps: @glaze/checkbox, @glaze/style
+- Registry Deps: @glaze/checkbox, @glaze/controllable, @glaze/style
 - When to use: Browsing and selecting hierarchical structures such as file directories, org charts, nested categories, or code repos
 - Alternatives: Sidebar (Fixed 1–2 level app navigation); JsonViewer (Read-only JSON objects with value-type syntax highlighting)
 - Keys: `Tab / Shift + Tab` Move focus between visible controls · `→ / ←` Press → to expand the focused branch or ← to collapse it · `Enter / Space` Toggle a branch or select a leaf
 
 **TreeView Props:**
-- `selectedId: string` — Selected node ID (controlled)
-- `defaultSelectedId: string`
-- `onSelectedChange: (id: string) => void`
-- `expandedIds: string[]` — Expanded node IDs (controlled)
-- `defaultExpandedIds: string[]` = `[]`
-- `onExpandedChange: (ids: string[]) => void`
+- `value: string` — Value of the selected item (controlled)
+- `defaultValue: string` — Initially selected item (uncontrolled)
+- `onValueChange: (value: string, eventDetails: TreeViewChangeEventDetails) => void` — Called when another item is selected
+- `expanded: string[]` — Values of the expanded items (controlled)
+- `defaultExpanded: string[]` = `NONE_EXPANDED` — Initially expanded items (uncontrolled)
+- `onExpandedChange: (expanded: string[], eventDetails: TreeViewExpandedChangeEventDetails) => void` — Called when an item expands or collapses
 
 **TreeViewItem Props:**
-- `id: string` (required) — Unique node ID
+- `value: string` (required) — Identifies the item; unique within the tree
 - `branch: boolean` = `false` — Whether it has children (can expand/collapse)
 
 **TreeViewItemTrigger Props:**
@@ -2963,7 +2947,7 @@ Hierarchical tree with expand/collapse, indent guides, and checkboxes.
 List people reorder by dragging or from the keyboard.
 - Install: `npx shadcn@latest add @glaze/sortable-list`
 - Import: `import { SortableList, SortableListItem, SortableListHandle } from '@/components/ui/sortable-list'`
-- Registry Deps: @glaze/style
+- Registry Deps: @glaze/controllable, @glaze/style
 - When to use: Changing the order of priorities, steps, photos, or table columns
 - Alternatives: DataTable (Rows are sorted by a column); Listbox (Items are picked, not reordered)
 - Keys: `Space / Enter` Pick up or drop the item · `← → ↑ ↓` Move the item · `Esc` Put it back
@@ -3032,7 +3016,7 @@ Single expandable and collapsible content section.
 Horizontal or vertical set of slides to swipe through, built on Embla.
 - Install: `npx shadcn@latest add @glaze/carousel`
 - Import: `import { useCarousel, Carousel, CarouselContent, CarouselItem, CarouselControls, CarouselPrevious, CarouselNext, CarouselIndicators, CarouselIndicator } from '@/components/ui/carousel'`
-- Registry Deps: @glaze/button, @glaze/motion, @glaze/style
+- Registry Deps: @glaze/button, @glaze/controllable, @glaze/motion, @glaze/style
 - When to use: Browsing a set of similar items in limited space: recommended products, promotions, reviews, or onboarding screens
 - Alternatives: Grid (There is room to show every card at once); Tabs (Panels have names and users jump straight to one of them); ScrollArea (Content scrolls freely, without snapping or paging buttons); Stepper (Ordered steps that need to show completion status)
 - Keys: `Tab / Shift + Tab` Move focus between buttons, indicators, and slide content; focusing an off-screen slide scrolls to it · `← / →` Go to the previous or next slide while focus is inside the carousel; swapped in right-to-left layouts · `↑ / ↓` Go to the previous or next slide in a vertical carousel
@@ -3040,7 +3024,7 @@ Horizontal or vertical set of slides to swipe through, built on Embla.
 **Carousel Props:**
 - `value: number` — Current position, starting at 0 (controlled)
 - `defaultValue: number` = `0` — Initial position, starting at 0 (uncontrolled)
-- `onValueChange: (value: number) => void` — Called when the position changes by dragging, buttons or keyboard
+- `onValueChange: (value: number, eventDetails: CarouselChangeEventDetails) => void` — Called when the position changes; cancel it to go back
 - `orientation: CarouselOrientation` = `'horizontal'` — Scroll direction; vertical needs a fixed height on CarouselContent
 - `opts: CarouselOptions` — Embla options, e.g. `loop`, `align`, `slidesToScroll`, `dragFree`
 - `plugins: CarouselPlugins` — Embla plugins, e.g. autoplay
@@ -3744,7 +3728,7 @@ Rings of nested categories; each ring outward splits the segments of the ring be
 Sankey diagram visualizing node flows and proportional band widths.
 - Install: `npx shadcn@latest add @glaze/sankey-chart`
 - Import: `import { SankeyChart } from '@/components/ui/sankey-chart'`
-- Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
+- Registry Deps: @glaze/chart, @glaze/controllable, @glaze/style, @glaze/tokens
 - When to use: Multi-stage, multi-branch traffic, funds, or energy flows where volume is conserved across nodes
 - Alternatives: FunnelChart (Single linear conversion pipeline without branching); TopologyCanvas (Zoomable, draggable system architecture graph rather than proportional flows)
 
@@ -3793,8 +3777,8 @@ Dotted globe to spin, with places and routes marked on it.
 
 Chat message list, bubbles, citations, and queued follow-up prompts.
 - Install: `npx shadcn@latest add @glaze/ai-conversation`
-- Import: `import { useAiConversation, AiConversation, AiConversationContent, AiConversationDivider, AiConversationScrollButton, AiMessage, AiMessageAvatar, AiMessageContent, AiMessageQuote, AiMessageActions, AiMessageAction, AiMessageQuickToolbar, AiMessageBranch, AiQueuedMessages, AiQueuedMessage } from '@/components/ui/ai-conversation'`
-- Registry Deps: @glaze/copy-button, @glaze/motion, @glaze/style, @glaze/tokens
+- Import: `import { useAiConversation, AiConversation, AiConversationContent, AiConversationDivider, AiConversationScrollButton, AiMessage, AiMessageAvatar, AiMessageContent, AiMessageQuote, AiMessageActions, AiMessageAction, AiMessageQuickToolbar, AiMessageBranch, AiMessageBranchPrevious, AiMessageBranchLabel, AiMessageBranchNext, AiQueuedMessages, AiQueuedMessage } from '@/components/ui/ai-conversation'`
+- Registry Deps: @glaze/controllable, @glaze/copy-button, @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Primary message stream for AI chat or agent workspaces with auto-stick scrolling, scroll-to-bottom button, and branch switching
 - Alternatives: AiTraceWaterfall (Inspecting millisecond latency across multi-agent and tool-call spans)
 
@@ -3829,9 +3813,10 @@ Chat message list, bubbles, citations, and queued follow-up prompts.
 - `onFeedback: (value: 'up' | 'down' | null) => void`
 
 **AiMessageBranch Props:**
-- `current: number` (required) — Current version, starting from 1
-- `total: number` (required)
-- `onChange: (nextIndex: number) => void` (required)
+- `value: number` — Current version, starting from 1 (controlled)
+- `defaultValue: number` = `1` — Initial version (uncontrolled)
+- `onValueChange: (value: number, eventDetails: AiMessageBranchChangeEventDetails) => void` — Called when another version is shown
+- `count: number` (required) — Number of versions; nothing is shown for a single one
 
 **AiQueuedMessage Props:**
 - `onRemove: () => void`
@@ -3843,13 +3828,12 @@ Chat message list, bubbles, citations, and queued follow-up prompts.
 AI prompt composer with attachments, connector bar, send, and stop controls.
 - Install: `npx shadcn@latest add @glaze/ai-prompt-input`
 - Import: `import { AiPromptInput, AiPromptInputAttachments, AiPromptInputAttachment, AiPromptInputTextarea, AiPromptInputToolbar, AiPromptInputTools, AiPromptInputAction, AiPromptInputSubmit, AiPromptInputFooter } from '@/components/ui/ai-prompt-input'`
-- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- Registry Deps: @glaze/controllable, @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Composite chat composer combining multi-line input, attachments, mode switches, and send/stop controls
 - Alternatives: Textarea (Plain multi-line text field inside a regular form)
 - Keys: `Enter` Submit the form by default, except during IME composition. When submitOnEnter is false, insert a line break · `Shift + Enter` Insert a line break
 
 **AiPromptInput Props:**
-- `onSubmit: (event: React.FormEvent<HTMLFormElement>) => void` — Default submission is already prevented, so the page won't reload
 - `surface: 'white' | 'soft'` = `'white'` — white for the page background, soft inside a white card
 
 **AiPromptInputAttachment Props:**
@@ -3904,7 +3888,7 @@ Quick prompt suggestion chips and pending task queue.
 
 Five-state voice orb, live audio level bars, and speech captions.
 - Install: `npx shadcn@latest add @glaze/ai-voice`
-- Import: `import { AiVoiceOrb, AiVoiceBar, AiVoiceCaption } from '@/components/ui/ai-voice'`
+- Import: `import { AiVoiceOrb, AiVoiceBar, AiVoiceBarLabel, AiVoiceBarWaveform, AiVoiceBarDuration, AiVoiceBarStop, AiVoiceCaption } from '@/components/ui/ai-voice'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Recording waveform bars, live status badge, and mic controls for voice input or real-time voice chat
 - Alternatives: AiPromptInput (Keyboard text and file-attachment chat composer)
@@ -3917,10 +3901,10 @@ Five-state voice orb, live audio level bars, and speech captions.
 
 **AiVoiceBar Props:**
 - `state: AiVoiceState` = `'listening'` — Current state
+- `hue: Hue` = `'accent'` — Color of the volume bars
+
+**AiVoiceBarWaveform Props:**
 - `bars: number[]` = `DEFAULT_BARS` — Volume bar values (each 0–1)
-- `duration: string` — Timer text, e.g. `00:14`
-- `hue: Hue` = `'accent'`
-- `onStop: () => void`
 
 **Data Attributes:** `data-state` (Voice state (idle | connecting | listening | thinking | speaking))
 
@@ -3929,15 +3913,14 @@ Five-state voice orb, live audio level bars, and speech captions.
 Collapsible AI reasoning panel with live timer and skip-to-answer action.
 - Install: `npx shadcn@latest add @glaze/ai-reasoning`
 - Import: `import { AiReasoning, AiReasoningTrigger, AiReasoningAction, AiReasoningContent } from '@/components/ui/ai-reasoning'`
-- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- Registry Deps: @glaze/controllable, @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Single streaming thought block (e.g. DeepSeek / Claude Thinking) that auto-collapses with elapsed time once finished
 - Alternatives: AiChainOfThought (Structured multi-step stages (search, analyze, conclude)); AiTraceWaterfall (Exact timelines and parent-child span latency breakdowns)
 - Keys: `Enter / Space` Expand or collapse reasoning details
 
 **AiReasoning Props:**
-- `isStreaming: boolean` = `false` — The model is streaming its reasoning
+- `streaming: boolean` = `false` — The model is streaming its reasoning
 - `duration: number` — Thinking time (seconds); counted live during streaming when omitted
-- `onOpenChange: (open: boolean) => void`
 - `autoCollapse: boolean` = `false` — Opens when output starts, closes when it ends
 - `hue: Hue` = `'accent'`
 
@@ -4044,8 +4027,8 @@ Human-in-the-loop approval prompt before an agent runs sensitive actions.
 
 Follow-up prompt with quick options and custom input that collapses to a summary after answering.
 - Install: `npx shadcn@latest add @glaze/ai-clarifying-question`
-- Import: `import { AiClarifyingQuestion, AiClarifyingQuestionHeader, AiClarifyingQuestionOptions, AiClarifyingQuestionOption, AiClarifyingQuestionInput } from '@/components/ui/ai-clarifying-question'`
-- Registry Deps: @glaze/button, @glaze/input, @glaze/kbd, @glaze/motion, @glaze/style
+- Import: `import { AiClarifyingQuestion, AiClarifyingQuestionHeader, AiClarifyingQuestionTitle, AiClarifyingQuestionDescription, AiClarifyingQuestionAnswer, AiClarifyingQuestionEdit, AiClarifyingQuestionOptions, AiClarifyingQuestionOption, AiClarifyingQuestionForm, AiClarifyingQuestionInput, AiClarifyingQuestionSubmit } from '@/components/ui/ai-clarifying-question'`
+- Registry Deps: @glaze/button, @glaze/controllable, @glaze/input, @glaze/kbd, @glaze/motion, @glaze/style
 - When to use: Structured single-select, multi-select, or free-text follow-up card when the agent needs clarification before acting
 - Alternatives: AiConfirmation (The action is already defined and only needs approve or reject); AiSuggestions (Non-blocking quick follow-up chips sent immediately on click); Questionnaire (Asking several questions in a row and submitting the answers together)
 - Keys: `Enter / Space` Choose the focused option · `1 / 2 / 3` Press the key set by shortcut to choose an option. Focus must be inside the expanded question and outside text fields · `Enter` Submit a nonempty answer from the text field
@@ -4053,21 +4036,13 @@ Follow-up prompt with quick options and custom input that collapses to a summary
 **AiClarifyingQuestion Props:**
 - `value: string` — Selected or typed answer (controlled)
 - `defaultValue: string`
-- `onValueChange: (answer: string) => void`
+- `onValueChange: (answer: string, eventDetails: AiClarifyingQuestionChangeEventDetails) => void` — Called with the answer; cancel it to keep asking
 - `collapsible: boolean` = `true` — Collapses to a summary after the answer is submitted
-
-**AiClarifyingQuestionHeader Props:**
-- `title: React.ReactNode` (required)
-- `description: React.ReactNode`
 
 **AiClarifyingQuestionOption Props:**
 - `value: string` (required) — Option value (submitted as the answer)
 - `shortcut: string` — Number key for this option, active when focus is inside the expanded question but outside text fields
 - `description: React.ReactNode`
-
-**AiClarifyingQuestionInput Props:**
-- `placeholder: string` = `'输入其他要求…'`
-- `submitLabel: string` = `'确认'`
 
 **Data Attributes:** `data-answered` (Present when answered and collapsed), `data-selected` (Present on the selected option)
 
@@ -4128,8 +4103,8 @@ Code block with diff highlighting and terminal output for AI responses.
 
 Preview pane and checkpoints for AI-generated artifacts.
 - Install: `npx shadcn@latest add @glaze/ai-artifact`
-- Import: `import { AiArtifact, AiArtifactHeader, AiArtifactHeading, AiArtifactTitle, AiArtifactDescription, AiArtifactActions, AiArtifactViewToggle, AiArtifactContent, AiCheckpoint } from '@/components/ui/ai-artifact'`
-- Registry Deps: @glaze/motion, @glaze/segmented-control, @glaze/style, @glaze/tokens
+- Import: `import { AiArtifact, AiArtifactHeader, AiArtifactHeading, AiArtifactTitle, AiArtifactDescription, AiArtifactActions, AiArtifactViewToggle, AiArtifactContent, AiCheckpoint, AiCheckpointLabel, AiCheckpointTime, AiCheckpointRestore } from '@/components/ui/ai-artifact'`
+- Registry Deps: @glaze/controllable, @glaze/motion, @glaze/segmented-control, @glaze/style, @glaze/tokens
 - When to use: Dedicated container for generated deliverables (documents, components, HTML) with copy and preview/source switching
 - Alternatives: AiCodeBlock (Short inline code block in chat without a separate artifact header or live preview)
 
@@ -4137,7 +4112,7 @@ Preview pane and checkpoints for AI-generated artifacts.
 - `hue: Hue` = `'accent'`
 - `view: AiArtifactView` — Current view (controlled)
 - `defaultView: AiArtifactView` = `'preview'`
-- `onViewChange: (view: AiArtifactView) => void`
+- `onViewChange: (view: AiArtifactView, eventDetails: SegmentedControlChangeEventDetails) => void`
 
 **AiArtifactHeading Props:**
 - `icon: React.ReactNode` — Replaces the file icon on the left
@@ -4145,17 +4120,8 @@ Preview pane and checkpoints for AI-generated artifacts.
 **AiArtifactTitle Props:**
 - `badge: React.ReactNode` — Small tag after the title, e.g. the file type
 
-**AiArtifactViewToggle Props:**
-- `className: string`
-
 **AiArtifactContent Props:**
 - `view: AiArtifactView` — Shown only in the matching view; always shown when omitted
-
-**AiCheckpoint Props:**
-- `label: string` = `'检查点已保存'`
-- `timestamp: string`
-- `onRestore: () => void`
-- `restoreLabel: string` = `'恢复到这里'`
 
 **Data Attributes:** `data-view` (Active view mode (preview | code))
 
@@ -4163,8 +4129,8 @@ Preview pane and checkpoints for AI-generated artifacts.
 
 Review and accept or reject AI-generated code patches hunk by hunk.
 - Install: `npx shadcn@latest add @glaze/ai-diff-review`
-- Import: `import { AiDiffReview, AiDiffReviewHeader, AiDiffReviewHunk, AiDiffReviewActions } from '@/components/ui/ai-diff-review'`
-- Registry Deps: @glaze/button, @glaze/status-pill, @glaze/style
+- Import: `import { AiDiffReview, AiDiffReviewHeader, AiDiffReviewHunk, AiDiffReviewHunkHeader, AiDiffReviewHunkTitle, AiDiffReviewHunkActions, AiDiffReviewReject, AiDiffReviewAccept, AiDiffReviewDecision, AiDiffReviewUndo, AiDiffReviewCode, AiDiffReviewActions } from '@/components/ui/ai-diff-review'`
+- Registry Deps: @glaze/button, @glaze/controllable, @glaze/status-pill, @glaze/style
 - When to use: Line-by-line additions/deletions across multi-file coding agent edits with per-file or global accept/reject
 - Alternatives: AiCodeBlock (Read-only code snippets or terminal output without before/after diff review); AiConfirmation (Approving shell commands or API calls rather than file patches)
 
@@ -4174,11 +4140,12 @@ Review and accept or reject AI-generated code patches hunk by hunk.
 - `deletions: number` — Number of removed lines
 
 **AiDiffReviewHunk Props:**
-- `header: React.ReactNode` — Hunk header or change note, e.g. `@@ -24,6 +24,9 @@`
-- `diff: string` (required) — Code text in unified diff format (lines start with `+` / `-`)
 - `decision: AiDiffDecision` — Current review state (controlled)
-- `defaultDecision: AiDiffDecision` = `'pending'`
-- `onDecisionChange: (decision: AiDiffDecision) => void`
+- `defaultDecision: AiDiffDecision` = `'pending'` — Initial review state (uncontrolled)
+- `onDecisionChange: (decision: AiDiffDecision, eventDetails: AiDiffDecisionChangeEventDetails) => void` — Called when the change is accepted, rejected or reopened
+
+**AiDiffReviewCode Props:**
+- `diff: string` (required) — Code in unified diff format (lines start with `+` / `-`)
 
 **Data Attributes:** `data-decision` (Hunk review decision (pending | accepted | rejected))
 
@@ -4186,10 +4153,11 @@ Review and accept or reject AI-generated code patches hunk by hunk.
 
 Context window token meter and model selector.
 - Install: `npx shadcn@latest add @glaze/ai-context-meter`
-- Import: `import { AiContextMeter, AiContextMeterTrigger, AiContextMeterContent, AiContextMeterHeader, AiContextMeterBreakdown, AiContextMeterDetails, AiModelSelector, AiModelSelectorTrigger, AiModelSelectorContent, AiModelSelectorLabel, AiModelSelectorItem } from '@/components/ui/ai-context-meter'`
+- Import: `import { AiContextMeter, AiContextMeterTrigger, AiContextMeterContent, AiContextMeterHeader, AiContextMeterBreakdown, AiContextMeterDetails, AiModelSelector, AiModelSelectorTrigger, AiModelSelectorContent, AiModelSelectorGroup, AiModelSelectorLabel, AiModelSelectorItem } from '@/components/ui/ai-context-meter'`
 - Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Context-window token breakdown, cost estimate, and model switcher for an active conversation
 - Alternatives: Meter (Generic storage or resource meter without token breakdown or model selection)
+- Keys: `↑ / ↓` Open the model list, or move between models · `Enter` Choose the highlighted model
 
 **AiContextMeter Props:**
 - `usage: AiContextUsage` (required)
@@ -4198,9 +4166,9 @@ Context window token meter and model selector.
 - `surface: 'soft' | 'white'` = `'soft'` — soft for white backgrounds, white for light gray or pastel backgrounds
 
 **AiModelSelector Props:**
-- `value: string` (required)
-- `onValueChange: (modelId: string) => void` (required)
-- `onOpenChange: (open: boolean) => void`
+- `value: string` — The `id` of the chosen model (controlled)
+- `defaultValue: string` — Initially chosen model (uncontrolled)
+- `onValueChange: (value: string, eventDetails: AiModelSelectorChangeEventDetails) => void` — Called when another model is chosen
 
 **AiModelSelectorTrigger Props:**
 - `hue: Hue` = `'accent'` — Color of the current model
@@ -4209,32 +4177,27 @@ Context window token meter and model selector.
 **AiModelSelectorItem Props:**
 - `model: AiModelOption` (required)
 
-**Data Attributes:** `data-popup-open` (Present when the usage breakdown or model selector popover is open)
+**Data Attributes:** `data-popup-open` (Present when the usage breakdown or model selector popover is open), `data-highlighted` (Present on the model under the pointer or keyboard highlight), `data-selected` (Present on the chosen model)
 
 ## AiTraceWaterfall — `@glaze/ai-trace-waterfall`
 
 Waterfall timeline showing multi-agent and tool span durations and costs.
 - Install: `npx shadcn@latest add @glaze/ai-trace-waterfall`
-- Import: `import { AiTraceWaterfall, AiTraceHeader, AiTraceAxis, AiTraceSpan, AiTraceInspector, AiTraceLegend } from '@/components/ui/ai-trace-waterfall'`
-- Registry Deps: @glaze/motion, @glaze/style, @glaze/tokens
+- Import: `import { AiTraceWaterfall, AiTraceHeader, AiTraceTitle, AiTraceSummary, AiTraceDuration, AiTraceAxis, AiTraceSpan, AiTraceInspector, AiTraceLegend } from '@/components/ui/ai-trace-waterfall'`
+- Registry Deps: @glaze/controllable, @glaze/motion, @glaze/style, @glaze/tokens
 - When to use: Agent observability and debugging panel showing nested spans, timing offset bars, token counts, and statuses
 - Alternatives: AiChainOfThought (Simplified user-facing reasoning steps); AiToolCall (Single tool invocation inputs and outputs inline in chat)
-- Keys: `Enter / Space` Call onSelectSpan so the app can select the focused span
+- Keys: `Enter / Space` Select the focused span
 
 **AiTraceWaterfall Props:**
 - `totalMs: number` (required) — Total duration scale for this run (ms)
 - `elapsedMs: number` — Current cursor position during live replay or streaming (ms)
-- `selectedSpanId: string` — Currently selected span ID
-- `onSelectSpan: (id: string) => void`
-
-**AiTraceHeader Props:**
-- `title: React.ReactNode` = `'执行追踪'`
-- `duration: React.ReactNode` — Total duration text; formatted from elapsedMs / totalMs when omitted
-- `meta: React.ReactNode` — Total cost or token summary
-- `actions: React.ReactNode` — Extra actions on the right (e.g. a replay button)
+- `value: string` — Value of the selected span (controlled)
+- `defaultValue: string` — Initially selected span (uncontrolled)
+- `onValueChange: (value: string, eventDetails: AiTraceChangeEventDetails) => void` — Called when a span is selected
 
 **AiTraceSpan Props:**
-- `id: string` (required)
+- `value: string` (required) — Identifies the span
 - `label: React.ReactNode` (required) — Span name
 - `kind: AiTraceSpanKind` = `'tool'` — Span type; sets the bar color
 - `depth: number` = `0` — Nesting depth (0 is top level)
@@ -4251,7 +4214,7 @@ Waterfall timeline showing multi-agent and tool span durations and costs.
 Policy block alert, prompt injection warning, and monospace PII redaction.
 - Install: `npx shadcn@latest add @glaze/ai-guardrail`
 - Import: `import { AiGuardrail, AiGuardrailHeader, AiGuardrailTitle, AiGuardrailDescription, AiGuardrailExcerpt, AiGuardrailActions, AiRedactedText } from '@/components/ui/ai-guardrail'`
-- Registry Deps: @glaze/status-pill, @glaze/style, @glaze/tokens
+- Registry Deps: @glaze/controllable, @glaze/status-pill, @glaze/style, @glaze/tokens
 - When to use: Surface content-safety, PII redaction, permission-block, or compliance check results on inputs and outputs
 - Alternatives: Alert (General business notices or system warning banners)
 
@@ -4261,6 +4224,9 @@ Policy block alert, prompt injection warning, and monospace PII redaction.
 **AiRedactedText Props:**
 - `label: string` = `'敏感信息'` — Redaction category label, e.g. phone number, ID number, secret key
 - `revealable: boolean` = `false` — Allows clicking to reveal the original text temporarily
+- `revealed: boolean` — Whether the original text is shown (controlled)
+- `defaultRevealed: boolean` = `false` — Whether it is shown at first (uncontrolled)
+- `onRevealedChange: (revealed: boolean, eventDetails: AiRedactedTextChangeEventDetails) => void` — Called when the text is shown or covered again
 
 **Data Attributes:** `data-kind` (Interception type (policy | injection | pii)), `data-revealed` (Present when redacted text is temporarily revealed)
 

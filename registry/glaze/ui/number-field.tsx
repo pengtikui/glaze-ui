@@ -4,61 +4,29 @@ import { Minus, Plus } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL, PRESS_CLASS } from '@/lib/motion'
 
-export interface NumberFieldProps
-  extends Omit<React.ComponentProps<typeof BaseNumberField.Root>, 'className'> {
-  /** Label above the input; drag left or right on it to scrub the value */
-  label?: React.ReactNode
-  /** Unit after the value */
-  unit?: React.ReactNode
-  /** Background: soft on white cards, white on the page background */
-  surface?: 'soft' | 'white'
-  /** Goes on the pill holding the increment and decrement buttons */
-  className?: string
-}
+export type NumberFieldProps = React.ComponentProps<typeof BaseNumberField.Root>
 
-/** Common structure; to change the buttons or layout, compose NumberFieldRoot, NumberFieldGroup and other parts. */
-export function NumberField({
-  label,
-  unit,
-  surface = 'soft',
-  className,
-  id: idProp,
-  ...props
-}: NumberFieldProps) {
+const NumberFieldIdContext = React.createContext<string | undefined>(undefined)
+
+/** Number input with step buttons. Shows a NumberFieldGroup when children is omitted. */
+export function NumberField({ id: idProp, className, children, ...props }: NumberFieldProps) {
   const generatedId = React.useId()
   const id = idProp ?? generatedId
   return (
-    <NumberFieldRoot id={id} {...props}>
-      {label != null && (
-        <NumberFieldScrubArea>
-          <NumberFieldLabel htmlFor={id}>{label}</NumberFieldLabel>
-        </NumberFieldScrubArea>
-      )}
-      <NumberFieldGroup surface={surface} className={className}>
-        <NumberFieldDecrement />
-        <div className="flex min-w-0 flex-1 items-center justify-center gap-1 px-2.5">
-          <NumberFieldInput />
-          {unit != null && <NumberFieldUnit>{unit}</NumberFieldUnit>}
-        </div>
-        <NumberFieldIncrement />
-      </NumberFieldGroup>
-    </NumberFieldRoot>
+    <NumberFieldIdContext.Provider value={id}>
+      <BaseNumberField.Root
+        data-slot="number-field"
+        id={id}
+        className={cn('flex flex-col gap-1.5', className)}
+        {...props}
+      >
+        {children ?? <NumberFieldGroup />}
+      </BaseNumberField.Root>
+    </NumberFieldIdContext.Provider>
   )
 }
 
-export function NumberFieldRoot({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseNumberField.Root>) {
-  return (
-    <BaseNumberField.Root
-      data-slot="number-field"
-      className={cn('flex flex-col gap-1.5', className)}
-      {...props}
-    />
-  )
-}
-
+/** Drag left or right on what is inside, usually the label, to change the value. */
 export function NumberFieldScrubArea({
   className,
   ...props
@@ -72,10 +40,13 @@ export function NumberFieldScrubArea({
   )
 }
 
+/** Names the input of the surrounding NumberField. */
 export function NumberFieldLabel({ className, ...props }: React.ComponentProps<'label'>) {
+  const id = React.useContext(NumberFieldIdContext)
   return (
     <label
       data-slot="number-field-label"
+      htmlFor={id}
       className={cn('text-sm font-semibold text-glaze-n900', className)}
       {...props}
     />
@@ -87,18 +58,32 @@ export interface NumberFieldGroupProps extends React.ComponentProps<typeof BaseN
   surface?: 'soft' | 'white'
 }
 
-export function NumberFieldGroup({ surface = 'soft', className, ...props }: NumberFieldGroupProps) {
+/** Pill around the input. Holds the input between the two step buttons when children is omitted. */
+export function NumberFieldGroup({
+  surface = 'soft',
+  className,
+  children,
+  ...props
+}: NumberFieldGroupProps) {
   return (
     <BaseNumberField.Group
       data-slot="number-field-group"
       className={cn(
-        'inline-flex h-10 items-center p-1',
+        'inline-flex h-10 items-center justify-center gap-1 p-1',
         PILL_CONTROL,
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
         className,
       )}
       {...props}
-    />
+    >
+      {children ?? (
+        <>
+          <NumberFieldDecrement />
+          <NumberFieldInput />
+          <NumberFieldIncrement />
+        </>
+      )}
+    </BaseNumberField.Group>
   )
 }
 
@@ -139,7 +124,7 @@ export function NumberFieldDecrement({
   return (
     <BaseNumberField.Decrement
       data-slot="number-field-decrement"
-      className={cn(STEP_BUTTON, PRESS_CLASS, className)}
+      className={cn(STEP_BUTTON, PRESS_CLASS, 'mr-auto', className)}
       {...props}
     >
       {children ?? <Minus size={14} weight="bold" />}
@@ -155,7 +140,7 @@ export function NumberFieldIncrement({
   return (
     <BaseNumberField.Increment
       data-slot="number-field-increment"
-      className={cn(STEP_BUTTON, PRESS_CLASS, className)}
+      className={cn(STEP_BUTTON, PRESS_CLASS, 'ml-auto', className)}
       {...props}
     >
       {children ?? <Plus size={14} weight="bold" />}

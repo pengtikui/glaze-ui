@@ -63,9 +63,9 @@ export function HoldActionCard({
         <div className="flex items-center justify-between gap-2">
           <ItemIcon hue={resolvedHue} size="sm" className="rounded-icon">
             {variant === 'danger' ? (
-              <WarningOctagon size={17} weight="duotone" />
+              <WarningOctagon weight="duotone" />
             ) : (
-              <ShieldCheck size={17} weight="duotone" />
+              <ShieldCheck weight="duotone" />
             )}
           </ItemIcon>
           <span

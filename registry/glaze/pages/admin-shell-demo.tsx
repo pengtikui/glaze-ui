@@ -85,6 +85,8 @@ import { Button } from '@/components/ui/button'
 import {
   Command as CommandMenu,
   CommandDialog,
+  CommandDialogContent,
+  CommandDialogTitle,
   CommandEmpty,
   CommandFooter,
   CommandGroup,
@@ -3428,133 +3430,134 @@ function AdminShellWorkspace({
           setCmdOpen(open)
           if (!open) setCmdQuery('')
         }}
-        title="命令面板"
-        className="max-w-[540px]"
       >
-        <CommandMenu loop>
-          <CommandInput
-            autoFocus
-            value={cmdQuery}
-            onValueChange={setCmdQuery}
-            placeholder="搜索页面、项目或标签…"
-          />
-          <CommandList className="max-h-72">
-            <CommandEmpty>没有找到「{cmdQuery}」</CommandEmpty>
+        <CommandDialogContent className="max-w-[540px]">
+          <CommandDialogTitle>命令面板</CommandDialogTitle>
+          <CommandMenu loop>
+            <CommandInput
+              autoFocus
+              value={cmdQuery}
+              onValueChange={setCmdQuery}
+              placeholder="搜索页面、项目或标签…"
+            />
+            <CommandList className="max-h-72">
+              <CommandEmpty>没有找到「{cmdQuery}」</CommandEmpty>
 
-            <CommandGroup heading="页面">
-              {commandRouteEntries.map((entry) => (
+              <CommandGroup heading="页面">
+                {commandRouteEntries.map((entry) => (
+                  <CommandItem
+                    key={entry.id}
+                    value={`${entry.label} ${entry.group}`}
+                    keywords={[entry.id, entry.group]}
+                    onSelect={() => {
+                      entry.action()
+                      setCmdOpen(false)
+                      setCmdQuery('')
+                    }}
+                    className="justify-between gap-3"
+                  >
+                    <span className="text-sm font-semibold">{entry.label}</span>
+                    <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-xs font-medium text-glaze-n600">
+                      {entry.group}
+                    </span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+
+              <CommandSeparator />
+
+              <CommandGroup heading="项目">
+                {commandProjectEntries.map((entry) => (
+                  <CommandItem
+                    key={entry.id}
+                    value={entry.label}
+                    keywords={['项目', entry.group]}
+                    onSelect={() => {
+                      entry.action()
+                      setCmdOpen(false)
+                      setCmdQuery('')
+                    }}
+                    className="justify-between gap-3"
+                  >
+                    <span className="text-sm font-semibold">{entry.label}</span>
+                    <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-xs font-medium text-glaze-n600">
+                      {entry.group}
+                    </span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+
+              <CommandSeparator />
+
+              <CommandGroup heading="标签">
+                {commandTagEntries.map((entry) => (
+                  <CommandItem
+                    key={entry.id}
+                    value={entry.label}
+                    keywords={['标签', entry.group]}
+                    onSelect={() => {
+                      entry.action()
+                      setCmdOpen(false)
+                      setCmdQuery('')
+                    }}
+                    className="justify-between gap-3"
+                  >
+                    <span className="text-sm font-semibold">{entry.label}</span>
+                    <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-xs font-medium text-glaze-n600">
+                      {entry.group}
+                    </span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+
+              <CommandSeparator />
+
+              <CommandGroup heading="布局">
                 <CommandItem
-                  key={entry.id}
-                  value={`${entry.label} ${entry.group}`}
-                  keywords={[entry.id, entry.group]}
+                  value="切换全宽布局 居中布局 宽度"
+                  keywords={['全宽', '宽度', '居中', 'full', 'width', 'layout']}
                   onSelect={() => {
-                    entry.action()
+                    handleSetFullWidth(!isFullWidth)
                     setCmdOpen(false)
                     setCmdQuery('')
                   }}
                   className="justify-between gap-3"
                 >
-                  <span className="text-sm font-semibold">{entry.label}</span>
+                  <span className="text-sm font-semibold">
+                    {isFullWidth ? '切换为居中布局' : '切换为全宽布局'}
+                  </span>
                   <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-xs font-medium text-glaze-n600">
-                    {entry.group}
+                    当前：{isFullWidth ? '全宽' : '居中'}
                   </span>
                 </CommandItem>
-              ))}
-            </CommandGroup>
-
-            <CommandSeparator />
-
-            <CommandGroup heading="项目">
-              {commandProjectEntries.map((entry) => (
                 <CommandItem
-                  key={entry.id}
-                  value={entry.label}
-                  keywords={['项目', entry.group]}
+                  value="切换侧边栏外观 悬浮 贴边"
+                  keywords={['侧边栏', '贴边', '悬浮', 'floating', 'sidebar', 'dock']}
                   onSelect={() => {
-                    entry.action()
+                    handleSetEdgeSidebar(!isEdgeSidebar)
                     setCmdOpen(false)
                     setCmdQuery('')
                   }}
                   className="justify-between gap-3"
                 >
-                  <span className="text-sm font-semibold">{entry.label}</span>
+                  <span className="text-sm font-semibold">
+                    {isEdgeSidebar ? '切换为悬浮侧栏' : '切换为贴边侧栏'}
+                  </span>
                   <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-xs font-medium text-glaze-n600">
-                    {entry.group}
+                    当前：{isEdgeSidebar ? '贴边' : '悬浮'}
                   </span>
                 </CommandItem>
-              ))}
-            </CommandGroup>
-
-            <CommandSeparator />
-
-            <CommandGroup heading="标签">
-              {commandTagEntries.map((entry) => (
-                <CommandItem
-                  key={entry.id}
-                  value={entry.label}
-                  keywords={['标签', entry.group]}
-                  onSelect={() => {
-                    entry.action()
-                    setCmdOpen(false)
-                    setCmdQuery('')
-                  }}
-                  className="justify-between gap-3"
-                >
-                  <span className="text-sm font-semibold">{entry.label}</span>
-                  <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-xs font-medium text-glaze-n600">
-                    {entry.group}
-                  </span>
-                </CommandItem>
-              ))}
-            </CommandGroup>
-
-            <CommandSeparator />
-
-            <CommandGroup heading="布局">
-              <CommandItem
-                value="切换全宽布局 居中布局 宽度"
-                keywords={['全宽', '宽度', '居中', 'full', 'width', 'layout']}
-                onSelect={() => {
-                  handleSetFullWidth(!isFullWidth)
-                  setCmdOpen(false)
-                  setCmdQuery('')
-                }}
-                className="justify-between gap-3"
-              >
-                <span className="text-sm font-semibold">
-                  {isFullWidth ? '切换为居中布局' : '切换为全宽布局'}
-                </span>
-                <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-xs font-medium text-glaze-n600">
-                  当前：{isFullWidth ? '全宽' : '居中'}
-                </span>
-              </CommandItem>
-              <CommandItem
-                value="切换侧边栏外观 悬浮 贴边"
-                keywords={['侧边栏', '贴边', '悬浮', 'floating', 'sidebar', 'dock']}
-                onSelect={() => {
-                  handleSetEdgeSidebar(!isEdgeSidebar)
-                  setCmdOpen(false)
-                  setCmdQuery('')
-                }}
-                className="justify-between gap-3"
-              >
-                <span className="text-sm font-semibold">
-                  {isEdgeSidebar ? '切换为悬浮侧栏' : '切换为贴边侧栏'}
-                </span>
-                <span className="rounded-full bg-glaze-n50 px-2.5 py-0.5 text-xs font-medium text-glaze-n600">
-                  当前：{isEdgeSidebar ? '贴边' : '悬浮'}
-                </span>
-              </CommandItem>
-            </CommandGroup>
-          </CommandList>
-          <CommandFooter>
-            <span>↑↓ 选择 · Enter 跳转 · Esc 关闭</span>
-            <span>
-              {commandRouteEntries.length + commandProjectEntries.length + commandTagEntries.length + 2}{' '}
-              项命令
-            </span>
-          </CommandFooter>
-        </CommandMenu>
+              </CommandGroup>
+            </CommandList>
+            <CommandFooter>
+              <span>↑↓ 选择 · Enter 跳转 · Esc 关闭</span>
+              <span>
+                {commandRouteEntries.length + commandProjectEntries.length + commandTagEntries.length + 2}{' '}
+                项命令
+              </span>
+            </CommandFooter>
+          </CommandMenu>
+        </CommandDialogContent>
       </CommandDialog>
 
       {/* New Project Dialog (Triggered from Sidebar Section '+' or Topbar '+ New') */}

@@ -274,16 +274,19 @@ function snippet(id: IconSetId, icon: IconEntry, look: Look) {
     const style = look.style as KubaiStyle
     const dir = style === 'layered' ? '' : `${style}/`
     const props = [
-      `icon={${name}}`,
       `hue="${look.hue}"`,
       look.surface !== 'soft' && `surface="${look.surface}"`,
+    ]
+    const iconProps = [
       look.variant !== KUBAI_VARIANTS[style][0] && look.variant && `variant="${look.variant}"`,
       style === 'line' && look.stroke !== 2 && `strokeWidth={${look.stroke}}`,
     ]
     return `import ${name} from 'kubai-icons-react/${dir}icons/${icon.n}'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 
-<FeatureIcon ${props.filter(Boolean).join(' ')} />`
+<FeatureIcon ${props.filter(Boolean).join(' ')}>
+  <${[name, ...iconProps].filter(Boolean).join(' ')} />
+</FeatureIcon>`
   }
   const props = [
     'size={16}',
@@ -452,6 +455,12 @@ function OptionTiles({
   )
 }
 
+/** The page picks icon sizes in pixels; a backplate is 1.85 times the icon */
+const kubaiBox = (size: number, surface: FeatureIconSurface): React.CSSProperties => {
+  const side = surface === 'none' ? size : Math.round(size * 1.85)
+  return { width: side, height: side }
+}
+
 const KUBAI_BELL: Record<KubaiStyle, KubaiIconComponent> = { layered: BellKubai, duotone: BellDuotone, line: BellLine }
 
 /**
@@ -485,9 +494,14 @@ function LookControls({
   const changed = keys.some((key) => look[key] !== defaults[key])
   const reset = () => onPatch(Object.fromEntries(keys.map((key) => [key, defaults[key]])))
 
-  const kubaiPreview = (style: KubaiStyle, size: number, props?: Partial<React.ComponentProps<typeof FeatureIcon>>) => (
-    <FeatureIcon icon={KUBAI_BELL[style]} hue={look.hue} surface="none" size={size} onTone="white" trigger="none" {...props} />
-  )
+  const kubaiPreview = (style: KubaiStyle, size: number, props?: KubaiIconProps, surface: FeatureIconSurface = 'none') => {
+    const Bell = KUBAI_BELL[style]
+    return (
+      <FeatureIcon hue={look.hue} surface={surface} onTone="white" className="rounded-item" style={kubaiBox(size, surface)}>
+        <Bell trigger="none" {...props} />
+      </FeatureIcon>
+    )
+  }
   const stylePreview = (style: string) => {
     if (setId === 'phosphor') return <Bell size={18} weight={style as IconWeight} />
     if (setId === 'remix') return style === 'fill' ? <RiNotification3Fill size={18} /> : <RiNotification3Line size={18} />
@@ -586,7 +600,7 @@ function LookControls({
               options={SURFACES.map((v) => ({
                 value: v,
                 label: copy.surfaces[v],
-                preview: kubaiPreview(kubaiStyle, 16, { surface: v, className: 'rounded-item' }),
+                preview: kubaiPreview(kubaiStyle, 16, undefined, v),
               }))}
             />
           )}
@@ -774,15 +788,18 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
       if (!Icon) return <Skeleton shape="box" style={{ width: size, height: size }} />
       return (
         <FeatureIcon
-          icon={Icon}
           hue={look.hue}
           surface={look.surface}
-          size={size}
           onTone="white"
-          hover={hot}
-          variant={(look.variant || undefined) as KubaiIconProps['variant']}
-          strokeWidth={kubaiStyle === 'line' ? look.stroke : undefined}
-        />
+          className={size >= 32 ? 'rounded-inner' : undefined}
+          style={kubaiBox(size, look.surface)}
+        >
+          <Icon
+            hover={hot}
+            variant={(look.variant || undefined) as KubaiIconProps['variant']}
+            strokeWidth={kubaiStyle === 'line' ? look.stroke : undefined}
+          />
+        </FeatureIcon>
       )
     }
     const markup = current?.shapes[icon.n]
@@ -908,7 +925,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
               </EmptyState>
             ) : current && list.length === 0 ? (
               <EmptyState className="py-20">
-                <EmptyStateIcon icon={SearchKubai} />
+                <EmptyStateIcon><SearchKubai /></EmptyStateIcon>
                 <EmptyStateTitle>{copy.empty}</EmptyStateTitle>
                 <EmptyStateActions>
                   <Button size="sm" variant="secondary" onClick={reset}>
@@ -982,7 +999,9 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
                         className="glaze-focus flex cursor-pointer flex-col items-center gap-2 rounded-inner bg-glaze-n25 px-2 py-4 text-sm font-medium text-glaze-n900 transition-colors hover:bg-glaze-n50 data-checked:bg-glaze-n25 data-checked:ring-2 data-checked:ring-glaze-accent-500 data-checked:ring-inset"
                       >
                         {Icon ? (
-                          <FeatureIcon icon={Icon} hue={look.hue} surface="none" size={40} onTone="white" trigger="parent" />
+                          <FeatureIcon hue={look.hue} surface="none" size="md" onTone="white">
+                            <Icon trigger="parent" />
+                          </FeatureIcon>
                         ) : (
                           <Skeleton shape="box" className="size-10" />
                         )}

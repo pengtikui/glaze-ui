@@ -2,16 +2,15 @@ import * as React from 'react'
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import { cn } from 'cn'
 
+export type SegmentedControlChangeEventDetails = BaseTabs.Root.ChangeEventDetails
+
 export interface SegmentedControlProps<T extends string = string>
-  extends Omit<
-    React.ComponentProps<typeof BaseTabs.Root>,
-    'value' | 'defaultValue' | 'onValueChange' | 'className'
-  > {
+  extends Omit<React.ComponentProps<typeof BaseTabs.List>, 'defaultValue' | 'className'> {
   /** Option data; or write SegmentedControlItem directly as children */
   options?: SegmentedOption<T>[]
   value?: T
   defaultValue?: T
-  onValueChange?: (value: T) => void
+  onValueChange?: (value: T, eventDetails: SegmentedControlChangeEventDetails) => void
   size?: 'sm' | 'md'
   /** On a dark background */
   dark?: boolean
@@ -37,13 +36,13 @@ const SegmentedControlContext = React.createContext<{ size: 'sm' | 'md'; dark: b
  */
 export function SegmentedControl<T extends string = string>({
   options,
+  value,
+  defaultValue,
   onValueChange,
   size = 'md',
   dark = false,
   className,
   children,
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
   ...props
 }: SegmentedControlProps<T>) {
   const context = React.useMemo(() => ({ size, dark }), [size, dark])
@@ -52,19 +51,19 @@ export function SegmentedControl<T extends string = string>({
       <BaseTabs.Root
         data-slot="segmented-control-root"
         className="contents"
-        onValueChange={onValueChange ? (value) => onValueChange(value as T) : undefined}
-        {...props}
+        value={value}
+        defaultValue={defaultValue}
+        onValueChange={onValueChange}
       >
         <BaseTabs.List
           data-slot="segmented-control"
           data-size={size}
-          aria-label={ariaLabel}
-          aria-labelledby={ariaLabelledBy}
           className={cn(
             'relative isolate inline-flex w-fit items-center rounded-full p-1',
             dark ? 'glaze-on-dark bg-glaze-n0/12' : 'bg-glaze-n50',
             className,
           )}
+          {...props}
         >
           {options?.map((option) => (
             <SegmentedControlItem key={option.value} value={option.value}>

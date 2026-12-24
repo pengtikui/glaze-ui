@@ -199,7 +199,7 @@ export function TripPlannerPage() {
                 return (
                   <li key={stop.id} className="group/stop relative -mx-2 flex items-start gap-3 rounded-control p-2 hover:bg-glaze-n25">
                     <ItemIcon hue={meta.hue}>
-                      <StopIcon size={20} weight="duotone" aria-label={meta.label} />
+                      <StopIcon weight="duotone" aria-label={meta.label} />
                     </ItemIcon>
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="text-xs text-glaze-n600 tabular-nums">{stop.time}</span>

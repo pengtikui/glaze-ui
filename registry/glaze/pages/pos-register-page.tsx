@@ -15,7 +15,7 @@ import SandwichIcon from 'kubai-icons-react/icons/sandwich'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile } from '@/components/ui/tile'
@@ -30,7 +30,7 @@ interface Product {
   name: string
   price: number
   category: Exclude<Category, 'all'>
-  icon: FeatureIconProps['icon']
+  icon: React.ReactNode
   stock: number
 }
 
@@ -44,18 +44,18 @@ const CATEGORIES: { value: Category; label: string }[] = [
 const CATEGORY_HUES: Record<Product['category'], Hue> = { bread: 'peach', cake: 'rose', drink: 'sky' }
 
 const PRODUCTS: Product[] = [
-  { code: '6901', name: '黄油可颂', price: 14, category: 'bread', icon: CroissantIcon, stock: 18 },
-  { code: '6902', name: '乡村酸种', price: 32, category: 'bread', icon: BreadIcon, stock: 6 },
-  { code: '6903', name: '芝麻贝果', price: 12, category: 'bread', icon: BagelIcon, stock: 21 },
-  { code: '6904', name: '金枪鱼三明治', price: 26, category: 'bread', icon: SandwichIcon, stock: 9 },
-  { code: '6911', name: '蓝莓玛芬', price: 16, category: 'cake', icon: MuffinIcon, stock: 12 },
-  { code: '6912', name: '肉桂甜甜圈', price: 13, category: 'cake', icon: DonutIcon, stock: 0 },
-  { code: '6913', name: '海盐曲奇', price: 9, category: 'cake', icon: CookieIcon, stock: 34 },
-  { code: '6914', name: '巴斯克蛋糕', price: 28, category: 'cake', icon: CakeIcon, stock: 4 },
-  { code: '6915', name: '苹果派', price: 22, category: 'cake', icon: PieIcon, stock: 7 },
-  { code: '6921', name: '拿铁', price: 24, category: 'drink', icon: CoffeeIcon, stock: 99 },
-  { code: '6922', name: '柠檬气泡水', price: 18, category: 'drink', icon: CupSodaIcon, stock: 40 },
-  { code: '6923', name: '鲜牛奶', price: 12, category: 'drink', icon: MilkIcon, stock: 25 },
+  { code: '6901', name: '黄油可颂', price: 14, category: 'bread', icon: <CroissantIcon />, stock: 18 },
+  { code: '6902', name: '乡村酸种', price: 32, category: 'bread', icon: <BreadIcon />, stock: 6 },
+  { code: '6903', name: '芝麻贝果', price: 12, category: 'bread', icon: <BagelIcon />, stock: 21 },
+  { code: '6904', name: '金枪鱼三明治', price: 26, category: 'bread', icon: <SandwichIcon />, stock: 9 },
+  { code: '6911', name: '蓝莓玛芬', price: 16, category: 'cake', icon: <MuffinIcon />, stock: 12 },
+  { code: '6912', name: '肉桂甜甜圈', price: 13, category: 'cake', icon: <DonutIcon />, stock: 0 },
+  { code: '6913', name: '海盐曲奇', price: 9, category: 'cake', icon: <CookieIcon />, stock: 34 },
+  { code: '6914', name: '巴斯克蛋糕', price: 28, category: 'cake', icon: <CakeIcon />, stock: 4 },
+  { code: '6915', name: '苹果派', price: 22, category: 'cake', icon: <PieIcon />, stock: 7 },
+  { code: '6921', name: '拿铁', price: 24, category: 'drink', icon: <CoffeeIcon />, stock: 99 },
+  { code: '6922', name: '柠檬气泡水', price: 18, category: 'drink', icon: <CupSodaIcon />, stock: 40 },
+  { code: '6923', name: '鲜牛奶', price: 12, category: 'drink', icon: <MilkIcon />, stock: 25 },
 ]
 
 type Ticket = Record<string, number>
@@ -169,7 +169,9 @@ export function PosRegisterPage() {
                 )}
               >
                 <span className="flex items-start justify-between">
-                  <FeatureIcon icon={product.icon} hue={CATEGORY_HUES[product.category]} surface="tinted" size="lg" />
+                  <FeatureIcon hue={CATEGORY_HUES[product.category]} surface="tinted" size="xl">
+                    {product.icon}
+                  </FeatureIcon>
                   {quantity > 0 && (
                     <span className="flex h-7 min-w-7 items-center justify-center rounded-full bg-glaze-inverse px-2 text-sm font-medium text-glaze-on-inverse tabular-nums">
                       {quantity}

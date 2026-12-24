@@ -52,7 +52,7 @@
   "复选框多选": "Checkbox selection",
   "TreeViewCheckbox 阻止事件冒泡，勾选时不会触发节点展开或收起；hideIcon 隐藏默认文件图标。": "TreeViewCheckbox stops event propagation so checking does not toggle expansion; hideIcon hides default file icons.",
   "受控展开与自定义图标": "Controlled expansion and custom icons",
-  "通过 selectedId / expandedIds 受控管理选中与展开状态；icon 替换默认目录/文件图标。": "Manage selection and expansion via selectedId and expandedIds; pass icon to override default folder and file icons.",
+  "通过 value / expanded 受控管理选中与展开状态；icon 替换默认目录/文件图标。": "Control selection and expansion with value and expanded; pass icon to replace the default folder and file icons.",
   "华东 · 上海（cn-shanghai）": "Shanghai (cn-shanghai)",
   "华东 · 上海": "Shanghai",
   "华北 · 北京": "Beijing",

@@ -11,8 +11,8 @@ npx shadcn@latest add @glaze/tree-view
 - **Registry JSON**: `/r/tree-view.json`
 - **Import Path**: `@/components/ui/tree-view`
 - **Exports**: `TreeView`, `TreeViewItem`, `TreeViewItemTrigger`, `TreeViewItemContent`, `TreeViewCheckbox`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/checkbox`, `@glaze/style`
+- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- **Registry Dependencies**: `@glaze/checkbox`, `@glaze/controllable`, `@glaze/style`
 
 ## When to Use & Alternatives
 
@@ -39,12 +39,12 @@ Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `selectedId?` | `string` | — | Selected node ID (controlled) |
-| `defaultSelectedId?` | `string` | — | — |
-| `onSelectedChange?` | `(id: string) => void` | — | — |
-| `expandedIds?` | `string[]` | — | Expanded node IDs (controlled) |
-| `defaultExpandedIds?` | `string[]` | `[]` | — |
-| `onExpandedChange?` | `(ids: string[]) => void` | — | — |
+| `value?` | `string` | — | Value of the selected item (controlled) |
+| `defaultValue?` | `string` | — | Initially selected item (uncontrolled) |
+| `onValueChange?` | `(value: string, eventDetails: TreeViewChangeEventDetails) => void` | — | Called when another item is selected |
+| `expanded?` | `string[]` | — | Values of the expanded items (controlled) |
+| `defaultExpanded?` | `string[]` | `NONE_EXPANDED` | Initially expanded items (uncontrolled) |
+| `onExpandedChange?` | `(expanded: string[], eventDetails: TreeViewExpandedChangeEventDetails) => void` | — | Called when an item expands or collapses |
 
 ### TreeViewItem
 
@@ -52,7 +52,7 @@ Extends: `React.ComponentProps<'div'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | `string` | — | Unique node ID |
+| `value` | `string` | — | Identifies the item; unique within the tree |
 | `branch?` | `boolean` | `false` | Whether it has children (can expand/collapse) |
 
 ### TreeViewItemTrigger
@@ -82,16 +82,16 @@ Inherits standard Base UI / HTML element props.
 
 | Property | Type | Required |
 | --- | --- | --- |
-| `selectedId` | `string` | No |
-| `select` | `(id: string) => void` | Yes |
-| `expanded` | `Set<string>` | Yes |
-| `toggleExpand` | `(id: string) => void` | Yes |
+| `value` | `string` | No |
+| `select` | `(value: string, eventDetails: TreeViewChangeEventDetails) => void` | Yes |
+| `expanded` | `readonly string[]` | Yes |
+| `toggleExpand` | `(value: string, eventDetails: TreeViewExpandedChangeEventDetails) => void` | Yes |
 
 #### `TreeItemContextValue`
 
 | Property | Type | Required |
 | --- | --- | --- |
-| `id` | `string` | Yes |
+| `value` | `string` | Yes |
 | `depth` | `number` | Yes |
 | `isBranch` | `boolean` | Yes |
 | `isOpen` | `boolean` | Yes |
@@ -112,36 +112,49 @@ Inherits standard Base UI / HTML element props.
 
 ```tsx
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { CaretRight, File, Folder, FolderOpen } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Checkbox } from '@/components/ui/checkbox'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
+
+export type TreeViewChangeEventDetails = ChangeEventDetails<'item-press'>
+export type TreeViewExpandedChangeEventDetails = ChangeEventDetails<'trigger-press' | 'keyboard'>
 
 export interface TreeViewProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
-  /** Selected node ID (controlled) */
-  selectedId?: string
-  defaultSelectedId?: string
-  onSelectedChange?: (id: string) => void
-  /** Expanded node IDs (controlled) */
-  expandedIds?: string[]
-  defaultExpandedIds?: string[]
-  onExpandedChange?: (ids: string[]) => void
+  /** Value of the selected item (controlled) */
+  value?: string
+  /** Initially selected item (uncontrolled) */
+  defaultValue?: string
+  /** Called when another item is selected */
+  onValueChange?: (value: string, eventDetails: TreeViewChangeEventDetails) => void
+  /** Values of the expanded items (controlled) */
+  expanded?: string[]
+  /** Initially expanded items (uncontrolled) */
+  defaultExpanded?: string[]
+  /** Called when an item expands or collapses */
+  onExpandedChange?: (expanded: string[], eventDetails: TreeViewExpandedChangeEventDetails) => void
 }
 
 interface TreeViewContextValue {
-  selectedId?: string
-  select: (id: string) => void
-  expanded: Set<string>
-  toggleExpand: (id: string) => void
+  value?: string
+  select: (value: string, eventDetails: TreeViewChangeEventDetails) => void
+  expanded: readonly string[]
+  toggleExpand: (value: string, eventDetails: TreeViewExpandedChangeEventDetails) => void
 }
 
 const TreeViewContext = React.createContext<TreeViewContextValue>({
   select: () => {},
-  expanded: new Set(),
+  expanded: [],
   toggleExpand: () => {},
 })
 
 interface TreeItemContextValue {
-  id: string
+  value: string
   depth: number
   isBranch: boolean
   isOpen: boolean
@@ -149,52 +162,48 @@ interface TreeItemContextValue {
 }
 
 const TreeItemContext = React.createContext<TreeItemContextValue>({
-  id: '',
+  value: '',
   depth: 0,
   isBranch: false,
   isOpen: false,
   isSelected: false,
 })
 
+const NONE_EXPANDED: string[] = []
+
 export function TreeView({
-  selectedId: controlledSelected,
-  defaultSelectedId,
-  onSelectedChange,
-  expandedIds: controlledExpanded,
-  defaultExpandedIds = [],
+  value: controlledValue,
+  defaultValue,
+  onValueChange,
+  expanded: controlledExpanded,
+  defaultExpanded = NONE_EXPANDED,
   onExpandedChange,
   className,
   ...props
 }: TreeViewProps) {
-  const [uncontrolledSelected, setUncontrolledSelected] = React.useState(defaultSelectedId)
-  const [uncontrolledExpanded, setUncontrolledExpanded] = React.useState<string[]>(defaultExpandedIds)
-
-  const selectedId = controlledSelected !== undefined ? controlledSelected : uncontrolledSelected
-  const expandedList = controlledExpanded !== undefined ? controlledExpanded : uncontrolledExpanded
-  const expanded = React.useMemo(() => new Set(expandedList), [expandedList])
-
-  const select = React.useCallback(
-    (id: string) => {
-      if (controlledSelected === undefined) setUncontrolledSelected(id)
-      onSelectedChange?.(id)
-    },
-    [controlledSelected, onSelectedChange],
+  const [value, select] = useControllableState(
+    controlledValue,
+    defaultValue,
+    onValueChange as (value: string | undefined, eventDetails: TreeViewChangeEventDetails) => void,
+  )
+  const [expanded, setExpanded] = useControllableState(
+    controlledExpanded,
+    defaultExpanded,
+    onExpandedChange,
   )
 
-  const toggleExpand = React.useCallback(
-    (id: string) => {
-      const next = expanded.has(id)
-        ? expandedList.filter((item) => item !== id)
-        : [...expandedList, id]
-      if (controlledExpanded === undefined) setUncontrolledExpanded(next)
-      onExpandedChange?.(next)
-    },
-    [expanded, expandedList, controlledExpanded, onExpandedChange],
-  )
-
-  const ctx = React.useMemo(
-    () => ({ selectedId, select, expanded, toggleExpand }),
-    [selectedId, select, expanded, toggleExpand],
+  const ctx = React.useMemo<TreeViewContextValue>(
+    () => ({
+      value,
+      select,
+      expanded,
+      toggleExpand: (item, eventDetails) =>
+        setExpanded(
+          expanded.includes(item) ? expanded.filter((other) => other !== item) : [...expanded, item],
+          eventDetails,
+        ),
+    }),
+    [value, select, expanded, setExpanded],
   )
 
   return (
@@ -210,22 +219,22 @@ export function TreeView({
 }
 
 export interface TreeViewItemProps extends React.ComponentProps<'div'> {
-  /** Unique node ID */
-  id: string
+  /** Identifies the item; unique within the tree */
+  value: string
   /** Whether it has children (can expand/collapse) */
   branch?: boolean
 }
 
-export function TreeViewItem({ id, branch = false, className, ...props }: TreeViewItemProps) {
-  const { selectedId, expanded } = React.useContext(TreeViewContext)
+export function TreeViewItem({ value, branch = false, className, ...props }: TreeViewItemProps) {
+  const { value: selected, expanded } = React.useContext(TreeViewContext)
   const parent = React.useContext(TreeItemContext)
-  const depth = parent.id ? parent.depth + 1 : 0
-  const isOpen = expanded.has(id)
-  const isSelected = selectedId === id
+  const depth = parent.value ? parent.depth + 1 : 0
+  const isOpen = expanded.includes(value)
+  const isSelected = selected === value
 
   const itemCtx = React.useMemo(
-    () => ({ id, depth, isBranch: branch, isOpen, isSelected }),
-    [id, depth, branch, isOpen, isSelected],
+    () => ({ value, depth, isBranch: branch, isOpen, isSelected }),
+    [value, depth, branch, isOpen, isSelected],
   )
 
   return (
@@ -257,33 +266,16 @@ export function TreeViewItemTrigger({
   className,
   style,
   children,
-  onClick,
-  onKeyDown,
   ...props
 }: TreeViewItemTriggerProps) {
   const { select, toggleExpand } = React.useContext(TreeViewContext)
-  const { id, depth, isBranch, isOpen, isSelected } = React.useContext(TreeItemContext)
+  const { value, depth, isBranch, isOpen, isSelected } = React.useContext(TreeItemContext)
 
   return (
     <button
       type="button"
       data-slot="tree-view-trigger"
       data-selected={isSelected ? '' : undefined}
-      onClick={(e) => {
-        if (isBranch) toggleExpand(id)
-        else select(id)
-        onClick?.(e)
-      }}
-      onKeyDown={(e) => {
-        if (isBranch && e.key === 'ArrowRight' && !isOpen) {
-          e.preventDefault()
-          toggleExpand(id)
-        } else if (isBranch && e.key === 'ArrowLeft' && isOpen) {
-          e.preventDefault()
-          toggleExpand(id)
-        }
-        onKeyDown?.(e)
-      }}
       style={{ paddingLeft: 10 + depth * 16, ...style }}
       className={cn(
         'flex w-full cursor-pointer items-center justify-between gap-2 rounded-icon py-1.5 pr-2.5 text-left text-sm transition-colors outline-none',
@@ -293,7 +285,20 @@ export function TreeViewItemTrigger({
           : 'font-medium text-glaze-n900 hover:bg-glaze-n0',
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>(
+        {
+          onClick(event) {
+            if (isBranch) toggleExpand(value, createChangeEventDetails('trigger-press', event))
+            else select(value, createChangeEventDetails('item-press', event))
+          },
+          onKeyDown(event) {
+            if (!isBranch || event.key !== (isOpen ? 'ArrowLeft' : 'ArrowRight')) return
+            event.preventDefault()
+            toggleExpand(value, createChangeEventDetails('keyboard', event))
+          },
+        },
+        props,
+      )}
     >
       <span className="flex min-w-0 flex-1 items-center gap-1.5">
         {isBranch ? (
@@ -351,14 +356,14 @@ export function TreeViewItemContent({ className, ...props }: React.ComponentProp
 export interface TreeViewCheckboxProps extends React.ComponentProps<typeof Checkbox> {}
 
 /** Checkbox for use inside TreeViewItemTrigger; clicks don't bubble up to expand/select. */
-export function TreeViewCheckbox({ onClick, ...props }: TreeViewCheckboxProps) {
+export function TreeViewCheckbox(props: TreeViewCheckboxProps) {
   return (
     <span
       data-slot="tree-view-checkbox"
       onClick={(e) => e.stopPropagation()}
       className="inline-flex shrink-0 items-center"
     >
-      <Checkbox onClick={onClick} {...props} />
+      <Checkbox {...props} />
     </span>
   )
 }

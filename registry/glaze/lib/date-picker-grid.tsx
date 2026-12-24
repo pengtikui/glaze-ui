@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { Button } from '@base-ui/react/button'
 import { addYears, endOfYear, format, isSameDay, startOfDay, startOfYear } from 'date-fns'
 import { dateMatchModifiers } from 'react-day-picker'
@@ -341,7 +342,7 @@ export interface DateGridCellProps extends Omit<React.ComponentProps<typeof Butt
 }
 
 /** One month, quarter or year. Has `data-selected`, `data-in-range` and `data-today`. */
-export function DateGridCell({ value, className, onClick, children, ...props }: DateGridCellProps) {
+export function DateGridCell({ value, className, children, ...props }: DateGridCellProps) {
   const { unit, range, pick, locale, weekStartsOn } = useDatePicker()
   const { layout, active, setActive, movesFocus, choosingYear, setChoosingYear, isDisabled } =
     useDateGrid()
@@ -373,16 +374,6 @@ export function DateGridCell({ value, className, onClick, children, ...props }: 
         tabIndex={isSameDay(value, active) ? 0 : -1}
         disabled={disabled}
         focusableWhenDisabled
-        onClick={(event) => {
-          onClick?.(event)
-          setActive(value)
-          if (choosingYear) {
-            movesFocus.current = true
-            setChoosingYear(false)
-          } else {
-            pick(value)
-          }
-        }}
         className={cn(
           'flex min-h-10 w-full cursor-pointer flex-col items-center justify-center rounded-full text-sm font-medium tabular-nums transition-colors duration-150 outline-none glaze-focus',
           'data-disabled:cursor-default data-disabled:opacity-40',
@@ -395,7 +386,20 @@ export function DateGridCell({ value, className, onClick, children, ...props }: 
                 : 'text-glaze-n900 hover:bg-glaze-n50',
           className,
         )}
-        {...props}
+        {...mergeProps<typeof Button>(
+          {
+            onClick(event) {
+              setActive(value)
+              if (choosingYear) {
+                movesFocus.current = true
+                setChoosingYear(false)
+              } else {
+                pick(value, event)
+              }
+            },
+          },
+          props,
+        )}
       >
         {children ?? layout.label(value, locale)}
       </Button>

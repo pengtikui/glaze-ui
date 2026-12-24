@@ -1,47 +1,48 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import type { KubaiIconComponent, KubaiIconProps } from 'kubai-icons-react'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 import { useTileTheme } from '@/components/ui/tile'
 
-export type FeatureIconSurface = 'none' | 'soft' | 'tinted' | 'solid' | 'circle'
-export type FeatureIconSize = 'md' | 'lg' | 'xl'
+export type FeatureIconSurface = 'none' | 'soft' | 'tinted' | 'solid'
+export type FeatureIconSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 
-export interface FeatureIconProps
-  extends Omit<React.ComponentProps<'span'>, 'color' | 'title'> {
-  /**
-   * Kubai icon component, e.g. `WalletIcon` from `kubai-icons-react/icons/wallet`; color, size and hover motion are set for you.
-   * The import path picks the style: `/icons/*` is layered, `/duotone/icons/*` duotone and `/line/icons/*` line.
-   * Also takes an element from any single-color library (Phosphor `weight="duotone"`, Lucide, Remix) or one or two characters.
-   */
-  icon: KubaiIconComponent | React.ReactElement | string
-  /** One of the 9 hues */
-  hue?: Hue
-  /** Backplate style: `solid` is a solid fill with a white icon, for alerts that need emphasis */
+export interface FeatureIconProps extends Omit<React.ComponentProps<'span'>, 'color'> {
+  /** Icon color */
+  hue?: Hue | 'neutral'
+  /** Backplate style: `solid` is a solid fill with a white icon, for alerts that need emphasis; `none` has no backplate and the icon fills the whole size */
   surface?: FeatureIconSurface
-  /** Size: md 48px, lg 64px, xl 80px (backplate side); a number sets the icon size itself */
-  size?: FeatureIconSize | number
+  /** Side length: sm 32px, md 40px, lg 48px, xl 64px, 2xl 80px; the icon scales with it, also when `className` sets another `size-*` */
+  size?: FeatureIconSize
   /** Number in the top-right corner, e.g. unread count; hidden when 0 or omitted */
   count?: number
-  /** Accessible title; the icon is aria-hidden when omitted */
-  title?: string
   /** Background of the enclosing card; reads the tone of the outer <Tile> by default */
   onTone?: TileTone
-  /** What plays the hover motion of a Kubai icon: `parent` (default with a backplate), `hover` (default without one) or `none` */
-  trigger?: 'hover' | 'parent' | 'none'
-  /** Controlled hover motion, e.g. pass true while the whole card is hovered */
-  hover?: boolean
-  /** Drawing of a Kubai icon: `color` (default) or `soft` for layered icons; `outline` (default), `line-duo`, `fill` or `solid-tint` for line icons */
-  variant?: KubaiIconProps['variant']
-  /** Stroke width of a Kubai line icon, 2 by default */
-  strokeWidth?: number
 }
 
-const SIZE_MAP: Record<FeatureIconSize, { icon: number; box: number; radius: string }> = {
-  md: { icon: 26, box: 48, radius: 'rounded-control' },
-  lg: { icon: 34, box: 64, radius: 'rounded-inner' },
-  xl: { icon: 42, box: 80, radius: 'rounded-[22px]' },
+const SIZE_CLASSES: Record<FeatureIconSize, string> = {
+  sm: 'size-8 text-sm',
+  md: 'size-10 text-base',
+  lg: 'size-12 text-xl',
+  xl: 'size-16 text-2xl',
+  '2xl': 'size-20 text-3xl',
 }
+
+const RADIUS_CLASSES: Record<FeatureIconSize, string> = {
+  sm: 'rounded-control',
+  md: 'rounded-control',
+  lg: 'rounded-control',
+  xl: 'rounded-inner',
+  '2xl': 'rounded-[22px]',
+}
+
+// The svg covers the whole backplate and is inset with padding, so a Kubai icon plays its hover motion
+// anywhere on the backplate. Layered Kubai icons keep room for badges and motion inside their canvas and are
+// drawn 1.15x larger to match the others; Kubai marks duotone and line icons with a class on the svg.
+const ICON_CLASSES =
+  '[&>svg]:size-full [&>svg]:shrink-0 [&>.kubai-icon:not(.kubai-duotone,.kubai-line)]:text-(--feature-icon-layered)'
+const ICON_INSET_CLASSES =
+  '[&>svg]:p-[23cqmin] [&>.kubai-icon:not(.kubai-duotone,.kubai-line)]:p-[19cqmin]'
+const ICON_BARE_CLASSES = '[&>.kubai-icon:not(.kubai-duotone,.kubai-line)]:size-[115%]'
 
 interface ResolvedColors {
   /** Color of duotone, line and single-color icons, and of text */
@@ -55,9 +56,42 @@ interface ResolvedColors {
   onDark: boolean
 }
 
-function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): ResolvedColors {
-  const palette = HUE_PALETTES[hue]
+function resolveColors(
+  hue: Hue | 'neutral',
+  tone: TileTone,
+  surface: FeatureIconSurface,
+): ResolvedColors {
   const theme = TILE_THEMES[tone]
+
+  if (hue === 'neutral') {
+    const onDark = theme.dark || surface === 'solid'
+    const surfaceBg =
+      surface === 'none'
+        ? 'transparent'
+        : surface === 'solid'
+          ? 'var(--glaze-ink)'
+          : theme.dark
+            ? glass(0.12)
+            : theme.id !== 'white'
+              ? glass(0.72)
+              : surface === 'soft'
+                ? 'var(--glaze-n25)'
+                : 'var(--glaze-n50)'
+    return {
+      accent: onDark ? 'var(--glaze-n0)' : 'var(--glaze-n700)',
+      layered: onDark ? 'var(--glaze-n300)' : 'var(--glaze-n600)',
+      surfaceBg,
+      behind:
+        surface === 'solid'
+          ? 'var(--glaze-ink)'
+          : theme.dark || surface === 'none'
+            ? theme.bg
+            : 'var(--glaze-n0)',
+      onDark,
+    }
+  }
+
+  const palette = HUE_PALETTES[hue]
 
   if (surface === 'solid') {
     return {
@@ -103,107 +137,55 @@ function resolveColors(hue: Hue, tone: TileTone, surface: FeatureIconSurface): R
 
 /**
  * Large icons for card headers, feature entries, app icons, empty states and result pages.
- * Set backplate size and color with `--feature-icon-box` and `--feature-icon-bg`; `size-*` and `bg-*` in `className` override them directly.
- * Render small icons under 20px directly, and wrap them in ItemIcon when they need a backplate.
+ * Put the icon in `children`: a Kubai icon such as `<WalletIcon />` from `kubai-icons-react/icons/wallet`, an icon from any
+ * single-color library, or one or two characters. Color and size come from the backplate; other props such as `variant`,
+ * `trigger` or `aria-label` go on the icon itself.
+ * Use ItemIcon for small icons in list rows and next to titles.
  */
 export function FeatureIcon({
-  icon,
   hue = 'accent',
   surface = 'soft',
-  size = 'md',
+  size = 'lg',
   count,
-  title,
   onTone,
-  trigger,
-  hover,
-  variant,
-  strokeWidth,
   className,
   style,
+  children,
   ...props
 }: FeatureIconProps) {
   const tileTheme = useTileTheme()
   const tone = onTone ?? tileTheme.id
   const colors = resolveColors(hue, tone, surface)
-  const ringColor = TILE_THEMES[tone].bg
-
-  const metrics =
-    typeof size === 'number'
-      ? {
-          icon: size,
-          box: Math.round(size * 1.85),
-          radius: size >= 32 ? 'rounded-inner' : 'rounded-control',
-        }
-      : SIZE_MAP[size]
-
-  let glyph: React.ReactNode
-  if (typeof icon === 'string' || React.isValidElement(icon)) {
-    // Single-color icons and text: the svg follows this font size and color
-    glyph = (
-      <span
-        role={title ? 'img' : undefined}
-        aria-label={title}
-        aria-hidden={title ? undefined : true}
-        className="inline-flex items-center justify-center font-bold leading-none [&>svg]:h-[1em] [&>svg]:w-[1em]"
-        style={{
-          fontSize: typeof icon === 'string' ? Math.round(metrics.icon * 0.78) : metrics.icon,
-          color: colors.accent,
-        }}
-      >
-        {icon}
-      </span>
-    )
-  } else {
-    // Layered icons derive every layer from one seed color, and their canvas keeps room for badges and motion:
-    // 1.15 brings the shape to the size of other icons. Duotone and line icons are drawn like single-color ones,
-    // so they take that size and color; Kubai marks them with a class on the svg.
-    const KubaiIcon = icon
-    glyph = (
-      <KubaiIcon
-        size={Math.round(metrics.icon * 1.15)}
-        title={title}
-        trigger={trigger ?? (surface === 'none' ? 'hover' : 'parent')}
-        hover={hover}
-        variant={variant}
-        strokeWidth={strokeWidth}
-        className="text-(--feature-icon-layered) [&:is(.kubai-duotone,.kubai-line)]:size-(--feature-icon-size) [&:is(.kubai-duotone,.kubai-line)]:text-(--feature-icon-accent)"
-        style={
-          {
-            '--feature-icon-size': `${metrics.icon}px`,
-            '--feature-icon-layered': colors.layered,
-            '--feature-icon-accent': colors.accent,
-            '--kd-b': `color-mix(in srgb, currentColor 40%, ${colors.behind})`,
-            '--kl-bg': colors.behind,
-          } as React.CSSProperties
-        }
-      />
-    )
-  }
 
   return (
     <span
       data-slot="feature-icon"
-      data-feature-icon=""
       data-hue={hue}
       data-surface={surface}
       className={cn(
-        'relative inline-flex size-(--feature-icon-box) shrink-0 items-center justify-center bg-(--feature-icon-bg) select-none',
+        'relative inline-flex shrink-0 items-center justify-center bg-(--feature-icon-bg) leading-none font-semibold text-(--feature-icon-accent) select-none [container-type:size]',
+        SIZE_CLASSES[size],
+        ICON_CLASSES,
+        surface === 'none' ? ICON_BARE_CLASSES : [ICON_INSET_CLASSES, RADIUS_CLASSES[size]],
         colors.onDark && 'glaze-on-dark',
-        surface === 'circle' ? 'rounded-full' : surface !== 'none' && metrics.radius,
         className,
       )}
       style={
         {
-          '--feature-icon-box': `${surface === 'none' ? metrics.icon : metrics.box}px`,
           '--feature-icon-bg': colors.surfaceBg,
+          '--feature-icon-accent': colors.accent,
+          '--feature-icon-layered': colors.layered,
           // Resolved here, outside the badge's glaze-on-dark scope
-          '--feature-icon-ring': ringColor,
+          '--feature-icon-ring': TILE_THEMES[tone].bg,
+          // Lighter tone of duotone Kubai icons, and the background line ones are drawn on
+          '--kd-b': `color-mix(in srgb, currentColor 40%, ${colors.behind})`,
+          '--kl-bg': colors.behind,
           ...style,
         } as React.CSSProperties
       }
       {...props}
     >
-      {glyph}
+      {children}
       {count !== undefined && count > 0 && (
         <span
           data-slot="feature-icon-count"

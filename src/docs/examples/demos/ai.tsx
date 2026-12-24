@@ -27,13 +27,22 @@ import {
   AiArtifactTitle,
   AiArtifactViewToggle,
   AiCheckpoint,
+  AiCheckpointLabel,
+  AiCheckpointRestore,
+  AiCheckpointTime,
 } from '@/components/ui/ai-artifact'
 import {
   AiClarifyingQuestion,
+  AiClarifyingQuestionAnswer,
+  AiClarifyingQuestionDescription,
+  AiClarifyingQuestionEdit,
+  AiClarifyingQuestionForm,
   AiClarifyingQuestionHeader,
   AiClarifyingQuestionInput,
   AiClarifyingQuestionOption,
   AiClarifyingQuestionOptions,
+  AiClarifyingQuestionSubmit,
+  AiClarifyingQuestionTitle,
 } from '@/components/ui/ai-clarifying-question'
 import {
   AiCodeBlock,
@@ -70,6 +79,7 @@ import {
   AiContextMeterTrigger,
   AiModelSelector,
   AiModelSelectorContent,
+  AiModelSelectorGroup,
   AiModelSelectorItem,
   AiModelSelectorLabel,
   AiModelSelectorTrigger,
@@ -78,8 +88,12 @@ import {
 import {
   AiDiffReview,
   AiDiffReviewActions,
+  AiDiffReviewCode,
   AiDiffReviewHeader,
   AiDiffReviewHunk,
+  AiDiffReviewHunkActions,
+  AiDiffReviewHunkHeader,
+  AiDiffReviewHunkTitle,
   type AiDiffDecision,
 } from '@/components/ui/ai-diff-review'
 import {
@@ -110,14 +124,26 @@ import {
 import { AiQueue, AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'
 import {
   AiTraceAxis,
+  AiTraceDuration,
   AiTraceHeader,
   AiTraceInspector,
   AiTraceLegend,
   AiTraceSpan,
+  AiTraceSummary,
+  AiTraceTitle,
   AiTraceWaterfall,
   type AiTraceSpanKind,
 } from '@/components/ui/ai-trace-waterfall'
-import { AiVoiceBar, AiVoiceCaption, AiVoiceOrb, type AiVoiceState } from '@/components/ui/ai-voice'
+import {
+  AiVoiceBar,
+  AiVoiceBarDuration,
+  AiVoiceBarLabel,
+  AiVoiceBarStop,
+  AiVoiceBarWaveform,
+  AiVoiceCaption,
+  AiVoiceOrb,
+  type AiVoiceState,
+} from '@/components/ui/ai-voice'
 import { Button } from '@/components/ui/button'
 import {
   AiChainOfThought,
@@ -134,7 +160,6 @@ import {
   AiConversationScrollButton,
   AiMessage,
   AiMessageAction,
-  AiMessageActions,
   AiMessageAvatar,
   AiMessageBranch,
   AiMessageContent,
@@ -205,7 +230,7 @@ function ConversationBranchDemo() {
         <AiMessageContent>
           <p className="m-0">{variants[branch - 1]}</p>
           <div className="flex items-center gap-2">
-            <AiMessageBranch current={branch} total={variants.length} onChange={setBranch} />
+            <AiMessageBranch value={branch} count={variants.length} onValueChange={setBranch} />
             <AiMessageQuickToolbar
               textToCopy={variants[branch - 1]}
               onRegenerate={() => setBranch((b) => (b === 1 ? 2 : 1))}
@@ -344,7 +369,7 @@ function ReasoningStreamingDemo() {
   const [streaming, setStreaming] = React.useState(true)
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
-      <AiReasoning isStreaming={streaming} defaultOpen>
+      <AiReasoning streaming={streaming} defaultOpen>
         <AiReasoningTrigger />
         <AiReasoningContent>
           {streaming
@@ -482,10 +507,12 @@ function ContextAndModelDemo() {
       <AiModelSelector value={model} onValueChange={setModel}>
         <AiModelSelectorTrigger hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>
         <AiModelSelectorContent side="bottom">
-          <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
-          {DEMO_MODELS.map((m) => (
-            <AiModelSelectorItem key={m.id} model={m} />
-          ))}
+          <AiModelSelectorGroup>
+            <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+            {DEMO_MODELS.map((m) => (
+              <AiModelSelectorItem key={m.id} model={m} />
+            ))}
+          </AiModelSelectorGroup>
         </AiModelSelectorContent>
       </AiModelSelector>
       <AiContextMeter
@@ -515,16 +542,16 @@ function FileTreeDemo() {
   return (
     <div className="w-full max-w-sm">
       <TreeView
-        selectedId={selected}
-        onSelectedChange={setSelected}
-        defaultExpandedIds={['src']}
+        value={selected}
+        onValueChange={setSelected}
+        defaultExpanded={['src']}
       >
-        <TreeViewItem id="src" branch>
+        <TreeViewItem value="src" branch>
           <TreeViewItemTrigger className="text-xs">
             <span className="truncate font-glaze-mono">src/services/auth</span>
           </TreeViewItemTrigger>
           <TreeViewItemContent>
-            <TreeViewItem id="src/services/auth/session.ts">
+            <TreeViewItem value="src/services/auth/session.ts">
               <TreeViewItemTrigger
                 icon={<FileCode size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />}
                 className="text-xs"
@@ -533,7 +560,7 @@ function FileTreeDemo() {
                 <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
               </TreeViewItemTrigger>
             </TreeViewItem>
-            <TreeViewItem id="src/services/auth/token.ts">
+            <TreeViewItem value="src/services/auth/token.ts">
               <TreeViewItemTrigger
                 icon={<FileCode size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />}
                 className="text-xs"
@@ -542,7 +569,7 @@ function FileTreeDemo() {
                 <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
               </TreeViewItemTrigger>
             </TreeViewItem>
-            <TreeViewItem id="src/services/auth/index.ts">
+            <TreeViewItem value="src/services/auth/index.ts">
               <TreeViewItemTrigger
                 icon={<FileCode size={14} weight="duotone" className="shrink-0 text-glaze-accent-500" />}
                 className="text-xs"
@@ -687,34 +714,35 @@ function AiTraceWaterfallDemo() {
     <AiTraceWaterfall
       totalMs={TRACE_TOTAL_MS}
       elapsedMs={elapsedMs}
-      selectedSpanId={selected}
-      onSelectSpan={setSelected}
+      value={selected}
+      onValueChange={setSelected}
       className="max-w-2xl"
     >
-      <AiTraceHeader
-        title="订单延迟排查链路"
-        meta={`${liveTokens.toLocaleString()} tokens · $${((liveTokens / 4820) * 0.012).toFixed(3)}`}
-        actions={
-          <Button size="sm" variant="secondary" onClick={handleTogglePlay}>
-            {isDone ? (
-              <>
-                <ArrowCounterClockwise size={13} weight="bold" />
-                <span>重播</span>
-              </>
-            ) : playing ? (
-              <>
-                <Pause size={13} weight="fill" />
-                <span>暂停</span>
-              </>
-            ) : (
-              <>
-                <Play size={13} weight="fill" />
-                <span>继续</span>
-              </>
-            )}
-          </Button>
-        }
-      />
+      <AiTraceHeader>
+        <AiTraceTitle>订单延迟排查链路</AiTraceTitle>
+        <Button size="sm" variant="secondary" onClick={handleTogglePlay}>
+          {isDone ? (
+            <>
+              <ArrowCounterClockwise size={13} weight="bold" />
+              <span>重播</span>
+            </>
+          ) : playing ? (
+            <>
+              <Pause size={13} weight="fill" />
+              <span>暂停</span>
+            </>
+          ) : (
+            <>
+              <Play size={13} weight="fill" />
+              <span>继续</span>
+            </>
+          )}
+        </Button>
+        <AiTraceSummary>
+          {`${liveTokens.toLocaleString()} tokens · $${((liveTokens / 4820) * 0.012).toFixed(3)}`}
+          <AiTraceDuration />
+        </AiTraceSummary>
+      </AiTraceHeader>
       <AiTraceAxis />
       {visibleSpans.map((span) => {
         const currentDuration = Math.min(span.durationMs, Math.max(0, elapsedMs - span.startMs))
@@ -722,7 +750,7 @@ function AiTraceWaterfallDemo() {
         return (
           <AiTraceSpan
             key={`${runId}-${span.id}`}
-            id={span.id}
+            value={span.id}
             label={span.label}
             kind={span.kind}
             depth={span.depth}
@@ -761,7 +789,12 @@ function AiVoiceDemo() {
       <AiVoiceCaption>
         {state === 'idle' ? '点击球体切换语音状态' : '正在分析今天华东集群的延迟曲线…'}
       </AiVoiceCaption>
-      <AiVoiceBar state={state} duration="00:12" onStop={() => setState('idle')} />
+      <AiVoiceBar state={state}>
+        <AiVoiceBarLabel />
+        <AiVoiceBarWaveform />
+        <AiVoiceBarDuration>00:12</AiVoiceBarDuration>
+        <AiVoiceBarStop onClick={() => setState('idle')} />
+      </AiVoiceBar>
     </div>
   )
 }
@@ -817,7 +850,7 @@ function ReasoningAutoCollapseDemo() {
           {streaming ? '思考中…' : '模拟思考并自动收起'}
         </Button>
       </div>
-      <AiReasoning isStreaming={streaming} autoCollapse>
+      <AiReasoning streaming={streaming} autoCollapse>
         <AiReasoningTrigger />
         <AiReasoningContent>
           <p className="m-0">
@@ -938,13 +971,15 @@ function ArtifactControlledDemo() {
           </AiCodeBlock>
         </AiArtifactContent>
       </AiArtifact>
-      <AiCheckpoint
-        label="检查点 #1 · 初始版本"
-        timestamp="11:20"
-        restoreLabel="切回 v1"
-        onRestore={() => setVersion('v1')}
-      />
-      <AiCheckpoint label="检查点 #2 · 当前版本（只读）" timestamp="11:32" />
+      <AiCheckpoint>
+        <AiCheckpointLabel>检查点 #1 · 初始版本</AiCheckpointLabel>
+        <AiCheckpointTime>11:20</AiCheckpointTime>
+        <AiCheckpointRestore onClick={() => setVersion('v1')}>切回 v1</AiCheckpointRestore>
+      </AiCheckpoint>
+      <AiCheckpoint>
+        <AiCheckpointLabel>检查点 #2 · 当前版本（只读）</AiCheckpointLabel>
+        <AiCheckpointTime>11:32</AiCheckpointTime>
+      </AiCheckpoint>
     </div>
   )
 }
@@ -954,7 +989,11 @@ function ClarifyingControlledDemo() {
   return (
     <div className="flex w-full max-w-lg flex-col gap-4">
       <AiClarifyingQuestion defaultValue="今晚 02:00 低峰期执行">
-        <AiClarifyingQuestionHeader title="已回答自动折叠（点击修改可重新展开）" />
+        <AiClarifyingQuestionHeader>
+          <AiClarifyingQuestionTitle>已回答自动折叠（点击修改可重新展开）</AiClarifyingQuestionTitle>
+          <AiClarifyingQuestionAnswer />
+          <AiClarifyingQuestionEdit />
+        </AiClarifyingQuestionHeader>
         <AiClarifyingQuestionOptions>
           <AiClarifyingQuestionOption value="立即在线创建" shortcut="1" />
           <AiClarifyingQuestionOption value="今晚 02:00 低峰期执行" shortcut="2" />
@@ -962,10 +1001,12 @@ function ClarifyingControlledDemo() {
       </AiClarifyingQuestion>
 
       <AiClarifyingQuestion value={answer} onValueChange={setAnswer} collapsible={false}>
-        <AiClarifyingQuestionHeader
-          title="选择灰度放量策略（collapsible=false）"
-          description="选中后保持展开，便于继续切换"
-        />
+        <AiClarifyingQuestionHeader>
+          <AiClarifyingQuestionTitle>选择灰度放量策略</AiClarifyingQuestionTitle>
+          <AiClarifyingQuestionDescription>选中后保持展开，便于继续切换</AiClarifyingQuestionDescription>
+          <AiClarifyingQuestionAnswer />
+          <AiClarifyingQuestionEdit />
+        </AiClarifyingQuestionHeader>
         <AiClarifyingQuestionOptions>
           <AiClarifyingQuestionOption
             value="canary-5"
@@ -982,7 +1023,10 @@ function ClarifyingControlledDemo() {
             20% 区域灰度
           </AiClarifyingQuestionOption>
         </AiClarifyingQuestionOptions>
-        <AiClarifyingQuestionInput placeholder="输入自定义比例…" submitLabel="应用策略" />
+        <AiClarifyingQuestionForm>
+          <AiClarifyingQuestionInput placeholder="输入自定义比例…" />
+          <AiClarifyingQuestionSubmit>应用策略</AiClarifyingQuestionSubmit>
+        </AiClarifyingQuestionForm>
       </AiClarifyingQuestion>
     </div>
   )
@@ -997,18 +1041,20 @@ function DiffReviewActionsDemo() {
       <AiDiffReviewHeader>
         <HueTag size="xs">2 处改动</HueTag>
       </AiDiffReviewHeader>
-      <AiDiffReviewHunk
-        header="@@ -12,4 +12,5 @@ 放宽突发窗口"
-        decision={d1}
-        onDecisionChange={setD1}
-        diff={`- const burstLimit = 40\n+ const burstLimit = 120\n+ const windowMs = 60_000`}
-      />
-      <AiDiffReviewHunk
-        header="@@ -38,3 +39,5 @@ 返回 Retry-After 响应头"
-        decision={d2}
-        onDecisionChange={setD2}
-        diff={`  if (exceeded) {\n-   return new Response('Too Many Requests', { status: 429 })\n+   return new Response('Too Many Requests', {\n+     status: 429,\n+     headers: { 'Retry-After': '30' },\n+   })\n  }`}
-      />
+      <AiDiffReviewHunk decision={d1} onDecisionChange={setD1}>
+        <AiDiffReviewHunkHeader>
+          <AiDiffReviewHunkTitle>@@ -12,4 +12,5 @@ 放宽突发窗口</AiDiffReviewHunkTitle>
+          <AiDiffReviewHunkActions />
+        </AiDiffReviewHunkHeader>
+        <AiDiffReviewCode diff={`- const burstLimit = 40\n+ const burstLimit = 120\n+ const windowMs = 60_000`} />
+      </AiDiffReviewHunk>
+      <AiDiffReviewHunk decision={d2} onDecisionChange={setD2}>
+        <AiDiffReviewHunkHeader>
+          <AiDiffReviewHunkTitle>@@ -38,3 +39,5 @@ 返回 Retry-After 响应头</AiDiffReviewHunkTitle>
+          <AiDiffReviewHunkActions />
+        </AiDiffReviewHunkHeader>
+        <AiDiffReviewCode diff={`  if (exceeded) {\n-   return new Response('Too Many Requests', { status: 429 })\n+   return new Response('Too Many Requests', {\n+     status: 429,\n+     headers: { 'Retry-After': '30' },\n+   })\n  }`} />
+      </AiDiffReviewHunk>
       <AiDiffReviewActions>
         <Button size="sm" variant="secondary" onClick={() => { setD1('rejected'); setD2('rejected') }}>
           全部拒绝
@@ -1105,7 +1151,7 @@ export function Example() {
       <AiMessageContent>
         <p className="m-0">{VARIANTS[branch - 1]}</p>
         <div className="flex items-center gap-2">
-          <AiMessageBranch current={branch} total={VARIANTS.length} onChange={setBranch} />
+          <AiMessageBranch value={branch} count={VARIANTS.length} onValueChange={setBranch} />
           <AiMessageQuickToolbar
             textToCopy={VARIANTS[branch - 1]}
             onRegenerate={() => setBranch((b) => (b === 1 ? 2 : 1))}
@@ -1121,7 +1167,7 @@ export function Example() {
         title: '空状态',
         render: () => (
           <EmptyState size="lg">
-            <EmptyStateIcon icon={SparklesIcon} />
+            <EmptyStateIcon><SparklesIcon /></EmptyStateIcon>
             <EmptyStateTitle>今天想聊点什么？</EmptyStateTitle>
             <EmptyStateActions>
               <AiSuggestions>
@@ -1143,7 +1189,7 @@ import {
 export function Example() {
   return (
     <EmptyState size="lg">
-      <EmptyStateIcon icon={SparklesIcon} />
+      <EmptyStateIcon><SparklesIcon /></EmptyStateIcon>
       <EmptyStateTitle>今天想聊点什么？</EmptyStateTitle>
       <EmptyStateActions>
         <AiSuggestions>
@@ -1424,7 +1470,7 @@ import {
 export function Example() {
   const [streaming, setStreaming] = React.useState(true)
   return (
-    <AiReasoning isStreaming={streaming} defaultOpen>
+    <AiReasoning streaming={streaming} defaultOpen>
       <AiReasoningTrigger />
       <AiReasoningContent>
         {streaming ? '正在对比近 7 天慢查询日志…' : '原因是 orders 表缺少复合索引。'}
@@ -1489,7 +1535,7 @@ export function Example() {
       <Button size="sm" variant="secondary" onClick={() => setStreaming((s) => !s)}>
         {streaming ? '结束思考' : '开始思考'}
       </Button>
-      <AiReasoning isStreaming={streaming} autoCollapse>
+      <AiReasoning streaming={streaming} autoCollapse>
         <AiReasoningTrigger />
         <AiReasoningContent>
           正在检查近 24 小时错误日志与网关超时分布。
@@ -2388,6 +2434,7 @@ export function Example() {
   AiContextMeterTrigger,
   AiModelSelector,
   AiModelSelectorContent,
+  AiModelSelectorGroup,
   AiModelSelectorItem,
   AiModelSelectorLabel,
   AiModelSelectorTrigger,
@@ -2407,10 +2454,12 @@ export function Example() {
       <AiModelSelector value={model} onValueChange={setModel}>
         <AiModelSelectorTrigger hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>
         <AiModelSelectorContent side="bottom">
-          <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
-          {MODELS.map((m) => (
-            <AiModelSelectorItem key={m.id} model={m} />
-          ))}
+          <AiModelSelectorGroup>
+            <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+            {MODELS.map((m) => (
+              <AiModelSelectorItem key={m.id} model={m} />
+            ))}
+          </AiModelSelectorGroup>
         </AiModelSelectorContent>
       </AiModelSelector>
       <AiContextMeter usage={{ usedTokens: 64_200, maxTokens: 200_000, inputTokens: 24_800, outputTokens: 4_200 }}>
@@ -2540,7 +2589,11 @@ export function Example() {
               </AiCodeBlock>
             </AiArtifactContent>
           </AiArtifact>
-          <AiCheckpoint label="检查点 #2 · 已生成卡片" timestamp="11:32" onRestore={() => {}} />
+          <AiCheckpoint>
+            <AiCheckpointLabel>检查点 #2 · 已生成卡片</AiCheckpointLabel>
+            <AiCheckpointTime>11:32</AiCheckpointTime>
+            <AiCheckpointRestore />
+          </AiCheckpoint>
         </div>
       ),
       code: `import {
@@ -2553,6 +2606,9 @@ export function Example() {
   AiArtifactTitle,
   AiArtifactViewToggle,
   AiCheckpoint,
+  AiCheckpointLabel,
+  AiCheckpointRestore,
+  AiCheckpointTime,
 } from '@/components/ui/ai-artifact'
 import { CopyButton } from '@/components/ui/copy-button'
 
@@ -2573,7 +2629,11 @@ export function Example() {
         <AiArtifactContent view="preview">{preview}</AiArtifactContent>
         <AiArtifactContent view="code">{code}</AiArtifactContent>
       </AiArtifact>
-      <AiCheckpoint label="检查点 #2 · 已生成卡片" timestamp="11:32" onRestore={() => {}} />
+      <AiCheckpoint>
+        <AiCheckpointLabel>检查点 #2 · 已生成卡片</AiCheckpointLabel>
+        <AiCheckpointTime>11:32</AiCheckpointTime>
+        <AiCheckpointRestore />
+      </AiCheckpoint>
     </>
   )
 }`,
@@ -2597,11 +2657,11 @@ import {
 export function Example() {
   const [selected, setSelected] = React.useState('src/services/auth/token.ts')
   return (
-    <TreeView selectedId={selected} onSelectedChange={setSelected} defaultExpandedIds={['src']}>
-      <TreeViewItem id="src" branch>
+    <TreeView value={selected} onValueChange={setSelected} defaultExpanded={['src']}>
+      <TreeViewItem value="src" branch>
         <TreeViewItemTrigger>src/services/auth</TreeViewItemTrigger>
         <TreeViewItemContent>
-          <TreeViewItem id="src/services/auth/token.ts">
+          <TreeViewItem value="src/services/auth/token.ts">
             <TreeViewItemTrigger icon={<FileCode size={14} weight="duotone" />}>
               <span className="font-glaze-mono">token.ts</span>
               <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
@@ -2616,7 +2676,7 @@ export function Example() {
       {
         id: 'controlled-and-checkpoints',
         title: '受控视图切换、自定义配色与检查点恢复',
-        description: '通过 view / onViewChange 受控切换预览与代码；AiCheckpoint 支持 restoreLabel 与只读模式（省略 onRestore）。',
+        description: '通过 view / onViewChange 受控切换预览与代码；AiCheckpoint 里不放 AiCheckpointRestore 就是只读的。',
         surface: 'canvas',
         render: () => <ArtifactControlledDemo />,
         code: `import * as React from 'react'
@@ -2631,6 +2691,9 @@ import {
   AiArtifactTitle,
   AiArtifactViewToggle,
   AiCheckpoint,
+  AiCheckpointLabel,
+  AiCheckpointRestore,
+  AiCheckpointTime,
 } from '@/components/ui/ai-artifact'
 
 export function Example() {
@@ -2652,8 +2715,15 @@ export function Example() {
         <AiArtifactContent view="preview">预览内容（{version}）</AiArtifactContent>
         <AiArtifactContent view="code">代码内容（{version}）</AiArtifactContent>
       </AiArtifact>
-      <AiCheckpoint label="检查点 #1 · 初始版本" timestamp="11:20" restoreLabel="切回 v1" onRestore={() => setVersion('v1')} />
-      <AiCheckpoint label="检查点 #2 · 当前版本（只读）" timestamp="11:32" />
+      <AiCheckpoint>
+        <AiCheckpointLabel>检查点 #1 · 初始版本</AiCheckpointLabel>
+        <AiCheckpointTime>11:20</AiCheckpointTime>
+        <AiCheckpointRestore onClick={() => setVersion('v1')}>切回 v1</AiCheckpointRestore>
+      </AiCheckpoint>
+      <AiCheckpoint>
+        <AiCheckpointLabel>检查点 #2 · 当前版本（只读）</AiCheckpointLabel>
+        <AiCheckpointTime>11:32</AiCheckpointTime>
+      </AiCheckpoint>
     </div>
   )
 }`,
@@ -2666,23 +2736,32 @@ export function Example() {
       render: () => <AiTraceWaterfallDemo />,
       code: `import {
   AiTraceAxis,
+  AiTraceDuration,
   AiTraceHeader,
   AiTraceInspector,
   AiTraceLegend,
   AiTraceSpan,
+  AiTraceSummary,
+  AiTraceTitle,
   AiTraceWaterfall,
 } from '@/components/ui/ai-trace-waterfall'
 
 export function Example() {
   return (
-    <AiTraceWaterfall totalMs={2400} elapsedMs={1680} selectedSpanId="s5">
-      <AiTraceHeader title="订单延迟排查链路" meta="1,160 tokens · $0.003" />
+    <AiTraceWaterfall totalMs={2400} elapsedMs={1680} defaultValue="s5">
+      <AiTraceHeader>
+        <AiTraceTitle>订单延迟排查链路</AiTraceTitle>
+        <AiTraceSummary>
+          1,160 tokens · $0.003
+          <AiTraceDuration />
+        </AiTraceSummary>
+      </AiTraceHeader>
       <AiTraceAxis />
-      <AiTraceSpan id="s1" label="orchestrator" kind="agent" startMs={0} durationMs={1680} status="running" />
-      <AiTraceSpan id="s2" label="plan_queries" kind="llm" depth={1} startMs={70} durationMs={490} meta="840 tok" />
-      <AiTraceSpan id="s3" label="query_slow_log" kind="tool" depth={1} startMs={590} durationMs={650} />
-      <AiTraceSpan id="s4" label="search_runbooks" kind="retrieval" depth={1} startMs={620} durationMs={460} meta="3 篇" />
-      <AiTraceSpan id="s5" label="verify_index" kind="tool" depth={2} startMs={1360} durationMs={320} gapBeforeMs={120} status="running" />
+      <AiTraceSpan value="s1" label="orchestrator" kind="agent" startMs={0} durationMs={1680} status="running" />
+      <AiTraceSpan value="s2" label="plan_queries" kind="llm" depth={1} startMs={70} durationMs={490} meta="840 tok" />
+      <AiTraceSpan value="s3" label="query_slow_log" kind="tool" depth={1} startMs={590} durationMs={650} />
+      <AiTraceSpan value="s4" label="search_runbooks" kind="retrieval" depth={1} startMs={620} durationMs={460} meta="3 篇" />
+      <AiTraceSpan value="s5" label="verify_index" kind="tool" depth={2} startMs={1360} durationMs={320} gapBeforeMs={120} status="running" />
       <AiTraceInspector>
         <span>verify_index · EXPLAIN ANALYZE 验证索引命中</span>
         <span>+1360ms → 1720ms</span>
@@ -2696,15 +2775,21 @@ export function Example() {
       {
         id: 'error-and-retry',
         title: '失败跨度与静态回溯',
-        description: '不传 elapsedMs 渲染静态完成态；AiTraceSpan 设 status="error" 高亮失败调用，AiTraceHeader 支持自定义 duration。',
+        description: '不传 elapsedMs 渲染静态完成态；AiTraceSpan 设 status="error" 高亮失败调用，AiTraceDuration 的子元素替换默认耗时。',
         render: () => (
-          <AiTraceWaterfall totalMs={1800} selectedSpanId="err" className="max-w-2xl">
-            <AiTraceHeader title="慢查询诊断（含重试）" duration="1.80s" meta="1 次重试 · 940 tok" />
+          <AiTraceWaterfall totalMs={1800} defaultValue="err" className="max-w-2xl">
+            <AiTraceHeader>
+              <AiTraceTitle>慢查询诊断（含重试）</AiTraceTitle>
+              <AiTraceSummary>
+                1 次重试 · 940 tok
+                <AiTraceDuration>1.80s</AiTraceDuration>
+              </AiTraceSummary>
+            </AiTraceHeader>
             <AiTraceAxis />
-            <AiTraceSpan id="root" label="diag_agent" kind="agent" startMs={0} durationMs={1800} />
-            <AiTraceSpan id="err" label="query_replica_01" kind="tool" depth={1} startMs={140} durationMs={520} status="error" meta="超时" />
-            <AiTraceSpan id="retry" label="query_replica_02" kind="tool" depth={1} startMs={760} durationMs={480} gapBeforeMs={100} meta="200 OK" />
-            <AiTraceSpan id="sum" label="summarize_root_cause" kind="llm" depth={1} startMs={1280} durationMs={460} meta="940 tok" />
+            <AiTraceSpan value="root" label="diag_agent" kind="agent" startMs={0} durationMs={1800} />
+            <AiTraceSpan value="err" label="query_replica_01" kind="tool" depth={1} startMs={140} durationMs={520} status="error" meta="超时" />
+            <AiTraceSpan value="retry" label="query_replica_02" kind="tool" depth={1} startMs={760} durationMs={480} gapBeforeMs={100} meta="200 OK" />
+            <AiTraceSpan value="sum" label="summarize_root_cause" kind="llm" depth={1} startMs={1280} durationMs={460} meta="940 tok" />
             <AiTraceInspector>
               <span>query_replica_01 · ETIMEDOUT: connect timeout 500ms</span>
               <span className="tabular-nums">+140ms → 660ms</span>
@@ -2714,21 +2799,30 @@ export function Example() {
         ),
         code: `import {
   AiTraceAxis,
+  AiTraceDuration,
   AiTraceHeader,
   AiTraceInspector,
   AiTraceLegend,
   AiTraceSpan,
+  AiTraceSummary,
+  AiTraceTitle,
   AiTraceWaterfall,
 } from '@/components/ui/ai-trace-waterfall'
 
 export function Example() {
   return (
-    <AiTraceWaterfall totalMs={1800} selectedSpanId="err">
-      <AiTraceHeader title="慢查询诊断（含重试）" duration="1.80s" meta="1 次重试" />
+    <AiTraceWaterfall totalMs={1800} defaultValue="err">
+      <AiTraceHeader>
+        <AiTraceTitle>慢查询诊断（含重试）</AiTraceTitle>
+        <AiTraceSummary>
+          1 次重试
+          <AiTraceDuration>1.80s</AiTraceDuration>
+        </AiTraceSummary>
+      </AiTraceHeader>
       <AiTraceAxis />
-      <AiTraceSpan id="root" label="diag_agent" kind="agent" startMs={0} durationMs={1800} />
-      <AiTraceSpan id="err" label="query_replica_01" kind="tool" depth={1} startMs={140} durationMs={520} status="error" meta="超时" />
-      <AiTraceSpan id="retry" label="query_replica_02" kind="tool" depth={1} startMs={760} durationMs={480} gapBeforeMs={100} />
+      <AiTraceSpan value="root" label="diag_agent" kind="agent" startMs={0} durationMs={1800} />
+      <AiTraceSpan value="err" label="query_replica_01" kind="tool" depth={1} startMs={140} durationMs={520} status="error" meta="超时" />
+      <AiTraceSpan value="retry" label="query_replica_02" kind="tool" depth={1} startMs={760} durationMs={480} gapBeforeMs={100} />
       <AiTraceInspector>
         <span>query_replica_01 · ETIMEDOUT</span>
         <span>+140ms → 660ms</span>
@@ -2745,35 +2839,44 @@ export function Example() {
     hero: {
       render: () => (
         <AiClarifyingQuestion className="max-w-lg">
-          <AiClarifyingQuestionHeader
-            title="索引迁移希望在哪个窗口执行？"
-            description="聚焦任一选项后按 1–3，或输入其他时段"
-          />
+          <AiClarifyingQuestionHeader>
+            <AiClarifyingQuestionTitle>索引迁移希望在哪个窗口执行？</AiClarifyingQuestionTitle>
+            <AiClarifyingQuestionDescription>聚焦任一选项后按 1–3，或输入其他时段</AiClarifyingQuestionDescription>
+            <AiClarifyingQuestionAnswer />
+            <AiClarifyingQuestionEdit />
+          </AiClarifyingQuestionHeader>
           <AiClarifyingQuestionOptions>
             <AiClarifyingQuestionOption value="立即在线创建（不锁表）" shortcut="1" />
             <AiClarifyingQuestionOption value="今晚 02:00 低峰期执行" shortcut="2" />
             <AiClarifyingQuestionOption value="仅生成 SQL 脚本，暂不执行" shortcut="3" />
           </AiClarifyingQuestionOptions>
-          <AiClarifyingQuestionInput />
+          <AiClarifyingQuestionForm />
         </AiClarifyingQuestion>
       ),
       code: `import {
   AiClarifyingQuestion,
+  AiClarifyingQuestionAnswer,
+  AiClarifyingQuestionEdit,
+  AiClarifyingQuestionForm,
   AiClarifyingQuestionHeader,
-  AiClarifyingQuestionInput,
   AiClarifyingQuestionOption,
   AiClarifyingQuestionOptions,
+  AiClarifyingQuestionTitle,
 } from '@/components/ui/ai-clarifying-question'
 
 export function Example() {
   return (
     <AiClarifyingQuestion>
-      <AiClarifyingQuestionHeader title="索引迁移希望在哪个窗口执行？" />
+      <AiClarifyingQuestionHeader>
+        <AiClarifyingQuestionTitle>索引迁移希望在哪个窗口执行？</AiClarifyingQuestionTitle>
+        <AiClarifyingQuestionAnswer />
+        <AiClarifyingQuestionEdit />
+      </AiClarifyingQuestionHeader>
       <AiClarifyingQuestionOptions>
         <AiClarifyingQuestionOption value="立即在线创建" shortcut="1" />
         <AiClarifyingQuestionOption value="今晚 02:00 执行" shortcut="2" />
       </AiClarifyingQuestionOptions>
-      <AiClarifyingQuestionInput />
+      <AiClarifyingQuestionForm />
     </AiClarifyingQuestion>
   )
 }`,
@@ -2782,15 +2885,20 @@ export function Example() {
       {
         id: 'answered-and-non-collapsible',
         title: '预设答案折叠与展开常驻模式',
-        description: 'defaultValue 初始展示已回答摘要；collapsible={false} 选完保持展开，选项支持 description，输入框支持 placeholder 与 submitLabel。',
+        description: 'defaultValue 初始展示已回答摘要；collapsible={false} 选完保持展开；AiClarifyingQuestionForm 里放输入框和提交按钮。',
         render: () => <ClarifyingControlledDemo />,
         code: `import * as React from 'react'
 import {
   AiClarifyingQuestion,
+  AiClarifyingQuestionAnswer,
+  AiClarifyingQuestionEdit,
+  AiClarifyingQuestionForm,
   AiClarifyingQuestionHeader,
   AiClarifyingQuestionInput,
   AiClarifyingQuestionOption,
   AiClarifyingQuestionOptions,
+  AiClarifyingQuestionSubmit,
+  AiClarifyingQuestionTitle,
 } from '@/components/ui/ai-clarifying-question'
 
 export function Example() {
@@ -2798,7 +2906,11 @@ export function Example() {
   return (
     <div className="flex flex-col gap-4">
       <AiClarifyingQuestion defaultValue="今晚 02:00 低峰期执行">
-        <AiClarifyingQuestionHeader title="已回答自动折叠" />
+        <AiClarifyingQuestionHeader>
+          <AiClarifyingQuestionTitle>已回答自动折叠</AiClarifyingQuestionTitle>
+          <AiClarifyingQuestionAnswer />
+          <AiClarifyingQuestionEdit />
+        </AiClarifyingQuestionHeader>
         <AiClarifyingQuestionOptions>
           <AiClarifyingQuestionOption value="立即在线创建" shortcut="1" />
           <AiClarifyingQuestionOption value="今晚 02:00 低峰期执行" shortcut="2" />
@@ -2806,7 +2918,11 @@ export function Example() {
       </AiClarifyingQuestion>
 
       <AiClarifyingQuestion value={answer} onValueChange={setAnswer} collapsible={false}>
-        <AiClarifyingQuestionHeader title="选择灰度放量策略" />
+        <AiClarifyingQuestionHeader>
+          <AiClarifyingQuestionTitle>选择灰度放量策略</AiClarifyingQuestionTitle>
+          <AiClarifyingQuestionAnswer />
+          <AiClarifyingQuestionEdit />
+        </AiClarifyingQuestionHeader>
         <AiClarifyingQuestionOptions>
           <AiClarifyingQuestionOption value="canary-5" shortcut="1" description="先切 5% 内部流量观察">
             5% 内部灰度
@@ -2815,7 +2931,10 @@ export function Example() {
             20% 区域灰度
           </AiClarifyingQuestionOption>
         </AiClarifyingQuestionOptions>
-        <AiClarifyingQuestionInput placeholder="输入自定义比例…" submitLabel="应用策略" />
+        <AiClarifyingQuestionForm>
+          <AiClarifyingQuestionInput placeholder="输入自定义比例…" />
+          <AiClarifyingQuestionSubmit>应用策略</AiClarifyingQuestionSubmit>
+        </AiClarifyingQuestionForm>
       </AiClarifyingQuestion>
     </div>
   )
@@ -2829,28 +2948,41 @@ export function Example() {
       render: () => (
         <AiDiffReview filePath="src/services/orders.ts" additions={3} deletions={1} className="max-w-xl">
           <AiDiffReviewHeader />
-          <AiDiffReviewHunk
-            header="@@ -42,4 +42,6 @@ 补充复合索引查询条件"
-            diff={`  const rows = await db.orders.findMany({
+          <AiDiffReviewHunk>
+            <AiDiffReviewHunkHeader>
+              <AiDiffReviewHunkTitle>@@ -42,4 +42,6 @@ 补充复合索引查询条件</AiDiffReviewHunkTitle>
+              <AiDiffReviewHunkActions />
+            </AiDiffReviewHunkHeader>
+            <AiDiffReviewCode diff={`  const rows = await db.orders.findMany({
 -   where: { userId },
 +   where: { userId, createdAt: { gte: since } },
 +   orderBy: { createdAt: 'desc' },
     take: 20,
-  })`}
-          />
+  })`} />
+          </AiDiffReviewHunk>
         </AiDiffReview>
       ),
       code: `import {
   AiDiffReview,
+  AiDiffReviewCode,
   AiDiffReviewHeader,
   AiDiffReviewHunk,
+  AiDiffReviewHunkActions,
+  AiDiffReviewHunkHeader,
+  AiDiffReviewHunkTitle,
 } from '@/components/ui/ai-diff-review'
 
 export function Example() {
   return (
     <AiDiffReview filePath="src/services/orders.ts" additions={2} deletions={1}>
       <AiDiffReviewHeader />
-      <AiDiffReviewHunk header="@@ -42,4 +42,6 @@" diff={patch} />
+      <AiDiffReviewHunk>
+        <AiDiffReviewHunkHeader>
+          <AiDiffReviewHunkTitle>@@ -42,4 +42,6 @@</AiDiffReviewHunkTitle>
+          <AiDiffReviewHunkActions />
+        </AiDiffReviewHunkHeader>
+        <AiDiffReviewCode diff={patch} />
+      </AiDiffReviewHunk>
     </AiDiffReview>
   )
 }`,
@@ -2866,8 +2998,12 @@ import { Button } from '@/components/ui/button'
 import {
   AiDiffReview,
   AiDiffReviewActions,
+  AiDiffReviewCode,
   AiDiffReviewHeader,
   AiDiffReviewHunk,
+  AiDiffReviewHunkActions,
+  AiDiffReviewHunkHeader,
+  AiDiffReviewHunkTitle,
   type AiDiffDecision,
 } from '@/components/ui/ai-diff-review'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -2881,8 +3017,20 @@ export function Example() {
       <AiDiffReviewHeader>
         <HueTag size="xs">2 处改动</HueTag>
       </AiDiffReviewHeader>
-      <AiDiffReviewHunk header="@@ -12,4 +12,5 @@" decision={d1} onDecisionChange={setD1} diff={hunk1} />
-      <AiDiffReviewHunk header="@@ -38,3 +39,5 @@" decision={d2} onDecisionChange={setD2} diff={hunk2} />
+      <AiDiffReviewHunk decision={d1} onDecisionChange={setD1}>
+        <AiDiffReviewHunkHeader>
+          <AiDiffReviewHunkTitle>@@ -12,4 +12,5 @@</AiDiffReviewHunkTitle>
+          <AiDiffReviewHunkActions />
+        </AiDiffReviewHunkHeader>
+        <AiDiffReviewCode diff={hunk1} />
+      </AiDiffReviewHunk>
+      <AiDiffReviewHunk decision={d2} onDecisionChange={setD2}>
+        <AiDiffReviewHunkHeader>
+          <AiDiffReviewHunkTitle>@@ -38,3 +39,5 @@</AiDiffReviewHunkTitle>
+          <AiDiffReviewHunkActions />
+        </AiDiffReviewHunkHeader>
+        <AiDiffReviewCode diff={hunk2} />
+      </AiDiffReviewHunk>
       <AiDiffReviewActions>
         <Button size="sm" variant="secondary" onClick={() => { setD1('rejected'); setD2('rejected') }}>全部拒绝</Button>
         <Button size="sm" variant="primary" onClick={() => { setD1('accepted'); setD2('accepted') }}>全部采纳</Button>
@@ -2897,14 +3045,27 @@ export function Example() {
   'ai-voice': {
     hero: {
       render: () => <AiVoiceDemo />,
-      code: `import { AiVoiceBar, AiVoiceCaption, AiVoiceOrb } from '@/components/ui/ai-voice'
+      code: `import {
+  AiVoiceBar,
+  AiVoiceBarDuration,
+  AiVoiceBarLabel,
+  AiVoiceBarStop,
+  AiVoiceBarWaveform,
+  AiVoiceCaption,
+  AiVoiceOrb,
+} from '@/components/ui/ai-voice'
 
 export function Example() {
   return (
     <div className="flex flex-col items-center gap-4">
       <AiVoiceOrb state="listening" level={0.65} />
       <AiVoiceCaption>正在分析今天华东集群的延迟曲线…</AiVoiceCaption>
-      <AiVoiceBar state="listening" duration="00:12" />
+      <AiVoiceBar state="listening">
+        <AiVoiceBarLabel />
+        <AiVoiceBarWaveform />
+        <AiVoiceBarDuration>00:12</AiVoiceBarDuration>
+        <AiVoiceBarStop onClick={stop} />
+      </AiVoiceBar>
     </div>
   )
 }`,
@@ -2913,7 +3074,7 @@ export function Example() {
       {
         id: 'states-hues-and-bars',
         title: '五种状态、尺寸色系与自定义波形',
-        description: 'AiVoiceOrb 支持 size、hue 与 5 种语音状态；AiVoiceBar 支持自定义 bars 与 hue（省略 onStop 为只读波形条）。',
+        description: 'AiVoiceOrb 支持 size、hue 与 5 种语音状态；AiVoiceBarWaveform 用 bars 传音量。',
         render: () => (
           <div className="flex flex-col items-center gap-6">
             <div className="flex flex-wrap items-center justify-center gap-6">
@@ -2932,14 +3093,18 @@ export function Example() {
                 </div>
               ))}
             </div>
-            <AiVoiceBar
-              state="speaking"
-              hue="mint"
-              bars={[0.3, 0.7, 0.95, 0.6, 0.85, 0.45, 0.75, 0.35]}
-            />
+            <AiVoiceBar state="speaking" hue="mint">
+              <AiVoiceBarLabel />
+              <AiVoiceBarWaveform bars={[0.3, 0.7, 0.95, 0.6, 0.85, 0.45, 0.75, 0.35]} />
+            </AiVoiceBar>
           </div>
         ),
-        code: `import { AiVoiceBar, AiVoiceOrb } from '@/components/ui/ai-voice'
+        code: `import {
+  AiVoiceBar,
+  AiVoiceBarLabel,
+  AiVoiceBarWaveform,
+  AiVoiceOrb,
+} from '@/components/ui/ai-voice'
 
 export function Example() {
   return (
@@ -2951,7 +3116,10 @@ export function Example() {
         <AiVoiceOrb state="thinking" hue="peach" size={64} />
         <AiVoiceOrb state="speaking" hue="mint" size={64} level={0.7} />
       </div>
-      <AiVoiceBar state="speaking" hue="mint" bars={[0.3, 0.7, 0.95, 0.6, 0.85, 0.45]} />
+      <AiVoiceBar state="speaking" hue="mint">
+        <AiVoiceBarLabel />
+        <AiVoiceBarWaveform bars={[0.3, 0.7, 0.95, 0.6, 0.85, 0.45]} />
+      </AiVoiceBar>
     </div>
   )
 }`,

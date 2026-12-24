@@ -86,7 +86,7 @@ export function AiWorkspaceConsoleCard({
             : null
 
     return (
-      <TreeViewItem key={node.path} id={node.path} branch={isFolder}>
+      <TreeViewItem key={node.path} value={node.path} branch={isFolder}>
         <TreeViewItemTrigger
           icon={
             isFolder ? undefined : (
@@ -133,11 +133,11 @@ export function AiWorkspaceConsoleCard({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="flex flex-col gap-3 lg:col-span-4">
           <TreeView
-            selectedId={selectedPath}
-            onSelectedChange={(p) => {
+            value={selectedPath}
+            onValueChange={(p) => {
               if (files[p]) setSelectedPath(p)
             }}
-            defaultExpandedIds={['registry', 'registry/ai']}
+            defaultExpanded={['registry', 'registry/ai']}
           >
             {tree.map(renderTreeNode)}
           </TreeView>

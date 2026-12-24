@@ -10,7 +10,7 @@ npx shadcn@latest add @glaze/ai-voice
 
 - **Registry JSON**: `/r/ai-voice.json`
 - **Import Path**: `@/components/ui/ai-voice`
-- **Exports**: `AiVoiceOrb`, `AiVoiceBar`, `AiVoiceCaption`
+- **Exports**: `AiVoiceOrb`, `AiVoiceBar`, `AiVoiceBarLabel`, `AiVoiceBarWaveform`, `AiVoiceBarDuration`, `AiVoiceBarStop`, `AiVoiceCaption`
 - **NPM Dependencies**: `@phosphor-icons/react`, `cn`, `motion`
 - **Registry Dependencies**: `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 
@@ -46,10 +46,33 @@ Extends: `React.ComponentProps<'div'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `state?` | `AiVoiceState` | `'listening'` | Current state |
+| `hue?` | `Hue` | `'accent'` | Color of the volume bars |
+
+### AiVoiceBarLabel
+
+Extends: `React.ComponentProps<'span'>`
+
+Inherits standard Base UI / HTML element props.
+
+### AiVoiceBarWaveform
+
+Extends: `React.ComponentProps<'div'>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
 | `bars?` | `number[]` | `DEFAULT_BARS` | Volume bar values (each 0–1) |
-| `duration?` | `string` | — | Timer text, e.g. `00:14` |
-| `hue?` | `Hue` | `'accent'` | — |
-| `onStop?` | `() => void` | — | — |
+
+### AiVoiceBarDuration
+
+Extends: `React.ComponentProps<'span'>`
+
+Inherits standard Base UI / HTML element props.
+
+### AiVoiceBarStop
+
+Extends: `React.ComponentProps<'button'>`
+
+Inherits standard Base UI / HTML element props.
 
 ### AiVoiceCaption
 
@@ -100,6 +123,7 @@ export function AiVoiceOrb({
   hue = 'accent',
   size = 96,
   className,
+  style,
   ...props
 }: AiVoiceOrbProps) {
   const reducedMotion = useReducedMotion()
@@ -126,7 +150,7 @@ export function AiVoiceOrb({
         'relative inline-flex cursor-pointer items-center justify-center rounded-full outline-none select-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-4',
         className,
       )}
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, ...style }}
       {...props}
     >
       {/* Outer sound-wave halo */}
@@ -198,97 +222,147 @@ export function AiVoiceOrb({
   )
 }
 
+const AiVoiceBarContext = React.createContext<{ state: AiVoiceState; hue: Hue }>({
+  state: 'listening',
+  hue: 'accent',
+})
+
 export interface AiVoiceBarProps extends React.ComponentProps<'div'> {
   /** Current state */
   state?: AiVoiceState
-  /** Volume bar values (each 0–1) */
-  bars?: number[]
-  /** Timer text, e.g. `00:14` */
-  duration?: string
+  /** Color of the volume bars */
   hue?: Hue
-  onStop?: () => void
+}
+
+/** Voice status in one line. Shows the state and the volume bars when children is omitted. */
+export function AiVoiceBar({
+  state = 'listening',
+  hue = 'accent',
+  className,
+  children,
+  ...props
+}: AiVoiceBarProps) {
+  const context = React.useMemo(() => ({ state, hue }), [state, hue])
+  return (
+    <AiVoiceBarContext.Provider value={context}>
+      <div
+        data-slot="ai-voice-bar"
+        data-state={state}
+        className={cn(
+          'inline-flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4 py-1 has-[>[data-slot=ai-voice-bar-stop]]:pr-1.5',
+          className,
+        )}
+        {...props}
+      >
+        {children ?? (
+          <>
+            <AiVoiceBarLabel />
+            <AiVoiceBarWaveform />
+          </>
+        )}
+      </div>
+    </AiVoiceBarContext.Provider>
+  )
+}
+
+/** Name of the state; children replace it. */
+export function AiVoiceBarLabel({ className, children, ...props }: React.ComponentProps<'span'>) {
+  const { state } = React.useContext(AiVoiceBarContext)
+  return (
+    <span
+      data-slot="ai-voice-bar-label"
+      className={cn('text-xs font-medium whitespace-nowrap text-glaze-n700', className)}
+      {...props}
+    >
+      {children ?? STATE_LABEL[state]}
+    </span>
+  )
 }
 
 const DEFAULT_BARS = [0.28, 0.52, 0.84, 0.45, 0.92, 0.62, 0.38, 0.76, 0.5, 0.32, 0.68, 0.42]
 
-export function AiVoiceBar({
-  state = 'listening',
+export interface AiVoiceBarWaveformProps extends React.ComponentProps<'div'> {
+  /** Volume bar values (each 0–1) */
+  bars?: number[]
+}
+
+/** Volume bars; they move while listening or speaking. */
+export function AiVoiceBarWaveform({
   bars = DEFAULT_BARS,
-  duration,
-  hue = 'accent',
-  onStop,
   className,
   ...props
-}: AiVoiceBarProps) {
+}: AiVoiceBarWaveformProps) {
+  const { state, hue } = React.useContext(AiVoiceBarContext)
   const reducedMotion = useReducedMotion()
   const palette = HUE_PALETTES[hue]
   const active = state === 'listening' || state === 'speaking'
 
   return (
     <div
-      data-slot="ai-voice-bar"
-      data-state={state}
+      data-slot="ai-voice-bar-waveform"
+      aria-hidden="true"
+      className={cn('flex h-6 items-center gap-1', className)}
+      {...props}
+    >
+      {bars.map((amp, i) => {
+        const height = Math.max(4, Math.round(amp * 22))
+        const restingHeight = active ? Math.max(4, Math.round(height * 0.6)) : 4
+        return (
+          <motion.span
+            key={i}
+            className="w-1 rounded-full"
+            style={{ height: restingHeight, backgroundColor: palette[500] }}
+            initial={{ height: restingHeight }}
+            animate={
+              active && !reducedMotion
+                ? {
+                    height: [
+                      Math.max(4, Math.round(height * 0.45)),
+                      height,
+                      Math.max(4, Math.round(height * 0.55)),
+                    ],
+                  }
+                : { height: active ? height : 4 }
+            }
+            transition={
+              active && !reducedMotion
+                ? { duration: 0.7 + (i % 4) * 0.14, repeat: Infinity, ease: 'easeInOut' }
+                : { duration: 0.15 }
+            }
+          />
+        )
+      })}
+    </div>
+  )
+}
+
+/** Timer text, such as `00:14`. */
+export function AiVoiceBarDuration({ className, ...props }: React.ComponentProps<'span'>) {
+  return (
+    <span
+      data-slot="ai-voice-bar-duration"
+      className={cn('text-xs font-medium text-glaze-n600', className)}
+      {...props}
+    />
+  )
+}
+
+/** Round button that ends the conversation. */
+export function AiVoiceBarStop({ className, children, ...props }: React.ComponentProps<'button'>) {
+  return (
+    <button
+      type="button"
+      data-slot="ai-voice-bar-stop"
+      aria-label="停止语音"
       className={cn(
-        'inline-flex h-10 items-center gap-3 rounded-full bg-glaze-n25 py-1 pr-1.5 pl-4',
+        'glaze-focus glaze-hit-area inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-inverse text-glaze-on-inverse hover:bg-glaze-inverse-hover',
+        PRESS_CLASS,
         className,
       )}
       {...props}
     >
-      <span className="text-xs font-medium whitespace-nowrap text-glaze-n700">
-        {STATE_LABEL[state]}
-      </span>
-
-      <div aria-hidden="true" className="flex h-6 items-center gap-1">
-        {bars.map((amp, i) => {
-          const height = Math.max(4, Math.round(amp * 22))
-          const restingHeight = active ? Math.max(4, Math.round(height * 0.6)) : 4
-          return (
-            <motion.span
-              key={i}
-              className="w-1 rounded-full"
-              style={{ height: restingHeight, backgroundColor: palette[500] }}
-              initial={{ height: restingHeight }}
-              animate={
-                active && !reducedMotion
-                  ? {
-                      height: [
-                        Math.max(4, Math.round(height * 0.45)),
-                        height,
-                        Math.max(4, Math.round(height * 0.55)),
-                      ],
-                    }
-                  : { height: active ? height : 4 }
-              }
-              transition={
-                active && !reducedMotion
-                  ? { duration: 0.7 + (i % 4) * 0.14, repeat: Infinity, ease: 'easeInOut' }
-                  : { duration: 0.15 }
-              }
-            />
-          )
-        })}
-      </div>
-
-      {duration && (
-        <span className="font-glaze-mono text-xs font-medium text-glaze-n600 tabular-nums">
-          {duration}
-        </span>
-      )}
-
-      {onStop && (
-        <button
-          type="button"
-          aria-label="停止语音"
-          onClick={onStop}
-          className={cn(
-            'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-inverse text-glaze-on-inverse outline-none hover:bg-glaze-inverse-hover',
-            PRESS_CLASS,
-          )}
-        >
-          <Stop size={14} weight="fill" />
-        </button>
-      )}
-    </div>
+      {children ?? <Stop size={14} weight="fill" />}
+    </button>
   )
 }
 

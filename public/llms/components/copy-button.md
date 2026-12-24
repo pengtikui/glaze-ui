@@ -11,7 +11,7 @@ npx shadcn@latest add @glaze/copy-button
 - **Registry JSON**: `/r/copy-button.json`
 - **Import Path**: `@/components/ui/copy-button`
 - **Exports**: `writeToClipboard`, `useCopyToClipboard`, `CopyButton`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
+- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/button`
 
 ## When to Use & Alternatives
@@ -65,6 +65,7 @@ Extends: `Omit<ButtonProps, 'value' | 'children'>`
 
 ```tsx
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { Check, CircleNotch, Copy, WarningCircle } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button, type ButtonProps } from '@/components/ui/button'
@@ -251,7 +252,6 @@ export function CopyButton({
   onCopyError,
   variant = 'secondary',
   size = 'sm',
-  onClick,
   className,
   'aria-label': ariaLabel,
   ...props
@@ -290,15 +290,18 @@ export function CopyButton({
       size={size}
       aria-label={ariaLabel ?? (isIconOnly ? iconAriaLabel : undefined)}
       aria-busy={status === 'copying' || undefined}
-      onClick={async (event) => {
-        onClick?.(event)
-        if (event.defaultPrevented || status === 'copying') return
-        const result = await copy(value)
-        if (result.ok) onCopied?.(result.text)
-        else onCopyError?.(result.error)
-      }}
       className={cn(className)}
-      {...props}
+      {...mergeProps<typeof Button>(
+        {
+          async onClick() {
+            if (status === 'copying') return
+            const result = await copy(value)
+            if (result.ok) onCopied?.(result.text)
+            else onCopyError?.(result.error)
+          },
+        },
+        props,
+      )}
     >
       {statusIcon}
       {!isIconOnly && <span aria-live="polite">{text}</span>}

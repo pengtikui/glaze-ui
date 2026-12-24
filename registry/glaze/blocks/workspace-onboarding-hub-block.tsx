@@ -15,7 +15,6 @@ import RocketIcon from 'kubai-icons-react/icons/rocket'
 import ShieldCheckIcon from 'kubai-icons-react/icons/shield-check'
 import { Button } from '@/components/ui/button'
 import { useConfetti } from '@/components/ui/confetti'
-import type { FeatureIconProps } from '@/components/ui/feature-icon'
 import { Grid } from '@/components/ui/grid'
 import { StatusPill } from '@/components/ui/status-pill'
 import { useToast } from '@/components/ui/toast'
@@ -76,7 +75,7 @@ export interface OnboardingShortcutItem {
   /** Card background */
   tone: TileTone
   /** Icon (Glaze icon component or ReactNode) */
-  icon: FeatureIconProps['icon']
+  icon: React.ReactNode
 }
 
 export interface OnboardingMemberSummary {
@@ -154,7 +153,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     subtitle: '制度、休假与报销',
     badge: '48 篇文档',
     tone: 'white',
-    icon: BookOpenIcon,
+    icon: <BookOpenIcon />,
   },
   {
     id: 'sc-devbox',
@@ -162,7 +161,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     subtitle: '一键脚本与镜像源',
     badge: '平均 6 分钟',
     tone: 'white',
-    icon: RocketIcon,
+    icon: <RocketIcon />,
   },
   {
     id: 'sc-mentor',
@@ -170,7 +169,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     subtitle: '产研跨组结对计划',
     badge: '18 位导师',
     tone: 'sky',
-    icon: CompassIcon,
+    icon: <CompassIcon />,
   },
   {
     id: 'sc-access',
@@ -178,7 +177,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     subtitle: '仓库、看板与云资源',
     badge: '平均 12 分钟审批',
     tone: 'sky-dark',
-    icon: ShieldCheckIcon,
+    icon: <ShieldCheckIcon />,
   },
 ]
 

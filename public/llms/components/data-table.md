@@ -11,8 +11,8 @@ npx shadcn@latest add @glaze/data-table
 - **Registry JSON**: `/r/data-table.json`
 - **Import Path**: `@/components/ui/data-table`
 - **Exports**: `createGlazeColumnHelper`, `useDataTable`, `createDataTableSelectColumn`, `createDataTableExpandColumn`, `DataTable`, `DataTableColumnHeader`, `DataTableHeader`, `DataTableTitle`, `DataTableDescription`, `DataTableActions`, `DataTableToolbar`, `DataTableSearch`, `DataTableFacetFilter`, `DataTableResetFilters`, `DataTableDensityToggle`, `DataTableColumnToggle`, `DataTablePagination`
-- **NPM Dependencies**: `@phosphor-icons/react`, `@tanstack/react-table`, `cn`
-- **Registry Dependencies**: `@glaze/button`, `@glaze/checkbox`, `@glaze/empty-state`, `@glaze/input`, `@glaze/pagination`, `@glaze/popover`, `@glaze/segmented-control`, `@glaze/select`, `@glaze/skeleton`, `@glaze/style`, `@glaze/table`
+- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `@tanstack/react-table`, `cn`
+- **Registry Dependencies**: `@glaze/button`, `@glaze/checkbox`, `@glaze/controllable`, `@glaze/empty-state`, `@glaze/input`, `@glaze/pagination`, `@glaze/popover`, `@glaze/segmented-control`, `@glaze/select`, `@glaze/skeleton`, `@glaze/style`, `@glaze/table`
 
 ## When to Use & Alternatives
 
@@ -129,12 +129,12 @@ Extends: `React.ComponentProps<'button'>`
 
 ### DataTableDensityToggle
 
-Extends: `Omit<ButtonProps, 'value' | 'onClick'>`
+Extends: `Omit<ButtonProps, 'value'>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `TableDensity` | — | — |
-| `onValueChange` | `(density: TableDensity) => void` | — | — |
+| `onValueChange` | `(density: TableDensity, eventDetails: DataTableDensityChangeEventDetails) => void` | — | — |
 
 ### DataTableColumnToggle
 
@@ -181,6 +181,7 @@ Extends: `React.ComponentProps<'div'>`
 
 ```tsx
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import {
   columnFilteringFeature,
   columnVisibilityFeature,
@@ -269,6 +270,7 @@ import {
   TableRow,
   type TableDensity,
 } from '@/components/ui/table'
+import { createChangeEventDetails, type ChangeEventDetails } from '@/lib/controllable'
 
 export interface DataTableProps<TData extends RowData>
   extends Omit<React.ComponentProps<'table'>, 'children'> {
@@ -541,7 +543,7 @@ export function DataTable<TData extends RowData>({
               {empty ?? (
                 <EmptyState size="sm">
                   <EmptyStateIcon hue="accent">
-                    <FadersHorizontal size={18} weight="duotone" />
+                    <FadersHorizontal weight="duotone" />
                   </EmptyStateIcon>
                   <EmptyStateTitle>没有匹配的数据</EmptyStateTitle>
                   <EmptyStateDescription>换个关键字或筛选条件试试</EmptyStateDescription>
@@ -653,7 +655,6 @@ export function DataTableColumnHeader<TData extends RowData>({
     <button
       type="button"
       data-slot="data-table-column-header"
-      onClick={column.getToggleSortingHandler()}
       className={cn(
         'group inline-flex cursor-pointer items-center gap-1 rounded-full py-0.5 text-xs font-medium transition-colors outline-none',
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
@@ -661,7 +662,7 @@ export function DataTableColumnHeader<TData extends RowData>({
         sorted ? 'text-glaze-accent-900' : 'text-glaze-n600 hover:text-glaze-n900',
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>({ onClick: column.getToggleSortingHandler() }, props)}
     >
       <span>{children}</span>
       <span
@@ -853,7 +854,6 @@ export function DataTableResetFilters<TData extends RowData>({
   table,
   className,
   children,
-  onClick,
   ...props
 }: DataTableResetFiltersProps<TData>) {
   if (!hasActiveFilters(table)) return null
@@ -861,15 +861,11 @@ export function DataTableResetFilters<TData extends RowData>({
     <button
       type="button"
       data-slot="data-table-reset-filters"
-      onClick={(e) => {
-        onClick?.(e)
-        resetFilters(table)
-      }}
       className={cn(
         'inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-glaze-n50 px-3 text-xs font-medium text-glaze-n700 transition-colors hover:bg-glaze-n100 hover:text-glaze-n900',
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>({ onClick: () => resetFilters(table) }, props)}
     >
       {children ?? (
         <>
@@ -888,9 +884,11 @@ const DENSITY_LABEL: Record<TableDensity, string> = {
   spacious: '宽松',
 }
 
-export interface DataTableDensityToggleProps extends Omit<ButtonProps, 'value' | 'onClick'> {
+export type DataTableDensityChangeEventDetails = ChangeEventDetails<'trigger-press'>
+
+export interface DataTableDensityToggleProps extends Omit<ButtonProps, 'value'> {
   value: TableDensity
-  onValueChange: (density: TableDensity) => void
+  onValueChange: (density: TableDensity, eventDetails: DataTableDensityChangeEventDetails) => void
 }
 
 /** Cycles row height between default, compact and relaxed. */
@@ -907,10 +905,15 @@ export function DataTableDensityToggle({
       data-slot="data-table-density-toggle"
       variant={variant}
       size={size}
-      onClick={() =>
-        onValueChange(DENSITY_CYCLE[(DENSITY_CYCLE.indexOf(value) + 1) % DENSITY_CYCLE.length])
-      }
-      {...props}
+      {...mergeProps<typeof Button>(
+        {
+          onClick(event) {
+            const next = DENSITY_CYCLE[(DENSITY_CYCLE.indexOf(value) + 1) % DENSITY_CYCLE.length]
+            onValueChange(next, createChangeEventDetails('trigger-press', event))
+          },
+        },
+        props,
+      )}
     >
       <Rows size={14} weight="duotone" />
       <span>密度：{DENSITY_LABEL[value]}</span>

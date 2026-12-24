@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useRender } from '@base-ui/react/use-render'
 import { cn } from 'cn'
 import {
   TILE_THEMES,
@@ -7,15 +8,13 @@ import {
   type TileTone,
 } from '@/lib/tokens'
 
-export interface TileProps extends React.ComponentProps<'div'> {
+export interface TileProps extends useRender.ComponentProps<'div'> {
   /** Background */
   tone?: TileTone
   /** Grid size: s 1×1, w 2×1, t 1×2, l 2×2, f full width */
   size?: TileSize
-  /** Lifts slightly on hover */
+  /** Lifts slightly on hover. For a card that is a link or a button, together with `render` */
   interactive?: boolean
-  /** Link opened in a new tab on click */
-  href?: string
 }
 
 /** Base Tile props for all cards; omits native events and attributes that often clash with card props. */
@@ -57,58 +56,46 @@ export function Tile({
   tone = 'white',
   size = 's',
   interactive = false,
-  href,
+  render,
   className,
   style,
-  onClick,
   ...props
 }: TileProps) {
   const theme = TILE_THEMES[tone]
 
-  const handleClick: React.MouseEventHandler<HTMLDivElement> | undefined =
-    href || onClick
-      ? (e) => {
-          onClick?.(e)
-          if (href && !e.defaultPrevented) {
-            window.open(href, '_blank', 'noopener,noreferrer')
-          }
-        }
-      : undefined
+  const tile = useRender({
+    defaultTagName: 'div',
+    render,
+    props: {
+      'data-slot': 'tile',
+      'data-tone': tone,
+      'data-size': size,
+      className: cn(
+        'relative flex flex-col justify-between overflow-hidden rounded-tile border border-(--tile-border) bg-(--tile-bg) p-6 text-(--tile-ink) contain-[layout_style]',
+        SIZE_CLASSES[size],
+        // Dark cards stay dark in both color modes; their content uses the light-on-dark variable set
+        theme.dark && 'glaze-on-dark',
+        interactive &&
+          'glaze-focus cursor-pointer transition-[translate,filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:brightness-[0.985]',
+        className,
+      ),
+      style: {
+        '--tile-bg': theme.bg,
+        '--tile-ink': theme.ink,
+        '--tile-soft': theme.soft,
+        '--tile-accent': theme.accent,
+        '--tile-track': theme.track,
+        // A hairline one step off the card background: light gray on white cards,
+        // a slightly deeper shade of the tone on tinted ones
+        '--tile-border':
+          tone === 'white'
+            ? 'var(--glaze-n50)'
+            : 'color-mix(in oklab, var(--tile-bg) 97.5%, var(--glaze-n900))',
+        ...style,
+      } as React.CSSProperties,
+      ...props,
+    },
+  })
 
-  return (
-    <TileContext.Provider value={theme}>
-      <div
-        data-slot="tile"
-        data-tone={tone}
-        data-size={size}
-        onClick={handleClick}
-        className={cn(
-          'relative flex flex-col justify-between overflow-hidden rounded-tile border border-(--tile-border) bg-(--tile-bg) p-6 text-(--tile-ink) contain-[layout_style]',
-          SIZE_CLASSES[size],
-          // Dark cards stay dark in both color modes; their content uses the light-on-dark variable set
-          theme.dark && 'glaze-on-dark',
-          (interactive || Boolean(href)) &&
-            'cursor-pointer transition-[translate,filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:brightness-[0.985]',
-          className,
-        )}
-        style={
-          {
-            '--tile-bg': theme.bg,
-            '--tile-ink': theme.ink,
-            '--tile-soft': theme.soft,
-            '--tile-accent': theme.accent,
-            '--tile-track': theme.track,
-            // A hairline one step off the card background: light gray on white cards,
-            // a slightly deeper shade of the tone on tinted ones
-            '--tile-border':
-              tone === 'white'
-                ? 'var(--glaze-n50)'
-                : 'color-mix(in oklab, var(--tile-bg) 97.5%, var(--glaze-n900))',
-            ...style,
-          } as React.CSSProperties
-        }
-        {...props}
-      />
-    </TileContext.Provider>
-  )
+  return <TileContext.Provider value={theme}>{tile}</TileContext.Provider>
 }

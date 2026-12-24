@@ -2,7 +2,7 @@ import * as React from 'react'
 import { cn } from 'cn'
 import { ArrowUpRight } from '@phosphor-icons/react'
 import TerminalIcon from 'kubai-icons-react/icons/terminal'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, glass, HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
@@ -17,7 +17,7 @@ export interface QuickEntryCardProps extends CardTileProps {
   /** Optional social platform preset (shows the brand badge and corner watermark when passed) */
   platform?: SocialPlatformId
   /** Custom icon: a Kubai icon component or an element */
-  icon?: FeatureIconProps['icon']
+  icon?: React.ReactNode
 }
 
 export function QuickEntryCard({
@@ -70,7 +70,7 @@ export function QuickEntryCard({
             icon={React.isValidElement(icon) ? icon : undefined}
           />
         ) : (
-          <FeatureIcon icon={icon ?? TerminalIcon} hue={iconHue} surface="tinted" />
+          <FeatureIcon hue={iconHue} surface="tinted">{icon ?? <TerminalIcon />}</FeatureIcon>
         )}
         <span
           className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full"

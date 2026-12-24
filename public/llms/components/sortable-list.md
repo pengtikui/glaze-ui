@@ -11,8 +11,8 @@ npx shadcn@latest add @glaze/sortable-list
 - **Registry JSON**: `/r/sortable-list.json`
 - **Import Path**: `@/components/ui/sortable-list`
 - **Exports**: `SortableList`, `SortableListItem`, `SortableListHandle`
-- **NPM Dependencies**: `@dnd-kit/dom`, `@dnd-kit/helpers`, `@dnd-kit/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/style`
+- **NPM Dependencies**: `@base-ui/react`, `@dnd-kit/dom`, `@dnd-kit/helpers`, `@dnd-kit/react`, `@phosphor-icons/react`, `cn`
+- **Registry Dependencies**: `@glaze/controllable`, `@glaze/style`
 
 ## When to Use & Alternatives
 
@@ -58,7 +58,7 @@ Extends: `Omit<React.ComponentProps<'li'>, 'value'>`
 
 ### SortableListHandle
 
-Extends: `Omit<React.ComponentProps<'button'>, 'ref'>`
+Extends: `React.ComponentProps<'button'>`
 
 Inherits standard Base UI / HTML element props.
 
@@ -100,8 +100,10 @@ import { Accessibility } from '@dnd-kit/dom'
 import { move } from '@dnd-kit/helpers'
 import { DragDropProvider, PointerSensor } from '@dnd-kit/react'
 import { useSortable } from '@dnd-kit/react/sortable'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { DotsSixVertical } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { useMergedRefs } from '@/lib/controllable'
 
 export interface SortableListProps<T>
   extends Omit<React.ComponentProps<'ul'>, 'defaultValue' | 'onChange'> {
@@ -299,7 +301,6 @@ export function SortableListItem({
   disabled: disabledProp = false,
   className,
   children,
-  onKeyDown,
   ref: refProp,
   ...props
 }: SortableListItemProps) {
@@ -314,6 +315,7 @@ export function SortableListItem({
     disabled,
     sensors: [PointerSensor],
   })
+  const mergedRef = useMergedRefs<HTMLLIElement>(ref, refProp)
   const active = isDragging || list.grabbedId === value
 
   const registerHandle = React.useCallback(() => {
@@ -324,20 +326,12 @@ export function SortableListItem({
   return (
     <SortableItemContext.Provider value={{ id: value, active, disabled, handleRef, registerHandle }}>
       <li
-        ref={(element) => {
-          ref(element)
-          if (typeof refProp === 'function') return refProp(element)
-          if (refProp) refProp.current = element
-        }}
+        ref={mergedRef}
         data-slot="sortable-list-item"
         data-dragging={active ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
         tabIndex={hasHandle || disabled ? undefined : 0}
         aria-roledescription={hasHandle || disabled ? undefined : '可排序项'}
-        onKeyDown={(event) => {
-          onKeyDown?.(event)
-          if (!hasHandle && !disabled && event.target === event.currentTarget) list.onHandleKeyDown(event, value)
-        }}
         className={cn(
           'flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-2.5 text-sm text-glaze-n900 outline-none transition-shadow duration-150 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
           !hasHandle && !disabled && 'cursor-grab active:cursor-grabbing',
@@ -345,7 +339,16 @@ export function SortableListItem({
           'data-dragging:bg-glaze-n0 data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-accent-300',
           className,
         )}
-        {...props}
+        {...mergeProps<'li'>(
+          {
+            onKeyDown(event) {
+              if (!hasHandle && !disabled && event.target === event.currentTarget) {
+                list.onHandleKeyDown(event, value)
+              }
+            },
+          },
+          props,
+        )}
       >
         {children}
       </li>
@@ -357,33 +360,31 @@ export function SortableListItem({
 export function SortableListHandle({
   className,
   children,
-  onKeyDown,
+  ref,
   ...props
-}: Omit<React.ComponentProps<'button'>, 'ref'>) {
+}: React.ComponentProps<'button'>) {
   const list = useSortableList()
   const item = React.useContext(SortableItemContext)
   if (!item) throw new Error('SortableListHandle must be used inside <SortableListItem>.')
   const { id, active, disabled, handleRef, registerHandle } = item
 
+  const mergedRef = useMergedRefs<HTMLButtonElement>(handleRef, ref)
+
   React.useLayoutEffect(registerHandle, [registerHandle])
 
   return (
     <button
-      ref={handleRef}
+      ref={mergedRef}
       type="button"
       data-slot="sortable-list-handle"
       aria-pressed={active}
       aria-label={`移动「${list.getLabel(id)}」，第 ${list.ids.indexOf(id) + 1} 位，共 ${list.ids.length} 项`}
       disabled={disabled}
-      onKeyDown={(event) => {
-        onKeyDown?.(event)
-        list.onHandleKeyDown(event, id)
-      }}
       className={cn(
         'glaze-hit-area inline-flex h-8 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-icon text-glaze-n500 outline-none transition-colors duration-150 [--glaze-hit-size:32px] hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 active:cursor-grabbing disabled:cursor-default disabled:opacity-40',
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>({ onKeyDown: (event) => list.onHandleKeyDown(event, id) }, props)}
     >
       {children ?? <DotsSixVertical size={18} weight="bold" aria-hidden />}
     </button>

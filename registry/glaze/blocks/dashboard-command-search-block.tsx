@@ -433,7 +433,7 @@ export function DashboardCommandSearchBlock({
 
           {groupedResults.length === 0 ? (
             <EmptyState size="md">
-              <EmptyStateIcon icon={SearchSparkleIcon} hue="sky" />
+              <EmptyStateIcon hue="sky"><SearchSparkleIcon /></EmptyStateIcon>
               <EmptyStateTitle>没有找到匹配结果</EmptyStateTitle>
               <EmptyStateDescription>换个关键词或切换到「全部」分类试试。</EmptyStateDescription>
               <EmptyStateActions>
@@ -480,7 +480,7 @@ export function DashboardCommandSearchBlock({
                               </Avatar>
                             ) : (
                               <ItemIcon hue={item.hue} size="sm">
-                                <IconComp size={15} weight="duotone" />
+                                <IconComp weight="duotone" />
                               </ItemIcon>
                             )}
                             <div className="min-w-0">
@@ -524,7 +524,6 @@ export function DashboardCommandSearchBlock({
                     ) : (
                       <ItemIcon hue={activeItem.hue} size="md">
                         {React.createElement(RESOURCE_META[activeItem.type].icon, {
-                          size: 18,
                           weight: 'duotone',
                         })}
                       </ItemIcon>
@@ -597,7 +596,7 @@ export function DashboardCommandSearchBlock({
             </>
           ) : (
             <EmptyState size="sm" className="my-auto">
-              <EmptyStateIcon icon={SearchSparkleIcon} hue="periwinkle" />
+              <EmptyStateIcon hue="periwinkle"><SearchSparkleIcon /></EmptyStateIcon>
               <EmptyStateTitle>暂无可预览条目</EmptyStateTitle>
               <EmptyStateDescription>在左侧选择任意搜索结果即可查看详情。</EmptyStateDescription>
             </EmptyState>

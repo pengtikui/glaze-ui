@@ -1,7 +1,14 @@
 import * as React from 'react'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { ArrowsIn, ArrowsOut, CaretDown, DotsSixVertical, X } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  useMergedRefs,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
 
 export interface FloatingPanelPosition {
@@ -23,6 +30,13 @@ export type FloatingPanelPlacement =
   | 'bottom-right'
   | 'center'
 
+/** `window-resize` when the bounds change size, `none` when folding moves the panel */
+export type FloatingPanelPositionChangeEventDetails = ChangeEventDetails<
+  'drag' | 'keyboard' | 'window-resize' | 'none'
+>
+export type FloatingPanelSizeChangeEventDetails = ChangeEventDetails<'drag' | 'keyboard'>
+export type FloatingPanelStateChangeEventDetails = ChangeEventDetails<'trigger-press'>
+
 export interface FloatingPanelProps
   extends Omit<
     React.ComponentProps<typeof BaseDialog.Root>,
@@ -33,21 +47,24 @@ export interface FloatingPanelProps
   /** Initial position; without it, FloatingPanelContent's `placement` decides */
   defaultPosition?: FloatingPanelPosition
   /** Called when a move or resize ends, not on every frame */
-  onPositionChange?: (position: FloatingPanelPosition) => void
+  onPositionChange?: (
+    position: FloatingPanelPosition,
+    eventDetails: FloatingPanelPositionChangeEventDetails,
+  ) => void
   /** Size (controlled) */
   size?: FloatingPanelSize
   /** Initial size */
   defaultSize?: FloatingPanelSize
   /** Called when a resize ends */
-  onSizeChange?: (size: FloatingPanelSize) => void
+  onSizeChange?: (size: FloatingPanelSize, eventDetails: FloatingPanelSizeChangeEventDetails) => void
   /** Folded to the header (controlled) */
   collapsed?: boolean
   defaultCollapsed?: boolean
-  onCollapsedChange?: (collapsed: boolean) => void
+  onCollapsedChange?: (collapsed: boolean, eventDetails: FloatingPanelStateChangeEventDetails) => void
   /** Filling the bounds (controlled) */
   maximized?: boolean
   defaultMaximized?: boolean
-  onMaximizedChange?: (maximized: boolean) => void
+  onMaximizedChange?: (maximized: boolean, eventDetails: FloatingPanelStateChangeEventDetails) => void
   children?: React.ReactNode
 }
 
@@ -55,13 +72,17 @@ interface FloatingPanelContextValue {
   popupRef: React.RefObject<HTMLDivElement | null>
   headerRef: React.RefObject<HTMLDivElement | null>
   position: FloatingPanelPosition | undefined
-  setPosition: (position: FloatingPanelPosition) => void
+  /** The setters return false when the change was canceled */
+  setPosition: (
+    position: FloatingPanelPosition,
+    eventDetails: FloatingPanelPositionChangeEventDetails,
+  ) => boolean
   size: FloatingPanelSize
-  setSize: (size: FloatingPanelSize) => void
+  setSize: (size: FloatingPanelSize, eventDetails: FloatingPanelSizeChangeEventDetails) => boolean
   collapsed: boolean
-  setCollapsed: (collapsed: boolean) => void
+  setCollapsed: (collapsed: boolean, eventDetails: FloatingPanelStateChangeEventDetails) => boolean
   maximized: boolean
-  setMaximized: (maximized: boolean) => void
+  setMaximized: (maximized: boolean, eventDetails: FloatingPanelStateChangeEventDetails) => boolean
 }
 
 const FloatingPanelContext = React.createContext<FloatingPanelContextValue | null>(null)
@@ -70,22 +91,6 @@ function useFloatingPanelContext() {
   const context = React.useContext(FloatingPanelContext)
   if (!context) throw new Error('FloatingPanel parts must be used inside <FloatingPanel>.')
   return context
-}
-
-function useControllableState<Value>(
-  controlled: Value | undefined,
-  initial: Value,
-  onChange?: (value: Value) => void,
-) {
-  const [uncontrolled, setUncontrolled] = React.useState(initial)
-  const setValue = React.useCallback(
-    (next: Value) => {
-      setUncontrolled(next)
-      onChange?.(next)
-    },
-    [onChange],
-  )
-  return [controlled !== undefined ? controlled : uncontrolled, setValue] as const
 }
 
 const DEFAULT_SIZE: FloatingPanelSize = { width: 320, height: 360 }
@@ -113,10 +118,13 @@ export function FloatingPanel({
 }: FloatingPanelProps) {
   const popupRef = React.useRef<HTMLDivElement>(null)
   const headerRef = React.useRef<HTMLDivElement>(null)
-  const [position, setPosition] = useControllableState<FloatingPanelPosition | undefined>(
+  const [position, setPosition] = useControllableState(
     positionProp,
     defaultPosition,
-    onPositionChange as (position: FloatingPanelPosition | undefined) => void,
+    onPositionChange as (
+      position: FloatingPanelPosition | undefined,
+      eventDetails: FloatingPanelPositionChangeEventDetails,
+    ) => void,
   )
   const [size, setSize] = useControllableState(sizeProp, defaultSize, onSizeChange)
   const [collapsed, setCollapsed] = useControllableState(
@@ -206,8 +214,8 @@ type Rect = FloatingPanelPosition & FloatingPanelSize
 
 interface FloatingPanelMoveContextValue {
   startMove: (event: React.PointerEvent<HTMLElement>) => void
-  moveBy: (dx: number, dy: number) => void
-  dock: (side: 'left' | 'right' | 'top' | 'bottom') => void
+  moveBy: (dx: number, dy: number, event: React.KeyboardEvent) => void
+  dock: (side: 'left' | 'right' | 'top' | 'bottom', event: React.KeyboardEvent) => void
 }
 
 const FloatingPanelMoveContext = React.createContext<FloatingPanelMoveContextValue | null>(null)
@@ -256,8 +264,7 @@ function FloatingPanelWindow({
   className,
   style,
   children,
-  onPointerDownCapture,
-  onFocusCapture,
+  ref,
   ...props
 }: FloatingPanelContentProps) {
   const {
@@ -270,6 +277,7 @@ function FloatingPanelWindow({
     collapsed,
     maximized,
   } = useFloatingPanelContext()
+  const mergedRef = useMergedRefs(popupRef, ref)
   const [order, bringToFront] = usePanelOrder()
   const [gesture, setGesture] = React.useState<'move' | 'resize' | null>(null)
 
@@ -333,10 +341,13 @@ function FloatingPanelWindow({
     if (!position || previous === bounds) return
     const right = previous.width - position.x - width
     const bottom = previous.height - position.y - height
-    setPosition({
-      x: right < position.x ? bounds.width - width - right : position.x,
-      y: bottom < position.y ? bounds.height - height - bottom : position.y,
-    })
+    setPosition(
+      {
+        x: right < position.x ? bounds.width - width - right : position.x,
+        y: bottom < position.y ? bounds.height - height - bottom : position.y,
+      },
+      createChangeEventDetails('window-resize'),
+    )
     // Only a change of the bounds moves the panel here
   }, [bounds])
 
@@ -350,7 +361,9 @@ function FloatingPanelWindow({
     const before = collapsed ? fullHeight : header
     const after = collapsed ? header : fullHeight
     const onBottomEdge = bounds.height - position.y - before <= inset + 1
-    if (onBottomEdge) setPosition({ x: position.x, y: position.y + before - after })
+    if (onBottomEdge) {
+      setPosition({ x: position.x, y: position.y + before - after }, createChangeEventDetails('none'))
+    }
   }, [collapsed])
 
   /** Writes straight to the element while dragging, so the content doesn't re-render on every frame */
@@ -375,18 +388,18 @@ function FloatingPanelWindow({
   function trackPointer(
     event: React.PointerEvent<HTMLElement>,
     onMove: (dx: number, dy: number) => void,
-    onEnd: () => void,
+    onEnd: (event: PointerEvent) => void,
   ) {
     const target = event.currentTarget
     const { pointerId, clientX, clientY } = event
     target.setPointerCapture(pointerId)
     const move = (next: PointerEvent) => onMove(next.clientX - clientX, next.clientY - clientY)
-    const end = () => {
+    const end = (event: PointerEvent) => {
       target.removeEventListener('pointermove', move)
       target.removeEventListener('pointerup', end)
       target.removeEventListener('pointercancel', end)
       setGesture(null)
-      onEnd()
+      onEnd(event)
     }
     target.addEventListener('pointermove', move)
     target.addEventListener('pointerup', end)
@@ -402,7 +415,9 @@ function FloatingPanelWindow({
     trackPointer(
       event,
       (dx, dy) => paint({ ...start, ...keepInside({ ...start, x: start.x + dx, y: start.y + dy }) }),
-      () => setPosition(snap(rectRef.current)),
+      (end) => {
+        if (!setPosition(snap(rectRef.current), createChangeEventDetails('drag', end))) paint(start)
+      },
     )
   }
 
@@ -429,10 +444,14 @@ function FloatingPanelWindow({
     return next
   }
 
-  function commitResize() {
+  function commitResize(start: Rect, reason: 'drag' | 'keyboard', event: Event | React.SyntheticEvent) {
     const { x, y, width: nextWidth, height: nextHeight } = rectRef.current
-    setSize({ width: nextWidth, height: nextHeight })
-    setPosition({ x, y })
+    const resized = setSize(
+      { width: nextWidth, height: nextHeight },
+      createChangeEventDetails(reason, event),
+    )
+    if (resized) setPosition({ x, y }, createChangeEventDetails(reason, event))
+    else paint(start)
   }
 
   function startResize(event: React.PointerEvent<HTMLElement>, edge: ResizeEdge) {
@@ -440,23 +459,33 @@ function FloatingPanelWindow({
     event.stopPropagation()
     const start = rectRef.current
     setGesture('resize')
-    trackPointer(event, (dx, dy) => paint(resizeFrom(start, edge, dx, dy)), commitResize)
+    trackPointer(
+      event,
+      (dx, dy) => paint(resizeFrom(start, edge, dx, dy)),
+      (end) => commitResize(start, 'drag', end),
+    )
   }
 
   const moveContext: FloatingPanelMoveContextValue = {
     startMove,
-    moveBy(dx, dy) {
+    moveBy(dx, dy, event) {
       if (maximized || isSheet()) return
       const current = rectRef.current
-      setPosition(keepInside({ ...current, x: current.x + dx, y: current.y + dy }))
+      setPosition(
+        keepInside({ ...current, x: current.x + dx, y: current.y + dy }),
+        createChangeEventDetails('keyboard', event),
+      )
     },
-    dock(side) {
+    dock(side, event) {
       if (maximized || isSheet()) return
       const { x, y, width: currentWidth, height: currentHeight } = rectRef.current
-      setPosition({
-        x: side === 'left' ? inset : side === 'right' ? bounds.width - currentWidth - inset : x,
-        y: side === 'top' ? inset : side === 'bottom' ? bounds.height - currentHeight - inset : y,
-      })
+      setPosition(
+        {
+          x: side === 'left' ? inset : side === 'right' ? bounds.width - currentWidth - inset : x,
+          y: side === 'top' ? inset : side === 'bottom' ? bounds.height - currentHeight - inset : y,
+        },
+        createChangeEventDetails('keyboard', event),
+      )
     },
   }
 
@@ -465,19 +494,11 @@ function FloatingPanelWindow({
   return (
     <FloatingPanelMoveContext.Provider value={moveContext}>
       <BaseDialog.Popup
-        ref={popupRef}
+        ref={mergedRef}
         data-slot="floating-panel-content"
         data-collapsed={collapsed ? '' : undefined}
         data-maximized={maximized ? '' : undefined}
         data-gesture={gesture ?? undefined}
-        onPointerDownCapture={(event) => {
-          bringToFront()
-          onPointerDownCapture?.(event)
-        }}
-        onFocusCapture={(event) => {
-          bringToFront()
-          onFocusCapture?.(event)
-        }}
         className={cn(
           'glaze-floating-panel flex flex-col overflow-hidden rounded-overlay border border-glaze-n100 bg-glaze-n0 text-glaze-n900 shadow-glaze-overlay outline-none',
           container
@@ -495,7 +516,10 @@ function FloatingPanelWindow({
             ...style,
           } as React.CSSProperties
         }
-        {...props}
+        {...mergeProps<typeof BaseDialog.Popup>(
+          { onPointerDownCapture: bringToFront, onFocusCapture: bringToFront },
+          props,
+        )}
       >
         {children}
         {canResize &&
@@ -519,8 +543,9 @@ function FloatingPanelWindow({
               const delta = arrowDelta(event)
               if (!delta) return
               event.preventDefault()
-              paint(resizeFrom(rectRef.current, 'se', delta[0], delta[1]))
-              commitResize()
+              const start = rectRef.current
+              paint(resizeFrom(start, 'se', delta[0], delta[1]))
+              commitResize(start, 'keyboard', event)
             }}
             className={cn(
               'absolute right-0 bottom-0 flex size-5 cursor-nwse-resize touch-none items-end justify-end rounded-tl-item p-1.5 text-glaze-n400 outline-none hover:text-glaze-n700 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
@@ -565,33 +590,36 @@ function arrowDelta(event: React.KeyboardEvent): readonly [number, number] | nul
 /** Title bar. Drag it to move the panel, double-click it to maximize. */
 export function FloatingPanelHeader({
   className,
-  onPointerDown,
-  onDoubleClick,
+  ref,
   ...props
 }: React.ComponentProps<'div'>) {
   const { headerRef, collapsed, maximized, setMaximized } = useFloatingPanelContext()
   const move = React.useContext(FloatingPanelMoveContext)
+  const mergedRef = useMergedRefs(headerRef, ref)
   const isControl = (target: EventTarget) =>
     (target as Element).closest('button:not([data-slot=floating-panel-handle]), a, input, select, textarea')
 
   return (
     <div
-      ref={headerRef}
+      ref={mergedRef}
       data-slot="floating-panel-header"
-      onPointerDown={(event) => {
-        onPointerDown?.(event)
-        if (!event.defaultPrevented && !isControl(event.target)) move?.startMove(event)
-      }}
-      onDoubleClick={(event) => {
-        onDoubleClick?.(event)
-        if (!event.defaultPrevented && !collapsed && !isControl(event.target)) setMaximized(!maximized)
-      }}
       className={cn(
         'flex shrink-0 touch-none items-center gap-1.5 py-2.5 pr-2.5 pl-2 select-none',
         !maximized && 'cursor-grab active:cursor-grabbing',
         className,
       )}
-      {...props}
+      {...mergeProps<'div'>(
+        {
+          onPointerDown(event) {
+            if (!isControl(event.target)) move?.startMove(event)
+          },
+          onDoubleClick(event) {
+            if (collapsed || isControl(event.target)) return
+            setMaximized(!maximized, createChangeEventDetails('trigger-press', event))
+          },
+        },
+        props,
+      )}
     />
   )
 }
@@ -600,7 +628,6 @@ export function FloatingPanelHeader({
 export function FloatingPanelHandle({
   className,
   children,
-  onKeyDown,
   ...props
 }: React.ComponentProps<'button'>) {
   const move = React.useContext(FloatingPanelMoveContext)
@@ -609,23 +636,26 @@ export function FloatingPanelHandle({
       type="button"
       data-slot="floating-panel-handle"
       aria-label="移动面板，按方向键"
-      onKeyDown={(event) => {
-        onKeyDown?.(event)
-        if (event.defaultPrevented || !move) return
-        const delta = arrowDelta(event)
-        if (delta) move.moveBy(delta[0], delta[1])
-        else if (event.key === 'Home') move.dock('left')
-        else if (event.key === 'End') move.dock('right')
-        else if (event.key === 'PageUp') move.dock('top')
-        else if (event.key === 'PageDown') move.dock('bottom')
-        else return
-        event.preventDefault()
-      }}
       className={cn(
         'inline-flex h-8 w-6 shrink-0 cursor-[inherit] items-center justify-center rounded-item text-glaze-n400 outline-none hover:text-glaze-n700 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>(
+        {
+          onKeyDown(event) {
+            if (!move) return
+            const delta = arrowDelta(event)
+            if (delta) move.moveBy(delta[0], delta[1], event)
+            else if (event.key === 'Home') move.dock('left', event)
+            else if (event.key === 'End') move.dock('right', event)
+            else if (event.key === 'PageUp') move.dock('top', event)
+            else if (event.key === 'PageDown') move.dock('bottom', event)
+            else return
+            event.preventDefault()
+          },
+        },
+        props,
+      )}
     >
       {children ?? <DotsSixVertical size={16} weight="bold" />}
     </button>
@@ -681,7 +711,6 @@ const HEADER_BUTTON = cn(
 export function FloatingPanelCollapse({
   className,
   children,
-  onClick,
   ...props
 }: React.ComponentProps<'button'>) {
   const { collapsed, setCollapsed, maximized, setMaximized } = useFloatingPanelContext()
@@ -691,14 +720,16 @@ export function FloatingPanelCollapse({
       data-slot="floating-panel-collapse"
       aria-expanded={!collapsed}
       aria-label={collapsed ? '展开面板' : '收起面板'}
-      onClick={(event) => {
-        onClick?.(event)
-        if (event.defaultPrevented) return
-        if (maximized) setMaximized(false)
-        setCollapsed(!collapsed)
-      }}
       className={cn(HEADER_BUTTON, className)}
-      {...props}
+      {...mergeProps<'button'>(
+        {
+          onClick(event) {
+            const folded = setCollapsed(!collapsed, createChangeEventDetails('trigger-press', event))
+            if (folded && maximized) setMaximized(false, createChangeEventDetails('trigger-press', event))
+          },
+        },
+        props,
+      )}
     >
       {children ?? (
         <CaretDown
@@ -715,7 +746,6 @@ export function FloatingPanelCollapse({
 export function FloatingPanelMaximize({
   className,
   children,
-  onClick,
   ...props
 }: React.ComponentProps<'button'>) {
   const { maximized, setMaximized, collapsed, setCollapsed } = useFloatingPanelContext()
@@ -725,14 +755,16 @@ export function FloatingPanelMaximize({
       data-slot="floating-panel-maximize"
       aria-pressed={maximized}
       aria-label={maximized ? '还原面板' : '最大化面板'}
-      onClick={(event) => {
-        onClick?.(event)
-        if (event.defaultPrevented) return
-        if (collapsed) setCollapsed(false)
-        setMaximized(!maximized)
-      }}
       className={cn(HEADER_BUTTON, 'max-sm:hidden', className)}
-      {...props}
+      {...mergeProps<'button'>(
+        {
+          onClick(event) {
+            const filled = setMaximized(!maximized, createChangeEventDetails('trigger-press', event))
+            if (filled && collapsed) setCollapsed(false, createChangeEventDetails('trigger-press', event))
+          },
+        },
+        props,
+      )}
     >
       {children ??
         (maximized ? <ArrowsIn size={14} weight="bold" /> : <ArrowsOut size={14} weight="bold" />)}

@@ -51,7 +51,7 @@ export function SocialMilestoneFeedCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <ItemIcon hue="lemon" size="sm" className="rounded-icon">
-            <Trophy size={15} weight="fill" />
+            <Trophy weight="fill" />
           </ItemIcon>
           <span className="truncate font-glaze-display text-[17px] font-semibold">{title}</span>
         </div>

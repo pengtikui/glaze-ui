@@ -16,7 +16,14 @@ import { Field, FieldLabel } from '@/components/ui/field'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
 import { LineChart } from '@/components/ui/line-chart'
 import { Meter } from '@/components/ui/meter'
-import { NumberField } from '@/components/ui/number-field'
+import {
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldUnit,
+} from '@/components/ui/number-field'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -395,7 +402,14 @@ export function InventoryPage() {
               </div>
               <Field>
                 <FieldLabel>数量</FieldLabel>
-                <NumberField value={quantity} onValueChange={setQuantity} min={1} max={9999} step={10} unit="件" />
+                <NumberField value={quantity} onValueChange={setQuantity} min={1} max={9999} step={10}>
+                  <NumberFieldGroup>
+                    <NumberFieldDecrement />
+                    <NumberFieldInput />
+                    <NumberFieldUnit>件</NumberFieldUnit>
+                    <NumberFieldIncrement />
+                  </NumberFieldGroup>
+                </NumberField>
               </Field>
             </DialogBody>
             <DialogFooter>

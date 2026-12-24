@@ -13,6 +13,7 @@ import { cn } from 'cn'
 import {
   AiModelSelector,
   AiModelSelectorContent,
+  AiModelSelectorGroup,
   AiModelSelectorItem,
   AiModelSelectorLabel,
   AiModelSelectorTrigger,
@@ -389,10 +390,12 @@ export function AiPromptPlaygroundBlock({
             <AiModelSelector value={model.id} onValueChange={onSelectModel}>
               <AiModelSelectorTrigger hue={model.hue}>{model.name}</AiModelSelectorTrigger>
               <AiModelSelectorContent side="bottom" align="start">
-                <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
-                {safeModels.map((item) => (
-                  <AiModelSelectorItem key={item.id} model={item} />
-                ))}
+                <AiModelSelectorGroup>
+                  <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+                  {safeModels.map((item) => (
+                    <AiModelSelectorItem key={item.id} model={item} />
+                  ))}
+                </AiModelSelectorGroup>
               </AiModelSelectorContent>
             </AiModelSelector>
 

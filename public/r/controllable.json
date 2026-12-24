@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "controllable",
+  "type": "registry:lib",
+  "title": "Glaze Controllable State",
+  "description": "Controlled or uncontrolled state with Base UI change event details, and ref merging.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "categories": [
+    "core"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/lib/controllable.ts",
+      "type": "registry:lib",
+      "target": "lib/controllable.ts",
+      "content": "import * as React from 'react'\nimport type { BaseUIChangeEventDetails, BaseUIGenericEventDetails } from '@base-ui/react/types'\n\n/**\n * Second argument of change callbacks, the same shape Base UI passes: `reason` and `event` tell what\n * caused the change, `cancel()` keeps the current state.\n */\nexport type ChangeEventDetails<Reason extends string = string> = BaseUIChangeEventDetails<Reason>\n\n/** Second argument of `onValueCommitted` callbacks. A commit is final, so there is no `cancel()`. */\nexport type CommitEventDetails<Reason extends string = string> = BaseUIGenericEventDetails<Reason>\n\ntype EventLike = Event | React.SyntheticEvent\n\nconst toNative = (event: EventLike = new Event('glaze')) => ('nativeEvent' in event ? event.nativeEvent : event)\n\n/** Details for a change the component starts itself. Pass the DOM or React event behind it, if there is one. */\nexport function createChangeEventDetails<Reason extends string>(\n  reason: Reason,\n  event?: EventLike,\n): ChangeEventDetails<Reason> {\n  let canceled = false\n  let propagates = false\n  const details = {\n    reason,\n    event: toNative(event),\n    trigger: undefined,\n    cancel() {\n      canceled = true\n    },\n    allowPropagation() {\n      propagates = true\n    },\n    get isCanceled() {\n      return canceled\n    },\n    get isPropagationAllowed() {\n      return propagates\n    },\n  }\n  return details as unknown as ChangeEventDetails<Reason>\n}\n\n/** Details for something set off by a click or a key; `none` when code did it, without an event. */\nexport function createPressEventDetails(event?: EventLike) {\n  const reason = !event ? 'none' : event.type.startsWith('key') ? 'keyboard' : 'trigger-press'\n  return createChangeEventDetails<'trigger-press' | 'keyboard' | 'none'>(reason, event)\n}\n\nexport function createCommitEventDetails<Reason extends string>(reason: Reason, event?: EventLike) {\n  return { reason, event: toNative(event) } as unknown as CommitEventDetails<Reason>\n}\n\n/**\n * State that the parent may control. The setter calls `onChange` first and returns false when the\n * change was canceled there.\n */\nexport function useControllableState<Value, Details extends { isCanceled: boolean }>(\n  controlled: Value | undefined,\n  initial: Value,\n  onChange?: (value: Value, eventDetails: Details) => void,\n) {\n  const [uncontrolled, setUncontrolled] = React.useState(initial)\n  const setValue = React.useCallback(\n    (next: Value, eventDetails: Details) => {\n      onChange?.(next, eventDetails)\n      if (eventDetails.isCanceled) return false\n      setUncontrolled(() => next)\n      return true\n    },\n    [onChange],\n  )\n  return [controlled === undefined ? uncontrolled : controlled, setValue] as const\n}\n\n/** One stable ref that points several refs at the same element. */\nexport function useMergedRefs<T>(...refs: (React.Ref<T> | undefined)[]) {\n  return React.useCallback((node: T | null) => {\n    const cleanups = refs.map((ref) => {\n      if (typeof ref === 'function') return ref(node) ?? (() => ref(null))\n      if (!ref) return undefined\n      ref.current = node\n      return () => {\n        ref.current = null\n      }\n    })\n    return () => cleanups.forEach((cleanup) => cleanup?.())\n    // The refs themselves are the dependencies; every call passes the same number of them\n  }, refs)\n}\n"
+    }
+  ]
+}

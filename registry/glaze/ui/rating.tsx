@@ -1,10 +1,18 @@
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { Star, StarHalf } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { useTileTheme } from '@/components/ui/tile'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export type RatingSize = 'sm' | 'md' | 'lg'
+
+export type RatingChangeEventDetails = ChangeEventDetails<'item-press' | 'keyboard'>
 
 export interface RatingProps extends Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
   /** Current score (controlled) */
@@ -12,7 +20,7 @@ export interface RatingProps extends Omit<React.ComponentProps<'div'>, 'defaultV
   /** Default score (uncontrolled) */
   defaultValue?: number
   /** Called when the score changes */
-  onValueChange?: (value: number) => void
+  onValueChange?: (value: number, eventDetails: RatingChangeEventDetails) => void
   /** Total number of stars */
   max?: number
   /** Allows half stars (0.5 step) */
@@ -21,6 +29,8 @@ export interface RatingProps extends Omit<React.ComponentProps<'div'>, 'defaultV
   readOnly?: boolean
   /** Disables interaction */
   disabled?: boolean
+  /** Identifies the score when a form is submitted */
+  name?: string
   /** Star color */
   hue?: Hue
   size?: RatingSize
@@ -40,25 +50,34 @@ export function Rating({
   allowHalf = false,
   readOnly = false,
   disabled = false,
+  name,
   hue = 'lemon',
   size = 'md',
   className,
   ...props
 }: RatingProps) {
   const theme = useTileTheme()
-  const [uncontrolled, setUncontrolled] = React.useState(defaultValue)
+  const [value, setValue] = useControllableState(controlledValue, defaultValue, onValueChange)
   const [hovered, setHovered] = React.useState<number | null>(null)
-  const value = controlledValue !== undefined ? controlledValue : uncontrolled
   const display = hovered ?? value
   const interactive = !readOnly && !disabled
   const px = STAR_PX[size]
   const activeColor = theme.id !== 'white' && hue === 'lemon' ? theme.accent : HUE_PALETTES[hue][500]
 
-  const select = (next: number) => {
+  const select = (next: number, eventDetails: RatingChangeEventDetails) =>
+    setValue(Math.min(max, Math.max(0, next)), eventDetails)
+
+  function handleKeyDown(event: React.KeyboardEvent) {
     if (!interactive) return
-    const clamped = Math.min(max, Math.max(0, next))
-    if (controlledValue === undefined) setUncontrolled(clamped)
-    onValueChange?.(clamped)
+    const step = allowHalf ? 0.5 : 1
+    let next: number
+    if (event.key === 'ArrowRight' || event.key === 'ArrowUp') next = value + step
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') next = value - step
+    else if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = max
+    else return
+    event.preventDefault()
+    select(next, createChangeEventDetails('keyboard', event))
   }
 
   return (
@@ -71,33 +90,17 @@ export function Rating({
       aria-valuemin={readOnly ? undefined : 0}
       aria-valuemax={readOnly ? undefined : max}
       aria-valuenow={readOnly ? undefined : value}
+      aria-disabled={disabled || undefined}
       tabIndex={interactive ? 0 : undefined}
-      onMouseLeave={() => setHovered(null)}
-      onKeyDown={(e) => {
-        if (!interactive) return
-        const step = allowHalf ? 0.5 : 1
-        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
-          e.preventDefault()
-          select(value + step)
-        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
-          e.preventDefault()
-          select(value - step)
-        } else if (e.key === 'Home') {
-          e.preventDefault()
-          select(0)
-        } else if (e.key === 'End') {
-          e.preventDefault()
-          select(max)
-        }
-      }}
       className={cn(
         'inline-flex items-center gap-0.5 rounded-full outline-none',
         interactive && 'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
         disabled && 'opacity-45',
         className,
       )}
-      {...props}
+      {...mergeProps<'div'>({ onMouseLeave: () => setHovered(null), onKeyDown: handleKeyDown }, props)}
     >
+      {name && <input type="hidden" name={name} value={value} disabled={disabled} />}
       {Array.from({ length: max }).map((_, index) => {
         const starNum = index + 1
         const isFull = display >= starNum
@@ -132,7 +135,7 @@ export function Rating({
             tabIndex={-1}
             aria-label={`${starNum} 星`}
             onMouseMove={(e) => setHovered(computePointerScore(e))}
-            onClick={(e) => select(computePointerScore(e))}
+            onClick={(e) => select(computePointerScore(e), createChangeEventDetails('item-press', e))}
             className="inline-flex cursor-pointer items-center justify-center rounded-full p-0.5 transition-transform duration-150 hover:scale-110 active:scale-95"
             style={{ color: isFull || isHalf ? activeColor : 'var(--glaze-n300)' }}
           >

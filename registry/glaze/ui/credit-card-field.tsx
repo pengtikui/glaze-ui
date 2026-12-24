@@ -1,5 +1,6 @@
 import * as React from 'react'
 import type { Input as BaseInput } from '@base-ui/react/input'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { CreditCard } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import {
@@ -246,7 +247,16 @@ interface CardPartInputProps extends CreditCardFieldPartProps {
   isComplete: (value: string) => boolean
 }
 
-function CardPartInput({ part, isComplete, disabled, className, onKeyDown, ...props }: CardPartInputProps) {
+function CardPartInput({
+  part,
+  parse,
+  format,
+  getError,
+  isComplete,
+  disabled,
+  className,
+  ...props
+}: CardPartInputProps) {
   const card = useCreditCardField()
   const value = card.value[part]
 
@@ -262,7 +272,19 @@ function CardPartInput({ part, isComplete, disabled, className, onKeyDown, ...pr
       data-slot="input-group-control"
       data-card-part={part}
       inputMode="numeric"
-      {...props}
+      {...(mergeProps<typeof BaseInput>(
+        {
+          onKeyDown(event) {
+            if (event.key !== 'Backspace' || value !== '') return
+            event.preventDefault()
+            focusSibling(event.currentTarget, -1)
+          },
+        },
+        props,
+      ) as typeof props)}
+      parse={parse}
+      format={format}
+      getError={getError}
       value={value}
       onValueChange={(next, eventDetails) => {
         card.setPart(part, next, eventDetails)
@@ -270,13 +292,6 @@ function CardPartInput({ part, isComplete, disabled, className, onKeyDown, ...pr
         // Typing and pasting move on; deleting back to a complete value doesn't
         if (input?.getAttribute('data-card-part') === part && next.length >= value.length && isComplete(next)) {
           focusSibling(input, 1)
-        }
-      }}
-      onKeyDown={(event) => {
-        onKeyDown?.(event)
-        if (event.key === 'Backspace' && value === '') {
-          event.preventDefault()
-          focusSibling(event.currentTarget, -1)
         }
       }}
       disabled={disabled ?? card.disabled}

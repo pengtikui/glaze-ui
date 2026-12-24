@@ -31,6 +31,7 @@ import DatabaseIcon from 'kubai-icons-react/icons/database'
 import FolderIcon from 'kubai-icons-react/icons/folder'
 import GamepadIcon from 'kubai-icons-react/icons/gamepad'
 import RocketIcon from 'kubai-icons-react/icons/rocket'
+import SettingsIcon from 'kubai-icons-react/icons/settings'
 import SparklesIcon from 'kubai-icons-react/icons/sparkles'
 import WalletIcon from 'kubai-icons-react/icons/wallet'
 import RocketLine from 'kubai-icons-react/line/icons/rocket'
@@ -323,21 +324,21 @@ function FeatureIconMotionDemo() {
         onMouseLeave={() => setHovered(false)}
         className="flex cursor-pointer items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
       >
-        <FeatureIcon icon={RocketIcon} hue="accent" surface="tinted" size="md" hover={hovered} />
+        <FeatureIcon hue="accent" surface="tinted"><RocketIcon hover={hovered} /></FeatureIcon>
         <div>
           <div className="text-sm font-semibold">受控联动</div>
           <div className="text-xs text-glaze-n600">悬停整张卡片触发</div>
         </div>
       </div>
-      <div className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
-        <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="md" trigger="hover" />
+      <div data-kubai-trigger="" className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
+        <FeatureIcon hue="accent" surface="tinted"><BellIcon trigger="parent" /></FeatureIcon>
         <div>
-          <div className="text-sm font-semibold">trigger=&quot;hover&quot;</div>
-          <div className="text-xs text-glaze-n600">仅悬停图标本身</div>
+          <div className="text-sm font-semibold">trigger=&quot;parent&quot;</div>
+          <div className="text-xs text-glaze-n600">悬停整行触发</div>
         </div>
       </div>
       <div className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
-        <FeatureIcon icon={WalletIcon} hue="accent" surface="tinted" size="md" trigger="none" />
+        <FeatureIcon hue="accent" surface="tinted"><WalletIcon trigger="none" /></FeatureIcon>
         <div>
           <div className="text-sm font-semibold">trigger=&quot;none&quot;</div>
           <div className="text-xs text-glaze-n600">关闭悬停动效</div>
@@ -754,7 +755,7 @@ export function Example() {
       {
         id: 'interactive-and-context',
         title: '链接与配色',
-        description: '传 href 后点击卡片会在新标签页打开；子组件用 useTileTheme() 读取卡片配色。',
+        description: '用 render 把卡片换成链接；子组件用 useTileTheme() 读取卡片配色。',
         align: 'start',
         surface: 'canvas',
         render: () => (
@@ -762,7 +763,7 @@ export function Example() {
             <Tile
               tone="white"
               interactive
-              href="#example-interactive-and-context"
+              render={<a href="#example-interactive-and-context" />}
               className="min-h-32"
             >
               <div className="flex items-center justify-between">
@@ -1283,10 +1284,10 @@ export function Example() {
     hero: {
       render: () => (
         <div className="flex flex-wrap items-center gap-3">
-          <ItemIcon hue="accent"><House size={18} weight="duotone" /></ItemIcon>
-          <ItemIcon hue="mint"><Sparkle size={18} weight="duotone" /></ItemIcon>
-          <ItemIcon hue="peach"><Bell size={18} weight="duotone" /></ItemIcon>
-          <ItemIcon hue="sky"><Gear size={18} weight="duotone" /></ItemIcon>
+          <ItemIcon hue="accent"><House weight="duotone" /></ItemIcon>
+          <ItemIcon hue="mint"><Sparkle weight="duotone" /></ItemIcon>
+          <ItemIcon hue="peach"><Bell weight="duotone" /></ItemIcon>
+          <ItemIcon hue="sky"><Gear weight="duotone" /></ItemIcon>
           <ItemIcon hue="rose" className="text-base font-semibold">林</ItemIcon>
         </div>
       ),
@@ -1296,7 +1297,7 @@ import { ItemIcon } from '@/components/ui/item-icon'
 export function Example() {
   return (
     <ItemIcon hue="accent">
-      <House size={18} weight="duotone" />
+      <House weight="duotone" />
     </ItemIcon>
   )
 }`,
@@ -1309,13 +1310,13 @@ export function Example() {
         render: () => (
           <div className="flex flex-col items-center gap-5">
             <div className="flex items-end gap-3">
-              <ItemIcon hue="accent" size="sm"><Cpu size={15} weight="duotone" /></ItemIcon>
-              <ItemIcon hue="accent" size="md"><Cpu size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent" size="sm"><Cpu weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent" size="md"><Cpu weight="duotone" /></ItemIcon>
             </div>
             <div className="flex items-center gap-3">
-              <ItemIcon hue="accent" className="rounded-icon"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
-              <ItemIcon hue="accent"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
-              <ItemIcon hue="accent" className="rounded-full"><TerminalWindow size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent" className="rounded-icon"><TerminalWindow weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent"><TerminalWindow weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent" className="rounded-full"><TerminalWindow weight="duotone" /></ItemIcon>
             </div>
           </div>
         ),
@@ -1325,9 +1326,9 @@ import { ItemIcon } from '@/components/ui/item-icon'
 export function Example() {
   return (
     <div className="flex items-center gap-3">
-      <ItemIcon hue="accent" size="sm" className="rounded-icon"><Cpu size={15} /></ItemIcon>
-      <ItemIcon hue="accent" size="md"><Cpu size={18} /></ItemIcon>
-      <ItemIcon hue="accent" size="md" className="rounded-full"><Cpu size={18} /></ItemIcon>
+      <ItemIcon hue="accent" size="sm" className="rounded-icon"><Cpu /></ItemIcon>
+      <ItemIcon hue="accent" size="md"><Cpu /></ItemIcon>
+      <ItemIcon hue="accent" size="md" className="rounded-full"><Cpu /></ItemIcon>
     </div>
   )
 }`,
@@ -1360,7 +1361,7 @@ export function Example() {
   return (
     <div className="flex items-center gap-3">
       <ItemIcon hue="accent" size="sm" className="rounded-icon">
-        <ShieldCheck size={16} weight="duotone" />
+        <ShieldCheck weight="duotone" />
       </ItemIcon>
       <div>
         <div className="text-sm font-semibold">防火墙规则</div>
@@ -1379,15 +1380,15 @@ export function Example() {
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
             <Tile tone="white" className="p-4 min-h-0 flex-row items-center gap-3">
-              <ItemIcon hue="neutral"><Gear size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="neutral"><Gear weight="duotone" /></ItemIcon>
               <span className="text-sm font-medium">中性底托</span>
             </Tile>
             <Tile tone="accent" className="p-4 min-h-0 flex-row items-center gap-3">
-              <ItemIcon hue="accent"><CloudCheck size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent"><CloudCheck weight="duotone" /></ItemIcon>
               <span className="text-sm font-medium">同色柔彩卡</span>
             </Tile>
             <Tile tone="ink" className="p-4 min-h-0 flex-row items-center gap-3">
-              <ItemIcon hue="accent" onTone="ink"><Sparkle size={18} weight="duotone" /></ItemIcon>
+              <ItemIcon hue="accent" onTone="ink"><Sparkle weight="duotone" /></ItemIcon>
               <span className="text-sm font-medium">深色卡</span>
             </Tile>
           </div>
@@ -1400,15 +1401,15 @@ export function Example() {
   return (
     <div className="grid grid-cols-3 gap-3">
       <Tile tone="white" className="p-4 flex-row items-center gap-3">
-        <ItemIcon hue="neutral"><Gear size={18} weight="duotone" /></ItemIcon>
+        <ItemIcon hue="neutral"><Gear weight="duotone" /></ItemIcon>
         <span>中性底托</span>
       </Tile>
       <Tile tone="accent" className="p-4 flex-row items-center gap-3">
-        <ItemIcon hue="accent"><CloudCheck size={18} weight="duotone" /></ItemIcon>
+        <ItemIcon hue="accent"><CloudCheck weight="duotone" /></ItemIcon>
         <span>同色柔彩卡</span>
       </Tile>
       <Tile tone="ink" className="p-4 flex-row items-center gap-3">
-        <ItemIcon hue="accent" onTone="ink"><Sparkle size={18} weight="duotone" /></ItemIcon>
+        <ItemIcon hue="accent" onTone="ink"><Sparkle weight="duotone" /></ItemIcon>
         <span>深色卡</span>
       </Tile>
     </div>
@@ -1667,15 +1668,16 @@ export function Example() {
       minHeight: 190,
       render: () => (
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <FeatureIcon icon={WalletIcon} hue="peach" size="lg" />
-          <FeatureIcon icon={ClockIcon} hue="sky" size="lg" />
-          <FeatureIcon icon={ChartPieIcon} hue="aqua" size="lg" />
-          <FeatureIcon icon={CalendarIcon} hue="rose" size="lg" />
-          <FeatureIcon icon={DatabaseIcon} hue="coral" size="lg" />
-          <FeatureIcon icon={GamepadIcon} hue="accent" size="lg" />
-          <FeatureIcon icon={BellIcon} hue="lemon" size="lg" />
-          <FeatureIcon icon={FolderIcon} hue="mint" size="lg" />
-          <FeatureIcon icon={SparklesIcon} hue="lilac" size="lg" />
+          <FeatureIcon hue="peach" size="xl"><WalletIcon /></FeatureIcon>
+          <FeatureIcon hue="sky" size="xl"><ClockIcon /></FeatureIcon>
+          <FeatureIcon hue="aqua" size="xl"><ChartPieIcon /></FeatureIcon>
+          <FeatureIcon hue="rose" size="xl"><CalendarIcon /></FeatureIcon>
+          <FeatureIcon hue="coral" size="xl"><DatabaseIcon /></FeatureIcon>
+          <FeatureIcon hue="accent" size="xl"><GamepadIcon /></FeatureIcon>
+          <FeatureIcon hue="lemon" size="xl"><BellIcon /></FeatureIcon>
+          <FeatureIcon hue="mint" size="xl"><FolderIcon /></FeatureIcon>
+          <FeatureIcon hue="lilac" size="xl"><SparklesIcon /></FeatureIcon>
+          <FeatureIcon hue="neutral" size="xl"><SettingsIcon /></FeatureIcon>
         </div>
       ),
       code: `import WalletIcon from 'kubai-icons-react/icons/wallet'
@@ -1684,17 +1686,19 @@ import ChartPieIcon from 'kubai-icons-react/icons/chart-pie'
 import CalendarIcon from 'kubai-icons-react/icons/calendar'
 import DatabaseIcon from 'kubai-icons-react/icons/database'
 import GamepadIcon from 'kubai-icons-react/icons/gamepad'
+import SettingsIcon from 'kubai-icons-react/icons/settings'
 import { FeatureIcon } from '@/components/ui/feature-icon'
 
 export function Example() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <FeatureIcon icon={WalletIcon} hue="peach" size="lg" />
-      <FeatureIcon icon={ClockIcon} hue="sky" size="lg" />
-      <FeatureIcon icon={ChartPieIcon} hue="aqua" size="lg" />
-      <FeatureIcon icon={CalendarIcon} hue="rose" size="lg" />
-      <FeatureIcon icon={DatabaseIcon} hue="coral" size="lg" />
-      <FeatureIcon icon={GamepadIcon} hue="accent" size="lg" />
+      <FeatureIcon hue="peach" size="xl"><WalletIcon /></FeatureIcon>
+      <FeatureIcon hue="sky" size="xl"><ClockIcon /></FeatureIcon>
+      <FeatureIcon hue="aqua" size="xl"><ChartPieIcon /></FeatureIcon>
+      <FeatureIcon hue="rose" size="xl"><CalendarIcon /></FeatureIcon>
+      <FeatureIcon hue="coral" size="xl"><DatabaseIcon /></FeatureIcon>
+      <FeatureIcon hue="accent" size="xl"><GamepadIcon /></FeatureIcon>
+      <FeatureIcon hue="neutral" size="xl"><SettingsIcon /></FeatureIcon>
     </div>
   )
 }`,
@@ -1715,8 +1719,8 @@ export function Example() {
               ] as const
             ).map(([label, Wallet, Rocket]) => (
               <div key={label} className="flex flex-col items-center gap-3">
-                <FeatureIcon icon={Wallet} hue="peach" surface="tinted" size="lg" />
-                <FeatureIcon icon={Rocket} hue="accent" surface="solid" size="lg" />
+                <FeatureIcon hue="peach" surface="tinted" size="xl"><Wallet /></FeatureIcon>
+                <FeatureIcon hue="accent" surface="solid" size="xl"><Rocket /></FeatureIcon>
                 <span className="text-xs text-glaze-n600">{label}</span>
               </div>
             ))}
@@ -1730,9 +1734,9 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 export function Example() {
   return (
     <div className="flex items-center gap-4">
-      <FeatureIcon icon={WalletIcon} hue="peach" surface="tinted" size="lg" />
-      <FeatureIcon icon={WalletDuotone} hue="peach" surface="tinted" size="lg" />
-      <FeatureIcon icon={WalletLine} hue="peach" surface="tinted" size="lg" />
+      <FeatureIcon hue="peach" surface="tinted" size="xl"><WalletIcon /></FeatureIcon>
+      <FeatureIcon hue="peach" surface="tinted" size="xl"><WalletDuotone /></FeatureIcon>
+      <FeatureIcon hue="peach" surface="tinted" size="xl"><WalletLine /></FeatureIcon>
     </div>
   )
 }`,
@@ -1745,16 +1749,16 @@ export function Example() {
           <div className="flex flex-wrap items-center justify-center gap-5">
             {(['outline', 'line-duo', 'fill', 'solid-tint'] as const).map((variant) => (
               <div key={variant} className="flex flex-col items-center gap-1.5">
-                <FeatureIcon icon={WalletLine} variant={variant} size="lg" />
+                <FeatureIcon size="xl"><WalletLine variant={variant} /></FeatureIcon>
                 <span className="text-2xs text-glaze-n600">{variant}</span>
               </div>
             ))}
             <div className="flex flex-col items-center gap-1.5">
-              <FeatureIcon icon={WalletLine} strokeWidth={1.5} size="lg" />
+              <FeatureIcon size="xl"><WalletLine strokeWidth={1.5} /></FeatureIcon>
               <span className="text-2xs text-glaze-n600">1.5</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
-              <FeatureIcon icon={WalletIcon} variant="soft" size="lg" />
+              <FeatureIcon size="xl"><WalletIcon variant="soft" /></FeatureIcon>
               <span className="text-2xs text-glaze-n600">soft</span>
             </div>
           </div>
@@ -1766,12 +1770,12 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 export function Example() {
   return (
     <div className="flex items-center gap-4">
-      <FeatureIcon icon={WalletLine} size="lg" />
-      <FeatureIcon icon={WalletLine} variant="line-duo" size="lg" />
-      <FeatureIcon icon={WalletLine} variant="fill" size="lg" />
-      <FeatureIcon icon={WalletLine} variant="solid-tint" size="lg" />
-      <FeatureIcon icon={WalletLine} strokeWidth={1.5} size="lg" />
-      <FeatureIcon icon={WalletIcon} variant="soft" size="lg" />
+      <FeatureIcon size="xl"><WalletLine /></FeatureIcon>
+      <FeatureIcon size="xl"><WalletLine variant="line-duo" /></FeatureIcon>
+      <FeatureIcon size="xl"><WalletLine variant="fill" /></FeatureIcon>
+      <FeatureIcon size="xl"><WalletLine variant="solid-tint" /></FeatureIcon>
+      <FeatureIcon size="xl"><WalletLine strokeWidth={1.5} /></FeatureIcon>
+      <FeatureIcon size="xl"><WalletIcon variant="soft" /></FeatureIcon>
     </div>
   )
 }`,
@@ -1782,9 +1786,9 @@ export function Example() {
         minHeight: 170,
         render: () => (
           <div className="flex flex-wrap items-center justify-center gap-5">
-            {(['soft', 'tinted', 'solid', 'circle', 'none'] as const).map((surface) => (
+            {(['soft', 'tinted', 'solid', 'none'] as const).map((surface) => (
               <div key={surface} className="flex flex-col items-center gap-1.5">
-                <FeatureIcon icon={RocketIcon} hue="accent" surface={surface} size="lg" />
+                <FeatureIcon hue="accent" surface={surface} size={surface === 'none' ? 'md' : 'xl'}><RocketIcon /></FeatureIcon>
                 <span className="text-2xs text-glaze-n600">{surface}</span>
               </div>
             ))}
@@ -1796,11 +1800,10 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 export function Example() {
   return (
     <div className="flex items-center gap-4">
-      <FeatureIcon icon={RocketIcon} hue="accent" surface="soft" size="lg" />
-      <FeatureIcon icon={RocketIcon} hue="accent" surface="tinted" size="lg" />
-      <FeatureIcon icon={RocketIcon} hue="accent" surface="solid" size="lg" />
-      <FeatureIcon icon={RocketIcon} hue="accent" surface="circle" size="lg" />
-      <FeatureIcon icon={RocketIcon} hue="accent" surface="none" size="lg" />
+      <FeatureIcon hue="accent" surface="soft" size="xl"><RocketIcon /></FeatureIcon>
+      <FeatureIcon hue="accent" surface="tinted" size="xl"><RocketIcon /></FeatureIcon>
+      <FeatureIcon hue="accent" surface="solid" size="xl"><RocketIcon /></FeatureIcon>
+      <FeatureIcon hue="accent" surface="none" size="md"><RocketIcon /></FeatureIcon>
     </div>
   )
 }`,
@@ -1811,9 +1814,9 @@ export function Example() {
         minHeight: 170,
         render: () => (
           <div className="flex flex-wrap items-end justify-center gap-5">
-            <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="md" count={3} />
-            <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="lg" count={12} />
-            <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="xl" count={128} />
+            <FeatureIcon hue="accent" surface="tinted" count={3}><BellIcon /></FeatureIcon>
+            <FeatureIcon hue="accent" surface="tinted" size="xl" count={12}><BellIcon /></FeatureIcon>
+            <FeatureIcon hue="accent" surface="tinted" size="2xl" count={128}><BellIcon /></FeatureIcon>
           </div>
         ),
         code: `import BellIcon from 'kubai-icons-react/icons/bell'
@@ -1822,9 +1825,9 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 export function Example() {
   return (
     <div className="flex items-end gap-4">
-      <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="md" count={3} />
-      <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="lg" count={12} />
-      <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" size="xl" count={128} />
+      <FeatureIcon hue="accent" surface="tinted" count={3}><BellIcon /></FeatureIcon>
+      <FeatureIcon hue="accent" surface="tinted" size="xl" count={12}><BellIcon /></FeatureIcon>
+      <FeatureIcon hue="accent" surface="tinted" size="2xl" count={128}><BellIcon /></FeatureIcon>
     </div>
   )
 }`,
@@ -1836,14 +1839,14 @@ export function Example() {
         render: () => (
           <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
             <Tile tone="ink" className="p-5 min-h-0 flex-row items-center gap-3">
-              <FeatureIcon icon={SparklesIcon} hue="accent" surface="soft" />
+              <FeatureIcon hue="accent" surface="soft"><SparklesIcon /></FeatureIcon>
               <div>
                 <div className="text-sm font-semibold">智能摘要</div>
                 <div className="text-xs opacity-70">3 条新建议</div>
               </div>
             </Tile>
             <Tile tone="ink" className="p-5 min-h-0 flex-row items-center gap-3">
-              <FeatureIcon icon={ClockIcon} hue="accent" surface="none" size={34} />
+              <FeatureIcon hue="accent" surface="none" size="sm"><ClockIcon /></FeatureIcon>
               <div>
                 <div className="text-sm font-semibold">专注时长</div>
                 <div className="text-xs opacity-70">今天 2 小时 40 分</div>
@@ -1860,10 +1863,10 @@ export function Example() {
   return (
     <div className="grid grid-cols-2 gap-3">
       <Tile tone="ink" className="p-5">
-        <FeatureIcon icon={SparklesIcon} hue="accent" surface="soft" />
+        <FeatureIcon hue="accent" surface="soft"><SparklesIcon /></FeatureIcon>
       </Tile>
       <Tile tone="ink" className="p-5">
-        <FeatureIcon icon={ClockIcon} hue="accent" surface="none" size={34} />
+        <FeatureIcon hue="accent" surface="none" size="sm"><ClockIcon /></FeatureIcon>
       </Tile>
     </div>
   )
@@ -1872,14 +1875,14 @@ export function Example() {
       {
         id: 'other-libraries',
         title: '单色图标与文字',
-        description: '传图标元素，颜色和尺寸由 FeatureIcon 决定。',
+        description: '颜色和尺寸由 FeatureIcon 决定。',
         minHeight: 150,
         render: () => (
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <FeatureIcon icon={<CloudCheck weight="duotone" />} surface="tinted" size="lg" />
-            <FeatureIcon icon={<CloudUpload strokeWidth={1.75} />} surface="tinted" size="lg" />
-            <FeatureIcon icon={<RiWechatFill />} hue="mint" surface="tinted" size="lg" />
-            <FeatureIcon icon="林" hue="rose" surface="tinted" size="lg" />
+            <FeatureIcon surface="tinted" size="xl"><CloudCheck weight="duotone" /></FeatureIcon>
+            <FeatureIcon surface="tinted" size="xl"><CloudUpload strokeWidth={1.75} /></FeatureIcon>
+            <FeatureIcon hue="mint" surface="tinted" size="xl"><RiWechatFill /></FeatureIcon>
+            <FeatureIcon hue="rose" surface="tinted" size="xl">林</FeatureIcon>
           </div>
         ),
         code: `import { CloudCheck } from '@phosphor-icons/react'
@@ -1890,10 +1893,10 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 export function Example() {
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <FeatureIcon icon={<CloudCheck weight="duotone" />} surface="tinted" size="lg" />
-      <FeatureIcon icon={<CloudUpload strokeWidth={1.75} />} surface="tinted" size="lg" />
-      <FeatureIcon icon={<RiWechatFill />} hue="mint" surface="tinted" size="lg" />
-      <FeatureIcon icon="林" hue="rose" surface="tinted" size="lg" />
+      <FeatureIcon surface="tinted" size="xl"><CloudCheck weight="duotone" /></FeatureIcon>
+      <FeatureIcon surface="tinted" size="xl"><CloudUpload strokeWidth={1.75} /></FeatureIcon>
+      <FeatureIcon hue="mint" surface="tinted" size="xl"><RiWechatFill /></FeatureIcon>
+      <FeatureIcon hue="rose" surface="tinted" size="xl">林</FeatureIcon>
     </div>
   )
 }`,
@@ -1901,7 +1904,7 @@ export function Example() {
       {
         id: 'motion-and-hover',
         title: '悬停动效触发与联动',
-        description: 'trigger 控制触发时机，hover 可由父级卡片悬停状态受控驱动。',
+        description: '默认悬停底板时播放。写在图标上的 trigger="parent" 改由外层 data-kubai-trigger 触发，hover 由状态控制。',
         minHeight: 170,
         render: () => <FeatureIconMotionDemo />,
         code: `import * as React from 'react'
@@ -1919,11 +1922,14 @@ export function Example() {
         onMouseLeave={() => setHovered(false)}
         className="flex cursor-pointer items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3"
       >
-        <FeatureIcon icon={RocketIcon} hue="accent" surface="tinted" hover={hovered} />
+        <FeatureIcon hue="accent" surface="tinted"><RocketIcon hover={hovered} /></FeatureIcon>
         <span>受控联动</span>
       </div>
-      <FeatureIcon icon={BellIcon} hue="accent" surface="tinted" trigger="hover" />
-      <FeatureIcon icon={WalletIcon} hue="accent" surface="tinted" trigger="none" />
+      <div data-kubai-trigger="" className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
+        <FeatureIcon hue="accent" surface="tinted"><BellIcon trigger="parent" /></FeatureIcon>
+        <span>悬停整行触发</span>
+      </div>
+      <FeatureIcon hue="accent" surface="tinted"><WalletIcon trigger="none" /></FeatureIcon>
     </div>
   )
 }`,
@@ -2036,7 +2042,7 @@ export function Example() {
     hero: {
       render: () => (
         <EmptyState>
-          <EmptyStateIcon icon={FolderIcon} />
+          <EmptyStateIcon><FolderIcon /></EmptyStateIcon>
           <EmptyStateTitle>还没有文件</EmptyStateTitle>
           <EmptyStateDescription>上传设计稿或新建文件夹开始整理</EmptyStateDescription>
           <EmptyStateActions>
@@ -2058,7 +2064,7 @@ import {
 export function Example() {
   return (
     <EmptyState>
-      <EmptyStateIcon icon={FolderIcon} />
+      <EmptyStateIcon><FolderIcon /></EmptyStateIcon>
       <EmptyStateTitle>还没有文件</EmptyStateTitle>
       <EmptyStateDescription>上传设计稿或新建文件夹开始整理</EmptyStateDescription>
       <EmptyStateActions>
@@ -2076,7 +2082,7 @@ export function Example() {
         description: 'size="sm" 适合卡片或表格内；surface="soft" 带柔灰底面。',
         render: () => (
           <EmptyState size="sm" surface="soft" className="max-w-sm">
-            <EmptyStateIcon icon={SparklesIcon} />
+            <EmptyStateIcon><SparklesIcon /></EmptyStateIcon>
             <EmptyStateTitle>没有匹配的结果</EmptyStateTitle>
             <EmptyStateDescription>换个关键词试试</EmptyStateDescription>
           </EmptyState>
@@ -2092,7 +2098,7 @@ import {
 export function Example() {
   return (
     <EmptyState size="sm" surface="soft">
-      <EmptyStateIcon icon={SparklesIcon} />
+      <EmptyStateIcon><SparklesIcon /></EmptyStateIcon>
       <EmptyStateTitle>没有匹配的结果</EmptyStateTitle>
       <EmptyStateDescription>换个关键词试试</EmptyStateDescription>
     </EmptyState>
@@ -2102,17 +2108,17 @@ export function Example() {
       {
         id: 'large-and-default-icon',
         title: '整页尺寸与自定义图标',
-        description: 'size="lg" 用于整页空状态；EmptyStateIcon 不传 icon 时显示默认收件箱图标，也可直接传 children。',
+        description: 'size="lg" 用于整页空状态；EmptyStateIcon 留空时显示收件箱图标。',
         render: () => (
           <div className="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
             <EmptyState size="lg" surface="soft">
-              <EmptyStateIcon hue="mint" surface="circle" />
+              <EmptyStateIcon hue="mint" className="rounded-full" />
               <EmptyStateTitle>收件箱已清空</EmptyStateTitle>
               <EmptyStateDescription>所有待审批工单均已处理完成</EmptyStateDescription>
             </EmptyState>
             <EmptyState size="md" surface="soft">
               <EmptyStateIcon>
-                <Bell size={22} weight="duotone" />
+                <Bell weight="duotone" />
               </EmptyStateIcon>
               <EmptyStateTitle>暂无告警记录</EmptyStateTitle>
               <EmptyStateDescription>过去 24 小时内各节点运行平稳</EmptyStateDescription>
@@ -2131,13 +2137,13 @@ export function Example() {
   return (
     <div className="grid grid-cols-2 gap-4">
       <EmptyState size="lg" surface="soft">
-        <EmptyStateIcon hue="mint" surface="circle" />
+        <EmptyStateIcon hue="mint" className="rounded-full" />
         <EmptyStateTitle>收件箱已清空</EmptyStateTitle>
         <EmptyStateDescription>所有待审批工单均已处理完成</EmptyStateDescription>
       </EmptyState>
       <EmptyState size="md" surface="soft">
         <EmptyStateIcon>
-          <Bell size={22} weight="duotone" />
+          <Bell weight="duotone" />
         </EmptyStateIcon>
         <EmptyStateTitle>暂无告警记录</EmptyStateTitle>
         <EmptyStateDescription>过去 24 小时内各节点运行平稳</EmptyStateDescription>
@@ -2153,7 +2159,7 @@ export function Example() {
         render: () => (
           <Tile tone="ink" className="w-full max-w-sm">
             <EmptyState size="sm">
-              <EmptyStateIcon icon={DatabaseIcon} surface="soft" />
+              <EmptyStateIcon surface="soft"><DatabaseIcon /></EmptyStateIcon>
               <EmptyStateTitle>尚未接入数据源</EmptyStateTitle>
               <EmptyStateDescription>连接集群后将在此展示实时指标</EmptyStateDescription>
             </EmptyState>
@@ -2172,7 +2178,7 @@ export function Example() {
   return (
     <Tile tone="ink" className="max-w-sm">
       <EmptyState size="sm">
-        <EmptyStateIcon icon={DatabaseIcon} surface="soft" />
+        <EmptyStateIcon surface="soft"><DatabaseIcon /></EmptyStateIcon>
         <EmptyStateTitle>尚未接入数据源</EmptyStateTitle>
         <EmptyStateDescription>连接集群后将在此展示实时指标</EmptyStateDescription>
       </EmptyState>

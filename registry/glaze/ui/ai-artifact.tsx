@@ -1,7 +1,12 @@
 import * as React from 'react'
 import { ArrowCounterClockwise, FileCode, FlagBanner } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { SegmentedControl } from '@/components/ui/segmented-control'
+import {
+  SegmentedControl,
+  type SegmentedControlChangeEventDetails,
+  type SegmentedControlProps,
+} from '@/components/ui/segmented-control'
+import { useControllableState } from '@/lib/controllable'
 import type { Hue } from '@/lib/tokens'
 import { PRESS_CLASS } from '@/lib/motion'
 
@@ -12,13 +17,13 @@ export interface AiArtifactProps extends React.ComponentProps<'div'> {
   /** Current view (controlled) */
   view?: AiArtifactView
   defaultView?: AiArtifactView
-  onViewChange?: (view: AiArtifactView) => void
+  onViewChange?: (view: AiArtifactView, eventDetails: SegmentedControlChangeEventDetails) => void
 }
 
 interface AiArtifactContextValue {
   hue: Hue
   view: AiArtifactView
-  setView: (view: AiArtifactView) => void
+  setView: (view: AiArtifactView, eventDetails: SegmentedControlChangeEventDetails) => void
 }
 
 const AiArtifactContext = React.createContext<AiArtifactContextValue>({
@@ -61,15 +66,7 @@ export function AiArtifact({
   className,
   ...props
 }: AiArtifactProps) {
-  const [uncontrolledView, setUncontrolledView] = React.useState<AiArtifactView>(defaultView)
-  const view = controlledView ?? uncontrolledView
-  const setView = React.useCallback(
-    (next: AiArtifactView) => {
-      if (controlledView === undefined) setUncontrolledView(next)
-      onViewChange?.(next)
-    },
-    [controlledView, onViewChange],
-  )
+  const [view, setView] = useControllableState(controlledView, defaultView, onViewChange)
   const value = React.useMemo(() => ({ hue, view, setView }), [hue, view, setView])
 
   return (
@@ -174,19 +171,23 @@ export function AiArtifactActions({ className, ...props }: React.ComponentProps<
   )
 }
 
-/** Preview / source toggle. */
-export function AiArtifactViewToggle({ className }: { className?: string }) {
+export interface AiArtifactViewToggleProps
+  extends Omit<SegmentedControlProps<AiArtifactView>, 'value' | 'defaultValue' | 'onValueChange'> {}
+
+/** Preview / source toggle. `options` replaces the labels. */
+export function AiArtifactViewToggle(props: AiArtifactViewToggleProps) {
   const { view, setView } = React.useContext(AiArtifactContext)
   return (
     <SegmentedControl
       size="sm"
-      value={view}
-      onValueChange={setView}
-      className={className}
+      aria-label="视图"
       options={[
         { value: 'preview', label: '预览' },
         { value: 'code', label: '源码' },
       ]}
+      {...props}
+      value={view}
+      onValueChange={setView}
     />
   )
 }
@@ -208,21 +209,8 @@ export function AiArtifactContent({ view, className, ...props }: AiArtifactConte
   )
 }
 
-export interface AiCheckpointProps extends React.ComponentProps<'div'> {
-  label?: string
-  timestamp?: string
-  onRestore?: () => void
-  restoreLabel?: string
-}
-
-export function AiCheckpoint({
-  label = '检查点已保存',
-  timestamp,
-  onRestore,
-  restoreLabel = '恢复到这里',
-  className,
-  ...props
-}: AiCheckpointProps) {
+/** Divider that marks a saved state. Put the label, the time and the restore button inside. */
+export function AiCheckpoint({ className, children, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="ai-checkpoint"
@@ -230,25 +218,58 @@ export function AiCheckpoint({
       {...props}
     >
       <span className="h-px flex-1 bg-glaze-n100" />
-      <div className="flex items-center gap-2 rounded-full bg-glaze-n25 py-1 pr-2 pl-3 text-xs font-medium text-glaze-n700">
+      <div className="flex items-center gap-2 rounded-full bg-glaze-n25 px-3 py-1 text-xs font-medium text-glaze-n700 has-[>[data-slot=ai-checkpoint-restore]]:pr-2">
         <FlagBanner size={14} weight="duotone" className="text-glaze-accent-700" />
-        <span>{label}</span>
-        {timestamp && <span className="font-glaze-mono text-xs text-glaze-n600">{timestamp}</span>}
-        {onRestore && (
-          <button
-            type="button"
-            onClick={onRestore}
-            className={cn(
-              'ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-xs font-medium text-glaze-n900 hover:bg-glaze-accent-100 hover:text-glaze-accent-900',
-              PRESS_CLASS,
-            )}
-          >
-            <ArrowCounterClockwise size={14} weight="bold" />
-            <span>{restoreLabel}</span>
-          </button>
-        )}
+        {children ?? <AiCheckpointLabel />}
       </div>
       <span className="h-px flex-1 bg-glaze-n100" />
     </div>
+  )
+}
+
+export function AiCheckpointLabel({
+  children = '检查点已保存',
+  ...props
+}: React.ComponentProps<'span'>) {
+  return (
+    <span data-slot="ai-checkpoint-label" {...props}>
+      {children}
+    </span>
+  )
+}
+
+export function AiCheckpointTime({ className, ...props }: React.ComponentProps<'time'>) {
+  return (
+    <time
+      data-slot="ai-checkpoint-time"
+      className={cn('font-normal text-glaze-n600', className)}
+      {...props}
+    />
+  )
+}
+
+export function AiCheckpointRestore({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'button'>) {
+  return (
+    <button
+      type="button"
+      data-slot="ai-checkpoint-restore"
+      className={cn(
+        'glaze-focus glaze-hit-area ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-xs font-medium text-glaze-n900 hover:bg-glaze-accent-100 hover:text-glaze-accent-900',
+        PRESS_CLASS,
+        className,
+      )}
+      {...props}
+    >
+      {children ?? (
+        <>
+          <ArrowCounterClockwise size={14} weight="bold" />
+          恢复到这里
+        </>
+      )}
+    </button>
   )
 }

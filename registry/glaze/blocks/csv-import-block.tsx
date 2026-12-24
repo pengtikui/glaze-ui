@@ -140,8 +140,8 @@ export function CsvImportBlock({
           <StatusPill status="info" size="sm">第 {step + 1} / 3 步</StatusPill>
         </div>
 
-        <Stepper activeStep={step}>
-          <StepperItem step={0}>
+        <Stepper value={step}>
+          <StepperItem value={0}>
             <StepperIndicator />
             <StepperSeparator />
             <StepperContent>
@@ -149,7 +149,7 @@ export function CsvImportBlock({
               <StepperDescription>选择 CSV 表格</StepperDescription>
             </StepperContent>
           </StepperItem>
-          <StepperItem step={1}>
+          <StepperItem value={1}>
             <StepperIndicator />
             <StepperSeparator />
             <StepperContent>
@@ -157,7 +157,7 @@ export function CsvImportBlock({
               <StepperDescription>对齐表头列</StepperDescription>
             </StepperContent>
           </StepperItem>
-          <StepperItem step={2}>
+          <StepperItem value={2}>
             <StepperIndicator />
             <StepperSeparator />
             <StepperContent>

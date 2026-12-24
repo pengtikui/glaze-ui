@@ -11,7 +11,7 @@ npx shadcn@latest add @glaze/ai-code-block
 - **Registry JSON**: `/r/ai-code-block.json`
 - **Import Path**: `@/components/ui/ai-code-block`
 - **Exports**: `AiCodeBlock`, `AiCodeBlockHeader`, `AiCodeBlockTitle`, `AiCodeBlockActions`, `AiCodeBlockWrapButton`, `AiCodeBlockCopyButton`, `AiCodeBlockContent`, `AiTerminal`
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
+- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
 - **Registry Dependencies**: `@glaze/copy-button`, `@glaze/motion`, `@glaze/status-pill`, `@glaze/style`
 
 ## When to Use & Alternatives
@@ -114,6 +114,7 @@ Extends: `Omit<React.ComponentProps<'div'>, 'children'>`
 
 ```tsx
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { Code, TerminalWindow, TextAlignLeft } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { CopyButton, type CopyButtonProps } from '@/components/ui/copy-button'
@@ -246,7 +247,6 @@ export function AiCodeBlockActions({ className, ...props }: React.ComponentProps
 /** Toggles wrapping of long lines. */
 export function AiCodeBlockWrapButton({
   className,
-  onClick,
   ...props
 }: React.ComponentProps<'button'>) {
   const { isDark, wrap, setWrap } = React.useContext(AiCodeBlockContext)
@@ -256,10 +256,6 @@ export function AiCodeBlockWrapButton({
       type="button"
       aria-label="切换自动换行"
       aria-pressed={wrap}
-      onClick={(e) => {
-        setWrap((w) => !w)
-        onClick?.(e)
-      }}
       className={cn(
         'inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-medium outline-none',
         PRESS_CLASS,
@@ -272,7 +268,7 @@ export function AiCodeBlockWrapButton({
             : 'text-glaze-n600 hover:bg-glaze-raised',
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>({ onClick: () => setWrap((w) => !w) }, props)}
     >
       <TextAlignLeft size={14} weight="bold" />
       <span className="hidden sm:inline">{wrap ? '不换行' : '换行'}</span>

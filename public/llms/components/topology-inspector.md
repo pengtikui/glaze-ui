@@ -392,7 +392,7 @@ function EdgeView({
       <TopologyInspectorHeader>
         <div className="flex min-w-0 items-center gap-3">
           <ItemIcon hue={hue} size="md">
-            <FlowArrow size={18} weight="duotone" />
+            <FlowArrow weight="duotone" />
           </ItemIcon>
           <div className="min-w-0">
             <TopologyInspectorTitle>{d?.label ?? '网络链路'}</TopologyInspectorTitle>
@@ -628,7 +628,7 @@ function NodeView({
       <TopologyInspectorHeader>
         <div className="flex min-w-0 items-center gap-3">
           <ItemIcon hue={hue} size="md">
-            {d.icon ?? <TopologyKindIcon kind={kind} size={18} />}
+            {d.icon ?? <TopologyKindIcon kind={kind} />}
           </ItemIcon>
           <div className="min-w-0">
             <TopologyInspectorTitle>{d.label}</TopologyInspectorTitle>

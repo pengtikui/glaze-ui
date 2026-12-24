@@ -1,10 +1,14 @@
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { Monitor, Moon, Sun } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { createChangeEventDetails, type ChangeEventDetails } from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
 import { useTheme, type ThemePreference } from '@/lib/theme'
+
+export type ThemeToggleChangeEventDetails = ChangeEventDetails<'none' | 'trigger-press'>
 
 export interface ThemeToggleProps
   extends Omit<React.HTMLAttributes<HTMLElement>, 'onChange' | 'defaultValue'> {
@@ -13,8 +17,9 @@ export interface ThemeToggleProps
   size?: 'sm' | 'md'
   /** Shows text next to the icons in the segmented style */
   showLabels?: boolean
-  /** Called after switching */
-  onThemeChange?: (theme: ThemePreference) => void
+  /** Called on every switch; cancel it to keep the current theme */
+  onThemeChange?: (theme: ThemePreference, eventDetails: ThemeToggleChangeEventDetails) => void
+  ref?: React.Ref<HTMLElement>
 }
 
 const OPTIONS: { value: ThemePreference; label: string; Icon: typeof Sun }[] = [
@@ -41,9 +46,9 @@ export function ThemeToggle({
   const [mounted, setMounted] = React.useState(false)
   React.useEffect(() => setMounted(true), [])
 
-  const change = (next: ThemePreference) => {
-    setTheme(next)
-    onThemeChange?.(next)
+  const change = (next: ThemePreference, eventDetails: ThemeToggleChangeEventDetails) => {
+    onThemeChange?.(next, eventDetails)
+    if (!eventDetails.isCanceled) setTheme(next)
   }
 
   if (variant === 'segmented') {
@@ -52,14 +57,14 @@ export function ThemeToggle({
         data-slot="theme-toggle"
         aria-label="主题"
         value={mounted ? theme : null}
-        onValueChange={(next) => {
-          if (next) change(next)
+        onValueChange={(next, eventDetails) => {
+          if (next) change(next as ThemePreference, eventDetails)
         }}
         className={cn(
           'inline-flex shrink-0 items-center gap-0.5 rounded-full bg-glaze-n50 p-1',
           className,
         )}
-        {...props}
+        {...(props as React.ComponentProps<'div'>)}
       >
         {OPTIONS.map(({ value, label, Icon }) => {
           const active = mounted && theme === value
@@ -110,7 +115,6 @@ export function ThemeToggle({
       type="button"
       aria-label={label}
       title={label}
-      onClick={() => change(nextTheme)}
       className={cn(
         'glaze-hit-area relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n900 outline-none select-none hover:bg-glaze-n100',
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
@@ -118,7 +122,10 @@ export function ThemeToggle({
         size === 'sm' ? 'h-8 w-8' : 'h-10 w-10',
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>(
+        { onClick: (event) => change(nextTheme, createChangeEventDetails('trigger-press', event)) },
+        props as React.ComponentProps<'button'>,
+      )}
     >
       <Sun
         size={size === 'sm' ? 15 : 17}

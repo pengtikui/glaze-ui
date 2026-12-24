@@ -47,68 +47,19 @@ export function EmptyState({
   )
 }
 
-export interface EmptyStateIconProps extends React.ComponentProps<'div'> {
-  /** Kubai icon component or a single-color icon element; uses the default icon when omitted and there are no children */
-  icon?: FeatureIconProps['icon']
-  /** Icon color */
-  hue?: Hue
-  /** Backplate style */
-  surface?: FeatureIconProps['surface']
+const ICON_SIZE: Record<EmptyStateSize, FeatureIconSize> = {
+  sm: 'lg',
+  md: 'xl',
+  lg: '2xl',
 }
 
-const FEATURE_ICON_SIZE: Record<EmptyStateSize, FeatureIconSize> = {
-  sm: 'md',
-  md: 'lg',
-  lg: 'xl',
-}
-
-const CUSTOM_ICON_BOX: Record<EmptyStateSize, string> = {
-  sm: 'h-10 w-10 rounded-full',
-  md: 'h-12 w-12 rounded-inner',
-  lg: 'h-14 w-14 rounded-inner',
-}
-
-export function EmptyStateIcon({
-  icon,
-  hue = 'accent',
-  surface = 'tinted',
-  className,
-  children,
-  ...props
-}: EmptyStateIconProps) {
+/** FeatureIcon sized by the empty state; shows an inbox when there are no children. */
+export function EmptyStateIcon({ surface = 'tinted', children, ...props }: FeatureIconProps) {
   const size = React.useContext(EmptyStateContext)
-
-  if (children) {
-    const palette = HUE_PALETTES[hue]
-    return (
-      <div
-        data-slot="empty-state-icon"
-        className={cn(
-          'inline-flex shrink-0 items-center justify-center',
-          CUSTOM_ICON_BOX[size],
-          className,
-        )}
-        style={{ backgroundColor: palette[100], color: palette[700] }}
-        {...props}
-      >
-        {children}
-      </div>
-    )
-  }
-
   return (
-    <div
-      data-slot="empty-state-icon"
-      className={cn('inline-flex shrink-0 items-center justify-center', className)}
-      {...props}
-    >
-      <FeatureIcon
-        icon={icon ?? InboxIcon}
-        hue={hue}
-        surface={surface}
-        size={FEATURE_ICON_SIZE[size]}
-      />
-    </div>
+    <FeatureIcon data-slot="empty-state-icon" surface={surface} size={ICON_SIZE[size]} {...props}>
+      {children ?? <InboxIcon />}
+    </FeatureIcon>
   )
 }
 

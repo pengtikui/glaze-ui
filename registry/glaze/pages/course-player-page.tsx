@@ -8,7 +8,7 @@ import { LifeCourseOutlineBlock, type CourseChapter } from '@/components/blocks/
 import { QuizCard } from '@/components/cards/quiz-card'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { FeatureIcon, type FeatureIconProps } from '@/components/ui/feature-icon'
+import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tabs, TabsContent, TabsIndicator, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { Tile } from '@/components/ui/tile'
@@ -71,10 +71,10 @@ const QUESTIONS: { id: string; author: string; initials: string; hue: Hue; text:
   },
 ]
 
-const FILES: { name: string; size: string; icon: FeatureIconProps['icon']; hue: Hue }[] = [
-  { name: '第二章讲义.pdf', size: '4.2 MB', icon: FilePdfIcon, hue: 'coral' },
-  { name: '练习原图 20 张.zip', size: '86 MB', icon: ImagesIcon, hue: 'sky' },
-  { name: '拍摄清单.xlsx', size: '38 KB', icon: ListChecksIcon, hue: 'mint' },
+const FILES: { name: string; size: string; icon: React.ReactNode; hue: Hue }[] = [
+  { name: '第二章讲义.pdf', size: '4.2 MB', icon: <FilePdfIcon />, hue: 'coral' },
+  { name: '练习原图 20 张.zip', size: '86 MB', icon: <ImagesIcon />, hue: 'sky' },
+  { name: '拍摄清单.xlsx', size: '38 KB', icon: <ListChecksIcon />, hue: 'mint' },
 ]
 
 const QUIZ = [
@@ -115,7 +115,7 @@ export function CoursePlayerPage() {
       <LifeCourseOutlineBlock
         title="目录"
         subtitle="程野 · 9 节课"
-        icon={CameraIcon}
+        icon={<CameraIcon />}
         chapters={CHAPTERS}
         defaultCompleted={['e1', 'e2', 'e3', 'c1']}
         onLessonSelect={(id) => {
@@ -213,7 +213,7 @@ export function CoursePlayerPage() {
               <ul className="m-0 flex list-none flex-col gap-4 p-0">
                 {FILES.map((file) => (
                   <li key={file.name} className="flex items-center gap-3.5">
-                    <FeatureIcon icon={file.icon} hue={file.hue} surface="tinted" />
+                    <FeatureIcon hue={file.hue} surface="tinted">{file.icon}</FeatureIcon>
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate text-sm font-medium">{file.name}</span>
                       <span className="text-xs text-glaze-n600">{file.size}</span>

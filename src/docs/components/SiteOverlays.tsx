@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { CommandDialog, type CommandDialogProps } from '@/components/ui/command'
-import { CommandDialog as CommandDialogEn } from '@/components/ui/command.en'
+import { CommandDialogContent, type CommandDialogContentProps } from '@/components/ui/command'
+import { CommandDialogContent as CommandDialogContentEn } from '@/components/ui/command.en'
 import { DialogContent, type DialogContentProps } from '@/components/ui/dialog'
 import { DialogContent as DialogContentEn } from '@/components/ui/dialog.en'
 import { DrawerContent, type DrawerContentProps } from '@/components/ui/drawer'
@@ -21,6 +21,10 @@ export function SiteDrawerContent(props: DrawerContentProps) {
   return useLocale() === 'en' ? <DrawerContentEn {...props} /> : <DrawerContent {...props} />
 }
 
-export function SiteCommandDialog(props: CommandDialogProps) {
-  return useLocale() === 'en' ? <CommandDialogEn {...props} /> : <CommandDialog {...props} />
+export function SiteCommandDialogContent(props: CommandDialogContentProps) {
+  return useLocale() === 'en' ? (
+    <CommandDialogContentEn {...props} />
+  ) : (
+    <CommandDialogContent {...props} />
+  )
 }

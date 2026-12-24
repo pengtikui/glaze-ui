@@ -218,15 +218,15 @@ export function SqlConsolePage() {
             ))}
           </SelectContent>
         </Select>
-        <TreeView aria-label="数据表" defaultExpandedIds={['daily_sales']} className="min-h-0 overflow-y-auto bg-transparent p-0">
+        <TreeView aria-label="数据表" defaultExpanded={['daily_sales']} className="min-h-0 overflow-y-auto bg-transparent p-0">
           {TABLES.map((table) => (
-            <TreeViewItem key={table.name} id={table.name} branch>
+            <TreeViewItem key={table.name} value={table.name} branch>
               <TreeViewItemTrigger icon={<TableIcon size={16} />} onDoubleClick={() => load(`select *\nfrom ${table.name}\nlimit 100`)}>
                 <span className="font-glaze-mono text-sm">{table.name}</span>
               </TreeViewItemTrigger>
               <TreeViewItemContent>
                 {table.columns.map((column) => (
-                  <TreeViewItem key={column.name} id={`${table.name}.${column.name}`}>
+                  <TreeViewItem key={column.name} value={`${table.name}.${column.name}`}>
                     <TreeViewItemTrigger icon={COLUMN_ICONS[column.type]}>
                       <span className="flex min-w-0 flex-1 justify-between gap-2 font-glaze-mono text-xs">
                         <span className="truncate">{column.name}</span>

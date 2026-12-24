@@ -4,6 +4,7 @@ import { Brain, Globe } from '@phosphor-icons/react'
 import {
   AiModelSelector,
   AiModelSelectorContent,
+  AiModelSelectorGroup,
   AiModelSelectorItem,
   AiModelSelectorLabel,
   AiModelSelectorTrigger,
@@ -86,10 +87,12 @@ export function AiPromptBarCard({
             <AiModelSelector value={model} onValueChange={setModel}>
               <AiModelSelectorTrigger hue={currentModel?.hue} surface={theme.id === 'white' ? 'white' : 'soft'}>{currentModel?.name}</AiModelSelectorTrigger>
               <AiModelSelectorContent>
-                <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
-                {models.map((m) => (
-                  <AiModelSelectorItem key={m.id} model={m} />
-                ))}
+                <AiModelSelectorGroup>
+                  <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
+                  {models.map((m) => (
+                    <AiModelSelectorItem key={m.id} model={m} />
+                  ))}
+                </AiModelSelectorGroup>
               </AiModelSelectorContent>
             </AiModelSelector>
             <AiPromptInputAction

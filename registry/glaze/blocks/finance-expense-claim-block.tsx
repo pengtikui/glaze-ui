@@ -210,9 +210,9 @@ export function FinanceExpenseClaimBlock({
             </FileUploadList>
           </FileUpload>
         </Field>
-        <Stepper activeStep={submitted ? 1 : 0} hue="accent">
+        <Stepper value={submitted ? 1 : 0} hue="accent">
           {['提交', ...approvers].map((step, index, steps) => (
-            <StepperItem key={step} step={index}>
+            <StepperItem key={step} value={index}>
               {index < steps.length - 1 && <StepperSeparator />}
               <StepperIndicator />
               <StepperTitle>{step}</StepperTitle>

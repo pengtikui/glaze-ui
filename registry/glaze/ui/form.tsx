@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import {
   createFormHook,
   createFormHookContexts,
@@ -617,7 +618,6 @@ function FormResetBound({
   disableWhenPristine = false,
   variant = 'secondary',
   disabled,
-  onClick,
   ...props
 }: FormResetProps & { form: AnyFormApi }) {
   const isDirty = useStore(form.store, (state) => state.isDirty)
@@ -629,11 +629,7 @@ function FormResetBound({
       type="button"
       variant={variant}
       disabled={isDisabled}
-      onClick={(event) => {
-        form.reset()
-        onClick?.(event)
-      }}
-      {...props}
+      {...mergeProps<typeof Button>({ onClick: () => form.reset() }, props)}
     />
   )
 }

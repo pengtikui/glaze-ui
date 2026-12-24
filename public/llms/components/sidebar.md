@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/sidebar
 - **Import Path**: `@/components/ui/sidebar`
 - **Exports**: `useSidebar`, `SidebarProvider`, `Sidebar`, `SidebarInset`, `SidebarTrigger`, `SidebarRail`, `SidebarHeader`, `SidebarFooter`, `SidebarContent`, `SidebarSeparator`, `SidebarGroup`, `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarGroupContent`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton`, `SidebarMenuAction`, `SidebarMenuBadge`, `SidebarMenuSub`, `SidebarMenuSubItem`, `SidebarMenuSubButton`, `SidebarMenuCollapsible`, `SidebarMenuCollapsibleTrigger`, `SidebarMenuCollapsibleContent`, `SidebarMenuSkeleton`
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/button`, `@glaze/motion`, `@glaze/popover`, `@glaze/skeleton`, `@glaze/style`, `@glaze/tooltip`
+- **Registry Dependencies**: `@glaze/button`, `@glaze/controllable`, `@glaze/motion`, `@glaze/popover`, `@glaze/skeleton`, `@glaze/style`, `@glaze/tooltip`
 
 ## When to Use & Alternatives
 
@@ -44,9 +44,9 @@ Extends: `React.ComponentProps<'div'>`
 | --- | --- | --- | --- |
 | `defaultOpen?` | `boolean` | `true` | Initial expanded state when uncontrolled |
 | `open?` | `boolean` | — | Whether it is expanded on desktop |
-| `onOpenChange?` | `(open: boolean) => void` | — | — |
+| `onOpenChange?` | `(open: boolean, eventDetails: SidebarOpenChangeEventDetails) => void` | — | — |
 | `openMobile?` | `boolean` | — | Whether the mobile drawer is open |
-| `onOpenMobileChange?` | `(open: boolean) => void` | — | — |
+| `onOpenMobileChange?` | `(open: boolean, eventDetails: SidebarOpenChangeEventDetails) => void` | — | — |
 | `variant?` | `SidebarVariant` | `'floating'` | Appearance, shared by Sidebar and SidebarInset |
 | `shortcut?` | `string \| false` | `'b'` | Shortcut letter paired with ⌘ or Ctrl. Disabled when false or when contained is enabled |
 | `contained?` | `boolean` | `false` | Placed in a bounded container (e.g. a docs preview) instead of filling the viewport |
@@ -219,13 +219,13 @@ Extends: `React.ComponentProps<'div'>`
 | --- | --- | --- |
 | `state` | `SidebarState` | Yes |
 | `open` | `boolean` | Yes |
-| `setOpen` | `(open: boolean \| ((prev: boolean) => boolean)) => void` | Yes |
+| `setOpen` | `SetSidebarOpen` | Yes |
 | `openMobile` | `boolean` | Yes |
-| `setOpenMobile` | `(open: boolean \| ((prev: boolean) => boolean)) => void` | Yes |
+| `setOpenMobile` | `SetSidebarOpen` | Yes |
 | `isMobile` | `boolean` | Yes |
 | `contained` | `boolean` | Yes |
 | `variant` | `SidebarVariant` | Yes |
-| `toggleSidebar` | `() => void` | Yes |
+| `toggleSidebar` | `(event?: Event \| React.SyntheticEvent) => void` | Yes |
 
 ### Data Attributes (Base UI State)
 
@@ -249,6 +249,7 @@ Extends: `React.ComponentProps<'div'>`
 import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import { CaretDown, List, SidebarSimple } from '@phosphor-icons/react'
 import { cn } from 'cn'
@@ -256,17 +257,28 @@ import { Button, type ButtonProps } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import {
+  createChangeEventDetails,
+  createPressEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
+
+/** `trigger-press` from SidebarTrigger and SidebarRail, `keyboard` from the shortcut, `none` from code */
+export type SidebarOpenChangeEventDetails =
+  | ChangeEventDetails<'trigger-press' | 'keyboard' | 'none'>
+  | BaseDrawer.Root.ChangeEventDetails
 
 export interface SidebarProviderProps extends React.ComponentProps<'div'> {
   /** Initial expanded state when uncontrolled */
   defaultOpen?: boolean
   /** Whether it is expanded on desktop */
   open?: boolean
-  onOpenChange?: (open: boolean) => void
+  onOpenChange?: (open: boolean, eventDetails: SidebarOpenChangeEventDetails) => void
   /** Whether the mobile drawer is open */
   openMobile?: boolean
-  onOpenMobileChange?: (open: boolean) => void
+  onOpenMobileChange?: (open: boolean, eventDetails: SidebarOpenChangeEventDetails) => void
   /** Appearance, shared by Sidebar and SidebarInset */
   variant?: SidebarVariant
   /** Shortcut letter paired with ⌘ or Ctrl. Disabled when false or when contained is enabled */
@@ -282,19 +294,24 @@ export type SidebarSide = 'left' | 'right'
 
 const MOBILE_MEDIA_QUERY = '(max-width: 1023px)'
 
+type SetSidebarOpen = (
+  open: boolean | ((prev: boolean) => boolean),
+  eventDetails?: SidebarOpenChangeEventDetails,
+) => void
+
 export interface SidebarContextValue {
   /** Expands or collapses on desktop */
   state: SidebarState
   open: boolean
-  setOpen: (open: boolean | ((prev: boolean) => boolean)) => void
+  setOpen: SetSidebarOpen
   openMobile: boolean
-  setOpenMobile: (open: boolean | ((prev: boolean) => boolean)) => void
+  setOpenMobile: SetSidebarOpen
   /** Viewport narrower than 1024px */
   isMobile: boolean
   contained: boolean
   variant: SidebarVariant
-  /** Toggles expansion on desktop, the drawer on mobile */
-  toggleSidebar: () => void
+  /** Toggles expansion on desktop, the drawer on mobile. Works as an `onClick` handler */
+  toggleSidebar: (event?: Event | React.SyntheticEvent) => void
 }
 
 const SidebarContext = React.createContext<SidebarContextValue | null>(null)
@@ -329,9 +346,9 @@ function useIconRail() {
 export function SidebarProvider({
   defaultOpen = true,
   open: openProp,
-  onOpenChange: setOpenProp,
+  onOpenChange,
   openMobile: openMobileProp,
-  onOpenMobileChange: setOpenMobileProp,
+  onOpenMobileChange,
   variant = 'floating',
   shortcut = 'b',
   contained = false,
@@ -340,8 +357,8 @@ export function SidebarProvider({
   ...props
 }: SidebarProviderProps) {
   const [isMobile, setIsMobile] = React.useState(false)
-  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
-  const [internalOpenMobile, setInternalOpenMobile] = React.useState(false)
+  const [open, changeOpen] = useControllableState(openProp, defaultOpen, onOpenChange)
+  const [openMobile, changeOpenMobile] = useControllableState(openMobileProp, false, onOpenMobileChange)
 
   React.useEffect(() => {
     if (contained || typeof window === 'undefined') return
@@ -352,39 +369,27 @@ export function SidebarProvider({
     return () => mql.removeEventListener('change', update)
   }, [contained])
 
-  const open = openProp ?? internalOpen
-  const setOpen = React.useCallback(
-    (value: boolean | ((prev: boolean) => boolean)) => {
-      const next = typeof value === 'function' ? value(open) : value
-      if (setOpenProp) {
-        setOpenProp(next)
-      } else {
-        setInternalOpen(next)
-      }
+  const setOpen = React.useCallback<SetSidebarOpen>(
+    (next, eventDetails = createChangeEventDetails('none')) => {
+      changeOpen(typeof next === 'function' ? next(open) : next, eventDetails)
     },
-    [open, setOpenProp],
+    [open, changeOpen],
   )
 
-  const openMobile = openMobileProp ?? internalOpenMobile
-  const setOpenMobile = React.useCallback(
-    (value: boolean | ((prev: boolean) => boolean)) => {
-      const next = typeof value === 'function' ? value(openMobile) : value
-      if (setOpenMobileProp) {
-        setOpenMobileProp(next)
-      } else {
-        setInternalOpenMobile(next)
-      }
+  const setOpenMobile = React.useCallback<SetSidebarOpen>(
+    (next, eventDetails = createChangeEventDetails('none')) => {
+      changeOpenMobile(typeof next === 'function' ? next(openMobile) : next, eventDetails)
     },
-    [openMobile, setOpenMobileProp],
+    [openMobile, changeOpenMobile],
   )
 
-  const toggleSidebar = React.useCallback(() => {
-    if (isMobile) {
-      setOpenMobile((prev) => !prev)
-    } else {
-      setOpen((prev) => !prev)
-    }
-  }, [isMobile, setOpen, setOpenMobile])
+  const toggleSidebar = React.useCallback<SidebarContextValue['toggleSidebar']>(
+    (event) => {
+      const set = isMobile ? setOpenMobile : setOpen
+      set((prev) => !prev, createPressEventDetails(event))
+    },
+    [isMobile, setOpen, setOpenMobile],
+  )
 
   // ⌘B / Ctrl+B; off when contained so multiple examples on one page don't trigger each other
   React.useEffect(() => {
@@ -392,7 +397,7 @@ export function SidebarProvider({
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === shortcut.toLowerCase()) {
         e.preventDefault()
-        toggleSidebar()
+        toggleSidebar(e)
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -562,7 +567,6 @@ export function SidebarTrigger({
   variant,
   size = 'icon',
   className,
-  onClick,
   children,
   ...props
 }: ButtonProps) {
@@ -577,12 +581,8 @@ export function SidebarTrigger({
       variant={variant ?? (isMobile ? 'secondary' : 'ghost')}
       size={size}
       aria-label={label}
-      onClick={(e) => {
-        onClick?.(e)
-        toggleSidebar()
-      }}
       className={cn('h-9.5 w-9.5', className)}
-      {...props}
+      {...mergeProps<typeof Button>({ onClick: toggleSidebar }, props)}
     >
       {children ??
         (isMobile ? (
@@ -613,13 +613,12 @@ export function SidebarRail({ className, ...props }: React.ComponentProps<'butto
       aria-label={state === 'collapsed' ? '展开侧边栏' : '收起侧边栏'}
       title={state === 'collapsed' ? '展开侧边栏' : '收起侧边栏'}
       tabIndex={-1}
-      onClick={toggleSidebar}
       className={cn(
         'group/rail absolute inset-y-4 right-0 z-20 hidden w-3 cursor-ew-resize items-center justify-center outline-none lg:flex',
         'group-data-[side=right]/sidebar:right-auto group-data-[side=right]/sidebar:left-0',
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>({ onClick: toggleSidebar }, props)}
     >
       <span className="h-12 w-1 rounded-full bg-transparent transition-colors duration-150 group-hover/rail:bg-glaze-n300" />
     </button>

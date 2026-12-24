@@ -1,10 +1,16 @@
 import { cn } from 'cn'
 import {
   AiClarifyingQuestion,
+  AiClarifyingQuestionAnswer,
+  AiClarifyingQuestionDescription,
+  AiClarifyingQuestionEdit,
+  AiClarifyingQuestionForm,
   AiClarifyingQuestionHeader,
   AiClarifyingQuestionInput,
   AiClarifyingQuestionOption,
   AiClarifyingQuestionOptions,
+  AiClarifyingQuestionSubmit,
+  AiClarifyingQuestionTitle,
 } from '@/components/ui/ai-clarifying-question'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
@@ -64,7 +70,14 @@ export function AiClarifyCard({
         onValueChange={onValueChange}
         className="flex-1"
       >
-        <AiClarifyingQuestionHeader title={title} description={description} />
+        <AiClarifyingQuestionHeader>
+          <AiClarifyingQuestionTitle>{title}</AiClarifyingQuestionTitle>
+          {description && (
+            <AiClarifyingQuestionDescription>{description}</AiClarifyingQuestionDescription>
+          )}
+          <AiClarifyingQuestionAnswer />
+          <AiClarifyingQuestionEdit />
+        </AiClarifyingQuestionHeader>
         <AiClarifyingQuestionOptions>
           {options.map((opt) => (
             <AiClarifyingQuestionOption
@@ -75,7 +88,12 @@ export function AiClarifyCard({
             />
           ))}
         </AiClarifyingQuestionOptions>
-        {allowCustomInput && <AiClarifyingQuestionInput placeholder={placeholder} />}
+        {allowCustomInput && (
+          <AiClarifyingQuestionForm>
+            <AiClarifyingQuestionInput placeholder={placeholder} />
+            <AiClarifyingQuestionSubmit />
+          </AiClarifyingQuestionForm>
+        )}
       </AiClarifyingQuestion>
     </Tile>
   )

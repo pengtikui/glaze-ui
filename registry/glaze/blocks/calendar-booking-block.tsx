@@ -242,7 +242,7 @@ export function CalendarBookingBlock({
 
         {confirmed ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-inner glaze-glass-60 p-6 text-center">
-            <FeatureIcon icon={CalendarCheckIcon} hue="mint" surface="none" size={40} />
+            <FeatureIcon hue="mint" surface="none" size="md"><CalendarCheckIcon /></FeatureIcon>
             <div className="font-glaze-display text-[22px] leading-[28px] font-semibold text-glaze-sky-900">
               预约成功
             </div>

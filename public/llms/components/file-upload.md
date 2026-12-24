@@ -12,7 +12,7 @@ npx shadcn@latest add @glaze/file-upload
 - **Import Path**: `@/components/ui/file-upload`
 - **Exports**: `formatFileSize`, `FileUpload`, `FileUploadDropzone`, `FileUploadTrigger`, `FileUploadList`, `FileUploadItem`, `FileUploadItemPreview`, `FileUploadItemMetadata`, `FileUploadItemProgress`, `FileUploadItemDelete`, `FileUploadClear`
 - **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/button`, `@glaze/item-icon`, `@glaze/motion`, `@glaze/progress`, `@glaze/style`, `@glaze/tokens`
+- **Registry Dependencies**: `@glaze/button`, `@glaze/controllable`, `@glaze/item-icon`, `@glaze/motion`, `@glaze/progress`, `@glaze/style`, `@glaze/tokens`
 
 ## When to Use & Alternatives
 
@@ -41,14 +41,15 @@ Extends: `Omit<React.ComponentProps<'div'>, 'defaultValue'>`
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value?` | `File[]` | — | Selected files (controlled) |
-| `defaultValue?` | `File[]` | `[]` | Default selected files (uncontrolled) |
-| `onValueChange?` | `(files: File[]) => void` | — | Called when the file list changes |
+| `defaultValue?` | `File[]` | `NO_FILES` | Default selected files (uncontrolled) |
+| `onValueChange?` | `(files: File[], eventDetails: FileUploadChangeEventDetails) => void` | — | Called when the file list changes |
 | `onFilesAccept?` | `(files: File[]) => void` | — | Fired when a new file passes validation |
 | `onFilesReject?` | `(rejections: FileRejection[]) => void` | — | Fired when a file fails validation |
 | `accept?` | `string` | — | Accepted file types, same as input[accept] |
 | `multiple?` | `boolean` | `true` | Allows selecting multiple files |
 | `maxFiles?` | `number` | — | Max number of files |
 | `maxSize?` | `number` | — | Max bytes per file |
+| `name?` | `string` | — | Submits the files with a form under this name |
 | `disabled?` | `boolean` | `false` | Disables uploading |
 
 ### FileUploadDropzone
@@ -128,9 +129,9 @@ Inherits standard Base UI / HTML element props.
 | `isDragging` | `boolean` | Yes |
 | `setIsDragging` | `React.Dispatch<React.SetStateAction<boolean>>` | Yes |
 | `openPicker` | `() => void` | Yes |
-| `addFiles` | `(incoming: FileList \| File[]) => void` | Yes |
-| `removeFile` | `(file: File) => void` | Yes |
-| `clearFiles` | `() => void` | Yes |
+| `addFiles` | `(incoming: FileList \| File[], eventDetails: FileUploadChangeEventDetails) => void` | Yes |
+| `removeFile` | `(file: File, eventDetails: FileUploadChangeEventDetails) => void` | Yes |
+| `clearFiles` | `(eventDetails: FileUploadChangeEventDetails) => void` | Yes |
 
 #### `FileUploadItemContextValue`
 
@@ -157,6 +158,7 @@ Inherits standard Base UI / HTML element props.
 
 ```tsx
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import {
   CheckCircle,
@@ -176,6 +178,11 @@ import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { Progress } from '@/components/ui/progress'
+import {
+  createChangeEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+} from '@/lib/controllable'
 import { PRESS_CLASS } from '@/lib/motion'
 import type { Hue } from '@/lib/tokens'
 
@@ -186,13 +193,18 @@ export interface FileRejection {
   reason: FileRejectReason
 }
 
+/** `input-change` when files were chosen in the system dialog */
+export type FileUploadChangeEventDetails = ChangeEventDetails<
+  'input-change' | 'drop' | 'remove-press' | 'clear-press'
+>
+
 export interface FileUploadProps extends Omit<React.ComponentProps<'div'>, 'defaultValue'> {
   /** Selected files (controlled) */
   value?: File[]
   /** Default selected files (uncontrolled) */
   defaultValue?: File[]
   /** Called when the file list changes */
-  onValueChange?: (files: File[]) => void
+  onValueChange?: (files: File[], eventDetails: FileUploadChangeEventDetails) => void
   /** Fired when a new file passes validation */
   onFilesAccept?: (files: File[]) => void
   /** Fired when a file fails validation */
@@ -205,6 +217,8 @@ export interface FileUploadProps extends Omit<React.ComponentProps<'div'>, 'defa
   maxFiles?: number
   /** Max bytes per file */
   maxSize?: number
+  /** Submits the files with a form under this name */
+  name?: string
   /** Disables uploading */
   disabled?: boolean
 }
@@ -215,9 +229,9 @@ interface FileUploadContextValue {
   isDragging: boolean
   setIsDragging: React.Dispatch<React.SetStateAction<boolean>>
   openPicker: () => void
-  addFiles: (incoming: FileList | File[]) => void
-  removeFile: (file: File) => void
-  clearFiles: () => void
+  addFiles: (incoming: FileList | File[], eventDetails: FileUploadChangeEventDetails) => void
+  removeFile: (file: File, eventDetails: FileUploadChangeEventDetails) => void
+  clearFiles: (eventDetails: FileUploadChangeEventDetails) => void
 }
 
 const FileUploadContext = React.createContext<FileUploadContextValue | null>(null)
@@ -257,9 +271,11 @@ export function formatFileSize(bytes: number): string {
   return `${(mb / 1024).toFixed(2)} GB`
 }
 
+const NO_FILES: File[] = []
+
 export function FileUpload({
   value: controlledValue,
-  defaultValue = [],
+  defaultValue = NO_FILES,
   onValueChange,
   onFilesAccept,
   onFilesReject,
@@ -267,27 +283,18 @@ export function FileUpload({
   multiple = true,
   maxFiles,
   maxSize,
+  name,
   disabled = false,
   className,
   children,
   ...props
 }: FileUploadProps) {
-  const [uncontrolledFiles, setUncontrolledFiles] = React.useState<File[]>(defaultValue)
+  const [files, setFiles] = useControllableState(controlledValue, defaultValue, onValueChange)
   const [isDragging, setIsDragging] = React.useState(false)
   const inputRef = React.useRef<HTMLInputElement>(null)
 
-  const files = controlledValue ?? uncontrolledFiles
-
-  const updateFiles = React.useCallback(
-    (next: File[]) => {
-      if (controlledValue === undefined) setUncontrolledFiles(next)
-      onValueChange?.(next)
-    },
-    [controlledValue, onValueChange],
-  )
-
   const addFiles = React.useCallback(
-    (incoming: FileList | File[]) => {
+    (incoming: FileList | File[], eventDetails: FileUploadChangeEventDetails) => {
       if (disabled) return
       const candidates = Array.from(incoming)
       if (candidates.length === 0) return
@@ -313,27 +320,32 @@ export function FileUpload({
         accepted.push(file)
       }
 
-      if (accepted.length > 0) {
-        updateFiles([...base, ...accepted])
+      if (accepted.length > 0 && setFiles([...base, ...accepted], eventDetails)) {
         onFilesAccept?.(accepted)
       }
       if (rejected.length > 0) {
         onFilesReject?.(rejected)
       }
     },
-    [disabled, multiple, files, accept, maxSize, maxFiles, updateFiles, onFilesAccept, onFilesReject],
+    [disabled, multiple, files, accept, maxSize, maxFiles, setFiles, onFilesAccept, onFilesReject],
   )
 
-  const removeFile = React.useCallback(
-    (target: File) => {
-      updateFiles(files.filter((f) => f !== target))
+  const removeFile = React.useCallback<FileUploadContextValue['removeFile']>(
+    (target, eventDetails) => {
+      setFiles(
+        files.filter((f) => f !== target),
+        eventDetails,
+      )
     },
-    [files, updateFiles],
+    [files, setFiles],
   )
 
-  const clearFiles = React.useCallback(() => {
-    updateFiles([])
-  }, [updateFiles])
+  const clearFiles = React.useCallback<FileUploadContextValue['clearFiles']>(
+    (eventDetails) => {
+      setFiles([], eventDetails)
+    },
+    [setFiles],
+  )
 
   const openPicker = React.useCallback(() => {
     if (disabled) return
@@ -371,25 +383,31 @@ export function FileUpload({
           disabled={disabled}
           className="sr-only"
           onChange={(e) => {
-            if (e.target.files) addFiles(e.target.files)
+            if (e.target.files) addFiles(e.target.files, createChangeEventDetails('input-change', e))
             e.target.value = ''
           }}
         />
+        {name && <FormFilesInput name={name} files={files} disabled={disabled} />}
         {children}
       </div>
     </FileUploadContext.Provider>
   )
 }
 
+/** Carries the list in a form. The input that opens the dialog can't: it only knows the last choice. */
+function FormFilesInput({ name, files, disabled }: { name: string; files: File[]; disabled: boolean }) {
+  const ref = React.useRef<HTMLInputElement>(null)
+  React.useEffect(() => {
+    const transfer = new DataTransfer()
+    for (const file of files) transfer.items.add(file)
+    if (ref.current) ref.current.files = transfer.files
+  }, [files])
+  return <input ref={ref} type="file" name={name} multiple disabled={disabled} hidden tabIndex={-1} />
+}
+
 export function FileUploadDropzone({
   className,
   children,
-  onClick,
-  onKeyDown,
-  onDragEnter,
-  onDragOver,
-  onDragLeave,
-  onDrop,
   ...props
 }: React.ComponentProps<'div'>) {
   const { disabled, isDragging, setIsDragging, openPicker, addFiles } = useFileUploadContext()
@@ -403,45 +421,6 @@ export function FileUploadDropzone({
       role="button"
       tabIndex={disabled ? -1 : 0}
       aria-disabled={disabled || undefined}
-      onClick={(e) => {
-        onClick?.(e)
-        if (!e.defaultPrevented && !(e.target as HTMLElement).closest('button, a, input')) {
-          openPicker()
-        }
-      }}
-      onKeyDown={(e) => {
-        onKeyDown?.(e)
-        if (!e.defaultPrevented && (e.key === 'Enter' || e.key === ' ')) {
-          e.preventDefault()
-          openPicker()
-        }
-      }}
-      onDragEnter={(e) => {
-        e.preventDefault()
-        dragDepthRef.current += 1
-        if (!disabled) setIsDragging(true)
-        onDragEnter?.(e)
-      }}
-      onDragOver={(e) => {
-        e.preventDefault()
-        if (!disabled) setIsDragging(true)
-        onDragOver?.(e)
-      }}
-      onDragLeave={(e) => {
-        e.preventDefault()
-        dragDepthRef.current = Math.max(0, dragDepthRef.current - 1)
-        if (dragDepthRef.current === 0) setIsDragging(false)
-        onDragLeave?.(e)
-      }}
-      onDrop={(e) => {
-        e.preventDefault()
-        dragDepthRef.current = 0
-        setIsDragging(false)
-        if (!disabled && e.dataTransfer?.files?.length) {
-          addFiles(e.dataTransfer.files)
-        }
-        onDrop?.(e)
-      }}
       className={cn(
         'flex w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-inner bg-glaze-n25 px-6 py-8 text-center transition-[background-color,box-shadow] duration-150 outline-none select-none',
         'hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500',
@@ -449,12 +428,48 @@ export function FileUploadDropzone({
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         className,
       )}
-      {...props}
+      {...mergeProps<'div'>(
+        {
+          onClick(event) {
+            if (!(event.target as HTMLElement).closest('button, a, input')) openPicker()
+          },
+          onKeyDown(event) {
+            // Keys pressed on a button inside belong to that button
+            if (event.target !== event.currentTarget) return
+            if (event.key !== 'Enter' && event.key !== ' ') return
+            event.preventDefault()
+            openPicker()
+          },
+          onDragEnter(event) {
+            event.preventDefault()
+            dragDepthRef.current += 1
+            if (!disabled) setIsDragging(true)
+          },
+          onDragOver(event) {
+            event.preventDefault()
+            if (!disabled) setIsDragging(true)
+          },
+          onDragLeave(event) {
+            event.preventDefault()
+            dragDepthRef.current = Math.max(0, dragDepthRef.current - 1)
+            if (dragDepthRef.current === 0) setIsDragging(false)
+          },
+          onDrop(event) {
+            event.preventDefault()
+            dragDepthRef.current = 0
+            setIsDragging(false)
+            if (!disabled && event.dataTransfer?.files?.length) {
+              addFiles(event.dataTransfer.files, createChangeEventDetails('drop', event))
+            }
+          },
+        },
+        props,
+      )}
     >
       {children ?? (
         <>
           <ItemIcon hue={isDragging ? 'accent' : 'sky'} size="md" className="h-10 w-10">
-            <CloudArrowUp size={20} weight="duotone" />
+            <CloudArrowUp weight="duotone" />
           </ItemIcon>
           <div className="flex flex-col gap-0.5">
             <span className="font-glaze-display text-sm font-semibold text-glaze-n900">
@@ -469,39 +484,19 @@ export function FileUploadDropzone({
 
 export interface FileUploadTriggerProps extends useRender.ComponentProps<'button'> {}
 
-export function FileUploadTrigger({ render, onClick, ...props }: FileUploadTriggerProps) {
+/** Opens the system dialog. A small button, or the element passed to `render`. */
+export function FileUploadTrigger({ render, ...props }: FileUploadTriggerProps) {
   const { disabled, openPicker } = useFileUploadContext()
 
-  if (render) {
-    return useRender({
-      defaultTagName: 'button',
-      render,
-      props: {
-        'data-slot': 'file-upload-trigger',
-        disabled,
-        onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
-          onClick?.(e)
-          if (!e.defaultPrevented) openPicker()
-        },
-        ...props,
-      },
-    })
-  }
-
-  return (
-    <Button
-      data-slot="file-upload-trigger"
-      type="button"
-      variant="secondary"
-      size="sm"
-      disabled={disabled}
-      onClick={(e) => {
-        onClick?.(e)
-        if (!e.defaultPrevented) openPicker()
-      }}
-      {...props}
-    />
-  )
+  return useRender({
+    defaultTagName: 'button',
+    render: render ?? <Button variant="secondary" size="sm" />,
+    props: {
+      'data-slot': 'file-upload-trigger',
+      disabled,
+      ...mergeProps<'button'>({ onClick: openPicker }, props),
+    },
+  })
 }
 
 export function FileUploadList({ className, ...props }: React.ComponentProps<'ul'>) {
@@ -576,22 +571,22 @@ export function FileUploadItem({
 function getFileVisual(file: File): { hue: Hue; icon: React.ReactNode } {
   const type = file.type.toLowerCase()
   const name = file.name.toLowerCase()
-  if (type.startsWith('image/')) return { hue: 'lilac', icon: <FileImage size={16} weight="duotone" /> }
-  if (type.startsWith('video/')) return { hue: 'rose', icon: <FileVideo size={16} weight="duotone" /> }
-  if (type.startsWith('audio/')) return { hue: 'aqua', icon: <FileAudio size={16} weight="duotone" /> }
+  if (type.startsWith('image/')) return { hue: 'lilac', icon: <FileImage weight="duotone" /> }
+  if (type.startsWith('video/')) return { hue: 'rose', icon: <FileVideo weight="duotone" /> }
+  if (type.startsWith('audio/')) return { hue: 'aqua', icon: <FileAudio weight="duotone" /> }
   if (type === 'application/pdf' || name.endsWith('.pdf')) {
-    return { hue: 'coral', icon: <FilePdf size={16} weight="duotone" /> }
+    return { hue: 'coral', icon: <FilePdf weight="duotone" /> }
   }
   if (/\.(zip|tar|gz|rar|7z)$/.test(name)) {
-    return { hue: 'peach', icon: <FileArchive size={16} weight="duotone" /> }
+    return { hue: 'peach', icon: <FileArchive weight="duotone" /> }
   }
   if (/\.(ts|tsx|js|jsx|json|css|html|py|go|rs|md)$/.test(name)) {
-    return { hue: 'periwinkle', icon: <FileCode size={16} weight="duotone" /> }
+    return { hue: 'periwinkle', icon: <FileCode weight="duotone" /> }
   }
   if (type.startsWith('text/') || /\.(txt|csv|doc|docx)$/.test(name)) {
-    return { hue: 'sky', icon: <FileText size={16} weight="duotone" /> }
+    return { hue: 'sky', icon: <FileText weight="duotone" /> }
   }
-  return { hue: 'sky', icon: <FileIcon size={16} weight="duotone" /> }
+  return { hue: 'sky', icon: <FileIcon weight="duotone" /> }
 }
 
 export function FileUploadItemPreview({ className, children, ...props }: React.ComponentProps<'div'>) {
@@ -690,7 +685,6 @@ export function FileUploadItemProgress({ className, ...props }: React.ComponentP
 
 export function FileUploadItemDelete({
   className,
-  onClick,
   children,
   ...props
 }: React.ComponentProps<'button'>) {
@@ -703,16 +697,15 @@ export function FileUploadItemDelete({
       data-slot="file-upload-item-delete"
       aria-label={`移除 ${file.name}`}
       disabled={disabled}
-      onClick={(e) => {
-        onClick?.(e)
-        if (!e.defaultPrevented) removeFile(file)
-      }}
       className={cn(
         'glaze-hit-area inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:pointer-events-none disabled:opacity-40',
         PRESS_CLASS,
         className,
       )}
-      {...props}
+      {...mergeProps<'button'>(
+        { onClick: (event) => removeFile(file, createChangeEventDetails('remove-press', event)) },
+        props,
+      )}
     >
       {children ?? <X size={14} weight="bold" />}
     </button>
@@ -721,7 +714,6 @@ export function FileUploadItemDelete({
 
 export function FileUploadClear({
   className,
-  onClick,
   children = '清空',
   ...props
 }: React.ComponentProps<'button'>) {
@@ -735,12 +727,11 @@ export function FileUploadClear({
       variant="ghost"
       size="sm"
       disabled={disabled}
-      onClick={(e) => {
-        onClick?.(e)
-        if (!e.defaultPrevented) clearFiles()
-      }}
       className={className}
-      {...props}
+      {...mergeProps<'button'>(
+        { onClick: (event) => clearFiles(createChangeEventDetails('clear-press', event)) },
+        props,
+      )}
     >
       {children}
     </Button>

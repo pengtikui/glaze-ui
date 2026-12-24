@@ -1,6 +1,8 @@
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { Slider as BaseSlider } from '@base-ui/react/slider'
 import { cn } from 'cn'
+import { useMergedRefs } from '@/lib/controllable'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export type ScrubSliderSize = 'sm' | 'md'
@@ -258,13 +260,11 @@ function ValueTextInput({
   text,
   className,
   style,
-  onFocus,
-  onBlur,
-  onKeyDown,
-  onPointerDown,
+  ref,
   ...props
 }: ScrubSliderInputProps & { value: number; text: string }) {
   const { format, locale, disabled, rangeRef, textRef } = useScrubSliderContext()
+  const mergedRef = useMergedRefs(textRef, ref)
   const [draft, setDraft] = React.useState<string | null>(null)
   const cancelled = React.useRef(false)
   const editing = draft !== null
@@ -297,7 +297,7 @@ function ValueTextInput({
 
   return (
     <input
-      ref={textRef}
+      ref={mergedRef}
       data-slot="scrub-slider-input"
       data-editing={editing ? '' : undefined}
       type="text"
@@ -307,30 +307,24 @@ function ValueTextInput({
       // The keyboard gets here with Enter on the slider, without a second tab stop
       tabIndex={-1}
       disabled={disabled}
-      {...props}
+      {...mergeProps<'input'>(
+        {
+          onFocus: startEditing,
+          onBlur: stopEditing,
+          onPointerDown: (event) => event.stopPropagation(),
+          onKeyDown(event) {
+            // Arrow keys belong to the text field here, not to the slider around it
+            event.stopPropagation()
+            if (event.nativeEvent.isComposing || (event.key !== 'Enter' && event.key !== 'Escape')) return
+            event.preventDefault()
+            cancelled.current = event.key === 'Escape'
+            rangeRef.current?.focus()
+          },
+        },
+        props,
+      )}
       value={draft ?? text}
       onChange={(event) => setDraft(event.currentTarget.value)}
-      onFocus={(event) => {
-        onFocus?.(event)
-        startEditing()
-      }}
-      onBlur={(event) => {
-        onBlur?.(event)
-        stopEditing()
-      }}
-      onPointerDown={(event) => {
-        onPointerDown?.(event)
-        event.stopPropagation()
-      }}
-      onKeyDown={(event) => {
-        onKeyDown?.(event)
-        // Arrow keys belong to the text field here, not to the slider around it
-        event.stopPropagation()
-        if (event.nativeEvent.isComposing || (event.key !== 'Enter' && event.key !== 'Escape')) return
-        event.preventDefault()
-        cancelled.current = event.key === 'Escape'
-        rangeRef.current?.focus()
-      }}
       style={{ width: `calc(${Math.max(measure(text), measure(draft ?? ''))}ch + 0.75rem)`, ...style }}
       className={cn(
         'pointer-events-auto -mr-1.5 max-w-1/2 min-w-0 shrink-0 cursor-text rounded-thumb bg-transparent px-1.5 py-0.5 text-right text-sm font-medium text-glaze-n900 tabular-nums outline-none transition-colors duration-150 select-text',

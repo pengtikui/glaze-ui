@@ -12,8 +12,8 @@ npx shadcn@latest add @glaze/color-picker
 - **Import Path**: `@/components/ui/color-picker`
 - **Exports**: `ColorPicker`, `ColorPickerSwatch`, `ColorPickerValue`, `ColorPickerTrigger`, `ColorPickerContent`, `ColorPickerPanel`, `ColorPickerArea`, `ColorPickerHue`, `ColorPickerAlpha`, `ColorPickerInput`, `ColorPickerFormat`, `ColorPickerEyeDropper`, `ColorPickerSwatches`
 - **Base UI Primitive**: `@base-ui/react/slider` ([Base UI Docs](https://base-ui.com/react/components/slider))
-- **NPM Dependencies**: `@phosphor-icons/react`, `cn`
-- **Registry Dependencies**: `@glaze/button`, `@glaze/color`, `@glaze/color-swatch`, `@glaze/input`, `@glaze/motion`, `@glaze/popover`, `@glaze/select`, `@glaze/slider`, `@glaze/style`, `@glaze/tokens`
+- **NPM Dependencies**: `@base-ui/react`, `@phosphor-icons/react`, `cn`
+- **Registry Dependencies**: `@glaze/button`, `@glaze/color`, `@glaze/color-swatch`, `@glaze/controllable`, `@glaze/input`, `@glaze/motion`, `@glaze/popover`, `@glaze/select`, `@glaze/slider`, `@glaze/style`, `@glaze/tokens`
 
 ## When to Use & Alternatives
 
@@ -43,8 +43,8 @@ Extends: `React.ComponentProps<typeof Popover>`
 | --- | --- | --- | --- |
 | `value?` | `string` | — | Color (controlled). Reads hex, `rgb()`, `hsl()` and `oklch()` |
 | `defaultValue?` | `string` | `'#7E84EB'` | Initial color when uncontrolled |
-| `onValueChange?` | `(value: string) => void` | — | Called while the color changes |
-| `onValueCommitted?` | `(value: string) => void` | — | Called once a drag, key press or typed color is done |
+| `onValueChange?` | `(value: string, eventDetails: ColorPickerChangeEventDetails) => void` | — | Called while the color changes |
+| `onValueCommitted?` | `(value: string, eventDetails: ColorPickerCommitEventDetails) => void` | — | Called once a drag, key press or typed color is done |
 | `format?` | `ColorFormat` | `'hex'` | Notation of the value handed to the callbacks and the form |
 | `alpha?` | `boolean` | `false` | Allows see-through colors |
 | `name?` | `string` | — | Identifies the field when a form is submitted |
@@ -139,8 +139,9 @@ Extends: `Omit<ColorSwatchGroupProps, 'value' | 'defaultValue' | 'onValueChange'
 | `disabled` | `boolean` | Yes |
 | `notation` | `ColorFormat` | Yes |
 | `setNotation` | `(notation: ColorFormat) => void` | Yes |
-| `change` | `(color: Hsva) => void` | Yes |
-| `commit` | `(color: Hsva) => void` | Yes |
+| `change` | `(color: Hsva, eventDetails: ColorPickerChangeEventDetails) => boolean` | Yes |
+| `commit` | `(color: Hsva, eventDetails: ColorPickerCommitEventDetails) => void` | Yes |
+| `apply` | `(color: Hsva, reason: ColorChangeReason, event: Event \| React.SyntheticEvent) => void` | Yes |
 
 #### `EyeDropperWindow`
 
@@ -160,6 +161,7 @@ Extends: `Omit<ColorSwatchGroupProps, 'value' | 'defaultValue' | 'onValueChange'
 
 ```tsx
 import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { CaretDown, Eyedropper } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
@@ -181,10 +183,30 @@ import {
 } from '@/components/ui/select'
 import { Slider, SliderControl, SliderThumb, SliderTrack } from '@/components/ui/slider'
 import { formatColor, parseColor, type ColorFormat, type Hsva } from '@/lib/color'
+import {
+  createChangeEventDetails,
+  createCommitEventDetails,
+  useControllableState,
+  type ChangeEventDetails,
+  type CommitEventDetails,
+} from '@/lib/controllable'
 import { CONTROL_SOFT, CONTROL_WHITE, PILL_CONTROL } from '@/lib/motion'
 import { HUE_HEX, HUE_LIST } from '@/lib/tokens'
 
 export type { ColorFormat }
+
+type ColorChangeReason =
+  | 'drag'
+  | 'track-press'
+  | 'keyboard'
+  | 'input-change'
+  | 'input-blur'
+  | 'item-press'
+  | 'trigger-press'
+  | 'none'
+/** `item-press` from the swatches, `trigger-press` from the eyedropper */
+export type ColorPickerChangeEventDetails = ChangeEventDetails<ColorChangeReason>
+export type ColorPickerCommitEventDetails = CommitEventDetails<ColorChangeReason>
 
 export interface ColorPickerProps extends React.ComponentProps<typeof Popover> {
   /** Color (controlled). Reads hex, `rgb()`, `hsl()` and `oklch()` */
@@ -192,9 +214,9 @@ export interface ColorPickerProps extends React.ComponentProps<typeof Popover> {
   /** Initial color when uncontrolled */
   defaultValue?: string
   /** Called while the color changes */
-  onValueChange?: (value: string) => void
+  onValueChange?: (value: string, eventDetails: ColorPickerChangeEventDetails) => void
   /** Called once a drag, key press or typed color is done */
-  onValueCommitted?: (value: string) => void
+  onValueCommitted?: (value: string, eventDetails: ColorPickerCommitEventDetails) => void
   /** Notation of the value handed to the callbacks and the form */
   format?: ColorFormat
   /** Allows see-through colors */
@@ -214,8 +236,11 @@ interface ColorPickerContextValue {
   /** Notation shown in the input */
   notation: ColorFormat
   setNotation: (notation: ColorFormat) => void
-  change: (color: Hsva) => void
-  commit: (color: Hsva) => void
+  /** Returns false when the change was canceled */
+  change: (color: Hsva, eventDetails: ColorPickerChangeEventDetails) => boolean
+  commit: (color: Hsva, eventDetails: ColorPickerCommitEventDetails) => void
+  /** Both at once, for changes made in one step */
+  apply: (color: Hsva, reason: ColorChangeReason, event: Event | React.SyntheticEvent) => void
 }
 
 const ColorPickerContext = React.createContext<ColorPickerContextValue | null>(null)
@@ -243,9 +268,8 @@ export function ColorPicker({
   disabled = false,
   ...props
 }: ColorPickerProps) {
-  const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
+  const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange)
   const [notation, setNotation] = React.useState(format)
-  const value = valueProp ?? uncontrolledValue
 
   // Text can't hold the hue of a grey or of black, so the full color is kept next to it
   // and read again only when `value` changes from outside.
@@ -261,14 +285,18 @@ export function ColorPicker({
     disabled,
     notation,
     setNotation,
-    change(next) {
+    change(next, eventDetails) {
       const text = formatColor(next, format)
+      if (text !== value && !setValue(text, eventDetails)) return false
       setHeld({ text, color: next })
-      if (text === value) return
-      setUncontrolledValue(text)
-      onValueChange?.(text)
+      return true
     },
-    commit: (next) => onValueCommitted?.(formatColor(next, format)),
+    commit: (next, eventDetails) => onValueCommitted?.(formatColor(next, format), eventDetails),
+    apply(next, reason, event) {
+      if (context.change(next, createChangeEventDetails(reason, event))) {
+        context.commit(next, createCommitEventDetails(reason, event))
+      }
+    },
   }
 
   return (
@@ -407,7 +435,7 @@ const percent = (value: number) => `${Math.round(value * 100)}%`
 
 /** Saturation from left to right, brightness from bottom to top. Arrow keys move the handle, with Shift in bigger steps. */
 export function ColorPickerArea({ className, style, ...props }: React.ComponentProps<'div'>) {
-  const { color, css, disabled, change, commit } = useColorPicker()
+  const { color, css, disabled, change, commit, apply } = useColorPicker()
   const thumbRef = React.useRef<HTMLDivElement>(null)
 
   function pick(event: React.PointerEvent<HTMLDivElement>) {
@@ -417,7 +445,7 @@ export function ColorPickerArea({ className, style, ...props }: React.ComponentP
       s: clamp((event.clientX - box.left) / box.width),
       v: 1 - clamp((event.clientY - box.top) / box.height),
     }
-    change(next)
+    change(next, createChangeEventDetails('drag', event))
     return next
   }
 
@@ -433,23 +461,25 @@ export function ColorPickerArea({ className, style, ...props }: React.ComponentP
         background: `linear-gradient(to top, black, transparent), linear-gradient(to right, white, transparent), hsl(${color.h} 100% 50%)`,
         ...style,
       }}
-      {...props}
-      onPointerDown={(event) => {
-        props.onPointerDown?.(event)
-        if (event.button !== 0) return
-        event.preventDefault()
-        event.currentTarget.setPointerCapture(event.pointerId)
-        thumbRef.current?.focus({ preventScroll: true })
-        pick(event)
-      }}
-      onPointerMove={(event) => {
-        props.onPointerMove?.(event)
-        if (event.currentTarget.hasPointerCapture(event.pointerId)) pick(event)
-      }}
-      onPointerUp={(event) => {
-        props.onPointerUp?.(event)
-        if (event.currentTarget.hasPointerCapture(event.pointerId)) commit(pick(event))
-      }}
+      {...mergeProps<'div'>(
+        {
+          onPointerDown(event) {
+            if (event.button !== 0) return
+            event.preventDefault()
+            event.currentTarget.setPointerCapture(event.pointerId)
+            thumbRef.current?.focus({ preventScroll: true })
+            pick(event)
+          },
+          onPointerMove(event) {
+            if (event.currentTarget.hasPointerCapture(event.pointerId)) pick(event)
+          },
+          onPointerUp(event) {
+            if (!event.currentTarget.hasPointerCapture(event.pointerId)) return
+            commit(pick(event), createCommitEventDetails('drag', event))
+          },
+        },
+        props,
+      )}
     >
       <div
         ref={thumbRef}
@@ -475,9 +505,7 @@ export function ColorPickerArea({ className, style, ...props }: React.ComponentP
           const move = moves[event.key]
           if (!move || disabled) return
           event.preventDefault()
-          const next = { ...color, s: clamp(color.s + move[0]), v: clamp(color.v + move[1]) }
-          change(next)
-          commit(next)
+          apply({ ...color, s: clamp(color.s + move[0]), v: clamp(color.v + move[1]) }, 'keyboard', event)
         }}
       />
     </div>
@@ -508,8 +536,8 @@ function ChannelSlider({ max, value, toColor, track, thumb, thumbLabel, valueTex
       value={value}
       disabled={disabled}
       thumbAlignment="edge"
-      onValueChange={(next) => change(toColor(next as number))}
-      onValueCommitted={(next) => commit(toColor(next as number))}
+      onValueChange={(next, eventDetails) => change(toColor(next as number), eventDetails)}
+      onValueCommitted={(next, eventDetails) => commit(toColor(next as number), eventDetails)}
       {...props}
     >
       <SliderControl className="h-5">
@@ -565,17 +593,13 @@ export function ColorPickerAlpha(props: ColorSliderProps) {
 
 /** Text field for the color. Takes any notation; Enter or leaving the field applies it. */
 export function ColorPickerInput({ size = 'sm', className, ...props }: Omit<InputProps, 'value' | 'defaultValue'>) {
-  const { color, notation, disabled, alpha, change, commit } = useColorPicker()
+  const { color, notation, disabled, alpha, apply } = useColorPicker()
   const [draft, setDraft] = React.useState<string | null>(null)
   const invalid = draft !== null && !parseColor(draft)
 
-  function apply() {
+  function save(reason: 'keyboard' | 'input-blur', event: React.SyntheticEvent) {
     const next = draft === null ? null : parseColor(draft)
-    if (next) {
-      const accepted = alpha ? next : { ...next, a: 1 }
-      change(accepted)
-      commit(accepted)
-    }
+    if (next) apply(alpha ? next : { ...next, a: 1 }, reason, event)
     setDraft(null)
   }
 
@@ -587,32 +611,26 @@ export function ColorPickerInput({ size = 'sm', className, ...props }: Omit<Inpu
       spellCheck={false}
       autoComplete="off"
       disabled={disabled}
-      {...props}
+      {...mergeProps<typeof Input>(
+        {
+          onValueChange: setDraft,
+          onFocus: (event) => event.currentTarget.select(),
+          onBlur: (event) => save('input-blur', event),
+          onKeyDown(event) {
+            if (event.key === 'Enter') {
+              event.preventDefault()
+              save('keyboard', event)
+            } else if (event.key === 'Escape' && draft !== null) {
+              event.stopPropagation()
+              setDraft(null)
+            }
+          },
+        },
+        props,
+      )}
       value={draft ?? formatColor(color, notation)}
       data-invalid={invalid ? '' : undefined}
       aria-invalid={invalid || undefined}
-      onValueChange={(next, eventDetails) => {
-        setDraft(next)
-        props.onValueChange?.(next, eventDetails)
-      }}
-      onFocus={(event) => {
-        event.currentTarget.select()
-        props.onFocus?.(event)
-      }}
-      onBlur={(event) => {
-        apply()
-        props.onBlur?.(event)
-      }}
-      onKeyDown={(event) => {
-        props.onKeyDown?.(event)
-        if (event.key === 'Enter') {
-          event.preventDefault()
-          apply()
-        } else if (event.key === 'Escape' && draft !== null) {
-          event.stopPropagation()
-          setDraft(null)
-        }
-      }}
       className={cn('min-w-0 flex-1 px-3', className)}
     />
   )
@@ -669,11 +687,10 @@ const subscribeToNothing = () => () => {}
 /** Picks a color from anywhere on the screen. Hidden in browsers without an eyedropper. */
 export function ColorPickerEyeDropper({
   className,
-  onClick,
   children,
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { color, disabled, change, commit } = useColorPicker()
+  const { color, disabled, apply } = useColorPicker()
   const supported = React.useSyncExternalStore(
     subscribeToNothing,
     () => 'EyeDropper' in window,
@@ -689,17 +706,18 @@ export function ColorPickerEyeDropper({
       aria-label="从屏幕取色"
       disabled={disabled}
       className={cn('size-8 shrink-0', className)}
-      onClick={async (event) => {
-        onClick?.(event)
-        const EyeDropper = (window as EyeDropperWindow).EyeDropper
-        // Rejects when the person presses Escape
-        const result = EyeDropper && (await new EyeDropper().open().catch(() => null))
-        const picked = result && parseColor(result.sRGBHex)
-        if (!picked) return
-        change({ ...picked, a: color.a })
-        commit({ ...picked, a: color.a })
-      }}
-      {...props}
+      {...mergeProps<typeof Button>(
+        {
+          async onClick(event) {
+            const EyeDropper = (window as EyeDropperWindow).EyeDropper
+            // Rejects when the person presses Escape
+            const result = EyeDropper && (await new EyeDropper().open().catch(() => null))
+            const picked = result && parseColor(result.sRGBHex)
+            if (picked) apply({ ...picked, a: color.a }, 'trigger-press', event)
+          },
+        },
+        props,
+      )}
     >
       {children ?? <Eyedropper size={16} aria-hidden />}
     </Button>
@@ -722,7 +740,7 @@ export function ColorPickerSwatches({
   children,
   ...props
 }: ColorPickerSwatchesProps) {
-  const { color, disabled, change, commit } = useColorPicker()
+  const { color, disabled, apply } = useColorPicker()
   const current = formatColor(color)
   const toHex = (text: string) => formatColor(parseColor(text) ?? BLACK)
 
@@ -733,11 +751,9 @@ export function ColorPickerSwatches({
       size={size}
       disabled={disabled}
       value={colors.find((option) => toHex(option) === current) ?? ''}
-      onValueChange={(next) => {
+      onValueChange={(next, eventDetails) => {
         const picked = parseColor(next)
-        if (!picked) return
-        change(picked)
-        commit(picked)
+        if (picked) apply(picked, 'item-press', eventDetails.event)
       }}
       className={cn('gap-1.5', className)}
       {...props}

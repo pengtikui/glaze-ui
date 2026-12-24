@@ -238,7 +238,7 @@ export function MailDeskPage() {
           <SidebarHeader className="gap-3 p-3.5">
             <div className="flex items-center gap-2.5 px-1 group-data-[collapsible=icon]/sidebar:justify-center group-data-[collapsible=icon]/sidebar:px-0">
               <ItemIcon hue="accent" size="sm" className="rounded-icon">
-                <EnvelopeSimple size={18} weight="duotone" />
+                <EnvelopeSimple weight="duotone" />
               </ItemIcon>
               <div className="min-w-0 group-data-[collapsible=icon]/sidebar:hidden">
                 <div className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
