@@ -2,8 +2,8 @@
  * English sample data for the docs site previews.
  *
  * Component demos (`src/docs/examples/**`), cards (`registry/glaze/cards/*`), blocks
- * (`registry/glaze/blocks/*`) and the built-in copy of ui components and a few lib modules are
- * written in Chinese. English pages import the same modules
+ * (`registry/glaze/blocks/*`), pages (`registry/glaze/pages/*`) and the built-in copy of ui
+ * components and a few lib modules are written in Chinese. English pages import the same modules
  * with a `.en` suffix (`@/docs/examples/card-previews.en`); the Vite plugin below loads the
  * original file, swaps every Chinese snippet for its English entry from
  * `scripts/i18n/examples-en/<group>/<file>.json`, and points the module's own card / block /
@@ -38,6 +38,7 @@ const GROUPS = [
   { dir: 'src/docs/examples', dict: '' },
   { dir: 'registry/glaze/cards', dict: 'cards' },
   { dir: 'registry/glaze/blocks', dict: 'blocks' },
+  { dir: 'registry/glaze/pages', dict: 'pages' },
   { dir: 'src/docs/pages', dict: null },
   // UI components carry built-in copy (labels, aria text, date-fns `zhCN`). The whole tree is
   // twinned so a component and the parts that read its React context always come from the same
@@ -58,7 +59,7 @@ const CJK_RUN =
 
 /** Imports inside an English module that are rewritten to their `.en` twin. */
 const TWIN_SPEC =
-  /^(?:@\/components\/(?:cards|blocks|ui)(?:\/[\w-]+)?|@\/lib\/[\w-]+|@\/docs\/examples\/(?:demos\/)?[\w-]+|\.{1,2}\/(?:demos\/)?[\w-]+)$/
+  /^(?:@\/components\/(?:cards|blocks|ui)(?:\/[\w-]+)?|@\/registry\/glaze\/pages\/[\w-]+|@\/lib\/[\w-]+|@\/docs\/examples\/(?:demos\/)?[\w-]+|\.{1,2}\/(?:demos\/)?[\w-]+)$/
 const TWIN_SKIP = new Set(['types'])
 
 let ts
@@ -116,9 +117,10 @@ export function loadDict(absFile) {
   }
 }
 
+/** Entries with an empty value are still to be translated: they stay Chinese and count as missing. */
 export function applyDict(code, dict) {
   const keys = Object.keys(dict)
-    .filter(Boolean)
+    .filter((k) => k && dict[k])
     .sort((a, b) => b.length - a.length)
   let out = code
   for (const key of keys) {
@@ -134,6 +136,7 @@ function resolveTwinTarget(spec, importerFile) {
   const reg = spec.match(/^@\/components\/(cards|blocks|ui)(?:\/([\w-]+))?$/)
   if (reg) base = path.join(ROOT, 'registry/glaze', reg[1], reg[2] ?? 'index')
   else if (spec.startsWith('@/lib/')) base = path.join(ROOT, 'registry/glaze/lib', spec.slice(6))
+  else if (spec.startsWith('@/registry/')) base = path.join(ROOT, spec.slice(2))
   else if (spec.startsWith('@/docs/examples/')) base = path.join(ROOT, 'src', spec.slice(2))
   else base = path.resolve(path.dirname(importerFile), spec)
   for (const ext of ['.tsx', '.ts']) {

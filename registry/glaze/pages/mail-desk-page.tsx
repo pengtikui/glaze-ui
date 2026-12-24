@@ -221,7 +221,7 @@ export function MailDeskPage() {
       } else if (m.folder !== folder) {
         return false
       }
-      if (q && !`${m.sender} ${m.subject} ${m.preview}`.toLowerCase().includes(q)) return false
+      if (q && !`${m.sender} ${m.subject} ${m.preview} ${m.label}`.toLowerCase().includes(q)) return false
       return true
     })
   }, [mails, folder, query])

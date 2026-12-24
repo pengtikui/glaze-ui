@@ -311,7 +311,7 @@ export function TopologyNodeMetrics({ className, ...props }: React.ComponentProp
     <div
       data-slot="topology-node-metrics"
       className={cn(
-        'grid auto-cols-fr grid-flow-col gap-1.5 rounded-item px-2.5 py-2',
+        'grid auto-cols-fr grid-flow-col gap-1 rounded-item px-2 py-2',
         dark ? 'bg-glaze-n0/9' : 'bg-glaze-n25',
         className,
       )}

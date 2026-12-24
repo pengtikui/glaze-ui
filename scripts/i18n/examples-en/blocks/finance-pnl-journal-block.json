@@ -33,11 +33,10 @@
   "提前埋伏三季报预期标的，高开 4% 按预案分三批落袋，锁定单周主要利润。": "Positioned ahead of Q3 earnings, sold in three tranches on a 4% gap-up as planned. Most of the week’s profit.",
   "财报博弈": "Earnings play",
   "分批止盈": "Scaled out",
-  "symbol: '300750', name: '宁德时代'": "symbol: 'TSLA', name: 'Tesla'",
-  "symbol: '600519', name: '贵州茅台'": "symbol: 'AAPL', name: 'Apple'",
-  "symbol: '600036', name: '招商银行'": "symbol: 'JPM', name: 'JPMorgan Chase'",
-  "symbol: '600900', name: '长江电力'": "symbol: 'NEE', name: 'NextEra Energy'",
-  "symbol: '000858', name: '五粮液'": "symbol: 'KO', name: 'Coca-Cola'",
+  "symbol: '300750', name: '宁德时代'": "symbol: 'FSLR', name: 'First Solar'",
+  "symbol: '600036', name: '招商银行'": "symbol: 'BAC', name: 'Bank of America'",
+  "symbol: '600900', name: '长江电力'": "symbol: 'PPL', name: 'PPL Corp'",
+  "symbol: '000858', name: '五粮液'": "symbol: 'PEP', name: 'PepsiCo'",
   "年度收益目标": "Annual return goal",
   "月均需 +¥18,000": "+$18,000/mo needed",
   "月均需 +¥26,000": "+$26,000/mo needed",
@@ -114,5 +113,9 @@
   "保存笔记": "Save note",
   "记录当日买卖逻辑、仓位变化与需要改进的细节": "Why you bought or sold, position changes, what to improve",
   "· ${activeMonth.tradeCount} 笔成交 · 累计 ${activeMonth.totalPnl}": "· ${activeMonth.tradeCount} trades · Total ${activeMonth.totalPnl}",
-  " ${selectedDay.day} 日复盘笔记": " ${selectedDay.day} journal"
+  " ${selectedDay.day} 日复盘笔记": " ${selectedDay.day} journal",
+  "symbol: '600519', name: '贵州茅台', qty: 200, avgCost: 1522.0": "symbol: 'COST', name: 'Costco', qty: 360, avgCost: 845.56",
+  "lastPrice: 1688.2": "lastPrice: 937.89",
+  "lastPrice: 1642.0": "lastPrice: 912.22",
+  "lastPrice: 1598.0": "lastPrice: 887.78"
 }

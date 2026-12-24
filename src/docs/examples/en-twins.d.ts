@@ -11,6 +11,9 @@ declare module '@/docs/examples/block-previews.en' {
 declare module '@/docs/examples/block-loaders.en' {
   export * from '@/docs/examples/block-loaders'
 }
+declare module '@/docs/examples/page-loaders.en' {
+  export * from '@/docs/examples/page-loaders'
+}
 declare module '@/docs/examples/component-demos.en' {
   export * from '@/docs/examples/component-demos'
 }

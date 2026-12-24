@@ -14,5 +14,5 @@ const { block } = Astro.props
 ---
 
 <BaseLayout title={`${block.title} · Glaze Block`} description={block.description} clientRouter={false}>
-  <StandaloneBlockIsland slug={block.slug} client:only="react" />
+  <StandaloneBlockIsland slug={block.slug} titleEn={`${block.enTitle} · Glaze Block`} client:only="react" />
 </BaseLayout>

@@ -3,9 +3,12 @@ import { useToast } from '@/components/ui/toast'
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
 import type { CardSummary } from '@/docs/data/site'
 import type { CardPreviewRenderers } from '@/docs/examples/card-previews'
+import { getStandaloneLocale, useStandaloneLocale } from '@/docs/islands/standalone-locale'
 
 export interface StandaloneCardIslandProps {
   slug: string
+  /** Document title for `?lang=en` */
+  titleEn: string
   size: CardSummary['size']
 }
 
@@ -22,14 +25,14 @@ let renderersPromise: Promise<CardPreviewRenderers> | undefined
 /** `?lang=en` (links from English pages) loads the `.en` twin with English sample data. */
 function loadRenderers(): Promise<CardPreviewRenderers> {
   renderersPromise ??= (
-    new URLSearchParams(window.location.search).get('lang') === 'en'
+    getStandaloneLocale() === 'en'
       ? import('@/docs/examples/card-previews.en')
       : import('@/docs/examples/card-previews')
   ).then((m) => m.CARD_PREVIEW_RENDERERS)
   return renderersPromise
 }
 
-function StandaloneCardView({ slug, size }: StandaloneCardIslandProps) {
+function StandaloneCardView({ slug, size }: Pick<StandaloneCardIslandProps, 'slug' | 'size'>) {
   const toast = useToast()
   const [demoSwitch, setDemoSwitch] = React.useState(true)
   const renderPreview = React.use(loadRenderers())[slug]
@@ -38,7 +41,7 @@ function StandaloneCardView({ slug, size }: StandaloneCardIslandProps) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-glaze-canvas p-6 text-glaze-n900">
         <div className="rounded-tile bg-glaze-n0 p-8 text-center">
-          <h1 className="m-0 font-glaze-display text-xl font-semibold">没有这张卡片：{slug}</h1>
+          <h1 className="m-0 font-glaze-display text-xl font-semibold">{getStandaloneLocale() === 'en' ? 'Card not found: ' : '没有这张卡片：'}{slug}</h1>
         </div>
       </div>
     )
@@ -54,9 +57,10 @@ function StandaloneCardView({ slug, size }: StandaloneCardIslandProps) {
 }
 
 /** Pure standalone Card canvas — renders a single card cleanly outside the docs frame. */
-export function StandaloneCardIsland(props: StandaloneCardIslandProps) {
+export function StandaloneCardIsland({ titleEn, ...props }: StandaloneCardIslandProps) {
+  const locale = useStandaloneLocale(titleEn)
   return (
-    <GlazeProviders pathname={`/view/cards/${props.slug}`}>
+    <GlazeProviders pathname={`/view/cards/${props.slug}`} locale={locale}>
       <React.Suspense fallback={null}>
         <StandaloneCardView {...props} />
       </React.Suspense>

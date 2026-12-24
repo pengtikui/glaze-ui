@@ -132,7 +132,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((page) => {
               const tone = (page.tone as TileTone) || 'accent'
-              const standaloneUrl = `/view/pages/${page.slug}`
+              const standaloneUrl = `/view/pages/${page.slug}${locale === 'en' ? '?lang=en' : ''}`
               const cliText = `npx shadcn@latest add @glaze/${page.registryName}`
               const copied = copiedSlug === page.slug
               const displayTitle = pickLocale(locale, page.title, page.enTitle)
@@ -276,7 +276,7 @@ export function PagesIndexPage({ pages, hideHeader = false }: PagesIndexPageProp
                   </a>
 
                   <a
-                    href={`/view/pages/${inspectPage.slug}`}
+                    href={`/view/pages/${inspectPage.slug}${locale === 'en' ? '?lang=en' : ''}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="no-underline"

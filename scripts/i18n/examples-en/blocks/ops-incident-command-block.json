@@ -47,5 +47,6 @@
   "当前告警等级": "Severity",
   "故障记录": "Incidents",
   "实时诊断日志": "Live logs",
-  "诊断日志已清空": "Logs cleared"
+  "诊断日志已清空": "Logs cleared",
+  "yunfan": "cloudsail"
 }

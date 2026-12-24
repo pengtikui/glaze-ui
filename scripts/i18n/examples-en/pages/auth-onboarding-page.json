@@ -1,0 +1,11 @@
+{
+  "alex@yunfan.io": "alex@cloudsail.io",
+  "云帆科技": "Cloudsail",
+  "云": "C",
+  "SSO 就绪": "SSO ready",
+  "label: '登录'": "label: 'Sign in'",
+  "新用户引导": "Onboarding",
+  "安全与恢复": "Security",
+  "${payload.workspaceName} 已就绪": "${payload.workspaceName} is ready",
+  "已邀请 ${payload.invites.length} 位成员": "Invites sent: ${payload.invites.length}"
+}

@@ -188,7 +188,7 @@ function buildSearchIndex(locale: Locale): SearchIndex {
     group: 'pages',
     title: isEn ? p.enTitle : p.title,
     subtitle: isEn ? pickLocale(locale, p.description, p.descriptionEn) : p.enTitle,
-    to: `/view/pages/${p.slug}`,
+    to: `/view/pages/${p.slug}${isEn ? '?lang=en' : ''}`,
     keywords: [p.slug, p.title, p.enTitle, p.badge, ...(p.badgeEn ? [p.badgeEn] : []), p.category],
     external: true,
   }))

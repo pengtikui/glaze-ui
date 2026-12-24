@@ -2720,6 +2720,7 @@ Corner notification overlay with automatic stacking.
 - `timeout: number` = `4200` — Default auto-close duration (ms); `0` disables auto-close. @default 4200
 - `swipeDirection: ToastSwipeDirection | ToastSwipeDirection[]` — Custom swipe-to-close directions; derived from `position` by default (e.g. `top-right` → `['up', 'right']`).
 - `toastManager: GlobalToaster` — Global toaster created by `createToaster()`, for triggering toasts outside components
+- `closeLabel: string` = `'关闭通知'` — Accessible name of the close button
 - `className: string` — Goes on the toast viewport
 
 **AnchoredToastProvider Props:**

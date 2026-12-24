@@ -1,6 +1,4 @@
 {
-  "¥": "$",
-  "}万`": "}K`",
   "企业订阅": "Subscriptions",
   "用量计费": "Usage billing",
   "专业服务": "Services",
@@ -30,9 +28,17 @@
   "PDF 与明细表": "PDF and detail sheets",
   "导出报表": "Export",
   "利润桥分析": "Profit bridge",
-  "单位：万元": "In $K",
   "成本与费用构成": "Costs and expenses",
   "总支出拆解": "Total spend breakdown",
   "收入流向与利润分配": "Revenue to profit",
-  "业务线至营业利润": "Business lines to operating profit"
+  "业务线至营业利润": "Business lines to operating profit",
+  "¥${totalRev.toLocaleString()}万": "$${(totalRev / 100).toFixed(2)}M",
+  "¥${grossProfit.toLocaleString()}万": "$${(grossProfit / 100).toFixed(2)}M",
+  "¥${operatingProfit.toLocaleString()}万": "$${(operatingProfit / 100).toFixed(2)}M",
+  "¥${params.fcf.toLocaleString()}万": "$${(params.fcf / 100).toFixed(2)}M",
+  "¥${totalCost.toLocaleString()}万": "$${(totalCost / 100).toFixed(2)}M",
+  "¥${Number(v).toLocaleString()}万": "$${(Number(v) / 100).toFixed(2)}M",
+  "`${fiscalYear} ${quarter} · 单位：万元`": "`${fiscalYear} ${quarter}`",
+  "`${Number(v)}`": "`$${(Number(v) / 100).toFixed(1)}M`",
+  "kind === 'total' ? `¥${v}万` : v > 0 ? `+${v}` : `${v}`": "kind === 'total' ? `$${(v / 100).toFixed(2)}M` : `${v > 0 ? '+' : ''}${(v / 100).toFixed(2)}M`"
 }

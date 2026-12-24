@@ -287,7 +287,7 @@ const CLOUD_NODES: TopologyFlowNode[] = [
     position: { x: 320, y: 74 },
     data: {
       label: 'PostgreSQL Replica',
-      subtitle: 'Read Standby · 4ms lag',
+      subtitle: 'Standby · 4ms lag',
       kind: 'database',
       hue: 'lilac',
       status: 'normal',
@@ -528,7 +528,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
     position: { x: 300, y: 230 },
     data: {
       label: 'OPNsense 边界防火墙',
-      subtitle: '192.168.1.1 · 2×10G SFP+',
+      subtitle: '2×10G SFP+',
       kind: 'firewall',
       tone: 'ink',
       hue: 'accent',
@@ -559,7 +559,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
     position: { x: 568, y: 230 },
     data: {
       label: '核心万兆交换机 L3',
-      subtitle: '192.168.10.2 · 8×SFP+ 10G',
+      subtitle: '8×10G SFP+',
       kind: 'switch',
       hue: 'accent',
       status: 'normal',
@@ -569,7 +569,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
       layer: '核心交换',
       description: '三层万兆交换机，负责 VLAN 间转发与 PoE++ 供电。',
       metrics: [
-        { label: '背板速率', value: '11.8 Gbps' },
+        { label: '背板速率', value: '11.8G' },
         { label: '温度', value: '43°C' },
         { label: '活跃口', value: '14/16' },
       ],
@@ -588,7 +588,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
     position: { x: 26, y: 68 },
     data: {
       label: 'Proxmox VE 虚拟化节点',
-      subtitle: '192.168.20.10 · 18 VMs',
+      subtitle: '18 VMs',
       kind: 'server',
       hue: 'lilac',
       status: 'normal',
@@ -614,7 +614,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
     position: { x: 26, y: 206 },
     data: {
       label: '主存储群晖 NAS',
-      subtitle: '192.168.20.20 · RAID 6',
+      subtitle: '64TB RAID 6',
       kind: 'nas',
       hue: 'lilac',
       status: 'warning',
@@ -646,7 +646,7 @@ const PHYSICAL_NODES: TopologyFlowNode[] = [
     position: { x: 26, y: 74 },
     data: {
       label: 'Wi-Fi 7 吸顶 AP 集群',
-      subtitle: '192.168.30.5 · 6GHz MLO',
+      subtitle: '6GHz MLO',
       kind: 'ap',
       hue: 'aqua',
       status: 'normal',

@@ -35,5 +35,6 @@
   "阶段输出 · ${activeStage.name}": "Output · ${activeStage.name}",
   "`${activeStage.runner} · 耗时 ${activeStage.duration}`": "`${activeStage.runner} · ${activeStage.duration}`",
   "7 日构建成功率": "7-day success rate",
-  "单测覆盖率": "Test coverage"
+  "单测覆盖率": "Test coverage",
+  "yunfan": "cloudsail"
 }

@@ -37,5 +37,7 @@
   "label: '生产环境'": "label: 'Live'",
   "权限范围（已选 {selectedScopes.length} 项）": "Scopes ({selectedScopes.length} selected)",
   "取消": "Cancel",
-  "创建密钥": "Create key"
+  "创建密钥": "Create key",
+  "yunfan": "cloudsail",
+  "yf_": "cs_"
 }

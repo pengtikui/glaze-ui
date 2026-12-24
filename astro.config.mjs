@@ -65,7 +65,7 @@ export default defineConfig({
     },
   },
   vite: {
-    // `glazeExamplesEn` serves `<module>.en` twins of demos, cards and blocks with English sample data.
+    // `glazeExamplesEn` serves `<module>.en` twins of demos, cards, blocks, and pages with English sample data.
     // `kubaiModules` groups the Kubai icon modules by category for the /icons page.
     plugins: [glazeExamplesEn(), kubaiModules(), tailwindcss()],
     optimizeDeps: {

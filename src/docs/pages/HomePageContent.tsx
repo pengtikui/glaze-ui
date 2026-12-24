@@ -1604,7 +1604,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   className="group flex flex-col gap-4 rounded-tile bg-glaze-n0 p-4 transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <a
-                    href={`/view/pages/${page.slug}`}
+                    href={`/view/pages/${page.slug}${locale === 'en' ? '?lang=en' : ''}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block no-underline"
@@ -1622,7 +1622,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                       </span>
                     </div>
                     <a
-                      href={`/view/pages/${page.slug}`}
+                      href={`/view/pages/${page.slug}${locale === 'en' ? '?lang=en' : ''}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(

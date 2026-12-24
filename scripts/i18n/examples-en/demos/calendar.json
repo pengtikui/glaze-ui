@@ -1,5 +1,5 @@
 {
-  "import { zhCN } from 'date-fns/locale'\n": "",
+  "import { zhCN } from 'date-fns/locale'\n": "\n",
   "'yyyy 年 M 月 d 日 · EEEE', { locale: zhCN }": "'EEEE, MMM d, yyyy'",
   "'yyyy 年 M 月 d 日', { locale: zhCN }": "'MMM d, yyyy'",
   "'EEE', { locale: zhCN }": "'EEE'",

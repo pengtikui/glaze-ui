@@ -1,12 +1,13 @@
 import * as React from 'react'
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
 import { BLOCK_LOADERS } from '@/docs/examples/block-loaders'
+import { getStandaloneLocale, useStandaloneLocale } from '@/docs/islands/standalone-locale'
 
 const lazyBlocks = new Map<string, React.LazyExoticComponent<React.ComponentType>>()
 
 /** `?lang=en` (links from English pages) loads the `.en` twin with English sample data. */
 function loadersModule(): Promise<{ BLOCK_LOADERS: typeof BLOCK_LOADERS }> {
-  return new URLSearchParams(window.location.search).get('lang') === 'en'
+  return getStandaloneLocale() === 'en'
     ? import('@/docs/examples/block-loaders.en')
     : Promise.resolve({ BLOCK_LOADERS })
 }
@@ -23,11 +24,12 @@ function lazyBlock(slug: string) {
 }
 
 /** Pure standalone Block canvas — renders a reusable composite Block outside the docs frame. */
-export function StandaloneBlockIsland({ slug }: { slug: string }) {
+export function StandaloneBlockIsland({ slug, titleEn }: { slug: string; titleEn: string }) {
   const Block = lazyBlock(slug)
+  const locale = useStandaloneLocale(titleEn)
 
   return (
-    <GlazeProviders pathname={`/view/blocks/${slug}`}>
+    <GlazeProviders pathname={`/view/blocks/${slug}`} locale={locale}>
       {Block ? (
         <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
           <main className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
@@ -39,7 +41,7 @@ export function StandaloneBlockIsland({ slug }: { slug: string }) {
       ) : (
         <div className="flex min-h-screen items-center justify-center bg-glaze-canvas p-6 text-glaze-n900">
           <div className="rounded-tile bg-glaze-n0 p-8 text-center">
-            <h1 className="m-0 font-glaze-display text-xl font-semibold">没有这个区块：{slug}</h1>
+            <h1 className="m-0 font-glaze-display text-xl font-semibold">{locale === 'en' ? 'Block not found: ' : '没有这个区块：'}{slug}</h1>
           </div>
         </div>
       )}

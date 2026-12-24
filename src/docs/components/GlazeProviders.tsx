@@ -20,7 +20,10 @@ export function GlazeProviders({ children, pathname, locale }: GlazeProvidersPro
     <MotionConfig reducedMotion="user" transition={MOTION_SPRING}>
       <IconContext.Provider value={{ weight: 'regular' }}>
         <TooltipProvider delay={160}>
-          <ToastProvider toastManager={docsToaster}>
+          <ToastProvider
+            toastManager={docsToaster}
+            closeLabel={locale === 'en' ? 'Close notification' : undefined}
+          >
             <RouterProvider pathname={pathname} locale={locale}>{children}</RouterProvider>
           </ToastProvider>
         </TooltipProvider>

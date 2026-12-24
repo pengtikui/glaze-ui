@@ -14,5 +14,5 @@ const { page } = Astro.props
 ---
 
 <BaseLayout title={`${page.title} · Glaze Page`} description={page.description} clientRouter={false}>
-  <StandalonePageIsland slug={page.slug} fullBleed={page.fullBleed} client:only="react" />
+  <StandalonePageIsland slug={page.slug} titleEn={`${page.enTitle} · Glaze Page`} fullBleed={page.fullBleed} client:only="react" />
 </BaseLayout>

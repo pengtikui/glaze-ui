@@ -48,6 +48,7 @@ Inherits standard Base UI / HTML element props.
 | `timeout?` | `number` | `4200` | Default auto-close duration (ms); `0` disables auto-close. @default 4200 |
 | `swipeDirection?` | `ToastSwipeDirection \| ToastSwipeDirection[]` | — | Custom swipe-to-close directions; derived from `position` by default (e.g. `top-right` → `['up', 'right']`). |
 | `toastManager?` | `GlobalToaster` | — | Global toaster created by `createToaster()`, for triggering toasts outside components |
+| `closeLabel?` | `string` | `'关闭通知'` | Accessible name of the close button |
 | `className?` | `string` | — | Goes on the toast viewport |
 
 ### AnchoredToastProvider
@@ -300,6 +301,8 @@ export interface ToastProviderProps {
   swipeDirection?: ToastSwipeDirection | ToastSwipeDirection[]
   /** Global toaster created by `createToaster()`, for triggering toasts outside components */
   toastManager?: GlobalToaster
+  /** Accessible name of the close button */
+  closeLabel?: string
   /** Goes on the toast viewport */
   className?: string
 }
@@ -311,6 +314,7 @@ export function ToastProvider({
   timeout = 4200,
   swipeDirection,
   toastManager,
+  closeLabel = '关闭通知',
   className,
 }: ToastProviderProps) {
   const manager = toastManager?.manager
@@ -336,6 +340,7 @@ export function ToastProvider({
         <ToastViewport
           position={position}
           swipeDirection={swipeDirection ?? DEFAULT_SWIPE[position]}
+          closeLabel={closeLabel}
           className={className}
         />
       )}
@@ -409,10 +414,12 @@ const STATUS_ICON = {
 function ToastViewport({
   position,
   swipeDirection,
+  closeLabel,
   className,
 }: {
   position: ToastPosition
   swipeDirection: ToastSwipeDirection | ToastSwipeDirection[]
+  closeLabel: string
   className?: string
 }) {
   const { toasts, close } = BaseToast.useToastManager<ToastData>()
@@ -512,7 +519,7 @@ function ToastViewport({
                 </div>
                 <BaseToast.Close
                   data-slot="toast-close"
-                  aria-label="关闭通知"
+                  aria-label={closeLabel}
                   className={cn(
                     'glaze-hit-area inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n50 hover:text-glaze-n900',
                     PRESS_CLASS,

@@ -13,7 +13,7 @@
   "PR 状态联动与发布流水线触发": "PR status and release pipeline triggers",
   "刚刚": "Just now",
   "值班告警通知与工单状态广播": "On-call alerts and ticket status updates",
-  "未同步": "Never synced",
+  "未同步": "Not synced",
   "缺陷单双向同步与迭代里程碑关联": "Two-way issue sync and cycle milestones",
   "14 分钟前": "14 min ago",
   "订阅扣款、发票对账与退款回调": "Subscription charges, invoice reconciliation and refund callbacks",
@@ -35,9 +35,9 @@
   "未找到匹配的集成应用": "No matching integrations",
   "重置筛选": "Reset filters",
   "`启用 ${item.name}`": "`Enable ${item.name}`",
-  "已连接": "Connected",
-  "未连接": "Not connected",
-  "<span>配置</span>": "<span>Configure</span>",
+  "已连接": "On",
+  "未连接": "Off",
+  "<span>配置</span>": "<span>Manage</span>",
   "`配置 ${editingItem.name}`": "`Configure ${editingItem.name}`",
   "集成配置": "Integration settings",
   "{editingItem.summary} · 当前{editingItem.enabled": "{editingItem.summary} · {editingItem.enabled",
@@ -49,5 +49,6 @@
   "开启实时事件同步与失败自动告警": "Real-time event sync and failure alerts",
   "取消": "Cancel",
   "保存配置": "Save",
-  "显示凭证": "Show credential"
+  "显示凭证": "Show credential",
+  "yunfan": "cloudsail"
 }

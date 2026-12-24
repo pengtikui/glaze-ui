@@ -57,7 +57,7 @@ scripts/
   i18n/guidance-en.mjs    component-guidance 的英文版：何时选用、替代方案、键盘与减动效说明
   i18n/api-zh.json        组件 Props 说明的中文（英文 JSDoc 原文 → 中文），只给 /zh-CN 页面的 API 表用
   i18n/examples-en.mjs    英文页示例数据：Vite 插件（`<模块>.en`）+ 覆盖检查 CLI
-  i18n/examples-en/       示例、卡片预览、卡片、区块的中→英词典，每个源文件一份 JSON
+  i18n/examples-en/       示例、卡片预览、卡片、区块、页面的中→英词典，每个源文件一份 JSON
 
 src/
   content/docs/{zh-CN,en}/*.md  文档页 Markdown（Astro Content Collections），中英文同名成对
@@ -142,6 +142,7 @@ src/
 1. `registry/glaze/pages/<name>-page.tsx`（registry 名是 `page-<slug>`，安装到 `components/pages/`）。
 2. `PAGES_CATALOG` 加条目（`slug`、`registryName`、`file`、`exportName`、`index`、`title`、`tone`、`category`、`fullBleed`、`description`……）。
 3. `src/docs/examples/page-loaders.ts` → `PAGE_LOADERS`；`src/docs/components/MiniThumb.tsx` 加页面索引用的缩略图。
+4. 在 `scripts/i18n/examples-en/pages/<源文件名>.json` 里补齐页面自己的英文（引用的区块和卡片各有词典），`pnpm run i18n:check` 归零；再打开 `/view/pages/<slug>?lang=en` 逐个标签页看一遍，英文比中文长，重点看截断和换行。
 
 ### 改 Token 或样式
 
@@ -244,10 +245,10 @@ src/
 - 目录数据的英文字段（`descriptionEn`、`slotsEn`、`highlightsEn`……）由 `build:registry` 从 `scripts/i18n/*.mjs` 合并进生成的 JSON，展示时用 `pickLocale(locale, zh, en)`。这些英文字段同时是 Registry 与 llms 的唯一来源，新增条目必须写全。
 - `registry/glaze/lib` 里的中文说明（`NEUTRALS.use`、`MOTION_TOKENS` 等）属于发布给用户的源码，不加英文字段；文档站需要英文时在页面里按 key 映射（见 `FoundationsContent.tsx` 的 `TOKENS_EN`）。
 - 新增文档页时，`src/content/docs/zh-CN/` 与 `en/` 同名各写一份，Markdown 里的站内链接带上对应的 `/zh-CN` 或 `/en` 前缀。
-- 示例数据（组件示例、卡片预览、卡片与区块源码里的默认数据和文案，以及 `ui/` 组件和 `lib/{social,tokens,topology}.ts` 自带的中文文案）不复制源码：英文页导入 `<模块>.en`（如 `@/docs/examples/card-previews.en`），`scripts/i18n/examples-en.mjs` 里的 Vite 插件读原文件，按 `scripts/i18n/examples-en/<分组>/<文件名>.json` 把中文片段换成英文，并把它导入的卡片、区块、示例、`ui/` 组件和上述 `lib` 文件也换成 `.en` 版本。中文源码照常写，不用为英文改结构。
-  - 词典的键是源码里的原样子串，最长优先、全文件替换，所以示例的渲染和 `code` 字符串一起被翻译。语序不同时用包含插值的长键（`"已选 ${count} 项": "${count} selected"`）；`'zh-CN'` 之类的非中文片段也可以作键。
-  - 改了示例、卡片或区块里的中文后，跑 `node scripts/i18n/examples-en.mjs report <文件>` 看缺哪些、替换后有没有语法错误，`todo <文件>` 输出带空值的词典骨架；`pnpm run i18n:check` 全部归零再提交。缺译不会让构建失败，英文页会显示中文原文。
-  - 英文页的卡片 / 区块索引用 `CardsIndexIslandEn` / `BlocksIndexIslandEn`，每页只打包一套预览；`/view/{cards,blocks}/*` 带 `?lang=en` 时加载英文版本。`toast.tsx` 与 `tooltip.tsx` 不做英文版本（它们的 Provider 在 `GlazeProviders` 里，必须共用一份）；新增的 `ui/` 文件如果要和文档站代码共用 React Context，也要加进 `examples-en.mjs` 的 `exclude`。
+- 示例数据（组件示例、卡片预览，卡片、区块与页面源码里的默认数据和文案，以及 `ui/` 组件和 `lib/{social,tokens,topology}.ts` 自带的中文文案）不复制源码：英文页导入 `<模块>.en`（如 `@/docs/examples/card-previews.en`），`scripts/i18n/examples-en.mjs` 里的 Vite 插件读原文件，按 `scripts/i18n/examples-en/<分组>/<文件名>.json` 把中文片段换成英文，并把它导入的卡片、区块、页面、示例、`ui/` 组件和上述 `lib` 文件也换成 `.en` 版本。中文源码照常写，不用为英文改结构。
+  - 词典的键是源码里的原样子串，最长优先、全文件替换，所以示例的渲染和 `code` 字符串一起被翻译。值留空算未翻译，确实要去掉的片段写一个空格。语序不同时用包含插值的长键（`"已选 ${count} 项": "${count} selected"`）；`'zh-CN'` 之类的非中文片段也可以作键。
+  - 改了示例、卡片、区块或页面里的中文后，跑 `node scripts/i18n/examples-en.mjs report <文件>` 看缺哪些、替换后有没有语法错误，`todo <文件>` 输出带空值的词典骨架；`pnpm run i18n:check` 全部归零再提交。缺译不会让构建失败，英文页会显示中文原文。
+  - 英文页的卡片 / 区块索引用 `CardsIndexIslandEn` / `BlocksIndexIslandEn`，每页只打包一套预览；`/view/{cards,blocks,pages}/*` 带 `?lang=en` 时加载英文版本，并把 `<html lang>` 和标题换成英文（`src/docs/islands/standalone-locale.ts`），英文页里指向它们的链接都要带上这个参数。`toast.tsx` 与 `tooltip.tsx` 不做英文版本（它们的 Provider 在 `GlazeProviders` 里，必须共用一份）；新增的 `ui/` 文件如果要和文档站代码共用 React Context，也要加进 `examples-en.mjs` 的 `exclude`。
 - 英文文案同样遵守 §8：写用户平时会说的话，按钮写动作，不夸实现。
 
 ## 8. 文案规范

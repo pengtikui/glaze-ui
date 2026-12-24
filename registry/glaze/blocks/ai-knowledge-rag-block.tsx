@@ -316,12 +316,12 @@ export function AiKnowledgeRagBlock({
       if (span.id === 'rag-vector') {
         return {
           ...span,
-          meta: `${enabledDocIds.size} 源 · ${totalChunks} 切片`,
+          meta: `${totalChunks} 切片`,
         }
       }
       return span
     })
-  }, [defaultTraceSpans, enabledDocIds.size, matchedSources.length, queryCount, totalChunks])
+  }, [defaultTraceSpans, matchedSources.length, queryCount, totalChunks])
 
   const handleToggleDoc = (id: string, checked: boolean) => {
     setDocuments((prev) =>

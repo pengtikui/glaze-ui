@@ -264,7 +264,7 @@ export function CheckoutPage() {
                 className="grid grid-cols-1 sm:grid-cols-3"
               >
                 {PAYMENTS.map((item) => (
-                  <OptionRow key={item.id}>
+                  <OptionRow key={item.id} className="gap-2.5">
                     <item.icon size={22} aria-hidden />
                     <span className="flex-1 text-sm font-medium">{item.label}</span>
                     <Radio value={item.id} />

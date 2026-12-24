@@ -318,7 +318,7 @@ export function SmartHomeDemoPage() {
 
         <HoldActionCard
           tone="white"
-          size="s"
+          size="w"
           title="全屋离家断电"
           description="关闭非安防插座、灯光与空调，保留网关与冰箱供电"
           actionLabel="长按断电"
@@ -342,7 +342,7 @@ export function SmartHomeDemoPage() {
 
         <WeatherForecastCard
           tone="lemon"
-          location="未来五天"
+          location="上海 · 浦东"
           days={[
             { day: '今天', high: 22, low: 14, rain: '10%' },
             { day: '周六', high: 24, low: 15, rain: '5%' },

@@ -1,12 +1,20 @@
 import * as React from 'react'
 import { GlazeProviders } from '@/docs/components/GlazeProviders'
 import { PAGE_LOADERS } from '@/docs/examples/page-loaders'
+import { getStandaloneLocale, useStandaloneLocale } from '@/docs/islands/standalone-locale'
 
 const lazyPages = new Map<string, React.LazyExoticComponent<React.ComponentType>>()
 
+/** `?lang=en` (links from English pages) loads the `.en` twin with English sample data. */
+function loadersModule(): Promise<{ PAGE_LOADERS: typeof PAGE_LOADERS }> {
+  return getStandaloneLocale() === 'en'
+    ? import('@/docs/examples/page-loaders.en')
+    : Promise.resolve({ PAGE_LOADERS })
+}
+
 function lazyPage(slug: string) {
-  const load = PAGE_LOADERS[slug]
-  if (!load) return null
+  if (!PAGE_LOADERS[slug]) return null
+  const load = () => loadersModule().then((m) => m.PAGE_LOADERS[slug]())
   let Page = lazyPages.get(slug)
   if (!Page) {
     Page = React.lazy(() => load().then((component) => ({ default: component })))
@@ -51,21 +59,24 @@ function useHoistAccent(ref: React.RefObject<HTMLDivElement | null>) {
 
 export interface StandalonePageIslandProps {
   slug: string
+  /** Document title for `?lang=en` */
+  titleEn: string
   /** Pages that bring their own app shell render edge to edge. */
   fullBleed?: boolean
 }
 
 /** Pure standalone full Page canvas — completely outside the docs site frame. */
-export function StandalonePageIsland({ slug, fullBleed = false }: StandalonePageIslandProps) {
+export function StandalonePageIsland({ slug, titleEn, fullBleed = false }: StandalonePageIslandProps) {
   const Page = lazyPage(slug)
   const hostRef = React.useRef<HTMLDivElement>(null)
   useHoistAccent(hostRef)
+  const locale = useStandaloneLocale(titleEn)
 
   if (!Page) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-glaze-canvas p-6 text-glaze-n900">
         <div className="rounded-tile bg-glaze-n0 p-8 text-center">
-          <h1 className="m-0 font-glaze-display text-2xl font-semibold">没有这个页面：{slug}</h1>
+          <h1 className="m-0 font-glaze-display text-2xl font-semibold">{locale === 'en' ? 'Page not found: ' : '没有这个页面：'}{slug}</h1>
         </div>
       </div>
     )
@@ -80,7 +91,7 @@ export function StandalonePageIsland({ slug, fullBleed = false }: StandalonePage
   )
 
   return (
-    <GlazeProviders pathname={`/view/pages/${slug}`}>
+    <GlazeProviders pathname={`/view/pages/${slug}`} locale={locale}>
       {fullBleed ? (
         page
       ) : (

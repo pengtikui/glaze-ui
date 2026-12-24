@@ -14,5 +14,5 @@ const { card } = Astro.props
 ---
 
 <BaseLayout title={`${card.cnName} · Glaze Card`} description={`${card.code} ${card.componentName}`} clientRouter={false}>
-  <StandaloneCardIsland slug={card.slug} size={card.size} client:only="react" />
+  <StandaloneCardIsland slug={card.slug} titleEn={`${card.enName ?? card.cnName} · Glaze Card`} size={card.size} client:only="react" />
 </BaseLayout>

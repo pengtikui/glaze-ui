@@ -1,11 +1,11 @@
 {
-  "企业单点登录与 OIDC 接入指南.pdf": "Enterprise SSO and OIDC setup guide.pdf",
+  "企业单点登录与 OIDC 接入指南.pdf": "SSO and OIDC setup guide.pdf",
   "已索引 ${addedDocs.length} 份文档": "Indexed ${addedDocs.length} documents",
   "已索引": "Indexed",
   "今天 10:12": "Today 10:12",
-  "计费梯度与超额熔断说明.md": "Billing tiers and overage limits.md",
+  "计费梯度与超额熔断说明.md": "Billing tiers and overages.md",
   "昨天 18:40": "Yesterday 18:40",
-  "私有化集群端口与网关配置.docx": "Self-hosted cluster ports and gateway.docx",
+  "私有化集群端口与网关配置.docx": "Cluster ports and gateway.docx",
   "3 天前": "3 days ago",
   "合规审计日志字段字典.txt": "Audit log field reference.txt",
   "待增量更新": "Update pending",
@@ -25,7 +25,7 @@
   "认证失败审计字段定义 · §1.3": "Auth failure audit fields · §1.3",
   "记录 trace_id、idp_issuer、latency_ms 与 error_code，默认留存 180 天并支持导出 Parquet。": "Logs trace_id, idp_issuer, latency_ms and error_code. Kept for 180 days by default and exportable as Parquet.",
   "keywords: ['审计', '日志', '超时', 'SSO']": "keywords: ['audit', 'log', 'timeout', 'SSO']",
-  "总耗时 1.18s": "Total 1.18s",
+  "总耗时 1.18s": "1.18s",
   "混合检索 + 重排 + 引用生成": "Hybrid retrieval + rerank + cited answer",
   "同义词扩展与实体归一化": "Synonym expansion and entity normalization",
   "生成稠密向量与稀疏权重": "Dense vectors and sparse weights",
@@ -38,7 +38,6 @@
   "私有化部署需要放行哪些端口？": "Which ports does a self-hosted deployment need?",
   "知识库与检索调试": "Knowledge base and retrieval",
   "`Top-${matchedSources.length} 命中`": "`Top-${matchedSources.length} hits`",
-  "`${enabledDocIds.size} 源 · ${totalChunks} 切片`": "`${enabledDocIds.size} sources · ${totalChunks} chunks`",
   "updatedAt: '刚刚'": "updatedAt: 'Just now'",
   "摘要切片 #1": "Summary chunk #1",
   "已完成向量化切片（共 ${doc.chunks} 段），已纳入当前工作区混合检索范围。": "Embedded into ${doc.chunks} chunks and added to this workspace’s hybrid search.",
@@ -68,5 +67,6 @@
   "<TableHead className=\"text-right\">更新</TableHead>": "<TableHead className=\"text-right\">Updated</TableHead>",
   "启用 ${doc.name}": "Enable ${doc.name}",
   "'已停用'": "'Disabled'",
-  "检索与重排链路": "Retrieval and rerank trace"
+  "检索与重排链路": "Retrieval and rerank trace",
+  "`${totalChunks} 切片`": "`${totalChunks} chunks`"
 }

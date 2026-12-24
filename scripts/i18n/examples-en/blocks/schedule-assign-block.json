@@ -14,7 +14,7 @@
   "['周一', '周二', '周三', '周四', '周五']": "['Mon', 'Tue', 'Wed', 'Thu', 'Fri']",
   "早班": "Day",
   "晚班": "Evening",
-  "{member.role} · {count} 班": "{member.role} · {count} shifts",
+  "{member.role} · {count} 班": "{count} {count === 1 ? 'shift' : 'shifts'}",
   "`移除 ${member.name}`": "`Remove ${member.name}`",
   "值班表": "On-call schedule",
   "已自动排班": "Shifts filled",

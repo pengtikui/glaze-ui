@@ -716,5 +716,6 @@
   "Called with the node when it is clicked": "点击节点时触发，参数为该节点",
   "Start the value axis at 0 instead of fitting it to the data; bars always start at 0": "数值轴从 0 开始，默认按数据范围缩放；柱形始终从 0 开始",
   "Drawing of a Kubai icon: `color` (default) or `soft` for layered icons; `outline` (default), `line-duo`, `fill` or `solid-tint` for line icons": "Kubai 图标的画法：立体图标可选 `color`（默认）和 `soft`，线性图标可选 `outline`（默认）、`line-duo`、`fill` 和 `solid-tint`",
-  "Stroke width of a Kubai line icon, 2 by default": "Kubai 线性图标的线条粗细，默认 2"
+  "Stroke width of a Kubai line icon, 2 by default": "Kubai 线性图标的线条粗细，默认 2",
+  "Accessible name of the close button": "关闭按钮的无障碍名称"
 }
