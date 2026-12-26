@@ -192,7 +192,7 @@ export function StockTerminalPage() {
                 <span className="text-xs" style={{ color: ACCOUNT_THEME.soft }}>
                   {stat.label}
                 </span>
-                <span className="text-sm font-semibold tabular-nums">{stat.value}</span>
+                <span className="text-sm font-semibold tabular-nums"><bdi dir="ltr">{stat.value}</bdi></span>
               </div>
             ))}
             <div className="flex flex-col">
@@ -203,7 +203,7 @@ export function StockTerminalPage() {
                 className="text-sm font-semibold tabular-nums"
                 style={{ color: TREND_HUES.up[500] }}
               >
-                +¥12,480.36
+                <bdi dir="ltr">+¥12,480.36</bdi>
               </span>
             </div>
           </Tile>

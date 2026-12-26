@@ -71,7 +71,7 @@ export function SocialPresenceListCard({
                   window.open(acc.href, '_blank', 'noopener,noreferrer')
                 }
               }}
-              className="flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-inner px-3 py-2.5 text-left transition-colors hover:brightness-[0.97] glaze-focus"
+              className="flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-inner px-3 py-2.5 text-start transition-colors hover:brightness-[0.97] glaze-focus"
               style={{ backgroundColor: rowBg }}
             >
               <div className="flex min-w-0 items-center gap-2.5">
@@ -93,7 +93,7 @@ export function SocialPresenceListCard({
                 </div>
               </div>
 
-              <div className="shrink-0 text-right">
+              <div className="shrink-0 text-end">
                 {acc.followers && (
                   <div
                     className="font-glaze-mono text-xs font-medium tabular-nums"

@@ -126,9 +126,9 @@ export function ProjectKanbanPage() {
           </h1>
 
           <div className="flex max-w-full min-w-0 flex-wrap items-center gap-3">
-            <div className="flex items-center pl-2">
+            <div className="flex items-center ps-2">
               {TEAM.map((member) => (
-                <Avatar key={member.initials} hue={member.hue} size="sm" className="-ml-2 ring-2 ring-glaze-canvas"><AvatarFallback>{member.initials}</AvatarFallback></Avatar>
+                <Avatar key={member.initials} hue={member.hue} size="sm" className="-ms-2 ring-2 ring-glaze-canvas"><AvatarFallback>{member.initials}</AvatarFallback></Avatar>
               ))}
             </div>
             <StatusPill status="info">Sprint 24 · 剩余 6 天</StatusPill>
@@ -243,7 +243,7 @@ export function ProjectKanbanPage() {
                     <dt className="text-xs text-glaze-n600">故事点 / 评论</dt>
                     <dd className="m-0 flex items-center gap-1.5 font-medium">
                       {opened.task.points} pt
-                      <ChatCircleIcon size={14} className="ml-2" />
+                      <ChatCircleIcon size={14} className="ms-2" />
                       {opened.task.comments}
                     </dd>
                   </div>

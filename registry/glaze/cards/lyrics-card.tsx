@@ -69,7 +69,7 @@ export function LyricsCard({
                 aria-current={i === line ? 'true' : undefined}
                 onClick={() => go(i)}
                 className={cn(
-                  'line-clamp-2 cursor-pointer rounded-item text-left text-2xl font-semibold tracking-tight outline-none transition-opacity duration-300 focus-visible:ring-2 focus-visible:ring-glaze-n0',
+                  'line-clamp-2 cursor-pointer rounded-item text-start text-2xl font-semibold tracking-tight outline-none transition-opacity duration-300 focus-visible:ring-2 focus-visible:ring-glaze-n0',
                   i === line ? 'opacity-100' : 'opacity-35 hover:opacity-70',
                 )}
               >

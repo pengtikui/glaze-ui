@@ -143,7 +143,7 @@ export function DistributionBarCard({
               </div>
               <div className="flex shrink-0 items-center gap-3 whitespace-nowrap tabular-nums">
                 {seg.amount && <span className="font-glaze-display font-semibold">{seg.amount}</span>}
-                <span className="w-10 text-right font-glaze-mono text-xs" style={{ color: theme.soft }}>
+                <span className="w-10 text-end font-glaze-mono text-xs" style={{ color: theme.soft }}>
                   {seg.percent}%
                 </span>
               </div>

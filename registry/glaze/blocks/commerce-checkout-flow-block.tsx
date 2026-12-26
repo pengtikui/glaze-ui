@@ -352,7 +352,7 @@ export function CommerceCheckoutFlowBlock({
             </p>
           </div>
 
-          <div className="grid w-full max-w-xl grid-cols-1 gap-3 rounded-inner bg-glaze-n25 p-4 text-left sm:grid-cols-2">
+          <div className="grid w-full max-w-xl grid-cols-1 gap-3 rounded-inner bg-glaze-n25 p-4 text-start sm:grid-cols-2">
             <div>
               <div className="text-xs text-glaze-n600">收件人与邮箱</div>
               <div className="mt-1 text-sm font-semibold text-glaze-n900">
@@ -479,7 +479,7 @@ export function CommerceCheckoutFlowBlock({
                         </button>
                       </div>
 
-                      <span className="min-w-20 text-right font-glaze-mono text-sm font-semibold tabular-nums text-glaze-n900">
+                      <span className="min-w-20 text-end font-glaze-mono text-sm font-semibold tabular-nums text-glaze-n900">
                         ¥{(item.price * item.quantity).toLocaleString()}
                       </span>
 
@@ -564,7 +564,7 @@ export function CommerceCheckoutFlowBlock({
                     nativeButton
                     render={<button type="button" />}
                     className={cn(
-                      'flex cursor-pointer flex-col items-start gap-2 rounded-inner p-3.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                      'flex cursor-pointer flex-col items-start gap-2 rounded-inner p-3.5 text-start transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                       active
                         ? 'bg-glaze-accent-100 text-glaze-accent-900'
                         : 'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n50',

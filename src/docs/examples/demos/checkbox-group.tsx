@@ -47,7 +47,7 @@ function CheckboxGroupParentDemo() {
           <Checkbox parent />
           全部权限
         </label>
-        <div className="ml-6 flex flex-col gap-2.5 border-l border-glaze-n100 pl-3.5">
+        <div className="ms-6 flex flex-col gap-2.5 border-s border-glaze-n100 ps-3.5">
           {allPermissions.map((value) => (
             <label
               key={value}
@@ -110,7 +110,7 @@ export function Example() {
         <Checkbox parent />
         全部权限
       </label>
-      <div className="ml-6 flex flex-col gap-2">
+      <div className="ms-6 flex flex-col gap-2">
         {[
           { value: 'read', label: '只读查看' },
           { value: 'write', label: '配置编辑' },

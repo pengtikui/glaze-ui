@@ -116,7 +116,7 @@ export function OpsLogSearchBlock({
     <section data-slot="ops-log-search-block" className={cn('flex flex-col', className)} {...props}>
       <Tile className="min-w-0 gap-5 p-6">
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="m-0 mr-auto text-lg font-semibold">{title}</h3>
+          <h3 className="m-0 me-auto text-lg font-semibold">{title}</h3>
           <InputGroup size="sm" className="w-full sm:w-64">
             <InputGroupAddon>
               <MagnifyingGlassIcon size={16} />
@@ -190,12 +190,12 @@ export function OpsLogSearchBlock({
                   type="button"
                   aria-expanded={open}
                   onClick={() => setExpanded(open ? null : entry.id)}
-                  className="flex w-full cursor-pointer flex-wrap items-center gap-x-3 gap-y-0.5 rounded-item px-3 py-2 text-left outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 md:flex-nowrap"
+                  className="flex w-full cursor-pointer flex-wrap items-center gap-x-3 gap-y-0.5 rounded-item px-3 py-2 text-start outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 md:flex-nowrap"
                 >
                   <CaretRightIcon
                     size={12}
                     weight="bold"
-                    className={cn('shrink-0 text-glaze-n500 transition-transform', open && 'rotate-90')}
+                    className={cn('shrink-0 text-glaze-n500 transition-transform', open ? 'rotate-90' : 'rtl:-scale-x-100')}
                     aria-hidden
                   />
                   <span className="shrink-0 text-glaze-n600">{entry.time}</span>

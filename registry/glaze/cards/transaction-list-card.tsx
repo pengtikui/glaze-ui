@@ -94,7 +94,7 @@ export function TransactionListCard({
               >
                 <TypeIcon size={16} weight="bold" />
               </span>
-              <span className="flex min-w-0 flex-1 flex-col text-left">
+              <span className="flex min-w-0 flex-1 flex-col text-start">
                 <span className="truncate text-sm leading-5 font-semibold">{tx.title}</span>
                 <span className="truncate text-xs leading-4" style={{ color: theme.soft }}>
                   {tx.sub}
@@ -105,10 +105,10 @@ export function TransactionListCard({
                   className="font-glaze-display text-sm leading-5 font-semibold whitespace-nowrap tabular-nums"
                   style={{ color: inflow ? upInk : downInk }}
                 >
-                  {tx.amount}
+                  <bdi dir="ltr">{tx.amount}</bdi>
                 </span>
                 <span className="text-xs leading-4 whitespace-nowrap" style={{ color: theme.soft }}>
-                  {tx.time}
+                  <bdi>{tx.time}</bdi>
                 </span>
               </span>
             </>

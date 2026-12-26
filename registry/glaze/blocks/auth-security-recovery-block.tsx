@@ -597,7 +597,7 @@ export function AuthSecurityRecoveryBlock({
               <TableHead>客户端</TableHead>
               <TableHead>登录地点与 IP</TableHead>
               <TableHead>最近活跃</TableHead>
-              <TableHead className="text-right">操作</TableHead>
+              <TableHead className="text-end">操作</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -627,7 +627,7 @@ export function AuthSecurityRecoveryBlock({
                     {session.lastActive}
                   </StatusPill>
                 </TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   {session.current ? (
                     <span className="text-xs text-glaze-n600">本机</span>
                   ) : (

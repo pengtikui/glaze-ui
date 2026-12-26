@@ -158,7 +158,7 @@ export function AiVoiceBar({
         data-slot="ai-voice-bar"
         data-state={state}
         className={cn(
-          'inline-flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4 py-1 has-[>[data-slot=ai-voice-bar-stop]]:pr-1.5',
+          'inline-flex h-10 items-center gap-3 rounded-full bg-glaze-n25 px-4 py-1 has-[>[data-slot=ai-voice-bar-stop]]:pe-1.5',
           className,
         )}
         {...props}

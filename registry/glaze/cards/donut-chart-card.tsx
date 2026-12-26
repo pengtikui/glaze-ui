@@ -89,7 +89,7 @@ export function DonutChartCard({
               <span className="shrink-0 font-semibold whitespace-nowrap">
                 {g.display ?? g.value.toLocaleString('en-US')}
               </span>
-              <span className="w-11 shrink-0 text-right whitespace-nowrap" style={{ color: theme.soft }}>
+              <span className="w-11 shrink-0 text-end whitespace-nowrap" style={{ color: theme.soft }}>
                 {g.pct}%
               </span>
             </div>

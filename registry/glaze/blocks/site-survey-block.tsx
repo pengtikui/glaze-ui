@@ -256,7 +256,7 @@ export function SiteSurveyBlock({
             <QuestionnaireSkip size="lg" className="text-(--tile-ink)" />
             <QuestionnaireNext size="lg">
               下一题
-              <ArrowRightIcon size={18} weight="bold" />
+              <ArrowRightIcon className="rtl:-scale-x-100" size={18} weight="bold" />
             </QuestionnaireNext>
             <QuestionnaireSubmit size="lg" />
           </QuestionnaireActions>

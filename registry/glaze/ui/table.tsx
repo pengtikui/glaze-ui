@@ -45,7 +45,7 @@ export function Table({
           data-slot="table"
           data-density={density}
           className={cn(
-            'w-full border-collapse text-left text-sm text-glaze-n900 tabular-nums',
+            'w-full border-collapse text-start text-sm text-glaze-n900 tabular-nums',
             className,
           )}
           {...props}
@@ -112,7 +112,7 @@ export function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
     <th
       data-slot="table-head"
       className={cn(
-        'border-b border-glaze-n150 text-left font-medium whitespace-nowrap text-glaze-n600 select-none',
+        'border-b border-glaze-n150 text-start font-medium whitespace-nowrap text-glaze-n600 select-none',
         DENSITY_HEAD_PADDING[density],
         stickyHeader && 'sticky top-0 z-10 bg-glaze-n0',
         className,
@@ -122,14 +122,16 @@ export function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
   )
 }
 
-export function TableCell({ className, ...props }: React.ComponentProps<'td'>) {
+export function TableCell({ className, children, ...props }: React.ComponentProps<'td'>) {
   const { density } = React.useContext(TableContext)
   return (
     <td
       data-slot="table-cell"
       className={cn('align-middle text-glaze-n900', DENSITY_CELL_PADDING[density], className)}
       {...props}
-    />
+    >
+      {typeof children === 'string' ? <bdi>{children}</bdi> : children}
+    </td>
   )
 }
 

@@ -16,10 +16,10 @@ function CountBadgeInteractiveDemo() {
       </div>
       <div className="flex items-center gap-1.5">
         <Button size="sm" variant="secondary" onClick={() => setCount((c) => Math.max(0, c - 1))}>
-          -1
+          <bdi dir="ltr">-1</bdi>
         </Button>
         <Button size="sm" variant="secondary" onClick={() => setCount((c) => c + 1)}>
-          +1
+          <bdi dir="ltr">+1</bdi>
         </Button>
         <Button size="sm" variant="soft" onClick={() => setCount(120)}>
           设为 120
@@ -69,7 +69,7 @@ export function Example() {
   return (
     <div className="flex items-center gap-3">
       <CountBadge count={count > 99 ? '99+' : count} hue="coral" />
-      <Button size="sm" variant="secondary" onClick={() => setCount((c) => c + 1)}>+1</Button>
+      <Button size="sm" variant="secondary" onClick={() => setCount((c) => c + 1)}><bdi dir="ltr">+1</bdi></Button>
     </div>
   )
 }`,

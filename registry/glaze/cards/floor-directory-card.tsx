@@ -54,7 +54,7 @@ export function FloorDirectoryCard({
                   onFloorChange?.(floor)
                 }}
                 className={cn(
-                  'flex min-h-11 w-full cursor-pointer items-center gap-3 px-3 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                  'flex min-h-11 w-full cursor-pointer items-center gap-3 px-3 py-2 text-start outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                   i === 0 && 'rounded-t-overlay',
                 )}
                 style={{ backgroundColor: palette[active ? 300 : 100], color: palette[900] }}

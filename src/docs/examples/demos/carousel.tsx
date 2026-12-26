@@ -106,7 +106,7 @@ const REVIEWS = [
 function CarouselCount() {
   const { value, count } = useCarousel()
   return (
-    <span className="mr-1 text-xs text-glaze-n600">{count > 0 && `${value + 1} / ${count}`}</span>
+    <span className="me-1 text-xs text-glaze-n600">{count > 0 && `${value + 1} / ${count}`}</span>
   )
 }
 
@@ -386,7 +386,7 @@ const REVIEWS = [
 function CarouselCount() {
   const { value, count } = useCarousel()
   return (
-    <span className="mr-1 text-xs text-glaze-n600">{count > 0 && \`\${value + 1} / \${count}\`}</span>
+    <span className="me-1 text-xs text-glaze-n600">{count > 0 && \`\${value + 1} / \${count}\`}</span>
   )
 }
 

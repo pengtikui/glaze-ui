@@ -176,7 +176,7 @@ export function SocialAppDownloadCard({
           )}
 
           {devices.length > 0 && (
-            <div className="ml-auto flex items-center gap-1.5">
+            <div className="ms-auto flex items-center gap-1.5">
               {devices.map((dev) => (
                 <span
                   key={dev}

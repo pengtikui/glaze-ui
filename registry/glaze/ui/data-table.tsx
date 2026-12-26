@@ -258,7 +258,7 @@ export function createDataTableExpandColumn<TData extends RowData>(): DataTableC
             weight="bold"
             className={cn(
               'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-              isOpen && 'rotate-90',
+              isOpen ? 'rotate-90' : 'rtl:-scale-x-100',
             )}
           />
         </button>
@@ -272,8 +272,10 @@ function getMeta(column: { columnDef: { meta?: unknown } }) {
 }
 
 function getAlignClass(meta: GlazeColumnMeta | undefined) {
-  const align = meta?.align ?? (meta?.numeric ? 'right' : 'left')
-  return align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : undefined
+  if (meta?.align === 'left') return 'text-left'
+  if (meta?.align === 'right') return 'text-right'
+  if (meta?.align === 'center') return 'text-center'
+  return meta?.numeric ? 'text-end' : undefined
 }
 
 function hasActiveFilters<TData extends RowData>(table: DataTableInstance<TData>) {
@@ -468,7 +470,7 @@ export function DataTableColumnHeader<TData extends RowData>({
   }
 
   const sorted = column.getIsSorted()
-  const alignRight = getAlignClass(getMeta(column)) === 'text-right'
+  const align = getAlignClass(getMeta(column))
 
   return (
     <button
@@ -477,7 +479,9 @@ export function DataTableColumnHeader<TData extends RowData>({
       className={cn(
         'group inline-flex cursor-pointer items-center gap-1 rounded-full py-0.5 text-xs font-medium transition-colors outline-none',
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-        alignRight && 'flex-row-reverse',
+        align === 'text-end' && 'flex-row-reverse',
+        align === 'text-right' && 'ltr:flex-row-reverse',
+        align === 'text-left' && 'rtl:flex-row-reverse',
         sorted ? 'text-glaze-accent-900' : 'text-glaze-n600 hover:text-glaze-n900',
         className,
       )}
@@ -594,7 +598,7 @@ export function DataTableSearch<TData extends RowData>({
       <MagnifyingGlassIcon
         size={14}
         weight="bold"
-        className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-glaze-n500"
+        className="pointer-events-none absolute top-1/2 start-3.5 -translate-y-1/2 text-glaze-n500"
       />
       <Input
         size="sm"
@@ -605,14 +609,14 @@ export function DataTableSearch<TData extends RowData>({
           table.setPageIndex(0)
         }}
         placeholder={placeholder}
-        className="pr-9 pl-9"
+        className="pe-9 ps-9"
       />
       {value && (
         <button
           type="button"
           onClick={() => table.setGlobalFilter('')}
           aria-label="清空搜索"
-          className="glaze-hit-area absolute top-1/2 right-2.5 inline-flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
+          className="glaze-hit-area absolute top-1/2 end-2.5 inline-flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-glaze-n500 hover:bg-glaze-n100 hover:text-glaze-n900"
         >
           <XIcon size={14} weight="bold" />
         </button>

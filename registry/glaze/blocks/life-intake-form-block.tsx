@@ -135,7 +135,7 @@ export function LifeIntakeFormBlock({
   const label = (text: string, key: keyof IntakeAnswers) => (
     <>
       {text}
-      {missing(key) && <span className="ml-2 text-xs text-glaze-coral-700">未填</span>}
+      {missing(key) && <span className="ms-2 text-xs text-glaze-coral-700">未填</span>}
     </>
   )
 
@@ -154,7 +154,7 @@ export function LifeIntakeFormBlock({
       className={cn('glaze-accent-aqua grid grid-cols-1 items-start lg:grid-cols-[17rem_minmax(0,1fr)]', className)}
       {...props}
     >
-      <aside className="flex flex-col gap-6 rounded-t-tile bg-glaze-aqua-300 p-6 text-glaze-aqua-900 lg:sticky lg:top-4 lg:min-h-150 lg:rounded-tile lg:rounded-r-none">
+      <aside className="flex flex-col gap-6 rounded-t-tile bg-glaze-aqua-300 p-6 text-glaze-aqua-900 lg:sticky lg:top-4 lg:min-h-150 lg:rounded-tile lg:rounded-e-none">
         <div className="flex items-start justify-between gap-4 lg:flex-col">
           <FeatureIcon hue="aqua" surface="none" className="order-last size-16 lg:order-none lg:size-24">
             <StethoscopeIcon />
@@ -172,7 +172,7 @@ export function LifeIntakeFormBlock({
                 <button
                   type="button"
                   onClick={() => goTo(section.id)}
-                  className="flex w-full cursor-pointer items-center gap-3 rounded-control py-2 text-left text-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+                  className="flex w-full cursor-pointer items-center gap-3 rounded-control py-2 text-start text-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                 >
                   <span
                     className={cn(
@@ -195,7 +195,7 @@ export function LifeIntakeFormBlock({
       </aside>
 
       {submitted ? (
-        <div className="flex min-h-150 flex-col items-center justify-center gap-4 rounded-b-tile bg-glaze-n0 p-8 text-center lg:rounded-tile lg:rounded-l-none">
+        <div className="flex min-h-150 flex-col items-center justify-center gap-4 rounded-b-tile bg-glaze-n0 p-8 text-center lg:rounded-tile lg:rounded-s-none">
           <CheckCircleIcon size={64} weight="duotone" className="text-glaze-accent-500" aria-hidden />
           <span className="text-2xl font-semibold">登记好了，{answers.name}</span>
           <span className="text-base text-glaze-n600">请到二楼候诊区等候叫号</span>
@@ -204,7 +204,7 @@ export function LifeIntakeFormBlock({
           </Button>
         </div>
       ) : (
-        <div className="flex min-w-0 flex-col gap-12 rounded-b-tile bg-glaze-n0 p-5 sm:p-10 lg:rounded-tile lg:rounded-l-none">
+        <div className="flex min-w-0 flex-col gap-12 rounded-b-tile bg-glaze-n0 p-5 sm:p-10 lg:rounded-tile lg:rounded-s-none">
           <section id={`${id}-person`} className="flex scroll-mt-6 flex-col gap-5">
             <SectionTitle number={1}>{SECTIONS[0]!.title}</SectionTitle>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

@@ -264,8 +264,8 @@ export function InventoryPage() {
               <TableRow>
                 <TableHead>商品</TableHead>
                 <TableHead>库存</TableHead>
-                <TableHead className="text-right">在途</TableHead>
-                <TableHead className="text-right">日均销量</TableHead>
+                <TableHead className="text-end">在途</TableHead>
+                <TableHead className="text-end">日均销量</TableHead>
                 <TableHead>状态</TableHead>
               </TableRow>
             </TableHeader>
@@ -282,7 +282,7 @@ export function InventoryPage() {
                     <TableCell>
                       <button
                         type="button"
-                        className="flex cursor-pointer flex-col border-0 bg-transparent p-0 text-left text-glaze-n900 outline-none focus-visible:underline"
+                        className="flex cursor-pointer flex-col border-0 bg-transparent p-0 text-start text-glaze-n900 outline-none focus-visible:underline"
                       >
                         <span className="font-medium whitespace-nowrap">{item.name}</span>
                         <span className="font-glaze-mono text-xs text-glaze-n600">{item.sku}</span>
@@ -300,8 +300,8 @@ export function InventoryPage() {
                         <span className="tabular-nums">{item.stock.toLocaleString('en-US')}</span>
                       </span>
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">{item.incoming || '—'}</TableCell>
-                    <TableCell className="text-right tabular-nums">{item.daily}</TableCell>
+                    <TableCell className="text-end tabular-nums">{item.incoming || '—'}</TableCell>
+                    <TableCell className="text-end tabular-nums">{item.daily}</TableCell>
                     <TableCell>
                       <StatusPill status={meta.status} size="sm">
                         {meta.label}

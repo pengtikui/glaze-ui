@@ -165,7 +165,7 @@ export function PortfolioPage() {
 
         {/* Poster lettering that scales with the window, so it is drawn rather than set in the type scale */}
         <h1 className="m-0">
-          <svg viewBox="0 0 1200 520" role="img" aria-label="让招牌自己说话" className="block max-h-[60svh] w-full">
+          <svg direction="ltr" viewBox="0 0 1200 520" role="img" aria-label="让招牌自己说话" className="block max-h-[60svh] w-full">
             <g className="font-glaze-display" fill="currentColor" fontWeight="700" letterSpacing="-6">
               <text x="0" y="220" fontSize="236">让招牌</text>
               <text x="1200" y="484" fontSize="236" textAnchor="end">自己说话</text>
@@ -195,7 +195,7 @@ export function PortfolioPage() {
               className={cn(
                 'flex flex-col gap-8 overflow-hidden px-5 py-12 sm:px-10 lg:sticky lg:top-0 lg:h-svh lg:min-h-160',
                 sideBySide && 'lg:flex-row lg:gap-16',
-                project.layout === 'half' && 'lg:py-0 lg:pr-0',
+                project.layout === 'half' && 'lg:py-0 lg:pe-0',
                 project.tone,
               )}
             >
@@ -235,7 +235,7 @@ export function PortfolioPage() {
             >
               <span className="col-span-2 font-glaze-display text-4xl font-semibold tracking-tight sm:col-span-1 sm:text-5xl">{service.name}</span>
               <span className="text-lg tabular-nums">{service.price}</span>
-              <span className="text-right text-lg text-glaze-n600 tabular-nums">{service.time}</span>
+              <span className="text-end text-lg text-glaze-n600 tabular-nums">{service.time}</span>
             </li>
           ))}
         </ul>

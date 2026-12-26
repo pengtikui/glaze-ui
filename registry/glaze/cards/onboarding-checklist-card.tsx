@@ -109,7 +109,7 @@ export function OnboardingChecklistCard({
 
       <Progress value={pct} max={100} size="sm" />
 
-      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-0.5">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pe-0.5">
         {steps.map((step) => {
           const isDone = Boolean(checkedMap[step.id])
           return (
@@ -147,7 +147,7 @@ export function OnboardingChecklistCard({
                   className="shrink-0"
                 >
                   {step.actionLabel}
-                  <ArrowRightIcon size={13} weight="bold" />
+                  <ArrowRightIcon className="rtl:-scale-x-100" size={13} weight="bold" />
                 </Button>
               )}
             </div>

@@ -245,7 +245,7 @@ export function Carousel({
 
 /**
  * The row (or column) of slides; `className` goes on the row itself, inside the clipping viewport.
- * Slides are 16px apart: for another gap, change `-ml-4` here and `pl-4` on CarouselItem together (`-mt-4` / `pt-4` when vertical).
+ * Slides are 16px apart: for another gap, change `-ms-4` here and `ps-4` on CarouselItem together (`-mt-4` / `pt-4` when vertical).
  */
 export function CarouselContent({ className, ...props }: React.ComponentProps<'div'>) {
   const { orientation } = useCarousel()
@@ -264,7 +264,7 @@ export function CarouselContent({ className, ...props }: React.ComponentProps<'d
           // No text selection: with a mouse it would start on every drag
           'flex select-none',
           // Leave the other axis and pinch zoom to the browser on touch screens
-          vertical ? '-mt-4 touch-pan-x touch-pinch-zoom flex-col' : '-ml-4 touch-pan-y touch-pinch-zoom',
+          vertical ? '-mt-4 touch-pan-x touch-pinch-zoom flex-col' : '-ms-4 touch-pan-y touch-pinch-zoom',
           className,
         )}
         {...props}
@@ -283,7 +283,7 @@ export function CarouselItem({ className, ...props }: React.ComponentProps<'div'
       aria-roledescription="幻灯片"
       className={cn(
         'min-w-0 shrink-0 grow-0 basis-full',
-        orientation === 'vertical' ? 'pt-4' : 'pl-4',
+        orientation === 'vertical' ? 'pt-4' : 'ps-4',
         className,
       )}
       {...props}

@@ -102,7 +102,7 @@ export function SocialStatusCard({
             {elapsed}
           </span>
         )}
-        {href && <ArrowUpRightIcon size={15} weight="bold" className="ml-auto shrink-0" style={{ color: theme.ink }} />}
+        {href && <ArrowUpRightIcon size={15} weight="bold" className="ms-auto shrink-0" style={{ color: theme.ink }} />}
       </div>
     </Tile>
   )

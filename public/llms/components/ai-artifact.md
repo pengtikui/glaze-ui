@@ -115,7 +115,7 @@ export function Example() {
           <TreeViewItem value="src/services/auth/token.ts">
             <TreeViewItemTrigger icon={<FileCodeIcon size={14} weight="duotone" />}>
               <span className="font-glaze-mono">token.ts</span>
-              <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
+              <HueTag hue="mint" size="xs" className="ms-auto">A</HueTag>
             </TreeViewItemTrigger>
           </TreeViewItem>
         </TreeViewItemContent>

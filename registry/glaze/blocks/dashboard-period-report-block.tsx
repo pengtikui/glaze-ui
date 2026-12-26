@@ -197,7 +197,7 @@ export function DashboardPeriodReportBlock({
         </Picker>
         <Button
           variant="secondary"
-          className="ml-auto"
+          className="ms-auto"
           onClick={() => {
             onPrint?.(period, date)
             window.print()
@@ -240,7 +240,7 @@ export function DashboardPeriodReportBlock({
                     ) : (
                       <>
                         {fact.change >= 0 ? <ArrowUpRightIcon size={14} /> : <ArrowDownRightIcon size={14} />}
-                        {signed(fact.change)}
+                        <bdi dir="ltr">{signed(fact.change)}</bdi>
                       </>
                     )}
                   </span>
@@ -284,15 +284,15 @@ export function DashboardPeriodReportBlock({
             <tbody>
               {lines.map((line) => (
                 <tr key={line.name} className="border-b border-glaze-n150">
-                  <th scope="row" className="w-32 py-3 pr-4 text-left font-medium">
+                  <th scope="row" className="w-32 py-3 pe-4 text-start font-medium">
                     {line.name}
                     {line === lines.at(-1) && <sup>2</sup>}
                   </th>
-                  <td className="hidden py-3 pr-6 sm:table-cell">
+                  <td className="hidden py-3 pe-6 sm:table-cell">
                     <span className="block h-3 bg-glaze-accent-300" style={{ width: `${(line.share / Math.max(...lines.map((l) => l.share))) * 100}%` }} />
                   </td>
-                  <td className="w-16 py-3 text-right text-glaze-n600">{Math.round(line.share * 100)}%</td>
-                  <td className="w-32 py-3 text-right font-medium">{money(revenue * line.share)}</td>
+                  <td className="w-16 py-3 text-end text-glaze-n600">{Math.round(line.share * 100)}%</td>
+                  <td className="w-32 py-3 text-end font-medium">{money(revenue * line.share)}</td>
                 </tr>
               ))}
             </tbody>
@@ -300,7 +300,7 @@ export function DashboardPeriodReportBlock({
         </Section>
 
         <footer className="mt-10 border-t border-glaze-n900 pt-4 text-xs text-glaze-n600">
-          <ol className="m-0 flex list-decimal flex-col gap-1 pl-4">
+          <ol className="m-0 flex list-decimal flex-col gap-1 ps-4">
             <li>营业额为扣除退款后的实收金额。</li>
             <li>包含线上商城的订单。</li>
           </ol>

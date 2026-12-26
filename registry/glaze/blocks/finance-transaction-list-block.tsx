@@ -122,7 +122,7 @@ export function FinanceTransactionListBlock({
     >
       <Tile className="min-w-0 gap-4 p-6 lg:col-span-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="m-0 mr-auto text-lg font-semibold">{title}</h3>
+          <h3 className="m-0 me-auto text-lg font-semibold">{title}</h3>
           <SegmentedControl size="sm" options={DIRECTIONS} value={direction} onValueChange={setDirection} aria-label="收支" />
           <InputGroup size="sm" className="w-full sm:w-44">
             <InputGroupAddon>
@@ -156,7 +156,7 @@ export function FinanceTransactionListBlock({
                     key={item.id}
                     type="button"
                     onClick={() => onTransactionSelect?.(item)}
-                    className="-mx-3 flex cursor-pointer items-center gap-3 rounded-item px-3 py-2.5 text-left outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+                    className="-mx-3 flex cursor-pointer items-center gap-3 rounded-item px-3 py-2.5 text-start outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                   >
                     <ItemIcon hue={meta?.hue}>
                       <CategoryIcon weight="duotone" />
@@ -222,11 +222,11 @@ export function FinanceTransactionListBlock({
               )}
             >
               <span className="size-2 rounded-full" style={{ backgroundColor: HUE_PALETTES[item.meta.hue][500] }} />
-              <span className="flex-1 text-left">{item.meta.label}</span>
+              <span className="flex-1 text-start">{item.meta.label}</span>
               <span className="text-glaze-n600 tabular-nums">
                 {item.amount / spendingTotal < 0.01 ? '<1' : Math.round((item.amount / spendingTotal) * 100)}%
               </span>
-              <span className="w-24 text-right font-medium tabular-nums">{formatAmount(item.amount)}</span>
+              <span className="w-24 text-end font-medium tabular-nums">{formatAmount(item.amount)}</span>
             </button>
           ))}
         </div>

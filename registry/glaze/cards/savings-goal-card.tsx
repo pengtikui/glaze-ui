@@ -91,7 +91,7 @@ export function SavingsGoalCard({
             className="flex items-center justify-between gap-2 text-xs"
             style={{ color: theme.soft }}
           >
-            {monthlyPlan && <span className="truncate">{monthlyPlan}</span>}
+            {monthlyPlan && <span className="truncate"><bdi>{monthlyPlan}</bdi></span>}
             {eta && <span className="shrink-0 whitespace-nowrap">{eta}</span>}
           </div>
         )}

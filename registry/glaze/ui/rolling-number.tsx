@@ -94,6 +94,7 @@ export function RollingNumber({
   return (
     <span
       data-slot="rolling-number"
+      dir="ltr"
       data-trend={trend}
       className={cn('inline-flex items-baseline tabular-nums', className)}
       style={trendColor ? { color: trendColor, ...style } : style}

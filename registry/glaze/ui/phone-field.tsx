@@ -205,7 +205,7 @@ export function PhoneField({
             carrier,
             surface,
             size,
-            className: cn('gap-1 pl-1.5', size === 'sm' && 'pl-1', className),
+            className: cn('gap-1 ps-1.5', size === 'sm' && 'ps-1', className),
           }}
         />
       )}
@@ -254,7 +254,7 @@ export function PhoneFieldCountry({
                 <span aria-hidden className="text-base leading-none">
                   {getFlag(selected.value)}
                 </span>
-                +{getCountryCallingCode(selected.value)}
+                <bdi dir="ltr">+{getCountryCallingCode(selected.value)}</bdi>
               </>
             ) : (
               <GlobeIcon size={16} aria-hidden />
@@ -284,7 +284,7 @@ export function PhoneFieldCountry({
                 {getFlag(option.value!)}
               </span>
               <span className="truncate">{option.label}</span>
-              <span className="font-normal text-glaze-n600">+{getCountryCallingCode(option.value!)}</span>
+              <span dir="ltr" className="font-normal text-glaze-n600">+{getCountryCallingCode(option.value!)}</span>
             </ComboboxItem>
           )}
         </ComboboxList>

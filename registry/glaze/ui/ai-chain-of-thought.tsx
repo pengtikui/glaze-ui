@@ -63,7 +63,7 @@ export function AiChainOfThoughtHeader({
     <BaseCollapsible.Trigger
       data-slot="ai-chain-of-thought-header"
       className={cn(
-        'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
+        'group flex w-full cursor-pointer items-center justify-between gap-2 text-start outline-none',
         className,
       )}
       {...props}
@@ -142,7 +142,7 @@ export function AiChainOfThoughtStep({
       data-slot="ai-chain-of-thought-step"
       data-status={status}
       className={cn(
-        'relative flex gap-2.5 pl-0.5',
+        'relative flex gap-2.5 ps-0.5',
         status === 'pending' && 'opacity-60',
         className,
       )}

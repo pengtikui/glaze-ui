@@ -78,7 +78,7 @@ export function SocialMilestoneFeedCard({
                   window.open(item.href, '_blank', 'noopener,noreferrer')
                 }
               }}
-              className="flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-inner px-3 py-2.5 text-left transition-colors hover:brightness-[0.97] glaze-focus"
+              className="flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-inner px-3 py-2.5 text-start transition-colors hover:brightness-[0.97] glaze-focus"
               style={{ backgroundColor: itemBg }}
             >
               <div className="flex min-w-0 items-center gap-2.5">

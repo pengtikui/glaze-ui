@@ -101,6 +101,7 @@ export function AvatarGroupCount({ size = 'md', className, ...props }: AvatarGro
   return (
     <span
       data-slot="avatar-group-count"
+      dir="ltr"
       className={cn(
         'relative inline-flex shrink-0 items-center justify-center rounded-full bg-glaze-n50 font-bold text-glaze-n700',
         SIZE_CLASSES[size],

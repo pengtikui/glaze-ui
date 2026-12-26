@@ -81,7 +81,7 @@ export function GlobeVisitorsCard({
       <Globe
         location={place?.location ?? null}
         aria-label={title}
-        className="mx-auto -my-6 max-w-104 min-w-0 flex-1 sm:-mr-8"
+        className="mx-auto -my-6 max-w-104 min-w-0 flex-1 sm:-me-8"
       >
         {places.map((item) => (
           <GlobeMarker

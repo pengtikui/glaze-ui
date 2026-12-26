@@ -221,7 +221,7 @@ export function AiCheckpoint({ className, children, ...props }: React.ComponentP
       {...props}
     >
       <span className="h-px flex-1 bg-glaze-n100" />
-      <div className="flex items-center gap-2 rounded-full bg-glaze-n25 px-3 py-1 text-xs font-medium text-glaze-n700 has-[>[data-slot=ai-checkpoint-restore]]:pr-2">
+      <div className="flex items-center gap-2 rounded-full bg-glaze-n25 px-3 py-1 text-xs font-medium text-glaze-n700 has-[>[data-slot=ai-checkpoint-restore]]:pe-2">
         <FlagBannerIcon size={14} weight="duotone" className="text-glaze-accent-700" />
         {children ?? <AiCheckpointLabel />}
       </div>
@@ -261,7 +261,7 @@ export function AiCheckpointRestore({
       type="button"
       data-slot="ai-checkpoint-restore"
       className={cn(
-        'glaze-focus glaze-hit-area ml-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-xs font-medium text-glaze-n900 hover:bg-glaze-accent-100 hover:text-glaze-accent-900',
+        'glaze-focus glaze-hit-area ms-1 inline-flex cursor-pointer items-center gap-1 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-xs font-medium text-glaze-n900 hover:bg-glaze-accent-100 hover:text-glaze-accent-900',
         PRESS_CLASS,
         className,
       )}

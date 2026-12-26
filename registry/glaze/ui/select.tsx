@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Select as BaseSelect } from '@base-ui/react/select'
 import { CaretUpDownIcon, CheckIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
@@ -106,7 +107,7 @@ export function SelectContent({
 }: SelectContentProps) {
   const filterable = React.useContext(SelectFilterContext)
   return (
-    <BaseSelect.Portal>
+    <BaseSelect.Portal dir={useDirection()}>
       <BaseSelect.Positioner
         side={side}
         sideOffset={sideOffset}

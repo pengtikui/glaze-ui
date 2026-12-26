@@ -89,13 +89,13 @@ export function KeyValueValue({
     <dd
       data-slot="key-value-value"
       className={cn(
-        'm-0 flex min-w-0 items-center justify-end gap-1.5 text-right font-medium',
+        'm-0 flex min-w-0 items-center justify-end gap-1.5 text-end font-medium',
         mono && 'font-glaze-mono text-sm',
         className,
       )}
       {...props}
     >
-      <span className="truncate">{children}</span>
+      <span className="truncate">{typeof children === 'string' ? <bdi>{children}</bdi> : children}</span>
       {copyValue !== undefined && (
         <CopyButton
           value={copyValue}

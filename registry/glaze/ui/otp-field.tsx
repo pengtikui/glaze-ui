@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { DirectionProvider } from '@base-ui/react/direction-provider'
 import { OTPField as BaseOTPField } from '@base-ui/react/otp-field'
 import { cn } from 'cn'
 
@@ -10,14 +11,17 @@ export interface OTPFieldProps extends React.ComponentProps<typeof BaseOTPField.
 const OTPFieldSurfaceContext = React.createContext<'soft' | 'white'>('soft')
 
 /** One-time code input root; put one OTPFieldInput per digit inside, and OTPFieldSeparator where a separator is needed. */
-export function OTPField({ surface = 'soft', className, ...props }: OTPFieldProps) {
+export function OTPField({ surface = 'soft', dir = 'ltr', className, ...props }: OTPFieldProps) {
   return (
     <OTPFieldSurfaceContext.Provider value={surface}>
-      <BaseOTPField.Root
-        data-slot="otp-field"
-        className={cn('inline-flex max-w-full items-center gap-2', className)}
-        {...props}
-      />
+      <DirectionProvider direction={dir === 'rtl' ? 'rtl' : 'ltr'}>
+        <BaseOTPField.Root
+          data-slot="otp-field"
+          dir={dir}
+          className={cn('inline-flex max-w-full items-center gap-2', className)}
+          {...props}
+        />
+      </DirectionProvider>
     </OTPFieldSurfaceContext.Provider>
   )
 }

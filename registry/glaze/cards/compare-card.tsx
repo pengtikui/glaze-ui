@@ -42,7 +42,7 @@ export function CompareCard({
         style={{ color: theme.soft }}
       >
         <span className="truncate">{label}</span>
-        <span className="shrink-0 whitespace-nowrap">{delta}</span>
+        <span className="shrink-0 whitespace-nowrap"><bdi dir="ltr">{delta}</bdi></span>
       </span>
       <span className="flex flex-col gap-3">
         <span className="flex flex-col gap-1.5">

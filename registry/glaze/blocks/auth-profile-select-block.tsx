@@ -138,8 +138,8 @@ export function AuthProfileSelectBlock({
       <span className={cn('absolute inset-0 transition-colors duration-300', profile || guest ? 'bg-glaze-ink/80' : 'bg-glaze-ink/55')} />
 
       {profile && !done && (
-        <Button size="icon" variant="dark-surface" aria-label="返回" onClick={back} className="absolute top-6 left-6 z-10">
-          <ArrowLeftIcon size={18} weight="bold" />
+        <Button size="icon" variant="dark-surface" aria-label="返回" onClick={back} className="absolute top-6 start-6 z-10">
+          <ArrowLeftIcon className="rtl:-scale-x-100" size={18} weight="bold" />
         </Button>
       )}
 

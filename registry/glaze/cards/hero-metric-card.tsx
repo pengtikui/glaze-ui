@@ -55,7 +55,7 @@ export function HeroMetricCard({
             className="rounded-full px-2.5 py-1 text-sm font-semibold"
             style={{ backgroundColor: theme.track, color: theme.ink }}
           >
-            {delta}
+            <bdi dir="ltr">{delta}</bdi>
           </span>
         )}
       </span>

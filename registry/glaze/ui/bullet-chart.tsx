@@ -83,7 +83,7 @@ export function BulletChart({
               {/* Three background bands */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0"
+                className="pointer-events-none absolute inset-y-0 start-0"
                 style={{
                   width: toPct(ranges[2]),
                   backgroundColor: theme.isDark ? alpha(theme.tile.ink, 10) : 'var(--glaze-n50)',
@@ -91,7 +91,7 @@ export function BulletChart({
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0"
+                className="pointer-events-none absolute inset-y-0 start-0"
                 style={{
                   width: toPct(ranges[1]),
                   backgroundColor: theme.isDark ? alpha(theme.tile.ink, 16) : 'var(--glaze-n100)',
@@ -99,7 +99,7 @@ export function BulletChart({
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0"
+                className="pointer-events-none absolute inset-y-0 start-0"
                 style={{
                   width: toPct(ranges[0]),
                   backgroundColor: theme.isDark ? alpha(theme.tile.ink, 22) : 'var(--glaze-n150)',
@@ -120,9 +120,9 @@ export function BulletChart({
                 {item.target !== undefined && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-0.5 -bottom-0.5 w-[2.5px] -translate-x-1/2 rounded-full"
+                    className="pointer-events-none absolute -top-0.5 -bottom-0.5 w-[2.5px] -translate-x-1/2 rounded-full rtl:translate-x-1/2"
                     style={{
-                      left: toPct(item.target),
+                      insetInlineStart: toPct(item.target),
                       backgroundColor: theme.tile.ink,
                     }}
                   />

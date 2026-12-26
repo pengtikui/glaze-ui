@@ -100,7 +100,7 @@ export function DatePickerTrigger({
       data-slot={`${unit.slot}-trigger`}
       disabled={disabled}
       className={cn(
-        'inline-flex cursor-pointer items-center justify-between gap-2.5 text-left font-medium text-glaze-n900 select-none',
+        'inline-flex cursor-pointer items-center justify-between gap-2.5 text-start font-medium text-glaze-n900 select-none',
         TRIGGER_SIZE[size],
         PILL_CONTROL,
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
@@ -142,7 +142,7 @@ export function DatePickerValue({
   else if (range) {
     const from = picker.format(range.from)
     const to = picker.format(range.to)
-    text = mode === 'single' || from === to ? from : `${from} – ${to}`
+    text = <bdi>{mode === 'single' || from === to ? from : `${from} – ${to}`}</bdi>
   }
 
   return (

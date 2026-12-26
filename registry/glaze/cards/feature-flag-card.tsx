@@ -71,7 +71,7 @@ export function FeatureFlagCard({
           onValueChange={(next) => setRollout(next as number)}
           onValueCommitted={(next) => onChange?.({ enabled, rollout: next as number })}
         />
-        <span className={cn('w-14 text-right text-2xl font-semibold tracking-tight', !enabled && 'text-(--tile-soft)')}>
+        <span className={cn('w-14 text-end text-2xl font-semibold tracking-tight', !enabled && 'text-(--tile-soft)')}>
           {enabled ? rollout : 0}%
         </span>
       </div>

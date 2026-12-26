@@ -94,7 +94,7 @@ export function SocialNewsletterCard({
           </div>
         </div>
 
-        <div className="flex shrink-0 flex-col items-end gap-1 text-right">
+        <div className="flex shrink-0 flex-col items-end gap-1 text-end">
           <div className="flex items-center gap-1.5">
             {readerAvatars.length > 0 && (
               <AvatarGroup>
@@ -163,7 +163,7 @@ export function SocialNewsletterCard({
           ) : (
             <>
               <span>{submitLabel}</span>
-              <ArrowRightIcon size={14} weight="bold" />
+              <ArrowRightIcon className="rtl:-scale-x-100" size={14} weight="bold" />
             </>
           )}
         </button>

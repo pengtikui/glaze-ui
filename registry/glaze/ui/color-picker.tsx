@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { mergeProps } from '@base-ui/react/merge-props'
 import type { Select as BaseSelect } from '@base-ui/react/select'
 import { CaretDownIcon, EyedropperIcon } from '@phosphor-icons/react'
@@ -243,7 +244,7 @@ export function ColorPickerTrigger({
         render
           ? className
           : cn(
-              'inline-flex w-44 cursor-pointer items-center gap-2.5 text-left text-sm font-medium text-glaze-n900 select-none disabled:pointer-events-none disabled:opacity-50',
+              'inline-flex w-44 cursor-pointer items-center gap-2.5 text-start text-sm font-medium text-glaze-n900 select-none disabled:pointer-events-none disabled:opacity-50',
               size === 'sm' ? 'h-8 px-2' : 'h-10 px-3',
               PILL_CONTROL,
               surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,
@@ -433,13 +434,14 @@ function ChannelSlider({ max, value, toColor, track, thumb, thumbLabel, valueTex
 /** Hue, around the color wheel. */
 export function ColorPickerHue(props: ColorSliderProps) {
   const { color } = useColorPicker()
+  const direction = useDirection()
   return (
     <ChannelSlider
       data-slot="color-picker-hue"
       max={359}
       value={Math.min(Math.round(color.h), 359)}
       toColor={(h) => ({ ...color, h })}
-      track="linear-gradient(to right in hsl longer hue, hsl(0 100% 50%), hsl(359 100% 50%))"
+      track={`linear-gradient(to ${direction === 'rtl' ? 'left' : 'right'} in hsl longer hue, hsl(0 100% 50%), hsl(359 100% 50%))`}
       thumb={`hsl(${color.h} 100% 50%)`}
       thumbLabel="色相"
       valueText={(h) => `${h}°`}
@@ -451,6 +453,7 @@ export function ColorPickerHue(props: ColorSliderProps) {
 /** Opacity; needs `alpha` on ColorPicker. */
 export function ColorPickerAlpha(props: ColorSliderProps) {
   const { color } = useColorPicker()
+  const direction = useDirection()
   const solid = formatColor({ ...color, a: 1 }, 'rgb')
   return (
     <ChannelSlider
@@ -458,7 +461,7 @@ export function ColorPickerAlpha(props: ColorSliderProps) {
       max={100}
       value={Math.round(color.a * 100)}
       toColor={(a) => ({ ...color, a: a / 100 })}
-      track={`linear-gradient(to right, transparent, ${solid}), ${CHECKERBOARD}`}
+      track={`linear-gradient(to ${direction === 'rtl' ? 'left' : 'right'}, transparent, ${solid}), ${CHECKERBOARD}`}
       thumb={solid}
       thumbLabel="不透明度"
       valueText={(a) => `${a}%`}
@@ -487,6 +490,7 @@ export function ColorPickerInput({ format: formatProp, size = 'sm', className, .
   return (
     <Input
       data-slot="color-picker-input"
+      dir="ltr"
       aria-label="颜色值"
       size={size}
       spellCheck={false}

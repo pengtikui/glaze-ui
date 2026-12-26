@@ -313,7 +313,7 @@ function CandleTooltip({
         {rows.map(([label, value, color]) => (
           <React.Fragment key={label}>
             <span className="text-glaze-n700">{label}</span>
-            <span className="text-right font-glaze-display font-bold" style={{ color }}>
+            <span className="text-end font-glaze-display font-bold" style={{ color }}>
               {value}
             </span>
           </React.Fragment>

@@ -82,13 +82,13 @@ export function CohortRetentionCard({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full border-separate border-spacing-1.5 text-left">
+        <table className="w-full border-separate border-spacing-1.5 text-start">
           <thead>
             <tr>
-              <th className="min-w-24 pb-1 pr-2 text-xs font-medium text-(--tile-soft)">
+              <th className="min-w-24 pb-1 pe-2 text-xs font-medium text-(--tile-soft) text-start">
                 群组
               </th>
-              <th className="min-w-16 pb-1 pr-2 text-right text-xs font-medium text-(--tile-soft)">
+              <th className="min-w-16 pb-1 pe-2 text-end text-xs font-medium text-(--tile-soft)">
                 人数
               </th>
               {headers.map((header) => (
@@ -104,10 +104,10 @@ export function CohortRetentionCard({
           <tbody>
             {rows.map((row) => (
               <tr key={row.cohort}>
-                <td className="pr-2 text-sm font-semibold whitespace-nowrap text-(--tile-ink)">
+                <td className="pe-2 text-sm font-semibold whitespace-nowrap text-(--tile-ink)">
                   {row.cohort}
                 </td>
-                <td className="pr-2 text-right font-glaze-mono text-xs whitespace-nowrap tabular-nums text-(--tile-soft)">
+                <td className="pe-2 text-end font-glaze-mono text-xs whitespace-nowrap tabular-nums text-(--tile-soft)">
                   {row.size.toLocaleString()}
                 </td>
                 {headers.map((header, idx) => {

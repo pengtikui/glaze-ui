@@ -1,3 +1,4 @@
+import { useDirection } from '@base-ui/react/direction-provider'
 import { HueTag } from '@/components/ui/hue-tag'
 import { cn } from 'cn'
 import {
@@ -33,8 +34,9 @@ export interface SplitCompareCardProps extends CardTileProps {
 }
 
 function PaneContent({ pane }: { pane: SplitComparePane }) {
+  const direction = useDirection()
   return (
-    <div className="flex h-full flex-col justify-between gap-3 rounded-inner bg-glaze-n25 p-4">
+    <div dir={direction} className="flex h-full flex-col justify-between gap-3 rounded-inner bg-glaze-n25 p-4">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <HueTag hue={pane.badgeHue} size="sm">
@@ -61,7 +63,7 @@ function PaneContent({ pane }: { pane: SplitComparePane }) {
       </div>
 
       {pane.snippet && (
-        <pre className="m-0 overflow-x-auto glaze-on-dark rounded-item bg-glaze-ink px-3 py-2.5 font-glaze-mono text-xs leading-relaxed text-glaze-n0/90">
+        <pre dir="ltr" className="m-0 overflow-x-auto glaze-on-dark rounded-item bg-glaze-ink px-3 py-2.5 font-glaze-mono text-xs leading-relaxed text-glaze-n0/90">
           {pane.snippet}
         </pre>
       )}
@@ -93,7 +95,7 @@ export function SplitCompareCard({
       </div>
 
       <div className="h-60 w-full">
-        <ResizablePanelGroup orientation="horizontal">
+        <ResizablePanelGroup dir="ltr" orientation="horizontal">
           <ResizablePanel defaultSize="50%" minSize="28%">
             <PaneContent pane={left} />
           </ResizablePanel>

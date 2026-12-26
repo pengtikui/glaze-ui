@@ -41,7 +41,7 @@ export function Example() {
   return (
     <div className="flex items-center gap-3">
       <CountBadge count={count > 99 ? '99+' : count} hue="coral" />
-      <Button size="sm" variant="secondary" onClick={() => setCount((c) => c + 1)}>+1</Button>
+      <Button size="sm" variant="secondary" onClick={() => setCount((c) => c + 1)}><bdi dir="ltr">+1</bdi></Button>
     </div>
   )
 }

@@ -58,7 +58,7 @@ export function Example() {
         <Checkbox parent />
         All permissions
       </label>
-      <div className="ml-6 flex flex-col gap-2">
+      <div className="ms-6 flex flex-col gap-2">
         {[
           { value: 'read', label: 'View only' },
           { value: 'write', label: 'Edit config' },

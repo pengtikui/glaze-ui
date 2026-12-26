@@ -117,7 +117,7 @@ export function StepSequencerCard({
         >
           {playing ? <PauseIcon size={20} weight="fill" /> : <PlayIcon size={20} weight="fill" />}
         </Button>
-        <span className="mr-auto text-xl font-semibold">{title}</span>
+        <span className="me-auto text-xl font-semibold">{title}</span>
         <ScrubSlider min={60} max={180} value={tempo} onValueChange={setTempo} className="w-44">
           <ScrubSliderLabel>速度</ScrubSliderLabel>
           <ScrubSliderInput />

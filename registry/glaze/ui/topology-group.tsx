@@ -136,13 +136,13 @@ export function TopologyGroupCollapseTrigger({
       aria-expanded={!collapsed}
       aria-label={collapsed ? '展开分组' : '收起分组'}
       className={cn(
-        'glaze-hit-area [--glaze-hit-size:32px] nodrag nopan -ml-1 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-(--topology-group-soft) outline-none transition-colors hover:bg-glaze-n0 hover:text-(--topology-group-ink) focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        'glaze-hit-area [--glaze-hit-size:32px] nodrag nopan -ms-1 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-(--topology-group-soft) outline-none transition-colors hover:bg-glaze-n0 hover:text-(--topology-group-ink) focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         className,
       )}
       {...props}
     >
       {children ??
-        (collapsed ? <CaretRightIcon size={14} weight="bold" /> : <CaretDownIcon size={14} weight="bold" />)}
+        (collapsed ? <CaretRightIcon className="rtl:-scale-x-100" size={14} weight="bold" /> : <CaretDownIcon size={14} weight="bold" />)}
     </button>
   )
 }
@@ -208,7 +208,7 @@ export function TopologyGroupSummary({
     <div
       data-slot="topology-group-summary"
       className={cn(
-        'order-5 ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-xs font-medium text-(--topology-group-summary-ink)',
+        'order-5 ms-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-glaze-n0 px-2.5 py-0.5 text-xs font-medium text-(--topology-group-summary-ink)',
         className,
       )}
       style={{ '--topology-group-summary-ink': SEMANTIC_TOKENS[status].ink, ...style } as CSSVars}

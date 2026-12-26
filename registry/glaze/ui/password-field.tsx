@@ -49,7 +49,7 @@ export function PasswordFieldGroup({
       data-slot="password-field-group"
       data-size={size}
       className={cn(
-        'relative flex w-full items-center gap-2 pr-2 pl-4 text-sm',
+        'relative flex w-full items-center gap-2 pe-2 ps-4 text-sm',
         size === 'sm' ? 'h-8' : 'h-10',
         PILL_CONTROL,
         surface === 'white' ? CONTROL_WHITE : CONTROL_SOFT,

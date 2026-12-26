@@ -82,7 +82,7 @@ export function SeatMapCard({
             let seatNo = 0
             return (
               <div key={r} className="flex items-center gap-4">
-                <span className="w-3 text-right text-2xs text-(--tile-soft)">{r + 1}</span>
+                <span className="w-3 text-end text-2xs text-(--tile-soft)">{r + 1}</span>
                 {blocks.map((count, b) => (
                   <span key={b} className="flex gap-1.5">
                     {Array.from({ length: count }, () => {

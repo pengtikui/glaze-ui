@@ -61,7 +61,7 @@ export function WaterIntakeCard({
           variant={theme.dark ? 'dark-surface' : 'primary'}
           onClick={increment}
         >
-          {cups >= goal ? '重置' : '+1 杯'}
+          <bdi dir="ltr">{cups >= goal ? '重置' : '+1 杯'}</bdi>
         </Button>
       </div>
     </Tile>

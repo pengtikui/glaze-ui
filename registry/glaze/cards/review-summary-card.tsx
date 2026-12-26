@@ -50,7 +50,7 @@ export function ReviewSummaryCard({
               <span className="h-2 flex-1 overflow-hidden rounded-full bg-(--tile-track)">
                 <span className="block h-full rounded-full bg-(--tile-accent)" style={{ width: `${pct}%` }} />
               </span>
-              <span className="w-8 shrink-0 text-right text-(--tile-soft)">{pct}%</span>
+              <span className="w-8 shrink-0 text-end text-(--tile-soft)">{pct}%</span>
             </li>
           )
         })}

@@ -70,22 +70,22 @@ export function TournamentBracketCard({
                   const homeWon = played && match.home!.score! > match.away!.score!
                   const last = column === rounds.length - 1
                   return (
-                    <div key={i} className="relative flex flex-1 items-center py-2 pr-8">
+                    <div key={i} className="relative flex flex-1 items-center py-2 pe-8">
                       {/* Lines to the next round: out to the middle of the gap, then half a match up or down */}
                       {!last && (
-                        <svg aria-hidden viewBox="0 0 32 100" preserveAspectRatio="none" className="absolute inset-y-0 right-0 h-full w-8" fill="none" stroke={theme.accent} strokeWidth="2">
+                        <svg aria-hidden viewBox="0 0 32 100" preserveAspectRatio="none" className="absolute inset-y-0 end-0 h-full w-8 rtl:-scale-x-100" fill="none" stroke={theme.accent} strokeWidth="2">
                           <path
                             d={round.matches.length === 1 ? 'M0 50H32' : i % 2 === 0 ? 'M0 50H16V100' : 'M0 50H16V0'}
                             vectorEffect="non-scaling-stroke"
                           />
                         </svg>
                       )}
-                      {column > 0 && <span aria-hidden className="absolute top-1/2 -left-4 h-0.5 w-4 -translate-y-1/2 bg-(--tile-accent)" />}
+                      {column > 0 && <span aria-hidden className="absolute top-1/2 -start-4 h-0.5 w-4 -translate-y-1/2 bg-(--tile-accent)" />}
                       <div className="relative w-full overflow-hidden rounded-inner bg-glaze-n0 text-glaze-n900">
                         <Side side={match.home} won={homeWon} lost={played && !homeWon} />
                         <Side side={match.away} won={played && !homeWon} lost={homeWon} />
                         {match.time && !played && (
-                          <span className="absolute top-1/2 right-3 -translate-y-1/2 text-xs text-glaze-n600 tabular-nums">{match.time}</span>
+                          <span className="absolute top-1/2 end-3 -translate-y-1/2 text-xs text-glaze-n600 tabular-nums">{match.time}</span>
                         )}
                       </div>
                     </div>

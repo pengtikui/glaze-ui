@@ -130,20 +130,20 @@ export function AssetAllocationCard({
                   />
                   <span className="min-w-0 flex-1 truncate font-medium">{row.name}</span>
                   <span
-                    className="w-11 shrink-0 text-right whitespace-nowrap tabular-nums"
+                    className="w-11 shrink-0 text-end whitespace-nowrap tabular-nums"
                     style={{ color: theme.soft }}
                   >
                     {row.pct}%
                   </span>
-                  <span className="w-20 shrink-0 text-right font-glaze-display font-bold whitespace-nowrap tabular-nums">
+                  <span className="w-20 shrink-0 text-end font-glaze-display font-bold whitespace-nowrap tabular-nums">
                     {row.amount}
                   </span>
                   {hasDelta && (
                     <span
-                      className="w-13 shrink-0 text-right text-xs font-medium whitespace-nowrap tabular-nums"
+                      className="w-13 shrink-0 text-end text-xs font-medium whitespace-nowrap tabular-nums"
                       style={{ color: deltaColor }}
                     >
-                      {row.delta ?? '—'}
+                      <bdi dir="ltr">{row.delta ?? '—'}</bdi>
                     </span>
                   )}
                 </div>

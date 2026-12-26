@@ -106,7 +106,7 @@ export function AreaTrendCard({
       </div>
 
       {!isMulti && axisLabels && axisLabels.length > 0 && (
-        <div className="flex justify-between text-xs" style={{ color: theme.soft }}>
+        <div dir="ltr" className="flex justify-between text-xs" style={{ color: theme.soft }}>
           {axisLabels.map((lbl, i) => (
             <span key={i}>{lbl}</span>
           ))}

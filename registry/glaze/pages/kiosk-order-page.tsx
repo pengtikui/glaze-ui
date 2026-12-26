@@ -123,7 +123,7 @@ function FoodTile({ food, count, onPick }: { food: Food; count: number; onPick: 
       disabled={food.soldOut}
       onClick={onPick}
       className={cn(
-        'group relative flex min-h-60 cursor-pointer flex-col justify-end overflow-hidden rounded-tile text-left outline-none focus-visible:ring-4 focus-visible:ring-glaze-accent-500 disabled:cursor-not-allowed disabled:opacity-50',
+        'group relative flex min-h-60 cursor-pointer flex-col justify-end overflow-hidden rounded-tile text-start outline-none focus-visible:ring-4 focus-visible:ring-glaze-accent-500 disabled:cursor-not-allowed disabled:opacity-50',
         food.photo && 'min-h-80 sm:col-span-2',
       )}
       style={{ backgroundColor: HUE_PALETTES[food.hue][100], color: HUE_PALETTES[food.hue][900] }}
@@ -135,7 +135,7 @@ function FoodTile({ food, count, onPick }: { food: Food; count: number; onPick: 
           className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
         />
       ) : (
-        <FeatureIcon hue={food.hue} surface="none" className="absolute -top-2 -right-4 size-44" aria-hidden>
+        <FeatureIcon hue={food.hue} surface="none" className="absolute -top-2 -end-4 size-44" aria-hidden>
           {food.icon}
         </FeatureIcon>
       )}
@@ -152,7 +152,7 @@ function FoodTile({ food, count, onPick }: { food: Food; count: number; onPick: 
         <span className="text-3xl font-bold tracking-tight">{money(food.price)}</span>
       </span>
       {count > 0 && (
-        <span className="absolute top-4 left-4 flex size-12 items-center justify-center rounded-full bg-glaze-inverse text-xl font-semibold text-glaze-on-inverse">
+        <span className="absolute top-4 start-4 flex size-12 items-center justify-center rounded-full bg-glaze-inverse text-xl font-semibold text-glaze-on-inverse">
           {count}
         </span>
       )}
@@ -338,7 +338,7 @@ export function KioskOrderPage() {
           </Button>
         </nav>
 
-        <main className="min-w-0 flex-1 overflow-y-auto rounded-l-tile bg-glaze-peach-50 p-4 sm:p-6">
+        <main className="min-w-0 flex-1 overflow-y-auto rounded-s-tile bg-glaze-peach-50 p-4 sm:p-6">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight sm:text-5xl">{current.label}</h1>
             <Button
@@ -365,7 +365,7 @@ export function KioskOrderPage() {
 
       <footer className="glaze-on-dark flex shrink-0 items-center gap-3 p-3 text-glaze-n0 sm:gap-5 sm:p-4">
         <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto max-sm:hidden">
-          {lines.length === 0 && <span className="py-5 pl-2 text-lg text-glaze-n400">还没有点餐</span>}
+          {lines.length === 0 && <span className="py-5 ps-2 text-lg text-glaze-n400">还没有点餐</span>}
           {lines.map((line) => (
             <button
               key={line.key}
@@ -375,7 +375,7 @@ export function KioskOrderPage() {
               style={{ backgroundColor: HUE_PALETTES[line.food.hue][100], color: HUE_PALETTES[line.food.hue][900] }}
             >
               <span className="text-2xl font-semibold">{line.quantity}</span>
-              <span className="flex flex-col text-left">
+              <span className="flex flex-col text-start">
                 <span className="text-base font-semibold">{line.food.name}</span>
                 <span className="text-sm">{line.size}</span>
               </span>
@@ -404,7 +404,7 @@ export function KioskOrderPage() {
                 style={{ backgroundColor: HUE_PALETTES[food.hue][100], color: HUE_PALETTES[food.hue][900] }}
               >
                 <DialogTitle className="text-3xl tracking-tight text-current sm:text-4xl">{food.name}</DialogTitle>
-                <FeatureIcon hue={food.hue} surface="none" className="size-32 sm:mr-12" aria-hidden>
+                <FeatureIcon hue={food.hue} surface="none" className="size-32 sm:me-12" aria-hidden>
                   {food.icon}
                 </FeatureIcon>
               </div>
@@ -432,7 +432,7 @@ export function KioskOrderPage() {
                         type="button"
                         aria-pressed={on}
                         onClick={() => setExtras(on ? extras.filter((label) => label !== item.label) : [...extras, item.label])}
-                        className="flex h-16 cursor-pointer items-center gap-3 rounded-inner bg-glaze-n25 px-5 text-left text-lg font-medium outline-none focus-visible:ring-4 focus-visible:ring-glaze-accent-500 aria-pressed:bg-glaze-accent-100 aria-pressed:text-glaze-accent-900"
+                        className="flex h-16 cursor-pointer items-center gap-3 rounded-inner bg-glaze-n25 px-5 text-start text-lg font-medium outline-none focus-visible:ring-4 focus-visible:ring-glaze-accent-500 aria-pressed:bg-glaze-accent-100 aria-pressed:text-glaze-accent-900"
                       >
                         <span className="flex-1">{item.label}</span>
                         {item.price !== 0 && <span>{item.price > 0 ? `+${money(item.price)}` : `-${money(-item.price)}`}</span>}

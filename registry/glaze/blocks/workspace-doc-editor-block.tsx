@@ -218,7 +218,7 @@ export function WorkspaceDocEditorBlock({
       {...props}
     >
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 pt-4 sm:px-6">
-        <h3 className="m-0 mr-auto min-w-0 truncate text-base font-semibold">{title}</h3>
+        <h3 className="m-0 me-auto min-w-0 truncate text-base font-semibold">{title}</h3>
         <AvatarGroup>
           {members.map((member) => (
             <Avatar key={member.name} hue={member.hue} size="sm">
@@ -404,7 +404,7 @@ export function WorkspaceDocEditorBlock({
                       <TriggerMenuItem key={item.value} value={item}>
                         {item.icon}
                         <span className="font-medium">{item.label}</span>
-                        {item.hint && <span className="ml-auto text-glaze-n600">{item.hint}</span>}
+                        {item.hint && <span className="ms-auto text-glaze-n600">{item.hint}</span>}
                       </TriggerMenuItem>
                     )}
                   </TriggerMenuList>
@@ -440,7 +440,7 @@ export function WorkspaceDocEditorBlock({
                     </Avatar>
                     <button
                       type="button"
-                      className="min-w-0 flex-1 cursor-pointer truncate rounded-thumb text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+                      className="min-w-0 flex-1 cursor-pointer truncate rounded-thumb text-start text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                       onClick={() => {
                         setActiveId(comment.paragraphId)
                         deskRef.current
@@ -522,8 +522,8 @@ function EditableParagraph({ item, active, commented, onFocus, onCommit }: Edita
         item.bold && 'font-semibold',
         item.italic && 'italic',
         item.align === 'center' && 'text-center',
-        item.kind === 'quote' && 'border-0 border-l-4 border-solid border-glaze-accent-500 pl-4 text-glaze-n700',
-        item.kind === 'bullet' && 'ml-1 list-item list-inside list-disc',
+        item.kind === 'quote' && 'border-0 border-s-4 border-solid border-glaze-accent-500 ps-4 text-glaze-n700',
+        item.kind === 'bullet' && 'ms-1 list-item list-inside list-disc',
       )}
     />
   )

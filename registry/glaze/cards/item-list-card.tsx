@@ -52,7 +52,7 @@ export function ItemListCard({
             key={row.id ?? i}
             type="button"
             onClick={row.onClick}
-            className="flex items-center gap-3 min-h-11.75 w-full border-0 bg-transparent px-1 -mx-1 rounded-item text-left transition-colors hover:bg-glaze-n25 cursor-pointer glaze-focus"
+            className="flex items-center gap-3 min-h-11.75 w-full border-0 bg-transparent px-1 -mx-1 rounded-item text-start transition-colors hover:bg-glaze-n25 cursor-pointer glaze-focus"
             style={{ borderTop: i === 0 ? 'none' : '1px solid var(--glaze-n50)' }}
           >
             <ItemIcon hue={row.hue} size="sm" className="w-7.5 h-7.5 rounded-icon text-sm">

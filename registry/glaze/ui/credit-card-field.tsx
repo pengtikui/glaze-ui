@@ -271,6 +271,7 @@ function CardPartInput({
   return (
     <FormattedInput
       data-slot="input-group-control"
+      dir="ltr"
       data-card-part={part}
       inputMode="numeric"
       {...(mergeProps<typeof BaseInput>(

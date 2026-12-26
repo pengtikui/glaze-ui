@@ -238,7 +238,7 @@ export function MusicPlayerPage() {
                     aria-current={line === activeLine ? 'true' : undefined}
                     onClick={() => setTime(lineStart(song, line))}
                     className={cn(
-                      'w-full cursor-pointer rounded-inner px-3 py-1.5 text-left font-glaze-display text-3xl font-semibold tracking-tight outline-none transition-opacity duration-300 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-glaze-accent-300 motion-reduce:transition-none sm:text-5xl',
+                      'w-full cursor-pointer rounded-inner px-3 py-1.5 text-start font-glaze-display text-3xl font-semibold tracking-tight outline-none transition-opacity duration-300 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-glaze-accent-300 motion-reduce:transition-none sm:text-5xl',
                       line === activeLine ? 'opacity-100' : line < activeLine ? 'opacity-25' : 'opacity-40',
                     )}
                   >
@@ -257,7 +257,7 @@ export function MusicPlayerPage() {
                       type="button"
                       aria-current={current ? 'true' : undefined}
                       onClick={() => playSong(item.id)}
-                      className="flex w-full cursor-pointer items-center gap-4 rounded-control px-2 py-4 text-left outline-none hover:bg-glaze-n0/10 focus-visible:ring-2 focus-visible:ring-glaze-accent-300"
+                      className="flex w-full cursor-pointer items-center gap-4 rounded-control px-2 py-4 text-start outline-none hover:bg-glaze-n0/10 focus-visible:ring-2 focus-visible:ring-glaze-accent-300"
                     >
                       <span className={cn('w-8 shrink-0 text-2xl font-semibold tabular-nums', current ? 'text-glaze-accent-300' : 'text-glaze-n0/60')}>
                         {position + 1}
@@ -292,7 +292,7 @@ export function MusicPlayerPage() {
                   type="button"
                   aria-label={`播放《${album.title}》`}
                   onClick={() => playSong(album.songId)}
-                  className="group flex w-full cursor-pointer flex-col gap-3 rounded-inner text-left outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-300"
+                  className="group flex w-full cursor-pointer flex-col gap-3 rounded-inner text-start outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-300"
                 >
                   <span className="relative block w-full overflow-hidden rounded-inner">
                     <img src={album.cover} alt="" draggable={false} className="aspect-square w-full object-cover" />
@@ -344,7 +344,7 @@ export function MusicPlayerPage() {
             </Toggle>
           </div>
           <div className="col-span-2 flex w-full items-center gap-3 text-xs text-glaze-n0/70 tabular-nums">
-            <span className="w-9 text-right">{formatTime(Math.min(time, song.duration))}</span>
+            <span className="w-9 text-end">{formatTime(Math.min(time, song.duration))}</span>
             <Slider
               aria-label="播放进度"
               min={0}

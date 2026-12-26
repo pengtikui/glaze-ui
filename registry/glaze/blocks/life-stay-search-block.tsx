@@ -206,7 +206,7 @@ export function LifeStaySearchBlock({
           </DatePickerContent>
         </DateRangePicker>
         <span aria-hidden="true" className="hidden h-6 w-px bg-glaze-n150 lg:block" />
-        <div className="flex items-center justify-between gap-1 pl-4 lg:pl-3" role="group" aria-label="人数">
+        <div className="flex items-center justify-between gap-1 ps-4 lg:ps-3" role="group" aria-label="人数">
           <span className="w-12 text-sm font-medium" aria-live="polite">
             {guests} 人
           </span>
@@ -240,7 +240,7 @@ export function LifeStaySearchBlock({
             </label>
           ))}
         </CheckboxGroup>
-        <div className="flex w-full items-center gap-4 sm:ml-auto sm:w-80">
+        <div className="flex w-full items-center gap-4 sm:ms-auto sm:w-80">
           <span className="w-28 shrink-0 text-sm font-medium">
             {currency}{low} – {high}
           </span>
@@ -314,7 +314,7 @@ export function LifeStaySearchBlock({
                         onFocus={() => setActive(stay.id)}
                         onBlur={() => setActive(null)}
                         onClick={() => onStaySelect?.(stay)}
-                        className="cursor-pointer border-0 bg-transparent p-0 text-left text-inherit outline-none group-hover:underline after:absolute after:inset-0 after:rounded-tile focus-visible:after:ring-2 focus-visible:after:ring-glaze-accent-500"
+                        className="cursor-pointer border-0 bg-transparent p-0 text-start text-inherit outline-none group-hover:underline after:absolute after:inset-0 after:rounded-tile focus-visible:after:ring-2 focus-visible:after:ring-glaze-accent-500"
                       >
                         {stay.name}
                       </button>

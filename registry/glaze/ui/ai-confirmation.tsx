@@ -178,6 +178,7 @@ export function AiConfirmationCommand({
   return (
     <pre
       data-slot="ai-confirmation-command"
+      dir="ltr"
       className={cn(
         'm-0 overflow-x-auto whitespace-pre-wrap break-words rounded-item glaze-glass-85 px-3 py-2 font-glaze-mono text-xs leading-relaxed text-glaze-n900',
         className,
@@ -226,7 +227,7 @@ export function AiConfirmationDetail({
       <dt className="shrink-0 font-medium text-glaze-n600">{label}</dt>
       <dd
         className={cn(
-          'm-0 truncate text-right font-semibold text-glaze-n900',
+          'm-0 truncate text-end font-semibold text-glaze-n900',
           mono && 'font-glaze-mono',
         )}
       >

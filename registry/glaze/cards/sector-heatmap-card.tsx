@@ -78,7 +78,7 @@ export function SectorHeatmapCard({
           >
             <span className="truncate text-xs leading-4 font-medium">{s.name}</span>
             <span className="truncate font-glaze-mono text-xs leading-4 font-medium tabular-nums">
-              {formatSignedPct(s.changePct)}
+              <bdi dir="ltr">{formatSignedPct(s.changePct)}</bdi>
             </span>
           </div>
         ))}

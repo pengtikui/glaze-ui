@@ -129,7 +129,7 @@ export function PosRegisterPage() {
     <div className="glaze-accent-peach flex min-h-screen flex-col gap-4 bg-glaze-canvas p-4 text-glaze-n900 lg:h-screen lg:flex-row">
       <main className="flex min-w-0 flex-1 flex-col gap-4">
         <header className="flex flex-wrap items-center gap-3">
-          <h1 className="m-0 mr-auto font-glaze-display text-2xl font-semibold tracking-tight">禾木烘焙</h1>
+          <h1 className="m-0 me-auto font-glaze-display text-2xl font-semibold tracking-tight">禾木烘焙</h1>
           <span className="text-sm text-glaze-n600">2 号机 · 秦小满</span>
           <form onSubmit={scan} className="w-full sm:w-64">
             <InputGroup surface="white">
@@ -164,7 +164,7 @@ export function PosRegisterPage() {
                 disabled={soldOut}
                 onClick={() => setQuantity(product, quantity + 1)}
                 className={cn(
-                  'flex min-h-40 cursor-pointer flex-col justify-between gap-4 rounded-tile border-0 bg-glaze-n0 p-4 text-left text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-not-allowed disabled:opacity-45',
+                  'flex min-h-40 cursor-pointer flex-col justify-between gap-4 rounded-tile border-0 bg-glaze-n0 p-4 text-start text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-not-allowed disabled:opacity-45',
                   PRESS_CLASS,
                 )}
               >

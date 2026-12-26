@@ -233,7 +233,7 @@ export function SiteHeaderBlock({
             <div className="flex flex-wrap gap-2">
               <Button size="lg" nativeButton={false} render={<a href={action.href} className="no-underline" />}>
                 {action.label}
-                <ArrowRightIcon size={18} weight="bold" />
+                <ArrowRightIcon className="rtl:-scale-x-100" size={18} weight="bold" />
               </Button>
               <Button size="lg" variant="ghost" nativeButton={false} render={<a href={secondaryAction.href} className="no-underline" />} className="text-(--tile-ink)">
                 {secondaryAction.label}
@@ -253,7 +253,7 @@ export function SiteHeaderBlock({
         <img
           src={picture.src}
           alt={picture.alt}
-          className="ml-5 h-72 w-[calc(100%-1.25rem)] rounded-tl-tile object-cover sm:ml-10 sm:w-[calc(100%-2.5rem)] lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:ml-0 lg:h-full lg:w-full"
+          className="ms-5 h-72 w-[calc(100%-1.25rem)] rounded-ss-tile object-cover sm:ms-10 sm:w-[calc(100%-2.5rem)] lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:ms-0 lg:h-full lg:w-full"
         />
       </div>
     </Tile>

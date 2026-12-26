@@ -58,8 +58,8 @@ export function PhaseTimelineCard({
           aria-hidden="true"
           className="absolute top-2.25 h-1 rounded-full"
           style={{
-            left: `${edgePct}%`,
-            right: `${edgePct}%`,
+            insetInlineStart: `${edgePct}%`,
+            insetInlineEnd: `${edgePct}%`,
             backgroundColor: theme.track,
           }}
         />
@@ -68,7 +68,7 @@ export function PhaseTimelineCard({
           aria-hidden="true"
           className="absolute top-2.25 h-1 rounded-full transition-all duration-300"
           style={{
-            left: `${edgePct}%`,
+            insetInlineStart: `${edgePct}%`,
             width: `${fillPct}%`,
             backgroundColor: theme.accent,
           }}

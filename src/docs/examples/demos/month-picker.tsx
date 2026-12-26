@@ -60,7 +60,7 @@ function MonthRangePickerDemo() {
           <MonthPickerPreset value={{ from: new Date(2026, 0, 1), to: new Date(2026, 11, 31) }}>
             今年
           </MonthPickerPreset>
-          <MonthPickerClear className="ml-auto" />
+          <MonthPickerClear className="ms-auto" />
         </MonthPickerPresets>
       </MonthPickerContent>
     </MonthRangePicker>
@@ -176,7 +176,7 @@ export function Example() {
           <MonthPickerPreset value={{ from: new Date(2026, 0, 1), to: new Date(2026, 11, 31) }}>
             今年
           </MonthPickerPreset>
-          <MonthPickerClear className="ml-auto" />
+          <MonthPickerClear className="ms-auto" />
         </MonthPickerPresets>
       </MonthPickerContent>
     </MonthRangePicker>

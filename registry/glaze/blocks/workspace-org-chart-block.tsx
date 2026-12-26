@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { EnvelopeSimpleIcon, MagnifyingGlassIcon, MapPinIcon, MinusIcon, PhoneIcon, PlusIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -148,6 +149,7 @@ export function WorkspaceOrgChartBlock({
   const [collapsed, setCollapsed] = React.useState<ReadonlySet<string>>(new Set())
   const [query, setQuery] = React.useState('')
   const [zoom, setZoom] = React.useState(2)
+  const direction = useDirection()
   const stageRef = React.useRef<HTMLDivElement>(null)
   const drag = React.useRef<{ x: number; y: number; left: number; top: number } | null>(null)
   const path = pathTo(root, selected) ?? [root]
@@ -155,8 +157,11 @@ export function WorkspaceOrgChartBlock({
   // Start with the person at the top in the middle of the view
   React.useEffect(() => {
     const stage = stageRef.current
-    if (stage) stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2
-  }, [zoom])
+    if (stage) {
+      const center = (stage.scrollWidth - stage.clientWidth) / 2
+      stage.scrollLeft = direction === 'rtl' ? -center : center
+    }
+  }, [zoom, direction])
 
   const context: ChartContextValue = {
     selected,
@@ -181,7 +186,7 @@ export function WorkspaceOrgChartBlock({
       {...props}
     >
       <header className="flex flex-wrap items-center gap-3 px-5 pt-5 sm:px-8 sm:pt-7">
-        <h3 className="m-0 mr-auto flex items-baseline gap-3 text-2xl font-semibold tracking-tight">
+        <h3 className="m-0 me-auto flex items-baseline gap-3 text-2xl font-semibold tracking-tight">
           {title}
           <span className="text-sm font-normal text-glaze-n600">{headcount(root) + 1} 人</span>
         </h3>
@@ -272,14 +277,14 @@ function Branch({ person, depth, hue: inherited }: { person: OrgPerson; depth: n
         depth === 1 && [
           LINE,
           'items-center px-3 pt-6',
-          'before:top-0 before:right-1/2 before:h-6 before:w-1/2 before:border-t before:border-r first:before:border-t-0',
-          'after:top-0 after:left-1/2 after:w-1/2 after:border-t last:after:border-t-0',
+          'before:top-0 before:end-1/2 before:h-6 before:w-1/2 before:border-t before:border-e first:before:border-t-0',
+          'after:top-0 after:start-1/2 after:w-1/2 after:border-t last:after:border-t-0',
         ],
         depth > 1 && [
           LINE,
-          'pt-3 pl-6',
-          'before:top-0 before:left-0 before:h-10 before:w-6 before:rounded-bl-item before:border-b before:border-l',
-          'after:top-0 after:left-0 after:h-full after:border-l last:after:hidden',
+          'pt-3 ps-6',
+          'before:top-0 before:start-0 before:h-10 before:w-6 before:rounded-es-item before:border-b before:border-s',
+          'after:top-0 after:start-0 after:h-full after:border-s last:after:hidden',
         ],
       )}
     >
@@ -299,8 +304,8 @@ function Branch({ person, depth, hue: inherited }: { person: OrgPerson; depth: n
       </div>
       {open && (
         <>
-          {depth === 0 && <span className="h-5 border-l border-glaze-n400" />}
-          <ul className={cn('m-0 flex list-none p-0', depth > 0 && 'ml-4 flex-col self-start')}>
+          {depth === 0 && <span className="h-5 border-s border-glaze-n400" />}
+          <ul className={cn('m-0 flex list-none p-0', depth > 0 && 'ms-4 flex-col self-start')}>
             {reports.map((report) => (
               <Branch key={report.id} person={report} depth={depth + 1} hue={hue} />
             ))}
@@ -322,10 +327,10 @@ function PersonCard({ person, depth, hue }: { person: OrgPerson; depth: number; 
       <PreviewCardTrigger
         render={<button type="button" aria-pressed={isSelected} onClick={() => onSelect(person)} />}
         className={cn(
-          'flex cursor-pointer items-center gap-3 text-left transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
-          depth === 0 && 'glaze-on-dark rounded-overlay bg-glaze-sky-dark py-4 pr-7 pl-4 text-glaze-n0',
+          'flex cursor-pointer items-center gap-3 text-start transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
+          depth === 0 && 'glaze-on-dark rounded-overlay bg-glaze-sky-dark py-4 pe-7 ps-4 text-glaze-n0',
           depth === 1 && 'w-52 flex-col items-start rounded-overlay p-4 pb-5',
-          depth > 1 && 'rounded-full bg-glaze-n0 py-1.5 pr-5 pl-1.5 text-glaze-n900',
+          depth > 1 && 'rounded-full bg-glaze-n0 py-1.5 pe-5 ps-1.5 text-glaze-n900',
           isSelected && 'ring-2 ring-glaze-accent-500 ring-offset-2 ring-offset-glaze-sky-50',
           dimmed && 'opacity-30',
         )}

@@ -482,7 +482,7 @@ export function WorkspaceReviewCommentsBlock({
                   </div>
 
                   {thread.replies.length > 0 && (
-                    <div className="flex flex-col gap-3 border-l-2 border-glaze-n100 pl-4">
+                    <div className="flex flex-col gap-3 border-s-2 border-glaze-n100 ps-4">
                       {thread.replies.map((reply) => (
                         <div
                           key={reply.id}

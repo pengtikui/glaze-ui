@@ -42,7 +42,7 @@ export function Example() {
       <AiTraceSpan value="s5" label="verify_index" kind="tool" depth={2} startMs={1360} durationMs={320} gapBeforeMs={120} status="running" />
       <AiTraceInspector>
         <span>verify_index · EXPLAIN ANALYZE to verify index usage</span>
-        <span>+1360ms → 1720ms</span>
+        <span><bdi dir="ltr">+1360ms → 1720ms</bdi></span>
       </AiTraceInspector>
       <AiTraceLegend />
     </AiTraceWaterfall>
@@ -85,7 +85,7 @@ export function Example() {
       <AiTraceSpan value="retry" label="query_replica_02" kind="tool" depth={1} startMs={760} durationMs={480} gapBeforeMs={100} />
       <AiTraceInspector>
         <span>query_replica_01 · ETIMEDOUT</span>
-        <span>+140ms → 660ms</span>
+        <span><bdi dir="ltr">+140ms → 660ms</bdi></span>
       </AiTraceInspector>
       <AiTraceLegend />
     </AiTraceWaterfall>

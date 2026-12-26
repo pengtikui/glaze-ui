@@ -84,8 +84,7 @@ export function TickerTapeCard({
           style={{ color: pctInk }}
         >
           <DirectionIcon size={14} weight="fill" aria-hidden="true" />
-          {item.changePct > 0 ? '+' : ''}
-          {item.changePct.toFixed(2)}%
+          <bdi dir="ltr">{item.changePct > 0 ? '+' : ''}{item.changePct.toFixed(2)}%</bdi>
         </span>
       </>
     )

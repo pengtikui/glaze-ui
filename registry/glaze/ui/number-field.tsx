@@ -94,6 +94,7 @@ export function NumberFieldInput({
   return (
     <BaseNumberField.Input
       data-slot="number-field-input"
+      dir="ltr"
       className={cn(
         'w-full max-w-20 min-w-10 bg-transparent text-center font-glaze-display text-base font-semibold text-glaze-n900 tabular-nums outline-none',
         className,
@@ -107,6 +108,7 @@ export function NumberFieldUnit({ className, ...props }: React.ComponentProps<'s
   return (
     <span
       data-slot="number-field-unit"
+      dir="auto"
       className={cn('shrink-0 text-xs font-medium text-glaze-n600', className)}
       {...props}
     />
@@ -124,7 +126,7 @@ export function NumberFieldDecrement({
   return (
     <BaseNumberField.Decrement
       data-slot="number-field-decrement"
-      className={cn(STEP_BUTTON, PRESS_CLASS, 'mr-auto', className)}
+      className={cn(STEP_BUTTON, PRESS_CLASS, 'me-auto', className)}
       {...props}
     >
       {children ?? <MinusIcon size={14} weight="bold" />}
@@ -140,7 +142,7 @@ export function NumberFieldIncrement({
   return (
     <BaseNumberField.Increment
       data-slot="number-field-increment"
-      className={cn(STEP_BUTTON, PRESS_CLASS, 'ml-auto', className)}
+      className={cn(STEP_BUTTON, PRESS_CLASS, 'ms-auto', className)}
       {...props}
     >
       {children ?? <PlusIcon size={14} weight="bold" />}

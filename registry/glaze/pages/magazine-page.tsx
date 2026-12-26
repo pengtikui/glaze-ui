@@ -90,7 +90,7 @@ function Headline({ className, ...props }: React.ComponentProps<'button'>) {
     <h2 className={cn('m-0 font-glaze-display font-semibold tracking-tight text-balance', className)}>
       <button
         type="button"
-        className="cursor-pointer rounded-thumb text-left outline-none decoration-2 underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+        className="cursor-pointer rounded-thumb text-start outline-none decoration-2 underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
         {...props}
       />
     </h2>
@@ -232,7 +232,7 @@ export function MagazinePage() {
 
       <main>
         <section className="mx-auto grid max-w-312 gap-x-8 gap-y-10 px-4 py-8 sm:px-8 lg:grid-cols-12">
-          <article className="flex flex-col gap-5 lg:col-span-8 lg:border-r lg:border-glaze-n300 lg:pr-8">
+          <article className="flex flex-col gap-5 lg:col-span-8 lg:border-e lg:border-glaze-n300 lg:pe-8">
             <img src={lead.cover} alt="湖上的一条帆船" className="aspect-3/2 w-full object-cover" />
             <Headline onClick={() => read(lead)} className="text-4xl sm:text-6xl">
               {lead.title}
@@ -271,7 +271,7 @@ export function MagazinePage() {
               <div className="flex flex-wrap items-center gap-4">
                 <Button size="lg" onClick={() => read(STORIES[9]!)}>
                   读访谈
-                  <ArrowRightIcon size={18} />
+                  <ArrowRightIcon className="rtl:-scale-x-100" size={18} />
                 </Button>
                 <span className="text-sm">花农 · 陶阿姨，种了二十六年郁金香</span>
               </div>

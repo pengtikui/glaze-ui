@@ -196,6 +196,7 @@ export function AiCodeBlockContent({
   return (
     <div
       data-slot="ai-code-block-content"
+      dir="ltr"
       className={cn(
         'max-h-90 min-h-0 flex-1 overflow-auto px-3 py-3 font-glaze-mono text-xs leading-relaxed',
         className,
@@ -280,7 +281,7 @@ export function AiTerminal({
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-glaze-n0/10 px-3.5 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <TerminalWindowIcon size={14} weight="duotone" className="shrink-0 text-glaze-aqua-300" />
-          <span className="truncate font-glaze-mono text-xs font-medium text-glaze-n300">
+          <span dir="ltr" className="truncate font-glaze-mono text-xs font-medium text-glaze-n300">
             {cwd}
           </span>
         </div>
@@ -301,7 +302,7 @@ export function AiTerminal({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-auto px-3.5 py-3 font-glaze-mono text-xs leading-relaxed">
+      <div dir="ltr" className="min-h-0 flex-1 overflow-auto px-3.5 py-3 font-glaze-mono text-xs leading-relaxed">
         {command && (
           <div className="mb-1.5 flex items-baseline gap-2 text-glaze-accent-300">
             <span className="select-none text-glaze-aqua-300">$</span>

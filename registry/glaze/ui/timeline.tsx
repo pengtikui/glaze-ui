@@ -49,7 +49,7 @@ export function TimelineConnector({ className, style, ...props }: React.Componen
       data-slot="timeline-connector"
       aria-hidden="true"
       className={cn(
-        'absolute top-3 bottom-0 left-[3.5px] w-0.5 group-last/timeline:hidden group-has-[>[data-slot=timeline-dot][data-icon]]/timeline:top-6 group-has-[>[data-slot=timeline-dot][data-icon]]/timeline:left-[11px]',
+        'absolute top-3 bottom-0 start-[3.5px] w-0.5 group-last/timeline:hidden group-has-[>[data-slot=timeline-dot][data-icon]]/timeline:top-6 group-has-[>[data-slot=timeline-dot][data-icon]]/timeline:start-[11px]',
         !isTinted && 'bg-glaze-n150',
         className,
       )}
@@ -112,17 +112,19 @@ export function TimelineContent({ className, ...props }: React.ComponentProps<'d
   )
 }
 
-export function TimelineTitle({ className, ...props }: React.ComponentProps<'div'>) {
+export function TimelineTitle({ className, children, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="timeline-title"
       className={cn('truncate text-sm font-semibold', className)}
       {...props}
-    />
+    >
+      {typeof children === 'string' ? <bdi>{children}</bdi> : children}
+    </div>
   )
 }
 
-export function TimelineDescription({ className, style, ...props }: React.ComponentProps<'p'>) {
+export function TimelineDescription({ className, style, children, ...props }: React.ComponentProps<'p'>) {
   const theme = useTileTheme()
   const isTinted = theme.id !== 'white'
 
@@ -132,7 +134,9 @@ export function TimelineDescription({ className, style, ...props }: React.Compon
       className={cn('m-0 text-sm leading-relaxed', !isTinted && 'text-glaze-n600', className)}
       style={isTinted ? { color: theme.soft, ...style } : style}
       {...props}
-    />
+    >
+      {typeof children === 'string' ? <bdi>{children}</bdi> : children}
+    </p>
   )
 }
 

@@ -24,9 +24,9 @@ export function PhotoCarouselCard({ title, meta, photos, size = 'l', className, 
     <Tile size={size} tone="ink" data-slot="photo-carousel-card" className={cn('border-0 p-0', className)} {...props}>
       <Lightbox loop>
         <Carousel aria-label={title} opts={{ loop: true }} className="absolute inset-0 gap-0 [&_[data-slot=carousel-content]]:h-full [&_[data-slot=carousel-viewport]]:h-full">
-          <CarouselContent className="ml-0">
+          <CarouselContent className="ms-0">
             {photos.map((photo) => (
-              <CarouselItem key={photo.alt} className="pl-0">
+              <CarouselItem key={photo.alt} className="ps-0">
                 <LightboxTrigger href={photo.src} caption={photo.caption ?? photo.alt} className="size-full rounded-none focus-visible:ring-inset">
                   <img src={photo.src} alt={photo.alt} draggable={false} className="size-full object-cover" />
                 </LightboxTrigger>

@@ -50,13 +50,13 @@ export function AirQualityCard({
           {LEVELS.map((l) => (
             <span
               key={l.max}
-              className="h-1.5 flex-1 first:rounded-l-full last:rounded-r-full"
+              className="h-1.5 flex-1 first:rounded-s-full last:rounded-e-full"
               style={{ backgroundColor: HUE_PALETTES[l.hue][500] }}
             />
           ))}
           <span
-            className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-(--tile-bg)"
-            style={{ left: `${Math.min(97, Math.max(3, position))}%`, backgroundColor: HUE_PALETTES[level.hue][700] }}
+            className="absolute top-1/2 size-3.5 -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-(--tile-bg)"
+            style={{ insetInlineStart: `${Math.min(97, Math.max(3, position))}%`, backgroundColor: HUE_PALETTES[level.hue][700] }}
           />
         </div>
         {pollutants.length > 0 && (

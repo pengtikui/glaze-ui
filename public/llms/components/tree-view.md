@@ -127,7 +127,7 @@ export function Example() {
                 <TreeViewItem value="svc/gateway">
                   <TreeViewItemTrigger icon={<ShieldCheckIcon size={15} />}>
                     <span>api-gateway</span>
-                    <HueTag hue="mint" size="xs" className="ml-auto">Healthy</HueTag>
+                    <HueTag hue="mint" size="xs" className="ms-auto">Healthy</HueTag>
                   </TreeViewItemTrigger>
                 </TreeViewItem>
               </TreeViewItemContent>

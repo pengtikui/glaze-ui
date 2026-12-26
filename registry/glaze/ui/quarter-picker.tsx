@@ -29,7 +29,7 @@ const QUARTER: DateUnit = {
       return (
         <span className="flex flex-col items-center gap-0.5 py-2">
           {format(date, chinese ? 'QQQQ' : 'QQQ', { locale })}
-          <span className="text-xs font-normal opacity-70">
+          <span dir="auto" className="text-xs font-normal opacity-70">
             {chinese
               ? `${date.getMonth() + 1} – ${last.getMonth() + 1} 月`
               : `${format(date, 'LLL', { locale })} – ${format(last, 'LLL', { locale })}`}

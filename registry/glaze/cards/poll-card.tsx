@@ -108,7 +108,7 @@ export function PollCard({
               value={opt.id}
               nativeButton
               render={<button type="button" />}
-              className="relative flex w-full cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-item border-0 px-3 py-2 text-left text-inherit transition-[box-shadow,filter] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:brightness-[0.98] focus-visible:ring-2 focus-visible:ring-glaze-accent-500 outline-none"
+              className="relative flex w-full cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-item border-0 px-3 py-2 text-start text-inherit transition-[box-shadow,filter] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:brightness-[0.98] focus-visible:ring-2 focus-visible:ring-glaze-accent-500 outline-none"
               style={{
                 backgroundColor: trackBg,
                 boxShadow: isSelected ? `inset 0 0 0 1.5px ${accentColor}` : undefined,

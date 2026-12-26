@@ -186,7 +186,7 @@ export function CoursePlayerPage() {
                         <span className="text-sm leading-6">{item.text}</span>
                         {item.reply && (
                           <span className="rounded-inner bg-glaze-n25 px-4 py-3 text-sm leading-6">
-                            <span className="mr-2 font-medium">程野</span>
+                            <span className="me-2 font-medium">程野</span>
                             {item.reply}
                           </span>
                         )}

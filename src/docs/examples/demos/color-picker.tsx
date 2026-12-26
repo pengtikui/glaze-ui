@@ -85,7 +85,7 @@ function ColorPickerAlphaDemo() {
       <ColorPicker alpha valueFormat="rgb" value={color} onValueChange={setColor}>
         <ColorPickerPanel />
       </ColorPicker>
-      <code className="font-glaze-mono text-xs text-glaze-n600">{color}</code>
+      <code dir="ltr" className="font-glaze-mono text-xs text-glaze-n600">{color}</code>
     </div>
   )
 }
@@ -253,7 +253,7 @@ export function Example() {
       <ColorPicker alpha valueFormat="rgb" value={color} onValueChange={setColor}>
         <ColorPickerPanel />
       </ColorPicker>
-      <code className="font-glaze-mono text-xs text-glaze-n600">{color}</code>
+      <code dir="ltr" className="font-glaze-mono text-xs text-glaze-n600">{color}</code>
     </div>
   )
 }`,

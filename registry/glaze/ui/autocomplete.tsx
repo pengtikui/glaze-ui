@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
@@ -104,7 +105,7 @@ export function AutocompleteContent({
   ...props
 }: AutocompleteContentProps) {
   return (
-    <BaseAutocomplete.Portal>
+    <BaseAutocomplete.Portal dir={useDirection()}>
       <BaseAutocomplete.Positioner
         side={side}
         sideOffset={sideOffset}

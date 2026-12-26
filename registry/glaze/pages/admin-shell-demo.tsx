@@ -1057,7 +1057,7 @@ function AdminShellWorkspace({
                   size="sm"
                   className="flex-1"
                 />
-                <span className="w-9 text-right text-xs font-medium text-glaze-n700">
+                <span className="w-9 text-end text-xs font-medium text-glaze-n700">
                   {val}%
                 </span>
               </div>
@@ -1596,7 +1596,7 @@ function AdminShellWorkspace({
                 </span>
                 {!isCollapsed && (
                   <>
-                    <span className="flex min-w-0 flex-1 flex-col text-left">
+                    <span className="flex min-w-0 flex-1 flex-col text-start">
                       <span className="truncate font-glaze-display text-sm font-semibold text-glaze-n900">
                         {activeWorkspace.name}
                       </span>
@@ -1686,7 +1686,7 @@ function AdminShellWorkspace({
                     >
                       <BroadcastIcon size={17} weight={activeRoute === 'live-monitor' ? 'fill' : 'duotone'} />
                       <span>实时监控</span>
-                      <span className="ml-auto flex shrink-0 items-center gap-1.5">
+                      <span className="ms-auto flex shrink-0 items-center gap-1.5">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-mint-100 px-2 py-0.5 text-xs font-medium text-glaze-mint-700">
                           <StatusDot status="normal" mode="ripple" className="size-1.5" />
                           LIVE
@@ -1704,7 +1704,7 @@ function AdminShellWorkspace({
                     >
                       <TrayIcon size={17} weight={activeRoute === 'inbox' ? 'fill' : 'duotone'} />
                       <span>收件箱</span>
-                      <span className="ml-auto flex shrink-0 items-center gap-1.5">
+                      <span className="ms-auto flex shrink-0 items-center gap-1.5">
                         {unreadCount > 0 ? (
                           <CountBadge count={unreadCount} hue="coral" />
                         ) : (
@@ -1723,7 +1723,7 @@ function AdminShellWorkspace({
                     >
                       <SparkleIcon size={17} weight={activeRoute === 'ai-assistant' ? 'fill' : 'duotone'} />
                       <span>AI 助手</span>
-                      <span className="ml-auto flex shrink-0 items-center gap-1.5"><HueTag hue="accent" size="xs">NEW</HueTag></span>
+                      <span className="ms-auto flex shrink-0 items-center gap-1.5"><HueTag hue="accent" size="xs">NEW</HueTag></span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -1770,7 +1770,7 @@ function AdminShellWorkspace({
                               >
                                 <span>{child.label}</span>
                                 {child.trailing && (
-                                  <span className="ml-auto flex shrink-0 items-center gap-1.5">{child.trailing}</span>
+                                  <span className="ms-auto flex shrink-0 items-center gap-1.5">{child.trailing}</span>
                                 )}
                               </SidebarMenuSubButton>
                             </SidebarMenuSubItem>
@@ -1817,7 +1817,7 @@ function AdminShellWorkspace({
                                         >
                                           <span>{c.label}</span>
                                           {c.badge && (
-                                            <span className="ml-auto flex shrink-0 items-center gap-1.5">{c.badge}</span>
+                                            <span className="ms-auto flex shrink-0 items-center gap-1.5">{c.badge}</span>
                                           )}
                                         </SidebarMenuSubButton>
                                       </SidebarMenuSubItem>
@@ -1904,7 +1904,7 @@ function AdminShellWorkspace({
                 weight="bold"
                 className={cn(
                   'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                  (Boolean(filterKeyword) || projectsSectionOpen) && 'rotate-90',
+                  filterKeyword || projectsSectionOpen ? 'rotate-90' : 'rtl:-scale-x-100',
                 )}
               />
               项目
@@ -1976,7 +1976,7 @@ function AdminShellWorkspace({
                           <ContextMenuTrigger>
                             <div
                               className={cn(
-                                'relative flex h-9 w-full items-center gap-2 rounded-control pr-1.5 pl-3 text-sm font-medium transition-colors duration-150',
+                                'relative flex h-9 w-full items-center gap-2 rounded-control pe-1.5 ps-3 text-sm font-medium transition-colors duration-150',
                                 isActive
                                   ? 'bg-glaze-accent-50 text-glaze-accent-900'
                                   : 'text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
@@ -1985,7 +1985,7 @@ function AdminShellWorkspace({
                               <button
                                 type="button"
                                 onClick={() => navigate(`project:${proj.id}`)}
-                                className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left outline-none"
+                                className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-start outline-none"
                               >
                                 <span
                                   className="h-2.5 w-2.5 shrink-0 rounded-full"
@@ -2064,7 +2064,7 @@ function AdminShellWorkspace({
                 weight="bold"
                 className={cn(
                   'transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                  (Boolean(filterKeyword) || tagsSectionOpen) && 'rotate-90',
+                  filterKeyword || tagsSectionOpen ? 'rotate-90' : 'rtl:-scale-x-100',
                 )}
               />
               标签
@@ -2245,7 +2245,7 @@ function AdminShellWorkspace({
                     >
                       <CommandIcon size={17} weight="duotone" />
                       <span>命令面板</span>
-                      <span className="ml-auto flex shrink-0 items-center gap-1.5">
+                      <span className="ms-auto flex shrink-0 items-center gap-1.5">
                         <span className="rounded-thumb bg-glaze-n50 px-2 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n600">
                           ⌘K
                         </span>
@@ -2262,7 +2262,7 @@ function AdminShellWorkspace({
                     >
                       <TerminalIcon size={17} weight="duotone" />
                       <span>开发者文档</span>
-                      <span className="ml-auto flex shrink-0 items-center gap-1.5"><ArrowUpRightIcon size={14} weight="bold" className="text-glaze-n500" /></span>
+                      <span className="ms-auto flex shrink-0 items-center gap-1.5"><ArrowUpRightIcon size={14} weight="bold" className="text-glaze-n500" /></span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )}
@@ -2275,7 +2275,7 @@ function AdminShellWorkspace({
                     >
                       <LockSimpleIcon size={17} weight="duotone" />
                       <span>合规存档</span>
-                      <span className="ml-auto flex shrink-0 items-center gap-1.5">
+                      <span className="ms-auto flex shrink-0 items-center gap-1.5">
                         <HueTag hue="accent" size="sm">
                           <CrownIcon size={14} weight="fill" />
                           PRO
@@ -2349,7 +2349,7 @@ function AdminShellWorkspace({
                 </span>
                 {!isCollapsed && (
                   <>
-                    <span className="flex min-w-0 flex-1 flex-col text-left">
+                    <span className="flex min-w-0 flex-1 flex-col text-start">
                       <span className="truncate text-sm font-semibold text-glaze-n900">林一</span>
                       <span className="truncate text-xs text-glaze-n600">
                         {PRESENCE_META[presence].label} · 管理员
@@ -2429,7 +2429,7 @@ function AdminShellWorkspace({
                   ]}
                 />
                 <DataTableResetFilters table={inboxTable} />
-                <div className="ml-auto flex items-center gap-2">
+                <div className="ms-auto flex items-center gap-2">
                   <DataTableColumnToggle table={inboxTable} />
                 </div>
               </DataTableToolbar>
@@ -2687,7 +2687,7 @@ function AdminShellWorkspace({
                 ]}
               />
               <DataTableResetFilters table={deliveryTable} />
-              <div className="ml-auto flex items-center gap-2">
+              <div className="ms-auto flex items-center gap-2">
                 <DataTableColumnToggle table={deliveryTable} />
               </div>
             </DataTableToolbar>
@@ -2848,7 +2848,7 @@ function AdminShellWorkspace({
                     ]}
                   />
                   <DataTableResetFilters table={apiKeyTable} />
-                  <div className="ml-auto flex items-center gap-2">
+                  <div className="ms-auto flex items-center gap-2">
                     <DataTableColumnToggle table={apiKeyTable} />
                   </div>
                 </DataTableToolbar>
@@ -3047,7 +3047,7 @@ function AdminShellWorkspace({
               ]}
             />
             <DataTableResetFilters table={highlightTable} />
-            <div className="ml-auto flex items-center gap-2">
+            <div className="ms-auto flex items-center gap-2">
               {!compactDensity && (
                 <DataTableDensityToggle value={highlightDensity} onValueChange={setHighlightDensity} />
               )}
@@ -3140,7 +3140,7 @@ function AdminShellWorkspace({
             className={cn(
               'sticky z-30 w-full bg-glaze-n0',
               isEdgeSidebar
-                ? 'top-0 lg:border-l lg:border-glaze-n50'
+                ? 'top-0 lg:border-s lg:border-glaze-n50'
                 : 'top-3 rounded-overlay sm:top-4',
             )}
           >
@@ -3292,7 +3292,7 @@ function AdminShellWorkspace({
                           navigate('inbox')
                         }}
                         className={cn(
-                          'flex cursor-pointer flex-col gap-0.5 rounded-control p-2.5 text-left transition-colors hover:bg-glaze-n25',
+                          'flex cursor-pointer flex-col gap-0.5 rounded-control p-2.5 text-start transition-colors hover:bg-glaze-n25',
                           item.unread && 'bg-glaze-accent-50/60',
                         )}
                       >

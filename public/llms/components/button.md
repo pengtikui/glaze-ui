@@ -102,7 +102,7 @@ export function Example() {
       </Button>
       <Button variant="soft" render={<a href="#examples" />} nativeButton={false}>
         <span>View docs</span>
-        <ArrowRightIcon size={15} />
+        <ArrowRightIcon className="rtl:-scale-x-100" size={15} />
       </Button>
     </div>
   )

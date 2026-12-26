@@ -350,7 +350,7 @@ function BreadthTile({ buckets }: { buckets: MarketBreadthBucket[] }) {
                 backgroundColor: TREND_COLOR[bucket.trend],
               }}
             />
-            <span className="w-full truncate text-center text-xs leading-4 text-glaze-n600">{bucket.label}</span>
+            <span className="w-full truncate text-center text-xs leading-4 text-glaze-n600"><bdi dir="ltr">{bucket.label}</bdi></span>
           </div>
         ))}
       </div>
@@ -382,7 +382,7 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
                   className="shrink-0 font-glaze-mono font-bold tabular-nums"
                   style={{ color: inflow ? TREND_HUES.up[700] : TREND_HUES.down[700] }}
                 >
-                  {signed(flow.net)}
+                  <bdi dir="ltr">{signed(flow.net)}</bdi>
                 </span>
               </div>
               <div className="relative h-2 rounded-full bg-glaze-n50">
@@ -407,7 +407,7 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
           className="font-glaze-display text-base leading-6 font-semibold tabular-nums"
           style={{ color: net >= 0 ? TREND_HUES.up[700] : TREND_HUES.down[700] }}
         >
-          {signed(net)}
+          <bdi dir="ltr">{signed(net)}</bdi>
         </span>
       </div>
     </Tile>

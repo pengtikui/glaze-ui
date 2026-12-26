@@ -254,7 +254,7 @@ export function StayBookingPage() {
               <label
                 key={item.id}
                 className={cn(
-                  'grid cursor-pointer grid-cols-[6rem_minmax(0,1fr)_auto] items-center gap-4 overflow-hidden rounded-tile pr-5 transition-colors sm:grid-cols-[11rem_minmax(0,1fr)_auto]',
+                  'grid cursor-pointer grid-cols-[6rem_minmax(0,1fr)_auto] items-center gap-4 overflow-hidden rounded-tile pe-5 transition-colors sm:grid-cols-[11rem_minmax(0,1fr)_auto]',
                   item.id === roomId ? 'bg-glaze-aqua-300 text-glaze-aqua-900' : 'bg-glaze-n0 hover:bg-glaze-aqua-50',
                 )}
               >

@@ -38,6 +38,14 @@ export const RULES = [
     good: "import { Dialog, DialogContent } from '@/components/ui/dialog'",
   },
   {
+    id: 'portal-direction',
+    scope: ['registry'],
+    message: 'Pass the current direction to Base UI portals so a popup outside its trigger’s DOM subtree follows the same direction.',
+    patterns: ['<Base\\w+\\.Portal\\b(?![^>]*\\bdir\\s*=)'],
+    bad: '<BasePopover.Portal>',
+    good: '<BasePopover.Portal dir={useDirection()}>',
+  },
+  {
     id: 'cn-from-cn',
     scope: ['registry', 'app'],
     message: "Import `cn` from the `cn` package.",

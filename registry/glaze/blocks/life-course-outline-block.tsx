@@ -182,7 +182,7 @@ export function LifeCourseOutlineBlock({
                   <span className="flex min-w-0 flex-1 items-center gap-3">
                     <span className="text-glaze-n600 tabular-nums">{index + 1}</span>
                     <span className="min-w-0 flex-1 truncate">{item.title}</span>
-                    <span className="mr-2 text-sm font-normal text-glaze-n600 tabular-nums">
+                    <span className="me-2 text-sm font-normal text-glaze-n600 tabular-nums">
                       {done}/{item.lessons.length}
                     </span>
                   </span>
@@ -200,7 +200,7 @@ export function LifeCourseOutlineBlock({
                             aria-current={lesson.id === activeId || undefined}
                             onClick={() => open(lesson)}
                             className={cn(
-                              'flex h-10 w-full items-center gap-3 rounded-control px-3 text-left text-sm text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 enabled:cursor-pointer enabled:hover:bg-glaze-n50 disabled:opacity-45',
+                              'flex h-10 w-full items-center gap-3 rounded-control px-3 text-start text-sm text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 enabled:cursor-pointer enabled:hover:bg-glaze-n50 disabled:opacity-45',
                               lesson.id === activeId && 'bg-glaze-accent-100 font-semibold enabled:hover:bg-glaze-accent-100',
                             )}
                           >

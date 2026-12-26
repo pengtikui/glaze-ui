@@ -83,7 +83,7 @@ export function DateRangeCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="font-glaze-display text-xl leading-tight font-semibold tabular-nums">
+        <span dir="ltr" className="font-glaze-display text-xl leading-tight font-semibold tabular-nums">
           {range?.from ? format(range.from, 'yyyy/MM/dd') : '开始日期'}
           {' — '}
           {range?.to ? format(range.to, 'MM/dd') : '结束日期'}

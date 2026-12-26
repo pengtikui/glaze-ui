@@ -202,11 +202,11 @@ export function CommerceProductReviewsBlock({
                   star !== null && star !== value && 'opacity-45',
                 )}
               >
-                <span className="w-8 shrink-0 text-left whitespace-nowrap">{value} 星</span>
+                <span className="w-8 shrink-0 text-start whitespace-nowrap">{value} 星</span>
                 <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-glaze-n50">
                   <span className="block h-full rounded-full bg-glaze-lemon-500" style={{ width: `${share}%` }} />
                 </span>
-                <span className="w-9 shrink-0 text-right tabular-nums">{share}%</span>
+                <span className="w-9 shrink-0 text-end tabular-nums">{share}%</span>
               </button>
             )
           })}
@@ -276,7 +276,7 @@ export function CommerceProductReviewsBlock({
                   size="sm"
                   variant={marked ? 'soft' : 'ghost'}
                   aria-pressed={marked}
-                  className="-ml-3 self-start"
+                  className="-ms-3 self-start"
                   onClick={(event) => {
                     const next = marked ? helpful.filter((id) => id !== review.id) : [...helpful, review.id]
                     if (setHelpful(next, createChangeEventDetails('item-press', event))) {

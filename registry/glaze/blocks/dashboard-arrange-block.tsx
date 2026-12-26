@@ -89,7 +89,7 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
 
   return (
     <>
-      <span className="truncate pr-16 text-sm leading-5 font-medium" style={{ color: theme.soft }}>
+      <span className="truncate pe-16 text-sm leading-5 font-medium" style={{ color: theme.soft }}>
         {widget.title}
       </span>
       <div className="flex items-baseline gap-2">
@@ -98,7 +98,7 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
         </span>
         {widget.kind !== 'bars' && widget.caption && (
           <span className="truncate text-xs font-medium" style={{ color: theme.soft }}>
-            {widget.caption}
+            <bdi>{widget.caption}</bdi>
           </span>
         )}
       </div>
@@ -128,7 +128,7 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
                   style={{ width: `${bar.percent}%`, backgroundColor: `var(--glaze-${bar.hue}-500)` }}
                 />
               </span>
-              <span className="w-9 shrink-0 text-right font-glaze-mono font-bold tabular-nums">{bar.percent}%</span>
+              <span className="w-9 shrink-0 text-end font-glaze-mono font-bold tabular-nums">{bar.percent}%</span>
             </div>
           ))}
         </div>
@@ -173,7 +173,7 @@ function SortableWidget({
       )}
     >
       {editing && (
-        <div className="absolute top-3 right-3 flex items-center gap-1">
+        <div className="absolute top-3 end-3 flex items-center gap-1">
           <button
             type="button"
             aria-label={`切换「${widget.title}」宽度`}

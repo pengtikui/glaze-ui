@@ -49,7 +49,7 @@ export function GanttScheduleCard({
               <div
                 className="absolute top-1 bottom-1 flex items-center overflow-hidden rounded-full px-3 text-xs font-medium"
                 style={{
-                  left: `${lane.startPct}%`,
+                  insetInlineStart: `${lane.startPct}%`,
                   width: `${lane.widthPct}%`,
                   backgroundColor: HUE_PALETTES[lane.hue][100],
                   color: HUE_PALETTES[lane.hue][700],

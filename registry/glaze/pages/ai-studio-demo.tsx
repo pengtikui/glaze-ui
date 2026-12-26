@@ -705,8 +705,8 @@ export function AiStudioDemoPage() {
                       onClick={() => setActiveSession(s.id)}
                       className={
                         selected
-                          ? 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control bg-glaze-accent-50 px-3 py-2.5 text-left outline-none'
-                          : 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control px-3 py-2.5 text-left transition-colors hover:bg-glaze-n25 outline-none'
+                          ? 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control bg-glaze-accent-50 px-3 py-2.5 text-start outline-none'
+                          : 'flex w-full cursor-pointer flex-col gap-0.5 rounded-control px-3 py-2.5 text-start transition-colors hover:bg-glaze-n25 outline-none'
                       }
                     >
                       <span
@@ -1123,7 +1123,7 @@ export function AiStudioDemoPage() {
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-medium">订单列表 P99</span>
                           <span className="text-xs font-medium">
-                            -86%
+                            <bdi dir="ltr">-86%</bdi>
                           </span>
                         </div>
                         <span className="mt-2 font-glaze-display text-3xl font-bold tracking-tight tabular-nums">
@@ -1219,25 +1219,25 @@ export function AiStudioDemoPage() {
                             <TreeViewItem value="order-api/src/orders.cache.ts">
                               <TreeViewItemTrigger className="text-xs">
                                 <span className="truncate font-glaze-mono">orders.cache.ts</span>
-                                <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
+                                <HueTag hue="mint" size="xs" className="ms-auto">A</HueTag>
                               </TreeViewItemTrigger>
                             </TreeViewItem>
                             <TreeViewItem value="order-api/src/orders.repository.ts">
                               <TreeViewItemTrigger className="text-xs">
                                 <span className="truncate font-glaze-mono">orders.repository.ts</span>
-                                <HueTag hue="peach" size="xs" className="ml-auto">M</HueTag>
+                                <HueTag hue="peach" size="xs" className="ms-auto">M</HueTag>
                               </TreeViewItemTrigger>
                             </TreeViewItem>
                             <TreeViewItem value="order-api/src/orders.service.ts">
                               <TreeViewItemTrigger className="text-xs">
                                 <span className="truncate font-glaze-mono">orders.service.ts</span>
-                                <HueTag hue="peach" size="xs" className="ml-auto">M</HueTag>
+                                <HueTag hue="peach" size="xs" className="ms-auto">M</HueTag>
                               </TreeViewItemTrigger>
                             </TreeViewItem>
                             <TreeViewItem value="order-api/src/orders.test.ts">
                               <TreeViewItemTrigger className="text-xs">
                                 <span className="truncate font-glaze-mono">orders.test.ts</span>
-                                <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
+                                <HueTag hue="mint" size="xs" className="ms-auto">A</HueTag>
                               </TreeViewItemTrigger>
                             </TreeViewItem>
                           </TreeViewItemContent>
@@ -1245,7 +1245,7 @@ export function AiStudioDemoPage() {
                         <TreeViewItem value="order-api/migrations/add_orders_index.sql">
                           <TreeViewItemTrigger className="text-xs">
                             <span className="truncate font-glaze-mono">add_orders_index.sql</span>
-                            <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
+                            <HueTag hue="mint" size="xs" className="ms-auto">A</HueTag>
                           </TreeViewItemTrigger>
                         </TreeViewItem>
                       </TreeViewItemContent>

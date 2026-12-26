@@ -82,7 +82,7 @@ export function BreadcrumbSeparator({
       className={cn('inline-flex shrink-0 items-center text-glaze-n300', className)}
       {...props}
     >
-      {children ?? <CaretRightIcon size={14} weight="bold" />}
+      {children ?? <CaretRightIcon className="rtl:-scale-x-100" size={14} weight="bold" />}
     </li>
   )
 }

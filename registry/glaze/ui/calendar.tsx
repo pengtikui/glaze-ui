@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { format, type Locale } from 'date-fns'
 import { zhCN } from 'date-fns/locale'
 import {
@@ -193,8 +194,11 @@ export function Calendar({
   labels,
   style,
   navLayout,
+  footer,
   ...props
 }: CalendarProps) {
+  const direction = useDirection()
+  const rtl = (props.dir ?? direction) === 'rtl'
   const isChinese = !locale?.code || locale.code.toLowerCase().startsWith('zh')
   const isDropdownCaption = captionLayout !== 'label'
   const dateFnsLocale = (locale && 'localize' in locale && locale.localize ? locale : zhCN) as Locale
@@ -245,14 +249,15 @@ export function Calendar({
     nav: 'pointer-events-none absolute inset-x-0 top-0 z-10 flex h-9 items-center justify-between',
     button_previous: cn(
       CALENDAR_NAV_BUTTON,
-      navLayout === 'around' && 'absolute top-0.5 left-0 z-10',
+      navLayout === 'around' && 'absolute top-0.5 start-0 z-10',
     ),
     button_next: cn(
       CALENDAR_NAV_BUTTON,
-      navLayout === 'around' && 'absolute top-0.5 right-0 z-10',
+      navLayout === 'around' && 'absolute top-0.5 end-0 z-10',
     ),
     month_caption: 'flex h-9 items-center justify-center px-10',
     caption_label: cn(
+      isChinese && '[direction:ltr]',
       'inline-flex items-center gap-1 select-none',
       isDropdownCaption
         ? 'h-8 rounded-full bg-glaze-n25 px-3 text-sm font-semibold text-glaze-n900 transition-colors group-hover/dropdown:bg-glaze-n150'
@@ -281,10 +286,10 @@ export function Calendar({
     outside: '',
     disabled: 'pointer-events-none opacity-35',
     hidden: 'invisible',
-    range_start: 'glaze-cal-range-start rounded-l-full bg-[var(--cal-range-bg)]',
+    range_start: 'glaze-cal-range-start rounded-s-full bg-[var(--cal-range-bg)]',
     range_middle: 'bg-[var(--cal-range-bg)]',
     range_end:
-      'glaze-cal-range-end rounded-r-full bg-[var(--cal-range-bg)] [&.glaze-cal-range-start]:bg-transparent',
+      'glaze-cal-range-end rounded-e-full bg-[var(--cal-range-bg)] [&.glaze-cal-range-start]:bg-transparent',
     footer: 'mt-3 border-t border-glaze-n150 pt-3 text-xs text-glaze-n700',
   }
   const mergedClassNames: Partial<ClassNames> = { ...defaultClassNames }
@@ -296,6 +301,7 @@ export function Calendar({
 
   return (
     <DayPicker
+      dir={direction}
       data-slot="calendar"
       data-accent={accent}
       data-surface={surface}
@@ -303,6 +309,7 @@ export function Calendar({
       showOutsideDays={showOutsideDays}
       captionLayout={captionLayout}
       navLayout={navLayout}
+      footer={typeof footer === 'string' ? <bdi>{footer}</bdi> : footer}
       locale={locale}
       weekStartsOn={weekStartsOn}
       formatters={mergedFormatters}
@@ -316,11 +323,11 @@ export function Calendar({
       classNames={mergedClassNames}
       components={{
         Chevron: ({ orientation, className: iconClassName }) => {
-          if (orientation === 'left') {
-            return <CaretLeftIcon size={15} weight="bold" className={iconClassName} />
-          }
-          if (orientation === 'right') {
-            return <CaretRightIcon size={15} weight="bold" className={iconClassName} />
+          if (orientation === 'left' || orientation === 'right') {
+            // DayPicker already mirrors the inline navigation buttons, but not the default Nav.
+            const reverse = rtl && navLayout !== 'around'
+            const Icon = (orientation === 'left') !== reverse ? CaretLeftIcon : CaretRightIcon
+            return <Icon size={15} weight="bold" className={iconClassName} />
           }
           if (orientation === 'up') {
             return <CaretUpIcon size={14} weight="bold" className={iconClassName} />

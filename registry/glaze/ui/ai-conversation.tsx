@@ -510,7 +510,7 @@ export function AiMessageBranchPrevious({
       className={cn(BRANCH_BUTTON, className)}
       {...mergeProps<'button'>({ onClick: (event) => go(value - 1, event) }, props)}
     >
-      {children ?? <CaretLeftIcon size={14} weight="bold" />}
+      {children ?? <CaretLeftIcon className="rtl:-scale-x-100" size={14} weight="bold" />}
     </button>
   )
 }
@@ -540,7 +540,7 @@ export function AiMessageBranchNext({
       className={cn(BRANCH_BUTTON, className)}
       {...mergeProps<'button'>({ onClick: (event) => go(value + 1, event) }, props)}
     >
-      {children ?? <CaretRightIcon size={14} weight="bold" />}
+      {children ?? <CaretRightIcon className="rtl:-scale-x-100" size={14} weight="bold" />}
     </button>
   )
 }

@@ -46,7 +46,7 @@ export function ScoreboardCard({
         return (
           <div
             key={side}
-            className={cn('flex min-w-0 flex-1 flex-col justify-between gap-2 p-6', side === 'away' && 'items-end text-right')}
+            className={cn('flex min-w-0 flex-1 flex-col justify-between gap-2 p-6', side === 'away' && 'items-end text-end')}
             style={{ backgroundColor: palette[side === 'home' ? 100 : 300], color: palette[900] }}
           >
             <span className="max-w-full truncate text-base font-semibold">{team.name}</span>

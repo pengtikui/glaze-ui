@@ -170,7 +170,7 @@ export function SettingsNotificationPreferencesBlock({
             <span className="text-sm text-glaze-n600">{group.label}</span>
             {group.topics.map((topic) => (
               <div key={topic.id} className="grid h-12 items-center" style={columns}>
-                <span className="truncate pr-3 text-base font-medium">{topic.label}</span>
+                <span className="truncate pe-3 text-base font-medium">{topic.label}</span>
                 {channels.map((channel) => (
                   <span key={channel.id} className="flex justify-center">
                     <Checkbox

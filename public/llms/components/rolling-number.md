@@ -22,7 +22,7 @@ export function Example() {
     <div className="flex flex-col items-center gap-4">
       <RollingNumber value={amount} prefix="$" className="font-glaze-display text-4xl font-bold" />
       <Button size="sm" variant="secondary" onClick={() => setAmount((v) => v + 2400)}>
-        +2,400
+        <bdi dir="ltr">+2,400</bdi>
       </Button>
     </div>
   )
@@ -52,10 +52,10 @@ export function Example() {
         className="font-glaze-display text-3xl font-bold"
       />
       <Button size="sm" variant="secondary" onClick={() => setRate((v) => Number((v + 0.12).toFixed(2)))}>
-        +0.12%
+        <bdi dir="ltr">+0.12%</bdi>
       </Button>
       <Button size="sm" variant="secondary" onClick={() => setRate((v) => Number((v - 0.18).toFixed(2)))}>
-        -0.18%
+        <bdi dir="ltr">-0.18%</bdi>
       </Button>
     </div>
   )

@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'
 import type { Menu as BaseMenu } from '@base-ui/react/menu'
 import { cn } from 'cn'
@@ -57,7 +58,7 @@ export function ContextMenuContent({
   ...props
 }: ContextMenuContentProps) {
   return (
-    <BaseContextMenu.Portal>
+    <BaseContextMenu.Portal dir={useDirection()}>
       <BaseContextMenu.Positioner
         side={side}
         sideOffset={sideOffset}

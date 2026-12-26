@@ -26,7 +26,7 @@ function DatePickerSingleDemo() {
         <DatePickerPresets>
           <DatePickerPreset value={new Date(2026, 10, 18)}>今天</DatePickerPreset>
           <DatePickerPreset value={addDays(new Date(2026, 10, 18), 7)}>一周后</DatePickerPreset>
-          <DatePickerClear className="ml-auto" />
+          <DatePickerClear className="ms-auto" />
         </DatePickerPresets>
       </DatePickerContent>
     </DatePicker>
@@ -49,7 +49,7 @@ function DateRangePickerDemo() {
         <DatePickerPresets>
           <DatePickerPreset value={{ from: addDays(anchor, -6), to: anchor }}>近 7 天</DatePickerPreset>
           <DatePickerPreset value={{ from: addDays(anchor, -29), to: anchor }}>近 30 天</DatePickerPreset>
-          <DatePickerClear className="ml-auto" />
+          <DatePickerClear className="ms-auto" />
         </DatePickerPresets>
       </DatePickerContent>
     </DateRangePicker>
@@ -92,7 +92,7 @@ function DatePickerConstraintsDemo() {
         <DatePickerPresets>
           <DatePickerPreset value={new Date(2026, 10, 18)}>今天</DatePickerPreset>
           <DatePickerPreset value={addDays(new Date(2026, 10, 18), 14)}>两周后</DatePickerPreset>
-          <DatePickerClear className="ml-auto" />
+          <DatePickerClear className="ms-auto" />
         </DatePickerPresets>
       </DatePickerContent>
     </DatePicker>
@@ -125,7 +125,7 @@ export function Example() {
         <DatePickerCalendar />
         <DatePickerPresets>
           <DatePickerPreset value={new Date()}>今天</DatePickerPreset>
-          <DatePickerClear className="ml-auto" />
+          <DatePickerClear className="ms-auto" />
         </DatePickerPresets>
       </DatePickerContent>
     </DatePicker>
@@ -164,7 +164,7 @@ export function Example() {
         <DatePickerPresets>
           <DatePickerPreset value={{ from: addDays(today, -6), to: today }}>近 7 天</DatePickerPreset>
           <DatePickerPreset value={{ from: addDays(today, -29), to: today }}>近 30 天</DatePickerPreset>
-          <DatePickerClear className="ml-auto" />
+          <DatePickerClear className="ms-auto" />
         </DatePickerPresets>
       </DatePickerContent>
     </DateRangePicker>
@@ -240,7 +240,7 @@ export function Example() {
         <DatePickerPresets>
           <DatePickerPreset value={new Date(2026, 10, 18)}>今天</DatePickerPreset>
           <DatePickerPreset value={addDays(new Date(2026, 10, 18), 14)}>两周后</DatePickerPreset>
-          <DatePickerClear className="ml-auto" />
+          <DatePickerClear className="ms-auto" />
         </DatePickerPresets>
       </DatePickerContent>
     </DatePicker>

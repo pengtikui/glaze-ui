@@ -99,7 +99,7 @@ export function ProductCard({
               style={{ backgroundColor: HUE_PALETTES[c.hue][500] }}
             />
           ))}
-          <span className="ml-1 text-sm text-(--tile-soft)">{color.name}</span>
+          <span className="ms-1 text-sm text-(--tile-soft)">{color.name}</span>
         </div>
       </div>
 

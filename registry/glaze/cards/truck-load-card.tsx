@@ -49,7 +49,7 @@ export function TruckLoadCard({
         </span>
       </div>
 
-      <div className="relative flex items-end gap-1.5 pb-5">
+      <div dir="ltr" className="relative flex items-end gap-1.5 pb-5">
         <div className="min-w-0 flex-1 rounded-item bg-(--tile-track) p-1.5">
           <div className="grid grid-flow-col grid-rows-2 gap-1" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
             {Array.from({ length: capacity }, (_, i) => {
@@ -94,7 +94,7 @@ export function TruckLoadCard({
             <span className="text-(--tile-soft) tabular-nums">{stop.pallets}</span>
           </button>
         ))}
-        <span className="ml-auto shrink-0 text-sm font-medium tabular-nums">
+        <span className="ms-auto shrink-0 text-sm font-medium tabular-nums">
           {pallets.length}/{capacity} 托
         </span>
       </div>

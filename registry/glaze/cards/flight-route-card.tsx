@@ -61,7 +61,7 @@ export function FlightRouteCard({
           <AirplaneTiltIcon size={20} weight="fill" className="shrink-0" style={{ color: theme.accent }} />
           <div className="h-px flex-1 border-t border-dashed" style={{ borderColor: theme.divider }} />
         </div>
-        <div className="shrink-0 text-right">
+        <div className="shrink-0 text-end">
           <div className="font-glaze-display text-3xl leading-none font-bold">
             {toCode}
           </div>

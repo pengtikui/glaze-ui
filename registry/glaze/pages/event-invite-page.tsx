@@ -132,13 +132,13 @@ export function EventInvitePage() {
           <ol className="m-0 flex w-full list-none flex-col p-0">
             {SCHEDULE.map((item, index) => (
               <li key={item.time} className="grid grid-cols-[1fr_5rem_1fr] items-center gap-3">
-                <span className={cn('text-2xl font-semibold tracking-tight tabular-nums', index % 2 === 0 ? 'text-right' : 'order-3 text-left')}>{item.time}</span>
+                <span className={cn('text-2xl font-semibold tracking-tight tabular-nums', index % 2 === 0 ? 'text-end' : 'order-3 text-start')}>{item.time}</span>
                 <span className={cn('order-2 flex flex-col items-center', index > 0 && 'before:h-8 before:w-0.5 before:bg-glaze-rose-300')}>
                   <FeatureIcon hue={item.hue} surface="none" className="my-2 size-16">
                     {item.icon}
                   </FeatureIcon>
                 </span>
-                <span className={cn('text-lg', index % 2 === 0 ? 'order-3 text-left' : 'order-1 text-right')}>{item.title}</span>
+                <span className={cn('text-lg', index % 2 === 0 ? 'order-3 text-start' : 'order-1 text-end')}>{item.title}</span>
               </li>
             ))}
           </ol>
@@ -223,7 +223,7 @@ export function EventInvitePage() {
             ) : (
               <>
                 <h2 className={HEADING}>来吗？</h2>
-                <form onSubmit={reply} className="flex w-full max-w-sm flex-col items-stretch gap-5 text-left">
+                <form onSubmit={reply} className="flex w-full max-w-sm flex-col items-stretch gap-5 text-start">
                   <SegmentedControl dark aria-label="是否出席" options={ANSWERS} value={answer} onValueChange={setAnswer} className="self-center" />
                   <label className="flex flex-col gap-2 text-sm font-medium">
                     姓名

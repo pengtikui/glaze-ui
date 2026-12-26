@@ -81,7 +81,7 @@ export function ProgressCard({
         <Progress value={computedPct} size="md" />
         {description && (
           <span className="truncate text-sm" style={{ color: theme.soft }}>
-            {description}
+            <bdi>{description}</bdi>
           </span>
         )}
       </div>

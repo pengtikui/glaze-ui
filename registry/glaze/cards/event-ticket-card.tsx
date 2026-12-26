@@ -44,9 +44,9 @@ export function EventTicketCard({
       </div>
 
       <div aria-hidden className="-mx-6 flex items-center">
-        <span className="-ml-2 size-4 shrink-0 rounded-full bg-glaze-canvas" />
+        <span className="-ms-2 size-4 shrink-0 rounded-full bg-glaze-canvas" />
         <span className="mx-1.5 flex-1 border-t-2 border-dashed border-(--tile-track)" />
-        <span className="-mr-2 size-4 shrink-0 rounded-full bg-glaze-canvas" />
+        <span className="-me-2 size-4 shrink-0 rounded-full bg-glaze-canvas" />
       </div>
 
       <div className="flex flex-col items-center gap-2.5">

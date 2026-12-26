@@ -93,7 +93,7 @@ function ResizableHeroDemo() {
                     key={f.name}
                     type="button"
                     onClick={() => setActiveFile(f.name)}
-                    className={`flex w-full cursor-pointer items-center justify-between rounded-control border-0 px-2.5 py-2 text-left text-sm transition-colors ${
+                    className={`flex w-full cursor-pointer items-center justify-between rounded-control border-0 px-2.5 py-2 text-start text-sm transition-colors ${
                       active
                         ? 'bg-glaze-n0 font-semibold text-glaze-n900'
                         : 'bg-transparent font-medium text-glaze-n700 hover:bg-glaze-n0/70 hover:text-glaze-n900'
@@ -137,7 +137,7 @@ function ResizableHeroDemo() {
                     TypeScript 5.8
                   </StatusPill>
                 </div>
-                <pre className="mt-3 flex-1 overflow-auto rounded-inner bg-glaze-n25 p-3.5 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
+                <pre dir="ltr" className="mt-3 flex-1 overflow-auto rounded-inner bg-glaze-n25 p-3.5 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
 {`// ${activeFile}
 export function OrderList({ orders }: Props) {
   return (
@@ -338,7 +338,7 @@ function ResizableVerticalDemo() {
               PostgreSQL 17
             </HueTag>
           </div>
-          <pre className="mt-2.5 flex-1 overflow-auto rounded-inner bg-glaze-n0 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
+          <pre dir="ltr" className="mt-2.5 flex-1 overflow-auto rounded-inner bg-glaze-n0 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
 {`SELECT region, count(*) AS active_nodes, round(avg(latency_ms), 1) AS avg_p99
 FROM cluster_telemetry
 WHERE observed_at >= now() - interval '24 hours'
@@ -361,8 +361,8 @@ ORDER BY active_nodes DESC;`}
           <div className="flex-1 overflow-auto rounded-inner bg-glaze-n25 p-2">
             <div className="grid grid-cols-3 border-b border-glaze-n100 px-3 py-1.5 text-xs font-medium text-glaze-n600">
               <span>区域</span>
-              <span className="text-right">活跃节点</span>
-              <span className="text-right">平均 P99</span>
+              <span className="text-end">活跃节点</span>
+              <span className="text-end">平均 P99</span>
             </div>
             {[
               { region: '华东 · 上海', nodes: 48, p99: '16.4 ms' },
@@ -374,8 +374,8 @@ ORDER BY active_nodes DESC;`}
                 className="grid grid-cols-3 rounded-item px-3 py-2 text-sm text-glaze-n900 hover:bg-glaze-n0"
               >
                 <span className="font-medium">{row.region}</span>
-                <span className="text-right">{row.nodes}</span>
-                <span className="text-right text-glaze-n700">{row.p99}</span>
+                <span className="text-end">{row.nodes}</span>
+                <span className="text-end text-glaze-n700">{row.p99}</span>
               </div>
             ))}
           </div>
@@ -788,7 +788,7 @@ function ResizableMailWorkbenchDemo() {
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedId(item.id)}
-                  className={`flex w-full cursor-pointer flex-col gap-1 rounded-inner border-0 p-3 text-left transition-colors ${
+                  className={`flex w-full cursor-pointer flex-col gap-1 rounded-inner border-0 p-3 text-start transition-colors ${
                     selected ? 'bg-glaze-n0' : 'bg-transparent hover:bg-glaze-n0/70'
                   }`}
                 >

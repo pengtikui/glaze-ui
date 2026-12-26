@@ -160,7 +160,7 @@ export function WatchlistCard({
             return (
               <li
                 key={item.symbol}
-                className="flex min-h-12 items-center gap-0.5 rounded-control pr-1 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
+                className="flex min-h-12 items-center gap-0.5 rounded-control pe-1 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
                 style={{ backgroundColor: isSelected ? selectedBg : 'transparent' }}
               >
                 <button
@@ -168,7 +168,7 @@ export function WatchlistCard({
                   aria-pressed={isSelected}
                   onClick={() => handleSelect(item.symbol)}
                   className={cn(
-                    'flex min-w-0 flex-1 cursor-pointer self-stretch items-center gap-3 rounded-control border-0 bg-transparent px-2.5 py-1.5 text-left text-inherit outline-none',
+                    'flex min-w-0 flex-1 cursor-pointer self-stretch items-center gap-3 rounded-control border-0 bg-transparent px-2.5 py-1.5 text-start text-inherit outline-none',
                     'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none',
                     'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
                     !isSelected && 'hover:bg-(--watch-hover)',
@@ -193,7 +193,7 @@ export function WatchlistCard({
                       tone={tone}
                     />
                   </span>
-                  <span className="w-20 shrink-0 truncate text-right font-glaze-display text-sm font-semibold tabular-nums">
+                  <span className="w-20 shrink-0 truncate text-end font-glaze-display text-sm font-semibold tabular-nums">
                     {typeof item.price === 'number' ? item.price.toFixed(2) : item.price}
                   </span>
                   <span
@@ -203,8 +203,7 @@ export function WatchlistCard({
                       color: theme.dark ? pctInk : token.ink,
                     }}
                   >
-                    {item.changePct > 0 ? '+' : ''}
-                    {item.changePct.toFixed(2)}%
+                    <bdi dir="ltr">{item.changePct > 0 ? '+' : ''}{item.changePct.toFixed(2)}%</bdi>
                   </span>
                 </button>
                 <Toggle

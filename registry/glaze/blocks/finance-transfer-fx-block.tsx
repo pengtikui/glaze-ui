@@ -412,7 +412,7 @@ export function FinanceTransferFxBlock({
               >
                 {item.trend === 'up' && <TrendUpIcon size={12} weight="bold" />}
                 {item.trend === 'down' && <TrendDownIcon size={12} weight="bold" />}
-                {item.change}
+                <bdi dir="ltr">{item.change}</bdi>
               </span>
             </div>
           ))}
@@ -465,7 +465,7 @@ export function FinanceTransferFxBlock({
                     </div>
                   </div>
                   <StatusPill status={TREND_STATUS[item.trend]} showDot={false} size="sm">
-                    {item.change}
+                    <bdi dir="ltr">{item.change}</bdi>
                   </StatusPill>
                 </div>
               ))}
@@ -533,7 +533,7 @@ export function FinanceTransferFxBlock({
                   </div>
                   <div className="flex items-center justify-between gap-2 border-t border-glaze-n150 pt-2.5">
                     <span className="text-glaze-n600">预计到账</span>
-                    <span className="text-right text-xs font-medium text-glaze-n900">
+                    <span className="text-end text-xs font-medium text-glaze-n900">
                       {receipt.estimatedArrival}
                     </span>
                   </div>
@@ -557,7 +557,7 @@ export function FinanceTransferFxBlock({
                 </Button>
                 <Button size="sm" variant="primary" onClick={() => setReceipt(null)}>
                   <span>发起新汇款</span>
-                  <ArrowRightIcon size={14} weight="bold" />
+                  <ArrowRightIcon className="rtl:-scale-x-100" size={14} weight="bold" />
                 </Button>
               </div>
             </Tile>
@@ -595,7 +595,7 @@ export function FinanceTransferFxBlock({
                         nativeButton
                         render={<button type="button" />}
                         className={cn(
-                          'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner border-0 px-3.5 py-2.5 text-left transition-colors duration-150 outline-none',
+                          'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner border-0 px-3.5 py-2.5 text-start transition-colors duration-150 outline-none',
                           'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                           selected
                             ? 'bg-glaze-accent-50 ring-2 ring-inset ring-glaze-accent-500'

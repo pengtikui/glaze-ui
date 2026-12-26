@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
@@ -14,7 +15,7 @@ export function AlertDialogTrigger(props: React.ComponentProps<typeof BaseAlertD
 }
 
 export function AlertDialogPortal(props: React.ComponentProps<typeof BaseAlertDialog.Portal>) {
-  return <BaseAlertDialog.Portal data-slot="alert-dialog-portal" {...props} />
+  return <BaseAlertDialog.Portal dir={useDirection()} data-slot="alert-dialog-portal" {...props} />
 }
 
 export function AlertDialogOverlay({

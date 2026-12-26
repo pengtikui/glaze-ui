@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
@@ -22,7 +23,7 @@ export function DialogClose(props: React.ComponentProps<typeof BaseDialog.Close>
 }
 
 export function DialogPortal(props: React.ComponentProps<typeof BaseDialog.Portal>) {
-  return <BaseDialog.Portal data-slot="dialog-portal" {...props} />
+  return <BaseDialog.Portal dir={useDirection()} data-slot="dialog-portal" {...props} />
 }
 
 export function DialogOverlay({
@@ -65,7 +66,7 @@ export function DialogContent({
             <DialogClose
               aria-label="关闭"
               className={cn(
-                'glaze-hit-area absolute top-6 right-6 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
+                'glaze-hit-area absolute top-6 end-6 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
                 PRESS_CLASS,
               )}
             >
@@ -82,7 +83,7 @@ export function DialogHeader({ className, ...props }: React.ComponentProps<'div'
   return (
     <div
       data-slot="dialog-header"
-      className={cn('flex min-h-8 flex-col gap-1 pr-12', className)}
+      className={cn('flex min-h-8 flex-col gap-1 pe-12', className)}
       {...props}
     />
   )

@@ -80,4 +80,4 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 
 - UI components: [hue-tag](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/hue-tag.md), [resizable](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/resizable.md), [status-pill](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-pill.md), [tile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md)
 - Styles and helpers: `@glaze/style`, `@glaze/tokens`
-- npm: `cn`
+- npm: `@base-ui/react`, `cn`

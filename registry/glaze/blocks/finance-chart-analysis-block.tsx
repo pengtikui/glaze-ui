@@ -190,7 +190,7 @@ export function FinanceChartAnalysisBlock({
               aria-pressed={selected}
               onClick={() => setCode(item.code)}
               className={cn(
-                'flex min-w-36 flex-1 cursor-pointer flex-col gap-0.5 px-5 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
+                'flex min-w-36 flex-1 cursor-pointer flex-col gap-0.5 px-5 py-3.5 text-start outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
                 selected ? 'bg-glaze-canvas' : 'hover:bg-glaze-n25',
               )}
             >
@@ -198,7 +198,7 @@ export function FinanceChartAnalysisBlock({
               <span className="flex items-baseline justify-between gap-3 text-sm tabular-nums">
                 {item.candles.day.at(-1)!.close.toFixed(2)}
                 <span className="text-xs" style={{ color: trendOf(itemChange)[700] }}>
-                  {signed(itemChange)}
+                  <bdi dir="ltr">{signed(itemChange)}</bdi>
                 </span>
               </span>
             </button>
@@ -215,7 +215,7 @@ export function FinanceChartAnalysisBlock({
             {last.close.toFixed(2)}
           </span>
           <span className="text-lg font-semibold tabular-nums" style={{ color: trendOf(change)[700] }}>
-            {signed(change)}
+            <bdi dir="ltr">{signed(change)}</bdi>
           </span>
           <span className="text-sm text-glaze-n600">
             {symbol.name} <span className="font-glaze-mono">{symbol.code}</span>
@@ -255,7 +255,7 @@ export function FinanceChartAnalysisBlock({
         <Toolbar
           orientation="vertical"
           aria-label="图表工具"
-          className="ml-2 flex-col flex-nowrap self-start rounded-overlay p-1 sm:ml-3"
+          className="ms-2 flex-col flex-nowrap self-start rounded-overlay p-1 sm:ms-3"
         >
           <ToolbarButton aria-label="添加提醒" className="w-8 px-0" onClick={addAlert}>
             <BellRingingIcon size={18} />
@@ -332,7 +332,7 @@ export function FinanceChartAnalysisBlock({
         {facts.map((fact) => (
           <div key={fact.label} className="flex flex-col gap-1 px-5 py-4 last:max-sm:col-span-2">
             <dt className="text-xs text-glaze-n600">{fact.label}</dt>
-            <dd className="m-0 text-xl font-semibold tabular-nums">{fact.value}</dd>
+            <dd className="m-0 text-xl font-semibold tabular-nums"><bdi dir="ltr">{fact.value}</bdi></dd>
           </div>
         ))}
       </dl>
@@ -380,7 +380,7 @@ function AlertLine({ price, range: [bottom, top], onPriceChange, onRemove }: Ale
           aria-valuemin={Number(bottom.toFixed(2))}
           aria-valuemax={Number(top.toFixed(2))}
           aria-valuenow={shown}
-          className="cursor-ns-resize touch-none rounded-full py-1.5 pr-3 tabular-nums outline-none select-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+          className="cursor-ns-resize touch-none rounded-full py-1.5 pe-3 tabular-nums outline-none select-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
           onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
           onPointerMove={(event) => {
             const plot = lineRef.current?.parentElement?.getBoundingClientRect()

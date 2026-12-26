@@ -41,7 +41,7 @@ export function ReadingProgressCard({
         ) : (
           <span
             aria-hidden
-            className="flex h-20 w-14 shrink-0 items-end rounded-thumb border-l-4 px-1 py-1.5 text-2xs leading-tight font-medium"
+            className="flex h-20 w-14 shrink-0 items-end rounded-thumb border-s-4 px-1 py-1.5 text-2xs leading-tight font-medium"
             style={{
               backgroundColor: HUE_PALETTES[hue][300],
               borderColor: HUE_PALETTES[hue][500],

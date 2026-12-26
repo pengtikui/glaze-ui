@@ -75,7 +75,7 @@ export function AiDiffReviewHeader({
         <FileCodeIcon size={15} weight="duotone" className="shrink-0 text-glaze-accent-700" />
         <span className="truncate font-glaze-mono text-sm font-medium">{filePath}</span>
         {(additions !== undefined || deletions !== undefined) && (
-          <span className="inline-flex items-center gap-1.5 font-glaze-mono text-xs font-medium tabular-nums">
+          <span dir="ltr" className="inline-flex items-center gap-1.5 font-glaze-mono text-xs font-medium tabular-nums">
             {additions !== undefined && <span className="text-glaze-mint-700">+{additions}</span>}
             {deletions !== undefined && <span className="text-glaze-coral-700">-{deletions}</span>}
           </span>
@@ -161,6 +161,7 @@ export function AiDiffReviewHunkTitle({ className, ...props }: React.ComponentPr
   return (
     <span
       data-slot="ai-diff-review-hunk-title"
+      dir="ltr"
       className={cn('truncate font-glaze-mono text-xs text-glaze-n600', className)}
       {...props}
     />
@@ -277,6 +278,7 @@ export function AiDiffReviewCode({ diff, className, ...props }: AiDiffReviewCode
   return (
     <div
       data-slot="ai-diff-review-code"
+      dir="ltr"
       className={cn(
         'overflow-x-auto bg-glaze-n0 px-3 py-2.5 font-glaze-mono text-xs leading-5',
         className,

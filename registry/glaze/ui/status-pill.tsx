@@ -47,7 +47,7 @@ export function StatusPill({
           className={cn('h-1.5 w-1.5 shrink-0 rounded-full', classes.dot)}
         />
       )}
-      {children ?? SEMANTIC_TOKENS[status].label}
+      {typeof children === 'string' ? <bdi>{children}</bdi> : (children ?? SEMANTIC_TOKENS[status].label)}
     </span>
   )
 }

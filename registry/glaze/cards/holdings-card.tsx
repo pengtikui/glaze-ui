@@ -104,19 +104,19 @@ export function HoldingsCard({
             className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
             style={{ backgroundColor: totalColors.pillBg, color: totalColors.ink }}
           >
-            {totalPnl}
+            <bdi dir="ltr">{totalPnl}</bdi>
           </span>
           <span
             className="font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
             style={{ color: totalColors.ink }}
           >
-            {formatSignedPct(totalPnlPct)}
+            <bdi dir="ltr">{formatSignedPct(totalPnlPct)}</bdi>
           </span>
         </div>
       </div>
 
       <div
-        className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pr-0.5"
+        className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pe-0.5"
         style={{ '--holding-hover': hoverBg } as React.CSSProperties}
       >
         {positions.map((pos) => {
@@ -132,7 +132,7 @@ export function HoldingsCard({
               aria-pressed={isSelected}
               onClick={() => handleSelect(pos.symbol)}
               className={cn(
-                'flex w-full shrink-0 cursor-pointer flex-col gap-1.5 rounded-control border-0 bg-transparent px-2.5 py-2 text-left text-inherit outline-none',
+                'flex w-full shrink-0 cursor-pointer flex-col gap-1.5 rounded-control border-0 bg-transparent px-2.5 py-2 text-start text-inherit outline-none',
                 'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
                 'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
                 !isSelected && 'hover:bg-(--holding-hover)',
@@ -157,7 +157,7 @@ export function HoldingsCard({
                   </div>
                 </div>
 
-                <div className="hidden shrink-0 text-right sm:block">
+                <div className="hidden shrink-0 text-end sm:block">
                   <div
                     className="font-glaze-mono text-xs tabular-nums"
                     style={{ color: theme.soft }}
@@ -180,7 +180,7 @@ export function HoldingsCard({
                       />
                     </div>
                     <span
-                      className="w-9 text-right font-glaze-mono text-2xs tabular-nums"
+                      className="w-9 text-end font-glaze-mono text-2xs tabular-nums"
                       style={{ color: theme.soft }}
                     >
                       {pos.weight.toFixed(1)}%
@@ -188,7 +188,7 @@ export function HoldingsCard({
                   </div>
                 </div>
 
-                <div className="shrink-0 text-right">
+                <div className="shrink-0 text-end">
                   <div className="font-glaze-display text-sm font-semibold tabular-nums">
                     {pos.marketValue}
                   </div>
@@ -196,8 +196,8 @@ export function HoldingsCard({
                     className="flex items-center justify-end gap-1 font-glaze-mono text-xs font-medium tabular-nums"
                     style={{ color: colors.ink }}
                   >
-                    <span>{pos.pnl}</span>
-                    <span>{formatSignedPct(pos.pnlPct)}</span>
+                    <span><bdi dir="ltr">{pos.pnl}</bdi></span>
+                    <span><bdi dir="ltr">{formatSignedPct(pos.pnlPct)}</bdi></span>
                   </div>
                 </div>
               </div>

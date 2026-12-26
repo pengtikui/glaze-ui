@@ -172,7 +172,7 @@ export function LifeClinicBookingBlock({
                 <ListboxItem
                   key={department.id}
                   value={department.id}
-                  className="rounded-inner py-2 text-base font-medium text-glaze-aqua-900 hover:bg-glaze-aqua-300/40 data-selected:bg-glaze-aqua-900 data-selected:text-glaze-on-inverse md:pr-4 [&_[data-slot=listbox-item-indicator]]:hidden"
+                  className="rounded-inner py-2 text-base font-medium text-glaze-aqua-900 hover:bg-glaze-aqua-300/40 data-selected:bg-glaze-aqua-900 data-selected:text-glaze-on-inverse md:pe-4 [&_[data-slot=listbox-item-indicator]]:hidden"
                 >
                   <FeatureIcon hue="aqua" size="sm" className="bg-glaze-n0">
                     {department.icon}
@@ -232,7 +232,7 @@ export function LifeClinicBookingBlock({
             <table className="w-full min-w-150 border-separate border-spacing-1">
               <thead>
                 <tr>
-                  <th scope="col" className="w-48 text-left">
+                  <th scope="col" className="w-48 text-start">
                     <span className="sr-only">医生</span>
                   </th>
                   {times.map((time) => (
@@ -245,7 +245,7 @@ export function LifeClinicBookingBlock({
               <tbody>
                 {rows.map((item) => (
                   <tr key={item.id}>
-                    <th scope="row" className="py-1.5 pr-3 text-left font-normal">
+                    <th scope="row" className="py-1.5 pe-3 text-start font-normal">
                       <span className="flex items-center gap-3">
                         <Avatar hue={item.hue}>
                           <AvatarFallback>{item.name.slice(0, 1)}</AvatarFallback>
@@ -253,7 +253,7 @@ export function LifeClinicBookingBlock({
                         <span className="flex flex-col whitespace-nowrap">
                           <span className="text-base font-semibold">
                             {item.name}
-                            <span className="ml-1.5 text-xs font-normal text-glaze-n600">{item.title}</span>
+                            <span className="ms-1.5 text-xs font-normal text-glaze-n600">{item.title}</span>
                           </span>
                           <span className="text-sm text-glaze-n600">
                             {item.focus} · {currency}{item.fee}
@@ -324,7 +324,7 @@ export function LifeClinicBookingBlock({
             <span className="text-lg font-medium text-glaze-lemon-700">还没选时间</span>
           )}
         </div>
-        <div className="flex items-center justify-center gap-2 border-t-2 border-dashed border-glaze-lemon-500/50 px-6 py-5 sm:border-t-0 sm:border-l-2">
+        <div className="flex items-center justify-center gap-2 border-t-2 border-dashed border-glaze-lemon-500/50 px-6 py-5 sm:border-t-0 sm:border-s-2">
           {booked && picked ? (
             <>
               <span className="flex flex-col">
@@ -334,7 +334,7 @@ export function LifeClinicBookingBlock({
                   {String(picked.time * 8 + 6).padStart(2, '0')}
                 </span>
               </span>
-              <Button variant="ghost" className="ml-auto text-glaze-lemon-900" onClick={clear}>
+              <Button variant="ghost" className="ms-auto text-glaze-lemon-900" onClick={clear}>
                 取消
               </Button>
             </>

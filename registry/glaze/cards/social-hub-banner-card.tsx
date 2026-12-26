@@ -223,7 +223,7 @@ export function SocialHubBannerCard({
                   color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
                 }}
               >
-                {audienceDelta}
+                <bdi dir="ltr">{audienceDelta}</bdi>
               </span>
             )}
           </div>
@@ -312,7 +312,7 @@ export function SocialHubBannerCard({
                   if (item.href) window.open(item.href, '_blank', 'noopener,noreferrer')
                 }
               }}
-              className="group flex min-w-0 cursor-pointer flex-col justify-between gap-3 rounded-overlay p-4 text-left transition-colors hover:brightness-[0.97] glaze-focus"
+              className="group flex min-w-0 cursor-pointer flex-col justify-between gap-3 rounded-overlay p-4 text-start transition-colors hover:brightness-[0.97] glaze-focus"
               style={{
                 backgroundColor: theme.dark ? alpha(theme.ink, 8) : palette[50],
                 color: theme.dark ? theme.ink : palette[900],
@@ -370,7 +370,7 @@ export function SocialHubBannerCard({
                       className="font-glaze-mono text-xs font-medium"
                       style={{ color: theme.dark ? alpha(theme.ink, 82) : SEMANTIC_TOKENS.normal.ink }}
                     >
-                      {item.delta}
+                      <bdi dir="ltr">{item.delta}</bdi>
                     </span>
                   )}
                 </div>

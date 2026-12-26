@@ -152,7 +152,7 @@ export function SettingsAppearanceBlock({
               role="radio"
               aria-checked={settings.theme === theme.value}
               onClick={(event) => update({ theme: theme.value }, event)}
-              className="group flex cursor-pointer flex-col gap-2 text-left outline-none"
+              className="group flex cursor-pointer flex-col gap-2 text-start outline-none"
             >
               <span
                 className={cn(
@@ -223,7 +223,7 @@ export function SettingsAppearanceBlock({
               <span className="text-xl" aria-hidden>
                 文
               </span>
-              <span className="w-9 text-right text-sm text-glaze-n600 tabular-nums">{settings.fontSize}px</span>
+              <span className="w-9 text-end text-sm text-glaze-n600 tabular-nums">{settings.fontSize}px</span>
             </Slider>
           </div>
           <div className={row}>

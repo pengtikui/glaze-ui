@@ -111,7 +111,7 @@ export function MediaStreamShelfBlock({
       type="button"
       aria-pressed={item.id === hero.id}
       onClick={() => show(item.id)}
-      className="group relative block w-full cursor-pointer overflow-hidden rounded-inner border-0 bg-transparent p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset"
+      className="group relative block w-full cursor-pointer overflow-hidden rounded-inner border-0 bg-transparent p-0 text-start outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset"
     >
       <AspectRatio ratio={2 / 3}>
         <img
@@ -171,7 +171,7 @@ export function MediaStreamShelfBlock({
                 <CarouselItem key={id} className="basis-60 sm:basis-68">
                   <div className="flex items-end">
                     {/* Outlined rank tucked behind the poster; SVG keeps the stroke outside of the digit */}
-                    <svg viewBox="0 0 90 130" className="-mr-5 h-36 w-24 shrink-0 sm:h-44 sm:w-30" role="img" aria-label={`第 ${index + 1} 名`}>
+                    <svg viewBox="0 0 90 130" className="-me-5 h-36 w-24 shrink-0 sm:h-44 sm:w-30" role="img" aria-label={`第 ${index + 1} 名`}>
                       <text x="42" y="122" textAnchor="middle" fontSize="150" strokeWidth="3" className="fill-glaze-ink stroke-glaze-n400 font-glaze-display font-bold">
                         {index + 1}
                       </text>
@@ -194,7 +194,7 @@ export function MediaStreamShelfBlock({
                     type="button"
                     aria-label={`继续播放 ${item.title}`}
                     onClick={() => onPlay?.(id)}
-                    className="group flex w-full cursor-pointer flex-col gap-3 rounded-inner border-0 bg-transparent p-0 text-left text-glaze-n0 outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset"
+                    className="group flex w-full cursor-pointer flex-col gap-3 rounded-inner border-0 bg-transparent p-0 text-start text-glaze-n0 outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset"
                   >
                     <span className="relative block w-full overflow-hidden rounded-inner">
                       <AspectRatio ratio={16 / 9}>
@@ -239,11 +239,11 @@ export function MediaStreamShelfBlock({
   )
 }
 
-/** One row that scrolls sideways, running off the right edge of the block. */
+/** One row that scrolls sideways, running off the inline end of the block. */
 function Shelf({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <Carousel aria-label={title} opts={{ align: 'start', dragFree: true, slidesToScroll: 'auto' }} className="flex flex-col gap-4 pl-6 sm:pl-12">
-      <div className="flex items-center justify-between gap-4 pr-6 sm:pr-12">
+    <Carousel aria-label={title} opts={{ align: 'start', dragFree: true, slidesToScroll: 'auto' }} className="flex flex-col gap-4 ps-6 sm:ps-12">
+      <div className="flex items-center justify-between gap-4 pe-6 sm:pe-12">
         <h3 className="m-0 text-xl font-semibold">{title}</h3>
         <div className="flex gap-1">
           <CarouselPrevious variant="dark-surface" className="size-8" />

@@ -127,8 +127,7 @@ export function FactoryBoardPage() {
             <span className="flex flex-col pb-3 sm:pb-5">
               <span className="text-xl text-glaze-sky-300 sm:text-2xl">应完成 {expected}</span>
               <span className={cn('text-4xl font-bold tracking-tight sm:text-5xl', gap < 0 ? 'text-glaze-coral-300' : 'text-glaze-mint-300')}>
-                {gap > 0 ? '+' : ''}
-                {gap}
+                <bdi dir="ltr">{gap > 0 ? '+' : ''}{gap}</bdi>
               </span>
             </span>
           </div>
@@ -143,7 +142,7 @@ export function FactoryBoardPage() {
             <div key={item.label} className="flex flex-col-reverse justify-end">
               <dd className="m-0 text-5xl font-bold tracking-tight sm:text-6xl">
                 {item.value}
-                <span className="ml-1 text-2xl font-semibold tracking-normal text-glaze-sky-300">{item.unit}</span>
+                <span className="ms-1 text-2xl font-semibold tracking-normal text-glaze-sky-300">{item.unit}</span>
               </dd>
               <dt className="text-xl text-glaze-sky-300 sm:text-2xl">{item.label}</dt>
             </div>
@@ -178,7 +177,7 @@ export function FactoryBoardPage() {
                 <button
                   type="button"
                   onClick={() => toggleCall(call.station)}
-                  className="ml-auto h-14 cursor-pointer rounded-full bg-glaze-n0 px-8 text-xl font-semibold text-glaze-coral-900 outline-none focus-visible:ring-4 focus-visible:ring-glaze-accent-300"
+                  className="ms-auto h-14 cursor-pointer rounded-full bg-glaze-n0 px-8 text-xl font-semibold text-glaze-coral-900 outline-none focus-visible:ring-4 focus-visible:ring-glaze-accent-300"
                 >
                   已恢复
                 </button>
@@ -232,7 +231,7 @@ export function FactoryBoardPage() {
               })}
             </div>
 
-            <div className="relative h-8 bg-glaze-ink">
+            <div className="relative h-8 bg-glaze-ink rtl:-scale-x-100">
               <svg aria-hidden className="absolute inset-0 size-full">
                 <line
                   x1="100%"
@@ -258,7 +257,7 @@ export function FactoryBoardPage() {
                     className={cn('text-4xl font-bold tracking-tight', station.cycle > TAKT ? 'text-glaze-peach-300' : 'text-glaze-n0')}
                   >
                     {station.cycle}
-                    <span className="ml-1 text-xl font-semibold tracking-normal">秒</span>
+                    <span className="ms-1 text-xl font-semibold tracking-normal">秒</span>
                   </span>
                   <span className="text-lg text-glaze-sky-300">{station.worker}</span>
                 </span>

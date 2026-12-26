@@ -196,10 +196,10 @@ function AiTraceWaterfallDemo() {
       <AiTraceInspector>
         <span className="truncate font-medium text-glaze-n900">
           {activeSpan.label}
-          <span className="ml-2 font-normal text-glaze-n600">{activeSpan.detail}</span>
+          <span className="ms-2 font-normal text-glaze-n600">{activeSpan.detail}</span>
         </span>
         <span className="shrink-0 text-glaze-n600 tabular-nums">
-          +{activeSpan.startMs}ms → {activeSpan.startMs + activeSpan.durationMs}ms
+          <bdi dir="ltr">+{activeSpan.startMs}ms → {activeSpan.startMs + activeSpan.durationMs}ms</bdi>
         </span>
       </AiTraceInspector>
       <AiTraceLegend />
@@ -240,7 +240,7 @@ export function Example() {
       <AiTraceSpan value="s5" label="verify_index" kind="tool" depth={2} startMs={1360} durationMs={320} gapBeforeMs={120} status="running" />
       <AiTraceInspector>
         <span>verify_index · EXPLAIN ANALYZE 验证索引命中</span>
-        <span>+1360ms → 1720ms</span>
+        <span><bdi dir="ltr">+1360ms → 1720ms</bdi></span>
       </AiTraceInspector>
       <AiTraceLegend />
     </AiTraceWaterfall>
@@ -268,7 +268,7 @@ export function Example() {
           <AiTraceSpan value="sum" label="summarize_root_cause" kind="llm" depth={1} startMs={1280} durationMs={460} meta="940 tok" />
           <AiTraceInspector>
             <span>query_replica_01 · ETIMEDOUT: connect timeout 500ms</span>
-            <span className="tabular-nums">+140ms → 660ms</span>
+            <span className="tabular-nums"><bdi dir="ltr">+140ms → 660ms</bdi></span>
           </AiTraceInspector>
           <AiTraceLegend />
         </AiTraceWaterfall>
@@ -301,7 +301,7 @@ export function Example() {
       <AiTraceSpan value="retry" label="query_replica_02" kind="tool" depth={1} startMs={760} durationMs={480} gapBeforeMs={100} />
       <AiTraceInspector>
         <span>query_replica_01 · ETIMEDOUT</span>
-        <span>+140ms → 660ms</span>
+        <span><bdi dir="ltr">+140ms → 660ms</bdi></span>
       </AiTraceInspector>
       <AiTraceLegend />
     </AiTraceWaterfall>

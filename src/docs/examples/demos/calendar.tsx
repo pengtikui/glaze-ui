@@ -56,7 +56,7 @@ function CalendarHeroDemo() {
         onMonthChange={setMonth}
         footer={
           <div className="flex items-center justify-between gap-3">
-            <span className="font-medium text-glaze-n900">
+            <span dir="auto" className="font-medium text-glaze-n900">
               {date ? format(date, 'yyyy 年 M 月 d 日 · EEEE', { locale: zhCN }) : '未选择日期'}
             </span>
             <Button
@@ -185,7 +185,7 @@ function CalendarPresetsDemo() {
                   key={p.id}
                   type="button"
                   onClick={() => handleSelectPreset(p)}
-                  className={`cursor-pointer rounded-control border-0 px-3.5 py-2 text-left text-sm font-medium transition-colors ${
+                  className={`cursor-pointer rounded-control border-0 px-3.5 py-2 text-start text-sm font-medium transition-colors ${
                     active
                       ? 'bg-glaze-inverse text-glaze-on-inverse'
                       : 'bg-glaze-n0 text-glaze-n700 hover:bg-glaze-n150 hover:text-glaze-n900'
@@ -199,7 +199,7 @@ function CalendarPresetsDemo() {
         </div>
         <div className="rounded-inner bg-glaze-n0 p-3 text-xs leading-relaxed text-glaze-n700">
           <div className="font-medium text-glaze-n900">已选范围</div>
-          <div className="mt-1 font-glaze-mono text-2xs">
+          <div dir="ltr" className="mt-1 font-glaze-mono text-2xs">
             {range?.from ? format(range.from, 'yyyy-MM-dd') : '—'}
             <br />→ {range?.to ? format(range.to, 'yyyy-MM-dd') : '—'}
           </div>
@@ -351,7 +351,7 @@ function CalendarPopoverPickerDemo() {
               <Button variant="secondary" className="min-w-56 justify-between bg-glaze-n0 hover:bg-glaze-n25">
                 <span className="flex items-center gap-2">
                   <CalendarBlankIcon size={16} weight="duotone" className="text-glaze-accent-700" />
-                  <span className={singleDate ? 'text-glaze-n900' : 'text-glaze-n500'}>
+                  <span dir="auto" className={singleDate ? 'text-glaze-n900' : 'text-glaze-n500'}>
                     {singleDate
                       ? format(singleDate, 'yyyy 年 M 月 d 日', { locale: zhCN })
                       : '选择发布日期'}
@@ -385,7 +385,7 @@ function CalendarPopoverPickerDemo() {
               <Button variant="secondary" className="min-w-72 justify-between bg-glaze-n0 hover:bg-glaze-n25">
                 <span className="flex items-center gap-2">
                   <CalendarDotsIcon size={16} weight="duotone" className="text-glaze-accent-700" />
-                  <span className="font-glaze-mono text-sm text-glaze-n900">
+                  <span dir="auto" className="font-glaze-mono text-sm text-glaze-n900">
                     {range?.from
                       ? range.to
                         ? `${format(range.from, 'yyyy/MM/dd')} - ${format(range.to, 'yyyy/MM/dd')}`
@@ -572,7 +572,7 @@ function CalendarLocaleWeekDemo() {
         footer={
           <div className="flex items-center justify-between text-xs">
             <span>第 {date ? format(date, 'I') : '--'} 周</span>
-            <span className="font-medium text-glaze-n900">
+            <span dir="auto" className="font-medium text-glaze-n900">
               {date ? format(date, 'PPP', { locale: currentLocale }) : '—'}
             </span>
           </div>
@@ -854,7 +854,7 @@ function CalendarFormDemo() {
                       >
                         <span className="flex items-center gap-2">
                           <AirplaneTiltIcon size={16} weight="duotone" className="text-glaze-accent-700" />
-                          <span className={val?.from ? 'text-glaze-n900' : 'text-glaze-n500'}>
+                          <span dir="auto" className={val?.from ? 'text-glaze-n900' : 'text-glaze-n500'}>
                             {val?.from
                               ? val.to
                                 ? `${format(val.from, 'yyyy/MM/dd')} → ${format(val.to, 'yyyy/MM/dd')}`
@@ -932,7 +932,7 @@ export function CalendarExample() {
       onMonthChange={setMonth}
       footer={
         <div className="flex items-center justify-between gap-3">
-          <span>{date ? format(date, 'yyyy 年 M 月 d 日 · EEEE', { locale: zhCN }) : '未选择'}</span>
+          <span dir="auto">{date ? format(date, 'yyyy 年 M 月 d 日 · EEEE', { locale: zhCN }) : '未选择'}</span>
           <Button size="sm" variant="secondary" onClick={() => { setDate(today); setMonth(today) }}>
             今天
           </Button>
@@ -1105,7 +1105,7 @@ export function DatePickerExample() {
         render={
           <Button variant="secondary">
             <CalendarBlankIcon size={16} />
-            <span>{date ? format(date, 'yyyy 年 M 月 d 日', { locale: zhCN }) : '选择日期'}</span>
+            <span dir="auto">{date ? format(date, 'yyyy 年 M 月 d 日', { locale: zhCN }) : '选择日期'}</span>
           </Button>
         }
       />

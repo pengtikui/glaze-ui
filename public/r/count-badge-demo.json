@@ -24,7 +24,7 @@
       "path": "examples/count-badge/interactive-counter.tsx",
       "type": "registry:component",
       "target": "components/examples/count-badge/interactive-counter.tsx",
-      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { CountBadge } from '@/components/ui/count-badge'\n\nexport function Example() {\n  const [count, setCount] = React.useState(7)\n  return (\n    <div className=\"flex items-center gap-3\">\n      <CountBadge count={count > 99 ? '99+' : count} hue=\"coral\" />\n      <Button size=\"sm\" variant=\"secondary\" onClick={() => setCount((c) => c + 1)}>+1</Button>\n    </div>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { CountBadge } from '@/components/ui/count-badge'\n\nexport function Example() {\n  const [count, setCount] = React.useState(7)\n  return (\n    <div className=\"flex items-center gap-3\">\n      <CountBadge count={count > 99 ? '99+' : count} hue=\"coral\" />\n      <Button size=\"sm\" variant=\"secondary\" onClick={() => setCount((c) => c + 1)}><bdi dir=\"ltr\">+1</bdi></Button>\n    </div>\n  )\n}\n"
     },
     {
       "path": "examples/count-badge/in-navigation.tsx",

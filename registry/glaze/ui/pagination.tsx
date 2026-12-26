@@ -157,7 +157,7 @@ export function PaginationPrevious(props: PaginationNavButtonProps) {
   return renderNavButton(
     'pagination-previous',
     '上一页',
-    <CaretLeftIcon size={14} weight="bold" />,
+    <CaretLeftIcon className="rtl:-scale-x-100" size={14} weight="bold" />,
     props,
   )
 }
@@ -166,7 +166,7 @@ export function PaginationNext(props: PaginationNavButtonProps) {
   return renderNavButton(
     'pagination-next',
     '下一页',
-    <CaretRightIcon size={14} weight="bold" />,
+    <CaretRightIcon className="rtl:-scale-x-100" size={14} weight="bold" />,
     props,
     true,
   )
@@ -176,7 +176,7 @@ export function PaginationFirst(props: PaginationNavButtonProps) {
   return renderNavButton(
     'pagination-first',
     '首页',
-    <CaretDoubleLeftIcon size={14} weight="bold" />,
+    <CaretDoubleLeftIcon className="rtl:-scale-x-100" size={14} weight="bold" />,
     props,
   )
 }
@@ -185,7 +185,7 @@ export function PaginationLast(props: PaginationNavButtonProps) {
   return renderNavButton(
     'pagination-last',
     '末页',
-    <CaretDoubleRightIcon size={14} weight="bold" />,
+    <CaretDoubleRightIcon className="rtl:-scale-x-100" size={14} weight="bold" />,
     props,
     true,
   )

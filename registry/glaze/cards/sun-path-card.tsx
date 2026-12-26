@@ -42,9 +42,9 @@ export function SunPathCard({ sunrise, sunset, now, change, size = 'w', tone = '
           {Math.floor(length / 60)}
           <span className="mx-1 text-base font-medium">小时</span>
           {length % 60}
-          <span className="ml-1 text-base font-medium">分</span>
+          <span className="ms-1 text-base font-medium">分</span>
         </span>
-        {change && <span className="pt-2 text-sm text-(--tile-soft)">比昨天 {change}</span>}
+        {change && <span dir="auto" className="pt-2 text-sm text-(--tile-soft)">比昨天 {change}</span>}
       </div>
       <svg viewBox="0 0 480 140" preserveAspectRatio="none" role="img" aria-label={`日出 ${sunrise}，日落 ${sunset}，现在 ${now}`} className="h-36 w-full">
         <path d={`${curve}L480 ${HORIZON}H0Z`} fill={theme.mutedBar} opacity="0.55" />
@@ -56,7 +56,7 @@ export function SunPathCard({ sunrise, sunset, now, change, size = 'w', tone = '
         className={cn('absolute size-9 -translate-x-1/2 translate-y-1/2 rounded-full', up ? 'bg-(--tile-ink)' : 'bg-glaze-n0/60')}
         style={{ left: `${Math.round((current / 1440) * 1000) / 10}%`, bottom: `${Math.round(((140 - height(current)) / 140) * 144)}px` }}
       />
-      <div className="absolute inset-x-6 bottom-2.5 flex justify-between text-sm font-medium text-glaze-on-accent tabular-nums">
+      <div dir="ltr" className="absolute inset-x-6 bottom-2.5 flex justify-between text-sm font-medium text-glaze-on-accent tabular-nums">
         <span>日出 {sunrise}</span>
         <span>日落 {sunset}</span>
       </div>

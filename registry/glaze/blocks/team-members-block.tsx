@@ -213,7 +213,7 @@ export function TeamMembersBlock({
                 <TableHead>成员</TableHead>
                 <TableHead>角色</TableHead>
                 <TableHead>状态</TableHead>
-                <TableHead className="text-right">最近活跃</TableHead>
+                <TableHead className="text-end">最近活跃</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -269,7 +269,7 @@ export function TeamMembersBlock({
                   <TableCell>
                     <StatusPill status={m.status} size="sm">{m.statusLabel}</StatusPill>
                   </TableCell>
-                  <TableCell className="text-right text-sm leading-5 text-glaze-n600">
+                  <TableCell className="text-end text-sm leading-5 text-glaze-n600">
                     {m.lastActive}
                   </TableCell>
                 </TableRow>

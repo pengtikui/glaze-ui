@@ -106,7 +106,7 @@ export function MeterValue({ className, children, ...props }: MeterValueProps) {
     <BaseMeter.Value
       data-slot="meter-value"
       className={cn(
-        'ms-auto font-glaze-display text-sm font-semibold text-glaze-n900 tabular-nums',
+        'ms-auto [unicode-bidi:plaintext] font-glaze-display text-sm font-semibold text-glaze-n900 tabular-nums',
         className,
       )}
       {...props}

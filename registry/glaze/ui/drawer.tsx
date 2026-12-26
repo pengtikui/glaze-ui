@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer'
 import { XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
@@ -20,7 +21,7 @@ export function DrawerClose(props: React.ComponentProps<typeof BaseDrawer.Close>
 }
 
 export function DrawerPortal(props: React.ComponentProps<typeof BaseDrawer.Portal>) {
-  return <BaseDrawer.Portal data-slot="drawer-portal" {...props} />
+  return <BaseDrawer.Portal dir={useDirection()} data-slot="drawer-portal" {...props} />
 }
 
 export function DrawerOverlay({
@@ -70,7 +71,7 @@ export function DrawerContent({
             <DrawerClose
               aria-label="关闭"
               className={cn(
-                'glaze-hit-area absolute top-5 right-6 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 in-data-[swipe-direction=down]:top-9.5',
+                'glaze-hit-area absolute top-5 end-6 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900 in-data-[swipe-direction=down]:top-9.5',
                 PRESS_CLASS,
               )}
             >
@@ -87,7 +88,7 @@ export function DrawerHeader({ className, ...props }: React.ComponentProps<'div'
   return (
     <div
       data-slot="drawer-header"
-      className={cn('flex flex-col gap-1 px-6 pt-5 pr-16 pb-4', className)}
+      className={cn('flex flex-col gap-1 px-6 pt-5 pe-16 pb-4', className)}
       {...props}
     />
   )

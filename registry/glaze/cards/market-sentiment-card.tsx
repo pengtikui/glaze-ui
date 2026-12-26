@@ -136,7 +136,7 @@ export function MarketSentimentCard({
           <span className="font-glaze-display text-3xl leading-9 font-bold tracking-tight tabular-nums">
             {clamped}
           </span>
-          <span className="text-xs leading-4 font-medium" style={{ color: theme.soft }}>
+          <span dir="ltr" className="text-xs leading-4 font-medium" style={{ color: theme.soft }}>
             0 – 100
           </span>
         </div>

@@ -74,7 +74,7 @@
   "持仓明细": "Holdings",
   "{holdings.length} 只 · 单位 {currency}": "{holdings.length} holdings · {currency}",
   "标的 / 持仓": "Symbol / Qty",
-  "<span className=\"text-right\">市值</span>": "<span className=\"text-right\">Value</span>",
+  "<span className=\"text-end\">市值</span>": "<span className=\"text-end\">Value</span>",
   "浮动盈亏": "Unrealized P&L",
   "仓位</span>": "Weight</span>",
   "投资组合总览": "Portfolio",

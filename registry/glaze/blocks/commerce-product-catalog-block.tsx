@@ -537,7 +537,7 @@ export function CommerceProductCatalogBlock({
                     </InlineEdit>
                   </div>
 
-                  <div className="text-right tabular-nums">
+                  <div className="text-end tabular-nums">
                     <div className="text-2xs font-medium text-glaze-n600">库存 / 30日销量</div>
                     <div className="mt-1 font-glaze-mono text-sm font-semibold text-glaze-n900">
                       {product.stock} 件 · {product.sales30d}
@@ -580,8 +580,8 @@ export function CommerceProductCatalogBlock({
                 <TableHead>类目</TableHead>
                 <TableHead>售价</TableHead>
                 <TableHead>库存</TableHead>
-                <TableHead className="text-right">30 日销量</TableHead>
-                <TableHead className="text-right">在售状态</TableHead>
+                <TableHead className="text-end">30 日销量</TableHead>
+                <TableHead className="text-end">在售状态</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -642,10 +642,10 @@ export function CommerceProductCatalogBlock({
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-right font-glaze-mono font-semibold">
+                    <TableCell className="text-end font-glaze-mono font-semibold">
                       {product.sales30d}
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-end">
                       <div className="inline-flex items-center gap-2">
                         <span className="text-xs text-glaze-n600">
                           {product.active ? '在售' : '草稿'}

@@ -155,7 +155,7 @@ export function LifeFlightSearchBlock({
       </Tile>
 
       <div className="flex flex-wrap items-center gap-4">
-        <span className="mr-auto text-sm text-glaze-n600">{visible.length} 个航班</span>
+        <span className="me-auto text-sm text-glaze-n600">{visible.length} 个航班</span>
         <label className="flex cursor-pointer items-center gap-2 text-sm">
           <Checkbox checked={directOnly} onCheckedChange={setDirectOnly} />
           只看直飞
@@ -192,7 +192,7 @@ export function LifeFlightSearchBlock({
               </span>
               <span className="whitespace-nowrap">{flight.stop ? `经停 ${flight.stop}` : '直飞'}</span>
             </span>
-            <span className="flex w-20 shrink-0 flex-col text-right">
+            <span className="flex w-20 shrink-0 flex-col text-end">
               <span className="text-xl font-semibold tracking-tight tabular-nums">{flight.arriveTime}</span>
               <span className="text-sm whitespace-nowrap text-glaze-n600">{flight.arriveAirport}</span>
             </span>

@@ -119,7 +119,7 @@ export function GeoRegionCard({
       </div>
 
       <div
-        className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto pr-0.5"
+        className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto pe-0.5"
         style={{ '--region-hover': hoverBg } as React.CSSProperties}
       >
         {regions.map((region, idx) => {
@@ -143,7 +143,7 @@ export function GeoRegionCard({
               aria-pressed={isSelected}
               onClick={() => handleSelect(region.code)}
               className={cn(
-                'flex w-full shrink-0 cursor-pointer flex-col gap-1.5 rounded-control border-0 bg-transparent px-2.5 py-2 text-left text-inherit outline-none',
+                'flex w-full shrink-0 cursor-pointer flex-col gap-1.5 rounded-control border-0 bg-transparent px-2.5 py-2 text-start text-inherit outline-none',
                 'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
                 'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
                 !isSelected && 'hover:bg-(--region-hover)',
@@ -175,7 +175,7 @@ export function GeoRegionCard({
                     {region.value}
                   </span>
                   <span
-                    className="w-10 text-right font-glaze-mono text-xs"
+                    className="w-10 text-end font-glaze-mono text-xs"
                     style={{ color: theme.soft }}
                   >
                     {region.percent}%

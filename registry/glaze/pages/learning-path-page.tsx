@@ -184,7 +184,7 @@ function LessonPlayer({ lesson, hue, hearts, onMiss, onRefill, onFinish }: Lesso
 
   return (
     <div className="flex min-h-110 flex-col">
-      <div className="flex items-center gap-4 p-6 pr-16">
+      <div className="flex items-center gap-4 p-6 pe-16">
         <Progress value={(position / queue.length) * 100} size="lg" hue={hue} aria-label="本课进度" className="flex-1" />
         <span className="flex items-center gap-1 text-lg font-semibold text-glaze-rose-700" aria-label={`剩 ${hearts} 颗红心`}>
           <HeartIcon size={22} weight="fill" aria-hidden />
@@ -234,7 +234,7 @@ function LessonPlayer({ lesson, hue, hearts, onMiss, onRefill, onFinish }: Lesso
                 aria-pressed={active}
                 disabled={result !== null}
                 onClick={() => setPicked([index])}
-                className="flex min-h-14 cursor-pointer items-center rounded-inner px-5 text-left text-lg font-medium outline-none hover:brightness-[0.97] focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-default"
+                className="flex min-h-14 cursor-pointer items-center rounded-inner px-5 text-start text-lg font-medium outline-none hover:brightness-[0.97] focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-default"
                 style={{
                   backgroundColor: active ? HUE_PALETTES[hue][300] : HUE_PALETTES[hue][50],
                   color: HUE_PALETTES[hue][900],
@@ -264,7 +264,7 @@ function LessonPlayer({ lesson, hue, hearts, onMiss, onRefill, onFinish }: Lesso
             </span>
           </span>
         )}
-        <Button size="lg" className="ml-auto h-12 min-w-32" disabled={picked.length === 0} onClick={result ? next : check}>
+        <Button size="lg" className="ms-auto h-12 min-w-32" disabled={picked.length === 0} onClick={result ? next : check}>
           {result ? '继续' : '检查'}
         </Button>
       </div>
@@ -451,7 +451,7 @@ export function LearningPathPage() {
           {done < TOTAL && (
             <Button size="lg" onClick={() => start(done)}>
               学下一课
-              <ArrowRightIcon size={18} weight="bold" />
+              <ArrowRightIcon className="rtl:-scale-x-100" size={18} weight="bold" />
             </Button>
           )}
         </div>

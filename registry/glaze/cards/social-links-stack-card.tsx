@@ -103,7 +103,7 @@ export function SocialLinksStackCard({
                 window.open(item.href, '_blank', 'noopener,noreferrer')
               }
             }}
-            className="group flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-full py-1.5 pr-3 pl-1.5 text-left transition-colors hover:brightness-[0.97] glaze-focus"
+            className="group flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-full py-1.5 pe-3 ps-1.5 text-start transition-colors hover:brightness-[0.97] glaze-focus"
             style={{ backgroundColor: itemBg }}
           >
             <div className="flex min-w-0 items-center gap-2.5">

@@ -370,7 +370,7 @@ export function TopologyNodeMetric({
               : 'text-glaze-n900',
         )}
       >
-        {value}
+        {typeof value === 'string' || typeof value === 'number' ? <bdi>{value}</bdi> : value}
       </span>
     </div>
   )

@@ -3652,7 +3652,7 @@ export function CalendarExample() {
       onMonthChange={setMonth}
       footer={
         <div className="flex items-center justify-between gap-3">
-          <span>{date ? format(date, 'EEEE, MMM d, yyyy') : 'None'}</span>
+          <span dir="auto">{date ? format(date, 'EEEE, MMM d, yyyy') : 'None'}</span>
           <Button size="sm" variant="secondary" onClick={() => { setDate(today); setMonth(today) }}>
             Today
           </Button>
@@ -3710,7 +3710,7 @@ export function Example() {
         <DatePickerCalendar />
         <DatePickerPresets>
           <DatePickerPreset value={new Date()}>Today</DatePickerPreset>
-          <DatePickerClear className="ml-auto" />
+          <DatePickerClear className="ms-auto" />
         </DatePickerPresets>
       </DatePickerContent>
     </DatePicker>
@@ -5022,7 +5022,7 @@ export function Example() {
           {(item: (typeof MEMBERS)[number]) => (
             <TriggerMenuItem key={item.value} value={item}>
               <span className="font-medium">{item.label}</span>
-              <span className="ml-auto truncate text-glaze-n600">{item.role}</span>
+              <span className="ms-auto truncate text-glaze-n600">{item.role}</span>
             </TriggerMenuItem>
           )}
         </TriggerMenuList>
@@ -5973,8 +5973,8 @@ export function Example() {
           <TableHead>Node</TableHead>
           <TableHead>Role</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead className="text-right">CPU</TableHead>
-          <TableHead className="text-right">Memory</TableHead>
+          <TableHead className="text-end">CPU</TableHead>
+          <TableHead className="text-end">Memory</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -5982,22 +5982,22 @@ export function Example() {
           <TableCell className="font-medium">k8s-sh-01</TableCell>
           <TableCell><HueTag size="sm">Ingress</HueTag></TableCell>
           <TableCell><StatusPill status="normal">Online</StatusPill></TableCell>
-          <TableCell className="text-right font-glaze-mono">38%</TableCell>
-          <TableCell className="text-right font-glaze-mono">12.4 GB</TableCell>
+          <TableCell className="text-end font-glaze-mono">38%</TableCell>
+          <TableCell className="text-end font-glaze-mono">12.4 GB</TableCell>
         </TableRow>
         <TableRow data-state="selected">
           <TableCell className="font-medium">k8s-sg-01</TableCell>
           <TableCell><HueTag hue="aqua" size="sm">Worker</HueTag></TableCell>
           <TableCell><StatusPill status="warning">High load</StatusPill></TableCell>
-          <TableCell className="text-right font-glaze-mono">72%</TableCell>
-          <TableCell className="text-right font-glaze-mono">29.8 GB</TableCell>
+          <TableCell className="text-end font-glaze-mono">72%</TableCell>
+          <TableCell className="text-end font-glaze-mono">29.8 GB</TableCell>
         </TableRow>
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Cluster total</TableCell>
-          <TableCell className="text-right font-glaze-mono">Avg 58%</TableCell>
-          <TableCell className="text-right font-glaze-mono">90.4 GB</TableCell>
+          <TableCell className="text-end font-glaze-mono">Avg 58%</TableCell>
+          <TableCell className="text-end font-glaze-mono">90.4 GB</TableCell>
         </TableRow>
       </TableFooter>
     </Table>
@@ -6137,7 +6137,7 @@ export function Example() {
           ]}
         />
         <DataTableResetFilters table={table} />
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-2">
           <DataTableDensityToggle value={density} onValueChange={setDensity} />
           <DataTableColumnToggle table={table} />
         </div>
@@ -6646,7 +6646,7 @@ export function Example() {
     <div className="flex flex-col items-center gap-4">
       <RollingNumber value={amount} prefix="$" className="font-glaze-display text-4xl font-bold" />
       <Button size="sm" variant="secondary" onClick={() => setAmount((v) => v + 2400)}>
-        +2,400
+        <bdi dir="ltr">+2,400</bdi>
       </Button>
     </div>
   )
@@ -8973,7 +8973,7 @@ export function Example() {
       <AiTraceSpan value="s5" label="verify_index" kind="tool" depth={2} startMs={1360} durationMs={320} gapBeforeMs={120} status="running" />
       <AiTraceInspector>
         <span>verify_index · EXPLAIN ANALYZE to verify index usage</span>
-        <span>+1360ms → 1720ms</span>
+        <span><bdi dir="ltr">+1360ms → 1720ms</bdi></span>
       </AiTraceInspector>
       <AiTraceLegend />
     </AiTraceWaterfall>

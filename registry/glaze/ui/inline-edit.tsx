@@ -156,7 +156,7 @@ export function InlineEditPreview({
       data-slot="inline-edit-preview"
       disabled={disabled}
       className={cn(
-        'group inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-item px-2 py-1 text-left transition-colors outline-none hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:pointer-events-none disabled:opacity-50',
+        'group inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-item px-2 py-1 text-start transition-colors outline-none hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:pointer-events-none disabled:opacity-50',
         className,
       )}
       {...mergeProps<'button'>({ onClick: startEditing }, props)}

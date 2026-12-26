@@ -65,18 +65,18 @@ export function RunSplitsCard({
           const best = split.pace === fastest
           return (
             <li key={i} className="flex items-center gap-3 text-sm">
-              <span className="w-5 shrink-0 text-right text-xs text-(--tile-soft)">{i + 1}</span>
+              <span className="w-5 shrink-0 text-end text-xs text-(--tile-soft)">{i + 1}</span>
               <span className="flex h-5 flex-1 items-center">
                 <span
                   className={cn('h-full rounded-[4px]', best ? 'bg-(--tile-accent)' : 'bg-(--tile-accent)/35')}
                   style={{ width: `${widthOf(split.pace)}%` }}
                 />
               </span>
-              <span className={cn('w-12 shrink-0 text-right', best ? 'font-semibold' : 'text-(--tile-soft)')}>
+              <span className={cn('w-12 shrink-0 text-end', best ? 'font-semibold' : 'text-(--tile-soft)')}>
                 {formatPace(split.pace)}
               </span>
               {split.heartRate !== undefined && (
-                <span className="w-10 shrink-0 text-right text-xs text-(--tile-soft)" aria-label={`心率 ${split.heartRate}`}>
+                <span className="w-10 shrink-0 text-end text-xs text-(--tile-soft)" aria-label={`心率 ${split.heartRate}`}>
                   {split.heartRate}
                 </span>
               )}

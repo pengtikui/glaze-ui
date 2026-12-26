@@ -514,7 +514,8 @@ export function KanbanBoardBlock({
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault()
         const colIdx = orderedColumnIds.indexOf(columnId)
-        const nextColId = orderedColumnIds[colIdx + (e.key === 'ArrowLeft' ? -1 : 1)]
+        const forward = e.currentTarget.matches(':dir(rtl)') ? 'ArrowLeft' : 'ArrowRight'
+        const nextColId = orderedColumnIds[colIdx + (e.key === forward ? 1 : -1)]
         if (!nextColId) return
         const srcList = (latest.current[columnId] ?? []).filter((t) => t.id !== task.id)
         const dstList = [task, ...(latest.current[nextColId] ?? [])]

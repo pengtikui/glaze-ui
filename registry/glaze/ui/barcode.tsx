@@ -126,6 +126,7 @@ export function BarcodeValue({ className, children, ...props }: React.ComponentP
   return (
     <span
       data-slot="barcode-value"
+      dir="ltr"
       // Already read out with the bars
       aria-hidden="true"
       className={cn('max-w-full shrink-0 truncate font-glaze-mono text-xs tracking-wide', className)}

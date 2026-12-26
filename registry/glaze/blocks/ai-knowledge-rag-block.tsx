@@ -553,9 +553,9 @@ export function AiKnowledgeRagBlock({
                 <TableRow>
                   <TableHead>启用</TableHead>
                   <TableHead>文档</TableHead>
-                  <TableHead className="text-right">切片</TableHead>
+                  <TableHead className="text-end">切片</TableHead>
                   <TableHead>状态</TableHead>
-                  <TableHead className="text-right">更新</TableHead>
+                  <TableHead className="text-end">更新</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -585,7 +585,7 @@ export function AiKnowledgeRagBlock({
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="text-right font-glaze-mono text-xs text-glaze-n700">
+                    <TableCell className="text-end font-glaze-mono text-xs text-glaze-n700">
                       {doc.chunks}
                     </TableCell>
                     <TableCell>
@@ -593,7 +593,7 @@ export function AiKnowledgeRagBlock({
                         {doc.enabled ? doc.statusLabel : '已停用'}
                       </StatusPill>
                     </TableCell>
-                    <TableCell className="text-right text-xs whitespace-nowrap text-glaze-n600">
+                    <TableCell className="text-end text-xs whitespace-nowrap text-glaze-n600">
                       {doc.updatedAt}
                     </TableCell>
                   </TableRow>

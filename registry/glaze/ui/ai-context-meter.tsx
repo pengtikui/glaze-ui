@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Popover as BasePopover } from '@base-ui/react/popover'
 import { Select as BaseSelect } from '@base-ui/react/select'
 import { CaretDownIcon, CheckIcon, CpuIcon, LightningIcon, SparkleIcon } from '@phosphor-icons/react'
@@ -125,7 +126,7 @@ export function AiContextMeterContent({
   ...props
 }: AiContextMeterContentProps) {
   return (
-    <BasePopover.Portal>
+    <BasePopover.Portal dir={useDirection()}>
       <BasePopover.Positioner side={side} align={align} sideOffset={sideOffset} className="z-50">
         <BasePopover.Popup
           data-slot="ai-context-meter-content"
@@ -321,7 +322,7 @@ export function AiModelSelectorContent({
   ...props
 }: AiModelSelectorContentProps) {
   return (
-    <BaseSelect.Portal>
+    <BaseSelect.Portal dir={useDirection()}>
       <BaseSelect.Positioner
         side={side}
         align={align}
@@ -396,7 +397,7 @@ export function AiModelSelectorItem({
       value={model.id}
       label={model.name}
       className={cn(
-        'flex w-full cursor-pointer items-start justify-between gap-2.5 rounded-item px-2.5 py-2 text-left transition-colors select-none outline-none',
+        'flex w-full cursor-pointer items-start justify-between gap-2.5 rounded-item px-2.5 py-2 text-start transition-colors select-none outline-none',
         'data-highlighted:bg-glaze-n50 data-selected:bg-glaze-accent-50 data-selected:data-highlighted:bg-glaze-accent-100',
         'data-disabled:pointer-events-none data-disabled:opacity-40',
         className,

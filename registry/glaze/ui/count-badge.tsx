@@ -29,6 +29,7 @@ export function CountBadge({ count, hue = 'coral', className, ...props }: CountB
   return (
     <span
       data-slot="count-badge"
+      dir="auto"
       className={cn(
         'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-medium tabular-nums',
         HUE_CLASSES[hue],

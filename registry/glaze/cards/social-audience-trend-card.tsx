@@ -89,7 +89,7 @@ export function SocialAudienceTrendCard({
               color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
             }}
           >
-            {current.delta}
+            <bdi dir="ltr">{current.delta}</bdi>
           </span>
         </div>
 
@@ -104,7 +104,7 @@ export function SocialAudienceTrendCard({
             className="rounded-full px-3 py-1 font-glaze-mono text-xs font-medium"
             style={{ backgroundColor: metricBg, color: theme.soft }}
           >
-            日均 <strong style={{ color: theme.ink }}>{current.dailyAvg}</strong>
+            日均 <strong style={{ color: theme.ink }}><bdi dir="ltr">{current.dailyAvg}</bdi></strong>
           </span>
         </div>
       </div>

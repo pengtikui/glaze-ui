@@ -37,28 +37,28 @@ function TableDensityDemo() {
           <TableRow>
             <TableHead>节点</TableHead>
             <TableHead>角色</TableHead>
-            <TableHead className="text-right">CPU</TableHead>
-            <TableHead className="text-right">内存</TableHead>
+            <TableHead className="text-end">CPU</TableHead>
+            <TableHead className="text-end">内存</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableRow>
             <TableCell className="font-medium">k8s-sh-01</TableCell>
             <TableCell><HueTag size="sm">Ingress</HueTag></TableCell>
-            <TableCell className="text-right font-glaze-mono">38%</TableCell>
-            <TableCell className="text-right font-glaze-mono">12.4 GB</TableCell>
+            <TableCell className="text-end font-glaze-mono">38%</TableCell>
+            <TableCell className="text-end font-glaze-mono">12.4 GB</TableCell>
           </TableRow>
           <TableRow>
             <TableCell className="font-medium">k8s-sh-02</TableCell>
             <TableCell><HueTag hue="mint" size="sm">Postgres</HueTag></TableCell>
-            <TableCell className="text-right font-glaze-mono">64%</TableCell>
-            <TableCell className="text-right font-glaze-mono">48.2 GB</TableCell>
+            <TableCell className="text-end font-glaze-mono">64%</TableCell>
+            <TableCell className="text-end font-glaze-mono">48.2 GB</TableCell>
           </TableRow>
           <TableRow data-state="selected">
             <TableCell className="font-medium">k8s-sg-01</TableCell>
             <TableCell><HueTag hue="aqua" size="sm">Worker</HueTag></TableCell>
-            <TableCell className="text-right font-glaze-mono">72%</TableCell>
-            <TableCell className="text-right font-glaze-mono">29.8 GB</TableCell>
+            <TableCell className="text-end font-glaze-mono">72%</TableCell>
+            <TableCell className="text-end font-glaze-mono">29.8 GB</TableCell>
           </TableRow>
         </TableBody>
       </Table>
@@ -79,8 +79,8 @@ const demo: ComponentDemoGroup = {
               <TableHead>节点</TableHead>
               <TableHead>角色</TableHead>
               <TableHead>状态</TableHead>
-              <TableHead className="text-right">CPU</TableHead>
-              <TableHead className="text-right">内存</TableHead>
+              <TableHead className="text-end">CPU</TableHead>
+              <TableHead className="text-end">内存</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -88,29 +88,29 @@ const demo: ComponentDemoGroup = {
               <TableCell className="font-medium">k8s-sh-01</TableCell>
               <TableCell><HueTag size="sm">Ingress</HueTag></TableCell>
               <TableCell><StatusPill status="normal">在线</StatusPill></TableCell>
-              <TableCell className="text-right font-glaze-mono">38%</TableCell>
-              <TableCell className="text-right font-glaze-mono">12.4 GB</TableCell>
+              <TableCell className="text-end font-glaze-mono">38%</TableCell>
+              <TableCell className="text-end font-glaze-mono">12.4 GB</TableCell>
             </TableRow>
             <TableRow>
               <TableCell className="font-medium">k8s-sh-02</TableCell>
               <TableCell><HueTag hue="mint" size="sm">Postgres</HueTag></TableCell>
               <TableCell><StatusPill status="normal">在线</StatusPill></TableCell>
-              <TableCell className="text-right font-glaze-mono">64%</TableCell>
-              <TableCell className="text-right font-glaze-mono">48.2 GB</TableCell>
+              <TableCell className="text-end font-glaze-mono">64%</TableCell>
+              <TableCell className="text-end font-glaze-mono">48.2 GB</TableCell>
             </TableRow>
             <TableRow data-state="selected">
               <TableCell className="font-medium">k8s-sg-01</TableCell>
               <TableCell><HueTag hue="aqua" size="sm">Worker</HueTag></TableCell>
               <TableCell><StatusPill status="warning">高负载</StatusPill></TableCell>
-              <TableCell className="text-right font-glaze-mono">72%</TableCell>
-              <TableCell className="text-right font-glaze-mono">29.8 GB</TableCell>
+              <TableCell className="text-end font-glaze-mono">72%</TableCell>
+              <TableCell className="text-end font-glaze-mono">29.8 GB</TableCell>
             </TableRow>
           </TableBody>
           <TableFooter>
             <TableRow>
               <TableCell colSpan={3}>集群合计</TableCell>
-              <TableCell className="text-right font-glaze-mono">平均 58%</TableCell>
-              <TableCell className="text-right font-glaze-mono">90.4 GB</TableCell>
+              <TableCell className="text-end font-glaze-mono">平均 58%</TableCell>
+              <TableCell className="text-end font-glaze-mono">90.4 GB</TableCell>
             </TableRow>
           </TableFooter>
         </Table>
@@ -138,8 +138,8 @@ export function Example() {
           <TableHead>节点</TableHead>
           <TableHead>角色</TableHead>
           <TableHead>状态</TableHead>
-          <TableHead className="text-right">CPU</TableHead>
-          <TableHead className="text-right">内存</TableHead>
+          <TableHead className="text-end">CPU</TableHead>
+          <TableHead className="text-end">内存</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -147,22 +147,22 @@ export function Example() {
           <TableCell className="font-medium">k8s-sh-01</TableCell>
           <TableCell><HueTag size="sm">Ingress</HueTag></TableCell>
           <TableCell><StatusPill status="normal">在线</StatusPill></TableCell>
-          <TableCell className="text-right font-glaze-mono">38%</TableCell>
-          <TableCell className="text-right font-glaze-mono">12.4 GB</TableCell>
+          <TableCell className="text-end font-glaze-mono">38%</TableCell>
+          <TableCell className="text-end font-glaze-mono">12.4 GB</TableCell>
         </TableRow>
         <TableRow data-state="selected">
           <TableCell className="font-medium">k8s-sg-01</TableCell>
           <TableCell><HueTag hue="aqua" size="sm">Worker</HueTag></TableCell>
           <TableCell><StatusPill status="warning">高负载</StatusPill></TableCell>
-          <TableCell className="text-right font-glaze-mono">72%</TableCell>
-          <TableCell className="text-right font-glaze-mono">29.8 GB</TableCell>
+          <TableCell className="text-end font-glaze-mono">72%</TableCell>
+          <TableCell className="text-end font-glaze-mono">29.8 GB</TableCell>
         </TableRow>
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>集群合计</TableCell>
-          <TableCell className="text-right font-glaze-mono">平均 58%</TableCell>
-          <TableCell className="text-right font-glaze-mono">90.4 GB</TableCell>
+          <TableCell className="text-end font-glaze-mono">平均 58%</TableCell>
+          <TableCell className="text-end font-glaze-mono">90.4 GB</TableCell>
         </TableRow>
       </TableFooter>
     </Table>
@@ -184,13 +184,13 @@ export function Example() {
       <TableHeader>
         <TableRow>
           <TableHead>节点</TableHead>
-          <TableHead className="text-right">CPU</TableHead>
+          <TableHead className="text-end">CPU</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow>
           <TableCell className="font-medium">k8s-sh-01</TableCell>
-          <TableCell className="text-right font-glaze-mono">38%</TableCell>
+          <TableCell className="text-end font-glaze-mono">38%</TableCell>
         </TableRow>
       </TableBody>
     </Table>
@@ -210,7 +210,7 @@ export function Example() {
                 <TableHead>节点</TableHead>
                 <TableHead>区域</TableHead>
                 <TableHead>状态</TableHead>
-                <TableHead className="text-right">CPU</TableHead>
+                <TableHead className="text-end">CPU</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -223,7 +223,7 @@ export function Example() {
                       {i === 6 ? '高负载' : '在线'}
                     </StatusPill>
                   </TableCell>
-                  <TableCell className="text-right font-glaze-mono">{22 + i * 6}%</TableCell>
+                  <TableCell className="text-end font-glaze-mono">{22 + i * 6}%</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -239,7 +239,7 @@ export function Example() {
         <TableRow>
           <TableHead>节点</TableHead>
           <TableHead>区域</TableHead>
-          <TableHead className="text-right">CPU</TableHead>
+          <TableHead className="text-end">CPU</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -247,7 +247,7 @@ export function Example() {
           <TableRow key={i}>
             <TableCell className="font-medium">edge-node-0{i + 1}</TableCell>
             <TableCell>华东 · 上海</TableCell>
-            <TableCell className="text-right font-glaze-mono">{22 + i * 6}%</TableCell>
+            <TableCell className="text-end font-glaze-mono">{22 + i * 6}%</TableCell>
           </TableRow>
         ))}
       </TableBody>

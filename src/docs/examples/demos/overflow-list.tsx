@@ -70,7 +70,7 @@ export function Example() {
           <OverflowList items={FOLDER_PATH} collapseFrom="middle" minVisible={2} className="gap-1">
             {(name, index) => (
               <span className="inline-flex items-center gap-1 text-sm">
-                {index > 0 && <CaretRightIcon size={14} className="shrink-0 text-glaze-n500" />}
+                {index > 0 && <CaretRightIcon size={14} className="shrink-0 text-glaze-n500 rtl:-scale-x-100" />}
                 <a
                   href="#middle"
                   aria-current={index === FOLDER_PATH.length - 1 ? 'page' : undefined}
@@ -94,7 +94,7 @@ export function Example() {
       <OverflowList items={PATH} collapseFrom="middle" minVisible={2} className="gap-1">
         {(name, index) => (
           <span className="inline-flex items-center gap-1 text-sm">
-            {index > 0 && <CaretRightIcon size={14} className="shrink-0 text-glaze-n500" />}
+            {index > 0 && <CaretRightIcon size={14} className="shrink-0 text-glaze-n500 rtl:-scale-x-100" />}
             <a href="/files" className="truncate px-1 text-glaze-n600">
               {name}
             </a>

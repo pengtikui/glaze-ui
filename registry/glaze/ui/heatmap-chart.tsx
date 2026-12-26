@@ -133,7 +133,7 @@ export function HeatmapChart({
 
       {axisLabels && axisLabels.length > 0 && (
         <div
-          className={cn('flex justify-between text-xs', rowLabels && 'pl-9')}
+          className={cn('flex justify-between text-xs', rowLabels && 'ps-9')}
           style={{ color: theme.axisColor }}
         >
           {axisLabels.map((label, i) => (

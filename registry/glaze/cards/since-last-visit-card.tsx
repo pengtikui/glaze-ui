@@ -50,7 +50,7 @@ export function SinceLastVisitCard({
           <div className="flex flex-wrap items-center gap-1.5">
             {highlights.map((item) => (
               <HueTag key={item.label} hue={item.hue ?? hue} size="xs">
-                {item.label}
+                <bdi dir="ltr">{item.label}</bdi>
               </HueTag>
             ))}
           </div>

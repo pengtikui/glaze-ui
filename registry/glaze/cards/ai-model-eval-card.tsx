@@ -99,17 +99,17 @@ export function AiModelEvalCard({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm">
+        <table className="w-full border-collapse text-start text-sm">
           <thead>
             <tr className="border-b border-glaze-n150 text-xs font-medium text-(--tile-soft)">
-              <th className="py-2.5 pr-3">模型</th>
-              <th className="px-3 py-2.5">上下文</th>
-              <th className="px-3 py-2.5">首字延迟</th>
-              <th className="px-3 py-2.5">吞吐</th>
-              <th className="px-3 py-2.5">推理得分</th>
-              <th className="px-3 py-2.5">编程得分</th>
-              <th className="px-3 py-2.5">价格 / 1M</th>
-              <th className="py-2.5 pl-3 text-right">状态</th>
+              <th className="py-2.5 pe-3 text-start">模型</th>
+              <th className="px-3 py-2.5 text-start">上下文</th>
+              <th className="px-3 py-2.5 text-start">首字延迟</th>
+              <th className="px-3 py-2.5 text-start">吞吐</th>
+              <th className="px-3 py-2.5 text-start">推理得分</th>
+              <th className="px-3 py-2.5 text-start">编程得分</th>
+              <th className="px-3 py-2.5 text-start">价格 / 1M</th>
+              <th className="py-2.5 ps-3 text-end">状态</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-glaze-n50">
@@ -125,7 +125,7 @@ export function AiModelEvalCard({
                       : 'cursor-pointer transition-colors hover:bg-glaze-n25'
                   }
                 >
-                  <td className="py-3 pr-3">
+                  <td className="py-3 pe-3">
                     <div className="flex items-center gap-2">
                       {isDefault ? (
                         <CheckCircleIcon size={15} weight="fill" className="shrink-0 text-glaze-accent-700" />
@@ -164,7 +164,7 @@ export function AiModelEvalCard({
                   <td className="px-3 py-3 font-glaze-mono text-xs font-medium text-(--tile-ink)">
                     {row.costPer1M}
                   </td>
-                  <td className="py-3 pl-3 text-right">
+                  <td className="py-3 ps-3 text-end">
                     <StatusPill status={row.status} size="sm">{isDefault ? '默认' : '可用'}</StatusPill>
                   </td>
                 </tr>

@@ -153,7 +153,7 @@ export function TopologyToolbarSearch({
   return (
     <div
       data-slot="topology-toolbar-search"
-      className="relative flex h-8 shrink-0 items-center rounded-full bg-glaze-n25 pr-1.5 pl-2.5"
+      className="relative flex h-8 shrink-0 items-center rounded-full bg-glaze-n25 pe-1.5 ps-2.5"
     >
       <MagnifyingGlassIcon size={14} className="shrink-0 text-glaze-n500" />
       <input

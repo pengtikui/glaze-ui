@@ -274,7 +274,7 @@ export function SocialLandingShowcaseBlock({
                   onClick={triggerPrimary}
                 >
                   <span>{primaryActionLabel}</span>
-                  <ArrowRightIcon size={16} weight="bold" />
+                  <ArrowRightIcon className="rtl:-scale-x-100" size={16} weight="bold" />
                 </Button>
                 <Button
                   size="lg"
@@ -393,7 +393,7 @@ export function SocialLandingShowcaseBlock({
               </Button>
               <Button onClick={triggerPrimary}>
                 <span>{ctaActionLabel}</span>
-                <ArrowRightIcon size={15} weight="bold" />
+                <ArrowRightIcon className="rtl:-scale-x-100" size={15} weight="bold" />
               </Button>
             </div>
           </div>

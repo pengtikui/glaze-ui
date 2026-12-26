@@ -76,9 +76,9 @@ export function MultiMetricCard({
               key={m.label}
               className="flex min-w-0 flex-col gap-1"
               style={{
-                paddingLeft: i === 0 ? 0 : 18,
-                paddingRight: i === items.length - 1 ? 0 : 18,
-                borderLeft: i === 0 ? 'none' : `1px solid ${theme.divider}`,
+                paddingInlineStart: i === 0 ? 0 : 18,
+                paddingInlineEnd: i === items.length - 1 ? 0 : 18,
+                borderInlineStart: i === 0 ? 'none' : `1px solid ${theme.divider}`,
               }}
             >
               <span className="truncate text-xs font-medium" style={{ color: theme.soft }}>
@@ -96,7 +96,7 @@ export function MultiMetricCard({
               </span>
               {m.delta && (
                 <span className="text-xs font-medium tabular-nums" style={{ color: deltaColor }}>
-                  {m.delta}
+                  <bdi dir="ltr">{m.delta}</bdi>
                 </span>
               )}
               {m.bars && m.bars.length > 0 && (

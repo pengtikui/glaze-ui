@@ -130,7 +130,7 @@ export function SocialHelpCenterBlock({
               type="button"
               aria-pressed={active}
               onClick={() => setTopic(active ? null : item.id)}
-              className="cursor-pointer rounded-tile text-left outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+              className="cursor-pointer rounded-tile text-start outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
             >
               <Tile tone={active ? item.hue : 'white'} interactive className="min-h-0 flex-row items-center justify-start gap-4 p-4">
                 <FeatureIcon hue={item.hue}>{item.icon}</FeatureIcon>

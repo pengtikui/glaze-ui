@@ -86,7 +86,7 @@ export function Example() {
   return (
     <div className="flex flex-col gap-2">
       <Textarea rows={3} maxLength={140} value={text} onChange={(e) => setText(e.target.value)} />
-      <span className="text-right text-xs text-glaze-n600">{text.length} / 140</span>
+      <span className="text-end text-xs text-glaze-n600">{text.length} / 140</span>
     </div>
   )
 }`,

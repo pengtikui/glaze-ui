@@ -158,7 +158,7 @@ export function SiteFooterBlock({
                   className="h-12 min-w-0 flex-1 border-0 bg-transparent text-lg text-glaze-n0 outline-none placeholder:text-glaze-n400"
                 />
                 <Button type="submit" size="icon" variant="dark-surface" aria-label="订阅">
-                  <ArrowRightIcon size={18} weight="bold" />
+                  <ArrowRightIcon className="rtl:-scale-x-100" size={18} weight="bold" />
                 </Button>
               </div>
               {state === 'invalid' && (
@@ -202,7 +202,7 @@ export function SiteFooterBlock({
         {legal.map((line) => (
           <span key={line}>{line}</span>
         ))}
-        <div className="flex items-center gap-2 sm:ml-auto">
+        <div className="flex items-center gap-2 sm:ms-auto">
           <Select items={languages} defaultValue={defaultLanguage} onValueChange={(next) => next && onLanguageChange?.(next)}>
             <SelectTrigger size="sm" aria-label="语言" className="w-32 bg-glaze-n0/15 text-glaze-n0 hover:bg-glaze-n0/25 data-popup-open:bg-glaze-n0/25">
               <SelectValue />

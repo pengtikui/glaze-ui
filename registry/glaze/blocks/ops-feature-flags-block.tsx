@@ -109,7 +109,7 @@ export function OpsFeatureFlagsBlock({
     <section data-slot="ops-feature-flags-block" className={cn('flex flex-col', className)} {...props}>
       <Tile className="min-w-0 gap-4 p-6">
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="m-0 mr-auto text-lg font-semibold">{title}</h3>
+          <h3 className="m-0 me-auto text-lg font-semibold">{title}</h3>
           <SegmentedControl
             size="sm"
             options={environments}
@@ -167,7 +167,7 @@ export function OpsFeatureFlagsBlock({
                       <SliderThumb />
                     </SliderTrack>
                   </SliderControl>
-                  <span className="w-11 text-right text-sm font-medium tabular-nums">{setting.rollout}%</span>
+                  <span className="w-11 text-end text-sm font-medium tabular-nums">{setting.rollout}%</span>
                 </Slider>
                 <Switch
                   aria-label={flag.name}

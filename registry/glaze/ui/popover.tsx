@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Popover as BasePopover } from '@base-ui/react/popover'
 import { cn } from 'cn'
 import { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
@@ -51,7 +52,7 @@ export function PopoverContent({
   ...props
 }: PopoverContentProps) {
   return (
-    <BasePopover.Portal>
+    <BasePopover.Portal dir={useDirection()}>
       <BasePopover.Positioner
         side={side}
         sideOffset={sideOffset}

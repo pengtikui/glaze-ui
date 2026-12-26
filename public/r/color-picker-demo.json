@@ -44,7 +44,7 @@
       "path": "examples/color-picker/alpha.tsx",
       "type": "registry:component",
       "target": "components/examples/color-picker/alpha.tsx",
-      "content": "import * as React from 'react'\nimport { ColorPicker, ColorPickerPanel } from '@/components/ui/color-picker'\n\nexport function Example() {\n  const [color, setColor] = React.useState('rgb(212 113 82 / 0.6)')\n\n  return (\n    <div className=\"flex w-72 flex-col gap-3\">\n      <ColorPicker alpha valueFormat=\"rgb\" value={color} onValueChange={setColor}>\n        <ColorPickerPanel />\n      </ColorPicker>\n      <code className=\"font-glaze-mono text-xs text-glaze-n600\">{color}</code>\n    </div>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { ColorPicker, ColorPickerPanel } from '@/components/ui/color-picker'\n\nexport function Example() {\n  const [color, setColor] = React.useState('rgb(212 113 82 / 0.6)')\n\n  return (\n    <div className=\"flex w-72 flex-col gap-3\">\n      <ColorPicker alpha valueFormat=\"rgb\" value={color} onValueChange={setColor}>\n        <ColorPickerPanel />\n      </ColorPicker>\n      <code dir=\"ltr\" className=\"font-glaze-mono text-xs text-glaze-n600\">{color}</code>\n    </div>\n  )\n}\n"
     },
     {
       "path": "examples/color-picker/contrast.tsx",

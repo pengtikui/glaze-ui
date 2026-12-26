@@ -29,7 +29,7 @@
       "path": "examples/copy-button/copy-field.tsx",
       "type": "registry:component",
       "target": "components/examples/copy-button/copy-field.tsx",
-      "content": "import { CopyButton } from '@/components/ui/copy-button'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <InputGroup className=\"max-w-md pr-1.5\">\n      <InputGroupInput readOnly value=\"https://api.example.com/webhooks/v1/orders\" />\n      <InputGroupAddon align=\"inline-end\">\n        <CopyButton value=\"https://api.example.com/webhooks/v1/orders\" size=\"sm\" />\n      </InputGroupAddon>\n    </InputGroup>\n  )\n}\n"
+      "content": "import { CopyButton } from '@/components/ui/copy-button'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <InputGroup className=\"max-w-md pe-1.5\">\n      <InputGroupInput readOnly value=\"https://api.example.com/webhooks/v1/orders\" />\n      <InputGroupAddon align=\"inline-end\">\n        <CopyButton value=\"https://api.example.com/webhooks/v1/orders\" size=\"sm\" />\n      </InputGroupAddon>\n    </InputGroup>\n  )\n}\n"
     },
     {
       "path": "examples/copy-button/feedback-and-hook.tsx",

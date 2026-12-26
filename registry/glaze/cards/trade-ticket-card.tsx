@@ -171,7 +171,7 @@ export function TradeTicketCard({
             {symbol}
           </div>
         </div>
-        <div className="shrink-0 text-right">
+        <div className="shrink-0 text-end">
           <div className="text-xs" style={{ color: theme.soft }}>
             最新价
           </div>

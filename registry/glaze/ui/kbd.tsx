@@ -25,6 +25,7 @@ const VARIANT_CLASSES: Record<KbdVariant, string> = {
 }
 
 export function Kbd({
+  children,
   variant = 'soft',
   size = 'sm',
   className,
@@ -55,7 +56,9 @@ export function Kbd({
           : style
       }
       {...props}
-    />
+    >
+      {typeof children === 'string' ? <bdi dir="ltr">{children}</bdi> : children}
+    </kbd>
   )
 }
 
@@ -63,6 +66,7 @@ export function KbdGroup({ className, ...props }: React.ComponentProps<'span'>) 
   return (
     <span
       data-slot="kbd-group"
+      dir="ltr"
       className={cn('inline-flex items-center gap-1', className)}
       {...props}
     />

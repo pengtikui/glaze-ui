@@ -82,7 +82,7 @@ export function QuizCard({ questions, onFinish, size = 't', tone = 'white', clas
                   type="button"
                   disabled={picked !== null}
                   onClick={() => pick(i)}
-                  className="flex min-h-11 cursor-pointer items-center gap-3 rounded-inner px-4 py-2 text-left text-sm font-medium outline-none hover:brightness-[0.97] focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-default disabled:hover:brightness-100"
+                  className="flex min-h-11 cursor-pointer items-center gap-3 rounded-inner px-4 py-2 text-start text-sm font-medium outline-none hover:brightness-[0.97] focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-default disabled:hover:brightness-100"
                   style={{ backgroundColor: palette?.[100] ?? idle, color: palette?.[900] }}
                 >
                   <span className="flex-1">{option}</span>

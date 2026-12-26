@@ -378,7 +378,7 @@ export function DesignEditorPage() {
           </MenubarMenu>
         </Menubar>
         <span className="glaze-on-dark truncate font-medium text-glaze-n0 max-md:hidden">花市海报</span>
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ms-auto flex items-center gap-3">
           <AvatarGroup className="max-sm:hidden">
             <Avatar hue="peach" size="sm"><AvatarFallback>祁</AvatarFallback></Avatar>
             <Avatar hue="sky" size="sm"><AvatarFallback>蔺</AvatarFallback></Avatar>
@@ -533,7 +533,7 @@ export function DesignEditorPage() {
                       const Icon = KIND_ICONS[item.kind]
                       return (
                         <TreeViewItem key={item.id} value={item.id} className="relative">
-                          <TreeViewItemTrigger icon={<Icon size={15} />} className={cn('pr-10', item.hidden && 'opacity-50')}>
+                          <TreeViewItemTrigger icon={<Icon size={15} />} className={cn('pe-10', item.hidden && 'opacity-50')}>
                             {item.name}
                           </TreeViewItemTrigger>
                           <Button

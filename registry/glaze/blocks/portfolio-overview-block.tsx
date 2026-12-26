@@ -191,9 +191,9 @@ function HoldingsTile({
 
       <div className="grid grid-cols-[minmax(0,1fr)_86px_86px] gap-x-2 sm:gap-x-3 px-2.5 text-xs leading-4 font-medium text-glaze-n600 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]">
         <span>标的 / 持仓</span>
-        <span className="text-right">市值</span>
-        <span className="text-right">浮动盈亏</span>
-        <span className="hidden text-right sm:block">仓位</span>
+        <span className="text-end">市值</span>
+        <span className="text-end">浮动盈亏</span>
+        <span className="hidden text-end sm:block">仓位</span>
       </div>
 
       <ul className="m-0 flex list-none flex-col gap-1 p-0">
@@ -205,7 +205,7 @@ function HoldingsTile({
               <button
                 type="button"
                 onClick={() => onSelect(holding)}
-                className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_86px_86px] items-center gap-x-2 sm:gap-x-3 rounded-control px-2.5 py-2 text-left outline-none transition-colors hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]"
+                className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_86px_86px] items-center gap-x-2 sm:gap-x-3 rounded-control px-2.5 py-2 text-start outline-none transition-colors hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <span
@@ -221,14 +221,13 @@ function HoldingsTile({
                     </span>
                   </span>
                 </span>
-                <span className="truncate text-right font-glaze-mono text-sm leading-5 font-semibold text-glaze-n900 tabular-nums">
+                <span className="truncate text-end font-glaze-mono text-sm leading-5 font-semibold text-glaze-n900 tabular-nums">
                   {holding.marketValue}
                 </span>
                 <span className="flex min-w-0 flex-col items-end" style={{ color: ink }}>
-                  <span className="truncate font-glaze-mono text-sm leading-5 font-semibold tabular-nums">{holding.pnl}</span>
+                  <span dir="ltr" className="truncate font-glaze-mono text-sm leading-5 font-semibold tabular-nums">{holding.pnl}</span>
                   <span className="font-glaze-mono text-xs leading-4 font-medium tabular-nums">
-                    {rising ? '+' : ''}
-                    {holding.pnlPct.toFixed(2)}%
+                    <bdi dir="ltr">{rising ? '+' : ''}{holding.pnlPct.toFixed(2)}%</bdi>
                   </span>
                 </span>
                 <span className="hidden flex-col items-end gap-1 sm:flex">

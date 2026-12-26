@@ -163,9 +163,9 @@ export function TreeViewItemTrigger({
       type="button"
       data-slot="tree-view-trigger"
       data-selected={isSelected ? '' : undefined}
-      style={{ paddingLeft: 10 + depth * 16, ...style }}
+      style={{ paddingInlineStart: 10 + depth * 16, ...style }}
       className={cn(
-        'flex w-full cursor-pointer items-center justify-between gap-2 rounded-icon py-1.5 pr-2.5 text-left text-sm transition-colors outline-none',
+        'flex w-full cursor-pointer items-center justify-between gap-2 rounded-icon py-1.5 pe-2.5 text-start text-sm transition-colors outline-none',
         'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500',
         isSelected
           ? 'bg-glaze-accent-100 font-semibold text-glaze-accent-900'
@@ -179,7 +179,8 @@ export function TreeViewItemTrigger({
             else select(value, createChangeEventDetails('item-press', event))
           },
           onKeyDown(event) {
-            if (!isBranch || event.key !== (isOpen ? 'ArrowLeft' : 'ArrowRight')) return
+            const rtl = event.currentTarget.matches(':dir(rtl)')
+            if (!isBranch || event.key !== (isOpen !== rtl ? 'ArrowLeft' : 'ArrowRight')) return
             event.preventDefault()
             toggleExpand(value, createChangeEventDetails('keyboard', event))
           },
@@ -194,7 +195,7 @@ export function TreeViewItemTrigger({
             weight="bold"
             className={cn(
               'shrink-0 text-glaze-n500 transition-transform duration-150',
-              isOpen && 'rotate-90',
+              isOpen ? 'rotate-90' : 'rtl:-scale-x-100',
             )}
           />
         ) : (
@@ -233,7 +234,7 @@ export function TreeViewItemContent({ className, ...props }: React.ComponentProp
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-0.5 bottom-0.5 w-px bg-glaze-n150"
-        style={{ left: 16 + depth * 16 }}
+        style={{ insetInlineStart: 16 + depth * 16 }}
       />
       {props.children}
     </div>

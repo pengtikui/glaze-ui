@@ -54,7 +54,7 @@ export function ReceiptCard({
       >
         <div className="flex flex-col items-center gap-0.5 pb-3 text-center">
           <span className="text-base font-semibold">{store}</span>
-          <span className="text-glaze-n600">{time}</span>
+          <span className="text-glaze-n600"><bdi>{time}</bdi></span>
         </div>
         <ul className="m-0 flex list-none flex-col gap-1.5 border-y border-dashed border-glaze-n400 px-0 py-3">
           {items.map((item) => (
@@ -71,7 +71,7 @@ export function ReceiptCard({
           {adjustments.map((row) => (
             <div key={row.label} className="flex justify-between gap-2 text-glaze-n600">
               <dt>{row.label}</dt>
-              <dd className="m-0">{row.amount.toFixed(2)}</dd>
+              <dd className="m-0"><bdi dir="ltr">{row.amount.toFixed(2)}</bdi></dd>
             </div>
           ))}
           <div className="flex items-baseline justify-between gap-2">

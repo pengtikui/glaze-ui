@@ -269,7 +269,7 @@ export function SocialLiveRoomBlock({
           >
             {following ? '已关注' : '关注'}
           </Button>
-          <span className="ml-auto flex items-center gap-1.5 rounded-full bg-glaze-ink/60 px-3 py-1.5 text-sm font-medium tabular-nums">
+          <span className="ms-auto flex items-center gap-1.5 rounded-full bg-glaze-ink/60 px-3 py-1.5 text-sm font-medium tabular-nums">
             <EyeIcon size={16} weight="fill" aria-label="观看人数" />
             {viewers.toLocaleString('en-US')}
           </span>
@@ -284,7 +284,7 @@ export function SocialLiveRoomBlock({
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0 }}
                 role="status"
-                className="flex w-fit items-center gap-3 rounded-full bg-glaze-rose-500 py-1.5 pr-5 pl-3 text-glaze-on-accent"
+                className="flex w-fit items-center gap-3 rounded-full bg-glaze-rose-500 py-1.5 pe-5 ps-3 text-glaze-on-accent"
               >
                 <span className="text-3xl">{banner.gift.emoji}</span>
                 <span className="text-sm font-medium">送出{banner.gift.name}</span>
@@ -308,7 +308,7 @@ export function SocialLiveRoomBlock({
                     key={keyOf(message)}
                     className="w-fit max-w-full rounded-inner bg-glaze-ink/55 px-3 py-1.5 text-sm wrap-anywhere"
                   >
-                    <span className="mr-2 font-medium" style={{ color: `var(--glaze-${message.hue}-300)` }}>
+                    <span className="me-2 font-medium" style={{ color: `var(--glaze-${message.hue}-300)` }}>
                       {message.user}
                     </span>
                     {message.text}
@@ -324,7 +324,7 @@ export function SocialLiveRoomBlock({
                   type="button"
                   aria-label="收起商品"
                   onClick={() => setPinned(false)}
-                  className="glaze-hit-area absolute top-3 right-3 flex size-6 cursor-pointer items-center justify-center rounded-full bg-glaze-ink/60 text-glaze-n0 outline-none [--glaze-hit-size:32px] focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+                  className="glaze-hit-area absolute top-3 end-3 flex size-6 cursor-pointer items-center justify-center rounded-full bg-glaze-ink/60 text-glaze-n0 outline-none [--glaze-hit-size:32px] focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                 >
                   <XIcon size={12} weight="bold" />
                 </button>
@@ -349,7 +349,7 @@ export function SocialLiveRoomBlock({
           </div>
 
           <div className="flex items-center gap-2">
-            <form onSubmit={send} className="flex h-11 min-w-0 flex-1 items-center rounded-full bg-glaze-n0/20 pr-1 pl-4">
+            <form onSubmit={send} className="flex h-11 min-w-0 flex-1 items-center rounded-full bg-glaze-n0/20 pe-1 ps-4">
               <input
                 aria-label="发消息"
                 placeholder="说点什么"
@@ -384,7 +384,7 @@ export function SocialLiveRoomBlock({
               </Button>
             )}
             <div className="relative">
-              <div className="pointer-events-none absolute bottom-full left-1/2" aria-hidden>
+              <div className="pointer-events-none absolute bottom-full start-1/2" aria-hidden>
                 {floats.map((item) => (
                   <motion.span
                     key={item.key}

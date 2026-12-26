@@ -37,7 +37,7 @@
       "path": "examples/phone-field/international.tsx",
       "type": "registry:component",
       "target": "components/examples/phone-field/international.tsx",
-      "content": "import * as React from 'react'\nimport {\n  formatPhoneNumberIntl,\n  PhoneField,\n  PhoneFieldCountry,\n  PhoneFieldInput,\n} from '@/components/ui/phone-field'\n\nexport function Example() {\n  const [phone, setPhone] = React.useState('+4915123456789')\n\n  return (\n    <div className=\"flex w-full max-w-72 flex-col gap-2\">\n      <PhoneField international value={phone} onValueChange={(next) => setPhone(next)}>\n        <PhoneFieldCountry />\n        <PhoneFieldInput aria-label=\"Emergency contact\" />\n      </PhoneField>\n      <span className=\"px-4 text-sm text-glaze-n600 tabular-nums\">{formatPhoneNumberIntl(phone) || 'Empty'}</span>\n    </div>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport {\n  formatPhoneNumberIntl,\n  PhoneField,\n  PhoneFieldCountry,\n  PhoneFieldInput,\n} from '@/components/ui/phone-field'\n\nexport function Example() {\n  const [phone, setPhone] = React.useState('+4915123456789')\n\n  return (\n    <div className=\"flex w-full max-w-72 flex-col gap-2\">\n      <PhoneField international value={phone} onValueChange={(next) => setPhone(next)}>\n        <PhoneFieldCountry />\n        <PhoneFieldInput aria-label=\"Emergency contact\" />\n      </PhoneField>\n      <span dir=\"ltr\" className=\"px-4 text-sm text-glaze-n600 tabular-nums\">{formatPhoneNumberIntl(phone) || 'Empty'}</span>\n    </div>\n  )\n}\n"
     }
   ]
 }

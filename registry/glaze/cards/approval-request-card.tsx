@@ -112,7 +112,7 @@ export function ApprovalRequestCard({
         </div>
 
         {(amountOrMeta || submittedAt) && (
-          <div className="flex shrink-0 flex-col items-end gap-0.5 text-right">
+          <div className="flex shrink-0 flex-col items-end gap-0.5 text-end">
             {amountOrMeta && (
               <span className="font-glaze-display text-xl leading-6 font-semibold whitespace-nowrap tabular-nums">
                 {amountOrMeta}

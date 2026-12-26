@@ -277,6 +277,8 @@ export function ChartContainer({
         className={cn(
           'relative mx-auto aspect-video w-full min-w-0 select-none font-sans tabular-nums',
           hasKeyboardNav && 'rounded-item outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+          // Recharts computes SVG anchors in a physical coordinate system. Keep HTML legends and tooltips in the UI direction.
+          '[&_text]:[direction:ltr]',
           '[&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none',
           // Recharts 3 renders tick labels in a sibling `.recharts-cartesian-axis-tick-labels` layer,
           // so target the `*-tick-value` text class directly instead of `.recharts-cartesian-axis-tick text`.
@@ -321,7 +323,7 @@ export function ChartContainer({
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1.5 right-1.5 z-20 max-w-[85%] truncate rounded-full bg-glaze-inverse px-3 py-1 text-xs font-medium text-glaze-on-inverse shadow-glaze-overlay"
               >
-                <span className="mr-1.5 font-glaze-mono opacity-75">
+                <span className="me-1.5 font-glaze-mono opacity-75">
                   {activeIdx! + 1}/{summaryCount}
                 </span>
                 <span>{activeText}</span>
@@ -516,7 +518,7 @@ export function ChartTooltipContent({
               >
                 {formattedVal}
                 {showPercent && typeof rawVal === 'number' && total > 0 && (
-                  <span className={cn('ml-1.5 font-medium', isInk ? 'text-glaze-n0/60' : 'text-glaze-n600')}>
+                  <span className={cn('ms-1.5 font-medium', isInk ? 'text-glaze-n0/60' : 'text-glaze-n600')}>
                     {Math.round((rawVal / total) * 100)}%
                   </span>
                 )}

@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Switch as BaseSwitch } from '@base-ui/react/switch'
 import { cn } from 'cn'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
@@ -8,6 +9,11 @@ export interface SwitchProps extends React.ComponentProps<typeof BaseSwitch.Root
   hue?: Hue | 'ink'
   /** Track size: sm 40×24px, md 48×28px */
   size?: 'sm' | 'md'
+}
+
+const thumbShift = {
+  sm: { ltr: 'group-data-checked:translate-x-4', rtl: 'group-data-checked:-translate-x-4' },
+  md: { ltr: 'group-data-checked:translate-x-5', rtl: 'group-data-checked:-translate-x-5' },
 }
 
 const SwitchSizeContext = React.createContext<'sm' | 'md'>('md')
@@ -58,15 +64,15 @@ export function SwitchThumb({
   ...props
 }: React.ComponentProps<typeof BaseSwitch.Thumb>) {
   const size = React.useContext(SwitchSizeContext)
+  const direction = useDirection()
   return (
     <BaseSwitch.Thumb
       data-slot="switch-thumb"
       className={cn(
         'block rounded-full bg-glaze-on-accent shadow-glaze-knob group-data-checked:bg-(--switch-thumb-on)',
-        'will-change-transform transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        size === 'sm'
-          ? 'h-4.5 w-4.5 group-data-checked:[transform:translate3d(16px,0,0)]'
-          : 'h-5.5 w-5.5 group-data-checked:[transform:translate3d(20px,0,0)]',
+        'will-change-[translate] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        size === 'sm' ? 'size-4.5' : 'size-5.5',
+        thumbShift[size][direction],
         className,
       )}
       {...props}

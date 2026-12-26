@@ -86,7 +86,7 @@ export function AiPlanHeader({ className, children, ...props }: React.ComponentP
     <div data-slot="ai-plan-header" className={cn('flex flex-col gap-2.5', className)} {...props}>
       <BaseCollapsible.Trigger
         data-slot="ai-plan-trigger"
-        className="group flex w-full cursor-pointer items-center justify-between gap-3 text-left outline-none"
+        className="group flex w-full cursor-pointer items-center justify-between gap-3 text-start outline-none"
       >
         <div className="flex min-w-0 items-center gap-2.5">
           <span

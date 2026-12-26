@@ -23,10 +23,10 @@ function ProgressInteractiveDemo() {
       </Progress>
       <div className="flex items-center gap-2">
         <Button size="sm" variant="secondary" onClick={() => setVal((v) => Math.max(0, v - 15))}>
-          -15%
+          <bdi dir="ltr">-15%</bdi>
         </Button>
         <Button size="sm" variant="secondary" onClick={() => setVal((v) => Math.min(100, v + 15))}>
-          +15%
+          <bdi dir="ltr">+15%</bdi>
         </Button>
         <Button size="sm" variant="soft" onClick={() => setVal(100)}>
           完成
@@ -118,7 +118,7 @@ export function Example() {
       <Progress value={null} size="sm">
         <ProgressLabel>正在连接远程节点…</ProgressLabel>
       </Progress>
-      <Button size="sm" onClick={() => setVal((v) => Math.min(100, v + 15))}>+15%</Button>
+      <Button size="sm" onClick={() => setVal((v) => Math.min(100, v + 15))}><bdi dir="ltr">+15%</bdi></Button>
     </div>
   )
 }`,

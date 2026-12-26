@@ -196,7 +196,7 @@ export function EmojiPickerSearch({
         <Picker.SearchInput as={InputGroupInput} />
         {search && (
           <InputGroupAddon align="inline-end">
-            <InputGroupButton aria-label="清空" onClick={clear} className="-mr-1">
+            <InputGroupButton aria-label="清空" onClick={clear} className="-me-1">
               <XIcon size={13} aria-hidden />
             </InputGroupButton>
           </InputGroupAddon>

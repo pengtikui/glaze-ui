@@ -267,7 +267,7 @@ export function AiClarifyingQuestionOption({
       data-slot="ai-clarifying-question-option"
       data-selected={selected ? '' : undefined}
       className={cn(
-        'flex w-full cursor-pointer items-center justify-between gap-3 rounded-control bg-glaze-n0 px-3.5 py-2.5 text-left text-sm transition-colors outline-none',
+        'flex w-full cursor-pointer items-center justify-between gap-3 rounded-control bg-glaze-n0 px-3.5 py-2.5 text-start text-sm transition-colors outline-none',
         PRESS_CLASS,
         'hover:bg-glaze-accent-100/70 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         selected && 'ring-2 ring-inset ring-glaze-accent-500',

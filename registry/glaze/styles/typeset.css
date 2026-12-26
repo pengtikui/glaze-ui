@@ -317,6 +317,11 @@
     }
 
     /* Code */
+    &:where(code, kbd, samp, pre):not([dir]) {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
     &:where(code, kbd, samp, pre) {
       font-family: var(--typeset-font-mono);
     }

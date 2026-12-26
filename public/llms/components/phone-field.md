@@ -95,7 +95,7 @@ export function Example() {
         <PhoneFieldCountry />
         <PhoneFieldInput aria-label="Emergency contact" />
       </PhoneField>
-      <span className="px-4 text-sm text-glaze-n600 tabular-nums">{formatPhoneNumberIntl(phone) || 'Empty'}</span>
+      <span dir="ltr" className="px-4 text-sm text-glaze-n600 tabular-nums">{formatPhoneNumberIntl(phone) || 'Empty'}</span>
     </div>
   )
 }

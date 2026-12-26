@@ -80,7 +80,7 @@ export function HierarchyCard({
             return (
               <div
                 key={idx}
-                className="relative ml-7 p-3.5 rounded-inner bg-glaze-n25 flex flex-col gap-3"
+                className="relative ms-7 p-3.5 rounded-inner bg-glaze-n25 flex flex-col gap-3"
                 style={{
                   boxShadow: group.highlightWarning
                     ? 'inset 0 0 0 1.5px var(--glaze-coral-300)'
@@ -91,7 +91,7 @@ export function HierarchyCard({
                 {!(isFirst && isLast) && (
                   <span
                     aria-hidden="true"
-                    className="absolute -left-7 w-0.5 bg-glaze-n300"
+                    className="absolute -start-7 w-0.5 bg-glaze-n300"
                     style={{
                       top: isFirst ? '32px' : '0px',
                       bottom: isLast ? 'auto' : '-12px',
@@ -102,7 +102,7 @@ export function HierarchyCard({
                 {/* Horizontal connector into group */}
                 <span
                   aria-hidden="true"
-                  className="absolute -left-7 top-7.75 w-7 h-0.5 bg-glaze-n300"
+                  className="absolute -start-7 top-7.75 w-7 h-0.5 bg-glaze-n300"
                 />
 
                 {/* Group Header */}

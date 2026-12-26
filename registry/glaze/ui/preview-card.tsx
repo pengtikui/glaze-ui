@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card'
 import { cn } from 'cn'
 import { POPUP_SURFACE, POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
@@ -46,7 +47,7 @@ export function PreviewCardContent({
   ...props
 }: PreviewCardContentProps) {
   return (
-    <BasePreviewCard.Portal>
+    <BasePreviewCard.Portal dir={useDirection()}>
       <BasePreviewCard.Positioner
         side={side}
         sideOffset={sideOffset}

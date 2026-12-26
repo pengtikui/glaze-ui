@@ -75,7 +75,7 @@ export function ShiftRosterCard({
           <tbody>
             {staff.map((row) => (
               <tr key={row.name}>
-                <th scope="row" className="pr-3 text-left font-medium">
+                <th scope="row" className="pe-3 text-start font-medium">
                   <span className="flex items-center gap-2.5">
                     <Avatar hue={row.hue} size="sm">
                       <AvatarFallback>{row.initials}</AvatarFallback>

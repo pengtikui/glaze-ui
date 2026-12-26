@@ -63,7 +63,7 @@ export function ErrorGroupCard({
           {open.map((group) => (
             <li key={group.message} className="flex items-center gap-4">
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <code className="truncate font-glaze-mono text-sm font-medium">{group.message}</code>
+                <code dir="ltr" className="truncate font-glaze-mono text-sm font-medium">{group.message}</code>
                 <span className="truncate text-xs text-(--tile-soft)">
                   {group.source} · {group.lastSeen}
                 </span>

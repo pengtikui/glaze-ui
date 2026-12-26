@@ -203,7 +203,7 @@ export function TopologyInspectorMetric({
         className="mt-0.5 block font-glaze-mono text-base font-semibold"
         style={{ color: status ? SEMANTIC_TOKENS[status].ink : 'var(--glaze-n900)' }}
       >
-        {value}
+        {typeof value === 'string' || typeof value === 'number' ? <bdi>{value}</bdi> : value}
       </span>
     </div>
   )
@@ -216,7 +216,7 @@ export function TopologyInspectorItem({ className, ...props }: React.ComponentPr
       data-slot="topology-inspector-item"
       type="button"
       className={cn(
-        'flex cursor-pointer items-center justify-between gap-2 rounded-item bg-glaze-n25 px-3 py-2 text-left transition-colors hover:bg-glaze-sky-50',
+        'flex cursor-pointer items-center justify-between gap-2 rounded-item bg-glaze-n25 px-3 py-2 text-start transition-colors hover:bg-glaze-sky-50',
         className,
       )}
       {...props}
@@ -289,7 +289,7 @@ function EdgeView({
                 onClick={() => onSelect?.({ type: 'node', id: src.id })}
               >
                 <span className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-glaze-n900">
-                  <ArrowRightIcon size={14} className="shrink-0 text-glaze-sky-500" />
+                  <ArrowRightIcon size={14} className="shrink-0 text-glaze-sky-500 rtl:-scale-x-100" />
                   <span className="truncate">{src.data.label}</span>
                 </span>
                 <span className="shrink-0 text-xs text-glaze-n600">源端</span>
@@ -301,7 +301,7 @@ function EdgeView({
                 onClick={() => onSelect?.({ type: 'node', id: tgt.id })}
               >
                 <span className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-glaze-n900">
-                  <ArrowLeftIcon size={14} className="shrink-0 text-glaze-accent-500" />
+                  <ArrowLeftIcon size={14} className="shrink-0 text-glaze-accent-500 rtl:-scale-x-100" />
                   <span className="truncate">{tgt.data.label}</span>
                 </span>
                 <span className="shrink-0 text-xs text-glaze-n600">目标</span>
@@ -453,7 +453,7 @@ function HopList({
               <ArrowRightIcon
                 size={14}
                 className={cn(
-                  'shrink-0',
+                  'shrink-0 rtl:-scale-x-100',
                   downstream ? 'text-glaze-accent-500' : 'text-glaze-sky-500',
                 )}
               />

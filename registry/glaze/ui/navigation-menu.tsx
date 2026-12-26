@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { NavigationMenu as BaseNav } from '@base-ui/react/navigation-menu'
 import { CaretDownIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
@@ -84,7 +85,7 @@ export function NavigationMenuLink({
     <BaseNav.Link
       data-slot="navigation-menu-link"
       className={cn(
-        'flex cursor-pointer flex-col gap-0.5 rounded-control px-3 py-2 text-left text-glaze-n900 outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n25',
+        'flex cursor-pointer flex-col gap-0.5 rounded-control px-3 py-2 text-start text-glaze-n900 outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n25',
         className,
       )}
       {...props}
@@ -94,7 +95,7 @@ export function NavigationMenuLink({
 
 function NavigationMenuViewport() {
   return (
-    <BaseNav.Portal>
+    <BaseNav.Portal dir={useDirection()}>
       <BaseNav.Positioner sideOffset={8} className="z-50">
         <BaseNav.Popup
           data-slot="navigation-menu-popup"

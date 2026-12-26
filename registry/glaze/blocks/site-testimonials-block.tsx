@@ -124,10 +124,10 @@ export function SiteTestimonialsBlock({
           <h2 className="m-0 font-glaze-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
           <div className="flex shrink-0 gap-2">
             <CarouselPrevious variant="primary" aria-label="上一条">
-              <ArrowLeftIcon size={18} weight="bold" />
+              <ArrowLeftIcon className="rtl:-scale-x-100" size={18} weight="bold" />
             </CarouselPrevious>
             <CarouselNext variant="primary" aria-label="下一条">
-              <ArrowRightIcon size={18} weight="bold" />
+              <ArrowRightIcon className="rtl:-scale-x-100" size={18} weight="bold" />
             </CarouselNext>
           </div>
         </div>
@@ -168,9 +168,9 @@ export function SiteTestimonialsBlock({
                     <img src={item.picture} alt="" draggable={false} className="h-56 w-full object-cover md:h-full" />
                   ) : (
                     item.result && (
-                      <div className="flex flex-col justify-end gap-1 px-6 pb-8 sm:px-12 md:pb-12 md:pl-0">
+                      <div className="flex flex-col justify-end gap-1 px-6 pb-8 sm:px-12 md:pb-12 md:ps-0">
                         <span className="font-glaze-display text-6xl font-bold tracking-tight whitespace-nowrap">
-                          {item.result.value}
+                          <bdi dir="ltr">{item.result.value}</bdi>
                         </span>
                         <span className="text-base text-(--tile-soft)">{item.result.label}</span>
                       </div>

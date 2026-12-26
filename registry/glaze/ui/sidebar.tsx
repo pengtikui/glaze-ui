@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer'
 import { mergeProps } from '@base-ui/react/merge-props'
@@ -219,6 +220,7 @@ export function Sidebar({
 }: SidebarProps) {
   const { isMobile, state, openMobile, setOpenMobile, contained, variant: ctxVariant } =
     useSidebar()
+  const direction = useDirection()
   const variant = variantProp ?? ctxVariant
 
   const isCollapsed = collapsible !== 'none' && state === 'collapsed'
@@ -227,7 +229,7 @@ export function Sidebar({
   if (isMobile && !contained) {
     return (
       <BaseDrawer.Root open={openMobile} onOpenChange={setOpenMobile} swipeDirection={side}>
-        <BaseDrawer.Portal>
+        <BaseDrawer.Portal dir={direction}>
           <BaseDrawer.Backdrop className="glaze-drawer-backdrop fixed inset-0 z-50 bg-glaze-scrim" />
           <BaseDrawer.Viewport className="fixed inset-0 z-50 flex">
             <BaseDrawer.Popup
@@ -278,8 +280,8 @@ export function Sidebar({
         isOffcanvasCollapsed &&
           cn(
             'pointer-events-none opacity-0',
-            variant === 'floating' && (contained ? '-mr-3' : '-mr-4'),
-            variant === 'inset' && (contained ? '-mr-2' : '-mr-3'),
+            variant === 'floating' && (contained ? '-me-3' : '-me-4'),
+            variant === 'inset' && (contained ? '-me-2' : '-me-3'),
           ),
         className,
       )}
@@ -368,8 +370,8 @@ export function SidebarRail({ className, ...props }: React.ComponentProps<'butto
       title={state === 'collapsed' ? '展开侧边栏' : '收起侧边栏'}
       tabIndex={-1}
       className={cn(
-        'group/rail absolute inset-y-4 right-0 z-20 hidden w-3 cursor-ew-resize items-center justify-center outline-none lg:flex',
-        'group-data-[side=right]/sidebar:right-auto group-data-[side=right]/sidebar:left-0',
+        'group/rail absolute inset-y-4 end-0 z-20 hidden w-3 cursor-ew-resize items-center justify-center outline-none lg:flex',
+        'group-data-[side=right]/sidebar:end-auto group-data-[side=right]/sidebar:start-0',
         className,
       )}
       {...mergeProps<'button'>({ onClick: toggleSidebar }, props)}
@@ -502,7 +504,7 @@ export function SidebarGroupAction({ className, ...props }: React.ComponentProps
       type="button"
       data-slot="sidebar-group-action"
       className={cn(
-        'glaze-hit-area [--glaze-hit-size:32px] absolute top-3 right-3 inline-flex h-5.5 w-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none group-first/sidebar-group:top-1 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        'glaze-hit-area [--glaze-hit-size:32px] absolute top-3 end-3 inline-flex h-5.5 w-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none group-first/sidebar-group:top-1 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}
@@ -555,7 +557,7 @@ const MENU_BUTTON_SIZE: Record<SidebarMenuButtonSize, string> = {
 
 function menuButtonClass(active: boolean, iconRail: boolean, size: SidebarMenuButtonSize) {
   return cn(
-    'relative flex w-full items-center rounded-control text-left font-medium transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] select-none outline-none no-underline',
+    'relative flex w-full items-center rounded-control text-start font-medium transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] select-none outline-none no-underline',
     'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
     'disabled:pointer-events-none disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60',
     '[&>span]:min-w-0 [&>span]:truncate [&>svg]:shrink-0',
@@ -646,7 +648,7 @@ export function SidebarMenuBadge({ className, ...props }: React.ComponentProps<'
     <span
       data-slot="sidebar-menu-badge"
       className={cn(
-        'ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 font-glaze-mono text-xs font-medium text-glaze-n600 select-none',
+        'ms-auto inline-flex shrink-0 items-center justify-center gap-1.5 font-glaze-mono text-xs font-medium text-glaze-n600 select-none',
         className,
       )}
       {...props}
@@ -663,7 +665,7 @@ export function SidebarMenuSub({ className, ...props }: React.ComponentProps<'ul
     <ul
       data-slot="sidebar-menu-sub"
       className={cn(
-        'm-0 mt-0.5 ml-4.5 flex list-none flex-col gap-0.5 border-l border-glaze-n100 p-0 pl-2.5',
+        'm-0 mt-0.5 ms-4.5 flex list-none flex-col gap-0.5 border-s border-glaze-n100 p-0 ps-2.5',
         className,
       )}
       {...props}
@@ -700,7 +702,7 @@ export function SidebarMenuSubButton({
       'data-active': active ? 'true' : undefined,
       'aria-current': active ? 'page' : undefined,
       className: cn(
-        'flex w-full cursor-pointer items-center gap-2.5 rounded-control pr-2.5 pl-3 text-left font-medium transition-colors duration-150 select-none outline-none no-underline',
+        'flex w-full cursor-pointer items-center gap-2.5 rounded-control pe-2.5 ps-3 text-start font-medium transition-colors duration-150 select-none outline-none no-underline',
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         '[&>span]:min-w-0 [&>span]:truncate [&>svg]:shrink-0',
         'before:size-1.5 before:shrink-0 before:rounded-full before:transition-colors has-[>svg:first-child]:before:hidden',
@@ -809,7 +811,7 @@ export function SidebarMenuCollapsibleTrigger({
         menuButtonClass(false, false, size === 'sm' ? 'sm' : 'default'),
         active &&
           'text-glaze-accent-900 hover:bg-glaze-accent-50/70 hover:text-glaze-accent-900 [&>svg:first-child]:text-glaze-accent-700 hover:[&>svg:first-child]:text-glaze-accent-700',
-        '[&>[data-slot=sidebar-menu-badge]~[data-slot=sidebar-menu-collapsible-caret]]:ml-0',
+        '[&>[data-slot=sidebar-menu-badge]~[data-slot=sidebar-menu-collapsible-caret]]:ms-0',
         className,
       )}
       {...props}
@@ -819,7 +821,7 @@ export function SidebarMenuCollapsibleTrigger({
         data-slot="sidebar-menu-collapsible-caret"
         size={14}
         weight="bold"
-        className="ml-auto shrink-0 text-glaze-n500 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open/collapsible:rotate-180"
+        className="ms-auto shrink-0 text-glaze-n500 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open/collapsible:rotate-180"
       />
     </BaseCollapsible.Trigger>
   )

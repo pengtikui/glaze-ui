@@ -53,7 +53,7 @@ export function CouponCard({
 
       <div aria-hidden className="flex w-0 flex-col items-center">
         <span className="-mt-2 size-4 shrink-0 rounded-full bg-glaze-canvas" />
-        <span className="my-1.5 flex-1 border-l-2 border-dashed border-(--tile-track)" />
+        <span className="my-1.5 flex-1 border-s-2 border-dashed border-(--tile-track)" />
         <span className="-mb-2 size-4 shrink-0 rounded-full bg-glaze-canvas" />
       </div>
 

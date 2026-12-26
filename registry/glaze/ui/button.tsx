@@ -165,9 +165,9 @@ export interface ButtonGroupProps extends React.ComponentProps<'div'> {
 const GROUP_CLASSES: Record<ButtonGroupOrientation, string> = {
   horizontal: cn(
     'flex-row',
-    '[&>[data-slot]:not(:nth-child(1_of_[data-slot]))]:rounded-l-none',
-    '[&>[data-slot]:not(:nth-last-child(1_of_[data-slot]))]:rounded-r-none',
-    '[&>[data-slot]:not(:nth-child(1_of_[data-slot]))]:border-l',
+    '[&>[data-slot]:not(:nth-child(1_of_[data-slot]))]:rounded-s-none',
+    '[&>[data-slot]:not(:nth-last-child(1_of_[data-slot]))]:rounded-e-none',
+    '[&>[data-slot]:not(:nth-child(1_of_[data-slot]))]:border-s',
   ),
   vertical: cn(
     'flex-col',

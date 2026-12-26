@@ -26,7 +26,7 @@ export function CollapsibleTrigger({
     <BaseCollapsible.Trigger
       data-slot="collapsible-trigger"
       className={cn(
-        'group flex w-full cursor-pointer items-center justify-between gap-2 text-left text-sm font-semibold text-glaze-n900 outline-none',
+        'group flex w-full cursor-pointer items-center justify-between gap-2 text-start text-sm font-semibold text-glaze-n900 outline-none',
         className,
       )}
       {...props}

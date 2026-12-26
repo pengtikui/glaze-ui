@@ -148,7 +148,7 @@ export function AiVoiceCard({
 
         <div className="flex min-w-0 flex-1 flex-col gap-2.5">
           <AiVoiceCaption
-            className="max-w-none text-left"
+            className="max-w-none text-start"
             style={{ color: caption ? theme.ink : theme.soft }}
           >
             {caption ?? DEFAULT_CAPTIONS[currentState]}

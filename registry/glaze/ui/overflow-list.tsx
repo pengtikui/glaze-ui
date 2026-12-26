@@ -200,6 +200,7 @@ export function OverflowListCount({ count, className, children, ...props }: Over
     <button
       type="button"
       data-slot="overflow-list-count"
+      dir="ltr"
       aria-label={`还有 ${count} 项`}
       className={cn(
         'glaze-hit-area [--glaze-hit-size:32px] inline-flex h-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glaze-n50 px-2 text-xs font-medium text-glaze-n700 tabular-nums outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 data-popup-open:bg-glaze-n100 data-popup-open:text-glaze-n900',

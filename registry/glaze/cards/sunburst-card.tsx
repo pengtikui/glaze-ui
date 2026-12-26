@@ -61,11 +61,11 @@ export function SunburstCard({
                   className="flex w-full cursor-pointer items-center gap-2.5 rounded-inner px-3 py-2.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                 >
                   <span className="size-2.5 rounded-full" style={{ backgroundColor: palette[500] }} />
-                  <span className="min-w-0 flex-1 truncate text-left">{node.name}</span>
+                  <span className="min-w-0 flex-1 truncate text-start">{node.name}</span>
                   <span className="tabular-nums">{Math.round((sum(node) / total) * 100)}%</span>
                 </button>
                 {open && (
-                  <ul className="m-0 flex list-none flex-col gap-1.5 px-3 pt-0 pb-3 pl-8 text-sm" style={{ color: palette[700] }}>
+                  <ul className="m-0 flex list-none flex-col gap-1.5 px-3 pt-0 pb-3 ps-8 text-sm" style={{ color: palette[700] }}>
                     {node.children?.map((child) => (
                       <li key={child.name} className="flex justify-between gap-3 tabular-nums">
                         <span className="truncate">{child.name}</span>

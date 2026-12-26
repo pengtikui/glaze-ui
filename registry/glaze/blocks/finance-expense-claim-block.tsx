@@ -232,7 +232,7 @@ export function FinanceExpenseClaimBlock({
                   </Button>
                 </div>
                 {over && (
-                  <span className="text-right text-sm text-glaze-coral-700 md:pr-12">
+                  <span className="text-end text-sm text-glaze-coral-700 md:pe-12">
                     超出标准 {currency}
                     {Number(line.amount) - limit}
                   </span>

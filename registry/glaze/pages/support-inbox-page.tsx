@@ -235,7 +235,7 @@ export function SupportInboxPage() {
                   aria-current={item.id === activeId || undefined}
                   onClick={() => open(item.id)}
                   className={cn(
-                    'flex w-full cursor-pointer items-start gap-3 rounded-inner border-0 bg-transparent p-3 text-left text-glaze-n900 outline-none hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                    'flex w-full cursor-pointer items-start gap-3 rounded-inner border-0 bg-transparent p-3 text-start text-glaze-n900 outline-none hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                     item.id === activeId && 'md:bg-glaze-n0 md:hover:bg-glaze-n0',
                   )}
                 >
@@ -271,11 +271,11 @@ export function SupportInboxPage() {
           <Button
             size="icon"
             variant="ghost"
-            className="-ml-2 md:hidden"
+            className="-ms-2 md:hidden"
             aria-label="返回列表"
             onClick={() => setThreadOpen(false)}
           >
-            <ArrowLeftIcon size={20} />
+            <ArrowLeftIcon className="rtl:-scale-x-100" size={20} />
           </Button>
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-base font-semibold">{active.name}</span>
@@ -298,9 +298,9 @@ export function SupportInboxPage() {
               <span
                 className={cn(
                   'rounded-inner px-4 py-2.5 text-sm leading-6',
-                  message.from === 'customer' && 'rounded-bl-item bg-glaze-n50',
-                  message.from === 'agent' && 'rounded-br-item bg-glaze-accent-100',
-                  message.from === 'note' && 'rounded-br-item bg-glaze-lemon-100',
+                  message.from === 'customer' && 'rounded-es-item bg-glaze-n50',
+                  message.from === 'agent' && 'rounded-ee-item bg-glaze-accent-100',
+                  message.from === 'note' && 'rounded-ee-item bg-glaze-lemon-100',
                 )}
               >
                 {message.text}

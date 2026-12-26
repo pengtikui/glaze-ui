@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Toast as BaseToast } from '@base-ui/react/toast'
 import type {
   ToastManager,
@@ -277,7 +278,7 @@ function ToastViewport({
   }, [frontKey])
 
   return (
-    <BaseToast.Portal>
+    <BaseToast.Portal dir={useDirection()}>
       <BaseToast.Viewport
         data-slot="toast-viewport"
         data-position={position}
@@ -381,7 +382,7 @@ function AnchoredToastViewport({ className }: { className?: string }) {
   const { toasts, close } = BaseToast.useToastManager<ToastData>()
 
   return (
-    <BaseToast.Portal>
+    <BaseToast.Portal dir={useDirection()}>
       <BaseToast.Viewport
         data-slot="toast-viewport"
         className={cn('glaze-toast-anchored-viewport', className)}

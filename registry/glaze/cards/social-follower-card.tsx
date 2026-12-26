@@ -157,7 +157,7 @@ export function SocialFollowerCard({
                   color: theme.dark ? theme.ink : sem.ink,
                 }}
               >
-                {delta}
+                <bdi dir="ltr">{delta}</bdi>
               </span>
             )}
           </div>

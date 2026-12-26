@@ -126,7 +126,7 @@ export function AiWorkspaceConsoleCard({
           <span className="truncate font-glaze-mono">{node.name}</span>
           {badge && (
             <span
-              className="ml-auto shrink-0 rounded-full px-1.5 py-0.5 font-glaze-mono text-xs font-medium"
+              className="ms-auto shrink-0 rounded-full px-1.5 py-0.5 font-glaze-mono text-xs font-medium"
               style={{ backgroundColor: badge.bg, color: badge.color }}
             >
               {badge.label}

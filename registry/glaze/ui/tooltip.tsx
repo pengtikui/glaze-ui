@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'
 import { cn } from 'cn'
 import { POPUP_TRANSITION_CLASS, PopupTriggerScope } from '@/lib/motion'
@@ -45,7 +46,7 @@ export function TooltipContent({
   ...props
 }: TooltipContentProps) {
   return (
-    <BaseTooltip.Portal>
+    <BaseTooltip.Portal dir={useDirection()}>
       <BaseTooltip.Positioner
         side={side}
         sideOffset={sideOffset}

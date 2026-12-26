@@ -48,6 +48,7 @@ export function HueTag({
   tone = 'soft',
   size = 'md',
   className,
+  children,
   ...props
 }: HueTagProps) {
   return (
@@ -65,6 +66,8 @@ export function HueTag({
         className,
       )}
       {...props}
-    />
+    >
+      {typeof children === 'string' ? <bdi>{children}</bdi> : children}
+    </span>
   )
 }

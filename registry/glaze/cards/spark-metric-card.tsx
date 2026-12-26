@@ -71,7 +71,7 @@ export function SparkMetricCard({
               color: theme.dark ? theme.ink : pill.ink,
             }}
           >
-            {delta}
+            <bdi dir="ltr">{delta}</bdi>
           </span>
         )}
       </div>

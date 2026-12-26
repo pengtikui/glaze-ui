@@ -413,7 +413,7 @@ export function FinancePnlJournalBlock({
               onClick={() => switchMonthByOffset(1)}
               className="h-9 w-9"
             >
-              <CaretLeftIcon size={15} weight="bold" />
+              <CaretLeftIcon className="rtl:-scale-x-100" size={15} weight="bold" />
             </Button>
             <Button
               variant="secondary"
@@ -423,7 +423,7 @@ export function FinancePnlJournalBlock({
               onClick={() => switchMonthByOffset(-1)}
               className="h-9 w-9"
             >
-              <CaretRightIcon size={15} weight="bold" />
+              <CaretRightIcon className="rtl:-scale-x-100" size={15} weight="bold" />
             </Button>
           </div>
 
@@ -461,7 +461,7 @@ export function FinancePnlJournalBlock({
             className="font-glaze-display text-4xl leading-none font-bold tracking-tight tabular-nums"
             style={{ color: drawdownColors.ink }}
           >
-            {activeMonth.maxDrawdown}
+            <bdi dir="ltr">{activeMonth.maxDrawdown}</bdi>
           </div>
           <span className="truncate text-xs text-glaze-n600">
             {activeMonth.maxDrawdownNote}
@@ -537,7 +537,7 @@ export function FinancePnlJournalBlock({
                     color: selectedDayColors.ink,
                   }}
                 >
-                  {formatSignedCurrency(selectedDay.pnl)}
+                  <bdi dir="ltr">{formatSignedCurrency(selectedDay.pnl)}</bdi>
                 </span>
               )}
               {selectedDay?.label && (

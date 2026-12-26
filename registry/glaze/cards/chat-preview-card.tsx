@@ -69,7 +69,7 @@ export function ChatPreviewCard({
                 <div
                   className={
                     m.mine
-                      ? 'mt-1 text-right text-xs text-glaze-n0/65'
+                      ? 'mt-1 text-end text-xs text-glaze-n0/65'
                       : 'mt-1 text-xs text-(--tile-soft)'
                   }
                 >

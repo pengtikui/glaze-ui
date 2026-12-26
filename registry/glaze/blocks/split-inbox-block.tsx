@@ -224,7 +224,7 @@ export function SplitInboxBlock({
                 />
               </InputGroup>
 
-              <ScrollArea className="min-h-0 flex-1 pr-1">
+              <ScrollArea className="min-h-0 flex-1 pe-1">
                 <div className="flex flex-col gap-2">
                   {visible.map((t) => {
                     const isActive = active?.id === t.id
@@ -243,7 +243,7 @@ export function SplitInboxBlock({
                           onSelectThread?.({ ...t, unread: false })
                         }}
                         className={cn(
-                          'flex w-full cursor-pointer flex-col gap-1.5 rounded-inner border-0 p-3.5 text-left transition-colors',
+                          'flex w-full cursor-pointer flex-col gap-1.5 rounded-inner border-0 p-3.5 text-start transition-colors',
                           isActive ? 'bg-glaze-n0' : 'bg-transparent hover:bg-glaze-n0/60',
                         )}
                       >

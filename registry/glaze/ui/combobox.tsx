@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { CaretDownIcon, CheckIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
@@ -131,7 +132,7 @@ export function ComboboxContent({
   ...props
 }: ComboboxContentProps) {
   return (
-    <BaseCombobox.Portal>
+    <BaseCombobox.Portal dir={useDirection()}>
       <BaseCombobox.Positioner
         side={side}
         sideOffset={sideOffset}
@@ -289,7 +290,7 @@ export function ComboboxChip({
     <BaseCombobox.Chip
       data-slot="combobox-chip"
       className={cn(
-        'inline-flex items-center gap-1 rounded-full bg-glaze-accent-100 py-1 pr-1.5 pl-2.5 text-xs font-medium text-glaze-accent-900',
+        'inline-flex items-center gap-1 rounded-full bg-glaze-accent-100 py-1 pe-1.5 ps-2.5 text-xs font-medium text-glaze-accent-900',
         className,
       )}
       {...props}
@@ -457,7 +458,7 @@ export function ComboboxTagInput({
             data-slot="combobox-chip"
             data-armed={isArmed ? '' : undefined}
             className={cn(
-              'inline-flex items-center gap-1 rounded-full py-1 pr-1.5 pl-2.5 text-xs font-medium transition-colors',
+              'inline-flex items-center gap-1 rounded-full py-1 pe-1.5 ps-2.5 text-xs font-medium transition-colors',
               isArmed
                 ? 'bg-glaze-coral-100 text-glaze-coral-900'
                 : 'bg-glaze-accent-100 text-glaze-accent-900',

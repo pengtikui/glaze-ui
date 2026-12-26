@@ -89,13 +89,13 @@ export function PortfolioSummaryCard({
             className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
             style={{ backgroundColor: colors.pillBg, color: colors.ink }}
           >
-            {current.pnl}
+            <bdi dir="ltr">{current.pnl}</bdi>
           </span>
           <span
             className="shrink-0 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
             style={{ color: colors.ink }}
           >
-            {current.pnlPct}
+            <bdi dir="ltr">{current.pnlPct}</bdi>
           </span>
           {current.pnlLabel && (
             <span className="truncate text-xs" style={{ color: theme.soft }}>

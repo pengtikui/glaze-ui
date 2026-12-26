@@ -88,7 +88,7 @@ export function ExperimentCard({
             className="font-glaze-display text-lg leading-none font-semibold tabular-nums"
             style={{ color: upliftColor }}
           >
-            {uplift}
+            <bdi dir="ltr">{uplift}</bdi>
           </span>
           <span className="mt-1 text-2xs whitespace-nowrap tabular-nums text-(--tile-soft)">
             置信度 {confidence}

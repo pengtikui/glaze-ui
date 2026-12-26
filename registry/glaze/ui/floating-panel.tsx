@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { ArrowsInIcon, ArrowsOutIcon, CaretDownIcon, DotsSixVerticalIcon, XIcon } from '@phosphor-icons/react'
@@ -252,7 +253,7 @@ export interface FloatingPanelContentProps
 /** The window itself. Below 640px, a panel without a `container` sits at the bottom of the screen instead. */
 export function FloatingPanelContent({ container, ...props }: FloatingPanelContentProps) {
   return (
-    <BaseDialog.Portal data-slot="floating-panel-portal" container={container}>
+    <BaseDialog.Portal dir={useDirection()} data-slot="floating-panel-portal" container={container}>
       <FloatingPanelWindow container={container} {...props} />
     </BaseDialog.Portal>
   )
@@ -611,7 +612,7 @@ export function FloatingPanelHeader({
       ref={mergedRef}
       data-slot="floating-panel-header"
       className={cn(
-        'flex shrink-0 touch-none items-center gap-1.5 py-2.5 pr-2.5 pl-2 select-none',
+        'flex shrink-0 touch-none items-center gap-1.5 py-2.5 pe-2.5 ps-2 select-none',
         !maximized && 'cursor-grab active:cursor-grabbing',
         className,
       )}
@@ -703,7 +704,7 @@ export function FloatingPanelActions({ className, ...props }: React.ComponentPro
   return (
     <div
       data-slot="floating-panel-actions"
-      className={cn('ml-auto flex shrink-0 items-center gap-0.5', className)}
+      className={cn('ms-auto flex shrink-0 items-center gap-0.5', className)}
       {...props}
     />
   )

@@ -215,7 +215,7 @@ export function AiCodeReviewBlock({
       <div ref={listRef} className="flex min-w-0 flex-col gap-6 p-4 sm:p-6 lg:overflow-y-auto">
         <header className="flex flex-col gap-2">
           <h3 className="m-0 text-2xl font-semibold tracking-tight">{title}</h3>
-          <span className="flex flex-wrap items-center gap-2 font-glaze-mono text-xs text-glaze-n600">
+          <span dir="ltr" className="flex flex-wrap items-center gap-2 font-glaze-mono text-xs text-glaze-n600">
             {branch}
             <ArrowRightIcon size={12} />
             {base}
@@ -287,7 +287,7 @@ export function AiCodeReviewBlock({
                 <button
                   type="button"
                   onClick={() => goTo(hunk.path, hunk.id)}
-                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-control px-2 py-2 text-left text-sm outline-none hover:bg-glaze-n0/10 focus-visible:ring-2 focus-visible:ring-glaze-accent-300"
+                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-control px-2 py-2 text-start text-sm outline-none hover:bg-glaze-n0/10 focus-visible:ring-2 focus-visible:ring-glaze-accent-300"
                 >
                   {decision === 'accepted' ? (
                     <CheckCircleIcon size={18} weight="fill" className="shrink-0 text-glaze-mint-500" aria-label="已采纳" />
@@ -297,7 +297,7 @@ export function AiCodeReviewBlock({
                     <CircleDashedIcon size={18} className="shrink-0 text-glaze-n0/45" aria-label="待处理" />
                   )}
                   <span className="min-w-0 flex-1 truncate">{hunk.path.split('/').at(-1)}</span>
-                  <span className="font-glaze-mono text-xs text-glaze-n0/55">{hunk.range.match(/\+\d+/)?.[0]}</span>
+                  <span dir="ltr" className="font-glaze-mono text-xs text-glaze-n0/55">{hunk.range.match(/\+\d+/)?.[0]}</span>
                 </button>
               </li>
             )

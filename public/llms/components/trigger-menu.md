@@ -50,7 +50,7 @@ export function Example() {
           {(item: (typeof MEMBERS)[number]) => (
             <TriggerMenuItem key={item.value} value={item}>
               <span className="font-medium">{item.label}</span>
-              <span className="ml-auto truncate text-glaze-n600">{item.role}</span>
+              <span className="ms-auto truncate text-glaze-n600">{item.role}</span>
             </TriggerMenuItem>
           )}
         </TriggerMenuList>

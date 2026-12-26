@@ -63,7 +63,7 @@ export function CameraFeedCard({ name, picture, timestamp, onViewChange, size = 
           <StatusDot status="error" />
           {name}
         </span>
-        <span className="rounded-full bg-glaze-ink/70 px-3 py-1.5 font-glaze-mono text-xs">{timestamp}</span>
+        <span className="rounded-full bg-glaze-ink/70 px-3 py-1.5 font-glaze-mono text-xs"><bdi>{timestamp}</bdi></span>
       </div>
       <div className="relative flex items-end justify-between p-2">
         <div className="flex flex-col rounded-full bg-glaze-ink/70 p-1">

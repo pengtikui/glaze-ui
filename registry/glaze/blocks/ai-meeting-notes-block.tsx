@@ -281,7 +281,7 @@ export function AiMeetingNotesBlock({
                   aria-current={active || undefined}
                   onClick={() => setPosition(item.at)}
                   className={cn(
-                    'flex w-full cursor-pointer items-start gap-3 rounded-item px-3 py-2.5 text-left outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
+                    'flex w-full cursor-pointer items-start gap-3 rounded-item px-3 py-2.5 text-start outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
                     active && 'bg-glaze-n25',
                   )}
                 >

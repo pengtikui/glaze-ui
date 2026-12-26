@@ -34,8 +34,8 @@ export function Example() {
           <TableHead>Node</TableHead>
           <TableHead>Role</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead className="text-right">CPU</TableHead>
-          <TableHead className="text-right">Memory</TableHead>
+          <TableHead className="text-end">CPU</TableHead>
+          <TableHead className="text-end">Memory</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -43,22 +43,22 @@ export function Example() {
           <TableCell className="font-medium">k8s-sh-01</TableCell>
           <TableCell><HueTag size="sm">Ingress</HueTag></TableCell>
           <TableCell><StatusPill status="normal">Online</StatusPill></TableCell>
-          <TableCell className="text-right font-glaze-mono">38%</TableCell>
-          <TableCell className="text-right font-glaze-mono">12.4 GB</TableCell>
+          <TableCell className="text-end font-glaze-mono">38%</TableCell>
+          <TableCell className="text-end font-glaze-mono">12.4 GB</TableCell>
         </TableRow>
         <TableRow data-state="selected">
           <TableCell className="font-medium">k8s-sg-01</TableCell>
           <TableCell><HueTag hue="aqua" size="sm">Worker</HueTag></TableCell>
           <TableCell><StatusPill status="warning">High load</StatusPill></TableCell>
-          <TableCell className="text-right font-glaze-mono">72%</TableCell>
-          <TableCell className="text-right font-glaze-mono">29.8 GB</TableCell>
+          <TableCell className="text-end font-glaze-mono">72%</TableCell>
+          <TableCell className="text-end font-glaze-mono">29.8 GB</TableCell>
         </TableRow>
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Cluster total</TableCell>
-          <TableCell className="text-right font-glaze-mono">Avg 58%</TableCell>
-          <TableCell className="text-right font-glaze-mono">90.4 GB</TableCell>
+          <TableCell className="text-end font-glaze-mono">Avg 58%</TableCell>
+          <TableCell className="text-end font-glaze-mono">90.4 GB</TableCell>
         </TableRow>
       </TableFooter>
     </Table>
@@ -81,13 +81,13 @@ export function Example() {
       <TableHeader>
         <TableRow>
           <TableHead>Node</TableHead>
-          <TableHead className="text-right">CPU</TableHead>
+          <TableHead className="text-end">CPU</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow>
           <TableCell className="font-medium">k8s-sh-01</TableCell>
-          <TableCell className="text-right font-glaze-mono">38%</TableCell>
+          <TableCell className="text-end font-glaze-mono">38%</TableCell>
         </TableRow>
       </TableBody>
     </Table>
@@ -109,7 +109,7 @@ export function Example() {
         <TableRow>
           <TableHead>Node</TableHead>
           <TableHead>Region</TableHead>
-          <TableHead className="text-right">CPU</TableHead>
+          <TableHead className="text-end">CPU</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -117,7 +117,7 @@ export function Example() {
           <TableRow key={i}>
             <TableCell className="font-medium">edge-node-0{i + 1}</TableCell>
             <TableCell>Shanghai</TableCell>
-            <TableCell className="text-right font-glaze-mono">{22 + i * 6}%</TableCell>
+            <TableCell className="text-end font-glaze-mono">{22 + i * 6}%</TableCell>
           </TableRow>
         ))}
       </TableBody>

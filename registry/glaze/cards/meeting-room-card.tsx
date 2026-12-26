@@ -76,7 +76,7 @@ export function MeetingRoomCard({
                 render={
                   <span
                     className="absolute inset-y-0 rounded-item border-x border-(--tile-bg) bg-(--tile-accent)"
-                    style={{ left: `${toPct(b.start)}%`, width: `${toPct(b.end) - toPct(b.start)}%` }}
+                    style={{ insetInlineStart: `${toPct(b.start)}%`, width: `${toPct(b.end) - toPct(b.start)}%` }}
                   />
                 }
               />
@@ -87,8 +87,8 @@ export function MeetingRoomCard({
           ))}
           <span
             aria-hidden
-            className="absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full bg-(--tile-ink)"
-            style={{ left: `${toPct(now)}%` }}
+            className="absolute -inset-y-1 w-0.5 -translate-x-1/2 rtl:translate-x-1/2 rounded-full bg-(--tile-ink)"
+            style={{ insetInlineStart: `${toPct(now)}%` }}
           />
         </div>
         <div className="flex justify-between text-2xs text-(--tile-soft)">

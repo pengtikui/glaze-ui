@@ -67,7 +67,7 @@ export function SettingsPortalPage() {
                     type="button"
                     onClick={() => setSection(item.id)}
                     className={cn(
-                      'glaze-hit-area flex h-10 w-full cursor-pointer items-center gap-3 rounded-control border-0 px-3 text-left transition-colors',
+                      'glaze-hit-area flex h-10 w-full cursor-pointer items-center gap-3 rounded-control border-0 px-3 text-start transition-colors',
                       active
                         ? 'bg-glaze-accent-100 text-glaze-accent-900'
                         : 'bg-transparent text-glaze-n900 hover:bg-glaze-n25',

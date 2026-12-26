@@ -243,11 +243,11 @@ export function SqlConsolePage() {
 
       <main className="flex min-w-0 flex-1 flex-col gap-4">
         <Tile className="min-h-0 shrink-0 gap-0 p-0">
-          <div className="flex max-h-72 min-h-44 overflow-hidden">
+          <div dir="ltr" className="flex max-h-72 min-h-44 overflow-hidden">
             <div
               ref={gutterRef}
               aria-hidden
-              className="shrink-0 overflow-hidden py-4 pr-2 pl-5 text-right font-glaze-mono text-sm leading-6 text-glaze-n600 select-none"
+              className="shrink-0 overflow-hidden py-4 pe-2 ps-5 text-end font-glaze-mono text-sm leading-6 text-glaze-n600 select-none"
             >
               {Array.from({ length: lineCount }, (_, i) => (
                 <div key={i}>{i + 1}</div>
@@ -270,7 +270,7 @@ export function SqlConsolePage() {
                   run(sql)
                 }
               }}
-              className="min-w-0 flex-1 resize-none border-0 bg-transparent py-4 pr-5 pl-3 font-glaze-mono text-sm leading-6 text-glaze-n900 outline-none"
+              className="min-w-0 flex-1 resize-none border-0 bg-transparent py-4 pe-5 ps-3 font-glaze-mono text-sm leading-6 text-glaze-n900 outline-none"
             />
           </div>
           <div className="flex items-center justify-between gap-3 border-t border-glaze-n100 px-4 py-3">
@@ -317,7 +317,7 @@ export function SqlConsolePage() {
                   <TableHeader>
                     <TableRow>
                       {result.columns.map((column, i) => (
-                        <TableHead key={column} className={cn('font-glaze-mono', result.numeric[i] && 'text-right')}>
+                        <TableHead key={column} className={cn('font-glaze-mono', result.numeric[i] && 'text-end')}>
                           {column}
                         </TableHead>
                       ))}
@@ -327,7 +327,7 @@ export function SqlConsolePage() {
                     {result.rows.map((row, rowIndex) => (
                       <TableRow key={rowIndex}>
                         {row.map((cell, i) => (
-                          <TableCell key={i} className={cn('font-glaze-mono whitespace-nowrap', result.numeric[i] && 'text-right tabular-nums')}>
+                          <TableCell key={i} className={cn('font-glaze-mono whitespace-nowrap', result.numeric[i] && 'text-end tabular-nums')}>
                             {cell === null ? <span className="text-glaze-n500">NULL</span> : cell}
                           </TableCell>
                         ))}
@@ -360,10 +360,10 @@ export function SqlConsolePage() {
                     <button
                       type="button"
                       onClick={() => load(item.sql)}
-                      className="flex w-full cursor-pointer items-center gap-3 rounded-control border-0 bg-transparent px-3 py-2.5 text-left text-glaze-n900 outline-none hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+                      className="flex w-full cursor-pointer items-center gap-3 rounded-control border-0 bg-transparent px-3 py-2.5 text-start text-glaze-n900 outline-none hover:bg-glaze-n50 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                     >
                       <ClockCounterClockwiseIcon size={16} className="shrink-0 text-glaze-n600" aria-hidden />
-                      <span className="min-w-0 flex-1 truncate font-glaze-mono text-sm">{item.sql}</span>
+                      <span dir="ltr" className="min-w-0 flex-1 truncate font-glaze-mono text-sm">{item.sql}</span>
                       <span className="shrink-0 text-xs text-glaze-n600 tabular-nums">
                         {item.time} · {item.ms} ms
                       </span>

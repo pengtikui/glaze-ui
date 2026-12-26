@@ -115,7 +115,7 @@ export function AiPromptInputAttachment({
       data-slot="ai-prompt-input-attachment"
       data-kind={kind}
       className={cn(
-        'inline-flex max-w-[220px] items-center gap-1.5 rounded-full py-1 pr-2 pl-2.5 text-xs font-medium',
+        'inline-flex max-w-[220px] items-center gap-1.5 rounded-full py-1 pe-2 ps-2.5 text-xs font-medium',
         ATTACHMENT_HUE[resolvedHue],
         className,
       )}
@@ -135,7 +135,7 @@ export function AiPromptInputAttachment({
           type="button"
           aria-label={`移除附件 ${name}`}
           onClick={onRemove}
-          className="glaze-hit-area [--glaze-hit-size:32px] ml-0.5 inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10"
+          className="glaze-hit-area [--glaze-hit-size:32px] ms-0.5 inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-glaze-n900/10"
         >
           <XIcon size={14} weight="bold" />
         </button>

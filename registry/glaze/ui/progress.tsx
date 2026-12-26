@@ -132,7 +132,7 @@ export function ProgressValue({ className, children, ...props }: ProgressValuePr
     <BaseProgress.Value
       data-slot="progress-value"
       className={cn(
-        'ms-auto font-glaze-display text-sm font-semibold text-glaze-n900 tabular-nums',
+        'ms-auto [unicode-bidi:plaintext] font-glaze-display text-sm font-semibold text-glaze-n900 tabular-nums',
         className,
       )}
       {...props}
@@ -221,6 +221,7 @@ export function ProgressRing({
         showValue && (
           <BaseProgress.Value
             data-slot="progress-value"
+            dir="auto"
             className={cn(
               'absolute font-glaze-display font-semibold tabular-nums',
               size >= 84 ? 'text-base' : 'text-xs',

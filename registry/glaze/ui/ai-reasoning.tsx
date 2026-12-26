@@ -132,7 +132,7 @@ export function AiReasoningTrigger({
     <BaseCollapsible.Trigger
       data-slot="ai-reasoning-trigger"
       className={cn(
-        'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
+        'group flex w-full cursor-pointer items-center justify-between gap-2 text-start outline-none',
         className,
       )}
       {...props}
@@ -210,7 +210,7 @@ export function AiReasoningContent({
     >
       <div
         className={cn(
-          'border-l-2 pl-3 text-xs leading-relaxed whitespace-pre-wrap',
+          'border-s-2 ps-3 text-xs leading-relaxed whitespace-pre-wrap',
           REASONING_TEXT[hue],
         )}
       >
@@ -218,7 +218,7 @@ export function AiReasoningContent({
         {streaming && (
           <span
             aria-hidden="true"
-            className="animate-glaze-caret ml-0.5 inline-block h-3.5 w-1.5 rounded-[1px] bg-current align-middle"
+            className="animate-glaze-caret ms-0.5 inline-block h-3.5 w-1.5 rounded-[1px] bg-current align-middle"
           />
         )}
       </div>

@@ -253,13 +253,13 @@ export function CandlestickChartCard({
                 </span>
                 <span
                   aria-hidden="true"
-                  className="ml-1 inline-block h-0.5 w-3 rounded-full"
+                  className="ms-1 inline-block h-0.5 w-3 rounded-full"
                   style={{ backgroundColor: theme.accent }}
                 />
                 <span className="tabular-nums">MA5 {activeMa === null ? '—' : fmt(activeMa)}</span>
               </div>
             </div>
-            <dl className="m-0 flex gap-x-4 text-right">
+            <dl className="m-0 flex gap-x-4 text-end">
               {stats.map((s) => (
                 <div key={s.label} className="min-w-0">
                   <dt className="text-xs leading-4" style={{ color: theme.soft }}>
@@ -276,7 +276,7 @@ export function CandlestickChartCard({
             </dl>
           </div>
 
-          <div className="relative min-h-50 flex-1">
+          <div dir="ltr" className="relative min-h-50 flex-1">
             <div
               role="img"
               tabIndex={0}
@@ -420,6 +420,7 @@ export function CandlestickChartCard({
 
           <div
             aria-hidden="true"
+            dir="ltr"
             className="flex justify-between gap-2 pr-13 text-xs leading-4 whitespace-nowrap tabular-nums"
             style={{ color: theme.soft }}
           >

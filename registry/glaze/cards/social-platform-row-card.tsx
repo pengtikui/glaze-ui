@@ -72,7 +72,7 @@ export function SocialPlatformRowCard({
               color: theme.dark ? theme.ink : sem.ink,
             }}
           >
-            {totalDelta}
+            <bdi dir="ltr">{totalDelta}</bdi>
           </span>
         )}
       </div>
@@ -94,7 +94,7 @@ export function SocialPlatformRowCard({
                   window.open(item.href, '_blank', 'noopener,noreferrer')
                 }
               }}
-              className="group flex min-w-0 cursor-pointer flex-col gap-2.5 rounded-inner p-3 text-left transition-colors hover:brightness-[0.97] glaze-focus"
+              className="group flex min-w-0 cursor-pointer flex-col gap-2.5 rounded-inner p-3 text-start transition-colors hover:brightness-[0.97] glaze-focus"
               style={{ backgroundColor: cellBg }}
             >
               <div className="flex items-center justify-between gap-1.5">
@@ -104,7 +104,7 @@ export function SocialPlatformRowCard({
                     className="truncate font-glaze-mono text-xs font-medium"
                     style={{ color: theme.dark ? alpha(theme.ink, 78) : SEMANTIC_TOKENS.normal.ink }}
                   >
-                    {item.delta}
+                    <bdi dir="ltr">{item.delta}</bdi>
                   </span>
                 )}
               </div>

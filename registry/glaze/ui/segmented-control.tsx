@@ -88,6 +88,7 @@ export function SegmentedControl<T extends string = string>({
 
 export function SegmentedControlItem({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof BaseTabs.Tab>) {
   const { size, dark } = React.useContext(SegmentedControlContext)
@@ -104,7 +105,9 @@ export function SegmentedControlItem({
         className,
       )}
       {...props}
-    />
+    >
+      {typeof children === 'string' ? <bdi>{children}</bdi> : children}
+    </BaseTabs.Tab>
   )
 }
 

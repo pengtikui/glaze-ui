@@ -213,7 +213,7 @@ export function TripPlannerPage() {
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="absolute top-1 right-1 size-8 opacity-0 group-hover/stop:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
+                      className="absolute top-1 end-1 size-8 opacity-0 group-hover/stop:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
                       aria-label={`删除${stop.title}`}
                       onClick={() => removeStop(day.id, stop.id)}
                     >

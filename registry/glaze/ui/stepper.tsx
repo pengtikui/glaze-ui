@@ -114,8 +114,8 @@ export function StepperSeparator({ className, style, ...props }: React.Component
       className={cn(
         'group-last/step:hidden',
         orientation === 'horizontal'
-          ? 'absolute top-3.25 -right-1/2 left-1/2 h-0.75'
-          : 'absolute top-8 bottom-1 left-3.25 w-0.5',
+          ? 'absolute top-3.25 -end-1/2 start-1/2 h-0.75'
+          : 'absolute top-8 bottom-1 start-3.25 w-0.5',
         className,
       )}
       style={{

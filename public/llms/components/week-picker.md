@@ -82,7 +82,7 @@ export function Example() {
           <WeekPickerPreset value={{ from: new Date(2026, 10, 30), to: new Date(2026, 11, 27) }}>
             Last 4 weeks
           </WeekPickerPreset>
-          <WeekPickerClear className="ml-auto" />
+          <WeekPickerClear className="ms-auto" />
         </WeekPickerPresets>
       </WeekPickerContent>
     </WeekRangePicker>

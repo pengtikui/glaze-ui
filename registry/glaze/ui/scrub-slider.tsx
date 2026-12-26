@@ -154,7 +154,7 @@ export function ScrubSlider({
           <BaseSlider.Track data-slot="scrub-slider-track" className="absolute! inset-0">
             <BaseSlider.Indicator
               data-slot="scrub-slider-indicator"
-              className="rounded-r-control bg-(--scrub-fill) transition-[width] duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-dragging:transition-none motion-reduce:transition-none"
+              className="rounded-e-control bg-(--scrub-fill) transition-[width] duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-dragging:transition-none motion-reduce:transition-none"
               // Ends past the handle instead of under its center, so the fill covers the row at the maximum
               style={{ width: 'calc(var(--start-position) + 0.5rem)', height: '100%' }}
             />
@@ -330,7 +330,7 @@ function ValueTextInput({
       onChange={(event) => setDraft(event.currentTarget.value)}
       style={{ width: `calc(${Math.max(measure(text), measure(draft ?? ''))}ch + 0.75rem)`, ...style }}
       className={cn(
-        'pointer-events-auto -mr-1.5 max-w-1/2 min-w-0 shrink-0 cursor-text rounded-thumb bg-transparent px-1.5 py-0.5 text-right text-sm font-medium text-glaze-n900 tabular-nums outline-none transition-colors duration-150 select-text',
+        'pointer-events-auto -me-1.5 max-w-1/2 min-w-0 shrink-0 cursor-text rounded-thumb bg-transparent px-1.5 py-0.5 text-end text-sm font-medium text-glaze-n900 tabular-nums outline-none transition-colors duration-150 select-text',
         'hover:bg-glaze-n900/6 disabled:pointer-events-none data-editing:bg-glaze-n0 data-editing:ring-2 data-editing:ring-glaze-accent-500',
         className,
       )}

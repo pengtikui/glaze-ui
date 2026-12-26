@@ -212,6 +212,7 @@ export function IbanFieldInput({ className, ...props }: IbanFieldInputProps) {
   return (
     <FormattedControl
       data-slot="input-group-control"
+      dir="ltr"
       placeholder="DE00 0000 0000 0000 0000 00"
       autoComplete="off"
       autoCapitalize="characters"

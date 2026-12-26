@@ -36,7 +36,7 @@ export function Example() {
         <DatePickerCalendar />
         <DatePickerPresets>
           <DatePickerPreset value={new Date()}>Today</DatePickerPreset>
-          <DatePickerClear className="ml-auto" />
+          <DatePickerClear className="ms-auto" />
         </DatePickerPresets>
       </DatePickerContent>
     </DatePicker>
@@ -76,7 +76,7 @@ export function Example() {
         <DatePickerPresets>
           <DatePickerPreset value={{ from: addDays(today, -6), to: today }}>Last 7 days</DatePickerPreset>
           <DatePickerPreset value={{ from: addDays(today, -29), to: today }}>Last 30 days</DatePickerPreset>
-          <DatePickerClear className="ml-auto" />
+          <DatePickerClear className="ms-auto" />
         </DatePickerPresets>
       </DatePickerContent>
     </DateRangePicker>
@@ -152,7 +152,7 @@ export function Example() {
         <DatePickerPresets>
           <DatePickerPreset value={new Date(2026, 10, 18)}>Today</DatePickerPreset>
           <DatePickerPreset value={addDays(new Date(2026, 10, 18), 14)}>In 2 weeks</DatePickerPreset>
-          <DatePickerClear className="ml-auto" />
+          <DatePickerClear className="ms-auto" />
         </DatePickerPresets>
       </DatePickerContent>
     </DatePicker>

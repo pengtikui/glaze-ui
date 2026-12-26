@@ -42,8 +42,8 @@ export function BookQuoteCard({
   const button = theme.dark ? 'dark-surface' : 'ghost'
 
   return (
-    <Tile size={size} tone={tone} data-slot="book-quote-card" className={cn('gap-4 pl-16', className)} {...props}>
-      <svg viewBox="0 0 40 32" aria-hidden className="absolute top-6 left-5 w-8" fill={theme.accent}>
+    <Tile size={size} tone={tone} data-slot="book-quote-card" className={cn('gap-4 ps-16', className)} {...props}>
+      <svg viewBox="0 0 40 32" aria-hidden className="absolute top-6 start-5 w-8" fill={theme.accent}>
         <path d="M0 32V18Q0 4 14 0L16 5Q9 8 9 15H17V32ZM22 32V18Q22 4 36 0L38 5Q31 8 31 15H39V32Z" />
       </svg>
       <blockquote className="m-0 text-2xl leading-9 font-semibold text-pretty">

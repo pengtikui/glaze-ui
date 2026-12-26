@@ -57,7 +57,7 @@ export function SliderControlCard({
       </span>
       <div className="font-glaze-display text-5xl leading-none font-bold tabular-nums">
         {val}
-        <span className="ml-0.5 text-base font-semibold" style={{ color: theme.soft }}>
+        <span className="ms-0.5 text-base font-semibold" style={{ color: theme.soft }}>
           {unit}
         </span>
       </div>

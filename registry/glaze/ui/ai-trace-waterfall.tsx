@@ -139,7 +139,7 @@ export function AiTraceSummary({ className, children, ...props }: React.Componen
   return (
     <div
       data-slot="ai-trace-summary"
-      className={cn('ml-auto flex items-center gap-2 text-xs text-glaze-n600', className)}
+      className={cn('ms-auto flex items-center gap-2 text-xs text-glaze-n600', className)}
       {...props}
     >
       {children ?? <AiTraceDuration />}
@@ -181,12 +181,12 @@ export function AiTraceAxis({ className, ...props }: React.ComponentProps<'div'>
       {...props}
     >
       <span>阶段</span>
-      <div className="flex items-center justify-between">
+      <div dir="ltr" className="flex items-center justify-between">
         {ticks.map((ratio) => (
           <span key={ratio}>{formatMs(totalMs * ratio)}</span>
         ))}
       </div>
-      <span className="text-right">耗时</span>
+      <span className="text-end">耗时</span>
     </div>
   )
 }
@@ -260,7 +260,7 @@ export function AiTraceSpan({
           data-selected={selected ? '' : undefined}
           aria-pressed={selected}
           className={cn(
-            'grid w-full cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 text-left transition-colors outline-none',
+            'grid w-full cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 text-start transition-colors outline-none',
             TRACE_ROW_GRID,
             'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500',
             selected
@@ -273,7 +273,7 @@ export function AiTraceSpan({
             props,
           )}
         >
-          <div className="flex min-w-0 items-center gap-1.5" style={{ paddingLeft: depth * 14 }}>
+          <div className="flex min-w-0 items-center gap-1.5" style={{ paddingInlineStart: depth * 14 }}>
             <span
               className={cn(
                 'h-2 w-2 shrink-0 rounded-full',
@@ -284,7 +284,7 @@ export function AiTraceSpan({
             <span className="truncate text-sm font-medium text-glaze-n900">{label}</span>
           </div>
 
-          <div className="relative h-5 w-full overflow-hidden rounded-full bg-glaze-n50">
+          <div dir="ltr" className="relative h-5 w-full overflow-hidden rounded-full bg-glaze-n50">
             {/* 25% / 50% / 75% background grid lines */}
             <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/4 w-px bg-glaze-n100" />
             <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-glaze-n100" />
@@ -337,7 +337,7 @@ export function AiTraceSpan({
             ) : null}
             <span
               className={cn(
-                'shrink-0 text-right font-semibold',
+                'shrink-0 text-end font-semibold',
                 status === 'error' ? 'text-glaze-coral-700' : 'text-glaze-n700',
               )}
               style={status === 'running' ? { color: palette[700] } : undefined}

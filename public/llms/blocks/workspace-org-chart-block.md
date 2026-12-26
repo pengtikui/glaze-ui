@@ -67,4 +67,4 @@ Also takes the props of [`<section>`](https://developer.mozilla.org/en-US/docs/W
 
 - UI components: [avatar](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/avatar.md), [button](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/button.md), [input](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/input.md), [preview-card](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/preview-card.md)
 - Styles and helpers: `@glaze/style`, `@glaze/tokens`
-- npm: `@phosphor-icons/react`, `cn`
+- npm: `@base-ui/react`, `@phosphor-icons/react`, `cn`

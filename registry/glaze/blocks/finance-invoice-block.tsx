@@ -162,26 +162,26 @@ export function FinanceInvoiceBlock({
           <TableHeader>
             <TableRow>
               <TableHead>项目</TableHead>
-              <TableHead className="text-right">数量</TableHead>
-              <TableHead className="text-right">单价</TableHead>
-              <TableHead className="text-right">金额</TableHead>
+              <TableHead className="text-end">数量</TableHead>
+              <TableHead className="text-end">单价</TableHead>
+              <TableHead className="text-end">金额</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {invoice.lines.map((line) => (
               <TableRow key={line.id}>
                 <TableCell className="font-medium">{line.name}</TableCell>
-                <TableCell className="text-right whitespace-nowrap tabular-nums">
+                <TableCell className="text-end whitespace-nowrap tabular-nums">
                   {line.quantity} {line.unit}
                 </TableCell>
-                <TableCell className="text-right tabular-nums">{formatMoney(line.price)}</TableCell>
-                <TableCell className="text-right tabular-nums">{formatMoney(line.quantity * line.price)}</TableCell>
+                <TableCell className="text-end tabular-nums">{formatMoney(line.price)}</TableCell>
+                <TableCell className="text-end tabular-nums">{formatMoney(line.quantity * line.price)}</TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
 
-        <div className="ml-auto flex w-full max-w-72 flex-col gap-2 text-sm tabular-nums">
+        <div className="ms-auto flex w-full max-w-72 flex-col gap-2 text-sm tabular-nums">
           <div className="flex justify-between">
             <span className="text-glaze-n600">小计</span>
             <span>{formatMoney(subtotal)}</span>

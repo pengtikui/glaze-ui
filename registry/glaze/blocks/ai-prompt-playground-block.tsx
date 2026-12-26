@@ -501,7 +501,7 @@ export function AiPromptPlaygroundBlock({
           {state.status === 'streaming' && (
             <span
               aria-hidden="true"
-              className="ml-0.5 inline-block h-4 w-1.5 animate-pulse rounded-full bg-glaze-accent-500 align-middle"
+              className="ms-0.5 inline-block h-4 w-1.5 animate-pulse rounded-full bg-glaze-accent-500 align-middle"
             />
           )}
         </div>

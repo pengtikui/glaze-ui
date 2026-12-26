@@ -35,7 +35,7 @@
       "path": "examples/textarea/controlled-counter.tsx",
       "type": "registry:component",
       "target": "components/examples/textarea/controlled-counter.tsx",
-      "content": "import * as React from 'react'\nimport { Textarea } from '@/components/ui/textarea'\n\nexport function Example() {\n  const [text, setText] = React.useState('')\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <Textarea rows={3} maxLength={140} value={text} onChange={(e) => setText(e.target.value)} />\n      <span className=\"text-right text-xs text-glaze-n600\">{text.length} / 140</span>\n    </div>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { Textarea } from '@/components/ui/textarea'\n\nexport function Example() {\n  const [text, setText] = React.useState('')\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <Textarea rows={3} maxLength={140} value={text} onChange={(e) => setText(e.target.value)} />\n      <span className=\"text-end text-xs text-glaze-n600\">{text.length} / 140</span>\n    </div>\n  )\n}\n"
     },
     {
       "path": "examples/textarea/disabled-readonly.tsx",

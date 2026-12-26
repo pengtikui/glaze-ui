@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { createPortal } from 'react-dom'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
@@ -115,9 +116,16 @@ export function Lightbox({
   children,
 }: LightboxProps) {
   const gallery = React.useId()
+  const direction = useDirection()
   const [open, setOpen] = useControllableState(controlledOpen, defaultOpen, onOpenChange)
   const [value, setValue] = useControllableState(controlledValue, defaultValue, onValueChange)
   const [actionsSlot, setActionsSlot] = React.useState<HTMLElement | null>(null)
+
+  // The viewer mounts outside the gallery, including when only the gallery is RTL.
+  React.useEffect(() => {
+    const overlay = actionsSlot?.closest<HTMLElement>('.lightbox3-overlay')
+    if (overlay) overlay.dir = direction
+  }, [actionsSlot, direction])
 
   // The image lightbox3 is showing; null while closed or closing
   const shown = React.useRef<number | null>(null)
@@ -263,7 +271,7 @@ export function LightboxActions({ className, ...props }: React.ComponentProps<'d
   return createPortal(
     <div
       data-slot="lightbox-actions"
-      className={cn('pointer-events-auto -mr-2 flex shrink-0 items-center gap-1', className)}
+      className={cn('pointer-events-auto -me-2 flex shrink-0 items-center gap-1', className)}
       {...props}
     />,
     actionsSlot,

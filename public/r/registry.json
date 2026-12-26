@@ -4164,6 +4164,7 @@
       "title": "Calendar",
       "description": "Date calendar supporting single, multiple, and range selection.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn",
         "date-fns",
@@ -16349,6 +16350,7 @@
       "title": "F16 Split Compare (SplitCompareCard)",
       "description": "Split Compare (F16 · size F) — Side-by-side canary configuration and metric comparison with draggable divider",
       "dependencies": [
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
@@ -19482,6 +19484,7 @@
       "title": "Org Chart (WorkspaceOrgChartBlock)",
       "description": "A company org chart laid out by reporting line.",
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react",
         "cn"
       ],

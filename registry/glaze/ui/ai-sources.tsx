@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card'
 import { ArrowUpRightIcon, BookOpenIcon, CaretDownIcon, GlobeIcon } from '@phosphor-icons/react'
@@ -64,7 +65,7 @@ export function AiSourcesTrigger({ count, className, children, ...props }: AiSou
     <BaseCollapsible.Trigger
       data-slot="ai-sources-trigger"
       className={cn(
-        'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
+        'group flex w-full cursor-pointer items-center justify-between gap-2 text-start outline-none',
         className,
       )}
       {...props}
@@ -219,7 +220,7 @@ export function AiInlineCitation({
           {index}
         </BasePreviewCard.Trigger>
       </PopupTriggerScope>
-      <BasePreviewCard.Portal>
+      <BasePreviewCard.Portal dir={useDirection()}>
         <BasePreviewCard.Positioner side="top" sideOffset={8} className="z-50">
           <BasePreviewCard.Popup
             data-slot="ai-inline-citation-content"

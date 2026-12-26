@@ -105,7 +105,7 @@ function MemberChip({
     <div
       className={cn(
         'flex items-center gap-2 rounded-full bg-glaze-n0 select-none',
-        compact ? 'py-1 pr-2 pl-1' : 'py-1.5 pr-3 pl-1.5',
+        compact ? 'py-1 pe-2 ps-1' : 'py-1.5 pe-3 ps-1.5',
         floating && 'shadow-glaze-overlay ring-2 ring-glaze-accent-300',
       )}
     >

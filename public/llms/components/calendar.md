@@ -5,7 +5,7 @@
 - Install: `npx shadcn@latest add @glaze/calendar`
 - Import from: `@/components/ui/calendar`
 - Exports: `getCalendarVars`, `CALENDAR_SURFACE_CLASS`, `CALENDAR_NAV_BUTTON`, `CalendarDayButton`, `Calendar`
-- npm dependencies: `@phosphor-icons/react`, `cn`, `date-fns`, `react-day-picker`
+- npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`, `date-fns`, `react-day-picker`
 - Registry dependencies: `@glaze/controllable`, `@glaze/motion`, `@glaze/style`, `@glaze/tokens`
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/calendar.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/calendar-demo.json
 
@@ -32,7 +32,7 @@ export function CalendarExample() {
       onMonthChange={setMonth}
       footer={
         <div className="flex items-center justify-between gap-3">
-          <span>{date ? format(date, 'EEEE, MMM d, yyyy') : 'None'}</span>
+          <span dir="auto">{date ? format(date, 'EEEE, MMM d, yyyy') : 'None'}</span>
           <Button size="sm" variant="secondary" onClick={() => { setDate(today); setMonth(today) }}>
             Today
           </Button>
@@ -199,7 +199,7 @@ export function DatePickerExample() {
         render={
           <Button variant="secondary">
             <CalendarBlankIcon size={16} />
-            <span>{date ? format(date, 'MMM d, yyyy') : 'Pick a date'}</span>
+            <span dir="auto">{date ? format(date, 'MMM d, yyyy') : 'Pick a date'}</span>
           </Button>
         }
       />

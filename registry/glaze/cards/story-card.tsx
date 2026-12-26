@@ -75,8 +75,8 @@ export function StoryCard({
       <img key={index} src={frame.picture} alt="" className="absolute inset-0 size-full object-cover transition-opacity duration-300 starting:opacity-0" />
       <span aria-hidden className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-glaze-ink/80 to-transparent" />
       <span aria-hidden className="absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-glaze-ink to-transparent" />
-      <button type="button" aria-label="上一张" onClick={() => go(-1)} className="absolute inset-y-0 left-0 w-1/3 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset" />
-      <button type="button" aria-label="下一张" onClick={() => go(1)} className="absolute inset-y-0 right-0 w-2/3 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset" />
+      <button type="button" aria-label="上一张" onClick={() => go(-1)} className="absolute inset-y-0 start-0 w-1/3 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset" />
+      <button type="button" aria-label="下一张" onClick={() => go(1)} className="absolute inset-y-0 end-0 w-2/3 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset" />
 
       <div className="pointer-events-none relative flex flex-col gap-3">
         <div className="flex gap-1" role="img" aria-label={`第 ${index + 1} / ${frames.length} 张`}>
@@ -95,7 +95,7 @@ export function StoryCard({
           </Avatar>
           <span className="min-w-0 flex-1 truncate text-sm font-medium">
             {author}
-            <span className="ml-2 text-xs font-normal">{frame.time}</span>
+            <span className="ms-2 text-xs font-normal">{frame.time}</span>
           </span>
           <button
             type="button"

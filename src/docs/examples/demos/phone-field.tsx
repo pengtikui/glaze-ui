@@ -56,7 +56,7 @@ function PhoneFieldInternationalDemo() {
         <PhoneFieldCountry />
         <PhoneFieldInput aria-label="紧急联系人电话" />
       </PhoneField>
-      <span className="px-4 text-sm text-glaze-n600 tabular-nums">{formatPhoneNumberIntl(phone) || '未填写'}</span>
+      <span dir="ltr" className="px-4 text-sm text-glaze-n600 tabular-nums">{formatPhoneNumberIntl(phone) || '未填写'}</span>
     </div>
   )
 }
@@ -147,7 +147,7 @@ export function Example() {
         <PhoneFieldCountry />
         <PhoneFieldInput aria-label="紧急联系人电话" />
       </PhoneField>
-      <span className="px-4 text-sm text-glaze-n600 tabular-nums">{formatPhoneNumberIntl(phone) || '未填写'}</span>
+      <span dir="ltr" className="px-4 text-sm text-glaze-n600 tabular-nums">{formatPhoneNumberIntl(phone) || '未填写'}</span>
     </div>
   )
 }`,

@@ -454,7 +454,7 @@ export function DispatchMapPage() {
                   setCourierId(courier.id)
                   center(courier.position)
                 }}
-                className="flex cursor-pointer items-center gap-3 rounded-control p-2 text-left outline-none hover:bg-glaze-n900/5 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-glaze-accent-100"
+                className="flex cursor-pointer items-center gap-3 rounded-control p-2 text-start outline-none hover:bg-glaze-n900/5 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:bg-glaze-accent-100"
               >
                 <Avatar hue={courier.hue} size="sm">
                   <AvatarFallback>{courier.name.slice(0, 1)}</AvatarFallback>
@@ -485,7 +485,7 @@ export function DispatchMapPage() {
           <div className="flex min-h-44 flex-col gap-3">
             <div className="flex items-center gap-3 px-4 sm:px-6">
               <Button size="icon" variant="secondary" aria-label="返回订单" onClick={() => setOrderId(null)}>
-                <ArrowLeftIcon size={18} />
+                <ArrowLeftIcon className="rtl:-scale-x-100" size={18} />
               </Button>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-lg font-semibold">{order.shop} → {order.address}</span>
@@ -526,7 +526,7 @@ export function DispatchMapPage() {
                   type="button"
                   onClick={() => pickOrder(item)}
                   className={cn(
-                    'flex w-64 shrink-0 cursor-pointer flex-col justify-between gap-3 rounded-inner p-4 text-left outline-none hover:brightness-[0.97] focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                    'flex w-64 shrink-0 cursor-pointer flex-col justify-between gap-3 rounded-inner p-4 text-start outline-none hover:brightness-[0.97] focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                     urgent ? 'bg-glaze-coral-100 text-glaze-coral-900' : 'bg-glaze-accent-100 text-glaze-accent-900',
                     item.id === orderId && 'ring-2 ring-glaze-accent-500',
                   )}

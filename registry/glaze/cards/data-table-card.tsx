@@ -106,7 +106,7 @@ export function DataTableCard({
                 size="sm"
                 className="flex-1"
               />
-              <span className="w-9 text-right text-sm tabular-nums text-(--tile-soft)">
+              <span className="w-9 text-end text-sm tabular-nums text-(--tile-soft)">
                 {ctx.getValue()}%
               </span>
             </span>
@@ -155,7 +155,7 @@ export function DataTableCard({
             .map((o) => ({ value: o.value, label: o.label }))}
         />
         <DataTableResetFilters table={table} />
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-2">
           <DataTableDensityToggle value={density} onValueChange={setDensity} />
           <DataTableColumnToggle table={table} />
         </div>

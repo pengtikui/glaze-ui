@@ -409,7 +409,7 @@ export function SettingsApiWebhooksBlock({
                     type="button"
                     onClick={() => setSelectedDeliveryId(rec.id)}
                     className={cn(
-                      'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner border-0 px-3.5 py-2.5 text-left transition-colors duration-150 outline-none',
+                      'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner border-0 px-3.5 py-2.5 text-start transition-colors duration-150 outline-none',
                       'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                       isSelected
                         ? 'bg-glaze-n0 text-glaze-n900 shadow-glaze-subtle'

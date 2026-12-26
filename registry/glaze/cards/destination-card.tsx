@@ -48,7 +48,7 @@ export function DestinationCard({
         variant="dark-surface"
         aria-label={saved ? '取消收藏' : '收藏'}
         aria-pressed={saved}
-        className="relative ml-auto bg-glaze-ink/45 hover:bg-glaze-ink/60"
+        className="relative ms-auto bg-glaze-ink/45 hover:bg-glaze-ink/60"
         onClick={() => {
           setSaved(!saved)
           onSavedChange?.(!saved)
@@ -65,7 +65,7 @@ export function DestinationCard({
           {price && (
             <span className="text-base font-semibold tabular-nums">
               {price}
-              <span className="ml-1 text-xs font-normal">起</span>
+              <span className="ms-1 text-xs font-normal">起</span>
             </span>
           )}
           <Button className="bg-glaze-n0 text-glaze-n900 hover:bg-glaze-n50" onClick={onOpen}>

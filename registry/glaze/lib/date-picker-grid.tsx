@@ -175,7 +175,7 @@ export function DateGridPrevious({
       }}
       {...props}
     >
-      {children ?? <CaretLeftIcon size={15} weight="bold" aria-hidden />}
+      {children ?? <CaretLeftIcon className="rtl:-scale-x-100" size={15} weight="bold" aria-hidden />}
     </Button>
   )
 }
@@ -200,7 +200,7 @@ export function DateGridNext({
       }}
       {...props}
     >
-      {children ?? <CaretRightIcon size={15} weight="bold" aria-hidden />}
+      {children ?? <CaretRightIcon className="rtl:-scale-x-100" size={15} weight="bold" aria-hidden />}
     </Button>
   )
 }
@@ -219,7 +219,7 @@ export function DateGridPageTitle({ className, children, ...props }: React.Compo
       className={cn(TITLE, className)}
       {...props}
     >
-      {children ?? title}
+      {children ?? <bdi>{title}</bdi>}
     </span>
   )
 }
@@ -252,7 +252,7 @@ export function DateGridTitle({
     >
       {children ?? (
         <>
-          {title}
+          <bdi>{title}</bdi>
           <CaretDownIcon
             size={13}
             weight="bold"
@@ -291,9 +291,10 @@ export function DateGrid({ columns: columnsProp, className, onKeyDown, children,
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     onKeyDown?.(event)
     const column = page.indexOf(active) % columns
+    const forward = event.currentTarget.matches(':dir(rtl)') ? -1 : 1
     const steps: Record<string, number> = {
-      ArrowLeft: -1,
-      ArrowRight: 1,
+      ArrowLeft: -forward,
+      ArrowRight: forward,
       ArrowUp: -columns,
       ArrowDown: columns,
       Home: -column,
@@ -360,10 +361,10 @@ export function DateGridCell({ value, className, children, ...props }: DateGridC
       role="gridcell"
       aria-selected={inRange}
       className={cn(
-        'first:rounded-l-full last:rounded-r-full',
+        'first:rounded-s-full last:rounded-e-full',
         inRange && !(isStart && isEnd) && 'bg-(--cal-range-bg)',
-        isStart && 'rounded-l-full',
-        isEnd && 'rounded-r-full',
+        isStart && 'rounded-s-full',
+        isEnd && 'rounded-e-full',
       )}
     >
       <Button

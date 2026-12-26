@@ -85,7 +85,7 @@ export function QuoteCard({
           className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
           style={{ backgroundColor: colors.pillBg, color: colors.ink }}
         >
-          {changePct}
+          <bdi dir="ltr">{changePct}</bdi>
         </span>
       </div>
 
@@ -98,7 +98,7 @@ export function QuoteCard({
             className="shrink-0 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
             style={{ color: colors.ink }}
           >
-            {change}
+            <bdi dir="ltr">{change}</bdi>
           </span>
         )}
       </div>

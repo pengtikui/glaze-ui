@@ -706,7 +706,7 @@ export function AuthOnboardingWizardBlock({
               disabled={step === 0}
               onClick={() => goToStep(step - 1)}
             >
-              <ArrowLeftIcon size={15} weight="bold" />
+              <ArrowLeftIcon className="rtl:-scale-x-100" size={15} weight="bold" />
               <span>上一步</span>
             </Button>
 
@@ -720,7 +720,7 @@ export function AuthOnboardingWizardBlock({
               {step < 3 ? (
                 <Button variant="primary" size="md" onClick={handleNext}>
                   <span>下一步</span>
-                  <ArrowRightIcon size={15} weight="bold" />
+                  <ArrowRightIcon className="rtl:-scale-x-100" size={15} weight="bold" />
                 </Button>
               ) : (
                 <Button

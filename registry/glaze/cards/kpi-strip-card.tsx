@@ -22,7 +22,7 @@ export function KpiStripCard({
         {metrics.slice(0, 4).map((m, i) => (
           <div
             key={m.label}
-            className={i > 0 ? 'lg:border-l lg:border-glaze-n150 lg:pl-6' : ''}
+            className={i > 0 ? 'lg:border-s lg:border-glaze-n150 lg:ps-6' : ''}
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-medium text-(--tile-soft)">{m.label}</span>

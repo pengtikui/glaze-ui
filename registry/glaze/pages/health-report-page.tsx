@@ -131,7 +131,7 @@ export function HealthReportPage() {
         <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight">健康周报</h1>
         <div className="flex items-center gap-1 rounded-full bg-glaze-n0 p-1">
           <Button size="icon" variant="ghost" className="size-9" aria-label="上一周" disabled={index === 0} onClick={() => setIndex(index - 1)}>
-            <CaretLeftIcon size={16} weight="bold" />
+            <CaretLeftIcon className="rtl:-scale-x-100" size={16} weight="bold" />
           </Button>
           <span className="min-w-40 text-center text-sm font-medium tabular-nums">{week.label}</span>
           <Button
@@ -142,7 +142,7 @@ export function HealthReportPage() {
             disabled={index === WEEKS.length - 1}
             onClick={() => setIndex(index + 1)}
           >
-            <CaretRightIcon size={16} weight="bold" />
+            <CaretRightIcon className="rtl:-scale-x-100" size={16} weight="bold" />
           </Button>
         </div>
       </header>
@@ -202,7 +202,7 @@ export function HealthReportPage() {
           <span className="flex items-end justify-between gap-2">
             <span className="font-glaze-display text-3xl font-semibold tracking-tight tabular-nums">
               {heart}
-              <span className="ml-1 font-sans text-sm font-normal text-glaze-n600">次/分</span>
+              <span className="ms-1 font-sans text-sm font-normal text-glaze-n600">次/分</span>
             </span>
             <Change value={heartChange} better="down">
               {Math.abs(heartChange ?? 0)}
@@ -254,7 +254,7 @@ export function HealthReportPage() {
           <span className="flex items-end justify-between gap-2">
             <span className="font-glaze-display text-3xl font-semibold tracking-tight tabular-nums">
               {exercise}
-              <span className="ml-1 font-sans text-sm font-normal text-glaze-n600">分钟</span>
+              <span className="ms-1 font-sans text-sm font-normal text-glaze-n600">分钟</span>
             </span>
             <Change value={exerciseChange}>{Math.abs(exerciseChange ?? 0)}</Change>
           </span>

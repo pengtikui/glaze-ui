@@ -223,7 +223,7 @@ export function RecruitingPage() {
               aria-selected={selected}
               onClick={() => setStage(index)}
               className={cn(
-                'flex min-w-0 cursor-pointer flex-col gap-1 rounded-inner border-0 px-3 py-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-glaze-accent-500 sm:px-5 sm:py-4',
+                'flex min-w-0 cursor-pointer flex-col gap-1 rounded-inner border-0 px-3 py-3 text-start outline-none transition-colors focus-visible:ring-2 focus-visible:ring-glaze-accent-500 sm:px-5 sm:py-4',
                 selected ? 'bg-glaze-inverse text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n900 hover:bg-glaze-n50',
               )}
             >
@@ -247,7 +247,7 @@ export function RecruitingPage() {
                   aria-current={selected || undefined}
                   onClick={() => setActiveId(item.id)}
                   className={cn(
-                    'flex w-full cursor-pointer items-center gap-3 rounded-inner border-0 p-4 text-left text-glaze-n900 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                    'flex w-full cursor-pointer items-center gap-3 rounded-inner border-0 p-4 text-start text-glaze-n900 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                     selected ? 'bg-glaze-accent-100' : 'bg-glaze-n0 hover:bg-glaze-n50',
                   )}
                 >

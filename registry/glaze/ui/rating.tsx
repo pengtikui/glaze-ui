@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { StarIcon, StarHalfIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
@@ -62,6 +63,8 @@ export function Rating({
   const [hovered, setHovered] = React.useState<number | null>(null)
   const display = hovered ?? value
   const interactive = !readOnly && !disabled
+  const direction = useDirection()
+  const rtl = (props.dir ?? direction) === 'rtl'
   const px = STAR_PX[size]
   const activeColor = theme.id !== 'white' && hue === 'lemon' ? theme.accent : HUE_PALETTES[hue][500]
 
@@ -72,8 +75,8 @@ export function Rating({
     if (!interactive) return
     const step = allowHalf ? 0.5 : 1
     let next: number
-    if (event.key === 'ArrowRight' || event.key === 'ArrowUp') next = value + step
-    else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') next = value - step
+    if (event.key === (rtl ? 'ArrowLeft' : 'ArrowRight') || event.key === 'ArrowUp') next = value + step
+    else if (event.key === (rtl ? 'ArrowRight' : 'ArrowLeft') || event.key === 'ArrowDown') next = value - step
     else if (event.key === 'Home') next = 0
     else if (event.key === 'End') next = max
     else return
@@ -110,7 +113,8 @@ export function Rating({
         const computePointerScore = (e: React.MouseEvent<HTMLButtonElement>) => {
           if (!allowHalf) return starNum
           const rect = e.currentTarget.getBoundingClientRect()
-          return e.clientX - rect.left < rect.width / 2 ? starNum - 0.5 : starNum
+          const offset = rtl ? rect.right - e.clientX : e.clientX - rect.left
+          return offset < rect.width / 2 ? starNum - 0.5 : starNum
         }
 
         if (!interactive) {
@@ -121,7 +125,7 @@ export function Rating({
               style={{ color: isFull || isHalf ? activeColor : 'var(--glaze-n300)' }}
             >
               {isHalf ? (
-                <StarHalfIcon size={px} weight="fill" />
+                <StarHalfIcon size={px} weight="fill" className={rtl ? '-scale-x-100' : undefined} />
               ) : (
                 <StarIcon size={px} weight={isFull ? 'fill' : 'regular'} />
               )}
@@ -141,7 +145,7 @@ export function Rating({
             style={{ color: isFull || isHalf ? activeColor : 'var(--glaze-n300)' }}
           >
             {isHalf ? (
-              <StarHalfIcon size={px} weight="fill" />
+              <StarHalfIcon size={px} weight="fill" className={rtl ? '-scale-x-100' : undefined} />
             ) : (
               <StarIcon size={px} weight={isFull ? 'fill' : 'regular'} />
             )}

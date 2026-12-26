@@ -72,7 +72,7 @@ export function Example() {
       <Progress value={null} size="sm">
         <ProgressLabel>Connecting to remote node…</ProgressLabel>
       </Progress>
-      <Button size="sm" onClick={() => setVal((v) => Math.min(100, v + 15))}>+15%</Button>
+      <Button size="sm" onClick={() => setVal((v) => Math.min(100, v + 15))}><bdi dir="ltr">+15%</bdi></Button>
     </div>
   )
 }

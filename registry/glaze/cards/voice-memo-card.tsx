@@ -80,7 +80,7 @@ export function VoiceMemoCard({
         <span
           aria-hidden
           className="pointer-events-none absolute -inset-y-1 w-0.5 rounded-full bg-(--tile-accent)"
-          style={{ left: `${(position / duration) * 100}%` }}
+          style={{ insetInlineStart: `${(position / duration) * 100}%` }}
         />
         <input
           type="range"

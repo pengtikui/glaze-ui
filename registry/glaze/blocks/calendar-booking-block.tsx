@@ -200,7 +200,7 @@ export function CalendarBookingBlock({
           </span>
         </div>
 
-        <ScrollArea className="h-[340px] flex-1 pr-2">
+        <ScrollArea className="h-[340px] flex-1 pe-2">
           <div className="flex flex-col gap-2">
             {timeSlots.map((slot) => {
               const active = slot === selectedSlot

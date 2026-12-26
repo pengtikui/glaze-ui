@@ -92,7 +92,7 @@ export function OrderBookCard({
         >
           <span
             aria-hidden="true"
-            className="absolute inset-y-0 right-0 rounded-thumb transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            className="absolute inset-y-0 end-0 rounded-thumb transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
             style={{
               width: `${Math.max(2, (row.size / maxSize) * 100)}%`,
               backgroundColor: alpha(color, barPct),
@@ -168,12 +168,12 @@ export function OrderBookCard({
           </span>
         </div>
         {spread !== undefined && (
-          <div className="shrink-0 text-right text-xs leading-4" style={{ color: theme.soft }}>
+          <div className="shrink-0 text-end text-xs leading-4" style={{ color: theme.soft }}>
             <div>价差</div>
             <div className="font-glaze-mono font-semibold tabular-nums" style={{ color: theme.ink }}>
               {spread.toFixed(precision)}
               {spreadPct !== undefined && (
-                <span className="ml-1 font-normal" style={{ color: theme.soft }}>
+                <span className="ms-1 font-normal" style={{ color: theme.soft }}>
                   {spreadPct.toFixed(2)}%
                 </span>
               )}

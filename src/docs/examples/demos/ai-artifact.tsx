@@ -53,7 +53,7 @@ function FileTreeDemo() {
                 className="text-xs"
               >
                 <span className="truncate font-glaze-mono">session.ts</span>
-                <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
+                <HueTag hue="mint" size="xs" className="ms-auto">A</HueTag>
               </TreeViewItemTrigger>
             </TreeViewItem>
             <TreeViewItem value="src/services/auth/token.ts">
@@ -62,7 +62,7 @@ function FileTreeDemo() {
                 className="text-xs"
               >
                 <span className="truncate font-glaze-mono">token.ts</span>
-                <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
+                <HueTag hue="mint" size="xs" className="ms-auto">A</HueTag>
               </TreeViewItemTrigger>
             </TreeViewItem>
             <TreeViewItem value="src/services/auth/index.ts">
@@ -71,7 +71,7 @@ function FileTreeDemo() {
                 className="text-xs"
               >
                 <span className="truncate font-glaze-mono">index.ts</span>
-                <HueTag hue="peach" size="xs" className="ml-auto">M</HueTag>
+                <HueTag hue="peach" size="xs" className="ms-auto">M</HueTag>
               </TreeViewItemTrigger>
             </TreeViewItem>
           </TreeViewItemContent>
@@ -277,7 +277,7 @@ export function Example() {
           <TreeViewItem value="src/services/auth/token.ts">
             <TreeViewItemTrigger icon={<FileCodeIcon size={14} weight="duotone" />}>
               <span className="font-glaze-mono">token.ts</span>
-              <HueTag hue="mint" size="xs" className="ml-auto">A</HueTag>
+              <HueTag hue="mint" size="xs" className="ms-auto">A</HueTag>
             </TreeViewItemTrigger>
           </TreeViewItem>
         </TreeViewItemContent>

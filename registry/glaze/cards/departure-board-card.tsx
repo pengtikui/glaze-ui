@@ -69,19 +69,19 @@ export function DepartureBoardCard({
         <span className="text-3xl font-bold tracking-tight tabular-nums">{time}</span>
       </div>
       <div className="-mx-6 overflow-x-auto px-6">
-        <table className="w-full min-w-max border-separate border-spacing-x-0 border-spacing-y-1.5 text-left">
+        <table className="w-full min-w-max border-separate border-spacing-x-0 border-spacing-y-1.5 text-start">
           <thead>
             <tr className="text-xs text-(--tile-soft) [&>th]:pb-1 [&>th]:font-normal">
-              <th>时间</th>
-              <th>航班</th>
-              <th>目的地</th>
-              <th>登机口</th>
-              <th>状态</th>
+              <th className="text-start">时间</th>
+              <th className="text-start">航班</th>
+              <th className="text-start">目的地</th>
+              <th className="text-start">登机口</th>
+              <th className="text-start">状态</th>
             </tr>
           </thead>
           <tbody>
             {departures.map((row, i) => (
-              <tr key={row.flight} className="[&>td]:pr-6 [&>td:last-child]:pr-0">
+              <tr key={row.flight} className="[&>td]:pe-6 [&>td:last-child]:pe-0">
                 <td><Flaps text={row.time} delay={i * 90} /></td>
                 <td><Flaps text={row.flight} length={6} delay={i * 90 + 60} color={HUE_PALETTES.lemon[300]} /></td>
                 <td><Flaps text={row.destination} length={destinationLength} delay={i * 90 + 120} /></td>

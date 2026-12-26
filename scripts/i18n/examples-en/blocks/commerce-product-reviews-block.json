@@ -27,5 +27,5 @@
   "排序": "Sort",
   "有用 {": "Helpful {",
   "还没有这个评分的评价": "No reviews with this rating yet",
-  "w-8 shrink-0 text-left": "w-12 shrink-0 text-left"
+  "w-8 shrink-0 text-start": "w-12 shrink-0 text-start"
 }

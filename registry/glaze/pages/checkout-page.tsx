@@ -208,7 +208,7 @@ export function CheckoutPage() {
           <Tile className="min-h-0 lg:hidden">
             <Collapsible>
               <CollapsibleTrigger>
-                <span className="flex flex-1 justify-between pr-3">
+                <span className="flex flex-1 justify-between pe-3">
                   <span>{ITEMS.length} 件商品</span>
                   <span className="tabular-nums">{money(total)}</span>
                 </span>

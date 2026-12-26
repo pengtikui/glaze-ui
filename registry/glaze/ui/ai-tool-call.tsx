@@ -65,7 +65,7 @@ export function AiToolCallHeader({
       data-slot="ai-tool-call-header"
       data-tool-state={state}
       className={cn(
-        'group flex w-full cursor-pointer items-center justify-between gap-2 text-left outline-none',
+        'group flex w-full cursor-pointer items-center justify-between gap-2 text-start outline-none',
         className,
       )}
       {...props}
@@ -130,7 +130,7 @@ export function AiToolCallInput({
         {label}
       </span>
       {typeof input === 'string' ? (
-        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
+        <pre dir="ltr" className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
           <code>{input}</code>
         </pre>
       ) : (
@@ -175,11 +175,11 @@ export function AiToolCallOutput({
         {isError ? '错误信息' : label}
       </span>
       {isError ? (
-        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-coral-50 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-coral-900">
+        <pre dir="ltr" className="m-0 overflow-x-auto rounded-item bg-glaze-coral-50 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-coral-900">
           <code>{errorText}</code>
         </pre>
       ) : typeof output === 'string' ? (
-        <pre className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
+        <pre dir="ltr" className="m-0 overflow-x-auto rounded-item bg-glaze-n0 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
           <code>{output}</code>
         </pre>
       ) : (

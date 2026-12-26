@@ -35,7 +35,7 @@ export function ServiceStatusMatrixCard({
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-sm font-semibold text-(--tile-ink)">{s.name}</span>
-                <span className="ml-2 text-xs text-(--tile-soft)">{s.region}</span>
+                <span className="ms-2 text-xs text-(--tile-soft)">{s.region}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="font-glaze-mono text-xs font-medium text-glaze-mint-700">

@@ -167,7 +167,7 @@ export function WorkspaceLocalePreviewBlock({
           </Phone>
         </div>
 
-        <div className="flex flex-col gap-4 self-stretch rounded-t-tile bg-glaze-n0 p-5 text-glaze-n900 sm:mx-8 sm:p-6 xl:mx-0 xl:mt-8 xl:mr-8">
+        <div className="flex flex-col gap-4 self-stretch rounded-t-tile bg-glaze-n0 p-5 text-glaze-n900 sm:mx-8 sm:p-6 xl:mx-0 xl:mt-8 xl:me-8">
           <div className="flex min-h-8 items-center justify-between gap-3">
             <span className="flex items-center gap-2 text-base font-semibold">
               {locale.name}
@@ -188,7 +188,7 @@ export function WorkspaceLocalePreviewBlock({
                 <span className="flex items-baseline justify-between gap-3 text-sm">
                   <span className="min-w-0 truncate">
                     <span className="font-medium text-glaze-n700">{label}</span>
-                    <span className="ml-2 text-glaze-n600">{source[key]}</span>
+                    <span className="ms-2 text-glaze-n600">{source[key]}</span>
                   </span>
                   <span className={cn('text-xs tabular-nums', over ? 'font-medium text-glaze-coral-700' : 'text-glaze-n600')}>
                     {length}/{limits[key]}

@@ -177,7 +177,7 @@ export function PipelineRunCard({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => handleStageSelect(stage.id)}
-                className="flex min-w-[140px] flex-1 cursor-pointer flex-col gap-2 rounded-inner px-3.5 py-3 text-left transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+                className="flex min-w-[140px] flex-1 cursor-pointer flex-col gap-2 rounded-inner px-3.5 py-3 text-start transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
                 style={{
                   backgroundColor: stageBg,
                   boxShadow: isSelected

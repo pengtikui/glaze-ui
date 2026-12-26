@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDirection } from '@base-ui/react/direction-provider'
 import { Menu as BaseMenu } from '@base-ui/react/menu'
 import { CaretRightIcon, CheckIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
@@ -61,7 +62,7 @@ export function MenuTrigger(props: React.ComponentProps<typeof BaseMenu.Trigger>
 }
 
 export function MenuPortal(props: React.ComponentProps<typeof BaseMenu.Portal>) {
-  return <BaseMenu.Portal data-slot="menu-portal" {...props} />
+  return <BaseMenu.Portal dir={useDirection()} data-slot="menu-portal" {...props} />
 }
 
 /** Menu panel; positioning props (`side`, `align`, `sideOffset`, ...) go here directly. */
@@ -79,7 +80,7 @@ export function MenuContent({
   ...props
 }: MenuContentProps) {
   return (
-    <BaseMenu.Portal>
+    <BaseMenu.Portal dir={useDirection()}>
       <BaseMenu.Positioner
         side={side}
         sideOffset={sideOffset}
@@ -273,7 +274,7 @@ export function MenuShortcut({ className, ...props }: KbdProps) {
     <Kbd
       data-slot="menu-shortcut"
       variant="ghost"
-      className={cn('ml-auto pl-1 font-medium', className)}
+      className={cn('ms-auto ps-1 font-medium', className)}
       {...props}
     />
   )
@@ -295,13 +296,13 @@ export function MenuSubTrigger({
       {...props}
     >
       {children}
-      <CaretRightIcon size={14} weight="bold" className="ml-auto text-glaze-n500" />
+      <CaretRightIcon size={14} weight="bold" className="ms-auto text-glaze-n500 rtl:-scale-x-100" />
     </BaseMenu.SubmenuTrigger>
   )
 }
 
 export function MenuSubContent({
-  side = 'right',
+  side = 'inline-end',
   align = 'start',
   sideOffset = 4,
   alignOffset = -6,

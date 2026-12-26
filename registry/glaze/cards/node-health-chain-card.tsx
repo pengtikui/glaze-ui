@@ -79,7 +79,7 @@ export function NodeHealthChainCard({
               </div>
             </div>
             {idx < nodes.length - 1 && (
-              <ArrowRightIcon size={14} weight="bold" style={{ color: theme.soft }} />
+              <ArrowRightIcon className="rtl:-scale-x-100" size={14} weight="bold" style={{ color: theme.soft }} />
             )}
           </div>
         ))}

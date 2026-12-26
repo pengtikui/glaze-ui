@@ -68,7 +68,7 @@ export function AiAgentStatusCard({
             </HueTag>
           )}
           {ttft && (
-            <span className="ml-auto font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
+            <span className="ms-auto font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
               TTFT {ttft}
             </span>
           )}

@@ -474,7 +474,7 @@ export function DashboardCommandSearchBlock({
                           onMouseEnter={() => setActiveId(item.id)}
                           onClick={() => handleOpenResult(item)}
                           className={cn(
-                            'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                            'flex w-full cursor-pointer items-center justify-between gap-3 rounded-inner px-3 py-2.5 text-start transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                             selected ? 'bg-glaze-accent-50' : 'hover:bg-glaze-n25',
                           )}
                         >

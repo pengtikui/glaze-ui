@@ -269,12 +269,13 @@ export function WorkspaceSpreadsheetBlock({
     write(Object.fromEntries(selected.map((address) => [address, clipboard.current])), event)
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
+    const forward = event.currentTarget.matches(':dir(rtl)') ? -1 : 1
     if (event.target !== event.currentTarget) return
     const move: Record<string, [number, number]> = {
       ArrowUp: [0, -1],
       ArrowDown: [0, 1],
-      ArrowLeft: [-1, 0],
-      ArrowRight: [1, 0],
+      ArrowLeft: [-forward, 0],
+      ArrowRight: [forward, 0],
     }
     const arrow = move[event.key]
     const command = event.metaKey || event.ctrlKey
@@ -351,13 +352,13 @@ export function WorkspaceSpreadsheetBlock({
         >
           <div className="grid w-max min-w-full grid-cols-[2.75rem_minmax(8.5rem,1.4fr)_repeat(7,minmax(6.5rem,1fr))] text-sm tabular-nums">
             <div role="row" className="contents">
-              <span className="sticky top-0 left-0 z-20 h-7 bg-glaze-n50" />
+              <span className="sticky top-0 start-0 z-20 h-7 bg-glaze-n50" />
               {COLS.map((name, col) => (
                 <span
                   key={name}
                   role="columnheader"
                   className={cn(
-                    'sticky top-0 z-10 flex h-7 items-center justify-center border-l border-glaze-n100 text-xs',
+                    'sticky top-0 z-10 flex h-7 items-center justify-center border-s border-glaze-n100 text-xs',
                     col === active.col ? 'bg-glaze-accent-100 font-medium text-glaze-accent-700' : 'bg-glaze-n50 text-glaze-n600',
                   )}
                 >
@@ -373,7 +374,7 @@ export function WorkspaceSpreadsheetBlock({
                   <span
                     role="rowheader"
                     className={cn(
-                      'sticky left-0 z-10 flex items-center justify-center border-t border-glaze-n100 text-xs',
+                      'sticky start-0 z-10 flex items-center justify-center border-t border-glaze-n100 text-xs',
                       row === active.row ? 'bg-glaze-accent-100 font-medium text-glaze-accent-700' : 'bg-glaze-n50 text-glaze-n600',
                     )}
                   >
@@ -407,7 +408,7 @@ export function WorkspaceSpreadsheetBlock({
                           if (!inRange(col, row)) select({ col, row })
                         }}
                         className={cn(
-                          'relative flex h-9 cursor-cell items-center border-t border-l border-glaze-n50 px-2.5 whitespace-nowrap select-none',
+                          'relative flex h-9 cursor-cell items-center border-t border-s border-glaze-n50 px-2.5 whitespace-nowrap select-none',
                           col > 0 && (typeof value === 'number' || row === 1) && 'justify-end',
                           (row === 1 || hue) && 'font-semibold',
                           isTotal && !mark && 'border-transparent bg-glaze-inverse font-semibold text-glaze-on-inverse',
@@ -422,6 +423,7 @@ export function WorkspaceSpreadsheetBlock({
                         )}
                         {isActive && draft !== null ? (
                           <input
+                            dir="auto"
                             autoFocus
                             aria-label={address}
                             value={draft}
@@ -431,7 +433,7 @@ export function WorkspaceSpreadsheetBlock({
                             className="absolute inset-0.5 min-w-0 bg-glaze-n0 px-2 text-glaze-n900 outline-none"
                           />
                         ) : (
-                          show(value)
+                          <bdi dir={typeof value === 'number' ? 'ltr' : 'auto'}>{show(value)}</bdi>
                         )}
                       </div>
                     )

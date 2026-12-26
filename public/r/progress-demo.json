@@ -31,7 +31,7 @@
       "path": "examples/progress/dynamic-and-indeterminate.tsx",
       "type": "registry:component",
       "target": "components/examples/progress/dynamic-and-indeterminate.tsx",
-      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress'\n\nexport function Example() {\n  const [val, setVal] = React.useState(64)\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <Progress value={val} size=\"lg\">\n        <ProgressLabel>Upload progress</ProgressLabel>\n        <ProgressValue />\n      </Progress>\n      <Progress value={null} size=\"sm\">\n        <ProgressLabel>Connecting to remote node…</ProgressLabel>\n      </Progress>\n      <Button size=\"sm\" onClick={() => setVal((v) => Math.min(100, v + 15))}>+15%</Button>\n    </div>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { Button } from '@/components/ui/button'\nimport { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress'\n\nexport function Example() {\n  const [val, setVal] = React.useState(64)\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <Progress value={val} size=\"lg\">\n        <ProgressLabel>Upload progress</ProgressLabel>\n        <ProgressValue />\n      </Progress>\n      <Progress value={null} size=\"sm\">\n        <ProgressLabel>Connecting to remote node…</ProgressLabel>\n      </Progress>\n      <Button size=\"sm\" onClick={() => setVal((v) => Math.min(100, v + 15))}><bdi dir=\"ltr\">+15%</bdi></Button>\n    </div>\n  )\n}\n"
     },
     {
       "path": "examples/progress/ring-custom-and-tile.tsx",

@@ -33,7 +33,7 @@ function DrawerListDetailDemo() {
           key={node.id}
           type="button"
           onClick={() => setActive(node)}
-          className="flex cursor-pointer items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3 text-left transition-colors hover:bg-glaze-n150"
+          className="flex cursor-pointer items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3 text-start transition-colors hover:bg-glaze-n150"
         >
           <div className="flex flex-col">
             <span className="text-sm font-semibold text-glaze-n900">{node.name}</span>

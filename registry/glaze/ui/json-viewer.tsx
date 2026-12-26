@@ -178,6 +178,7 @@ export function JsonViewer({
   return (
     <div
       data-slot="json-viewer"
+      dir="ltr"
       data-surface={surface}
       className={cn(
         'w-full overflow-x-auto rounded-item p-3 font-glaze-mono text-xs leading-relaxed',

@@ -420,7 +420,7 @@ export function MailDeskPage() {
                         </button>
                       )}
                     </div>
-                    <ScrollArea className="min-h-0 flex-1 pr-1">
+                    <ScrollArea className="min-h-0 flex-1 pe-1">
                       <div className="flex flex-col gap-1.5">
                         {filtered.map((m) => {
                           const isSelected = activeMail?.id === m.id
@@ -438,7 +438,7 @@ export function MailDeskPage() {
                                 )
                               }}
                               className={cn(
-                                'flex w-full cursor-pointer flex-col gap-1.5 rounded-control border-0 p-3.5 text-left transition-colors',
+                                'flex w-full cursor-pointer flex-col gap-1.5 rounded-control border-0 p-3.5 text-start transition-colors',
                                 isSelected ? 'bg-glaze-accent-50' : 'bg-transparent hover:bg-glaze-n25',
                               )}
                             >
@@ -485,7 +485,7 @@ export function MailDeskPage() {
                           className="self-start md:hidden"
                           onClick={() => setReading(false)}
                         >
-                          <CaretLeftIcon size={14} weight="bold" />
+                          <CaretLeftIcon className="rtl:-scale-x-100" size={14} weight="bold" />
                           <span>返回</span>
                         </Button>
                         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-glaze-n150 pb-4">
@@ -561,7 +561,7 @@ export function MailDeskPage() {
                           </div>
                         </div>
 
-                        <ScrollArea className="min-h-0 flex-1 pr-2">
+                        <ScrollArea className="min-h-0 flex-1 pe-2">
                           <div className="rounded-inner bg-glaze-n25 p-5 text-sm whitespace-pre-line text-glaze-n900">
                             {activeMail.body}
                           </div>

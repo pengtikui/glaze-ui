@@ -147,7 +147,7 @@ export function PnlCalendarCard({
           className="shrink-0 rounded-full px-3 py-1 font-glaze-mono text-sm font-semibold whitespace-nowrap tabular-nums"
           style={{ backgroundColor: totalColors.pillBg, color: totalColors.ink }}
         >
-          {totalPnl}
+          <bdi dir="ltr">{totalPnl}</bdi>
         </span>
       </div>
 
@@ -204,7 +204,7 @@ export function PnlCalendarCard({
                   className="max-w-full truncate font-glaze-mono text-2xs leading-none font-medium tabular-nums"
                   style={{ color: valueColor }}
                 >
-                  {item.pnl === 0 ? '—' : formatCompactPnl(item.pnl)}
+                  <bdi dir="ltr">{item.pnl === 0 ? '—' : formatCompactPnl(item.pnl)}</bdi>
                 </span>
               </button>
             )
@@ -225,7 +225,7 @@ export function PnlCalendarCard({
               className="shrink-0 rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium tabular-nums"
               style={{ backgroundColor: selectedColors.pillBg, color: selectedColors.ink }}
             >
-              {selectedDay.label ?? formatFullPnl(selectedDay.pnl)}
+              <bdi dir="ltr">{selectedDay.label ?? formatFullPnl(selectedDay.pnl)}</bdi>
             </span>
           </div>
 

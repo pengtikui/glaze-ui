@@ -104,7 +104,7 @@ export function LandingPage() {
               </Button>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ms-auto flex items-center gap-2">
             <Button variant="ghost" className="hidden sm:inline-flex">
               登录
             </Button>
@@ -144,7 +144,7 @@ export function LandingPage() {
               <div className="flex flex-wrap gap-2.5">
                 <Button size="lg" onClick={() => setTrialOpen(true)}>
                   免费试用
-                  <ArrowRightIcon size={16} weight="bold" />
+                  <ArrowRightIcon className="rtl:-scale-x-100" size={16} weight="bold" />
                 </Button>
                 <Button size="lg" variant="soft" nativeButton={false} render={<a href="#pricing" />}>
                   查看价格

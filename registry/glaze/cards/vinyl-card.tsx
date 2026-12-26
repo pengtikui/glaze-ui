@@ -39,7 +39,7 @@ export function VinylCard({
     <Tile size={size} tone={tone} data-slot="vinyl-card" className={cn('justify-end', className)} {...props}>
       <div
         aria-hidden
-        className="glaze-on-dark absolute -top-14 -right-14 size-60 animate-[spin_5s_linear_infinite] rounded-full bg-glaze-ink motion-reduce:animate-none"
+        className="glaze-on-dark absolute -top-14 -end-14 size-60 animate-[spin_5s_linear_infinite] rounded-full bg-glaze-ink motion-reduce:animate-none"
         style={{
           animationPlayState: playing ? 'running' : 'paused',
           backgroundImage:
@@ -51,7 +51,7 @@ export function VinylCard({
       </div>
 
       <div className="relative flex items-end justify-between gap-3">
-        <div className="flex min-w-0 flex-col rounded-control bg-(--tile-bg) py-1 pr-3">
+        <div className="flex min-w-0 flex-col rounded-control bg-(--tile-bg) py-1 pe-3">
           <span className="truncate text-lg font-semibold">{title}</span>
           <span className="truncate text-sm text-(--tile-soft)">{artist}</span>
         </div>

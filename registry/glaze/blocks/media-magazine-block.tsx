@@ -156,11 +156,11 @@ export function MediaMagazineBlock({
     >
       <header className="flex items-end justify-between gap-4 border-b-4 border-glaze-n900 pb-3">
         <h2 className="m-0 font-glaze-display text-5xl font-bold tracking-tight sm:text-6xl">{title}</h2>
-        <span className="pb-1 text-right text-sm text-glaze-n600">{issue}</span>
+        <span className="pb-1 text-end text-sm text-glaze-n600">{issue}</span>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        <article className="flex flex-col gap-6 py-8 lg:col-span-8 lg:border-r lg:border-glaze-n300 lg:pr-10">
+        <article className="flex flex-col gap-6 py-8 lg:col-span-8 lg:border-e lg:border-glaze-n300 lg:pe-10">
           <h3 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             <a href={lead.href} className={HEADLINE_LINK}>
               {lead.title}
@@ -180,7 +180,7 @@ export function MediaMagazineBlock({
           </div>
         </article>
 
-        <aside className="border-t border-glaze-n300 py-8 lg:col-span-4 lg:border-0 lg:pl-10">
+        <aside className="border-t border-glaze-n300 py-8 lg:col-span-4 lg:border-0 lg:ps-10">
           <h3 className="m-0 text-base font-semibold">本周读得最多</h3>
           <ol className="m-0 flex list-none flex-col p-0">
             {popular.map((item, index) => (
@@ -229,7 +229,7 @@ export function MediaMagazineBlock({
         {shown.map((story) => (
           <article
             key={story.title}
-            className="flex flex-col gap-3 border-b border-glaze-n300 py-6 sm:px-5 sm:odd:border-r sm:odd:pl-0 lg:border-r lg:border-b-0 lg:odd:pl-5 lg:first:pl-0 lg:nth-[4n]:border-r-0"
+            className="flex flex-col gap-3 border-b border-glaze-n300 py-6 sm:px-5 sm:odd:border-e sm:odd:ps-0 lg:border-e lg:border-b-0 lg:odd:ps-5 lg:first:ps-0 lg:nth-[4n]:border-e-0"
           >
             {story.picture && (
               <AspectRatio ratio={4 / 3}>

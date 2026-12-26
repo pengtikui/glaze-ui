@@ -310,7 +310,7 @@ export function AiChatWorkbenchBlock({
                       placeholder="描述要改的地方…"
                     />
                     <AiPromptInputToolbar>
-                      <AiPromptInputSubmit className="ml-auto" disabled={!input.trim()} />
+                      <AiPromptInputSubmit className="ms-auto" disabled={!input.trim()} />
                     </AiPromptInputToolbar>
                   </AiPromptInput>
                 </div>
@@ -344,7 +344,7 @@ export function AiChatWorkbenchBlock({
                           <div className="mt-2 font-glaze-display text-3xl leading-9 font-bold tracking-tight tabular-nums">
                             54.2k
                           </div>
-                          <div className="mt-1 text-xs leading-4 font-medium text-glaze-mint-700">+18% 环比</div>
+                          <div className="mt-1 text-xs leading-4 font-medium text-glaze-mint-700"><bdi dir="ltr">+18% 环比</bdi></div>
                         </div>
                       </div>
                     </div>

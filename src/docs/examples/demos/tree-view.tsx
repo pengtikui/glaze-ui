@@ -82,7 +82,7 @@ function TreeViewControlledDemo() {
                 <TreeViewItem value="svc/gateway">
                   <TreeViewItemTrigger icon={<ShieldCheckIcon size={15} weight="duotone" className="text-glaze-mint-700" />}>
                     <span>api-gateway</span>
-                    <HueTag hue="mint" size="xs" className="ml-auto">健康</HueTag>
+                    <HueTag hue="mint" size="xs" className="ms-auto">健康</HueTag>
                   </TreeViewItemTrigger>
                 </TreeViewItem>
               </TreeViewItemContent>
@@ -236,7 +236,7 @@ export function Example() {
                 <TreeViewItem value="svc/gateway">
                   <TreeViewItemTrigger icon={<ShieldCheckIcon size={15} />}>
                     <span>api-gateway</span>
-                    <HueTag hue="mint" size="xs" className="ml-auto">健康</HueTag>
+                    <HueTag hue="mint" size="xs" className="ms-auto">健康</HueTag>
                   </TreeViewItemTrigger>
                 </TreeViewItem>
               </TreeViewItemContent>

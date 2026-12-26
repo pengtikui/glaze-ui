@@ -70,6 +70,7 @@ export function KeypadCard({
           {state === 'open' ? '已开门' : state === 'wrong' ? '密码不对' : name}
         </span>
         <span
+          dir="ltr"
           role="img"
           aria-label={`已输入 ${code.length} 位，共 ${length} 位`}
           className={cn('flex gap-3.5', state === 'wrong' && 'animate-[glaze-blink_0.3s_ease_2] text-glaze-coral-500')}
@@ -79,7 +80,7 @@ export function KeypadCard({
           ))}
         </span>
       </div>
-      <div className="grid w-full max-w-56 grid-cols-3 justify-items-center gap-3">
+      <div dir="ltr" className="grid w-full max-w-56 grid-cols-3 justify-items-center gap-3">
         {KEYS.map((digit) => (
           <button key={digit} type="button" className={key} onClick={() => press(digit)}>
             {digit}

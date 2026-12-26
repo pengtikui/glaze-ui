@@ -40,7 +40,7 @@ export function AccordionTrigger({
       <BaseAccordion.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          'group flex flex-1 cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-semibold text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
+          'group flex flex-1 cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-start text-sm font-semibold text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-inset',
           className,
         )}
         {...props}

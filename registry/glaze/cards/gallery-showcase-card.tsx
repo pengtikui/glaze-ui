@@ -207,7 +207,7 @@ export function GalleryShowcaseCard({
                 <button
                   type="button"
                   onClick={() => onSelect?.(shot)}
-                  className="group relative h-24 w-full cursor-pointer overflow-hidden rounded-inner text-left glaze-focus"
+                  className="group relative h-24 w-full cursor-pointer overflow-hidden rounded-inner text-start glaze-focus"
                   style={{
                     background: shot.imageSrc
                       ? undefined
@@ -284,7 +284,7 @@ export function GalleryShowcaseCard({
               key={al.id}
               type="button"
               onClick={() => onSelect?.(al)}
-              className="flex cursor-pointer flex-col justify-end overflow-hidden rounded-overlay p-4 text-left transition-transform duration-200 hover:-translate-y-0.5 glaze-focus"
+              className="flex cursor-pointer flex-col justify-end overflow-hidden rounded-overlay p-4 text-start transition-transform duration-200 hover:-translate-y-0.5 glaze-focus"
               style={{
                 backgroundColor: HUE_PALETTES[al.hue][100],
                 color: HUE_PALETTES[al.hue][900],

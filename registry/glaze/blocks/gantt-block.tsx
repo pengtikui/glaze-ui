@@ -659,7 +659,7 @@ export function GanttBlock({
                 <ArrowCounterClockwiseIcon size={15} weight="bold" />
               </Button>
             )}
-            <ButtonGroup aria-label="时间范围">
+            <ButtonGroup dir="ltr" aria-label="时间范围">
               <Button
                 size="sm"
                 variant="secondary"
@@ -701,7 +701,9 @@ export function GanttBlock({
           {message}
         </span>
 
+        {/* Dates, sticky columns, dependency paths, dragging and scrollLeft share a left-to-right time axis. */}
         <div
+          dir="ltr"
           ref={scrollerRef}
           data-slot="gantt-scroller"
           role="region"
@@ -829,9 +831,10 @@ export function GanttBlock({
                         )}
                         <button
                           type="button"
+                          dir="auto"
                           onClick={() => scrollToDay(toDay(task.start) + getDuration(task) / 2)}
                           className={cn(
-                            'min-w-0 cursor-pointer truncate rounded-item text-left text-sm text-glaze-n900 glaze-focus',
+                            'min-w-0 cursor-pointer truncate rounded-item text-start text-sm text-glaze-n900 glaze-focus',
                             isGroup && 'font-medium',
                           )}
                         >
@@ -854,7 +857,7 @@ export function GanttBlock({
                               <AvatarFallback>{task.assignee.name.slice(0, 1)}</AvatarFallback>
                             </Avatar>
                           )}
-                          <span className="min-w-9 text-right text-xs text-glaze-n600 tabular-nums">
+                          <span className="min-w-9 text-end text-xs text-glaze-n600 tabular-nums">
                             {isMilestone ? '里程碑' : `${getDuration(task)} 天`}
                           </span>
                         </span>
@@ -895,7 +898,7 @@ export function GanttBlock({
                                   ? 'top-1/2 left-1/2 size-4 -translate-1/2 rotate-45 rounded-thumb'
                                   : isGroup
                                     ? 'inset-x-0 top-1/2 h-2 -translate-y-1/2 overflow-hidden rounded-full'
-                                    : 'inset-x-0 top-1/2 h-7 -translate-y-1/2 overflow-clip rounded-item text-left',
+                                    : 'inset-x-0 top-1/2 h-7 -translate-y-1/2 overflow-clip rounded-item text-start',
                                 dragging && !isMilestone && !isGroup && 'shadow-glaze-overlay',
                                 blocked && 'ring-2 ring-glaze-coral-500',
                               )}

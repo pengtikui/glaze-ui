@@ -161,7 +161,9 @@ export function SortableList<T>({
         event.preventDefault()
         const order = latest.current.map(itemToStringValue)
         const from = order.indexOf(id)
-        const to = from + STEPS[event.key]
+        const horizontal = event.key === 'ArrowLeft' || event.key === 'ArrowRight'
+        const reverse = horizontal && event.currentTarget.matches(':dir(rtl)')
+        const to = from + (reverse ? -STEPS[event.key] : STEPS[event.key])
         if (to < 0 || to >= order.length) return
         order.splice(to, 0, ...order.splice(from, 1))
         if (reorder(order, createChangeEventDetails('keyboard', event))) {
@@ -266,7 +268,7 @@ export function SortableListItem({
         className={cn(
           'flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-2.5 text-sm text-glaze-n900 outline-none transition-shadow duration-150 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
           !hasHandle && !disabled && 'cursor-grab active:cursor-grabbing',
-          hasHandle && 'pl-2',
+          hasHandle && 'ps-2',
           'data-dragging:bg-glaze-n0 data-dragging:shadow-glaze-overlay data-dragging:ring-2 data-dragging:ring-glaze-accent-300',
           className,
         )}

@@ -47,7 +47,7 @@ export function PostcardCard({
   return (
     <Tile size={size} tone={tone} data-slot="postcard-card" className={cn('flex-row justify-start gap-4 p-3', className)} {...props}>
       <img src={picture} alt={alt} className="w-2/5 shrink-0 rounded-inner object-cover" />
-      <div className="relative flex min-w-0 flex-1 flex-col justify-between gap-3 py-2 pr-2">
+      <div className="relative flex min-w-0 flex-1 flex-col justify-between gap-3 py-2 pe-2">
         <svg viewBox="0 0 56 68" aria-hidden className="h-17 self-end">
           <rect width="56" height="68" fill={theme.track} />
           <image href={stamp} x="6" y="6" width="44" height="56" preserveAspectRatio="xMidYMid slice" />
@@ -56,7 +56,7 @@ export function PostcardCard({
             <circle key={`${x}-${y}`} cx={x} cy={y} r="2.2" fill={theme.bg} />
           ))}
         </svg>
-        <svg viewBox="0 0 140 70" aria-hidden className="absolute top-4 right-8 h-16 -rotate-12" fill="none" stroke={theme.soft}>
+        <svg viewBox="0 0 140 70" aria-hidden className="absolute top-4 end-8 h-16 -rotate-12" fill="none" stroke={theme.soft}>
           <circle cx="35" cy="35" r="31" strokeWidth="1.5" />
           <circle cx="35" cy="35" r="20" strokeWidth="1" />
           <path d="M70 22q8-6 16 0t16 0t16 0t16 0M71 34q8-6 16 0t16 0t16 0t16 0M70 46q8-6 16 0t16 0t16 0t16 0" strokeWidth="1.5" />

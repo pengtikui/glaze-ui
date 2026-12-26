@@ -173,7 +173,7 @@ export function LifeWorkoutSessionBlock({
                 aria-pressed={item.id === active.id}
                 onClick={() => setActiveId(item.id)}
                 className={cn(
-                  'flex cursor-pointer items-center gap-3 rounded-item p-3 text-left outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                  'flex cursor-pointer items-center gap-3 rounded-item p-3 text-start outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                   item.id === active.id && 'bg-glaze-n25',
                 )}
               >
@@ -223,7 +223,7 @@ export function LifeWorkoutSessionBlock({
             <li
               key={index}
               className={cn(
-                'grid grid-cols-[1rem_1fr_1fr_auto] items-center gap-1 rounded-item bg-glaze-n25 p-2 pl-3 sm:gap-2 sm:pl-4 transition-colors',
+                'grid grid-cols-[1rem_1fr_1fr_auto] items-center gap-1 rounded-item bg-glaze-n25 p-2 ps-3 sm:gap-2 sm:ps-4 transition-colors',
                 set.done && 'bg-glaze-mint-100',
               )}
             >

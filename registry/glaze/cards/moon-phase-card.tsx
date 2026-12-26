@@ -48,7 +48,7 @@ export function MoonPhaseCard({ phase, rise, set, size = 's', tone = 'ink', clas
         viewBox="0 0 100 100"
         role="img"
         aria-label={`${name}，照亮 ${lit}%`}
-        className="absolute top-5 right-5 size-32"
+        className="absolute top-5 end-5 size-32"
       >
         <circle cx="50" cy="50" r="50" fill={alpha(theme.ink, 12)} />
         <clipPath id={clip}>

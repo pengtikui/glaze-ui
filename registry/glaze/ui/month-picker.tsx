@@ -23,7 +23,7 @@ const MONTH: DateUnit = {
     years: 1,
     pageStart: startOfYear,
     add: addMonths,
-    label: (date, locale) => format(date, 'LLL', { locale }),
+    label: (date, locale) => <bdi>{format(date, 'LLL', { locale })}</bdi>,
   },
 }
 
