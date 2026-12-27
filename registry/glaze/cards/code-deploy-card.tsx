@@ -45,7 +45,7 @@ export function CodeDeployCard({
         <StatusPill status={status} size="sm">{statusLabel}</StatusPill>
       </div>
       <div
-        className="flex items-center justify-between gap-2 rounded-inner px-4 py-3 text-xs"
+        className="flex flex-wrap items-center justify-between gap-2 rounded-inner px-4 py-3 text-xs"
         style={{
           backgroundColor: theme.dark
             ? alpha(theme.ink, 10)

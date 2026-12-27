@@ -508,13 +508,13 @@ function ResizableSnapDemo() {
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-tile bg-glaze-n0 px-4 py-2.5">
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {breakpoints.map((bp) => {
             const active = bp.label === currentBp.label
             return (
               <span
                 key={bp.label}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
                   active
                     ? 'bg-glaze-accent-100 text-glaze-accent-900'
                     : 'bg-glaze-n25 text-glaze-n600'
@@ -647,7 +647,7 @@ function ResizablePersistenceDemo() {
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-tile bg-glaze-n0 px-4 py-2.5">
-        <span className="font-glaze-mono text-xs text-glaze-n700">
+        <span dir="ltr" className="min-w-0 font-glaze-mono text-xs wrap-anywhere text-glaze-n700">
           localStorage: {JSON.stringify(
             Object.fromEntries(
               Object.entries(snapshot).map(([k, v]) => [k, Math.round(v)]),

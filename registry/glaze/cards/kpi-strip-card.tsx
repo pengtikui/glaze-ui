@@ -29,9 +29,9 @@ export function KpiStripCard({
               <StatusPill status={m.status} showDot={false} size="sm">{m.delta}</StatusPill>
             </div>
             <div className="mt-2 font-glaze-display text-3xl leading-none font-bold tracking-tight text-(--tile-ink)">
-              {m.value}
+              <bdi>{m.value}</bdi>
             </div>
-            {m.sub && <div className="mt-1.5 text-xs text-(--tile-soft)">{m.sub}</div>}
+            {m.sub && <div className="mt-1.5 text-xs text-(--tile-soft)"><bdi>{m.sub}</bdi></div>}
           </div>
         ))}
       </div>

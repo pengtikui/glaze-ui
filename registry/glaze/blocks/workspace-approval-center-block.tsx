@@ -447,8 +447,8 @@ export function WorkspaceApprovalCenterBlock({
             const isChecked = selectedIds.has(item.id)
             return (
               <div key={item.id} className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-2 px-1">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                  <div className="flex flex-wrap items-center gap-2">
                     {item.state === 'pending' && (
                       <Checkbox
                         aria-label={`选择 ${item.title}`}
@@ -461,7 +461,7 @@ export function WorkspaceApprovalCenterBlock({
                     </span>
                     <span className="text-xs text-glaze-n600">· {item.project}</span>
                   </div>
-                  <Button size="sm" variant="ghost" onClick={() => openInspector(item)}>
+                  <Button size="sm" variant="ghost" className="ms-auto" onClick={() => openInspector(item)}>
                     <EyeIcon size={14} weight="bold" />
                     <span>查看详情</span>
                   </Button>

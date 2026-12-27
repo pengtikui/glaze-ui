@@ -97,13 +97,13 @@ export function Example() {
             </TabsTrigger>
           </TabsList>
           <TabsContent value="activity" className="rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
-            14 个边缘节点在线，平均心跳延迟 11ms。
+            <bdi>14 个边缘节点在线，平均心跳延迟 11ms。</bdi>
           </TabsContent>
           <TabsContent value="alerts" className="rounded-inner bg-glaze-n25 p-4 text-sm text-glaze-n700">
-            3 条未确认告警待处理（NAS 卷水位与证书续期提醒）。
+            <bdi>3 条未确认告警待处理（NAS 卷水位与证书续期提醒）。</bdi>
           </TabsContent>
           <TabsContent value="terminal" className="rounded-inner bg-glaze-n25 p-4 font-glaze-mono text-xs text-glaze-n900">
-            $ kubectl get nodes --context prod-shanghai
+            <bdi dir="ltr">$ kubectl get nodes --context prod-shanghai</bdi>
           </TabsContent>
         </Tabs>
       ),

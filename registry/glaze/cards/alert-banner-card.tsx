@@ -38,10 +38,10 @@ export function AlertBannerCard({
     <Tile
       size={size}
       tone={tone}
-      className={cn('flex-row items-center gap-5 sm:gap-6 px-7', className)}
+      className={cn('flex-row flex-wrap items-center gap-5 px-7 sm:gap-6', className)}
      data-slot="alert-banner-card" {...props}>
       <FeatureIcon hue={iconHue} surface="solid" size="2xl">{icon ?? <TriangleAlertIcon />}</FeatureIcon>
-      <span className="flex-1 min-w-0 flex flex-col gap-1.5">
+      <span className="flex min-w-0 flex-1 basis-40 flex-col gap-1.5 wrap-anywhere">
         <span className="font-glaze-display text-xl leading-7 font-semibold">
           {title}
         </span>

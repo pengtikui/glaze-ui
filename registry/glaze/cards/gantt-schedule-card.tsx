@@ -47,7 +47,7 @@ export function GanttScheduleCard({
             </div>
             <div className="relative h-8 flex-1 overflow-hidden rounded-full bg-glaze-n25">
               <div
-                className="absolute top-1 bottom-1 flex items-center overflow-hidden rounded-full px-3 text-xs font-medium"
+                className="@container absolute top-1 bottom-1 flex items-center overflow-hidden rounded-full text-xs font-medium"
                 style={{
                   insetInlineStart: `${lane.startPct}%`,
                   width: `${lane.widthPct}%`,
@@ -55,7 +55,7 @@ export function GanttScheduleCard({
                   color: HUE_PALETTES[lane.hue][700],
                 }}
               >
-                <span className="truncate">{lane.name}</span>
+                <span className="hidden truncate px-3 @min-[4rem]:block">{lane.name}</span>
               </div>
             </div>
           </div>

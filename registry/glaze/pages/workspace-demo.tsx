@@ -194,23 +194,21 @@ export function WorkspaceDemoPage() {
             订单中心 2.0 迭代
           </h1>
           <p className="m-0 text-base text-glaze-n700">
-            {tasks.length} 项任务 · 6 个工作日后发版
+            <bdi>{tasks.length} 项任务 · 6 个工作日后发版</bdi>
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="max-w-full overflow-x-auto">
-            <SegmentedControl
-              size="sm"
-              value={view}
-              onValueChange={setView}
-              options={[
-                { value: 'overview', label: '项目总览', icon: <SquaresFourIcon size={14} weight="duotone" /> },
-                { value: 'approvals', label: '审批与入门', icon: <CheckSquareOffsetIcon size={14} weight="duotone" /> },
-                { value: 'files', label: '文件与评审', icon: <FolderOpenIcon size={14} weight="duotone" /> },
-              ]}
-            />
-          </div>
+        <div className="flex max-w-full flex-wrap items-center gap-3">
+          <SegmentedControl
+            size="sm"
+            value={view}
+            onValueChange={setView}
+            options={[
+              { value: 'overview', label: '项目总览', icon: <SquaresFourIcon size={14} weight="duotone" /> },
+              { value: 'approvals', label: '审批与入门', icon: <CheckSquareOffsetIcon size={14} weight="duotone" /> },
+              { value: 'files', label: '文件与评审', icon: <FolderOpenIcon size={14} weight="duotone" /> },
+            ]}
+          />
 
           <div className="w-45">
             <Select

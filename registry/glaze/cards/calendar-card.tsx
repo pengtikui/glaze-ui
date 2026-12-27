@@ -65,7 +65,7 @@ export function CalendarCard({
   const accent = TONE_TO_ACCENT[tone] ?? 'periwinkle'
 
   return (
-    <Tile size={size} tone={tone} className={cn('justify-between gap-2 py-5 px-6', className)} data-slot="calendar-card" {...tileProps}>
+    <Tile size={size} tone={tone} className={cn('justify-between gap-2 px-4 py-5 sm:px-6', className)} data-slot="calendar-card" {...tileProps}>
       <div className="flex items-center justify-between gap-2">
         <span className="font-glaze-display text-base font-semibold">
           {title}

@@ -40,7 +40,7 @@ export function PhaseTimelineCard({
     <Tile size={size} tone={tone} className={cn('justify-start gap-7', className)} data-slot="phase-timeline-card" {...props}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="font-glaze-display text-xl font-semibold">
-          {title}
+          <bdi>{title}</bdi>
         </span>
         {subtitle && (
           <span className="text-sm" style={{ color: theme.soft }}>
@@ -50,7 +50,7 @@ export function PhaseTimelineCard({
       </div>
 
       <div
-        className="relative grid"
+        className="@container relative grid"
         style={{ gridTemplateColumns: `repeat(${phases.length}, minmax(0, 1fr))` }}
       >
         {/* Background track */}
@@ -93,9 +93,9 @@ export function PhaseTimelineCard({
                   boxShadow: isCur ? `0 0 0 6px ${alpha(theme.accent, 25)}` : 'none',
                 }}
               />
-              <span className="flex flex-col gap-0.5">
+              <span className="flex flex-col gap-0.5 px-0.5 wrap-anywhere">
                 <span
-                  className="text-sm"
+                  className="text-xs hyphens-auto @xs:text-sm"
                   style={{ fontWeight: isCur ? 700 : 500 }}
                 >
                   {p.name}

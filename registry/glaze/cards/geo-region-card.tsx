@@ -94,7 +94,7 @@ export function GeoRegionCard({
       className={cn('justify-start gap-3.5', className)}
       {...props}
     >
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="truncate text-sm font-medium" style={{ color: theme.soft }}>
             {title}
@@ -150,7 +150,7 @@ export function GeoRegionCard({
               )}
               style={{ backgroundColor: isSelected ? selectedBg : undefined }}
             >
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
                     className="w-10 shrink-0 rounded-icon py-0.5 text-center font-glaze-mono text-2xs font-medium tracking-wide uppercase"

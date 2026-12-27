@@ -68,7 +68,7 @@ export function NpsScoreCard({
       className={cn('justify-between gap-3', className)}
       {...props}
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="truncate text-sm font-medium" style={{ color: theme.soft }}>
             {title}

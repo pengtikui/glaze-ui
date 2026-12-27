@@ -91,8 +91,8 @@ export function ApprovalRequestCard({
       className={cn('justify-between gap-3', className)}
       {...props}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1 basis-32">
           <div className="flex flex-wrap items-center gap-2">
             {category && (
               <HueTag hue={requester.hue} size="xs">
@@ -112,7 +112,7 @@ export function ApprovalRequestCard({
         </div>
 
         {(amountOrMeta || submittedAt) && (
-          <div className="flex shrink-0 flex-col items-end gap-0.5 text-end">
+          <div className="ms-auto flex shrink-0 flex-col items-end gap-0.5 text-end">
             {amountOrMeta && (
               <span className="font-glaze-display text-xl leading-6 font-semibold whitespace-nowrap tabular-nums">
                 {amountOrMeta}

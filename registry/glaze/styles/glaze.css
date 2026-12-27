@@ -665,7 +665,7 @@ body {
 
   @media (max-width: 639px) {
     .glaze-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       grid-auto-rows: auto;
     }
     .glaze-size-w,
@@ -684,7 +684,7 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 }
 .glaze-grid-cols-1 {
-  grid-template-columns: 1fr !important;
+  grid-template-columns: minmax(0, 1fr) !important;
   grid-auto-rows: minmax(160px, auto) !important;
 }
 .glaze-grid-cols-1 .glaze-size-w,

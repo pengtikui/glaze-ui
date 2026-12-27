@@ -4,7 +4,7 @@ import { cn } from 'cn'
 
 export function Tabs({ className, ...props }: React.ComponentProps<typeof BaseTabs.Root>) {
   return (
-    <BaseTabs.Root data-slot="tabs" className={cn('flex flex-col gap-4', className)} {...props} />
+    <BaseTabs.Root data-slot="tabs" className={cn('flex min-w-0 flex-col gap-4', className)} {...props} />
   )
 }
 
@@ -18,7 +18,7 @@ export function TabsList({
     <BaseTabs.List
       data-slot="tabs-list"
       className={cn(
-        'relative isolate inline-flex w-fit items-center gap-1 rounded-full bg-glaze-n50 p-1',
+        'relative isolate inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-tile bg-glaze-n50 p-1',
         className,
       )}
       {...props}
@@ -53,7 +53,7 @@ export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof
     <BaseTabs.Tab
       data-slot="tabs-trigger"
       className={cn(
-        'glaze-hit-area relative z-10 inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium whitespace-nowrap select-none outline-none',
+        'glaze-hit-area relative z-10 inline-flex h-8 grow cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium whitespace-nowrap select-none outline-none',
         'transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         'text-glaze-n700 hover:text-glaze-n900 data-active:text-glaze-n900',
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
