@@ -37,8 +37,8 @@ function Side({ side, won, lost }: { side?: BracketSide; won: boolean; lost: boo
       style={won && palette ? { backgroundColor: palette[300], color: palette[900] } : undefined}
     >
       <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: palette?.[500] ?? 'var(--tile-track)' }} />
-      <span className={cn('min-w-0 flex-1 truncate', won && 'font-semibold', (lost || !side) && 'opacity-55')}>{side?.name ?? '待定'}</span>
-      <span className={cn('tabular-nums', won ? 'font-semibold' : 'opacity-55')}>{side?.score}</span>
+      <span className={cn('min-w-0 flex-1 truncate', won && 'font-semibold', (lost || !side) && 'opacity-85')}>{side?.name ?? '待定'}</span>
+      <span className={cn('tabular-nums', won ? 'font-semibold' : 'opacity-85')}>{side?.score}</span>
     </span>
   )
 }

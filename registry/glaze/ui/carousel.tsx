@@ -416,11 +416,11 @@ export function CarouselIndicator({
       aria-label={`第 ${value + 1} 张`}
       aria-current={active ? 'true' : undefined}
       className={cn(
-        'glaze-hit-area shrink-0 cursor-pointer rounded-full bg-clip-content p-1.5 outline-none [--glaze-hit-size:32px]',
+        'glaze-hit-area shrink-0 cursor-pointer rounded-full bg-clip-content p-2 outline-none [--glaze-hit-size:32px]',
         'transition-[width,height,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
-        active && orientation === 'horizontal' ? 'w-8' : 'w-5',
-        active && orientation === 'vertical' ? 'h-8' : 'h-5',
+        active && orientation === 'horizontal' ? 'w-8' : 'w-6',
+        active && orientation === 'vertical' ? 'h-8' : 'h-6',
         active
           ? 'bg-[color:var(--tile-accent,var(--glaze-accent-500))]'
           : 'bg-[color:var(--tile-track,var(--glaze-n300))]',

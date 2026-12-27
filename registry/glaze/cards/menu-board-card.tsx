@@ -52,10 +52,10 @@ export function MenuBoardCard({
       <div className="grid flex-1 gap-x-10 gap-y-8 p-8 sm:grid-cols-2 lg:grid-cols-3">
         {sections.map((section) => (
           <section key={section.name} className="flex flex-col gap-3">
-            <h3 className="m-0 border-b-2 border-(--tile-accent) pb-2 text-2xl font-semibold">{section.name}</h3>
+            <h2 className="m-0 border-b-2 border-(--tile-accent) pb-2 text-2xl font-semibold">{section.name}</h2>
             <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
               {section.items.map((item) => (
-                <li key={item.name} className={cn('flex items-baseline gap-2 text-base', item.soldOut && 'opacity-45')}>
+                <li key={item.name} className={cn('flex items-baseline gap-2 text-base', item.soldOut && 'opacity-85')}>
                   <span className={cn('flex items-center gap-1.5', item.soldOut && 'line-through')}>
                     {item.name}
                     {item.spicy && <FireIcon size={16} weight="fill" className="text-glaze-coral-300" aria-label="辣" />}

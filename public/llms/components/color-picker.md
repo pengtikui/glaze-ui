@@ -175,7 +175,7 @@ export function Example() {
           {ratio.toFixed(1)}
         </StatusPill>
       </div>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <ColorPicker value={text} onValueChange={setText}>
           <ColorPickerTrigger aria-label="Text color" />
           <ColorPickerContent />

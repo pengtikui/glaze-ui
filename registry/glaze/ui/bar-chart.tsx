@@ -331,11 +331,13 @@ export function BarChart({
       config={mergedConfig}
       tone={tone}
       a11ySummary={a11ySummary}
+      onPointActivate={interaction.activatePoint}
       className={cn('aspect-auto', showLegend ? 'h-63' : 'h-55', className)}
       {...props}
     >
       <RechartsBarChart
         data={visibleData}
+        accessibilityLayer={false}
         syncId={syncId}
         stackOffset={stacked === 'percent' ? 'expand' : stacked === 'sign' ? 'sign' : undefined}
         {...interaction.handlers}

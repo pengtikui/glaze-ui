@@ -132,7 +132,7 @@ export function StockTerminalPage() {
   }
 
   return (
-    <div className="glaze-accent-sky min-h-screen bg-glaze-canvas text-glaze-n900">
+    <main className="glaze-accent-sky min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
@@ -201,7 +201,7 @@ export function StockTerminalPage() {
               </span>
               <span
                 className="text-sm font-semibold tabular-nums"
-                style={{ color: TREND_HUES.up[500] }}
+                style={{ color: TREND_HUES.up[300] }}
               >
                 <bdi dir="ltr">+¥12,480.36</bdi>
               </span>
@@ -244,6 +244,6 @@ export function StockTerminalPage() {
           模拟行情，不构成投资建议
         </p>
       </div>
-    </div>
+    </main>
   )
 }

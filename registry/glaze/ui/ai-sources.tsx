@@ -65,7 +65,7 @@ export function AiSourcesTrigger({ count, className, children, ...props }: AiSou
     <BaseCollapsible.Trigger
       data-slot="ai-sources-trigger"
       className={cn(
-        'group flex w-full cursor-pointer items-center justify-between gap-2 text-start outline-none',
+        'group flex w-full cursor-pointer items-center justify-between gap-2 text-start glaze-focus',
         className,
       )}
       {...props}

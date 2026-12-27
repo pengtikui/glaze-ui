@@ -186,10 +186,10 @@ export function WorkspaceOrgChartBlock({
       {...props}
     >
       <header className="flex flex-wrap items-center gap-3 px-5 pt-5 sm:px-8 sm:pt-7">
-        <h3 className="m-0 me-auto flex items-baseline gap-3 text-2xl font-semibold tracking-tight">
+        <h2 className="m-0 me-auto flex items-baseline gap-3 text-2xl font-semibold tracking-tight">
           {title}
           <span className="text-sm font-normal text-glaze-n600">{headcount(root) + 1} 人</span>
-        </h3>
+        </h2>
         <InputGroup surface="white" className="w-full sm:w-56">
           <InputGroupAddon>
             <MagnifyingGlassIcon size={16} />

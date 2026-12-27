@@ -81,7 +81,7 @@ export function Example() {
 
 | Key | Action |
 | --- | --- |
-| `Space / Enter` | Hold to confirm. Release early to cancel |
+| `Space / Enter` | Hold to confirm. Release early, move focus away or press Esc to cancel |
 
 - **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 

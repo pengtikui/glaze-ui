@@ -395,7 +395,7 @@ export function SettingsAccountBlock({
                 <div className="font-glaze-display text-base leading-6 font-semibold text-glaze-coral-700">
                   其他设备
                 </div>
-                <div className="mt-0.5 text-sm leading-5 text-glaze-coral-700/80">
+                <div className="mt-0.5 text-sm leading-5 text-glaze-coral-700">
                   {activeDevicesCount} 台设备已登录
                 </div>
               </div>

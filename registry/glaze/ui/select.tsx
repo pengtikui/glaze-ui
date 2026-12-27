@@ -78,7 +78,7 @@ export function SelectValue({
   return (
     <BaseSelect.Value
       data-slot="select-value"
-      className={cn('truncate font-medium data-placeholder:text-glaze-n500', className)}
+      className={cn('truncate font-medium data-placeholder:text-glaze-n600', className)}
       {...props}
     />
   )
@@ -164,7 +164,7 @@ export function SelectInput({ className, ...props }: SelectInputProps) {
       </InputGroupAddon>
       <BaseSelect.Input
         data-slot="select-input-control"
-        className="h-full w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500"
+        className="h-full w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n600"
         {...props}
       />
       <InputGroupAddon align="inline-end">

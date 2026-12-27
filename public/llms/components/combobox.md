@@ -102,7 +102,7 @@ export function Example() {
                 {selected.map((item) => (
                   <ComboboxChip key={item.value}>{item.label}</ComboboxChip>
                 ))}
-                <ComboboxChipsInput placeholder={selected.length === 0 ? 'Add teams' : ''} />
+                <ComboboxChipsInput aria-label="Add teams" placeholder={selected.length === 0 ? 'Add teams' : ''} />
               </>
             )}
           </ComboboxValue>
@@ -260,7 +260,7 @@ export function Example() {
   return (
     <div className="flex flex-col gap-3">
       <Combobox items={[{ value: 'frontend', label: 'Frontend' }]}>
-        <ComboboxInput size="sm" surface="white" showIcon={false} showClear={false} />
+        <ComboboxInput aria-label="Select team" size="sm" surface="white" showIcon={false} showClear={false} />
         <ComboboxContent>
           <ComboboxList>
             {(item: { value: string; label: string }) => (

@@ -10,6 +10,7 @@ export interface StandaloneCardIslandProps {
   slug: string
   /** Document title for `?lang=en` */
   titleEn: string
+  title: string
   size: CardSummary['size']
 }
 
@@ -37,7 +38,7 @@ function loadPreview(slug: string): Promise<CardPreview | undefined> {
   return preview
 }
 
-function StandaloneCardView({ slug, size }: Pick<StandaloneCardIslandProps, 'slug' | 'size'>) {
+function StandaloneCardView({ slug, size, title }: Pick<StandaloneCardIslandProps, 'slug' | 'size' | 'title'>) {
   const toast = useToast()
   const [demoSwitch, setDemoSwitch] = React.useState(true)
   const renderPreview = React.use(loadPreview(slug))
@@ -53,21 +54,22 @@ function StandaloneCardView({ slug, size }: Pick<StandaloneCardIslandProps, 'slu
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-glaze-canvas p-6 text-glaze-n900">
+    <main className="flex min-h-screen items-center justify-center bg-glaze-canvas p-6 text-glaze-n900">
+      <h1 className="sr-only">{title}</h1>
       <div className={`w-full ${MAX_WIDTH[size]}`}>
         {renderPreview({ toast, demoSwitch, setDemoSwitch })}
       </div>
-    </div>
+    </main>
   )
 }
 
 /** Pure standalone Card canvas — renders a single card cleanly outside the docs frame. */
 export function StandaloneCardIsland({ titleEn, ...props }: StandaloneCardIslandProps) {
-  const locale = useStandaloneLocale(titleEn)
+  const locale = useStandaloneLocale(`${titleEn} · Glaze Card`)
   return (
     <GlazeProviders pathname={`/view/cards/${props.slug}`} locale={locale}>
       <React.Suspense fallback={null}>
-        <StandaloneCardView {...props} />
+        <StandaloneCardView {...props} title={locale === 'en' ? titleEn : props.title} />
       </React.Suspense>
     </GlazeProviders>
   )

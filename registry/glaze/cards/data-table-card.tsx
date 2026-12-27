@@ -101,6 +101,7 @@ export function DataTableCard({
           cell: (ctx) => (
             <span className="flex min-w-36 items-center gap-2.5">
               <Progress
+                aria-label={ctx.row.original.name}
                 value={ctx.getValue()}
                 hue="periwinkle"
                 size="sm"

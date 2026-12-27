@@ -8,5 +8,6 @@
   "\"没帮助\"": "\"Not helpful\"",
   "上一版本": "Previous version",
   "下一版本": "Next version",
-  "移除排队消息": "Remove queued message"
+  "移除排队消息": "Remove queued message",
+  "重试": "Retry"
 }

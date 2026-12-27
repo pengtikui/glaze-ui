@@ -52,5 +52,6 @@
   "没有匹配的选项": "No matches",
   "正在吃的药": "Current medication",
   "还差 ${required.length - filled} 项": "${required.length - filled} left to fill in",
-  "提交登记": "Check in"
+  "提交登记": "Check in",
+  "还有 ${required.length - filled} 项未填": "${required.length - filled} required fields left"
 }

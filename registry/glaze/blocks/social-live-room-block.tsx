@@ -199,15 +199,16 @@ export function SocialLiveRoomBlock({
     if (latest.current.setMessages(next, eventDetails)) latest.current.messages = next
   }, [])
 
+  const [paused, setPaused] = React.useState(false)
+  const incomingIndex = React.useRef(0)
   React.useEffect(() => {
-    if (!incoming.length) return
-    let index = 0
+    if (paused || !incoming.length) return
     const timer = window.setInterval(
-      () => push(incoming[index++ % incoming.length]!, createChangeEventDetails('none')),
+      () => push(incoming[incomingIndex.current++ % incoming.length]!, createChangeEventDetails('none')),
       3600,
     )
     return () => window.clearInterval(timer)
-  }, [incoming, push])
+  }, [incoming, paused, push])
 
   // Follows new messages, unless the viewer has scrolled up to read
   React.useEffect(() => {
@@ -295,7 +296,12 @@ export function SocialLiveRoomBlock({
 
           <div className="flex items-end justify-between gap-4">
             <div className="flex min-w-0 flex-1 flex-col gap-3 sm:max-w-96">
-              <h3 className="m-0 text-2xl font-semibold tracking-tight text-balance">{title}</h3>
+              <h2 className="m-0 text-2xl font-semibold tracking-tight text-balance">{title}</h2>
+              {incoming.length > 0 && (
+                <Button variant="dark-surface" size="sm" className="self-start" onClick={() => setPaused(!paused)}>
+                  {paused ? '继续接收消息' : '暂停接收消息'}
+                </Button>
+              )}
               <div
                 ref={chatRef}
                 role="log"
@@ -400,7 +406,7 @@ export function SocialLiveRoomBlock({
               </div>
               <Button
                 variant="dark-surface"
-                aria-label="点赞"
+                aria-label={`点赞 ${likes.toLocaleString('en-US')}`}
                 className="h-11 px-4 tabular-nums"
                 onClick={(event) => {
                   if (!setLikes(likes + 1, createChangeEventDetails('item-press', event))) return

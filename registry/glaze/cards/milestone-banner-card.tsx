@@ -50,7 +50,7 @@ export function MilestoneBannerCard({
         </div>
       </div>
       <div className="flex flex-col gap-1.5">
-        <Progress value={progress} />
+        <Progress aria-label={title} value={progress} />
         <div className="flex justify-between text-xs" style={{ color: theme.soft }}>
           <span>已完成 {progress}%</span>
           <span>目标交付：{dueDate}</span>

@@ -31,5 +31,6 @@
   "`${seatCount} 席位 · ${billing === 'yearly' ? '年付' : '月付'}`": "`${seatCount} seats · ${billing === 'yearly' ? 'Yearly' : 'Monthly'}`",
   "常见问题": "FAQ",
   "`年付 ${Math.round(yearlyDiscount * 100) / 10} 折`": "`Yearly −${Math.round((1 - yearlyDiscount) * 100)}%`",
-  "年付": "Yearly"
+  "年付": "Yearly",
+  "席位数": "Seats"
 }

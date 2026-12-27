@@ -586,6 +586,7 @@ Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/H
 | `config?` | `ChartConfig` | `{}` | Name, color and unit of each series, keyed by dataKey; colors are written as `--color-<key>` variables |
 | `tone?` | `TileTone` | — | Card theme the colors follow; inherits from the enclosing Tile by default |
 | `a11ySummary?` | `readonly string[]` | — | Data point summaries. A nonempty array enables chart focus, keyboard navigation and aria-live announcements |
+| `onPointActivate?` | `(index: number) => void` | — | Called with the visible point index when Enter or Space activates the keyboard cursor |
 | `children` | `React.ReactNode` | — | Recharts chart, e.g. `<AreaChart>`, `<BarChart>` |
 
 ### ChartTooltip
@@ -767,6 +768,7 @@ Hook; see the examples above.
 | --- | --- | --- | --- |
 | `data` | `readonly Row[]` | Yes | Data of the zoomed range |
 | `handlers` | `{ throttledEvents?: never[] onMouseDown?: (state: MouseHandlerDataParam) => void onMouseMove?: (state: MouseHandlerDataParam) => void onMouseUp?: () => void onClick?: (state: MouseHandlerDataParam) => void }` | Yes | Mouse handlers and event settings for the Recharts chart |
+| `activatePoint` | `(index: number) => void` | No | — |
 | `selection` | `{ from: string \| number; to: string \| number } \| null` | Yes | — |
 | `zoomed` | `boolean` | Yes | — |
 | `reset` | `() => void` | Yes | — |

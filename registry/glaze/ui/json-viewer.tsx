@@ -34,8 +34,7 @@ function JsonNode({
   const [open, setOpen] = React.useState(depth < defaultExpandDepth)
   const { copied, failed, copy } = useCopyToClipboard({ timeout: 1200 })
 
-  const copyPath = (e: React.MouseEvent) => {
-    e.stopPropagation()
+  const copyPath = () => {
     void copy(path)
   }
 
@@ -56,7 +55,7 @@ function JsonNode({
     return (
       <div
         className="group flex items-start gap-1.5 rounded-thumb px-1.5 py-0.5 hover:bg-glaze-n50/80"
-        style={{ paddingLeft: 6 + depth * 14 }}
+        style={{ paddingInlineStart: 6 + depth * 14 }}
       >
         <span className="w-3 shrink-0" />
         {name !== undefined && (
@@ -71,7 +70,7 @@ function JsonNode({
           title={`复制路径 ${path}`}
           aria-label={`复制路径 ${path}`}
           onClick={copyPath}
-          className="glaze-hit-area [--glaze-hit-size:32px] ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100"
+          className="glaze-hit-area [--glaze-hit-size:32px] ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
         >
           {copied ? (
             <CheckIcon size={11} weight="bold" />
@@ -95,46 +94,44 @@ function JsonNode({
   return (
     <div className="flex flex-col">
       <div
-        role="button"
-        tabIndex={0}
-        aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            setOpen((o) => !o)
-          }
-        }}
-        style={{ paddingLeft: 6 + depth * 14 }}
-        className="group flex cursor-pointer items-center gap-1.5 rounded-thumb px-1.5 py-0.5 select-none outline-none hover:bg-glaze-n50/80 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500"
+        className="group flex items-center gap-1.5 rounded-thumb px-1.5 py-0.5 hover:bg-glaze-n50/80"
+        style={{ paddingInlineStart: 6 + depth * 14 }}
       >
-        <CaretRightIcon
-          size={12}
-          weight="bold"
-          className={cn(
-            'w-3 shrink-0 text-glaze-n500 transition-transform duration-150',
-            open && 'rotate-90',
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          className="glaze-focus flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 rounded-thumb text-start select-none"
+        >
+          <span className="sr-only">{path}</span>
+          <CaretRightIcon
+            size={12}
+            weight="bold"
+            className={cn(
+              'w-3 shrink-0 text-glaze-n500 transition-transform duration-150',
+              open && 'rotate-90',
+            )}
+          />
+          {name !== undefined && (
+            <span className="text-glaze-sky-900">
+              {name}
+              <span className="text-glaze-n500">:</span>
+            </span>
           )}
-        />
-        {name !== undefined && (
-          <span className="text-glaze-sky-900">
-            {name}
-            <span className="text-glaze-n500">:</span>
-          </span>
-        )}
-        <span className="text-glaze-n600">{openBracket}</span>
-        {!open && (
-          <span className="rounded-full bg-glaze-n100 px-1.5 text-2xs text-glaze-n600">
-            {entries.length} {isArr ? '项' : '键'}
-          </span>
-        )}
-        {!open && <span className="text-glaze-n600">{closeBracket}</span>}
+          <span className="text-glaze-n600">{openBracket}</span>
+          {!open && (
+            <span className="rounded-full bg-glaze-n100 px-1.5 text-2xs text-glaze-n700">
+              {entries.length} {isArr ? '项' : '键'}
+            </span>
+          )}
+          {!open && <span className="text-glaze-n600">{closeBracket}</span>}
+        </button>
         <button
           type="button"
           title={`复制路径 ${path}`}
           aria-label={`复制路径 ${path}`}
           onClick={copyPath}
-          className="glaze-hit-area [--glaze-hit-size:32px] ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100"
+          className="glaze-hit-area [--glaze-hit-size:32px] ml-auto inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 opacity-0 transition-opacity hover:bg-glaze-n100 hover:text-glaze-n900 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
         >
           {copied ? (
             <CheckIcon size={11} weight="bold" />
@@ -158,7 +155,7 @@ function JsonNode({
               defaultExpandDepth={defaultExpandDepth}
             />
           ))}
-          <div className="px-1.5 py-0.5 text-glaze-n600" style={{ paddingLeft: 20 + depth * 14 }}>
+          <div className="px-1.5 py-0.5 text-glaze-n600" style={{ paddingInlineStart: 20 + depth * 14 }}>
             {closeBracket}
           </div>
         </>

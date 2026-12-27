@@ -1,6 +1,7 @@
 import * as React from 'react'
 import {
   BaseEdge,
+  useViewport,
   EdgeLabelRenderer,
   getBezierPath,
   getSmoothStepPath,
@@ -9,6 +10,7 @@ import {
   type EdgeProps,
 } from '@xyflow/react'
 import { cn } from 'cn'
+import { useMergedRefs } from '@/lib/controllable'
 import { SEMANTIC_TOKENS, type Status } from '@/lib/tokens'
 import { useTopologyView, type TopologyFlowEdge } from '@/lib/topology'
 
@@ -43,6 +45,36 @@ const EDGE_ACTIVE_STROKE_BY_STATUS: Record<Status, string> = {
   disabled: 'var(--glaze-n500)',
 }
 
+// Several links can have the same midpoint. Pack nearby labels in canvas coordinates
+// once per frame, independently of the current pan and the order of React updates.
+const pendingLayouts = new WeakSet<HTMLElement>()
+
+function arrangeLabels(layer: HTMLElement) {
+  if (pendingLayouts.has(layer)) return
+  pendingLayouts.add(layer)
+  requestAnimationFrame(() => {
+    pendingLayouts.delete(layer)
+    const labels = Array.from(layer.querySelectorAll<HTMLElement>('[data-slot="topology-edge-label"]'), (element) => ({
+      element,
+      x: Number(element.dataset.labelX),
+      y: Number(element.dataset.labelY),
+      width: element.offsetWidth,
+      height: element.offsetHeight,
+    })).sort((a, b) => a.y - b.y)
+    const placed: typeof labels = []
+    for (const label of labels) {
+      const origin = label.y
+      for (const other of placed) {
+        if (Math.abs(label.x - other.x) < (label.width + other.width) / 2 + 4) {
+          label.y = Math.max(label.y, other.y + (label.height + other.height) / 2 + 4)
+        }
+      }
+      label.element.style.setProperty('--topology-label-offset', `${label.y - origin}px`)
+      placed.push(label)
+    }
+  })
+}
+
 /**
  * Pill label at the edge midpoint, already wrapped in `EdgeLabelRenderer`.
  * Background and text color use the `--topology-edge-label-*` variables; `className` overrides them directly.
@@ -53,11 +85,28 @@ export function TopologyEdgeLabel({
   status = 'normal',
   selected = false,
   dimmed = false,
+  ref,
   className,
   style,
   children,
   ...props
 }: TopologyEdgeLabelProps) {
+  const { zoom } = useViewport()
+  const hitSize = 24 / Math.min(1, zoom)
+  const labelRef = React.useRef<HTMLButtonElement>(null)
+  const mergedRef = useMergedRefs(labelRef, ref)
+  React.useLayoutEffect(() => {
+    const label = labelRef.current
+    const layer = label?.parentElement
+    if (!label || !layer) return
+    const observer = new ResizeObserver(() => arrangeLabels(layer))
+    observer.observe(label)
+    arrangeLabels(layer)
+    return () => {
+      observer.disconnect()
+      arrangeLabels(layer)
+    }
+  }, [x, y])
   const isFault = status === 'error'
   const isWarn = status === 'warning'
 
@@ -65,7 +114,10 @@ export function TopologyEdgeLabel({
     <EdgeLabelRenderer>
       <button
         type="button"
+        ref={mergedRef}
         data-slot="topology-edge-label"
+        data-label-x={x}
+        data-label-y={y}
         data-status={status}
         data-selected={selected ? '' : undefined}
         className={cn(
@@ -73,11 +125,14 @@ export function TopologyEdgeLabel({
           selected
             ? 'z-20 shadow-[0_0_0_1.5px_var(--topology-edge-label-ring)]'
             : 'z-10 shadow-glaze-subtle',
-          dimmed ? 'opacity-20' : 'opacity-100',
+          dimmed && 'grayscale',
           className,
         )}
         style={
           {
+            top: 'var(--topology-label-offset, 0px)',
+            minWidth: hitSize,
+            minHeight: hitSize,
             transform: `translate(-50%, -50%) translate(${x}px, ${y}px)`,
             '--topology-edge-label-bg': isFault
               ? 'var(--glaze-coral-100)'

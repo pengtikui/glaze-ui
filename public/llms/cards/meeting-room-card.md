@@ -63,5 +63,5 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 ## Built from
 
 - UI components: [button](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/button.md), [status-pill](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-pill.md), [tile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md), [tooltip](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tooltip.md)
-- Styles and helpers: `@glaze/style`, `@glaze/tokens`
+- Styles and helpers: `@glaze/controllable`, `@glaze/style`, `@glaze/tokens`
 - npm: `@phosphor-icons/react`, `cn`

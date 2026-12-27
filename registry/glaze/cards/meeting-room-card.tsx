@@ -1,4 +1,5 @@
 import { UsersIcon } from '@phosphor-icons/react'
+import { useRovingFocus } from '@/lib/controllable'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { StatusPill } from '@/components/ui/status-pill'
@@ -49,6 +50,7 @@ export function MeetingRoomCard({
   ...props
 }: MeetingRoomCardProps) {
   const theme = TILE_THEMES[tone]
+  const focusItem = useRovingFocus(bookings.length)
   const [open, close] = hours
   const toPct = (h: number) => ((Math.min(close, Math.max(open, h)) - open) / (close - open)) * 100
   const current = bookings.find((b) => b.start <= now && now < b.end)
@@ -70,12 +72,12 @@ export function MeetingRoomCard({
 
       <div className="flex flex-col gap-1.5">
         <div className="relative h-8 rounded-item bg-(--tile-track)">
-          {bookings.map((b) => (
+          {bookings.map((b, i) => (
             <Tooltip key={b.start}>
               <TooltipTrigger
                 render={
                   <span
-                    className="absolute inset-y-0 rounded-item border-x border-(--tile-bg) bg-(--tile-accent)"
+                    {...focusItem(i)} role="img" aria-label={`${clock(b.start)}–${clock(b.end)} ${b.title}`} className="glaze-focus absolute inset-y-0 rounded-item border-x border-(--tile-bg) bg-(--tile-accent)"
                     style={{ insetInlineStart: `${toPct(b.start)}%`, width: `${toPct(b.end) - toPct(b.start)}%` }}
                   />
                 }

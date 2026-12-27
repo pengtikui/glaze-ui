@@ -143,8 +143,8 @@ export function Example() {
   return (
     <Command surface="soft" shouldFilter={false} className="max-w-md">
       <CommandInput value={query} onValueChange={setQuery} placeholder="Search nodes remotely…" />
-      <CommandList>
-        {loading && <CommandLoading>Querying cluster nodes…</CommandLoading>}
+      {loading && <CommandLoading>Querying cluster nodes…</CommandLoading>}
+      <CommandList aria-busy={loading}>
         {!loading && results.length === 0 && <CommandEmpty>No matching nodes</CommandEmpty>}
         {!loading && results.length > 0 && (
           <CommandGroup heading="Online nodes">

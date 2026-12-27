@@ -277,7 +277,7 @@ export function OpsWorkflowBuilderBlock({
       {...props}
     >
       <header className="flex flex-wrap items-center gap-3 px-5 pt-5">
-        <h3 className="m-0 me-auto text-xl font-semibold">{title}</h3>
+        <h2 className="m-0 me-auto text-xl font-semibold">{title}</h2>
         <NumberField aria-label="试运行金额" min={0} step={10} value={amount} disabled={running} onValueChange={(value) => setAmount(value ?? 0)}>
           <NumberFieldGroup surface="white" className="w-36">
             <NumberFieldDecrement />

@@ -68,7 +68,7 @@ export function AiSuggestion({
       data-variant={variant}
       type="button"
       className={cn(
-        'glaze-hit-area inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-medium outline-none',
+        'glaze-hit-area inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-medium glaze-focus',
         PRESS_CLASS,
         variant === 'neutral' && 'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n100',
         variant === 'tinted' && cn('hover:brightness-[0.96]', TINTED[hue]),

@@ -105,6 +105,7 @@ export function CommerceFoodMenuBlock({
   const dishes = categories.flatMap((category) => category.dishes)
   const ordered = dishes.filter((dish) => cart[dish.id])
   const total = ordered.reduce((sum, dish) => sum + dish.price * cart[dish.id]!, 0)
+  const categoryId = React.useId()
   const category = categories.find((item) => item.id === active) ?? categories[0]!
 
   const change = (id: string, step: number, event: React.MouseEvent) =>
@@ -137,7 +138,7 @@ export function CommerceFoodMenuBlock({
     >
       <Tile className="min-w-0 gap-5 p-6 lg:col-span-2">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="m-0 text-lg font-semibold">{title}</h3>
+          <h2 className="m-0 text-lg font-semibold">{title}</h2>
           <span className="text-sm text-glaze-n600">{subtitle}</span>
         </div>
         <div className="flex flex-col gap-4 sm:flex-row">
@@ -149,6 +150,19 @@ export function CommerceFoodMenuBlock({
                   key={item.id}
                   type="button"
                   role="tab"
+                  id={`${categoryId}-${item.id}`}
+                  aria-controls={categoryId}
+                  tabIndex={item.id === category.id ? 0 : -1}
+                  onKeyDown={(event) => {
+                    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]
+                    if (!step && event.key !== 'Home' && event.key !== 'End') return
+                    event.preventDefault()
+                    const index = event.key === 'Home' ? 0 : event.key === 'End' ? categories.length - 1
+                      : (categories.indexOf(item) + (step ?? 0) + categories.length) % categories.length
+                    const next = categories[index]!
+                    setActive(next.id)
+                    document.getElementById(`${categoryId}-${next.id}`)?.focus()
+                  }}
                   aria-selected={item.id === category.id}
                   onClick={() => setActive(item.id)}
                   className={cn(
@@ -162,34 +176,36 @@ export function CommerceFoodMenuBlock({
               )
             })}
           </div>
-          <ul className="m-0 flex min-w-0 flex-1 list-none flex-col gap-4 p-0" role="tabpanel">
-            {category.dishes.map((dish) => (
-              <li key={dish.id} className={cn('flex items-center gap-3 sm:gap-4', dish.soldOut && 'opacity-55')}>
-                <FeatureIcon hue={dish.hue} className="size-14 rounded-inner sm:size-18">{dish.icon}</FeatureIcon>
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <span className="flex flex-wrap items-center gap-x-2">
-                    <span className="text-base font-semibold">{dish.name}</span>
-                    {dish.tag && (
-                      <HueTag hue="coral" size="xs">
-                        {dish.tag}
-                      </HueTag>
-                    )}
-                  </span>
-                  {dish.note && <span className="truncate text-sm text-glaze-n600">{dish.note}</span>}
-                  <span className="text-sm font-semibold tabular-nums">
-                    {currency}
-                    {dish.price}
-                  </span>
-                </div>
-                {dish.soldOut ? <span className="text-sm text-glaze-n600">售罄</span> : stepper(dish)}
-              </li>
-            ))}
-          </ul>
+          <div role="tabpanel" id={categoryId} aria-labelledby={`${categoryId}-${category.id}`} className="min-w-0 flex-1">
+            <ul className="m-0 flex min-w-0 flex-1 list-none flex-col gap-4 p-0">
+              {category.dishes.map((dish) => (
+                <li key={dish.id} className="flex items-center gap-3 sm:gap-4">
+                  <FeatureIcon hue={dish.hue} className="size-14 rounded-inner sm:size-18">{dish.icon}</FeatureIcon>
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="flex flex-wrap items-center gap-x-2">
+                      <span className="text-base font-semibold">{dish.name}</span>
+                      {dish.tag && (
+                        <HueTag hue="coral" size="xs">
+                          {dish.tag}
+                        </HueTag>
+                      )}
+                    </span>
+                    {dish.note && <span className="truncate text-sm text-glaze-n600">{dish.note}</span>}
+                    <span className="text-sm font-semibold tabular-nums">
+                      {currency}
+                      {dish.price}
+                    </span>
+                  </div>
+                  {dish.soldOut ? <span className="text-sm text-glaze-n600">售罄</span> : stepper(dish)}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Tile>
 
       <Tile className="min-w-0 gap-4 p-6">
-        <h3 className="m-0 text-lg font-semibold">已点</h3>
+        <h2 className="m-0 text-lg font-semibold">已点</h2>
         {ordered.length === 0 ? (
           <div className="grid h-32 place-items-center text-sm text-glaze-n600">还没有点菜</div>
         ) : (

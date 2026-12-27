@@ -47,6 +47,11 @@
       "en": "Jump to the first or last data point"
     },
     {
+      "key": "Enter / Space",
+      "zh": "设置 onPointClick 后，选中当前读取的数据点",
+      "en": "Activate the current data point when onPointClick is provided"
+    },
+    {
       "key": "Esc",
       "zh": "清除当前读取的数据点，焦点留在图表上",
       "en": "Clear the active data point and keep focus on the chart"

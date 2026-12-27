@@ -143,7 +143,7 @@
           "glaze-n300": "#CDD2DA",
           "glaze-n400": "#A9B0BB",
           "glaze-n500": "#7F8794",
-          "glaze-n600": "#656C79",
+          "glaze-n600": "#5D6471",
           "glaze-n700": "#4D5460",
           "glaze-n800": "#323843",
           "glaze-n900": "#1B1F27",
@@ -255,7 +255,7 @@
           "glaze-n300": "#464C58",
           "glaze-n400": "#5E6573",
           "glaze-n500": "#7A8291",
-          "glaze-n600": "#969DAB",
+          "glaze-n600": "#A2A9B6",
           "glaze-n700": "#ACB3C0",
           "glaze-n800": "#CED3DC",
           "glaze-n900": "#EDEFF3",
@@ -1686,6 +1686,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/alert-dialog",
         "@glaze/controllable",
         "@glaze/style"
       ],
@@ -2281,6 +2282,7 @@
       "title": "Textarea",
       "description": "Multi-line text input field.",
       "dependencies": [
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
@@ -6548,7 +6550,7 @@
       "name": "sortable-list",
       "type": "registry:ui",
       "title": "SortableList",
-      "description": "List people reorder by dragging or from the keyboard.",
+      "description": "Reorder a list by dragging, choosing a position or using the keyboard.",
       "dependencies": [
         "@base-ui/react",
         "@dnd-kit/dom",
@@ -6559,6 +6561,7 @@
       ],
       "registryDependencies": [
         "@glaze/controllable",
+        "@glaze/menu",
         "@glaze/style"
       ],
       "categories": [
@@ -8307,6 +8310,7 @@
       ],
       "registryDependencies": [
         "@glaze/chart",
+        "@glaze/controllable",
         "@glaze/style",
         "@glaze/tokens",
         "@glaze/tooltip"
@@ -9757,6 +9761,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/style",
         "@glaze/tokens",
         "@glaze/topology"
@@ -11621,6 +11626,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/status-dot",
         "@glaze/style",
         "@glaze/tile",
@@ -12959,6 +12965,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens",
@@ -13157,6 +13164,7 @@
       ],
       "registryDependencies": [
         "@glaze/button",
+        "@glaze/controllable",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
@@ -15869,6 +15877,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@glaze/controllable",
         "@glaze/style",
         "@glaze/tile",
         "@glaze/tokens",
@@ -17042,6 +17051,7 @@
         "@glaze/controllable",
         "@glaze/hue-tag",
         "@glaze/input",
+        "@glaze/menu",
         "@glaze/select",
         "@glaze/style",
         "@glaze/tile",
@@ -17176,6 +17186,7 @@
         "@glaze/avatar",
         "@glaze/button",
         "@glaze/controllable",
+        "@glaze/menu",
         "@glaze/status-pill",
         "@glaze/style",
         "@glaze/tile",
@@ -20514,6 +20525,7 @@
         "@glaze/leaderboard-card",
         "@glaze/line-trend-card",
         "@glaze/live-log-card",
+        "@glaze/menu",
         "@glaze/metric-card",
         "@glaze/nps-score-card",
         "@glaze/onboarding-checklist-card",

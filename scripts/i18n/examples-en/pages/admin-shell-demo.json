@@ -461,5 +461,8 @@
   "创建": "Create",
   "yunfan": "cloudsail",
   "yf_": "cs_",
-  "subtitle=\"今天\"": "subtitle=\"Today\""
+  "subtitle=\"今天\"": "subtitle=\"Today\"",
+  "交付进度": "Delivery progress",
+  "项目颜色": "Project color",
+  "操作": "Actions"
 }

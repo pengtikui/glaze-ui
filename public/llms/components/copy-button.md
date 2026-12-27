@@ -40,7 +40,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 export function Example() {
   return (
     <InputGroup className="max-w-md pe-1.5">
-      <InputGroupInput readOnly value="https://api.example.com/webhooks/v1/orders" />
+      <InputGroupInput aria-label="Webhook URL" readOnly value="https://api.example.com/webhooks/v1/orders" />
       <InputGroupAddon align="inline-end">
         <CopyButton value="https://api.example.com/webhooks/v1/orders" size="sm" />
       </InputGroupAddon>

@@ -85,7 +85,7 @@ export function SavingsGoalCard({
       </div>
 
       <div className="flex flex-col gap-2">
-        <Progress value={pct} max={100} hue={hue} size="md" />
+        <Progress aria-label={title} value={pct} max={100} hue={hue} size="md" />
         {(monthlyPlan || eta) && (
           <div
             className="flex items-center justify-between gap-2 text-xs"

@@ -49,6 +49,7 @@ function CalendarHeroDemo() {
   return (
     <div className="flex flex-col items-center gap-4">
       <Calendar
+        labels={{ labelNav: () => '单选日期 · 月份导航' }}
         mode="single"
         selected={date}
         onSelect={setDate}
@@ -92,6 +93,7 @@ function CalendarRangeDemo() {
   return (
     <div className="flex flex-col items-center gap-4">
       <Calendar
+        labels={{ labelNav: () => '选择起止日期 · 月份导航' }}
         mode="range"
         numberOfMonths={2}
         selected={range}
@@ -208,6 +210,7 @@ function CalendarPresetsDemo() {
 
       <div className="p-4">
         <Calendar
+          labels={{ labelNav: () => '快捷日期范围 · 月份导航' }}
           surface="embedded"
           accent="accent"
           mode="range"
@@ -244,6 +247,7 @@ function CalendarMultipleDemo() {
   return (
     <div className="flex flex-col items-center gap-4">
       <Calendar
+        labels={{ labelNav: () => '选择多个日期 · 月份导航' }}
         mode="multiple"
         max={5}
         accent="accent"
@@ -309,6 +313,7 @@ function CalendarDropdownDemo() {
         ]}
       />
       <Calendar
+        labels={{ labelNav: () => '选择月份和年份 · 月份导航' }}
         mode="single"
         captionLayout={layout}
         accent="accent"
@@ -367,6 +372,7 @@ function CalendarPopoverPickerDemo() {
           />
           <PopoverContent align="start" className="w-auto p-3.5">
             <Calendar
+              labels={{ labelNav: () => '选择日期 · 月份导航' }}
               surface="embedded"
               size="sm"
               mode="single"
@@ -403,6 +409,7 @@ function CalendarPopoverPickerDemo() {
           />
           <PopoverContent align="start" className="w-auto p-3.5">
             <Calendar
+              labels={{ labelNav: () => '选择日期范围 · 月份导航' }}
               surface="embedded"
               size="sm"
               accent="accent"
@@ -439,10 +446,11 @@ function CalendarDisabledDemo() {
     <div className="flex flex-col items-center gap-4">
       <div className="flex items-center gap-2 rounded-control bg-glaze-n0 px-5 py-2.5 text-sm font-medium text-glaze-n700">
         <span>禁用周末</span>
-        <Switch checked={blockWeekends} onCheckedChange={setBlockWeekends} hue="accent" />
+        <Switch aria-label="禁用周末" checked={blockWeekends} onCheckedChange={setBlockWeekends} hue="accent" />
       </div>
 
       <Calendar
+        labels={{ labelNav: () => '可选日期 · 月份导航' }}
         mode="range"
         accent="accent"
         min={2}
@@ -526,6 +534,7 @@ function CalendarThemesDemo() {
       </div>
 
       <Calendar
+        labels={{ labelNav: () => '日历主题 · 月份导航' }}
         mode="range"
         accent={accent}
         size={size}
@@ -562,6 +571,7 @@ function CalendarLocaleWeekDemo() {
       />
 
       <Calendar
+        labels={{ labelNav: () => '周数和语言 · 月份导航' }}
         mode="single"
         accent="accent"
         locale={currentLocale}
@@ -653,6 +663,7 @@ function CalendarCustomCellsDemo() {
         </div>
 
         <Calendar
+          labels={{ labelNav: () => '日程标记 · 月份导航' }}
           surface="embedded"
           mode="single"
           selected={selectedEventDate}
@@ -713,6 +724,7 @@ function CalendarCustomCellsDemo() {
         </div>
 
         <Calendar
+          labels={{ labelNav: () => '每日价格 · 月份导航' }}
           surface="embedded"
           size="lg"
           accent="accent"
@@ -733,6 +745,9 @@ function CalendarCustomCellsDemo() {
                   showTodayDot={false}
                   className="gap-0.5 rounded-inner"
                   {...btnProps}
+                  aria-label={modifiers.outside || modifiers.disabled
+                    ? btnProps['aria-label']
+                    : `${day.date.getDate()}¥${price} · ${btnProps['aria-label']}`}
                 >
                   <span className="text-sm leading-none">{children}</span>
                   {!modifiers.outside && !modifiers.disabled && (
@@ -868,6 +883,7 @@ function CalendarFormDemo() {
                   />
                   <PopoverContent align="start" className="w-auto p-3.5">
                     <Calendar
+                      labels={{ labelNav: () => '行程日期 · 月份导航' }}
                       surface="embedded"
                       size="sm"
                       accent="accent"
@@ -925,6 +941,7 @@ export function CalendarExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => '单选日期 · 月份导航' }}
       mode="single"
       selected={date}
       onSelect={setDate}
@@ -965,6 +982,7 @@ export function DateRangeExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => '选择起止日期 · 月份导航' }}
       mode="range"
       numberOfMonths={2}
       accent="accent"
@@ -1011,6 +1029,7 @@ export function PresetsCalendarExample() {
         <button onClick={() => applyPreset(startOfMonth(today), endOfMonth(today))}>本月</button>
       </div>
       <Calendar
+        labels={{ labelNav: () => '快捷日期范围 · 月份导航' }}
         surface="embedded"
         accent="accent"
         mode="range"
@@ -1044,6 +1063,7 @@ export function MultipleDatesExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => '选择多个日期 · 月份导航' }}
       mode="multiple"
       max={5}
       accent="accent"
@@ -1069,6 +1089,7 @@ export function DropdownCaptionExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => '选择月份和年份 · 月份导航' }}
       mode="single"
       captionLayout="dropdown"
       accent="accent"
@@ -1111,6 +1132,7 @@ export function DatePickerExample() {
       />
       <PopoverContent align="start" className="w-auto p-3.5">
         <Calendar
+          labels={{ labelNav: () => '选择日期 · 月份导航' }}
           surface="embedded"
           size="sm"
           mode="single"
@@ -1139,6 +1161,7 @@ export function DisabledDatesExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => '可选日期 · 月份导航' }}
       mode="range"
       accent="accent"
       min={2}
@@ -1166,6 +1189,7 @@ export function DisabledDatesExample() {
 export function AccentAndSizeExample() {
   return (
     <Calendar
+      labels={{ labelNav: () => '日历主题 · 月份导航' }}
       mode="range"
       accent="sky"
       size="lg"
@@ -1189,6 +1213,7 @@ export function LocaleWeekExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => '周数和语言 · 月份导航' }}
       mode="single"
       accent="accent"
       locale={enUS}
@@ -1211,6 +1236,7 @@ export function LocaleWeekExample() {
 export function PriceCalendarExample() {
   return (
     <Calendar
+      labels={{ labelNav: () => '每日价格 · 月份导航' }}
       mode="range"
       size="lg"
       accent="accent"
@@ -1223,6 +1249,7 @@ export function PriceCalendarExample() {
             showTodayDot={false}
             className="gap-0.5 rounded-inner"
             {...props}
+            aria-label={modifiers.outside ? props['aria-label'] : day.date.getDate() + '¥580 · ' + props['aria-label']}
           >
             <span>{children}</span>
             {!modifiers.outside && (
@@ -1281,6 +1308,7 @@ export function TripFormExample() {
               />
               <PopoverContent align="start" className="w-auto p-3.5">
                 <Calendar
+                  labels={{ labelNav: () => '行程日期 · 月份导航' }}
                   surface="embedded"
                   size="sm"
                   mode="range"
@@ -1310,6 +1338,7 @@ export function TripFormExample() {
       surface: 'canvas',
       render: () => (
         <Calendar
+          labels={{ labelNav: () => '导航布局 · 月份导航' }}
           mode="single"
           accent="accent"
           navLayout="around"
@@ -1323,6 +1352,7 @@ export function TripFormExample() {
 export function NavOptionsExample() {
   return (
     <Calendar
+      labels={{ labelNav: () => '导航布局 · 月份导航' }}
       mode="single"
       accent="accent"
       navLayout="around"

@@ -243,12 +243,11 @@ export function TreeViewItemContent({ className, ...props }: React.ComponentProp
 
 export interface TreeViewCheckboxProps extends React.ComponentProps<typeof Checkbox> {}
 
-/** Checkbox for use inside TreeViewItemTrigger; clicks don't bubble up to expand/select. */
+/** Place alongside TreeViewItemTrigger with its own accessible name. */
 export function TreeViewCheckbox(props: TreeViewCheckboxProps) {
   return (
     <span
       data-slot="tree-view-checkbox"
-      onClick={(e) => e.stopPropagation()}
       className="inline-flex shrink-0 items-center"
     >
       <Checkbox {...props} />

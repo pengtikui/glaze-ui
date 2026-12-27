@@ -9,7 +9,11 @@ export interface SliderProps extends React.ComponentProps<typeof BaseSlider.Root
 }
 
 /** Number of thumbs, determined by whether value / defaultValue is an array */
-const SliderThumbCountContext = React.createContext(1)
+const SliderThumbContext = React.createContext<{
+  count: number
+  label?: string
+  labelledBy?: string
+}>({ count: 1 })
 
 /**
  * Slider root. Renders only SliderControl when children is omitted;
@@ -29,7 +33,9 @@ export function Slider({
   } as React.CSSProperties
 
   return (
-    <SliderThumbCountContext.Provider value={thumbCount}>
+    <SliderThumbContext.Provider
+      value={{ count: thumbCount, label: props['aria-label'], labelledBy: props['aria-labelledby'] }}
+    >
       <BaseSlider.Root
         data-slot="slider"
         className={cn('flex w-full flex-col gap-2', className)}
@@ -42,7 +48,7 @@ export function Slider({
       >
         {children ?? <SliderControl />}
       </BaseSlider.Root>
-    </SliderThumbCountContext.Provider>
+    </SliderThumbContext.Provider>
   )
 }
 
@@ -82,7 +88,7 @@ export function SliderControl({
   children,
   ...props
 }: React.ComponentProps<typeof BaseSlider.Control>) {
-  const thumbCount = React.useContext(SliderThumbCountContext)
+  const { count: thumbCount } = React.useContext(SliderThumbContext)
   return (
     <BaseSlider.Control
       data-slot="slider-control"
@@ -136,8 +142,14 @@ export function SliderThumb({
   className,
   ...props
 }: React.ComponentProps<typeof BaseSlider.Thumb>) {
+  const { count, label, labelledBy } = React.useContext(SliderThumbContext)
+  const named = props['aria-label'] || props['aria-labelledby'] || props.getAriaLabel
+  const index = props.index ?? 0
+  const suffix = count === 2 ? (index === 0 ? '下限' : '上限') : String(index + 1)
   return (
     <BaseSlider.Thumb
+      aria-label={named || !label ? undefined : count === 1 ? label : `${label} ${suffix}`}
+      aria-labelledby={named ? undefined : labelledBy}
       data-slot="slider-thumb"
       className={cn(
         'h-5 w-5 cursor-grab rounded-full border-2 border-glaze-n0 bg-glaze-inverse shadow-glaze-knob outline-none transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-110 active:scale-95 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-glaze-accent-500',

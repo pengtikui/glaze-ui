@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useRovingFocus } from '@/lib/controllable'
 import { cn } from 'cn'
 import { useChartTheme } from '@/components/ui/chart'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -54,6 +55,7 @@ export function HeatmapChart({
   const levels = React.useMemo(() => resolveLevels(hue, theme.isDark), [hue, theme.isDark])
   const maxVal = React.useMemo(() => Math.max(4, ...values, 1), [values])
   const total = rows * columns
+  const focusItem = useRovingFocus(Math.min(total, values.length), columns)
 
   const toLevel = (v: number) => {
     if (v <= 0) return 0
@@ -117,9 +119,12 @@ export function HeatmapChart({
                 <TooltipTrigger
                   render={
                     <span
+                      {...focusItem(idx)}
+                      role="img"
+                      aria-label={typeof tip === 'string' ? tip : `${rowLabels?.[row] ?? row + 1} · ${col + 1} · ${val}`}
                       data-slot="heatmap-cell"
                       data-level={level}
-                      className="rounded-[3px] transition-opacity hover:opacity-80"
+                      className="glaze-focus rounded-[3px] transition-opacity hover:opacity-80"
                       style={{ backgroundColor: levels[level] ?? levels[0] }}
                     />
                   }

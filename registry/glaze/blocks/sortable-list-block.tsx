@@ -65,7 +65,7 @@ function PriorityRow({ item, index, committed }: { item: PriorityItem; index: nu
   return (
     <SortableListItem
       value={item.id}
-      className={cn('transition-[opacity,box-shadow]', !committed && 'opacity-60 data-dragging:opacity-100')}
+      className={cn('transition-[opacity,box-shadow]', !committed && 'bg-glaze-n25')}
     >
       <SortableListHandle />
 
@@ -202,7 +202,7 @@ export function SortableListBlock({
               <span className="text-sm leading-5 font-semibold text-glaze-periwinkle-700">/ {capacity} 人日</span>
             </div>
           </div>
-          <Progress value={used} max={capacity} hue="periwinkle" size="md" />
+          <Progress aria-label="人日用量" value={used} max={capacity} hue="periwinkle" size="md" />
           <dl className="m-0 grid grid-cols-2 gap-2 text-xs leading-4">
             <div className="rounded-control bg-glaze-n0 p-3">
               <dt className="text-glaze-n600">已排期</dt>

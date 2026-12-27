@@ -48,9 +48,13 @@ function HeaderActions() {
   const [searchMounted, setSearchMounted] = React.useState(false)
   const [searchIndex, setSearchIndex] = React.useState<SearchIndex | null>(null)
 
+  const returnFocus = React.useRef<HTMLElement | null>(null)
+  const trigger = React.useRef<HTMLButtonElement>(null)
   const setSearch = React.useCallback(
     (next: boolean) => {
       if (next) {
+        const active = document.activeElement
+        returnFocus.current = active instanceof HTMLElement && active !== document.body ? active : trigger.current
         setSearchMounted(true)
         loadSearchIndex(locale).then(setSearchIndex, () => {})
       }
@@ -98,6 +102,7 @@ function HeaderActions() {
     <>
       <Button
         variant="secondary"
+        ref={trigger}
         onClick={() => setSearch(true)}
         onPointerEnter={() => preloadSearch(locale)}
         onFocus={() => preloadSearch(locale)}
@@ -111,7 +116,7 @@ function HeaderActions() {
 
       <Menu>
         <MenuTrigger
-          aria-label={ui.nav.languageAriaLabel}
+          aria-label={`${ui.nav.languageAriaLabel} ${LOCALE_LABELS[locale].short}`}
           title={ui.nav.languageAriaLabel}
           className="glaze-hit-area inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-xs font-medium text-glaze-n800 transition-colors outline-none glaze-focus hover:bg-glaze-n100/80 hover:text-glaze-n900 data-popup-open:bg-glaze-n100/80"
         >
@@ -134,7 +139,7 @@ function HeaderActions() {
 
       {searchMounted && (
         <React.Suspense fallback={null}>
-          <CommandSearch open={searchOpen} onOpenChange={setSearch} index={searchIndex} />
+          <CommandSearch returnFocus={returnFocus} open={searchOpen} onOpenChange={setSearch} index={searchIndex} />
         </React.Suspense>
       )}
     </>

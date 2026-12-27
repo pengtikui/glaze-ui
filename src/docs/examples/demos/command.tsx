@@ -180,8 +180,8 @@ function CommandAsyncSoftDemo() {
         onValueChange={setQuery}
         placeholder="远程搜索节点（如 sg / edge）…"
       />
-      <CommandList className="max-h-52">
-        {loading && <CommandLoading>正在查询集群节点…</CommandLoading>}
+      {loading && <CommandLoading>正在查询集群节点…</CommandLoading>}
+      <CommandList aria-busy={loading} className="max-h-52">
         {!loading && results.length === 0 && <CommandEmpty>未找到匹配节点</CommandEmpty>}
         {!loading && results.length > 0 && (
           <CommandGroup heading="在线节点">
@@ -330,8 +330,8 @@ export function Example() {
   return (
     <Command surface="soft" shouldFilter={false} className="max-w-md">
       <CommandInput value={query} onValueChange={setQuery} placeholder="远程搜索节点…" />
-      <CommandList>
-        {loading && <CommandLoading>正在查询集群节点…</CommandLoading>}
+      {loading && <CommandLoading>正在查询集群节点…</CommandLoading>}
+      <CommandList aria-busy={loading}>
         {!loading && results.length === 0 && <CommandEmpty>未找到匹配节点</CommandEmpty>}
         {!loading && results.length > 0 && (
           <CommandGroup heading="在线节点">

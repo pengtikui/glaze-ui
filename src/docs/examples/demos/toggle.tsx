@@ -37,11 +37,11 @@ function ToggleControlledDemo() {
         <BookmarkSimpleIcon size={16} weight={saved ? 'fill' : 'regular'} />
         <span>{saved ? '已收藏' : '收藏'}</span>
       </Toggle>
-      <Toggle pressed={muted} onPressedChange={setMuted} aria-label="静音">
+      <Toggle pressed={muted} onPressedChange={setMuted}>
         {muted ? <SpeakerSlashIcon size={16} weight="bold" /> : <SpeakerHighIcon size={16} weight="bold" />}
         <span>{muted ? '已静音' : '声音开启'}</span>
       </Toggle>
-      <Toggle size="sm" pressed={locked} onPressedChange={setLocked} aria-label="锁定">
+      <Toggle size="sm" pressed={locked} onPressedChange={setLocked}>
         {locked ? <LockIcon size={14} weight="bold" /> : <LockOpenIcon size={14} weight="bold" />}
         <span>{locked ? '已锁定' : '未锁定'}</span>
       </Toggle>
@@ -94,7 +94,7 @@ export function Example() {
             <TextBIcon size={16} weight="bold" />
             <span>加粗</span>
           </Toggle>
-          <Toggle disabled defaultPressed aria-label="锁定">
+          <Toggle disabled defaultPressed>
             <LockIcon size={16} weight="bold" />
             <span>已锁定</span>
           </Toggle>

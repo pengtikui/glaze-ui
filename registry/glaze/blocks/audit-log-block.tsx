@@ -219,7 +219,7 @@ export function AuditLogBlock({
         }),
         helper.display({
           id: 'detail',
-          header: '',
+          header: () => <span className="sr-only">详情</span>,
           cell: ({ row }) => (
             <Button
               size="sm"

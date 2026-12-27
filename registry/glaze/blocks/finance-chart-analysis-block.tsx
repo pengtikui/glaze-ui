@@ -264,7 +264,7 @@ export function FinanceChartAnalysisBlock({
           {AVERAGES.map(({ period }) => (
             <ToolbarButton
               key={period}
-              aria-label={`MA${period}`}
+              aria-label={`MA ${period}`}
               aria-pressed={averages.includes(period)}
               className="w-8 px-0 text-xs tabular-nums"
               onClick={() => toggleAverage(period)}

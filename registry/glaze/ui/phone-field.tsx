@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { Field as BaseField } from '@base-ui/react/field'
 import PhoneInput, {
   getCountries,
   getCountryCallingCode,
@@ -151,6 +152,10 @@ export function PhoneField({
   preferredCountries,
   international,
   locale = 'zh-CN',
+  'aria-invalid': ariaInvalid,
+  'aria-describedby': describedBy,
+  'aria-labelledby': labelledBy,
+  'aria-label': ariaLabel,
   surface = 'soft',
   size = 'md',
   id,
@@ -170,6 +175,10 @@ export function PhoneField({
   return (
     <ValueInput
       id={id}
+      aria-invalid={ariaInvalid}
+      aria-describedby={describedBy}
+      aria-labelledby={labelledBy}
+      aria-label={ariaLabel}
       name={name}
       disabled={disabled}
       readOnly={readOnly}
@@ -225,71 +234,74 @@ export function PhoneFieldCountry({
   const selected = items.find((option) => option.value === value) ?? null
 
   return (
-    <Combobox
-      items={items}
-      value={selected}
-      onValueChange={(option) => onChange(option?.value)}
-      itemToStringLabel={(option) =>
-        option.value ? `${option.label} +${getCountryCallingCode(option.value)} ${option.value}` : option.label
-      }
-      isItemEqualToValue={(a, b) => a.value === b.value}
-      autoHighlight
-      disabled={disabled}
-      readOnly={readOnly}
-    >
-      <ComboboxTrigger
-        data-slot="phone-field-country"
-        aria-label={selected ? `国家和地区：${selected.label}` : '选择国家和地区'}
-        className={cn(
-          'flex w-auto shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2 text-sm text-glaze-n700 transition-colors duration-150 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-not-allowed',
-          size === 'sm' ? 'h-6' : 'h-7',
-          className,
-        )}
-        {...mergeProps<typeof ComboboxTrigger>({ onFocus, onBlur }, props)}
+    <BaseField.Root className="contents">
+      <Combobox
+        items={items}
+        value={selected}
+        onValueChange={(option) => onChange(option?.value)}
+        itemToStringLabel={(option) =>
+          option.value ? `${option.label} +${getCountryCallingCode(option.value)} ${option.value}` : option.label
+        }
+        isItemEqualToValue={(a, b) => a.value === b.value}
+        autoHighlight
+        disabled={disabled}
+        readOnly={readOnly}
       >
-        {children ?? (
-          <>
-            {selected?.value ? (
-              <>
-                <span aria-hidden className="text-base leading-none">
-                  {getFlag(selected.value)}
-                </span>
-                <bdi dir="ltr">+{getCountryCallingCode(selected.value)}</bdi>
-              </>
-            ) : (
-              <GlobeIcon size={16} aria-hidden />
-            )}
-            <CaretDownIcon size={12} weight="bold" aria-hidden className="text-glaze-n500" />
-          </>
-        )}
-      </ComboboxTrigger>
-      <ComboboxContent
-        anchor={shellRef}
-        align="start"
-        finalFocus={() => shellRef.current?.querySelector<HTMLElement>('[data-slot=input-group-control]') ?? true}
-        className="w-(--anchor-width) min-w-72"
-      >
-        <ComboboxInput
-          size="sm"
-          showTrigger={false}
-          showClear={false}
-          placeholder="搜索国家、地区或区号"
-          className="mb-1.5"
-        />
-        <ComboboxEmpty>没有匹配的国家或地区</ComboboxEmpty>
-        <ComboboxList>
-          {(option: CountryOption) => (
-            <ComboboxItem key={option.value} value={option}>
-              <span aria-hidden className="text-base leading-none">
-                {getFlag(option.value!)}
-              </span>
-              <span className="truncate">{option.label}</span>
-              <span dir="ltr" className="font-normal text-glaze-n600">+{getCountryCallingCode(option.value!)}</span>
-            </ComboboxItem>
+        <ComboboxTrigger
+          data-slot="phone-field-country"
+          aria-label={selected?.value ? `国家和地区：${selected.label} +${getCountryCallingCode(selected.value)}` : '选择国家和地区'}
+          className={cn(
+            'flex w-auto shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2 text-sm text-glaze-n700 transition-colors duration-150 outline-none hover:bg-glaze-n100 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 disabled:cursor-not-allowed',
+            size === 'sm' ? 'h-6' : 'h-7',
+            className,
           )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
+          {...mergeProps<typeof ComboboxTrigger>({ onFocus, onBlur }, props)}
+        >
+          {children ?? (
+            <>
+              {selected?.value ? (
+                <>
+                  <span aria-hidden className="text-base leading-none">
+                    {getFlag(selected.value)}
+                  </span>
+                  <bdi dir="ltr">+{getCountryCallingCode(selected.value)}</bdi>
+                </>
+              ) : (
+                <GlobeIcon size={16} aria-hidden />
+              )}
+              <CaretDownIcon size={12} weight="bold" aria-hidden className="text-glaze-n500" />
+            </>
+          )}
+        </ComboboxTrigger>
+        <ComboboxContent
+          anchor={shellRef}
+          align="start"
+          finalFocus={() => shellRef.current?.querySelector<HTMLElement>('[data-slot=input-group-control]') ?? true}
+          className="w-(--anchor-width) min-w-72"
+        >
+          <ComboboxInput
+            size="sm"
+            showTrigger={false}
+            showClear={false}
+            aria-label="搜索国家、地区或区号"
+            placeholder="搜索国家、地区或区号"
+            className="mb-1.5"
+          />
+          <ComboboxEmpty>没有匹配的国家或地区</ComboboxEmpty>
+          <ComboboxList>
+            {(option: CountryOption) => (
+              <ComboboxItem key={option.value} value={option}>
+                <span aria-hidden className="text-base leading-none">
+                  {getFlag(option.value!)}
+                </span>
+                <span className="truncate">{option.label}</span>
+                <span dir="ltr" className="font-normal text-glaze-n600">+{getCountryCallingCode(option.value!)}</span>
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+    </BaseField.Root>
   )
 }
 

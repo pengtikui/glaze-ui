@@ -14,5 +14,7 @@
   "访问密钥": "Access keys",
   "全部项目": "All projects",
   "支付网关": "Payment gateway",
-  "回调日志": "Webhook logs"
+  "回调日志": "Webhook logs",
+  "项目路径": "Project path",
+  "折叠路径": "Collapsed path"
 }

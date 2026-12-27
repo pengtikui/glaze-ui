@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
 import { move } from '@dnd-kit/helpers'
 import { DragDropProvider } from '@dnd-kit/react'
 import { useSortable } from '@dnd-kit/react/sortable'
@@ -459,11 +460,15 @@ function SortableSlot({
   widget,
   index,
   editing,
+  count,
+  onMove,
   onHide,
 }: {
   widget: BuilderWidget
   index: number
   editing: boolean
+  count: number
+  onMove: (index: number) => void
   onHide: () => void
 }) {
   const { ref, handleRef, isDragging } = useSortable({ id: widget.id, index, disabled: !editing })
@@ -474,27 +479,36 @@ function SortableSlot({
       data-dragging={isDragging || undefined}
       className={cn(
         SIZE_CLASS[widget.size],
-        // The slot owns the grid span; its first child is the card, stretched to fill the slot.
-        // Match by position: every card sets its own `data-slot`.
         'relative flex rounded-tile *:first:min-w-0 *:first:flex-1',
         'data-dragging:z-10 data-dragging:shadow-glaze-overlay',
       )}
     >
-      {widget.render()}
+      <div inert={editing} className="flex *:min-w-0 *:flex-1">{widget.render()}</div>
+      <button
+        ref={handleRef}
+        hidden={!editing}
+        disabled={!editing}
+        type="button"
+        aria-label={`拖拽移动「${widget.title}」`}
+        className="absolute inset-0 z-10 cursor-grab touch-none rounded-tile bg-glaze-canvas/60 outline-2 outline-offset-[-2px] outline-glaze-accent-300 outline-dashed focus-visible:outline-glaze-accent-500 focus-visible:outline-solid active:cursor-grabbing"
+      />
       {editing && (
         <>
-          {/* Covers the card while editing: blocks inner controls and serves as the drag surface. */}
-          <button
-            ref={handleRef}
-            type="button"
-            aria-label={`拖拽移动「${widget.title}」`}
-            className="absolute inset-0 z-10 cursor-grab touch-none rounded-tile bg-glaze-canvas/60 outline-2 outline-offset-[-2px] outline-glaze-accent-300 outline-dashed focus-visible:outline-glaze-accent-500 focus-visible:outline-solid active:cursor-grabbing"
-          />
           <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2">
-            <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-inverse px-3 text-xs font-medium text-glaze-on-inverse">
-              <ArrowsOutCardinalIcon size={14} weight="bold" />
-              {widget.title}
-            </span>
+            <Menu>
+              <MenuTrigger className="glaze-focus pointer-events-auto inline-flex h-8 min-w-0 items-center gap-1.5 rounded-full bg-glaze-inverse px-3 text-xs font-medium text-glaze-on-inverse">
+                <ArrowsOutCardinalIcon size={14} weight="bold" />
+                <span className="truncate">{widget.title}</span>
+                <span className="sr-only">调整位置</span>
+              </MenuTrigger>
+              <MenuContent>
+                {Array.from({ length: count }, (_, position) => (
+                  <MenuItem key={position} disabled={index === position} onClick={() => onMove(position)}>
+                    {`移到第 ${position + 1} 位`}
+                  </MenuItem>
+                ))}
+              </MenuContent>
+            </Menu>
             <button
               type="button"
               aria-label={`隐藏「${widget.title}」`}
@@ -527,6 +541,11 @@ export function DashboardBuilderPage() {
       // Storage may be unavailable (private mode); the layout then lasts for this visit only.
     }
   }
+
+  const reorder = (order: string[]) => update({
+    ...layout,
+    order: [...order, ...layout.order.filter((id) => !order.includes(id))],
+  })
 
   const setHidden = (id: string, hide: boolean) =>
     update({
@@ -595,11 +614,7 @@ export function DashboardBuilderPage() {
           <DragDropProvider
             onDragEnd={(event) => {
               if (event.canceled) return
-              const reordered = move(visible, event)
-              update({
-                ...layout,
-                order: [...reordered, ...layout.order.filter((id) => !reordered.includes(id))],
-              })
+              reorder(move(visible, event))
             }}
           >
             <Grid>
@@ -611,6 +626,12 @@ export function DashboardBuilderPage() {
                     widget={widget}
                     index={index}
                     editing={editing}
+                    count={visible.length}
+                    onMove={(position) => {
+                      const next = visible.filter((item) => item !== id)
+                      next.splice(position, 0, id)
+                      reorder(next)
+                    }}
                     onHide={() => setHidden(id, true)}
                   />
                 ) : null

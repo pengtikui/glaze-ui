@@ -86,7 +86,7 @@ export function AiPlanHeader({ className, children, ...props }: React.ComponentP
     <div data-slot="ai-plan-header" className={cn('flex flex-col gap-2.5', className)} {...props}>
       <BaseCollapsible.Trigger
         data-slot="ai-plan-trigger"
-        className="group flex w-full cursor-pointer items-center justify-between gap-3 text-start outline-none"
+        className="group flex w-full cursor-pointer items-center justify-between gap-3 text-start glaze-focus"
       >
         <div className="flex min-w-0 items-center gap-2.5">
           <span
@@ -114,7 +114,7 @@ export function AiPlanHeader({ className, children, ...props }: React.ComponentP
         </div>
       </BaseCollapsible.Trigger>
       {pct !== null && (
-        <BaseProgress.Root data-slot="ai-plan-progress" value={pct}>
+        <BaseProgress.Root aria-label="计划进度" data-slot="ai-plan-progress" value={pct}>
           <BaseProgress.Track className="h-1.5 w-full overflow-hidden rounded-full bg-glaze-track">
             <BaseProgress.Indicator
               className="h-full rounded-full transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"

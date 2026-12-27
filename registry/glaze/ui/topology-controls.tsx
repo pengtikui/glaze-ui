@@ -163,7 +163,7 @@ export function TopologyToolbarSearch({
         placeholder={placeholder}
         aria-label="搜索拓扑节点"
         className={cn(
-          'w-28 bg-transparent px-1.5 text-xs text-glaze-n900 placeholder:text-glaze-n500 focus:outline-none sm:w-36',
+          'w-28 bg-transparent px-1.5 text-xs text-glaze-n900 placeholder:text-glaze-n600 focus:outline-none sm:w-36',
           className,
         )}
         {...mergeProps<'input'>(
@@ -285,7 +285,7 @@ export function TopologyToolbarDirectionToggle({
       data-slot="topology-toolbar-direction-toggle"
       size={size}
       tooltip={direction === 'LR' ? '改为纵向' : '改为横向'}
-      aria-label="切换布局方向"
+      aria-label={`${direction === 'LR' ? '横向' : '纵向'} · 切换布局方向`}
       {...mergeProps<typeof TopologyToolbarButton>(
         { onClick: () => onDirectionChange?.(direction === 'LR' ? 'TB' : 'LR') },
         props,
@@ -405,7 +405,7 @@ export function TopologyToolbarZoom({ className, ...props }: React.ComponentProp
       <TopologyToolbarButton
         size="sm"
         tooltip="恢复 100%"
-        aria-label="恢复 100% 缩放"
+        aria-label={`${Math.round(zoom * 100)}% · 恢复 100% 缩放`}
         className="w-12 px-0 font-glaze-mono text-xs tabular-nums"
         onClick={() => void zoomTo(1, { duration: 180 })}
       >

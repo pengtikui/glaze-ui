@@ -28,7 +28,7 @@ function ContextAndModelDemo() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <AiModelSelector value={model} onValueChange={setModel}>
-        <AiModelSelectorTrigger hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>
+        <AiModelSelectorTrigger aria-label="选择模型" hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>
         <AiModelSelectorContent side="bottom">
           <AiModelSelectorGroup>
             <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
@@ -91,7 +91,7 @@ export function Example() {
   return (
     <>
       <AiModelSelector value={model} onValueChange={setModel}>
-        <AiModelSelectorTrigger hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>
+        <AiModelSelectorTrigger aria-label="选择模型" hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>
         <AiModelSelectorContent side="bottom">
           <AiModelSelectorGroup>
             <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>

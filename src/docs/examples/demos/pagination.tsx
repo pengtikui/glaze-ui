@@ -18,7 +18,7 @@ function PaginationInteractiveDemo() {
   const totalPages = 12
   return (
     <div className="flex flex-col items-center gap-3">
-      <Pagination>
+      <Pagination aria-label="列表分页">
         <PaginationContent>
           <PaginationItem>
             <PaginationFirst disabled={page <= 1} onClick={() => setPage(1)} />
@@ -58,7 +58,7 @@ function PaginationInteractiveDemo() {
 function PaginationLabeledDemo() {
   const [page, setPage] = React.useState(2)
   return (
-    <Pagination size="md">
+    <Pagination aria-label="带文字的分页" size="md">
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
@@ -101,7 +101,7 @@ export function Example() {
   const [page, setPage] = React.useState(4)
   const totalPages = 12
   return (
-    <Pagination>
+    <Pagination aria-label="列表分页">
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious disabled={page <= 1} onClick={() => setPage(page - 1)} />
@@ -143,7 +143,7 @@ import {
 export function Example() {
   const [page, setPage] = React.useState(2)
   return (
-    <Pagination size="md">
+    <Pagination aria-label="带文字的分页" size="md">
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
@@ -170,7 +170,7 @@ export function Example() {
       title: '首尾页按钮与链接渲染',
       description: 'PaginationFirst / PaginationLast 跳到首尾页；render 传入 <a> 支持服务端分页链接，getPaginationRange 支持自定义 siblingCount。',
       render: () => (
-        <Pagination>
+        <Pagination aria-label="链接分页">
           <PaginationContent>
             <PaginationItem>
               <PaginationFirst render={<a href="#page-1" onClick={(e) => e.preventDefault()} />} />
@@ -216,7 +216,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <Pagination>
+    <Pagination aria-label="链接分页">
       <PaginationContent>
         <PaginationItem><PaginationFirst render={<a href="?page=1" />} /></PaginationItem>
         <PaginationItem><PaginationPrevious render={<a href="?page=5" />} /></PaginationItem>

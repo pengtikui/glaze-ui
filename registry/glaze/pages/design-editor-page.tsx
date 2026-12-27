@@ -337,7 +337,7 @@ export function DesignEditorPage() {
   }
 
   return (
-    <div className="glaze-accent-lilac flex h-svh flex-col overflow-hidden bg-glaze-lilac-dark text-glaze-n900" onKeyDown={handleKeyDown}>
+    <main className="glaze-accent-lilac flex h-svh flex-col overflow-hidden bg-glaze-lilac-dark text-glaze-n900" onKeyDown={handleKeyDown}>
       <header className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2.5">
         <Menubar>
           <MenubarMenu>
@@ -377,7 +377,7 @@ export function DesignEditorPage() {
             </MenubarContent>
           </MenubarMenu>
         </Menubar>
-        <span className="glaze-on-dark truncate font-medium text-glaze-n0 max-md:hidden">花市海报</span>
+        <h1 className="glaze-on-dark m-0 truncate text-base font-medium text-glaze-n0 max-md:sr-only">花市海报</h1>
         <div className="ms-auto flex items-center gap-3">
           <AvatarGroup className="max-sm:hidden">
             <Avatar hue="peach" size="sm"><AvatarFallback>祁</AvatarFallback></Avatar>
@@ -411,7 +411,7 @@ export function DesignEditorPage() {
                       key={item.id}
                       role="button"
                       tabIndex={0}
-                      aria-label={item.name}
+                      aria-label={item.text ? `${item.text} ${item.name}` : item.name}
                       aria-pressed={active}
                       onFocus={() => setSelectedId(item.id)}
                       onPointerDown={(event) => startGesture(event, item, 'move')}
@@ -500,7 +500,7 @@ export function DesignEditorPage() {
             <ToolbarButton aria-label="缩小" className="size-10 p-0" onClick={() => setZoom(clamp(zoom - 0.1, 0.35, 2))}>
               <MinusIcon size={16} />
             </ToolbarButton>
-            <ToolbarButton aria-label="适应窗口" className="h-10 w-14 px-0" onClick={fit}>{Math.round(zoom * 100)}%</ToolbarButton>
+            <ToolbarButton aria-label={`${Math.round(zoom * 100)}% · 适应窗口`} className="h-10 w-14 px-0" onClick={fit}>{Math.round(zoom * 100)}%</ToolbarButton>
             <ToolbarButton aria-label="放大" className="size-10 p-0" onClick={() => setZoom(clamp(zoom + 0.1, 0.35, 2))}>
               <PlusIcon size={16} />
             </ToolbarButton>
@@ -629,6 +629,6 @@ export function DesignEditorPage() {
           </FloatingPanelContent>
         </FloatingPanel>
       </div>
-    </div>
+    </main>
   )
 }

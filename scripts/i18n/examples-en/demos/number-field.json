@@ -17,5 +17,6 @@
   "最大连接数": "Max connections",
   "配额": "Quota",
   "内存配额": "Memory quota",
-  "拖动标签可调": "Drag the label"
+  "拖动标签可调": "Drag the label",
+  "温度": "Temperature"
 }

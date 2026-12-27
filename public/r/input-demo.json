@@ -19,13 +19,13 @@
       "path": "examples/input/usage.tsx",
       "type": "registry:component",
       "target": "components/examples/input/usage.tsx",
-      "content": "import { MagnifyingGlassIcon } from '@phosphor-icons/react'\nimport { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <InputGroup>\n        <InputGroupAddon>\n          <MagnifyingGlassIcon size={16} />\n        </InputGroupAddon>\n        <InputGroupInput placeholder=\"Search nodes\" />\n      </InputGroup>\n      <Input defaultValue=\"web-prod-01\" />\n    </div>\n  )\n}\n"
+      "content": "import { MagnifyingGlassIcon } from '@phosphor-icons/react'\nimport { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <InputGroup>\n        <InputGroupAddon>\n          <MagnifyingGlassIcon size={16} />\n        </InputGroupAddon>\n        <InputGroupInput placeholder=\"Search nodes\" />\n      </InputGroup>\n      <Input aria-label=\"Node name\" defaultValue=\"web-prod-01\" />\n    </div>\n  )\n}\n"
     },
     {
       "path": "examples/input/decorators.tsx",
       "type": "registry:component",
       "target": "components/examples/input/decorators.tsx",
-      "content": "import * as React from 'react'\nimport { AtIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupButton,\n  InputGroupInput,\n  InputGroupText,\n} from '@/components/ui/input'\n\nexport function Example() {\n  const [value, setValue] = React.useState('Quarterly report')\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <InputGroup>\n        <InputGroupAddon>\n          <MagnifyingGlassIcon size={16} />\n        </InputGroupAddon>\n        <InputGroupInput value={value} onChange={(e) => setValue(e.target.value)} />\n        {value && (\n          <InputGroupAddon align=\"inline-end\">\n            <InputGroupButton onClick={() => setValue('')} aria-label=\"Clear\">\n              <XIcon size={13} weight=\"bold\" />\n            </InputGroupButton>\n          </InputGroupAddon>\n        )}\n      </InputGroup>\n      <InputGroup>\n        <InputGroupAddon>\n          <AtIcon size={15} />\n        </InputGroupAddon>\n        <InputGroupInput defaultValue=\"ops-team\" />\n        <InputGroupAddon align=\"inline-end\">\n          <InputGroupText>.example.com</InputGroupText>\n        </InputGroupAddon>\n      </InputGroup>\n    </div>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { AtIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupButton,\n  InputGroupInput,\n  InputGroupText,\n} from '@/components/ui/input'\n\nexport function Example() {\n  const [value, setValue] = React.useState('Quarterly report')\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <InputGroup>\n        <InputGroupAddon>\n          <MagnifyingGlassIcon size={16} />\n        </InputGroupAddon>\n        <InputGroupInput aria-label=\"Search\" value={value} onChange={(e) => setValue(e.target.value)} />\n        {value && (\n          <InputGroupAddon align=\"inline-end\">\n            <InputGroupButton onClick={() => setValue('')} aria-label=\"Clear\">\n              <XIcon size={13} weight=\"bold\" />\n            </InputGroupButton>\n          </InputGroupAddon>\n        )}\n      </InputGroup>\n      <InputGroup>\n        <InputGroupAddon>\n          <AtIcon size={15} />\n        </InputGroupAddon>\n        <InputGroupInput aria-label=\"Username\" defaultValue=\"ops-team\" />\n        <InputGroupAddon align=\"inline-end\">\n          <InputGroupText>.example.com</InputGroupText>\n        </InputGroupAddon>\n      </InputGroup>\n    </div>\n  )\n}\n"
     },
     {
       "path": "examples/input/sizes-and-surface.tsx",
@@ -37,7 +37,7 @@
       "path": "examples/input/disabled-readonly.tsx",
       "type": "registry:component",
       "target": "components/examples/input/disabled-readonly.tsx",
-      "content": "import { Input } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Input disabled defaultValue=\"web-prod-01\" />\n      <Input readOnly defaultValue=\"https://example.com/invite/8f3k2a\" />\n    </div>\n  )\n}\n"
+      "content": "import { Input } from '@/components/ui/input'\n\nexport function Example() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Input disabled aria-label=\"Node name\" defaultValue=\"web-prod-01\" />\n      <Input aria-label=\"Invite link\" readOnly defaultValue=\"https://example.com/invite/8f3k2a\" />\n    </div>\n  )\n}\n"
     }
   ]
 }

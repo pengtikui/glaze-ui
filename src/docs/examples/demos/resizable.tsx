@@ -137,7 +137,7 @@ function ResizableHeroDemo() {
                     TypeScript 5.8
                   </StatusPill>
                 </div>
-                <pre dir="ltr" className="mt-3 flex-1 overflow-auto rounded-inner bg-glaze-n25 p-3.5 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
+                <pre dir="ltr" tabIndex={0} className="mt-3 flex-1 overflow-auto rounded-inner bg-glaze-n25 p-3.5 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
 {`// ${activeFile}
 export function OrderList({ orders }: Props) {
   return (
@@ -225,7 +225,7 @@ function ResizableVariantsDemo() {
         </div>
         <div className="flex items-center gap-2 text-sm font-medium text-glaze-n700">
           <span>显示手柄</span>
-          <Switch checked={withHandle} onCheckedChange={setWithHandle} hue={hue} />
+          <Switch aria-label="显示手柄" checked={withHandle} onCheckedChange={setWithHandle} hue={hue} />
         </div>
       </div>
 
@@ -338,7 +338,7 @@ function ResizableVerticalDemo() {
               PostgreSQL 17
             </HueTag>
           </div>
-          <pre dir="ltr" className="mt-2.5 flex-1 overflow-auto rounded-inner bg-glaze-n0 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
+          <pre dir="ltr" tabIndex={0} className="mt-2.5 flex-1 overflow-auto rounded-inner bg-glaze-n0 p-3 font-glaze-mono text-xs leading-relaxed text-glaze-n900">
 {`SELECT region, count(*) AS active_nodes, round(avg(latency_ms), 1) AS avg_p99
 FROM cluster_telemetry
 WHERE observed_at >= now() - interval '24 hours'
@@ -358,7 +358,7 @@ ORDER BY active_nodes DESC;`}
             <span className="text-sm font-semibold text-glaze-n900">查询结果 · 3 行</span>
             <span className="text-xs text-glaze-n600">耗时 14.2 ms</span>
           </div>
-          <div className="flex-1 overflow-auto rounded-inner bg-glaze-n25 p-2">
+          <div tabIndex={0} className="flex-1 overflow-auto rounded-inner bg-glaze-n25 p-2">
             <div className="grid grid-cols-3 border-b border-glaze-n100 px-3 py-1.5 text-xs font-medium text-glaze-n600">
               <span>区域</span>
               <span className="text-end">活跃节点</span>

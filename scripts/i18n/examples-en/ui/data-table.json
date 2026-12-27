@@ -24,5 +24,6 @@
   "（总计 {total} 条）": " (of {total})",
   "第 <strong className=\"font-bold text-glaze-n900\">{currentPage}</strong> / {pageCount} 页": "Page <strong className=\"font-bold text-glaze-n900\">{currentPage}</strong> / {pageCount}",
   "每页条数": "Rows per page",
-  ">每页<": ">Rows per page<"
+  ">每页<": ">Rows per page<",
+  "行详情": "Row details"
 }

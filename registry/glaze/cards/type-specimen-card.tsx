@@ -48,7 +48,7 @@ export function TypeSpecimenCard({
           <button
             key={option.value}
             type="button"
-            aria-label={option.label}
+            aria-label={`${option.value} ${option.label}`}
             aria-pressed={option.value === weight}
             title={option.label}
             onClick={() => setWeight(option.value)}

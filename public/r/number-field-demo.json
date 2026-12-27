@@ -17,7 +17,7 @@
       "path": "examples/number-field/usage.tsx",
       "type": "registry:component",
       "target": "components/examples/number-field/usage.tsx",
-      "content": "import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n  NumberFieldUnit,\n} from '@/components/ui/number-field'\n\nexport function Example() {\n  return (\n    <NumberField defaultValue={24} min={16} max={32}>\n      <NumberFieldGroup>\n        <NumberFieldDecrement />\n        <NumberFieldInput />\n        <NumberFieldUnit>°C</NumberFieldUnit>\n        <NumberFieldIncrement />\n      </NumberFieldGroup>\n    </NumberField>\n  )\n}\n"
+      "content": "import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n  NumberFieldUnit,\n} from '@/components/ui/number-field'\n\nexport function Example() {\n  return (\n    <NumberField defaultValue={24} min={16} max={32}>\n      <NumberFieldGroup>\n        <NumberFieldDecrement />\n        <NumberFieldInput aria-label=\"Temperature\" />\n        <NumberFieldUnit>°C</NumberFieldUnit>\n        <NumberFieldIncrement />\n      </NumberFieldGroup>\n    </NumberField>\n  )\n}\n"
     },
     {
       "path": "examples/number-field/scrub-and-controlled.tsx",

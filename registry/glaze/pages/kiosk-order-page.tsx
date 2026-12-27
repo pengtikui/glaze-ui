@@ -253,7 +253,7 @@ export function KioskOrderPage() {
 
   if (screen === 'start') {
     return (
-      <div className="glaze-accent-peach grid min-h-svh grid-cols-1 grid-rows-[minmax(16rem,1fr)_auto] bg-glaze-coral-100 text-glaze-coral-900 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-1">
+      <main className="glaze-accent-peach grid min-h-svh grid-cols-1 grid-rows-[minmax(16rem,1fr)_auto] bg-glaze-coral-100 text-glaze-coral-900 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-1">
         <div className="grid min-h-0 grid-cols-2 grid-rows-2 contain-size">
           {[SCENES.noodles, SCENES.coffee, SCENES.cake, SCENES.dish].map((photo) => (
             <img key={photo} src={photo} alt="" className="size-full min-h-0 object-cover" />
@@ -284,23 +284,23 @@ export function KioskOrderPage() {
             ))}
           </div>
         </div>
-      </div>
+      </main>
     )
   }
 
   if (screen === 'done') {
     return (
-      <div className="glaze-accent-peach flex min-h-svh flex-col items-center justify-between gap-10 bg-glaze-lemon-300 p-6 text-center text-glaze-lemon-900 sm:p-12">
+      <main className="glaze-accent-peach flex min-h-svh flex-col items-center justify-between gap-10 bg-glaze-lemon-300 p-6 text-center text-glaze-lemon-900 sm:p-12">
         <span className="text-2xl font-semibold">{service === 'here' ? '堂食 · 叫号后到 2 号窗口' : '外带 · 叫号后到取餐架'}</span>
         <div className="flex flex-col items-center gap-2" role="status">
-          <span className="text-3xl font-semibold">取餐号</span>
+          <h1 className="m-0 text-3xl font-semibold">取餐号</h1>
           <span className="font-glaze-display text-9xl font-bold tracking-tight">A{String(orderNo).padStart(3, '0')}</span>
           <span className="text-2xl">约 8 分钟</span>
         </div>
         <Button onClick={restart} className="h-16 px-10 text-xl">
           完成 · {seconds} 秒
         </Button>
-      </div>
+      </main>
     )
   }
 

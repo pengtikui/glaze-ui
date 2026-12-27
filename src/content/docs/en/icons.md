@@ -9,7 +9,7 @@ order: 4
 
 Look at what the icon does on screen first, then pick the library:
 
-| | UI icons | Feature icons |
+| Feature | UI icons | Feature icons |
 | --- | --- | --- |
 | Where | Buttons, inputs, menus, table actions, list rows, inline status | Card heroes, feature entries, app icons, empty states, result pages |
 | Look | Single color, follows the text | Layered, duotone, or line; one color drives every shade, with a motion on hover |
@@ -23,7 +23,7 @@ Search, preview, and copy icons from all four libraries on the [icons page](/en/
 
 The three look alike, so **use one per project**. Mixed stroke widths and corners never quite line up.
 
-| | Phosphor | Lucide | Remix Icon |
+| Feature | Phosphor | Lucide | Remix Icon |
 | --- | --- | --- | --- |
 | Package | `@phosphor-icons/react` | `lucide-react` | `@remixicon/react` |
 | Good for | New projects; the default choice | Projects already on shadcn's default icons | Chinese platform logos, or paired line / fill icons |
@@ -83,7 +83,7 @@ import BellPlusIcon from 'kubai-icons-react/icons/bell-plus' // with a badge
 
 Kubai icons come in three styles. The import path picks the style; `FeatureIcon` takes all of them the same way:
 
-| | Layered | Duotone | Line |
+| Feature | Layered | Duotone | Line |
 | --- | --- | --- | --- |
 | Import path | `kubai-icons-react/icons/*` | `kubai-icons-react/duotone/icons/*` | `kubai-icons-react/line/icons/*` |
 | Look | Gradients and a soft shadow | One dark and one light flat tone | Strokes of even width |

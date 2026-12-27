@@ -281,6 +281,8 @@ function ToastViewport({
     <BaseToast.Portal dir={useDirection()}>
       <BaseToast.Viewport
         data-slot="toast-viewport"
+        role={toasts.length ? 'region' : 'group'}
+        aria-label={typeof document !== 'undefined' && document.documentElement.lang.startsWith('en') ? 'Notifications' : '通知'}
         data-position={position}
         style={{ zIndex: layer }}
         className={cn('glaze-toast-viewport', className)}
@@ -385,6 +387,8 @@ function AnchoredToastViewport({ className }: { className?: string }) {
     <BaseToast.Portal dir={useDirection()}>
       <BaseToast.Viewport
         data-slot="toast-viewport"
+        role="group"
+        aria-label={typeof document !== 'undefined' && document.documentElement.lang.startsWith('en') ? 'Contextual notifications' : '操作通知'}
         className={cn('glaze-toast-anchored-viewport', className)}
       >
         {toasts.map((toast) => {

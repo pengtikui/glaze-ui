@@ -239,7 +239,7 @@ export function MusicPlayerPage() {
                     onClick={() => setTime(lineStart(song, line))}
                     className={cn(
                       'w-full cursor-pointer rounded-inner px-3 py-1.5 text-start font-glaze-display text-3xl font-semibold tracking-tight outline-none transition-opacity duration-300 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-glaze-accent-300 motion-reduce:transition-none sm:text-5xl',
-                      line === activeLine ? 'opacity-100' : line < activeLine ? 'opacity-25' : 'opacity-40',
+                      line === activeLine ? 'opacity-100' : line < activeLine ? 'opacity-75' : 'opacity-85',
                     )}
                   >
                     {text}
@@ -290,7 +290,6 @@ export function MusicPlayerPage() {
               <CarouselItem key={album.title} className="basis-2/5 sm:basis-1/4 lg:basis-1/6">
                 <button
                   type="button"
-                  aria-label={`播放《${album.title}》`}
                   onClick={() => playSong(album.songId)}
                   className="group flex w-full cursor-pointer flex-col gap-3 rounded-inner text-start outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-300"
                 >
@@ -301,6 +300,7 @@ export function MusicPlayerPage() {
                     </span>
                   </span>
                   <span className="flex min-w-0 flex-col">
+                    <span className="sr-only">播放</span>
                     <span className="truncate text-base font-semibold">{album.title}</span>
                     <span className="truncate text-sm text-glaze-n0/70">{album.artist}</span>
                   </span>

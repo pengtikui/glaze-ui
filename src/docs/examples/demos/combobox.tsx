@@ -96,7 +96,7 @@ function ComboboxMultipleDemo() {
                 {selected.map((item) => (
                   <ComboboxChip key={item.value}>{item.label}</ComboboxChip>
                 ))}
-                <ComboboxChipsInput placeholder={selected.length === 0 ? '添加团队' : ''} />
+                <ComboboxChipsInput aria-label="添加团队" placeholder={selected.length === 0 ? '添加团队' : ''} />
               </>
             )}
           </ComboboxValue>
@@ -295,7 +295,7 @@ export function Example() {
                 {selected.map((item) => (
                   <ComboboxChip key={item.value}>{item.label}</ComboboxChip>
                 ))}
-                <ComboboxChipsInput placeholder={selected.length === 0 ? '添加团队' : ''} />
+                <ComboboxChipsInput aria-label="添加团队" placeholder={selected.length === 0 ? '添加团队' : ''} />
               </>
             )}
           </ComboboxValue>
@@ -443,7 +443,7 @@ export function Example() {
       render: () => (
         <div className="flex w-full max-w-sm flex-col gap-3">
           <Combobox items={TEAM_ITEMS} defaultValue={TEAM_ITEMS[0]}>
-            <ComboboxInput size="sm" surface="white" showIcon={false} showClear={false} />
+            <ComboboxInput aria-label="选择团队" size="sm" surface="white" showIcon={false} showClear={false} />
             <ComboboxContent>
               <ComboboxList>
                 {(item: Team) => (
@@ -473,7 +473,7 @@ export function Example() {
   return (
     <div className="flex flex-col gap-3">
       <Combobox items={[{ value: 'frontend', label: '前端' }]}>
-        <ComboboxInput size="sm" surface="white" showIcon={false} showClear={false} />
+        <ComboboxInput aria-label="选择团队" size="sm" surface="white" showIcon={false} showClear={false} />
         <ComboboxContent>
           <ComboboxList>
             {(item: { value: string; label: string }) => (

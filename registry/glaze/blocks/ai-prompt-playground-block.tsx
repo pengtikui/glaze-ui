@@ -429,7 +429,7 @@ export function AiPromptPlaygroundBlock({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <AiModelSelector value={model.id} onValueChange={onSelectModel}>
-              <AiModelSelectorTrigger hue={model.hue}>{model.name}</AiModelSelectorTrigger>
+              <AiModelSelectorTrigger aria-label="选择模型" hue={model.hue}>{model.name}</AiModelSelectorTrigger>
               <AiModelSelectorContent side="bottom" align="start">
                 <AiModelSelectorGroup>
                   <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>

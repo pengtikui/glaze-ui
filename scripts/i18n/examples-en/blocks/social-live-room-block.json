@@ -43,5 +43,7 @@
   "查看商品": "Show product",
   "点赞": "Like",
   "礼物": "Gifts",
-  "余额": "Balance"
+  "余额": "Balance",
+  "继续接收消息": "Resume chat",
+  "暂停接收消息": "Pause chat"
 }

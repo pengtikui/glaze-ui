@@ -105,6 +105,7 @@ export function SocialSupportCard({
         )}
         {goalPercent !== undefined && (
           <Progress
+            aria-label={title}
             value={Math.min(100, goalPercent + added * 2)}
             hue="peach"
             className={theme.dark ? '**:data-[slot=progress-indicator]:bg-glaze-n0' : undefined}

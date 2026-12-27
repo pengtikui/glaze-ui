@@ -14,5 +14,8 @@
   "缓存": "Cache",
   "归档配额": "Archive quota",
   "夜间备份": "Nightly backup",
-  "同步校验中": "Verifying sync"
+  "同步校验中": "Verifying sync",
+  "已完成": "Completed",
+  "下载进度": "Download progress",
+  "存储用量": "Storage used"
 }

@@ -7,7 +7,7 @@ order: 1
 
 ## What's Inside
 
-| | Count | Installed To | Contents |
+| Category | Count | Installed To | Contents |
 | --- | --- | --- | --- |
 | [Components](/en/docs/components) | 144 | `components/ui/` | Buttons, forms, overlays, tables, charts, AI chat, topology |
 | [Cards](/en/cards) | 242 | `components/cards/` | Metrics, charts, workspace, finance, and smart-home cards for a 4-column grid |

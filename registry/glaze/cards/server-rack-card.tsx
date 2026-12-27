@@ -50,6 +50,7 @@ export function ServerRackCard({
             </span>
             <div className="min-w-0 flex-1">
               <Progress
+                aria-label={b.id}
                 value={b.load}
                 className={cn(
                   b.load > 80

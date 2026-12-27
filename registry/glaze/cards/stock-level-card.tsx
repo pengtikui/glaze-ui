@@ -75,6 +75,7 @@ export function StockLevelCard({
                   <span
                     className="absolute -inset-y-0.5 w-0.5 -translate-x-1/2 rtl:translate-x-1/2 rounded-full bg-(--tile-ink)"
                     style={{ insetInlineStart: `${(item.safety / item.capacity) * 100}%` }}
+                    role="img"
                     aria-label={`安全库存 ${item.safety}`}
                   />
                 </span>

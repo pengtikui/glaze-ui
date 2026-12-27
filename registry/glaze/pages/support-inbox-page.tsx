@@ -211,7 +211,7 @@ export function SupportInboxPage() {
   }
 
   return (
-    <div className="glaze-accent-sky flex h-dvh gap-4 bg-glaze-canvas p-3 text-glaze-n900 sm:p-4">
+    <main className="glaze-accent-sky flex h-dvh gap-4 bg-glaze-canvas p-3 text-glaze-n900 sm:p-4">
       <aside className={cn('flex w-full flex-col gap-4 md:w-80 md:shrink-0', threadOpen && 'hidden md:flex')}>
         <h1 className="m-0 px-2 pt-2 font-glaze-display text-2xl font-semibold tracking-tight">客服会话</h1>
         <SegmentedControl<Queue>
@@ -397,6 +397,6 @@ export function SupportInboxPage() {
           ))}
         </section>
       </Tile>
-    </div>
+    </main>
   )
 }

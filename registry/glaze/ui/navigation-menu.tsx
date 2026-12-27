@@ -19,7 +19,7 @@ export function NavigationMenu({
   return (
     <BaseNav.Root
       data-slot="navigation-menu"
-      className={cn('relative inline-flex', className)}
+      className={cn('relative inline-flex min-w-0 max-w-full', className)}
       {...props}
     >
       {children}
@@ -35,7 +35,7 @@ export function NavigationMenuList({
   return (
     <BaseNav.List
       data-slot="navigation-menu-list"
-      className={cn('flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}
+      className={cn('flex min-w-0 flex-wrap items-center gap-1 rounded-full bg-glaze-n50 p-1 max-sm:rounded-inner', className)}
       {...props}
     />
   )

@@ -1008,6 +1008,14 @@ Also takes the props of [Button](https://raw.githubusercontent.com/pengtikui/gla
 | `errors` | `string[]` | Yes | Normalized error messages from the field's validation meta |
 | `disabled` | `boolean` | Yes | Whether the field item is marked disabled |
 
+**`FormParts`**
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `required` | `boolean` | No |
+| `description` | `string` | No |
+| `message` | `string` | No |
+
 - `FormErrorVisibility` = `'touched' \| 'blurred' \| 'submitted' \| 'always'`
 
 ### Data Attributes

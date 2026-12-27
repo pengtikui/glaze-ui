@@ -637,7 +637,7 @@ export function AiStudioDemoPage() {
 
           <div className="flex items-center gap-2">
             <AiModelSelector value={model} onValueChange={setModel}>
-              <AiModelSelectorTrigger surface="white" hue={currentModel?.hue}>
+              <AiModelSelectorTrigger aria-label="选择模型" surface="white" hue={currentModel?.hue}>
                 {currentModel?.name}
               </AiModelSelectorTrigger>
               <AiModelSelectorContent side="bottom">
@@ -676,7 +676,7 @@ export function AiStudioDemoPage() {
       {workspaceMode === 'studio' ? (
         <main className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-12">
           {/* Left Session Rail */}
-          <aside className="flex flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-4 lg:col-span-3 xl:col-span-2">
+          <aside aria-label="会话" className="flex flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-4 lg:col-span-3 xl:col-span-2">
             <div className="flex flex-col gap-3">
               <Button
                 variant="primary"
@@ -1087,7 +1087,7 @@ export function AiStudioDemoPage() {
 
           {/* Right Inspector Panel */}
           {inspectorOpen && (
-            <aside className="flex flex-col gap-3 rounded-tile bg-glaze-n0 p-4 lg:col-span-12 xl:col-span-4">
+            <aside aria-label="工作区" className="flex flex-col gap-3 rounded-tile bg-glaze-n0 p-4 lg:col-span-12 xl:col-span-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-base font-semibold text-glaze-n900">
                   工作区

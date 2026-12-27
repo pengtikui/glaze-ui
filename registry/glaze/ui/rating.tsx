@@ -110,7 +110,7 @@ export function Rating({
         const isFull = display >= starNum
         const isHalf = !isFull && allowHalf && display >= starNum - 0.5
 
-        const computePointerScore = (e: React.MouseEvent<HTMLButtonElement>) => {
+        const computePointerScore = (e: React.MouseEvent<HTMLSpanElement>) => {
           if (!allowHalf) return starNum
           const rect = e.currentTarget.getBoundingClientRect()
           const offset = rtl ? rect.right - e.clientX : e.clientX - rect.left
@@ -134,11 +134,9 @@ export function Rating({
         }
 
         return (
-          <button
+          <span
             key={starNum}
-            type="button"
-            tabIndex={-1}
-            aria-label={`${starNum} 星`}
+            aria-hidden="true"
             onMouseMove={(e) => setHovered(computePointerScore(e))}
             onClick={(e) => select(computePointerScore(e), createChangeEventDetails('item-press', e))}
             className="inline-flex cursor-pointer items-center justify-center rounded-full p-0.5 transition-transform duration-150 hover:scale-110 active:scale-95"
@@ -149,7 +147,7 @@ export function Rating({
             ) : (
               <StarIcon size={px} weight={isFull ? 'fill' : 'regular'} />
             )}
-          </button>
+          </span>
         )
       })}
     </div>

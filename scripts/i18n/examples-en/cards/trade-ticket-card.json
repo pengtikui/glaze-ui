@@ -19,5 +19,6 @@
   ">元<": ">USD<",
   "委托数量": "Quantity",
   ">股<": ">shares<",
-  "快捷仓位": "Quick size"
+  "快捷仓位": "Quick size",
+  "委托类型": "Order type"
 }

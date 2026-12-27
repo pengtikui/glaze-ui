@@ -66,7 +66,7 @@ function ToolbarRichDemo() {
         <ToolbarSeparator />
         <div className="w-24">
           <Select items={FONT_SIZES} value={fontSize} onValueChange={(v) => v && setFontSize(v)}>
-            <SelectTrigger size="sm" surface="white">
+            <SelectTrigger aria-label="字号" size="sm" surface="white">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -140,7 +140,7 @@ export function Example() {
       </ToggleGroup>
       <ToolbarSeparator />
       <Select items={FONT_SIZES} value={fontSize} onValueChange={(v) => v && setFontSize(v)}>
-        <SelectTrigger size="sm" surface="white" className="w-24">
+        <SelectTrigger aria-label="字号" size="sm" surface="white" className="w-24">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

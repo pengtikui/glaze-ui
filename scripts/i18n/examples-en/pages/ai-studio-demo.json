@@ -145,5 +145,6 @@
   "编写单元测试": "Write unit tests",
   "查看与「${text}」相关的集群指标和最近的变更记录。": "Checking cluster metrics and recent changes related to “${text}”.",
   "已根据「${text}」整理出处理建议和风险清单。": "Here are suggested fixes and risks for “${text}”.",
-  "发布流程迁移": "CI migration"
+  "发布流程迁移": "CI migration",
+  "会话": "Conversations"
 }

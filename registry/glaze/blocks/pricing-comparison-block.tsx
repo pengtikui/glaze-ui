@@ -161,7 +161,7 @@ export function PricingComparisonBlock({
             >
               <NumberFieldGroup surface="white">
                 <NumberFieldDecrement />
-                <NumberFieldInput />
+                <NumberFieldInput aria-label="席位数" />
                 <NumberFieldUnit>席</NumberFieldUnit>
                 <NumberFieldIncrement />
               </NumberFieldGroup>

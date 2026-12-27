@@ -25,16 +25,16 @@ const SOFT_CLASSES: Record<Hue, string> = {
 }
 
 const SOLID_CLASSES: Record<Hue, string> = {
-  sky: 'bg-glaze-sky-500',
-  mint: 'bg-glaze-mint-500',
-  peach: 'bg-glaze-peach-500',
-  lilac: 'bg-glaze-lilac-500',
-  rose: 'bg-glaze-rose-500',
-  lemon: 'bg-glaze-lemon-500',
-  aqua: 'bg-glaze-aqua-500',
-  periwinkle: 'bg-glaze-periwinkle-500',
-  accent: 'bg-glaze-accent-500',
-  coral: 'bg-glaze-coral-500',
+  sky: 'bg-glaze-sky-700',
+  mint: 'bg-glaze-mint-700',
+  peach: 'bg-glaze-peach-700',
+  lilac: 'bg-glaze-lilac-700',
+  rose: 'bg-glaze-rose-700',
+  lemon: 'bg-glaze-lemon-700',
+  aqua: 'bg-glaze-aqua-700',
+  periwinkle: 'bg-glaze-periwinkle-700',
+  accent: 'bg-glaze-accent-700',
+  coral: 'bg-glaze-coral-700',
 }
 
 const SIZE_CLASSES = {
@@ -60,8 +60,7 @@ export function HueTag({
         'inline-flex items-center gap-1 rounded-full font-medium whitespace-nowrap select-none',
         SIZE_CLASSES[size],
         tone === 'neutral' && 'bg-glaze-n50 text-glaze-n700',
-        // Text on solid fills is white in both color modes
-        tone === 'solid' && cn('glaze-on-dark text-glaze-n0', SOLID_CLASSES[hue]),
+        tone === 'solid' && cn('text-glaze-on-inverse', SOLID_CLASSES[hue]),
         tone === 'soft' && SOFT_CLASSES[hue],
         className,
       )}

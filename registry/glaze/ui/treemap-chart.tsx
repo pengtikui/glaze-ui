@@ -160,9 +160,22 @@ function GlazeTreemapCell({
   const clippedLabel = labelText.length > maxChars ? `${labelText.slice(0, maxChars - 1)}…` : labelText
 
   const action = entry && actionOf?.(entry.node)
+  const formatted = value == null ? '' : valueFormatter ? valueFormatter(value, name) : value.toLocaleString()
+  const valueText = typeof formatted === 'string' || typeof formatted === 'number' ? formatted : value
 
   return (
-    <g onClick={action} className={action && 'cursor-pointer transition-opacity hover:opacity-85'}>
+    <g
+      role={action ? 'button' : 'img'}
+      tabIndex={action ? 0 : undefined}
+      aria-label={`${labelText} ${valueText ?? ''}`.trim()}
+      onClick={action}
+      onKeyDown={action ? (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return
+        event.preventDefault()
+        if (!event.repeat) action()
+      } : undefined}
+      className={action && 'glaze-focus cursor-pointer transition-opacity hover:opacity-85'}
+    >
       <rect
         x={x + pad}
         y={y + pad}
@@ -197,7 +210,7 @@ function GlazeTreemapCell({
           fontWeight={500}
           style={{ pointerEvents: 'none', fontVariantNumeric: 'tabular-nums' }}
         >
-          {String(valueFormatter ? valueFormatter(value, name) : value.toLocaleString())}
+          {valueText}
         </text>
       )}
     </g>
@@ -263,6 +276,13 @@ export function TreemapChart({
   const theme = useChartTheme(tone)
   const shouldAnimate = useChartAnimate(animate)
   const [path, setPath] = React.useState<string[]>([])
+
+  const currentLevel = React.useRef<HTMLSpanElement>(null)
+  const previousPath = React.useRef(path)
+  React.useLayoutEffect(() => {
+    if (previousPath.current !== path) currentLevel.current?.focus({ preventScroll: true })
+    previousPath.current = path
+  }, [path])
 
   // Names instead of nodes, so the open level survives a data refresh
   const trail: TreemapNode[] = []
@@ -360,14 +380,14 @@ export function TreemapChart({
   if (!drilldown) return chart
   return (
     <div className="flex w-full min-w-0 flex-col gap-2">
-      <Breadcrumb>
+      <Breadcrumb aria-label="矩形树图路径">
         <BreadcrumbList>
           {[rootLabel, ...trail.map((n) => n.name)].map((name, idx, all) => (
             <React.Fragment key={`${name}-${idx}`}>
               {idx > 0 && <BreadcrumbSeparator />}
               <BreadcrumbItem>
                 {idx === all.length - 1 ? (
-                  <BreadcrumbPage>{name}</BreadcrumbPage>
+                  <BreadcrumbPage ref={currentLevel} tabIndex={-1} className="glaze-focus">{name}</BreadcrumbPage>
                 ) : (
                   <BreadcrumbLink
                     render={<button type="button" onClick={() => setPath(trail.slice(0, idx).map((n) => n.name))} />}

@@ -29,7 +29,7 @@
   "{index + 1} 号 {STATIONS[index]!.name} {call.reason}": "{index + 1} · {STATIONS[index]!.name}: {call.reason}",
   "已恢复": "Resolved",
   "正常生产": "Running normally",
-  "`${station.name}，${down ? '已呼叫，点击恢复' : '点击呼叫'}`": "`${station.name}, ${down ? 'help called, press to resolve' : 'press to call for help'}`",
+  "`${index + 1} ${station.name}，${down ? '已呼叫，点击恢复' : '点击呼叫'}`": "`${index + 1} ${station.name}, ${down ? 'help called, press to resolve' : 'press to call for help'}`",
   "每小时产量": "Output per hour",
   "目标 {": "Target {"
 }

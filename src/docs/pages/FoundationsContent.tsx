@@ -908,7 +908,7 @@ function DarkModePreviewCard({
           <span className="inline-flex h-8 items-center rounded-full bg-glaze-inverse px-3.5 text-xs font-medium text-glaze-on-inverse">
             {copy.darkPrimaryAction}
           </span>
-          <span className="inline-flex h-8 items-center rounded-full bg-glaze-accent-500 px-3.5 text-xs font-medium text-glaze-on-accent">
+          <span className="inline-flex h-8 items-center rounded-full bg-glaze-accent-700 px-3.5 text-xs font-medium text-glaze-on-inverse">
             {copy.darkAccentAction}
           </span>
           <span className="inline-flex h-8 items-center rounded-full bg-glaze-n50 px-3 text-xs font-medium text-glaze-n700">

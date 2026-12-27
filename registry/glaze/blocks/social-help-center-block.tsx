@@ -107,7 +107,7 @@ export function SocialHelpCenterBlock({
       {...props}
     >
       <Tile tone="periwinkle" className="items-center gap-6 px-6 py-10">
-        <h3 className="m-0 text-center font-glaze-display text-3xl font-semibold">{title}</h3>
+        <h2 className="m-0 text-center font-glaze-display text-3xl font-semibold">{title}</h2>
         <InputGroup surface="white" className="w-full max-w-lg">
           <InputGroupAddon>
             <MagnifyingGlassIcon size={18} />

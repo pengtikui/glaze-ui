@@ -11484,7 +11484,7 @@
       "registryName": "sortable-list",
       "exportName": "SortableList",
       "category": "data",
-      "summary": "List people reorder by dragging or from the keyboard.",
+      "summary": "Reorder a list by dragging, choosing a position or using the keyboard.",
       "keywords": [
         "sortable",
         "list",

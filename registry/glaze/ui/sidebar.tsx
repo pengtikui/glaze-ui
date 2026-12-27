@@ -474,7 +474,7 @@ export function SidebarGroupLabel({ className, render, ...props }: SidebarGroupL
     props: {
       'data-slot': 'sidebar-group-label',
       className: cn(
-        'mb-1 flex h-5.5 shrink-0 items-center gap-1 px-3 text-xs font-medium tracking-wide text-glaze-n600 uppercase outline-none transition-colors',
+        'mb-1 flex h-6 shrink-0 items-center gap-1 px-3 text-xs font-medium tracking-wide text-glaze-n600 uppercase outline-none transition-colors',
         '[&:is(button)]:cursor-pointer [&:is(button)]:hover:text-glaze-n900 [&>svg]:shrink-0',
         className,
       ),
@@ -504,7 +504,7 @@ export function SidebarGroupAction({ className, ...props }: React.ComponentProps
       type="button"
       data-slot="sidebar-group-action"
       className={cn(
-        'glaze-hit-area [--glaze-hit-size:32px] absolute top-3 end-3 inline-flex h-5.5 w-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none group-first/sidebar-group:top-1 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        'glaze-hit-area [--glaze-hit-size:32px] absolute top-3 end-3 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none group-first/sidebar-group:top-1 hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,
         className,
       )}

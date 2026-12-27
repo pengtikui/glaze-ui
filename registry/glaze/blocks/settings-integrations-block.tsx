@@ -530,7 +530,7 @@ export function SettingsIntegrationsBlock({
                     }))
                   }
                 >
-                  <SelectTrigger surface="soft">
+                  <SelectTrigger aria-label="环境" surface="soft">
                     <SelectValue placeholder="选择环境" />
                   </SelectTrigger>
                   <SelectContent>

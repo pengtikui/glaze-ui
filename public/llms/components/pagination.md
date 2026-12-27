@@ -28,7 +28,7 @@ export function Example() {
   const [page, setPage] = React.useState(4)
   const totalPages = 12
   return (
-    <Pagination>
+    <Pagination aria-label="List pages">
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious disabled={page <= 1} onClick={() => setPage(page - 1)} />
@@ -71,7 +71,7 @@ import {
 export function Example() {
   const [page, setPage] = React.useState(2)
   return (
-    <Pagination size="md">
+    <Pagination aria-label="Pages with text labels" size="md">
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
@@ -114,7 +114,7 @@ import {
 
 export function Example() {
   return (
-    <Pagination>
+    <Pagination aria-label="Page links">
       <PaginationContent>
         <PaginationItem><PaginationFirst render={<a href="?page=1" />} /></PaginationItem>
         <PaginationItem><PaginationPrevious render={<a href="?page=5" />} /></PaginationItem>

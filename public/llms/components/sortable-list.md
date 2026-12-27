@@ -1,13 +1,13 @@
 # SortableList
 
-> List people reorder by dragging or from the keyboard.
+> Reorder a list by dragging, choosing a position or using the keyboard.
 
 - Install: `npx shadcn@latest add @glaze/sortable-list`
 - For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import from: `@/components/ui/sortable-list`
 - Exports: `SortableList`, `SortableListItem`, `SortableListHandle`
 - npm dependencies: `@base-ui/react`, `@dnd-kit/dom`, `@dnd-kit/helpers`, `@dnd-kit/react`, `@phosphor-icons/react`, `cn`
-- Registry dependencies: `@glaze/controllable`, `@glaze/style`
+- Registry dependencies: `@glaze/controllable`, `@glaze/menu`, `@glaze/style`
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/sortable-list.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/sortable-list-demo.json
 
 ## Usage
@@ -204,6 +204,7 @@ Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/We
 | `disabled` | `boolean` | Yes | — |
 | `grabbedId` | `string \| null` | Yes | Item picked up from the keyboard |
 | `getLabel` | `(id: string) => string` | Yes | — |
+| `moveTo` | `(id: string, position: number, event: React.MouseEvent) => void` | Yes | — |
 | `onHandleKeyDown` | `(event: React.KeyboardEvent<HTMLElement>, id: string) => void` | Yes | — |
 
 **`SortableItemContextValue`**
@@ -216,8 +217,8 @@ Also takes the props of [`<button>`](https://developer.mozilla.org/en-US/docs/We
 | `handleRef` | `(element: Element \| null) => void` | Yes | — |
 | `registerHandle` | `() => () => void` | Yes | Tells the item that a handle takes over dragging and keys |
 
-- `SortableListChangeEventDetails` = `ChangeEventDetails<'drag' \| 'keyboard' \| 'escape-key'>` — `escape-key` when Escape puts an item picked up from the keyboard back
-- `SortableListCommitEventDetails` = `CommitEventDetails<'drag' \| 'keyboard' \| 'focus-out'>` — `focus-out` when focus leaves the list while an item is picked up
+- `SortableListChangeEventDetails` = `ChangeEventDetails<'drag' \| 'item-press' \| 'keyboard' \| 'escape-key'>` — `escape-key` when Escape puts an item picked up from the keyboard back
+- `SortableListCommitEventDetails` = `CommitEventDetails<'drag' \| 'item-press' \| 'keyboard' \| 'focus-out'>` — `focus-out` when focus leaves the list while an item is picked up
 
 ### Data Attributes
 

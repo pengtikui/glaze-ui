@@ -33,7 +33,7 @@ export function StatusCard({
 }: StatusCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size={size} tone={tone} onClick={onClick} interactive={Boolean(onClick)} data-slot="status-card" className={className} {...props}>
+    <Tile render={onClick ? <button type="button" /> : undefined} size={size} tone={tone} onClick={onClick} interactive={Boolean(onClick)} data-slot="status-card" className={className} {...props}>
       <StatusDot status={status} mode={animated ? 'ripple' : 'static'} size="lg" className="absolute end-6.5 top-7" />
       <span className="truncate pe-6 text-sm font-medium" style={{ color: theme.soft }}>
         {label}

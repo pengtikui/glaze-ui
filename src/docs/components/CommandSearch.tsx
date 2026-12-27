@@ -32,6 +32,7 @@ type SearchItem = SearchIndexItem
 
 export interface CommandSearchProps {
   open: boolean
+  returnFocus: React.RefObject<HTMLElement | null>
   onOpenChange: (open: boolean) => void
   /** `/<locale>/search-index.json`, or `null` while it is still loading. */
   index: SearchIndex | null
@@ -43,7 +44,7 @@ const EMPTY_ITEMS: SearchItem[] = []
  * ⌘K dialog. Loaded lazily by `HeaderActionsIsland` (which also owns the keyboard shortcut), so the
  * command palette and its index stay out of every page's initial bundle.
  */
-export default function CommandSearch({ open, onOpenChange, index }: CommandSearchProps) {
+export default function CommandSearch({ open, onOpenChange, index, returnFocus }: CommandSearchProps) {
   const { navigate, locale } = useRouter()
   const ui = getUi(locale)
   const [query, setQuery] = React.useState('')
@@ -120,7 +121,7 @@ export default function CommandSearch({ open, onOpenChange, index }: CommandSear
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent finalFocus={returnFocus}>
         <CommandDialogTitle>{ui.search.title}</CommandDialogTitle>
         <CommandDialogDescription>{ui.search.description}</CommandDialogDescription>
         <Command loop>

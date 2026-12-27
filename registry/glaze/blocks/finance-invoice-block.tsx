@@ -130,7 +130,7 @@ export function FinanceInvoiceBlock({
       <Tile className="min-w-0 gap-8 p-6 sm:p-8 lg:col-span-2">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h3 className="m-0 font-glaze-display text-2xl font-semibold">发票</h3>
+            <h2 className="m-0 font-glaze-display text-2xl font-semibold">发票</h2>
             <span className="font-glaze-mono text-sm text-glaze-n600">{invoice.number}</span>
           </div>
           <div className="grid grid-cols-[auto_auto] gap-x-4 gap-y-1 text-sm tabular-nums">

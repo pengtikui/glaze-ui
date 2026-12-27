@@ -270,7 +270,8 @@ export function CalendarPlannerPage() {
                           dayEvents.map((ev) => {
                             const pal = HUE_PALETTES[ev.hue]
                             return (
-                              <div
+                              <button
+                                type="button"
                                 key={ev.id}
                                 onClick={() =>
                                   toast({
@@ -279,35 +280,35 @@ export function CalendarPlannerPage() {
                                     status: 'info',
                                   })
                                 }
-                                className="flex cursor-pointer flex-col gap-2 rounded-inner p-3 transition-transform hover:-translate-y-0.5"
+                                className="glaze-focus flex cursor-pointer flex-col text-start gap-2 rounded-inner p-3 transition-transform hover:-translate-y-0.5"
                                 style={{ backgroundColor: pal[100], color: pal[900] }}
                               >
-                                <div className="flex items-center justify-between text-xs font-medium">
+                                <span className="flex items-center justify-between text-xs font-medium">
                                   <span className="inline-flex items-center gap-1 tabular-nums">
                                     <ClockIcon size={14} weight="bold" />
                                     {ev.time}
                                   </span>
                                   <span>{ev.duration}</span>
-                                </div>
-                                <div className="text-sm font-semibold">
+                                </span>
+                                <span className="text-sm font-semibold">
                                   {ev.title}
-                                </div>
-                                <div className="flex items-center gap-1 text-xs opacity-80">
+                                </span>
+                                <span className="flex items-center gap-1 text-xs opacity-80">
                                   <MapPinIcon size={14} />
                                   <span className="truncate">{ev.location}</span>
-                                </div>
-                                <div className="flex items-center justify-between pt-1">
-                                  <div className="flex -space-x-1.5">
+                                </span>
+                                <span className="flex items-center justify-between pt-1">
+                                  <span className="flex -space-x-1.5">
                                     {ev.attendees.map((a) => (
                                       <Avatar key={a} hue={ev.hue} size="xs" className="bg-glaze-n0"><AvatarFallback>{a}</AvatarFallback></Avatar>
                                     ))}
-                                  </div>
+                                  </span>
                                   <span className="inline-flex items-center gap-1 text-xs font-medium tabular-nums">
                                     <UsersIcon size={14} />
                                     {ev.attendees.length}
                                   </span>
-                                </div>
-                              </div>
+                                </span>
+                              </button>
                             )
                           })
                         )}

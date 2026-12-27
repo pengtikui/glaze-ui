@@ -6,7 +6,7 @@ export function FieldSet({ className, ...props }: React.ComponentProps<typeof Ba
   return (
     <BaseFieldset.Root
       data-slot="field-set"
-      className={cn('flex w-full flex-col gap-4 rounded-inner bg-glaze-n25 p-5', className)}
+      className={cn('flex w-full min-w-0 flex-col gap-4 rounded-inner bg-glaze-n25 p-5', className)}
       {...props}
     />
   )

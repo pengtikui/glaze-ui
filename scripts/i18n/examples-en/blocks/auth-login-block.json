@@ -23,5 +23,6 @@
   "<span>登录</span>": "<span>Sign in</span>",
   "请在设备上确认 Passkey": "Confirm the passkey on your device",
   "Passkey 登录": "Sign in with passkey",
-  "yunfan": "cloudsail"
+  "yunfan": "cloudsail",
+  "密码": "Password"
 }

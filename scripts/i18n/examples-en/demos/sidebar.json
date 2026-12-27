@@ -46,5 +46,8 @@
   "收起": "Collapse",
   "展开": "Expand",
   "更多": "More",
-  "设置": "Settings"
+  "设置": "Settings",
+  "工作区导航": "Workspace navigation",
+  "布局示例导航": "Layout example navigation",
+  "操作示例导航": "Actions example navigation"
 }

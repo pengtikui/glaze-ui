@@ -233,7 +233,7 @@ export function AiChatWorkbenchBlock({
                   onModelChange?.(next)
                 }}
               >
-                <AiModelSelectorTrigger hue={currentModel.hue}>
+                <AiModelSelectorTrigger aria-label="选择模型" hue={currentModel.hue}>
                   {currentModel.name}
                 </AiModelSelectorTrigger>
                 <AiModelSelectorContent>

@@ -41,8 +41,8 @@
   ],
   "whenToUse": [
     {
-      "zh": "手机上的付款、转账、下单等要避免误触的操作",
-      "en": "Payments, transfers, and orders on phones that must not happen by accident"
+      "zh": "付款、转账、下单等操作可滑动确认，也可点按滑块后在对话框确认",
+      "en": "For payments, transfers and orders, slide to confirm or tap the thumb to review and confirm in a dialog"
     },
     {
       "zh": "操作要等服务器返回，需要在原地显示进行中、成功或失败",

@@ -27,7 +27,7 @@ export function Example() {
     <NumberField defaultValue={24} min={16} max={32}>
       <NumberFieldGroup>
         <NumberFieldDecrement />
-        <NumberFieldInput />
+        <NumberFieldInput aria-label="Temperature" />
         <NumberFieldUnit>°C</NumberFieldUnit>
         <NumberFieldIncrement />
       </NumberFieldGroup>

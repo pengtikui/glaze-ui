@@ -85,7 +85,7 @@ export function AiModelEvalCard({
         <div className="flex items-center gap-2">
           <span className="text-xs font-medium text-(--tile-soft)">默认模型</span>
           <AiModelSelector value={activeId} onValueChange={handleSelect}>
-            <AiModelSelectorTrigger hue={activeModel?.hue}>{activeModel?.name}</AiModelSelectorTrigger>
+            <AiModelSelectorTrigger aria-label="选择模型" hue={activeModel?.hue}>{activeModel?.name}</AiModelSelectorTrigger>
             <AiModelSelectorContent side="bottom">
               <AiModelSelectorGroup>
                 <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>
@@ -147,7 +147,7 @@ export function AiModelEvalCard({
                   <td className="px-3 py-3 font-glaze-mono text-(--tile-soft)">{row.throughput}</td>
                   <td className="w-36 px-3 py-3">
                     <div className="flex items-center gap-2">
-                      <Progress value={row.reasoningScore} hue={row.hue} size="sm" />
+                      <Progress aria-label={`${row.name} 推理得分`} value={row.reasoningScore} hue={row.hue} size="sm" />
                       <span className="w-8 font-glaze-mono text-xs font-medium">
                         {row.reasoningScore}
                       </span>
@@ -155,7 +155,7 @@ export function AiModelEvalCard({
                   </td>
                   <td className="w-36 px-3 py-3">
                     <div className="flex items-center gap-2">
-                      <Progress value={row.codingScore} hue="aqua" size="sm" />
+                      <Progress aria-label={`${row.name} 编程得分`} value={row.codingScore} hue="aqua" size="sm" />
                       <span className="w-8 font-glaze-mono text-xs font-medium">
                         {row.codingScore}
                       </span>

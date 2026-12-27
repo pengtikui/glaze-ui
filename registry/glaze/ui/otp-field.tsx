@@ -17,6 +17,7 @@ export function OTPField({ surface = 'soft', dir = 'ltr', className, ...props }:
       <DirectionProvider direction={dir === 'rtl' ? 'rtl' : 'ltr'}>
         <BaseOTPField.Root
           data-slot="otp-field"
+          aria-label="验证码"
           dir={dir}
           className={cn('inline-flex max-w-full items-center gap-2', className)}
           {...props}
@@ -34,6 +35,12 @@ export function OTPFieldInput({
   return (
     <BaseOTPField.Input
       data-slot="otp-field-input"
+      render={(input, state) => (
+        <input
+          {...input}
+          aria-label={input['aria-label'] ?? props['aria-label'] ?? `第 ${state.index + 1} 位`}
+        />
+      )}
       className={cn(
         'h-12 w-11 min-w-0 rounded-inner border-0 text-center font-glaze-display text-base font-semibold text-glaze-n900 tabular-nums outline-none',
         surface === 'white'

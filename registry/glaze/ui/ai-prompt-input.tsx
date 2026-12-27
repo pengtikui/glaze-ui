@@ -129,7 +129,7 @@ export function AiPromptInputAttachment({
         )}
       </span>
       <span className="truncate">{name}</span>
-      {size && <span className="shrink-0 text-xs opacity-65">{size}</span>}
+      {size && <span className="shrink-0 text-xs opacity-90">{size}</span>}
       {onRemove && (
         <button
           type="button"
@@ -185,7 +185,7 @@ export function AiPromptInputTextarea({
       value={value}
       placeholder={placeholder}
       className={cn(
-        'w-full resize-none border-0 bg-transparent px-2.5 py-1.5 text-sm leading-5.5 text-glaze-n900 outline-none placeholder:text-glaze-n500',
+        'w-full resize-none border-0 bg-transparent px-2.5 py-1.5 text-sm leading-5.5 text-glaze-n900 glaze-focus placeholder:text-glaze-n600',
         className,
       )}
       {...mergeProps<'textarea'>(
@@ -248,7 +248,7 @@ export function AiPromptInputAction({
       type="button"
       data-active={active ? '' : undefined}
       className={cn(
-        'glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium outline-none',
+        'glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium glaze-focus',
         PRESS_CLASS,
         active
           ? ACTIVE_HUE[hue]
@@ -289,7 +289,7 @@ export function AiPromptInputSubmit({
       disabled={!isRunning && disabled}
       aria-label={isRunning ? '停止生成' : '发送消息'}
       className={cn(
-        'glaze-hit-area inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none disabled:pointer-events-none disabled:opacity-40',
+        'glaze-hit-area inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full glaze-focus disabled:pointer-events-none disabled:opacity-40',
         PRESS_CLASS,
         isRunning && 'bg-glaze-sky-900 text-glaze-on-inverse hover:brightness-110',
         isError && 'bg-glaze-coral-100 text-glaze-coral-700 hover:bg-glaze-coral-300/70',

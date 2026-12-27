@@ -84,7 +84,7 @@ export function SocialAppDownloadCard({
               background: appIconSrc
                 ? undefined
                 : `linear-gradient(135deg, ${palette[300]} 0%, ${palette[500]} 100%)`,
-              color: 'var(--glaze-on-accent)',
+              color: 'var(--glaze-on-inverse)',
             }}
           >
             {appIconSrc ? (
@@ -138,14 +138,14 @@ export function SocialAppDownloadCard({
                   ? alpha(theme.ink, 18)
                   : SEMANTIC_TOKENS.normal.pillBg
                 : store === 'appstore'
-                  ? HUE_PALETTES.sky[500]
-                  : HUE_PALETTES.mint[500],
+                  ? HUE_PALETTES.sky[700]
+                  : HUE_PALETTES.mint[700],
             color:
               phase === 'done'
                 ? theme.dark
                   ? theme.ink
                   : SEMANTIC_TOKENS.normal.ink
-                : 'var(--glaze-on-accent)',
+                : 'var(--glaze-on-inverse)',
           }}
         >
           {phase === 'done' ? (

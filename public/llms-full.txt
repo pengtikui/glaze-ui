@@ -1560,7 +1560,7 @@ Press-and-hold confirmation button to guard destructive actions.
 - Registry Deps: @glaze/motion, @glaze/style
 - When to use: High-risk or irreversible actions (purge environment, rollback production, revoke keys) with press-and-hold confirmation; Replaces a confirmation modal when you want to avoid interrupting flow
 - Alternatives: AlertDialog (When consequences require explanation or typing a confirmation phrase); SwipeToConfirm (Payments, transfers, and similar actions on phones); Button (Standard reversible actions)
-- Keys: `Space / Enter` Hold to confirm. Release early to cancel
+- Keys: `Space / Enter` Hold to confirm. Release early, move focus away or press Esc to cancel
 
 ```tsx
 import { HoldButton } from '@/components/ui/hold-button'
@@ -1589,8 +1589,8 @@ Track whose thumb must be dragged to the end to run an action.
 - Install: `npx shadcn@latest add @glaze/swipe-to-confirm`
 - Import: `import { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/components/ui/swipe-to-confirm'`
 - Base UI: `@base-ui/react/button` (https://base-ui.com/react/components/button)
-- Registry Deps: @glaze/controllable, @glaze/style
-- When to use: Payments, transfers, and orders on phones that must not happen by accident; Actions that wait for a server and show pending, done, or failed in place
+- Registry Deps: @glaze/alert-dialog, @glaze/controllable, @glaze/style
+- When to use: For payments, transfers and orders, slide to confirm or tap the thumb to review and confirm in a dialog; Actions that wait for a server and show pending, done, or failed in place
 - Alternatives: HoldButton (On desktop, or where only a button fits); AlertDialog (The consequences need explaining first); Button (The action can be undone)
 - Keys: `Enter / Space` Confirm
 
@@ -1922,7 +1922,7 @@ export function Example() {
         </InputGroupAddon>
         <InputGroupInput placeholder="Search nodes" />
       </InputGroup>
-      <Input defaultValue="web-prod-01" />
+      <Input aria-label="Node name" defaultValue="web-prod-01" />
     </div>
   )
 }
@@ -1962,7 +1962,7 @@ Multi-line text input field.
 import { Textarea } from '@/components/ui/textarea'
 
 export function Example() {
-  return <Textarea rows={4} placeholder="Add a note" />
+  return <Textarea aria-label="Notes" rows={4} placeholder="Add a note" />
 }
 ```
 
@@ -2180,7 +2180,7 @@ export function Example() {
     <NumberField defaultValue={24} min={16} max={32}>
       <NumberFieldGroup>
         <NumberFieldDecrement />
-        <NumberFieldInput />
+        <NumberFieldInput aria-label="Temperature" />
         <NumberFieldUnit>°C</NumberFieldUnit>
         <NumberFieldIncrement />
       </NumberFieldGroup>
@@ -3112,7 +3112,7 @@ export function Example() {
   const [region, setRegion] = React.useState('cn-sh')
   return (
     <Select items={REGIONS} value={region} onValueChange={(v) => v && setRegion(v)}>
-      <SelectTrigger>
+      <SelectTrigger aria-label="Node region">
         <SelectValue placeholder="Select region" />
       </SelectTrigger>
       <SelectContent>
@@ -3645,6 +3645,7 @@ export function CalendarExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => 'Single date · Month navigation' }}
       mode="single"
       selected={date}
       onSelect={setDate}
@@ -4243,7 +4244,7 @@ import {
 
 export function Example() {
   return (
-    <Breadcrumb>
+    <Breadcrumb aria-label="Project path">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink href="#home">Workspace</BreadcrumbLink>
@@ -4303,7 +4304,7 @@ export function Example() {
   const [page, setPage] = React.useState(4)
   const totalPages = 12
   return (
-    <Pagination>
+    <Pagination aria-label="List pages">
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious disabled={page <= 1} onClick={() => setPage(page - 1)} />
@@ -4443,7 +4444,7 @@ import {
 
 export function Example() {
   return (
-    <NavigationMenu>
+    <NavigationMenu aria-label="Product navigation">
       <NavigationMenuList>
         <NavigationMenuItem value="product">
           <NavigationMenuTrigger>Product</NavigationMenuTrigger>
@@ -4531,7 +4532,7 @@ export function Example() {
     <SidebarProvider className="[--sidebar-width:240px]">
       <Sidebar variant="floating" collapsible="icon">
         <SidebarHeader>{/* workspace switcher */}</SidebarHeader>
-        <SidebarContent>
+        <SidebarContent aria-label="Workspace navigation">
           <SidebarGroup>
             <SidebarGroupLabel>Main</SidebarGroupLabel>
             <SidebarGroupContent>
@@ -6339,10 +6340,10 @@ export function Example() {
 
 ## SortableList — `@glaze/sortable-list`
 
-List people reorder by dragging or from the keyboard.
+Reorder a list by dragging, choosing a position or using the keyboard.
 - Install: `npx shadcn@latest add @glaze/sortable-list`
 - Import: `import { SortableList, SortableListItem, SortableListHandle } from '@/components/ui/sortable-list'`
-- Registry Deps: @glaze/controllable, @glaze/style
+- Registry Deps: @glaze/controllable, @glaze/menu, @glaze/style
 - When to use: Changing the order of priorities, steps, photos, or table columns
 - Alternatives: DataTable (Rows are sorted by a column); Listbox (Items are picked, not reordered)
 - Keys: `Space / Enter` Pick up or drop the item · `← → ↑ ↓` Move the item · `Esc` Put it back
@@ -6833,6 +6834,7 @@ export function Example() {
 - `config: ChartConfig` = `{}` — Name, color and unit of each series, keyed by dataKey; colors are written as `--color-<key>` variables
 - `tone: TileTone` — Card theme the colors follow; inherits from the enclosing Tile by default
 - `a11ySummary: readonly string[]` — Data point summaries. A nonempty array enables chart focus, keyboard navigation and aria-live announcements
+- `onPointActivate: (index: number) => void` — Called with the visible point index when Enter or Space activates the keyboard cursor
 - `children: React.ReactNode` (required) — Recharts chart, e.g. `<AreaChart>`, `<BarChart>`
 
 **ChartTooltipContent Props** (plus those of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div))**:**
@@ -6903,7 +6905,7 @@ Line chart with forecast dashes, bands and markers, error bars, a range slider, 
 - Registry Deps: @glaze/chart, @glaze/tokens
 - When to use: Continuous time-series trends, multi-metric line comparisons, and event markers (annotations)
 - Alternatives: AreaChart (Emphasizing cumulative volume or stacked part-to-whole trends); BarChart (Discrete categories rather than continuous time); SparkChart (Minimal axis-free trend sparkline inside KPI cards)
-- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
+- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Enter / Space` Activate the current data point when onPointClick is provided · `Esc` Clear the active data point and keep focus on the chart
 
 ```tsx
 import { LineChart } from '@/components/ui/line-chart'
@@ -6966,7 +6968,7 @@ Area chart with stacking, streams, value ranges, colors by sign, a range slider,
 - Registry Deps: @glaze/chart, @glaze/tokens
 - When to use: Cumulative totals, traffic volume, or stacked composition over time with optional event annotations
 - Alternatives: LineChart (Frequently crossing series where filled areas would obscure values); BarChart (Comparing standalone values for each discrete period)
-- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
+- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Enter / Space` Activate the current data point when onPointClick is provided · `Esc` Clear the active data point and keep focus on the chart
 
 ```tsx
 import { AreaChart } from '@/components/ui/area-chart'
@@ -7038,7 +7040,7 @@ Vertical and horizontal bars with grouping, stacking, negative values, floating 
 - Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens
 - When to use: Discrete category comparisons, grouped/stacked bars, or horizontal rankings (layout="vertical")
 - Alternatives: LineChart (Dense time series (> 20 points) focused on continuous slope); WaterfallChart (Positive and negative step changes from opening to closing totals); BulletChart (Single metric compared against a target line and threshold bands)
-- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
+- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Enter / Space` Activate the current data point when onPointClick is provided · `Esc` Clear the active data point and keep focus on the chart
 
 ```tsx
 import { BarChart } from '@/components/ui/bar-chart'
@@ -7110,7 +7112,7 @@ Bars, lines, areas, and points in one chart, with dual Y axes, forecast ranges, 
 - Registry Deps: @glaze/chart, @glaze/tokens
 - When to use: Combining mixed series types or dual-axis scales in one chart (e.g. revenue bars + margin line)
 - Alternatives: BarChart (All series share the same unit and bar representation); LineChart (All series share the same unit as trend lines)
-- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Esc` Clear the active data point and keep focus on the chart
+- Keys: `← / ↑` Move to and announce the previous data point · `→ / ↓` Move to and announce the next data point · `Home / End` Jump to the first or last data point · `Enter / Space` Activate the current data point when onPointClick is provided · `Esc` Clear the active data point and keep focus on the chart
 
 ```tsx
 import { ComposedChart } from '@/components/ui/composed-chart'
@@ -7606,9 +7608,10 @@ export function Example() {
 2D grid density and activity heatmap with cell tooltips.
 - Install: `npx shadcn@latest add @glaze/heatmap-chart`
 - Import: `import { HeatmapChart } from '@/components/ui/heatmap-chart'`
-- Registry Deps: @glaze/chart, @glaze/style, @glaze/tokens, @glaze/tooltip
+- Registry Deps: @glaze/chart, @glaze/controllable, @glaze/style, @glaze/tokens, @glaze/tooltip
 - When to use: Activity calendars, time-slot load matrices, or correlation matrices highlighting peaks and troughs by color intensity
 - Alternatives: ScatterChart (Continuous numeric X/Y coordinates instead of discrete cells); BarChart (Comparing a single dimension of categories)
+- Keys: `← → ↑ ↓` Move between cells and read their values · `Home / End` Move to the first or last cell
 
 ```tsx
 import { HeatmapChart } from '@/components/ui/heatmap-chart'
@@ -7648,6 +7651,7 @@ Proportional area treemap for cost, storage, and sector breakdown.
 - Registry Deps: @glaze/breadcrumb, @glaze/chart, @glaze/style, @glaze/tokens
 - When to use: Comparing proportional volume across many categories in a compact rectangle (disk usage, budget breakdown, category revenue)
 - Alternatives: PieChart (6 or fewer categories where a donut chart is easier to scan); BarChart (Exact rankings and direct length comparisons)
+- Keys: `Tab` Focus a group or a clickable cell · `Enter / Space` Open the group or activate the focused cell
 
 ```tsx
 import { TreemapChart } from '@/components/ui/treemap-chart'
@@ -8875,7 +8879,7 @@ export function Example() {
   return (
     <>
       <AiModelSelector value={model} onValueChange={setModel}>
-        <AiModelSelectorTrigger hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>
+        <AiModelSelectorTrigger aria-label="Select model" hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>
         <AiModelSelectorContent side="bottom">
           <AiModelSelectorGroup>
             <AiModelSelectorLabel>Select model</AiModelSelectorLabel>
@@ -9486,7 +9490,7 @@ export function Example() {
 Connection line between nodes with directional arrows, status styling, and animated traffic flow.
 - Install: `npx shadcn@latest add @glaze/topology-edge`
 - Import: `import { TopologyEdgeLabel, useTopologyEdgeState, TopologyEdgeArrow, TopologyEdge } from '@/components/ui/topology-edge'`
-- Registry Deps: @glaze/style, @glaze/tokens, @glaze/topology
+- Registry Deps: @glaze/controllable, @glaze/style, @glaze/tokens, @glaze/topology
 
 ```tsx
 import { TopologyCanvas } from '@/components/ui/topology-canvas'
@@ -9856,7 +9860,7 @@ export function Example() {
 
 **TopologyInspectorHeader** takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div).
 
-**TopologyInspectorTitle** takes the props of [`<h3>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements).
+**TopologyInspectorTitle** takes the props of [`<h2>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements).
 
 **TopologyInspectorDescription** takes the props of [`<p>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p).
 

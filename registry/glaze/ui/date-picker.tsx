@@ -108,7 +108,9 @@ export function DatePickerTrigger({
         className,
       )}
       {...props}
+      aria-label={undefined}
     >
+      {props['aria-label'] && <span className="sr-only">{props['aria-label']}</span>}
       <span className="flex min-w-0 items-center gap-2">
         <CalendarBlankIcon size={15} weight="bold" className="shrink-0 text-glaze-n500" />
         {children ?? <DatePickerValue />}
@@ -149,7 +151,7 @@ export function DatePickerValue({
     <span
       data-slot={`${unit.slot}-value`}
       data-placeholder={range ? undefined : ''}
-      className={cn('truncate tabular-nums data-placeholder:text-glaze-n500', className)}
+      className={cn('truncate tabular-nums data-placeholder:text-glaze-n600', className)}
       {...props}
     >
       {text ?? placeholder ?? (mode === 'range' ? unit.rangePlaceholder : unit.placeholder)}

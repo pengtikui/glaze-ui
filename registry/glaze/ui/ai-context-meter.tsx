@@ -84,7 +84,7 @@ export function AiContextMeterTrigger({
       <BasePopover.Trigger
         data-slot="ai-context-meter-trigger"
         className={cn(
-          'glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors',
+          'glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-glaze-n900 glaze-focus transition-colors',
           SURFACE_CLASS[surface],
           className,
         )}
@@ -288,7 +288,7 @@ export function AiModelSelectorTrigger({
       <BaseSelect.Trigger
         data-slot="ai-model-selector-trigger"
         className={cn(
-          'glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-glaze-n900 outline-none transition-colors data-popup-open:ring-2 data-popup-open:ring-glaze-accent-500',
+          'glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-glaze-n900 glaze-focus transition-colors data-popup-open:ring-2 data-popup-open:ring-glaze-accent-500',
           SURFACE_CLASS[surface],
           className,
         )}
@@ -337,7 +337,7 @@ export function AiModelSelectorContent({
         >
           <BaseSelect.List
             data-slot="ai-model-selector-list"
-            className="flex max-h-80 flex-col gap-1 overflow-y-auto outline-none"
+            className="flex max-h-80 flex-col gap-1 overflow-y-auto glaze-focus"
           >
             {children}
           </BaseSelect.List>
@@ -397,7 +397,7 @@ export function AiModelSelectorItem({
       value={model.id}
       label={model.name}
       className={cn(
-        'flex w-full cursor-pointer items-start justify-between gap-2.5 rounded-item px-2.5 py-2 text-start transition-colors select-none outline-none',
+        'flex w-full cursor-pointer items-start justify-between gap-2.5 rounded-item px-2.5 py-2 text-start transition-colors select-none glaze-focus',
         'data-highlighted:bg-glaze-n50 data-selected:bg-glaze-accent-50 data-selected:data-highlighted:bg-glaze-accent-100',
         'data-disabled:pointer-events-none data-disabled:opacity-40',
         className,

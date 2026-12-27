@@ -1,4 +1,8 @@
 import * as React from 'react'
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Button as BaseButton } from '@base-ui/react/button'
 import { useDirection } from '@base-ui/react/direction-provider'
 import { mergeProps } from '@base-ui/react/merge-props'
@@ -16,7 +20,7 @@ export type SwipeToConfirmVariant = 'primary' | 'danger' | 'secondary'
 export type SwipeToConfirmSize = 'md' | 'lg'
 
 /** `none` when the status goes back to idle by itself */
-export type SwipeToConfirmChangeEventDetails = ChangeEventDetails<'drag' | 'keyboard' | 'none'>
+export type SwipeToConfirmChangeEventDetails = ChangeEventDetails<'drag' | 'item-press' | 'keyboard' | 'none'>
 
 export interface SwipeToConfirmProps extends React.ComponentProps<'div'> {
   /** Runs when the thumb reaches the end. Return a promise to stay pending until it settles; a rejection shows the error state */
@@ -80,7 +84,7 @@ interface SwipeToConfirmContextValue {
   startDrag: (clientX: number) => void
   drag: (clientX: number) => void
   endDrag: (event: React.PointerEvent, cancelled: boolean) => void
-  confirm: (event: React.SyntheticEvent) => void
+  confirm: (event: React.MouseEvent) => void
 }
 
 const SwipeToConfirmContext = React.createContext<SwipeToConfirmContextValue | null>(null)
@@ -117,6 +121,8 @@ export function SwipeToConfirm({
   const thumbRef = React.useRef<HTMLElement>(null)
   const labelId = React.useId()
   const rtl = useDirection() === 'rtl'
+  const [reviewing, setReviewing] = React.useState(false)
+  const movedRef = React.useRef(false)
   const [dragging, setDragging] = React.useState(false)
   // Distance from the start edge while dragging; at rest the status decides where the thumb is
   const [offset, setOffset] = React.useState(0)
@@ -125,6 +131,10 @@ export function SwipeToConfirm({
 
   const finished = status === 'pending' || status === 'confirmed'
   const locked = disabled || finished
+
+  React.useEffect(() => {
+    if (locked) setReviewing(false)
+  }, [locked])
 
   // A pending result must not land after unmount
   React.useEffect(
@@ -143,7 +153,7 @@ export function SwipeToConfirm({
     return () => window.clearTimeout(timer)
   }, [status, resetAfter, setStatus])
 
-  async function confirm(reason: 'drag' | 'keyboard', event: React.SyntheticEvent) {
+  async function confirm(reason: 'drag' | 'item-press' | 'keyboard', event: React.SyntheticEvent) {
     if (locked) return
     const update = (next: SwipeToConfirmStatus) => setStatus(next, createChangeEventDetails(reason, event))
     const run = ++runRef.current
@@ -171,6 +181,7 @@ export function SwipeToConfirm({
     position: finished ? 'end' : offset,
     startDrag(clientX) {
       if (locked) return
+      movedRef.current = false
       const track = trackRef.current?.offsetWidth ?? 0
       const thumb = thumbRef.current?.offsetWidth ?? 0
       gestureRef.current = { startX: clientX, travel: Math.max(track - thumb - INSET * 2, 0) }
@@ -180,6 +191,7 @@ export function SwipeToConfirm({
       const gesture = gestureRef.current
       if (!gesture) return
       const moved = (clientX - gesture.startX) * (rtl ? -1 : 1)
+      if (Math.abs(moved) > 5) movedRef.current = true
       setOffset(Math.min(Math.max(moved, 0), gesture.travel))
     },
     endDrag(event, cancelled) {
@@ -188,12 +200,19 @@ export function SwipeToConfirm({
       gestureRef.current = null
       setDragging(false)
       setOffset(0)
-      if (!cancelled && gesture.travel > 0 && offset >= gesture.travel * threshold) {
+      const distance = (event.clientX - gesture.startX) * (rtl ? -1 : 1)
+      if (cancelled || Math.abs(distance) > 5) movedRef.current = true
+      if (!cancelled && gesture.travel > 0 && distance >= gesture.travel * threshold) {
+        movedRef.current = true
         navigator.vibrate?.(10)
         void confirm('drag', event)
       }
     },
-    confirm: (event) => void confirm('keyboard', event),
+    confirm(event) {
+      if (locked) return
+      if (event.detail === 0) void confirm('keyboard', event)
+      else if (!movedRef.current) setReviewing(true)
+    },
   }
 
   return (
@@ -220,6 +239,18 @@ export function SwipeToConfirm({
           </>
         )}
       </div>
+      <AlertDialog open={reviewing && !locked} onOpenChange={setReviewing}>
+        <AlertDialogContent finalFocus={thumbRef}>
+          <AlertDialogTitle>确认操作</AlertDialogTitle>
+          <AlertDialogDescription className="mt-2">
+            {trackRef.current?.ownerDocument.getElementById(labelId)?.textContent}
+          </AlertDialogDescription>
+          <AlertDialogFooter>
+            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogAction onClick={(event) => void confirm('item-press', event)}>确认</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </SwipeToConfirmContext.Provider>
   )
 }
@@ -340,10 +371,7 @@ export function SwipeToConfirmThumb({ className, children, ref, ...props }: Swip
         )}
         {...mergeProps<typeof BaseButton>(
           {
-            onClick(event) {
-              // Pointer clicks have a detail of 1 or more: a tap must not confirm, the keyboard and screen readers may
-              if (event.detail === 0) swipe.confirm(event)
-            },
+            onClick: swipe.confirm,
             onPointerDown(event) {
               if (locked || event.button !== 0) return
               event.currentTarget.setPointerCapture(event.pointerId)

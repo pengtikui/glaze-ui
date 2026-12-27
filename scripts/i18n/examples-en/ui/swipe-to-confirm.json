@@ -2,5 +2,8 @@
   "处理中": "Working",
   "已确认": "Confirmed",
   "没有成功，请重试": "That didn’t work, try again",
-  "滑动确认": "Swipe to confirm"
+  "滑动确认": "Swipe to confirm",
+  "确认操作": "Confirm action",
+  "取消": "Cancel",
+  "确认": "Confirm"
 }

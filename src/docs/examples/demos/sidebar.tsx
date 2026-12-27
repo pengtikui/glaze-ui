@@ -77,7 +77,7 @@ function SidebarHeroDemo() {
             </div>
           </SidebarHeader>
 
-          <SidebarContent>
+          <SidebarContent aria-label="工作区导航">
             <SidebarGroup>
               <SidebarGroupLabel>工作台</SidebarGroupLabel>
               <SidebarGroupContent>
@@ -204,7 +204,7 @@ function SidebarVariantsDemo() {
           className="[--sidebar-width-icon:68px] [--sidebar-width:216px]"
         >
           <Sidebar collapsible={collapsible}>
-            <SidebarContent className="pt-3">
+            <SidebarContent aria-label="布局示例导航" className="pt-3">
               <SidebarGroup>
                 <SidebarGroupLabel>工作区</SidebarGroupLabel>
                 <SidebarGroupContent>
@@ -278,7 +278,7 @@ function SidebarActionsDemo() {
     <div className="h-80 w-full overflow-hidden rounded-tile border border-glaze-n150">
       <SidebarProvider contained variant="sidebar" className="min-h-full [--sidebar-width:220px]">
         <Sidebar collapsible="icon">
-          <SidebarContent>
+          <SidebarContent aria-label="操作示例导航">
             <SidebarGroup>
               <SidebarGroupLabel>工作空间</SidebarGroupLabel>
               <SidebarGroupAction aria-label="新建分组">
@@ -363,7 +363,7 @@ export function Example() {
     <SidebarProvider className="[--sidebar-width:240px]">
       <Sidebar variant="floating" collapsible="icon">
         <SidebarHeader>{/* 工作区切换 */}</SidebarHeader>
-        <SidebarContent>
+        <SidebarContent aria-label="工作区导航">
           <SidebarGroup>
             <SidebarGroupLabel>工作台</SidebarGroupLabel>
             <SidebarGroupContent>
@@ -463,7 +463,7 @@ export function Example() {
       <div className="h-84 w-full">
         <SidebarProvider contained variant={variant}>
           <Sidebar collapsible={collapsible}>
-            <SidebarContent className="pt-3">
+            <SidebarContent aria-label="布局示例导航" className="pt-3">
               <SidebarGroup>
                 <SidebarGroupLabel>工作区</SidebarGroupLabel>
                 <SidebarGroupContent>
@@ -558,7 +558,7 @@ export function Example() {
   return (
     <SidebarProvider contained variant="sidebar">
       <Sidebar collapsible="icon">
-        <SidebarContent>
+        <SidebarContent aria-label="操作示例导航">
           <SidebarGroup>
             <SidebarGroupLabel>工作空间</SidebarGroupLabel>
             <SidebarGroupAction aria-label="新建分组"><PlusIcon size={14} /></SidebarGroupAction>

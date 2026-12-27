@@ -82,7 +82,7 @@ export function SocialVideoDropCard({
             onPlay?.()
             if (href) window.open(href, '_blank', 'noopener,noreferrer')
           }}
-          aria-label={`播放 ${title}`}
+          aria-label={`播放 ${title} ${duration}`}
           className="group relative flex w-36 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-overlay border-0 p-0 sm:w-44 glaze-focus"
           style={{
             background: coverSrc
@@ -121,8 +121,8 @@ export function SocialVideoDropCard({
                 aria-pressed={subscribed}
                 className={`glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
                 style={{
-                  backgroundColor: subscribed ? chipBg : HUE_PALETTES[preset.hue][500],
-                  color: subscribed ? theme.ink : 'var(--glaze-on-accent)',
+                  backgroundColor: subscribed ? chipBg : HUE_PALETTES[preset.hue][700],
+                  color: subscribed ? theme.ink : 'var(--glaze-on-inverse)',
                 }}
               >
                 {subscribed ? <CheckIcon size={14} weight="bold" /> : <PlusIcon size={14} weight="bold" />}

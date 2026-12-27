@@ -25,6 +25,7 @@ export function CalendarExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => 'Single date · Month navigation' }}
       mode="single"
       selected={date}
       onSelect={setDate}
@@ -64,6 +65,7 @@ export function DateRangeExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => 'Date range · Month navigation' }}
       mode="range"
       numberOfMonths={2}
       accent="accent"
@@ -109,6 +111,7 @@ export function PresetsCalendarExample() {
         <button onClick={() => applyPreset(startOfMonth(today), endOfMonth(today))}>This month</button>
       </div>
       <Calendar
+        labels={{ labelNav: () => 'Range presets · Month navigation' }}
         surface="embedded"
         accent="accent"
         mode="range"
@@ -140,6 +143,7 @@ export function MultipleDatesExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => 'Multiple dates · Month navigation' }}
       mode="multiple"
       max={5}
       accent="accent"
@@ -164,6 +168,7 @@ export function DropdownCaptionExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => 'Month and year · Month navigation' }}
       mode="single"
       captionLayout="dropdown"
       accent="accent"
@@ -205,6 +210,7 @@ export function DatePickerExample() {
       />
       <PopoverContent align="start" className="w-auto p-3.5">
         <Calendar
+          labels={{ labelNav: () => 'Date picker · Month navigation' }}
           surface="embedded"
           size="sm"
           mode="single"
@@ -232,6 +238,7 @@ export function DisabledDatesExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => 'Available dates · Month navigation' }}
       mode="range"
       accent="accent"
       min={2}
@@ -257,6 +264,7 @@ import { Calendar } from '@/components/ui/calendar'
 export function AccentAndSizeExample() {
   return (
     <Calendar
+      labels={{ labelNav: () => 'Calendar theme · Month navigation' }}
       mode="range"
       accent="sky"
       size="lg"
@@ -278,6 +286,7 @@ export function LocaleWeekExample() {
 
   return (
     <Calendar
+      labels={{ labelNav: () => 'Week numbers and language · Month navigation' }}
       mode="single"
       accent="accent"
       locale={enUS}
@@ -298,6 +307,7 @@ import { Calendar, CalendarDayButton } from '@/components/ui/calendar'
 export function PriceCalendarExample() {
   return (
     <Calendar
+      labels={{ labelNav: () => 'Daily prices · Month navigation' }}
       mode="range"
       size="lg"
       accent="accent"
@@ -310,6 +320,7 @@ export function PriceCalendarExample() {
             showTodayDot={false}
             className="gap-0.5 rounded-inner"
             {...props}
+            aria-label={modifiers.outside ? props['aria-label'] : day.date.getDate() + '¥580 · ' + props['aria-label']}
           >
             <span>{children}</span>
             {!modifiers.outside && (
@@ -367,6 +378,7 @@ export function TripFormExample() {
               />
               <PopoverContent align="start" className="w-auto p-3.5">
                 <Calendar
+                  labels={{ labelNav: () => 'Travel dates · Month navigation' }}
                   surface="embedded"
                   size="sm"
                   mode="range"
@@ -399,6 +411,7 @@ import { Calendar } from '@/components/ui/calendar'
 export function NavOptionsExample() {
   return (
     <Calendar
+      labels={{ labelNav: () => 'Navigation layout · Month navigation' }}
       mode="single"
       accent="accent"
       navLayout="around"

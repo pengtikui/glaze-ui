@@ -377,7 +377,7 @@ Also takes the props of [`<div>`](https://developer.mozilla.org/en-US/docs/Web/H
 
 ### TopologyInspectorTitle
 
-Also takes the props of [`<h3>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements).
+Also takes the props of [`<h2>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements).
 
 ### TopologyInspectorDescription
 

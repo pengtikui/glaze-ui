@@ -210,7 +210,7 @@ export function TopologyNodeCard({
             (selected
               ? 'shadow-[0_0_0_2.5px_var(--topology-node-ring)]'
               : 'shadow-[inset_0_0_0_1.5px_var(--topology-node-ring)]'),
-          dimmed && 'opacity-30',
+          dimmed && 'grayscale',
           className,
         )}
         style={
@@ -347,7 +347,7 @@ export function TopologyNodeMetric({
       className={cn('flex min-w-0 flex-col', className)}
       style={
         status
-          ? ({ '--topology-node-metric-ink': SEMANTIC_TOKENS[status].ink, ...style } as CSSVars)
+          ? ({ '--topology-node-metric-ink': dark ? SEMANTIC_TOKENS[status].pillBg : SEMANTIC_TOKENS[status].ink, ...style } as CSSVars)
           : style
       }
       {...props}
@@ -355,7 +355,7 @@ export function TopologyNodeMetric({
       <span
         className={cn(
           'truncate text-xs font-medium',
-          dark ? 'text-(--topology-node-soft)' : 'text-glaze-n500',
+          dark ? 'text-(--topology-node-soft)' : 'text-glaze-n600',
         )}
       >
         {label}

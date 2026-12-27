@@ -232,7 +232,7 @@ export function MailDeskPage() {
   const starredCount = mails.filter((m) => m.starred).length
 
   return (
-    <div className="glaze-accent-aqua h-screen overflow-hidden bg-glaze-canvas text-glaze-n900">
+    <main className="glaze-accent-aqua h-screen overflow-hidden bg-glaze-canvas text-glaze-n900">
       <SidebarProvider defaultOpen variant="sidebar" className="h-full min-h-0">
         <Sidebar variant="sidebar" collapsible="icon">
           <SidebarHeader className="gap-3 p-3.5">
@@ -703,6 +703,6 @@ export function MailDeskPage() {
           </DialogBody>
         </DialogContent>
       </Dialog>
-    </div>
+    </main>
   )
 }

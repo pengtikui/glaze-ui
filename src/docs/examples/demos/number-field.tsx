@@ -50,7 +50,7 @@ const demo: ComponentDemoGroup = {
         <NumberField defaultValue={24} min={16} max={32}>
           <NumberFieldGroup>
             <NumberFieldDecrement />
-            <NumberFieldInput />
+            <NumberFieldInput aria-label="温度" />
             <NumberFieldUnit>°C</NumberFieldUnit>
             <NumberFieldIncrement />
           </NumberFieldGroup>
@@ -71,7 +71,7 @@ export function Example() {
     <NumberField defaultValue={24} min={16} max={32}>
       <NumberFieldGroup>
         <NumberFieldDecrement />
-        <NumberFieldInput />
+        <NumberFieldInput aria-label="温度" />
         <NumberFieldUnit>°C</NumberFieldUnit>
         <NumberFieldIncrement />
       </NumberFieldGroup>

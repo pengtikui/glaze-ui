@@ -60,12 +60,16 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
 
 <BaseLayout title={title} description={description} locale={locale}>
   <div class="min-h-screen bg-glaze-canvas text-glaze-n900">
+    <a href="#docs-main" class="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-100 focus:rounded-control focus:bg-glaze-n0 focus:px-4 focus:py-2 focus:text-glaze-n900">
+      {ui.nav.skipToContent}
+    </a>
     <SiteHeader locale={locale} pathname={rawPath} mobileMenu />
 
     <div class="mx-auto flex max-w-[1440px] items-start gap-8 px-4 pb-24 sm:px-6">
       {/* Left Sticky Sidebar — persisted per locale across SPA transitions to preserve scroll position */}
       <aside
         id="docs-sidebar"
+        aria-label={ui.nav.docs}
         transition:persist={`docs-sidebar-${locale}`}
         transition:animate="none"
         class="docs-sidebar-scroll sticky top-16 hidden max-h-[calc(100vh-64px)] w-[248px] shrink-0 overflow-y-auto pr-2 lg:block"
@@ -160,7 +164,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
       </aside>
 
       {/* Center Main Content */}
-      <main class="min-w-0 flex-1 pt-8">
+      <main id="docs-main" tabindex="-1" class="min-w-0 flex-1 scroll-mt-16 pt-8">
         <div class="mx-auto max-w-[840px]">
           <slot />
         </div>
@@ -168,7 +172,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
 
       {/* Right Sticky Table of Contents */}
       {toc.length > 0 && (
-        <aside class="docs-sidebar-scroll sticky top-16 hidden max-h-[calc(100vh-64px)] w-[210px] shrink-0 flex-col gap-5 overflow-y-auto pt-8 pr-2 pb-12 xl:flex">
+        <aside aria-label={ui.nav.tocHeading} class="docs-sidebar-scroll sticky top-16 hidden max-h-[calc(100vh-64px)] w-[210px] shrink-0 flex-col gap-5 overflow-y-auto pt-8 pr-2 pb-12 xl:flex">
           <div class="flex flex-col gap-1.5">
             <span class="text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
               {ui.nav.tocHeading}

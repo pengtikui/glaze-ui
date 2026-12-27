@@ -43,5 +43,9 @@
   "定价方案": "Pricing",
   "`已打开${item.title}`": "`Opened ${item.title}`",
   "`已打开${item.title}方案`": "`Opened ${item.title} solution`",
-  "5 分钟完成接入": "5-minute setup"
+  "5 分钟完成接入": "5-minute setup",
+  "产品导航": "Product navigation",
+  "资源导航": "Resource navigation",
+  "网站导航": "Site navigation",
+  "双列导航": "Two column navigation"
 }

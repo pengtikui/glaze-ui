@@ -4,8 +4,8 @@
   "category": "data",
   "kind": "primitive",
   "description": {
-    "zh": "拖动或用键盘调整顺序的列表。",
-    "en": "List people reorder by dragging or from the keyboard."
+    "zh": "可拖动、点选位置或用键盘排序的列表。",
+    "en": "Reorder a list by dragging, choosing a position or using the keyboard."
   },
   "parts": [
     "SortableList",

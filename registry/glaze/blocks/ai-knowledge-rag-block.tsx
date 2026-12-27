@@ -578,7 +578,7 @@ export function AiKnowledgeRagBlock({
                         <span
                           className={cn(
                             'max-w-52 truncate font-medium',
-                            doc.enabled ? 'text-glaze-n900' : 'text-glaze-n500',
+                            doc.enabled ? 'text-glaze-n900' : 'text-glaze-n600',
                           )}
                         >
                           {doc.name}

@@ -1,8 +1,8 @@
 import * as React from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { MicrophoneIcon, SparkleIcon, StopIcon, WaveformIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
-import { PRESS_CLASS } from '@/lib/motion'
+import { PRESS_CLASS, useReducedMotionPreference } from '@/lib/motion'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
 export type AiVoiceState = 'idle' | 'connecting' | 'listening' | 'thinking' | 'speaking'
@@ -35,7 +35,7 @@ export function AiVoiceOrb({
   style,
   ...props
 }: AiVoiceOrbProps) {
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = useReducedMotionPreference() !== false
   const palette = HUE_PALETTES[hue]
   const clamped = Math.min(1, Math.max(0, level))
   const coreSize = Math.round(size * 0.72)
@@ -99,7 +99,7 @@ export function AiVoiceOrb({
               : { scale: 1 + clamped * 0.1 }
         }
         transition={
-          state === 'thinking'
+          state === 'thinking' && !reducedMotion
             ? { duration: 1.6, repeat: Infinity, ease: 'easeInOut' }
             : { type: 'spring', stiffness: 260, damping: 20 }
         }
@@ -202,7 +202,7 @@ export function AiVoiceBarWaveform({
   ...props
 }: AiVoiceBarWaveformProps) {
   const { state, hue } = React.useContext(AiVoiceBarContext)
-  const reducedMotion = useReducedMotion()
+  const reducedMotion = useReducedMotionPreference() !== false
   const palette = HUE_PALETTES[hue]
   const active = state === 'listening' || state === 'speaking'
 

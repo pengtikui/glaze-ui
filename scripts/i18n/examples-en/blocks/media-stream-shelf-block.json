@@ -42,5 +42,6 @@
   "继续看": "Keep watching",
   "继续播放 ${item.title}": "Resume ${item.title}",
   "播放": "Play",
-  "我的片单": "My list"
+  "我的片单": "My list",
+  "继续播放": "Resume"
 }

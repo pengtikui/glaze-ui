@@ -143,7 +143,6 @@ export function SiteTestimonialsBlock({
                   size="f"
                   className={cn(
                     'm-0 grid h-full min-h-120 grid-cols-1 gap-0 p-0 transition-opacity duration-300 md:grid-cols-[1.7fr_1fr]',
-                    index !== value && 'opacity-45',
                   )}
                 >
                   <div className="flex flex-col justify-between gap-10 p-6 sm:p-12">
@@ -191,7 +190,7 @@ export function SiteTestimonialsBlock({
               onClick={() => change(index)}
               className={cn(
                 'glaze-focus cursor-pointer rounded-full py-2 font-glaze-display text-lg font-semibold transition-colors duration-150',
-                index === value ? 'text-glaze-n900' : 'text-glaze-n400 hover:text-glaze-n700',
+                index === value ? 'text-glaze-n900' : 'text-glaze-n600 hover:text-glaze-n700',
               )}
             >
               {item.company}

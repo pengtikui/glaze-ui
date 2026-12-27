@@ -37,6 +37,8 @@ export interface ChartContainerProps extends Omit<React.ComponentProps<'div'>, '
   tone?: TileTone
   /** Data point summaries. A nonempty array enables chart focus, keyboard navigation and aria-live announcements */
   a11ySummary?: readonly string[]
+  /** Called with the visible point index when Enter or Space activates the keyboard cursor */
+  onPointActivate?: (index: number) => void
   /** Recharts chart, e.g. `<AreaChart>`, `<BarChart>` */
   children: React.ReactNode
 }
@@ -216,6 +218,7 @@ export function ChartContainer({
   config = {},
   tone,
   a11ySummary,
+  onPointActivate,
   className,
   style,
   children,
@@ -248,7 +251,12 @@ export function ChartContainer({
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     // Keys already used by something inside, such as the range slider, are left alone
-    if (!hasKeyboardNav || e.defaultPrevented) return
+    if (!hasKeyboardNav || e.defaultPrevented || e.target !== e.currentTarget) return
+    if ((e.key === 'Enter' || e.key === ' ') && onPointActivate && activeIdx !== null) {
+      e.preventDefault()
+      if (!e.repeat && activeIdx < summaryCount) onPointActivate(activeIdx)
+      return
+    }
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault()
       setActiveIdx((prev) => (prev === null ? 0 : (prev + 1) % summaryCount))
@@ -272,14 +280,18 @@ export function ChartContainer({
       <div
         data-slot="chart"
         tabIndex={hasKeyboardNav ? 0 : props.tabIndex}
-        role={hasKeyboardNav ? 'region' : props.role}
+        role={hasKeyboardNav ? 'group' : props.role}
+        aria-label={hasKeyboardNav ? Object.entries(config).map(([key, series]) =>
+          typeof series.label === 'string' ? series.label : key,
+        ).join(' · ') || undefined : undefined}
         aria-roledescription={hasKeyboardNav ? '图表，按左右方向键逐点读取' : props['aria-roledescription']}
+        aria-keyshortcuts={hasKeyboardNav && onPointActivate ? 'Enter Space' : undefined}
         className={cn(
           'relative mx-auto aspect-video w-full min-w-0 select-none font-sans tabular-nums',
           hasKeyboardNav && 'rounded-item outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
           // Recharts computes SVG anchors in a physical coordinate system. Keep HTML legends and tooltips in the UI direction.
           '[&_text]:[direction:ltr]',
-          '[&_.recharts-surface]:outline-none [&_.recharts-wrapper]:outline-none',
+          '[&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:outline-glaze-accent-500',
           // Recharts 3 renders tick labels in a sibling `.recharts-cartesian-axis-tick-labels` layer,
           // so target the `*-tick-value` text class directly instead of `.recharts-cartesian-axis-tick text`.
           '[&_.recharts-cartesian-axis-tick-value]:fill-(--chart-axis) [&_.recharts-cartesian-axis-tick-value]:text-xs [&_.recharts-cartesian-axis-tick-value]:font-medium',
@@ -955,6 +967,7 @@ export interface ChartInteraction<Row extends object> {
     onMouseUp?: () => void
     onClick?: (state: MouseHandlerDataParam) => void
   }
+  activatePoint?: (index: number) => void
   selection: { from: string | number; to: string | number } | null
   zoomed: boolean
   reset: () => void
@@ -1029,6 +1042,10 @@ export function useChartInteraction<Row extends object>({
 
   return {
     data: visible,
+    activatePoint: onPointClick ? (index) => {
+      const row = visible[index]
+      if (row) onPointClick(row, start + index)
+    } : undefined,
     handlers,
     selection: drag && drag.from.index !== drag.to.index ? { from: drag.from.label, to: drag.to.label } : null,
     zoomed: active !== null,

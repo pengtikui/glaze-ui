@@ -143,7 +143,7 @@ export function SettingsAppearanceBlock({
       {...props}
     >
       <Tile className="min-w-0 gap-5 p-6">
-        <h3 className="m-0 text-lg font-semibold">{title}</h3>
+        <h2 className="m-0 text-lg font-semibold">{title}</h2>
         <div className="grid grid-cols-3 gap-3 sm:gap-4" role="radiogroup" aria-label="主题">
           {THEMES.map((theme) => (
             <button

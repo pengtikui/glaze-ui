@@ -55,6 +55,7 @@ export function QuickSettingsCard({
               )}
             </div>
             <Switch
+              aria-label={s.label}
               size="sm"
               hue={s.hue}
               checked={Boolean(map[s.id])}

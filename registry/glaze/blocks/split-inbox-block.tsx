@@ -277,9 +277,9 @@ export function SplitInboxBlock({
                     <div className="flex items-center gap-3">
                       <Avatar hue={active.hue} size="md"><AvatarFallback>{active.initials}</AvatarFallback></Avatar>
                       <div>
-                        <h3 className="m-0 font-glaze-display text-base font-semibold text-glaze-sky-900">
+                        <h2 className="m-0 font-glaze-display text-base font-semibold text-glaze-sky-900">
                           {active.subject}
-                        </h3>
+                        </h2>
                         <div className="mt-1 flex items-center gap-2 text-xs text-glaze-n600">
                           <span>{active.sender}</span>
                           <span>·</span>

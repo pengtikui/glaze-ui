@@ -109,7 +109,7 @@ export function SocialChangelogBlock({
       {...props}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="m-0 font-glaze-display text-2xl font-semibold">{title}</h3>
+        <h2 className="m-0 font-glaze-display text-2xl font-semibold">{title}</h2>
         <SegmentedControl size="sm" options={FILTERS} value={filter} onValueChange={setFilter} aria-label="类型" />
       </div>
 

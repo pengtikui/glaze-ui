@@ -248,11 +248,13 @@ export function AreaChart({
       config={mergedConfig}
       tone={tone}
       a11ySummary={a11ySummary}
+      onPointActivate={interaction.activatePoint}
       className={cn('aspect-auto', showLegend ? 'h-63' : 'h-55', className)}
       {...props}
     >
       <RechartsAreaChart
         data={visibleData}
+        accessibilityLayer={false}
         margin={chartMargin}
         syncId={syncId}
         stackOffset={stacked === 'percent' ? 'expand' : stacked === 'stream' ? 'silhouette' : undefined}

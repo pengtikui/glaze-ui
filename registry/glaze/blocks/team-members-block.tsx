@@ -179,9 +179,9 @@ export function TeamMembersBlock({
       <Tile tone="white" className="gap-4 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
+            <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
               {title}
-            </h3>
+            </h2>
             {subtitle && (
               <p className="m-0 mt-0.5 text-sm leading-5 text-glaze-n600">{subtitle}</p>
             )}
@@ -252,7 +252,7 @@ export function TeamMembersBlock({
                             }
                           }}
                         >
-                          <SelectTrigger size="sm">
+                          <SelectTrigger aria-label={`${m.name} 的角色`} size="sm">
                             <SelectValue placeholder="请选择" />
                           </SelectTrigger>
                           <SelectContent>

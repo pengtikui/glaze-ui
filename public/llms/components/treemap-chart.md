@@ -131,6 +131,11 @@ export function Example() {
 
 ## Keyboard & Reduced Motion
 
+| Key | Action |
+| --- | --- |
+| `Tab` | Focus a group or a clickable cell |
+| `Enter / Space` | Open the group or activate the focused cell |
+
 - **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled
 
 ## API Reference

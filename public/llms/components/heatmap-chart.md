@@ -6,7 +6,7 @@
 - Import from: `@/components/ui/heatmap-chart`
 - Exports: `HeatmapChart`
 - npm dependencies: `cn`
-- Registry dependencies: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`, `@glaze/tooltip`
+- Registry dependencies: `@glaze/chart`, `@glaze/controllable`, `@glaze/style`, `@glaze/tokens`, `@glaze/tooltip`
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/heatmap-chart.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/heatmap-chart-demo.json
 
 ## Usage
@@ -82,6 +82,11 @@ export function Example() {
 | [BarChart](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/bar-chart.md) | Comparing a single dimension of categories |
 
 ## Keyboard & Reduced Motion
+
+| Key | Action |
+| --- | --- |
+| `← → ↑ ↓` | Move between cells and read their values |
+| `Home / End` | Move to the first or last cell |
 
 - **Reduced Motion**: Automatically disables transitions and pulse animations when reduced motion is enabled
 

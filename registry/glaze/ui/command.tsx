@@ -134,7 +134,7 @@ export function CommandInput({
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(
-          'flex h-6 w-full border-0 bg-transparent pe-8 text-base text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed disabled:opacity-50',
+          'flex h-6 w-full border-0 bg-transparent pe-8 text-base text-glaze-n900 outline-none placeholder:text-glaze-n600 disabled:cursor-not-allowed disabled:opacity-50',
           className,
         )}
         {...props}
@@ -238,6 +238,7 @@ export function CommandSeparator({
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
+      aria-hidden="true"
       className={cn('mx-2 my-1.5 h-px bg-glaze-n150', className)}
       {...props}
     />

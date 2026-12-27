@@ -41,7 +41,7 @@ export function Example() {
     <SidebarProvider className="[--sidebar-width:240px]">
       <Sidebar variant="floating" collapsible="icon">
         <SidebarHeader>{/* workspace switcher */}</SidebarHeader>
-        <SidebarContent>
+        <SidebarContent aria-label="Workspace navigation">
           <SidebarGroup>
             <SidebarGroupLabel>Main</SidebarGroupLabel>
             <SidebarGroupContent>
@@ -141,7 +141,7 @@ export function Example() {
       <div className="h-84 w-full">
         <SidebarProvider contained variant={variant}>
           <Sidebar collapsible={collapsible}>
-            <SidebarContent className="pt-3">
+            <SidebarContent aria-label="Layout example navigation" className="pt-3">
               <SidebarGroup>
                 <SidebarGroupLabel>Workspace</SidebarGroupLabel>
                 <SidebarGroupContent>
@@ -235,7 +235,7 @@ export function Example() {
   return (
     <SidebarProvider contained variant="sidebar">
       <Sidebar collapsible="icon">
-        <SidebarContent>
+        <SidebarContent aria-label="Actions example navigation">
           <SidebarGroup>
             <SidebarGroupLabel>Workspace</SidebarGroupLabel>
             <SidebarGroupAction aria-label="New group"><PlusIcon size={14} /></SidebarGroupAction>

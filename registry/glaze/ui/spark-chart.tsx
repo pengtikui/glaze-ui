@@ -128,6 +128,7 @@ export function SparkChart({
   const chart =
     variant === 'bar' ? (
       <RechartsBarChart
+        accessibilityLayer={showTooltip}
         data={normalized}
         barCategoryGap="18%"
         margin={{ top: 2, right: 0, bottom: 0, left: 0 }}
@@ -151,6 +152,7 @@ export function SparkChart({
       </RechartsBarChart>
     ) : variant === 'area' ? (
       <RechartsAreaChart
+        accessibilityLayer={showTooltip}
         data={normalized}
         margin={{ top: 3, right: 2, bottom: 2, left: 2 }}
       >
@@ -179,6 +181,7 @@ export function SparkChart({
       </RechartsAreaChart>
     ) : (
       <RechartsLineChart
+        accessibilityLayer={showTooltip}
         data={normalized}
         margin={{ top: 3, right: 2, bottom: 3, left: 2 }}
       >

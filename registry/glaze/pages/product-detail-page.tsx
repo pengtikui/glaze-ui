@@ -128,6 +128,7 @@ export function ProductDetailPage() {
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
+          <h1 className="sr-only">通勤双肩包</h1>
           <CommerceProductDetailBlock
             onAddToCart={({ color, size, quantity }) =>
               add({

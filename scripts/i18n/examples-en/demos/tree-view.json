@@ -17,5 +17,6 @@
   "健康": "Healthy",
   "选中节点：": "Selected: ",
   "收起": "Collapse",
-  "展开": "Expand"
+  "展开": "Expand",
+  "TreeViewCheckbox 与 TreeViewItemTrigger 并列，勾选时不会切换节点。": "Place TreeViewCheckbox beside TreeViewItemTrigger so checking a box does not toggle the node."
 }

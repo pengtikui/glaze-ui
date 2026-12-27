@@ -165,5 +165,7 @@
   "'完成'": "'Done'",
   "编辑布局": "Edit layout",
   "看板模式切换": "Dashboard mode",
-  "还没有卡片": "No cards yet"
+  "还没有卡片": "No cards yet",
+  "调整位置": "Move",
+  "`移到第 ${position + 1} 位`": "`Move to position ${position + 1}`"
 }

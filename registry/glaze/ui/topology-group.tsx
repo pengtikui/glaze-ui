@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Handle, Position, type NodeProps } from '@xyflow/react'
+import { Handle, Position, useViewport, type NodeProps } from '@xyflow/react'
 import { CaretDownIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { HueTag } from '@/components/ui/hue-tag'
@@ -88,7 +88,7 @@ export function TopologyGroupSurface({
           selected
             ? 'shadow-[0_0_0_2px_var(--topology-group-ring)]'
             : 'shadow-[inset_0_0_0_1.5px_var(--topology-group-ring)]',
-          dimmed && 'opacity-35',
+          dimmed && 'grayscale',
           className,
         )}
         style={
@@ -266,6 +266,8 @@ export const TopologyGroup = React.memo(function TopologyGroup({
       : undefined
   const status = statusOverride ?? memberStatus ?? data.status ?? 'normal'
   const isSelected = Boolean(selected || (selection?.type === 'node' && selection.id === id))
+  const { zoom } = useViewport()
+  const hitSize = 24 / Math.min(1, zoom)
   const dimmed = hasActiveHighlight && !highlightedNodeIds.has(id) && !isSelected
 
   let summaryText: React.ReactNode
@@ -299,6 +301,7 @@ export const TopologyGroup = React.memo(function TopologyGroup({
       <TopologyGroupHeader>
         {collapsibleGroups && (
           <TopologyGroupCollapseTrigger
+            style={{ width: hitSize, height: hitSize, marginBlock: (24 - hitSize) / 2 }}
             onClick={(e) => {
               e.stopPropagation()
               setCollapsedGroupIds(

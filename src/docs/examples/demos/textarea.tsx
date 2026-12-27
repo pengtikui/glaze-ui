@@ -8,7 +8,7 @@ function TextareaControlledDemo() {
   const remaining = max - text.length
   return (
     <div className="flex w-full max-w-md flex-col gap-2">
-      <Textarea
+      <Textarea aria-label="备注"
         rows={3}
         maxLength={max}
         value={text}
@@ -28,13 +28,13 @@ const demo: ComponentDemoGroup = {
   hero: {
     render: () => (
       <div className="w-full max-w-md">
-        <Textarea rows={4} placeholder="输入备注" />
+        <Textarea aria-label="备注" rows={4} placeholder="输入备注" />
       </div>
     ),
     code: `import { Textarea } from '@/components/ui/textarea'
 
 export function Example() {
-  return <Textarea rows={4} placeholder="输入备注" />
+  return <Textarea aria-label="备注" rows={4} placeholder="输入备注" />
 }`,
   },
   examples: [
@@ -46,13 +46,13 @@ export function Example() {
       minHeight: 170,
       render: () => (
         <div className="w-full max-w-md">
-          <Textarea surface="white" rows={3} placeholder="输入备注" />
+          <Textarea aria-label="备注" surface="white" rows={3} placeholder="输入备注" />
         </div>
       ),
       code: `import { Textarea } from '@/components/ui/textarea'
 
 export function Example() {
-  return <Textarea surface="white" rows={3} placeholder="输入备注" />
+  return <Textarea aria-label="备注" surface="white" rows={3} placeholder="输入备注" />
 }`,
     },
     {
@@ -62,7 +62,7 @@ export function Example() {
       minHeight: 210,
       render: () => (
         <div className="w-full max-w-md">
-          <Textarea
+          <Textarea aria-label="备注"
             className="max-h-40"
             defaultValue={'周三例会\n1. 华东仓补货\n2. 退货流程\n3. 新人培训\n4. 十二月排班'}
           />
@@ -71,7 +71,7 @@ export function Example() {
       code: `import { Textarea } from '@/components/ui/textarea'
 
 export function Example() {
-  return <Textarea className="max-h-40" placeholder="输入会议记录" />
+  return <Textarea aria-label="备注" className="max-h-40" placeholder="输入会议记录" />
 }`,
     },
     {
@@ -85,7 +85,7 @@ export function Example() {
   const [text, setText] = React.useState('')
   return (
     <div className="flex flex-col gap-2">
-      <Textarea rows={3} maxLength={140} value={text} onChange={(e) => setText(e.target.value)} />
+      <Textarea aria-label="备注" rows={3} maxLength={140} value={text} onChange={(e) => setText(e.target.value)} />
       <span className="text-end text-xs text-glaze-n600">{text.length} / 140</span>
     </div>
   )
@@ -97,8 +97,8 @@ export function Example() {
       minHeight: 170,
       render: () => (
         <div className="grid w-full max-w-lg grid-cols-1 gap-3 sm:grid-cols-2">
-          <Textarea rows={3} disabled defaultValue="该记录已归档。" />
-          <Textarea rows={3} readOnly defaultValue="cn-sh-edge-01 / 4C8G / TLS 1.3" />
+          <Textarea aria-label="备注" rows={3} disabled defaultValue="该记录已归档。" />
+          <Textarea aria-label="备注" rows={3} readOnly defaultValue="cn-sh-edge-01 / 4C8G / TLS 1.3" />
         </div>
       ),
       code: `import { Textarea } from '@/components/ui/textarea'
@@ -106,8 +106,8 @@ export function Example() {
 export function Example() {
   return (
     <div className="grid grid-cols-2 gap-3">
-      <Textarea rows={3} disabled defaultValue="该记录已归档。" />
-      <Textarea rows={3} readOnly defaultValue="cn-sh-edge-01 / 4C8G / TLS 1.3" />
+      <Textarea aria-label="备注" rows={3} disabled defaultValue="该记录已归档。" />
+      <Textarea aria-label="备注" rows={3} readOnly defaultValue="cn-sh-edge-01 / 4C8G / TLS 1.3" />
     </div>
   )
 }`,

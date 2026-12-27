@@ -31,7 +31,7 @@ export function MetricCard({
 }: MetricCardProps) {
   const theme = TILE_THEMES[tone]
   return (
-    <Tile size={size} tone={tone} onClick={onClick} interactive={Boolean(onClick)} data-slot="metric-card" className={className} {...props}>
+    <Tile render={onClick ? <button type="button" /> : undefined} size={size} tone={tone} onClick={onClick} interactive={Boolean(onClick)} data-slot="metric-card" className={className} {...props}>
       <span
         className="flex items-center justify-between gap-2 text-sm font-medium"
         style={{ color: theme.soft }}

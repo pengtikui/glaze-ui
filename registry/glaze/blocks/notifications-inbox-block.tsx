@@ -158,7 +158,7 @@ export function NotificationsInboxBlock({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-col gap-0.5">
             <div className="flex items-center gap-2.5">
-              <h3 className="m-0 font-glaze-display text-xl font-semibold">{title}</h3>
+              <h2 className="m-0 font-glaze-display text-xl font-semibold">{title}</h2>
               {unreadCount > 0 && <StatusPill status="info" size="sm">{unreadCount} 未读</StatusPill>}
             </div>
             {subtitle && <span className="text-xs text-glaze-n600">{subtitle}</span>}

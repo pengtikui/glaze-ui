@@ -104,7 +104,7 @@ export function StayBookingPage() {
   }
 
   return (
-    <div className="glaze-accent-aqua min-h-screen bg-glaze-mint-50 text-glaze-n900">
+    <main className="glaze-accent-aqua min-h-screen bg-glaze-mint-50 text-glaze-n900">
       <Lightbox loop>
         <div className="grid h-[56svh] min-h-80 grid-cols-2 grid-rows-[2fr_1fr] gap-1.5 md:grid-cols-4 md:grid-rows-2">
           {PHOTOS.map((photo, index) => (
@@ -350,6 +350,6 @@ export function StayBookingPage() {
         </span>
         <Button onClick={() => panelRef.current?.scrollIntoView({ block: 'start' })}>看日期</Button>
       </div>
-    </div>
+    </main>
   )
 }

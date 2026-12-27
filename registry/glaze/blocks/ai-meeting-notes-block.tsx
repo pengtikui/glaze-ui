@@ -152,7 +152,7 @@ export function AiMeetingNotesBlock({
       <Tile className="min-w-0 justify-start gap-6 p-6">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col">
-            <h3 className="m-0 truncate text-lg font-semibold">{title}</h3>
+            <h2 className="m-0 truncate text-lg font-semibold">{title}</h2>
             <span className="text-sm text-glaze-n600">
               {subtitle} · {Math.round(duration / 60)} 分钟
             </span>

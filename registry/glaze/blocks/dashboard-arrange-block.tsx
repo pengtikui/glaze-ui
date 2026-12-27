@@ -111,6 +111,7 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
       )}
       {widget.kind === 'progress' && (
         <Progress
+          aria-label={widget.title}
           value={widget.percent ?? 0}
           size="md"
         />

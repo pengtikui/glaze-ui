@@ -32,5 +32,6 @@
   "图表": "Chart",
   "历史": "History",
   "{result.rows.length} 行": "{result.rows.length} {result.rows.length === 1 ? 'row' : 'rows'}",
-  "需要一列文本和一列数字": "Needs one text column and one number column"
+  "需要一列文本和一列数字": "Needs one text column and one number column",
+  "双击或按 Shift+Enter 填充查询": "Double click or press Shift+Enter to fill in the query"
 }

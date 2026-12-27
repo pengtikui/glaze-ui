@@ -171,7 +171,7 @@ export function CrmPipelinePage() {
   const [importOpen, setImportOpen] = React.useState(false)
 
   return (
-    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
+    <main className="min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
@@ -328,6 +328,6 @@ export function CrmPipelinePage() {
           </DialogBody>
         </DialogContent>
       </Dialog>
-    </div>
+    </main>
   )
 }

@@ -239,11 +239,13 @@ export function ComposedChart({
       config={mergedConfig}
       tone={tone}
       a11ySummary={a11ySummary}
+      onPointActivate={interaction.activatePoint}
       className={cn('aspect-auto', showLegend ? 'h-68' : 'h-60', className)}
       {...props}
     >
       <RechartsComposedChart
         data={visibleData}
+        accessibilityLayer={false}
         layout={isHorizontal ? 'vertical' : 'horizontal'}
         syncId={syncId}
         margin={{

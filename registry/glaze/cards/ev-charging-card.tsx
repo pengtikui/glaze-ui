@@ -56,6 +56,7 @@ export function EvChargingCard({
           <span
             className="absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full bg-(--tile-ink)"
             style={{ left: `${target}%` }}
+            role="img"
             aria-label={`充至 ${target}%`}
           />
         )}

@@ -70,6 +70,7 @@ export function DeviceControlStripCard({
               <div className="flex items-center justify-between gap-2">
                 <span className="truncate text-sm font-semibold">{d.label}</span>
                 <Switch
+                  aria-label={d.label}
                   size="sm"
                   hue={d.hue}
                   checked={on}

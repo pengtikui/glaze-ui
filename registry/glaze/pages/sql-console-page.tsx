@@ -204,7 +204,7 @@ export function SqlConsolePage() {
 
   return (
     <div className="glaze-accent-periwinkle flex min-h-dvh flex-col gap-4 bg-glaze-canvas p-3 text-glaze-n900 sm:p-4 lg:h-dvh lg:flex-row">
-      <Tile className="min-h-0 justify-start gap-4 p-4 lg:w-64 lg:shrink-0">
+      <Tile role="complementary" aria-label="数据表" className="min-h-0 justify-start gap-4 p-4 lg:w-64 lg:shrink-0">
         <h1 className="m-0 px-2 pt-1 font-glaze-display text-xl font-semibold tracking-tight">数据查询</h1>
         <Select items={DATABASES} value={database} onValueChange={(value) => value && setDatabase(value)}>
           <SelectTrigger aria-label="数据库">
@@ -221,7 +221,18 @@ export function SqlConsolePage() {
         <TreeView aria-label="数据表" defaultExpanded={['daily_sales']} className="min-h-0 overflow-y-auto bg-transparent p-0">
           {TABLES.map((table) => (
             <TreeViewItem key={table.name} value={table.name} branch>
-              <TreeViewItemTrigger icon={<TableIcon size={16} />} onDoubleClick={() => load(`select *\nfrom ${table.name}\nlimit 100`)}>
+              <TreeViewItemTrigger
+                icon={<TableIcon size={16} />}
+                aria-keyshortcuts="Shift+Enter"
+                title="双击或按 Shift+Enter 填充查询"
+                onKeyDown={(event) => {
+                  if (event.shiftKey && event.key === 'Enter') {
+                    event.preventDefault()
+                    load(`select *\nfrom ${table.name}\nlimit 100`)
+                  }
+                }}
+                onDoubleClick={() => load(`select *\nfrom ${table.name}\nlimit 100`)}
+              >
                 <span className="font-glaze-mono text-sm">{table.name}</span>
               </TreeViewItemTrigger>
               <TreeViewItemContent>

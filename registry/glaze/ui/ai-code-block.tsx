@@ -145,7 +145,7 @@ export function AiCodeBlockWrapButton({
       aria-label="切换自动换行"
       aria-pressed={wrap}
       className={cn(
-        'glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-medium outline-none',
+        'glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-medium glaze-focus',
         PRESS_CLASS,
         isDark
           ? wrap
@@ -196,6 +196,7 @@ export function AiCodeBlockContent({
   return (
     <div
       data-slot="ai-code-block-content"
+      tabIndex={0}
       dir="ltr"
       className={cn(
         'max-h-90 min-h-0 flex-1 overflow-auto px-3 py-3 font-glaze-mono text-xs leading-relaxed',
@@ -227,7 +228,7 @@ export function AiCodeBlockContent({
                 <span
                   className={cn(
                     'mr-3 inline-block w-6 shrink-0 text-right text-xs select-none',
-                    isDark ? 'text-glaze-n0/30' : 'text-glaze-n500',
+                    isDark ? 'text-glaze-n0/70' : 'text-glaze-n600',
                   )}
                 >
                   {i + 1}

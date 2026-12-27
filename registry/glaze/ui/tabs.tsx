@@ -53,7 +53,7 @@ export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof
     <BaseTabs.Tab
       data-slot="tabs-trigger"
       className={cn(
-        'glaze-hit-area relative z-10 inline-flex h-8 grow cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium whitespace-nowrap select-none outline-none',
+        'glaze-hit-area relative z-10 inline-flex h-8 grow cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium whitespace-nowrap select-none glaze-focus',
         'transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         'text-glaze-n700 hover:text-glaze-n900 data-active:text-glaze-n900',
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
@@ -68,7 +68,7 @@ export function TabsContent({ className, ...props }: React.ComponentProps<typeof
   return (
     <BaseTabs.Panel
       data-slot="tabs-content"
-      className={cn('outline-none', className)}
+      className={cn('glaze-focus', className)}
       {...props}
     />
   )

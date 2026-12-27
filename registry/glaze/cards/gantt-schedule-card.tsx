@@ -44,6 +44,7 @@ export function GanttScheduleCard({
             <div className="w-36 shrink-0">
               <div className="truncate text-sm font-semibold text-(--tile-ink)">{lane.name}</div>
               <div className="truncate text-xs text-(--tile-soft)">{lane.owner}</div>
+              <span className="sr-only">{lane.startPct}% – {lane.startPct + lane.widthPct}%</span>
             </div>
             <div className="relative h-8 flex-1 overflow-hidden rounded-full bg-glaze-n25">
               <div

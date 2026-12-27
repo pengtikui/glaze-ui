@@ -297,22 +297,7 @@ export function SocialHubBannerCard({
           return (
             <div
               key={item.id}
-              onClick={() => {
-                onPlatformClick?.(item)
-                if (item.href) {
-                  window.open(item.href, '_blank', 'noopener,noreferrer')
-                }
-              }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault()
-                  onPlatformClick?.(item)
-                  if (item.href) window.open(item.href, '_blank', 'noopener,noreferrer')
-                }
-              }}
-              className="group flex min-w-0 cursor-pointer flex-col justify-between gap-3 rounded-overlay p-4 text-start transition-colors hover:brightness-[0.97] glaze-focus"
+              className="group relative flex min-w-0 flex-col justify-between gap-3 rounded-overlay p-4 text-start transition-colors hover:brightness-[0.97]"
               style={{
                 backgroundColor: theme.dark ? alpha(theme.ink, 8) : palette[50],
                 color: theme.dark ? theme.ink : palette[900],
@@ -322,7 +307,16 @@ export function SocialHubBannerCard({
                 <div className="flex min-w-0 items-center gap-2.5">
                   <SocialPlatformBadge platform={item.platform} size="md" />
                   <div className="min-w-0">
-                    <div className="truncate text-sm font-semibold">{displayName}</div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onPlatformClick?.(item)
+                        if (item.href) window.open(item.href, '_blank', 'noopener,noreferrer')
+                      }}
+                      className="glaze-focus block max-w-full cursor-pointer truncate text-sm font-semibold after:absolute after:inset-0"
+                    >
+                      {displayName}
+                    </button>
                     <div
                       className="truncate font-glaze-mono text-xs"
                       style={{ color: theme.dark ? alpha(theme.ink, 68) : palette[700] }}
@@ -334,12 +328,11 @@ export function SocialHubBannerCard({
 
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation()
+                  onClick={() => {
                     setFollowedMap((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
                   }}
                   aria-pressed={isFollowed}
-                  className={`glaze-hit-area inline-flex h-6.5 shrink-0 cursor-pointer items-center gap-0.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+                  className={`glaze-hit-area relative inline-flex h-6.5 shrink-0 cursor-pointer items-center gap-0.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
                   style={{
                     backgroundColor: isFollowed
                       ? theme.dark

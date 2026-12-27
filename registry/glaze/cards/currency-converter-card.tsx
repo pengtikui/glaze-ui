@@ -147,7 +147,7 @@ export function CurrencyConverterCard({
               value={from}
               onValueChange={(code) => code && update(code, code === to ? from : to, amountText)}
             >
-              <SelectTrigger surface={surface}>
+              <SelectTrigger aria-label="源货币" surface={surface}>
                 <SelectValue placeholder="请选择" />
               </SelectTrigger>
               <SelectContent>
@@ -175,7 +175,7 @@ export function CurrencyConverterCard({
               value={to}
               onValueChange={(code) => code && update(code === from ? to : from, code, amountText)}
             >
-              <SelectTrigger surface={surface}>
+              <SelectTrigger aria-label="目标货币" surface={surface}>
                 <SelectValue placeholder="请选择" />
               </SelectTrigger>
               <SelectContent>

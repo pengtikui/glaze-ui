@@ -62,9 +62,9 @@ export function ServiceMeshCard({
     <Tile size={size} tone={tone} className={cn('gap-3.5', className)} data-slot="service-mesh-card" {...props}>
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <h3 className="m-0 font-glaze-display text-xl leading-6 font-semibold text-(--tile-ink)">
+          <h2 className="m-0 font-glaze-display text-xl leading-6 font-semibold text-(--tile-ink)">
             {title}
-          </h3>
+          </h2>
           {badge && (
             <HueTag hue={badgeHue} size="xs">
               {badge}

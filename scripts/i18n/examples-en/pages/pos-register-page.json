@@ -46,5 +46,6 @@
   "name: '苹果派', price: 22": "name: 'Apple pie', price: 6",
   "name: '拿铁', price: 24": "name: 'Latte', price: 5",
   "name: '柠檬气泡水', price: 18": "name: 'Lemon soda', price: 4",
-  "name: '鲜牛奶', price: 12": "name: 'Fresh milk', price: 3"
+  "name: '鲜牛奶', price: 12": "name: 'Fresh milk', price: 3",
+  "当前订单": "Current order"
 }

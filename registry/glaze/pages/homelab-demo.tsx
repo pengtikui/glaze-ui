@@ -217,7 +217,7 @@ export function HomelabDemoPage() {
                       value={newHue}
                       onValueChange={(v) => v && setNewHue(v)}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="颜色">
                         <SelectValue placeholder="请选择" />
                       </SelectTrigger>
                       <SelectContent>

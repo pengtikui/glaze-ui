@@ -127,7 +127,7 @@ function CardCell({
               value={`npx shadcn@latest add @glaze/${card.slug}`}
               toastTitle={ui.common.copiedCommandToast}
               title={`npx shadcn@latest add @glaze/${card.slug}`}
-              aria-label={ui.common.copyCommandAria}
+              aria-label={`CLI ${ui.common.copyCommandAria}`}
               className="h-7 gap-1 bg-glaze-n0 px-2.5 text-2xs text-glaze-n700 [--glaze-hit-size:32px]"
             >
               {(status) =>

@@ -260,6 +260,7 @@ export function SegmentedProgress({
   return (
     <div
       data-slot="segmented-progress"
+      role={props['aria-label'] || props['aria-labelledby'] ? 'img' : undefined}
       className={cn('flex w-full gap-1 overflow-hidden rounded-full', TRACK_SIZES[size], className)}
       {...props}
     >

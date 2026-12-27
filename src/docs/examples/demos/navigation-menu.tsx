@@ -56,7 +56,7 @@ function NavigationMenuSubLink({
 function NavigationMenuInteractiveDemo() {
   const toast = useToast()
   return (
-    <NavigationMenu>
+    <NavigationMenu aria-label="产品导航">
       <NavigationMenuList>
         <NavigationMenuItem value="products">
           <NavigationMenuTrigger>产品</NavigationMenuTrigger>
@@ -102,7 +102,7 @@ function NavigationMenuInteractiveDemo() {
 const demo: ComponentDemoGroup = {
   hero: {
     render: () => (
-      <NavigationMenu>
+      <NavigationMenu aria-label="资源导航">
         <NavigationMenuList>
           <NavigationMenuItem value="product">
             <NavigationMenuTrigger>产品</NavigationMenuTrigger>
@@ -132,7 +132,7 @@ const demo: ComponentDemoGroup = {
 
 export function Example() {
   return (
-    <NavigationMenu>
+    <NavigationMenu aria-label="产品导航">
       <NavigationMenuList>
         <NavigationMenuItem value="product">
           <NavigationMenuTrigger>产品</NavigationMenuTrigger>
@@ -183,7 +183,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <NavigationMenu>
+    <NavigationMenu aria-label="资源导航">
       <NavigationMenuList>
         <NavigationMenuItem value="products">
           <NavigationMenuTrigger>产品</NavigationMenuTrigger>
@@ -212,7 +212,7 @@ export function Example() {
       render: () => (
         <div className="flex w-full max-w-xl flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 px-5 py-3">
           <span className="font-glaze-display text-base font-semibold text-glaze-n900">Acme</span>
-          <NavigationMenu>
+          <NavigationMenu aria-label="网站导航">
             <NavigationMenuList>
               <NavigationMenuItem value="guides">
                 <NavigationMenuTrigger>指南</NavigationMenuTrigger>
@@ -250,7 +250,7 @@ export function Example() {
   return (
     <header className="flex items-center justify-between rounded-tile bg-glaze-n0 px-5 py-3">
       <span className="font-semibold">Acme</span>
-      <NavigationMenu>
+      <NavigationMenu aria-label="网站导航">
         <NavigationMenuList>
           <NavigationMenuItem value="guides">
             <NavigationMenuTrigger>指南</NavigationMenuTrigger>
@@ -279,7 +279,7 @@ export function Example() {
       description: 'NavigationMenuContent 可用 className 设为双列网格；NavigationMenuLink 的 active 标记当前页面。',
       minHeight: 160,
       render: () => (
-        <NavigationMenu>
+        <NavigationMenu aria-label="双列导航">
           <NavigationMenuList>
             <NavigationMenuItem value="platform">
               <NavigationMenuTrigger>平台能力</NavigationMenuTrigger>
@@ -315,7 +315,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <NavigationMenu>
+    <NavigationMenu aria-label="双列导航">
       <NavigationMenuList>
         <NavigationMenuItem value="platform">
           <NavigationMenuTrigger>平台能力</NavigationMenuTrigger>

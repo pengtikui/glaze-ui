@@ -210,10 +210,10 @@ export function DashboardPeriodReportBlock({
 
       <article className="bg-glaze-n0 px-5 py-8 text-glaze-n900 shadow-glaze-subtle sm:px-12 sm:py-12 lg:px-16">
         <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b-8 border-glaze-n900 pb-5">
-          <h3 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight sm:text-6xl">
+          <h2 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight sm:text-6xl">
             {company}
             {meta.report}
-          </h3>
+          </h2>
           <span className="text-xl tabular-nums">No. {issue}</span>
         </header>
 
@@ -313,10 +313,10 @@ export function DashboardPeriodReportBlock({
 function Section({ number, title, children }: { number: string; title: string; children: React.ReactNode }) {
   return (
     <section className="grid grid-cols-1 gap-x-8 gap-y-5 pt-10 lg:grid-cols-[9rem_minmax(0,1fr)]">
-      <h4 className="m-0 flex items-baseline gap-3 text-xl font-semibold lg:flex-col lg:gap-1">
+      <h3 className="m-0 flex items-baseline gap-3 text-xl font-semibold lg:flex-col lg:gap-1">
         <span className="font-glaze-display text-3xl font-bold tracking-tight text-glaze-accent-700">{number}</span>
         {title}
-      </h4>
+      </h3>
       <div className="min-w-0">{children}</div>
     </section>
   )

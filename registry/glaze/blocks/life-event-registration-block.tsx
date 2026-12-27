@@ -115,7 +115,7 @@ export function LifeEventRegistrationBlock({
       <Tile className="min-w-0 gap-6 p-3 lg:col-span-2">
         <div className="flex min-h-52 flex-wrap items-end justify-between gap-6 rounded-inner bg-glaze-peach-100 p-6 text-glaze-peach-900">
           <div className="flex min-w-0 flex-col gap-3">
-            <h3 className="m-0 font-glaze-display text-3xl font-semibold">{title}</h3>
+            <h2 className="m-0 font-glaze-display text-3xl font-semibold">{title}</h2>
             <span className="flex flex-col gap-1.5 text-base text-glaze-peach-700">
               <span className="flex items-center gap-2">
                 <CalendarBlankIcon size={18} aria-hidden />
@@ -162,12 +162,12 @@ export function LifeEventRegistrationBlock({
           </div>
         ) : (
           <>
-            <h3 className="m-0 text-lg font-semibold">门票</h3>
+            <h2 className="m-0 text-lg font-semibold">门票</h2>
             {tickets.map((ticket) => {
               const quantity = quantities[ticket.id] ?? 0
               const soldOut = ticket.remaining === 0
               return (
-                <div key={ticket.id} className={cn('flex items-center justify-between gap-3', soldOut && 'opacity-45')}>
+                <div key={ticket.id} className="flex items-center justify-between gap-3">
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-base font-semibold">{ticket.name}</span>
                     <span className="text-sm text-glaze-n600 tabular-nums">

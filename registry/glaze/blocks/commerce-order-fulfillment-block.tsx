@@ -418,18 +418,8 @@ export function CommerceOrderFulfillmentBlock({
                 return (
                   <div
                     key={order.id}
-                    role="button"
-                    tabIndex={0}
-                    aria-pressed={isSelected}
-                    onClick={() => handleSelectOrder(order)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault()
-                        handleSelectOrder(order)
-                      }
-                    }}
                     className={cn(
-                      'flex cursor-pointer flex-wrap items-center justify-between gap-3 rounded-inner px-4 py-3.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                      'relative flex flex-wrap items-center justify-between gap-3 rounded-inner px-4 py-3.5 transition-colors',
                       isSelected
                         ? 'bg-glaze-sky-100 text-glaze-sky-900'
                         : 'bg-glaze-n25 text-glaze-n900 hover:bg-glaze-n50',
@@ -437,9 +427,14 @@ export function CommerceOrderFulfillmentBlock({
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-glaze-mono text-sm font-semibold">
+                        <button
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => handleSelectOrder(order)}
+                          className="glaze-focus cursor-pointer font-glaze-mono text-sm font-semibold after:absolute after:inset-0"
+                        >
                           {order.orderNo}
-                        </span>
+                        </button>
                         <StatusPill status={meta.status} size="sm">
                           {meta.label}
                         </StatusPill>
@@ -463,10 +458,8 @@ export function CommerceOrderFulfillmentBlock({
                       <Button
                         size="sm"
                         variant={isSelected ? 'primary' : 'secondary'}
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          openDetailDrawer(order)
-                        }}
+                        className="relative"
+                        onClick={() => openDetailDrawer(order)}
                       >
                         详情
                       </Button>

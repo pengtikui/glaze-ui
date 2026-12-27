@@ -62,6 +62,7 @@ export function SliderControlCard({
         </span>
       </div>
       <Slider
+        aria-label={label}
         value={val}
         min={min}
         max={max}

@@ -159,7 +159,7 @@ export function WorkspaceCustomerProfileBlock({
             <AvatarFallback>{customer.name.slice(0, 1)}</AvatarFallback>
           </Avatar>
           <div className="flex min-w-0 flex-col">
-            <h3 className="m-0 truncate text-lg font-semibold">{customer.name}</h3>
+            <h2 className="m-0 truncate text-lg font-semibold">{customer.name}</h2>
             <span className="truncate text-sm text-glaze-n600">
               {customer.company} · {customer.role}
             </span>
@@ -194,7 +194,7 @@ export function WorkspaceCustomerProfileBlock({
 
       <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
         <Tile className="gap-5 p-6">
-          <h3 className="m-0 text-lg font-semibold">商机</h3>
+          <h2 className="m-0 text-lg font-semibold">商机</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {deals.map((deal) => (
               <div key={deal.id} className="flex min-w-0 flex-col gap-3 rounded-inner bg-glaze-n25 p-4">
@@ -220,7 +220,7 @@ export function WorkspaceCustomerProfileBlock({
         </Tile>
 
         <Tile className="gap-5 p-6">
-          <h3 className="m-0 text-lg font-semibold">跟进</h3>
+          <h2 className="m-0 text-lg font-semibold">跟进</h2>
           <div className="flex flex-col gap-2.5">
             <Textarea
               aria-label="跟进记录"

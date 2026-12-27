@@ -75,7 +75,7 @@ export function LineTrendCard({
           {currentValue && (
             <span
               className="shrink-0 font-glaze-display text-base font-semibold tabular-nums"
-              style={{ color: theme.accent }}
+              style={{ color: theme.ink }}
             >
               {currentValue}
             </span>

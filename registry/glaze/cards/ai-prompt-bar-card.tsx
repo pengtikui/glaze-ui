@@ -86,7 +86,7 @@ export function AiPromptBarCard({
           <AiPromptInputTools>
             {currentModel && (
               <AiModelSelector value={model} onValueChange={setModel}>
-                <AiModelSelectorTrigger hue={currentModel.hue} surface={theme.id === 'white' ? 'white' : 'soft'}>{currentModel.name}</AiModelSelectorTrigger>
+                <AiModelSelectorTrigger aria-label="选择模型" hue={currentModel.hue} surface={theme.id === 'white' ? 'white' : 'soft'}>{currentModel.name}</AiModelSelectorTrigger>
                 <AiModelSelectorContent>
                   <AiModelSelectorGroup>
                     <AiModelSelectorLabel>选择模型</AiModelSelectorLabel>

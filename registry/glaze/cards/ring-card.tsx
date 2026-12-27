@@ -118,7 +118,7 @@ export function RingCard({
           {numerator !== undefined && denominator !== undefined ? (
             <span className="font-glaze-display text-3xl leading-9 font-bold whitespace-nowrap tabular-nums">
               {numerator}
-              <span className="text-base" style={{ opacity: 0.55 }}>
+              <span className="text-base" style={{ opacity: 0.85 }}>
                 /{denominator}
               </span>
             </span>

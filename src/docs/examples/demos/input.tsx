@@ -35,7 +35,7 @@ function InputDecoratorsDemo() {
         <InputGroupAddon>
           <AtIcon size={15} />
         </InputGroupAddon>
-        <InputGroupInput defaultValue="ops-team" />
+        <InputGroupInput aria-label="用户名" defaultValue="ops-team" />
         <InputGroupAddon align="inline-end">
           <InputGroupText>.example.com</InputGroupText>
         </InputGroupAddon>
@@ -54,7 +54,7 @@ const demo: ComponentDemoGroup = {
           </InputGroupAddon>
           <InputGroupInput placeholder="搜索节点" />
         </InputGroup>
-        <Input defaultValue="web-prod-01" />
+        <Input aria-label="节点名称" defaultValue="web-prod-01" />
       </div>
     ),
     code: `import { MagnifyingGlassIcon } from '@phosphor-icons/react'
@@ -69,7 +69,7 @@ export function Example() {
         </InputGroupAddon>
         <InputGroupInput placeholder="搜索节点" />
       </InputGroup>
-      <Input defaultValue="web-prod-01" />
+      <Input aria-label="节点名称" defaultValue="web-prod-01" />
     </div>
   )
 }`,
@@ -97,7 +97,7 @@ export function Example() {
         <InputGroupAddon>
           <MagnifyingGlassIcon size={16} />
         </InputGroupAddon>
-        <InputGroupInput value={value} onChange={(e) => setValue(e.target.value)} />
+        <InputGroupInput aria-label="搜索" value={value} onChange={(e) => setValue(e.target.value)} />
         {value && (
           <InputGroupAddon align="inline-end">
             <InputGroupButton onClick={() => setValue('')} aria-label="清空">
@@ -110,7 +110,7 @@ export function Example() {
         <InputGroupAddon>
           <AtIcon size={15} />
         </InputGroupAddon>
-        <InputGroupInput defaultValue="ops-team" />
+        <InputGroupInput aria-label="用户名" defaultValue="ops-team" />
         <InputGroupAddon align="inline-end">
           <InputGroupText>.example.com</InputGroupText>
         </InputGroupAddon>
@@ -148,8 +148,8 @@ export function Example() {
       minHeight: 150,
       render: () => (
         <div className="flex w-full max-w-sm flex-col gap-3">
-          <Input disabled defaultValue="web-prod-01" />
-          <Input readOnly defaultValue="https://example.com/invite/8f3k2a" />
+          <Input disabled aria-label="节点名称" defaultValue="web-prod-01" />
+          <Input aria-label="邀请链接" readOnly defaultValue="https://example.com/invite/8f3k2a" />
         </div>
       ),
       code: `import { Input } from '@/components/ui/input'
@@ -157,8 +157,8 @@ export function Example() {
 export function Example() {
   return (
     <div className="flex flex-col gap-3">
-      <Input disabled defaultValue="web-prod-01" />
-      <Input readOnly defaultValue="https://example.com/invite/8f3k2a" />
+      <Input disabled aria-label="节点名称" defaultValue="web-prod-01" />
+      <Input aria-label="邀请链接" readOnly defaultValue="https://example.com/invite/8f3k2a" />
     </div>
   )
 }`,

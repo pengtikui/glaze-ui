@@ -96,7 +96,7 @@ export function SegmentedControlItem({
     <BaseTabs.Tab
       data-slot="segmented-control-item"
       className={cn(
-        'relative z-10 inline-flex grow cursor-pointer items-center justify-center gap-1.5 rounded-full font-medium whitespace-nowrap select-none outline-none',
+        'relative z-10 inline-flex grow cursor-pointer items-center justify-center gap-1.5 rounded-full font-medium whitespace-nowrap select-none glaze-focus',
         'transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
         size === 'sm' ? 'h-7 px-3 text-xs' : 'h-8 px-4 text-sm',
         dark

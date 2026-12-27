@@ -317,7 +317,7 @@ export function ComboboxChipsInput({
     <BaseCombobox.Input
       data-slot="combobox-chips-input"
       className={cn(
-        'min-w-20 flex-1 bg-transparent px-1 text-sm text-glaze-n900 outline-none placeholder:text-glaze-n500',
+        'min-w-20 flex-1 bg-transparent px-1 text-sm text-glaze-n900 outline-none placeholder:text-glaze-n600',
         className,
       )}
       {...props}
@@ -372,6 +372,8 @@ export function ComboboxTagInput({
   onValueChange,
   surface = 'soft',
   placeholder = '输入后按回车添加…',
+  'aria-label': ariaLabel = '标签',
+  'aria-labelledby': labelledBy,
   delimiters = /[,，;\n]+/,
   validate,
   onReject,
@@ -484,6 +486,8 @@ export function ComboboxTagInput({
         ref={inputRef}
         type="text"
         value={draft}
+        aria-label={ariaLabel}
+        aria-labelledby={labelledBy}
         aria-invalid={invalid || undefined}
         disabled={disabled || (maxTags !== undefined && tags.length >= maxTags)}
         placeholder={tags.length === 0 ? placeholder : undefined}
@@ -533,7 +537,7 @@ export function ComboboxTagInput({
           setPendingDelete(false)
           if (draft.trim()) addRaw(draft, createChangeEventDetails('input-blur', e))
         }}
-        className="min-w-20 flex-1 bg-transparent px-1 text-sm text-glaze-n900 outline-none placeholder:text-glaze-n500"
+        className="min-w-20 flex-1 bg-transparent px-1 text-sm text-glaze-n900 outline-none placeholder:text-glaze-n600"
       />
     </div>
   )

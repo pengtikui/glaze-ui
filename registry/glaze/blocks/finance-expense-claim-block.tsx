@@ -148,7 +148,7 @@ export function FinanceExpenseClaimBlock({
       {...props}
     >
       <Tile className="min-w-0 gap-4 p-6 lg:col-span-2">
-        <h3 className="m-0 text-lg font-semibold">{title}</h3>
+        <h2 className="m-0 text-lg font-semibold">{title}</h2>
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
           {lines.map((line, index) => {
             const limit = categories.find((category) => category.value === line.category)?.limit

@@ -255,9 +255,9 @@ export function SocialLandingShowcaseBlock({
                 </span>
               </div>
 
-              <h3 className="m-0 font-glaze-display text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+              <h2 className="m-0 font-glaze-display text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
                 {heroHeadline}
-              </h3>
+              </h2>
 
               <p
                 className="m-0 max-w-xl text-base leading-relaxed"

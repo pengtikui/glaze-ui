@@ -138,9 +138,9 @@ export function OpsStatusPageBlock({
       >
         <span className="flex items-center gap-3">
           <StatusDot status={overall} size="lg" mode={overall === 'normal' ? 'static' : 'ripple'} />
-          <h3 className="m-0 text-xl font-semibold">
+          <h2 className="m-0 text-xl font-semibold">
             {title ?? (affected.length > 0 ? `${affected.length} 项服务受影响` : '全部服务正常')}
-          </h3>
+          </h2>
         </span>
         {subscribed ? (
           <span className="flex h-10 items-center gap-2 text-sm font-medium">

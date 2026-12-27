@@ -146,7 +146,7 @@ export function CsvImportBlock({
       <Tile size="f" tone="white" className="justify-start gap-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="m-0 font-glaze-display text-xl font-semibold">{title}</h3>
+            <h2 className="m-0 font-glaze-display text-xl font-semibold">{title}</h2>
             <p className="m-0 text-xs text-glaze-n600">
               {subtitle ?? `${fileName} · ${previewRows.length} 行样本`}
             </p>
@@ -219,7 +219,7 @@ export function CsvImportBlock({
                     )
                   }
                 >
-                  <SelectTrigger size="sm">
+                  <SelectTrigger aria-label={col.source} size="sm">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

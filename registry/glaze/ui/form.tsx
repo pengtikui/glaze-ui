@@ -71,7 +71,25 @@ export interface FormFieldContextValue {
   disabled: boolean
 }
 
-const FormItemContext = React.createContext<FormFieldContextValue | null>(null)
+// Only associate the parts that are actually mounted, including conditional hints.
+interface FormParts {
+  required?: boolean
+  description?: string
+  message?: string
+}
+const FormItemContext = React.createContext<(FormFieldContextValue & {
+  parts: FormParts
+  setParts: React.Dispatch<React.SetStateAction<FormParts>>
+}) | null>(null)
+
+function useFormPart(key: keyof FormParts, value: string | boolean | undefined) {
+  const setParts = React.useContext(FormItemContext)?.setParts
+  React.useEffect(() => {
+    if (!setParts || !value) return
+    setParts((prev) => ({ ...prev, [key]: value }))
+    return () => setParts((prev) => ({ ...prev, [key]: undefined }))
+  }, [key, value, setParts])
+}
 
 /**
  * Normalize a TanStack Form error entry (string, Standard Schema issue object, or Error)
@@ -264,8 +282,11 @@ export function FormItem({
   const isDirty = Boolean(field?.state.meta.isDirty)
   const isValid = Boolean(field && !computedInvalid && isTouched && errors.length === 0)
 
-  const contextValue = React.useMemo<FormFieldContextValue>(
+  const [parts, setParts] = React.useState<FormParts>({})
+  const contextValue = React.useMemo(
     () => ({
+      parts,
+      setParts,
       id,
       controlId: id,
       descriptionId: `${id}-description`,
@@ -277,7 +298,7 @@ export function FormItem({
       errors,
       disabled,
     }),
-    [id, name, field, computedInvalid, isValidating, errors, disabled],
+    [id, name, field, computedInvalid, isValidating, errors, disabled, parts],
   )
 
   return (
@@ -311,6 +332,7 @@ export function FormLabel({
 }: FormLabelProps) {
   const item = React.useContext(FormItemContext)
 
+  useFormPart('required', required)
   return (
     <label
       data-slot="form-label"
@@ -352,14 +374,15 @@ export function FormControl({ children }: FormControlProps) {
       : undefined
   const describedBy = [
     existingDescribedBy,
-    item.descriptionId,
-    item.invalid ? item.messageId : undefined,
+    item.parts.description,
+    item.parts.message,
   ]
     .filter(Boolean)
     .join(' ')
 
   return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
     id: existingProps.id ?? item.controlId,
+    'aria-required': existingProps['aria-required'] ?? item.parts.required,
     'aria-invalid': existingProps['aria-invalid'] ?? (item.invalid || undefined),
     'aria-describedby': describedBy || undefined,
     'data-invalid': existingProps['data-invalid'] ?? (item.invalid ? '' : undefined),
@@ -371,6 +394,7 @@ export interface FormDescriptionProps extends React.ComponentProps<'p'> {}
 export function FormDescription({ className, id, ...props }: FormDescriptionProps) {
   const item = React.useContext(FormItemContext)
 
+  useFormPart('description', id ?? item?.descriptionId)
   return (
     <p
       data-slot="form-description"
@@ -410,6 +434,9 @@ export function FormMessage({
   const isValidating = fieldProp
     ? Boolean(fieldProp.state.meta.isValidating)
     : (item?.isValidating ?? false)
+
+  const visible = children != null || (isValidating && validatingText) || (invalid && errors.length > 0)
+  useFormPart('message', visible ? id ?? item?.messageId : undefined)
 
   if (children != null) {
     return (

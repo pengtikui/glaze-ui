@@ -623,7 +623,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
             <Button
               size="lg"
               onClick={handleCopyHeroCli}
-              aria-label={ui.common.copyCommandAria}
+              aria-label={`${ui.common.copyCommandAria} npx shadcn@latest add @glaze/style`}
               className="glaze-on-dark gap-2.5 bg-glaze-ink font-glaze-mono text-sm font-normal text-glaze-n100 hover:bg-glaze-ink hover:brightness-110"
             >
               <TerminalWindowIcon size={15} className="text-glaze-accent-300" />
@@ -1496,16 +1496,17 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                     className={cn(
                       'glaze-focus group flex h-24 cursor-pointer flex-col justify-between rounded-inner p-3 text-left transition-transform hover:-translate-y-0.5',
                       PRESS_CLASS,
+                      step === 500 && 'glaze-on-dark',
                     )}
                     style={{
                       backgroundColor: fill,
                       color:
                         step === 500
-                          ? 'var(--glaze-on-accent)'
+                          ? 'var(--glaze-n900)'
                           : HUE_PALETTES[paletteHue][step > 500 ? 50 : 900],
                     }}
                   >
-                    <span className="font-glaze-mono text-2xs font-medium opacity-80">{step}</span>
+                    <span className="font-glaze-mono text-2xs font-medium">{step}</span>
                     <span className="flex items-center justify-between font-glaze-mono text-2xs font-medium">
                       {hex}
                       <CopyIcon size={11} className="opacity-0 transition-opacity group-hover:opacity-70" />

@@ -38,5 +38,5 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 ## Built from
 
 - UI components: [status-dot](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-dot.md), [tile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md), [tooltip](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tooltip.md)
-- Styles and helpers: `@glaze/style`, `@glaze/tokens`
+- Styles and helpers: `@glaze/controllable`, `@glaze/style`, `@glaze/tokens`
 - npm: `cn`

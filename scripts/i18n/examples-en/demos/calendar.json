@@ -94,5 +94,19 @@
   "表单集成": "Form integration",
   "选完日期后调用 field.handleChange 和 field.handleBlur 触发校验。": "Call field.handleChange and field.handleBlur after selection to trigger validation.",
   "导航排布与显示选项": "Navigation layout and display options",
-  "navLayout=\"around\" 将翻月按钮放于标题两侧；showOutsideDays={false} 隐藏邻月日期，weekStartsOn={0} 改为周日起始。": "navLayout=\"around\" places the nav buttons beside the caption; showOutsideDays={false} hides adjacent-month days, and weekStartsOn={0} starts weeks on Sunday."
+  "navLayout=\"around\" 将翻月按钮放于标题两侧；showOutsideDays={false} 隐藏邻月日期，weekStartsOn={0} 改为周日起始。": "navLayout=\"around\" places the nav buttons beside the caption; showOutsideDays={false} hides adjacent-month days, and weekStartsOn={0} starts weeks on Sunday.",
+  "单选日期 · 月份导航": "Single date · Month navigation",
+  "选择起止日期 · 月份导航": "Date range · Month navigation",
+  "快捷日期范围 · 月份导航": "Range presets · Month navigation",
+  "选择多个日期 · 月份导航": "Multiple dates · Month navigation",
+  "选择月份和年份 · 月份导航": "Month and year · Month navigation",
+  "选择日期 · 月份导航": "Date picker · Month navigation",
+  "选择日期范围 · 月份导航": "Range picker · Month navigation",
+  "可选日期 · 月份导航": "Available dates · Month navigation",
+  "日历主题 · 月份导航": "Calendar theme · Month navigation",
+  "周数和语言 · 月份导航": "Week numbers and language · Month navigation",
+  "日程标记 · 月份导航": "Events · Month navigation",
+  "每日价格 · 月份导航": "Daily prices · Month navigation",
+  "行程日期 · 月份导航": "Travel dates · Month navigation",
+  "导航布局 · 月份导航": "Navigation layout · Month navigation"
 }

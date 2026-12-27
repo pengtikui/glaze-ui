@@ -55,8 +55,8 @@
   "keyboard": [
     {
       "key": "Space / Enter",
-      "zh": "按住直至确认，提前松开取消",
-      "en": "Hold to confirm. Release early to cancel"
+      "zh": "按住直至确认。提前松开、移开焦点或按 Esc 取消",
+      "en": "Hold to confirm. Release early, move focus away or press Esc to cancel"
     }
   ],
   "reducedMotion": {

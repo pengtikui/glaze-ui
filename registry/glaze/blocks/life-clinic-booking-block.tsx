@@ -263,6 +263,7 @@ export function LifeClinicBookingBlock({
                     </th>
                     {times.map((time, index) => {
                       const left = item.openings[day]?.[index]
+                      const availability = left == null ? '休' : left === 0 ? '满' : `余 ${left}`
                       const selected = picked?.doctorId === item.id && picked.day === day && picked.time === index
                       return (
                         <td key={time} className="p-0">
@@ -270,7 +271,7 @@ export function LifeClinicBookingBlock({
                             type="button"
                             disabled={!left || booked}
                             aria-pressed={selected}
-                            aria-label={`${item.name} ${days[day]?.label} ${time}`}
+                            aria-label={`${item.name} ${days[day]?.label} ${time} ${availability}`}
                             onClick={() => setPicked(selected ? null : { doctorId: item.id, day, time: index })}
                             className={cn(
                               'h-14 w-full rounded-control border-0 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
@@ -282,7 +283,7 @@ export function LifeClinicBookingBlock({
                               booked && !selected && 'opacity-45',
                             )}
                           >
-                            {selected ? <CheckIcon size={18} weight="bold" className="mx-auto" /> : left == null ? '休' : left === 0 ? '满' : `余 ${left}`}
+                            {selected ? <CheckIcon size={18} weight="bold" className="mx-auto" /> : availability}
                           </button>
                         </td>
                       )

@@ -216,7 +216,7 @@ export function WorkspaceDemoPage() {
               value={sprint}
               onValueChange={(v) => v && setSprint(v)}
             >
-              <SelectTrigger surface="white">
+              <SelectTrigger aria-label="迭代" surface="white">
                 <SelectValue placeholder="请选择" />
               </SelectTrigger>
               <SelectContent>
@@ -260,7 +260,7 @@ export function WorkspaceDemoPage() {
                       value={taskGroup}
                       onValueChange={(v) => v && setTaskGroup(v)}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="任务分组">
                         <SelectValue placeholder="请选择" />
                       </SelectTrigger>
                       <SelectContent>

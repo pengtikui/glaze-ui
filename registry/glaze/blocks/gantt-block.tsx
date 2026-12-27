@@ -743,7 +743,7 @@ export function GanttBlock({
                         className={cn(
                           'flex shrink-0 text-xs whitespace-nowrap tabular-nums',
                           scale === 'day' ? 'justify-center' : 'pl-1.5',
-                          dayOff ? 'text-glaze-n500' : 'text-glaze-n600',
+                          dayOff ? 'text-glaze-n600' : 'text-glaze-n700',
                         )}
                         style={{ width: cell.days * pixels }}
                       >
@@ -834,7 +834,7 @@ export function GanttBlock({
                           dir="auto"
                           onClick={() => scrollToDay(toDay(task.start) + getDuration(task) / 2)}
                           className={cn(
-                            'min-w-0 cursor-pointer truncate rounded-item text-start text-sm text-glaze-n900 glaze-focus',
+                            'min-h-6 min-w-0 cursor-pointer truncate rounded-item text-start text-sm text-glaze-n900 glaze-focus',
                             isGroup && 'font-medium',
                           )}
                         >

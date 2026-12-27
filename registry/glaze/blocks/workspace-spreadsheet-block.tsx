@@ -306,7 +306,7 @@ export function WorkspaceSpreadsheetBlock({
       {...props}
     >
       <header className="flex flex-wrap items-center justify-between gap-3 bg-glaze-mint-100 px-5 py-4 text-glaze-mint-900">
-        <h3 className="m-0 text-xl font-semibold">{title}</h3>
+        <h2 className="m-0 text-xl font-semibold">{title}</h2>
         <MonthPicker
           value={month}
           onValueChange={(value, eventDetails) => {

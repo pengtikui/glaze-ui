@@ -41,7 +41,7 @@ export function BudgetMeterCard({
           </span>
         </div>
       </div>
-      <Meter value={spent} max={budget}>
+      <Meter aria-label={label} value={spent} max={budget}>
         <MeterValue>{`${Math.round((spent / budget) * 100)}% 已用`}</MeterValue>
       </Meter>
       <div className="flex flex-wrap gap-2">

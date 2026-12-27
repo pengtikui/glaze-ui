@@ -178,7 +178,7 @@ export function CommerceProductReviewsBlock({
       {...props}
     >
       <Tile className="min-w-0 gap-5 p-6">
-        <h3 className="m-0 text-lg font-semibold">{title}</h3>
+        <h2 className="m-0 text-lg font-semibold">{title}</h2>
         <div className="flex items-center gap-4">
           <span className="font-glaze-display text-5xl font-semibold tracking-tight">{average.toFixed(1)}</span>
           <div className="flex flex-col gap-1">

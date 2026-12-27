@@ -158,9 +158,9 @@ export function CalendarBookingBlock({
             </HueTag>
             <StatusPill status="normal" size="sm">本周可约</StatusPill>
           </div>
-          <h3 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
+          <h2 className="m-0 font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
             {heading}
-          </h3>
+          </h2>
           {subtitle && (
             <p className="m-0 text-sm leading-5 text-glaze-n600">{subtitle}</p>
           )}

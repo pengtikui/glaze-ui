@@ -51,6 +51,7 @@ export function ServerResourceCard({
   className,
   ...props
 }: ServerResourceCardProps) {
+  const labelId = React.useId()
   const theme = TILE_THEMES[tone]
 
   const ringHue = (metric: ServerResourceMetric): ProgressHue | undefined => {
@@ -89,6 +90,7 @@ export function ServerResourceCard({
             className="flex min-w-0 items-center gap-3"
           >
             <ProgressRing
+              aria-labelledby={`${labelId}-${i}`}
               value={metric.value}
               max={metric.max}
               size={72}
@@ -98,7 +100,7 @@ export function ServerResourceCard({
               className="shrink-0"
             />
             <div className="flex min-w-0 flex-col gap-0.5">
-              <span className="truncate text-sm font-semibold">{metric.label}</span>
+              <span id={`${labelId}-${i}`} className="truncate text-sm font-semibold">{metric.label}</span>
               {metric.detail !== undefined && (
                 <span className="truncate text-xs" style={{ color: theme.soft }}>
                   {metric.detail}

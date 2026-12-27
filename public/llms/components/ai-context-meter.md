@@ -40,7 +40,7 @@ export function Example() {
   return (
     <>
       <AiModelSelector value={model} onValueChange={setModel}>
-        <AiModelSelectorTrigger hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>
+        <AiModelSelectorTrigger aria-label="Select model" hue={current?.hue}>{current?.name}</AiModelSelectorTrigger>
         <AiModelSelectorContent side="bottom">
           <AiModelSelectorGroup>
             <AiModelSelectorLabel>Select model</AiModelSelectorLabel>

@@ -153,7 +153,7 @@ export function LifeWorkoutSessionBlock({
       <Tile className="min-w-0 justify-start gap-4 p-6">
         <div className="flex items-center justify-between gap-3">
           <span className="flex flex-col">
-            <h3 className="m-0 text-lg font-semibold">{title}</h3>
+            <h2 className="m-0 text-lg font-semibold">{title}</h2>
             <span className="text-sm text-glaze-n600 tabular-nums">
               {doneSets.length}/{sets.length} 组 · {volume.toLocaleString('en-US')} kg
             </span>

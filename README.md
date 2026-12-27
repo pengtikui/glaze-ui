@@ -52,6 +52,9 @@ pnpm run build:registry   # 编译 registry.json、public/r/*.json、API 元数�
 pnpm run check            # build:registry + 规则检查 + 翻译覆盖 + 示例类型检查
 pnpm run typecheck        # TypeScript 与 Astro 严格类型检查
 pnpm run build            # 完整构建（先跑 check），产物在 dist/client
+pnpm exec playwright install chromium  # 第一次做无障碍回归时安装浏览器
+pnpm run check:a11y       # 在 dist/client 上检查双语页面、键盘交互、深色对比度和窄屏
+pnpm run check:a11y --smoke  # 仅复测主要交互
 pnpm preview              # 用 workerd 本地预览生产构建
 pnpm run deploy           # 构建并 wrangler deploy 到 Cloudflare Workers
 ```

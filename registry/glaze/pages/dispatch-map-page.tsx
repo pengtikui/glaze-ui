@@ -308,7 +308,7 @@ export function DispatchMapPage() {
   const shownPins = order ? [order] : orders.filter((item) => item.status === 'waiting')
 
   return (
-    <div ref={stageRef} className="glaze-accent-aqua relative h-svh min-h-140 w-full overflow-hidden bg-glaze-n50 text-glaze-n900">
+    <div role="main" ref={stageRef} className="glaze-accent-aqua relative h-svh min-h-140 w-full overflow-hidden bg-glaze-n50 text-glaze-n900">
       <h1 className="sr-only">配送调度</h1>
       <svg
         ref={svgRef}
@@ -362,7 +362,7 @@ export function DispatchMapPage() {
             )}
             <g
               {...activate(() => pickOrder(item))}
-              aria-label={`订单 ${item.id}，${item.address}`}
+              aria-label={`${item.minutes} 分 · 订单 ${item.id}，${item.address}`}
               transform={`translate(${item.drop.x} ${item.drop.y})`}
               className="group cursor-pointer outline-none"
             >

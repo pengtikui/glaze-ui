@@ -214,7 +214,7 @@ export function AiCodeReviewBlock({
 
       <div ref={listRef} className="flex min-w-0 flex-col gap-6 p-4 sm:p-6 lg:overflow-y-auto">
         <header className="flex flex-col gap-2">
-          <h3 className="m-0 text-2xl font-semibold tracking-tight">{title}</h3>
+          <h2 className="m-0 text-2xl font-semibold tracking-tight">{title}</h2>
           <span dir="ltr" className="flex flex-wrap items-center gap-2 font-glaze-mono text-xs text-glaze-n600">
             {branch}
             <ArrowRightIcon size={12} />

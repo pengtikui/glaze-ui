@@ -177,7 +177,7 @@ export function CommerceProductDetailBlock({
       <Tile className="min-w-0 gap-6 p-6">
         <div className="flex flex-col gap-3">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="m-0 font-glaze-display text-2xl font-semibold">{product.name}</h3>
+            <h2 className="m-0 font-glaze-display text-2xl font-semibold">{product.name}</h2>
             <Button
               size="icon"
               variant="secondary"

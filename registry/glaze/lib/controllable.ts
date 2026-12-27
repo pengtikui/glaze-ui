@@ -88,3 +88,32 @@ export function useMergedRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
     // The refs themselves are the dependencies; every call passes the same number of them
   }, refs)
 }
+
+/** A single Tab stop for a sequence of individually inspectable values. */
+export function useRovingFocus(length: number, columns?: number) {
+  const [current, setCurrent] = React.useState(0)
+  const items = React.useRef(new Map<number, HTMLElement>())
+  return (index: number) => ({
+    ref(element: HTMLElement | null) {
+      if (element) items.current.set(index, element)
+      else items.current.delete(index)
+    },
+    tabIndex: index === Math.min(current, length - 1) ? 0 : -1,
+    onFocus: () => setCurrent(index),
+    onKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+      const rtl = event.currentTarget.matches(':dir(rtl)')
+      let next: number
+      switch (event.key) {
+        case 'Home': next = 0; break
+        case 'End': next = length - 1; break
+        case 'ArrowRight': next = index + (rtl ? -1 : 1); break
+        case 'ArrowLeft': next = index + (rtl ? 1 : -1); break
+        case 'ArrowDown': next = index + (columns ?? 1); break
+        case 'ArrowUp': next = index - (columns ?? 1); break
+        default: return
+      }
+      event.preventDefault()
+      items.current.get(next)?.focus()
+    },
+  })
+}

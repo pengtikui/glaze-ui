@@ -49,6 +49,7 @@ export function QuickNoteCard({
         </span>
       </div>
       <textarea
+        aria-label={title}
         value={text}
         onChange={(e) => handleChange(e.target.value)}
         rows={3}

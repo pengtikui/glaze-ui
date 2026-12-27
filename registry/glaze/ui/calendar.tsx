@@ -80,7 +80,7 @@ export function getCalendarVars(accent: CalendarAccent, size: CalendarSize) {
 
 /** Background and padding around the grid, shared by the calendars. */
 export const CALENDAR_SURFACE_CLASS: Record<CalendarSurface, string> = {
-  card: 'rounded-tile bg-glaze-n0 p-5',
+  card: 'rounded-tile bg-glaze-n0 p-5 max-sm:px-3',
   soft: 'rounded-inner bg-glaze-n25 p-4',
   embedded: 'bg-transparent p-1',
 }
@@ -150,7 +150,7 @@ export function CalendarDayButton({
         'relative inline-flex h-[var(--cal-cell)] w-[var(--cal-cell)] cursor-pointer flex-col items-center justify-center rounded-full border-0 bg-transparent p-0 font-sans text-sm leading-none font-medium tabular-nums text-glaze-n900 select-none outline-none',
         'transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
         'hover:bg-glaze-n50 active:scale-[0.97] glaze-focus',
-        'data-[outside=true]:text-glaze-n500/65 data-[outside=true]:hover:bg-glaze-n25',
+        'data-[outside=true]:text-glaze-n600 data-[outside=true]:hover:bg-glaze-n25',
         'data-[today=true]:bg-[var(--cal-today-bg)] data-[today=true]:font-bold data-[today=true]:text-[var(--cal-today-ink)]',
         'data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-transparent data-[range-middle=true]:font-semibold data-[range-middle=true]:text-[var(--cal-range-ink)] data-[range-middle=true]:hover:bg-glaze-n900/4 dark:data-[range-middle=true]:hover:bg-glaze-n900/6',
         'data-[selected-single=true]:bg-[var(--cal-accent)] data-[selected-single=true]:font-bold data-[selected-single=true]:text-[var(--cal-accent-ink)] data-[selected-single=true]:hover:bg-[var(--cal-accent)]',
@@ -226,18 +226,34 @@ export function Calendar({
     [dateFnsLocale, formatters, isChinese],
   )
 
-  const mergedLabels = React.useMemo(
+  const mergedLabels = React.useMemo<DayPickerProps['labels']>(
     () =>
       isChinese
         ? {
+            labelDayButton: (date, modifiers) => [
+              modifiers.today && '今天',
+              format(date, 'PPP EEEE', { locale: dateFnsLocale }),
+              modifiers.selected && '已选择',
+            ].filter(Boolean).join(', '),
+            labelNav: () => '月份导航',
             labelPrevious: () => '上个月',
             labelNext: () => '下个月',
             labelMonthDropdown: () => '选择月份',
             labelYearDropdown: () => '选择年份',
             ...labels,
           }
-        : labels,
-    [isChinese, labels],
+        : locale?.code?.startsWith('en')
+          ? {
+              labelNav: () => 'Month navigation',
+              labelDayButton: (date, modifiers) => [
+                modifiers.today && 'Today',
+                format(date, 'EEEE, MMMM d, yyyy', { locale: dateFnsLocale }),
+                modifiers.selected && 'Selected',
+              ].filter(Boolean).join(', '),
+              ...labels,
+            }
+          : labels,
+    [isChinese, locale, dateFnsLocale, labels],
   )
 
   const cssVars = { ...getCalendarVars(accent, size), ...style }
@@ -272,13 +288,13 @@ export function Calendar({
     month_grid: 'w-full border-collapse',
     weekdays: 'flex',
     weekday:
-      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-xs font-medium text-glaze-n600 select-none',
+      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-xs font-medium text-glaze-n700 select-none',
     weeks: 'mt-1 flex flex-col gap-1',
     week: 'flex w-full items-center',
     week_number_header:
-      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-xs font-medium text-glaze-n600 select-none',
+      'flex h-8 w-[var(--cal-cell)] items-center justify-center text-xs font-medium text-glaze-n700 select-none',
     week_number:
-      'flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center font-glaze-mono text-xs font-medium text-glaze-n600 select-none',
+      'flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center font-glaze-mono text-xs font-medium text-glaze-n700 select-none',
     day: 'relative flex h-[var(--cal-cell)] w-[var(--cal-cell)] items-center justify-center p-0 text-center',
     day_button: '',
     selected: '',

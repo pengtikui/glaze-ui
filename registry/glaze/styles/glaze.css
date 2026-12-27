@@ -148,7 +148,7 @@
   --glaze-n300: #CDD2DA;
   --glaze-n400: #A9B0BB;
   --glaze-n500: #7F8794;
-  --glaze-n600: #656C79;
+  --glaze-n600: #5D6471;
   --glaze-n700: #4D5460;
   --glaze-n800: #323843;
   --glaze-n900: #1B1F27;
@@ -322,7 +322,7 @@
   --glaze-n300: #464C58;
   --glaze-n400: #5E6573;
   --glaze-n500: #7A8291;
-  --glaze-n600: #969DAB;
+  --glaze-n600: #A2A9B6;
   --glaze-n700: #ACB3C0;
   --glaze-n800: #CED3DC;
   --glaze-n900: #EDEFF3;
@@ -790,6 +790,33 @@ body {
   }
 }
 
+/* Keep nonessential motion out of reduced-motion sessions, including portals. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-glaze-shimmer {
+    background: none;
+    color: var(--glaze-n700);
+  }
+  .animate-glaze-shimmer, .animate-glaze-caret, [data-slot] .animate-spin, [data-slot].animate-spin,
+  .animate-glaze-ripple, .animate-glaze-blink, .animate-glaze-flow, .animate-glaze-flow-slow,
+  [data-slot].animate-pulse, [data-slot] .animate-pulse, [data-slot] .animate-ping {
+    animation: none !important;
+  }
+  [data-slot], [data-slot] :is(button, [role="button"], [class*="transition-"]),
+  .glaze-popup, .glaze-dialog-popup, .glaze-dialog-backdrop, .glaze-drawer-popup {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Shadows are removed by forced colors. Preserve a system-colored focus cue. */
+@media (forced-colors: active) {
+  [data-slot]:focus-visible, [data-slot] :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: -2px;
+  }
+}
+
 /* Display & mono typography helpers */
 .font-glaze-display {
   font-family: var(--font-display);
@@ -800,7 +827,7 @@ body {
 
 /* Crisp focus ring */
 .glaze-focus:focus-visible {
-  outline: 2px solid var(--glaze-accent-500);
+  outline: 2px solid var(--glaze-accent-700);
   outline-offset: 2px;
 }
 
@@ -1323,7 +1350,7 @@ body > .lightbox3-overlay {
 
 .lightbox3-overlay .lightbox3-close:focus-visible,
 .lightbox3-overlay .lightbox3-arrow:focus-visible {
-  outline: 2px solid var(--glaze-accent-500);
+  outline: 2px solid var(--glaze-accent-700);
 }
 
 .lightbox3-overlay .lightbox3-close svg,
@@ -1395,7 +1422,7 @@ body > .lightbox3-overlay {
 
 /* When keyboard focus lands on a node, draw the focus ring on the card so the radii match */
 .glaze-topology .react-flow__node:focus-visible > [data-slot^='topology-'] {
-  outline: 2px solid var(--glaze-accent-500);
+  outline: 2px solid var(--glaze-accent-700);
   outline-offset: 3px;
 }
 

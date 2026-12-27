@@ -13,7 +13,7 @@ import type { ComponentDemoGroup } from '@/docs/examples/types'
 const demo: ComponentDemoGroup = {
   hero: {
     render: () => (
-      <Breadcrumb>
+      <Breadcrumb aria-label="项目路径">
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink href="#home">工作空间</BreadcrumbLink>
@@ -40,7 +40,7 @@ const demo: ComponentDemoGroup = {
 
 export function Example() {
   return (
-    <Breadcrumb>
+    <Breadcrumb aria-label="项目路径">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink href="#home">工作空间</BreadcrumbLink>
@@ -63,7 +63,7 @@ export function Example() {
       id: 'collapsed',
       title: '折叠中间层级',
       render: () => (
-        <Breadcrumb>
+        <Breadcrumb aria-label="折叠路径">
           <BreadcrumbList>
             <BreadcrumbItem>
               <BreadcrumbLink href="#root">
@@ -99,7 +99,7 @@ import {
 
 export function Example() {
   return (
-    <Breadcrumb>
+    <Breadcrumb aria-label="折叠路径">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink href="#root"><HouseIcon size={14} /><span>首页</span></BreadcrumbLink>

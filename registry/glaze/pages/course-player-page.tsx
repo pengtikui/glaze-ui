@@ -195,7 +195,7 @@ export function CoursePlayerPage() {
                         size="sm"
                         variant={active ? 'soft' : 'secondary'}
                         aria-pressed={active}
-                        aria-label="同问"
+                        aria-label={`同问 ${item.likes + (active ? 1 : 0)}`}
                         onClick={() =>
                           setLiked(active ? liked.filter((id) => id !== item.id) : [...liked, item.id])
                         }

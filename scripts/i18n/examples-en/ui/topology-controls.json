@@ -30,5 +30,6 @@
   ">正常<": ">Healthy<",
   ">降级<": ">Degraded<",
   ">故障<": ">Down<",
-  ">备用线路<": ">Backup link<"
+  ">备用线路<": ">Backup link<",
+  "恢复 100% 缩放": "Reset zoom to 100%"
 }

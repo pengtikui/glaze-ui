@@ -130,6 +130,10 @@ export function LifeIntakeFormBlock({
   const required = SECTIONS.flatMap((section) => section.required)
   const filled = required.filter((key) => isFilled(answers[key])).length
   const missing = (key: keyof IntakeAnswers) => checked && !isFilled(answers[key])
+  const validation = (key: keyof IntakeAnswers) => ({
+    'aria-invalid': missing(key) || undefined,
+    'aria-describedby': missing(key) ? `${id}-missing` : undefined,
+  })
   const goTo = (section: string) =>
     document.getElementById(`${id}-${section}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
   const label = (text: string, key: keyof IntakeAnswers) => (
@@ -147,7 +151,18 @@ export function LifeIntakeFormBlock({
         event.preventDefault()
         const gap = SECTIONS.find((section) => section.required.some((key) => !isFilled(answers[key])))
         setChecked(true)
-        if (gap) return goTo(gap.id)
+        if (gap) {
+          const form = event.currentTarget
+          requestAnimationFrame(() => {
+            const invalid = form.querySelector<HTMLElement>('[aria-invalid="true"]')
+            const target = invalid?.matches('input:not([type=hidden]), button, [tabindex="0"]')
+              ? invalid
+              : invalid?.querySelector<HTMLElement>('input:not([type=hidden]), button, [tabindex="0"]')
+            target?.focus({ preventScroll: true })
+            target?.scrollIntoView({ block: 'center' })
+          })
+          return
+        }
         setSubmitted(true)
         onSubmit?.(answers)
       }}
@@ -160,7 +175,7 @@ export function LifeIntakeFormBlock({
             <StethoscopeIcon />
           </FeatureIcon>
           <div className="flex flex-col gap-1">
-            <h3 className="m-0 text-3xl font-semibold tracking-tight">{title}</h3>
+            <h2 className="m-0 text-3xl font-semibold tracking-tight">{title}</h2>
             <span className="text-sm">{clinic}</span>
           </div>
         </div>
@@ -205,22 +220,25 @@ export function LifeIntakeFormBlock({
         </div>
       ) : (
         <div className="flex min-w-0 flex-col gap-12 rounded-b-tile bg-glaze-n0 p-5 sm:p-10 lg:rounded-tile lg:rounded-s-none">
+          <span id={`${id}-missing`} className="sr-only" role="alert">
+            {checked && required.length > filled && `还有 ${required.length - filled} 项未填`}
+          </span>
           <section id={`${id}-person`} className="flex scroll-mt-6 flex-col gap-5">
             <SectionTitle number={1}>{SECTIONS[0]!.title}</SectionTitle>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <Field>
                 <FieldLabel>{label('姓名', 'name')}</FieldLabel>
-                <Input value={answers.name} autoComplete="name" onChange={(event) => set('name', event.target.value)} />
+                <Input required {...validation('name')} value={answers.name} autoComplete="name" onChange={(event) => set('name', event.target.value)} />
               </Field>
               <Field>
                 <FieldLabel>{label('手机号', 'phone')}</FieldLabel>
-                <PhoneField value={answers.phone} onValueChange={(value) => set('phone', value)} />
+                <PhoneField required {...validation('phone')} value={answers.phone} onValueChange={(value) => set('phone', value)} />
               </Field>
               <Field>
-                <FieldLabel>{label('出生日期', 'birthday')}</FieldLabel>
+                <FieldLabel id={`${id}-birthday`}>{label('出生日期', 'birthday')}</FieldLabel>
                 <DatePicker value={answers.birthday} onValueChange={(value) => set('birthday', value)}>
-                  <DatePickerTrigger className="w-full">
-                    <DatePickerValue />
+                  <DatePickerTrigger {...validation('birthday')} aria-labelledby={`${id}-birthday ${id}-date`} className="w-full">
+                    <DatePickerValue id={`${id}-date`} />
                   </DatePickerTrigger>
                   <DatePickerContent>
                     <DatePickerCalendar
@@ -239,6 +257,8 @@ export function LifeIntakeFormBlock({
                 </span>
                 <RadioGroup
                   aria-labelledby={`${id}-gender`}
+                  aria-required
+                  {...validation('gender')}
                   value={answers.gender}
                   onValueChange={(value) => set('gender', value as string)}
                   className="flex h-10 flex-row items-center gap-6"
@@ -274,6 +294,8 @@ export function LifeIntakeFormBlock({
               <div className="flex min-w-0 flex-col gap-6">
                 <RadioGroup
                   aria-label="部位"
+                  aria-required
+                  {...validation('area')}
                   value={answers.area}
                   onValueChange={(value) => set('area', value as BodyArea)}
                   className="flex flex-col gap-3"
@@ -293,6 +315,7 @@ export function LifeIntakeFormBlock({
               <FieldLegend>{label('症状', 'symptoms')}</FieldLegend>
               <CheckboxGroup
                 aria-label="症状"
+                {...validation('symptoms')}
                 value={answers.symptoms}
                 onValueChange={(value) => set('symptoms', value)}
                 className="grid grid-cols-2 gap-3 sm:grid-cols-3"
@@ -310,7 +333,7 @@ export function LifeIntakeFormBlock({
               <span id={`${id}-pain`} className="text-sm font-medium text-glaze-n700">
                 {label('疼痛程度', 'pain')}
               </span>
-              <div role="radiogroup" aria-labelledby={`${id}-pain`} className="flex h-20 items-end gap-1 sm:gap-1.5">
+              <div role="radiogroup" aria-required {...validation('pain')} aria-labelledby={`${id}-pain`} className="flex h-20 items-end gap-1 sm:gap-1.5">
                 {Array.from({ length: 11 }, (_, level) => {
                   const on = answers.pain !== null && level <= answers.pain
                   return (
@@ -348,7 +371,7 @@ export function LifeIntakeFormBlock({
 
             <Field className="max-w-60">
               <FieldLabel>{label('今天几点开始的', 'since')}</FieldLabel>
-              <TimeField value={answers.since} onValueChange={(value) => set('since', value)}>
+              <TimeField {...validation('since')} value={answers.since} onValueChange={(value) => set('since', value)}>
                 <InputGroupAddon>
                   <ClockIcon size={16} />
                 </InputGroupAddon>
@@ -363,6 +386,7 @@ export function LifeIntakeFormBlock({
               <FieldLegend>{label('慢性病', 'conditions')}</FieldLegend>
               <CheckboxGroup
                 aria-label="慢性病"
+                {...validation('conditions')}
                 value={answers.conditions}
                 onValueChange={(value) => {
                   // The last option means none of the others, so the two never go together
@@ -429,9 +453,9 @@ export function LifeIntakeFormBlock({
 
 function SectionTitle({ number, children }: { number: number; children: React.ReactNode }) {
   return (
-    <h4 className="m-0 flex items-baseline gap-4 text-2xl font-semibold tracking-tight">
+    <h3 className="m-0 flex items-baseline gap-4 text-2xl font-semibold tracking-tight">
       <span className="font-glaze-display text-4xl font-bold text-glaze-accent-300 tabular-nums">{number}</span>
       {children}
-    </h4>
+    </h3>
   )
 }

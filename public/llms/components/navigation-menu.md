@@ -24,7 +24,7 @@ import {
 
 export function Example() {
   return (
-    <NavigationMenu>
+    <NavigationMenu aria-label="Product navigation">
       <NavigationMenuList>
         <NavigationMenuItem value="product">
           <NavigationMenuTrigger>Product</NavigationMenuTrigger>
@@ -77,7 +77,7 @@ import {
 
 export function Example() {
   return (
-    <NavigationMenu>
+    <NavigationMenu aria-label="Resource navigation">
       <NavigationMenuList>
         <NavigationMenuItem value="products">
           <NavigationMenuTrigger>Product</NavigationMenuTrigger>
@@ -117,7 +117,7 @@ export function Example() {
   return (
     <header className="flex items-center justify-between rounded-tile bg-glaze-n0 px-5 py-3">
       <span className="font-semibold">Acme</span>
-      <NavigationMenu>
+      <NavigationMenu aria-label="Site navigation">
         <NavigationMenuList>
           <NavigationMenuItem value="guides">
             <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
@@ -158,7 +158,7 @@ import {
 
 export function Example() {
   return (
-    <NavigationMenu>
+    <NavigationMenu aria-label="Two column navigation">
       <NavigationMenuList>
         <NavigationMenuItem value="platform">
           <NavigationMenuTrigger>Platform</NavigationMenuTrigger>

@@ -68,5 +68,6 @@
   "播放进度": "Position",
   "取消静音": "Unmute",
   "'静音'": "'Mute'",
-  "音量": "Volume"
+  "音量": "Volume",
+  "播放": "Play"
 }

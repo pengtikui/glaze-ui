@@ -596,7 +596,7 @@ export function WorkspaceReviewCommentsBlock({
               </AvatarGroup>
             </div>
             <div className="flex flex-col gap-1.5">
-              <Progress value={resolvedPct} max={100} size="sm" />
+              <Progress aria-label="评论解决进度" value={resolvedPct} max={100} size="sm" />
               <div className="flex items-center justify-between text-xs text-(--tile-soft)">
                 <span>已解决 {resolvedCount} 条</span>
                 <span>待处理 {openCount} 条</span>

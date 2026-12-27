@@ -252,10 +252,12 @@ export function ColorPickerTrigger({
             )
       }
       {...props}
+      aria-label={render || children != null ? props['aria-label'] : undefined}
     >
       {children ??
         (render ? undefined : (
           <>
+            {props['aria-label'] && <span className="sr-only">{props['aria-label']}</span>}
             <ColorPickerSwatch />
             <ColorPickerValue className="flex-1" />
             <CaretDownIcon size={14} weight="bold" aria-hidden className="shrink-0 text-glaze-n500" />

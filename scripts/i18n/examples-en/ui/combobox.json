@@ -3,5 +3,6 @@
   "\"清空\"": "\"Clear\"",
   "\"移除\"": "\"Remove\"",
   "输入后按回车添加…": "Type and press Enter…",
-  "`移除 ${": "`Remove ${"
+  "`移除 ${": "`Remove ${",
+  "标签": "Tags"
 }

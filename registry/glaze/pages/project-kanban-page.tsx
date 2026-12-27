@@ -118,7 +118,7 @@ export function ProjectKanbanPage() {
   ]
 
   return (
-    <div className="glaze-accent-lilac min-h-screen bg-glaze-canvas text-glaze-n900">
+    <main className="glaze-accent-lilac min-h-screen bg-glaze-canvas text-glaze-n900">
       <div className="mx-auto flex max-w-312 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
@@ -161,7 +161,7 @@ export function ProjectKanbanPage() {
                 {donePoints} / {totalPoints} 故事点
               </span>
             </div>
-            <Progress value={progress} size="md" className="**:data-[slot=progress-indicator]:bg-(--tile-ink)" />
+            <Progress aria-label="故事点" value={progress} size="md" className="**:data-[slot=progress-indicator]:bg-(--tile-ink)" />
           </Tile>
           {stats.map((stat) => (
             <Tile key={stat.label} tone="white" className="min-h-35 justify-between gap-3">
@@ -279,6 +279,6 @@ export function ProjectKanbanPage() {
           </DrawerFooter>
         </DrawerContent>
       </Drawer>
-    </div>
+    </main>
   )
 }

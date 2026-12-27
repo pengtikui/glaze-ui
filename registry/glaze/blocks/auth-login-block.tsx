@@ -95,6 +95,7 @@ export function AuthLoginBlock({
   ...props
 }: AuthLoginBlockProps) {
   const toast = useToast()
+  const passwordId = React.useId()
   const [mode, setMode] = React.useState<'password' | 'otp'>(defaultMode)
   const [otpValue, setOtpValue] = React.useState('')
   const [remember, setRemember] = React.useState(true)
@@ -226,14 +227,15 @@ export function AuthLoginBlock({
             >
               {(field) => (
                 <FormItem field={field}>
-                  <FormLabel required>密码</FormLabel>
-                  <PasswordField>
+                  <FormLabel required htmlFor={passwordId}>密码</FormLabel>
+                  <PasswordField id={passwordId}>
                     <PasswordFieldGroup>
                       <InputGroupAddon>
                         <LockKeyIcon size={16} />
                       </InputGroupAddon>
                       <FormControl>
                         <PasswordFieldInput
+                          id={passwordId}
                           value={field.state.value}
                           onBlur={field.handleBlur}
                           onValueChange={(value) => field.handleChange(value)}
@@ -284,7 +286,7 @@ export function AuthLoginBlock({
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-n900 select-none">
-              <Checkbox checked={remember} onCheckedChange={setRemember} />
+              <Checkbox aria-label="30 天内免登录" checked={remember} onCheckedChange={setRemember} />
               30 天内免登录
             </label>
             <button

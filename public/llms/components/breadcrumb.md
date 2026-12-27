@@ -23,7 +23,7 @@ import {
 
 export function Example() {
   return (
-    <Breadcrumb>
+    <Breadcrumb aria-label="Project path">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink href="#home">Workspace</BreadcrumbLink>
@@ -60,7 +60,7 @@ import {
 
 export function Example() {
   return (
-    <Breadcrumb>
+    <Breadcrumb aria-label="Collapsed path">
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink href="#root"><HouseIcon size={14} /><span>Home</span></BreadcrumbLink>

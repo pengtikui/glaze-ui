@@ -16,7 +16,7 @@ export function AuthOnboardingPage() {
   const [securityTab, setSecurityTab] = React.useState<'password' | 'passkeys'>('password')
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-glaze-canvas px-4 py-8 text-glaze-n900 sm:px-6 sm:py-10">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-glaze-canvas px-4 py-8 text-glaze-n900 sm:px-6 sm:py-10">
       <div className="flex w-full max-w-312 flex-col gap-8">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -88,6 +88,6 @@ export function AuthOnboardingPage() {
           />
         )}
       </div>
-    </div>
+    </main>
   )
 }

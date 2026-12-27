@@ -46,5 +46,6 @@
   "还没有订单": "No orders yet",
   "'待派单'": "'Not assigned'",
   "'已送达'": "'Delivered'",
-  "取消选择": "Clear selection"
+  "取消选择": "Clear selection",
+  "`${item.minutes} 分 · 订单 ${item.id}，${item.address}`": "`${item.minutes} min · Order ${item.id}, ${item.address}`"
 }

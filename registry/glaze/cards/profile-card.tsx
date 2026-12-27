@@ -175,7 +175,7 @@ export function ProfileCard({
               <CopyButton
                 value={profileUrl}
                 onCopied={onShare}
-                aria-label="复制主页链接"
+                title="复制主页链接"
                 className="gap-1 px-3"
                 style={{ backgroundColor: chipBg, color: theme.ink }}
               >

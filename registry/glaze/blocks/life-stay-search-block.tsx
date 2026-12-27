@@ -217,7 +217,7 @@ export function LifeStaySearchBlock({
             <PlusIcon size={14} weight="bold" />
           </Button>
         </div>
-        <Button type="submit" loading={loading} className="bg-glaze-coral-500 text-glaze-on-accent hover:bg-glaze-coral-500 hover:brightness-95">
+        <Button type="submit" loading={loading} className="bg-glaze-coral-700 text-glaze-on-inverse hover:bg-glaze-coral-700 hover:brightness-95">
           <MagnifyingGlassIcon size={16} weight="bold" />
           搜索
         </Button>
@@ -307,7 +307,7 @@ export function LifeStaySearchBlock({
                         <span className="hidden font-normal text-glaze-n600 sm:inline">（{stay.reviews}）</span>
                       </span>
                     </span>
-                    <h3 className="m-0 text-lg font-semibold sm:text-xl">
+                    <h2 className="m-0 text-lg font-semibold sm:text-xl">
                       {/* The link covers the row; the heart sits above it */}
                       <button
                         type="button"
@@ -318,7 +318,7 @@ export function LifeStaySearchBlock({
                       >
                         {stay.name}
                       </button>
-                    </h3>
+                    </h2>
                     <span className="truncate text-sm text-glaze-n600">
                       {stay.meta}
                       <span className="hidden sm:inline"> · {stay.amenities.join('、')}</span>
@@ -399,7 +399,7 @@ export function LifeStaySearchBlock({
                       ? 'z-10 scale-115 bg-glaze-coral-500 text-glaze-on-accent'
                       : onPage
                         ? 'bg-glaze-n0 text-glaze-n900'
-                        : 'bg-glaze-n0 text-glaze-n500',
+                        : 'bg-glaze-n0 text-glaze-n600',
                   )}
                 >
                   {currency}{stay.price}

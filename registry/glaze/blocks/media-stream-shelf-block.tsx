@@ -192,7 +192,6 @@ export function MediaStreamShelfBlock({
                 <CarouselItem key={id} className="basis-72 sm:basis-80">
                   <button
                     type="button"
-                    aria-label={`继续播放 ${item.title}`}
                     onClick={() => onPlay?.(id)}
                     className="group flex w-full cursor-pointer flex-col gap-3 rounded-inner border-0 bg-transparent p-0 text-start text-glaze-n0 outline-none focus-visible:ring-2 focus-visible:ring-glaze-n0 focus-visible:ring-inset"
                   >
@@ -210,6 +209,7 @@ export function MediaStreamShelfBlock({
                       </span>
                     </span>
                     <span className="flex items-baseline justify-between gap-3 px-1 pb-1">
+                      <span className="sr-only">继续播放</span>
                       <span className="truncate text-base font-semibold">{item.title}</span>
                       <span className="shrink-0 text-xs text-(--tile-soft)">{episode}</span>
                     </span>

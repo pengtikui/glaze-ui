@@ -122,7 +122,7 @@ export function FinanceTransactionListBlock({
     >
       <Tile className="min-w-0 gap-4 p-6 lg:col-span-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="m-0 me-auto text-lg font-semibold">{title}</h3>
+          <h2 className="m-0 me-auto text-lg font-semibold">{title}</h2>
           <SegmentedControl size="sm" options={DIRECTIONS} value={direction} onValueChange={setDirection} aria-label="收支" />
           <InputGroup size="sm" className="w-full sm:w-44">
             <InputGroupAddon>

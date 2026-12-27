@@ -540,6 +540,7 @@ export function Example() {
 | `← / ↑` | Move to and announce the previous data point |
 | `→ / ↓` | Move to and announce the next data point |
 | `Home / End` | Jump to the first or last data point |
+| `Enter / Space` | Activate the current data point when onPointClick is provided |
 | `Esc` | Clear the active data point and keep focus on the chart |
 
 - **Reduced Motion**: useChartAnimate disables Recharts transitions when reduced motion is enabled

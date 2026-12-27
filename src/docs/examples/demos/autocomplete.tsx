@@ -110,7 +110,7 @@ function AutocompleteGroupedDemo() {
         </AutocompleteContent>
       </Autocomplete>
       <Autocomplete items={CLI_COMMANDS} disabled defaultValue="inspect --cluster=k3s-edge">
-        <AutocompleteInput size="sm" disabled />
+        <AutocompleteInput aria-label="输入命令" size="sm" disabled />
         <AutocompleteContent>
           <AutocompleteList>
             {(item: string) => (

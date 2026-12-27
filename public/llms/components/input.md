@@ -25,7 +25,7 @@ export function Example() {
         </InputGroupAddon>
         <InputGroupInput placeholder="Search nodes" />
       </InputGroup>
-      <Input defaultValue="web-prod-01" />
+      <Input aria-label="Node name" defaultValue="web-prod-01" />
     </div>
   )
 }
@@ -54,7 +54,7 @@ export function Example() {
         <InputGroupAddon>
           <MagnifyingGlassIcon size={16} />
         </InputGroupAddon>
-        <InputGroupInput value={value} onChange={(e) => setValue(e.target.value)} />
+        <InputGroupInput aria-label="Search" value={value} onChange={(e) => setValue(e.target.value)} />
         {value && (
           <InputGroupAddon align="inline-end">
             <InputGroupButton onClick={() => setValue('')} aria-label="Clear">
@@ -67,7 +67,7 @@ export function Example() {
         <InputGroupAddon>
           <AtIcon size={15} />
         </InputGroupAddon>
-        <InputGroupInput defaultValue="ops-team" />
+        <InputGroupInput aria-label="Username" defaultValue="ops-team" />
         <InputGroupAddon align="inline-end">
           <InputGroupText>.example.com</InputGroupText>
         </InputGroupAddon>
@@ -102,8 +102,8 @@ import { Input } from '@/components/ui/input'
 export function Example() {
   return (
     <div className="flex flex-col gap-3">
-      <Input disabled defaultValue="web-prod-01" />
-      <Input readOnly defaultValue="https://example.com/invite/8f3k2a" />
+      <Input disabled aria-label="Node name" defaultValue="web-prod-01" />
+      <Input aria-label="Invite link" readOnly defaultValue="https://example.com/invite/8f3k2a" />
     </div>
   )
 }

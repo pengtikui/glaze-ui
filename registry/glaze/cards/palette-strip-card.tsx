@@ -68,7 +68,7 @@ export function PaletteStripCard({
   return (
     <Tile size={size} data-slot="palette-strip-card" className={cn('flex-row justify-start p-0', className)} {...props}>
       {colors.map((color, i) => {
-        const light = getContrastRatio(color, '#FFFFFF') < 3
+        const light = getContrastRatio(color, '#FFFFFF') < 4.5
         const lock = locked.includes(i)
         return (
           <div

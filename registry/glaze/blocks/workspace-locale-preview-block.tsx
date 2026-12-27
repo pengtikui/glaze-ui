@@ -144,7 +144,7 @@ export function WorkspaceLocalePreviewBlock({
       {...props}
     >
       <header className="flex flex-wrap items-center justify-between gap-4 px-5 pt-6 sm:px-8">
-        <h3 className="m-0 text-2xl font-semibold tracking-tight">{title}</h3>
+        <h2 className="m-0 text-2xl font-semibold tracking-tight">{title}</h2>
         <SegmentedControl
           aria-label="语言"
           className="bg-glaze-coral-300/60"

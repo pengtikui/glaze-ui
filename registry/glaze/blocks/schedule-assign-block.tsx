@@ -4,6 +4,7 @@ import { BroomIcon, MagicWandIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
 import { StatusPill } from '@/components/ui/status-pill'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
@@ -102,7 +103,7 @@ function MemberChip({
   trailing?: React.ReactNode
 }) {
   return (
-    <div
+    <span
       className={cn(
         'flex items-center gap-2 rounded-full bg-glaze-n0 select-none',
         compact ? 'py-1 pe-2 ps-1' : 'py-1.5 pe-3 ps-1.5',
@@ -112,7 +113,7 @@ function MemberChip({
       <Avatar hue={member.hue} size="xs"><AvatarFallback>{member.initials}</AvatarFallback></Avatar>
       <span className="min-w-0 flex-1 truncate text-sm leading-5 font-semibold text-glaze-n900">{member.name}</span>
       {trailing}
-    </div>
+    </span>
   )
 }
 
@@ -151,7 +152,7 @@ function AssignedMember({
   slotId: string
   onRemove: (event: React.MouseEvent) => void
 }) {
-  const { ref, isDragSource } = useDraggable<DragData>({
+  const { ref, handleRef, isDragSource } = useDraggable<DragData>({
     id: `${slotId}:${member.id}`,
     data: { memberId: member.id, from: slotId },
   })
@@ -159,25 +160,23 @@ function AssignedMember({
   return (
     <div
       ref={ref}
-      className={cn(
-        'cursor-grab touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 active:cursor-grabbing',
-        isDragSource && 'opacity-40',
-      )}
+      className={cn('flex items-center rounded-full bg-glaze-n0 pe-1', isDragSource && 'opacity-40')}
     >
-      <MemberChip
-        member={member}
-        compact
-        trailing={
-          <button
-            type="button"
-            aria-label={`移除 ${member.name}`}
-            onClick={onRemove}
-            className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n500 outline-none hover:bg-glaze-n50 hover:text-glaze-n900 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
-          >
-            <XIcon size={14} weight="bold" />
-          </button>
-        }
-      />
+      <button
+        ref={handleRef}
+        type="button"
+        className="glaze-focus min-w-0 flex-1 cursor-grab touch-none rounded-full active:cursor-grabbing"
+      >
+        <MemberChip member={member} compact />
+      </button>
+      <button
+        type="button"
+        aria-label={`移除 ${member.name}`}
+        onClick={onRemove}
+        className="glaze-focus glaze-hit-area [--glaze-hit-size:32px] inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n600 hover:bg-glaze-n50 hover:text-glaze-n900"
+      >
+        <XIcon size={14} weight="bold" />
+      </button>
     </div>
   )
 }
@@ -259,6 +258,29 @@ export function ScheduleAssignBlock({
       eventDetails,
     )
 
+  const assign = ({ memberId, from }: DragData, to: string, eventDetails: ScheduleAssignBlockChangeEventDetails) => {
+    if (to === POOL_ID) {
+      if (from) remove(from, memberId, eventDetails)
+      return
+    }
+    if (to === from) return
+
+    const current = assignments[to] ?? []
+    const member = memberMap.get(memberId)
+    if (current.includes(memberId)) {
+      toast({ title: `${member?.name ?? '该成员'}已在此班次`, status: 'warning' })
+      return
+    }
+    if (current.length >= slotCapacity) {
+      toast({ title: '班次已满', description: `每班最多 ${slotCapacity} 人`, status: 'warning' })
+      return
+    }
+
+    const next = { ...assignments, [to]: [...current, memberId] }
+    if (from) next[from] = (next[from] ?? []).filter((id) => id !== memberId)
+    setAssignments(next, eventDetails)
+  }
+
   const autoFill = (event: React.MouseEvent) => {
     const next: ScheduleAssignments = {}
     slotIds.forEach((slotId, idx) => {
@@ -297,30 +319,7 @@ export function ScheduleAssignBlock({
         onDragEnd={(event) => {
           const { source, target } = event.operation
           if (event.canceled || !source || !target) return
-          const { memberId, from } = source.data
-          const to = String(target.id)
-          const eventDetails = createChangeEventDetails('drag', event.nativeEvent)
-
-          if (to === POOL_ID) {
-            if (from) remove(from, memberId, eventDetails)
-            return
-          }
-          if (to === from) return
-
-          const current = assignments[to] ?? []
-          const member = memberMap.get(memberId)
-          if (current.includes(memberId)) {
-            toast({ title: `${member?.name ?? '该成员'}已在此班次`, status: 'warning' })
-            return
-          }
-          if (current.length >= slotCapacity) {
-            toast({ title: '班次已满', description: `每班最多 ${slotCapacity} 人`, status: 'warning' })
-            return
-          }
-
-          const next = { ...assignments, [to]: [...current, memberId] }
-          if (from) next[from] = (next[from] ?? []).filter((id) => id !== memberId)
-          setAssignments(next, eventDetails)
+          assign(source.data, String(target.id), createChangeEventDetails('drag', event.nativeEvent))
         }}
       >
         <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
@@ -370,8 +369,26 @@ export function ScheduleAssignBlock({
                             />
                           ) : null
                         })}
-                        {ids.length === 0 && (
-                          <span className="m-auto text-xs leading-4 text-glaze-n600">拖入成员</span>
+                        {ids.length < slotCapacity && (
+                          <Menu>
+                            <MenuTrigger
+                              render={<Button variant="ghost" size="sm" />}
+                              aria-label={`添加成员 ${day} ${shift.label}`}
+                            >
+                              添加成员
+                            </MenuTrigger>
+                            <MenuContent>
+                              {members.map((member) => (
+                                <MenuItem
+                                  key={member.id}
+                                  disabled={ids.includes(member.id)}
+                                  onClick={(event) => assign({ memberId: member.id, from: null }, slotId, createChangeEventDetails('item-press', event))}
+                                >
+                                  {member.name}
+                                </MenuItem>
+                              ))}
+                            </MenuContent>
+                          </Menu>
                         )}
                       </SlotCell>
                     )

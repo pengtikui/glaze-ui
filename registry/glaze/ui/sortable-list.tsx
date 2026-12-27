@@ -4,8 +4,9 @@ import { move } from '@dnd-kit/helpers'
 import { DragDropProvider, PointerSensor } from '@dnd-kit/react'
 import { useSortable } from '@dnd-kit/react/sortable'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { DotsSixVerticalIcon } from '@phosphor-icons/react'
+import { ArrowsDownUpIcon, DotsSixVerticalIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
 import {
   createChangeEventDetails,
   createCommitEventDetails,
@@ -15,9 +16,9 @@ import {
 } from '@/lib/controllable'
 
 /** `escape-key` when Escape puts an item picked up from the keyboard back */
-export type SortableListChangeEventDetails = ChangeEventDetails<'drag' | 'keyboard' | 'escape-key'>
+export type SortableListChangeEventDetails = ChangeEventDetails<'drag' | 'item-press' | 'keyboard' | 'escape-key'>
 /** `focus-out` when focus leaves the list while an item is picked up */
-export type SortableListCommitEventDetails = CommitEventDetails<'drag' | 'keyboard' | 'focus-out'>
+export type SortableListCommitEventDetails = CommitEventDetails<'drag' | 'item-press' | 'keyboard' | 'focus-out'>
 
 export interface SortableListProps<T>
   extends Omit<React.ComponentProps<'ul'>, 'defaultValue' | 'onChange'> {
@@ -43,6 +44,7 @@ interface SortableListContextValue {
   /** Item picked up from the keyboard */
   grabbedId: string | null
   getLabel: (id: string) => string
+  moveTo: (id: string, position: number, event: React.MouseEvent) => void
   onHandleKeyDown: (event: React.KeyboardEvent<HTMLElement>, id: string) => void
 }
 
@@ -141,6 +143,15 @@ export function SortableList<T>({
     disabled,
     grabbedId,
     getLabel,
+    moveTo(id, position, event) {
+      if (disabled || grabbedId !== null || ids.indexOf(id) === position) return
+      const next = ids.filter((item) => item !== id)
+      next.splice(position, 0, id)
+      snapshot.current = latest.current
+      if (reorder(next, createChangeEventDetails('item-press', event))) {
+        drop(id, createCommitEventDetails('item-press', event))
+      }
+    },
     onHandleKeyDown(event, id) {
       if (event.defaultPrevented) return
       const grabbed = grabbedId === id
@@ -284,6 +295,23 @@ export function SortableListItem({
         )}
       >
         {children}
+        {!disabled && list.ids.length > 1 && (
+          <Menu>
+            <MenuTrigger
+              aria-label={`调整「${list.getLabel(value)}」的位置`}
+              className="glaze-focus glaze-hit-area [--glaze-hit-size:32px] ms-auto inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-glaze-n700 hover:bg-glaze-n100"
+            >
+              <ArrowsDownUpIcon size={16} />
+            </MenuTrigger>
+            <MenuContent>
+              {list.ids.map((id, position) => (
+                <MenuItem key={id} disabled={position === index} onClick={(event) => list.moveTo(value, position, event)}>
+                  {`移到第 ${position + 1} 位`}
+                </MenuItem>
+              ))}
+            </MenuContent>
+          </Menu>
+        )}
       </li>
     </SortableItemContext.Provider>
   )

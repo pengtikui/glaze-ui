@@ -217,6 +217,7 @@ export function FileUpload({
       >
         <input
           ref={inputRef}
+          aria-label="选择文件"
           type="file"
           tabIndex={-1}
           accept={accept}
@@ -506,7 +507,7 @@ export function FileUploadItemMetadata({ className, ...props }: React.ComponentP
 }
 
 export function FileUploadItemProgress({ className, ...props }: React.ComponentProps<'div'>) {
-  const { status, progress } = useFileUploadItemContext()
+  const { file, status, progress } = useFileUploadItemContext()
   if (progress === undefined && status !== 'uploading') return null
 
   return (
@@ -516,6 +517,7 @@ export function FileUploadItemProgress({ className, ...props }: React.ComponentP
       {...props}
     >
       <Progress
+        aria-label={file.name}
         value={progress ?? null}
         hue={status === 'done' ? 'mint' : status === 'error' ? 'coral' : 'accent'}
         size="sm"

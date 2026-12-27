@@ -44,9 +44,9 @@ import { ProgressRing } from '@/components/ui/progress'
 export function Example() {
   return (
     <div className="flex items-center gap-6">
-      <ProgressRing value={88} size={72} strokeWidth={7} showValue />
-      <ProgressRing value={64} size={72} strokeWidth={7} hue="mint" showValue />
-      <ProgressRing value={95} size={72} strokeWidth={7} hue="coral" showValue />
+      <ProgressRing aria-label="Completed" value={88} size={72} strokeWidth={7} showValue />
+      <ProgressRing aria-label="Upload progress" value={64} size={72} strokeWidth={7} hue="mint" showValue />
+      <ProgressRing aria-label="Storage used" value={95} size={72} strokeWidth={7} hue="coral" showValue />
     </div>
   )
 }
@@ -90,7 +90,7 @@ export function Example() {
   return (
     <div className="grid grid-cols-2 gap-3">
       <Tile tone="white" className="flex-row items-center gap-4 p-5">
-        <ProgressRing value={360} max={500} size={88} strokeWidth={8} hue="ink">
+        <ProgressRing aria-label="Archive quota" value={360} max={500} size={88} strokeWidth={8} hue="ink">
           <div className="flex flex-col items-center leading-tight">
             <span className="font-glaze-display text-lg font-semibold">360</span>
             <span className="text-2xs text-glaze-n600">/ 500 GB</span>

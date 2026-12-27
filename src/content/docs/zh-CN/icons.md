@@ -9,7 +9,7 @@ order: 4
 
 先看图标在界面里做什么，再选图标库：
 
-| | 界面图标 | 展示图标 |
+| 对比项 | 界面图标 | 展示图标 |
 | --- | --- | --- |
 | 用在哪 | 按钮、输入框、菜单、表格操作、列表行、跟在文字旁的状态 | 卡片主图标、功能入口、应用图标、空状态、结果页 |
 | 样子 | 单色，跟随文字颜色 | 立体、双色、线性三种，一个颜色推出整套深浅，悬停时有动作 |
@@ -23,7 +23,7 @@ order: 4
 
 三个库风格接近，**一个项目只用一个**，混用会让线条粗细和圆角对不齐。
 
-| | Phosphor | Lucide | Remix Icon |
+| 对比项 | Phosphor | Lucide | Remix Icon |
 | --- | --- | --- | --- |
 | npm 包 | `@phosphor-icons/react` | `lucide-react` | `@remixicon/react` |
 | 适合 | 新项目，默认选它 | 已经在用 shadcn 默认图标的项目 | 需要国内平台标志，或成对的线性 / 填充图标 |
@@ -83,7 +83,7 @@ import BellPlusIcon from 'kubai-icons-react/icons/bell-plus' // 带角标的版�
 
 Kubai 的图标有三种样式，导入路径决定用哪一种，放进 `FeatureIcon` 的写法一样：
 
-| | 立体 | 双色 | 线性 |
+| 对比项 | 立体 | 双色 | 线性 |
 | --- | --- | --- | --- |
 | 导入路径 | `kubai-icons-react/icons/*` | `kubai-icons-react/duotone/icons/*` | `kubai-icons-react/line/icons/*` |
 | 样子 | 有渐变和阴影 | 一深一浅两块平色 | 粗细一致的线条 |

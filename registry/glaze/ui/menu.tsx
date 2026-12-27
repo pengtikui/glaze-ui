@@ -135,7 +135,7 @@ export function MenuInput({ className, ...props }: MenuInputProps) {
       </InputGroupAddon>
       <BaseMenu.Input
         data-slot="menu-input-control"
-        className="h-full w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500"
+        className="h-full w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n600"
         {...props}
       />
       <InputGroupAddon align="inline-end">

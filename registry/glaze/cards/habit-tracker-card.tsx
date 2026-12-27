@@ -51,6 +51,8 @@ export function HabitTrackerCard({
               {h.days.slice(0, 7).map((done, i) => (
                 <span
                   key={i}
+                  role="img"
+                  aria-label={`第 ${i + 1} 天 · ${done ? '已完成' : '未完成'}`}
                   className="h-3 rounded-full"
                   style={{
                     backgroundColor: done ? HUE_PALETTES[h.hue][500] : theme.track,

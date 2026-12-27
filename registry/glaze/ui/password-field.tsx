@@ -75,7 +75,7 @@ export function PasswordFieldInput({
     <BasePasswordField.Input
       data-slot="password-field-input"
       className={cn(
-        'h-full w-full min-w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed',
+        'h-full w-full min-w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n600 disabled:cursor-not-allowed',
         className,
       )}
       {...mergeProps<typeof BasePasswordField.Input>(

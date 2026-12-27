@@ -7,7 +7,7 @@
 - Exports: `SwipeToConfirm`, `SwipeToConfirmLabel`, `SwipeToConfirmThumb`
 - Built on: `@base-ui/react/button` ([Base UI docs](https://base-ui.com/react/components/button.md))
 - npm dependencies: `@base-ui/react`, `@phosphor-icons/react`, `cn`
-- Registry dependencies: `@glaze/controllable`, `@glaze/style`
+- Registry dependencies: `@glaze/alert-dialog`, `@glaze/controllable`, `@glaze/style`
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/swipe-to-confirm.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/swipe-to-confirm-demo.json
 
 ## Usage
@@ -101,7 +101,7 @@ export function Example() {
 
 ## When to Use & Alternatives
 
-- Payments, transfers, and orders on phones that must not happen by accident
+- For payments, transfers and orders, slide to confirm or tap the thumb to review and confirm in a dialog
 - Actions that wait for a server and show pending, done, or failed in place
 
 | Alternative | When to Choose It Instead |
@@ -170,12 +170,12 @@ Also takes the props of [Base UI Button](https://base-ui.com/react/components/bu
 | `startDrag` | `(clientX: number) => void` | Yes | — |
 | `drag` | `(clientX: number) => void` | Yes | — |
 | `endDrag` | `(event: React.PointerEvent, cancelled: boolean) => void` | Yes | — |
-| `confirm` | `(event: React.SyntheticEvent) => void` | Yes | — |
+| `confirm` | `(event: React.MouseEvent) => void` | Yes | — |
 
 - `SwipeToConfirmStatus` = `'idle' \| 'pending' \| 'confirmed' \| 'error'`
 - `SwipeToConfirmVariant` = `'primary' \| 'danger' \| 'secondary'`
 - `SwipeToConfirmSize` = `'md' \| 'lg'`
-- `SwipeToConfirmChangeEventDetails` = `ChangeEventDetails<'drag' \| 'keyboard' \| 'none'>` — `none` when the status goes back to idle by itself
+- `SwipeToConfirmChangeEventDetails` = `ChangeEventDetails<'drag' \| 'item-press' \| 'keyboard' \| 'none'>` — `none` when the status goes back to idle by itself
 
 ### Data Attributes
 

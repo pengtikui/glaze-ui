@@ -107,7 +107,7 @@ export function OnboardingChecklistCard({
         </div>
       </div>
 
-      <Progress value={pct} max={100} size="sm" />
+      <Progress aria-label={title} value={pct} max={100} size="sm" />
 
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pe-0.5">
         {steps.map((step) => {

@@ -32,13 +32,13 @@ function TreeViewCheckboxesDemo() {
               { id: 'perm/deploy', label: '发布到生产' },
             ].map((item) => (
               <TreeViewItem key={item.id} value={item.id}>
-                <TreeViewItemTrigger hideIcon>
-                  <TreeViewCheckbox
+                <div className="flex items-center gap-2 ps-4">
+                  <TreeViewCheckbox aria-label={item.label}
                     checked={Boolean(checked[item.id])}
                     onCheckedChange={() => toggle(item.id)}
                   />
-                  <span>{item.label}</span>
-                </TreeViewItemTrigger>
+                  <TreeViewItemTrigger hideIcon>{item.label}</TreeViewItemTrigger>
+                </div>
               </TreeViewItem>
             ))}
           </TreeViewItemContent>
@@ -150,7 +150,7 @@ export function Example() {
     {
       id: 'with-checkboxes',
       title: '复选框多选',
-      description: 'TreeViewCheckbox 阻止事件冒泡，勾选时不会触发节点展开或收起；hideIcon 隐藏默认文件图标。',
+      description: 'TreeViewCheckbox 与 TreeViewItemTrigger 并列，勾选时不会切换节点。',
       render: () => <TreeViewCheckboxesDemo />,
       code: `import * as React from 'react'
 import {
@@ -172,22 +172,22 @@ export function Example() {
         <TreeViewItemTrigger>项目权限</TreeViewItemTrigger>
         <TreeViewItemContent>
           <TreeViewItem value="perm/read">
-            <TreeViewItemTrigger hideIcon>
-              <TreeViewCheckbox
+            <div className="flex items-center gap-2 ps-4">
+              <TreeViewCheckbox aria-label="只读查看"
                 checked={Boolean(checked['perm/read'])}
                 onCheckedChange={(v) => setChecked((p) => ({ ...p, 'perm/read': Boolean(v) }))}
               />
-              <span>只读查看</span>
-            </TreeViewItemTrigger>
+              <TreeViewItemTrigger hideIcon>只读查看</TreeViewItemTrigger>
+            </div>
           </TreeViewItem>
           <TreeViewItem value="perm/write">
-            <TreeViewItemTrigger hideIcon>
-              <TreeViewCheckbox
+            <div className="flex items-center gap-2 ps-4">
+              <TreeViewCheckbox aria-label="修改配置"
                 checked={Boolean(checked['perm/write'])}
                 onCheckedChange={(v) => setChecked((p) => ({ ...p, 'perm/write': Boolean(v) }))}
               />
-              <span>修改配置</span>
-            </TreeViewItemTrigger>
+              <TreeViewItemTrigger hideIcon>修改配置</TreeViewItemTrigger>
+            </div>
           </TreeViewItem>
         </TreeViewItemContent>
       </TreeViewItem>

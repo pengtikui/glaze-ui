@@ -1052,6 +1052,7 @@ function AdminShellWorkspace({
             return (
               <div className="flex items-center gap-2.5">
                 <Progress
+                  aria-label="交付进度"
                   value={val}
                   hue={val === 100 ? 'mint' : val < 65 ? 'coral' : 'accent'}
                   size="sm"
@@ -1085,7 +1086,7 @@ function AdminShellWorkspace({
           enableSorting: false,
           enableHiding: false,
           meta: { align: 'right', label: '操作', headerClassName: 'w-14', cellClassName: 'w-14' },
-          header: () => null,
+          header: () => <span className="sr-only">操作</span>,
           cell: ({ row }) => (
             <Menu>
               <MenuTrigger
@@ -1200,7 +1201,7 @@ function AdminShellWorkspace({
           enableSorting: false,
           enableHiding: false,
           meta: { align: 'right', label: '操作' },
-          header: () => null,
+          header: () => <span className="sr-only">操作</span>,
           cell: ({ row }) =>
             row.original.unread ? (
               <Button
@@ -1278,7 +1279,7 @@ function AdminShellWorkspace({
           enableSorting: false,
           enableHiding: false,
           meta: { align: 'right', label: '操作', headerClassName: 'w-14', cellClassName: 'w-14' },
-          header: () => null,
+          header: () => <span className="sr-only">操作</span>,
           cell: ({ row }) => (
             <Menu>
               <MenuTrigger
@@ -1579,7 +1580,6 @@ function AdminShellWorkspace({
             render={
               <button
                 type="button"
-                aria-label="切换工作区"
                 className={cn(
                   'flex w-full cursor-pointer items-center rounded-control transition-colors duration-150 outline-none',
                   'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
@@ -1588,6 +1588,7 @@ function AdminShellWorkspace({
                     : 'gap-2.5 bg-glaze-n25 px-2.5 py-2 hover:bg-glaze-n150 data-popup-open:bg-glaze-n150',
                 )}
               >
+                <span className="sr-only">切换工作区</span>
                 <span
                   className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-item font-glaze-display text-sm font-semibold"
                   style={{ backgroundColor: wsPalette[100], color: wsPalette[700] }}
@@ -2113,6 +2114,7 @@ function AdminShellWorkspace({
                         <span className="truncate">免打扰</span>
                       </span>
                       <Switch
+                        aria-label="免打扰"
                         size="sm"
                         hue="accent"
                         checked={dndMode}
@@ -2152,6 +2154,7 @@ function AdminShellWorkspace({
                         <span className="truncate">紧凑密度</span>
                       </span>
                       <Switch
+                        aria-label="紧凑密度"
                         size="sm"
                         hue="accent"
                         checked={compactDensity}
@@ -2179,6 +2182,7 @@ function AdminShellWorkspace({
                         <span className="truncate">全宽布局</span>
                       </span>
                       <Switch
+                        aria-label="全宽布局"
                         size="sm"
                         hue="accent"
                         checked={isFullWidth}
@@ -2216,6 +2220,7 @@ function AdminShellWorkspace({
                         <span className="truncate">贴边侧栏</span>
                       </span>
                       <Switch
+                        aria-label="贴边侧栏"
                         size="sm"
                         hue="accent"
                         checked={isEdgeSidebar}
@@ -2303,12 +2308,13 @@ function AdminShellWorkspace({
                 type="button"
                 onClick={() => setShowQuotaCard(false)}
                 aria-label="关闭配额提示"
-                className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-glaze-accent-700 hover:bg-glaze-accent-100"
+                className="glaze-hit-area [--glaze-hit-size:32px] inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-glaze-accent-700 hover:bg-glaze-accent-100"
               >
                 <XIcon size={14} weight="bold" />
               </button>
             </div>
             <Progress
+              aria-label="API 调用配额"
               value={76}
               hue="accent"
               size="sm"
@@ -2332,7 +2338,6 @@ function AdminShellWorkspace({
             render={
               <button
                 type="button"
-                aria-label="账号与状态菜单"
                 className={cn(
                   'flex w-full cursor-pointer items-center rounded-control transition-colors duration-150 outline-none',
                   'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
@@ -2341,6 +2346,7 @@ function AdminShellWorkspace({
                     : 'gap-2.5 px-2 py-1.5 hover:bg-glaze-n25 data-popup-open:bg-glaze-n50',
                 )}
               >
+                <span className="sr-only">账号与状态菜单</span>
                 <span className="relative shrink-0">
                   <Avatar hue="accent" size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
                   <span className="absolute -right-0.5 -bottom-0.5 flex rounded-full bg-glaze-n0 p-0.5">
@@ -3582,7 +3588,7 @@ function AdminShellWorkspace({
                   value={newProjectHue}
                   onValueChange={(v) => v && setNewProjectHue(v)}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="项目颜色">
                     <SelectValue placeholder="请选择" />
                   </SelectTrigger>
                   <SelectContent>

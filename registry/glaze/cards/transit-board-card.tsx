@@ -46,7 +46,7 @@ export function TransitBoardCard({
             <li key={`${d.line}-${d.destination}`} className="flex items-center gap-3">
               <span
                 className="grid h-9 min-w-14 shrink-0 place-items-center rounded-item px-2 text-sm font-semibold"
-                style={{ backgroundColor: palette[500], color: 'var(--glaze-on-accent)' }}
+                style={{ backgroundColor: palette[700], color: 'var(--glaze-on-inverse)' }}
               >
                 {d.line}
               </span>

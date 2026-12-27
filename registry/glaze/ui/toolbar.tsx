@@ -91,7 +91,7 @@ export function ToolbarInput({
     <BaseToolbar.Input
       data-slot="toolbar-input"
       className={cn(
-        'h-8 min-w-0 rounded-full bg-glaze-n0 px-3 text-sm text-glaze-n900 outline-none placeholder:text-glaze-n500',
+        'h-8 min-w-0 rounded-full bg-glaze-n0 px-3 text-sm text-glaze-n900 outline-none placeholder:text-glaze-n600',
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         'data-disabled:pointer-events-none data-disabled:opacity-40',
         className,

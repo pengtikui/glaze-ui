@@ -4,5 +4,8 @@
   "PaginationFirst / PaginationLast 跳到首尾页；render 传入 <a> 支持服务端分页链接，getPaginationRange 支持自定义 siblingCount。": "Jump to ends with PaginationFirst and PaginationLast; pass <a> via render for server links and configure siblingCount with getPaginationRange.",
   "第 {page} / {totalPages} 页": "Page {page} of {totalPages}",
   "上一页": "Previous",
-  "下一页": "Next"
+  "下一页": "Next",
+  "列表分页": "List pages",
+  "带文字的分页": "Pages with text labels",
+  "链接分页": "Page links"
 }

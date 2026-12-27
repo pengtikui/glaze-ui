@@ -238,7 +238,7 @@ export function createDataTableExpandColumn<TData extends RowData>(): DataTableC
       headerClassName: 'w-10 px-2',
       cellClassName: 'w-10 px-2',
     },
-    header: () => null,
+    header: () => <span className="sr-only">行详情</span>,
     cell: ({ row }) => {
       if (!row.getCanExpand()) return null
       const isOpen = row.getIsExpanded()
@@ -323,6 +323,7 @@ export function DataTable<TData extends RowData>({
           <TableRow key={headerGroup.id}>
             {headerGroup.headers.map((header) => {
               const meta = getMeta(header.column)
+              const sort = !header.isPlaceholder && header.column.getIsSorted()
               // A header function owns its content and renders DataTableColumnHeader itself
               // when it wants a sort button; only plain headers get one added here.
               const customHeader = typeof header.column.columnDef.header === 'function'
@@ -330,6 +331,7 @@ export function DataTable<TData extends RowData>({
                 <TableHead
                   key={header.id}
                   colSpan={header.colSpan}
+                  aria-sort={sort ? (sort === 'asc' ? 'ascending' : 'descending') : undefined}
                   className={cn(getAlignClass(meta), meta?.headerClassName)}
                 >
                   {header.isPlaceholder ? null : customHeader ? (
@@ -391,8 +393,14 @@ export function DataTable<TData extends RowData>({
               <React.Fragment key={row.id}>
                 <TableRow
                   data-state={isSelected ? 'selected' : undefined}
+                  tabIndex={onRowClick ? 0 : undefined}
+                  onKeyDown={onRowClick ? (event) => {
+                    if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return
+                    event.preventDefault()
+                    if (!event.repeat) onRowClick(row.original)
+                  } : undefined}
                   className={cn(
-                    onRowClick && 'cursor-pointer',
+                    onRowClick && 'glaze-focus cursor-pointer focus-visible:outline-offset-[-2px]',
                     striped && idx % 2 === 1 && !isSelected && 'bg-glaze-n25/45',
                   )}
                   onClick={

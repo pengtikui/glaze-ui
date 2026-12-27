@@ -65,7 +65,7 @@ export function AiToolCallHeader({
       data-slot="ai-tool-call-header"
       data-tool-state={state}
       className={cn(
-        'group flex w-full cursor-pointer items-center justify-between gap-2 text-start outline-none',
+        'group flex w-full cursor-pointer items-center justify-between gap-2 text-start glaze-focus',
         className,
       )}
       {...props}

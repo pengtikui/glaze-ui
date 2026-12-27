@@ -575,7 +575,7 @@ function NumberSegment({
       readOnly={readOnly}
       value={text}
       onChange={handleChange}
-      className={cn(SEGMENT_CLASS, 'w-[calc(2ch+0.5rem)] bg-transparent placeholder:text-glaze-n500', className)}
+      className={cn(SEGMENT_CLASS, 'w-[calc(2ch+0.5rem)] bg-transparent placeholder:text-glaze-n600', className)}
       {...mergeProps<'input'>(
         {
           onFocus: (event) => event.currentTarget.select(),

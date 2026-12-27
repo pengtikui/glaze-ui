@@ -224,7 +224,7 @@ export function AiConfirmationDetail({
       className={cn('flex min-w-0 items-baseline justify-between gap-2', className)}
       {...props}
     >
-      <dt className="shrink-0 font-medium text-glaze-n600">{label}</dt>
+      <dt className="shrink-0 font-medium text-glaze-n700">{label}</dt>
       <dd
         className={cn(
           'm-0 truncate text-end font-semibold text-glaze-n900',

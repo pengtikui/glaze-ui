@@ -151,7 +151,7 @@
 - [DataTable](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/data-table.md): Data table built on TanStack Table with sorting, search, filters, selection, and pagination.
 - [KeyValueList](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/key-value-list.md): Key-value property list with copy and masked secrets that can load on demand.
 - [TreeView](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tree-view.md): Hierarchical tree with expand/collapse, indent guides, and checkboxes.
-- [SortableList](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/sortable-list.md): List people reorder by dragging or from the keyboard.
+- [SortableList](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/sortable-list.md): Reorder a list by dragging, choosing a position or using the keyboard.
 - [Timeline](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/timeline.md): Vertical chronological event list.
 - [Accordion](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/accordion.md): Stack of collapsible content panels.
 - [Collapsible](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/collapsible.md): Single expandable and collapsible content section.

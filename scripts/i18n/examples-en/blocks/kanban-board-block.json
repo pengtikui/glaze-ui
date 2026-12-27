@@ -53,5 +53,12 @@
   "「${label}」列已移至第 ${target.sortable.index + 1} 位": "Moved the ${label} column to position ${target.sortable.index + 1}",
   "已取消移动「${label}」列": "Canceled moving the ${label} column",
   "已将「${label}」列放在第 ${next.indexOf(id) + 1} 位": "Dropped the ${label} column at position ${next.indexOf(id) + 1}",
-  "itemName = '任务'": "itemName = 'task'"
+  "itemName = '任务'": "itemName = 'task'",
+  "优先级": "Priority",
+  "移动": "Move",
+  "移动列": "Move column",
+  "`移到第 ${position + 1} 位`": "`Move to position ${position + 1}`",
+  "`${columnMap.get(from)?.title} 已移到第 ${position + 1} 位`": "`Moved ${columnMap.get(from)?.title} to position ${position + 1}`",
+  "`${columnMap.get(to)?.title} · 第 ${position + 1} 位`": "`${columnMap.get(to)?.title} · Position ${position + 1}`",
+  "`「${task.title}」已移至「${colTitle}」第 ${position + 1} 位`": "`Moved ${task.title} to ${colTitle}, position ${position + 1}`"
 }

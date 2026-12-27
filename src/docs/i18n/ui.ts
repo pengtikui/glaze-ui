@@ -39,6 +39,7 @@ export interface DocsUiMessages {
     search: string
     githubAriaLabel: string
     llmsTitle: string
+    skipToContent: string
     languageAriaLabel: string
   }
   search: {
@@ -213,6 +214,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       search: '搜索',
       githubAriaLabel: '打开 GitHub 仓库',
       llmsTitle: '给 AI 读的文档目录',
+      skipToContent: '跳到正文',
       languageAriaLabel: '语言',
     },
     search: {
@@ -389,6 +391,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
       search: 'Search',
       githubAriaLabel: 'Open GitHub repository',
       llmsTitle: 'Documentation index for AI agents',
+      skipToContent: 'Skip to content',
       languageAriaLabel: 'Language',
     },
     search: {

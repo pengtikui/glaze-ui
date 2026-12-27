@@ -42,5 +42,6 @@
   "<FormLabel required>邮箱</FormLabel>": "<FormLabel required>Email</FormLabel>",
   "<FormLabel>角色</FormLabel>": "<FormLabel>Role</FormLabel>",
   "取消": "Cancel",
-  "发送邀请": "Send invite"
+  "发送邀请": "Send invite",
+  "${m.name} 的角色": "Role for ${m.name}"
 }

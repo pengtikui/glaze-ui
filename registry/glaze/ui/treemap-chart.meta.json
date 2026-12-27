@@ -30,6 +30,18 @@
       "en": "Exact rankings and direct length comparisons"
     }
   ],
+  "keyboard": [
+    {
+      "key": "Tab",
+      "zh": "聚焦可下钻或可点击的区域",
+      "en": "Focus a group or a clickable cell"
+    },
+    {
+      "key": "Enter / Space",
+      "zh": "进入分组或触发当前区域的操作",
+      "en": "Open the group or activate the focused cell"
+    }
+  ],
   "reducedMotion": {
     "zh": "useChartAnimate 在系统减动效时关闭 Recharts 过渡动画",
     "en": "useChartAnimate disables Recharts transitions when reduced motion is enabled"

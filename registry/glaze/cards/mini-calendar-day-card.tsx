@@ -31,7 +31,7 @@ export function MiniCalendarDayCard({
       <div className="flex items-center justify-between">
         <span
           className="rounded-full px-2.5 py-0.5 text-xs font-medium"
-          style={{ backgroundColor: theme.accent, color: 'var(--glaze-on-accent)' }}
+          style={{ backgroundColor: theme.ink, color: theme.onInk }}
         >
           {month}
         </span>

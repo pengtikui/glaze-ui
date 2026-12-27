@@ -1,4 +1,5 @@
 {
+  "Called with the visible point index when Enter or Space activates the keyboard cursor": "按回车或空格选中键盘定位的数据点时调用，参数为可见范围内的索引",
   "'vertical' renders upright columns; 'horizontal' renders left-to-right bars": "'vertical' 为竖向柱状，'horizontal' 为横向条形",
   "`bars`: left-aligned progress bars; `centered`: centered bars; `trapezoid`: a classic funnel with sloped sides": "`bars` 为左对齐条形，`centered` 为居中条形，`trapezoid` 为斜边的经典漏斗",
   "`danger` for destructive actions such as delete": "`danger` 用于删除等危险操作",

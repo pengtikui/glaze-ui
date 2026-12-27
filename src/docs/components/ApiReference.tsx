@@ -79,7 +79,7 @@ export function ApiReference({
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3
               id={`api-${sec.name.toLowerCase()}`}
-              className="m-0 font-glaze-mono text-base font-semibold text-glaze-n900"
+              className="m-0 font-glaze-mono text-base font-semibold text-glaze-n900 [overflow-wrap:anywhere]"
             >
               {`<${sec.name} />`}
             </h3>
@@ -201,7 +201,7 @@ export function ApiReference({
             <div key={t.name} className="flex flex-wrap items-baseline gap-2 text-xs">
               <code className="font-glaze-mono font-medium text-glaze-accent-700">{t.name}</code>
               <span className="text-glaze-n500">=</span>
-              <code className="font-glaze-mono text-glaze-n700">{t.definition}</code>
+              <code className="font-glaze-mono text-glaze-n700 [overflow-wrap:anywhere]">{t.definition}</code>
             </div>
           ))}
         </div>

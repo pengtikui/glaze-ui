@@ -674,7 +674,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
     setQuery(params.get('q') ?? '')
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null
-      if (e.key !== '/' || e.metaKey || e.ctrlKey || el?.closest('input, textarea, [contenteditable]')) return
+      if (e.key !== '/' || !(e.metaKey || e.ctrlKey) || el?.closest('input, textarea, [contenteditable]')) return
       e.preventDefault()
       searchRef.current?.focus()
     }
@@ -893,7 +893,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
                       <XIcon size={14} />
                     </InputGroupButton>
                   ) : (
-                    <Kbd className="hidden sm:inline-flex">/</Kbd>
+                    <Kbd className="hidden sm:inline-flex">Ctrl /</Kbd>
                   )}
                 </InputGroupAddon>
               </InputGroup>

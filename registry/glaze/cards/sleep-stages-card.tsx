@@ -1,3 +1,4 @@
+import { useRovingFocus } from '@/lib/controllable'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -44,6 +45,7 @@ export function SleepStagesCard({
   className,
   ...props
 }: SleepStagesCardProps) {
+  const focusItem = useRovingFocus(stages.length)
   const totals = Object.fromEntries(
     KINDS.map((k) => [k.kind, stages.reduce((sum, s) => (s.kind === k.kind ? sum + s.minutes : sum), 0)]),
   ) as Record<SleepStageKind, number>
@@ -64,7 +66,7 @@ export function SleepStagesCard({
               <Tooltip key={i}>
                 <TooltipTrigger
                   render={
-                    <span className="relative h-full min-w-0.5" style={{ flex: `${stage.minutes} 1 0` }}>
+                    <span {...focusItem(i)} role="img" aria-label={`${KINDS[row]!.label} ${duration(stage.minutes)}`} className="glaze-focus relative h-full min-w-0.5" style={{ flex: `${stage.minutes} 1 0` }}>
                       <span
                         className="absolute inset-x-0 h-1/4 rounded-[4px]"
                         style={{ top: `${row * 25}%`, backgroundColor: KINDS[row]!.color }}

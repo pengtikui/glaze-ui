@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useRovingFocus } from '@/lib/controllable'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { YearPicker, YearPickerCalendar, YearPickerContent, YearPickerTrigger } from '@/components/ui/year-picker'
@@ -37,6 +38,7 @@ export function YearPixelsCard({
   const [year, setYear] = React.useState(defaultYear)
   const [filter, setFilter] = React.useState<number | null>(null)
   const days = React.useMemo(() => getDays(year), [getDays, year])
+  const focusItem = useRovingFocus(new Date(year, 1, 29).getMonth() === 1 ? 366 : 365)
   const counts = levels.map((_, level) => days.filter((day) => day === level).length)
 
   return (
@@ -65,11 +67,11 @@ export function YearPixelsCard({
                     <button
                       key={day}
                       type="button"
-                      tabIndex={-1}
+                      {...focusItem(start + day)}
                       aria-label={`${month + 1} 月 ${day + 1} 日${item ? ` ${item.label}` : ''}`}
                       title={`${month + 1} 月 ${day + 1} 日${item ? ` ${item.label}` : ''}`}
                       onClick={() => onDaySelect?.(new Date(year, month, day + 1), level)}
-                      className="cursor-pointer rounded-xs transition-opacity hover:opacity-70"
+                      className="glaze-focus cursor-pointer rounded-xs transition-opacity hover:opacity-70 focus-visible:opacity-100!"
                       style={{
                         backgroundColor: item ? HUE_PALETTES[item.hue][500] : 'var(--tile-track)',
                         opacity: filter !== null && filter !== level ? 0.15 : undefined,

@@ -35,7 +35,7 @@ export function Example() {
   const [region, setRegion] = React.useState('cn-sh')
   return (
     <Select items={REGIONS} value={region} onValueChange={(v) => v && setRegion(v)}>
-      <SelectTrigger>
+      <SelectTrigger aria-label="Node region">
         <SelectValue placeholder="Select region" />
       </SelectTrigger>
       <SelectContent>
@@ -84,7 +84,7 @@ export function Example() {
   return (
     <div className="flex flex-col gap-2.5">
       <Select items={REGIONS} defaultValue="cn-sh">
-        <SelectTrigger size="sm" surface="white">
+        <SelectTrigger aria-label="Node region" size="sm" surface="white">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -96,7 +96,7 @@ export function Example() {
         </SelectContent>
       </Select>
       <Select items={REGIONS} defaultValue="ap-sg">
-        <SelectTrigger surface="white">
+        <SelectTrigger aria-label="Node region" surface="white">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -133,7 +133,7 @@ export function Example() {
           { value: 'ultra', label: 'Turbo RAID-10 (sold out)' },
         ]}
       >
-        <SelectTrigger>
+        <SelectTrigger aria-label="Storage type">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -144,7 +144,7 @@ export function Example() {
         </SelectContent>
       </Select>
       <Select disabled defaultValue="locked" items={[{ value: 'locked', label: 'Default cluster' }]}>
-        <SelectTrigger>
+        <SelectTrigger aria-label="Cluster">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -179,7 +179,7 @@ export function Example() {
   return (
     <div className="flex flex-col gap-3">
       <Select items={ENVS} value={env} onValueChange={(v) => v && setEnv(v)}>
-        <SelectTrigger>
+        <SelectTrigger aria-label="Environment">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -221,7 +221,7 @@ export function Example() {
   const [status, setStatus] = React.useState('normal')
   return (
     <Select items={OPTIONS} value={status} onValueChange={(v) => v && setStatus(v)}>
-      <SelectTrigger>
+      <SelectTrigger aria-label="Status">
         <SelectValue>
           {(val: string | null) => {
             const found = OPTIONS.find((item) => item.value === val)

@@ -17,6 +17,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { HueTag } from '@/components/ui/hue-tag'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'
+import { Menu, MenuContent, MenuItem, MenuLabel, MenuGroup, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger } from '@/components/ui/menu'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tile } from '@/components/ui/tile'
 import { useToast } from '@/components/ui/toast'
@@ -413,6 +414,17 @@ export function KanbanBoardBlock({
     boardRef.current?.querySelector<HTMLElement>(`[data-task-id="${CSS.escape(id)}"]`)?.focus()
   }, [tasks, grabbedTaskId])
 
+  function moveTask(task: KanbanTask, from: string, to: string, position: number, event: React.MouseEvent) {
+    const next = { ...tasks, [from]: tasks[from].filter((item) => item.id !== task.id) }
+    const destination = [...(next[to] ?? [])]
+    destination.splice(position, 0, task)
+    next[to] = destination
+    if (commitTasks(next, createChangeEventDetails('item-press', event))) {
+      const colTitle = columnMap.get(to)?.title ?? to
+      setLiveMessage(`「${task.title}」已移至「${colTitle}」第 ${position + 1} 位`)
+    }
+  }
+
   const columnMap = React.useMemo(() => new Map(columns.map((c) => [c.id, c])), [columns])
   const orderedColumnIds = React.useMemo(
     () => [
@@ -566,7 +578,7 @@ export function KanbanBoardBlock({
               value={priority}
               onValueChange={(v) => v && setPriority(v)}
             >
-              <SelectTrigger size="sm">
+              <SelectTrigger aria-label="优先级" size="sm">
                 <SelectValue placeholder="请选择" />
               </SelectTrigger>
               <SelectContent>
@@ -578,6 +590,53 @@ export function KanbanBoardBlock({
               </SelectContent>
             </Select>
           </div>
+          <Menu>
+            <MenuTrigger render={<Button size="sm" variant="secondary" />}>移动</MenuTrigger>
+            <MenuContent>
+              {orderedColumnIds.map((from, index) => (
+                <MenuGroup key={from}>
+                  <MenuLabel>{columnMap.get(from)?.title}</MenuLabel>
+                  <MenuSub>
+                    <MenuSubTrigger>{`移动列 ${columnMap.get(from)?.title}`}</MenuSubTrigger>
+                    <MenuSubContent>
+                      {orderedColumnIds.map((id, position) => (
+                        <MenuItem key={id} disabled={index === position} onClick={(event) => {
+                          const next = orderedColumnIds.filter((item) => item !== from)
+                          next.splice(position, 0, from)
+                          if (setColumnOrder(next, createChangeEventDetails('item-press', event))) {
+                            setLiveMessage(`${columnMap.get(from)?.title} 已移到第 ${position + 1} 位`)
+                          }
+                        }}>
+                          {`移到第 ${position + 1} 位`}
+                        </MenuItem>
+                      ))}
+                    </MenuSubContent>
+                  </MenuSub>
+                  {(tasks[from] ?? []).map((task, taskIndex) => (
+                    <MenuSub key={task.id}>
+                      <MenuSubTrigger>{task.title}</MenuSubTrigger>
+                      <MenuSubContent>
+                        {orderedColumnIds.map((to) => (
+                          <MenuGroup key={to}>
+                            <MenuLabel>{columnMap.get(to)?.title}</MenuLabel>
+                            {Array.from({ length: (tasks[to]?.length ?? 0) + Number(to !== from) }, (_, position) => (
+                              <MenuItem
+                                key={position}
+                                disabled={from === to && taskIndex === position}
+                                onClick={(event) => moveTask(task, from, to, position, event)}
+                              >
+                                {`${columnMap.get(to)?.title} · 第 ${position + 1} 位`}
+                              </MenuItem>
+                            ))}
+                          </MenuGroup>
+                        ))}
+                      </MenuSubContent>
+                    </MenuSub>
+                  ))}
+                </MenuGroup>
+              ))}
+            </MenuContent>
+          </Menu>
           <Button size="sm" variant="primary" onClick={(event) => addTask(orderedColumnIds[0], `未命名${itemName}`, event)}>
             <PlusIcon size={14} weight="bold" />
             <span>{`新建${itemName}`}</span>

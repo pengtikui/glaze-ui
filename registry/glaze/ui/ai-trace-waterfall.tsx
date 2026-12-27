@@ -43,7 +43,7 @@ const AiTraceContext = React.createContext<AiTraceContextValue>({
   select: () => {},
 })
 
-const TRACE_ROW_GRID = 'grid-cols-[minmax(112px,30%)_minmax(0,1fr)_116px]'
+const TRACE_ROW_GRID = 'grid-cols-[minmax(0,42%)_minmax(0,1fr)_3.5rem] @md/trace:grid-cols-[minmax(112px,30%)_minmax(0,1fr)_116px]'
 
 const KIND_HUE: Record<AiTraceSpanKind, Hue> = {
   agent: 'periwinkle',
@@ -95,7 +95,7 @@ export function AiTraceWaterfall({
     <AiTraceContext.Provider value={ctx}>
       <div
         data-slot="ai-trace-waterfall"
-        className={cn('flex w-full flex-col rounded-inner bg-glaze-n25 p-4', className)}
+        className={cn('@container/trace flex w-full flex-col rounded-inner bg-glaze-n25 p-4', className)}
         {...props}
       >
         {children}
@@ -183,7 +183,7 @@ export function AiTraceAxis({ className, ...props }: React.ComponentProps<'div'>
       <span>阶段</span>
       <div dir="ltr" className="flex items-center justify-between">
         {ticks.map((ratio) => (
-          <span key={ratio}>{formatMs(totalMs * ratio)}</span>
+          <span key={ratio} className="hidden @2xl/trace:inline">{formatMs(totalMs * ratio)}</span>
         ))}
       </div>
       <span className="text-end">耗时</span>
@@ -260,7 +260,7 @@ export function AiTraceSpan({
           data-selected={selected ? '' : undefined}
           aria-pressed={selected}
           className={cn(
-            'grid w-full cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 text-start transition-colors outline-none',
+            'grid w-full cursor-pointer items-center gap-3 rounded-item px-2.5 py-2 text-start transition-colors glaze-focus',
             TRACE_ROW_GRID,
             'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-glaze-accent-500',
             selected

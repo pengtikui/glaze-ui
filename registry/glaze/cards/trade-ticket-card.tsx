@@ -196,7 +196,7 @@ export function TradeTicketCard({
             value={type}
             onValueChange={(v) => setType(v === 'market' ? 'market' : 'limit')}
           >
-            <SelectTrigger>
+            <SelectTrigger aria-label="委托类型">
               <SelectValue placeholder="请选择" />
             </SelectTrigger>
             <SelectContent>

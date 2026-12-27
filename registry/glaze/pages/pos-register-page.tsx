@@ -194,7 +194,7 @@ export function PosRegisterPage() {
         </div>
       </main>
 
-      <Tile className="min-h-0 justify-start gap-4 lg:w-96 lg:shrink-0">
+      <Tile role="complementary" aria-label="当前订单" className="min-h-0 justify-start gap-4 lg:w-96 lg:shrink-0">
         <div className="flex items-center justify-between gap-2">
           <h2 className="m-0 text-xl font-semibold">A{orderNo}</h2>
           <span className="flex gap-1">

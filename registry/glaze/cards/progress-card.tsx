@@ -52,7 +52,7 @@ export function ProgressCard({
           {label}
         </span>
         {isQuotaMode && (
-          <span className="shrink-0 text-xs font-medium tabular-nums" style={{ color: theme.accent }}>
+          <span className="shrink-0 text-xs font-medium tabular-nums" style={{ color: theme.ink }}>
             {computedPct}%
           </span>
         )}
@@ -78,7 +78,7 @@ export function ProgressCard({
       )}
 
       <div className="flex flex-col gap-2">
-        <Progress value={computedPct} size="md" />
+        <Progress aria-label={label} value={computedPct} size="md" />
         {description && (
           <span className="truncate text-sm" style={{ color: theme.soft }}>
             <bdi>{description}</bdi>

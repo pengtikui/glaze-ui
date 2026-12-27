@@ -6,7 +6,7 @@
 - Import from: `@/components/ui/topology-edge`
 - Exports: `TopologyEdgeLabel`, `useTopologyEdgeState`, `TopologyEdgeArrow`, `TopologyEdge`
 - npm dependencies: `@xyflow/react`, `cn`
-- Registry dependencies: `@glaze/style`, `@glaze/tokens`, `@glaze/topology`
+- Registry dependencies: `@glaze/controllable`, `@glaze/style`, `@glaze/tokens`, `@glaze/topology`
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/topology-edge.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/topology-edge-demo.json
 
 ## Usage

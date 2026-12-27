@@ -74,7 +74,7 @@ export function AiTokenBudgetCard({
         )}
       </div>
 
-      <Progress value={pct} hue={hue} size="sm" />
+      <Progress aria-label={label} value={pct} hue={hue} size="sm" />
     </Tile>
   )
 }

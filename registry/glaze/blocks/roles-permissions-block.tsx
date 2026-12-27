@@ -217,7 +217,7 @@ export function RolesPermissionsBlock({
               <ShieldCheckIcon size={18} weight="duotone" />
             </span>
             <div>
-              <h3 className="m-0 font-glaze-display text-xl font-semibold">{title}</h3>
+              <h2 className="m-0 font-glaze-display text-xl font-semibold">{title}</h2>
               <p className="m-0 text-xs text-glaze-n600">
                 {subtitle ?? `${roles.length} 个角色 · ${totalMembers} 名成员`}
               </p>

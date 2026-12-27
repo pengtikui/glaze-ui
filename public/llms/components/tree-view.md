@@ -39,7 +39,7 @@ export function Example() {
 
 ### Checkbox selection
 
-TreeViewCheckbox stops event propagation so checking does not toggle expansion; hideIcon hides default file icons.
+Place TreeViewCheckbox beside TreeViewItemTrigger so checking a box does not toggle the node.
 
 ```tsx
 import * as React from 'react'
@@ -62,22 +62,22 @@ export function Example() {
         <TreeViewItemTrigger>Project permissions</TreeViewItemTrigger>
         <TreeViewItemContent>
           <TreeViewItem value="perm/read">
-            <TreeViewItemTrigger hideIcon>
-              <TreeViewCheckbox
+            <div className="flex items-center gap-2 ps-4">
+              <TreeViewCheckbox aria-label="View only"
                 checked={Boolean(checked['perm/read'])}
                 onCheckedChange={(v) => setChecked((p) => ({ ...p, 'perm/read': Boolean(v) }))}
               />
-              <span>View only</span>
-            </TreeViewItemTrigger>
+              <TreeViewItemTrigger hideIcon>View only</TreeViewItemTrigger>
+            </div>
           </TreeViewItem>
           <TreeViewItem value="perm/write">
-            <TreeViewItemTrigger hideIcon>
-              <TreeViewCheckbox
+            <div className="flex items-center gap-2 ps-4">
+              <TreeViewCheckbox aria-label="Edit settings"
                 checked={Boolean(checked['perm/write'])}
                 onCheckedChange={(v) => setChecked((p) => ({ ...p, 'perm/write': Boolean(v) }))}
               />
-              <span>Edit settings</span>
-            </TreeViewItemTrigger>
+              <TreeViewItemTrigger hideIcon>Edit settings</TreeViewItemTrigger>
+            </div>
           </TreeViewItem>
         </TreeViewItemContent>
       </TreeViewItem>

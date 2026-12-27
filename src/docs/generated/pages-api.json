@@ -972,6 +972,7 @@
       "@glaze/leaderboard-card",
       "@glaze/line-trend-card",
       "@glaze/live-log-card",
+      "@glaze/menu",
       "@glaze/metric-card",
       "@glaze/nps-score-card",
       "@glaze/onboarding-checklist-card",

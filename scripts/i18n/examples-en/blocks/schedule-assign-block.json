@@ -25,5 +25,6 @@
   "班次已满": "Shift is full",
   "`每班最多 ${slotCapacity} 人`": "`Up to ${slotCapacity} people per shift`",
   "成员（{members.length}）": "Members ({members.length})",
-  "拖入成员": "Drop a member"
+  "拖入成员": "Drop a member",
+  "添加成员": "Add member"
 }

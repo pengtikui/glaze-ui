@@ -148,7 +148,6 @@ export function ActionBarDismiss({
     <button
       type="button"
       data-slot="action-bar-dismiss"
-      aria-label="取消选择"
       className={cn(
         'glaze-hit-area inline-flex h-8 cursor-pointer items-center justify-center gap-1 rounded-full px-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         PRESS_CLASS,

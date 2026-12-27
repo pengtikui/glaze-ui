@@ -4,5 +4,7 @@
   "`「${getLabel(id)}」放在第 ${order.indexOf(id) + 1} 位，共 ${order.length} 项`": "`Dropped ${getLabel(id)} at position ${order.indexOf(id) + 1} of ${order.length}`",
   "`「${getLabel(id)}」移到第 ${to + 1} 位，共 ${order.length} 项`": "`Moved ${getLabel(id)} to position ${to + 1} of ${order.length}`",
   "可排序项": "sortable item",
-  "`移动「${list.getLabel(id)}」，第 ${list.ids.indexOf(id) + 1} 位，共 ${list.ids.length} 项`": "`Move ${list.getLabel(id)}, position ${list.ids.indexOf(id) + 1} of ${list.ids.length}`"
+  "`移动「${list.getLabel(id)}」，第 ${list.ids.indexOf(id) + 1} 位，共 ${list.ids.length} 项`": "`Move ${list.getLabel(id)}, position ${list.ids.indexOf(id) + 1} of ${list.ids.length}`",
+  "`移到第 ${position + 1} 位`": "`Move to position ${position + 1}`",
+  "`调整「${list.getLabel(value)}」的位置`": "`Move ${list.getLabel(value)}`"
 }

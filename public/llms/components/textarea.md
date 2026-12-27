@@ -5,7 +5,7 @@
 - Install: `npx shadcn@latest add @glaze/textarea`
 - Import from: `@/components/ui/textarea`
 - Exports: `Textarea`
-- npm dependencies: `cn`
+- npm dependencies: `@base-ui/react`, `cn`
 - Registry dependencies: `@glaze/motion`, `@glaze/style`
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/textarea.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/textarea-demo.json
 
@@ -15,7 +15,7 @@
 import { Textarea } from '@/components/ui/textarea'
 
 export function Example() {
-  return <Textarea rows={4} placeholder="Add a note" />
+  return <Textarea aria-label="Notes" rows={4} placeholder="Add a note" />
 }
 ```
 
@@ -29,7 +29,7 @@ Use surface="white" on the page background or pastel tiles.
 import { Textarea } from '@/components/ui/textarea'
 
 export function Example() {
-  return <Textarea surface="white" rows={3} placeholder="Add a note" />
+  return <Textarea aria-label="Notes" surface="white" rows={3} placeholder="Add a note" />
 }
 ```
 
@@ -41,7 +41,7 @@ Grows with its content up to 320px, then scrolls; set the limit with max-h-* and
 import { Textarea } from '@/components/ui/textarea'
 
 export function Example() {
-  return <Textarea className="max-h-40" placeholder="Add meeting notes" />
+  return <Textarea aria-label="Notes" className="max-h-40" placeholder="Add meeting notes" />
 }
 ```
 
@@ -55,7 +55,7 @@ export function Example() {
   const [text, setText] = React.useState('')
   return (
     <div className="flex flex-col gap-2">
-      <Textarea rows={3} maxLength={140} value={text} onChange={(e) => setText(e.target.value)} />
+      <Textarea aria-label="Notes" rows={3} maxLength={140} value={text} onChange={(e) => setText(e.target.value)} />
       <span className="text-end text-xs text-glaze-n600">{text.length} / 140</span>
     </div>
   )
@@ -70,8 +70,8 @@ import { Textarea } from '@/components/ui/textarea'
 export function Example() {
   return (
     <div className="grid grid-cols-2 gap-3">
-      <Textarea rows={3} disabled defaultValue="This record is archived." />
-      <Textarea rows={3} readOnly defaultValue="cn-sh-edge-01 / 4C8G / TLS 1.3" />
+      <Textarea aria-label="Notes" rows={3} disabled defaultValue="This record is archived." />
+      <Textarea aria-label="Notes" rows={3} readOnly defaultValue="cn-sh-edge-01 / 4C8G / TLS 1.3" />
     </div>
   )
 }

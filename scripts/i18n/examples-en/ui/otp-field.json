@@ -1,0 +1,4 @@
+{
+  "验证码": "Verification code",
+  "第 ${state.index + 1} 位": "Digit ${state.index + 1}"
+}

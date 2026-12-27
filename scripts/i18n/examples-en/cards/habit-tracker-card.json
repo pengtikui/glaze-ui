@@ -1,3 +1,6 @@
 {
-  "本周": "This week"
+  "本周": "This week",
+  "第 ${i + 1} 天": "Day ${i + 1}",
+  "已完成": "Done",
+  "未完成": "Not done"
 }

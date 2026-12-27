@@ -80,9 +80,9 @@ export function TopologyInspectorHeader({ className, ...props }: React.Component
   )
 }
 
-export function TopologyInspectorTitle({ className, ...props }: React.ComponentProps<'h3'>) {
+export function TopologyInspectorTitle({ className, ...props }: React.ComponentProps<'h2'>) {
   return (
-    <h3
+    <h2
       data-slot="topology-inspector-title"
       className={cn(
         'm-0 truncate font-glaze-display text-base font-semibold text-glaze-n900',

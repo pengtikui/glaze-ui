@@ -92,6 +92,23 @@ export function HoldButton({
     setHolding(false)
   }, [clearTimers])
 
+  React.useEffect(() => {
+    if (!holding) return
+    if (disabled) {
+      cancelHold()
+      return
+    }
+    const onVisibilityChange = () => {
+      if (document.hidden) cancelHold()
+    }
+    window.addEventListener('blur', cancelHold)
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    return () => {
+      window.removeEventListener('blur', cancelHold)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+    }
+  }, [cancelHold, disabled, holding])
+
   const status: HoldButtonStatus = confirmed ? 'confirmed' : holding ? 'holding' : 'idle'
   const own = typeof children === 'function' ? children(status) : undefined
   const rest = (typeof children === 'function' ? children('idle') : children) ?? '长按确认'
@@ -130,10 +147,12 @@ export function HoldButton({
           onPointerDown(event) {
             if (event.button === 0) startHold()
           },
+          onBlur: cancelHold,
           onPointerUp: cancelHold,
           onPointerLeave: cancelHold,
           onPointerCancel: cancelHold,
           onKeyDown(event) {
+            if (event.key === 'Escape') cancelHold()
             if ((event.key !== ' ' && event.key !== 'Enter') || event.repeat) return
             event.preventDefault()
             startHold()

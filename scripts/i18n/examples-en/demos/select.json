@@ -67,5 +67,10 @@
   "下拉内搜索": "Search inside the dropdown",
   "外面套 SelectFilterProvider，选项放进 SelectList；SelectItem 的 label 用来补充可搜索的文字，比如拼音。": "Wrap the Select in SelectFilterProvider and put options in SelectList; use label on SelectItem to add searchable text such as an airport code.",
   "多选时保留搜索词": "Keep the query in multiple mode",
-  "多选默认在选中后清空搜索词，在 onValueChange 里取消即可保留。": "Picking an option clears the query by default; cancel that change in onValueChange to keep it."
+  "多选默认在选中后清空搜索词，在 onValueChange 里取消即可保留。": "Picking an option clears the query by default; cancel that change in onValueChange to keep it.",
+  "节点区域": "Node region",
+  "环境": "Environment",
+  "状态": "Status",
+  "存储类型": "Storage type",
+  "集群": "Cluster"
 }

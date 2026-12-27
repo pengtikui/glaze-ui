@@ -55,7 +55,7 @@ export function CommandPaletteBarCard({
           >
             <span className="flex min-w-0 items-center gap-2.5">
               <MagnifyingGlassIcon size={16} weight="bold" className="shrink-0 text-glaze-n500" />
-              <span className="truncate text-glaze-n500">{placeholder}</span>
+              <span className="truncate text-glaze-n600">{placeholder}</span>
             </span>
             <Kbd size="md" className="px-2.5">
               ⌘K

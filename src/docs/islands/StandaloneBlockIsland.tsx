@@ -24,9 +24,9 @@ function lazyBlock(slug: string) {
 }
 
 /** Pure standalone Block canvas — renders a reusable composite Block outside the docs frame. */
-export function StandaloneBlockIsland({ slug, titleEn }: { slug: string; titleEn: string }) {
+export function StandaloneBlockIsland({ slug, title, titleEn }: { slug: string; title: string; titleEn: string }) {
   const Block = lazyBlock(slug)
-  const locale = useStandaloneLocale(titleEn)
+  const locale = useStandaloneLocale(`${titleEn} · Glaze Block`)
 
   return (
     <GlazeProviders pathname={`/view/blocks/${slug}`} locale={locale}>
@@ -34,6 +34,9 @@ export function StandaloneBlockIsland({ slug, titleEn }: { slug: string; titleEn
         <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
           <main className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
             <React.Suspense fallback={null}>
+              {slug !== 'site-header-block' && slug !== 'workspace-doc-editor-block' && (
+                <h1 className="sr-only">{locale === 'en' ? titleEn : title}</h1>
+              )}
               <Block />
             </React.Suspense>
           </main>

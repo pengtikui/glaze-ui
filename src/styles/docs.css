@@ -1,6 +1,16 @@
 @import "../../registry/glaze/styles/glaze.css";
 @import "../../registry/glaze/styles/typeset.css";
 
+/* Color transitions must not lag behind the canvas when switching themes. */
+@media (prefers-reduced-motion: reduce) {
+  :where(header, aside, nav) :is(a, button, span),
+  .docs-toc-link,
+  .docs-nav-progress {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
 /* Instant, flicker-free SPA transitions for Astro ClientRouter */
 ::view-transition-group(*),
 ::view-transition-old(*),

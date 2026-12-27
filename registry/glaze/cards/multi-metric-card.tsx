@@ -70,7 +70,7 @@ export function MultiMetricCard({
               ? theme.dark
                 ? HUE_PALETTES[m.hue][300]
                 : HUE_PALETTES[m.hue][700]
-              : theme.accent
+              : theme.ink
           return (
             <div
               key={m.label}

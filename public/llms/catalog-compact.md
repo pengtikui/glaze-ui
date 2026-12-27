@@ -551,7 +551,7 @@
 - `data-table` (`DataTable`): Data table built on TanStack Table with sorting, search, filters, selection, and pagination.
 - `key-value-list` (`KeyValueList`): Key-value property list with copy and masked secrets that can load on demand.
 - `tree-view` (`TreeView`): Hierarchical tree with expand/collapse, indent guides, and checkboxes.
-- `sortable-list` (`SortableList`): List people reorder by dragging or from the keyboard.
+- `sortable-list` (`SortableList`): Reorder a list by dragging, choosing a position or using the keyboard.
 - `timeline` (`Timeline`): Vertical chronological event list.
 - `accordion` (`Accordion`): Stack of collapsible content panels.
 - `collapsible` (`Collapsible`): Single expandable and collapsible content section.

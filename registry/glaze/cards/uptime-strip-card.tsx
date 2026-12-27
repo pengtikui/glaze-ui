@@ -1,4 +1,5 @@
 import { StatusDot } from '@/components/ui/status-dot'
+import { useRovingFocus } from '@/lib/controllable'
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -25,6 +26,7 @@ export function UptimeStripCard({
   ...props
 }: UptimeStripCardProps) {
   const theme = TILE_THEMES[tone]
+  const focusItem = useRovingFocus(days.length)
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="uptime-strip-card" {...props}>
       <div className="flex items-center justify-between gap-2">
@@ -45,7 +47,7 @@ export function UptimeStripCard({
             <TooltipTrigger
               render={
                 <div
-                  className="h-full flex-1 rounded-full transition-opacity hover:opacity-80"
+                  {...focusItem(i)} role="img" aria-label={`第 ${i + 1} 天 · ${d === 'ok' ? '正常运行' : d === 'warn' ? '短暂抖动' : '异常中断'}`} className="glaze-focus h-full flex-1 rounded-full transition-opacity hover:opacity-80"
                   style={{
                     backgroundColor:
                       d === 'ok' ? 'var(--glaze-mint-500)' : d === 'warn' ? 'var(--glaze-peach-500)' : 'var(--glaze-coral-500)',

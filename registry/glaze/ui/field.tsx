@@ -65,7 +65,7 @@ export function FieldGroup({ className, ...props }: React.ComponentProps<'div'>)
   return (
     <div
       data-slot="field-group"
-      className={cn('flex w-full flex-col gap-4', className)}
+      className={cn('flex w-full min-w-0 flex-col gap-4', className)}
       {...props}
     />
   )

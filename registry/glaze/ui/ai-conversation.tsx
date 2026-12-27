@@ -174,7 +174,7 @@ export function AiConversationScrollButton({
       type="button"
       aria-label="回到底部"
       className={cn(
-        'glaze-hit-area absolute bottom-4 left-1/2 z-20 inline-flex h-9 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full border border-glaze-n100 bg-glaze-n0 px-3.5 text-xs font-medium text-glaze-n900 shadow-glaze-overlay outline-none hover:bg-glaze-n25',
+        'glaze-hit-area absolute bottom-4 left-1/2 z-20 inline-flex h-9 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full border border-glaze-n100 bg-glaze-n0 px-3.5 text-xs font-medium text-glaze-n900 shadow-glaze-overlay glaze-focus hover:bg-glaze-n25',
         PRESS_CLASS,
         className,
       )}
@@ -233,6 +233,7 @@ export function AiMessageAvatar({ hue, label, icon, className, ...props }: AiMes
   return (
     <div
       data-slot="ai-message-avatar"
+      role="img"
       aria-label={label ?? (isUser ? '用户' : 'AI 助手')}
       className={cn(
         'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-medium select-none',
@@ -352,7 +353,7 @@ export function AiMessageAction({
       aria-label={label}
       data-active={active ? '' : undefined}
       className={cn(
-        'glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-medium outline-none',
+        'glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2 text-xs font-medium glaze-focus',
         PRESS_CLASS,
         active
           ? 'bg-glaze-accent-100 text-glaze-accent-900'
@@ -400,7 +401,7 @@ export function AiMessageQuickToolbar({
         />
       )}
       {onRegenerate && (
-        <AiMessageAction label="重新生成" onClick={onRegenerate}>
+        <AiMessageAction label="重试" onClick={onRegenerate}>
           <ArrowsClockwiseIcon size={14} />
           <span>重试</span>
         </AiMessageAction>

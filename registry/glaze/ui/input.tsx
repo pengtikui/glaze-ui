@@ -31,7 +31,7 @@ export function Input({ surface = 'soft', size = 'md', className, ...props }: In
     <BaseInput
       data-slot="input"
       className={cn(
-        'w-full px-4 text-glaze-n900 placeholder:text-glaze-n500',
+        'w-full px-4 text-glaze-n900 placeholder:text-glaze-n600',
         SIZE_CLASS[size],
         PILL_CONTROL,
         SURFACE_CLASS[surface],
@@ -97,7 +97,7 @@ export function InputGroupAddon({
 
 /** Look of the input inside an InputGroup, for controls that bring their own element */
 export const INPUT_GROUP_CONTROL =
-  'h-full w-full min-w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n500 disabled:cursor-not-allowed'
+  'h-full w-full min-w-0 flex-1 bg-transparent text-glaze-n900 outline-none placeholder:text-glaze-n600 disabled:cursor-not-allowed'
 
 export function InputGroupInput({
   className,

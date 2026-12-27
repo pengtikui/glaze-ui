@@ -128,7 +128,7 @@ export function CohortRetentionCard({
                   }
 
                   const clamped = Math.max(0, Math.min(100, value))
-                  const opacity = Math.round(12 + (clamped / 100) * 80)
+                  const opacity = Math.round(8 + (clamped / 100) * 44)
                   const formatted = Number.isInteger(clamped)
                     ? `${clamped}%`
                     : `${clamped.toFixed(1)}%`
@@ -138,11 +138,10 @@ export function CohortRetentionCard({
                       key={`${row.cohort}-${header}`}
                       className={cn(
                         'h-9 rounded-control px-2 text-center font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums',
-                        clamped >= 55 && 'text-glaze-on-accent',
                       )}
                       style={{
                         backgroundColor: alpha(accentColor, opacity),
-                        color: clamped >= 55 ? undefined : theme.ink,
+                        color: theme.ink,
                       }}
                     >
                       {formatted}

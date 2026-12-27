@@ -58,6 +58,7 @@ export function BarListCard({
               <span className="shrink-0 whitespace-nowrap" style={{ color: theme.soft }}>{item.value}</span>
             </span>
             <Progress
+              aria-label={item.label}
               value={item.percent}
               size="md"
             />

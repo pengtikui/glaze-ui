@@ -153,7 +153,7 @@ export function WorkspaceLeaveRequestBlock({
       {...props}
     >
       <Tile className="min-w-0 gap-6 p-6 lg:col-span-2">
-        <h3 className="m-0 text-lg font-semibold">{title}</h3>
+        <h2 className="m-0 text-lg font-semibold">{title}</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" role="radiogroup" aria-label="类型">
           {types.map((item) => (
             <button
@@ -226,7 +226,7 @@ export function WorkspaceLeaveRequestBlock({
       </Tile>
 
       <Tile className="min-w-0 gap-4 p-6">
-        <h3 className="m-0 text-lg font-semibold">记录</h3>
+        <h2 className="m-0 text-lg font-semibold">记录</h2>
         <ul className="m-0 flex list-none flex-col divide-y divide-glaze-n50 p-0">
           {records.map((record) => (
             <li key={record.id} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">

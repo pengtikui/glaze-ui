@@ -118,7 +118,7 @@ export function FactoryBoardPage() {
     calls.some((call) => call.station === station.id) ? 'coral' : station.cycle > TAKT ? 'peach' : 'aqua'
 
   return (
-    <div className="glaze-accent-sky glaze-on-dark flex min-h-screen flex-col bg-glaze-sky-dark text-glaze-n0">
+    <main className="glaze-accent-sky glaze-on-dark flex min-h-screen flex-col bg-glaze-sky-dark text-glaze-n0">
       <header className="flex flex-wrap items-start justify-between gap-x-12 gap-y-6 px-5 pt-6 sm:px-10 sm:pt-8">
         <div className="flex flex-col">
           <h1 className="m-0 text-2xl font-semibold text-glaze-sky-300 sm:text-3xl">总装二线 · 早班</h1>
@@ -164,7 +164,12 @@ export function FactoryBoardPage() {
         className="mt-8 flex flex-1 flex-col justify-end"
         style={{ backgroundColor: alpha('var(--glaze-n0)', 6) }}
       >
-        <div role="alert" className="flex flex-col">
+        <div role="alert" className="sr-only">
+          {calls.map((call) => (
+            <span key={call.station}>{STATIONS.find((station) => station.id === call.station)?.name} {call.reason} </span>
+          ))}
+        </div>
+        <div className="flex flex-col">
           {calls.map((call) => {
             const index = STATIONS.findIndex((station) => station.id === call.station)
             return (
@@ -173,7 +178,7 @@ export function FactoryBoardPage() {
                 <span className="text-3xl font-semibold tracking-tight sm:text-4xl">
                   {index + 1} 号 {STATIONS[index]!.name} {call.reason}
                 </span>
-                <span className="text-3xl font-bold tracking-tight sm:text-4xl">{elapsed(now - call.since)}</span>
+                <span role="timer" className="text-3xl font-bold tracking-tight sm:text-4xl">{elapsed(now - call.since)}</span>
                 <button
                   type="button"
                   onClick={() => toggleCall(call.station)}
@@ -203,7 +208,7 @@ export function FactoryBoardPage() {
                     key={station.id}
                     type="button"
                     aria-pressed={down}
-                    aria-label={`${station.name}，${down ? '已呼叫，点击恢复' : '点击呼叫'}`}
+                    aria-label={`${index + 1} ${station.name}，${down ? '已呼叫，点击恢复' : '点击呼叫'}`}
                     onClick={() => toggleCall(station.id)}
                     className="group flex cursor-pointer flex-col items-center rounded-tile outline-none focus-visible:ring-4 focus-visible:ring-glaze-accent-300"
                   >
@@ -309,6 +314,6 @@ export function FactoryBoardPage() {
           ))}
         </div>
       </section>
-    </div>
+    </main>
   )
 }

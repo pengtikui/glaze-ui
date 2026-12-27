@@ -148,7 +148,7 @@ export function PortfolioPage() {
   }
 
   return (
-    <div className="glaze-accent-periwinkle min-h-screen bg-glaze-periwinkle-300 text-glaze-periwinkle-900">
+    <main className="glaze-accent-periwinkle min-h-screen bg-glaze-periwinkle-300 text-glaze-periwinkle-900">
       <section className="flex min-h-svh flex-col justify-between gap-10 px-5 py-5 sm:px-10 sm:py-8">
         <header className="flex items-center justify-between gap-4">
           <span className="text-base font-semibold">沈野，平面设计师</span>
@@ -304,6 +304,6 @@ export function PortfolioPage() {
           </DialogBody>
         </DialogContent>
       </Dialog>
-    </div>
+    </main>
   )
 }

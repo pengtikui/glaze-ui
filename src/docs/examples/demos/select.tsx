@@ -47,7 +47,7 @@ function SelectHeroDemo() {
   return (
     <div className="w-full max-w-xs">
       <Select items={REGION_ITEMS} value={val} onValueChange={(v) => setVal(v ?? 'cn-sh')}>
-        <SelectTrigger>
+        <SelectTrigger aria-label="节点区域">
           <SelectValue placeholder="选择节点区域" />
         </SelectTrigger>
         <SelectContent>
@@ -74,7 +74,7 @@ function SelectSizesDemo() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-2.5">
       <Select items={REGION_ITEMS} defaultValue="cn-sh">
-        <SelectTrigger size="sm" surface="white">
+        <SelectTrigger aria-label="节点区域" size="sm" surface="white">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -86,7 +86,7 @@ function SelectSizesDemo() {
         </SelectContent>
       </Select>
       <Select items={REGION_ITEMS} defaultValue="ap-sg">
-        <SelectTrigger surface="white">
+        <SelectTrigger aria-label="节点区域" surface="white">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -106,7 +106,7 @@ function SelectControlledDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
       <Select items={ENV_ITEMS} value={env} onValueChange={(v) => v && setEnv(v)}>
-        <SelectTrigger>
+        <SelectTrigger aria-label="环境">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -143,7 +143,7 @@ function SelectCustomValueDemo() {
   return (
     <div className="w-full max-w-xs">
       <Select items={SERVICE_STATUS_OPTIONS} value={status} onValueChange={(v) => v && setStatus(v)}>
-        <SelectTrigger>
+        <SelectTrigger aria-label="状态">
           <SelectValue>
             {(val: string | null) => {
               const found = SERVICE_STATUS_OPTIONS.find((item) => item.value === val)
@@ -297,7 +297,7 @@ export function Example() {
   const [region, setRegion] = React.useState('cn-sh')
   return (
     <Select items={REGIONS} value={region} onValueChange={(v) => v && setRegion(v)}>
-      <SelectTrigger>
+      <SelectTrigger aria-label="节点区域">
         <SelectValue placeholder="选择节点区域" />
       </SelectTrigger>
       <SelectContent>
@@ -346,7 +346,7 @@ export function Example() {
   return (
     <div className="flex flex-col gap-2.5">
       <Select items={REGIONS} defaultValue="cn-sh">
-        <SelectTrigger size="sm" surface="white">
+        <SelectTrigger aria-label="节点区域" size="sm" surface="white">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -358,7 +358,7 @@ export function Example() {
         </SelectContent>
       </Select>
       <Select items={REGIONS} defaultValue="ap-sg">
-        <SelectTrigger surface="white">
+        <SelectTrigger aria-label="节点区域" surface="white">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -387,7 +387,7 @@ export function Example() {
               { value: 'archive', label: '冷归档对象存储' },
             ]}
           >
-            <SelectTrigger>
+            <SelectTrigger aria-label="存储类型">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -399,7 +399,7 @@ export function Example() {
             </SelectContent>
           </Select>
           <Select disabled defaultValue="locked" items={[{ value: 'locked', label: '默认集群' }]}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="集群">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -426,7 +426,7 @@ export function Example() {
           { value: 'ultra', label: '极速 RAID-10（售罄）' },
         ]}
       >
-        <SelectTrigger>
+        <SelectTrigger aria-label="存储类型">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -437,7 +437,7 @@ export function Example() {
         </SelectContent>
       </Select>
       <Select disabled defaultValue="locked" items={[{ value: 'locked', label: '默认集群' }]}>
-        <SelectTrigger>
+        <SelectTrigger aria-label="集群">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -472,7 +472,7 @@ export function Example() {
   return (
     <div className="flex flex-col gap-3">
       <Select items={ENVS} value={env} onValueChange={(v) => v && setEnv(v)}>
-        <SelectTrigger>
+        <SelectTrigger aria-label="环境">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -513,7 +513,7 @@ export function Example() {
   const [status, setStatus] = React.useState('normal')
   return (
     <Select items={OPTIONS} value={status} onValueChange={(v) => v && setStatus(v)}>
-      <SelectTrigger>
+      <SelectTrigger aria-label="状态">
         <SelectValue>
           {(val: string | null) => {
             const found = OPTIONS.find((item) => item.value === val)
