@@ -63,7 +63,8 @@ export function SegmentedControl<T extends string = string>({
           data-slot="segmented-control"
           data-size={size}
           className={cn(
-            'relative isolate inline-flex w-fit max-w-full flex-wrap items-center gap-y-1 rounded-tile p-1',
+            // Circular corners make one row a true pill; the capped radius keeps items inside when they wrap
+            'relative isolate inline-flex w-fit max-w-full flex-wrap items-center gap-y-1 rounded-tile [corner-shape:round]! p-1',
             dark ? 'glaze-on-dark bg-glaze-n0/12' : 'bg-glaze-n50',
             className,
           )}

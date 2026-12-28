@@ -18,7 +18,8 @@ export function TabsList({
     <BaseTabs.List
       data-slot="tabs-list"
       className={cn(
-        'relative isolate inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-tile bg-glaze-n50 p-1',
+        // Circular corners make one row a true pill; the capped radius keeps items inside when they wrap
+        'relative isolate inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-tile [corner-shape:round]! bg-glaze-n50 p-1',
         className,
       )}
       {...props}
