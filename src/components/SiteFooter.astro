@@ -1,0 +1,54 @@
+---
+import { GlazeLogo } from '@/docs/components/GlazeLogo'
+import { SITE_CONFIG } from '@/docs/data/site'
+import { localizePath, type Locale } from '@/docs/i18n'
+import { getUi } from '@/docs/i18n/ui'
+import { getTopNav } from '@/docs/lib/top-nav'
+
+/*
+ * Site footer as static HTML. Place it last inside a `min-h-screen` container: `sticky top-full`
+ * keeps it at the bottom of the window when the page is short.
+ */
+export interface Props {
+  locale: Locale
+  /** 404 only: a second language the page script can switch the links to (`data-alt-*`). */
+  altLocale?: Locale
+}
+
+const { locale, altLocale } = Astro.props
+const ui = getUi(locale)
+const pathname = Astro.url.pathname
+const nav = getTopNav(locale, pathname)
+const altNav = altLocale ? getTopNav(altLocale, pathname) : null
+const alt = (index: number) =>
+  altLocale && altNav
+    ? { 'data-alt-label': altNav[index].label, 'data-alt-href': localizePath(altNav[index].to, altLocale) }
+    : {}
+
+const externalLinks = [
+  { label: 'llms.txt', href: '/llms.txt' },
+  { label: 'GitHub', href: SITE_CONFIG.githubUrl },
+]
+const linkClass =
+  'glaze-focus rounded-thumb font-medium text-glaze-n700 no-underline transition-colors hover:text-glaze-n900'
+---
+
+<footer class="sticky top-full mx-auto w-full max-w-[1440px] px-4 sm:px-6">
+  <div class="flex flex-wrap items-center justify-between gap-4 border-t border-glaze-n100 py-7 text-sm text-glaze-n600">
+    <div class="flex items-center gap-2.5">
+      <GlazeLogo size={26} />
+      <span class="font-glaze-display font-semibold text-glaze-n900">Glaze UI</span>
+      <span aria-hidden="true" class="text-glaze-n500">·</span>
+      <span>MIT License</span>
+    </div>
+
+    <nav aria-label={ui.nav.footerAriaLabel} class="flex flex-wrap items-center gap-x-5 gap-y-2">
+      {nav.map((item, index) => (
+        <a href={localizePath(item.to, locale)} {...alt(index)} class={linkClass}>{item.label}</a>
+      ))}
+      {externalLinks.map((item) => (
+        <a href={item.href} target="_blank" rel="noopener noreferrer" class={linkClass}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</footer>

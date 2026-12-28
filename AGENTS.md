@@ -105,7 +105,7 @@ src/
   docs/examples/          组件示例（demos/）、卡片预览（card-previews/）；四张懒加载表由构建生成
   docs/islands/           各页面的 React Island
   docs/components/        文档站自用 React 组件（MiniThumb、ApiReference……）
-  components/*.astro      静态文档部件（顶栏 SiteHeader、代码块……）
+  components/*.astro      静态文档部件（顶栏 SiteHeader、页脚 SiteFooter、代码块……）
 ```
 
 ### 路径别名

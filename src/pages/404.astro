@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { LinkButton } from '@/docs/components/LinkButton'
+import SiteFooter from '@/components/SiteFooter.astro'
 import SiteHeader from '@/components/SiteHeader.astro'
 import { LOCALE_DETECT_EXPR } from '@/docs/i18n'
 
@@ -50,5 +51,6 @@ const NOT_FOUND_SCRIPT = `(function(){
       </div>
     </div>
   </main>
+  <SiteFooter locale="zh-CN" altLocale="en" />
   <script is:inline set:html={NOT_FOUND_SCRIPT} />
 </BaseLayout>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { CARD_SUMMARIES } from '@/docs/data/catalog'
+import SiteFooter from '@/components/SiteFooter.astro'
 import SiteHeader from '@/components/SiteHeader.astro'
 import { CardsIndexIsland } from '@/docs/islands/CardsIndexIsland'
 import { CardsIndexIslandEn } from '@/docs/islands/CardsIndexIslandEn'
@@ -26,4 +27,5 @@ const ui = getUi(locale)
   ) : (
     <CardsIndexIsland cards={CARD_SUMMARIES} client:load />
   )}
+  <SiteFooter locale={locale} />
 </BaseLayout>

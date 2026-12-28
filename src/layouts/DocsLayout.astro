@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import SiteFooter from '@/components/SiteFooter.astro'
 import SiteHeader from '@/components/SiteHeader.astro'
 import { COMPONENT_CATEGORIES, COMPONENTS_LIST, getComponentsByCategory } from '@/docs/data/catalog'
 import { DEFAULT_LOCALE, localizePath, type Locale } from '@/docs/i18n'
@@ -199,6 +200,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
         </aside>
       )}
     </div>
+    <SiteFooter locale={locale} />
   </div>
 
   <!--

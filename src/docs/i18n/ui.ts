@@ -22,6 +22,7 @@ export interface DocsUiMessages {
   }
   nav: {
     mainAriaLabel: string
+    footerAriaLabel: string
     openMenuAriaLabel: string
     drawerTitle: string
     docs: string
@@ -197,6 +198,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
     },
     nav: {
       mainAriaLabel: '主导航',
+      footerAriaLabel: '页脚导航',
       openMenuAriaLabel: '打开导航',
       drawerTitle: '导航',
       docs: '文档',
@@ -374,6 +376,7 @@ export const UI_MESSAGES: Record<Locale, DocsUiMessages> = {
     },
     nav: {
       mainAriaLabel: 'Main navigation',
+      footerAriaLabel: 'Footer',
       openMenuAriaLabel: 'Open navigation',
       drawerTitle: 'Navigation',
       docs: 'Docs',

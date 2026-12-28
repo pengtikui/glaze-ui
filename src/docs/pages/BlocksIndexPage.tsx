@@ -212,7 +212,7 @@ export function BlocksIndexPage({ blocks, previews }: BlocksIndexPageProps) {
   )
 
   return (
-    <div className="min-h-screen bg-glaze-canvas text-glaze-n900">
+    <div className="bg-glaze-canvas text-glaze-n900">
       <main className="mx-auto flex max-w-[1340px] flex-col gap-10 px-4 pt-9 pb-24 sm:px-6">
         <header className="flex flex-col gap-4">
           <div className="flex flex-wrap items-end justify-between gap-4">

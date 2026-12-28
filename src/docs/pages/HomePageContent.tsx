@@ -69,7 +69,6 @@ import {
   AiToolCallOutput,
 } from '@/components/ui/ai-tool-call'
 import { CliCommand } from '@/docs/components/CliCommand'
-import { GlazeLogo } from '@/docs/components/GlazeLogo'
 import { LinkButton } from '@/docs/components/LinkButton'
 import { MiniThumb } from '@/docs/components/MiniThumb'
 import {
@@ -349,7 +348,6 @@ const HOME_COPY_ZH = {
     tags: ['MIT 开源', '源码归你'],
     installation: '安装文档',
     forAi: '给 AI 用',
-    footerAria: '页脚导航',
   },
 }
 
@@ -478,7 +476,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       tags: ['MIT licensed', 'You own the code'],
       installation: 'Installation',
       forAi: 'For AI agents',
-      footerAria: 'Footer',
     },
   },
 }
@@ -1711,75 +1708,41 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
       </section>
 
       {/* ====================================================================
-          BAND 6: One-Line Start Banner & Minimal Footer
+          BAND 6: One-Line Start Banner
           ==================================================================== */}
-      <section className="flex flex-col gap-10">
-        <div className="grid grid-cols-1 items-center gap-8 rounded-tile glaze-on-dark bg-glaze-ink p-7 text-glaze-n0 sm:p-10 lg:grid-cols-12">
-          <div className="flex flex-col gap-4 lg:col-span-6">
-            <h2 className="m-0 font-glaze-display text-3xl leading-tight font-semibold tracking-tight text-glaze-n0">
-              {copy.banner.title}
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {copy.banner.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full bg-glaze-n0/15 px-3 py-1 text-xs font-medium text-glaze-n0/85"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3.5 lg:col-span-6">
-            <CliCommand command="shadcn@latest add @glaze/style" />
-            <div className="flex flex-wrap items-center gap-2.5">
-              <LinkButton
-                href={L('/docs/installation')}
-                variant="secondary"
-                className="bg-glaze-n0 hover:bg-glaze-n50"
+      <section className="grid grid-cols-1 items-center gap-8 rounded-tile glaze-on-dark bg-glaze-ink p-7 text-glaze-n0 sm:p-10 lg:grid-cols-12">
+        <div className="flex flex-col gap-4 lg:col-span-6">
+          <h2 className="m-0 font-glaze-display text-3xl leading-tight font-semibold tracking-tight text-glaze-n0">
+            {copy.banner.title}
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {copy.banner.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full bg-glaze-n0/15 px-3 py-1 text-xs font-medium text-glaze-n0/85"
               >
-                {copy.banner.installation}
-                <ArrowRightIcon size={14} weight="bold" />
-              </LinkButton>
-              <LinkButton href={L('/docs/ai-agent')} variant="dark-surface">
-                {copy.banner.forAi}
-              </LinkButton>
-            </div>
+                {tag}
+              </span>
+            ))}
           </div>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-glaze-n100 pt-7 text-sm text-glaze-n600">
-          <div className="flex items-center gap-2.5">
-            <GlazeLogo size={26} />
-            <span className="font-glaze-display font-semibold text-glaze-n900">Glaze UI</span>
-            <span className="text-glaze-n500">·</span>
-            <span>MIT License</span>
+        <div className="flex flex-col gap-3.5 lg:col-span-6">
+          <CliCommand command="shadcn@latest add @glaze/style" />
+          <div className="flex flex-wrap items-center gap-2.5">
+            <LinkButton
+              href={L('/docs/installation')}
+              variant="secondary"
+              className="bg-glaze-n0 hover:bg-glaze-n50"
+            >
+              {copy.banner.installation}
+              <ArrowRightIcon size={14} weight="bold" />
+            </LinkButton>
+            <LinkButton href={L('/docs/ai-agent')} variant="dark-surface">
+              {copy.banner.forAi}
+            </LinkButton>
           </div>
-
-          <nav className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label={copy.banner.footerAria}>
-            {[
-              { label: ui.nav.docs, href: L('/docs') },
-              { label: ui.nav.components, href: L('/docs/components') },
-              { label: ui.nav.icons, href: L('/icons') },
-              { label: ui.nav.cards, href: L('/cards') },
-              { label: ui.nav.blocks, href: L('/blocks') },
-              { label: ui.nav.pages, href: L('/pages') },
-              { label: 'llms.txt', href: '/llms.txt', external: true },
-              { label: 'GitHub', href: SITE_CONFIG.githubUrl, external: true },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noopener noreferrer' : undefined}
-                className="font-medium text-glaze-n700 no-underline transition-colors hover:text-glaze-n900"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </footer>
+        </div>
       </section>
     </main>
   )

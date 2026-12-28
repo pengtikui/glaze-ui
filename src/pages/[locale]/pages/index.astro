@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { PAGES_LIST } from '@/docs/data/catalog'
+import SiteFooter from '@/components/SiteFooter.astro'
 import SiteHeader from '@/components/SiteHeader.astro'
 import { PagesIndexIsland } from '@/docs/islands/PagesIndexIsland'
 import { LOCALES, localizePath, type Locale } from '@/docs/i18n'
@@ -21,4 +22,5 @@ const ui = getUi(locale)
 >
   <SiteHeader locale={locale} pathname={localizePath('/pages', locale)} />
   <PagesIndexIsland pages={PAGES_LIST} locale={locale} client:load />
+  <SiteFooter locale={locale} />
 </BaseLayout>

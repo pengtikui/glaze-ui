@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { BLOCK_SUMMARIES } from '@/docs/data/catalog'
+import SiteFooter from '@/components/SiteFooter.astro'
 import SiteHeader from '@/components/SiteHeader.astro'
 import { BlocksIndexIsland } from '@/docs/islands/BlocksIndexIsland'
 import { BlocksIndexIslandEn } from '@/docs/islands/BlocksIndexIslandEn'
@@ -26,4 +27,5 @@ const ui = getUi(locale)
   ) : (
     <BlocksIndexIsland blocks={BLOCK_SUMMARIES} client:load />
   )}
+  <SiteFooter locale={locale} />
 </BaseLayout>

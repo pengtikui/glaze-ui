@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { BLOCK_SUMMARIES, CATALOG_COUNTS, PAGES_LIST } from '@/docs/data/catalog'
+import SiteFooter from '@/components/SiteFooter.astro'
 import SiteHeader from '@/components/SiteHeader.astro'
 import { HomeBentoIsland } from '@/docs/islands/HomeBentoIsland'
 import { HomeBentoIslandEn } from '@/docs/islands/HomeBentoIslandEn'
@@ -43,5 +44,6 @@ const featuredBlocks = FEATURED_BLOCK_SLUGS.flatMap(
         client:idle={{ timeout: 500 }}
       />
     )}
+    <SiteFooter locale={locale} />
   </div>
 </BaseLayout>
