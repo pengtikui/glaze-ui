@@ -1,0 +1,33 @@
+{
+  "slug": "exhibition",
+  "exportName": "ExhibitionPage",
+  "index": "55",
+  "title": {
+    "zh": "线上展览",
+    "en": "Online Exhibition"
+  },
+  "badge": "ROOM.VIEW",
+  "tone": "rose",
+  "colorMode": "expressive",
+  "palette": "pastel-bento",
+  "category": "site",
+  "fullBleed": true,
+  "description": {
+    "zh": "按展厅看作品，再订门票。",
+    "en": "See the works room by room, then book tickets."
+  },
+  "highlights": [
+    {
+      "zh": "三个展厅，每件作品一张卡片",
+      "en": "Three rooms, with a card for every work"
+    },
+    {
+      "zh": "点开作品看大图和说明，方向键换下一件",
+      "en": "Open a work for a large view and its notes; arrow keys move on"
+    },
+    {
+      "zh": "开放时间、地址和门票",
+      "en": "Opening hours, address, and tickets"
+    }
+  ]
+}

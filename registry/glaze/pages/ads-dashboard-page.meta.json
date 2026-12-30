@@ -1,0 +1,33 @@
+{
+  "slug": "ads-dashboard",
+  "exportName": "AdsDashboardPage",
+  "index": "59",
+  "title": {
+    "zh": "广告投放",
+    "en": "Ads Dashboard"
+  },
+  "badge": "ADS.DESK",
+  "tone": "sky",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "dashboard",
+  "fullBleed": true,
+  "description": {
+    "zh": "投放计划的花费、时段和素材。",
+    "en": "Spend, hours and creatives of ad campaigns."
+  },
+  "highlights": [
+    {
+      "zh": "表格里直接改预算和启停",
+      "en": "Edit budgets and pause in the table"
+    },
+    {
+      "zh": "选中多个计划对比曲线",
+      "en": "Compare the curves of selected campaigns"
+    },
+    {
+      "zh": "停掉成本高的时段，算出省多少",
+      "en": "Switch off costly hours and see what you save"
+    }
+  ]
+}

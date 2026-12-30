@@ -1,0 +1,33 @@
+{
+  "slug": "kitchen-display",
+  "exportName": "KitchenDisplayPage",
+  "index": "46",
+  "title": {
+    "zh": "后厨出餐",
+    "en": "Kitchen Display"
+  },
+  "badge": "KDS.LINE",
+  "tone": "sky",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "commerce",
+  "fullBleed": true,
+  "description": {
+    "zh": "后厨屏幕上的待出订单，超时变色。",
+    "en": "Open orders on a kitchen screen; late ones change color."
+  },
+  "highlights": [
+    {
+      "zh": "每单显示离超时还有多久",
+      "en": "Each order shows how close it is to being late"
+    },
+    {
+      "zh": "菜品逐道勾选，整单一键出餐",
+      "en": "Check dishes off one by one, or serve the whole order"
+    },
+    {
+      "zh": "同款菜品合并计数",
+      "en": "The same dish counted across orders"
+    }
+  ]
+}

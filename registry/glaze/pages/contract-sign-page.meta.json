@@ -1,0 +1,33 @@
+{
+  "slug": "contract-sign",
+  "exportName": "ContractSignPage",
+  "index": "52",
+  "title": {
+    "zh": "合同签署",
+    "en": "Contract Signing"
+  },
+  "badge": "SIGN.DOC",
+  "tone": "sky",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "app",
+  "fullBleed": true,
+  "description": {
+    "zh": "合同原文与待填、待签位置。",
+    "en": "The contract with the spots left to fill in and sign."
+  },
+  "highlights": [
+    {
+      "zh": "逐个跳到待填的位置",
+      "en": "Jump from one open field to the next"
+    },
+    {
+      "zh": "手写或输入签名",
+      "en": "Draw or type a signature"
+    },
+    {
+      "zh": "签署进度与留痕",
+      "en": "Signing progress and history"
+    }
+  ]
+}

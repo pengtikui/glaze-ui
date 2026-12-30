@@ -1,0 +1,33 @@
+{
+  "slug": "code-review",
+  "exportName": "CodeReviewPage",
+  "index": "53",
+  "title": {
+    "zh": "代码审查",
+    "en": "Code Review"
+  },
+  "badge": "DIFF.INLINE",
+  "tone": "periwinkle",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "ops",
+  "fullBleed": true,
+  "description": {
+    "zh": "文件树、代码差异与行内评论。",
+    "en": "File tree, diffs, and comments on the line."
+  },
+  "highlights": [
+    {
+      "zh": "统一与左右对照两种差异",
+      "en": "Unified or side-by-side diffs"
+    },
+    {
+      "zh": "点行号写评论",
+      "en": "Click a line number to comment"
+    },
+    {
+      "zh": "看过的文件自动折叠",
+      "en": "Viewed files fold away"
+    }
+  ]
+}

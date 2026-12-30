@@ -21404,6 +21404,781 @@
       ]
     },
     {
+      "name": "page-video-meeting",
+      "type": "registry:block",
+      "title": "Page 42 · Video Meeting",
+      "description": "A call with a video grid, screen sharing, and live captions.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/bar-chart",
+        "@glaze/button",
+        "@glaze/count-badge",
+        "@glaze/input",
+        "@glaze/item-icon",
+        "@glaze/popover",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tabs",
+        "@glaze/tile",
+        "@glaze/tokens",
+        "@glaze/toolbar",
+        "@glaze/tooltip"
+      ],
+      "categories": [
+        "pages",
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/video-meeting-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/video-meeting-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-video-editor",
+      "type": "registry:block",
+      "title": "Page 43 · Video Editor",
+      "description": "A preview window over a multi-track timeline.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/item-icon",
+        "@glaze/key-value-list",
+        "@glaze/meter",
+        "@glaze/number-field",
+        "@glaze/scenes",
+        "@glaze/scrub-slider",
+        "@glaze/segmented-control",
+        "@glaze/slider",
+        "@glaze/style",
+        "@glaze/tabs",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/tokens",
+        "@glaze/toolbar",
+        "@glaze/tooltip"
+      ],
+      "categories": [
+        "pages",
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/video-editor-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/video-editor-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-weather",
+      "type": "registry:block",
+      "title": "Page 44 · Weather",
+      "description": "A sky that changes through the day, with an hourly curve and a seven-day forecast.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/air-quality-card",
+        "@glaze/button",
+        "@glaze/moon-phase-card",
+        "@glaze/segmented-control",
+        "@glaze/slider",
+        "@glaze/style",
+        "@glaze/sun-path-card",
+        "@glaze/theme",
+        "@glaze/tile",
+        "@glaze/tokens",
+        "@glaze/wind-compass-card"
+      ],
+      "categories": [
+        "pages",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/weather-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/weather-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-cinema-tickets",
+      "type": "registry:block",
+      "title": "Page 45 · Cinema Tickets",
+      "description": "From showtime and seats to the ticket code.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/event-ticket-card",
+        "@glaze/motion",
+        "@glaze/rolling-number",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tile",
+        "@glaze/toggle-group",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/cinema-tickets-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/cinema-tickets-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-kitchen-display",
+      "type": "registry:block",
+      "title": "Page 46 · Kitchen Display",
+      "description": "Open orders on a kitchen screen; late ones change color.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/alert",
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/empty-state",
+        "@glaze/hue-tag",
+        "@glaze/item-icon",
+        "@glaze/progress",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toggle",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/kitchen-display-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/kitchen-display-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-patient-chart",
+      "type": "registry:block",
+      "title": "Page 47 · Patient Chart",
+      "description": "Visits, medication, and lab results on one time axis.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/line-chart",
+        "@glaze/scroll-area",
+        "@glaze/segmented-control",
+        "@glaze/slider",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/timeline"
+      ],
+      "categories": [
+        "pages",
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/patient-chart-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/patient-chart-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-warehouse-picking",
+      "type": "registry:block",
+      "title": "Page 48 · Warehouse Picking",
+      "description": "Pick an order along its route and confirm each item by scan.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/alert",
+        "@glaze/barcode",
+        "@glaze/button",
+        "@glaze/feature-icon",
+        "@glaze/key-value-list",
+        "@glaze/number-field",
+        "@glaze/progress",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "pages",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/warehouse-picking-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/warehouse-picking-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-year-review",
+      "type": "registry:block",
+      "title": "Page 49 · Year in Review",
+      "description": "A year of reading in days, books, and hours.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/bar-trend-card",
+        "@glaze/book-quote-card",
+        "@glaze/button",
+        "@glaze/dialog",
+        "@glaze/donut-chart-card",
+        "@glaze/hero-metric-card",
+        "@glaze/motion",
+        "@glaze/ring-card",
+        "@glaze/streak-card",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens",
+        "@glaze/year-pixels-card"
+      ],
+      "categories": [
+        "pages",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/year-review-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/year-review-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-match-center",
+      "type": "registry:block",
+      "title": "Page 50 · Match Center",
+      "description": "Knockout bracket, scores, and match stats.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/feature-icon",
+        "@glaze/meter",
+        "@glaze/poll-card",
+        "@glaze/scoreboard-card",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/tile",
+        "@glaze/timeline",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/match-center-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/match-center-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-cook-mode",
+      "type": "registry:block",
+      "title": "Page 51 · Cooking Mode",
+      "description": "Check off ingredients, then cook step by step with timers.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/number-field",
+        "@glaze/progress",
+        "@glaze/scenes",
+        "@glaze/stepper",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/cook-mode-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/cook-mode-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-contract-sign",
+      "type": "registry:block",
+      "title": "Page 52 · Contract Signing",
+      "description": "The contract with the spots left to fill in and sign.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "date-fns",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/date-picker",
+        "@glaze/dialog",
+        "@glaze/field",
+        "@glaze/input",
+        "@glaze/progress",
+        "@glaze/scroll-area",
+        "@glaze/segmented-control",
+        "@glaze/stepper",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tile",
+        "@glaze/timeline"
+      ],
+      "categories": [
+        "pages",
+        "app"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/contract-sign-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/contract-sign-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-code-review",
+      "type": "registry:block",
+      "title": "Page 53 · Code Review",
+      "description": "File tree, diffs, and comments on the line.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/count-badge",
+        "@glaze/hue-tag",
+        "@glaze/kbd",
+        "@glaze/popover",
+        "@glaze/progress",
+        "@glaze/radio",
+        "@glaze/radio-group",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/tokens",
+        "@glaze/tree-view"
+      ],
+      "categories": [
+        "pages",
+        "ops"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/code-review-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/code-review-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-presenter-view",
+      "type": "registry:block",
+      "title": "Page 54 · Presenter View",
+      "description": "Current slide, next slide, notes, and a timer.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/scenes",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toggle",
+        "@glaze/tokens",
+        "@glaze/tooltip"
+      ],
+      "categories": [
+        "pages",
+        "workspace"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/presenter-view-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/presenter-view-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-exhibition",
+      "type": "registry:block",
+      "title": "Page 55 · Online Exhibition",
+      "description": "See the works room by room, then book tickets.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/dialog",
+        "@glaze/key-value-list",
+        "@glaze/number-field",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/tabs",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "site"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/exhibition-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/exhibition-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-diary",
+      "type": "registry:block",
+      "title": "Page 56 · Diary",
+      "description": "Words, mood, photos, and voice for every day.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "kubai-icons-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/controllable",
+        "@glaze/date-picker",
+        "@glaze/feature-icon",
+        "@glaze/input",
+        "@glaze/popover",
+        "@glaze/scenes",
+        "@glaze/style",
+        "@glaze/textarea",
+        "@glaze/tile",
+        "@glaze/toggle",
+        "@glaze/toggle-group",
+        "@glaze/tokens",
+        "@glaze/voice-memo-card"
+      ],
+      "categories": [
+        "pages",
+        "life"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/diary-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/diary-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-auction",
+      "type": "registry:block",
+      "title": "Page 57 · Live Auction",
+      "description": "Live bids and a countdown on a single lot.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@glaze/area-chart",
+        "@glaze/button",
+        "@glaze/hold-button",
+        "@glaze/key-value-list",
+        "@glaze/number-field",
+        "@glaze/progress",
+        "@glaze/rolling-number",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/auction-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/auction-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-store-dashboard",
+      "type": "registry:block",
+      "title": "Page 58 · Store Dashboard",
+      "description": "The home page of a small stationery shop.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/inline-edit",
+        "@glaze/input",
+        "@glaze/line-chart",
+        "@glaze/meter",
+        "@glaze/segmented-control",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tabs",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "dashboard"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/store-dashboard-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/store-dashboard-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-ads-dashboard",
+      "type": "registry:block",
+      "title": "Page 59 · Ads Dashboard",
+      "description": "Spend, hours and creatives of ad campaigns.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/action-bar",
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/inline-edit",
+        "@glaze/input",
+        "@glaze/kbd",
+        "@glaze/key-value-list",
+        "@glaze/line-chart",
+        "@glaze/menu",
+        "@glaze/meter",
+        "@glaze/scenes",
+        "@glaze/segmented-control",
+        "@glaze/select",
+        "@glaze/spark-chart",
+        "@glaze/style",
+        "@glaze/switch",
+        "@glaze/table",
+        "@glaze/tabs",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "dashboard"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/ads-dashboard-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/ads-dashboard-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-hotel-dashboard",
+      "type": "registry:block",
+      "title": "Page 60 · Hotel Dashboard",
+      "description": "A board of rooms by date.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/drawer",
+        "@glaze/field",
+        "@glaze/input",
+        "@glaze/key-value-list",
+        "@glaze/meter",
+        "@glaze/number-field",
+        "@glaze/select",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tabs",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "dashboard"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/hotel-dashboard-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/hotel-dashboard-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-gym-dashboard",
+      "type": "registry:block",
+      "title": "Page 61 · Gym Dashboard",
+      "description": "Today at a gym: visitors, classes, and coaches.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/composed-chart",
+        "@glaze/dialog",
+        "@glaze/hue-tag",
+        "@glaze/input",
+        "@glaze/meter",
+        "@glaze/rolling-number",
+        "@glaze/segmented-control",
+        "@glaze/select",
+        "@glaze/status-pill",
+        "@glaze/style",
+        "@glaze/tabs",
+        "@glaze/tile",
+        "@glaze/toast",
+        "@glaze/toggle-group",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "dashboard"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/gym-dashboard-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/gym-dashboard-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-morning-brief",
+      "type": "registry:block",
+      "title": "Page 62 · Morning Brief",
+      "description": "The daily brief of a small bakery chain.",
+      "dependencies": [
+        "kubai-icons-react"
+      ],
+      "registryDependencies": [
+        "@glaze/bar-chart",
+        "@glaze/button",
+        "@glaze/copy-button",
+        "@glaze/feature-icon",
+        "@glaze/key-value-list",
+        "@glaze/meter",
+        "@glaze/popover",
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "pages",
+        "dashboard"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/pages/morning-brief-page.tsx",
+          "type": "registry:page",
+          "target": "components/pages/morning-brief-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "check",
       "type": "registry:file",
       "title": "Glaze Code Check",

@@ -1,0 +1,33 @@
+{
+  "slug": "cinema-tickets",
+  "exportName": "CinemaTicketsPage",
+  "index": "45",
+  "title": {
+    "zh": "影院选座",
+    "en": "Cinema Tickets"
+  },
+  "badge": "SEAT.PICK",
+  "tone": "coral",
+  "colorMode": "expressive",
+  "palette": "warm-editorial",
+  "category": "commerce",
+  "fullBleed": true,
+  "description": {
+    "zh": "选场次、选座到取票码。",
+    "en": "From showtime and seats to the ticket code."
+  },
+  "highlights": [
+    {
+      "zh": "座位图按价格分区",
+      "en": "Seat map split into price zones"
+    },
+    {
+      "zh": "一键选出连座",
+      "en": "Pick seats together in one press"
+    },
+    {
+      "zh": "付款后出现电影票和取票码",
+      "en": "A ticket with its pickup code after payment"
+    }
+  ]
+}

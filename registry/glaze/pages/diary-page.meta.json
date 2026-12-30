@@ -1,0 +1,33 @@
+{
+  "slug": "diary",
+  "exportName": "DiaryPage",
+  "index": "56",
+  "title": {
+    "zh": "日记",
+    "en": "Diary"
+  },
+  "badge": "DIARY.DAY",
+  "tone": "lemon",
+  "colorMode": "expressive",
+  "palette": "warm-editorial",
+  "category": "life",
+  "fullBleed": true,
+  "description": {
+    "zh": "每天的文字、心情、照片和语音。",
+    "en": "Words, mood, photos, and voice for every day."
+  },
+  "highlights": [
+    {
+      "zh": "文字、照片与语音放在同一天",
+      "en": "Words, photos, and voice kept by day"
+    },
+    {
+      "zh": "年历按心情上色",
+      "en": "A year calendar colored by mood"
+    },
+    {
+      "zh": "往年今日",
+      "en": "The same day in earlier years"
+    }
+  ]
+}

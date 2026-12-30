@@ -1,6 +1,6 @@
 # Glaze shadcn Registry 发布指南
 
-Glaze 完全遵循 [shadcn/ui Custom Registry](https://ui.shadcn.com/docs/registry) 规范，所有组件、设计 Token、242 张业务卡片、90 个区块 与 41 个完整页面均编译为静态 JSON 文件输出到 `public/r/`。
+Glaze 完全遵循 [shadcn/ui Custom Registry](https://ui.shadcn.com/docs/registry) 规范，所有组件、设计 Token、242 张业务卡片、90 个区块 与 62 个完整页面均编译为静态 JSON 文件输出到 `public/r/`。
 
 ---
 
@@ -17,7 +17,7 @@ Glaze 完全遵循 [shadcn/ui Custom Registry](https://ui.shadcn.com/docs/regist
   - 144 个 `registry:ui`：`button.json`、`calendar.json`、`data-table.json`、`resizable.json` 等
   - 242 个 `registry:component`：`status-card.json`、`date-range-card.json`、`split-compare-card.json` 等（安装至 `components/cards/`）
   - 90 个 `registry:block`：`auth-login-block.json`、`data-management-block.json`、`calendar-booking-block.json` 等（安装至 `components/blocks/`）
-  - 41 个 `registry:block` 整页示例：`page-mail-desk.json` ~ `page-wealth-dashboard.json`（安装至 `components/pages/`）
+  - 62 个 `registry:block` 整页示例：`page-mail-desk.json` ~ `page-wealth-dashboard.json`（安装至 `components/pages/`）
   - 每个组件另有一个 `<slug>-demo.json`：它的全部示例，每个示例一个文件（安装至 `components/examples/<slug>/`）
   - `check.json`、`agent-rules.json`（`registry:file`）：装进用户项目的检查脚本 `scripts/glaze-check.mjs` 和给编码 Agent 的规则文件 `GLAZE.md`
 

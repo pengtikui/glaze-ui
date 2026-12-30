@@ -1,0 +1,33 @@
+{
+  "slug": "store-dashboard",
+  "exportName": "StoreDashboardPage",
+  "index": "58",
+  "title": {
+    "zh": "店铺后台",
+    "en": "Store Dashboard"
+  },
+  "badge": "SHOP.DESK",
+  "tone": "lilac",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "dashboard",
+  "fullBleed": false,
+  "description": {
+    "zh": "文具小店的经营首页。",
+    "en": "The home page of a small stationery shop."
+  },
+  "highlights": [
+    {
+      "zh": "点指标切换主图",
+      "en": "Pick a figure to change the chart"
+    },
+    {
+      "zh": "订单、商品、顾客分页",
+      "en": "Pages for orders, products, and customers"
+    },
+    {
+      "zh": "待办直接处理",
+      "en": "Clear to-dos in place"
+    }
+  ]
+}

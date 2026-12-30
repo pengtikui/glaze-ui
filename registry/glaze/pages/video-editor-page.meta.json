@@ -1,0 +1,33 @@
+{
+  "slug": "video-editor",
+  "exportName": "VideoEditorPage",
+  "index": "43",
+  "title": {
+    "zh": "视频剪辑",
+    "en": "Video Editor"
+  },
+  "badge": "CUT.TIMELINE",
+  "tone": "periwinkle",
+  "colorMode": "harmonious",
+  "palette": "mineral-cool",
+  "category": "app",
+  "fullBleed": true,
+  "description": {
+    "zh": "预览窗口与多轨时间轴。",
+    "en": "A preview window over a multi-track timeline."
+  },
+  "highlights": [
+    {
+      "zh": "片段可拖动、裁切、分割",
+      "en": "Move, trim, and split clips"
+    },
+    {
+      "zh": "字幕、画面、音乐分轨",
+      "en": "Separate tracks for titles, video, and music"
+    },
+    {
+      "zh": "时间轴缩放与撤销",
+      "en": "Timeline zoom and undo"
+    }
+  ]
+}

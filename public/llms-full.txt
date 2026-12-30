@@ -75,7 +75,7 @@ npx shadcn@latest add @glaze/status-card @glaze/area-trend-card @glaze/data-tabl
 # Install reusable composite Blocks (90 available)
 npx shadcn@latest add @glaze/auth-login-block @glaze/data-management-block @glaze/calendar-booking-block
 
-# Install a complete application Page (41 available)
+# Install a complete application Page (62 available)
 npx shadcn@latest add @glaze/page-mail-desk
 ```
 
@@ -109,7 +109,7 @@ This adds `GLAZE.md` (lookup order, rules, links) and `scripts/glaze-check.mjs` 
 
 ## Four-Layer Architecture & Top-Down Lookup Protocol
 Before writing any custom UI, check existing Glaze assets in **top-down order** using [the compact catalog](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md):
-1. **Pages** (`@/components/pages/*`, URL `/pages`): 41 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
+1. **Pages** (`@/components/pages/*`, URL `/pages`): 62 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
 2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 90 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
 3. **Cards** (`@/components/cards/*`, URL `/cards`): 242 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
 4. **UI Components** (`@/components/ui/*`): 144 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
@@ -295,9 +295,9 @@ export function DailyDashboard() {
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **41 Pages**, **90 Blocks**, **242 Cards**, and **144 UI Components**. Always check [/llms/catalog-compact.md](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **62 Pages**, **90 Blocks**, **242 Cards**, and **144 UI Components**. Always check [/llms/catalog-compact.md](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md) in this order before writing custom markup:
 
-1. **Full Page?** Check the 41 Pages first for reference layouts, navigation shells, and palette recipes.
+1. **Full Page?** Check the 62 Pages first for reference layouts, navigation shells, and palette recipes.
 2. **Business Section / Workflow?** Check the 90 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
 3. **Bento Card / Widget?** Check the 242 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
 4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 144 UI primitives.
@@ -613,7 +613,7 @@ Rules that need judgment (which component to pick, card colors, copy) are in [Fo
 
 ---
 
-# Glaze 41 Full Application Pages
+# Glaze 62 Full Application Pages
 
 Whole screens. A page is a template: install it, then edit the file. The export name links to the page's own page: what it is built from and how to use it.
 
@@ -660,6 +660,27 @@ Whole screens. A page is a template: install it, then edit the file. The export 
 | 39 | Factory Wall Board ([`FactoryBoardPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/factory-board.md)) | ops | harmonious / `mineral-cool` | `/view/pages/factory-board` | `npx shadcn@latest add @glaze/page-factory-board` | A wall display beside the line: output, stations, and help calls. |
 | 40 | Learning Path ([`LearningPathPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/learning-path.md)) | life | expressive / `pastel-bento` | `/view/pages/learning-path` | `npx shadcn@latest add @glaze/page-learning-path` | A language course you follow lesson by lesson along a trail. |
 | 41 | Delivery Dispatch ([`DispatchMapPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/dispatch-map.md)) | ops | harmonious / `mineral-cool` | `/view/pages/dispatch-map` | `npx shadcn@latest add @glaze/page-dispatch-map` | A full-screen map for tracking couriers and assigning orders. |
+| 42 | Video Meeting ([`VideoMeetingPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/video-meeting.md)) | app | expressive / `pastel-bento` | `/view/pages/video-meeting` | `npx shadcn@latest add @glaze/page-video-meeting` | A call with a video grid, screen sharing, and live captions. |
+| 43 | Video Editor ([`VideoEditorPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/video-editor.md)) | app | harmonious / `mineral-cool` | `/view/pages/video-editor` | `npx shadcn@latest add @glaze/page-video-editor` | A preview window over a multi-track timeline. |
+| 44 | Weather ([`WeatherPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/weather.md)) | life | expressive / `pastel-bento` | `/view/pages/weather` | `npx shadcn@latest add @glaze/page-weather` | A sky that changes through the day, with an hourly curve and a seven-day forecast. |
+| 45 | Cinema Tickets ([`CinemaTicketsPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/cinema-tickets.md)) | commerce | expressive / `warm-editorial` | `/view/pages/cinema-tickets` | `npx shadcn@latest add @glaze/page-cinema-tickets` | From showtime and seats to the ticket code. |
+| 46 | Kitchen Display ([`KitchenDisplayPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/kitchen-display.md)) | commerce | restrained / `monochrome-pro` | `/view/pages/kitchen-display` | `npx shadcn@latest add @glaze/page-kitchen-display` | Open orders on a kitchen screen; late ones change color. |
+| 47 | Patient Chart ([`PatientChartPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/patient-chart.md)) | app | restrained / `monochrome-pro` | `/view/pages/patient-chart` | `npx shadcn@latest add @glaze/page-patient-chart` | Visits, medication, and lab results on one time axis. |
+| 48 | Warehouse Picking ([`WarehousePickingPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/warehouse-picking.md)) | commerce | restrained / `monochrome-pro` | `/view/pages/warehouse-picking` | `npx shadcn@latest add @glaze/page-warehouse-picking` | Pick an order along its route and confirm each item by scan. |
+| 49 | Year in Review ([`YearReviewPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/year-review.md)) | life | expressive / `pastel-bento` | `/view/pages/year-review` | `npx shadcn@latest add @glaze/page-year-review` | A year of reading in days, books, and hours. |
+| 50 | Match Center ([`MatchCenterPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/match-center.md)) | life | expressive / `botanical` | `/view/pages/match-center` | `npx shadcn@latest add @glaze/page-match-center` | Knockout bracket, scores, and match stats. |
+| 51 | Cooking Mode ([`CookModePage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/cook-mode.md)) | life | expressive / `warm-editorial` | `/view/pages/cook-mode` | `npx shadcn@latest add @glaze/page-cook-mode` | Check off ingredients, then cook step by step with timers. |
+| 52 | Contract Signing ([`ContractSignPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/contract-sign.md)) | app | restrained / `monochrome-pro` | `/view/pages/contract-sign` | `npx shadcn@latest add @glaze/page-contract-sign` | The contract with the spots left to fill in and sign. |
+| 53 | Code Review ([`CodeReviewPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/code-review.md)) | ops | restrained / `monochrome-pro` | `/view/pages/code-review` | `npx shadcn@latest add @glaze/page-code-review` | File tree, diffs, and comments on the line. |
+| 54 | Presenter View ([`PresenterViewPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/presenter-view.md)) | workspace | harmonious / `mineral-cool` | `/view/pages/presenter-view` | `npx shadcn@latest add @glaze/page-presenter-view` | Current slide, next slide, notes, and a timer. |
+| 55 | Online Exhibition ([`ExhibitionPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/exhibition.md)) | site | expressive / `pastel-bento` | `/view/pages/exhibition` | `npx shadcn@latest add @glaze/page-exhibition` | See the works room by room, then book tickets. |
+| 56 | Diary ([`DiaryPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/diary.md)) | life | expressive / `warm-editorial` | `/view/pages/diary` | `npx shadcn@latest add @glaze/page-diary` | Words, mood, photos, and voice for every day. |
+| 57 | Live Auction ([`AuctionPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/auction.md)) | commerce | harmonious / `mineral-cool` | `/view/pages/auction` | `npx shadcn@latest add @glaze/page-auction` | Live bids and a countdown on a single lot. |
+| 58 | Store Dashboard ([`StoreDashboardPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/store-dashboard.md)) | dashboard | restrained / `monochrome-pro` | `/view/pages/store-dashboard` | `npx shadcn@latest add @glaze/page-store-dashboard` | The home page of a small stationery shop. |
+| 59 | Ads Dashboard ([`AdsDashboardPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/ads-dashboard.md)) | dashboard | restrained / `monochrome-pro` | `/view/pages/ads-dashboard` | `npx shadcn@latest add @glaze/page-ads-dashboard` | Spend, hours and creatives of ad campaigns. |
+| 60 | Hotel Dashboard ([`HotelDashboardPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/hotel-dashboard.md)) | dashboard | harmonious / `mineral-cool` | `/view/pages/hotel-dashboard` | `npx shadcn@latest add @glaze/page-hotel-dashboard` | A board of rooms by date. |
+| 61 | Gym Dashboard ([`GymDashboardPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/gym-dashboard.md)) | dashboard | expressive / `pastel-bento` | `/view/pages/gym-dashboard` | `npx shadcn@latest add @glaze/page-gym-dashboard` | Today at a gym: visitors, classes, and coaches. |
+| 62 | Morning Brief ([`MorningBriefPage`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/morning-brief.md)) | dashboard | expressive / `pastel-bento` | `/view/pages/morning-brief` | `npx shadcn@latest add @glaze/page-morning-brief` | The daily brief of a small bakery chain. |
 
 ---
 

@@ -1,0 +1,33 @@
+{
+  "slug": "warehouse-picking",
+  "exportName": "WarehousePickingPage",
+  "index": "48",
+  "title": {
+    "zh": "仓库拣货",
+    "en": "Warehouse Picking"
+  },
+  "badge": "PICK.SCAN",
+  "tone": "lemon",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "commerce",
+  "fullBleed": true,
+  "description": {
+    "zh": "按路线逐件拣货，扫码确认。",
+    "en": "Pick an order along its route and confirm each item by scan."
+  },
+  "highlights": [
+    {
+      "zh": "大字库位与路线图",
+      "en": "Large bin codes with a route map"
+    },
+    {
+      "zh": "扫码或手动确认数量",
+      "en": "Confirm by scan or by hand"
+    },
+    {
+      "zh": "缺货登记后继续下一件",
+      "en": "Report a shortage and move on"
+    }
+  ]
+}

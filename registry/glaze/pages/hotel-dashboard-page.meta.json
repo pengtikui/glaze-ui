@@ -1,0 +1,33 @@
+{
+  "slug": "hotel-dashboard",
+  "exportName": "HotelDashboardPage",
+  "index": "60",
+  "title": {
+    "zh": "酒店前台",
+    "en": "Hotel Dashboard"
+  },
+  "badge": "ROOM.DESK",
+  "tone": "aqua",
+  "colorMode": "harmonious",
+  "palette": "mineral-cool",
+  "category": "dashboard",
+  "fullBleed": true,
+  "description": {
+    "zh": "房间与日期交叉的房态图。",
+    "en": "A board of rooms by date."
+  },
+  "highlights": [
+    {
+      "zh": "拖动订单换房",
+      "en": "Drag a booking to another room"
+    },
+    {
+      "zh": "今日到店与离店",
+      "en": "Arrivals and departures today"
+    },
+    {
+      "zh": "客房清洁进度",
+      "en": "Housekeeping progress"
+    }
+  ]
+}

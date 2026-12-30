@@ -1,0 +1,33 @@
+{
+  "slug": "match-center",
+  "exportName": "MatchCenterPage",
+  "index": "50",
+  "title": {
+    "zh": "赛事中心",
+    "en": "Match Center"
+  },
+  "badge": "CUP.BRACKET",
+  "tone": "mint",
+  "colorMode": "expressive",
+  "palette": "botanical",
+  "category": "life",
+  "fullBleed": true,
+  "description": {
+    "zh": "淘汰赛对阵、比分与单场数据。",
+    "en": "Knockout bracket, scores, and match stats."
+  },
+  "highlights": [
+    {
+      "zh": "横向对阵图，点队伍看晋级路线",
+      "en": "Pick a team to trace its way through the bracket"
+    },
+    {
+      "zh": "单场时间线与数据对比",
+      "en": "Match timeline and head-to-head stats"
+    },
+    {
+      "zh": "竞猜后填入下一轮",
+      "en": "Predictions carry into the next round"
+    }
+  ]
+}

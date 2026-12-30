@@ -1,0 +1,33 @@
+{
+  "slug": "gym-dashboard",
+  "exportName": "GymDashboardPage",
+  "index": "61",
+  "title": {
+    "zh": "健身房",
+    "en": "Gym Dashboard"
+  },
+  "badge": "GYM.TODAY",
+  "tone": "mint",
+  "colorMode": "expressive",
+  "palette": "pastel-bento",
+  "category": "dashboard",
+  "fullBleed": true,
+  "description": {
+    "zh": "健身房门店的今日首页。",
+    "en": "Today at a gym: visitors, classes, and coaches."
+  },
+  "highlights": [
+    {
+      "zh": "今日课程与空位",
+      "en": "Classes and open spots today"
+    },
+    {
+      "zh": "各时段客流",
+      "en": "Visitors through the day"
+    },
+    {
+      "zh": "会员签到",
+      "en": "Member check-in"
+    }
+  ]
+}

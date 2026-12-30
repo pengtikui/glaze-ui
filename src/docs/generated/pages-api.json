@@ -2102,5 +2102,1011 @@
       "@glaze/toast",
       "@glaze/tokens"
     ]
+  },
+  {
+    "slug": "video-meeting",
+    "registryName": "page-video-meeting",
+    "file": "video-meeting-page.tsx",
+    "exportName": "VideoMeetingPage",
+    "index": "42",
+    "title": "视频会议",
+    "enTitle": "Video Meeting",
+    "badge": "CALL.LIVE",
+    "tone": "mint",
+    "colorMode": "expressive",
+    "palette": "pastel-bento",
+    "category": "app",
+    "fullBleed": true,
+    "description": "多人画面、共享屏幕与实时字幕。",
+    "highlights": [
+      "网格与演讲者视图切换",
+      "字幕随发言滚动，可回看",
+      "举手、静音与共享屏幕"
+    ],
+    "badgeEn": "CALL.LIVE",
+    "descriptionEn": "A call with a video grid, screen sharing, and live captions.",
+    "highlightsEn": [
+      "Switch between grid and speaker view",
+      "Captions follow the speaker and stay readable",
+      "Raise a hand, mute, and share a screen"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/bar-chart",
+      "@glaze/button",
+      "@glaze/count-badge",
+      "@glaze/input",
+      "@glaze/item-icon",
+      "@glaze/popover",
+      "@glaze/segmented-control",
+      "@glaze/style",
+      "@glaze/tabs",
+      "@glaze/tile",
+      "@glaze/tokens",
+      "@glaze/toolbar",
+      "@glaze/tooltip"
+    ]
+  },
+  {
+    "slug": "video-editor",
+    "registryName": "page-video-editor",
+    "file": "video-editor-page.tsx",
+    "exportName": "VideoEditorPage",
+    "index": "43",
+    "title": "视频剪辑",
+    "enTitle": "Video Editor",
+    "badge": "CUT.TIMELINE",
+    "tone": "periwinkle",
+    "colorMode": "harmonious",
+    "palette": "mineral-cool",
+    "category": "app",
+    "fullBleed": true,
+    "description": "预览窗口与多轨时间轴。",
+    "highlights": [
+      "片段可拖动、裁切、分割",
+      "字幕、画面、音乐分轨",
+      "时间轴缩放与撤销"
+    ],
+    "badgeEn": "CUT.TIMELINE",
+    "descriptionEn": "A preview window over a multi-track timeline.",
+    "highlightsEn": [
+      "Move, trim, and split clips",
+      "Separate tracks for titles, video, and music",
+      "Timeline zoom and undo"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/item-icon",
+      "@glaze/key-value-list",
+      "@glaze/meter",
+      "@glaze/number-field",
+      "@glaze/scenes",
+      "@glaze/scrub-slider",
+      "@glaze/segmented-control",
+      "@glaze/slider",
+      "@glaze/style",
+      "@glaze/tabs",
+      "@glaze/textarea",
+      "@glaze/tile",
+      "@glaze/tokens",
+      "@glaze/toolbar",
+      "@glaze/tooltip"
+    ]
+  },
+  {
+    "slug": "weather",
+    "registryName": "page-weather",
+    "file": "weather-page.tsx",
+    "exportName": "WeatherPage",
+    "index": "44",
+    "title": "天气",
+    "enTitle": "Weather",
+    "badge": "SKY.NOW",
+    "tone": "sky",
+    "colorMode": "expressive",
+    "palette": "pastel-bento",
+    "category": "life",
+    "fullBleed": true,
+    "description": "天空随时间变换，附逐小时曲线和七天预报。",
+    "highlights": [
+      "拖动时间，天色与数据一起变",
+      "未来七天温度区间",
+      "日照、月相、风向和空气质量"
+    ],
+    "badgeEn": "SKY.NOW",
+    "descriptionEn": "A sky that changes through the day, with an hourly curve and a seven-day forecast.",
+    "highlightsEn": [
+      "Drag the hour and the sky and readings follow",
+      "Temperature range for the next seven days",
+      "Daylight, moon phase, wind, and air quality"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/air-quality-card",
+      "@glaze/button",
+      "@glaze/moon-phase-card",
+      "@glaze/segmented-control",
+      "@glaze/slider",
+      "@glaze/style",
+      "@glaze/sun-path-card",
+      "@glaze/theme",
+      "@glaze/tile",
+      "@glaze/tokens",
+      "@glaze/wind-compass-card"
+    ]
+  },
+  {
+    "slug": "cinema-tickets",
+    "registryName": "page-cinema-tickets",
+    "file": "cinema-tickets-page.tsx",
+    "exportName": "CinemaTicketsPage",
+    "index": "45",
+    "title": "影院选座",
+    "enTitle": "Cinema Tickets",
+    "badge": "SEAT.PICK",
+    "tone": "coral",
+    "colorMode": "expressive",
+    "palette": "warm-editorial",
+    "category": "commerce",
+    "fullBleed": true,
+    "description": "选场次、选座到取票码。",
+    "highlights": [
+      "座位图按价格分区",
+      "一键选出连座",
+      "付款后出现电影票和取票码"
+    ],
+    "badgeEn": "SEAT.PICK",
+    "descriptionEn": "From showtime and seats to the ticket code.",
+    "highlightsEn": [
+      "Seat map split into price zones",
+      "Pick seats together in one press",
+      "A ticket with its pickup code after payment"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/event-ticket-card",
+      "@glaze/motion",
+      "@glaze/rolling-number",
+      "@glaze/segmented-control",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/table",
+      "@glaze/tile",
+      "@glaze/toggle-group",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "kitchen-display",
+    "registryName": "page-kitchen-display",
+    "file": "kitchen-display-page.tsx",
+    "exportName": "KitchenDisplayPage",
+    "index": "46",
+    "title": "后厨出餐",
+    "enTitle": "Kitchen Display",
+    "badge": "KDS.LINE",
+    "tone": "sky",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "commerce",
+    "fullBleed": true,
+    "description": "后厨屏幕上的待出订单，超时变色。",
+    "highlights": [
+      "每单显示离超时还有多久",
+      "菜品逐道勾选，整单一键出餐",
+      "同款菜品合并计数"
+    ],
+    "badgeEn": "KDS.LINE",
+    "descriptionEn": "Open orders on a kitchen screen; late ones change color.",
+    "highlightsEn": [
+      "Each order shows how close it is to being late",
+      "Check dishes off one by one, or serve the whole order",
+      "The same dish counted across orders"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "kubai-icons-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/alert",
+      "@glaze/button",
+      "@glaze/checkbox",
+      "@glaze/empty-state",
+      "@glaze/hue-tag",
+      "@glaze/item-icon",
+      "@glaze/progress",
+      "@glaze/segmented-control",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/toggle",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "patient-chart",
+    "registryName": "page-patient-chart",
+    "file": "patient-chart-page.tsx",
+    "exportName": "PatientChartPage",
+    "index": "47",
+    "title": "患者病历",
+    "enTitle": "Patient Chart",
+    "badge": "CHART.AXIS",
+    "tone": "aqua",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "app",
+    "fullBleed": true,
+    "description": "就诊、用药与化验共用一条时间轴。",
+    "highlights": [
+      "指标与用药上下对照",
+      "超出参考范围的结果突出显示",
+      "写病程记录并加入时间轴"
+    ],
+    "badgeEn": "CHART.AXIS",
+    "descriptionEn": "Visits, medication, and lab results on one time axis.",
+    "highlightsEn": [
+      "Compare readings with medication over time",
+      "Results outside the reference range stand out",
+      "Write a note and it joins the timeline"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/line-chart",
+      "@glaze/scroll-area",
+      "@glaze/segmented-control",
+      "@glaze/slider",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/textarea",
+      "@glaze/tile",
+      "@glaze/timeline"
+    ]
+  },
+  {
+    "slug": "warehouse-picking",
+    "registryName": "page-warehouse-picking",
+    "file": "warehouse-picking-page.tsx",
+    "exportName": "WarehousePickingPage",
+    "index": "48",
+    "title": "仓库拣货",
+    "enTitle": "Warehouse Picking",
+    "badge": "PICK.SCAN",
+    "tone": "lemon",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "commerce",
+    "fullBleed": true,
+    "description": "按路线逐件拣货，扫码确认。",
+    "highlights": [
+      "大字库位与路线图",
+      "扫码或手动确认数量",
+      "缺货登记后继续下一件"
+    ],
+    "badgeEn": "PICK.SCAN",
+    "descriptionEn": "Pick an order along its route and confirm each item by scan.",
+    "highlightsEn": [
+      "Large bin codes with a route map",
+      "Confirm by scan or by hand",
+      "Report a shortage and move on"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "kubai-icons-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/alert",
+      "@glaze/barcode",
+      "@glaze/button",
+      "@glaze/feature-icon",
+      "@glaze/key-value-list",
+      "@glaze/number-field",
+      "@glaze/progress",
+      "@glaze/segmented-control",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/table",
+      "@glaze/tile"
+    ]
+  },
+  {
+    "slug": "year-review",
+    "registryName": "page-year-review",
+    "file": "year-review-page.tsx",
+    "exportName": "YearReviewPage",
+    "index": "49",
+    "title": "年度回顾",
+    "enTitle": "Year in Review",
+    "badge": "YEAR.RECAP",
+    "tone": "lemon",
+    "colorMode": "expressive",
+    "palette": "pastel-bento",
+    "category": "life",
+    "fullBleed": true,
+    "description": "一年读书的天数、书目和时间。",
+    "highlights": [
+      "365 天逐日记录，可以按状态筛选",
+      "按月、按类别、按钟点看阅读",
+      "生成分享图并保存"
+    ],
+    "badgeEn": "YEAR.RECAP",
+    "descriptionEn": "A year of reading in days, books, and hours.",
+    "highlightsEn": [
+      "All 365 days, with a filter for each state",
+      "Reading by month, genre, and hour",
+      "An image to share and save"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/bar-trend-card",
+      "@glaze/book-quote-card",
+      "@glaze/button",
+      "@glaze/dialog",
+      "@glaze/donut-chart-card",
+      "@glaze/hero-metric-card",
+      "@glaze/motion",
+      "@glaze/ring-card",
+      "@glaze/streak-card",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens",
+      "@glaze/year-pixels-card"
+    ]
+  },
+  {
+    "slug": "match-center",
+    "registryName": "page-match-center",
+    "file": "match-center-page.tsx",
+    "exportName": "MatchCenterPage",
+    "index": "50",
+    "title": "赛事中心",
+    "enTitle": "Match Center",
+    "badge": "CUP.BRACKET",
+    "tone": "mint",
+    "colorMode": "expressive",
+    "palette": "botanical",
+    "category": "life",
+    "fullBleed": true,
+    "description": "淘汰赛对阵、比分与单场数据。",
+    "highlights": [
+      "横向对阵图，点队伍看晋级路线",
+      "单场时间线与数据对比",
+      "竞猜后填入下一轮"
+    ],
+    "badgeEn": "CUP.BRACKET",
+    "descriptionEn": "Knockout bracket, scores, and match stats.",
+    "highlightsEn": [
+      "Pick a team to trace its way through the bracket",
+      "Match timeline and head-to-head stats",
+      "Predictions carry into the next round"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "kubai-icons-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/feature-icon",
+      "@glaze/meter",
+      "@glaze/poll-card",
+      "@glaze/scoreboard-card",
+      "@glaze/segmented-control",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/switch",
+      "@glaze/tile",
+      "@glaze/timeline",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "cook-mode",
+    "registryName": "page-cook-mode",
+    "file": "cook-mode-page.tsx",
+    "exportName": "CookModePage",
+    "index": "51",
+    "title": "做菜",
+    "enTitle": "Cooking Mode",
+    "badge": "COOK.STEPS",
+    "tone": "coral",
+    "colorMode": "expressive",
+    "palette": "warm-editorial",
+    "category": "life",
+    "fullBleed": true,
+    "description": "先备料，再一步一步做，带计时器。",
+    "highlights": [
+      "大字步骤，站着也能看清",
+      "计时器跨步骤继续走",
+      "按人数换算用量"
+    ],
+    "badgeEn": "COOK.STEPS",
+    "descriptionEn": "Check off ingredients, then cook step by step with timers.",
+    "highlightsEn": [
+      "Large step text you can read from the stove",
+      "Timers keep running across steps",
+      "Amounts scale with servings"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/checkbox",
+      "@glaze/number-field",
+      "@glaze/progress",
+      "@glaze/scenes",
+      "@glaze/stepper",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "contract-sign",
+    "registryName": "page-contract-sign",
+    "file": "contract-sign-page.tsx",
+    "exportName": "ContractSignPage",
+    "index": "52",
+    "title": "合同签署",
+    "enTitle": "Contract Signing",
+    "badge": "SIGN.DOC",
+    "tone": "sky",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "app",
+    "fullBleed": true,
+    "description": "合同原文与待填、待签位置。",
+    "highlights": [
+      "逐个跳到待填的位置",
+      "手写或输入签名",
+      "签署进度与留痕"
+    ],
+    "badgeEn": "SIGN.DOC",
+    "descriptionEn": "The contract with the spots left to fill in and sign.",
+    "highlightsEn": [
+      "Jump from one open field to the next",
+      "Draw or type a signature",
+      "Signing progress and history"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "date-fns",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/checkbox",
+      "@glaze/date-picker",
+      "@glaze/dialog",
+      "@glaze/field",
+      "@glaze/input",
+      "@glaze/progress",
+      "@glaze/scroll-area",
+      "@glaze/segmented-control",
+      "@glaze/stepper",
+      "@glaze/style",
+      "@glaze/table",
+      "@glaze/tile",
+      "@glaze/timeline"
+    ]
+  },
+  {
+    "slug": "code-review",
+    "registryName": "page-code-review",
+    "file": "code-review-page.tsx",
+    "exportName": "CodeReviewPage",
+    "index": "53",
+    "title": "代码审查",
+    "enTitle": "Code Review",
+    "badge": "DIFF.INLINE",
+    "tone": "periwinkle",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "ops",
+    "fullBleed": true,
+    "description": "文件树、代码差异与行内评论。",
+    "highlights": [
+      "统一与左右对照两种差异",
+      "点行号写评论",
+      "看过的文件自动折叠"
+    ],
+    "badgeEn": "DIFF.INLINE",
+    "descriptionEn": "File tree, diffs, and comments on the line.",
+    "highlightsEn": [
+      "Unified or side-by-side diffs",
+      "Click a line number to comment",
+      "Viewed files fold away"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/checkbox",
+      "@glaze/count-badge",
+      "@glaze/hue-tag",
+      "@glaze/kbd",
+      "@glaze/popover",
+      "@glaze/progress",
+      "@glaze/radio",
+      "@glaze/radio-group",
+      "@glaze/segmented-control",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/textarea",
+      "@glaze/tile",
+      "@glaze/tokens",
+      "@glaze/tree-view"
+    ]
+  },
+  {
+    "slug": "presenter-view",
+    "registryName": "page-presenter-view",
+    "file": "presenter-view-page.tsx",
+    "exportName": "PresenterViewPage",
+    "index": "54",
+    "title": "演讲者视图",
+    "enTitle": "Presenter View",
+    "badge": "STAGE.NOTES",
+    "tone": "sky",
+    "colorMode": "harmonious",
+    "palette": "mineral-cool",
+    "category": "workspace",
+    "fullBleed": true,
+    "description": "当前页、下一页、备注与计时。",
+    "highlights": [
+      "键盘翻页与全部幻灯片总览",
+      "按进度提示快慢",
+      "备注字号可调"
+    ],
+    "badgeEn": "STAGE.NOTES",
+    "descriptionEn": "Current slide, next slide, notes, and a timer.",
+    "highlightsEn": [
+      "Turn pages by keyboard, or see every slide",
+      "Shows whether you are ahead or behind",
+      "Adjustable note size"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/scenes",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/toggle",
+      "@glaze/tokens",
+      "@glaze/tooltip"
+    ]
+  },
+  {
+    "slug": "exhibition",
+    "registryName": "page-exhibition",
+    "file": "exhibition-page.tsx",
+    "exportName": "ExhibitionPage",
+    "index": "55",
+    "title": "线上展览",
+    "enTitle": "Online Exhibition",
+    "badge": "ROOM.VIEW",
+    "tone": "rose",
+    "colorMode": "expressive",
+    "palette": "pastel-bento",
+    "category": "site",
+    "fullBleed": true,
+    "description": "按展厅看作品，再订门票。",
+    "highlights": [
+      "三个展厅，每件作品一张卡片",
+      "点开作品看大图和说明，方向键换下一件",
+      "开放时间、地址和门票"
+    ],
+    "badgeEn": "ROOM.VIEW",
+    "descriptionEn": "See the works room by room, then book tickets.",
+    "highlightsEn": [
+      "Three rooms, with a card for every work",
+      "Open a work for a large view and its notes; arrow keys move on",
+      "Opening hours, address, and tickets"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/dialog",
+      "@glaze/key-value-list",
+      "@glaze/number-field",
+      "@glaze/scenes",
+      "@glaze/style",
+      "@glaze/tabs",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "diary",
+    "registryName": "page-diary",
+    "file": "diary-page.tsx",
+    "exportName": "DiaryPage",
+    "index": "56",
+    "title": "日记",
+    "enTitle": "Diary",
+    "badge": "DIARY.DAY",
+    "tone": "lemon",
+    "colorMode": "expressive",
+    "palette": "warm-editorial",
+    "category": "life",
+    "fullBleed": true,
+    "description": "每天的文字、心情、照片和语音。",
+    "highlights": [
+      "文字、照片与语音放在同一天",
+      "年历按心情上色",
+      "往年今日"
+    ],
+    "badgeEn": "DIARY.DAY",
+    "descriptionEn": "Words, mood, photos, and voice for every day.",
+    "highlightsEn": [
+      "Words, photos, and voice kept by day",
+      "A year calendar colored by mood",
+      "The same day in earlier years"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "kubai-icons-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/controllable",
+      "@glaze/date-picker",
+      "@glaze/feature-icon",
+      "@glaze/input",
+      "@glaze/popover",
+      "@glaze/scenes",
+      "@glaze/style",
+      "@glaze/textarea",
+      "@glaze/tile",
+      "@glaze/toggle",
+      "@glaze/toggle-group",
+      "@glaze/tokens",
+      "@glaze/voice-memo-card"
+    ]
+  },
+  {
+    "slug": "auction",
+    "registryName": "page-auction",
+    "file": "auction-page.tsx",
+    "exportName": "AuctionPage",
+    "index": "57",
+    "title": "竞拍",
+    "enTitle": "Live Auction",
+    "badge": "LOT.BID",
+    "tone": "sky",
+    "colorMode": "harmonious",
+    "palette": "mineral-cool",
+    "category": "commerce",
+    "fullBleed": true,
+    "description": "单件拍品的实时出价与倒计时。",
+    "highlights": [
+      "最后时刻有人出价自动延时",
+      "设置最高价后自动跟价",
+      "出价曲线与记录"
+    ],
+    "badgeEn": "LOT.BID",
+    "descriptionEn": "Live bids and a countdown on a single lot.",
+    "highlightsEn": [
+      "Late bids extend the clock",
+      "Set a limit and bid automatically",
+      "Bid curve and history"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@glaze/area-chart",
+      "@glaze/button",
+      "@glaze/hold-button",
+      "@glaze/key-value-list",
+      "@glaze/number-field",
+      "@glaze/progress",
+      "@glaze/rolling-number",
+      "@glaze/segmented-control",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/table",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "store-dashboard",
+    "registryName": "page-store-dashboard",
+    "file": "store-dashboard-page.tsx",
+    "exportName": "StoreDashboardPage",
+    "index": "58",
+    "title": "店铺后台",
+    "enTitle": "Store Dashboard",
+    "badge": "SHOP.DESK",
+    "tone": "lilac",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "dashboard",
+    "fullBleed": false,
+    "description": "文具小店的经营首页。",
+    "highlights": [
+      "点指标切换主图",
+      "订单、商品、顾客分页",
+      "待办直接处理"
+    ],
+    "badgeEn": "SHOP.DESK",
+    "descriptionEn": "The home page of a small stationery shop.",
+    "highlightsEn": [
+      "Pick a figure to change the chart",
+      "Pages for orders, products, and customers",
+      "Clear to-dos in place"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/inline-edit",
+      "@glaze/input",
+      "@glaze/line-chart",
+      "@glaze/meter",
+      "@glaze/segmented-control",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/table",
+      "@glaze/tabs",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "ads-dashboard",
+    "registryName": "page-ads-dashboard",
+    "file": "ads-dashboard-page.tsx",
+    "exportName": "AdsDashboardPage",
+    "index": "59",
+    "title": "广告投放",
+    "enTitle": "Ads Dashboard",
+    "badge": "ADS.DESK",
+    "tone": "sky",
+    "colorMode": "restrained",
+    "palette": "monochrome-pro",
+    "category": "dashboard",
+    "fullBleed": true,
+    "description": "投放计划的花费、时段和素材。",
+    "highlights": [
+      "表格里直接改预算和启停",
+      "选中多个计划对比曲线",
+      "停掉成本高的时段，算出省多少"
+    ],
+    "badgeEn": "ADS.DESK",
+    "descriptionEn": "Spend, hours and creatives of ad campaigns.",
+    "highlightsEn": [
+      "Edit budgets and pause in the table",
+      "Compare the curves of selected campaigns",
+      "Switch off costly hours and see what you save"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/action-bar",
+      "@glaze/button",
+      "@glaze/checkbox",
+      "@glaze/inline-edit",
+      "@glaze/input",
+      "@glaze/kbd",
+      "@glaze/key-value-list",
+      "@glaze/line-chart",
+      "@glaze/menu",
+      "@glaze/meter",
+      "@glaze/scenes",
+      "@glaze/segmented-control",
+      "@glaze/select",
+      "@glaze/spark-chart",
+      "@glaze/style",
+      "@glaze/switch",
+      "@glaze/table",
+      "@glaze/tabs",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "hotel-dashboard",
+    "registryName": "page-hotel-dashboard",
+    "file": "hotel-dashboard-page.tsx",
+    "exportName": "HotelDashboardPage",
+    "index": "60",
+    "title": "酒店前台",
+    "enTitle": "Hotel Dashboard",
+    "badge": "ROOM.DESK",
+    "tone": "aqua",
+    "colorMode": "harmonious",
+    "palette": "mineral-cool",
+    "category": "dashboard",
+    "fullBleed": true,
+    "description": "房间与日期交叉的房态图。",
+    "highlights": [
+      "拖动订单换房",
+      "今日到店与离店",
+      "客房清洁进度"
+    ],
+    "badgeEn": "ROOM.DESK",
+    "descriptionEn": "A board of rooms by date.",
+    "highlightsEn": [
+      "Drag a booking to another room",
+      "Arrivals and departures today",
+      "Housekeeping progress"
+    ],
+    "dependencies": [
+      "@base-ui/react",
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/button",
+      "@glaze/drawer",
+      "@glaze/field",
+      "@glaze/input",
+      "@glaze/key-value-list",
+      "@glaze/meter",
+      "@glaze/number-field",
+      "@glaze/select",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/table",
+      "@glaze/tabs",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "gym-dashboard",
+    "registryName": "page-gym-dashboard",
+    "file": "gym-dashboard-page.tsx",
+    "exportName": "GymDashboardPage",
+    "index": "61",
+    "title": "健身房",
+    "enTitle": "Gym Dashboard",
+    "badge": "GYM.TODAY",
+    "tone": "mint",
+    "colorMode": "expressive",
+    "palette": "pastel-bento",
+    "category": "dashboard",
+    "fullBleed": true,
+    "description": "健身房门店的今日首页。",
+    "highlights": [
+      "今日课程与空位",
+      "各时段客流",
+      "会员签到"
+    ],
+    "badgeEn": "GYM.TODAY",
+    "descriptionEn": "Today at a gym: visitors, classes, and coaches.",
+    "highlightsEn": [
+      "Classes and open spots today",
+      "Visitors through the day",
+      "Member check-in"
+    ],
+    "dependencies": [
+      "@phosphor-icons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "@glaze/avatar",
+      "@glaze/button",
+      "@glaze/composed-chart",
+      "@glaze/dialog",
+      "@glaze/hue-tag",
+      "@glaze/input",
+      "@glaze/meter",
+      "@glaze/rolling-number",
+      "@glaze/segmented-control",
+      "@glaze/select",
+      "@glaze/status-pill",
+      "@glaze/style",
+      "@glaze/tabs",
+      "@glaze/tile",
+      "@glaze/toast",
+      "@glaze/toggle-group",
+      "@glaze/tokens"
+    ]
+  },
+  {
+    "slug": "morning-brief",
+    "registryName": "page-morning-brief",
+    "file": "morning-brief-page.tsx",
+    "exportName": "MorningBriefPage",
+    "index": "62",
+    "title": "经营早报",
+    "enTitle": "Morning Brief",
+    "badge": "BRIEF.DAILY",
+    "tone": "peach",
+    "colorMode": "expressive",
+    "palette": "pastel-bento",
+    "category": "dashboard",
+    "fullBleed": true,
+    "description": "连锁面包店的每日经营早报。",
+    "highlights": [
+      "点句中的数字展开图表",
+      "切换最近七天",
+      "标出需要决定的事"
+    ],
+    "badgeEn": "BRIEF.DAILY",
+    "descriptionEn": "The daily brief of a small bakery chain.",
+    "highlightsEn": [
+      "Tap a number in the text to open its chart",
+      "Switch between the last seven days",
+      "Lists what needs a decision"
+    ],
+    "dependencies": [
+      "kubai-icons-react"
+    ],
+    "registryDependencies": [
+      "@glaze/bar-chart",
+      "@glaze/button",
+      "@glaze/copy-button",
+      "@glaze/feature-icon",
+      "@glaze/key-value-list",
+      "@glaze/meter",
+      "@glaze/popover",
+      "@glaze/segmented-control",
+      "@glaze/style",
+      "@glaze/tile",
+      "@glaze/tokens"
+    ]
   }
 ]

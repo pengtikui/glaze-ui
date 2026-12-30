@@ -1,0 +1,33 @@
+{
+  "slug": "patient-chart",
+  "exportName": "PatientChartPage",
+  "index": "47",
+  "title": {
+    "zh": "患者病历",
+    "en": "Patient Chart"
+  },
+  "badge": "CHART.AXIS",
+  "tone": "aqua",
+  "colorMode": "restrained",
+  "palette": "monochrome-pro",
+  "category": "app",
+  "fullBleed": true,
+  "description": {
+    "zh": "就诊、用药与化验共用一条时间轴。",
+    "en": "Visits, medication, and lab results on one time axis."
+  },
+  "highlights": [
+    {
+      "zh": "指标与用药上下对照",
+      "en": "Compare readings with medication over time"
+    },
+    {
+      "zh": "超出参考范围的结果突出显示",
+      "en": "Results outside the reference range stand out"
+    },
+    {
+      "zh": "写病程记录并加入时间轴",
+      "en": "Write a note and it joins the timeline"
+    }
+  ]
+}

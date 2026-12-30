@@ -21,7 +21,7 @@ node scripts/search.mjs sheet                      # shadcn/ui names are mapped 
 
 (`scripts/search.mjs` is next to this file and reads `references/catalog-index.json`; no network needed.)
 
-1. **Pages (41)** — whole screens with navigation and a chosen palette. Templates: install, then edit.
+1. **Pages (62)** — whole screens with navigation and a chosen palette. Templates: install, then edit.
 2. **Blocks (90)** — a business section such as sign-in, a table with create / edit / delete, pricing, approvals, a chat workbench. Data goes in through props.
 3. **Cards (242)** — one card of the Bento grid, sizes `S` 1×1, `W` 2×1, `T` 1×2, `L` 2×2, `F` full width. Data goes in through props.
 4. **UI components (144)** — controls, forms, overlays, navigation, 19 charts, 17 AI parts, 6 topology parts. Compose `<Tile>` + UI components only when no block or card fits.
@@ -118,7 +118,7 @@ Read `references/foundations.md` for typography, dark mode, motion and Typeset. 
 
 - `scripts/search.mjs` — keyword search over the catalog.
 - `references/catalog-index.json` — every item with layer, category, summary, keywords and the URL of its page.
-- `references/catalog-compact.md` — all 41 pages, 90 blocks, 242 cards and 144 UI components, one line each.
+- `references/catalog-compact.md` — all 62 pages, 90 blocks, 242 cards and 144 UI components, one line each.
 - `references/selection-guide.md` — which component for which job, shadcn/ui name mapping, keyboard behavior.
 - `references/color-recipes.md` — color modes, palettes and placement rules.
 - `references/foundations.md` — typography, dark mode, Base UI conventions, Typeset, copy, motion, accessibility.

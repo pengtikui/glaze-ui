@@ -1,0 +1,33 @@
+{
+  "slug": "auction",
+  "exportName": "AuctionPage",
+  "index": "57",
+  "title": {
+    "zh": "竞拍",
+    "en": "Live Auction"
+  },
+  "badge": "LOT.BID",
+  "tone": "sky",
+  "colorMode": "harmonious",
+  "palette": "mineral-cool",
+  "category": "commerce",
+  "fullBleed": true,
+  "description": {
+    "zh": "单件拍品的实时出价与倒计时。",
+    "en": "Live bids and a countdown on a single lot."
+  },
+  "highlights": [
+    {
+      "zh": "最后时刻有人出价自动延时",
+      "en": "Late bids extend the clock"
+    },
+    {
+      "zh": "设置最高价后自动跟价",
+      "en": "Set a limit and bid automatically"
+    },
+    {
+      "zh": "出价曲线与记录",
+      "en": "Bid curve and history"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "morning-brief",
+  "exportName": "MorningBriefPage",
+  "index": "62",
+  "title": {
+    "zh": "经营早报",
+    "en": "Morning Brief"
+  },
+  "badge": "BRIEF.DAILY",
+  "tone": "peach",
+  "colorMode": "expressive",
+  "palette": "pastel-bento",
+  "category": "dashboard",
+  "fullBleed": true,
+  "description": {
+    "zh": "连锁面包店的每日经营早报。",
+    "en": "The daily brief of a small bakery chain."
+  },
+  "highlights": [
+    {
+      "zh": "点句中的数字展开图表",
+      "en": "Tap a number in the text to open its chart"
+    },
+    {
+      "zh": "切换最近七天",
+      "en": "Switch between the last seven days"
+    },
+    {
+      "zh": "标出需要决定的事",
+      "en": "Lists what needs a decision"
+    }
+  ]
+}

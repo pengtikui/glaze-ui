@@ -1,0 +1,33 @@
+{
+  "slug": "presenter-view",
+  "exportName": "PresenterViewPage",
+  "index": "54",
+  "title": {
+    "zh": "演讲者视图",
+    "en": "Presenter View"
+  },
+  "badge": "STAGE.NOTES",
+  "tone": "sky",
+  "colorMode": "harmonious",
+  "palette": "mineral-cool",
+  "category": "workspace",
+  "fullBleed": true,
+  "description": {
+    "zh": "当前页、下一页、备注与计时。",
+    "en": "Current slide, next slide, notes, and a timer."
+  },
+  "highlights": [
+    {
+      "zh": "键盘翻页与全部幻灯片总览",
+      "en": "Turn pages by keyboard, or see every slide"
+    },
+    {
+      "zh": "按进度提示快慢",
+      "en": "Shows whether you are ahead or behind"
+    },
+    {
+      "zh": "备注字号可调",
+      "en": "Adjustable note size"
+    }
+  ]
+}

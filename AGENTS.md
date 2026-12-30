@@ -56,7 +56,7 @@ registry/glaze/
   ui/*.tsx                144 个基础组件（每个文件一个 registry:ui 条目）
   cards/*.tsx             242 张卡片
   blocks/*.tsx            90 个区块
-  pages/*.tsx             41 个页面
+  pages/*.tsx             62 个页面
   {ui,cards,blocks,pages}/*.meta.json
                           每个条目的元数据，和源码同名、放在一起：名称、分类、中英文简介、选型说明……
   tools/                  生成：glaze-check.mjs（`@glaze/check`）、GLAZE.md（`@glaze/agent-rules`）

@@ -1,10 +1,10 @@
-# Glaze Compact Catalog (41 Pages · 90 Blocks · 242 Cards · 144 UI)
+# Glaze Compact Catalog (62 Pages · 90 Blocks · 242 Cards · 144 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
 > Before using an item, read its page (example and every prop): `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/pages/<slug>.md` (the slug without `page-`) | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/blocks/<slug>.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/<slug>.md` | `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/<slug>.md`.
 
-## 1. Pages (41)
+## 1. Pages (62)
 
 - `page-mail-desk` (`MailDeskPage`, app, restrained/monochrome-pro): Three-pane mail interface with built-in notification center and approval queue.
 - `page-calendar-planner` (`CalendarPlannerPage`, workspace, restrained/monochrome-pro): Weekly calendar, public booking page, shift roster, and project schedule.
@@ -47,6 +47,27 @@
 - `page-factory-board` (`FactoryBoardPage`, ops, harmonious/mineral-cool): A wall display beside the line: output, stations, and help calls.
 - `page-learning-path` (`LearningPathPage`, life, expressive/pastel-bento): A language course you follow lesson by lesson along a trail.
 - `page-dispatch-map` (`DispatchMapPage`, ops, harmonious/mineral-cool): A full-screen map for tracking couriers and assigning orders.
+- `page-video-meeting` (`VideoMeetingPage`, app, expressive/pastel-bento): A call with a video grid, screen sharing, and live captions.
+- `page-video-editor` (`VideoEditorPage`, app, harmonious/mineral-cool): A preview window over a multi-track timeline.
+- `page-weather` (`WeatherPage`, life, expressive/pastel-bento): A sky that changes through the day, with an hourly curve and a seven-day forecast.
+- `page-cinema-tickets` (`CinemaTicketsPage`, commerce, expressive/warm-editorial): From showtime and seats to the ticket code.
+- `page-kitchen-display` (`KitchenDisplayPage`, commerce, restrained/monochrome-pro): Open orders on a kitchen screen; late ones change color.
+- `page-patient-chart` (`PatientChartPage`, app, restrained/monochrome-pro): Visits, medication, and lab results on one time axis.
+- `page-warehouse-picking` (`WarehousePickingPage`, commerce, restrained/monochrome-pro): Pick an order along its route and confirm each item by scan.
+- `page-year-review` (`YearReviewPage`, life, expressive/pastel-bento): A year of reading in days, books, and hours.
+- `page-match-center` (`MatchCenterPage`, life, expressive/botanical): Knockout bracket, scores, and match stats.
+- `page-cook-mode` (`CookModePage`, life, expressive/warm-editorial): Check off ingredients, then cook step by step with timers.
+- `page-contract-sign` (`ContractSignPage`, app, restrained/monochrome-pro): The contract with the spots left to fill in and sign.
+- `page-code-review` (`CodeReviewPage`, ops, restrained/monochrome-pro): File tree, diffs, and comments on the line.
+- `page-presenter-view` (`PresenterViewPage`, workspace, harmonious/mineral-cool): Current slide, next slide, notes, and a timer.
+- `page-exhibition` (`ExhibitionPage`, site, expressive/pastel-bento): See the works room by room, then book tickets.
+- `page-diary` (`DiaryPage`, life, expressive/warm-editorial): Words, mood, photos, and voice for every day.
+- `page-auction` (`AuctionPage`, commerce, harmonious/mineral-cool): Live bids and a countdown on a single lot.
+- `page-store-dashboard` (`StoreDashboardPage`, dashboard, restrained/monochrome-pro): The home page of a small stationery shop.
+- `page-ads-dashboard` (`AdsDashboardPage`, dashboard, restrained/monochrome-pro): Spend, hours and creatives of ad campaigns.
+- `page-hotel-dashboard` (`HotelDashboardPage`, dashboard, harmonious/mineral-cool): A board of rooms by date.
+- `page-gym-dashboard` (`GymDashboardPage`, dashboard, expressive/pastel-bento): Today at a gym: visitors, classes, and coaches.
+- `page-morning-brief` (`MorningBriefPage`, dashboard, expressive/pastel-bento): The daily brief of a small bakery chain.
 
 ## 2. Blocks (90)
 

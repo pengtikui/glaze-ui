@@ -1,0 +1,33 @@
+{
+  "slug": "year-review",
+  "exportName": "YearReviewPage",
+  "index": "49",
+  "title": {
+    "zh": "年度回顾",
+    "en": "Year in Review"
+  },
+  "badge": "YEAR.RECAP",
+  "tone": "lemon",
+  "colorMode": "expressive",
+  "palette": "pastel-bento",
+  "category": "life",
+  "fullBleed": true,
+  "description": {
+    "zh": "一年读书的天数、书目和时间。",
+    "en": "A year of reading in days, books, and hours."
+  },
+  "highlights": [
+    {
+      "zh": "365 天逐日记录，可以按状态筛选",
+      "en": "All 365 days, with a filter for each state"
+    },
+    {
+      "zh": "按月、按类别、按钟点看阅读",
+      "en": "Reading by month, genre, and hour"
+    },
+    {
+      "zh": "生成分享图并保存",
+      "en": "An image to share and save"
+    }
+  ]
+}

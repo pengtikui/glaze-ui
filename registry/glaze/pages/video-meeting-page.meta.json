@@ -1,0 +1,33 @@
+{
+  "slug": "video-meeting",
+  "exportName": "VideoMeetingPage",
+  "index": "42",
+  "title": {
+    "zh": "视频会议",
+    "en": "Video Meeting"
+  },
+  "badge": "CALL.LIVE",
+  "tone": "mint",
+  "colorMode": "expressive",
+  "palette": "pastel-bento",
+  "category": "app",
+  "fullBleed": true,
+  "description": {
+    "zh": "多人画面、共享屏幕与实时字幕。",
+    "en": "A call with a video grid, screen sharing, and live captions."
+  },
+  "highlights": [
+    {
+      "zh": "网格与演讲者视图切换",
+      "en": "Switch between grid and speaker view"
+    },
+    {
+      "zh": "字幕随发言滚动，可回看",
+      "en": "Captions follow the speaker and stay readable"
+    },
+    {
+      "zh": "举手、静音与共享屏幕",
+      "en": "Raise a hand, mute, and share a screen"
+    }
+  ]
+}

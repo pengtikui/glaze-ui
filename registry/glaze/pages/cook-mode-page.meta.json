@@ -1,0 +1,33 @@
+{
+  "slug": "cook-mode",
+  "exportName": "CookModePage",
+  "index": "51",
+  "title": {
+    "zh": "做菜",
+    "en": "Cooking Mode"
+  },
+  "badge": "COOK.STEPS",
+  "tone": "coral",
+  "colorMode": "expressive",
+  "palette": "warm-editorial",
+  "category": "life",
+  "fullBleed": true,
+  "description": {
+    "zh": "先备料，再一步一步做，带计时器。",
+    "en": "Check off ingredients, then cook step by step with timers."
+  },
+  "highlights": [
+    {
+      "zh": "大字步骤，站着也能看清",
+      "en": "Large step text you can read from the stove"
+    },
+    {
+      "zh": "计时器跨步骤继续走",
+      "en": "Timers keep running across steps"
+    },
+    {
+      "zh": "按人数换算用量",
+      "en": "Amounts scale with servings"
+    }
+  ]
+}

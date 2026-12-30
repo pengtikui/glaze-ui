@@ -1,0 +1,33 @@
+{
+  "slug": "weather",
+  "exportName": "WeatherPage",
+  "index": "44",
+  "title": {
+    "zh": "天气",
+    "en": "Weather"
+  },
+  "badge": "SKY.NOW",
+  "tone": "sky",
+  "colorMode": "expressive",
+  "palette": "pastel-bento",
+  "category": "life",
+  "fullBleed": true,
+  "description": {
+    "zh": "天空随时间变换，附逐小时曲线和七天预报。",
+    "en": "A sky that changes through the day, with an hourly curve and a seven-day forecast."
+  },
+  "highlights": [
+    {
+      "zh": "拖动时间，天色与数据一起变",
+      "en": "Drag the hour and the sky and readings follow"
+    },
+    {
+      "zh": "未来七天温度区间",
+      "en": "Temperature range for the next seven days"
+    },
+    {
+      "zh": "日照、月相、风向和空气质量",
+      "en": "Daylight, moon phase, wind, and air quality"
+    }
+  ]
+}
