@@ -1,0 +1,13 @@
+{
+  "code": "T43",
+  "componentName": "UnitAvailabilityCard",
+  "name": {
+    "zh": "楼栋销控",
+    "en": "Unit Availability"
+  },
+  "slots": {
+    "zh": "楼层与房号 · 在售、已订、已售 · 面积与总价",
+    "en": "Floors and units · for sale, reserved, sold · area and price"
+  },
+  "domain": "sales"
+}

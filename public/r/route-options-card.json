@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "route-options-card",
+  "type": "registry:component",
+  "title": "T51 Route Options (RouteOptionsCard)",
+  "description": "Route Options (T51 · size T) — Start and end · legs of each option · fare · go",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "travel",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/route-options-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/route-options-card.tsx",
+      "content": "import * as React from 'react'\nimport { BicycleIcon, BusIcon, CarProfileIcon, PersonSimpleWalkIcon, SubwayIcon } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface RouteOptionsCardProps extends CardTileProps {\n  /** Where the trip starts */\n  from: string\n  /** Where it ends */\n  to: string\n  /** Ways to get there */\n  routes: RouteOption[]\n  /** Id of the route selected at first; the fastest one by default */\n  defaultRoute?: string\n  /** Called with the selected route when the go button is clicked */\n  onStart?: (route: RouteOption) => void\n}\n\nexport type RouteLegKind = 'walk' | 'metro' | 'bus' | 'car' | 'bike'\n\nexport interface RouteOption {\n  id: string\n  /** Arrival time */\n  arriveAt: string\n  /** Fare or fuel cost */\n  cost?: string\n  /** Parts of the trip in order */\n  legs: RouteLeg[]\n}\n\nexport interface RouteLeg {\n  kind: RouteLegKind\n  minutes: number\n  /** Line number or road */\n  name?: string\n}\n\nconst KINDS: Record<RouteLegKind, { icon: typeof BusIcon; label: string; hue?: Hue }> = {\n  walk: { icon: PersonSimpleWalkIcon, label: 'Walk' },\n  metro: { icon: SubwayIcon, label: 'Metro', hue: 'periwinkle' },\n  bus: { icon: BusIcon, label: 'Bus', hue: 'mint' },\n  car: { icon: CarProfileIcon, label: 'Drive', hue: 'peach' },\n  bike: { icon: BicycleIcon, label: 'Bike', hue: 'aqua' },\n}\n\nconst minutesOf = (route: RouteOption) => route.legs.reduce((sum, leg) => sum + leg.minutes, 0)\n\n/** All bars share one time scale, so a shorter bar is a faster trip. */\nexport function RouteOptionsCard({\n  from,\n  to,\n  routes,\n  defaultRoute,\n  onStart,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: RouteOptionsCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [selected, setSelected] = React.useState(() => defaultRoute ?? [...routes].sort((a, b) => minutesOf(a) - minutesOf(b))[0]?.id)\n  const longest = Math.max(...routes.map(minutesOf))\n  const route = routes.find((r) => r.id === selected)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"route-options-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex flex-col\">\n        <span className=\"truncate text-sm text-(--tile-soft)\">{from}</span>\n        <span className=\"truncate text-xl font-semibold tracking-tight\">{to}</span>\n      </div>\n\n      <div className=\"-mx-3 flex flex-1 flex-col justify-around gap-1\">\n        {routes.map((r) => (\n          <button\n            key={r.id}\n            type=\"button\"\n            aria-pressed={r.id === selected}\n            onClick={() => setSelected(r.id)}\n            className=\"glaze-focus flex cursor-pointer flex-col gap-2 rounded-inner p-3 text-start hover:bg-(--tile-track)/50 aria-pressed:bg-(--tile-track)/80\"\n          >\n            <span className=\"flex w-full items-baseline justify-between gap-2\">\n              <span className=\"text-lg font-semibold tabular-nums\">{minutesOf(r)} min</span>\n              <span className=\"truncate text-xs text-(--tile-soft) tabular-nums\">{[r.cost, `arrive ${r.arriveAt}`].filter(Boolean).join(' · ')}</span>\n            </span>\n            <span className=\"flex h-7 gap-0.5\" style={{ width: `${(minutesOf(r) / longest) * 100}%` }}>\n              {r.legs.map((leg, i) => {\n                const { icon: Icon, label, hue } = KINDS[leg.kind]\n                return (\n                  <span\n                    key={i}\n                    title={`${label} ${leg.minutes} min`}\n                    className={cn('flex min-w-6 items-center justify-center gap-1 overflow-hidden rounded-thumb text-xs', !hue && 'bg-(--tile-ink)/10')}\n                    style={{ flex: `${leg.minutes} 1 0`, ...(hue && { backgroundColor: HUE_PALETTES[hue][300], color: HUE_PALETTES[hue][900] }) }}\n                  >\n                    <Icon size={15} aria-hidden className=\"shrink-0\" />\n                    <span className=\"sr-only\">\n                      {label} {leg.minutes} min\n                    </span>\n                    {leg.name && <span className=\"truncate\">{leg.name}</span>}\n                  </span>\n                )\n              })}\n            </span>\n          </button>\n        ))}\n      </div>\n\n      <Button variant={theme.dark ? 'dark-surface' : 'primary'} onClick={() => route && onStart?.(route)}>\n        Go\n      </Button>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

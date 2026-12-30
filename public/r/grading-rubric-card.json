@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grading-rubric-card",
+  "type": "registry:component",
+  "title": "T50 Grading Rubric (GradingRubricCard)",
+  "description": "Grading Rubric (T50 · size T) — Student and assignment · points per criterion · total",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/avatar",
+    "@glaze/button",
+    "@glaze/slider",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "learning",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/grading-rubric-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/grading-rubric-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Slider, SliderControl, SliderIndicator, SliderLabel, SliderThumb, SliderTrack } from '@/components/ui/slider'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface GradingRubricCardProps extends CardTileProps {\n  /** Student being graded */\n  student: { name: string; initials: string; hue?: Hue }\n  /** What was handed in */\n  assignment: string\n  /** What is graded, with the most points each part can get */\n  criteria: GradingCriterion[]\n  /** Points given at first, by criterion id */\n  defaultScores?: Record<string, number>\n  /** Called with the points when one changes */\n  onScoresChange?: (scores: Record<string, number>) => void\n  /** Called with the points and their total when the grade is saved */\n  onSubmit?: (scores: Record<string, number>, total: number) => void\n}\n\nexport interface GradingCriterion {\n  id: string\n  label: string\n  max: number\n}\n\n/** One slider per criterion; the total follows, and the grade can be saved once everything has points. */\nexport function GradingRubricCard({\n  student,\n  assignment,\n  criteria,\n  defaultScores = {},\n  onScoresChange,\n  onSubmit,\n  size = 't',\n  tone = 'lilac',\n  className,\n  ...props\n}: GradingRubricCardProps) {\n  const theme = TILE_THEMES[tone]\n  const hue: Hue = theme.dark || theme.id === 'white' ? 'accent' : (theme.id as Hue)\n  const [scores, setScores] = React.useState(defaultScores)\n  const [saved, setSaved] = React.useState(false)\n  const total = criteria.reduce((sum, c) => sum + (scores[c.id] ?? 0), 0)\n  const max = criteria.reduce((sum, c) => sum + c.max, 0)\n  const complete = criteria.every((c) => scores[c.id] !== undefined)\n\n  const give = (id: string, points: number) => {\n    const next = { ...scores, [id]: points }\n    setScores(next)\n    setSaved(false)\n    onScoresChange?.(next)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"grading-rubric-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"flex min-w-0 flex-col gap-2\">\n          <Avatar hue={student.hue} size=\"md\">\n            <AvatarFallback>{student.initials}</AvatarFallback>\n          </Avatar>\n          <span className=\"flex min-w-0 flex-col\">\n            <span className=\"truncate text-base font-semibold\">{student.name}</span>\n            <span className=\"truncate text-sm text-(--tile-soft)\">{assignment}</span>\n          </span>\n        </div>\n        <span className=\"shrink-0 text-5xl font-bold tracking-tight tabular-nums\" aria-live=\"polite\">\n          {total}\n          <span className=\"text-base font-medium tracking-normal text-(--tile-soft)\">/{max}</span>\n        </span>\n      </div>\n\n      <div className=\"flex flex-1 flex-col justify-around gap-3\">\n        {criteria.map((c) => (\n          <Slider\n            key={c.id}\n            hue={hue}\n            max={c.max}\n            value={scores[c.id] ?? 0}\n            onValueChange={(points) => give(c.id, points as number)}\n            className=\"gap-1\"\n          >\n            <span className=\"flex justify-between gap-2 text-sm\">\n              <SliderLabel className=\"truncate font-medium text-(--tile-ink)\">{c.label}</SliderLabel>\n              <span className=\"text-(--tile-soft) tabular-nums\">{scores[c.id] === undefined ? 'Not graded' : `${scores[c.id]} / ${c.max}`}</span>\n            </span>\n            <SliderControl>\n              <SliderTrack className=\"bg-(--tile-track)\">\n                <SliderIndicator />\n                <SliderThumb />\n              </SliderTrack>\n            </SliderControl>\n          </Slider>\n        ))}\n      </div>\n\n      <Button\n        variant={theme.dark ? 'dark-surface' : 'primary'}\n        disabled={!complete || saved}\n        onClick={() => {\n          setSaved(true)\n          onSubmit?.(scores, total)\n        }}\n      >\n        {saved ? 'Saved' : 'Save grade'}\n      </Button>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

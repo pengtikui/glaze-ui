@@ -1,0 +1,13 @@
+{
+  "code": "L55",
+  "componentName": "MortgageCalculatorCard",
+  "name": {
+    "zh": "房贷试算",
+    "en": "Mortgage Calculator"
+  },
+  "slots": {
+    "zh": "金额、年限、利率滑块 · 月供 · 逐年本金与利息",
+    "en": "Amount, term and rate sliders · monthly payment · principal and interest per year"
+  },
+  "domain": "finance"
+}

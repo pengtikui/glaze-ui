@@ -1,0 +1,8 @@
+{
+  "前面 <RollingNumber value={ahead} /> 位": "<RollingNumber value={ahead} /> ahead of you",
+  "请到${counter}": "Please go to ${counter}",
+  "正在叫号": "Now serving",
+  "预计等待": "Expected wait",
+  "{ahead * minutesEach} 分钟": "{ahead * minutesEach} min",
+  "取消排队": "Leave the queue"
+}

@@ -10,7 +10,7 @@ order: 1
 | Category | Count | Installed To | Contents |
 | --- | --- | --- | --- |
 | [Components](/en/docs/components) | 144 | `components/ui/` | Buttons, forms, overlays, tables, charts, AI chat, topology |
-| [Cards](/en/cards) | 242 | `components/cards/` | Metrics, charts, workspace, finance, and smart-home cards for a 4-column grid |
+| [Cards](/en/cards) | 274 | `components/cards/` | Metrics, charts, workspace, finance, and smart-home cards for a 4-column grid |
 | [Blocks](/en/blocks) | 90 | `components/blocks/` | Auth, analytics, collaboration, AI, ops, commerce, finance, social, media, and website sections |
 | [Pages](/en/pages) | 62 | `components/pages/` | Ready-to-run full pages |
 | [Icons](/en/icons) | 4 libraries | — | Phosphor, Lucide, or Remix Icon for UI icons, Kubai for feature icons |

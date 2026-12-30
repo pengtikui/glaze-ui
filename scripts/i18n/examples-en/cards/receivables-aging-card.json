@@ -1,0 +1,7 @@
+{
+  "currency = '¥'": "currency = '$'",
+  "'应收款'": "'Receivables'",
+  "逾期 {customer.overdueDays} 天": "{customer.overdueDays} days late",
+  "'已催款'": "'Reminded'",
+  "'催款'": "'Remind'"
+}

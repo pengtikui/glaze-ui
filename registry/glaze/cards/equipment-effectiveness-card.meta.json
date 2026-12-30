@@ -1,0 +1,13 @@
+{
+  "code": "W81",
+  "componentName": "EquipmentEffectivenessCard",
+  "name": {
+    "zh": "设备综合效率",
+    "en": "Equipment Effectiveness"
+  },
+  "slots": {
+    "zh": "综合效率 · 时间、性能、合格率逐级损失 · 目标",
+    "en": "OEE · losses in availability, performance and quality · target"
+  },
+  "domain": "industry"
+}

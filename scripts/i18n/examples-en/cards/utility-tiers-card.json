@@ -1,0 +1,8 @@
+{
+  "currency = '¥'": "currency = '$'",
+  "已到最高档": "Top tier",
+  "还有 ${format(next - used)} ${unit}进入下一档": "${format(next - used)} ${unit} to the next tier",
+  "'未用'": "'Left'",
+  "'已用'": "'Used'",
+  "'单价'": "'Price'"
+}

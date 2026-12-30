@@ -1,0 +1,13 @@
+{
+  "code": "L53",
+  "componentName": "InvoiceMatchCard",
+  "name": {
+    "zh": "三单核对",
+    "en": "Invoice Match"
+  },
+  "slots": {
+    "zh": "采购单、收货单、发票逐行对照 · 差异标记 · 应付金额",
+    "en": "Order, receipt and invoice line by line · mismatches · amount to pay"
+  },
+  "domain": "finance"
+}

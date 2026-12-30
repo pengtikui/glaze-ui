@@ -1,0 +1,13 @@
+{
+  "code": "T45",
+  "componentName": "QueueNumberCard",
+  "name": {
+    "zh": "排队叫号",
+    "en": "Queue Number"
+  },
+  "slots": {
+    "zh": "我的号码 · 当前叫号 · 前面人数 · 预计等待",
+    "en": "Your number · now serving · people ahead · expected wait"
+  },
+  "domain": "commerce"
+}

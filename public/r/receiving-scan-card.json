@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "receiving-scan-card",
+  "type": "registry:component",
+  "title": "T47 Receiving Scan (ReceivingScanCard)",
+  "description": "Receiving Scan (T47 · size T) — Scan field · expected and received · over and short",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/input",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "industry",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/receiving-scan-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/receiving-scan-card.tsx",
+      "content": "import * as React from 'react'\nimport { BarcodeIcon, CheckCircleIcon } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface ReceivingScanCardProps extends CardTileProps {\n  /** Delivery number */\n  deliveryNo: string\n  /** Who sent the goods */\n  supplier: string\n  /** Lines of the delivery note */\n  items: ReceivingItem[]\n  /** Called with the counts after every scan */\n  onItemsChange?: (items: ReceivingItem[]) => void\n  /** Called with the counts when receiving is finished */\n  onFinish?: (items: ReceivingItem[]) => void\n}\n\nexport interface ReceivingItem {\n  /** Code printed on the box */\n  sku: string\n  name: string\n  /** Boxes on the delivery note */\n  expected: number\n  /** Boxes scanned so far */\n  received: number\n}\n\n/** A handheld scanner types the code and presses Enter, so the field works with one as it is. */\nexport function ReceivingScanCard({\n  deliveryNo,\n  supplier,\n  items: initial,\n  onItemsChange,\n  onFinish,\n  size = 't',\n  tone = 'aqua',\n  className,\n  ...props\n}: ReceivingScanCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [items, setItems] = React.useState(initial)\n  const [code, setCode] = React.useState('')\n  const [last, setLast] = React.useState<string | null>(null)\n  const [finished, setFinished] = React.useState(false)\n  const received = items.reduce((sum, item) => sum + item.received, 0)\n  const expected = items.reduce((sum, item) => sum + item.expected, 0)\n  const unknown = last !== null && !items.some((item) => item.sku === last)\n\n  const scan = () => {\n    const sku = code.trim().toUpperCase()\n    if (!sku) return\n    setLast(sku)\n    setCode('')\n    if (!items.some((item) => item.sku === sku)) return\n    const next = items.map((item) => (item.sku === sku ? { ...item, received: item.received + 1 } : item))\n    setItems(next)\n    onItemsChange?.(next)\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"receiving-scan-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex flex-col\">\n        <span className=\"truncate text-sm text-(--tile-soft)\">{supplier}</span>\n        <span className=\"text-4xl font-bold tracking-tight tabular-nums\">\n          {received}\n          <span className=\"text-lg font-semibold text-(--tile-soft)\"> / {expected} boxes</span>\n        </span>\n        <span className=\"truncate font-glaze-mono text-xs text-(--tile-soft)\">{deliveryNo}</span>\n      </div>\n\n      <div className=\"flex flex-col gap-1\">\n        <InputGroup surface={theme.id === 'white' ? 'soft' : 'white'}>\n          <InputGroupAddon>\n            <BarcodeIcon size={18} aria-hidden />\n          </InputGroupAddon>\n          <InputGroupInput\n            aria-label=\"Box code\"\n            placeholder=\"Scan a box\"\n            value={code}\n            disabled={finished}\n            onChange={(event) => setCode(event.target.value)}\n            onKeyDown={(event) => {\n              if (event.key === 'Enter') scan()\n            }}\n          />\n        </InputGroup>\n        {unknown && (\n          <span role=\"alert\" className=\"px-3 text-xs text-glaze-coral-700\">\n            {last} is not on this delivery\n          </span>\n        )}\n      </div>\n\n      <ul className=\"-mx-2 m-0 flex flex-1 list-none flex-col gap-0.5 p-0\">\n        {items.map((item) => {\n          const extra = item.received - item.expected\n          return (\n            <li key={item.sku} className={cn('flex min-h-12 items-center justify-between gap-2 rounded-control px-2 transition-colors', item.sku === last && 'bg-(--tile-track)')}>\n              <span className=\"flex min-w-0 flex-col\">\n                <span className=\"truncate text-sm font-medium\">{item.name}</span>\n                <span className=\"truncate font-glaze-mono text-xs text-(--tile-soft)\">{item.sku}</span>\n              </span>\n              <span className={cn('flex shrink-0 items-center gap-1 text-sm tabular-nums', extra > 0 && 'text-glaze-coral-700')}>\n                {extra > 0 ? `${extra} extra` : `${item.received}/${item.expected}`}\n                {extra === 0 && <CheckCircleIcon size={16} weight=\"fill\" aria-label=\"Complete\" />}\n              </span>\n            </li>\n          )\n        })}\n      </ul>\n\n      <Button\n        variant={theme.dark ? 'dark-surface' : 'primary'}\n        disabled={finished}\n        onClick={() => {\n          setFinished(true)\n          onFinish?.(items)\n        }}\n      >\n        {finished ? 'Received' : received < expected ? `Finish, ${expected - received} missing` : 'Finish'}\n      </Button>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

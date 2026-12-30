@@ -1,0 +1,11 @@
+{
+  "/ {expected} 箱": "/ {expected} boxes",
+  "aria-label=\"箱码\"": "aria-label=\"Box code\"",
+  "扫描箱码": "Scan a box",
+  "{last} 不在这张单上": "{last} is not on this delivery",
+  "多 ${extra}": "${extra} extra",
+  "已收齐": "Complete",
+  "'已收货'": "'Received'",
+  "缺 ${expected - received} 箱，完成收货": "Finish, ${expected - received} missing",
+  "'完成收货'": "'Finish'"
+}

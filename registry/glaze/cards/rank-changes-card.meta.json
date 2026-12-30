@@ -1,0 +1,13 @@
+{
+  "code": "L59",
+  "componentName": "RankChangesCard",
+  "name": {
+    "zh": "名次变化",
+    "en": "Rank Changes"
+  },
+  "slots": {
+    "zh": "多期名次连线 · 选中一条突出显示",
+    "en": "Rank per period as lines · highlight one series"
+  },
+  "domain": "charts"
+}

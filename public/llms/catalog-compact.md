@@ -1,4 +1,4 @@
-# Glaze Compact Catalog (62 Pages · 90 Blocks · 242 Cards · 144 UI)
+# Glaze Compact Catalog (62 Pages · 90 Blocks · 274 Cards · 144 UI)
 
 > Single-file top-down lookup index. Check in order: **Pages -> Blocks -> Cards -> UI**. Install any slug with `npx shadcn@latest add @glaze/<slug>`.
 > Imports: `@/components/pages/<file>` | `@/components/blocks/<slug>` | `@/components/cards/<slug>` | `@/components/ui/<slug>`.
@@ -185,7 +185,7 @@
 - `site-footer-block` (`SiteFooterBlock`): Dark footer with the brand name across the bottom.
 - `site-survey-block` (`SiteSurveyBlock`): A satisfaction survey with one question per screen.
 
-## 3. Cards (242)
+## 3. Cards (274)
 
 ### Cards — Metrics & KPI
 - `metric-card` (S2 S, `MetricCard`): KPI Metric — Label · primary figure · unit · icon
@@ -213,6 +213,7 @@
 - `since-last-visit-card` (W41 W, `SinceLastVisitCard`): Since Last Visit — Delta event pill · trend area chart with last-visit reference line
 - `bullet-target-card` (W45 W, `BulletTargetCard`): Target Bullet Chart — Actual vs target markers across multiple metrics with range bands
 - `experiment-card` (W51 W, `ExperimentCard`): A/B Experiment — Variant vs control conversion rates · confidence · rollout button
+- `latency-histogram-card` (W85 W, `LatencyHistogramCard`): Latency Histogram — Latency histogram · P50, P95 and P99 markers
 - `bar-trend-card` (T3 T, `BarTrendCard`): Bar Trend — Headline number · single or stacked vertical bar chart
 - `funnel-card` (T12 T, `FunnelCard`): Conversion Funnel — 4 tapered stage bars · conversion percentages
 - `radial-goals-card` (T13 T, `RadialGoalsCard`): Radial Goals — 3-ring radial progress · goal breakdown rows
@@ -227,6 +228,7 @@
 - `geo-region-card` (L34 L, `GeoRegionCard`): Regional Distribution — Region code badges · proportional bars · values and YoY change
 - `globe-visitors-card` (L35 L, `GlobeVisitorsCard`): Live Visitors — People online · list of cities · draggable globe
 - `sunburst-card` (L44 L, `SunburstCard`): Sunburst — Two rings of shares · items per group
+- `rank-changes-card` (L59 L, `RankChangesCard`): Rank Changes — Rank per period as lines · highlight one series
 - `interactive-analytics-card` (F12 F, `InteractiveAnalyticsCard`): Multi-View Analytics — Instant area/line/bar switcher · 3-KPI summary strip
 - `cohort-retention-card` (F20 F, `CohortRetentionCard`): Cohort Retention — Weekly/monthly cohort retention heatmap table
 
@@ -240,7 +242,6 @@
 - `notification-digest-card` (W23 W, `NotificationDigestCard`): Notification Digest — Unread count · category tags · latest preview
 - `date-range-card` (W27 W, `DateRangeCard`): Date Range — Cross-month range selection and quick preset switcher
 - `approval-request-card` (W54 W, `ApprovalRequestCard`): Approval Request — Requester avatar · summary · amount/scope · approve/reject actions
-- `support-ticket-card` (W64 W, `SupportTicketCard`): Support Ticket — Number and subject · priority · response deadline · customer · accept button
 - `meeting-room-card` (W65 W, `MeetingRoomCard`): Meeting Room — Room and capacity · current status · bookings of the day · book button
 - `event-timeline-card` (T2 T, `EventTimelineCard`): Event Timeline — Timestamps · status dots · event descriptions
 - `checklist-card` (T4 T, `ChecklistCard`): Checklist — Checkboxes · completion count · category tags
@@ -249,16 +250,30 @@
 - `schedule-agenda-card` (T7 T, `ScheduleAgendaCard`): Daily Agenda — Color markers · time slots · meeting locations
 - `contact-list-card` (T9 T, `ContactListCard`): Contacts — Avatars · roles · online status dots
 - `candidate-card` (T32 T, `CandidateCard`): Candidate — Name and position · hiring stage · key facts · skills · advance or reject
+- `payslip-card` (T44 T, `PayslipCard`): Payslip — Net pay with a hide button · earnings and deductions · pay date
 - `item-list-card` (L3 L, `ItemListCard`): Item List — Icons · titles · status pill rows
 - `calendar-card` (L4 L, `CalendarCard`): Calendar — Month switcher · event dots · date selection
 - `kanban-mini-card` (L6 L, `KanbanMiniCard`): Mini Kanban — Column counters · stacked task cards
 - `activity-feed-card` (L7 L, `ActivityFeedCard`): Activity Feed — Avatars · action targets · timestamps
 - `chat-preview-card` (L10 L, `ChatPreviewCard`): Chat Preview — Team message thread · quick reply input
 - `onboarding-checklist-card` (L33 L, `OnboardingChecklistCard`): Onboarding Checklist — Activation progress bar · interactive step checklist and quick actions
+- `timesheet-card` (L49 L, `TimesheetCard`): Timesheet — Hours per project and day · daily totals and overtime · submit
+- `find-time-card` (L50 L, `FindTimeCard`): Find a Time — Everyone’s free time overlaid · pick a slot · who is busy
+- `workload-card` (L51 L, `WorkloadCard`): Workload — Load per person and week · full-capacity line · overload marker
+- `nine-box-card` (L52 L, `NineBoxCard`): Nine-Box Grid — Performance and potential grid · move people by drag or arrow keys
 - `data-table-card` (F1 F, `DataTableCard`): Data Table — Full-width table with sorting, search, filters, and column visibility
 - `phase-timeline-card` (F3 F, `PhaseTimelineCard`): Phase Timeline — Horizontal milestone nodes with connecting track
 - `gantt-schedule-card` (F7 F, `GanttScheduleCard`): Gantt Schedule — Multi-lane timeline bars · assignees
 - `shift-roster-card` (F22 F, `ShiftRosterCard`): Shift Roster — Staff · shifts of the week · color and hours per shift
+
+### Cards — Sales & Support
+- `support-ticket-card` (W64 W, `SupportTicketCard`): Support Ticket — Number and subject · priority · response deadline · customer · accept button
+- `support-queue-card` (W78 W, `SupportQueueCard`): Support Queue — People waiting · longest wait · status and time per agent
+- `deal-card` (W79 W, `DealCard`): Deal — Amount and weighted amount · clickable stages and win rate · days in stage
+- `account-health-card` (T42 T, `AccountHealthCard`): Account Health — Health score · radar chart of the factors · renewal date and amount
+- `unit-availability-card` (T43 T, `UnitAvailabilityCard`): Unit Availability — Floors and units · for sale, reserved, sold · area and price
+- `sales-forecast-card` (L47 L, `SalesForecastCard`): Sales Forecast — Quota line · closed, committed and possible deals stacked · gap
+- `call-analysis-card` (L48 L, `CallAnalysisCard`): Call Analysis — Talk track and share per speaker · playhead · key moments
 
 ### Cards — Controls & Forms
 - `quick-entry-card` (S8 S, `QuickEntryCard`): Quick Entry — Icon or platform badge · title · count badge · arrow
@@ -292,6 +307,7 @@
 - `ai-assistant-card` (L16 L, `AiAssistantCard`): AI Assistant — Collapsible streaming reasoning · message stream · live composer
 - `ai-trace-inspector-card` (L17 L, `AiTraceInspectorCard`): AI Trace Inspector — Chain-of-thought steps · retrieval chips · tool inputs and outputs
 - `ai-trace-waterfall-card` (L28 L, `AiTraceWaterfallCard`): AI Trace Waterfall — Multi-stage span latency waterfall · click to inspect details
+- `ai-image-variations-card` (L60 L, `AiImageVariationsCard`): Image Variations — Prompt · candidates · refine the one you pick
 - `ai-workspace-console-card` (F13 F, `AiWorkspaceConsoleCard`): AI Code Workspace — Changed file tree · code/diff review · terminal output
 - `ai-model-eval-card` (F14 F, `AiModelEvalCard`): Model Evaluation — Latency, throughput, and reasoning score table · one-click primary route switch
 
@@ -334,6 +350,7 @@
 - `bank-card-card` (W39 W, `BankCardCard`): Bank Card — Bank and network · chip · masked number with reveal toggle · available balance
 - `swipe-transfer-card` (W57 W, `SwipeTransferCard`): Transfer Confirmation — Recipient and account · amount · slide to confirm
 - `loan-repayment-card` (W67 W, `LoanRepaymentCard`): Loan Repayment — Principal left · installments paid · next payment · repay early
+- `receivables-aging-card` (W80 W, `ReceivablesAgingCard`): Receivables Aging — Amount per age band · customers who owe · reminder button
 - `market-movers-card` (T19 T, `MarketMoversCard`): Market Movers — List switcher · ranked rows with ticker, price, and percent change
 - `order-book-card` (T20 T, `OrderBookCard`): Order Book — 5 ask depth levels · last price and spread · 5 bid depth levels
 - `transaction-list-card` (T21 T, `TransactionListCard`): Transactions — Type icon · title/memo · signed amount · timestamp
@@ -344,6 +361,9 @@
 - `trade-ticket-card` (L24 L, `TradeTicketCard`): Trade Ticket — Buy/sell toggle · order type · stepped quantity · position presets · fee summary
 - `pnl-calendar-card` (L31 L, `PnlCalendarCard`): PnL Calendar — Monthly daily profit/loss heatmap · win rate and net monthly return
 - `holdings-card` (L32 L, `HoldingsCard`): Holdings — Share quantity · cost vs market price · unrealized PnL · weight bars
+- `invoice-match-card` (L53 L, `InvoiceMatchCard`): Invoice Match — Order, receipt and invoice line by line · mismatches · amount to pay
+- `receipt-scan-card` (L54 L, `ReceiptScanCard`): Receipt Scan — Document and fields linked both ways · fields to check · editable
+- `mortgage-calculator-card` (L55 L, `MortgageCalculatorCard`): Mortgage Calculator — Amount, term and rate sliders · monthly payment · principal and interest per year
 - `stock-screener-card` (F18 F, `StockScreenerCard`): Stock Screener — Search + sector filter · multi-metric columns · 7-day sparklines · pagination
 - `ticker-tape-card` (F19 F, `TickerTapeCard`): Ticker Tape — Live label pill + status dot · continuous marquee quote strip
 
@@ -387,6 +407,7 @@
 - `device-control-strip-card` (W20 W, `DeviceControlStripCard`): Device Switches — 3 toggleable smart device switches
 - `power-flow-card` (W40 W, `PowerFlowCard`): Energy Flow — Solar, battery, grid, and load nodes with animated power flow dots
 - `sun-path-card` (W74 W, `SunPathCard`): Sunrise and Sunset — Day length · path of the sun · sunrise and sunset times
+- `utility-tiers-card` (W84 W, `UtilityTiersCard`): Utility Tiers — Usage this year · stepped price chart · left until next tier · cost
 - `habit-tracker-card` (T10 T, `HabitTrackerCard`): Habit Tracker — Multiple habits × 7-day pill completion grid
 - `event-ticket-card` (T23 T, `EventTicketCard`): Event Ticket — Event and venue · date and seat · entry QR code
 - `recipe-card` (T38 T, `RecipeCard`): Recipe — Picture · servings that scale amounts · ingredients
@@ -402,6 +423,8 @@
 - `sleep-stages-card` (W58 W, `SleepStagesCard`): Sleep Stages — Time asleep · awake, REM, light, and deep stages over the night
 - `scoreboard-card` (W72 W, `ScoreboardCard`): Scoreboard — Score of both teams · match clock · goals
 - `nutrition-card` (T25 T, `NutritionCard`): Nutrition — Calories left · protein, carbs, and fat · meals of the day
+- `lab-results-card` (T48 T, `LabResultsCard`): Lab Results — Tests and values · position in the reference range · high and low
+- `pain-map-card` (T49 T, `PainMapCard`): Pain Map — Front and back body figure · tap an area · pain level
 - `run-splits-card` (L36 L, `RunSplitsCard`): Run Splits — Distance, time, pace, and heart rate · pace bar per kilometer
 - `year-pixels-card` (L45 L, `YearPixelsCard`): Year in Pixels — One pixel per day · year picker · filter by level
 - `tournament-bracket-card` (F24 F, `TournamentBracketCard`): Tournament Bracket — Matches and scores by round · lines to the next round · champion
@@ -410,7 +433,9 @@
 - `reading-progress-card` (S44 S, `ReadingProgressCard`): Reading Progress — Cover · title and author · page progress · time left
 - `flashcard-card` (S45 S, `FlashcardCard`): Flashcard — Word and pronunciation · reveal meaning · known or not
 - `course-progress-card` (W59 W, `CourseProgressCard`): Course Progress — Course and current chapter · progress per chapter · continue button
+- `pronunciation-card` (W83 W, `PronunciationCard`): Pronunciation — Score per word · phonetics and tip · listen and retry
 - `quiz-card` (T26 T, `QuizCard`): Quiz — Question progress · options with right or wrong · score
+- `grading-rubric-card` (T50 T, `GradingRubricCard`): Grading Rubric — Student and assignment · points per criterion · total
 
 ### Cards — Travel & Transport
 - `parking-card` (S46 S, `ParkingCard`): Parking — Space and car park · time parked · fee · pay button
@@ -421,8 +446,10 @@
 - `postcard-card` (W73 W, `PostcardCard`): Postcard — Picture · stamp and postmark · message · address
 - `transit-board-card` (T27 T, `TransitBoardCard`): Transit Board — Stop · lines and directions · minutes to arrival · next departure
 - `destination-card` (T34 T, `DestinationCard`): Destination — Full-bleed picture · place and region · price · save
+- `route-options-card` (T51 T, `RouteOptionsCard`): Route Options — Start and end · legs of each option · fare · go
 - `trip-itinerary-card` (L37 L, `TripItineraryCard`): Trip Itinerary — Trip and dates · one tab per day · times, places, and transport
 - `seat-map-card` (L39 L, `SeatMapCard`): Seat Map — Show and time · seat map · selected seats · confirm with price
+- `vehicle-status-card` (L58 L, `VehicleStatusCard`): Vehicle Status — Top view with tire pressure · doors · range · lock
 - `departure-board-card` (F23 F, `DepartureBoardCard`): Departure Board — Time and flight · destination · gate · remark
 
 ### Cards — Commerce & Billing
@@ -439,8 +466,12 @@
 - `review-summary-card` (T30 T, `ReviewSummaryCard`): Review Summary — Average score · distribution of five ratings · frequent keywords
 - `receipt-card` (T37 T, `ReceiptCard`): Receipt — Store · items · total and payment · barcode
 - `floor-directory-card` (T41 T, `FloorDirectoryCard`): Floor Directory — Building section · shops · lift position
+- `queue-number-card` (T45 T, `QueueNumberCard`): Queue Number — Your number · now serving · people ahead · expected wait
+- `delivery-slots-card` (T46 T, `DeliverySlotsCard`): Delivery Slots — Days · time slots and fees · full slots · confirm
 - `stock-level-card` (L38 L, `StockLevelCard`): Stock Levels — Products and stock · safety stock marker · days of cover · reorder button
 - `prize-wheel-card` (L43 L, `PrizeWheelCard`): Prize Wheel — Wheel of prizes · spins left · result
+- `return-request-card` (L56 L, `ReturnRequestCard`): Return Request — Pick items and quantity · reason · refund amount
+- `table-map-card` (L57 L, `TableMapCard`): Table Map — Tables and seats · time seated · tables to clear
 - `pricing-plans-card` (F5 F, `PricingPlansCard`): Pricing Plans — 3-column plan comparison · highlighted recommended tier
 - `menu-board-card` (F26 F, `MenuBoardCard`): Menu Board — Restaurant · dishes by section · prices · spicy and vegetarian marks
 
@@ -457,6 +488,9 @@
 ### Cards — Warehousing & Manufacturing
 - `truck-load-card` (W75 W, `TruckLoadCard`): Truck Load — Plate and dock · pallet spaces · pallets per stop
 - `asset-label-card` (W76 W, `AssetLabelCard`): Asset Label — Part number · Data Matrix code · fields · warning stripe
+- `equipment-effectiveness-card` (W81 W, `EquipmentEffectivenessCard`): Equipment Effectiveness — OEE · losses in availability, performance and quality · target
+- `control-chart-card` (W82 W, `ControlChartCard`): Control Chart — Measurements · control limits · points out of limits
+- `receiving-scan-card` (T47 T, `ReceivingScanCard`): Receiving Scan — Scan field · expected and received · over and short
 - `warehouse-map-card` (L46 L, `WarehouseMapCard`): Warehouse Map — Shelves from above · how full each bin is · docks
 
 ## 4. UI Components (144)

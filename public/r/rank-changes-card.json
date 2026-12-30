@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rank-changes-card",
+  "type": "registry:component",
+  "title": "L59 Rank Changes (RankChangesCard)",
+  "description": "Rank Changes (L59 · size L) — Rank per period as lines · highlight one series",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/line-chart",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "cards",
+    "charts",
+    "size-l"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/rank-changes-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/rank-changes-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { LineChart } from '@/components/ui/line-chart'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface RankChangesCardProps extends CardTileProps {\n  /** Heading of the card */\n  title: string\n  /** Column heads, oldest first */\n  periods: string[]\n  /** What is ranked, with one rank per period */\n  series: RankSeries[]\n  /** Name of the series highlighted at first; the biggest climber by default */\n  defaultSeries?: string\n  /** Called with the name when another series is picked */\n  onSeriesChange?: (name: string) => void\n}\n\nexport interface RankSeries {\n  name: string\n  /** Rank per period, 1 is the top */\n  ranks: number[]\n}\n\nconst climb = (s: RankSeries) => s.ranks[0] - s.ranks[s.ranks.length - 1]\n\nconst AXIS_HEIGHT = 28\n\n/** Lines cross when places are swapped. Pick a name to follow it. */\nexport function RankChangesCard({\n  title,\n  periods,\n  series,\n  defaultSeries,\n  onSeriesChange,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: RankChangesCardProps) {\n  const [picked, setPicked] = React.useState(() => defaultSeries ?? [...series].sort((a, b) => climb(b) - climb(a))[0]?.name)\n  const [hovered, setHovered] = React.useState<string | null>(null)\n  const active = hovered ?? picked\n  const places = Math.max(...series.flatMap((s) => s.ranks))\n  const current = series.find((s) => s.name === active)\n  const change = current ? climb(current) : 0\n  // The picked line is drawn last so it lies on top\n  const drawn = [...series].sort((a, b) => Number(a.name === active) - Number(b.name === active))\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"rank-changes-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"truncate text-lg font-semibold\">{title}</span>\n        {current && (\n          <span className=\"shrink-0 text-sm\" aria-live=\"polite\">\n            {current.name}{' '}\n            <span className=\"text-(--tile-soft)\">{change > 0 ? `up ${change}` : change < 0 ? `down ${-change}` : 'unchanged'}</span>\n          </span>\n        )}\n      </div>\n\n      <div dir=\"ltr\" className=\"flex gap-2\">\n        <LineChart\n          aria-label={title}\n          data={periods.map((period, i) => ({ period, ...Object.fromEntries(series.map((s, n) => [`s${n}`, s.ranks[i]])) }))}\n          xKey=\"period\"\n          series={drawn.map((s) => ({\n            dataKey: `s${series.indexOf(s)}`,\n            label: s.name,\n            color: s.name === active ? 'var(--tile-accent)' : 'color-mix(in srgb, var(--tile-ink) 20%, var(--tile-bg))',\n            strokeWidth: s.name === active ? 4 : 2.5,\n          }))}\n          showDots\n          showGrid={false}\n          showYAxis\n          yDomain={[0.5, places + 0.5]}\n          yAxisProps={{ reversed: true, ticks: Array.from({ length: places }, (_, i) => i + 1), interval: 0 }}\n          xAxisProps={{ height: AXIS_HEIGHT, interval: 0 }}\n          margin={{ top: 0, bottom: 0, left: 0, right: 10 }}\n          className=\"h-80 min-w-0 flex-1\"\n        />\n        {/* Each name stands level with the end of its line */}\n        <div className=\"flex h-80 w-24 shrink-0 flex-col sm:w-32\" style={{ paddingBottom: AXIS_HEIGHT }}>\n          {[...series].sort((a, b) => a.ranks[a.ranks.length - 1] - b.ranks[b.ranks.length - 1]).map((s) => (\n            <span key={s.name} className=\"flex min-h-0 flex-1 items-center\">\n              <button\n                type=\"button\"\n                aria-pressed={s.name === picked}\n                aria-label={`${s.name}, ${periods.map((p, i) => `${p} no. ${s.ranks[i]}`).join(', ')}`}\n                onPointerEnter={() => setHovered(s.name)}\n                onPointerLeave={() => setHovered(null)}\n                onClick={() => {\n                  setPicked(s.name)\n                  onSeriesChange?.(s.name)\n                }}\n                className={cn(\n                  'glaze-focus glaze-hit-area h-8 w-full cursor-pointer truncate rounded-item px-2 text-start text-sm [--glaze-hit-size:36px]',\n                  s.name === active ? 'bg-(--tile-track)/70 font-medium' : 'text-(--tile-soft)',\n                )}\n              >\n                {s.name}\n              </button>\n            </span>\n          ))}\n        </div>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

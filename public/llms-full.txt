@@ -69,7 +69,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 # Install UI primitives & charts (144 available)
 npx shadcn@latest add @glaze/button @glaze/dialog @glaze/calendar @glaze/data-table
 
-# Install Bento business cards (242 available)
+# Install Bento business cards (274 available)
 npx shadcn@latest add @glaze/status-card @glaze/area-trend-card @glaze/data-table-card
 
 # Install reusable composite Blocks (90 available)
@@ -111,7 +111,7 @@ This adds `GLAZE.md` (lookup order, rules, links) and `scripts/glaze-check.mjs` 
 Before writing any custom UI, check existing Glaze assets in **top-down order** using [the compact catalog](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md):
 1. **Pages** (`@/components/pages/*`, URL `/pages`): 62 full end-to-end application pages previewable standalone at `/view/pages/<slug>`. Check first for full-screen reference structure and palette usage.
 2. **Blocks** (`@/components/blocks/*`, URL `/blocks`): 90 reusable multi-component business modules (Auth, KPI Overview, CRUD Data Management, Pricing, Calendar Booking, AI Workbench, Approvals, API Keys, etc.). Install a Block whenever a section matches a business workflow.
-3. **Cards** (`@/components/cards/*`, URL `/cards`): 242 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
+3. **Cards** (`@/components/cards/*`, URL `/cards`): 274 specialized Bento tile components across S/W/T/L/F sizes. Never hand-roll a card that already exists (e.g., KPI metric, sparkline, progress ring, weather, order tracking, API key, poll, approval request, countdown).
 4. **UI Components** (`@/components/ui/*`): 144 atomic Base UI, primitive, chart, AI, and topology components. Compose `<Tile>` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
@@ -295,11 +295,11 @@ export function DailyDashboard() {
 
 ## Top-Down Lookup Protocol (Check Before Coding)
 
-Glaze ships **62 Pages**, **90 Blocks**, **242 Cards**, and **144 UI Components**. Always check [/llms/catalog-compact.md](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md) in this order before writing custom markup:
+Glaze ships **62 Pages**, **90 Blocks**, **274 Cards**, and **144 UI Components**. Always check [/llms/catalog-compact.md](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md) in this order before writing custom markup:
 
 1. **Full Page?** Check the 62 Pages first for reference layouts, navigation shells, and palette recipes.
 2. **Business Section / Workflow?** Check the 90 Blocks (auth, KPI overview, CRUD table + drawer, billing, RBAC, audit log, approvals, Kanban, AI workbench, trading desk, checkout, etc.).
-3. **Bento Card / Widget?** Check the 242 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
+3. **Bento Card / Widget?** Check the 274 Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.
 4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the 144 UI primitives.
 
 ## Intent-to-Asset Routing (Start Here)
@@ -783,7 +783,7 @@ A business section each, built from Glaze UI components and cards. Install with 
 
 ---
 
-# Glaze 242 Specialized Cards Catalog
+# Glaze 274 Specialized Cards Catalog
 
 One card of the Bento grid each. Install with `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`. The component name links to the card's page: a working example and every prop.
 
@@ -904,7 +904,7 @@ One card of the Bento grid each. Install with `npx shadcn@latest add @glaze/<slu
 | W61 | [`RideTripCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/ride-trip-card.md) | `@glaze/ride-trip-card` | W | travel | Ride Trip — Status and arrival · car position · driver and plate · contact buttons |
 | W62 | [`EvChargingCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/ev-charging-card.md) | `@glaze/ev-charging-card` | W | travel | EV Charging — Battery level and time left · target level · power, energy, and cost · stop button |
 | W63 | [`CouponCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/coupon-card.md) | `@glaze/coupon-card` | W | commerce | Coupon — Amount and condition · scope · expiry date · claim button |
-| W64 | [`SupportTicketCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/support-ticket-card.md) | `@glaze/support-ticket-card` | W | workspace | Support Ticket — Number and subject · priority · response deadline · customer · accept button |
+| W64 | [`SupportTicketCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/support-ticket-card.md) | `@glaze/support-ticket-card` | W | sales | Support Ticket — Number and subject · priority · response deadline · customer · accept button |
 | W65 | [`MeetingRoomCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/meeting-room-card.md) | `@glaze/meeting-room-card` | W | workspace | Meeting Room — Room and capacity · current status · bookings of the day · book button |
 | W66 | [`FeatureFlagCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/feature-flag-card.md) | `@glaze/feature-flag-card` | W | ops | Feature Flag — Key and environment · on or off · rollout percentage · segments always on |
 | W67 | [`LoanRepaymentCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/loan-repayment-card.md) | `@glaze/loan-repayment-card` | W | finance | Loan Repayment — Principal left · installments paid · next payment · repay early |
@@ -918,6 +918,14 @@ One card of the Bento grid each. Install with `npx shadcn@latest add @glaze/<slu
 | W75 | [`TruckLoadCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/truck-load-card.md) | `@glaze/truck-load-card` | W | industry | Truck Load — Plate and dock · pallet spaces · pallets per stop |
 | W76 | [`AssetLabelCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/asset-label-card.md) | `@glaze/asset-label-card` | W | industry | Asset Label — Part number · Data Matrix code · fields · warning stripe |
 | W77 | [`PaletteStripCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/palette-strip-card.md) | `@glaze/palette-strip-card` | W | controls | Color Palette — Five color strips · lock and shuffle · click to copy |
+| W78 | [`SupportQueueCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/support-queue-card.md) | `@glaze/support-queue-card` | W | sales | Support Queue — People waiting · longest wait · status and time per agent |
+| W79 | [`DealCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/deal-card.md) | `@glaze/deal-card` | W | sales | Deal — Amount and weighted amount · clickable stages and win rate · days in stage |
+| W80 | [`ReceivablesAgingCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/receivables-aging-card.md) | `@glaze/receivables-aging-card` | W | finance | Receivables Aging — Amount per age band · customers who owe · reminder button |
+| W81 | [`EquipmentEffectivenessCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/equipment-effectiveness-card.md) | `@glaze/equipment-effectiveness-card` | W | industry | Equipment Effectiveness — OEE · losses in availability, performance and quality · target |
+| W82 | [`ControlChartCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/control-chart-card.md) | `@glaze/control-chart-card` | W | industry | Control Chart — Measurements · control limits · points out of limits |
+| W83 | [`PronunciationCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/pronunciation-card.md) | `@glaze/pronunciation-card` | W | learning | Pronunciation — Score per word · phonetics and tip · listen and retry |
+| W84 | [`UtilityTiersCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/utility-tiers-card.md) | `@glaze/utility-tiers-card` | W | life | Utility Tiers — Usage this year · stepped price chart · left until next tier · cost |
+| W85 | [`LatencyHistogramCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/latency-histogram-card.md) | `@glaze/latency-histogram-card` | W | charts | Latency Histogram — Latency histogram · P50, P95 and P99 markers |
 | T1 | [`BarListCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/bar-list-card.md) | `@glaze/bar-list-card` | T | metrics | Ranked Bar List — Total metric · ranked horizontal progress rows |
 | T2 | [`EventTimelineCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/event-timeline-card.md) | `@glaze/event-timeline-card` | T | workspace | Event Timeline — Timestamps · status dots · event descriptions |
 | T3 | [`BarTrendCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/bar-trend-card.md) | `@glaze/bar-trend-card` | T | charts | Bar Trend — Headline number · single or stacked vertical bar chart |
@@ -959,6 +967,16 @@ One card of the Bento grid each. Install with `npx shadcn@latest add @glaze/<slu
 | T39 | [`KeypadCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/keypad-card.md) | `@glaze/keypad-card` | T | controls | Door Keypad — Code dots · number keys · opened and wrong states |
 | T40 | [`ReadingStackCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/reading-stack-card.md) | `@glaze/reading-stack-card` | T | media | Reading Stack — Pile of articles · swipe to keep or skip · progress |
 | T41 | [`FloorDirectoryCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/floor-directory-card.md) | `@glaze/floor-directory-card` | T | commerce | Floor Directory — Building section · shops · lift position |
+| T42 | [`AccountHealthCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/account-health-card.md) | `@glaze/account-health-card` | T | sales | Account Health — Health score · radar chart of the factors · renewal date and amount |
+| T43 | [`UnitAvailabilityCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/unit-availability-card.md) | `@glaze/unit-availability-card` | T | sales | Unit Availability — Floors and units · for sale, reserved, sold · area and price |
+| T44 | [`PayslipCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/payslip-card.md) | `@glaze/payslip-card` | T | workspace | Payslip — Net pay with a hide button · earnings and deductions · pay date |
+| T45 | [`QueueNumberCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/queue-number-card.md) | `@glaze/queue-number-card` | T | commerce | Queue Number — Your number · now serving · people ahead · expected wait |
+| T46 | [`DeliverySlotsCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/delivery-slots-card.md) | `@glaze/delivery-slots-card` | T | commerce | Delivery Slots — Days · time slots and fees · full slots · confirm |
+| T47 | [`ReceivingScanCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/receiving-scan-card.md) | `@glaze/receiving-scan-card` | T | industry | Receiving Scan — Scan field · expected and received · over and short |
+| T48 | [`LabResultsCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/lab-results-card.md) | `@glaze/lab-results-card` | T | health | Lab Results — Tests and values · position in the reference range · high and low |
+| T49 | [`PainMapCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/pain-map-card.md) | `@glaze/pain-map-card` | T | health | Pain Map — Front and back body figure · tap an area · pain level |
+| T50 | [`GradingRubricCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/grading-rubric-card.md) | `@glaze/grading-rubric-card` | T | learning | Grading Rubric — Student and assignment · points per criterion · total |
+| T51 | [`RouteOptionsCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/route-options-card.md) | `@glaze/route-options-card` | T | travel | Route Options — Start and end · legs of each option · fare · go |
 | L1 | [`HeroMetricCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/hero-metric-card.md) | `@glaze/hero-metric-card` | L | metrics | Hero Metric — Dark surface · trend line · 3 secondary metrics |
 | L2 | [`DonutChartCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/donut-chart-card.md) | `@glaze/donut-chart-card` | L | charts | Donut Chart — Multi-segment donut · center total · legend |
 | L3 | [`ItemListCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/item-list-card.md) | `@glaze/item-list-card` | L | workspace | Item List — Icons · titles · status pill rows |
@@ -1005,6 +1023,20 @@ One card of the Bento grid each. Install with `npx shadcn@latest add @glaze/<slu
 | L44 | [`SunburstCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/sunburst-card.md) | `@glaze/sunburst-card` | L | charts | Sunburst — Two rings of shares · items per group |
 | L45 | [`YearPixelsCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/year-pixels-card.md) | `@glaze/year-pixels-card` | L | health | Year in Pixels — One pixel per day · year picker · filter by level |
 | L46 | [`WarehouseMapCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/warehouse-map-card.md) | `@glaze/warehouse-map-card` | L | industry | Warehouse Map — Shelves from above · how full each bin is · docks |
+| L47 | [`SalesForecastCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/sales-forecast-card.md) | `@glaze/sales-forecast-card` | L | sales | Sales Forecast — Quota line · closed, committed and possible deals stacked · gap |
+| L48 | [`CallAnalysisCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/call-analysis-card.md) | `@glaze/call-analysis-card` | L | sales | Call Analysis — Talk track and share per speaker · playhead · key moments |
+| L49 | [`TimesheetCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/timesheet-card.md) | `@glaze/timesheet-card` | L | workspace | Timesheet — Hours per project and day · daily totals and overtime · submit |
+| L50 | [`FindTimeCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/find-time-card.md) | `@glaze/find-time-card` | L | workspace | Find a Time — Everyone’s free time overlaid · pick a slot · who is busy |
+| L51 | [`WorkloadCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/workload-card.md) | `@glaze/workload-card` | L | workspace | Workload — Load per person and week · full-capacity line · overload marker |
+| L52 | [`NineBoxCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/nine-box-card.md) | `@glaze/nine-box-card` | L | workspace | Nine-Box Grid — Performance and potential grid · move people by drag or arrow keys |
+| L53 | [`InvoiceMatchCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/invoice-match-card.md) | `@glaze/invoice-match-card` | L | finance | Invoice Match — Order, receipt and invoice line by line · mismatches · amount to pay |
+| L54 | [`ReceiptScanCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/receipt-scan-card.md) | `@glaze/receipt-scan-card` | L | finance | Receipt Scan — Document and fields linked both ways · fields to check · editable |
+| L55 | [`MortgageCalculatorCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/mortgage-calculator-card.md) | `@glaze/mortgage-calculator-card` | L | finance | Mortgage Calculator — Amount, term and rate sliders · monthly payment · principal and interest per year |
+| L56 | [`ReturnRequestCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/return-request-card.md) | `@glaze/return-request-card` | L | commerce | Return Request — Pick items and quantity · reason · refund amount |
+| L57 | [`TableMapCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/table-map-card.md) | `@glaze/table-map-card` | L | commerce | Table Map — Tables and seats · time seated · tables to clear |
+| L58 | [`VehicleStatusCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/vehicle-status-card.md) | `@glaze/vehicle-status-card` | L | travel | Vehicle Status — Top view with tire pressure · doors · range · lock |
+| L59 | [`RankChangesCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/rank-changes-card.md) | `@glaze/rank-changes-card` | L | charts | Rank Changes — Rank per period as lines · highlight one series |
+| L60 | [`AiImageVariationsCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/ai-image-variations-card.md) | `@glaze/ai-image-variations-card` | L | ai | Image Variations — Prompt · candidates · refine the one you pick |
 | F1 | [`DataTableCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/data-table-card.md) | `@glaze/data-table-card` | F | workspace | Data Table — Full-width table with sorting, search, filters, and column visibility |
 | F2 | [`HierarchyCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/hierarchy-card.md) | `@glaze/hierarchy-card` | F | ops | Hierarchy Tree — Root node · branching child node tree |
 | F3 | [`PhaseTimelineCard`](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/cards/phase-timeline-card.md) | `@glaze/phase-timeline-card` | F | workspace | Phase Timeline — Horizontal milestone nodes with connecting track |

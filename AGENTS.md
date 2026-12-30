@@ -54,7 +54,7 @@ registry/glaze/
   lib/formatted-input.tsx 边输边分组的输入框，卡号、IBAN 共用
   lib/date-picker-*.tsx   日期、周、月、季度、年选择器共用的选中状态与弹层（root）、月份等单元格（grid）
   ui/*.tsx                144 个基础组件（每个文件一个 registry:ui 条目）
-  cards/*.tsx             242 张卡片
+  cards/*.tsx             274 张卡片
   blocks/*.tsx            90 个区块
   pages/*.tsx             62 个页面
   {ui,cards,blocks,pages}/*.meta.json

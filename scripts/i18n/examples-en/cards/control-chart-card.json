@@ -1,0 +1,4 @@
+{
+  "${count} 个点超限": "${count} out of limits",
+  "全部在范围内": "All within limits"
+}

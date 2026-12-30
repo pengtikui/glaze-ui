@@ -1,0 +1,8 @@
+{
+  "接待中": "Busy",
+  "空闲": "Free",
+  "小休": "On break",
+  "排队中": "Waiting",
+  "最长等待": "Longest wait",
+  "{agent.name}，{STATUS": "{agent.name}, {STATUS"
+}

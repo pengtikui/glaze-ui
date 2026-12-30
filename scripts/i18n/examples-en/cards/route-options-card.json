@@ -1,0 +1,12 @@
+{
+  "步行": "Walk",
+  "地铁": "Metro",
+  "公交": "Bus",
+  "驾车": "Drive",
+  "骑行": "Bike",
+  "{minutesOf(r)} 分钟": "{minutesOf(r)} min",
+  "${r.arriveAt} 到": "arrive ${r.arriveAt}",
+  "`${label} ${leg.minutes} 分钟`": "`${label} ${leg.minutes} min`",
+  "{label} {leg.minutes} 分钟": "{label} {leg.minutes} min",
+  "出发": "Go"
+}

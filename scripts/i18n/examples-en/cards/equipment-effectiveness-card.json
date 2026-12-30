@@ -1,0 +1,9 @@
+{
+  "目标 {target}%": "Target {target}%",
+  "开动时间": "Availability",
+  "'速度'": "'Performance'",
+  "'合格'": "'Quality'",
+  "−{step.lost} 分钟": "−{step.lost} min",
+  "'剩余'": "'Left'",
+  "'损失'": "'Lost'"
+}

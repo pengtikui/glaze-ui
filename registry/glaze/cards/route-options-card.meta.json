@@ -1,0 +1,13 @@
+{
+  "code": "T51",
+  "componentName": "RouteOptionsCard",
+  "name": {
+    "zh": "路线对比",
+    "en": "Route Options"
+  },
+  "slots": {
+    "zh": "起点与终点 · 各方案分段用时 · 费用 · 出发",
+    "en": "Start and end · legs of each option · fare · go"
+  },
+  "domain": "travel"
+}

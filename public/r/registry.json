@@ -13142,7 +13142,7 @@
       ],
       "categories": [
         "cards",
-        "workspace",
+        "sales",
         "size-w"
       ],
       "files": [
@@ -13507,6 +13507,221 @@
           "path": "registry/glaze/cards/palette-strip-card.tsx",
           "type": "registry:component",
           "target": "components/cards/palette-strip-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "support-queue-card",
+      "type": "registry:component",
+      "title": "W78 Support Queue (SupportQueueCard)",
+      "description": "Support Queue (W78 · size W) — People waiting · longest wait · status and time per agent",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "sales",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/support-queue-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/support-queue-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "deal-card",
+      "type": "registry:component",
+      "title": "W79 Deal (DealCard)",
+      "description": "Deal (W79 · size W) — Amount and weighted amount · clickable stages and win rate · days in stage",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/bar-chart",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "sales",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/deal-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/deal-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "receivables-aging-card",
+      "type": "registry:component",
+      "title": "W80 Receivables Aging (ReceivablesAgingCard)",
+      "description": "Receivables Aging (W80 · size W) — Amount per age band · customers who owe · reminder button",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/tabs",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/receivables-aging-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/receivables-aging-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "equipment-effectiveness-card",
+      "type": "registry:component",
+      "title": "W81 Equipment Effectiveness (EquipmentEffectivenessCard)",
+      "description": "Equipment Effectiveness (W81 · size W) — OEE · losses in availability, performance and quality · target",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/bar-chart",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "industry",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/equipment-effectiveness-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/equipment-effectiveness-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "control-chart-card",
+      "type": "registry:component",
+      "title": "W82 Control Chart (ControlChartCard)",
+      "description": "Control Chart (W82 · size W) — Measurements · control limits · points out of limits",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/line-chart",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "industry",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/control-chart-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/control-chart-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pronunciation-card",
+      "type": "registry:component",
+      "title": "W83 Pronunciation (PronunciationCard)",
+      "description": "Pronunciation (W83 · size W) — Score per word · phonetics and tip · listen and retry",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "learning",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/pronunciation-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/pronunciation-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "utility-tiers-card",
+      "type": "registry:component",
+      "title": "W84 Utility Tiers (UtilityTiersCard)",
+      "description": "Utility Tiers (W84 · size W) — Usage this year · stepped price chart · left until next tier · cost",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/area-chart",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "life",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/utility-tiers-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/utility-tiers-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "latency-histogram-card",
+      "type": "registry:component",
+      "title": "W85 Latency Histogram (LatencyHistogramCard)",
+      "description": "Latency Histogram (W85 · size W) — Latency histogram · P50, P95 and P99 markers",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/bar-chart",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "charts",
+        "size-w"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/latency-histogram-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/latency-histogram-card.tsx"
         }
       ]
     },
@@ -14632,6 +14847,283 @@
           "path": "registry/glaze/cards/floor-directory-card.tsx",
           "type": "registry:component",
           "target": "components/cards/floor-directory-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "account-health-card",
+      "type": "registry:component",
+      "title": "T42 Account Health (AccountHealthCard)",
+      "description": "Account Health (T42 · size T) — Health score · radar chart of the factors · renewal date and amount",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/radar-chart",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "sales",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/account-health-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/account-health-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "unit-availability-card",
+      "type": "registry:component",
+      "title": "T43 Unit Availability (UnitAvailabilityCard)",
+      "description": "Unit Availability (T43 · size T) — Floors and units · for sale, reserved, sold · area and price",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "sales",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/unit-availability-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/unit-availability-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "payslip-card",
+      "type": "registry:component",
+      "title": "T44 Payslip (PayslipCard)",
+      "description": "Payslip (T44 · size T) — Net pay with a hide button · earnings and deductions · pay date",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/progress",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/payslip-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/payslip-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "queue-number-card",
+      "type": "registry:component",
+      "title": "T45 Queue Number (QueueNumberCard)",
+      "description": "Queue Number (T45 · size T) — Your number · now serving · people ahead · expected wait",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/rolling-number",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/queue-number-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/queue-number-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "delivery-slots-card",
+      "type": "registry:component",
+      "title": "T46 Delivery Slots (DeliverySlotsCard)",
+      "description": "Delivery Slots (T46 · size T) — Days · time slots and fees · full slots · confirm",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/radio",
+        "@glaze/radio-group",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toggle-group",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/delivery-slots-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/delivery-slots-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "receiving-scan-card",
+      "type": "registry:component",
+      "title": "T47 Receiving Scan (ReceivingScanCard)",
+      "description": "Receiving Scan (T47 · size T) — Scan field · expected and received · over and short",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/input",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "industry",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/receiving-scan-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/receiving-scan-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lab-results-card",
+      "type": "registry:component",
+      "title": "T48 Lab Results (LabResultsCard)",
+      "description": "Lab Results (T48 · size T) — Tests and values · position in the reference range · high and low",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "health",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/lab-results-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/lab-results-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pain-map-card",
+      "type": "registry:component",
+      "title": "T49 Pain Map (PainMapCard)",
+      "description": "Pain Map (T49 · size T) — Front and back body figure · tap an area · pain level",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/segmented-control",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "health",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/pain-map-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/pain-map-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grading-rubric-card",
+      "type": "registry:component",
+      "title": "T50 Grading Rubric (GradingRubricCard)",
+      "description": "Grading Rubric (T50 · size T) — Student and assignment · points per criterion · total",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/slider",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "learning",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/grading-rubric-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/grading-rubric-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "route-options-card",
+      "type": "registry:component",
+      "title": "T51 Route Options (RouteOptionsCard)",
+      "description": "Route Options (T51 · size T) — Start and end · legs of each option · fare · go",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "travel",
+        "size-t"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/route-options-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/route-options-card.tsx"
         }
       ]
     },
@@ -15919,6 +16411,405 @@
           "path": "registry/glaze/cards/warehouse-map-card.tsx",
           "type": "registry:component",
           "target": "components/cards/warehouse-map-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sales-forecast-card",
+      "type": "registry:component",
+      "title": "L47 Sales Forecast (SalesForecastCard)",
+      "description": "Sales Forecast (L47 · size L) — Quota line · closed, committed and possible deals stacked · gap",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/bar-chart",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "sales",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/sales-forecast-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/sales-forecast-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "call-analysis-card",
+      "type": "registry:component",
+      "title": "L48 Call Analysis (CallAnalysisCard)",
+      "description": "Call Analysis (L48 · size L) — Talk track and share per speaker · playhead · key moments",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/direction-provider",
+        "@glaze/slider",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "sales",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/call-analysis-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/call-analysis-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timesheet-card",
+      "type": "registry:component",
+      "title": "L49 Timesheet (TimesheetCard)",
+      "description": "Timesheet (L49 · size L) — Hours per project and day · daily totals and overtime · submit",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/bar-chart",
+        "@glaze/button",
+        "@glaze/input",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/timesheet-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/timesheet-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "find-time-card",
+      "type": "registry:component",
+      "title": "L50 Find a Time (FindTimeCard)",
+      "description": "Find a Time (L50 · size L) — Everyone’s free time overlaid · pick a slot · who is busy",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/button",
+        "@glaze/controllable",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/find-time-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/find-time-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workload-card",
+      "type": "registry:component",
+      "title": "L51 Workload (WorkloadCard)",
+      "description": "Workload (L51 · size L) — Load per person and week · full-capacity line · overload marker",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/bar-chart",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/workload-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/workload-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nine-box-card",
+      "type": "registry:component",
+      "title": "L52 Nine-Box Grid (NineBoxCard)",
+      "description": "Nine-Box Grid (L52 · size L) — Performance and potential grid · move people by drag or arrow keys",
+      "dependencies": [
+        "@dnd-kit/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/avatar",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "workspace",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/nine-box-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/nine-box-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "invoice-match-card",
+      "type": "registry:component",
+      "title": "L53 Invoice Match (InvoiceMatchCard)",
+      "description": "Invoice Match (L53 · size L) — Order, receipt and invoice line by line · mismatches · amount to pay",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/table",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/invoice-match-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/invoice-match-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "receipt-scan-card",
+      "type": "registry:component",
+      "title": "L54 Receipt Scan (ReceiptScanCard)",
+      "description": "Receipt Scan (L54 · size L) — Document and fields linked both ways · fields to check · editable",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/field",
+        "@glaze/input",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/receipt-scan-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/receipt-scan-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mortgage-calculator-card",
+      "type": "registry:component",
+      "title": "L55 Mortgage Calculator (MortgageCalculatorCard)",
+      "description": "Mortgage Calculator (L55 · size L) — Amount, term and rate sliders · monthly payment · principal and interest per year",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/bar-chart",
+        "@glaze/slider",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "finance",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/mortgage-calculator-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/mortgage-calculator-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "return-request-card",
+      "type": "registry:component",
+      "title": "L56 Return Request (ReturnRequestCard)",
+      "description": "Return Request (L56 · size L) — Pick items and quantity · reason · refund amount",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/checkbox",
+        "@glaze/number-field",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/toggle-group",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/return-request-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/return-request-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-map-card",
+      "type": "registry:component",
+      "title": "L57 Table Map (TableMapCard)",
+      "description": "Table Map (L57 · size L) — Tables and seats · time seated · tables to clear",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "commerce",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/table-map-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/table-map-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "vehicle-status-card",
+      "type": "registry:component",
+      "title": "L58 Vehicle Status (VehicleStatusCard)",
+      "description": "Vehicle Status (L58 · size L) — Top view with tire pressure · doors · range · lock",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/button",
+        "@glaze/progress",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "travel",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/vehicle-status-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/vehicle-status-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rank-changes-card",
+      "type": "registry:component",
+      "title": "L59 Rank Changes (RankChangesCard)",
+      "description": "Rank Changes (L59 · size L) — Rank per period as lines · highlight one series",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/line-chart",
+        "@glaze/style",
+        "@glaze/tile"
+      ],
+      "categories": [
+        "cards",
+        "charts",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/rank-changes-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/rank-changes-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-image-variations-card",
+      "type": "registry:component",
+      "title": "L60 Image Variations (AiImageVariationsCard)",
+      "description": "Image Variations (L60 · size L) — Prompt · candidates · refine the one you pick",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@glaze/ai-suggestions",
+        "@glaze/button",
+        "@glaze/input",
+        "@glaze/skeleton",
+        "@glaze/style",
+        "@glaze/tile",
+        "@glaze/tokens"
+      ],
+      "categories": [
+        "cards",
+        "ai",
+        "size-l"
+      ],
+      "files": [
+        {
+          "path": "registry/glaze/cards/ai-image-variations-card.tsx",
+          "type": "registry:component",
+          "target": "components/cards/ai-image-variations-card.tsx"
         }
       ]
     },

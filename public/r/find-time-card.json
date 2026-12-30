@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "find-time-card",
+  "type": "registry:component",
+  "title": "L50 Find a Time (FindTimeCard)",
+  "description": "Find a Time (L50 · size L) — Everyone’s free time overlaid · pick a slot · who is busy",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/avatar",
+    "@glaze/button",
+    "@glaze/controllable",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "workspace",
+    "size-l"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/find-time-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/find-time-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Avatar, AvatarFallback } from '@/components/ui/avatar'\nimport { Button } from '@/components/ui/button'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { useRovingFocus } from '@/lib/controllable'\nimport { TILE_THEMES, type Hue } from '@/lib/tokens'\n\nexport interface FindTimeCardProps extends CardTileProps {\n  /** What the meeting is about */\n  title: string\n  /** Column heads, one per day */\n  days: { label: string; date: string }[]\n  /** Working hours shown, such as `[9, 18]` */\n  hours?: [start: number, end: number]\n  /** People to bring together */\n  people: FindTimePerson[]\n  /** Called with the day index, the start hour and who is free when the slot is booked */\n  onBook?: (slot: { day: number; hour: number; free: string[] }) => void\n}\n\nexport interface FindTimePerson {\n  name: string\n  initials: string\n  hue?: Hue\n  /** Busy hours per day, each as `[start, end]` */\n  busy: readonly (readonly (readonly [start: number, end: number])[])[]\n}\n\n/** The darker a slot, the more people are free. Starts on the first slot that suits everyone. */\nexport function FindTimeCard({\n  title,\n  days,\n  hours = [9, 18],\n  people,\n  onBook,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: FindTimeCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [open, close] = hours\n  const rows = Array.from({ length: close - open }, (_, i) => open + i)\n  const freeAt = (day: number, hour: number) =>\n    people.filter((p) => !(p.busy[day] ?? []).some(([start, end]) => start < hour + 1 && hour < end))\n  const slots = rows.flatMap((hour) => days.map((_, day) => ({ day, hour, free: freeAt(day, hour) })))\n  const best = [...slots].sort((a, b) => b.free.length - a.free.length || a.day - b.day || a.hour - b.hour)[0]\n  const [picked, setPicked] = React.useState({ day: best.day, hour: best.hour })\n  const [booked, setBooked] = React.useState(false)\n  const focusItem = useRovingFocus(slots.length, days.length)\n  const free = freeAt(picked.day, picked.hour)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"find-time-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"truncate text-lg font-semibold\">{title}</span>\n        <span className=\"flex gap-1\">\n          {people.map((p) => {\n            const busy = !free.includes(p)\n            return (\n              <Avatar key={p.name} hue={p.hue} size=\"sm\" title={p.name} className={cn('transition-opacity', busy && 'opacity-30')}>\n                <AvatarFallback>{p.initials}</AvatarFallback>\n              </Avatar>\n            )\n          })}\n        </span>\n      </div>\n\n      <div className=\"grid flex-1 gap-1\" style={{ gridTemplateColumns: `2.75rem repeat(${days.length}, minmax(0, 1fr))`, gridAutoRows: 'minmax(24px, 1fr)' }}>\n        <span />\n        {days.map((day, d) => (\n          <span key={day.date} className={cn('truncate text-center text-xs', d === picked.day ? 'font-medium' : 'text-(--tile-soft)')}>\n            {day.label} {day.date}\n          </span>\n        ))}\n        {slots.map((slot, i) => {\n          const share = slot.free.length / people.length\n          const active = slot.day === picked.day && slot.hour === picked.hour\n          return (\n            <React.Fragment key={`${slot.day}-${slot.hour}`}>\n              {slot.day === 0 && <span className=\"self-center text-xs text-(--tile-soft) tabular-nums\">{slot.hour}:00</span>}\n              <button\n                {...focusItem(i)}\n                type=\"button\"\n                aria-pressed={active}\n                aria-label={`${days[slot.day].label} ${slot.hour}:00, ${slot.free.length} free`}\n                onClick={() => {\n                  setPicked({ day: slot.day, hour: slot.hour })\n                  setBooked(false)\n                }}\n                className=\"cursor-pointer rounded-[5px] outline-none hover:brightness-95 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:ring-2 aria-pressed:ring-(--tile-ink)\"\n                style={{\n                  backgroundColor:\n                    share === 1\n                      ? theme.accent\n                      : `color-mix(in srgb, ${theme.accent} ${Math.round(share * share * 45)}%, ${theme.track})`,\n                }}\n              />\n            </React.Fragment>\n          )\n        })}\n      </div>\n\n      <div className=\"flex items-center justify-between gap-3\">\n        <div className=\"flex min-w-0 flex-col\" aria-live=\"polite\">\n          <span className=\"text-base font-semibold tabular-nums\">\n            {days[picked.day].label} {picked.hour}:00–{picked.hour + 1}:00\n          </span>\n          <span className=\"truncate text-sm text-(--tile-soft)\">\n            {free.length === people.length\n              ? 'Everyone is free'\n              : `${people.filter((p) => !free.includes(p)).map((p) => p.name).join(', ')} busy`}\n          </span>\n        </div>\n        <Button\n          variant={theme.dark ? 'dark-surface' : 'primary'}\n          disabled={booked}\n          onClick={() => {\n            setBooked(true)\n            onBook?.({ ...picked, free: free.map((p) => p.name) })\n          }}\n        >\n          {booked ? 'Booked' : 'Book'}\n        </Button>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-image-variations-card",
+  "type": "registry:component",
+  "title": "L60 Image Variations (AiImageVariationsCard)",
+  "description": "Image Variations (L60 · size L) — Prompt · candidates · refine the one you pick",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/ai-suggestions",
+    "@glaze/button",
+    "@glaze/input",
+    "@glaze/skeleton",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "ai",
+    "size-l"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/ai-image-variations-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/ai-image-variations-card.tsx",
+      "content": "import * as React from 'react'\nimport { ArrowUpIcon, DownloadSimpleIcon, ShuffleIcon } from '@phosphor-icons/react'\nimport { cn } from 'cn'\nimport { AiSuggestion, AiSuggestions } from '@/components/ui/ai-suggestions'\nimport { Button } from '@/components/ui/button'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input'\nimport { Skeleton } from '@/components/ui/skeleton'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface AiImageVariationsCardProps extends CardTileProps {\n  /** Prompt the images were made from */\n  prompt: string\n  /** Generated candidates */\n  images: GeneratedImage[]\n  /** Id of the image shown large at first */\n  defaultImage?: string\n  /** Ready-made changes offered as chips */\n  suggestions?: string[]\n  /** Covers the images while new ones are being generated */\n  generating?: boolean\n  /** Called with the picked image and the change that was asked for */\n  onRefine?: (image: GeneratedImage, change: string) => void\n  /** Called with the picked image when similar ones are wanted */\n  onVary?: (image: GeneratedImage) => void\n  /** Called with the picked image when it is downloaded */\n  onDownload?: (image: GeneratedImage) => void\n}\n\nexport interface GeneratedImage {\n  id: string\n  src: string\n  alt: string\n}\n\nexport function AiImageVariationsCard({\n  prompt,\n  images,\n  defaultImage,\n  suggestions = [],\n  generating = false,\n  onRefine,\n  onVary,\n  onDownload,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: AiImageVariationsCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [picked, setPicked] = React.useState(defaultImage ?? images[0]?.id)\n  const [change, setChange] = React.useState('')\n  const image = images.find((i) => i.id === picked) ?? images[0]\n\n  const refine = (text: string) => {\n    if (!text.trim() || generating) return\n    setChange('')\n    onRefine?.(image, text.trim())\n  }\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"ai-image-variations-card\" className={cn('gap-4', className)} {...props}>\n      <p className=\"m-0 line-clamp-2 text-sm\">{prompt}</p>\n\n      <div className=\"flex min-h-0 flex-1 gap-2\">\n        <div className=\"relative min-h-60 min-w-0 flex-1 overflow-hidden rounded-inner\">\n          <img src={image.src} alt={image.alt} className=\"absolute inset-0 size-full object-cover\" />\n          {generating && <Skeleton className=\"absolute inset-0 rounded-none\" />}\n          {!generating && (\n            <span className=\"glaze-on-dark absolute end-3 bottom-3 flex gap-2\">\n              <Button size=\"icon\" variant=\"dark-surface\" className=\"bg-glaze-ink/70 hover:bg-glaze-ink/85\" aria-label=\"Make similar images\" onClick={() => onVary?.(image)}>\n                <ShuffleIcon size={18} />\n              </Button>\n              <Button size=\"icon\" variant=\"dark-surface\" className=\"bg-glaze-ink/70 hover:bg-glaze-ink/85\" aria-label=\"Download\" onClick={() => onDownload?.(image)}>\n                <DownloadSimpleIcon size={18} />\n              </Button>\n            </span>\n          )}\n        </div>\n        <div className=\"flex w-16 shrink-0 flex-col gap-2 sm:w-20\">\n          {images.map((i) => (\n            <button\n              key={i.id}\n              type=\"button\"\n              aria-label={i.alt}\n              aria-pressed={i.id === image.id}\n              disabled={generating}\n              onClick={() => setPicked(i.id)}\n              className=\"relative min-h-0 flex-1 cursor-pointer overflow-hidden rounded-control outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 aria-pressed:ring-2 aria-pressed:ring-(--tile-ink) aria-pressed:ring-offset-2 aria-pressed:ring-offset-(--tile-bg)\"\n            >\n              {generating ? <Skeleton className=\"absolute inset-0 rounded-none\" /> : <img src={i.src} alt=\"\" className=\"absolute inset-0 size-full object-cover\" />}\n            </button>\n          ))}\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-2.5\">\n        {suggestions.length > 0 && (\n          <AiSuggestions>\n            {suggestions.map((text) => (\n              <AiSuggestion key={text} suggestion={text} disabled={generating} onSelect={refine} className=\"bg-(--tile-track)/70 hover:bg-(--tile-track) disabled:opacity-50\" />\n            ))}\n          </AiSuggestions>\n        )}\n        <InputGroup surface={theme.id === 'white' ? 'soft' : 'white'}>\n          <InputGroupInput\n            aria-label=\"Change to make\"\n            placeholder=\"What should change?\"\n            value={change}\n            onChange={(event) => setChange(event.target.value)}\n            onKeyDown={(event) => {\n              if (event.key === 'Enter' && !event.nativeEvent.isComposing) refine(change)\n            }}\n          />\n          <InputGroupAddon align=\"inline-end\">\n            <Button size=\"icon\" className=\"-me-2 size-8\" aria-label=\"Send\" disabled={!change.trim() || generating} onClick={() => refine(change)}>\n              <ArrowUpIcon size={16} weight=\"bold\" />\n            </Button>\n          </InputGroupAddon>\n        </InputGroup>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

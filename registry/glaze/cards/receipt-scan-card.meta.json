@@ -1,0 +1,13 @@
+{
+  "code": "L54",
+  "componentName": "ReceiptScanCard",
+  "name": {
+    "zh": "票据识别",
+    "en": "Receipt Scan"
+  },
+  "slots": {
+    "zh": "票据图与字段互相定位 · 待核对字段 · 可修改",
+    "en": "Document and fields linked both ways · fields to check · editable"
+  },
+  "domain": "finance"
+}

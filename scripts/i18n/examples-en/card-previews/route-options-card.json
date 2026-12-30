@@ -1,0 +1,9 @@
+{
+  "公司": "Office",
+  "虹桥火车站": "Union Station",
+  "10 号线": "Line 10",
+  "延安高架": "I-280",
+  "71 路": "71",
+  "¥": "$",
+  "开始导航，${route.arriveAt} 到": "Navigating, arrive ${route.arriveAt}"
+}

@@ -1,0 +1,13 @@
+{
+  "code": "T42",
+  "componentName": "AccountHealthCard",
+  "name": {
+    "zh": "客户健康度",
+    "en": "Account Health"
+  },
+  "slots": {
+    "zh": "健康分 · 分项雷达图 · 续约日期与金额",
+    "en": "Health score · radar chart of the factors · renewal date and amount"
+  },
+  "domain": "sales"
+}

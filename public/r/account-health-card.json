@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "account-health-card",
+  "type": "registry:component",
+  "title": "T42 Account Health (AccountHealthCard)",
+  "description": "Account Health (T42 · size T) — Health score · radar chart of the factors · renewal date and amount",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/radar-chart",
+    "@glaze/style",
+    "@glaze/tile"
+  ],
+  "categories": [
+    "cards",
+    "sales",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/account-health-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/account-health-card.tsx",
+      "content": "import { cn } from 'cn'\nimport { RadarChart } from '@/components/ui/radar-chart'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\n\nexport interface AccountHealthCardProps extends CardTileProps {\n  /** Customer name */\n  company: string\n  /** What the score is made of; the health score is their average */\n  factors: AccountHealthFactor[]\n  /** Change of the score since last month */\n  delta?: number\n  /** Next renewal */\n  renewal: { date: string; amount: string }\n}\n\nexport interface AccountHealthFactor {\n  label: string\n  /** 0 to 100 */\n  score: number\n  /** The fact behind the score */\n  note: string\n}\n\n/** The score of every factor on one shape, so the weak side shows as a dent. */\nexport function AccountHealthCard({\n  company,\n  factors,\n  delta,\n  renewal,\n  size = 't',\n  tone = 'mint',\n  className,\n  ...props\n}: AccountHealthCardProps) {\n  const weakest = Math.min(...factors.map((f) => f.score))\n  const score = Math.round(factors.reduce((sum, f) => sum + f.score, 0) / factors.length)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"account-health-card\" className={cn('gap-4', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-3\">\n        <span className=\"min-w-0 truncate text-base font-semibold\">{company}</span>\n        <span className=\"flex shrink-0 flex-col items-end\">\n          <span className=\"text-4xl leading-8 font-bold tracking-tight tabular-nums\">{score}</span>\n          {delta !== undefined && (\n            <span className=\"text-xs text-(--tile-soft) tabular-nums\">\n              vs last month {delta > 0 ? '+' : ''}\n              {delta}\n            </span>\n          )}\n        </span>\n      </div>\n\n      <RadarChart\n        aria-label={company}\n        data={factors}\n        angleKey=\"label\"\n        series={[{ dataKey: 'score', label: 'Score', color: 'var(--tile-accent)', fillOpacity: 0.35 }]}\n        gridType=\"circle\"\n        outerRadius=\"66%\"\n        className=\"h-52\"\n      />\n\n      <ul className=\"m-0 flex list-none flex-col gap-2 p-0\">\n        {factors.map((factor) => (\n          <li key={factor.label} className=\"flex items-baseline gap-2 text-sm\">\n            <span className=\"shrink-0 font-medium\">{factor.label}</span>\n            <span className=\"min-w-0 flex-1 truncate text-xs text-(--tile-soft)\">{factor.note}</span>\n            <span className={cn('tabular-nums', factor.score === weakest && 'font-semibold text-glaze-coral-700')}>{factor.score}</span>\n          </li>\n        ))}\n      </ul>\n\n      <div className=\"flex items-baseline justify-between gap-2 border-t border-(--tile-track) pt-3 text-sm\">\n        <span className=\"text-(--tile-soft)\">Renews {renewal.date}</span>\n        <span className=\"font-semibold tabular-nums\">{renewal.amount}</span>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

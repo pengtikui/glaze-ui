@@ -1,0 +1,7 @@
+{
+  "上升 ${change} 位": "up ${change}",
+  "下降 ${-change} 位": "down ${-change}",
+  "名次不变": "unchanged",
+  "`${s.name}，${": "`${s.name}, ${",
+  "`${p}第 ${s.ranks[i]} 名`).join('，')": "`${p} no. ${s.ranks[i]}`).join(', ')"
+}

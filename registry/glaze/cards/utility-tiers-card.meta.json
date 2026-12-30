@@ -1,0 +1,13 @@
+{
+  "code": "W84",
+  "componentName": "UtilityTiersCard",
+  "name": {
+    "zh": "阶梯用量",
+    "en": "Utility Tiers"
+  },
+  "slots": {
+    "zh": "本年用量 · 阶梯价格图 · 距下一档 · 预计费用",
+    "en": "Usage this year · stepped price chart · left until next tier · cost"
+  },
+  "domain": "life"
+}

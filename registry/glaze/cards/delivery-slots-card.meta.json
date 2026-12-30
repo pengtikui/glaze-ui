@@ -1,0 +1,13 @@
+{
+  "code": "T46",
+  "componentName": "DeliverySlotsCard",
+  "name": {
+    "zh": "配送时段",
+    "en": "Delivery Slots"
+  },
+  "slots": {
+    "zh": "日期切换 · 时段与运费 · 约满状态 · 确认",
+    "en": "Days · time slots and fees · full slots · confirm"
+  },
+  "domain": "commerce"
+}

@@ -1,0 +1,13 @@
+{
+  "左后": "Rear left",
+  "左前": "Front left",
+  "右后": "Rear right",
+  "右前": "Front right",
+  "公里": "km",
+  "'车门'": "'Doors'",
+  ".join('、')}未关": ".join(', ')} open",
+  "已关好": "Closed",
+  "'解锁'": "'Unlock'",
+  "'上锁'": "'Lock'",
+  "\"剩余\"": "\"Remaining\""
+}

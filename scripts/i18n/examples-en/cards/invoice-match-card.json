@@ -1,0 +1,16 @@
+{
+  "currency = '¥'": "currency = '$'",
+  "aria-label=\"不一致\"": "aria-label=\"Does not match\"",
+  "aria-label=\"一致\"": "aria-label=\"Matches\"",
+  "多开": "Overbilled",
+  ">商品<": ">Item<",
+  ">采购单<": ">Ordered<",
+  ">收货单<": ">Received<",
+  ">发票<": ">Invoiced<",
+  "'已提交付款'": "'Payment approved'",
+  "'已退回供应商'": "'Sent back to supplier'",
+  "退回\n": "Send back\n",
+  "按应付付款": "Pay amount due",
+  ">应付</span>": ">Due</span>",
+  "/ 发票 {": "/ billed {"
+}

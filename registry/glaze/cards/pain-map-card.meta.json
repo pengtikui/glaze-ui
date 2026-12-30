@@ -1,0 +1,13 @@
+{
+  "code": "T49",
+  "componentName": "PainMapCard",
+  "name": {
+    "zh": "疼痛部位",
+    "en": "Pain Map"
+  },
+  "slots": {
+    "zh": "正面与背面人体图 · 点选部位 · 疼痛程度",
+    "en": "Front and back body figure · tap an area · pain level"
+  },
+  "domain": "health"
+}

@@ -1,0 +1,13 @@
+{
+  "code": "L60",
+  "componentName": "AiImageVariationsCard",
+  "name": {
+    "zh": "图片生成",
+    "en": "Image Variations"
+  },
+  "slots": {
+    "zh": "提示词 · 候选图 · 选图后继续修改",
+    "en": "Prompt · candidates · refine the one you pick"
+  },
+  "domain": "ai"
+}

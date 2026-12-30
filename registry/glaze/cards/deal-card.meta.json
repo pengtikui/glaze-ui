@@ -1,0 +1,13 @@
+{
+  "code": "W79",
+  "componentName": "DealCard",
+  "name": {
+    "zh": "商机",
+    "en": "Deal"
+  },
+  "slots": {
+    "zh": "金额与加权金额 · 可点的阶段与赢率 · 停留天数",
+    "en": "Amount and weighted amount · clickable stages and win rate · days in stage"
+  },
+  "domain": "sales"
+}

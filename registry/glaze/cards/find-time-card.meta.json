@@ -1,0 +1,13 @@
+{
+  "code": "L50",
+  "componentName": "FindTimeCard",
+  "name": {
+    "zh": "约时间",
+    "en": "Find a Time"
+  },
+  "slots": {
+    "zh": "多人空闲叠加 · 选时段 · 谁没空",
+    "en": "Everyone’s free time overlaid · pick a slot · who is busy"
+  },
+  "domain": "workspace"
+}

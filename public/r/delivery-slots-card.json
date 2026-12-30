@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "delivery-slots-card",
+  "type": "registry:component",
+  "title": "T46 Delivery Slots (DeliverySlotsCard)",
+  "description": "Delivery Slots (T46 · size T) — Days · time slots and fees · full slots · confirm",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/button",
+    "@glaze/radio",
+    "@glaze/radio-group",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/toggle-group",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "commerce",
+    "size-t"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/delivery-slots-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/delivery-slots-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { Button } from '@/components/ui/button'\nimport { Radio } from '@/components/ui/radio'\nimport { RadioGroup } from '@/components/ui/radio-group'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'\nimport { TILE_THEMES } from '@/lib/tokens'\n\nexport interface DeliverySlotsCardProps extends CardTileProps {\n  /** Heading of the card */\n  title?: string\n  /** Days that can be picked, with their time slots */\n  days: DeliveryDay[]\n  /** Symbol placed before the fees */\n  currency?: string\n  /** Called with the day and slot when the choice is confirmed */\n  onConfirm?: (day: DeliveryDay, slot: DeliverySlot) => void\n}\n\nexport interface DeliveryDay {\n  /** Weekday, or a word such as today */\n  label: string\n  date: string\n  slots: DeliverySlot[]\n}\n\nexport interface DeliverySlot {\n  time: string\n  /** Delivery fee; 0 is free */\n  fee: number\n  /** No room left */\n  full?: boolean\n}\n\nexport function DeliverySlotsCard({\n  title = 'Delivery time',\n  days,\n  currency = '$',\n  onConfirm,\n  size = 't',\n  tone = 'white',\n  className,\n  ...props\n}: DeliverySlotsCardProps) {\n  const theme = TILE_THEMES[tone]\n  const [dayIndex, setDayIndex] = React.useState(() => Math.max(0, days.findIndex((d) => d.slots.some((s) => !s.full))))\n  const [time, setTime] = React.useState<string | null>(null)\n  const [confirmed, setConfirmed] = React.useState(false)\n  const day = days[dayIndex]\n  const slot = day.slots.find((s) => s.time === time && !s.full)\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"delivery-slots-card\" className={cn('gap-4', className)} {...props}>\n      <span className=\"text-base font-semibold\">{title}</span>\n\n      <ToggleGroup\n        aria-label=\"Date\"\n        value={[day.date]}\n        onValueChange={([date]) => {\n          if (!date) return\n          setDayIndex(days.findIndex((d) => d.date === date))\n          setTime(null)\n          setConfirmed(false)\n        }}\n        className=\"grid auto-cols-fr grid-flow-col bg-transparent p-0\"\n      >\n        {days.map((d) => (\n          <ToggleGroupItem key={d.date} value={d.date} pressScale={false} className=\"h-auto min-w-0 flex-col gap-0 rounded-control bg-transparent px-1 py-1.5 text-(--tile-ink)\">\n            <span className=\"max-w-full truncate text-xs\">{d.label}</span>\n            <span className=\"text-lg font-semibold tabular-nums\">{d.date}</span>\n          </ToggleGroupItem>\n        ))}\n      </ToggleGroup>\n\n      <RadioGroup\n        aria-label={title}\n        value={time}\n        onValueChange={(next) => {\n          setTime(next as string)\n          setConfirmed(false)\n        }}\n        className=\"flex-1 gap-1.5\"\n      >\n        {day.slots.map((s) => (\n          <label\n            key={s.time}\n            className={cn(\n              'flex min-h-11 flex-1 items-center gap-2.5 rounded-control bg-(--tile-track)/50 px-3 text-sm has-data-checked:bg-glaze-accent-100 has-data-checked:text-glaze-accent-900',\n              s.full ? 'text-(--tile-soft)' : 'cursor-pointer',\n            )}\n          >\n            <Radio value={s.time} disabled={s.full} />\n            <span className={cn('flex-1 font-medium tabular-nums', s.full && 'font-normal line-through')}>{s.time}</span>\n            <span className=\"tabular-nums\">{s.full ? 'Full' : s.fee === 0 ? 'Free' : `${currency}${s.fee}`}</span>\n          </label>\n        ))}\n      </RadioGroup>\n\n      <Button\n        variant={theme.dark ? 'dark-surface' : 'primary'}\n        disabled={!slot || confirmed}\n        onClick={() => {\n          if (!slot) return\n          setConfirmed(true)\n          onConfirm?.(day, slot)\n        }}\n      >\n        {confirmed ? 'Selected' : 'Confirm'}\n      </Button>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

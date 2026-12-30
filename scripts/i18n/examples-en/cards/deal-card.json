@@ -1,0 +1,9 @@
+{
+  "currency = '¥'": "currency = '$'",
+  "加权 {money(": "Weighted {money(",
+  "预计成交": "Expected close",
+  "停留 ${days} 天": "${days} days in stage",
+  "今天进入": "Moved today",
+  "阶段：${": "Stage: ${",
+  "'赢单率'": "'Chance of winning'"
+}

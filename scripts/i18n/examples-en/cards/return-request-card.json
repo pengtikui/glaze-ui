@@ -1,0 +1,12 @@
+{
+  "currency = '¥'": "currency = '$'",
+  ">退货<": ">Return items<",
+  "减少 ${item.name}": "Decrease ${item.name}",
+  "${item.name} 退货数量": "${item.name} quantity to return",
+  "增加 ${item.name}": "Increase ${item.name}",
+  "aria-label=\"退货原因\"": "aria-label=\"Reason\"",
+  "退款 · 已扣运费 ${": "Refund · less shipping ${",
+  "'退款'": "'Refund'",
+  "'已申请'": "'Requested'",
+  "'申请退货'": "'Request return'"
+}

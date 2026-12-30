@@ -1,0 +1,12 @@
+{
+  "'入座'": "'Seat guests'",
+  "'离店'": "'Guests left'",
+  "'清好了'": "'Mark clean'",
+  "{room} · 空桌": "{room} · free tables",
+  "['free', '空']": "['free', 'Free']",
+  "'用餐'": "'Seated'",
+  "'待清台'": "'To clear'",
+  "`${t.id} 桌，${t.seats} 人`": "`Table ${t.id}, seats ${t.seats}`",
+  "{table.seats} 人桌": "seats {table.seats}",
+  " · 已坐 ${table.minutes ?? 0} 分钟": " · ${table.minutes ?? 0} min so far"
+}

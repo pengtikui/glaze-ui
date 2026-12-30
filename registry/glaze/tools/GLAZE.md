@@ -4,7 +4,7 @@ This project builds its interface with Glaze: React components on Base UI 1.10 a
 
 ## Look before you build
 
-Glaze has 62 pages, 90 blocks, 242 cards and 144 UI components. Check them in that order and install what fits instead of writing it by hand:
+Glaze has 62 pages, 90 blocks, 274 cards and 144 UI components. Check them in that order and install what fits instead of writing it by hand:
 
 1. Read the catalog: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md (one line per item), or search https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-index.json by keyword.
 2. Read the item's own page before using it: `https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/{components|cards|blocks|pages}/<slug>.md` has the install command, a working example and every prop.

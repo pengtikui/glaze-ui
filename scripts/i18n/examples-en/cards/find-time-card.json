@@ -1,0 +1,7 @@
+{
+  ":00，${slot.free.length} 人有空": ":00, ${slot.free.length} free",
+  "所有人都有空": "Everyone is free",
+  ".join('、')}没空": ".join(', ')} busy",
+  "已预约": "Booked",
+  "'预约'": "'Book'"
+}

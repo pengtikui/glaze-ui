@@ -1,0 +1,17 @@
+{
+  "新店开业筹备会": "Store opening kickoff",
+  "周一": "Mon",
+  "周二": "Tue",
+  "周三": "Wed",
+  "周四": "Thu",
+  "周五": "Fri",
+  "方晓晴": "Fay Fang",
+  "initials: '方'": "initials: 'F'",
+  "贺之舟": "Joe Hartley",
+  "initials: '贺'": "initials: 'J'",
+  "宋以宁": "Ning Song",
+  "initials: '宋'": "initials: 'N'",
+  "罗一鸣": "Leo Rossi",
+  "initials: '罗'": "initials: 'L'",
+  "已邀请 ${free.length} 人": "${free.length} people invited"
+}

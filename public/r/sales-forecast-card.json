@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sales-forecast-card",
+  "type": "registry:component",
+  "title": "L47 Sales Forecast (SalesForecastCard)",
+  "description": "Sales Forecast (L47 · size L) — Quota line · closed, committed and possible deals stacked · gap",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@glaze/bar-chart",
+    "@glaze/style",
+    "@glaze/tile",
+    "@glaze/tokens"
+  ],
+  "categories": [
+    "cards",
+    "sales",
+    "size-l"
+  ],
+  "files": [
+    {
+      "path": "registry/glaze/cards/sales-forecast-card.tsx",
+      "type": "registry:component",
+      "target": "components/cards/sales-forecast-card.tsx",
+      "content": "import * as React from 'react'\nimport { cn } from 'cn'\nimport { BarChart } from '@/components/ui/bar-chart'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { alpha } from '@/lib/tokens'\n\nexport interface SalesForecastCardProps extends CardTileProps {\n  /** Heading of the card */\n  title: string\n  /** Period the quota covers */\n  period?: string\n  /** Amount to reach in the period */\n  quota: number\n  /** Layers from certain to possible; each one is stacked on the ones before it */\n  layers: SalesForecastLayer[]\n  /** Index of the last layer counted in the forecast at first */\n  defaultLayer?: number\n  /** Symbol placed before the amounts */\n  currency?: string\n  /** Called with the index of the last counted layer when another one is picked */\n  onLayerChange?: (index: number) => void\n}\n\nexport interface SalesForecastLayer {\n  label: string\n  amount: number\n  /** Number of deals in the layer */\n  deals?: number\n}\n\nconst SHADES = [100, 55, 25]\n\n/** Pick a layer to count everything up to it; the headline says how far that is from the quota. */\nexport function SalesForecastCard({\n  title,\n  period,\n  quota,\n  layers,\n  defaultLayer = 1,\n  currency = '$',\n  onLayerChange,\n  size = 'l',\n  tone = 'white',\n  className,\n  ...props\n}: SalesForecastCardProps) {\n  const [counted, setCounted] = React.useState(Math.min(defaultLayer, layers.length - 1))\n  const money = (value: number) => `${currency}${Math.round(value).toLocaleString('en-US')}`\n  const sum = layers.reduce((total, layer) => total + layer.amount, 0)\n  const forecast = layers.slice(0, counted + 1).reduce((total, layer) => total + layer.amount, 0)\n  const gap = quota - forecast\n  const shade = (i: number) => alpha('var(--tile-accent)', SHADES[Math.min(i, SHADES.length - 1)] * (i <= counted ? 1 : 0.6))\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"sales-forecast-card\" className={cn('gap-5', className)} {...props}>\n      <div className=\"flex items-start justify-between gap-4\">\n        <div className=\"flex min-w-0 flex-col\">\n          <span className=\"truncate text-sm text-(--tile-soft)\">{[title, period].filter(Boolean).join(' · ')}</span>\n          <span className=\"text-3xl font-bold tracking-tight tabular-nums sm:text-4xl\" aria-live=\"polite\">\n            {money(forecast)}\n          </span>\n        </div>\n        <div className=\"flex shrink-0 flex-col items-end\">\n          <span className=\"text-sm text-(--tile-soft)\">{gap > 0 ? 'To go' : 'Over'}</span>\n          <span className={cn('text-xl font-semibold tracking-tight tabular-nums', gap > 0 && 'text-glaze-coral-700')}>\n            {money(Math.abs(gap))}\n          </span>\n        </div>\n      </div>\n\n      <BarChart\n        aria-label={title}\n        data={[{ title, ...Object.fromEntries(layers.map((layer, i) => [`l${i}`, layer.amount])) }]}\n        xKey=\"title\"\n        series={layers.map((layer, i) => ({ dataKey: `l${i}`, label: layer.label, color: shade(i) }))}\n        orientation=\"horizontal\"\n        stacked\n        radius={4}\n        showGrid={false}\n        showXAxis={false}\n        valueDomain={[0, Math.max(sum, quota) * 1.04]}\n        referenceLine={{ value: quota, color: 'var(--tile-ink)' }}\n        valueFormatter={(value) => money(Number(value))}\n        margin={{ top: 0, right: 0, bottom: 0, left: 0 }}\n        className=\"h-14\"\n      />\n\n      <div className=\"-mx-3 flex flex-1 flex-col justify-around gap-1\">\n        {layers.map((layer, i) => (\n          <button\n            key={layer.label}\n            type=\"button\"\n            aria-pressed={i <= counted}\n            onClick={() => {\n              setCounted(i)\n              onLayerChange?.(i)\n            }}\n            className={cn(\n              'glaze-focus flex min-h-12 cursor-pointer items-center gap-3 rounded-control px-3 text-start text-sm hover:bg-(--tile-track)/50',\n              i > counted && 'text-(--tile-soft)',\n            )}\n          >\n            <span aria-hidden className=\"size-3 shrink-0 rounded-[4px]\" style={{ backgroundColor: shade(i) }} />\n            <span className=\"min-w-0 flex-1 truncate font-medium\">{layer.label}</span>\n            {layer.deals !== undefined && <span className=\"shrink-0 text-(--tile-soft)\">{layer.deals} deals</span>}\n            <span className=\"w-28 shrink-0 text-end text-base font-semibold tabular-nums\">{money(layer.amount)}</span>\n          </button>\n        ))}\n        <span className=\"flex min-h-12 items-center gap-3 px-3 text-sm\">\n          <span aria-hidden className=\"h-3.5 w-3 shrink-0 border-s-2 border-dashed border-(--tile-ink) ms-1 -me-1\" />\n          <span className=\"min-w-0 flex-1 truncate font-medium\">Quota</span>\n          <span className=\"text-base font-semibold tabular-nums\">{money(quota)}</span>\n        </span>\n      </div>\n    </Tile>\n  )\n}\n"
+    }
+  ]
+}

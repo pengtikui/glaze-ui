@@ -1,0 +1,13 @@
+{
+  "code": "W82",
+  "componentName": "ControlChartCard",
+  "name": {
+    "zh": "质量控制图",
+    "en": "Control Chart"
+  },
+  "slots": {
+    "zh": "测量值 · 控制上下限 · 超限点",
+    "en": "Measurements · control limits · points out of limits"
+  },
+  "domain": "industry"
+}

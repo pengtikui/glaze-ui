@@ -1,0 +1,4 @@
+{
+  "临江苑 3 号楼": "Riverside, Tower 3",
+  "`¥${PRICES[n] - i * 4} 万`": "`$${PRICES[n] - i * 4}k`"
+}

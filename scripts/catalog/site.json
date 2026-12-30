@@ -113,6 +113,11 @@
       "en": "Workspace & Projects"
     },
     {
+      "id": "sales",
+      "title": "销售与客服",
+      "en": "Sales & Support"
+    },
+    {
       "id": "controls",
       "title": "控制与表单",
       "en": "Controls & Forms"

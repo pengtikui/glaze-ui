@@ -1,0 +1,13 @@
+{
+  "currency = '¥'": "currency = '$'",
+  "'房贷试算'": "'Mortgage'",
+  "{title} · 每月还": "{title} · per month",
+  "利息总额": "Total interest",
+  "贷款金额": "Amount",
+  "'年限'": "'Term'",
+  "${terms.years} 年": "${terms.years} years",
+  "'年利率'": "'Rate'",
+  "本金": "Principal",
+  "第 ${year} 年": "Year ${year}",
+  "'利息'": "'Interest'"
+}

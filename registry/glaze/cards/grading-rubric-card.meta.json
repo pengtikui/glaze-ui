@@ -1,0 +1,13 @@
+{
+  "code": "T50",
+  "componentName": "GradingRubricCard",
+  "name": {
+    "zh": "作业评分",
+    "en": "Grading Rubric"
+  },
+  "slots": {
+    "zh": "学生与作业 · 各维度得分 · 自动合计",
+    "en": "Student and assignment · points per criterion · total"
+  },
+  "domain": "learning"
+}

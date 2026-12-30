@@ -1,0 +1,13 @@
+{
+  "code": "T44",
+  "componentName": "PayslipCard",
+  "name": {
+    "zh": "工资条",
+    "en": "Payslip"
+  },
+  "slots": {
+    "zh": "实发金额与显隐 · 应发与扣除明细 · 发放日期",
+    "en": "Net pay with a hide button · earnings and deductions · pay date"
+  },
+  "domain": "workspace"
+}

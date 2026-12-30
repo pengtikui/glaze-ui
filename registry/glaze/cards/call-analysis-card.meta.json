@@ -1,0 +1,13 @@
+{
+  "code": "L48",
+  "componentName": "CallAnalysisCard",
+  "name": {
+    "zh": "通话分析",
+    "en": "Call Analysis"
+  },
+  "slots": {
+    "zh": "双方说话轨道与占比 · 播放位置 · 关键时刻",
+    "en": "Talk track and share per speaker · playhead · key moments"
+  },
+  "domain": "sales"
+}

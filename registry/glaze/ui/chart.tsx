@@ -1,6 +1,7 @@
 import * as React from 'react'
 import {
   Brush,
+  DefaultZIndexes,
   ErrorBar,
   LabelList,
   Legend as RechartsLegend,
@@ -834,6 +835,8 @@ export function ChartMarks({ bands, annotations, markers, yAxisId }: ChartMarksP
             x={marker.x}
             y={marker.y}
             r={5}
+            // Above the dots of the series, which would cover the marker otherwise
+            zIndex={DefaultZIndexes.scatter + 1}
             fill={color.line}
             stroke={theme.tile.bg}
             strokeWidth={2}

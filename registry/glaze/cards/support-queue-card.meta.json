@@ -1,0 +1,13 @@
+{
+  "code": "W78",
+  "componentName": "SupportQueueCard",
+  "name": {
+    "zh": "坐席状态",
+    "en": "Support Queue"
+  },
+  "slots": {
+    "zh": "等待人数 · 最长等待 · 每位客服的状态与时长",
+    "en": "People waiting · longest wait · status and time per agent"
+  },
+  "domain": "sales"
+}

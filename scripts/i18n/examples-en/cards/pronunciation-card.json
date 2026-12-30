@@ -1,0 +1,6 @@
+{
+  "`${w.text}，${w.score} 分`": "`${w.text}, ${w.score} points`",
+  "读得很准": "Spot on",
+  "听 ${word.text} 的示范": "Hear ${word.text}",
+  "再读一遍": "Try again"
+}

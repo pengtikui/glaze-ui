@@ -220,6 +220,7 @@ export const CARD_DOMAIN_CATEGORIES = [
   { id: 'metrics', title: '指标', en: 'Metrics & KPI' },
   { id: 'charts', title: '图表', en: 'Charts & Analytics' },
   { id: 'workspace', title: '协作与项目', en: 'Workspace & Projects' },
+  { id: 'sales', title: '销售与客服', en: 'Sales & Support' },
   { id: 'controls', title: '控制与表单', en: 'Controls & Forms' },
   { id: 'ai', title: 'AI', en: 'AI & Agents' },
   { id: 'ops', title: '运维与拓扑', en: 'Ops & Topology' },

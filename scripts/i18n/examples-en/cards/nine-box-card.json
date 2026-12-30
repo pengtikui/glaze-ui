@@ -1,0 +1,15 @@
+{
+  "待观察": "Enigma",
+  "潜力股": "Rising star",
+  "明星": "Star",
+  "需改进": "Needs work",
+  "骨干": "Core",
+  "高绩效": "High performer",
+  "'调整'": "'At risk'",
+  "稳定": "Steady",
+  "专家": "Expert",
+  "${people.length} 人": "${people.length} people",
+  "潜力 →": "Potential →",
+  "绩效 →": "Performance →",
+  "`${p.name}，${label}`": "`${p.name}, ${label}`"
+}

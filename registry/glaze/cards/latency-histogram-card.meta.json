@@ -1,0 +1,13 @@
+{
+  "code": "W85",
+  "componentName": "LatencyHistogramCard",
+  "name": {
+    "zh": "耗时分布",
+    "en": "Latency Histogram"
+  },
+  "slots": {
+    "zh": "耗时直方图 · P50、P95、P99 标线",
+    "en": "Latency histogram · P50, P95 and P99 markers"
+  },
+  "domain": "charts"
+}

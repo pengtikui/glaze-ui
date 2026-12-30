@@ -1,0 +1,13 @@
+{
+  "code": "W80",
+  "componentName": "ReceivablesAgingCard",
+  "name": {
+    "zh": "应收账龄",
+    "en": "Receivables Aging"
+  },
+  "slots": {
+    "zh": "各账龄金额条 · 欠款客户 · 催款按钮",
+    "en": "Amount per age band · customers who owe · reminder button"
+  },
+  "domain": "finance"
+}

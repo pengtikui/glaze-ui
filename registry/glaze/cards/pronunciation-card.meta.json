@@ -1,0 +1,13 @@
+{
+  "code": "W83",
+  "componentName": "PronunciationCard",
+  "name": {
+    "zh": "发音评测",
+    "en": "Pronunciation"
+  },
+  "slots": {
+    "zh": "逐词得分 · 音标与建议 · 听示范与重读",
+    "en": "Score per word · phonetics and tip · listen and retry"
+  },
+  "domain": "learning"
+}

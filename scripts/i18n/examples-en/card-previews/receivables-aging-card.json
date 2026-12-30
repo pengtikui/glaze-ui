@@ -1,0 +1,14 @@
+{
+  "未到期": "Not due",
+  "1–30 天": "1–30 d",
+  "31–60 天": "31–60 d",
+  "60 天以上": "60+ d",
+  "云杉供应链": "Spruce Logistics",
+  "海岚餐饮集团": "Harbor Dining Group",
+  "青禾超市": "Greenfield Market",
+  "南屿酒店": "South Isle Hotel",
+  "木棉家居": "Kapok Home",
+  "启明印务": "Daybreak Printing",
+  "远山文具": "Farhill Stationery",
+  "已给${customer.name}发催款单": "Reminder sent to ${customer.name}"
+}

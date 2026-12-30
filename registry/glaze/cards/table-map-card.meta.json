@@ -1,0 +1,13 @@
+{
+  "code": "L57",
+  "componentName": "TableMapCard",
+  "name": {
+    "zh": "桌台图",
+    "en": "Table Map"
+  },
+  "slots": {
+    "zh": "餐桌位置与座位数 · 用餐时长 · 待清台",
+    "en": "Tables and seats · time seated · tables to clear"
+  },
+  "domain": "commerce"
+}

@@ -1,0 +1,13 @@
+{
+  "code": "T47",
+  "componentName": "ReceivingScanCard",
+  "name": {
+    "zh": "扫码收货",
+    "en": "Receiving Scan"
+  },
+  "slots": {
+    "zh": "扫码输入 · 应收与实收 · 多收少收提示",
+    "en": "Scan field · expected and received · over and short"
+  },
+  "domain": "industry"
+}

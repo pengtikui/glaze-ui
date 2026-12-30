@@ -1,0 +1,13 @@
+{
+  "code": "T48",
+  "componentName": "LabResultsCard",
+  "name": {
+    "zh": "化验单",
+    "en": "Lab Results"
+  },
+  "slots": {
+    "zh": "项目与数值 · 参考范围位置 · 偏高偏低",
+    "en": "Tests and values · position in the reference range · high and low"
+  },
+  "domain": "health"
+}

@@ -1,0 +1,6 @@
+{
+  "今天": "Today",
+  "周四": "Thu",
+  "周五": "Fri",
+  "${day.label} ${slot.time} 送达": "Arrives ${day.label} ${slot.time}"
+}

@@ -1,0 +1,13 @@
+{
+  "code": "L51",
+  "componentName": "WorkloadCard",
+  "name": {
+    "zh": "人员负荷",
+    "en": "Workload"
+  },
+  "slots": {
+    "zh": "成员 × 周的占用率 · 满载线 · 超载标记",
+    "en": "Load per person and week · full-capacity line · overload marker"
+  },
+  "domain": "workspace"
+}

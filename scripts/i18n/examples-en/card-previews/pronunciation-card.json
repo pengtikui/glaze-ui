@@ -1,0 +1,7 @@
+{
+  "重音在最后一个音节": "Stress the last syllable",
+  "中间的 or 不发音": "Skip the “or” in the middle",
+  "句尾语调上扬": "Raise your voice at the end",
+  "播放 ${word.text}": "Playing ${word.text}",
+  "开始录音": "Recording"
+}

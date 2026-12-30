@@ -1,0 +1,13 @@
+{
+  "code": "L49",
+  "componentName": "TimesheetCard",
+  "name": {
+    "zh": "工时表",
+    "en": "Timesheet"
+  },
+  "slots": {
+    "zh": "项目 × 日期填小时 · 每日合计与超时 · 提交",
+    "en": "Hours per project and day · daily totals and overtime · submit"
+  },
+  "domain": "workspace"
+}

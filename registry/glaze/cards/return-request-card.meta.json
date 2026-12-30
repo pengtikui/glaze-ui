@@ -1,0 +1,13 @@
+{
+  "code": "L56",
+  "componentName": "ReturnRequestCard",
+  "name": {
+    "zh": "退货申请",
+    "en": "Return Request"
+  },
+  "slots": {
+    "zh": "选择商品与数量 · 退货原因 · 退款金额",
+    "en": "Pick items and quantity · reason · refund amount"
+  },
+  "domain": "commerce"
+}

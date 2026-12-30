@@ -1,0 +1,13 @@
+{
+  "code": "L58",
+  "componentName": "VehicleStatusCard",
+  "name": {
+    "zh": "车况",
+    "en": "Vehicle Status"
+  },
+  "slots": {
+    "zh": "俯视图与胎压 · 车门状态 · 续航 · 上锁",
+    "en": "Top view with tire pressure · doors · range · lock"
+  },
+  "domain": "travel"
+}

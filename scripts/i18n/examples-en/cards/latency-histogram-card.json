@@ -1,0 +1,4 @@
+{
+  "'请求'": "'Requests'",
+  "{total.toLocaleString('en-US')} 次请求": "{total.toLocaleString('en-US')} requests"
+}

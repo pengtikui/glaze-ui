@@ -1,0 +1,13 @@
+{
+  "code": "L52",
+  "componentName": "NineBoxCard",
+  "name": {
+    "zh": "绩效九宫格",
+    "en": "Nine-Box Grid"
+  },
+  "slots": {
+    "zh": "绩效与潜力九格 · 拖动或方向键移动头像",
+    "en": "Performance and potential grid · move people by drag or arrow keys"
+  },
+  "domain": "workspace"
+}

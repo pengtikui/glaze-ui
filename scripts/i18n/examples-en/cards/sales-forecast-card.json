@@ -1,0 +1,7 @@
+{
+  "currency = '¥'": "currency = '$'",
+  "'还差'": "'To go'",
+  "'超出'": "'Over'",
+  "{layer.deals} 单": "{layer.deals} deals",
+  ">目标<": ">Quota<"
+}

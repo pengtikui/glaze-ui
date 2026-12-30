@@ -1,0 +1,13 @@
+{
+  "code": "L47",
+  "componentName": "SalesForecastCard",
+  "name": {
+    "zh": "业绩预测",
+    "en": "Sales Forecast"
+  },
+  "slots": {
+    "zh": "季度目标线 · 已成交、有把握、有机会叠加 · 缺口",
+    "en": "Quota line · closed, committed and possible deals stacked · gap"
+  },
+  "domain": "sales"
+}
