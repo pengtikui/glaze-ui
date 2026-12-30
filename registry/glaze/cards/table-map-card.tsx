@@ -35,6 +35,8 @@ const NEXT: Record<DiningTableStatus, { status: DiningTableStatus; action: strin
   dirty: { status: 'free', action: '清好了' },
 }
 
+const STATUS: Record<DiningTableStatus, string> = { free: '空', seated: '用餐', dirty: '待清台' }
+
 /** The room from above. Big tables seat more; pick one to move it to its next step. */
 export function TableMapCard({
   room,
@@ -54,7 +56,7 @@ export function TableMapCard({
   const look: Record<DiningTableStatus, React.CSSProperties> = {
     free: { backgroundColor: theme.id === 'white' ? theme.track : theme.dark ? theme.mutedBar : glass(0.95), color: theme.ink },
     seated: { backgroundColor: theme.ink, color: theme.onInk },
-    dirty: { backgroundColor: HUE_PALETTES.coral[500], color: 'var(--glaze-on-accent)' },
+    dirty: { backgroundColor: HUE_PALETTES.coral[300], color: HUE_PALETTES.coral[900] },
   }
 
   const advance = (t: DiningTable) => {
@@ -75,16 +77,10 @@ export function TableMapCard({
           </span>
         </div>
         <span className="flex gap-3 text-xs">
-          {(
-            [
-              ['free', '空'],
-              ['seated', '用餐'],
-              ['dirty', '待清台'],
-            ] as const
-          ).map(([status, label]) => (
+          {(Object.keys(STATUS) as DiningTableStatus[]).map((status) => (
             <span key={status} className="flex items-center gap-1.5">
               <span className="size-2.5 rounded-full" style={look[status]} />
-              {label}
+              {STATUS[status]}
             </span>
           ))}
         </span>
@@ -98,7 +94,6 @@ export function TableMapCard({
             <button
               key={t.id}
               type="button"
-              aria-label={`${t.id} 桌，${t.seats} 人`}
               aria-pressed={t.id === selected}
               onClick={() => setSelected(t.id)}
               className="glaze-focus group absolute flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center gap-0.5 rounded-control"
@@ -119,7 +114,14 @@ export function TableMapCard({
                 style={look[t.status]}
               >
                 <span className="text-sm leading-4 font-semibold">{t.id}</span>
-                {t.status === 'seated' && t.minutes !== undefined && <span className="text-2xs tabular-nums">{t.minutes}′</span>}
+                <span className="sr-only">{` 桌，${t.seats} 人，${STATUS[t.status]} `}</span>
+                {t.status === 'seated' && t.minutes !== undefined && (
+                  <span className="text-2xs tabular-nums">
+                    {t.minutes}
+                    <span aria-hidden>′</span>
+                    <span className="sr-only"> 分钟</span>
+                  </span>
+                )}
               </span>
             </button>
           )

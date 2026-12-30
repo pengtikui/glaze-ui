@@ -87,7 +87,7 @@ export function UnitAvailabilityCard({
                 <button
                   key={u.id}
                   type="button"
-                  aria-label={`${u.id} ${STATUS[u.status]}`}
+                  aria-label={`${floor.label} ${u.id.slice(-2)} ${STATUS[u.status]}`}
                   aria-pressed={u.id === selected}
                   onClick={() => {
                     setSelected(u.id)

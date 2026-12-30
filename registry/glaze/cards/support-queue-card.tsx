@@ -64,11 +64,13 @@ export function SupportQueueCard({
             <li
               key={agent.name}
               title={agent.name}
-              className={cn('flex min-w-0 items-center gap-2 rounded-full p-1 pe-2.5', agent.status === 'away' && 'opacity-60')}
+              className={cn('flex min-w-0 items-center gap-2 rounded-full p-1 pe-2.5', agent.status === 'away' && 'text-(--tile-soft)')}
               style={
                 agent.status === 'busy'
                   ? { backgroundColor: theme.ink, color: theme.onInk }
-                  : { backgroundColor: theme.dark ? theme.track : theme.id === 'white' ? HUE_PALETTES.accent[50] : glass(0.7) }
+                  : agent.status === 'away'
+                    ? { boxShadow: `inset 0 0 0 1.5px ${theme.track}` }
+                    : { backgroundColor: theme.dark ? theme.track : theme.id === 'white' ? HUE_PALETTES.accent[50] : glass(0.7) }
               }
             >
               <span
